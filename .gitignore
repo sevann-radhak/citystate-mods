@@ -1,0 +1,16 @@
+# Build output
+bin/
+obj/
+build/
+
+# Visual Studio local files
+.vs/
+*.user
+*.suo
+
+# Local documentation (not published)
+docs/
+
+# OS files
+Thumbs.db
+desktop.ini
