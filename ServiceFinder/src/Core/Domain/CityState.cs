@@ -1,0 +1,30 @@
+namespace ServiceFinder.src.Core.Domain
+{
+    /// <summary>City-wide values that the diagnosis rules need.</summary>
+    public sealed class CityState
+    {
+        /// <summary>True when the city is bankrupt: the game closes services.</summary>
+        public bool IsBankrupt { get; init; }
+
+        /// <summary>Power network load, 0 to 1 or more.</summary>
+        public float PowerLoad { get; init; }
+
+        /// <summary>Water network load, 0 to 1 or more.</summary>
+        public float WaterLoad { get; init; }
+
+        /// <summary>Waste network load, 0 to 1 or more.</summary>
+        public float WasteLoad { get; init; }
+
+        /// <summary>Network load of a utility category. Other categories return 0.</summary>
+        public float NetworkLoad(Category category)
+        {
+            return category switch
+            {
+                Category.Energy => PowerLoad,
+                Category.Water => WaterLoad,
+                Category.Waste => WasteLoad,
+                _ => 0f,
+            };
+        }
+    }
+}

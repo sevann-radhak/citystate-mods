@@ -1,0 +1,412 @@
+{
+  "entries": [
+    {
+      "key": "servicefinder.panel.title",
+      "text": "Public services"
+    },
+    {
+      "key": "servicefinder.panel.summary",
+      "text": "{0} buildings · {1} critical · {2} warnings"
+    },
+    {
+      "key": "servicefinder.panel.footer",
+      "text": "F6 markers · F9 panel · Click a building to select it"
+    },
+    {
+      "key": "servicefinder.panel.showingAll",
+      "text": "Showing: all services"
+    },
+    {
+      "key": "servicefinder.panel.showing",
+      "text": "Showing: {0}"
+    },
+    {
+      "key": "servicefinder.panel.clearFilter",
+      "text": "Clear filter"
+    },
+    {
+      "key": "servicefinder.tab.problems",
+      "text": "Problems ({0})"
+    },
+    {
+      "key": "servicefinder.tab.buildings",
+      "text": "Buildings ({0})"
+    },
+    {
+      "key": "servicefinder.problems.none",
+      "text": "No problems with services."
+    },
+    {
+      "key": "servicefinder.detail.empty",
+      "text": "Select a building in the list or on the map to see its data."
+    },
+    {
+      "key": "servicefinder.detail.users",
+      "text": "Users"
+    },
+    {
+      "key": "servicefinder.detail.workers",
+      "text": "Workers"
+    },
+    {
+      "key": "servicefinder.detail.funding",
+      "text": "Funding"
+    },
+    {
+      "key": "servicefinder.detail.design",
+      "text": "Design"
+    },
+    {
+      "key": "servicefinder.detail.problem",
+      "text": "Problem:"
+    },
+    {
+      "key": "servicefinder.detail.solution",
+      "text": "Solution:"
+    },
+    {
+      "key": "servicefinder.detail.noProblem",
+      "text": "No problems."
+    },
+    {
+      "key": "servicefinder.detail.noAction",
+      "text": "No action needed."
+    },
+    {
+      "key": "servicefinder.detail.goTo",
+      "text": "Go to building"
+    },
+    {
+      "key": "servicefinder.detail.network",
+      "text": "Network at {0} %"
+    },
+    {
+      "key": "servicefinder.action.view",
+      "text": "View {0}"
+    },
+    {
+      "key": "servicefinder.action.hide",
+      "text": "Hide"
+    },
+    {
+      "key": "servicefinder.action.go",
+      "text": "Go"
+    },
+    {
+      "key": "servicefinder.card.none",
+      "text": "None"
+    },
+    {
+      "key": "servicefinder.card.usage",
+      "text": "usage {0} %"
+    },
+    {
+      "key": "servicefinder.card.network",
+      "text": "network {0} %"
+    },
+    {
+      "key": "servicefinder.card.critical",
+      "text": "{0} critical"
+    },
+    {
+      "key": "servicefinder.card.warning",
+      "text": "{0} warnings"
+    },
+    {
+      "key": "servicefinder.card.ok",
+      "text": "OK"
+    },
+    {
+      "key": "servicefinder.value.ratio",
+      "text": "{0} / {1} ({2} %)"
+    },
+    {
+      "key": "servicefinder.value.workers",
+      "text": "{0} / {1}"
+    },
+    {
+      "key": "servicefinder.value.design",
+      "text": "×{0}"
+    },
+    {
+      "key": "servicefinder.value.noService",
+      "text": "No service"
+    },
+    {
+      "key": "servicefinder.marker.on",
+      "text": "Markers: ON"
+    },
+    {
+      "key": "servicefinder.marker.off",
+      "text": "Markers: OFF"
+    },
+    {
+      "key": "servicefinder.toolbar.tooltip",
+      "text": "Service Finder: public services"
+    },
+    {
+      "key": "servicefinder.building.name",
+      "text": "{0} #{1}"
+    },
+    {
+      "key": "servicefinder.building.parkFallback",
+      "text": "Park"
+    },
+    {
+      "key": "servicefinder.settings.header",
+      "text": "Public services"
+    },
+    {
+      "key": "servicefinder.settings.markers",
+      "text": "Show markers (F6)"
+    },
+    {
+      "key": "servicefinder.settings.labels",
+      "text": "Show names on the map"
+    },
+    {
+      "key": "servicefinder.settings.markerSize",
+      "text": "Marker size"
+    },
+    {
+      "key": "servicefinder.problem.affects",
+      "text": "Affects {0} buildings."
+    },
+    {
+      "key": "servicefinder.fix.overCapacityExpand",
+      "text": "Use EXPAND in the inspector, or build another one nearby."
+    },
+    {
+      "key": "servicefinder.fix.overCapacityMax",
+      "text": "Already at maximum size: build another one nearby."
+    },
+    {
+      "key": "servicefinder.fix.fundingSuffix",
+      "text": "Raise funding (now {0} %)."
+    },
+    {
+      "key": "servicefinder.category.education",
+      "text": "Education"
+    },
+    {
+      "key": "servicefinder.category.health",
+      "text": "Health"
+    },
+    {
+      "key": "servicefinder.category.security",
+      "text": "Security"
+    },
+    {
+      "key": "servicefinder.category.energy",
+      "text": "Energy"
+    },
+    {
+      "key": "servicefinder.category.water",
+      "text": "Water"
+    },
+    {
+      "key": "servicefinder.category.waste",
+      "text": "Waste"
+    },
+    {
+      "key": "servicefinder.category.parks",
+      "text": "Parks"
+    },
+    {
+      "key": "servicefinder.category.transport",
+      "text": "Transport"
+    },
+    {
+      "key": "servicefinder.status.ok",
+      "text": "Working well"
+    },
+    {
+      "key": "servicefinder.status.underConstruction",
+      "text": "Under construction"
+    },
+    {
+      "key": "servicefinder.status.upgrading",
+      "text": "Expanding"
+    },
+    {
+      "key": "servicefinder.status.vacant",
+      "text": "Vacant"
+    },
+    {
+      "key": "servicefinder.status.abandoned",
+      "text": "Abandoned"
+    },
+    {
+      "key": "servicefinder.status.bankrupt",
+      "text": "Closed"
+    },
+    {
+      "key": "servicefinder.status.noRoad",
+      "text": "No road"
+    },
+    {
+      "key": "servicefinder.status.flooded",
+      "text": "Flooded"
+    },
+    {
+      "key": "servicefinder.status.switchedOff",
+      "text": "Switched off"
+    },
+    {
+      "key": "servicefinder.status.noWorkers",
+      "text": "No workers"
+    },
+    {
+      "key": "servicefinder.status.overCapacity",
+      "text": "Over capacity"
+    },
+    {
+      "key": "servicefinder.status.nearlyFull",
+      "text": "Nearly full"
+    },
+    {
+      "key": "servicefinder.status.fewWorkers",
+      "text": "Missing workers"
+    },
+    {
+      "key": "servicefinder.problem.abandoned.title",
+      "text": "{0} of {1}: abandoned"
+    },
+    {
+      "key": "servicefinder.problem.bankrupt.title",
+      "text": "{0} of {1}: closed"
+    },
+    {
+      "key": "servicefinder.problem.noRoad.title",
+      "text": "{0} of {1}: no road"
+    },
+    {
+      "key": "servicefinder.problem.flooded.title",
+      "text": "{0} of {1}: flooded"
+    },
+    {
+      "key": "servicefinder.problem.switchedOff.title",
+      "text": "{0} of {1}: switched off"
+    },
+    {
+      "key": "servicefinder.problem.noWorkers.title",
+      "text": "{0} of {1}: no workers"
+    },
+    {
+      "key": "servicefinder.problem.overCapacity.title",
+      "text": "{0} of {1}: over capacity"
+    },
+    {
+      "key": "servicefinder.problem.nearlyFull.title",
+      "text": "{0} of {1}: nearly full"
+    },
+    {
+      "key": "servicefinder.problem.fewWorkers.title",
+      "text": "{0} of {1}: missing workers"
+    },
+    {
+      "key": "servicefinder.problem.network.title",
+      "text": "{0} grid at {1} %"
+    },
+    {
+      "key": "servicefinder.cause.underConstruction",
+      "text": "Construction is in progress."
+    },
+    {
+      "key": "servicefinder.cause.upgrading",
+      "text": "The building is being expanded."
+    },
+    {
+      "key": "servicefinder.cause.vacant",
+      "text": "There is no building on this lot."
+    },
+    {
+      "key": "servicefinder.cause.abandoned",
+      "text": "The building does not work."
+    },
+    {
+      "key": "servicefinder.cause.bankrupt",
+      "text": "The city is bankrupt: the game closes services."
+    },
+    {
+      "key": "servicefinder.cause.noRoad",
+      "text": "No road access."
+    },
+    {
+      "key": "servicefinder.cause.flooded",
+      "text": "The building is flooded."
+    },
+    {
+      "key": "servicefinder.cause.switchedOff",
+      "text": "Switched off in the inspector."
+    },
+    {
+      "key": "servicefinder.cause.noWorkers",
+      "text": "{0} of {1} jobs filled."
+    },
+    {
+      "key": "servicefinder.cause.overCapacity",
+      "text": "{0} users for {1} places ({2} %)."
+    },
+    {
+      "key": "servicefinder.cause.nearlyFull",
+      "text": "{0} of {1} places used."
+    },
+    {
+      "key": "servicefinder.cause.fewWorkers",
+      "text": "{0} of {1} jobs filled."
+    },
+    {
+      "key": "servicefinder.cause.networkOverloaded",
+      "text": "Demand is higher than supply. Buildings on this network lose service."
+    },
+    {
+      "key": "servicefinder.cause.networkNearLimit",
+      "text": "The network is almost at its limit."
+    },
+    {
+      "key": "servicefinder.fix.abandoned",
+      "text": "Check power, water and road access. Rebuild if needed."
+    },
+    {
+      "key": "servicefinder.fix.bankrupt",
+      "text": "Raise taxes or cut spending until out of debt."
+    },
+    {
+      "key": "servicefinder.fix.noRoad",
+      "text": "Connect the lot to a road."
+    },
+    {
+      "key": "servicefinder.fix.flooded",
+      "text": "Protect or move the building."
+    },
+    {
+      "key": "servicefinder.fix.switchedOff",
+      "text": "Switch it on with the power button in the inspector."
+    },
+    {
+      "key": "servicefinder.fix.noWorkers",
+      "text": "Not enough unemployed people nearby: zone more housing or improve transport."
+    },
+    {
+      "key": "servicefinder.fix.nearlyFull",
+      "text": "Plan an expansion or a new building."
+    },
+    {
+      "key": "servicefinder.fix.fewWorkers",
+      "text": "Zone more housing nearby."
+    },
+    {
+      "key": "servicefinder.fix.networkEnergy",
+      "text": "Build another power plant or reduce demand."
+    },
+    {
+      "key": "servicefinder.fix.networkWater",
+      "text": "Build another water pump."
+    },
+    {
+      "key": "servicefinder.fix.networkWaste",
+      "text": "Build another landfill or recycling centre."
+    }
+  ]
+}

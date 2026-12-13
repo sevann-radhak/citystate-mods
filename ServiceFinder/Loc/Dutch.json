@@ -1,0 +1,416 @@
+{
+  "entries": [
+    {
+      "key": "servicefinder.meta.translation",
+      "text": "machine"
+    },
+    {
+      "key": "servicefinder.panel.title",
+      "text": "Openbare diensten"
+    },
+    {
+      "key": "servicefinder.panel.summary",
+      "text": "{0} gebouwen · {1} kritiek · {2} waarschuwingen"
+    },
+    {
+      "key": "servicefinder.panel.footer",
+      "text": "F6 markeringen · F9 paneel · Klik op een gebouw om het te selecteren"
+    },
+    {
+      "key": "servicefinder.panel.showingAll",
+      "text": "Toont: alle diensten"
+    },
+    {
+      "key": "servicefinder.panel.showing",
+      "text": "Toont: {0}"
+    },
+    {
+      "key": "servicefinder.panel.clearFilter",
+      "text": "Filter wissen"
+    },
+    {
+      "key": "servicefinder.tab.problems",
+      "text": "Problemen ({0})"
+    },
+    {
+      "key": "servicefinder.tab.buildings",
+      "text": "Gebouwen ({0})"
+    },
+    {
+      "key": "servicefinder.problems.none",
+      "text": "Geen problemen met diensten."
+    },
+    {
+      "key": "servicefinder.detail.empty",
+      "text": "Kies een gebouw in de lijst of op de kaart om de gegevens te zien."
+    },
+    {
+      "key": "servicefinder.detail.users",
+      "text": "Gebruikers"
+    },
+    {
+      "key": "servicefinder.detail.workers",
+      "text": "Werknemers"
+    },
+    {
+      "key": "servicefinder.detail.funding",
+      "text": "Financiering"
+    },
+    {
+      "key": "servicefinder.detail.design",
+      "text": "Ontwerp"
+    },
+    {
+      "key": "servicefinder.detail.problem",
+      "text": "Probleem:"
+    },
+    {
+      "key": "servicefinder.detail.solution",
+      "text": "Oplossing:"
+    },
+    {
+      "key": "servicefinder.detail.noProblem",
+      "text": "Geen problemen."
+    },
+    {
+      "key": "servicefinder.detail.noAction",
+      "text": "Geen actie nodig."
+    },
+    {
+      "key": "servicefinder.detail.goTo",
+      "text": "Naar gebouw"
+    },
+    {
+      "key": "servicefinder.detail.network",
+      "text": "Netwerk op {0} %"
+    },
+    {
+      "key": "servicefinder.action.view",
+      "text": "Bekijk {0}"
+    },
+    {
+      "key": "servicefinder.action.hide",
+      "text": "Verberg"
+    },
+    {
+      "key": "servicefinder.action.go",
+      "text": "Ga"
+    },
+    {
+      "key": "servicefinder.card.none",
+      "text": "Geen"
+    },
+    {
+      "key": "servicefinder.card.usage",
+      "text": "gebruik {0} %"
+    },
+    {
+      "key": "servicefinder.card.network",
+      "text": "netwerk {0} %"
+    },
+    {
+      "key": "servicefinder.card.critical",
+      "text": "{0} kritiek"
+    },
+    {
+      "key": "servicefinder.card.warning",
+      "text": "{0} waarschuwingen"
+    },
+    {
+      "key": "servicefinder.card.ok",
+      "text": "OK"
+    },
+    {
+      "key": "servicefinder.value.ratio",
+      "text": "{0} / {1} ({2} %)"
+    },
+    {
+      "key": "servicefinder.value.workers",
+      "text": "{0} / {1}"
+    },
+    {
+      "key": "servicefinder.value.design",
+      "text": "×{0}"
+    },
+    {
+      "key": "servicefinder.value.noService",
+      "text": "Geen dienst"
+    },
+    {
+      "key": "servicefinder.marker.on",
+      "text": "Markeringen: AAN"
+    },
+    {
+      "key": "servicefinder.marker.off",
+      "text": "Markeringen: UIT"
+    },
+    {
+      "key": "servicefinder.toolbar.tooltip",
+      "text": "Service Finder: openbare diensten"
+    },
+    {
+      "key": "servicefinder.building.name",
+      "text": "{0} nr. {1}"
+    },
+    {
+      "key": "servicefinder.building.parkFallback",
+      "text": "Park"
+    },
+    {
+      "key": "servicefinder.settings.header",
+      "text": "Openbare diensten"
+    },
+    {
+      "key": "servicefinder.settings.markers",
+      "text": "Markeringen tonen (F6)"
+    },
+    {
+      "key": "servicefinder.settings.labels",
+      "text": "Namen op de kaart tonen"
+    },
+    {
+      "key": "servicefinder.settings.markerSize",
+      "text": "Grootte van markeringen"
+    },
+    {
+      "key": "servicefinder.problem.affects",
+      "text": "Heeft invloed op {0} gebouwen."
+    },
+    {
+      "key": "servicefinder.fix.overCapacityExpand",
+      "text": "Gebruik UITBREIDEN in de inspecteur, of bouw er een andere in de buurt."
+    },
+    {
+      "key": "servicefinder.fix.overCapacityMax",
+      "text": "Al op maximale grootte: bouw er een andere in de buurt."
+    },
+    {
+      "key": "servicefinder.fix.fundingSuffix",
+      "text": "Verhoog de financiering (nu {0} %)."
+    },
+    {
+      "key": "servicefinder.category.education",
+      "text": "Onderwijs"
+    },
+    {
+      "key": "servicefinder.category.health",
+      "text": "Gezondheid"
+    },
+    {
+      "key": "servicefinder.category.security",
+      "text": "Veiligheid"
+    },
+    {
+      "key": "servicefinder.category.energy",
+      "text": "Energie"
+    },
+    {
+      "key": "servicefinder.category.water",
+      "text": "Water"
+    },
+    {
+      "key": "servicefinder.category.waste",
+      "text": "Afval"
+    },
+    {
+      "key": "servicefinder.category.parks",
+      "text": "Parken"
+    },
+    {
+      "key": "servicefinder.category.transport",
+      "text": "Vervoer"
+    },
+    {
+      "key": "servicefinder.status.ok",
+      "text": "Werkt goed"
+    },
+    {
+      "key": "servicefinder.status.underConstruction",
+      "text": "In aanbouw"
+    },
+    {
+      "key": "servicefinder.status.upgrading",
+      "text": "Wordt uitgebreid"
+    },
+    {
+      "key": "servicefinder.status.vacant",
+      "text": "Leeg"
+    },
+    {
+      "key": "servicefinder.status.abandoned",
+      "text": "Verlaten"
+    },
+    {
+      "key": "servicefinder.status.bankrupt",
+      "text": "Gesloten"
+    },
+    {
+      "key": "servicefinder.status.noRoad",
+      "text": "Geen weg"
+    },
+    {
+      "key": "servicefinder.status.flooded",
+      "text": "Overstroomd"
+    },
+    {
+      "key": "servicefinder.status.switchedOff",
+      "text": "Uitgeschakeld"
+    },
+    {
+      "key": "servicefinder.status.noWorkers",
+      "text": "Geen werknemers"
+    },
+    {
+      "key": "servicefinder.status.overCapacity",
+      "text": "Overbelast"
+    },
+    {
+      "key": "servicefinder.status.nearlyFull",
+      "text": "Bijna vol"
+    },
+    {
+      "key": "servicefinder.status.fewWorkers",
+      "text": "Werknemers tekort"
+    },
+    {
+      "key": "servicefinder.problem.abandoned.title",
+      "text": "{0} van {1}: verlaten"
+    },
+    {
+      "key": "servicefinder.problem.bankrupt.title",
+      "text": "{0} van {1}: gesloten"
+    },
+    {
+      "key": "servicefinder.problem.noRoad.title",
+      "text": "{0} van {1}: geen weg"
+    },
+    {
+      "key": "servicefinder.problem.flooded.title",
+      "text": "{0} van {1}: overstroomd"
+    },
+    {
+      "key": "servicefinder.problem.switchedOff.title",
+      "text": "{0} van {1}: uitgeschakeld"
+    },
+    {
+      "key": "servicefinder.problem.noWorkers.title",
+      "text": "{0} van {1}: geen werknemers"
+    },
+    {
+      "key": "servicefinder.problem.overCapacity.title",
+      "text": "{0} van {1}: overbelast"
+    },
+    {
+      "key": "servicefinder.problem.nearlyFull.title",
+      "text": "{0} van {1}: bijna vol"
+    },
+    {
+      "key": "servicefinder.problem.fewWorkers.title",
+      "text": "{0} van {1}: werknemers tekort"
+    },
+    {
+      "key": "servicefinder.problem.network.title",
+      "text": "Netwerk {0} op {1} %"
+    },
+    {
+      "key": "servicefinder.cause.underConstruction",
+      "text": "De bouw is bezig."
+    },
+    {
+      "key": "servicefinder.cause.upgrading",
+      "text": "Het gebouw wordt uitgebreid."
+    },
+    {
+      "key": "servicefinder.cause.vacant",
+      "text": "Er staat geen gebouw op dit perceel."
+    },
+    {
+      "key": "servicefinder.cause.abandoned",
+      "text": "Het gebouw werkt niet."
+    },
+    {
+      "key": "servicefinder.cause.bankrupt",
+      "text": "De stad is failliet: het spel sluit de diensten."
+    },
+    {
+      "key": "servicefinder.cause.noRoad",
+      "text": "Geen toegang tot een weg."
+    },
+    {
+      "key": "servicefinder.cause.flooded",
+      "text": "Het gebouw is overstroomd."
+    },
+    {
+      "key": "servicefinder.cause.switchedOff",
+      "text": "Uitgeschakeld in de inspecteur."
+    },
+    {
+      "key": "servicefinder.cause.noWorkers",
+      "text": "{0} van {1} banen bezet."
+    },
+    {
+      "key": "servicefinder.cause.overCapacity",
+      "text": "{0} gebruikers voor {1} plaatsen ({2} %)."
+    },
+    {
+      "key": "servicefinder.cause.nearlyFull",
+      "text": "{0} van {1} plaatsen gebruikt."
+    },
+    {
+      "key": "servicefinder.cause.fewWorkers",
+      "text": "{0} van {1} banen bezet."
+    },
+    {
+      "key": "servicefinder.cause.networkOverloaded",
+      "text": "De vraag is groter dan het aanbod. Gebouwen in dit netwerk verliezen de dienst."
+    },
+    {
+      "key": "servicefinder.cause.networkNearLimit",
+      "text": "Het netwerk zit bijna aan de limiet."
+    },
+    {
+      "key": "servicefinder.fix.abandoned",
+      "text": "Controleer energie, water en toegang tot de weg; bouw opnieuw als dat nodig is."
+    },
+    {
+      "key": "servicefinder.fix.bankrupt",
+      "text": "Verhoog de belastingen of verlaag de uitgaven tot je uit de schulden bent."
+    },
+    {
+      "key": "servicefinder.fix.noRoad",
+      "text": "Verbind het perceel met een weg."
+    },
+    {
+      "key": "servicefinder.fix.flooded",
+      "text": "Bescherm of verplaats het gebouw."
+    },
+    {
+      "key": "servicefinder.fix.switchedOff",
+      "text": "Zet het aan met de energieknop in de inspecteur."
+    },
+    {
+      "key": "servicefinder.fix.noWorkers",
+      "text": "Weinig werklozen in de buurt: zoneer meer woningen of verbeter het vervoer."
+    },
+    {
+      "key": "servicefinder.fix.nearlyFull",
+      "text": "Plan een uitbreiding of een nieuw gebouw."
+    },
+    {
+      "key": "servicefinder.fix.fewWorkers",
+      "text": "Zoneer meer woningen in de buurt."
+    },
+    {
+      "key": "servicefinder.fix.networkEnergy",
+      "text": "Bouw nog een elektriciteitscentrale of verlaag het verbruik."
+    },
+    {
+      "key": "servicefinder.fix.networkWater",
+      "text": "Bouw nog een waterpomp."
+    },
+    {
+      "key": "servicefinder.fix.networkWaste",
+      "text": "Bouw nog een stortplaats of recyclingcentrum."
+    }
+  ]
+}

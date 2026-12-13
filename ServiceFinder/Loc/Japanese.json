@@ -1,0 +1,416 @@
+{
+  "entries": [
+    {
+      "key": "servicefinder.meta.translation",
+      "text": "machine"
+    },
+    {
+      "key": "servicefinder.panel.title",
+      "text": "公共サービス"
+    },
+    {
+      "key": "servicefinder.panel.summary",
+      "text": "建物 {0} · 危険 {1} · 警告 {2}"
+    },
+    {
+      "key": "servicefinder.panel.footer",
+      "text": "F6 マーカー · F9 パネル · 建物をクリックで選択"
+    },
+    {
+      "key": "servicefinder.panel.showingAll",
+      "text": "表示: すべてのサービス"
+    },
+    {
+      "key": "servicefinder.panel.showing",
+      "text": "表示: {0}"
+    },
+    {
+      "key": "servicefinder.panel.clearFilter",
+      "text": "フィルターを解除"
+    },
+    {
+      "key": "servicefinder.tab.problems",
+      "text": "問題 ({0})"
+    },
+    {
+      "key": "servicefinder.tab.buildings",
+      "text": "建物 ({0})"
+    },
+    {
+      "key": "servicefinder.problems.none",
+      "text": "サービスに問題はありません。"
+    },
+    {
+      "key": "servicefinder.detail.empty",
+      "text": "リストまたは地図で建物を選ぶと、詳細が表示されます。"
+    },
+    {
+      "key": "servicefinder.detail.users",
+      "text": "利用者"
+    },
+    {
+      "key": "servicefinder.detail.workers",
+      "text": "従業員"
+    },
+    {
+      "key": "servicefinder.detail.funding",
+      "text": "予算"
+    },
+    {
+      "key": "servicefinder.detail.design",
+      "text": "設計"
+    },
+    {
+      "key": "servicefinder.detail.problem",
+      "text": "問題:"
+    },
+    {
+      "key": "servicefinder.detail.solution",
+      "text": "解決策:"
+    },
+    {
+      "key": "servicefinder.detail.noProblem",
+      "text": "問題はありません。"
+    },
+    {
+      "key": "servicefinder.detail.noAction",
+      "text": "対応は不要です。"
+    },
+    {
+      "key": "servicefinder.detail.goTo",
+      "text": "建物へ移動"
+    },
+    {
+      "key": "servicefinder.detail.network",
+      "text": "ネットワーク {0} %"
+    },
+    {
+      "key": "servicefinder.action.view",
+      "text": "{0} を表示"
+    },
+    {
+      "key": "servicefinder.action.hide",
+      "text": "隠す"
+    },
+    {
+      "key": "servicefinder.action.go",
+      "text": "移動"
+    },
+    {
+      "key": "servicefinder.card.none",
+      "text": "なし"
+    },
+    {
+      "key": "servicefinder.card.usage",
+      "text": "利用率 {0} %"
+    },
+    {
+      "key": "servicefinder.card.network",
+      "text": "ネットワーク {0} %"
+    },
+    {
+      "key": "servicefinder.card.critical",
+      "text": "危険 {0}"
+    },
+    {
+      "key": "servicefinder.card.warning",
+      "text": "警告 {0}"
+    },
+    {
+      "key": "servicefinder.card.ok",
+      "text": "OK"
+    },
+    {
+      "key": "servicefinder.value.ratio",
+      "text": "{0} / {1} ({2} %)"
+    },
+    {
+      "key": "servicefinder.value.workers",
+      "text": "{0} / {1}"
+    },
+    {
+      "key": "servicefinder.value.design",
+      "text": "×{0}"
+    },
+    {
+      "key": "servicefinder.value.noService",
+      "text": "サービスなし"
+    },
+    {
+      "key": "servicefinder.marker.on",
+      "text": "マーカー: オン"
+    },
+    {
+      "key": "servicefinder.marker.off",
+      "text": "マーカー: オフ"
+    },
+    {
+      "key": "servicefinder.toolbar.tooltip",
+      "text": "Service Finder: 公共サービス"
+    },
+    {
+      "key": "servicefinder.building.name",
+      "text": "{0} #{1}"
+    },
+    {
+      "key": "servicefinder.building.parkFallback",
+      "text": "公園"
+    },
+    {
+      "key": "servicefinder.settings.header",
+      "text": "公共サービス"
+    },
+    {
+      "key": "servicefinder.settings.markers",
+      "text": "マーカーを表示 (F6)"
+    },
+    {
+      "key": "servicefinder.settings.labels",
+      "text": "地図に名前を表示"
+    },
+    {
+      "key": "servicefinder.settings.markerSize",
+      "text": "マーカーの大きさ"
+    },
+    {
+      "key": "servicefinder.problem.affects",
+      "text": "{0} 件の建物に影響します。"
+    },
+    {
+      "key": "servicefinder.fix.overCapacityExpand",
+      "text": "インスペクターで拡張するか、近くに別の建物を建ててください。"
+    },
+    {
+      "key": "servicefinder.fix.overCapacityMax",
+      "text": "すでに最大規模です。近くに別の建物を建ててください。"
+    },
+    {
+      "key": "servicefinder.fix.fundingSuffix",
+      "text": "予算を増やしてください (現在 {0} %)。"
+    },
+    {
+      "key": "servicefinder.category.education",
+      "text": "教育"
+    },
+    {
+      "key": "servicefinder.category.health",
+      "text": "医療"
+    },
+    {
+      "key": "servicefinder.category.security",
+      "text": "治安"
+    },
+    {
+      "key": "servicefinder.category.energy",
+      "text": "エネルギー"
+    },
+    {
+      "key": "servicefinder.category.water",
+      "text": "水道"
+    },
+    {
+      "key": "servicefinder.category.waste",
+      "text": "廃棄物"
+    },
+    {
+      "key": "servicefinder.category.parks",
+      "text": "公園"
+    },
+    {
+      "key": "servicefinder.category.transport",
+      "text": "交通"
+    },
+    {
+      "key": "servicefinder.status.ok",
+      "text": "良好"
+    },
+    {
+      "key": "servicefinder.status.underConstruction",
+      "text": "建設中"
+    },
+    {
+      "key": "servicefinder.status.upgrading",
+      "text": "拡張中"
+    },
+    {
+      "key": "servicefinder.status.vacant",
+      "text": "空き地"
+    },
+    {
+      "key": "servicefinder.status.abandoned",
+      "text": "放置"
+    },
+    {
+      "key": "servicefinder.status.bankrupt",
+      "text": "閉鎖"
+    },
+    {
+      "key": "servicefinder.status.noRoad",
+      "text": "道路なし"
+    },
+    {
+      "key": "servicefinder.status.flooded",
+      "text": "浸水"
+    },
+    {
+      "key": "servicefinder.status.switchedOff",
+      "text": "停止中"
+    },
+    {
+      "key": "servicefinder.status.noWorkers",
+      "text": "従業員なし"
+    },
+    {
+      "key": "servicefinder.status.overCapacity",
+      "text": "定員超過"
+    },
+    {
+      "key": "servicefinder.status.nearlyFull",
+      "text": "ほぼ満員"
+    },
+    {
+      "key": "servicefinder.status.fewWorkers",
+      "text": "従業員不足"
+    },
+    {
+      "key": "servicefinder.problem.abandoned.title",
+      "text": "{0}/{1}: 放置"
+    },
+    {
+      "key": "servicefinder.problem.bankrupt.title",
+      "text": "{0}/{1}: 閉鎖"
+    },
+    {
+      "key": "servicefinder.problem.noRoad.title",
+      "text": "{0}/{1}: 道路なし"
+    },
+    {
+      "key": "servicefinder.problem.flooded.title",
+      "text": "{0}/{1}: 浸水"
+    },
+    {
+      "key": "servicefinder.problem.switchedOff.title",
+      "text": "{0}/{1}: 停止中"
+    },
+    {
+      "key": "servicefinder.problem.noWorkers.title",
+      "text": "{0}/{1}: 従業員なし"
+    },
+    {
+      "key": "servicefinder.problem.overCapacity.title",
+      "text": "{0}/{1}: 定員超過"
+    },
+    {
+      "key": "servicefinder.problem.nearlyFull.title",
+      "text": "{0}/{1}: ほぼ満員"
+    },
+    {
+      "key": "servicefinder.problem.fewWorkers.title",
+      "text": "{0}/{1}: 従業員不足"
+    },
+    {
+      "key": "servicefinder.problem.network.title",
+      "text": "{0}ネットワーク {1} %"
+    },
+    {
+      "key": "servicefinder.cause.underConstruction",
+      "text": "工事が進行中です。"
+    },
+    {
+      "key": "servicefinder.cause.upgrading",
+      "text": "建物を拡張しています。"
+    },
+    {
+      "key": "servicefinder.cause.vacant",
+      "text": "この区画には建物がありません。"
+    },
+    {
+      "key": "servicefinder.cause.abandoned",
+      "text": "建物が機能していません。"
+    },
+    {
+      "key": "servicefinder.cause.bankrupt",
+      "text": "市が破産しています。ゲームがサービスを閉鎖しています。"
+    },
+    {
+      "key": "servicefinder.cause.noRoad",
+      "text": "道路に接続していません。"
+    },
+    {
+      "key": "servicefinder.cause.flooded",
+      "text": "建物が浸水しています。"
+    },
+    {
+      "key": "servicefinder.cause.switchedOff",
+      "text": "インスペクターで停止中です。"
+    },
+    {
+      "key": "servicefinder.cause.noWorkers",
+      "text": "{1} 件中 {0} 件の職に就いています。"
+    },
+    {
+      "key": "servicefinder.cause.overCapacity",
+      "text": "{1} 人分に対して {0} 人が利用中 ({2} %)。"
+    },
+    {
+      "key": "servicefinder.cause.nearlyFull",
+      "text": "{1} 人分のうち {0} 人が利用中です。"
+    },
+    {
+      "key": "servicefinder.cause.fewWorkers",
+      "text": "{1} 件中 {0} 件の職に就いています。"
+    },
+    {
+      "key": "servicefinder.cause.networkOverloaded",
+      "text": "需要が供給を上回っています。このネットワークの建物はサービスを失います。"
+    },
+    {
+      "key": "servicefinder.cause.networkNearLimit",
+      "text": "ネットワークが上限に近づいています。"
+    },
+    {
+      "key": "servicefinder.fix.abandoned",
+      "text": "電力、水道、道路接続を確認してください。必要なら建て直してください。"
+    },
+    {
+      "key": "servicefinder.fix.bankrupt",
+      "text": "負債がなくなるまで税金を上げるか、支出を減らしてください。"
+    },
+    {
+      "key": "servicefinder.fix.noRoad",
+      "text": "区画を道路につないでください。"
+    },
+    {
+      "key": "servicefinder.fix.flooded",
+      "text": "建物を守るか、移動してください。"
+    },
+    {
+      "key": "servicefinder.fix.switchedOff",
+      "text": "インスペクターの電源ボタンで入れてください。"
+    },
+    {
+      "key": "servicefinder.fix.noWorkers",
+      "text": "近くに失業者が少ないです。住宅地を増やすか、交通を改善してください。"
+    },
+    {
+      "key": "servicefinder.fix.nearlyFull",
+      "text": "拡張または新しい建物を計画してください。"
+    },
+    {
+      "key": "servicefinder.fix.fewWorkers",
+      "text": "近くに住宅地を増やしてください。"
+    },
+    {
+      "key": "servicefinder.fix.networkEnergy",
+      "text": "発電所をもう一つ建てるか、消費を減らしてください。"
+    },
+    {
+      "key": "servicefinder.fix.networkWater",
+      "text": "ポンプをもう一つ建ててください。"
+    },
+    {
+      "key": "servicefinder.fix.networkWaste",
+      "text": "埋立地またはリサイクルセンターをもう一つ建ててください。"
+    }
+  ]
+}

@@ -1,0 +1,416 @@
+{
+  "entries": [
+    {
+      "key": "servicefinder.meta.translation",
+      "text": "machine"
+    },
+    {
+      "key": "servicefinder.panel.title",
+      "text": "Городские службы"
+    },
+    {
+      "key": "servicefinder.panel.summary",
+      "text": "Зданий: {0} · критических: {1} · предупреждений: {2}"
+    },
+    {
+      "key": "servicefinder.panel.footer",
+      "text": "F6 метки · F9 панель · Нажмите на здание, чтобы выбрать его"
+    },
+    {
+      "key": "servicefinder.panel.showingAll",
+      "text": "Показано: все службы"
+    },
+    {
+      "key": "servicefinder.panel.showing",
+      "text": "Показано: {0}"
+    },
+    {
+      "key": "servicefinder.panel.clearFilter",
+      "text": "Снять фильтр"
+    },
+    {
+      "key": "servicefinder.tab.problems",
+      "text": "Проблемы ({0})"
+    },
+    {
+      "key": "servicefinder.tab.buildings",
+      "text": "Здания ({0})"
+    },
+    {
+      "key": "servicefinder.problems.none",
+      "text": "Проблем со службами нет."
+    },
+    {
+      "key": "servicefinder.detail.empty",
+      "text": "Выберите здание в списке или на карте, чтобы увидеть его данные."
+    },
+    {
+      "key": "servicefinder.detail.users",
+      "text": "Пользователи"
+    },
+    {
+      "key": "servicefinder.detail.workers",
+      "text": "Работники"
+    },
+    {
+      "key": "servicefinder.detail.funding",
+      "text": "Финансирование"
+    },
+    {
+      "key": "servicefinder.detail.design",
+      "text": "Планировка"
+    },
+    {
+      "key": "servicefinder.detail.problem",
+      "text": "Проблема:"
+    },
+    {
+      "key": "servicefinder.detail.solution",
+      "text": "Решение:"
+    },
+    {
+      "key": "servicefinder.detail.noProblem",
+      "text": "Проблем нет."
+    },
+    {
+      "key": "servicefinder.detail.noAction",
+      "text": "Действий не требуется."
+    },
+    {
+      "key": "servicefinder.detail.goTo",
+      "text": "К зданию"
+    },
+    {
+      "key": "servicefinder.detail.network",
+      "text": "Сеть на {0} %"
+    },
+    {
+      "key": "servicefinder.action.view",
+      "text": "Показать ({0})"
+    },
+    {
+      "key": "servicefinder.action.hide",
+      "text": "Скрыть"
+    },
+    {
+      "key": "servicefinder.action.go",
+      "text": "К нему"
+    },
+    {
+      "key": "servicefinder.card.none",
+      "text": "Нет"
+    },
+    {
+      "key": "servicefinder.card.usage",
+      "text": "загрузка {0} %"
+    },
+    {
+      "key": "servicefinder.card.network",
+      "text": "сеть {0} %"
+    },
+    {
+      "key": "servicefinder.card.critical",
+      "text": "критических: {0}"
+    },
+    {
+      "key": "servicefinder.card.warning",
+      "text": "предупреждений: {0}"
+    },
+    {
+      "key": "servicefinder.card.ok",
+      "text": "OK"
+    },
+    {
+      "key": "servicefinder.value.ratio",
+      "text": "{0} / {1} ({2} %)"
+    },
+    {
+      "key": "servicefinder.value.workers",
+      "text": "{0} / {1}"
+    },
+    {
+      "key": "servicefinder.value.design",
+      "text": "×{0}"
+    },
+    {
+      "key": "servicefinder.value.noService",
+      "text": "Нет службы"
+    },
+    {
+      "key": "servicefinder.marker.on",
+      "text": "Метки: ВКЛ."
+    },
+    {
+      "key": "servicefinder.marker.off",
+      "text": "Метки: ВЫКЛ."
+    },
+    {
+      "key": "servicefinder.toolbar.tooltip",
+      "text": "Service Finder: городские службы"
+    },
+    {
+      "key": "servicefinder.building.name",
+      "text": "{0} №{1}"
+    },
+    {
+      "key": "servicefinder.building.parkFallback",
+      "text": "Парк"
+    },
+    {
+      "key": "servicefinder.settings.header",
+      "text": "Городские службы"
+    },
+    {
+      "key": "servicefinder.settings.markers",
+      "text": "Показывать метки (F6)"
+    },
+    {
+      "key": "servicefinder.settings.labels",
+      "text": "Показывать названия на карте"
+    },
+    {
+      "key": "servicefinder.settings.markerSize",
+      "text": "Размер меток"
+    },
+    {
+      "key": "servicefinder.problem.affects",
+      "text": "Затрагивает зданий: {0}."
+    },
+    {
+      "key": "servicefinder.fix.overCapacityExpand",
+      "text": "Используйте РАСШИРИТЬ в инспекторе или постройте рядом ещё одно."
+    },
+    {
+      "key": "servicefinder.fix.overCapacityMax",
+      "text": "Уже максимальный размер: постройте рядом ещё одно."
+    },
+    {
+      "key": "servicefinder.fix.fundingSuffix",
+      "text": "Увеличьте финансирование (сейчас {0} %)."
+    },
+    {
+      "key": "servicefinder.category.education",
+      "text": "Образование"
+    },
+    {
+      "key": "servicefinder.category.health",
+      "text": "Здравоохранение"
+    },
+    {
+      "key": "servicefinder.category.security",
+      "text": "Безопасность"
+    },
+    {
+      "key": "servicefinder.category.energy",
+      "text": "Энергия"
+    },
+    {
+      "key": "servicefinder.category.water",
+      "text": "Вода"
+    },
+    {
+      "key": "servicefinder.category.waste",
+      "text": "Отходы"
+    },
+    {
+      "key": "servicefinder.category.parks",
+      "text": "Парки"
+    },
+    {
+      "key": "servicefinder.category.transport",
+      "text": "Транспорт"
+    },
+    {
+      "key": "servicefinder.status.ok",
+      "text": "Работает нормально"
+    },
+    {
+      "key": "servicefinder.status.underConstruction",
+      "text": "Строится"
+    },
+    {
+      "key": "servicefinder.status.upgrading",
+      "text": "Расширяется"
+    },
+    {
+      "key": "servicefinder.status.vacant",
+      "text": "Пустует"
+    },
+    {
+      "key": "servicefinder.status.abandoned",
+      "text": "Заброшено"
+    },
+    {
+      "key": "servicefinder.status.bankrupt",
+      "text": "Закрыто"
+    },
+    {
+      "key": "servicefinder.status.noRoad",
+      "text": "Нет дороги"
+    },
+    {
+      "key": "servicefinder.status.flooded",
+      "text": "Затоплено"
+    },
+    {
+      "key": "servicefinder.status.switchedOff",
+      "text": "Выключено"
+    },
+    {
+      "key": "servicefinder.status.noWorkers",
+      "text": "Нет работников"
+    },
+    {
+      "key": "servicefinder.status.overCapacity",
+      "text": "Перегрузка"
+    },
+    {
+      "key": "servicefinder.status.nearlyFull",
+      "text": "Почти полно"
+    },
+    {
+      "key": "servicefinder.status.fewWorkers",
+      "text": "Не хватает работников"
+    },
+    {
+      "key": "servicefinder.problem.abandoned.title",
+      "text": "{0} из {1}: заброшены"
+    },
+    {
+      "key": "servicefinder.problem.bankrupt.title",
+      "text": "{0} из {1}: закрыты"
+    },
+    {
+      "key": "servicefinder.problem.noRoad.title",
+      "text": "{0} из {1}: нет дороги"
+    },
+    {
+      "key": "servicefinder.problem.flooded.title",
+      "text": "{0} из {1}: затоплены"
+    },
+    {
+      "key": "servicefinder.problem.switchedOff.title",
+      "text": "{0} из {1}: выключены"
+    },
+    {
+      "key": "servicefinder.problem.noWorkers.title",
+      "text": "{0} из {1}: нет работников"
+    },
+    {
+      "key": "servicefinder.problem.overCapacity.title",
+      "text": "{0} из {1}: перегрузка"
+    },
+    {
+      "key": "servicefinder.problem.nearlyFull.title",
+      "text": "{0} из {1}: почти полны"
+    },
+    {
+      "key": "servicefinder.problem.fewWorkers.title",
+      "text": "{0} из {1}: не хватает работников"
+    },
+    {
+      "key": "servicefinder.problem.network.title",
+      "text": "Сеть «{0}»: {1} %"
+    },
+    {
+      "key": "servicefinder.cause.underConstruction",
+      "text": "Строительство идёт."
+    },
+    {
+      "key": "servicefinder.cause.upgrading",
+      "text": "Здание расширяется."
+    },
+    {
+      "key": "servicefinder.cause.vacant",
+      "text": "На этом участке нет здания."
+    },
+    {
+      "key": "servicefinder.cause.abandoned",
+      "text": "Здание не работает."
+    },
+    {
+      "key": "servicefinder.cause.bankrupt",
+      "text": "Город банкрот: игра закрывает службы."
+    },
+    {
+      "key": "servicefinder.cause.noRoad",
+      "text": "Нет доступа к дороге."
+    },
+    {
+      "key": "servicefinder.cause.flooded",
+      "text": "Здание затоплено."
+    },
+    {
+      "key": "servicefinder.cause.switchedOff",
+      "text": "Выключено в инспекторе."
+    },
+    {
+      "key": "servicefinder.cause.noWorkers",
+      "text": "Занято {0} из {1} мест."
+    },
+    {
+      "key": "servicefinder.cause.overCapacity",
+      "text": "{0} пользователей на {1} мест ({2} %)."
+    },
+    {
+      "key": "servicefinder.cause.nearlyFull",
+      "text": "Занято {0} из {1} мест."
+    },
+    {
+      "key": "servicefinder.cause.fewWorkers",
+      "text": "Занято {0} из {1} мест."
+    },
+    {
+      "key": "servicefinder.cause.networkOverloaded",
+      "text": "Спрос выше предложения. Здания в этой сети теряют службу."
+    },
+    {
+      "key": "servicefinder.cause.networkNearLimit",
+      "text": "Сеть почти на пределе."
+    },
+    {
+      "key": "servicefinder.fix.abandoned",
+      "text": "Проверьте энергию, воду и доступ к дороге; при необходимости постройте заново."
+    },
+    {
+      "key": "servicefinder.fix.bankrupt",
+      "text": "Повысьте налоги или сократите расходы, пока не выйдете из долгов."
+    },
+    {
+      "key": "servicefinder.fix.noRoad",
+      "text": "Соедините участок с дорогой."
+    },
+    {
+      "key": "servicefinder.fix.flooded",
+      "text": "Защитите здание или переместите его."
+    },
+    {
+      "key": "servicefinder.fix.switchedOff",
+      "text": "Включите его кнопкой питания в инспекторе."
+    },
+    {
+      "key": "servicefinder.fix.noWorkers",
+      "text": "Рядом мало безработных: зонируйте больше жилья или улучшите транспорт."
+    },
+    {
+      "key": "servicefinder.fix.nearlyFull",
+      "text": "Запланируйте расширение или новое здание."
+    },
+    {
+      "key": "servicefinder.fix.fewWorkers",
+      "text": "Зонируйте больше жилья рядом."
+    },
+    {
+      "key": "servicefinder.fix.networkEnergy",
+      "text": "Постройте ещё одну электростанцию или снизьте потребление."
+    },
+    {
+      "key": "servicefinder.fix.networkWater",
+      "text": "Постройте ещё одну водокачку."
+    },
+    {
+      "key": "servicefinder.fix.networkWaste",
+      "text": "Постройте ещё одну свалку или центр переработки."
+    }
+  ]
+}

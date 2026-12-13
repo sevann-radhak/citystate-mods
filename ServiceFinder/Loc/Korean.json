@@ -1,0 +1,416 @@
+{
+  "entries": [
+    {
+      "key": "servicefinder.meta.translation",
+      "text": "machine"
+    },
+    {
+      "key": "servicefinder.panel.title",
+      "text": "공공 서비스"
+    },
+    {
+      "key": "servicefinder.panel.summary",
+      "text": "건물 {0}개 · 위험 {1}개 · 경고 {2}개"
+    },
+    {
+      "key": "servicefinder.panel.footer",
+      "text": "F6 마커 · F9 패널 · 건물을 클릭해 선택"
+    },
+    {
+      "key": "servicefinder.panel.showingAll",
+      "text": "표시: 모든 서비스"
+    },
+    {
+      "key": "servicefinder.panel.showing",
+      "text": "표시: {0}"
+    },
+    {
+      "key": "servicefinder.panel.clearFilter",
+      "text": "필터 해제"
+    },
+    {
+      "key": "servicefinder.tab.problems",
+      "text": "문제 ({0})"
+    },
+    {
+      "key": "servicefinder.tab.buildings",
+      "text": "건물 ({0})"
+    },
+    {
+      "key": "servicefinder.problems.none",
+      "text": "서비스에 문제가 없습니다."
+    },
+    {
+      "key": "servicefinder.detail.empty",
+      "text": "목록이나 지도에서 건물을 고르면 자세한 정보가 보입니다."
+    },
+    {
+      "key": "servicefinder.detail.users",
+      "text": "이용자"
+    },
+    {
+      "key": "servicefinder.detail.workers",
+      "text": "근로자"
+    },
+    {
+      "key": "servicefinder.detail.funding",
+      "text": "재정 지원"
+    },
+    {
+      "key": "servicefinder.detail.design",
+      "text": "설계"
+    },
+    {
+      "key": "servicefinder.detail.problem",
+      "text": "문제:"
+    },
+    {
+      "key": "servicefinder.detail.solution",
+      "text": "해결책:"
+    },
+    {
+      "key": "servicefinder.detail.noProblem",
+      "text": "문제가 없습니다."
+    },
+    {
+      "key": "servicefinder.detail.noAction",
+      "text": "조치가 필요하지 않습니다."
+    },
+    {
+      "key": "servicefinder.detail.goTo",
+      "text": "건물로 이동"
+    },
+    {
+      "key": "servicefinder.detail.network",
+      "text": "네트워크 {0} %"
+    },
+    {
+      "key": "servicefinder.action.view",
+      "text": "{0} 보기"
+    },
+    {
+      "key": "servicefinder.action.hide",
+      "text": "숨기기"
+    },
+    {
+      "key": "servicefinder.action.go",
+      "text": "이동"
+    },
+    {
+      "key": "servicefinder.card.none",
+      "text": "없음"
+    },
+    {
+      "key": "servicefinder.card.usage",
+      "text": "이용률 {0} %"
+    },
+    {
+      "key": "servicefinder.card.network",
+      "text": "네트워크 {0} %"
+    },
+    {
+      "key": "servicefinder.card.critical",
+      "text": "위험 {0}"
+    },
+    {
+      "key": "servicefinder.card.warning",
+      "text": "경고 {0}"
+    },
+    {
+      "key": "servicefinder.card.ok",
+      "text": "정상"
+    },
+    {
+      "key": "servicefinder.value.ratio",
+      "text": "{0} / {1} ({2} %)"
+    },
+    {
+      "key": "servicefinder.value.workers",
+      "text": "{0} / {1}"
+    },
+    {
+      "key": "servicefinder.value.design",
+      "text": "×{0}"
+    },
+    {
+      "key": "servicefinder.value.noService",
+      "text": "서비스 없음"
+    },
+    {
+      "key": "servicefinder.marker.on",
+      "text": "마커: 켜짐"
+    },
+    {
+      "key": "servicefinder.marker.off",
+      "text": "마커: 꺼짐"
+    },
+    {
+      "key": "servicefinder.toolbar.tooltip",
+      "text": "Service Finder: 공공 서비스"
+    },
+    {
+      "key": "servicefinder.building.name",
+      "text": "{0} #{1}"
+    },
+    {
+      "key": "servicefinder.building.parkFallback",
+      "text": "공원"
+    },
+    {
+      "key": "servicefinder.settings.header",
+      "text": "공공 서비스"
+    },
+    {
+      "key": "servicefinder.settings.markers",
+      "text": "마커 표시 (F6)"
+    },
+    {
+      "key": "servicefinder.settings.labels",
+      "text": "지도에 이름 표시"
+    },
+    {
+      "key": "servicefinder.settings.markerSize",
+      "text": "마커 크기"
+    },
+    {
+      "key": "servicefinder.problem.affects",
+      "text": "건물 {0}개에 영향을 줍니다."
+    },
+    {
+      "key": "servicefinder.fix.overCapacityExpand",
+      "text": "인스펙터에서 확장을 쓰거나 근처에 하나 더 지으세요."
+    },
+    {
+      "key": "servicefinder.fix.overCapacityMax",
+      "text": "이미 최대 크기입니다. 근처에 하나 더 지으세요."
+    },
+    {
+      "key": "servicefinder.fix.fundingSuffix",
+      "text": "재정 지원을 늘리세요 (현재 {0} %)."
+    },
+    {
+      "key": "servicefinder.category.education",
+      "text": "교육"
+    },
+    {
+      "key": "servicefinder.category.health",
+      "text": "보건"
+    },
+    {
+      "key": "servicefinder.category.security",
+      "text": "치안"
+    },
+    {
+      "key": "servicefinder.category.energy",
+      "text": "에너지"
+    },
+    {
+      "key": "servicefinder.category.water",
+      "text": "상수도"
+    },
+    {
+      "key": "servicefinder.category.waste",
+      "text": "폐기물"
+    },
+    {
+      "key": "servicefinder.category.parks",
+      "text": "공원"
+    },
+    {
+      "key": "servicefinder.category.transport",
+      "text": "교통"
+    },
+    {
+      "key": "servicefinder.status.ok",
+      "text": "정상 작동"
+    },
+    {
+      "key": "servicefinder.status.underConstruction",
+      "text": "건설 중"
+    },
+    {
+      "key": "servicefinder.status.upgrading",
+      "text": "확장 중"
+    },
+    {
+      "key": "servicefinder.status.vacant",
+      "text": "빈 부지"
+    },
+    {
+      "key": "servicefinder.status.abandoned",
+      "text": "방치됨"
+    },
+    {
+      "key": "servicefinder.status.bankrupt",
+      "text": "폐쇄됨"
+    },
+    {
+      "key": "servicefinder.status.noRoad",
+      "text": "도로 없음"
+    },
+    {
+      "key": "servicefinder.status.flooded",
+      "text": "침수됨"
+    },
+    {
+      "key": "servicefinder.status.switchedOff",
+      "text": "꺼짐"
+    },
+    {
+      "key": "servicefinder.status.noWorkers",
+      "text": "근로자 없음"
+    },
+    {
+      "key": "servicefinder.status.overCapacity",
+      "text": "수용 초과"
+    },
+    {
+      "key": "servicefinder.status.nearlyFull",
+      "text": "거의 가득 참"
+    },
+    {
+      "key": "servicefinder.status.fewWorkers",
+      "text": "근로자 부족"
+    },
+    {
+      "key": "servicefinder.problem.abandoned.title",
+      "text": "{1}: {0}개 방치됨"
+    },
+    {
+      "key": "servicefinder.problem.bankrupt.title",
+      "text": "{1}: {0}개 폐쇄됨"
+    },
+    {
+      "key": "servicefinder.problem.noRoad.title",
+      "text": "{1}: {0}개 도로 없음"
+    },
+    {
+      "key": "servicefinder.problem.flooded.title",
+      "text": "{1}: {0}개 침수됨"
+    },
+    {
+      "key": "servicefinder.problem.switchedOff.title",
+      "text": "{1}: {0}개 꺼짐"
+    },
+    {
+      "key": "servicefinder.problem.noWorkers.title",
+      "text": "{1}: {0}개 근로자 없음"
+    },
+    {
+      "key": "servicefinder.problem.overCapacity.title",
+      "text": "{1}: {0}개 수용 초과"
+    },
+    {
+      "key": "servicefinder.problem.nearlyFull.title",
+      "text": "{1}: {0}개 거의 가득 참"
+    },
+    {
+      "key": "servicefinder.problem.fewWorkers.title",
+      "text": "{1}: {0}개 근로자 부족"
+    },
+    {
+      "key": "servicefinder.problem.network.title",
+      "text": "{0} 네트워크 {1} %"
+    },
+    {
+      "key": "servicefinder.cause.underConstruction",
+      "text": "공사가 진행 중입니다."
+    },
+    {
+      "key": "servicefinder.cause.upgrading",
+      "text": "건물을 확장하고 있습니다."
+    },
+    {
+      "key": "servicefinder.cause.vacant",
+      "text": "이 부지에는 건물이 없습니다."
+    },
+    {
+      "key": "servicefinder.cause.abandoned",
+      "text": "건물이 작동하지 않습니다."
+    },
+    {
+      "key": "servicefinder.cause.bankrupt",
+      "text": "도시가 파산했습니다. 게임이 서비스를 닫습니다."
+    },
+    {
+      "key": "servicefinder.cause.noRoad",
+      "text": "도로에 연결되어 있지 않습니다."
+    },
+    {
+      "key": "servicefinder.cause.flooded",
+      "text": "건물이 침수되었습니다."
+    },
+    {
+      "key": "servicefinder.cause.switchedOff",
+      "text": "인스펙터에서 꺼져 있습니다."
+    },
+    {
+      "key": "servicefinder.cause.noWorkers",
+      "text": "{1}자리 중 {0}자리가 찼습니다."
+    },
+    {
+      "key": "servicefinder.cause.overCapacity",
+      "text": "{1}자리에 {0}명 이용 ({2} %)."
+    },
+    {
+      "key": "servicefinder.cause.nearlyFull",
+      "text": "{1}자리 중 {0}자리를 사용 중입니다."
+    },
+    {
+      "key": "servicefinder.cause.fewWorkers",
+      "text": "{1}자리 중 {0}자리가 찼습니다."
+    },
+    {
+      "key": "servicefinder.cause.networkOverloaded",
+      "text": "수요가 공급보다 많습니다. 이 네트워크의 건물은 서비스를 잃습니다."
+    },
+    {
+      "key": "servicefinder.cause.networkNearLimit",
+      "text": "네트워크가 한계에 가까워졌습니다."
+    },
+    {
+      "key": "servicefinder.fix.abandoned",
+      "text": "전력, 수도, 도로 연결을 확인하세요. 필요하면 다시 지으세요."
+    },
+    {
+      "key": "servicefinder.fix.bankrupt",
+      "text": "빚을 갚을 때까지 세금을 올리거나 지출을 줄이세요."
+    },
+    {
+      "key": "servicefinder.fix.noRoad",
+      "text": "부지를 도로에 연결하세요."
+    },
+    {
+      "key": "servicefinder.fix.flooded",
+      "text": "건물을 보호하거나 옮기세요."
+    },
+    {
+      "key": "servicefinder.fix.switchedOff",
+      "text": "인스펙터의 전원 버튼으로 켜세요."
+    },
+    {
+      "key": "servicefinder.fix.noWorkers",
+      "text": "근처에 실업자가 적습니다. 주거지를 늘리거나 교통을 개선하세요."
+    },
+    {
+      "key": "servicefinder.fix.nearlyFull",
+      "text": "확장하거나 새 건물을 계획하세요."
+    },
+    {
+      "key": "servicefinder.fix.fewWorkers",
+      "text": "근처에 주거지를 더 지정하세요."
+    },
+    {
+      "key": "servicefinder.fix.networkEnergy",
+      "text": "발전소를 하나 더 짓거나 소비를 줄이세요."
+    },
+    {
+      "key": "servicefinder.fix.networkWater",
+      "text": "정수 펌프를 하나 더 지으세요."
+    },
+    {
+      "key": "servicefinder.fix.networkWaste",
+      "text": "매립지나 재활용 센터를 하나 더 지으세요."
+    }
+  ]
+}

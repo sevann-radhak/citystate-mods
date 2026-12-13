@@ -1,5 +1,5 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <!-- Service Finder code mod. Build on Windows:  dotnet build -c Release -p:Deploy=true
+  <!-- Service Finder v3 code mod. Build on Windows:  dotnet build -c Release -p:Deploy=true
        Other Steam library:  add -p:GameDir="D:\SteamLibrary\steamapps\common\Citystate Metropolis" -->
   <PropertyGroup>
     <TargetFramework>netstandard2.1</TargetFramework>
@@ -7,12 +7,19 @@
     <AssemblyName>ServiceFinder</AssemblyName>
     <RootNamespace>ServiceFinder</RootNamespace>
     <Nullable>disable</Nullable>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
     <GameDir Condition="'$(GameDir)' == ''">C:\Program Files (x86)\Steam\steamapps\common\Citystate Metropolis</GameDir>
     <ManagedDir Condition="'$(ManagedDir)' == ''">$(GameDir)\Citystate Metropolis_Data\Managed</ManagedDir>
     <ModFolder>$(USERPROFILE)\AppData\LocalLow\Andy Sztark\Citystate Metropolis\Mods\Service Finder</ModFolder>
     <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
     <GenerateDependencyFile>false</GenerateDependencyFile>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
   </PropertyGroup>
+
+  <!-- Only src/ is compiled. The test project links src/Core directly. -->
+  <ItemGroup>
+    <Compile Include="src/**/*.cs" />
+  </ItemGroup>
 
   <!-- Game and Unity assemblies: referenced only, never copied next to the mod -->
   <ItemGroup>
@@ -25,10 +32,15 @@
     <Error Text="Game assemblies not found in $(ManagedDir). Pass -p:GameDir=&quot;...\Citystate Metropolis&quot;." />
   </Target>
 
+  <!-- Deploy: DLL, icon and the Loc folder go to the game's Mods folder. -->
   <Target Name="Deploy" AfterTargets="Build" Condition="'$(Deploy)' == 'true'">
-    <MakeDir Directories="$(ModFolder)" />
+    <ItemGroup>
+      <LocFiles Include="Loc\*.json" />
+    </ItemGroup>
+    <MakeDir Directories="$(ModFolder);$(ModFolder)\Loc" />
     <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(ModFolder)" />
     <Copy SourceFiles="icon.png" DestinationFolder="$(ModFolder)" Condition="Exists('icon.png')" />
+    <Copy SourceFiles="@(LocFiles)" DestinationFolder="$(ModFolder)\Loc" />
     <Message Importance="High" Text="Deployed to $(ModFolder): code mods load at the next launch." />
   </Target>
 </Project>

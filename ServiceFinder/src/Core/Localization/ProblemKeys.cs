@@ -1,0 +1,67 @@
+using ServiceFinder.src.Core.Domain;
+
+namespace ServiceFinder.src.Core.Localization
+{
+    /// <summary>Maps each <see cref="ProblemId"/> and <see cref="Category"/> to its text keys.</summary>
+    public static class ProblemKeys
+    {
+        private const string Prefix = "servicefinder.";
+
+        /// <summary>Short label of a building's status, e.g. "Over capacity".</summary>
+        public static string Status(ProblemId problem)
+        {
+            return Build("status", problem);
+        }
+
+        /// <summary>Title of a problem card. Building titles take the count and the category name.</summary>
+        public static string Title(ProblemId problem)
+        {
+            return IsNetwork(problem) ? Prefix + "problem.network.title" : Build("problem", problem) + ".title";
+        }
+
+        /// <summary>Cause line. Takes the numbers from <see cref="Diagnosis.Args"/>.</summary>
+        public static string Cause(ProblemId problem)
+        {
+            return Build("cause", problem);
+        }
+
+        /// <summary>Fix line for a building problem. Over capacity has two variants; see TextKeys.</summary>
+        public static string Fix(ProblemId problem)
+        {
+            return Build("fix", problem);
+        }
+
+        /// <summary>Fix line for a utility network, by its category.</summary>
+        public static string NetworkFix(Category category)
+        {
+            return category switch
+            {
+                Category.Energy => Prefix + "fix.networkEnergy",
+                Category.Water => Prefix + "fix.networkWater",
+                _ => Prefix + "fix.networkWaste",
+            };
+        }
+
+        /// <summary>Key of a category name, e.g. servicefinder.category.education.</summary>
+        public static string CategoryName(Category category)
+        {
+            return TextKeys.CategoryPrefix + category.Key();
+        }
+
+        public static bool IsNetwork(ProblemId problem)
+        {
+            return problem is ProblemId.NetworkOverloaded or ProblemId.NetworkNearLimit;
+        }
+
+        private static string Build(string group, ProblemId problem)
+        {
+            string name = problem == ProblemId.None ? "ok" : Camel(problem.ToString());
+            return Prefix + group + "." + name;
+        }
+
+        private static string Camel(string pascal)
+        {
+            return char.ToLowerInvariant(pascal[0]) + pascal[1..];
+        }
+    }
+}

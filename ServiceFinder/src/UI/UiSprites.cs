@@ -1,23 +1,23 @@
 using System;
 using UnityEngine;
 
-namespace ServiceFinder
+namespace ServiceFinder.src.UI
 {
     // Round and tree sprites made in code, so the mod needs no image files except icon.png.
     public static class UiSprites
     {
-        private static Sprite _disc, _ring, _tree;
+        private static Sprite disc, ring, tree;
 
         public static Sprite Disc
         {
             get
             {
-                if (_disc == null)
+                if (disc == null)
                 {
-                    _disc = Make(64, (x, y) => Mathf.Clamp01((0.97f - Mathf.Sqrt((x * x) + (y * y))) * 40f));
+                    disc = Make(64, (x, y) => Mathf.Clamp01((0.97f - Mathf.Sqrt((x * x) + (y * y))) * 40f));
                 }
 
-                return _disc;
+                return disc;
             }
         }
 
@@ -25,16 +25,15 @@ namespace ServiceFinder
         {
             get
             {
-                if (_ring == null)
+                if (ring == null)
                 {
-                    _ring = Make(64, (x, y) =>
+                    ring = Make(64, (x, y) =>
                     {
                         float r = Mathf.Sqrt((x * x) + (y * y));
                         return Mathf.Clamp01((0.97f - r) * 40f) * Mathf.Clamp01((r - 0.78f) * 40f);
                     });
                 }
-
-                return _ring;
+                return ring;
             }
         }
 
@@ -43,9 +42,9 @@ namespace ServiceFinder
         {
             get
             {
-                if (_tree == null)
+                if (tree == null)
                 {
-                    _tree = Make(64, (x, y) =>
+                    tree = Make(64, (x, y) =>
                     {
                         float dy = y - 0.2f;
                         float crown = Mathf.Clamp01((0.62f - Mathf.Sqrt((x * x) + (dy * dy))) * 40f);
@@ -53,8 +52,7 @@ namespace ServiceFinder
                         return Mathf.Max(crown, trunk);
                     });
                 }
-
-                return _tree;
+                return tree;
             }
         }
 
@@ -66,9 +64,7 @@ namespace ServiceFinder
                 wrapMode = TextureWrapMode.Clamp,
                 filterMode = FilterMode.Bilinear
             };
-
             Color32[] px = new Color32[size * size];
-
             for (int py = 0; py < size; py++)
             {
                 for (int px0 = 0; px0 < size; px0++)
@@ -79,10 +75,8 @@ namespace ServiceFinder
                     px[(py * size) + px0] = new Color32(255, 255, 255, (byte)(a * 255f));
                 }
             }
-
             tex.SetPixels32(px);
             tex.Apply();
-
             return Sprite.Create(tex, new Rect(0, 0, size, size), new Vector2(0.5f, 0.5f), 100f);
         }
     }
