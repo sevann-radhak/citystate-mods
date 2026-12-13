@@ -47,6 +47,11 @@ namespace ServiceFinder.Tests
             keys.Add(ProblemKeys.Cause(ProblemId.OverCapacity));
             keys.Add(ProblemKeys.Cause(ProblemId.NetworkOverloaded));
             keys.Add(ProblemKeys.Cause(ProblemId.NetworkNearLimit));
+
+            foreach (FieldInfo field in typeof(CoverageKeys).GetFields(BindingFlags.Public | BindingFlags.Static))
+            {
+                keys.Add((string)field.GetValue(null));
+            }
             return keys;
         }
 

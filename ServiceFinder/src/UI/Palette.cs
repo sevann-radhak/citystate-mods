@@ -40,6 +40,10 @@ namespace ServiceFinder.src.UI
         public static readonly Color Green = new(0.43f, 0.87f, 0.42f);
         public static readonly Color Blue = new(0.35f, 0.6f, 1f);
 
+        /// <summary>Red and gold of the game's status colours on the map. The fixed colours are the fallback.</summary>
+        public static Color MapRed => ColorManager._ != null ? ColorManager._.lightRedSG : Red;
+        public static Color MapGold => ColorManager._ != null ? ColorManager._.lightGoldSG : Gold;
+
         /// <summary>The game's own colour of the service type, with a fallback when the game has none.</summary>
         public static Color ForCategory(Category category)
         {

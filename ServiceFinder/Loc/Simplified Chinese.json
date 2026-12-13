@@ -411,6 +411,90 @@
     {
       "key": "servicefinder.fix.networkWaste",
       "text": "再建一座垃圾填埋场或回收中心。"
+    },
+    {
+      "key": "servicefinder.coverage.uncovered.homes.title",
+      "text": "{0} 户住宅没有{1}"
+    },
+    {
+      "key": "servicefinder.coverage.uncovered.businesses.title",
+      "text": "{0} 家商户没有{1}"
+    },
+    {
+      "key": "servicefinder.coverage.uncovered.cause",
+      "text": "城市中没有正在运行的此类建筑。"
+    },
+    {
+      "key": "servicefinder.coverage.uncovered.fix",
+      "text": "在标记区域附近建造一座，或重新开放一座已关闭的。"
+    },
+    {
+      "key": "servicefinder.coverage.far.homes.title",
+      "text": "{0} 户住宅距离{1}较远（超过 400 米）"
+    },
+    {
+      "key": "servicefinder.coverage.far.businesses.title",
+      "text": "{0} 家商户距离{1}较远（超过 400 米）"
+    },
+    {
+      "key": "servicefinder.coverage.far.cause",
+      "text": "其分配的建筑距离超过 400 米。"
+    },
+    {
+      "key": "servicefinder.coverage.far.fix",
+      "text": "再建造一座离它们更近的。"
+    },
+    {
+      "key": "servicefinder.action.showOnMap",
+      "text": "在地图上显示"
+    },
+    {
+      "key": "servicefinder.action.hideOnMap",
+      "text": "从地图上隐藏"
+    },
+    {
+      "key": "servicefinder.rings.toggle",
+      "text": "400 米范围圈"
+    },
+    {
+      "key": "servicefinder.rings.tooltip",
+      "text": "400 米以内，距离不会影响建筑。更远则会。这不是硬性限制。"
+    },
+    {
+      "key": "servicefinder.settings.rings",
+      "text": "显示 400 米范围圈"
+    },
+    {
+      "key": "servicefinder.detail.served",
+      "text": "服务的地块"
+    },
+    {
+      "key": "servicefinder.detail.servedUsers",
+      "text": "他们的用户"
+    },
+    {
+      "key": "servicefinder.detail.averageDistance",
+      "text": "平均距离"
+    },
+    {
+      "key": "servicefinder.detail.farthest",
+      "text": "最远"
+    },
+    {
+      "key": "servicefinder.detail.beyond",
+      "text": "超过 400 米"
+    },
+    {
+      "key": "servicefinder.detail.cityWide",
+      "text": "全市网络：没有服务范围。"
+    },
+    {
+      "key": "servicefinder.detail.moreLots",
+      "text": "（另有 {0} 个未绘制）"
+    },
+    {
+      "key": "servicefinder.value.meters",
+      "text": "{0} 米"
     }
   ]
 }

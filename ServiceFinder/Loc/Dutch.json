@@ -411,6 +411,90 @@
     {
       "key": "servicefinder.fix.networkWaste",
       "text": "Bouw nog een stortplaats of recyclingcentrum."
+    },
+    {
+      "key": "servicefinder.coverage.uncovered.homes.title",
+      "text": "{0} woningen zonder {1}"
+    },
+    {
+      "key": "servicefinder.coverage.uncovered.businesses.title",
+      "text": "{0} bedrijven zonder {1}"
+    },
+    {
+      "key": "servicefinder.coverage.uncovered.cause",
+      "text": "Er werkt geen gebouw van dit type in de stad."
+    },
+    {
+      "key": "servicefinder.coverage.uncovered.fix",
+      "text": "Bouw er een in de buurt van het gemarkeerde gebied, of open een gesloten gebouw weer."
+    },
+    {
+      "key": "servicefinder.coverage.far.homes.title",
+      "text": "{0} woningen ver van {1} (meer dan 400 m)"
+    },
+    {
+      "key": "servicefinder.coverage.far.businesses.title",
+      "text": "{0} bedrijven ver van {1} (meer dan 400 m)"
+    },
+    {
+      "key": "servicefinder.coverage.far.cause",
+      "text": "Hun toegewezen gebouw staat meer dan 400 m weg."
+    },
+    {
+      "key": "servicefinder.coverage.far.fix",
+      "text": "Bouw er een andere, dichter bij hen."
+    },
+    {
+      "key": "servicefinder.action.showOnMap",
+      "text": "Toon op de kaart"
+    },
+    {
+      "key": "servicefinder.action.hideOnMap",
+      "text": "Verberg van de kaart"
+    },
+    {
+      "key": "servicefinder.rings.toggle",
+      "text": "Cirkels van 400 m"
+    },
+    {
+      "key": "servicefinder.rings.tooltip",
+      "text": "Tot 400 m telt de afstand niet mee voor een gebouw. Verder wel. Het is geen harde grens."
+    },
+    {
+      "key": "servicefinder.settings.rings",
+      "text": "Cirkels van 400 m tonen"
+    },
+    {
+      "key": "servicefinder.detail.served",
+      "text": "Bediende percelen"
+    },
+    {
+      "key": "servicefinder.detail.servedUsers",
+      "text": "Hun gebruikers"
+    },
+    {
+      "key": "servicefinder.detail.averageDistance",
+      "text": "Gemiddelde afstand"
+    },
+    {
+      "key": "servicefinder.detail.farthest",
+      "text": "Verst weg"
+    },
+    {
+      "key": "servicefinder.detail.beyond",
+      "text": "Meer dan 400 m"
+    },
+    {
+      "key": "servicefinder.detail.cityWide",
+      "text": "Stadsbreed netwerk: geen servicegebied."
+    },
+    {
+      "key": "servicefinder.detail.moreLots",
+      "text": "(+{0} niet getekend)"
+    },
+    {
+      "key": "servicefinder.value.meters",
+      "text": "{0} m"
     }
   ]
 }

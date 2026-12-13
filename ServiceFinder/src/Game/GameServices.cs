@@ -1,3 +1,4 @@
+using ServiceFinder.src.Core.Coverage;
 using ServiceFinder.src.Core.Domain;
 using ServiceFinder.src.UI;
 using UnityEngine;
@@ -25,6 +26,32 @@ namespace ServiceFinder.src.Game
             {
                 Census._.ShowLotData(lot);
             }
+        }
+
+        /// <summary>Moves the game camera to a point in the world, keeping the zoom.</summary>
+        public static void MoveTo(float x, float y, float z)
+        {
+            Metropolis_Camera._?.MoveCameraTo(new Vector3(x, y, z), keepZoom: true);
+        }
+
+        /// <summary>The game's own name of a coverage service, e.g. "Elementary School". Falls back to the enum name.</summary>
+        public static string NameOf(CoverageService service)
+        {
+            string fallback = service.ToString();
+            ServiceType type = ServiceTypes.ToServiceType(service);
+            if (Loc._ == null || EstateUtils.serviceTypeData == null || (int)type >= EstateUtils.serviceTypeData.Length)
+            {
+                return fallback;
+            }
+
+            string key = EstateUtils.serviceTypeData[(int)type].locKey;
+            if (string.IsNullOrEmpty(key))
+            {
+                return fallback;
+            }
+
+            string text = Loc._.Text(key);
+            return string.IsNullOrEmpty(text) || text == "'" + key + "'" ? fallback : text;
         }
 
         /// <summary>The game's own colour of a category. Null when the game data is not ready.</summary>

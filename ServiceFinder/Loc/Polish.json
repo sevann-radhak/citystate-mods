@@ -411,6 +411,90 @@
     {
       "key": "servicefinder.fix.networkWaste",
       "text": "Zbuduj kolejne wysypisko lub centrum recyklingu."
+    },
+    {
+      "key": "servicefinder.coverage.uncovered.homes.title",
+      "text": "{0} domów bez usługi: {1}"
+    },
+    {
+      "key": "servicefinder.coverage.uncovered.businesses.title",
+      "text": "{0} firm bez usługi: {1}"
+    },
+    {
+      "key": "servicefinder.coverage.uncovered.cause",
+      "text": "Żaden budynek tego typu nie działa w mieście."
+    },
+    {
+      "key": "servicefinder.coverage.uncovered.fix",
+      "text": "Zbuduj jeden w pobliżu zaznaczonego obszaru albo otwórz ponownie zamknięty."
+    },
+    {
+      "key": "servicefinder.coverage.far.homes.title",
+      "text": "{0} domów daleko od: {1} (ponad 400 m)"
+    },
+    {
+      "key": "servicefinder.coverage.far.businesses.title",
+      "text": "{0} firm daleko od: {1} (ponad 400 m)"
+    },
+    {
+      "key": "servicefinder.coverage.far.cause",
+      "text": "Przypisany im budynek jest oddalony o ponad 400 m."
+    },
+    {
+      "key": "servicefinder.coverage.far.fix",
+      "text": "Zbuduj kolejny, bliżej nich."
+    },
+    {
+      "key": "servicefinder.action.showOnMap",
+      "text": "Pokaż na mapie"
+    },
+    {
+      "key": "servicefinder.action.hideOnMap",
+      "text": "Ukryj na mapie"
+    },
+    {
+      "key": "servicefinder.rings.toggle",
+      "text": "Okręgi 400 m"
+    },
+    {
+      "key": "servicefinder.rings.tooltip",
+      "text": "Do 400 m odległość nie obciąża budynku. Dalej — obciąża. To nie jest twarde ograniczenie."
+    },
+    {
+      "key": "servicefinder.settings.rings",
+      "text": "Pokaż okręgi 400 m"
+    },
+    {
+      "key": "servicefinder.detail.served",
+      "text": "Obsłużone działki"
+    },
+    {
+      "key": "servicefinder.detail.servedUsers",
+      "text": "Ich użytkownicy"
+    },
+    {
+      "key": "servicefinder.detail.averageDistance",
+      "text": "Średnia odległość"
+    },
+    {
+      "key": "servicefinder.detail.farthest",
+      "text": "Najdalszy"
+    },
+    {
+      "key": "servicefinder.detail.beyond",
+      "text": "Ponad 400 m"
+    },
+    {
+      "key": "servicefinder.detail.cityWide",
+      "text": "Sieć miejska: bez obszaru obsługi."
+    },
+    {
+      "key": "servicefinder.detail.moreLots",
+      "text": "(+{0} nie narysowano)"
+    },
+    {
+      "key": "servicefinder.value.meters",
+      "text": "{0} m"
     }
   ]
 }

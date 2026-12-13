@@ -1,4 +1,5 @@
 using ServiceFinder.src.Core.Analysis;
+using ServiceFinder.src.Core.Coverage;
 using ServiceFinder.src.Core.Domain;
 using ServiceFinder.src.Core.Localization;
 using ServiceFinder.src.Core.Rules;
@@ -9,7 +10,7 @@ using System.IO;
 using System.Linq;
 using UnityEngine;
 
-// Service Finder v3 for Citystate Metropolis.
+// Service Finder v4 for Citystate Metropolis (v3 plus service coverage).
 // Composition root: creates the parts and wires them. The rules live in Core, the game access in Game,
 // and the windows in UI. See docs/SPEC-v3-localization.md.
 namespace ServiceFinder.src
@@ -23,6 +24,7 @@ namespace ServiceFinder.src
             public bool showMarkers;         // Off by default: the map starts clean.
             public bool showLabels = true;
             public float markerScale = 1f;   // 0.6 .. 1.6
+            public bool showRings;           // 400 m reference rings. Off by default.
         }
 
         private const int SettingsSchema = 3;
@@ -37,11 +39,15 @@ namespace ServiceFinder.src
         private readonly CityAnalyzer analyzer = new(DiagnosisEngine.Default);
         private readonly MapMarkers map = new();
         private readonly ServicePanel panel = new();
+        private readonly CoverageOverlay overlay = new();
         private TextFormatter formatter;
         private ProblemTexts texts;
+        private CoverageTexts coverageTexts;
         private CityReport report = Empty();
         private Category? filter;
         private int selectedLot = -1;
+        private bool catchmentHidden;   // F6 off hides the service area; the next selection or F6 on shows it again
+        private string activeGapKey;    // The coverage card whose lots are drawn on the map, if any
 
         private bool cityReady;
         private bool dirty;
@@ -53,6 +59,9 @@ namespace ServiceFinder.src
         int IPanelHost.SelectedLot => selectedLot;
         ProblemTexts IPanelHost.Texts => texts;
         TextFormatter IPanelHost.Text => formatter;
+        CoverageTexts IPanelHost.CoverageTexts => coverageTexts;
+        string IPanelHost.ActiveGapKey => activeGapKey;
+        bool IPanelHost.ShowRings => settings != null && settings.showRings;
 
         Sprite IPanelHost.IconFor(Category category)
         {
@@ -79,6 +88,7 @@ namespace ServiceFinder.src
 
             formatter = new TextFormatter(new GameTextSource(), key => LogWarning("Missing text key: " + key));
             texts = new ProblemTexts(formatter);
+            coverageTexts = new CoverageTexts(formatter, GameServices.NameOf);
 
             // The game raises this event when the player changes the language: texts refresh at once.
             Loc.OnLanguageChanged += ApplyLanguage;
@@ -94,8 +104,11 @@ namespace ServiceFinder.src
             cityReady = false;
             selectedLot = -1;
             filter = null;
+            activeGapKey = null;
+            catchmentHidden = false;
             ApplyLanguage();
-            map.Create(lot => Select(lot, true), GameServices.IconFor);
+            map.Create(OnMarkerClicked, GameServices.IconFor);
+            overlay.Create();
             GameObject host = new("Service Finder");
             _ = host.AddComponent<ServiceFinderRunner>();
             string iconPath = Path.Combine(Folder, "icon.png");
@@ -114,8 +127,11 @@ namespace ServiceFinder.src
             cityReady = false;
             panel.Close();
             map.Destroy();
+            overlay.Destroy();
             selectedLot = -1;
             filter = null;
+            activeGapKey = null;
+            catchmentHidden = false;
         }
 
         public override void OnSettingsUI(SGModSettingsUI ui)
@@ -124,6 +140,7 @@ namespace ServiceFinder.src
             _ = ui.AddToggle(formatter.Get(TextKeys.SettingsMarkers), settings.showMarkers, on => { settings.showMarkers = on; Changed(); });
             _ = ui.AddToggle(formatter.Get(TextKeys.SettingsLabels), settings.showLabels, on => { settings.showLabels = on; Changed(); });
             _ = ui.AddSlider(formatter.Get(TextKeys.SettingsMarkerSize), 0.6f, 1.6f, settings.markerScale, v => { settings.markerScale = v; Changed(); });
+            _ = ui.AddToggle(formatter.Get(TextKeys.SettingsRings), settings.showRings, on => { settings.showRings = on; Changed(); });
         }
 
         /// <summary>Called every frame by the runner: keys, then the throttled scan.</summary>
@@ -137,6 +154,7 @@ namespace ServiceFinder.src
             if (markersKey.Down)
             {
                 settings.showMarkers = !settings.showMarkers;
+                catchmentHidden = !settings.showMarkers;
                 Changed();
                 SGModAPI.Notify(formatter.Get(settings.showMarkers ? TextKeys.MarkerOn : TextKeys.MarkerOff));
             }
@@ -182,10 +200,55 @@ namespace ServiceFinder.src
             Redraw();
         }
 
-        /// <summary>From the list, the map or the "Go" button. Fly = move the camera and open the game's inspector.</summary>
+        /// <summary>From the list or the "Go" button. Fly = move the camera and open the game's inspector.
+        /// The row that is already selected clears the selection; "Go" always flies.</summary>
         void IPanelHost.Select(int lotIndex, bool fly)
         {
+            if (!fly && lotIndex == selectedLot)
+            {
+                ClearSelection();
+                return;
+            }
+
             Select(lotIndex, fly);
+        }
+
+        Catchment IPanelHost.CatchmentOf(BuildingReport report)
+        {
+            return CatchmentOf(report);
+        }
+
+        void IPanelHost.ToggleGap(ServiceCoverage coverage)
+        {
+            if (coverage == null)
+            {
+                return;
+            }
+
+            if (activeGapKey == coverage.Key)
+            {
+                activeGapKey = null;
+            }
+            else
+            {
+                activeGapKey = coverage.Key;
+                GameServices.MoveTo(coverage.CentroidX, coverage.CentroidY, coverage.CentroidZ);
+            }
+            Redraw();
+        }
+
+        void IPanelHost.ToggleRings()
+        {
+            settings.showRings = !settings.showRings;
+            Changed();
+        }
+
+        /// <summary>The panel is closed: forget the active card and the selection, and redraw once.</summary>
+        void IPanelHost.PanelClosed()
+        {
+            activeGapKey = null;
+            selectedLot = -1;
+            Redraw();
         }
 
         // ---- Internals ----
@@ -198,7 +261,8 @@ namespace ServiceFinder.src
 
         private void Scan()
         {
-            report = analyzer.Analyze(reader.ReadBuildings(), reader.ReadCity());
+            CityState city = reader.ReadCity();
+            report = analyzer.Analyze(reader.ReadBuildings(), city, reader.ReadLotNeeds());
             if (selectedLot >= 0 && !report.Buildings.Any(b => b.Snapshot.LotIndex == selectedLot))
             {
                 selectedLot = -1;
@@ -208,6 +272,7 @@ namespace ServiceFinder.src
         private void Select(int lotIndex, bool fly)
         {
             selectedLot = lotIndex;
+            catchmentHidden = false;
             if (fly)
             {
                 BuildingReport target = report.Buildings.FirstOrDefault(b => b.Snapshot.LotIndex == lotIndex);
@@ -219,6 +284,24 @@ namespace ServiceFinder.src
             Redraw();
         }
 
+        private void ClearSelection()
+        {
+            selectedLot = -1;
+            Redraw();
+        }
+
+        /// <summary>Map click: the selected marker clears the selection, another one selects it and flies there.</summary>
+        private void OnMarkerClicked(int lotIndex)
+        {
+            if (lotIndex == selectedLot)
+            {
+                ClearSelection();
+                return;
+            }
+
+            Select(lotIndex, true);
+        }
+
         private void Changed()
         {
             SGModSettings.Save(this, settings);
@@ -228,10 +311,67 @@ namespace ServiceFinder.src
         private void Redraw()
         {
             map.Rebuild(report.Buildings, texts, filter, settings.showMarkers, selectedLot);
+            RedrawOverlay();
             if (panel.IsOpen)
             {
                 panel.Refresh();
             }
+        }
+
+        /// <summary>Service area, coverage card and rings, from the current report, filter and settings.</summary>
+        private void RedrawOverlay()
+        {
+            BuildingReport selected = selectedLot >= 0
+                ? report.Buildings.FirstOrDefault(b => b.Snapshot.LotIndex == selectedLot)
+                : null;
+            if (selected != null && !catchmentHidden && selected.Snapshot.Service.HasValue && PassesFilter(selected))
+            {
+                overlay.ShowCatchment(selected, CatchmentOf(selected));
+            }
+            else
+            {
+                overlay.ClearCatchment();
+            }
+
+            ServiceCoverage gap = null;
+            if (activeGapKey != null)
+            {
+                gap = PanelQueries.CoverageFor(report, filter).FirstOrDefault(c => c.Key == activeGapKey);
+                if (gap == null)
+                {
+                    activeGapKey = null;   // Gone from the report, or hidden by the filter: forget it.
+                }
+            }
+            if (gap != null)
+            {
+                overlay.ShowGap(gap);
+            }
+            else
+            {
+                overlay.ClearGap();
+            }
+
+            if (settings.showRings)
+            {
+                overlay.ShowRings(report.Buildings.Where(b => b.Snapshot.IsBuilt && b.IsOpen
+                    && b.Snapshot.Service.HasValue && PassesFilter(b)));
+            }
+            else
+            {
+                overlay.ClearRings();
+            }
+        }
+
+        private Catchment CatchmentOf(BuildingReport building)
+        {
+            return !building.Snapshot.Service.HasValue
+                ? null
+                : Catchment.Of(report.LotNeeds, building.Snapshot.LotIndex, building.Snapshot.Service.Value);
+        }
+
+        private bool PassesFilter(BuildingReport building)
+        {
+            return !filter.HasValue || building.Category == filter.Value;
         }
 
         /// <summary>Game language changed: new culture and texts, no rescan needed.</summary>

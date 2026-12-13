@@ -407,6 +407,90 @@
     {
       "key": "servicefinder.fix.networkWaste",
       "text": "Construye otro vertedero o centro de reciclaje."
+    },
+    {
+      "key": "servicefinder.coverage.uncovered.homes.title",
+      "text": "{0} viviendas sin {1}"
+    },
+    {
+      "key": "servicefinder.coverage.uncovered.businesses.title",
+      "text": "{0} comercios sin {1}"
+    },
+    {
+      "key": "servicefinder.coverage.uncovered.cause",
+      "text": "Ningún edificio de este tipo funciona en la ciudad."
+    },
+    {
+      "key": "servicefinder.coverage.uncovered.fix",
+      "text": "Construye uno cerca de la zona marcada, o reabre uno cerrado."
+    },
+    {
+      "key": "servicefinder.coverage.far.homes.title",
+      "text": "{0} viviendas lejos de {1} (más de 400 m)"
+    },
+    {
+      "key": "servicefinder.coverage.far.businesses.title",
+      "text": "{0} comercios lejos de {1} (más de 400 m)"
+    },
+    {
+      "key": "servicefinder.coverage.far.cause",
+      "text": "Su edificio asignado está a más de 400 m."
+    },
+    {
+      "key": "servicefinder.coverage.far.fix",
+      "text": "Construye otro más cerca de ellas."
+    },
+    {
+      "key": "servicefinder.action.showOnMap",
+      "text": "Ver en el mapa"
+    },
+    {
+      "key": "servicefinder.action.hideOnMap",
+      "text": "Quitar del mapa"
+    },
+    {
+      "key": "servicefinder.rings.toggle",
+      "text": "Anillos de 400 m"
+    },
+    {
+      "key": "servicefinder.rings.tooltip",
+      "text": "Hasta 400 m la distancia no penaliza. Más lejos, sí. No es un límite."
+    },
+    {
+      "key": "servicefinder.settings.rings",
+      "text": "Mostrar anillos de 400 m"
+    },
+    {
+      "key": "servicefinder.detail.served",
+      "text": "Lotes atendidos"
+    },
+    {
+      "key": "servicefinder.detail.servedUsers",
+      "text": "Sus usuarios"
+    },
+    {
+      "key": "servicefinder.detail.averageDistance",
+      "text": "Distancia media"
+    },
+    {
+      "key": "servicefinder.detail.farthest",
+      "text": "El más lejano"
+    },
+    {
+      "key": "servicefinder.detail.beyond",
+      "text": "A más de 400 m"
+    },
+    {
+      "key": "servicefinder.detail.cityWide",
+      "text": "Red de toda la ciudad: sin zona de servicio."
+    },
+    {
+      "key": "servicefinder.detail.moreLots",
+      "text": "(+{0} sin dibujar)"
+    },
+    {
+      "key": "servicefinder.value.meters",
+      "text": "{0} m"
     }
   ]
 }

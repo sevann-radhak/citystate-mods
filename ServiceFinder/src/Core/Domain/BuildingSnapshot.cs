@@ -1,3 +1,5 @@
+using ServiceFinder.src.Core.Coverage;
+
 namespace ServiceFinder.src.Core.Domain
 {
     /// <summary>
@@ -44,6 +46,9 @@ namespace ServiceFinder.src.Core.Domain
 
         /// <summary>Checks that found flooding. Five or more means flooded.</summary>
         public int FloodChecks { get; init; }
+
+        /// <summary>Service area of the building. Null when it has none (utilities, prisons, parks).</summary>
+        public CoverageService? Service { get; init; }
 
         /// <summary>World position, for the map marker and the camera.</summary>
         public float X { get; init; }

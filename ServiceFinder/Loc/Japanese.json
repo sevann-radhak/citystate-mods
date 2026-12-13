@@ -411,6 +411,90 @@
     {
       "key": "servicefinder.fix.networkWaste",
       "text": "埋立地またはリサイクルセンターをもう一つ建ててください。"
+    },
+    {
+      "key": "servicefinder.coverage.uncovered.homes.title",
+      "text": "{0}世帯に{1}がない"
+    },
+    {
+      "key": "servicefinder.coverage.uncovered.businesses.title",
+      "text": "{0}店舗に{1}がない"
+    },
+    {
+      "key": "servicefinder.coverage.uncovered.cause",
+      "text": "この種類の建物は市内で稼働していません。"
+    },
+    {
+      "key": "servicefinder.coverage.uncovered.fix",
+      "text": "マークされた地域の近くに建てるか、閉鎖した建物を再開してください。"
+    },
+    {
+      "key": "servicefinder.coverage.far.homes.title",
+      "text": "{0}世帯が{1}から遠い（400 m超）"
+    },
+    {
+      "key": "servicefinder.coverage.far.businesses.title",
+      "text": "{0}店舗が{1}から遠い（400 m超）"
+    },
+    {
+      "key": "servicefinder.coverage.far.cause",
+      "text": "割り当てられた建物が400 m以上離れています。"
+    },
+    {
+      "key": "servicefinder.coverage.far.fix",
+      "text": "より近くに別の建物を建ててください。"
+    },
+    {
+      "key": "servicefinder.action.showOnMap",
+      "text": "地図に表示"
+    },
+    {
+      "key": "servicefinder.action.hideOnMap",
+      "text": "地図から外す"
+    },
+    {
+      "key": "servicefinder.rings.toggle",
+      "text": "400 mの範囲"
+    },
+    {
+      "key": "servicefinder.rings.tooltip",
+      "text": "400 m以内は距離が建物の不利になりません。それより遠いと不利になります。厳密な上限ではありません。"
+    },
+    {
+      "key": "servicefinder.settings.rings",
+      "text": "400 mの範囲を表示"
+    },
+    {
+      "key": "servicefinder.detail.served",
+      "text": "サービス対象の区画"
+    },
+    {
+      "key": "servicefinder.detail.servedUsers",
+      "text": "その利用者"
+    },
+    {
+      "key": "servicefinder.detail.averageDistance",
+      "text": "平均距離"
+    },
+    {
+      "key": "servicefinder.detail.farthest",
+      "text": "最も遠い"
+    },
+    {
+      "key": "servicefinder.detail.beyond",
+      "text": "400 m超"
+    },
+    {
+      "key": "servicefinder.detail.cityWide",
+      "text": "市全体のネットワーク：サービス範囲はありません。"
+    },
+    {
+      "key": "servicefinder.detail.moreLots",
+      "text": "（+{0}件は描画なし）"
+    },
+    {
+      "key": "servicefinder.value.meters",
+      "text": "{0} m"
     }
   ]
 }

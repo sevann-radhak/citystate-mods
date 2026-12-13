@@ -411,6 +411,90 @@
     {
       "key": "servicefinder.fix.networkWaste",
       "text": "Başka bir çöp sahası ya da geri dönüşüm merkezi yap."
+    },
+    {
+      "key": "servicefinder.coverage.uncovered.homes.title",
+      "text": "{1} olmayan {0} konut"
+    },
+    {
+      "key": "servicefinder.coverage.uncovered.businesses.title",
+      "text": "{1} olmayan {0} işletme"
+    },
+    {
+      "key": "servicefinder.coverage.uncovered.cause",
+      "text": "Şehirde bu türden çalışan bir bina yok."
+    },
+    {
+      "key": "servicefinder.coverage.uncovered.fix",
+      "text": "İşaretli alanın yakınına bir tane yapın veya kapalı bir binayı yeniden açın."
+    },
+    {
+      "key": "servicefinder.coverage.far.homes.title",
+      "text": "{1} binasından uzak {0} konut (400 m üzeri)"
+    },
+    {
+      "key": "servicefinder.coverage.far.businesses.title",
+      "text": "{1} binasından uzak {0} işletme (400 m üzeri)"
+    },
+    {
+      "key": "servicefinder.coverage.far.cause",
+      "text": "Atanmış binaları 400 m'den daha uzakta."
+    },
+    {
+      "key": "servicefinder.coverage.far.fix",
+      "text": "Onlara daha yakın bir tane daha yapın."
+    },
+    {
+      "key": "servicefinder.action.showOnMap",
+      "text": "Haritada göster"
+    },
+    {
+      "key": "servicefinder.action.hideOnMap",
+      "text": "Haritadan gizle"
+    },
+    {
+      "key": "servicefinder.rings.toggle",
+      "text": "400 m halkaları"
+    },
+    {
+      "key": "servicefinder.rings.tooltip",
+      "text": "400 m'ye kadar mesafe bir binaya ceza getirmez. Daha uzakta getirir. Kesin bir sınır değildir."
+    },
+    {
+      "key": "servicefinder.settings.rings",
+      "text": "400 m halkalarını göster"
+    },
+    {
+      "key": "servicefinder.detail.served",
+      "text": "Hizmet verilen parseller"
+    },
+    {
+      "key": "servicefinder.detail.servedUsers",
+      "text": "Kullanıcıları"
+    },
+    {
+      "key": "servicefinder.detail.averageDistance",
+      "text": "Ortalama mesafe"
+    },
+    {
+      "key": "servicefinder.detail.farthest",
+      "text": "En uzak"
+    },
+    {
+      "key": "servicefinder.detail.beyond",
+      "text": "400 m üzeri"
+    },
+    {
+      "key": "servicefinder.detail.cityWide",
+      "text": "Şehir geneli şebeke: hizmet alanı yok."
+    },
+    {
+      "key": "servicefinder.detail.moreLots",
+      "text": "(+{0} çizilmedi)"
+    },
+    {
+      "key": "servicefinder.value.meters",
+      "text": "{0} m"
     }
   ]
 }

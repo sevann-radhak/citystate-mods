@@ -1,3 +1,4 @@
+using ServiceFinder.src.Core.Coverage;
 using ServiceFinder.src.Core.Domain;
 using ServiceFinder.src.Core.Rules;
 using System;
@@ -18,7 +19,8 @@ namespace ServiceFinder.src.Core.Analysis
             this.engine = engine ?? throw new ArgumentNullException(nameof(engine));
         }
 
-        public CityReport Analyze(IEnumerable<BuildingSnapshot> snapshots, CityState city)
+        /// <summary>Analyses the buildings. Lot needs are optional: without them the coverage is empty.</summary>
+        public CityReport Analyze(IEnumerable<BuildingSnapshot> snapshots, CityState city, IReadOnlyList<LotNeedSnapshot> lotNeeds = null)
         {
             List<BuildingReport> buildings = new();
             Dictionary<string, int> ordinals = new(StringComparer.Ordinal);
@@ -34,7 +36,12 @@ namespace ServiceFinder.src.Core.Analysis
                 buildings.Add(new BuildingReport(snapshot, previous + 1, diagnosis, usage));
             }
 
-            return new CityReport(buildings, Summarize(buildings, city), ProblemGrouper.Build(buildings, city));
+            IReadOnlyList<ServiceCoverage> coverage = lotNeeds == null
+                ? null
+                : CoverageAnalyzer.Analyze(lotNeeds, city.HasFireBuildings);
+
+            return new CityReport(buildings, Summarize(buildings, city), ProblemGrouper.Build(buildings, city),
+                lotNeeds, coverage);
         }
 
         private static IReadOnlyList<CategorySummary> Summarize(IReadOnlyList<BuildingReport> buildings, CityState city)

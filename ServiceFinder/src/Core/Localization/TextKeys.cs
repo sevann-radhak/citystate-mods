@@ -63,6 +63,21 @@ namespace ServiceFinder.src.Core.Localization
         public const string SettingsMarkers = Prefix + "settings.markers";
         public const string SettingsLabels = Prefix + "settings.labels";
         public const string SettingsMarkerSize = Prefix + "settings.markerSize";
+        public const string SettingsRings = Prefix + "settings.rings";
+
+        // Service areas and rings
+        public const string ActionShowOnMap = Prefix + "action.showOnMap";
+        public const string ActionHideOnMap = Prefix + "action.hideOnMap";
+        public const string RingsToggle = Prefix + "rings.toggle";
+        public const string RingsTooltip = Prefix + "rings.tooltip";
+        public const string DetailServed = Prefix + "detail.served";
+        public const string DetailServedUsers = Prefix + "detail.servedUsers";
+        public const string DetailAverageDistance = Prefix + "detail.averageDistance";
+        public const string DetailFarthest = Prefix + "detail.farthest";
+        public const string DetailBeyond = Prefix + "detail.beyond";
+        public const string DetailCityWide = Prefix + "detail.cityWide";
+        public const string DetailMoreLots = Prefix + "detail.moreLots";
+        public const string ValueMeters = Prefix + "value.meters";
 
         /// <summary>Prefix of the category names: servicefinder.category.&lt;key&gt;.</summary>
         public const string CategoryPrefix = Prefix + "category.";

@@ -1,4 +1,5 @@
 using ServiceFinder.src.Core.Analysis;
+using ServiceFinder.src.Core.Coverage;
 using ServiceFinder.src.Core.Domain;
 using ServiceFinder.src.Core.Localization;
 using UnityEngine;
@@ -13,6 +14,13 @@ namespace ServiceFinder.src.UI
         int SelectedLot { get; }
         ProblemTexts Texts { get; }
         TextFormatter Text { get; }
+        CoverageTexts CoverageTexts { get; }
+
+        /// <summary>Key of the coverage card whose lots are drawn on the map. Null when none.</summary>
+        string ActiveGapKey { get; }
+
+        /// <summary>True when the 400 m rings are shown.</summary>
+        bool ShowRings { get; }
 
         /// <summary>The game icon of a category. Can be null.</summary>
         Sprite IconFor(Category category);
@@ -23,7 +31,19 @@ namespace ServiceFinder.src.UI
         /// <summary>Clears the category filter.</summary>
         void ClearFilter();
 
-        /// <summary>Selects a building. With fly = true the camera moves there.</summary>
+        /// <summary>Selects a building. With fly = true the camera moves there. The selected row again clears it.</summary>
         void Select(int lotIndex, bool fly);
+
+        /// <summary>Service area of a building. Null when it has no service area.</summary>
+        Catchment CatchmentOf(BuildingReport report);
+
+        /// <summary>Shows the lots of a coverage card on the map, or hides them when it is the active one.</summary>
+        void ToggleGap(ServiceCoverage coverage);
+
+        /// <summary>Shows or hides the 400 m rings.</summary>
+        void ToggleRings();
+
+        /// <summary>The panel was closed (by any way): clears the active card and the selection.</summary>
+        void PanelClosed();
     }
 }

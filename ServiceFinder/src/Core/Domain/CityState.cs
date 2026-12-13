@@ -6,6 +6,9 @@ namespace ServiceFinder.src.Core.Domain
         /// <summary>True when the city is bankrupt: the game closes services.</summary>
         public bool IsBankrupt { get; init; }
 
+        /// <summary>True when the city has a built fire station. Fire is ignored otherwise (not in Early Access).</summary>
+        public bool HasFireBuildings { get; init; }
+
         /// <summary>Power network load, 0 to 1 or more.</summary>
         public float PowerLoad { get; init; }
 

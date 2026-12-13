@@ -411,6 +411,90 @@
     {
       "key": "servicefinder.fix.networkWaste",
       "text": "Постройте ещё одну свалку или центр переработки."
+    },
+    {
+      "key": "servicefinder.coverage.uncovered.homes.title",
+      "text": "{0} жилых зданий без «{1}»"
+    },
+    {
+      "key": "servicefinder.coverage.uncovered.businesses.title",
+      "text": "{0} коммерческих зданий без «{1}»"
+    },
+    {
+      "key": "servicefinder.coverage.uncovered.cause",
+      "text": "В городе нет работающего здания этого типа."
+    },
+    {
+      "key": "servicefinder.coverage.uncovered.fix",
+      "text": "Постройте такое здание рядом с отмеченной зоной или откройте закрытое."
+    },
+    {
+      "key": "servicefinder.coverage.far.homes.title",
+      "text": "{0} жилых зданий далеко от «{1}» (более 400 м)"
+    },
+    {
+      "key": "servicefinder.coverage.far.businesses.title",
+      "text": "{0} коммерческих зданий далеко от «{1}» (более 400 м)"
+    },
+    {
+      "key": "servicefinder.coverage.far.cause",
+      "text": "Назначенное им здание находится более чем в 400 м."
+    },
+    {
+      "key": "servicefinder.coverage.far.fix",
+      "text": "Постройте другое, ближе к ним."
+    },
+    {
+      "key": "servicefinder.action.showOnMap",
+      "text": "Показать на карте"
+    },
+    {
+      "key": "servicefinder.action.hideOnMap",
+      "text": "Скрыть с карты"
+    },
+    {
+      "key": "servicefinder.rings.toggle",
+      "text": "Круги 400 м"
+    },
+    {
+      "key": "servicefinder.rings.tooltip",
+      "text": "До 400 м расстояние не влияет на здание. Дальше — влияет. Это не жёсткое ограничение."
+    },
+    {
+      "key": "servicefinder.settings.rings",
+      "text": "Показывать круги 400 м"
+    },
+    {
+      "key": "servicefinder.detail.served",
+      "text": "Обслуживаемые участки"
+    },
+    {
+      "key": "servicefinder.detail.servedUsers",
+      "text": "Их пользователи"
+    },
+    {
+      "key": "servicefinder.detail.averageDistance",
+      "text": "Среднее расстояние"
+    },
+    {
+      "key": "servicefinder.detail.farthest",
+      "text": "Самый дальний"
+    },
+    {
+      "key": "servicefinder.detail.beyond",
+      "text": "Более 400 м"
+    },
+    {
+      "key": "servicefinder.detail.cityWide",
+      "text": "Городская сеть: зоны обслуживания нет."
+    },
+    {
+      "key": "servicefinder.detail.moreLots",
+      "text": "(+{0} не показано)"
+    },
+    {
+      "key": "servicefinder.value.meters",
+      "text": "{0} м"
     }
   ]
 }

@@ -411,6 +411,90 @@
     {
       "key": "servicefinder.fix.networkWaste",
       "text": "สร้างหลุมฝังกลบหรือศูนย์รีไซเคิลอีกแห่ง"
+    },
+    {
+      "key": "servicefinder.coverage.uncovered.homes.title",
+      "text": "บ้านพักอาศัย {0} หลังไม่มี{1}"
+    },
+    {
+      "key": "servicefinder.coverage.uncovered.businesses.title",
+      "text": "ธุรกิจ {0} แห่งไม่มี{1}"
+    },
+    {
+      "key": "servicefinder.coverage.uncovered.cause",
+      "text": "ไม่มีอาคารประเภทนี้ที่ทำงานอยู่ในเมือง"
+    },
+    {
+      "key": "servicefinder.coverage.uncovered.fix",
+      "text": "สร้างหนึ่งหลังใกล้พื้นที่ที่ทำเครื่องหมายไว้ หรือเปิดอาคารที่ปิดอยู่อีกครั้ง"
+    },
+    {
+      "key": "servicefinder.coverage.far.homes.title",
+      "text": "บ้านพักอาศัย {0} หลังอยู่ห่างจาก{1} (เกิน 400 ม.)"
+    },
+    {
+      "key": "servicefinder.coverage.far.businesses.title",
+      "text": "ธุรกิจ {0} แห่งอยู่ห่างจาก{1} (เกิน 400 ม.)"
+    },
+    {
+      "key": "servicefinder.coverage.far.cause",
+      "text": "อาคารที่จัดให้อยู่ห่างกันเกิน 400 ม."
+    },
+    {
+      "key": "servicefinder.coverage.far.fix",
+      "text": "สร้างอีกหลังที่ใกล้พวกเขามากขึ้น"
+    },
+    {
+      "key": "servicefinder.action.showOnMap",
+      "text": "แสดงบนแผนที่"
+    },
+    {
+      "key": "servicefinder.action.hideOnMap",
+      "text": "ซ่อนจากแผนที่"
+    },
+    {
+      "key": "servicefinder.rings.toggle",
+      "text": "วงรัศมี 400 ม."
+    },
+    {
+      "key": "servicefinder.rings.tooltip",
+      "text": "ภายใน 400 ม. ระยะทางไม่ลดคะแนนอาคาร ไกลกว่านั้นจึงลด ไม่ใช่ขีดจำกัดตายตัว"
+    },
+    {
+      "key": "servicefinder.settings.rings",
+      "text": "แสดงวงรัศมี 400 ม."
+    },
+    {
+      "key": "servicefinder.detail.served",
+      "text": "ล็อตที่ได้รับบริการ"
+    },
+    {
+      "key": "servicefinder.detail.servedUsers",
+      "text": "ผู้ใช้ของพวกเขา"
+    },
+    {
+      "key": "servicefinder.detail.averageDistance",
+      "text": "ระยะทางเฉลี่ย"
+    },
+    {
+      "key": "servicefinder.detail.farthest",
+      "text": "ไกลที่สุด"
+    },
+    {
+      "key": "servicefinder.detail.beyond",
+      "text": "เกิน 400 ม."
+    },
+    {
+      "key": "servicefinder.detail.cityWide",
+      "text": "เครือข่ายทั้งเมือง: ไม่มีพื้นที่บริการ"
+    },
+    {
+      "key": "servicefinder.detail.moreLots",
+      "text": "(+{0} ไม่ได้วาด)"
+    },
+    {
+      "key": "servicefinder.value.meters",
+      "text": "{0} ม."
     }
   ]
 }

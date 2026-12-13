@@ -14,6 +14,8 @@
     <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
     <GenerateDependencyFile>false</GenerateDependencyFile>
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <!-- The game ships its own System.IO.Compression, and references are never copied, so the version conflict is harmless. -->
+    <NoWarn>$(NoWarn);MSB3277</NoWarn>
   </PropertyGroup>
 
   <!-- Only src/ is compiled. The test project links src/Core directly. -->

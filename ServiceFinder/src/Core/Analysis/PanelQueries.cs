@@ -1,3 +1,4 @@
+using ServiceFinder.src.Core.Coverage;
 using ServiceFinder.src.Core.Domain;
 using System.Collections.Generic;
 using System.Linq;
@@ -22,6 +23,14 @@ namespace ServiceFinder.src.Core.Analysis
         {
             return report.Problems
                 .Where(g => !filter.HasValue || g.Category == filter.Value)
+                .ToList();
+        }
+
+        /// <summary>Coverage cards for the Problems tab, filtered by category (null = all).</summary>
+        public static IReadOnlyList<ServiceCoverage> CoverageFor(CityReport report, Category? filter)
+        {
+            return report.Coverage
+                .Where(c => !filter.HasValue || c.Category == filter.Value)
                 .ToList();
         }
     }

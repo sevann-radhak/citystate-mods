@@ -1,4 +1,6 @@
+using ServiceFinder.src.Core.Coverage;
 using ServiceFinder.src.Core.Domain;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -9,11 +11,15 @@ namespace ServiceFinder.src.Core.Analysis
     {
         public CityReport(IReadOnlyList<BuildingReport> buildings,
             IReadOnlyList<CategorySummary> categories,
-            IReadOnlyList<ProblemGroup> problems)
+            IReadOnlyList<ProblemGroup> problems,
+            IReadOnlyList<LotNeedSnapshot> lotNeeds = null,
+            IReadOnlyList<ServiceCoverage> coverage = null)
         {
             Buildings = buildings;
             Categories = categories;
             Problems = problems;
+            LotNeeds = lotNeeds ?? Array.Empty<LotNeedSnapshot>();
+            Coverage = coverage ?? Array.Empty<ServiceCoverage>();
         }
 
         public IReadOnlyList<BuildingReport> Buildings { get; }
@@ -23,6 +29,12 @@ namespace ServiceFinder.src.Core.Analysis
 
         /// <summary>Problem groups, most urgent first.</summary>
         public IReadOnlyList<ProblemGroup> Problems { get; }
+
+        /// <summary>Service needs of every residential and business lot. Empty when not read.</summary>
+        public IReadOnlyList<LotNeedSnapshot> LotNeeds { get; }
+
+        /// <summary>Lots without service or with it too far away, grouped for the Problems tab.</summary>
+        public IReadOnlyList<ServiceCoverage> Coverage { get; }
 
         public int CriticalCount => Buildings.Count(b => b.Diagnosis.Severity == Severity.Critical);
 

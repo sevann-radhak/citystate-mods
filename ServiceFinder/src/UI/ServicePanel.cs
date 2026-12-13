@@ -1,4 +1,5 @@
 using ServiceFinder.src.Core.Analysis;
+using ServiceFinder.src.Core.Coverage;
 using ServiceFinder.src.Core.Domain;
 using ServiceFinder.src.Core.Localization;
 using System;
@@ -22,9 +23,9 @@ namespace ServiceFinder.src.UI
 
         // Vertical layout inside the content area. The last element must end before Height.
         private const float ListTop = 614f;
-        private const float ListHeight = 708f;
-        private const float DetailTop = 1336f;
-        private const float DetailHeight = 340f;
+        private const float ListHeight = 618f;
+        private const float DetailTop = 1246f;
+        private const float DetailHeight = 430f;
         private const float FooterTop = 1684f;
 
         private const float CardWidth = 311f;
@@ -52,7 +53,7 @@ namespace ServiceFinder.src.UI
 
             host = panelHost;
             SGModUIResources kit = SGModUIResources._;
-            RectTransform w = kit.CreateWindow(title, WindowWidth, WindowHeight, out RectTransform content, Reset);
+            RectTransform w = kit.CreateWindow(title, WindowWidth, WindowHeight, out RectTransform content, OnWindowClosed);
             window = w.gameObject;
 
             // Right side of the screen, so the map stays visible.
@@ -76,17 +77,33 @@ namespace ServiceFinder.src.UI
             Refresh();
         }
 
+        /// <summary>Closes the window from code (F9, the toolbar). Does nothing when no window is open.</summary>
         public void Close()
         {
-            if (window != null)
+            if (window == null)
             {
-                SGModUIResources.CloseWindow(window);
+                return;
             }
 
-            Reset();
+            GameObject closing = window;
+            Forget();
+            SGModUIResources.CloseWindow(closing);
+            host.PanelClosed();
         }
 
-        private void Reset()
+        /// <summary>Called by the window's own close button. Skips the work when Close() already ran.</summary>
+        private void OnWindowClosed()
+        {
+            if (window == null)
+            {
+                return;
+            }
+
+            Forget();
+            host.PanelClosed();
+        }
+
+        private void Forget()
         {
             window = null;
             top = listRows = detail = null;
@@ -129,12 +146,15 @@ namespace ServiceFinder.src.UI
                 _ = MakeButton(top, host.Text.Get(TextKeys.PanelClearFilter), Width - 300f, 472f, 300f, 52f, 30, host.ClearFilter, false);
             }
 
-            int problemCount = PanelQueries.ProblemsFor(report, filter).Count;
+            int problemCount = PanelQueries.ProblemsFor(report, filter).Count + PanelQueries.CoverageFor(report, filter).Count;
             int buildingCount = PanelQueries.BuildingsFor(report, filter).Count;
             _ = MakeButton(top, host.Text.Get(TextKeys.TabProblems, problemCount), 0, 534, 400, 64, 33,
                 () => { tab = TabProblems; Refresh(); }, tab == TabProblems);
             _ = MakeButton(top, host.Text.Get(TextKeys.TabBuildings, buildingCount), 420, 534, 400, 64, 33,
                 () => { tab = TabBuildings; Refresh(); }, tab == TabBuildings);
+            Image rings = MakeButton(top, host.Text.Get(TextKeys.RingsToggle), Width - 420f, 534f, 420f, 64f, 33,
+                host.ToggleRings, host.ShowRings);
+            SGModUIResources.SetTooltip(rings, host.Text.Get(TextKeys.RingsTooltip));
 
             if (tab == TabProblems)
             {
@@ -162,6 +182,12 @@ namespace ServiceFinder.src.UI
 
         private void FillProblems(CityReport report, Category? filter, ProblemTexts texts)
         {
+            IReadOnlyList<ServiceCoverage> coverage = PanelQueries.CoverageFor(report, filter);
+            foreach (ServiceCoverage c in coverage)
+            {
+                CoverageCard(c);
+            }
+
             IReadOnlyList<ProblemGroup> groups = PanelQueries.ProblemsFor(report, filter);
             foreach (ProblemGroup group in groups)
             {
@@ -195,11 +221,28 @@ namespace ServiceFinder.src.UI
                 }
             }
 
-            if (groups.Count == 0)
+            if (groups.Count == 0 && coverage.Count == 0)
             {
                 RectTransform row = SGModUIResources.AddRow(listRows, 80);
                 _ = Text(row, Green(host.Text.Get(TextKeys.ProblemsNone)), 20, 16, (int)RowWidth - 40, 50, 35);
             }
+        }
+
+        /// <summary>Lots without service, or with it too far away: same card as a problem, with a map button.</summary>
+        private void CoverageCard(ServiceCoverage c)
+        {
+            CoverageTexts texts = host.CoverageTexts;
+            RectTransform row = SGModUIResources.AddRow(listRows, 162);
+            Image card = Box(row, 0f, 0f, RowWidth, 152f, Palette.RowBackground);
+            RectTransform r = (RectTransform)card.transform;
+            _ = Box(r, 0f, 0f, 8f, 152f, Palette.ForSeverity(c.Severity));
+            _ = Text(r, "<b>" + texts.Title(c) + "</b>", 28, 10, (int)(RowWidth - 330f), 48, 35);
+            _ = Text(r, texts.Cause(c), 28, 60, (int)(RowWidth - 330f), 38, 27);
+            _ = Text(r, Green(host.Text.Get(TextKeys.DetailSolution)) + " " + texts.Fix(c), 28, 102, (int)(RowWidth - 330f), 38, 27);
+
+            bool active = host.ActiveGapKey == c.Key;
+            string label = host.Text.Get(active ? TextKeys.ActionHideOnMap : TextKeys.ActionShowOnMap);
+            _ = MakeButton(r, label, RowWidth - 270f, 46f, 250f, 60f, 31, () => host.ToggleGap(c), active);
         }
 
         // ---------- Buildings tab ----------
@@ -258,22 +301,23 @@ namespace ServiceFinder.src.UI
             string usersValue = s.Category.IsUtility()
                 ? host.Text.Get(TextKeys.DetailNetwork, Rounding.Whole(b.Usage * 100f))
                 : host.Text.Get(TextKeys.ValueRatio, Rounding.Whole(s.Users), Rounding.Whole(s.Capacity), Rounding.Whole(b.Usage * 100f));
-            Metric(box, 30f, 340, host.Text.Get(TextKeys.DetailUsers), usersValue);
+            Metric(box, 30f, 340, 76f, host.Text.Get(TextKeys.DetailUsers), usersValue);
             string workers = s.Jobs > 0f
                 ? host.Text.Get(TextKeys.ValueWorkers, Rounding.Whole(s.Workers), Rounding.Whole(s.Jobs))
                 : "—";
-            Metric(box, 390f, 320, host.Text.Get(TextKeys.DetailWorkers), workers);
-            Metric(box, 730f, 250, host.Text.Get(TextKeys.DetailFunding), Rounding.Whole(s.FundingPercent) + " %");
-            Metric(box, 1000f, 290, host.Text.Get(TextKeys.DetailDesign),
+            Metric(box, 390f, 320, 76f, host.Text.Get(TextKeys.DetailWorkers), workers);
+            Metric(box, 730f, 250, 76f, host.Text.Get(TextKeys.DetailFunding), Rounding.Whole(s.FundingPercent) + " %");
+            Metric(box, 1000f, 290, 76f, host.Text.Get(TextKeys.DetailDesign),
                 host.Text.Get(TextKeys.ValueDesign, s.DesignYield.ToString("0.0", host.Text.Culture)));
+            ServiceArea(box, b);
 
             string cause = texts.Cause(b.Diagnosis);
             string fix = texts.Fix(b.Diagnosis);
             _ = Text(box, "<b>" + host.Text.Get(TextKeys.DetailProblem) + "</b> " + (cause.Length == 0 ? host.Text.Get(TextKeys.DetailNoProblem) : cause),
-                30, 176, (int)Width - 380, 74, 31, wrap: true);
+                30, 264, (int)Width - 380, 74, 31, wrap: true);
             _ = Text(box, Green("<b>" + host.Text.Get(TextKeys.DetailSolution) + "</b>") + " " + (fix.Length == 0 ? host.Text.Get(TextKeys.DetailNoAction) : fix),
-                30, 254, (int)Width - 380, 74, 31, wrap: true);
-            _ = MakeButton(box, host.Text.Get(TextKeys.DetailGoTo), Width - 324f, 260f, 300f, 62f, 31,
+                30, 342, (int)Width - 380, 74, 31, wrap: true);
+            _ = MakeButton(box, host.Text.Get(TextKeys.DetailGoTo), Width - 324f, 350f, 300f, 62f, 31,
                 () => host.Select(s.LotIndex, true), true);
         }
 
@@ -294,10 +338,44 @@ namespace ServiceFinder.src.UI
             return null;
         }
 
-        private void Metric(RectTransform parent, float x, int width, string label, string value)
+        private void Metric(RectTransform parent, float x, int width, float y, string label, string value)
         {
-            _ = Text(parent, Muted(label), x, 76f, width, 38, 27);
-            _ = Text(parent, "<b>" + value + "</b>", x, 114f, width, 48, 35);
+            _ = Text(parent, Muted(label), x, y, width, 38, 27);
+            _ = Text(parent, "<b>" + value + "</b>", x, y + 38f, width, 48, 35);
+        }
+
+        /// <summary>
+        /// Second metric row: the service area of the building. Utilities get one muted line instead.
+        /// Buildings without a service area (no catchment) show nothing.
+        /// </summary>
+        private void ServiceArea(RectTransform box, BuildingReport b)
+        {
+            if (b.Snapshot.Category.IsUtility())
+            {
+                _ = Text(box, Muted(host.Text.Get(TextKeys.DetailCityWide)), 30, 190, (int)Width - 60, 40, 29);
+                return;
+            }
+
+            Catchment area = host.CatchmentOf(b);
+            if (area == null)
+            {
+                return;
+            }
+
+            string served = area.Count.ToString(host.Text.Culture);
+            if (area.Count > CoverageOverlay.MaxCatchmentLines)
+            {
+                served += " " + host.Text.Get(TextKeys.DetailMoreLots, area.Count - CoverageOverlay.MaxCatchmentLines);
+            }
+            Metric(box, 30f, 250, 168f, host.Text.Get(TextKeys.DetailServed), served);
+            Metric(box, 285f, 250, 168f, host.Text.Get(TextKeys.DetailServedUsers),
+                Rounding.Whole(area.Users).ToString(host.Text.Culture));
+            Metric(box, 540f, 250, 168f, host.Text.Get(TextKeys.DetailAverageDistance),
+                host.Text.Get(TextKeys.ValueMeters, Rounding.Whole(area.AverageMeters)));
+            Metric(box, 795f, 250, 168f, host.Text.Get(TextKeys.DetailFarthest),
+                host.Text.Get(TextKeys.ValueMeters, Rounding.Whole(area.FarthestMeters)));
+            Metric(box, 1050f, 230, 168f, host.Text.Get(TextKeys.DetailBeyond),
+                area.BeyondCount.ToString(host.Text.Culture));
         }
 
         // ---------- Category cards ----------

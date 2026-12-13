@@ -411,6 +411,90 @@
     {
       "key": "servicefinder.fix.networkWaste",
       "text": "Baue eine weitere Deponie oder ein Recyclingzentrum."
+    },
+    {
+      "key": "servicefinder.coverage.uncovered.homes.title",
+      "text": "{0} Wohnhäuser ohne {1}"
+    },
+    {
+      "key": "servicefinder.coverage.uncovered.businesses.title",
+      "text": "{0} Gewerbe ohne {1}"
+    },
+    {
+      "key": "servicefinder.coverage.uncovered.cause",
+      "text": "In der Stadt arbeitet kein Gebäude dieser Art."
+    },
+    {
+      "key": "servicefinder.coverage.uncovered.fix",
+      "text": "Baue eines in der Nähe des markierten Bereichs oder öffne ein geschlossenes wieder."
+    },
+    {
+      "key": "servicefinder.coverage.far.homes.title",
+      "text": "{0} Wohnhäuser weit von {1} entfernt (über 400 m)"
+    },
+    {
+      "key": "servicefinder.coverage.far.businesses.title",
+      "text": "{0} Gewerbe weit von {1} entfernt (über 400 m)"
+    },
+    {
+      "key": "servicefinder.coverage.far.cause",
+      "text": "Ihr zugewiesenes Gebäude ist mehr als 400 m entfernt."
+    },
+    {
+      "key": "servicefinder.coverage.far.fix",
+      "text": "Baue ein weiteres, näher bei ihnen."
+    },
+    {
+      "key": "servicefinder.action.showOnMap",
+      "text": "Auf der Karte zeigen"
+    },
+    {
+      "key": "servicefinder.action.hideOnMap",
+      "text": "Von der Karte entfernen"
+    },
+    {
+      "key": "servicefinder.rings.toggle",
+      "text": "400-m-Radien"
+    },
+    {
+      "key": "servicefinder.rings.tooltip",
+      "text": "Bis 400 m zählt die Entfernung nicht gegen ein Gebäude. Weiter weg schon. Es ist keine harte Grenze."
+    },
+    {
+      "key": "servicefinder.settings.rings",
+      "text": "400-m-Radien anzeigen"
+    },
+    {
+      "key": "servicefinder.detail.served",
+      "text": "Versorgte Grundstücke"
+    },
+    {
+      "key": "servicefinder.detail.servedUsers",
+      "text": "Ihre Nutzer"
+    },
+    {
+      "key": "servicefinder.detail.averageDistance",
+      "text": "Durchschnittliche Entfernung"
+    },
+    {
+      "key": "servicefinder.detail.farthest",
+      "text": "Am weitesten"
+    },
+    {
+      "key": "servicefinder.detail.beyond",
+      "text": "Über 400 m"
+    },
+    {
+      "key": "servicefinder.detail.cityWide",
+      "text": "Stadtweites Netz: kein Versorgungsbereich."
+    },
+    {
+      "key": "servicefinder.detail.moreLots",
+      "text": "(+{0} nicht gezeichnet)"
+    },
+    {
+      "key": "servicefinder.value.meters",
+      "text": "{0} m"
     }
   ]
 }

@@ -6,7 +6,7 @@ Mods for **Citystate Metropolis**. Each mod lives in its own folder.
 
 | Mod | Folder | Status | What it does |
 |---|---|---|---|
-| Service Finder | `ServiceFinder/` | v3 (localization and clean architecture) | Shows public service buildings on the map, with status, problems, causes and suggested fixes. |
+| Service Finder | `ServiceFinder/` | v4 (service coverage, on top of v3 localization and clean architecture) | Shows public service buildings on the map, with status, problems, causes and suggested fixes. |
 
 ## Service Finder
 
@@ -14,6 +14,9 @@ Mods for **Citystate Metropolis**. Each mod lives in its own folder.
 - **F9** or the toolbar button: open the panel.
 - Problems tab: one card per problem group, with cause and fix.
 - Buildings tab: every service building, most urgent first.
+- Service area of the selected building: lines to the lots it serves, with the served count, average and farthest distance, and the lots beyond 400 m.
+- Problems tab: homes and businesses without a service, or more than 400 m from it. "Show on map" marks them.
+- 400 m rings: a reference circle around each service building, in the panel or in Settings. It is not a hard limit.
 - Texts follow the game language, live. English and Spanish are written by hand. Other languages are automatic translations.
 - The mod never spends money or changes the city. It only reads data.
 

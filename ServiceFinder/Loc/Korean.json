@@ -411,6 +411,90 @@
     {
       "key": "servicefinder.fix.networkWaste",
       "text": "매립지나 재활용 센터를 하나 더 지으세요."
+    },
+    {
+      "key": "servicefinder.coverage.uncovered.homes.title",
+      "text": "{0}개 주택에 {1} 없음"
+    },
+    {
+      "key": "servicefinder.coverage.uncovered.businesses.title",
+      "text": "{0}개 상업시설에 {1} 없음"
+    },
+    {
+      "key": "servicefinder.coverage.uncovered.cause",
+      "text": "도시에서 이 유형의 건물이 작동하지 않습니다."
+    },
+    {
+      "key": "servicefinder.coverage.uncovered.fix",
+      "text": "표시된 지역 근처에 하나 짓거나, 폐쇄된 건물을 다시 여세요."
+    },
+    {
+      "key": "servicefinder.coverage.far.homes.title",
+      "text": "{0}개 주택이 {1}에서 멀리 있음 (400 m 초과)"
+    },
+    {
+      "key": "servicefinder.coverage.far.businesses.title",
+      "text": "{0}개 상업시설이 {1}에서 멀리 있음 (400 m 초과)"
+    },
+    {
+      "key": "servicefinder.coverage.far.cause",
+      "text": "배정된 건물이 400 m 이상 떨어져 있습니다."
+    },
+    {
+      "key": "servicefinder.coverage.far.fix",
+      "text": "그들에게 더 가까운 곳에 하나 더 지으세요."
+    },
+    {
+      "key": "servicefinder.action.showOnMap",
+      "text": "지도에서 보기"
+    },
+    {
+      "key": "servicefinder.action.hideOnMap",
+      "text": "지도에서 숨기기"
+    },
+    {
+      "key": "servicefinder.rings.toggle",
+      "text": "400 m 반경"
+    },
+    {
+      "key": "servicefinder.rings.tooltip",
+      "text": "400 m 이내는 거리가 건물에 불이익이 없습니다. 더 멀면 불이익이 있습니다. 엄격한 제한은 아닙니다."
+    },
+    {
+      "key": "servicefinder.settings.rings",
+      "text": "400 m 반경 표시"
+    },
+    {
+      "key": "servicefinder.detail.served",
+      "text": "서비스 받는 구역"
+    },
+    {
+      "key": "servicefinder.detail.servedUsers",
+      "text": "이용자 수"
+    },
+    {
+      "key": "servicefinder.detail.averageDistance",
+      "text": "평균 거리"
+    },
+    {
+      "key": "servicefinder.detail.farthest",
+      "text": "가장 먼 거리"
+    },
+    {
+      "key": "servicefinder.detail.beyond",
+      "text": "400 m 초과"
+    },
+    {
+      "key": "servicefinder.detail.cityWide",
+      "text": "도시 전체 네트워크: 서비스 구역 없음."
+    },
+    {
+      "key": "servicefinder.detail.moreLots",
+      "text": "(+{0}개 미표시)"
+    },
+    {
+      "key": "servicefinder.value.meters",
+      "text": "{0} m"
     }
   ]
 }
