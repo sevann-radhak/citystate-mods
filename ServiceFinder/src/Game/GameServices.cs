@@ -18,10 +18,7 @@ namespace ServiceFinder.src.Game
         public static void GoTo(BuildingSnapshot building)
         {
             Vector3 position = new(building.X, building.Y, building.Z);
-            if (Metropolis_Camera._ != null)
-            {
-                Metropolis_Camera._.MoveCameraTo(position, keepZoom: true);
-            }
+            Metropolis_Camera._?.MoveCameraTo(position, keepZoom: true);
 
             LotUnit lot = LotAt(building.LotIndex);
             if (Census._ != null && lot != null)
@@ -30,20 +27,51 @@ namespace ServiceFinder.src.Game
             }
         }
 
+        /// <summary>The game's own colour of a category. Null when the game data is not ready.</summary>
+        public static Color? ColorOf(Category category)
+        {
+            EstateType? estate = EstateOf(category);
+            if (!estate.HasValue || LotManager._ == null || LotManager._.estateData == null
+                || (int)estate.Value >= LotManager._.estateData.Length)
+            {
+                return null;
+            }
+
+            Color color = EstateUtils.GetEstateColor(estate.Value);
+            color.a = 1f;
+            return color;
+        }
+
+        private static EstateType? EstateOf(Category category)
+        {
+            return category switch
+            {
+                Category.Education => EstateType.EDU,
+                Category.Health => EstateType.HOS,
+                Category.Security => EstateType.POL,
+                Category.Energy => EstateType.POW,
+                Category.Water => EstateType.WAT,
+                Category.Waste => EstateType.WAS,
+                Category.Parks => EstateType.LEI,
+                Category.Transport => EstateType.TRA,
+                _ => null,
+            };
+        }
+
         /// <summary>The game icon of a category. Parks use the mod's own tree icon.</summary>
         public static Sprite IconFor(Category category)
         {
             MainInterface ui = MainInterface._;
             return category switch
             {
-                Category.Education => ui != null ? ui.educationIcon : null,
-                Category.Health => ui != null ? ui.healthIcon : null,
-                Category.Security => ui != null ? ui.securityIcon : null,
-                Category.Energy => ui != null ? ui.powerIcon : null,
-                Category.Water => ui != null ? ui.waterIcon : null,
-                Category.Waste => ui != null ? ui.wasteIcon : null,
+                Category.Education => ui?.educationIcon,
+                Category.Health => ui?.healthIcon,
+                Category.Security => ui?.securityIcon,
+                Category.Energy => ui?.powerIcon,
+                Category.Water => ui?.waterIcon,
+                Category.Waste => ui?.wasteIcon,
                 Category.Parks => UiSprites.Tree,
-                Category.Transport => Census._ != null ? Census._.spriteBus : null,
+                Category.Transport => Census._?.spriteBus,
                 _ => null,
             };
         }

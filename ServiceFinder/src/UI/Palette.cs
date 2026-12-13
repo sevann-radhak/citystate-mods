@@ -1,18 +1,38 @@
 using ServiceFinder.src.Core.Domain;
+using ServiceFinder.src.Game;
 using UnityEngine;
 
 namespace ServiceFinder.src.UI
 {
-    /// <summary>All colours of the mod in one place. Status colours follow the game's own palette.</summary>
+    /// <summary>
+    /// All colours of the mod in one place. Map markers are dark, to stand out on the terrain.
+    /// The panel is light: pastel tints of the game's own service colours, with dark text.
+    /// </summary>
     public static class Palette
     {
         public static readonly Color Dark = new(0.04f, 0.12f, 0.12f, 1f);
         public static readonly Color DarkOutline = new(0.02f, 0.06f, 0.06f, 1f);
         public static readonly Color Pill = new(0.04f, 0.12f, 0.12f, 0.92f);
-        public static readonly Color PanelBackground = new(0.04f, 0.12f, 0.12f, 0.92f);
-        public static readonly Color CardBackground = new(0.07f, 0.20f, 0.20f, 1f);
-        public static readonly Color ActiveBackground = new(0.12f, 0.34f, 0.33f, 1f);
-        public static readonly Color Track = new(0.02f, 0.07f, 0.07f, 1f);
+
+        // Panel surfaces
+        public static readonly Color Sheet = Hex("#E6EFEA");
+        public static readonly Color ListBackground = Hex("#D5E3DD");
+        public static readonly Color RowBackground = Hex("#F7FAF7");
+        public static readonly Color SelectedRow = Hex("#CDE7E1");
+        public static readonly Color ButtonBackground = Hex("#BFDAD3");
+        public static readonly Color ActiveButton = Hex("#23686A");
+        public static readonly Color Track = Hex("#B9CBC5");
+
+        // Panel text. All of them are readable on the light surfaces above.
+        public static readonly Color Ink = Hex("#16343A");
+        public static readonly Color InkOnActive = Hex("#FFFFFF");
+        public static readonly Color InkMuted = Hex("#4A625F");
+        public static readonly Color InkRed = Hex("#A8231B");
+        public static readonly Color InkAmber = Hex("#7A4A00");
+        public static readonly Color InkGreen = Hex("#1B6135");
+        public static readonly Color InkBlue = Hex("#1C568F");
+
+        // Map markers
         public static readonly Color Grey = Hex("#8a9694");
 
         public static readonly Color Red = new(1f, 0.35f, 0.29f);
@@ -20,8 +40,25 @@ namespace ServiceFinder.src.UI
         public static readonly Color Green = new(0.43f, 0.87f, 0.42f);
         public static readonly Color Blue = new(0.35f, 0.6f, 1f);
 
-        /// <summary>Category colours from the v2 design.</summary>
+        /// <summary>The game's own colour of the service type, with a fallback when the game has none.</summary>
         public static Color ForCategory(Category category)
+        {
+            return GameServices.ColorOf(category) ?? FallbackFor(category);
+        }
+
+        /// <summary>Pastel card background of a category. The active card has a stronger tint.</summary>
+        public static Color CardTint(Category category, bool active)
+        {
+            return Color.Lerp(Color.white, ForCategory(category), active ? 0.42f : 0.22f);
+        }
+
+        /// <summary>Darker version of the category colour, for icons on the light cards.</summary>
+        public static Color IconTint(Category category)
+        {
+            return Color.Lerp(ForCategory(category), Ink, 0.55f);
+        }
+
+        private static Color FallbackFor(Category category)
         {
             return category switch
             {
@@ -37,7 +74,7 @@ namespace ServiceFinder.src.UI
             };
         }
 
-        /// <summary>Colour of a usage band: the game's own status colours.</summary>
+        /// <summary>Colour of a usage band on the map: the game's own status colours.</summary>
         public static Color ForUsage(UsageLevel level)
         {
             ColorManager cm = ColorManager._;
@@ -51,15 +88,28 @@ namespace ServiceFinder.src.UI
             };
         }
 
-        /// <summary>Colour of a severity, used for tags and the card bars.</summary>
+        /// <summary>Colour of a usage bar in the light panel.</summary>
+        public static Color UsageBar(UsageLevel level)
+        {
+            return level switch
+            {
+                UsageLevel.Over => Hex("#D9534A"),
+                UsageLevel.Full => Hex("#D99A1F"),
+                UsageLevel.Good => Hex("#3E9E63"),
+                UsageLevel.Low => Hex("#3F86C9"),
+                _ => Hex("#8A9694"),
+            };
+        }
+
+        /// <summary>Colour of a severity in the light panel, used for tags and the card bars.</summary>
         public static Color ForSeverity(Severity severity)
         {
             return severity switch
             {
-                Severity.Critical => Red,
-                Severity.Warning => Gold,
-                Severity.Info => Blue,
-                _ => Green,
+                Severity.Critical => InkRed,
+                Severity.Warning => InkAmber,
+                Severity.Info => InkBlue,
+                _ => InkGreen,
             };
         }
 

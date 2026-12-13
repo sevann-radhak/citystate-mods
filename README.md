@@ -10,7 +10,7 @@ Mods for **Citystate Metropolis**. Each mod lives in its own folder.
 
 ## Service Finder
 
-- **F6**: show or hide the map markers (on by default).
+- **F6**: show or hide the map markers (off by default).
 - **F9** or the toolbar button: open the panel.
 - Problems tab: one card per problem group, with cause and fix.
 - Buildings tab: every service building, most urgent first.

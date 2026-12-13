@@ -1,6 +1,7 @@
 using ServiceFinder.src.Core.Analysis;
 using ServiceFinder.src.Core.Domain;
 using ServiceFinder.src.Core.Localization;
+using UnityEngine;
 
 namespace ServiceFinder.src.UI
 {
@@ -12,6 +13,9 @@ namespace ServiceFinder.src.UI
         int SelectedLot { get; }
         ProblemTexts Texts { get; }
         TextFormatter Text { get; }
+
+        /// <summary>The game icon of a category. Can be null.</summary>
+        Sprite IconFor(Category category);
 
         /// <summary>Card click. The same card again clears the filter.</summary>
         void ToggleFilter(Category category);

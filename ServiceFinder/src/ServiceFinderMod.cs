@@ -19,11 +19,13 @@ namespace ServiceFinder.src
         [Serializable]
         public class Settings
         {
-            public int schema;               // 0 = v1 file. 2 = v2 and later.
-            public bool showMarkers = true;
+            public int schema;               // 0 = v1 file. 2 = v2. 3 = markers are off by default.
+            public bool showMarkers;         // Off by default: the map starts clean.
             public bool showLabels = true;
             public float markerScale = 1f;   // 0.6 .. 1.6
         }
+
+        private const int SettingsSchema = 3;
 
         public static ServiceFinderMod Instance;
 
@@ -52,13 +54,23 @@ namespace ServiceFinder.src
         ProblemTexts IPanelHost.Texts => texts;
         TextFormatter IPanelHost.Text => formatter;
 
+        Sprite IPanelHost.IconFor(Category category)
+        {
+            return GameServices.IconFor(category);
+        }
+
         public override void OnLoad()
         {
             Instance = this;
             settings = SGModSettings.Load<Settings>(this);
             if (settings == null || settings.schema < 2)
             {
-                settings = new Settings { schema = 2 };
+                settings = new Settings();
+            }
+            if (settings.schema < SettingsSchema)
+            {
+                settings.schema = SettingsSchema;
+                settings.showMarkers = false;
                 SGModSettings.Save(this, settings);
             }
             settings.markerScale = Mathf.Clamp(settings.markerScale, 0.6f, 1.6f);
@@ -248,6 +260,9 @@ namespace ServiceFinder.src
     /// <summary>Always-on component: reads the keys, runs the throttled scan and places the markers each frame.</summary>
     public class ServiceFinderRunner : MonoBehaviour
     {
+        // A marker error stops only the markers. The keys and the panel keep working.
+        private bool markersFailed;
+
         private void Update()
         {
             try { ServiceFinderMod.Instance?.Tick(); }
@@ -257,13 +272,13 @@ namespace ServiceFinder.src
         private void LateUpdate()
         {
             ServiceFinderMod mod = ServiceFinderMod.Instance;
-            if (mod == null)
+            if (mod == null || markersFailed)
             {
                 return;
             }
 
             try { mod.ProjectMarkers(Metropolis_Camera.cam); }
-            catch (Exception e) { mod.LogError(e.ToString()); enabled = false; }
+            catch (Exception e) { mod.LogError(e.ToString()); markersFailed = true; }
         }
     }
 }

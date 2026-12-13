@@ -52,7 +52,7 @@ namespace ServiceFinder.src.UI
             scaler.referenceResolution = new Vector2(3840f, 2160f);
             scaler.matchWidthOrHeight = 0.5f;
             canvasRect = (RectTransform)host.transform;
-            font = SGModUIResources._ != null ? SGModUIResources._.label.font : null;
+            font = SGModUIResources._?.label.font;
         }
 
         public void Destroy()
@@ -86,7 +86,12 @@ namespace ServiceFinder.src.UI
                         continue;
                     }
 
-                    Marker marker = activeCount < pool.Count ? pool[activeCount] : AddMarker();
+                    if (activeCount == pool.Count)
+                    {
+                        pool.Add(NewMarker());
+                    }
+
+                    Marker marker = pool[activeCount];
                     activeCount++;
                     Bind(marker, report, texts);
                 }
@@ -116,7 +121,7 @@ namespace ServiceFinder.src.UI
             for (int i = 0; i < activeCount; i++)
             {
                 Marker m = pool[i];
-                var world = new Vector3(m.Building.X, m.Building.Y + 30f, m.Building.Z);
+                Vector3 world = new(m.Building.X, m.Building.Y + 30f, m.Building.Z);
                 Vector3 screen = cam.WorldToScreenPoint(world);
                 Vector2 local = default;
                 bool visible = screen.z > 0f && ToCanvas(screen, out local) && InsideCanvas(local, rect);
@@ -192,18 +197,13 @@ namespace ServiceFinder.src.UI
         /// <summary>Closed buildings are grey, critical ones red, the rest use the usage band.</summary>
         private static Color StatusColorOf(BuildingReport report)
         {
-            if (!report.IsOpen)
-            {
-                return Palette.Grey;
-            }
-
-            return report.Diagnosis.Severity == Severity.Critical ? Palette.Red : Palette.ForUsage(report.Level);
+            return !report.IsOpen ? Palette.Grey : report.Diagnosis.Severity == Severity.Critical ? Palette.Red : Palette.ForUsage(report.Level);
         }
 
-        private Marker AddMarker()
+        private Marker NewMarker()
         {
-            var m = new Marker();
-            var go = new GameObject("SF Marker", typeof(RectTransform));
+            Marker m = new();
+            GameObject go = new("SF Marker", typeof(RectTransform));
             go.transform.SetParent(canvasRect, false);
             m.Root = (RectTransform)go.transform;
             Center(m.Root, 0f, 0f, 130f, 130f);
@@ -220,9 +220,9 @@ namespace ServiceFinder.src.UI
             button.onClick.AddListener(() => { if (m.Building != null && onClick != null) { onClick(m.Building.LotIndex); } });
 
             // Label under the badge: dark pill with the name and a coloured chip with the usage.
-            var labelGo = new GameObject("Label", typeof(RectTransform));
+            GameObject labelGo = new("Label", typeof(RectTransform));
             labelGo.transform.SetParent(m.Root, false);
-            var label = (RectTransform)labelGo.transform;
+            RectTransform label = (RectTransform)labelGo.transform;
             Center(label, 0f, -86f, 540f, 58f);
             m.Label = labelGo;
             Image pill = Img(label, null, Palette.Pill, 540f, 58f);
@@ -234,7 +234,7 @@ namespace ServiceFinder.src.UI
 
         private TMPro.TextMeshProUGUI MarkerText(Transform parent, float x, float y, float w, float h, int size, TMPro.TextAlignmentOptions align)
         {
-            var go = new GameObject("Text", typeof(RectTransform), typeof(TMPro.TextMeshProUGUI));
+            GameObject go = new("Text", typeof(RectTransform), typeof(TMPro.TextMeshProUGUI));
             go.transform.SetParent(parent, false);
             Center((RectTransform)go.transform, x, y, w, h);
             TextMeshProUGUI t = go.GetComponent<TMPro.TextMeshProUGUI>();
@@ -255,7 +255,7 @@ namespace ServiceFinder.src.UI
 
         private static Image Img(Transform parent, Sprite sprite, Color color, float w, float h, float x = 0f, float y = 0f, bool raycast = false)
         {
-            var go = new GameObject("Img", typeof(RectTransform), typeof(Image));
+            GameObject go = new("Img", typeof(RectTransform), typeof(Image));
             go.transform.SetParent(parent, false);
             Center((RectTransform)go.transform, x, y, w, h);
             Image img = go.GetComponent<Image>();
