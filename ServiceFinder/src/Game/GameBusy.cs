@@ -103,20 +103,50 @@ namespace ServiceFinder.src.Game
         }
 
         /// <summary>
-        /// The game's Escape menu (tabs Graphics, Audio, Controls). Its panel is PlayerSettings.settingsPanelRect
-        /// (public field, found in Assembly-CSharp.dll). "true" when shown, "false" when hidden, "n/a" when the
-        /// settings object or its panel is missing.
+        /// The game's Escape menu (tabs Graphics, Audio, Controls). PlayerSettings.settingsPanelOpened is set by
+        /// OpenSettings and CloseSettings. The panel itself only slides (SlidePanelX), so its size does not tell.
+        /// "true" / "false" / "n/a".
         /// </summary>
         public static string EscMenuOpen()
         {
             try
             {
                 PlayerSettings settings = PlayerSettings._;
-                if (settings == null || settings.settingsPanelRect == null)
+                return settings == null ? "n/a" : settings.settingsPanelOpened ? "true" : "false";
+            }
+            catch (Exception)
+            {
+                return "n/a";
+            }
+        }
+
+        private static System.Reflection.FieldInfo dataOpenField;
+        private static bool dataOpenLooked;
+
+        /// <summary>
+        /// The game's save and load window (DataUI, also opened by Escape). Reads the private bool dataPanelOpened.
+        /// "true" / "false" / "n/a".
+        /// </summary>
+        public static string DataMenuOpen()
+        {
+            try
+            {
+                DataUI ui = DataUI._;
+                if (ui == null)
                 {
                     return "n/a";
                 }
-                return IsShown(settings.settingsPanelRect) ? "true" : "false";
+                if (!dataOpenLooked)
+                {
+                    dataOpenLooked = true;
+                    dataOpenField = ui.GetType().GetField("dataPanelOpened",
+                        System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Instance);
+                }
+                if (dataOpenField == null)
+                {
+                    return "n/a";
+                }
+                return (bool)dataOpenField.GetValue(ui) ? "true" : "false";
             }
             catch (Exception)
             {
@@ -210,7 +240,7 @@ namespace ServiceFinder.src.Game
 
                 return "main=" + (tools.openMainTool != null) + " bottomLeft=" + tools.bottomLeftOpen
                     + " bottomLeftVisible=" + BottomLeftVisible() + " legacyPanel=" + LegacyPanelOpen()
-                    + " escMenu=" + EscMenuOpen()
+                    + " escMenu=" + EscMenuOpen() + " dataMenu=" + DataMenuOpen()
                     + " overlay=" + tools.overlayOpen + " activeTool=" + (SGModAPI.ActiveTool != null)
                     + " budget=" + BudgetOpen() + " stats=" + StatsOpen();
             }
@@ -240,7 +270,7 @@ namespace ServiceFinder.src.Game
                 // Ignored: this source is unknown after a game update.
             }
 
-            if (BudgetOpen() || StatsOpen() || LegacyPanelOpen() == "true" || EscMenuOpen() == "true")
+            if (BudgetOpen() || StatsOpen() || LegacyPanelOpen() == "true" || EscMenuOpen() == "true" || DataMenuOpen() == "true")
             {
                 return true;
             }
