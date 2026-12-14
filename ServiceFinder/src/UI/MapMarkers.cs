@@ -38,6 +38,20 @@ namespace ServiceFinder.src.UI
         private int activeCount;
         private int selectedLot = -1;
 
+        // Suggested place: a double ring with a label. One at a time.
+        private RectTransform suggestRoot;
+        private Image suggestRing, suggestOuter;
+        private TMPro.TextMeshProUGUI suggestText;
+        private Vector3 suggestAt;
+        private bool suggestOn;
+        private bool inspectorOpen;   // The game's info panel is open: our markers step aside
+
+        /// <summary>The game's info panel is open or closed. While open, the selected marker is hidden.</summary>
+        public void SetInspectorOpen(bool open)
+        {
+            inspectorOpen = open;
+        }
+
         /// <summary>Builds the overlay canvas. Clicks report the lot index of the building.</summary>
         public void Create(Action<int> clickHandler, Func<Category, Sprite> iconLookup)
         {
@@ -46,13 +60,43 @@ namespace ServiceFinder.src.UI
             host = new GameObject("Service Finder Overlay", typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
             Canvas canvas = host.GetComponent<Canvas>();
             canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-            canvas.sortingOrder = 5;
+            // Same layer as the game's own building icons: every window of the game and of the mod draws above them.
+            Canvas alert = MainInterface._?.alertCanvas;
+            if (alert != null)
+            {
+                canvas.sortingLayerID = alert.sortingLayerID;
+                canvas.sortingOrder = alert.sortingOrder;
+            }
+            else
+            {
+                canvas.sortingOrder = -10;
+            }
             CanvasScaler scaler = host.GetComponent<CanvasScaler>();
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution = new Vector2(3840f, 2160f);
             scaler.matchWidthOrHeight = 0.5f;
             canvasRect = (RectTransform)host.transform;
             font = SGModUIResources._?.label.font;
+            CreateSuggestion();
+        }
+
+        /// <summary>Shows or hides the suggested place. The position is in world space; the label is the text.</summary>
+        public void SetSuggestion(bool show, Vector3 world, string label, Color color)
+        {
+            suggestOn = show && suggestRoot != null;
+            suggestAt = world;
+            if (!suggestOn)
+            {
+                if (suggestRoot != null && suggestRoot.gameObject.activeSelf)
+                {
+                    suggestRoot.gameObject.SetActive(false);
+                }
+                return;
+            }
+
+            suggestText.text = label ?? string.Empty;
+            suggestRing.color = color;
+            suggestOuter.color = color;
         }
 
         public void Destroy()
@@ -107,8 +151,45 @@ namespace ServiceFinder.src.UI
             }
         }
 
-        /// <summary>Called every frame after the camera has moved: puts each marker on its building.</summary>
-        public void Project(bool showLabels, float markerScale, Camera cam)
+        /// <summary>Hides the whole marker layer (a game tool or menu is open). The markers keep their state.</summary>
+        public void SetHidden(bool hidden)
+        {
+            host?.SetActive(!hidden);
+        }
+
+        /// <summary>The panel's rectangle in canvas space, or null when no panel is open.</summary>
+        private Rect? PanelArea(RectTransform panel)
+        {
+            if (panel == null || !panel.gameObject.activeInHierarchy)
+            {
+                return null;
+            }
+
+            Vector3[] corners = new Vector3[4];
+            panel.GetWorldCorners(corners);
+            float minX = float.MaxValue, minY = float.MaxValue, maxX = float.MinValue, maxY = float.MinValue;
+            foreach (Vector3 corner in corners)
+            {
+                Vector3 local = canvasRect.InverseTransformPoint(corner);
+                minX = Mathf.Min(minX, local.x);
+                minY = Mathf.Min(minY, local.y);
+                maxX = Mathf.Max(maxX, local.x);
+                maxY = Mathf.Max(maxY, local.y);
+            }
+            return Rect.MinMaxRect(minX, minY, maxX, maxY);
+        }
+
+        /// <summary>True when the marker's centre is inside the panel, with half a marker of margin.</summary>
+        private static bool Covered(Vector2 local, Rect area)
+        {
+            const float half = 65f;
+            return local.x > area.xMin - half && local.x < area.xMax + half
+                && local.y > area.yMin - half && local.y < area.yMax + half;
+        }
+
+        /// <summary>Called every frame after the camera has moved: puts each marker on its building.
+        /// A marker under the open panel is hidden, so the panel is never covered.</summary>
+        public void Project(bool showLabels, float markerScale, Camera cam, RectTransform panel)
         {
             if (host == null || cam == null)
             {
@@ -116,7 +197,25 @@ namespace ServiceFinder.src.UI
             }
 
             Rect rect = canvasRect.rect;
+            Rect? under = PanelArea(panel);
             float phase = Mathf.Repeat(Time.time, PulseSeconds) / PulseSeconds;
+
+            if (suggestOn)
+            {
+                Vector3 at = new(suggestAt.x, suggestAt.y + 30f, suggestAt.z);
+                Vector3 screenAt = cam.WorldToScreenPoint(at);
+                Vector2 localAt = default;
+                bool shown = screenAt.z > 0f && ToCanvas(screenAt, out localAt) && InsideCanvas(localAt, rect)
+                    && !(under.HasValue && Covered(localAt, under.Value));
+                if (suggestRoot.gameObject.activeSelf != shown)
+                {
+                    suggestRoot.gameObject.SetActive(shown);
+                }
+                if (shown)
+                {
+                    suggestRoot.anchoredPosition = localAt;
+                }
+            }
 
             for (int i = 0; i < activeCount; i++)
             {
@@ -124,7 +223,9 @@ namespace ServiceFinder.src.UI
                 Vector3 world = new(m.Building.X, m.Building.Y + 30f, m.Building.Z);
                 Vector3 screen = cam.WorldToScreenPoint(world);
                 Vector2 local = default;
-                bool visible = screen.z > 0f && ToCanvas(screen, out local) && InsideCanvas(local, rect);
+                bool hiddenForInspector = inspectorOpen;   // The game's own panel wins over our markers
+                bool visible = screen.z > 0f && ToCanvas(screen, out local) && InsideCanvas(local, rect)
+                    && !hiddenForInspector && !(under.HasValue && Covered(local, under.Value));
                 if (!visible)
                 {
                     if (m.Root.gameObject.activeSelf)
@@ -164,6 +265,19 @@ namespace ServiceFinder.src.UI
             }
         }
 
+        private void CreateSuggestion()
+        {
+            GameObject go = new("SF Suggestion", typeof(RectTransform));
+            go.transform.SetParent(canvasRect, false);
+            suggestRoot = (RectTransform)go.transform;
+            Center(suggestRoot, 0f, 0f, 140f, 140f);
+            suggestOuter = Img(suggestRoot, UiSprites.Ring, Color.white, 140f, 140f);
+            suggestRing = Img(suggestRoot, UiSprites.Ring, Color.white, 104f, 104f);
+            Image pill = Img(suggestRoot, null, Palette.Pill, 420f, 52f, 0f, -92f);
+            suggestText = MarkerText(pill.transform, 0f, 0f, 400f, 52f, 36, TMPro.TextAlignmentOptions.Center);
+            suggestRoot.gameObject.SetActive(false);
+        }
+
         private bool ToCanvas(Vector3 screen, out Vector2 local)
         {
             return RectTransformUtility.ScreenPointToLocalPointInRectangle(canvasRect, new Vector2(screen.x, screen.y), null, out local);
@@ -183,7 +297,9 @@ namespace ServiceFinder.src.UI
             m.StatusColor = StatusColorOf(report);
             m.Ring.color = m.StatusColor;
             m.Icon.sprite = iconOf != null && iconOf(b.Category) != null ? iconOf(b.Category) : UiSprites.Disc;
-            m.Icon.color = Palette.ForCategory(b.Category);
+            // The badge takes the game's colour of the service type; the glyph is dark on it.
+            m.Badge.color = Palette.ForCategory(b.Category);
+            m.Icon.color = Palette.Dark;
             m.Name.text = texts.BuildingName(report);
             m.Chip.color = m.StatusColor;
             m.ChipText.text = texts.Chip(report);

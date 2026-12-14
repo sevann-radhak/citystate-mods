@@ -495,6 +495,118 @@
     {
       "key": "servicefinder.value.meters",
       "text": "{0} m"
+    },
+    {
+      "key": "servicefinder.settings.dock",
+      "text": "Aggancia l'icona alla barra di gioco"
+    },
+    {
+      "key": "servicefinder.trend.label",
+      "text": "Tendenza"
+    },
+    {
+      "key": "servicefinder.trend.unknown",
+      "text": "Servono 2 mesi di dati"
+    },
+    {
+      "key": "servicefinder.trend.stable",
+      "text": "Stabile"
+    },
+    {
+      "key": "servicefinder.trend.falling",
+      "text": "{0} %/mese"
+    },
+    {
+      "key": "servicefinder.trend.rising",
+      "text": "{0} %/mese · piena tra ~{1} mesi"
+    },
+    {
+      "key": "servicefinder.trend.risingNow",
+      "text": "{0} %/mese · piena ora"
+    },
+    {
+      "key": "servicefinder.insight.expensive",
+      "text": "Costoso per l'uso: valuta di ridurre il budget o chiuderlo."
+    },
+    {
+      "key": "servicefinder.cost.label",
+      "text": "Costo"
+    },
+    {
+      "key": "servicefinder.cost.value",
+      "text": "{0}/mese · {1} per utente"
+    },
+    {
+      "key": "servicefinder.card.fullIn",
+      "text": "piena tra ~{0} m"
+    },
+    {
+      "key": "servicefinder.panel.summaryCost",
+      "text": "{0} edifici · {1} critici · {2} avvisi · {3}/mese"
+    },
+    {
+      "key": "servicefinder.coverage.buildHere",
+      "text": "Costruisci {0} qui"
+    },
+    {
+      "key": "servicefinder.coverage.showSuggested",
+      "text": "Mostra il luogo suggerito"
+    },
+    {
+      "key": "servicefinder.sort.label",
+      "text": "Ordina"
+    },
+    {
+      "key": "servicefinder.sort.usage",
+      "text": "Uso"
+    },
+    {
+      "key": "servicefinder.sort.cost",
+      "text": "Costo"
+    },
+    {
+      "key": "servicefinder.sort.trend",
+      "text": "Tendenza"
+    },
+    {
+      "key": "servicefinder.sort.name",
+      "text": "Nome"
+    },
+    {
+      "key": "servicefinder.filter.label",
+      "text": "Mostra"
+    },
+    {
+      "key": "servicefinder.filter.all",
+      "text": "Tutti"
+    },
+    {
+      "key": "servicefinder.filter.problems",
+      "text": "Problemi"
+    },
+    {
+      "key": "servicefinder.filter.full",
+      "text": "Pieni"
+    },
+    {
+      "key": "servicefinder.filter.closed",
+      "text": "Chiusi"
+    },
+    {
+      "key": "servicefinder.status.fillingSoon",
+      "text": "Si sta riempiendo"
+    },
+    {
+      "key": "servicefinder.problem.fillingSoon.title",
+      "text": "{0} di {1}: si sta riempiendo"
+    },
+    {
+      "key": "servicefinder.cause.fillingSoon",
+      "text": "Pieno in circa {0} mesi a questo ritmo."
+    },
+    {
+      "key": "servicefinder.fix.fillingSoon",
+      "text": "Pianifica subito un ampliamento."
     }
   ]
 }

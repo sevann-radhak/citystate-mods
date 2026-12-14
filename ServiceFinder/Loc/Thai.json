@@ -495,6 +495,118 @@
     {
       "key": "servicefinder.value.meters",
       "text": "{0} ม."
+    },
+    {
+      "key": "servicefinder.settings.dock",
+      "text": "จุดยึดไอคอนไว้ที่แถบของเกม"
+    },
+    {
+      "key": "servicefinder.trend.label",
+      "text": "แนวโน้ม"
+    },
+    {
+      "key": "servicefinder.trend.unknown",
+      "text": "ต้องมีข้อมูล 2 เดือน"
+    },
+    {
+      "key": "servicefinder.trend.stable",
+      "text": "คงที่"
+    },
+    {
+      "key": "servicefinder.trend.falling",
+      "text": "{0} %/เดือน"
+    },
+    {
+      "key": "servicefinder.trend.rising",
+      "text": "{0} %/เดือน · เต็มในประมาณ {1} เดือน"
+    },
+    {
+      "key": "servicefinder.trend.risingNow",
+      "text": "{0} %/เดือน · เต็มแล้ว"
+    },
+    {
+      "key": "servicefinder.insight.expensive",
+      "text": "แพงเมื่อเทียบกับการใช้งาน: ควรลดงบหรือปิดอาคาร"
+    },
+    {
+      "key": "servicefinder.cost.label",
+      "text": "ค่าใช้จ่าย"
+    },
+    {
+      "key": "servicefinder.cost.value",
+      "text": "{0}/เดือน · {1} ต่อผู้ใช้"
+    },
+    {
+      "key": "servicefinder.card.fullIn",
+      "text": "เต็มในประมาณ {0} เดือน"
+    },
+    {
+      "key": "servicefinder.panel.summaryCost",
+      "text": "{0} อาคาร · วิกฤต {1} · เตือน {2} · {3}/เดือน"
+    },
+    {
+      "key": "servicefinder.coverage.buildHere",
+      "text": "สร้าง{0}ที่นี่"
+    },
+    {
+      "key": "servicefinder.coverage.showSuggested",
+      "text": "แสดงตำแหน่งที่แนะนำ"
+    },
+    {
+      "key": "servicefinder.sort.label",
+      "text": "เรียงตาม"
+    },
+    {
+      "key": "servicefinder.sort.usage",
+      "text": "การใช้งาน"
+    },
+    {
+      "key": "servicefinder.sort.cost",
+      "text": "ค่าใช้จ่าย"
+    },
+    {
+      "key": "servicefinder.sort.trend",
+      "text": "แนวโน้ม"
+    },
+    {
+      "key": "servicefinder.sort.name",
+      "text": "ชื่อ"
+    },
+    {
+      "key": "servicefinder.filter.label",
+      "text": "แสดง"
+    },
+    {
+      "key": "servicefinder.filter.all",
+      "text": "ทั้งหมด"
+    },
+    {
+      "key": "servicefinder.filter.problems",
+      "text": "ปัญหา"
+    },
+    {
+      "key": "servicefinder.filter.full",
+      "text": "เต็ม"
+    },
+    {
+      "key": "servicefinder.filter.closed",
+      "text": "ปิด"
+    },
+    {
+      "key": "servicefinder.status.fillingSoon",
+      "text": "ใกล้เต็ม"
+    },
+    {
+      "key": "servicefinder.problem.fillingSoon.title",
+      "text": "{0} จาก {1}: ใกล้เต็ม"
+    },
+    {
+      "key": "servicefinder.cause.fillingSoon",
+      "text": "ที่อัตรานี้จะเต็มในประมาณ {0} เดือน"
+    },
+    {
+      "key": "servicefinder.fix.fillingSoon",
+      "text": "วางแผนขยายตอนนี้"
     }
   ]
 }

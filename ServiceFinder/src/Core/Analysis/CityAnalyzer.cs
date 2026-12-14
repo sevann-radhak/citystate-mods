@@ -60,6 +60,12 @@ namespace ServiceFinder.src.Core.Analysis
                     s.Users += b.Snapshot.Users;
                     s.Capacity += b.Snapshot.Capacity;
                 }
+                s.Cost += b.Snapshot.MonthlyCost;
+                int? months = b.Snapshot.Trend.MonthsToFull;
+                if (months.HasValue && b.IsOpen && (!s.SoonestFullMonths.HasValue || months.Value < s.SoonestFullMonths.Value))
+                {
+                    s.SoonestFullMonths = months.Value;
+                }
                 if (b.Diagnosis.Severity == Severity.Critical)
                 {
                     s.Critical++;

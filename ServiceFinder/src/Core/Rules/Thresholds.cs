@@ -9,6 +9,9 @@ namespace ServiceFinder.src.Core.Rules
         /// <summary>Usage above this value is "over capacity" (critical).</summary>
         public const float OverCapacity = 1.05f;
 
+        /// <summary>A building that will be full within this many months at its current pace is "filling soon".</summary>
+        public const int FillingSoonMonths = 3;
+
         /// <summary>Workers below this share of jobs is "missing workers" (warning).</summary>
         public const float StaffingRatio = 0.8f;
 

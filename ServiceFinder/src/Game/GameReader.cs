@@ -201,6 +201,7 @@ namespace ServiceFinder.src.Game
                 Jobs = lu.data.jobs,
                 FundingPercent = Budget._ != null ? Budget._.GetGlobalFunding(lu.estate) : 100f,
                 DesignYield = lu.realtime.layoutYield,
+                MonthlyCost = MonthlyCostOf(lu, utility),
                 Floors = lu.data.floorsReal,
                 MaxFloors = EstateUtils.ServiceMaxFloors(lu.data.service),
                 RoadlessPasses = lu.roadlessPasses,
@@ -209,6 +210,19 @@ namespace ServiceFinder.src.Game
                 Y = lu.data.center.y,
                 Z = lu.data.center.z,
             };
+        }
+
+        /// <summary>The game's monthly cost of the service: wages and funding. Utilities count jobs. Zero when unknown.</summary>
+        private static float MonthlyCostOf(LotUnit lu, bool utility)
+        {
+            try
+            {
+                return lu.data.GetServiceCost(utility ? lu.data.jobs : lu.data.workers);
+            }
+            catch (System.Exception)
+            {
+                return 0f;
+            }
         }
 
         /// <summary>The game's own name for the building. Empty when the game has none (the UI names parks).</summary>

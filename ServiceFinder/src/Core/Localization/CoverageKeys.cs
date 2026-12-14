@@ -16,5 +16,7 @@ namespace ServiceFinder.src.Core.Localization
         public const string FarBusinessesTitle = Prefix + "coverage.far.businesses.title";
         public const string FarCause = Prefix + "coverage.far.cause";
         public const string FarFix = Prefix + "coverage.far.fix";
+        public const string BuildHere = Prefix + "coverage.buildHere";
+        public const string ShowSuggested = Prefix + "coverage.showSuggested";
     }
 }

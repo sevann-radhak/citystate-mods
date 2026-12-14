@@ -1,3 +1,4 @@
+using ServiceFinder.src.Core.Analysis;
 using ServiceFinder.src.Core.Coverage;
 
 namespace ServiceFinder.src.Core.Domain
@@ -49,6 +50,12 @@ namespace ServiceFinder.src.Core.Domain
 
         /// <summary>Service area of the building. Null when it has none (utilities, prisons, parks).</summary>
         public CoverageService? Service { get; init; }
+
+        /// <summary>Monthly cost of the service: wages and funding. Zero when closed.</summary>
+        public float MonthlyCost { get; init; }
+
+        /// <summary>Fill trend from the monthly history. Set by the history before the analysis.</summary>
+        public UsageTrend Trend { get; set; } = UsageTrend.Unknown;
 
         /// <summary>World position, for the map marker and the camera.</summary>
         public float X { get; init; }

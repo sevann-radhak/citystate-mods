@@ -24,6 +24,9 @@ namespace ServiceFinder.src.UI
         public static readonly Color Track = Hex("#B9CBC5");
 
         // Panel text. All of them are readable on the light surfaces above.
+        // Window title bar: teal with light text (contrast about 5.4 : 1).
+        public static readonly Color Header = Hex("#2E6F6A");
+        public static readonly Color HeaderInk = Hex("#F3ECD9");
         public static readonly Color Ink = Hex("#16343A");
         public static readonly Color InkOnActive = Hex("#FFFFFF");
         public static readonly Color InkMuted = Hex("#4A625F");
@@ -47,7 +50,18 @@ namespace ServiceFinder.src.UI
         /// <summary>The game's own colour of the service type, with a fallback when the game has none.</summary>
         public static Color ForCategory(Category category)
         {
-            return GameServices.ColorOf(category) ?? FallbackFor(category);
+            // Some game estate colours come out grey: those fall back to the mod's own soft palette.
+            Color? game = GameServices.ColorOf(category);
+            return game.HasValue && Saturation(game.Value) >= MinSaturation ? game.Value : FallbackFor(category);
+        }
+
+        private const float MinSaturation = 0.3f;
+
+        private static float Saturation(Color c)
+        {
+            float max = Mathf.Max(c.r, Mathf.Max(c.g, c.b));
+            float min = Mathf.Min(c.r, Mathf.Min(c.g, c.b));
+            return max <= 0f ? 0f : (max - min) / max;
         }
 
         /// <summary>Pastel card background of a category. The active card has a stronger tint.</summary>

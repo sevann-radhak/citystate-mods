@@ -18,5 +18,6 @@ namespace ServiceFinder.src.Core.Domain
         FewWorkers,
         NetworkOverloaded,
         NetworkNearLimit,
+        FillingSoon,
     }
 }

@@ -495,6 +495,118 @@
     {
       "key": "servicefinder.value.meters",
       "text": "{0} м"
+    },
+    {
+      "key": "servicefinder.settings.dock",
+      "text": "Закрепить значок на панели игры"
+    },
+    {
+      "key": "servicefinder.trend.label",
+      "text": "Тренд"
+    },
+    {
+      "key": "servicefinder.trend.unknown",
+      "text": "Нужно 2 месяца данных"
+    },
+    {
+      "key": "servicefinder.trend.stable",
+      "text": "Стабильно"
+    },
+    {
+      "key": "servicefinder.trend.falling",
+      "text": "{0} %/мес."
+    },
+    {
+      "key": "servicefinder.trend.rising",
+      "text": "{0} %/мес. · заполнится через ~{1} мес."
+    },
+    {
+      "key": "servicefinder.trend.risingNow",
+      "text": "{0} %/мес. · уже заполнено"
+    },
+    {
+      "key": "servicefinder.insight.expensive",
+      "text": "Дорого для такой загрузки: стоит снизить бюджет или закрыть."
+    },
+    {
+      "key": "servicefinder.cost.label",
+      "text": "Расходы"
+    },
+    {
+      "key": "servicefinder.cost.value",
+      "text": "{0}/мес. · {1} на пользователя"
+    },
+    {
+      "key": "servicefinder.card.fullIn",
+      "text": "заполнится через ~{0} мес."
+    },
+    {
+      "key": "servicefinder.panel.summaryCost",
+      "text": "{0} зданий · {1} крит. · {2} предупр. · {3}/мес."
+    },
+    {
+      "key": "servicefinder.coverage.buildHere",
+      "text": "Постройте здесь: {0}"
+    },
+    {
+      "key": "servicefinder.coverage.showSuggested",
+      "text": "Показать рекомендуемое место"
+    },
+    {
+      "key": "servicefinder.sort.label",
+      "text": "Сортировка"
+    },
+    {
+      "key": "servicefinder.sort.usage",
+      "text": "Загрузка"
+    },
+    {
+      "key": "servicefinder.sort.cost",
+      "text": "Расходы"
+    },
+    {
+      "key": "servicefinder.sort.trend",
+      "text": "Тренд"
+    },
+    {
+      "key": "servicefinder.sort.name",
+      "text": "Название"
+    },
+    {
+      "key": "servicefinder.filter.label",
+      "text": "Показать"
+    },
+    {
+      "key": "servicefinder.filter.all",
+      "text": "Все"
+    },
+    {
+      "key": "servicefinder.filter.problems",
+      "text": "Проблемы"
+    },
+    {
+      "key": "servicefinder.filter.full",
+      "text": "Заполнены"
+    },
+    {
+      "key": "servicefinder.filter.closed",
+      "text": "Закрыты"
+    },
+    {
+      "key": "servicefinder.status.fillingSoon",
+      "text": "Заполняется"
+    },
+    {
+      "key": "servicefinder.problem.fillingSoon.title",
+      "text": "{0} из {1}: заполняется"
+    },
+    {
+      "key": "servicefinder.cause.fillingSoon",
+      "text": "При таком темпе заполнится примерно через {0} мес."
+    },
+    {
+      "key": "servicefinder.fix.fillingSoon",
+      "text": "Запланируйте расширение сейчас."
     }
   ]
 }

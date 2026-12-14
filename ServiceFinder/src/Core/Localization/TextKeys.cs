@@ -64,6 +64,7 @@ namespace ServiceFinder.src.Core.Localization
         public const string SettingsLabels = Prefix + "settings.labels";
         public const string SettingsMarkerSize = Prefix + "settings.markerSize";
         public const string SettingsRings = Prefix + "settings.rings";
+        public const string SettingsDock = Prefix + "settings.dock";
 
         // Service areas and rings
         public const string ActionShowOnMap = Prefix + "action.showOnMap";
@@ -89,6 +90,31 @@ namespace ServiceFinder.src.Core.Localization
         public const string FixOverCapacityExpand = Prefix + "fix.overCapacityExpand";
         public const string FixOverCapacityMax = Prefix + "fix.overCapacityMax";
         public const string FixFundingSuffix = Prefix + "fix.fundingSuffix";
+
+        // Trend, cost and insight (v5)
+        public const string TrendLabel = Prefix + "trend.label";
+        public const string TrendUnknown = Prefix + "trend.unknown";
+        public const string TrendStable = Prefix + "trend.stable";
+        public const string TrendFalling = Prefix + "trend.falling";
+        public const string TrendRising = Prefix + "trend.rising";
+        public const string TrendRisingNow = Prefix + "trend.risingNow";
+        public const string InsightExpensive = Prefix + "insight.expensive";
+        public const string CostLabel = Prefix + "cost.label";
+        public const string CostValue = Prefix + "cost.value";
+        public const string CardFullIn = Prefix + "card.fullIn";
+        public const string PanelSummaryCost = Prefix + "panel.summaryCost";
+
+        // Sort and filter of the Buildings tab (v5)
+        public const string SortLabel = Prefix + "sort.label";
+        public const string SortUsage = Prefix + "sort.usage";
+        public const string SortCost = Prefix + "sort.cost";
+        public const string SortTrend = Prefix + "sort.trend";
+        public const string SortName = Prefix + "sort.name";
+        public const string FilterLabel = Prefix + "filter.label";
+        public const string FilterAll = Prefix + "filter.all";
+        public const string FilterProblems = Prefix + "filter.problems";
+        public const string FilterFull = Prefix + "filter.full";
+        public const string FilterClosed = Prefix + "filter.closed";
 
         /// <summary>Prefix of the status labels used on building rows.</summary>
         public const string StatusPrefix = Prefix + "status.";

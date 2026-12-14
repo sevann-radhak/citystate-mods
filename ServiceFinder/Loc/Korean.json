@@ -495,6 +495,118 @@
     {
       "key": "servicefinder.value.meters",
       "text": "{0} m"
+    },
+    {
+      "key": "servicefinder.settings.dock",
+      "text": "게임 하단 바에 아이콘 고정"
+    },
+    {
+      "key": "servicefinder.trend.label",
+      "text": "추세"
+    },
+    {
+      "key": "servicefinder.trend.unknown",
+      "text": "2개월 데이터가 필요합니다"
+    },
+    {
+      "key": "servicefinder.trend.stable",
+      "text": "안정"
+    },
+    {
+      "key": "servicefinder.trend.falling",
+      "text": "{0} %/월"
+    },
+    {
+      "key": "servicefinder.trend.rising",
+      "text": "{0} %/월 · 약 {1}개월 후 가득 참"
+    },
+    {
+      "key": "servicefinder.trend.risingNow",
+      "text": "{0} %/월 · 지금 가득 참"
+    },
+    {
+      "key": "servicefinder.insight.expensive",
+      "text": "이용률에 비해 비쌉니다. 예산을 낮추거나 폐쇄하세요."
+    },
+    {
+      "key": "servicefinder.cost.label",
+      "text": "비용"
+    },
+    {
+      "key": "servicefinder.cost.value",
+      "text": "{0}/월 · 이용자당 {1}"
+    },
+    {
+      "key": "servicefinder.card.fullIn",
+      "text": "약 {0}개월 후 가득"
+    },
+    {
+      "key": "servicefinder.panel.summaryCost",
+      "text": "{0}개 건물 · 심각 {1} · 경고 {2} · {3}/월"
+    },
+    {
+      "key": "servicefinder.coverage.buildHere",
+      "text": "여기에 {0} 건설"
+    },
+    {
+      "key": "servicefinder.coverage.showSuggested",
+      "text": "추천 위치 보기"
+    },
+    {
+      "key": "servicefinder.sort.label",
+      "text": "정렬"
+    },
+    {
+      "key": "servicefinder.sort.usage",
+      "text": "이용률"
+    },
+    {
+      "key": "servicefinder.sort.cost",
+      "text": "비용"
+    },
+    {
+      "key": "servicefinder.sort.trend",
+      "text": "추세"
+    },
+    {
+      "key": "servicefinder.sort.name",
+      "text": "이름"
+    },
+    {
+      "key": "servicefinder.filter.label",
+      "text": "표시"
+    },
+    {
+      "key": "servicefinder.filter.all",
+      "text": "전체"
+    },
+    {
+      "key": "servicefinder.filter.problems",
+      "text": "문제"
+    },
+    {
+      "key": "servicefinder.filter.full",
+      "text": "가득 참"
+    },
+    {
+      "key": "servicefinder.filter.closed",
+      "text": "폐쇄"
+    },
+    {
+      "key": "servicefinder.status.fillingSoon",
+      "text": "가득 차는 중"
+    },
+    {
+      "key": "servicefinder.problem.fillingSoon.title",
+      "text": "{0}/{1}: 가득 차는 중"
+    },
+    {
+      "key": "servicefinder.cause.fillingSoon",
+      "text": "이 속도면 약 {0}개월 후 가득 찹니다."
+    },
+    {
+      "key": "servicefinder.fix.fillingSoon",
+      "text": "지금 확장을 계획하세요."
     }
   ]
 }

@@ -20,16 +20,9 @@ namespace ServiceFinder.src.Core.Localization
         /// <summary>Card title with the number of lots and the service name, e.g. "5 homes without Elementary School".</summary>
         public string Title(ServiceCoverage coverage)
         {
-            string key;
-            if (coverage.Gap == CoverageGap.Uncovered)
-            {
-                key = coverage.IsResidential ? CoverageKeys.UncoveredHomesTitle : CoverageKeys.UncoveredBusinessesTitle;
-            }
-            else
-            {
-                key = coverage.IsResidential ? CoverageKeys.FarHomesTitle : CoverageKeys.FarBusinessesTitle;
-            }
-
+            string key = coverage.Gap == CoverageGap.Uncovered
+                ? coverage.IsResidential ? CoverageKeys.UncoveredHomesTitle : CoverageKeys.UncoveredBusinessesTitle
+                : coverage.IsResidential ? CoverageKeys.FarHomesTitle : CoverageKeys.FarBusinessesTitle;
             return text.Get(key, coverage.Lots.Count, ServiceName(coverage.Service));
         }
 
@@ -41,6 +34,18 @@ namespace ServiceFinder.src.Core.Localization
         public string Fix(ServiceCoverage coverage)
         {
             return text.Get(coverage.Gap == CoverageGap.Uncovered ? CoverageKeys.UncoveredFix : CoverageKeys.FarFix);
+        }
+
+        /// <summary>Marker label of a suggested place, e.g. "Build Elementary School here".</summary>
+        public string BuildHere(CoverageService service)
+        {
+            return text.Get(CoverageKeys.BuildHere, ServiceName(service));
+        }
+
+        /// <summary>Button of a suggested place.</summary>
+        public string ShowSuggested()
+        {
+            return text.Get(CoverageKeys.ShowSuggested);
         }
 
         private string ServiceName(CoverageService service)

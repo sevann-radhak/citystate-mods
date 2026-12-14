@@ -28,6 +28,12 @@ namespace ServiceFinder.src.Core.Analysis
 
         public int Warning { get; set; }
 
+        /// <summary>Monthly cost of all buildings of the category.</summary>
+        public float Cost { get; set; }
+
+        /// <summary>Fewest months to full of any open building in the category. Null when none is filling up.</summary>
+        public int? SoonestFullMonths { get; set; }
+
         /// <summary>Usage of the category: network load for utilities, users / capacity otherwise.</summary>
         public float Usage =>
             Category.IsUtility() ? NetworkLoad : (Capacity > 0f ? Users / Capacity : 0f);

@@ -45,5 +45,29 @@ namespace ServiceFinder.src.UI
 
         /// <summary>The panel was closed (by any way): clears the active card and the selection.</summary>
         void PanelClosed();
+
+        /// <summary>Trend, cost and sort/filter texts.</summary>
+        InsightTexts Insight { get; }
+
+        /// <summary>Sort of the Buildings tab.</summary>
+        BuildingSort Sort { get; }
+
+        /// <summary>Filter of the Buildings tab.</summary>
+        BuildingFilter StatusFilter { get; }
+
+        /// <summary>The game's money text of a value.</summary>
+        string Money(float value);
+
+        /// <summary>Sort chip click. Saved with the settings.</summary>
+        void SetSort(BuildingSort sort);
+
+        /// <summary>Filter chip click. Saved with the settings.</summary>
+        void SetStatusFilter(BuildingFilter filter);
+
+        /// <summary>Suggested place of a coverage card. False when there is none.</summary>
+        bool TryGetSuggestion(ServiceCoverage coverage, out SuggestedSite site);
+
+        /// <summary>Shows the card's lots and the suggested place on the map, and moves the camera there.</summary>
+        void ShowSuggestedPlace(ServiceCoverage coverage);
     }
 }

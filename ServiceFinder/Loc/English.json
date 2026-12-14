@@ -491,6 +491,118 @@
     {
       "key": "servicefinder.value.meters",
       "text": "{0} m"
+    },
+    {
+      "key": "servicefinder.settings.dock",
+      "text": "Dock icon in the game bar"
+    },
+    {
+      "key": "servicefinder.trend.label",
+      "text": "Trend"
+    },
+    {
+      "key": "servicefinder.trend.unknown",
+      "text": "Needs 2 months of data"
+    },
+    {
+      "key": "servicefinder.trend.stable",
+      "text": "Stable"
+    },
+    {
+      "key": "servicefinder.trend.falling",
+      "text": "{0} %/month"
+    },
+    {
+      "key": "servicefinder.trend.rising",
+      "text": "{0} %/month · full in ~{1} months"
+    },
+    {
+      "key": "servicefinder.trend.risingNow",
+      "text": "{0} %/month · full now"
+    },
+    {
+      "key": "servicefinder.insight.expensive",
+      "text": "Expensive for its use: consider lowering its budget or closing it."
+    },
+    {
+      "key": "servicefinder.cost.label",
+      "text": "Cost"
+    },
+    {
+      "key": "servicefinder.cost.value",
+      "text": "{0}/month · {1} per user"
+    },
+    {
+      "key": "servicefinder.card.fullIn",
+      "text": "full in ~{0} mo"
+    },
+    {
+      "key": "servicefinder.panel.summaryCost",
+      "text": "{0} buildings · {1} critical · {2} warnings · {3}/month"
+    },
+    {
+      "key": "servicefinder.coverage.buildHere",
+      "text": "Build {0} here"
+    },
+    {
+      "key": "servicefinder.coverage.showSuggested",
+      "text": "Show suggested place"
+    },
+    {
+      "key": "servicefinder.sort.label",
+      "text": "Sort"
+    },
+    {
+      "key": "servicefinder.sort.usage",
+      "text": "Usage"
+    },
+    {
+      "key": "servicefinder.sort.cost",
+      "text": "Cost"
+    },
+    {
+      "key": "servicefinder.sort.trend",
+      "text": "Trend"
+    },
+    {
+      "key": "servicefinder.sort.name",
+      "text": "Name"
+    },
+    {
+      "key": "servicefinder.filter.label",
+      "text": "Show"
+    },
+    {
+      "key": "servicefinder.filter.all",
+      "text": "All"
+    },
+    {
+      "key": "servicefinder.filter.problems",
+      "text": "Problems"
+    },
+    {
+      "key": "servicefinder.filter.full",
+      "text": "Full"
+    },
+    {
+      "key": "servicefinder.filter.closed",
+      "text": "Closed"
+    },
+    {
+      "key": "servicefinder.status.fillingSoon",
+      "text": "Filling up"
+    },
+    {
+      "key": "servicefinder.problem.fillingSoon.title",
+      "text": "{0} of {1}: filling up"
+    },
+    {
+      "key": "servicefinder.cause.fillingSoon",
+      "text": "Full in about {0} months at this pace."
+    },
+    {
+      "key": "servicefinder.fix.fillingSoon",
+      "text": "Plan an expansion now."
     }
   ]
 }

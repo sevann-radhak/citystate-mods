@@ -15,12 +15,16 @@ namespace ServiceFinder.src.Game
             return lots != null && index >= 0 && index < lots.Length ? lots[index] : null;
         }
 
-        /// <summary>Moves the game camera to the building and opens the game's inspector.</summary>
+        /// <summary>Moves the game camera to the building. The game's own info panel is not opened.</summary>
         public static void GoTo(BuildingSnapshot building)
         {
             Vector3 position = new(building.X, building.Y, building.Z);
             Metropolis_Camera._?.MoveCameraTo(position, keepZoom: true);
+        }
 
+        /// <summary>Opens the game's own info panel of a building. Only used when the player clicks our marker.</summary>
+        public static void OpenInspector(BuildingSnapshot building)
+        {
             LotUnit lot = LotAt(building.LotIndex);
             if (Census._ != null && lot != null)
             {
@@ -83,6 +87,38 @@ namespace ServiceFinder.src.Game
                 Category.Transport => EstateType.TRA,
                 _ => null,
             };
+        }
+
+        /// <summary>True when the game's label font has the three trend arrows, searching its fallbacks too.</summary>
+        public static bool HasArrowGlyphs()
+        {
+            try
+            {
+                TMPro.TMP_FontAsset font = SGModUIResources._?.label?.font;
+                return font != null && font.HasCharacter('↑', true) && font.HasCharacter('↓', true) && font.HasCharacter('→', true);
+            }
+            catch (System.Exception)
+            {
+                return false;
+            }
+        }
+
+        /// <summary>The game's money text, e.g. "₼1,200". Falls back to a plain number when the game has none.</summary>
+        public static string Money(float value)
+        {
+            try
+            {
+                string text = SG.MetroDollar(value);
+                if (!string.IsNullOrEmpty(text))
+                {
+                    return text;
+                }
+            }
+            catch (System.Exception)
+            {
+                // Fall through to the plain number.
+            }
+            return Mathf.RoundToInt(value).ToString("N0", System.Globalization.CultureInfo.InvariantCulture);
         }
 
         /// <summary>The game icon of a category. Parks use the mod's own tree icon.</summary>

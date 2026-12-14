@@ -495,6 +495,118 @@
     {
       "key": "servicefinder.value.meters",
       "text": "{0} 米"
+    },
+    {
+      "key": "servicefinder.settings.dock",
+      "text": "将图标停靠到游戏栏"
+    },
+    {
+      "key": "servicefinder.trend.label",
+      "text": "趋势"
+    },
+    {
+      "key": "servicefinder.trend.unknown",
+      "text": "需要2个月的数据"
+    },
+    {
+      "key": "servicefinder.trend.stable",
+      "text": "稳定"
+    },
+    {
+      "key": "servicefinder.trend.falling",
+      "text": "{0} %/月"
+    },
+    {
+      "key": "servicefinder.trend.rising",
+      "text": "{0} %/月 · 约{1}个月后满员"
+    },
+    {
+      "key": "servicefinder.trend.risingNow",
+      "text": "{0} %/月 · 已满员"
+    },
+    {
+      "key": "servicefinder.insight.expensive",
+      "text": "使用率低但成本高于同类：考虑降低预算或关闭。"
+    },
+    {
+      "key": "servicefinder.cost.label",
+      "text": "成本"
+    },
+    {
+      "key": "servicefinder.cost.value",
+      "text": "{0}/月 · 每人{1}"
+    },
+    {
+      "key": "servicefinder.card.fullIn",
+      "text": "约{0}个月后满员"
+    },
+    {
+      "key": "servicefinder.panel.summaryCost",
+      "text": "{0}座建筑 · {1}严重 · {2}警告 · {3}/月"
+    },
+    {
+      "key": "servicefinder.coverage.buildHere",
+      "text": "在此建造{0}"
+    },
+    {
+      "key": "servicefinder.coverage.showSuggested",
+      "text": "显示建议位置"
+    },
+    {
+      "key": "servicefinder.sort.label",
+      "text": "排序"
+    },
+    {
+      "key": "servicefinder.sort.usage",
+      "text": "使用率"
+    },
+    {
+      "key": "servicefinder.sort.cost",
+      "text": "成本"
+    },
+    {
+      "key": "servicefinder.sort.trend",
+      "text": "趋势"
+    },
+    {
+      "key": "servicefinder.sort.name",
+      "text": "名称"
+    },
+    {
+      "key": "servicefinder.filter.label",
+      "text": "显示"
+    },
+    {
+      "key": "servicefinder.filter.all",
+      "text": "全部"
+    },
+    {
+      "key": "servicefinder.filter.problems",
+      "text": "问题"
+    },
+    {
+      "key": "servicefinder.filter.full",
+      "text": "已满"
+    },
+    {
+      "key": "servicefinder.filter.closed",
+      "text": "关闭"
+    },
+    {
+      "key": "servicefinder.status.fillingSoon",
+      "text": "即将满员"
+    },
+    {
+      "key": "servicefinder.problem.fillingSoon.title",
+      "text": "{0}/{1}：即将满员"
+    },
+    {
+      "key": "servicefinder.cause.fillingSoon",
+      "text": "按此速度约{0}个月后满员。"
+    },
+    {
+      "key": "servicefinder.fix.fillingSoon",
+      "text": "现在就规划扩建。"
     }
   ]
 }
