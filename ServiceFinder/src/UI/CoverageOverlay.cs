@@ -1,239 +1,149 @@
-using ServiceFinder.src.Core.Analysis;
-
-using ServiceFinder.src.Core.Coverage;
-
 using System.Collections.Generic;
-
+using ServiceFinder.src.Core.Analysis;
+using ServiceFinder.src.Core.Coverage;
+using ServiceFinder.src.Core.Domain;
 using UnityEngine;
 
-
-
 namespace ServiceFinder.src.UI
-
 {
-
     /// <summary>
-
     /// Map drawings of the coverage features, each on its own canvas: the service area of the selected
-
-    /// building, the lots of a coverage card, and the 400 m rings. Every method is safe before Create.
-
+    /// building, the lots of a coverage card, the 400 m rings and the preview ring of a plan.
+    /// Every method is safe before Create.
     /// </summary>
-
     public sealed class CoverageOverlay
-
     {
-
         /// <summary>Lots drawn for one service area. The detail box says how many are not drawn.</summary>
-
         public const int MaxCatchmentLines = 400;
 
-
-
         /// <summary>Lots drawn for one coverage card.</summary>
-
         public const int MaxGapMarkers = 2000;
 
-
-
         private const float Lift = 2f;
-
         private const float LineWidth = 1.5f;
-
         private const float MarkerSize = 6f;
-
         private const float GapMarkerSize = 8f;
 
-        private const float RingWidth = 2f;
+        private SGModDraw catchment, gap;
+        private readonly RingRenderer rings = new();
 
-        private const float RingAlpha = 0.45f;          // Soft outer border of the 400 m area
-        private const float RingCentreAlpha = 0.22f;    // Strong next to the building ...
-        private const float RingEdgeAlpha = 0.04f;      // ... and soft at the 400 m edge
-        private const int RingBands = 8;
+        /// <summary>True when the rings have a mesh to draw.</summary>
+        public int RingCount => rings.Count;
 
+        /// <summary>Strength of the rings (fill opacity), 0.02 .. 0.30.</summary>
+        public void SetRingStrength(float strength)
+        {
+            rings.SetOpacity(strength);
+        }
 
-
-        private SGModDraw catchment, gap, rings;
-
-
+        public float EdgeOpacity => rings.EdgeOpacity;
 
         public void Create()
-
         {
-
             Destroy();
-
             catchment = new SGModDraw();
-
             gap = new SGModDraw();
-
-            rings = new SGModDraw();
-
+            rings.Create();
         }
-
-
 
         public void Destroy()
-
         {
             catchment?.Dispose();
-
             catchment = null;
             gap?.Dispose();
-
             gap = null;
-            rings?.Dispose();
-
-            rings = null;
-
+            rings.Destroy();
         }
-
-
 
         /// <summary>Lines from the building to each lot it serves, and a marker on each lot. Far lots are gold.</summary>
-
         public void ShowCatchment(BuildingReport building, Catchment area)
-
         {
-
             ClearCatchment();
-
             if (catchment == null || building == null || area == null)
-
             {
-
                 return;
-
             }
-
-
 
             Vector3 centre = new(building.Snapshot.X, building.Snapshot.Y + Lift, building.Snapshot.Z);
-
-            Color category = Palette.ForCategory(building.Category);
-
+            Color category = Palette.ForBuilding(building.Category, building.Snapshot.Kind);
             int drawn = Mathf.Min(area.Count, MaxCatchmentLines);
-
             for (int i = 0; i < drawn; i++)
-
             {
-
                 ServedLot served = area.Lots[i];
-
                 Vector3 lot = new(served.Lot.X, served.Lot.Y + Lift, served.Lot.Z);
-
                 Color colour = served.Need.IsFar ? Palette.MapGold : category;
-
                 catchment.Line(centre, lot, colour, LineWidth);
-
                 catchment.Marker(lot, colour, MarkerSize);
-
             }
-
         }
-
-
 
         public void ClearCatchment()
-
         {
-
             catchment?.Clear();
-
         }
-
-
 
         /// <summary>A marker on each lot of a coverage card: red when uncovered, gold when far.</summary>
-
         public void ShowGap(ServiceCoverage coverage)
-
         {
-
             ClearGap();
-
             if (gap == null || coverage == null)
-
             {
-
                 return;
-
             }
-
-
 
             Color colour = coverage.Gap == CoverageGap.Uncovered ? Palette.MapRed : Palette.MapGold;
-
             int drawn = Mathf.Min(coverage.Lots.Count, MaxGapMarkers);
-
             for (int i = 0; i < drawn; i++)
-
             {
-
                 LotNeedSnapshot lot = coverage.Lots[i];
-
                 gap.Marker(new Vector3(lot.X, lot.Y + Lift, lot.Z), colour, GapMarkerSize);
-
             }
-
         }
-
-
 
         public void ClearGap()
-
         {
-
             gap?.Clear();
-
         }
 
-
-
         /// <summary>
-        /// Each building: a soft gradient from its own service colour (strong next to the building, faint at
-        /// the 400 m edge), with a soft border. Where areas overlap the bands add up, so the colour gets darker:
-        /// more coverage.
+        /// The 400 m rings of the shown buildings: one soft disc each, in the colour of the building's level or
+        /// category. Overlapping discs add up, so the places with most coverage are darkest.
         /// </summary>
         public void ShowRings(IEnumerable<BuildingReport> buildings)
         {
-            ClearRings();
-            if (rings == null || buildings == null)
+            var list = new List<(Vector3 Centre, Color Colour)>();
+            if (buildings != null)
             {
-                return;
-            }
-
-            float radius = CoverageThresholds.FreeDistanceMeters;
-            float step = radius / RingBands;
-            foreach (BuildingReport building in buildings)
-            {
-                Color colour = Palette.ForCategory(building.Category);
-                Vector3 centre = new(building.Snapshot.X, building.Snapshot.Y + Lift, building.Snapshot.Z);
-
-                // Each band is as wide as one step, so neighbouring bands join into one gradient.
-                for (int band = 1; band <= RingBands; band++)
+                foreach (BuildingReport building in buildings)
                 {
-                    float t = (float)band / RingBands;   // 1 at the edge
-                    Color fill = colour;
-                    fill.a = Mathf.Lerp(RingCentreAlpha, RingEdgeAlpha, t);
-                    rings.Circle(centre, radius * t, fill, step * 1.15f);
+                    Vector3 centre = new(building.Snapshot.X, building.Snapshot.Y, building.Snapshot.Z);
+                    list.Add((centre, Palette.ForBuilding(building.Category, building.Snapshot.Kind)));
                 }
-
-                Color border = colour;
-                border.a = RingAlpha;
-                rings.Circle(centre, radius, border, RingWidth);
             }
+            rings.Build(list);
         }
 
         public void ClearRings()
-
         {
-
-            rings?.Clear();
-
+            rings.ClearMeshes();
         }
 
+        /// <summary>The preview ring of a planned site (1.5 times the fill strength).</summary>
+        public void ShowPlanPreview(bool show, Vector3 site)
+        {
+            rings.SetPreview(show, site, Palette.MapGold);
+        }
+
+        /// <summary>Draws the rings for this frame. Called from the runner's LateUpdate.</summary>
+        public void DrawRings(Camera cam)
+        {
+            rings.Draw(cam);
+        }
+
+        /// <summary>The "Rings drawn" line, once after the first frame with rings. Null otherwise.</summary>
+        public string TakeDrawLog()
+        {
+            return rings.TakeDrawLog();
+        }
     }
-
 }
-

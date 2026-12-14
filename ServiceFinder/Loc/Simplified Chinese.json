@@ -53,14 +53,6 @@
       "text": "工人"
     },
     {
-      "key": "servicefinder.detail.funding",
-      "text": "资金"
-    },
-    {
-      "key": "servicefinder.detail.design",
-      "text": "设计"
-    },
-    {
       "key": "servicefinder.detail.problem",
       "text": "问题："
     },
@@ -75,10 +67,6 @@
     {
       "key": "servicefinder.detail.noAction",
       "text": "无需采取行动。"
-    },
-    {
-      "key": "servicefinder.detail.goTo",
-      "text": "前往建筑"
     },
     {
       "key": "servicefinder.detail.network",
@@ -127,10 +115,6 @@
     {
       "key": "servicefinder.value.workers",
       "text": "{0} / {1}"
-    },
-    {
-      "key": "servicefinder.value.design",
-      "text": "×{0}"
     },
     {
       "key": "servicefinder.value.noService",
@@ -378,7 +362,7 @@
     },
     {
       "key": "servicefinder.fix.noRoad",
-      "text": "将地块连接到道路。"
+      "text": "工人和访客无法到达此地块。"
     },
     {
       "key": "servicefinder.fix.flooded",
@@ -445,14 +429,6 @@
       "text": "再建造一座离它们更近的。"
     },
     {
-      "key": "servicefinder.action.showOnMap",
-      "text": "在地图上显示"
-    },
-    {
-      "key": "servicefinder.action.hideOnMap",
-      "text": "从地图上隐藏"
-    },
-    {
       "key": "servicefinder.rings.toggle",
       "text": "400 米范围圈"
     },
@@ -469,20 +445,12 @@
       "text": "服务的地块"
     },
     {
-      "key": "servicefinder.detail.servedUsers",
-      "text": "他们的用户"
-    },
-    {
       "key": "servicefinder.detail.averageDistance",
       "text": "平均距离"
     },
     {
       "key": "servicefinder.detail.farthest",
       "text": "最远"
-    },
-    {
-      "key": "servicefinder.detail.beyond",
-      "text": "超过 400 米"
     },
     {
       "key": "servicefinder.detail.cityWide",
@@ -538,7 +506,7 @@
     },
     {
       "key": "servicefinder.card.fullIn",
-      "text": "约{0}个月后满员"
+      "text": "约 {0} 个月后充满"
     },
     {
       "key": "servicefinder.panel.summaryCost",
@@ -547,10 +515,6 @@
     {
       "key": "servicefinder.coverage.buildHere",
       "text": "在此建造{0}"
-    },
-    {
-      "key": "servicefinder.coverage.showSuggested",
-      "text": "显示建议位置"
     },
     {
       "key": "servicefinder.sort.label",
@@ -607,6 +571,114 @@
     {
       "key": "servicefinder.fix.fillingSoon",
       "text": "现在就规划扩建。"
+    },
+    {
+      "key": "servicefinder.config.title",
+      "text": "设置"
+    },
+    {
+      "key": "servicefinder.config.language",
+      "text": "语言"
+    },
+    {
+      "key": "servicefinder.config.followGame",
+      "text": "与游戏相同"
+    },
+    {
+      "key": "servicefinder.config.resetIcon",
+      "text": "重置图标位置"
+    },
+    {
+      "key": "servicefinder.config.tooltip",
+      "text": "选项"
+    },
+    {
+      "key": "servicefinder.rings.strength",
+      "text": "环形强度：{0} %"
+    },
+    {
+      "key": "servicefinder.settings.ringStrength",
+      "text": "环形强度"
+    },
+    {
+      "key": "servicefinder.panel.showingSub",
+      "text": "显示：{0} · {1}"
+    },
+    {
+      "key": "servicefinder.panel.doFirst",
+      "text": "优先处理：{0}"
+    },
+    {
+      "key": "servicefinder.marker.tooltip",
+      "text": "{0} · {1}% · {2}。{3}"
+    },
+    {
+      "key": "servicefinder.plan.show",
+      "text": "规划"
+    },
+    {
+      "key": "servicefinder.plan.hide",
+      "text": "隐藏规划"
+    },
+    {
+      "key": "servicefinder.plan.title",
+      "text": "方案：{0}（标记点）"
+    },
+    {
+      "key": "servicefinder.plan.why",
+      "text": "选址理由：在 400 米内为 {0}/{1} 个缺少{2}的地块提供服务（{3}%）。"
+    },
+    {
+      "key": "servicefinder.plan.distance",
+      "text": "平均距离：从 {0} 米到 {1} 米。"
+    },
+    {
+      "key": "servicefinder.plan.build",
+      "text": "建造：容量至少 {0} 人（约 {1} 名工人，{2} 个街区）。"
+    },
+    {
+      "key": "servicefinder.plan.split",
+      "text": "已达最大楼层：建造 {0} 栋建筑，每栋供 {1} 人使用（每栋 {2} 个街区）。"
+    },
+    {
+      "key": "servicefinder.plan.cost",
+      "text": "成本：约 {0}/月（占你服务支出的 +{1}%）。"
+    },
+    {
+      "key": "servicefinder.plan.none",
+      "text": "没有空闲地点：缺少服务的地块附近已有建筑。"
+    },
+    {
+      "key": "servicefinder.chip.count",
+      "text": "{0} ({1})"
+    },
+    {
+      "key": "servicefinder.kind.elementary",
+      "text": "小学"
+    },
+    {
+      "key": "servicefinder.kind.highSchool",
+      "text": "中学"
+    },
+    {
+      "key": "servicefinder.kind.university",
+      "text": "大学"
+    },
+    {
+      "key": "servicefinder.config.resetAll",
+      "text": "全部恢复默认"
+    },
+    {
+      "key": "servicefinder.config.resetConfirm",
+      "text": "要将所有设置恢复为默认值吗？"
+    },
+    {
+      "key": "servicefinder.config.resetYes",
+      "text": "是，恢复默认"
+    },
+    {
+      "key": "servicefinder.config.resetNo",
+      "text": "取消"
     }
   ]
 }

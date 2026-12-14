@@ -54,6 +54,24 @@ namespace ServiceFinder.src.Core.Coverage
         public Severity Severity => Gap == CoverageGap.Uncovered ? Severity.Critical : Severity.Warning;
 
         /// <summary>Stable identifier, used to remember the card whose lots are drawn.</summary>
+        /// <summary>Demand of the lots for this service: residents or jobs that lack it or have it too far.</summary>
+        public float Demand
+        {
+            get
+            {
+                float sum = 0f;
+                foreach (LotNeedSnapshot lot in Lots)
+                {
+                    ServiceNeed need = lot.NeedFor(Service);
+                    if (need != null)
+                    {
+                        sum += need.Users;
+                    }
+                }
+                return sum;
+            }
+        }
+
         public string Key => "coverage|" + Service + "|" + Gap + "|" + (IsResidential ? "homes" : "businesses");
     }
 }

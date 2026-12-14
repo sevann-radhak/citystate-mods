@@ -11,7 +11,7 @@ using UnityEngine.UI;
 namespace ServiceFinder.src.UI
 {
     /// <summary>
-    /// The window: category cards (filters), two tabs (Problems first), and a detail box
+    /// The window: category cards (filters), sub-type chips, two tabs (Problems first), and a detail box
     /// for the selected building. It reads the report through <see cref="IPanelHost"/>.
     /// </summary>
     public sealed class ServicePanel
@@ -23,10 +23,12 @@ namespace ServiceFinder.src.UI
         private const float Height = WindowHeight - 168f;
 
         // Vertical layout inside the content area. The last element must end before Height.
-        private const float ListTop = 646f;
+        private const float ChipTop = 566f;     // Sub-type chips (only with a category that has them)
+        private const float TabTop = 636f;      // Tabs and the rings button
+        private const float ListTop = 712f;
         private const float ListHeight = 500f;
-        private const float DetailTop = 1130f;
-        private const float DetailHeight = 552f;
+        private const float DetailTop = 1236f;
+        private const float DetailHeight = 440f;
         private const float FooterTop = 1684f;
 
         // With no building selected, the detail is one short line at the foot, and the list takes the rest.
@@ -37,6 +39,7 @@ namespace ServiceFinder.src.UI
         private const float CardHeight = 210f;
         private const float RowWidth = Width - 56f;   // Space for the scroll bar
         private const float MinTextScale = 0.7f;      // Long translations shrink down to this, then cut
+        private const float PlanLineHeight = 38f;     // One line of a proposal
 
         private const int TabProblems = 0;
         private const int TabBuildings = 1;
@@ -99,11 +102,25 @@ namespace ServiceFinder.src.UI
 
             detail = NewContainer(content, 0f, DetailTop, Width, DetailHeight);
             _ = Text(content, Muted(host.Text.Get(TextKeys.PanelFooter)), 0, FooterTop, (int)Width, 40, 28);
+            Button gear = kit.CreateIconButton(content, UiSprites.Gear, Width - 56f, FooterTop - 4f, 56f,
+                () => host.OpenSettings(), host.Text.Get(TextKeys.ConfigTooltip));
+            Image gearBack = gear.GetComponent<Image>();
+            if (gearBack != null)
+            {
+                gearBack.color = Palette.Ink;   // Dark disc behind the light gear: readable on the light panel
+            }
+            foreach (Image gearPart in gear.GetComponentsInChildren<Image>(true))
+            {
+                if (gearPart != gearBack)
+                {
+                    gearPart.color = Palette.Sheet;
+                }
+            }
             Refresh();
         }
 
         /// <summary>The kit's title bar is transparent. Give it the game's teal, with light text, so it stands out.</summary>
-        private static void StyleTitle(RectTransform window)
+        internal static void StyleTitle(RectTransform window)
         {
             Transform title = FindChild(window, "Title");
             if (title == null)
@@ -203,8 +220,9 @@ namespace ServiceFinder.src.UI
             CityReport report = host.Report;
             ProblemTexts texts = host.Texts;
             Category? filter = host.Filter;
+            ViewFilter view = host.View;
 
-            _ = Text(top, Header(report), 0, 0, (int)Width, 52, 38);
+            _ = Text(top, Header(report, view), 0, 0, (int)Width, 52, 38);
             for (int i = 0; i < report.Categories.Count; i++)
             {
                 float x = i % 4 * (CardWidth + 20f);
@@ -212,32 +230,65 @@ namespace ServiceFinder.src.UI
                 Card(report.Categories[i], x, y, filter, texts);
             }
 
-            string filterLine = filter.HasValue
-                ? host.Text.Get(TextKeys.PanelShowing, texts.CategoryName(filter.Value))
-                : host.Text.Get(TextKeys.PanelShowingAll);
-            _ = Text(top, filterLine, 0, 508, 900, 50, 33);
+            // Line 508: what is shown. Line 566: sub-type chips of the category (only when it has them).
+            string filterLine;
+            if (filter.HasValue && view.HasKindFilter)
+            {
+                filterLine = host.Text.Get(TextKeys.ShowingSub, texts.CategoryName(filter.Value), KindNames(view));
+            }
+            else
+            {
+                filterLine = filter.HasValue
+                    ? host.Text.Get(TextKeys.PanelShowing, texts.CategoryName(filter.Value))
+                    : host.Text.Get(TextKeys.PanelShowingAll);
+            }
+            _ = Text(top, filterLine, 0, 508, filter.HasValue ? (int)Width - 340 : 900, 50, 33);
             if (filter.HasValue)
             {
-                _ = MakeButton(top, host.Text.Get(TextKeys.PanelClearFilter), Width - 300f, 506f, 300f, 52f, 30, () => { scrollToTop = true; host.ClearFilter(); }, false);
+                _ = MakeButton(top, host.Text.Get(TextKeys.PanelClearFilter), Width - 300f, 506f, 300f, 52f, 30,
+                    () => { scrollToTop = true; host.ClearFilter(); }, false);
             }
 
-            int problemCount = PanelQueries.ProblemsFor(report, filter).Count + PanelQueries.CoverageFor(report, filter).Count;
-            int buildingCount = PanelQueries.BuildingsFor(report, filter).Count;
-            _ = MakeButton(top, host.Text.Get(TextKeys.TabProblems, problemCount), 0, 566, 400, 64, 33,
+            IReadOnlyList<ServiceKind> chips = host.ChipKinds;
+            if (chips.Count > 0)
+            {
+                float chipWidth = (Width - (chips.Count - 1) * 12f) / chips.Count;
+                for (int i = 0; i < chips.Count; i++)
+                {
+                    ServiceKind kind = chips[i];
+                    Image chip = MakeButton(top, host.KindChip(kind), i * (chipWidth + 12f), ChipTop, chipWidth, 52f, 28,
+                        () => { scrollToTop = true; host.ToggleKind(kind); }, host.IsKindChosen(kind));
+                    // A colour dot: the building colour of the sub-type, so the chip and the map agree.
+                    Image dot = Box((RectTransform)chip.transform, 12f, 14f, 24f, 24f, host.KindColour(kind), null, UiSprites.Disc);
+                    // Education levels show their numeral (I, II, III), the same as the map badge.
+                    string numeral = MapMarkers.LevelNumeral(kind);
+                    if (numeral.Length > 0)
+                    {
+                        TMPro.TextMeshProUGUI n = Text((RectTransform)dot.transform, "<b>" + numeral + "</b>", 0, 0, 24, 24, 20, TMPro.TextAlignmentOptions.Center);
+                        n.color = Palette.InkOnActive;
+                    }
+                }
+            }
+
+            // Tabs: counts come from the same view as the list, so they always match it.
+            IReadOnlyList<ServiceCoverage> coverage = view.Coverage(report.Coverage).OrderByDescending(c => c.Demand).ToList();
+            IReadOnlyList<ProblemGroup> groups = view.Problems(report.Problems).OrderByDescending(g => g.TotalUsers).ToList();
+            IReadOnlyList<BuildingReport> buildings = view.Buildings(report.Buildings);
+            _ = MakeButton(top, host.Text.Get(TextKeys.TabProblems, coverage.Count + groups.Count), 0, TabTop, 400, 64, 33,
                 () => { tab = TabProblems; scrollToTop = true; Refresh(); }, tab == TabProblems);
-            _ = MakeButton(top, host.Text.Get(TextKeys.TabBuildings, buildingCount), 420, 566, 400, 64, 33,
+            _ = MakeButton(top, host.Text.Get(TextKeys.TabBuildings, buildings.Count), 420, TabTop, 400, 64, 33,
                 () => { tab = TabBuildings; scrollToTop = true; Refresh(); }, tab == TabBuildings);
-            Image rings = MakeButton(top, host.Text.Get(TextKeys.RingsToggle), Width - 420f, 566f, 420f, 64f, 33,
+            Image rings = MakeButton(top, host.Text.Get(TextKeys.RingsToggle), Width - 420f, TabTop, 420f, 64f, 33,
                 host.ToggleRings, host.ShowRings);
             SGModUIResources.SetTooltip(rings, host.Text.Get(TextKeys.RingsTooltip));
 
             if (tab == TabProblems)
             {
-                FillProblems(report, filter, texts);
+                FillProblems(coverage, groups, texts);
             }
             else
             {
-                FillBuildings(report, filter, texts);
+                FillBuildings(buildings, texts);
             }
 
             if (scroll != null)
@@ -249,25 +300,37 @@ namespace ServiceFinder.src.UI
             FillDetail(report, texts);
         }
 
-        private string Header(CityReport report)
+        private string KindNames(ViewFilter view)
         {
+            return string.Join(", ", view.Kinds.Select(k => host.KindName(k)));
+        }
+
+        private string Header(CityReport report, ViewFilter view)
+        {
+            IReadOnlyList<BuildingReport> shown = view.Buildings(report.Buildings);
+            int critical = shown.Count(b => b.Diagnosis.Severity == Severity.Critical);
+            int warning = shown.Count(b => b.Diagnosis.Severity == Severity.Warning);
             float cost = report.Categories.Sum(c => c.Cost);
             return cost > 0f
-                ? host.Text.Get(TextKeys.PanelSummaryCost, report.Buildings.Count, report.CriticalCount, report.WarningCount, host.Money(cost))
-                : host.Text.Get(TextKeys.PanelSummary, report.Buildings.Count, report.CriticalCount, report.WarningCount);
+                ? host.Text.Get(TextKeys.PanelSummaryCost, shown.Count, critical, warning, host.Money(cost))
+                : host.Text.Get(TextKeys.PanelSummary, shown.Count, critical, warning);
         }
 
         // ---------- Problems tab ----------
 
-        private void FillProblems(CityReport report, Category? filter, ProblemTexts texts)
+        private void FillProblems(IReadOnlyList<ServiceCoverage> coverage, IReadOnlyList<ProblemGroup> groups, ProblemTexts texts)
         {
-            IReadOnlyList<ServiceCoverage> coverage = PanelQueries.CoverageFor(report, filter);
+            // "Do first": the problem that affects the most residents (the first in the sorted list).
+            if (coverage.Count > 0 || groups.Count > 0)
+            {
+                DoFirst(coverage.Count > 0 ? coverage[0] : null, coverage.Count > 0 ? null : groups[0], texts);
+            }
+
             foreach (ServiceCoverage c in coverage)
             {
                 CoverageCard(c);
             }
 
-            IReadOnlyList<ProblemGroup> groups = PanelQueries.ProblemsFor(report, filter);
             foreach (ProblemGroup group in groups)
             {
                 RectTransform row = SGModUIResources.AddRow(listRows, 162);
@@ -293,7 +356,7 @@ namespace ServiceFinder.src.UI
 
                 if (open)
                 {
-                    foreach (BuildingReport b in group.Buildings)
+                    foreach (BuildingReport b in group.Buildings.Where(host.View.PassesBuilding))
                     {
                         BuildingRow(b, 78f, false, texts);
                     }
@@ -307,33 +370,65 @@ namespace ServiceFinder.src.UI
             }
         }
 
-        /// <summary>Lots without service, or with it too far away: same card as a problem, with a map button.</summary>
+        /// <summary>The first thing to fix. A coverage card gets its Plan button.</summary>
+        private void DoFirst(ServiceCoverage coverage, ProblemGroup group, ProblemTexts texts)
+        {
+            RectTransform row = SGModUIResources.AddRow(listRows, 120);
+            Image card = Box(row, 0f, 0f, RowWidth, 110f, Palette.ActiveButton);
+            RectTransform r = (RectTransform)card.transform;
+            string title = coverage != null ? host.CoverageTexts.Title(coverage) : texts.Title(group);
+            _ = Text(r, "<b>" + host.Text.Get(TextKeys.DoFirst, title) + "</b>", 28, 12, (int)(RowWidth - 330f), 46, 34);
+            string sub = coverage != null ? host.CoverageTexts.Cause(coverage) : texts.Cause(group);
+            _ = Text(r, sub, 28, 60, (int)(RowWidth - 330f), 36, 26);
+            if (coverage != null)
+            {
+                PlanCard active = host.ActivePlan;
+                bool open = active != null && active.Key == coverage.Key;
+                _ = MakeButton(r, open ? host.Plans.HideButton : host.Plans.ShowButton, RowWidth - 270f, 26f, 250f, 58f, 31,
+                    () => host.TogglePlan(coverage), open);
+            }
+        }
+
+        /// <summary>Lots without service, or with it too far away: one card with one "Plan" button.</summary>
         private void CoverageCard(ServiceCoverage c)
         {
             CoverageTexts texts = host.CoverageTexts;
-            RectTransform row = SGModUIResources.AddRow(listRows, 162);
-            Image card = Box(row, 0f, 0f, RowWidth, 152f, Palette.RowBackground);
+            PlanCard plan = host.ActivePlan;
+            bool open = plan != null && plan.Key == c.Key;
+            float extra = 0f;
+            if (open)
+            {
+                int lines = plan.HasSite ? plan.Lines.Count : 1;
+                extra = 26f + lines * PlanLineHeight;
+            }
+
+            RectTransform row = SGModUIResources.AddRow(listRows, 162 + extra);
+            Image card = Box(row, 0f, 0f, RowWidth, 152f + extra, Palette.RowBackground);
             RectTransform r = (RectTransform)card.transform;
-            _ = Box(r, 0f, 0f, 8f, 152f, Palette.ForSeverity(c.Severity));
+            _ = Box(r, 0f, 0f, 8f, 152f + extra, Palette.ForSeverity(c.Severity));
             _ = Text(r, "<b>" + texts.Title(c) + "</b>", 28, 10, (int)(RowWidth - 330f), 48, 35);
             _ = Text(r, texts.Cause(c), 28, 60, (int)(RowWidth - 330f), 38, 27);
             _ = Text(r, Green(host.Text.Get(TextKeys.DetailSolution)) + " " + texts.Fix(c), 28, 102, (int)(RowWidth - 330f), 38, 27);
+            _ = MakeButton(r, open ? host.Plans.HideButton : host.Plans.ShowButton, RowWidth - 270f, 46f, 250f, 60f, 31,
+                () => host.TogglePlan(c), open);
 
-            bool active = host.ActiveGapKey == c.Key;
-            string label = host.Text.Get(active ? TextKeys.ActionHideOnMap : TextKeys.ActionShowOnMap);
-            _ = MakeButton(r, label, RowWidth - 270f, 46f, 250f, 60f, 31, () => host.ToggleGap(c), active);
-
-            if (host.TryGetSuggestion(c, out _))
+            if (open)
             {
-                _ = MakeButton(r, texts.ShowSuggested(), RowWidth - 540f, 46f, 250f, 60f, 31, () => host.ShowSuggestedPlace(c), false);
+                _ = Box(r, 12f, 158f, RowWidth - 24f, extra - 8f, Palette.ListBackground);
+                IReadOnlyList<string> lines = plan.HasSite ? plan.Lines : new[] { host.Plans.NoSite };
+                for (int i = 0; i < lines.Count; i++)
+                {
+                    string line = i == 0 ? "<b>" + lines[i] + "</b>" : lines[i];
+                    _ = Text(r, line, 28, 170f + (i * PlanLineHeight), (int)RowWidth - 56, (int)PlanLineHeight, 27);
+                }
             }
         }
 
         // ---------- Buildings tab ----------
 
-        private void FillBuildings(CityReport report, Category? filter, ProblemTexts texts)
+        private void FillBuildings(IReadOnlyList<BuildingReport> buildings, ProblemTexts texts)
         {
-            // Two chip rows at the top of the list: sort, then filter. The choice is saved.
+            // Two chip rows at the top of the list: sort, then status. The choice is saved.
             RectTransform controls = SGModUIResources.AddRow(listRows, 150f);
             RectTransform bar = (RectTransform)Box(controls, 0f, 0f, RowWidth, 150f, Color.clear).transform;
             _ = Text(bar, host.Insight.SortLabel, 0, 14, 170, 44, 31);
@@ -348,7 +443,8 @@ namespace ServiceFinder.src.UI
                     () => { scrollToTop = true; host.SetStatusFilter(status); }, host.StatusFilter == status);
             }
 
-            foreach (BuildingReport b in BuildingOrder.Apply(report.Buildings, filter, host.Sort, host.StatusFilter))
+            // The view already applied category, sub-types and status: only the order is left.
+            foreach (BuildingReport b in BuildingOrder.Apply(buildings, null, host.Sort, BuildingFilter.All))
             {
                 BuildingRow(b, 82f, true, texts);
             }
@@ -364,8 +460,24 @@ namespace ServiceFinder.src.UI
             RectTransform r = (RectTransform)bg.transform;
             Color statusColor = Palette.UsageBar(b.IsOpen ? b.Level : UsageLevel.Closed);
             float middle = (height - 6f) / 2f;
-            _ = Box(r, 14f, middle - 14f, 28f, 28f, Palette.ForCategory(b.Category), null, UiSprites.Disc);
-            // Columns: name | usage bar | % | status | Go. The status is cut with an ellipsis when it is long.
+            Sprite picture = host.BuildingIcon(b.Snapshot.NativeType);
+            if (picture != null)
+            {
+                _ = Box(r, 10f, middle - 19f, 38f, 38f, Color.white, null, picture);
+            }
+            else
+            {
+                Sprite category = host.IconFor(b.Category);
+                if (category != null)
+                {
+                    _ = Box(r, 10f, middle - 19f, 38f, 38f, Palette.IconTint(b.Category), null, category);
+                }
+                else
+                {
+                    _ = Box(r, 14f, middle - 14f, 28f, 28f, Palette.ForBuilding(b.Category, b.Snapshot.Kind), null, UiSprites.Disc);
+                }
+            }
+            // Columns: name | usage bar | % | status | Go. Long texts are cut with an ellipsis, never mid-word.
             _ = Text(r, texts.BuildingName(b), 56, middle - 23f, 430, 46, 33);
             _ = Box(r, 500f, middle - 6f, 240f, 12f, Palette.Track);
             _ = Box(r, 500f, middle - 6f, 240f * Mathf.Clamp01(b.Usage), 12f, statusColor);
@@ -396,39 +508,36 @@ namespace ServiceFinder.src.UI
             BuildingSnapshot s = b.Snapshot;
             _ = Text(box, "<b>" + texts.BuildingName(b) + "</b>   " + Tag(b, texts), 30, 12, (int)Width - 60, 54, 39);
 
+            // Row 1: users, workers, monthly cost, trend. Row 2: the service area (when the building has one).
             string usersValue = s.Category.IsUtility()
                 ? host.Text.Get(TextKeys.DetailNetwork, Rounding.Whole(b.Usage * 100f))
                 : host.Text.Get(TextKeys.ValueRatio, Rounding.Whole(s.Users), Rounding.Whole(s.Capacity), Rounding.Whole(b.Usage * 100f));
-            Metric(box, 30f, 340, 76f, host.Text.Get(TextKeys.DetailUsers), usersValue);
+            Metric(box, 30f, 300, 76f, host.Text.Get(TextKeys.DetailUsers), usersValue);
             string workers = s.Jobs > 0f
                 ? host.Text.Get(TextKeys.ValueWorkers, Rounding.Whole(s.Workers), Rounding.Whole(s.Jobs))
                 : "—";
-            Metric(box, 390f, 320, 76f, host.Text.Get(TextKeys.DetailWorkers), workers);
-            Metric(box, 730f, 250, 76f, host.Text.Get(TextKeys.DetailFunding), Rounding.Whole(s.FundingPercent) + " %");
-            Metric(box, 1000f, 290, 76f, host.Text.Get(TextKeys.DetailDesign),
-                host.Text.Get(TextKeys.ValueDesign, s.DesignYield.ToString("0.0", host.Text.Culture)));
-            ServiceArea(box, b);
-
-            // Trend and monthly cost, then the expensive-for-its-use hint when it applies.
-            Metric(box, 30f, 640, 424f, host.Text.Get(TextKeys.TrendLabel), host.Insight.Trend(s.Trend));
+            Metric(box, 340f, 280, 76f, host.Text.Get(TextKeys.DetailWorkers), workers);
             bool utility = s.Category.IsUtility();
             string cost = s.MonthlyCost > 0f
                 ? host.Insight.Cost(host.Money(s.MonthlyCost), utility || s.Users <= 0f ? "—" : host.Money(CostInsight.PerUser(s)))
                 : "—";
-            Metric(box, 700f, 560, 424f, host.Text.Get(TextKeys.CostLabel), cost);
+            Metric(box, 640f, 380, 76f, host.Text.Get(TextKeys.CostLabel), cost);
+            Metric(box, 1040f, 180, 76f, host.Text.Get(TextKeys.TrendLabel), host.Insight.Trend(s.Trend));
+            ServiceArea(box, b);
+
             float median = CostInsight.MedianCost(report.Buildings, b.Category);
             if (CostInsight.IsExpensiveForUse(b, median))
             {
-                _ = Text(box, Amber(host.Insight.Expensive()), 30, 514, (int)Width - 60, 34, 27);
+                _ = Text(box, Amber(host.Insight.Expensive()), Width - 340f, 282, 310, 74, 27, wrap: true);
             }
 
             string cause = texts.Cause(b.Diagnosis);
             string fix = texts.Fix(b.Diagnosis);
             _ = Text(box, "<b>" + host.Text.Get(TextKeys.DetailProblem) + "</b> " + (cause.Length == 0 ? host.Text.Get(TextKeys.DetailNoProblem) : cause),
-                30, 264, (int)Width - 380, 74, 31, wrap: true);
+                30, 292, (int)Width - 380, 70, 31, wrap: true);
             _ = Text(box, Green("<b>" + host.Text.Get(TextKeys.DetailSolution) + "</b>") + " " + (fix.Length == 0 ? host.Text.Get(TextKeys.DetailNoAction) : fix),
-                30, 342, (int)Width - 380, 74, 31, wrap: true);
-            _ = MakeButton(box, host.Text.Get(TextKeys.DetailGoTo), Width - 324f, 350f, 300f, 62f, 31,
+                30, 368, (int)Width - 380, 70, 31, wrap: true);
+            _ = MakeButton(box, host.Text.Get(TextKeys.ActionGo), Width - 324f, 366f, 300f, 62f, 31,
                 () => host.Select(s.LotIndex, true), true);
         }
 
@@ -456,8 +565,8 @@ namespace ServiceFinder.src.UI
         }
 
         /// <summary>
-        /// Second metric row: the service area of the building. Utilities get one muted line instead.
-        /// Buildings without a service area (no catchment) show nothing.
+        /// Second row of the detail: the service area of the building (lots, average and farthest distance).
+        /// Utilities get one muted line instead. Buildings without a service area show nothing.
         /// </summary>
         private void ServiceArea(RectTransform box, BuildingReport b)
         {
@@ -478,15 +587,11 @@ namespace ServiceFinder.src.UI
             {
                 served += " " + host.Text.Get(TextKeys.DetailMoreLots, area.Count - CoverageOverlay.MaxCatchmentLines);
             }
-            Metric(box, 30f, 250, 168f, host.Text.Get(TextKeys.DetailServed), served);
-            Metric(box, 285f, 250, 168f, host.Text.Get(TextKeys.DetailServedUsers),
-                Rounding.Whole(area.Users).ToString(host.Text.Culture));
-            Metric(box, 540f, 250, 168f, host.Text.Get(TextKeys.DetailAverageDistance),
+            Metric(box, 30f, 300, 168f, host.Text.Get(TextKeys.DetailServed), served);
+            Metric(box, 340f, 280, 168f, host.Text.Get(TextKeys.DetailAverageDistance),
                 host.Text.Get(TextKeys.ValueMeters, Rounding.Whole(area.AverageMeters)));
-            Metric(box, 795f, 250, 168f, host.Text.Get(TextKeys.DetailFarthest),
+            Metric(box, 640f, 380, 168f, host.Text.Get(TextKeys.DetailFarthest),
                 host.Text.Get(TextKeys.ValueMeters, Rounding.Whole(area.FarthestMeters)));
-            Metric(box, 1050f, 230, 168f, host.Text.Get(TextKeys.DetailBeyond),
-                area.BeyondCount.ToString(host.Text.Culture));
         }
 
         // ---------- Category cards ----------
@@ -560,11 +665,6 @@ namespace ServiceFinder.src.UI
             return Colored(s, Palette.InkMuted);
         }
 
-        private static string Red(string s)
-        {
-            return Colored(s, Palette.InkRed);
-        }
-
         private static string Amber(string s)
         {
             return Colored(s, Palette.InkAmber);
@@ -589,7 +689,7 @@ namespace ServiceFinder.src.UI
         }
 
         /// <summary>A rectangle with a top-left anchor and y going down. With a click handler it is a button.</summary>
-        private static Image Box(Transform parent, float x, float y, float w, float h, Color color, Action onClick = null, Sprite sprite = null)
+        internal static Image Box(Transform parent, float x, float y, float w, float h, Color color, Action onClick = null, Sprite sprite = null)
         {
             GameObject go = new("Box", typeof(RectTransform), typeof(Image));
             go.transform.SetParent(parent, false);
@@ -622,7 +722,11 @@ namespace ServiceFinder.src.UI
             return bg;
         }
 
-        private static TMPro.TextMeshProUGUI Text(Transform parent, string s, float x, float y, int w, int h, int size,
+        /// <summary>
+        /// One label. Auto-size shrinks the text down to 70 %. A one-line label never wraps and ends with an
+        /// ellipsis when it still does not fit, so no word is cut in half.
+        /// </summary>
+        internal static TMPro.TextMeshProUGUI Text(Transform parent, string s, float x, float y, int w, int h, int size,
             TMPro.TextAlignmentOptions align = TMPro.TextAlignmentOptions.TopLeft, bool wrap = false)
         {
             TMPro.TextMeshProUGUI label = SGModUIResources._.CreateLabel((RectTransform)parent, s, x, y, w, h, size, align, wrap: wrap);
@@ -630,6 +734,8 @@ namespace ServiceFinder.src.UI
             label.fontSizeMax = size;
             label.fontSizeMin = size * MinTextScale;
             label.enableAutoSizing = true;
+            label.enableWordWrapping = wrap;
+            label.overflowMode = TMPro.TextOverflowModes.Ellipsis;
             return label;
         }
 

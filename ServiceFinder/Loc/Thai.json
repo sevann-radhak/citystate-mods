@@ -53,14 +53,6 @@
       "text": "พนักงาน"
     },
     {
-      "key": "servicefinder.detail.funding",
-      "text": "งบประมาณ"
-    },
-    {
-      "key": "servicefinder.detail.design",
-      "text": "การออกแบบ"
-    },
-    {
       "key": "servicefinder.detail.problem",
       "text": "ปัญหา:"
     },
@@ -75,10 +67,6 @@
     {
       "key": "servicefinder.detail.noAction",
       "text": "ไม่ต้องดำเนินการ"
-    },
-    {
-      "key": "servicefinder.detail.goTo",
-      "text": "ไปที่อาคาร"
     },
     {
       "key": "servicefinder.detail.network",
@@ -127,10 +115,6 @@
     {
       "key": "servicefinder.value.workers",
       "text": "{0} / {1}"
-    },
-    {
-      "key": "servicefinder.value.design",
-      "text": "×{0}"
     },
     {
       "key": "servicefinder.value.noService",
@@ -378,7 +362,7 @@
     },
     {
       "key": "servicefinder.fix.noRoad",
-      "text": "เชื่อมแปลงเข้ากับถนน"
+      "text": "แรงงานและผู้เยี่ยมชมไม่สามารถเข้าถึงแปลงนี้ได้"
     },
     {
       "key": "servicefinder.fix.flooded",
@@ -445,14 +429,6 @@
       "text": "สร้างอีกหลังที่ใกล้พวกเขามากขึ้น"
     },
     {
-      "key": "servicefinder.action.showOnMap",
-      "text": "แสดงบนแผนที่"
-    },
-    {
-      "key": "servicefinder.action.hideOnMap",
-      "text": "ซ่อนจากแผนที่"
-    },
-    {
       "key": "servicefinder.rings.toggle",
       "text": "วงรัศมี 400 ม."
     },
@@ -469,20 +445,12 @@
       "text": "ล็อตที่ได้รับบริการ"
     },
     {
-      "key": "servicefinder.detail.servedUsers",
-      "text": "ผู้ใช้ของพวกเขา"
-    },
-    {
       "key": "servicefinder.detail.averageDistance",
       "text": "ระยะทางเฉลี่ย"
     },
     {
       "key": "servicefinder.detail.farthest",
       "text": "ไกลที่สุด"
-    },
-    {
-      "key": "servicefinder.detail.beyond",
-      "text": "เกิน 400 ม."
     },
     {
       "key": "servicefinder.detail.cityWide",
@@ -538,7 +506,7 @@
     },
     {
       "key": "servicefinder.card.fullIn",
-      "text": "เต็มในประมาณ {0} เดือน"
+      "text": "เต็มใน ~{0} เดือน"
     },
     {
       "key": "servicefinder.panel.summaryCost",
@@ -547,10 +515,6 @@
     {
       "key": "servicefinder.coverage.buildHere",
       "text": "สร้าง{0}ที่นี่"
-    },
-    {
-      "key": "servicefinder.coverage.showSuggested",
-      "text": "แสดงตำแหน่งที่แนะนำ"
     },
     {
       "key": "servicefinder.sort.label",
@@ -607,6 +571,114 @@
     {
       "key": "servicefinder.fix.fillingSoon",
       "text": "วางแผนขยายตอนนี้"
+    },
+    {
+      "key": "servicefinder.config.title",
+      "text": "การตั้งค่า"
+    },
+    {
+      "key": "servicefinder.config.language",
+      "text": "ภาษา"
+    },
+    {
+      "key": "servicefinder.config.followGame",
+      "text": "เหมือนเกม"
+    },
+    {
+      "key": "servicefinder.config.resetIcon",
+      "text": "รีเซ็ตตำแหน่งไอคอน"
+    },
+    {
+      "key": "servicefinder.config.tooltip",
+      "text": "ตัวเลือก"
+    },
+    {
+      "key": "servicefinder.rings.strength",
+      "text": "ความเข้มวงแหวน: {0} %"
+    },
+    {
+      "key": "servicefinder.settings.ringStrength",
+      "text": "ความเข้มวงแหวน"
+    },
+    {
+      "key": "servicefinder.panel.showingSub",
+      "text": "แสดง: {0} · {1}"
+    },
+    {
+      "key": "servicefinder.panel.doFirst",
+      "text": "ทำก่อน: {0}"
+    },
+    {
+      "key": "servicefinder.marker.tooltip",
+      "text": "{0} · {1} % · {2}. {3}"
+    },
+    {
+      "key": "servicefinder.plan.show",
+      "text": "วางแผน"
+    },
+    {
+      "key": "servicefinder.plan.hide",
+      "text": "ซ่อนแผน"
+    },
+    {
+      "key": "servicefinder.plan.title",
+      "text": "ข้อเสนอ: {0} ที่หมุด"
+    },
+    {
+      "key": "servicefinder.plan.why",
+      "text": "เหตุผล: ครอบคลุม {0} จาก {1} แปลงที่ไม่มี{2}ภายใน 400 ม. ({3} %)"
+    },
+    {
+      "key": "servicefinder.plan.distance",
+      "text": "ระยะทางเฉลี่ย: จาก {0} ม. เป็น {1} ม."
+    },
+    {
+      "key": "servicefinder.plan.build",
+      "text": "สร้าง: รองรับอย่างน้อย {0} คน (ประมาณ {1} แรงงาน {2} บล็อก)"
+    },
+    {
+      "key": "servicefinder.plan.split",
+      "text": "ถึงจำนวนชั้นสูงสุดแล้ว: สร้าง {0} อาคาร อาคารละ {1} คน ({2} บล็อกต่ออาคาร)"
+    },
+    {
+      "key": "servicefinder.plan.cost",
+      "text": "ค่าใช้จ่าย: ประมาณ {0} ต่อเดือน (+{1} % ของค่าบริการ)"
+    },
+    {
+      "key": "servicefinder.plan.none",
+      "text": "ไม่มีพื้นที่ว่าง: แปลงที่ไม่มีบริการอยู่ใกล้อาคารแล้ว"
+    },
+    {
+      "key": "servicefinder.chip.count",
+      "text": "{0} ({1})"
+    },
+    {
+      "key": "servicefinder.kind.elementary",
+      "text": "ประถม"
+    },
+    {
+      "key": "servicefinder.kind.highSchool",
+      "text": "มัธยมต้น"
+    },
+    {
+      "key": "servicefinder.kind.university",
+      "text": "มหาวิทยาลัย"
+    },
+    {
+      "key": "servicefinder.config.resetAll",
+      "text": "รีเซ็ตทั้งหมด"
+    },
+    {
+      "key": "servicefinder.config.resetConfirm",
+      "text": "รีเซ็ตการตั้งค่าทั้งหมดเป็นค่าเริ่มต้นหรือไม่"
+    },
+    {
+      "key": "servicefinder.config.resetYes",
+      "text": "ใช่ รีเซ็ต"
+    },
+    {
+      "key": "servicefinder.config.resetNo",
+      "text": "ยกเลิก"
     }
   ]
 }

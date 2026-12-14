@@ -57,6 +57,20 @@ namespace ServiceFinder.src.UI
 
         /// <summary>Creates the icon. False when the game's kit is not ready: the caller then uses the toolbar.</summary>
         private Button iconButton;
+        private Image badgeDisc;
+        private TMPro.TextMeshProUGUI badgeText;
+
+        /// <summary>Back to the default place on the right edge. The saved place is cleared.</summary>
+        public void ResetPosition()
+        {
+            // Default place: the right edge, middle height, docked when the game's bar is there.
+            placement.dock = true;
+            placement.x = 1f;
+            placement.y = 0.45f;
+            placement.hasPosition = false;
+            Float();
+            save?.Invoke();
+        }
 
         /// <summary>The game language changed: the icon's tooltip follows it.</summary>
         public void SetTooltip(string text)
@@ -112,8 +126,37 @@ namespace ServiceFinder.src.UI
             }
         }
 
+        /// <summary>The number of critical problems on the icon: a red disc with the count. Hidden at 0.</summary>
+        public void SetBadge(int count)
+        {
+            if (iconButton == null)
+            {
+                return;
+            }
+
+            if (badgeDisc == null)
+            {
+                badgeDisc = ServicePanel.Box(iconButton.transform, Size - 36f, 0f, 38f, 38f, Palette.InkRed);
+                badgeText = ServicePanel.Text((RectTransform)badgeDisc.transform, string.Empty, 0, 0, 38, 38, 24,
+                    TMPro.TextAlignmentOptions.Center);
+                badgeText.color = Palette.InkOnActive;
+            }
+
+            bool show = count > 0;
+            if (badgeDisc.gameObject.activeSelf != show)
+            {
+                badgeDisc.gameObject.SetActive(show);
+            }
+            if (show)
+            {
+                badgeText.text = "<b>" + Math.Min(count, 99) + "</b>";
+            }
+        }
+
         public void Destroy()
         {
+            badgeDisc = null;
+            badgeText = null;
             if (go != null)
             {
                 UnityEngine.Object.Destroy(go);

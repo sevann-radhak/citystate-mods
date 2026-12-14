@@ -64,6 +64,26 @@ namespace ServiceFinder.src.UI
             return max <= 0f ? 0f : (max - min) / max;
         }
 
+        /// <summary>Colour of one building: schools are shaded by their level, the rest use their category colour.</summary>
+        /// <summary>
+        /// Colour of one building. Sub-types have their own colours (education levels, security, waste):
+        /// the levels must be clearly different on the map and in the rings. Others use their category colour.
+        /// </summary>
+        public static Color ForBuilding(Category category, ServiceKind kind)
+        {
+            switch (kind)
+            {
+                case ServiceKind.Elementary: return Hex("#4FC3F7");   // Primary: light sky blue
+                case ServiceKind.HighSchool: return Hex("#1E5BD8");   // Secondary: strong blue
+                case ServiceKind.University: return Hex("#7B3FD0");   // Higher: violet
+                case ServiceKind.Police: return Hex("#8E7CF0");
+                case ServiceKind.Prison: return Hex("#5A4A8C");
+                case ServiceKind.Landfill: return Hex("#A07850");
+                case ServiceKind.Recycling: return Hex("#4CAF7A");
+                default: return ForCategory(category);
+            }
+        }
+
         /// <summary>Pastel card background of a category. The active card has a stronger tint.</summary>
         public static Color CardTint(Category category, bool active)
         {

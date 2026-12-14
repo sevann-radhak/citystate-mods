@@ -53,14 +53,6 @@
       "text": "従業員"
     },
     {
-      "key": "servicefinder.detail.funding",
-      "text": "予算"
-    },
-    {
-      "key": "servicefinder.detail.design",
-      "text": "設計"
-    },
-    {
       "key": "servicefinder.detail.problem",
       "text": "問題:"
     },
@@ -75,10 +67,6 @@
     {
       "key": "servicefinder.detail.noAction",
       "text": "対応は不要です。"
-    },
-    {
-      "key": "servicefinder.detail.goTo",
-      "text": "建物へ移動"
     },
     {
       "key": "servicefinder.detail.network",
@@ -127,10 +115,6 @@
     {
       "key": "servicefinder.value.workers",
       "text": "{0} / {1}"
-    },
-    {
-      "key": "servicefinder.value.design",
-      "text": "×{0}"
     },
     {
       "key": "servicefinder.value.noService",
@@ -378,7 +362,7 @@
     },
     {
       "key": "servicefinder.fix.noRoad",
-      "text": "区画を道路につないでください。"
+      "text": "働き手や訪問者がこの区画に到達できません。"
     },
     {
       "key": "servicefinder.fix.flooded",
@@ -445,14 +429,6 @@
       "text": "より近くに別の建物を建ててください。"
     },
     {
-      "key": "servicefinder.action.showOnMap",
-      "text": "地図に表示"
-    },
-    {
-      "key": "servicefinder.action.hideOnMap",
-      "text": "地図から外す"
-    },
-    {
       "key": "servicefinder.rings.toggle",
       "text": "400 mの範囲"
     },
@@ -469,20 +445,12 @@
       "text": "サービス対象の区画"
     },
     {
-      "key": "servicefinder.detail.servedUsers",
-      "text": "その利用者"
-    },
-    {
       "key": "servicefinder.detail.averageDistance",
       "text": "平均距離"
     },
     {
       "key": "servicefinder.detail.farthest",
       "text": "最も遠い"
-    },
-    {
-      "key": "servicefinder.detail.beyond",
-      "text": "400 m超"
     },
     {
       "key": "servicefinder.detail.cityWide",
@@ -538,7 +506,7 @@
     },
     {
       "key": "servicefinder.card.fullIn",
-      "text": "約{0}か月で満員"
+      "text": "約{0}か月で満杯"
     },
     {
       "key": "servicefinder.panel.summaryCost",
@@ -547,10 +515,6 @@
     {
       "key": "servicefinder.coverage.buildHere",
       "text": "ここに{0}を建設"
-    },
-    {
-      "key": "servicefinder.coverage.showSuggested",
-      "text": "おすすめの場所を表示"
     },
     {
       "key": "servicefinder.sort.label",
@@ -607,6 +571,114 @@
     {
       "key": "servicefinder.fix.fillingSoon",
       "text": "今すぐ拡張を計画してください。"
+    },
+    {
+      "key": "servicefinder.config.title",
+      "text": "設定"
+    },
+    {
+      "key": "servicefinder.config.language",
+      "text": "言語"
+    },
+    {
+      "key": "servicefinder.config.followGame",
+      "text": "ゲームと同じ"
+    },
+    {
+      "key": "servicefinder.config.resetIcon",
+      "text": "アイコンの位置をリセット"
+    },
+    {
+      "key": "servicefinder.config.tooltip",
+      "text": "オプション"
+    },
+    {
+      "key": "servicefinder.rings.strength",
+      "text": "リングの強さ: {0}%"
+    },
+    {
+      "key": "servicefinder.settings.ringStrength",
+      "text": "リングの強さ"
+    },
+    {
+      "key": "servicefinder.panel.showingSub",
+      "text": "表示: {0} · {1}"
+    },
+    {
+      "key": "servicefinder.panel.doFirst",
+      "text": "最優先: {0}"
+    },
+    {
+      "key": "servicefinder.marker.tooltip",
+      "text": "{0} · {1}% · {2}。{3}"
+    },
+    {
+      "key": "servicefinder.plan.show",
+      "text": "計画"
+    },
+    {
+      "key": "servicefinder.plan.hide",
+      "text": "計画を隠す"
+    },
+    {
+      "key": "servicefinder.plan.title",
+      "text": "提案: {0}（ピン位置）"
+    },
+    {
+      "key": "servicefinder.plan.why",
+      "text": "理由: 400m以内に{2}がない{1}区画のうち{0}区画をカバー（{3}%）。"
+    },
+    {
+      "key": "servicefinder.plan.distance",
+      "text": "平均距離: {0}m から {1}m へ。"
+    },
+    {
+      "key": "servicefinder.plan.build",
+      "text": "建設: 収容人数 {0} 人以上（作業員 約{1}人、ブロック {2}）。"
+    },
+    {
+      "key": "servicefinder.plan.split",
+      "text": "最大階数に達したため: {0} 棟を建設（各棟 {1} 人、各 {2} ブロック）。"
+    },
+    {
+      "key": "servicefinder.plan.cost",
+      "text": "費用: 月約 {0}（サービス支出の +{1}%）。"
+    },
+    {
+      "key": "servicefinder.plan.none",
+      "text": "空き地がありません: サービスのない区画は既に近くに施設があります。"
+    },
+    {
+      "key": "servicefinder.chip.count",
+      "text": "{0} ({1})"
+    },
+    {
+      "key": "servicefinder.kind.elementary",
+      "text": "小学校"
+    },
+    {
+      "key": "servicefinder.kind.highSchool",
+      "text": "中学校"
+    },
+    {
+      "key": "servicefinder.kind.university",
+      "text": "大学"
+    },
+    {
+      "key": "servicefinder.config.resetAll",
+      "text": "すべて初期化"
+    },
+    {
+      "key": "servicefinder.config.resetConfirm",
+      "text": "すべての設定を初期値に戻しますか？"
+    },
+    {
+      "key": "servicefinder.config.resetYes",
+      "text": "はい、初期化"
+    },
+    {
+      "key": "servicefinder.config.resetNo",
+      "text": "キャンセル"
     }
   ]
 }

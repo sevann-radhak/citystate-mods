@@ -17,6 +17,14 @@ namespace ServiceFinder.src.Core.Localization
         public const string FarCause = Prefix + "coverage.far.cause";
         public const string FarFix = Prefix + "coverage.far.fix";
         public const string BuildHere = Prefix + "coverage.buildHere";
-        public const string ShowSuggested = Prefix + "coverage.showSuggested";
+        public const string PlanShow = Prefix + "plan.show";
+        public const string PlanHide = Prefix + "plan.hide";
+        public const string PlanTitle = Prefix + "plan.title";
+        public const string PlanWhy = Prefix + "plan.why";
+        public const string PlanDistance = Prefix + "plan.distance";
+        public const string PlanBuild = Prefix + "plan.build";
+        public const string PlanSplit = Prefix + "plan.split";
+        public const string PlanCost = Prefix + "plan.cost";
+        public const string PlanNone = Prefix + "plan.none";
     }
 }

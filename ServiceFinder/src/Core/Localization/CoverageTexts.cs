@@ -42,12 +42,6 @@ namespace ServiceFinder.src.Core.Localization
             return text.Get(CoverageKeys.BuildHere, ServiceName(service));
         }
 
-        /// <summary>Button of a suggested place.</summary>
-        public string ShowSuggested()
-        {
-            return text.Get(CoverageKeys.ShowSuggested);
-        }
-
         private string ServiceName(CoverageService service)
         {
             string name = nameOf != null ? nameOf(service) : null;

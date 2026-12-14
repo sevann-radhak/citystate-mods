@@ -53,14 +53,6 @@
       "text": "Çalışanlar"
     },
     {
-      "key": "servicefinder.detail.funding",
-      "text": "Finansman"
-    },
-    {
-      "key": "servicefinder.detail.design",
-      "text": "Tasarım"
-    },
-    {
       "key": "servicefinder.detail.problem",
       "text": "Sorun:"
     },
@@ -75,10 +67,6 @@
     {
       "key": "servicefinder.detail.noAction",
       "text": "Herhangi bir işlem gerekmiyor."
-    },
-    {
-      "key": "servicefinder.detail.goTo",
-      "text": "Binaya git"
     },
     {
       "key": "servicefinder.detail.network",
@@ -127,10 +115,6 @@
     {
       "key": "servicefinder.value.workers",
       "text": "{0} / {1}"
-    },
-    {
-      "key": "servicefinder.value.design",
-      "text": "×{0}"
     },
     {
       "key": "servicefinder.value.noService",
@@ -378,7 +362,7 @@
     },
     {
       "key": "servicefinder.fix.noRoad",
-      "text": "Arsayı bir yola bağla."
+      "text": "İşçiler ve ziyaretçiler bu parsele ulaşamaz."
     },
     {
       "key": "servicefinder.fix.flooded",
@@ -445,14 +429,6 @@
       "text": "Onlara daha yakın bir tane daha yapın."
     },
     {
-      "key": "servicefinder.action.showOnMap",
-      "text": "Haritada göster"
-    },
-    {
-      "key": "servicefinder.action.hideOnMap",
-      "text": "Haritadan gizle"
-    },
-    {
       "key": "servicefinder.rings.toggle",
       "text": "400 m halkaları"
     },
@@ -469,20 +445,12 @@
       "text": "Hizmet verilen parseller"
     },
     {
-      "key": "servicefinder.detail.servedUsers",
-      "text": "Kullanıcıları"
-    },
-    {
       "key": "servicefinder.detail.averageDistance",
       "text": "Ortalama mesafe"
     },
     {
       "key": "servicefinder.detail.farthest",
       "text": "En uzak"
-    },
-    {
-      "key": "servicefinder.detail.beyond",
-      "text": "400 m üzeri"
     },
     {
       "key": "servicefinder.detail.cityWide",
@@ -538,7 +506,7 @@
     },
     {
       "key": "servicefinder.card.fullIn",
-      "text": "yaklaşık {0} ayda dolar"
+      "text": "~{0} ayda dolar"
     },
     {
       "key": "servicefinder.panel.summaryCost",
@@ -547,10 +515,6 @@
     {
       "key": "servicefinder.coverage.buildHere",
       "text": "Buraya {0} inşa et"
-    },
-    {
-      "key": "servicefinder.coverage.showSuggested",
-      "text": "Önerilen yeri göster"
     },
     {
       "key": "servicefinder.sort.label",
@@ -607,6 +571,114 @@
     {
       "key": "servicefinder.fix.fillingSoon",
       "text": "Şimdi bir genişleme planlayın."
+    },
+    {
+      "key": "servicefinder.config.title",
+      "text": "Ayarlar"
+    },
+    {
+      "key": "servicefinder.config.language",
+      "text": "Dil"
+    },
+    {
+      "key": "servicefinder.config.followGame",
+      "text": "Oyunla aynı"
+    },
+    {
+      "key": "servicefinder.config.resetIcon",
+      "text": "Simge konumunu sıfırla"
+    },
+    {
+      "key": "servicefinder.config.tooltip",
+      "text": "Seçenekler"
+    },
+    {
+      "key": "servicefinder.rings.strength",
+      "text": "Halka gücü: {0} %"
+    },
+    {
+      "key": "servicefinder.settings.ringStrength",
+      "text": "Halka gücü"
+    },
+    {
+      "key": "servicefinder.panel.showingSub",
+      "text": "Gösterilen: {0} · {1}"
+    },
+    {
+      "key": "servicefinder.panel.doFirst",
+      "text": "Önce: {0}"
+    },
+    {
+      "key": "servicefinder.marker.tooltip",
+      "text": "{0} · %{1} · {2}. {3}"
+    },
+    {
+      "key": "servicefinder.plan.show",
+      "text": "Planla"
+    },
+    {
+      "key": "servicefinder.plan.hide",
+      "text": "Planı gizle"
+    },
+    {
+      "key": "servicefinder.plan.title",
+      "text": "Öneri: işaretçide {0}"
+    },
+    {
+      "key": "servicefinder.plan.why",
+      "text": "Neden burası: 400 m içinde {2} olmayan {1} parselden {0} tanesine hizmet eder (%{3})."
+    },
+    {
+      "key": "servicefinder.plan.distance",
+      "text": "Ortalama mesafe: {0} m'den {1} m'ye."
+    },
+    {
+      "key": "servicefinder.plan.build",
+      "text": "İnşa et: en az {0} kişilik kapasite (yaklaşık {1} işçi, {2} blok)."
+    },
+    {
+      "key": "servicefinder.plan.split",
+      "text": "Maksimum kat sayısına ulaşıldı: {0} bina inşa et, her biri {1} kişilik ({2} blok her biri)."
+    },
+    {
+      "key": "servicefinder.plan.cost",
+      "text": "Maliyet: ayda yaklaşık {0} (hizmet harcamanızın +%{1}'i)."
+    },
+    {
+      "key": "servicefinder.plan.none",
+      "text": "Boş yer yok: hizmetsiz parseller zaten birine yakın."
+    },
+    {
+      "key": "servicefinder.chip.count",
+      "text": "{0} ({1})"
+    },
+    {
+      "key": "servicefinder.kind.elementary",
+      "text": "İlkokul"
+    },
+    {
+      "key": "servicefinder.kind.highSchool",
+      "text": "Ortaokul"
+    },
+    {
+      "key": "servicefinder.kind.university",
+      "text": "Üniversite"
+    },
+    {
+      "key": "servicefinder.config.resetAll",
+      "text": "Her şeyi sıfırla"
+    },
+    {
+      "key": "servicefinder.config.resetConfirm",
+      "text": "Tüm ayarlar varsayılana döndürülsün mü?"
+    },
+    {
+      "key": "servicefinder.config.resetYes",
+      "text": "Evet, sıfırla"
+    },
+    {
+      "key": "servicefinder.config.resetNo",
+      "text": "İptal"
     }
   ]
 }

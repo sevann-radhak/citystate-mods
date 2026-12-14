@@ -57,6 +57,97 @@ namespace ServiceFinder.src.UI
         }
 
         // Builds a white sprite whose alpha comes from shape(x, y), with x and y in -1..1.
+        private static Sprite gear;
+
+        /// <summary>A simple gear for the options button: a ring with teeth and a hole.</summary>
+        public static Sprite Gear
+        {
+            get
+            {
+                if (gear == null)
+                {
+                    gear = Make(64, (x, y) =>
+                    {
+                        float r = Mathf.Sqrt((x * x) + (y * y));
+                        float angle = Mathf.Atan2(y, x);
+                        float outer = 0.62f + (Mathf.Cos(8f * angle) > 0.2f ? 0.22f : 0f);
+                        return Mathf.Clamp01((outer - r) * 40f) * Mathf.Clamp01((r - 0.26f) * 40f);
+                    });
+                }
+
+                return gear;
+            }
+        }
+
+        private static Sprite cross, shield, cap;
+
+        /// <summary>Health: a white cross.</summary>
+        public static Sprite Cross
+        {
+            get
+            {
+                if (cross == null)
+                {
+                    cross = Make(64, (x, y) =>
+                    {
+                        float horizontal = Mathf.Max(Mathf.Abs(x) - 0.26f, Mathf.Abs(y) - 0.8f);
+                        float vertical = Mathf.Max(Mathf.Abs(y) - 0.26f, Mathf.Abs(x) - 0.8f);
+                        return Mathf.Clamp01(0.5f - (Mathf.Min(horizontal, vertical) * 40f));
+                    });
+                }
+
+                return cross;
+            }
+        }
+
+        /// <summary>Security: a white shield.</summary>
+        public static Sprite Shield
+        {
+            get
+            {
+                if (shield == null)
+                {
+                    shield = Make(64, (x, y) =>
+                    {
+                        const float top = -0.8f, tip = 0.9f;
+                        float halfWidth = y < 0.1f ? 0.62f : 0.62f * (tip - y) / (tip - 0.1f);
+                        float d = Mathf.Max(Mathf.Abs(x) - halfWidth, Mathf.Max(top - y, y - tip));
+                        return Mathf.Clamp01(0.5f - (d * 40f));
+                    });
+                }
+
+                return shield;
+            }
+        }
+
+        /// <summary>Education: a white graduation cap (board, body and tassel).</summary>
+        public static Sprite Cap
+        {
+            get
+            {
+                if (cap == null)
+                {
+                    cap = Make(64, (x, y) =>
+                    {
+                        // Signed distances, negative inside. The board is a flat diamond above the cap body.
+                        float yb = y + 0.25f;
+                        float board = (Mathf.Abs(x) / 0.85f + Mathf.Abs(yb) / 0.27f - 1f) * 0.2f;
+                        float body = Box(x, y, 0f, 0.22f, 0.36f, 0.22f);
+                        float tassel = Mathf.Min(Box(x, y, 0.72f, -0.02f, 0.03f, 0.3f), Box(x, y, 0.72f, 0.3f, 0.07f, 0.07f));
+                        return Mathf.Clamp01(0.5f - Mathf.Min(board, Mathf.Min(body, tassel)) * 40f);
+                    });
+                }
+
+                return cap;
+            }
+        }
+
+        /// <summary>Signed distance to an axis-aligned box (negative inside).</summary>
+        private static float Box(float x, float y, float cx, float cy, float hx, float hy)
+        {
+            return Mathf.Max(Mathf.Abs(x - cx) - hx, Mathf.Abs(y - cy) - hy);
+        }
+
         private static Sprite Make(int size, Func<float, float, float> shape)
         {
             Texture2D tex = new(size, size, TextureFormat.RGBA32, false)

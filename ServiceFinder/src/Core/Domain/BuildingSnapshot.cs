@@ -51,6 +51,12 @@ namespace ServiceFinder.src.Core.Domain
         /// <summary>Service area of the building. Null when it has none (utilities, prisons, parks).</summary>
         public CoverageService? Service { get; init; }
 
+        /// <summary>Native sub-type (chip) of the building. None when the category has no sub-types.</summary>
+        public ServiceFinder.src.Core.Domain.ServiceKind Kind { get; init; }
+
+        /// <summary>The game's own service type id (EstateUtils index), used to find its picture. -1 = none.</summary>
+        public int NativeType { get; init; } = -1;
+
         /// <summary>Monthly cost of the service: wages and funding. Zero when closed.</summary>
         public float MonthlyCost { get; init; }
 

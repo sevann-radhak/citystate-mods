@@ -190,6 +190,8 @@ namespace ServiceFinder.src.Game
                 Category = category,
                 TypeName = TypeNameOf(lu),
                 Service = ServiceTypes.CoverageOf(lu.serviceType),
+                Kind = ServiceTypes.KindOf(lu.serviceType),
+                NativeType = string.IsNullOrEmpty(TypeNameOf(lu)) ? -1 : (int)lu.serviceType,
                 IsBuilt = built,
                 IsOpen = built && lu.data.booleans[6],
                 IsConstructing = lu.data.state == LotState.Constructing,

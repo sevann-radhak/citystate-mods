@@ -1,3 +1,6 @@
+using System;
+using System.Collections.Generic;
+using System.Reflection;
 using ServiceFinder.src.Core.Coverage;
 using ServiceFinder.src.Core.Domain;
 using ServiceFinder.src.UI;
@@ -8,6 +11,93 @@ namespace ServiceFinder.src.Game
     /// <summary>Game actions and game icons used by the mod. Every access is null-checked.</summary>
     public static class GameServices
     {
+        private static readonly Dictionary<int, Sprite> nativeIcons = new();
+        private static readonly HashSet<int> nativeMissing = new();
+        private static readonly string[] PictureNames = { "thumbnail", "Thumbnail", "icon", "Icon", "sprite", "Sprite" };
+        private static bool loggedPicture;
+
+        /// <summary>
+        /// The game's own picture of a building type: the thumbnail of its service type in EstateUtils.serviceTypeData.
+        /// Read by reference, never drawn again. Null when the game does not have one, so the caller uses the category glyph.
+        /// </summary>
+        public static Sprite BuildingIcon(int nativeType)
+        {
+            if (nativeType < 0)
+            {
+                return null;
+            }
+
+            if (nativeIcons.TryGetValue(nativeType, out Sprite cached))
+            {
+                return cached;
+            }
+
+            if (nativeMissing.Contains(nativeType))
+            {
+                return null;
+            }
+
+            Sprite found = null;
+            try
+            {
+                Array data = EstateUtils.serviceTypeData;
+                if (data != null && nativeType < data.Length)
+                {
+                    found = PictureOf(data.GetValue(nativeType));
+                }
+            }
+            catch (Exception e)
+            {
+                Debug.LogWarning("Service Finder: building picture not read: " + e.Message);
+            }
+
+            if (found != null)
+            {
+                nativeIcons[nativeType] = found;
+            }
+            else
+            {
+                _ = nativeMissing.Add(nativeType);
+            }
+            return found;
+        }
+
+        private static Sprite PictureOf(object entry)
+        {
+            if (entry == null)
+            {
+                return null;
+            }
+
+            Type type = entry.GetType();
+            foreach (string name in PictureNames)
+            {
+                FieldInfo field = type.GetField(name, BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance);
+                if (field != null && field.FieldType == typeof(Sprite) && field.GetValue(entry) is Sprite fieldSprite)
+                {
+                    LogPicture(type.Name + "." + name);
+                    return fieldSprite;
+                }
+
+                PropertyInfo property = type.GetProperty(name, BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance);
+                if (property != null && property.PropertyType == typeof(Sprite) && property.GetValue(entry) is Sprite propSprite)
+                {
+                    LogPicture(type.Name + "." + name);
+                    return propSprite;
+                }
+            }
+            return null;
+        }
+
+        private static void LogPicture(string source)
+        {
+            if (!loggedPicture)
+            {
+                loggedPicture = true;
+                Debug.Log("Service Finder: building pictures read from " + source + " (EstateUtils.serviceTypeData).");
+            }
+        }
+
         /// <summary>Finds the lot of a snapshot again by its index. Null when the index is no longer valid.</summary>
         public static LotUnit LotAt(int index)
         {
@@ -56,6 +146,44 @@ namespace ServiceFinder.src.Game
 
             string text = Loc._.Text(key);
             return string.IsNullOrEmpty(text) || text == "'" + key + "'" ? fallback : text;
+        }
+
+        /// <summary>The game's own name of a sub-type chip, e.g. "Recycling Center". Falls back to the enum name.</summary>
+        public static string NameOfKind(ServiceFinder.src.Core.Domain.ServiceKind kind)
+        {
+            ServiceType? type = ServiceTypes.TypeOf(kind);
+            if (!type.HasValue)
+            {
+                return kind.ToString();
+            }
+
+            if (Loc._ == null || EstateUtils.serviceTypeData == null || (int)type.Value >= EstateUtils.serviceTypeData.Length)
+            {
+                return kind.ToString();
+            }
+
+            string key = EstateUtils.serviceTypeData[(int)type.Value].locKey;
+            if (string.IsNullOrEmpty(key))
+            {
+                return kind.ToString();
+            }
+
+            string text = Loc._.Text(key);
+            return string.IsNullOrEmpty(text) || text == "'" + key + "'" ? kind.ToString() : text;
+        }
+
+        /// <summary>The game's budget funding of the estate of a category, 0 to 100. 100 when unknown.</summary>
+        public static float FundingOf(Category category)
+        {
+            try
+            {
+                EstateType? estate = EstateOf(category);
+                return estate.HasValue && Budget._ != null ? Budget._.GetGlobalFunding(estate.Value) : 100f;
+            }
+            catch (System.Exception)
+            {
+                return 100f;
+            }
         }
 
         /// <summary>The game's own colour of a category. Null when the game data is not ready.</summary>

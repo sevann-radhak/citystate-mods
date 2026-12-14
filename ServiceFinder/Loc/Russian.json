@@ -53,14 +53,6 @@
       "text": "Работники"
     },
     {
-      "key": "servicefinder.detail.funding",
-      "text": "Финансирование"
-    },
-    {
-      "key": "servicefinder.detail.design",
-      "text": "Планировка"
-    },
-    {
       "key": "servicefinder.detail.problem",
       "text": "Проблема:"
     },
@@ -75,10 +67,6 @@
     {
       "key": "servicefinder.detail.noAction",
       "text": "Действий не требуется."
-    },
-    {
-      "key": "servicefinder.detail.goTo",
-      "text": "К зданию"
     },
     {
       "key": "servicefinder.detail.network",
@@ -127,10 +115,6 @@
     {
       "key": "servicefinder.value.workers",
       "text": "{0} / {1}"
-    },
-    {
-      "key": "servicefinder.value.design",
-      "text": "×{0}"
     },
     {
       "key": "servicefinder.value.noService",
@@ -378,7 +362,7 @@
     },
     {
       "key": "servicefinder.fix.noRoad",
-      "text": "Соедините участок с дорогой."
+      "text": "Работники и посетители не могут добраться до этого участка."
     },
     {
       "key": "servicefinder.fix.flooded",
@@ -445,14 +429,6 @@
       "text": "Постройте другое, ближе к ним."
     },
     {
-      "key": "servicefinder.action.showOnMap",
-      "text": "Показать на карте"
-    },
-    {
-      "key": "servicefinder.action.hideOnMap",
-      "text": "Скрыть с карты"
-    },
-    {
       "key": "servicefinder.rings.toggle",
       "text": "Круги 400 м"
     },
@@ -469,20 +445,12 @@
       "text": "Обслуживаемые участки"
     },
     {
-      "key": "servicefinder.detail.servedUsers",
-      "text": "Их пользователи"
-    },
-    {
       "key": "servicefinder.detail.averageDistance",
       "text": "Среднее расстояние"
     },
     {
       "key": "servicefinder.detail.farthest",
       "text": "Самый дальний"
-    },
-    {
-      "key": "servicefinder.detail.beyond",
-      "text": "Более 400 м"
     },
     {
       "key": "servicefinder.detail.cityWide",
@@ -549,10 +517,6 @@
       "text": "Постройте здесь: {0}"
     },
     {
-      "key": "servicefinder.coverage.showSuggested",
-      "text": "Показать рекомендуемое место"
-    },
-    {
       "key": "servicefinder.sort.label",
       "text": "Сортировка"
     },
@@ -607,6 +571,114 @@
     {
       "key": "servicefinder.fix.fillingSoon",
       "text": "Запланируйте расширение сейчас."
+    },
+    {
+      "key": "servicefinder.config.title",
+      "text": "Настройки"
+    },
+    {
+      "key": "servicefinder.config.language",
+      "text": "Язык"
+    },
+    {
+      "key": "servicefinder.config.followGame",
+      "text": "Как в игре"
+    },
+    {
+      "key": "servicefinder.config.resetIcon",
+      "text": "Сбросить положение значка"
+    },
+    {
+      "key": "servicefinder.config.tooltip",
+      "text": "Настройки"
+    },
+    {
+      "key": "servicefinder.rings.strength",
+      "text": "Сила колец: {0} %"
+    },
+    {
+      "key": "servicefinder.settings.ringStrength",
+      "text": "Сила колец"
+    },
+    {
+      "key": "servicefinder.panel.showingSub",
+      "text": "Показано: {0} · {1}"
+    },
+    {
+      "key": "servicefinder.panel.doFirst",
+      "text": "Сначала: {0}"
+    },
+    {
+      "key": "servicefinder.marker.tooltip",
+      "text": "{0} · {1} % · {2}. {3}"
+    },
+    {
+      "key": "servicefinder.plan.show",
+      "text": "План"
+    },
+    {
+      "key": "servicefinder.plan.hide",
+      "text": "Скрыть план"
+    },
+    {
+      "key": "servicefinder.plan.title",
+      "text": "Предложение: {0} в точке"
+    },
+    {
+      "key": "servicefinder.plan.why",
+      "text": "Почему здесь: покрывает {0} из {1} участков без «{2}» в радиусе 400 м ({3} %)."
+    },
+    {
+      "key": "servicefinder.plan.distance",
+      "text": "Среднее расстояние: с {0} м до {1} м."
+    },
+    {
+      "key": "servicefinder.plan.build",
+      "text": "Построить: вместимость не менее {0} чел. (около {1} работников, {2} блоков)."
+    },
+    {
+      "key": "servicefinder.plan.split",
+      "text": "Достигнута макс. этажность: постройте {0} зданий, каждое на {1} чел. ({2} блоков в каждом)."
+    },
+    {
+      "key": "servicefinder.plan.cost",
+      "text": "Стоимость: около {0} в месяц (+{1} % от расходов на службы)."
+    },
+    {
+      "key": "servicefinder.plan.none",
+      "text": "Свободного места нет: участки без службы уже рядом с одной."
+    },
+    {
+      "key": "servicefinder.chip.count",
+      "text": "{0} ({1})"
+    },
+    {
+      "key": "servicefinder.kind.elementary",
+      "text": "Начальная"
+    },
+    {
+      "key": "servicefinder.kind.highSchool",
+      "text": "Средняя"
+    },
+    {
+      "key": "servicefinder.kind.university",
+      "text": "Высшая"
+    },
+    {
+      "key": "servicefinder.config.resetAll",
+      "text": "Сбросить всё"
+    },
+    {
+      "key": "servicefinder.config.resetConfirm",
+      "text": "Сбросить все настройки по умолчанию?"
+    },
+    {
+      "key": "servicefinder.config.resetYes",
+      "text": "Да, сбросить"
+    },
+    {
+      "key": "servicefinder.config.resetNo",
+      "text": "Отмена"
     }
   ]
 }

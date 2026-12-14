@@ -53,14 +53,6 @@
       "text": "Employés"
     },
     {
-      "key": "servicefinder.detail.funding",
-      "text": "Financement"
-    },
-    {
-      "key": "servicefinder.detail.design",
-      "text": "Conception"
-    },
-    {
       "key": "servicefinder.detail.problem",
       "text": "Problème :"
     },
@@ -75,10 +67,6 @@
     {
       "key": "servicefinder.detail.noAction",
       "text": "Aucune action nécessaire."
-    },
-    {
-      "key": "servicefinder.detail.goTo",
-      "text": "Aller au bâtiment"
     },
     {
       "key": "servicefinder.detail.network",
@@ -127,10 +115,6 @@
     {
       "key": "servicefinder.value.workers",
       "text": "{0} / {1}"
-    },
-    {
-      "key": "servicefinder.value.design",
-      "text": "×{0}"
     },
     {
       "key": "servicefinder.value.noService",
@@ -378,7 +362,7 @@
     },
     {
       "key": "servicefinder.fix.noRoad",
-      "text": "Reliez le terrain à une route."
+      "text": "Les travailleurs et les visiteurs ne peuvent pas atteindre ce lot."
     },
     {
       "key": "servicefinder.fix.flooded",
@@ -445,14 +429,6 @@
       "text": "Construis-en un autre plus près d'eux."
     },
     {
-      "key": "servicefinder.action.showOnMap",
-      "text": "Voir sur la carte"
-    },
-    {
-      "key": "servicefinder.action.hideOnMap",
-      "text": "Retirer de la carte"
-    },
-    {
       "key": "servicefinder.rings.toggle",
       "text": "Anneaux de 400 m"
     },
@@ -469,20 +445,12 @@
       "text": "Lots desservis"
     },
     {
-      "key": "servicefinder.detail.servedUsers",
-      "text": "Leurs usagers"
-    },
-    {
       "key": "servicefinder.detail.averageDistance",
       "text": "Distance moyenne"
     },
     {
       "key": "servicefinder.detail.farthest",
       "text": "Le plus éloigné"
-    },
-    {
-      "key": "servicefinder.detail.beyond",
-      "text": "Au-delà de 400 m"
     },
     {
       "key": "servicefinder.detail.cityWide",
@@ -549,10 +517,6 @@
       "text": "Construire {0} ici"
     },
     {
-      "key": "servicefinder.coverage.showSuggested",
-      "text": "Voir l'emplacement suggéré"
-    },
-    {
       "key": "servicefinder.sort.label",
       "text": "Trier"
     },
@@ -607,6 +571,114 @@
     {
       "key": "servicefinder.fix.fillingSoon",
       "text": "Prévoyez une extension maintenant."
+    },
+    {
+      "key": "servicefinder.config.title",
+      "text": "Paramètres"
+    },
+    {
+      "key": "servicefinder.config.language",
+      "text": "Langue"
+    },
+    {
+      "key": "servicefinder.config.followGame",
+      "text": "Comme le jeu"
+    },
+    {
+      "key": "servicefinder.config.resetIcon",
+      "text": "Réinitialiser la position de l'icône"
+    },
+    {
+      "key": "servicefinder.config.tooltip",
+      "text": "Options"
+    },
+    {
+      "key": "servicefinder.rings.strength",
+      "text": "Intensité des anneaux : {0} %"
+    },
+    {
+      "key": "servicefinder.settings.ringStrength",
+      "text": "Intensité des anneaux"
+    },
+    {
+      "key": "servicefinder.panel.showingSub",
+      "text": "Affichage : {0} · {1}"
+    },
+    {
+      "key": "servicefinder.panel.doFirst",
+      "text": "D'abord : {0}"
+    },
+    {
+      "key": "servicefinder.marker.tooltip",
+      "text": "{0} · {1} % · {2}. {3}"
+    },
+    {
+      "key": "servicefinder.plan.show",
+      "text": "Planifier"
+    },
+    {
+      "key": "servicefinder.plan.hide",
+      "text": "Masquer le plan"
+    },
+    {
+      "key": "servicefinder.plan.title",
+      "text": "Proposition : {0} au point"
+    },
+    {
+      "key": "servicefinder.plan.why",
+      "text": "Pourquoi ici : couvre {0} lots sur {1} sans {2} à moins de 400 m ({3} %)."
+    },
+    {
+      "key": "servicefinder.plan.distance",
+      "text": "Distance moyenne : de {0} m à {1} m."
+    },
+    {
+      "key": "servicefinder.plan.build",
+      "text": "Construire : capacité d'au moins {0} personnes (environ {1} travailleurs, {2} blocs)."
+    },
+    {
+      "key": "servicefinder.plan.split",
+      "text": "Étages max atteints : construire {0} bâtiments pour {1} personnes chacun ({2} blocs chacun)."
+    },
+    {
+      "key": "servicefinder.plan.cost",
+      "text": "Coût : environ {0} par mois (+{1} % de vos dépenses de service)."
+    },
+    {
+      "key": "servicefinder.plan.none",
+      "text": "Pas de site libre : les lots sans service sont déjà proches d'un."
+    },
+    {
+      "key": "servicefinder.chip.count",
+      "text": "{0} ({1})"
+    },
+    {
+      "key": "servicefinder.kind.elementary",
+      "text": "Primaire"
+    },
+    {
+      "key": "servicefinder.kind.highSchool",
+      "text": "Secondaire"
+    },
+    {
+      "key": "servicefinder.kind.university",
+      "text": "Université"
+    },
+    {
+      "key": "servicefinder.config.resetAll",
+      "text": "Tout réinitialiser"
+    },
+    {
+      "key": "servicefinder.config.resetConfirm",
+      "text": "Rétablir tous les réglages par défaut ?"
+    },
+    {
+      "key": "servicefinder.config.resetYes",
+      "text": "Oui, réinitialiser"
+    },
+    {
+      "key": "servicefinder.config.resetNo",
+      "text": "Annuler"
     }
   ]
 }

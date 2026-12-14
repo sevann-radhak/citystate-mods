@@ -37,7 +37,7 @@ namespace ServiceFinder.src.Core.Localization
         {
             string type = string.IsNullOrEmpty(report.Snapshot.TypeName)
                 ? text.Get(TextKeys.BuildingParkFallback)
-                : report.Snapshot.TypeName;
+                : BuildingNames.Shorten(report.Snapshot.TypeName);
             return text.Get(TextKeys.BuildingName, type, report.Ordinal);
         }
 

@@ -53,14 +53,6 @@
       "text": "Arbeitskräfte"
     },
     {
-      "key": "servicefinder.detail.funding",
-      "text": "Finanzierung"
-    },
-    {
-      "key": "servicefinder.detail.design",
-      "text": "Design"
-    },
-    {
       "key": "servicefinder.detail.problem",
       "text": "Problem:"
     },
@@ -75,10 +67,6 @@
     {
       "key": "servicefinder.detail.noAction",
       "text": "Keine Aktion nötig."
-    },
-    {
-      "key": "servicefinder.detail.goTo",
-      "text": "Zum Gebäude"
     },
     {
       "key": "servicefinder.detail.network",
@@ -127,10 +115,6 @@
     {
       "key": "servicefinder.value.workers",
       "text": "{0} / {1}"
-    },
-    {
-      "key": "servicefinder.value.design",
-      "text": "×{0}"
     },
     {
       "key": "servicefinder.value.noService",
@@ -378,7 +362,7 @@
     },
     {
       "key": "servicefinder.fix.noRoad",
-      "text": "Verbinde das Grundstück mit einer Straße."
+      "text": "Arbeiter und Besucher können dieses Grundstück nicht erreichen."
     },
     {
       "key": "servicefinder.fix.flooded",
@@ -445,14 +429,6 @@
       "text": "Baue ein weiteres, näher bei ihnen."
     },
     {
-      "key": "servicefinder.action.showOnMap",
-      "text": "Auf der Karte zeigen"
-    },
-    {
-      "key": "servicefinder.action.hideOnMap",
-      "text": "Von der Karte entfernen"
-    },
-    {
       "key": "servicefinder.rings.toggle",
       "text": "400-m-Radien"
     },
@@ -469,20 +445,12 @@
       "text": "Versorgte Grundstücke"
     },
     {
-      "key": "servicefinder.detail.servedUsers",
-      "text": "Ihre Nutzer"
-    },
-    {
       "key": "servicefinder.detail.averageDistance",
       "text": "Durchschnittliche Entfernung"
     },
     {
       "key": "servicefinder.detail.farthest",
       "text": "Am weitesten"
-    },
-    {
-      "key": "servicefinder.detail.beyond",
-      "text": "Über 400 m"
     },
     {
       "key": "servicefinder.detail.cityWide",
@@ -538,7 +506,7 @@
     },
     {
       "key": "servicefinder.card.fullIn",
-      "text": "voll in ~{0} Mon."
+      "text": "voll in ~{0} Monaten"
     },
     {
       "key": "servicefinder.panel.summaryCost",
@@ -547,10 +515,6 @@
     {
       "key": "servicefinder.coverage.buildHere",
       "text": "Hier {0} bauen"
-    },
-    {
-      "key": "servicefinder.coverage.showSuggested",
-      "text": "Vorgeschlagenen Ort zeigen"
     },
     {
       "key": "servicefinder.sort.label",
@@ -607,6 +571,114 @@
     {
       "key": "servicefinder.fix.fillingSoon",
       "text": "Jetzt eine Erweiterung planen."
+    },
+    {
+      "key": "servicefinder.config.title",
+      "text": "Einstellungen"
+    },
+    {
+      "key": "servicefinder.config.language",
+      "text": "Sprache"
+    },
+    {
+      "key": "servicefinder.config.followGame",
+      "text": "Wie im Spiel"
+    },
+    {
+      "key": "servicefinder.config.resetIcon",
+      "text": "Symbolposition zurücksetzen"
+    },
+    {
+      "key": "servicefinder.config.tooltip",
+      "text": "Optionen"
+    },
+    {
+      "key": "servicefinder.rings.strength",
+      "text": "Ringstärke: {0} %"
+    },
+    {
+      "key": "servicefinder.settings.ringStrength",
+      "text": "Ringstärke"
+    },
+    {
+      "key": "servicefinder.panel.showingSub",
+      "text": "Anzeige: {0} · {1}"
+    },
+    {
+      "key": "servicefinder.panel.doFirst",
+      "text": "Zuerst: {0}"
+    },
+    {
+      "key": "servicefinder.marker.tooltip",
+      "text": "{0} · {1} % · {2}. {3}"
+    },
+    {
+      "key": "servicefinder.plan.show",
+      "text": "Planen"
+    },
+    {
+      "key": "servicefinder.plan.hide",
+      "text": "Plan ausblenden"
+    },
+    {
+      "key": "servicefinder.plan.title",
+      "text": "Vorschlag: {0} am Punkt"
+    },
+    {
+      "key": "servicefinder.plan.why",
+      "text": "Warum hier: deckt {0} von {1} Grundstücken ohne {2} im Umkreis von 400 m ab ({3} %)."
+    },
+    {
+      "key": "servicefinder.plan.distance",
+      "text": "Durchschnittliche Entfernung: von {0} m auf {1} m."
+    },
+    {
+      "key": "servicefinder.plan.build",
+      "text": "Bauen: Kapazität von mindestens {0} Personen (etwa {1} Arbeiter, {2} Blöcke)."
+    },
+    {
+      "key": "servicefinder.plan.split",
+      "text": "Maximale Stockwerke erreicht: {0} Gebäude bauen, je für {1} Personen ({2} Blöcke je Gebäude)."
+    },
+    {
+      "key": "servicefinder.plan.cost",
+      "text": "Kosten: etwa {0} pro Monat (+{1} % Ihrer Dienstausgaben)."
+    },
+    {
+      "key": "servicefinder.plan.none",
+      "text": "Kein freier Platz: Grundstücke ohne Dienst liegen schon nahe einem."
+    },
+    {
+      "key": "servicefinder.chip.count",
+      "text": "{0} ({1})"
+    },
+    {
+      "key": "servicefinder.kind.elementary",
+      "text": "Grundschule"
+    },
+    {
+      "key": "servicefinder.kind.highSchool",
+      "text": "Sekundarstufe"
+    },
+    {
+      "key": "servicefinder.kind.university",
+      "text": "Universität"
+    },
+    {
+      "key": "servicefinder.config.resetAll",
+      "text": "Alles zurücksetzen"
+    },
+    {
+      "key": "servicefinder.config.resetConfirm",
+      "text": "Alle Einstellungen auf Standard zurücksetzen?"
+    },
+    {
+      "key": "servicefinder.config.resetYes",
+      "text": "Ja, zurücksetzen"
+    },
+    {
+      "key": "servicefinder.config.resetNo",
+      "text": "Abbrechen"
     }
   ]
 }

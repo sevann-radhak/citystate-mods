@@ -53,14 +53,6 @@
       "text": "근로자"
     },
     {
-      "key": "servicefinder.detail.funding",
-      "text": "재정 지원"
-    },
-    {
-      "key": "servicefinder.detail.design",
-      "text": "설계"
-    },
-    {
       "key": "servicefinder.detail.problem",
       "text": "문제:"
     },
@@ -75,10 +67,6 @@
     {
       "key": "servicefinder.detail.noAction",
       "text": "조치가 필요하지 않습니다."
-    },
-    {
-      "key": "servicefinder.detail.goTo",
-      "text": "건물로 이동"
     },
     {
       "key": "servicefinder.detail.network",
@@ -127,10 +115,6 @@
     {
       "key": "servicefinder.value.workers",
       "text": "{0} / {1}"
-    },
-    {
-      "key": "servicefinder.value.design",
-      "text": "×{0}"
     },
     {
       "key": "servicefinder.value.noService",
@@ -378,7 +362,7 @@
     },
     {
       "key": "servicefinder.fix.noRoad",
-      "text": "부지를 도로에 연결하세요."
+      "text": "근로자와 방문객이 이 부지에 갈 수 없습니다."
     },
     {
       "key": "servicefinder.fix.flooded",
@@ -445,14 +429,6 @@
       "text": "그들에게 더 가까운 곳에 하나 더 지으세요."
     },
     {
-      "key": "servicefinder.action.showOnMap",
-      "text": "지도에서 보기"
-    },
-    {
-      "key": "servicefinder.action.hideOnMap",
-      "text": "지도에서 숨기기"
-    },
-    {
       "key": "servicefinder.rings.toggle",
       "text": "400 m 반경"
     },
@@ -469,20 +445,12 @@
       "text": "서비스 받는 구역"
     },
     {
-      "key": "servicefinder.detail.servedUsers",
-      "text": "이용자 수"
-    },
-    {
       "key": "servicefinder.detail.averageDistance",
       "text": "평균 거리"
     },
     {
       "key": "servicefinder.detail.farthest",
       "text": "가장 먼 거리"
-    },
-    {
-      "key": "servicefinder.detail.beyond",
-      "text": "400 m 초과"
     },
     {
       "key": "servicefinder.detail.cityWide",
@@ -538,7 +506,7 @@
     },
     {
       "key": "servicefinder.card.fullIn",
-      "text": "약 {0}개월 후 가득"
+      "text": "약 {0}개월 후 가득 참"
     },
     {
       "key": "servicefinder.panel.summaryCost",
@@ -547,10 +515,6 @@
     {
       "key": "servicefinder.coverage.buildHere",
       "text": "여기에 {0} 건설"
-    },
-    {
-      "key": "servicefinder.coverage.showSuggested",
-      "text": "추천 위치 보기"
     },
     {
       "key": "servicefinder.sort.label",
@@ -607,6 +571,114 @@
     {
       "key": "servicefinder.fix.fillingSoon",
       "text": "지금 확장을 계획하세요."
+    },
+    {
+      "key": "servicefinder.config.title",
+      "text": "설정"
+    },
+    {
+      "key": "servicefinder.config.language",
+      "text": "언어"
+    },
+    {
+      "key": "servicefinder.config.followGame",
+      "text": "게임과 동일"
+    },
+    {
+      "key": "servicefinder.config.resetIcon",
+      "text": "아이콘 위치 초기화"
+    },
+    {
+      "key": "servicefinder.config.tooltip",
+      "text": "옵션"
+    },
+    {
+      "key": "servicefinder.rings.strength",
+      "text": "링 강도: {0}%"
+    },
+    {
+      "key": "servicefinder.settings.ringStrength",
+      "text": "링 강도"
+    },
+    {
+      "key": "servicefinder.panel.showingSub",
+      "text": "표시: {0} · {1}"
+    },
+    {
+      "key": "servicefinder.panel.doFirst",
+      "text": "우선: {0}"
+    },
+    {
+      "key": "servicefinder.marker.tooltip",
+      "text": "{0} · {1}% · {2}. {3}"
+    },
+    {
+      "key": "servicefinder.plan.show",
+      "text": "계획"
+    },
+    {
+      "key": "servicefinder.plan.hide",
+      "text": "계획 숨기기"
+    },
+    {
+      "key": "servicefinder.plan.title",
+      "text": "제안: 핀 위치의 {0}"
+    },
+    {
+      "key": "servicefinder.plan.why",
+      "text": "선정 이유: 400m 안에 {2}이(가) 없는 {1}개 구역 중 {0}개를 커버 ({3}%)."
+    },
+    {
+      "key": "servicefinder.plan.distance",
+      "text": "평균 거리: {0}m에서 {1}m로."
+    },
+    {
+      "key": "servicefinder.plan.build",
+      "text": "건설: 최소 {0}명 수용 (작업자 약 {1}명, 블록 {2}개)."
+    },
+    {
+      "key": "servicefinder.plan.split",
+      "text": "최대 층수 도달: {0}개 건물을 짓고 각각 {1}명 수용 (건물당 블록 {2}개)."
+    },
+    {
+      "key": "servicefinder.plan.cost",
+      "text": "비용: 월 약 {0} (서비스 지출의 +{1}%)."
+    },
+    {
+      "key": "servicefinder.plan.none",
+      "text": "빈 부지 없음: 서비스가 없는 구역 근처에 이미 시설이 있습니다."
+    },
+    {
+      "key": "servicefinder.chip.count",
+      "text": "{0} ({1})"
+    },
+    {
+      "key": "servicefinder.kind.elementary",
+      "text": "초등"
+    },
+    {
+      "key": "servicefinder.kind.highSchool",
+      "text": "중등"
+    },
+    {
+      "key": "servicefinder.kind.university",
+      "text": "대학"
+    },
+    {
+      "key": "servicefinder.config.resetAll",
+      "text": "모두 초기화"
+    },
+    {
+      "key": "servicefinder.config.resetConfirm",
+      "text": "모든 설정을 기본값으로 되돌릴까요?"
+    },
+    {
+      "key": "servicefinder.config.resetYes",
+      "text": "예, 초기화"
+    },
+    {
+      "key": "servicefinder.config.resetNo",
+      "text": "취소"
     }
   ]
 }

@@ -27,6 +27,8 @@ namespace ServiceFinder.src.UI
             public BuildingSnapshot Building;
             public Color StatusColor;
             public bool Pulsing;
+            public TMPro.TextMeshProUGUI Level;
+            public string TipText;
         }
 
         private readonly List<Marker> pool = new();
@@ -35,6 +37,7 @@ namespace ServiceFinder.src.UI
         private TMPro.TMP_FontAsset font;
         private Action<int> onClick;
         private Func<Category, Sprite> iconOf;
+        private Func<int, Sprite> nativeOf;
         private int activeCount;
         private int selectedLot = -1;
 
@@ -46,6 +49,12 @@ namespace ServiceFinder.src.UI
         private bool suggestOn;
         private bool inspectorOpen;   // The game's info panel is open: our markers step aside
 
+        /// <summary>Tooltip text of a marker (hover). Null = no tooltip.</summary>
+        public Func<BuildingReport, string> TooltipOf { get; set; }
+
+        /// <summary>Markers shown in the last rebuild.</summary>
+        public int ActiveCount => activeCount;
+
         /// <summary>The game's info panel is open or closed. While open, the selected marker is hidden.</summary>
         public void SetInspectorOpen(bool open)
         {
@@ -53,10 +62,11 @@ namespace ServiceFinder.src.UI
         }
 
         /// <summary>Builds the overlay canvas. Clicks report the lot index of the building.</summary>
-        public void Create(Action<int> clickHandler, Func<Category, Sprite> iconLookup)
+        public void Create(Action<int> clickHandler, Func<Category, Sprite> iconLookup, Func<int, Sprite> nativeLookup)
         {
             onClick = clickHandler;
             iconOf = iconLookup;
+            nativeOf = nativeLookup;
             host = new GameObject("Service Finder Overlay", typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
             Canvas canvas = host.GetComponent<Canvas>();
             canvas.renderMode = RenderMode.ScreenSpaceOverlay;
@@ -112,7 +122,7 @@ namespace ServiceFinder.src.UI
         }
 
         /// <summary>Shows one marker per building that passes the category filter.</summary>
-        public void Rebuild(IReadOnlyList<BuildingReport> buildings, ProblemTexts texts, Category? filter, bool show, int selected)
+        public void Rebuild(IReadOnlyList<BuildingReport> buildings, ProblemTexts texts, ViewFilter view, bool show, int selected)
         {
             selectedLot = selected;
             activeCount = 0;
@@ -125,7 +135,7 @@ namespace ServiceFinder.src.UI
             {
                 foreach (BuildingReport report in buildings)
                 {
-                    if (filter.HasValue && report.Category != filter.Value)
+                    if (view != null && !view.PassesBuilding(report))
                     {
                         continue;
                     }
@@ -296,10 +306,28 @@ namespace ServiceFinder.src.UI
             m.Building = b;
             m.StatusColor = StatusColorOf(report);
             m.Ring.color = m.StatusColor;
-            m.Icon.sprite = iconOf != null && iconOf(b.Category) != null ? iconOf(b.Category) : UiSprites.Disc;
+            // The game's own picture of the building when it has one (white, as drawn); else the category glyph (dark).
+            Sprite native = nativeOf != null ? nativeOf(b.NativeType) : null;
+            if (native != null)
+            {
+                m.Icon.sprite = native;
+                m.Icon.color = Color.white;
+            }
+            else
+            {
+                m.Icon.sprite = iconOf != null && iconOf(b.Category) != null ? iconOf(b.Category) : UiSprites.Disc;
+                m.Icon.color = Palette.Dark;
+            }
             // The badge takes the game's colour of the service type; the glyph is dark on it.
-            m.Badge.color = Palette.ForCategory(b.Category);
-            m.Icon.color = Palette.Dark;
+            m.Badge.color = Palette.ForBuilding(b.Category, b.Kind);
+            m.Level.text = LevelNumeral(b.Kind);
+            m.Level.transform.parent.gameObject.SetActive(m.Level.text.Length > 0);
+            string tip = TooltipOf?.Invoke(report);
+            if (tip != null && tip != m.TipText)
+            {
+                m.TipText = tip;
+                SGModUIResources.SetTooltip(m.Badge, tip);
+            }
             m.Name.text = texts.BuildingName(report);
             m.Chip.color = m.StatusColor;
             m.ChipText.text = texts.Chip(report);
@@ -310,7 +338,18 @@ namespace ServiceFinder.src.UI
             m.Pulse.gameObject.SetActive(m.Pulsing);
         }
 
-        /// <summary>Closed buildings are grey, critical ones red, the rest use the usage band.</summary>
+        /// <summary>Roman numeral of an education level: I primary, II secondary, III higher. Empty for other buildings. </summary>
+        internal static string LevelNumeral(ServiceFinder.src.Core.Domain.ServiceKind kind)
+        {
+            switch (kind)
+            {
+                case ServiceFinder.src.Core.Domain.ServiceKind.Elementary: return "I";
+                case ServiceFinder.src.Core.Domain.ServiceKind.HighSchool: return "II";
+                case ServiceFinder.src.Core.Domain.ServiceKind.University: return "III";
+                default: return string.Empty;
+            }
+        }
+
         private static Color StatusColorOf(BuildingReport report)
         {
             return !report.IsOpen ? Palette.Grey : report.Diagnosis.Severity == Severity.Critical ? Palette.Red : Palette.ForUsage(report.Level);
@@ -328,6 +367,11 @@ namespace ServiceFinder.src.UI
             _ = Img(m.Root, UiSprites.Disc, Palette.DarkOutline, 104f, 104f);
             m.Ring = Img(m.Root, UiSprites.Ring, Color.white, 96f, 96f);
             m.Badge = Img(m.Root, UiSprites.Disc, Palette.Dark, 80f, 80f, 0f, 0f, true);
+            // Education level badge (I, II, III) in a small dark pill at the top right of the badge.
+            Image levelPill = Img(m.Root, null, Palette.Dark, 44f, 32f, 40f, 34f);
+            m.Level = MarkerText(levelPill.transform, 0f, 0f, 44f, 32f, 28, TMPro.TextAlignmentOptions.Center);
+            m.Level.color = Palette.InkOnActive;
+            levelPill.gameObject.SetActive(false);
             m.Icon = Img(m.Root, UiSprites.Disc, Color.white, 46f, 46f);
 
             Button button = m.Badge.gameObject.AddComponent<Button>();

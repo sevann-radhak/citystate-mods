@@ -23,13 +23,10 @@ namespace ServiceFinder.src.Core.Localization
         public const string DetailEmpty = Prefix + "detail.empty";
         public const string DetailUsers = Prefix + "detail.users";
         public const string DetailWorkers = Prefix + "detail.workers";
-        public const string DetailFunding = Prefix + "detail.funding";
-        public const string DetailDesign = Prefix + "detail.design";
         public const string DetailProblem = Prefix + "detail.problem";
         public const string DetailSolution = Prefix + "detail.solution";
         public const string DetailNoProblem = Prefix + "detail.noProblem";
         public const string DetailNoAction = Prefix + "detail.noAction";
-        public const string DetailGoTo = Prefix + "detail.goTo";
         public const string DetailNetwork = Prefix + "detail.network";
 
         // Buttons
@@ -48,7 +45,6 @@ namespace ServiceFinder.src.Core.Localization
         // Values
         public const string ValueRatio = Prefix + "value.ratio";
         public const string ValueWorkers = Prefix + "value.workers";
-        public const string ValueDesign = Prefix + "value.design";
         public const string ValueNoService = Prefix + "value.noService";
 
         // Markers and toolbar
@@ -67,15 +63,20 @@ namespace ServiceFinder.src.Core.Localization
         public const string SettingsDock = Prefix + "settings.dock";
 
         // Service areas and rings
-        public const string ActionShowOnMap = Prefix + "action.showOnMap";
-        public const string ActionHideOnMap = Prefix + "action.hideOnMap";
+        public const string RingsStrength = Prefix + "rings.strength";
+        public const string SettingsRingStrength = Prefix + "settings.ringStrength";
+        public const string ShowingSub = Prefix + "panel.showingSub";
+        public const string DoFirst = Prefix + "panel.doFirst";
+        public const string ChipCount = Prefix + "chip.count";
+        public const string KindElementary = Prefix + "kind.elementary";
+        public const string KindHighSchool = Prefix + "kind.highSchool";
+        public const string KindUniversity = Prefix + "kind.university";
+        public const string MarkerTooltip = Prefix + "marker.tooltip";
         public const string RingsToggle = Prefix + "rings.toggle";
         public const string RingsTooltip = Prefix + "rings.tooltip";
         public const string DetailServed = Prefix + "detail.served";
-        public const string DetailServedUsers = Prefix + "detail.servedUsers";
         public const string DetailAverageDistance = Prefix + "detail.averageDistance";
         public const string DetailFarthest = Prefix + "detail.farthest";
-        public const string DetailBeyond = Prefix + "detail.beyond";
         public const string DetailCityWide = Prefix + "detail.cityWide";
         public const string DetailMoreLots = Prefix + "detail.moreLots";
         public const string ValueMeters = Prefix + "value.meters";
@@ -118,5 +119,15 @@ namespace ServiceFinder.src.Core.Localization
 
         /// <summary>Prefix of the status labels used on building rows.</summary>
         public const string StatusPrefix = Prefix + "status.";
+
+        public const string ConfigTitle = Prefix + "config.title";
+        public const string ConfigLanguage = Prefix + "config.language";
+        public const string ConfigFollowGame = Prefix + "config.followGame";
+        public const string ConfigResetIcon = Prefix + "config.resetIcon";
+        public const string ConfigResetAll = Prefix + "config.resetAll";
+        public const string ConfigResetConfirm = Prefix + "config.resetConfirm";
+        public const string ConfigResetYes = Prefix + "config.resetYes";
+        public const string ConfigResetNo = Prefix + "config.resetNo";
+        public const string ConfigTooltip = Prefix + "config.tooltip";
     }
 }
