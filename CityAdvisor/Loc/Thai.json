@@ -1,0 +1,776 @@
+{
+  "entries": [
+    {
+      "key": "cityadvisor.meta.translation",
+      "text": "machine"
+    },
+    {
+      "key": "cityadvisor.panel.title",
+      "text": "City Advisor"
+    },
+    {
+      "key": "cityadvisor.panel.summary",
+      "text": "อาคาร {0} แห่ง: วิกฤต {1} มีคำเตือน {2}"
+    },
+    {
+      "key": "cityadvisor.panel.footer",
+      "text": "F6 เครื่องหมาย · F9 แผง · คลิกอาคารเพื่อเลือก"
+    },
+    {
+      "key": "cityadvisor.panel.showingAll",
+      "text": "แสดง: บริการทั้งหมด"
+    },
+    {
+      "key": "cityadvisor.panel.showing",
+      "text": "แสดง: {0}"
+    },
+    {
+      "key": "cityadvisor.panel.clearFilter",
+      "text": "ล้างตัวกรอง"
+    },
+    {
+      "key": "cityadvisor.tab.problems",
+      "text": "ปัญหา ({0})"
+    },
+    {
+      "key": "cityadvisor.tab.buildings",
+      "text": "อาคาร ({0})"
+    },
+    {
+      "key": "cityadvisor.problems.none",
+      "text": "ไม่มีปัญหาเกี่ยวกับบริการ"
+    },
+    {
+      "key": "cityadvisor.detail.empty",
+      "text": "เลือกอาคารจากรายการหรือบนแผนที่เพื่อดูข้อมูล"
+    },
+    {
+      "key": "cityadvisor.detail.users",
+      "text": "ผู้ใช้"
+    },
+    {
+      "key": "cityadvisor.detail.workers",
+      "text": "พนักงาน"
+    },
+    {
+      "key": "cityadvisor.detail.problem",
+      "text": "ปัญหา:"
+    },
+    {
+      "key": "cityadvisor.detail.solution",
+      "text": "วิธีแก้:"
+    },
+    {
+      "key": "cityadvisor.detail.noProblem",
+      "text": "ไม่มีปัญหา"
+    },
+    {
+      "key": "cityadvisor.detail.noAction",
+      "text": "ไม่ต้องดำเนินการ"
+    },
+    {
+      "key": "cityadvisor.detail.network",
+      "text": "เครือข่ายที่ {0} %"
+    },
+    {
+      "key": "cityadvisor.action.view",
+      "text": "ดู {0}"
+    },
+    {
+      "key": "cityadvisor.action.hide",
+      "text": "ซ่อน"
+    },
+    {
+      "key": "cityadvisor.action.go",
+      "text": "ไป"
+    },
+    {
+      "key": "cityadvisor.card.none",
+      "text": "ไม่มี"
+    },
+    {
+      "key": "cityadvisor.card.usage",
+      "text": "การใช้งาน {0} %"
+    },
+    {
+      "key": "cityadvisor.card.network",
+      "text": "เครือข่าย {0} %"
+    },
+    {
+      "key": "cityadvisor.card.critical",
+      "text": "วิกฤต {0}"
+    },
+    {
+      "key": "cityadvisor.card.warning",
+      "text": "คำเตือน {0}"
+    },
+    {
+      "key": "cityadvisor.card.ok",
+      "text": "ปกติ"
+    },
+    {
+      "key": "cityadvisor.value.ratio",
+      "text": "{0} / {1} ({2} %)"
+    },
+    {
+      "key": "cityadvisor.value.workers",
+      "text": "{0} / {1}"
+    },
+    {
+      "key": "cityadvisor.value.noService",
+      "text": "ไม่มีบริการ"
+    },
+    {
+      "key": "cityadvisor.marker.on",
+      "text": "เครื่องหมาย: เปิด"
+    },
+    {
+      "key": "cityadvisor.marker.off",
+      "text": "เครื่องหมาย: ปิด"
+    },
+    {
+      "key": "cityadvisor.toolbar.tooltip",
+      "text": "City Advisor: บริการสาธารณะ"
+    },
+    {
+      "key": "cityadvisor.building.name",
+      "text": "{0} #{1}"
+    },
+    {
+      "key": "cityadvisor.building.parkFallback",
+      "text": "สวนสาธารณะ"
+    },
+    {
+      "key": "cityadvisor.settings.header",
+      "text": "บริการสาธารณะ"
+    },
+    {
+      "key": "cityadvisor.settings.markers",
+      "text": "แสดงเครื่องหมาย (F6)"
+    },
+    {
+      "key": "cityadvisor.settings.labels",
+      "text": "แสดงชื่อบนแผนที่"
+    },
+    {
+      "key": "cityadvisor.settings.markerSize",
+      "text": "ขนาดเครื่องหมาย"
+    },
+    {
+      "key": "cityadvisor.problem.affects",
+      "text": "ส่งผลต่ออาคาร {0} แห่ง"
+    },
+    {
+      "key": "cityadvisor.fix.overCapacityExpand",
+      "text": "ใช้ขยายในหน้าต่างตรวจสอบ"
+    },
+    {
+      "key": "cityadvisor.fix.overCapacityMax",
+      "text": "ถึงขนาดสูงสุดแล้ว สร้างอีกแห่งเฉพาะเมื่อแผงนี้แสดงแผนเท่านั้น"
+    },
+    {
+      "key": "cityadvisor.fix.fundingSuffix",
+      "text": "เพิ่มงบประมาณ (ตอนนี้ {0} %)"
+    },
+    {
+      "key": "cityadvisor.category.education",
+      "text": "การศึกษา"
+    },
+    {
+      "key": "cityadvisor.category.health",
+      "text": "สาธารณสุข"
+    },
+    {
+      "key": "cityadvisor.category.security",
+      "text": "ความปลอดภัย"
+    },
+    {
+      "key": "cityadvisor.category.energy",
+      "text": "พลังงาน"
+    },
+    {
+      "key": "cityadvisor.category.water",
+      "text": "น้ำ"
+    },
+    {
+      "key": "cityadvisor.category.waste",
+      "text": "ขยะ"
+    },
+    {
+      "key": "cityadvisor.category.parks",
+      "text": "สวนสาธารณะ"
+    },
+    {
+      "key": "cityadvisor.category.transport",
+      "text": "การขนส่ง"
+    },
+    {
+      "key": "cityadvisor.status.ok",
+      "text": "ทำงานปกติ"
+    },
+    {
+      "key": "cityadvisor.status.underConstruction",
+      "text": "กำลังก่อสร้าง"
+    },
+    {
+      "key": "cityadvisor.status.upgrading",
+      "text": "กำลังขยาย"
+    },
+    {
+      "key": "cityadvisor.status.vacant",
+      "text": "ว่าง"
+    },
+    {
+      "key": "cityadvisor.status.abandoned",
+      "text": "ถูกทิ้งร้าง"
+    },
+    {
+      "key": "cityadvisor.status.bankrupt",
+      "text": "ปิดแล้ว"
+    },
+    {
+      "key": "cityadvisor.status.noRoad",
+      "text": "ไม่มีถนน"
+    },
+    {
+      "key": "cityadvisor.status.flooded",
+      "text": "น้ำท่วม"
+    },
+    {
+      "key": "cityadvisor.status.switchedOff",
+      "text": "ปิดอยู่"
+    },
+    {
+      "key": "cityadvisor.status.noWorkers",
+      "text": "ไม่มีพนักงาน"
+    },
+    {
+      "key": "cityadvisor.status.overCapacity",
+      "text": "เกินความจุ"
+    },
+    {
+      "key": "cityadvisor.status.nearlyFull",
+      "text": "เกือบเต็ม"
+    },
+    {
+      "key": "cityadvisor.status.fewWorkers",
+      "text": "พนักงานไม่พอ"
+    },
+    {
+      "key": "cityadvisor.problem.abandoned.title",
+      "text": "{0} จาก {1}: ถูกทิ้งร้าง"
+    },
+    {
+      "key": "cityadvisor.problem.bankrupt.title",
+      "text": "{0} จาก {1}: ปิดแล้ว"
+    },
+    {
+      "key": "cityadvisor.problem.noRoad.title",
+      "text": "{0} จาก {1}: ไม่มีถนน"
+    },
+    {
+      "key": "cityadvisor.problem.flooded.title",
+      "text": "{0} จาก {1}: น้ำท่วม"
+    },
+    {
+      "key": "cityadvisor.problem.switchedOff.title",
+      "text": "{0} จาก {1}: ปิดอยู่"
+    },
+    {
+      "key": "cityadvisor.problem.noWorkers.title",
+      "text": "{0} จาก {1}: ไม่มีพนักงาน"
+    },
+    {
+      "key": "cityadvisor.problem.overCapacity.title",
+      "text": "{0} จาก {1}: เกินความจุ"
+    },
+    {
+      "key": "cityadvisor.problem.nearlyFull.title",
+      "text": "{0} จาก {1}: เกือบเต็ม"
+    },
+    {
+      "key": "cityadvisor.problem.fewWorkers.title",
+      "text": "{0} จาก {1}: พนักงานไม่พอ"
+    },
+    {
+      "key": "cityadvisor.problem.network.title",
+      "text": "เครือข่าย{0} ที่ {1} %"
+    },
+    {
+      "key": "cityadvisor.cause.underConstruction",
+      "text": "กำลังก่อสร้างอยู่"
+    },
+    {
+      "key": "cityadvisor.cause.upgrading",
+      "text": "อาคารกำลังขยาย"
+    },
+    {
+      "key": "cityadvisor.cause.vacant",
+      "text": "ไม่มีอาคารในแปลงนี้"
+    },
+    {
+      "key": "cityadvisor.cause.abandoned",
+      "text": "อาคารไม่ทำงาน"
+    },
+    {
+      "key": "cityadvisor.cause.bankrupt",
+      "text": "เมืองล้มละลาย: เกมกำลังปิดบริการ"
+    },
+    {
+      "key": "cityadvisor.cause.noRoad",
+      "text": "ไม่มีทางเข้าถึงถนน"
+    },
+    {
+      "key": "cityadvisor.cause.flooded",
+      "text": "อาคารถูกน้ำท่วม"
+    },
+    {
+      "key": "cityadvisor.cause.switchedOff",
+      "text": "ปิดอยู่ในหน้าต่างตรวจสอบ"
+    },
+    {
+      "key": "cityadvisor.cause.noWorkers",
+      "text": "มีคนทำงาน {0} จาก {1} ตำแหน่ง"
+    },
+    {
+      "key": "cityadvisor.cause.overCapacity",
+      "text": "ผู้ใช้ {0} คนสำหรับ {1} ที่ ({2} %)"
+    },
+    {
+      "key": "cityadvisor.cause.nearlyFull",
+      "text": "ใช้ {0} จาก {1} ที่"
+    },
+    {
+      "key": "cityadvisor.cause.fewWorkers",
+      "text": "มีคนทำงาน {0} จาก {1} ตำแหน่ง"
+    },
+    {
+      "key": "cityadvisor.cause.networkOverloaded",
+      "text": "ความต้องการสูงกว่าอุปทาน อาคารในเครือข่ายนี้จะเสียบริการ"
+    },
+    {
+      "key": "cityadvisor.cause.networkNearLimit",
+      "text": "เครือข่ายใกล้ถึงขีดจำกัด"
+    },
+    {
+      "key": "cityadvisor.fix.abandoned",
+      "text": "ตรวจสอบไฟฟ้า น้ำ และทางเข้าถนน สร้างใหม่หากจำเป็น"
+    },
+    {
+      "key": "cityadvisor.fix.bankrupt",
+      "text": "เพิ่มภาษีหรือลดค่าใช้จ่ายจนพ้นหนี้"
+    },
+    {
+      "key": "cityadvisor.fix.noRoad",
+      "text": "แรงงานและผู้เยี่ยมชมไม่สามารถเข้าถึงแปลงนี้ได้"
+    },
+    {
+      "key": "cityadvisor.fix.flooded",
+      "text": "ป้องกันหรือย้ายอาคาร"
+    },
+    {
+      "key": "cityadvisor.fix.switchedOff",
+      "text": "เปิดด้วยปุ่มพลังงานในหน้าต่างตรวจสอบ"
+    },
+    {
+      "key": "cityadvisor.fix.noWorkers",
+      "text": "มีคนว่างงานใกล้ ๆ น้อย: กำหนดเขตที่อยู่อาศัยเพิ่มหรือปรับปรุงการขนส่ง"
+    },
+    {
+      "key": "cityadvisor.fix.nearlyFull",
+      "text": "วางแผนขยาย"
+    },
+    {
+      "key": "cityadvisor.fix.fewWorkers",
+      "text": "กำหนดเขตที่อยู่อาศัยเพิ่มใกล้ ๆ"
+    },
+    {
+      "key": "cityadvisor.fix.networkEnergy",
+      "text": "สร้างโรงไฟฟ้าอีกแห่งหรือลดการใช้ไฟ"
+    },
+    {
+      "key": "cityadvisor.fix.networkWater",
+      "text": "สร้างสถานีสูบน้ำอีกแห่ง"
+    },
+    {
+      "key": "cityadvisor.fix.networkWaste",
+      "text": "สร้างหลุมฝังกลบหรือศูนย์รีไซเคิลอีกแห่ง"
+    },
+    {
+      "key": "cityadvisor.rings.toggle",
+      "text": "วงรัศมี 400 ม."
+    },
+    {
+      "key": "cityadvisor.rings.tooltip",
+      "text": "ภายใน 400 ม. ระยะทางไม่ลดคะแนนอาคาร ไกลกว่านั้นจึงลด ไม่ใช่ขีดจำกัดตายตัว"
+    },
+    {
+      "key": "cityadvisor.settings.rings",
+      "text": "แสดงวงรัศมี 400 ม."
+    },
+    {
+      "key": "cityadvisor.detail.served",
+      "text": "ล็อตที่ได้รับบริการ"
+    },
+    {
+      "key": "cityadvisor.detail.averageDistance",
+      "text": "ระยะทางเฉลี่ย"
+    },
+    {
+      "key": "cityadvisor.detail.farthest",
+      "text": "ไกลที่สุด"
+    },
+    {
+      "key": "cityadvisor.detail.cityWide",
+      "text": "เครือข่ายทั้งเมือง: ไม่มีพื้นที่บริการ"
+    },
+    {
+      "key": "cityadvisor.detail.moreLots",
+      "text": "(+{0} ไม่ได้วาด)"
+    },
+    {
+      "key": "cityadvisor.value.meters",
+      "text": "{0} ม."
+    },
+    {
+      "key": "cityadvisor.settings.dock",
+      "text": "จุดยึดไอคอนไว้ที่แถบของเกม"
+    },
+    {
+      "key": "cityadvisor.trend.label",
+      "text": "แนวโน้ม"
+    },
+    {
+      "key": "cityadvisor.trend.unknown",
+      "text": "ต้องมีข้อมูล 2 เดือน"
+    },
+    {
+      "key": "cityadvisor.trend.stable",
+      "text": "คงที่"
+    },
+    {
+      "key": "cityadvisor.trend.falling",
+      "text": "{0} %/เดือน"
+    },
+    {
+      "key": "cityadvisor.trend.rising",
+      "text": "{0} %/เดือน · เต็มในประมาณ {1} เดือน"
+    },
+    {
+      "key": "cityadvisor.trend.risingNow",
+      "text": "{0} %/เดือน · เต็มแล้ว"
+    },
+    {
+      "key": "cityadvisor.insight.expensive",
+      "text": "แพงเมื่อเทียบกับการใช้งาน: ควรลดงบหรือปิดอาคาร"
+    },
+    {
+      "key": "cityadvisor.cost.label",
+      "text": "ค่าใช้จ่าย"
+    },
+    {
+      "key": "cityadvisor.cost.value",
+      "text": "{0}/เดือน · {1} ต่อผู้ใช้"
+    },
+    {
+      "key": "cityadvisor.card.fullIn",
+      "text": "แห่งแรกเต็มใน ~{0} เดือน"
+    },
+    {
+      "key": "cityadvisor.panel.monthlyCost",
+      "text": "{0}/เดือน"
+    },
+    {
+      "key": "cityadvisor.coverage.buildHere",
+      "text": "สร้าง{0}ที่นี่"
+    },
+    {
+      "key": "cityadvisor.sort.label",
+      "text": "เรียงตาม"
+    },
+    {
+      "key": "cityadvisor.sort.usage",
+      "text": "การใช้งาน"
+    },
+    {
+      "key": "cityadvisor.sort.cost",
+      "text": "ค่าใช้จ่าย"
+    },
+    {
+      "key": "cityadvisor.sort.trend",
+      "text": "แนวโน้ม"
+    },
+    {
+      "key": "cityadvisor.sort.name",
+      "text": "ชื่อ"
+    },
+    {
+      "key": "cityadvisor.filter.label",
+      "text": "แสดง"
+    },
+    {
+      "key": "cityadvisor.filter.all",
+      "text": "ทั้งหมด"
+    },
+    {
+      "key": "cityadvisor.filter.problems",
+      "text": "ปัญหา"
+    },
+    {
+      "key": "cityadvisor.filter.full",
+      "text": "เต็ม"
+    },
+    {
+      "key": "cityadvisor.filter.closed",
+      "text": "ปิด"
+    },
+    {
+      "key": "cityadvisor.status.fillingSoon",
+      "text": "ใกล้เต็ม"
+    },
+    {
+      "key": "cityadvisor.problem.fillingSoon.title",
+      "text": "{0} จาก {1}: ใกล้เต็ม"
+    },
+    {
+      "key": "cityadvisor.cause.fillingSoon",
+      "text": "ที่อัตรานี้จะเต็มในประมาณ {0} เดือน"
+    },
+    {
+      "key": "cityadvisor.fix.fillingSoon",
+      "text": "วางแผนขยายตอนนี้"
+    },
+    {
+      "key": "cityadvisor.config.title",
+      "text": "การตั้งค่า"
+    },
+    {
+      "key": "cityadvisor.config.language",
+      "text": "ภาษา"
+    },
+    {
+      "key": "cityadvisor.config.followGame",
+      "text": "เหมือนเกม"
+    },
+    {
+      "key": "cityadvisor.config.resetIcon",
+      "text": "รีเซ็ตตำแหน่งไอคอน"
+    },
+    {
+      "key": "cityadvisor.config.tooltip",
+      "text": "ตัวเลือก"
+    },
+    {
+      "key": "cityadvisor.rings.strength",
+      "text": "ความเข้มวงแหวน: {0} %"
+    },
+    {
+      "key": "cityadvisor.settings.ringStrength",
+      "text": "ความเข้มวงแหวน"
+    },
+    {
+      "key": "cityadvisor.panel.showingSub",
+      "text": "แสดง: {0} · {1}"
+    },
+    {
+      "key": "cityadvisor.panel.doFirst",
+      "text": "ทำก่อน: {0}"
+    },
+    {
+      "key": "cityadvisor.marker.tooltip",
+      "text": "{0} · {1} % · {2}. {3}"
+    },
+    {
+      "key": "cityadvisor.plan.show",
+      "text": "วางแผน"
+    },
+    {
+      "key": "cityadvisor.plan.hide",
+      "text": "ซ่อนแผน"
+    },
+    {
+      "key": "cityadvisor.plan.title",
+      "text": "ข้อเสนอ: {0} ที่หมุด"
+    },
+    {
+      "key": "cityadvisor.plan.why",
+      "text": "เหตุผล: ครอบคลุม {0} จาก {1} แปลงที่ไม่มี{2}ภายใน 400 ม. ({3} %)"
+    },
+    {
+      "key": "cityadvisor.plan.distance",
+      "text": "ระยะทางเฉลี่ย: จาก {0} ม. เป็น {1} ม."
+    },
+    {
+      "key": "cityadvisor.plan.build",
+      "text": "สร้าง: รองรับอย่างน้อย {0} คน (ประมาณ {1} แรงงาน {2} บล็อก)"
+    },
+    {
+      "key": "cityadvisor.plan.cost",
+      "text": "ค่าใช้จ่าย: ประมาณ {0} ต่อเดือน (+{1} % ของค่าบริการ)"
+    },
+    {
+      "key": "cityadvisor.chip.count",
+      "text": "{0} ({1})"
+    },
+    {
+      "key": "cityadvisor.kind.elementary",
+      "text": "ประถม"
+    },
+    {
+      "key": "cityadvisor.kind.highSchool",
+      "text": "มัธยมต้น"
+    },
+    {
+      "key": "cityadvisor.kind.university",
+      "text": "มหาวิทยาลัย"
+    },
+    {
+      "key": "cityadvisor.config.resetAll",
+      "text": "รีเซ็ตทั้งหมด"
+    },
+    {
+      "key": "cityadvisor.config.resetConfirm",
+      "text": "รีเซ็ตการตั้งค่าทั้งหมดเป็นค่าเริ่มต้นหรือไม่"
+    },
+    {
+      "key": "cityadvisor.config.resetYes",
+      "text": "ใช่ รีเซ็ต"
+    },
+    {
+      "key": "cityadvisor.config.resetNo",
+      "text": "ยกเลิก"
+    },
+    {
+      "key": "cityadvisor.advice.noService.title",
+      "text": "ไม่มีบริการที่เปิดอยู่: {0}"
+    },
+    {
+      "key": "cityadvisor.advice.noService.cause",
+      "text": "{1} แปลง (ผู้ใช้ {2} คน) ไม่มีอาคารประเภทนี้ที่เปิดอยู่"
+    },
+    {
+      "key": "cityadvisor.advice.shortage.title",
+      "text": "{0}: ผู้ใช้มากกว่าจำนวนที่"
+    },
+    {
+      "key": "cityadvisor.advice.shortage.cause",
+      "text": "ผู้ใช้ {1} คนสำหรับ {2} ที่ในเมือง"
+    },
+    {
+      "key": "cityadvisor.advice.oversupply.title",
+      "text": "{0}: {1} ใหญ่เกินจำนวนผู้ใช้มาก ({2}/{3})"
+    },
+    {
+      "key": "cityadvisor.advice.oversupply.cause",
+      "text": "ผู้ใช้ {2} คนสำหรับ {3} ที่เมื่อมีพนักงานครบ"
+    },
+    {
+      "key": "cityadvisor.advice.oversupply.fix",
+      "text": "ลดงบประมาณ หรืออย่าเพิ่งสร้าง{0}เพิ่มในตอนนี้"
+    },
+    {
+      "key": "cityadvisor.advice.notNeeded.title",
+      "text": "{0}: ยังไม่จำเป็น"
+    },
+    {
+      "key": "cityadvisor.advice.notNeeded.cause",
+      "text": "เกมต้องการสิ่งนี้เมื่อมีประชากร {1} คน ตอนนี้คุณมี {2} คน"
+    },
+    {
+      "key": "cityadvisor.advice.notNeeded.fix",
+      "text": "ตอนนี้ยังไม่ต้องทำอะไร เก็บเงินไว้ก่อน"
+    },
+    {
+      "key": "cityadvisor.advice.fix.restore",
+      "text": "เปิด เติมพนักงาน หรือสร้างอาคารที่มีอยู่ให้เสร็จก่อน: {3}"
+    },
+    {
+      "key": "cityadvisor.advice.fix.staff",
+      "text": "เติมตำแหน่งงานของ {4} ก่อน ({5} จาก {6}): กำหนดเขตที่อยู่อาศัยเพิ่มใกล้ ๆ"
+    },
+    {
+      "key": "cityadvisor.advice.fix.improve",
+      "text": "เพิ่มพนักงานหรืองบให้ {3} หรือใช้ขยาย อย่าสร้างอีกแห่ง"
+    },
+    {
+      "key": "cityadvisor.advice.fix.expand",
+      "text": "ใช้ขยายกับ {3} อาคารใหม่จะมีผู้ใช้น้อยหรือมากเกินไป"
+    },
+    {
+      "key": "cityadvisor.advice.fix.build",
+      "text": "สร้างหนึ่งแห่ง ปุ่มวางแผนจะแสดงตำแหน่งและขนาด"
+    },
+    {
+      "key": "cityadvisor.advice.fix.wait",
+      "text": "อย่าเพิ่งสร้างตอนนี้: ไม่มีตำแหน่งและขนาดที่เหมาะกับความต้องการนี้"
+    },
+    {
+      "key": "cityadvisor.advice.note.staffFirst",
+      "text": "เติมตำแหน่งงานของ {4} ก่อน ({5} จาก {6}): กำหนดเขตที่อยู่อาศัยเพิ่มใกล้ ๆ"
+    },
+    {
+      "key": "cityadvisor.plan.whyFull",
+      "text": "เหตุผล: อยู่ภายใน 400 ม. จาก {0} ใน {1} แปลงที่ไม่มีที่ใน{2} ({3} %)"
+    },
+    {
+      "key": "cityadvisor.plan.cashFlow",
+      "text": "กระแสเงินสดต่อเดือน: ตอนนี้ {0} เมื่อมีอาคารนี้ {1}"
+    },
+    {
+      "key": "cityadvisor.plan.negative",
+      "text": "งบประมาณจะติดลบเมื่อมีอาคารนี้: ขึ้นภาษีหรือรอก่อน"
+    },
+    {
+      "key": "cityadvisor.detail.beyond",
+      "text": "ไกลกว่า 400 ม."
+    },
+    {
+      "key": "cityadvisor.value.lots",
+      "text": "{0} แปลง"
+    },
+    {
+      "key": "cityadvisor.detail.beyondTooltip",
+      "text": "เกมคิดต้นทุนระยะทางเมื่อไกลกว่า 400 ม. บ้านเหล่านี้ยังได้รับบริการนี้อยู่"
+    },
+    {
+      "key": "cityadvisor.notice.oldFolder",
+      "text": "พบโฟลเดอร์เก่า {0}: ลบออกเพื่อไม่ให้มีสองชุด"
+    },
+    {
+      "key": "cityadvisor.panel.keepFilter",
+      "text": "คงไว้บนแผนที่"
+    },
+    {
+      "key": "cityadvisor.panel.keepFilterTooltip",
+      "text": "F6 แสดงเฉพาะตัวกรองนี้ แม้ปิดแผงแล้ว เปลี่ยนหรือล้างได้ที่นี่ทุกเมื่อ"
+    },
+    {
+      "key": "cityadvisor.panel.staff",
+      "text": "พนักงาน: {0} · ตำแหน่ง: {1}"
+    },
+    {
+      "key": "cityadvisor.detail.workersVacant",
+      "text": "พนักงาน (ขาด {0})"
+    },
+    {
+      "key": "cityadvisor.panel.staffTooltip",
+      "text": "<b>พนักงานและตำแหน่งงาน</b>\n<b>ขาด:</b> ตำแหน่งว่าง อาคารให้บริการคนได้น้อยลง ควรสร้างที่อยู่อาศัยใกล้ ๆ\n<b>เกิน:</b> เป็นเรื่องปกติ พนักงานมาเป็นครอบครัว บางครั้งจึงเกินมา ให้บริการคนได้มากขึ้น แต่ก็ต้องจ่ายค่าจ้างด้วย\nพนักงานที่เกินในอาคารหนึ่งไม่เติมตำแหน่งในอาคารอื่น\nสำหรับไฟฟ้า น้ำ และขยะ พนักงานที่เกินไม่มีผลใด ๆ"
+    },
+    {
+      "key": "cityadvisor.card.fullNow",
+      "text": "เต็มแล้ว: {0}"
+    },
+    {
+      "key": "cityadvisor.panel.staffVacant",
+      "text": "ขาด {0}"
+    },
+    {
+      "key": "cityadvisor.panel.staffExtra",
+      "text": "เกิน {0}"
+    },
+    {
+      "key": "cityadvisor.panel.costTooltip",
+      "text": "<b>ค่าใช้จ่ายรายเดือน</b>\nสิ่งที่คุณจ่ายทุกเดือนสำหรับบริการที่แสดง: ค่าจ้างบวกค่าคงที่ต่ออาคาร\nเปลี่ยนตามงบประมาณและค่าจ้างของเมือง\nไม่รวมราคาก่อสร้าง"
+    }
+  ]
+}

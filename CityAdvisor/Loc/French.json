@@ -1,0 +1,776 @@
+{
+  "entries": [
+    {
+      "key": "cityadvisor.meta.translation",
+      "text": "machine"
+    },
+    {
+      "key": "cityadvisor.panel.title",
+      "text": "City Advisor"
+    },
+    {
+      "key": "cityadvisor.panel.summary",
+      "text": "Bâtiments : {0} · critiques : {1} · avec avertissement : {2}"
+    },
+    {
+      "key": "cityadvisor.panel.footer",
+      "text": "F6 marqueurs · F9 panneau · Cliquez sur un bâtiment pour le sélectionner"
+    },
+    {
+      "key": "cityadvisor.panel.showingAll",
+      "text": "Affichage : tous les services"
+    },
+    {
+      "key": "cityadvisor.panel.showing",
+      "text": "Affichage : {0}"
+    },
+    {
+      "key": "cityadvisor.panel.clearFilter",
+      "text": "Retirer le filtre"
+    },
+    {
+      "key": "cityadvisor.tab.problems",
+      "text": "Problèmes ({0})"
+    },
+    {
+      "key": "cityadvisor.tab.buildings",
+      "text": "Bâtiments ({0})"
+    },
+    {
+      "key": "cityadvisor.problems.none",
+      "text": "Aucun problème avec les services."
+    },
+    {
+      "key": "cityadvisor.detail.empty",
+      "text": "Sélectionnez un bâtiment dans la liste ou sur la carte pour voir ses données."
+    },
+    {
+      "key": "cityadvisor.detail.users",
+      "text": "Utilisateurs"
+    },
+    {
+      "key": "cityadvisor.detail.workers",
+      "text": "Employés"
+    },
+    {
+      "key": "cityadvisor.detail.problem",
+      "text": "Problème :"
+    },
+    {
+      "key": "cityadvisor.detail.solution",
+      "text": "Solution :"
+    },
+    {
+      "key": "cityadvisor.detail.noProblem",
+      "text": "Aucun problème."
+    },
+    {
+      "key": "cityadvisor.detail.noAction",
+      "text": "Aucune action nécessaire."
+    },
+    {
+      "key": "cityadvisor.detail.network",
+      "text": "Réseau à {0} %"
+    },
+    {
+      "key": "cityadvisor.action.view",
+      "text": "Voir {0}"
+    },
+    {
+      "key": "cityadvisor.action.hide",
+      "text": "Masquer"
+    },
+    {
+      "key": "cityadvisor.action.go",
+      "text": "Aller"
+    },
+    {
+      "key": "cityadvisor.card.none",
+      "text": "Aucun"
+    },
+    {
+      "key": "cityadvisor.card.usage",
+      "text": "utilisation {0} %"
+    },
+    {
+      "key": "cityadvisor.card.network",
+      "text": "réseau {0} %"
+    },
+    {
+      "key": "cityadvisor.card.critical",
+      "text": "{0} critiques"
+    },
+    {
+      "key": "cityadvisor.card.warning",
+      "text": "{0} avertissements"
+    },
+    {
+      "key": "cityadvisor.card.ok",
+      "text": "OK"
+    },
+    {
+      "key": "cityadvisor.value.ratio",
+      "text": "{0} / {1} ({2} %)"
+    },
+    {
+      "key": "cityadvisor.value.workers",
+      "text": "{0} / {1}"
+    },
+    {
+      "key": "cityadvisor.value.noService",
+      "text": "Hors service"
+    },
+    {
+      "key": "cityadvisor.marker.on",
+      "text": "Marqueurs : ACTIVÉS"
+    },
+    {
+      "key": "cityadvisor.marker.off",
+      "text": "Marqueurs : DÉSACTIVÉS"
+    },
+    {
+      "key": "cityadvisor.toolbar.tooltip",
+      "text": "City Advisor : services publics"
+    },
+    {
+      "key": "cityadvisor.building.name",
+      "text": "{0} n°{1}"
+    },
+    {
+      "key": "cityadvisor.building.parkFallback",
+      "text": "Parc"
+    },
+    {
+      "key": "cityadvisor.settings.header",
+      "text": "Services publics"
+    },
+    {
+      "key": "cityadvisor.settings.markers",
+      "text": "Afficher les marqueurs (F6)"
+    },
+    {
+      "key": "cityadvisor.settings.labels",
+      "text": "Afficher les noms sur la carte"
+    },
+    {
+      "key": "cityadvisor.settings.markerSize",
+      "text": "Taille des marqueurs"
+    },
+    {
+      "key": "cityadvisor.problem.affects",
+      "text": "Concerne {0} bâtiments."
+    },
+    {
+      "key": "cityadvisor.fix.overCapacityExpand",
+      "text": "Utilisez AGRANDIR dans l'inspecteur."
+    },
+    {
+      "key": "cityadvisor.fix.overCapacityMax",
+      "text": "Déjà à la taille maximale. N'en construisez un autre que si ce panneau montre un plan."
+    },
+    {
+      "key": "cityadvisor.fix.fundingSuffix",
+      "text": "Augmentez le financement (actuellement {0} %)."
+    },
+    {
+      "key": "cityadvisor.category.education",
+      "text": "Éducation"
+    },
+    {
+      "key": "cityadvisor.category.health",
+      "text": "Santé"
+    },
+    {
+      "key": "cityadvisor.category.security",
+      "text": "Sécurité"
+    },
+    {
+      "key": "cityadvisor.category.energy",
+      "text": "Énergie"
+    },
+    {
+      "key": "cityadvisor.category.water",
+      "text": "Eau"
+    },
+    {
+      "key": "cityadvisor.category.waste",
+      "text": "Déchets"
+    },
+    {
+      "key": "cityadvisor.category.parks",
+      "text": "Parcs"
+    },
+    {
+      "key": "cityadvisor.category.transport",
+      "text": "Transports"
+    },
+    {
+      "key": "cityadvisor.status.ok",
+      "text": "Fonctionne bien"
+    },
+    {
+      "key": "cityadvisor.status.underConstruction",
+      "text": "En construction"
+    },
+    {
+      "key": "cityadvisor.status.upgrading",
+      "text": "Agrandissement"
+    },
+    {
+      "key": "cityadvisor.status.vacant",
+      "text": "Vacant"
+    },
+    {
+      "key": "cityadvisor.status.abandoned",
+      "text": "Abandonné"
+    },
+    {
+      "key": "cityadvisor.status.bankrupt",
+      "text": "Fermé"
+    },
+    {
+      "key": "cityadvisor.status.noRoad",
+      "text": "Sans route"
+    },
+    {
+      "key": "cityadvisor.status.flooded",
+      "text": "Inondé"
+    },
+    {
+      "key": "cityadvisor.status.switchedOff",
+      "text": "Éteint"
+    },
+    {
+      "key": "cityadvisor.status.noWorkers",
+      "text": "Sans employés"
+    },
+    {
+      "key": "cityadvisor.status.overCapacity",
+      "text": "Surcapacité"
+    },
+    {
+      "key": "cityadvisor.status.nearlyFull",
+      "text": "Presque plein"
+    },
+    {
+      "key": "cityadvisor.status.fewWorkers",
+      "text": "Employés manquants"
+    },
+    {
+      "key": "cityadvisor.problem.abandoned.title",
+      "text": "{0} sur {1} : abandonnés"
+    },
+    {
+      "key": "cityadvisor.problem.bankrupt.title",
+      "text": "{0} sur {1} : fermés"
+    },
+    {
+      "key": "cityadvisor.problem.noRoad.title",
+      "text": "{0} sur {1} : sans route"
+    },
+    {
+      "key": "cityadvisor.problem.flooded.title",
+      "text": "{0} sur {1} : inondés"
+    },
+    {
+      "key": "cityadvisor.problem.switchedOff.title",
+      "text": "{0} sur {1} : éteints"
+    },
+    {
+      "key": "cityadvisor.problem.noWorkers.title",
+      "text": "{0} sur {1} : sans employés"
+    },
+    {
+      "key": "cityadvisor.problem.overCapacity.title",
+      "text": "{0} sur {1} : surcapacité"
+    },
+    {
+      "key": "cityadvisor.problem.nearlyFull.title",
+      "text": "{0} sur {1} : presque pleins"
+    },
+    {
+      "key": "cityadvisor.problem.fewWorkers.title",
+      "text": "{0} sur {1} : employés manquants"
+    },
+    {
+      "key": "cityadvisor.problem.network.title",
+      "text": "Réseau {0} à {1} %"
+    },
+    {
+      "key": "cityadvisor.cause.underConstruction",
+      "text": "Le chantier est en cours."
+    },
+    {
+      "key": "cityadvisor.cause.upgrading",
+      "text": "Le bâtiment est en cours d'agrandissement."
+    },
+    {
+      "key": "cityadvisor.cause.vacant",
+      "text": "Il n'y a pas de bâtiment sur ce terrain."
+    },
+    {
+      "key": "cityadvisor.cause.abandoned",
+      "text": "Le bâtiment ne fonctionne pas."
+    },
+    {
+      "key": "cityadvisor.cause.bankrupt",
+      "text": "La ville est en faillite : le jeu ferme les services."
+    },
+    {
+      "key": "cityadvisor.cause.noRoad",
+      "text": "Pas d'accès à une route."
+    },
+    {
+      "key": "cityadvisor.cause.flooded",
+      "text": "Le bâtiment est inondé."
+    },
+    {
+      "key": "cityadvisor.cause.switchedOff",
+      "text": "Éteint dans l'inspecteur."
+    },
+    {
+      "key": "cityadvisor.cause.noWorkers",
+      "text": "{0} postes sur {1} pourvus."
+    },
+    {
+      "key": "cityadvisor.cause.overCapacity",
+      "text": "{0} utilisateurs pour {1} places ({2} %)."
+    },
+    {
+      "key": "cityadvisor.cause.nearlyFull",
+      "text": "{0} places sur {1} utilisées."
+    },
+    {
+      "key": "cityadvisor.cause.fewWorkers",
+      "text": "{0} postes sur {1} pourvus."
+    },
+    {
+      "key": "cityadvisor.cause.networkOverloaded",
+      "text": "La demande dépasse l'offre. Les bâtiments de ce réseau perdent le service."
+    },
+    {
+      "key": "cityadvisor.cause.networkNearLimit",
+      "text": "Le réseau est presque à sa limite."
+    },
+    {
+      "key": "cityadvisor.fix.abandoned",
+      "text": "Vérifiez l'énergie, l'eau et l'accès routier ; reconstruisez si nécessaire."
+    },
+    {
+      "key": "cityadvisor.fix.bankrupt",
+      "text": "Augmentez les impôts ou réduisez les dépenses jusqu'à sortir de la dette."
+    },
+    {
+      "key": "cityadvisor.fix.noRoad",
+      "text": "Les travailleurs et les visiteurs ne peuvent pas atteindre ce lot."
+    },
+    {
+      "key": "cityadvisor.fix.flooded",
+      "text": "Protégez ou déplacez le bâtiment."
+    },
+    {
+      "key": "cityadvisor.fix.switchedOff",
+      "text": "Rallumez-le avec le bouton d'énergie de l'inspecteur."
+    },
+    {
+      "key": "cityadvisor.fix.noWorkers",
+      "text": "Peu de chômeurs à proximité : zonez plus de logements ou améliorez les transports."
+    },
+    {
+      "key": "cityadvisor.fix.nearlyFull",
+      "text": "Prévoyez une extension."
+    },
+    {
+      "key": "cityadvisor.fix.fewWorkers",
+      "text": "Zonez davantage de logements à proximité."
+    },
+    {
+      "key": "cityadvisor.fix.networkEnergy",
+      "text": "Construisez une autre centrale électrique ou réduisez la consommation."
+    },
+    {
+      "key": "cityadvisor.fix.networkWater",
+      "text": "Construisez une autre pompe à eau."
+    },
+    {
+      "key": "cityadvisor.fix.networkWaste",
+      "text": "Construisez une autre décharge ou un autre centre de recyclage."
+    },
+    {
+      "key": "cityadvisor.rings.toggle",
+      "text": "Anneaux de 400 m"
+    },
+    {
+      "key": "cityadvisor.rings.tooltip",
+      "text": "Jusqu'à 400 m, la distance ne pénalise pas un bâtiment. Au-delà, si. Ce n'est pas une limite stricte."
+    },
+    {
+      "key": "cityadvisor.settings.rings",
+      "text": "Afficher les anneaux de 400 m"
+    },
+    {
+      "key": "cityadvisor.detail.served",
+      "text": "Lots desservis"
+    },
+    {
+      "key": "cityadvisor.detail.averageDistance",
+      "text": "Distance moyenne"
+    },
+    {
+      "key": "cityadvisor.detail.farthest",
+      "text": "Le plus éloigné"
+    },
+    {
+      "key": "cityadvisor.detail.cityWide",
+      "text": "Réseau de toute la ville : pas de zone de service."
+    },
+    {
+      "key": "cityadvisor.detail.moreLots",
+      "text": "(+{0} non dessinés)"
+    },
+    {
+      "key": "cityadvisor.value.meters",
+      "text": "{0} m"
+    },
+    {
+      "key": "cityadvisor.settings.dock",
+      "text": "Accrocher l'icône à la barre du jeu"
+    },
+    {
+      "key": "cityadvisor.trend.label",
+      "text": "Tendance"
+    },
+    {
+      "key": "cityadvisor.trend.unknown",
+      "text": "Besoin de 2 mois de données"
+    },
+    {
+      "key": "cityadvisor.trend.stable",
+      "text": "Stable"
+    },
+    {
+      "key": "cityadvisor.trend.falling",
+      "text": "{0} %/mois"
+    },
+    {
+      "key": "cityadvisor.trend.rising",
+      "text": "{0} %/mois · plein dans ~{1} mois"
+    },
+    {
+      "key": "cityadvisor.trend.risingNow",
+      "text": "{0} %/mois · plein maintenant"
+    },
+    {
+      "key": "cityadvisor.insight.expensive",
+      "text": "Cher pour son usage : pensez à réduire son budget ou à le fermer."
+    },
+    {
+      "key": "cityadvisor.cost.label",
+      "text": "Coût"
+    },
+    {
+      "key": "cityadvisor.cost.value",
+      "text": "{0}/mois · {1} par usager"
+    },
+    {
+      "key": "cityadvisor.card.fullIn",
+      "text": "premier plein dans ~{0} mois"
+    },
+    {
+      "key": "cityadvisor.panel.monthlyCost",
+      "text": "{0}/mois"
+    },
+    {
+      "key": "cityadvisor.coverage.buildHere",
+      "text": "Construire {0} ici"
+    },
+    {
+      "key": "cityadvisor.sort.label",
+      "text": "Trier"
+    },
+    {
+      "key": "cityadvisor.sort.usage",
+      "text": "Usage"
+    },
+    {
+      "key": "cityadvisor.sort.cost",
+      "text": "Coût"
+    },
+    {
+      "key": "cityadvisor.sort.trend",
+      "text": "Tendance"
+    },
+    {
+      "key": "cityadvisor.sort.name",
+      "text": "Nom"
+    },
+    {
+      "key": "cityadvisor.filter.label",
+      "text": "Afficher"
+    },
+    {
+      "key": "cityadvisor.filter.all",
+      "text": "Tous"
+    },
+    {
+      "key": "cityadvisor.filter.problems",
+      "text": "Problèmes"
+    },
+    {
+      "key": "cityadvisor.filter.full",
+      "text": "Pleins"
+    },
+    {
+      "key": "cityadvisor.filter.closed",
+      "text": "Fermés"
+    },
+    {
+      "key": "cityadvisor.status.fillingSoon",
+      "text": "Se remplit"
+    },
+    {
+      "key": "cityadvisor.problem.fillingSoon.title",
+      "text": "{0} sur {1} : se remplit"
+    },
+    {
+      "key": "cityadvisor.cause.fillingSoon",
+      "text": "Plein dans environ {0} mois à ce rythme."
+    },
+    {
+      "key": "cityadvisor.fix.fillingSoon",
+      "text": "Prévoyez une extension maintenant."
+    },
+    {
+      "key": "cityadvisor.config.title",
+      "text": "Paramètres"
+    },
+    {
+      "key": "cityadvisor.config.language",
+      "text": "Langue"
+    },
+    {
+      "key": "cityadvisor.config.followGame",
+      "text": "Comme le jeu"
+    },
+    {
+      "key": "cityadvisor.config.resetIcon",
+      "text": "Réinitialiser la position de l'icône"
+    },
+    {
+      "key": "cityadvisor.config.tooltip",
+      "text": "Options"
+    },
+    {
+      "key": "cityadvisor.rings.strength",
+      "text": "Intensité des anneaux : {0} %"
+    },
+    {
+      "key": "cityadvisor.settings.ringStrength",
+      "text": "Intensité des anneaux"
+    },
+    {
+      "key": "cityadvisor.panel.showingSub",
+      "text": "Affichage : {0} · {1}"
+    },
+    {
+      "key": "cityadvisor.panel.doFirst",
+      "text": "D'abord : {0}"
+    },
+    {
+      "key": "cityadvisor.marker.tooltip",
+      "text": "{0} · {1} % · {2}. {3}"
+    },
+    {
+      "key": "cityadvisor.plan.show",
+      "text": "Planifier"
+    },
+    {
+      "key": "cityadvisor.plan.hide",
+      "text": "Masquer le plan"
+    },
+    {
+      "key": "cityadvisor.plan.title",
+      "text": "Proposition : {0} au point"
+    },
+    {
+      "key": "cityadvisor.plan.why",
+      "text": "Pourquoi ici : couvre {0} lots sur {1} sans {2} à moins de 400 m ({3} %)."
+    },
+    {
+      "key": "cityadvisor.plan.distance",
+      "text": "Distance moyenne : de {0} m à {1} m."
+    },
+    {
+      "key": "cityadvisor.plan.build",
+      "text": "Construire : capacité d'au moins {0} personnes (environ {1} travailleurs, {2} blocs)."
+    },
+    {
+      "key": "cityadvisor.plan.cost",
+      "text": "Coût : environ {0} par mois (+{1} % de vos dépenses de service)."
+    },
+    {
+      "key": "cityadvisor.chip.count",
+      "text": "{0} ({1})"
+    },
+    {
+      "key": "cityadvisor.kind.elementary",
+      "text": "Primaire"
+    },
+    {
+      "key": "cityadvisor.kind.highSchool",
+      "text": "Secondaire"
+    },
+    {
+      "key": "cityadvisor.kind.university",
+      "text": "Université"
+    },
+    {
+      "key": "cityadvisor.config.resetAll",
+      "text": "Tout réinitialiser"
+    },
+    {
+      "key": "cityadvisor.config.resetConfirm",
+      "text": "Rétablir tous les réglages par défaut ?"
+    },
+    {
+      "key": "cityadvisor.config.resetYes",
+      "text": "Oui, réinitialiser"
+    },
+    {
+      "key": "cityadvisor.config.resetNo",
+      "text": "Annuler"
+    },
+    {
+      "key": "cityadvisor.advice.noService.title",
+      "text": "Aucun service actif : {0}"
+    },
+    {
+      "key": "cityadvisor.advice.noService.cause",
+      "text": "{1} lots ({2} utilisateurs) n'ont aucun bâtiment ouvert de ce type."
+    },
+    {
+      "key": "cityadvisor.advice.shortage.title",
+      "text": "{0} : plus d'utilisateurs que de places"
+    },
+    {
+      "key": "cityadvisor.advice.shortage.cause",
+      "text": "{1} utilisateurs pour {2} places dans la ville."
+    },
+    {
+      "key": "cityadvisor.advice.oversupply.title",
+      "text": "{0} : {1} est bien trop grand pour ses utilisateurs ({2}/{3})"
+    },
+    {
+      "key": "cityadvisor.advice.oversupply.cause",
+      "text": "{2} utilisateurs pour {3} places avec tous ses travailleurs."
+    },
+    {
+      "key": "cityadvisor.advice.oversupply.fix",
+      "text": "Baissez son budget, ou ne construisez plus ce type pour l'instant : {0}."
+    },
+    {
+      "key": "cityadvisor.advice.notNeeded.title",
+      "text": "{0} : pas encore nécessaire"
+    },
+    {
+      "key": "cityadvisor.advice.notNeeded.cause",
+      "text": "Le jeu l'attend à partir de {1} habitants. Vous en avez {2}."
+    },
+    {
+      "key": "cityadvisor.advice.notNeeded.fix",
+      "text": "Rien à faire maintenant. Gardez l'argent."
+    },
+    {
+      "key": "cityadvisor.advice.fix.restore",
+      "text": "D'abord, ouvrez, dotez en personnel ou terminez : {3}."
+    },
+    {
+      "key": "cityadvisor.advice.fix.staff",
+      "text": "Pourvoyez d'abord les postes de {4} ({5} sur {6}) : zonez plus de logements à proximité."
+    },
+    {
+      "key": "cityadvisor.advice.fix.improve",
+      "text": "Donnez du personnel ou des fonds à {3}, ou utilisez AGRANDIR. N'en construisez pas d'autre."
+    },
+    {
+      "key": "cityadvisor.advice.fix.expand",
+      "text": "Utilisez AGRANDIR sur {3}. Un nouveau bâtiment aurait trop peu ou trop d'utilisateurs."
+    },
+    {
+      "key": "cityadvisor.advice.fix.build",
+      "text": "Construisez-en un. Le bouton Planifier montre le lieu et la taille."
+    },
+    {
+      "key": "cityadvisor.advice.fix.wait",
+      "text": "Ne construisez pas maintenant : aucun lieu ni taille ne convient à cette demande."
+    },
+    {
+      "key": "cityadvisor.advice.note.staffFirst",
+      "text": "Pourvoyez d'abord les postes de {4} ({5} sur {6}) : zonez plus de logements à proximité."
+    },
+    {
+      "key": "cityadvisor.plan.whyFull",
+      "text": "Pourquoi ici : à moins de 400 m de {0} des {1} lots sans place dans {2} ({3} %)."
+    },
+    {
+      "key": "cityadvisor.plan.cashFlow",
+      "text": "Flux de trésorerie mensuel : {0} maintenant, {1} avec ce bâtiment."
+    },
+    {
+      "key": "cityadvisor.plan.negative",
+      "text": "Votre budget devient négatif avec ce bâtiment : augmentez les impôts ou attendez."
+    },
+    {
+      "key": "cityadvisor.detail.beyond",
+      "text": "Au-delà de 400 m"
+    },
+    {
+      "key": "cityadvisor.value.lots",
+      "text": "{0} lots"
+    },
+    {
+      "key": "cityadvisor.detail.beyondTooltip",
+      "text": "Le jeu ajoute un coût de distance au-delà de 400 m. Ces logements ont bien ce service."
+    },
+    {
+      "key": "cityadvisor.notice.oldFolder",
+      "text": "Ancien dossier {0} trouvé : supprimez-le pour éviter deux copies."
+    },
+    {
+      "key": "cityadvisor.panel.keepFilter",
+      "text": "Garder sur la carte"
+    },
+    {
+      "key": "cityadvisor.panel.keepFilterTooltip",
+      "text": "F6 montre seulement ce filtre, même avec le panneau fermé. Changez-le ou effacez-le ici à tout moment."
+    },
+    {
+      "key": "cityadvisor.panel.staff",
+      "text": "Employés : {0} · Postes : {1}"
+    },
+    {
+      "key": "cityadvisor.detail.workersVacant",
+      "text": "Employés ({0} manquants)"
+    },
+    {
+      "key": "cityadvisor.panel.staffTooltip",
+      "text": "<b>Employés et postes</b>\n<b>Manquants :</b> postes vides. Le bâtiment sert moins de monde. Construisez des logements à proximité.\n<b>En trop :</b> c'est normal. Les employés arrivent par familles, et il y en a parfois un de trop. Ils servent plus de monde, mais ils sont aussi payés.\nLes employés en trop d'un bâtiment n'occupent pas les postes d'un autre.\nPour l'énergie, l'eau et les déchets, les employés en trop ne changent rien."
+    },
+    {
+      "key": "cityadvisor.card.fullNow",
+      "text": "pleins maintenant : {0}"
+    },
+    {
+      "key": "cityadvisor.panel.staffVacant",
+      "text": "{0} manquants"
+    },
+    {
+      "key": "cityadvisor.panel.staffExtra",
+      "text": "{0} en trop"
+    },
+    {
+      "key": "cityadvisor.panel.costTooltip",
+      "text": "<b>Coût mensuel</b>\nCe que vous payez chaque mois pour les services affichés : salaires plus un montant fixe par bâtiment.\nIl change avec le budget et les salaires de la ville.\nIl ne comprend pas le prix de construction."
+    }
+  ]
+}

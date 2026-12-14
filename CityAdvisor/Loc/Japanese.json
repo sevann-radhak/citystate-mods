@@ -1,0 +1,776 @@
+{
+  "entries": [
+    {
+      "key": "cityadvisor.meta.translation",
+      "text": "machine"
+    },
+    {
+      "key": "cityadvisor.panel.title",
+      "text": "City Advisor"
+    },
+    {
+      "key": "cityadvisor.panel.summary",
+      "text": "建物 {0} 棟: 重大 {1}、警告 {2}"
+    },
+    {
+      "key": "cityadvisor.panel.footer",
+      "text": "F6 マーカー · F9 パネル · 建物をクリックで選択"
+    },
+    {
+      "key": "cityadvisor.panel.showingAll",
+      "text": "表示: すべてのサービス"
+    },
+    {
+      "key": "cityadvisor.panel.showing",
+      "text": "表示: {0}"
+    },
+    {
+      "key": "cityadvisor.panel.clearFilter",
+      "text": "フィルターを解除"
+    },
+    {
+      "key": "cityadvisor.tab.problems",
+      "text": "問題 ({0})"
+    },
+    {
+      "key": "cityadvisor.tab.buildings",
+      "text": "建物 ({0})"
+    },
+    {
+      "key": "cityadvisor.problems.none",
+      "text": "サービスに問題はありません。"
+    },
+    {
+      "key": "cityadvisor.detail.empty",
+      "text": "リストまたは地図で建物を選ぶと、詳細が表示されます。"
+    },
+    {
+      "key": "cityadvisor.detail.users",
+      "text": "利用者"
+    },
+    {
+      "key": "cityadvisor.detail.workers",
+      "text": "従業員"
+    },
+    {
+      "key": "cityadvisor.detail.problem",
+      "text": "問題:"
+    },
+    {
+      "key": "cityadvisor.detail.solution",
+      "text": "解決策:"
+    },
+    {
+      "key": "cityadvisor.detail.noProblem",
+      "text": "問題はありません。"
+    },
+    {
+      "key": "cityadvisor.detail.noAction",
+      "text": "対応は不要です。"
+    },
+    {
+      "key": "cityadvisor.detail.network",
+      "text": "ネットワーク {0} %"
+    },
+    {
+      "key": "cityadvisor.action.view",
+      "text": "{0} を表示"
+    },
+    {
+      "key": "cityadvisor.action.hide",
+      "text": "隠す"
+    },
+    {
+      "key": "cityadvisor.action.go",
+      "text": "移動"
+    },
+    {
+      "key": "cityadvisor.card.none",
+      "text": "なし"
+    },
+    {
+      "key": "cityadvisor.card.usage",
+      "text": "利用率 {0} %"
+    },
+    {
+      "key": "cityadvisor.card.network",
+      "text": "ネットワーク {0} %"
+    },
+    {
+      "key": "cityadvisor.card.critical",
+      "text": "危険 {0}"
+    },
+    {
+      "key": "cityadvisor.card.warning",
+      "text": "警告 {0}"
+    },
+    {
+      "key": "cityadvisor.card.ok",
+      "text": "OK"
+    },
+    {
+      "key": "cityadvisor.value.ratio",
+      "text": "{0} / {1} ({2} %)"
+    },
+    {
+      "key": "cityadvisor.value.workers",
+      "text": "{0} / {1}"
+    },
+    {
+      "key": "cityadvisor.value.noService",
+      "text": "サービスなし"
+    },
+    {
+      "key": "cityadvisor.marker.on",
+      "text": "マーカー: オン"
+    },
+    {
+      "key": "cityadvisor.marker.off",
+      "text": "マーカー: オフ"
+    },
+    {
+      "key": "cityadvisor.toolbar.tooltip",
+      "text": "City Advisor: 公共サービス"
+    },
+    {
+      "key": "cityadvisor.building.name",
+      "text": "{0} #{1}"
+    },
+    {
+      "key": "cityadvisor.building.parkFallback",
+      "text": "公園"
+    },
+    {
+      "key": "cityadvisor.settings.header",
+      "text": "公共サービス"
+    },
+    {
+      "key": "cityadvisor.settings.markers",
+      "text": "マーカーを表示 (F6)"
+    },
+    {
+      "key": "cityadvisor.settings.labels",
+      "text": "地図に名前を表示"
+    },
+    {
+      "key": "cityadvisor.settings.markerSize",
+      "text": "マーカーの大きさ"
+    },
+    {
+      "key": "cityadvisor.problem.affects",
+      "text": "{0} 件の建物に影響します。"
+    },
+    {
+      "key": "cityadvisor.fix.overCapacityExpand",
+      "text": "インスペクターで拡張してください。"
+    },
+    {
+      "key": "cityadvisor.fix.overCapacityMax",
+      "text": "すでに最大規模です。このパネルに計画が表示される場合だけ、新しく建ててください。"
+    },
+    {
+      "key": "cityadvisor.fix.fundingSuffix",
+      "text": "予算を増やしてください (現在 {0} %)。"
+    },
+    {
+      "key": "cityadvisor.category.education",
+      "text": "教育"
+    },
+    {
+      "key": "cityadvisor.category.health",
+      "text": "医療"
+    },
+    {
+      "key": "cityadvisor.category.security",
+      "text": "治安"
+    },
+    {
+      "key": "cityadvisor.category.energy",
+      "text": "エネルギー"
+    },
+    {
+      "key": "cityadvisor.category.water",
+      "text": "水道"
+    },
+    {
+      "key": "cityadvisor.category.waste",
+      "text": "廃棄物"
+    },
+    {
+      "key": "cityadvisor.category.parks",
+      "text": "公園"
+    },
+    {
+      "key": "cityadvisor.category.transport",
+      "text": "交通"
+    },
+    {
+      "key": "cityadvisor.status.ok",
+      "text": "良好"
+    },
+    {
+      "key": "cityadvisor.status.underConstruction",
+      "text": "建設中"
+    },
+    {
+      "key": "cityadvisor.status.upgrading",
+      "text": "拡張中"
+    },
+    {
+      "key": "cityadvisor.status.vacant",
+      "text": "空き地"
+    },
+    {
+      "key": "cityadvisor.status.abandoned",
+      "text": "放置"
+    },
+    {
+      "key": "cityadvisor.status.bankrupt",
+      "text": "閉鎖"
+    },
+    {
+      "key": "cityadvisor.status.noRoad",
+      "text": "道路なし"
+    },
+    {
+      "key": "cityadvisor.status.flooded",
+      "text": "浸水"
+    },
+    {
+      "key": "cityadvisor.status.switchedOff",
+      "text": "停止中"
+    },
+    {
+      "key": "cityadvisor.status.noWorkers",
+      "text": "従業員なし"
+    },
+    {
+      "key": "cityadvisor.status.overCapacity",
+      "text": "定員超過"
+    },
+    {
+      "key": "cityadvisor.status.nearlyFull",
+      "text": "ほぼ満員"
+    },
+    {
+      "key": "cityadvisor.status.fewWorkers",
+      "text": "従業員不足"
+    },
+    {
+      "key": "cityadvisor.problem.abandoned.title",
+      "text": "{0}/{1}: 放置"
+    },
+    {
+      "key": "cityadvisor.problem.bankrupt.title",
+      "text": "{0}/{1}: 閉鎖"
+    },
+    {
+      "key": "cityadvisor.problem.noRoad.title",
+      "text": "{0}/{1}: 道路なし"
+    },
+    {
+      "key": "cityadvisor.problem.flooded.title",
+      "text": "{0}/{1}: 浸水"
+    },
+    {
+      "key": "cityadvisor.problem.switchedOff.title",
+      "text": "{0}/{1}: 停止中"
+    },
+    {
+      "key": "cityadvisor.problem.noWorkers.title",
+      "text": "{0}/{1}: 従業員なし"
+    },
+    {
+      "key": "cityadvisor.problem.overCapacity.title",
+      "text": "{0}/{1}: 定員超過"
+    },
+    {
+      "key": "cityadvisor.problem.nearlyFull.title",
+      "text": "{0}/{1}: ほぼ満員"
+    },
+    {
+      "key": "cityadvisor.problem.fewWorkers.title",
+      "text": "{0}/{1}: 従業員不足"
+    },
+    {
+      "key": "cityadvisor.problem.network.title",
+      "text": "{0}ネットワーク {1} %"
+    },
+    {
+      "key": "cityadvisor.cause.underConstruction",
+      "text": "工事が進行中です。"
+    },
+    {
+      "key": "cityadvisor.cause.upgrading",
+      "text": "建物を拡張しています。"
+    },
+    {
+      "key": "cityadvisor.cause.vacant",
+      "text": "この区画には建物がありません。"
+    },
+    {
+      "key": "cityadvisor.cause.abandoned",
+      "text": "建物が機能していません。"
+    },
+    {
+      "key": "cityadvisor.cause.bankrupt",
+      "text": "市が破産しています。ゲームがサービスを閉鎖しています。"
+    },
+    {
+      "key": "cityadvisor.cause.noRoad",
+      "text": "道路に接続していません。"
+    },
+    {
+      "key": "cityadvisor.cause.flooded",
+      "text": "建物が浸水しています。"
+    },
+    {
+      "key": "cityadvisor.cause.switchedOff",
+      "text": "インスペクターで停止中です。"
+    },
+    {
+      "key": "cityadvisor.cause.noWorkers",
+      "text": "{1} 件中 {0} 件の職に就いています。"
+    },
+    {
+      "key": "cityadvisor.cause.overCapacity",
+      "text": "{1} 人分に対して {0} 人が利用中 ({2} %)。"
+    },
+    {
+      "key": "cityadvisor.cause.nearlyFull",
+      "text": "{1} 人分のうち {0} 人が利用中です。"
+    },
+    {
+      "key": "cityadvisor.cause.fewWorkers",
+      "text": "{1} 件中 {0} 件の職に就いています。"
+    },
+    {
+      "key": "cityadvisor.cause.networkOverloaded",
+      "text": "需要が供給を上回っています。このネットワークの建物はサービスを失います。"
+    },
+    {
+      "key": "cityadvisor.cause.networkNearLimit",
+      "text": "ネットワークが上限に近づいています。"
+    },
+    {
+      "key": "cityadvisor.fix.abandoned",
+      "text": "電力、水道、道路接続を確認してください。必要なら建て直してください。"
+    },
+    {
+      "key": "cityadvisor.fix.bankrupt",
+      "text": "負債がなくなるまで税金を上げるか、支出を減らしてください。"
+    },
+    {
+      "key": "cityadvisor.fix.noRoad",
+      "text": "働き手や訪問者がこの区画に到達できません。"
+    },
+    {
+      "key": "cityadvisor.fix.flooded",
+      "text": "建物を守るか、移動してください。"
+    },
+    {
+      "key": "cityadvisor.fix.switchedOff",
+      "text": "インスペクターの電源ボタンで入れてください。"
+    },
+    {
+      "key": "cityadvisor.fix.noWorkers",
+      "text": "近くに失業者が少ないです。住宅地を増やすか、交通を改善してください。"
+    },
+    {
+      "key": "cityadvisor.fix.nearlyFull",
+      "text": "拡張を計画してください。"
+    },
+    {
+      "key": "cityadvisor.fix.fewWorkers",
+      "text": "近くに住宅地を増やしてください。"
+    },
+    {
+      "key": "cityadvisor.fix.networkEnergy",
+      "text": "発電所をもう一つ建てるか、消費を減らしてください。"
+    },
+    {
+      "key": "cityadvisor.fix.networkWater",
+      "text": "ポンプをもう一つ建ててください。"
+    },
+    {
+      "key": "cityadvisor.fix.networkWaste",
+      "text": "埋立地またはリサイクルセンターをもう一つ建ててください。"
+    },
+    {
+      "key": "cityadvisor.rings.toggle",
+      "text": "400 mの範囲"
+    },
+    {
+      "key": "cityadvisor.rings.tooltip",
+      "text": "400 m以内は距離が建物の不利になりません。それより遠いと不利になります。厳密な上限ではありません。"
+    },
+    {
+      "key": "cityadvisor.settings.rings",
+      "text": "400 mの範囲を表示"
+    },
+    {
+      "key": "cityadvisor.detail.served",
+      "text": "サービス対象の区画"
+    },
+    {
+      "key": "cityadvisor.detail.averageDistance",
+      "text": "平均距離"
+    },
+    {
+      "key": "cityadvisor.detail.farthest",
+      "text": "最も遠い"
+    },
+    {
+      "key": "cityadvisor.detail.cityWide",
+      "text": "市全体のネットワーク：サービス範囲はありません。"
+    },
+    {
+      "key": "cityadvisor.detail.moreLots",
+      "text": "（+{0}件は描画なし）"
+    },
+    {
+      "key": "cityadvisor.value.meters",
+      "text": "{0} m"
+    },
+    {
+      "key": "cityadvisor.settings.dock",
+      "text": "アイコンをゲームのバーに固定"
+    },
+    {
+      "key": "cityadvisor.trend.label",
+      "text": "傾向"
+    },
+    {
+      "key": "cityadvisor.trend.unknown",
+      "text": "2か月分のデータが必要"
+    },
+    {
+      "key": "cityadvisor.trend.stable",
+      "text": "安定"
+    },
+    {
+      "key": "cityadvisor.trend.falling",
+      "text": "{0} %/月"
+    },
+    {
+      "key": "cityadvisor.trend.rising",
+      "text": "{0} %/月 · 約{1}か月で満員"
+    },
+    {
+      "key": "cityadvisor.trend.risingNow",
+      "text": "{0} %/月 · 満員"
+    },
+    {
+      "key": "cityadvisor.insight.expensive",
+      "text": "利用率に対して高コストです。予算を下げるか閉鎖を検討してください。"
+    },
+    {
+      "key": "cityadvisor.cost.label",
+      "text": "コスト"
+    },
+    {
+      "key": "cityadvisor.cost.value",
+      "text": "{0}/月 · 利用者1人あたり{1}"
+    },
+    {
+      "key": "cityadvisor.card.fullIn",
+      "text": "最初の満杯まで約{0}か月"
+    },
+    {
+      "key": "cityadvisor.panel.monthlyCost",
+      "text": "{0}/月"
+    },
+    {
+      "key": "cityadvisor.coverage.buildHere",
+      "text": "ここに{0}を建設"
+    },
+    {
+      "key": "cityadvisor.sort.label",
+      "text": "並べ替え"
+    },
+    {
+      "key": "cityadvisor.sort.usage",
+      "text": "利用率"
+    },
+    {
+      "key": "cityadvisor.sort.cost",
+      "text": "コスト"
+    },
+    {
+      "key": "cityadvisor.sort.trend",
+      "text": "傾向"
+    },
+    {
+      "key": "cityadvisor.sort.name",
+      "text": "名前"
+    },
+    {
+      "key": "cityadvisor.filter.label",
+      "text": "表示"
+    },
+    {
+      "key": "cityadvisor.filter.all",
+      "text": "すべて"
+    },
+    {
+      "key": "cityadvisor.filter.problems",
+      "text": "問題"
+    },
+    {
+      "key": "cityadvisor.filter.full",
+      "text": "満員"
+    },
+    {
+      "key": "cityadvisor.filter.closed",
+      "text": "閉鎖"
+    },
+    {
+      "key": "cityadvisor.status.fillingSoon",
+      "text": "満員に近づく"
+    },
+    {
+      "key": "cityadvisor.problem.fillingSoon.title",
+      "text": "{0} / {1}: 満員に近づく"
+    },
+    {
+      "key": "cityadvisor.cause.fillingSoon",
+      "text": "このペースだと約{0}か月で満員になります。"
+    },
+    {
+      "key": "cityadvisor.fix.fillingSoon",
+      "text": "今すぐ拡張を計画してください。"
+    },
+    {
+      "key": "cityadvisor.config.title",
+      "text": "設定"
+    },
+    {
+      "key": "cityadvisor.config.language",
+      "text": "言語"
+    },
+    {
+      "key": "cityadvisor.config.followGame",
+      "text": "ゲームと同じ"
+    },
+    {
+      "key": "cityadvisor.config.resetIcon",
+      "text": "アイコンの位置をリセット"
+    },
+    {
+      "key": "cityadvisor.config.tooltip",
+      "text": "オプション"
+    },
+    {
+      "key": "cityadvisor.rings.strength",
+      "text": "リングの強さ: {0}%"
+    },
+    {
+      "key": "cityadvisor.settings.ringStrength",
+      "text": "リングの強さ"
+    },
+    {
+      "key": "cityadvisor.panel.showingSub",
+      "text": "表示: {0} · {1}"
+    },
+    {
+      "key": "cityadvisor.panel.doFirst",
+      "text": "最優先: {0}"
+    },
+    {
+      "key": "cityadvisor.marker.tooltip",
+      "text": "{0} · {1}% · {2}。{3}"
+    },
+    {
+      "key": "cityadvisor.plan.show",
+      "text": "計画"
+    },
+    {
+      "key": "cityadvisor.plan.hide",
+      "text": "計画を隠す"
+    },
+    {
+      "key": "cityadvisor.plan.title",
+      "text": "提案: {0}（ピン位置）"
+    },
+    {
+      "key": "cityadvisor.plan.why",
+      "text": "理由: 400m以内に{2}がない{1}区画のうち{0}区画をカバー（{3}%）。"
+    },
+    {
+      "key": "cityadvisor.plan.distance",
+      "text": "平均距離: {0}m から {1}m へ。"
+    },
+    {
+      "key": "cityadvisor.plan.build",
+      "text": "建設: 収容人数 {0} 人以上（作業員 約{1}人、ブロック {2}）。"
+    },
+    {
+      "key": "cityadvisor.plan.cost",
+      "text": "費用: 月約 {0}（サービス支出の +{1}%）。"
+    },
+    {
+      "key": "cityadvisor.chip.count",
+      "text": "{0} ({1})"
+    },
+    {
+      "key": "cityadvisor.kind.elementary",
+      "text": "小学校"
+    },
+    {
+      "key": "cityadvisor.kind.highSchool",
+      "text": "中学校"
+    },
+    {
+      "key": "cityadvisor.kind.university",
+      "text": "大学"
+    },
+    {
+      "key": "cityadvisor.config.resetAll",
+      "text": "すべて初期化"
+    },
+    {
+      "key": "cityadvisor.config.resetConfirm",
+      "text": "すべての設定を初期値に戻しますか？"
+    },
+    {
+      "key": "cityadvisor.config.resetYes",
+      "text": "はい、初期化"
+    },
+    {
+      "key": "cityadvisor.config.resetNo",
+      "text": "キャンセル"
+    },
+    {
+      "key": "cityadvisor.advice.noService.title",
+      "text": "稼働中のサービスなし: {0}"
+    },
+    {
+      "key": "cityadvisor.advice.noService.cause",
+      "text": "{1} 区画（{2} 人）に、この種類の稼働中の建物がありません。"
+    },
+    {
+      "key": "cityadvisor.advice.shortage.title",
+      "text": "{0}: 定員より利用者が多い"
+    },
+    {
+      "key": "cityadvisor.advice.shortage.cause",
+      "text": "市全体の定員 {2} 人に対して利用者は {1} 人です。"
+    },
+    {
+      "key": "cityadvisor.advice.oversupply.title",
+      "text": "{0}: {1} は利用者に対して大きすぎます（{2}/{3}）"
+    },
+    {
+      "key": "cityadvisor.advice.oversupply.cause",
+      "text": "全員が働く場合の定員 {3} 人に対して利用者は {2} 人です。"
+    },
+    {
+      "key": "cityadvisor.advice.oversupply.fix",
+      "text": "予算を下げるか、当面は{0}を増やさないでください。"
+    },
+    {
+      "key": "cityadvisor.advice.notNeeded.title",
+      "text": "{0}: まだ不要です"
+    },
+    {
+      "key": "cityadvisor.advice.notNeeded.cause",
+      "text": "ゲームでは人口 {1} 人から必要になります。現在は {2} 人です。"
+    },
+    {
+      "key": "cityadvisor.advice.notNeeded.fix",
+      "text": "今は何もしなくて構いません。資金を残しましょう。"
+    },
+    {
+      "key": "cityadvisor.advice.fix.restore",
+      "text": "まず既存の建物を再開、人員補充、または完成させてください: {3}。"
+    },
+    {
+      "key": "cityadvisor.advice.fix.staff",
+      "text": "まず {4} の求人を埋めてください（{6} 件中 {5} 件）。近くに住宅地を増やしましょう。"
+    },
+    {
+      "key": "cityadvisor.advice.fix.improve",
+      "text": "{3} の人員か予算を増やすか、拡張してください。新しく建てないでください。"
+    },
+    {
+      "key": "cityadvisor.advice.fix.expand",
+      "text": "{3} を拡張してください。新しい建物では利用者が少なすぎるか多すぎます。"
+    },
+    {
+      "key": "cityadvisor.advice.fix.build",
+      "text": "1 棟建ててください。「計画」ボタンで場所と規模を確認できます。"
+    },
+    {
+      "key": "cityadvisor.advice.fix.wait",
+      "text": "今は建てないでください。この需要に合う場所と規模がありません。"
+    },
+    {
+      "key": "cityadvisor.advice.note.staffFirst",
+      "text": "まず {4} の求人を埋めてください（{6} 件中 {5} 件）。近くに住宅地を増やしましょう。"
+    },
+    {
+      "key": "cityadvisor.plan.whyFull",
+      "text": "理由: {2}に空きがない {1} 区画のうち {0} 区画が 400 m 以内です（{3} %）。"
+    },
+    {
+      "key": "cityadvisor.plan.cashFlow",
+      "text": "毎月の収支: 現在 {0}、この建物を建てると {1}。"
+    },
+    {
+      "key": "cityadvisor.plan.negative",
+      "text": "この建物を建てると収支が赤字になります。増税するか、待ってください。"
+    },
+    {
+      "key": "cityadvisor.detail.beyond",
+      "text": "400 m 超"
+    },
+    {
+      "key": "cityadvisor.value.lots",
+      "text": "{0} 区画"
+    },
+    {
+      "key": "cityadvisor.detail.beyondTooltip",
+      "text": "ゲームでは 400 m を超えると距離コストが加わります。これらの住宅もサービスは受けています。"
+    },
+    {
+      "key": "cityadvisor.notice.oldFolder",
+      "text": "古い {0} フォルダーがあります。二重に読み込まれないよう削除してください。"
+    },
+    {
+      "key": "cityadvisor.panel.keepFilter",
+      "text": "地図に表示し続ける"
+    },
+    {
+      "key": "cityadvisor.panel.keepFilterTooltip",
+      "text": "パネルを閉じても、F6 はこのフィルターだけを表示します。ここでいつでも変更や解除ができます。"
+    },
+    {
+      "key": "cityadvisor.panel.staff",
+      "text": "従業員: {0} · 求人: {1}"
+    },
+    {
+      "key": "cityadvisor.detail.workersVacant",
+      "text": "従業員（不足 {0}）"
+    },
+    {
+      "key": "cityadvisor.panel.staffTooltip",
+      "text": "<b>従業員と求人</b>\n<b>不足：</b>空いている職です。対応できる人数が減ります。近くに住宅を建てましょう。\n<b>超過：</b>正常です。従業員は世帯単位で来るため、多く入ることがあります。対応できる人数は増えますが、賃金もかかります。\nある建物の超過分は、別の建物の職を埋めません。\n電力・水道・廃棄物では、超過しても何も変わりません。"
+    },
+    {
+      "key": "cityadvisor.card.fullNow",
+      "text": "現在満杯: {0}"
+    },
+    {
+      "key": "cityadvisor.panel.staffVacant",
+      "text": "不足 {0}"
+    },
+    {
+      "key": "cityadvisor.panel.staffExtra",
+      "text": "超過 {0}"
+    },
+    {
+      "key": "cityadvisor.panel.costTooltip",
+      "text": "<b>毎月のコスト</b>\n表示中のサービスに毎月支払う額です。賃金と、建物ごとの固定費の合計です。\n市の予算と賃金によって変わります。\n建設費は含みません。"
+    }
+  ]
+}

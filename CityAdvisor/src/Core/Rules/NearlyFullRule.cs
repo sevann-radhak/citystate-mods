@@ -1,0 +1,16 @@
+using CityAdvisor.src.Core.Domain;
+
+namespace CityAdvisor.src.Core.Rules
+{
+    /// <summary>An open building close to its capacity.</summary>
+    public sealed class NearlyFullRule : IDiagnosisRule
+    {
+        public Diagnosis Evaluate(BuildingSnapshot building, CityState city)
+        {
+            float usage = UsageCalculator.For(building, city);
+            return usage < Thresholds.NearlyFull
+                ? null
+                : Diagnosis.Warning(ProblemId.NearlyFull, Rounding.Whole(building.Users), Rounding.Whole(building.Capacity));
+        }
+    }
+}

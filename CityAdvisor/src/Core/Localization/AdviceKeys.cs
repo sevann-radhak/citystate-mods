@@ -1,0 +1,38 @@
+namespace CityAdvisor.src.Core.Localization
+{
+    /// <summary>
+    /// Keys of the balance cards, one per service type. The texts of one card share its arguments.
+    /// Every value lives in Loc/&lt;Language&gt;.json.
+    /// </summary>
+    public static class AdviceKeys
+    {
+        private const string Prefix = "cityadvisor.advice.";
+
+        // {0} service, {1} lots, {2} demand, {3} buildings that give no service
+        public const string NoServiceTitle = Prefix + "noService.title";
+        public const string NoServiceCause = Prefix + "noService.cause";
+
+        // {0} service, {1} users, {2} places, {3} building or buildings to act on, {4} building with empty jobs, {5} workers, {6} jobs
+        public const string ShortageTitle = Prefix + "shortage.title";
+        public const string ShortageCause = Prefix + "shortage.cause";
+
+        // {0} service, {1} building, {2} users, {3} places with all workers
+        public const string OversupplyTitle = Prefix + "oversupply.title";
+        public const string OversupplyCause = Prefix + "oversupply.cause";
+        public const string OversupplyFix = Prefix + "oversupply.fix";
+
+        // {0} service, {1} residents from which the game expects it, {2} residents now
+        public const string NotNeededTitle = Prefix + "notNeeded.title";
+        public const string NotNeededCause = Prefix + "notNeeded.cause";
+        public const string NotNeededFix = Prefix + "notNeeded.fix";
+
+        // Fixes of "no service" and "shortage", by action
+        public const string FixRestore = Prefix + "fix.restore";
+        public const string FixStaff = Prefix + "fix.staff";
+        public const string FixImprove = Prefix + "fix.improve";
+        public const string FixExpand = Prefix + "fix.expand";
+        public const string FixBuild = Prefix + "fix.build";
+        public const string FixWait = Prefix + "fix.wait";
+        public const string NoteStaffFirst = Prefix + "note.staffFirst";
+    }
+}

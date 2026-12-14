@@ -1,0 +1,82 @@
+using CityAdvisor.src.Core.Analysis;
+using CityAdvisor.src.Core.Coverage;
+using CityAdvisor.src.Core.Domain;
+using System;
+using System.Collections.Generic;
+
+namespace CityAdvisor.src.Core.Advising
+{
+    /// <summary>Part of the city an advice is about.</summary>
+    public enum AdviceDomain
+    {
+        Services,
+    }
+
+    /// <summary>A point on the map.</summary>
+    public sealed record MapTarget(float X, float Y, float Z);
+
+    /// <summary>The proposal of an advice: one new building and its effect on the budget.</summary>
+    public sealed record AdvicePlan
+    {
+        public SitePlan Site { get; init; }
+
+        public BuildingAdvice Building { get; init; }
+
+        /// <summary>The lots the building is for: without service, or with a full building.</summary>
+        public IReadOnlyList<LotNeedSnapshot> Lots { get; init; } = Array.Empty<LotNeedSnapshot>();
+
+        /// <summary>True when the lots have no service at all. False when their building is full.</summary>
+        public bool ForUnserved { get; init; }
+
+        /// <summary>The city's monthly cash flow now. Null when unknown.</summary>
+        public float? CashFlow { get; init; }
+    }
+
+    /// <summary>One card of the panel: keys and arguments only, no text. The panel does not know its domain.</summary>
+    public sealed record Advice
+    {
+        /// <summary>Stable identifier, used to remember the open card or plan between scans.</summary>
+        public string Id { get; init; }
+
+        public AdviceDomain Domain { get; init; }
+
+        public Severity Severity { get; init; }
+
+        public string TitleKey { get; init; }
+
+        public string CauseKey { get; init; }
+
+        public string FixKey { get; init; }
+
+        /// <summary>An extra line that comes before the fix. Null when there is none.</summary>
+        public string NoteKey { get; init; }
+
+        /// <summary>
+        /// Arguments shared by all the texts: each text uses the placeholders it needs. A service or a building
+        /// is passed as an object, and gets its name in the current language.
+        /// </summary>
+        public IReadOnlyList<object> Args { get; init; } = Array.Empty<object>();
+
+        public MapTarget Target { get; init; }
+
+        public AdvicePlan Plan { get; init; }
+
+        /// <summary>Category card the advice belongs to.</summary>
+        public Category Category { get; init; }
+
+        /// <summary>Service type, for the sub-type filter. Null when it has none.</summary>
+        public CoverageService? Service { get; init; }
+
+        /// <summary>What the problem puts at stake: the order inside one severity.</summary>
+        public Impact Impact { get; init; }
+
+        /// <summary>Homes affected: the order inside one impact. Homes, not users, so that services compare.</summary>
+        public int Homes { get; init; }
+
+        /// <summary>The building problems this card shows. Its texts come from the diagnosis. Null for other cards.</summary>
+        public ProblemGroup Group { get; init; }
+
+        /// <summary>Info cards are not problems: they are not counted (tab, icon) and are never "do first".</summary>
+        public bool IsProblem => Severity is Severity.Warning or Severity.Critical;
+    }
+}

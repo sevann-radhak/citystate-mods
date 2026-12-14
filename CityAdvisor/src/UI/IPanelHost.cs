@@ -1,0 +1,114 @@
+using System.Collections.Generic;
+using CityAdvisor.src.Core.Advising;
+using CityAdvisor.src.Core.Analysis;
+using CityAdvisor.src.Core.Coverage;
+using CityAdvisor.src.Core.Domain;
+using CityAdvisor.src.Core.Localization;
+using UnityEngine;
+
+namespace CityAdvisor.src.UI
+{
+    /// <summary>What the panel needs from the mod. The panel never reaches into the mod directly.</summary>
+    public interface IPanelHost
+    {
+        CityReport Report { get; }
+
+        /// <summary>The cards of all the advisors, from the last scan.</summary>
+        IReadOnlyList<Advice> Advice { get; }
+
+        /// <summary>A notice for the panel header, e.g. the old mod folder. Null when there is none.</summary>
+        string Notice { get; }
+
+        /// <summary>The one filter of the panel: category, sub-types and status. Counts and lists use it.</summary>
+        ViewFilter View { get; }
+
+        /// <summary>The chosen categories (marked cards). Empty for all services.</summary>
+        IReadOnlyCollection<Category> Filter { get; }
+
+        /// <summary>Sub-type chips of the chosen category. Empty when the category has none, or when not exactly one is chosen.</summary>
+        IReadOnlyList<ServiceKind> ChipKinds { get; }
+
+        /// <summary>True when the chip is on (no sub-type filter counts as all chips on).</summary>
+        bool IsKindChosen(ServiceKind kind);
+
+        /// <summary>Chip click: toggles one sub-type. The last one off selects all again.</summary>
+        void ToggleKind(ServiceKind kind);
+
+        /// <summary>Chip text of a sub-type, in the game's own words.</summary>
+        string KindName(ServiceKind kind);
+
+        /// <summary>Chip text: the game's name with the number of the kind's buildings in the city, e.g. "Primary (7)".</summary>
+        string KindChip(ServiceKind kind);
+
+        /// <summary>Chip text: the game's name with the number of buildings of the kind in the city, e.g. "Primary (7)".</summary>
+
+        /// <summary>Colour of a sub-type chip and of its building.</summary>
+        Color KindColour(ServiceKind kind);
+
+        int SelectedLot { get; }
+        ProblemTexts Texts { get; }
+        TextFormatter Text { get; }
+        AdviceTexts AdviceTexts { get; }
+        PlanTexts Plans { get; }
+
+        /// <summary>The advice whose proposal is open on the map, or null when none is open.</summary>
+        Advice ActivePlan { get; }
+
+        /// <summary>True when the 400 m rings are shown.</summary>
+        bool ShowRings { get; }
+
+        /// <summary>The game icon of a category. Can be null.</summary>
+        Sprite IconFor(Category category);
+
+        /// <summary>The game's own picture of a building type (by its native service type id). Null when not found.</summary>
+        Sprite BuildingIcon(int nativeType);
+
+        /// <summary>Card click: adds the category to the filter, or takes it out.</summary>
+        void ToggleFilter(Category category);
+
+        /// <summary>Clears the category filter, also the one kept for F6.</summary>
+        void ClearFilter();
+
+        /// <summary>True when the filter also applies to the map with the panel closed (F6).</summary>
+        bool KeepsFilter { get; }
+
+        /// <summary>Keeps the filter for F6, or stops keeping it. Later filter changes are followed.</summary>
+        void ToggleKeepFilter();
+
+        /// <summary>Selects a building. With fly = true the camera moves there. The selected row again clears it.</summary>
+        void Select(int lotIndex, bool fly);
+
+        /// <summary>Service area of a building. Null when it has no service area.</summary>
+        Catchment CatchmentOf(BuildingReport report);
+
+        /// <summary>"Plan": opens or closes the proposal of an advice. One at a time.</summary>
+        void TogglePlan(Advice advice);
+
+        /// <summary>Shows or hides the 400 m rings.</summary>
+        void ToggleRings();
+
+        /// <summary>The panel was closed (by any way): clears the active plan and the selection.</summary>
+        void PanelClosed();
+
+        /// <summary>The gear of the panel: the options window (language, icon position, ring strength).</summary>
+        void OpenSettings();
+
+        /// <summary>Trend, cost and sort/filter texts.</summary>
+        InsightTexts Insight { get; }
+
+        /// <summary>Sort of the Buildings tab.</summary>
+        BuildingSort Sort { get; }
+
+        /// <summary>Status filter of the Buildings tab (part of the view).</summary>
+        BuildingFilter StatusFilter { get; }
+
+        /// <summary>The game's money text of a value.</summary>
+        string Money(float value);
+
+        /// <summary>Sort chip click. Saved with the settings.</summary>
+        void SetSort(BuildingSort sort);
+
+        /// <summary>Status chip click. Saved with the settings.</summary>
+        void SetStatusFilter(BuildingFilter filter);
+    }
+}

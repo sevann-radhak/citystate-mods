@@ -1,0 +1,776 @@
+{
+  "entries": [
+    {
+      "key": "cityadvisor.meta.translation",
+      "text": "machine"
+    },
+    {
+      "key": "cityadvisor.panel.title",
+      "text": "City Advisor"
+    },
+    {
+      "key": "cityadvisor.panel.summary",
+      "text": "Gebouwen: {0} · kritiek: {1} · met waarschuwing: {2}"
+    },
+    {
+      "key": "cityadvisor.panel.footer",
+      "text": "F6 markeringen · F9 paneel · Klik op een gebouw om het te selecteren"
+    },
+    {
+      "key": "cityadvisor.panel.showingAll",
+      "text": "Toont: alle diensten"
+    },
+    {
+      "key": "cityadvisor.panel.showing",
+      "text": "Toont: {0}"
+    },
+    {
+      "key": "cityadvisor.panel.clearFilter",
+      "text": "Filter wissen"
+    },
+    {
+      "key": "cityadvisor.tab.problems",
+      "text": "Problemen ({0})"
+    },
+    {
+      "key": "cityadvisor.tab.buildings",
+      "text": "Gebouwen ({0})"
+    },
+    {
+      "key": "cityadvisor.problems.none",
+      "text": "Geen problemen met diensten."
+    },
+    {
+      "key": "cityadvisor.detail.empty",
+      "text": "Kies een gebouw in de lijst of op de kaart om de gegevens te zien."
+    },
+    {
+      "key": "cityadvisor.detail.users",
+      "text": "Gebruikers"
+    },
+    {
+      "key": "cityadvisor.detail.workers",
+      "text": "Werknemers"
+    },
+    {
+      "key": "cityadvisor.detail.problem",
+      "text": "Probleem:"
+    },
+    {
+      "key": "cityadvisor.detail.solution",
+      "text": "Oplossing:"
+    },
+    {
+      "key": "cityadvisor.detail.noProblem",
+      "text": "Geen problemen."
+    },
+    {
+      "key": "cityadvisor.detail.noAction",
+      "text": "Geen actie nodig."
+    },
+    {
+      "key": "cityadvisor.detail.network",
+      "text": "Netwerk op {0} %"
+    },
+    {
+      "key": "cityadvisor.action.view",
+      "text": "Bekijk {0}"
+    },
+    {
+      "key": "cityadvisor.action.hide",
+      "text": "Verberg"
+    },
+    {
+      "key": "cityadvisor.action.go",
+      "text": "Ga"
+    },
+    {
+      "key": "cityadvisor.card.none",
+      "text": "Geen"
+    },
+    {
+      "key": "cityadvisor.card.usage",
+      "text": "gebruik {0} %"
+    },
+    {
+      "key": "cityadvisor.card.network",
+      "text": "netwerk {0} %"
+    },
+    {
+      "key": "cityadvisor.card.critical",
+      "text": "{0} kritiek"
+    },
+    {
+      "key": "cityadvisor.card.warning",
+      "text": "{0} waarschuwingen"
+    },
+    {
+      "key": "cityadvisor.card.ok",
+      "text": "OK"
+    },
+    {
+      "key": "cityadvisor.value.ratio",
+      "text": "{0} / {1} ({2} %)"
+    },
+    {
+      "key": "cityadvisor.value.workers",
+      "text": "{0} / {1}"
+    },
+    {
+      "key": "cityadvisor.value.noService",
+      "text": "Geen dienst"
+    },
+    {
+      "key": "cityadvisor.marker.on",
+      "text": "Markeringen: AAN"
+    },
+    {
+      "key": "cityadvisor.marker.off",
+      "text": "Markeringen: UIT"
+    },
+    {
+      "key": "cityadvisor.toolbar.tooltip",
+      "text": "City Advisor: openbare diensten"
+    },
+    {
+      "key": "cityadvisor.building.name",
+      "text": "{0} nr. {1}"
+    },
+    {
+      "key": "cityadvisor.building.parkFallback",
+      "text": "Park"
+    },
+    {
+      "key": "cityadvisor.settings.header",
+      "text": "Openbare diensten"
+    },
+    {
+      "key": "cityadvisor.settings.markers",
+      "text": "Markeringen tonen (F6)"
+    },
+    {
+      "key": "cityadvisor.settings.labels",
+      "text": "Namen op de kaart tonen"
+    },
+    {
+      "key": "cityadvisor.settings.markerSize",
+      "text": "Grootte van markeringen"
+    },
+    {
+      "key": "cityadvisor.problem.affects",
+      "text": "Heeft invloed op {0} gebouwen."
+    },
+    {
+      "key": "cityadvisor.fix.overCapacityExpand",
+      "text": "Gebruik UITBREIDEN in de inspecteur."
+    },
+    {
+      "key": "cityadvisor.fix.overCapacityMax",
+      "text": "Al op maximale grootte. Bouw er alleen een bij als dit paneel een plan toont."
+    },
+    {
+      "key": "cityadvisor.fix.fundingSuffix",
+      "text": "Verhoog de financiering (nu {0} %)."
+    },
+    {
+      "key": "cityadvisor.category.education",
+      "text": "Onderwijs"
+    },
+    {
+      "key": "cityadvisor.category.health",
+      "text": "Gezondheid"
+    },
+    {
+      "key": "cityadvisor.category.security",
+      "text": "Veiligheid"
+    },
+    {
+      "key": "cityadvisor.category.energy",
+      "text": "Energie"
+    },
+    {
+      "key": "cityadvisor.category.water",
+      "text": "Water"
+    },
+    {
+      "key": "cityadvisor.category.waste",
+      "text": "Afval"
+    },
+    {
+      "key": "cityadvisor.category.parks",
+      "text": "Parken"
+    },
+    {
+      "key": "cityadvisor.category.transport",
+      "text": "Vervoer"
+    },
+    {
+      "key": "cityadvisor.status.ok",
+      "text": "Werkt goed"
+    },
+    {
+      "key": "cityadvisor.status.underConstruction",
+      "text": "In aanbouw"
+    },
+    {
+      "key": "cityadvisor.status.upgrading",
+      "text": "Wordt uitgebreid"
+    },
+    {
+      "key": "cityadvisor.status.vacant",
+      "text": "Leeg"
+    },
+    {
+      "key": "cityadvisor.status.abandoned",
+      "text": "Verlaten"
+    },
+    {
+      "key": "cityadvisor.status.bankrupt",
+      "text": "Gesloten"
+    },
+    {
+      "key": "cityadvisor.status.noRoad",
+      "text": "Geen weg"
+    },
+    {
+      "key": "cityadvisor.status.flooded",
+      "text": "Overstroomd"
+    },
+    {
+      "key": "cityadvisor.status.switchedOff",
+      "text": "Uitgeschakeld"
+    },
+    {
+      "key": "cityadvisor.status.noWorkers",
+      "text": "Geen werknemers"
+    },
+    {
+      "key": "cityadvisor.status.overCapacity",
+      "text": "Overbelast"
+    },
+    {
+      "key": "cityadvisor.status.nearlyFull",
+      "text": "Bijna vol"
+    },
+    {
+      "key": "cityadvisor.status.fewWorkers",
+      "text": "Werknemers tekort"
+    },
+    {
+      "key": "cityadvisor.problem.abandoned.title",
+      "text": "{0} van {1}: verlaten"
+    },
+    {
+      "key": "cityadvisor.problem.bankrupt.title",
+      "text": "{0} van {1}: gesloten"
+    },
+    {
+      "key": "cityadvisor.problem.noRoad.title",
+      "text": "{0} van {1}: geen weg"
+    },
+    {
+      "key": "cityadvisor.problem.flooded.title",
+      "text": "{0} van {1}: overstroomd"
+    },
+    {
+      "key": "cityadvisor.problem.switchedOff.title",
+      "text": "{0} van {1}: uitgeschakeld"
+    },
+    {
+      "key": "cityadvisor.problem.noWorkers.title",
+      "text": "{0} van {1}: geen werknemers"
+    },
+    {
+      "key": "cityadvisor.problem.overCapacity.title",
+      "text": "{0} van {1}: overbelast"
+    },
+    {
+      "key": "cityadvisor.problem.nearlyFull.title",
+      "text": "{0} van {1}: bijna vol"
+    },
+    {
+      "key": "cityadvisor.problem.fewWorkers.title",
+      "text": "{0} van {1}: werknemers tekort"
+    },
+    {
+      "key": "cityadvisor.problem.network.title",
+      "text": "Netwerk {0} op {1} %"
+    },
+    {
+      "key": "cityadvisor.cause.underConstruction",
+      "text": "De bouw is bezig."
+    },
+    {
+      "key": "cityadvisor.cause.upgrading",
+      "text": "Het gebouw wordt uitgebreid."
+    },
+    {
+      "key": "cityadvisor.cause.vacant",
+      "text": "Er staat geen gebouw op dit perceel."
+    },
+    {
+      "key": "cityadvisor.cause.abandoned",
+      "text": "Het gebouw werkt niet."
+    },
+    {
+      "key": "cityadvisor.cause.bankrupt",
+      "text": "De stad is failliet: het spel sluit de diensten."
+    },
+    {
+      "key": "cityadvisor.cause.noRoad",
+      "text": "Geen toegang tot een weg."
+    },
+    {
+      "key": "cityadvisor.cause.flooded",
+      "text": "Het gebouw is overstroomd."
+    },
+    {
+      "key": "cityadvisor.cause.switchedOff",
+      "text": "Uitgeschakeld in de inspecteur."
+    },
+    {
+      "key": "cityadvisor.cause.noWorkers",
+      "text": "{0} van {1} banen bezet."
+    },
+    {
+      "key": "cityadvisor.cause.overCapacity",
+      "text": "{0} gebruikers voor {1} plaatsen ({2} %)."
+    },
+    {
+      "key": "cityadvisor.cause.nearlyFull",
+      "text": "{0} van {1} plaatsen gebruikt."
+    },
+    {
+      "key": "cityadvisor.cause.fewWorkers",
+      "text": "{0} van {1} banen bezet."
+    },
+    {
+      "key": "cityadvisor.cause.networkOverloaded",
+      "text": "De vraag is groter dan het aanbod. Gebouwen in dit netwerk verliezen de dienst."
+    },
+    {
+      "key": "cityadvisor.cause.networkNearLimit",
+      "text": "Het netwerk zit bijna aan de limiet."
+    },
+    {
+      "key": "cityadvisor.fix.abandoned",
+      "text": "Controleer energie, water en toegang tot de weg; bouw opnieuw als dat nodig is."
+    },
+    {
+      "key": "cityadvisor.fix.bankrupt",
+      "text": "Verhoog de belastingen of verlaag de uitgaven tot je uit de schulden bent."
+    },
+    {
+      "key": "cityadvisor.fix.noRoad",
+      "text": "Werknemers en bezoekers kunnen dit perceel niet bereiken."
+    },
+    {
+      "key": "cityadvisor.fix.flooded",
+      "text": "Bescherm of verplaats het gebouw."
+    },
+    {
+      "key": "cityadvisor.fix.switchedOff",
+      "text": "Zet het aan met de energieknop in de inspecteur."
+    },
+    {
+      "key": "cityadvisor.fix.noWorkers",
+      "text": "Weinig werklozen in de buurt: zoneer meer woningen of verbeter het vervoer."
+    },
+    {
+      "key": "cityadvisor.fix.nearlyFull",
+      "text": "Plan een uitbreiding."
+    },
+    {
+      "key": "cityadvisor.fix.fewWorkers",
+      "text": "Zoneer meer woningen in de buurt."
+    },
+    {
+      "key": "cityadvisor.fix.networkEnergy",
+      "text": "Bouw nog een elektriciteitscentrale of verlaag het verbruik."
+    },
+    {
+      "key": "cityadvisor.fix.networkWater",
+      "text": "Bouw nog een waterpomp."
+    },
+    {
+      "key": "cityadvisor.fix.networkWaste",
+      "text": "Bouw nog een stortplaats of recyclingcentrum."
+    },
+    {
+      "key": "cityadvisor.rings.toggle",
+      "text": "Cirkels van 400 m"
+    },
+    {
+      "key": "cityadvisor.rings.tooltip",
+      "text": "Tot 400 m telt de afstand niet mee voor een gebouw. Verder wel. Het is geen harde grens."
+    },
+    {
+      "key": "cityadvisor.settings.rings",
+      "text": "Cirkels van 400 m tonen"
+    },
+    {
+      "key": "cityadvisor.detail.served",
+      "text": "Bediende percelen"
+    },
+    {
+      "key": "cityadvisor.detail.averageDistance",
+      "text": "Gemiddelde afstand"
+    },
+    {
+      "key": "cityadvisor.detail.farthest",
+      "text": "Verst weg"
+    },
+    {
+      "key": "cityadvisor.detail.cityWide",
+      "text": "Stadsbreed netwerk: geen servicegebied."
+    },
+    {
+      "key": "cityadvisor.detail.moreLots",
+      "text": "(+{0} niet getekend)"
+    },
+    {
+      "key": "cityadvisor.value.meters",
+      "text": "{0} m"
+    },
+    {
+      "key": "cityadvisor.settings.dock",
+      "text": "Pictogram in de speelbalk vastzetten"
+    },
+    {
+      "key": "cityadvisor.trend.label",
+      "text": "Trend"
+    },
+    {
+      "key": "cityadvisor.trend.unknown",
+      "text": "Heeft 2 maanden gegevens nodig"
+    },
+    {
+      "key": "cityadvisor.trend.stable",
+      "text": "Stabiel"
+    },
+    {
+      "key": "cityadvisor.trend.falling",
+      "text": "{0} %/maand"
+    },
+    {
+      "key": "cityadvisor.trend.rising",
+      "text": "{0} %/maand · vol over ~{1} maanden"
+    },
+    {
+      "key": "cityadvisor.trend.risingNow",
+      "text": "{0} %/maand · nu vol"
+    },
+    {
+      "key": "cityadvisor.insight.expensive",
+      "text": "Duur voor het gebruik: overweeg het budget te verlagen of te sluiten."
+    },
+    {
+      "key": "cityadvisor.cost.label",
+      "text": "Kosten"
+    },
+    {
+      "key": "cityadvisor.cost.value",
+      "text": "{0}/maand · {1} per gebruiker"
+    },
+    {
+      "key": "cityadvisor.card.fullIn",
+      "text": "eerste vol over ~{0} mnd"
+    },
+    {
+      "key": "cityadvisor.panel.monthlyCost",
+      "text": "{0}/maand"
+    },
+    {
+      "key": "cityadvisor.coverage.buildHere",
+      "text": "Bouw hier {0}"
+    },
+    {
+      "key": "cityadvisor.sort.label",
+      "text": "Sorteer"
+    },
+    {
+      "key": "cityadvisor.sort.usage",
+      "text": "Gebruik"
+    },
+    {
+      "key": "cityadvisor.sort.cost",
+      "text": "Kosten"
+    },
+    {
+      "key": "cityadvisor.sort.trend",
+      "text": "Trend"
+    },
+    {
+      "key": "cityadvisor.sort.name",
+      "text": "Naam"
+    },
+    {
+      "key": "cityadvisor.filter.label",
+      "text": "Toon"
+    },
+    {
+      "key": "cityadvisor.filter.all",
+      "text": "Alle"
+    },
+    {
+      "key": "cityadvisor.filter.problems",
+      "text": "Problemen"
+    },
+    {
+      "key": "cityadvisor.filter.full",
+      "text": "Vol"
+    },
+    {
+      "key": "cityadvisor.filter.closed",
+      "text": "Gesloten"
+    },
+    {
+      "key": "cityadvisor.status.fillingSoon",
+      "text": "Loopt vol"
+    },
+    {
+      "key": "cityadvisor.problem.fillingSoon.title",
+      "text": "{0} van {1}: loopt vol"
+    },
+    {
+      "key": "cityadvisor.cause.fillingSoon",
+      "text": "Over ongeveer {0} maanden vol in dit tempo."
+    },
+    {
+      "key": "cityadvisor.fix.fillingSoon",
+      "text": "Plan nu een uitbreiding."
+    },
+    {
+      "key": "cityadvisor.config.title",
+      "text": "Instellingen"
+    },
+    {
+      "key": "cityadvisor.config.language",
+      "text": "Taal"
+    },
+    {
+      "key": "cityadvisor.config.followGame",
+      "text": "Zelfde als het spel"
+    },
+    {
+      "key": "cityadvisor.config.resetIcon",
+      "text": "Iconpositie resetten"
+    },
+    {
+      "key": "cityadvisor.config.tooltip",
+      "text": "Opties"
+    },
+    {
+      "key": "cityadvisor.rings.strength",
+      "text": "Sterkte ringen: {0} %"
+    },
+    {
+      "key": "cityadvisor.settings.ringStrength",
+      "text": "Sterkte ringen"
+    },
+    {
+      "key": "cityadvisor.panel.showingSub",
+      "text": "Toont: {0} · {1}"
+    },
+    {
+      "key": "cityadvisor.panel.doFirst",
+      "text": "Eerst: {0}"
+    },
+    {
+      "key": "cityadvisor.marker.tooltip",
+      "text": "{0} · {1} % · {2}. {3}"
+    },
+    {
+      "key": "cityadvisor.plan.show",
+      "text": "Plannen"
+    },
+    {
+      "key": "cityadvisor.plan.hide",
+      "text": "Plan verbergen"
+    },
+    {
+      "key": "cityadvisor.plan.title",
+      "text": "Voorstel: {0} op de plek"
+    },
+    {
+      "key": "cityadvisor.plan.why",
+      "text": "Waarom hier: dekt {0} van {1} percelen zonder {2} binnen 400 m ({3} %)."
+    },
+    {
+      "key": "cityadvisor.plan.distance",
+      "text": "Gemiddelde afstand: van {0} m naar {1} m."
+    },
+    {
+      "key": "cityadvisor.plan.build",
+      "text": "Bouwen: capaciteit van minstens {0} personen (ongeveer {1} werknemers, {2} blokken)."
+    },
+    {
+      "key": "cityadvisor.plan.cost",
+      "text": "Kosten: ongeveer {0} per maand (+{1} % van je dienstenuitgaven)."
+    },
+    {
+      "key": "cityadvisor.chip.count",
+      "text": "{0} ({1})"
+    },
+    {
+      "key": "cityadvisor.kind.elementary",
+      "text": "Basis"
+    },
+    {
+      "key": "cityadvisor.kind.highSchool",
+      "text": "Middelbaar"
+    },
+    {
+      "key": "cityadvisor.kind.university",
+      "text": "Universiteit"
+    },
+    {
+      "key": "cityadvisor.config.resetAll",
+      "text": "Alles herstellen"
+    },
+    {
+      "key": "cityadvisor.config.resetConfirm",
+      "text": "Alle instellingen terugzetten naar standaard?"
+    },
+    {
+      "key": "cityadvisor.config.resetYes",
+      "text": "Ja, herstellen"
+    },
+    {
+      "key": "cityadvisor.config.resetNo",
+      "text": "Annuleren"
+    },
+    {
+      "key": "cityadvisor.advice.noService.title",
+      "text": "Geen werkende dienst: {0}"
+    },
+    {
+      "key": "cityadvisor.advice.noService.cause",
+      "text": "{1} percelen ({2} gebruikers) hebben geen open gebouw van dit type."
+    },
+    {
+      "key": "cityadvisor.advice.shortage.title",
+      "text": "{0}: meer gebruikers dan plaatsen"
+    },
+    {
+      "key": "cityadvisor.advice.shortage.cause",
+      "text": "{1} gebruikers voor {2} plaatsen in de stad."
+    },
+    {
+      "key": "cityadvisor.advice.oversupply.title",
+      "text": "{0}: {1} is veel groter dan nodig ({2}/{3})"
+    },
+    {
+      "key": "cityadvisor.advice.oversupply.cause",
+      "text": "{2} gebruikers voor {3} plaatsen met alle werknemers."
+    },
+    {
+      "key": "cityadvisor.advice.oversupply.fix",
+      "text": "Verlaag het budget, of bouw voorlopig niet meer van: {0}."
+    },
+    {
+      "key": "cityadvisor.advice.notNeeded.title",
+      "text": "{0}: nog niet nodig"
+    },
+    {
+      "key": "cityadvisor.advice.notNeeded.cause",
+      "text": "Het spel verwacht dit vanaf {1} inwoners. Je hebt er {2}."
+    },
+    {
+      "key": "cityadvisor.advice.notNeeded.fix",
+      "text": "Nu niets te doen. Bewaar het geld."
+    },
+    {
+      "key": "cityadvisor.advice.fix.restore",
+      "text": "Open, bemand of voltooi eerst wat je hebt: {3}."
+    },
+    {
+      "key": "cityadvisor.advice.fix.staff",
+      "text": "Vul eerst de banen van {4} ({5} van {6}): zoneer meer woningen in de buurt."
+    },
+    {
+      "key": "cityadvisor.advice.fix.improve",
+      "text": "Geef {3} meer werknemers of geld, of gebruik UITBREIDEN. Bouw geen tweede."
+    },
+    {
+      "key": "cityadvisor.advice.fix.expand",
+      "text": "Gebruik UITBREIDEN bij {3}. Een nieuw gebouw krijgt te weinig of te veel gebruikers."
+    },
+    {
+      "key": "cityadvisor.advice.fix.build",
+      "text": "Bouw er een. De knop Plannen toont de plek en de grootte."
+    },
+    {
+      "key": "cityadvisor.advice.fix.wait",
+      "text": "Bouw nu niet: geen plek en grootte passen bij deze vraag."
+    },
+    {
+      "key": "cityadvisor.advice.note.staffFirst",
+      "text": "Vul eerst de banen van {4} ({5} van {6}): zoneer meer woningen in de buurt."
+    },
+    {
+      "key": "cityadvisor.plan.whyFull",
+      "text": "Waarom hier: binnen 400 m van {0} van de {1} percelen zonder plaats in {2} ({3} %)."
+    },
+    {
+      "key": "cityadvisor.plan.cashFlow",
+      "text": "Maandelijkse kasstroom: nu {0}, met dit gebouw {1}."
+    },
+    {
+      "key": "cityadvisor.plan.negative",
+      "text": "Je budget wordt negatief met dit gebouw: verhoog de belastingen of wacht."
+    },
+    {
+      "key": "cityadvisor.detail.beyond",
+      "text": "Verder dan 400 m"
+    },
+    {
+      "key": "cityadvisor.value.lots",
+      "text": "{0} percelen"
+    },
+    {
+      "key": "cityadvisor.detail.beyondTooltip",
+      "text": "Het spel rekent afstandskosten boven 400 m. Deze woningen hebben deze dienst wel."
+    },
+    {
+      "key": "cityadvisor.notice.oldFolder",
+      "text": "Oude map {0} gevonden: verwijder die om twee kopieën te voorkomen."
+    },
+    {
+      "key": "cityadvisor.panel.keepFilter",
+      "text": "Op de kaart houden"
+    },
+    {
+      "key": "cityadvisor.panel.keepFilterTooltip",
+      "text": "F6 toont alleen dit filter, ook met het paneel gesloten. Wijzig of wis het hier wanneer je wilt."
+    },
+    {
+      "key": "cityadvisor.panel.staff",
+      "text": "Werknemers: {0} · Banen: {1}"
+    },
+    {
+      "key": "cityadvisor.detail.workersVacant",
+      "text": "Werknemers ({0} te weinig)"
+    },
+    {
+      "key": "cityadvisor.panel.staffTooltip",
+      "text": "<b>Werknemers en banen</b>\n<b>Te weinig:</b> lege banen. Het gebouw helpt minder mensen. Bouw woningen in de buurt.\n<b>Te veel:</b> dit is normaal. Werknemers komen per gezin, en soms komt er één te veel. Ze helpen meer mensen, maar krijgen ook loon.\nExtra werknemers in het ene gebouw vullen geen banen in een ander.\nBij stroom, water en afval veranderen extra werknemers niets."
+    },
+    {
+      "key": "cityadvisor.card.fullNow",
+      "text": "nu vol: {0}"
+    },
+    {
+      "key": "cityadvisor.panel.staffVacant",
+      "text": "{0} te weinig"
+    },
+    {
+      "key": "cityadvisor.panel.staffExtra",
+      "text": "{0} te veel"
+    },
+    {
+      "key": "cityadvisor.panel.costTooltip",
+      "text": "<b>Maandelijkse kosten</b>\nWat je elke maand betaalt voor de diensten die je ziet: lonen plus een vast bedrag per gebouw.\nDit verandert met het budget en de lonen van de stad.\nDe bouwprijs is niet inbegrepen."
+    }
+  ]
+}

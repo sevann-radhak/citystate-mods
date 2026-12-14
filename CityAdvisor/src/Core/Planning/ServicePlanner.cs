@@ -1,0 +1,185 @@
+using CityAdvisor.src.Core.Analysis;
+using CityAdvisor.src.Core.Coverage;
+using CityAdvisor.src.Core.Rules;
+using System.Collections.Generic;
+using System.Linq;
+
+namespace CityAdvisor.src.Core.Planning
+{
+    /// <summary>What to do about a service type without enough places.</summary>
+    public enum ServiceAction
+    {
+        /// <summary>No safe action was found: every new size would get a game alert.</summary>
+        Wait,
+
+        /// <summary>Open, staff or finish the buildings that exist.</summary>
+        Restore,
+
+        /// <summary>The jobs of a building are not filled; with all workers the capacity is enough.</summary>
+        Staff,
+
+        /// <summary>One building is overloaded and others have room: fund or expand that one.</summary>
+        Improve,
+
+        /// <summary>A new building is not safe: expand the nearest full one.</summary>
+        Expand,
+
+        /// <summary>One new building, checked against the game's alerts.</summary>
+        Build,
+    }
+
+    /// <summary>The decision for one service type: one action, and at most one new building.</summary>
+    public sealed class ServiceDecision
+    {
+        public ServiceAction Action { get; init; }
+
+        /// <summary>The building to staff, improve or expand. Null for the other actions.</summary>
+        public BuildingReport Target { get; init; }
+
+        /// <summary>A building with empty jobs. Filling them comes before any other action (§3).</summary>
+        public BuildingReport Understaffed { get; init; }
+
+        /// <summary>Place of the new building. Only for <see cref="ServiceAction.Build"/>.</summary>
+        public SitePlan Site { get; init; }
+
+        /// <summary>Size and cost of the new building. Only for <see cref="ServiceAction.Build"/>.</summary>
+        public BuildingAdvice Building { get; init; }
+    }
+
+    /// <summary>
+    /// The gate of every "build" advice: a new building is proposed only for NoService or Shortage, and only
+    /// when the forecast shows no Expenses and no OverloadWarning alert. Pure logic.
+    /// </summary>
+    public static class ServicePlanner
+    {
+        /// <summary>Returns null when the verdict needs no places (Balanced or Oversupply).</summary>
+        public static ServiceDecision Decide(CapacityBalance balance, IReadOnlyList<LotNeedSnapshot> lots,
+            ServiceNumbers numbers, float totalServiceCost)
+        {
+            switch (balance.Verdict)
+            {
+                case BalanceVerdict.NoService:
+                    return balance.Idle.Count > 0
+                        ? new ServiceDecision { Action = ServiceAction.Restore }
+                        : Build(balance, lots, numbers, totalServiceCost, balance.Demand, null);
+                case BalanceVerdict.Shortage:
+                    return ForShortage(balance, lots, numbers, totalServiceCost);
+                default:
+                    return null;
+            }
+        }
+
+        /// <summary>True for a need that a new building must take: no building, or a full one.</summary>
+        public static bool NeedsPlaces(ServiceNeed need, ISet<int> fullBuildings)
+        {
+            return need.IsUncovered || fullBuildings.Contains(need.AssignedLot);
+        }
+
+        /// <summary>Lot indices of the open buildings with more users than places.</summary>
+        public static ISet<int> FullBuildings(CapacityBalance balance)
+        {
+            return new HashSet<int>(Full(balance).Select(b => b.Snapshot.LotIndex));
+        }
+
+        private static ServiceDecision ForShortage(CapacityBalance balance, IReadOnlyList<LotNeedSnapshot> lots,
+            ServiceNumbers numbers, float totalServiceCost)
+        {
+            // §3: workers are part of the capacity, so empty jobs are checked first.
+            BuildingReport understaffed = balance.Open
+                .Where(IsUnderstaffed)
+                .OrderByDescending(b => b.Snapshot.ExpectedCapacity - b.Snapshot.Capacity)
+                .FirstOrDefault();
+            if (understaffed != null && balance.Expected >= balance.Users)
+            {
+                return new ServiceDecision { Action = ServiceAction.Staff, Target = understaffed, Understaffed = understaffed };
+            }
+
+            // A closed or unfinished building gives its places back soon: a second one would then be too much.
+            if (balance.Idle.Count > 0)
+            {
+                return new ServiceDecision { Action = ServiceAction.Restore, Understaffed = understaffed };
+            }
+
+            BuildingReport overloaded = balance.Open
+                .Where(b => GameRules.IsOverloaded(b.Snapshot.Users, b.Snapshot.Capacity))
+                .OrderByDescending(b => b.Usage)
+                .FirstOrDefault(CanImprove);
+            if (overloaded != null && balance.Free > 0f)
+            {
+                return new ServiceDecision { Action = ServiceAction.Improve, Target = overloaded, Understaffed = understaffed };
+            }
+
+            return Build(balance, lots, numbers, totalServiceCost, balance.Users - balance.Capacity, understaffed);
+        }
+
+        private static ServiceDecision Build(CapacityBalance balance, IReadOnlyList<LotNeedSnapshot> lots,
+            ServiceNumbers numbers, float totalServiceCost, float needed, BuildingReport understaffed)
+        {
+            ISet<int> full = FullBuildings(balance);
+            List<(float X, float Y, float Z)> existing = balance.Open.Concat(balance.Idle).Distinct()
+                .Select(b => (b.Snapshot.X, b.Snapshot.Y, b.Snapshot.Z))
+                .ToList();
+            bool hasSite = SitePlanner.TryPlan(lots, balance.Service, existing, out SitePlan site, n => NeedsPlaces(n, full));
+            if (hasSite)
+            {
+                for (int blocks = BuildingAdvisor.BlocksFor(needed, numbers); blocks > 0; blocks--)
+                {
+                    ForecastResult result = AssignmentForecast.Run(balance.Service, lots, balance.Open, site.X, site.Z,
+                        blocks * numbers.BlockCapacity, numbers.BlockCapacity);
+                    if (result == ForecastResult.Safe)
+                    {
+                        return new ServiceDecision
+                        {
+                            Action = ServiceAction.Build,
+                            Site = site,
+                            Building = BuildingAdvisor.Plan(needed, blocks, numbers, totalServiceCost),
+                            Understaffed = understaffed,
+                        };
+                    }
+                    if (result == ForecastResult.Overloaded)
+                    {
+                        break;   // A smaller building takes fewer users, so an overload does not go away.
+                    }
+                }
+            }
+
+            IEnumerable<BuildingReport> expandable = Full(balance).Where(CanExpand);
+            BuildingReport target = hasSite
+                ? expandable.OrderBy(b => Distance2(b, site)).FirstOrDefault()
+                : expandable.OrderByDescending(b => b.Usage).FirstOrDefault();
+            return new ServiceDecision
+            {
+                Action = target != null ? ServiceAction.Expand : ServiceAction.Wait,
+                Target = target,
+                Understaffed = understaffed,
+            };
+        }
+
+        private static IEnumerable<BuildingReport> Full(CapacityBalance balance)
+        {
+            return balance.Open.Where(b => b.Snapshot.Users > b.Snapshot.Capacity);
+        }
+
+        private static bool IsUnderstaffed(BuildingReport b)
+        {
+            return b.Snapshot.Workers < b.Snapshot.Jobs;
+        }
+
+        private static bool CanExpand(BuildingReport b)
+        {
+            return b.Snapshot.Floors < b.Snapshot.MaxFloors;
+        }
+
+        private static bool CanImprove(BuildingReport b)
+        {
+            return IsUnderstaffed(b) || CanExpand(b) || b.Snapshot.FundingPercent < Thresholds.FullFunding;
+        }
+
+        private static float Distance2(BuildingReport b, SitePlan site)
+        {
+            float dx = b.Snapshot.X - site.X;
+            float dz = b.Snapshot.Z - site.Z;
+            return (dx * dx) + (dz * dz);
+        }
+    }
+}

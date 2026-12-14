@@ -1,0 +1,418 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Reflection;
+using CityAdvisor.src.Core.Coverage;
+using CityAdvisor.src.Core.Domain;
+using CityAdvisor.src.UI;
+using UnityEngine;
+
+namespace CityAdvisor.src.Game
+{
+    /// <summary>Game actions and game icons used by the mod. Every access is null-checked.</summary>
+    public static class GameServices
+    {
+        private static readonly Dictionary<int, Sprite> nativeIcons = new();
+        private static readonly HashSet<int> nativeMissing = new();
+        private static readonly string[] PictureNames = { "thumbnail", "Thumbnail", "icon", "Icon", "sprite", "Sprite" };
+        private static bool loggedPicture;
+
+        /// <summary>
+        /// The game's own picture of a building type: the thumbnail of its service type in EstateUtils.serviceTypeData.
+        /// Read by reference, never drawn again. Null when the game does not have one, so the caller uses the category glyph.
+        /// </summary>
+        public static Sprite BuildingIcon(int nativeType)
+        {
+            if (nativeType < 0)
+            {
+                return null;
+            }
+
+            if (nativeIcons.TryGetValue(nativeType, out Sprite cached))
+            {
+                return cached;
+            }
+
+            if (nativeMissing.Contains(nativeType))
+            {
+                return null;
+            }
+
+            Sprite found = null;
+            try
+            {
+                Array data = EstateUtils.serviceTypeData;
+                if (data != null && nativeType < data.Length)
+                {
+                    found = PictureOf(data.GetValue(nativeType));
+                }
+            }
+            catch (Exception e)
+            {
+                Debug.LogWarning("City Advisor: building picture not read: " + e.Message);
+            }
+
+            if (found != null)
+            {
+                nativeIcons[nativeType] = found;
+            }
+            else
+            {
+                _ = nativeMissing.Add(nativeType);
+            }
+            return found;
+        }
+
+        private static Sprite PictureOf(object entry)
+        {
+            if (entry == null)
+            {
+                return null;
+            }
+
+            Type type = entry.GetType();
+            foreach (string name in PictureNames)
+            {
+                FieldInfo field = type.GetField(name, BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance);
+                if (field != null && field.FieldType == typeof(Sprite) && field.GetValue(entry) is Sprite fieldSprite)
+                {
+                    LogPicture(type.Name + "." + name);
+                    return fieldSprite;
+                }
+
+                PropertyInfo property = type.GetProperty(name, BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance);
+                if (property != null && property.PropertyType == typeof(Sprite) && property.GetValue(entry) is Sprite propSprite)
+                {
+                    LogPicture(type.Name + "." + name);
+                    return propSprite;
+                }
+            }
+            return null;
+        }
+
+        private static void LogPicture(string source)
+        {
+            if (!loggedPicture)
+            {
+                loggedPicture = true;
+                Debug.Log("City Advisor: building pictures read from " + source + " (EstateUtils.serviceTypeData).");
+            }
+        }
+
+        /// <summary>Finds the lot of a snapshot again by its index. Null when the index is no longer valid.</summary>
+        public static LotUnit LotAt(int index)
+        {
+            LotUnit[] lots = LotManager.lots;
+            return lots != null && index >= 0 && index < lots.Length ? lots[index] : null;
+        }
+
+        /// <summary>Moves the game camera to the building. The game's own info panel is not opened.</summary>
+        public static void GoTo(BuildingSnapshot building)
+        {
+            Vector3 position = new(building.X, building.Y, building.Z);
+            Metropolis_Camera._?.MoveCameraTo(position, keepZoom: true);
+        }
+
+        /// <summary>Opens the game's own info panel of a building. Only used when the player clicks our marker.</summary>
+        public static void OpenInspector(BuildingSnapshot building)
+        {
+            LotUnit lot = LotAt(building.LotIndex);
+            if (Census._ != null && lot != null)
+            {
+                Census._.ShowLotData(lot);
+            }
+        }
+
+        /// <summary>Moves the game camera to a point in the world, keeping the zoom.</summary>
+        public static void MoveTo(float x, float y, float z)
+        {
+            Metropolis_Camera._?.MoveCameraTo(new Vector3(x, y, z), keepZoom: true);
+        }
+
+        /// <summary>The game's own name of a coverage service, e.g. "Elementary School". Falls back to the enum name.</summary>
+        public static string NameOf(CoverageService service)
+        {
+            string fallback = service.ToString();
+            ServiceType type = ServiceTypes.ToServiceType(service);
+            if (Loc._ == null || EstateUtils.serviceTypeData == null || (int)type >= EstateUtils.serviceTypeData.Length)
+            {
+                return fallback;
+            }
+
+            string key = EstateUtils.serviceTypeData[(int)type].locKey;
+            if (string.IsNullOrEmpty(key))
+            {
+                return fallback;
+            }
+
+            string text = Loc._.Text(key);
+            return string.IsNullOrEmpty(text) || text == "'" + key + "'" ? fallback : text;
+        }
+
+        /// <summary>The game's own name of a sub-type chip, e.g. "Recycling Center". Falls back to the enum name.</summary>
+        public static string NameOfKind(CityAdvisor.src.Core.Domain.ServiceKind kind)
+        {
+            ServiceType? type = ServiceTypes.TypeOf(kind);
+            if (!type.HasValue)
+            {
+                return kind.ToString();
+            }
+
+            if (Loc._ == null || EstateUtils.serviceTypeData == null || (int)type.Value >= EstateUtils.serviceTypeData.Length)
+            {
+                return kind.ToString();
+            }
+
+            string key = EstateUtils.serviceTypeData[(int)type.Value].locKey;
+            if (string.IsNullOrEmpty(key))
+            {
+                return kind.ToString();
+            }
+
+            string text = Loc._.Text(key);
+            return string.IsNullOrEmpty(text) || text == "'" + key + "'" ? kind.ToString() : text;
+        }
+
+        /// <summary>The game's budget funding of the estate of a category, 0 to 100. 100 when unknown.</summary>
+        public static float FundingOf(Category category)
+        {
+            try
+            {
+                EstateType? estate = EstateOf(category);
+                return estate.HasValue && Budget._ != null ? Budget._.GetGlobalFunding(estate.Value) : 100f;
+            }
+            catch (System.Exception)
+            {
+                return 100f;
+            }
+        }
+
+        /// <summary>The game's own colour of a category. Null when the game data is not ready.</summary>
+        public static Color? ColorOf(Category category)
+        {
+            EstateType? estate = EstateOf(category);
+            if (!estate.HasValue || LotManager._ == null || LotManager._.estateData == null
+                || (int)estate.Value >= LotManager._.estateData.Length)
+            {
+                return null;
+            }
+
+            Color color = EstateUtils.GetEstateColor(estate.Value);
+            color.a = 1f;
+            return color;
+        }
+
+        private static EstateType? EstateOf(Category category)
+        {
+            return category switch
+            {
+                Category.Education => EstateType.EDU,
+                Category.Health => EstateType.HOS,
+                Category.Security => EstateType.POL,
+                Category.Energy => EstateType.POW,
+                Category.Water => EstateType.WAT,
+                Category.Waste => EstateType.WAS,
+                Category.Parks => EstateType.LEI,
+                Category.Transport => EstateType.TRA,
+                _ => null,
+            };
+        }
+
+        /// <summary>True when the game's label font has the three trend arrows, searching its fallbacks too.</summary>
+        public static bool HasArrowGlyphs()
+        {
+            try
+            {
+                TMPro.TMP_FontAsset font = SGModUIResources._?.label?.font;
+                return font != null && font.HasCharacter('↑', true) && font.HasCharacter('↓', true) && font.HasCharacter('→', true);
+            }
+            catch (System.Exception)
+            {
+                return false;
+            }
+        }
+
+        /// <summary>The game's money text, e.g. "₼1,200". Falls back to a plain number when the game has none.</summary>
+        public static string Money(float value)
+        {
+            try
+            {
+                string text = SG.MetroDollar(value);
+                if (!string.IsNullOrEmpty(text))
+                {
+                    return text;
+                }
+            }
+            catch (System.Exception)
+            {
+                // Fall through to the plain number.
+            }
+            return Mathf.RoundToInt(value).ToString("N0", System.Globalization.CultureInfo.InvariantCulture);
+        }
+
+        /// <summary>The game icon of a category. Parks use the mod's own tree icon.</summary>
+        private static bool loggedCategoryIcons;
+        private static readonly Dictionary<Sprite, Sprite> glyphs = new();
+
+        /// <summary>
+        /// The light figure of a game button sprite, without its dark background: brightness becomes alpha and
+        /// the colour is white, so the panel's tint and the marker colour apply as for the other category icons.
+        /// Read through a render texture, so the game's texture does not need to be readable. Null-safe; falls back to the source.
+        /// </summary>
+        public static Sprite GlyphOf(Sprite source)
+        {
+            if (source == null)
+            {
+                return null;
+            }
+
+            if (glyphs.TryGetValue(source, out Sprite cached))
+            {
+                return cached;
+            }
+
+            Sprite result = source;
+            try
+            {
+                Texture2D src = source.texture;
+                Rect r = source.textureRect;
+                int w = Mathf.RoundToInt(r.width), h = Mathf.RoundToInt(r.height);
+                RenderTexture rt = RenderTexture.GetTemporary(src.width, src.height, 0, RenderTextureFormat.ARGB32);
+                Graphics.Blit(src, rt);
+                RenderTexture previous = RenderTexture.active;
+                RenderTexture.active = rt;
+                var copy = new Texture2D(w, h, TextureFormat.RGBA32, false);
+                copy.ReadPixels(new Rect(r.x, r.y, w, h), 0, 0);
+                copy.Apply();
+                RenderTexture.active = previous;
+                RenderTexture.ReleaseTemporary(rt);
+
+                Color32[] pixels = copy.GetPixels32();
+
+                // The plate around the figure: the average colour of the border. Pixels close to it become transparent.
+                float br = 0f, bgr = 0f, bb = 0f;
+                int border = 0;
+                for (int x = 0; x < w; x++)
+                {
+                    foreach (int y in new[] { 0, h - 1 })
+                    {
+                        Color32 c = pixels[y * w + x];
+                        br += c.r; bgr += c.g; bb += c.b; border++;
+                    }
+                }
+                for (int y = 0; y < h; y++)
+                {
+                    foreach (int x in new[] { 0, w - 1 })
+                    {
+                        Color32 c = pixels[y * w + x];
+                        br += c.r; bgr += c.g; bb += c.b; border++;
+                    }
+                }
+                Color plate = new Color(br / border / 255f, bgr / border / 255f, bb / border / 255f);
+
+                // Alpha from the distance to the plate; the figure keeps its own alpha and is drawn white (the tint colours it).
+                var alpha = new float[pixels.Length];
+                int minX = w, minY = h, maxX = -1, maxY = -1;
+                for (int y = 0; y < h; y++)
+                {
+                    for (int x = 0; x < w; x++)
+                    {
+                        int i = y * w + x;
+                        Color32 c = pixels[i];
+                        float d = Mathf.Max(Mathf.Abs(c.r / 255f - plate.r), Mathf.Max(Mathf.Abs(c.g / 255f - plate.g), Mathf.Abs(c.b / 255f - plate.b)));
+                        alpha[i] = Mathf.SmoothStep(0.10f, 0.28f, d) * (c.a / 255f);
+                        if (alpha[i] > 0.25f)
+                        {
+                            minX = Mathf.Min(minX, x); maxX = Mathf.Max(maxX, x);
+                            minY = Mathf.Min(minY, y); maxY = Mathf.Max(maxY, y);
+                        }
+                    }
+                }
+
+                // Crop to the figure, so it fills its box and is as large as the other icons.
+                if (maxX >= 0)
+                {
+                    int cw = maxX - minX + 1, ch = maxY - minY + 1;
+                    var figure = new Color32[cw * ch];
+                    for (int y = 0; y < ch; y++)
+                    {
+                        for (int x = 0; x < cw; x++)
+                        {
+                            int srcIndex = (y + minY) * w + (x + minX);
+                            float a = alpha[srcIndex];
+                            // The figure keeps its own strong colour (as energy and water do); only the plate is removed.
+                            Color32 own = pixels[srcIndex];
+                            figure[y * cw + x] = new Color32(own.r, own.g, own.b, (byte)Mathf.RoundToInt(a * 255f));
+                        }
+                    }
+                    var cropped = new Texture2D(cw, ch, TextureFormat.RGBA32, false);
+                    cropped.SetPixels32(figure);
+                    cropped.Apply();
+                    result = Sprite.Create(cropped, new Rect(0, 0, cw, ch), new Vector2(0.5f, 0.5f), source.pixelsPerUnit);
+                }
+
+            }
+            catch (Exception e)
+            {
+                Debug.LogWarning("City Advisor: icon figure not read, the game icon is used: " + e.Message);
+            }
+
+            glyphs[source] = result;
+            return result;
+        }
+
+        /// <summary>Folder of the mod's Icons (set by the mod at start). The solid category icons are read from it.</summary>
+        public static string IconsFolder;
+
+        private static readonly Dictionary<Category, Sprite> solidIcons = new();
+
+        /// <summary>
+        /// A solid category icon from the mod's Icons folder (PNG, same loader as icon.png). Loaded once and cached.
+        /// Returns null when the file is missing; the reason is logged once.
+        /// </summary>
+        private static Sprite SolidIcon(Category category, string file)
+        {
+            if (solidIcons.TryGetValue(category, out Sprite cached))
+            {
+                return cached;
+            }
+
+            string path = IconsFolder == null ? null : Path.Combine(IconsFolder, file);
+            Sprite result = null;
+            try
+            {
+                result = path != null && File.Exists(path) ? SGModAPI.LoadSprite(path) : null;
+            }
+            catch (Exception e)
+            {
+                Debug.LogWarning("City Advisor: icon " + file + " not loaded: " + e.Message);
+            }
+
+            Debug.Log("City Advisor: icon " + category + " source = " + (result != null ? path : "missing (" + file + ")"));
+            solidIcons[category] = result;
+            return result;
+        }
+
+        public static Sprite IconFor(Category category)
+        {
+            MainInterface ui = MainInterface._;
+            if (!loggedCategoryIcons && ui != null)
+            {
+                loggedCategoryIcons = true;
+                Debug.Log("City Advisor: category icons: Education, Health and Security = solid PNG in Icons; Energy=powerIcon, Water=waterIcon, Waste=wasteIcon, Transport=Census.spriteBus.");
+            }
+            return category switch
+            {
+                Category.Education => SolidIcon(Category.Education, "education.png"),
+                Category.Health => SolidIcon(Category.Health, "health.png"),
+                Category.Security => SolidIcon(Category.Security, "security.png"),
+                Category.Energy => ui?.powerIcon,
+                Category.Water => ui?.waterIcon,
+                Category.Waste => ui?.wasteIcon,
+                Category.Parks => UiSprites.Tree,
+                Category.Transport => Census._?.spriteBus,
+                _ => null,
+            };
+        }
+    }
+}
