@@ -307,16 +307,18 @@ namespace ServiceFinder.src.UI
             m.StatusColor = StatusColorOf(report);
             m.Ring.color = m.StatusColor;
             // The game's own picture of the building when it has one (white, as drawn); else the category glyph (dark).
-            Sprite native = nativeOf != null ? nativeOf(b.NativeType) : null;
-            if (native != null)
+            // The game's category icon first (cross, cap, shield...). The building's own picture only when there is none.
+            Sprite category = iconOf != null ? iconOf(b.Category) : null;
+            if (category != null)
             {
-                m.Icon.sprite = native;
-                m.Icon.color = Color.white;
+                m.Icon.sprite = category;
+                m.Icon.color = Palette.Dark;
             }
             else
             {
-                m.Icon.sprite = iconOf != null && iconOf(b.Category) != null ? iconOf(b.Category) : UiSprites.Disc;
-                m.Icon.color = Palette.Dark;
+                Sprite native = nativeOf != null ? nativeOf(b.NativeType) : null;
+                m.Icon.sprite = native ?? UiSprites.Disc;
+                m.Icon.color = native != null ? Color.white : Palette.Dark;
             }
             // The badge takes the game's colour of the service type; the glyph is dark on it.
             m.Badge.color = Palette.ForBuilding(b.Category, b.Kind);

@@ -39,10 +39,14 @@
     <ItemGroup>
       <LocFiles Include="Loc\*.json" />
     </ItemGroup>
-    <MakeDir Directories="$(ModFolder);$(ModFolder)\Loc" />
+    <ItemGroup>
+      <IconFiles Include="Icons\*.png" />
+    </ItemGroup>
+    <MakeDir Directories="$(ModFolder);$(ModFolder)\Loc;$(ModFolder)\Icons" />
     <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(ModFolder)" />
     <Copy SourceFiles="icon.png" DestinationFolder="$(ModFolder)" Condition="Exists('icon.png')" />
     <Copy SourceFiles="@(LocFiles)" DestinationFolder="$(ModFolder)\Loc" />
+    <Copy SourceFiles="@(IconFiles)" DestinationFolder="$(ModFolder)\Icons" />
     <Message Importance="High" Text="Deployed to $(ModFolder): code mods load at the next launch." />
   </Target>
 </Project>

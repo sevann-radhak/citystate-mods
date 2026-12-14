@@ -102,6 +102,28 @@ namespace ServiceFinder.src.Game
             }
         }
 
+        /// <summary>
+        /// The game's Escape menu (tabs Graphics, Audio, Controls). Its panel is PlayerSettings.settingsPanelRect
+        /// (public field, found in Assembly-CSharp.dll). "true" when shown, "false" when hidden, "n/a" when the
+        /// settings object or its panel is missing.
+        /// </summary>
+        public static string EscMenuOpen()
+        {
+            try
+            {
+                PlayerSettings settings = PlayerSettings._;
+                if (settings == null || settings.settingsPanelRect == null)
+                {
+                    return "n/a";
+                }
+                return IsShown(settings.settingsPanelRect) ? "true" : "false";
+            }
+            catch (Exception)
+            {
+                return "n/a";
+            }
+        }
+
         /// <summary>A GameObject or Component that is active in the hierarchy and, for a RectTransform, has a size above zero.</summary>
         private static bool IsShown(object value)
         {
@@ -188,6 +210,7 @@ namespace ServiceFinder.src.Game
 
                 return "main=" + (tools.openMainTool != null) + " bottomLeft=" + tools.bottomLeftOpen
                     + " bottomLeftVisible=" + BottomLeftVisible() + " legacyPanel=" + LegacyPanelOpen()
+                    + " escMenu=" + EscMenuOpen()
                     + " overlay=" + tools.overlayOpen + " activeTool=" + (SGModAPI.ActiveTool != null)
                     + " budget=" + BudgetOpen() + " stats=" + StatsOpen();
             }
@@ -217,7 +240,7 @@ namespace ServiceFinder.src.Game
                 // Ignored: this source is unknown after a game update.
             }
 
-            if (BudgetOpen() || StatsOpen() || LegacyPanelOpen() == "true")
+            if (BudgetOpen() || StatsOpen() || LegacyPanelOpen() == "true" || EscMenuOpen() == "true")
             {
                 return true;
             }

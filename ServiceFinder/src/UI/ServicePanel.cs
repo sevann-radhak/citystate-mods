@@ -460,17 +460,18 @@ namespace ServiceFinder.src.UI
             RectTransform r = (RectTransform)bg.transform;
             Color statusColor = Palette.UsageBar(b.IsOpen ? b.Level : UsageLevel.Closed);
             float middle = (height - 6f) / 2f;
-            Sprite picture = host.BuildingIcon(b.Snapshot.NativeType);
-            if (picture != null)
+            // The game's category icon first; the building's own picture only when the category has none.
+            Sprite category = host.IconFor(b.Category);
+            if (category != null)
             {
-                _ = Box(r, 10f, middle - 19f, 38f, 38f, Color.white, null, picture);
+                _ = Box(r, 10f, middle - 19f, 38f, 38f, Palette.IconTint(b.Category), null, category);
             }
             else
             {
-                Sprite category = host.IconFor(b.Category);
-                if (category != null)
+                Sprite picture = host.BuildingIcon(b.Snapshot.NativeType);
+                if (picture != null)
                 {
-                    _ = Box(r, 10f, middle - 19f, 38f, 38f, Palette.IconTint(b.Category), null, category);
+                    _ = Box(r, 10f, middle - 19f, 38f, 38f, Color.white, null, picture);
                 }
                 else
                 {

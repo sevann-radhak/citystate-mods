@@ -242,6 +242,7 @@ namespace ServiceFinder.src
             // Trend arrows: Unicode when the game font has the glyphs (fallbacks included), plain signs otherwise.
             insight.Arrows = GameServices.HasArrowGlyphs() ? InsightTexts.ArrowSet.Unicode : InsightTexts.ArrowSet.Ascii;
             ApplyLanguage();
+            GameServices.IconsFolder = Path.Combine(Folder, "Icons");
             map.Create(OnMarkerClicked, GameServices.IconFor, GameServices.BuildingIcon);
             map.TooltipOf = BuildingTooltip;
             overlay.Create();
