@@ -1,0 +1,9 @@
+<Project>
+  <!-- Shared settings for every mod and test project under mods/.
+       Override any value on the command line, e.g. -p:GameDir="D:\SteamLibrary\steamapps\common\Citystate Metropolis" -->
+  <PropertyGroup>
+    <GameDir Condition="'$(GameDir)' == ''">C:\Program Files (x86)\Steam\steamapps\common\Citystate Metropolis</GameDir>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+  </PropertyGroup>
+</Project>

@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/mods/" />
+  <Folder Name="/mods/CityAdvisor/" />
+  <Folder Name="/mods/CityAdvisor/src/">
+    <Project Path="mods/CityAdvisor/src/CityAdvisor/CityAdvisor.csproj" />
+  </Folder>
+  <Folder Name="/mods/CityAdvisor/tests/">
+    <Project Path="mods/CityAdvisor/tests/CityAdvisor.Tests/CityAdvisor.Tests.csproj" />
+  </Folder>
+</Solution>

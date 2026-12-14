@@ -5,7 +5,7 @@ using System.Text.Json;
 
 namespace CityAdvisor.Tests
 {
-    /// <summary>Finds and reads the Loc folder of the mod (CityAdvisor/Loc next to this project's parent).</summary>
+    /// <summary>Finds and reads the Loc folder of the mod (src/CityAdvisor/Loc under the mod folder).</summary>
     internal static class LocFiles
     {
         public static string Folder()
@@ -13,11 +13,11 @@ namespace CityAdvisor.Tests
             string dir = AppContext.BaseDirectory;
             while (dir != null)
             {
-                string candidate = Path.Combine(dir, "CityAdvisor", "Loc");
+                string candidate = Path.Combine(dir, "src", "CityAdvisor", "Loc");
                 if (Directory.Exists(candidate)) return candidate;
                 dir = Directory.GetParent(dir)?.FullName;
             }
-            throw new DirectoryNotFoundException("CityAdvisor/Loc was not found above " + AppContext.BaseDirectory);
+            throw new DirectoryNotFoundException("src/CityAdvisor/Loc was not found above " + AppContext.BaseDirectory);
         }
 
         /// <summary>Reads one language file into a key → text dictionary. Throws when the JSON is not valid.</summary>

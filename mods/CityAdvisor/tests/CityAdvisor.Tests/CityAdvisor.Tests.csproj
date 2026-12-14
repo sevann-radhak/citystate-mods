@@ -11,7 +11,7 @@
 
   <ItemGroup>
     <!-- The core is compiled from the mod's sources: one code base, no copy. -->
-    <Compile Include="..\CityAdvisor\src\Core\**\*.cs" Link="Core\%(RecursiveDir)%(Filename)%(Extension)" />
+    <Compile Include="..\..\src\CityAdvisor\src\Core\**\*.cs" Link="Core\%(RecursiveDir)%(Filename)%(Extension)" />
   </ItemGroup>
 
   <ItemGroup>
