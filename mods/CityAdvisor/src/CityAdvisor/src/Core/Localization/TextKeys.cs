@@ -15,6 +15,7 @@ namespace CityAdvisor.src.Core.Localization
         public const string PanelShowingAll = Prefix + "panel.showingAll";
         public const string PanelShowing = Prefix + "panel.showing";
         public const string PanelClearFilter = Prefix + "panel.clearFilter";
+        public const string PanelShowMore = Prefix + "panel.showMore";
         public const string PanelKeepFilter = Prefix + "panel.keepFilter";
         public const string PanelKeepFilterTooltip = Prefix + "panel.keepFilterTooltip";
         public const string TabProblems = Prefix + "tab.problems";
@@ -57,6 +58,7 @@ namespace CityAdvisor.src.Core.Localization
         public const string MarkerOn = Prefix + "marker.on";
         public const string MarkerOff = Prefix + "marker.off";
         public const string ToolbarTooltip = Prefix + "toolbar.tooltip";
+        public const string ScanFailedNotice = Prefix + "notice.scanFailed";
         public const string BuildingName = Prefix + "building.name";
         public const string BuildingParkFallback = Prefix + "building.parkFallback";
 
@@ -78,6 +80,10 @@ namespace CityAdvisor.src.Core.Localization
         public const string KindHighSchool = Prefix + "kind.highSchool";
         public const string KindUniversity = Prefix + "kind.university";
         public const string MarkerTooltip = Prefix + "marker.tooltip";
+        public const string MarkerLevelCritical = Prefix + "marker.level.critical";
+        public const string MarkerLevelWarning = Prefix + "marker.level.warning";
+        public const string MarkerLevelWatch = Prefix + "marker.level.watch";
+        public const string MarkerLevelOk = Prefix + "marker.level.ok";
         public const string RingsToggle = Prefix + "rings.toggle";
         public const string RingsTooltip = Prefix + "rings.tooltip";
         public const string DetailServed = Prefix + "detail.served";
@@ -86,7 +92,6 @@ namespace CityAdvisor.src.Core.Localization
         public const string DetailBeyond = Prefix + "detail.beyond";
         public const string DetailBeyondTooltip = Prefix + "detail.beyondTooltip";
         public const string ValueLots = Prefix + "value.lots";
-        public const string NoticeOldFolder = Prefix + "notice.oldFolder";
         public const string DetailCityWide = Prefix + "detail.cityWide";
         public const string DetailMoreLots = Prefix + "detail.moreLots";
         public const string ValueMeters = Prefix + "value.meters";

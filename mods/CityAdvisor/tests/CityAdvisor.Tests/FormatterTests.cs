@@ -29,6 +29,14 @@ namespace CityAdvisor.Tests
         }
 
         [Fact]
+        public void ABrokenTranslationShowsItsTextInsteadOfThrowing()
+        {
+            var source = new TestData.DictionarySource(new Dictionary<string, string> { ["k"] = "Broken {0 text }" });
+            var f = new TextFormatter(source);
+            Assert.Equal("Broken {0 text }", f.Get("k", 2));
+        }
+
+        [Fact]
         public void FillsPlaceholdersInOrder()
         {
             var source = new TestData.DictionarySource(new Dictionary<string, string> { ["k"] = "{0} of {1}" });

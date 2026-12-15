@@ -22,6 +22,7 @@ namespace CityAdvisor.src.Game.Fleet
         };
 
         private static readonly HashSet<FleetKind> logged = new();
+        private static readonly Dictionary<string, FieldInfo> fields = new();
 
         /// <summary>Workers per vehicle of a fleet. Null for buses (no staff rule).</summary>
         public static int? WorkersPerVehicle(FleetKind kind)
@@ -44,8 +45,13 @@ namespace CityAdvisor.src.Game.Fleet
         {
             try
             {
-                const BindingFlags Flags = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Instance;
-                FieldInfo field = typeof(TrafficManager).GetField(name, Flags);
+                // The field is looked up once per name (audit M-08): this runs about 4 times per second.
+                if (!fields.TryGetValue(name, out FieldInfo field))
+                {
+                    const BindingFlags Flags = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Instance;
+                    field = typeof(TrafficManager).GetField(name, Flags);
+                    fields[name] = field;
+                }
                 if (field == null)
                 {
                     return null;

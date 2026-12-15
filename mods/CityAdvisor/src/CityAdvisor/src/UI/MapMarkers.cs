@@ -113,7 +113,73 @@ namespace CityAdvisor.src.UI
             font = SGModUIResources._?.label.font;
             CreateSuggestion();
             CreateHover();
+            CreateBuildingTip();
             CreateFocusLabel();
+        }
+
+        // The building hover card: a short text on what the building has (state, cause, fix). The mod draws it itself:
+        // the markers move with the camera, so the game's tooltip (pointer enter/exit) does not fit them.
+        private RectTransform tipRoot;
+        private Image tipBack;
+        private TMPro.TextMeshProUGUI tipText;
+        private Marker tipMarker;
+        private const float TipMaxWidth = 900f;
+        private const float TipPadding = 22f;
+
+        private void CreateBuildingTip()
+        {
+            GameObject go = new("CA Building Tip", typeof(RectTransform));
+            go.transform.SetParent(canvasRect, false);
+            tipRoot = (RectTransform)go.transform;
+            tipRoot.anchorMin = tipRoot.anchorMax = new Vector2(0.5f, 0.5f);
+            tipRoot.pivot = new Vector2(0f, 0f);
+            tipBack = Img(tipRoot, null, Palette.Pill, TipMaxWidth, 100f);
+            tipBack.rectTransform.pivot = new Vector2(0f, 0f);
+            tipBack.rectTransform.anchoredPosition = Vector2.zero;
+            tipText = MarkerText(tipRoot, 0f, 0f, TipMaxWidth - (2f * TipPadding), 100f, 32, TMPro.TextAlignmentOptions.TopLeft);
+            tipText.rectTransform.pivot = new Vector2(0f, 0f);
+            tipText.enableWordWrapping = true;
+            tipText.overflowMode = TMPro.TextOverflowModes.Overflow;
+            tipText.lineSpacing = 4f;
+            tipRoot.gameObject.SetActive(false);
+        }
+
+        /// <summary>Shows the hover card of the marker under the mouse, or hides it.</summary>
+        private void UpdateBuildingTip(Marker over, Rect rect)
+        {
+            if (tipRoot == null)
+            {
+                return;
+            }
+            bool show = over != null && !string.IsNullOrEmpty(over.TipText);
+            if (tipRoot.gameObject.activeSelf != show)
+            {
+                tipRoot.gameObject.SetActive(show);
+            }
+            if (!show)
+            {
+                tipMarker = null;
+                return;
+            }
+
+            if (over != tipMarker || tipText.text != over.TipText)
+            {
+                tipMarker = over;
+                tipText.text = over.TipText;
+                Vector2 size = tipText.GetPreferredValues(over.TipText, TipMaxWidth - (2f * TipPadding), 0f);
+                float w = Mathf.Min(size.x, TipMaxWidth - (2f * TipPadding));
+                tipText.rectTransform.sizeDelta = new Vector2(w, size.y);
+                tipText.rectTransform.anchoredPosition = new Vector2(TipPadding, TipPadding);
+                tipBack.rectTransform.sizeDelta = new Vector2(w + (2f * TipPadding), size.y + (2f * TipPadding));
+            }
+
+            // Above and to the right of the badge; kept inside the screen.
+            Vector2 box = tipBack.rectTransform.sizeDelta;
+            Vector2 at = over.Root.anchoredPosition + new Vector2(60f * over.Root.localScale.x, 40f * over.Root.localScale.y);
+            at.x = Mathf.Clamp(at.x, rect.xMin + 8f, rect.xMax - box.x - 8f);
+            at.y = Mathf.Clamp(at.y, rect.yMin + 8f, rect.yMax - box.y - 8f);
+            tipRoot.anchoredPosition = at;
+            tipRoot.SetAsLastSibling();
         }
 
         // A small text near the mouse for map layers without markers (nature of a home). One at a time.
@@ -320,6 +386,7 @@ namespace CityAdvisor.src.UI
             {
                 return;
             }
+            UpdateBuildingTip(null, default);   // Shown again at the next frame if the mouse is still on a marker
 
             foreach (BuildingReport report in buildings)
             {
@@ -416,6 +483,9 @@ namespace CityAdvisor.src.UI
                 }
             }
 
+            bool mouseIn = ToCanvas(Input.mousePosition, out Vector2 mouse);
+            Marker over = null;
+            float overDistance = float.MaxValue;
             for (int i = 0; i < activeCount; i++)
             {
                 Marker m = pool[i];
@@ -450,6 +520,17 @@ namespace CityAdvisor.src.UI
 
                 m.Root.localScale = new Vector3(scale, scale, 1f);
 
+                // The badge under the mouse (radius 50 at full size). The nearest one wins.
+                if (mouseIn)
+                {
+                    float d = (mouse - local).magnitude;
+                    if (d < 50f * scale && d < overDistance)
+                    {
+                        over = m;
+                        overDistance = d;
+                    }
+                }
+
                 bool labels = showLabels && screen.z < LabelMaxDistance;
                 if (m.Label.activeSelf != labels)
                 {
@@ -463,6 +544,7 @@ namespace CityAdvisor.src.UI
                     m.Pulse.color = new Color(c.r, c.g, c.b, 1f - phase);
                 }
             }
+            UpdateBuildingTip(over, rect);
         }
 
         private void CreateSuggestion()
@@ -518,12 +600,7 @@ namespace CityAdvisor.src.UI
             m.Level.gameObject.SetActive(withLevel);
             m.Icon.rectTransform.anchoredPosition = new Vector2(0f, withLevel ? IconLiftWithLevel : 0f);
             m.Icon.rectTransform.sizeDelta = Vector2.one * (withLevel ? IconSizeWithLevel : IconSize);
-            string tip = TooltipOf?.Invoke(report);
-            if (tip != null && tip != m.TipText)
-            {
-                m.TipText = tip;
-                SGModUIResources.SetTooltip(m.Badge, tip);
-            }
+            m.TipText = TooltipOf?.Invoke(report);
             m.Name.text = texts.BuildingName(report);
             m.Chip.color = m.StatusColor;
             m.ChipText.text = texts.Chip(report);
@@ -546,7 +623,7 @@ namespace CityAdvisor.src.UI
             }
         }
 
-        private static Color StatusColorOf(BuildingReport report)
+        internal static Color StatusColorOf(BuildingReport report)
         {
             return !report.IsOpen ? Palette.Grey : report.Diagnosis.Severity == Severity.Critical ? Palette.Red : Palette.ForUsage(report.Level);
         }

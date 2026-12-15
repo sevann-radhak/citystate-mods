@@ -4,7 +4,6 @@ using CityAdvisor.src.Core.Coverage;
 using CityAdvisor.src.Core.Domain;
 using CityAdvisor.src.Core.Fleet;
 using CityAdvisor.src.Core.Localization;
-using CityAdvisor.src.Core.Migration;
 using CityAdvisor.src.Core.Rules;
 using CityAdvisor.src.Core.Transit;
 using CityAdvisor.src.Game;
@@ -46,6 +45,7 @@ namespace CityAdvisor.src
             public bool showLowNature = true;       // v5: homes with nature below 50 (gold) or 35 (red)
             public float textScale;                 // Size of the panel texts, 0.8 .. 1.5. 0 = default 1 (files before this field).
             public List<FleetLayerSettings> fleetLayers = new();   // v6: vehicles on the map, per fleet
+            public bool diagnostics;                // Developer log lines and self-checks. Off by default; set in settings.json.
         }
 
         private const int SettingsSchema = 7;
@@ -72,8 +72,6 @@ namespace CityAdvisor.src
         private readonly NetworkHistory networkHistory = new();   // Monthly network loads, for the "critical soon" forecast
         private readonly IReadOnlyList<IAdvisor> advisors = new IAdvisor[] { new ServicesAdvisor() };
         private IReadOnlyList<Advice> advice = new Advice[0];
-        private string oldModId;         // Id of this mod under its old name, if it was installed. Null = never.
-        private bool oldModInstalled;    // Its folder is still there: the game loads two copies
         private readonly MapMarkers map = new();
         private readonly ServicePanel panel = new();
         private readonly CoverageOverlay overlay = new();
@@ -181,7 +179,7 @@ namespace CityAdvisor.src
             Redraw();
         }
         IReadOnlyList<Advice> IPanelHost.Advice => advice;
-        string IPanelHost.Notice => oldModInstalled ? formatter.Get(TextKeys.NoticeOldFolder, LegacyData.OldFolderName) : null;
+        string IPanelHost.Notice => null;   // No notice today; the panel keeps a place for one
         ViewFilter IPanelHost.View => CurrentView();
         IReadOnlyCollection<Category> IPanelHost.Filter => filter;
         bool IPanelHost.KeepsFilter => settings.keepFilter;
@@ -300,7 +298,7 @@ namespace CityAdvisor.src
         public override void OnLoad()
         {
             Instance = this;
-            MigrateSettings();
+            Log("City Advisor " + typeof(CityAdvisorMod).Assembly.GetName().Version.ToString(3) + " loaded.");
             settings = SGModSettings.Load<Settings>(this);
             if (settings == null || settings.schema < 2)
             {
@@ -392,8 +390,12 @@ namespace CityAdvisor.src
             SGModAPI.PassCompleted += () => dirty = true;
             SGModAPI.LotBuilt += _ => dirty = true;
             SGModAPI.LotRemoved += _ => dirty = true;
+            // Road edits can move a bus route: its cached shape is sampled again at the next scan.
+            SGModAPI.RoadNetworkChanged += () => { foreach (ITransitSource source in transitSources) { source.Invalidate(); } dirty = true; };
             // A new month: one history sample per building at the next scan.
             SGModAPI.MonthStarted += () => { monthDue = true; dirty = true; };
+            // Escape: the mod clears its selection first; the game opens its menu only when the mod used nothing.
+            SGModAPI.EscapeHandlers.Add(() => Instance != null && Instance.ConsumeEscape());
         }
 
         public override void OnSceneReady()
@@ -433,10 +435,6 @@ namespace CityAdvisor.src
 
         public override void OnCityReady(bool loadedFromSave)
         {
-            if (loadedFromSave)
-            {
-                MigrateHistory();
-            }
             cityReady = true;
             dirty = true;
         }
@@ -455,6 +453,10 @@ namespace CityAdvisor.src
             layers.Destroy();
             transitLines = new TransitLine[0];
             natureSources = new NatureSource[0];
+            foreach (ITransitSource source in transitSources)
+            {
+                source.Invalidate();
+            }
             transitShown = false;
             natureShown = false;
             highlightLine = -1;
@@ -469,51 +471,16 @@ namespace CityAdvisor.src
             catchmentHidden = false;
             busy = false;
             uiHidden = false;
+            // The next city starts clean: F6 before its first scan must not draw the old city (audit B-01).
+            report = Empty();
+            advice = new Advice[0];
+            dirty = true;
+            scanFailures = 0;
+            scanPause = ScanPause;
             // The history is kept until the scene unloads: a save loaded before the scene is ready keeps it.
             history.Clear();
             networkHistory.Clear();
             fleetIdle.Clear();
-        }
-
-        /// <summary>
-        /// One time, at load: takes the settings of the mod's old name when this one has none. Also finds out if
-        /// the old folder is still installed.
-        /// </summary>
-        private void MigrateSettings()
-        {
-            try
-            {
-                string mods = Path.Combine(Application.persistentDataPath, "Mods");
-                oldModId = LegacyData.FindOldId(mods, SettingsFolder);
-                bool copied = LegacyData.CopySettings(SettingsFolder, oldModId);
-                LogWarning("Migration: old id=" + (oldModId ?? "none") + " settings copied=" + copied);
-
-                oldModInstalled = LegacyData.OldModInstalled(mods);
-                if (oldModInstalled)
-                {
-                    LogWarning("Old folder found: " + Path.Combine(mods, LegacyData.OldFolderName) + ". Delete it to avoid two copies.");
-                }
-            }
-            catch (Exception e) { LogError("Migration failed: " + e.Message); }
-        }
-
-        /// <summary>
-        /// Reads the city's usage history saved under the mod's old name. The game calls OnLoadData only when the
-        /// city already has data of this mod, so a city from before the rename is read here.
-        /// </summary>
-        private void MigrateHistory()
-        {
-            try
-            {
-                string save = DataManager._ != null ? DataManager._.saveFolder : null;
-                string folder = LegacyData.OldCityFolder(save, LegacyData.IdOf(SettingsFolder), oldModId, HistoryStore.FileName);
-                if (folder != null && history.Count == 0)
-                {
-                    HistoryStore.Load(folder, history);
-                    LogWarning("Migration: history read from the old name, buildings=" + history.Count);
-                }
-            }
-            catch (Exception e) { LogError("History not migrated: " + e.Message); }
         }
 
         /// <summary>Saves the usage history with the city.</summary>
@@ -562,7 +529,8 @@ namespace CityAdvisor.src
                 return;
             }
 
-            bool nowBusy = Game.GameBusy.IsBusy();
+            // A game tool or menu, or the game UI hidden by the player (key U): the mod hides too.
+            bool nowBusy = Game.GameBusy.IsBusy() || Game.GameBusy.GameUiHidden();
             if (nowBusy != busy)
             {
                 busy = nowBusy;
@@ -582,23 +550,10 @@ namespace CityAdvisor.src
                 RedrawOverlay();
             }
 
-            // Escape or right click: first closes the open plan, then the vehicle card (its follow stops), then clears
-            // the selection (its area and rings go with it).
-            if ((activePlan != null || follow.HasVehicle || !selection.IsEmpty) && !busy && GameBusy.ClearRequested())
+            // Right click on the map: same steps as Escape (see ConsumeEscape).
+            if (GameBusy.ClearRequested())
             {
-                if (activePlan != null)
-                {
-                    ClosePlan();
-                    Redraw();
-                }
-                else if (follow.HasVehicle)
-                {
-                    ClearVehicle();
-                }
-                else
-                {
-                    ClearSelection();
-                }
+                _ = ClearOneStep();
             }
 
             if (markersKey.Down)
@@ -610,14 +565,112 @@ namespace CityAdvisor.src
                 TogglePanel();
             }
 
-            // At most one scan every 2 s: the scan reads all lots once.
-            if (dirty && Time.realtimeSinceStartup - lastScan > 2f)
+            // At most one scan every 2 s: the scan reads all lots once. A failed scan does not stop the keys
+            // or the panel; the next one is tried after a longer pause.
+            // With nothing of the mod on screen (panel closed, F6 off) a scan only keeps the badge current: every 10 s.
+            bool onScreen = (panel.IsOpen && panel.IsVisible) || settings.showMarkers;
+            float pause = Mathf.Max(scanPause, onScreen ? ScanPause : IdleScanPause);
+            if (dirty && Time.realtimeSinceStartup - lastScan > pause)
             {
                 dirty = false;
                 lastScan = Time.realtimeSinceStartup;
-                Scan();
+                try
+                {
+                    System.Diagnostics.Stopwatch clock = settings.diagnostics ? System.Diagnostics.Stopwatch.StartNew() : null;
+                    long heapBefore = clock != null ? GC.GetTotalMemory(false) : 0L;
+                    Scan();
+                    double scanMs = clock != null ? clock.Elapsed.TotalMilliseconds : 0d;
+                    Redraw();
+                    if (clock != null)
+                    {
+                        LogScanTime(scanMs, clock.Elapsed.TotalMilliseconds - scanMs, GC.GetTotalMemory(false) - heapBefore, onScreen);
+                    }
+                    scanFailures = 0;
+                    scanPause = ScanPause;
+                }
+                catch (Exception e)
+                {
+                    scanFailures++;
+                    scanPause = Mathf.Min(ScanPause * (1 << Mathf.Min(scanFailures, 4)), 30f);
+                    dirty = true;   // Try again after the pause
+                    if (scanFailures <= 3)
+                    {
+                        LogError("Scan failed (" + scanFailures + "): " + e);
+                    }
+                    if (scanFailures == 3)
+                    {
+                        NotifySafe(formatter.Get(TextKeys.ScanFailedNotice));
+                    }
+                }
+            }
+        }
+
+        private const float ScanPause = 2f;
+        private const float IdleScanPause = 10f;
+        private int lastPopulation;
+        private float scanPause = ScanPause;
+        private int scanFailures;
+
+        /// <summary>Escape, from SGModAPI.EscapeHandlers: true when the mod used the key, so the game does not
+        /// also pause and open its menu.</summary>
+        internal bool ConsumeEscape()
+        {
+            return cityReady && ClearOneStep();
+        }
+
+        /// <summary>Escape or right click: first closes the open plan, then the vehicle card (its follow stops),
+        /// then clears the selection (its area and rings go with it). False when there was nothing to clear.</summary>
+        private bool ClearOneStep()
+        {
+            if (busy || (activePlan == null && !follow.HasVehicle && selection.IsEmpty))
+            {
+                return false;
+            }
+            if (activePlan != null)
+            {
+                ClosePlan();
                 Redraw();
             }
+            else if (follow.HasVehicle)
+            {
+                ClearVehicle();
+            }
+            else
+            {
+                ClearSelection();
+            }
+            return true;
+        }
+
+        /// <summary>
+        /// Diagnostics only: one line per scan with its cost, for performance logs of long sessions.
+        /// "Scan: 41.2 ms + redraw 6.1 ms, alloc 3.4 MB, lots 9120, buildings 310, homes 7400, at risk 120, advice 9,
+        /// lines 12, panel on, fps 48".
+        /// </summary>
+        private void LogScanTime(double scanMs, double redrawMs, long allocated, bool onScreen)
+        {
+            System.Globalization.CultureInfo inv = System.Globalization.CultureInfo.InvariantCulture;
+            int lots = LotManager.lots != null ? LotManager.lots.Length : 0;
+            float fps = Time.smoothDeltaTime > 0f ? 1f / Time.smoothDeltaTime : 0f;
+            Diag("Scan: " + scanMs.ToString("0.0", inv) + " ms + redraw " + redrawMs.ToString("0.0", inv) + " ms"
+                + ", alloc " + (allocated / 1048576d).ToString("0.0", inv) + " MB"
+                + ", lots " + lots + ", buildings " + report.Buildings.Count + ", population " + lastPopulation
+                + ", at risk " + report.Health.Homes.Count + ", advice " + advice.Count + ", lines " + transitLines.Count
+                + ", on screen " + onScreen + ", fps " + fps.ToString("0", inv));
+        }
+
+        /// <summary>A developer log line: written only with "diagnostics": true in settings.json.</summary>
+        private void Diag(string text)
+        {
+            if (settings != null && settings.diagnostics)
+            {
+                Log(text);
+            }
+        }
+
+        private static void NotifySafe(string text)
+        {
+            try { SGModAPI.Notify(text, 6f); } catch (Exception) { }
         }
 
         /// <summary>F6: shows or hides the markers. No toast. ON always shows them: scan now if needed, and show the map.</summary>
@@ -627,9 +680,12 @@ namespace CityAdvisor.src
             catchmentHidden = !settings.showMarkers;
             if (settings.showMarkers)
             {
-                if (report.Buildings.Count == 0)
+                if (report.Buildings.Count == 0 || dirty)
                 {
-                    Scan();   // Ignores the 2 s throttle once: the last scan may have been before the city was ready
+                    // Ignores the throttle once: the last scan may be old (idle pace) or before the city was ready.
+                    dirty = false;
+                    lastScan = Time.realtimeSinceStartup;
+                    Scan();
                 }
                 uiHidden = false;   // The player asked for the markers: a hidden map is shown again
                 map.SetHidden(false);
@@ -644,7 +700,7 @@ namespace CityAdvisor.src
             }
             Changed();
             // After the redraw, so the numbers are the ones on the map now.
-            LogWarning("F6: markers=" + settings.showMarkers + " buildings=" + report.Buildings.Count
+            Diag("F6: markers=" + settings.showMarkers + " buildings=" + report.Buildings.Count
                 + " shown=" + map.ActiveCount + " rings=" + overlay.RingCount + " plan=" + (activePlan != null)
                 + " transit=" + transitShown + " nature=" + natureShown + " health=" + healthShown
                 + " hidden=" + uiHidden + " busy=" + GameBusy.Describe());
@@ -1019,7 +1075,7 @@ namespace CityAdvisor.src
                 LogError("Vehicles not read: " + e.Message);
                 if (positionCheck.Fail(Time.unscaledTime))
                 {
-                    LogWarning("Vehicle position check: FAILED after a read error, markers hidden. Retry in "
+                    Diag("Vehicle position check: FAILED after a read error, markers hidden. Retry in "
                         + VehiclePositionCheck.RetrySeconds.ToString("0", System.Globalization.CultureInfo.InvariantCulture) + " s.");
                 }
             }
@@ -1051,6 +1107,11 @@ namespace CityAdvisor.src
         /// </summary>
         private void LogBuses()
         {
+            if (!settings.diagnostics)
+            {
+                return;
+            }
+
             List<VehicleSnapshot> buses = vehicles.Where(v => v.Kind == FleetKind.Bus && v.OnRoad).Take(12).ToList();
             if (buses.Count == 0 || Time.unscaledTime - busesLoggedAt < 30f)
             {
@@ -1067,7 +1128,7 @@ namespace CityAdvisor.src
 
             busesLogged = shape;
             busesLoggedAt = Time.unscaledTime;
-            LogWarning("Buses (lines " + string.Join(",", linesById.Keys) + "): " + text);
+            Diag("Buses (lines " + string.Join(",", linesById.Keys) + "): " + text);
         }
 
         private float lastFleetRefresh = -100f;
@@ -1081,6 +1142,11 @@ namespace CityAdvisor.src
         /// </summary>
         private void CheckPositions()
         {
+            if (!settings.diagnostics)
+            {
+                return;   // A developer self-check: it reads every road (SPEC audit M-05)
+            }
+
             float now = Time.unscaledTime;
             if (!positionCheck.Due(now))
             {
@@ -1104,7 +1170,7 @@ namespace CityAdvisor.src
             {
                 if (positionCheck.Fail(now))
                 {
-                    LogWarning("Vehicle position check: FAILED, markers hidden. No road shapes were read (RoadManager.allRoads)." + retry);
+                    Diag("Vehicle position check: FAILED, markers hidden. No road shapes were read (RoadManager.allRoads)." + retry);
                 }
                 return;
             }
@@ -1121,7 +1187,7 @@ namespace CityAdvisor.src
             string result = passes
                 ? (before == PositionCheckState.Failed ? "passed on retry, markers shown again" : "passed")
                 : "FAILED, markers hidden (lanePosition is not on the roads)." + retry;
-            LogWarning("Vehicle position check: " + result
+            Diag("Vehicle position check: " + result
                 + " median=" + median.Value.ToString("0.0", inv) + " m beyond the road edge (limit "
                 + VehiclePositionCheck.MaxMedianMeters.ToString("0", inv) + " m)"
                 + " vehicles=" + vehicles.Count + " samples=" + samples + " skipped=" + fleetReader.Skipped + " roads=" + roads.Count
@@ -1146,6 +1212,11 @@ namespace CityAdvisor.src
         /// <summary>Once, after 400 frames with vehicle markers: the time of the read and of the drawing.</summary>
         private void LogFrameTime()
         {
+            if (!settings.diagnostics)
+            {
+                return;
+            }
+
             if (frameTimeLogged || drawCount < 400 || readCount == 0)
             {
                 return;
@@ -1155,7 +1226,7 @@ namespace CityAdvisor.src
             System.Globalization.CultureInfo inv = System.Globalization.CultureInfo.InvariantCulture;
             double readAvg = readMs / readCount, drawAvg = drawMs / drawCount;
             // A read happens at most 4 times per second: its share of one frame is about read / frames per read.
-            LogWarning("Vehicle frame time: read avg=" + readAvg.ToString("0.000", inv) + " ms max=" + readMaxMs.ToString("0.000", inv)
+            Diag("Vehicle frame time: read avg=" + readAvg.ToString("0.000", inv) + " ms max=" + readMaxMs.ToString("0.000", inv)
                 + " ms (" + readCount + " reads), draw avg=" + drawAvg.ToString("0.000", inv) + " ms max=" + drawMaxMs.ToString("0.000", inv)
                 + " ms per frame (" + drawCount + " frames), read + draw=" + (readAvg + drawAvg).ToString("0.000", inv) + " ms"
                 + (readAvg + drawAvg < 1.0 ? " (under 1 ms)" : " (OVER 1 ms)")
@@ -1368,7 +1439,7 @@ namespace CityAdvisor.src
             if (routeId != routeLoggedKey)
             {
                 routeLoggedKey = routeId;
-                LogWarning("Route: agent " + v.AgentIndex + " " + v.Kind + " " + how + RouteCheck(v, at, points));
+                Diag("Route: agent " + v.AgentIndex + " " + v.Kind + " " + how + RouteCheck(v, at, points));
             }
             if (points.Count < 2)
             {
@@ -1639,7 +1710,7 @@ namespace CityAdvisor.src
             string drawn = overlay.TakeDrawLog();
             if (drawn != null)
             {
-                LogWarning(drawn);
+                Diag(drawn);
             }
         }
 
@@ -1677,6 +1748,7 @@ namespace CityAdvisor.src
         private void Scan()
         {
             CityState city = reader.ReadCity();
+            lastPopulation = city.Population ?? 0;
             IReadOnlyList<BuildingSnapshot> snapshots = reader.ReadBuildings();
             if (monthDue)
             {
@@ -1914,7 +1986,7 @@ namespace CityAdvisor.src
                 if (shown.Count != ringsLogged)
                 {
                     ringsLogged = shown.Count;
-                    LogWarning("Rings: fill=" + settings.ringOpacity.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture)
+                    Diag("Rings: fill=" + settings.ringOpacity.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture)
                         + " edge=" + overlay.EdgeOpacity.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture)
                         + " buildings=" + shown.Count);
                 }
@@ -1961,10 +2033,39 @@ namespace CityAdvisor.src
         }
 
         /// <summary>Marker tooltip: name, usage, status and the first fix sentence.</summary>
+        /// <summary>
+        /// The hover card of a building marker, short: name, level and usage; then what is wrong (status and cause);
+        /// then the fix, when there is one. Example: "Secondary #3  Critical · 123 %" / "Over capacity: 1,616 users
+        /// for 1,319 places (123 %)." / "Fix: Use EXPAND in the inspector."
+        /// </summary>
         private string BuildingTooltip(BuildingReport b)
         {
-            return formatter.Get(TextKeys.MarkerTooltip, texts.BuildingName(b), Rounding.Whole(b.Usage * 100f),
-                texts.Status(b.Diagnosis), texts.Fix(b.Diagnosis));
+            Diagnosis d = b.Diagnosis;
+            string colour = ColorUtility.ToHtmlStringRGB(MapMarkers.StatusColorOf(b));
+            string head = "<b>" + texts.BuildingName(b) + "</b>   <color=#" + colour + "><b>";
+            if (!b.IsOpen)
+            {
+                head += formatter.Get(TextKeys.ValueNoService) + "</b></color>";
+            }
+            else
+            {
+                string level = d.Severity switch
+                {
+                    Severity.Critical => formatter.Get(TextKeys.MarkerLevelCritical),
+                    Severity.Warning => formatter.Get(TextKeys.MarkerLevelWarning),
+                    Severity.Watch => formatter.Get(TextKeys.MarkerLevelWatch),
+                    _ => formatter.Get(TextKeys.MarkerLevelOk),
+                };
+                head += level + "</b></color> · " + texts.Chip(b);
+            }
+
+            string status = texts.Status(d);
+            string cause = texts.Cause(d);
+            string what = string.IsNullOrEmpty(cause) ? status : status + ": " + cause;
+            string fix = texts.Fix(d);
+            return string.IsNullOrEmpty(fix)
+                ? head + "\n" + what
+                : head + "\n" + what + "\n<color=#9FC9C3>" + formatter.Get(TextKeys.DetailSolution) + "</color> " + fix;
         }
 
         /// <summary>A saved text size, or the default for 0 (files from before the field).</summary>
@@ -2033,7 +2134,7 @@ namespace CityAdvisor.src
             }
 
             // Diagnostic for the language bug: one line per apply, so the log shows which source was used.
-            LogWarning("Language: mod=" + (language ?? "(game)") + " game=" + (GameTextSource.CurrentLanguage ?? "?")
+            Diag("Language: mod=" + (language ?? "(game)") + " game=" + (GameTextSource.CurrentLanguage ?? "?")
                 + " file=" + (file != null ? file.Path : "-") + " exists=" + (file != null && file.FileExists)
                 + " entries=" + (file != null ? file.Count : 0)
                 + " gameCopy=" + (file != null && file.UsedGameCopy)
@@ -2095,10 +2196,20 @@ namespace CityAdvisor.src
         private bool markersFailed;
         private bool ringsFailed;
 
+        private int tickErrors;
+
+        // An error never stops the runner: the keys and the panel must keep working. Only the first errors are logged.
         private void Update()
         {
             try { CityAdvisorMod.Instance?.Tick(); }
-            catch (Exception e) { CityAdvisorMod.Instance?.LogError(e.ToString()); enabled = false; }
+            catch (Exception e)
+            {
+                tickErrors++;
+                if (tickErrors <= 3)
+                {
+                    CityAdvisorMod.Instance?.LogError("Tick failed (" + tickErrors + "): " + e);
+                }
+            }
         }
 
         private void LateUpdate()

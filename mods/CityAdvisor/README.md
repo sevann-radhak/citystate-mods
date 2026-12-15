@@ -2,7 +2,7 @@
 
 A read-only advisor for Citystate Metropolis. It shows public services, explains problems, and proposes where to build next. It never changes the city.
 
-**Version:** 8.8.1 (in test) · **Languages:** 14 · **Tests:** 478
+**Version:** 1.0.0 · **Languages:** 14 · **Tests:** 474 · **License:** MIT
 
 ## Features
 
@@ -29,7 +29,8 @@ A read-only advisor for Citystate Metropolis. It shows public services, explains
 | F9 | Open or close the panel |
 | F6 | Show or hide everything the mod draws on the map. On again: only what the filters and "Keep filter" give. The panel button "Show/Hide (F6)" does the same |
 
-The panel and markers hide while another game menu is open.
+The panel and markers hide while another game menu is open, and when the game UI is hidden (U).
+Escape and right click clear the mod's selection first; with nothing to clear, Escape opens the game menu as usual.
 
 ## Build and deploy (Windows)
 
@@ -41,6 +42,16 @@ dotnet build -c Release -p:Deploy=true
 Output goes to `%USERPROFILE%\AppData\LocalLow\Andy Sztark\Citystate Metropolis\Mods\City Advisor`.
 Restart the game after each deploy. For another Steam library, add `-p:GameDir="D:\...\Citystate Metropolis"`.
 
+The deploy copies the DLL, `icon.png`, `preview.png` (Workshop picture), `Loc/` and `Icons/`. It copies `mod.json` only
+when the mod folder has none, or with `-p:DeployModJson=true`. Its `id` must never change: settings and city data use it.
+The game writes `workshopId` into the installed `mod.json` at the first Publish: copy that value back into the repo
+before you deploy `mod.json` again. The master picture is `Art/icon-source.png` (not deployed).
+
+## Diagnostics
+
+Developer log lines and self-checks are off. To turn them on, set `"diagnostics": true` in the mod's
+`settings.json` (folder `ModSettings/<mod id>`) and restart the game.
+
 ## Test
 
 ```
@@ -48,7 +59,7 @@ cd mods\CityAdvisor\tests\CityAdvisor.Tests
 dotnet test
 ```
 
-Tests need no game files. They cover rules, filters, balance, planning, migration, and every `Loc/*.json` file.
+Tests need no game files. They cover rules, filters, balance, planning, and every `Loc/*.json` file.
 
 ## Layout
 
@@ -66,10 +77,6 @@ mods/CityAdvisor/
 │   └── Icons/
 └── tests/CityAdvisor.Tests/
 ```
-
-## Upgrading from Service Finder
-
-Delete `Mods\Service Finder` by hand, so the game loads one copy. The mod copies the old settings and usage history on first start, and deletes nothing.
 
 ## Adding a language
 
@@ -91,4 +98,4 @@ The route of a vehicle is the game's own route: `allPaths[workPathIndex]` while 
 
 ## License
 
-To be decided.
+MIT. See [LICENSE](../../LICENSE).

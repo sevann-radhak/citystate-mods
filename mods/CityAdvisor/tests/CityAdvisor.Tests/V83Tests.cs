@@ -255,6 +255,25 @@ namespace CityAdvisor.Tests
         }
 
         [Fact]
+        public void TheWorstHomesAreFastInALargeCity()
+        {
+            // Audit C-01: Worst was O(H²). 20 000 homes at risk must take well under a second.
+            var homes = new List<HomeHealthInput>();
+            for (int i = 0; i < 20000; i++)
+            {
+                homes.Add(i % 2 == 0 ? Home(i, 10f, 20f, 30f, 40f, 40f) : Home(i, 40f, 45f, 40f, 50f, 50f));
+            }
+            HealthOutlook o = HomeHealth.Evaluate(homes, 60000);
+            var clock = System.Diagnostics.Stopwatch.StartNew();
+            int worst = o.Worst.Count + o.Worst.Count;
+            Severity level = o.Level;
+            clock.Stop();
+            Assert.True(worst > 0);
+            Assert.Equal(Severity.Critical, level);
+            Assert.True(clock.ElapsedMilliseconds < 200, "Worst took " + clock.ElapsedMilliseconds + " ms");
+        }
+
+        [Fact]
         public void TheHealthCardCountsTheHomesAtRisk()
         {
             CityState city = new()

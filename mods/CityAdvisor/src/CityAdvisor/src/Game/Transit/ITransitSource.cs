@@ -13,5 +13,8 @@ namespace CityAdvisor.src.Game.Transit
 
         /// <summary>The lines with shape, stops, colour and the game's numbers. Called once per scan.</summary>
         IReadOnlyList<TransitLine> ReadLines();
+
+        /// <summary>Drops any cached shape: the road network changed, or a new city loads.</summary>
+        void Invalidate();
     }
 }

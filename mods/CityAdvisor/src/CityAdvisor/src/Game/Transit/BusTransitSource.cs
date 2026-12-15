@@ -20,6 +20,24 @@ namespace CityAdvisor.src.Game.Transit
 
         public TransitMode Mode => TransitMode.Bus;
 
+        // Caches (audit A-01/M-08): the route shape and the stops are sampled again only when they change.
+        // The numbers of a line (users, vehicles) are read fresh at every scan: they are cheap.
+        private readonly Dictionary<int, CachedLine> lineCache = new();
+        private Dictionary<int, List<MapPoint>> stopCache;
+        private int stopSignature;
+
+        public void Invalidate()
+        {
+            lineCache.Clear();
+            stopCache = null;
+        }
+
+        private sealed class CachedLine
+        {
+            public int Signature;
+            public List<MapPoint> Points;
+        }
+
         public IReadOnlyList<TransitLine> ReadLines()
         {
             List<TransitLine> result = new();
@@ -50,7 +68,7 @@ namespace CityAdvisor.src.Game.Transit
                 }
             }
             IReadOnlyDictionary<int, TransitLineStats> stats = TransitLineStats.Match(ids, raw);
-            Dictionary<int, List<MapPoint>> stops = ReadStops();
+            Dictionary<int, List<MapPoint>> stops = CachedStops();
             Color[] colours = tm.agentTypes != null && tm.agentTypes.Length > BusAgentType ? tm.agentTypes[BusAgentType]?.colorTypes : null;
 
             for (int i = 0; i < ids.Count; i++)
@@ -70,12 +88,92 @@ namespace CityAdvisor.src.Game.Transit
                     R = colour.r,
                     G = colour.g,
                     B = colour.b,
-                    Points = LinePoints(paths[id]),
+                    Points = CachedPoints(id, paths[id]),
                     Stops = stops.TryGetValue(id, out List<MapPoint> s) ? s : new List<MapPoint>(),
                     Stats = stats.TryGetValue(id, out TransitLineStats st) ? st : null,
                 });
             }
+            if (lineCache.Count > ids.Count * 2 + 8)
+            {
+                // Lines were removed: drop their shapes.
+                HashSet<int> alive = new(ids);
+                List<int> gone = new();
+                foreach (int key in lineCache.Keys)
+                {
+                    if (!alive.Contains(key)) { gone.Add(key); }
+                }
+                foreach (int key in gone) { _ = lineCache.Remove(key); }
+            }
             return result;
+        }
+
+        /// <summary>The route points of a line, sampled again only when its path changed.</summary>
+        private List<MapPoint> CachedPoints(int id, Vector2Int[] path)
+        {
+            int signature = PathSignature(path);
+            if (lineCache.TryGetValue(id, out CachedLine cached) && cached.Signature == signature)
+            {
+                return cached.Points;
+            }
+            List<MapPoint> points = LinePoints(path);
+            lineCache[id] = new CachedLine { Signature = signature, Points = points };
+            return points;
+        }
+
+        private static int PathSignature(Vector2Int[] path)
+        {
+            unchecked
+            {
+                int hash = 17 + (path.Length * 31);
+                for (int i = 0; i < path.Length; i++)
+                {
+                    hash = (hash * 31) + path[i].x;
+                    hash = (hash * 31) + path[i].y;
+                }
+                return hash;
+            }
+        }
+
+        /// <summary>The stops, read again only when a stop was added, moved or removed (a cheap pass without curves).</summary>
+        private Dictionary<int, List<MapPoint>> CachedStops()
+        {
+            int signature = StopSignature();
+            if (stopCache == null || signature != stopSignature)
+            {
+                stopCache = ReadStops();
+                stopSignature = signature;
+            }
+            return stopCache;
+        }
+
+        private static int StopSignature()
+        {
+            SplineComputer[] roads = RoadManager.allRoads;
+            if (roads == null)
+            {
+                return 0;
+            }
+            unchecked
+            {
+                int hash = 17 + roads.Length;
+                for (int r = 0; r < roads.Length; r++)
+                {
+                    SplineComputer road = roads[r];
+                    if (road == null || road.transitStops == null || road.transitStops.Count == 0)
+                    {
+                        continue;
+                    }
+                    hash = (hash * 31) + r;
+                    hash = (hash * 31) + road.GetInstanceID();
+                    foreach (TransitStopData stop in road.transitStops)
+                    {
+                        hash = (hash * 31) + stop.allPathIndex;
+                        hash = (hash * 31) + stop.splinePercent.GetHashCode();
+                        hash = (hash * 31) + (stop.isRightSide ? 1 : 0);
+                    }
+                }
+                return hash;
+            }
         }
 
         /// <summary>The stops of every line, by line id. A stop shared by lines is listed once per line.</summary>

@@ -29,6 +29,10 @@
       "text": "Filtreyi temizle"
     },
     {
+      "key": "cityadvisor.panel.showMore",
+      "text": "{0} tane daha göster ({1} gizli)"
+    },
+    {
       "key": "cityadvisor.tab.problems",
       "text": "Sorunlar ({0})"
     },
@@ -147,6 +151,10 @@
     {
       "key": "cityadvisor.toolbar.tooltip",
       "text": "City Advisor: kamu hizmetleri"
+    },
+    {
+      "key": "cityadvisor.notice.scanFailed",
+      "text": "City Advisor: şehir okunamadı. Mod denemeye devam ediyor. Mod konsoluna bakın (F7)."
     },
     {
       "key": "cityadvisor.building.name",
@@ -609,6 +617,22 @@
       "text": "{0} · %{1} · {2}. {3}"
     },
     {
+      "key": "cityadvisor.marker.level.critical",
+      "text": "Kritik"
+    },
+    {
+      "key": "cityadvisor.marker.level.warning",
+      "text": "Uyarı"
+    },
+    {
+      "key": "cityadvisor.marker.level.watch",
+      "text": "İzle"
+    },
+    {
+      "key": "cityadvisor.marker.level.ok",
+      "text": "Tamam"
+    },
+    {
       "key": "cityadvisor.plan.show",
       "text": "Planla"
     },
@@ -759,10 +783,6 @@
     {
       "key": "cityadvisor.detail.beyondTooltip",
       "text": "Oyun 400 m'den sonra mesafe maliyeti ekler. Bu evler bu hizmeti yine de alır."
-    },
-    {
-      "key": "cityadvisor.notice.oldFolder",
-      "text": "Eski {0} klasörü bulundu: iki kopya olmaması için sil."
     },
     {
       "key": "cityadvisor.panel.keepFilter",

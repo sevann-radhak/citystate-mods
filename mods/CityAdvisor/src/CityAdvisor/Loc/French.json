@@ -29,6 +29,10 @@
       "text": "Retirer le filtre"
     },
     {
+      "key": "cityadvisor.panel.showMore",
+      "text": "Afficher {0} de plus ({1} masqués)"
+    },
+    {
       "key": "cityadvisor.tab.problems",
       "text": "Problèmes ({0})"
     },
@@ -147,6 +151,10 @@
     {
       "key": "cityadvisor.toolbar.tooltip",
       "text": "City Advisor : services publics"
+    },
+    {
+      "key": "cityadvisor.notice.scanFailed",
+      "text": "City Advisor : impossible de lire la ville. Le mod réessaie. Voir la console des mods (F7)."
     },
     {
       "key": "cityadvisor.building.name",
@@ -609,6 +617,22 @@
       "text": "{0} · {1} % · {2}. {3}"
     },
     {
+      "key": "cityadvisor.marker.level.critical",
+      "text": "Critique"
+    },
+    {
+      "key": "cityadvisor.marker.level.warning",
+      "text": "Alerte"
+    },
+    {
+      "key": "cityadvisor.marker.level.watch",
+      "text": "À surveiller"
+    },
+    {
+      "key": "cityadvisor.marker.level.ok",
+      "text": "OK"
+    },
+    {
       "key": "cityadvisor.plan.show",
       "text": "Planifier"
     },
@@ -759,10 +783,6 @@
     {
       "key": "cityadvisor.detail.beyondTooltip",
       "text": "Le jeu ajoute un coût de distance au-delà de 400 m. Ces logements ont bien ce service."
-    },
-    {
-      "key": "cityadvisor.notice.oldFolder",
-      "text": "Ancien dossier {0} trouvé : supprimez-le pour éviter deux copies."
     },
     {
       "key": "cityadvisor.panel.keepFilter",

@@ -29,6 +29,10 @@
       "text": "ล้างตัวกรอง"
     },
     {
+      "key": "cityadvisor.panel.showMore",
+      "text": "แสดงเพิ่ม {0} รายการ (ซ่อน {1})"
+    },
+    {
       "key": "cityadvisor.tab.problems",
       "text": "ปัญหา ({0})"
     },
@@ -147,6 +151,10 @@
     {
       "key": "cityadvisor.toolbar.tooltip",
       "text": "City Advisor: บริการสาธารณะ"
+    },
+    {
+      "key": "cityadvisor.notice.scanFailed",
+      "text": "City Advisor: อ่านข้อมูลเมืองไม่ได้ ม็อดจะลองใหม่ต่อไป ดูคอนโซลม็อด (F7)"
     },
     {
       "key": "cityadvisor.building.name",
@@ -609,6 +617,22 @@
       "text": "{0} · {1} % · {2}. {3}"
     },
     {
+      "key": "cityadvisor.marker.level.critical",
+      "text": "วิกฤต"
+    },
+    {
+      "key": "cityadvisor.marker.level.warning",
+      "text": "เตือน"
+    },
+    {
+      "key": "cityadvisor.marker.level.watch",
+      "text": "เฝ้าดู"
+    },
+    {
+      "key": "cityadvisor.marker.level.ok",
+      "text": "ปกติ"
+    },
+    {
       "key": "cityadvisor.plan.show",
       "text": "วางแผน"
     },
@@ -759,10 +783,6 @@
     {
       "key": "cityadvisor.detail.beyondTooltip",
       "text": "เกมคิดต้นทุนระยะทางเมื่อไกลกว่า 400 ม. บ้านเหล่านี้ยังได้รับบริการนี้อยู่"
-    },
-    {
-      "key": "cityadvisor.notice.oldFolder",
-      "text": "พบโฟลเดอร์เก่า {0}: ลบออกเพื่อไม่ให้มีสองชุด"
     },
     {
       "key": "cityadvisor.panel.keepFilter",

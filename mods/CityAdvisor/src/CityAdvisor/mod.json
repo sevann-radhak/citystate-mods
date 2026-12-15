@@ -1,0 +1,11 @@
+{
+    "id": "923bdccd9c6f465c97aee269d51ba38a",
+    "title": "City Advisor",
+    "description": "[h1]City Advisor[/h1]\nA read-only advisor for your public services. It shows where your services are, explains what is wrong and proposes where to build next. It never changes your city.\n\n[h2]Features[/h2]\n[list]\n[*] One marker per service building, with usage and status (OK, Watch, Warning, Critical).\n[*] A panel with 8 categories, problems with fixes, balance advice and a building list.\n[*] Homes at risk of the game's poor healthcare alert, with the causes in points.\n[*] Proposed sites for new buildings, with cost and cash flow.\n[*] Map layers: bus lines and stops, nature sources, service vehicles you can follow.\n[*] 14 languages. English and Spanish are written by hand; the others are machine translations.\n[/list]\n\n[h2]Controls[/h2]\n[list]\n[*] F9: open or close the panel. F6: show or hide the map markers. Change both in Settings > Input.\n[*] Escape or right click: clear the mod's selection.\n[/list]\n\n[h2]Compatibility[/h2]\nNo Harmony patches. It only reads the game. Mods that change the game's service formulas can make its advice differ from the game.\n\n[h2]Bugs[/h2]\nOpen the mod console (F7), press Copy and paste the text in the comments.",
+    "author": "Sevann Radhak",
+    "version": "1.0.0",
+    "workshopId": "",
+    "visibility": "private",
+    "dependencies": [],
+    "visibilityChanged": false
+}

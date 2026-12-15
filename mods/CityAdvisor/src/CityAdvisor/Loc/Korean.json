@@ -29,6 +29,10 @@
       "text": "필터 해제"
     },
     {
+      "key": "cityadvisor.panel.showMore",
+      "text": "{0}개 더 보기 (숨김 {1}개)"
+    },
+    {
       "key": "cityadvisor.tab.problems",
       "text": "문제 ({0})"
     },
@@ -147,6 +151,10 @@
     {
       "key": "cityadvisor.toolbar.tooltip",
       "text": "City Advisor: 공공 서비스"
+    },
+    {
+      "key": "cityadvisor.notice.scanFailed",
+      "text": "City Advisor: 도시를 읽을 수 없습니다. 모드가 계속 다시 시도합니다. 모드 콘솔(F7)을 확인하세요."
     },
     {
       "key": "cityadvisor.building.name",
@@ -609,6 +617,22 @@
       "text": "{0} · {1}% · {2}. {3}"
     },
     {
+      "key": "cityadvisor.marker.level.critical",
+      "text": "위험"
+    },
+    {
+      "key": "cityadvisor.marker.level.warning",
+      "text": "경고"
+    },
+    {
+      "key": "cityadvisor.marker.level.watch",
+      "text": "주시"
+    },
+    {
+      "key": "cityadvisor.marker.level.ok",
+      "text": "정상"
+    },
+    {
       "key": "cityadvisor.plan.show",
       "text": "계획"
     },
@@ -759,10 +783,6 @@
     {
       "key": "cityadvisor.detail.beyondTooltip",
       "text": "게임은 400 m를 넘으면 거리 비용을 더합니다. 이 집들도 이 서비스를 받고 있습니다."
-    },
-    {
-      "key": "cityadvisor.notice.oldFolder",
-      "text": "이전 {0} 폴더를 찾았습니다. 두 번 실행되지 않도록 삭제하세요."
     },
     {
       "key": "cityadvisor.panel.keepFilter",

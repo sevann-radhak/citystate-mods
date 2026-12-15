@@ -74,6 +74,8 @@ namespace CityAdvisor.src.UI
         private string shownHelp;
         private IPanelHost host;
         private bool scrollToTop = true;        // Next refresh starts the list at the top (tab, filter, sort, open)
+        private const int BuildingPage = 60;    // Buildings tab: rows drawn at once (audit A-04); "Show more" adds a page
+        private int buildingLimit = BuildingPage;
         private float detailTop = DetailTop;
         private float detailHeight = DetailHeight;
         private TMPro.TextMeshProUGUI measurer;   // Hidden label: the height of a wrapped text before its row is made
@@ -648,13 +650,29 @@ namespace CityAdvisor.src.UI
             }
 
             // The view already applied category, sub-types and status: only the order is left.
-            foreach (BuildingReport b in BuildingOrder.Apply(buildings, null, host.Sort, BuildingFilter.All))
+            // A large city draws one page of rows; the selected building is always drawn.
+            if (scrollToTop)
             {
+                buildingLimit = BuildingPage;
+            }
+            List<BuildingReport> ordered = BuildingOrder.Apply(buildings, null, host.Sort, BuildingFilter.All).ToList();
+            int selectedAt = ordered.FindIndex(b => b.Snapshot.LotIndex == host.SelectedLot);
+            int limit = Math.Max(buildingLimit, selectedAt + 1);
+            for (int i = 0; i < ordered.Count && i < limit; i++)
+            {
+                BuildingReport b = ordered[i];
                 BuildingRow(b, 82f, true, texts);
                 if (host.SelectedLot == b.Snapshot.LotIndex)
                 {
                     VehicleList(b.Snapshot.LotIndex);
                 }
+            }
+            int hidden = ordered.Count - Math.Min(limit, ordered.Count);
+            if (hidden > 0)
+            {
+                RectTransform more = SGModUIResources.AddRow(listRows, 70f);
+                _ = MakeButton(more, host.Text.Get(TextKeys.PanelShowMore, Math.Min(hidden, BuildingPage), hidden),
+                    (RowWidth - 600f) / 2f, 6f, 600f, 56f, 30, () => { buildingLimit = limit + BuildingPage; Refresh(); }, false);
             }
         }
 

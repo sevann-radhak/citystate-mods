@@ -29,6 +29,10 @@
       "text": "清除筛选"
     },
     {
+      "key": "cityadvisor.panel.showMore",
+      "text": "再显示 {0} 个（隐藏 {1} 个）"
+    },
+    {
       "key": "cityadvisor.tab.problems",
       "text": "问题（{0}）"
     },
@@ -147,6 +151,10 @@
     {
       "key": "cityadvisor.toolbar.tooltip",
       "text": "City Advisor：公共服务"
+    },
+    {
+      "key": "cityadvisor.notice.scanFailed",
+      "text": "City Advisor：无法读取城市。模组会继续尝试。请查看模组控制台 (F7)。"
     },
     {
       "key": "cityadvisor.building.name",
@@ -609,6 +617,22 @@
       "text": "{0} · {1}% · {2}。{3}"
     },
     {
+      "key": "cityadvisor.marker.level.critical",
+      "text": "严重"
+    },
+    {
+      "key": "cityadvisor.marker.level.warning",
+      "text": "警告"
+    },
+    {
+      "key": "cityadvisor.marker.level.watch",
+      "text": "关注"
+    },
+    {
+      "key": "cityadvisor.marker.level.ok",
+      "text": "正常"
+    },
+    {
       "key": "cityadvisor.plan.show",
       "text": "规划"
     },
@@ -759,10 +783,6 @@
     {
       "key": "cityadvisor.detail.beyondTooltip",
       "text": "超过 400 米后，游戏会增加距离成本。这些住宅仍然享有此服务。"
-    },
-    {
-      "key": "cityadvisor.notice.oldFolder",
-      "text": "发现旧文件夹 {0}：请将其删除，以免出现两个副本。"
     },
     {
       "key": "cityadvisor.panel.keepFilter",

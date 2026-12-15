@@ -29,6 +29,10 @@
       "text": "Снять фильтр"
     },
     {
+      "key": "cityadvisor.panel.showMore",
+      "text": "Показать ещё {0} (скрыто {1})"
+    },
+    {
       "key": "cityadvisor.tab.problems",
       "text": "Проблемы ({0})"
     },
@@ -147,6 +151,10 @@
     {
       "key": "cityadvisor.toolbar.tooltip",
       "text": "City Advisor: городские службы"
+    },
+    {
+      "key": "cityadvisor.notice.scanFailed",
+      "text": "City Advisor: не удалось прочитать город. Мод продолжает попытки. См. консоль модов (F7)."
     },
     {
       "key": "cityadvisor.building.name",
@@ -609,6 +617,22 @@
       "text": "{0} · {1} % · {2}. {3}"
     },
     {
+      "key": "cityadvisor.marker.level.critical",
+      "text": "Критично"
+    },
+    {
+      "key": "cityadvisor.marker.level.warning",
+      "text": "Внимание"
+    },
+    {
+      "key": "cityadvisor.marker.level.watch",
+      "text": "Наблюдать"
+    },
+    {
+      "key": "cityadvisor.marker.level.ok",
+      "text": "Норма"
+    },
+    {
       "key": "cityadvisor.plan.show",
       "text": "План"
     },
@@ -759,10 +783,6 @@
     {
       "key": "cityadvisor.detail.beyondTooltip",
       "text": "После 400 м игра добавляет плату за расстояние. Эти дома всё равно получают эту услугу."
-    },
-    {
-      "key": "cityadvisor.notice.oldFolder",
-      "text": "Найдена старая папка {0}: удалите её, чтобы не было двух копий."
     },
     {
       "key": "cityadvisor.panel.keepFilter",

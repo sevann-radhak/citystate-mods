@@ -4,7 +4,6 @@ using System.Reflection;
 using System.Text.RegularExpressions;
 using CityAdvisor.src.Core.Domain;
 using CityAdvisor.src.Core.Localization;
-using CityAdvisor.src.Core.Migration;
 using Xunit;
 
 namespace CityAdvisor.Tests
@@ -137,7 +136,7 @@ namespace CityAdvisor.Tests
         [Fact]
         public void NoKeyOrTextHasTheOldModName()
         {
-            string oldName = LegacyData.OldFolderName;
+            const string oldName = "Service Finder";   // The mod's name before City Advisor
             string oldPrefix = oldName.Replace(" ", string.Empty).ToLowerInvariant() + ".";
             foreach (string file in LocFiles.AllFiles())
             {

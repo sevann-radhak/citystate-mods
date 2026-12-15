@@ -201,7 +201,7 @@ namespace CityAdvisor.src.Game
             for (int i = 0; i < lots.Length; i++)
             {
                 LotUnit lu = lots[i];
-                if (lu == null || lu.rci != RCI.S || lu.data.state == LotState.Provisional)
+                if (lu == null || lu.data == null || lu.rci != RCI.S || lu.data.state == LotState.Provisional)
                 {
                     continue;
                 }
@@ -233,7 +233,7 @@ namespace CityAdvisor.src.Game
             for (int i = 0; i < lots.Length; i++)
             {
                 LotUnit lu = lots[i];
-                if (lu == null || lu.rci == RCI.S)
+                if (lu == null || lu.data == null || lu.rci == RCI.S)
                 {
                     continue;
                 }
@@ -309,7 +309,7 @@ namespace CityAdvisor.src.Game
             }
 
             LotUnit building = lots[candidate];
-            return building != null && building.serviceType == type ? candidate : -1;
+            return building != null && building.data != null && building.serviceType == type ? candidate : -1;
         }
 
         /// <summary>True when a fire station is built. Fire is not in Early Access, so the city may have none.</summary>
@@ -324,7 +324,7 @@ namespace CityAdvisor.src.Game
             for (int i = 0; i < lots.Length; i++)
             {
                 LotUnit lu = lots[i];
-                if (lu != null && lu.serviceType == ServiceType.Fire && lu.data.state == LotState.Built)
+                if (lu != null && lu.data != null && lu.serviceType == ServiceType.Fire && lu.data.state == LotState.Built)
                 {
                     return true;
                 }
@@ -347,7 +347,7 @@ namespace CityAdvisor.src.Game
                 Kind = ServiceTypes.KindOf(lu.serviceType),
                 NativeType = string.IsNullOrEmpty(TypeNameOf(lu)) ? -1 : (int)lu.serviceType,
                 IsBuilt = built,
-                IsOpen = built && lu.data.booleans[6],
+                IsOpen = built && lu.data.booleans != null && lu.data.booleans.Length > 6 && lu.data.booleans[6],
                 IsConstructing = lu.data.state == LotState.Constructing,
                 IsUpgrading = lu.data.state == LotState.Upgrading,
                 IsVacant = lu.data.state == LotState.Vacant,

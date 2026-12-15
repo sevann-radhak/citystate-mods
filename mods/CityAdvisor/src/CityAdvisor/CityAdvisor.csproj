@@ -5,6 +5,8 @@
     <TargetFramework>netstandard2.1</TargetFramework>
     <LangVersion>9.0</LangVersion>
     <AssemblyName>CityAdvisor</AssemblyName>
+    <!-- Keep in step with "version" in mod.json and the READMEs. -->
+    <Version>1.0.0</Version>
     <RootNamespace>CityAdvisor</RootNamespace>
     <Nullable>disable</Nullable>
     <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
@@ -45,6 +47,10 @@
     <MakeDir Directories="$(ModFolder);$(ModFolder)\Loc;$(ModFolder)\Icons" />
     <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(ModFolder)" />
     <Copy SourceFiles="icon.png" DestinationFolder="$(ModFolder)" Condition="Exists('icon.png')" />
+    <Copy SourceFiles="preview.png" DestinationFolder="$(ModFolder)" Condition="Exists('preview.png')" />
+    <!-- mod.json: copied when the mod folder has none, or with -p:DeployModJson=true. The game writes workshopId
+         into the installed copy at the first Publish: copy it back here before deploying mod.json again. -->
+    <Copy SourceFiles="mod.json" DestinationFolder="$(ModFolder)" Condition="!Exists('$(ModFolder)\mod.json') Or '$(DeployModJson)' == 'true'" />
     <Copy SourceFiles="@(LocFiles)" DestinationFolder="$(ModFolder)\Loc" />
     <Copy SourceFiles="@(IconFiles)" DestinationFolder="$(ModFolder)\Icons" />
     <Message Importance="High" Text="Deployed to $(ModFolder): code mods load at the next launch." />

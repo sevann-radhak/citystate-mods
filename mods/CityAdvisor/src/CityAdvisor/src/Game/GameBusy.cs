@@ -23,16 +23,12 @@ namespace CityAdvisor.src.Game
             }
         }
 
-        /// <summary>Escape or a right click on the map (not on a panel) clears the selection.</summary>
+        /// <summary>A right click on the map (not on a panel) clears the selection. Escape goes through
+        /// SGModAPI.EscapeHandlers (see CityAdvisorMod.ConsumeEscape), so the game does not also open its menu.</summary>
         public static bool ClearRequested()
         {
             try
             {
-                if (Input.GetKeyDown(KeyCode.Escape))
-                {
-                    return true;
-                }
-
                 bool overUi = UnityEngine.EventSystems.EventSystem.current != null
                     && UnityEngine.EventSystems.EventSystem.current.IsPointerOverGameObject();
                 return Input.GetMouseButtonDown(1) && !overUi;
@@ -40,65 +36,6 @@ namespace CityAdvisor.src.Game
             catch (Exception)
             {
                 return false;
-            }
-        }
-
-        private static bool loggedBottomLeft;
-        private static bool loggedLegacy;
-
-        /// <summary>
-        /// The game's Lares / Hitos window (milestones). Its panel is found by name in MainInterface and StatsUI
-        /// (fields whose name says milestone, legacy, lares or achiev). "true" when one is shown, "false" when all
-        /// of them are hidden, "n/a" when no such field exists (then nothing is hidden for it).
-        /// </summary>
-        public static string LegacyPanelOpen()
-        {
-            try
-            {
-                string result = "n/a";
-                object[] owners = { MainInterface._, StatsUI._ };
-                foreach (object owner in owners)
-                {
-                    if (owner == null)
-                    {
-                        continue;
-                    }
-
-                    foreach (System.Reflection.FieldInfo field in owner.GetType().GetFields(
-                        System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance))
-                    {
-                        string name = field.Name.ToLowerInvariant();
-                        if (!(name.Contains("milestone") || name.Contains("legacy") || name.Contains("lares") || name.Contains("achiev")))
-                        {
-                            continue;
-                        }
-
-                        object value = field.GetValue(owner);
-                        bool shown = IsShown(value);
-                        if (!loggedLegacy)
-                        {
-                            loggedLegacy = true;
-                            Debug.Log("City Advisor: legacy window read from " + owner.GetType().Name + "." + field.Name
-                                + " (" + (value == null ? "null" : value.GetType().Name) + ").");
-                        }
-                        if (shown)
-                        {
-                            return "true";
-                        }
-                        result = "false";
-                    }
-                }
-
-                if (result == "n/a" && !loggedLegacy)
-                {
-                    loggedLegacy = true;
-                    Debug.Log("City Advisor: no Lares/Hitos window field found; that window is not read.");
-                }
-                return result;
-            }
-            catch (Exception)
-            {
-                return "n/a";
             }
         }
 
@@ -154,76 +91,17 @@ namespace CityAdvisor.src.Game
             }
         }
 
-        /// <summary>A GameObject or Component that is active in the hierarchy and, for a RectTransform, has a size above zero.</summary>
-        private static bool IsShown(object value)
-        {
-            GameObject go = value as GameObject ?? (value as Component)?.gameObject;
-            if (go == null || !go.activeInHierarchy)
-            {
-                return false;
-            }
-            if (value is RectTransform rt)
-            {
-                return rt.rect.width > 0f && rt.rect.height > 0f;
-            }
-            return true;
-        }
-
-        /// <summary>
-        /// Visible state of the game's bottom-left bar, read from ToolManager.bottomLeft (field or property) when it
-        /// is a GameObject, Component or bool. Returns "true", "false" or "n/a". Not used to hide the panel yet:
-        /// bottomLeftOpen itself is always True, so the real signal of its menus is still unknown.
-        /// </summary>
-        public static string BottomLeftVisible()
+        /// <summary>True while the player hid the game's UI (key U: MainInterface.uiCanvas disabled). The mod hides too.</summary>
+        public static bool GameUiHidden()
         {
             try
             {
-                ToolManager tools = ToolManager._;
-                if (tools == null)
-                {
-                    return "n/a";
-                }
-
-                const System.Reflection.BindingFlags Flags = System.Reflection.BindingFlags.Public
-                    | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance;
-                System.Type type = tools.GetType();
-                System.Reflection.FieldInfo field = type.GetField("bottomLeft", Flags);
-                System.Reflection.PropertyInfo property = field == null ? type.GetProperty("bottomLeft", Flags) : null;
-                if (field == null && property == null)
-                {
-                    if (!loggedBottomLeft)
-                    {
-                        loggedBottomLeft = true;
-                        Debug.Log("City Advisor: ToolManager.bottomLeft not found; bottom-left menus are not read.");
-                    }
-                    return "n/a";
-                }
-
-                object value = field != null ? field.GetValue(tools) : property.GetValue(tools, null);
-                string kind = value == null ? "null" : value.GetType().Name;
-                if (!loggedBottomLeft)
-                {
-                    loggedBottomLeft = true;
-                    Debug.Log("City Advisor: ToolManager.bottomLeft is " + kind + " (" + (field != null ? "field" : "property") + ").");
-                }
-
-                if (value is GameObject go)
-                {
-                    return go.activeInHierarchy ? "true" : "false";
-                }
-                if (value is Component component)
-                {
-                    return component.gameObject.activeInHierarchy ? "true" : "false";
-                }
-                if (value is bool flag)
-                {
-                    return flag ? "true" : "false";
-                }
-                return "n/a";
+                MainInterface ui = MainInterface._;
+                return ui != null && ui.uiCanvas != null && !ui.uiCanvas.enabled;
             }
             catch (Exception)
             {
-                return "n/a";
+                return false;
             }
         }
 
@@ -239,7 +117,6 @@ namespace CityAdvisor.src.Game
                 }
 
                 return "main=" + (tools.openMainTool != null) + " bottomLeft=" + tools.bottomLeftOpen
-                    + " bottomLeftVisible=" + BottomLeftVisible() + " legacyPanel=" + LegacyPanelOpen()
                     + " escMenu=" + EscMenuOpen() + " dataMenu=" + DataMenuOpen()
                     + " overlay=" + tools.overlayOpen + " activeTool=" + (SGModAPI.ActiveTool != null)
                     + " console=" + ConsoleOpen() + " budget=" + BudgetOpen() + " stats=" + StatsOpen();
@@ -270,7 +147,7 @@ namespace CityAdvisor.src.Game
                 // Ignored: this source is unknown after a game update.
             }
 
-            if (ConsoleOpen() || BudgetOpen() || StatsOpen() || LegacyPanelOpen() == "true" || EscMenuOpen() == "true" || DataMenuOpen() == "true")
+            if (ConsoleOpen() || BudgetOpen() || StatsOpen() || EscMenuOpen() == "true" || DataMenuOpen() == "true")
             {
                 return true;
             }

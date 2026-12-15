@@ -97,13 +97,32 @@ namespace CityAdvisor.src.Core.Outcomes
         public float? Limit { get; init; }
 
         /// <summary>The homes at risk, worst first.</summary>
-        public IReadOnlyList<HomeAtRisk> Homes { get; init; } = Array.Empty<HomeAtRisk>();
+        public IReadOnlyList<HomeAtRisk> Homes
+        {
+            get => homes;
+            init { homes = value ?? Array.Empty<HomeAtRisk>(); level = null; worst = null; }
+        }
 
-        /// <summary>The worst level of the homes. Ok when none is at risk.</summary>
-        public Severity Level => Homes.Count == 0 ? Severity.Ok : Homes.Max(h => h.Level);
+        private readonly IReadOnlyList<HomeAtRisk> homes = Array.Empty<HomeAtRisk>();
+        private Severity? level;
+        private IReadOnlyList<HomeAtRisk> worst;
 
-        /// <summary>The homes of the worst level.</summary>
-        public IReadOnlyList<HomeAtRisk> Worst => Homes.Where(h => h.Level == Level).ToList();
+        /// <summary>The worst level of the homes. Ok when none is at risk. Computed once (Homes does not change).</summary>
+        public Severity Level => level ??= homes.Count == 0 ? Severity.Ok : homes.Max(h => h.Level);
+
+        /// <summary>The homes of the worst level. Computed once: O(H), not O(H²).</summary>
+        public IReadOnlyList<HomeAtRisk> Worst
+        {
+            get
+            {
+                if (worst == null)
+                {
+                    Severity top = Level;
+                    worst = homes.Where(h => h.Level == top).ToList();
+                }
+                return worst;
+            }
+        }
 
         /// <summary>The causes of the worst homes, most points first, without the causes that take nothing.</summary>
         public IReadOnlyList<CausePoints> Causes { get; init; } = Array.Empty<CausePoints>();

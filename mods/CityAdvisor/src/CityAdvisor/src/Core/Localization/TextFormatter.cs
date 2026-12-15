@@ -51,7 +51,15 @@ namespace CityAdvisor.src.Core.Localization
                 converted[i] = Convert(args[i]);
             }
 
-            return string.Format(Culture, text, converted);
+            try
+            {
+                return string.Format(Culture, text, converted);
+            }
+            catch (FormatException)
+            {
+                // A broken translation ({ or } out of place) shows its raw text instead of stopping the caller.
+                return text;
+            }
         }
 
         private object Convert(object value)
