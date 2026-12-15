@@ -580,7 +580,7 @@ namespace CityAdvisor.src
                     long heapBefore = clock != null ? GC.GetTotalMemory(false) : 0L;
                     Scan();
                     double scanMs = clock != null ? clock.Elapsed.TotalMilliseconds : 0d;
-                    Redraw();
+                    Redraw(fromScan: true);
                     if (clock != null)
                     {
                         LogScanTime(scanMs, clock.Elapsed.TotalMilliseconds - scanMs, GC.GetTotalMemory(false) - heapBefore, onScreen);
@@ -651,7 +651,8 @@ namespace CityAdvisor.src
         {
             System.Globalization.CultureInfo inv = System.Globalization.CultureInfo.InvariantCulture;
             int lots = LotManager.lots != null ? LotManager.lots.Length : 0;
-            float fps = Time.smoothDeltaTime > 0f ? 1f / Time.smoothDeltaTime : 0f;
+            // Unscaled: the game speed (x2, x3) scales deltaTime and would show a false low frame rate.
+            float fps = Time.unscaledDeltaTime > 0f ? 1f / Time.unscaledDeltaTime : 0f;
             Diag("Scan: " + scanMs.ToString("0.0", inv) + " ms + redraw " + redrawMs.ToString("0.0", inv) + " ms"
                 + ", alloc " + (allocated / 1048576d).ToString("0.0", inv) + " MB"
                 + ", lots " + lots + ", buildings " + report.Buildings.Count + ", population " + lastPopulation
@@ -1872,14 +1873,73 @@ namespace CityAdvisor.src
 
         private void Redraw()
         {
-            ViewFilter view = CurrentView();
+            Redraw(fromScan: false);
+        }
+
+        // The panel is rebuilt in full (40-80 ms with the panel open, from the logs of 2026-12-15). After a scan it is
+        // rebuilt only when what it shows changed, and at most every PanelScanRefresh seconds; a player action
+        // rebuilds it at once.
+        private const float PanelScanRefresh = 8f;
+        private const float PanelForcedRefresh = 30f;
+        private int panelSignature;
+        private float panelRefreshedAt = -100f;
+
+        private void Redraw(bool fromScan)
+        {
             map.Rebuild(report.Buildings, texts, MarkersView(), settings.showMarkers, selectedLot);
             RedrawOverlay();
             // The same number as the Problems tab without a filter: one card, one problem.
             button?.SetBadge(advice.Count(a => a.IsProblem));
-            if (panel.IsOpen)
+            if (!panel.IsOpen)
             {
-                panel.Refresh();
+                return;
+            }
+
+            int signature = PanelSignature();
+            float now = Time.realtimeSinceStartup;
+            if (fromScan)
+            {
+                bool changed = signature != panelSignature;
+                bool due = now - panelRefreshedAt >= (changed ? PanelScanRefresh : PanelForcedRefresh);
+                if (!panel.IsVisible || !due)
+                {
+                    return;   // Shown later: the next scan checks again
+                }
+            }
+            panelSignature = signature;
+            panelRefreshedAt = now;
+            panel.Refresh();
+        }
+
+        /// <summary>A hash of what the panel shows from a scan: each building's usage (whole %), state and staff,
+        /// the category levels and the advice cards. Cheap: no text is built.</summary>
+        private int PanelSignature()
+        {
+            unchecked
+            {
+                int hash = 17;
+                foreach (BuildingReport b in report.Buildings)
+                {
+                    hash = (hash * 31) + b.Snapshot.LotIndex;
+                    hash = (hash * 31) + (int)Math.Round(b.Usage * 100f);
+                    hash = (hash * 31) + (int)b.Diagnosis.Problem;
+                    hash = (hash * 31) + (int)b.Diagnosis.Severity;
+                    hash = (hash * 31) + (b.IsOpen ? 1 : 0);
+                    hash = (hash * 31) + (int)b.Snapshot.Workers;
+                }
+                foreach (CategorySummary c in report.Categories)
+                {
+                    hash = (hash * 31) + (int)c.Level;
+                    hash = (hash * 31) + c.Count;
+                }
+                foreach (Advice a in advice)
+                {
+                    hash = (hash * 31) + (a.Id?.GetHashCode() ?? 0);
+                    hash = (hash * 31) + (int)a.Severity;
+                }
+                hash = (hash * 31) + report.Health.Homes.Count;
+                hash = (hash * 31) + transitLines.Count;
+                return hash;
             }
         }
 

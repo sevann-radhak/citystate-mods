@@ -492,8 +492,9 @@ namespace CityAdvisor.src.UI
                 Vector3 world = new(m.Building.X, m.Building.Y + 30f, m.Building.Z);
                 Vector3 screen = cam.WorldToScreenPoint(world);
                 Vector2 local = default;
-                // The game's own panel wins over our markers, except the selected one: "Go" always shows it.
-                bool hiddenForInspector = inspectorOpen && m.Building.LotIndex != selectedLot;
+                // The game's own building panel wins over every marker, the selected one too: the panel and its
+                // buttons (EXPAND, switch off) must stay free. The markers come back when it closes.
+                bool hiddenForInspector = inspectorOpen;
                 bool visible = screen.z > 0f && ToCanvas(screen, out local) && InsideCanvas(local, rect)
                     && !hiddenForInspector && !(under.HasValue && Covered(local, under.Value));
                 if (!visible)
