@@ -7,7 +7,7 @@ namespace CityAdvisor.src.Core.Rules
     {
         public Diagnosis Evaluate(BuildingSnapshot building, CityState city)
         {
-            bool applies = building.Jobs > 0f && building.Workers < building.Jobs * Thresholds.StaffingRatio;
+            bool applies = !building.IsFleet && building.Jobs > 0f && building.Workers < building.Jobs * Thresholds.StaffingRatio;
             return !applies ? null : Diagnosis.Warning(ProblemId.FewWorkers, Rounding.Whole(building.Workers), Rounding.Whole(building.Jobs));
         }
     }

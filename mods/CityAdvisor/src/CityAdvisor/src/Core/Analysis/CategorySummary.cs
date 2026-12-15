@@ -28,6 +28,32 @@ namespace CityAdvisor.src.Core.Analysis
 
         public int Warning { get; set; }
 
+        /// <summary>Items to watch (SPEC v8.3): not a problem yet.</summary>
+        public int Watch { get; set; }
+
+        /// <summary>Homes at risk (health): the homes of the worst level. Zero for other categories.</summary>
+        public int HomesAtRisk { get; set; }
+
+        /// <summary>Alerts the game shows for this category (MainInterface.alertCounts). Zero when none.</summary>
+        public int GameAlerts { get; set; }
+
+        /// <summary>The worst level of the card: its chip.</summary>
+        public Severity Level => Critical > 0 ? Severity.Critical : Warning > 0 ? Severity.Warning : Watch > 0 ? Severity.Watch : Severity.Ok;
+
+        /// <summary>The number on the chip: the count of the worst level. Zero for Ok.</summary>
+        public int LevelCount => Critical > 0 ? Critical : Warning > 0 ? Warning : Watch;
+
+        /// <summary>Adds one item of a level to the counts. Ok and Info add nothing.</summary>
+        public void Add(Severity severity)
+        {
+            switch (severity)
+            {
+                case Severity.Critical: Critical++; break;
+                case Severity.Warning: Warning++; break;
+                case Severity.Watch: Watch++; break;
+            }
+        }
+
         /// <summary>Monthly cost of all buildings of the category.</summary>
         public float Cost { get; set; }
 
@@ -40,8 +66,22 @@ namespace CityAdvisor.src.Core.Analysis
         /// </summary>
         public int? SoonestFullMonths { get; set; }
 
-        /// <summary>Usage of the category: network load for utilities, users / capacity otherwise.</summary>
+        /// <summary>Buses in use in the open depots. Transport only.</summary>
+        public int FleetInUse { get; set; }
+
+        /// <summary>Buses of the open depots. Transport only.</summary>
+        public int FleetSize { get; set; }
+
+        /// <summary>Buses the bus lines need, city-wide. Transport only.</summary>
+        public int FleetNeeded { get; set; }
+
+        /// <summary>
+        /// Usage of the category: network load for utilities, users / capacity otherwise,
+        /// and buses in use / buses for depots (they have no places).
+        /// </summary>
         public float Usage =>
-            Category.IsUtility() ? NetworkLoad : (Capacity > 0f ? Users / Capacity : 0f);
+            Category.IsUtility() ? NetworkLoad
+            : Capacity > 0f ? Users / Capacity
+            : UsageCalculator.Fleet(FleetInUse, FleetSize);
     }
 }

@@ -5,7 +5,10 @@ using System.Linq;
 
 namespace CityAdvisor.src.Core.Analysis
 {
-    /// <summary>Groups buildings with problems, and adds one group per overloaded utility network.</summary>
+    /// <summary>
+    /// Groups buildings with problems or to watch, and adds one group per utility network from the watch mark (SPEC v8.3:
+    /// 80 % or critical within 6 months watch, 90 % warning, 96 % critical) and one for the bus fleet (85 %, 95 %, above 105 %).
+    /// </summary>
     public static class ProblemGrouper
     {
         public static IReadOnlyList<ProblemGroup> Build(IReadOnlyList<BuildingReport> reports, CityState city)
@@ -13,7 +16,7 @@ namespace CityAdvisor.src.Core.Analysis
             List<ProblemGroup> groups = new();
 
             var buildingGroups = reports
-                .Where(r => r.NeedsAttention)
+                .Where(r => r.NeedsAttention || r.IsWatch)
                 .GroupBy(r => (r.Category, r.Diagnosis.Problem));
 
             foreach (var group in buildingGroups)
@@ -31,10 +34,61 @@ namespace CityAdvisor.src.Core.Analysis
             }
 
             groups.AddRange(NetworkGroups(reports, city));
+            ProblemGroup fleet = FleetGroup(reports, city);
+            if (fleet != null)
+            {
+                groups.Add(fleet);
+            }
             return groups
                 .OrderByDescending(g => g.Severity)
                 .ThenByDescending(g => g.Buildings.Count)
                 .ToList();
+        }
+
+        /// <summary>
+        /// The bus lines need more buses than the depots have: the only transport alert of the game (MainInterface:
+        /// the depot icon colour). Totals: buses needed and buses of the depots. Null when the fleet is large enough.
+        /// </summary>
+        public static ProblemGroup FleetGroup(IReadOnlyList<BuildingReport> reports, CityState city)
+        {
+            Severity severity = FleetSeverity(city);
+            if (severity == Severity.Ok)
+            {
+                return null;
+            }
+
+            IReadOnlyList<BuildingReport> depots = reports.Where(r => r.Snapshot.IsFleet).ToList();
+            ProblemId problem = severity == Severity.Critical ? ProblemId.BusFleetShort : ProblemId.BusFleetTight;
+            return new ProblemGroup(Category.Transport, problem, severity, depots,
+                city.LinesBusesNeeded, city.DepotBuses, city.BusFleetLoad);
+        }
+
+        /// <summary>Level of the bus fleet: buses the lines need / buses of the depots. Ok when there are no lines.</summary>
+        public static Severity FleetSeverity(CityState city)
+        {
+            if (city.LinesBusesNeeded <= 0)
+            {
+                return Severity.Ok;
+            }
+
+            float load = city.BusFleetLoad;
+            return load > Thresholds.BusFleetShort ? Severity.Critical
+                : load >= Thresholds.BusFleetWarning ? Severity.Warning
+                : load >= Thresholds.BusFleetWatch ? Severity.Watch
+                : Severity.Ok;
+        }
+
+        /// <summary>
+        /// Level of a utility network load, and its problem. Ok below the watch mark, unless the network reaches the
+        /// critical mark within <see cref="Thresholds.WatchMonths"/> at its pace (months: null when unknown).
+        /// </summary>
+        public static (Severity Severity, ProblemId Problem) NetworkLevel(float load, int? monthsToCritical = null)
+        {
+            bool soon = monthsToCritical.HasValue && monthsToCritical.Value > 0 && monthsToCritical.Value <= Thresholds.WatchMonths;
+            return load >= Thresholds.NetworkCritical ? (Severity.Critical, ProblemId.NetworkOverloaded)
+                : load >= Thresholds.NetworkWarning ? (Severity.Warning, ProblemId.NetworkNearLimit)
+                : load >= Thresholds.NetworkWatch || soon ? (Severity.Watch, ProblemId.NetworkWatch)
+                : (Severity.Ok, ProblemId.None);
         }
 
         private static IEnumerable<ProblemGroup> NetworkGroups(IReadOnlyList<BuildingReport> reports, CityState city)
@@ -42,14 +96,13 @@ namespace CityAdvisor.src.Core.Analysis
             foreach (Category category in new[] { Category.Energy, Category.Water, Category.Waste })
             {
                 float load = city.NetworkLoad(category);
-                if (load < Thresholds.NearlyFull)
+                int? months = city.NetworkMonths != null && city.NetworkMonths.TryGetValue(category, out int m) ? m : (int?)null;
+                (Severity severity, ProblemId problem) = NetworkLevel(load, months);
+                if (severity == Severity.Ok)
                 {
                     continue;
                 }
 
-                bool overloaded = load > Thresholds.OverCapacity;
-                ProblemId problem = overloaded ? ProblemId.NetworkOverloaded : ProblemId.NetworkNearLimit;
-                Severity severity = overloaded ? Severity.Critical : Severity.Warning;
                 IReadOnlyList<BuildingReport> members = reports
                     .Where(r => r.Category == category && r.IsOpen)
                     .ToList();

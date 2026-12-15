@@ -19,5 +19,12 @@ namespace CityAdvisor.src.Core.Domain
         NetworkOverloaded,
         NetworkNearLimit,
         FillingSoon,
+        BusFleetShort,
+        DepotUnused,
+        LowNature,
+        DepotFull,
+        GettingFull,
+        NetworkWatch,
+        BusFleetTight,
     }
 }

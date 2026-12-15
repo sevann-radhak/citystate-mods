@@ -6,7 +6,7 @@
     },
     {
       "key": "cityadvisor.panel.summary",
-      "text": "Edificios: {0} · en estado crítico: {1} · con aviso: {2}"
+      "text": "Edificios: {0} · en estado crítico: {1} · con aviso: {2} · para vigilar: {3}"
     },
     {
       "key": "cityadvisor.panel.footer",
@@ -79,6 +79,22 @@
     {
       "key": "cityadvisor.action.go",
       "text": "Ir"
+    },
+    {
+      "key": "cityadvisor.action.showHomes",
+      "text": "Ver casas ({0})"
+    },
+    {
+      "key": "cityadvisor.action.goHome",
+      "text": "Ir a la casa"
+    },
+    {
+      "key": "cityadvisor.action.showHomesTooltip",
+      "text": "Elige el filtro Salud y marca las casas en el mapa: rojo crítico, ámbar aviso, amarillo vigilar. La cámara va hacia ellas."
+    },
+    {
+      "key": "cityadvisor.map.affectedHome",
+      "text": "Casa afectada"
     },
     {
       "key": "cityadvisor.card.none",
@@ -193,8 +209,8 @@
       "text": "Residuos"
     },
     {
-      "key": "cityadvisor.category.parks",
-      "text": "Parques"
+      "key": "cityadvisor.category.nature",
+      "text": "Naturaleza"
     },
     {
       "key": "cityadvisor.category.transport",
@@ -553,6 +569,18 @@
       "text": "Restablecer posición del icono"
     },
     {
+      "key": "cityadvisor.config.textSize",
+      "text": "Tamaño del texto"
+    },
+    {
+      "key": "cityadvisor.config.textSizeValue",
+      "text": "Tamaño del texto: {0} %"
+    },
+    {
+      "key": "cityadvisor.config.textSizeReset",
+      "text": "Restablecer"
+    },
+    {
       "key": "cityadvisor.config.tooltip",
       "text": "Opciones"
     },
@@ -767,6 +795,554 @@
     {
       "key": "cityadvisor.panel.costTooltip",
       "text": "<b>Coste mensual</b>\nLo que pagas cada mes por los servicios que ves: sueldos más un gasto fijo por edificio.\nCambia con el presupuesto y los sueldos de la ciudad.\nNo incluye el precio de construir."
+    },
+    {
+      "key": "cityadvisor.detail.buses",
+      "text": "Autobuses"
+    },
+    {
+      "key": "cityadvisor.value.busesInUse",
+      "text": "{0} / {1} en uso"
+    },
+    {
+      "key": "cityadvisor.card.buses",
+      "text": "{0} de {1} buses en uso"
+    },
+    {
+      "key": "cityadvisor.panel.buses",
+      "text": "Buses en uso: {0} de {1} · Las líneas necesitan: {2}"
+    },
+    {
+      "key": "cityadvisor.detail.busesMissing",
+      "text": "Buses que faltan"
+    },
+    {
+      "key": "cityadvisor.card.natureBelow",
+      "text": "{0} % de residentes bajo 50"
+    },
+    {
+      "key": "cityadvisor.status.busFleetShort",
+      "text": "Faltan autobuses"
+    },
+    {
+      "key": "cityadvisor.problem.busFleetShort.title",
+      "text": "Las líneas necesitan más autobuses de los que tienen las cocheras"
+    },
+    {
+      "key": "cityadvisor.cause.busFleetShort",
+      "text": "Las líneas necesitan {0} autobuses; las cocheras tienen {1} ({2} %)."
+    },
+    {
+      "key": "cityadvisor.fix.busFleetShort",
+      "text": "Construye otra cochera de autobuses o acorta las líneas."
+    },
+    {
+      "key": "cityadvisor.status.depotUnused",
+      "text": "Sin uso"
+    },
+    {
+      "key": "cityadvisor.problem.depotUnused.title",
+      "text": "{0} de {1}: cochera sin uso"
+    },
+    {
+      "key": "cityadvisor.cause.depotUnused",
+      "text": "Ningún autobús de esta cochera está en uso ({0} autobuses)."
+    },
+    {
+      "key": "cityadvisor.fix.depotUnused",
+      "text": "Añade una línea de autobús que la use."
+    },
+    {
+      "key": "cityadvisor.status.lowNature",
+      "text": "Poca naturaleza"
+    },
+    {
+      "key": "cityadvisor.problem.lowNature.title",
+      "text": "Poca naturaleza cerca de las casas"
+    },
+    {
+      "key": "cityadvisor.cause.lowNature",
+      "text": "Naturaleza cerca de las casas: {0} de 100 de media; {1} % de los residentes vive bajo 50."
+    },
+    {
+      "key": "cityadvisor.fix.lowNature",
+      "text": "Coloca árboles, flores o decoración cerca de las casas: cada elemento solo ayuda a su zona cercana. La salud sube hasta +10."
+    },
+    {
+      "key": "cityadvisor.detail.busesFree",
+      "text": "Buses libres"
+    },
+    {
+      "key": "cityadvisor.detail.busesCity",
+      "text": "Ciudad"
+    },
+    {
+      "key": "cityadvisor.detail.busesCityFree",
+      "text": "{0} buses libres en otras cocheras"
+    },
+    {
+      "key": "cityadvisor.card.natureHelp",
+      "text": "La naturaleza viene de árboles, flores, decoración y vallas cerca de las casas. Cada elemento solo ayuda a pocos metros.\nCapa del juego: Medio ambiente."
+    },
+    {
+      "key": "cityadvisor.map.natureTooltip",
+      "text": "Naturaleza {0}/100"
+    },
+    {
+      "key": "cityadvisor.legend.title",
+      "text": "Líneas de bus ({0})"
+    },
+    {
+      "key": "cityadvisor.legend.line",
+      "text": "Línea {0}"
+    },
+    {
+      "key": "cityadvisor.legend.numbers",
+      "text": "{0} usuarios · buses {1}/{2} · {3} paradas · {4} km · {5} por usuario"
+    },
+    {
+      "key": "cityadvisor.legend.noStats",
+      "text": "Sin datos del juego"
+    },
+    {
+      "key": "cityadvisor.config.mapLayers",
+      "text": "Capas del mapa"
+    },
+    {
+      "key": "cityadvisor.layer.lines",
+      "text": "Líneas"
+    },
+    {
+      "key": "cityadvisor.layer.stops",
+      "text": "Paradas"
+    },
+    {
+      "key": "cityadvisor.layer.vehiclesOff",
+      "text": "La posición de los vehículos no pasó la verificación: ver Player.log"
+    },
+    {
+      "key": "cityadvisor.layer.natureSources",
+      "text": "Fuentes de naturaleza"
+    },
+    {
+      "key": "cityadvisor.layer.lowNature",
+      "text": "Casas con poca naturaleza"
+    },
+    {
+      "key": "cityadvisor.status.depotFull",
+      "text": "Sin buses libres"
+    },
+    {
+      "key": "cityadvisor.problem.depotFull.title",
+      "text": "{0} de {1}: cocheras sin buses libres"
+    },
+    {
+      "key": "cityadvisor.cause.depotFull",
+      "text": "Los {0} de {1} buses están en las líneas."
+    },
+    {
+      "key": "cityadvisor.fix.depotFull",
+      "text": "Otras cocheras dan buses si las líneas necesitan más."
+    },
+    {
+      "key": "cityadvisor.transit.short.title",
+      "text": "La línea {0} necesita {1} buses más"
+    },
+    {
+      "key": "cityadvisor.transit.short.cause",
+      "text": "La línea {0} tiene {2} buses; el juego sugiere {3}."
+    },
+    {
+      "key": "cityadvisor.transit.short.fix",
+      "text": "Añade buses a la línea o construye otra cochera."
+    },
+    {
+      "key": "cityadvisor.transit.noRiders.title",
+      "text": "La línea {0} no tiene usuarios"
+    },
+    {
+      "key": "cityadvisor.transit.noRiders.cause",
+      "text": "Nadie usa la línea {0} ({1} paradas)."
+    },
+    {
+      "key": "cityadvisor.transit.noRiders.fix",
+      "text": "Pon las paradas cerca de casas y empleos, o quita la línea."
+    },
+    {
+      "key": "cityadvisor.status.gettingFull",
+      "text": "Uso alto"
+    },
+    {
+      "key": "cityadvisor.problem.gettingFull.title",
+      "text": "{0} de {1}: uso alto"
+    },
+    {
+      "key": "cityadvisor.cause.gettingFull",
+      "text": "{0} de {1} plazas en uso ({2} %)."
+    },
+    {
+      "key": "cityadvisor.fix.gettingFull",
+      "text": "Todavía no es un problema. Planifica el siguiente edificio antes de que se llene."
+    },
+    {
+      "key": "cityadvisor.cause.networkWatch",
+      "text": "La red usa más del 80 % de su capacidad. Planifica más capacidad ahora."
+    },
+    {
+      "key": "cityadvisor.status.busFleetTight",
+      "text": "Pocos buses libres"
+    },
+    {
+      "key": "cityadvisor.problem.busFleetTight.title",
+      "text": "Las líneas usan el {0} % de los buses"
+    },
+    {
+      "key": "cityadvisor.cause.busFleetTight",
+      "text": "Las líneas necesitan {0} buses; las cocheras tienen {1} ({2} %)."
+    },
+    {
+      "key": "cityadvisor.fix.busFleetTight",
+      "text": "Planifica otra cochera antes de que las líneas necesiten más buses."
+    },
+    {
+      "key": "cityadvisor.problems.watch",
+      "text": "Para vigilar"
+    },
+    {
+      "key": "cityadvisor.card.homesAtRisk",
+      "text": "{0} casas en riesgo"
+    },
+    {
+      "key": "cityadvisor.card.homesAtRisk.one",
+      "text": "{0} casa en riesgo"
+    },
+    {
+      "key": "cityadvisor.card.gameAlerts",
+      "text": "Alertas del juego: {0}"
+    },
+    {
+      "key": "cityadvisor.health.title.critical",
+      "text": "{0} casas: asistencia sanitaria deficiente"
+    },
+    {
+      "key": "cityadvisor.health.title.critical.one",
+      "text": "{0} casa: asistencia sanitaria deficiente"
+    },
+    {
+      "key": "cityadvisor.health.title.warning",
+      "text": "{0} casas cerca del límite de salud"
+    },
+    {
+      "key": "cityadvisor.health.title.warning.one",
+      "text": "{0} casa cerca del límite de salud"
+    },
+    {
+      "key": "cityadvisor.health.title.watch",
+      "text": "{0} casas: salud en riesgo al crecer la ciudad"
+    },
+    {
+      "key": "cityadvisor.health.title.watch.one",
+      "text": "{0} casa: salud en riesgo al crecer la ciudad"
+    },
+    {
+      "key": "cityadvisor.health.cause",
+      "text": "El juego mira la salud de cada casa. Límite ahora: {1} puntos. Causas principales: {2}."
+    },
+    {
+      "key": "cityadvisor.health.causeWatch",
+      "text": "Con {4} residentes el límite del juego es {1} puntos. Causas principales: {2}."
+    },
+    {
+      "key": "cityadvisor.health.forecast",
+      "text": "Con 30 000 residentes el límite es 50: {3} casas tendrán la alerta."
+    },
+    {
+      "key": "cityadvisor.health.forecast.one",
+      "text": "Con 30 000 residentes el límite es 50: {3} casa tendrá la alerta."
+    },
+    {
+      "key": "cityadvisor.health.part.noHospital",
+      "text": "sin hospital −{0} pts"
+    },
+    {
+      "key": "cityadvisor.health.part.weakHospital",
+      "text": "hospital débil −{0} pts"
+    },
+    {
+      "key": "cityadvisor.health.part.longTrip",
+      "text": "viaje largo al hospital −{0} pts"
+    },
+    {
+      "key": "cityadvisor.health.part.lowNature",
+      "text": "poca naturaleza −{0} pts"
+    },
+    {
+      "key": "cityadvisor.health.part.pollution",
+      "text": "contaminación y ruido −{0} pts"
+    },
+    {
+      "key": "cityadvisor.health.fix.noHospital",
+      "text": "Construye un hospital cerca de estas casas (botón Planificar)."
+    },
+    {
+      "key": "cityadvisor.health.fix.weakHospital",
+      "text": "Mejora el hospital: trabajadores, presupuesto o más plazas. Un hospital lleno da menos atención."
+    },
+    {
+      "key": "cityadvisor.health.fix.longTrip",
+      "text": "Construye un hospital más cerca de estas casas (botón Planificar)."
+    },
+    {
+      "key": "cityadvisor.health.fix.lowNature",
+      "text": "Pon árboles y decoración cerca de estas casas."
+    },
+    {
+      "key": "cityadvisor.health.fix.pollution",
+      "text": "Aleja la industria y las calles con mucho tráfico de estas casas. Los árboles dan naturaleza, no aire limpio."
+    },
+    {
+      "key": "cityadvisor.gameAlert.title",
+      "text": "El juego muestra {0} alertas: {1}"
+    },
+    {
+      "key": "cityadvisor.gameAlert.title.one",
+      "text": "El juego muestra {0} alerta: {1}"
+    },
+    {
+      "key": "cityadvisor.gameAlert.cause",
+      "text": "El mod todavía no tiene una tarjeta para esto. Cuenta la alerta del juego."
+    },
+    {
+      "key": "cityadvisor.gameAlert.others.title",
+      "text": "Otras alertas del juego: {0}"
+    },
+    {
+      "key": "cityadvisor.gameAlert.others.cause",
+      "text": "{1}"
+    },
+    {
+      "key": "cityadvisor.gameAlert.others.fix",
+      "text": "Abre la lista de alertas del juego para ver los edificios."
+    },
+    {
+      "key": "cityadvisor.gameAlert.others.line",
+      "text": "{0}: {1}"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.noRoadAccess",
+      "text": "sin acceso por calle"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.noPower",
+      "text": "sin electricidad"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.noWater",
+      "text": "sin agua"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.landValue",
+      "text": "valor del suelo bajo"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.noWorkforce",
+      "text": "sin trabajadores"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.unemployed",
+      "text": "desempleo"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.waste",
+      "text": "residuos sin recoger"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.health",
+      "text": "asistencia sanitaria deficiente"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.education",
+      "text": "sin escuela"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.security",
+      "text": "seguridad baja"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.deadEnd",
+      "text": "calle sin salida"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.unemployedWarning",
+      "text": "desempleo en aumento"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.noWorkforceWarning",
+      "text": "pocos trabajadores"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.parking",
+      "text": "aparcamiento"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.flood",
+      "text": "inundación"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.noRoute",
+      "text": "sin ruta"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.expenses",
+      "text": "gastos"
+    },
+    {
+      "key": "cityadvisor.gameAlert.fix.noPower",
+      "text": "Construye más capacidad eléctrica."
+    },
+    {
+      "key": "cityadvisor.gameAlert.fix.noWater",
+      "text": "Construye más capacidad de agua."
+    },
+    {
+      "key": "cityadvisor.gameAlert.fix.waste",
+      "text": "Construye más capacidad de residuos."
+    },
+    {
+      "key": "cityadvisor.gameAlert.fix.health",
+      "text": "Construye o mejora un hospital cerca de las casas marcadas."
+    },
+    {
+      "key": "cityadvisor.gameAlert.fix.education",
+      "text": "Construye una escuela cerca de estas casas o amplía la que está llena."
+    },
+    {
+      "key": "cityadvisor.gameAlert.fix.security",
+      "text": "Construye una comisaría cerca de estas casas o mejora la que hay."
+    },
+    {
+      "key": "cityadvisor.config.fleets",
+      "text": "Vehículos en el mapa"
+    },
+    {
+      "key": "cityadvisor.layer.fleetShow",
+      "text": "Mostrar"
+    },
+    {
+      "key": "cityadvisor.layer.fleetParked",
+      "text": "Estacionados"
+    },
+    {
+      "key": "cityadvisor.layer.fleetAllView",
+      "text": "En vista total"
+    },
+    {
+      "key": "cityadvisor.fleet.bus",
+      "text": "Bus"
+    },
+    {
+      "key": "cityadvisor.fleet.schoolBus",
+      "text": "Bus escolar"
+    },
+    {
+      "key": "cityadvisor.fleet.ambulance",
+      "text": "Ambulancia"
+    },
+    {
+      "key": "cityadvisor.fleet.garbage",
+      "text": "Camión de basura"
+    },
+    {
+      "key": "cityadvisor.fleet.police",
+      "text": "Patrulla"
+    },
+    {
+      "key": "cityadvisor.fleet.group.bus",
+      "text": "Buses"
+    },
+    {
+      "key": "cityadvisor.fleet.group.schoolBus",
+      "text": "Buses escolares"
+    },
+    {
+      "key": "cityadvisor.fleet.group.ambulance",
+      "text": "Ambulancias"
+    },
+    {
+      "key": "cityadvisor.fleet.group.garbage",
+      "text": "Camiones de basura"
+    },
+    {
+      "key": "cityadvisor.fleet.group.police",
+      "text": "Patrullas"
+    },
+    {
+      "key": "cityadvisor.fleet.line",
+      "text": "Línea {0}"
+    },
+    {
+      "key": "cityadvisor.fleet.moving",
+      "text": "en movimiento {0} km/h"
+    },
+    {
+      "key": "cityadvisor.fleet.atStop",
+      "text": "en parada"
+    },
+    {
+      "key": "cityadvisor.fleet.waiting",
+      "text": "esperando"
+    },
+    {
+      "key": "cityadvisor.fleet.parked",
+      "text": "estacionado"
+    },
+    {
+      "key": "cityadvisor.fleet.tooltip",
+      "text": "{0} · {1} · {2}"
+    },
+    {
+      "key": "cityadvisor.detail.fleet",
+      "text": "Vehículos: {0} ({1} en vía, {2} estacionados)"
+    },
+    {
+      "key": "cityadvisor.detail.fleetGarbage",
+      "text": "Camiones de basura: {0} ({1} recogiendo)"
+    },
+    {
+      "key": "cityadvisor.detail.fleetGame",
+      "text": " · juego: {0} en uso"
+    },
+    {
+      "key": "cityadvisor.action.showVehicles",
+      "text": "Mostrar vehículos"
+    },
+    {
+      "key": "cityadvisor.fleet.cardTitle",
+      "text": "{0} · {1}"
+    },
+    {
+      "key": "cityadvisor.fleet.onRoad",
+      "text": "en vía"
+    },
+    {
+      "key": "cityadvisor.fleet.cardState",
+      "text": "{0} · {1} km/h"
+    },
+    {
+      "key": "cityadvisor.fleet.follow",
+      "text": "Seguir"
+    },
+    {
+      "key": "cityadvisor.fleet.unfollow",
+      "text": "Dejar de seguir"
+    },
+    {
+      "key": "cityadvisor.fleet.endParked",
+      "text": "Estacionado: seguimiento detenido"
+    },
+    {
+      "key": "cityadvisor.fleet.endGone",
+      "text": "Ya no está en el mapa: seguimiento detenido"
     }
   ]
 }

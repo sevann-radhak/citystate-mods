@@ -5,7 +5,7 @@ namespace CityAdvisor.src.Core.Analysis
     /// <summary>What a problem puts at stake. A higher value comes first among problems of one severity.</summary>
     public enum Impact
     {
-        /// <summary>Comfort and the rest: parks, transport.</summary>
+        /// <summary>Comfort and the rest: nature, transport.</summary>
         Comfort = 10,
 
         /// <summary>Money only: a building much larger than its users. Nobody loses service.</summary>
@@ -32,7 +32,7 @@ namespace CityAdvisor.src.Core.Analysis
         {
             return problem switch
             {
-                ProblemId.Bankrupt or ProblemId.NetworkOverloaded or ProblemId.NetworkNearLimit => Impact.CityWide,
+                ProblemId.Bankrupt or ProblemId.NetworkOverloaded or ProblemId.NetworkNearLimit or ProblemId.NetworkWatch => Impact.CityWide,
                 ProblemId.Flooded or ProblemId.NoRoad => Impact.Danger,
                 _ => Of(category),
             };

@@ -1,6 +1,6 @@
 namespace CityAdvisor.src.Core.Domain
 {
-    /// <summary>The eight service groups shown in the panel.</summary>
+    /// <summary>The eight groups shown in the panel. Nature has no buildings: it is read from the homes.</summary>
     public enum Category
     {
         Education,
@@ -9,7 +9,7 @@ namespace CityAdvisor.src.Core.Domain
         Energy,
         Water,
         Waste,
-        Parks,
+        Nature,
         Transport,
     }
 

@@ -1,5 +1,7 @@
+using CityAdvisor.src.Core.Analysis;
 using CityAdvisor.src.Core.Coverage;
 using CityAdvisor.src.Core.Domain;
+using CityAdvisor.src.Core.Outcomes;
 using System.Collections.Generic;
 
 namespace CityAdvisor.src.Game
@@ -26,6 +28,10 @@ namespace CityAdvisor.src.Game
         public CityState ReadCity()
         {
             MainInterface ui = MainInterface._;
+            TrafficManager traffic = TrafficManager._;
+            List<NatureLot> nature = new();
+            List<HomeHealthInput> homes = new();
+            ReadHomes(nature, homes);
             return new CityState
             {
                 IsBankrupt = Budget._ != null && Budget._.IsBankrupt(),
@@ -35,7 +41,112 @@ namespace CityAdvisor.src.Game
                 PowerLoad = ui != null ? ui.powerLoad : 0f,
                 WaterLoad = ui != null ? ui.waterLoad : 0f,
                 WasteLoad = ui != null ? ui.wasteLoad : 0f,
+                LinesBusesNeeded = traffic != null ? traffic.linesBusesNeeded : 0,
+                DepotBuses = traffic != null ? traffic.depotBuses : 0,
+                Nature = NatureSummary.Of(nature),
+                Homes = homes,
+                GameAlerts = ui != null && ui.alertCounts != null ? (int[])ui.alertCounts.Clone() : new int[0],
             };
+        }
+
+        /// <summary>
+        /// The nature value of every home with residents (realtime.parksNature, 0 to 100). The game has no park
+        /// buildings: props near the lot raise the value (LotUtils). And the health values of the same homes
+        /// (LotUtils.UpdateResidentialServiceStats): healthTarget, its hospital's serviceQuality, commuteHospital,
+        /// airQuality and quietness. serviceSubTo[Hospital] is -1 without hospital (the game's own test).
+        /// </summary>
+        private static void ReadHomes(List<NatureLot> result, List<HomeHealthInput> homes)
+        {
+            LotUnit[] lots = LotManager.lots;
+            if (lots == null)
+            {
+                return;
+            }
+
+            for (int i = 0; i < lots.Length; i++)
+            {
+                LotUnit lu = lots[i];
+                if (lu == null || lu.data == null || lu.rci != RCI.R || lu.data.residents <= 0)
+                {
+                    continue;
+                }
+
+                if (lu.data.state is not LotState.Built and not LotState.Upgrading)
+                {
+                    continue;
+                }
+
+                result.Add(new NatureLot(i, lu.data.residents, lu.realtime.parksNature, lu.data.center.x, lu.data.center.y, lu.data.center.z));
+
+                int[] subs = lu.data.serviceSubTo;
+                const int hospitalIndex = 6;   // LotUtils.UpdateResidentialServiceStats reads serviceSubTo[6]
+                int hospital = subs != null && hospitalIndex < subs.Length ? subs[hospitalIndex] : -1;
+                LotUnit hospitalLot = hospital >= 0 && hospital < lots.Length ? lots[hospital] : null;
+                homes.Add(new HomeHealthInput
+                {
+                    LotIndex = i,
+                    Residents = lu.data.residents,
+                    X = lu.data.center.x,
+                    Y = lu.data.center.y,
+                    Z = lu.data.center.z,
+                    HealthTarget = lu.realtime.healthTarget,
+                    HasHospital = hospital != -1,
+                    HospitalQuality = hospitalLot != null ? hospitalLot.realtime.serviceQuality : 0f,
+                    CommuteHospital = lu.realtime.commuteHospital,
+                    ParksNature = lu.realtime.parksNature,
+                    AirQuality = lu.realtime.airQuality,
+                    Quietness = lu.realtime.quietness,
+                });
+            }
+        }
+
+        /// <summary>
+        /// The nature sources of the game (LotManager.propAreaData): trees, flowers, decorations (4 m) and fences (6 m),
+        /// with their weight (values.x). Empty when not loaded.
+        /// </summary>
+        public IReadOnlyList<NatureSource> ReadNatureSources()
+        {
+            List<NatureSource> result = new();
+            List<BuildingData> props = LotManager.propAreaData;
+            if (props == null)
+            {
+                return result;
+            }
+
+            foreach (BuildingData d in props)
+            {
+                if (d.values.x > 0f)
+                {
+                    result.Add(new NatureSource(d.position.x, d.position.y, d.position.z, d.values.x));
+                }
+            }
+            return result;
+        }
+
+        /// <summary>True for a bus depot (EstateType.TRA). The game never assigns it workers (World.cs).</summary>
+        private static bool IsDepot(LotUnit lu)
+        {
+            return lu.estate == EstateType.TRA || lu.serviceType == ServiceType.Depot;
+        }
+
+        /// <summary>Buses of a depot: its households with an agent (Census.BusesInUse).</summary>
+        private static int FleetOf(LotUnit lu)
+        {
+            LotHousehold[] households = lu.data.households;
+            if (households == null)
+            {
+                return 0;
+            }
+
+            int count = 0;
+            for (int i = 0; i < households.Length; i++)
+            {
+                if (households[i].allAgentsIndex >= 0)
+                {
+                    count++;
+                }
+            }
+            return count;
         }
 
         /// <summary>Copies every service lot. Uses the same filter as the game's own building inspector.</summary>
@@ -186,6 +297,8 @@ namespace CityAdvisor.src.Game
         {
             bool utility = category.IsUtility();
             bool built = lu.data.state == LotState.Built;
+            bool fleet = IsDepot(lu);
+            bool noPlaces = utility || fleet;   // Depots have buses, not places and not workers
             return new BuildingSnapshot
             {
                 LotIndex = index,
@@ -199,11 +312,14 @@ namespace CityAdvisor.src.Game
                 IsConstructing = lu.data.state == LotState.Constructing,
                 IsUpgrading = lu.data.state == LotState.Upgrading,
                 IsVacant = lu.data.state == LotState.Vacant,
-                Users = utility ? 0f : lu.data.residents,
-                Capacity = utility ? 0f : (float)lu.GetServiceCapacity(),
-                ExpectedCapacity = utility ? 0f : lu.GetServiceExpectedCapacity(),
-                Workers = lu.data.workers,
-                Jobs = lu.data.jobs,
+                Users = noPlaces ? 0f : lu.data.residents,
+                Capacity = noPlaces ? 0f : (float)lu.GetServiceCapacity(),
+                ExpectedCapacity = noPlaces ? 0f : lu.GetServiceExpectedCapacity(),
+                Workers = fleet ? 0f : lu.data.workers,
+                Jobs = fleet ? 0f : lu.data.jobs,
+                IsFleet = fleet,
+                FleetInUse = fleet ? lu.busesInUse : 0,
+                FleetSize = fleet ? FleetOf(lu) : 0,
                 FundingPercent = Budget._ != null ? Budget._.GetGlobalFunding(lu.estate) : 100f,
                 DesignYield = lu.realtime.layoutYield,
                 MonthlyCost = MonthlyCostOf(lu, utility),
@@ -243,7 +359,10 @@ namespace CityAdvisor.src.Game
             return string.IsNullOrEmpty(text) || text == "'" + key + "'" ? lu.serviceType.ToString() : text;
         }
 
-        /// <summary>Maps a game lot to a category. Unknown service types fall back to their estate type.</summary>
+        /// <summary>
+        /// Maps a game lot to a category. Unknown service types fall back to their estate type.
+        /// Parks (ServiceType.Park, EstateType.LEI) are a placeholder of the game: no code places one, so they are no category.
+        /// </summary>
         private static Category? CategoryOf(LotUnit lu)
         {
             return lu.serviceType switch
@@ -254,7 +373,6 @@ namespace CityAdvisor.src.Game
                 ServiceType.Gas => (Category?)Category.Energy,
                 ServiceType.Pump => (Category?)Category.Water,
                 ServiceType.Landfill or ServiceType.Recycling => (Category?)Category.Waste,
-                ServiceType.Park => (Category?)Category.Parks,
                 ServiceType.Depot => (Category?)Category.Transport,
                 _ => lu.estate switch
                 {
@@ -264,7 +382,6 @@ namespace CityAdvisor.src.Game
                     EstateType.POW => (Category?)Category.Energy,
                     EstateType.WAT => (Category?)Category.Water,
                     EstateType.WAS => (Category?)Category.Waste,
-                    EstateType.LEI => (Category?)Category.Parks,
                     EstateType.TRA => (Category?)Category.Transport,
                     _ => null,
                 },

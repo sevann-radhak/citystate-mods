@@ -20,6 +20,10 @@ namespace CityAdvisor.src.Core.Localization
         public const string TabProblems = Prefix + "tab.problems";
         public const string TabBuildings = Prefix + "tab.buildings";
         public const string ProblemsNone = Prefix + "problems.none";
+        public const string ProblemsWatch = Prefix + "problems.watch";
+        public const string CardHomesAtRisk = Prefix + "card.homesAtRisk";
+        public const string CardHomesAtRiskOne = CardHomesAtRisk + HealthKeys.OneSuffix;
+        public const string CardGameAlerts = Prefix + "card.gameAlerts";
 
         // Detail box
         public const string DetailEmpty = Prefix + "detail.empty";
@@ -90,6 +94,67 @@ namespace CityAdvisor.src.Core.Localization
         /// <summary>Prefix of the category names: cityadvisor.category.&lt;key&gt;.</summary>
         public const string CategoryPrefix = Prefix + "category.";
 
+        // Bus depots and nature
+        public const string DetailBuses = Prefix + "detail.buses";
+        public const string ValueBusesInUse = Prefix + "value.busesInUse";
+        public const string CardBuses = Prefix + "card.buses";
+        public const string PanelBuses = Prefix + "panel.buses";
+        public const string DetailBusesFree = Prefix + "detail.busesFree";
+        public const string DetailBusesCity = Prefix + "detail.busesCity";
+        public const string DetailBusesCityFree = Prefix + "detail.busesCityFree";
+        public const string DetailBusesMissing = Prefix + "detail.busesMissing";
+        public const string CardNatureBelow = Prefix + "card.natureBelow";
+        public const string CardNatureHelp = Prefix + "card.natureHelp";
+        public const string NatureTooltip = Prefix + "map.natureTooltip";
+
+        // Transit lines (v8.2)
+        public const string LegendTitle = Prefix + "legend.title";
+        public const string LegendLine = Prefix + "legend.line";
+        public const string LegendNumbers = Prefix + "legend.numbers";
+        public const string LegendNoStats = Prefix + "legend.noStats";
+
+        // Map layers in the options window (v8.2)
+        public const string ConfigMapLayers = Prefix + "config.mapLayers";
+        public const string LayerLines = Prefix + "layer.lines";
+        public const string LayerStops = Prefix + "layer.stops";
+        public const string LayerVehiclesOff = Prefix + "layer.vehiclesOff";
+        public const string LayerNatureSources = Prefix + "layer.natureSources";
+        public const string LayerLowNature = Prefix + "layer.lowNature";
+
+        // Vehicles on the map (v8.4)
+        public const string ConfigFleets = Prefix + "config.fleets";
+        public const string LayerFleetShow = Prefix + "layer.fleetShow";
+        public const string LayerFleetParked = Prefix + "layer.fleetParked";
+        public const string LayerFleetAllView = Prefix + "layer.fleetAllView";
+        public const string FleetBus = Prefix + "fleet.bus";
+        public const string FleetSchoolBus = Prefix + "fleet.schoolBus";
+        public const string FleetAmbulance = Prefix + "fleet.ambulance";
+        public const string FleetGarbage = Prefix + "fleet.garbage";
+        public const string FleetPolice = Prefix + "fleet.police";
+        public const string FleetGroupBus = Prefix + "fleet.group.bus";
+        public const string FleetGroupSchoolBus = Prefix + "fleet.group.schoolBus";
+        public const string FleetGroupAmbulance = Prefix + "fleet.group.ambulance";
+        public const string FleetGroupGarbage = Prefix + "fleet.group.garbage";
+        public const string FleetGroupPolice = Prefix + "fleet.group.police";
+        public const string FleetLine = Prefix + "fleet.line";
+        public const string FleetMoving = Prefix + "fleet.moving";
+        public const string FleetAtStop = Prefix + "fleet.atStop";
+        public const string FleetWaiting = Prefix + "fleet.waiting";
+        public const string FleetParked = Prefix + "fleet.parked";
+        public const string FleetTooltip = Prefix + "fleet.tooltip";
+        public const string DetailFleet = Prefix + "detail.fleet";
+        public const string DetailFleetGarbage = Prefix + "detail.fleetGarbage";
+        public const string DetailFleetGame = Prefix + "detail.fleetGame";
+        public const string ActionShowVehicles = Prefix + "action.showVehicles";
+        // Vehicle card and follow (v8.5)
+        public const string FleetCardTitle = Prefix + "fleet.cardTitle";
+        public const string FleetOnRoad = Prefix + "fleet.onRoad";
+        public const string FleetCardState = Prefix + "fleet.cardState";
+        public const string FleetFollow = Prefix + "fleet.follow";
+        public const string FleetUnfollow = Prefix + "fleet.unfollow";
+        public const string FleetEndParked = Prefix + "fleet.endParked";
+        public const string FleetEndGone = Prefix + "fleet.endGone";
+
         /// <summary>Text that says how many buildings a problem affects.</summary>
         public const string ProblemAffects = Prefix + "problem.affects";
 
@@ -136,6 +201,13 @@ namespace CityAdvisor.src.Core.Localization
         public const string ConfigTitle = Prefix + "config.title";
         public const string ConfigLanguage = Prefix + "config.language";
         public const string ConfigFollowGame = Prefix + "config.followGame";
+        public const string ConfigTextSize = Prefix + "config.textSize";
+        public const string ConfigTextSizeValue = Prefix + "config.textSizeValue";
+        public const string ConfigTextSizeReset = Prefix + "config.textSizeReset";
+        public const string ActionShowHomes = Prefix + "action.showHomes";
+        public const string ActionGoHome = Prefix + "action.goHome";
+        public const string ActionShowHomesTooltip = Prefix + "action.showHomesTooltip";
+        public const string MapAffectedHome = Prefix + "map.affectedHome";
         public const string ConfigResetIcon = Prefix + "config.resetIcon";
         public const string ConfigResetAll = Prefix + "config.resetAll";
         public const string ConfigResetConfirm = Prefix + "config.resetConfirm";

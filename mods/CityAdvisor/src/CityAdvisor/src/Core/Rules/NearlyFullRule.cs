@@ -8,7 +8,7 @@ namespace CityAdvisor.src.Core.Rules
         public Diagnosis Evaluate(BuildingSnapshot building, CityState city)
         {
             float usage = UsageCalculator.For(building, city);
-            return usage < Thresholds.NearlyFull
+            return building.IsFleet || usage < Thresholds.NearlyFull
                 ? null
                 : Diagnosis.Warning(ProblemId.NearlyFull, Rounding.Whole(building.Users), Rounding.Whole(building.Capacity));
         }

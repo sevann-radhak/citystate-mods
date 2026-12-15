@@ -57,6 +57,8 @@ namespace CityAdvisor.Tests
             {
                 keys.Add((string)field.GetValue(null));
             }
+            keys.UnionWith(CityAdvisor.src.Core.Transit.TransitRules.Keys);
+            keys.UnionWith(HealthKeys.Keys);
             return keys;
         }
 

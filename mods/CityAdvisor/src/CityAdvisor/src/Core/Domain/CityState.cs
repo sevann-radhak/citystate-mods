@@ -1,3 +1,8 @@
+using CityAdvisor.src.Core.Analysis;
+using CityAdvisor.src.Core.Outcomes;
+using System;
+using System.Collections.Generic;
+
 namespace CityAdvisor.src.Core.Domain
 {
     /// <summary>City-wide values that the diagnosis rules need.</summary>
@@ -23,6 +28,30 @@ namespace CityAdvisor.src.Core.Domain
 
         /// <summary>Waste network load, 0 to 1 or more.</summary>
         public float WasteLoad { get; init; }
+
+        /// <summary>Buses that the bus lines need (TrafficManager.linesBusesNeeded). Zero when unknown.</summary>
+        public int LinesBusesNeeded { get; init; }
+
+        /// <summary>Buses of all the depots (TrafficManager.depotBuses). Zero when unknown.</summary>
+        public int DepotBuses { get; init; }
+
+        /// <summary>
+        /// Buses the lines need for each bus of the depots, as the game colours the depot icon
+        /// (MainInterface: linesBusesNeeded / max(depotBuses, 1)). Zero without lines.
+        /// </summary>
+        public float BusFleetLoad => LinesBusesNeeded / (float)System.Math.Max(DepotBuses, 1);
+
+        /// <summary>Months until each utility network reaches the critical mark at its pace (NetworkHistory). Empty when unknown.</summary>
+        public IReadOnlyDictionary<Category, int> NetworkMonths { get; set; } = new Dictionary<Category, int>();
+
+        /// <summary>The game's alert counts, index = (int)<see cref="GameAlert"/> (MainInterface.alertCounts). Empty when not read.</summary>
+        public IReadOnlyList<int> GameAlerts { get; init; } = Array.Empty<int>();
+
+        /// <summary>The health values of the homes with residents (SPEC v8.3). Empty when not read.</summary>
+        public IReadOnlyList<HomeHealthInput> Homes { get; init; } = Array.Empty<HomeHealthInput>();
+
+        /// <summary>Nature near the homes. Empty when not read.</summary>
+        public NatureSummary Nature { get; init; } = NatureSummary.Empty;
 
         /// <summary>Network load of a utility category. Other categories return 0.</summary>
         public float NetworkLoad(Category category)

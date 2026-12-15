@@ -10,7 +10,7 @@
     },
     {
       "key": "cityadvisor.panel.summary",
-      "text": "Зданий: {0}, критических: {1}, с предупреждением: {2}"
+      "text": "Зданий: {0}, критических: {1}, с предупреждением: {2} · под наблюдением: {3}"
     },
     {
       "key": "cityadvisor.panel.footer",
@@ -83,6 +83,22 @@
     {
       "key": "cityadvisor.action.go",
       "text": "К нему"
+    },
+    {
+      "key": "cityadvisor.action.showHomes",
+      "text": "Показать дома ({0})"
+    },
+    {
+      "key": "cityadvisor.action.goHome",
+      "text": "К дому"
+    },
+    {
+      "key": "cityadvisor.action.showHomesTooltip",
+      "text": "Выбирает фильтр Здоровье и отмечает дома на карте: красный критично, янтарный предупреждение, жёлтый под наблюдением. Камера переходит к ним."
+    },
+    {
+      "key": "cityadvisor.map.affectedHome",
+      "text": "Пострадавший дом"
     },
     {
       "key": "cityadvisor.card.none",
@@ -197,8 +213,8 @@
       "text": "Отходы"
     },
     {
-      "key": "cityadvisor.category.parks",
-      "text": "Парки"
+      "key": "cityadvisor.category.nature",
+      "text": "Природа"
     },
     {
       "key": "cityadvisor.category.transport",
@@ -557,6 +573,18 @@
       "text": "Сбросить положение значка"
     },
     {
+      "key": "cityadvisor.config.textSize",
+      "text": "Размер текста"
+    },
+    {
+      "key": "cityadvisor.config.textSizeValue",
+      "text": "Размер текста: {0} %"
+    },
+    {
+      "key": "cityadvisor.config.textSizeReset",
+      "text": "Сбросить"
+    },
+    {
       "key": "cityadvisor.config.tooltip",
       "text": "Настройки"
     },
@@ -771,6 +799,554 @@
     {
       "key": "cityadvisor.panel.costTooltip",
       "text": "<b>Расходы в месяц</b>\nСколько вы платите в месяц за показанные службы: зарплаты и постоянная сумма за здание.\nЗависит от бюджета и зарплат в городе.\nЦена строительства не входит."
+    },
+    {
+      "key": "cityadvisor.detail.buses",
+      "text": "Автобусы"
+    },
+    {
+      "key": "cityadvisor.value.busesInUse",
+      "text": "{0} / {1} в работе"
+    },
+    {
+      "key": "cityadvisor.card.buses",
+      "text": "{0} из {1} автобусов в работе"
+    },
+    {
+      "key": "cityadvisor.panel.buses",
+      "text": "Автобусы в работе: {0} из {1} · Линиям нужно: {2}"
+    },
+    {
+      "key": "cityadvisor.detail.busesMissing",
+      "text": "Не хватает автобусов"
+    },
+    {
+      "key": "cityadvisor.card.natureBelow",
+      "text": "{0} % жителей ниже 50"
+    },
+    {
+      "key": "cityadvisor.status.busFleetShort",
+      "text": "Мало автобусов"
+    },
+    {
+      "key": "cityadvisor.problem.busFleetShort.title",
+      "text": "Линиям нужно больше автобусов, чем есть в депо"
+    },
+    {
+      "key": "cityadvisor.cause.busFleetShort",
+      "text": "Линиям нужно {0} автобусов; в депо {1} ({2} %)."
+    },
+    {
+      "key": "cityadvisor.fix.busFleetShort",
+      "text": "Постройте ещё одно автобусное депо или сократите линии."
+    },
+    {
+      "key": "cityadvisor.status.depotUnused",
+      "text": "Не используется"
+    },
+    {
+      "key": "cityadvisor.problem.depotUnused.title",
+      "text": "{0} из {1}: депо не используется"
+    },
+    {
+      "key": "cityadvisor.cause.depotUnused",
+      "text": "Ни один автобус этого депо не работает ({0} автобусов)."
+    },
+    {
+      "key": "cityadvisor.fix.depotUnused",
+      "text": "Добавьте автобусную линию, которая его использует."
+    },
+    {
+      "key": "cityadvisor.status.lowNature",
+      "text": "Мало природы"
+    },
+    {
+      "key": "cityadvisor.problem.lowNature.title",
+      "text": "Мало природы у домов"
+    },
+    {
+      "key": "cityadvisor.cause.lowNature",
+      "text": "Природа у домов: в среднем {0} из 100; {1} % жителей живут ниже 50."
+    },
+    {
+      "key": "cityadvisor.fix.lowNature",
+      "text": "Ставьте деревья, цветы или декор рядом с домами: каждый объект помогает только своей зоне. Здоровье растёт до +10."
+    },
+    {
+      "key": "cityadvisor.detail.busesFree",
+      "text": "Свободные автобусы"
+    },
+    {
+      "key": "cityadvisor.detail.busesCity",
+      "text": "Город"
+    },
+    {
+      "key": "cityadvisor.detail.busesCityFree",
+      "text": "{0} свободных автобусов в других депо"
+    },
+    {
+      "key": "cityadvisor.card.natureHelp",
+      "text": "Природа — это деревья, цветы, декор и заборы у домов. Каждый объект помогает лишь в нескольких метрах.\nСлой игры: Окружающая среда."
+    },
+    {
+      "key": "cityadvisor.map.natureTooltip",
+      "text": "Природа {0}/100"
+    },
+    {
+      "key": "cityadvisor.legend.title",
+      "text": "Автобусные линии ({0})"
+    },
+    {
+      "key": "cityadvisor.legend.line",
+      "text": "Линия {0}"
+    },
+    {
+      "key": "cityadvisor.legend.numbers",
+      "text": "{0} пасс. · автобусы {1}/{2} · {3} ост. · {4} км · {5} на пасс."
+    },
+    {
+      "key": "cityadvisor.legend.noStats",
+      "text": "Нет данных игры"
+    },
+    {
+      "key": "cityadvisor.config.mapLayers",
+      "text": "Слои карты"
+    },
+    {
+      "key": "cityadvisor.layer.lines",
+      "text": "Линии"
+    },
+    {
+      "key": "cityadvisor.layer.stops",
+      "text": "Остановки"
+    },
+    {
+      "key": "cityadvisor.layer.vehiclesOff",
+      "text": "Положение транспорта не прошло проверку: см. Player.log"
+    },
+    {
+      "key": "cityadvisor.layer.natureSources",
+      "text": "Источники природы"
+    },
+    {
+      "key": "cityadvisor.layer.lowNature",
+      "text": "Дома с малой природой"
+    },
+    {
+      "key": "cityadvisor.status.depotFull",
+      "text": "Нет свободных автобусов"
+    },
+    {
+      "key": "cityadvisor.problem.depotFull.title",
+      "text": "{0} из {1}: депо без свободных автобусов"
+    },
+    {
+      "key": "cityadvisor.cause.depotFull",
+      "text": "Все {0} из {1} автобусов на линиях."
+    },
+    {
+      "key": "cityadvisor.fix.depotFull",
+      "text": "Другие депо дадут автобусы, если линиям нужно больше."
+    },
+    {
+      "key": "cityadvisor.transit.short.title",
+      "text": "Линии {0} нужно ещё {1} автобусов"
+    },
+    {
+      "key": "cityadvisor.transit.short.cause",
+      "text": "На линии {0} {2} автобусов; игра советует {3}."
+    },
+    {
+      "key": "cityadvisor.transit.short.fix",
+      "text": "Добавьте автобусы на линию или постройте ещё одно депо."
+    },
+    {
+      "key": "cityadvisor.transit.noRiders.title",
+      "text": "На линии {0} нет пассажиров"
+    },
+    {
+      "key": "cityadvisor.transit.noRiders.cause",
+      "text": "Линией {0} никто не ездит ({1} ост.)."
+    },
+    {
+      "key": "cityadvisor.transit.noRiders.fix",
+      "text": "Поставьте остановки у домов и работ или удалите линию."
+    },
+    {
+      "key": "cityadvisor.status.gettingFull",
+      "text": "Высокая загрузка"
+    },
+    {
+      "key": "cityadvisor.problem.gettingFull.title",
+      "text": "{0} из {1}: высокая загрузка"
+    },
+    {
+      "key": "cityadvisor.cause.gettingFull",
+      "text": "Занято {0} из {1} мест ({2} %)."
+    },
+    {
+      "key": "cityadvisor.fix.gettingFull",
+      "text": "Пока не проблема. Запланируйте следующее здание, пока оно не заполнено."
+    },
+    {
+      "key": "cityadvisor.cause.networkWatch",
+      "text": "Сеть использует более 80 % мощности. Запланируйте новую мощность сейчас."
+    },
+    {
+      "key": "cityadvisor.status.busFleetTight",
+      "text": "Мало свободных автобусов"
+    },
+    {
+      "key": "cityadvisor.problem.busFleetTight.title",
+      "text": "Линии используют {0} % автобусов"
+    },
+    {
+      "key": "cityadvisor.cause.busFleetTight",
+      "text": "Линиям нужно {0} автобусов; в депо {1} ({2} %)."
+    },
+    {
+      "key": "cityadvisor.fix.busFleetTight",
+      "text": "Запланируйте ещё одно депо, пока линиям не нужно больше автобусов."
+    },
+    {
+      "key": "cityadvisor.problems.watch",
+      "text": "Под наблюдением"
+    },
+    {
+      "key": "cityadvisor.card.homesAtRisk",
+      "text": "{0} домов под угрозой"
+    },
+    {
+      "key": "cityadvisor.card.homesAtRisk.one",
+      "text": "{0} дом под угрозой"
+    },
+    {
+      "key": "cityadvisor.card.gameAlerts",
+      "text": "Оповещения игры: {0}"
+    },
+    {
+      "key": "cityadvisor.health.title.critical",
+      "text": "{0} домов: плохое здравоохранение"
+    },
+    {
+      "key": "cityadvisor.health.title.critical.one",
+      "text": "{0} дом: плохое здравоохранение"
+    },
+    {
+      "key": "cityadvisor.health.title.warning",
+      "text": "{0} домов у границы здоровья"
+    },
+    {
+      "key": "cityadvisor.health.title.warning.one",
+      "text": "{0} дом у границы здоровья"
+    },
+    {
+      "key": "cityadvisor.health.title.watch",
+      "text": "{0} домов: здоровье под угрозой при росте города"
+    },
+    {
+      "key": "cityadvisor.health.title.watch.one",
+      "text": "{0} дом: здоровье под угрозой при росте города"
+    },
+    {
+      "key": "cityadvisor.health.cause",
+      "text": "Игра проверяет здоровье каждого дома. Граница сейчас: {1} очк. Главные причины: {2}."
+    },
+    {
+      "key": "cityadvisor.health.causeWatch",
+      "text": "При {4} жителях граница игры {1} очк. Главные причины: {2}."
+    },
+    {
+      "key": "cityadvisor.health.forecast",
+      "text": "При 30 000 жителей граница 50: {3} домов получат оповещение."
+    },
+    {
+      "key": "cityadvisor.health.forecast.one",
+      "text": "При 30 000 жителей граница 50: {3} дом получит оповещение."
+    },
+    {
+      "key": "cityadvisor.health.part.noHospital",
+      "text": "нет больницы −{0} очк."
+    },
+    {
+      "key": "cityadvisor.health.part.weakHospital",
+      "text": "слабая больница −{0} очк."
+    },
+    {
+      "key": "cityadvisor.health.part.longTrip",
+      "text": "долгий путь до больницы −{0} очк."
+    },
+    {
+      "key": "cityadvisor.health.part.lowNature",
+      "text": "мало природы −{0} очк."
+    },
+    {
+      "key": "cityadvisor.health.part.pollution",
+      "text": "загрязнение и шум −{0} очк."
+    },
+    {
+      "key": "cityadvisor.health.fix.noHospital",
+      "text": "Постройте больницу рядом с этими домами (кнопка «План»)."
+    },
+    {
+      "key": "cityadvisor.health.fix.weakHospital",
+      "text": "Улучшите больницу: персонал, бюджет или места. Переполненная больница лечит хуже."
+    },
+    {
+      "key": "cityadvisor.health.fix.longTrip",
+      "text": "Постройте больницу ближе к этим домам (кнопка «План»)."
+    },
+    {
+      "key": "cityadvisor.health.fix.lowNature",
+      "text": "Поставьте деревья и декор рядом с этими домами."
+    },
+    {
+      "key": "cityadvisor.health.fix.pollution",
+      "text": "Уберите промышленность и оживлённые улицы от этих домов. Деревья дают природу, а не чистый воздух."
+    },
+    {
+      "key": "cityadvisor.gameAlert.title",
+      "text": "Игра показывает {0} оповещений: {1}"
+    },
+    {
+      "key": "cityadvisor.gameAlert.title.one",
+      "text": "Игра показывает {0} оповещение: {1}"
+    },
+    {
+      "key": "cityadvisor.gameAlert.cause",
+      "text": "У мода пока нет карточки для этого. Учитывается оповещение игры."
+    },
+    {
+      "key": "cityadvisor.gameAlert.others.title",
+      "text": "Другие оповещения игры: {0}"
+    },
+    {
+      "key": "cityadvisor.gameAlert.others.cause",
+      "text": "{1}"
+    },
+    {
+      "key": "cityadvisor.gameAlert.others.fix",
+      "text": "Откройте список оповещений игры, чтобы найти здания."
+    },
+    {
+      "key": "cityadvisor.gameAlert.others.line",
+      "text": "{0}: {1}"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.noRoadAccess",
+      "text": "нет доступа к дороге"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.noPower",
+      "text": "нет электричества"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.noWater",
+      "text": "нет воды"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.landValue",
+      "text": "низкая стоимость земли"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.noWorkforce",
+      "text": "нет работников"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.unemployed",
+      "text": "безработица"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.waste",
+      "text": "мусор не вывезен"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.health",
+      "text": "плохое здравоохранение"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.education",
+      "text": "нет школы"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.security",
+      "text": "низкая безопасность"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.deadEnd",
+      "text": "тупик"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.unemployedWarning",
+      "text": "растёт безработица"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.noWorkforceWarning",
+      "text": "мало работников"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.parking",
+      "text": "парковка"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.flood",
+      "text": "наводнение"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.noRoute",
+      "text": "нет маршрута"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.expenses",
+      "text": "расходы"
+    },
+    {
+      "key": "cityadvisor.gameAlert.fix.noPower",
+      "text": "Постройте больше электромощности."
+    },
+    {
+      "key": "cityadvisor.gameAlert.fix.noWater",
+      "text": "Постройте больше водной мощности."
+    },
+    {
+      "key": "cityadvisor.gameAlert.fix.waste",
+      "text": "Постройте больше мощности для мусора."
+    },
+    {
+      "key": "cityadvisor.gameAlert.fix.health",
+      "text": "Постройте или улучшите больницу рядом с отмеченными домами."
+    },
+    {
+      "key": "cityadvisor.gameAlert.fix.education",
+      "text": "Постройте школу рядом с этими домами или расширьте заполненную."
+    },
+    {
+      "key": "cityadvisor.gameAlert.fix.security",
+      "text": "Постройте полицейский участок рядом с этими домами или улучшите имеющийся."
+    },
+    {
+      "key": "cityadvisor.config.fleets",
+      "text": "Транспорт на карте"
+    },
+    {
+      "key": "cityadvisor.layer.fleetShow",
+      "text": "Показать"
+    },
+    {
+      "key": "cityadvisor.layer.fleetParked",
+      "text": "На стоянке"
+    },
+    {
+      "key": "cityadvisor.layer.fleetAllView",
+      "text": "Общий вид"
+    },
+    {
+      "key": "cityadvisor.fleet.bus",
+      "text": "Автобус"
+    },
+    {
+      "key": "cityadvisor.fleet.schoolBus",
+      "text": "Школьный автобус"
+    },
+    {
+      "key": "cityadvisor.fleet.ambulance",
+      "text": "Скорая помощь"
+    },
+    {
+      "key": "cityadvisor.fleet.garbage",
+      "text": "Мусоровоз"
+    },
+    {
+      "key": "cityadvisor.fleet.police",
+      "text": "Полицейская машина"
+    },
+    {
+      "key": "cityadvisor.fleet.group.bus",
+      "text": "Автобусы"
+    },
+    {
+      "key": "cityadvisor.fleet.group.schoolBus",
+      "text": "Школьные автобусы"
+    },
+    {
+      "key": "cityadvisor.fleet.group.ambulance",
+      "text": "Скорые"
+    },
+    {
+      "key": "cityadvisor.fleet.group.garbage",
+      "text": "Мусоровозы"
+    },
+    {
+      "key": "cityadvisor.fleet.group.police",
+      "text": "Полицейские машины"
+    },
+    {
+      "key": "cityadvisor.fleet.line",
+      "text": "Линия {0}"
+    },
+    {
+      "key": "cityadvisor.fleet.moving",
+      "text": "едет {0} км/ч"
+    },
+    {
+      "key": "cityadvisor.fleet.atStop",
+      "text": "на остановке"
+    },
+    {
+      "key": "cityadvisor.fleet.waiting",
+      "text": "ждёт"
+    },
+    {
+      "key": "cityadvisor.fleet.parked",
+      "text": "на стоянке"
+    },
+    {
+      "key": "cityadvisor.fleet.tooltip",
+      "text": "{0} · {1} · {2}"
+    },
+    {
+      "key": "cityadvisor.detail.fleet",
+      "text": "Транспорт: {0} ({1} в пути, {2} на стоянке)"
+    },
+    {
+      "key": "cityadvisor.detail.fleetGarbage",
+      "text": "Мусоровозы: {0} ({1} собирают)"
+    },
+    {
+      "key": "cityadvisor.detail.fleetGame",
+      "text": " · игра: {0} в работе"
+    },
+    {
+      "key": "cityadvisor.action.showVehicles",
+      "text": "Показать транспорт"
+    },
+    {
+      "key": "cityadvisor.fleet.cardTitle",
+      "text": "{0} · {1}"
+    },
+    {
+      "key": "cityadvisor.fleet.onRoad",
+      "text": "в пути"
+    },
+    {
+      "key": "cityadvisor.fleet.cardState",
+      "text": "{0} · {1} км/ч"
+    },
+    {
+      "key": "cityadvisor.fleet.follow",
+      "text": "Следить"
+    },
+    {
+      "key": "cityadvisor.fleet.unfollow",
+      "text": "Перестать следить"
+    },
+    {
+      "key": "cityadvisor.fleet.endParked",
+      "text": "Припаркован: слежение остановлено"
+    },
+    {
+      "key": "cityadvisor.fleet.endGone",
+      "text": "Больше нет на карте: слежение остановлено"
     }
   ]
 }

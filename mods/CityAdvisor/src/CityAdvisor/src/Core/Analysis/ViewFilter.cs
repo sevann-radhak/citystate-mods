@@ -65,6 +65,10 @@ namespace CityAdvisor.src.Core.Analysis
             {
                 return PassesGroup(a.Group);
             }
+            if (a.AnyCategory)
+            {
+                return categories.Count == 0 && !HasKindFilter;
+            }
             if (!PassesCategory(a.Category))
             {
                 return false;

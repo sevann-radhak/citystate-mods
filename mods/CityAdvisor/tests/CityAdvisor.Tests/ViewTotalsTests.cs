@@ -54,7 +54,7 @@ namespace CityAdvisor.Tests
             Assert.Equal(2f, Totals(Category.Education).Vacancies);
             Assert.Equal(57f, Totals(Category.Health).Cost);
             Assert.Equal(5f, Totals(Category.Health).Vacancies);
-            Assert.Equal(0f, Totals(Category.Parks).Cost);
+            Assert.Equal(0f, Totals(Category.Nature).Cost);
         }
 
         [Fact]

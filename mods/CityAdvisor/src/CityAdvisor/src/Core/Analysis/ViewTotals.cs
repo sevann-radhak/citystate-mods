@@ -3,7 +3,10 @@ using System.Collections.Generic;
 
 namespace CityAdvisor.src.Core.Analysis
 {
-    /// <summary>Cost and staff of the buildings that pass the filter. The header shows them, so they always match the list.</summary>
+    /// <summary>
+    /// Cost and staff of the buildings that pass the filter. The header shows them, so they always match the list.
+    /// Depots have no staff in the game: they count for the cost only.
+    /// </summary>
     public sealed class ViewTotals
     {
         /// <summary>Monthly cost of all the buildings, also the closed ones when the game charges them.</summary>
@@ -34,7 +37,7 @@ namespace CityAdvisor.src.Core.Analysis
             {
                 totals.Cost += b.Snapshot.MonthlyCost;
                 totals.Vacancies += VacanciesOf(b);
-                if (b.IsOpen)
+                if (b.IsOpen && !b.Snapshot.IsFleet)
                 {
                     totals.Workers += b.Snapshot.Workers;
                     totals.Jobs += b.Snapshot.Jobs;
@@ -46,7 +49,7 @@ namespace CityAdvisor.src.Core.Analysis
         /// <summary>Empty jobs of one building, never below 0. A closed building looks for nobody: it has none.</summary>
         public static float VacanciesOf(BuildingReport b)
         {
-            return b.IsOpen ? Math.Max(0f, b.Snapshot.Jobs - b.Snapshot.Workers) : 0f;
+            return b.IsOpen && !b.Snapshot.IsFleet ? Math.Max(0f, b.Snapshot.Jobs - b.Snapshot.Workers) : 0f;
         }
     }
 }

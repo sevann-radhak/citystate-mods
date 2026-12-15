@@ -97,10 +97,10 @@ namespace CityAdvisor.src.Core.Analysis
         /// <summary>Lot indices that have samples, for saving.</summary>
         public IEnumerable<int> Lots => byLot.Keys;
 
-        /// <summary>Only open, built, non-utility buildings with places have a meaningful history.</summary>
+        /// <summary>Only open, built, non-utility buildings with places have a meaningful history. Depots have none.</summary>
         public static bool IsEligible(BuildingSnapshot b)
         {
-            return b.IsBuilt && b.IsOpen && !b.Category.IsUtility() && b.Capacity > 0f;
+            return b.IsBuilt && b.IsOpen && !b.Category.IsUtility() && !b.IsFleet && b.Capacity > 0f;
         }
     }
 }

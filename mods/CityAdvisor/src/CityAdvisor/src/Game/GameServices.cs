@@ -107,10 +107,58 @@ namespace CityAdvisor.src.Game
         }
 
         /// <summary>Moves the game camera to the building. The game's own info panel is not opened.</summary>
-        public static void GoTo(BuildingSnapshot building)
+        public static void GoTo(BuildingSnapshot building, Rect? panel = null)
         {
-            Vector3 position = new(building.X, building.Y, building.Z);
-            Metropolis_Camera._?.MoveCameraTo(position, keepZoom: true);
+            GoTo(building.X, building.Y, building.Z, panel);
+        }
+
+        /// <summary>Moves the game camera to a point (e.g. a home), in the free map area beside the panel.</summary>
+        public static void GoTo(float x, float y, float z, Rect? panel)
+        {
+            Vector3 position = new(x, y, z);
+            Metropolis_Camera._?.MoveCameraTo(position + FreeAreaOffset(position.y, panel), keepZoom: true);
+        }
+
+        /// <summary>
+        /// The camera puts its target in the screen centre. With our panel open the centre is often under it, and a
+        /// marker under the panel is hidden. This offset (on the ground) puts the target in the centre of the free map
+        /// area instead: the part of the screen left or right of the panel, whichever is wider. Zero without a panel.
+        /// </summary>
+        private static Vector3 FreeAreaOffset(float groundY, Rect? panel)
+        {
+            Camera cam = Metropolis_Camera.cam;
+            if (cam == null || !panel.HasValue)
+            {
+                return Vector3.zero;
+            }
+
+            Rect p = panel.Value;
+            float left = Mathf.Max(0f, p.xMin);
+            float right = Mathf.Max(0f, Screen.width - p.xMax);
+            Vector2 centre = new(Screen.width / 2f, Screen.height / 2f);
+            Vector2 free = left >= right ? new Vector2(left / 2f, centre.y) : new Vector2(p.xMax + (right / 2f), centre.y);
+            if (Mathf.Max(left, right) < 200f || !GroundAt(cam, centre, groundY, out Vector3 a) || !GroundAt(cam, free, groundY, out Vector3 b))
+            {
+                return Vector3.zero;
+            }
+
+            Vector3 offset = a - b;
+            offset.y = 0f;
+            return offset;
+        }
+
+        private static bool GroundAt(Camera cam, Vector2 screen, float groundY, out Vector3 point)
+        {
+            Ray ray = cam.ScreenPointToRay(new Vector3(screen.x, screen.y, 0f));
+            Plane ground = new(Vector3.up, new Vector3(0f, groundY, 0f));
+            if (ground.Raycast(ray, out float distance))
+            {
+                point = ray.GetPoint(distance);
+                return true;
+            }
+
+            point = default;
+            return false;
         }
 
         /// <summary>Opens the game's own info panel of a building. Only used when the player clicks our marker.</summary>
@@ -212,7 +260,7 @@ namespace CityAdvisor.src.Game
                 Category.Energy => EstateType.POW,
                 Category.Water => EstateType.WAT,
                 Category.Waste => EstateType.WAS,
-                Category.Parks => EstateType.LEI,
+                Category.Nature => EstateType.LEI,
                 Category.Transport => EstateType.TRA,
                 _ => null,
             };
@@ -250,7 +298,7 @@ namespace CityAdvisor.src.Game
             return Mathf.RoundToInt(value).ToString("N0", System.Globalization.CultureInfo.InvariantCulture);
         }
 
-        /// <summary>The game icon of a category. Parks use the mod's own tree icon.</summary>
+        /// <summary>The game icon of a category. Nature uses the mod's own tree icon.</summary>
         private static bool loggedCategoryIcons;
         private static readonly Dictionary<Sprite, Sprite> glyphs = new();
 
@@ -409,7 +457,7 @@ namespace CityAdvisor.src.Game
                 Category.Energy => ui?.powerIcon,
                 Category.Water => ui?.waterIcon,
                 Category.Waste => ui?.wasteIcon,
-                Category.Parks => UiSprites.Tree,
+                Category.Nature => UiSprites.Tree,
                 Category.Transport => Census._?.spriteBus,
                 _ => null,
             };

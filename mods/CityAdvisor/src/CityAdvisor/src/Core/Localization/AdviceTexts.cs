@@ -57,6 +57,8 @@ namespace CityAdvisor.src.Core.Localization
             return arg switch
             {
                 CoverageService service => ServiceName(service),
+                TextRef reference => text.Get(reference.Key, (reference.Args ?? new object[0]).Select(Name).ToArray()),
+                IReadOnlyList<TextRef> references => string.Join(" · ", references.Select(Name)),
                 BuildingReport building => problems.BuildingName(building),
                 IReadOnlyList<BuildingReport> buildings => string.Join(", ", buildings.Take(MaxNames).Select(problems.BuildingName))
                     + (buildings.Count > MaxNames ? ", …" : string.Empty),

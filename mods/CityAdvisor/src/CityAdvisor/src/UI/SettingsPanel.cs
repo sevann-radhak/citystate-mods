@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using CityAdvisor.src.Core.Localization;
 using UnityEngine;
 using UnityEngine.UI;
@@ -8,11 +9,23 @@ namespace CityAdvisor.src.UI
 {
     /// <summary>
     /// Options window opened from the gear of the panel: the language of the mod (or the game's own),
-    /// the ring strength, the icon place and a reset of everything. Choices are applied at once.
+    /// the ring strength, the map layers, the icon place and a reset of everything. Choices are applied at once.
     /// The window height follows its content, so every button stays inside the window. The gear toggles it.
     /// </summary>
     public sealed class SettingsPanel
     {
+        /// <summary>One on/off choice of the "Map layers" group. A choice that is not available is grey, with a tooltip.</summary>
+        public sealed class LayerToggle
+        {
+            public string Label;
+            public Func<bool> IsOn;
+            public Action<bool> Set;
+            public bool Available = true;
+            public string UnavailableTip;
+            /// <summary>Toggles with the same group form one row: the group name, then its choices (v8.4 fleets).</summary>
+            public string Group;
+        }
+
         private const float Width = 720f;
         private const float Margin = -24f;     // The window content starts 48 px in: -24 puts the text 24 px from the edge
         private const float InnerWidth = 672f;
@@ -34,13 +47,17 @@ namespace CityAdvisor.src.UI
         private Func<string, string> text;
         private Func<string> ringText;
         private Action<int> onRingStep;
+        private Func<string> textSizeText;
+        private Action<int> onTextStep;
+        private IReadOnlyList<LayerToggle> layers = Array.Empty<LayerToggle>();
 
         public bool IsOpen => window != null;
 
         /// <summary>Closes the window when open, opens it when closed (the gear toggles it).</summary>
         public void Toggle(string title, IReadOnlyList<string> languages, string current,
             Action<string> onLanguage, Action onReset, Action onResetAll, Func<string, string> text,
-            Func<string> ringText, Action<int> onRingStep)
+            Func<string> ringText, Action<int> onRingStep, Func<string> textSizeText, Action<int> onTextStep,
+            IReadOnlyList<LayerToggle> layers)
         {
             if (IsOpen)
             {
@@ -48,17 +65,20 @@ namespace CityAdvisor.src.UI
                 return;
             }
 
-            Open(title, languages, current, onLanguage, onReset, onResetAll, text, ringText, onRingStep);
+            Open(title, languages, current, onLanguage, onReset, onResetAll, text, ringText, onRingStep, textSizeText, onTextStep, layers);
         }
 
         /// <param name="current">The language picked now; null = follow the game's language.</param>
         /// <param name="onLanguage">Gets the language name, or null for "same as the game".</param>
         /// <param name="ringText">The current ring strength as text, e.g. "Ring strength: 8 %".</param>
-        /// <param name="onRingStep">Gets +1 or -1: one step of the ring strength.</param>
+        /// <param name="onRingStep">Gets +1 or -1: one step of the ring strength; 0: the default strength.</param>
+        /// <param name="textSizeText">The current text size as text, e.g. "Text size: 100 %".</param>
+        /// <param name="onTextStep">Gets +1 or -1: one step of the text size; 0: the default size.</param>
         /// <param name="onResetAll">Restores every setting to its default (after the confirmation line).</param>
         public void Open(string title, IReadOnlyList<string> languages, string current,
             Action<string> onLanguage, Action onReset, Action onResetAll, Func<string, string> text,
-            Func<string> ringText, Action<int> onRingStep)
+            Func<string> ringText, Action<int> onRingStep, Func<string> textSizeText, Action<int> onTextStep,
+            IReadOnlyList<LayerToggle> layers)
         {
             if (window != null || SGModUIResources._ == null)
             {
@@ -74,6 +94,9 @@ namespace CityAdvisor.src.UI
             this.text = text;
             this.ringText = ringText;
             this.onRingStep = onRingStep;
+            this.textSizeText = textSizeText;
+            this.onTextStep = onTextStep;
+            this.layers = layers ?? Array.Empty<LayerToggle>();
             confirming = false;
             Build();
         }
@@ -110,7 +133,17 @@ namespace CityAdvisor.src.UI
             float gridBottom = gridTop + rows * RowPitch - Gap;
             float ringTop = gridBottom + 28f;           // Label, value, then the two step buttons
             float ringButtonsTop = ringTop + 96f;
-            float iconTop = ringButtonsTop + RowPitch + 16f;
+            float textTop = ringButtonsTop + RowPitch + 16f;   // Text size: label, value, then -, + and reset
+            float textButtonsTop = textTop + 96f;
+            float layersTop = textButtonsTop + RowPitch + 16f;   // "Map layers": title, then the choices in two columns
+            List<LayerToggle> plain = layers.Where(l => l.Group == null).ToList();
+            List<IGrouping<string, LayerToggle>> groups = layers.Where(l => l.Group != null).GroupBy(l => l.Group).ToList();
+            int layerRows = (plain.Count + 1) / 2;
+            float layersGrid = layersTop + 52f;
+            float fleetTop = layersGrid + (layerRows * RowPitch) + 16f;   // "Vehicles on the map": title, then one row per fleet
+            float fleetGrid = fleetTop + 52f;
+            float layersBottom = groups.Count > 0 ? fleetGrid + (groups.Count * RowPitch) + 16f : fleetTop;
+            float iconTop = layers.Count > 0 ? layersBottom : layersTop;
             float resetAllTop = iconTop + RowPitch;
             float confirmTop = resetAllTop + RowPitch;  // Only when confirming
             float contentBottom = confirming ? confirmTop + RowHeight * 2f + Gap : resetAllTop + RowHeight;
@@ -166,6 +199,57 @@ namespace CityAdvisor.src.UI
                 value.text = ringText();
             });
             Button(plus, "+");
+            float resetLeft = (stepWidth + Gap) * 2f;
+            Image ringReset = ServicePanel.Box(content, Margin + resetLeft, ringButtonsTop, fullWidth - resetLeft, RowHeight, Palette.ButtonBackground, () =>
+            {
+                onRingStep(0);
+                value.text = ringText();
+            });
+            Button(ringReset, text(TextKeys.ConfigTextSizeReset));
+
+            // Text size of the panels: the same steps, and a reset. The window is built again in the new size.
+            ServicePanel.Text(content, "<b>" + text(TextKeys.ConfigTextSize) + "</b>", Margin, textTop, (int)fullWidth, 44, 32);
+            ServicePanel.Text(content, textSizeText(), Margin, textTop + 48f, (int)fullWidth, 40, 28).color = Palette.Ink;
+            Image smaller = ServicePanel.Box(content, Margin, textButtonsTop, stepWidth, RowHeight, Palette.ButtonBackground, () => StepText(-1));
+            Button(smaller, "-");
+            Image larger = ServicePanel.Box(content, Margin + stepWidth + Gap, textButtonsTop, stepWidth, RowHeight, Palette.ButtonBackground, () => StepText(1));
+            Button(larger, "+");
+            Image textReset = ServicePanel.Box(content, Margin + resetLeft, textButtonsTop, fullWidth - resetLeft, RowHeight, Palette.ButtonBackground,
+                () => StepText(0));
+            Button(textReset, text(TextKeys.ConfigTextSizeReset));
+
+            // Map layers: each one on or off. The window stays open; only the clicked button changes.
+            if (layers.Count > 0)
+            {
+                ServicePanel.Text(content, "<b>" + text(TextKeys.ConfigMapLayers) + "</b>", Margin, layersTop, (int)fullWidth, 44, 32);
+                for (int i = 0; i < plain.Count; i++)
+                {
+                    LayerToggle layer = plain[i];
+                    float x = Margin + (i % 2) * (half + Gap);
+                    float y = layersGrid + (i / 2) * RowPitch;
+                    LayerButton(content, layer, x, y, half);
+                }
+            }
+
+            // Vehicles: per fleet its name, then show, parked and in the view of all.
+            if (groups.Count > 0)
+            {
+                ServicePanel.Text(content, "<b>" + text(TextKeys.ConfigFleets) + "</b>", Margin, fleetTop, (int)fullWidth, 44, 32);
+                const float nameWidth = 210f;
+                for (int g = 0; g < groups.Count; g++)
+                {
+                    float y = fleetGrid + (g * RowPitch);
+                    TMPro.TextMeshProUGUI name = ServicePanel.Text(content, "<b>" + groups[g].Key + "</b>", Margin, y, (int)nameWidth, (int)RowHeight, 27,
+                        TMPro.TextAlignmentOptions.Left);
+                    name.color = Palette.Ink;
+                    List<LayerToggle> choices = groups[g].ToList();
+                    float width = (fullWidth - nameWidth - (choices.Count * Gap)) / Mathf.Max(1, choices.Count);
+                    for (int i = 0; i < choices.Count; i++)
+                    {
+                        LayerButton(content, choices[i], Margin + nameWidth + Gap + (i * (width + Gap)), y, width, 24);
+                    }
+                }
+            }
 
             // Icon place, then reset everything (with a confirmation line).
             Image icon = ServicePanel.Box(content, Margin, iconTop, fullWidth, RowHeight, Palette.ButtonBackground, () => onReset());
@@ -199,6 +283,42 @@ namespace CityAdvisor.src.UI
                     Build();
                 });
                 Button(no, text(TextKeys.ConfigResetNo));
+            }
+        }
+
+        private void StepText(int direction)
+        {
+            onTextStep(direction);
+            Build();
+        }
+
+        /// <summary>One layer choice: dark when on, light when off, grey when not available.</summary>
+        private static void LayerButton(RectTransform content, LayerToggle layer, float x, float y, float width, int size = 28)
+        {
+            Image bg = null;
+            TMPro.TextMeshProUGUI label = null;
+            void Paint()
+            {
+                bool on = layer.Available && layer.IsOn();
+                bg.color = !layer.Available ? Palette.Track : on ? Palette.ActiveButton : Palette.ButtonBackground;
+                label.text = "<b>" + layer.Label + "</b>";
+                label.color = on ? Palette.InkOnActive : !layer.Available ? Palette.InkMuted : Palette.Ink;
+            }
+
+            bg = ServicePanel.Box(content, x, y, width, RowHeight, Palette.ButtonBackground, () =>
+            {
+                if (layer.Available)
+                {
+                    layer.Set(!layer.IsOn());
+                    Paint();
+                }
+            });
+            label = ServicePanel.Text((RectTransform)bg.transform, string.Empty, 8, 0, (int)width - 16, (int)RowHeight, size,
+                TMPro.TextAlignmentOptions.Center);
+            Paint();
+            if (!layer.Available && !string.IsNullOrEmpty(layer.UnavailableTip))
+            {
+                SGModUIResources.SetTooltip(bg, layer.UnavailableTip);
             }
         }
 

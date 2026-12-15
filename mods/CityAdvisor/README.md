@@ -2,15 +2,21 @@
 
 A read-only advisor for Citystate Metropolis. It shows public services, explains problems, and proposes where to build next. It never changes the city.
 
-**Version:** 8 (in test) · **Languages:** 14 · **Tests:** 210
+**Version:** 8.4 (in test) · **Languages:** 14 · **Tests:** 386
 
 ## Features
 
 | Area | What it does |
 |---|---|
 | Map | One marker per service building, service area lines, 400 m reference rings |
+| Map layers | Transport filter: bus lines in the game colours, stops and moving buses. Nature filter: nature sources and homes with low nature. Each layer can be turned off in the options |
+| Vehicles | A small icon on each vehicle of the filter's fleet: buses (Transport), garbage trucks (Waste), ambulances (Health), police (Security), school buses (Education). It follows the vehicle. Hover: type, building or line, state. Click: selects its building and enlarges its other vehicles for 5 s. Every fleet is on in its filter by default; parked vehicles and the view of all: options. The detail shows "Vehicles: 5 (3 on the road, 2 parked)" and "Show vehicles" |
 | Panel | Summary, 8 categories, problems with fixes, balance advice, building list and detail |
-| Plan | Proposed site for a new building, with cost and cash flow |
+| Levels | Four levels on each card: OK (green), Watch (yellow, not a problem yet), Warning (orange), Critical (red). Networks: watch from 80 % or critical within 6 months, warning from 90 %, critical from 96 %. Buildings: watch from 80 % or full within 6 months, warning from 95 % or within 3 months, critical from 120 %. Buses: 85 / 95 / above 105 % |
+| Health of homes | Homes at risk of the game's "poor healthcare" alert, with the game limit, the main causes in points and a fix. Health filter shows them on the map. "Show homes" (or "Go to the home" for one) chooses the filter, moves the camera and puts a pulsing ring on each home (red critical, orange warning, yellow watch; "Affected home" label on a single one) |
+| Game alerts | A card is never better than the game's own alerts. Alerts without a card of the mod are listed on one card |
+| Plan | Proposed site for a new building, with cost and cash flow. The site ring closes with another selection, filter, tab, map icon, game tool or F6 off |
+| Options | Gear of the panel: language, ring strength, text size (- / + / reset), map layers, icon place, reset all |
 | Languages | Follows the game language. English and Spanish are hand-written; others are automatic |
 
 ## Controls
@@ -19,7 +25,7 @@ A read-only advisor for Citystate Metropolis. It shows public services, explains
 |---|---|
 | Floating icon | Click to open the panel. Drag to move it. |
 | F9 | Open or close the panel |
-| F6 | Show or hide map markers |
+| F6 | Show or hide everything the mod draws on the map. On again: only what the filters and "Keep on the map" give |
 
 The panel and markers hide while another game menu is open.
 
@@ -72,7 +78,7 @@ Delete `Mods\Service Finder` by hand, so the game loads one copy. The mod copies
 
 ## Logs
 
-Diagnostics go to `Player.log`, prefixed `[Code Mod: City Advisor]`.
+Diagnostics go to `Player.log`, prefixed `[Code Mod: City Advisor]`. The line `Vehicle position check:` gives the result of the check of the vehicle places: it needs at least 5 vehicles on the road with a written place (agents still at (0, 0, z) are left out). A failure hides the vehicle markers; the check runs again every 30 s and a pass shows them again. Each change is logged.
 
 ## License
 

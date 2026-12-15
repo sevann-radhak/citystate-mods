@@ -67,6 +67,11 @@ namespace CityAdvisor.src.Core.Localization
         /// <summary>Title of a problem card, e.g. "5 Education: over capacity" or "Energy grid at 120 %".</summary>
         public string Title(ProblemGroup group)
         {
+            if (group.Problem is ProblemId.BusFleetShort or ProblemId.BusFleetTight)
+            {
+                return text.Get(ProblemKeys.Title(group.Problem), Rounding.Whole(group.NetworkLoad * 100f));
+            }
+
             string category = text.Get(ProblemKeys.CategoryName(group.Category));
             return group.IsNetwork
                 ? text.Get(ProblemKeys.Title(group.Problem), category, Rounding.Whole(group.NetworkLoad * 100f))
@@ -79,6 +84,13 @@ namespace CityAdvisor.src.Core.Localization
             if (group.IsNetwork)
             {
                 return text.Get(ProblemKeys.Cause(group.Problem));
+            }
+
+            if (group.Problem is ProblemId.BusFleetShort or ProblemId.BusFleetTight)
+            {
+                // Totals of the group: buses the lines need, buses of the depots, and the load.
+                return text.Get(ProblemKeys.Cause(group.Problem),
+                    Rounding.Whole(group.TotalUsers), Rounding.Whole(group.TotalCapacity), Rounding.Whole(group.NetworkLoad * 100f));
             }
 
             if (group.Problem == ProblemId.OverCapacity && group.TotalCapacity > 0f)
@@ -97,7 +109,13 @@ namespace CityAdvisor.src.Core.Localization
         /// <summary>Fix line of a problem card.</summary>
         public string Fix(ProblemGroup group)
         {
-            return group.IsNetwork ? text.Get(ProblemKeys.NetworkFix(group.Category)) : Fix(group.Buildings[0].Diagnosis);
+            if (group.IsNetwork)
+            {
+                return text.Get(ProblemKeys.NetworkFix(group.Category));
+            }
+            return group.Problem is ProblemId.BusFleetShort or ProblemId.BusFleetTight || group.Buildings.Count == 0
+                ? text.Get(ProblemKeys.Fix(group.Problem))
+                : Fix(group.Buildings[0].Diagnosis);
         }
 
         private string OverCapacityFix(Diagnosis diagnosis)

@@ -27,10 +27,13 @@ namespace CityAdvisor.src.Core.Analysis
 
         public bool IsOpen => Snapshot.IsOpen;
 
-        public UsageLevel Level => UsageScale.LevelOf(Usage, Snapshot.IsOpen);
+        public UsageLevel Level => UsageScale.LevelOf(Usage, Snapshot.IsOpen, Snapshot.Category);
 
         /// <summary>True for warnings and critical problems.</summary>
         public bool NeedsAttention =>
             Diagnosis.Severity is Severity.Warning or Severity.Critical;
+
+        /// <summary>True for "watch": not a problem yet (SPEC v8.3). Grouped as a card, never counted as a problem.</summary>
+        public bool IsWatch => Diagnosis.Severity == Severity.Watch;
     }
 }

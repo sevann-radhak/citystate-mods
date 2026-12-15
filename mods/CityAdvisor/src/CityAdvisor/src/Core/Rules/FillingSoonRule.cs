@@ -3,12 +3,12 @@ using CityAdvisor.src.Core.Domain;
 
 namespace CityAdvisor.src.Core.Rules
 {
-    /// <summary>An open building that is not full yet, but will be within a few months at its current pace.</summary>
+    /// <summary>An open building that is not full yet, but will be within 3 months at its current pace (warning).</summary>
     public sealed class FillingSoonRule : IDiagnosisRule
     {
         public Diagnosis Evaluate(BuildingSnapshot building, CityState city)
         {
-            if (!UsageHistory.IsEligible(building) || UsageCalculator.For(building, city) >= Thresholds.NearlyFull)
+            if (building.IsFleet || !UsageHistory.IsEligible(building) || UsageCalculator.For(building, city) >= Thresholds.NearlyFull)
             {
                 return null;
             }

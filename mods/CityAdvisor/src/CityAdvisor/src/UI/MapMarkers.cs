@@ -17,6 +17,9 @@ namespace CityAdvisor.src.UI
     {
         private const float PulseSeconds = 1.6f;
         private const float LabelMaxDistance = 4000f;
+        private const float IconSize = 46f;
+        private const float IconSizeWithLevel = 40f;
+        private const float IconLiftWithLevel = 10f;
 
         private sealed class Marker
         {
@@ -49,8 +52,29 @@ namespace CityAdvisor.src.UI
         private bool suggestOn;
         private bool inspectorOpen;   // The game's info panel is open: our markers step aside
 
+        // Focused homes ("Go to the home" / "Show homes"): a pulsing ring per home, a label on a single one.
+        public const int MaxFocus = 200;
+        private sealed class Focus
+        {
+            public RectTransform Root;
+            public Image Pulse, Ring;
+            public Vector3 At;
+            public Color Colour;
+        }
+        private readonly List<Focus> focusPool = new();
+        private int focusCount;
+        private string focusKey;
+        private RectTransform focusLabel;
+        private TMPro.TextMeshProUGUI focusLabelText;
+
         /// <summary>Tooltip text of a marker (hover). Null = no tooltip.</summary>
         public Func<BuildingReport, string> TooltipOf { get; set; }
+
+        /// <summary>The overlay canvas: the vehicle markers share it, under the building markers.</summary>
+        internal RectTransform CanvasRect => canvasRect;
+
+        /// <summary>The font of the marker texts: the vehicle card uses it too.</summary>
+        internal TMPro.TMP_FontAsset Font => font;
 
         /// <summary>Markers shown in the last rebuild.</summary>
         public int ActiveCount => activeCount;
@@ -88,6 +112,44 @@ namespace CityAdvisor.src.UI
             canvasRect = (RectTransform)host.transform;
             font = SGModUIResources._?.label.font;
             CreateSuggestion();
+            CreateHover();
+            CreateFocusLabel();
+        }
+
+        // A small text near the mouse for map layers without markers (nature of a home). One at a time.
+        private RectTransform hoverRoot;
+        private TMPro.TextMeshProUGUI hoverText;
+
+        private void CreateHover()
+        {
+            GameObject go = new("CA Hover", typeof(RectTransform));
+            go.transform.SetParent(canvasRect, false);
+            hoverRoot = (RectTransform)go.transform;
+            Center(hoverRoot, 0f, 0f, 320f, 52f);
+            Image pill = Img(hoverRoot, null, Palette.Pill, 320f, 52f);
+            hoverText = MarkerText(pill.transform, 0f, 0f, 300f, 52f, 32, TMPro.TextAlignmentOptions.Center);
+            hoverRoot.gameObject.SetActive(false);
+        }
+
+        /// <summary>Shows a text above a screen point, or hides it (null text).</summary>
+        public void SetHover(string text, Vector2 screen)
+        {
+            if (hoverRoot == null)
+            {
+                return;
+            }
+
+            bool show = !string.IsNullOrEmpty(text) && ToCanvas(new Vector3(screen.x, screen.y, 0f), out Vector2 local);
+            if (hoverRoot.gameObject.activeSelf != show)
+            {
+                hoverRoot.gameObject.SetActive(show);
+            }
+            if (show)
+            {
+                _ = ToCanvas(new Vector3(screen.x, screen.y, 0f), out Vector2 at);
+                hoverRoot.anchoredPosition = at + new Vector2(0f, 60f);
+                hoverText.text = text;
+            }
         }
 
         /// <summary>Shows or hides the suggested place. The position is in world space; the label is the text.</summary>
@@ -109,6 +171,128 @@ namespace CityAdvisor.src.UI
             suggestOuter.color = color;
         }
 
+        /// <summary>
+        /// Pulsing rings on the focused homes, in the colour of each home's level. The label is shown only with one
+        /// home. At most <see cref="MaxFocus"/>. Rebuilt only when the homes or the label change.
+        /// </summary>
+        public void SetFocus(IReadOnlyList<(Vector3 At, Color Colour)> places, string label)
+        {
+            if (host == null)
+            {
+                return;
+            }
+
+            int count = places == null ? 0 : Mathf.Min(places.Count, MaxFocus);
+            var key = new System.Text.StringBuilder(count + ":" + label);
+            for (int i = 0; i < count; i++)
+            {
+                _ = key.Append('|').Append(Mathf.RoundToInt(places[i].At.x)).Append(',').Append(Mathf.RoundToInt(places[i].At.z))
+                    .Append(',').Append(places[i].Colour.GetHashCode());
+            }
+            if (key.ToString() == focusKey)
+            {
+                return;
+            }
+
+            focusKey = key.ToString();
+            focusCount = count;
+            for (int i = 0; i < count; i++)
+            {
+                if (i >= focusPool.Count)
+                {
+                    focusPool.Add(NewFocus());
+                }
+
+                Focus f = focusPool[i];
+                f.At = places[i].At;
+                f.Colour = places[i].Colour;
+                f.Ring.color = new Color(f.Colour.r, f.Colour.g, f.Colour.b, 1f);
+            }
+            for (int i = count; i < focusPool.Count; i++)
+            {
+                focusPool[i].Root.gameObject.SetActive(false);
+            }
+
+            bool withLabel = count == 1 && !string.IsNullOrEmpty(label);
+            focusLabelText.text = withLabel ? label : string.Empty;
+            if (!withLabel && focusLabel.gameObject.activeSelf)
+            {
+                focusLabel.gameObject.SetActive(false);
+            }
+        }
+
+        public void ClearFocus()
+        {
+            SetFocus(null, null);
+        }
+
+        /// <summary>Number of focused homes now.</summary>
+        public int FocusCount => focusCount;
+
+        private Focus NewFocus()
+        {
+            GameObject go = new("CA Focus", typeof(RectTransform));
+            go.transform.SetParent(canvasRect, false);
+            go.transform.SetAsFirstSibling();   // Under the building markers
+            var f = new Focus { Root = (RectTransform)go.transform };
+            Center(f.Root, 0f, 0f, 120f, 120f);
+            f.Pulse = Img(f.Root, UiSprites.Ring, Color.white, 120f, 120f);
+            Img(f.Root, UiSprites.Ring, Palette.Dark, 104f, 104f);   // Dark outline: the ring reads on light and dark ground
+            f.Ring = Img(f.Root, UiSprites.Ring, Color.white, 96f, 96f);
+            go.SetActive(false);
+            return f;
+        }
+
+        private void CreateFocusLabel()
+        {
+            GameObject go = new("CA Focus Label", typeof(RectTransform));
+            go.transform.SetParent(canvasRect, false);
+            focusLabel = (RectTransform)go.transform;
+            Center(focusLabel, 0f, 0f, 340f, 52f);
+            Image pill = Img(focusLabel, null, Palette.Pill, 340f, 52f);
+            focusLabelText = MarkerText(pill.transform, 0f, 0f, 320f, 52f, 36, TMPro.TextAlignmentOptions.Center);
+            focusLabel.gameObject.SetActive(false);
+        }
+
+        /// <summary>Puts the focus rings and the label on their homes and pulses them. Called from Project.</summary>
+        private void ProjectFocus(Camera cam, Rect rect, Rect? under, float phase)
+        {
+            for (int i = 0; i < focusCount; i++)
+            {
+                Focus f = focusPool[i];
+                Vector3 screen = cam.WorldToScreenPoint(f.At);
+                Vector2 local = default;
+                bool visible = screen.z > 0f && ToCanvas(screen, out local) && InsideCanvas(local, rect)
+                    && !(under.HasValue && Covered(local, under.Value));
+                if (f.Root.gameObject.activeSelf != visible)
+                {
+                    f.Root.gameObject.SetActive(visible);
+                }
+                if (i == 0 && focusLabelText.text.Length > 0)
+                {
+                    if (focusLabel.gameObject.activeSelf != visible)
+                    {
+                        focusLabel.gameObject.SetActive(visible);
+                    }
+                }
+                if (!visible)
+                {
+                    continue;
+                }
+
+                f.Root.anchoredPosition = local;
+                // Near: full size. Far: 70 %, so a home stays easy to find.
+                float scale = Mathf.Lerp(1f, 0.7f, Mathf.InverseLerp(300f, 3000f, screen.z));
+                f.Root.localScale = new Vector3(scale, scale, 1f);
+                f.Pulse.rectTransform.localScale = Vector3.one * Mathf.Lerp(1f, 1.8f, phase);
+                f.Pulse.color = new Color(f.Colour.r, f.Colour.g, f.Colour.b, 1f - phase);
+                if (i == 0 && focusLabelText.text.Length > 0)
+                {
+                    focusLabel.anchoredPosition = local + new Vector2(0f, 100f * scale);
+                }
+            }
+        }
+
         public void Destroy()
         {
             if (host != null)
@@ -119,9 +303,15 @@ namespace CityAdvisor.src.UI
             host = null;
             pool.Clear();
             activeCount = 0;
+            focusPool.Clear();
+            focusCount = 0;
+            focusKey = null;
         }
 
-        /// <summary>Shows one marker per building that passes the category filter.</summary>
+        /// <summary>
+        /// Shows one marker per building that passes the category filter. The selected building ("Go") always has
+        /// its marker: also with the markers off (F6) and when it does not pass the filter.
+        /// </summary>
         public void Rebuild(IReadOnlyList<BuildingReport> buildings, ProblemTexts texts, ViewFilter view, bool show, int selected)
         {
             selectedLot = selected;
@@ -131,24 +321,22 @@ namespace CityAdvisor.src.UI
                 return;
             }
 
-            if (show)
+            foreach (BuildingReport report in buildings)
             {
-                foreach (BuildingReport report in buildings)
+                bool isSelected = report.Snapshot.LotIndex == selected;
+                if (!isSelected && (!show || (view != null && !view.PassesBuilding(report))))
                 {
-                    if (view != null && !view.PassesBuilding(report))
-                    {
-                        continue;
-                    }
-
-                    if (activeCount == pool.Count)
-                    {
-                        pool.Add(NewMarker());
-                    }
-
-                    Marker marker = pool[activeCount];
-                    activeCount++;
-                    Bind(marker, report, texts);
+                    continue;
                 }
+
+                if (activeCount == pool.Count)
+                {
+                    pool.Add(NewMarker());
+                }
+
+                Marker marker = pool[activeCount];
+                activeCount++;
+                Bind(marker, report, texts);
             }
 
             for (int i = 0; i < pool.Count; i++)
@@ -168,7 +356,7 @@ namespace CityAdvisor.src.UI
         }
 
         /// <summary>The panel's rectangle in canvas space, or null when no panel is open.</summary>
-        private Rect? PanelArea(RectTransform panel)
+        internal Rect? PanelArea(RectTransform panel)
         {
             if (panel == null || !panel.gameObject.activeInHierarchy)
             {
@@ -190,7 +378,7 @@ namespace CityAdvisor.src.UI
         }
 
         /// <summary>True when the marker's centre is inside the panel, with half a marker of margin.</summary>
-        private static bool Covered(Vector2 local, Rect area)
+        internal static bool Covered(Vector2 local, Rect area)
         {
             const float half = 65f;
             return local.x > area.xMin - half && local.x < area.xMax + half
@@ -209,6 +397,7 @@ namespace CityAdvisor.src.UI
             Rect rect = canvasRect.rect;
             Rect? under = PanelArea(panel);
             float phase = Mathf.Repeat(Time.time, PulseSeconds) / PulseSeconds;
+            ProjectFocus(cam, rect, under, phase);
 
             if (suggestOn)
             {
@@ -233,7 +422,8 @@ namespace CityAdvisor.src.UI
                 Vector3 world = new(m.Building.X, m.Building.Y + 30f, m.Building.Z);
                 Vector3 screen = cam.WorldToScreenPoint(world);
                 Vector2 local = default;
-                bool hiddenForInspector = inspectorOpen;   // The game's own panel wins over our markers
+                // The game's own panel wins over our markers, except the selected one: "Go" always shows it.
+                bool hiddenForInspector = inspectorOpen && m.Building.LotIndex != selectedLot;
                 bool visible = screen.z > 0f && ToCanvas(screen, out local) && InsideCanvas(local, rect)
                     && !hiddenForInspector && !(under.HasValue && Covered(local, under.Value));
                 if (!visible)
@@ -288,12 +478,12 @@ namespace CityAdvisor.src.UI
             suggestRoot.gameObject.SetActive(false);
         }
 
-        private bool ToCanvas(Vector3 screen, out Vector2 local)
+        internal bool ToCanvas(Vector3 screen, out Vector2 local)
         {
             return RectTransformUtility.ScreenPointToLocalPointInRectangle(canvasRect, new Vector2(screen.x, screen.y), null, out local);
         }
 
-        private static bool InsideCanvas(Vector2 local, Rect r)
+        internal static bool InsideCanvas(Vector2 local, Rect r)
         {
             const float margin = 150f;
             return local.x > r.xMin - margin && local.x < r.xMax + margin
@@ -322,8 +512,12 @@ namespace CityAdvisor.src.UI
             }
             // The badge takes the game's colour of the service type; the glyph is dark on it.
             m.Badge.color = Palette.ForBuilding(b.Category, b.Kind);
+            // Education: the level numeral is inside the badge, under the glyph, which moves up a little.
             m.Level.text = LevelNumeral(b.Kind);
-            m.Level.transform.parent.gameObject.SetActive(m.Level.text.Length > 0);
+            bool withLevel = m.Level.text.Length > 0;
+            m.Level.gameObject.SetActive(withLevel);
+            m.Icon.rectTransform.anchoredPosition = new Vector2(0f, withLevel ? IconLiftWithLevel : 0f);
+            m.Icon.rectTransform.sizeDelta = Vector2.one * (withLevel ? IconSizeWithLevel : IconSize);
             string tip = TooltipOf?.Invoke(report);
             if (tip != null && tip != m.TipText)
             {
@@ -369,12 +563,13 @@ namespace CityAdvisor.src.UI
             _ = Img(m.Root, UiSprites.Disc, Palette.DarkOutline, 104f, 104f);
             m.Ring = Img(m.Root, UiSprites.Ring, Color.white, 96f, 96f);
             m.Badge = Img(m.Root, UiSprites.Disc, Palette.Dark, 80f, 80f, 0f, 0f, true);
-            // Education level badge (I, II, III) in a small dark pill at the top right of the badge.
-            Image levelPill = Img(m.Root, null, Palette.Dark, 44f, 32f, 40f, 34f);
-            m.Level = MarkerText(levelPill.transform, 0f, 0f, 44f, 32f, 28, TMPro.TextAlignmentOptions.Center);
-            m.Level.color = Palette.InkOnActive;
-            levelPill.gameObject.SetActive(false);
-            m.Icon = Img(m.Root, UiSprites.Disc, Color.white, 46f, 46f);
+            m.Icon = Img(m.Root, UiSprites.Disc, Color.white, IconSize, IconSize);
+            // Education level (I, II, III): dark text inside the badge, under the glyph. No box of its own.
+            m.Level = MarkerText(m.Root, 0f, -22f, 60f, 34f, 24, TMPro.TextAlignmentOptions.Center);
+            m.Level.overflowMode = TMPro.TextOverflowModes.Overflow;   // Ellipsis hides a line taller than its box
+            m.Level.fontStyle = TMPro.FontStyles.Bold;
+            m.Level.color = Palette.Dark;
+            m.Level.gameObject.SetActive(false);
 
             Button button = m.Badge.gameObject.AddComponent<Button>();
             button.transition = Selectable.Transition.None;

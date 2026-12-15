@@ -2,6 +2,7 @@ using CityAdvisor.src.Core.Analysis;
 using CityAdvisor.src.Core.Coverage;
 using CityAdvisor.src.Core.Domain;
 using CityAdvisor.src.Core.Localization;
+using CityAdvisor.src.Core.Outcomes;
 using CityAdvisor.src.Core.Planning;
 using CityAdvisor.src.Core.Rules;
 using System;
@@ -36,7 +37,167 @@ namespace CityAdvisor.src.Core.Advising
             }
 
             result.AddRange(city.Report.Problems.Select(g => FromGroup(g, city.Report.LotNeeds)));
+            Advice nature = NatureAdvice(city.Report.Nature);
+            if (nature != null)
+            {
+                result.Add(nature);
+            }
+
+            Advice health = HealthAdvice(city, result.Any(a => a.Service == CoverageService.Hospital && a.Plan != null));
+            if (health != null)
+            {
+                result.Add(health);
+            }
+            result.AddRange(GameAlertAdvice(city.Report.GameAlerts, result));
             return result;
+        }
+
+        /// <summary>
+        /// Homes at risk of the game's "poor healthcare" alert (SPEC v8.3, see <see cref="HomeHealth"/>). The title has
+        /// the count of the worst level; the cause the game limit and the two main causes in points; the fix follows
+        /// the main cause. A hospital far away or missing gets the Plan button, unless another card already plans one.
+        /// Args: {0} homes, {1} limit, {2} causes, {3} homes at 30 000 residents, {4} population of the limit.
+        /// </summary>
+        public static Advice HealthAdvice(CitySnapshot city, bool hospitalPlanned)
+        {
+            HealthOutlook outlook = city.Report.Health;
+            if (outlook == null || outlook.Level == Severity.Ok)
+            {
+                return null;
+            }
+
+            IReadOnlyList<HomeAtRisk> worst = outlook.Worst;
+            int population = city.State.Population ?? 0;
+            bool watch = outlook.Level == Severity.Watch;
+            int limitPopulation = watch ? population + HomeHealth.GrowthResidents : population;
+            float limit = HomeHealth.Limit(limitPopulation) ?? HomeHealth.MinLimit;
+            HealthCause main = outlook.Causes.Count > 0 ? outlook.Causes[0].Cause : HealthCause.WeakHospital;
+            List<TextRef> causes = outlook.Causes.Take(2)
+                .Select(c => new TextRef(HealthKeys.Part(c.Cause), c.Points))
+                .ToList();
+            int full = outlook.AtFullPopulation ?? 0;
+            string level = outlook.Level == Severity.Critical ? "critical" : outlook.Level == Severity.Warning ? "warning" : "watch";
+
+            return new Advice
+            {
+                Id = "outcomes|health",
+                Domain = AdviceDomain.Services,
+                Severity = outlook.Level,
+                TitleKey = HealthKeys.Title(level, worst.Count),
+                CauseKey = watch ? HealthKeys.CauseWatch : HealthKeys.Cause,
+                FixKey = HealthKeys.Fix(main),
+                NoteKey = full > 0 ? HealthKeys.Counted(HealthKeys.Forecast, full) : null,
+                Args = new object[] { worst.Count, Rounding.Whole(limit), causes, full, limitPopulation },
+                Category = Category.Health,
+                Service = CoverageService.Hospital,
+                Impact = ImpactRules.Of(Category.Health),
+                Homes = worst.Count,
+                Target = Centre(worst),
+                Places = worst.Select(h => new MapTarget(h.Home.X, h.Home.Y, h.Home.Z)).ToList(),
+                PlaceLevels = worst.Select(h => h.Level).ToList(),
+                Plan = main is HealthCause.NoHospital or HealthCause.LongTrip && !hospitalPlanned ? HospitalPlan(city, worst) : null,
+            };
+        }
+
+        /// <summary>A hospital for the homes at risk only (SitePlanner with those homes). Null when it cannot be planned.</summary>
+        private static AdvicePlan HospitalPlan(CitySnapshot city, IReadOnlyList<HomeAtRisk> homes)
+        {
+            if (city.Services == null || !city.Services.TryGetValue(CoverageService.Hospital, out ServiceNumbers numbers))
+            {
+                return null;
+            }
+
+            ISet<int> atRisk = new HashSet<int>(homes.Select(h => h.Home.LotIndex));
+            List<LotNeedSnapshot> lots = city.Report.LotNeeds.Where(l => atRisk.Contains(l.LotIndex)).ToList();
+            List<(float X, float Y, float Z)> existing = city.Report.Buildings
+                .Where(b => b.Snapshot.Kind == ServiceKinds.KindOf(CoverageService.Hospital) && b.Snapshot.IsBuilt)
+                .Select(b => (b.Snapshot.X, b.Snapshot.Y, b.Snapshot.Z))
+                .ToList();
+            if (!SitePlanner.TryPlan(lots, CoverageService.Hospital, existing, out SitePlan site, _ => true))
+            {
+                return null;
+            }
+
+            float needed = lots.Sum(l => l.NeedFor(CoverageService.Hospital)?.Users ?? 0f);
+            if (needed <= 0f)
+            {
+                return null;
+            }
+
+            return new AdvicePlan
+            {
+                Site = site,
+                Building = BuildingAdvisor.Plan(needed, BuildingAdvisor.BlocksFor(needed, numbers), numbers, city.Report.Categories.Sum(c => c.Cost)),
+                Lots = lots,
+                ForUnserved = false,
+                CashFlow = city.State.MonthlyCashFlow,
+            };
+        }
+
+        /// <summary>
+        /// The game's alerts (SPEC v8.3). An alert of a category with no problem card of the mod gets a warning card,
+        /// so a card is never better than the game. The alerts without a card of the mod are listed on one card.
+        /// </summary>
+        public static IEnumerable<Advice> GameAlertAdvice(IReadOnlyList<int> counts, IReadOnlyList<Advice> cards)
+        {
+            foreach (GameAlert alert in (GameAlert[])Enum.GetValues(typeof(GameAlert)))
+            {
+                Category? category = GameAlerts.CategoryOf(alert);
+                int count = GameAlerts.Count(counts, alert);
+                if (!category.HasValue || count <= 0 || cards.Any(a => a.Category == category.Value && a.IsProblem))
+                {
+                    continue;
+                }
+
+                yield return new Advice
+                {
+                    Id = "game|" + GameAlerts.Key(alert),
+                    Domain = AdviceDomain.Services,
+                    Severity = Severity.Warning,
+                    TitleKey = HealthKeys.Counted(HealthKeys.GameAlertTitle, count),
+                    CauseKey = HealthKeys.GameAlertCause,
+                    FixKey = HealthKeys.GameAlertFix(alert),
+                    Args = new object[] { count, new TextRef(HealthKeys.GameAlertName(alert)) },
+                    Category = category.Value,
+                    Impact = ImpactRules.Of(category.Value),
+                    Homes = count,
+                };
+            }
+
+            IReadOnlyList<(GameAlert Alert, int Count)> others = GameAlerts.Uncovered(counts);
+            if (others.Count > 0)
+            {
+                yield return new Advice
+                {
+                    Id = "game|others",
+                    Domain = AdviceDomain.Services,
+                    Severity = Severity.Info,
+                    TitleKey = HealthKeys.OtherAlertsTitle,
+                    CauseKey = HealthKeys.OtherAlertsCause,
+                    FixKey = HealthKeys.OtherAlertsFix,
+                    Args = new object[]
+                    {
+                        others.Sum(o => o.Count),
+                        others.Select(o => new TextRef(HealthKeys.OtherAlertLine, new TextRef(HealthKeys.GameAlertName(o.Alert)), o.Count)).ToList(),
+                    },
+                    AnyCategory = true,
+                    Impact = Impact.Comfort,
+                };
+            }
+        }
+
+        private static MapTarget Centre(IReadOnlyList<HomeAtRisk> homes)
+        {
+            if (homes.Count == 0)
+            {
+                return null;
+            }
+
+            // The home nearest the mean position: a point on the map that is a real home.
+            float x = homes.Average(h => h.Home.X);
+            float z = homes.Average(h => h.Home.Z);
+            HomeAtRisk nearest = homes.OrderBy(h => ((h.Home.X - x) * (h.Home.X - x)) + ((h.Home.Z - z) * (h.Home.Z - z))).First();
+            return new MapTarget(nearest.Home.X, nearest.Home.Y, nearest.Home.Z);
         }
 
         private static Advice BalanceAdvice(CoverageService service, CitySnapshot city, ServiceNumbers numbers)
@@ -66,7 +227,7 @@ namespace CityAdvisor.src.Core.Advising
         private static bool HasOverCapacity(CapacityBalance balance)
         {
             return balance.Open.Any(b => b.Snapshot.Capacity > 0f
-                && b.Snapshot.Users > b.Snapshot.Capacity * Thresholds.OverCapacity);
+                && b.Snapshot.Users >= b.Snapshot.Capacity * Thresholds.OverCapacity);
         }
 
         private static Advice NotNeededYet(CoverageService service, int population)
@@ -134,6 +295,33 @@ namespace CityAdvisor.src.Core.Advising
                 Impact = Impact.Economy,
                 Homes = HomesOf(balance.Service, new HashSet<int> { b.LotIndex }, lots),
                 Target = new MapTarget(b.X, b.Y, b.Z),
+            };
+        }
+
+        /// <summary>
+        /// Low nature near the homes: information below 50, warning below 35. The game has no park buildings: props
+        /// near the homes raise it (PropTool, LotUtils). {0} average, {1} percent of residents below 50.
+        /// </summary>
+        public static Advice NatureAdvice(NatureSummary nature)
+        {
+            Severity? severity = NatureSummary.SeverityOf(nature);
+            if (!severity.HasValue)
+            {
+                return null;
+            }
+
+            return new Advice
+            {
+                Id = "nature|low",
+                Domain = AdviceDomain.Services,
+                Severity = severity.Value,
+                TitleKey = ProblemKeys.Title(ProblemId.LowNature),
+                CauseKey = ProblemKeys.Cause(ProblemId.LowNature),
+                FixKey = ProblemKeys.Fix(ProblemId.LowNature),
+                Args = new object[] { Rounding.Whole(nature.Average), Rounding.Whole(nature.ShareBelowGood) },
+                Category = Category.Nature,
+                Impact = ImpactRules.Of(Category.Nature),
+                Homes = nature.LowCount,
             };
         }
 

@@ -28,6 +28,15 @@ namespace CityAdvisor.src.Core.Analysis
         /// <summary>Problem groups, most urgent first.</summary>
         public IReadOnlyList<ProblemGroup> Problems { get; }
 
+        /// <summary>Nature near the homes. Empty when not read.</summary>
+        public NatureSummary Nature { get; init; } = NatureSummary.Empty;
+
+        /// <summary>Homes at risk of the game's health alert (SPEC v8.3). Empty when not read.</summary>
+        public Outcomes.HealthOutlook Health { get; init; } = Outcomes.HealthOutlook.Empty;
+
+        /// <summary>The game's alert counts, index = (int)GameAlert. Empty when not read.</summary>
+        public IReadOnlyList<int> GameAlerts { get; init; } = System.Array.Empty<int>();
+
         /// <summary>Service needs of every residential and business lot. Empty when not read.</summary>
         public IReadOnlyList<LotNeedSnapshot> LotNeeds { get; }
 

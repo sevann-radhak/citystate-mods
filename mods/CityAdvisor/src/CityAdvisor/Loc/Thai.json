@@ -10,7 +10,7 @@
     },
     {
       "key": "cityadvisor.panel.summary",
-      "text": "อาคาร {0} แห่ง: วิกฤต {1} มีคำเตือน {2}"
+      "text": "อาคาร {0} แห่ง: วิกฤต {1} มีคำเตือน {2} · เฝ้าดู: {3}"
     },
     {
       "key": "cityadvisor.panel.footer",
@@ -83,6 +83,22 @@
     {
       "key": "cityadvisor.action.go",
       "text": "ไป"
+    },
+    {
+      "key": "cityadvisor.action.showHomes",
+      "text": "แสดงบ้าน ({0})"
+    },
+    {
+      "key": "cityadvisor.action.goHome",
+      "text": "ไปที่บ้าน"
+    },
+    {
+      "key": "cityadvisor.action.showHomesTooltip",
+      "text": "เลือกตัวกรองสุขภาพและทำเครื่องหมายบ้านบนแผนที่: แดงวิกฤต ส้มเตือน เหลืองเฝ้าดู กล้องจะเลื่อนไปที่นั่น"
+    },
+    {
+      "key": "cityadvisor.map.affectedHome",
+      "text": "บ้านที่ได้รับผลกระทบ"
     },
     {
       "key": "cityadvisor.card.none",
@@ -197,8 +213,8 @@
       "text": "ขยะ"
     },
     {
-      "key": "cityadvisor.category.parks",
-      "text": "สวนสาธารณะ"
+      "key": "cityadvisor.category.nature",
+      "text": "ธรรมชาติ"
     },
     {
       "key": "cityadvisor.category.transport",
@@ -557,6 +573,18 @@
       "text": "รีเซ็ตตำแหน่งไอคอน"
     },
     {
+      "key": "cityadvisor.config.textSize",
+      "text": "ขนาดข้อความ"
+    },
+    {
+      "key": "cityadvisor.config.textSizeValue",
+      "text": "ขนาดข้อความ: {0} %"
+    },
+    {
+      "key": "cityadvisor.config.textSizeReset",
+      "text": "รีเซ็ต"
+    },
+    {
       "key": "cityadvisor.config.tooltip",
       "text": "ตัวเลือก"
     },
@@ -771,6 +799,554 @@
     {
       "key": "cityadvisor.panel.costTooltip",
       "text": "<b>ค่าใช้จ่ายรายเดือน</b>\nสิ่งที่คุณจ่ายทุกเดือนสำหรับบริการที่แสดง: ค่าจ้างบวกค่าคงที่ต่ออาคาร\nเปลี่ยนตามงบประมาณและค่าจ้างของเมือง\nไม่รวมราคาก่อสร้าง"
+    },
+    {
+      "key": "cityadvisor.detail.buses",
+      "text": "รถบัส"
+    },
+    {
+      "key": "cityadvisor.value.busesInUse",
+      "text": "{0} / {1} ใช้งานอยู่"
+    },
+    {
+      "key": "cityadvisor.card.buses",
+      "text": "รถบัสใช้งาน {0} จาก {1} คัน"
+    },
+    {
+      "key": "cityadvisor.panel.buses",
+      "text": "รถบัสที่ใช้งาน: {0} จาก {1} คัน · สายต้องการ: {2} คัน"
+    },
+    {
+      "key": "cityadvisor.detail.busesMissing",
+      "text": "รถบัสที่ขาด"
+    },
+    {
+      "key": "cityadvisor.card.natureBelow",
+      "text": "ผู้อยู่อาศัย {0} % ต่ำกว่า 50"
+    },
+    {
+      "key": "cityadvisor.status.busFleetShort",
+      "text": "รถบัสไม่พอ"
+    },
+    {
+      "key": "cityadvisor.problem.busFleetShort.title",
+      "text": "สายรถบัสต้องการรถมากกว่าที่อู่มี"
+    },
+    {
+      "key": "cityadvisor.cause.busFleetShort",
+      "text": "สายรถต้องการรถบัส {0} คัน อู่มี {1} คัน ({2} %)"
+    },
+    {
+      "key": "cityadvisor.fix.busFleetShort",
+      "text": "สร้างอู่รถบัสเพิ่มหรือทำให้สายสั้นลง"
+    },
+    {
+      "key": "cityadvisor.status.depotUnused",
+      "text": "ไม่ได้ใช้"
+    },
+    {
+      "key": "cityadvisor.problem.depotUnused.title",
+      "text": "{0} จาก {1}: อู่ไม่ได้ใช้"
+    },
+    {
+      "key": "cityadvisor.cause.depotUnused",
+      "text": "ไม่มีรถบัสของอู่นี้ใช้งานอยู่ ({0} คัน)"
+    },
+    {
+      "key": "cityadvisor.fix.depotUnused",
+      "text": "เพิ่มสายรถบัสที่ใช้อู่นี้"
+    },
+    {
+      "key": "cityadvisor.status.lowNature",
+      "text": "ธรรมชาติน้อย"
+    },
+    {
+      "key": "cityadvisor.problem.lowNature.title",
+      "text": "ธรรมชาติน้อยใกล้บ้าน"
+    },
+    {
+      "key": "cityadvisor.cause.lowNature",
+      "text": "ธรรมชาติใกล้บ้าน: เฉลี่ย {0} จาก 100 ผู้อยู่อาศัย {1} % อยู่ต่ำกว่า 50"
+    },
+    {
+      "key": "cityadvisor.fix.lowNature",
+      "text": "วางต้นไม้ ดอกไม้ หรือของตกแต่งใกล้บ้าน แต่ละชิ้นช่วยเฉพาะพื้นที่ใกล้ตัว สุขภาพเพิ่มได้ถึง +10"
+    },
+    {
+      "key": "cityadvisor.detail.busesFree",
+      "text": "รถบัสว่าง"
+    },
+    {
+      "key": "cityadvisor.detail.busesCity",
+      "text": "เมือง"
+    },
+    {
+      "key": "cityadvisor.detail.busesCityFree",
+      "text": "รถบัสว่าง {0} คันในอู่อื่น"
+    },
+    {
+      "key": "cityadvisor.card.natureHelp",
+      "text": "ธรรมชาติมาจากต้นไม้ ดอกไม้ ของตกแต่ง และรั้วใกล้บ้าน แต่ละชิ้นช่วยได้แค่ไม่กี่เมตร\nชั้นแผนที่ของเกม: สิ่งแวดล้อม"
+    },
+    {
+      "key": "cityadvisor.map.natureTooltip",
+      "text": "ธรรมชาติ {0}/100"
+    },
+    {
+      "key": "cityadvisor.legend.title",
+      "text": "สายรถบัส ({0})"
+    },
+    {
+      "key": "cityadvisor.legend.line",
+      "text": "สาย {0}"
+    },
+    {
+      "key": "cityadvisor.legend.numbers",
+      "text": "ผู้โดยสาร {0} · รถบัส {1}/{2} · ป้าย {3} · {4} กม. · ต่อคน {5}"
+    },
+    {
+      "key": "cityadvisor.legend.noStats",
+      "text": "ไม่มีตัวเลขจากเกม"
+    },
+    {
+      "key": "cityadvisor.config.mapLayers",
+      "text": "ชั้นแผนที่"
+    },
+    {
+      "key": "cityadvisor.layer.lines",
+      "text": "สายรถ"
+    },
+    {
+      "key": "cityadvisor.layer.stops",
+      "text": "ป้ายรถ"
+    },
+    {
+      "key": "cityadvisor.layer.vehiclesOff",
+      "text": "ตรวจตำแหน่งยานพาหนะไม่ผ่าน: ดู Player.log"
+    },
+    {
+      "key": "cityadvisor.layer.natureSources",
+      "text": "แหล่งธรรมชาติ"
+    },
+    {
+      "key": "cityadvisor.layer.lowNature",
+      "text": "บ้านที่ธรรมชาติน้อย"
+    },
+    {
+      "key": "cityadvisor.status.depotFull",
+      "text": "ไม่มีรถบัสว่าง"
+    },
+    {
+      "key": "cityadvisor.problem.depotFull.title",
+      "text": "{0} จาก {1}: อู่ที่ไม่มีรถบัสว่าง"
+    },
+    {
+      "key": "cityadvisor.cause.depotFull",
+      "text": "รถบัสทั้ง {0} จาก {1} คันอยู่บนสายรถ"
+    },
+    {
+      "key": "cityadvisor.fix.depotFull",
+      "text": "อู่อื่นจะส่งรถบัสถ้าสายรถต้องการเพิ่ม"
+    },
+    {
+      "key": "cityadvisor.transit.short.title",
+      "text": "สาย {0} ต้องการรถบัสเพิ่ม {1} คัน"
+    },
+    {
+      "key": "cityadvisor.transit.short.cause",
+      "text": "สาย {0} มีรถบัส {2} คัน เกมแนะนำ {3} คัน"
+    },
+    {
+      "key": "cityadvisor.transit.short.fix",
+      "text": "เพิ่มรถบัสในสาย หรือสร้างอู่เพิ่ม"
+    },
+    {
+      "key": "cityadvisor.transit.noRiders.title",
+      "text": "สาย {0} ไม่มีผู้โดยสาร"
+    },
+    {
+      "key": "cityadvisor.transit.noRiders.cause",
+      "text": "ไม่มีใครใช้สาย {0} ({1} ป้าย)"
+    },
+    {
+      "key": "cityadvisor.transit.noRiders.fix",
+      "text": "ย้ายป้ายไปใกล้บ้านและที่ทำงาน หรือลบสายนี้"
+    },
+    {
+      "key": "cityadvisor.status.gettingFull",
+      "text": "ใช้งานสูง"
+    },
+    {
+      "key": "cityadvisor.problem.gettingFull.title",
+      "text": "{0} จาก {1}: ใช้งานสูง"
+    },
+    {
+      "key": "cityadvisor.cause.gettingFull",
+      "text": "ใช้ {0} จาก {1} ที่ ({2} %)"
+    },
+    {
+      "key": "cityadvisor.fix.gettingFull",
+      "text": "ยังไม่ใช่ปัญหา วางแผนอาคารถัดไปก่อนเต็ม"
+    },
+    {
+      "key": "cityadvisor.cause.networkWatch",
+      "text": "เครือข่ายใช้เกิน 80 % ของความจุ วางแผนเพิ่มความจุตอนนี้"
+    },
+    {
+      "key": "cityadvisor.status.busFleetTight",
+      "text": "รถบัสว่างน้อย"
+    },
+    {
+      "key": "cityadvisor.problem.busFleetTight.title",
+      "text": "สายรถใช้รถบัส {0} %"
+    },
+    {
+      "key": "cityadvisor.cause.busFleetTight",
+      "text": "สายรถต้องการรถบัส {0} คัน อู่มี {1} คัน ({2} %)"
+    },
+    {
+      "key": "cityadvisor.fix.busFleetTight",
+      "text": "วางแผนอู่เพิ่มก่อนที่สายรถจะต้องการรถบัสมากขึ้น"
+    },
+    {
+      "key": "cityadvisor.problems.watch",
+      "text": "เฝ้าดู"
+    },
+    {
+      "key": "cityadvisor.card.homesAtRisk",
+      "text": "บ้านเสี่ยง {0} หลัง"
+    },
+    {
+      "key": "cityadvisor.card.homesAtRisk.one",
+      "text": "บ้านเสี่ยง {0} หลัง"
+    },
+    {
+      "key": "cityadvisor.card.gameAlerts",
+      "text": "การแจ้งเตือนของเกม: {0}"
+    },
+    {
+      "key": "cityadvisor.health.title.critical",
+      "text": "{0} หลัง: การรักษาพยาบาลไม่ดี"
+    },
+    {
+      "key": "cityadvisor.health.title.critical.one",
+      "text": "{0} หลัง: การรักษาพยาบาลไม่ดี"
+    },
+    {
+      "key": "cityadvisor.health.title.warning",
+      "text": "{0} หลังใกล้ขีดจำกัดสุขภาพ"
+    },
+    {
+      "key": "cityadvisor.health.title.warning.one",
+      "text": "{0} หลังใกล้ขีดจำกัดสุขภาพ"
+    },
+    {
+      "key": "cityadvisor.health.title.watch",
+      "text": "{0} หลัง: สุขภาพเสี่ยงเมื่อเมืองโตขึ้น"
+    },
+    {
+      "key": "cityadvisor.health.title.watch.one",
+      "text": "{0} หลัง: สุขภาพเสี่ยงเมื่อเมืองโตขึ้น"
+    },
+    {
+      "key": "cityadvisor.health.cause",
+      "text": "เกมตรวจสุขภาพของแต่ละบ้าน ขีดจำกัดตอนนี้: {1} คะแนน สาเหตุหลัก: {2}"
+    },
+    {
+      "key": "cityadvisor.health.causeWatch",
+      "text": "เมื่อมีประชากร {4} คน ขีดจำกัดคือ {1} คะแนน สาเหตุหลัก: {2}"
+    },
+    {
+      "key": "cityadvisor.health.forecast",
+      "text": "ที่ประชากร 30 000 คน ขีดจำกัดคือ 50: {3} หลังจะได้รับการแจ้งเตือน"
+    },
+    {
+      "key": "cityadvisor.health.forecast.one",
+      "text": "ที่ประชากร 30 000 คน ขีดจำกัดคือ 50: {3} หลังจะได้รับการแจ้งเตือน"
+    },
+    {
+      "key": "cityadvisor.health.part.noHospital",
+      "text": "ไม่มีโรงพยาบาล −{0} คะแนน"
+    },
+    {
+      "key": "cityadvisor.health.part.weakHospital",
+      "text": "โรงพยาบาลอ่อนแอ −{0} คะแนน"
+    },
+    {
+      "key": "cityadvisor.health.part.longTrip",
+      "text": "ไปโรงพยาบาลไกล −{0} คะแนน"
+    },
+    {
+      "key": "cityadvisor.health.part.lowNature",
+      "text": "ธรรมชาติน้อย −{0} คะแนน"
+    },
+    {
+      "key": "cityadvisor.health.part.pollution",
+      "text": "มลพิษและเสียง −{0} คะแนน"
+    },
+    {
+      "key": "cityadvisor.health.fix.noHospital",
+      "text": "สร้างโรงพยาบาลใกล้บ้านเหล่านี้ (ปุ่มวางแผน)"
+    },
+    {
+      "key": "cityadvisor.health.fix.weakHospital",
+      "text": "ปรับปรุงโรงพยาบาล: พนักงาน งบประมาณ หรือที่เพิ่ม โรงพยาบาลที่เต็มดูแลได้น้อยลง"
+    },
+    {
+      "key": "cityadvisor.health.fix.longTrip",
+      "text": "สร้างโรงพยาบาลให้ใกล้บ้านเหล่านี้มากขึ้น (ปุ่มวางแผน)"
+    },
+    {
+      "key": "cityadvisor.health.fix.lowNature",
+      "text": "วางต้นไม้และของตกแต่งใกล้บ้านเหล่านี้"
+    },
+    {
+      "key": "cityadvisor.health.fix.pollution",
+      "text": "ย้ายอุตสาหกรรมและถนนที่พลุกพล่านออกห่างจากบ้านเหล่านี้ ต้นไม้เพิ่มธรรมชาติ ไม่ใช่อากาศสะอาด"
+    },
+    {
+      "key": "cityadvisor.gameAlert.title",
+      "text": "เกมแสดงการแจ้งเตือน {0} รายการ: {1}"
+    },
+    {
+      "key": "cityadvisor.gameAlert.title.one",
+      "text": "เกมแสดงการแจ้งเตือน {0} รายการ: {1}"
+    },
+    {
+      "key": "cityadvisor.gameAlert.cause",
+      "text": "ม็อดยังไม่มีการ์ดสำหรับเรื่องนี้ การแจ้งเตือนของเกมนับเป็นหลัก"
+    },
+    {
+      "key": "cityadvisor.gameAlert.others.title",
+      "text": "การแจ้งเตือนอื่นของเกม: {0}"
+    },
+    {
+      "key": "cityadvisor.gameAlert.others.cause",
+      "text": "{1}"
+    },
+    {
+      "key": "cityadvisor.gameAlert.others.fix",
+      "text": "เปิดรายการแจ้งเตือนของเกมเพื่อหาอาคาร"
+    },
+    {
+      "key": "cityadvisor.gameAlert.others.line",
+      "text": "{0}: {1}"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.noRoadAccess",
+      "text": "ไม่มีทางเข้าถนน"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.noPower",
+      "text": "ไม่มีไฟฟ้า"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.noWater",
+      "text": "ไม่มีน้ำ"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.landValue",
+      "text": "มูลค่าที่ดินต่ำ"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.noWorkforce",
+      "text": "ไม่มีคนงาน"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.unemployed",
+      "text": "ว่างงาน"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.waste",
+      "text": "ขยะไม่ถูกเก็บ"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.health",
+      "text": "การรักษาพยาบาลไม่ดี"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.education",
+      "text": "ไม่มีโรงเรียน"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.security",
+      "text": "ความปลอดภัยต่ำ"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.deadEnd",
+      "text": "ทางตัน"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.unemployedWarning",
+      "text": "การว่างงานเพิ่มขึ้น"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.noWorkforceWarning",
+      "text": "คนงานน้อย"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.parking",
+      "text": "ที่จอดรถ"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.flood",
+      "text": "น้ำท่วม"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.noRoute",
+      "text": "ไม่มีเส้นทาง"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.expenses",
+      "text": "ค่าใช้จ่าย"
+    },
+    {
+      "key": "cityadvisor.gameAlert.fix.noPower",
+      "text": "สร้างความจุไฟฟ้าเพิ่ม"
+    },
+    {
+      "key": "cityadvisor.gameAlert.fix.noWater",
+      "text": "สร้างความจุน้ำเพิ่ม"
+    },
+    {
+      "key": "cityadvisor.gameAlert.fix.waste",
+      "text": "สร้างความจุขยะเพิ่ม"
+    },
+    {
+      "key": "cityadvisor.gameAlert.fix.health",
+      "text": "สร้างหรือปรับปรุงโรงพยาบาลใกล้บ้านที่ทำเครื่องหมาย"
+    },
+    {
+      "key": "cityadvisor.gameAlert.fix.education",
+      "text": "สร้างโรงเรียนใกล้บ้านเหล่านี้ หรือขยายโรงเรียนที่เต็ม"
+    },
+    {
+      "key": "cityadvisor.gameAlert.fix.security",
+      "text": "สร้างสถานีตำรวจใกล้บ้านเหล่านี้ หรือปรับปรุงที่มีอยู่"
+    },
+    {
+      "key": "cityadvisor.config.fleets",
+      "text": "ยานพาหนะบนแผนที่"
+    },
+    {
+      "key": "cityadvisor.layer.fleetShow",
+      "text": "แสดง"
+    },
+    {
+      "key": "cityadvisor.layer.fleetParked",
+      "text": "จอดอยู่"
+    },
+    {
+      "key": "cityadvisor.layer.fleetAllView",
+      "text": "มุมมองทั้งหมด"
+    },
+    {
+      "key": "cityadvisor.fleet.bus",
+      "text": "รถบัส"
+    },
+    {
+      "key": "cityadvisor.fleet.schoolBus",
+      "text": "รถโรงเรียน"
+    },
+    {
+      "key": "cityadvisor.fleet.ambulance",
+      "text": "รถพยาบาล"
+    },
+    {
+      "key": "cityadvisor.fleet.garbage",
+      "text": "รถขยะ"
+    },
+    {
+      "key": "cityadvisor.fleet.police",
+      "text": "รถตำรวจ"
+    },
+    {
+      "key": "cityadvisor.fleet.group.bus",
+      "text": "รถบัส"
+    },
+    {
+      "key": "cityadvisor.fleet.group.schoolBus",
+      "text": "รถโรงเรียน"
+    },
+    {
+      "key": "cityadvisor.fleet.group.ambulance",
+      "text": "รถพยาบาล"
+    },
+    {
+      "key": "cityadvisor.fleet.group.garbage",
+      "text": "รถขยะ"
+    },
+    {
+      "key": "cityadvisor.fleet.group.police",
+      "text": "รถตำรวจ"
+    },
+    {
+      "key": "cityadvisor.fleet.line",
+      "text": "สาย {0}"
+    },
+    {
+      "key": "cityadvisor.fleet.moving",
+      "text": "กำลังวิ่ง {0} กม./ชม."
+    },
+    {
+      "key": "cityadvisor.fleet.atStop",
+      "text": "ที่ป้าย"
+    },
+    {
+      "key": "cityadvisor.fleet.waiting",
+      "text": "กำลังรอ"
+    },
+    {
+      "key": "cityadvisor.fleet.parked",
+      "text": "จอดอยู่"
+    },
+    {
+      "key": "cityadvisor.fleet.tooltip",
+      "text": "{0} · {1} · {2}"
+    },
+    {
+      "key": "cityadvisor.detail.fleet",
+      "text": "ยานพาหนะ: {0} (บนถนน {1}, จอด {2})"
+    },
+    {
+      "key": "cityadvisor.detail.fleetGarbage",
+      "text": "รถขยะ: {0} (กำลังเก็บ {1})"
+    },
+    {
+      "key": "cityadvisor.detail.fleetGame",
+      "text": " · เกม: ใช้งาน {0}"
+    },
+    {
+      "key": "cityadvisor.action.showVehicles",
+      "text": "แสดงยานพาหนะ"
+    },
+    {
+      "key": "cityadvisor.fleet.cardTitle",
+      "text": "{0} · {1}"
+    },
+    {
+      "key": "cityadvisor.fleet.onRoad",
+      "text": "กำลังวิ่ง"
+    },
+    {
+      "key": "cityadvisor.fleet.cardState",
+      "text": "{0} · {1} กม./ชม."
+    },
+    {
+      "key": "cityadvisor.fleet.follow",
+      "text": "ติดตาม"
+    },
+    {
+      "key": "cityadvisor.fleet.unfollow",
+      "text": "หยุดติดตาม"
+    },
+    {
+      "key": "cityadvisor.fleet.endParked",
+      "text": "จอดแล้ว: หยุดติดตาม"
+    },
+    {
+      "key": "cityadvisor.fleet.endGone",
+      "text": "ไม่อยู่บนแผนที่แล้ว: หยุดติดตาม"
     }
   ]
 }

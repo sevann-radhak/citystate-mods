@@ -17,13 +17,13 @@ namespace CityAdvisor.Tests
         public void SameProblemInSameCategoryBecomesOneGroup()
         {
             CityReport report = Analyze(new CityState(),
-                TestData.Open(users: 110f, capacity: 100f),
-                TestData.Open(users: 120f, capacity: 100f),
-                TestData.Open(Category.Health, users: 120f, capacity: 100f));
+                TestData.Open(users: 125f, capacity: 100f),
+                TestData.Open(users: 130f, capacity: 100f),
+                TestData.Open(Category.Health, users: 130f, capacity: 100f));
 
             ProblemGroup education = report.Problems.Single(g => g.Category == Category.Education);
             Assert.Equal(2, education.Buildings.Count);
-            Assert.Equal(230f, education.TotalUsers);
+            Assert.Equal(255f, education.TotalUsers);
             Assert.Equal(200f, education.TotalCapacity);
         }
 
@@ -32,7 +32,7 @@ namespace CityAdvisor.Tests
         {
             CityReport report = Analyze(new CityState(),
                 TestData.Open(users: 96f, capacity: 100f),
-                TestData.Open(users: 110f, capacity: 100f));
+                TestData.Open(users: 130f, capacity: 100f));
 
             Assert.Equal(Severity.Critical, report.Problems.First().Severity);
         }
@@ -52,14 +52,14 @@ namespace CityAdvisor.Tests
         [Fact]
         public void NetworkBelowLimitHasNoGroup()
         {
-            CityReport report = Analyze(new CityState { WaterLoad = 0.9f }, TestData.Open(Category.Water));
+            CityReport report = Analyze(new CityState { WaterLoad = 0.74f }, TestData.Open(Category.Water));
             Assert.DoesNotContain(report.Problems, g => g.IsNetwork);
         }
 
         [Fact]
         public void NetworkNearLimitIsWarning()
         {
-            CityReport report = Analyze(new CityState { WasteLoad = 0.96f }, TestData.Open(Category.Waste));
+            CityReport report = Analyze(new CityState { WasteLoad = 0.93f }, TestData.Open(Category.Waste));
             ProblemGroup network = report.Problems.Single(g => g.IsNetwork);
             Assert.Equal(ProblemId.NetworkNearLimit, network.Problem);
             Assert.Equal(Severity.Warning, network.Severity);

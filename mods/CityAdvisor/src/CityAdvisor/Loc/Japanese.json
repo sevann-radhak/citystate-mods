@@ -10,7 +10,7 @@
     },
     {
       "key": "cityadvisor.panel.summary",
-      "text": "建物 {0} 棟: 重大 {1}、警告 {2}"
+      "text": "建物 {0} 棟: 重大 {1}、警告 {2} · 要注意: {3}"
     },
     {
       "key": "cityadvisor.panel.footer",
@@ -83,6 +83,22 @@
     {
       "key": "cityadvisor.action.go",
       "text": "移動"
+    },
+    {
+      "key": "cityadvisor.action.showHomes",
+      "text": "住宅を表示 ({0})"
+    },
+    {
+      "key": "cityadvisor.action.goHome",
+      "text": "住宅へ移動"
+    },
+    {
+      "key": "cityadvisor.action.showHomesTooltip",
+      "text": "健康フィルターを選び、地図上の住宅に印を付けます: 赤は危険、橙は警告、黄は注意。カメラが移動します。"
+    },
+    {
+      "key": "cityadvisor.map.affectedHome",
+      "text": "影響を受けた住宅"
     },
     {
       "key": "cityadvisor.card.none",
@@ -197,8 +213,8 @@
       "text": "廃棄物"
     },
     {
-      "key": "cityadvisor.category.parks",
-      "text": "公園"
+      "key": "cityadvisor.category.nature",
+      "text": "自然"
     },
     {
       "key": "cityadvisor.category.transport",
@@ -557,6 +573,18 @@
       "text": "アイコンの位置をリセット"
     },
     {
+      "key": "cityadvisor.config.textSize",
+      "text": "文字サイズ"
+    },
+    {
+      "key": "cityadvisor.config.textSizeValue",
+      "text": "文字サイズ: {0} %"
+    },
+    {
+      "key": "cityadvisor.config.textSizeReset",
+      "text": "リセット"
+    },
+    {
       "key": "cityadvisor.config.tooltip",
       "text": "オプション"
     },
@@ -771,6 +799,554 @@
     {
       "key": "cityadvisor.panel.costTooltip",
       "text": "<b>毎月のコスト</b>\n表示中のサービスに毎月支払う額です。賃金と、建物ごとの固定費の合計です。\n市の予算と賃金によって変わります。\n建設費は含みません。"
+    },
+    {
+      "key": "cityadvisor.detail.buses",
+      "text": "バス"
+    },
+    {
+      "key": "cityadvisor.value.busesInUse",
+      "text": "{0} / {1} 運行中"
+    },
+    {
+      "key": "cityadvisor.card.buses",
+      "text": "バス {0}/{1} 台が運行中"
+    },
+    {
+      "key": "cityadvisor.panel.buses",
+      "text": "運行中のバス: {0} / {1} 台 · 路線に必要: {2} 台"
+    },
+    {
+      "key": "cityadvisor.detail.busesMissing",
+      "text": "不足しているバス"
+    },
+    {
+      "key": "cityadvisor.card.natureBelow",
+      "text": "住民の {0} % が 50 未満"
+    },
+    {
+      "key": "cityadvisor.status.busFleetShort",
+      "text": "バス不足"
+    },
+    {
+      "key": "cityadvisor.problem.busFleetShort.title",
+      "text": "バス路線に必要なバスが車庫の台数を超えています"
+    },
+    {
+      "key": "cityadvisor.cause.busFleetShort",
+      "text": "路線に必要なバスは {0} 台、車庫には {1} 台 ({2} %)。"
+    },
+    {
+      "key": "cityadvisor.fix.busFleetShort",
+      "text": "バス車庫をもう一つ建てるか、路線を短くしてください。"
+    },
+    {
+      "key": "cityadvisor.status.depotUnused",
+      "text": "未使用"
+    },
+    {
+      "key": "cityadvisor.problem.depotUnused.title",
+      "text": "{0}/{1}: 車庫が未使用"
+    },
+    {
+      "key": "cityadvisor.cause.depotUnused",
+      "text": "この車庫のバスは 1 台も運行していません ({0} 台)。"
+    },
+    {
+      "key": "cityadvisor.fix.depotUnused",
+      "text": "この車庫を使うバス路線を追加してください。"
+    },
+    {
+      "key": "cityadvisor.status.lowNature",
+      "text": "自然が少ない"
+    },
+    {
+      "key": "cityadvisor.problem.lowNature.title",
+      "text": "住宅の近くに自然が少ない"
+    },
+    {
+      "key": "cityadvisor.cause.lowNature",
+      "text": "住宅の近くの自然: 平均 {0}/100、住民の {1} % が 50 未満。"
+    },
+    {
+      "key": "cityadvisor.fix.lowNature",
+      "text": "住宅の近くに木、花、装飾を置いてください。各オブジェクトは近くの範囲だけに効果があります。健康は最大 +10。"
+    },
+    {
+      "key": "cityadvisor.detail.busesFree",
+      "text": "空きバス"
+    },
+    {
+      "key": "cityadvisor.detail.busesCity",
+      "text": "市全体"
+    },
+    {
+      "key": "cityadvisor.detail.busesCityFree",
+      "text": "他の車庫に空きバス {0} 台"
+    },
+    {
+      "key": "cityadvisor.card.natureHelp",
+      "text": "自然は家の近くの木、花、装飾、フェンスから生まれます。効果は数メートルの範囲だけです。\nゲームの表示: 環境。"
+    },
+    {
+      "key": "cityadvisor.map.natureTooltip",
+      "text": "自然 {0}/100"
+    },
+    {
+      "key": "cityadvisor.legend.title",
+      "text": "バス路線 ({0})"
+    },
+    {
+      "key": "cityadvisor.legend.line",
+      "text": "路線 {0}"
+    },
+    {
+      "key": "cityadvisor.legend.numbers",
+      "text": "利用者 {0} · バス {1}/{2} · 停留所 {3} · {4} km · 1人あたり {5}"
+    },
+    {
+      "key": "cityadvisor.legend.noStats",
+      "text": "ゲームの数値なし"
+    },
+    {
+      "key": "cityadvisor.config.mapLayers",
+      "text": "地図レイヤー"
+    },
+    {
+      "key": "cityadvisor.layer.lines",
+      "text": "路線"
+    },
+    {
+      "key": "cityadvisor.layer.stops",
+      "text": "停留所"
+    },
+    {
+      "key": "cityadvisor.layer.vehiclesOff",
+      "text": "車両位置の確認に失敗しました: Player.log を参照"
+    },
+    {
+      "key": "cityadvisor.layer.natureSources",
+      "text": "自然の発生源"
+    },
+    {
+      "key": "cityadvisor.layer.lowNature",
+      "text": "自然の少ない家"
+    },
+    {
+      "key": "cityadvisor.status.depotFull",
+      "text": "空きバスなし"
+    },
+    {
+      "key": "cityadvisor.problem.depotFull.title",
+      "text": "{1}の{0}: 空きバスのない車庫"
+    },
+    {
+      "key": "cityadvisor.cause.depotFull",
+      "text": "{1} 台のバスすべて ({0} 台) が路線に出ています。"
+    },
+    {
+      "key": "cityadvisor.fix.depotFull",
+      "text": "路線がもっと必要なら他の車庫がバスを出します。"
+    },
+    {
+      "key": "cityadvisor.transit.short.title",
+      "text": "路線 {0} はバスがあと {1} 台必要"
+    },
+    {
+      "key": "cityadvisor.transit.short.cause",
+      "text": "路線 {0} のバスは {2} 台、ゲームの推奨は {3} 台です。"
+    },
+    {
+      "key": "cityadvisor.transit.short.fix",
+      "text": "路線にバスを追加するか、車庫を増やしてください。"
+    },
+    {
+      "key": "cityadvisor.transit.noRiders.title",
+      "text": "路線 {0} の利用者がいません"
+    },
+    {
+      "key": "cityadvisor.transit.noRiders.cause",
+      "text": "路線 {0} の利用者はいません (停留所 {1})。"
+    },
+    {
+      "key": "cityadvisor.transit.noRiders.fix",
+      "text": "停留所を家や職場の近くに移すか、路線を削除してください。"
+    },
+    {
+      "key": "cityadvisor.status.gettingFull",
+      "text": "利用率高"
+    },
+    {
+      "key": "cityadvisor.problem.gettingFull.title",
+      "text": "{1}の{0}件: 利用率高"
+    },
+    {
+      "key": "cityadvisor.cause.gettingFull",
+      "text": "{1}席中{0}席を使用（{2} %）。"
+    },
+    {
+      "key": "cityadvisor.fix.gettingFull",
+      "text": "まだ問題ではありません。満員になる前に次の建物を計画してください。"
+    },
+    {
+      "key": "cityadvisor.cause.networkWatch",
+      "text": "ネットワークが容量の80 %以上を使っています。今すぐ容量の追加を計画してください。"
+    },
+    {
+      "key": "cityadvisor.status.busFleetTight",
+      "text": "空きバスが少ない"
+    },
+    {
+      "key": "cityadvisor.problem.busFleetTight.title",
+      "text": "路線がバスの{0} %を使用"
+    },
+    {
+      "key": "cityadvisor.cause.busFleetTight",
+      "text": "路線に必要なバス{0}台、車庫に{1}台（{2} %）。"
+    },
+    {
+      "key": "cityadvisor.fix.busFleetTight",
+      "text": "路線がもっとバスを必要とする前に車庫を計画してください。"
+    },
+    {
+      "key": "cityadvisor.problems.watch",
+      "text": "要注意"
+    },
+    {
+      "key": "cityadvisor.card.homesAtRisk",
+      "text": "リスクのある住宅 {0}"
+    },
+    {
+      "key": "cityadvisor.card.homesAtRisk.one",
+      "text": "リスクのある住宅 {0}"
+    },
+    {
+      "key": "cityadvisor.card.gameAlerts",
+      "text": "ゲームの警告: {0}"
+    },
+    {
+      "key": "cityadvisor.health.title.critical",
+      "text": "{0}軒: 医療が不十分"
+    },
+    {
+      "key": "cityadvisor.health.title.critical.one",
+      "text": "{0}軒: 医療が不十分"
+    },
+    {
+      "key": "cityadvisor.health.title.warning",
+      "text": "{0}軒が健康の限界に近い"
+    },
+    {
+      "key": "cityadvisor.health.title.warning.one",
+      "text": "{0}軒が健康の限界に近い"
+    },
+    {
+      "key": "cityadvisor.health.title.watch",
+      "text": "{0}軒: 都市の成長で健康がリスクに"
+    },
+    {
+      "key": "cityadvisor.health.title.watch.one",
+      "text": "{0}軒: 都市の成長で健康がリスクに"
+    },
+    {
+      "key": "cityadvisor.health.cause",
+      "text": "ゲームは住宅ごとに健康を確認します。現在の限界: {1}ポイント。主な原因: {2}。"
+    },
+    {
+      "key": "cityadvisor.health.causeWatch",
+      "text": "人口{4}人での限界は{1}ポイント。主な原因: {2}。"
+    },
+    {
+      "key": "cityadvisor.health.forecast",
+      "text": "人口30 000人で限界は50: {3}軒が警告を受けます。"
+    },
+    {
+      "key": "cityadvisor.health.forecast.one",
+      "text": "人口30 000人で限界は50: {3}軒が警告を受けます。"
+    },
+    {
+      "key": "cityadvisor.health.part.noHospital",
+      "text": "病院なし −{0}pt"
+    },
+    {
+      "key": "cityadvisor.health.part.weakHospital",
+      "text": "弱い病院 −{0}pt"
+    },
+    {
+      "key": "cityadvisor.health.part.longTrip",
+      "text": "病院まで遠い −{0}pt"
+    },
+    {
+      "key": "cityadvisor.health.part.lowNature",
+      "text": "自然が少ない −{0}pt"
+    },
+    {
+      "key": "cityadvisor.health.part.pollution",
+      "text": "汚染と騒音 −{0}pt"
+    },
+    {
+      "key": "cityadvisor.health.fix.noHospital",
+      "text": "これらの住宅の近くに病院を建ててください（計画ボタン）。"
+    },
+    {
+      "key": "cityadvisor.health.fix.weakHospital",
+      "text": "病院を改善: 職員、予算、または席を増やす。満員の病院はケアが減ります。"
+    },
+    {
+      "key": "cityadvisor.health.fix.longTrip",
+      "text": "これらの住宅のもっと近くに病院を建ててください（計画ボタン）。"
+    },
+    {
+      "key": "cityadvisor.health.fix.lowNature",
+      "text": "これらの住宅の近くに木や装飾を置いてください。"
+    },
+    {
+      "key": "cityadvisor.health.fix.pollution",
+      "text": "工業や混雑した道路をこれらの住宅から離してください。木は自然を増やしますが、空気はきれいにしません。"
+    },
+    {
+      "key": "cityadvisor.gameAlert.title",
+      "text": "ゲームが{0}件の警告を表示: {1}"
+    },
+    {
+      "key": "cityadvisor.gameAlert.title.one",
+      "text": "ゲームが{0}件の警告を表示: {1}"
+    },
+    {
+      "key": "cityadvisor.gameAlert.cause",
+      "text": "このMODにはまだこのカードがありません。ゲームの警告が優先です。"
+    },
+    {
+      "key": "cityadvisor.gameAlert.others.title",
+      "text": "その他のゲームの警告: {0}"
+    },
+    {
+      "key": "cityadvisor.gameAlert.others.cause",
+      "text": "{1}"
+    },
+    {
+      "key": "cityadvisor.gameAlert.others.fix",
+      "text": "ゲームの警告リストを開いて建物を探してください。"
+    },
+    {
+      "key": "cityadvisor.gameAlert.others.line",
+      "text": "{0}: {1}"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.noRoadAccess",
+      "text": "道路接続なし"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.noPower",
+      "text": "電力なし"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.noWater",
+      "text": "水なし"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.landValue",
+      "text": "地価が低い"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.noWorkforce",
+      "text": "労働者なし"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.unemployed",
+      "text": "失業"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.waste",
+      "text": "ごみ未回収"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.health",
+      "text": "医療が不十分"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.education",
+      "text": "学校なし"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.security",
+      "text": "治安が低い"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.deadEnd",
+      "text": "行き止まり"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.unemployedWarning",
+      "text": "失業増加"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.noWorkforceWarning",
+      "text": "労働者が少ない"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.parking",
+      "text": "駐車"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.flood",
+      "text": "洪水"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.noRoute",
+      "text": "ルートなし"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.expenses",
+      "text": "支出"
+    },
+    {
+      "key": "cityadvisor.gameAlert.fix.noPower",
+      "text": "電力容量を増やしてください。"
+    },
+    {
+      "key": "cityadvisor.gameAlert.fix.noWater",
+      "text": "水の容量を増やしてください。"
+    },
+    {
+      "key": "cityadvisor.gameAlert.fix.waste",
+      "text": "ごみの容量を増やしてください。"
+    },
+    {
+      "key": "cityadvisor.gameAlert.fix.health",
+      "text": "印の付いた住宅の近くに病院を建てるか改善してください。"
+    },
+    {
+      "key": "cityadvisor.gameAlert.fix.education",
+      "text": "これらの住宅の近くに学校を建てるか、満員の学校を拡張してください。"
+    },
+    {
+      "key": "cityadvisor.gameAlert.fix.security",
+      "text": "これらの住宅の近くに警察署を建てるか、既存の署を改善してください。"
+    },
+    {
+      "key": "cityadvisor.config.fleets",
+      "text": "マップ上の車両"
+    },
+    {
+      "key": "cityadvisor.layer.fleetShow",
+      "text": "表示"
+    },
+    {
+      "key": "cityadvisor.layer.fleetParked",
+      "text": "駐車中"
+    },
+    {
+      "key": "cityadvisor.layer.fleetAllView",
+      "text": "全体表示"
+    },
+    {
+      "key": "cityadvisor.fleet.bus",
+      "text": "バス"
+    },
+    {
+      "key": "cityadvisor.fleet.schoolBus",
+      "text": "スクールバス"
+    },
+    {
+      "key": "cityadvisor.fleet.ambulance",
+      "text": "救急車"
+    },
+    {
+      "key": "cityadvisor.fleet.garbage",
+      "text": "ゴミ収集車"
+    },
+    {
+      "key": "cityadvisor.fleet.police",
+      "text": "パトカー"
+    },
+    {
+      "key": "cityadvisor.fleet.group.bus",
+      "text": "バス"
+    },
+    {
+      "key": "cityadvisor.fleet.group.schoolBus",
+      "text": "スクールバス"
+    },
+    {
+      "key": "cityadvisor.fleet.group.ambulance",
+      "text": "救急車"
+    },
+    {
+      "key": "cityadvisor.fleet.group.garbage",
+      "text": "ゴミ収集車"
+    },
+    {
+      "key": "cityadvisor.fleet.group.police",
+      "text": "パトカー"
+    },
+    {
+      "key": "cityadvisor.fleet.line",
+      "text": "{0}号線"
+    },
+    {
+      "key": "cityadvisor.fleet.moving",
+      "text": "走行中 {0} km/h"
+    },
+    {
+      "key": "cityadvisor.fleet.atStop",
+      "text": "停留所"
+    },
+    {
+      "key": "cityadvisor.fleet.waiting",
+      "text": "待機中"
+    },
+    {
+      "key": "cityadvisor.fleet.parked",
+      "text": "駐車中"
+    },
+    {
+      "key": "cityadvisor.fleet.tooltip",
+      "text": "{0} · {1} · {2}"
+    },
+    {
+      "key": "cityadvisor.detail.fleet",
+      "text": "車両: {0}（走行 {1}、駐車 {2}）"
+    },
+    {
+      "key": "cityadvisor.detail.fleetGarbage",
+      "text": "ゴミ収集車: {0}（収集中 {1}）"
+    },
+    {
+      "key": "cityadvisor.detail.fleetGame",
+      "text": " · ゲーム: 使用中 {0}"
+    },
+    {
+      "key": "cityadvisor.action.showVehicles",
+      "text": "車両を表示"
+    },
+    {
+      "key": "cityadvisor.fleet.cardTitle",
+      "text": "{0} · {1}"
+    },
+    {
+      "key": "cityadvisor.fleet.onRoad",
+      "text": "走行中"
+    },
+    {
+      "key": "cityadvisor.fleet.cardState",
+      "text": "{0} · {1} km/h"
+    },
+    {
+      "key": "cityadvisor.fleet.follow",
+      "text": "追従"
+    },
+    {
+      "key": "cityadvisor.fleet.unfollow",
+      "text": "追従をやめる"
+    },
+    {
+      "key": "cityadvisor.fleet.endParked",
+      "text": "駐車中：追従を停止しました"
+    },
+    {
+      "key": "cityadvisor.fleet.endGone",
+      "text": "マップから消えました：追従を停止しました"
     }
   ]
 }

@@ -112,9 +112,9 @@ namespace CityAdvisor.Tests
             history.RecordMonth(new[] { Eligible(9, 50f) });
             Assert.Equal(2, history.SamplesOf(9).Count);
 
-            var park = new BuildingSnapshot { LotIndex = 9, Category = Category.Parks, IsBuilt = true, IsOpen = true, Users = 10f, Capacity = 100f };
+            var park = new BuildingSnapshot { LotIndex = 9, Category = Category.Nature, IsBuilt = true, IsOpen = true, Users = 10f, Capacity = 100f };
             history.RecordMonth(new[] { park });
-            Assert.Equal(Category.Parks, history.CategoryOf(9));
+            Assert.Equal(Category.Nature, history.CategoryOf(9));
             Assert.Single(history.SamplesOf(9));
 
             var fill = new[] { Eligible(9, 60f) };

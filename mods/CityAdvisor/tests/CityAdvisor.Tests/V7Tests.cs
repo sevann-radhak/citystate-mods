@@ -69,7 +69,7 @@ namespace CityAdvisor.Tests
             Assert.Equal(3, ServiceKinds.Of(Category.Security).Count);
             Assert.Equal(2, ServiceKinds.Of(Category.Waste).Count);
             Assert.Empty(ServiceKinds.Of(Category.Health));
-            Assert.Empty(ServiceKinds.Of(Category.Parks));
+            Assert.Empty(ServiceKinds.Of(Category.Nature));
             Assert.Empty(ServiceKinds.Of(Category.Transport));
             Assert.Empty(ServiceKinds.Of(Category.Energy));
         }

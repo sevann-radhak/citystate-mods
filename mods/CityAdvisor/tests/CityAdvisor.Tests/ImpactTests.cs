@@ -41,9 +41,9 @@ namespace CityAdvisor.Tests
         }
 
         [Theory]
-        [InlineData(ProblemId.Bankrupt, Category.Parks, Impact.CityWide)]
+        [InlineData(ProblemId.Bankrupt, Category.Nature, Impact.CityWide)]
         [InlineData(ProblemId.NetworkOverloaded, Category.Energy, Impact.CityWide)]
-        [InlineData(ProblemId.Flooded, Category.Parks, Impact.Danger)]
+        [InlineData(ProblemId.Flooded, Category.Nature, Impact.Danger)]
         [InlineData(ProblemId.NoRoad, Category.Education, Impact.Danger)]
         [InlineData(ProblemId.NoWorkers, Category.Security, Impact.Danger)]
         [InlineData(ProblemId.SwitchedOff, Category.Water, Impact.Danger)]

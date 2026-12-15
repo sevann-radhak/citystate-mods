@@ -10,7 +10,7 @@
     },
     {
       "key": "cityadvisor.panel.summary",
-      "text": "{0} bina: {1} kritik, {2} uyarılı"
+      "text": "{0} bina: {1} kritik, {2} uyarılı · izlenecek: {3}"
     },
     {
       "key": "cityadvisor.panel.footer",
@@ -83,6 +83,22 @@
     {
       "key": "cityadvisor.action.go",
       "text": "Git"
+    },
+    {
+      "key": "cityadvisor.action.showHomes",
+      "text": "Evleri göster ({0})"
+    },
+    {
+      "key": "cityadvisor.action.goHome",
+      "text": "Eve git"
+    },
+    {
+      "key": "cityadvisor.action.showHomesTooltip",
+      "text": "Sağlık filtresini seçer ve evleri haritada işaretler: kırmızı kritik, turuncu uyarı, sarı izle. Kamera oraya gider."
+    },
+    {
+      "key": "cityadvisor.map.affectedHome",
+      "text": "Etkilenen ev"
     },
     {
       "key": "cityadvisor.card.none",
@@ -197,8 +213,8 @@
       "text": "Atık"
     },
     {
-      "key": "cityadvisor.category.parks",
-      "text": "Parklar"
+      "key": "cityadvisor.category.nature",
+      "text": "Doğa"
     },
     {
       "key": "cityadvisor.category.transport",
@@ -557,6 +573,18 @@
       "text": "Simge konumunu sıfırla"
     },
     {
+      "key": "cityadvisor.config.textSize",
+      "text": "Yazı boyutu"
+    },
+    {
+      "key": "cityadvisor.config.textSizeValue",
+      "text": "Yazı boyutu: {0} %"
+    },
+    {
+      "key": "cityadvisor.config.textSizeReset",
+      "text": "Sıfırla"
+    },
+    {
       "key": "cityadvisor.config.tooltip",
       "text": "Seçenekler"
     },
@@ -771,6 +799,554 @@
     {
       "key": "cityadvisor.panel.costTooltip",
       "text": "<b>Aylık maliyet</b>\nGördüğün hizmetler için her ay ödediğin tutar: ücretler ve bina başına sabit bir tutar.\nŞehrin bütçesine ve ücretlerine göre değişir.\nİnşaat fiyatını içermez."
+    },
+    {
+      "key": "cityadvisor.detail.buses",
+      "text": "Otobüsler"
+    },
+    {
+      "key": "cityadvisor.value.busesInUse",
+      "text": "{0} / {1} kullanımda"
+    },
+    {
+      "key": "cityadvisor.card.buses",
+      "text": "{1} otobüsten {0} tanesi kullanımda"
+    },
+    {
+      "key": "cityadvisor.panel.buses",
+      "text": "Kullanımdaki otobüsler: {0} / {1} · Hatların ihtiyacı: {2}"
+    },
+    {
+      "key": "cityadvisor.detail.busesMissing",
+      "text": "Eksik otobüsler"
+    },
+    {
+      "key": "cityadvisor.card.natureBelow",
+      "text": "50 altında sakin: {0} %"
+    },
+    {
+      "key": "cityadvisor.status.busFleetShort",
+      "text": "Otobüs az"
+    },
+    {
+      "key": "cityadvisor.problem.busFleetShort.title",
+      "text": "Otobüs hatları garajlardakinden fazla otobüs istiyor"
+    },
+    {
+      "key": "cityadvisor.cause.busFleetShort",
+      "text": "Hatlar {0} otobüs istiyor; garajlarda {1} var ({2} %)."
+    },
+    {
+      "key": "cityadvisor.fix.busFleetShort",
+      "text": "Bir otobüs garajı daha yapın veya hatları kısaltın."
+    },
+    {
+      "key": "cityadvisor.status.depotUnused",
+      "text": "Kullanılmıyor"
+    },
+    {
+      "key": "cityadvisor.problem.depotUnused.title",
+      "text": "{0} / {1}: garaj kullanılmıyor"
+    },
+    {
+      "key": "cityadvisor.cause.depotUnused",
+      "text": "Bu garajın hiçbir otobüsü kullanımda değil ({0} otobüs)."
+    },
+    {
+      "key": "cityadvisor.fix.depotUnused",
+      "text": "Onu kullanan bir otobüs hattı ekleyin."
+    },
+    {
+      "key": "cityadvisor.status.lowNature",
+      "text": "Az doğa"
+    },
+    {
+      "key": "cityadvisor.problem.lowNature.title",
+      "text": "Evlerin yakınında az doğa"
+    },
+    {
+      "key": "cityadvisor.cause.lowNature",
+      "text": "Evlerin yakınında doğa: ortalama {0}/100; 50 altında yaşayan sakin: {1} %."
+    },
+    {
+      "key": "cityadvisor.fix.lowNature",
+      "text": "Evlerin yakınına ağaç, çiçek veya süs koyun: her nesne yalnızca yakın alanına yardım eder. Sağlık +10’a kadar artar."
+    },
+    {
+      "key": "cityadvisor.detail.busesFree",
+      "text": "Boş otobüsler"
+    },
+    {
+      "key": "cityadvisor.detail.busesCity",
+      "text": "Şehir"
+    },
+    {
+      "key": "cityadvisor.detail.busesCityFree",
+      "text": "Diğer garajlarda {0} boş otobüs"
+    },
+    {
+      "key": "cityadvisor.card.natureHelp",
+      "text": "Doğa evlerin yakınındaki ağaç, çiçek, süs ve çitlerden gelir. Her öğe yalnızca birkaç metrede etkilidir.\nOyun katmanı: Çevre."
+    },
+    {
+      "key": "cityadvisor.map.natureTooltip",
+      "text": "Doğa {0}/100"
+    },
+    {
+      "key": "cityadvisor.legend.title",
+      "text": "Otobüs hatları ({0})"
+    },
+    {
+      "key": "cityadvisor.legend.line",
+      "text": "Hat {0}"
+    },
+    {
+      "key": "cityadvisor.legend.numbers",
+      "text": "{0} yolcu · otobüs {1}/{2} · {3} durak · {4} km · yolcu başı {5}"
+    },
+    {
+      "key": "cityadvisor.legend.noStats",
+      "text": "Oyundan veri yok"
+    },
+    {
+      "key": "cityadvisor.config.mapLayers",
+      "text": "Harita katmanları"
+    },
+    {
+      "key": "cityadvisor.layer.lines",
+      "text": "Hatlar"
+    },
+    {
+      "key": "cityadvisor.layer.stops",
+      "text": "Duraklar"
+    },
+    {
+      "key": "cityadvisor.layer.vehiclesOff",
+      "text": "Araç konumları doğrulanamadı: Player.log dosyasına bakın"
+    },
+    {
+      "key": "cityadvisor.layer.natureSources",
+      "text": "Doğa kaynakları"
+    },
+    {
+      "key": "cityadvisor.layer.lowNature",
+      "text": "Az doğalı evler"
+    },
+    {
+      "key": "cityadvisor.status.depotFull",
+      "text": "Boş otobüs yok"
+    },
+    {
+      "key": "cityadvisor.problem.depotFull.title",
+      "text": "{0} / {1}: boş otobüsü olmayan garajlar"
+    },
+    {
+      "key": "cityadvisor.cause.depotFull",
+      "text": "{1} otobüsün {0} tanesi hatlarda."
+    },
+    {
+      "key": "cityadvisor.fix.depotFull",
+      "text": "Hatlar daha fazla isterse diğer garajlar otobüs verir."
+    },
+    {
+      "key": "cityadvisor.transit.short.title",
+      "text": "Hat {0} için {1} otobüs daha gerekli"
+    },
+    {
+      "key": "cityadvisor.transit.short.cause",
+      "text": "Hat {0}: {2} otobüs; oyun {3} öneriyor."
+    },
+    {
+      "key": "cityadvisor.transit.short.fix",
+      "text": "Hatta otobüs ekleyin veya yeni garaj kurun."
+    },
+    {
+      "key": "cityadvisor.transit.noRiders.title",
+      "text": "Hat {0} yolcusuz"
+    },
+    {
+      "key": "cityadvisor.transit.noRiders.cause",
+      "text": "Hat {0} kullanılmıyor ({1} durak)."
+    },
+    {
+      "key": "cityadvisor.transit.noRiders.fix",
+      "text": "Durakları evlere ve işlere yaklaştırın veya hattı kaldırın."
+    },
+    {
+      "key": "cityadvisor.status.gettingFull",
+      "text": "Yüksek kullanım"
+    },
+    {
+      "key": "cityadvisor.problem.gettingFull.title",
+      "text": "{0} / {1}: yüksek kullanım"
+    },
+    {
+      "key": "cityadvisor.cause.gettingFull",
+      "text": "{1} yerin {0} tanesi dolu (%{2})."
+    },
+    {
+      "key": "cityadvisor.fix.gettingFull",
+      "text": "Henüz sorun değil. Dolmadan önce sonraki binayı planla."
+    },
+    {
+      "key": "cityadvisor.cause.networkWatch",
+      "text": "Şebeke kapasitesinin %80'inden fazlasını kullanıyor. Şimdi yeni kapasite planla."
+    },
+    {
+      "key": "cityadvisor.status.busFleetTight",
+      "text": "Az boş otobüs"
+    },
+    {
+      "key": "cityadvisor.problem.busFleetTight.title",
+      "text": "Hatlar otobüslerin %{0} kadarını kullanıyor"
+    },
+    {
+      "key": "cityadvisor.cause.busFleetTight",
+      "text": "Hatlar {0} otobüs istiyor; garajlarda {1} var (%{2})."
+    },
+    {
+      "key": "cityadvisor.fix.busFleetTight",
+      "text": "Hatlar daha fazla otobüs istemeden başka bir garaj planla."
+    },
+    {
+      "key": "cityadvisor.problems.watch",
+      "text": "İzlenecekler"
+    },
+    {
+      "key": "cityadvisor.card.homesAtRisk",
+      "text": "Risk altında {0} ev"
+    },
+    {
+      "key": "cityadvisor.card.homesAtRisk.one",
+      "text": "Risk altında {0} ev"
+    },
+    {
+      "key": "cityadvisor.card.gameAlerts",
+      "text": "Oyun uyarıları: {0}"
+    },
+    {
+      "key": "cityadvisor.health.title.critical",
+      "text": "{0} ev: yetersiz sağlık hizmeti"
+    },
+    {
+      "key": "cityadvisor.health.title.critical.one",
+      "text": "{0} ev: yetersiz sağlık hizmeti"
+    },
+    {
+      "key": "cityadvisor.health.title.warning",
+      "text": "Sağlık sınırına yakın {0} ev"
+    },
+    {
+      "key": "cityadvisor.health.title.warning.one",
+      "text": "Sağlık sınırına yakın {0} ev"
+    },
+    {
+      "key": "cityadvisor.health.title.watch",
+      "text": "{0} ev: şehir büyüdükçe sağlık risk altında"
+    },
+    {
+      "key": "cityadvisor.health.title.watch.one",
+      "text": "{0} ev: şehir büyüdükçe sağlık risk altında"
+    },
+    {
+      "key": "cityadvisor.health.cause",
+      "text": "Oyun her evin sağlığını kontrol eder. Şu anki sınır: {1} puan. Ana nedenler: {2}."
+    },
+    {
+      "key": "cityadvisor.health.causeWatch",
+      "text": "{4} nüfusta oyun sınırı {1} puan. Ana nedenler: {2}."
+    },
+    {
+      "key": "cityadvisor.health.forecast",
+      "text": "30 000 nüfusta sınır 50: {3} ev uyarı alır."
+    },
+    {
+      "key": "cityadvisor.health.forecast.one",
+      "text": "30 000 nüfusta sınır 50: {3} ev uyarı alır."
+    },
+    {
+      "key": "cityadvisor.health.part.noHospital",
+      "text": "hastane yok −{0} puan"
+    },
+    {
+      "key": "cityadvisor.health.part.weakHospital",
+      "text": "zayıf hastane −{0} puan"
+    },
+    {
+      "key": "cityadvisor.health.part.longTrip",
+      "text": "hastaneye uzun yol −{0} puan"
+    },
+    {
+      "key": "cityadvisor.health.part.lowNature",
+      "text": "az doğa −{0} puan"
+    },
+    {
+      "key": "cityadvisor.health.part.pollution",
+      "text": "kirlilik ve gürültü −{0} puan"
+    },
+    {
+      "key": "cityadvisor.health.fix.noHospital",
+      "text": "Bu evlerin yakınına hastane yap (Planla düğmesi)."
+    },
+    {
+      "key": "cityadvisor.health.fix.weakHospital",
+      "text": "Hastaneyi iyileştir: çalışan, bütçe veya daha fazla yer. Dolu hastane daha az bakım verir."
+    },
+    {
+      "key": "cityadvisor.health.fix.longTrip",
+      "text": "Bu evlere daha yakın bir hastane yap (Planla düğmesi)."
+    },
+    {
+      "key": "cityadvisor.health.fix.lowNature",
+      "text": "Bu evlerin yakınına ağaç ve süs koy."
+    },
+    {
+      "key": "cityadvisor.health.fix.pollution",
+      "text": "Sanayiyi ve yoğun yolları bu evlerden uzaklaştır. Ağaçlar doğa katar, temiz hava değil."
+    },
+    {
+      "key": "cityadvisor.gameAlert.title",
+      "text": "Oyun {0} uyarı gösteriyor: {1}"
+    },
+    {
+      "key": "cityadvisor.gameAlert.title.one",
+      "text": "Oyun {0} uyarı gösteriyor: {1}"
+    },
+    {
+      "key": "cityadvisor.gameAlert.cause",
+      "text": "Modun bunun için henüz kartı yok. Oyun uyarısı geçerlidir."
+    },
+    {
+      "key": "cityadvisor.gameAlert.others.title",
+      "text": "Diğer oyun uyarıları: {0}"
+    },
+    {
+      "key": "cityadvisor.gameAlert.others.cause",
+      "text": "{1}"
+    },
+    {
+      "key": "cityadvisor.gameAlert.others.fix",
+      "text": "Binaları bulmak için oyunun uyarı listesini aç."
+    },
+    {
+      "key": "cityadvisor.gameAlert.others.line",
+      "text": "{0}: {1}"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.noRoadAccess",
+      "text": "yol erişimi yok"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.noPower",
+      "text": "elektrik yok"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.noWater",
+      "text": "su yok"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.landValue",
+      "text": "düşük arazi değeri"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.noWorkforce",
+      "text": "işçi yok"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.unemployed",
+      "text": "işsizlik"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.waste",
+      "text": "çöp toplanmadı"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.health",
+      "text": "yetersiz sağlık hizmeti"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.education",
+      "text": "okul yok"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.security",
+      "text": "düşük güvenlik"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.deadEnd",
+      "text": "çıkmaz sokak"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.unemployedWarning",
+      "text": "artan işsizlik"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.noWorkforceWarning",
+      "text": "az işçi"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.parking",
+      "text": "otopark"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.flood",
+      "text": "sel"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.noRoute",
+      "text": "rota yok"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.expenses",
+      "text": "giderler"
+    },
+    {
+      "key": "cityadvisor.gameAlert.fix.noPower",
+      "text": "Daha fazla elektrik kapasitesi kur."
+    },
+    {
+      "key": "cityadvisor.gameAlert.fix.noWater",
+      "text": "Daha fazla su kapasitesi kur."
+    },
+    {
+      "key": "cityadvisor.gameAlert.fix.waste",
+      "text": "Daha fazla çöp kapasitesi kur."
+    },
+    {
+      "key": "cityadvisor.gameAlert.fix.health",
+      "text": "İşaretli evlerin yakınına hastane yap veya iyileştir."
+    },
+    {
+      "key": "cityadvisor.gameAlert.fix.education",
+      "text": "Bu evlerin yakınına okul yap veya dolu olanı büyüt."
+    },
+    {
+      "key": "cityadvisor.gameAlert.fix.security",
+      "text": "Bu evlerin yakınına karakol yap veya mevcut olanı iyileştir."
+    },
+    {
+      "key": "cityadvisor.config.fleets",
+      "text": "Haritada araçlar"
+    },
+    {
+      "key": "cityadvisor.layer.fleetShow",
+      "text": "Göster"
+    },
+    {
+      "key": "cityadvisor.layer.fleetParked",
+      "text": "Park halinde"
+    },
+    {
+      "key": "cityadvisor.layer.fleetAllView",
+      "text": "Tüm görünüm"
+    },
+    {
+      "key": "cityadvisor.fleet.bus",
+      "text": "Otobüs"
+    },
+    {
+      "key": "cityadvisor.fleet.schoolBus",
+      "text": "Okul otobüsü"
+    },
+    {
+      "key": "cityadvisor.fleet.ambulance",
+      "text": "Ambulans"
+    },
+    {
+      "key": "cityadvisor.fleet.garbage",
+      "text": "Çöp kamyonu"
+    },
+    {
+      "key": "cityadvisor.fleet.police",
+      "text": "Polis aracı"
+    },
+    {
+      "key": "cityadvisor.fleet.group.bus",
+      "text": "Otobüsler"
+    },
+    {
+      "key": "cityadvisor.fleet.group.schoolBus",
+      "text": "Okul otobüsleri"
+    },
+    {
+      "key": "cityadvisor.fleet.group.ambulance",
+      "text": "Ambulanslar"
+    },
+    {
+      "key": "cityadvisor.fleet.group.garbage",
+      "text": "Çöp kamyonları"
+    },
+    {
+      "key": "cityadvisor.fleet.group.police",
+      "text": "Polis araçları"
+    },
+    {
+      "key": "cityadvisor.fleet.line",
+      "text": "Hat {0}"
+    },
+    {
+      "key": "cityadvisor.fleet.moving",
+      "text": "hareket halinde {0} km/s"
+    },
+    {
+      "key": "cityadvisor.fleet.atStop",
+      "text": "durakta"
+    },
+    {
+      "key": "cityadvisor.fleet.waiting",
+      "text": "bekliyor"
+    },
+    {
+      "key": "cityadvisor.fleet.parked",
+      "text": "park halinde"
+    },
+    {
+      "key": "cityadvisor.fleet.tooltip",
+      "text": "{0} · {1} · {2}"
+    },
+    {
+      "key": "cityadvisor.detail.fleet",
+      "text": "Araçlar: {0} ({1} yolda, {2} park halinde)"
+    },
+    {
+      "key": "cityadvisor.detail.fleetGarbage",
+      "text": "Çöp kamyonları: {0} ({1} topluyor)"
+    },
+    {
+      "key": "cityadvisor.detail.fleetGame",
+      "text": " · oyun: {0} kullanımda"
+    },
+    {
+      "key": "cityadvisor.action.showVehicles",
+      "text": "Araçları göster"
+    },
+    {
+      "key": "cityadvisor.fleet.cardTitle",
+      "text": "{0} · {1}"
+    },
+    {
+      "key": "cityadvisor.fleet.onRoad",
+      "text": "yolda"
+    },
+    {
+      "key": "cityadvisor.fleet.cardState",
+      "text": "{0} · {1} km/sa"
+    },
+    {
+      "key": "cityadvisor.fleet.follow",
+      "text": "Takip et"
+    },
+    {
+      "key": "cityadvisor.fleet.unfollow",
+      "text": "Takibi bırak"
+    },
+    {
+      "key": "cityadvisor.fleet.endParked",
+      "text": "Park halinde: takip durdu"
+    },
+    {
+      "key": "cityadvisor.fleet.endGone",
+      "text": "Artık haritada değil: takip durdu"
     }
   ]
 }

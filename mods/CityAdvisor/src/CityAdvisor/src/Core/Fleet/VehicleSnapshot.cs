@@ -1,0 +1,60 @@
+namespace CityAdvisor.src.Core.Fleet
+{
+    /// <summary>What a vehicle does now. Moving, AtStop and Waiting are on the road; Parked is off it.</summary>
+    public enum VehicleState
+    {
+        Moving,
+        AtStop,
+        Waiting,
+        Parked,
+    }
+
+    /// <summary>One vehicle of a fleet, copied from the game. No game types.</summary>
+    public readonly struct VehicleSnapshot
+    {
+        public VehicleSnapshot(int agentIndex, FleetKind kind, int ownerLot, float x, float y, float z, float headingDeg,
+            VehicleState state, float speed, int lineIndex = -1)
+        {
+            AgentIndex = agentIndex;
+            Kind = kind;
+            OwnerLot = ownerLot;
+            X = x;
+            Y = y;
+            Z = z;
+            HeadingDeg = headingDeg;
+            State = state;
+            Speed = speed;
+            LineIndex = lineIndex;
+        }
+
+        /// <summary>Index in TrafficManager.allAgents. Below 0: the slot has no vehicle yet.</summary>
+        public int AgentIndex { get; }
+
+        public FleetKind Kind { get; }
+
+        /// <summary>The lot index of the building that owns the vehicle (depot, landfill, hospital...).</summary>
+        public int OwnerLot { get; }
+
+        public float X { get; }
+
+        public float Y { get; }
+
+        public float Z { get; }
+
+        /// <summary>Direction of travel, 0 to 360 degrees around the up axis.</summary>
+        public float HeadingDeg { get; }
+
+        public VehicleState State { get; }
+
+        /// <summary>The game's speed value of the agent.</summary>
+        public float Speed { get; }
+
+        /// <summary>Buses only: the line id (allPaths index) the bus drives now; -1 when it drives no line.</summary>
+        public int LineIndex { get; }
+
+        /// <summary>True when the slot has a vehicle.</summary>
+        public bool Exists => AgentIndex >= 0;
+
+        public bool OnRoad => State != VehicleState.Parked;
+    }
+}

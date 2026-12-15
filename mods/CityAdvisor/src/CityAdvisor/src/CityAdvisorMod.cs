@@ -2,10 +2,14 @@ using CityAdvisor.src.Core.Advising;
 using CityAdvisor.src.Core.Analysis;
 using CityAdvisor.src.Core.Coverage;
 using CityAdvisor.src.Core.Domain;
+using CityAdvisor.src.Core.Fleet;
 using CityAdvisor.src.Core.Localization;
 using CityAdvisor.src.Core.Migration;
 using CityAdvisor.src.Core.Rules;
+using CityAdvisor.src.Core.Transit;
 using CityAdvisor.src.Game;
+using CityAdvisor.src.Game.Fleet;
+using CityAdvisor.src.Game.Transit;
 using CityAdvisor.src.UI;
 using System;
 using System.Collections.Generic;
@@ -23,7 +27,7 @@ namespace CityAdvisor.src
         [Serializable]
         public class Settings
         {
-            public int schema;               // 0 = v1 file. 2 = v2. 3 = markers off by default. 4 = sub-type chips.
+            public int schema;               // 0 = v1 file. 2 = v2. 3 = markers off by default. 4 = sub-type chips. 5 = map layers. 6 = vehicles. 7 = every fleet on.
             public bool showMarkers;         // Off by default: the map starts clean.
             public bool showLabels = true;
             public float markerScale = 1f;   // 0.6 .. 1.6
@@ -37,13 +41,23 @@ namespace CityAdvisor.src
             public List<int> subTypes = new();   // Chosen sub-types (ServiceKind) of the chosen category. Empty = all.
             public bool keepFilter;              // The panel's filter also applies to F6 with the panel closed.
             public List<int> keptCategories = new();   // That filter's categories (Category). Used only with keepFilter.
+            public List<TransitLayerSettings> transitLayers = new();   // v5: lines, stops and vehicles per transit mode
+            public bool showNatureSources = true;   // v5: green dots on trees, flowers, decorations and fences
+            public bool showLowNature = true;       // v5: homes with nature below 50 (gold) or 35 (red)
+            public float textScale;                 // Size of the panel texts, 0.8 .. 1.5. 0 = default 1 (files before this field).
+            public List<FleetLayerSettings> fleetLayers = new();   // v6: vehicles on the map, per fleet
         }
 
-        private const int SettingsSchema = 4;
+        private const int SettingsSchema = 7;
+        private const float VehicleSeconds = 0.25f;   // Vehicles are read at most 4 times per second
         private const float DefaultRingStrength = 0.08f;
         private const float MinRingStrength = 0.02f;
         private const float MaxRingStrength = 0.30f;
         private const float RingStep = 0.01f;
+        private const float DefaultTextScale = 1f;
+        private const float MinTextScale = 0.8f;
+        private const float MaxTextScale = 1.5f;
+        private const float TextScaleStep = 0.1f;
 
         public static CityAdvisorMod Instance;
 
@@ -55,6 +69,7 @@ namespace CityAdvisor.src
         private readonly CityAnalyzer analyzer = new(DiagnosisEngine.Default);
 
         // The panel shows the cards of every advisor. A new domain (traffic, taxes, zoning) is one more entry.
+        private readonly NetworkHistory networkHistory = new();   // Monthly network loads, for the "critical soon" forecast
         private readonly IReadOnlyList<IAdvisor> advisors = new IAdvisor[] { new ServicesAdvisor() };
         private IReadOnlyList<Advice> advice = new Advice[0];
         private string oldModId;         // Id of this mod under its old name, if it was installed. Null = never.
@@ -64,6 +79,7 @@ namespace CityAdvisor.src
         private readonly CoverageOverlay overlay = new();
         private ModButton button;
         private readonly UsageHistory history = new();
+        private readonly FleetIdleTracker fleetIdle = new();   // Scans in a row with no bus of a depot in use
         private InsightTexts insight;
         private bool monthDue;     // A new month started: the next scan records one history sample
         private TextFormatter formatter;
@@ -81,12 +97,61 @@ namespace CityAdvisor.src
         private bool uiHidden;    // Panel, markers and drawings are hidden for that tool
         private bool inspectorOpen;   // The game's own building panel is open: ours steps aside
         private readonly SettingsPanel settingsPanel = new();
+
+        // Transit and nature map layers (v8.2). One source per transit mode.
+        private readonly IReadOnlyList<ITransitSource> transitSources = new ITransitSource[] { new BusTransitSource() };
+        private readonly TransitRules transitRules = new();
+        private readonly MapLayers layers = new();
+        private IReadOnlyList<TransitLine> transitLines = new TransitLine[0];
+        private IReadOnlyList<NatureSource> natureSources = new NatureSource[0];
+        private bool transitShown;          // The transit layer is on the map now
+        private bool natureShown;           // The nature layer is on the map now
+        private bool healthShown;           // The homes at risk are on the map now
+        private string focusId;             // The card whose homes have pulsing rings ("Go to the home" / "Show homes")
+        // Vehicles on the map (v8.4)
+        private readonly FleetReader fleetReader = new();
+        private readonly VehicleMarkers vehicleMarkers = new();
+        private readonly VehicleFollow follow = new();   // The clicked vehicle (its card) and the camera follow (v8.5)
+        private readonly VehicleCard card = new();
+        private FleetTexts fleetTexts;
+        private FleetSummary fleetSummary = FleetSummary.Empty;
+        private List<VehicleSnapshot> vehicles = new();
+        private Dictionary<int, TransitLine> linesById = new();
+        private readonly PositionCheckGate positionCheck = new();   // Vehicle position check: failed = markers hidden, retried every 30 s
+        private float lastVehicles = -100f;
+        private readonly System.Diagnostics.Stopwatch fleetClock = new();
+        private double readMs, drawMs, readMaxMs, drawMaxMs;
+        private int readCount, drawCount;
+        private bool frameTimeLogged;
+        private int highlightLine = -1;
+        private int hoverFrame;
         private bool dirty;
         private float lastScan = -100f;
         private int ringsLogged = -1;   // Last building count written to the log (once per change)
 
         // IPanelHost
         CityReport IPanelHost.Report => report;
+        IReadOnlyList<TransitLine> IPanelHost.TransitLines => transitLines;
+        int IPanelHost.HighlightLine => highlightLine;
+
+        void IPanelHost.FocusLine(int lineId)
+        {
+            if (highlightLine == lineId)
+            {
+                highlightLine = -1;
+            }
+            else
+            {
+                ClearVehicle();   // The camera goes to the line
+                highlightLine = lineId;
+                MapPoint? centre = transitLines.FirstOrDefault(l => l.Id == lineId)?.Centre;
+                if (centre.HasValue)
+                {
+                    GameServices.MoveTo(centre.Value.X, centre.Value.Y, centre.Value.Z);
+                }
+            }
+            Redraw();
+        }
         IReadOnlyList<Advice> IPanelHost.Advice => advice;
         string IPanelHost.Notice => oldModInstalled ? formatter.Get(TextKeys.NoticeOldFolder, LegacyData.OldFolderName) : null;
         ViewFilter IPanelHost.View => CurrentView();
@@ -126,6 +191,8 @@ namespace CityAdvisor.src
                 chosen.Add(kind);
             }
 
+            ClosePlan();
+            ClearVehicle();
             settings.subTypes = chosen.Count == 0 || chosen.Count == offered.Count
                 ? new List<int>()
                 : chosen.Select(k => (int)k).ToList();
@@ -206,6 +273,30 @@ namespace CityAdvisor.src
                 settings.levelKey = 0;
                 changed = true;
             }
+            if (settings.schema < 5)
+            {
+                // v5 map layers: every layer on. The other choices of the file stay as they were.
+                settings.transitLayers = new List<TransitLayerSettings>();
+                settings.showNatureSources = true;
+                settings.showLowNature = true;
+                changed = true;
+            }
+            if (settings.schema < 6)
+            {
+                // v6 vehicles: buses and garbage trucks on, the other fleets off. Other choices stay.
+                settings.fleetLayers = new List<FleetLayerSettings>();
+                changed = true;
+            }
+            if (settings.schema < 7)
+            {
+                // v7: school buses, ambulances and police cars are on in their filters, as buses and garbage trucks.
+                settings.fleetLayers ??= new List<FleetLayerSettings>();
+                foreach (FleetKind kind in FleetKinds.All)
+                {
+                    FleetLayerSettings.For(settings.fleetLayers, kind).showVehicles = true;
+                }
+                changed = true;
+            }
             if (settings.schema != SettingsSchema)
             {
                 settings.schema = SettingsSchema;
@@ -218,7 +309,19 @@ namespace CityAdvisor.src
 
             settings.markerScale = Mathf.Clamp(settings.markerScale, 0.6f, 1.6f);
             settings.ringOpacity = settings.ringOpacity <= 0f ? DefaultRingStrength : Mathf.Clamp(settings.ringOpacity, MinRingStrength, MaxRingStrength);
+            settings.textScale = TextScaleOf(settings.textScale);
+            ServicePanel.TextScale = settings.textScale;
             settings.subTypes ??= new List<int>();
+            settings.transitLayers ??= new List<TransitLayerSettings>();
+            foreach (ITransitSource source in transitSources)
+            {
+                _ = TransitLayerSettings.For(settings.transitLayers, source.Mode);
+            }
+            settings.fleetLayers ??= new List<FleetLayerSettings>();
+            foreach (FleetKind kind in FleetKinds.All)
+            {
+                _ = FleetLayerSettings.For(settings.fleetLayers, kind);
+            }
             settings.language = LanguageCatalog.PickedOrNull(settings.language);
             settings.icon ??= new IconPlacement();
             button = new ModButton(settings.icon, TogglePanel, LogWarning, () => SGModSettings.Save(this, settings));
@@ -230,6 +333,7 @@ namespace CityAdvisor.src
             adviceTexts = new AdviceTexts(formatter, texts, GameServices.NameOf);
             planTexts = new PlanTexts(formatter, GameServices.NameOf, GameServices.Money);
             insight = new InsightTexts(formatter);
+            fleetTexts = new FleetTexts(formatter);
 
             // The game raises this event when the player changes the language: texts refresh at once.
             Loc.OnLanguageChanged += ApplyLanguage;
@@ -258,8 +362,13 @@ namespace CityAdvisor.src
             GameServices.IconsFolder = Path.Combine(Folder, "Icons");
             map.Create(OnMarkerClicked, GameServices.IconFor, GameServices.BuildingIcon);
             map.TooltipOf = BuildingTooltip;
+            vehicleMarkers.Create(map, OnVehicleClicked);
+            follow.Clear();
+            card.Create(map.CanvasRect, map.Font, ToggleFollow, ClearVehicle);
             overlay.Create();
             overlay.SetRingStrength(settings.ringOpacity);
+            layers.Create();
+            highlightLine = -1;
             GameObject host = new("City Advisor");
             _ = host.AddComponent<CityAdvisorRunner>();
             string iconPath = Path.Combine(Folder, "icon.png");
@@ -288,8 +397,22 @@ namespace CityAdvisor.src
             panel.Close();
             settingsPanel.Close();
             button.Destroy();
+            follow.Clear();
+            card.Destroy();
+            vehicleMarkers.Destroy();
             map.Destroy();
             overlay.Destroy();
+            layers.Destroy();
+            transitLines = new TransitLine[0];
+            natureSources = new NatureSource[0];
+            transitShown = false;
+            natureShown = false;
+            highlightLine = -1;
+            vehicles = new List<VehicleSnapshot>();
+            fleetSummary = FleetSummary.Empty;
+            positionCheck.Reset();   // A new city is checked again
+            linesById = new Dictionary<int, TransitLine>();
+            transitRules.Clear();
             selectedLot = -1;
             RestoreFilter();
             activePlan = null;
@@ -298,6 +421,8 @@ namespace CityAdvisor.src
             uiHidden = false;
             // The history is kept until the scene unloads: a save loaded before the scene is ready keeps it.
             history.Clear();
+            networkHistory.Clear();
+            fleetIdle.Clear();
         }
 
         /// <summary>
@@ -368,6 +493,13 @@ namespace CityAdvisor.src
                 overlay.SetRingStrength(v);
                 Changed();
             });
+            foreach (SettingsPanel.LayerToggle layer in LayerToggles())
+            {
+                if (layer.Available)
+                {
+                    _ = ui.AddToggle(layer.Group != null ? layer.Group + ": " + layer.Label : layer.Label, layer.IsOn(), layer.Set);
+                }
+            }
         }
 
         /// <summary>Called every frame by the runner: keys, then the throttled scan.</summary>
@@ -392,17 +524,26 @@ namespace CityAdvisor.src
             if (inspector != inspectorOpen)
             {
                 inspectorOpen = inspector;
+                if (inspector)
+                {
+                    ClearVehicle();   // Another building was chosen in the game: the vehicle card and its follow go
+                }
                 map.SetInspectorOpen(inspector);
                 RedrawOverlay();
             }
 
-            // Escape or right click: first closes the open plan, then clears the selection (its area and rings go with it).
-            if ((activePlan != null || selectedLot >= 0) && !busy && GameBusy.ClearRequested())
+            // Escape or right click: first closes the open plan, then the vehicle card (its follow stops), then clears
+            // the selection (its area and rings go with it).
+            if ((activePlan != null || follow.HasVehicle || selectedLot >= 0) && !busy && GameBusy.ClearRequested())
             {
                 if (activePlan != null)
                 {
                     ClosePlan();
                     Redraw();
+                }
+                else if (follow.HasVehicle)
+                {
+                    ClearVehicle();
                 }
                 else
                 {
@@ -443,9 +584,20 @@ namespace CityAdvisor.src
                 uiHidden = false;   // The player asked for the markers: a hidden map is shown again
                 map.SetHidden(false);
             }
+            else
+            {
+                // OFF hides everything: the selected marker, its area and the open proposal go too.
+                // ON shows only what the filters and "Keep on the map" give (Redraw below).
+                ClosePlan();
+                ClearVehicle();
+                selectedLot = -1;
+            }
             Changed();
+            // After the redraw, so the numbers are the ones on the map now.
             LogWarning("F6: markers=" + settings.showMarkers + " buildings=" + report.Buildings.Count
-                + " shown=" + map.ActiveCount + " hidden=" + uiHidden + " busy=" + GameBusy.Describe());
+                + " shown=" + map.ActiveCount + " rings=" + overlay.RingCount + " plan=" + (activePlan != null)
+                + " transit=" + transitShown + " nature=" + natureShown + " health=" + healthShown
+                + " hidden=" + uiHidden + " busy=" + GameBusy.Describe());
         }
 
         /// <summary>F9 and the toolbar button. An open panel that is shown closes; a hidden one (a game tool is
@@ -473,10 +625,12 @@ namespace CityAdvisor.src
             Redraw();
         }
 
-        /// <summary>A game tool or menu opened: hide the panel, markers and drawings. Nothing is closed.</summary>
+        /// <summary>A game tool or menu opened: hide the panel, markers and drawings. Only the open proposal is closed.</summary>
         private void HideForTool()
         {
             uiHidden = true;
+            ClosePlan();   // A game tool or menu: the proposal ring does not come back after it
+            ClearVehicle();
             panel.SetVisible(false);
             map.SetHidden(true);
             RedrawOverlay();
@@ -495,9 +649,15 @@ namespace CityAdvisor.src
 
         void IPanelHost.ToggleFilter(Category category)
         {
+            ClosePlan();   // The proposal belongs to the view it was opened in
+            ClearVehicle();
             if (!filter.Remove(category))
             {
                 _ = filter.Add(category);
+                if (category == Category.Nature)
+                {
+                    dirty = true;   // The next scan reads the nature sources
+                }
             }
             settings.subTypes = new List<int>();   // Chips belong to one category: a new choice starts with all
             Changed();
@@ -505,6 +665,8 @@ namespace CityAdvisor.src
 
         void IPanelHost.ClearFilter()
         {
+            ClosePlan();
+            ClearVehicle();
             filter.Clear();
             settings.subTypes = new List<int>();
             Changed();
@@ -536,6 +698,44 @@ namespace CityAdvisor.src
 
         /// <summary>"Plan": opens the proposal of an advice (the camera moves to the site), or closes it.
         /// Only one plan is open at a time.</summary>
+        void IPanelHost.ClosePlan()
+        {
+            if (activePlan != null)
+            {
+                ClosePlan();
+                Redraw();
+            }
+        }
+
+        /// <summary>
+        /// "Show homes" / "Go to the home": the category of the card becomes the filter, the markers come on (its
+        /// homes are a map layer of that filter) and the camera moves to the place, or to the one place.
+        /// </summary>
+        void IPanelHost.ShowPlaces(Advice chosen)
+        {
+            if (chosen == null || chosen.Places.Count == 0)
+            {
+                return;
+            }
+
+            if (activePlan != null && activePlan.Id != chosen.Id)
+            {
+                ClosePlan();
+            }
+            ClearVehicle();
+            filter.Clear();
+            _ = filter.Add(chosen.Category);
+            settings.subTypes = new List<int>();
+            settings.showMarkers = true;
+            uiHidden = false;
+            map.SetHidden(false);
+            MapTarget at = chosen.Places.Count == 1 ? chosen.Places[0] : chosen.Target ?? chosen.Places[0];
+            GameServices.GoTo(at.X, at.Y, at.Z, panel.ScreenRect());
+            Changed();
+            focusId = chosen.Id;   // After Changed: the rings come with the next redraw
+            RedrawOverlay();
+        }
+
         void IPanelHost.TogglePlan(Advice chosen)
         {
             if (chosen?.Plan == null)
@@ -551,6 +751,7 @@ namespace CityAdvisor.src
             }
 
             activePlan = chosen;
+            ClearVehicle();
             GameServices.MoveTo(chosen.Plan.Site.X, chosen.Plan.Site.Y, chosen.Plan.Site.Z);
             Redraw();
         }
@@ -565,6 +766,7 @@ namespace CityAdvisor.src
         void IPanelHost.PanelClosed()
         {
             ClosePlan();
+            ClearVehicle();
             selectedLot = -1;
             Redraw();
         }
@@ -575,7 +777,52 @@ namespace CityAdvisor.src
             settingsPanel.Toggle(formatter.Get(TextKeys.ConfigTitle), LanguageCatalog.Languages, settings?.language,
                 SetLanguage, () => button?.ResetPosition(), ResetAllSettings, key => formatter.Get(key),
                 () => formatter.Get(TextKeys.RingsStrength, Mathf.RoundToInt(settings.ringOpacity * 100f)),
-                StepRingStrength);
+                StepRingStrength, () => formatter.Get(TextKeys.ConfigTextSizeValue, Mathf.RoundToInt(settings.textScale * 100f)),
+                StepTextScale, LayerToggles());
+        }
+
+        /// <summary>The "Map layers" choices: per transit mode lines, stops and vehicles, then the two nature layers.</summary>
+        private IReadOnlyList<SettingsPanel.LayerToggle> LayerToggles()
+        {
+            List<SettingsPanel.LayerToggle> list = new();
+            foreach (ITransitSource source in transitSources)
+            {
+                TransitLayerSettings s = TransitLayerSettings.For(settings.transitLayers, source.Mode);
+                list.Add(Toggle(TextKeys.LayerLines, () => s.showLines, on => s.showLines = on));
+                list.Add(Toggle(TextKeys.LayerStops, () => s.showStops, on => s.showStops = on));
+            }
+            list.Add(Toggle(TextKeys.LayerNatureSources, () => settings.showNatureSources, on => settings.showNatureSources = on));
+            list.Add(Toggle(TextKeys.LayerLowNature, () => settings.showLowNature, on => settings.showLowNature = on));
+
+            // Vehicles: one row per fleet with three choices. Grey when the position check failed.
+            foreach (FleetKind kind in FleetKinds.All)
+            {
+                FleetLayerSettings f = FleetLayerSettings.For(settings.fleetLayers, kind);
+                string group = fleetTexts.Group(kind);
+                list.Add(FleetToggle(group, TextKeys.LayerFleetShow, () => f.showVehicles, on => f.showVehicles = on));
+                list.Add(FleetToggle(group, TextKeys.LayerFleetParked, () => f.showParked, on => f.showParked = on));
+                list.Add(FleetToggle(group, TextKeys.LayerFleetAllView, () => f.inAllView, on => f.inAllView = on));
+            }
+            return list;
+        }
+
+        private SettingsPanel.LayerToggle FleetToggle(string group, string key, Func<bool> get, Action<bool> set)
+        {
+            SettingsPanel.LayerToggle toggle = Toggle(key, get, set);
+            toggle.Group = group;
+            toggle.Available = positionCheck.ShowMarkers;
+            toggle.UnavailableTip = formatter.Get(TextKeys.LayerVehiclesOff);
+            return toggle;
+        }
+
+        private SettingsPanel.LayerToggle Toggle(string key, Func<bool> get, Action<bool> set)
+        {
+            return new SettingsPanel.LayerToggle
+            {
+                Label = formatter.Get(key),
+                IsOn = get,
+                Set = on => { set(on); Changed(); },
+            };
         }
 
         /// <summary>Restores every saved setting to its default: rings, language, icon place, filters, sort, markers.</summary>
@@ -587,10 +834,25 @@ namespace CityAdvisor.src
             settings.markerScale = fresh.markerScale;
             settings.showRings = fresh.showRings;
             settings.ringOpacity = DefaultRingStrength;
+            settings.textScale = DefaultTextScale;
+            ServicePanel.TextScale = DefaultTextScale;
             settings.sortKey = fresh.sortKey;
             settings.filterKey = fresh.filterKey;
             settings.levelKey = fresh.levelKey;
             settings.subTypes = new List<int>();
+            settings.transitLayers = new List<TransitLayerSettings>();
+            foreach (ITransitSource source in transitSources)
+            {
+                _ = TransitLayerSettings.For(settings.transitLayers, source.Mode);
+            }
+            settings.showNatureSources = fresh.showNatureSources;
+            settings.showLowNature = fresh.showLowNature;
+            settings.fleetLayers = new List<FleetLayerSettings>();
+            foreach (FleetKind kind in FleetKinds.All)
+            {
+                _ = FleetLayerSettings.For(settings.fleetLayers, kind);
+            }
+            highlightLine = -1;
             settings.language = null;
             filter.Clear();
             button?.ResetPosition();
@@ -606,12 +868,400 @@ namespace CityAdvisor.src
         public void ProjectMarkers(Camera cam)
         {
             map.Project(settings.showLabels, settings.markerScale, cam, panel.WindowRect);
+            ReadFleets(cam);
+            fleetClock.Restart();
+            vehicleMarkers.Project(cam, panel.WindowRect, settings.markerScale);
+            fleetClock.Stop();
+            ProjectVehicleCard(cam);
+            if (vehicleMarkers.ActiveCount > 0)
+            {
+                Count(ref drawMs, ref drawMaxMs, ref drawCount);
+            }
+            HoverNature(cam);
+        }
+
+        // ---- Vehicles (SPEC v8.4) ----
+
+        /// <summary>The fleets the map shows now: the filter's fleets, nothing with the markers off (F6) or hidden.</summary>
+        private IReadOnlyCollection<FleetKind> ShownFleets()
+        {
+            // A failed position check does not stop the reads: the check needs them to retry.
+            if (!settings.showMarkers || uiHidden)
+            {
+                return new FleetKind[0];
+            }
+
+            ViewFilter view = MarkersView();
+            return FleetLayers.Shown(view.Categories, kind => FleetLayerSettings.For(settings.fleetLayers, kind));
+        }
+
+        /// <summary>
+        /// Up to 4 times per second, when the traffic job does not write the agents: the vehicles of the buildings of
+        /// the shown fleets, and of the selected building (its fleet row). The first time vehicles are on the road,
+        /// their places are checked against the roads; if they are off the roads, the markers hide until a retry passes.
+        /// </summary>
+        private void ReadFleets(Camera cam)
+        {
+            if (!cityReady || Time.unscaledTime - lastVehicles < VehicleSeconds || !FleetReader.CanRead())
+            {
+                return;
+            }
+
+            lastVehicles = Time.unscaledTime;
+            IReadOnlyCollection<FleetKind> shown = ShownFleets();
+            IReadOnlyCollection<Category> categories = FleetLayers.CategoriesOf(shown);
+            ViewFilter view = MarkersView();
+            HashSet<int> lots = new();
+            foreach (BuildingReport b in report.Buildings)
+            {
+                if (b.Snapshot.IsBuilt && categories.Contains(b.Snapshot.Category) && (view.Categories.Count == 0 || view.PassesBuilding(b)))
+                {
+                    _ = lots.Add(b.Snapshot.LotIndex);
+                }
+            }
+            if (selectedLot >= 0)
+            {
+                _ = lots.Add(selectedLot);
+            }
+            if (follow.HasVehicle)
+            {
+                _ = lots.Add(follow.OwnerLot);   // The chosen vehicle is read while its card is open
+            }
+            if (lots.Count == 0)
+            {
+                vehicles = new List<VehicleSnapshot>();
+                fleetSummary = FleetSummary.Empty;
+                vehicleMarkers.Clear();
+                return;
+            }
+
+            try
+            {
+                fleetClock.Restart();
+                vehicles = fleetReader.Read(lots, linesById.Keys.ToList());
+                fleetClock.Stop();
+                Count(ref readMs, ref readMaxMs, ref readCount);
+                fleetSummary = FleetSummary.Of(vehicles);
+                CheckPositions();
+                follow.Update(vehicles);
+                RefreshCard();
+
+                int highlight = vehicleMarkers.HighlightLot;
+                Func<FleetKind, FleetLayerSettings> settingsOf = kind => FleetLayerSettings.For(settings.fleetLayers, kind);
+                IEnumerable<VehicleSnapshot> drawn = positionCheck.ShowMarkers
+                    ? vehicles.Where(v => FleetLayers.Draws(v, shown, settingsOf) || follow.Is(v) || (v.OwnerLot == highlight && v.OnRoad && settings.showMarkers && !uiHidden))
+                    : Enumerable.Empty<VehicleSnapshot>();
+                Vector3 camAt = cam != null ? cam.transform.position : Vector3.zero;
+                vehicleMarkers.Set(VehicleOrder.Pick(drawn, camAt.x, camAt.z), LookOf);
+                LogFrameTime();
+            }
+            catch (Exception e)
+            {
+                vehicleMarkers.Clear();
+                LogError("Vehicles not read: " + e.Message);
+                if (positionCheck.Fail(Time.unscaledTime))
+                {
+                    LogWarning("Vehicle position check: FAILED after a read error, markers hidden. Retry in "
+                        + VehiclePositionCheck.RetrySeconds.ToString("0", System.Globalization.CultureInfo.InvariantCulture) + " s.");
+                }
+            }
+
+            // The detail shows the fleet row of the selected building: keep it current while it is open.
+            string row = selectedLot >= 0 ? ((IPanelHost)this).FleetRow(selectedLot) : null;
+            if (row != shownFleetRow && Time.unscaledTime - lastFleetRefresh > 2f)
+            {
+                shownFleetRow = row;
+                lastFleetRefresh = Time.unscaledTime;
+                if (panel.IsOpen && panel.IsVisible)
+                {
+                    panel.Refresh();
+                }
+            }
+        }
+
+        private float lastFleetRefresh = -100f;
+        private string shownFleetRow;   // The fleet row the detail shows now: the panel is drawn again only when it changes
+
+        /// <summary>
+        /// Are the vehicle places on the roads? The median distance beyond the nearest road edge of the valid vehicles
+        /// on the road (at least 5; agents without a written place are left out). With fewer, nothing is decided and
+        /// the markers stay. A failure hides the markers; the check runs again every 30 s and a pass shows them again.
+        /// Each change goes to Player.log as "Vehicle position check: ...".
+        /// </summary>
+        private void CheckPositions()
+        {
+            float now = Time.unscaledTime;
+            if (!positionCheck.Due(now))
+            {
+                return;
+            }
+
+            int samples = VehiclePositionCheck.Samples(vehicles);
+            if (!VehiclePositionCheck.Ready(samples))
+            {
+                _ = positionCheck.Take(null, now);   // Not decided: retried at the next read (or the next retry time)
+                return;
+            }
+
+            System.Diagnostics.Stopwatch clock = System.Diagnostics.Stopwatch.StartNew();
+            List<RoadShape> roads = FleetReader.ReadRoads();
+            float? median = VehiclePositionCheck.MedianOffRoad(vehicles, roads);
+            clock.Stop();
+            System.Globalization.CultureInfo inv = System.Globalization.CultureInfo.InvariantCulture;
+            string retry = " Retry in " + VehiclePositionCheck.RetrySeconds.ToString("0", inv) + " s.";
+            if (roads.Count == 0)
+            {
+                if (positionCheck.Fail(now))
+                {
+                    LogWarning("Vehicle position check: FAILED, markers hidden. No road shapes were read (RoadManager.allRoads)." + retry);
+                }
+                return;
+            }
+
+            PositionCheckState before = positionCheck.State;
+            if (!positionCheck.Take(median, now))
+            {
+                return;   // Same result as before (a failed retry): nothing new to log
+            }
+
+            bool passes = positionCheck.State == PositionCheckState.Passed;
+            VehicleSnapshot first = vehicles.First(VehiclePositionCheck.Counts);
+            float firstOff = VehiclePositionCheck.OffRoad(new MapPoint(first.X, first.Y, first.Z), roads);
+            string result = passes
+                ? (before == PositionCheckState.Failed ? "passed on retry, markers shown again" : "passed")
+                : "FAILED, markers hidden (lanePosition is not on the roads)." + retry;
+            LogWarning("Vehicle position check: " + result
+                + " median=" + median.Value.ToString("0.0", inv) + " m beyond the road edge (limit "
+                + VehiclePositionCheck.MaxMedianMeters.ToString("0", inv) + " m)"
+                + " vehicles=" + vehicles.Count + " samples=" + samples + " skipped=" + fleetReader.Skipped + " roads=" + roads.Count
+                + " time=" + clock.Elapsed.TotalMilliseconds.ToString("0.0", inv) + " ms"
+                + " example: agent " + first.AgentIndex + " " + first.Kind + " lot " + first.OwnerLot
+                + " at (" + first.X.ToString("0", inv) + ", " + first.Y.ToString("0", inv) + ", " + first.Z.ToString("0", inv) + ")"
+                + " off=" + firstOff.ToString("0.0", inv) + " m " + FleetReader.Describe(first.AgentIndex));
+            if (!passes)
+            {
+                vehicleMarkers.Clear();
+            }
+        }
+
+        private void Count(ref double total, ref double max, ref int count)
+        {
+            double ms = fleetClock.Elapsed.TotalMilliseconds;
+            total += ms;
+            max = Math.Max(max, ms);
+            count++;
+        }
+
+        /// <summary>Once, after 400 frames with vehicle markers: the time of the read and of the drawing.</summary>
+        private void LogFrameTime()
+        {
+            if (frameTimeLogged || drawCount < 400 || readCount == 0)
+            {
+                return;
+            }
+
+            frameTimeLogged = true;
+            System.Globalization.CultureInfo inv = System.Globalization.CultureInfo.InvariantCulture;
+            double readAvg = readMs / readCount, drawAvg = drawMs / drawCount;
+            // A read happens at most 4 times per second: its share of one frame is about read / frames per read.
+            LogWarning("Vehicle frame time: read avg=" + readAvg.ToString("0.000", inv) + " ms max=" + readMaxMs.ToString("0.000", inv)
+                + " ms (" + readCount + " reads), draw avg=" + drawAvg.ToString("0.000", inv) + " ms max=" + drawMaxMs.ToString("0.000", inv)
+                + " ms per frame (" + drawCount + " frames), read + draw=" + (readAvg + drawAvg).ToString("0.000", inv) + " ms"
+                + (readAvg + drawAvg < 1.0 ? " (under 1 ms)" : " (OVER 1 ms)")
+                + " markers=" + vehicleMarkers.ActiveCount + " vehicles=" + vehicles.Count);
+        }
+
+        /// <summary>Category colour with a white ring; a bus on a line has the ring in the line colour.</summary>
+        private VehicleMarkers.Look LookOf(VehicleSnapshot v)
+        {
+            Category category = FleetKinds.CategoryOf(v.Kind);
+            Color ring = Color.white;
+            if (v.Kind == FleetKind.Bus && v.LineIndex >= 0 && linesById.TryGetValue(v.LineIndex, out TransitLine line))
+            {
+                ring = new Color(line.R, line.G, line.B, 1f);
+            }
+            return new VehicleMarkers.Look(Palette.ForCategory(category), ring, GameServices.IconFor(category));
+        }
+
+        /// <summary>
+        /// A vehicle icon: opens the vehicle card (type, owner, state, speed, "Follow"). Its building is not selected
+        /// and the game's own panel does not open. A click on the vehicle of the open card closes the card.
+        /// </summary>
+        private void OnVehicleClicked(VehicleSnapshot v)
+        {
+            ClosePlan();   // Another icon: the proposal ring goes away
+            if (follow.Click(v))
+            {
+                RefreshCard();
+            }
+            else
+            {
+                ClearVehicle();
+            }
+        }
+
+        /// <summary>The card button: the camera starts or stops following the vehicle.</summary>
+        private void ToggleFollow()
+        {
+            follow.ToggleFollow();
+            lastVehicles = -100f;   // Read at once: the follow starts from the current place
+            RefreshCard();
+        }
+
+        /// <summary>No vehicle chosen: the card closes and the camera stops following.</summary>
+        private void ClearVehicle()
+        {
+            if (!follow.HasVehicle)
+            {
+                return;
+            }
+
+            follow.Clear();
+            card.Hide();
+        }
+
+        /// <summary>The card texts from the last read of the chosen vehicle.</summary>
+        private void RefreshCard()
+        {
+            if (!follow.HasVehicle || fleetTexts == null)
+            {
+                return;
+            }
+
+            VehicleSnapshot v = follow.Last;
+            BuildingReport owner = report.Buildings.FirstOrDefault(b => b.Snapshot.LotIndex == v.OwnerLot);
+            int number = v.LineIndex >= 0 && linesById.TryGetValue(v.LineIndex, out TransitLine line) ? line.Number : 0;
+            card.Set(fleetTexts.CardTitle(v, number), owner != null ? texts.BuildingName(owner) : string.Empty,
+                follow.Ended == FollowEnd.Gone ? string.Empty : fleetTexts.CardState(v), fleetTexts.CardNote(follow.Ended),
+                fleetTexts.FollowButton(follow.Following), follow.CanFollow, follow.Following);
+        }
+
+        /// <summary>
+        /// Every frame: the card stands above the chosen vehicle, and while it is followed the camera keeps the
+        /// vehicle in the free map area (beside the panel). A gone vehicle leaves the card where it was.
+        /// </summary>
+        private void ProjectVehicleCard(Camera cam)
+        {
+            if (!follow.HasVehicle || uiHidden)
+            {
+                card.Hide();
+                return;
+            }
+
+            Vector3? world = null;
+            if (vehicleMarkers.TryWorldOf(follow.AgentIndex, out Vector3 at))
+            {
+                world = at;
+            }
+            else if (follow.Ended != FollowEnd.Gone)
+            {
+                VehicleSnapshot last = follow.Last;
+                world = new Vector3(last.X, last.Y + VehicleMarkers.Lift, last.Z);
+            }
+
+            card.Project(map, cam, world);
+            if (follow.Following && world.HasValue)
+            {
+                GameServices.GoTo(world.Value.x, world.Value.y - VehicleMarkers.Lift, world.Value.z, panel.ScreenRect());
+            }
+        }
+
+        /// <summary>"Garbage truck · Landfill #1 · moving 32 km/h".</summary>
+        private string VehicleTooltip(VehicleSnapshot v)
+        {
+            BuildingReport owner = report.Buildings.FirstOrDefault(b => b.Snapshot.LotIndex == v.OwnerLot);
+            int number = v.LineIndex >= 0 && linesById.TryGetValue(v.LineIndex, out TransitLine line) ? line.Number : 0;
+            return fleetTexts.Tooltip(v, owner != null ? texts.BuildingName(owner) : string.Empty, number);
+        }
+
+        string IPanelHost.FleetRow(int lotIndex)
+        {
+            BuildingReport b = report.Buildings.FirstOrDefault(r => r.Snapshot.LotIndex == lotIndex);
+            FleetCount? count = fleetSummary.OfLot(lotIndex);
+            VehicleSnapshot sample = vehicles.FirstOrDefault(v => v.OwnerLot == lotIndex && v.Exists);
+            if (b == null || !count.HasValue || count.Value.Total == 0 || !sample.Exists)
+            {
+                return null;
+            }
+
+            string row = fleetTexts.Row(sample.Kind, count.Value);
+            if (b.Snapshot.IsFleet && FleetSummary.Differs(b.Snapshot.FleetInUse, count.Value))
+            {
+                row += fleetTexts.GameInUse(b.Snapshot.FleetInUse);
+            }
+            return row;
+        }
+
+        /// <summary>"Show vehicles": the camera goes to the moving vehicle of the building nearest to it, and they grow for 5 s.</summary>
+        void IPanelHost.ShowVehicles(int lotIndex)
+        {
+            Camera cam = Metropolis_Camera.cam;
+            Vector3 from = cam != null ? cam.transform.position : Vector3.zero;
+            List<VehicleSnapshot> own = vehicles.Where(v => v.OwnerLot == lotIndex && v.Exists).ToList();
+            if (own.Count == 0)
+            {
+                return;
+            }
+
+            VehicleSnapshot target = own
+                .OrderBy(v => v.OnRoad ? 0 : 1)
+                .ThenBy(v => ((v.X - from.x) * (v.X - from.x)) + ((v.Z - from.z) * (v.Z - from.z)))
+                .First();
+            ClearVehicle();   // The camera goes to another vehicle
+            settings.showMarkers = true;
+            uiHidden = false;
+            map.SetHidden(false);
+            vehicleMarkers.Highlight(lotIndex);
+            GameServices.GoTo(target.X, target.Y, target.Z, panel.ScreenRect());
+            lastVehicles = -100f;   // Read at once, so the icons come with the camera
+            Redraw();
+        }
+
+        /// <summary>
+        /// "Nature 28/100" near the mouse over a marked home. The homes are drawn as a mesh, so the nearest one is
+        /// looked up on screen, every third frame.
+        /// </summary>
+        private void HoverNature(Camera cam)
+        {
+            if (++hoverFrame % 3 != 0)
+            {
+                return;
+            }
+
+            string tip = null;
+            Vector2 mouse = Input.mousePosition;
+            if (natureShown && settings.showLowNature && cam != null && !panel.ContainsScreenPoint(mouse))
+            {
+                const float reach = 24f;
+                float best = reach * reach;
+                foreach ((NatureLot lot, NatureBand _) in report.Nature.Marked)
+                {
+                    Vector3 screen = cam.WorldToScreenPoint(new Vector3(lot.X, lot.Y, lot.Z));
+                    if (screen.z <= 0f)
+                    {
+                        continue;
+                    }
+
+                    float d = (new Vector2(screen.x, screen.y) - mouse).sqrMagnitude;
+                    if (d < best)
+                    {
+                        best = d;
+                        tip = formatter.Get(TextKeys.NatureTooltip, Rounding.Whole(lot.Nature));
+                    }
+                }
+            }
+            if (tip == null && vehicleMarkers.Hovered.HasValue && !panel.ContainsScreenPoint(mouse))
+            {
+                tip = VehicleTooltip(vehicleMarkers.Hovered.Value);
+            }
+            map.SetHover(tip, mouse);
         }
 
         /// <summary>Draws the rings for this frame. Called from the runner's LateUpdate.</summary>
         public void DrawOverlay(Camera cam)
         {
             overlay.DrawRings(cam);
+            layers.Draw(cam);
             string drawn = overlay.TakeDrawLog();
             if (drawn != null)
             {
@@ -658,15 +1308,28 @@ namespace CityAdvisor.src
             {
                 monthDue = false;
                 history.RecordMonth(snapshots);
+                networkHistory.RecordMonth(city);
             }
+            city.NetworkMonths = networkHistory.MonthsToCritical();
             history.Fill(snapshots);
+            fleetIdle.Fill(snapshots);
             report = analyzer.Analyze(snapshots, city, reader.ReadLotNeeds());
             if (selectedLot >= 0 && !report.Buildings.Any(b => b.Snapshot.LotIndex == selectedLot))
             {
                 selectedLot = -1;
             }
             CitySnapshot snapshot = new(report, city, GameAdvice.Read());
-            advice = advisors.SelectMany(a => a.Evaluate(snapshot)).ToList();
+            transitLines = ReadTransit();
+            linesById = transitLines.GroupBy(l => l.Id).ToDictionary(g => g.Key, g => g.First());
+            // The nature sources are many: they are read only while the Nature card is shown.
+            natureSources = MarkersView().Categories.Contains(Category.Nature)
+                ? NatureLayer.Merge(reader.ReadNatureSources())
+                : new NatureSource[0];
+            if (highlightLine >= 0 && !transitLines.Any(l => l.Id == highlightLine))
+            {
+                highlightLine = -1;
+            }
+            advice = advisors.SelectMany(a => a.Evaluate(snapshot)).Concat(transitRules.Evaluate(transitLines)).ToList();
             if (activePlan != null)
             {
                 // The open proposal follows the new numbers. When it is no longer good advice, it closes.
@@ -674,13 +1337,29 @@ namespace CityAdvisor.src
             }
         }
 
+        /// <summary>The lines of every transit mode. A source that fails gives no lines; the others still do.</summary>
+        private IReadOnlyList<TransitLine> ReadTransit()
+        {
+            List<TransitLine> lines = new();
+            foreach (ITransitSource source in transitSources)
+            {
+                try { lines.AddRange(source.ReadLines()); }
+                catch (Exception e) { LogError("Transit lines not read (" + source.Mode + "): " + e.Message); }
+            }
+            return lines;
+        }
+
+        /// <summary>Closes the open proposal and takes the rings off the focused homes: both belong to the view they were opened in.</summary>
         private void ClosePlan()
         {
             activePlan = null;
+            focusId = null;
         }
 
         private void Select(int lotIndex, bool fly)
         {
+            ClosePlan();   // Another item: the proposal ring goes away
+            ClearVehicle();
             selectedLot = lotIndex;
             catchmentHidden = false;
             if (fly)
@@ -688,7 +1367,7 @@ namespace CityAdvisor.src
                 BuildingReport target = report.Buildings.FirstOrDefault(b => b.Snapshot.LotIndex == lotIndex);
                 if (target != null)
                 {
-                    GameServices.GoTo(target.Snapshot);
+                    GameServices.GoTo(target.Snapshot, panel.ScreenRect());
                 }
             }
             Redraw();
@@ -704,7 +1383,9 @@ namespace CityAdvisor.src
         private void OnMarkerClicked(int lotIndex)
         {
             // A click opens the game's panel at once, also on the building that Go already selected.
-            // Escape or a right click clears the selection instead.
+            // Escape or a right click clears the selection instead. Another icon closes the open proposal and the vehicle card.
+            ClosePlan();
+            ClearVehicle();
             if (lotIndex != selectedLot)
             {
                 Select(lotIndex, true);
@@ -766,6 +1447,13 @@ namespace CityAdvisor.src
                 overlay.ClearRings();
                 overlay.ShowPlanPreview(false, default);
                 map.SetSuggestion(false, default, null, default);
+                layers.ClearTransit();
+                layers.ClearNature();
+                layers.ClearHealth();
+                map.ClearFocus();
+                transitShown = false;
+                natureShown = false;
+                healthShown = false;
                 return;
             }
 
@@ -783,7 +1471,8 @@ namespace CityAdvisor.src
             }
 
             // The open proposal: its lots (red without service, gold with a full building), the site pin and a preview ring.
-            if (activePlan != null && view.PassesAdvice(activePlan))
+            // Only while the panel is on screen: the proposal belongs to its card.
+            if (activePlan != null && view.PassesAdvice(activePlan) && panel.IsOpen && panel.IsVisible)
             {
                 SitePlan plan = activePlan.Plan.Site;
                 Vector3 site = new(plan.X, plan.Y, plan.Z);
@@ -796,6 +1485,41 @@ namespace CityAdvisor.src
                 overlay.ClearGap();
                 map.SetSuggestion(false, default, null, default);
                 overlay.ShowPlanPreview(false, default);
+            }
+
+            // Nature sources and the homes with little nature, while the Nature card is chosen and the markers are on (F6).
+            natureShown = settings.showMarkers && view.Categories.Contains(Category.Nature);
+            if (natureShown)
+            {
+                layers.ShowNature(natureSources, report.Nature.Marked, settings.showNatureSources, settings.showLowNature);
+            }
+            else
+            {
+                layers.ClearNature();
+            }
+
+            // The homes at risk of the game's health alert, while the Health card is chosen and the markers are on (F6).
+            healthShown = settings.showMarkers && view.Categories.Contains(Category.Health) && report.Health.Homes.Count > 0;
+            if (healthShown)
+            {
+                layers.ShowHealth(report.Health.Homes.Take(Thresholds.MaxNatureMarkers).ToList());
+            }
+            else
+            {
+                layers.ClearHealth();
+            }
+
+            RedrawFocus(view);
+
+            // Transit lines and stops, while the Transport card is chosen and the markers are on (F6).
+            transitShown = settings.showMarkers && view.Categories.Contains(Category.Transport) && transitLines.Count > 0;
+            if (transitShown)
+            {
+                layers.ShowLines(transitLines, mode => TransitLayerSettings.For(settings.transitLayers, mode), highlightLine);
+            }
+            else
+            {
+                layers.ClearTransit();
             }
 
             // The 400 m rings follow the markers (F6): hidden when the markers are off.
@@ -819,6 +1543,32 @@ namespace CityAdvisor.src
             }
         }
 
+        /// <summary>
+        /// The pulsing rings on the homes of the focused card: red critical, orange warning, yellow watch, and the
+        /// label "Affected home" on a single one. They go when the markers go off (F6) or the card's category leaves the
+        /// filter, and do not come back.
+        /// </summary>
+        private void RedrawFocus(ViewFilter view)
+        {
+            Advice focused = focusId == null ? null : advice.FirstOrDefault(a => a.Id == focusId);
+            if (focused == null || focused.Places.Count == 0 || !settings.showMarkers || !view.Categories.Contains(focused.Category))
+            {
+                focusId = null;
+                map.ClearFocus();
+                return;
+            }
+
+            var places = new List<(Vector3 At, Color Colour)>();
+            for (int i = 0; i < focused.Places.Count && i < MapMarkers.MaxFocus; i++)
+            {
+                MapTarget p = focused.Places[i];
+                Severity level = focused.PlaceLevel(i);
+                Color colour = level == Severity.Critical ? Palette.MapRed : level == Severity.Warning ? Palette.ChipWarning : Palette.ChipWatch;
+                places.Add((new Vector3(p.X, p.Y + 8f, p.Z), colour));
+            }
+            map.SetFocus(places, formatter.Get(TextKeys.MapAffectedHome));
+        }
+
         private Catchment CatchmentOf(BuildingReport building)
         {
             return !building.Snapshot.Service.HasValue
@@ -833,9 +1583,30 @@ namespace CityAdvisor.src
                 texts.Status(b.Diagnosis), texts.Fix(b.Diagnosis));
         }
 
+        /// <summary>A saved text size, or the default for 0 (files from before the field).</summary>
+        private static float TextScaleOf(float saved)
+        {
+            return saved <= 0f ? DefaultTextScale : Mathf.Clamp(saved, MinTextScale, MaxTextScale);
+        }
+
+        /// <summary>+1 or -1: one step of the panel text size. 0: back to the default size.</summary>
+        private void StepTextScale(int direction)
+        {
+            float next = direction == 0 ? DefaultTextScale : settings.textScale + (direction * TextScaleStep);
+            settings.textScale = Mathf.Clamp(Mathf.Round(next * 10f) / 10f, MinTextScale, MaxTextScale);
+            ServicePanel.TextScale = settings.textScale;
+            SGModSettings.Save(this, settings);
+            if (panel.IsOpen)
+            {
+                panel.Refresh();
+            }
+        }
+
+        /// <summary>+1 or -1: one step of the ring strength. 0: back to the default strength.</summary>
         private void StepRingStrength(int direction)
         {
-            settings.ringOpacity = Mathf.Clamp(settings.ringOpacity + direction * RingStep, MinRingStrength, MaxRingStrength);
+            float next = direction == 0 ? DefaultRingStrength : settings.ringOpacity + (direction * RingStep);
+            settings.ringOpacity = Mathf.Clamp(Mathf.Round(next * 100f) / 100f, MinRingStrength, MaxRingStrength);
             overlay.SetRingStrength(settings.ringOpacity);
             SGModSettings.Save(this, settings);
             RedrawOverlay();
@@ -871,6 +1642,7 @@ namespace CityAdvisor.src
             adviceTexts = new AdviceTexts(formatter, texts, GameServices.NameOf);
             planTexts = new PlanTexts(formatter, GameServices.NameOf, GameServices.Money);
             insight = new InsightTexts(formatter);
+            fleetTexts = new FleetTexts(formatter);
             if (arrows.HasValue)
             {
                 insight.Arrows = arrows.Value;

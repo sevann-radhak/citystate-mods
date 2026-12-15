@@ -10,7 +10,7 @@
     },
     {
       "key": "cityadvisor.panel.summary",
-      "text": "Gebouwen: {0} · kritiek: {1} · met waarschuwing: {2}"
+      "text": "Gebouwen: {0} · kritiek: {1} · met waarschuwing: {2} · in de gaten houden: {3}"
     },
     {
       "key": "cityadvisor.panel.footer",
@@ -83,6 +83,22 @@
     {
       "key": "cityadvisor.action.go",
       "text": "Ga"
+    },
+    {
+      "key": "cityadvisor.action.showHomes",
+      "text": "Toon huizen ({0})"
+    },
+    {
+      "key": "cityadvisor.action.goHome",
+      "text": "Ga naar het huis"
+    },
+    {
+      "key": "cityadvisor.action.showHomesTooltip",
+      "text": "Kiest het filter Gezondheid en markeert de huizen op de kaart: rood kritiek, oranje waarschuwing, geel in de gaten houden. De camera gaat erheen."
+    },
+    {
+      "key": "cityadvisor.map.affectedHome",
+      "text": "Getroffen huis"
     },
     {
       "key": "cityadvisor.card.none",
@@ -197,8 +213,8 @@
       "text": "Afval"
     },
     {
-      "key": "cityadvisor.category.parks",
-      "text": "Parken"
+      "key": "cityadvisor.category.nature",
+      "text": "Natuur"
     },
     {
       "key": "cityadvisor.category.transport",
@@ -557,6 +573,18 @@
       "text": "Iconpositie resetten"
     },
     {
+      "key": "cityadvisor.config.textSize",
+      "text": "Tekstgrootte"
+    },
+    {
+      "key": "cityadvisor.config.textSizeValue",
+      "text": "Tekstgrootte: {0} %"
+    },
+    {
+      "key": "cityadvisor.config.textSizeReset",
+      "text": "Herstellen"
+    },
+    {
       "key": "cityadvisor.config.tooltip",
       "text": "Opties"
     },
@@ -771,6 +799,554 @@
     {
       "key": "cityadvisor.panel.costTooltip",
       "text": "<b>Maandelijkse kosten</b>\nWat je elke maand betaalt voor de diensten die je ziet: lonen plus een vast bedrag per gebouw.\nDit verandert met het budget en de lonen van de stad.\nDe bouwprijs is niet inbegrepen."
+    },
+    {
+      "key": "cityadvisor.detail.buses",
+      "text": "Bussen"
+    },
+    {
+      "key": "cityadvisor.value.busesInUse",
+      "text": "{0} / {1} in gebruik"
+    },
+    {
+      "key": "cityadvisor.card.buses",
+      "text": "{0} van {1} bussen in gebruik"
+    },
+    {
+      "key": "cityadvisor.panel.buses",
+      "text": "Bussen in gebruik: {0} van {1} · Lijnen hebben nodig: {2}"
+    },
+    {
+      "key": "cityadvisor.detail.busesMissing",
+      "text": "Bussen tekort"
+    },
+    {
+      "key": "cityadvisor.card.natureBelow",
+      "text": "{0} % van bewoners onder 50"
+    },
+    {
+      "key": "cityadvisor.status.busFleetShort",
+      "text": "Te weinig bussen"
+    },
+    {
+      "key": "cityadvisor.problem.busFleetShort.title",
+      "text": "Buslijnen hebben meer bussen nodig dan de remises hebben"
+    },
+    {
+      "key": "cityadvisor.cause.busFleetShort",
+      "text": "Lijnen hebben {0} bussen nodig; de remises hebben er {1} ({2} %)."
+    },
+    {
+      "key": "cityadvisor.fix.busFleetShort",
+      "text": "Bouw nog een busremise of maak de lijnen korter."
+    },
+    {
+      "key": "cityadvisor.status.depotUnused",
+      "text": "Niet gebruikt"
+    },
+    {
+      "key": "cityadvisor.problem.depotUnused.title",
+      "text": "{0} van {1}: remise niet gebruikt"
+    },
+    {
+      "key": "cityadvisor.cause.depotUnused",
+      "text": "Geen bus van deze remise is in gebruik ({0} bussen)."
+    },
+    {
+      "key": "cityadvisor.fix.depotUnused",
+      "text": "Voeg een buslijn toe die haar gebruikt."
+    },
+    {
+      "key": "cityadvisor.status.lowNature",
+      "text": "Weinig natuur"
+    },
+    {
+      "key": "cityadvisor.problem.lowNature.title",
+      "text": "Weinig natuur bij woningen"
+    },
+    {
+      "key": "cityadvisor.cause.lowNature",
+      "text": "Natuur bij woningen: gemiddeld {0} van 100; {1} % van de bewoners woont onder 50."
+    },
+    {
+      "key": "cityadvisor.fix.lowNature",
+      "text": "Plaats bomen, bloemen of decoraties dicht bij woningen: elk object helpt alleen de directe omgeving. Gezondheid stijgt tot +10."
+    },
+    {
+      "key": "cityadvisor.detail.busesFree",
+      "text": "Vrije bussen"
+    },
+    {
+      "key": "cityadvisor.detail.busesCity",
+      "text": "Stad"
+    },
+    {
+      "key": "cityadvisor.detail.busesCityFree",
+      "text": "{0} vrije bussen in andere depots"
+    },
+    {
+      "key": "cityadvisor.card.natureHelp",
+      "text": "Natuur komt van bomen, bloemen, decoratie en hekken bij huizen. Elk item helpt maar een paar meter.\nSpelweergave: Milieu."
+    },
+    {
+      "key": "cityadvisor.map.natureTooltip",
+      "text": "Natuur {0}/100"
+    },
+    {
+      "key": "cityadvisor.legend.title",
+      "text": "Buslijnen ({0})"
+    },
+    {
+      "key": "cityadvisor.legend.line",
+      "text": "Lijn {0}"
+    },
+    {
+      "key": "cityadvisor.legend.numbers",
+      "text": "{0} reizigers · bussen {1}/{2} · {3} haltes · {4} km · {5} per reiziger"
+    },
+    {
+      "key": "cityadvisor.legend.noStats",
+      "text": "Geen cijfers van het spel"
+    },
+    {
+      "key": "cityadvisor.config.mapLayers",
+      "text": "Kaartlagen"
+    },
+    {
+      "key": "cityadvisor.layer.lines",
+      "text": "Lijnen"
+    },
+    {
+      "key": "cityadvisor.layer.stops",
+      "text": "Haltes"
+    },
+    {
+      "key": "cityadvisor.layer.vehiclesOff",
+      "text": "Voertuigposities niet bevestigd: zie Player.log"
+    },
+    {
+      "key": "cityadvisor.layer.natureSources",
+      "text": "Natuurbronnen"
+    },
+    {
+      "key": "cityadvisor.layer.lowNature",
+      "text": "Huizen met weinig natuur"
+    },
+    {
+      "key": "cityadvisor.status.depotFull",
+      "text": "Geen vrije bussen"
+    },
+    {
+      "key": "cityadvisor.problem.depotFull.title",
+      "text": "{0} van {1}: depots zonder vrije bussen"
+    },
+    {
+      "key": "cityadvisor.cause.depotFull",
+      "text": "Alle {0} van {1} bussen rijden op de lijnen."
+    },
+    {
+      "key": "cityadvisor.fix.depotFull",
+      "text": "Andere depots leveren bussen als de lijnen meer nodig hebben."
+    },
+    {
+      "key": "cityadvisor.transit.short.title",
+      "text": "Lijn {0} heeft {1} bussen meer nodig"
+    },
+    {
+      "key": "cityadvisor.transit.short.cause",
+      "text": "Lijn {0} heeft {2} bussen; het spel raadt {3} aan."
+    },
+    {
+      "key": "cityadvisor.transit.short.fix",
+      "text": "Voeg bussen toe aan de lijn of bouw nog een depot."
+    },
+    {
+      "key": "cityadvisor.transit.noRiders.title",
+      "text": "Lijn {0} heeft geen reizigers"
+    },
+    {
+      "key": "cityadvisor.transit.noRiders.cause",
+      "text": "Niemand rijdt met lijn {0} ({1} haltes)."
+    },
+    {
+      "key": "cityadvisor.transit.noRiders.fix",
+      "text": "Zet de haltes bij huizen en banen, of verwijder de lijn."
+    },
+    {
+      "key": "cityadvisor.status.gettingFull",
+      "text": "Hoog gebruik"
+    },
+    {
+      "key": "cityadvisor.problem.gettingFull.title",
+      "text": "{0} van {1}: hoog gebruik"
+    },
+    {
+      "key": "cityadvisor.cause.gettingFull",
+      "text": "{0} van {1} plaatsen gebruikt ({2} %)."
+    },
+    {
+      "key": "cityadvisor.fix.gettingFull",
+      "text": "Nog geen probleem. Plan het volgende gebouw voordat het vol is."
+    },
+    {
+      "key": "cityadvisor.cause.networkWatch",
+      "text": "Het net gebruikt meer dan 80 % van zijn capaciteit. Plan nu nieuwe capaciteit."
+    },
+    {
+      "key": "cityadvisor.status.busFleetTight",
+      "text": "Weinig vrije bussen"
+    },
+    {
+      "key": "cityadvisor.problem.busFleetTight.title",
+      "text": "De lijnen gebruiken {0} % van de bussen"
+    },
+    {
+      "key": "cityadvisor.cause.busFleetTight",
+      "text": "De lijnen vragen {0} bussen; de depots hebben {1} ({2} %)."
+    },
+    {
+      "key": "cityadvisor.fix.busFleetTight",
+      "text": "Plan nog een depot voordat de lijnen meer bussen vragen."
+    },
+    {
+      "key": "cityadvisor.problems.watch",
+      "text": "In de gaten houden"
+    },
+    {
+      "key": "cityadvisor.card.homesAtRisk",
+      "text": "{0} huizen in gevaar"
+    },
+    {
+      "key": "cityadvisor.card.homesAtRisk.one",
+      "text": "{0} huis in gevaar"
+    },
+    {
+      "key": "cityadvisor.card.gameAlerts",
+      "text": "Spelmeldingen: {0}"
+    },
+    {
+      "key": "cityadvisor.health.title.critical",
+      "text": "{0} huizen: slechte zorg"
+    },
+    {
+      "key": "cityadvisor.health.title.critical.one",
+      "text": "{0} huis: slechte zorg"
+    },
+    {
+      "key": "cityadvisor.health.title.warning",
+      "text": "{0} huizen dicht bij de gezondheidsgrens"
+    },
+    {
+      "key": "cityadvisor.health.title.warning.one",
+      "text": "{0} huis dicht bij de gezondheidsgrens"
+    },
+    {
+      "key": "cityadvisor.health.title.watch",
+      "text": "{0} huizen: gezondheid in gevaar als de stad groeit"
+    },
+    {
+      "key": "cityadvisor.health.title.watch.one",
+      "text": "{0} huis: gezondheid in gevaar als de stad groeit"
+    },
+    {
+      "key": "cityadvisor.health.cause",
+      "text": "Het spel controleert de gezondheid van elk huis. Grens nu: {1} punten. Hoofdoorzaken: {2}."
+    },
+    {
+      "key": "cityadvisor.health.causeWatch",
+      "text": "Met {4} inwoners is de grens {1} punten. Hoofdoorzaken: {2}."
+    },
+    {
+      "key": "cityadvisor.health.forecast",
+      "text": "Bij 30 000 inwoners is de grens 50: {3} huizen krijgen de melding."
+    },
+    {
+      "key": "cityadvisor.health.forecast.one",
+      "text": "Bij 30 000 inwoners is de grens 50: {3} huis krijgt de melding."
+    },
+    {
+      "key": "cityadvisor.health.part.noHospital",
+      "text": "geen ziekenhuis −{0} ptn"
+    },
+    {
+      "key": "cityadvisor.health.part.weakHospital",
+      "text": "zwak ziekenhuis −{0} ptn"
+    },
+    {
+      "key": "cityadvisor.health.part.longTrip",
+      "text": "lange reis naar het ziekenhuis −{0} ptn"
+    },
+    {
+      "key": "cityadvisor.health.part.lowNature",
+      "text": "weinig natuur −{0} ptn"
+    },
+    {
+      "key": "cityadvisor.health.part.pollution",
+      "text": "vervuiling en lawaai −{0} ptn"
+    },
+    {
+      "key": "cityadvisor.health.fix.noHospital",
+      "text": "Bouw een ziekenhuis bij deze huizen (knop Plannen)."
+    },
+    {
+      "key": "cityadvisor.health.fix.weakHospital",
+      "text": "Verbeter het ziekenhuis: personeel, budget of meer plaatsen. Een vol ziekenhuis geeft minder zorg."
+    },
+    {
+      "key": "cityadvisor.health.fix.longTrip",
+      "text": "Bouw een ziekenhuis dichter bij deze huizen (knop Plannen)."
+    },
+    {
+      "key": "cityadvisor.health.fix.lowNature",
+      "text": "Zet bomen en decoratie bij deze huizen."
+    },
+    {
+      "key": "cityadvisor.health.fix.pollution",
+      "text": "Houd industrie en drukke wegen weg van deze huizen. Bomen geven natuur, geen schone lucht."
+    },
+    {
+      "key": "cityadvisor.gameAlert.title",
+      "text": "Het spel toont {0} meldingen: {1}"
+    },
+    {
+      "key": "cityadvisor.gameAlert.title.one",
+      "text": "Het spel toont {0} melding: {1}"
+    },
+    {
+      "key": "cityadvisor.gameAlert.cause",
+      "text": "De mod heeft hier nog geen kaart voor. De spelmelding telt."
+    },
+    {
+      "key": "cityadvisor.gameAlert.others.title",
+      "text": "Andere spelmeldingen: {0}"
+    },
+    {
+      "key": "cityadvisor.gameAlert.others.cause",
+      "text": "{1}"
+    },
+    {
+      "key": "cityadvisor.gameAlert.others.fix",
+      "text": "Open de meldingenlijst van het spel om de gebouwen te vinden."
+    },
+    {
+      "key": "cityadvisor.gameAlert.others.line",
+      "text": "{0}: {1}"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.noRoadAccess",
+      "text": "geen wegtoegang"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.noPower",
+      "text": "geen stroom"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.noWater",
+      "text": "geen water"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.landValue",
+      "text": "lage grondwaarde"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.noWorkforce",
+      "text": "geen arbeiders"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.unemployed",
+      "text": "werkloosheid"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.waste",
+      "text": "afval niet opgehaald"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.health",
+      "text": "slechte zorg"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.education",
+      "text": "geen school"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.security",
+      "text": "lage veiligheid"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.deadEnd",
+      "text": "doodlopende weg"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.unemployedWarning",
+      "text": "stijgende werkloosheid"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.noWorkforceWarning",
+      "text": "weinig arbeiders"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.parking",
+      "text": "parkeren"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.flood",
+      "text": "overstroming"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.noRoute",
+      "text": "geen route"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.expenses",
+      "text": "uitgaven"
+    },
+    {
+      "key": "cityadvisor.gameAlert.fix.noPower",
+      "text": "Bouw meer stroomcapaciteit."
+    },
+    {
+      "key": "cityadvisor.gameAlert.fix.noWater",
+      "text": "Bouw meer watercapaciteit."
+    },
+    {
+      "key": "cityadvisor.gameAlert.fix.waste",
+      "text": "Bouw meer afvalcapaciteit."
+    },
+    {
+      "key": "cityadvisor.gameAlert.fix.health",
+      "text": "Bouw of verbeter een ziekenhuis bij de gemarkeerde huizen."
+    },
+    {
+      "key": "cityadvisor.gameAlert.fix.education",
+      "text": "Bouw een school bij deze huizen of breid de volle uit."
+    },
+    {
+      "key": "cityadvisor.gameAlert.fix.security",
+      "text": "Bouw een politiebureau bij deze huizen of verbeter het bestaande."
+    },
+    {
+      "key": "cityadvisor.config.fleets",
+      "text": "Voertuigen op de kaart"
+    },
+    {
+      "key": "cityadvisor.layer.fleetShow",
+      "text": "Tonen"
+    },
+    {
+      "key": "cityadvisor.layer.fleetParked",
+      "text": "Geparkeerd"
+    },
+    {
+      "key": "cityadvisor.layer.fleetAllView",
+      "text": "Totaaloverzicht"
+    },
+    {
+      "key": "cityadvisor.fleet.bus",
+      "text": "Bus"
+    },
+    {
+      "key": "cityadvisor.fleet.schoolBus",
+      "text": "Schoolbus"
+    },
+    {
+      "key": "cityadvisor.fleet.ambulance",
+      "text": "Ambulance"
+    },
+    {
+      "key": "cityadvisor.fleet.garbage",
+      "text": "Vuilniswagen"
+    },
+    {
+      "key": "cityadvisor.fleet.police",
+      "text": "Politieauto"
+    },
+    {
+      "key": "cityadvisor.fleet.group.bus",
+      "text": "Bussen"
+    },
+    {
+      "key": "cityadvisor.fleet.group.schoolBus",
+      "text": "Schoolbussen"
+    },
+    {
+      "key": "cityadvisor.fleet.group.ambulance",
+      "text": "Ambulances"
+    },
+    {
+      "key": "cityadvisor.fleet.group.garbage",
+      "text": "Vuilniswagens"
+    },
+    {
+      "key": "cityadvisor.fleet.group.police",
+      "text": "Politieauto's"
+    },
+    {
+      "key": "cityadvisor.fleet.line",
+      "text": "Lijn {0}"
+    },
+    {
+      "key": "cityadvisor.fleet.moving",
+      "text": "rijdt {0} km/u"
+    },
+    {
+      "key": "cityadvisor.fleet.atStop",
+      "text": "bij een halte"
+    },
+    {
+      "key": "cityadvisor.fleet.waiting",
+      "text": "wacht"
+    },
+    {
+      "key": "cityadvisor.fleet.parked",
+      "text": "geparkeerd"
+    },
+    {
+      "key": "cityadvisor.fleet.tooltip",
+      "text": "{0} · {1} · {2}"
+    },
+    {
+      "key": "cityadvisor.detail.fleet",
+      "text": "Voertuigen: {0} ({1} onderweg, {2} geparkeerd)"
+    },
+    {
+      "key": "cityadvisor.detail.fleetGarbage",
+      "text": "Vuilniswagens: {0} ({1} aan het ophalen)"
+    },
+    {
+      "key": "cityadvisor.detail.fleetGame",
+      "text": " · spel: {0} in gebruik"
+    },
+    {
+      "key": "cityadvisor.action.showVehicles",
+      "text": "Voertuigen tonen"
+    },
+    {
+      "key": "cityadvisor.fleet.cardTitle",
+      "text": "{0} · {1}"
+    },
+    {
+      "key": "cityadvisor.fleet.onRoad",
+      "text": "onderweg"
+    },
+    {
+      "key": "cityadvisor.fleet.cardState",
+      "text": "{0} · {1} km/u"
+    },
+    {
+      "key": "cityadvisor.fleet.follow",
+      "text": "Volgen"
+    },
+    {
+      "key": "cityadvisor.fleet.unfollow",
+      "text": "Niet meer volgen"
+    },
+    {
+      "key": "cityadvisor.fleet.endParked",
+      "text": "Geparkeerd: volgen gestopt"
+    },
+    {
+      "key": "cityadvisor.fleet.endGone",
+      "text": "Niet meer op de kaart: volgen gestopt"
     }
   ]
 }

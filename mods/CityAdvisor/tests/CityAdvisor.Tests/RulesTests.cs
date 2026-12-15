@@ -79,7 +79,7 @@ namespace CityAdvisor.Tests
         [Fact]
         public void OverCapacityIsCriticalAndTellsIfItCanExpand()
         {
-            var b = Clone(TestData.Open(users: 110f, capacity: 100f), floors: 1, maxFloors: 3);
+            var b = Clone(TestData.Open(users: 130f, capacity: 100f), floors: 1, maxFloors: 3);
             Diagnosis d = Engine.Diagnose(b, TestData.Calm());
             Assert.Equal(ProblemId.OverCapacity, d.Problem);
             Assert.Equal(Severity.Critical, d.Severity);

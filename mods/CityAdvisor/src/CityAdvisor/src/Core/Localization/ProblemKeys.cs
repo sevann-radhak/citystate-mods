@@ -50,7 +50,7 @@ namespace CityAdvisor.src.Core.Localization
 
         public static bool IsNetwork(ProblemId problem)
         {
-            return problem is ProblemId.NetworkOverloaded or ProblemId.NetworkNearLimit;
+            return problem is ProblemId.NetworkOverloaded or ProblemId.NetworkNearLimit or ProblemId.NetworkWatch;
         }
 
         private static string Build(string group, ProblemId problem)

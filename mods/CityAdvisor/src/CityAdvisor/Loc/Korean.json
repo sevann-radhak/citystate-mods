@@ -10,7 +10,7 @@
     },
     {
       "key": "cityadvisor.panel.summary",
-      "text": "건물 {0}개: 심각 {1}, 경고 {2}"
+      "text": "건물 {0}개: 심각 {1}, 경고 {2} · 주의 관찰: {3}"
     },
     {
       "key": "cityadvisor.panel.footer",
@@ -83,6 +83,22 @@
     {
       "key": "cityadvisor.action.go",
       "text": "이동"
+    },
+    {
+      "key": "cityadvisor.action.showHomes",
+      "text": "주택 보기 ({0})"
+    },
+    {
+      "key": "cityadvisor.action.goHome",
+      "text": "주택으로 이동"
+    },
+    {
+      "key": "cityadvisor.action.showHomesTooltip",
+      "text": "건강 필터를 선택하고 지도에 주택을 표시합니다: 빨강 심각, 주황 경고, 노랑 주의. 카메라가 이동합니다."
+    },
+    {
+      "key": "cityadvisor.map.affectedHome",
+      "text": "영향받는 주택"
     },
     {
       "key": "cityadvisor.card.none",
@@ -197,8 +213,8 @@
       "text": "폐기물"
     },
     {
-      "key": "cityadvisor.category.parks",
-      "text": "공원"
+      "key": "cityadvisor.category.nature",
+      "text": "자연"
     },
     {
       "key": "cityadvisor.category.transport",
@@ -557,6 +573,18 @@
       "text": "아이콘 위치 초기화"
     },
     {
+      "key": "cityadvisor.config.textSize",
+      "text": "글자 크기"
+    },
+    {
+      "key": "cityadvisor.config.textSizeValue",
+      "text": "글자 크기: {0} %"
+    },
+    {
+      "key": "cityadvisor.config.textSizeReset",
+      "text": "초기화"
+    },
+    {
       "key": "cityadvisor.config.tooltip",
       "text": "옵션"
     },
@@ -771,6 +799,554 @@
     {
       "key": "cityadvisor.panel.costTooltip",
       "text": "<b>월 비용</b>\n표시된 서비스에 매달 내는 금액입니다. 임금과 건물당 고정 비용의 합입니다.\n도시의 예산과 임금에 따라 바뀝니다.\n건설 가격은 포함되지 않습니다."
+    },
+    {
+      "key": "cityadvisor.detail.buses",
+      "text": "버스"
+    },
+    {
+      "key": "cityadvisor.value.busesInUse",
+      "text": "{0} / {1} 운행 중"
+    },
+    {
+      "key": "cityadvisor.card.buses",
+      "text": "버스 {1}대 중 {0}대 운행 중"
+    },
+    {
+      "key": "cityadvisor.panel.buses",
+      "text": "운행 중인 버스: {1}대 중 {0}대 · 노선 필요: {2}대"
+    },
+    {
+      "key": "cityadvisor.detail.busesMissing",
+      "text": "부족한 버스"
+    },
+    {
+      "key": "cityadvisor.card.natureBelow",
+      "text": "주민의 {0} %가 50 미만"
+    },
+    {
+      "key": "cityadvisor.status.busFleetShort",
+      "text": "버스 부족"
+    },
+    {
+      "key": "cityadvisor.problem.busFleetShort.title",
+      "text": "버스 노선에 차고지보다 많은 버스가 필요합니다"
+    },
+    {
+      "key": "cityadvisor.cause.busFleetShort",
+      "text": "노선에 버스 {0}대가 필요하고 차고지에는 {1}대가 있습니다 ({2} %)."
+    },
+    {
+      "key": "cityadvisor.fix.busFleetShort",
+      "text": "버스 차고지를 하나 더 짓거나 노선을 줄이세요."
+    },
+    {
+      "key": "cityadvisor.status.depotUnused",
+      "text": "사용 안 됨"
+    },
+    {
+      "key": "cityadvisor.problem.depotUnused.title",
+      "text": "{1}: {0}개 차고지 사용 안 됨"
+    },
+    {
+      "key": "cityadvisor.cause.depotUnused",
+      "text": "이 차고지의 버스가 하나도 운행하지 않습니다 (버스 {0}대)."
+    },
+    {
+      "key": "cityadvisor.fix.depotUnused",
+      "text": "이 차고지를 쓰는 버스 노선을 추가하세요."
+    },
+    {
+      "key": "cityadvisor.status.lowNature",
+      "text": "자연 부족"
+    },
+    {
+      "key": "cityadvisor.problem.lowNature.title",
+      "text": "주택 근처 자연 부족"
+    },
+    {
+      "key": "cityadvisor.cause.lowNature",
+      "text": "주택 근처 자연: 평균 {0}/100, 주민의 {1} %가 50 미만에 삽니다."
+    },
+    {
+      "key": "cityadvisor.fix.lowNature",
+      "text": "주택 가까이에 나무, 꽃, 장식을 놓으세요. 각 오브젝트는 가까운 영역만 돕습니다. 건강이 최대 +10 오릅니다."
+    },
+    {
+      "key": "cityadvisor.detail.busesFree",
+      "text": "빈 버스"
+    },
+    {
+      "key": "cityadvisor.detail.busesCity",
+      "text": "도시"
+    },
+    {
+      "key": "cityadvisor.detail.busesCityFree",
+      "text": "다른 차고지의 빈 버스 {0}대"
+    },
+    {
+      "key": "cityadvisor.card.natureHelp",
+      "text": "자연은 집 근처의 나무, 꽃, 장식, 울타리에서 나옵니다. 각 요소는 몇 미터 안에서만 효과가 있습니다.\n게임 오버레이: 환경."
+    },
+    {
+      "key": "cityadvisor.map.natureTooltip",
+      "text": "자연 {0}/100"
+    },
+    {
+      "key": "cityadvisor.legend.title",
+      "text": "버스 노선 ({0})"
+    },
+    {
+      "key": "cityadvisor.legend.line",
+      "text": "노선 {0}"
+    },
+    {
+      "key": "cityadvisor.legend.numbers",
+      "text": "승객 {0} · 버스 {1}/{2} · 정류장 {3} · {4} km · 1인당 {5}"
+    },
+    {
+      "key": "cityadvisor.legend.noStats",
+      "text": "게임 수치 없음"
+    },
+    {
+      "key": "cityadvisor.config.mapLayers",
+      "text": "지도 레이어"
+    },
+    {
+      "key": "cityadvisor.layer.lines",
+      "text": "노선"
+    },
+    {
+      "key": "cityadvisor.layer.stops",
+      "text": "정류장"
+    },
+    {
+      "key": "cityadvisor.layer.vehiclesOff",
+      "text": "차량 위치 확인 실패: Player.log 참조"
+    },
+    {
+      "key": "cityadvisor.layer.natureSources",
+      "text": "자연 요소"
+    },
+    {
+      "key": "cityadvisor.layer.lowNature",
+      "text": "자연이 적은 집"
+    },
+    {
+      "key": "cityadvisor.status.depotFull",
+      "text": "빈 버스 없음"
+    },
+    {
+      "key": "cityadvisor.problem.depotFull.title",
+      "text": "{1} {0}곳: 빈 버스가 없는 차고지"
+    },
+    {
+      "key": "cityadvisor.cause.depotFull",
+      "text": "버스 {1}대 중 {0}대가 모두 노선에 있습니다."
+    },
+    {
+      "key": "cityadvisor.fix.depotFull",
+      "text": "노선에 더 필요하면 다른 차고지가 버스를 보냅니다."
+    },
+    {
+      "key": "cityadvisor.transit.short.title",
+      "text": "노선 {0}에 버스 {1}대가 더 필요함"
+    },
+    {
+      "key": "cityadvisor.transit.short.cause",
+      "text": "노선 {0}의 버스는 {2}대, 게임 권장은 {3}대입니다."
+    },
+    {
+      "key": "cityadvisor.transit.short.fix",
+      "text": "노선에 버스를 추가하거나 차고지를 더 지으세요."
+    },
+    {
+      "key": "cityadvisor.transit.noRiders.title",
+      "text": "노선 {0}에 승객이 없음"
+    },
+    {
+      "key": "cityadvisor.transit.noRiders.cause",
+      "text": "노선 {0}을 아무도 타지 않습니다 (정류장 {1})."
+    },
+    {
+      "key": "cityadvisor.transit.noRiders.fix",
+      "text": "정류장을 집과 일터 가까이 옮기거나 노선을 없애세요."
+    },
+    {
+      "key": "cityadvisor.status.gettingFull",
+      "text": "높은 사용률"
+    },
+    {
+      "key": "cityadvisor.problem.gettingFull.title",
+      "text": "{1}의 {0}곳: 높은 사용률"
+    },
+    {
+      "key": "cityadvisor.cause.gettingFull",
+      "text": "{1}석 중 {0}석 사용 ({2} %)."
+    },
+    {
+      "key": "cityadvisor.fix.gettingFull",
+      "text": "아직 문제는 아닙니다. 가득 차기 전에 다음 건물을 계획하세요."
+    },
+    {
+      "key": "cityadvisor.cause.networkWatch",
+      "text": "네트워크가 용량의 80 % 이상을 사용합니다. 지금 새 용량을 계획하세요."
+    },
+    {
+      "key": "cityadvisor.status.busFleetTight",
+      "text": "빈 버스 부족"
+    },
+    {
+      "key": "cityadvisor.problem.busFleetTight.title",
+      "text": "노선이 버스의 {0} %를 사용"
+    },
+    {
+      "key": "cityadvisor.cause.busFleetTight",
+      "text": "노선에 버스 {0}대 필요, 차고지에 {1}대 ({2} %)."
+    },
+    {
+      "key": "cityadvisor.fix.busFleetTight",
+      "text": "노선에 버스가 더 필요해지기 전에 차고지를 계획하세요."
+    },
+    {
+      "key": "cityadvisor.problems.watch",
+      "text": "주의 관찰"
+    },
+    {
+      "key": "cityadvisor.card.homesAtRisk",
+      "text": "위험한 주택 {0}"
+    },
+    {
+      "key": "cityadvisor.card.homesAtRisk.one",
+      "text": "위험한 주택 {0}"
+    },
+    {
+      "key": "cityadvisor.card.gameAlerts",
+      "text": "게임 경고: {0}"
+    },
+    {
+      "key": "cityadvisor.health.title.critical",
+      "text": "{0}채: 의료 부족"
+    },
+    {
+      "key": "cityadvisor.health.title.critical.one",
+      "text": "{0}채: 의료 부족"
+    },
+    {
+      "key": "cityadvisor.health.title.warning",
+      "text": "{0}채가 건강 한계에 가까움"
+    },
+    {
+      "key": "cityadvisor.health.title.warning.one",
+      "text": "{0}채가 건강 한계에 가까움"
+    },
+    {
+      "key": "cityadvisor.health.title.watch",
+      "text": "{0}채: 도시가 커지면 건강 위험"
+    },
+    {
+      "key": "cityadvisor.health.title.watch.one",
+      "text": "{0}채: 도시가 커지면 건강 위험"
+    },
+    {
+      "key": "cityadvisor.health.cause",
+      "text": "게임은 주택마다 건강을 확인합니다. 현재 한계: {1}점. 주요 원인: {2}."
+    },
+    {
+      "key": "cityadvisor.health.causeWatch",
+      "text": "인구 {4}명에서 게임 한계는 {1}점. 주요 원인: {2}."
+    },
+    {
+      "key": "cityadvisor.health.forecast",
+      "text": "인구 30 000명에서 한계는 50: {3}채가 경고를 받습니다."
+    },
+    {
+      "key": "cityadvisor.health.forecast.one",
+      "text": "인구 30 000명에서 한계는 50: {3}채가 경고를 받습니다."
+    },
+    {
+      "key": "cityadvisor.health.part.noHospital",
+      "text": "병원 없음 −{0}점"
+    },
+    {
+      "key": "cityadvisor.health.part.weakHospital",
+      "text": "약한 병원 −{0}점"
+    },
+    {
+      "key": "cityadvisor.health.part.longTrip",
+      "text": "병원까지 먼 거리 −{0}점"
+    },
+    {
+      "key": "cityadvisor.health.part.lowNature",
+      "text": "자연 부족 −{0}점"
+    },
+    {
+      "key": "cityadvisor.health.part.pollution",
+      "text": "오염과 소음 −{0}점"
+    },
+    {
+      "key": "cityadvisor.health.fix.noHospital",
+      "text": "이 주택들 근처에 병원을 지으세요 (계획 버튼)."
+    },
+    {
+      "key": "cityadvisor.health.fix.weakHospital",
+      "text": "병원을 개선하세요: 직원, 예산 또는 자리. 가득 찬 병원은 진료가 줄어듭니다."
+    },
+    {
+      "key": "cityadvisor.health.fix.longTrip",
+      "text": "이 주택들에 더 가까운 병원을 지으세요 (계획 버튼)."
+    },
+    {
+      "key": "cityadvisor.health.fix.lowNature",
+      "text": "이 주택들 근처에 나무와 장식을 놓으세요."
+    },
+    {
+      "key": "cityadvisor.health.fix.pollution",
+      "text": "산업과 붐비는 도로를 이 주택들에서 멀리 두세요. 나무는 자연을 더하지만 공기를 맑게 하지는 않습니다."
+    },
+    {
+      "key": "cityadvisor.gameAlert.title",
+      "text": "게임이 경고 {0}개를 표시: {1}"
+    },
+    {
+      "key": "cityadvisor.gameAlert.title.one",
+      "text": "게임이 경고 {0}개를 표시: {1}"
+    },
+    {
+      "key": "cityadvisor.gameAlert.cause",
+      "text": "이 모드에는 아직 이 카드가 없습니다. 게임 경고가 기준입니다."
+    },
+    {
+      "key": "cityadvisor.gameAlert.others.title",
+      "text": "기타 게임 경고: {0}"
+    },
+    {
+      "key": "cityadvisor.gameAlert.others.cause",
+      "text": "{1}"
+    },
+    {
+      "key": "cityadvisor.gameAlert.others.fix",
+      "text": "게임의 경고 목록을 열어 건물을 찾으세요."
+    },
+    {
+      "key": "cityadvisor.gameAlert.others.line",
+      "text": "{0}: {1}"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.noRoadAccess",
+      "text": "도로 연결 없음"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.noPower",
+      "text": "전력 없음"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.noWater",
+      "text": "물 없음"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.landValue",
+      "text": "낮은 땅값"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.noWorkforce",
+      "text": "근로자 없음"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.unemployed",
+      "text": "실업"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.waste",
+      "text": "쓰레기 미수거"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.health",
+      "text": "의료 부족"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.education",
+      "text": "학교 없음"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.security",
+      "text": "낮은 치안"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.deadEnd",
+      "text": "막다른 길"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.unemployedWarning",
+      "text": "실업 증가"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.noWorkforceWarning",
+      "text": "근로자 부족"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.parking",
+      "text": "주차"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.flood",
+      "text": "홍수"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.noRoute",
+      "text": "경로 없음"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.expenses",
+      "text": "지출"
+    },
+    {
+      "key": "cityadvisor.gameAlert.fix.noPower",
+      "text": "전력 용량을 늘리세요."
+    },
+    {
+      "key": "cityadvisor.gameAlert.fix.noWater",
+      "text": "수도 용량을 늘리세요."
+    },
+    {
+      "key": "cityadvisor.gameAlert.fix.waste",
+      "text": "쓰레기 용량을 늘리세요."
+    },
+    {
+      "key": "cityadvisor.gameAlert.fix.health",
+      "text": "표시된 주택 근처에 병원을 짓거나 개선하세요."
+    },
+    {
+      "key": "cityadvisor.gameAlert.fix.education",
+      "text": "이 주택들 근처에 학교를 짓거나 가득 찬 학교를 확장하세요."
+    },
+    {
+      "key": "cityadvisor.gameAlert.fix.security",
+      "text": "이 주택들 근처에 경찰서를 짓거나 기존 경찰서를 개선하세요."
+    },
+    {
+      "key": "cityadvisor.config.fleets",
+      "text": "지도의 차량"
+    },
+    {
+      "key": "cityadvisor.layer.fleetShow",
+      "text": "표시"
+    },
+    {
+      "key": "cityadvisor.layer.fleetParked",
+      "text": "주차됨"
+    },
+    {
+      "key": "cityadvisor.layer.fleetAllView",
+      "text": "전체 보기"
+    },
+    {
+      "key": "cityadvisor.fleet.bus",
+      "text": "버스"
+    },
+    {
+      "key": "cityadvisor.fleet.schoolBus",
+      "text": "스쿨버스"
+    },
+    {
+      "key": "cityadvisor.fleet.ambulance",
+      "text": "구급차"
+    },
+    {
+      "key": "cityadvisor.fleet.garbage",
+      "text": "쓰레기 수거차"
+    },
+    {
+      "key": "cityadvisor.fleet.police",
+      "text": "경찰차"
+    },
+    {
+      "key": "cityadvisor.fleet.group.bus",
+      "text": "버스"
+    },
+    {
+      "key": "cityadvisor.fleet.group.schoolBus",
+      "text": "스쿨버스"
+    },
+    {
+      "key": "cityadvisor.fleet.group.ambulance",
+      "text": "구급차"
+    },
+    {
+      "key": "cityadvisor.fleet.group.garbage",
+      "text": "쓰레기 수거차"
+    },
+    {
+      "key": "cityadvisor.fleet.group.police",
+      "text": "경찰차"
+    },
+    {
+      "key": "cityadvisor.fleet.line",
+      "text": "{0}번 노선"
+    },
+    {
+      "key": "cityadvisor.fleet.moving",
+      "text": "주행 중 {0} km/h"
+    },
+    {
+      "key": "cityadvisor.fleet.atStop",
+      "text": "정류장"
+    },
+    {
+      "key": "cityadvisor.fleet.waiting",
+      "text": "대기 중"
+    },
+    {
+      "key": "cityadvisor.fleet.parked",
+      "text": "주차됨"
+    },
+    {
+      "key": "cityadvisor.fleet.tooltip",
+      "text": "{0} · {1} · {2}"
+    },
+    {
+      "key": "cityadvisor.detail.fleet",
+      "text": "차량: {0} (도로 {1}, 주차 {2})"
+    },
+    {
+      "key": "cityadvisor.detail.fleetGarbage",
+      "text": "쓰레기 수거차: {0} (수거 중 {1})"
+    },
+    {
+      "key": "cityadvisor.detail.fleetGame",
+      "text": " · 게임: 사용 중 {0}"
+    },
+    {
+      "key": "cityadvisor.action.showVehicles",
+      "text": "차량 보기"
+    },
+    {
+      "key": "cityadvisor.fleet.cardTitle",
+      "text": "{0} · {1}"
+    },
+    {
+      "key": "cityadvisor.fleet.onRoad",
+      "text": "운행 중"
+    },
+    {
+      "key": "cityadvisor.fleet.cardState",
+      "text": "{0} · {1} km/h"
+    },
+    {
+      "key": "cityadvisor.fleet.follow",
+      "text": "따라가기"
+    },
+    {
+      "key": "cityadvisor.fleet.unfollow",
+      "text": "따라가기 중지"
+    },
+    {
+      "key": "cityadvisor.fleet.endParked",
+      "text": "주차됨: 따라가기 중지됨"
+    },
+    {
+      "key": "cityadvisor.fleet.endGone",
+      "text": "지도에서 사라짐: 따라가기 중지됨"
     }
   ]
 }

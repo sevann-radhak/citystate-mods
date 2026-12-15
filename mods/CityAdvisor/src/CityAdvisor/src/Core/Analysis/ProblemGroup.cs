@@ -39,7 +39,7 @@ namespace CityAdvisor.src.Core.Analysis
         public float NetworkLoad { get; }
 
         public bool IsNetwork =>
-            Problem is ProblemId.NetworkOverloaded or ProblemId.NetworkNearLimit;
+            Problem is ProblemId.NetworkOverloaded or ProblemId.NetworkNearLimit or ProblemId.NetworkWatch;
 
         /// <summary>Stable identifier of the group, used to remember which cards are expanded.</summary>
         public string Key => Category + "|" + Problem;

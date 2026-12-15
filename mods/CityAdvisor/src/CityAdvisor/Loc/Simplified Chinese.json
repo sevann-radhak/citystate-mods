@@ -10,7 +10,7 @@
     },
     {
       "key": "cityadvisor.panel.summary",
-      "text": "{0} 座建筑：{1} 座严重，{2} 座警告"
+      "text": "{0} 座建筑：{1} 座严重，{2} 座警告 · 需关注: {3}"
     },
     {
       "key": "cityadvisor.panel.footer",
@@ -83,6 +83,22 @@
     {
       "key": "cityadvisor.action.go",
       "text": "前往"
+    },
+    {
+      "key": "cityadvisor.action.showHomes",
+      "text": "显示住宅 ({0})"
+    },
+    {
+      "key": "cityadvisor.action.goHome",
+      "text": "前往住宅"
+    },
+    {
+      "key": "cityadvisor.action.showHomesTooltip",
+      "text": "选择健康筛选并在地图上标出住宅: 红色严重，琥珀色警告，黄色关注。镜头会移过去。"
+    },
+    {
+      "key": "cityadvisor.map.affectedHome",
+      "text": "受影响的住宅"
     },
     {
       "key": "cityadvisor.card.none",
@@ -197,8 +213,8 @@
       "text": "废物"
     },
     {
-      "key": "cityadvisor.category.parks",
-      "text": "公园"
+      "key": "cityadvisor.category.nature",
+      "text": "自然"
     },
     {
       "key": "cityadvisor.category.transport",
@@ -557,6 +573,18 @@
       "text": "重置图标位置"
     },
     {
+      "key": "cityadvisor.config.textSize",
+      "text": "文字大小"
+    },
+    {
+      "key": "cityadvisor.config.textSizeValue",
+      "text": "文字大小: {0} %"
+    },
+    {
+      "key": "cityadvisor.config.textSizeReset",
+      "text": "重置"
+    },
+    {
       "key": "cityadvisor.config.tooltip",
       "text": "选项"
     },
@@ -771,6 +799,554 @@
     {
       "key": "cityadvisor.panel.costTooltip",
       "text": "<b>每月成本</b>\n您每月为所显示的服务支付的费用：工资加上每座建筑的固定费用。\n它随城市的预算和工资变化。\n不包括建造价格。"
+    },
+    {
+      "key": "cityadvisor.detail.buses",
+      "text": "公交车"
+    },
+    {
+      "key": "cityadvisor.value.busesInUse",
+      "text": "{0} / {1} 运营中"
+    },
+    {
+      "key": "cityadvisor.card.buses",
+      "text": "{1} 辆公交中 {0} 辆在用"
+    },
+    {
+      "key": "cityadvisor.panel.buses",
+      "text": "在用公交: {0} / {1} 辆 · 线路需要: {2} 辆"
+    },
+    {
+      "key": "cityadvisor.detail.busesMissing",
+      "text": "缺少的公交"
+    },
+    {
+      "key": "cityadvisor.card.natureBelow",
+      "text": "{0} % 的居民低于 50"
+    },
+    {
+      "key": "cityadvisor.status.busFleetShort",
+      "text": "公交车不足"
+    },
+    {
+      "key": "cityadvisor.problem.busFleetShort.title",
+      "text": "公交线路需要的车辆多于车场拥有的车辆"
+    },
+    {
+      "key": "cityadvisor.cause.busFleetShort",
+      "text": "线路需要 {0} 辆公交车；车场有 {1} 辆（{2} %）。"
+    },
+    {
+      "key": "cityadvisor.fix.busFleetShort",
+      "text": "再建一个公交车场，或缩短线路。"
+    },
+    {
+      "key": "cityadvisor.status.depotUnused",
+      "text": "未使用"
+    },
+    {
+      "key": "cityadvisor.problem.depotUnused.title",
+      "text": "{1}：{0} 个车场未使用"
+    },
+    {
+      "key": "cityadvisor.cause.depotUnused",
+      "text": "此车场没有公交车在运营（{0} 辆）。"
+    },
+    {
+      "key": "cityadvisor.fix.depotUnused",
+      "text": "添加一条使用它的公交线路。"
+    },
+    {
+      "key": "cityadvisor.status.lowNature",
+      "text": "自然偏少"
+    },
+    {
+      "key": "cityadvisor.problem.lowNature.title",
+      "text": "住宅附近自然偏少"
+    },
+    {
+      "key": "cityadvisor.cause.lowNature",
+      "text": "住宅附近的自然：平均 {0}/100；{1} % 的居民低于 50。"
+    },
+    {
+      "key": "cityadvisor.fix.lowNature",
+      "text": "在住宅附近放置树木、花卉或装饰：每个物件只影响附近区域。健康最多 +10。"
+    },
+    {
+      "key": "cityadvisor.detail.busesFree",
+      "text": "空闲公交"
+    },
+    {
+      "key": "cityadvisor.detail.busesCity",
+      "text": "全市"
+    },
+    {
+      "key": "cityadvisor.detail.busesCityFree",
+      "text": "其他车库有 {0} 辆空闲公交"
+    },
+    {
+      "key": "cityadvisor.card.natureHelp",
+      "text": "自然来自住宅附近的树木、花卉、装饰和围栏。每个物品只影响几米范围。\n游戏图层：环境。"
+    },
+    {
+      "key": "cityadvisor.map.natureTooltip",
+      "text": "自然 {0}/100"
+    },
+    {
+      "key": "cityadvisor.legend.title",
+      "text": "公交线路 ({0})"
+    },
+    {
+      "key": "cityadvisor.legend.line",
+      "text": "线路 {0}"
+    },
+    {
+      "key": "cityadvisor.legend.numbers",
+      "text": "乘客 {0} · 公交 {1}/{2} · 站点 {3} · {4} 公里 · 每人 {5}"
+    },
+    {
+      "key": "cityadvisor.legend.noStats",
+      "text": "没有游戏数据"
+    },
+    {
+      "key": "cityadvisor.config.mapLayers",
+      "text": "地图图层"
+    },
+    {
+      "key": "cityadvisor.layer.lines",
+      "text": "线路"
+    },
+    {
+      "key": "cityadvisor.layer.stops",
+      "text": "站点"
+    },
+    {
+      "key": "cityadvisor.layer.vehiclesOff",
+      "text": "车辆位置检查未通过：见 Player.log"
+    },
+    {
+      "key": "cityadvisor.layer.natureSources",
+      "text": "自然来源"
+    },
+    {
+      "key": "cityadvisor.layer.lowNature",
+      "text": "自然少的住宅"
+    },
+    {
+      "key": "cityadvisor.status.depotFull",
+      "text": "无空闲公交"
+    },
+    {
+      "key": "cityadvisor.problem.depotFull.title",
+      "text": "{1}中有 {0} 个：无空闲公交的车库"
+    },
+    {
+      "key": "cityadvisor.cause.depotFull",
+      "text": "全部 {0}/{1} 辆公交都在线路上。"
+    },
+    {
+      "key": "cityadvisor.fix.depotFull",
+      "text": "线路需要更多时，其他车库会派车。"
+    },
+    {
+      "key": "cityadvisor.transit.short.title",
+      "text": "线路 {0} 还需要 {1} 辆公交"
+    },
+    {
+      "key": "cityadvisor.transit.short.cause",
+      "text": "线路 {0} 有 {2} 辆公交；游戏建议 {3} 辆。"
+    },
+    {
+      "key": "cityadvisor.transit.short.fix",
+      "text": "为线路增加公交，或再建一个车库。"
+    },
+    {
+      "key": "cityadvisor.transit.noRiders.title",
+      "text": "线路 {0} 没有乘客"
+    },
+    {
+      "key": "cityadvisor.transit.noRiders.cause",
+      "text": "没有人乘坐线路 {0}（{1} 个站点）。"
+    },
+    {
+      "key": "cityadvisor.transit.noRiders.fix",
+      "text": "把站点移到住宅和工作地附近，或删除线路。"
+    },
+    {
+      "key": "cityadvisor.status.gettingFull",
+      "text": "使用率高"
+    },
+    {
+      "key": "cityadvisor.problem.gettingFull.title",
+      "text": "{1}中的{0}个: 使用率高"
+    },
+    {
+      "key": "cityadvisor.cause.gettingFull",
+      "text": "已用{0}/{1}个名额（{2} %）。"
+    },
+    {
+      "key": "cityadvisor.fix.gettingFull",
+      "text": "还不是问题。在满员前规划下一座建筑。"
+    },
+    {
+      "key": "cityadvisor.cause.networkWatch",
+      "text": "电网使用超过80 %的容量。现在规划新容量。"
+    },
+    {
+      "key": "cityadvisor.status.busFleetTight",
+      "text": "空闲公交少"
+    },
+    {
+      "key": "cityadvisor.problem.busFleetTight.title",
+      "text": "线路使用了{0} %的公交"
+    },
+    {
+      "key": "cityadvisor.cause.busFleetTight",
+      "text": "线路需要{0}辆公交；车库有{1}辆（{2} %）。"
+    },
+    {
+      "key": "cityadvisor.fix.busFleetTight",
+      "text": "在线路需要更多公交前规划另一个车库。"
+    },
+    {
+      "key": "cityadvisor.problems.watch",
+      "text": "需关注"
+    },
+    {
+      "key": "cityadvisor.card.homesAtRisk",
+      "text": "{0}户有风险"
+    },
+    {
+      "key": "cityadvisor.card.homesAtRisk.one",
+      "text": "{0}户有风险"
+    },
+    {
+      "key": "cityadvisor.card.gameAlerts",
+      "text": "游戏警告: {0}"
+    },
+    {
+      "key": "cityadvisor.health.title.critical",
+      "text": "{0}户: 医疗不足"
+    },
+    {
+      "key": "cityadvisor.health.title.critical.one",
+      "text": "{0}户: 医疗不足"
+    },
+    {
+      "key": "cityadvisor.health.title.warning",
+      "text": "{0}户接近健康限值"
+    },
+    {
+      "key": "cityadvisor.health.title.warning.one",
+      "text": "{0}户接近健康限值"
+    },
+    {
+      "key": "cityadvisor.health.title.watch",
+      "text": "{0}户: 城市增长时健康有风险"
+    },
+    {
+      "key": "cityadvisor.health.title.watch.one",
+      "text": "{0}户: 城市增长时健康有风险"
+    },
+    {
+      "key": "cityadvisor.health.cause",
+      "text": "游戏检查每户的健康。当前限值: {1}分。主要原因: {2}。"
+    },
+    {
+      "key": "cityadvisor.health.causeWatch",
+      "text": "人口{4}时游戏限值为{1}分。主要原因: {2}。"
+    },
+    {
+      "key": "cityadvisor.health.forecast",
+      "text": "人口30 000时限值为50: {3}户将收到警告。"
+    },
+    {
+      "key": "cityadvisor.health.forecast.one",
+      "text": "人口30 000时限值为50: {3}户将收到警告。"
+    },
+    {
+      "key": "cityadvisor.health.part.noHospital",
+      "text": "没有医院 −{0}分"
+    },
+    {
+      "key": "cityadvisor.health.part.weakHospital",
+      "text": "医院较弱 −{0}分"
+    },
+    {
+      "key": "cityadvisor.health.part.longTrip",
+      "text": "去医院路程远 −{0}分"
+    },
+    {
+      "key": "cityadvisor.health.part.lowNature",
+      "text": "自然少 −{0}分"
+    },
+    {
+      "key": "cityadvisor.health.part.pollution",
+      "text": "污染和噪音 −{0}分"
+    },
+    {
+      "key": "cityadvisor.health.fix.noHospital",
+      "text": "在这些住宅附近建医院（规划按钮）。"
+    },
+    {
+      "key": "cityadvisor.health.fix.weakHospital",
+      "text": "改善医院: 员工、预算或更多名额。满员的医院照护更少。"
+    },
+    {
+      "key": "cityadvisor.health.fix.longTrip",
+      "text": "在离这些住宅更近的地方建医院（规划按钮）。"
+    },
+    {
+      "key": "cityadvisor.health.fix.lowNature",
+      "text": "在这些住宅附近放置树木和装饰。"
+    },
+    {
+      "key": "cityadvisor.health.fix.pollution",
+      "text": "让工业和繁忙道路远离这些住宅。树木增加自然，但不净化空气。"
+    },
+    {
+      "key": "cityadvisor.gameAlert.title",
+      "text": "游戏显示{0}个警告: {1}"
+    },
+    {
+      "key": "cityadvisor.gameAlert.title.one",
+      "text": "游戏显示{0}个警告: {1}"
+    },
+    {
+      "key": "cityadvisor.gameAlert.cause",
+      "text": "本模组还没有对应卡片。以游戏警告为准。"
+    },
+    {
+      "key": "cityadvisor.gameAlert.others.title",
+      "text": "其他游戏警告: {0}"
+    },
+    {
+      "key": "cityadvisor.gameAlert.others.cause",
+      "text": "{1}"
+    },
+    {
+      "key": "cityadvisor.gameAlert.others.fix",
+      "text": "打开游戏的警告列表查找建筑。"
+    },
+    {
+      "key": "cityadvisor.gameAlert.others.line",
+      "text": "{0}: {1}"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.noRoadAccess",
+      "text": "无道路连接"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.noPower",
+      "text": "无电力"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.noWater",
+      "text": "无水"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.landValue",
+      "text": "地价低"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.noWorkforce",
+      "text": "无工人"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.unemployed",
+      "text": "失业"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.waste",
+      "text": "垃圾未清运"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.health",
+      "text": "医疗不足"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.education",
+      "text": "无学校"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.security",
+      "text": "治安低"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.deadEnd",
+      "text": "死路"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.unemployedWarning",
+      "text": "失业上升"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.noWorkforceWarning",
+      "text": "工人少"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.parking",
+      "text": "停车"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.flood",
+      "text": "洪水"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.noRoute",
+      "text": "无路线"
+    },
+    {
+      "key": "cityadvisor.gameAlert.name.expenses",
+      "text": "支出"
+    },
+    {
+      "key": "cityadvisor.gameAlert.fix.noPower",
+      "text": "建设更多电力容量。"
+    },
+    {
+      "key": "cityadvisor.gameAlert.fix.noWater",
+      "text": "建设更多供水容量。"
+    },
+    {
+      "key": "cityadvisor.gameAlert.fix.waste",
+      "text": "建设更多垃圾容量。"
+    },
+    {
+      "key": "cityadvisor.gameAlert.fix.health",
+      "text": "在标记的住宅附近建设或改善医院。"
+    },
+    {
+      "key": "cityadvisor.gameAlert.fix.education",
+      "text": "在这些住宅附近建学校，或扩建满员的学校。"
+    },
+    {
+      "key": "cityadvisor.gameAlert.fix.security",
+      "text": "在这些住宅附近建警察局，或改善现有的。"
+    },
+    {
+      "key": "cityadvisor.config.fleets",
+      "text": "地图上的车辆"
+    },
+    {
+      "key": "cityadvisor.layer.fleetShow",
+      "text": "显示"
+    },
+    {
+      "key": "cityadvisor.layer.fleetParked",
+      "text": "已停放"
+    },
+    {
+      "key": "cityadvisor.layer.fleetAllView",
+      "text": "全部视图"
+    },
+    {
+      "key": "cityadvisor.fleet.bus",
+      "text": "公交车"
+    },
+    {
+      "key": "cityadvisor.fleet.schoolBus",
+      "text": "校车"
+    },
+    {
+      "key": "cityadvisor.fleet.ambulance",
+      "text": "救护车"
+    },
+    {
+      "key": "cityadvisor.fleet.garbage",
+      "text": "垃圾车"
+    },
+    {
+      "key": "cityadvisor.fleet.police",
+      "text": "警车"
+    },
+    {
+      "key": "cityadvisor.fleet.group.bus",
+      "text": "公交车"
+    },
+    {
+      "key": "cityadvisor.fleet.group.schoolBus",
+      "text": "校车"
+    },
+    {
+      "key": "cityadvisor.fleet.group.ambulance",
+      "text": "救护车"
+    },
+    {
+      "key": "cityadvisor.fleet.group.garbage",
+      "text": "垃圾车"
+    },
+    {
+      "key": "cityadvisor.fleet.group.police",
+      "text": "警车"
+    },
+    {
+      "key": "cityadvisor.fleet.line",
+      "text": "{0}号线"
+    },
+    {
+      "key": "cityadvisor.fleet.moving",
+      "text": "行驶中 {0} km/h"
+    },
+    {
+      "key": "cityadvisor.fleet.atStop",
+      "text": "在站点"
+    },
+    {
+      "key": "cityadvisor.fleet.waiting",
+      "text": "等待中"
+    },
+    {
+      "key": "cityadvisor.fleet.parked",
+      "text": "已停放"
+    },
+    {
+      "key": "cityadvisor.fleet.tooltip",
+      "text": "{0} · {1} · {2}"
+    },
+    {
+      "key": "cityadvisor.detail.fleet",
+      "text": "车辆：{0}（行驶 {1}，停放 {2}）"
+    },
+    {
+      "key": "cityadvisor.detail.fleetGarbage",
+      "text": "垃圾车：{0}（收集中 {1}）"
+    },
+    {
+      "key": "cityadvisor.detail.fleetGame",
+      "text": " · 游戏：使用中 {0}"
+    },
+    {
+      "key": "cityadvisor.action.showVehicles",
+      "text": "显示车辆"
+    },
+    {
+      "key": "cityadvisor.fleet.cardTitle",
+      "text": "{0} · {1}"
+    },
+    {
+      "key": "cityadvisor.fleet.onRoad",
+      "text": "行驶中"
+    },
+    {
+      "key": "cityadvisor.fleet.cardState",
+      "text": "{0} · {1} 公里/小时"
+    },
+    {
+      "key": "cityadvisor.fleet.follow",
+      "text": "跟随"
+    },
+    {
+      "key": "cityadvisor.fleet.unfollow",
+      "text": "停止跟随"
+    },
+    {
+      "key": "cityadvisor.fleet.endParked",
+      "text": "已停放：跟随已停止"
+    },
+    {
+      "key": "cityadvisor.fleet.endGone",
+      "text": "已不在地图上：跟随已停止"
     }
   ]
 }

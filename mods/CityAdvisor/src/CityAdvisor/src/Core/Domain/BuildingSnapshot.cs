@@ -63,6 +63,18 @@ namespace CityAdvisor.src.Core.Domain
         /// <summary>Monthly cost of the service: wages and funding. Zero when closed.</summary>
         public float MonthlyCost { get; init; }
 
+        /// <summary>True for a bus depot. The game never gives a depot workers: it is judged by its buses (World.cs, Census.cs).</summary>
+        public bool IsFleet { get; init; }
+
+        /// <summary>Buses of the depot in use on the lines. Depots only.</summary>
+        public int FleetInUse { get; init; }
+
+        /// <summary>Buses of the depot. Depots only.</summary>
+        public int FleetSize { get; init; }
+
+        /// <summary>Scans in a row with no bus of the depot in use. Set before the analysis.</summary>
+        public int IdleScans { get; set; }
+
         /// <summary>Fill trend from the monthly history. Set by the history before the analysis.</summary>
         public UsageTrend Trend { get; set; } = UsageTrend.Unknown;
 

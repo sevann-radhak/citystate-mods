@@ -4,6 +4,7 @@ using CityAdvisor.src.Core.Analysis;
 using CityAdvisor.src.Core.Coverage;
 using CityAdvisor.src.Core.Domain;
 using CityAdvisor.src.Core.Localization;
+using CityAdvisor.src.Core.Transit;
 using UnityEngine;
 
 namespace CityAdvisor.src.UI
@@ -12,6 +13,15 @@ namespace CityAdvisor.src.UI
     public interface IPanelHost
     {
         CityReport Report { get; }
+
+        /// <summary>The transit lines of the last scan, every mode.</summary>
+        IReadOnlyList<TransitLine> TransitLines { get; }
+
+        /// <summary>The line drawn thicker on the map. -1 = none.</summary>
+        int HighlightLine { get; }
+
+        /// <summary>A legend row click: the camera goes to the line and the line is drawn thicker. Again: back to normal.</summary>
+        void FocusLine(int lineId);
 
         /// <summary>The cards of all the advisors, from the last scan.</summary>
         IReadOnlyList<Advice> Advice { get; }
@@ -80,6 +90,18 @@ namespace CityAdvisor.src.UI
 
         /// <summary>Service area of a building. Null when it has no service area.</summary>
         Catchment CatchmentOf(BuildingReport report);
+
+        /// <summary>Closes the open proposal, if any (the panel changed what it shows).</summary>
+        void ClosePlan();
+
+        /// <summary>Shows the places of a card on the map (its category filter) and moves the camera to them.</summary>
+        void ShowPlaces(Advice advice);
+
+        /// <summary>The fleet row of a building ("Vehicles: 5 (3 on the road, 2 parked)"); null when it has no vehicles.</summary>
+        string FleetRow(int lotIndex);
+
+        /// <summary>"Show vehicles": the camera goes to the nearest moving vehicle of the building.</summary>
+        void ShowVehicles(int lotIndex);
 
         /// <summary>"Plan": opens or closes the proposal of an advice. One at a time.</summary>
         void TogglePlan(Advice advice);

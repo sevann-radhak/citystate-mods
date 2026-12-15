@@ -39,6 +39,11 @@ namespace CityAdvisor.src.Core.Domain
             return new Diagnosis(Severity.Info, problem);
         }
 
+        public static Diagnosis Watch(ProblemId problem, params object[] args)
+        {
+            return new Diagnosis(Severity.Watch, problem, args);
+        }
+
         public static Diagnosis Warning(ProblemId problem, params object[] args)
         {
             return new Diagnosis(Severity.Warning, problem, args);

@@ -1,3 +1,4 @@
+using CityAdvisor.src.Core.Analysis;
 using CityAdvisor.src.Core.Domain;
 using CityAdvisor.src.Game;
 using UnityEngine;
@@ -34,6 +35,30 @@ namespace CityAdvisor.src.UI
         public static readonly Color InkAmber = Hex("#7A4A00");
         public static readonly Color InkGreen = Hex("#1B6135");
         public static readonly Color InkBlue = Hex("#1C568F");
+        public static readonly Color InkWatch = Hex("#7A6200");   // Text of "watch" on the light panel (dark yellow)
+
+        // SPEC v8.3 level chips: Ok green, Watch yellow, Warning orange, Critical red.
+        public static readonly Color ChipOk = Hex("#1B6135");
+        public static readonly Color ChipWatch = Hex("#E6C34A");
+        public static readonly Color ChipWarning = Hex("#E8892B");
+        public static readonly Color ChipCritical = Hex("#A8231B");
+
+        /// <summary>Chip colour of a level, and the colour of its text (dark on yellow and orange).</summary>
+        public static Color ChipOf(Severity level)
+        {
+            return level switch
+            {
+                Severity.Critical => ChipCritical,
+                Severity.Warning => ChipWarning,
+                Severity.Watch => ChipWatch,
+                _ => ChipOk,
+            };
+        }
+
+        public static Color ChipInkOf(Severity level)
+        {
+            return level is Severity.Watch or Severity.Warning ? Hex("#1E1A0E") : InkOnActive;
+        }
 
         // Map markers
         public static readonly Color Grey = Hex("#8a9694");
@@ -106,7 +131,7 @@ namespace CityAdvisor.src.UI
                 Category.Energy => Hex("#ffd84a"),
                 Category.Water => Hex("#38e1ef"),
                 Category.Waste => Hex("#c49a6c"),
-                Category.Parks => Hex("#6fdc6a"),
+                Category.Nature => Hex("#6fdc6a"),
                 Category.Transport => Hex("#ff9a3c"),
                 _ => Color.white,
             };
@@ -119,7 +144,8 @@ namespace CityAdvisor.src.UI
             return level switch
             {
                 UsageLevel.Over => cm != null ? cm.lightRedSG : Red,
-                UsageLevel.Full => cm != null ? cm.lightGoldSG : Gold,
+                UsageLevel.Full => Hex("#E8892B"),
+                UsageLevel.Watch => cm != null ? cm.lightGoldSG : Gold,
                 UsageLevel.Good => cm != null ? cm.lightGreenSG : Green,
                 UsageLevel.Low => cm != null ? cm.lightBlueSG : Blue,
                 _ => Grey,
@@ -132,10 +158,22 @@ namespace CityAdvisor.src.UI
             return level switch
             {
                 UsageLevel.Over => Hex("#D9534A"),
-                UsageLevel.Full => Hex("#D99A1F"),
+                UsageLevel.Full => Hex("#E8892B"),
+                UsageLevel.Watch => Hex("#E6C34A"),
                 UsageLevel.Good => Hex("#3E9E63"),
                 UsageLevel.Low => Hex("#3F86C9"),
                 _ => Hex("#8A9694"),
+            };
+        }
+
+        /// <summary>Colour of the nature bar in the light panel: green from 50, gold from 35, red below.</summary>
+        public static Color NatureBar(NatureBand band)
+        {
+            return band switch
+            {
+                NatureBand.Good => UsageBar(UsageLevel.Good),
+                NatureBand.Fair => UsageBar(UsageLevel.Watch),
+                _ => UsageBar(UsageLevel.Over),
             };
         }
 
@@ -145,7 +183,8 @@ namespace CityAdvisor.src.UI
             return severity switch
             {
                 Severity.Critical => InkRed,
-                Severity.Warning => InkAmber,
+                Severity.Warning => Hex("#B35A00"),
+                Severity.Watch => InkWatch,
                 Severity.Info => InkBlue,
                 _ => InkGreen,
             };

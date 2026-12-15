@@ -1,5 +1,6 @@
 using CityAdvisor.src.Core.Coverage;
 using CityAdvisor.src.Core.Domain;
+using CityAdvisor.src.Core.Outcomes;
 using CityAdvisor.src.Core.Rules;
 using System;
 using System.Collections.Generic;
@@ -36,10 +37,18 @@ namespace CityAdvisor.src.Core.Analysis
                 buildings.Add(new BuildingReport(snapshot, previous + 1, diagnosis, usage));
             }
 
-            return new CityReport(buildings, Summarize(buildings, city), ProblemGrouper.Build(buildings, city), lotNeeds);
+            IReadOnlyList<ProblemGroup> groups = ProblemGrouper.Build(buildings, city);
+            HealthOutlook health = HomeHealth.Evaluate(city.Homes, city.Population);
+            return new CityReport(buildings, Summarize(buildings, city, groups, health), groups, lotNeeds)
+            {
+                Nature = city.Nature ?? NatureSummary.Empty,
+                Health = health,
+                GameAlerts = city.GameAlerts ?? System.Array.Empty<int>(),
+            };
         }
 
-        private static IReadOnlyList<CategorySummary> Summarize(IReadOnlyList<BuildingReport> buildings, CityState city)
+        private static IReadOnlyList<CategorySummary> Summarize(IReadOnlyList<BuildingReport> buildings, CityState city,
+            IReadOnlyList<ProblemGroup> groups, HealthOutlook health)
         {
             List<CategorySummary> summaries = Enum.GetValues(typeof(Category))
                 .Cast<Category>()
@@ -56,6 +65,11 @@ namespace CityAdvisor.src.Core.Analysis
                     s.Capacity += b.Snapshot.Capacity;
                 }
                 s.Cost += b.Snapshot.MonthlyCost;
+                if (b.Snapshot.IsFleet && b.IsOpen)
+                {
+                    s.FleetInUse += b.Snapshot.FleetInUse;
+                    s.FleetSize += b.Snapshot.FleetSize;
+                }
                 int? months = b.Snapshot.Trend.MonthsToFull;
                 if (UsageHistory.IsEligible(b.Snapshot) && b.Snapshot.Users >= b.Snapshot.Capacity)
                 {
@@ -65,11 +79,44 @@ namespace CityAdvisor.src.Core.Analysis
                 {
                     s.SoonestFullMonths = months.Value;
                 }
-                if (b.Diagnosis.Severity == Severity.Critical)
+                s.Add(b.Diagnosis.Severity);
+            }
+
+            // A utility network near or over its limit is city-wide: it has no building, but its card counts it once,
+            // with the severity of its problem group. A building that already has the same problem is not counted twice.
+            foreach (ProblemGroup g in groups.Where(g => g.IsNetwork))
+            {
+                if (buildings.Any(b => b.Category == g.Category && b.Diagnosis.Problem == g.Problem))
                 {
-                    s.Critical++;
+                    continue;
                 }
-                else if (b.Diagnosis.Severity == Severity.Warning)
+
+                summaries[(int)g.Category].Add(g.Severity);
+            }
+
+            // The bus fleet is city-wide: it has no building, but the Transport card shows its level.
+            CategorySummary transport = summaries[(int)Category.Transport];
+            transport.FleetNeeded = city.LinesBusesNeeded;
+            transport.Add(ProblemGrouper.FleetSeverity(city));
+
+            // The homes at risk of the game's health alert: one item on the Health card, with the number of homes.
+            CategorySummary healthCard = summaries[(int)Category.Health];
+            healthCard.Add(health.Level);
+            healthCard.HomesAtRisk = health.Worst.Count;
+
+            // The game's alerts are the floor: a card with game alerts is at least a warning (SPEC v8.3).
+            foreach (GameAlert alert in (GameAlert[])Enum.GetValues(typeof(GameAlert)))
+            {
+                Category? category = GameAlerts.CategoryOf(alert);
+                int count = GameAlerts.Count(city.GameAlerts, alert);
+                if (!category.HasValue || count <= 0)
+                {
+                    continue;
+                }
+
+                CategorySummary s = summaries[(int)category.Value];
+                s.GameAlerts += count;
+                if (s.Critical == 0 && s.Warning == 0)
                 {
                     s.Warning++;
                 }

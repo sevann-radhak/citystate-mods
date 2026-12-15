@@ -10,7 +10,11 @@ namespace CityAdvisor.src.Core.Advising
     public enum AdviceDomain
     {
         Services,
+        Transit,
     }
+
+    /// <summary>A text argument that is itself a localized text: key and arguments. Lists of them are joined with " · ".</summary>
+    public sealed record TextRef(string Key, params object[] Args);
 
     /// <summary>A point on the map.</summary>
     public sealed record MapTarget(float X, float Y, float Z);
@@ -59,6 +63,18 @@ namespace CityAdvisor.src.Core.Advising
 
         public MapTarget Target { get; init; }
 
+        /// <summary>The places the card is about (e.g. the homes at risk), worst first. Empty when it has none.</summary>
+        public IReadOnlyList<MapTarget> Places { get; init; } = Array.Empty<MapTarget>();
+
+        /// <summary>The level of each place, in the order of <see cref="Places"/>. Empty: every place has the card's level.</summary>
+        public IReadOnlyList<Severity> PlaceLevels { get; init; } = Array.Empty<Severity>();
+
+        /// <summary>The level of the place at <paramref name="index"/>: its own, or the card's level.</summary>
+        public Severity PlaceLevel(int index)
+        {
+            return index >= 0 && index < PlaceLevels.Count ? PlaceLevels[index] : Severity;
+        }
+
         public AdvicePlan Plan { get; init; }
 
         /// <summary>Category card the advice belongs to.</summary>
@@ -75,6 +91,9 @@ namespace CityAdvisor.src.Core.Advising
 
         /// <summary>The building problems this card shows. Its texts come from the diagnosis. Null for other cards.</summary>
         public ProblemGroup Group { get; init; }
+
+        /// <summary>A card about the whole city: shown only when no category is chosen.</summary>
+        public bool AnyCategory { get; init; }
 
         /// <summary>Info cards are not problems: they are not counted (tab, icon) and are never "do first".</summary>
         public bool IsProblem => Severity is Severity.Warning or Severity.Critical;
