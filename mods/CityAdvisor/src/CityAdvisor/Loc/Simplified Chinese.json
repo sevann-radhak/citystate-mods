@@ -1535,6 +1535,74 @@
     {
       "key": "cityadvisor.panel.noServices",
       "text": "还没有公共服务"
+    },
+    {
+      "key": "cityadvisor.welcome.title",
+      "text": "欢迎使用 City Advisor"
+    },
+    {
+      "key": "cityadvisor.welcome.step",
+      "text": "{0} / {1}"
+    },
+    {
+      "key": "cityadvisor.welcome.next",
+      "text": "下一步"
+    },
+    {
+      "key": "cityadvisor.welcome.back",
+      "text": "上一步"
+    },
+    {
+      "key": "cityadvisor.welcome.skip",
+      "text": "跳过教程"
+    },
+    {
+      "key": "cityadvisor.welcome.done",
+      "text": "开始游戏"
+    },
+    {
+      "key": "cityadvisor.welcome.s1.title",
+      "text": "感谢安装 City Advisor！"
+    },
+    {
+      "key": "cityadvisor.welcome.s1.body",
+      "text": "City Advisor 会监控你的公共服务，并在市民抱怨之前告诉你需要修复什么。它只读取你的城市，从不做任何更改。这个简短的教程只需 30 秒。"
+    },
+    {
+      "key": "cityadvisor.welcome.s2.title",
+      "text": "打开面板"
+    },
+    {
+      "key": "cityadvisor.welcome.s2.body",
+      "text": "点击悬浮的 City Advisor 图标或按 F9。每张服务卡片都会显示一个等级：正常（绿色）、关注（黄色）、警告（橙色）或严重（红色）。"
+    },
+    {
+      "key": "cityadvisor.welcome.s3.title",
+      "text": "防患于未然"
+    },
+    {
+      "key": "cityadvisor.welcome.s3.body",
+      "text": "“问题”标签页会先列出最需要你处理的事项，并附上原因和解决方法。“关注”表示“还不是问题”，请提前规划。“规划”会显示新建筑的最佳位置及其费用。"
+    },
+    {
+      "key": "cityadvisor.welcome.s4.title",
+      "text": "在地图上查看"
+    },
+    {
+      "key": "cityadvisor.welcome.s4.body",
+      "text": "按 F6 显示标记。点击服务卡片可筛选地图：服务范围、公交线路、自然、有风险的住宅，以及可以跟踪的服务车辆。"
+    },
+    {
+      "key": "cityadvisor.welcome.s5.title",
+      "text": "你已准备就绪！"
+    },
+    {
+      "key": "cityadvisor.welcome.s5.body",
+      "text": "面板中的齿轮可以设置语言、文字大小和地图图层。你可以在那里重新打开这个教程。祝你建设城市愉快！"
+    },
+    {
+      "key": "cityadvisor.config.showTour",
+      "text": "再次显示欢迎教程"
     }
   ]
 }

@@ -1535,6 +1535,74 @@
     {
       "key": "cityadvisor.panel.noServices",
       "text": "Brak usług publicznych"
+    },
+    {
+      "key": "cityadvisor.welcome.title",
+      "text": "Witaj w City Advisor"
+    },
+    {
+      "key": "cityadvisor.welcome.step",
+      "text": "{0} / {1}"
+    },
+    {
+      "key": "cityadvisor.welcome.next",
+      "text": "Dalej"
+    },
+    {
+      "key": "cityadvisor.welcome.back",
+      "text": "Wstecz"
+    },
+    {
+      "key": "cityadvisor.welcome.skip",
+      "text": "Pomiń samouczek"
+    },
+    {
+      "key": "cityadvisor.welcome.done",
+      "text": "Zacznij grać"
+    },
+    {
+      "key": "cityadvisor.welcome.s1.title",
+      "text": "Dziękujemy za zainstalowanie City Advisor!"
+    },
+    {
+      "key": "cityadvisor.welcome.s1.body",
+      "text": "City Advisor czuwa nad usługami publicznymi i mówi, co naprawić, zanim mieszkańcy zaczną narzekać. Tylko odczytuje twoje miasto: nigdy niczego nie zmienia. Ten krótki samouczek trwa 30 sekund."
+    },
+    {
+      "key": "cityadvisor.welcome.s2.title",
+      "text": "Otwórz panel"
+    },
+    {
+      "key": "cityadvisor.welcome.s2.body",
+      "text": "Kliknij pływającą ikonę City Advisor lub naciśnij F9. Każda karta usługi pokazuje poziom: OK (zielony), Do obserwacji (żółty), Ostrzeżenie (pomarańczowy) lub Krytyczne (czerwony)."
+    },
+    {
+      "key": "cityadvisor.welcome.s3.title",
+      "text": "Napraw problemy, zanim się pojawią"
+    },
+    {
+      "key": "cityadvisor.welcome.s3.body",
+      "text": "Karta Problemy pokazuje najpierw to, co wymaga uwagi, wraz z przyczyną i rozwiązaniem. Do obserwacji oznacza „jeszcze nie problem”: planuj z wyprzedzeniem. Planuj pokazuje najlepsze miejsce na nowy budynek wraz z kosztem."
+    },
+    {
+      "key": "cityadvisor.welcome.s4.title",
+      "text": "Zobacz to na mapie"
+    },
+    {
+      "key": "cityadvisor.welcome.s4.body",
+      "text": "Naciśnij F6, aby pokazać znaczniki. Kliknij kartę usługi, aby filtrować mapę: strefy usług, linie autobusowe, przyrodę, zagrożone domy i pojazdy służbowe, za którymi możesz podążać."
+    },
+    {
+      "key": "cityadvisor.welcome.s5.title",
+      "text": "Jesteś gotowy!"
+    },
+    {
+      "key": "cityadvisor.welcome.s5.body",
+      "text": "Koło zębate w panelu zawiera język, rozmiar tekstu i warstwy mapy. Stamtąd możesz ponownie otworzyć ten samouczek. Miłej zabawy w budowaniu miasta!"
+    },
+    {
+      "key": "cityadvisor.config.showTour",
+      "text": "Pokaż ponownie samouczek powitalny"
     }
   ]
 }

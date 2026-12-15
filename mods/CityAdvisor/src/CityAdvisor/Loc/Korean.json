@@ -1535,6 +1535,74 @@
     {
       "key": "cityadvisor.panel.noServices",
       "text": "아직 공공 서비스가 없습니다"
+    },
+    {
+      "key": "cityadvisor.welcome.title",
+      "text": "City Advisor에 오신 것을 환영합니다"
+    },
+    {
+      "key": "cityadvisor.welcome.step",
+      "text": "{0} / {1}"
+    },
+    {
+      "key": "cityadvisor.welcome.next",
+      "text": "다음"
+    },
+    {
+      "key": "cityadvisor.welcome.back",
+      "text": "이전"
+    },
+    {
+      "key": "cityadvisor.welcome.skip",
+      "text": "투어 건너뛰기"
+    },
+    {
+      "key": "cityadvisor.welcome.done",
+      "text": "게임 시작"
+    },
+    {
+      "key": "cityadvisor.welcome.s1.title",
+      "text": "City Advisor를 설치해 주셔서 감사합니다!"
+    },
+    {
+      "key": "cityadvisor.welcome.s1.body",
+      "text": "City Advisor는 공공 서비스를 살펴보고, 시민들이 불평하기 전에 무엇을 고쳐야 할지 알려 줍니다. 도시를 읽기만 할 뿐 아무것도 바꾸지 않습니다. 이 짧은 투어는 30초면 끝납니다."
+    },
+    {
+      "key": "cityadvisor.welcome.s2.title",
+      "text": "패널 열기"
+    },
+    {
+      "key": "cityadvisor.welcome.s2.body",
+      "text": "떠 있는 City Advisor 아이콘을 클릭하거나 F9를 누르세요. 각 서비스 카드에는 단계가 표시됩니다: 정상(녹색), 주시(노란색), 경고(주황색), 위험(빨간색)."
+    },
+    {
+      "key": "cityadvisor.welcome.s3.title",
+      "text": "문제가 생기기 전에 해결하세요"
+    },
+    {
+      "key": "cityadvisor.welcome.s3.body",
+      "text": "문제 탭은 원인과 해결책과 함께 가장 먼저 처리할 항목을 보여 줍니다. 주시는 '아직 문제는 아님'을 뜻하니 미리 계획하세요. 계획은 새 건물을 지을 최적의 위치와 비용을 보여 줍니다."
+    },
+    {
+      "key": "cityadvisor.welcome.s4.title",
+      "text": "지도에서 확인하세요"
+    },
+    {
+      "key": "cityadvisor.welcome.s4.body",
+      "text": "F6을 눌러 마커를 표시하세요. 서비스 카드를 클릭하면 지도를 걸러 볼 수 있습니다: 서비스 구역, 버스 노선, 자연, 위험한 주택, 따라갈 수 있는 서비스 차량."
+    },
+    {
+      "key": "cityadvisor.welcome.s5.title",
+      "text": "준비되었습니다!"
+    },
+    {
+      "key": "cityadvisor.welcome.s5.body",
+      "text": "패널의 톱니바퀴에는 언어, 글자 크기, 지도 레이어가 있습니다. 거기서 이 투어를 다시 열 수 있습니다. 즐거운 도시 건설 되세요!"
+    },
+    {
+      "key": "cityadvisor.config.showTour",
+      "text": "환영 투어 다시 보기"
     }
   ]
 }

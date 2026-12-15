@@ -1535,6 +1535,74 @@
     {
       "key": "cityadvisor.panel.noServices",
       "text": "Aucun service public pour l'instant"
+    },
+    {
+      "key": "cityadvisor.welcome.title",
+      "text": "Bienvenue dans City Advisor"
+    },
+    {
+      "key": "cityadvisor.welcome.step",
+      "text": "{0} / {1}"
+    },
+    {
+      "key": "cityadvisor.welcome.next",
+      "text": "Suivant"
+    },
+    {
+      "key": "cityadvisor.welcome.back",
+      "text": "Retour"
+    },
+    {
+      "key": "cityadvisor.welcome.skip",
+      "text": "Passer le tutoriel"
+    },
+    {
+      "key": "cityadvisor.welcome.done",
+      "text": "Commencer à jouer"
+    },
+    {
+      "key": "cityadvisor.welcome.s1.title",
+      "text": "Merci d'avoir installé City Advisor !"
+    },
+    {
+      "key": "cityadvisor.welcome.s1.body",
+      "text": "City Advisor surveille vos services publics et vous indique quoi corriger avant que vos citoyens se plaignent. Il ne fait que lire votre ville : il ne change jamais rien. Ce court tutoriel dure 30 secondes."
+    },
+    {
+      "key": "cityadvisor.welcome.s2.title",
+      "text": "Ouvrez le panneau"
+    },
+    {
+      "key": "cityadvisor.welcome.s2.body",
+      "text": "Cliquez sur l'icône flottante de City Advisor ou appuyez sur F9. Chaque carte de service affiche un niveau : OK (vert), À surveiller (jaune), Alerte (orange) ou Critique (rouge)."
+    },
+    {
+      "key": "cityadvisor.welcome.s3.title",
+      "text": "Réglez les problèmes avant qu'ils n'arrivent"
+    },
+    {
+      "key": "cityadvisor.welcome.s3.body",
+      "text": "L'onglet Problèmes liste d'abord ce qui demande votre attention, avec la cause et la solution. À surveiller signifie « pas encore un problème » : anticipez. Planifier montre le meilleur emplacement pour un nouveau bâtiment, avec son coût."
+    },
+    {
+      "key": "cityadvisor.welcome.s4.title",
+      "text": "Voyez-le sur la carte"
+    },
+    {
+      "key": "cityadvisor.welcome.s4.body",
+      "text": "Appuyez sur F6 pour afficher les marqueurs. Cliquez sur une carte de service pour filtrer la carte : zones de service, lignes de bus, nature, maisons à risque et véhicules de service que vous pouvez suivre."
+    },
+    {
+      "key": "cityadvisor.welcome.s5.title",
+      "text": "Vous êtes prêt !"
+    },
+    {
+      "key": "cityadvisor.welcome.s5.body",
+      "text": "Le pignon du panneau donne accès à la langue, à la taille du texte et aux couches de la carte. Vous pouvez rouvrir ce tutoriel depuis là. Amusez-vous à bâtir votre ville !"
+    },
+    {
+      "key": "cityadvisor.config.showTour",
+      "text": "Revoir le tutoriel de bienvenue"
     }
   ]
 }

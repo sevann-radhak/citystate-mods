@@ -1535,6 +1535,74 @@
     {
       "key": "cityadvisor.panel.noServices",
       "text": "Nog geen openbare diensten"
+    },
+    {
+      "key": "cityadvisor.welcome.title",
+      "text": "Welkom bij City Advisor"
+    },
+    {
+      "key": "cityadvisor.welcome.step",
+      "text": "{0} / {1}"
+    },
+    {
+      "key": "cityadvisor.welcome.next",
+      "text": "Volgende"
+    },
+    {
+      "key": "cityadvisor.welcome.back",
+      "text": "Terug"
+    },
+    {
+      "key": "cityadvisor.welcome.skip",
+      "text": "Rondleiding overslaan"
+    },
+    {
+      "key": "cityadvisor.welcome.done",
+      "text": "Begin met spelen"
+    },
+    {
+      "key": "cityadvisor.welcome.s1.title",
+      "text": "Bedankt voor het installeren van City Advisor!"
+    },
+    {
+      "key": "cityadvisor.welcome.s1.body",
+      "text": "City Advisor houdt je openbare diensten in de gaten en vertelt je wat je moet oplossen voordat je burgers klagen. Het leest alleen je stad: het verandert nooit iets. Deze korte rondleiding duurt 30 seconden."
+    },
+    {
+      "key": "cityadvisor.welcome.s2.title",
+      "text": "Open het paneel"
+    },
+    {
+      "key": "cityadvisor.welcome.s2.body",
+      "text": "Klik op het zwevende City Advisor-pictogram of druk op F9. Elke dienstkaart toont een niveau: OK (groen), In de gaten houden (geel), Waarschuwing (oranje) of Kritiek (rood)."
+    },
+    {
+      "key": "cityadvisor.welcome.s3.title",
+      "text": "Los problemen op voordat ze ontstaan"
+    },
+    {
+      "key": "cityadvisor.welcome.s3.body",
+      "text": "Het tabblad Problemen toont eerst wat jou nodig heeft, met de oorzaak en de oplossing. In de gaten houden betekent 'nog geen probleem': plan vooruit. Plannen toont de beste plek voor een nieuw gebouw, met de kosten."
+    },
+    {
+      "key": "cityadvisor.welcome.s4.title",
+      "text": "Bekijk het op de kaart"
+    },
+    {
+      "key": "cityadvisor.welcome.s4.body",
+      "text": "Druk op F6 om de markeringen te tonen. Klik op een dienstkaart om de kaart te filteren: dienstgebieden, buslijnen, natuur, huizen in gevaar en dienstvoertuigen die je kunt volgen."
+    },
+    {
+      "key": "cityadvisor.welcome.s5.title",
+      "text": "Je bent klaar!"
+    },
+    {
+      "key": "cityadvisor.welcome.s5.body",
+      "text": "Het tandwiel in het paneel bevat de taal, de tekstgrootte en de kaartlagen. Vanaf daar kun je deze rondleiding opnieuw openen. Veel plezier met het bouwen van je stad!"
+    },
+    {
+      "key": "cityadvisor.config.showTour",
+      "text": "Welkomstrondleiding opnieuw tonen"
     }
   ]
 }

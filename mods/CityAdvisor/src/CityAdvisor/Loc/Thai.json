@@ -1535,6 +1535,74 @@
     {
       "key": "cityadvisor.panel.noServices",
       "text": "ยังไม่มีบริการสาธารณะ"
+    },
+    {
+      "key": "cityadvisor.welcome.title",
+      "text": "ยินดีต้อนรับสู่ City Advisor"
+    },
+    {
+      "key": "cityadvisor.welcome.step",
+      "text": "{0} / {1}"
+    },
+    {
+      "key": "cityadvisor.welcome.next",
+      "text": "ถัดไป"
+    },
+    {
+      "key": "cityadvisor.welcome.back",
+      "text": "ย้อนกลับ"
+    },
+    {
+      "key": "cityadvisor.welcome.skip",
+      "text": "ข้ามคู่มือ"
+    },
+    {
+      "key": "cityadvisor.welcome.done",
+      "text": "เริ่มเล่น"
+    },
+    {
+      "key": "cityadvisor.welcome.s1.title",
+      "text": "ขอบคุณที่ติดตั้ง City Advisor!"
+    },
+    {
+      "key": "cityadvisor.welcome.s1.body",
+      "text": "City Advisor คอยดูบริการสาธารณะของคุณ และบอกว่าต้องแก้อะไรบ้างก่อนที่ประชาชนจะบ่น มันแค่อ่านข้อมูลเมืองของคุณเท่านั้น ไม่เปลี่ยนแปลงอะไรเลย คู่มือสั้น ๆ นี้ใช้เวลา 30 วินาที"
+    },
+    {
+      "key": "cityadvisor.welcome.s2.title",
+      "text": "เปิดแผงควบคุม"
+    },
+    {
+      "key": "cityadvisor.welcome.s2.body",
+      "text": "คลิกไอคอน City Advisor ที่ลอยอยู่ หรือกด F9 การ์ดบริการแต่ละใบจะแสดงระดับ: ปกติ (เขียว), เฝ้าดู (เหลือง), เตือน (ส้ม) หรือ วิกฤต (แดง)"
+    },
+    {
+      "key": "cityadvisor.welcome.s3.title",
+      "text": "แก้ปัญหาก่อนที่จะเกิดขึ้น"
+    },
+    {
+      "key": "cityadvisor.welcome.s3.body",
+      "text": "แท็บปัญหาจะแสดงสิ่งที่ต้องจัดการก่อนพร้อมสาเหตุและวิธีแก้ \"เฝ้าดู\" หมายถึง \"ยังไม่ใช่ปัญหา\" ให้วางแผนล่วงหน้า \"วางแผน\" จะแสดงตำแหน่งที่ดีที่สุดสำหรับอาคารใหม่พร้อมค่าใช้จ่าย"
+    },
+    {
+      "key": "cityadvisor.welcome.s4.title",
+      "text": "ดูบนแผนที่"
+    },
+    {
+      "key": "cityadvisor.welcome.s4.body",
+      "text": "กด F6 เพื่อแสดงเครื่องหมาย คลิกการ์ดบริการเพื่อกรองแผนที่: พื้นที่บริการ เส้นทางรถบัส ธรรมชาติ บ้านที่มีความเสี่ยง และยานพาหนะบริการที่คุณติดตามได้"
+    },
+    {
+      "key": "cityadvisor.welcome.s5.title",
+      "text": "พร้อมแล้ว!"
+    },
+    {
+      "key": "cityadvisor.welcome.s5.body",
+      "text": "ไอคอนเฟืองในแผงมีภาษา ขนาดตัวอักษร และเลเยอร์แผนที่ คุณเปิดคู่มือนี้อีกครั้งได้จากที่นั่น ขอให้สนุกกับการสร้างเมืองของคุณ!"
+    },
+    {
+      "key": "cityadvisor.config.showTour",
+      "text": "แสดงคู่มือต้อนรับอีกครั้ง"
     }
   ]
 }

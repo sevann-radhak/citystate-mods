@@ -1531,6 +1531,74 @@
     {
       "key": "cityadvisor.panel.noServices",
       "text": "No public services yet"
+    },
+    {
+      "key": "cityadvisor.welcome.title",
+      "text": "Welcome to City Advisor"
+    },
+    {
+      "key": "cityadvisor.welcome.step",
+      "text": "{0} / {1}"
+    },
+    {
+      "key": "cityadvisor.welcome.next",
+      "text": "Next"
+    },
+    {
+      "key": "cityadvisor.welcome.back",
+      "text": "Back"
+    },
+    {
+      "key": "cityadvisor.welcome.skip",
+      "text": "Skip tour"
+    },
+    {
+      "key": "cityadvisor.welcome.done",
+      "text": "Start playing"
+    },
+    {
+      "key": "cityadvisor.welcome.s1.title",
+      "text": "Thanks for installing City Advisor!"
+    },
+    {
+      "key": "cityadvisor.welcome.s1.body",
+      "text": "City Advisor watches your public services and tells you what to fix before your citizens complain. It only reads your city: it never changes anything. This quick tour takes 30 seconds."
+    },
+    {
+      "key": "cityadvisor.welcome.s2.title",
+      "text": "Open the panel"
+    },
+    {
+      "key": "cityadvisor.welcome.s2.body",
+      "text": "Click the floating City Advisor icon or press F9. Each service card shows a level: OK (green), Watch (yellow), Warning (orange) or Critical (red)."
+    },
+    {
+      "key": "cityadvisor.welcome.s3.title",
+      "text": "Fix problems before they happen"
+    },
+    {
+      "key": "cityadvisor.welcome.s3.body",
+      "text": "The Problems tab lists what needs you first, with the cause and the fix. Watch means \"not a problem yet\": plan ahead. Plan shows the best place for a new building, with its cost."
+    },
+    {
+      "key": "cityadvisor.welcome.s4.title",
+      "text": "See it on the map"
+    },
+    {
+      "key": "cityadvisor.welcome.s4.body",
+      "text": "Press F6 to show the markers. Click a service card to filter the map: service areas, bus lines, nature, homes at risk and service vehicles you can follow."
+    },
+    {
+      "key": "cityadvisor.welcome.s5.title",
+      "text": "You are ready!"
+    },
+    {
+      "key": "cityadvisor.welcome.s5.body",
+      "text": "The gear in the panel has the language, text size and map layers. You can open this tour again from there. Have fun building your city!"
+    },
+    {
+      "key": "cityadvisor.config.showTour",
+      "text": "Show the welcome tour again"
     }
   ]
 }

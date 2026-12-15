@@ -50,6 +50,7 @@ namespace CityAdvisor.src.UI
         private Func<string> textSizeText;
         private Action<int> onTextStep;
         private IReadOnlyList<LayerToggle> layers = Array.Empty<LayerToggle>();
+        private Action onShowTour;
 
         public bool IsOpen => window != null;
 
@@ -57,7 +58,7 @@ namespace CityAdvisor.src.UI
         public void Toggle(string title, IReadOnlyList<string> languages, string current,
             Action<string> onLanguage, Action onReset, Action onResetAll, Func<string, string> text,
             Func<string> ringText, Action<int> onRingStep, Func<string> textSizeText, Action<int> onTextStep,
-            IReadOnlyList<LayerToggle> layers)
+            IReadOnlyList<LayerToggle> layers, Action onShowTour)
         {
             if (IsOpen)
             {
@@ -65,7 +66,7 @@ namespace CityAdvisor.src.UI
                 return;
             }
 
-            Open(title, languages, current, onLanguage, onReset, onResetAll, text, ringText, onRingStep, textSizeText, onTextStep, layers);
+            Open(title, languages, current, onLanguage, onReset, onResetAll, text, ringText, onRingStep, textSizeText, onTextStep, layers, onShowTour);
         }
 
         /// <param name="current">The language picked now; null = follow the game's language.</param>
@@ -75,10 +76,11 @@ namespace CityAdvisor.src.UI
         /// <param name="textSizeText">The current text size as text, e.g. "Text size: 100 %".</param>
         /// <param name="onTextStep">Gets +1 or -1: one step of the text size; 0: the default size.</param>
         /// <param name="onResetAll">Restores every setting to its default (after the confirmation line).</param>
+        /// <param name="onShowTour">Shows the welcome tour again: the window closes first, then the tour opens.</param>
         public void Open(string title, IReadOnlyList<string> languages, string current,
             Action<string> onLanguage, Action onReset, Action onResetAll, Func<string, string> text,
             Func<string> ringText, Action<int> onRingStep, Func<string> textSizeText, Action<int> onTextStep,
-            IReadOnlyList<LayerToggle> layers)
+            IReadOnlyList<LayerToggle> layers, Action onShowTour)
         {
             if (window != null || SGModUIResources._ == null)
             {
@@ -97,6 +99,7 @@ namespace CityAdvisor.src.UI
             this.textSizeText = textSizeText;
             this.onTextStep = onTextStep;
             this.layers = layers ?? Array.Empty<LayerToggle>();
+            this.onShowTour = onShowTour;
             confirming = false;
             Build();
         }
@@ -143,7 +146,8 @@ namespace CityAdvisor.src.UI
             float fleetTop = layersGrid + (layerRows * RowPitch) + 16f;   // "Vehicles on the map": title, then one row per fleet
             float fleetGrid = fleetTop + 52f;
             float layersBottom = groups.Count > 0 ? fleetGrid + (groups.Count * RowPitch) + 16f : fleetTop;
-            float iconTop = layers.Count > 0 ? layersBottom : layersTop;
+            float tourTop = layers.Count > 0 ? layersBottom : layersTop;   // "Show the welcome tour again"
+            float iconTop = tourTop + RowPitch;                              // "Reset icon position" moves down one row
             float resetAllTop = iconTop + RowPitch;
             float confirmTop = resetAllTop + RowPitch;  // Only when confirming
             float contentBottom = confirming ? confirmTop + RowHeight * 2f + Gap : resetAllTop + RowHeight;
@@ -250,6 +254,14 @@ namespace CityAdvisor.src.UI
                     }
                 }
             }
+
+            // The welcome tour again: this window closes, the tour opens at its first step.
+            Image tour = ServicePanel.Box(content, Margin, tourTop, fullWidth, RowHeight, Palette.ButtonBackground, () =>
+            {
+                Close();
+                onShowTour();
+            });
+            Button(tour, text(TextKeys.ConfigShowTour));
 
             // Icon place, then reset everything (with a confirmation line).
             Image icon = ServicePanel.Box(content, Margin, iconTop, fullWidth, RowHeight, Palette.ButtonBackground, () => onReset());

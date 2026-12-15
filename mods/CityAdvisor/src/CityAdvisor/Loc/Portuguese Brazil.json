@@ -1535,6 +1535,74 @@
     {
       "key": "cityadvisor.panel.noServices",
       "text": "Ainda sem serviços públicos"
+    },
+    {
+      "key": "cityadvisor.welcome.title",
+      "text": "Bem-vindo ao City Advisor"
+    },
+    {
+      "key": "cityadvisor.welcome.step",
+      "text": "{0} / {1}"
+    },
+    {
+      "key": "cityadvisor.welcome.next",
+      "text": "Próximo"
+    },
+    {
+      "key": "cityadvisor.welcome.back",
+      "text": "Voltar"
+    },
+    {
+      "key": "cityadvisor.welcome.skip",
+      "text": "Pular tutorial"
+    },
+    {
+      "key": "cityadvisor.welcome.done",
+      "text": "Começar a jogar"
+    },
+    {
+      "key": "cityadvisor.welcome.s1.title",
+      "text": "Obrigado por instalar o City Advisor!"
+    },
+    {
+      "key": "cityadvisor.welcome.s1.body",
+      "text": "O City Advisor observa seus serviços públicos e diz o que corrigir antes que seus cidadãos reclamem. Ele apenas lê sua cidade: nunca altera nada. Este tour rápido leva 30 segundos."
+    },
+    {
+      "key": "cityadvisor.welcome.s2.title",
+      "text": "Abra o painel"
+    },
+    {
+      "key": "cityadvisor.welcome.s2.body",
+      "text": "Clique no ícone flutuante do City Advisor ou pressione F9. Cada cartão de serviço mostra um nível: OK (verde), Observar (amarelo), Aviso (laranja) ou Crítico (vermelho)."
+    },
+    {
+      "key": "cityadvisor.welcome.s3.title",
+      "text": "Resolva problemas antes que aconteçam"
+    },
+    {
+      "key": "cityadvisor.welcome.s3.body",
+      "text": "A aba Problemas lista primeiro o que precisa de você, com a causa e a solução. Observar significa \"ainda não é um problema\": planeje com antecedência. Planejar mostra o melhor lugar para um novo prédio, com o custo."
+    },
+    {
+      "key": "cityadvisor.welcome.s4.title",
+      "text": "Veja no mapa"
+    },
+    {
+      "key": "cityadvisor.welcome.s4.body",
+      "text": "Pressione F6 para mostrar os marcadores. Clique em um cartão de serviço para filtrar o mapa: áreas de serviço, linhas de ônibus, natureza, casas em risco e veículos de serviço que você pode acompanhar."
+    },
+    {
+      "key": "cityadvisor.welcome.s5.title",
+      "text": "Você está pronto!"
+    },
+    {
+      "key": "cityadvisor.welcome.s5.body",
+      "text": "A engrenagem do painel tem o idioma, o tamanho do texto e as camadas do mapa. Daí você pode abrir este tour de novo. Divirta-se construindo sua cidade!"
+    },
+    {
+      "key": "cityadvisor.config.showTour",
+      "text": "Mostrar o tour de boas-vindas novamente"
     }
   ]
 }

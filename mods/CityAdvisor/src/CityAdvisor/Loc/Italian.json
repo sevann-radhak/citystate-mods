@@ -1535,6 +1535,74 @@
     {
       "key": "cityadvisor.panel.noServices",
       "text": "Ancora nessun servizio pubblico"
+    },
+    {
+      "key": "cityadvisor.welcome.title",
+      "text": "Benvenuto in City Advisor"
+    },
+    {
+      "key": "cityadvisor.welcome.step",
+      "text": "{0} / {1}"
+    },
+    {
+      "key": "cityadvisor.welcome.next",
+      "text": "Avanti"
+    },
+    {
+      "key": "cityadvisor.welcome.back",
+      "text": "Indietro"
+    },
+    {
+      "key": "cityadvisor.welcome.skip",
+      "text": "Salta il tour"
+    },
+    {
+      "key": "cityadvisor.welcome.done",
+      "text": "Inizia a giocare"
+    },
+    {
+      "key": "cityadvisor.welcome.s1.title",
+      "text": "Grazie per aver installato City Advisor!"
+    },
+    {
+      "key": "cityadvisor.welcome.s1.body",
+      "text": "City Advisor tiene d'occhio i tuoi servizi pubblici e ti dice cosa sistemare prima che i cittadini si lamentino. Legge soltanto la tua città: non cambia mai nulla. Questo breve tour dura 30 secondi."
+    },
+    {
+      "key": "cityadvisor.welcome.s2.title",
+      "text": "Apri il pannello"
+    },
+    {
+      "key": "cityadvisor.welcome.s2.body",
+      "text": "Clicca sull'icona fluttuante di City Advisor o premi F9. Ogni scheda di servizio mostra un livello: OK (verde), Da tenere d'occhio (giallo), Avviso (arancione) o Critico (rosso)."
+    },
+    {
+      "key": "cityadvisor.welcome.s3.title",
+      "text": "Risolvi i problemi prima che accadano"
+    },
+    {
+      "key": "cityadvisor.welcome.s3.body",
+      "text": "La scheda Problemi elenca per prima cosa ciò che richiede la tua attenzione, con la causa e la soluzione. Da tenere d'occhio significa «non è ancora un problema»: pianifica in anticipo. Pianifica mostra il posto migliore per un nuovo edificio, con il suo costo."
+    },
+    {
+      "key": "cityadvisor.welcome.s4.title",
+      "text": "Guardalo sulla mappa"
+    },
+    {
+      "key": "cityadvisor.welcome.s4.body",
+      "text": "Premi F6 per mostrare i marcatori. Clicca su una scheda di servizio per filtrare la mappa: aree di servizio, linee bus, natura, case a rischio e veicoli di servizio che puoi seguire."
+    },
+    {
+      "key": "cityadvisor.welcome.s5.title",
+      "text": "Sei pronto!"
+    },
+    {
+      "key": "cityadvisor.welcome.s5.body",
+      "text": "L'ingranaggio nel pannello contiene lingua, dimensione del testo e livelli della mappa. Da lì puoi riaprire questo tour. Buon divertimento a costruire la tua città!"
+    },
+    {
+      "key": "cityadvisor.config.showTour",
+      "text": "Mostra di nuovo il tour di benvenuto"
     }
   ]
 }

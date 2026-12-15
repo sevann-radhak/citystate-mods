@@ -1535,6 +1535,74 @@
     {
       "key": "cityadvisor.panel.noServices",
       "text": "Noch keine öffentlichen Dienste"
+    },
+    {
+      "key": "cityadvisor.welcome.title",
+      "text": "Willkommen bei City Advisor"
+    },
+    {
+      "key": "cityadvisor.welcome.step",
+      "text": "{0} / {1}"
+    },
+    {
+      "key": "cityadvisor.welcome.next",
+      "text": "Weiter"
+    },
+    {
+      "key": "cityadvisor.welcome.back",
+      "text": "Zurück"
+    },
+    {
+      "key": "cityadvisor.welcome.skip",
+      "text": "Tour überspringen"
+    },
+    {
+      "key": "cityadvisor.welcome.done",
+      "text": "Loslegen"
+    },
+    {
+      "key": "cityadvisor.welcome.s1.title",
+      "text": "Danke für die Installation von City Advisor!"
+    },
+    {
+      "key": "cityadvisor.welcome.s1.body",
+      "text": "City Advisor behält deine öffentlichen Dienste im Blick und sagt dir, was du beheben solltest, bevor sich deine Bürger beschweren. Es liest nur deine Stadt aus und verändert nie etwas. Diese kurze Tour dauert 30 Sekunden."
+    },
+    {
+      "key": "cityadvisor.welcome.s2.title",
+      "text": "Panel öffnen"
+    },
+    {
+      "key": "cityadvisor.welcome.s2.body",
+      "text": "Klicke auf das schwebende City-Advisor-Symbol oder drücke F9. Jede Dienstkarte zeigt eine Stufe: OK (grün), Beobachten (gelb), Warnung (orange) oder Kritisch (rot)."
+    },
+    {
+      "key": "cityadvisor.welcome.s3.title",
+      "text": "Probleme beheben, bevor sie entstehen"
+    },
+    {
+      "key": "cityadvisor.welcome.s3.body",
+      "text": "Der Reiter Probleme zeigt zuerst, was dich am dringendsten braucht, mit Ursache und Lösung. Beobachten heißt „noch kein Problem“: plane voraus. Planen zeigt den besten Ort für ein neues Gebäude samt Kosten."
+    },
+    {
+      "key": "cityadvisor.welcome.s4.title",
+      "text": "Auf der Karte ansehen"
+    },
+    {
+      "key": "cityadvisor.welcome.s4.body",
+      "text": "Drücke F6, um die Markierungen anzuzeigen. Klicke auf eine Dienstkarte, um die Karte zu filtern: Versorgungsbereiche, Buslinien, Natur, gefährdete Wohnungen und Dienstfahrzeuge, denen du folgen kannst."
+    },
+    {
+      "key": "cityadvisor.welcome.s5.title",
+      "text": "Du bist bereit!"
+    },
+    {
+      "key": "cityadvisor.welcome.s5.body",
+      "text": "Das Zahnrad im Panel enthält Sprache, Textgröße und Kartenebenen. Von dort kannst du diese Tour erneut öffnen. Viel Spaß beim Bauen deiner Stadt!"
+    },
+    {
+      "key": "cityadvisor.config.showTour",
+      "text": "Willkommenstour erneut anzeigen"
     }
   ]
 }

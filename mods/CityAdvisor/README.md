@@ -19,6 +19,7 @@ A read-only advisor for Citystate Metropolis. It shows public services, explains
 | Game alerts | A card is never better than the game's own alerts. Alerts without a card of the mod are listed on one card |
 | Plan | Proposed site for a new building, with cost and cash flow. The site ring closes with another selection, filter, tab, map icon, game tool or F6 off |
 | Options | Gear of the panel: language, ring strength, text size (- / + / reset), map layers, icon place, reset all |
+| Welcome tour | Shown once at the first city: 5 short steps, Next / Back / Skip. Open it again from the gear |
 | Languages | Follows the game language. English and Spanish are hand-written; others are automatic |
 
 ## Controls

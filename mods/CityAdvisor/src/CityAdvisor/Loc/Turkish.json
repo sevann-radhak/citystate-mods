@@ -1535,6 +1535,74 @@
     {
       "key": "cityadvisor.panel.noServices",
       "text": "Henüz kamu hizmeti yok"
+    },
+    {
+      "key": "cityadvisor.welcome.title",
+      "text": "City Advisor'a hoş geldiniz"
+    },
+    {
+      "key": "cityadvisor.welcome.step",
+      "text": "{0} / {1}"
+    },
+    {
+      "key": "cityadvisor.welcome.next",
+      "text": "İleri"
+    },
+    {
+      "key": "cityadvisor.welcome.back",
+      "text": "Geri"
+    },
+    {
+      "key": "cityadvisor.welcome.skip",
+      "text": "Turu atla"
+    },
+    {
+      "key": "cityadvisor.welcome.done",
+      "text": "Oynamaya başla"
+    },
+    {
+      "key": "cityadvisor.welcome.s1.title",
+      "text": "City Advisor'ı kurduğunuz için teşekkürler!"
+    },
+    {
+      "key": "cityadvisor.welcome.s1.body",
+      "text": "City Advisor kamu hizmetlerinizi izler ve vatandaşlar şikayet etmeden önce neyi düzeltmeniz gerektiğini söyler. Yalnızca şehrinizi okur, hiçbir şeyi değiştirmez. Bu kısa tur 30 saniye sürer."
+    },
+    {
+      "key": "cityadvisor.welcome.s2.title",
+      "text": "Paneli açın"
+    },
+    {
+      "key": "cityadvisor.welcome.s2.body",
+      "text": "Yüzen City Advisor simgesine tıklayın ya da F9'a basın. Her hizmet kartı bir seviye gösterir: Tamam (yeşil), İzle (sarı), Uyarı (turuncu) veya Kritik (kırmızı)."
+    },
+    {
+      "key": "cityadvisor.welcome.s3.title",
+      "text": "Sorunlar olmadan önce çözün"
+    },
+    {
+      "key": "cityadvisor.welcome.s3.body",
+      "text": "Sorunlar sekmesi, önce ilgilenmeniz gerekenleri nedeni ve çözümüyle listeler. İzle, \"henüz sorun değil\" demektir: önceden planlayın. Planla, yeni bir bina için en iyi yeri ve maliyetini gösterir."
+    },
+    {
+      "key": "cityadvisor.welcome.s4.title",
+      "text": "Haritada görün"
+    },
+    {
+      "key": "cityadvisor.welcome.s4.body",
+      "text": "İşaretçileri göstermek için F6'ya basın. Haritayı filtrelemek için bir hizmet kartına tıklayın: hizmet alanları, otobüs hatları, doğa, riskteki evler ve takip edebileceğiniz hizmet araçları."
+    },
+    {
+      "key": "cityadvisor.welcome.s5.title",
+      "text": "Hazırsınız!"
+    },
+    {
+      "key": "cityadvisor.welcome.s5.body",
+      "text": "Panelin dişlisinde dil, yazı boyutu ve harita katmanları var. Bu turu oradan yeniden açabilirsiniz. Şehrinizi kurarken iyi eğlenceler!"
+    },
+    {
+      "key": "cityadvisor.config.showTour",
+      "text": "Hoş geldin turunu yeniden göster"
     }
   ]
 }

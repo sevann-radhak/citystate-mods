@@ -262,5 +262,24 @@ namespace CityAdvisor.src.Core.Localization
         public const string ConfigResetYes = Prefix + "config.resetYes";
         public const string ConfigResetNo = Prefix + "config.resetNo";
         public const string ConfigTooltip = Prefix + "config.tooltip";
+
+        // Welcome tour (SPEC welcome-tour): window texts and the five steps
+        public const string WelcomeTitle = Prefix + "welcome.title";
+        public const string WelcomeStep = Prefix + "welcome.step";
+        public const string WelcomeNext = Prefix + "welcome.next";
+        public const string WelcomeBack = Prefix + "welcome.back";
+        public const string WelcomeSkip = Prefix + "welcome.skip";
+        public const string WelcomeDone = Prefix + "welcome.done";
+        public const string WelcomeStep1Title = Prefix + "welcome.s1.title";
+        public const string WelcomeStep2Title = Prefix + "welcome.s2.title";
+        public const string WelcomeStep3Title = Prefix + "welcome.s3.title";
+        public const string WelcomeStep4Title = Prefix + "welcome.s4.title";
+        public const string WelcomeStep5Title = Prefix + "welcome.s5.title";
+        public const string WelcomeStep1Body = Prefix + "welcome.s1.body";
+        public const string WelcomeStep2Body = Prefix + "welcome.s2.body";
+        public const string WelcomeStep3Body = Prefix + "welcome.s3.body";
+        public const string WelcomeStep4Body = Prefix + "welcome.s4.body";
+        public const string WelcomeStep5Body = Prefix + "welcome.s5.body";
+        public const string ConfigShowTour = Prefix + "config.showTour";
     }
 }

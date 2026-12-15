@@ -1535,6 +1535,74 @@
     {
       "key": "cityadvisor.panel.noServices",
       "text": "公共サービスはまだありません"
+    },
+    {
+      "key": "cityadvisor.welcome.title",
+      "text": "City Advisor へようこそ"
+    },
+    {
+      "key": "cityadvisor.welcome.step",
+      "text": "{0} / {1}"
+    },
+    {
+      "key": "cityadvisor.welcome.next",
+      "text": "次へ"
+    },
+    {
+      "key": "cityadvisor.welcome.back",
+      "text": "戻る"
+    },
+    {
+      "key": "cityadvisor.welcome.skip",
+      "text": "ツアーをスキップ"
+    },
+    {
+      "key": "cityadvisor.welcome.done",
+      "text": "プレイを始める"
+    },
+    {
+      "key": "cityadvisor.welcome.s1.title",
+      "text": "City Advisor をインストールしていただきありがとうございます！"
+    },
+    {
+      "key": "cityadvisor.welcome.s1.body",
+      "text": "City Advisor は公共サービスを監視し、市民が不満を言う前に直すべき点を知らせます。都市を読み取るだけで、何かを変更することはありません。この短いツアーは 30 秒です。"
+    },
+    {
+      "key": "cityadvisor.welcome.s2.title",
+      "text": "パネルを開く"
+    },
+    {
+      "key": "cityadvisor.welcome.s2.body",
+      "text": "City Advisor の浮遊アイコンをクリックするか、F9 キーを押します。各サービスカードにはレベルが表示されます：OK（緑）、注視（黄）、警告（オレンジ）、危機（赤）。"
+    },
+    {
+      "key": "cityadvisor.welcome.s3.title",
+      "text": "問題が起きる前に解決する"
+    },
+    {
+      "key": "cityadvisor.welcome.s3.body",
+      "text": "「問題」タブには、原因と解決策とともに、優先すべきものが並びます。「注視」は「まだ問題ではない」という意味で、先を見越して計画してください。「計画」は新しい建物に最適な場所とその費用を示します。"
+    },
+    {
+      "key": "cityadvisor.welcome.s4.title",
+      "text": "地図で確認する"
+    },
+    {
+      "key": "cityadvisor.welcome.s4.body",
+      "text": "F6 キーでマーカーを表示します。サービスカードをクリックすると地図を絞り込めます：サービスエリア、バス路線、自然、危険にさらされている住宅、追跡できるサービス車両。"
+    },
+    {
+      "key": "cityadvisor.welcome.s5.title",
+      "text": "準備完了です！"
+    },
+    {
+      "key": "cityadvisor.welcome.s5.body",
+      "text": "パネルの歯車には、言語、文字サイズ、地図レイヤーの設定があります。そこからこのツアーをもう一度開けます。楽しく都市を作ってください！"
+    },
+    {
+      "key": "cityadvisor.config.showTour",
+      "text": "ようこそツアーをもう一度表示"
     }
   ]
 }

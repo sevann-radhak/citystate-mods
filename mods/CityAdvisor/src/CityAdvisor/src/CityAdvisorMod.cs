@@ -46,6 +46,7 @@ namespace CityAdvisor.src
             public float textScale;                 // Size of the panel texts, 0.8 .. 1.5. 0 = default 1 (files before this field).
             public List<FleetLayerSettings> fleetLayers = new();   // v6: vehicles on the map, per fleet
             public bool diagnostics;                // Developer log lines and self-checks. Off by default; set in settings.json.
+            public bool welcomeDone;                // The welcome tour was finished or skipped: it is not shown again on start.
         }
 
         private const int SettingsSchema = 7;
@@ -58,6 +59,7 @@ namespace CityAdvisor.src
         private const float MinTextScale = 0.8f;
         private const float MaxTextScale = 1.5f;
         private const float TextScaleStep = 0.1f;
+        private const float WelcomeDelay = 3f;       // Seconds after the city is ready before the welcome tour opens
 
         public static CityAdvisorMod Instance;
 
@@ -123,6 +125,8 @@ namespace CityAdvisor.src
         private bool uiHidden;    // Panel, markers and drawings are hidden for that tool
         private bool inspectorOpen;   // The game's own building panel is open: ours steps aside
         private readonly SettingsPanel settingsPanel = new();
+        private readonly WelcomePanel welcome = new();   // The welcome tour (SPEC welcome-tour)
+        private float cityReadyAt;                        // Time of OnCityReady: the tour waits WelcomeDelay after it
 
         // Transit and nature map layers (v8.2). One source per transit mode.
         private readonly IReadOnlyList<ITransitSource> transitSources = new ITransitSource[] { new BusTransitSource() };
@@ -436,6 +440,7 @@ namespace CityAdvisor.src
         public override void OnCityReady(bool loadedFromSave)
         {
             cityReady = true;
+            cityReadyAt = Time.realtimeSinceStartup;
             dirty = true;
         }
 
@@ -444,6 +449,7 @@ namespace CityAdvisor.src
             cityReady = false;
             panel.Close();
             settingsPanel.Close();
+            welcome.Close();   // Not marked as done: the tour comes back in the next city while it is not finished
             button.Destroy();
             follow.Clear();
             card.Destroy();
@@ -535,6 +541,12 @@ namespace CityAdvisor.src
             {
                 busy = nowBusy;
                 if (busy) { HideForTool(); } else { ShowAfterTool(); }
+            }
+
+            // The welcome tour: once, a few seconds after the city is ready, when no game tool is open.
+            if (!settings.welcomeDone && !welcome.IsOpen && !busy && Time.realtimeSinceStartup - cityReadyAt >= WelcomeDelay)
+            {
+                OpenWelcome(0);
             }
 
             // The native info panel of a building: its marker steps aside while it is open.
@@ -745,7 +757,26 @@ namespace CityAdvisor.src
             ClearVehicle();
             panel.SetVisible(false);
             map.SetHidden(true);
+            welcome.Close();   // Not marked as done: the trigger opens it again later
             RedrawOverlay();
+        }
+
+        /// <summary>Opens the welcome tour at a step. Finishing it (Start playing, Skip or X) marks it as done.</summary>
+        private void OpenWelcome(int step)
+        {
+            welcome.Open(key => formatter.Get(key), FinishWelcome, step, Path.Combine(Folder, "icon.png"));
+        }
+
+        private void FinishWelcome()
+        {
+            settings.welcomeDone = true;
+            SGModSettings.Save(this, settings);
+        }
+
+        /// <summary>The options window: "Show the welcome tour again" opens the tour at its first step.</summary>
+        private void ShowWelcomeAgain()
+        {
+            OpenWelcome(0);
         }
 
         /// <summary>The game tool closed: show what was visible before. A panel closed meanwhile stays closed.</summary>
@@ -892,7 +923,7 @@ namespace CityAdvisor.src
                 SetLanguage, () => button?.ResetPosition(), ResetAllSettings, key => formatter.Get(key),
                 () => formatter.Get(TextKeys.RingsStrength, Mathf.RoundToInt(settings.ringOpacity * 100f)),
                 StepRingStrength, () => formatter.Get(TextKeys.ConfigTextSizeValue, Mathf.RoundToInt(settings.textScale * 100f)),
-                StepTextScale, LayerToggles());
+                StepTextScale, LayerToggles(), ShowWelcomeAgain);
         }
 
         /// <summary>The "Map layers" choices: per transit mode lines, stops and vehicles, then the two nature layers.</summary>
@@ -2233,6 +2264,13 @@ namespace CityAdvisor.src
                     // The options window stayed in the old language: rebuild it.
                     settingsPanel.Close();
                     ((IPanelHost)this).OpenSettings();
+                }
+                if (welcome.IsOpen)
+                {
+                    // The welcome tour is rebuilt in the new language, at the step it was on.
+                    int tourStep = welcome.Step;
+                    welcome.Close();
+                    OpenWelcome(tourStep);
                 }
                 if (!string.IsNullOrEmpty(language) && !LanguageCatalog.IsSupported(language))
                 {
