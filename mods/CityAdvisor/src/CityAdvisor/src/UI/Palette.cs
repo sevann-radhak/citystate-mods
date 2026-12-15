@@ -195,5 +195,16 @@ namespace CityAdvisor.src.UI
             _ = ColorUtility.TryParseHtmlString(html, out Color color);
             return color;
         }
+
+        /// <summary>Body ink of the header counts (SPEC v8.5): #2B2B2B.</summary>
+        public static readonly Color HeaderBody = Hex("#2B2B2B");
+
+        /// <summary>A header count in its level colour, kept near the body ink: 35 % level + 65 % #2B2B2B.</summary>
+        public static Color HeaderTint(Color level)
+        {
+            Color c = Color.Lerp(HeaderBody, level, 0.35f);
+            c.a = 1f;
+            return c;
+        }
     }
 }

@@ -53,6 +53,16 @@ namespace CityAdvisor.src.Core.Domain
         /// <summary>Nature near the homes. Empty when not read.</summary>
         public NatureSummary Nature { get; init; } = NatureSummary.Empty;
 
+        /// <summary>
+        /// Consumption and capacity of each utility network (PowerWaterWaste), for the capacity the network needs.
+        /// Empty when not read.
+        /// </summary>
+        public IReadOnlyDictionary<Category, (float Consumption, float Capacity)> NetworkUse { get; init; }
+            = new Dictionary<Category, (float Consumption, float Capacity)>();
+
+        /// <summary>Lots with homes in the city (built or not). Zero when unknown.</summary>
+        public int ResidentialLots { get; init; }
+
         /// <summary>Network load of a utility category. Other categories return 0.</summary>
         public float NetworkLoad(Category category)
         {

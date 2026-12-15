@@ -27,7 +27,7 @@ namespace CityAdvisor.src.UI
         private const float NatureLift = 1.0f;
 
         private Material groundMat;
-        private readonly LayerMesh lines = new(), nature = new(), health = new();
+        private readonly LayerMesh lines = new(), nature = new(), health = new(), route = new();
         private string linesKey, natureKey, healthKey;
 
         // The last nature content, so the dots can be rebuilt at another size when the camera height changes.
@@ -39,6 +39,7 @@ namespace CityAdvisor.src.UI
         // Strong green with a dark green edge: it reads on grass and trees, also from far.
         private static readonly Color NatureFill = new(0.36f, 1f, 0.22f, 0.95f);
         private static readonly Color NatureEdge = new(0.02f, 0.22f, 0.06f, 0.9f);
+        private static readonly Color HomeEdge = new(0.1f, 0.08f, 0.05f, 0.9f);
 
         public bool IsCreated => groundMat != null;
 
@@ -60,6 +61,7 @@ namespace CityAdvisor.src.UI
             ClearTransit();
             ClearNature();
             ClearHealth();
+            ClearRoute();
             DestroyMaterial(ref groundMat);
         }
 
@@ -115,7 +117,7 @@ namespace CityAdvisor.src.UI
             linesKey = null;
         }
 
-        /// <summary>Green dots on the nature sources (size by weight) and a red or gold disc on the homes with little nature.</summary>
+        /// <summary>Green dots on the nature sources (size by weight) and an orange or yellow disc on the homes with little nature.</summary>
         public void ShowNature(IReadOnlyList<NatureSource> sources, IReadOnlyList<(NatureLot Lot, NatureBand Band)> homes,
             bool showSources, bool showHomes)
         {
@@ -156,13 +158,18 @@ namespace CityAdvisor.src.UI
             }
             if (showHomes)
             {
+                // SPEC v8.8.1: bigger and stronger, in alert colours: orange for little nature (Low), yellow for fair.
+                // A dark edge and a white ring keep them clear on grass, roofs and roads, also from far.
+                float radius = NatureLayer.HomeSize(natureZoom) / 2f;
+                float edge = 1.2f * natureZoom;
                 foreach ((NatureLot lot, NatureBand band) in homes)
                 {
-                    Color c = band == NatureBand.Low ? Palette.MapRed : Palette.MapGold;
-                    c.a = 0.85f;
+                    Color c = band == NatureBand.Low ? Palette.ChipWarning : Palette.MapGold;
+                    c.a = 0.95f;
                     Vector3 at = new(lot.X, lot.Y + NatureLift + 0.3f, lot.Z);
-                    b.Disc(at, HomeSize / 2f, Color.white, 16);
-                    b.Disc(at + (Vector3.up * 0.05f), (HomeSize / 2f) - 1f, c, 16);
+                    b.Disc(at, radius + edge, HomeEdge, 20);
+                    b.Disc(at + (Vector3.up * 0.03f), radius, Color.white, 20);
+                    b.Disc(at + (Vector3.up * 0.06f), radius - edge, c, 20);
                 }
             }
             nature.Set(b);
@@ -180,12 +187,14 @@ namespace CityAdvisor.src.UI
         /// <summary>The dots grow with the camera height: rebuilds them when the zoom step changes.</summary>
         private void FollowZoom(Camera cam)
         {
-            if (!natureOn || !natureShowSources || natureSources.Count == 0)
+            bool sources = natureShowSources && natureSources.Count > 0;
+            bool homes = natureShowHomes && natureHomes.Count > 0;
+            if (!natureOn || (!sources && !homes))
             {
                 return;
             }
 
-            float ground = natureSources[0].Y;
+            float ground = sources ? natureSources[0].Y : natureHomes[0].Lot.Y;
             float zoom = NatureLayer.ZoomScale(cam.transform.position.y - ground);
             if (!Mathf.Approximately(zoom, natureZoom))
             {
@@ -225,6 +234,52 @@ namespace CityAdvisor.src.UI
             healthKey = null;
         }
 
+        /// <summary>Width of the route of the chosen vehicle, in metres (SPEC v8.8: wider, so it reads beside the lines).</summary>
+        public const float RouteWidth = 5f;
+
+        /// <summary>Width of the white edge under the route, in metres.</summary>
+        public const float RouteEdgeWidth = 8f;
+
+        /// <summary>Opacity of the route of the chosen vehicle.</summary>
+        public const float RouteOpacity = 0.95f;
+
+        private string routeKey;
+
+        /// <summary>
+        /// The route of the chosen vehicle: a band in its category colour on a white edge, above the transit lines.
+        /// Rebuilt only when the key (route and colour) changes.
+        /// </summary>
+        public void ShowRoute(IReadOnlyList<MapPoint> points, Color categoryColour, string key)
+        {
+            if (points == null || points.Count < 2)
+            {
+                ClearRoute();
+                return;
+            }
+            if (key == routeKey && route.HasMesh)
+            {
+                return;
+            }
+
+            routeKey = key;
+            Color colour = categoryColour;
+            colour.a = RouteOpacity;
+            var b = new MeshBuilder();
+            b.Polyline(points, RouteEdgeWidth, new Color(1f, 1f, 1f, 0.85f), LineLift + 0.3f);
+            b.Polyline(points, RouteWidth, colour, LineLift + 0.4f);
+            MapPoint end = points[points.Count - 1];
+            Vector3 at = new(end.X, end.Y + StopLift + 0.4f, end.Z);
+            b.Disc(at, 7f, Color.white);
+            b.Disc(at + (Vector3.up * 0.05f), 5f, colour);
+            route.Set(b);
+        }
+
+        public void ClearRoute()
+        {
+            route.Clear();
+            routeKey = null;
+        }
+
         /// <summary>Draws the meshes for this frame. Call from LateUpdate.</summary>
         public void Draw(Camera cam)
         {
@@ -237,6 +292,7 @@ namespace CityAdvisor.src.UI
             nature.Draw(groundMat, cam);
             health.Draw(groundMat, cam);
             lines.Draw(groundMat, cam);
+            route.Draw(groundMat, cam);
         }
 
         private static Color ColourOf(TransitLine line, float alpha)

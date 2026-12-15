@@ -88,7 +88,35 @@ namespace CityAdvisor.src
         private PlanTexts planTexts;
         private CityReport report = Empty();
         private readonly HashSet<Category> filter = new();   // Chosen categories. Empty = all.
-        private int selectedLot = -1;
+        // What the bottom box shows (SPEC v8.5): one building or one problem card, never both.
+        private readonly PanelSelection selection = new();
+
+        /// <summary>The selected building; -1 when none. Setting it replaces a selected problem.</summary>
+        private int selectedLot
+        {
+            get => selection.Kind == SelectionKind.Building ? selection.Lot : -1;
+            set
+            {
+                if (value >= 0)
+                {
+                    selection.ChooseBuilding(value);
+                }
+                else if (selection.Kind == SelectionKind.Building)
+                {
+                    selection.Clear();
+                }
+            }
+        }
+
+        private bool routeShown;        // "Show route" of the vehicle card is on
+        private string routeShownKey;   // The route on the map now: path and fleet
+        private string routeLoggedKey;  // The last route written to Player.log ("Route: ...")
+        private float routeRetryAt;     // A route without points is read again after this time
+        private Vector3? destinationFocus;   // "Go to destination": the ring "Destination" on the end of the route (SPEC v8.8, 2)
+        private int destinationFocusPath = -1;   // The route of that ring: a new route takes the ring away
+        private string destinationKey;       // The route whose destination lot and name are known: path and its length
+        private int destinationLot = -1;     // The lot at the end of that route; -1 when none was found
+        private string destinationName;      // Its name or lot type; null when unknown
         private bool catchmentHidden;   // F6 off hides the service area; the next selection or F6 on shows it again
         private Advice activePlan;      // The advice whose proposal is open on the map, if any
 
@@ -159,6 +187,28 @@ namespace CityAdvisor.src
         bool IPanelHost.KeepsFilter => settings.keepFilter;
         IReadOnlyList<ServiceKind> IPanelHost.ChipKinds => VisibleChips();
         int IPanelHost.SelectedLot => selectedLot;
+        string IPanelHost.SelectedProblem => selection.Kind == SelectionKind.Problem ? selection.ProblemId : null;
+        bool IPanelHost.IconsShown => settings != null && settings.showMarkers;
+
+        void IPanelHost.ToggleIcons()
+        {
+            ToggleMarkers();   // The same as F6
+        }
+
+        void IPanelHost.SelectProblem(string adviceId)
+        {
+            ClosePlan();
+            ClearVehicle();
+            if (selection.Kind == SelectionKind.Problem && selection.ProblemId == adviceId)
+            {
+                selection.Clear();
+            }
+            else
+            {
+                selection.ChooseProblem(adviceId);
+            }
+            Redraw();
+        }
         ProblemTexts IPanelHost.Texts => texts;
         TextFormatter IPanelHost.Text => formatter;
         PlanTexts IPanelHost.Plans => planTexts;
@@ -349,7 +399,7 @@ namespace CityAdvisor.src
         public override void OnSceneReady()
         {
             cityReady = false;
-            selectedLot = -1;
+            selection.Clear();
             RestoreFilter();
             activePlan = null;
             catchmentHidden = false;
@@ -364,7 +414,7 @@ namespace CityAdvisor.src
             map.TooltipOf = BuildingTooltip;
             vehicleMarkers.Create(map, OnVehicleClicked);
             follow.Clear();
-            card.Create(map.CanvasRect, map.Font, ToggleFollow, ClearVehicle);
+            card.Create(map.CanvasRect, ToggleFollow, ClearVehicle, GoToDestination, ToggleRoute);
             overlay.Create();
             overlay.SetRingStrength(settings.ringOpacity);
             layers.Create();
@@ -413,7 +463,7 @@ namespace CityAdvisor.src
             positionCheck.Reset();   // A new city is checked again
             linesById = new Dictionary<int, TransitLine>();
             transitRules.Clear();
-            selectedLot = -1;
+            selection.Clear();
             RestoreFilter();
             activePlan = null;
             catchmentHidden = false;
@@ -534,7 +584,7 @@ namespace CityAdvisor.src
 
             // Escape or right click: first closes the open plan, then the vehicle card (its follow stops), then clears
             // the selection (its area and rings go with it).
-            if ((activePlan != null || follow.HasVehicle || selectedLot >= 0) && !busy && GameBusy.ClearRequested())
+            if ((activePlan != null || follow.HasVehicle || !selection.IsEmpty) && !busy && GameBusy.ClearRequested())
             {
                 if (activePlan != null)
                 {
@@ -604,7 +654,12 @@ namespace CityAdvisor.src
         /// open) is shown again and stays until the next change of the game tool state.</summary>
         public void TogglePanel()
         {
-            if (panel.IsOpen && panel.IsVisible) { panel.Close(); return; }
+            if (panel.IsOpen && panel.IsVisible)
+            {
+                ClearVehicle();   // The vehicle card and its follow close with the panel
+                panel.Close();
+                return;
+            }
             if (!cityReady)
             {
                 return;
@@ -651,6 +706,7 @@ namespace CityAdvisor.src
         {
             ClosePlan();   // The proposal belongs to the view it was opened in
             ClearVehicle();
+            selection.FilterChanged();   // SPEC v8.5: a new filter shows its summary, not an old choice
             if (!filter.Remove(category))
             {
                 _ = filter.Add(category);
@@ -667,6 +723,7 @@ namespace CityAdvisor.src
         {
             ClosePlan();
             ClearVehicle();
+            selection.FilterChanged();
             filter.Clear();
             settings.subTypes = new List<int>();
             Changed();
@@ -942,6 +999,7 @@ namespace CityAdvisor.src
                 fleetClock.Stop();
                 Count(ref readMs, ref readMaxMs, ref readCount);
                 fleetSummary = FleetSummary.Of(vehicles);
+                LogBuses();
                 CheckPositions();
                 follow.Update(vehicles);
                 RefreshCard();
@@ -967,8 +1025,13 @@ namespace CityAdvisor.src
             }
 
             // The detail shows the fleet row of the selected building: keep it current while it is open.
+            // With the vehicle list (SPEC v8.8, 6): also when a vehicle changes state, line, or speed by 10 km/h.
             string row = selectedLot >= 0 ? ((IPanelHost)this).FleetRow(selectedLot) : null;
-            if (row != shownFleetRow && Time.unscaledTime - lastFleetRefresh > 2f)
+            if (row != null)
+            {
+                row += "#" + FleetList.Key(((IPanelHost)this).VehicleList(selectedLot));
+            }
+            if (row != shownFleetRow && Time.unscaledTime - lastFleetRefresh > 3f)
             {
                 shownFleetRow = row;
                 lastFleetRefresh = Time.unscaledTime;
@@ -977,6 +1040,34 @@ namespace CityAdvisor.src
                     panel.Refresh();
                 }
             }
+        }
+
+        private string busesLogged;
+        private float busesLoggedAt = -100f;
+
+        /// <summary>
+        /// Player.log, at most every 30 s and only when it changed: up to 12 buses with their route, line and state
+        /// ("Buses: 2812 route=5 line=5 Moving ..."). A bus with line=- drives no line (it goes back to its depot).
+        /// </summary>
+        private void LogBuses()
+        {
+            List<VehicleSnapshot> buses = vehicles.Where(v => v.Kind == FleetKind.Bus && v.OnRoad).Take(12).ToList();
+            if (buses.Count == 0 || Time.unscaledTime - busesLoggedAt < 30f)
+            {
+                return;
+            }
+
+            string text = string.Join(" | ", buses.Select(v => v.AgentIndex + " route=" + v.PathIndex + " step=" + v.Step
+                + " line=" + (v.LineIndex >= 0 ? v.LineIndex.ToString(System.Globalization.CultureInfo.InvariantCulture) : "-") + " " + v.State));
+            string shape = string.Join(",", buses.Select(v => v.AgentIndex + ":" + v.LineIndex + ":" + v.State));
+            if (shape == busesLogged)
+            {
+                return;
+            }
+
+            busesLogged = shape;
+            busesLoggedAt = Time.unscaledTime;
+            LogWarning("Buses (lines " + string.Join(",", linesById.Keys) + "): " + text);
         }
 
         private float lastFleetRefresh = -100f;
@@ -1090,8 +1181,16 @@ namespace CityAdvisor.src
         private void OnVehicleClicked(VehicleSnapshot v)
         {
             ClosePlan();   // Another icon: the proposal ring goes away
+            bool other = !follow.Is(v);
             if (follow.Click(v))
             {
+                if (other)
+                {
+                    card.ResetPlace();   // A new vehicle: the card opens beside it, without its route
+                    routeShown = false;
+                    ClearRoute();
+                    ClearDestinationFocus();
+                }
                 RefreshCard();
             }
             else
@@ -1118,9 +1217,197 @@ namespace CityAdvisor.src
 
             follow.Clear();
             card.Hide();
+            routeShown = false;
+            ClearRoute();
+            ClearDestinationFocus();
         }
 
-        /// <summary>The card texts from the last read of the chosen vehicle.</summary>
+        /// <summary>Takes the ring "Destination" off the map.</summary>
+        private void ClearDestinationFocus()
+        {
+            if (!destinationFocus.HasValue)
+            {
+                return;
+            }
+
+            destinationFocus = null;
+            destinationFocusPath = -1;
+            if (focusId == null)
+            {
+                map.ClearFocus();
+            }
+        }
+
+        private void ClearRoute()
+        {
+            routeShownKey = null;
+            routeFrom = null;
+            layers.ClearRoute();
+        }
+
+        /// <summary>
+        /// "Go to destination": the camera goes to the end of the vehicle's route, and the ring "Destination" (the same
+        /// double ring as "Affected home") marks the building there (SPEC v8.8, 2). Without a building found, the ring is
+        /// on the end of the route. A follow stops first.
+        /// </summary>
+        private void GoToDestination()
+        {
+            if (!follow.HasVehicle)
+            {
+                return;
+            }
+
+            VehicleSnapshot v = follow.Last;
+            MapPoint? end = v.OnRoad ? FleetReader.DestinationOf(v.PathIndex) : null;
+            if (!end.HasValue)
+            {
+                return;
+            }
+
+            if (follow.Following)
+            {
+                follow.ToggleFollow();
+            }
+            UpdateDestination(v);
+            MapPoint at = (destinationLot >= 0 ? FleetReader.LotCentre(destinationLot) : null) ?? end.Value;
+            destinationFocus = new Vector3(at.X, at.Y + 8f, at.Z);
+            destinationFocusPath = v.PathIndex;
+            if (focusId == null)
+            {
+                ShowDestinationFocus();
+            }
+            GameServices.GoTo(at.X, at.Y, at.Z, panel.ScreenRect());
+            RefreshCard();
+        }
+
+        private void ShowDestinationFocus()
+        {
+            if (!destinationFocus.HasValue || uiHidden || inspectorOpen)
+            {
+                return;
+            }
+
+            map.SetFocus(new List<(Vector3 At, Color Colour)> { (destinationFocus.Value, Palette.ChipWarning) },
+                formatter.Get(TextKeys.CardDestination));
+        }
+
+        /// <summary>
+        /// The lot at the end of the vehicle's route and its name: the building name when it is one of the city's
+        /// service buildings, else the game's name of the lot type. Read again only when the route changes.
+        /// </summary>
+        private void UpdateDestination(VehicleSnapshot v)
+        {
+            Vector2Int[][] paths = TrafficManager.allPaths;
+            int length = paths != null && v.PathIndex >= 0 && v.PathIndex < paths.Length && paths[v.PathIndex] != null ? paths[v.PathIndex].Length : 0;
+            string key = v.PathIndex + ":" + length;
+            if (key == destinationKey)
+            {
+                return;
+            }
+
+            destinationKey = key;
+            destinationLot = length > 0 ? FleetReader.DestinationLotOf(v.PathIndex) : -1;
+            destinationName = null;
+            if (destinationLot < 0)
+            {
+                return;
+            }
+
+            BuildingReport building = report.Buildings.FirstOrDefault(b => b.Snapshot.LotIndex == destinationLot);
+            if (building != null)
+            {
+                destinationName = texts.BuildingName(building);
+                return;
+            }
+
+            string typeKey = FleetReader.LotTypeKey(destinationLot);
+            destinationName = !string.IsNullOrEmpty(typeKey) && new GameTextSource().TryGet(typeKey, out string type)
+                ? type
+                : formatter.Get(TextKeys.CardBuilding);
+        }
+
+        /// <summary>"Show route": draws or hides the route of the chosen vehicle.</summary>
+        private void ToggleRoute()
+        {
+            routeShown = !routeShown;
+            routeRetryAt = 0f;
+            if (!routeShown)
+            {
+                ClearRoute();
+            }
+            RefreshCard();
+        }
+
+        /// <summary>
+        /// The route of the chosen vehicle while "Show route" is on (SPEC v8.8.1): the part still ahead of it, from the
+        /// vehicle along allPaths[route] from its current step, in the category colour. Drawn again when the route or the
+        /// step changes, or when the vehicle has moved 15 m. Each new route goes to Player.log ("Route: ...") with its
+        /// start, end, the gap to the vehicle and how well it starts in the vehicle's direction.
+        /// </summary>
+        private void ShowVehicleRoute(VehicleSnapshot v)
+        {
+            if (!routeShown || v.PathIndex < 0 || !v.OnRoad || follow.Ended == FollowEnd.Gone)
+            {
+                if (routeShownKey != null)
+                {
+                    ClearRoute();
+                }
+                return;
+            }
+
+            MapPoint at = new(v.X, v.Y, v.Z);
+            string key = v.PathIndex + ":" + v.Step + ":" + v.Kind;
+            bool moved = !routeFrom.HasValue || routeFrom.Value.GroundDistance(at) > RouteRedrawMeters;
+            if ((key == routeShownKey && !moved) || Time.unscaledTime < routeRetryAt)
+            {
+                return;
+            }
+
+            List<MapPoint> points = FleetReader.RouteOf(v.PathIndex, v.Step, at, out string how);
+            string routeId = v.AgentIndex + ":" + v.PathIndex;
+            if (routeId != routeLoggedKey)
+            {
+                routeLoggedKey = routeId;
+                LogWarning("Route: agent " + v.AgentIndex + " " + v.Kind + " " + how + RouteCheck(v, at, points));
+            }
+            if (points.Count < 2)
+            {
+                routeShownKey = null;
+                routeFrom = null;
+                routeRetryAt = Time.unscaledTime + 2f;   // Read again soon: the game may not have the route yet
+                layers.ClearRoute();
+                return;
+            }
+
+            routeShownKey = key;
+            routeFrom = at;
+            layers.ShowRoute(points, Palette.ForCategory(FleetKinds.CategoryOf(v.Kind)), key + "@" + Mathf.RoundToInt(at.X) + "," + Mathf.RoundToInt(at.Z));
+        }
+
+        private const float RouteRedrawMeters = 15f;
+        private MapPoint? routeFrom;   // Where the vehicle was when its route was drawn
+
+        /// <summary>For Player.log: start, end, the gap from the vehicle to the route and its direction at the start.</summary>
+        private static string RouteCheck(VehicleSnapshot v, MapPoint at, List<MapPoint> points)
+        {
+            if (points.Count < 2)
+            {
+                return string.Empty;
+            }
+
+            System.Globalization.CultureInfo inv = System.Globalization.CultureInfo.InvariantCulture;
+            MapPoint start = points[1], end = points[points.Count - 1];
+            float? align = RouteTrim.Alignment(at, v.HeadingDeg, points);
+            string sense = !align.HasValue ? "unknown" : align.Value >= 0.5f ? "ahead" : align.Value > -0.5f ? "side" : "BEHIND";
+            return " vehicle=(" + at.X.ToString("0", inv) + "," + at.Z.ToString("0", inv) + ")"
+                + " start=(" + start.X.ToString("0", inv) + "," + start.Z.ToString("0", inv) + ")"
+                + " end=(" + end.X.ToString("0", inv) + "," + end.Z.ToString("0", inv) + ")"
+                + " gap=" + at.GroundDistance(start).ToString("0.0", inv) + " m"
+                + " left=" + RouteTrim.Length(points).ToString("0", inv) + " m"
+                + " heading=" + v.HeadingDeg.ToString("0", inv) + " dir=" + (align.HasValue ? align.Value.ToString("0.00", inv) : "-") + " (" + sense + ")";
+        }
+
+        /// <summary>The card from the last read of the chosen vehicle: game data only (SPEC v8.5, 1).</summary>
         private void RefreshCard()
         {
             if (!follow.HasVehicle || fleetTexts == null)
@@ -1130,10 +1417,50 @@ namespace CityAdvisor.src
 
             VehicleSnapshot v = follow.Last;
             BuildingReport owner = report.Buildings.FirstOrDefault(b => b.Snapshot.LotIndex == v.OwnerLot);
-            int number = v.LineIndex >= 0 && linesById.TryGetValue(v.LineIndex, out TransitLine line) ? line.Number : 0;
-            card.Set(fleetTexts.CardTitle(v, number), owner != null ? texts.BuildingName(owner) : string.Empty,
-                follow.Ended == FollowEnd.Gone ? string.Empty : fleetTexts.CardState(v), fleetTexts.CardNote(follow.Ended),
-                fleetTexts.FollowButton(follow.Following), follow.CanFollow, follow.Following);
+            TransitLine line = v.LineIndex >= 0 && linesById.TryGetValue(v.LineIndex, out TransitLine l) ? l : null;
+            bool gone = follow.Ended == FollowEnd.Gone;
+            // A parked vehicle keeps an old path index: it has no destination now.
+            MapPoint? end = gone || !v.OnRoad ? null : FleetReader.DestinationOf(v.PathIndex);
+            float? distance = end.HasValue ? new MapPoint(v.X, v.Y, v.Z).GroundDistance(end.Value) : (float?)null;
+            bool onLine = v.Kind == FleetKind.Bus && line != null;
+            if (end.HasValue && !onLine)
+            {
+                UpdateDestination(v);
+            }
+            if (destinationFocus.HasValue && (!end.HasValue || v.PathIndex != destinationFocusPath))
+            {
+                ClearDestinationFocus();   // The vehicle has another route now: the old ring would point to the wrong place
+            }
+            VehicleCardInput input = new()
+            {
+                Vehicle = v,
+                OwnerName = owner != null ? texts.BuildingName(owner) : string.Empty,
+                LineNumber = line?.Number ?? 0,
+                LineStats = line?.Stats,
+                DestinationMeters = distance,
+                DestinationName = end.HasValue && !onLine ? destinationName : null,
+                TrashPiles = v.Kind == FleetKind.Garbage ? ReadTrashPiles() : null,
+                WasteLoad = v.Kind == FleetKind.Garbage && MainInterface._ != null ? MainInterface._.wasteLoad : (float?)null,
+                OnDutyText = new GameTextSource().TryGet("agent_on_duty", out string duty) ? duty : null,
+            };
+            VehicleCardModel model = VehicleCardModel.Of(input, fleetTexts, formatter);
+            Color? lineColour = line != null ? new Color(line.R, line.G, line.B, 1f) : (Color?)null;
+            card.Set(model, GameServices.IconFor(FleetKinds.CategoryOf(v.Kind)), lineColour, fleetTexts.CardNote(follow.Ended),
+                fleetTexts.FollowButton(follow.Following), follow.CanFollow, follow.Following,
+                formatter.Get(TextKeys.CardGoDestination), formatter.Get(routeShown ? TextKeys.CardHideRoute : TextKeys.CardShowRoute), routeShown);
+            ShowVehicleRoute(v);
+        }
+
+        private static int? ReadTrashPiles()
+        {
+            try
+            {
+                return PowerWaterWaste.trashPileCount;
+            }
+            catch (Exception)
+            {
+                return null;
+            }
         }
 
         /// <summary>
@@ -1189,7 +1516,54 @@ namespace CityAdvisor.src
             {
                 row += fleetTexts.GameInUse(b.Snapshot.FleetInUse);
             }
+
+            // SPEC v8.5: the vehicles the staff can send out, floor(workers / workers per vehicle).
+            int? perVehicle = FleetStaffReader.WorkersPerVehicle(sample.Kind);
+            int staffed = perVehicle.HasValue ? FleetCapacity.Vehicles(b.Snapshot.Workers, perVehicle.Value) : 0;
+            if (staffed > 0)
+            {
+                row += formatter.Get(TextKeys.DetailFleetStaff, staffed, perVehicle.Value);
+            }
             return row;
+        }
+
+        IReadOnlyList<FleetListRow> IPanelHost.VehicleList(int lotIndex)
+        {
+            List<VehicleSnapshot> own = vehicles.Where(v => v.OwnerLot == lotIndex && v.Exists).ToList();
+            if (own.Count == 0)
+            {
+                return null;
+            }
+
+            return FleetList.Of(own,
+                v => v.LineIndex >= 0 && linesById.TryGetValue(v.LineIndex, out TransitLine l) ? l.Number : 0,
+                v =>
+                {
+                    MapPoint? end = v.OnRoad ? FleetReader.DestinationOf(v.PathIndex) : null;
+                    return end.HasValue ? new MapPoint(v.X, v.Y, v.Z).GroundDistance(end.Value) : (float?)null;
+                },
+                formatter);
+        }
+
+        /// <summary>A row of the vehicle list: the camera goes to the vehicle and its card opens (as a click on its icon).</summary>
+        void IPanelHost.OpenVehicle(int agentIndex)
+        {
+            VehicleSnapshot v = vehicles.FirstOrDefault(x => x.AgentIndex == agentIndex && x.Exists);
+            if (!v.Exists)
+            {
+                return;
+            }
+
+            settings.showMarkers = true;
+            uiHidden = false;
+            map.SetHidden(false);
+            if (!follow.Is(v))
+            {
+                OnVehicleClicked(v);
+            }
+            GameServices.GoTo(v.X, v.Y, v.Z, panel.ScreenRect());
+            lastVehicles = -100f;   // Read at once, so the icon comes with the camera
+            Redraw();
         }
 
         /// <summary>"Show vehicles": the camera goes to the moving vehicle of the building nearest to it, and they grow for 5 s.</summary>
@@ -1314,10 +1688,6 @@ namespace CityAdvisor.src
             history.Fill(snapshots);
             fleetIdle.Fill(snapshots);
             report = analyzer.Analyze(snapshots, city, reader.ReadLotNeeds());
-            if (selectedLot >= 0 && !report.Buildings.Any(b => b.Snapshot.LotIndex == selectedLot))
-            {
-                selectedLot = -1;
-            }
             CitySnapshot snapshot = new(report, city, GameAdvice.Read());
             transitLines = ReadTransit();
             linesById = transitLines.GroupBy(l => l.Id).ToDictionary(g => g.Key, g => g.First());
@@ -1335,6 +1705,19 @@ namespace CityAdvisor.src
                 // The open proposal follows the new numbers. When it is no longer good advice, it closes.
                 activePlan = advice.FirstOrDefault(a => a.Id == activePlan.Id && a.Plan != null);
             }
+            ValidateSelection();
+        }
+
+        /// <summary>
+        /// The bottom box shows only what the view has (SPEC v8.5): a building that is gone or of a hidden category,
+        /// or a problem card that is no longer on the list, is not kept.
+        /// </summary>
+        private void ValidateSelection()
+        {
+            ViewFilter view = CurrentView();
+            Dictionary<int, BuildingReport> byLot = report.Buildings.GroupBy(b => b.Snapshot.LotIndex).ToDictionary(g => g.Key, g => g.First());
+            _ = selection.Validate(filter, lot => byLot.TryGetValue(lot, out BuildingReport b) ? b.Snapshot.Category : (Category?)null,
+                view.Cards(advice).Select(a => a.Id));
         }
 
         /// <summary>The lines of every transit mode. A source that fails gives no lines; the others still do.</summary>
@@ -1375,7 +1758,7 @@ namespace CityAdvisor.src
 
         private void ClearSelection()
         {
-            selectedLot = -1;
+            selection.Clear();
             Redraw();
         }
 
@@ -1555,6 +1938,7 @@ namespace CityAdvisor.src
             {
                 focusId = null;
                 map.ClearFocus();
+                ShowDestinationFocus();
                 return;
             }
 

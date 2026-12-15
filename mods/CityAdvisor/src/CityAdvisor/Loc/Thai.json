@@ -766,7 +766,7 @@
     },
     {
       "key": "cityadvisor.panel.keepFilter",
-      "text": "คงไว้บนแผนที่"
+      "text": "คงตัวกรอง"
     },
     {
       "key": "cityadvisor.panel.keepFilterTooltip",
@@ -1347,6 +1347,174 @@
     {
       "key": "cityadvisor.fleet.endGone",
       "text": "ไม่อยู่บนแผนที่แล้ว: หยุดติดตาม"
+    },
+    {
+      "key": "cityadvisor.advice.note.networkNeed",
+      "text": "เพิ่มความจุประมาณ {0} (การใช้ × 1.15 - ความจุ)"
+    },
+    {
+      "key": "cityadvisor.advice.networksFirst.title",
+      "text": "สร้างระบบสาธารณูปโภคก่อน"
+    },
+    {
+      "key": "cityadvisor.advice.networksFirst.cause",
+      "text": "เมืองมีบ้านแล้ว แต่ยังไม่มีอาคารสำหรับ: {0}"
+    },
+    {
+      "key": "cityadvisor.advice.networksFirst.fix",
+      "text": "สร้างน้ำประปา ไฟฟ้า และที่ฝังกลบขยะก่อน บริการอื่นค่อยสร้างเมื่อประชากรเพิ่มขึ้น"
+    },
+    {
+      "key": "cityadvisor.advice.fix.replace",
+      "text": "แทนที่ {3}: รื้ออาคารเล็กแล้วสร้างอาคาร {7} บล็อก ปุ่มแผนจะแสดงตำแหน่ง"
+    },
+    {
+      "key": "cityadvisor.card.chipOnRoad",
+      "text": "กำลังวิ่ง"
+    },
+    {
+      "key": "cityadvisor.card.chipStopped",
+      "text": "หยุดอยู่ในการจราจร"
+    },
+    {
+      "key": "cityadvisor.card.chipAtStop",
+      "text": "ที่ป้ายจอด"
+    },
+    {
+      "key": "cityadvisor.card.chipParked",
+      "text": "จอดอยู่"
+    },
+    {
+      "key": "cityadvisor.card.owner",
+      "text": "เจ้าของ"
+    },
+    {
+      "key": "cityadvisor.card.status",
+      "text": "สถานะ"
+    },
+    {
+      "key": "cityadvisor.card.onDuty",
+      "text": "ปฏิบัติงาน"
+    },
+    {
+      "key": "cityadvisor.card.speed",
+      "text": "ความเร็ว"
+    },
+    {
+      "key": "cityadvisor.card.kmh",
+      "text": "{0} km/h"
+    },
+    {
+      "key": "cityadvisor.card.line",
+      "text": "สาย"
+    },
+    {
+      "key": "cityadvisor.card.returning",
+      "text": "กำลังกลับอู่"
+    },
+    {
+      "key": "cityadvisor.card.lineRiders",
+      "text": "ผู้โดยสารของสาย"
+    },
+    {
+      "key": "cityadvisor.card.perBus",
+      "text": "ผู้โดยสารต่อคัน"
+    },
+    {
+      "key": "cityadvisor.card.perBusValue",
+      "text": "ประมาณ {0} คนต่อคัน (ค่าเฉลี่ยของสาย)"
+    },
+    {
+      "key": "cityadvisor.card.busesOnLine",
+      "text": "รถบัสในสาย {0}/{1}"
+    },
+    {
+      "key": "cityadvisor.card.lineSpeed",
+      "text": "ความเร็วของสาย"
+    },
+    {
+      "key": "cityadvisor.card.percent",
+      "text": "{0} %"
+    },
+    {
+      "key": "cityadvisor.card.destination",
+      "text": "ปลายทาง"
+    },
+    {
+      "key": "cityadvisor.card.distance",
+      "text": "ห่าง {0} ม."
+    },
+    {
+      "key": "cityadvisor.card.goDestination",
+      "text": "ไปยังปลายทาง"
+    },
+    {
+      "key": "cityadvisor.card.showRoute",
+      "text": "แสดงเส้นทาง"
+    },
+    {
+      "key": "cityadvisor.card.hideRoute",
+      "text": "ซ่อนเส้นทาง"
+    },
+    {
+      "key": "cityadvisor.card.trashPiles",
+      "text": "กองขยะในเมือง"
+    },
+    {
+      "key": "cityadvisor.card.wasteLoad",
+      "text": "ภาระของระบบขยะ"
+    },
+    {
+      "key": "cityadvisor.detail.fleetStaff",
+      "text": " · บุคลากรพอสำหรับ {0} คัน (1 คันต่อ {1} คน)"
+    },
+    {
+      "key": "cityadvisor.card.building",
+      "text": "อาคาร"
+    },
+    {
+      "key": "cityadvisor.fleetList.title",
+      "text": "ยานพาหนะบนถนน ({0})"
+    },
+    {
+      "key": "cityadvisor.fleetList.none",
+      "text": "ไม่มีบนถนนตอนนี้"
+    },
+    {
+      "key": "cityadvisor.fleetList.destination",
+      "text": "ปลายทางอีก {0} ม."
+    },
+    {
+      "key": "cityadvisor.fleetList.more",
+      "text": "และอีก {0}"
+    },
+    {
+      "key": "cityadvisor.panel.icons",
+      "text": "แสดง/ซ่อน (F6)"
+    },
+    {
+      "key": "cityadvisor.panel.iconsTooltip",
+      "text": "แสดงหรือซ่อนไอคอนบนแผนที่ (F6)"
+    },
+    {
+      "key": "cityadvisor.panel.headerBuildings",
+      "text": "อาคาร {0}"
+    },
+    {
+      "key": "cityadvisor.panel.headerCritical",
+      "text": "วิกฤต {0}"
+    },
+    {
+      "key": "cityadvisor.panel.headerWarning",
+      "text": "เตือน {0}"
+    },
+    {
+      "key": "cityadvisor.panel.headerWatch",
+      "text": "เฝ้าดู {0}"
+    },
+    {
+      "key": "cityadvisor.panel.noServices",
+      "text": "ยังไม่มีบริการสาธารณะ"
     }
   ]
 }

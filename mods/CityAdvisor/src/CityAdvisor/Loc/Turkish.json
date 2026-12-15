@@ -766,7 +766,7 @@
     },
     {
       "key": "cityadvisor.panel.keepFilter",
-      "text": "Haritada tut"
+      "text": "Filtreyi koru"
     },
     {
       "key": "cityadvisor.panel.keepFilterTooltip",
@@ -1347,6 +1347,174 @@
     {
       "key": "cityadvisor.fleet.endGone",
       "text": "Artık haritada değil: takip durdu"
+    },
+    {
+      "key": "cityadvisor.advice.note.networkNeed",
+      "text": "Yaklaşık {0} kapasite ekleyin (kullanım × 1,15 - kapasite)."
+    },
+    {
+      "key": "cityadvisor.advice.networksFirst.title",
+      "text": "Önce şebekeleri kurun"
+    },
+    {
+      "key": "cityadvisor.advice.networksFirst.cause",
+      "text": "Şehirde konutlar var ama şunlar için bina yok: {0}."
+    },
+    {
+      "key": "cityadvisor.advice.networksFirst.fix",
+      "text": "Önce su, elektrik ve bir çöplük kurun. Diğer hizmetler nüfus artınca gelir."
+    },
+    {
+      "key": "cityadvisor.advice.fix.replace",
+      "text": "{3} binasını değiştirin: küçük binayı yıkın, sonra {7} bloklu bir bina kurun. Plan düğmesi yeri gösterir."
+    },
+    {
+      "key": "cityadvisor.card.chipOnRoad",
+      "text": "Yolda"
+    },
+    {
+      "key": "cityadvisor.card.chipStopped",
+      "text": "Trafikte duruyor"
+    },
+    {
+      "key": "cityadvisor.card.chipAtStop",
+      "text": "Durakta"
+    },
+    {
+      "key": "cityadvisor.card.chipParked",
+      "text": "Park halinde"
+    },
+    {
+      "key": "cityadvisor.card.owner",
+      "text": "Sahibi"
+    },
+    {
+      "key": "cityadvisor.card.status",
+      "text": "Durum"
+    },
+    {
+      "key": "cityadvisor.card.onDuty",
+      "text": "Görevde"
+    },
+    {
+      "key": "cityadvisor.card.speed",
+      "text": "Hız"
+    },
+    {
+      "key": "cityadvisor.card.kmh",
+      "text": "{0} km/h"
+    },
+    {
+      "key": "cityadvisor.card.line",
+      "text": "Hat"
+    },
+    {
+      "key": "cityadvisor.card.returning",
+      "text": "Garaja dönüyor"
+    },
+    {
+      "key": "cityadvisor.card.lineRiders",
+      "text": "Hat yolcuları"
+    },
+    {
+      "key": "cityadvisor.card.perBus",
+      "text": "Otobüs başına yolcu"
+    },
+    {
+      "key": "cityadvisor.card.perBusValue",
+      "text": "Otobüs başına ≈ {0} (hat ortalaması)"
+    },
+    {
+      "key": "cityadvisor.card.busesOnLine",
+      "text": "Hattaki otobüsler {0}/{1}"
+    },
+    {
+      "key": "cityadvisor.card.lineSpeed",
+      "text": "Hat hızı"
+    },
+    {
+      "key": "cityadvisor.card.percent",
+      "text": "{0} %"
+    },
+    {
+      "key": "cityadvisor.card.destination",
+      "text": "Varış noktası"
+    },
+    {
+      "key": "cityadvisor.card.distance",
+      "text": "{0} m uzakta"
+    },
+    {
+      "key": "cityadvisor.card.goDestination",
+      "text": "Varışa git"
+    },
+    {
+      "key": "cityadvisor.card.showRoute",
+      "text": "Rotayı göster"
+    },
+    {
+      "key": "cityadvisor.card.hideRoute",
+      "text": "Rotayı gizle"
+    },
+    {
+      "key": "cityadvisor.card.trashPiles",
+      "text": "Şehirdeki çöp yığınları"
+    },
+    {
+      "key": "cityadvisor.card.wasteLoad",
+      "text": "Atık şebekesi yükü"
+    },
+    {
+      "key": "cityadvisor.detail.fleetStaff",
+      "text": " · {0} araçlık personel ({1} çalışana 1)"
+    },
+    {
+      "key": "cityadvisor.card.building",
+      "text": "Bina"
+    },
+    {
+      "key": "cityadvisor.fleetList.title",
+      "text": "Yoldaki araçlar ({0})"
+    },
+    {
+      "key": "cityadvisor.fleetList.none",
+      "text": "Şu an yolda araç yok"
+    },
+    {
+      "key": "cityadvisor.fleetList.destination",
+      "text": "hedef {0} m"
+    },
+    {
+      "key": "cityadvisor.fleetList.more",
+      "text": "ve {0} tane daha"
+    },
+    {
+      "key": "cityadvisor.panel.icons",
+      "text": "Göster/Gizle (F6)"
+    },
+    {
+      "key": "cityadvisor.panel.iconsTooltip",
+      "text": "Harita simgelerini göster veya gizle (F6)"
+    },
+    {
+      "key": "cityadvisor.panel.headerBuildings",
+      "text": "Binalar {0}"
+    },
+    {
+      "key": "cityadvisor.panel.headerCritical",
+      "text": "Kritik {0}"
+    },
+    {
+      "key": "cityadvisor.panel.headerWarning",
+      "text": "Uyarı {0}"
+    },
+    {
+      "key": "cityadvisor.panel.headerWatch",
+      "text": "İzle {0}"
+    },
+    {
+      "key": "cityadvisor.panel.noServices",
+      "text": "Henüz kamu hizmeti yok"
     }
   ]
 }

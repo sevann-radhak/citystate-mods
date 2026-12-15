@@ -101,12 +101,23 @@ namespace CityAdvisor.src.Game.Fleet
                         continue;
                     }
 
-                    int line = kind.Value == FleetKind.Bus && busLines != null && busLines.Contains(agent.pathIndex) ? agent.pathIndex : -1;
+                    // TrafficAgent.pathIndex is the step along the route, not the route: the route is allPaths[workPathIndex]
+                    // while goingToWork, else allPaths[homePathIndex] (TrafficAgent.GetNode, Census.DrawPath). A bus on a
+                    // line has the line id in both (TrafficManager.ManageBusLines).
+                    int route = RouteIdOf(agent);
+                    int line = kind.Value == FleetKind.Bus && busLines != null && busLines.Contains(route) ? route : -1;
                     float heading = agent.rotation.eulerAngles.y;
-                    result.Add(new VehicleSnapshot(index, kind.Value, lotIndex, p.x, p.y, p.z, heading, StateOf(agent.state), agent.speed, line));
+                    VehicleState state = VehicleStates.Map((byte)agent.state, route, agent.speed);
+                    result.Add(new VehicleSnapshot(index, kind.Value, lotIndex, p.x, p.y, p.z, heading, state, agent.speed, line, route, agent.pathIndex));
                 }
             }
             return result;
+        }
+
+        /// <summary>The allPaths index of the route an agent drives now, as TrafficAgent.GetNode reads it.</summary>
+        private static int RouteIdOf(TrafficAgent agent)
+        {
+            return agent.goingToWork ? agent.workPathIndex : agent.homePathIndex;
         }
 
         /// <summary>One agent, for the log of the position check: its speed values.</summary>
@@ -121,7 +132,7 @@ namespace CityAdvisor.src.Game.Fleet
             TrafficAgent a = agents[index];
             System.Globalization.CultureInfo inv = System.Globalization.CultureInfo.InvariantCulture;
             return "type=" + a.agentTypeIndex + " state=" + a.state + " allAgentsIndex=" + a.allAgentsIndex + " speed=" + a.speed.ToString("0.00", inv)
-                + " maxSpeed=" + a.maxSpeed.ToString("0.00", inv) + " path=" + a.pathIndex;
+                + " maxSpeed=" + a.maxSpeed.ToString("0.00", inv) + " route=" + RouteIdOf(a) + " step=" + a.pathIndex;
         }
 
         /// <summary>The roads as polylines on their centre lines, for the position check. Read once.</summary>
@@ -161,26 +172,265 @@ namespace CityAdvisor.src.Game.Fleet
         }
 
         /// <summary>
-        /// Parked, Empty, Outdated and Local are off the road. On the road: Active, AtRedLight, WaitingAtStop,
-        /// AtTransitStop, RoadsidePause and RidingTransit.
+        /// The part of a vehicle's route still ahead of it (SPEC v8.8.1): from the vehicle, along the step it drives now
+        /// (node <paramref name="step"/> - 1 to node <paramref name="step"/>), then the next steps to the end, in the
+        /// order of allPaths[<paramref name="route"/>]. Each step is the game's curve (TrafficNetwork.GetBezierToOtherEnd
+        /// (next, this), as Census.DrawPath); a step without one is a straight line between its node places.
+        /// <paramref name="how"/> says what was used, for Player.log. Empty when the route is unknown.
         /// </summary>
-        private static VehicleState StateOf(AgentState state)
+        public static List<MapPoint> RouteOf(int route, int step, MapPoint vehicle, out string how)
         {
-            switch (state)
+            Vector2Int[][] paths = TrafficManager.allPaths;
+            if (paths == null || route < 0 || route >= paths.Length || paths[route] == null || paths[route].Length < 2)
             {
-                case AgentState.Parked:
-                case AgentState.Empty:
-                case AgentState.Outdated:
-                case AgentState.Local:
-                    return VehicleState.Parked;
-                case AgentState.AtTransitStop:
-                case AgentState.WaitingAtStop:
-                    return VehicleState.AtStop;
-                case AgentState.AtRedLight:
-                case AgentState.RoadsidePause:
-                    return VehicleState.Waiting;
-                default:
-                    return VehicleState.Moving;
+                how = "no path";
+                return new List<MapPoint>();
+            }
+
+            Vector2Int[] path = paths[route];
+            int first = Mathf.Clamp(step, 1, path.Length - 1);
+            TrafficNetwork network = TrafficNetwork._;
+            int curves = 0, straight = 0, missing = 0;
+            string error = null;
+            List<MapPoint> current = new(), rest = new();
+            for (int i = first - 1; i < path.Length - 1; i++)
+            {
+                List<MapPoint> into = i == first - 1 ? current : rest;
+                bool done = false;
+                if (network != null)
+                {
+                    try
+                    {
+                        BezierPath bezier = network.GetBezierToOtherEnd(path[i + 1], path[i]);
+                        float length = Utils.RoughBezierLength2D(bezier.p0, bezier.p1, bezier.p2, bezier.p3);
+                        if (length >= 0.01f && Valid(bezier.p0) && Valid(bezier.p3))
+                        {
+                            int steps = Mathf.Clamp(Mathf.CeilToInt(length / RouteStepMeters), 2, 64);
+                            for (int k = 0; k <= steps; k++)
+                            {
+                                Add(into, Utils.GetPositionAlongBezierCurve(bezier.p0, bezier.p1, bezier.p2, bezier.p3, k / (float)steps));
+                            }
+                            curves++;
+                            done = true;
+                        }
+                    }
+                    catch (Exception e)
+                    {
+                        error ??= e.GetType().Name + ": " + e.Message;
+                    }
+                }
+                if (!done)
+                {
+                    bool a = NodePlace(path[i], out Vector3 from), b = NodePlace(path[i + 1], out Vector3 to);
+                    if (a)
+                    {
+                        Add(into, from);
+                    }
+                    if (b)
+                    {
+                        Add(into, to);
+                    }
+                    if (a && b)
+                    {
+                        straight++;
+                    }
+                    else
+                    {
+                        missing++;
+                    }
+                }
+            }
+
+            List<MapPoint> points = RouteTrim.FromVehicle(vehicle, current, rest);
+            how = "route=" + route + " step=" + step + "/" + path.Length + " curves=" + curves + " straight=" + straight + " missing=" + missing
+                + " points=" + points.Count + (error != null ? " error=" + error : string.Empty);
+            return points;
+        }
+
+        private const float RouteStepMeters = 8f;
+
+        private static bool Valid(Vector3 p)
+        {
+            return VehiclePositionCheck.IsValidPosition(p.x, p.y, p.z);
+        }
+
+        private static bool NodePlace(Vector2Int data, out Vector3 at)
+        {
+            at = default;
+            try
+            {
+                TrafficNode node = RoadManager.TrafficNode(data);
+                if (!node.exists || !Valid(node.position))
+                {
+                    return false;
+                }
+
+                at = node.position;
+                return true;
+            }
+            catch (Exception)
+            {
+                return false;
+            }
+        }
+
+        /// <summary>Adds a point, but not one on the last point (less than 0.5 m away).</summary>
+        private static void Add(List<MapPoint> points, Vector3 p)
+        {
+            if (points.Count > 0)
+            {
+                MapPoint last = points[points.Count - 1];
+                float dx = last.X - p.x, dz = last.Z - p.z;
+                if ((dx * dx) + (dz * dz) < 0.25f)
+                {
+                    return;
+                }
+            }
+            points.Add(new MapPoint(p.x, p.y, p.z));
+        }
+
+        /// <summary>Most metres between the end of a route and the entrance of the lot it goes to.</summary>
+        public const float DestinationLotMeters = 80f;
+
+        /// <summary>
+        /// The lot at the end of a vehicle's route. The game gives no lot for the route, so the mod looks for it: the
+        /// lots that enter from the road of the last node (LotData.accessAllRoadsIndex), and of them the one whose
+        /// entrance (accessSplinePercent on that road) is nearest to the node. Without one there, the lot with the
+        /// nearest centre within <see cref="DestinationLotMeters"/>. -1 when none is found.
+        /// </summary>
+        public static int DestinationLotOf(int pathIndex)
+        {
+            Vector2Int[][] paths = TrafficManager.allPaths;
+            LotUnit[] lots = LotManager.lots;
+            if (lots == null || paths == null || pathIndex < 0 || pathIndex >= paths.Length || paths[pathIndex] == null || paths[pathIndex].Length == 0)
+            {
+                return -1;
+            }
+
+            try
+            {
+                Vector2Int[] path = paths[pathIndex];
+                TrafficNode node = RoadManager.TrafficNode(path[path.Length - 1]);
+                if (!node.exists)
+                {
+                    return -1;
+                }
+
+                Vector3 at = node.position;
+                int road = node.allRoadsIndex;
+                SplineComputer[] roads = RoadManager.allRoads;
+                SplineComputer spline = roads != null && road >= 0 && road < roads.Length ? roads[road] : null;
+                bool hasCurve = false;
+                Vector3 p0 = default, p1 = default, p2 = default, p3 = default;
+                if (spline != null)
+                {
+                    Utils.SplineToBezierPoints(spline, out p0, out p1, out p2, out p3);
+                    hasCurve = true;
+                }
+
+                int best = -1, nearest = -1;
+                float bestSqr = DestinationLotMeters * DestinationLotMeters, nearestSqr = bestSqr;
+                for (int i = 0; i < lots.Length; i++)
+                {
+                    LotUnit lu = lots[i];
+                    if (lu?.data == null)
+                    {
+                        continue;
+                    }
+
+                    Vector3 centre = lu.data.center;
+                    float d = Sqr2D(centre, at);
+                    if (d < nearestSqr)
+                    {
+                        nearestSqr = d;
+                        nearest = i;
+                    }
+                    if (lu.data.accessAllRoadsIndex == road)
+                    {
+                        Vector3 entrance = hasCurve
+                            ? Utils.GetPositionAlongBezierCurve(p0, p1, p2, p3, Mathf.Clamp01(lu.data.accessSplinePercent))
+                            : centre;
+                        float e = Sqr2D(entrance, at);
+                        if (e < bestSqr)
+                        {
+                            bestSqr = e;
+                            best = i;
+                        }
+                    }
+                }
+                return best >= 0 ? best : nearest;
+            }
+            catch (Exception)
+            {
+                return -1;
+            }
+        }
+
+        /// <summary>The game's text key of the lot's type (EstateUtils.GetEstateLocKey). Null when unknown.</summary>
+        public static string LotTypeKey(int lotIndex)
+        {
+            LotUnit lu = GameServices.LotAt(lotIndex);
+            if (lu?.data == null)
+            {
+                return null;
+            }
+
+            try
+            {
+                return EstateUtils.GetEstateLocKey(lu);
+            }
+            catch (Exception)
+            {
+                return null;
+            }
+        }
+
+        /// <summary>The centre of a lot. Null when the lot is gone.</summary>
+        public static MapPoint? LotCentre(int lotIndex)
+        {
+            LotUnit lu = GameServices.LotAt(lotIndex);
+            if (lu?.data == null)
+            {
+                return null;
+            }
+
+            Vector3 c = lu.data.center;
+            return Valid(c) ? new MapPoint(c.x, c.y, c.z) : (MapPoint?)null;
+        }
+
+        private static float Sqr2D(Vector3 a, Vector3 b)
+        {
+            float dx = a.x - b.x, dz = a.z - b.z;
+            return (dx * dx) + (dz * dz);
+        }
+
+        /// <summary>
+        /// The end of a vehicle's route: the last node of allPaths[pathIndex], placed with RoadManager.TrafficNode.
+        /// Null when the route is null or empty, or the node does not exist.
+        /// </summary>
+        public static MapPoint? DestinationOf(int pathIndex)
+        {
+            Vector2Int[][] paths = TrafficManager.allPaths;
+            if (paths == null || pathIndex < 0 || pathIndex >= paths.Length || paths[pathIndex] == null || paths[pathIndex].Length == 0)
+            {
+                return null;
+            }
+
+            try
+            {
+                Vector2Int[] path = paths[pathIndex];
+                TrafficNode node = RoadManager.TrafficNode(path[path.Length - 1]);
+                if (!node.exists)
+                {
+                    return null;
+                }
+
+                Vector3 p = node.position;
+                return VehiclePositionCheck.IsValidPosition(p.x, p.y, p.z) ? new MapPoint(p.x, p.y, p.z) : (MapPoint?)null;
+            }
+            catch (Exception)
+            {
+                return null;
             }
         }
 

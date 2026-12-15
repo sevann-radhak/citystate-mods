@@ -134,7 +134,7 @@ namespace CityAdvisor.src.Game.Transit
         }
 
         /// <summary>The route as the game draws it (TransitTool.BuildLinePoints).</summary>
-        private static List<MapPoint> LinePoints(Vector2Int[] path)
+        public static List<MapPoint> LinePoints(Vector2Int[] path)
         {
             List<MapPoint> points = new();
             TrafficNetwork network = TrafficNetwork._;

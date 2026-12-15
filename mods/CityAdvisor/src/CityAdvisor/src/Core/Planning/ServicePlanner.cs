@@ -26,6 +26,9 @@ namespace CityAdvisor.src.Core.Planning
 
         /// <summary>One new building, checked against the game's alerts.</summary>
         Build,
+
+        /// <summary>A new building that takes the place of a small full one beside it (SPEC v8.5): demolish, then build.</summary>
+        Replace,
     }
 
     /// <summary>The decision for one service type: one action, and at most one new building.</summary>
@@ -128,9 +131,12 @@ namespace CityAdvisor.src.Core.Planning
                         blocks * numbers.BlockCapacity, numbers.BlockCapacity);
                     if (result == ForecastResult.Safe)
                     {
+                        // SPEC v8.5, 5: a small full building beside the new site is replaced, not kept beside it.
+                        BuildingReport small = ReplaceTarget(balance, site, blocks * numbers.BlockCapacity);
                         return new ServiceDecision
                         {
-                            Action = ServiceAction.Build,
+                            Action = small != null ? ServiceAction.Replace : ServiceAction.Build,
+                            Target = small,
                             Site = site,
                             Building = BuildingAdvisor.Plan(needed, blocks, numbers, totalServiceCost),
                             Understaffed = understaffed,
@@ -153,6 +159,27 @@ namespace CityAdvisor.src.Core.Planning
                 Target = target,
                 Understaffed = understaffed,
             };
+        }
+
+        /// <summary>Distance in metres within which a full building counts as "beside" the new site.</summary>
+        public const float ReplaceRadius = 400f;
+
+        /// <summary>Most blocks of a building that is replaced instead of kept.</summary>
+        public const int ReplaceMaxBlocks = 2;
+
+        /// <summary>
+        /// The full building to replace: within <see cref="ReplaceRadius"/> of the site, with at most
+        /// <see cref="ReplaceMaxBlocks"/> blocks, and the new size at least 2 × its capacity. Null when none.
+        /// </summary>
+        public static BuildingReport ReplaceTarget(CapacityBalance balance, SitePlan site, float newCapacity)
+        {
+            return Full(balance)
+                .Where(b => b.Snapshot.Floors > 0 && b.Snapshot.Floors <= ReplaceMaxBlocks
+                    && b.Snapshot.ExpectedCapacity > 0f
+                    && newCapacity >= 2f * b.Snapshot.ExpectedCapacity
+                    && Distance2(b, site) <= ReplaceRadius * ReplaceRadius)
+                .OrderBy(b => Distance2(b, site))
+                .FirstOrDefault();
         }
 
         private static IEnumerable<BuildingReport> Full(CapacityBalance balance)

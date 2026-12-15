@@ -766,7 +766,7 @@
     },
     {
       "key": "cityadvisor.panel.keepFilter",
-      "text": "地図に表示し続ける"
+      "text": "フィルター保持"
     },
     {
       "key": "cityadvisor.panel.keepFilterTooltip",
@@ -1347,6 +1347,174 @@
     {
       "key": "cityadvisor.fleet.endGone",
       "text": "マップから消えました：追従を停止しました"
+    },
+    {
+      "key": "cityadvisor.advice.note.networkNeed",
+      "text": "約 {0} の容量を追加してください（使用量 × 1.15 - 容量）。"
+    },
+    {
+      "key": "cityadvisor.advice.networksFirst.title",
+      "text": "まずインフラを建設"
+    },
+    {
+      "key": "cityadvisor.advice.networksFirst.cause",
+      "text": "住宅はありますが、次の施設がありません: {0}。"
+    },
+    {
+      "key": "cityadvisor.advice.networksFirst.fix",
+      "text": "まず水道、電力、埋立地を建設してください。他のサービスは人口が増えてからで十分です。"
+    },
+    {
+      "key": "cityadvisor.advice.fix.replace",
+      "text": "{3} を置き換え: 小さな建物を解体し、{7} ブロックの建物を建設してください。「計画」ボタンで場所を表示します。"
+    },
+    {
+      "key": "cityadvisor.card.chipOnRoad",
+      "text": "走行中"
+    },
+    {
+      "key": "cityadvisor.card.chipStopped",
+      "text": "渋滞で停止中"
+    },
+    {
+      "key": "cityadvisor.card.chipAtStop",
+      "text": "停留所"
+    },
+    {
+      "key": "cityadvisor.card.chipParked",
+      "text": "駐車中"
+    },
+    {
+      "key": "cityadvisor.card.owner",
+      "text": "所属"
+    },
+    {
+      "key": "cityadvisor.card.status",
+      "text": "状態"
+    },
+    {
+      "key": "cityadvisor.card.onDuty",
+      "text": "勤務中"
+    },
+    {
+      "key": "cityadvisor.card.speed",
+      "text": "速度"
+    },
+    {
+      "key": "cityadvisor.card.kmh",
+      "text": "{0} km/h"
+    },
+    {
+      "key": "cityadvisor.card.line",
+      "text": "路線"
+    },
+    {
+      "key": "cityadvisor.card.returning",
+      "text": "車庫へ戻り中"
+    },
+    {
+      "key": "cityadvisor.card.lineRiders",
+      "text": "路線の利用者"
+    },
+    {
+      "key": "cityadvisor.card.perBus",
+      "text": "バス1台あたり"
+    },
+    {
+      "key": "cityadvisor.card.perBusValue",
+      "text": "1台あたり約 {0} 人（路線平均）"
+    },
+    {
+      "key": "cityadvisor.card.busesOnLine",
+      "text": "路線のバス {0}/{1}"
+    },
+    {
+      "key": "cityadvisor.card.lineSpeed",
+      "text": "路線の速度"
+    },
+    {
+      "key": "cityadvisor.card.percent",
+      "text": "{0} %"
+    },
+    {
+      "key": "cityadvisor.card.destination",
+      "text": "目的地"
+    },
+    {
+      "key": "cityadvisor.card.distance",
+      "text": "{0} m 先"
+    },
+    {
+      "key": "cityadvisor.card.goDestination",
+      "text": "目的地へ"
+    },
+    {
+      "key": "cityadvisor.card.showRoute",
+      "text": "ルートを表示"
+    },
+    {
+      "key": "cityadvisor.card.hideRoute",
+      "text": "ルートを隠す"
+    },
+    {
+      "key": "cityadvisor.card.trashPiles",
+      "text": "市内のゴミの山"
+    },
+    {
+      "key": "cityadvisor.card.wasteLoad",
+      "text": "ごみ処理網の負荷"
+    },
+    {
+      "key": "cityadvisor.detail.fleetStaff",
+      "text": " · 職員で {0} 台（{1} 人に1台）"
+    },
+    {
+      "key": "cityadvisor.card.building",
+      "text": "建物"
+    },
+    {
+      "key": "cityadvisor.fleetList.title",
+      "text": "走行中の車両 ({0})"
+    },
+    {
+      "key": "cityadvisor.fleetList.none",
+      "text": "走行中の車両なし"
+    },
+    {
+      "key": "cityadvisor.fleetList.destination",
+      "text": "目的地まで {0} m"
+    },
+    {
+      "key": "cityadvisor.fleetList.more",
+      "text": "他 {0} 台"
+    },
+    {
+      "key": "cityadvisor.panel.icons",
+      "text": "表示/非表示 (F6)"
+    },
+    {
+      "key": "cityadvisor.panel.iconsTooltip",
+      "text": "マップアイコンの表示・非表示 (F6)"
+    },
+    {
+      "key": "cityadvisor.panel.headerBuildings",
+      "text": "建物 {0}"
+    },
+    {
+      "key": "cityadvisor.panel.headerCritical",
+      "text": "危機 {0}"
+    },
+    {
+      "key": "cityadvisor.panel.headerWarning",
+      "text": "警告 {0}"
+    },
+    {
+      "key": "cityadvisor.panel.headerWatch",
+      "text": "注視 {0}"
+    },
+    {
+      "key": "cityadvisor.panel.noServices",
+      "text": "公共サービスはまだありません"
     }
   ]
 }

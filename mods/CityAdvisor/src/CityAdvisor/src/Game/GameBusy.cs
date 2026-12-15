@@ -242,7 +242,7 @@ namespace CityAdvisor.src.Game
                     + " bottomLeftVisible=" + BottomLeftVisible() + " legacyPanel=" + LegacyPanelOpen()
                     + " escMenu=" + EscMenuOpen() + " dataMenu=" + DataMenuOpen()
                     + " overlay=" + tools.overlayOpen + " activeTool=" + (SGModAPI.ActiveTool != null)
-                    + " budget=" + BudgetOpen() + " stats=" + StatsOpen();
+                    + " console=" + ConsoleOpen() + " budget=" + BudgetOpen() + " stats=" + StatsOpen();
             }
             catch (Exception e)
             {
@@ -270,7 +270,7 @@ namespace CityAdvisor.src.Game
                 // Ignored: this source is unknown after a game update.
             }
 
-            if (BudgetOpen() || StatsOpen() || LegacyPanelOpen() == "true" || EscMenuOpen() == "true" || DataMenuOpen() == "true")
+            if (ConsoleOpen() || BudgetOpen() || StatsOpen() || LegacyPanelOpen() == "true" || EscMenuOpen() == "true" || DataMenuOpen() == "true")
             {
                 return true;
             }
@@ -278,6 +278,19 @@ namespace CityAdvisor.src.Game
             try
             {
                 return SGModAPI.ActiveTool != null;
+            }
+            catch (Exception)
+            {
+                return false;
+            }
+        }
+
+        /// <summary>The game's mod console (F7, SGModConsole.IsOpen): the mod's layers hide while it is open (SPEC v8.5).</summary>
+        public static bool ConsoleOpen()
+        {
+            try
+            {
+                return SGModConsole.IsOpen;
             }
             catch (Exception)
             {

@@ -762,7 +762,7 @@
     },
     {
       "key": "cityadvisor.panel.keepFilter",
-      "text": "Keep on the map"
+      "text": "Keep filter"
     },
     {
       "key": "cityadvisor.panel.keepFilterTooltip",
@@ -1343,6 +1343,174 @@
     {
       "key": "cityadvisor.fleet.endGone",
       "text": "No longer on the map: follow stopped"
+    },
+    {
+      "key": "cityadvisor.advice.note.networkNeed",
+      "text": "Add about {0} capacity (use × 1.15 - capacity)."
+    },
+    {
+      "key": "cityadvisor.advice.networksFirst.title",
+      "text": "Build the networks first"
+    },
+    {
+      "key": "cityadvisor.advice.networksFirst.cause",
+      "text": "The city has homes but no building for: {0}."
+    },
+    {
+      "key": "cityadvisor.advice.networksFirst.fix",
+      "text": "Build water, power and a landfill first. Other services come later, when the population grows."
+    },
+    {
+      "key": "cityadvisor.advice.fix.replace",
+      "text": "Replace {3}: demolish the small building, then build one with {7} blocks. The Plan button shows the place."
+    },
+    {
+      "key": "cityadvisor.card.chipOnRoad",
+      "text": "On the road"
+    },
+    {
+      "key": "cityadvisor.card.chipStopped",
+      "text": "Stopped in traffic"
+    },
+    {
+      "key": "cityadvisor.card.chipAtStop",
+      "text": "At a stop"
+    },
+    {
+      "key": "cityadvisor.card.chipParked",
+      "text": "Parked"
+    },
+    {
+      "key": "cityadvisor.card.owner",
+      "text": "Owner"
+    },
+    {
+      "key": "cityadvisor.card.status",
+      "text": "Status"
+    },
+    {
+      "key": "cityadvisor.card.onDuty",
+      "text": "On duty"
+    },
+    {
+      "key": "cityadvisor.card.speed",
+      "text": "Speed"
+    },
+    {
+      "key": "cityadvisor.card.kmh",
+      "text": "{0} km/h"
+    },
+    {
+      "key": "cityadvisor.card.line",
+      "text": "Line"
+    },
+    {
+      "key": "cityadvisor.card.returning",
+      "text": "Returning to the depot"
+    },
+    {
+      "key": "cityadvisor.card.lineRiders",
+      "text": "Line riders"
+    },
+    {
+      "key": "cityadvisor.card.perBus",
+      "text": "Riders per bus"
+    },
+    {
+      "key": "cityadvisor.card.perBusValue",
+      "text": "≈ {0} per bus (line average)"
+    },
+    {
+      "key": "cityadvisor.card.busesOnLine",
+      "text": "Buses on the line {0}/{1}"
+    },
+    {
+      "key": "cityadvisor.card.lineSpeed",
+      "text": "Line speed"
+    },
+    {
+      "key": "cityadvisor.card.percent",
+      "text": "{0} %"
+    },
+    {
+      "key": "cityadvisor.card.destination",
+      "text": "Destination"
+    },
+    {
+      "key": "cityadvisor.card.distance",
+      "text": "{0} m away"
+    },
+    {
+      "key": "cityadvisor.card.goDestination",
+      "text": "Go to destination"
+    },
+    {
+      "key": "cityadvisor.card.showRoute",
+      "text": "Show route"
+    },
+    {
+      "key": "cityadvisor.card.hideRoute",
+      "text": "Hide route"
+    },
+    {
+      "key": "cityadvisor.card.trashPiles",
+      "text": "Trash piles in the city"
+    },
+    {
+      "key": "cityadvisor.card.wasteLoad",
+      "text": "Waste network load"
+    },
+    {
+      "key": "cityadvisor.detail.fleetStaff",
+      "text": " · staff for {0} (1 per {1} workers)"
+    },
+    {
+      "key": "cityadvisor.card.building",
+      "text": "Building"
+    },
+    {
+      "key": "cityadvisor.fleetList.title",
+      "text": "Vehicles on the road ({0})"
+    },
+    {
+      "key": "cityadvisor.fleetList.none",
+      "text": "None on the road now"
+    },
+    {
+      "key": "cityadvisor.fleetList.destination",
+      "text": "destination {0} m away"
+    },
+    {
+      "key": "cityadvisor.fleetList.more",
+      "text": "and {0} more"
+    },
+    {
+      "key": "cityadvisor.panel.icons",
+      "text": "Show/Hide (F6)"
+    },
+    {
+      "key": "cityadvisor.panel.iconsTooltip",
+      "text": "Show or hide the map icons (F6)"
+    },
+    {
+      "key": "cityadvisor.panel.headerBuildings",
+      "text": "Buildings {0}"
+    },
+    {
+      "key": "cityadvisor.panel.headerCritical",
+      "text": "Critical {0}"
+    },
+    {
+      "key": "cityadvisor.panel.headerWarning",
+      "text": "Warning {0}"
+    },
+    {
+      "key": "cityadvisor.panel.headerWatch",
+      "text": "Watch {0}"
+    },
+    {
+      "key": "cityadvisor.panel.noServices",
+      "text": "No public services yet"
     }
   ]
 }

@@ -766,7 +766,7 @@
     },
     {
       "key": "cityadvisor.panel.keepFilter",
-      "text": "지도에 계속 표시"
+      "text": "필터 유지"
     },
     {
       "key": "cityadvisor.panel.keepFilterTooltip",
@@ -1347,6 +1347,174 @@
     {
       "key": "cityadvisor.fleet.endGone",
       "text": "지도에서 사라짐: 따라가기 중지됨"
+    },
+    {
+      "key": "cityadvisor.advice.note.networkNeed",
+      "text": "약 {0}의 용량을 추가하세요 (사용량 × 1.15 - 용량)."
+    },
+    {
+      "key": "cityadvisor.advice.networksFirst.title",
+      "text": "먼저 기반 시설을 건설하세요"
+    },
+    {
+      "key": "cityadvisor.advice.networksFirst.cause",
+      "text": "주택은 있지만 다음 시설이 없습니다: {0}."
+    },
+    {
+      "key": "cityadvisor.advice.networksFirst.fix",
+      "text": "먼저 수도, 전력, 매립지를 건설하세요. 다른 서비스는 인구가 늘어난 뒤에 필요합니다."
+    },
+    {
+      "key": "cityadvisor.advice.fix.replace",
+      "text": "{3} 교체: 작은 건물을 철거하고 {7}블록 건물을 지으세요. 계획 버튼이 위치를 보여 줍니다."
+    },
+    {
+      "key": "cityadvisor.card.chipOnRoad",
+      "text": "운행 중"
+    },
+    {
+      "key": "cityadvisor.card.chipStopped",
+      "text": "교통 정체로 정지"
+    },
+    {
+      "key": "cityadvisor.card.chipAtStop",
+      "text": "정류장"
+    },
+    {
+      "key": "cityadvisor.card.chipParked",
+      "text": "주차됨"
+    },
+    {
+      "key": "cityadvisor.card.owner",
+      "text": "소속"
+    },
+    {
+      "key": "cityadvisor.card.status",
+      "text": "상태"
+    },
+    {
+      "key": "cityadvisor.card.onDuty",
+      "text": "근무 중"
+    },
+    {
+      "key": "cityadvisor.card.speed",
+      "text": "속도"
+    },
+    {
+      "key": "cityadvisor.card.kmh",
+      "text": "{0} km/h"
+    },
+    {
+      "key": "cityadvisor.card.line",
+      "text": "노선"
+    },
+    {
+      "key": "cityadvisor.card.returning",
+      "text": "차고지로 복귀 중"
+    },
+    {
+      "key": "cityadvisor.card.lineRiders",
+      "text": "노선 승객"
+    },
+    {
+      "key": "cityadvisor.card.perBus",
+      "text": "버스당 승객"
+    },
+    {
+      "key": "cityadvisor.card.perBusValue",
+      "text": "버스당 약 {0}명 (노선 평균)"
+    },
+    {
+      "key": "cityadvisor.card.busesOnLine",
+      "text": "노선 버스 {0}/{1}"
+    },
+    {
+      "key": "cityadvisor.card.lineSpeed",
+      "text": "노선 속도"
+    },
+    {
+      "key": "cityadvisor.card.percent",
+      "text": "{0} %"
+    },
+    {
+      "key": "cityadvisor.card.destination",
+      "text": "목적지"
+    },
+    {
+      "key": "cityadvisor.card.distance",
+      "text": "{0}m 거리"
+    },
+    {
+      "key": "cityadvisor.card.goDestination",
+      "text": "목적지로"
+    },
+    {
+      "key": "cityadvisor.card.showRoute",
+      "text": "경로 표시"
+    },
+    {
+      "key": "cityadvisor.card.hideRoute",
+      "text": "경로 숨기기"
+    },
+    {
+      "key": "cityadvisor.card.trashPiles",
+      "text": "도시의 쓰레기 더미"
+    },
+    {
+      "key": "cityadvisor.card.wasteLoad",
+      "text": "폐기물 네트워크 부하"
+    },
+    {
+      "key": "cityadvisor.detail.fleetStaff",
+      "text": " · 인력으로 {0}대 ({1}명당 1대)"
+    },
+    {
+      "key": "cityadvisor.card.building",
+      "text": "건물"
+    },
+    {
+      "key": "cityadvisor.fleetList.title",
+      "text": "운행 중 차량 ({0})"
+    },
+    {
+      "key": "cityadvisor.fleetList.none",
+      "text": "지금 운행 중인 차량 없음"
+    },
+    {
+      "key": "cityadvisor.fleetList.destination",
+      "text": "목적지까지 {0} m"
+    },
+    {
+      "key": "cityadvisor.fleetList.more",
+      "text": "외 {0}대"
+    },
+    {
+      "key": "cityadvisor.panel.icons",
+      "text": "표시/숨기기 (F6)"
+    },
+    {
+      "key": "cityadvisor.panel.iconsTooltip",
+      "text": "지도 아이콘 표시/숨기기 (F6)"
+    },
+    {
+      "key": "cityadvisor.panel.headerBuildings",
+      "text": "건물 {0}"
+    },
+    {
+      "key": "cityadvisor.panel.headerCritical",
+      "text": "위험 {0}"
+    },
+    {
+      "key": "cityadvisor.panel.headerWarning",
+      "text": "경고 {0}"
+    },
+    {
+      "key": "cityadvisor.panel.headerWatch",
+      "text": "주시 {0}"
+    },
+    {
+      "key": "cityadvisor.panel.noServices",
+      "text": "아직 공공 서비스가 없습니다"
     }
   ]
 }

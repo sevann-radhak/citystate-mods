@@ -1,3 +1,4 @@
+using CityAdvisor.src.Core.Fleet;
 using System.Collections.Generic;
 using CityAdvisor.src.Core.Advising;
 using CityAdvisor.src.Core.Analysis;
@@ -85,6 +86,18 @@ namespace CityAdvisor.src.UI
         /// <summary>Keeps the filter for F6, or stops keeping it. Later filter changes are followed.</summary>
         void ToggleKeepFilter();
 
+        /// <summary>True while the map icons are shown (the same state as F6).</summary>
+        bool IconsShown { get; }
+
+        /// <summary>The "Map icons" button: the same as F6.</summary>
+        void ToggleIcons();
+
+        /// <summary>Id of the problem card the bottom box shows; null when none (SPEC v8.5).</summary>
+        string SelectedProblem { get; }
+
+        /// <summary>A click on a problem card: the bottom box shows it. The selected card again clears it.</summary>
+        void SelectProblem(string adviceId);
+
         /// <summary>Selects a building. With fly = true the camera moves there. The selected row again clears it.</summary>
         void Select(int lotIndex, bool fly);
 
@@ -102,6 +115,12 @@ namespace CityAdvisor.src.UI
 
         /// <summary>"Show vehicles": the camera goes to the nearest moving vehicle of the building.</summary>
         void ShowVehicles(int lotIndex);
+
+        /// <summary>The active vehicles of a building for the list under its row (SPEC v8.8, 6). Null when it has no vehicles.</summary>
+        IReadOnlyList<FleetListRow> VehicleList(int lotIndex);
+
+        /// <summary>A row of the vehicle list: the camera goes to the vehicle and its card opens.</summary>
+        void OpenVehicle(int agentIndex);
 
         /// <summary>"Plan": opens or closes the proposal of an advice. One at a time.</summary>
         void TogglePlan(Advice advice);

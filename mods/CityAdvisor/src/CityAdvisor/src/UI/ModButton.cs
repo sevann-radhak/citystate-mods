@@ -136,7 +136,7 @@ namespace CityAdvisor.src.UI
 
             if (badgeDisc == null)
             {
-                badgeDisc = ServicePanel.Box(iconButton.transform, Size - 36f, 0f, 38f, 38f, Palette.InkRed);
+                badgeDisc = ServicePanel.Box(iconButton.transform, Size - 36f, 0f, 38f, 38f, Palette.InkRed, null, UiSprites.Disc);   // Round (SPEC v8.5)
                 badgeText = ServicePanel.Text((RectTransform)badgeDisc.transform, string.Empty, 0, 0, 38, 38, 24,
                     TMPro.TextAlignmentOptions.Center);
                 badgeText.color = Palette.InkOnActive;

@@ -41,7 +41,7 @@ namespace CityAdvisor.Tests
         {
             List<BuildingReport> city = City();
             var panel = new ViewFilter(new[] { Category.Education }, new[] { ServiceKind.Elementary }, BuildingFilter.All);
-            Assert.Equal(1, panel.Buildings(city).Count);
+            Assert.Single(panel.Buildings(city));
             Assert.Equal(city.Count, city.Count(b => MarkerSet.Unfiltered.PassesBuilding(b)));
         }
 

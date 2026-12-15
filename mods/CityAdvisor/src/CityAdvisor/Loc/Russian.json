@@ -766,7 +766,7 @@
     },
     {
       "key": "cityadvisor.panel.keepFilter",
-      "text": "Оставить на карте"
+      "text": "Сохранить фильтр"
     },
     {
       "key": "cityadvisor.panel.keepFilterTooltip",
@@ -1347,6 +1347,174 @@
     {
       "key": "cityadvisor.fleet.endGone",
       "text": "Больше нет на карте: слежение остановлено"
+    },
+    {
+      "key": "cityadvisor.advice.note.networkNeed",
+      "text": "Добавьте около {0} мощности (потребление × 1,15 - мощность)."
+    },
+    {
+      "key": "cityadvisor.advice.networksFirst.title",
+      "text": "Сначала постройте сети"
+    },
+    {
+      "key": "cityadvisor.advice.networksFirst.cause",
+      "text": "В городе есть жильё, но нет зданий для: {0}."
+    },
+    {
+      "key": "cityadvisor.advice.networksFirst.fix",
+      "text": "Сначала постройте воду, электричество и свалку. Остальные службы нужны позже, когда вырастет население."
+    },
+    {
+      "key": "cityadvisor.advice.fix.replace",
+      "text": "Замените {3}: снесите маленькое здание и постройте здание из {7} блоков. Кнопка «План» покажет место."
+    },
+    {
+      "key": "cityadvisor.card.chipOnRoad",
+      "text": "В пути"
+    },
+    {
+      "key": "cityadvisor.card.chipStopped",
+      "text": "Стоит в потоке"
+    },
+    {
+      "key": "cityadvisor.card.chipAtStop",
+      "text": "На остановке"
+    },
+    {
+      "key": "cityadvisor.card.chipParked",
+      "text": "На стоянке"
+    },
+    {
+      "key": "cityadvisor.card.owner",
+      "text": "Владелец"
+    },
+    {
+      "key": "cityadvisor.card.status",
+      "text": "Состояние"
+    },
+    {
+      "key": "cityadvisor.card.onDuty",
+      "text": "На службе"
+    },
+    {
+      "key": "cityadvisor.card.speed",
+      "text": "Скорость"
+    },
+    {
+      "key": "cityadvisor.card.kmh",
+      "text": "{0} km/h"
+    },
+    {
+      "key": "cityadvisor.card.line",
+      "text": "Маршрут"
+    },
+    {
+      "key": "cityadvisor.card.returning",
+      "text": "Возвращается в депо"
+    },
+    {
+      "key": "cityadvisor.card.lineRiders",
+      "text": "Пассажиры маршрута"
+    },
+    {
+      "key": "cityadvisor.card.perBus",
+      "text": "Пассажиров на автобус"
+    },
+    {
+      "key": "cityadvisor.card.perBusValue",
+      "text": "≈ {0} на автобус (среднее по маршруту)"
+    },
+    {
+      "key": "cityadvisor.card.busesOnLine",
+      "text": "Автобусов на маршруте {0}/{1}"
+    },
+    {
+      "key": "cityadvisor.card.lineSpeed",
+      "text": "Скорость маршрута"
+    },
+    {
+      "key": "cityadvisor.card.percent",
+      "text": "{0} %"
+    },
+    {
+      "key": "cityadvisor.card.destination",
+      "text": "Пункт назначения"
+    },
+    {
+      "key": "cityadvisor.card.distance",
+      "text": "в {0} м"
+    },
+    {
+      "key": "cityadvisor.card.goDestination",
+      "text": "К пункту назначения"
+    },
+    {
+      "key": "cityadvisor.card.showRoute",
+      "text": "Показать путь"
+    },
+    {
+      "key": "cityadvisor.card.hideRoute",
+      "text": "Скрыть путь"
+    },
+    {
+      "key": "cityadvisor.card.trashPiles",
+      "text": "Кучи мусора в городе"
+    },
+    {
+      "key": "cityadvisor.card.wasteLoad",
+      "text": "Нагрузка сети отходов"
+    },
+    {
+      "key": "cityadvisor.detail.fleetStaff",
+      "text": " · персонал на {0} (1 на {1} работников)"
+    },
+    {
+      "key": "cityadvisor.card.building",
+      "text": "Здание"
+    },
+    {
+      "key": "cityadvisor.fleetList.title",
+      "text": "Машины в пути ({0})"
+    },
+    {
+      "key": "cityadvisor.fleetList.none",
+      "text": "Сейчас никого в пути"
+    },
+    {
+      "key": "cityadvisor.fleetList.destination",
+      "text": "цель в {0} м"
+    },
+    {
+      "key": "cityadvisor.fleetList.more",
+      "text": "и ещё {0}"
+    },
+    {
+      "key": "cityadvisor.panel.icons",
+      "text": "Показать/Скрыть (F6)"
+    },
+    {
+      "key": "cityadvisor.panel.iconsTooltip",
+      "text": "Показать или скрыть значки на карте (F6)"
+    },
+    {
+      "key": "cityadvisor.panel.headerBuildings",
+      "text": "Здания {0}"
+    },
+    {
+      "key": "cityadvisor.panel.headerCritical",
+      "text": "Критично {0}"
+    },
+    {
+      "key": "cityadvisor.panel.headerWarning",
+      "text": "Внимание {0}"
+    },
+    {
+      "key": "cityadvisor.panel.headerWatch",
+      "text": "Наблюдать {0}"
+    },
+    {
+      "key": "cityadvisor.panel.noServices",
+      "text": "Пока нет общественных служб"
     }
   ]
 }

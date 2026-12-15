@@ -766,7 +766,7 @@
     },
     {
       "key": "cityadvisor.panel.keepFilter",
-      "text": "Mantieni sulla mappa"
+      "text": "Mantieni filtro"
     },
     {
       "key": "cityadvisor.panel.keepFilterTooltip",
@@ -1347,6 +1347,174 @@
     {
       "key": "cityadvisor.fleet.endGone",
       "text": "Non più sulla mappa: inseguimento interrotto"
+    },
+    {
+      "key": "cityadvisor.advice.note.networkNeed",
+      "text": "Aggiungi circa {0} di capacità (consumo × 1,15 - capacità)."
+    },
+    {
+      "key": "cityadvisor.advice.networksFirst.title",
+      "text": "Costruisci prima le reti"
+    },
+    {
+      "key": "cityadvisor.advice.networksFirst.cause",
+      "text": "La città ha abitazioni ma nessun edificio per: {0}."
+    },
+    {
+      "key": "cityadvisor.advice.networksFirst.fix",
+      "text": "Costruisci prima acqua, elettricità e una discarica. Gli altri servizi vengono dopo, quando la popolazione cresce."
+    },
+    {
+      "key": "cityadvisor.advice.fix.replace",
+      "text": "Sostituisci {3}: demolisci l'edificio piccolo, poi costruiscine uno da {7} blocchi. Il pulsante Piano mostra il luogo."
+    },
+    {
+      "key": "cityadvisor.card.chipOnRoad",
+      "text": "In strada"
+    },
+    {
+      "key": "cityadvisor.card.chipStopped",
+      "text": "Fermo nel traffico"
+    },
+    {
+      "key": "cityadvisor.card.chipAtStop",
+      "text": "Alla fermata"
+    },
+    {
+      "key": "cityadvisor.card.chipParked",
+      "text": "Parcheggiato"
+    },
+    {
+      "key": "cityadvisor.card.owner",
+      "text": "Proprietario"
+    },
+    {
+      "key": "cityadvisor.card.status",
+      "text": "Stato"
+    },
+    {
+      "key": "cityadvisor.card.onDuty",
+      "text": "In servizio"
+    },
+    {
+      "key": "cityadvisor.card.speed",
+      "text": "Velocità"
+    },
+    {
+      "key": "cityadvisor.card.kmh",
+      "text": "{0} km/h"
+    },
+    {
+      "key": "cityadvisor.card.line",
+      "text": "Linea"
+    },
+    {
+      "key": "cityadvisor.card.returning",
+      "text": "Rientro al deposito"
+    },
+    {
+      "key": "cityadvisor.card.lineRiders",
+      "text": "Passeggeri della linea"
+    },
+    {
+      "key": "cityadvisor.card.perBus",
+      "text": "Passeggeri per bus"
+    },
+    {
+      "key": "cityadvisor.card.perBusValue",
+      "text": "≈ {0} per bus (media della linea)"
+    },
+    {
+      "key": "cityadvisor.card.busesOnLine",
+      "text": "Bus sulla linea {0}/{1}"
+    },
+    {
+      "key": "cityadvisor.card.lineSpeed",
+      "text": "Velocità della linea"
+    },
+    {
+      "key": "cityadvisor.card.percent",
+      "text": "{0} %"
+    },
+    {
+      "key": "cityadvisor.card.destination",
+      "text": "Destinazione"
+    },
+    {
+      "key": "cityadvisor.card.distance",
+      "text": "a {0} m"
+    },
+    {
+      "key": "cityadvisor.card.goDestination",
+      "text": "Vai alla destinazione"
+    },
+    {
+      "key": "cityadvisor.card.showRoute",
+      "text": "Mostra percorso"
+    },
+    {
+      "key": "cityadvisor.card.hideRoute",
+      "text": "Nascondi percorso"
+    },
+    {
+      "key": "cityadvisor.card.trashPiles",
+      "text": "Cumuli di rifiuti in città"
+    },
+    {
+      "key": "cityadvisor.card.wasteLoad",
+      "text": "Carico della rete rifiuti"
+    },
+    {
+      "key": "cityadvisor.detail.fleetStaff",
+      "text": " · personale per {0} (1 ogni {1} addetti)"
+    },
+    {
+      "key": "cityadvisor.card.building",
+      "text": "Edificio"
+    },
+    {
+      "key": "cityadvisor.fleetList.title",
+      "text": "Veicoli in strada ({0})"
+    },
+    {
+      "key": "cityadvisor.fleetList.none",
+      "text": "Nessuno in strada ora"
+    },
+    {
+      "key": "cityadvisor.fleetList.destination",
+      "text": "destinazione a {0} m"
+    },
+    {
+      "key": "cityadvisor.fleetList.more",
+      "text": "e altri {0}"
+    },
+    {
+      "key": "cityadvisor.panel.icons",
+      "text": "Mostra/Nascondi (F6)"
+    },
+    {
+      "key": "cityadvisor.panel.iconsTooltip",
+      "text": "Mostra o nascondi le icone della mappa (F6)"
+    },
+    {
+      "key": "cityadvisor.panel.headerBuildings",
+      "text": "Edifici {0}"
+    },
+    {
+      "key": "cityadvisor.panel.headerCritical",
+      "text": "Critico {0}"
+    },
+    {
+      "key": "cityadvisor.panel.headerWarning",
+      "text": "Avviso {0}"
+    },
+    {
+      "key": "cityadvisor.panel.headerWatch",
+      "text": "Da tenere d'occhio {0}"
+    },
+    {
+      "key": "cityadvisor.panel.noServices",
+      "text": "Ancora nessun servizio pubblico"
     }
   ]
 }

@@ -1,31 +1,42 @@
+using CityAdvisor.src.Core.Fleet;
 using System;
-using TMPro;
+using System.Text;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 namespace CityAdvisor.src.UI
 {
     /// <summary>
-    /// The small card of the chosen vehicle (SPEC v8.5), on the canvas of the map markers: title ("Bus · Line 2"),
-    /// owner ("Depot #1"), state and speed, an optional note, the "Follow" button and a close button. It stands above
-    /// the vehicle icon and stays inside the screen. The texts come from the caller.
+    /// The card of the chosen vehicle (SPEC v8.5, 1c), on the canvas of the map markers. The same window kit and
+    /// colours as the panel: a teal title bar with the vehicle icon, its title ("Bus · Line 2") and a close button;
+    /// a state chip; rows with a small grey label over the value; the bus bar of the line; the buttons "Go to
+    /// destination", "Show route" and "Follow". The texts wrap. It opens beside the vehicle and stays inside the
+    /// screen; after the player drags it by the title bar it stays where it was put. The texts come from the caller.
     /// </summary>
     public sealed class VehicleCard
     {
-        private const float Width = 600f;
-        private const float Height = 290f;
-        private const float Gap = 60f;   // Canvas units between the vehicle and the bottom of the card
+        /// <summary>Canvas units: 280 px at the panel's 2 × scale.</summary>
+        public const float Width = 560f;
+
+        private const float Pad = 20f;
+        private const float TitleHeight = 68f;
+        private const float ButtonHeight = 54f;
+        private const float Gap = 60f;   // Canvas units between the vehicle and the card
+        private const int LabelSize = 22;  // 11 px
+        private const int ValueSize = 28;  // 14 px
 
         private RectTransform root;
-        private TextMeshProUGUI title, owner, state, note, buttonText;
-        private Image buttonImage;
-        private Action onFollow, onClose;
+        private Action onFollow, onClose, onDestination, onRoute;
         private Vector3 lastWorld;
         private bool hasWorld;
+        private bool dragged;
+        private string shownKey;
+        private float height = 300f;
 
         public bool IsShown => root != null && root.gameObject.activeSelf;
 
-        public void Create(RectTransform canvas, TMP_FontAsset font, Action followClicked, Action closeClicked)
+        public void Create(RectTransform canvas, Action followClicked, Action closeClicked, Action destinationClicked, Action routeClicked)
         {
             Destroy();
             if (canvas == null)
@@ -35,32 +46,14 @@ namespace CityAdvisor.src.UI
 
             onFollow = followClicked;
             onClose = closeClicked;
+            onDestination = destinationClicked;
+            onRoute = routeClicked;
             GameObject go = new("CA Vehicle Card", typeof(RectTransform));
             go.transform.SetParent(canvas, false);
             root = (RectTransform)go.transform;
-            Place(root, 0f, 0f, Width, Height);
-
-            Image back = Img(root, Palette.Pill, Width, Height, 0f, 0f);
-            back.raycastTarget = true;   // Clicks on the card do not reach the map
-            title = Text(root, font, -30f, 100f, Width - 120f, 56f, 42, FontStyles.Bold);
-            owner = Text(root, font, 0f, 48f, Width - 60f, 48f, 34, FontStyles.Normal);
-            state = Text(root, font, 0f, 0f, Width - 60f, 48f, 34, FontStyles.Normal);
-            note = Text(root, font, 0f, -46f, Width - 60f, 44f, 30, FontStyles.Italic);
-            note.color = Palette.Gold;
-
-            buttonImage = Img(root, Palette.ActiveButton, 300f, 64f, 0f, -102f);
-            buttonImage.raycastTarget = true;
-            buttonText = Text(buttonImage.transform, font, 0f, 0f, 290f, 64f, 34, FontStyles.Bold);
-            buttonText.alignment = TextAlignmentOptions.Center;
-            AddButton(buttonImage, () => onFollow?.Invoke());
-
-            Image close = Img(root, Palette.DarkOutline, 56f, 56f, (Width / 2f) - 40f, (Height / 2f) - 40f);
-            close.raycastTarget = true;
-            TextMeshProUGUI x = Text(close.transform, font, 0f, 0f, 56f, 56f, 34, FontStyles.Bold);
-            x.alignment = TextAlignmentOptions.Center;
-            x.text = "X";
-            AddButton(close, () => onClose?.Invoke());
-
+            root.anchorMin = root.anchorMax = new Vector2(0.5f, 0.5f);
+            root.pivot = new Vector2(0.5f, 0.5f);
+            root.sizeDelta = new Vector2(Width, height);
             go.SetActive(false);
         }
 
@@ -73,29 +66,44 @@ namespace CityAdvisor.src.UI
 
             root = null;
             hasWorld = false;
+            dragged = false;
+            shownKey = null;
         }
 
-        /// <summary>Fills the card. <paramref name="canFollow"/> false greys the button (parked or gone vehicle).</summary>
-        public void Set(string titleText, string ownerText, string stateText, string noteText, string button, bool canFollow, bool following)
+        /// <summary>
+        /// Fills the card. Rebuilt only when a text changes. <paramref name="canFollow"/> false greys the "Follow"
+        /// button (parked or gone vehicle).
+        /// </summary>
+        public void Set(VehicleCardModel model, Sprite icon, Color? lineColour, string note, string followText, bool canFollow,
+            bool following, string destinationText, string routeText, bool routeShown)
         {
-            if (root == null)
+            if (root == null || model == null)
             {
                 return;
             }
 
-            title.text = titleText ?? string.Empty;
-            owner.text = ownerText ?? string.Empty;
-            state.text = stateText ?? string.Empty;
-            note.text = noteText ?? string.Empty;
-            buttonText.text = button ?? string.Empty;
-            bool active = canFollow || following;
-            buttonImage.color = active ? Palette.ActiveButton : Palette.Grey;
-            buttonText.color = active ? Palette.InkOnActive : Palette.Dark;
+            StringBuilder key = new StringBuilder()
+                .Append(model.Title).Append('|').Append(model.Chip).Append('|').Append(model.BarLabel).Append('|')
+                .Append(model.BarFill?.ToString("0.00") ?? "-").Append('|').Append(note).Append('|').Append(followText)
+                .Append(canFollow).Append(following).Append(routeShown).Append(model.ShowsRouteButtons).Append(lineColour.HasValue)
+                .Append(ServicePanel.TextScale.ToString("0.00"));
+            foreach (CardRow row in model.Rows)
+            {
+                key.Append('|').Append(row.Label).Append('=').Append(row.Value);
+            }
+            if (key.ToString() == shownKey)
+            {
+                return;
+            }
+
+            shownKey = key.ToString();
+            Build(model, icon, lineColour, note, followText, canFollow, following, destinationText, routeText, routeShown);
         }
 
         public void Hide()
         {
             hasWorld = false;
+            dragged = false;
             if (root != null && root.gameObject.activeSelf)
             {
                 root.gameObject.SetActive(false);
@@ -103,8 +111,8 @@ namespace CityAdvisor.src.UI
         }
 
         /// <summary>
-        /// Puts the card above the vehicle for this frame. Without a place (the vehicle is gone) the card stays at
-        /// the last one. The card is kept inside the canvas.
+        /// Puts the card beside the vehicle for this frame. Without a place (the vehicle is gone) the card stays at the
+        /// last one. A card the player dragged stays where it is. The card is kept inside the canvas.
         /// </summary>
         public void Project(MapMarkers map, Camera cam, Vector3? world)
         {
@@ -129,73 +137,193 @@ namespace CityAdvisor.src.UI
             }
 
             Rect rect = map.CanvasRect.rect;
-            Vector3 screen = cam.WorldToScreenPoint(lastWorld);
-            Vector2 local;
-            if (screen.z <= 0f || !map.ToCanvas(screen, out local))
+            Vector2 local = root.anchoredPosition;
+            if (!dragged)
             {
-                local = new Vector2(0f, rect.yMin + (Height / 2f) + 40f);   // Behind the camera: bottom centre
-            }
-            else
-            {
-                local += new Vector2(0f, Gap + (Height / 2f));
+                Vector3 screen = cam.WorldToScreenPoint(lastWorld);
+                if (screen.z <= 0f || !map.ToCanvas(screen, out local))
+                {
+                    local = new Vector2(0f, rect.yMin + (height / 2f) + 40f);   // Behind the camera: bottom centre
+                }
+                else
+                {
+                    // Beside the vehicle: on its right, or on its left near the right edge.
+                    float right = local.x + Gap + (Width / 2f);
+                    local.x = right + (Width / 2f) < rect.xMax - 20f ? right : local.x - Gap - (Width / 2f);
+                }
             }
 
             const float margin = 20f;
             local.x = Mathf.Clamp(local.x, rect.xMin + (Width / 2f) + margin, rect.xMax - (Width / 2f) - margin);
-            local.y = Mathf.Clamp(local.y, rect.yMin + (Height / 2f) + margin, rect.yMax - (Height / 2f) - margin);
+            local.y = Mathf.Clamp(local.y, rect.yMin + (height / 2f) + margin, rect.yMax - (height / 2f) - margin);
             root.anchoredPosition = local;
             root.SetAsLastSibling();
         }
 
-        private static void AddButton(Image target, Action click)
+        /// <summary>A new vehicle: the card opens beside it again.</summary>
+        public void ResetPlace()
         {
-            Button button = target.gameObject.AddComponent<Button>();
-            button.transition = Selectable.Transition.None;
-            button.targetGraphic = target;
-            button.onClick.AddListener(() => click());
+            dragged = false;
         }
 
-        private static TextMeshProUGUI Text(Transform parent, TMP_FontAsset font, float x, float y, float w, float h, int size, FontStyles style)
+        private void Build(VehicleCardModel model, Sprite icon, Color? lineColour, string note, string followText, bool canFollow,
+            bool following, string destinationText, string routeText, bool routeShown)
         {
-            GameObject go = new("Text", typeof(RectTransform), typeof(TextMeshProUGUI));
-            go.transform.SetParent(parent, false);
-            Place((RectTransform)go.transform, x, y, w, h);
-            TextMeshProUGUI t = go.GetComponent<TextMeshProUGUI>();
-            if (font != null)
+            for (int i = root.childCount - 1; i >= 0; i--)
             {
-                t.font = font;
+                UnityEngine.Object.Destroy(root.GetChild(i).gameObject);
             }
 
-            t.fontSize = size;
-            t.enableAutoSizing = true;   // A long text (some languages) shrinks to fit the card
-            t.fontSizeMax = size;
-            t.fontSizeMin = Mathf.Round(size * 0.6f);
-            t.fontStyle = style;
-            t.alignment = TextAlignmentOptions.Left;
-            t.color = Color.white;
-            t.richText = false;
-            t.enableWordWrapping = false;
-            t.overflowMode = TextOverflowModes.Overflow;   // Ellipsis hides a line taller than its box
-            t.raycastTarget = false;
-            return t;
+            Image back = ServicePanel.Box(root, 0f, 0f, Width, height, Palette.Sheet);
+            back.raycastTarget = true;   // Clicks on the card do not reach the map
+            back.preserveAspect = false;
+
+            // Title bar: icon, title, close. It is the handle to drag the card.
+            Image bar = ServicePanel.Box(root, 0f, 0f, Width, TitleHeight, Palette.Header);
+            bar.preserveAspect = false;
+            bar.raycastTarget = true;
+            CardDrag drag = bar.gameObject.AddComponent<CardDrag>();
+            drag.Target = root;
+            drag.Moved = () => dragged = true;
+            if (icon != null)
+            {
+                Image iconImage = ServicePanel.Box(bar.transform, 14f, 12f, 44f, 44f, Palette.HeaderInk, null, icon);
+                iconImage.raycastTarget = false;
+            }
+            TMPro.TextMeshProUGUI title = ServicePanel.Text(bar.transform, "<b>" + model.Title + "</b>", 70f, 12f, (int)(Width - 140f), 46, 30);
+            title.color = Palette.HeaderInk;
+            title.raycastTarget = false;
+            Image close = ServicePanel.Box(bar.transform, Width - 58f, 10f, 48f, 48f, Palette.ActiveButton, () => onClose?.Invoke());
+            close.preserveAspect = false;
+            TMPro.TextMeshProUGUI x = ServicePanel.Text(close.transform, "<b>X</b>", 0f, 0f, 48, 48, 28, TMPro.TextAlignmentOptions.Center);
+            x.color = Palette.InkOnActive;
+            x.raycastTarget = false;
+
+            float y = TitleHeight + 14f;
+
+            // State chip
+            Color chipColour = ChipColour(model.ChipKind);
+            TMPro.TextMeshProUGUI chipText = ServicePanel.Text(root, "<b>" + model.Chip + "</b>", 0f, 0f, (int)(Width - (2f * Pad)), 40, 24);
+            float chipWidth = Mathf.Min(Width - (2f * Pad), chipText.preferredWidth + 32f);
+            UnityEngine.Object.Destroy(chipText.gameObject);
+            Image chip = ServicePanel.Box(root, Pad, y, chipWidth, 40f, chipColour);
+            chip.preserveAspect = false;
+            TMPro.TextMeshProUGUI chipLabel = ServicePanel.Text(chip.transform, "<b>" + model.Chip + "</b>", 0f, 0f, (int)chipWidth, 40, 24,
+                TMPro.TextAlignmentOptions.Center);
+            chipLabel.color = model.ChipKind == ChipKind.Parked ? Palette.Ink : Palette.InkOnActive;
+            y += 54f;
+
+            // Rows: grey label over the value. The value wraps.
+            float textWidth = Width - (2f * Pad);
+            for (int i = 0; i < model.Rows.Count; i++)
+            {
+                CardRow row = model.Rows[i];
+                TMPro.TextMeshProUGUI label = ServicePanel.Text(root, row.Label, Pad, y, (int)textWidth, 28, LabelSize);
+                label.color = Palette.InkMuted;
+                y += 28f;
+
+                bool dot = i == 0 && lineColour.HasValue;
+                float valueX = dot ? Pad + 30f : Pad;
+                if (dot)
+                {
+                    _ = ServicePanel.Box(root, Pad, y + 8f, 22f, 22f, lineColour.Value, null, UiSprites.Disc);
+                }
+                TMPro.TextMeshProUGUI value = ServicePanel.Text(root, row.Value, valueX, y, (int)(textWidth - (valueX - Pad)), 36, ValueSize, wrap: true);
+                value.enableAutoSizing = false;
+                value.fontSize = ServicePanel.Scaled(ValueSize);
+                value.overflowMode = TMPro.TextOverflowModes.Overflow;
+                float h = Mathf.Max(36f, Mathf.Ceil(value.GetPreferredValues(row.Value, textWidth - (valueX - Pad), 0f).y) + 2f);
+                value.rectTransform.sizeDelta = new Vector2(textWidth - (valueX - Pad), h);
+                y += h + 8f;
+            }
+
+            // The bus bar: buses on the line against the game's optimal number.
+            if (model.BarFill.HasValue)
+            {
+                TMPro.TextMeshProUGUI barLabel = ServicePanel.Text(root, model.BarLabel, Pad, y, (int)textWidth, 28, LabelSize);
+                barLabel.color = Palette.InkMuted;
+                y += 30f;
+                Image track = ServicePanel.Box(root, Pad, y, textWidth, 16f, Palette.Track);
+                track.preserveAspect = false;
+                float fill = Mathf.Clamp01(model.BarFill.Value);
+                if (fill > 0f)
+                {
+                    Image filled = ServicePanel.Box(root, Pad, y, textWidth * fill, 16f, lineColour ?? Palette.ActiveButton);
+                    filled.preserveAspect = false;
+                }
+                y += 28f;
+            }
+
+            if (!string.IsNullOrEmpty(note))
+            {
+                TMPro.TextMeshProUGUI noteText = ServicePanel.Text(root, "<i>" + note + "</i>", Pad, y, (int)textWidth, 36, 24, wrap: true);
+                noteText.color = Palette.InkAmber;
+                y += 40f;
+            }
+
+            // Buttons: "Go to destination" and "Show route" share a row; "Follow" has its own.
+            y += 6f;
+            if (model.ShowsRouteButtons)
+            {
+                float half = (textWidth - 12f) / 2f;
+                _ = Button(destinationText, Pad, y, half, false, true, () => onDestination?.Invoke());
+                _ = Button(routeText, Pad + half + 12f, y, half, routeShown, true, () => onRoute?.Invoke());
+                y += ButtonHeight + 12f;
+            }
+            _ = Button(followText, Pad, y, textWidth, following, canFollow || following, () => onFollow?.Invoke());
+            y += ButtonHeight + Pad;
+
+            height = y;
+            root.sizeDelta = new Vector2(Width, height);
+            back.rectTransform.sizeDelta = new Vector2(Width, height);
         }
 
-        private static Image Img(Transform parent, Color color, float w, float h, float x, float y)
+        private Image Button(string label, float x, float y, float w, bool active, bool enabled, Action click)
         {
-            GameObject go = new("Img", typeof(RectTransform), typeof(Image));
-            go.transform.SetParent(parent, false);
-            Place((RectTransform)go.transform, x, y, w, h);
-            Image img = go.GetComponent<Image>();
-            img.color = color;
-            img.raycastTarget = false;
-            return img;
+            Color colour = !enabled ? Palette.Grey : active ? Palette.ActiveButton : Palette.ButtonBackground;
+            Image bg = ServicePanel.Box(root, x, y, w, ButtonHeight, colour, enabled ? click : null);
+            bg.preserveAspect = false;
+            TMPro.TextMeshProUGUI text = ServicePanel.Text(bg.transform, "<b>" + label + "</b>", 6f, 0f, (int)w - 12, (int)ButtonHeight, 26,
+                TMPro.TextAlignmentOptions.Center);
+            text.color = active ? Palette.InkOnActive : Palette.Ink;
+            text.raycastTarget = false;
+            return bg;
         }
 
-        private static void Place(RectTransform rt, float x, float y, float w, float h)
+        private static Color ChipColour(ChipKind kind)
         {
-            rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(0.5f, 0.5f);
-            rt.anchoredPosition = new Vector2(x, y);
-            rt.sizeDelta = new Vector2(w, h);
+            switch (kind)
+            {
+                case ChipKind.OnRoad: return Palette.ChipOk;
+                case ChipKind.Stopped: return Palette.ChipWarning;
+                case ChipKind.AtStop: return Palette.InkBlue;
+                default: return Palette.Track;
+            }
+        }
+
+        /// <summary>Moves the card with the mouse while the title bar is dragged.</summary>
+        private sealed class CardDrag : MonoBehaviour, IBeginDragHandler, IDragHandler
+        {
+            public RectTransform Target;
+            public Action Moved;
+
+            public void OnBeginDrag(PointerEventData eventData)
+            {
+                Moved?.Invoke();
+            }
+
+            public void OnDrag(PointerEventData eventData)
+            {
+                if (Target == null)
+                {
+                    return;
+                }
+
+                Canvas canvas = Target.GetComponentInParent<Canvas>();
+                float scale = canvas != null && canvas.scaleFactor > 0f ? canvas.scaleFactor : 1f;
+                Target.anchoredPosition += eventData.delta / scale;
+                Moved?.Invoke();
+            }
         }
     }
 }

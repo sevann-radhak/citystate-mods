@@ -766,7 +766,7 @@
     },
     {
       "key": "cityadvisor.panel.keepFilter",
-      "text": "Op de kaart houden"
+      "text": "Filter houden"
     },
     {
       "key": "cityadvisor.panel.keepFilterTooltip",
@@ -1347,6 +1347,174 @@
     {
       "key": "cityadvisor.fleet.endGone",
       "text": "Niet meer op de kaart: volgen gestopt"
+    },
+    {
+      "key": "cityadvisor.advice.note.networkNeed",
+      "text": "Voeg ongeveer {0} capaciteit toe (verbruik × 1,15 - capaciteit)."
+    },
+    {
+      "key": "cityadvisor.advice.networksFirst.title",
+      "text": "Bouw eerst de netwerken"
+    },
+    {
+      "key": "cityadvisor.advice.networksFirst.cause",
+      "text": "De stad heeft woningen maar geen gebouw voor: {0}."
+    },
+    {
+      "key": "cityadvisor.advice.networksFirst.fix",
+      "text": "Bouw eerst water, stroom en een stortplaats. Andere diensten komen later, als de bevolking groeit."
+    },
+    {
+      "key": "cityadvisor.advice.fix.replace",
+      "text": "Vervang {3}: sloop het kleine gebouw en bouw er een met {7} blokken. De knop Plan toont de plek."
+    },
+    {
+      "key": "cityadvisor.card.chipOnRoad",
+      "text": "Onderweg"
+    },
+    {
+      "key": "cityadvisor.card.chipStopped",
+      "text": "Staat stil in het verkeer"
+    },
+    {
+      "key": "cityadvisor.card.chipAtStop",
+      "text": "Bij een halte"
+    },
+    {
+      "key": "cityadvisor.card.chipParked",
+      "text": "Geparkeerd"
+    },
+    {
+      "key": "cityadvisor.card.owner",
+      "text": "Eigenaar"
+    },
+    {
+      "key": "cityadvisor.card.status",
+      "text": "Status"
+    },
+    {
+      "key": "cityadvisor.card.onDuty",
+      "text": "In dienst"
+    },
+    {
+      "key": "cityadvisor.card.speed",
+      "text": "Snelheid"
+    },
+    {
+      "key": "cityadvisor.card.kmh",
+      "text": "{0} km/h"
+    },
+    {
+      "key": "cityadvisor.card.line",
+      "text": "Lijn"
+    },
+    {
+      "key": "cityadvisor.card.returning",
+      "text": "Terug naar de remise"
+    },
+    {
+      "key": "cityadvisor.card.lineRiders",
+      "text": "Reizigers op de lijn"
+    },
+    {
+      "key": "cityadvisor.card.perBus",
+      "text": "Reizigers per bus"
+    },
+    {
+      "key": "cityadvisor.card.perBusValue",
+      "text": "≈ {0} per bus (gemiddelde van de lijn)"
+    },
+    {
+      "key": "cityadvisor.card.busesOnLine",
+      "text": "Bussen op de lijn {0}/{1}"
+    },
+    {
+      "key": "cityadvisor.card.lineSpeed",
+      "text": "Snelheid van de lijn"
+    },
+    {
+      "key": "cityadvisor.card.percent",
+      "text": "{0} %"
+    },
+    {
+      "key": "cityadvisor.card.destination",
+      "text": "Bestemming"
+    },
+    {
+      "key": "cityadvisor.card.distance",
+      "text": "{0} m verderop"
+    },
+    {
+      "key": "cityadvisor.card.goDestination",
+      "text": "Naar bestemming"
+    },
+    {
+      "key": "cityadvisor.card.showRoute",
+      "text": "Route tonen"
+    },
+    {
+      "key": "cityadvisor.card.hideRoute",
+      "text": "Route verbergen"
+    },
+    {
+      "key": "cityadvisor.card.trashPiles",
+      "text": "Afvalhopen in de stad"
+    },
+    {
+      "key": "cityadvisor.card.wasteLoad",
+      "text": "Belasting van het afvalnetwerk"
+    },
+    {
+      "key": "cityadvisor.detail.fleetStaff",
+      "text": " · personeel voor {0} (1 per {1} werknemers)"
+    },
+    {
+      "key": "cityadvisor.card.building",
+      "text": "Gebouw"
+    },
+    {
+      "key": "cityadvisor.fleetList.title",
+      "text": "Voertuigen onderweg ({0})"
+    },
+    {
+      "key": "cityadvisor.fleetList.none",
+      "text": "Nu geen onderweg"
+    },
+    {
+      "key": "cityadvisor.fleetList.destination",
+      "text": "bestemming op {0} m"
+    },
+    {
+      "key": "cityadvisor.fleetList.more",
+      "text": "en {0} meer"
+    },
+    {
+      "key": "cityadvisor.panel.icons",
+      "text": "Tonen/Verbergen (F6)"
+    },
+    {
+      "key": "cityadvisor.panel.iconsTooltip",
+      "text": "Kaartpictogrammen tonen of verbergen (F6)"
+    },
+    {
+      "key": "cityadvisor.panel.headerBuildings",
+      "text": "Gebouwen {0}"
+    },
+    {
+      "key": "cityadvisor.panel.headerCritical",
+      "text": "Kritiek {0}"
+    },
+    {
+      "key": "cityadvisor.panel.headerWarning",
+      "text": "Waarschuwing {0}"
+    },
+    {
+      "key": "cityadvisor.panel.headerWatch",
+      "text": "In de gaten houden {0}"
+    },
+    {
+      "key": "cityadvisor.panel.noServices",
+      "text": "Nog geen openbare diensten"
     }
   ]
 }

@@ -766,7 +766,7 @@
     },
     {
       "key": "cityadvisor.panel.keepFilter",
-      "text": "Auf der Karte behalten"
+      "text": "Filter behalten"
     },
     {
       "key": "cityadvisor.panel.keepFilterTooltip",
@@ -1347,6 +1347,174 @@
     {
       "key": "cityadvisor.fleet.endGone",
       "text": "Nicht mehr auf der Karte: Folgen beendet"
+    },
+    {
+      "key": "cityadvisor.advice.note.networkNeed",
+      "text": "Etwa {0} Kapazität hinzufügen (Verbrauch × 1,15 - Kapazität)."
+    },
+    {
+      "key": "cityadvisor.advice.networksFirst.title",
+      "text": "Zuerst die Netze bauen"
+    },
+    {
+      "key": "cityadvisor.advice.networksFirst.cause",
+      "text": "Die Stadt hat Wohnungen, aber kein Gebäude für: {0}."
+    },
+    {
+      "key": "cityadvisor.advice.networksFirst.fix",
+      "text": "Baue zuerst Wasser, Strom und eine Deponie. Andere Dienste kommen später, wenn die Bevölkerung wächst."
+    },
+    {
+      "key": "cityadvisor.advice.fix.replace",
+      "text": "Ersetze {3}: das kleine Gebäude abreißen, dann eines mit {7} Blöcken bauen. Die Schaltfläche Plan zeigt den Ort."
+    },
+    {
+      "key": "cityadvisor.card.chipOnRoad",
+      "text": "Unterwegs"
+    },
+    {
+      "key": "cityadvisor.card.chipStopped",
+      "text": "Steht im Verkehr"
+    },
+    {
+      "key": "cityadvisor.card.chipAtStop",
+      "text": "An der Haltestelle"
+    },
+    {
+      "key": "cityadvisor.card.chipParked",
+      "text": "Geparkt"
+    },
+    {
+      "key": "cityadvisor.card.owner",
+      "text": "Besitzer"
+    },
+    {
+      "key": "cityadvisor.card.status",
+      "text": "Status"
+    },
+    {
+      "key": "cityadvisor.card.onDuty",
+      "text": "Im Dienst"
+    },
+    {
+      "key": "cityadvisor.card.speed",
+      "text": "Geschwindigkeit"
+    },
+    {
+      "key": "cityadvisor.card.kmh",
+      "text": "{0} km/h"
+    },
+    {
+      "key": "cityadvisor.card.line",
+      "text": "Linie"
+    },
+    {
+      "key": "cityadvisor.card.returning",
+      "text": "Fährt zurück zum Depot"
+    },
+    {
+      "key": "cityadvisor.card.lineRiders",
+      "text": "Fahrgäste der Linie"
+    },
+    {
+      "key": "cityadvisor.card.perBus",
+      "text": "Fahrgäste pro Bus"
+    },
+    {
+      "key": "cityadvisor.card.perBusValue",
+      "text": "≈ {0} pro Bus (Linienschnitt)"
+    },
+    {
+      "key": "cityadvisor.card.busesOnLine",
+      "text": "Busse auf der Linie {0}/{1}"
+    },
+    {
+      "key": "cityadvisor.card.lineSpeed",
+      "text": "Liniengeschwindigkeit"
+    },
+    {
+      "key": "cityadvisor.card.percent",
+      "text": "{0} %"
+    },
+    {
+      "key": "cityadvisor.card.destination",
+      "text": "Ziel"
+    },
+    {
+      "key": "cityadvisor.card.distance",
+      "text": "{0} m entfernt"
+    },
+    {
+      "key": "cityadvisor.card.goDestination",
+      "text": "Zum Ziel"
+    },
+    {
+      "key": "cityadvisor.card.showRoute",
+      "text": "Route zeigen"
+    },
+    {
+      "key": "cityadvisor.card.hideRoute",
+      "text": "Route ausblenden"
+    },
+    {
+      "key": "cityadvisor.card.trashPiles",
+      "text": "Müllhaufen in der Stadt"
+    },
+    {
+      "key": "cityadvisor.card.wasteLoad",
+      "text": "Auslastung des Abfallnetzes"
+    },
+    {
+      "key": "cityadvisor.detail.fleetStaff",
+      "text": " · Personal für {0} (1 je {1} Arbeiter)"
+    },
+    {
+      "key": "cityadvisor.card.building",
+      "text": "Gebäude"
+    },
+    {
+      "key": "cityadvisor.fleetList.title",
+      "text": "Fahrzeuge unterwegs ({0})"
+    },
+    {
+      "key": "cityadvisor.fleetList.none",
+      "text": "Gerade keins unterwegs"
+    },
+    {
+      "key": "cityadvisor.fleetList.destination",
+      "text": "Ziel in {0} m"
+    },
+    {
+      "key": "cityadvisor.fleetList.more",
+      "text": "und {0} weitere"
+    },
+    {
+      "key": "cityadvisor.panel.icons",
+      "text": "Ein/Aus (F6)"
+    },
+    {
+      "key": "cityadvisor.panel.iconsTooltip",
+      "text": "Kartensymbole ein- oder ausblenden (F6)"
+    },
+    {
+      "key": "cityadvisor.panel.headerBuildings",
+      "text": "Gebäude {0}"
+    },
+    {
+      "key": "cityadvisor.panel.headerCritical",
+      "text": "Kritisch {0}"
+    },
+    {
+      "key": "cityadvisor.panel.headerWarning",
+      "text": "Warnung {0}"
+    },
+    {
+      "key": "cityadvisor.panel.headerWatch",
+      "text": "Beobachten {0}"
+    },
+    {
+      "key": "cityadvisor.panel.noServices",
+      "text": "Noch keine öffentlichen Dienste"
     }
   ]
 }

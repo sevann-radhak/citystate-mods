@@ -46,7 +46,46 @@ namespace CityAdvisor.src.Game
                 Nature = NatureSummary.Of(nature),
                 Homes = homes,
                 GameAlerts = ui != null && ui.alertCounts != null ? (int[])ui.alertCounts.Clone() : new int[0],
+                NetworkUse = ReadNetworkUse(),
+                ResidentialLots = CountResidentialLots(),
             };
+        }
+
+        /// <summary>Consumption and capacity of the three networks (PowerWaterWaste statics). Empty on a read error.</summary>
+        private static Dictionary<Category, (float Consumption, float Capacity)> ReadNetworkUse()
+        {
+            Dictionary<Category, (float Consumption, float Capacity)> result = new();
+            try
+            {
+                result[Category.Energy] = (PowerWaterWaste.power_Consumption, PowerWaterWaste.power_Capacity);
+                result[Category.Water] = (PowerWaterWaste.water_Consumption, PowerWaterWaste.water_Capacity);
+                result[Category.Waste] = (PowerWaterWaste.waste_Consumption, PowerWaterWaste.waste_Capacity);
+            }
+            catch (System.Exception)
+            {
+                result.Clear();
+            }
+            return result;
+        }
+
+        /// <summary>Residential lots of the city (zoned, built or not), for the "networks first" card.</summary>
+        private static int CountResidentialLots()
+        {
+            LotUnit[] lots = LotManager.lots;
+            if (lots == null)
+            {
+                return 0;
+            }
+
+            int count = 0;
+            foreach (LotUnit lu in lots)
+            {
+                if (lu != null && lu.data != null && lu.rci == RCI.R)
+                {
+                    count++;
+                }
+            }
+            return count;
         }
 
         /// <summary>

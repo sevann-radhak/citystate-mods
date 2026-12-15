@@ -36,7 +36,12 @@ namespace CityAdvisor.src.Core.Advising
                 }
             }
 
-            result.AddRange(city.Report.Problems.Select(g => FromGroup(g, city.Report.LotNeeds)));
+            result.AddRange(city.Report.Problems.Select(g => FromGroup(g, city.Report.LotNeeds, city.State)));
+            Advice networksFirst = NetworksFirstAdvice(city);
+            if (networksFirst != null)
+            {
+                result.Add(networksFirst);
+            }
             Advice nature = NatureAdvice(city.Report.Nature);
             if (nature != null)
             {
@@ -249,7 +254,9 @@ namespace CityAdvisor.src.Core.Advising
                 TitleKey = AdviceKeys.NoServiceTitle,
                 CauseKey = AdviceKeys.NoServiceCause,
                 FixKey = FixKeyOf(decision.Action),
-                Args = new object[] { balance.Service, lots.Count, Rounding.Whole(balance.Demand), balance.Idle },
+                // {7}: blocks of the new building (the "replace" fix). {4} to {6} belong to the shortage card.
+                Args = new object[] { balance.Service, lots.Count, Rounding.Whole(balance.Demand),
+                    decision.Action == ServiceAction.Replace ? (object)decision.Target : balance.Idle, null, null, null, (decision.Action is ServiceAction.Build or ServiceAction.Replace ? decision.Building.Blocks : 0) },
                 Homes = HomesIn(lots),
                 Plan = PlanOf(decision, lots, true, city),
                 Target = TargetOf(decision),
@@ -276,6 +283,7 @@ namespace CityAdvisor.src.Core.Advising
                     staff,
                     Rounding.Whole(staff?.Snapshot.Workers ?? 0f),
                     Rounding.Whole(staff?.Snapshot.Jobs ?? 0f),
+                    (decision.Action is ServiceAction.Build or ServiceAction.Replace ? decision.Building.Blocks : 0),
                 },
                 Homes = HomesIn(lots),
                 Plan = PlanOf(decision, lots, false, city),
@@ -325,11 +333,63 @@ namespace CityAdvisor.src.Core.Advising
             };
         }
 
-        private static Advice FromGroup(ProblemGroup group, IReadOnlyList<LotNeedSnapshot> lots)
+        /// <summary>
+        /// SPEC v8.5, 5: a new city builds its networks first (the game's tutorial order: water, power, landfill). When
+        /// the city has homes and one of the three networks has no built building, one information card names them.
+        /// Args: {0} the missing networks.
+        /// </summary>
+        public static Advice NetworksFirstAdvice(CitySnapshot city)
         {
-            ISet<int> buildings = new HashSet<int>(group.Buildings.Select(b => b.Snapshot.LotIndex));
+            if (city?.State == null || city.Report == null || city.State.ResidentialLots < 1)
+            {
+                return null;
+            }
+
+            List<TextRef> missing = new();
+            foreach (Category network in new[] { Category.Water, Category.Energy, Category.Waste })
+            {
+                if (!city.Report.Buildings.Any(b => b.Snapshot.Category == network && b.Snapshot.IsBuilt))
+                {
+                    missing.Add(new TextRef(ProblemKeys.CategoryName(network)));
+                }
+            }
+            if (missing.Count == 0)
+            {
+                return null;
+            }
+
             return new Advice
             {
+                Id = "services|networksFirst",
+                Domain = AdviceDomain.Services,
+                Severity = Severity.Info,
+                TitleKey = AdviceKeys.NetworksFirstTitle,
+                CauseKey = AdviceKeys.NetworksFirstCause,
+                FixKey = AdviceKeys.NetworksFirstFix,
+                Args = new object[] { missing },
+                AnyCategory = true,
+                Impact = Impact.Comfort,
+            };
+        }
+
+        /// <summary>
+        /// A card of building problems. A network card (SPEC v8.5, 5) gets the capacity to add as its note:
+        /// consumption × 1.15 − capacity, only at the warning load or above. Args: {0} capacity to add.
+        /// </summary>
+        private static Advice FromGroup(ProblemGroup group, IReadOnlyList<LotNeedSnapshot> lots, CityState state)
+        {
+            ISet<int> buildings = new HashSet<int>(group.Buildings.Select(b => b.Snapshot.LotIndex));
+            float? needed = null;
+            if (group.IsNetwork && state?.NetworkUse != null
+                && state.NetworkUse.TryGetValue(group.Category, out (float Consumption, float Capacity) use))
+            {
+                needed = NetworkNeed.Needed(use.Consumption, use.Capacity);
+            }
+
+            return new Advice
+            {
+                NoteKey = needed.HasValue ? AdviceKeys.NoteNetworkNeed : null,
+                Args = needed.HasValue ? new object[] { Rounding.Whole(needed.Value) } : Array.Empty<object>(),
                 Id = "buildings|" + group.Key,
                 Domain = AdviceDomain.Services,
                 Severity = group.Severity,
@@ -367,13 +427,14 @@ namespace CityAdvisor.src.Core.Advising
                 ServiceAction.Improve => AdviceKeys.FixImprove,
                 ServiceAction.Expand => AdviceKeys.FixExpand,
                 ServiceAction.Build => AdviceKeys.FixBuild,
+                ServiceAction.Replace => AdviceKeys.FixReplace,
                 _ => AdviceKeys.FixWait,
             };
         }
 
         private static AdvicePlan PlanOf(ServiceDecision decision, IReadOnlyList<LotNeedSnapshot> lots, bool unserved, CitySnapshot city)
         {
-            return decision.Action != ServiceAction.Build
+            return decision.Action is not ServiceAction.Build and not ServiceAction.Replace
                 ? null
                 : new AdvicePlan
                 {
@@ -387,7 +448,7 @@ namespace CityAdvisor.src.Core.Advising
 
         private static MapTarget TargetOf(ServiceDecision decision)
         {
-            if (decision.Action == ServiceAction.Build)
+            if (decision.Action is ServiceAction.Build or ServiceAction.Replace)
             {
                 return new MapTarget(decision.Site.X, decision.Site.Y, decision.Site.Z);
             }

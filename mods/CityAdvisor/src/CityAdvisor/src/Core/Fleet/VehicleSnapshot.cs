@@ -1,6 +1,6 @@
 namespace CityAdvisor.src.Core.Fleet
 {
-    /// <summary>What a vehicle does now. Moving, AtStop and Waiting are on the road; Parked is off it.</summary>
+    /// <summary>What a vehicle does now. Moving, AtStop and Waiting (stopped in traffic) are on the road; Parked is off it.</summary>
     public enum VehicleState
     {
         Moving,
@@ -13,7 +13,7 @@ namespace CityAdvisor.src.Core.Fleet
     public readonly struct VehicleSnapshot
     {
         public VehicleSnapshot(int agentIndex, FleetKind kind, int ownerLot, float x, float y, float z, float headingDeg,
-            VehicleState state, float speed, int lineIndex = -1)
+            VehicleState state, float speed, int lineIndex = -1, int pathIndex = -1, int step = 0)
         {
             AgentIndex = agentIndex;
             Kind = kind;
@@ -25,6 +25,8 @@ namespace CityAdvisor.src.Core.Fleet
             State = state;
             Speed = speed;
             LineIndex = lineIndex;
+            PathIndex = pathIndex;
+            Step = step;
         }
 
         /// <summary>Index in TrafficManager.allAgents. Below 0: the slot has no vehicle yet.</summary>
@@ -51,6 +53,18 @@ namespace CityAdvisor.src.Core.Fleet
 
         /// <summary>Buses only: the line id (allPaths index) the bus drives now; -1 when it drives no line.</summary>
         public int LineIndex { get; }
+
+        /// <summary>
+        /// The route the vehicle drives now (TrafficManager.allPaths index): the game's workPathIndex while goingToWork,
+        /// else homePathIndex (TrafficAgent.GetNode). A bus on a line has the line id here. -1 when it has none.
+        /// </summary>
+        public int PathIndex { get; }
+
+        /// <summary>
+        /// How far along its route the vehicle is: the game's TrafficAgent.pathIndex, the index of the node it drives
+        /// to now (its current step is from node Step - 1 to node Step). It is not an allPaths index (SPEC v8.8.1).
+        /// </summary>
+        public int Step { get; }
 
         /// <summary>True when the slot has a vehicle.</summary>
         public bool Exists => AgentIndex >= 0;

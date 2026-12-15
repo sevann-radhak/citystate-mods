@@ -88,6 +88,21 @@ namespace CityAdvisor.src.Core.Analysis
             return Math.Min(MaxDotMeters, DotMeters * byWeight * Math.Max(1f, zoomScale));
         }
 
+        /// <summary>Diameter of the mark of a home with little nature, in metres (SPEC v8.8.1).</summary>
+        public const float HomeMeters = 14f;
+
+        /// <summary>Largest diameter of the mark of a home, far from the ground.</summary>
+        public const float MaxHomeMeters = 40f;
+
+        /// <summary>
+        /// Diameter of the mark of a home: <see cref="HomeMeters"/> near, growing with the zoom like the nature dots, so
+        /// the homes stay easy to see from far.
+        /// </summary>
+        public static float HomeSize(float zoomScale)
+        {
+            return Math.Min(MaxHomeMeters, HomeMeters * Math.Max(1f, zoomScale));
+        }
+
         /// <summary>
         /// The mark of a home: red (Low) below 35, gold (Fair) below 50, none from 50. Only homes with residents.
         /// </summary>

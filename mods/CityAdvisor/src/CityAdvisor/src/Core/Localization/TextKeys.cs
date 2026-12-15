@@ -155,6 +155,49 @@ namespace CityAdvisor.src.Core.Localization
         public const string FleetEndParked = Prefix + "fleet.endParked";
         public const string FleetEndGone = Prefix + "fleet.endGone";
 
+        // Vehicle card (SPEC v8.5, 1c): state chips, row labels and values, buttons
+        public const string ChipOnRoad = Prefix + "card.chipOnRoad";
+        public const string ChipStopped = Prefix + "card.chipStopped";
+        public const string ChipAtStop = Prefix + "card.chipAtStop";
+        public const string ChipParked = Prefix + "card.chipParked";
+        public const string CardOwner = Prefix + "card.owner";
+        public const string CardStatus = Prefix + "card.status";
+        public const string CardOnDuty = Prefix + "card.onDuty";
+        public const string CardSpeed = Prefix + "card.speed";
+        public const string CardKmh = Prefix + "card.kmh";
+        public const string CardLine = Prefix + "card.line";
+        public const string CardReturning = Prefix + "card.returning";
+        public const string CardLineRiders = Prefix + "card.lineRiders";
+        public const string CardPerBus = Prefix + "card.perBus";
+        public const string CardPerBusValue = Prefix + "card.perBusValue";
+        public const string CardBusesOnLine = Prefix + "card.busesOnLine";
+        public const string CardLineSpeed = Prefix + "card.lineSpeed";
+        public const string CardPercent = Prefix + "card.percent";
+        public const string CardDestination = Prefix + "card.destination";
+        public const string CardDistance = Prefix + "card.distance";
+        public const string CardGoDestination = Prefix + "card.goDestination";
+        public const string CardShowRoute = Prefix + "card.showRoute";
+        public const string CardHideRoute = Prefix + "card.hideRoute";
+        public const string CardTrashPiles = Prefix + "card.trashPiles";
+        public const string CardWasteLoad = Prefix + "card.wasteLoad";
+        public const string DetailFleetStaff = Prefix + "detail.fleetStaff";
+
+        // SPEC v8.8: destination name fallback and the list of active vehicles in the Buildings tab
+        public const string CardBuilding = Prefix + "card.building";
+        public const string FleetListTitle = Prefix + "fleetList.title";
+        public const string FleetListNone = Prefix + "fleetList.none";
+        public const string FleetListDestination = Prefix + "fleetList.destination";
+        public const string FleetListMore = Prefix + "fleetList.more";
+
+        // Panel (SPEC v8.5, 2 and 5)
+        public const string PanelIcons = Prefix + "panel.icons";
+        public const string PanelIconsTooltip = Prefix + "panel.iconsTooltip";
+        public const string PanelHeaderBuildings = Prefix + "panel.headerBuildings";
+        public const string PanelHeaderCritical = Prefix + "panel.headerCritical";
+        public const string PanelHeaderWarning = Prefix + "panel.headerWarning";
+        public const string PanelHeaderWatch = Prefix + "panel.headerWatch";
+        public const string PanelNoServices = Prefix + "panel.noServices";
+
         /// <summary>Text that says how many buildings a problem affects.</summary>
         public const string ProblemAffects = Prefix + "problem.affects";
 

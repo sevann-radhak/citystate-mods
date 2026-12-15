@@ -32,7 +32,18 @@ namespace CityAdvisor.src.Core.Localization
         public const string FixImprove = Prefix + "fix.improve";
         public const string FixExpand = Prefix + "fix.expand";
         public const string FixBuild = Prefix + "fix.build";
+
+        // SPEC v8.5: {3} the small building to replace, {7} blocks of the new one
+        public const string FixReplace = Prefix + "fix.replace";
         public const string FixWait = Prefix + "fix.wait";
         public const string NoteStaffFirst = Prefix + "note.staffFirst";
+
+        // SPEC v8.5: {0} capacity to add to a network (consumption × 1.15 − capacity)
+        public const string NoteNetworkNeed = Prefix + "note.networkNeed";
+
+        // SPEC v8.5: {0} the networks without a building (water, power, waste)
+        public const string NetworksFirstTitle = Prefix + "networksFirst.title";
+        public const string NetworksFirstCause = Prefix + "networksFirst.cause";
+        public const string NetworksFirstFix = Prefix + "networksFirst.fix";
     }
 }

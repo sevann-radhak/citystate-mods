@@ -766,7 +766,7 @@
     },
     {
       "key": "cityadvisor.panel.keepFilter",
-      "text": "保留在地图上"
+      "text": "保留筛选"
     },
     {
       "key": "cityadvisor.panel.keepFilterTooltip",
@@ -1347,6 +1347,174 @@
     {
       "key": "cityadvisor.fleet.endGone",
       "text": "已不在地图上：跟随已停止"
+    },
+    {
+      "key": "cityadvisor.advice.note.networkNeed",
+      "text": "增加约 {0} 的容量（用量 × 1.15 - 容量）。"
+    },
+    {
+      "key": "cityadvisor.advice.networksFirst.title",
+      "text": "先建设基础网络"
+    },
+    {
+      "key": "cityadvisor.advice.networksFirst.cause",
+      "text": "城市已有住宅，但没有以下设施：{0}。"
+    },
+    {
+      "key": "cityadvisor.advice.networksFirst.fix",
+      "text": "先建设供水、电力和垃圾填埋场。其他服务等人口增长后再建。"
+    },
+    {
+      "key": "cityadvisor.advice.fix.replace",
+      "text": "替换 {3}：拆除小建筑，再建一座 {7} 个区块的建筑。“规划”按钮会显示位置。"
+    },
+    {
+      "key": "cityadvisor.card.chipOnRoad",
+      "text": "行驶中"
+    },
+    {
+      "key": "cityadvisor.card.chipStopped",
+      "text": "交通中停止"
+    },
+    {
+      "key": "cityadvisor.card.chipAtStop",
+      "text": "在站点"
+    },
+    {
+      "key": "cityadvisor.card.chipParked",
+      "text": "已停放"
+    },
+    {
+      "key": "cityadvisor.card.owner",
+      "text": "所属"
+    },
+    {
+      "key": "cityadvisor.card.status",
+      "text": "状态"
+    },
+    {
+      "key": "cityadvisor.card.onDuty",
+      "text": "执勤中"
+    },
+    {
+      "key": "cityadvisor.card.speed",
+      "text": "速度"
+    },
+    {
+      "key": "cityadvisor.card.kmh",
+      "text": "{0} km/h"
+    },
+    {
+      "key": "cityadvisor.card.line",
+      "text": "线路"
+    },
+    {
+      "key": "cityadvisor.card.returning",
+      "text": "正在返回车库"
+    },
+    {
+      "key": "cityadvisor.card.lineRiders",
+      "text": "线路乘客"
+    },
+    {
+      "key": "cityadvisor.card.perBus",
+      "text": "每辆巴士乘客"
+    },
+    {
+      "key": "cityadvisor.card.perBusValue",
+      "text": "每辆约 {0} 人（线路平均）"
+    },
+    {
+      "key": "cityadvisor.card.busesOnLine",
+      "text": "线路巴士 {0}/{1}"
+    },
+    {
+      "key": "cityadvisor.card.lineSpeed",
+      "text": "线路速度"
+    },
+    {
+      "key": "cityadvisor.card.percent",
+      "text": "{0} %"
+    },
+    {
+      "key": "cityadvisor.card.destination",
+      "text": "目的地"
+    },
+    {
+      "key": "cityadvisor.card.distance",
+      "text": "距离 {0} 米"
+    },
+    {
+      "key": "cityadvisor.card.goDestination",
+      "text": "前往目的地"
+    },
+    {
+      "key": "cityadvisor.card.showRoute",
+      "text": "显示路线"
+    },
+    {
+      "key": "cityadvisor.card.hideRoute",
+      "text": "隐藏路线"
+    },
+    {
+      "key": "cityadvisor.card.trashPiles",
+      "text": "城市垃圾堆"
+    },
+    {
+      "key": "cityadvisor.card.wasteLoad",
+      "text": "垃圾处理网络负荷"
+    },
+    {
+      "key": "cityadvisor.detail.fleetStaff",
+      "text": " · 人员可派 {0} 辆（每 {1} 名员工 1 辆）"
+    },
+    {
+      "key": "cityadvisor.card.building",
+      "text": "建筑"
+    },
+    {
+      "key": "cityadvisor.fleetList.title",
+      "text": "行驶中的车辆 ({0})"
+    },
+    {
+      "key": "cityadvisor.fleetList.none",
+      "text": "现在没有车辆在路上"
+    },
+    {
+      "key": "cityadvisor.fleetList.destination",
+      "text": "距目的地 {0} 米"
+    },
+    {
+      "key": "cityadvisor.fleetList.more",
+      "text": "还有 {0} 辆"
+    },
+    {
+      "key": "cityadvisor.panel.icons",
+      "text": "显示/隐藏 (F6)"
+    },
+    {
+      "key": "cityadvisor.panel.iconsTooltip",
+      "text": "显示或隐藏地图图标 (F6)"
+    },
+    {
+      "key": "cityadvisor.panel.headerBuildings",
+      "text": "建筑 {0}"
+    },
+    {
+      "key": "cityadvisor.panel.headerCritical",
+      "text": "严重 {0}"
+    },
+    {
+      "key": "cityadvisor.panel.headerWarning",
+      "text": "警告 {0}"
+    },
+    {
+      "key": "cityadvisor.panel.headerWatch",
+      "text": "关注 {0}"
+    },
+    {
+      "key": "cityadvisor.panel.noServices",
+      "text": "还没有公共服务"
     }
   ]
 }
