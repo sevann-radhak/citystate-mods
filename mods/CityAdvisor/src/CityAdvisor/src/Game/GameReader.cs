@@ -394,8 +394,7 @@ namespace CityAdvisor.src.Game
                 return string.Empty;
             }
 
-            string text = Loc._?.Text(key);
-            return string.IsNullOrEmpty(text) || text == "'" + key + "'" ? lu.serviceType.ToString() : text;
+            return GameServices.GameText(key) ?? lu.serviceType.ToString();
         }
 
         /// <summary>

@@ -177,6 +177,50 @@ namespace CityAdvisor.src.Game
             Metropolis_Camera._?.MoveCameraTo(new Vector3(x, y, z), keepZoom: true);
         }
 
+        /// <summary>The mod's language when the player chose one; null = the game's language. Game names (building
+        /// types, services) follow it, so the map and the panel do not mix two languages.</summary>
+        public static string NameLanguage;
+
+        private static readonly Dictionary<string, LocData> locData = new();
+
+        /// <summary>
+        /// A game text in the mod's language: the game ships every language as a LocData resource with the same key
+        /// index (Loc.GetIndexForKey). Falls back to the game's current language. Null when the key has no text.
+        /// </summary>
+        public static string GameText(string key)
+        {
+            if (Loc._ == null || string.IsNullOrEmpty(key))
+            {
+                return null;
+            }
+
+            try
+            {
+                string language = NameLanguage;
+                if (!string.IsNullOrEmpty(language) && language != Loc._.Language)
+                {
+                    if (!locData.TryGetValue(language, out LocData data))
+                    {
+                        data = Resources.Load<LocData>(language);   // Null for an unknown language: cached too
+                        locData[language] = data;
+                    }
+                    int index = Loc._.GetIndexForKey(key);
+                    if (data != null && data.translations != null && index >= 0 && index < data.translations.Length
+                        && !string.IsNullOrEmpty(data.translations[index]))
+                    {
+                        return data.translations[index];
+                    }
+                }
+            }
+            catch (Exception)
+            {
+                // The game's language data changed: the current language is used below.
+            }
+
+            string text = Loc._.Text(key);
+            return string.IsNullOrEmpty(text) || text == "'" + key + "'" ? null : text;
+        }
+
         /// <summary>The game's own name of a coverage service, e.g. "Elementary School". Falls back to the enum name.</summary>
         public static string NameOf(CoverageService service)
         {
@@ -193,8 +237,7 @@ namespace CityAdvisor.src.Game
                 return fallback;
             }
 
-            string text = Loc._.Text(key);
-            return string.IsNullOrEmpty(text) || text == "'" + key + "'" ? fallback : text;
+            return GameText(key) ?? fallback;
         }
 
         /// <summary>The game's own name of a sub-type chip, e.g. "Recycling Center". Falls back to the enum name.</summary>
@@ -217,8 +260,7 @@ namespace CityAdvisor.src.Game
                 return kind.ToString();
             }
 
-            string text = Loc._.Text(key);
-            return string.IsNullOrEmpty(text) || text == "'" + key + "'" ? kind.ToString() : text;
+            return GameText(key) ?? kind.ToString();
         }
 
         /// <summary>The game's budget funding of the estate of a category, 0 to 100. 100 when unknown.</summary>

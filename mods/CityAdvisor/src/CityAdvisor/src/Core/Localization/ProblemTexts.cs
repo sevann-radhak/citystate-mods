@@ -35,9 +35,17 @@ namespace CityAdvisor.src.Core.Localization
         /// <summary>Name of a building, e.g. "Elementary School #7".</summary>
         public string BuildingName(BuildingReport report)
         {
-            string type = string.IsNullOrEmpty(report.Snapshot.TypeName)
-                ? text.Get(TextKeys.BuildingParkFallback)
-                : BuildingNames.Shorten(report.Snapshot.TypeName);
+            // Education levels: the mod's short names ("Primary", "Primaria"), the same as the filter chips, in the
+            // mod's language. Other types: the game's name, shortened when it is a known long name.
+            string type = report.Snapshot.Kind switch
+            {
+                ServiceKind.Elementary => text.Get(TextKeys.KindElementary),
+                ServiceKind.HighSchool => text.Get(TextKeys.KindHighSchool),
+                ServiceKind.University => text.Get(TextKeys.KindUniversity),
+                _ => string.IsNullOrEmpty(report.Snapshot.TypeName)
+                    ? text.Get(TextKeys.BuildingParkFallback)
+                    : BuildingNames.Shorten(report.Snapshot.TypeName),
+            };
             return text.Get(TextKeys.BuildingName, type, report.Ordinal);
         }
 

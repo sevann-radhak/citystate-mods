@@ -102,6 +102,21 @@ namespace CityAdvisor.Tests
             Assert.Equal("1,771 users for 1,491 places (119 %).", texts.Cause(group));
         }
 
+        [Theory]
+        [InlineData("English", "Primary #4")]
+        [InlineData("Spanish", "Primaria #4")]
+        public void EducationBuildingNamesFollowTheModLanguage(string language, string expected)
+        {
+            // The game name is in the game's language (Spanish here); the mod's name wins for education levels.
+            var f = new TextFormatter(new TestData.DictionarySource(LocFiles.Load(language + ".json")));
+            f.SetLanguage(language);
+            var texts = new ProblemTexts(f);
+            var snapshot = new BuildingSnapshot { Category = Category.Education, TypeName = "Educación primaria", Kind = ServiceKind.Elementary };
+            var report = new BuildingReport(snapshot, 4, Diagnosis.Ok, 0.5f);
+
+            Assert.Equal(expected, texts.BuildingName(report));
+        }
+
         [Fact]
         public void SpanishProblemTextsUseSpanishGrouping()
         {

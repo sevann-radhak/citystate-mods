@@ -2211,6 +2211,7 @@ namespace CityAdvisor.src
             try
             {
                 string language = settings?.language ?? GameTextSource.CurrentLanguage;
+                GameServices.NameLanguage = settings?.language;   // Game names (building types) follow the mod's language
                 ReplaceTextSource();
                 formatter.SetLanguage(language);
                 button?.SetTooltip(formatter.Get(TextKeys.ToolbarTooltip));
@@ -2236,6 +2237,13 @@ namespace CityAdvisor.src
                 if (!string.IsNullOrEmpty(language) && !LanguageCatalog.IsSupported(language))
                 {
                     LogWarning("No translation for " + language + ": using English.");
+                }
+                if (cityReady)
+                {
+                    // The building names are read with the scan: read them again in the new language now.
+                    lastScan = Time.realtimeSinceStartup;
+                    dirty = false;
+                    Scan();
                 }
                 Redraw();
             }
