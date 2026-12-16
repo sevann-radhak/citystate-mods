@@ -72,7 +72,7 @@ namespace CityAdvisor.src
 
         // The panel shows the cards of every advisor. A new domain (traffic, taxes, zoning) is one more entry.
         private readonly NetworkHistory networkHistory = new();   // Monthly network loads, for the "critical soon" forecast
-        private readonly IReadOnlyList<IAdvisor> advisors = new IAdvisor[] { new ServicesAdvisor() };
+        private readonly IReadOnlyList<IAdvisor> advisors = new IAdvisor[] { new ServicesAdvisor(), new FinanceAdvisor() };
         private IReadOnlyList<Advice> advice = new Advice[0];
         private readonly MapMarkers map = new();
         private readonly ServicePanel panel = new();
@@ -245,6 +245,7 @@ namespace CityAdvisor.src
 
             ClosePlan();
             ClearVehicle();
+            selection.Clear();   // A new sub-type view: the detail closes
             settings.subTypes = chosen.Count == 0 || chosen.Count == offered.Count
                 ? new List<int>()
                 : chosen.Select(k => (int)k).ToList();
@@ -277,6 +278,11 @@ namespace CityAdvisor.src
             return GameServices.Money(value);
         }
 
+        string IPanelHost.GameText(string key)
+        {
+            return GameServices.GameText(key) ?? key;
+        }
+
         void IPanelHost.SetSort(BuildingSort sort)
         {
             settings.sortKey = (int)sort;
@@ -285,6 +291,8 @@ namespace CityAdvisor.src
 
         void IPanelHost.SetStatusFilter(BuildingFilter filter)
         {
+            ClosePlan();
+            selection.Clear();   // A new status view: the detail closes (a new sort does not)
             settings.filterKey = (int)filter;
             Changed();
         }
@@ -381,8 +389,8 @@ namespace CityAdvisor.src
             windowKey = SGModAPI.RegisterKey(this, "window", "City Advisor: panel", KeyCode.F9);
 
             formatter = new TextFormatter(new GameTextSource(), key => LogWarning("Missing text key: " + key));
-            texts = new ProblemTexts(formatter);
-            adviceTexts = new AdviceTexts(formatter, texts, GameServices.NameOf);
+            texts = new ProblemTexts(formatter, GameServices.Money);
+            adviceTexts = new AdviceTexts(formatter, texts, GameServices.NameOf, GameServices.Money);
             planTexts = new PlanTexts(formatter, GameServices.NameOf, GameServices.Money);
             insight = new InsightTexts(formatter);
             fleetTexts = new FleetTexts(formatter);
@@ -852,6 +860,13 @@ namespace CityAdvisor.src
             }
         }
 
+        /// <summary>The panel changed what it shows (mode, tab): the detail and the open proposal close, and the panel is drawn again.</summary>
+        void IPanelHost.ClearSelection()
+        {
+            ClosePlan();
+            ClearSelection();   // Clears the selection and redraws
+        }
+
         /// <summary>
         /// "Show homes" / "Go to the home": the category of the card becomes the filter, the markers come on (its
         /// homes are a map layer of that filter) and the camera moves to the place, or to the one place.
@@ -1022,7 +1037,7 @@ namespace CityAdvisor.src
             {
                 Count(ref drawMs, ref drawMaxMs, ref drawCount);
             }
-            HoverNature(cam);
+            HoverMap(cam);
         }
 
         // ---- Vehicles (SPEC v8.4) ----
@@ -1669,36 +1684,15 @@ namespace CityAdvisor.src
             Redraw();
         }
 
-        /// <summary>"Show vehicles": the camera goes to the moving vehicle of the building nearest to it, and they grow for 5 s.</summary>
-        void IPanelHost.ShowVehicles(int lotIndex)
-        {
-            Camera cam = Metropolis_Camera.cam;
-            Vector3 from = cam != null ? cam.transform.position : Vector3.zero;
-            List<VehicleSnapshot> own = vehicles.Where(v => v.OwnerLot == lotIndex && v.Exists).ToList();
-            if (own.Count == 0)
-            {
-                return;
-            }
-
-            VehicleSnapshot target = own
-                .OrderBy(v => v.OnRoad ? 0 : 1)
-                .ThenBy(v => ((v.X - from.x) * (v.X - from.x)) + ((v.Z - from.z) * (v.Z - from.z)))
-                .First();
-            ClearVehicle();   // The camera goes to another vehicle
-            settings.showMarkers = true;
-            uiHidden = false;
-            map.SetHidden(false);
-            vehicleMarkers.Highlight(lotIndex);
-            GameServices.GoTo(target.X, target.Y, target.Z, panel.ScreenRect());
-            lastVehicles = -100f;   // Read at once, so the icons come with the camera
-            Redraw();
-        }
+        // The stops of the lines grouped by kerb point, and the people near the stops already read since the last scan.
+        private IReadOnlyList<StopPlace> stopPlaces = Array.Empty<StopPlace>();
+        private readonly Dictionary<(int, int), (int Residents, int Jobs, float Reach)?> reachCache = new();
 
         /// <summary>
-        /// "Nature 28/100" near the mouse over a marked home. The homes are drawn as a mesh, so the nearest one is
-        /// looked up on screen, every third frame.
+        /// The hover card near the mouse: "Nature 28/100" over a marked home, the lines and people of a bus stop, or a
+        /// vehicle. The homes and the stops are drawn as meshes, so the nearest one is looked up on screen, every third frame.
         /// </summary>
-        private void HoverNature(Camera cam)
+        private void HoverMap(Camera cam)
         {
             if (++hoverFrame % 3 != 0)
             {
@@ -1727,11 +1721,94 @@ namespace CityAdvisor.src
                     }
                 }
             }
+            if (tip == null && transitShown && cam != null && !panel.ContainsScreenPoint(mouse))
+            {
+                tip = StopTipAt(cam, mouse);
+            }
             if (tip == null && vehicleMarkers.Hovered.HasValue && !panel.ContainsScreenPoint(mouse))
             {
                 tip = VehicleTooltip(vehicleMarkers.Hovered.Value);
             }
             map.SetHover(tip, mouse);
+        }
+
+        /// <summary>
+        /// The stop card of the stop place nearest to the mouse (24 px at most). Only stops the map shows count: lines with
+        /// stops on, and when a line is chosen only its own stops. Null when none.
+        /// </summary>
+        private string StopTipAt(Camera cam, Vector2 mouse)
+        {
+            const float reach = 24f;
+            float best = reach * reach;
+            StopPlace found = null;
+            foreach (StopPlace place in stopPlaces)
+            {
+                bool shown = highlightLine >= 0
+                    ? place.Lines.Any(l => l.Id == highlightLine && TransitLayerSettings.For(settings.transitLayers, l.Mode).showStops)
+                    : place.Lines.Any(l => TransitLayerSettings.For(settings.transitLayers, l.Mode).showStops);
+                if (!shown)
+                {
+                    continue;
+                }
+
+                Vector3 screen = cam.WorldToScreenPoint(new Vector3(place.X, place.Y, place.Z));
+                if (screen.z <= 0f)
+                {
+                    continue;
+                }
+
+                float d = (new Vector2(screen.x, screen.y) - mouse).sqrMagnitude;
+                if (d < best)
+                {
+                    best = d;
+                    found = place;
+                }
+            }
+            return found == null ? null : StopTooltip(found);
+        }
+
+        /// <summary>
+        /// The card of a stop: its lines (with their colour), the buses and riders of those lines, the people within walking
+        /// reach (read once per stop until the next scan), and a line that misses buses. The game does not count the people who
+        /// wait at a stop, so there is no such number.
+        /// </summary>
+        private string StopTooltip(StopPlace place)
+        {
+            List<string> names = place.Lines.Select(l =>
+                "<color=#" + ColorUtility.ToHtmlStringRGB(new Color(l.R, l.G, l.B)) + ">●</color> " + formatter.Get(TextKeys.LegendLine, l.Number)).ToList();
+            List<string> lines = new()
+            {
+                "<b>" + formatter.Get(TextKeys.StopTitle) + "</b> · " + string.Join(", ", names),
+            };
+
+            List<TransitLineStats> stats = place.Lines.Where(l => l.Stats != null).Select(l => l.Stats).ToList();
+            if (stats.Count > 0)
+            {
+                lines.Add(formatter.Get(TextKeys.StopBuses, stats.Sum(x => x.Assigned), stats.Sum(x => x.Users)));
+            }
+
+            (int, int) key = ((int)Math.Round(place.X / StopPlaces.CellMeters), (int)Math.Round(place.Z / StopPlaces.CellMeters));
+            if (!reachCache.TryGetValue(key, out (int Residents, int Jobs, float Reach)? around))
+            {
+                around = reader.WalkingReach(place.X, place.Z);
+                reachCache[key] = around;
+            }
+            if (around.HasValue)
+            {
+                lines.Add(formatter.Get(TextKeys.StopReach, Rounding.Whole(around.Value.Reach), around.Value.Residents, around.Value.Jobs));
+            }
+
+            TransitLine missing = place.Lines.FirstOrDefault(l => l.Stats != null && l.Stats.MissingBuses > 0);
+            if (missing != null)
+            {
+                lines.Add(Amber(formatter.Get(TextKeys.StopMissing, missing.Number, missing.Stats.MissingBuses)));
+            }
+            return string.Join("\n", lines);
+        }
+
+        private static string Amber(string s)
+        {
+            return "<color=#" + ColorUtility.ToHtmlStringRGB(Palette.ChipWarning) + ">" + s + "</color>";
         }
 
         /// <summary>Draws the rings for this frame. Called from the runner's LateUpdate.</summary>
@@ -1777,6 +1854,30 @@ namespace CityAdvisor.src
             return new ViewFilter(filter, kinds, (BuildingFilter)Mathf.Clamp(settings.filterKey, 0, 3));
         }
 
+        private string lastExpensesLine;
+
+        /// <summary>
+        /// Developer line: the Expenses alerts of the mod against the game's count. The game counts one alert per lot, so
+        /// the mod can be higher. Information only; written when the pair changes.
+        /// </summary>
+        private void DiagExpenses(CityState city)
+        {
+            if (settings == null || !settings.diagnostics)
+            {
+                return;
+            }
+
+            int mod = report.Buildings.Count(b => b.Diagnosis.Problem == ProblemId.Expenses)
+                + report.Problems.Where(g => g.Problem == ProblemId.NetworkExpenses).Sum(g => g.Buildings.Count);
+            int game = CityAdvisor.src.Core.Outcomes.GameAlerts.Count(city.GameAlerts, CityAdvisor.src.Core.Outcomes.GameAlert.Expenses);
+            string line = "Expenses check: mod " + mod + ", game " + game;
+            if (line != lastExpensesLine)
+            {
+                lastExpensesLine = line;
+                Diag(line);
+            }
+        }
+
         private void Scan()
         {
             CityState city = reader.ReadCity();
@@ -1792,8 +1893,12 @@ namespace CityAdvisor.src
             history.Fill(snapshots);
             fleetIdle.Fill(snapshots);
             report = analyzer.Analyze(snapshots, city, reader.ReadLotNeeds());
+            map.FleetLevel = report.FleetLevel;   // A depot's marker colour follows the bus fleet of the city
+            DiagExpenses(city);
             CitySnapshot snapshot = new(report, city, GameAdvice.Read());
             transitLines = ReadTransit();
+            stopPlaces = StopPlaces.Of(transitLines);
+            reachCache.Clear();
             linesById = transitLines.GroupBy(l => l.Id).ToDictionary(g => g.Key, g => g.First());
             // The nature sources are many: they are read only while the Nature card is shown.
             natureSources = MarkersView().Categories.Contains(Category.Nature)
@@ -1849,6 +1954,7 @@ namespace CityAdvisor.src
             ClearVehicle();
             selectedLot = lotIndex;
             catchmentHidden = false;
+            panel.RevealSelection();   // The row of the building goes to the top of the list
             if (fly)
             {
                 BuildingReport target = report.Buildings.FirstOrDefault(b => b.Snapshot.LotIndex == lotIndex);
@@ -2066,6 +2172,10 @@ namespace CityAdvisor.src
             else
             {
                 layers.ClearTransit();
+                if (!view.Categories.Contains(Category.Transport))
+                {
+                    highlightLine = -1;   // The legend is gone: no line stays chosen
+                }
             }
 
             // The 400 m rings follow the markers (F6): hidden when the markers are off.
@@ -2132,28 +2242,41 @@ namespace CityAdvisor.src
         private string BuildingTooltip(BuildingReport b)
         {
             Diagnosis d = b.Diagnosis;
-            string colour = ColorUtility.ToHtmlStringRGB(MapMarkers.StatusColorOf(b));
+            string colour = ColorUtility.ToHtmlStringRGB(MapMarkers.StatusColorOf(b, report.FleetLevel));
             string head = "<b>" + texts.BuildingName(b) + "</b>   <color=#" + colour + "><b>";
+
+            // An open depot without a problem of its own takes the level and the words of the city's bus fleet.
+            ProblemGroup fleet = b.IsOpen && b.Snapshot.IsFleet && (d.Problem == ProblemId.None || d.Problem == ProblemId.DepotFull)
+                ? report.Problems.FirstOrDefault(g => g.Problem == ProblemId.BusFleetShort || g.Problem == ProblemId.BusFleetTight)
+                : null;
             if (!b.IsOpen)
             {
                 head += formatter.Get(TextKeys.ValueNoService) + "</b></color>";
             }
             else
             {
-                string level = d.Severity switch
+                // Information (a full depot, a depot not used) names the building's state, never "OK".
+                string level = (fleet != null ? fleet.Severity : d.Severity) switch
                 {
                     Severity.Critical => formatter.Get(TextKeys.MarkerLevelCritical),
                     Severity.Warning => formatter.Get(TextKeys.MarkerLevelWarning),
                     Severity.Watch => formatter.Get(TextKeys.MarkerLevelWatch),
+                    Severity.Info => texts.Status(d),
                     _ => formatter.Get(TextKeys.MarkerLevelOk),
                 };
                 head += level + "</b></color> · " + texts.Chip(b);
             }
 
-            string status = texts.Status(d);
-            string cause = texts.Cause(d);
+            // No problem: one line, "Primary #4  OK · 92 %".
+            if (fleet == null && d.Severity == Severity.Ok)
+            {
+                return head;
+            }
+
+            string status = fleet != null ? texts.Title(fleet) : texts.Status(d);
+            string cause = fleet != null ? texts.Cause(fleet) : texts.Cause(d);
             string what = string.IsNullOrEmpty(cause) ? status : status + ": " + cause;
-            string fix = texts.Fix(d);
+            string fix = fleet != null ? texts.Fix(fleet) : texts.Fix(d);
             return string.IsNullOrEmpty(fix)
                 ? head + "\n" + what
                 : head + "\n" + what + "\n<color=#9FC9C3>" + formatter.Get(TextKeys.DetailSolution) + "</color> " + fix;
@@ -2214,8 +2337,8 @@ namespace CityAdvisor.src
 
             var arrows = insight?.Arrows;
             formatter = new TextFormatter(source, key => LogWarning("Missing text key: " + key));
-            texts = new ProblemTexts(formatter);
-            adviceTexts = new AdviceTexts(formatter, texts, GameServices.NameOf);
+            texts = new ProblemTexts(formatter, GameServices.Money);
+            adviceTexts = new AdviceTexts(formatter, texts, GameServices.NameOf, GameServices.Money);
             planTexts = new PlanTexts(formatter, GameServices.NameOf, GameServices.Money);
             insight = new InsightTexts(formatter);
             fleetTexts = new FleetTexts(formatter);

@@ -23,16 +23,17 @@ namespace CityAdvisor.src.Core.Analysis
         /// <summary>Analyses the buildings. Lot needs are optional.</summary>
         public CityReport Analyze(IEnumerable<BuildingSnapshot> snapshots, CityState city, IReadOnlyList<LotNeedSnapshot> lotNeeds = null)
         {
+            List<BuildingSnapshot> all = snapshots.ToList();
             List<BuildingReport> buildings = new();
             Dictionary<string, int> ordinals = new(StringComparer.Ordinal);
 
-            foreach (BuildingSnapshot snapshot in snapshots)
+            foreach (BuildingSnapshot snapshot in all)
             {
                 string type = snapshot.TypeName ?? string.Empty;
                 _ = ordinals.TryGetValue(type, out int previous);
                 ordinals[type] = previous + 1;
 
-                Diagnosis diagnosis = engine.Diagnose(snapshot, city);
+                Diagnosis diagnosis = WithFreeElsewhere(engine.Diagnose(snapshot, city), snapshot, all);
                 float usage = UsageCalculator.For(snapshot, city);
                 buildings.Add(new BuildingReport(snapshot, previous + 1, diagnosis, usage));
             }
@@ -44,7 +45,28 @@ namespace CityAdvisor.src.Core.Analysis
                 Nature = city.Nature ?? NatureSummary.Empty,
                 Health = health,
                 GameAlerts = city.GameAlerts ?? System.Array.Empty<int>(),
+                Overview = city.Overview,
+                FleetLevel = ProblemGrouper.FleetSeverity(city),
+                Population = city.Population,
             };
+        }
+
+        /// <summary>
+        /// A full depot also tells the buses that the other open depots have free (third number of its cause text).
+        /// Other diagnoses stay as they are.
+        /// </summary>
+        private static Diagnosis WithFreeElsewhere(Diagnosis diagnosis, BuildingSnapshot depot, IReadOnlyList<BuildingSnapshot> all)
+        {
+            if (diagnosis.Problem != ProblemId.DepotFull)
+            {
+                return diagnosis;
+            }
+
+            int free = all
+                .Where(b => b.IsFleet && b.IsOpen && !ReferenceEquals(b, depot))
+                .Sum(b => DepotDemand.Free(b.FleetSize, b.FleetInUse));
+            return new Diagnosis(diagnosis.Severity, diagnosis.Problem, new object[] { depot.FleetInUse, depot.FleetSize, free },
+                diagnosis.CanExpand, diagnosis.FundingPercent);
         }
 
         private static IReadOnlyList<CategorySummary> Summarize(IReadOnlyList<BuildingReport> buildings, CityState city,
@@ -84,7 +106,7 @@ namespace CityAdvisor.src.Core.Analysis
 
             // A utility network near or over its limit is city-wide: it has no building, but its card counts it once,
             // with the severity of its problem group. A building that already has the same problem is not counted twice.
-            foreach (ProblemGroup g in groups.Where(g => g.IsNetwork))
+            foreach (ProblemGroup g in groups.Where(g => g.IsNetwork || g.Problem == ProblemId.NetworkExpenses))
             {
                 if (buildings.Any(b => b.Category == g.Category && b.Diagnosis.Problem == g.Problem))
                 {

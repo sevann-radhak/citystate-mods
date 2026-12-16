@@ -1,4 +1,5 @@
 using CityAdvisor.src.Core.Analysis;
+using CityAdvisor.src.Core.City;
 using CityAdvisor.src.Core.Coverage;
 using CityAdvisor.src.Core.Domain;
 using CityAdvisor.src.Core.Localization;
@@ -53,7 +54,7 @@ namespace CityAdvisor.src.Core.Advising
             {
                 result.Add(health);
             }
-            result.AddRange(GameAlertAdvice(city.Report.GameAlerts, result));
+            result.AddRange(GameAlertAdvice(city.Report.GameAlerts, result, city.State?.SecurityAlertEducation));
             return result;
         }
 
@@ -136,6 +137,7 @@ namespace CityAdvisor.src.Core.Advising
                 Lots = lots,
                 ForUnserved = false,
                 CashFlow = city.State.MonthlyCashFlow,
+                Payment = PaymentOf(city, CoverageService.Hospital, BuildingAdvisor.BlocksFor(needed, numbers)),
             };
         }
 
@@ -143,7 +145,7 @@ namespace CityAdvisor.src.Core.Advising
         /// The game's alerts (SPEC v8.3). An alert of a category with no problem card of the mod gets a warning card,
         /// so a card is never better than the game. The alerts without a card of the mod are listed on one card.
         /// </summary>
-        public static IEnumerable<Advice> GameAlertAdvice(IReadOnlyList<int> counts, IReadOnlyList<Advice> cards)
+        public static IEnumerable<Advice> GameAlertAdvice(IReadOnlyList<int> counts, IReadOnlyList<Advice> cards, float? securityEducation = null)
         {
             foreach (GameAlert alert in (GameAlert[])Enum.GetValues(typeof(GameAlert)))
             {
@@ -154,6 +156,8 @@ namespace CityAdvisor.src.Core.Advising
                     continue;
                 }
 
+                // Low education of the homes without security raises crime: the fix says so ({2}: average education).
+                bool lowEducation = alert == GameAlert.Security && securityEducation.HasValue && securityEducation.Value < Thresholds.LowEducation;
                 yield return new Advice
                 {
                     Id = "game|" + GameAlerts.Key(alert),
@@ -161,8 +165,10 @@ namespace CityAdvisor.src.Core.Advising
                     Severity = Severity.Warning,
                     TitleKey = HealthKeys.Counted(HealthKeys.GameAlertTitle, count),
                     CauseKey = HealthKeys.GameAlertCause,
-                    FixKey = HealthKeys.GameAlertFix(alert),
-                    Args = new object[] { count, new TextRef(HealthKeys.GameAlertName(alert)) },
+                    FixKey = lowEducation ? TextKeys.GameAlertFixSecurityEducation : HealthKeys.GameAlertFix(alert),
+                    Args = lowEducation
+                        ? new object[] { count, new TextRef(HealthKeys.GameAlertName(alert)), Rounding.Whole(securityEducation.Value) }
+                        : new object[] { count, new TextRef(HealthKeys.GameAlertName(alert)) },
                     Category = category.Value,
                     Impact = ImpactRules.Of(category.Value),
                     Homes = count,
@@ -222,7 +228,8 @@ namespace CityAdvisor.src.Core.Advising
                         ? NoService(balance, decision, city)
                         : Shortage(balance, decision, city);
                 case BalanceVerdict.Oversupply:
-                    return Oversupply(balance, lots);
+                    // The Expenses card of the building already says it: one card for one fact.
+                    return balance.Open.Any(b => b.Diagnosis.Problem == ProblemId.Expenses) ? null : Oversupply(balance, lots);
                 default:
                     return null;
             }
@@ -253,12 +260,12 @@ namespace CityAdvisor.src.Core.Advising
             {
                 TitleKey = AdviceKeys.NoServiceTitle,
                 CauseKey = AdviceKeys.NoServiceCause,
-                FixKey = FixKeyOf(decision.Action),
+                FixKey = FixKeyOf(decision),
                 // {7}: blocks of the new building (the "replace" fix). {4} to {6} belong to the shortage card.
                 Args = new object[] { balance.Service, lots.Count, Rounding.Whole(balance.Demand),
                     decision.Action == ServiceAction.Replace ? (object)decision.Target : balance.Idle, null, null, null, (decision.Action is ServiceAction.Build or ServiceAction.Replace ? decision.Building.Blocks : 0) },
                 Homes = HomesIn(lots),
-                Plan = PlanOf(decision, lots, true, city),
+                Plan = PlanOf(balance.Service, decision, lots, true, city),
                 Target = TargetOf(decision),
             };
         }
@@ -272,7 +279,7 @@ namespace CityAdvisor.src.Core.Advising
             {
                 TitleKey = AdviceKeys.ShortageTitle,
                 CauseKey = AdviceKeys.ShortageCause,
-                FixKey = FixKeyOf(decision.Action),
+                FixKey = FixKeyOf(decision),
                 NoteKey = staff != null && decision.Action != ServiceAction.Staff ? AdviceKeys.NoteStaffFirst : null,
                 Args = new object[]
                 {
@@ -286,7 +293,7 @@ namespace CityAdvisor.src.Core.Advising
                     (decision.Action is ServiceAction.Build or ServiceAction.Replace ? decision.Building.Blocks : 0),
                 },
                 Homes = HomesIn(lots),
-                Plan = PlanOf(decision, lots, false, city),
+                Plan = PlanOf(balance.Service, decision, lots, false, city),
                 Target = TargetOf(decision),
             };
         }
@@ -418,13 +425,15 @@ namespace CityAdvisor.src.Core.Advising
             };
         }
 
-        private static string FixKeyOf(ServiceAction action)
+        private static string FixKeyOf(ServiceDecision decision)
         {
-            return action switch
+            return decision.Action switch
             {
                 ServiceAction.Restore => AdviceKeys.FixRestore,
                 ServiceAction.Staff => AdviceKeys.FixStaff,
-                ServiceAction.Improve => AdviceKeys.FixImprove,
+                ServiceAction.Improve => decision.Target != null && !decision.Target.Snapshot.CanExpand
+                    ? AdviceKeys.FixImproveNoExpand
+                    : AdviceKeys.FixImprove,
                 ServiceAction.Expand => AdviceKeys.FixExpand,
                 ServiceAction.Build => AdviceKeys.FixBuild,
                 ServiceAction.Replace => AdviceKeys.FixReplace,
@@ -432,7 +441,7 @@ namespace CityAdvisor.src.Core.Advising
             };
         }
 
-        private static AdvicePlan PlanOf(ServiceDecision decision, IReadOnlyList<LotNeedSnapshot> lots, bool unserved, CitySnapshot city)
+        private static AdvicePlan PlanOf(CoverageService service, ServiceDecision decision, IReadOnlyList<LotNeedSnapshot> lots, bool unserved, CitySnapshot city)
         {
             return decision.Action is not ServiceAction.Build and not ServiceAction.Replace
                 ? null
@@ -443,7 +452,19 @@ namespace CityAdvisor.src.Core.Advising
                     Lots = lots,
                     ForUnserved = unserved,
                     CashFlow = city.State.MonthlyCashFlow,
+                    Payment = PaymentOf(city, service, decision.Building.Blocks),
                 };
+        }
+
+        /// <summary>
+        /// Can the city pay the new building now (cash or automatic loan)? The price is an estimate and a minimum: 5 per
+        /// tile plus blocks × the cost of a lot (x1.3 with a garage), so the text says "about". Null when unknown.
+        /// </summary>
+        private static PaymentCheck PaymentOf(CitySnapshot city, CoverageService service, int blocks)
+        {
+            return blocks > 0 && city.Services != null && city.Services.TryGetValue(service, out ServiceNumbers n)
+                ? FinanceMath.Check(city.State?.Overview?.Finance, blocks * n.CostPerLot)
+                : null;
         }
 
         private static MapTarget TargetOf(ServiceDecision decision)

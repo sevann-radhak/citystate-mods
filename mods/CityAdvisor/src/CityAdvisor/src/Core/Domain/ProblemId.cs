@@ -26,5 +26,8 @@ namespace CityAdvisor.src.Core.Domain
         GettingFull,
         NetworkWatch,
         BusFleetTight,
+        Full,
+        Expenses,
+        NetworkExpenses,
     }
 }

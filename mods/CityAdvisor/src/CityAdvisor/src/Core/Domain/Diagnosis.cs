@@ -31,6 +31,15 @@ namespace CityAdvisor.src.Core.Domain
         /// <summary>Budget funding, used for the funding hint in the fix text.</summary>
         public float FundingPercent { get; }
 
+        /// <summary>Shown places that EXPAND adds (0: unknown).</summary>
+        public float ExpandPlaces { get; init; }
+
+        /// <summary>Price of EXPAND (0: unknown).</summary>
+        public float ExpandPrice { get; init; }
+
+        /// <summary>False when the cash cannot pay EXPAND.</summary>
+        public bool CanAffordExpand { get; init; } = true;
+
         /// <summary>A building with no problem.</summary>
         public static Diagnosis Ok { get; } = new Diagnosis(Severity.Ok, ProblemId.None);
 

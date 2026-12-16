@@ -65,14 +65,6 @@
       "text": "วิธีแก้:"
     },
     {
-      "key": "cityadvisor.detail.noProblem",
-      "text": "ไม่มีปัญหา"
-    },
-    {
-      "key": "cityadvisor.detail.noAction",
-      "text": "ไม่ต้องดำเนินการ"
-    },
-    {
       "key": "cityadvisor.detail.network",
       "text": "เครือข่ายที่ {0} %"
     },
@@ -270,7 +262,7 @@
     },
     {
       "key": "cityadvisor.status.overCapacity",
-      "text": "เกินความจุ"
+      "text": "อิ่มตัว"
     },
     {
       "key": "cityadvisor.status.nearlyFull",
@@ -306,7 +298,7 @@
     },
     {
       "key": "cityadvisor.problem.overCapacity.title",
-      "text": "{0} จาก {1}: เกินความจุ"
+      "text": "{0} จาก {1}: อิ่มตัว"
     },
     {
       "key": "cityadvisor.problem.nearlyFull.title",
@@ -382,7 +374,7 @@
     },
     {
       "key": "cityadvisor.fix.bankrupt",
-      "text": "เพิ่มภาษีหรือลดค่าใช้จ่ายจนพ้นหนี้"
+      "text": "เพิ่มภาษีหรือลดค่าใช้จ่ายจนเงินสดเป็นบวก จากนั้นเปิดอาคารที่ปิดอยู่อีกครั้ง เกมจะไม่เปิดให้เอง"
     },
     {
       "key": "cityadvisor.fix.noRoad",
@@ -433,28 +425,12 @@
       "text": "แสดงวงรัศมี 400 ม."
     },
     {
-      "key": "cityadvisor.detail.served",
-      "text": "ล็อตที่ได้รับบริการ"
-    },
-    {
-      "key": "cityadvisor.detail.averageDistance",
-      "text": "ระยะทางเฉลี่ย"
-    },
-    {
-      "key": "cityadvisor.detail.farthest",
-      "text": "ไกลที่สุด"
-    },
-    {
       "key": "cityadvisor.detail.cityWide",
       "text": "เครือข่ายทั้งเมือง: ไม่มีพื้นที่บริการ"
     },
     {
       "key": "cityadvisor.detail.moreLots",
       "text": "(+{0} ไม่ได้วาด)"
-    },
-    {
-      "key": "cityadvisor.value.meters",
-      "text": "{0} ม."
     },
     {
       "key": "cityadvisor.settings.dock",
@@ -773,14 +749,6 @@
       "text": "งบประมาณจะติดลบเมื่อมีอาคารนี้: ขึ้นภาษีหรือรอก่อน"
     },
     {
-      "key": "cityadvisor.detail.beyond",
-      "text": "ไกลกว่า 400 ม."
-    },
-    {
-      "key": "cityadvisor.value.lots",
-      "text": "{0} แปลง"
-    },
-    {
       "key": "cityadvisor.detail.beyondTooltip",
       "text": "เกมคิดต้นทุนระยะทางเมื่อไกลกว่า 400 ม. บ้านเหล่านี้ยังได้รับบริการนี้อยู่"
     },
@@ -954,7 +922,7 @@
     },
     {
       "key": "cityadvisor.status.depotFull",
-      "text": "ไม่มีรถบัสว่าง"
+      "text": "ให้บริการ"
     },
     {
       "key": "cityadvisor.problem.depotFull.title",
@@ -962,11 +930,11 @@
     },
     {
       "key": "cityadvisor.cause.depotFull",
-      "text": "รถบัสทั้ง {0} จาก {1} คันอยู่บนสายรถ"
+      "text": "รถบัสทั้ง {0} คันอยู่บนสายรถ"
     },
     {
       "key": "cityadvisor.fix.depotFull",
-      "text": "อู่อื่นจะส่งรถบัสถ้าสายรถต้องการเพิ่ม"
+      "text": "ไม่ต้องทำอะไร: อู่อื่นจะส่งรถบัสให้"
     },
     {
       "key": "cityadvisor.transit.short.title",
@@ -1217,10 +1185,6 @@
       "text": "ไม่มีเส้นทาง"
     },
     {
-      "key": "cityadvisor.gameAlert.name.expenses",
-      "text": "ค่าใช้จ่าย"
-    },
-    {
       "key": "cityadvisor.gameAlert.fix.noPower",
       "text": "สร้างความจุไฟฟ้าเพิ่ม"
     },
@@ -1335,10 +1299,6 @@
     {
       "key": "cityadvisor.detail.fleetGame",
       "text": " · เกม: ใช้งาน {0}"
-    },
-    {
-      "key": "cityadvisor.action.showVehicles",
-      "text": "แสดงยานพาหนะ"
     },
     {
       "key": "cityadvisor.fleet.cardTitle",
@@ -1603,6 +1563,514 @@
     {
       "key": "cityadvisor.config.showTour",
       "text": "แสดงคู่มือต้อนรับอีกครั้ง"
+    },
+    {
+      "key": "cityadvisor.status.full",
+      "text": "เต็ม"
+    },
+    {
+      "key": "cityadvisor.cause.full",
+      "text": "ผู้ใช้ {0} คนสำหรับ {1} ที่ ({2} %)"
+    },
+    {
+      "key": "cityadvisor.problem.full.title",
+      "text": "{0} จาก {1}: เต็ม"
+    },
+    {
+      "key": "cityadvisor.fix.full",
+      "text": "ใช้ขยายในหน้าต่างตรวจสอบ"
+    },
+    {
+      "key": "cityadvisor.status.expenses",
+      "text": "ใหญ่เกิน"
+    },
+    {
+      "key": "cityadvisor.cause.expenses",
+      "text": "ผู้ใช้ {0} คนสำหรับ {1} ที่เมื่อมีพนักงานครบ เกมระบุว่าเป็นเงินที่สูญเปล่า"
+    },
+    {
+      "key": "cityadvisor.problem.expenses.title",
+      "text": "{0} จาก {1}: เงินสูญเปล่า"
+    },
+    {
+      "key": "cityadvisor.fix.expenses",
+      "text": "ช่วงเริ่มต้นเป็นเรื่องปกติ: เมืองจะเติบโตมาเติมเต็ม อย่าสร้างอาคารประเภทนี้เพิ่มจนกว่าจะเต็ม ไม่สามารถทำให้อาคารเล็กลงได้"
+    },
+    {
+      "key": "cityadvisor.status.networkExpenses",
+      "text": "ใหญ่เกิน"
+    },
+    {
+      "key": "cityadvisor.cause.networkExpenses",
+      "text": "เครือข่ายใช้เพียง {0} % ของความจุ เกมระบุว่าอาคารเหล่านี้เป็นเงินที่สูญเปล่า"
+    },
+    {
+      "key": "cityadvisor.problem.networkExpenses.title",
+      "text": "{0} จาก {1}: เครือข่ายใหญ่เกินไป"
+    },
+    {
+      "key": "cityadvisor.fix.networkExpenses",
+      "text": "ช่วงเริ่มต้นเป็นเรื่องปกติ: เมืองจะเติบโตจนใช้งานเต็ม อย่าสร้างอาคารเหล่านี้เพิ่มจนกว่าการใช้งานจะสูงขึ้น"
+    },
+    {
+      "key": "cityadvisor.advice.fix.improveNoExpand",
+      "text": "เพิ่มพนักงานหรือเงินทุนให้ {3} อาคารมีขนาดสูงสุดแล้ว: ถ้ายังเต็มอยู่ ให้สร้างอีกหลัง"
+    },
+    {
+      "key": "cityadvisor.fix.nearlyFullMax",
+      "text": "อาคารมีขนาดสูงสุดแล้ว วางแผนสร้างอาคารอีกหลังใกล้ ๆ"
+    },
+    {
+      "key": "cityadvisor.fix.fullMax",
+      "text": "อาคารมีขนาดสูงสุดแล้ว สร้างอาคารอีกหลังใกล้ ๆ"
+    },
+    {
+      "key": "cityadvisor.fix.fillingSoonMax",
+      "text": "อาคารมีขนาดสูงสุดแล้ว วางแผนสร้างอาคารอีกหลังตอนนี้"
+    },
+    {
+      "key": "cityadvisor.fix.expandGain",
+      "text": "ขยายเพิ่มได้ +{0} ที่ ราคา {1}"
+    },
+    {
+      "key": "cityadvisor.fix.expandNoCash",
+      "text": "ตอนนี้คุณไม่มีเงินพอสำหรับขยาย"
+    },
+    {
+      "key": "cityadvisor.fix.mixedMax",
+      "text": "{0} หลังมีขนาดสูงสุดแล้ว"
+    },
+    {
+      "key": "cityadvisor.problem.groupFullest",
+      "text": "รวม: ผู้ใช้ {0} คนสำหรับ {1} ที่ ({2} %) เต็มที่สุด: {3} ที่ {4} %"
+    },
+    {
+      "key": "cityadvisor.detail.level",
+      "text": "ระดับ {0}/{1}"
+    },
+    {
+      "key": "cityadvisor.detail.students",
+      "text": "นักเรียน"
+    },
+    {
+      "key": "cityadvisor.detail.residentsServed",
+      "text": "ผู้อยู่อาศัยที่ได้รับบริการ"
+    },
+    {
+      "key": "cityadvisor.help.overFull",
+      "text": "เกมไม่ปล่อยให้บ้านไหนขาดบริการนี้ เมื่อเกิน 100 % อาคารจะให้บริการผู้ใช้ทั้งหมด แต่คุณภาพจะลดลง ที่ 200 % คุณภาพเป็น 0 ใช้ขยายหรือสร้างอาคารอีกหลัง"
+    },
+    {
+      "key": "cityadvisor.gameAlert.fix.securityEducation",
+      "text": "ระดับการศึกษาของบ้านเหล่านี้คือ {2} จาก 100 การศึกษาต่ำทำให้อาชญากรรมเพิ่มขึ้น สร้างหรือปรับปรุงโรงเรียนใกล้ ๆ และสร้างสถานีตำรวจ"
+    },
+    {
+      "key": "cityadvisor.city.noData",
+      "text": "ยังไม่มีข้อมูล"
+    },
+    {
+      "key": "cityadvisor.city.stars.title",
+      "text": "ดาวดวงถัดไป: {0} จาก 5"
+    },
+    {
+      "key": "cityadvisor.city.stars.all",
+      "text": "คุณได้ครบทั้ง 5 ดาวแล้ว"
+    },
+    {
+      "key": "cityadvisor.city.stars.cheated",
+      "text": "เปิดโกงอยู่: เกมจะไม่ให้ดาวเพิ่ม"
+    },
+    {
+      "key": "cityadvisor.city.goal.done",
+      "text": "สำเร็จ"
+    },
+    {
+      "key": "cityadvisor.city.goal.missing",
+      "text": "ยังขาด"
+    },
+    {
+      "key": "cityadvisor.city.goal.atLeast",
+      "text": "ตอนนี้ {0} · เป้าหมาย {1} ขึ้นไป"
+    },
+    {
+      "key": "cityadvisor.city.goal.atMost",
+      "text": "ตอนนี้ {0} · เป้าหมาย {1} ลงมา"
+    },
+    {
+      "key": "cityadvisor.city.trend3",
+      "text": "{0} ใน 3 เดือน"
+    },
+    {
+      "key": "cityadvisor.city.trend12",
+      "text": "{0} ใน 12 เดือน"
+    },
+    {
+      "key": "cityadvisor.city.starHelps",
+      "text": "ช่วยให้ได้ดาว"
+    },
+    {
+      "key": "cityadvisor.city.finance.title",
+      "text": "การเงิน"
+    },
+    {
+      "key": "cityadvisor.city.finance.balance",
+      "text": "เงินสด"
+    },
+    {
+      "key": "cityadvisor.city.finance.cashFlow",
+      "text": "ดุลรายเดือน"
+    },
+    {
+      "key": "cityadvisor.city.finance.taxRevenue",
+      "text": "รายได้จากภาษี"
+    },
+    {
+      "key": "cityadvisor.city.finance.serviceCosts",
+      "text": "ค่าใช้จ่ายบริการ"
+    },
+    {
+      "key": "cityadvisor.city.finance.debt",
+      "text": "หนี้"
+    },
+    {
+      "key": "cityadvisor.city.finance.debtValue",
+      "text": "{0} ({1} % ของ GDP)"
+    },
+    {
+      "key": "cityadvisor.city.finance.debtLimit",
+      "text": "เพดานหนี้"
+    },
+    {
+      "key": "cityadvisor.city.finance.loanRoom",
+      "text": "วงเงินกู้อัตโนมัติที่เหลือ"
+    },
+    {
+      "key": "cityadvisor.city.finance.loanOff",
+      "text": "ปิด"
+    },
+    {
+      "key": "cityadvisor.city.finance.repayment",
+      "text": "การชำระหนี้"
+    },
+    {
+      "key": "cityadvisor.city.finance.repaymentValue",
+      "text": "{0} ต่อเดือน ({1} %)"
+    },
+    {
+      "key": "cityadvisor.city.finance.interest",
+      "text": "ดอกเบี้ย"
+    },
+    {
+      "key": "cityadvisor.city.finance.reserves",
+      "text": "กองทุนความมั่งคั่งแห่งชาติ"
+    },
+    {
+      "key": "cityadvisor.city.finance.inflation",
+      "text": "เงินเฟ้อ"
+    },
+    {
+      "key": "cityadvisor.city.finance.inflationValue",
+      "text": "{0} % ({1} ต่อเดือน)"
+    },
+    {
+      "key": "cityadvisor.city.finance.spending",
+      "text": "ค่าใช้จ่ายแยกตามบริการ"
+    },
+    {
+      "key": "cityadvisor.city.finance.parks",
+      "text": "สวนสาธารณะ"
+    },
+    {
+      "key": "cityadvisor.city.finance.taxes",
+      "text": "ภาษี"
+    },
+    {
+      "key": "cityadvisor.city.tax.value",
+      "text": "{0} %: {1} ต่อเดือน"
+    },
+    {
+      "key": "cityadvisor.city.tax.nobody",
+      "text": "ตอนนี้ไม่มีใครจ่ายภาษีนี้"
+    },
+    {
+      "key": "cityadvisor.city.tax.lowIncome",
+      "text": "บ้านรายได้ต่ำ"
+    },
+    {
+      "key": "cityadvisor.city.tax.middleIncome",
+      "text": "บ้านรายได้ปานกลาง"
+    },
+    {
+      "key": "cityadvisor.city.tax.highIncome",
+      "text": "บ้านรายได้สูง"
+    },
+    {
+      "key": "cityadvisor.city.tax.basicRetail",
+      "text": "ร้านค้าปลีกพื้นฐาน"
+    },
+    {
+      "key": "cityadvisor.city.tax.advancedRetail",
+      "text": "ร้านค้าปลีกขั้นสูง"
+    },
+    {
+      "key": "cityadvisor.city.tax.basicOffice",
+      "text": "สำนักงานพื้นฐาน"
+    },
+    {
+      "key": "cityadvisor.city.tax.advancedOffice",
+      "text": "สำนักงานขั้นสูง"
+    },
+    {
+      "key": "cityadvisor.city.tax.basicIndustry",
+      "text": "อุตสาหกรรมพื้นฐาน"
+    },
+    {
+      "key": "cityadvisor.city.tax.advancedIndustry",
+      "text": "อุตสาหกรรมขั้นสูง"
+    },
+    {
+      "key": "cityadvisor.city.pulse.title",
+      "text": "ชีพจรของเมือง"
+    },
+    {
+      "key": "cityadvisor.finance.bankrupt.title",
+      "text": "เมืองล้มละลาย"
+    },
+    {
+      "key": "cityadvisor.finance.bankrupt.cause",
+      "text": "เงินสดอยู่ที่ {0} และเงินกู้อัตโนมัติไม่มีวงเงินเหลือ เกมจะปิดบริการต่าง ๆ"
+    },
+    {
+      "key": "cityadvisor.finance.bankrupt.fix",
+      "text": "เพิ่มภาษีหรือลดค่าใช้จ่ายจนเงินสดเป็นบวก จากนั้นเปิดอาคารที่ปิดอยู่อีกครั้ง"
+    },
+    {
+      "key": "cityadvisor.finance.negative.title",
+      "text": "เมืองขาดทุน {0} ต่อเดือน"
+    },
+    {
+      "key": "cityadvisor.finance.negative.cause",
+      "text": "เงินพอใช้ประมาณ {1} เดือน รวมเงินกู้อัตโนมัติ"
+    },
+    {
+      "key": "cityadvisor.finance.negative.fix",
+      "text": "ดูค่าใช้จ่ายแยกตามบริการในแท็บเมือง เพิ่มภาษีเล็กน้อย หรือลดบริการที่ใหญ่กว่าจำนวนผู้ใช้มาก"
+    },
+    {
+      "key": "cityadvisor.finance.debt.title",
+      "text": "หนี้สูง: {0} % ของเพดาน"
+    },
+    {
+      "key": "cityadvisor.finance.debt.cause",
+      "text": "หนี้ {1} จากเพดาน {2} เกมแสดงไอคอนหนี้เมื่อเกิน 50 %"
+    },
+    {
+      "key": "cityadvisor.finance.debt.fix",
+      "text": "ชำระหนี้คืนเมื่อดุลรายเดือนเป็นบวก หนี้มากขึ้นทำให้เงินเฟ้อสูงขึ้น"
+    },
+    {
+      "key": "cityadvisor.plan.price",
+      "text": "ราคาก่อสร้าง: ประมาณ {0}"
+    },
+    {
+      "key": "cityadvisor.plan.payCash",
+      "text": "คุณจ่ายด้วยเงินสดได้"
+    },
+    {
+      "key": "cityadvisor.plan.payLoan",
+      "text": "คุณจ่ายด้วยเงินกู้อัตโนมัติได้: หนี้จะเพิ่มเป็น {0} ({1} % ของ GDP)"
+    },
+    {
+      "key": "cityadvisor.plan.payNo",
+      "text": "ตอนนี้คุณจ่ายไม่ได้: ขาดอีก {0}"
+    },
+    {
+      "key": "cityadvisor.mode.services",
+      "text": "บริการ"
+    },
+    {
+      "key": "cityadvisor.mode.city",
+      "text": "เมือง"
+    },
+    {
+      "key": "cityadvisor.chip.buses",
+      "text": "{0}/{1}"
+    },
+    {
+      "key": "cityadvisor.cause.depotFullFree",
+      "text": "อู่อื่นว่าง {0} คัน"
+    },
+    {
+      "key": "cityadvisor.stop.title",
+      "text": "ป้ายรถเมล์"
+    },
+    {
+      "key": "cityadvisor.stop.buses",
+      "text": "รถเมล์ {0} คันในสายเหล่านี้ · ผู้โดยสาร {1} คน"
+    },
+    {
+      "key": "cityadvisor.stop.reach",
+      "text": "เดินถึงภายใน {0} ม.: ผู้อยู่อาศัย {1} คน · งาน {2} ตำแหน่ง"
+    },
+    {
+      "key": "cityadvisor.stop.missing",
+      "text": "สาย {0} ต้องการรถเมล์เพิ่มอีก {1} คัน"
+    },
+    {
+      "key": "cityadvisor.legend.commute",
+      "text": "การเดินทางไปทำงาน: รถยนต์ {0} % · รถเมล์ {1} % · เดิน {2} %"
+    },
+    {
+      "key": "cityadvisor.legend.showAll",
+      "text": "แสดงทุกสาย"
+    },
+    {
+      "key": "cityadvisor.legend.rowTooltip",
+      "text": "คลิก: แสดงสายนี้และป้ายของสาย แล้วเลื่อนกล้องไปที่สาย คลิกอีกครั้ง: แสดงทุกสาย"
+    },
+    {
+      "key": "cityadvisor.city.head.population",
+      "text": "ผู้อยู่อาศัย {0} คน"
+    },
+    {
+      "key": "cityadvisor.city.head.stars",
+      "text": "{0} จาก 5"
+    },
+    {
+      "key": "cityadvisor.city.head.cash",
+      "text": "เงินสด {0}"
+    },
+    {
+      "key": "cityadvisor.city.head.flow",
+      "text": "ดุล {0}/เดือน"
+    },
+    {
+      "key": "cityadvisor.city.head.debt",
+      "text": "หนี้ {0} % ของ GDP"
+    },
+    {
+      "key": "cityadvisor.city.verdict.surplus",
+      "text": "คุณมีรายได้มากกว่ารายจ่าย: เดือนละ {0}"
+    },
+    {
+      "key": "cityadvisor.city.verdict.deficit",
+      "text": "คุณมีรายจ่ายมากกว่ารายได้: เดือนละ {0} เงินสดและเงินกู้อัตโนมัติอยู่ได้ประมาณ {1} เดือน"
+    },
+    {
+      "key": "cityadvisor.city.verdict.urgent",
+      "text": "เงินจะหมดในราว {0} เดือน ลงมือทันที: เปิด (?) เพื่อดูว่าต้องทำอะไร"
+    },
+    {
+      "key": "cityadvisor.city.taxCover",
+      "text": "ภาษีครอบคลุม {0} % ของต้นทุนบริการ"
+    },
+    {
+      "key": "cityadvisor.city.pulse.productivityLabel",
+      "text": "ผลิตภาพ"
+    },
+    {
+      "key": "cityadvisor.city.pulse.fix",
+      "text": "ปรับปรุง: {0} ({1})"
+    },
+    {
+      "key": "cityadvisor.city.pulse.parts",
+      "text": "<b>ส่วนประกอบ เรียงจากอ่อนสุด:</b>"
+    },
+    {
+      "key": "cityadvisor.detail.area",
+      "text": "ให้บริการ {0} แปลง · เฉลี่ย {1} ม. · ไกลสุด {2} ม. · เกิน 400 ม. {3} แปลง"
+    },
+    {
+      "key": "cityadvisor.help.legend",
+      "text": "<b>สายรถเมล์</b>\nผู้โดยสาร: คนที่นั่งรถเมล์สายนี้ไปทำงาน รถเมล์: ที่ใช้งานอยู่ / จำนวนที่เกมต้องการสำหรับสาย ถ้ารถน้อยลง คนจะรอนานขึ้นและขึ้นรถน้อยลง รถเมล์ออกจากอู่\nเลื่อนเมาส์ไปที่ป้ายบนแผนที่: คุณจะเห็นสายของป้ายนั้นและจำนวนคนที่อยู่อาศัยและทำงานภายในระยะเดิน (ขีดจำกัดของเกม)\nเกมไม่นับคนที่รออยู่ที่แต่ละป้าย"
+    },
+    {
+      "key": "cityadvisor.help.city.verdict",
+      "text": "<b>เมืองได้เงินหรือขาดทุน?</b>\nเขียว: รายได้สูงกว่าต้นทุน เหลืองอำพัน: ขาดทุนทุกเดือน แต่ยังมีเวลา แดง: เงินหมดใน 6 เดือนหรือน้อยกว่า\nเพื่อขาดทุนให้น้อยลง: ขึ้นภาษี 1 หรือ 2 จุด ลดงบของบริการที่ว่างครึ่งหนึ่ง ปิดอาคารที่ไม่มีใครใช้ หรือให้เมืองโตเพื่อมีผู้เสียภาษีมากขึ้น"
+    },
+    {
+      "key": "cityadvisor.help.city.cash",
+      "text": "<b>เงินสด</b>\nเงินที่เมืองมีตอนนี้ ลูกศรแสดงทิศทาง: ลงเมื่อดุลรายเดือนติดลบ\nเมื่อเงินสดหมดและเงินกู้อัตโนมัติเปิดอยู่ เกมจะกู้และหนี้เพิ่มขึ้น"
+    },
+    {
+      "key": "cityadvisor.help.city.flow",
+      "text": "<b>ดุลรายเดือน</b>\nรายได้ลบต้นทุนในหนึ่งเดือน ติดลบนานหมายถึงหนี้มากขึ้น"
+    },
+    {
+      "key": "cityadvisor.help.city.tax",
+      "text": "<b>รายได้ภาษี</b>\nสิ่งที่บ้านและธุรกิจจ่ายทุกเดือน แต่ละกลุ่มจ่ายตามอัตราของตนจากกิจกรรมเศรษฐกิจของตน: ที่ 15 % เพิ่มอีก 1 จุดให้รายได้จากกลุ่มนั้นเพิ่มราว 6.7 %\nแต่ภาษีสูงทำให้เมืองช้าลง: ครอบครัวมีเงินน้อยลงและธุรกิจผลิตได้น้อยลง"
+    },
+    {
+      "key": "cityadvisor.help.city.costs",
+      "text": "<b>ต้นทุนบริการ</b>\nค่าจ้างและค่าบำรุงรักษาอาคารสาธารณะทั้งหมด ค่าจ้างตามผลิตภาพของเมือง: เกิน 60 ทุกบริการแพงขึ้น"
+    },
+    {
+      "key": "cityadvisor.help.city.debt",
+      "text": "<b>หนี้</b>\nสิ่งที่เมืองเป็นหนี้ และขนาดเมื่อเทียบกับเศรษฐกิจ (GDP) ทุกเดือนคุณจ่ายคืนบางส่วนและดอกเบี้ย\nเขียว: ต่ำกว่า 30 % ของวงเงินหนี้ เหลืองอำพัน: 30–50 % แดง: เกินครึ่งของวงเงิน เกมเตือนตรงนี้ ลูกศรคือการเปลี่ยนแปลงใน 12 เดือน"
+    },
+    {
+      "key": "cityadvisor.help.city.limit",
+      "text": "<b>วงเงินหนี้</b>\nมากที่สุดที่เมืองเป็นหนี้ได้ แถบแสดงว่าคุณใช้ไปเท่าไร"
+    },
+    {
+      "key": "cityadvisor.help.city.loan",
+      "text": "<b>วงเงินกู้อัตโนมัติ</b>\nเกมยังกู้แทนคุณได้อีกเท่าไรเมื่อเงินสดหมด ปิด: ไม่มีเงินกู้อัตโนมัติ ถ้าไม่มีเงินสดจะสร้างไม่ได้"
+    },
+    {
+      "key": "cityadvisor.help.city.repayment",
+      "text": "<b>การชำระหนี้</b>\nส่วนของหนี้ที่คุณจ่ายคืนทุกเดือน และอัตราของมัน"
+    },
+    {
+      "key": "cityadvisor.help.city.interest",
+      "text": "<b>ดอกเบี้ย</b>\nราคารายเดือนของหนี้ หนี้น้อย ดอกเบี้ยน้อย"
+    },
+    {
+      "key": "cityadvisor.help.city.reserves",
+      "text": "<b>กองทุนความมั่งคั่งแห่งชาติ</b>\nเงินที่เมืองเก็บแยกจากเงินสด"
+    },
+    {
+      "key": "cityadvisor.help.city.inflation",
+      "text": "<b>เงินเฟ้อ</b>\nราคาสูงขึ้น ตัวเลขที่สองคือต้นทุนต่อเมืองทุกเดือน เงินเฟ้อสูงยังลดสภาพธุรกิจของชีพจรด้วย"
+    },
+    {
+      "key": "cityadvisor.help.city.spending",
+      "text": "<b>ต้นทุนแยกตามบริการ</b>\nแถบคือสัดส่วนของแต่ละบริการในยอดรวม หากต้องการหาอาคารที่แพง ให้เปิดบริการและเรียงตามต้นทุน"
+    },
+    {
+      "key": "cityadvisor.help.city.taxes",
+      "text": "<b>ภาษี</b>\nอัตราและรายได้รายเดือนของแต่ละกลุ่ม แถบคือสัดส่วนของรายได้ภาษี\nบ้าน: ลดทุกจุดทำให้ครอบครัวเหลือเงินมากขึ้นและช่วยให้ขึ้นสู่ชนชั้นกลาง (เป้าหมายของดาวถัดไป)\nธุรกิจ: ภาษีต่ำช่วยให้สภาพธุรกิจของชีพจรดีขึ้น"
+    },
+    {
+      "key": "cityadvisor.help.pulse",
+      "text": "<b>ชีพจรของเมือง</b>\nคะแนน 0 ถึง 100 ยิ่งสูงยิ่งดี\nสี: เขียว 70 ขึ้นไป เหลืองอำพัน 40 ถึง 69 แดงต่ำกว่า 40\nลูกศร: การเปลี่ยนแปลงใน 12 เดือนที่ผ่านมา\n\"ปรับปรุง\" บอกส่วนที่อ่อนที่สุด: เริ่มจากตรงนั้น (?) ของแต่ละแถวแสดงทุกส่วน"
+    },
+    {
+      "key": "cityadvisor.help.pulse.productivity",
+      "text": "<b>ผลิตภาพ</b>\nธุรกิจผลิตได้มากแค่ไหน กำหนดรายได้ของครอบครัวที่ทำงานที่นั่น\nส่วนใหญ่มาจากการศึกษาและคุณภาพชีวิตของคนงาน จากนั้นคือสภาพแวดล้อมและค่าเช่าที่ทำงาน ความปลอดภัย ที่จอดรถ เวลาจัดส่ง และการจ่ายไฟ น้ำ และท่อน้ำเสีย\nเกิน 60 จะเพิ่มค่าจ้างของบริการสาธารณะด้วย"
+    },
+    {
+      "key": "cityadvisor.help.pulse.edulvl",
+      "text": "<b>ระดับการศึกษา</b>\nผู้อยู่อาศัยมีการศึกษาแค่ไหน เปลี่ยนช้า ๆ ทุกเดือนไปส่วนหนึ่งของทาง สู่สิ่งที่โรงเรียนให้: โรงเรียนประถมและมัธยมที่ดีและไม่เต็มใกล้บ้าน บวกมหาวิทยาลัย\nการศึกษามากขึ้น: ผลิตภาพมากขึ้นและอาชญากรรมน้อยลง"
+    },
+    {
+      "key": "cityadvisor.help.pulse.col",
+      "text": "<b>ค่าครองชีพ</b>\nยิ่งสูงยิ่งดี: บ้าน ที่ดิน และอาคารเอื้อมถึงสำหรับคนที่อยู่ที่นี่"
+    },
+    {
+      "key": "cityadvisor.help.pulse.qol",
+      "text": "<b>คุณภาพชีวิต</b>\nผู้อยู่อาศัยรู้สึกกับชีวิตประจำวันอย่างไร: สิ่งแวดล้อม สุขภาพ ร้านค้าใกล้บ้าน ความปลอดภัย เวลาเดินทาง ที่จอดรถ และดาวของเมือง เป้าหมายดาวบางข้อต้องการคะแนนนี้"
+    },
+    {
+      "key": "cityadvisor.help.pulse.environ",
+      "text": "<b>สิ่งแวดล้อม</b>\nธรรมชาติและสวนสาธารณะใกล้บ้าน ถนนน่าอยู่ พื้นที่อยู่อาศัย อากาศสะอาดและความเงียบ"
+    },
+    {
+      "key": "cityadvisor.help.pulse.infrast",
+      "text": "<b>โครงสร้างพื้นฐาน</b>\nครึ่งหนึ่งคือไฟ น้ำ และขยะที่ไม่ขัดข้อง อีกครึ่งคือการไหลของการจราจร แก้ครึ่งที่อ่อนกว่าก่อน"
+    },
+    {
+      "key": "cityadvisor.help.pulse.bcondi",
+      "text": "<b>สภาพธุรกิจ</b>\n60 % มาจากภาษีต่ำและเงินเฟ้อต่ำ 40 % มาจากการมีคนงานพอสำหรับงานของธุรกิจ\nถ้างานว่างอยู่ ให้สร้างบ้านสำหรับคนงาน"
     }
   ]
 }

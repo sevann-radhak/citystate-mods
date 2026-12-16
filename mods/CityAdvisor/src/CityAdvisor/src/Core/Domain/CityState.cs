@@ -1,4 +1,5 @@
 using CityAdvisor.src.Core.Analysis;
+using CityAdvisor.src.Core.City;
 using CityAdvisor.src.Core.Outcomes;
 using System;
 using System.Collections.Generic;
@@ -59,6 +60,15 @@ namespace CityAdvisor.src.Core.Domain
         /// </summary>
         public IReadOnlyDictionary<Category, (float Consumption, float Capacity)> NetworkUse { get; init; }
             = new Dictionary<Category, (float Consumption, float Capacity)>();
+
+        /// <summary>Finances, goals of the next star and pulse of the city, for the City tab. Null when not read.</summary>
+        public CityOverview Overview { get; init; }
+
+        /// <summary>
+        /// Average education (0 to 100) of the residents of the homes under the game's security alert. Null when there
+        /// are none or it was not read.
+        /// </summary>
+        public float? SecurityAlertEducation { get; init; }
 
         /// <summary>Lots with homes in the city (built or not). Zero when unknown.</summary>
         public int ResidentialLots { get; init; }

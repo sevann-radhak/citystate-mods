@@ -1,4 +1,5 @@
 using CityAdvisor.src.Core.Analysis;
+using CityAdvisor.src.Core.City;
 using CityAdvisor.src.Core.Coverage;
 using CityAdvisor.src.Core.Domain;
 using System;
@@ -34,6 +35,9 @@ namespace CityAdvisor.src.Core.Advising
 
         /// <summary>The city's monthly cash flow now. Null when unknown.</summary>
         public float? CashFlow { get; init; }
+
+        /// <summary>How the building price would be paid (cash, automatic loan, no). Null when unknown.</summary>
+        public PaymentCheck Payment { get; init; }
     }
 
     /// <summary>One card of the panel: keys and arguments only, no text. The panel does not know its domain.</summary>

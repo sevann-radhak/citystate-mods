@@ -283,7 +283,7 @@ namespace CityAdvisor.Tests
             var text = new TextFormatter(new TestData.DictionarySource(LocFiles.Load("English.json")));
             Assert.Equal("Line 3 needs 2 more buses", text.Get(TransitRules.ShortTitle, 3, 2, 1, 3));
             Assert.Equal("Nature 28/100", text.Get(TextKeys.NatureTooltip, 28));
-            Assert.Equal("No free buses", text.Get(ProblemKeys.Status(ProblemId.DepotFull)));
+            Assert.Equal("In service", text.Get(ProblemKeys.Status(ProblemId.DepotFull)));
         }
     }
 }

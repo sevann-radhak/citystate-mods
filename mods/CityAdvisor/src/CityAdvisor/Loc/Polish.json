@@ -65,14 +65,6 @@
       "text": "Rozwiązanie:"
     },
     {
-      "key": "cityadvisor.detail.noProblem",
-      "text": "Brak problemów."
-    },
-    {
-      "key": "cityadvisor.detail.noAction",
-      "text": "Nie jest potrzebna żadna akcja."
-    },
-    {
       "key": "cityadvisor.detail.network",
       "text": "Sieć na {0} %"
     },
@@ -270,7 +262,7 @@
     },
     {
       "key": "cityadvisor.status.overCapacity",
-      "text": "Przeciążony"
+      "text": "Nasycony"
     },
     {
       "key": "cityadvisor.status.nearlyFull",
@@ -306,7 +298,7 @@
     },
     {
       "key": "cityadvisor.problem.overCapacity.title",
-      "text": "{0} z {1}: przeciążone"
+      "text": "{0} z {1}: nasycone"
     },
     {
       "key": "cityadvisor.problem.nearlyFull.title",
@@ -382,7 +374,7 @@
     },
     {
       "key": "cityadvisor.fix.bankrupt",
-      "text": "Podnieś podatki lub ogranicz wydatki, aż wyjdziesz z długów."
+      "text": "Podnieś podatki lub tnij koszty, aż gotówka będzie dodatnia. Potem ponownie otwórz zamknięte budynki: gra nie robi tego sama."
     },
     {
       "key": "cityadvisor.fix.noRoad",
@@ -433,28 +425,12 @@
       "text": "Pokaż okręgi 400 m"
     },
     {
-      "key": "cityadvisor.detail.served",
-      "text": "Obsłużone działki"
-    },
-    {
-      "key": "cityadvisor.detail.averageDistance",
-      "text": "Średnia odległość"
-    },
-    {
-      "key": "cityadvisor.detail.farthest",
-      "text": "Najdalszy"
-    },
-    {
       "key": "cityadvisor.detail.cityWide",
       "text": "Sieć miejska: bez obszaru obsługi."
     },
     {
       "key": "cityadvisor.detail.moreLots",
       "text": "(+{0} nie narysowano)"
-    },
-    {
-      "key": "cityadvisor.value.meters",
-      "text": "{0} m"
     },
     {
       "key": "cityadvisor.settings.dock",
@@ -773,14 +749,6 @@
       "text": "Z tym budynkiem budżet będzie ujemny: podnieś podatki lub poczekaj."
     },
     {
-      "key": "cityadvisor.detail.beyond",
-      "text": "Ponad 400 m"
-    },
-    {
-      "key": "cityadvisor.value.lots",
-      "text": "Działki: {0}"
-    },
-    {
       "key": "cityadvisor.detail.beyondTooltip",
       "text": "Gra dolicza koszt odległości powyżej 400 m. Te domy nadal mają tę usługę."
     },
@@ -954,7 +922,7 @@
     },
     {
       "key": "cityadvisor.status.depotFull",
-      "text": "Brak wolnych autobusów"
+      "text": "W służbie"
     },
     {
       "key": "cityadvisor.problem.depotFull.title",
@@ -962,11 +930,11 @@
     },
     {
       "key": "cityadvisor.cause.depotFull",
-      "text": "Wszystkie {0} z {1} autobusów są na liniach."
+      "text": "Wszystkie {0} autobusów jest na liniach."
     },
     {
       "key": "cityadvisor.fix.depotFull",
-      "text": "Inne zajezdnie dadzą autobusy, jeśli linie potrzebują więcej."
+      "text": "Nic do zrobienia: inne zajezdnie dadzą autobusy."
     },
     {
       "key": "cityadvisor.transit.short.title",
@@ -1217,10 +1185,6 @@
       "text": "brak trasy"
     },
     {
-      "key": "cityadvisor.gameAlert.name.expenses",
-      "text": "wydatki"
-    },
-    {
       "key": "cityadvisor.gameAlert.fix.noPower",
       "text": "Zbuduj więcej mocy elektrycznej."
     },
@@ -1335,10 +1299,6 @@
     {
       "key": "cityadvisor.detail.fleetGame",
       "text": " · gra: {0} w użyciu"
-    },
-    {
-      "key": "cityadvisor.action.showVehicles",
-      "text": "Pokaż pojazdy"
     },
     {
       "key": "cityadvisor.fleet.cardTitle",
@@ -1603,6 +1563,514 @@
     {
       "key": "cityadvisor.config.showTour",
       "text": "Pokaż ponownie samouczek powitalny"
+    },
+    {
+      "key": "cityadvisor.status.full",
+      "text": "Pełny"
+    },
+    {
+      "key": "cityadvisor.cause.full",
+      "text": "{0} użytkowników na {1} miejsc ({2} %)."
+    },
+    {
+      "key": "cityadvisor.problem.full.title",
+      "text": "{0} z {1}: pełne"
+    },
+    {
+      "key": "cityadvisor.fix.full",
+      "text": "Użyj ROZBUDUJ w inspektorze."
+    },
+    {
+      "key": "cityadvisor.status.expenses",
+      "text": "Za duży"
+    },
+    {
+      "key": "cityadvisor.cause.expenses",
+      "text": "{0} użytkowników na {1} miejsc przy pełnej obsadzie. Gra oznacza to jako zmarnowane pieniądze."
+    },
+    {
+      "key": "cityadvisor.problem.expenses.title",
+      "text": "{0} z {1}: zmarnowane pieniądze"
+    },
+    {
+      "key": "cityadvisor.fix.expenses",
+      "text": "Na początku to normalne: miasto dorośnie do tego budynku. Nie buduj więcej takich budynków, dopóki się nie zapełni. Budynku nie można zmniejszyć."
+    },
+    {
+      "key": "cityadvisor.status.networkExpenses",
+      "text": "Za duży"
+    },
+    {
+      "key": "cityadvisor.cause.networkExpenses",
+      "text": "Sieć wykorzystuje tylko {0} % swojej pojemności. Gra oznacza te budynki jako zmarnowane pieniądze."
+    },
+    {
+      "key": "cityadvisor.problem.networkExpenses.title",
+      "text": "{0} z {1}: sieć zbyt duża"
+    },
+    {
+      "key": "cityadvisor.fix.networkExpenses",
+      "text": "Na początku to normalne: miasto dorośnie do tej sieci. Nie buduj więcej takich budynków, dopóki wykorzystanie nie wzrośnie."
+    },
+    {
+      "key": "cityadvisor.advice.fix.improveNoExpand",
+      "text": "Dodaj pracowników lub finansowanie dla: {3}. Ma już maksymalny rozmiar: jeśli nadal będzie pełny, zbuduj kolejny."
+    },
+    {
+      "key": "cityadvisor.fix.nearlyFullMax",
+      "text": "Ma już maksymalny rozmiar. Zaplanuj kolejny budynek w pobliżu."
+    },
+    {
+      "key": "cityadvisor.fix.fullMax",
+      "text": "Ma już maksymalny rozmiar. Zbuduj kolejny budynek w pobliżu."
+    },
+    {
+      "key": "cityadvisor.fix.fillingSoonMax",
+      "text": "Ma już maksymalny rozmiar. Zaplanuj kolejny budynek już teraz."
+    },
+    {
+      "key": "cityadvisor.fix.expandGain",
+      "text": "ROZBUDUJ daje +{0} miejsc za {1}."
+    },
+    {
+      "key": "cityadvisor.fix.expandNoCash",
+      "text": "Teraz nie stać Cię na ROZBUDUJ."
+    },
+    {
+      "key": "cityadvisor.fix.mixedMax",
+      "text": "{0} z nich ma już maksymalny rozmiar."
+    },
+    {
+      "key": "cityadvisor.problem.groupFullest",
+      "text": "Razem: {0} użytkowników na {1} miejsc ({2} %). Najbardziej pełny: {3} ({4} %)."
+    },
+    {
+      "key": "cityadvisor.detail.level",
+      "text": "Poziom {0}/{1}"
+    },
+    {
+      "key": "cityadvisor.detail.students",
+      "text": "Uczniowie"
+    },
+    {
+      "key": "cityadvisor.detail.residentsServed",
+      "text": "Obsłużeni mieszkańcy"
+    },
+    {
+      "key": "cityadvisor.help.overFull",
+      "text": "Gra nie zostawia żadnego domu bez tej usługi. Powyżej 100 % budynek obsługuje wszystkich użytkowników, ale jakość spada. Przy 200 % jakość wynosi 0. Użyj ROZBUDUJ lub zbuduj kolejny budynek."
+    },
+    {
+      "key": "cityadvisor.gameAlert.fix.securityEducation",
+      "text": "Wykształcenie mieszkańców tych domów to {2} na 100. Niskie wykształcenie zwiększa przestępczość. Zbuduj lub ulepsz szkoły w pobliżu oraz komisariat."
+    },
+    {
+      "key": "cityadvisor.city.noData",
+      "text": "Brak danych."
+    },
+    {
+      "key": "cityadvisor.city.stars.title",
+      "text": "Następna gwiazdka: {0} z 5"
+    },
+    {
+      "key": "cityadvisor.city.stars.all",
+      "text": "Masz wszystkie 5 gwiazdek."
+    },
+    {
+      "key": "cityadvisor.city.stars.cheated",
+      "text": "Kody są włączone: gra nie przyznaje już gwiazdek."
+    },
+    {
+      "key": "cityadvisor.city.goal.done",
+      "text": "Gotowe"
+    },
+    {
+      "key": "cityadvisor.city.goal.missing",
+      "text": "Brak"
+    },
+    {
+      "key": "cityadvisor.city.goal.atLeast",
+      "text": "Teraz {0} · cel {1} lub więcej"
+    },
+    {
+      "key": "cityadvisor.city.goal.atMost",
+      "text": "Teraz {0} · cel {1} lub mniej"
+    },
+    {
+      "key": "cityadvisor.city.trend3",
+      "text": "{0} w 3 miesiące"
+    },
+    {
+      "key": "cityadvisor.city.trend12",
+      "text": "{0} w 12 miesięcy"
+    },
+    {
+      "key": "cityadvisor.city.starHelps",
+      "text": "Pomaga w zdobyciu gwiazdki"
+    },
+    {
+      "key": "cityadvisor.city.finance.title",
+      "text": "Finanse"
+    },
+    {
+      "key": "cityadvisor.city.finance.balance",
+      "text": "Gotówka"
+    },
+    {
+      "key": "cityadvisor.city.finance.cashFlow",
+      "text": "Bilans miesięczny"
+    },
+    {
+      "key": "cityadvisor.city.finance.taxRevenue",
+      "text": "Dochody z podatków"
+    },
+    {
+      "key": "cityadvisor.city.finance.serviceCosts",
+      "text": "Koszty usług"
+    },
+    {
+      "key": "cityadvisor.city.finance.debt",
+      "text": "Dług"
+    },
+    {
+      "key": "cityadvisor.city.finance.debtValue",
+      "text": "{0} ({1} % PKB)"
+    },
+    {
+      "key": "cityadvisor.city.finance.debtLimit",
+      "text": "Limit zadłużenia"
+    },
+    {
+      "key": "cityadvisor.city.finance.loanRoom",
+      "text": "Zapas automatycznej pożyczki"
+    },
+    {
+      "key": "cityadvisor.city.finance.loanOff",
+      "text": "Wyłączone"
+    },
+    {
+      "key": "cityadvisor.city.finance.repayment",
+      "text": "Spłata długu"
+    },
+    {
+      "key": "cityadvisor.city.finance.repaymentValue",
+      "text": "{0} miesięcznie ({1} %)"
+    },
+    {
+      "key": "cityadvisor.city.finance.interest",
+      "text": "Odsetki"
+    },
+    {
+      "key": "cityadvisor.city.finance.reserves",
+      "text": "Fundusz rezerwowy"
+    },
+    {
+      "key": "cityadvisor.city.finance.inflation",
+      "text": "Inflacja"
+    },
+    {
+      "key": "cityadvisor.city.finance.inflationValue",
+      "text": "{0} % ({1} miesięcznie)"
+    },
+    {
+      "key": "cityadvisor.city.finance.spending",
+      "text": "Koszty według usług"
+    },
+    {
+      "key": "cityadvisor.city.finance.parks",
+      "text": "Parki"
+    },
+    {
+      "key": "cityadvisor.city.finance.taxes",
+      "text": "Podatki"
+    },
+    {
+      "key": "cityadvisor.city.tax.value",
+      "text": "{0} %: {1} miesięcznie"
+    },
+    {
+      "key": "cityadvisor.city.tax.nobody",
+      "text": "Nikt teraz nie płaci tego podatku."
+    },
+    {
+      "key": "cityadvisor.city.tax.lowIncome",
+      "text": "Domy o niskich dochodach"
+    },
+    {
+      "key": "cityadvisor.city.tax.middleIncome",
+      "text": "Domy o średnich dochodach"
+    },
+    {
+      "key": "cityadvisor.city.tax.highIncome",
+      "text": "Domy o wysokich dochodach"
+    },
+    {
+      "key": "cityadvisor.city.tax.basicRetail",
+      "text": "Podstawowy handel"
+    },
+    {
+      "key": "cityadvisor.city.tax.advancedRetail",
+      "text": "Zaawansowany handel"
+    },
+    {
+      "key": "cityadvisor.city.tax.basicOffice",
+      "text": "Podstawowe biura"
+    },
+    {
+      "key": "cityadvisor.city.tax.advancedOffice",
+      "text": "Zaawansowane biura"
+    },
+    {
+      "key": "cityadvisor.city.tax.basicIndustry",
+      "text": "Przemysł podstawowy"
+    },
+    {
+      "key": "cityadvisor.city.tax.advancedIndustry",
+      "text": "Przemysł zaawansowany"
+    },
+    {
+      "key": "cityadvisor.city.pulse.title",
+      "text": "Puls miasta"
+    },
+    {
+      "key": "cityadvisor.finance.bankrupt.title",
+      "text": "Miasto jest bankrutem"
+    },
+    {
+      "key": "cityadvisor.finance.bankrupt.cause",
+      "text": "Gotówka wynosi {0}, a automatyczna pożyczka nie ma już zapasu. Gra zamyka usługi."
+    },
+    {
+      "key": "cityadvisor.finance.bankrupt.fix",
+      "text": "Podnieś podatki lub tnij koszty, aż gotówka będzie dodatnia. Potem otwórz ponownie zamknięte budynki."
+    },
+    {
+      "key": "cityadvisor.finance.negative.title",
+      "text": "Miasto traci {0} miesięcznie"
+    },
+    {
+      "key": "cityadvisor.finance.negative.cause",
+      "text": "Gotówki wystarczy na około {1} mies., wliczając automatyczną pożyczkę."
+    },
+    {
+      "key": "cityadvisor.finance.negative.fix",
+      "text": "Sprawdź koszty według usług w zakładce Miasto. Podnieś trochę podatki albo ogranicz usługi znacznie większe niż liczba ich użytkowników."
+    },
+    {
+      "key": "cityadvisor.finance.debt.title",
+      "text": "Wysoki dług: {0} % limitu"
+    },
+    {
+      "key": "cityadvisor.finance.debt.cause",
+      "text": "Dług {1} przy limicie {2}. Gra pokazuje ikonę długu powyżej 50 %."
+    },
+    {
+      "key": "cityadvisor.finance.debt.fix",
+      "text": "Spłacaj dług, gdy bilans miesięczny jest dodatni. Większy dług oznacza większą inflację."
+    },
+    {
+      "key": "cityadvisor.plan.price",
+      "text": "Cena budowy: około {0}."
+    },
+    {
+      "key": "cityadvisor.plan.payCash",
+      "text": "Możesz za to zapłacić gotówką."
+    },
+    {
+      "key": "cityadvisor.plan.payLoan",
+      "text": "Możesz za to zapłacić automatyczną pożyczką: dług wzrośnie do {0} ({1} % PKB)."
+    },
+    {
+      "key": "cityadvisor.plan.payNo",
+      "text": "Teraz nie możesz za to zapłacić: brakuje {0}."
+    },
+    {
+      "key": "cityadvisor.mode.services",
+      "text": "Usługi"
+    },
+    {
+      "key": "cityadvisor.mode.city",
+      "text": "Miasto"
+    },
+    {
+      "key": "cityadvisor.chip.buses",
+      "text": "{0}/{1}"
+    },
+    {
+      "key": "cityadvisor.cause.depotFullFree",
+      "text": "{0} wolnych w innych zajezdniach."
+    },
+    {
+      "key": "cityadvisor.stop.title",
+      "text": "Przystanek autobusowy"
+    },
+    {
+      "key": "cityadvisor.stop.buses",
+      "text": "{0} autobusów na tych liniach · {1} pasażerów"
+    },
+    {
+      "key": "cityadvisor.stop.reach",
+      "text": "W zasięgu pieszo {0} m: {1} mieszkańców · {2} miejsc pracy"
+    },
+    {
+      "key": "cityadvisor.stop.missing",
+      "text": "Linia {0} potrzebuje jeszcze {1} autobusów."
+    },
+    {
+      "key": "cityadvisor.legend.commute",
+      "text": "Dojazdy do pracy: samochód {0} % · autobus {1} % · pieszo {2} %"
+    },
+    {
+      "key": "cityadvisor.legend.showAll",
+      "text": "Pokaż wszystkie linie"
+    },
+    {
+      "key": "cityadvisor.legend.rowTooltip",
+      "text": "Klik: pokaż tę linię i jej przystanki oraz przenieś tam kamerę. Kliknij ponownie: pokaż wszystkie linie."
+    },
+    {
+      "key": "cityadvisor.city.head.population",
+      "text": "{0} mieszkańców"
+    },
+    {
+      "key": "cityadvisor.city.head.stars",
+      "text": "{0} z 5"
+    },
+    {
+      "key": "cityadvisor.city.head.cash",
+      "text": "Kasa {0}"
+    },
+    {
+      "key": "cityadvisor.city.head.flow",
+      "text": "Bilans {0}/miesiąc"
+    },
+    {
+      "key": "cityadvisor.city.head.debt",
+      "text": "Dług {0} % PKB"
+    },
+    {
+      "key": "cityadvisor.city.verdict.surplus",
+      "text": "Zarabiasz więcej, niż wydajesz: {0} miesięcznie."
+    },
+    {
+      "key": "cityadvisor.city.verdict.deficit",
+      "text": "Wydajesz więcej, niż zarabiasz: {0} miesięcznie. Kasy i automatycznej pożyczki wystarczy na około {1} mies."
+    },
+    {
+      "key": "cityadvisor.city.verdict.urgent",
+      "text": "Pieniądze skończą się za około {0} mies. Działaj teraz: otwórz (?), aby zobaczyć, co robić."
+    },
+    {
+      "key": "cityadvisor.city.taxCover",
+      "text": "Podatki pokrywają {0} % kosztów usług."
+    },
+    {
+      "key": "cityadvisor.city.pulse.productivityLabel",
+      "text": "Produktywność"
+    },
+    {
+      "key": "cityadvisor.city.pulse.fix",
+      "text": "Popraw: {0} ({1})"
+    },
+    {
+      "key": "cityadvisor.city.pulse.parts",
+      "text": "<b>Jego składniki, od najsłabszego:</b>"
+    },
+    {
+      "key": "cityadvisor.detail.area",
+      "text": "{0} działek obsłużonych · średnio {1} m · najdalej {2} m · {3} poza 400 m"
+    },
+    {
+      "key": "cityadvisor.help.legend",
+      "text": "<b>Linie autobusowe</b>\nPasażerowie: ludzie jadący autobusem do pracy tą linią. Autobusy: w użyciu / ile chce gra dla linii. Przy mniejszej liczbie autobusów czeka się dłużej i mniej osób jeździ. Autobusy wyjeżdżają z zajezdni.\nNajedź myszą na przystanek na mapie: zobaczysz jego linie i ilu ludzi mieszka i pracuje w zasięgu pieszo (limit gry).\nGra nie liczy ludzi czekających na przystankach."
+    },
+    {
+      "key": "cityadvisor.help.city.verdict",
+      "text": "<b>Czy miasto zarabia, czy traci?</b>\nZielony: przychody wyższe niż koszty. Bursztynowy: tracisz co miesiąc, ale masz czas. Czerwony: pieniądze skończą się za 6 miesięcy lub mniej.\nBy tracić mniej: podnieś podatek o 1–2 punkty, obniż budżet na wpół pustych usług, zamknij nieużywane budynki albo rozbuduj miasto, by mieć więcej podatników."
+    },
+    {
+      "key": "cityadvisor.help.city.cash",
+      "text": "<b>Kasa</b>\nPieniądze, które miasto ma teraz. Strzałka pokazuje kierunek: w dół, gdy bilans miesięczny jest ujemny.\nGdy kasa się skończy, a automatyczna pożyczka jest włączona, gra pożycza i dług rośnie."
+    },
+    {
+      "key": "cityadvisor.help.city.flow",
+      "text": "<b>Bilans miesięczny</b>\nPrzychody minus koszty w miesiącu. Długo ujemny oznacza większy dług."
+    },
+    {
+      "key": "cityadvisor.help.city.tax",
+      "text": "<b>Przychody z podatków</b>\nTo, co domy i firmy płacą co miesiąc. Każda klasa płaci swoją stawkę od swojej działalności: przy 15 % jeden punkt więcej daje ok. 6,7 % więcej przychodu z tej klasy.\nAle wyższe podatki hamują miasto: rodziny mają mniej pieniędzy, a firmy produkują mniej."
+    },
+    {
+      "key": "cityadvisor.help.city.costs",
+      "text": "<b>Koszty usług</b>\nPłace i utrzymanie wszystkich budynków publicznych. Płace zależą od produktywności miasta: powyżej 60 każda usługa kosztuje więcej."
+    },
+    {
+      "key": "cityadvisor.help.city.debt",
+      "text": "<b>Dług</b>\nIle miasto jest winne i jak to wypada wobec gospodarki (PKB). Co miesiąc spłacasz część i odsetki.\nZielony: poniżej 30 % limitu zadłużenia. Bursztynowy: 30–50 %. Czerwony: ponad połowa limitu; tu gra ostrzega. Strzałka to zmiana w 12 miesięcy."
+    },
+    {
+      "key": "cityadvisor.help.city.limit",
+      "text": "<b>Limit zadłużenia</b>\nNajwięcej, ile miasto może być winne. Pasek pokazuje, ile wykorzystujesz."
+    },
+    {
+      "key": "cityadvisor.help.city.loan",
+      "text": "<b>Zapas automatycznej pożyczki</b>\nIle gra może jeszcze pożyczyć za ciebie, gdy skończy się kasa. Wyłączona: brak automatycznej pożyczki, bez kasy nie zbudujesz."
+    },
+    {
+      "key": "cityadvisor.help.city.repayment",
+      "text": "<b>Spłata długu</b>\nCzęść długu spłacana co miesiąc i jej stawka."
+    },
+    {
+      "key": "cityadvisor.help.city.interest",
+      "text": "<b>Odsetki</b>\nMiesięczna cena długu. Mniej długu, mniej odsetek."
+    },
+    {
+      "key": "cityadvisor.help.city.reserves",
+      "text": "<b>Fundusz państwowy</b>\nPieniądze, które miasto trzyma osobno od kasy."
+    },
+    {
+      "key": "cityadvisor.help.city.inflation",
+      "text": "<b>Inflacja</b>\nCeny rosną. Druga liczba to koszt dla miasta co miesiąc. Wysoka inflacja obniża też warunki dla biznesu w pulsie."
+    },
+    {
+      "key": "cityadvisor.help.city.spending",
+      "text": "<b>Koszty według usług</b>\nPasek to udział każdej usługi w całości. Aby znaleźć drogie budynki, otwórz Usługi i sortuj według Kosztu."
+    },
+    {
+      "key": "cityadvisor.help.city.taxes",
+      "text": "<b>Podatki</b>\nStawka i miesięczny przychód każdej klasy; pasek to jej udział w przychodach z podatków.\nDomy: każdy punkt mniej zostawia rodzinom więcej pieniędzy i pomaga im wejść do klasy średniej (cel kolejnych gwiazdek).\nFirmy: niższe podatki poprawiają warunki dla biznesu w pulsie."
+    },
+    {
+      "key": "cityadvisor.help.pulse",
+      "text": "<b>Puls miasta</b>\nWyniki od 0 do 100. Wyżej znaczy lepiej.\nKolory: zielony 70 lub więcej, bursztynowy 40–69, czerwony poniżej 40.\nStrzałka: zmiana w ostatnich 12 miesiącach.\n„Popraw” wskazuje najsłabszy składnik: zacznij od niego. (?) każdego wiersza pokazuje wszystkie składniki."
+    },
+    {
+      "key": "cityadvisor.help.pulse.productivity",
+      "text": "<b>Produktywność</b>\nIle produkują firmy. Wyznacza dochód rodzin, które tam pracują.\nWynika głównie z wykształcenia i jakości życia pracowników, potem ze środowiska i czynszu miejsca pracy, bezpieczeństwa, parkowania, czasu dostaw oraz zasilania w prąd, wodę i kanalizację.\nPowyżej 60 podnosi też płace służb publicznych."
+    },
+    {
+      "key": "cityadvisor.help.pulse.edulvl",
+      "text": "<b>Poziom wykształcenia</b>\nJak wykształceni są mieszkańcy. Zmienia się powoli, co miesiąc o część drogi, w stronę tego, co dają szkoły: dobre, niepełne szkoły podstawowe i średnie blisko domów oraz uniwersytet.\nWięcej edukacji: więcej produktywności i mniej przestępczości."
+    },
+    {
+      "key": "cityadvisor.help.pulse.col",
+      "text": "<b>Koszty utrzymania</b>\nWyżej znaczy lepiej: domy, grunt i budynki są przystępne dla mieszkańców."
+    },
+    {
+      "key": "cityadvisor.help.pulse.qol",
+      "text": "<b>Jakość życia</b>\nJak mieszkańcy odczuwają codzienność: środowisko, zdrowie, sklepy blisko domu, bezpieczeństwo, czas dojazdu, parkowanie i gwiazdki miasta. Niektóre cele gwiazdek wymagają tego wyniku."
+    },
+    {
+      "key": "cityadvisor.help.pulse.environ",
+      "text": "<b>Środowisko</b>\nPrzyroda i parki blisko domów, przyjazne ulice, przestrzeń do życia, czyste powietrze i cisza."
+    },
+    {
+      "key": "cityadvisor.help.pulse.infrast",
+      "text": "<b>Infrastruktura</b>\nPołowa to prąd, woda i odpady bez awarii. Druga połowa to płynność ruchu. Najpierw napraw słabszą połowę."
+    },
+    {
+      "key": "cityadvisor.help.pulse.bcondi",
+      "text": "<b>Warunki dla biznesu</b>\n60 % wynika z niskich podatków i niskiej inflacji. 40 % z wystarczającej liczby pracowników na miejsca pracy firm.\nGdy miejsca stoją puste, zbuduj domy dla pracowników."
     }
   ]
 }

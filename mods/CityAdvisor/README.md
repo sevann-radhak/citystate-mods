@@ -2,7 +2,7 @@
 
 A read-only advisor for Citystate Metropolis. It shows public services, explains problems, and proposes where to build next. It never changes the city.
 
-**Version:** 1.0.0 · **Languages:** 14 · **Tests:** 474 · **License:** MIT
+**Version:** 1.1.0 · **Languages:** 14 · **Tests:** 569 · **License:** MIT
 
 ## Features
 
@@ -13,8 +13,9 @@ A read-only advisor for Citystate Metropolis. It shows public services, explains
 | Vehicles | A small icon on each vehicle of the filter's fleet: buses (Transport), garbage trucks (Waste), ambulances (Health), police (Security), school buses (Education). It follows the vehicle. Hover: type, building or line, state. Every fleet is on in its filter by default; parked vehicles and the view of all: options. The detail shows "Vehicles: 5 (3 on the road, 2 parked)" and "Show vehicles" |
 | Vehicle card | Click a vehicle icon: state, speed, owner, bus line (or "Going back to the depot" for a bus without a line) and destination ("Landfill #2 · 620 m away"). "Go to destination" moves the camera and puts a "Destination" ring on the building. "Show route" draws the route still ahead of the vehicle. "Follow" keeps the camera on it. A bus on its line has no destination or route buttons: the line is on the map |
 | Vehicle list | Buildings tab: under the selected depot or service building, "Vehicles on the road (N)" with state, speed and line or distance. "Hide" / "View" closes and opens it. Click a row to open the vehicle card |
+| City tab | Next star goals with the game's advice, finances (cash, debt, loan room, costs, taxes), city pulse |
 | Panel | Summary, 8 categories, problems with fixes, balance advice, building list and detail |
-| Levels | Four levels on each card: OK (green), Watch (yellow, not a problem yet), Warning (orange), Critical (red). Networks: watch from 80 % or critical within 6 months, warning from 90 %, critical from 96 %. Buildings: watch from 80 % or full within 6 months, warning from 95 % or within 3 months, critical from 120 %. Buses: 85 / 95 / above 105 % |
+| Levels | Four levels on each card: OK (green), Watch (yellow, not a problem yet), Warning (orange), Critical (red). Networks: watch from 80 % or critical within 6 months, warning from 90 %, critical from 96 %. Buildings: watch from 80 % or full within 6 months, warning from 95 % ("nearly full"), from 100 % ("full") or within 3 months, critical from 120 % ("saturated"). A service building or a network much larger than its use gets a "wasted money" warning (the game's Expenses alert). Buses: 85 / 95 / above 105 % |
 | Health of homes | Homes at risk of the game's "poor healthcare" alert, with the game limit, the main causes in points and a fix. Health filter shows them on the map. "Show homes" (or "Go to the home" for one) chooses the filter, moves the camera and puts a pulsing ring on each home (red critical, orange warning, yellow watch; "Affected home" label on a single one) |
 | Game alerts | A card is never better than the game's own alerts. Alerts without a card of the mod are listed on one card |
 | Plan | Proposed site for a new building, with cost and cash flow. The site ring closes with another selection, filter, tab, map icon, game tool or F6 off |

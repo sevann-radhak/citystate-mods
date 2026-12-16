@@ -30,6 +30,7 @@ namespace CityAdvisor.src.Core.Localization
         public const string FixRestore = Prefix + "fix.restore";
         public const string FixStaff = Prefix + "fix.staff";
         public const string FixImprove = Prefix + "fix.improve";
+        public const string FixImproveNoExpand = Prefix + "fix.improveNoExpand";
         public const string FixExpand = Prefix + "fix.expand";
         public const string FixBuild = Prefix + "fix.build";
 

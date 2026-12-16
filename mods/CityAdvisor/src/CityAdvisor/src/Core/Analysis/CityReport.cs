@@ -1,3 +1,4 @@
+using CityAdvisor.src.Core.City;
 using CityAdvisor.src.Core.Coverage;
 using CityAdvisor.src.Core.Domain;
 using System;
@@ -36,6 +37,15 @@ namespace CityAdvisor.src.Core.Analysis
 
         /// <summary>The game's alert counts, index = (int)GameAlert. Empty when not read.</summary>
         public IReadOnlyList<int> GameAlerts { get; init; } = System.Array.Empty<int>();
+
+        /// <summary>Finances, goals of the next star and pulse of the city. Null when not read.</summary>
+        public CityOverview Overview { get; init; }
+
+        /// <summary>Residents of the city (for the City header). Null when unknown.</summary>
+        public int? Population { get; init; }
+
+        /// <summary>Level of the city's bus fleet (buses the lines need / buses of the depots). Ok without lines.</summary>
+        public Severity FleetLevel { get; init; } = Severity.Ok;
 
         /// <summary>Service needs of every residential and business lot. Empty when not read.</summary>
         public IReadOnlyList<LotNeedSnapshot> LotNeeds { get; }

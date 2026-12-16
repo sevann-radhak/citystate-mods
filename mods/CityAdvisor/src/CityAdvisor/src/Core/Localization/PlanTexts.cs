@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using CityAdvisor.src.Core.Advising;
+using CityAdvisor.src.Core.City;
 using CityAdvisor.src.Core.Coverage;
 using CityAdvisor.src.Core.Domain;
 
@@ -66,7 +67,33 @@ namespace CityAdvisor.src.Core.Localization
                     lines.Add(text.Get(CoverageKeys.PlanNegative));
                 }
             }
+
+            AddPayment(lines, plan.Payment);
             return lines;
+        }
+
+        /// <summary>The price of the building (a minimum: the text says "about") and how it would be paid.</summary>
+        private void AddPayment(List<string> lines, PaymentCheck payment)
+        {
+            if (payment == null)
+            {
+                return;
+            }
+
+            lines.Add(text.Get(TextKeys.PlanPrice, money((float)payment.Price)));
+            switch (payment.Verdict)
+            {
+                case PayVerdict.Cash:
+                    lines.Add(text.Get(TextKeys.PlanPayCash));
+                    break;
+                case PayVerdict.Loan:
+                    lines.Add(text.Get(TextKeys.PlanPayLoan, money((float)payment.DebtAfter),
+                        payment.DebtToGdpAfter.HasValue ? Rounding.Whole((float)payment.DebtToGdpAfter.Value).ToString() : "\u2014"));
+                    break;
+                default:
+                    lines.Add(text.Get(TextKeys.PlanPayNo, money((float)payment.Missing)));
+                    break;
+            }
         }
 
         private string ServiceName(CoverageService service)

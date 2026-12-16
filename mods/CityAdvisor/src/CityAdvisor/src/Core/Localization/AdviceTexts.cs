@@ -1,6 +1,7 @@
 using CityAdvisor.src.Core.Advising;
 using CityAdvisor.src.Core.Analysis;
 using CityAdvisor.src.Core.Coverage;
+using CityAdvisor.src.Core.Domain;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -15,12 +16,15 @@ namespace CityAdvisor.src.Core.Localization
         private readonly TextFormatter text;
         private readonly ProblemTexts problems;
         private readonly Func<CoverageService, string> nameOf;
+        private readonly Func<float, string> money;
 
         /// <param name="text">Formatter with the current language.</param>
         /// <param name="problems">Texts of the building problems, and the building names.</param>
         /// <param name="nameOf">The game's name of a service, e.g. "Elementary School".</param>
-        public AdviceTexts(TextFormatter text, ProblemTexts problems, Func<CoverageService, string> nameOf)
+        /// <param name="money">The game's money text of a value. Null: the whole number with grouping.</param>
+        public AdviceTexts(TextFormatter text, ProblemTexts problems, Func<CoverageService, string> nameOf, Func<float, string> money = null)
         {
+            this.money = money ?? (v => Rounding.Whole(v).ToString("N0", text.Culture));
             this.text = text ?? throw new ArgumentNullException(nameof(text));
             this.problems = problems ?? throw new ArgumentNullException(nameof(problems));
             this.nameOf = nameOf;
@@ -57,6 +61,7 @@ namespace CityAdvisor.src.Core.Localization
             return arg switch
             {
                 CoverageService service => ServiceName(service),
+                MoneyArg amount => money(amount.Value),
                 TextRef reference => text.Get(reference.Key, (reference.Args ?? new object[0]).Select(Name).ToArray()),
                 IReadOnlyList<TextRef> references => string.Join(" · ", references.Select(Name)),
                 BuildingReport building => problems.BuildingName(building),

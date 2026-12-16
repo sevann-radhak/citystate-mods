@@ -1,4 +1,5 @@
 using CityAdvisor.src.Core.Domain;
+using CityAdvisor.src.Core.Planning;
 using CityAdvisor.src.Core.Rules;
 using System.Collections.Generic;
 using System.Linq;
@@ -34,6 +35,7 @@ namespace CityAdvisor.src.Core.Analysis
             }
 
             groups.AddRange(NetworkGroups(reports, city));
+            groups.AddRange(NetworkExpensesGroups(reports, city));
             ProblemGroup fleet = FleetGroup(reports, city);
             if (fleet != null)
             {
@@ -89,6 +91,28 @@ namespace CityAdvisor.src.Core.Analysis
                 : load >= Thresholds.NetworkWarning ? (Severity.Warning, ProblemId.NetworkNearLimit)
                 : load >= Thresholds.NetworkWatch || soon ? (Severity.Watch, ProblemId.NetworkWatch)
                 : (Severity.Ok, ProblemId.None);
+        }
+
+        /// <summary>The game's Expenses alert on utilities (MainInterface.FindLotAlert): load + one block / capacity below 0.25.</summary>
+        private static IEnumerable<ProblemGroup> NetworkExpensesGroups(IReadOnlyList<BuildingReport> reports, CityState city)
+        {
+            foreach (Category category in new[] { Category.Energy, Category.Water, Category.Waste })
+            {
+                if (city.NetworkUse == null || !city.NetworkUse.TryGetValue(category, out (float Consumption, float Capacity) use) || use.Capacity <= 0f)
+                {
+                    continue;
+                }
+
+                float load = city.NetworkLoad(category);
+                List<BuildingReport> members = reports
+                    .Where(r => r.Category == category && r.IsOpen
+                        && load + (r.Snapshot.BlockCapacity / use.Capacity) < GameRules.ExpensesShare)
+                    .ToList();
+                if (members.Count > 0)
+                {
+                    yield return new ProblemGroup(category, ProblemId.NetworkExpenses, Severity.Warning, members, 0f, use.Capacity, load);
+                }
+            }
         }
 
         private static IEnumerable<ProblemGroup> NetworkGroups(IReadOnlyList<BuildingReport> reports, CityState city)

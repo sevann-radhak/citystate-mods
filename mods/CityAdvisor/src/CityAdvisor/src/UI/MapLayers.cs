@@ -17,13 +17,18 @@ namespace CityAdvisor.src.UI
     public sealed class MapLayers
     {
         public const float LineWidth = 4f;
-        public const float HighlightWidth = 8f;
+        public const float DimWidth = 3f;            // The other lines while one line is chosen
+        public const float DimOpacity = 0.22f;
+        public const float FocusWidth = 7f;          // The chosen line, over a white edge
+        public const float FocusEdgeWidth = 12f;
+        public const float FocusStopSize = 13f;
         public const float LineOpacity = 0.8f;
         public const float StopSize = 9f;
         public const float HomeSize = 9f;
 
         private const float LineLift = 1.2f;
         private const float StopLift = 1.6f;
+        private const float FocusLift = LineLift + 0.4f;
         private const float NatureLift = 1.0f;
 
         private Material groundMat;
@@ -72,7 +77,7 @@ namespace CityAdvisor.src.UI
             {
                 TransitLayerSettings s = settingsOf(l.Mode);
                 return l.ShapeKey + (s.showLines ? "L" : "") + (s.showStops ? "S" : "") + (l.Id == highlightId ? "H" : "");
-            }));
+            })) + "#" + highlightId;   // The chosen id too: the other lines change (dim) when one is chosen
             if (key == linesKey && lines.HasMesh)
             {
                 return;
@@ -80,12 +85,15 @@ namespace CityAdvisor.src.UI
 
             linesKey = key;
             var b = new MeshBuilder();
+            bool focused = highlightId >= 0 && shown.Any(l => l.Id == highlightId);
+
+            // Without a chosen line: every line the same, with all its stops. With one: the others are thin and faint, with
+            // no stops, and the chosen line is drawn last (on top) in full colour over a white edge, with bigger stops.
             foreach (TransitLine line in shown)
             {
-                if (settingsOf(line.Mode).showLines)
+                if (settingsOf(line.Mode).showLines && !(focused && line.Id == highlightId))
                 {
-                    float width = line.Id == highlightId ? HighlightWidth : LineWidth;
-                    b.Polyline(line.Points, width, ColourOf(line, LineOpacity), LineLift);
+                    b.Polyline(line.Points, focused ? DimWidth : LineWidth, ColourOf(line, focused ? DimOpacity : LineOpacity), LineLift);
                 }
             }
 
@@ -93,7 +101,7 @@ namespace CityAdvisor.src.UI
             HashSet<(int, int)> placed = new();
             foreach (TransitLine line in shown)
             {
-                if (!settingsOf(line.Mode).showStops)
+                if (focused || !settingsOf(line.Mode).showStops)
                 {
                     continue;
                 }
@@ -105,6 +113,25 @@ namespace CityAdvisor.src.UI
                         Vector3 at = new(stop.X, stop.Y + StopLift, stop.Z);
                         b.Disc(at, StopSize / 2f, Color.white);
                         b.Disc(at + (Vector3.up * 0.05f), (StopSize / 2f) - 0.9f, ColourOf(line, 1f));
+                    }
+                }
+            }
+
+            TransitLine chosen = focused ? shown.First(l => l.Id == highlightId) : null;
+            if (chosen != null)
+            {
+                if (settingsOf(chosen.Mode).showLines)
+                {
+                    b.Polyline(chosen.Points, FocusEdgeWidth, new Color(1f, 1f, 1f, 0.9f), FocusLift);
+                    b.Polyline(chosen.Points, FocusWidth, ColourOf(chosen, 1f), FocusLift + 0.1f);
+                }
+                if (settingsOf(chosen.Mode).showStops)
+                {
+                    foreach (MapPoint stop in chosen.Stops)
+                    {
+                        Vector3 at = new(stop.X, stop.Y + StopLift + 0.4f, stop.Z);
+                        b.Disc(at, FocusStopSize / 2f, Color.white);
+                        b.Disc(at + (Vector3.up * 0.05f), (FocusStopSize / 2f) - 1.5f, ColourOf(chosen, 1f));
                     }
                 }
             }

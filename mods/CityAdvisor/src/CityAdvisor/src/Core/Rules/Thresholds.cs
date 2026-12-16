@@ -13,7 +13,16 @@ namespace CityAdvisor.src.Core.Rules
         /// <summary>Usage at or above this value is "nearly full" (warning, "Alert").</summary>
         public const float NearlyFull = 0.95f;
 
-        /// <summary>Usage at or above this value is "over capacity" (critical).</summary>
+        /// <summary>Usage at or above this value is "full" (warning): the game still serves every user, with less quality.</summary>
+        public const float Full = 1.00f;
+
+        /// <summary>The game's security alert: a home with security below this value (realtime.security).</summary>
+        public const float SecurityAlert = 20f;
+
+        /// <summary>Average education (0 to 100) below this value is "low": it raises crime.</summary>
+        public const float LowEducation = 50f;
+
+        /// <summary>Usage at or above this value is "over capacity" (critical, "saturated").</summary>
         public const float OverCapacity = 1.20f;
 
         /// <summary>A building that will be full within this many months at its current pace is "filling soon" (warning).</summary>

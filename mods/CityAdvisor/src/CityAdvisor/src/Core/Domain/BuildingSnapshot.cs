@@ -45,6 +45,39 @@ namespace CityAdvisor.src.Core.Domain
         public int Floors { get; init; }
         public int MaxFloors { get; init; }
 
+        /// <summary>Game rule (Census.GetExpansion): built and the next size is within the maximum. Null: unknown.</summary>
+        public bool? GameCanExpand { get; init; }
+
+        /// <summary>Can expand: the game's answer, else the old rule (Floors below MaxFloors).</summary>
+        public bool CanExpand => GameCanExpand ?? Floors < MaxFloors;
+
+        /// <summary>Capacity after EXPAND (game units). 0 when unknown.</summary>
+        public float ExpandCapacity { get; init; }
+
+        /// <summary>Price of EXPAND (ConstructionPrice(next) - ConstructionPrice(now)). 0 when unknown.</summary>
+        public float ExpandPrice { get; init; }
+
+        /// <summary>Budget.CanAfford(ExpandPrice). True when unknown.</summary>
+        public bool CanAffordExpand { get; init; } = true;
+
+        /// <summary>Size step, 1-based (EstateUtils.FloorsToStep + 1). 0 when unknown.</summary>
+        public int Level { get; init; }
+
+        public int MaxLevel { get; init; }
+
+        /// <summary>The game's inspector factor (PowerWaterWaste.PeoplePerUnit): 1, except hospitals (residents per patient).</summary>
+        public float PeoplePerUnit { get; init; } = 1f;
+
+        public float ShownUsers => Users * PeoplePerUnit;
+
+        public float ShownCapacity => Capacity * PeoplePerUnit;
+
+        /// <summary>One block of the service: ServiceWorkersPerBlock(service) x ServiceCapacityPerWorker(service).</summary>
+        public float BlockCapacity { get; init; }
+
+        /// <summary>lu.subscribersLotIndices.Count > 0 (the game's Expenses alert needs it).</summary>
+        public bool HasSubscribers { get; init; }
+
         /// <summary>Checks that found no road access. Five or more means blocked.</summary>
         public int RoadlessPasses { get; init; }
 

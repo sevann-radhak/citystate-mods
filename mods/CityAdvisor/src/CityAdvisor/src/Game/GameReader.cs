@@ -31,7 +31,7 @@ namespace CityAdvisor.src.Game
             TrafficManager traffic = TrafficManager._;
             List<NatureLot> nature = new();
             List<HomeHealthInput> homes = new();
-            ReadHomes(nature, homes);
+            ReadHomes(nature, homes, out float? securityEducation);
             return new CityState
             {
                 IsBankrupt = Budget._ != null && Budget._.IsBankrupt(),
@@ -48,6 +48,8 @@ namespace CityAdvisor.src.Game
                 GameAlerts = ui != null && ui.alertCounts != null ? (int[])ui.alertCounts.Clone() : new int[0],
                 NetworkUse = ReadNetworkUse(),
                 ResidentialLots = CountResidentialLots(),
+                SecurityAlertEducation = securityEducation,
+                Overview = CityOverviewReader.Read(),
             };
         }
 
@@ -94,13 +96,18 @@ namespace CityAdvisor.src.Game
         /// (LotUtils.UpdateResidentialServiceStats): healthTarget, its hospital's serviceQuality, commuteHospital,
         /// airQuality and quietness. serviceSubTo[Hospital] is -1 without hospital (the game's own test).
         /// </summary>
-        private static void ReadHomes(List<NatureLot> result, List<HomeHealthInput> homes)
+        private static void ReadHomes(List<NatureLot> result, List<HomeHealthInput> homes, out float? securityEducation)
         {
+            securityEducation = null;
             LotUnit[] lots = LotManager.lots;
             if (lots == null)
             {
                 return;
             }
+
+            // Homes under the game's security alert: the average education of their residents (low education raises crime).
+            double educationSum = 0.0;
+            double educationResidents = 0.0;
 
             for (int i = 0; i < lots.Length; i++)
             {
@@ -113,6 +120,12 @@ namespace CityAdvisor.src.Game
                 if (lu.data.state is not LotState.Built and not LotState.Upgrading)
                 {
                     continue;
+                }
+
+                if (lu.realtime.security < Core.Rules.Thresholds.SecurityAlert)
+                {
+                    educationSum += (double)lu.data.education * lu.data.residents;
+                    educationResidents += lu.data.residents;
                 }
 
                 result.Add(new NatureLot(i, lu.data.residents, lu.realtime.parksNature, lu.data.center.x, lu.data.center.y, lu.data.center.z));
@@ -137,6 +150,8 @@ namespace CityAdvisor.src.Game
                     Quietness = lu.realtime.quietness,
                 });
             }
+
+            securityEducation = educationResidents > 0.0 ? (float?)(educationSum / educationResidents) : null;
         }
 
         /// <summary>
@@ -160,6 +175,58 @@ namespace CityAdvisor.src.Game
                 }
             }
             return result;
+        }
+
+        /// <summary>
+        /// Residents and jobs of the built lots within the game's walking reach of a point: the lots whose centre is at a
+        /// Manhattan distance |dx| + |dz| of at most TrafficManager.busStopWalkingReach (as GetStopsInWalkingReach).
+        /// Null on any error. Reads only; the hover card of a stop calls it once per new stop between two scans.
+        /// </summary>
+        public (int Residents, int Jobs, float Reach)? WalkingReach(float x, float z)
+        {
+            try
+            {
+                float reach = TrafficManager._ != null ? TrafficManager._.busStopWalkingReach : 400f;
+                if (reach <= 0f)
+                {
+                    reach = 400f;
+                }
+
+                LotUnit[] lots = LotManager.lots;
+                if (lots == null)
+                {
+                    return null;
+                }
+
+                int residents = 0, jobs = 0;
+                for (int i = 0; i < lots.Length; i++)
+                {
+                    LotUnit lu = lots[i];
+                    if (lu == null || lu.data == null || lu.data.state is not LotState.Built and not LotState.Upgrading)
+                    {
+                        continue;
+                    }
+
+                    if (System.Math.Abs(lu.data.center.x - x) + System.Math.Abs(lu.data.center.z - z) > reach)
+                    {
+                        continue;
+                    }
+
+                    if (lu.rci == RCI.R)
+                    {
+                        residents += lu.data.residents;
+                    }
+                    else
+                    {
+                        jobs += lu.data.jobs;
+                    }
+                }
+                return (residents, jobs, reach);
+            }
+            catch (System.Exception)
+            {
+                return null;
+            }
         }
 
         /// <summary>True for a bus depot (EstateType.TRA). The game never assigns it workers (World.cs).</summary>
@@ -192,6 +259,7 @@ namespace CityAdvisor.src.Game
         public IReadOnlyList<BuildingSnapshot> ReadBuildings()
         {
             List<BuildingSnapshot> result = new();
+            peoplePerUnit.Clear();
             LotUnit[] lots = LotManager.lots;
             if (lots == null)
             {
@@ -332,14 +400,104 @@ namespace CityAdvisor.src.Game
             return false;
         }
 
-        private static BuildingSnapshot Snapshot(int index, LotUnit lu, Category category)
+        // PowerWaterWaste.PeoplePerUnit by estate type, for one ReadBuildings() call.
+        private readonly Dictionary<EstateType, float> peoplePerUnit = new();
+
+        private float PeoplePerUnitOf(LotUnit lu)
+        {
+            if (peoplePerUnit.TryGetValue(lu.estate, out float cached))
+            {
+                return cached;
+            }
+
+            float value = 1f;
+            try
+            {
+                value = PowerWaterWaste.PeoplePerUnit(lu.estate);
+                if (value <= 0f)
+                {
+                    value = 1f;
+                }
+            }
+            catch (System.Exception)
+            {
+                value = 1f;
+            }
+            peoplePerUnit[lu.estate] = value;
+            return value;
+        }
+
+        /// <summary>The numbers of the game's EXPAND button (Census.GetExpansion). Leaves the defaults on a read error.</summary>
+        private static (bool? CanExpand, float Capacity, float Price, bool CanAfford, int Level, int MaxLevel) ReadExpansion(LotUnit lu)
+        {
+            try
+            {
+                int next = EstateUtils.NextFloors(lu.estate, lu.data.floorsReal);
+                int max = EstateUtils.ServiceMaxFloors(lu.data.service);
+                bool can = lu.data.state == LotState.Built && next <= max;
+                double price = lu.ConstructionPrice(next) - lu.ConstructionPrice(lu.data.floorsReal);
+                float newCapacity = EstateUtils.Occupants(lu.estate, next, lu.data.service,
+                        LotBuilding.CountInhabitedBlocks(lu, lu.estate, next))
+                    * EstateUtils.ServiceCapacityPerWorker(lu.data.service) * lu.realtime.layoutYield;
+                int level = EstateUtils.FloorsToStep(lu.estate, lu.data.floorsReal) + 1;
+                int maxLevel = EstateUtils.FloorsToStep(lu.estate, max) + 1;
+                bool afford = Budget._ == null || Budget._.CanAfford(price);
+                return (can, newCapacity, (float)price, afford, level, maxLevel);
+            }
+            catch (System.Exception)
+            {
+                return (null, 0f, 0f, true, 0, 0);
+            }
+        }
+
+        private BuildingSnapshot Snapshot(int index, LotUnit lu, Category category)
         {
             bool utility = category.IsUtility();
             bool built = lu.data.state == LotState.Built;
             bool fleet = IsDepot(lu);
             bool noPlaces = utility || fleet;   // Depots have buses, not places and not workers
+            bool? gameCanExpand = built ? (bool?)null : false;
+            float expandCapacity = 0f;
+            float expandPrice = 0f;
+            bool canAffordExpand = true;
+            int level = 0;
+            int maxLevel = 0;
+            if (built && !fleet)
+            {
+                (gameCanExpand, expandCapacity, expandPrice, canAffordExpand, level, maxLevel) = ReadExpansion(lu);
+            }
+
+            float blockCapacity = 0f;
+            try
+            {
+                blockCapacity = EstateUtils.ServiceWorkersPerBlock(lu.data.service) * EstateUtils.ServiceCapacityPerWorker(lu.data.service);
+            }
+            catch (System.Exception)
+            {
+                blockCapacity = 0f;
+            }
+
+            bool hasSubscribers = false;
+            try
+            {
+                hasSubscribers = lu.subscribersLotIndices != null && lu.subscribersLotIndices.Count > 0;
+            }
+            catch (System.Exception)
+            {
+                hasSubscribers = false;
+            }
+
             return new BuildingSnapshot
             {
+                GameCanExpand = gameCanExpand,
+                ExpandCapacity = expandCapacity,
+                ExpandPrice = expandPrice,
+                CanAffordExpand = canAffordExpand,
+                Level = level,
+                MaxLevel = maxLevel,
+                PeoplePerUnit = noPlaces ? 1f : PeoplePerUnitOf(lu),
+                BlockCapacity = blockCapacity,
+                HasSubscribers = hasSubscribers,
                 LotIndex = index,
                 Category = category,
                 TypeName = TypeNameOf(lu),

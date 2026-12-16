@@ -1,6 +1,7 @@
 using CityAdvisor.src.Core.Fleet;
 using CityAdvisor.src.Core.Advising;
 using CityAdvisor.src.Core.Analysis;
+using CityAdvisor.src.Core.City;
 using CityAdvisor.src.Core.Coverage;
 using CityAdvisor.src.Core.Domain;
 using CityAdvisor.src.Core.Localization;
@@ -25,24 +26,26 @@ namespace CityAdvisor.src.UI
         private const float Width = WindowWidth - 96f;
         private const float Height = WindowHeight - 168f;
 
-        // Vertical layout inside the content area. The last element must end before Height.
-        private const float CardsTop = 100f;    // Category cards, below the summary and the staff line
-        private const float FilterTop = 544f;   // What is shown, and the filter buttons
-        private const float ChipTop = 602f;     // Sub-type chips (only with a category that has them)
-        private const float TabTop = 672f;      // Tabs and the rings button
-        private const float ListTop = 748f;
-        private const float ListHeight = 464f;
-        private const float DetailTop = 1236f;
-        private const float DetailHeight = 440f;
+        // Vertical layout inside the content area (Services mode). The last element must end before Height.
+        private const float CardsTop = 104f;    // Category cards, below the summary and the staff line
+        private const float CardHeight = 176f;
+        private const float CardGap = 12f;      // Vertical gap between the two card rows
+        private const float FilterTop = 480f;   // What is shown, and the filter buttons
+        private const float ChipTop = 544f;     // Sub-type chips (only with a category that has them)
+        private const float TabHeight = 60f;    // Tabs and the rings button; their top is 608 with a chip row, else 544
+        private const float DetailHeight = 280f;
         private const float FooterTop = 1684f;
+        private const float CityListTop = 112f;  // City mode: the list starts under the header
+
+        // The list is placed again on every refresh; these are only its first size.
+        private const float FirstListTop = 616f;
+        private const float FirstListHeight = 400f;
 
         // With no building selected, the detail is one short line at the foot, and the list takes the rest.
         private const float EmptyDetailHeight = 56f;
-        private const float FleetRowHeight = 60f;   // The detail grows by this for a building with vehicles (v8.4)
         private const float EmptyDetailTop = FooterTop - 64f;
 
         private const float CardWidth = 311f;
-        private const float CardHeight = 210f;
         private const float RowWidth = Width - 56f;   // Space for the scroll bar
         private const float MinTextScale = 0.7f;      // Long translations shrink down to this, then cut
         private const float HelpSize = 34f;           // The (?) sign
@@ -73,11 +76,15 @@ namespace CityAdvisor.src.UI
         private RectTransform content, helpCard;
         private string shownHelp;
         private IPanelHost host;
+        private CityTab cityTab;
         private bool scrollToTop = true;        // Next refresh starts the list at the top (tab, filter, sort, open)
+        private bool scrollToSelected;           // Next refresh puts the selected building's row at the top (a new selection)
+        private RectTransform selectedRow;       // The row of the selected building in the list just drawn; null when none
+        private bool cityMode;                   // Services | City: not saved, the panel opens in Services
         private const int BuildingPage = 60;    // Buildings tab: rows drawn at once (audit A-04); "Show more" adds a page
         private int buildingLimit = BuildingPage;
-        private float detailTop = DetailTop;
-        private float detailHeight = DetailHeight;
+        private float detailTop = EmptyDetailTop;
+        private float detailHeight = EmptyDetailHeight;
         private TMPro.TextMeshProUGUI measurer;   // Hidden label: the height of a wrapped text before its row is made
 
         /// <summary>Size of every text of the mod's windows (options: text size). 1 = the normal size.</summary>
@@ -108,7 +115,10 @@ namespace CityAdvisor.src.UI
             }
 
             host = panelHost;
+            cityTab = new CityTab(panelHost, Measure, (parent, id, key, body, x, y) => Help(parent, id, key, x, y, x, HelpSize, body));
             scrollToTop = true;
+            scrollToSelected = false;
+            cityMode = false;
             SGModUIResources kit = SGModUIResources._;
             RectTransform w = kit.CreateWindow(title, WindowWidth, WindowHeight, out content, OnWindowClosed);
             window = w.gameObject;
@@ -121,8 +131,8 @@ namespace CityAdvisor.src.UI
             w.anchoredPosition = new Vector2(-60f, 0f);
 
             _ = Box(content, -20f, -12f, Width + 40f, Height + 24f, Palette.Sheet);
-            top = NewContainer(content, 0f, 0f, Width, ListTop);
-            ScrollRect list = kit.CreateScrollList(content, 0f, ListTop, Width, ListHeight, out listRows);
+            top = NewContainer(content, 0f, 0f, Width, FirstListTop);
+            ScrollRect list = kit.CreateScrollList(content, 0f, FirstListTop, Width, FirstListHeight, out listRows);
             Image listBackground = list.GetComponent<Image>();
             if (listBackground != null)
             {
@@ -130,7 +140,7 @@ namespace CityAdvisor.src.UI
                 listBackground.color = Palette.ListBackground;
             }
 
-            detail = NewContainer(content, 0f, DetailTop, Width, DetailHeight);
+            detail = NewContainer(content, 0f, EmptyDetailTop, Width, EmptyDetailHeight);
             _ = Text(content, Muted(host.Text.Get(TextKeys.PanelFooter)), 0, FooterTop, (int)Width, 40, 28);
             Button gear = kit.CreateIconButton(content, UiSprites.Gear, Width - 56f, FooterTop - 4f, 56f,
                 () => host.OpenSettings(), host.Text.Get(TextKeys.ConfigTooltip));
@@ -219,10 +229,22 @@ namespace CityAdvisor.src.UI
             help.Close();
             shownHelp = null;
             tab = TabProblems;
+            cityMode = false;
+            scrollToSelected = false;
+            selectedRow = null;
             expanded.Clear();
         }
 
-        /// <summary>Rebuilds all content. The list keeps its scroll position.</summary>
+        /// <summary>
+        /// A new selection (map or list): the next refresh scrolls the list so the selected building's row is at the
+        /// top, with its vehicles under it. Does nothing when the row is not in the list of the current tab.
+        /// </summary>
+        public void RevealSelection()
+        {
+            scrollToSelected = true;
+        }
+
+        /// <summary>Rebuilds all content. The list keeps its scroll position (in pixels).</summary>
         public void Refresh()
         {
             if (window == null || top == null)
@@ -231,63 +253,86 @@ namespace CityAdvisor.src.UI
             }
 
             ScrollRect scroll = listRows?.GetComponentInParent<ScrollRect>();
-            float scrollPos = scroll != null ? scroll.verticalNormalizedPosition : 1f;
-
-            // The detail is one line when nothing is selected; the list grows to use the space.
-            bool hasSelection = Find(host.Report, host.SelectedLot) != null || host.SelectedProblem != null;
-            float fleet = hasSelection && host.FleetRow(host.SelectedLot) != null ? FleetRowHeight : 0f;
-            detailTop = hasSelection ? DetailTop - fleet : EmptyDetailTop;
-            detailHeight = hasSelection ? DetailHeight + fleet : EmptyDetailHeight;
-            if (scroll != null)
-            {
-                scroll.GetComponent<RectTransform>().sizeDelta = new Vector2(Width, detailTop - ListTop - 12f);
-            }
-            if (detail != null)
-            {
-                detail.anchoredPosition = new Vector2(0f, -detailTop);
-                detail.sizeDelta = new Vector2(Width, detailHeight);
-            }
-
-            helpAreas.Clear();
-            Clear(top);
-            Clear(listRows);
-            Clear(detail);
+            // Pixels, not a fraction: the list changes height and rows when a building is selected.
+            float savedPixelY = scroll != null ? scroll.content.anchoredPosition.y : 0f;
+            selectedRow = null;
 
             CityReport report = host.Report;
             ProblemTexts texts = host.Texts;
             IReadOnlyCollection<Category> filter = host.Filter;
             ViewFilter view = host.View;
 
+            // Nature alone has no buildings: only the Problems tab.
+            bool natureOnly = filter.Count == 1 && filter.Contains(Category.Nature);
+            if (natureOnly)
+            {
+                tab = TabProblems;
+            }
+
+            // The detail is one line when nothing is selected; the list grows to use the space. City mode has no detail.
+            bool hasSelection = !cityMode && (Find(report, host.SelectedLot) != null || host.SelectedProblem != null);
+            detailTop = hasSelection ? FooterTop - DetailHeight - 8f : EmptyDetailTop;
+            detailHeight = hasSelection ? DetailHeight : EmptyDetailHeight;
+
+            // The rows under the cards: filter, chips (or the bus line of Transport), tabs, then the list.
+            IReadOnlyList<ServiceKind> chips = host.ChipKinds;
+            CategorySummary transport = report.Categories.FirstOrDefault(c => c.Category == Category.Transport);
+            bool transportLine = chips.Count == 0 && filter.Contains(Category.Transport) && transport != null && transport.Count > 0;
+            float tabTop = chips.Count > 0 || transportLine ? ChipTop + 64f : ChipTop;
+            float listTop = cityMode ? CityListTop : tabTop + TabHeight + 12f;
+            float listBottom = cityMode ? FooterTop - 8f : detailTop - 12f;
+            if (scroll != null)
+            {
+                RectTransform scrollRect = scroll.GetComponent<RectTransform>();
+                scrollRect.anchoredPosition = new Vector2(0f, -listTop);
+                scrollRect.sizeDelta = new Vector2(Width, listBottom - listTop);
+            }
+            if (detail != null)
+            {
+                detail.gameObject.SetActive(!cityMode);
+                detail.anchoredPosition = new Vector2(0f, -detailTop);
+                detail.sizeDelta = new Vector2(Width, detailHeight);
+            }
+            top.sizeDelta = new Vector2(Width, cityMode ? CityListTop : tabTop + TabHeight);
+
+            helpAreas.Clear();
+            Clear(top);
+            Clear(listRows);
+            Clear(detail);
+
             // A notice shares the header: the summary gets smaller and the notice goes below it.
             bool hasNotice = !string.IsNullOrEmpty(host.Notice);
             int headerHeight = hasNotice ? 34 : 52;
             int headerSize = hasNotice ? 28 : 38;
-            _ = Text(top, Header(report, view), 0, 0, (int)Width - 390, headerHeight, headerSize);
-            // Monthly cost (right) and staff (second line) of the same buildings as the summary: they follow the filter.
-            ViewTotals totals = ViewTotals.Of(view.Buildings(report.Buildings));
-            if (totals.Jobs > 0f)
+            const int headerWidth = (int)Width - 440;   // The mode switch is at the right
+            if (cityMode)
             {
-                float staffTop = hasNotice ? 62f : 52f;
-                TMPro.TextMeshProUGUI staff = Text(top, Muted(host.Insight.Staff(totals)), 0, staffTop, (int)Width - 50, 36, 28);
-                float staffWidth = Mathf.Min(staff.preferredWidth, Width - 50f);
-                Help(top, "staff", TextKeys.PanelStaffTooltip, staffWidth + 12f, staffTop + 1f, 0f, staffWidth + 12f + HelpSize);
+                CityHeader(report);
             }
-            if (totals.Cost > 0f)
+            else
             {
-                TMPro.TextMeshProUGUI cost = Text(top, host.Text.Get(TextKeys.PanelMonthlyCost, host.Money(totals.Cost)), Width - 320f, 0, 320,
-                    headerHeight, headerSize, TMPro.TextAlignmentOptions.TopRight);
-                // On the left of the value, so the value stays at the right edge.
-                float costLeft = Width - Mathf.Min(cost.preferredWidth, 320f) - HelpSize - 12f;
-                Help(top, "cost", TextKeys.PanelCostTooltip, costLeft, hasNotice ? 0f : 6f, costLeft, Width - costLeft);
+                _ = Text(top, Header(report, view), 0, 0, headerWidth, headerHeight, headerSize);
             }
+            ModeSwitch();
             if (hasNotice)
             {
-                _ = Text(top, Amber("<b>" + host.Notice + "</b>"), 0, 32, (int)Width, 30, 24);
+                _ = Text(top, Amber("<b>" + host.Notice + "</b>"), 0, 32, headerWidth, 30, 24);
             }
+
+            if (cityMode)
+            {
+                cityTab.Fill(listRows, RowWidth);
+                RestoreScroll(scroll, savedPixelY);
+                return;
+            }
+
+            // Staff (second line) and monthly cost of the same buildings as the summary: they follow the filter.
+            ViewTotals totals = ViewTotals.Of(view.Buildings(report.Buildings));
+            StaffLine(totals, hasNotice ? 62f : 52f);
             for (int i = 0; i < report.Categories.Count; i++)
             {
                 float x = i % 4 * (CardWidth + 20f);
-                float y = CardsTop + (i / 4 * (CardHeight + 16f));
+                float y = CardsTop + (i / 4 * (CardHeight + CardGap));
                 Card(report.Categories[i], x, y, filter, texts);
             }
 
@@ -339,9 +384,7 @@ namespace CityAdvisor.src.UI
                 SGModUIResources.SetTooltip(keep, host.Text.Get(TextKeys.PanelKeepFilterTooltip));
             }
 
-            IReadOnlyList<ServiceKind> chips = host.ChipKinds;
-            CategorySummary transport = report.Categories.FirstOrDefault(c => c.Category == Category.Transport);
-            if (chips.Count == 0 && filter.Contains(Category.Transport) && transport != null && transport.Count > 0)
+            if (transportLine)
             {
                 // The chip row is free: the buses in use and the need of the lines, in full words.
                 _ = Text(top, Muted(host.Text.Get(TextKeys.PanelBuses, transport.FleetInUse, transport.FleetSize, transport.FleetNeeded)),
@@ -367,14 +410,17 @@ namespace CityAdvisor.src.UI
                 }
             }
 
-            // Tabs: counts come from the same view as the list, so they always match it.
+            // Tabs: counts come from the same view as the list, so they always match it. Nature alone has no Buildings tab.
             IReadOnlyList<Advice> cards = view.Cards(host.Advice);
             IReadOnlyList<BuildingReport> buildings = view.Buildings(report.Buildings);
-            _ = MakeButton(top, host.Text.Get(TextKeys.TabProblems, cards.Count(a => a.IsProblem)), 0, TabTop, 400, 64, 33,
-                () => { tab = TabProblems; scrollToTop = true; host.ClosePlan(); Refresh(); }, tab == TabProblems);
-            _ = MakeButton(top, host.Text.Get(TextKeys.TabBuildings, buildings.Count), 420, TabTop, 400, 64, 33,
-                () => { tab = TabBuildings; scrollToTop = true; host.ClosePlan(); Refresh(); }, tab == TabBuildings);
-            Image rings = MakeButton(top, host.Text.Get(TextKeys.RingsToggle), Width - 420f, TabTop, 420f, 64f, 33,
+            _ = MakeButton(top, host.Text.Get(TextKeys.TabProblems, cards.Count(a => a.IsProblem)), 0, tabTop, 400, TabHeight, 30,
+                () => ChooseTab(TabProblems), tab == TabProblems);
+            if (!natureOnly)
+            {
+                _ = MakeButton(top, host.Text.Get(TextKeys.TabBuildings, buildings.Count), 416, tabTop, 400, TabHeight, 30,
+                    () => ChooseTab(TabBuildings), tab == TabBuildings);
+            }
+            Image rings = MakeButton(top, host.Text.Get(TextKeys.RingsToggle), Width - 420f, tabTop, 420f, TabHeight, 33,
                 host.ToggleRings, host.ShowRings);
             SGModUIResources.SetTooltip(rings, host.Text.Get(TextKeys.RingsTooltip));
 
@@ -387,13 +433,144 @@ namespace CityAdvisor.src.UI
                 FillBuildings(buildings, texts);
             }
 
-            if (scroll != null)
-            {
-                Canvas.ForceUpdateCanvases();
-                scroll.verticalNormalizedPosition = scrollToTop ? 1f : scrollPos;   // 1 = top of the list
-            }
-            scrollToTop = false;
+            RestoreScroll(scroll, savedPixelY);
             FillDetail(report, texts);
+        }
+
+        /// <summary>A tab button: another tab shows another list, so the detail and the open proposal close.</summary>
+        private void ChooseTab(int chosen)
+        {
+            tab = chosen;
+            scrollToTop = true;
+            host.ClearSelection();   // Closes the detail and the proposal, and draws the panel again
+        }
+
+        /// <summary>The two buttons at the right of the header: Services | City. A mode change closes the detail.</summary>
+        private void ModeSwitch()
+        {
+            _ = MakeButton(top, host.Text.Get(TextKeys.ModeServices), Width - 416f, 0f, 200f, 52f, 30, () => ChooseMode(false), !cityMode);
+            _ = MakeButton(top, host.Text.Get(TextKeys.ModeCity), Width - 208f, 0f, 200f, 52f, 30, () => ChooseMode(true), cityMode);
+        }
+
+        private void ChooseMode(bool city)
+        {
+            if (cityMode == city)
+            {
+                return;
+            }
+
+            cityMode = city;
+            scrollToTop = true;
+            host.ClearSelection();
+        }
+
+        /// <summary>
+        /// City mode header, two lines. Line 1: residents and the five stars (earned ones filled) with "3 of 5".
+        /// Line 2: cash with an arrow for its direction, then the monthly balance and the debt, each in the colour of its mood.
+        /// A missing value is a dash.
+        /// </summary>
+        private void CityHeader(CityReport report)
+        {
+            CityAdvisor.src.Core.City.CityOverview overview = report.Overview;
+            const string none = "—";
+            const int lineWidth = (int)Width - 440;   // The mode switch is at the right of line 1
+
+            string population = report.Population.HasValue ? report.Population.Value.ToString("N0", host.Text.Culture) : none;
+            TMPro.TextMeshProUGUI residents = Text(top, "<b>" + host.Text.Get(TextKeys.CityHeadPopulation, population) + "</b>", 0, 0, lineWidth, 52, 38);
+            float x = Mathf.Min(residents.GetPreferredValues(residents.text, 10000f, 0f).x, lineWidth - 500f) + 28f;
+            int earned = overview?.Milestones != null ? overview.Milestones.Stars : -1;
+            for (int i = 0; i < 5; i++)
+            {
+                _ = Box(top, x + (i * 34f), 10f, 30f, 30f, i < earned ? Palette.ChipWatch : Palette.Track, null, UiSprites.Star);
+            }
+            _ = Text(top, Muted(host.Text.Get(TextKeys.CityHeadStars, earned >= 0 ? earned.ToString(host.Text.Culture) : none)), (int)(x + 5 * 34f + 14f), 8, 260, 44, 30);
+
+            CityAdvisor.src.Core.City.FinanceSnapshot f = overview?.Finance;
+            string cash = f != null ? host.Text.Get(TextKeys.CityHeadCash, host.Money((float)f.Balance)) : host.Text.Get(TextKeys.CityHeadCash, none);
+            TMPro.TextMeshProUGUI cashLabel = Text(top, "<b>" + cash + "</b>", 0, 58, 700, 44, 32);
+            float cashWidth = Mathf.Min(cashLabel.GetPreferredValues(cashLabel.text, 10000f, 0f).x, 700f);
+            if (f != null)
+            {
+                CityAdvisor.src.Core.City.TrendDirection direction = f.MonthlyCashFlow > 0 ? CityAdvisor.src.Core.City.TrendDirection.Up
+                    : f.MonthlyCashFlow < 0 ? CityAdvisor.src.Core.City.TrendDirection.Down : CityAdvisor.src.Core.City.TrendDirection.Flat;
+                Sprite sprite = direction == CityAdvisor.src.Core.City.TrendDirection.Up ? UiSprites.ArrowUp
+                    : direction == CityAdvisor.src.Core.City.TrendDirection.Down ? UiSprites.ArrowDown : UiSprites.Flat;
+                _ = Box(top, cashWidth + 10f, 66f, 28f, 28f, f.MonthlyCashFlow >= 0 ? Palette.InkGreen : Palette.InkRed, null, sprite);
+            }
+
+            string flow = f != null ? host.Money((float)f.MonthlyCashFlow) : none;
+            string line = "<b>" + Colored(host.Text.Get(TextKeys.CityHeadFlow, flow), f == null || f.MonthlyCashFlow >= 0 ? Palette.InkGreen : Palette.InkRed) + "</b>";
+            if (f != null && f.DebtToGdp.HasValue)
+            {
+                CityAdvisor.src.Core.City.Mood debtMood = CityAdvisor.src.Core.City.FinanceView.DebtLevel(f);
+                Color debtColour = debtMood == CityAdvisor.src.Core.City.Mood.Good ? Palette.InkGreen
+                    : debtMood == CityAdvisor.src.Core.City.Mood.Bad ? Palette.InkRed
+                    : debtMood == CityAdvisor.src.Core.City.Mood.Fair ? Palette.InkAmber : Palette.InkMuted;
+                line += Muted(" · ") + "<b>" + Colored(host.Text.Get(TextKeys.CityHeadDebt, Rounding.Whole((float)f.DebtToGdp.Value)), debtColour) + "</b>";
+            }
+            _ = Text(top, line, (int)(cashWidth + 48f), 58, (int)(Width - cashWidth - 48f), 44, 32);
+        }
+
+        /// <summary>
+        /// Second line of the header: the staff of the shown buildings, then their monthly cost, each with its (?) sign.
+        /// Nothing when there are no jobs and no cost.
+        /// </summary>
+        private void StaffLine(ViewTotals totals, float y)
+        {
+            float x = 0f;
+            if (totals.Jobs > 0f)
+            {
+                TMPro.TextMeshProUGUI staff = Text(top, Muted(host.Insight.Staff(totals)), 0, y, (int)Width - 50, 36, 28);
+                float staffWidth = Mathf.Min(staff.preferredWidth, Width - 50f);
+                Help(top, "staff", TextKeys.PanelStaffTooltip, staffWidth + 12f, y + 1f, 0f, staffWidth + 12f + HelpSize);
+                x = staffWidth + 12f + HelpSize + 18f;
+            }
+            if (totals.Cost > 0f)
+            {
+                string cost = Muted((x > 0f ? "·  " : string.Empty) + host.Text.Get(TextKeys.PanelMonthlyCost, host.Money(totals.Cost)));
+                float room = Width - x - HelpSize - 20f;
+                TMPro.TextMeshProUGUI label = Text(top, cost, x, y, (int)room, 36, 28);
+                float costWidth = Mathf.Min(label.preferredWidth, room);
+                Help(top, "cost", TextKeys.PanelCostTooltip, x + costWidth + 12f, y + 1f, x, costWidth + 12f + HelpSize);
+            }
+        }
+
+        /// <summary>
+        /// Puts the list where it must be after a refresh. A new tab, filter or mode starts at the top. A new selection puts
+        /// the row of the building at the top (its vehicles come under it). Any other refresh keeps the pixels.
+        /// </summary>
+        private void RestoreScroll(ScrollRect scroll, float savedPixelY)
+        {
+            bool reveal = scrollToSelected && !scrollToTop && selectedRow != null;
+            bool toTop = scrollToTop;
+            scrollToTop = false;
+            scrollToSelected = false;
+            if (scroll == null)
+            {
+                return;
+            }
+
+            Canvas.ForceUpdateCanvases();
+            RectTransform contentRect = scroll.content;
+            float x = contentRect.anchoredPosition.x;
+            if (toTop)
+            {
+                contentRect.anchoredPosition = new Vector2(x, 0f);
+                scroll.velocity = Vector2.zero;
+                return;
+            }
+
+            LayoutRebuilder.ForceRebuildLayoutImmediate(contentRect);
+            float max = Mathf.Max(0f, contentRect.rect.height - scroll.viewport.rect.height);
+            float target = savedPixelY;
+            if (reveal)
+            {
+                // AddRow makes a row with the default pivot and the content's layout group places it from the top edge:
+                // anchoredPosition.y = -(distance from the top of the content) - height * (1 - pivot.y).
+                target = -selectedRow.anchoredPosition.y - (selectedRow.rect.height * (1f - selectedRow.pivot.y));
+                scroll.velocity = Vector2.zero;
+            }
+            contentRect.anchoredPosition = new Vector2(x, Mathf.Clamp(target, 0f, max));
         }
 
         private string KindNames(ViewFilter view)
@@ -560,6 +737,11 @@ namespace CityAdvisor.src.UI
             List<CardAction> actions = Actions(advice, true);
             float width = actions.Count > 0 ? RowWidth - 330f : RowWidth - 56f;
             string title = "<b>" + host.AdviceTexts.Title(advice) + "</b>";
+            if (MilestoneRules.HelpsStar(host.Report.Overview?.Milestones, advice))
+            {
+                // Fixing this card also moves a goal of the next star. No change of the card height.
+                title += "  " + Green("<size=80%>" + host.Text.Get(TextKeys.CityStarHelps) + "</size>");
+            }
             string cause = host.AdviceTexts.Cause(advice);
             string note = host.AdviceTexts.Note(advice);
             string fix = Green(host.Text.Get(TextKeys.DetailSolution)) + " " + host.AdviceTexts.Fix(advice);
@@ -610,6 +792,10 @@ namespace CityAdvisor.src.UI
                 foreach (BuildingReport b in advice.Group.Buildings.Where(host.View.PassesBuilding))
                 {
                     BuildingRow(b, 78f, false, texts);
+                    if (host.SelectedLot == b.Snapshot.LotIndex)
+                    {
+                        VehicleList(b.Snapshot.LotIndex);   // The same list as the Buildings tab, open under the row
+                    }
                 }
             }
         }
@@ -692,10 +878,17 @@ namespace CityAdvisor.src.UI
             const float indent = 40f;
             string key = "fleetHidden:" + lotIndex;
             bool open = !expanded.Contains(key);
-            RectTransform head = SGModUIResources.AddRow(listRows, 60f);
-            RectTransform h = (RectTransform)Box(head, indent, 0f, RowWidth - indent, 54f, Palette.RowBackground).transform;
             string title = rows.Count > 0 ? host.Text.Get(TextKeys.FleetListTitle, rows.Count) : host.Text.Get(TextKeys.FleetListNone);
+            string fleetRow = host.FleetRow(lotIndex);
+            // The fleet summary gets its own line, so neither text shrinks to fit one row.
+            float headHeight = fleetRow != null ? 92f : 54f;
+            RectTransform head = SGModUIResources.AddRow(listRows, headHeight + 6f);
+            RectTransform h = (RectTransform)Box(head, indent, 0f, RowWidth - indent, headHeight, Palette.RowBackground).transform;
             _ = Text(h, "<b>" + title + "</b>", 20, 6, (int)(RowWidth - indent - 230f), 42, 30);
+            if (fleetRow != null)
+            {
+                _ = Text(h, Muted(fleetRow), 20, 50, (int)(RowWidth - indent - 40f), 36, 27);
+            }
             if (rows.Count == 0)
             {
                 return;
@@ -758,8 +951,26 @@ namespace CityAdvisor.src.UI
                 return;
             }
 
+            // Header: the title and the (?) at the left, the commute shares of the pulse, and "Show all lines" while one line is chosen.
+            bool anyChosen = lines.Any(l => l.Id == host.HighlightLine);
             RectTransform head = SGModUIResources.AddRow(listRows, 52f);
-            _ = Text(head, "<b>" + host.Text.Get(TextKeys.LegendTitle, lines.Count) + "</b>", 10, 8, (int)RowWidth - 20, 44, 31);
+            TMPro.TextMeshProUGUI title = Text(head, "<b>" + host.Text.Get(TextKeys.LegendTitle, lines.Count) + "</b>", 10, 8, 520, 44, 31);
+            float helpX = 10f + Mathf.Min(title.GetPreferredValues(title.text, 10000f, 0f).x, 520f) + 14f;
+            Help(head, "legend", TextKeys.HelpLegend, helpX, 10f, helpX, HelpSize);
+            CityAdvisor.src.Core.City.PulseSnapshot pulse = host.Report?.Overview?.Pulse;
+            float commuteLeft = helpX + HelpSize + 24f;
+            float commuteRight = anyChosen ? RowWidth - 320f : RowWidth - 10f;
+            if (pulse != null && pulse.CarShare.HasValue && pulse.BusShare.HasValue && pulse.WalkShare.HasValue && commuteRight - commuteLeft > 300f)
+            {
+                _ = Text(head, Muted(host.Text.Get(TextKeys.LegendCommute, Rounding.Whole(pulse.CarShare.Value),
+                    Rounding.Whole(pulse.BusShare.Value), Rounding.Whole(pulse.WalkShare.Value))), (int)commuteLeft, 12, (int)(commuteRight - commuteLeft), 40, 27);
+            }
+            if (anyChosen)
+            {
+                int chosenId = host.HighlightLine;
+                _ = MakeButton(head, host.Text.Get(TextKeys.LegendShowAll), RowWidth - 310f, 4f, 300f, 44f, 27, () => host.FocusLine(chosenId), false);
+            }
+
             foreach (TransitLine line in lines)
             {
                 RectTransform row = SGModUIResources.AddRow(listRows, 70f);
@@ -768,6 +979,11 @@ namespace CityAdvisor.src.UI
                 Image bg = Box(row, 0f, 0f, RowWidth, 64f, chosen ? Palette.SelectedRow : Palette.RowBackground, () => host.FocusLine(id));
                 RectTransform r = (RectTransform)bg.transform;
                 Color colour = new(line.R, line.G, line.B, 1f);
+                if (chosen)
+                {
+                    _ = Box(r, 0f, 0f, 8f, 64f, colour);
+                    _ = Box(r, RowWidth - 44f, 18f, 28f, 28f, Palette.ActiveButton, null, UiSprites.Check);
+                }
                 _ = Box(r, 14f, 16f, 32f, 32f, Palette.InkOnActive, null, UiSprites.Disc);
                 _ = Box(r, 18f, 20f, 24f, 24f, colour, null, UiSprites.Disc);
                 _ = Text(r, "<b>" + host.Text.Get(TextKeys.LegendLine, line.Number) + "</b>", 58, 10, 190, 44, 31);
@@ -780,7 +996,8 @@ namespace CityAdvisor.src.UI
                 {
                     numbers = Amber(numbers);
                 }
-                _ = Text(r, numbers, 250, 12, (int)RowWidth - 270, 42, 28);
+                _ = Text(r, numbers, 250, 12, (int)RowWidth - (chosen ? 310 : 270), 42, 28);
+                SGModUIResources.SetTooltip(bg, host.Text.Get(TextKeys.LegendRowTooltip));
             }
         }
 
@@ -789,10 +1006,17 @@ namespace CityAdvisor.src.UI
         {
             RectTransform row = SGModUIResources.AddRow(listRows, height);
             bool selected = host.SelectedLot == b.Snapshot.LotIndex;
+            if (selected)
+            {
+                selectedRow = row;
+            }
             Image bg = Box(row, 0f, 0f, RowWidth, height - 6f, selected ? Palette.SelectedRow : Palette.RowBackground,
                 () => host.Select(b.Snapshot.LotIndex, false));
             RectTransform r = (RectTransform)bg.transform;
-            Color statusColor = Palette.UsageBar(b.IsOpen ? b.Level : UsageLevel.Closed);
+            // An open depot takes the level of the city's bus fleet, not its own usage (7 of 7 buses out is fine).
+            Color statusColor = Palette.UsageBar(b.Snapshot.IsFleet && b.IsOpen
+                ? FleetColour.LevelOf(b.Snapshot, host.Report.FleetLevel)
+                : b.IsOpen ? b.Level : UsageLevel.Closed);
             float middle = (height - 6f) / 2f;
             // The game's category icon first; the building's own picture only when the category has none.
             Sprite category = host.IconFor(b.Category);
@@ -831,8 +1055,8 @@ namespace CityAdvisor.src.UI
         // ---------- Detail box ----------
 
         /// <summary>
-        /// SPEC v8.5, 2: the chosen problem card in the bottom box: its title, cause, note and fix, and its buttons
-        /// (places, plan, "Go" for one building).
+        /// SPEC v8.5, 2: the chosen problem card in the bottom box: its title and its fix (two lines at most), and its
+        /// buttons (places, plan, "Go" for one building) in one row at the right. The cause is on the card of the list.
         /// </summary>
         private void ProblemDetail(RectTransform box, Advice advice)
         {
@@ -843,30 +1067,21 @@ namespace CityAdvisor.src.UI
                 actions.Add(new CardAction(host.Text.Get(TextKeys.ActionGo), () => host.Select(lot, true), false));
             }
 
-            float width = actions.Count > 0 ? Width - 380f : Width - 60f;
-            string title = "<b>" + host.AdviceTexts.Title(advice) + "</b>";
+            float width = Width - 60f;
             _ = Box(box, 0f, 0f, 8f, detailHeight, Palette.ForSeverity(advice.Severity));
-            _ = Text(box, title, 30, 12, (int)width, 54, 37);
-            float y = 70f;
-            string cause = "<b>" + host.Text.Get(TextKeys.DetailProblem) + "</b> " + host.AdviceTexts.Cause(advice);
-            float causeHeight = Mathf.Min(Measure(cause, width, 30), 150f);
-            _ = Text(box, cause, 30, y, (int)width, (int)causeHeight, 30, wrap: true);
-            y += causeHeight + 8f;
-            string note = host.AdviceTexts.Note(advice);
-            if (note.Length > 0)
-            {
-                float noteHeight = Mathf.Min(Measure(Amber(note), width, 30), 80f);
-                _ = Text(box, Amber(note), 30, y, (int)width, (int)noteHeight, 30, wrap: true);
-                y += noteHeight + 8f;
-            }
+            _ = Text(box, "<b>" + host.AdviceTexts.Title(advice) + "</b>", 30, 10, (int)width, 54, 37);
             string fix = Green("<b>" + host.Text.Get(TextKeys.DetailSolution) + "</b>") + " " + host.AdviceTexts.Fix(advice);
-            float fixHeight = Mathf.Min(Measure(fix, width, 30), Mathf.Max(40f, detailHeight - y - 12f));
-            _ = Text(box, fix, 30, y, (int)width, (int)fixHeight, 30, wrap: true);
+            float fixHeight = Mathf.Min(Measure(fix, width, 30), 92f);
+            _ = Text(box, fix, 30, 70, (int)width, (int)fixHeight, 30, wrap: true);
 
+            // One row at the right, at the foot of the box.
+            const float buttonWidth = 250f, gap = 12f;
+            float x = Width - 30f - (actions.Count * buttonWidth) - (Mathf.Max(0, actions.Count - 1) * gap);
             for (int i = 0; i < actions.Count; i++)
             {
                 CardAction a = actions[i];
-                Image button = MakeButton(box, a.Label, Width - 330f, 20f + (i * (ActionHeight + ActionGap)), 300f, ActionHeight, 30, a.OnClick, a.Active);
+                Image button = MakeButton(box, a.Label, x + (i * (buttonWidth + gap)), detailHeight - ActionHeight - 14f, buttonWidth, ActionHeight, 30,
+                    a.OnClick, a.Active);
                 if (!string.IsNullOrEmpty(a.Tooltip))
                 {
                     SGModUIResources.SetTooltip(button, a.Tooltip);
@@ -876,6 +1091,11 @@ namespace CityAdvisor.src.UI
 
         private void FillDetail(CityReport report, ProblemTexts texts)
         {
+            if (cityMode)
+            {
+                return;
+            }
+
             RectTransform box = (RectTransform)Box(detail, 0f, 0f, Width, detailHeight, Palette.RowBackground).transform;
             BuildingReport b = Find(report, host.SelectedLot);
             Advice problem = host.SelectedProblem != null ? host.Advice.FirstOrDefault(a => a.Id == host.SelectedProblem) : null;
@@ -890,81 +1110,123 @@ namespace CityAdvisor.src.UI
                 return;
             }
 
+            // Four lines, 250 high: name, status and "Go" (y 10); the numbers (y 70); one muted line (y 150); the fix (y 188).
             BuildingSnapshot s = b.Snapshot;
-            _ = Text(box, "<b>" + texts.BuildingName(b) + "</b>   " + Tag(b, texts), 30, 12, (int)Width - 60, 54, 39);
+            Detail1Header(box, b, texts);
 
-            // Row 1: users, workers, monthly cost, trend. Row 2: the service area (when the building has one).
             if (s.IsFleet)
             {
                 // A depot has buses, not users and not workers (the game shows "-" for its staff).
-                _ = Metric(box, 30f, 580, 76f, host.Text.Get(TextKeys.DetailBuses),
-                    host.Text.Get(TextKeys.ValueBusesInUse, s.FleetInUse, s.FleetSize));
+                _ = Metric(box, 30f, 280, 70f, host.Text.Get(TextKeys.DetailBuses),
+                    host.Text.Get(TextKeys.ValueBusesInUse, s.FleetInUse, s.FleetSize), compact: true);
                 DepotNeed(box, report, s);
             }
             else
             {
                 string usersValue = s.Category.IsUtility()
                     ? host.Text.Get(TextKeys.DetailNetwork, Rounding.Whole(b.Usage * 100f))
-                    : host.Text.Get(TextKeys.ValueRatio, Rounding.Whole(s.Users), Rounding.Whole(s.Capacity), Rounding.Whole(b.Usage * 100f));
-                _ = Metric(box, 30f, 300, 76f, host.Text.Get(TextKeys.DetailUsers), usersValue);
+                    : host.Text.Get(TextKeys.ValueRatio, Rounding.Whole(s.ShownUsers), Rounding.Whole(s.ShownCapacity), Rounding.Whole(b.Usage * 100f));
+                // The game's own words for the users of a school and of a hospital (its inspector).
+                string usersKey = s.Category == Category.Education ? TextKeys.DetailStudents
+                    : s.Category == Category.Health ? TextKeys.DetailResidentsServed
+                    : TextKeys.DetailUsers;
+                TMPro.TextMeshProUGUI usersLabel = Metric(box, 30f, 300, 70f, host.Text.Get(usersKey), usersValue, compact: true);
+                if (!s.Category.IsUtility() && b.Usage >= 1f)
+                {
+                    // Above 100 %: the game serves everyone, with less quality. The (?) says so.
+                    float w = Mathf.Min(usersLabel.preferredWidth, 250f);
+                    Help(box, "overfull", TextKeys.HelpOverFull, 30f + w + 10f, 70f, 30f, w + 10f + HelpSize);
+                }
                 string workers = s.Jobs > 0f
                     ? host.Text.Get(TextKeys.ValueWorkers, Rounding.Whole(s.Workers), Rounding.Whole(s.Jobs))
                     : "—";
                 int vacancies = Rounding.Whole(ViewTotals.VacanciesOf(b));
-                TMPro.TextMeshProUGUI workersLabel = Metric(box, 340f, 280 - 44, 76f, vacancies > 0
+                TMPro.TextMeshProUGUI workersLabel = Metric(box, 340f, 236, 70f, vacancies > 0
                     ? host.Text.Get(TextKeys.DetailWorkersVacant, vacancies)
-                    : host.Text.Get(TextKeys.DetailWorkers), workers);
+                    : host.Text.Get(TextKeys.DetailWorkers), workers, compact: true);
                 float labelWidth = Mathf.Min(workersLabel.preferredWidth, 236f);
-                Help(box, "detail", TextKeys.PanelStaffTooltip, 340f + labelWidth + 10f, 76f, 340f, labelWidth + 10f + HelpSize);
+                Help(box, "detail", TextKeys.PanelStaffTooltip, 340f + labelWidth + 10f, 70f, 340f, labelWidth + 10f + HelpSize);
             }
             bool utility = s.Category.IsUtility();
             string cost = s.MonthlyCost > 0f
                 ? host.Insight.Cost(host.Money(s.MonthlyCost), utility || s.Users <= 0f ? "—" : host.Money(CostInsight.PerUser(s)))
                 : "—";
-            _ = Metric(box, 640f, 380, 76f, host.Text.Get(TextKeys.CostLabel), cost);
-            _ = Metric(box, 1040f, 180, 76f, host.Text.Get(TextKeys.TrendLabel), host.Insight.Trend(s.Trend));
-            if (!s.IsFleet)
+            float costX = s.IsFleet ? 340f : 640f;
+            _ = Metric(box, costX, s.IsFleet ? 280 : 380, 70f, host.Text.Get(TextKeys.CostLabel), cost, compact: true);
+            float trendX = s.IsFleet ? 640f : 1040f;
+            _ = Metric(box, trendX, s.IsFleet ? 200 : 180, 70f, host.Text.Get(TextKeys.TrendLabel), host.Insight.Trend(s.Trend), compact: true);
+
+            // Line 3: the service area (up to two lines); the "expensive" note closes it. The vehicles are in the list below.
+            string line = ServiceArea(b);
+            string note = CostInsight.IsExpensiveForUse(b, CostInsight.MedianCost(report.Buildings, b.Category)) ? Amber(host.Insight.Expensive()) : null;
+            if (line.Length > 0 || note != null)
             {
-                ServiceArea(box, b);   // A depot uses this row for its buses
+                string text = (line.Length > 0 ? Muted(line) : string.Empty) + (line.Length > 0 && note != null ? Muted(" · ") : string.Empty) + (note ?? string.Empty);
+                TMPro.TextMeshProUGUI areaLabel = Text(box, text, 30, 146, (int)Width - 60, 66, 27, wrap: true);
+                areaLabel.enableAutoSizing = false;
+                areaLabel.fontSize = Scaled(27);
+                areaLabel.overflowMode = TMPro.TextOverflowModes.Ellipsis;
+                areaLabel.maxVisibleLines = 2;
+                if (!s.Category.IsUtility() && host.CatchmentOf(b) != null)
+                {
+                    // Information only: the game adds a distance cost beyond 400 m, but the lot keeps its service.
+                    Image hover = Box(box, 30f, 146f, Width - 60f, 66f, Color.clear);
+                    hover.raycastTarget = true;
+                    SGModUIResources.SetTooltip(hover, host.Text.Get(TextKeys.DetailBeyondTooltip));
+                }
             }
 
-            // Fleet row (v8.4): the vehicles of the building and a button to find them. The rows below move down.
-            string fleetRow = host.FleetRow(s.LotIndex);
-            float shift = 0f;
-            if (fleetRow != null)
-            {
-                shift = FleetRowHeight;
-                _ = Text(box, "<b>" + fleetRow + "</b>", 30, 268, (int)Width - 400, 48, 31);
-                _ = MakeButton(box, host.Text.Get(TextKeys.ActionShowVehicles), Width - 364f, 264f, 340f, 52f, 29,
-                    () => host.ShowVehicles(s.LotIndex), false);
-            }
-
-            float median = CostInsight.MedianCost(report.Buildings, b.Category);
-            if (CostInsight.IsExpensiveForUse(b, median))
-            {
-                _ = Text(box, Amber(host.Insight.Expensive()), Width - 340f, 282 + shift, 310, 74, 27, wrap: true);
-            }
-
-            string cause = texts.Cause(b.Diagnosis);
+            // Line 4: the fix, only when there is one. The cause is in the status and in the numbers above.
             string fix = texts.Fix(b.Diagnosis);
-            Advice network = NetworkProblemOf(b);
-            if (network != null)
+            Advice shared = NetworkProblemOf(b) ?? FleetProblemOf(b);
+            if (shared != null)
             {
-                cause = host.AdviceTexts.Title(network) + ". " + host.AdviceTexts.Cause(network);
-                fix = host.AdviceTexts.Fix(network);
+                fix = host.AdviceTexts.Fix(shared);
             }
-            _ = Text(box, "<b>" + host.Text.Get(TextKeys.DetailProblem) + "</b> " + (cause.Length == 0 ? host.Text.Get(TextKeys.DetailNoProblem) : cause),
-                30, 292 + shift, (int)Width - 380, 70, 31, wrap: true);
-            _ = Text(box, Green("<b>" + host.Text.Get(TextKeys.DetailSolution) + "</b>") + " " + (fix.Length == 0 ? host.Text.Get(TextKeys.DetailNoAction) : fix),
-                30, 368 + shift, (int)Width - 380, 70, 31, wrap: true);
-            _ = MakeButton(box, host.Text.Get(TextKeys.ActionGo), Width - 324f, 366f + shift, 300f, 62f, 31,
-                () => host.Select(s.LotIndex, true), true);
+            if (fix.Length > 0)
+            {
+                _ = Text(box, Green("<b>" + host.Text.Get(TextKeys.DetailSolution) + "</b>") + " " + fix, 30, 214, (int)Width - 60, 60, 28, wrap: true);
+            }
         }
 
         /// <summary>
-        /// Second row of an open depot: its free buses, and the buses the city is short of (only when more than zero).
-        /// The game gives the need of the lines for the whole city, and takes buses from any depot: a full depot is
-        /// not a problem while others have free buses.
+        /// Line 1 of the building detail: the name, the status chip (a green "OK" when it has no problem), the level, and "Go".
+        /// </summary>
+        private void Detail1Header(RectTransform box, BuildingReport b, ProblemTexts texts)
+        {
+            BuildingSnapshot s = b.Snapshot;
+            const float goWidth = 200f;
+            float goLeft = Width - 30f - goWidth;
+            TMPro.TextMeshProUGUI name = Text(box, "<b>" + texts.BuildingName(b) + "</b>", 30, 10, 640, 54, 37);
+            float x = 30f + Mathf.Min(name.preferredWidth, 640f) + 18f;
+
+            // The chip: the shared network or fleet card when the building has none of its own; "OK" without a problem.
+            Advice shared = NetworkProblemOf(b) ?? FleetProblemOf(b);
+            Severity severity = shared != null ? shared.Severity : ShownSeverity(b);
+            string word = shared != null ? host.AdviceTexts.Title(shared)
+                : b.Diagnosis.Severity == Severity.Ok ? host.Text.Get(TextKeys.CardOk)
+                : texts.Status(b.Diagnosis);
+            Color chipColour = severity == Severity.Info ? Palette.InkBlue : Palette.ChipOf(severity);
+            Image chip = Box(box, x, 14f, 100f, 44f, chipColour);
+            TMPro.TextMeshProUGUI chipText = Text((RectTransform)chip.transform, "<b>" + word + "</b>", 0, 0, 100, 44, 28, TMPro.TextAlignmentOptions.Center);
+            float chipRoom = goLeft - 16f - x;
+            float chipWidth = Mathf.Clamp(chipText.preferredWidth + 36f, 100f, Mathf.Max(100f, chipRoom));
+            chip.rectTransform.sizeDelta = new Vector2(chipWidth, 44f);
+            chipText.rectTransform.sizeDelta = new Vector2(chipWidth, 44f);
+            chipText.color = severity == Severity.Info ? Palette.InkOnActive : Palette.ChipInkOf(severity);
+            x += chipWidth + 16f;
+
+            if (s.MaxLevel > 1 && s.Level > 0 && goLeft - 16f - x > 140f)
+            {
+                _ = Text(box, Muted(host.Text.Get(TextKeys.DetailLevel, s.Level, s.MaxLevel)), x, 16, (int)(goLeft - 16f - x), 40, 29);
+            }
+            _ = MakeButton(box, host.Text.Get(TextKeys.ActionGo), goLeft, 8f, goWidth, 52f, 31, () => host.Select(s.LotIndex, true), true);
+        }
+
+        /// <summary>
+        /// A depot's need in the row of its numbers: the buses the city is short of when more than zero, else its free
+        /// buses (or, with none, the free buses of the other depots). The game gives the need of the lines for the
+        /// whole city, and takes buses from any depot: a full depot is not a problem while others have free buses.
         /// </summary>
         private void DepotNeed(RectTransform box, CityReport report, BuildingSnapshot s)
         {
@@ -976,33 +1238,39 @@ namespace CityAdvisor.src.UI
 
             int free = DepotDemand.Free(s.FleetSize, s.FleetInUse);
             int cityFree = DepotDemand.Free(transport.FleetSize, transport.FleetInUse);
-            _ = Metric(box, 30f, 580, 168f, host.Text.Get(TextKeys.DetailBusesFree),
-                free > 0 ? free.ToString(host.Text.Culture) : Colored("<b>0</b>", Palette.InkAmber));
             int missing = DepotDemand.CityMissing(transport.FleetNeeded, transport.FleetSize);
             if (missing > 0)
             {
-                _ = Metric(box, 640f, 380, 168f, host.Text.Get(TextKeys.DetailBusesMissing),
-                    Colored("<b>" + missing.ToString(host.Text.Culture) + "</b>", Palette.InkRed));
+                _ = Metric(box, 860f, 400, 70f, host.Text.Get(TextKeys.DetailBusesMissing),
+                    Colored("<b>" + missing.ToString(host.Text.Culture) + "</b>", Palette.InkRed), compact: true);
             }
-            else if (free == 0)
+            else if (free > 0)
             {
-                _ = Metric(box, 640f, 620, 168f, host.Text.Get(TextKeys.DetailBusesCity),
-                    host.Text.Get(TextKeys.DetailBusesCityFree, cityFree));
+                _ = Metric(box, 860f, 400, 70f, host.Text.Get(TextKeys.DetailBusesFree), free.ToString(host.Text.Culture), compact: true);
+            }
+            else
+            {
+                _ = Metric(box, 860f, 420, 70f, host.Text.Get(TextKeys.DetailBusesCity),
+                    host.Text.Get(TextKeys.DetailBusesCityFree, cityFree), compact: true);
             }
         }
 
         /// <summary>One place of the panel with an explanation.</summary>
         private readonly struct HelpArea
         {
-            public HelpArea(string id, string key, RectTransform rect)
+            public HelpArea(string id, string key, RectTransform rect, string body = null)
             {
                 Id = id;
                 Key = key;
                 Rect = rect;
+                Body = body;
             }
 
             public string Id { get; }
             public string Key { get; }
+
+            /// <summary>A text built when the sign was drawn; when set it replaces the text of the key.</summary>
+            public string Body { get; }
             public RectTransform Rect { get; }
         }
 
@@ -1010,13 +1278,13 @@ namespace CityAdvisor.src.UI
         /// A small grey (?) with an explanation. The mouse area also covers the number next to it.
         /// The game's tooltip is not used: it closes each time the panel is drawn again.
         /// </summary>
-        private void Help(RectTransform parent, string id, string key, float x, float y, float areaX, float areaWidth)
+        private void Help(RectTransform parent, string id, string key, float x, float y, float areaX, float areaWidth, string body = null)
         {
             Image ring = Box(parent, x, y, HelpSize, HelpSize, Palette.InkMuted, null, UiSprites.Ring);
             _ = Text(ring.transform, Muted("<b>?</b>"), 0, 0, (int)HelpSize, (int)HelpSize, 23, TMPro.TextAlignmentOptions.Center);
             Image area = Box(parent, areaX - 8f, y - 6f, areaWidth + 16f, HelpSize + 12f, Color.clear);
             area.raycastTarget = true;   // The click does not go through to the map
-            helpAreas.Add(new HelpArea(id, key, (RectTransform)area.transform));
+            helpAreas.Add(new HelpArea(id, key, (RectTransform)area.transform, body));
         }
 
         /// <summary>The panel's rectangle in screen pixels. Null when it is not on screen.</summary>
@@ -1112,7 +1380,7 @@ namespace CityAdvisor.src.UI
             helpCard = (RectTransform)border.transform;
             Image sheet = Box(helpCard, 3f, 3f, HelpWidth - 6f, 94f, Palette.RowBackground);
 
-            string body = host.Text.Get(area.Key);
+            string body = area.Body ?? host.Text.Get(area.Key);
             const float textWidth = HelpWidth - 56f;
             TMPro.TextMeshProUGUI label = Text(helpCard, body, 28, 20, (int)textWidth, 100, 29, wrap: true);
             label.enableAutoSizing = false;
@@ -1154,29 +1422,28 @@ namespace CityAdvisor.src.UI
             return null;
         }
 
-        /// <summary>A small label with its value below. Returns the label.</summary>
-        private TMPro.TextMeshProUGUI Metric(RectTransform parent, float x, int width, float y, string label, string value)
+        /// <summary>A small label with its value below. Returns the label. Compact: the smaller sizes of the building detail.</summary>
+        private TMPro.TextMeshProUGUI Metric(RectTransform parent, float x, int width, float y, string label, string value, bool compact = false)
         {
-            _ = Text(parent, "<b>" + value + "</b>", x, y + 38f, width, 48, 35);
-            return Text(parent, Muted(label), x, y, width, 38, 27);
+            _ = Text(parent, "<b>" + value + "</b>", x, y + (compact ? 32f : 38f), width, compact ? 44 : 48, compact ? 30 : 35);
+            return Text(parent, Muted(label), x, y, width, compact ? 34 : 38, compact ? 24 : 27);
         }
 
         /// <summary>
-        /// Second row of the detail: the service area of the building (lots, average and farthest distance).
-        /// Utilities get one muted line instead. Buildings without a service area show nothing.
+        /// The service area of the building in one line: lots served, average and farthest distance, lots beyond 400 m.
+        /// Utilities get "city-wide network". Empty for buildings without a service area.
         /// </summary>
-        private void ServiceArea(RectTransform box, BuildingReport b)
+        private string ServiceArea(BuildingReport b)
         {
             if (b.Snapshot.Category.IsUtility())
             {
-                _ = Text(box, Muted(host.Text.Get(TextKeys.DetailCityWide)), 30, 190, (int)Width - 60, 40, 29);
-                return;
+                return host.Text.Get(TextKeys.DetailCityWide);
             }
 
             Catchment area = host.CatchmentOf(b);
             if (area == null)
             {
-                return;
+                return string.Empty;
             }
 
             string served = area.Count.ToString(host.Text.Culture);
@@ -1184,17 +1451,7 @@ namespace CityAdvisor.src.UI
             {
                 served += " " + host.Text.Get(TextKeys.DetailMoreLots, area.Count - CoverageOverlay.MaxCatchmentLines);
             }
-            _ = Metric(box, 30f, 300, 168f, host.Text.Get(TextKeys.DetailServed), served);
-            _ = Metric(box, 340f, 280, 168f, host.Text.Get(TextKeys.DetailAverageDistance),
-                host.Text.Get(TextKeys.ValueMeters, Rounding.Whole(area.AverageMeters)));
-            _ = Metric(box, 640f, 380, 168f, host.Text.Get(TextKeys.DetailFarthest),
-                host.Text.Get(TextKeys.ValueMeters, Rounding.Whole(area.FarthestMeters)));
-
-            // Information only: the game adds a distance cost beyond 400 m, but the lot keeps its service.
-            _ = Metric(box, 1040f, 240, 168f, host.Text.Get(TextKeys.DetailBeyond), host.Text.Get(TextKeys.ValueLots, area.BeyondCount));
-            Image hover = Box(box, 1040f, 168f, 240f, 86f, Color.clear);
-            hover.raycastTarget = true;
-            SGModUIResources.SetTooltip(hover, host.Text.Get(TextKeys.DetailBeyondTooltip));
+            return host.Text.Get(TextKeys.DetailArea, served, Rounding.Whole(area.AverageMeters), Rounding.Whole(area.FarthestMeters), area.BeyondCount);
         }
 
         // ---------- Category cards ----------
@@ -1209,11 +1466,12 @@ namespace CityAdvisor.src.UI
             Sprite icon = host.IconFor(c.Category);
             if (icon != null)
             {
-                _ = Box(r, 18f, 20f, 46f, 46f, Palette.IconTint(c.Category), null, icon);
+                _ = Box(r, 18f, 10f, 40f, 40f, Palette.IconTint(c.Category), null, icon);
             }
 
-            // Line 1: name. Line 2: count and cost. Line 3: usage and a status chip. Line 4: time to full.
-            _ = Text(r, texts.CategoryName(c.Category), 78, 16, active ? 172 : 220, 48, 36);
+            // Line 1: name (y 10). Line 2: count and cost (y 50). Line 3: usage and a status chip (y 100).
+            // Line 4: time to full (y 136). The bar is at y 166. Each card is 176 high.
+            _ = Text(r, texts.CategoryName(c.Category), 70, 10, active ? 180 : 230, 40, 34);
             if (active)
             {
                 // Chosen: a dark frame and a check mark, so several chosen cards are easy to see.
@@ -1222,8 +1480,8 @@ namespace CityAdvisor.src.UI
                 _ = Box(r, 0f, CardHeight - line, CardWidth, line, Palette.ActiveButton);
                 _ = Box(r, 0f, 0f, line, CardHeight, Palette.ActiveButton);
                 _ = Box(r, CardWidth - line, 0f, line, CardHeight, Palette.ActiveButton);
-                Image mark = Box(r, CardWidth - 54f, 14f, 42f, 42f, Palette.ActiveButton, null, UiSprites.Disc);
-                _ = Box((RectTransform)mark.transform, 8f, 8f, 26f, 26f, Palette.InkOnActive, null, UiSprites.Check);
+                Image mark = Box(r, CardWidth - 50f, 10f, 38f, 38f, Palette.ActiveButton, null, UiSprites.Disc);
+                _ = Box((RectTransform)mark.transform, 7f, 7f, 24f, 24f, Palette.InkOnActive, null, UiSprites.Check);
             }
             if (c.Category == Category.Nature)
             {
@@ -1231,28 +1489,28 @@ namespace CityAdvisor.src.UI
                 return;
             }
 
-            _ = Text(r, "<b>" + c.Count.ToString(host.Text.Culture) + "</b>", 18, 62, 120, 64, 50);
+            _ = Text(r, "<b>" + c.Count.ToString(host.Text.Culture) + "</b>", 18, 50, 120, 50, 46);
             if (c.Cost > 0f)
             {
                 // At the right edge of the card, so the amounts of all the cards line up.
-                _ = Text(r, Muted(host.Money(c.Cost)), CardWidth - 18f - 170f, 80, 170, 40, 30, TMPro.TextAlignmentOptions.TopRight);
+                _ = Text(r, Muted(host.Money(c.Cost)), CardWidth - 18f - 170f, 64, 170, 36, 30, TMPro.TextAlignmentOptions.TopRight);
             }
 
             if (c.Count == 0)
             {
-                _ = Text(r, Muted(host.Text.Get(TextKeys.CardNone)), 18, 124, 275, 40, 30);
+                _ = Text(r, Muted(host.Text.Get(TextKeys.CardNone)), 18, 100, 275, 34, 28);
             }
             else
             {
                 int percent = Rounding.Whole(c.Usage * 100f);
                 _ = Text(r, "<b>" + host.Text.Get(c.Category.IsUtility() ? TextKeys.CardNetwork : TextKeys.CardUsage, percent) + "</b>",
-                    18, 124, 180, 40, 30);
+                    18, 100, 180, 34, 28);
 
                 // Status chip (SPEC v8.3): the worst level and its count. Red critical, amber warning, blue watch, green "OK".
                 Severity level = c.Level;
                 string chipText = level == Severity.Ok ? host.Text.Get(TextKeys.CardOk) : c.LevelCount.ToString(host.Text.Culture);
-                Image badge = Box(r, 200f, 124f, 92f, 36f, Palette.ChipOf(level));
-                TMPro.TextMeshProUGUI badgeText = Text((RectTransform)badge.transform, "<b>" + chipText + "</b>", 0, 0, 92, 36, 27,
+                Image badge = Box(r, 200f, 100f, 92f, 34f, Palette.ChipOf(level));
+                TMPro.TextMeshProUGUI badgeText = Text((RectTransform)badge.transform, "<b>" + chipText + "</b>", 0, 0, 92, 34, 26,
                     TMPro.TextAlignmentOptions.Center);
                 badgeText.color = Palette.ChipInkOf(level);
 
@@ -1265,13 +1523,13 @@ namespace CityAdvisor.src.UI
                     : c.Category.IsUtility() ? string.Empty : host.Insight.Filling(c);
                 if (filling.Length > 0)
                 {
-                    _ = Text(r, Muted(filling), 18, 160, 275, 36, 27);
+                    _ = Text(r, Muted(filling), 18, 136, 275, 30, 25);
                 }
             }
-            _ = Box(r, 18f, 194f, 275f, 7f, Palette.Track);
+            _ = Box(r, 18f, 166f, 275f, 6f, Palette.Track);
             if (c.Count > 0)
             {
-                _ = Box(r, 18f, 194f, 275f * Mathf.Clamp01(c.Usage), 7f, Palette.UsageBar(UsageScale.LevelOf(c.Usage, true, c.Category)));
+                _ = Box(r, 18f, 166f, 275f * Mathf.Clamp01(c.Usage), 6f, Palette.UsageBar(UsageScale.LevelOf(c.Usage, true, c.Category)));
             }
         }
 
@@ -1281,20 +1539,20 @@ namespace CityAdvisor.src.UI
         /// </summary>
         private void NatureCard(RectTransform r, NatureSummary nature)
         {
-            _ = Box(r, 18f, 194f, 275f, 7f, Palette.Track);
+            _ = Box(r, 18f, 166f, 275f, 6f, Palette.Track);
             if (nature == null || !nature.HasHomes)
             {
-                _ = Text(r, Muted(host.Text.Get(TextKeys.CardNone)), 18, 124, 275, 40, 30);
+                _ = Text(r, Muted(host.Text.Get(TextKeys.CardNone)), 18, 100, 275, 34, 28);
                 return;
             }
 
             int average = Rounding.Whole(nature.Average);
-            _ = Text(r, "<b>" + average.ToString(host.Text.Culture) + "</b>", 18, 62, 120, 64, 50);
-            _ = Text(r, Muted("/ 100"), 130, 80, 150, 40, 30);
-            _ = Text(r, host.Text.Get(TextKeys.CardNatureBelow, Rounding.Whole(nature.ShareBelowGood)), 18, 124, 275, 40, 28);
-            _ = Box(r, 18f, 194f, 275f * Mathf.Clamp01(nature.Average / 100f), 7f, Palette.NatureBar(nature.Band));
+            _ = Text(r, "<b>" + average.ToString(host.Text.Culture) + "</b>", 18, 50, 120, 50, 46);
+            _ = Text(r, Muted("/ 100"), 130, 64, 150, 36, 30);
+            _ = Text(r, host.Text.Get(TextKeys.CardNatureBelow, Rounding.Whole(nature.ShareBelowGood)), 18, 100, 275, 34, 26);
+            _ = Box(r, 18f, 166f, 275f * Mathf.Clamp01(nature.Average / 100f), 6f, Palette.NatureBar(nature.Band));
             // Where nature comes from, and the game's own overlay (the mod does not open it: it hides the panel).
-            Help(r, "nature", TextKeys.CardNatureHelp, 250f, 72f, 130f, 160f);
+            Help(r, "nature", TextKeys.CardNatureHelp, 250f, 60f, 130f, 160f);
         }
 
         // ---------- Helpers ----------
@@ -1305,10 +1563,16 @@ namespace CityAdvisor.src.UI
         /// </summary>
         private string Tag(BuildingReport b, ProblemTexts texts)
         {
-            Advice network = NetworkProblemOf(b);
+            Advice network = NetworkProblemOf(b) ?? FleetProblemOf(b);
             return network != null
                 ? Colored(host.AdviceTexts.Title(network), Palette.ForSeverity(network.Severity))
-                : Colored(texts.Status(b.Diagnosis), Palette.ForSeverity(b.Diagnosis.Severity));
+                : Colored(texts.Status(b.Diagnosis), Palette.ForSeverity(ShownSeverity(b)));
+        }
+
+        /// <summary>The severity a status is drawn with. A full depot is fine: it is not blue information.</summary>
+        private static Severity ShownSeverity(BuildingReport b)
+        {
+            return b.Diagnosis.Problem == ProblemId.DepotFull ? Severity.Ok : b.Diagnosis.Severity;
         }
 
         /// <summary>The network card of an open utility without its own problem. Null otherwise.</summary>
@@ -1322,22 +1586,38 @@ namespace CityAdvisor.src.UI
             return host.Advice.FirstOrDefault(a => a.Group != null && a.Group.IsNetwork && a.Category == b.Category);
         }
 
-        private static string Colored(string s, Color color)
+        /// <summary>
+        /// The bus fleet card of an open depot without a problem of its own (or only "no free buses"). The depot is fine,
+        /// but the fleet of the city is tight or short: its status and fix are the fleet's. Null otherwise.
+        /// </summary>
+        private Advice FleetProblemOf(BuildingReport b)
+        {
+            if (b == null || !b.Snapshot.IsFleet || !b.IsOpen
+                || (b.Diagnosis.Problem != ProblemId.None && b.Diagnosis.Problem != ProblemId.DepotFull))
+            {
+                return null;
+            }
+
+            return host.Advice.FirstOrDefault(a => a.Group != null
+                && (a.Group.Problem == ProblemId.BusFleetShort || a.Group.Problem == ProblemId.BusFleetTight));
+        }
+
+        internal static string Colored(string s, Color color)
         {
             return "<color=#" + ColorUtility.ToHtmlStringRGB(color) + ">" + s + "</color>";
         }
 
-        private static string Muted(string s)
+        internal static string Muted(string s)
         {
             return Colored(s, Palette.InkMuted);
         }
 
-        private static string Amber(string s)
+        internal static string Amber(string s)
         {
             return Colored(s, Palette.InkAmber);
         }
 
-        private static string Green(string s)
+        internal static string Green(string s)
         {
             return Colored(s, Palette.InkGreen);
         }
@@ -1414,7 +1694,7 @@ namespace CityAdvisor.src.UI
         }
 
         /// <summary>The height of a text wrapped at a width, at a font size (with the text size). Measured, not drawn.</summary>
-        private float Measure(string s, float width, int size)
+        internal float Measure(string s, float width, int size)
         {
             if (measurer == null)
             {
