@@ -65,14 +65,6 @@
       "text": "解决方案："
     },
     {
-      "key": "cityadvisor.detail.noProblem",
-      "text": "没有问题。"
-    },
-    {
-      "key": "cityadvisor.detail.noAction",
-      "text": "无需采取行动。"
-    },
-    {
       "key": "cityadvisor.detail.network",
       "text": "电网负荷 {0}%"
     },
@@ -270,7 +262,7 @@
     },
     {
       "key": "cityadvisor.status.overCapacity",
-      "text": "超负荷"
+      "text": "饱和"
     },
     {
       "key": "cityadvisor.status.nearlyFull",
@@ -306,7 +298,7 @@
     },
     {
       "key": "cityadvisor.problem.overCapacity.title",
-      "text": "{1}：{0} 个超负荷"
+      "text": "{1}：{0} 个饱和"
     },
     {
       "key": "cityadvisor.problem.nearlyFull.title",
@@ -382,7 +374,7 @@
     },
     {
       "key": "cityadvisor.fix.bankrupt",
-      "text": "提高税收或削减开支，直到走出债务。"
+      "text": "提高税收或削减开支，直到资金为正。然后重新开启被关闭的建筑：游戏不会自动开启它们。"
     },
     {
       "key": "cityadvisor.fix.noRoad",
@@ -433,28 +425,12 @@
       "text": "显示 400 米范围圈"
     },
     {
-      "key": "cityadvisor.detail.served",
-      "text": "服务的地块"
-    },
-    {
-      "key": "cityadvisor.detail.averageDistance",
-      "text": "平均距离"
-    },
-    {
-      "key": "cityadvisor.detail.farthest",
-      "text": "最远"
-    },
-    {
       "key": "cityadvisor.detail.cityWide",
       "text": "全市网络：没有服务范围。"
     },
     {
       "key": "cityadvisor.detail.moreLots",
       "text": "（另有 {0} 个未绘制）"
-    },
-    {
-      "key": "cityadvisor.value.meters",
-      "text": "{0} 米"
     },
     {
       "key": "cityadvisor.settings.dock",
@@ -773,14 +749,6 @@
       "text": "建造后你的预算将为负：请提高税收或等待。"
     },
     {
-      "key": "cityadvisor.detail.beyond",
-      "text": "超过 400 米"
-    },
-    {
-      "key": "cityadvisor.value.lots",
-      "text": "{0} 个地块"
-    },
-    {
       "key": "cityadvisor.detail.beyondTooltip",
       "text": "超过 400 米后，游戏会增加距离成本。这些住宅仍然享有此服务。"
     },
@@ -954,7 +922,7 @@
     },
     {
       "key": "cityadvisor.status.depotFull",
-      "text": "无空闲公交"
+      "text": "运营中"
     },
     {
       "key": "cityadvisor.problem.depotFull.title",
@@ -962,11 +930,11 @@
     },
     {
       "key": "cityadvisor.cause.depotFull",
-      "text": "全部 {0}/{1} 辆公交都在线路上。"
+      "text": "全部 {0} 辆公交都在线路上。"
     },
     {
       "key": "cityadvisor.fix.depotFull",
-      "text": "线路需要更多时，其他车库会派车。"
+      "text": "无需操作：其他车库会派车。"
     },
     {
       "key": "cityadvisor.transit.short.title",
@@ -1217,10 +1185,6 @@
       "text": "无路线"
     },
     {
-      "key": "cityadvisor.gameAlert.name.expenses",
-      "text": "支出"
-    },
-    {
       "key": "cityadvisor.gameAlert.fix.noPower",
       "text": "建设更多电力容量。"
     },
@@ -1335,10 +1299,6 @@
     {
       "key": "cityadvisor.detail.fleetGame",
       "text": " · 游戏：使用中 {0}"
-    },
-    {
-      "key": "cityadvisor.action.showVehicles",
-      "text": "显示车辆"
     },
     {
       "key": "cityadvisor.fleet.cardTitle",
@@ -1603,6 +1563,514 @@
     {
       "key": "cityadvisor.config.showTour",
       "text": "再次显示欢迎教程"
+    },
+    {
+      "key": "cityadvisor.status.full",
+      "text": "已满"
+    },
+    {
+      "key": "cityadvisor.cause.full",
+      "text": "{1} 个名额需服务 {0} 名用户（{2}%）。"
+    },
+    {
+      "key": "cityadvisor.problem.full.title",
+      "text": "{1}：{0} 个已满"
+    },
+    {
+      "key": "cityadvisor.fix.full",
+      "text": "在检查器中使用扩建。"
+    },
+    {
+      "key": "cityadvisor.status.expenses",
+      "text": "过大"
+    },
+    {
+      "key": "cityadvisor.cause.expenses",
+      "text": "在员工全部到岗时有 {1} 个名额，只有 {0} 名用户。游戏将其标记为浪费资金。"
+    },
+    {
+      "key": "cityadvisor.problem.expenses.title",
+      "text": "{1}：{0} 个浪费资金"
+    },
+    {
+      "key": "cityadvisor.fix.expenses",
+      "text": "初期属于正常现象：城市会逐渐增长来填满它。在它住满之前，不要再建这种类型的建筑。建筑无法缩小。"
+    },
+    {
+      "key": "cityadvisor.status.networkExpenses",
+      "text": "过大"
+    },
+    {
+      "key": "cityadvisor.cause.networkExpenses",
+      "text": "网络只使用了 {0}% 的容量。游戏将这些建筑标记为浪费资金。"
+    },
+    {
+      "key": "cityadvisor.problem.networkExpenses.title",
+      "text": "{1}：{0} 个网络过大"
+    },
+    {
+      "key": "cityadvisor.fix.networkExpenses",
+      "text": "初期属于正常现象：城市会逐渐增长来用上它。在使用率上升之前，不要再建这些建筑。"
+    },
+    {
+      "key": "cityadvisor.advice.fix.improveNoExpand",
+      "text": "为 {3} 增加员工或资金。它已是最大规模：如果仍然满载，请再建一座。"
+    },
+    {
+      "key": "cityadvisor.fix.nearlyFullMax",
+      "text": "已是最大规模。请在附近规划另一座建筑。"
+    },
+    {
+      "key": "cityadvisor.fix.fullMax",
+      "text": "已是最大规模。请在附近再建一座建筑。"
+    },
+    {
+      "key": "cityadvisor.fix.fillingSoonMax",
+      "text": "已是最大规模。请现在就规划另一座建筑。"
+    },
+    {
+      "key": "cityadvisor.fix.expandGain",
+      "text": "扩建可增加 {0} 个名额，花费 {1}。"
+    },
+    {
+      "key": "cityadvisor.fix.expandNoCash",
+      "text": "现在无法支付扩建费用。"
+    },
+    {
+      "key": "cityadvisor.fix.mixedMax",
+      "text": "其中 {0} 座已是最大规模。"
+    },
+    {
+      "key": "cityadvisor.problem.groupFullest",
+      "text": "合计：{1} 个名额需服务 {0} 名用户（{2}%）。最满的：{3}（{4}%）。"
+    },
+    {
+      "key": "cityadvisor.detail.level",
+      "text": "等级 {0}/{1}"
+    },
+    {
+      "key": "cityadvisor.detail.students",
+      "text": "学生"
+    },
+    {
+      "key": "cityadvisor.detail.residentsServed",
+      "text": "服务的居民"
+    },
+    {
+      "key": "cityadvisor.help.overFull",
+      "text": "游戏不会让任何住宅缺少这项服务。超过 100% 时，建筑仍会服务所有用户，但质量会下降。达到 200% 时质量为 0。请使用扩建，或再建一座建筑。"
+    },
+    {
+      "key": "cityadvisor.gameAlert.fix.securityEducation",
+      "text": "这些住宅的教育水平为 {2}（满分 100）。教育水平低会增加犯罪。请在附近建造或改进学校，并建一座警察局。"
+    },
+    {
+      "key": "cityadvisor.city.noData",
+      "text": "暂无数据。"
+    },
+    {
+      "key": "cityadvisor.city.stars.title",
+      "text": "下一颗星：第 {0} 颗（共 5 颗）"
+    },
+    {
+      "key": "cityadvisor.city.stars.all",
+      "text": "你已获得全部 5 颗星。"
+    },
+    {
+      "key": "cityadvisor.city.stars.cheated",
+      "text": "已开启作弊：游戏不再授予星级。"
+    },
+    {
+      "key": "cityadvisor.city.goal.done",
+      "text": "完成"
+    },
+    {
+      "key": "cityadvisor.city.goal.missing",
+      "text": "未达成"
+    },
+    {
+      "key": "cityadvisor.city.goal.atLeast",
+      "text": "现在 {0} · 目标 ≥ {1}"
+    },
+    {
+      "key": "cityadvisor.city.goal.atMost",
+      "text": "现在 {0} · 目标 ≤ {1}"
+    },
+    {
+      "key": "cityadvisor.city.trend3",
+      "text": "3 个月 {0}"
+    },
+    {
+      "key": "cityadvisor.city.trend12",
+      "text": "12 个月 {0}"
+    },
+    {
+      "key": "cityadvisor.city.starHelps",
+      "text": "有助于获得星级"
+    },
+    {
+      "key": "cityadvisor.city.finance.title",
+      "text": "财政"
+    },
+    {
+      "key": "cityadvisor.city.finance.balance",
+      "text": "资金"
+    },
+    {
+      "key": "cityadvisor.city.finance.cashFlow",
+      "text": "月度收支"
+    },
+    {
+      "key": "cityadvisor.city.finance.taxRevenue",
+      "text": "税收收入"
+    },
+    {
+      "key": "cityadvisor.city.finance.serviceCosts",
+      "text": "服务费用"
+    },
+    {
+      "key": "cityadvisor.city.finance.debt",
+      "text": "债务"
+    },
+    {
+      "key": "cityadvisor.city.finance.debtValue",
+      "text": "{0}（占 GDP 的 {1}%）"
+    },
+    {
+      "key": "cityadvisor.city.finance.debtLimit",
+      "text": "债务上限"
+    },
+    {
+      "key": "cityadvisor.city.finance.loanRoom",
+      "text": "自动贷款额度"
+    },
+    {
+      "key": "cityadvisor.city.finance.loanOff",
+      "text": "关闭"
+    },
+    {
+      "key": "cityadvisor.city.finance.repayment",
+      "text": "偿还债务"
+    },
+    {
+      "key": "cityadvisor.city.finance.repaymentValue",
+      "text": "每月 {0}（{1}%）"
+    },
+    {
+      "key": "cityadvisor.city.finance.interest",
+      "text": "利息"
+    },
+    {
+      "key": "cityadvisor.city.finance.reserves",
+      "text": "主权基金"
+    },
+    {
+      "key": "cityadvisor.city.finance.inflation",
+      "text": "通货膨胀"
+    },
+    {
+      "key": "cityadvisor.city.finance.inflationValue",
+      "text": "{0}%（每月 {1}）"
+    },
+    {
+      "key": "cityadvisor.city.finance.spending",
+      "text": "各服务的费用"
+    },
+    {
+      "key": "cityadvisor.city.finance.parks",
+      "text": "公园"
+    },
+    {
+      "key": "cityadvisor.city.finance.taxes",
+      "text": "税收"
+    },
+    {
+      "key": "cityadvisor.city.tax.value",
+      "text": "{0}%：每月 {1}"
+    },
+    {
+      "key": "cityadvisor.city.tax.nobody",
+      "text": "目前没有人缴纳这项税。"
+    },
+    {
+      "key": "cityadvisor.city.tax.lowIncome",
+      "text": "低收入住宅"
+    },
+    {
+      "key": "cityadvisor.city.tax.middleIncome",
+      "text": "中等收入住宅"
+    },
+    {
+      "key": "cityadvisor.city.tax.highIncome",
+      "text": "高收入住宅"
+    },
+    {
+      "key": "cityadvisor.city.tax.basicRetail",
+      "text": "基础零售"
+    },
+    {
+      "key": "cityadvisor.city.tax.advancedRetail",
+      "text": "高级零售"
+    },
+    {
+      "key": "cityadvisor.city.tax.basicOffice",
+      "text": "基础办公"
+    },
+    {
+      "key": "cityadvisor.city.tax.advancedOffice",
+      "text": "高级办公"
+    },
+    {
+      "key": "cityadvisor.city.tax.basicIndustry",
+      "text": "基础工业"
+    },
+    {
+      "key": "cityadvisor.city.tax.advancedIndustry",
+      "text": "高级工业"
+    },
+    {
+      "key": "cityadvisor.city.pulse.title",
+      "text": "城市脉搏"
+    },
+    {
+      "key": "cityadvisor.finance.bankrupt.title",
+      "text": "城市已破产"
+    },
+    {
+      "key": "cityadvisor.finance.bankrupt.cause",
+      "text": "资金为 {0}，自动贷款也没有额度了。游戏会关闭各项服务。"
+    },
+    {
+      "key": "cityadvisor.finance.bankrupt.fix",
+      "text": "提高税收或削减开支，直到资金为正。然后重新开启被关闭的建筑。"
+    },
+    {
+      "key": "cityadvisor.finance.negative.title",
+      "text": "城市每月亏损 {0}"
+    },
+    {
+      "key": "cityadvisor.finance.negative.cause",
+      "text": "算上自动贷款，资金大约可维持 {1} 个月。"
+    },
+    {
+      "key": "cityadvisor.finance.negative.fix",
+      "text": "在“城市”标签页查看各服务的费用。可以稍微提高税收，或削减规模远大于用户数的服务。"
+    },
+    {
+      "key": "cityadvisor.finance.debt.title",
+      "text": "债务较高：达到上限的 {0}%"
+    },
+    {
+      "key": "cityadvisor.finance.debt.cause",
+      "text": "债务 {1}，上限 {2}。超过 50% 时游戏会显示债务图标。"
+    },
+    {
+      "key": "cityadvisor.finance.debt.fix",
+      "text": "当月度收支为正时偿还债务。债务越多，通胀越高。"
+    },
+    {
+      "key": "cityadvisor.plan.price",
+      "text": "建造价格：约 {0}。"
+    },
+    {
+      "key": "cityadvisor.plan.payCash",
+      "text": "可以用现有资金支付。"
+    },
+    {
+      "key": "cityadvisor.plan.payLoan",
+      "text": "可以用自动贷款支付：债务将升至 {0}（占 GDP 的 {1}%）。"
+    },
+    {
+      "key": "cityadvisor.plan.payNo",
+      "text": "现在无法支付：还差 {0}。"
+    },
+    {
+      "key": "cityadvisor.mode.services",
+      "text": "服务"
+    },
+    {
+      "key": "cityadvisor.mode.city",
+      "text": "城市"
+    },
+    {
+      "key": "cityadvisor.chip.buses",
+      "text": "{0}/{1}"
+    },
+    {
+      "key": "cityadvisor.cause.depotFullFree",
+      "text": "其他车库有 {0} 辆空闲。"
+    },
+    {
+      "key": "cityadvisor.stop.title",
+      "text": "公交站"
+    },
+    {
+      "key": "cityadvisor.stop.buses",
+      "text": "这些线路上有 {0} 辆公交 · {1} 名乘客"
+    },
+    {
+      "key": "cityadvisor.stop.reach",
+      "text": "步行 {0} 米内:{1} 名居民 · {2} 个工作岗位"
+    },
+    {
+      "key": "cityadvisor.stop.missing",
+      "text": "线路 {0} 还需要 {1} 辆公交。"
+    },
+    {
+      "key": "cityadvisor.legend.commute",
+      "text": "通勤方式:汽车 {0} % · 公交 {1} % · 步行 {2} %"
+    },
+    {
+      "key": "cityadvisor.legend.showAll",
+      "text": "显示所有线路"
+    },
+    {
+      "key": "cityadvisor.legend.rowTooltip",
+      "text": "点击:显示这条线路及其站点,并将镜头移过去。再次点击:显示所有线路。"
+    },
+    {
+      "key": "cityadvisor.city.head.population",
+      "text": "{0} 名居民"
+    },
+    {
+      "key": "cityadvisor.city.head.stars",
+      "text": "{0} / 5"
+    },
+    {
+      "key": "cityadvisor.city.head.cash",
+      "text": "现金 {0}"
+    },
+    {
+      "key": "cityadvisor.city.head.flow",
+      "text": "收支 {0}/月"
+    },
+    {
+      "key": "cityadvisor.city.head.debt",
+      "text": "债务占 GDP {0} %"
+    },
+    {
+      "key": "cityadvisor.city.verdict.surplus",
+      "text": "你的收入高于支出:每月 {0}。"
+    },
+    {
+      "key": "cityadvisor.city.verdict.deficit",
+      "text": "你的支出高于收入:每月 {0}。现金和自动贷款大约能撑 {1} 个月。"
+    },
+    {
+      "key": "cityadvisor.city.verdict.urgent",
+      "text": "资金大约 {0} 个月后耗尽。请立即行动:打开 (?) 查看该怎么做。"
+    },
+    {
+      "key": "cityadvisor.city.taxCover",
+      "text": "税收承担了服务成本的 {0} %。"
+    },
+    {
+      "key": "cityadvisor.city.pulse.productivityLabel",
+      "text": "生产力"
+    },
+    {
+      "key": "cityadvisor.city.pulse.fix",
+      "text": "改善:{0}({1})"
+    },
+    {
+      "key": "cityadvisor.city.pulse.parts",
+      "text": "<b>构成部分,最弱的在前:</b>"
+    },
+    {
+      "key": "cityadvisor.detail.area",
+      "text": "已服务 {0} 个地块 · 平均 {1} 米 · 最远 {2} 米 · {3} 个超出 400 米"
+    },
+    {
+      "key": "cityadvisor.help.legend",
+      "text": "<b>公交线路</b>\n乘客:乘这条线路的公交上班的人。公交:在用数量 / 游戏为该线路想要的数量。公交少了,等待更久,乘车的人也更少。公交从车库出发。\n把鼠标移到地图上的站点:可以看到它的线路,以及步行范围内(游戏的上限)有多少人居住和工作。\n游戏不统计每个站点上等车的人数。"
+    },
+    {
+      "key": "cityadvisor.help.city.verdict",
+      "text": "<b>城市是在赚钱还是亏钱?</b>\n绿色:收入高于成本。琥珀色:每月亏钱,但还有时间。红色:资金在 6 个月或更短时间内耗尽。\n要少亏一点:把某项税提高 1 到 2 个点,降低半空服务的预算,关闭没人使用的建筑,或让城市发展以获得更多纳税人。"
+    },
+    {
+      "key": "cityadvisor.help.city.cash",
+      "text": "<b>现金</b>\n城市现在拥有的钱。箭头表示走向:月度收支为负时向下。\n现金耗尽且自动贷款开启时,游戏会借款,债务随之增加。"
+    },
+    {
+      "key": "cityadvisor.help.city.flow",
+      "text": "<b>月度收支</b>\n一个月内的收入减去成本。长期为负意味着债务增加。"
+    },
+    {
+      "key": "cityadvisor.help.city.tax",
+      "text": "<b>税收收入</b>\n住宅和企业每月缴纳的钱。每个阶层按其经济活动缴纳自己的税率:在 15 % 时,多 1 个点可使该阶层收入增加约 6.7 %。\n但税高会拖慢城市:家庭的钱变少,企业产出下降。"
+    },
+    {
+      "key": "cityadvisor.help.city.costs",
+      "text": "<b>服务成本</b>\n所有公共建筑的工资和维护费用。工资随城市生产力变化:超过 60 后,每项服务都更贵。"
+    },
+    {
+      "key": "cityadvisor.help.city.debt",
+      "text": "<b>债务</b>\n城市欠的钱,以及相对经济(GDP)的规模。每月偿还一部分并支付利息。\n绿色:低于债务上限的 30 %。琥珀色:30–50 %。红色:超过上限的一半,游戏会在此警告。箭头是 12 个月的变化。"
+    },
+    {
+      "key": "cityadvisor.help.city.limit",
+      "text": "<b>债务上限</b>\n城市最多可以欠多少。条形显示你用了多少。"
+    },
+    {
+      "key": "cityadvisor.help.city.loan",
+      "text": "<b>自动贷款额度</b>\n现金耗尽时游戏还能替你借多少。关闭:没有自动贷款,没有现金就无法建造。"
+    },
+    {
+      "key": "cityadvisor.help.city.repayment",
+      "text": "<b>债务偿还</b>\n你每月偿还的那部分债务及其比例。"
+    },
+    {
+      "key": "cityadvisor.help.city.interest",
+      "text": "<b>利息</b>\n债务的月成本。债务越少,利息越少。"
+    },
+    {
+      "key": "cityadvisor.help.city.reserves",
+      "text": "<b>主权基金</b>\n城市与现金分开保管的钱。"
+    },
+    {
+      "key": "cityadvisor.help.city.inflation",
+      "text": "<b>通货膨胀</b>\n物价上涨。第二个数字是它每月给城市造成的成本。高通胀还会降低脉搏中的营商环境。"
+    },
+    {
+      "key": "cityadvisor.help.city.spending",
+      "text": "<b>各服务成本</b>\n条形是每项服务占总额的比例。要找出昂贵的建筑,请打开“服务”并按成本排序。"
+    },
+    {
+      "key": "cityadvisor.help.city.taxes",
+      "text": "<b>税收</b>\n每个阶层的税率和月收入;条形是它占税收收入的比例。\n住宅:每降低 1 个点,家庭手里就多一些钱,帮助他们升入中产阶层(后续星级的目标)。\n企业:降低税收会改善脉搏中的营商环境。"
+    },
+    {
+      "key": "cityadvisor.help.pulse",
+      "text": "<b>城市脉搏</b>\n得分 0 到 100,越高越好。\n颜色:绿色 70 及以上,琥珀色 40 到 69,红色低于 40。\n箭头:最近 12 个月的变化。\n“改善”指出最弱的部分:从那里开始。每一行的 (?) 会显示它的所有部分。"
+    },
+    {
+      "key": "cityadvisor.help.pulse.productivity",
+      "text": "<b>生产力</b>\n企业的产出多少。它决定在那里工作的家庭的收入。\n主要来自工人的教育和生活质量,其次是工作场所的环境和租金、治安、停车、交付时间,以及电力、供水和排污。\n超过 60 时还会提高公共服务的工资。"
+    },
+    {
+      "key": "cityadvisor.help.pulse.edulvl",
+      "text": "<b>教育水平</b>\n居民受教育的程度。它变化缓慢,每月朝学校提供的水平前进一部分:住宅附近、质量好且不拥挤的小学和中学,再加一所大学。\n教育越高:生产力越高,犯罪越少。"
+    },
+    {
+      "key": "cityadvisor.help.pulse.col",
+      "text": "<b>生活成本</b>\n越高越好:住房、土地和建筑对居住在这里的人来说负担得起。"
+    },
+    {
+      "key": "cityadvisor.help.pulse.qol",
+      "text": "<b>生活质量</b>\n居民对日常生活的感受:环境、健康、家附近的商店、治安、通勤时间、停车和城市的星级。有些星级目标要求这个分数。"
+    },
+    {
+      "key": "cityadvisor.help.pulse.environ",
+      "text": "<b>环境</b>\n住宅附近的自然和公园、宜居的街道、居住空间、清洁的空气和安静。"
+    },
+    {
+      "key": "cityadvisor.help.pulse.infrast",
+      "text": "<b>基础设施</b>\n一半是不出故障的电力、供水和垃圾处理。另一半是交通流畅度。先修较弱的那一半。"
+    },
+    {
+      "key": "cityadvisor.help.pulse.bcondi",
+      "text": "<b>营商环境</b>\n60 % 来自低税收和低通胀,40 % 来自有足够的工人填补企业岗位。\n如果岗位空着,就为工人建住宅。"
     }
   ]
 }

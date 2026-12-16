@@ -52,10 +52,10 @@ namespace CityAdvisor.src.Core.Outcomes
             };
         }
 
-        /// <summary>Alerts the mod covers with its own rules, without a category floor (building load alerts).</summary>
+        /// <summary>Alerts the mod covers with its own rules, without a category floor (building load and Expenses alerts).</summary>
         public static bool IsCoveredElsewhere(GameAlert alert)
         {
-            return alert is GameAlert.None or GameAlert.Overload or GameAlert.UtilityOverload or GameAlert.OverloadWarning;
+            return alert is GameAlert.None or GameAlert.Overload or GameAlert.UtilityOverload or GameAlert.OverloadWarning or GameAlert.Expenses;
         }
 
         /// <summary>The count of one alert. Zero when the list is short or missing.</summary>

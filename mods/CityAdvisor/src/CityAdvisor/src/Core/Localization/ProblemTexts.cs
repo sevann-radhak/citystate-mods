@@ -1,6 +1,7 @@
 using CityAdvisor.src.Core.Analysis;
 using CityAdvisor.src.Core.Domain;
 using CityAdvisor.src.Core.Rules;
+using System;
 using System.Linq;
 
 namespace CityAdvisor.src.Core.Localization
@@ -12,18 +13,30 @@ namespace CityAdvisor.src.Core.Localization
     public sealed class ProblemTexts
     {
         private readonly TextFormatter text;
+        private readonly Func<float, string> money;
 
-        public ProblemTexts(TextFormatter text)
+        /// <param name="text">Formatter with the current language.</param>
+        /// <param name="money">The game's money text of a value. Null: the whole number with grouping.</param>
+        public ProblemTexts(TextFormatter text, Func<float, string> money = null)
         {
             this.text = text;
+            this.money = money ?? (v => Rounding.Whole(v).ToString("N0", text.Culture));
         }
 
-        /// <summary>Usage chip of a building, e.g. "102 %", or "No service" when closed.</summary>
+        /// <summary>
+        /// Usage chip of a building, e.g. "102 %", or "No service" when closed. A depot shows its buses: "7/7"
+        /// (in use / buses), because a depot with all its buses out works well and "100 %" would look like a problem.
+        /// </summary>
         public string Chip(BuildingReport report)
         {
-            return report.IsOpen
-                ? Rounding.Whole(report.Usage * 100f) + " %"
-                : text.Get(TextKeys.ValueNoService);
+            if (!report.IsOpen)
+            {
+                return text.Get(TextKeys.ValueNoService);
+            }
+
+            return report.Snapshot.IsFleet
+                ? text.Get(TextKeys.ChipBuses, report.Snapshot.FleetInUse, report.Snapshot.FleetSize)
+                : Rounding.Whole(report.Usage * 100f) + " %";
         }
 
         /// <summary>Name of a category, e.g. "Education".</summary>
@@ -58,7 +71,18 @@ namespace CityAdvisor.src.Core.Localization
         /// <summary>Cause line of a building. Empty when there is no problem.</summary>
         public string Cause(Diagnosis diagnosis)
         {
-            return diagnosis.Problem == ProblemId.None ? string.Empty : text.Get(ProblemKeys.Cause(diagnosis.Problem), diagnosis.Args.ToArray());
+            if (diagnosis.Problem == ProblemId.None)
+            {
+                return string.Empty;
+            }
+
+            string cause = text.Get(ProblemKeys.Cause(diagnosis.Problem), diagnosis.Args.ToArray());
+            // A full depot: the buses that the other depots still have free (third number, set by the analyzer).
+            if (diagnosis.Problem == ProblemId.DepotFull && diagnosis.Args.Count > 2 && diagnosis.Args[2] is int free && free > 0)
+            {
+                cause += " " + text.Get(TextKeys.CauseDepotFullFree, free);
+            }
+            return cause;
         }
 
         /// <summary>Fix line of a building. Empty when no action is needed.</summary>
@@ -67,7 +91,12 @@ namespace CityAdvisor.src.Core.Localization
             return diagnosis.Problem switch
             {
                 ProblemId.None or ProblemId.UnderConstruction or ProblemId.Upgrading or ProblemId.Vacant => string.Empty,
-                ProblemId.OverCapacity => OverCapacityFix(diagnosis),
+                ProblemId.DepotFull => string.Empty,   // Not a problem: other depots give buses. The fleet card has the real fix.
+                ProblemId.NearlyFull => CapacityFix(diagnosis, ProblemKeys.Fix(ProblemId.NearlyFull), TextKeys.FixNearlyFullMax),
+                ProblemId.Full => CapacityFix(diagnosis, ProblemKeys.Fix(ProblemId.Full), TextKeys.FixFullMax),
+                ProblemId.OverCapacity => CapacityFix(diagnosis, TextKeys.FixOverCapacityExpand, TextKeys.FixOverCapacityMax),
+                ProblemId.FillingSoon when diagnosis.Severity == Severity.Warning =>
+                    CapacityFix(diagnosis, ProblemKeys.Fix(ProblemId.FillingSoon), TextKeys.FixFillingSoonMax),
                 _ => text.Get(ProblemKeys.Fix(diagnosis.Problem)),
             };
         }
@@ -101,11 +130,31 @@ namespace CityAdvisor.src.Core.Localization
                     Rounding.Whole(group.TotalUsers), Rounding.Whole(group.TotalCapacity), Rounding.Whole(group.NetworkLoad * 100f));
             }
 
+            if (group.Problem == ProblemId.NetworkExpenses)
+            {
+                return text.Get(ProblemKeys.Cause(group.Problem), Rounding.Whole(group.NetworkLoad * 100f));
+            }
+
+            if (group.Problem is ProblemId.NearlyFull or ProblemId.Full or ProblemId.OverCapacity
+                && group.Buildings.Count >= 2 && group.TotalCapacity > 0f)
+            {
+                // Several buildings: the total, and the fullest one (the numbers the game shows in its inspector).
+                float ppu = group.Buildings[0].Snapshot.PeoplePerUnit;
+                BuildingReport fullest = group.Buildings.OrderByDescending(b => b.Usage).First();
+                return text.Get(TextKeys.ProblemGroupFullest,
+                    Rounding.Whole(group.TotalUsers * ppu),
+                    Rounding.Whole(group.TotalCapacity * ppu),
+                    Rounding.Whole(group.TotalUsers / group.TotalCapacity * 100f),
+                    BuildingName(fullest),
+                    Rounding.Whole(fullest.Usage * 100f));
+            }
+
             if (group.Problem == ProblemId.OverCapacity && group.TotalCapacity > 0f)
             {
+                float ppu = group.Buildings.Count > 0 ? group.Buildings[0].Snapshot.PeoplePerUnit : 1f;
                 return text.Get(ProblemKeys.Cause(group.Problem),
-                    Rounding.Whole(group.TotalUsers),
-                    Rounding.Whole(group.TotalCapacity),
+                    Rounding.Whole(group.TotalUsers * ppu),
+                    Rounding.Whole(group.TotalCapacity * ppu),
                     Rounding.Whole(group.TotalUsers / group.TotalCapacity * 100f));
             }
 
@@ -121,14 +170,43 @@ namespace CityAdvisor.src.Core.Localization
             {
                 return text.Get(ProblemKeys.NetworkFix(group.Category));
             }
-            return group.Problem is ProblemId.BusFleetShort or ProblemId.BusFleetTight || group.Buildings.Count == 0
-                ? text.Get(ProblemKeys.Fix(group.Problem))
-                : Fix(group.Buildings[0].Diagnosis);
+            if (group.Problem is ProblemId.BusFleetShort or ProblemId.BusFleetTight or ProblemId.NetworkExpenses || group.Buildings.Count == 0)
+            {
+                return text.Get(ProblemKeys.Fix(group.Problem));
+            }
+
+            if (!IsCapacityProblem(group.Problem))
+            {
+                return Fix(group.Buildings[0].Diagnosis);
+            }
+
+            // The fix of a building that can still expand, and a note when some of the group are at maximum size.
+            BuildingReport first = group.Buildings.FirstOrDefault(b => b.Snapshot.CanExpand) ?? group.Buildings[0];
+            string fix = Fix(first.Diagnosis);
+            int atMax = group.Buildings.Count(b => !b.Snapshot.CanExpand);
+            return atMax > 0 && atMax < group.Buildings.Count ? fix + " " + text.Get(TextKeys.FixMixedMax, atMax) : fix;
         }
 
-        private string OverCapacityFix(Diagnosis diagnosis)
+        private static bool IsCapacityProblem(ProblemId problem)
         {
-            string fix = text.Get(diagnosis.CanExpand ? TextKeys.FixOverCapacityExpand : TextKeys.FixOverCapacityMax);
+            return problem is ProblemId.NearlyFull or ProblemId.Full or ProblemId.OverCapacity or ProblemId.FillingSoon;
+        }
+
+        /// <summary>
+        /// Fix of a capacity problem: EXPAND when the game allows it (with what it gives and costs), else a new building.
+        /// A funding hint follows when the funding is below 100 %.
+        /// </summary>
+        private string CapacityFix(Diagnosis diagnosis, string expandKey, string maxKey)
+        {
+            string fix = text.Get(diagnosis.CanExpand ? expandKey : maxKey);
+            if (diagnosis.CanExpand && diagnosis.ExpandPlaces > 0f)
+            {
+                fix += " " + text.Get(TextKeys.FixExpandGain, Rounding.Whole(diagnosis.ExpandPlaces), money(diagnosis.ExpandPrice));
+            }
+            if (diagnosis.CanExpand && !diagnosis.CanAffordExpand)
+            {
+                fix += " " + text.Get(TextKeys.FixExpandNoCash);
+            }
             if (diagnosis.FundingPercent < Thresholds.FullFunding)
             {
                 fix += " " + text.Get(TextKeys.FixFundingSuffix, Rounding.Whole(diagnosis.FundingPercent));

@@ -1,5 +1,6 @@
 using CityAdvisor.src.Core.Analysis;
 using CityAdvisor.src.Core.Domain;
+using CityAdvisor.src.Core.Fleet;
 using CityAdvisor.src.Core.Localization;
 using System;
 using System.Collections.Generic;
@@ -182,18 +183,30 @@ namespace CityAdvisor.src.UI
             tipRoot.SetAsLastSibling();
         }
 
-        // A small text near the mouse for map layers without markers (nature of a home). One at a time.
+        // A small card near the mouse for map layers without markers (nature of a home, a bus stop). One at a time.
+        // It can have several lines: the pill follows the size of the text.
         private RectTransform hoverRoot;
+        private Image hoverBack;
         private TMPro.TextMeshProUGUI hoverText;
+        private const float HoverMaxWidth = 760f;
+        private const float HoverPadding = 18f;
 
         private void CreateHover()
         {
             GameObject go = new("CA Hover", typeof(RectTransform));
             go.transform.SetParent(canvasRect, false);
             hoverRoot = (RectTransform)go.transform;
-            Center(hoverRoot, 0f, 0f, 320f, 52f);
-            Image pill = Img(hoverRoot, null, Palette.Pill, 320f, 52f);
-            hoverText = MarkerText(pill.transform, 0f, 0f, 300f, 52f, 32, TMPro.TextAlignmentOptions.Center);
+            hoverRoot.anchorMin = hoverRoot.anchorMax = new Vector2(0.5f, 0.5f);
+            hoverRoot.pivot = new Vector2(0.5f, 0f);
+            hoverRoot.sizeDelta = new Vector2(320f, 52f);
+            hoverBack = Img(hoverRoot, null, Palette.Pill, 320f, 52f);
+            hoverBack.rectTransform.pivot = new Vector2(0.5f, 0f);
+            hoverBack.rectTransform.anchoredPosition = Vector2.zero;
+            hoverText = MarkerText(hoverRoot, 0f, 0f, 300f, 52f, 32, TMPro.TextAlignmentOptions.TopLeft);
+            hoverText.rectTransform.pivot = new Vector2(0.5f, 0f);
+            hoverText.enableWordWrapping = true;
+            hoverText.overflowMode = TMPro.TextOverflowModes.Overflow;
+            hoverText.lineSpacing = 4f;
             hoverRoot.gameObject.SetActive(false);
         }
 
@@ -214,7 +227,15 @@ namespace CityAdvisor.src.UI
             {
                 _ = ToCanvas(new Vector3(screen.x, screen.y, 0f), out Vector2 at);
                 hoverRoot.anchoredPosition = at + new Vector2(0f, 60f);
-                hoverText.text = text;
+                if (hoverText.text != text)
+                {
+                    hoverText.text = text;
+                    Vector2 size = hoverText.GetPreferredValues(text, HoverMaxWidth, 0f);
+                    float w = Mathf.Min(size.x, HoverMaxWidth);
+                    hoverText.rectTransform.sizeDelta = new Vector2(w, size.y);
+                    hoverText.rectTransform.anchoredPosition = new Vector2(0f, HoverPadding);
+                    hoverBack.rectTransform.sizeDelta = new Vector2(w + (2f * HoverPadding), size.y + (2f * HoverPadding));
+                }
             }
         }
 
@@ -577,7 +598,7 @@ namespace CityAdvisor.src.UI
         {
             BuildingSnapshot b = report.Snapshot;
             m.Building = b;
-            m.StatusColor = StatusColorOf(report);
+            m.StatusColor = StatusColorOf(report, FleetLevel);
             m.Ring.color = m.StatusColor;
             // The game's own picture of the building when it has one (white, as drawn); else the category glyph (dark).
             // The game's category icon first (cross, cap, shield...). The building's own picture only when there is none.
@@ -624,9 +645,20 @@ namespace CityAdvisor.src.UI
             }
         }
 
-        internal static Color StatusColorOf(BuildingReport report)
+        /// <summary>Level of the city's bus fleet. A depot's colour comes from it, not from the depot's own usage.</summary>
+        public Severity FleetLevel { get; set; } = Severity.Ok;
+
+        internal static Color StatusColorOf(BuildingReport report, Severity fleetLevel)
         {
-            return !report.IsOpen ? Palette.Grey : report.Diagnosis.Severity == Severity.Critical ? Palette.Red : Palette.ForUsage(report.Level);
+            if (!report.IsOpen)
+            {
+                return Palette.Grey;
+            }
+
+            // A depot with all its buses out works well (7/7): green when the fleet is fine, amber when tight, red when short.
+            return report.Snapshot.IsFleet
+                ? Palette.ForUsage(FleetColour.LevelOf(report.Snapshot, fleetLevel))
+                : report.Diagnosis.Severity == Severity.Critical ? Palette.Red : Palette.ForUsage(report.Level);
         }
 
         private Marker NewMarker()

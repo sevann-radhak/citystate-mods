@@ -194,7 +194,7 @@ namespace CityAdvisor.src.Core.Planning
 
         private static bool CanExpand(BuildingReport b)
         {
-            return b.Snapshot.Floors < b.Snapshot.MaxFloors;
+            return b.Snapshot.CanExpand;
         }
 
         private static bool CanImprove(BuildingReport b)

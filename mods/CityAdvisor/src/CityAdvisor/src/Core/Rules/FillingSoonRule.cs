@@ -15,7 +15,7 @@ namespace CityAdvisor.src.Core.Rules
 
             int? months = building.Trend.MonthsToFull;
             return months.HasValue && months.Value > 0 && months.Value <= Thresholds.FillingSoonMonths
-                ? Diagnosis.Warning(ProblemId.FillingSoon, months.Value)
+                ? CapacityDiagnosis.Of(Severity.Warning, ProblemId.FillingSoon, building, months.Value)
                 : null;
         }
     }

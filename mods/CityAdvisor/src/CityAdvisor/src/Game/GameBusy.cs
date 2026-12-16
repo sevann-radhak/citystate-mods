@@ -119,7 +119,8 @@ namespace CityAdvisor.src.Game
                 return "main=" + (tools.openMainTool != null) + " bottomLeft=" + tools.bottomLeftOpen
                     + " escMenu=" + EscMenuOpen() + " dataMenu=" + DataMenuOpen()
                     + " overlay=" + tools.overlayOpen + " activeTool=" + (SGModAPI.ActiveTool != null)
-                    + " console=" + ConsoleOpen() + " modsWindow=" + ModsWindowOpen() + " budget=" + BudgetOpen() + " stats=" + StatsOpen();
+                    + " console=" + ConsoleOpen() + " modsWindow=" + ModsWindowOpen() + " budget=" + BudgetOpen() + " stats=" + StatsOpen()
+                    + " loading=" + LoadingScreenOpen() + " confirm=" + ConfirmationOpen();
             }
             catch (Exception e)
             {
@@ -147,7 +148,8 @@ namespace CityAdvisor.src.Game
                 // Ignored: this source is unknown after a game update.
             }
 
-            if (ConsoleOpen() || ModsWindowOpen() || BudgetOpen() || StatsOpen() || EscMenuOpen() == "true" || DataMenuOpen() == "true")
+            if (ConsoleOpen() || ModsWindowOpen() || BudgetOpen() || StatsOpen() || EscMenuOpen() == "true" || DataMenuOpen() == "true"
+                || LoadingScreenOpen() || ConfirmationOpen())
             {
                 return true;
             }
@@ -155,6 +157,37 @@ namespace CityAdvisor.src.Game
             try
             {
                 return SGModAPI.ActiveTool != null;
+            }
+            catch (Exception)
+            {
+                return false;
+            }
+        }
+
+        /// <summary>
+        /// The game's loading screen (MainInterface.loadingParent): shown while a city loads, while "new city" or
+        /// "reload" saves behind it, and while the city closes. The mod's layers must not draw over it.
+        /// </summary>
+        public static bool LoadingScreenOpen()
+        {
+            try
+            {
+                MainInterface ui = MainInterface._;
+                return ui != null && ui.loadingParent != null && ui.loadingParent.activeSelf;
+            }
+            catch (Exception)
+            {
+                return false;
+            }
+        }
+
+        /// <summary>The game's confirmation dialog (ToolManager.confirmationPanel), for example "start a new city".</summary>
+        public static bool ConfirmationOpen()
+        {
+            try
+            {
+                ToolManager tools = ToolManager._;
+                return tools != null && tools.confirmationPanel != null && tools.confirmationPanel.activeInHierarchy;
             }
             catch (Exception)
             {

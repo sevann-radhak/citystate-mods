@@ -10,7 +10,8 @@ namespace CityAdvisor.src.Core.Rules
             float usage = UsageCalculator.For(building, city);
             return building.IsFleet || usage < Thresholds.NearlyFull
                 ? null
-                : Diagnosis.Warning(ProblemId.NearlyFull, Rounding.Whole(building.Users), Rounding.Whole(building.Capacity));
+                : CapacityDiagnosis.Of(Severity.Warning, ProblemId.NearlyFull, building,
+                    Rounding.Whole(building.ShownUsers), Rounding.Whole(building.ShownCapacity));
         }
     }
 }

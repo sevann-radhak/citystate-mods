@@ -107,14 +107,17 @@ namespace CityAdvisor.src.UI
         /// <summary>Closes the open proposal, if any (the panel changed what it shows).</summary>
         void ClosePlan();
 
+        /// <summary>
+        /// The panel changed what it shows (mode, tab, category, sub-type, status): closes the detail (the selected
+        /// building or problem) and the open proposal.
+        /// </summary>
+        void ClearSelection();
+
         /// <summary>Shows the places of a card on the map (its category filter) and moves the camera to them.</summary>
         void ShowPlaces(Advice advice);
 
         /// <summary>The fleet row of a building ("Vehicles: 5 (3 on the road, 2 parked)"); null when it has no vehicles.</summary>
         string FleetRow(int lotIndex);
-
-        /// <summary>"Show vehicles": the camera goes to the nearest moving vehicle of the building.</summary>
-        void ShowVehicles(int lotIndex);
 
         /// <summary>The active vehicles of a building for the list under its row (SPEC v8.8, 6). Null when it has no vehicles.</summary>
         IReadOnlyList<FleetListRow> VehicleList(int lotIndex);
@@ -145,6 +148,9 @@ namespace CityAdvisor.src.UI
 
         /// <summary>The game's money text of a value.</summary>
         string Money(float value);
+
+        /// <summary>A text of the game by its key (its own language). The key itself when the game has none.</summary>
+        string GameText(string key);
 
         /// <summary>Sort chip click. Saved with the settings.</summary>
         void SetSort(BuildingSort sort);

@@ -20,7 +20,7 @@ namespace CityAdvisor.src.Core.Rules
             float usage = UsageCalculator.For(building, city);
             if (usage >= Thresholds.Watch)
             {
-                return Diagnosis.Watch(ProblemId.GettingFull, Rounding.Whole(building.Users), Rounding.Whole(building.Capacity),
+                return Diagnosis.Watch(ProblemId.GettingFull, Rounding.Whole(building.ShownUsers), Rounding.Whole(building.ShownCapacity),
                     Rounding.Whole(usage * 100f));
             }
 

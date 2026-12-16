@@ -98,7 +98,7 @@ namespace CityAdvisor.Tests
             ProblemGroup group = new ProblemGroup(Category.Education, ProblemId.OverCapacity, Severity.Critical,
                 new[] { report.Buildings[0] }, 1771f, 1491f, 0f);
 
-            Assert.Equal("1 of Education: over capacity", texts.Title(group));
+            Assert.Equal("1 of Education: saturated", texts.Title(group));
             Assert.Equal("1,771 users for 1,491 places (119 %).", texts.Cause(group));
         }
 

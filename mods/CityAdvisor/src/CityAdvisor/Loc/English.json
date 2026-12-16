@@ -61,14 +61,6 @@
       "text": "Solution:"
     },
     {
-      "key": "cityadvisor.detail.noProblem",
-      "text": "No problems."
-    },
-    {
-      "key": "cityadvisor.detail.noAction",
-      "text": "No action needed."
-    },
-    {
       "key": "cityadvisor.detail.network",
       "text": "Network at {0} %"
     },
@@ -266,7 +258,7 @@
     },
     {
       "key": "cityadvisor.status.overCapacity",
-      "text": "Over capacity"
+      "text": "Saturated"
     },
     {
       "key": "cityadvisor.status.nearlyFull",
@@ -302,7 +294,7 @@
     },
     {
       "key": "cityadvisor.problem.overCapacity.title",
-      "text": "{0} of {1}: over capacity"
+      "text": "{0} of {1}: saturated"
     },
     {
       "key": "cityadvisor.problem.nearlyFull.title",
@@ -378,7 +370,7 @@
     },
     {
       "key": "cityadvisor.fix.bankrupt",
-      "text": "Raise taxes or cut spending until out of debt."
+      "text": "Raise taxes or cut costs until the cash is positive. Then open the closed buildings again: the game does not open them."
     },
     {
       "key": "cityadvisor.fix.noRoad",
@@ -429,28 +421,12 @@
       "text": "Show 400 m rings"
     },
     {
-      "key": "cityadvisor.detail.served",
-      "text": "Served lots"
-    },
-    {
-      "key": "cityadvisor.detail.averageDistance",
-      "text": "Average distance"
-    },
-    {
-      "key": "cityadvisor.detail.farthest",
-      "text": "Farthest"
-    },
-    {
       "key": "cityadvisor.detail.cityWide",
       "text": "City-wide network: no service area."
     },
     {
       "key": "cityadvisor.detail.moreLots",
       "text": "(+{0} not drawn)"
-    },
-    {
-      "key": "cityadvisor.value.meters",
-      "text": "{0} m"
     },
     {
       "key": "cityadvisor.settings.dock",
@@ -769,14 +745,6 @@
       "text": "Your budget goes negative with this building: raise taxes or wait."
     },
     {
-      "key": "cityadvisor.detail.beyond",
-      "text": "Beyond 400 m"
-    },
-    {
-      "key": "cityadvisor.value.lots",
-      "text": "{0} lots"
-    },
-    {
       "key": "cityadvisor.detail.beyondTooltip",
       "text": "The game adds a distance cost beyond 400 m. These homes still have this service."
     },
@@ -950,7 +918,7 @@
     },
     {
       "key": "cityadvisor.status.depotFull",
-      "text": "No free buses"
+      "text": "In service"
     },
     {
       "key": "cityadvisor.problem.depotFull.title",
@@ -958,11 +926,11 @@
     },
     {
       "key": "cityadvisor.cause.depotFull",
-      "text": "All {0} of {1} buses are out on the lines."
+      "text": "All {0} buses are on the lines."
     },
     {
       "key": "cityadvisor.fix.depotFull",
-      "text": "Other depots give buses if the lines need more."
+      "text": "No action: other depots give buses."
     },
     {
       "key": "cityadvisor.transit.short.title",
@@ -1213,10 +1181,6 @@
       "text": "no route"
     },
     {
-      "key": "cityadvisor.gameAlert.name.expenses",
-      "text": "expenses"
-    },
-    {
       "key": "cityadvisor.gameAlert.fix.noPower",
       "text": "Build more power capacity."
     },
@@ -1331,10 +1295,6 @@
     {
       "key": "cityadvisor.detail.fleetGame",
       "text": " · game: {0} in use"
-    },
-    {
-      "key": "cityadvisor.action.showVehicles",
-      "text": "Show vehicles"
     },
     {
       "key": "cityadvisor.fleet.cardTitle",
@@ -1599,6 +1559,514 @@
     {
       "key": "cityadvisor.config.showTour",
       "text": "Show the welcome tour again"
+    },
+    {
+      "key": "cityadvisor.status.full",
+      "text": "Full"
+    },
+    {
+      "key": "cityadvisor.cause.full",
+      "text": "{0} users for {1} places ({2} %)."
+    },
+    {
+      "key": "cityadvisor.problem.full.title",
+      "text": "{0} of {1}: full"
+    },
+    {
+      "key": "cityadvisor.fix.full",
+      "text": "Use EXPAND in the inspector."
+    },
+    {
+      "key": "cityadvisor.status.expenses",
+      "text": "Oversized"
+    },
+    {
+      "key": "cityadvisor.cause.expenses",
+      "text": "{0} users for {1} places with all its workers. The game marks this as wasted money."
+    },
+    {
+      "key": "cityadvisor.problem.expenses.title",
+      "text": "{0} of {1}: wasted money"
+    },
+    {
+      "key": "cityadvisor.fix.expenses",
+      "text": "Normal at the start: the city grows into it. Do not build more of this type until it fills up. You cannot make a building smaller."
+    },
+    {
+      "key": "cityadvisor.status.networkExpenses",
+      "text": "Oversized"
+    },
+    {
+      "key": "cityadvisor.cause.networkExpenses",
+      "text": "The network uses only {0} % of its capacity. The game marks these buildings as wasted money."
+    },
+    {
+      "key": "cityadvisor.problem.networkExpenses.title",
+      "text": "{0} of {1}: network too large"
+    },
+    {
+      "key": "cityadvisor.fix.networkExpenses",
+      "text": "Normal at the start: the city grows into it. Do not build more of these buildings until the use goes up."
+    },
+    {
+      "key": "cityadvisor.advice.fix.improveNoExpand",
+      "text": "Add workers or funding to {3}. It is at maximum size: if it stays full, build another one."
+    },
+    {
+      "key": "cityadvisor.fix.nearlyFullMax",
+      "text": "It is at maximum size. Plan another building near it."
+    },
+    {
+      "key": "cityadvisor.fix.fullMax",
+      "text": "It is at maximum size. Build another building near it."
+    },
+    {
+      "key": "cityadvisor.fix.fillingSoonMax",
+      "text": "It is at maximum size. Plan another building now."
+    },
+    {
+      "key": "cityadvisor.fix.expandGain",
+      "text": "EXPAND gives +{0} places for {1}."
+    },
+    {
+      "key": "cityadvisor.fix.expandNoCash",
+      "text": "You cannot pay for EXPAND now."
+    },
+    {
+      "key": "cityadvisor.fix.mixedMax",
+      "text": "{0} of them are at maximum size."
+    },
+    {
+      "key": "cityadvisor.problem.groupFullest",
+      "text": "Total: {0} users for {1} places ({2} %). Most full: {3} at {4} %."
+    },
+    {
+      "key": "cityadvisor.detail.level",
+      "text": "Level {0}/{1}"
+    },
+    {
+      "key": "cityadvisor.detail.students",
+      "text": "Students"
+    },
+    {
+      "key": "cityadvisor.detail.residentsServed",
+      "text": "Residents served"
+    },
+    {
+      "key": "cityadvisor.help.overFull",
+      "text": "The game does not leave a home without this service. Above 100 % the building serves all its users, but the quality goes down. At 200 % the quality is 0. Use EXPAND or build another building."
+    },
+    {
+      "key": "cityadvisor.gameAlert.fix.securityEducation",
+      "text": "The education of these homes is {2} of 100. Low education raises crime. Build or improve schools near them, and a police station."
+    },
+    {
+      "key": "cityadvisor.city.noData",
+      "text": "No data yet."
+    },
+    {
+      "key": "cityadvisor.city.stars.title",
+      "text": "Next star: {0} of 5"
+    },
+    {
+      "key": "cityadvisor.city.stars.all",
+      "text": "You have all 5 stars."
+    },
+    {
+      "key": "cityadvisor.city.stars.cheated",
+      "text": "Cheats are on: the game gives no more stars."
+    },
+    {
+      "key": "cityadvisor.city.goal.done",
+      "text": "Done"
+    },
+    {
+      "key": "cityadvisor.city.goal.missing",
+      "text": "Missing"
+    },
+    {
+      "key": "cityadvisor.city.goal.atLeast",
+      "text": "Now {0} · goal {1} or more"
+    },
+    {
+      "key": "cityadvisor.city.goal.atMost",
+      "text": "Now {0} · goal {1} or less"
+    },
+    {
+      "key": "cityadvisor.city.trend3",
+      "text": "{0} in 3 months"
+    },
+    {
+      "key": "cityadvisor.city.trend12",
+      "text": "{0} in 12 months"
+    },
+    {
+      "key": "cityadvisor.city.starHelps",
+      "text": "Helps the star"
+    },
+    {
+      "key": "cityadvisor.city.finance.title",
+      "text": "Finances"
+    },
+    {
+      "key": "cityadvisor.city.finance.balance",
+      "text": "Cash"
+    },
+    {
+      "key": "cityadvisor.city.finance.cashFlow",
+      "text": "Monthly balance"
+    },
+    {
+      "key": "cityadvisor.city.finance.taxRevenue",
+      "text": "Tax income"
+    },
+    {
+      "key": "cityadvisor.city.finance.serviceCosts",
+      "text": "Service costs"
+    },
+    {
+      "key": "cityadvisor.city.finance.debt",
+      "text": "Debt"
+    },
+    {
+      "key": "cityadvisor.city.finance.debtValue",
+      "text": "{0} ({1} % of GDP)"
+    },
+    {
+      "key": "cityadvisor.city.finance.debtLimit",
+      "text": "Debt limit"
+    },
+    {
+      "key": "cityadvisor.city.finance.loanRoom",
+      "text": "Automatic loan room"
+    },
+    {
+      "key": "cityadvisor.city.finance.loanOff",
+      "text": "Off"
+    },
+    {
+      "key": "cityadvisor.city.finance.repayment",
+      "text": "Debt payment"
+    },
+    {
+      "key": "cityadvisor.city.finance.repaymentValue",
+      "text": "{0} a month ({1} %)"
+    },
+    {
+      "key": "cityadvisor.city.finance.interest",
+      "text": "Interest"
+    },
+    {
+      "key": "cityadvisor.city.finance.reserves",
+      "text": "Sovereign fund"
+    },
+    {
+      "key": "cityadvisor.city.finance.inflation",
+      "text": "Inflation"
+    },
+    {
+      "key": "cityadvisor.city.finance.inflationValue",
+      "text": "{0} % ({1} a month)"
+    },
+    {
+      "key": "cityadvisor.city.finance.spending",
+      "text": "Costs by service"
+    },
+    {
+      "key": "cityadvisor.city.finance.parks",
+      "text": "Parks"
+    },
+    {
+      "key": "cityadvisor.city.finance.taxes",
+      "text": "Taxes"
+    },
+    {
+      "key": "cityadvisor.city.tax.value",
+      "text": "{0} %: {1} a month"
+    },
+    {
+      "key": "cityadvisor.city.tax.nobody",
+      "text": "Nobody pays this tax now."
+    },
+    {
+      "key": "cityadvisor.city.tax.lowIncome",
+      "text": "Low-income homes"
+    },
+    {
+      "key": "cityadvisor.city.tax.middleIncome",
+      "text": "Middle-income homes"
+    },
+    {
+      "key": "cityadvisor.city.tax.highIncome",
+      "text": "High-income homes"
+    },
+    {
+      "key": "cityadvisor.city.tax.basicRetail",
+      "text": "Basic retail"
+    },
+    {
+      "key": "cityadvisor.city.tax.advancedRetail",
+      "text": "Advanced retail"
+    },
+    {
+      "key": "cityadvisor.city.tax.basicOffice",
+      "text": "Basic offices"
+    },
+    {
+      "key": "cityadvisor.city.tax.advancedOffice",
+      "text": "Advanced offices"
+    },
+    {
+      "key": "cityadvisor.city.tax.basicIndustry",
+      "text": "Basic industry"
+    },
+    {
+      "key": "cityadvisor.city.tax.advancedIndustry",
+      "text": "Advanced industry"
+    },
+    {
+      "key": "cityadvisor.city.pulse.title",
+      "text": "City pulse"
+    },
+    {
+      "key": "cityadvisor.finance.bankrupt.title",
+      "text": "The city is bankrupt"
+    },
+    {
+      "key": "cityadvisor.finance.bankrupt.cause",
+      "text": "The cash is {0} and the automatic loan has no room. The game closes the services."
+    },
+    {
+      "key": "cityadvisor.finance.bankrupt.fix",
+      "text": "Raise taxes or cut costs until the cash is positive. Then open the closed buildings again."
+    },
+    {
+      "key": "cityadvisor.finance.negative.title",
+      "text": "The city loses {0} a month"
+    },
+    {
+      "key": "cityadvisor.finance.negative.cause",
+      "text": "Cash for about {1} months, with the automatic loan."
+    },
+    {
+      "key": "cityadvisor.finance.negative.fix",
+      "text": "Look at the costs by service in the City tab. Raise taxes a little, or cut the services that are much larger than their users."
+    },
+    {
+      "key": "cityadvisor.finance.debt.title",
+      "text": "High debt: {0} % of the limit"
+    },
+    {
+      "key": "cityadvisor.finance.debt.cause",
+      "text": "Debt {1} of a limit of {2}. The game shows its debt icon above 50 %."
+    },
+    {
+      "key": "cityadvisor.finance.debt.fix",
+      "text": "Pay back debt when the monthly balance is positive. More debt gives more inflation."
+    },
+    {
+      "key": "cityadvisor.plan.price",
+      "text": "Building price: about {0}."
+    },
+    {
+      "key": "cityadvisor.plan.payCash",
+      "text": "You can pay it with the cash."
+    },
+    {
+      "key": "cityadvisor.plan.payLoan",
+      "text": "You can pay it with an automatic loan: the debt goes up to {0} ({1} % of GDP)."
+    },
+    {
+      "key": "cityadvisor.plan.payNo",
+      "text": "You cannot pay it now: {0} is missing."
+    },
+    {
+      "key": "cityadvisor.mode.services",
+      "text": "Services"
+    },
+    {
+      "key": "cityadvisor.mode.city",
+      "text": "City"
+    },
+    {
+      "key": "cityadvisor.chip.buses",
+      "text": "{0}/{1}"
+    },
+    {
+      "key": "cityadvisor.cause.depotFullFree",
+      "text": "{0} free in other depots."
+    },
+    {
+      "key": "cityadvisor.stop.title",
+      "text": "Bus stop"
+    },
+    {
+      "key": "cityadvisor.stop.buses",
+      "text": "{0} buses on these lines · {1} riders"
+    },
+    {
+      "key": "cityadvisor.stop.reach",
+      "text": "Within {0} m on foot: {1} residents · {2} jobs"
+    },
+    {
+      "key": "cityadvisor.stop.missing",
+      "text": "Line {0} needs {1} more buses."
+    },
+    {
+      "key": "cityadvisor.legend.commute",
+      "text": "Trips to work: car {0} % · bus {1} % · walk {2} %"
+    },
+    {
+      "key": "cityadvisor.legend.showAll",
+      "text": "Show all lines"
+    },
+    {
+      "key": "cityadvisor.legend.rowTooltip",
+      "text": "Click: show this line and its stops, and move the camera to it. Click again: show all lines."
+    },
+    {
+      "key": "cityadvisor.city.head.population",
+      "text": "{0} residents"
+    },
+    {
+      "key": "cityadvisor.city.head.stars",
+      "text": "{0} of 5"
+    },
+    {
+      "key": "cityadvisor.city.head.cash",
+      "text": "Cash {0}"
+    },
+    {
+      "key": "cityadvisor.city.head.flow",
+      "text": "Balance {0}/month"
+    },
+    {
+      "key": "cityadvisor.city.head.debt",
+      "text": "Debt {0} % of GDP"
+    },
+    {
+      "key": "cityadvisor.city.verdict.surplus",
+      "text": "You earn more than you spend: {0} a month."
+    },
+    {
+      "key": "cityadvisor.city.verdict.deficit",
+      "text": "You spend more than you earn: {0} a month. Cash and automatic loan last about {1} months."
+    },
+    {
+      "key": "cityadvisor.city.verdict.urgent",
+      "text": "The money runs out in about {0} months. Act now: open the (?) to see what to do."
+    },
+    {
+      "key": "cityadvisor.city.taxCover",
+      "text": "Taxes pay {0} % of the service costs."
+    },
+    {
+      "key": "cityadvisor.city.pulse.productivityLabel",
+      "text": "Productivity"
+    },
+    {
+      "key": "cityadvisor.city.pulse.fix",
+      "text": "Improve: {0} ({1})"
+    },
+    {
+      "key": "cityadvisor.city.pulse.parts",
+      "text": "<b>Its parts, weakest first:</b>"
+    },
+    {
+      "key": "cityadvisor.detail.area",
+      "text": "{0} lots served · average {1} m · farthest {2} m · {3} beyond 400 m"
+    },
+    {
+      "key": "cityadvisor.help.legend",
+      "text": "<b>Bus lines</b>\nRiders: people who go to work by bus on the line. Buses: in use / what the game wants for the line. With fewer buses, people wait longer and fewer take the bus. Buses come from the depots.\nMove the mouse over a stop on the map: you see its lines and how many people live and work within walking reach (the game's limit).\nThe game does not count the people who wait at each stop."
+    },
+    {
+      "key": "cityadvisor.help.city.verdict",
+      "text": "<b>Does the city earn or lose money?</b>\nGreen: income is higher than costs. Amber: you lose money each month, but you have time. Red: the money runs out in 6 months or less.\nTo lose less: raise a tax 1 or 2 points, lower the budget of half-empty services, close buildings that nobody uses, or grow the city to get more taxpayers."
+    },
+    {
+      "key": "cityadvisor.help.city.cash",
+      "text": "<b>Cash</b>\nThe money the city has now. The arrow shows where it goes: down when the monthly balance is negative.\nWhen the cash ends and the automatic loan is on, the game borrows and the debt grows."
+    },
+    {
+      "key": "cityadvisor.help.city.flow",
+      "text": "<b>Monthly balance</b>\nIncome minus costs in one month. Negative for a long time means more debt."
+    },
+    {
+      "key": "cityadvisor.help.city.tax",
+      "text": "<b>Tax income</b>\nWhat homes and businesses pay each month. Each class pays its rate on its economic activity: at 15 %, one point more gives about 6.7 % more income from that class.\nBut higher taxes slow the city: families have less money and businesses are less productive."
+    },
+    {
+      "key": "cityadvisor.help.city.costs",
+      "text": "<b>Service costs</b>\nWages and upkeep of all public buildings. Wages follow the city's productivity: above 60, every service costs more."
+    },
+    {
+      "key": "cityadvisor.help.city.debt",
+      "text": "<b>Debt</b>\nWhat the city owes, and its size against the economy (GDP). Each month you pay a part back and interest.\nGreen: under 30 % of the debt limit. Amber: 30–50 %. Red: more than half the limit; the game warns you there. The arrow is the change in 12 months."
+    },
+    {
+      "key": "cityadvisor.help.city.limit",
+      "text": "<b>Debt limit</b>\nThe most the city can owe. The bar shows how much of it you use."
+    },
+    {
+      "key": "cityadvisor.help.city.loan",
+      "text": "<b>Automatic loan room</b>\nHow much the game can still borrow for you when the cash runs out. Off: no automatic loan, so with no cash you cannot build."
+    },
+    {
+      "key": "cityadvisor.help.city.repayment",
+      "text": "<b>Debt payment</b>\nThe part of the debt you pay back each month, and its rate."
+    },
+    {
+      "key": "cityadvisor.help.city.interest",
+      "text": "<b>Interest</b>\nThe monthly price of the debt. Less debt, less interest."
+    },
+    {
+      "key": "cityadvisor.help.city.reserves",
+      "text": "<b>Sovereign fund</b>\nMoney the city keeps apart from the cash."
+    },
+    {
+      "key": "cityadvisor.help.city.inflation",
+      "text": "<b>Inflation</b>\nPrices go up. The second number is what it costs the city each month. High inflation also lowers the business conditions of the pulse."
+    },
+    {
+      "key": "cityadvisor.help.city.spending",
+      "text": "<b>Costs by service</b>\nThe bar is the share of each service in the total. To find expensive buildings, open Services and sort by Cost."
+    },
+    {
+      "key": "cityadvisor.help.city.taxes",
+      "text": "<b>Taxes</b>\nRate and monthly income of each class; the bar is its share of the tax income.\nHomes: each point less leaves more money to families and helps them move up to the middle class (a goal of the next stars).\nBusinesses: lower taxes raise the business conditions of the pulse."
+    },
+    {
+      "key": "cityadvisor.help.pulse",
+      "text": "<b>City pulse</b>\nScores from 0 to 100. Higher is better.\nColours: green 70 or more, amber 40 to 69, red under 40.\nArrow: change in the last 12 months.\n\"Improve\" names the weakest part: start there. The (?) of each row shows all its parts."
+    },
+    {
+      "key": "cityadvisor.help.pulse.productivity",
+      "text": "<b>Productivity</b>\nHow much the businesses produce. It sets the income of the families who work there.\nIt comes mostly from the education and quality of life of the workers, then the environment and rent of the workplace, security, parking, delivery time, and power, water and sewage supply.\nAbove 60 it also raises the wages of public services."
+    },
+    {
+      "key": "cityadvisor.help.pulse.edulvl",
+      "text": "<b>Education level</b>\nHow educated the residents are. It moves slowly, each month a part of the way, toward what the schools give: elementary and high schools near homes, good and not full, plus a university.\nMore education: more productivity and less crime."
+    },
+    {
+      "key": "cityadvisor.help.pulse.col",
+      "text": "<b>Cost of living</b>\nHigher is better: homes, land and buildings are affordable for the people who live here."
+    },
+    {
+      "key": "cityadvisor.help.pulse.qol",
+      "text": "<b>Quality of life</b>\nHow residents feel about daily life: environment, health, shops near home, security, commute time, parking and the stars of the city. Some star goals ask for this score."
+    },
+    {
+      "key": "cityadvisor.help.pulse.environ",
+      "text": "<b>Environment</b>\nNature and parks near homes, livable streets, living space, clean air and quiet."
+    },
+    {
+      "key": "cityadvisor.help.pulse.infrast",
+      "text": "<b>Infrastructure</b>\nHalf is power, water and waste that do not fail. Half is traffic flow. Fix the weaker half first."
+    },
+    {
+      "key": "cityadvisor.help.pulse.bcondi",
+      "text": "<b>Business conditions</b>\n60 % comes from low taxes and low inflation. 40 % comes from enough workers for the business jobs.\nIf jobs stay empty, build homes for the workers."
     }
   ]
 }

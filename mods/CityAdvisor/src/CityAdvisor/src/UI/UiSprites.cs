@@ -99,6 +99,34 @@ namespace CityAdvisor.src.UI
             }
         }
 
+        private static Sprite arrowUp, arrowDown, flat, star;
+
+        /// <summary>A trend arrow pointing up. Drawn at 32 px with 4 x 4 samples, so it is sharp at 24 to 30 px.</summary>
+        public static Sprite ArrowUp => arrowUp != null ? arrowUp : (arrowUp = MakeSharp(32, (x, y) => Arrow(x, y)));
+
+        /// <summary>A trend arrow pointing down.</summary>
+        public static Sprite ArrowDown => arrowDown != null ? arrowDown : (arrowDown = MakeSharp(32, (x, y) => Arrow(x, -y)));
+
+        /// <summary>A flat bar: no change.</summary>
+        public static Sprite Flat => flat != null ? flat : (flat = MakeSharp(32, (x, y) =>
+            Mathf.Clamp01((0.7f - Mathf.Abs(x)) * 40f) * Mathf.Clamp01((0.18f - Mathf.Abs(y)) * 40f)));
+
+        /// <summary>A five-point star, one point up.</summary>
+        public static Sprite Star => star != null ? star : (star = MakeSharp(32, (x, y) =>
+        {
+            float r = Mathf.Sqrt((x * x) + (y * y));
+            float a = Mathf.Atan2(y, x) - (Mathf.PI / 2f);
+            float outer = 0.42f + (0.53f * Mathf.Pow((Mathf.Cos(5f * a) + 1f) / 2f, 3f));
+            return Mathf.Clamp01((outer - r) * 40f);
+        }));
+
+        /// <summary>Arrow up: a triangle head over a stem, in -1..1 with y up.</summary>
+        private static float Arrow(float x, float y)
+        {
+            float head = y > 0.8f ? 0f : Mathf.Clamp01((((0.8f - y) * 0.6f) - Mathf.Abs(x)) * 40f) * Mathf.Clamp01((y + 0.7f) * 40f);
+            return head;
+        }
+
         /// <summary>Distance to a line segment.</summary>
         private static float Line(float x, float y, float ax, float ay, float bx, float by)
         {
@@ -175,6 +203,38 @@ namespace CityAdvisor.src.UI
         private static float Box(float x, float y, float cx, float cy, float hx, float hy)
         {
             return Mathf.Max(Mathf.Abs(x - cx) - hx, Mathf.Abs(y - cy) - hy);
+        }
+
+        /// <summary>Like <see cref="Make"/> but each pixel is the average of 4 x 4 samples: small icons stay sharp when shown at their size.</summary>
+        private static Sprite MakeSharp(int size, Func<float, float, float> shape)
+        {
+            const int n = 4;
+            Texture2D tex = new(size, size, TextureFormat.RGBA32, false)
+            {
+                wrapMode = TextureWrapMode.Clamp,
+                filterMode = FilterMode.Bilinear
+            };
+            Color32[] px = new Color32[size * size];
+            for (int py = 0; py < size; py++)
+            {
+                for (int px0 = 0; px0 < size; px0++)
+                {
+                    float sum = 0f;
+                    for (int sy = 0; sy < n; sy++)
+                    {
+                        for (int sx = 0; sx < n; sx++)
+                        {
+                            float nx = ((px0 + ((sx + 0.5f) / n)) / size * 2f) - 1f;
+                            float ny = ((py + ((sy + 0.5f) / n)) / size * 2f) - 1f;
+                            sum += Mathf.Clamp01(shape(nx, ny));
+                        }
+                    }
+                    px[(py * size) + px0] = new Color32(255, 255, 255, (byte)(sum / (n * n) * 255f));
+                }
+            }
+            tex.SetPixels32(px);
+            tex.Apply();
+            return Sprite.Create(tex, new Rect(0, 0, size, size), new Vector2(0.5f, 0.5f), 100f);
         }
 
         private static Sprite Make(int size, Func<float, float, float> shape)

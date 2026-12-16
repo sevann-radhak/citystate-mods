@@ -96,8 +96,9 @@ namespace CityAdvisor.Tests
         [Fact]
         public void UsageExactlyAtOverCapacityIsNotOver()
         {
+            // 1.1.0: from 100 % the building is "full" (a warning); only 120 % and more is "saturated".
             var b = TestData.Open(users: 105f, capacity: 100f);
-            Assert.Equal(ProblemId.NearlyFull, Engine.Diagnose(b, TestData.Calm()).Problem);
+            Assert.Equal(ProblemId.Full, Engine.Diagnose(b, TestData.Calm()).Problem);
         }
 
         [Fact]

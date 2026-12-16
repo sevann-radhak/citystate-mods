@@ -34,6 +34,7 @@ namespace CityAdvisor.src.Core.Analysis
             {
                 ProblemId.Bankrupt or ProblemId.NetworkOverloaded or ProblemId.NetworkNearLimit or ProblemId.NetworkWatch => Impact.CityWide,
                 ProblemId.Flooded or ProblemId.NoRoad => Impact.Danger,
+                ProblemId.Expenses or ProblemId.NetworkExpenses => Impact.Economy,
                 _ => Of(category),
             };
         }
