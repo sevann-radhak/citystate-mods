@@ -58,6 +58,9 @@ namespace CityAdvisor.Tests
             }
             keys.UnionWith(CityAdvisor.src.Core.Transit.TransitRules.Keys);
             keys.UnionWith(HealthKeys.Keys);
+            keys.UnionWith(CrimeKeys.Keys);
+            keys.UnionWith(CoachKeys.Keys);
+            keys.UnionWith(AlertKeys.Keys);
             return keys;
         }
 

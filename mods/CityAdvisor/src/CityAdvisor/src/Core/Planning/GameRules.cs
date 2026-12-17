@@ -21,6 +21,15 @@ namespace CityAdvisor.src.Core.Planning
             return users + blockCapacity < ExpensesShare * expectedCapacity;
         }
 
+        /// <summary>
+        /// True when EXPAND would not make the game mark the building as wasted money: its users plus one block still
+        /// reach a quarter of the capacity after EXPAND.
+        /// </summary>
+        public static bool ExpandIsSafe(CityAdvisor.src.Core.Domain.BuildingSnapshot b)
+        {
+            return !IsOversized(b.Users, b.BlockCapacity, b.ExpandCapacity);
+        }
+
         /// <summary>The OverloadWarning alert for one building (§6, rule 6).</summary>
         public static bool IsOverloaded(float users, float capacity)
         {

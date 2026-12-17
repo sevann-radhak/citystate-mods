@@ -52,10 +52,41 @@ namespace CityAdvisor.src.Core.Outcomes
             };
         }
 
-        /// <summary>Alerts the mod covers with its own rules, without a category floor (building load and Expenses alerts).</summary>
-        public static bool IsCoveredElsewhere(GameAlert alert)
+        /// <summary>
+        /// How serious an alert is for the mod. The game's base alert is critical; its "…Warning" variant, the parking alert and the
+        /// dead-end icon are a warning. Alerts of a category keep the warning floor of that category.
+        /// </summary>
+        public static Severity SeverityOf(GameAlert alert)
         {
-            return alert is GameAlert.None or GameAlert.Overload or GameAlert.UtilityOverload or GameAlert.OverloadWarning or GameAlert.Expenses;
+            return alert switch
+            {
+                GameAlert.Flood or GameAlert.NoRoadAccess or GameAlert.NoRoute or GameAlert.LandValue or GameAlert.NoWorkforce or GameAlert.Unemployed
+                    => Severity.Critical,
+                _ => Severity.Warning,
+            };
+        }
+
+        /// <summary>The topic of an alert that has its own card (<see cref="CityAdvisor.src.Core.Advising.AlertAdvisor"/>). Null otherwise.</summary>
+        public static string TopicOf(GameAlert alert)
+        {
+            return alert switch
+            {
+                GameAlert.Unemployed or GameAlert.UnemployedWarning => "jobs",
+                GameAlert.NoWorkforce or GameAlert.NoWorkforceWarning => "workers",
+                GameAlert.LandValue => "land",
+                GameAlert.Parking => "parking",
+                GameAlert.NoRoadAccess or GameAlert.NoRoute or GameAlert.DeadEnd => "access",
+                GameAlert.Flood => "flood",
+                _ => null,
+            };
+        }
+
+        /// <summary>Alerts the mod covers with its own rules, without a category floor (building load and Expenses alerts).</summary>
+        /// <param name="modExpenses">False when the game check turned the mod's own Expenses cards off: the alert has no card then.</param>
+        public static bool IsCoveredElsewhere(GameAlert alert, bool modExpenses = true)
+        {
+            return alert is GameAlert.None or GameAlert.Overload or GameAlert.UtilityOverload or GameAlert.OverloadWarning
+                || (alert == GameAlert.Expenses && modExpenses);
         }
 
         /// <summary>The count of one alert. Zero when the list is short or missing.</summary>
@@ -66,10 +97,10 @@ namespace CityAdvisor.src.Core.Outcomes
         }
 
         /// <summary>Alerts with a count and no card of the mod, most first.</summary>
-        public static IReadOnlyList<(GameAlert Alert, int Count)> Uncovered(IReadOnlyList<int> counts)
+        public static IReadOnlyList<(GameAlert Alert, int Count)> Uncovered(IReadOnlyList<int> counts, bool modExpenses = true)
         {
             return ((GameAlert[])Enum.GetValues(typeof(GameAlert)))
-                .Where(a => !IsCoveredElsewhere(a) && !CategoryOf(a).HasValue)
+                .Where(a => !IsCoveredElsewhere(a, modExpenses) && !CategoryOf(a).HasValue && TopicOf(a) == null)
                 .Select(a => (a, Count(counts, a)))
                 .Where(x => x.Item2 > 0)
                 .OrderByDescending(x => x.Item2)

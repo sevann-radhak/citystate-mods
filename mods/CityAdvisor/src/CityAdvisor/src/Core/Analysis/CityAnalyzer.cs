@@ -40,10 +40,13 @@ namespace CityAdvisor.src.Core.Analysis
 
             IReadOnlyList<ProblemGroup> groups = ProblemGrouper.Build(buildings, city);
             HealthOutlook health = HomeHealth.Evaluate(city.Homes, city.Population);
-            return new CityReport(buildings, Summarize(buildings, city, groups, health), groups, lotNeeds)
+            CrimeOutlook crime = CrimeOutlook.Evaluate(city.Crime, city.CrimeClasses);
+            return new CityReport(buildings, Summarize(buildings, city, groups, health, crime), groups, lotNeeds)
             {
                 Nature = city.Nature ?? NatureSummary.Empty,
+                Parks = city.Parks ?? System.Array.Empty<ParkSnapshot>(),
                 Health = health,
+                Crime = crime,
                 GameAlerts = city.GameAlerts ?? System.Array.Empty<int>(),
                 Overview = city.Overview,
                 FleetLevel = ProblemGrouper.FleetSeverity(city),
@@ -70,7 +73,7 @@ namespace CityAdvisor.src.Core.Analysis
         }
 
         private static IReadOnlyList<CategorySummary> Summarize(IReadOnlyList<BuildingReport> buildings, CityState city,
-            IReadOnlyList<ProblemGroup> groups, HealthOutlook health)
+            IReadOnlyList<ProblemGroup> groups, HealthOutlook health, CrimeOutlook crime)
         {
             List<CategorySummary> summaries = Enum.GetValues(typeof(Category))
                 .Cast<Category>()
@@ -125,6 +128,14 @@ namespace CityAdvisor.src.Core.Analysis
             CategorySummary healthCard = summaries[(int)Category.Health];
             healthCard.Add(health.Level);
             healthCard.HomesAtRisk = health.Worst.Count;
+
+            // The areas with low security: one item per card shown, and the number of buildings at risk.
+            CategorySummary securityCard = summaries[(int)Category.Security];
+            securityCard.AtRisk = crime.AtRiskCount;
+            foreach (CrimeZone zone in crime.Zones.Take(CrimeOutlook.MaxCards))
+            {
+                securityCard.Add(zone.Level);
+            }
 
             // The game's alerts are the floor: a card with game alerts is at least a warning (SPEC v8.3).
             foreach (GameAlert alert in (GameAlert[])Enum.GetValues(typeof(GameAlert)))

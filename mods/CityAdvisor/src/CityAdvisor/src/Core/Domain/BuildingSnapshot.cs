@@ -60,6 +60,9 @@ namespace CityAdvisor.src.Core.Domain
         /// <summary>Budget.CanAfford(ExpandPrice). True when unknown.</summary>
         public bool CanAffordExpand { get; init; } = true;
 
+        /// <summary>EXPAND costs more than the cash but the game can pay it with an automatic loan.</summary>
+        public bool ExpandWithLoan { get; init; }
+
         /// <summary>Size step, 1-based (EstateUtils.FloorsToStep + 1). 0 when unknown.</summary>
         public int Level { get; init; }
 
@@ -80,6 +83,9 @@ namespace CityAdvisor.src.Core.Domain
 
         /// <summary>Checks that found no road access. Five or more means blocked.</summary>
         public int RoadlessPasses { get; init; }
+
+        /// <summary>LotData.failedPathfinds: path searches of the workers that failed (LotData.cs:95). The game's NoRoute alert needs it.</summary>
+        public int FailedPathfinds { get; init; }
 
         /// <summary>Checks that found flooding. Five or more means flooded.</summary>
         public int FloodChecks { get; init; }

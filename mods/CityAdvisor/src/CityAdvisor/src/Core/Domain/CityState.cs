@@ -18,6 +18,9 @@ namespace CityAdvisor.src.Core.Domain
         /// <summary>Residents of the city. Null when unknown: then no city stage rule applies.</summary>
         public int? Population { get; init; }
 
+        /// <summary>Residents now minus residents 30 days ago (World.populationByDay): the number of the game's bar. Null when not read.</summary>
+        public int? PopulationChange30 { get; init; }
+
         /// <summary>The game's monthly cash flow: income minus spending. Null when unknown.</summary>
         public float? MonthlyCashFlow { get; init; }
 
@@ -64,11 +67,26 @@ namespace CityAdvisor.src.Core.Domain
         /// <summary>Finances, goals of the next star and pulse of the city, for the City tab. Null when not read.</summary>
         public CityOverview Overview { get; init; }
 
-        /// <summary>
-        /// Average education (0 to 100) of the residents of the homes under the game's security alert. Null when there
-        /// are none or it was not read.
-        /// </summary>
-        public float? SecurityAlertEducation { get; init; }
+        /// <summary>The crime values of the lots near the lots with low security (CrimeOutlook). Empty when not read or none at risk.</summary>
+        public IReadOnlyList<CrimeInput> Crime { get; init; } = Array.Empty<CrimeInput>();
+
+        /// <summary>The icons of the game's alerts with the lot each sits on. Empty when the list could not be read.</summary>
+        public IReadOnlyList<AlertSpot> AlertSpots { get; init; } = Array.Empty<AlertSpot>();
+
+        /// <summary>The labour market. Null when not read.</summary>
+        public JobsSnapshot Jobs { get; init; }
+
+        /// <summary>The numbers of the lots with a land value, parking or workers alert.</summary>
+        public IReadOnlyList<AlertLot> AlertLots { get; init; } = Array.Empty<AlertLot>();
+
+        /// <summary>Resilience of each class and which classes are low and middle income, for the crime steps. Null when not read.</summary>
+        public CrimeClasses CrimeClasses { get; init; }
+
+        /// <summary>Which parts of the mod still match the game (version check). All on by default.</summary>
+        public CityAdvisor.src.Core.Robustness.ContractState Contract { get; set; } = CityAdvisor.src.Core.Robustness.ContractState.Ok;
+
+        /// <summary>Park lots (ServiceType.Park). They have no users or coverage, so they are not a category.</summary>
+        public IReadOnlyList<ParkSnapshot> Parks { get; init; } = Array.Empty<ParkSnapshot>();
 
         /// <summary>Lots with homes in the city (built or not). Zero when unknown.</summary>
         public int ResidentialLots { get; init; }

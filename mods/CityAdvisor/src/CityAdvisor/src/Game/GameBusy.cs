@@ -23,15 +23,59 @@ namespace CityAdvisor.src.Game
             }
         }
 
-        /// <summary>A right click on the map (not on a panel) clears the selection. Escape goes through
-        /// SGModAPI.EscapeHandlers (see CityAdvisorMod.ConsumeEscape), so the game does not also open its menu.</summary>
+        /// <summary>
+        /// A right click on the map (not on a panel) clears the selection. It uses the game's own secondary click
+        /// (SGInput.GetSecondaryClick: on release, not after a drag of more than 8 px, with the key the player chose), so a
+        /// right drag to move the camera keeps the selection. If that call fails, the plain mouse button is used (never both).
+        /// Escape goes through SGModAPI.EscapeHandlers (see CityAdvisorMod.ConsumeEscape), so the game does not also open its menu.
+        /// </summary>
         public static bool ClearRequested()
+        {
+            bool overUi;
+            try
+            {
+                overUi = Raycaster.overUI;
+            }
+            catch (Exception)
+            {
+                overUi = UnityEngine.EventSystems.EventSystem.current != null
+                    && UnityEngine.EventSystems.EventSystem.current.IsPointerOverGameObject();
+            }
+
+            try
+            {
+                return SGInput._.GetSecondaryClick() && !overUi;
+            }
+            catch (Exception)
+            {
+                try
+                {
+                    return Input.GetMouseButtonDown(1) && !overUi;
+                }
+                catch (Exception)
+                {
+                    return false;
+                }
+            }
+        }
+
+        /// <summary>
+        /// True when the only thing open is one of the game's build tools (road, service, zone...): no menu, window, loading
+        /// screen, confirmation, tool of another mod, or hidden interface. The plan pin stays on the map in this state.
+        /// </summary>
+        public static bool ToolOnly()
         {
             try
             {
-                bool overUi = UnityEngine.EventSystems.EventSystem.current != null
-                    && UnityEngine.EventSystems.EventSystem.current.IsPointerOverGameObject();
-                return Input.GetMouseButtonDown(1) && !overUi;
+                ToolManager tools = ToolManager._;
+                if (tools == null || tools.openMainTool == null || tools.overlayOpen)
+                {
+                    return false;
+                }
+
+                return !(ConsoleOpen() || ModsWindowOpen() || BudgetOpen() || StatsOpen() || EscMenuOpen() == "true"
+                    || DataMenuOpen() == "true" || LoadingScreenOpen() || ConfirmationOpen())
+                    && SGModAPI.ActiveTool == null && !GameUiHidden();
             }
             catch (Exception)
             {

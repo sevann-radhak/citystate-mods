@@ -43,6 +43,12 @@ namespace CityAdvisor.src.UI
         public static readonly Color ChipWarning = Hex("#E8892B");
         public static readonly Color ChipCritical = Hex("#A8231B");
 
+        /// <summary>The red of the count badges: white on this red is 5.6:1 (WCAG AA asks 4.5:1). It does not change with the severity.</summary>
+        public static readonly Color BadgeRed = Hex("#C62828");
+
+        /// <summary>The ring around a badge.</summary>
+        public static readonly Color BadgeRing = Hex("#FFFFFF");
+
         /// <summary>Chip colour of a level, and the colour of its text (dark on yellow and orange).</summary>
         public static Color ChipOf(Severity level)
         {
@@ -69,6 +75,12 @@ namespace CityAdvisor.src.UI
         public static readonly Color Blue = new(0.35f, 0.6f, 1f);
 
         /// <summary>Red and gold of the game's status colours on the map. The fixed colours are the fallback.</summary>
+        /// <summary>Map colours of the alerts in the "all city alerts" focus (not severity colours).</summary>
+        public static readonly Color[] AlertColours =
+        {
+            Hex("#2F80ED"), Hex("#9B51E0"), Hex("#00A99D"), Hex("#E84393"), Hex("#F2994A"), Hex("#C9A227"),
+        };
+
         public static Color MapRed => ColorManager._ != null ? ColorManager._.lightRedSG : Red;
         public static Color MapGold => ColorManager._ != null ? ColorManager._.lightGoldSG : Gold;
 

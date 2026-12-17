@@ -1,5 +1,6 @@
 using CityAdvisor.src.Core.Advising;
 using CityAdvisor.src.Core.Analysis;
+using CityAdvisor.src.Core.City;
 using CityAdvisor.src.Core.Coverage;
 using CityAdvisor.src.Core.Domain;
 using System;
@@ -17,13 +18,17 @@ namespace CityAdvisor.src.Core.Localization
         private readonly ProblemTexts problems;
         private readonly Func<CoverageService, string> nameOf;
         private readonly Func<float, string> money;
+        private readonly Func<string, string> gameText;
 
         /// <param name="text">Formatter with the current language.</param>
         /// <param name="problems">Texts of the building problems, and the building names.</param>
         /// <param name="nameOf">The game's name of a service, e.g. "Elementary School".</param>
         /// <param name="money">The game's money text of a value. Null: the whole number with grouping.</param>
-        public AdviceTexts(TextFormatter text, ProblemTexts problems, Func<CoverageService, string> nameOf, Func<float, string> money = null)
+        /// <param name="gameText">The game's text of a localization key (its own language). Null: the key itself.</param>
+        public AdviceTexts(TextFormatter text, ProblemTexts problems, Func<CoverageService, string> nameOf, Func<float, string> money = null,
+            Func<string, string> gameText = null)
         {
+            this.gameText = gameText;
             this.money = money ?? (v => Rounding.Whole(v).ToString("N0", text.Culture));
             this.text = text ?? throw new ArgumentNullException(nameof(text));
             this.problems = problems ?? throw new ArgumentNullException(nameof(problems));
@@ -42,13 +47,100 @@ namespace CityAdvisor.src.Core.Localization
 
         public string Fix(Advice advice)
         {
-            return advice.Group != null ? problems.Fix(advice.Group) : Get(advice.FixKey, advice);
+            // A relief plan replaces the group's generic fix with the new building to build.
+            return advice.Group != null && advice.Plan?.Relief == null ? problems.Fix(advice.Group) : Get(advice.FixKey, advice);
         }
 
         /// <summary>The line that comes before the fix. Empty when there is none.</summary>
         public string Note(Advice advice)
         {
             return advice.NoteKey == null ? string.Empty : Get(advice.NoteKey, advice);
+        }
+
+        /// <summary>
+        /// The money of a card that spends: price and how it is paid, the monthly cost with the balance before and after, and
+        /// the months the cash lasts when the balance turns negative. Empty when the card spends nothing.
+        /// </summary>
+        public string Money(Advice advice)
+        {
+            SpendCheck s = advice.Spend;
+            if (s == null)
+            {
+                return string.Empty;
+            }
+
+            var parts = new List<string>();
+            PaymentCheck pay = s.Pay;
+            if (pay != null)
+            {
+                switch (pay.Verdict)
+                {
+                    case PayVerdict.Cash:
+                        parts.Add(text.Get(TextKeys.MoneyCash, money((float)pay.Price)));
+                        break;
+                    case PayVerdict.Loan:
+                        parts.Add(text.Get(TextKeys.MoneyLoan, money((float)pay.Price), money((float)pay.LoanAmount),
+                            pay.DebtToGdpAfter.HasValue ? Rounding.Whole((float)pay.DebtToGdpAfter.Value).ToString() : "\u2014"));
+                        break;
+                    default:
+                        parts.Add(text.Get(TextKeys.MoneyNo, money((float)pay.Price), money((float)pay.Missing)));
+                        break;
+                }
+            }
+
+            parts.Add(text.Get(TextKeys.MoneyMonthly, money((float)(s.Monthly + (pay?.LoanMonthly ?? 0.0))), money((float)s.FlowNow), money((float)s.FlowAfter)));
+            if (s.MonthsAfter.HasValue)
+            {
+                parts.Add(text.Get(TextKeys.MoneyMonthsAfter, s.MonthsAfter.Value));
+            }
+            return string.Join(" ", parts);
+        }
+
+        /// <summary>A text reference with its arguments resolved (names, money, game texts).</summary>
+        public string Text(TextRef reference)
+        {
+            return (string)Name(reference);
+        }
+
+        /// <summary>The short name of a card on the map ("unsafe area"), or its title when it has none.</summary>
+        public string FocusName(Advice advice)
+        {
+            TextRef name = FocusNames.NameOf(advice, c => new TextRef(ProblemKeys.CategoryName(c)));
+            return name != null ? Text(name) : Title(advice);
+        }
+
+        /// <summary>The name of a card with its places on the map: "unsafe area (11)".</summary>
+        public string FocusItem(Advice advice)
+        {
+            return text.Get(TextKeys.FocusItem, FocusName(advice), FocusPlaces.PlacesOf(advice).Count);
+        }
+
+        /// <summary>What to do, for one action of "Do this".</summary>
+        public string Do(CoachAction action)
+        {
+            return Text(action.Do);
+        }
+
+        /// <summary>The effect of an action and its cost on one line: "Up to +4 wealth per home. · Free".</summary>
+        public string EffectAndCost(CoachAction action)
+        {
+            var parts = new List<string>();
+            if (action.Effect != null)
+            {
+                parts.Add(Text(action.Effect));
+            }
+            TextRef cost = GoalCoach.CostText(action.Cost);
+            if (cost != null)
+            {
+                parts.Add(Text(cost));
+            }
+            return string.Join(" \u00B7 ", parts);
+        }
+
+        /// <summary>The text of one step of a goal plan.</summary>
+        public string Text(CoachStep step)
+        {
+            return text.Get(step.Key, step.Args.Select(Name).ToArray());
         }
 
         private string Get(string key, Advice advice)
@@ -62,7 +154,9 @@ namespace CityAdvisor.src.Core.Localization
             {
                 CoverageService service => ServiceName(service),
                 MoneyArg amount => money(amount.Value),
+                GameTextRef game => gameText != null ? gameText(game.Key) : game.Key,
                 TextRef reference => text.Get(reference.Key, (reference.Args ?? new object[0]).Select(Name).ToArray()),
+                NumberedSteps steps => string.Concat(steps.Lines.Select((l, i) => (i + 1) + ". " + Name(l.Text) + (l.End != null ? Name(l.End) : string.Empty) + "\n")),
                 IReadOnlyList<TextRef> references => string.Join(" · ", references.Select(Name)),
                 BuildingReport building => problems.BuildingName(building),
                 IReadOnlyList<BuildingReport> buildings => string.Join(", ", buildings.Take(MaxNames).Select(problems.BuildingName))

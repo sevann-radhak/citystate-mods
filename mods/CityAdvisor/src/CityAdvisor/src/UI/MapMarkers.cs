@@ -38,6 +38,11 @@ namespace CityAdvisor.src.UI
         private readonly List<Marker> pool = new();
         private GameObject host;
         private RectTransform canvasRect;
+
+        // The plan pin has its own canvas, without a GraphicRaycaster, so the clicks go to the game: it stays on the map while a
+        // game build tool is open and the rest of the mod is hidden.
+        private GameObject planHost;
+        private RectTransform planRect;
         private TMPro.TMP_FontAsset font;
         private Action<int> onClick;
         private Func<Category, Sprite> iconOf;
@@ -92,8 +97,23 @@ namespace CityAdvisor.src.UI
             onClick = clickHandler;
             iconOf = iconLookup;
             nativeOf = nativeLookup;
-            host = new GameObject("City Advisor Overlay", typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
-            Canvas canvas = host.GetComponent<Canvas>();
+            host = NewCanvas("City Advisor Overlay", true);
+            canvasRect = (RectTransform)host.transform;
+            planHost = NewCanvas("City Advisor Plan Pin", false);
+            planRect = (RectTransform)planHost.transform;
+            font = SGModUIResources._?.label.font;
+            CreateSuggestion();
+            CreateHover();
+            CreateBuildingTip();
+            CreateFocusLabel();
+        }
+
+        private static GameObject NewCanvas(string name, bool raycaster)
+        {
+            GameObject go = raycaster
+                ? new GameObject(name, typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster))
+                : new GameObject(name, typeof(Canvas), typeof(CanvasScaler));
+            Canvas canvas = go.GetComponent<Canvas>();
             canvas.renderMode = RenderMode.ScreenSpaceOverlay;
             // Same layer as the game's own building icons: every window of the game and of the mod draws above them.
             Canvas alert = MainInterface._?.alertCanvas;
@@ -106,16 +126,11 @@ namespace CityAdvisor.src.UI
             {
                 canvas.sortingOrder = -10;
             }
-            CanvasScaler scaler = host.GetComponent<CanvasScaler>();
+            CanvasScaler scaler = go.GetComponent<CanvasScaler>();
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution = new Vector2(3840f, 2160f);
             scaler.matchWidthOrHeight = 0.5f;
-            canvasRect = (RectTransform)host.transform;
-            font = SGModUIResources._?.label.font;
-            CreateSuggestion();
-            CreateHover();
-            CreateBuildingTip();
-            CreateFocusLabel();
+            return go;
         }
 
         // The building hover card: a short text on what the building has (state, cause, fix). The mod draws it itself:
@@ -387,7 +402,13 @@ namespace CityAdvisor.src.UI
                 UnityEngine.Object.Destroy(host);
             }
 
+            if (planHost != null)
+            {
+                UnityEngine.Object.Destroy(planHost);
+            }
+
             host = null;
+            planHost = null;
             pool.Clear();
             activeCount = 0;
             focusPool.Clear();
@@ -443,6 +464,12 @@ namespace CityAdvisor.src.UI
             host?.SetActive(!hidden);
         }
 
+        /// <summary>Hides or shows the plan pin on its own canvas (it stays while a game build tool is open).</summary>
+        public void SetPlanHidden(bool hidden)
+        {
+            planHost?.SetActive(!hidden);
+        }
+
         /// <summary>The panel's rectangle in canvas space, or null when no panel is open.</summary>
         internal Rect? PanelArea(RectTransform panel)
         {
@@ -482,17 +509,25 @@ namespace CityAdvisor.src.UI
                 return;
             }
 
+            bool hostOn = host.activeInHierarchy;
             Rect rect = canvasRect.rect;
-            Rect? under = PanelArea(panel);
+            Rect? under = hostOn ? PanelArea(panel) : null;
             float phase = Mathf.Repeat(Time.time, PulseSeconds) / PulseSeconds;
-            ProjectFocus(cam, rect, under, phase);
-
-            if (suggestOn)
+            if (hostOn)
             {
+                ProjectFocus(cam, rect, under, phase);
+            }
+
+            if (suggestOn && planHost != null && planHost.activeInHierarchy)
+            {
+                // The pin has its own canvas: it is placed also while the rest of the overlay is hidden for a game tool.
+                Rect planArea = planRect.rect;
                 Vector3 at = new(suggestAt.x, suggestAt.y + 30f, suggestAt.z);
                 Vector3 screenAt = cam.WorldToScreenPoint(at);
                 Vector2 localAt = default;
-                bool shown = screenAt.z > 0f && ToCanvas(screenAt, out localAt) && InsideCanvas(localAt, rect)
+                bool shown = screenAt.z > 0f
+                    && RectTransformUtility.ScreenPointToLocalPointInRectangle(planRect, new Vector2(screenAt.x, screenAt.y), null, out localAt)
+                    && InsideCanvas(localAt, planArea)
                     && !(under.HasValue && Covered(localAt, under.Value));
                 if (suggestRoot.gameObject.activeSelf != shown)
                 {
@@ -502,6 +537,11 @@ namespace CityAdvisor.src.UI
                 {
                     suggestRoot.anchoredPosition = localAt;
                 }
+            }
+
+            if (!hostOn)
+            {
+                return;
             }
 
             bool mouseIn = ToCanvas(Input.mousePosition, out Vector2 mouse);
@@ -572,7 +612,7 @@ namespace CityAdvisor.src.UI
         private void CreateSuggestion()
         {
             GameObject go = new("SF Suggestion", typeof(RectTransform));
-            go.transform.SetParent(canvasRect, false);
+            go.transform.SetParent(planRect, false);
             suggestRoot = (RectTransform)go.transform;
             Center(suggestRoot, 0f, 0f, 140f, 140f);
             suggestOuter = Img(suggestRoot, UiSprites.Ring, Color.white, 140f, 140f);

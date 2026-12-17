@@ -27,6 +27,30 @@ namespace CityAdvisor.src.UI
         /// <summary>The cards of all the advisors, from the last scan.</summary>
         IReadOnlyList<Advice> Advice { get; }
 
+        /// <summary>The id of the card whose homes are the only layer on the map (focus mode). Null when not in focus.</summary>
+        string FocusedCard { get; }
+
+        /// <summary>Leaves the focus mode: the map is as it was before.</summary>
+        void ExitFocus();
+
+        /// <summary>True while the map shows the homes of all the city alerts (focus "all").</summary>
+        bool FocusIsAll { get; }
+
+        /// <summary>Number of homes drawn in the focus "all".</summary>
+        int FocusAllCount { get; }
+
+        /// <summary>The homes of all the city alerts, one colour per alert; a second call goes back to the normal map.</summary>
+        void FocusAllAlerts();
+
+        /// <summary>What the goal plans of the City mode read, from the last scan. Null before the first scan.</summary>
+        CityAdvisor.src.Core.City.CoachInputs CoachInputs { get; }
+
+        /// <summary>Which parts of the mod match the game (version check). A part that is off is not drawn.</summary>
+        CityAdvisor.src.Core.Robustness.ContractState Contract { get; }
+
+        /// <summary>The short names of the keys the player set: markers (F6 by default) and panel (F9 by default).</summary>
+        (string Markers, string Panel) KeyLabels { get; }
+
         /// <summary>A notice for the panel header, e.g. the old mod folder. Null when there is none.</summary>
         string Notice { get; }
 

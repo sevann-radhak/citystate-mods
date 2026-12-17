@@ -253,16 +253,17 @@ namespace CityAdvisor.Tests
         }
 
         [Theory]
-        [InlineData(1, AdviceKeys.FixWait)]
-        [InlineData(5, AdviceKeys.FixExpand)]
-        public void NoBuildingIsProposedWhenAnAlertWouldStay(int maxFloors, string fix)
+        [InlineData(1)]
+        [InlineData(5)]
+        public void AnAlertThatWasAlreadyThereDoesNotBlockTheNewBuilding(int maxFloors)
         {
-            // Two full towns 10 km apart: one new building helps one of them, the other one stays overloaded.
+            // Two full towns 10 km apart: one new building helps one of them. The other one was overloaded before,
+            // and keeps its alert whatever we build (G-06): only the alerts the new building creates count.
             Advice a = Card(City(), Lots(10, 30f, 1, 200f).Concat(Lots(10, 30f, 2, 10200f)),
                 Building(1, 300f, 100f, maxFloors: maxFloors), Building(2, 300f, 100f, x: 10000f, maxFloors: maxFloors));
 
-            Assert.Equal(fix, a.FixKey);
-            Assert.Null(a.Plan);
+            Assert.Contains(a.FixKey, new[] { AdviceKeys.FixBuild, AdviceKeys.FixReplace });   // A small full building beside the site is replaced
+            Assert.NotNull(a.Plan);
         }
 
         [Fact]

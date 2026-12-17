@@ -191,7 +191,7 @@ namespace CityAdvisor.Tests
             var texts = new ProblemTexts(new TextFormatter(new TestData.DictionarySource(LocFiles.Load("English.json"))));
             ProblemGroup group = ProblemGrouper.FleetGroup(new List<BuildingReport>(), Fleet(12, 10));
             Assert.Equal("Bus lines need more buses than the depots have", texts.Title(group));
-            Assert.Equal("Lines need 12 buses; the depots have 10 (120 %).", texts.Cause(group));
+            Assert.Equal("Lines need 12 buses; the depots have 10 (120%).", texts.Cause(group));
             Assert.Equal("Build another bus depot or shorten the lines.", texts.Fix(group));
         }
 

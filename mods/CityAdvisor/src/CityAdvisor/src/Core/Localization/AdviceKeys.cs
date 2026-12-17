@@ -37,6 +37,11 @@ namespace CityAdvisor.src.Core.Localization
         // SPEC v8.5: {3} the small building to replace, {7} blocks of the new one
         public const string FixReplace = Prefix + "fix.replace";
         public const string FixWait = Prefix + "fix.wait";
+        // Relief of full buildings at their maximum size. Fix: {0} service, {1} places, {2} blocks.
+        // Note: {3} users that move, {4} the building they leave, {5} its usage before (%), {6} after (%), {7} lots covered
+        // beyond 400 m, {8} average distance before (m), {9} after (m).
+        public const string FixRelief = Prefix + "fix.relief";
+        public const string NoteRelief = Prefix + "note.relief";
         public const string NoteStaffFirst = Prefix + "note.staffFirst";
 
         // SPEC v8.5: {0} capacity to add to a network (consumption × 1.15 − capacity)

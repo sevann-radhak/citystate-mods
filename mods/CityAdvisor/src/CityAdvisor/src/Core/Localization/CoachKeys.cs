@@ -1,0 +1,98 @@
+using System.Collections.Generic;
+
+namespace CityAdvisor.src.Core.Localization
+{
+    /// <summary>Keys of the plan steps of a goal of the next star (GoalCoach). Every value lives in Loc/&lt;Language&gt;.json.</summary>
+    public static class CoachKeys
+    {
+        private const string Prefix = "cityadvisor.coach.";
+
+        // {0} the loss per month, {1} the balance after
+        public const string TaxCost = Prefix + "tax.cost";
+
+        // {0} points that can be lowered now, {1} the cost of one point per month
+        public const string TaxPoints = Prefix + "tax.points";
+
+        // {0} monthly cost of the oversized buildings
+        public const string TaxSources = Prefix + "tax.sources";
+
+        // {0} months that the cash and the automatic loan last after the cut
+        public const string TaxMonths = Prefix + "tax.months";
+
+        // {0} monthly debt payment, {1} the payment rate in percent, {2} monthly interest of the debt
+        public const string TaxDebtPay = Prefix + "tax.debtPay";
+
+        // {0} wealth that each point less adds to a home
+        public const string TaxWealth = Prefix + "tax.wealth";
+
+        // {0} homes ready, {1} their average wealth, {2} the wealth they need
+        public const string ClassReady = Prefix + "class.ready";
+        public const string ClassProductivity = Prefix + "class.productivity";
+        public const string ClassHealth = Prefix + "class.health";
+        public const string ClassCommute = Prefix + "class.commute";
+        public const string ClassTax = Prefix + "class.tax";
+        public const string EduFull = Prefix + "edu.full";
+        public const string EduUniversity = Prefix + "edu.university";
+        public const string EduQuality = Prefix + "edu.quality";
+        public const string EduSlow = Prefix + "edu.slow";
+        public const string SchoolsMix = Prefix + "schools.mix";
+        public const string DebtMonths = Prefix + "debt.months";
+        public const string DebtRate = Prefix + "debt.rate";
+        public const string HealthCause = Prefix + "health.cause";
+        public const string Part = Prefix + "part";
+        public const string Jobs = Prefix + "jobs";
+        public const string Pop = Prefix + "pop";
+
+
+        // The "Do this" list of a goal plan (GoalCoach.Actions)
+        public const string CostFree = Prefix + "cost.free";
+        public const string CostMonthly = Prefix + "cost.monthly";
+        public const string CostOnce = Prefix + "cost.once";
+        public const string CostTaxes = Prefix + "cost.taxes";
+        public const string CostTaxesPerPoint = Prefix + "cost.taxesPerPoint";
+        public const string CostMonthlyPerPoint = Prefix + "cost.monthlyPerPoint";
+        public const string CostProps = Prefix + "cost.props";
+        public const string DoCutWaste = Prefix + "do.cutWaste";
+        public const string EffectCutWaste = Prefix + "effect.cutWaste";
+        public const string DoDebtRateDown = Prefix + "do.debtRateDown";
+        public const string EffectDebtRateDown = Prefix + "effect.debtRateDown";
+        public const string DoTaxTo = Prefix + "do.taxTo";
+        public const string EffectGoalDone = Prefix + "effect.goalDone";
+        public const string DoTaxPoints = Prefix + "do.taxPoints";
+        public const string EffectWealthPerPoint = Prefix + "effect.wealthPerPoint";
+        public const string DoEducation = Prefix + "do.education";
+        public const string DoHealthCard = Prefix + "do.healthCard";
+        public const string DoCommute = Prefix + "do.commute";
+        public const string DoTaxOne = Prefix + "do.taxOne";
+        public const string EffectWealth = Prefix + "effect.wealth";
+        public const string DoExpandSchools = Prefix + "do.expandSchools";
+        public const string DoNewSchool = Prefix + "do.newSchool";
+        public const string EffectSchoolQuality = Prefix + "effect.schoolQuality";
+        public const string DoUniversity = Prefix + "do.university";
+        public const string EffectUniversity = Prefix + "effect.university";
+        public const string DoMixHomes = Prefix + "do.mixHomes";
+        public const string DoDebtRateUp = Prefix + "do.debtRateUp";
+        public const string EffectDebtSooner = Prefix + "effect.debtSooner";
+        public const string DoHospital = Prefix + "do.hospital";
+        public const string DoHospitalFund = Prefix + "do.hospitalFund";
+        public const string DoNature = Prefix + "do.nature";
+        public const string DoPollution = Prefix + "do.pollution";
+        public const string EffectHealth = Prefix + "effect.health";
+        public const string DoShops = Prefix + "do.shops";
+        public const string DoTraffic = Prefix + "do.traffic";
+        public const string DoUtility = Prefix + "do.utility";
+        public const string DoCrimeCard = Prefix + "do.crimeCard";
+        public const string DoHomesForJobs = Prefix + "do.homesForJobs";
+        public const string DoJobs = Prefix + "do.jobs";
+        public const string DoHomes = Prefix + "do.homes";
+        public const string EffectPart = Prefix + "effect.part";
+
+        /// <summary>Every key of this class, for the localization tests.</summary>
+        public static IEnumerable<string> Keys => new[]
+        {
+            TaxCost, TaxPoints, TaxSources, TaxMonths, TaxDebtPay, TaxWealth, ClassReady, ClassProductivity, ClassHealth, ClassCommute, ClassTax,
+            CostFree, CostMonthly, CostOnce, CostTaxes, CostTaxesPerPoint, CostMonthlyPerPoint, CostProps, DoCutWaste, EffectCutWaste, DoDebtRateDown, EffectDebtRateDown, DoTaxTo, EffectGoalDone, DoTaxPoints, EffectWealthPerPoint, DoEducation, DoHealthCard, DoCommute, DoTaxOne, EffectWealth, DoExpandSchools, DoNewSchool, EffectSchoolQuality, DoUniversity, EffectUniversity, DoMixHomes, DoDebtRateUp, EffectDebtSooner, DoHospital, DoHospitalFund, DoNature, DoPollution, EffectHealth, DoShops, DoTraffic, DoUtility, DoCrimeCard, DoHomesForJobs, DoJobs, DoHomes, EffectPart,
+            EduFull, EduUniversity, EduQuality, EduSlow, SchoolsMix, DebtMonths, DebtRate, HealthCause, Part, Jobs, Pop,
+        };
+    }
+}

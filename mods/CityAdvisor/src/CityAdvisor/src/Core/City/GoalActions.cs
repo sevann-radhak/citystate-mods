@@ -1,0 +1,414 @@
+using CityAdvisor.src.Core.Advising;
+using CityAdvisor.src.Core.Analysis;
+using CityAdvisor.src.Core.Domain;
+using CityAdvisor.src.Core.Localization;
+using CityAdvisor.src.Core.Outcomes;
+using CityAdvisor.src.Core.Planning;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+namespace CityAdvisor.src.Core.City
+{
+    /// <summary>How an action of a goal plan is paid. Never invented: a cost is known only from a card or from the game's taxes.</summary>
+    public enum CoachCostKind
+    {
+        None,
+        Free,
+        Monthly,
+        Once,
+        Taxes,
+        TaxesPerPoint,
+        MonthlyPerPoint,
+        Props,
+    }
+
+    /// <summary>The cost of an action: <see cref="Amount"/> (price, loss or monthly) and, for a one-time cost, the <see cref="Monthly"/> that follows.</summary>
+    public sealed record CoachCost(CoachCostKind Kind, double Amount = 0, double Monthly = 0);
+
+    /// <summary>One thing to do for a goal: what to do, what it gives and what it costs.</summary>
+    public sealed record CoachAction(TextRef Do, TextRef Effect, CoachCost Cost);
+
+    /// <summary>"Do this": the actions of the plan of a goal, the same decisions as <see cref="GoalCoach.Plan"/> but as things to do.</summary>
+    public static partial class GoalCoach
+    {
+        public const int MaxActions = 4;
+
+        private static readonly CoachCost NoCost = new(CoachCostKind.None);
+        private static readonly CoachCost FreeCost = new(CoachCostKind.Free);
+
+        public static IReadOnlyList<CoachAction> Actions(MilestoneGoalView goal, CoachInputs input)
+        {
+            if (goal == null || goal.Met || input == null || goal.LabelKey == null)
+            {
+                return Array.Empty<CoachAction>();
+            }
+
+            var list = new List<CoachAction>();
+            switch (goal.LabelKey)
+            {
+                case "ms_taxes10":
+                    TaxActions(list, goal, input);
+                    break;
+                case "ms_middle":
+                    ClassActions(list, input.Economy?.Low, input, TaxClass.LowIncome, TextKeys.CityTaxLowIncome);
+                    break;
+                case "ms_upper5":
+                case "ms_upper20":
+                    ClassActions(list, input.Economy?.Middle, input, TaxClass.MiddleIncome, TextKeys.CityTaxMiddleIncome);
+                    break;
+                case "ms_education60":
+                case "ms_education90":
+                    EducationActions(list, input);
+                    break;
+                case "ms_schools":
+                    SchoolActions(list, input);
+                    break;
+                case "ms_debt":
+                    DebtActions(list, goal, input);
+                    break;
+                case "ms_health50":
+                    HealthActions(list, input);
+                    break;
+                case "ms_qol70":
+                case "ms_qol90":
+                case "ms_rank":
+                    PulseActions(list, input, 14, 3);
+                    break;
+                case "ms_traffic":
+                case "ms_utilities":
+                    PulseActions(list, input, 26, 3);
+                    break;
+                case "ms_unemployment":
+                    PulseActions(list, input, 33, 3);
+                    Add(list, new TextRef(CoachKeys.DoJobs), null, FreeCost);
+                    break;
+                default:
+                    if (goal.LabelKey.StartsWith("ms_pop", StringComparison.Ordinal))
+                    {
+                        PulseActions(list, input, 14, 3);
+                        if (input.Economy != null && input.Economy.ResidentialDemand > 0f)
+                        {
+                            Add(list, new TextRef(CoachKeys.DoHomes), null, FreeCost);
+                        }
+                    }
+                    break;
+            }
+            return list.Take(MaxActions).ToList();
+        }
+
+        /// <summary>Adds an action. A second action with the same text is dropped (the first wins).</summary>
+        private static void Add(List<CoachAction> list, TextRef doText, TextRef effect, CoachCost cost)
+        {
+            if (!list.Any(a => a.Do.Key == doText.Key))
+            {
+                list.Add(new CoachAction(doText, effect, cost ?? NoCost));
+            }
+        }
+
+        /// <summary>The cost of the first card of a category that spends money: its price and its monthly cost. None without one.</summary>
+        public static CoachCost CostOf(IReadOnlyList<Advice> cards, Category category)
+        {
+            Advice card = cards?.FirstOrDefault(a => a.Category == category && !a.AnyCategory && a.Spend != null);
+            return card?.Spend == null
+                ? NoCost
+                : new CoachCost(CoachCostKind.Once, card.Spend.Pay?.Price ?? 0.0, card.Spend.Monthly);
+        }
+
+        // ---- Residential taxes at the goal ----
+
+        private static void TaxActions(List<CoachAction> list, MilestoneGoalView goal, CoachInputs input)
+        {
+            FinanceSnapshot f = input.Finance;
+            if (f == null)
+            {
+                return;
+            }
+
+            List<TaxLine> over = f.Taxes
+                .Where(t => t.Class is TaxClass.LowIncome or TaxClass.MiddleIncome or TaxClass.HighIncome && t.Rate > goal.Target && t.Rate > 0f)
+                .ToList();
+            if (over.Count == 0)
+            {
+                return;
+            }
+
+            float perPoint = over.Sum(t => t.Income / t.Rate);
+            float loss = over.Sum(t => t.Income * (t.Rate - goal.Target) / t.Rate);
+            float flow = (float)f.MonthlyCashFlow;
+            bool negative = flow - loss < 0f;
+
+            if (negative)
+            {
+                float oversized = OversizedCost(input.Report);
+                if (oversized > 0f)
+                {
+                    Add(list, new TextRef(CoachKeys.DoCutWaste), new TextRef(CoachKeys.EffectCutWaste, new MoneyArg(oversized)), FreeCost);
+                }
+                if (f.DebtRepaymentRate >= 1)
+                {
+                    Add(list, new TextRef(CoachKeys.DoDebtRateDown), new TextRef(CoachKeys.EffectDebtRateDown, new MoneyArg((float)f.DebtPayment)), FreeCost);
+                }
+            }
+
+            if (!negative)
+            {
+                Add(list, new TextRef(CoachKeys.DoTaxTo, Rounding.Whole(goal.Target)), new TextRef(CoachKeys.EffectGoalDone), new CoachCost(CoachCostKind.Taxes, loss));
+                return;
+            }
+
+            int points = perPoint > 0f && flow > 0f ? (int)Math.Floor(flow / perPoint) : 0;
+            if (points >= 1)
+            {
+                ClassStats low = input.Economy?.Low;
+                TextRef effect = low == null
+                    ? null
+                    : new TextRef(CoachKeys.EffectWealthPerPoint, Round1(0.7f * (0.6f * 100f / 45f) * low.AvgProductivity / 100f));
+                Add(list, new TextRef(CoachKeys.DoTaxPoints, points), effect, new CoachCost(CoachCostKind.TaxesPerPoint, perPoint));
+            }
+        }
+
+        // ---- Middle and high income classes ----
+
+        private static void ClassActions(List<CoachAction> list, ClassStats s, CoachInputs input, TaxClass taxClass, string className)
+        {
+            if (s == null || s.Lots <= 0)
+            {
+                return;
+            }
+
+            foreach ((float points, Brake kind, CoachStep _) in Brakes(s))
+            {
+                TextRef effect = new(CoachKeys.EffectWealth, Rounding.Whole(points));
+                switch (kind)
+                {
+                    case Brake.Productivity:
+                        Add(list, new TextRef(CoachKeys.DoEducation), effect, CostOf(input.Cards, Category.Education));
+                        break;
+                    case Brake.Health:
+                        Add(list, new TextRef(CoachKeys.DoHealthCard), effect, CostOf(input.Cards, Category.Health));
+                        break;
+                    case Brake.Commute:
+                        Add(list, new TextRef(CoachKeys.DoCommute), effect, NoCost);
+                        break;
+                    default:
+                        double one = FinanceMath.TaxPerPoint(input.Finance, taxClass);
+                        Add(list, new TextRef(CoachKeys.DoTaxOne, new TextRef(className)), effect,
+                            one > 0.0 ? new CoachCost(CoachCostKind.TaxesPerPoint, one) : NoCost);
+                        break;
+                }
+            }
+        }
+
+        // ---- Education and schools ----
+
+        private static void EducationActions(List<CoachAction> list, CoachInputs input)
+        {
+            CityEconomy e = input.Economy;
+            if (e == null)
+            {
+                return;
+            }
+
+            TextRef quality = new(CoachKeys.EffectSchoolQuality);
+            List<BuildingReport> full = ReportsOf(input.Report, e.Schools.Where(s => s.Usage > 1f).Select(s => s.Lot));
+            List<BuildingReport> expandable = full.Where(b => b.Snapshot.CanExpand && GameRules.ExpandIsSafe(b.Snapshot) && b.Snapshot.ExpandCapacity > b.Snapshot.ExpectedCapacity).ToList();
+            if (expandable.Count > 0)
+            {
+                double price = expandable.Sum(b => (double)b.Snapshot.ExpandPrice);
+                double monthly = expandable.Sum(b => b.Snapshot.ExpectedCapacity > 0f
+                    ? (double)b.Snapshot.MonthlyCost * (b.Snapshot.ExpandCapacity - b.Snapshot.ExpectedCapacity) / b.Snapshot.ExpectedCapacity
+                    : 0.0);
+                Add(list, new TextRef(CoachKeys.DoExpandSchools, expandable), quality, new CoachCost(CoachCostKind.Once, price, monthly));
+            }
+            if (full.Count > expandable.Count)
+            {
+                Add(list, new TextRef(CoachKeys.DoNewSchool), quality, CostOf(input.Cards, Category.Education));
+            }
+            if (e.NoUniversityShare > 20f)
+            {
+                Add(list, new TextRef(CoachKeys.DoUniversity), new TextRef(CoachKeys.EffectUniversity, Rounding.Whole(e.NoUniversityShare)), CostOf(input.Cards, Category.Education));
+            }
+        }
+
+        private static void SchoolActions(List<CoachAction> list, CoachInputs input)
+        {
+            CityEconomy e = input.Economy;
+            if (e == null)
+            {
+                return;
+            }
+
+            List<SchoolStats> low = e.Schools.Where(s => s.SocioEconomic < 40f).ToList();
+            List<BuildingReport> reports = ReportsOf(input.Report, low.Select(s => s.Lot));
+            if (low.Count > 0 && reports.Count > 0)
+            {
+                Add(list, new TextRef(CoachKeys.DoMixHomes, reports), new TextRef(CoachKeys.EffectSchoolQuality), FreeCost);
+            }
+        }
+
+        // ---- Debt, health and the pulse ----
+
+        private static void DebtActions(List<CoachAction> list, MilestoneGoalView goal, CoachInputs input)
+        {
+            FinanceSnapshot f = input.Finance;
+            double? ratio = f?.DebtToGdp;
+            if (f == null || !ratio.HasValue || ratio.Value <= goal.Target)
+            {
+                return;
+            }
+
+            if (f.DebtTotal / 100.0 < f.MonthlyCashFlow)
+            {
+                Add(list, new TextRef(CoachKeys.DoDebtRateUp), new TextRef(CoachKeys.EffectDebtSooner),
+                    new CoachCost(CoachCostKind.MonthlyPerPoint, f.DebtTotal / 100.0));
+            }
+        }
+
+        private static void HealthActions(List<CoachAction> list, CoachInputs input)
+        {
+            if (input.Report?.Health == null)
+            {
+                return;
+            }
+
+            foreach (CausePoints cause in input.Report.Health.Causes.Take(2))
+            {
+                TextRef effect = new(CoachKeys.EffectHealth, cause.Points);
+                switch (cause.Cause)
+                {
+                    case HealthCause.NoHospital:
+                    case HealthCause.LongTrip:
+                        Add(list, new TextRef(CoachKeys.DoHospital), effect, CostOf(input.Cards, Category.Health));
+                        break;
+                    case HealthCause.WeakHospital:
+                        Add(list, new TextRef(CoachKeys.DoHospitalFund), effect, FundingCost(input.Report));
+                        break;
+                    case HealthCause.LowNature:
+                        Add(list, new TextRef(CoachKeys.DoNature), effect, new CoachCost(CoachCostKind.Props));
+                        break;
+                    default:
+                        Add(list, new TextRef(CoachKeys.DoPollution), effect, NoCost);
+                        break;
+                }
+            }
+        }
+
+        /// <summary>What it costs each month to fund the hospitals under 100 % to 100 % (the game's cost grows with the budget).</summary>
+        private static CoachCost FundingCost(CityReport report)
+        {
+            double sum = report.Buildings
+                .Where(b => b.Snapshot.Category == Category.Health && !b.Snapshot.IsFleet && b.Snapshot.FundingPercent > 0f && b.Snapshot.FundingPercent < Thresholds100)
+                .Sum(b => (double)b.Snapshot.MonthlyCost * (Thresholds100 - b.Snapshot.FundingPercent) / b.Snapshot.FundingPercent);
+            return sum > 0.0 ? new CoachCost(CoachCostKind.Monthly, sum) : NoCost;
+        }
+
+        private const float Thresholds100 = 100f;
+
+        /// <summary>The weakest parts of a pulse indicator, as things to do. A part with no known action is skipped.</summary>
+        private static void PulseActions(List<CoachAction> list, CoachInputs input, int variable, int count)
+        {
+            PulseIndicator indicator = input.Pulse?.Indicators.FirstOrDefault(i => i.Variable == variable);
+            if (indicator == null)
+            {
+                return;
+            }
+
+            foreach (PulsePart part in indicator.Parts.Take(count))
+            {
+                TextRef effect = new(CoachKeys.EffectPart, new GameTextRef(part.Key), Rounding.Whole(part.Value));
+                switch (part.Key)
+                {
+                    case "nat":
+                    case "environ":
+                        Add(list, new TextRef(CoachKeys.DoNature), effect, new CoachCost(CoachCostKind.Props));
+                        break;
+                    case "healthlvl":
+                    case "hospcomm":
+                        Add(list, new TextRef(CoachKeys.DoHospital), effect, CostOf(input.Cards, Category.Health));
+                        break;
+                    case "rby":
+                        Add(list, new TextRef(CoachKeys.DoShops), effect, FreeCost);
+                        break;
+                    case "cspeed":
+                    case "trafficflow":
+                        Add(list, new TextRef(CoachKeys.DoTraffic), effect, NoCost);
+                        break;
+                    case "pow":
+                        UtilityAction(list, input, Category.Energy, effect);
+                        break;
+                    case "wat":
+                        UtilityAction(list, input, Category.Water, effect);
+                        break;
+                    case "sanit":
+                        UtilityAction(list, input, Category.Waste, effect);
+                        break;
+                    case "sec":
+                        Add(list, new TextRef(CoachKeys.DoCrimeCard), effect, CostOf(input.Cards, Category.Security));
+                        break;
+                    case "labsup":
+                    case "wrkp":
+                        Add(list, new TextRef(CoachKeys.DoHomesForJobs), effect, FreeCost);
+                        break;
+                    case "txbonus":
+                        BusinessTaxAction(list, input, effect);
+                        break;
+                    case "airpollu":
+                    case "noipollu":
+                        Add(list, new TextRef(CoachKeys.DoPollution), effect, NoCost);
+                        break;
+                }
+            }
+        }
+
+        private static void UtilityAction(List<CoachAction> list, CoachInputs input, Category category, TextRef effect)
+        {
+            Add(list, new TextRef(CoachKeys.DoUtility, new TextRef(ProblemKeys.CategoryName(category))), effect, CostOf(input.Cards, category));
+        }
+
+        /// <summary>Business tax bonus: lower the business class with the highest rate by 1 point.</summary>
+        private static void BusinessTaxAction(List<CoachAction> list, CoachInputs input, TextRef effect)
+        {
+            TaxLine top = input.Finance?.Taxes
+                .Where(t => t.Class >= TaxClass.BasicRetail && t.Rate > 0f)
+                .OrderByDescending(t => t.Rate)
+                .FirstOrDefault();
+            if (top == null)
+            {
+                return;
+            }
+
+            Add(list, new TextRef(CoachKeys.DoTaxOne, new TextRef(BusinessClassKey(top.Class))), effect,
+                new CoachCost(CoachCostKind.TaxesPerPoint, top.Income / top.Rate));
+        }
+
+        private static string BusinessClassKey(TaxClass c)
+        {
+            return c switch
+            {
+                TaxClass.BasicRetail => TextKeys.CityTaxBasicRetail,
+                TaxClass.AdvancedRetail => TextKeys.CityTaxAdvancedRetail,
+                TaxClass.BasicOffice => TextKeys.CityTaxBasicOffice,
+                TaxClass.AdvancedOffice => TextKeys.CityTaxAdvancedOffice,
+                TaxClass.BasicIndustry => TextKeys.CityTaxBasicIndustry,
+                _ => TextKeys.CityTaxAdvancedIndustry,
+            };
+        }
+
+        /// <summary>The cost of an action as a text, or null when it has none to show ("Free" is a text).</summary>
+        public static TextRef CostText(CoachCost cost)
+        {
+            return cost.Kind switch
+            {
+                CoachCostKind.Free => new TextRef(CoachKeys.CostFree),
+                CoachCostKind.Monthly => new TextRef(CoachKeys.CostMonthly, new MoneyArg((float)cost.Amount)),
+                CoachCostKind.Once => new TextRef(CoachKeys.CostOnce, new MoneyArg((float)cost.Amount), new MoneyArg((float)cost.Monthly)),
+                CoachCostKind.Taxes => new TextRef(CoachKeys.CostTaxes, new MoneyArg((float)cost.Amount)),
+                CoachCostKind.TaxesPerPoint => new TextRef(CoachKeys.CostTaxesPerPoint, new MoneyArg((float)cost.Amount)),
+                CoachCostKind.MonthlyPerPoint => new TextRef(CoachKeys.CostMonthlyPerPoint, new MoneyArg((float)cost.Amount)),
+                CoachCostKind.Props => new TextRef(CoachKeys.CostProps),
+                _ => null,
+            };
+        }
+    }
+}

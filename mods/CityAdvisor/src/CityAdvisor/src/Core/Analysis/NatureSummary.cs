@@ -7,8 +7,8 @@ using System.Linq;
 namespace CityAdvisor.src.Core.Analysis
 {
     /// <summary>
-    /// Nature of one home lot: the game's realtime.parksNature, 0 to 100 (LotUtils). The game has no park buildings:
-    /// trees, flowers, decorations and fences near the lot raise it. Health target + (nature - 50) x 0.2.
+    /// Nature of one home lot: the game's realtime.parksNature, 0 to 100 (LotUtils). It samples the Environment map:
+    /// vegetation, water, and the trees, flowers, decorations and fences near the lot raise it. Health target + (nature - 50) x 0.2.
     /// </summary>
     public sealed record NatureLot(int LotIndex, float Residents, float Nature, float X, float Y, float Z);
 

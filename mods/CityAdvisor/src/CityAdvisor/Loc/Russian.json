@@ -14,7 +14,7 @@
     },
     {
       "key": "cityadvisor.panel.footer",
-      "text": "F6 метки · F9 панель · Нажмите на здание, чтобы выбрать его"
+      "text": "{0} маркеры · {1} панель · Нажмите на здание, чтобы выбрать его"
     },
     {
       "key": "cityadvisor.panel.showingAll",
@@ -66,7 +66,7 @@
     },
     {
       "key": "cityadvisor.detail.network",
-      "text": "Сеть на {0} %"
+      "text": "Сеть на {0}%"
     },
     {
       "key": "cityadvisor.action.view",
@@ -90,7 +90,7 @@
     },
     {
       "key": "cityadvisor.action.showHomesTooltip",
-      "text": "Выбирает фильтр Здоровье и отмечает дома на карте: красный критично, янтарный предупреждение, жёлтый под наблюдением. Камера переходит к ним."
+      "text": "Показывает на карте только эти дома: красный — критично, оранжевый — предупреждение, жёлтый — следить. Нажмите ещё раз, клавишу {0} или X на панели карты, чтобы увидеть всё."
     },
     {
       "key": "cityadvisor.map.affectedHome",
@@ -102,11 +102,11 @@
     },
     {
       "key": "cityadvisor.card.usage",
-      "text": "загрузка {0} %"
+      "text": "загрузка {0}%"
     },
     {
       "key": "cityadvisor.card.network",
-      "text": "сеть {0} %"
+      "text": "сеть {0}%"
     },
     {
       "key": "cityadvisor.card.critical",
@@ -122,7 +122,7 @@
     },
     {
       "key": "cityadvisor.value.ratio",
-      "text": "{0} / {1} ({2} %)"
+      "text": "{0} / {1} ({2}%)"
     },
     {
       "key": "cityadvisor.value.workers",
@@ -162,7 +162,7 @@
     },
     {
       "key": "cityadvisor.settings.markers",
-      "text": "Показывать метки (F6)"
+      "text": "Показывать маркеры ({0})"
     },
     {
       "key": "cityadvisor.settings.labels",
@@ -186,7 +186,7 @@
     },
     {
       "key": "cityadvisor.fix.fundingSuffix",
-      "text": "Увеличьте финансирование (сейчас {0} %)."
+      "text": "Повысьте финансирование (сейчас {0}%, около +{1}/мес.)."
     },
     {
       "key": "cityadvisor.category.education",
@@ -310,7 +310,7 @@
     },
     {
       "key": "cityadvisor.problem.network.title",
-      "text": "Сеть «{0}»: {1} %"
+      "text": "Сеть «{0}»: {1}%"
     },
     {
       "key": "cityadvisor.cause.underConstruction",
@@ -326,7 +326,7 @@
     },
     {
       "key": "cityadvisor.cause.abandoned",
-      "text": "Здание не работает."
+      "text": "Игра закрыла это здание. Частые причины: нет электричества, воды, улицы или спроса, либо низкая стоимость земли."
     },
     {
       "key": "cityadvisor.cause.bankrupt",
@@ -350,7 +350,7 @@
     },
     {
       "key": "cityadvisor.cause.overCapacity",
-      "text": "{0} пользователей на {1} мест ({2} %)."
+      "text": "{0} пользователей на {1} мест ({2}%)."
     },
     {
       "key": "cityadvisor.cause.nearlyFull",
@@ -358,7 +358,7 @@
     },
     {
       "key": "cityadvisor.cause.fewWorkers",
-      "text": "Занято {0} из {1} мест."
+      "text": "Занято рабочих мест: {0} из {1}. Если заняты все: {2} мест на {3} пользователей."
     },
     {
       "key": "cityadvisor.cause.networkOverloaded",
@@ -378,7 +378,7 @@
     },
     {
       "key": "cityadvisor.fix.noRoad",
-      "text": "Работники и посетители не могут добраться до этого участка."
+      "text": "Подключите этот участок к улице сети дорог."
     },
     {
       "key": "cityadvisor.fix.flooded",
@@ -390,7 +390,7 @@
     },
     {
       "key": "cityadvisor.fix.noWorkers",
-      "text": "Рядом мало безработных: зонируйте больше жилья или улучшите транспорт."
+      "text": "Мало людей могут занять эти места. Разметьте рядом жильё или поставьте рядом автобусную линию. Не используйте РАСШИРИТЬ."
     },
     {
       "key": "cityadvisor.fix.nearlyFull",
@@ -398,7 +398,7 @@
     },
     {
       "key": "cityadvisor.fix.fewWorkers",
-      "text": "Зонируйте больше жилья рядом."
+      "text": "Сначала заполните рабочие места: разметьте рядом жильё или поставьте рядом автобусную линию. Не используйте РАСШИРИТЬ."
     },
     {
       "key": "cityadvisor.fix.networkEnergy",
@@ -450,15 +450,15 @@
     },
     {
       "key": "cityadvisor.trend.falling",
-      "text": "{0} %/мес."
+      "text": "{0}%/мес."
     },
     {
       "key": "cityadvisor.trend.rising",
-      "text": "{0} %/мес. · заполнится через ~{1} мес."
+      "text": "{0}%/мес. · заполнится через примерно {1} мес."
     },
     {
       "key": "cityadvisor.trend.risingNow",
-      "text": "{0} %/мес. · уже заполнено"
+      "text": "{0}%/мес. · уже заполнено"
     },
     {
       "key": "cityadvisor.insight.expensive",
@@ -474,7 +474,7 @@
     },
     {
       "key": "cityadvisor.card.fullIn",
-      "text": "первое заполнится через ~{0} мес."
+      "text": "первое заполнится через примерно {0} мес."
     },
     {
       "key": "cityadvisor.panel.monthlyCost",
@@ -562,7 +562,7 @@
     },
     {
       "key": "cityadvisor.config.textSizeValue",
-      "text": "Размер текста: {0} %"
+      "text": "Размер текста: {0}%"
     },
     {
       "key": "cityadvisor.config.textSizeReset",
@@ -574,7 +574,7 @@
     },
     {
       "key": "cityadvisor.rings.strength",
-      "text": "Сила колец: {0} %"
+      "text": "Сила колец: {0}%"
     },
     {
       "key": "cityadvisor.settings.ringStrength",
@@ -585,12 +585,8 @@
       "text": "Показано: {0} · {1}"
     },
     {
-      "key": "cityadvisor.panel.doFirst",
-      "text": "Сначала: {0}"
-    },
-    {
       "key": "cityadvisor.marker.tooltip",
-      "text": "{0} · {1} % · {2}. {3}"
+      "text": "{0} · {1}% · {2}. {3}"
     },
     {
       "key": "cityadvisor.marker.level.critical",
@@ -622,7 +618,7 @@
     },
     {
       "key": "cityadvisor.plan.why",
-      "text": "Почему здесь: покрывает {0} из {1} участков без «{2}» в радиусе 400 м ({3} %)."
+      "text": "Почему здесь: покрывает {0} из {1} участков без «{2}» в радиусе 400 м ({3}%)."
     },
     {
       "key": "cityadvisor.plan.distance",
@@ -634,7 +630,7 @@
     },
     {
       "key": "cityadvisor.plan.cost",
-      "text": "Стоимость: около {0} в месяц (+{1} % от расходов на службы)."
+      "text": "Стоимость: около {0} в месяц (+{1}% от расходов на службы)."
     },
     {
       "key": "cityadvisor.chip.count",
@@ -738,7 +734,7 @@
     },
     {
       "key": "cityadvisor.plan.whyFull",
-      "text": "Почему здесь: в 400 м от {0} из {1} участков без места в «{2}» ({3} %)."
+      "text": "Почему здесь: в 400 м от {0} из {1} участков без места в «{2}» ({3}%)."
     },
     {
       "key": "cityadvisor.plan.cashFlow",
@@ -758,7 +754,7 @@
     },
     {
       "key": "cityadvisor.panel.keepFilterTooltip",
-      "text": "F6 показывает только этот фильтр, даже при закрытой панели. Здесь его можно изменить или снять."
+      "text": "{0} показывает только этот фильтр, даже при закрытой панели. Изменить или убрать его можно здесь в любой момент."
     },
     {
       "key": "cityadvisor.panel.staff",
@@ -810,7 +806,7 @@
     },
     {
       "key": "cityadvisor.card.natureBelow",
-      "text": "{0} % жителей ниже 50"
+      "text": "{0}% жителей ниже 50"
     },
     {
       "key": "cityadvisor.status.busFleetShort",
@@ -822,7 +818,7 @@
     },
     {
       "key": "cityadvisor.cause.busFleetShort",
-      "text": "Линиям нужно {0} автобусов; в депо {1} ({2} %)."
+      "text": "Линиям нужно {0} автобусов; в депо {1} ({2}%)."
     },
     {
       "key": "cityadvisor.fix.busFleetShort",
@@ -854,11 +850,11 @@
     },
     {
       "key": "cityadvisor.cause.lowNature",
-      "text": "Природа у домов: в среднем {0} из 100; {1} % жителей живут ниже 50."
+      "text": "Природа у домов: в среднем {0} из 100; {1}% жителей живут ниже 50."
     },
     {
       "key": "cityadvisor.fix.lowNature",
-      "text": "Ставьте деревья, цветы или декор рядом с домами: каждый объект помогает только своей зоне. Здоровье растёт до +10."
+      "text": "Поставьте деревья, цветы, декор или заборы рядом с домами. Здоровье растёт от −10 при природе 0 до +10 при природе 100."
     },
     {
       "key": "cityadvisor.detail.busesFree",
@@ -874,7 +870,7 @@
     },
     {
       "key": "cityadvisor.card.natureHelp",
-      "text": "Природа — это деревья, цветы, декор и заборы у домов. Каждый объект помогает лишь в нескольких метрах.\nСлой игры: Окружающая среда."
+      "text": "Природа — это деревья на земле, вода, а также деревья, цветы, декор и заборы, которые вы ставите. Игра смешивает их в своей карте окружающей среды. Здания парков помогают предметами вокруг них.\nСлой игры: Окружающая среда."
     },
     {
       "key": "cityadvisor.map.natureTooltip",
@@ -970,7 +966,7 @@
     },
     {
       "key": "cityadvisor.cause.gettingFull",
-      "text": "Занято {0} из {1} мест ({2} %)."
+      "text": "Занято {0} из {1} мест ({2}%)."
     },
     {
       "key": "cityadvisor.fix.gettingFull",
@@ -978,7 +974,7 @@
     },
     {
       "key": "cityadvisor.cause.networkWatch",
-      "text": "Сеть использует более 80 % мощности. Запланируйте новую мощность сейчас."
+      "text": "Сеть использует более 80% мощности. Запланируйте новую мощность сейчас."
     },
     {
       "key": "cityadvisor.status.busFleetTight",
@@ -986,11 +982,11 @@
     },
     {
       "key": "cityadvisor.problem.busFleetTight.title",
-      "text": "Линии используют {0} % автобусов"
+      "text": "Линии используют {0}% автобусов"
     },
     {
       "key": "cityadvisor.cause.busFleetTight",
-      "text": "Линиям нужно {0} автобусов; в депо {1} ({2} %)."
+      "text": "Линиям нужно {0} автобусов; в депо {1} ({2}%)."
     },
     {
       "key": "cityadvisor.fix.busFleetTight",
@@ -1090,7 +1086,7 @@
     },
     {
       "key": "cityadvisor.health.fix.pollution",
-      "text": "Уберите промышленность и оживлённые улицы от этих домов. Деревья дают природу, а не чистый воздух."
+      "text": "Уберите промышленность и оживлённые дороги подальше от этих домов. Деревья и декор добавляют природу; загрязнение они не убирают."
     },
     {
       "key": "cityadvisor.gameAlert.title",
@@ -1330,7 +1326,7 @@
     },
     {
       "key": "cityadvisor.advice.note.networkNeed",
-      "text": "Добавьте около {0} мощности (потребление × 1,15 - мощность)."
+      "text": "Постройте ещё примерно {0} мощности: на 15% больше, чем город использует сейчас."
     },
     {
       "key": "cityadvisor.advice.networksFirst.title",
@@ -1414,7 +1410,7 @@
     },
     {
       "key": "cityadvisor.card.percent",
-      "text": "{0} %"
+      "text": "{0}%"
     },
     {
       "key": "cityadvisor.card.destination",
@@ -1470,15 +1466,11 @@
     },
     {
       "key": "cityadvisor.panel.icons",
-      "text": "Показать/Скрыть (F6)"
+      "text": "Показать/скрыть ({0})"
     },
     {
       "key": "cityadvisor.panel.iconsTooltip",
-      "text": "Показать или скрыть значки на карте (F6)"
-    },
-    {
-      "key": "cityadvisor.panel.headerBuildings",
-      "text": "Здания {0}"
+      "text": "Показать или скрыть значки на карте ({0})"
     },
     {
       "key": "cityadvisor.panel.headerCritical",
@@ -1534,7 +1526,7 @@
     },
     {
       "key": "cityadvisor.welcome.s2.body",
-      "text": "Нажмите на плавающий значок City Advisor или нажмите F9. Каждая карточка службы показывает уровень: Норма (зелёный), Наблюдать (жёлтый), Внимание (оранжевый) или Критично (красный)."
+      "text": "Нажмите на плавающий значок City Advisor или клавишу {0}. Каждая карточка услуги показывает уровень: OK (зелёный), Следить (жёлтый), Предупреждение (оранжевый) или Критично (красный)."
     },
     {
       "key": "cityadvisor.welcome.s3.title",
@@ -1550,7 +1542,7 @@
     },
     {
       "key": "cityadvisor.welcome.s4.body",
-      "text": "Нажмите F6, чтобы показать метки. Нажмите на карточку службы, чтобы отфильтровать карту: зоны обслуживания, автобусные линии, природа, дома под угрозой и служебные машины, за которыми можно следить."
+      "text": "Нажмите {0}, чтобы показать маркеры. Нажмите на карточку услуги, чтобы отфильтровать карту: зоны обслуживания, автобусные линии, природа, дома в зоне риска и служебный транспорт, за которым можно следить."
     },
     {
       "key": "cityadvisor.welcome.s5.title",
@@ -1570,7 +1562,7 @@
     },
     {
       "key": "cityadvisor.cause.full",
-      "text": "{0} пользователей на {1} мест ({2} %)."
+      "text": "{0} пользователей на {1} мест ({2}%)."
     },
     {
       "key": "cityadvisor.problem.full.title",
@@ -1602,7 +1594,7 @@
     },
     {
       "key": "cityadvisor.cause.networkExpenses",
-      "text": "Сеть использует лишь {0} % своей мощности. Игра отмечает эти здания как потраченные впустую деньги."
+      "text": "Сеть использует лишь {0}% своей мощности. Игра отмечает эти здания как потраченные впустую деньги."
     },
     {
       "key": "cityadvisor.problem.networkExpenses.title",
@@ -1630,7 +1622,7 @@
     },
     {
       "key": "cityadvisor.fix.expandGain",
-      "text": "РАСШИРИТЬ даёт +{0} мест за {1}."
+      "text": "РАСШИРИТЬ даёт +{0} мест за {1} (около +{2}/мес.)."
     },
     {
       "key": "cityadvisor.fix.expandNoCash",
@@ -1642,7 +1634,7 @@
     },
     {
       "key": "cityadvisor.problem.groupFullest",
-      "text": "Всего: {0} пользователей на {1} мест ({2} %). Самое заполненное: {3} ({4} %)."
+      "text": "Всего: {0} пользователей на {1} мест ({2}%). Самое заполненное: {3} ({4}%)."
     },
     {
       "key": "cityadvisor.detail.level",
@@ -1658,11 +1650,7 @@
     },
     {
       "key": "cityadvisor.help.overFull",
-      "text": "Игра не оставляет ни один дом без этой услуги. Выше 100 % здание обслуживает всех, но качество падает. При 200 % качество равно 0. Используйте РАСШИРИТЬ или постройте ещё одно здание."
-    },
-    {
-      "key": "cityadvisor.gameAlert.fix.securityEducation",
-      "text": "Образование в этих домах — {2} из 100. Низкое образование повышает преступность. Постройте или улучшите школы рядом, а также полицейский участок."
+      "text": "Игра не оставляет дом без этой услуги. Выше 100% здание обслуживает всех пользователей, но качество падает. При 200% полиция и пожарные не дают качества; больницы и школы сохраняют немного. Используйте РАСШИРИТЬ или постройте ещё одно здание."
     },
     {
       "key": "cityadvisor.city.noData",
@@ -1734,7 +1722,7 @@
     },
     {
       "key": "cityadvisor.city.finance.debtValue",
-      "text": "{0} ({1} % ВВП)"
+      "text": "{0} ({1}% ВВП)"
     },
     {
       "key": "cityadvisor.city.finance.debtLimit",
@@ -1754,7 +1742,7 @@
     },
     {
       "key": "cityadvisor.city.finance.repaymentValue",
-      "text": "{0} в месяц ({1} %)"
+      "text": "{0} в месяц ({1}%)"
     },
     {
       "key": "cityadvisor.city.finance.interest",
@@ -1770,7 +1758,7 @@
     },
     {
       "key": "cityadvisor.city.finance.inflationValue",
-      "text": "{0} % ({1} в месяц)"
+      "text": "{0}% ({1} в месяц)"
     },
     {
       "key": "cityadvisor.city.finance.spending",
@@ -1786,7 +1774,7 @@
     },
     {
       "key": "cityadvisor.city.tax.value",
-      "text": "{0} %: {1} в месяц"
+      "text": "{0}%: {1} в месяц"
     },
     {
       "key": "cityadvisor.city.tax.nobody",
@@ -1858,11 +1846,11 @@
     },
     {
       "key": "cityadvisor.finance.debt.title",
-      "text": "Высокий долг: {0} % от лимита"
+      "text": "Высокий долг: {0}% от лимита"
     },
     {
       "key": "cityadvisor.finance.debt.cause",
-      "text": "Долг {1} при лимите {2}. Игра показывает значок долга выше 50 %."
+      "text": "Долг {1} при лимите {2}. Игра показывает значок долга выше 50%."
     },
     {
       "key": "cityadvisor.finance.debt.fix",
@@ -1878,7 +1866,7 @@
     },
     {
       "key": "cityadvisor.plan.payLoan",
-      "text": "Вы можете оплатить это автоматическим кредитом: долг вырастет до {0} ({1} % ВВП)."
+      "text": "Можно заплатить автоматическим кредитом: долг вырастет до {0} ({1}% ВВП) и будет стоить ещё около {2}/мес."
     },
     {
       "key": "cityadvisor.plan.payNo",
@@ -1918,7 +1906,7 @@
     },
     {
       "key": "cityadvisor.legend.commute",
-      "text": "Поездки на работу: авто {0} % · автобус {1} % · пешком {2} %"
+      "text": "Поездки на работу: авто {0}% · автобус {1}% · пешком {2}%"
     },
     {
       "key": "cityadvisor.legend.showAll",
@@ -1946,7 +1934,7 @@
     },
     {
       "key": "cityadvisor.city.head.debt",
-      "text": "Долг {0} % ВВП"
+      "text": "Долг {0}% ВВП"
     },
     {
       "key": "cityadvisor.city.verdict.surplus",
@@ -1962,7 +1950,7 @@
     },
     {
       "key": "cityadvisor.city.taxCover",
-      "text": "Налоги покрывают {0} % расходов на службы."
+      "text": "Налоги покрывают {0}% расходов на службы."
     },
     {
       "key": "cityadvisor.city.pulse.productivityLabel",
@@ -1998,7 +1986,7 @@
     },
     {
       "key": "cityadvisor.help.city.tax",
-      "text": "<b>Налоговые доходы</b>\nЧто дома и предприятия платят каждый месяц. Каждый класс платит свою ставку со своей деятельности: при 15 % один пункт сверху даёт около 6,7 % больше дохода от этого класса.\nНо высокие налоги тормозят город: у семей меньше денег, а предприятия производят меньше."
+      "text": "<b>Налоговые доходы</b>\nЧто дома и предприятия платят каждый месяц. Каждый класс платит свою ставку со своей деятельности: при 15% один пункт сверху даёт около 6,7% больше дохода от этого класса.\nНо высокие налоги тормозят город: у семей меньше денег, а предприятия производят меньше."
     },
     {
       "key": "cityadvisor.help.city.costs",
@@ -2006,7 +1994,7 @@
     },
     {
       "key": "cityadvisor.help.city.debt",
-      "text": "<b>Долг</b>\nСколько город должен и как это соотносится с экономикой (ВВП). Каждый месяц вы возвращаете часть и платите проценты.\nЗелёный: меньше 30 % лимита долга. Янтарный: 30–50 %. Красный: больше половины лимита; здесь игра предупреждает. Стрелка: изменение за 12 месяцев."
+      "text": "<b>Долг</b>\nСколько город должен и как это соотносится с экономикой (ВВП). Каждый месяц вы возвращаете часть и платите проценты.\nЗелёный: меньше 30% лимита долга. Янтарный: 30–50%. Красный: больше половины лимита; здесь игра предупреждает. Стрелка: изменение за 12 месяцев."
     },
     {
       "key": "cityadvisor.help.city.limit",
@@ -2070,7 +2058,815 @@
     },
     {
       "key": "cityadvisor.help.pulse.bcondi",
-      "text": "<b>Деловой климат</b>\n60 % даёт низкие налоги и низкая инфляция. 40 % даёт достаточное число работников для рабочих мест предприятий.\nЕсли места пустуют, стройте дома для работников."
+      "text": "<b>Деловой климат</b>\n60% даёт низкие налоги и низкая инфляция. 40% даёт достаточное число работников для рабочих мест предприятий.\nЕсли места пустуют, стройте дома для работников."
+    },
+    {
+      "key": "cityadvisor.advice.fix.relief",
+      "text": "Постройте здание «{0}» минимум на {1} мест ({2} блоков) в отмеченном месте, рядом с домами заполненного здания."
+    },
+    {
+      "key": "cityadvisor.advice.note.relief",
+      "text": "Оно заберёт около {3} пользователей у: {4} ({5}% → {6}%). Покрывает {7} участков дальше 400 м. Среднее расстояние {8} → {9} м."
+    },
+    {
+      "key": "cityadvisor.plan.relief",
+      "text": "Почему здесь: у домов заполненного здания нет другого здания в радиусе 400 м. Новое здание будет загружено на {0}%."
+    },
+    {
+      "key": "cityadvisor.crime.title",
+      "text": "Небезопасный район: {0} зданий"
+    },
+    {
+      "key": "cityadvisor.crime.title.one",
+      "text": "1 небезопасное здание"
+    },
+    {
+      "key": "cityadvisor.crime.title.many",
+      "text": "{0} небезопасных зданий в {5} районах"
+    },
+    {
+      "key": "cityadvisor.crime.cause",
+      "text": "Безопасность {1}/100. Главная причина: {2}."
+    },
+    {
+      "key": "cityadvisor.crime.fix",
+      "text": "{3}Значение % показывает, насколько каждый шаг снижает здесь преступность."
+    },
+    {
+      "key": "cityadvisor.crime.step.wait",
+      "text": "Подождите: образование растёт само с {0} до {1}"
+    },
+    {
+      "key": "cityadvisor.card.atRisk",
+      "text": "{0} зданий под угрозой"
+    },
+    {
+      "key": "cityadvisor.card.atRisk.one",
+      "text": "1 здание под угрозой"
+    },
+    {
+      "key": "cityadvisor.city.security.title",
+      "text": "Безопасность"
+    },
+    {
+      "key": "cityadvisor.city.security.total",
+      "text": "{0} зданий с низкой безопасностью, {1} под наблюдением."
+    },
+    {
+      "key": "cityadvisor.city.goal.plan",
+      "text": "План"
+    },
+    {
+      "key": "cityadvisor.coach.tax.cost",
+      "text": "Снижение жилых налогов до 10% стоит {0}/мес. Баланс после: {1}/мес."
+    },
+    {
+      "key": "cityadvisor.coach.tax.points",
+      "text": "Снижайте на 1 пункт в месяц. Сейчас можно снизить на {0} пунктов без отрицательного баланса ({1}/мес за пункт)."
+    },
+    {
+      "key": "cityadvisor.coach.tax.sources",
+      "text": "Сначала найдите деньги: здания с пометкой «Лишнее» стоят {0}/мес."
+    },
+    {
+      "key": "cityadvisor.coach.tax.wealth",
+      "text": "Каждый пункт снижения добавляет примерно {0} достатка каждому дому: это помогает цели среднего класса."
+    },
+    {
+      "key": "cityadvisor.coach.class.ready",
+      "text": "{0} домов уже имеют достаток выше {2}: они переходят в следующий класс, когда позволяют стоимость земли и спрос. Сейчас в среднем: {1}."
+    },
+    {
+      "key": "cityadvisor.coach.class.productivity",
+      "text": "Низкая оплата: средняя производительность их рабочих мест {0}. Работа с образованными работниками платит больше."
+    },
+    {
+      "key": "cityadvisor.coach.class.health",
+      "text": "Расходы на здоровье отнимают {0} пунктов достатка. Лучшее здоровье их снижает."
+    },
+    {
+      "key": "cityadvisor.coach.class.commute",
+      "text": "{0}% жителей едут на работу дольше 400 с (потеряно пунктов: {1}). Разместите работу и транспорт рядом с ними."
+    },
+    {
+      "key": "cityadvisor.coach.class.tax",
+      "text": "Жилые налоги выше 18% отнимают достаток."
+    },
+    {
+      "key": "cityadvisor.coach.edu.full",
+      "text": "Заполненные школы теряют качество: {0}."
+    },
+    {
+      "key": "cityadvisor.coach.edu.university",
+      "text": "У {0}% домов нет университета: их образование останавливается на 80."
+    },
+    {
+      "key": "cityadvisor.coach.edu.quality",
+      "text": "Самое низкое качество школы: {0} ({1}). Качество растёт при смешанном социальном составе и полном бюджете."
+    },
+    {
+      "key": "cityadvisor.coach.edu.slow",
+      "text": "Образование меняется медленно: каждое обновление закрывает 10% разрыва."
+    },
+    {
+      "key": "cityadvisor.coach.schools.mix",
+      "text": "Школы с малым социальным разнообразием: {0} (самое низкое {1}). Стройте жильё для средних и высоких доходов рядом с ними."
+    },
+    {
+      "key": "cityadvisor.coach.debt.months",
+      "text": "При {1}% в месяц долг достигнет 50% ВВП примерно через {0} мес."
+    },
+    {
+      "key": "cityadvisor.coach.debt.rate",
+      "text": "Ваш баланс позволяет более высокую ставку погашения долга."
+    },
+    {
+      "key": "cityadvisor.coach.health.cause",
+      "text": "{0}: потеряно пунктов здоровья: {1}."
+    },
+    {
+      "key": "cityadvisor.coach.part",
+      "text": "Улучшите «{0}»: сейчас {1} из 100."
+    },
+    {
+      "key": "cityadvisor.coach.jobs",
+      "text": "Безработица {0}%. Спрос на работу: {1}. Выделите зоны офисов, магазинов или промышленности."
+    },
+    {
+      "key": "cityadvisor.coach.pop",
+      "text": "Жилой спрос: {0}. Выделите жилые зоны там, где есть работа и услуги."
+    },
+    {
+      "key": "cityadvisor.crime.why.newHomes",
+      "text": "новые дома, образование {0}"
+    },
+    {
+      "key": "cityadvisor.crime.why.schools",
+      "text": "школы дают мало образования"
+    },
+    {
+      "key": "cityadvisor.crime.why.police",
+      "text": "полиция перегружена или с малым бюджетом"
+    },
+    {
+      "key": "cityadvisor.crime.why.lowClass",
+      "text": "много домов с низким доходом"
+    },
+    {
+      "key": "cityadvisor.crime.why.dense",
+      "text": "много людей в немногих зданиях"
+    },
+    {
+      "key": "cityadvisor.crime.cut",
+      "text": " → примерно на {0}% меньше преступности"
+    },
+    {
+      "key": "cityadvisor.crime.step.schoolRoom",
+      "text": "Освободите места в: {0} ({1}%): расширьте её или постройте ещё одну рядом"
+    },
+    {
+      "key": "cityadvisor.crime.step.schoolBudget",
+      "text": "Бюджет: {0} до 100% (сейчас {1}%)"
+    },
+    {
+      "key": "cityadvisor.crime.step.newElementary",
+      "text": "Постройте начальную школу в отмеченном месте (План)"
+    },
+    {
+      "key": "cityadvisor.crime.step.newHighSchool",
+      "text": "Постройте старшую школу в отмеченном месте (План)"
+    },
+    {
+      "key": "cityadvisor.crime.step.policeBudget",
+      "text": "Бюджет: {0} до 100% (сейчас {1}%)"
+    },
+    {
+      "key": "cityadvisor.crime.step.policeRoom",
+      "text": "{0} загружен на {1}%: постройте полицейский участок в отмеченном месте (План)"
+    },
+    {
+      "key": "cityadvisor.crime.step.newPolice",
+      "text": "Постройте полицейский участок в отмеченном месте (План)"
+    },
+    {
+      "key": "cityadvisor.crime.step.middleClass",
+      "text": "Помогите этим домам подняться до среднего класса ({0}% людей здесь с низким доходом)"
+    },
+    {
+      "key": "cityadvisor.crime.step.none",
+      "text": "Ни одно действие само по себе мало поможет: держите школы со свободными местами и полицию ниже 100%."
+    },
+    {
+      "key": "cityadvisor.crime.note.dense",
+      "text": "{0} даёт {1}% преступности здесь ({2} человек): не уплотняйте застройку здесь."
+    },
+    {
+      "key": "cityadvisor.crime.note.policeOk",
+      "text": "Полиция: уже на максимуме."
+    },
+    {
+      "key": "cityadvisor.crime.note",
+      "text": "{6}"
+    },
+    {
+      "key": "cityadvisor.crime.oneBuilding",
+      "text": "Одно здание"
+    },
+    {
+      "key": "cityadvisor.help.crime",
+      "text": "<b>Преступность</b>\nКаждое здание создаёт преступность: больше людей, больше преступности. Низкое образование и дома с низким доходом создают больше.\nПолицейский участок с загрузкой ниже 100% и полным бюджетом убирает до 75%.\nНовые дома начинают с образованием 0. Оно растёт месяцами к тому, что дают школы.\nПеред строительством башен: школы со свободными местами, полиция ниже 100%, полные бюджеты."
+    },
+    {
+      "key": "cityadvisor.alert.jobs.title",
+      "text": "Безработица: игра отмечает домов — {0}"
+    },
+    {
+      "key": "cityadvisor.alert.jobs.title.one",
+      "text": "Безработица: игра отмечает 1 дом"
+    },
+    {
+      "key": "cityadvisor.alert.jobs.cause",
+      "text": "Безработица {1}%: {2} человек без работы и {3} свободных рабочих мест в компаниях."
+    },
+    {
+      "key": "cityadvisor.alert.jobs.fixZone",
+      "text": "Выделите зону примерно на {4} рабочих мест рядом с отмеченными домами. Компании просят землю: {5}."
+    },
+    {
+      "key": "cityadvisor.alert.jobs.fixTax",
+      "text": "Бизнесу не нужно больше земли. Снизьте налог: {5} (сейчас {6}%): каждый пункт вниз даёт около {7} рабочих мест и стоит около {8}/мес. налогов."
+    },
+    {
+      "key": "cityadvisor.alert.jobs.fixRoute",
+      "text": "Свободных рабочих мест хватает, но люди не добираются: проверьте улицы и маршруты от этих домов."
+    },
+    {
+      "key": "cityadvisor.alert.jobs.sector",
+      "text": "{0} +{1}"
+    },
+    {
+      "key": "cityadvisor.alert.sector.br",
+      "text": "базовая торговля"
+    },
+    {
+      "key": "cityadvisor.alert.sector.bo",
+      "text": "базовые офисы"
+    },
+    {
+      "key": "cityadvisor.alert.sector.bi",
+      "text": "базовая промышленность"
+    },
+    {
+      "key": "cityadvisor.alert.sector.ar",
+      "text": "продвинутая торговля"
+    },
+    {
+      "key": "cityadvisor.alert.sector.ao",
+      "text": "продвинутые офисы"
+    },
+    {
+      "key": "cityadvisor.alert.sector.ai",
+      "text": "продвинутая промышленность"
+    },
+    {
+      "key": "cityadvisor.alert.workers.title",
+      "text": "Нет работников: игра отмечает {0}"
+    },
+    {
+      "key": "cityadvisor.alert.workers.title.one",
+      "text": "Нет работников: игра отмечает 1"
+    },
+    {
+      "key": "cityadvisor.alert.workers.cause",
+      "text": "Им не хватает {1} работников. Спрос на жильё: {2}."
+    },
+    {
+      "key": "cityadvisor.alert.workers.fix",
+      "text": "Разметьте жильё рядом с этими зданиями. Общественному зданию также может понадобиться автобусная линия или улица."
+    },
+    {
+      "key": "cityadvisor.alert.workers.jobless",
+      "text": "{3} человек без работы: проверьте, что улицы их соединяют."
+    },
+    {
+      "key": "cityadvisor.alert.land.title",
+      "text": "Низкая стоимость земли: игра отмечает {0}"
+    },
+    {
+      "key": "cityadvisor.alert.land.title.one",
+      "text": "Низкая стоимость земли: игра отмечает 1"
+    },
+    {
+      "key": "cityadvisor.alert.land.cause",
+      "text": "Стоимость земли {1}; для её высоты нужно {2}. Ниже всего здесь: {3} {4}/100."
+    },
+    {
+      "key": "cityadvisor.alert.part.security",
+      "text": "безопасность"
+    },
+    {
+      "key": "cityadvisor.alert.part.air",
+      "text": "чистый воздух"
+    },
+    {
+      "key": "cityadvisor.alert.part.road",
+      "text": "улица"
+    },
+    {
+      "key": "cityadvisor.alert.land.fixSecurity",
+      "text": "Повысьте здесь безопасность (см. карточку преступности)."
+    },
+    {
+      "key": "cityadvisor.alert.land.fixAir",
+      "text": "Уберите отсюда промышленность и тяжёлый транспорт."
+    },
+    {
+      "key": "cityadvisor.alert.land.fixRoad",
+      "text": "Используйте более широкую улицу или с деревьями на тротуаре."
+    },
+    {
+      "key": "cityadvisor.alert.land.note",
+      "text": "Если стоимость не вырастет, игра бросит здание."
+    },
+    {
+      "key": "cityadvisor.alert.parking.title",
+      "text": "Нет парковки: игра отмечает {0}"
+    },
+    {
+      "key": "cityadvisor.alert.parking.title.one",
+      "text": "Нет парковки: игра отмечает 1"
+    },
+    {
+      "key": "cityadvisor.alert.parking.cause",
+      "text": "Парковка {1}/100: {2}% людей ездят на машине."
+    },
+    {
+      "key": "cityadvisor.alert.parking.fix",
+      "text": "Используйте улицы с парковкой на тротуаре или поставьте рядом автобусную линию: меньше машин."
+    },
+    {
+      "key": "cityadvisor.alert.access.title",
+      "text": "Нет доступа или маршрута: игра отмечает {0}"
+    },
+    {
+      "key": "cityadvisor.alert.access.title.one",
+      "text": "Нет доступа или маршрута: игра отмечает 1"
+    },
+    {
+      "key": "cityadvisor.alert.access.cause",
+      "text": "Без доступа к улице: {1} · без маршрута: {2}."
+    },
+    {
+      "key": "cityadvisor.alert.access.fix",
+      "text": "Соедините их улицу с дорожной сетью. Без маршрута люди не доберутся ни до работы, ни до услуг."
+    },
+    {
+      "key": "cityadvisor.alert.flood.title",
+      "text": "Наводнение: игра отмечает {0}"
+    },
+    {
+      "key": "cityadvisor.alert.flood.title.one",
+      "text": "Наводнение: игра отмечает 1"
+    },
+    {
+      "key": "cityadvisor.alert.flood.cause",
+      "text": "Земля здесь затапливается."
+    },
+    {
+      "key": "cityadvisor.alert.flood.fix",
+      "text": "Осушите район инструментом местности «Губка» или не стройте на низинах у воды."
+    },
+    {
+      "key": "cityadvisor.focus.bar",
+      "text": "На карте: {0}"
+    },
+    {
+      "key": "cityadvisor.problems.city",
+      "text": "Проблемы города ({0})"
+    },
+    {
+      "key": "cityadvisor.problems.services",
+      "text": "Общественные службы ({0})"
+    },
+    {
+      "key": "cityadvisor.card.first",
+      "text": "Сначала"
+    },
+    {
+      "key": "cityadvisor.panel.header.problems",
+      "text": "Проблемы {0}"
+    },
+    {
+      "key": "cityadvisor.mode.city.badge",
+      "text": "Проблемы города: {0}"
+    },
+    {
+      "key": "cityadvisor.city.alerts.title",
+      "text": "Оповещения города"
+    },
+    {
+      "key": "cityadvisor.city.alerts.none",
+      "text": "Сейчас нет оповещений города."
+    },
+    {
+      "key": "cityadvisor.city.alerts.show",
+      "text": "Карта"
+    },
+    {
+      "key": "cityadvisor.city.alerts.open",
+      "text": "Подробнее"
+    },
+    {
+      "key": "cityadvisor.action.cityGoal",
+      "text": "План во вкладке «Город»"
+    },
+    {
+      "key": "cityadvisor.focus.barAll",
+      "text": "На карте: все оповещения ({0})"
+    },
+    {
+      "key": "cityadvisor.focus.exit",
+      "text": "Вернуться к обычной карте"
+    },
+    {
+      "key": "cityadvisor.focus.cardOff",
+      "text": "Убрать с карты"
+    },
+    {
+      "key": "cityadvisor.mode.services.badge",
+      "text": "Проблем общественных служб: {0}"
+    },
+    {
+      "key": "cityadvisor.panel.header.help",
+      "text": "<b>Что считают числа</b>\nПроблем в этом списке: {0}, из них {1} города и {2} общественных служб. «Наблюдать» не считается.\nКнопки «Город» и «Службы» показывают своё число для всего города; кнопка мода показывает сумму. С фильтром список показывает только фильтр."
+    },
+    {
+      "key": "cityadvisor.toolbar.tooltipCount",
+      "text": "City Advisor: проблем {0} (город {1}, общественные службы {2})"
+    },
+    {
+      "key": "cityadvisor.money.cash",
+      "text": "Стоит около {0}: вы платите из кассы."
+    },
+    {
+      "key": "cityadvisor.money.loan",
+      "text": "Стоит около {0}: вы платите автоматическим кредитом {1} (долг {2}% ВВП)."
+    },
+    {
+      "key": "cityadvisor.money.no",
+      "text": "Стоит около {0}: сейчас вы не можете заплатить (не хватает {1})."
+    },
+    {
+      "key": "cityadvisor.money.monthly",
+      "text": "+{0}/мес.: баланс {1} → {2}/мес."
+    },
+    {
+      "key": "cityadvisor.money.monthsAfter",
+      "text": "Касса и автоматический кредит продержатся около {0} мес."
+    },
+    {
+      "key": "cityadvisor.money.first",
+      "text": "Сначала деньги: касса и кредит продержатся около {0} мес. Что стоит денег, может подождать: начните с бесплатных шагов."
+    },
+    {
+      "key": "cityadvisor.card.noMoney",
+      "text": "Нет денег"
+    },
+    {
+      "key": "cityadvisor.card.moneyRisk",
+      "text": "Риск для кассы"
+    },
+    {
+      "key": "cityadvisor.fix.expandLoan",
+      "text": "Вы платите автоматическим кредитом."
+    },
+    {
+      "key": "cityadvisor.crime.step.schoolBudgetCost",
+      "text": "Бюджет {0} до 100% (сейчас {1}%, около +{2}/мес.)"
+    },
+    {
+      "key": "cityadvisor.crime.step.policeBudgetCost",
+      "text": "Бюджет {0} до 100% (сейчас {1}%, около +{2}/мес.)"
+    },
+    {
+      "key": "cityadvisor.coach.tax.months",
+      "text": "При таком балансе касса и автоматический кредит продержатся около {0} мес."
+    },
+    {
+      "key": "cityadvisor.coach.tax.debtPay",
+      "text": "Выплата долга ({1}%) забирает {0}/мес. При 0% эти деньги остаются, но долг не уменьшается, а его проценты ({2}/мес.) остаются."
+    },
+    {
+      "key": "cityadvisor.finance.negative.fixDebt",
+      "text": "Налоги покрывают службы. Потеря — это выплата долга ({2}) и его проценты ({3}). Она кончится, когда долг будет выплачен; сейчас помогает меньшая ставка выплаты в бюджете."
+    },
+    {
+      "key": "cityadvisor.city.verdict.parts",
+      "text": "Из чего складывается баланс: налоги минус службы {0} · выплата долга {1} · проценты {2} · инфляция {3} · фонд {4}"
+    },
+    {
+      "key": "cityadvisor.city.head.popTip",
+      "text": "Жители: {0} за последние 30 дней (то же число, что на шкале игры)."
+    },
+    {
+      "key": "cityadvisor.city.head.popTip12",
+      "text": "За 12 месяцев: {0}."
+    },
+    {
+      "key": "cityadvisor.city.trendN",
+      "text": "{0} за {1} мес."
+    },
+    {
+      "key": "cityadvisor.help.city.trendNote",
+      "text": "Стрелка сравнивает с данными {0} мес. назад. Игра не хранит историю денег, поэтому мод сохраняет по одному числу в месяц для этого города (с первого месяца, который он видит)."
+    },
+    {
+      "key": "cityadvisor.focus.item",
+      "text": "{0} ({1})"
+    },
+    {
+      "key": "cityadvisor.focus.name.crime",
+      "text": "небезопасный район"
+    },
+    {
+      "key": "cityadvisor.focus.name.health",
+      "text": "плохая медицина"
+    },
+    {
+      "key": "cityadvisor.focus.name.jobs",
+      "text": "безработица"
+    },
+    {
+      "key": "cityadvisor.focus.name.workers",
+      "text": "нет работников"
+    },
+    {
+      "key": "cityadvisor.focus.name.land",
+      "text": "низкая стоимость земли"
+    },
+    {
+      "key": "cityadvisor.focus.name.parking",
+      "text": "нет парковки"
+    },
+    {
+      "key": "cityadvisor.focus.name.access",
+      "text": "нет доступа или маршрута"
+    },
+    {
+      "key": "cityadvisor.focus.name.flood",
+      "text": "наводнение"
+    },
+    {
+      "key": "cityadvisor.focus.name.expenses",
+      "text": "впустую потраченные деньги: {0}"
+    },
+    {
+      "key": "cityadvisor.city.alerts.mapAll",
+      "text": "Всё на карте"
+    },
+    {
+      "key": "cityadvisor.status.noWorkerRoute",
+      "text": "Работники не могут добраться"
+    },
+    {
+      "key": "cityadvisor.problem.noWorkerRoute.title",
+      "text": "{0} из {1}: работники не могут добраться"
+    },
+    {
+      "key": "cityadvisor.cause.noWorkerRoute",
+      "text": "Занято рабочих мест: {0} из {1}. Работники не находят маршрут к этому зданию."
+    },
+    {
+      "key": "cityadvisor.fix.noWorkerRoute",
+      "text": "Подключите его к сети дорог или поставьте рядом автобусную линию."
+    },
+    {
+      "key": "cityadvisor.fix.staffFirst",
+      "text": "Сначала заполните {0} свободных рабочих мест: разметьте рядом жильё."
+    },
+    {
+      "key": "cityadvisor.fix.expandWaste",
+      "text": "Не используйте РАСШИРИТЬ: при таком малом числе пользователей игра отметит это как впустую потраченные деньги."
+    },
+    {
+      "key": "cityadvisor.cause.expensesStaff",
+      "text": "Велико для {0} пользователей ({1} мест при всех работниках), а занято только {2} из {3} рабочих мест."
+    },
+    {
+      "key": "cityadvisor.fix.expensesStaff",
+      "text": "Сначала заполните рабочие места: разметьте рядом жильё. Не используйте РАСШИРИТЬ. Игра отмечает это как впустую потраченные деньги, пока не станет больше пользователей."
+    },
+    {
+      "key": "cityadvisor.card.parks",
+      "text": "Здания парков: {0} · {1}/мес. (статья бюджета «Парки»)"
+    },
+    {
+      "key": "cityadvisor.settings.machine",
+      "text": "Машинный перевод"
+    },
+    {
+      "key": "cityadvisor.notice.update",
+      "text": "City Advisor нужно обновить для этой версии игры. Отключено: {0}."
+    },
+    {
+      "key": "cityadvisor.contract.alerts",
+      "text": "оповещения игры"
+    },
+    {
+      "key": "cityadvisor.contract.pulse",
+      "text": "пульс города и звёзды"
+    },
+    {
+      "key": "cityadvisor.contract.fleet",
+      "text": "служебный транспорт"
+    },
+    {
+      "key": "cityadvisor.contract.expenses",
+      "text": "проверка потраченных впустую денег"
+    },
+    {
+      "key": "cityadvisor.contract.crime",
+      "text": "шаги по преступности"
+    },
+    {
+      "key": "cityadvisor.contract.menus",
+      "text": "скрытие под меню данных игры"
+    },
+    {
+      "key": "cityadvisor.notice.layerFailed",
+      "text": "City Advisor: слой карты дал сбой и скрыт. Мод пробует снова каждую минуту."
+    },
+    {
+      "key": "cityadvisor.coach.doThis",
+      "text": "Сделайте это"
+    },
+    {
+      "key": "cityadvisor.coach.why",
+      "text": "Почему"
+    },
+    {
+      "key": "cityadvisor.coach.cost.free",
+      "text": "Бесплатно"
+    },
+    {
+      "key": "cityadvisor.coach.cost.monthly",
+      "text": "Стоимость: около {0}/мес."
+    },
+    {
+      "key": "cityadvisor.coach.cost.once",
+      "text": "Стоимость: около {0}, затем {1}/мес."
+    },
+    {
+      "key": "cityadvisor.coach.cost.taxes",
+      "text": "Стоимость: на {0}/мес. меньше налогов"
+    },
+    {
+      "key": "cityadvisor.coach.cost.taxesPerPoint",
+      "text": "Стоимость: на {0}/мес. меньше налогов за пункт"
+    },
+    {
+      "key": "cityadvisor.coach.cost.monthlyPerPoint",
+      "text": "Стоимость: на {0}/мес. больше за пункт"
+    },
+    {
+      "key": "cityadvisor.coach.cost.props",
+      "text": "Стоимость: небольшое содержание за предмет (статья бюджета «Парки»)"
+    },
+    {
+      "key": "cityadvisor.coach.do.cutWaste",
+      "text": "Снизьте бюджет зданий с пометкой «Слишком большое» (Услуги, сортировка по Стоимости)."
+    },
+    {
+      "key": "cityadvisor.coach.effect.cutWaste",
+      "text": "Сейчас они стоят {0}/мес."
+    },
+    {
+      "key": "cityadvisor.coach.do.debtRateDown",
+      "text": "В окне «Бюджет» снизьте ставку погашения долга."
+    },
+    {
+      "key": "cityadvisor.coach.effect.debtRateDown",
+      "text": "Сейчас свободно до {0}/мес. Долг уменьшается медленнее."
+    },
+    {
+      "key": "cityadvisor.coach.do.taxTo",
+      "text": "Снизьте налоги на жильё (низкий, средний и высокий доход) до {0}%."
+    },
+    {
+      "key": "cityadvisor.coach.effect.goalDone",
+      "text": "Цель выполнена."
+    },
+    {
+      "key": "cityadvisor.coach.do.taxPoints",
+      "text": "Снизьте налоги на жильё сейчас на {0} пунктов, затем на 1 пункт в месяц."
+    },
+    {
+      "key": "cityadvisor.coach.effect.wealthPerPoint",
+      "text": "Каждый пункт добавляет примерно {0} благосостояния каждому дому."
+    },
+    {
+      "key": "cityadvisor.coach.do.education",
+      "text": "Обеспечьте эти дома хорошими школами и университетом рядом."
+    },
+    {
+      "key": "cityadvisor.coach.do.healthCard",
+      "text": "Улучшите медицину: следуйте карточке здоровья."
+    },
+    {
+      "key": "cityadvisor.coach.do.commute",
+      "text": "Разметьте рабочие места рядом с этими домами или добавьте автобусные линии."
+    },
+    {
+      "key": "cityadvisor.coach.do.taxOne",
+      "text": "Снизьте налог: {0} на 1 пункт."
+    },
+    {
+      "key": "cityadvisor.coach.effect.wealth",
+      "text": "До +{0} благосостояния на дом."
+    },
+    {
+      "key": "cityadvisor.coach.do.expandSchools",
+      "text": "Используйте РАСШИРИТЬ у заполненных школ: {0}."
+    },
+    {
+      "key": "cityadvisor.coach.do.newSchool",
+      "text": "Постройте школу рядом с заполненными (кнопка «План» в Услугах покажет где)."
+    },
+    {
+      "key": "cityadvisor.coach.effect.schoolQuality",
+      "text": "Качество школ выше; образование растёт в течение месяцев."
+    },
+    {
+      "key": "cityadvisor.coach.do.university",
+      "text": "Постройте университет (кнопка «План» в Услугах покажет где)."
+    },
+    {
+      "key": "cityadvisor.coach.effect.university",
+      "text": "{0}% домов могут превысить 80 по образованию."
+    },
+    {
+      "key": "cityadvisor.coach.do.mixHomes",
+      "text": "Разметьте дома среднего или высокого дохода рядом: {0}."
+    },
+    {
+      "key": "cityadvisor.coach.do.debtRateUp",
+      "text": "В окне «Бюджет» повысьте ставку погашения долга."
+    },
+    {
+      "key": "cityadvisor.coach.effect.debtSooner",
+      "text": "Долг достигнет цели раньше."
+    },
+    {
+      "key": "cityadvisor.coach.do.hospital",
+      "text": "Постройте больницу рядом с домами в зоне риска (кнопка «План» покажет где)."
+    },
+    {
+      "key": "cityadvisor.coach.do.hospitalFund",
+      "text": "Финансируйте больницы на 100% и держите загрузку ниже 100%."
+    },
+    {
+      "key": "cityadvisor.coach.do.nature",
+      "text": "Поставьте деревья и декор рядом с домами."
+    },
+    {
+      "key": "cityadvisor.coach.do.pollution",
+      "text": "Уберите промышленность и оживлённые дороги подальше от домов."
+    },
+    {
+      "key": "cityadvisor.coach.effect.health",
+      "text": "До +{0} очков здоровья."
+    },
+    {
+      "key": "cityadvisor.coach.do.shops",
+      "text": "Разметьте магазины рядом с домами."
+    },
+    {
+      "key": "cityadvisor.coach.do.traffic",
+      "text": "Добавьте автобусные линии и используйте более широкие дороги там, где движение медленное."
+    },
+    {
+      "key": "cityadvisor.coach.do.utility",
+      "text": "Добавляйте мощность для {0}, пока её карточка не станет OK."
+    },
+    {
+      "key": "cityadvisor.coach.do.crimeCard",
+      "text": "Снизьте преступность: следуйте карточке преступности."
+    },
+    {
+      "key": "cityadvisor.coach.do.homesForJobs",
+      "text": "Разметьте жильё рядом с рабочими местами."
+    },
+    {
+      "key": "cityadvisor.coach.do.jobs",
+      "text": "Разметьте офисы, магазины или промышленность рядом с домами."
+    },
+    {
+      "key": "cityadvisor.coach.do.homes",
+      "text": "Разметьте жильё там, где есть рабочие места и услуги."
+    },
+    {
+      "key": "cityadvisor.coach.effect.part",
+      "text": "{0}: {1} из 100 — самая слабая часть."
     }
   ]
 }

@@ -30,8 +30,11 @@ namespace CityAdvisor.src.Core.Advising
             {
                 int months = FinanceMath.MonthsOfCash(f) ?? 0;
                 Severity severity = months < FinanceMath.WarningMonths ? Severity.Warning : Severity.Watch;
+                // When the taxes pay the services, the loss is the debt (payment and interest), not the taxes.
+                string fix = f.TaxRevenue - f.ServiceCosts >= 0.0 ? TextKeys.FinanceNegativeFixDebt : TextKeys.FinanceNegativeFix;
                 result.Add(Card("negative", severity, Impact.Economy, TextKeys.FinanceNegativeTitle,
-                    TextKeys.FinanceNegativeCause, TextKeys.FinanceNegativeFix, new MoneyArg((float)-f.MonthlyCashFlow), months));
+                    TextKeys.FinanceNegativeCause, fix, new MoneyArg((float)-f.MonthlyCashFlow), months,
+                    new MoneyArg((float)f.DebtPayment), new MoneyArg((float)f.DebtInterest)));
             }
 
             if (FinanceMath.IsHighDebt(f))

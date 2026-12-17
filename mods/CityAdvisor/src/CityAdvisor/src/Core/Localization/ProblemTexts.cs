@@ -36,7 +36,7 @@ namespace CityAdvisor.src.Core.Localization
 
             return report.Snapshot.IsFleet
                 ? text.Get(TextKeys.ChipBuses, report.Snapshot.FleetInUse, report.Snapshot.FleetSize)
-                : Rounding.Whole(report.Usage * 100f) + " %";
+                : Rounding.Whole(report.Usage * 100f) + "%";
         }
 
         /// <summary>Name of a category, e.g. "Education".</summary>
@@ -76,7 +76,7 @@ namespace CityAdvisor.src.Core.Localization
                 return string.Empty;
             }
 
-            string cause = text.Get(ProblemKeys.Cause(diagnosis.Problem), diagnosis.Args.ToArray());
+            string cause = text.Get(diagnosis.CauseKey ?? ProblemKeys.Cause(diagnosis.Problem), diagnosis.Args.ToArray());
             // A full depot: the buses that the other depots still have free (third number, set by the analyzer).
             if (diagnosis.Problem == ProblemId.DepotFull && diagnosis.Args.Count > 2 && diagnosis.Args[2] is int free && free > 0)
             {
@@ -88,6 +88,11 @@ namespace CityAdvisor.src.Core.Localization
         /// <summary>Fix line of a building. Empty when no action is needed.</summary>
         public string Fix(Diagnosis diagnosis)
         {
+            if (diagnosis.FixKey != null)
+            {
+                return text.Get(diagnosis.FixKey);
+            }
+
             return diagnosis.Problem switch
             {
                 ProblemId.None or ProblemId.UnderConstruction or ProblemId.Upgrading or ProblemId.Vacant => string.Empty,
@@ -181,7 +186,8 @@ namespace CityAdvisor.src.Core.Localization
             }
 
             // The fix of a building that can still expand, and a note when some of the group are at maximum size.
-            BuildingReport first = group.Buildings.FirstOrDefault(b => b.Snapshot.CanExpand) ?? group.Buildings[0];
+            BuildingReport first = group.Buildings.FirstOrDefault(b => b.Snapshot.CanExpand && !b.Diagnosis.ExpandWaste)
+                ?? group.Buildings.FirstOrDefault(b => b.Snapshot.CanExpand) ?? group.Buildings[0];
             string fix = Fix(first.Diagnosis);
             int atMax = group.Buildings.Count(b => !b.Snapshot.CanExpand);
             return atMax > 0 && atMax < group.Buildings.Count ? fix + " " + text.Get(TextKeys.FixMixedMax, atMax) : fix;
@@ -198,10 +204,27 @@ namespace CityAdvisor.src.Core.Localization
         /// </summary>
         private string CapacityFix(Diagnosis diagnosis, string expandKey, string maxKey)
         {
-            string fix = text.Get(diagnosis.CanExpand ? expandKey : maxKey);
+            // Staff first: the empty jobs come before any EXPAND (the game's EXPAND adds jobs, not workers).
+            string fix = diagnosis.MissingWorkers > 0 ? text.Get(TextKeys.FixStaffFirst, diagnosis.MissingWorkers) + " " : string.Empty;
+            if (diagnosis.ExpandWaste)
+            {
+                // The game would mark the building as wasted money after EXPAND: say so, skip the gain, loan and cash lines.
+                fix += text.Get(TextKeys.FixExpandWaste);
+                if (diagnosis.FundingPercent < Thresholds.FullFunding)
+                {
+                    fix += " " + text.Get(TextKeys.FixFundingSuffix, Rounding.Whole(diagnosis.FundingPercent), money(diagnosis.FundingMonthly));
+                }
+                return fix;
+            }
+
+            fix += text.Get(diagnosis.CanExpand ? expandKey : maxKey);
             if (diagnosis.CanExpand && diagnosis.ExpandPlaces > 0f)
             {
-                fix += " " + text.Get(TextKeys.FixExpandGain, Rounding.Whole(diagnosis.ExpandPlaces), money(diagnosis.ExpandPrice));
+                fix += " " + text.Get(TextKeys.FixExpandGain, Rounding.Whole(diagnosis.ExpandPlaces), money(diagnosis.ExpandPrice), money(diagnosis.ExpandMonthly));
+                if (diagnosis.ExpandWithLoan)
+                {
+                    fix += " " + text.Get(TextKeys.FixExpandLoan);
+                }
             }
             if (diagnosis.CanExpand && !diagnosis.CanAffordExpand)
             {
@@ -209,7 +232,7 @@ namespace CityAdvisor.src.Core.Localization
             }
             if (diagnosis.FundingPercent < Thresholds.FullFunding)
             {
-                fix += " " + text.Get(TextKeys.FixFundingSuffix, Rounding.Whole(diagnosis.FundingPercent));
+                fix += " " + text.Get(TextKeys.FixFundingSuffix, Rounding.Whole(diagnosis.FundingPercent), money(diagnosis.FundingMonthly));
             }
             return fix;
         }

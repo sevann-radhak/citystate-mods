@@ -31,6 +31,15 @@ namespace CityAdvisor.src.Core.Localization
             "Thai",
         };
 
+        /// <summary>
+        /// True when the translation was made by machine from the English text (every language but English and Spanish).
+        /// The settings window says so under the language name.
+        /// </summary>
+        public static bool IsMachineTranslated(string language)
+        {
+            return language != null && language != "English" && language != "Spanish";
+        }
+
         /// <summary>True when the mod ships a translation file for this game language.</summary>
         public static bool IsSupported(string language)
         {

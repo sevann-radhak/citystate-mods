@@ -47,8 +47,17 @@ namespace CityAdvisor.src.Core.Rules
         /// <summary>New capacity asked for a network: consumption times this, minus the capacity.</summary>
         public const float NetworkBuildMargin = 1.15f;
 
-        /// <summary>Workers below this share of jobs is "missing workers" (warning).</summary>
+        /// <summary>Workers below this share of jobs is "missing workers" (watch).</summary>
         public const float StaffingRatio = 0.8f;
+
+        /// <summary>Workers below this share of jobs: the game's NoWorkforce alert (MainInterface.cs:438), critical.</summary>
+        public const float StaffCritical = 0.2f;
+
+        /// <summary>Workers below this share of jobs: the game's NoWorkforceWarning alert (MainInterface.cs:474), warning.</summary>
+        public const float StaffWarning = 0.5f;
+
+        /// <summary>Workers below this share of jobs with failed path searches: the game's NoRoute alert (MainInterface.cs:403-415).</summary>
+        public const float StaffNoRoute = 0.66f;
 
         /// <summary>Usage from this value up is "good" (green band) rather than "low".</summary>
         public const float GoodUsage = 0.5f;

@@ -192,9 +192,15 @@ namespace CityAdvisor.src.Core.Planning
             return b.Snapshot.Workers < b.Snapshot.Jobs;
         }
 
+        /// <summary>
+        /// EXPAND is proposed only for a building that is nearly full of its expected capacity (so the extra places
+        /// are used) and that the game would not mark as wasted money afterwards.
+        /// </summary>
         private static bool CanExpand(BuildingReport b)
         {
-            return b.Snapshot.CanExpand;
+            return b.Snapshot.CanExpand
+                && b.Snapshot.Users >= b.Snapshot.ExpectedCapacity * Thresholds.NearlyFull
+                && GameRules.ExpandIsSafe(b.Snapshot);
         }
 
         private static bool CanImprove(BuildingReport b)

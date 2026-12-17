@@ -111,12 +111,15 @@ namespace CityAdvisor.Tests
         }
 
         [Fact]
-        public void TooFewWorkersIsWarningBelowEightyPercent()
+        public void TooFewWorkersIsWatchBelowEightyPercentAndWarningBelowFifty()
         {
-            var b = Clone(TestData.Open(), workers: 7f, jobs: 10f);
-            Diagnosis d = Engine.Diagnose(b, TestData.Calm());
-            Assert.Equal(ProblemId.FewWorkers, d.Problem);
-            Assert.Equal(Severity.Warning, d.Severity);
+            Diagnosis seventy = Engine.Diagnose(Clone(TestData.Open(), workers: 7f, jobs: 10f), TestData.Calm());
+            Assert.Equal(ProblemId.FewWorkers, seventy.Problem);
+            Assert.Equal(Severity.Watch, seventy.Severity);
+
+            Diagnosis forty = Engine.Diagnose(Clone(TestData.Open(), workers: 4f, jobs: 10f), TestData.Calm());
+            Assert.Equal(ProblemId.FewWorkers, forty.Problem);
+            Assert.Equal(Severity.Warning, forty.Severity);
         }
 
         [Fact]

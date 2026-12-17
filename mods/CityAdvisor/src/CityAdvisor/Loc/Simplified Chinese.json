@@ -14,7 +14,7 @@
     },
     {
       "key": "cityadvisor.panel.footer",
-      "text": "F6 标记 · F9 面板 · 点击建筑即可选中"
+      "text": "{0} 标记 · {1} 面板 · 点击建筑即可选中"
     },
     {
       "key": "cityadvisor.panel.showingAll",
@@ -90,7 +90,7 @@
     },
     {
       "key": "cityadvisor.action.showHomesTooltip",
-      "text": "选择健康筛选并在地图上标出住宅: 红色严重，琥珀色警告，黄色关注。镜头会移过去。"
+      "text": "地图上只显示这些住宅：红色严重，橙色警告，黄色留意。再点一次、按 {0} 或点地图栏上的 X 即可看到全部。"
     },
     {
       "key": "cityadvisor.map.affectedHome",
@@ -162,7 +162,7 @@
     },
     {
       "key": "cityadvisor.settings.markers",
-      "text": "显示标记（F6）"
+      "text": "显示标记（{0}）"
     },
     {
       "key": "cityadvisor.settings.labels",
@@ -186,7 +186,7 @@
     },
     {
       "key": "cityadvisor.fix.fundingSuffix",
-      "text": "提高资金（现为 {0}%）。"
+      "text": "提高资金 (现在 {0}%, 每月约 +{1})。"
     },
     {
       "key": "cityadvisor.category.education",
@@ -326,7 +326,7 @@
     },
     {
       "key": "cityadvisor.cause.abandoned",
-      "text": "建筑无法运行。"
+      "text": "游戏关闭了这栋建筑。常见原因：没有电、水、街道或需求，或地价低。"
     },
     {
       "key": "cityadvisor.cause.bankrupt",
@@ -358,7 +358,7 @@
     },
     {
       "key": "cityadvisor.cause.fewWorkers",
-      "text": "{1} 个岗位中已有 {0} 个就业。"
+      "text": "{1} 个岗位已有 {0} 个被填补。岗位全部填满时：{3} 位使用者对应 {2} 个名额。"
     },
     {
       "key": "cityadvisor.cause.networkOverloaded",
@@ -378,7 +378,7 @@
     },
     {
       "key": "cityadvisor.fix.noRoad",
-      "text": "工人和访客无法到达此地块。"
+      "text": "把这块地连到道路网的一条街道。"
     },
     {
       "key": "cityadvisor.fix.flooded",
@@ -390,7 +390,7 @@
     },
     {
       "key": "cityadvisor.fix.noWorkers",
-      "text": "附近失业人口不足：划定更多住宅区或改善交通。"
+      "text": "能担任这些岗位的人很少。在附近划分住宅区，或在附近设公交线路。不要用扩建。"
     },
     {
       "key": "cityadvisor.fix.nearlyFull",
@@ -398,7 +398,7 @@
     },
     {
       "key": "cityadvisor.fix.fewWorkers",
-      "text": "在附近划定更多住宅区。"
+      "text": "先填满岗位：在附近划分住宅区，或在附近设公交线路。不要用扩建。"
     },
     {
       "key": "cityadvisor.fix.networkEnergy",
@@ -450,15 +450,15 @@
     },
     {
       "key": "cityadvisor.trend.falling",
-      "text": "{0} %/月"
+      "text": "{0}%/月"
     },
     {
       "key": "cityadvisor.trend.rising",
-      "text": "{0} %/月 · 约{1}个月后满员"
+      "text": "{0}%/月 · 约{1}个月后满员"
     },
     {
       "key": "cityadvisor.trend.risingNow",
-      "text": "{0} %/月 · 已满员"
+      "text": "{0}%/月 · 已满员"
     },
     {
       "key": "cityadvisor.insight.expensive",
@@ -562,7 +562,7 @@
     },
     {
       "key": "cityadvisor.config.textSizeValue",
-      "text": "文字大小: {0} %"
+      "text": "文字大小: {0}%"
     },
     {
       "key": "cityadvisor.config.textSizeReset",
@@ -574,7 +574,7 @@
     },
     {
       "key": "cityadvisor.rings.strength",
-      "text": "环形强度：{0} %"
+      "text": "环形强度：{0}%"
     },
     {
       "key": "cityadvisor.settings.ringStrength",
@@ -583,10 +583,6 @@
     {
       "key": "cityadvisor.panel.showingSub",
       "text": "显示：{0} · {1}"
-    },
-    {
-      "key": "cityadvisor.panel.doFirst",
-      "text": "优先处理：{0}"
     },
     {
       "key": "cityadvisor.marker.tooltip",
@@ -758,7 +754,7 @@
     },
     {
       "key": "cityadvisor.panel.keepFilterTooltip",
-      "text": "即使面板关闭，F6 也只显示此筛选。可随时在此更改或清除。"
+      "text": "{0} 只显示这个筛选，面板关闭时也一样。可随时在这里更改或清除。"
     },
     {
       "key": "cityadvisor.panel.staff",
@@ -810,7 +806,7 @@
     },
     {
       "key": "cityadvisor.card.natureBelow",
-      "text": "{0} % 的居民低于 50"
+      "text": "{0}% 的居民低于 50"
     },
     {
       "key": "cityadvisor.status.busFleetShort",
@@ -822,7 +818,7 @@
     },
     {
       "key": "cityadvisor.cause.busFleetShort",
-      "text": "线路需要 {0} 辆公交车；车场有 {1} 辆（{2} %）。"
+      "text": "线路需要 {0} 辆公交车；车场有 {1} 辆（{2}%）。"
     },
     {
       "key": "cityadvisor.fix.busFleetShort",
@@ -854,11 +850,11 @@
     },
     {
       "key": "cityadvisor.cause.lowNature",
-      "text": "住宅附近的自然：平均 {0}/100；{1} % 的居民低于 50。"
+      "text": "住宅附近的自然：平均 {0}/100；{1}% 的居民低于 50。"
     },
     {
       "key": "cityadvisor.fix.lowNature",
-      "text": "在住宅附近放置树木、花卉或装饰：每个物件只影响附近区域。健康最多 +10。"
+      "text": "在住宅附近放置树木、花卉、装饰或围栏。健康从自然 0 时的 −10 升到自然 100 时的 +10。"
     },
     {
       "key": "cityadvisor.detail.busesFree",
@@ -874,7 +870,7 @@
     },
     {
       "key": "cityadvisor.card.natureHelp",
-      "text": "自然来自住宅附近的树木、花卉、装饰和围栏。每个物品只影响几米范围。\n游戏图层：环境。"
+      "text": "自然来自土地上的树木、水，以及你放置的树木、花卉、装饰和围栏。游戏把它们合并到环境地图中。公园建筑通过周围的物品起作用。\n游戏图层：环境。"
     },
     {
       "key": "cityadvisor.map.natureTooltip",
@@ -970,7 +966,7 @@
     },
     {
       "key": "cityadvisor.cause.gettingFull",
-      "text": "已用{0}/{1}个名额（{2} %）。"
+      "text": "已用{0}/{1}个名额（{2}%）。"
     },
     {
       "key": "cityadvisor.fix.gettingFull",
@@ -978,7 +974,7 @@
     },
     {
       "key": "cityadvisor.cause.networkWatch",
-      "text": "电网使用超过80 %的容量。现在规划新容量。"
+      "text": "电网使用超过80%的容量。现在规划新容量。"
     },
     {
       "key": "cityadvisor.status.busFleetTight",
@@ -986,11 +982,11 @@
     },
     {
       "key": "cityadvisor.problem.busFleetTight.title",
-      "text": "线路使用了{0} %的公交"
+      "text": "线路使用了{0}%的公交"
     },
     {
       "key": "cityadvisor.cause.busFleetTight",
-      "text": "线路需要{0}辆公交；车库有{1}辆（{2} %）。"
+      "text": "线路需要{0}辆公交；车库有{1}辆（{2}%）。"
     },
     {
       "key": "cityadvisor.fix.busFleetTight",
@@ -1090,7 +1086,7 @@
     },
     {
       "key": "cityadvisor.health.fix.pollution",
-      "text": "让工业和繁忙道路远离这些住宅。树木增加自然，但不净化空气。"
+      "text": "把工业和繁忙的道路移到远离这些住宅的地方。树木和装饰会增加自然；它们不会消除污染。"
     },
     {
       "key": "cityadvisor.gameAlert.title",
@@ -1330,7 +1326,7 @@
     },
     {
       "key": "cityadvisor.advice.note.networkNeed",
-      "text": "增加约 {0} 的容量（用量 × 1.15 - 容量）。"
+      "text": "再建约 {0} 的容量：比城市现在的使用量多 15%。"
     },
     {
       "key": "cityadvisor.advice.networksFirst.title",
@@ -1414,7 +1410,7 @@
     },
     {
       "key": "cityadvisor.card.percent",
-      "text": "{0} %"
+      "text": "{0}%"
     },
     {
       "key": "cityadvisor.card.destination",
@@ -1470,15 +1466,11 @@
     },
     {
       "key": "cityadvisor.panel.icons",
-      "text": "显示/隐藏 (F6)"
+      "text": "显示/隐藏（{0}）"
     },
     {
       "key": "cityadvisor.panel.iconsTooltip",
-      "text": "显示或隐藏地图图标 (F6)"
-    },
-    {
-      "key": "cityadvisor.panel.headerBuildings",
-      "text": "建筑 {0}"
+      "text": "显示或隐藏地图图标（{0}）"
     },
     {
       "key": "cityadvisor.panel.headerCritical",
@@ -1534,7 +1526,7 @@
     },
     {
       "key": "cityadvisor.welcome.s2.body",
-      "text": "点击悬浮的 City Advisor 图标或按 F9。每张服务卡片都会显示一个等级：正常（绿色）、关注（黄色）、警告（橙色）或严重（红色）。"
+      "text": "点击悬浮的 City Advisor 图标或按 {0}。每张服务卡显示一个等级：OK（绿）、留意（黄）、警告（橙）或严重（红）。"
     },
     {
       "key": "cityadvisor.welcome.s3.title",
@@ -1550,7 +1542,7 @@
     },
     {
       "key": "cityadvisor.welcome.s4.body",
-      "text": "按 F6 显示标记。点击服务卡片可筛选地图：服务范围、公交线路、自然、有风险的住宅，以及可以跟踪的服务车辆。"
+      "text": "按 {0} 显示标记。点击服务卡可筛选地图：服务范围、公交线路、自然、有风险的住宅和可以跟随的服务车辆。"
     },
     {
       "key": "cityadvisor.welcome.s5.title",
@@ -1630,7 +1622,7 @@
     },
     {
       "key": "cityadvisor.fix.expandGain",
-      "text": "扩建可增加 {0} 个名额，花费 {1}。"
+      "text": "扩建增加 {0} 个名额, 花费 {1} (每月约 +{2})。"
     },
     {
       "key": "cityadvisor.fix.expandNoCash",
@@ -1658,11 +1650,7 @@
     },
     {
       "key": "cityadvisor.help.overFull",
-      "text": "游戏不会让任何住宅缺少这项服务。超过 100% 时，建筑仍会服务所有用户，但质量会下降。达到 200% 时质量为 0。请使用扩建，或再建一座建筑。"
-    },
-    {
-      "key": "cityadvisor.gameAlert.fix.securityEducation",
-      "text": "这些住宅的教育水平为 {2}（满分 100）。教育水平低会增加犯罪。请在附近建造或改进学校，并建一座警察局。"
+      "text": "游戏不会让住宅缺少这项服务。超过100%时，建筑仍服务所有使用者，但质量下降。到200%时，警察和消防不再提供质量；医院和学校还保留一点。请使用扩建或再建一栋建筑。"
     },
     {
       "key": "cityadvisor.city.noData",
@@ -1878,7 +1866,7 @@
     },
     {
       "key": "cityadvisor.plan.payLoan",
-      "text": "可以用自动贷款支付：债务将升至 {0}（占 GDP 的 {1}%）。"
+      "text": "可以用自动贷款支付: 债务升到 {0} (占GDP的 {1}%), 每月多花约 {2}。"
     },
     {
       "key": "cityadvisor.plan.payNo",
@@ -1918,7 +1906,7 @@
     },
     {
       "key": "cityadvisor.legend.commute",
-      "text": "通勤方式:汽车 {0} % · 公交 {1} % · 步行 {2} %"
+      "text": "通勤方式:汽车 {0}% · 公交 {1}% · 步行 {2}%"
     },
     {
       "key": "cityadvisor.legend.showAll",
@@ -1946,7 +1934,7 @@
     },
     {
       "key": "cityadvisor.city.head.debt",
-      "text": "债务占 GDP {0} %"
+      "text": "债务占 GDP {0}%"
     },
     {
       "key": "cityadvisor.city.verdict.surplus",
@@ -1962,7 +1950,7 @@
     },
     {
       "key": "cityadvisor.city.taxCover",
-      "text": "税收承担了服务成本的 {0} %。"
+      "text": "税收承担了服务成本的 {0}%。"
     },
     {
       "key": "cityadvisor.city.pulse.productivityLabel",
@@ -1998,7 +1986,7 @@
     },
     {
       "key": "cityadvisor.help.city.tax",
-      "text": "<b>税收收入</b>\n住宅和企业每月缴纳的钱。每个阶层按其经济活动缴纳自己的税率:在 15 % 时,多 1 个点可使该阶层收入增加约 6.7 %。\n但税高会拖慢城市:家庭的钱变少,企业产出下降。"
+      "text": "<b>税收收入</b>\n住宅和企业每月缴纳的钱。每个阶层按其经济活动缴纳自己的税率:在 15% 时,多 1 个点可使该阶层收入增加约 6.7%。\n但税高会拖慢城市:家庭的钱变少,企业产出下降。"
     },
     {
       "key": "cityadvisor.help.city.costs",
@@ -2006,7 +1994,7 @@
     },
     {
       "key": "cityadvisor.help.city.debt",
-      "text": "<b>债务</b>\n城市欠的钱,以及相对经济(GDP)的规模。每月偿还一部分并支付利息。\n绿色:低于债务上限的 30 %。琥珀色:30–50 %。红色:超过上限的一半,游戏会在此警告。箭头是 12 个月的变化。"
+      "text": "<b>债务</b>\n城市欠的钱,以及相对经济(GDP)的规模。每月偿还一部分并支付利息。\n绿色:低于债务上限的 30%。琥珀色:30–50%。红色:超过上限的一半,游戏会在此警告。箭头是 12 个月的变化。"
     },
     {
       "key": "cityadvisor.help.city.limit",
@@ -2070,7 +2058,815 @@
     },
     {
       "key": "cityadvisor.help.pulse.bcondi",
-      "text": "<b>营商环境</b>\n60 % 来自低税收和低通胀,40 % 来自有足够的工人填补企业岗位。\n如果岗位空着,就为工人建住宅。"
+      "text": "<b>营商环境</b>\n60% 来自低税收和低通胀,40% 来自有足够的工人填补企业岗位。\n如果岗位空着,就为工人建住宅。"
+    },
+    {
+      "key": "cityadvisor.advice.fix.relief",
+      "text": "在标记的位置、满员建筑的住宅附近，建一座至少 {1} 个名额（{2} 个区块）的{0}。"
+    },
+    {
+      "key": "cityadvisor.advice.note.relief",
+      "text": "它将从 {4} 接走约 {3} 名使用者（{5}% → {6}%）。覆盖 400 米外的 {7} 个地块。平均距离 {8} → {9} 米。"
+    },
+    {
+      "key": "cityadvisor.plan.relief",
+      "text": "选址理由：满员建筑的住宅在 400 米内没有其他同类建筑。新建筑的使用率将为 {0}%。"
+    },
+    {
+      "key": "cityadvisor.crime.title",
+      "text": "不安全区域：{0} 座建筑"
+    },
+    {
+      "key": "cityadvisor.crime.title.one",
+      "text": "1 座不安全的建筑"
+    },
+    {
+      "key": "cityadvisor.crime.title.many",
+      "text": "{5} 个区域内有 {0} 座不安全的建筑"
+    },
+    {
+      "key": "cityadvisor.crime.cause",
+      "text": "治安 {1}/100。主要原因：{2}。"
+    },
+    {
+      "key": "cityadvisor.crime.fix",
+      "text": "{3}% 表示每一步在这里降低多少犯罪。"
+    },
+    {
+      "key": "cityadvisor.crime.step.wait",
+      "text": "等待：教育会自行从 {0} 升到 {1}"
+    },
+    {
+      "key": "cityadvisor.card.atRisk",
+      "text": "{0} 座建筑有风险"
+    },
+    {
+      "key": "cityadvisor.card.atRisk.one",
+      "text": "1 座建筑有风险"
+    },
+    {
+      "key": "cityadvisor.city.security.title",
+      "text": "治安"
+    },
+    {
+      "key": "cityadvisor.city.security.total",
+      "text": "{0} 座建筑治安低，{1} 座需关注。"
+    },
+    {
+      "key": "cityadvisor.city.goal.plan",
+      "text": "方案"
+    },
+    {
+      "key": "cityadvisor.coach.tax.cost",
+      "text": "把住宅税降到 10% 每月花费 {0}。之后收支：每月 {1}。"
+    },
+    {
+      "key": "cityadvisor.coach.tax.points",
+      "text": "每月降 1 点。现在可以降 {0} 点而收支不为负（每点每月 {1}）。"
+    },
+    {
+      "key": "cityadvisor.coach.tax.sources",
+      "text": "先找钱: 标为过大的建筑每月花费 {0}。"
+    },
+    {
+      "key": "cityadvisor.coach.tax.wealth",
+      "text": "每少 1 点，每户住宅的财富约增加 {0}：有助于中产阶级目标。"
+    },
+    {
+      "key": "cityadvisor.coach.class.ready",
+      "text": "{0} 座住宅的财富已超过 {2}：地价和需求允许时会升级。现在平均：{1}。"
+    },
+    {
+      "key": "cityadvisor.coach.class.productivity",
+      "text": "工资低：他们工作的平均生产力为 {0}。有教育的工人的工作报酬更高。"
+    },
+    {
+      "key": "cityadvisor.coach.class.health",
+      "text": "医疗费用拿走 {0} 点财富。更好的健康可以减少它。"
+    },
+    {
+      "key": "cityadvisor.coach.class.commute",
+      "text": "{0}% 的居民上班路程超过 400 秒（损失 {1} 点）。把工作和交通放在他们附近。"
+    },
+    {
+      "key": "cityadvisor.coach.class.tax",
+      "text": "超过 18% 的住宅税会拿走财富。"
+    },
+    {
+      "key": "cityadvisor.coach.edu.full",
+      "text": "满员的学校会损失质量：{0}。"
+    },
+    {
+      "key": "cityadvisor.coach.edu.university",
+      "text": "{0}% 的住宅没有大学：他们的教育停在 80。"
+    },
+    {
+      "key": "cityadvisor.coach.edu.quality",
+      "text": "最低学校质量：{0}（{1}）。社会阶层混合和足额预算能提高质量。"
+    },
+    {
+      "key": "cityadvisor.coach.edu.slow",
+      "text": "教育变化很慢：每次更新缩小 10% 的差距。"
+    },
+    {
+      "key": "cityadvisor.coach.schools.mix",
+      "text": "社会混合度低的学校：{0}（最低 {1}）。在其周围建中高收入住宅。"
+    },
+    {
+      "key": "cityadvisor.coach.debt.months",
+      "text": "按每月 {1}%，债务约 {0} 个月后达到 GDP 的 50%。"
+    },
+    {
+      "key": "cityadvisor.coach.debt.rate",
+      "text": "你的收支允许更高的还债比例。"
+    },
+    {
+      "key": "cityadvisor.coach.health.cause",
+      "text": "{0}：损失 {1} 点健康。"
+    },
+    {
+      "key": "cityadvisor.coach.part",
+      "text": "提高{0}：现在 {1}（满分 100）。"
+    },
+    {
+      "key": "cityadvisor.coach.jobs",
+      "text": "失业率 {0}%。就业需求：{1}。划出办公、商业或工业区。"
+    },
+    {
+      "key": "cityadvisor.coach.pop",
+      "text": "住宅需求：{0}。在有工作和服务的地方划出住宅区。"
+    },
+    {
+      "key": "cityadvisor.crime.why.newHomes",
+      "text": "新住宅，教育 {0}"
+    },
+    {
+      "key": "cityadvisor.crime.why.schools",
+      "text": "学校提供的教育少"
+    },
+    {
+      "key": "cityadvisor.crime.why.police",
+      "text": "警察过载或预算低"
+    },
+    {
+      "key": "cityadvisor.crime.why.lowClass",
+      "text": "低收入住宅多"
+    },
+    {
+      "key": "cityadvisor.crime.why.dense",
+      "text": "少数建筑里人很多"
+    },
+    {
+      "key": "cityadvisor.crime.cut",
+      "text": " → 犯罪约减少 {0}%"
+    },
+    {
+      "key": "cityadvisor.crime.step.schoolRoom",
+      "text": "给 {0}（{1}%）腾出空间：扩建它，或在附近再建一所"
+    },
+    {
+      "key": "cityadvisor.crime.step.schoolBudget",
+      "text": "{0} 的预算提到 100%（现在 {1}%）"
+    },
+    {
+      "key": "cityadvisor.crime.step.newElementary",
+      "text": "在标记的位置建一所小学（方案）"
+    },
+    {
+      "key": "cityadvisor.crime.step.newHighSchool",
+      "text": "在标记的位置建一所高中（方案）"
+    },
+    {
+      "key": "cityadvisor.crime.step.policeBudget",
+      "text": "{0} 的预算提到 100%（现在 {1}%）"
+    },
+    {
+      "key": "cityadvisor.crime.step.policeRoom",
+      "text": "{0} 已达 {1}%：在标记的位置建一座警察局（方案）"
+    },
+    {
+      "key": "cityadvisor.crime.step.newPolice",
+      "text": "在标记的位置建一座警察局（方案）"
+    },
+    {
+      "key": "cityadvisor.crime.step.middleClass",
+      "text": "帮助这些住宅升到中产阶级（这里 {0}% 的人收入低）"
+    },
+    {
+      "key": "cityadvisor.crime.step.none",
+      "text": "没有单一措施能帮上很多：保持学校有空位，警察使用率低于 100%。"
+    },
+    {
+      "key": "cityadvisor.crime.note.dense",
+      "text": "{0} 造成这里 {1}% 的犯罪（{2} 人）：不要在这里再增加密度。"
+    },
+    {
+      "key": "cityadvisor.crime.note.policeOk",
+      "text": "警察：已达最佳。"
+    },
+    {
+      "key": "cityadvisor.crime.note",
+      "text": "{6}"
+    },
+    {
+      "key": "cityadvisor.crime.oneBuilding",
+      "text": "一座建筑"
+    },
+    {
+      "key": "cityadvisor.help.crime",
+      "text": "<b>犯罪</b>\n每座建筑都会产生犯罪：人越多，犯罪越多。教育低的住宅和低收入住宅产生得更多。\n使用率低于 100% 且预算充足的警察局最多可减少 75%。\n新住宅的教育从 0 开始，数月内升向学校能给的水平。\n建高楼之前：有空位的学校、使用率低于 100% 的警察、足额预算。"
+    },
+    {
+      "key": "cityadvisor.alert.jobs.title",
+      "text": "失业：游戏标出 {0} 栋住宅"
+    },
+    {
+      "key": "cityadvisor.alert.jobs.title.one",
+      "text": "失业：游戏标出 1 栋住宅"
+    },
+    {
+      "key": "cityadvisor.alert.jobs.cause",
+      "text": "失业率 {1}%：{2} 人没有工作，企业有 {3} 个空缺。"
+    },
+    {
+      "key": "cityadvisor.alert.jobs.fixZone",
+      "text": "在标记的住宅附近划出约 {4} 个岗位的区域。企业需要土地：{5}。"
+    },
+    {
+      "key": "cityadvisor.alert.jobs.fixTax",
+      "text": "企业不需要更多土地。降低 {5} 的税率 (现在 {6}%): 每降一点约增加 {7} 个工作岗位, 每月少收约 {8} 的税。"
+    },
+    {
+      "key": "cityadvisor.alert.jobs.fixRoute",
+      "text": "空缺岗位足够，但人们到不了：检查这些住宅出发的街道和路线。"
+    },
+    {
+      "key": "cityadvisor.alert.jobs.sector",
+      "text": "{0} +{1}"
+    },
+    {
+      "key": "cityadvisor.alert.sector.br",
+      "text": "基础商业"
+    },
+    {
+      "key": "cityadvisor.alert.sector.bo",
+      "text": "基础办公"
+    },
+    {
+      "key": "cityadvisor.alert.sector.bi",
+      "text": "基础工业"
+    },
+    {
+      "key": "cityadvisor.alert.sector.ar",
+      "text": "高级商业"
+    },
+    {
+      "key": "cityadvisor.alert.sector.ao",
+      "text": "高级办公"
+    },
+    {
+      "key": "cityadvisor.alert.sector.ai",
+      "text": "高级工业"
+    },
+    {
+      "key": "cityadvisor.alert.workers.title",
+      "text": "没有工人：游戏标出 {0}"
+    },
+    {
+      "key": "cityadvisor.alert.workers.title.one",
+      "text": "没有工人：游戏标出 1"
+    },
+    {
+      "key": "cityadvisor.alert.workers.cause",
+      "text": "他们还缺 {1} 名工人。住宅需求：{2}。"
+    },
+    {
+      "key": "cityadvisor.alert.workers.fix",
+      "text": "在这些建筑附近划分住宅区。公共建筑也可能需要公交线路或通往它的街道。"
+    },
+    {
+      "key": "cityadvisor.alert.workers.jobless",
+      "text": "有 {3} 人没有工作：检查街道是否连通他们。"
+    },
+    {
+      "key": "cityadvisor.alert.land.title",
+      "text": "地价低：游戏标出 {0}"
+    },
+    {
+      "key": "cityadvisor.alert.land.title.one",
+      "text": "地价低：游戏标出 1"
+    },
+    {
+      "key": "cityadvisor.alert.land.cause",
+      "text": "地价 {1}；其高度需要 {2}。这里最低的：{3} {4}/100。"
+    },
+    {
+      "key": "cityadvisor.alert.part.security",
+      "text": "治安"
+    },
+    {
+      "key": "cityadvisor.alert.part.air",
+      "text": "清洁空气"
+    },
+    {
+      "key": "cityadvisor.alert.part.road",
+      "text": "街道"
+    },
+    {
+      "key": "cityadvisor.alert.land.fixSecurity",
+      "text": "在这里提高治安（见犯罪卡片）。"
+    },
+    {
+      "key": "cityadvisor.alert.land.fixAir",
+      "text": "把工业和重型交通移出这里。"
+    },
+    {
+      "key": "cityadvisor.alert.land.fixRoad",
+      "text": "用更宽的街道，或人行道有树的街道。"
+    },
+    {
+      "key": "cityadvisor.alert.land.note",
+      "text": "如果地价不上涨，游戏会废弃该建筑。"
+    },
+    {
+      "key": "cityadvisor.alert.parking.title",
+      "text": "没有停车位：游戏标出 {0}"
+    },
+    {
+      "key": "cityadvisor.alert.parking.title.one",
+      "text": "没有停车位：游戏标出 1"
+    },
+    {
+      "key": "cityadvisor.alert.parking.cause",
+      "text": "停车 {1}/100：{2}% 的人开车出行。"
+    },
+    {
+      "key": "cityadvisor.alert.parking.fix",
+      "text": "用人行道可停车的街道，或在附近设一条公交线：车更少。"
+    },
+    {
+      "key": "cityadvisor.alert.access.title",
+      "text": "没有通路或路线：游戏标出 {0}"
+    },
+    {
+      "key": "cityadvisor.alert.access.title.one",
+      "text": "没有通路或路线：游戏标出 1"
+    },
+    {
+      "key": "cityadvisor.alert.access.cause",
+      "text": "没有街道通路：{1} · 没有路线：{2}。"
+    },
+    {
+      "key": "cityadvisor.alert.access.fix",
+      "text": "把它们的街道接入道路网。没有路线，人们到不了工作地点或服务设施。"
+    },
+    {
+      "key": "cityadvisor.alert.flood.title",
+      "text": "洪水：游戏标出 {0}"
+    },
+    {
+      "key": "cityadvisor.alert.flood.title.one",
+      "text": "洪水：游戏标出 1"
+    },
+    {
+      "key": "cityadvisor.alert.flood.cause",
+      "text": "这里的土地会被淹。"
+    },
+    {
+      "key": "cityadvisor.alert.flood.fix",
+      "text": "用地形工具“海绵”排干该区域，或不要在水边的低地建造。"
+    },
+    {
+      "key": "cityadvisor.focus.bar",
+      "text": "地图上：{0}"
+    },
+    {
+      "key": "cityadvisor.problems.city",
+      "text": "城市问题 ({0})"
+    },
+    {
+      "key": "cityadvisor.problems.services",
+      "text": "公共服务 ({0})"
+    },
+    {
+      "key": "cityadvisor.card.first",
+      "text": "优先"
+    },
+    {
+      "key": "cityadvisor.panel.header.problems",
+      "text": "问题 {0}"
+    },
+    {
+      "key": "cityadvisor.mode.city.badge",
+      "text": "{0} 个城市问题"
+    },
+    {
+      "key": "cityadvisor.city.alerts.title",
+      "text": "城市警报"
+    },
+    {
+      "key": "cityadvisor.city.alerts.none",
+      "text": "目前没有城市警报。"
+    },
+    {
+      "key": "cityadvisor.city.alerts.show",
+      "text": "地图"
+    },
+    {
+      "key": "cityadvisor.city.alerts.open",
+      "text": "详情"
+    },
+    {
+      "key": "cityadvisor.action.cityGoal",
+      "text": "在城市页制定计划"
+    },
+    {
+      "key": "cityadvisor.focus.barAll",
+      "text": "地图上：全部警报（{0}）"
+    },
+    {
+      "key": "cityadvisor.focus.exit",
+      "text": "返回普通地图"
+    },
+    {
+      "key": "cityadvisor.focus.cardOff",
+      "text": "从地图移除"
+    },
+    {
+      "key": "cityadvisor.mode.services.badge",
+      "text": "{0} 个公共服务问题"
+    },
+    {
+      "key": "cityadvisor.panel.header.help",
+      "text": "<b>数字统计什么</b>\n此列表有 {0} 个问题: 城市 {1} 个, 公共服务 {2} 个。“留意”不计入。\n“城市”和“服务”按钮显示各自在整个城市的数量; 模组按钮显示总和。使用筛选时, 此列表只显示筛选的内容。"
+    },
+    {
+      "key": "cityadvisor.toolbar.tooltipCount",
+      "text": "City Advisor: {0} 个问题 (城市 {1}, 公共服务 {2})"
+    },
+    {
+      "key": "cityadvisor.money.cash",
+      "text": "约需 {0}: 用现金支付。"
+    },
+    {
+      "key": "cityadvisor.money.loan",
+      "text": "约需 {0}: 用 {1} 的自动贷款支付 (债务占GDP的 {2}%)。"
+    },
+    {
+      "key": "cityadvisor.money.no",
+      "text": "约需 {0}: 现在付不起 (差 {1})。"
+    },
+    {
+      "key": "cityadvisor.money.monthly",
+      "text": "+{0}/月: 收支 {1} → {2}/月。"
+    },
+    {
+      "key": "cityadvisor.money.monthsAfter",
+      "text": "现金和自动贷款约可维持 {0} 个月。"
+    },
+    {
+      "key": "cityadvisor.money.first",
+      "text": "先管钱: 现金和贷款约可维持 {0} 个月。花钱的事可以等, 先做免费的步骤。"
+    },
+    {
+      "key": "cityadvisor.card.noMoney",
+      "text": "没钱"
+    },
+    {
+      "key": "cityadvisor.card.moneyRisk",
+      "text": "资金风险"
+    },
+    {
+      "key": "cityadvisor.fix.expandLoan",
+      "text": "用自动贷款支付。"
+    },
+    {
+      "key": "cityadvisor.crime.step.schoolBudgetCost",
+      "text": "{0} 的预算提到100% (现在 {1}%, 每月约 +{2})"
+    },
+    {
+      "key": "cityadvisor.crime.step.policeBudgetCost",
+      "text": "{0} 的预算提到100% (现在 {1}%, 每月约 +{2})"
+    },
+    {
+      "key": "cityadvisor.coach.tax.months",
+      "text": "按这个收支, 现金和自动贷款约可维持 {0} 个月。"
+    },
+    {
+      "key": "cityadvisor.coach.tax.debtPay",
+      "text": "偿债 ({1}%) 每月占用 {0}。设为0%时这笔钱会留下, 但债务不会减少, 利息 ({2}/月) 仍在。"
+    },
+    {
+      "key": "cityadvisor.finance.negative.fixDebt",
+      "text": "税收可以支付服务。亏损来自偿债 ({2}) 和利息 ({3})。债务还清后就结束; 现在在预算里降低偿还比例会有帮助。"
+    },
+    {
+      "key": "cityadvisor.city.verdict.parts",
+      "text": "收支的构成: 税收减服务 {0} · 偿债 {1} · 利息 {2} · 通胀 {3} · 基金 {4}"
+    },
+    {
+      "key": "cityadvisor.city.head.popTip",
+      "text": "居民: 最近30天 {0} (与游戏进度条相同的数字)。"
+    },
+    {
+      "key": "cityadvisor.city.head.popTip12",
+      "text": "12个月内: {0}。"
+    },
+    {
+      "key": "cityadvisor.city.trendN",
+      "text": "{1} 个月 {0}"
+    },
+    {
+      "key": "cityadvisor.help.city.trendNote",
+      "text": "箭头与 {0} 个月前比较。游戏不保存资金的历史, 所以模组每月为这座城市保存一个数字 (从它看到的第一个月开始)。"
+    },
+    {
+      "key": "cityadvisor.focus.item",
+      "text": "{0}（{1}）"
+    },
+    {
+      "key": "cityadvisor.focus.name.crime",
+      "text": "治安差的区域"
+    },
+    {
+      "key": "cityadvisor.focus.name.health",
+      "text": "医疗不足"
+    },
+    {
+      "key": "cityadvisor.focus.name.jobs",
+      "text": "失业"
+    },
+    {
+      "key": "cityadvisor.focus.name.workers",
+      "text": "没有工人"
+    },
+    {
+      "key": "cityadvisor.focus.name.land",
+      "text": "地价低"
+    },
+    {
+      "key": "cityadvisor.focus.name.parking",
+      "text": "没有停车位"
+    },
+    {
+      "key": "cityadvisor.focus.name.access",
+      "text": "没有通路或路线"
+    },
+    {
+      "key": "cityadvisor.focus.name.flood",
+      "text": "洪水"
+    },
+    {
+      "key": "cityadvisor.focus.name.expenses",
+      "text": "浪费的钱：{0}"
+    },
+    {
+      "key": "cityadvisor.city.alerts.mapAll",
+      "text": "全部显示在地图上"
+    },
+    {
+      "key": "cityadvisor.status.noWorkerRoute",
+      "text": "工人无法到达"
+    },
+    {
+      "key": "cityadvisor.problem.noWorkerRoute.title",
+      "text": "{1} 人中的 {0} 人：工人无法到达"
+    },
+    {
+      "key": "cityadvisor.cause.noWorkerRoute",
+      "text": "{1} 个岗位已有 {0} 个被填补。工人找不到通往这栋建筑的路线。"
+    },
+    {
+      "key": "cityadvisor.fix.noWorkerRoute",
+      "text": "把它连到道路网，或在附近设一条公交线路。"
+    },
+    {
+      "key": "cityadvisor.fix.staffFirst",
+      "text": "先填补 {0} 个空缺岗位：在附近划分住宅区。"
+    },
+    {
+      "key": "cityadvisor.fix.expandWaste",
+      "text": "不要用扩建：使用者这么少，游戏会把它标为浪费的钱。"
+    },
+    {
+      "key": "cityadvisor.cause.expensesStaff",
+      "text": "对 {0} 位使用者来说偏大（工人齐全时有 {1} 个名额），而且 {3} 个岗位只填了 {2} 个。"
+    },
+    {
+      "key": "cityadvisor.fix.expensesStaff",
+      "text": "先填满岗位：在附近划分住宅区。不要用扩建。在使用者增多之前，游戏会把它标为浪费的钱。"
+    },
+    {
+      "key": "cityadvisor.card.parks",
+      "text": "公园建筑：{0} · 每月 {1}（预算项目 公园）"
+    },
+    {
+      "key": "cityadvisor.settings.machine",
+      "text": "机器翻译"
+    },
+    {
+      "key": "cityadvisor.notice.update",
+      "text": "City Advisor 需要为此游戏版本更新。已关闭：{0}。"
+    },
+    {
+      "key": "cityadvisor.contract.alerts",
+      "text": "游戏警报"
+    },
+    {
+      "key": "cityadvisor.contract.pulse",
+      "text": "城市脉搏和星级"
+    },
+    {
+      "key": "cityadvisor.contract.fleet",
+      "text": "服务车辆"
+    },
+    {
+      "key": "cityadvisor.contract.expenses",
+      "text": "浪费的钱检查"
+    },
+    {
+      "key": "cityadvisor.contract.crime",
+      "text": "犯罪步骤"
+    },
+    {
+      "key": "cityadvisor.contract.menus",
+      "text": "在游戏数据菜单下隐藏"
+    },
+    {
+      "key": "cityadvisor.notice.layerFailed",
+      "text": "City Advisor：一个地图图层出错并已隐藏。模组每分钟重试一次。"
+    },
+    {
+      "key": "cityadvisor.coach.doThis",
+      "text": "这样做"
+    },
+    {
+      "key": "cityadvisor.coach.why",
+      "text": "原因"
+    },
+    {
+      "key": "cityadvisor.coach.cost.free",
+      "text": "免费"
+    },
+    {
+      "key": "cityadvisor.coach.cost.monthly",
+      "text": "费用：每月约 {0}"
+    },
+    {
+      "key": "cityadvisor.coach.cost.once",
+      "text": "费用：约 {0}，之后每月 {1}"
+    },
+    {
+      "key": "cityadvisor.coach.cost.taxes",
+      "text": "费用：每月少收 {0} 税"
+    },
+    {
+      "key": "cityadvisor.coach.cost.taxesPerPoint",
+      "text": "费用：每降一点，每月少收 {0} 税"
+    },
+    {
+      "key": "cityadvisor.coach.cost.monthlyPerPoint",
+      "text": "费用：每升一点，每月多花 {0}"
+    },
+    {
+      "key": "cityadvisor.coach.cost.props",
+      "text": "费用：每件物品有少量维护费（预算项目 公园）"
+    },
+    {
+      "key": "cityadvisor.coach.do.cutWaste",
+      "text": "降低标为过大的建筑的预算（服务中按费用排序）。"
+    },
+    {
+      "key": "cityadvisor.coach.effect.cutWaste",
+      "text": "它们现在每月花费 {0}。"
+    },
+    {
+      "key": "cityadvisor.coach.do.debtRateDown",
+      "text": "在预算窗口中降低偿债比例。"
+    },
+    {
+      "key": "cityadvisor.coach.effect.debtRateDown",
+      "text": "现在每月最多可腾出 {0}。债务下降会更慢。"
+    },
+    {
+      "key": "cityadvisor.coach.do.taxTo",
+      "text": "把住宅税（低、中、高收入）降到 {0}%。"
+    },
+    {
+      "key": "cityadvisor.coach.effect.goalDone",
+      "text": "目标已达成。"
+    },
+    {
+      "key": "cityadvisor.coach.do.taxPoints",
+      "text": "现在把住宅税降低 {0} 个点，之后每月降 1 个点。"
+    },
+    {
+      "key": "cityadvisor.coach.effect.wealthPerPoint",
+      "text": "每一点会给每栋住宅增加约 {0} 财富。"
+    },
+    {
+      "key": "cityadvisor.coach.do.education",
+      "text": "为这些住宅在附近提供好学校和大学。"
+    },
+    {
+      "key": "cityadvisor.coach.do.healthCard",
+      "text": "改善医疗：按健康卡操作。"
+    },
+    {
+      "key": "cityadvisor.coach.do.commute",
+      "text": "在这些住宅附近划分工作区，或增加公交线路。"
+    },
+    {
+      "key": "cityadvisor.coach.do.taxOne",
+      "text": "把 {0} 的税降低 1 个点。"
+    },
+    {
+      "key": "cityadvisor.coach.effect.wealth",
+      "text": "每栋住宅最多 +{0} 财富。"
+    },
+    {
+      "key": "cityadvisor.coach.do.expandSchools",
+      "text": "对已满的学校使用扩建：{0}。"
+    },
+    {
+      "key": "cityadvisor.coach.do.newSchool",
+      "text": "在已满的学校附近建一所学校（服务中的计划按钮会显示位置）。"
+    },
+    {
+      "key": "cityadvisor.coach.effect.schoolQuality",
+      "text": "学校质量提高；教育在几个月内上升。"
+    },
+    {
+      "key": "cityadvisor.coach.do.university",
+      "text": "建一所大学（服务中的计划按钮会显示位置）。"
+    },
+    {
+      "key": "cityadvisor.coach.effect.university",
+      "text": "{0}% 的住宅可以超过教育 80。"
+    },
+    {
+      "key": "cityadvisor.coach.do.mixHomes",
+      "text": "在以下地点附近划分中等或高收入住宅：{0}。"
+    },
+    {
+      "key": "cityadvisor.coach.do.debtRateUp",
+      "text": "在预算窗口中提高偿债比例。"
+    },
+    {
+      "key": "cityadvisor.coach.effect.debtSooner",
+      "text": "债务会更快达到目标。"
+    },
+    {
+      "key": "cityadvisor.coach.do.hospital",
+      "text": "在有风险的住宅附近建一所医院（计划按钮会显示位置）。"
+    },
+    {
+      "key": "cityadvisor.coach.do.hospitalFund",
+      "text": "把医院资金提到100%，并保持使用率低于100%。"
+    },
+    {
+      "key": "cityadvisor.coach.do.nature",
+      "text": "在住宅附近放置树木和装饰。"
+    },
+    {
+      "key": "cityadvisor.coach.do.pollution",
+      "text": "把工业和繁忙的道路移到远离住宅的地方。"
+    },
+    {
+      "key": "cityadvisor.coach.effect.health",
+      "text": "最多 +{0} 健康点数。"
+    },
+    {
+      "key": "cityadvisor.coach.do.shops",
+      "text": "在住宅附近划分商店区。"
+    },
+    {
+      "key": "cityadvisor.coach.do.traffic",
+      "text": "在交通缓慢的地方增加公交线路并使用更宽的道路。"
+    },
+    {
+      "key": "cityadvisor.coach.do.utility",
+      "text": "给 {0} 增加容量，直到它的卡片变为 OK。"
+    },
+    {
+      "key": "cityadvisor.coach.do.crimeCard",
+      "text": "降低犯罪：按犯罪卡操作。"
+    },
+    {
+      "key": "cityadvisor.coach.do.homesForJobs",
+      "text": "在工作岗位附近划分住宅区。"
+    },
+    {
+      "key": "cityadvisor.coach.do.jobs",
+      "text": "在住宅附近划分办公、商店或工业区。"
+    },
+    {
+      "key": "cityadvisor.coach.do.homes",
+      "text": "在有工作岗位和服务的地方划分住宅区。"
+    },
+    {
+      "key": "cityadvisor.coach.effect.part",
+      "text": "{0} 为 {1}（满分 100）：最弱的部分。"
     }
   ]
 }

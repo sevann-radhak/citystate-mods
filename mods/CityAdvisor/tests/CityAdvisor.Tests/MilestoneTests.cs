@@ -24,7 +24,7 @@ namespace CityAdvisor.Tests
         // ---------- Format ----------
 
         [Theory]
-        [InlineData(12.34f, "%", "12.3 %")]
+        [InlineData(12.34f, "%", "12.3%")]
         [InlineData(7.9f, "#", "#7")]
         [InlineData(2000f, "", "2,000")]
         public void ValuesAreShownAsTheGameShowsThem(float value, string unit, string expected)

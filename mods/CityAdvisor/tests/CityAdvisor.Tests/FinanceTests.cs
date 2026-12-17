@@ -232,7 +232,7 @@ namespace CityAdvisor.Tests
             Assert.Equal("You can pay it with the cash.", cash.Last());
 
             IReadOnlyList<string> loan = PlanLines(FinanceMath.Check(Finance(balance: 500, room: 2000, step: 100, gdp: 10000), 1000));
-            Assert.Equal("You can pay it with an automatic loan: the debt goes up to $500 (5 % of GDP).", loan.Last());
+            Assert.StartsWith("You can pay it with an automatic loan: the debt goes up to $500 (5% of GDP) and costs about $", loan.Last());
 
             IReadOnlyList<string> no = PlanLines(FinanceMath.Check(Finance(balance: 0, room: 0), 1000));
             Assert.Equal("You cannot pay it now: $1000 is missing.", no.Last());

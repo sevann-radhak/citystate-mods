@@ -128,10 +128,10 @@ namespace CityAdvisor.Tests
         [Fact]
         public void TheFixSaysWhatExpandGivesAndCosts()
         {
-            Diagnosis d = Engine.Diagnose(Make(105f, 100f, canExpand: true, expandCapacity: 150f, expandPrice: 1234f), TestData.Calm());
+            Diagnosis d = Engine.Diagnose(Make(105f, 100f, canExpand: true, expandCapacity: 150f, expandPrice: 1234f, expected: 100f), TestData.Calm());
 
             Assert.Equal(50f, d.ExpandPlaces);
-            Assert.Equal("Use EXPAND in the inspector. EXPAND gives +50 places for $1234.", Texts().Fix(d));
+            Assert.Equal("Use EXPAND in the inspector. EXPAND gives +50 places for $1234 (about +$0/month).", Texts().Fix(d));
         }
 
         [Fact]
@@ -147,7 +147,7 @@ namespace CityAdvisor.Tests
         {
             Diagnosis d = Engine.Diagnose(Make(96f, 100f, canExpand: false, funding: 80f), TestData.Calm());
 
-            Assert.EndsWith("Raise funding (now 80 %).", Texts().Fix(d));
+            Assert.EndsWith("Raise funding (now 80%, about +$0/month).", Texts().Fix(d));
         }
 
         // ---------- 4. Groups ----------
@@ -177,7 +177,7 @@ namespace CityAdvisor.Tests
             ProblemGroup group = report.Problems.Single(g => g.Problem == ProblemId.Full);
 
             Assert.Equal(2, group.Buildings.Count);
-            Assert.Equal("Total: 214 users for 200 places (107 %). Most full: School #1 at 110 %.", Texts().Cause(group));
+            Assert.Equal("Total: 214 users for 200 places (107%). Most full: School #1 at 110%.", Texts().Cause(group));
         }
 
         // ---------- 5. Expenses ----------
@@ -253,7 +253,7 @@ namespace CityAdvisor.Tests
             ProblemTexts texts = Texts();
 
             Assert.Equal("1 of Energy: network too large", texts.Title(group));
-            Assert.Equal("The network uses only 10 % of its capacity. The game marks these buildings as wasted money.", texts.Cause(group));
+            Assert.Equal("The network uses only 10% of its capacity. The game marks these buildings as wasted money.", texts.Cause(group));
         }
 
         // ---------- 7. One card for one fact ----------
@@ -317,30 +317,17 @@ namespace CityAdvisor.Tests
             Assert.DoesNotContain(GameAlerts.Uncovered(counts), x => x.Alert == GameAlert.Expenses);
         }
 
-        // ---------- 9. Security and education ----------
+        // ---------- 9. Security ----------
 
-        private static Advice SecurityCard(float? education)
+        [Fact]
+        public void TheGenericSecurityCardKeepsTheGameFix()
         {
             int[] counts = new int[(int)GameAlert.Security + 1];
             counts[(int)GameAlert.Security] = 4;
-            return ServicesAdvisor.GameAlertAdvice(counts, new Advice[0], education).Single(a => a.Category == Category.Security);
-        }
 
-        [Fact]
-        public void LowEducationChangesTheSecurityFix()
-        {
-            Advice card = SecurityCard(30f);
+            Advice card = ServicesAdvisor.GameAlertAdvice(counts, new Advice[0]).Single(a => a.Category == Category.Security);
 
-            Assert.Equal(TextKeys.GameAlertFixSecurityEducation, card.FixKey);
-            Assert.Equal(30, card.Args[2]);
-        }
-
-        [Theory]
-        [InlineData(60f)]
-        [InlineData(null)]
-        public void FairEducationKeepsTheSecurityFix(float? education)
-        {
-            Assert.Equal(HealthKeys.GameAlertFix(GameAlert.Security), SecurityCard(education).FixKey);
+            Assert.Equal(HealthKeys.GameAlertFix(GameAlert.Security), card.FixKey);
         }
 
         // ---------- 10. People per unit ----------

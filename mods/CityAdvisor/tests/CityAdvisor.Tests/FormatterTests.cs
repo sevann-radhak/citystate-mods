@@ -99,7 +99,7 @@ namespace CityAdvisor.Tests
                 new[] { report.Buildings[0] }, 1771f, 1491f, 0f);
 
             Assert.Equal("1 of Education: saturated", texts.Title(group));
-            Assert.Equal("1,771 users for 1,491 places (119 %).", texts.Cause(group));
+            Assert.Equal("1,771 users for 1,491 places (119%).", texts.Cause(group));
         }
 
         [Theory]
@@ -126,7 +126,7 @@ namespace CityAdvisor.Tests
 
             var group = new ProblemGroup(Category.Education, ProblemId.OverCapacity, Severity.Critical,
                 new List<BuildingReport>(), 1771f, 1491f, 0f);
-            Assert.Equal("1.771 usuarios para 1.491 plazas (119 %).", texts.Cause(group));
+            Assert.Equal("1.771 usuarios para 1.491 plazas (119%).", texts.Cause(group));
         }
     }
 }
