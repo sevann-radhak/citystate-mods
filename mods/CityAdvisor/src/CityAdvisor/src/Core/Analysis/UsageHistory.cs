@@ -7,8 +7,8 @@ namespace CityAdvisor.src.Core.Analysis
     /// <summary>
     /// The last months of users and places of each open, non-utility building. Filled on each new month;
     /// the trend of each building is computed from it. Lot indices are reused by the game, so each lot
-    /// also keeps its category: a different category starts a new history, and a lot that is no longer
-    /// eligible loses its history. Pure logic: the game layer saves and restores it.
+    /// also keeps its category and its rounded position (R-07): a different category or another position starts a
+    /// new history, and a lot that is no longer eligible loses its history. Pure logic: the game layer saves and restores it.
     /// </summary>
     public sealed class UsageHistory
     {
@@ -18,7 +18,17 @@ namespace CityAdvisor.src.Core.Analysis
         private sealed class LotHistory
         {
             public Category Category;
+            public bool HasPosition;   // False for a history restored from a file made before the position was saved: the first match sets it
+            public int PosX;
+            public int PosZ;
             public readonly List<UsageSample> Samples = new();
+
+            /// <summary>The same lot: the same category and, when known, the same rounded position.</summary>
+            public bool Matches(BuildingSnapshot b)
+            {
+                return Category == b.Category
+                    && (!HasPosition || (PosX == HistoryValidation.Round(b.X) && PosZ == HistoryValidation.Round(b.Z)));
+            }
         }
 
         private readonly Dictionary<int, LotHistory> byLot = new();
@@ -41,10 +51,17 @@ namespace CityAdvisor.src.Core.Analysis
 
             foreach (BuildingSnapshot b in eligible)
             {
-                if (!byLot.TryGetValue(b.LotIndex, out LotHistory history) || history.Category != b.Category)
+                if (!byLot.TryGetValue(b.LotIndex, out LotHistory history) || !history.Matches(b))
                 {
                     history = new LotHistory { Category = b.Category };
                     byLot[b.LotIndex] = history;
+                }
+
+                if (!history.HasPosition)
+                {
+                    history.HasPosition = true;
+                    history.PosX = HistoryValidation.Round(b.X);
+                    history.PosZ = HistoryValidation.Round(b.Z);
                 }
 
                 history.Samples.Add(new UsageSample(b.Users, b.Capacity));
@@ -60,7 +77,7 @@ namespace CityAdvisor.src.Core.Analysis
         {
             foreach (BuildingSnapshot b in buildings)
             {
-                b.Trend = IsEligible(b) && byLot.TryGetValue(b.LotIndex, out LotHistory history) && history.Category == b.Category
+                b.Trend = IsEligible(b) && byLot.TryGetValue(b.LotIndex, out LotHistory history) && history.Matches(b)
                     ? UsageTrend.From(history.Samples)
                     : UsageTrend.Unknown;
             }
@@ -83,15 +100,38 @@ namespace CityAdvisor.src.Core.Analysis
             return byLot.TryGetValue(lotIndex, out LotHistory history) ? history.Category : null;
         }
 
-        /// <summary>Restores the samples of one lot from a saved file. Damaged lists are ignored.</summary>
-        public void Restore(int lotIndex, Category category, IEnumerable<UsageSample> samples)
+        /// <summary>The rounded position (x, z) saved with a lot. Null when the lot has none or the position is not known.</summary>
+        public (int X, int Z)? PositionOf(int lotIndex)
         {
-            LotHistory history = new() { Category = category };
-            history.Samples.AddRange(samples);
-            if (history.Samples.Count is > 0 and <= MaxSamples)
+            return byLot.TryGetValue(lotIndex, out LotHistory history) && history.HasPosition ? (history.PosX, history.PosZ) : ((int, int)?)null;
+        }
+
+        /// <summary>
+        /// Restores the samples of one lot from a saved file. A damaged list (a value that is not valid, or more than
+        /// <see cref="MaxSamples"/>) is ignored. A file made before 1.2.1 has no position: pass null.
+        /// </summary>
+        public void Restore(int lotIndex, Category category, IEnumerable<UsageSample> samples, (int X, int Z)? position = null)
+        {
+            if (!HistoryValidation.IsValidLot(lotIndex) || !HistoryValidation.IsValidCategory((int)category))
             {
-                byLot[lotIndex] = history;
+                return;
             }
+
+            List<UsageSample> clean = HistoryValidation.CleanSamples(samples, MaxSamples);
+            if (clean == null)
+            {
+                return;
+            }
+
+            LotHistory history = new() { Category = category };
+            history.Samples.AddRange(clean);
+            if (position.HasValue)
+            {
+                history.HasPosition = true;
+                history.PosX = position.Value.X;
+                history.PosZ = position.Value.Z;
+            }
+            byLot[lotIndex] = history;
         }
 
         /// <summary>Lot indices that have samples, for saving.</summary>

@@ -10,13 +10,13 @@ namespace CityAdvisor.src.Core.Localization
         /// <summary>Short label of a building's status, e.g. "Over capacity".</summary>
         public static string Status(ProblemId problem)
         {
-            return Build("status", problem);
+            return Prefix + "status." + SharedName(problem);
         }
 
         /// <summary>Title of a problem card. Building titles take the count and the category name.</summary>
         public static string Title(ProblemId problem)
         {
-            return IsNetwork(problem) ? Prefix + "problem.network.title" : Build("problem", problem) + ".title";
+            return IsNetwork(problem) ? Prefix + "problem.network.title" : Prefix + "problem." + SharedName(problem) + ".title";
         }
 
         /// <summary>Cause line. Takes the numbers from <see cref="Diagnosis.Args"/>.</summary>
@@ -51,6 +51,30 @@ namespace CityAdvisor.src.Core.Localization
         public static bool IsNetwork(ProblemId problem)
         {
             return problem is ProblemId.NetworkOverloaded or ProblemId.NetworkNearLimit or ProblemId.NetworkWatch;
+        }
+
+        /// <summary>
+        /// Status and title are the same for every cause of an abandoned building and for both closing risks: only the cause
+        /// and the fix lines differ.
+        /// </summary>
+        private static string SharedName(ProblemId problem)
+        {
+            switch (problem)
+            {
+                case ProblemId.AbandonedPower:
+                case ProblemId.AbandonedWater:
+                case ProblemId.AbandonedRoad:
+                case ProblemId.AbandonedTransport:
+                case ProblemId.AbandonedLowDemand:
+                case ProblemId.AbandonedLowLandValue:
+                case ProblemId.AbandonedFlood:
+                    return "abandoned";
+                case ProblemId.FloodRisk:
+                case ProblemId.NoRoadRisk:
+                    return "closingRisk";
+                default:
+                    return problem == ProblemId.None ? "ok" : Camel(problem.ToString());
+            }
         }
 
         private static string Build(string group, ProblemId problem)

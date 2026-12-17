@@ -181,5 +181,11 @@ namespace CityAdvisor.src.UI
 
         /// <summary>Status chip click. Saved with the settings.</summary>
         void SetStatusFilter(BuildingFilter filter);
+
+        /// <summary>True while the NEW chip of this id is shown (not clicked yet, and fewer than three city loads since the update).</summary>
+        bool IsNewChipVisible(string id);
+
+        /// <summary>The first click on a NEW element: its chip goes away for good.</summary>
+        void DismissNewChip(string id);
     }
 }

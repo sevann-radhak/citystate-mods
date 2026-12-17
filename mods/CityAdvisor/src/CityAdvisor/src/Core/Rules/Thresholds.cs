@@ -65,6 +65,12 @@ namespace CityAdvisor.src.Core.Rules
         /// <summary>Road or flood checks at this count or more mean the building is blocked.</summary>
         public const int BlockedChecks = 5;
 
+        /// <summary>Building budget (LotData.budget, 0 to 100) below this value is a warning: cost and quality fall with it.</summary>
+        public const float BuildingBudgetWarning = 75f;
+
+        /// <summary>Building budget below this value (and from the warning mark) is "watch".</summary>
+        public const float BuildingBudgetWatch = 100f;
+
         /// <summary>Funding value with no funding hint in the fix text.</summary>
         public const float FullFunding = 100f;
 

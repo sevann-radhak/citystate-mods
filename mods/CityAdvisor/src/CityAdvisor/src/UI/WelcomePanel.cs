@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using CityAdvisor.src.Core.Analysis;
 using CityAdvisor.src.Core.Localization;
@@ -8,9 +9,10 @@ using UnityEngine.UI;
 namespace CityAdvisor.src.UI
 {
     /// <summary>
-    /// The welcome tour: a small centred window with five steps (Next, Back, Skip). It is built like the options
+    /// The welcome tour: a small centred window with eight steps (Next, Back, Skip). It is built like the options
     /// window: the whole window is rebuilt on each step, and its height follows the content.
-    /// Finish, Skip and the close cross (X) call onFinished; Close() does not (the tour is then shown again later).
+    /// The same window shows "What's new" (<see cref="OpenNews"/>): one card per step, with its own button (Show, Try) and
+    /// no Skip. Finish, Skip and the close cross (X) call onFinished; Close() does not (the window is then shown again later).
     /// </summary>
     public sealed class WelcomePanel
     {
@@ -22,7 +24,7 @@ namespace CityAdvisor.src.UI
 
         private const float IconSize = 128f;
         private const float TitleHeight = 96f;       // Two lines of the bold title
-        private const float BodyHeight = 176f;       // Four lines of the body
+        private const float BodyHeight = 264f;       // Six lines of the body (the longest steps need five)
         private const float DotSize = 14f;
         private const float DotGap = 10f;
         private const float ButtonHeight = 60f;
@@ -33,17 +35,21 @@ namespace CityAdvisor.src.UI
 
         private static readonly string[] TitleKeys =
         {
-            TextKeys.WelcomeStep1Title, TextKeys.WelcomeStep2Title, TextKeys.WelcomeStep3Title,
-            TextKeys.WelcomeStep4Title, TextKeys.WelcomeStep5Title,
+            TextKeys.WelcomeStep1Title, TextKeys.WelcomeStep2Title, TextKeys.WelcomeStep3Title, TextKeys.WelcomeStep4Title,
+            TextKeys.WelcomeStep5Title, TextKeys.WelcomeStep6Title, TextKeys.WelcomeStep7Title, TextKeys.WelcomeStep8Title,
         };
 
         private static readonly string[] BodyKeys =
         {
-            TextKeys.WelcomeStep1Body, TextKeys.WelcomeStep2Body, TextKeys.WelcomeStep3Body,
-            TextKeys.WelcomeStep4Body, TextKeys.WelcomeStep5Body,
+            TextKeys.WelcomeStep1Body, TextKeys.WelcomeStep2Body, TextKeys.WelcomeStep3Body, TextKeys.WelcomeStep4Body,
+            TextKeys.WelcomeStep5Body, TextKeys.WelcomeStep6Body, TextKeys.WelcomeStep7Body, TextKeys.WelcomeStep8Body,
         };
 
         private readonly WelcomeTour tour = new();
+        private IReadOnlyList<WhatsNewCard> news;          // Not null: the window shows these cards, not the tour
+        private string newsTitle;
+        private Func<WhatsNewAction, bool> onAction;
+        private int newsIndex;
         private GameObject window;
         private Func<string, string> text;
         private Action onFinished;
@@ -52,8 +58,11 @@ namespace CityAdvisor.src.UI
 
         public bool IsOpen => window != null;
 
-        /// <summary>The step shown now (0 .. 4).</summary>
-        public int Step => tour.Step;
+        /// <summary>The step (or card) shown now.</summary>
+        public int Step => news != null ? newsIndex : tour.Step;
+
+        /// <summary>True when the window shows "What's new" and not the tour.</summary>
+        public bool IsNews => news != null;
 
         /// <summary>Opens the tour at a step. Does nothing when it is open already or the game's UI is not ready.</summary>
         /// <param name="text">Gets the text of a key, in the mod's language.</param>
@@ -69,6 +78,7 @@ namespace CityAdvisor.src.UI
 
             this.text = text;
             this.onFinished = onFinished;
+            news = null;
             if (!iconLoaded)
             {
                 iconLoaded = true;   // Loaded once; a missing file leaves no picture
@@ -76,6 +86,27 @@ namespace CityAdvisor.src.UI
             }
 
             tour.GoTo(step);
+            Build();
+        }
+
+        /// <summary>Opens "What's new" at a card. Does nothing when a window is open already or the game's UI is not ready.</summary>
+        /// <param name="title">The window title, e.g. "What's new in 1.2.1".</param>
+        /// <param name="onFinished">Runs on the last card's Close and on the close cross (X).</param>
+        /// <param name="onAction">Runs when the button of a card is pressed; returns true when the window must close (the news count as seen).</param>
+        public void OpenNews(Func<string, string> text, string title, IReadOnlyList<WhatsNewCard> cards, Action onFinished,
+            Func<WhatsNewAction, bool> onAction, int card)
+        {
+            if (window != null || SGModUIResources._ == null || cards == null || cards.Count == 0)
+            {
+                return;
+            }
+
+            this.text = text;
+            this.onFinished = onFinished;
+            this.onAction = onAction;
+            news = cards;
+            newsTitle = title;
+            newsIndex = Math.Max(0, Math.Min(cards.Count - 1, card));
             Build();
         }
 
@@ -103,8 +134,15 @@ namespace CityAdvisor.src.UI
             }
 
             SGModUIResources kit = SGModUIResources._;
-            int step = tour.Step;
-            bool showIcon = tour.IsFirst && icon != null;
+            bool isNews = news != null;
+            int step = isNews ? newsIndex : tour.Step;
+            int count = isNews ? news.Count : WelcomeTour.StepCount;
+            bool isFirst = step == 0;
+            bool isLast = step == count - 1;
+            WhatsNewCard card = isNews ? news[step] : null;
+            string titleKey = isNews ? card.TitleKey : TitleKeys[step];
+            string bodyKey = isNews ? card.BodyKey : BodyKeys[step];
+            bool showIcon = !isNews && isFirst && icon != null;
 
             // Vertical layout, computed from the content so nothing overlaps or leaves the window.
             float pictureTop = 24f;
@@ -116,7 +154,7 @@ namespace CityAdvisor.src.UI
             float contentHeight = counterTop + CounterHeight + 24f;
 
             GameObject shown = null;
-            RectTransform w = kit.CreateWindow(text(TextKeys.WelcomeTitle), Width, contentHeight + TitleAndFooter, out RectTransform content,
+            RectTransform w = kit.CreateWindow(isNews ? newsTitle : text(TextKeys.WelcomeTitle), Width, contentHeight + TitleAndFooter, out RectTransform content,
                 () => Dismissed(shown));
             shown = w.gameObject;
             window = shown;
@@ -132,47 +170,73 @@ namespace CityAdvisor.src.UI
                 _ = ServicePanel.Box(content, Margin + ((InnerWidth - IconSize) / 2f), pictureTop, IconSize, IconSize, Color.white, null, icon);
             }
 
-            ServicePanel.Text(content, "<b>" + text(TitleKeys[step]) + "</b>", Margin, titleTop, (int)InnerWidth, (int)TitleHeight, 36,
+            ServicePanel.Text(content, "<b>" + text(titleKey) + "</b>", Margin, titleTop, (int)InnerWidth, (int)TitleHeight, 36,
                 TMPro.TextAlignmentOptions.Center, wrap: true);
-            ServicePanel.Text(content, text(BodyKeys[step]), Margin, bodyTop, (int)InnerWidth, (int)BodyHeight, 28,
+            ServicePanel.Text(content, text(bodyKey), Margin, bodyTop, (int)InnerWidth, (int)BodyHeight, 28,
                 TMPro.TextAlignmentOptions.TopLeft, wrap: true);
 
-            // Five dots, centred: the current step is dark.
-            float dotsWidth = (WelcomeTour.StepCount * DotSize) + ((WelcomeTour.StepCount - 1) * DotGap);
+            // One dot per step, centred: the current step is dark.
+            float dotsWidth = (count * DotSize) + ((count - 1) * DotGap);
             float dotLeft = Margin + ((InnerWidth - dotsWidth) / 2f);
-            for (int i = 0; i < WelcomeTour.StepCount; i++)
+            for (int i = 0; i < count; i++)
             {
                 _ = ServicePanel.Box(content, dotLeft + (i * (DotSize + DotGap)), dotsTop, DotSize, DotSize,
                     i == step ? Palette.ActiveButton : Palette.Track);
             }
 
-            // Buttons: Skip and Back on the left, Next (or Start playing) on the right.
+            // Buttons: Skip (the tour) or the card button (the news) and Back on the left, Next (or Start playing, Close) on the right.
             float x = Margin;
-            if (!tour.IsLast)
+            if (!isNews && !isLast)
             {
                 Image skip = ServicePanel.Box(content, x, buttonsTop, SkipWidth, ButtonHeight, Palette.ButtonBackground, Finish);
                 Button(skip, text(TextKeys.WelcomeSkip));
                 x += SkipWidth + Gap;
             }
+            else if (isNews && card.ButtonKey != null)
+            {
+                WhatsNewAction action = card.Action;
+                Image act = ServicePanel.Box(content, x, buttonsTop, SkipWidth, ButtonHeight, Palette.ButtonBackground, () =>
+                {
+                    if (onAction != null && onAction(action))
+                    {
+                        Finish();
+                    }
+                });
+                Button(act, text(card.ButtonKey));
+                x += SkipWidth + Gap;
+            }
 
-            if (!tour.IsFirst)
+            if (!isFirst)
             {
                 Image back = ServicePanel.Box(content, x, buttonsTop, BackWidth, ButtonHeight, Palette.ButtonBackground, GoBack);
                 Button(back, text(TextKeys.WelcomeBack));
             }
 
-            string nextKey = tour.IsLast ? TextKeys.WelcomeDone : TextKeys.WelcomeNext;
+            string nextKey = isLast ? (isNews ? TextKeys.WhatsNewClose : TextKeys.WelcomeDone) : TextKeys.WelcomeNext;
             Image next = ServicePanel.Box(content, Margin + InnerWidth - NextWidth, buttonsTop, NextWidth, ButtonHeight, Palette.ActiveButton, GoNext);
             Button(next, text(nextKey), Palette.InkOnActive);
 
             // Step counter, under the buttons, at the left.
-            TMPro.TextMeshProUGUI counter = ServicePanel.Text(content, string.Format(text(TextKeys.WelcomeStep), step + 1, WelcomeTour.StepCount),
+            TMPro.TextMeshProUGUI counter = ServicePanel.Text(content, string.Format(text(TextKeys.WelcomeStep), step + 1, count),
                 Margin, counterTop, 200, (int)CounterHeight, 24, TMPro.TextAlignmentOptions.Right);
             counter.color = Palette.InkMuted;
         }
 
         private void GoNext()
         {
+            if (news != null)
+            {
+                if (newsIndex >= news.Count - 1)
+                {
+                    Finish();
+                    return;
+                }
+
+                newsIndex++;
+                Build();
+                return;
+            }
+
             if (tour.IsLast)
             {
                 Finish();
@@ -185,6 +249,16 @@ namespace CityAdvisor.src.UI
 
         private void GoBack()
         {
+            if (news != null)
+            {
+                if (newsIndex > 0)
+                {
+                    newsIndex--;
+                    Build();
+                }
+                return;
+            }
+
             if (tour.Back())
             {
                 Build();

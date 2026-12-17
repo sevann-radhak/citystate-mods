@@ -52,7 +52,7 @@ namespace CityAdvisor.Tests
         }
 
         [Theory]
-        [InlineData(4, ProblemId.SwitchedOff)]
+        [InlineData(4, ProblemId.NoRoadRisk)]   // 1.2.1 (G-04): the risk shows from the first check
         [InlineData(5, ProblemId.NoRoad)]
         public void RoadlessBuildingIsBlockedAtFiveChecks(int passes, ProblemId expected)
         {

@@ -5,6 +5,7 @@ using CityAdvisor.src.Core.City;
 using CityAdvisor.src.Core.Coverage;
 using CityAdvisor.src.Core.Domain;
 using CityAdvisor.src.Core.Localization;
+using CityAdvisor.src.Core.Pipeline;
 using CityAdvisor.src.Core.Transit;
 using System;
 using System.Collections.Generic;
@@ -22,9 +23,13 @@ namespace CityAdvisor.src.UI
     {
         // The kit window leaves 48 units on the sides and at the bottom, and 120 at the top (title).
         private const float WindowWidth = 1400f;
-        private const float WindowHeight = 1900f;
         private const float Width = WindowWidth - 96f;
-        private const float Height = WindowHeight - 168f;
+
+        // U-03: the height follows the game canvas (min(1900, canvas height - 80)); the list takes what the fixed parts leave.
+        private float windowHeight = PanelLayout.MaxWindowHeight;
+        private float Height => windowHeight - 168f;
+        private float FooterTop => Height - 48f;
+        private float EmptyDetailTop => FooterTop - 64f;
 
         // Vertical layout inside the content area (Services mode). The last element must end before Height.
         private const float CardsTop = 104f;    // Category cards, below the summary and the staff line
@@ -34,7 +39,6 @@ namespace CityAdvisor.src.UI
         private const float ChipTop = 544f;     // Sub-type chips (only with a category that has them)
         private const float TabHeight = 60f;    // Tabs and the rings button; their top is 608 with a chip row, else 544
         private const float DetailHeight = 280f;
-        private const float FooterTop = 1684f;
         private const float CityListTop = 112f;  // City mode: the list starts under the header
 
         // The list is placed again on every refresh; these are only its first size.
@@ -43,7 +47,6 @@ namespace CityAdvisor.src.UI
 
         // With no building selected, the detail is one short line at the foot, and the list takes the rest.
         private const float EmptyDetailHeight = 56f;
-        private const float EmptyDetailTop = FooterTop - 64f;
 
         private const float CardWidth = 311f;
         private const float RowWidth = Width - 56f;   // Space for the scroll bar
@@ -82,13 +85,19 @@ namespace CityAdvisor.src.UI
         private bool refreshing;                  // Our own redraw moves the scroll: it is no interaction
         private string scrollToGoalKey;           // OpenCityGoal: the goal row that goes to the top
         private RectTransform selectedRow;       // The row of the selected building in the list just drawn; null when none
+        private readonly Dictionary<string, RectTransform> cardRows = new();   // The row of each card of the list just drawn (by advice id)
+        private string revealCardId;             // A card button was pressed: the next list build puts this card at the top
+        private float revealAt;                  // ...if it comes within RevealSeconds
+        private const float RevealSeconds = 2f;
         private bool goalsSeeded;                // The first goal that is not met starts open, once per opening of the panel
         private bool cityMode;                   // Services | City: not saved, the panel opens in Services
         private const int BuildingPage = 60;    // Buildings tab: rows drawn at once (audit A-04); "Show more" adds a page
         private int buildingLimit = BuildingPage;
-        private float detailTop = EmptyDetailTop;
+        private float detailTop;
         private float detailHeight = EmptyDetailHeight;
         private TMPro.TextMeshProUGUI measurer;   // Hidden label: the height of a wrapped text before its row is made
+
+        private const float FooterTextWidth = Width - 56f - 12f;
 
         /// <summary>Size of every text of the mod's windows (options: text size). 1 = the normal size.</summary>
         public static float TextScale { get; set; } = 1f;
@@ -129,13 +138,15 @@ namespace CityAdvisor.src.UI
 
                     Refresh();
                 },
-                a => AdviceCard(a, host.Texts, false, true));
+                a => AdviceCard(a, host.Texts, false, true),
+                (id, row) => cardRows[id] = row, RevealCard);
             goalsSeeded = false;
             scrollToTop = true;
             scrollToSelected = false;
             cityMode = false;
             SGModUIResources kit = SGModUIResources._;
-            RectTransform w = kit.CreateWindow(title, WindowWidth, WindowHeight, out content, OnWindowClosed);
+            windowHeight = PanelLayout.WindowHeight(GameCanvas.Height);
+            RectTransform w = kit.CreateWindow(title, WindowWidth, windowHeight, out content, OnWindowClosed);
             window = w.gameObject;
             StyleTitle(w);
 
@@ -163,7 +174,8 @@ namespace CityAdvisor.src.UI
             }
 
             detail = NewContainer(content, 0f, EmptyDetailTop, Width, EmptyDetailHeight);
-            _ = Text(content, Muted(host.Text.Get(TextKeys.PanelFooter, host.KeyLabels.Markers, host.KeyLabels.Panel)), 0, FooterTop, (int)Width, 40, 28);
+            _ = Text(content, Muted(host.Text.Get(TextKeys.PanelFooter, host.KeyLabels.Markers, host.KeyLabels.Panel)), 0, FooterTop, (int)FooterTextWidth, 40, 28);
+
             Button gear = kit.CreateIconButton(content, UiSprites.Gear, Width - 56f, FooterTop - 4f, 56f,
                 () => host.OpenSettings(), host.Text.Get(TextKeys.ConfigTooltip));
             Image gearBack = gear.GetComponent<Image>();
@@ -201,6 +213,16 @@ namespace CityAdvisor.src.UI
             foreach (TMPro.TextMeshProUGUI label in title.GetComponentsInChildren<TMPro.TextMeshProUGUI>(true))
             {
                 label.color = Palette.HeaderInk;
+
+                // A long title ("What's new in City Advisor 1.2.1", or a longer translation) shrinks down to 60 % on one line, then ends
+                // with an ellipsis, so it never runs under the close button.
+                float size = label.fontSize;
+                label.enableWordWrapping = false;
+                label.margin = new Vector4(label.margin.x, label.margin.y, Mathf.Max(label.margin.z, 110f), label.margin.w);   // Room for the close button
+                label.fontSizeMax = size;
+                label.fontSizeMin = Mathf.Max(1f, size * 0.6f);
+                label.enableAutoSizing = true;
+                label.overflowMode = TMPro.TextOverflowModes.Ellipsis;
             }
         }
 
@@ -246,6 +268,7 @@ namespace CityAdvisor.src.UI
         {
             window = null;
             top = listRows = detail = content = helpCard = null;
+            haveShown = false;
             measurer = null;
             helpAreas.Clear();
             help.Close();
@@ -266,13 +289,37 @@ namespace CityAdvisor.src.UI
             scrollToSelected = true;
         }
 
-        /// <summary>Rebuilds all content. The list keeps its scroll position (in pixels).</summary>
+        /// <summary>
+        /// A card button that shows something on the map was pressed: the next list build puts that card's top at the top of the list
+        /// (as far as the content below allows), so the card stays in view when its button turns into "Hide on map".
+        /// </summary>
+        public void RevealCard(string adviceId)
+        {
+            revealCardId = adviceId;
+            revealAt = Time.realtimeSinceStartup;
+        }
+
+        /// <summary>Rebuilds all content (a player action or the Refresh button). The list keeps its scroll position (in pixels).</summary>
         public void Refresh()
+        {
+            Refresh(false);
+        }
+
+        /// <summary>
+        /// F3, after a scan: rebuilds only the sections whose content changed (the header with the cards, the list, the detail).
+        /// A section that did not change keeps its objects. City mode always rebuilds (its list has no signature).
+        /// </summary>
+        public void RefreshChanged()
+        {
+            Refresh(true);
+        }
+
+        private void Refresh(bool onlyChanged)
         {
             refreshing = true;
             try
             {
-                RefreshCore();
+                RefreshCore(onlyChanged);
             }
             finally
             {
@@ -286,7 +333,20 @@ namespace CityAdvisor.src.UI
             return IsOpen && IsVisible && (ContainsScreenPoint(mouse) || now - LastInteraction < 2f);
         }
 
-        private void RefreshCore()
+        /// <summary>The three parts of the window that are rebuilt on their own (F3).</summary>
+        private enum Section
+        {
+            Top,
+            List,
+            Detail,
+        }
+
+        private Section building;                          // The section being built now: the help signs it makes belong to it
+        private ulong shownTop, shownList, shownDetail;    // The signatures of what the window shows
+        private bool haveShown;                            // False until the first full build
+        private ulong cityBuilds;                          // City mode has no signature: each build is a new one
+
+        private void RefreshCore(bool onlyChanged)
         {
             if (window == null || top == null)
             {
@@ -296,7 +356,6 @@ namespace CityAdvisor.src.UI
             ScrollRect scroll = listRows?.GetComponentInParent<ScrollRect>();
             // Pixels, not a fraction: the list changes height and rows when a building is selected.
             float savedPixelY = scroll != null ? scroll.content.anchoredPosition.y : 0f;
-            selectedRow = null;
 
             CityReport report = host.Report;
             ProblemTexts texts = host.Texts;
@@ -322,11 +381,35 @@ namespace CityAdvisor.src.UI
             float tabTop = chips.Count > 0 || transportLine ? ChipTop + 64f : ChipTop;
             float listTop = cityMode ? CityListTop : tabTop + TabHeight + 12f;
             float listBottom = cityMode ? FooterTop - 8f : detailTop - 12f;
+
+            IReadOnlyList<Advice> cards = cityMode ? null : view.Cards(host.Advice);
+            IReadOnlyList<BuildingReport> buildings = cityMode ? null : view.Buildings(report.Buildings);
+
+            // F3: what changed since the last build. A player action (onlyChanged = false) rebuilds everything.
+            ulong sigTop, sigList, sigDetail;
+            if (cityMode)
+            {
+                sigTop = sigList = ++cityBuilds;
+                sigDetail = 0UL;
+            }
+            else
+            {
+                (sigTop, sigList, sigDetail) = Signatures(report, view, cards, buildings, texts, tabTop, hasSelection);
+            }
+            bool all = !onlyChanged || !haveShown;
+            bool doTop = all || sigTop != shownTop;
+            bool doList = all || sigList != shownList;
+            bool doDetail = all || sigDetail != shownDetail;
+            shownTop = sigTop;
+            shownList = sigList;
+            shownDetail = sigDetail;
+            haveShown = true;
+
             if (scroll != null)
             {
                 RectTransform scrollRect = scroll.GetComponent<RectTransform>();
                 scrollRect.anchoredPosition = new Vector2(0f, -listTop);
-                scrollRect.sizeDelta = new Vector2(Width, listBottom - listTop);
+                scrollRect.sizeDelta = new Vector2(Width, Mathf.Max(120f, listBottom - listTop));
             }
             if (detail != null)
             {
@@ -336,11 +419,71 @@ namespace CityAdvisor.src.UI
             }
             top.sizeDelta = new Vector2(Width, cityMode ? CityListTop : tabTop + TabHeight);
 
-            helpAreas.Clear();
-            Clear(top);
-            Clear(listRows);
-            Clear(detail);
+            helpAreas.RemoveAll(h => (h.Section == Section.Top && doTop) || (h.Section == Section.List && doList) || (h.Section == Section.Detail && doDetail));
+            if (doTop)
+            {
+                Clear(top);
+            }
+            if (doList)
+            {
+                selectedRow = null;
+                cardRows.Clear();
+                Clear(listRows);
+            }
+            if (doDetail)
+            {
+                Clear(detail);
+            }
 
+            if (doTop)
+            {
+                building = Section.Top;
+                BuildTop(report, view, filter, texts, chips, transport, transportLine, tabTop, natureOnly, cards, buildings);
+            }
+
+            if (doList)
+            {
+                building = Section.List;
+                if (cityMode)
+                {
+                    MilestoneGoalView firstUnmet = goalsSeeded ? null : report.Overview?.Milestones?.Goals.FirstOrDefault(g => !g.Met);
+                    if (firstUnmet != null)
+                    {
+                        goalsSeeded = true;
+                        _ = expanded.Add(CityTab.GoalKey(firstUnmet));
+                    }
+
+                    cityTab.ScrollToGoal = scrollToGoalKey;
+                    cityTab.Fill(listRows, RowWidth);
+                    if (scrollToGoalKey != null && cityTab.GoalRow != null)
+                    {
+                        selectedRow = cityTab.GoalRow;
+                    }
+                }
+                else if (tab == TabProblems)
+                {
+                    FillProblems(cards, texts);
+                }
+                else
+                {
+                    FillBuildings(buildings, texts);
+                }
+
+                RestoreScroll(scroll, savedPixelY);
+            }
+
+            if (doDetail && !cityMode)
+            {
+                building = Section.Detail;
+                FillDetail(report, texts);
+            }
+        }
+
+        /// <summary>The header and its buttons, the category cards, the filter line, the chips and the tabs.</summary>
+        private void BuildTop(CityReport report, ViewFilter view, IReadOnlyCollection<Category> filter, ProblemTexts texts,
+            IReadOnlyList<ServiceKind> chips, CategorySummary transport, bool transportLine, float tabTop, bool natureOnly,
+            IReadOnlyList<Advice> cards, IReadOnlyList<BuildingReport> buildings)
+        {
             // A notice shares the header: the summary gets smaller and the notice goes below it.
             bool hasNotice = !string.IsNullOrEmpty(host.Notice);
             int headerHeight = hasNotice ? 34 : 52;
@@ -370,25 +513,11 @@ namespace CityAdvisor.src.UI
 
             if (cityMode)
             {
-                MilestoneGoalView firstUnmet = goalsSeeded ? null : report.Overview?.Milestones?.Goals.FirstOrDefault(g => !g.Met);
-                if (firstUnmet != null)
-                {
-                    goalsSeeded = true;
-                    _ = expanded.Add(CityTab.GoalKey(firstUnmet));
-                }
-
-                cityTab.ScrollToGoal = scrollToGoalKey;
-                cityTab.Fill(listRows, RowWidth);
-                if (scrollToGoalKey != null && cityTab.GoalRow != null)
-                {
-                    selectedRow = cityTab.GoalRow;
-                }
-                RestoreScroll(scroll, savedPixelY);
                 return;
             }
 
             // Staff (second line) and monthly cost of the same buildings as the summary: they follow the filter.
-            ViewTotals totals = ViewTotals.Of(view.Buildings(report.Buildings));
+            ViewTotals totals = ViewTotals.Of(buildings);
             StaffLine(totals, hasNotice ? 62f : 52f);
             for (int i = 0; i < report.Categories.Count; i++)
             {
@@ -472,8 +601,6 @@ namespace CityAdvisor.src.UI
             }
 
             // Tabs: counts come from the same view as the list, so they always match it. Nature alone has no Buildings tab.
-            IReadOnlyList<Advice> cards = view.Cards(host.Advice);
-            IReadOnlyList<BuildingReport> buildings = view.Buildings(report.Buildings);
             _ = MakeButton(top, host.Text.Get(TextKeys.TabProblems, cards.Count(a => a.IsProblem)), 0, tabTop, 400, TabHeight, 30,
                 () => ChooseTab(TabProblems), tab == TabProblems);
             if (!natureOnly)
@@ -484,18 +611,244 @@ namespace CityAdvisor.src.UI
             Image rings = MakeButton(top, host.Text.Get(TextKeys.RingsToggle), Width - 420f, tabTop, 420f, TabHeight, 33,
                 host.ToggleRings, host.ShowRings);
             SGModUIResources.SetTooltip(rings, host.Text.Get(TextKeys.RingsTooltip));
+        }
 
+        // ---------- Signatures of the sections (F3) ----------
+
+        /// <summary>
+        /// A hash of what each section would show: the texts it would write and the numbers behind them. Two builds with the same
+        /// signature look the same, so the second one is skipped. A part of the state that a player action changes (tab, filter,
+        /// selection, theme, text size) is in the signatures too, as a second guard: those actions rebuild everything anyway.
+        /// </summary>
+        private (ulong Top, ulong List, ulong Detail) Signatures(CityReport report, ViewFilter view, IReadOnlyList<Advice> cards,
+            IReadOnlyList<BuildingReport> buildings, ProblemTexts texts, float tabTop, bool hasSelection)
+        {
+            // Header and category cards
+            Fnv t = Fnv.Start();
+            t.Add((int)Palette.Theme);
+            t.Add(TextScale, 100);
+            t.Add(tab);
+            t.Add(tabTop, 1);
+            t.Add(hasSelection);
+            t.Add(host.Notice);
+            t.Add(Header(report, view));
+            ViewTotals totals = ViewTotals.Of(buildings);
+            t.Add(totals.Cost, 1);
+            t.Add(totals.Workers, 1);
+            t.Add(totals.Jobs, 1);
+            t.Add(totals.Vacancies, 1);
+            t.Add(totals.Jobs > 0f ? host.Insight.Staff(totals) : null);
+            foreach (Category c in host.Filter.OrderBy(c => c))
+            {
+                t.Add((int)c);
+            }
+            t.Add(view.HasKindFilter);
+            foreach (ServiceKind kind in host.ChipKinds)
+            {
+                t.Add(host.KindChip(kind));
+                t.Add(host.IsKindChosen(kind));
+            }
+            t.Add(host.KeepsFilter);
+            t.Add(host.IconsShown);
+            t.Add(host.ShowRings);
+            t.Add(cards.Count(a => a.IsProblem));
+            t.Add(buildings.Count);
+            ProblemCounts.Totals badge = ProblemCounts.Split(host.Advice);
+            t.Add(badge.City);
+            t.Add(badge.CityCritical);
+            t.Add(badge.Services);
+            t.Add(badge.ServicesCritical);
+            foreach (CategorySummary c in report.Categories)
+            {
+                t.Add((int)c.Category);
+                t.Add(c.Count);
+                t.Add((int)c.Level);
+                t.Add(c.LevelCount);
+                t.Add(c.Usage, 100);
+                t.Add(c.Cost, 1);
+                t.Add(c.HomesAtRisk);
+                t.Add(c.AtRisk);
+                t.Add(c.GameAlerts);
+                t.Add(c.FleetInUse);
+                t.Add(c.FleetSize);
+                t.Add(c.FleetNeeded);
+                t.Add(c.Count > 0 && c.Category != Category.Nature && !c.Category.IsUtility() ? host.Insight.Filling(c) : null);
+            }
+            NatureSummary nature = report.Nature;
+            t.Add(nature != null && nature.HasHomes);
+            t.Add(nature?.Average ?? 0f, 10);
+            t.Add(nature?.ShareBelowGood ?? 0f, 10);
+            IReadOnlyList<ParkSnapshot> parks = report.Parks;
+            t.Add(parks?.Count ?? 0);
+            t.Add(parks != null ? parks.Sum(p => p.MonthlyCost) : 0f, 1);
+
+            // List
+            Fnv l = Fnv.Start();
+            l.Add((int)Palette.Theme);
+            l.Add(TextScale, 100);
+            l.Add(tab);
+            l.Add(buildingLimit);
+            l.Add((int)host.Sort);
+            l.Add((int)host.StatusFilter);
+            l.Add(host.SelectedLot);
+            l.Add(host.SelectedProblem);
+            l.Add(host.FocusedCard);
+            l.Add(host.FocusIsAll);
+            l.Add(host.FocusAllCount);
+            l.Add(host.ActivePlan?.Id);
+            int open = 0;
+            foreach (string key in expanded)
+            {
+                open ^= key.GetHashCode();
+            }
+            l.Add(open);
+            l.Add(expanded.Count);
             if (tab == TabProblems)
             {
-                FillProblems(cards, texts);
+                bool urgent = report.Overview?.Finance != null && FinanceView.Verdict(report.Overview.Finance) == FinanceVerdict.Urgent;
+                l.Add(urgent ? FinanceMath.MonthsOfCash(report.Overview.Finance) ?? 0 : -1);
+                foreach (Advice a in cards)
+                {
+                    AddCardSignature(ref l, a, texts);
+                }
             }
             else
             {
-                FillBuildings(buildings, texts);
+                IReadOnlyList<TransitLine> lines = host.TransitLines;
+                if (host.Filter.Contains(Category.Transport) && lines != null)
+                {
+                    l.Add(lines.Count);
+                    l.Add(host.HighlightLine);
+                    foreach (TransitLine line in lines)
+                    {
+                        l.Add(line.Id);
+                        l.Add(line.Number);
+                        TransitLineStats st = line.Stats;
+                        l.Add(st != null);
+                        if (st != null)
+                        {
+                            l.Add(st.Users);
+                            l.Add(st.Assigned);
+                            l.Add(st.Optimal);
+                            l.Add(st.Stops);
+                            l.Add(st.LengthMeters, 0.1);
+                            l.Add(st.CostPerCommuter, 1);
+                            l.Add(st.MissingBuses);
+                        }
+                    }
+                    CityAdvisor.src.Core.City.PulseSnapshot pulse = report.Overview?.Pulse;
+                    l.Add(pulse?.CarShare ?? -1f, 1);
+                    l.Add(pulse?.BusShare ?? -1f, 1);
+                    l.Add(pulse?.WalkShare ?? -1f, 1);
+                }
+                List<BuildingReport> ordered = BuildingOrder.Apply(buildings, null, host.Sort, BuildingFilter.All).ToList();
+                int selectedAt = ordered.FindIndex(b => b.Snapshot.LotIndex == host.SelectedLot);
+                int limit = Math.Max(buildingLimit, selectedAt + 1);
+                l.Add(ordered.Count);
+                for (int i = 0; i < ordered.Count && i < limit; i++)
+                {
+                    AddRowSignature(ref l, ordered[i], texts);
+                }
+            }
+            AddVehicleSignature(ref l);
+
+            // Detail
+            Fnv d = Fnv.Start();
+            d.Add((int)Palette.Theme);
+            d.Add(TextScale, 100);
+            d.Add(hasSelection);
+            d.Add(host.SelectedLot);
+            d.Add(host.SelectedProblem);
+            BuildingReport selected = Find(report, host.SelectedLot);
+            if (selected != null)
+            {
+                d.Add((long)ScanFingerprint.OfBuilding(selected.Snapshot));
+                d.Add(texts.Status(selected.Diagnosis));
+                d.Add(selected.Usage, 1000);
+                d.Add(Tag(selected, texts));
+                d.Add(host.CatchmentOf(selected)?.Count ?? -1);
+                foreach (CategorySummary c in report.Categories)
+                {
+                    d.Add(c.FleetInUse);
+                    d.Add(c.FleetSize);
+                    d.Add(c.FleetNeeded);
+                }
+                foreach (Advice a in host.Advice)
+                {
+                    d.Add(a.Id);
+                    d.Add((int)a.Severity);
+                }
+            }
+            Advice problem = host.SelectedProblem != null ? host.Advice.FirstOrDefault(a => a.Id == host.SelectedProblem) : null;
+            if (problem != null)
+            {
+                AddCardSignature(ref d, problem, texts);
+            }
+            AddVehicleSignature(ref d);
+            return (t.Value, l.Value, d.Value);
+        }
+
+        /// <summary>The texts of a card, its level and its open parts: what the card (and its building rows) would show.</summary>
+        private void AddCardSignature(ref Fnv h, Advice a, ProblemTexts texts)
+        {
+            h.Add(a.Id);
+            h.Add((int)a.Severity);
+            h.Add(host.AdviceTexts.Title(a));
+            h.Add(host.AdviceTexts.Cause(a));
+            h.Add(host.AdviceTexts.Note(a));
+            h.Add(host.AdviceTexts.Fix(a));
+            h.Add(host.AdviceTexts.Money(a));
+            h.Add(a.Places.Count);
+            h.Add(a.Plan != null);
+            h.Add(a.Spend == null ? -1 : (int)a.Spend.Risk);
+            h.Add(a.CityGoal);
+            h.Add(MilestoneRules.HelpsStar(host.Report.Overview?.Milestones, a));
+            if (IsPlanOpen(a))
+            {
+                foreach (string line in host.Plans.Lines(a.Service.Value, a.Plan))
+                {
+                    h.Add(line);
+                }
+            }
+            if (HasBuildings(a))
+            {
+                h.Add(a.Group.Buildings.Count);
+                if (expanded.Contains(a.Id))
+                {
+                    (List<BuildingReport> shown, int hidden) = ExpandedRows(a);
+                    h.Add(hidden);
+                    foreach (BuildingReport b in shown)
+                    {
+                        AddRowSignature(ref h, b, texts);
+                    }
+                }
+            }
+        }
+
+        private void AddRowSignature(ref Fnv h, BuildingReport b, ProblemTexts texts)
+        {
+            h.Add(b.Snapshot.LotIndex);
+            h.Add(texts.BuildingName(b));
+            h.Add(texts.Chip(b));
+            h.Add(Tag(b, texts));
+            h.Add(b.Usage, 100);
+            h.Add(b.IsOpen);
+            h.Add((int)b.Level);
+            h.Add(host.Insight.Arrow(b.Snapshot.Trend));
+        }
+
+        /// <summary>The vehicle list under the selected building.</summary>
+        private void AddVehicleSignature(ref Fnv h)
+        {
+            int lot = host.SelectedLot;
+            if (lot < 0)
+            {
+                return;
             }
 
-            RestoreScroll(scroll, savedPixelY);
-            FillDetail(report, texts);
+            h.Add(host.FleetRow(lot));
+            IReadOnlyList<FleetListRow> rows = host.VehicleList(lot);
+            h.Add(rows != null ? FleetList.Key(rows) : null);
         }
 
         /// <summary>A tab button: another tab shows another list, so the detail and the open proposal close.</summary>
@@ -514,24 +867,61 @@ namespace CityAdvisor.src.UI
 
             // The problems (Critical and Warning cards) of the whole city, at the corner of each button: red when one is Critical.
             ProblemCounts.Totals t = ProblemCounts.Split(host.Advice);
-            Badge(services, Width - 216f - 34f, t.Services, t.ServicesCritical, TextKeys.ModeServicesBadge);
-            Badge(city, Width - 8f - 34f, t.City, t.CityCritical, TextKeys.ModeCityBadge);
+            Badge(services, Width - 216f + 8f, t.Services, t.ServicesCritical, TextKeys.ModeServicesBadge);
+            Badge(city, Width - 8f + 8f, t.City, t.CityCritical, TextKeys.ModeCityBadge);
         }
 
-        private void Badge(Image button, float x, int count, bool critical, string tooltipKey)
+        private void Badge(Image button, float right, int count, bool critical, string tooltipKey)
         {
             if (count <= 0)
             {
                 return;
             }
 
-            // One red for all the badges, with a white ring: the colour no longer depends on the severity (the tooltip says it).
-            Image ring = Box(top, x - 2f, -2f, 38f, 38f, Palette.BadgeRing, null, UiSprites.Disc);
-            Image disc = Box((RectTransform)ring.transform, 2f, 2f, 34f, 34f, Palette.BadgeRed, null, UiSprites.Disc);
-            TMPro.TextMeshProUGUI n = Text((RectTransform)disc.transform, "<b>" + (count > 99 ? "99+" : count.ToString(host.Text.Culture)) + "</b>", 0, 0, 34, 34, 22,
-                TMPro.TextAlignmentOptions.Center);
-            n.color = Palette.InkOnActive;
+            // One red for all the badges (the tooltip says how many are critical). Round, at the top right corner of the tab, not clipped:
+            // it starts at the top edge of the header and hangs out of the tab only by a few units to the right.
+            float d = BadgeLabel.Diameter(TextScale);
+            (_, TMPro.TextMeshProUGUI label) = CountBadge(top, right - d, 0f, d, count);
             SGModUIResources.SetTooltip(button, host.Text.Get(tooltipKey, count));
+
+            // The tab's own label moves left of the badge.
+            TMPro.TextMeshProUGUI own = button.GetComponentInChildren<TMPro.TextMeshProUGUI>();
+            if (own != null)
+            {
+                own.margin = new Vector4(0f, 0f, d * 0.55f, 0f);
+            }
+        }
+
+        /// <summary>
+        /// A count badge: a dark thin line, a white ring and a red disc with the count in bold white, centred. "99+" above 99.
+        /// The ModButton badge uses it too. <paramref name="x"/> and <paramref name="y"/> are the top left corner (y down).
+        /// </summary>
+        internal static (Image Root, TMPro.TextMeshProUGUI Label) CountBadge(Transform parent, float x, float y, float diameter, int count)
+        {
+            float k = diameter / 60f;
+            float dark = Mathf.Max(1f, Mathf.Round(2f * k));
+            float white = Mathf.Max(1f, Mathf.Round(3f * k));
+            float edge = dark + white;
+            Image outer = Box(parent, x, y, diameter, diameter, Palette.BadgeOuter, null, UiSprites.Disc);
+            _ = Box((RectTransform)outer.transform, dark, dark, diameter - (2f * dark), diameter - (2f * dark), Palette.BadgeRing, null, UiSprites.Disc);
+            float inner = diameter - (2f * edge);
+            Image disc = Box((RectTransform)outer.transform, edge, edge, inner, inner, Palette.BadgeRed, null, UiSprites.Disc);
+            TMPro.TextMeshProUGUI label = Text((RectTransform)disc.transform, string.Empty, 0, 0, (int)inner, (int)inner, 30, TMPro.TextAlignmentOptions.Center);
+            label.color = Palette.InkOnActive;
+            label.raycastTarget = false;
+            SetBadgeCount(label, count, diameter);
+            return (outer, label);
+        }
+
+        /// <summary>The count of a badge in bold: the font follows the disc, and "99+" takes a smaller one.</summary>
+        internal static void SetBadgeCount(TMPro.TextMeshProUGUI label, int count, float diameter)
+        {
+            string text = BadgeLabel.Of(count, System.Globalization.CultureInfo.InvariantCulture);
+            float k = diameter / 60f;
+            int size = Mathf.Max(1, Mathf.RoundToInt((text.Length >= 3 ? 26f : 38f) * k / Mathf.Max(0.1f, TextScale)));
+            label.text = "<b>" + text + "</b>";
+            label.fontSizeMax = Scaled(size);
+            label.fontSize = Scaled(size);
         }
 
         /// <summary>True in City mode: a plan opened there draws its site whatever the filter.</summary>
@@ -798,6 +1188,17 @@ namespace CityAdvisor.src.UI
             bool toTop = scrollToTop;
             scrollToTop = false;
             scrollToSelected = false;
+
+            // A card button that shows something on the map was pressed: that card goes to the top of the list.
+            RectTransform revealCard = null;
+            if (revealCardId != null)
+            {
+                if (Time.realtimeSinceStartup - revealAt <= RevealSeconds && !cardRows.TryGetValue(revealCardId, out revealCard))
+                {
+                    revealCard = null;
+                }
+                revealCardId = null;
+            }
             if (scroll == null)
             {
                 return;
@@ -821,6 +1222,13 @@ namespace CityAdvisor.src.UI
                 // AddRow makes a row with the default pivot and the content's layout group places it from the top edge:
                 // anchoredPosition.y = -(distance from the top of the content) - height * (1 - pivot.y).
                 target = -selectedRow.anchoredPosition.y - (selectedRow.rect.height * (1f - selectedRow.pivot.y));
+                scroll.velocity = Vector2.zero;
+            }
+            else if (revealCard != null)
+            {
+                // The top of the card at the top of the list; near the end of the list it stays as high as the content below allows.
+                float rowTop = -revealCard.anchoredPosition.y - (revealCard.rect.height * (1f - revealCard.pivot.y));
+                target = ListScroll.OffsetForRow(rowTop, contentRect.rect.height, scroll.viewport.rect.height);
                 scroll.velocity = Vector2.zero;
             }
             contentRect.anchoredPosition = new Vector2(x, Mathf.Clamp(target, 0f, max));
@@ -940,14 +1348,18 @@ namespace CityAdvisor.src.UI
             {
                 // The row above has the "Map" button
             }
-            else if (advice.Places.Count == 1)
+            else if (advice.Places.Count > 0 || advice.MapAction == CardMapAction.Line)
             {
-                list.Add(new CardAction(focused ? host.Text.Get(TextKeys.FocusCardOff) : host.Text.Get(TextKeys.ActionGoHome), () => host.ShowPlaces(advice), focused, placesTip));
-            }
-            else if (advice.Places.Count > 1)
-            {
-                list.Add(new CardAction(focused ? host.Text.Get(TextKeys.FocusCardOff) : host.Text.Get(TextKeys.ActionShowHomes, advice.Places.Count),
-                    () => host.ShowPlaces(advice), focused, placesTip));
+                // The label follows what the button does: a line, streets, a stop, homes with stops, or homes.
+                string label = advice.MapAction switch
+                {
+                    CardMapAction.Line => host.Text.Get(TextKeys.ActionShowLine),
+                    CardMapAction.Streets => host.Text.Get(TextKeys.ActionShowStreets, advice.Places.Count),
+                    CardMapAction.Stop => host.Text.Get(TextKeys.ActionGoStop),
+                    CardMapAction.HomesAndStops => host.Text.Get(TextKeys.ActionShowHomesStops),
+                    _ => advice.Places.Count == 1 ? host.Text.Get(TextKeys.ActionGoHome) : host.Text.Get(TextKeys.ActionShowHomes, advice.Places.Count),
+                };
+                list.Add(new CardAction(focused ? host.Text.Get(TextKeys.FocusCardOff) : label, () => { RevealCard(advice.Id); host.ShowPlaces(advice); }, focused, placesTip));
             }
 
             if (advice.CityGoal != null)
@@ -959,7 +1371,7 @@ namespace CityAdvisor.src.UI
             if (advice.Plan != null)
             {
                 bool open = IsPlanOpen(advice);
-                list.Add(new CardAction(open ? host.Plans.HideButton : host.Plans.ShowButton, () => host.TogglePlan(advice), open));
+                list.Add(new CardAction(open ? host.Plans.HideButton : host.Plans.ShowButton, () => { RevealCard(advice.Id); host.TogglePlan(advice); }, open));
             }
 
             if (withGroup && HasBuildings(advice))
@@ -1008,6 +1420,22 @@ namespace CityAdvisor.src.UI
         private void AdviceCard(Advice advice, ProblemTexts texts, bool first, bool inCity = false)
         {
             List<CardAction> actions = Actions(advice, !inCity, !inCity);
+
+            // The NEW chip of the bus advice: until the first click on the card or its buttons, or three city loads.
+            bool busNew = !inCity && advice.Id != null && advice.Id.StartsWith(BusCardPrefix, StringComparison.Ordinal)
+                && host.IsNewChipVisible(WhatsNew.ChipBusAdvice);
+            if (busNew)
+            {
+                for (int i = 0; i < actions.Count; i++)
+                {
+                    CardAction original = actions[i];
+                    actions[i] = new CardAction(original.Label, () =>
+                    {
+                        host.DismissNewChip(WhatsNew.ChipBusAdvice);
+                        original.OnClick();
+                    }, original.Active, original.Tooltip);
+                }
+            }
             float width = actions.Count > 0 ? RowWidth - 330f : RowWidth - 56f;
             string title = "<b>" + host.AdviceTexts.Title(advice) + "</b>";
             if (MilestoneRules.HelpsStar(host.Report.Overview?.Milestones, advice))
@@ -1038,11 +1466,23 @@ namespace CityAdvisor.src.UI
             float extra = lines.Count > 0 ? 26f + (lines.Count * lineHeight) : 0f;
 
             RectTransform row = SGModUIResources.AddRow(listRows, body + 10f + extra);
+            if (!inCity && advice.Id != null)
+            {
+                cardRows[advice.Id] = row;
+            }
             // SPEC v8.5: a click on the card shows it in the bottom box; the chosen card is tinted.
             // In City mode there is no detail box: the card has no click.
             bool chosen = !inCity && host.SelectedProblem == advice.Id;
             Image card = Box(row, 0f, 0f, RowWidth, body + extra, chosen ? Palette.SelectedRow : Palette.RowBackground,
-                inCity ? null : () => host.SelectProblem(advice.Id));
+                inCity ? null : () =>
+                {
+                    if (busNew)
+                    {
+                        host.DismissNewChip(WhatsNew.ChipBusAdvice);
+                    }
+
+                    host.SelectProblem(advice.Id);
+                });
             RectTransform r = (RectTransform)card.transform;
             _ = Box(r, 0f, 0f, 8f, body + extra, Palette.ForSeverity(advice.Severity));
             float titleX = 28f;
@@ -1053,11 +1493,17 @@ namespace CityAdvisor.src.UI
                 _ = Text((RectTransform)chip.transform, "<b>" + host.Text.Get(TextKeys.CardFirst) + "</b>", 0, 0, 120, 36, 26, TMPro.TextAlignmentOptions.Center).color = Palette.InkOnActive;
                 titleX += 132f;
             }
+            if (busNew)
+            {
+                NewChip(r, titleX, 8f, host.Text.Get(TextKeys.NewChip));
+                titleX += NewChipWidth + 12f;
+            }
             if (advice.Spend != null && advice.Spend.Risk is MoneyRisk.CannotPay or MoneyRisk.Danger)
             {
                 bool no = advice.Spend.Risk == MoneyRisk.CannotPay;
-                Image chip = Box(r, titleX, 8f, 170f, 36f, no ? Palette.ChipCritical : Palette.ChipWarning);
-                _ = Text((RectTransform)chip.transform, "<b>" + host.Text.Get(no ? TextKeys.CardNoMoney : TextKeys.CardMoneyRisk) + "</b>", 0, 0, 170, 36, 24, TMPro.TextAlignmentOptions.Center).color = Palette.InkOnActive;
+                Color fill = no ? Palette.ChipCritical : Palette.ChipWarning;
+                Image chip = Box(r, titleX, 8f, 170f, 36f, fill);
+                _ = Text((RectTransform)chip.transform, "<b>" + host.Text.Get(no ? TextKeys.CardNoMoney : TextKeys.CardMoneyRisk) + "</b>", 0, 0, 170, 36, 24, TMPro.TextAlignmentOptions.Center).color = Palette.InkOn(fill);
                 titleX += 182f;
             }
             _ = Text(r, title, titleX, 10, (int)(width - (titleX - 28f)), (int)titleHeight, CardTitleSize);
@@ -1088,7 +1534,8 @@ namespace CityAdvisor.src.UI
 
             if (!inCity && HasBuildings(advice) && expanded.Contains(advice.Id))
             {
-                foreach (BuildingReport b in advice.Group.Buildings.Where(host.View.PassesBuilding))
+                (List<BuildingReport> rows, int hidden) = ExpandedRows(advice);
+                foreach (BuildingReport b in rows)
                 {
                     BuildingRow(b, 78f, false, texts);
                     if (host.SelectedLot == b.Snapshot.LotIndex)
@@ -1096,7 +1543,42 @@ namespace CityAdvisor.src.UI
                         VehicleList(b.Snapshot.LotIndex);   // The same list as the Buildings tab, open under the row
                     }
                 }
+                if (hidden > 0)
+                {
+                    // F4: a group of hundreds of buildings does not draw hundreds of rows; the Buildings tab has them all.
+                    RectTransform more = SGModUIResources.AddRow(listRows, 56f);
+                    _ = Text(more, Muted(host.Text.Get(TextKeys.PanelAndMore, hidden)), 40, 8, (int)RowWidth - 80, 40, 29);
+                }
             }
+        }
+
+        private const int ExpandedRowLimit = 30;       // F4: rows of an opened group; the rest is "and N more"
+        private const string BusCardPrefix = "transit|Bus|";
+        private const float NewChipWidth = 110f;
+
+        /// <summary>The building rows an opened card draws: the first <see cref="ExpandedRowLimit"/>, and the selected building when it is further down.</summary>
+        private (List<BuildingReport> Shown, int Hidden) ExpandedRows(Advice advice)
+        {
+            List<BuildingReport> all = advice.Group.Buildings.Where(host.View.PassesBuilding).ToList();
+            if (all.Count <= ExpandedRowLimit)
+            {
+                return (all, 0);
+            }
+
+            List<BuildingReport> shown = all.Take(ExpandedRowLimit).ToList();
+            BuildingReport selected = all.Skip(ExpandedRowLimit).FirstOrDefault(b => b.Snapshot.LotIndex == host.SelectedLot);
+            if (selected != null)
+            {
+                shown.Add(selected);
+            }
+            return (shown, all.Count - shown.Count);
+        }
+
+        /// <summary>The small "NEW" chip (ActiveButton, white text) of a new function. 110 wide, 36 high.</summary>
+        internal static void NewChip(RectTransform parent, float x, float y, string label)
+        {
+            Image chip = Box(parent, x, y, NewChipWidth, 36f, Palette.ActiveButton);
+            _ = Text((RectTransform)chip.transform, "<b>" + label + "</b>", 0, 0, (int)NewChipWidth, 36, 24, TMPro.TextAlignmentOptions.Center).color = Palette.InkOnActive;
         }
 
         /// <summary>A card with buildings to view. The bus shortage of a city without depots has none.</summary>
@@ -1354,9 +1836,12 @@ namespace CityAdvisor.src.UI
         // ---------- Detail box ----------
 
         /// <summary>
-        /// SPEC v8.5, 2: the chosen problem card in the bottom box: its title and its fix (two lines at most), and its
-        /// buttons (places, plan, "Go" for one building) in one row at the right. The cause is on the card of the list.
+        /// SPEC v8.5, 2: the chosen problem card in the bottom box: its title, its cause and its fix (each cut to fit above the
+        /// buttons), and its buttons (places, plan, "Go" for one building) in one row at the right.
         /// </summary>
+        private const int DetailTextSize = 28;
+        private const float DetailLine = 38f;
+
         private void ProblemDetail(RectTransform box, Advice advice)
         {
             List<CardAction> actions = Actions(advice, false);
@@ -1369,9 +1854,22 @@ namespace CityAdvisor.src.UI
             float width = Width - 60f;
             _ = Box(box, 0f, 0f, 8f, detailHeight, Palette.ForSeverity(advice.Severity));
             _ = Text(box, "<b>" + host.AdviceTexts.Title(advice) + "</b>", 30, 10, (int)width, 54, 37);
+
+            // The cause, then the fix; both end above the row of buttons. The cause is not left out: a card shown with
+            // only a title and a fix (1.2.0) left the player with the question "why?" and a big empty box.
+            float bottom = actions.Count > 0 ? detailHeight - ActionHeight - 20f : detailHeight - 12f;
+            float top = 68f;
+            string cause = host.AdviceTexts.Cause(advice);
             string fix = Green("<b>" + host.Text.Get(TextKeys.DetailSolution) + "</b>") + " " + host.AdviceTexts.Fix(advice);
-            float fixHeight = Mathf.Min(Measure(fix, width, 30), 92f);
-            _ = Text(box, fix, 30, 70, (int)width, (int)fixHeight, 30, wrap: true);
+            float fixHeight = Mathf.Min(Measure(fix, width, DetailTextSize), 2f * DetailLine);
+            float causeRoom = Mathf.Max(DetailLine, bottom - top - fixHeight - 6f);
+            if (!string.IsNullOrEmpty(cause))
+            {
+                float causeHeight = Mathf.Min(Measure(cause, width, DetailTextSize), causeRoom);
+                _ = Text(box, cause, 30, (int)top, (int)width, (int)causeHeight, DetailTextSize, wrap: true);
+                top += causeHeight + 6f;
+            }
+            _ = Text(box, fix, 30, (int)top, (int)width, (int)Mathf.Min(fixHeight, Mathf.Max(DetailLine, bottom - top)), DetailTextSize, wrap: true);
 
             // One row at the right, at the foot of the box.
             const float buttonWidth = 250f, gap = 12f;
@@ -1457,6 +1955,12 @@ namespace CityAdvisor.src.UI
 
             // Line 3: the service area (up to two lines); the "expensive" note closes it. The vehicles are in the list below.
             string line = ServiceArea(b);
+            // The budget of the building (inspector) and the city funding of its group, for every building that has them.
+            if (!s.IsFleet && !utility && s.IsBuilt)
+            {
+                string budgetLine = host.Text.Get(TextKeys.DetailBudget, Rounding.Whole(s.BuildingBudget), Rounding.Whole(s.FundingPercent));
+                line = line.Length > 0 ? budgetLine + " · " + line : budgetLine;
+            }
             string note = CostInsight.IsExpensiveForUse(b, CostInsight.MedianCost(report.Buildings, b.Category)) ? Amber(host.Insight.Expensive()) : null;
             if (line.Length > 0 || note != null)
             {
@@ -1512,7 +2016,7 @@ namespace CityAdvisor.src.UI
             float chipWidth = Mathf.Clamp(chipText.preferredWidth + 36f, 100f, Mathf.Max(100f, chipRoom));
             chip.rectTransform.sizeDelta = new Vector2(chipWidth, 44f);
             chipText.rectTransform.sizeDelta = new Vector2(chipWidth, 44f);
-            chipText.color = severity == Severity.Info ? Palette.InkOnActive : Palette.ChipInkOf(severity);
+            chipText.color = severity == Severity.Info ? Palette.InkOn(chipColour) : Palette.ChipInkOf(severity);
             x += chipWidth + 16f;
 
             if (s.MaxLevel > 1 && s.Level > 0 && goLeft - 16f - x > 140f)
@@ -1557,16 +2061,20 @@ namespace CityAdvisor.src.UI
         /// <summary>One place of the panel with an explanation.</summary>
         private readonly struct HelpArea
         {
-            public HelpArea(string id, string key, RectTransform rect, string body = null)
+            public HelpArea(string id, string key, RectTransform rect, string body = null, Section section = Section.Top)
             {
                 Id = id;
                 Key = key;
+                Section = section;
                 Rect = rect;
                 Body = body;
             }
 
             public string Id { get; }
             public string Key { get; }
+
+            /// <summary>The section of the panel that drew the sign: it goes when that section is rebuilt.</summary>
+            public Section Section { get; }
 
             /// <summary>A text built when the sign was drawn; when set it replaces the text of the key.</summary>
             public string Body { get; }
@@ -1583,7 +2091,7 @@ namespace CityAdvisor.src.UI
             _ = Text(ring.transform, Muted("<b>?</b>"), 0, 0, (int)HelpSize, (int)HelpSize, 23, TMPro.TextAlignmentOptions.Center);
             Image area = Box(parent, areaX - 8f, y - 6f, areaWidth + 16f, HelpSize + 12f, Color.clear);
             area.raycastTarget = true;   // The click does not go through to the map
-            helpAreas.Add(new HelpArea(id, key, (RectTransform)area.transform, body));
+            helpAreas.Add(new HelpArea(id, key, (RectTransform)area.transform, body, building));
         }
 
         /// <summary>The panel's rectangle in screen pixels. Null when it is not on screen.</summary>
@@ -1792,12 +2300,12 @@ namespace CityAdvisor.src.UI
             if (c.Cost > 0f)
             {
                 // At the right edge of the card, so the amounts of all the cards line up.
-                _ = Text(r, Muted(host.Money(c.Cost)), CardWidth - 18f - 170f, 64, 170, 36, 30, TMPro.TextAlignmentOptions.TopRight);
+                _ = Text(r, CardMuted(host.Money(c.Cost)), CardWidth - 18f - 170f, 64, 170, 36, 30, TMPro.TextAlignmentOptions.TopRight);
             }
 
             if (c.Count == 0)
             {
-                _ = Text(r, Muted(host.Text.Get(TextKeys.CardNone)), 18, 100, 275, 34, 28);
+                _ = Text(r, CardMuted(host.Text.Get(TextKeys.CardNone)), 18, 100, 275, 34, 28);
             }
             else
             {
@@ -1823,7 +2331,7 @@ namespace CityAdvisor.src.UI
                     : c.Category.IsUtility() ? string.Empty : host.Insight.Filling(c);
                 if (filling.Length > 0)
                 {
-                    _ = Text(r, Muted(filling), 18, 136, 275, 30, 25);
+                    _ = Text(r, CardMuted(filling), 18, 136, 275, 30, 25);
                     if (c.Category == Category.Security && c.HomesAtRisk == 0 && c.AtRisk > 0)
                     {
                         // What makes crime, and what lowers it (the cards of the areas keep to the steps).
@@ -1850,17 +2358,17 @@ namespace CityAdvisor.src.UI
             if (parks != null && parks.Count > 0)
             {
                 // Park lots (ServiceType.Park): their number and the monthly cost of the budget line Parks.
-                _ = Text(r, Muted(host.Text.Get(TextKeys.CardParks, parks.Count, host.Money(parks.Sum(p => p.MonthlyCost)))), 18, 132, 275, 28, 22);
+                _ = Text(r, CardMuted(host.Text.Get(TextKeys.CardParks, parks.Count, host.Money(parks.Sum(p => p.MonthlyCost)))), 18, 132, 275, 32, 25);
             }
             if (nature == null || !nature.HasHomes)
             {
-                _ = Text(r, Muted(host.Text.Get(TextKeys.CardNone)), 18, 100, 275, 34, 28);
+                _ = Text(r, CardMuted(host.Text.Get(TextKeys.CardNone)), 18, 100, 275, 34, 28);
                 return;
             }
 
             int average = Rounding.Whole(nature.Average);
             _ = Text(r, "<b>" + average.ToString(host.Text.Culture) + "</b>", 18, 50, 120, 50, 46);
-            _ = Text(r, Muted("/ 100"), 130, 64, 150, 36, 30);
+            _ = Text(r, CardMuted("/ 100"), 130, 64, 150, 36, 30);
             _ = Text(r, host.Text.Get(TextKeys.CardNatureBelow, Rounding.Whole(nature.ShareBelowGood)), 18, 100, 275, 34, 26);
             _ = Box(r, 18f, 166f, 275f * Mathf.Clamp01(nature.Average / 100f), 6f, Palette.NatureBar(nature.Band));
             // Where nature comes from, and the game's own overlay (the mod does not open it: it hides the panel).
@@ -1922,6 +2430,12 @@ namespace CityAdvisor.src.UI
         internal static string Muted(string s)
         {
             return Colored(s, Palette.InkMuted);
+        }
+
+        /// <summary>A second line of a category card: the strong card ink, not the muted one (see ThemeColors.CardMutedHex).</summary>
+        internal static string CardMuted(string s)
+        {
+            return Colored(s, Palette.CardMuted);
         }
 
         internal static string Amber(string s)

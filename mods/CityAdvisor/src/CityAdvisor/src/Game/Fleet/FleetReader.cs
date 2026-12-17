@@ -23,10 +23,32 @@ namespace CityAdvisor.src.Game.Fleet
 
         private const int RoadSamples = 8;
 
-        private readonly List<int> slots = new();
+        // The request: the slots of the buildings the map shows, made on the main thread (managed data).
+        private readonly List<int> requestLot = new();
+        private readonly List<int> requestSlot = new();
+        private bool requested;
+
+        // The copy: the agents of those slots, made inside SGModAPI.TrafficUpdated, when the traffic jobs are done. Reused; never shrunk.
+        private TrafficAgent[] copy = new TrafficAgent[256];
+        private int[] copyLot = new int[256];
+        private int[] copySlot = new int[256];
+        private int copyCount;
+        private bool copyReady;
 
         /// <summary>Vehicles of the last read left out: no place written yet, or a stale slot.</summary>
         public int Skipped { get; private set; }
+
+        /// <summary>True while a request waits for the next TrafficUpdated.</summary>
+        public bool IsRequested => requested;
+
+        /// <summary>True when a copy of the agents is ready to be built into vehicles.</summary>
+        public bool HasCopy => copyReady;
+
+        /// <summary>The copy was built into vehicles: it is not built again. It stays in memory for <see cref="Describe"/> until the next request.</summary>
+        public void MarkBuilt()
+        {
+            copyReady = false;
+        }
 
         private bool ownIndexKept;   // An agent was seen with allAgentsIndex equal to its slot: the game keeps that field
 
@@ -44,23 +66,16 @@ namespace CityAdvisor.src.Game.Fleet
             return ownIndexKept && agentIndex != slot;
         }
 
-        /// <summary>True when the traffic job does not write the agents now: they can be read safely.</summary>
-        public static bool CanRead()
-        {
-            TrafficManager tm = TrafficManager._;
-            return tm != null && TrafficManager.allAgents.IsCreated && tm.dataHandle.IsCompleted;
-        }
-
         /// <summary>
-        /// The vehicles of the given lots, every slot with a vehicle (also parked ones). Call only when
-        /// <see cref="CanRead"/> is true. <paramref name="busLines"/> are the ids of the bus lines (allPaths indexes).
+        /// Asks for the vehicles of the given lots, every slot with a vehicle (also parked ones). Main thread, any time: it reads only the
+        /// lots' own lists. The agents are copied by <see cref="CopyAgents"/> at the next SGModAPI.TrafficUpdated (the only moment the
+        /// traffic jobs do not write them), and <see cref="Build"/> makes the vehicles from the copy.
         /// </summary>
-        public List<VehicleSnapshot> Read(IEnumerable<int> lots, ICollection<int> busLines)
+        public void Request(IEnumerable<int> lots)
         {
-            List<VehicleSnapshot> result = new();
-            Skipped = 0;
-            NativeArray<TrafficAgent> agents = TrafficManager.allAgents;
-            int read = 0;
+            requestLot.Clear();
+            requestSlot.Clear();
+            copyReady = false;
             foreach (int lotIndex in lots)
             {
                 LotUnit lu = GameServices.LotAt(lotIndex);
@@ -69,7 +84,6 @@ namespace CityAdvisor.src.Game.Fleet
                     continue;
                 }
 
-                slots.Clear();
                 LotHousehold[] list = IsDepot(lu) ? lu.data.households : lu.data.serviceFleet;
                 if (list == null)
                 {
@@ -78,38 +92,113 @@ namespace CityAdvisor.src.Game.Fleet
 
                 for (int k = 0; k < list.Length; k++)
                 {
-                    slots.Add(list[k].allAgentsIndex);
-                }
+                    int slot = list[k].allAgentsIndex;
+                    if (slot < 0)
+                    {
+                        continue;
+                    }
+                    if (requestSlot.Count >= MaxSlots)
+                    {
+                        break;
+                    }
 
-                foreach (int index in slots)
+                    requestLot.Add(lotIndex);
+                    requestSlot.Add(slot);
+                }
+            }
+            requested = true;
+        }
+
+        /// <summary>Forgets the request and the copy (a city unloads).</summary>
+        public void Clear()
+        {
+            requested = false;
+            copyReady = false;
+            copyCount = 0;
+            requestLot.Clear();
+            requestSlot.Clear();
+        }
+
+        /// <summary>
+        /// Call from SGModAPI.TrafficUpdated, on the main thread, every frame: it does nothing without a request. Copies the agent of each
+        /// requested slot into the reused buffer (a struct: a copy) and never touches the other agents. No allocation after the buffers have grown.
+        /// </summary>
+        public void CopyAgents()
+        {
+            if (!requested)
+            {
+                return;
+            }
+
+            TrafficManager tm = TrafficManager._;
+            if (tm == null || !TrafficManager.allAgents.IsCreated)
+            {
+                return;   // Not yet: the request stays
+            }
+
+            NativeArray<TrafficAgent> agents = TrafficManager.allAgents;
+            int n = requestSlot.Count;
+            if (copy.Length < n)
+            {
+                int size = Math.Max(n, copy.Length * 2);
+                Array.Resize(ref copy, size);
+                Array.Resize(ref copyLot, size);
+                Array.Resize(ref copySlot, size);
+            }
+
+            int count = 0;
+            int length = agents.Length;
+            for (int k = 0; k < n; k++)
+            {
+                int slot = requestSlot[k];
+                if (slot < 0 || slot >= length)
                 {
-                    if (index < 0 || index >= agents.Length || ++read > MaxSlots)
-                    {
-                        continue;
-                    }
-
-                    TrafficAgent agent = agents[index];
-                    FleetKind? kind = FleetKinds.FromAgentType(agent.agentTypeIndex);
-                    float3 p = agent.lanePosition;
-                    if (!kind.HasValue)
-                    {
-                        continue;   // Unknown agent types are ignored
-                    }
-                    if (!VehiclePositionCheck.IsValidPosition(p.x, p.y, p.z) || StaleSlot(index, agent.allAgentsIndex))
-                    {
-                        Skipped++;   // Not placed yet, or the slot points to an agent that is now another one
-                        continue;
-                    }
-
-                    // TrafficAgent.pathIndex is the step along the route, not the route: the route is allPaths[workPathIndex]
-                    // while goingToWork, else allPaths[homePathIndex] (TrafficAgent.GetNode, Census.DrawPath). A bus on a
-                    // line has the line id in both (TrafficManager.ManageBusLines).
-                    int route = RouteIdOf(agent);
-                    int line = kind.Value == FleetKind.Bus && busLines != null && busLines.Contains(route) ? route : -1;
-                    float heading = agent.rotation.eulerAngles.y;
-                    VehicleState state = VehicleStates.Map((byte)agent.state, route, agent.speed);
-                    result.Add(new VehicleSnapshot(index, kind.Value, lotIndex, p.x, p.y, p.z, heading, state, agent.speed, line, route, agent.pathIndex));
+                    continue;
                 }
+
+                copy[count] = agents[slot];
+                copyLot[count] = requestLot[k];
+                copySlot[count] = slot;
+                count++;
+            }
+            copyCount = count;
+            requested = false;
+            copyReady = true;
+        }
+
+        /// <summary>
+        /// The vehicles of the copy. <paramref name="busLines"/> are the ids of the bus lines (allPaths indexes). Reads no game data except
+        /// the copy, so it can run at any time of the frame. The copy stays for <see cref="Describe"/> until the next request.
+        /// </summary>
+        public List<VehicleSnapshot> Build(ICollection<int> busLines)
+        {
+            List<VehicleSnapshot> result = new(copyCount);
+            Skipped = 0;
+            for (int k = 0; k < copyCount; k++)
+            {
+                TrafficAgent agent = copy[k];
+                int index = copySlot[k];
+                int lotIndex = copyLot[k];
+                FleetKind? kind = FleetKinds.FromAgentType(agent.agentTypeIndex);
+                float3 p = agent.lanePosition;
+                if (!kind.HasValue)
+                {
+                    continue;   // Unknown agent types are ignored
+                }
+                if (!VehiclePositionCheck.IsValidPosition(p.x, p.y, p.z) || StaleSlot(index, agent.allAgentsIndex))
+                {
+                    Skipped++;   // Not placed yet, or the slot points to an agent that is now another one
+                    continue;
+                }
+
+                // TrafficAgent.pathIndex is the step along the route, not the route: the route is allPaths[workPathIndex]
+                // while goingToWork, else allPaths[homePathIndex] (TrafficAgent.GetNode, Census.DrawPath). A bus on a
+                // line has the line id in both (TrafficManager.ManageBusLines).
+                int route = RouteIdOf(agent);
+                int line = kind.Value == FleetKind.Bus && busLines != null && busLines.Contains(route) ? route : -1;
+                float heading = agent.rotation.eulerAngles.y;
+                VehicleState state = VehicleStates.Map((byte)agent.state, route, agent.speed);
+                result.Add(new VehicleSnapshot(index, kind.Value, lotIndex, p.x, p.y, p.z, heading, state, agent.speed, line, route, agent.pathIndex));
             }
             return result;
         }
@@ -120,19 +209,22 @@ namespace CityAdvisor.src.Game.Fleet
             return agent.goingToWork ? agent.workPathIndex : agent.homePathIndex;
         }
 
-        /// <summary>One agent, for the log of the position check: its speed values.</summary>
-        public static string Describe(int index)
+        /// <summary>One agent of the last copy, for the log of the position check: its speed values. "-" when it is not in the copy.</summary>
+        public string Describe(int index)
         {
-            NativeArray<TrafficAgent> agents = TrafficManager.allAgents;
-            if (!agents.IsCreated || index < 0 || index >= agents.Length)
+            for (int k = 0; k < copyCount; k++)
             {
-                return "-";
-            }
+                if (copySlot[k] != index)
+                {
+                    continue;
+                }
 
-            TrafficAgent a = agents[index];
-            System.Globalization.CultureInfo inv = System.Globalization.CultureInfo.InvariantCulture;
-            return "type=" + a.agentTypeIndex + " state=" + a.state + " allAgentsIndex=" + a.allAgentsIndex + " speed=" + a.speed.ToString("0.00", inv)
-                + " maxSpeed=" + a.maxSpeed.ToString("0.00", inv) + " route=" + RouteIdOf(a) + " step=" + a.pathIndex;
+                TrafficAgent a = copy[k];
+                System.Globalization.CultureInfo inv = System.Globalization.CultureInfo.InvariantCulture;
+                return "type=" + a.agentTypeIndex + " state=" + a.state + " allAgentsIndex=" + a.allAgentsIndex + " speed=" + a.speed.ToString("0.00", inv)
+                    + " maxSpeed=" + a.maxSpeed.ToString("0.00", inv) + " route=" + RouteIdOf(a) + " step=" + a.pathIndex;
+            }
+            return "-";
         }
 
         /// <summary>The roads as polylines on their centre lines, for the position check. Read once.</summary>

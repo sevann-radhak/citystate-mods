@@ -369,6 +369,102 @@
       "text": "Check power, water and road access. Rebuild if needed."
     },
     {
+      "key": "cityadvisor.fix.lowBuildingBudget",
+      "text": "Raise the building's budget in its inspector."
+    },
+    {
+      "key": "cityadvisor.cause.lowBuildingBudget",
+      "text": "Building budget {0}% (city funding {1}%). Its cost and service quality fall with it."
+    },
+    {
+      "key": "cityadvisor.problem.lowBuildingBudget.title",
+      "text": "{0} of {1}: low budget"
+    },
+    {
+      "key": "cityadvisor.status.lowBuildingBudget",
+      "text": "Low budget"
+    },
+    {
+      "key": "cityadvisor.fix.abandonedFlood",
+      "text": "Bulldoze the building and build again on dry land, away from the water."
+    },
+    {
+      "key": "cityadvisor.cause.abandonedFlood",
+      "text": "The game closed this building: its lot is under water."
+    },
+    {
+      "key": "cityadvisor.fix.abandonedLowLandValue",
+      "text": "Raise the land value with parks and services nearby, or bulldoze the building."
+    },
+    {
+      "key": "cityadvisor.cause.abandonedLowLandValue",
+      "text": "The game closed this building: the land value around it is too low."
+    },
+    {
+      "key": "cityadvisor.fix.abandonedLowDemand",
+      "text": "Raise the demand with more homes and jobs around it, or bulldoze the building."
+    },
+    {
+      "key": "cityadvisor.cause.abandonedLowDemand",
+      "text": "The game closed this building: the demand for it is too low."
+    },
+    {
+      "key": "cityadvisor.fix.abandonedTransport",
+      "text": "Connect the lot to the road network and put a bus line near it, then rebuild this building."
+    },
+    {
+      "key": "cityadvisor.cause.abandonedTransport",
+      "text": "The game closed this building: people could not reach it."
+    },
+    {
+      "key": "cityadvisor.fix.abandonedRoad",
+      "text": "Connect the lot to a street, then rebuild this building."
+    },
+    {
+      "key": "cityadvisor.cause.abandonedRoad",
+      "text": "The game closed this building: its lot lost the road access."
+    },
+    {
+      "key": "cityadvisor.fix.abandonedWater",
+      "text": "Add water capacity (see the Water card), then rebuild this building."
+    },
+    {
+      "key": "cityadvisor.cause.abandonedWater",
+      "text": "The game closed this building: the city uses more water than it makes."
+    },
+    {
+      "key": "cityadvisor.fix.abandonedPower",
+      "text": "Add power capacity (see the Energy card), then rebuild this building."
+    },
+    {
+      "key": "cityadvisor.cause.abandonedPower",
+      "text": "The game closed this building: the city uses more power than it makes."
+    },
+    {
+      "key": "cityadvisor.fix.noRoadRisk",
+      "text": "Connect the lot to a street of the road network, before the checks run out."
+    },
+    {
+      "key": "cityadvisor.fix.floodRisk",
+      "text": "Dry the area with the terrain tool Sponge, or move the building to higher ground, before the checks run out."
+    },
+    {
+      "key": "cityadvisor.cause.noRoadRisk",
+      "text": "No road access: check {0} of {1}. At {1} the game closes the building."
+    },
+    {
+      "key": "cityadvisor.cause.floodRisk",
+      "text": "Flood check {0} of {1}. At {1} the game closes the building."
+    },
+    {
+      "key": "cityadvisor.problem.closingRisk.title",
+      "text": "{0} of {1}: risk of closing"
+    },
+    {
+      "key": "cityadvisor.status.closingRisk",
+      "text": "Risk of closing"
+    },
+    {
       "key": "cityadvisor.fix.bankrupt",
       "text": "Raise taxes or cut costs until the cash is positive. Then open the closed buildings again: the game does not open them."
     },
@@ -378,7 +474,7 @@
     },
     {
       "key": "cityadvisor.fix.flooded",
-      "text": "Protect or move the building."
+      "text": "Dry the area with the terrain tool Sponge, or move the building to higher ground."
     },
     {
       "key": "cityadvisor.fix.switchedOff",
@@ -386,11 +482,11 @@
     },
     {
       "key": "cityadvisor.fix.noWorkers",
-      "text": "Few people can take these jobs. Zone homes nearby or put a bus line near it. Do not use EXPAND."
+      "text": "Zone homes nearby or put a bus line near it: few people can take these jobs. Do not use EXPAND."
     },
     {
       "key": "cityadvisor.fix.nearlyFull",
-      "text": "Plan an expansion."
+      "text": "Plan an expansion: use EXPAND in the inspector before it is full."
     },
     {
       "key": "cityadvisor.fix.fewWorkers",
@@ -534,7 +630,7 @@
     },
     {
       "key": "cityadvisor.fix.fillingSoon",
-      "text": "Plan an expansion now."
+      "text": "Plan an expansion now: use EXPAND in the inspector before it is full."
     },
     {
       "key": "cityadvisor.config.title",
@@ -951,6 +1047,122 @@
     {
       "key": "cityadvisor.transit.noRiders.fix",
       "text": "Move the stops near homes and jobs, or remove the line."
+    },
+    {
+      "key": "cityadvisor.busadvice.jam.title",
+      "text": "Jammed streets ({0})"
+    },
+    {
+      "key": "cityadvisor.busadvice.jam.cause",
+      "text": "Too many cars use these streets. The worst one runs at {2}% of normal speed.\n{1}"
+    },
+    {
+      "key": "cityadvisor.busadvice.jam.fix",
+      "text": "Build a parallel street, add a bus lane, or add a bus line that links the homes and jobs of these streets. A jam makes the bus more attractive."
+    },
+    {
+      "key": "cityadvisor.busadvice.jam.itemOneWay",
+      "text": "Speed {0}% of normal, {1} m, car lanes: {2}, one-way"
+    },
+    {
+      "key": "cityadvisor.busadvice.jam.itemTwoWay",
+      "text": "Speed {0}% of normal, {1} m, car lanes: {2}, two-way"
+    },
+    {
+      "key": "cityadvisor.busadvice.jam.itemLine",
+      "text": ". Line {0} runs here and is slow."
+    },
+    {
+      "key": "cityadvisor.busadvice.riders.title",
+      "text": "Line {0}: few riders for each bus"
+    },
+    {
+      "key": "cityadvisor.busadvice.riders.cause",
+      "text": "Line {0} has {1} buses ({2} km) and {3} riders. Cost for each rider: {4}. The game gives 1 bus for each {5} m of line."
+    },
+    {
+      "key": "cityadvisor.busadvice.riders.fix",
+      "text": "Make the line shorter, or take off parts with no homes or jobs. Put stops near dense homes and jobs."
+    },
+    {
+      "key": "cityadvisor.busadvice.bothEnds",
+      "text": "A rider needs a stop at home and a stop at work."
+    },
+    {
+      "key": "cityadvisor.busadvice.slow.title",
+      "text": "Line {0} is slow"
+    },
+    {
+      "key": "cityadvisor.busadvice.slow.cause",
+      "text": "Buses of line {0} drive at {1}% of free speed. Waiting and the ride take more time."
+    },
+    {
+      "key": "cityadvisor.busadvice.slow.note",
+      "text": "The worst street on its route runs at {2}% of normal speed."
+    },
+    {
+      "key": "cityadvisor.busadvice.slow.fix",
+      "text": "Move the line to streets with free traffic or a bus lane. A faster line means less waiting."
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.title",
+      "text": "Homes with no bus stop near"
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.cause",
+      "text": "The game looks for a stop within {0} m walking distance. {1} residents and {2} jobs here have none.{5}"
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.fix",
+      "text": "Follow the numbered proposals: add a stop to a line, extend a line, or make a new line to a job area."
+    },
+    {
+      "key": "cityadvisor.busadvice.emptyStop.title",
+      "text": "Line {0}: stop almost unused"
+    },
+    {
+      "key": "cityadvisor.busadvice.emptyStop.cause",
+      "text": "Within {1} m of this stop there are {2} residents and {3} jobs. Each stop costs {4} each month."
+    },
+    {
+      "key": "cityadvisor.busadvice.emptyStop.fix",
+      "text": "Move the stop near dense homes or jobs, or take it off the line."
+    },
+    {
+      "key": "cityadvisor.busadvice.close.title",
+      "text": "Line {0}: stops too close"
+    },
+    {
+      "key": "cityadvisor.busadvice.close.cause",
+      "text": "{1} pairs of stops are less than {2} m apart (nearest: {3} m). Each stop costs {4} each month, and their areas overlap."
+    },
+    {
+      "key": "cityadvisor.busadvice.close.fix",
+      "text": "Take off one stop of each close pair. The line gets faster."
+    },
+    {
+      "key": "cityadvisor.busadvice.far.title",
+      "text": "Line {0}: stops too far apart"
+    },
+    {
+      "key": "cityadvisor.busadvice.far.cause",
+      "text": "{1} gaps are longer than {2} m. Near the worst gap: {3} residents and {4} jobs. The game looks for a stop within {5} m, so they cannot ride."
+    },
+    {
+      "key": "cityadvisor.busadvice.far.fix",
+      "text": "Add a stop in the middle of the gap."
+    },
+    {
+      "key": "cityadvisor.busadvice.oneWay.title",
+      "text": "Line {0}: stops on one-way streets"
+    },
+    {
+      "key": "cityadvisor.busadvice.oneWay.cause",
+      "text": "{1} stops are on one-way streets, with no stop for the way back within {2} m. Riders going the other way ride almost the whole loop."
+    },
+    {
+      "key": "cityadvisor.busadvice.oneWay.fix",
+      "text": "Put a stop on the street for the way back, or move the line to a two-way street."
     },
     {
       "key": "cityadvisor.status.gettingFull",
@@ -1522,31 +1734,39 @@
     },
     {
       "key": "cityadvisor.welcome.s2.body",
-      "text": "Click the floating City Advisor icon or press {0}. Each service card shows a level: OK (green), Watch (yellow), Warning (orange) or Critical (red)."
-    },
-    {
-      "key": "cityadvisor.welcome.s3.title",
-      "text": "Fix problems before they happen"
-    },
-    {
-      "key": "cityadvisor.welcome.s3.body",
-      "text": "The Problems tab lists what needs you first, with the cause and the fix. Watch means \"not a problem yet\": plan ahead. Plan shows the best place for a new building, with its cost."
+      "text": "Click the floating City Advisor icon or press {0}. A red badge on the icon counts the problems waiting for you."
     },
     {
       "key": "cityadvisor.welcome.s4.title",
-      "text": "See it on the map"
+      "text": "Fix problems before they happen"
     },
     {
       "key": "cityadvisor.welcome.s4.body",
-      "text": "Press {0} to show the markers. Click a service card to filter the map: service areas, bus lines, nature, homes at risk and service vehicles you can follow."
+      "text": "The Problems tab lists what needs you first, with the cause and the fix. Watch means \"not a problem yet\": plan ahead. Plan shows the best place for a new building, with its cost."
     },
     {
       "key": "cityadvisor.welcome.s5.title",
-      "text": "You are ready!"
+      "text": "The City tab"
     },
     {
       "key": "cityadvisor.welcome.s5.body",
-      "text": "The gear in the panel has the language, text size and map layers. You can open this tour again from there. Have fun building your city!"
+      "text": "Switch to City at the top. It shows the goals of your next star, each with a \"Do this\" plan, your finances (cash, debt, income), the pulse of the city with trends, and the city alerts. One button shows all the alerts on the map."
+    },
+    {
+      "key": "cityadvisor.welcome.s6.title",
+      "text": "See it on the map"
+    },
+    {
+      "key": "cityadvisor.welcome.s6.body",
+      "text": "Press {0} to show the markers. Click a service card to filter the map: service areas, bus lines, jammed streets, nature, homes at risk and service vehicles you can follow."
+    },
+    {
+      "key": "cityadvisor.welcome.s8.title",
+      "text": "You are ready!"
+    },
+    {
+      "key": "cityadvisor.welcome.s8.body",
+      "text": "The gear in the panel has the language, text size, map layers and the Light or Dark theme. You can open this tour again from there. Have fun building your city!"
     },
     {
       "key": "cityadvisor.config.showTour",
@@ -1963,6 +2183,10 @@
     {
       "key": "cityadvisor.detail.area",
       "text": "{0} lots served · average {1} m · farthest {2} m · {3} beyond 400 m"
+    },
+    {
+      "key": "cityadvisor.detail.budget",
+      "text": "Building budget {0}% · City funding {1}%"
     },
     {
       "key": "cityadvisor.help.legend",
@@ -2654,7 +2878,7 @@
     },
     {
       "key": "cityadvisor.card.parks",
-      "text": "Park buildings: {0} · {1}/month (budget line Parks)"
+      "text": "Parks: {0} · {1}/month"
     },
     {
       "key": "cityadvisor.settings.machine",
@@ -2863,6 +3087,170 @@
     {
       "key": "cityadvisor.coach.effect.part",
       "text": "{0} is {1} of 100: the weakest part."
+    },
+    {
+      "key": "cityadvisor.panel.andMore",
+      "text": "and {0} more"
+    },
+    {
+      "key": "cityadvisor.whatsnew.title",
+      "text": "What's new in City Advisor {0}"
+    },
+    {
+      "key": "cityadvisor.whatsnew.show",
+      "text": "Show"
+    },
+    {
+      "key": "cityadvisor.whatsnew.try",
+      "text": "Try"
+    },
+    {
+      "key": "cityadvisor.whatsnew.close",
+      "text": "Close"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v121.bus.title",
+      "text": "Bus line advice"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v121.bus.body",
+      "text": "City Advisor now finds jammed streets, lines with few riders and areas without a stop, and tells you how to fix each one. Look for the NEW cards in Transport."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v121.theme.title",
+      "text": "Dark theme"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v121.theme.body",
+      "text": "The panel has a dark look now. Pick Light or Dark any time in the gear. Press Try to see it; you can switch back."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v121.speed.title",
+      "text": "Smoother in big cities"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v121.speed.body",
+      "text": "The panel and the scans no longer stall large cities."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v120.title",
+      "text": "1.2.0 · Goal plans and alerts"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v120.body",
+      "text": "The City tab gives a \"Do this\" plan for each goal of your next star. Game alerts come with fixes, and all of them can be shown on the map. Also new: crime causes per area, a relief plan, a money check on every suggestion, and a plan pin that stays while you build."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v110.title",
+      "text": "1.1.0 · City tab and finances"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v110.body",
+      "text": "The City tab shows your next star, your finances and the pulse of the city. Services have Full and Saturated levels, and wasted money is flagged. Click a stop card or a line to focus it on the map."
+    },
+    {
+      "key": "cityadvisor.config.theme",
+      "text": "Theme"
+    },
+    {
+      "key": "cityadvisor.config.themeLight",
+      "text": "Light"
+    },
+    {
+      "key": "cityadvisor.config.themeDark",
+      "text": "Dark"
+    },
+    {
+      "key": "cityadvisor.new.chip",
+      "text": "NEW"
+    },
+    {
+      "key": "cityadvisor.welcome.s3.title",
+      "text": "Read the levels"
+    },
+    {
+      "key": "cityadvisor.welcome.s3.body",
+      "text": "Each service card shows a level: OK (green), Watch (yellow), Warning (orange) or Critical (red). Watch means nothing is wrong yet. Click a card to filter the list and the map by that service."
+    },
+    {
+      "key": "cityadvisor.welcome.s7.title",
+      "text": "Better buses"
+    },
+    {
+      "key": "cityadvisor.welcome.s7.body",
+      "text": "Transport gives bus advice: lines with few riders, slow lines, jammed streets, and homes with no stop within walking distance. Suggested stops say what to do: add a stop to a line, extend a line, or make a new line to a job area. Use the Show buttons to see them on the map."
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.causeTotal",
+      "text": "The game looks for a stop within {0} m walking distance. {1} residents and {2} jobs here have none. In all, {4} residents ({3}%) have no stop.{5}"
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.causeNoJobs",
+      "text": "The game looks for a stop within {0} m walking distance. {1} residents here have none.{5}"
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.causeTotalNoJobs",
+      "text": "The game looks for a stop within {0} m walking distance. {1} residents here have none. In all, {4} residents ({3}%) have no stop.{5}"
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.stops",
+      "text": "\nWhat to do, the most useful first:\n{0}"
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.planAdd",
+      "text": "{0}. Add a stop on line {1} at pin {0} (on its route). Reaches about {3} residents.{7}"
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.planAddMany",
+      "text": "{0}. Add {4} stops on line {1} at the pins {0} (on its route). Reach about {3} residents.{7}"
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.planExtend",
+      "text": "{0}. Extend line {1} to pin {0}: about {2} m of new route. Reaches about {3} residents.{7}"
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.planExtendMany",
+      "text": "{0}. Extend line {1} to pin {0} and add {4} stops: about {2} m of new route. Reach about {3} residents.{7}"
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.planNew",
+      "text": "{0}. New line from pin {0} to the job area at pin {5} (about {2:0.0} km). Reaches about {3} residents."
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.planNewMany",
+      "text": "{0}. New line through the {4} pins {0} to the job area at pin {5} (about {2:0.0} km). Reach about {3} residents."
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.planNewNoJobs",
+      "text": "{0}. New line: start it at pin {0} and run it to where people work (no big job area found). Reaches about {3} residents."
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.planLineJobs",
+      "text": " Line {1} already reaches {6} jobs."
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.planLineFewJobs",
+      "text": " Line {1} reaches few jobs: also add a stop at the job area, pin {5} (about {8:0.0} km)."
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.fixNoStops",
+      "text": "Add a stop on a line that passes near, or make a new line that also reaches a job area."
+    },
+    {
+      "key": "cityadvisor.action.showLine",
+      "text": "Show the line"
+    },
+    {
+      "key": "cityadvisor.action.showStreets",
+      "text": "Show streets ({0})"
+    },
+    {
+      "key": "cityadvisor.action.goStop",
+      "text": "Go to the stop"
+    },
+    {
+      "key": "cityadvisor.action.showHomesStops",
+      "text": "Show homes and stops"
     }
   ]
 }

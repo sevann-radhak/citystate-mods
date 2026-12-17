@@ -373,6 +373,102 @@
       "text": "ตรวจสอบไฟฟ้า น้ำ และทางเข้าถนน สร้างใหม่หากจำเป็น"
     },
     {
+      "key": "cityadvisor.fix.lowBuildingBudget",
+      "text": "เพิ่มงบประมาณของอาคารในตัวตรวจสอบของอาคาร"
+    },
+    {
+      "key": "cityadvisor.cause.lowBuildingBudget",
+      "text": "งบประมาณอาคาร {0}% (เงินทุนของเมือง {1}%) ต้นทุนและคุณภาพบริการจะลดลงตามไปด้วย"
+    },
+    {
+      "key": "cityadvisor.problem.lowBuildingBudget.title",
+      "text": "{0} จาก {1}: งบประมาณต่ำ"
+    },
+    {
+      "key": "cityadvisor.status.lowBuildingBudget",
+      "text": "งบประมาณต่ำ"
+    },
+    {
+      "key": "cityadvisor.fix.abandonedFlood",
+      "text": "รื้ออาคาร แล้วสร้างบนที่ดินแห้งห่างจากน้ำ"
+    },
+    {
+      "key": "cityadvisor.cause.abandonedFlood",
+      "text": "เกมปิดอาคารนี้แล้ว: ที่ดินจมอยู่ใต้น้ำ"
+    },
+    {
+      "key": "cityadvisor.fix.abandonedLowLandValue",
+      "text": "เพิ่มราคาที่ดินด้วยสวนสาธารณะและบริการใกล้ ๆ หรือรื้ออาคารทิ้ง"
+    },
+    {
+      "key": "cityadvisor.cause.abandonedLowLandValue",
+      "text": "เกมปิดอาคารนี้แล้ว: ราคาที่ดินโดยรอบต่ำเกินไป"
+    },
+    {
+      "key": "cityadvisor.fix.abandonedLowDemand",
+      "text": "เพิ่มความต้องการด้วยที่อยู่อาศัยและงานโดยรอบ หรือรื้ออาคารทิ้ง"
+    },
+    {
+      "key": "cityadvisor.cause.abandonedLowDemand",
+      "text": "เกมปิดอาคารนี้แล้ว: ความต้องการต่ำเกินไป"
+    },
+    {
+      "key": "cityadvisor.fix.abandonedTransport",
+      "text": "เชื่อมที่ดินกับเครือข่ายถนนและวางสายรถบัสใกล้ ๆ แล้วสร้างอาคารใหม่"
+    },
+    {
+      "key": "cityadvisor.cause.abandonedTransport",
+      "text": "เกมปิดอาคารนี้แล้ว: ผู้คนเดินทางมาไม่ถึง"
+    },
+    {
+      "key": "cityadvisor.fix.abandonedRoad",
+      "text": "เชื่อมที่ดินกับถนน แล้วสร้างอาคารใหม่"
+    },
+    {
+      "key": "cityadvisor.cause.abandonedRoad",
+      "text": "เกมปิดอาคารนี้แล้ว: ที่ดินเสียทางเข้าถนน"
+    },
+    {
+      "key": "cityadvisor.fix.abandonedWater",
+      "text": "เพิ่มกำลังผลิตน้ำ (ดูการ์ดน้ำ) แล้วสร้างอาคารใหม่"
+    },
+    {
+      "key": "cityadvisor.cause.abandonedWater",
+      "text": "เกมปิดอาคารนี้แล้ว: เมืองใช้น้ำมากกว่าที่ผลิตได้"
+    },
+    {
+      "key": "cityadvisor.fix.abandonedPower",
+      "text": "เพิ่มกำลังไฟฟ้า (ดูการ์ดพลังงาน) แล้วสร้างอาคารใหม่"
+    },
+    {
+      "key": "cityadvisor.cause.abandonedPower",
+      "text": "เกมปิดอาคารนี้แล้ว: เมืองใช้ไฟฟ้ามากกว่าที่ผลิตได้"
+    },
+    {
+      "key": "cityadvisor.fix.noRoadRisk",
+      "text": "เชื่อมที่ดินนี้กับถนนของเครือข่ายถนน ก่อนที่การตรวจจะหมด"
+    },
+    {
+      "key": "cityadvisor.fix.floodRisk",
+      "text": "ก่อนที่การตรวจจะหมด ให้ระบายน้ำในพื้นที่ด้วยเครื่องมือภูมิประเทศ ฟองน้ำ หรือย้ายอาคารไปที่สูงกว่า"
+    },
+    {
+      "key": "cityadvisor.cause.noRoadRisk",
+      "text": "ไม่มีทางเข้าถนน: การตรวจครั้งที่ {0} จาก {1} เมื่อถึง {1} เกมจะปิดอาคาร"
+    },
+    {
+      "key": "cityadvisor.cause.floodRisk",
+      "text": "การตรวจน้ำท่วมครั้งที่ {0} จาก {1} เมื่อถึง {1} เกมจะปิดอาคาร"
+    },
+    {
+      "key": "cityadvisor.problem.closingRisk.title",
+      "text": "{0} จาก {1}: เสี่ยงถูกปิด"
+    },
+    {
+      "key": "cityadvisor.status.closingRisk",
+      "text": "เสี่ยงถูกปิด"
+    },
+    {
       "key": "cityadvisor.fix.bankrupt",
       "text": "เพิ่มภาษีหรือลดค่าใช้จ่ายจนเงินสดเป็นบวก จากนั้นเปิดอาคารที่ปิดอยู่อีกครั้ง เกมจะไม่เปิดให้เอง"
     },
@@ -382,7 +478,7 @@
     },
     {
       "key": "cityadvisor.fix.flooded",
-      "text": "ป้องกันหรือย้ายอาคาร"
+      "text": "ระบายน้ำในพื้นที่ด้วยเครื่องมือภูมิประเทศ ฟองน้ำ หรือย้ายอาคารไปที่สูงกว่า"
     },
     {
       "key": "cityadvisor.fix.switchedOff",
@@ -390,11 +486,11 @@
     },
     {
       "key": "cityadvisor.fix.noWorkers",
-      "text": "มีคนน้อยที่รับงานเหล่านี้ได้ กำหนดโซนบ้านไว้ใกล้ ๆ หรือวางเส้นทางรถเมล์ไว้ใกล้ ๆ อย่าใช้ขยาย"
+      "text": "กำหนดโซนที่อยู่อาศัยใกล้ ๆ หรือวางสายรถบัสใกล้อาคาร: มีคนน้อยที่ทำงานตำแหน่งเหล่านี้ได้ อย่าใช้ขยาย"
     },
     {
       "key": "cityadvisor.fix.nearlyFull",
-      "text": "วางแผนขยาย"
+      "text": "วางแผนขยาย: ใช้ขยายในหน้าต่างตรวจสอบก่อนที่อาคารจะเต็ม"
     },
     {
       "key": "cityadvisor.fix.fewWorkers",
@@ -538,7 +634,7 @@
     },
     {
       "key": "cityadvisor.fix.fillingSoon",
-      "text": "วางแผนขยายตอนนี้"
+      "text": "วางแผนขยายตอนนี้: ใช้ขยายในหน้าต่างตรวจสอบก่อนที่อาคารจะเต็ม"
     },
     {
       "key": "cityadvisor.config.title",
@@ -955,6 +1051,122 @@
     {
       "key": "cityadvisor.transit.noRiders.fix",
       "text": "ย้ายป้ายไปใกล้บ้านและที่ทำงาน หรือลบสายนี้"
+    },
+    {
+      "key": "cityadvisor.busadvice.jam.title",
+      "text": "ถนนที่รถติด ({0})"
+    },
+    {
+      "key": "cityadvisor.busadvice.jam.cause",
+      "text": "มีรถใช้ถนนเหล่านี้มากเกินไป ถนนที่แย่ที่สุดวิ่งที่ {2}% ของความเร็วปกติ\n{1}"
+    },
+    {
+      "key": "cityadvisor.busadvice.jam.fix",
+      "text": "สร้างถนนคู่ขนาน เพิ่มช่องทางรถบัส หรือเพิ่มสายรถบัสที่เชื่อมที่อยู่อาศัยและงานของถนนเหล่านี้ รถติดทำให้รถบัสน่าใช้มากขึ้น"
+    },
+    {
+      "key": "cityadvisor.busadvice.jam.itemOneWay",
+      "text": "ความเร็ว {0}% ของปกติ, {1} ม., ช่องรถยนต์: {2}, วันเวย์"
+    },
+    {
+      "key": "cityadvisor.busadvice.jam.itemTwoWay",
+      "text": "ความเร็ว {0}% ของปกติ, {1} ม., ช่องรถยนต์: {2}, สองทิศทาง"
+    },
+    {
+      "key": "cityadvisor.busadvice.jam.itemLine",
+      "text": ". สาย {0} ผ่านที่นี่และช้า"
+    },
+    {
+      "key": "cityadvisor.busadvice.riders.title",
+      "text": "สาย {0}: ผู้โดยสารต่อรถบัสน้อย"
+    },
+    {
+      "key": "cityadvisor.busadvice.riders.cause",
+      "text": "สาย {0} มีรถบัส {1} คัน ({2} กม.) และผู้โดยสาร {3} คน ค่าใช้จ่ายต่อผู้โดยสาร: {4} เกมให้รถบัส 1 คันต่อสายทุก {5} ม."
+    },
+    {
+      "key": "cityadvisor.busadvice.riders.fix",
+      "text": "ทำให้สายสั้นลง หรือเอาช่วงที่ไม่มีที่อยู่อาศัยและงานออก วางป้ายใกล้ที่อยู่อาศัยหนาแน่นและงาน"
+    },
+    {
+      "key": "cityadvisor.busadvice.bothEnds",
+      "text": "ผู้โดยสารต้องมีป้ายที่บ้านและป้ายที่ทำงาน"
+    },
+    {
+      "key": "cityadvisor.busadvice.slow.title",
+      "text": "สาย {0} ช้า"
+    },
+    {
+      "key": "cityadvisor.busadvice.slow.cause",
+      "text": "รถบัสสาย {0} วิ่งที่ {1}% ของความเร็วอิสระ การรอและการเดินทางใช้เวลานานขึ้น"
+    },
+    {
+      "key": "cityadvisor.busadvice.slow.note",
+      "text": "ถนนที่แย่ที่สุดในเส้นทางวิ่งที่ {2}% ของความเร็วปกติ"
+    },
+    {
+      "key": "cityadvisor.busadvice.slow.fix",
+      "text": "ย้ายสายไปถนนที่โล่งหรือมีช่องทางรถบัส สายที่เร็วขึ้นหมายถึงรอน้อยลง"
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.title",
+      "text": "ที่อยู่อาศัยที่ไม่มีป้ายรถบัสใกล้ๆ"
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.cause",
+      "text": "เกมมองหาป้ายภายในระยะเดิน {0} ม. ที่นี่ผู้อยู่อาศัย {1} คนและงาน {2} ตำแหน่งไม่มีป้าย{5}"
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.fix",
+      "text": "ทำตามข้อเสนอที่มีเลขกำกับ: เพิ่มป้ายในสาย ต่อสาย หรือสร้างสายใหม่ไปย่านงาน"
+    },
+    {
+      "key": "cityadvisor.busadvice.emptyStop.title",
+      "text": "สาย {0}: ป้ายแทบไม่มีคนใช้"
+    },
+    {
+      "key": "cityadvisor.busadvice.emptyStop.cause",
+      "text": "ภายใน {1} ม. จากป้ายนี้มีผู้อยู่อาศัย {2} คนและงาน {3} ตำแหน่ง ป้ายแต่ละป้ายมีค่าใช้จ่าย {4} ต่อเดือน"
+    },
+    {
+      "key": "cityadvisor.busadvice.emptyStop.fix",
+      "text": "ย้ายป้ายไปใกล้ที่อยู่อาศัยหนาแน่นหรืองาน หรือเอาออกจากสาย"
+    },
+    {
+      "key": "cityadvisor.busadvice.close.title",
+      "text": "สาย {0}: ป้ายใกล้กันเกินไป"
+    },
+    {
+      "key": "cityadvisor.busadvice.close.cause",
+      "text": "ป้าย {1} คู่ห่างกันน้อยกว่า {2} ม. (ใกล้สุด: {3} ม.) ป้ายแต่ละป้ายมีค่าใช้จ่าย {4} ต่อเดือน และพื้นที่ซ้อนกัน"
+    },
+    {
+      "key": "cityadvisor.busadvice.close.fix",
+      "text": "เอาป้ายหนึ่งป้ายของแต่ละคู่ที่ใกล้กันออก สายจะเร็วขึ้น"
+    },
+    {
+      "key": "cityadvisor.busadvice.far.title",
+      "text": "สาย {0}: ป้ายห่างกันเกินไป"
+    },
+    {
+      "key": "cityadvisor.busadvice.far.cause",
+      "text": "ช่วงห่าง {1} ช่วงยาวกว่า {2} ม. ใกล้ช่วงที่แย่ที่สุด: ผู้อยู่อาศัย {3} คนและงาน {4} ตำแหน่ง เกมมองหาป้ายภายใน {5} ม. จึงเดินทางไม่ได้"
+    },
+    {
+      "key": "cityadvisor.busadvice.far.fix",
+      "text": "เพิ่มป้ายตรงกลางช่วงห่าง"
+    },
+    {
+      "key": "cityadvisor.busadvice.oneWay.title",
+      "text": "สาย {0}: ป้ายบนถนนวันเวย์"
+    },
+    {
+      "key": "cityadvisor.busadvice.oneWay.cause",
+      "text": "ป้าย {1} ป้ายอยู่บนถนนวันเวย์ และไม่มีป้ายขากลับภายใน {2} ม. ผู้โดยสารขาอีกทางต้องนั่งเกือบทั้งวง"
+    },
+    {
+      "key": "cityadvisor.busadvice.oneWay.fix",
+      "text": "วางป้ายบนถนนขากลับ หรือย้ายสายไปถนนสองทิศทาง"
     },
     {
       "key": "cityadvisor.status.gettingFull",
@@ -1526,31 +1738,39 @@
     },
     {
       "key": "cityadvisor.welcome.s2.body",
-      "text": "คลิกไอคอน City Advisor ที่ลอยอยู่หรือกด {0} การ์ดบริการแต่ละใบแสดงระดับ: OK (เขียว) เฝ้าดู (เหลือง) เตือน (ส้ม) หรือวิกฤต (แดง)"
-    },
-    {
-      "key": "cityadvisor.welcome.s3.title",
-      "text": "แก้ปัญหาก่อนที่จะเกิดขึ้น"
-    },
-    {
-      "key": "cityadvisor.welcome.s3.body",
-      "text": "แท็บปัญหาจะแสดงสิ่งที่ต้องจัดการก่อนพร้อมสาเหตุและวิธีแก้ \"เฝ้าดู\" หมายถึง \"ยังไม่ใช่ปัญหา\" ให้วางแผนล่วงหน้า \"วางแผน\" จะแสดงตำแหน่งที่ดีที่สุดสำหรับอาคารใหม่พร้อมค่าใช้จ่าย"
+      "text": "คลิกไอคอน City Advisor ที่ลอยอยู่หรือกด {0} ป้ายสีแดงบนไอคอนบอกจำนวนปัญหาที่รอคุณอยู่"
     },
     {
       "key": "cityadvisor.welcome.s4.title",
-      "text": "ดูบนแผนที่"
+      "text": "แก้ปัญหาก่อนที่จะเกิดขึ้น"
     },
     {
       "key": "cityadvisor.welcome.s4.body",
-      "text": "กด {0} เพื่อแสดงเครื่องหมาย คลิกการ์ดบริการเพื่อกรองแผนที่: พื้นที่บริการ เส้นทางรถเมล์ ธรรมชาติ บ้านที่เสี่ยง และรถบริการที่ติดตามได้"
+      "text": "แท็บปัญหาจะแสดงสิ่งที่ต้องจัดการก่อนพร้อมสาเหตุและวิธีแก้ \"เฝ้าดู\" หมายถึง \"ยังไม่ใช่ปัญหา\" ให้วางแผนล่วงหน้า \"วางแผน\" จะแสดงตำแหน่งที่ดีที่สุดสำหรับอาคารใหม่พร้อมค่าใช้จ่าย"
     },
     {
       "key": "cityadvisor.welcome.s5.title",
-      "text": "พร้อมแล้ว!"
+      "text": "แท็บเมือง"
     },
     {
       "key": "cityadvisor.welcome.s5.body",
-      "text": "ไอคอนเฟืองในแผงมีภาษา ขนาดตัวอักษร และเลเยอร์แผนที่ คุณเปิดคู่มือนี้อีกครั้งได้จากที่นั่น ขอให้สนุกกับการสร้างเมืองของคุณ!"
+      "text": "สลับไปที่เมืองด้านบน จะเห็นเป้าหมายของดาวดวงถัดไป แต่ละข้อมีแผน \"ทำสิ่งนี้\" การเงินของคุณ (เงินสด หนี้ รายได้) ชีพจรของเมืองพร้อมแนวโน้ม และการแจ้งเตือนของเมือง ปุ่มเดียวแสดงการแจ้งเตือนทั้งหมดบนแผนที่"
+    },
+    {
+      "key": "cityadvisor.welcome.s6.title",
+      "text": "ดูบนแผนที่"
+    },
+    {
+      "key": "cityadvisor.welcome.s6.body",
+      "text": "กด {0} เพื่อแสดงเครื่องหมาย คลิกการ์ดบริการเพื่อกรองแผนที่: พื้นที่บริการ สายรถบัส ถนนที่รถติด ธรรมชาติ บ้านที่เสี่ยง และยานพาหนะบริการที่ติดตามได้"
+    },
+    {
+      "key": "cityadvisor.welcome.s8.title",
+      "text": "พร้อมแล้ว!"
+    },
+    {
+      "key": "cityadvisor.welcome.s8.body",
+      "text": "ฟันเฟืองในแผงมีภาษา ขนาดข้อความ เลเยอร์แผนที่ และธีมสว่างหรือมืด เปิดทัวร์นี้อีกครั้งได้จากที่นั่น สนุกกับการสร้างเมืองของคุณ!"
     },
     {
       "key": "cityadvisor.config.showTour",
@@ -1967,6 +2187,10 @@
     {
       "key": "cityadvisor.detail.area",
       "text": "ให้บริการ {0} แปลง · เฉลี่ย {1} ม. · ไกลสุด {2} ม. · เกิน 400 ม. {3} แปลง"
+    },
+    {
+      "key": "cityadvisor.detail.budget",
+      "text": "งบประมาณอาคาร {0}% · เงินทุนของเมือง {1}%"
     },
     {
       "key": "cityadvisor.help.legend",
@@ -2658,7 +2882,7 @@
     },
     {
       "key": "cityadvisor.card.parks",
-      "text": "อาคารสวนสาธารณะ: {0} · {1}/เดือน (รายการงบประมาณ สวนสาธารณะ)"
+      "text": "สวนสาธารณะ: {0} · {1}/เดือน"
     },
     {
       "key": "cityadvisor.settings.machine",
@@ -2867,6 +3091,170 @@
     {
       "key": "cityadvisor.coach.effect.part",
       "text": "{0} อยู่ที่ {1} จาก 100: ส่วนที่อ่อนที่สุด"
+    },
+    {
+      "key": "cityadvisor.panel.andMore",
+      "text": "และอีก {0} รายการ"
+    },
+    {
+      "key": "cityadvisor.whatsnew.title",
+      "text": "มีอะไรใหม่ใน City Advisor {0}"
+    },
+    {
+      "key": "cityadvisor.whatsnew.show",
+      "text": "แสดง"
+    },
+    {
+      "key": "cityadvisor.whatsnew.try",
+      "text": "ลองใช้"
+    },
+    {
+      "key": "cityadvisor.whatsnew.close",
+      "text": "ปิด"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v121.bus.title",
+      "text": "คำแนะนำสายรถบัส"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v121.bus.body",
+      "text": "ตอนนี้ City Advisor ค้นหาถนนที่รถติด สายที่มีผู้โดยสารน้อย และพื้นที่ที่ไม่มีป้าย พร้อมบอกวิธีแก้ไขแต่ละอย่าง ลองมองหาการ์ดใหม่ในการขนส่ง"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v121.theme.title",
+      "text": "ธีมมืด"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v121.theme.body",
+      "text": "แผงมีรูปลักษณ์แบบมืดแล้ว เลือกสว่างหรือมืดได้ทุกเมื่อที่ฟันเฟือง กดลองใช้เพื่อดู และเปลี่ยนกลับได้"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v121.speed.title",
+      "text": "ลื่นไหลขึ้นในเมืองใหญ่"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v121.speed.body",
+      "text": "แผงและการสแกนไม่ทำให้เมืองใหญ่กระตุกอีกต่อไป"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v120.title",
+      "text": "1.2.0 · แผนเป้าหมายและการแจ้งเตือน"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v120.body",
+      "text": "แท็บเมืองให้แผน \"ทำสิ่งนี้\" สำหรับทุกเป้าหมายของดาวดวงถัดไป การแจ้งเตือนของเกมมาพร้อมวิธีแก้ และแสดงทั้งหมดบนแผนที่ได้ ใหม่ด้วย: สาเหตุอาชญากรรมแต่ละพื้นที่ แผนบรรเทา การตรวจเงินในทุกคำแนะนำ และหมุดแผนที่อยู่ค้างขณะสร้าง"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v110.title",
+      "text": "1.1.0 · แท็บเมืองและการเงิน"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v110.body",
+      "text": "แท็บเมืองแสดงดาวดวงถัดไป การเงิน และชีพจรของเมือง บริการมีระดับ เต็ม และ อิ่มตัว และเงินที่สูญเปล่าจะถูกทำเครื่องหมาย คลิกการ์ดป้ายหรือสายเพื่อดูบนแผนที่"
+    },
+    {
+      "key": "cityadvisor.config.theme",
+      "text": "ธีม"
+    },
+    {
+      "key": "cityadvisor.config.themeLight",
+      "text": "สว่าง"
+    },
+    {
+      "key": "cityadvisor.config.themeDark",
+      "text": "มืด"
+    },
+    {
+      "key": "cityadvisor.new.chip",
+      "text": "ใหม่"
+    },
+    {
+      "key": "cityadvisor.welcome.s3.title",
+      "text": "เข้าใจระดับ"
+    },
+    {
+      "key": "cityadvisor.welcome.s3.body",
+      "text": "การ์ดบริการแต่ละใบแสดงระดับ: OK (เขียว) เฝ้าดู (เหลือง) เตือน (ส้ม) หรือวิกฤต (แดง) เฝ้าดูหมายถึงยังไม่มีปัญหา คลิกการ์ดเพื่อกรองรายการและแผนที่ตามบริการนั้น"
+    },
+    {
+      "key": "cityadvisor.welcome.s7.title",
+      "text": "รถเมล์ที่ดีขึ้น"
+    },
+    {
+      "key": "cityadvisor.welcome.s7.body",
+      "text": "การขนส่งให้คำแนะนำเรื่องรถบัส: สายที่มีผู้โดยสารน้อย สายช้า ถนนติด และบ้านที่ไม่มีป้ายในระยะเดิน ป้ายที่แนะนำบอกว่าต้องทำอะไร: เพิ่มป้ายในสาย ต่อสาย หรือสร้างสายใหม่ไปย่านงาน ใช้ปุ่มแสดงเพื่อดูบนแผนที่"
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.causeTotal",
+      "text": "เกมมองหาป้ายภายในระยะเดิน {0} ม. ที่นี่ผู้อยู่อาศัย {1} คนและงาน {2} ตำแหน่งไม่มีป้าย รวมแล้วผู้อยู่อาศัย {4} คน ({3}%) ไม่มีป้าย{5}"
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.causeNoJobs",
+      "text": "เกมมองหาป้ายภายในระยะเดิน {0} ม. ที่นี่ผู้อยู่อาศัย {1} คนไม่มีป้าย{5}"
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.causeTotalNoJobs",
+      "text": "เกมมองหาป้ายภายในระยะเดิน {0} ม. ที่นี่ผู้อยู่อาศัย {1} คนไม่มีป้าย รวมแล้วผู้อยู่อาศัย {4} คน ({3}%) ไม่มีป้าย{5}"
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.stops",
+      "text": "\nสิ่งที่ควรทำ เรียงจากมีประโยชน์ที่สุด:\n{0}"
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.planAdd",
+      "text": "{0}. เพิ่มป้ายในสาย {1} ที่หมุด {0} (บนเส้นทางของสาย) ครอบคลุมผู้อยู่อาศัยประมาณ {3} คน{7}"
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.planAddMany",
+      "text": "{0}. เพิ่มป้าย {4} ป้ายในสาย {1} ที่หมุด {0} (บนเส้นทางของสาย) ครอบคลุมผู้อยู่อาศัยประมาณ {3} คน{7}"
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.planExtend",
+      "text": "{0}. ต่อสาย {1} ไปถึงหมุด {0}: เส้นทางใหม่ประมาณ {2} ม. ครอบคลุมผู้อยู่อาศัยประมาณ {3} คน{7}"
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.planExtendMany",
+      "text": "{0}. ต่อสาย {1} ไปถึงหมุด {0} และเพิ่มป้าย {4} ป้าย: เส้นทางใหม่ประมาณ {2} ม. ครอบคลุมผู้อยู่อาศัยประมาณ {3} คน{7}"
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.planNew",
+      "text": "{0}. สายใหม่จากหมุด {0} ไปย่านงานที่หมุด {5} (ประมาณ {2:0.0} กม.) ครอบคลุมผู้อยู่อาศัยประมาณ {3} คน"
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.planNewMany",
+      "text": "{0}. สายใหม่ผ่านหมุด {0} ทั้ง {4} จุด ไปย่านงานที่หมุด {5} (ประมาณ {2:0.0} กม.) ครอบคลุมผู้อยู่อาศัยประมาณ {3} คน"
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.planNewNoJobs",
+      "text": "{0}. สายใหม่: เริ่มที่หมุด {0} แล้วไปยังที่ที่ผู้คนทำงาน (ไม่พบย่านงานใหญ่) ครอบคลุมผู้อยู่อาศัยประมาณ {3} คน"
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.planLineJobs",
+      "text": " สาย {1} ไปถึงงาน {6} ตำแหน่งอยู่แล้ว"
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.planLineFewJobs",
+      "text": " สาย {1} ไปถึงงานน้อย: เพิ่มป้ายที่ย่านงานด้วย หมุด {5} (ประมาณ {8:0.0} กม.)"
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.fixNoStops",
+      "text": "เพิ่มป้ายในสายที่ผ่านใกล้ๆ หรือสร้างสายใหม่ที่ไปถึงย่านงานด้วย"
+    },
+    {
+      "key": "cityadvisor.action.showLine",
+      "text": "แสดงสาย"
+    },
+    {
+      "key": "cityadvisor.action.showStreets",
+      "text": "แสดงถนน ({0})"
+    },
+    {
+      "key": "cityadvisor.action.goStop",
+      "text": "ไปที่ป้าย"
+    },
+    {
+      "key": "cityadvisor.action.showHomesStops",
+      "text": "แสดงบ้านและป้าย"
     }
   ]
 }

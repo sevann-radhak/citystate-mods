@@ -24,6 +24,11 @@ namespace CityAdvisor.src.Core.Advising
                 return card.Places;
             }
 
+            if (card.MapAction == CardMapAction.Line && card.Target != null)
+            {
+                return new[] { card.Target };   // A line card with no place of its own: the camera goes to its centre
+            }
+
             return card.Group?.Problem is ProblemId.Expenses or ProblemId.NetworkExpenses
                 ? card.Group.Buildings.Select(b => new MapTarget(b.Snapshot.X, b.Snapshot.Y, b.Snapshot.Z)).ToList()
                 : Array.Empty<MapTarget>();

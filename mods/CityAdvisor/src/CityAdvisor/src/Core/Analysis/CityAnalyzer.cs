@@ -23,17 +23,19 @@ namespace CityAdvisor.src.Core.Analysis
         /// <summary>Analyses the buildings. Lot needs are optional.</summary>
         public CityReport Analyze(IEnumerable<BuildingSnapshot> snapshots, CityState city, IReadOnlyList<LotNeedSnapshot> lotNeeds = null)
         {
-            List<BuildingSnapshot> all = snapshots.ToList();
-            List<BuildingReport> buildings = new();
+            IReadOnlyList<BuildingSnapshot> all = snapshots as IReadOnlyList<BuildingSnapshot> ?? snapshots.ToList();
+            List<BuildingReport> buildings = new(all.Count);
+            int spareDepotPlaces = SpareDepotPlaces(all);
             Dictionary<string, int> ordinals = new(StringComparer.Ordinal);
 
-            foreach (BuildingSnapshot snapshot in all)
+            for (int i = 0; i < all.Count; i++)
             {
+                BuildingSnapshot snapshot = all[i];
                 string type = snapshot.TypeName ?? string.Empty;
                 _ = ordinals.TryGetValue(type, out int previous);
                 ordinals[type] = previous + 1;
 
-                Diagnosis diagnosis = WithFreeElsewhere(engine.Diagnose(snapshot, city), snapshot, all);
+                Diagnosis diagnosis = WithFreeElsewhere(engine.Diagnose(snapshot, city), snapshot, spareDepotPlaces);
                 float usage = UsageCalculator.For(snapshot, city);
                 buildings.Add(new BuildingReport(snapshot, previous + 1, diagnosis, usage));
             }
@@ -54,31 +56,57 @@ namespace CityAdvisor.src.Core.Analysis
             };
         }
 
+        /// <summary>Free places of every open depot together, summed once (a full depot subtracts its own: see <see cref="WithFreeElsewhere"/>).</summary>
+        private static int SpareDepotPlaces(IReadOnlyList<BuildingSnapshot> all)
+        {
+            int free = 0;
+            for (int i = 0; i < all.Count; i++)
+            {
+                if (all[i].IsFleet && all[i].IsOpen)
+                {
+                    free += DepotDemand.Free(all[i].FleetSize, all[i].FleetInUse);
+                }
+            }
+            return free;
+        }
+
         /// <summary>
         /// A full depot also tells the buses that the other open depots have free (third number of its cause text).
         /// Other diagnoses stay as they are.
         /// </summary>
-        private static Diagnosis WithFreeElsewhere(Diagnosis diagnosis, BuildingSnapshot depot, IReadOnlyList<BuildingSnapshot> all)
+        private static Diagnosis WithFreeElsewhere(Diagnosis diagnosis, BuildingSnapshot depot, int spareDepotPlaces)
         {
             if (diagnosis.Problem != ProblemId.DepotFull)
             {
                 return diagnosis;
             }
 
-            int free = all
-                .Where(b => b.IsFleet && b.IsOpen && !ReferenceEquals(b, depot))
-                .Sum(b => DepotDemand.Free(b.FleetSize, b.FleetInUse));
+            int free = spareDepotPlaces - (depot.IsFleet && depot.IsOpen ? DepotDemand.Free(depot.FleetSize, depot.FleetInUse) : 0);
             return new Diagnosis(diagnosis.Severity, diagnosis.Problem, new object[] { depot.FleetInUse, depot.FleetSize, free },
                 diagnosis.CanExpand, diagnosis.FundingPercent);
+        }
+
+        private static bool HasBuildingWith(IReadOnlyList<BuildingReport> buildings, ProblemGroup g)
+        {
+            for (int i = 0; i < buildings.Count; i++)
+            {
+                if (buildings[i].Category == g.Category && buildings[i].Diagnosis.Problem == g.Problem)
+                {
+                    return true;
+                }
+            }
+            return false;
         }
 
         private static IReadOnlyList<CategorySummary> Summarize(IReadOnlyList<BuildingReport> buildings, CityState city,
             IReadOnlyList<ProblemGroup> groups, HealthOutlook health, CrimeOutlook crime)
         {
-            List<CategorySummary> summaries = Enum.GetValues(typeof(Category))
-                .Cast<Category>()
-                .Select(c => new CategorySummary(c) { NetworkLoad = city.NetworkLoad(c) })
-                .ToList();
+            Array categories = Enum.GetValues(typeof(Category));
+            List<CategorySummary> summaries = new(categories.Length);
+            foreach (Category c in categories)
+            {
+                summaries.Add(new CategorySummary(c) { NetworkLoad = city.NetworkLoad(c) });
+            }
 
             foreach (BuildingReport b in buildings)
             {
@@ -109,9 +137,9 @@ namespace CityAdvisor.src.Core.Analysis
 
             // A utility network near or over its limit is city-wide: it has no building, but its card counts it once,
             // with the severity of its problem group. A building that already has the same problem is not counted twice.
-            foreach (ProblemGroup g in groups.Where(g => g.IsNetwork || g.Problem == ProblemId.NetworkExpenses))
+            foreach (ProblemGroup g in groups)
             {
-                if (buildings.Any(b => b.Category == g.Category && b.Diagnosis.Problem == g.Problem))
+                if (!(g.IsNetwork || g.Problem == ProblemId.NetworkExpenses) || HasBuildingWith(buildings, g))
                 {
                     continue;
                 }

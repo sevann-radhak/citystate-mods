@@ -1,0 +1,163 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using CityAdvisor.src.Core.Localization;
+
+namespace CityAdvisor.src.Core.Analysis
+{
+    /// <summary>What a card of the "What's new" window does with its button. The host knows how to do each one.</summary>
+    public enum WhatsNewAction
+    {
+        /// <summary>No button.</summary>
+        None,
+
+        /// <summary>Opens the panel on the Transport category (the bus advice).</summary>
+        ShowBusAdvice,
+
+        /// <summary>Switches to the dark theme (the player can switch back in the gear).</summary>
+        TryDarkTheme,
+    }
+
+    /// <summary>One card of the "What's new" window: the version that brought it, its two text keys and its button.</summary>
+    public sealed record WhatsNewCard(string Version, string TitleKey, string BodyKey, WhatsNewAction Action)
+    {
+        /// <summary>The label key of the button, or null when the card has none.</summary>
+        public string ButtonKey => Action switch
+        {
+            WhatsNewAction.ShowBusAdvice => TextKeys.WhatsNewShow,
+            WhatsNewAction.TryDarkTheme => TextKeys.WhatsNewTry,
+            _ => null,
+        };
+    }
+
+    /// <summary>What the host opens when a city is ready.</summary>
+    public enum StartupWindow
+    {
+        None,
+        Tour,
+        News,
+    }
+
+    /// <summary>
+    /// The "What's new" window and the NEW chips (design 1.2.1, section 6). Pure data and rules, no Unity: a table of cards
+    /// by version, which ones to show for the last version the player saw, and which NEW chips are still on.
+    /// To add a version: add its cards to <see cref="Table"/>, its chip ids to <see cref="ChipIds"/>, and raise <see cref="CurrentVersion"/>.
+    /// </summary>
+    public static class WhatsNew
+    {
+        /// <summary>The mod's version. A test keeps it equal to the one in mod.json.</summary>
+        public const string CurrentVersion = "1.2.1";
+
+        /// <summary>
+        /// The window shows at most this many cards, the newest first. 1.2.1 has three, 1.2.0 and 1.1.0 one each: a player coming from
+        /// 1.0.0 sees them all.
+        /// </summary>
+        public const int MaxCards = 6;
+
+        /// <summary>
+        /// The version of a player who has the tour done but no <c>lastSeenVersion</c> in settings.json. That field is new in 1.2.1,
+        /// and <c>welcomeDone</c> exists since the first Workshop release (1.0.0, commit 872aa24). So such a player comes from 1.0.0, 1.1.0 or
+        /// 1.2.0 and the file cannot tell which. The window lists the news of every version after 1.0.0: it is shown only once, and a
+        /// player from 1.2.0 who reads two cards he knows loses nothing, while one from 1.0.0 who got only the 1.2.1 cards would miss two releases.
+        /// </summary>
+        public const string BaselineVersion = "1.0.0";
+
+        /// <summary>The window comes back in the same session after a game tool closed it, at most this many times.</summary>
+        public const int MaxInterrupts = 2;
+
+        /// <summary>A NEW chip goes away after this many city loads (or at the first click, whichever comes first).</summary>
+        public const int ChipCityLoads = 3;
+
+        /// <summary>Chip id of the bus advice cards.</summary>
+        public const string ChipBusAdvice = "bus-advice";
+
+        /// <summary>Chip id of the theme row in the options window.</summary>
+        public const string ChipTheme = "theme";
+
+        /// <summary>Every NEW chip of the current version.</summary>
+        public static readonly IReadOnlyList<string> ChipIds = new[] { ChipBusAdvice, ChipTheme };
+
+        /// <summary>The cards of every version, in the order they are shown inside one version.</summary>
+        public static readonly IReadOnlyList<WhatsNewCard> Table = new[]
+        {
+            new WhatsNewCard("1.2.1", TextKeys.WhatsNewV121BusTitle, TextKeys.WhatsNewV121BusBody, WhatsNewAction.ShowBusAdvice),
+            new WhatsNewCard("1.2.1", TextKeys.WhatsNewV121ThemeTitle, TextKeys.WhatsNewV121ThemeBody, WhatsNewAction.TryDarkTheme),
+            new WhatsNewCard("1.2.1", TextKeys.WhatsNewV121SpeedTitle, TextKeys.WhatsNewV121SpeedBody, WhatsNewAction.None),
+            new WhatsNewCard("1.2.0", TextKeys.WhatsNewV120Title, TextKeys.WhatsNewV120Body, WhatsNewAction.None),
+            new WhatsNewCard("1.1.0", TextKeys.WhatsNewV110Title, TextKeys.WhatsNewV110Body, WhatsNewAction.None),
+        };
+
+        /// <summary>
+        /// The cards to show to a player who last saw <paramref name="lastSeenVersion"/>: those of versions after it, up to
+        /// <paramref name="currentVersion"/>, the newest version first (and the table order inside a version), at most <see cref="MaxCards"/>.
+        /// A missing or unreadable last version counts as 0.0 (a player who updated from a version before this window existed).
+        /// </summary>
+        public static IReadOnlyList<WhatsNewCard> CardsFor(string lastSeenVersion, string currentVersion = CurrentVersion)
+        {
+            return CardsFor(Table, lastSeenVersion, currentVersion);
+        }
+
+        /// <summary>The same rule over any table (the tests use their own).</summary>
+        public static IReadOnlyList<WhatsNewCard> CardsFor(IEnumerable<WhatsNewCard> table, string lastSeenVersion, string currentVersion)
+        {
+            Version last = Parse(lastSeenVersion) ?? new Version(0, 0);
+            Version current = Parse(currentVersion) ?? new Version(0, 0);
+            return table
+                .Select((card, index) => (card, index, version: Parse(card.Version) ?? new Version(0, 0)))
+                .Where(x => x.version > last && x.version <= current)
+                .OrderByDescending(x => x.version)
+                .ThenBy(x => x.index)
+                .Take(MaxCards)
+                .Select(x => x.card)
+                .ToList();
+        }
+
+        /// <summary>
+        /// What opens when a city is ready. A new player (tour not done) gets the tour, and never the news. A player who
+        /// finished the tour gets the news once after each update that has cards for them. Nothing otherwise.
+        /// </summary>
+        public static StartupWindow Startup(bool welcomeDone, string lastSeenVersion, string currentVersion = CurrentVersion)
+        {
+            if (!welcomeDone)
+            {
+                return StartupWindow.Tour;
+            }
+
+            return CardsFor(EffectiveLastSeen(welcomeDone, lastSeenVersion), currentVersion).Count > 0 ? StartupWindow.News : StartupWindow.None;
+        }
+
+        /// <summary>
+        /// The version to count the news from. The saved one; or, when there is none, <see cref="BaselineVersion"/> for a player who did the
+        /// tour (see there) and nothing (null: the tour comes first) for a new player.
+        /// </summary>
+        public static string EffectiveLastSeen(bool welcomeDone, string lastSeenVersion)
+        {
+            if (Parse(lastSeenVersion) != null)
+            {
+                return lastSeenVersion.Trim();
+            }
+
+            return welcomeDone ? BaselineVersion : null;
+        }
+
+        /// <summary>
+        /// The settings after the tour is finished (Start playing, Skip or the X). A new player (tour not done before) also gets the
+        /// current version as seen, so the news window never follows the tour. A player who watched the tour again keeps his version.
+        /// </summary>
+        public static (bool WelcomeDone, string LastSeenVersion) AfterTour(bool welcomeDone, string lastSeenVersion, string currentVersion = CurrentVersion)
+        {
+            return (true, welcomeDone ? lastSeenVersion : currentVersion);
+        }
+
+        /// <summary>True when a NEW chip is shown: it was not clicked (retired) and fewer than <see cref="ChipCityLoads"/> cities were loaded since the update.</summary>
+        public static bool ChipVisible(string id, IReadOnlyCollection<string> retired, int cityLoads)
+        {
+            return id != null && cityLoads < ChipCityLoads && (retired == null || !retired.Contains(id));
+        }
+
+        private static Version Parse(string text)
+        {
+            return !string.IsNullOrWhiteSpace(text) && Version.TryParse(text.Trim(), out Version v) ? v : null;
+        }
+    }
+}

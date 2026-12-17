@@ -17,7 +17,18 @@ namespace CityAdvisor.src.Core.Planning
         public float NewUsage => Places > 0f ? NewUsers / Places : 0f;
 
         /// <summary>Users that leave the full buildings, summed.</summary>
-        public float UsersMoved => Moves.Sum(m => m.UsersMoved);
+        public float UsersMoved
+        {
+            get
+            {
+                double sum = 0.0;
+                for (int i = 0; i < Moves.Count; i++)
+                {
+                    sum += Moves[i].UsersMoved;
+                }
+                return (float)sum;
+            }
+        }
     }
 
     /// <summary>
@@ -33,9 +44,15 @@ namespace CityAdvisor.src.Core.Planning
         /// <summary>The open buildings of the service that are full (usage 100 % or more) and cannot expand.</summary>
         public static IReadOnlyList<BuildingReport> FullAtMax(CapacityBalance balance)
         {
-            return balance.Open
-                .Where(b => b.Snapshot.Capacity > 0f && b.Snapshot.Users >= b.Snapshot.Capacity && !b.Snapshot.CanExpand)
-                .ToList();
+            List<BuildingReport> result = new();
+            foreach (BuildingReport b in balance.Open)
+            {
+                if (b.Snapshot.Capacity > 0f && b.Snapshot.Users >= b.Snapshot.Capacity && !b.Snapshot.CanExpand)
+                {
+                    result.Add(b);
+                }
+            }
+            return result;
         }
 
         /// <summary>Null when there is no full building at its maximum, no site, or no size that is safe.</summary>
@@ -47,21 +64,25 @@ namespace CityAdvisor.src.Core.Planning
                 return null;
             }
 
-            float excess = full.Sum(b => Math.Max(0f, b.Snapshot.Users - b.Snapshot.Capacity));
-            ISet<int> fullLots = new HashSet<int>(full.Select(b => b.Snapshot.LotIndex));
-            List<(float X, float Y, float Z)> existing = balance.Open.Concat(balance.Idle).Distinct()
-                .Select(b => (b.Snapshot.X, b.Snapshot.Y, b.Snapshot.Z))
-                .ToList();
+            double excessSum = 0.0;
+            ISet<int> fullLots = new HashSet<int>();
+            foreach (BuildingReport b in full)
+            {
+                excessSum += Math.Max(0f, b.Snapshot.Users - b.Snapshot.Capacity);
+                fullLots.Add(b.Snapshot.LotIndex);
+            }
+            float excess = (float)excessSum;
+            List<(float X, float Y, float Z)> existing = ServicePlanner.ExistingPlaces(balance);
             if (!SitePlanner.TryPlan(lots, balance.Service, existing, out SitePlan site, n => ServicePlanner.NeedsPlaces(n, fullLots)))
             {
                 return null;
             }
 
             int first = Math.Max(1, BuildingAdvisor.BlocksFor(excess, numbers));
+            using ForecastContext context = AssignmentForecast.Prepare(balance.Service, lots, balance.Open, site.X, site.Z);   // once: the lots and their costs do not depend on the size
             for (int blocks = first; blocks <= Math.Max(first, maxBlocks); blocks++)
             {
-                ForecastOutcome o = AssignmentForecast.RunDetailed(balance.Service, lots, balance.Open, site.X, site.Z,
-                    blocks * numbers.BlockCapacity, numbers.BlockCapacity);
+                ForecastOutcome o = AssignmentForecast.RunDetailed(context, blocks * numbers.BlockCapacity, numbers.BlockCapacity);
                 if (o.Result != ForecastResult.Safe)
                 {
                     continue;

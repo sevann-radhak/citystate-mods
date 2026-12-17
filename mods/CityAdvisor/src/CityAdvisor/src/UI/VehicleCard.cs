@@ -86,7 +86,7 @@ namespace CityAdvisor.src.UI
                 .Append(model.Title).Append('|').Append(model.Chip).Append('|').Append(model.BarLabel).Append('|')
                 .Append(model.BarFill?.ToString("0.00") ?? "-").Append('|').Append(note).Append('|').Append(followText)
                 .Append(canFollow).Append(following).Append(routeShown).Append(model.ShowsRouteButtons).Append(lineColour.HasValue)
-                .Append(ServicePanel.TextScale.ToString("0.00"));
+                .Append(ServicePanel.TextScale.ToString("0.00")).Append((int)Palette.Theme);   // A new theme builds the card again
             foreach (CardRow row in model.Rows)
             {
                 key.Append('|').Append(row.Label).Append('=').Append(row.Value);
@@ -210,7 +210,7 @@ namespace CityAdvisor.src.UI
             chip.preserveAspect = false;
             TMPro.TextMeshProUGUI chipLabel = ServicePanel.Text(chip.transform, "<b>" + model.Chip + "</b>", 0f, 0f, (int)chipWidth, 40, 24,
                 TMPro.TextAlignmentOptions.Center);
-            chipLabel.color = model.ChipKind == ChipKind.Parked ? Palette.Ink : Palette.InkOnActive;
+            chipLabel.color = Palette.InkOn(chipColour);
             y += 54f;
 
             // Rows: grey label over the value. The value wraps.
@@ -285,7 +285,7 @@ namespace CityAdvisor.src.UI
             bg.preserveAspect = false;
             TMPro.TextMeshProUGUI text = ServicePanel.Text(bg.transform, "<b>" + label + "</b>", 6f, 0f, (int)w - 12, (int)ButtonHeight, 26,
                 TMPro.TextAlignmentOptions.Center);
-            text.color = active ? Palette.InkOnActive : Palette.Ink;
+            text.color = !enabled ? Palette.InkOn(colour) : active ? Palette.InkOnActive : Palette.Ink;
             text.raycastTarget = false;
             return bg;
         }

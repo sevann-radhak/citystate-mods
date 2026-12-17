@@ -76,14 +76,31 @@ namespace CityAdvisor.src.Core.Coverage
             }
 
             List<Gap> gaps = new();
-            foreach (LotNeedSnapshot lot in lots)
+            NeedIndex index = NeedIndex.Peek(lots);
+            if (index != null)
             {
-                ServiceNeed need = lot.NeedFor(service);
-                if (need == null || need.Users <= 0f || !isGap(need))
+                for (int i = 0; i < index.Count(service); i++)
                 {
-                    continue;
+                    ServiceNeed need = index.Need(service, i);
+                    if (need.Users <= 0f || !isGap(need))
+                    {
+                        continue;
+                    }
+                    LotNeedSnapshot lot = index.Lot(service, i);
+                    gaps.Add(new Gap(lot.X, lot.Y, lot.Z, need.Users));
                 }
-                gaps.Add(new Gap(lot.X, lot.Y, lot.Z, need.Users));
+            }
+            else
+            {
+                foreach (LotNeedSnapshot lot in lots)
+                {
+                    ServiceNeed need = lot.NeedFor(service);
+                    if (need == null || need.Users <= 0f || !isGap(need))
+                    {
+                        continue;
+                    }
+                    gaps.Add(new Gap(lot.X, lot.Y, lot.Z, need.Users));
+                }
             }
             if (gaps.Count == 0)
             {
@@ -111,6 +128,16 @@ namespace CityAdvisor.src.Core.Coverage
             }
             candidates.Add(new Gap(cx, cy, cz, 0f));
 
+            // 1.2.1 E4: the gaps in a grid whose cell is the free distance, so a candidate looks at 3 x 3 cells, not at every gap.
+            var gapX = new float[gaps.Count];
+            var gapZ = new float[gaps.Count];
+            for (int i = 0; i < gaps.Count; i++)
+            {
+                gapX[i] = gaps[i].X;
+                gapZ[i] = gaps[i].Z;
+            }
+            var grid = new PointGrid(gapX, gapZ, CoverageThresholds.FreeDistanceMeters);
+            float free2 = Sq(CoverageThresholds.FreeDistanceMeters);
             float bestScore = -1f;
             float bestTie = float.MaxValue;
             Gap best = default;
@@ -122,10 +149,13 @@ namespace CityAdvisor.src.Core.Coverage
                     continue;
                 }
 
+                // The sum keeps the order of the gaps, so the score is the same number as with a full scan.
                 float score = 0f;
-                foreach (Gap g in gaps)
+                int near = grid.Collect(c.X, c.Z, sorted: true);
+                for (int k = 0; k < near; k++)
                 {
-                    if (Dist2(c.X, c.Z, g.X, g.Z) <= Sq(CoverageThresholds.FreeDistanceMeters))
+                    Gap g = gaps[grid.Found[k]];
+                    if (Dist2(c.X, c.Z, g.X, g.Z) <= free2)
                     {
                         score += g.Demand;
                     }
@@ -152,7 +182,8 @@ namespace CityAdvisor.src.Core.Coverage
             int measured = 0;
             foreach (Gap g in gaps)
             {
-                if (Dist2(best.X, best.Z, g.X, g.Z) <= Sq(CoverageThresholds.FreeDistanceMeters))
+                float toBest2 = Dist2(best.X, best.Z, g.X, g.Z);
+                if (toBest2 <= free2)
                 {
                     covered++;
                     coveredDemand += g.Demand;
@@ -163,7 +194,7 @@ namespace CityAdvisor.src.Core.Coverage
                 {
                     continue;   // No building of this service anywhere: no distance to compare.
                 }
-                float nearestAfter = Math.Min(nearestBefore, (float)Math.Sqrt(Dist2(best.X, best.Z, g.X, g.Z)));
+                float nearestAfter = Math.Min(nearestBefore, (float)Math.Sqrt(toBest2));
                 before += nearestBefore;
                 after += nearestAfter;
                 measured++;
@@ -181,9 +212,10 @@ namespace CityAdvisor.src.Core.Coverage
             {
                 return false;
             }
-            foreach ((float X, float Y, float Z) b in existing)
+            float radius2 = Sq(ExistingRadiusMeters);
+            for (int i = 0; i < existing.Count; i++)
             {
-                if (Dist2(x, z, b.X, b.Z) <= Sq(ExistingRadiusMeters))
+                if (Dist2(x, z, existing[i].X, existing[i].Z) <= radius2)
                 {
                     return true;
                 }
@@ -193,22 +225,23 @@ namespace CityAdvisor.src.Core.Coverage
 
         private static float Nearest(float x, float z, IReadOnlyList<(float X, float Y, float Z)> existing)
         {
-            float best = float.PositiveInfinity;
-            if (existing == null)
+            if (existing == null || existing.Count == 0)
             {
-                return best;
+                return float.PositiveInfinity;
             }
-            foreach ((float X, float Y, float Z) b in existing)
+
+            // The square root is monotonic, so the nearest square is the nearest distance: one root, not one per building.
+            float best2 = float.PositiveInfinity;
+            for (int i = 0; i < existing.Count; i++)
             {
-                float d = (float)Math.Sqrt(Dist2(x, z, b.X, b.Z));
-                if (d < best)
+                float d2 = Dist2(x, z, existing[i].X, existing[i].Z);
+                if (d2 < best2)
                 {
-                    best = d;
+                    best2 = d2;
                 }
             }
-            return best;
+            return float.IsPositiveInfinity(best2) ? best2 : (float)Math.Sqrt(best2);
         }
-
 
         private static float Dist2(float ax, float az, float bx, float bz)
         {

@@ -30,5 +30,16 @@ namespace CityAdvisor.src.Core.Domain
         Expenses,
         NetworkExpenses,
         NoWorkerRoute,
+        // 1.2.1: the cause of an abandoned building, risk of closing, and the budget of one building.
+        AbandonedPower,
+        AbandonedWater,
+        AbandonedRoad,
+        AbandonedTransport,
+        AbandonedLowDemand,
+        AbandonedLowLandValue,
+        AbandonedFlood,
+        FloodRisk,
+        NoRoadRisk,
+        LowBuildingBudget,
     }
 }

@@ -38,10 +38,11 @@ namespace CityAdvisor.src.Core.Advising
             }
 
             // Full buildings at their maximum size: a relief building near their homes. One per service, at most.
-            HashSet<CoverageService> planned = new(result.Where(a => a.Plan != null && a.Service.HasValue).Select(a => a.Service.Value));
+            HashSet<CoverageService> planned = PlannedServices(result);
+            Dictionary<CoverageService, ReliefEntry> reliefs = new();   // One relief plan per service: several groups ask for the same one
             foreach (ProblemGroup group in city.Report.Problems)
             {
-                result.Add(WithRelief(FromGroup(group, city.Report.LotNeeds, city.State), group, city, planned));
+                result.Add(WithRelief(FromGroup(group, city.Report.LotNeeds, city.State), group, city, planned, reliefs));
             }
             Advice networksFirst = NetworksFirstAdvice(city);
             if (networksFirst != null)
@@ -54,12 +55,21 @@ namespace CityAdvisor.src.Core.Advising
                 result.Add(nature);
             }
 
-            Advice health = HealthAdvice(city, result.Any(a => a.Service == CoverageService.Hospital && a.Plan != null));
+            bool hospitalPlanned = false;
+            foreach (Advice a in result)
+            {
+                if (a.Service == CoverageService.Hospital && a.Plan != null)
+                {
+                    hospitalPlanned = true;
+                    break;
+                }
+            }
+            Advice health = HealthAdvice(city, hospitalPlanned);
             if (health != null)
             {
                 result.Add(health);
             }
-            result.AddRange(CrimeAdvice(city, new HashSet<CoverageService>(result.Where(a => a.Plan != null && a.Service.HasValue).Select(a => a.Service.Value))));
+            result.AddRange(CrimeAdvice(city, PlannedServices(result)));
             result.AddRange(GameAlertAdvice(city.Report.GameAlerts, result, city.State?.Contract));
             return result;
         }
@@ -70,32 +80,50 @@ namespace CityAdvisor.src.Core.Advising
         /// are unchanged. Args: {0} service, {1} places, {2} blocks, {3} users that move, {4} the building they leave,
         /// {5} its usage before (%), {6} after (%), {7} lots covered, {8} average distance before, {9} after.
         /// </summary>
-        private static Advice WithRelief(Advice card, ProblemGroup group, CitySnapshot city, ISet<CoverageService> planned)
+        private static Advice WithRelief(Advice card, ProblemGroup group, CitySnapshot city, ISet<CoverageService> planned,
+            Dictionary<CoverageService, ReliefEntry> reliefs)
         {
             if (group.Problem is not ProblemId.Full and not ProblemId.OverCapacity || city.Services == null)
             {
                 return card;
             }
 
-            float totalCost = city.Report.Categories.Sum(c => c.Cost);
+            float totalCost = TotalCost(city);
             ReliefPlan best = null;
             CoverageService bestService = default;
             ISet<int> bestFull = null;
-            foreach (CoverageService service in group.Buildings.Where(b => b.Snapshot.Service.HasValue).Select(b => b.Snapshot.Service.Value).Distinct())
+            HashSet<CoverageService> seen = new();
+            foreach (BuildingReport groupBuilding in group.Buildings)
             {
+                if (!groupBuilding.Snapshot.Service.HasValue || !seen.Add(groupBuilding.Snapshot.Service.Value))
+                {
+                    continue;
+                }
+
+                CoverageService service = groupBuilding.Snapshot.Service.Value;
                 if (planned.Contains(service) || !city.Services.TryGetValue(service, out ServiceNumbers numbers))
                 {
                     continue;
                 }
 
-                CapacityBalance balance = CapacityBalance.Of(service, city.Report.Buildings, city.Report.LotNeeds, numbers);
-                IReadOnlyList<BuildingReport> full = ReliefPlanner.FullAtMax(balance);
-                ReliefPlan plan = ReliefPlanner.Plan(balance, full, city.Report.LotNeeds, numbers, totalCost, numbers.MaxBlocks);
+                if (!reliefs.TryGetValue(service, out ReliefEntry entry))
+                {
+                    CapacityBalance balance = CapacityBalance.Of(service, city.Report.Buildings, city.Report.LotNeeds, numbers);
+                    IReadOnlyList<BuildingReport> full = ReliefPlanner.FullAtMax(balance);
+                    entry = new ReliefEntry(full, ReliefPlanner.Plan(balance, full, city.Report.LotNeeds, numbers, totalCost, numbers.MaxBlocks));
+                    reliefs[service] = entry;
+                }
+
+                ReliefPlan plan = entry.Plan;
                 if (plan != null && (best == null || plan.UsersMoved > best.UsersMoved))
                 {
                     best = plan;
                     bestService = service;
-                    bestFull = new HashSet<int>(full.Select(b => b.Snapshot.LotIndex));
+                    bestFull = new HashSet<int>();
+                    foreach (BuildingReport b in entry.Full)
+                    {
+                        bestFull.Add(b.Snapshot.LotIndex);
+                    }
                 }
             }
             if (best == null)
@@ -105,9 +133,7 @@ namespace CityAdvisor.src.Core.Advising
 
             _ = planned.Add(bestService);
             ReliefMove main = best.Moves.OrderByDescending(m => m.UsersMoved).First();
-            List<LotNeedSnapshot> lots = city.Report.LotNeeds
-                .Where(l => l.NeedFor(bestService) is ServiceNeed n && n.Users > 0f && ServicePlanner.NeedsPlaces(n, bestFull))
-                .ToList();
+            List<LotNeedSnapshot> lots = LotsNeeding(city.Report.LotNeeds, bestService, bestFull);
             return card with
             {
                 FixKey = AdviceKeys.FixRelief,
@@ -141,6 +167,48 @@ namespace CityAdvisor.src.Core.Advising
         /// </summary>
         /// <param name="planned">Services another card already plans a building for: their steps are left out.</param>
         private const string MiddleGoal = "ms_middle";
+
+        private sealed record ReliefEntry(IReadOnlyList<BuildingReport> Full, ReliefPlan Plan);
+
+        private static HashSet<CoverageService> PlannedServices(List<Advice> cards)
+        {
+            HashSet<CoverageService> set = new();
+            foreach (Advice a in cards)
+            {
+                if (a.Plan != null && a.Service.HasValue)
+                {
+                    set.Add(a.Service.Value);
+                }
+            }
+            return set;
+        }
+
+        /// <summary>The cost of every service group. Summed in double, as the LINQ Sum of floats does.</summary>
+        private static float TotalCost(CitySnapshot city)
+        {
+            double sum = 0.0;
+            foreach (CategorySummary c in city.Report.Categories)
+            {
+                sum += c.Cost;
+            }
+            return (float)sum;
+        }
+
+        /// <summary>The lots with users that a new building must take: no building, or a full one.</summary>
+        private static List<LotNeedSnapshot> LotsNeeding(IReadOnlyList<LotNeedSnapshot> all, CoverageService service, ISet<int> full)
+        {
+            NeedIndex index = NeedIndex.For(all);
+            List<LotNeedSnapshot> lots = new();
+            for (int i = 0; i < index.Count(service); i++)
+            {
+                ServiceNeed need = index.Need(service, i);
+                if (need.Users > 0f && ServicePlanner.NeedsPlaces(need, full))
+                {
+                    lots.Add(index.Lot(service, i));
+                }
+            }
+            return lots;
+        }
 
         public static IReadOnlyList<Advice> CrimeAdvice(CitySnapshot city, ISet<CoverageService> planned = null)
         {
@@ -301,19 +369,14 @@ namespace CityAdvisor.src.Core.Advising
                 return null;
             }
 
-            float near2 = CrimeMath.ZoneLink * CrimeMath.ZoneLink;
-            List<LotNeedSnapshot> lots = city.Report.LotNeeds.Where(l => l.NeedFor(service) != null
-                && members.Any(m => m.LotIndex == l.LotIndex || (((m.X - l.X) * (m.X - l.X)) + ((m.Z - l.Z) * (m.Z - l.Z)) <= near2))).ToList();
-            List<(float X, float Y, float Z)> existing = city.Report.Buildings
-                .Where(b => b.Snapshot.Kind == ServiceKinds.KindOf(service) && b.Snapshot.IsBuilt)
-                .Select(b => (b.Snapshot.X, b.Snapshot.Y, b.Snapshot.Z))
-                .ToList();
+            List<LotNeedSnapshot> lots = LotsNearMembers(city.Report.LotNeeds, service, members);
+            List<(float X, float Y, float Z)> existing = BuiltPlaces(city, service);
             if (!SitePlanner.TryPlan(lots, service, existing, out SitePlan site, _ => true))
             {
                 return null;
             }
 
-            float needed = lots.Sum(l => l.NeedFor(service)?.Users ?? 0f);
+            float needed = UsersOf(lots, service);
             if (needed <= 0f)
             {
                 return null;
@@ -322,12 +385,79 @@ namespace CityAdvisor.src.Core.Advising
             return new AdvicePlan
             {
                 Site = site,
-                Building = BuildingAdvisor.Plan(needed, 1, numbers, city.Report.Categories.Sum(c => c.Cost)),
+                Building = BuildingAdvisor.Plan(needed, 1, numbers, TotalCost(city)),
                 Lots = lots,
                 ForUnserved = false,
                 CashFlow = city.State.MonthlyCashFlow,
                 Payment = PaymentOf(city, service, 1),
             };
+        }
+
+        /// <summary>
+        /// The lots that use the service and are a member of the area or within <see cref="CrimeMath.ZoneLink"/> of one, in lot order.
+        /// The members are put in a grid whose cell is that distance, so a lot looks at 3 x 3 cells and not at every member.
+        /// </summary>
+        private static List<LotNeedSnapshot> LotsNearMembers(IReadOnlyList<LotNeedSnapshot> all, CoverageService service, IReadOnlyList<CrimeInput> members)
+        {
+            float near2 = CrimeMath.ZoneLink * CrimeMath.ZoneLink;
+            HashSet<int> memberLots = new();
+            var x = new float[members.Count];
+            var z = new float[members.Count];
+            for (int i = 0; i < members.Count; i++)
+            {
+                memberLots.Add(members[i].LotIndex);
+                x[i] = members[i].X;
+                z[i] = members[i].Z;
+            }
+            PointGrid grid = new(x, z, CrimeMath.ZoneLink);
+
+            NeedIndex index = NeedIndex.For(all);
+            List<LotNeedSnapshot> lots = new();
+            for (int i = 0; i < index.Count(service); i++)
+            {
+                LotNeedSnapshot l = index.Lot(service, i);
+                bool near = memberLots.Contains(l.LotIndex);
+                if (!near)
+                {
+                    int count = grid.Collect(l.X, l.Z, sorted: false);
+                    for (int k = 0; k < count && !near; k++)
+                    {
+                        int m = grid.Found[k];
+                        near = ((x[m] - l.X) * (x[m] - l.X)) + ((z[m] - l.Z) * (z[m] - l.Z)) <= near2;
+                    }
+                }
+                if (near)
+                {
+                    lots.Add(l);
+                }
+            }
+            return lots;
+        }
+
+        /// <summary>The places of the built buildings of the service.</summary>
+        private static List<(float X, float Y, float Z)> BuiltPlaces(CitySnapshot city, CoverageService service)
+        {
+            ServiceKind kind = ServiceKinds.KindOf(service);
+            List<(float X, float Y, float Z)> places = new();
+            foreach (BuildingReport b in city.Report.Buildings)
+            {
+                if (b.Snapshot.Kind == kind && b.Snapshot.IsBuilt)
+                {
+                    places.Add((b.Snapshot.X, b.Snapshot.Y, b.Snapshot.Z));
+                }
+            }
+            return places;
+        }
+
+        /// <summary>The users of the service in these lots. Summed in double, as the LINQ Sum of floats does.</summary>
+        private static float UsersOf(List<LotNeedSnapshot> lots, CoverageService service)
+        {
+            double sum = 0.0;
+            foreach (LotNeedSnapshot l in lots)
+            {
+                sum += l.NeedFor(service)?.Users ?? 0f;
+            }
+            return (float)sum;
         }
 
         /// <summary>
@@ -385,18 +515,26 @@ namespace CityAdvisor.src.Core.Advising
                 return null;
             }
 
-            ISet<int> atRisk = new HashSet<int>(homes.Select(h => h.Home.LotIndex));
-            List<LotNeedSnapshot> lots = city.Report.LotNeeds.Where(l => atRisk.Contains(l.LotIndex)).ToList();
-            List<(float X, float Y, float Z)> existing = city.Report.Buildings
-                .Where(b => b.Snapshot.Kind == ServiceKinds.KindOf(CoverageService.Hospital) && b.Snapshot.IsBuilt)
-                .Select(b => (b.Snapshot.X, b.Snapshot.Y, b.Snapshot.Z))
-                .ToList();
+            ISet<int> atRisk = new HashSet<int>();
+            foreach (HomeAtRisk h in homes)
+            {
+                atRisk.Add(h.Home.LotIndex);
+            }
+            List<LotNeedSnapshot> lots = new();
+            foreach (LotNeedSnapshot l in city.Report.LotNeeds)
+            {
+                if (atRisk.Contains(l.LotIndex))
+                {
+                    lots.Add(l);
+                }
+            }
+            List<(float X, float Y, float Z)> existing = BuiltPlaces(city, CoverageService.Hospital);
             if (!SitePlanner.TryPlan(lots, CoverageService.Hospital, existing, out SitePlan site, _ => true))
             {
                 return null;
             }
 
-            float needed = lots.Sum(l => l.NeedFor(CoverageService.Hospital)?.Users ?? 0f);
+            float needed = UsersOf(lots, CoverageService.Hospital);
             if (needed <= 0f)
             {
                 return null;
@@ -405,7 +543,7 @@ namespace CityAdvisor.src.Core.Advising
             return new AdvicePlan
             {
                 Site = site,
-                Building = BuildingAdvisor.Plan(needed, BuildingAdvisor.BlocksFor(needed, numbers), numbers, city.Report.Categories.Sum(c => c.Cost)),
+                Building = BuildingAdvisor.Plan(needed, BuildingAdvisor.BlocksFor(needed, numbers), numbers, TotalCost(city)),
                 Lots = lots,
                 ForUnserved = false,
                 CashFlow = city.State.MonthlyCashFlow,
@@ -503,7 +641,7 @@ namespace CityAdvisor.src.Core.Advising
                     {
                         return NotNeededYet(service, city.State.Population.Value);
                     }
-                    ServiceDecision decision = ServicePlanner.Decide(balance, lots, numbers, city.Report.Categories.Sum(c => c.Cost));
+                    ServiceDecision decision = ServicePlanner.Decide(balance, lots, numbers, TotalCost(city));
                     return balance.Verdict == BalanceVerdict.NoService
                         ? NoService(balance, decision, city)
                         : Shortage(balance, decision, city);
@@ -665,7 +803,11 @@ namespace CityAdvisor.src.Core.Advising
         /// </summary>
         private static Advice FromGroup(ProblemGroup group, IReadOnlyList<LotNeedSnapshot> lots, CityState state)
         {
-            ISet<int> buildings = new HashSet<int>(group.Buildings.Select(b => b.Snapshot.LotIndex));
+            ISet<int> buildings = new HashSet<int>();
+            foreach (BuildingReport b in group.Buildings)
+            {
+                buildings.Add(b.Snapshot.LotIndex);
+            }
             float? needed = null;
             if (group.IsNetwork && state?.NetworkUse != null
                 && state.NetworkUse.TryGetValue(group.Category, out (float Consumption, float Capacity) use))
@@ -686,10 +828,33 @@ namespace CityAdvisor.src.Core.Advising
                 Category = group.Category,
                 Impact = ImpactRules.Of(group.Problem, group.Category),
                 // A network serves every home. Other buildings: the homes that use one of them.
-                Homes = group.IsNetwork ? HomesIn(lots) : lots.Count(l => l.IsResidential
-                    && l.Needs.Any(n => n.Service.Category() == group.Category && buildings.Contains(n.AssignedLot))),
+                Homes = group.IsNetwork ? HomesIn(lots) : HomesOfGroup(lots, group.Category, buildings),
                 Group = group,
             };
+        }
+
+        /// <summary>The homes that use a service of the category from one of the buildings.</summary>
+        private static int HomesOfGroup(IReadOnlyList<LotNeedSnapshot> lots, Category category, ISet<int> buildings)
+        {
+            int count = 0;
+            foreach (LotNeedSnapshot l in lots)
+            {
+                if (!l.IsResidential)
+                {
+                    continue;
+                }
+
+                for (int i = 0; i < l.Needs.Count; i++)
+                {
+                    ServiceNeed n = l.Needs[i];
+                    if (n.Service.Category() == category && buildings.Contains(n.AssignedLot))
+                    {
+                        count++;
+                        break;
+                    }
+                }
+            }
+            return count;
         }
 
         private static Advice Card(CoverageService service, string name, Severity severity)
@@ -760,22 +925,33 @@ namespace CityAdvisor.src.Core.Advising
 
         private static int HomesIn(IEnumerable<LotNeedSnapshot> lots)
         {
-            return lots.Count(l => l.IsResidential);
+            int count = 0;
+            foreach (LotNeedSnapshot l in lots)
+            {
+                if (l.IsResidential)
+                {
+                    count++;
+                }
+            }
+            return count;
         }
 
         private static int HomesOf(CoverageService service, ISet<int> buildings, IEnumerable<LotNeedSnapshot> lots)
         {
-            return lots.Count(l => l.IsResidential && l.NeedFor(service) is ServiceNeed need && buildings.Contains(need.AssignedLot));
+            int count = 0;
+            foreach (LotNeedSnapshot l in lots)
+            {
+                if (l.IsResidential && l.NeedFor(service) is ServiceNeed need && buildings.Contains(need.AssignedLot))
+                {
+                    count++;
+                }
+            }
+            return count;
         }
 
         private static List<LotNeedSnapshot> LotsFor(CapacityBalance balance, IReadOnlyList<LotNeedSnapshot> all)
         {
-            ISet<int> full = ServicePlanner.FullBuildings(balance);
-            return all.Where(l =>
-            {
-                ServiceNeed need = l.NeedFor(balance.Service);
-                return need != null && need.Users > 0f && ServicePlanner.NeedsPlaces(need, full);
-            }).ToList();
+            return LotsNeeding(all, balance.Service, ServicePlanner.FullBuildings(balance));
         }
     }
 }

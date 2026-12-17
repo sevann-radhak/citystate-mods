@@ -29,6 +29,8 @@ namespace CityAdvisor.src.UI
         private readonly Func<string, bool> isOpen;
         private readonly Action<string> toggle;
         private readonly Action<Advice> drawCard;
+        private readonly Action<string, RectTransform> registerRow;
+        private readonly Action<string> reveal;
 
         /// <param name="host">What the panel needs from the mod.</param>
         /// <param name="measure">Height of a wrapped text at a width and font size.</param>
@@ -36,8 +38,11 @@ namespace CityAdvisor.src.UI
         /// <param name="isOpen">True when the plan of a goal (its key) is open.</param>
         /// <param name="toggle">Opens or closes the plan of a goal (its key) and draws the panel again.</param>
         public CityTab(IPanelHost host, Func<string, float, int, float> measure, Action<RectTransform, string, string, string, float, float> help,
-            Func<string, bool> isOpen, Action<string> toggle, Action<Advice> drawCard)
+            Func<string, bool> isOpen, Action<string> toggle, Action<Advice> drawCard, Action<string, RectTransform> registerRow = null,
+            Action<string> reveal = null)
         {
+            this.registerRow = registerRow;
+            this.reveal = reveal;
             this.drawCard = drawCard;
             this.host = host;
             this.measure = measure;
@@ -165,6 +170,7 @@ namespace CityAdvisor.src.UI
                 int colour = host.FocusIsAll ? IndexOf(onMap, card) : -1;
                 float titleX = colour >= 0 ? 58f : 30f;
                 RectTransform row = SGModUIResources.AddRow(rows, 62f);
+                registerRow?.Invoke(card.Id, row);
                 RectTransform box = (RectTransform)ServicePanel.Box(row, 0f, 0f, width, 56f, Palette.RowBackground).transform;
                 _ = ServicePanel.Box(box, 0f, 0f, 16f, 56f, Palette.ForSeverity(card.Severity));
                 if (colour >= 0)
@@ -177,7 +183,7 @@ namespace CityAdvisor.src.UI
                 AlertButton(box, host.Text.Get(open ? TextKeys.ActionHide : TextKeys.CityAlertsOpen), x, 140f, () => toggle?.Invoke(key), open);
                 if (card.Places.Count > 0)
                 {
-                    AlertButton(box, host.Text.Get(TextKeys.CityAlertsShow), x - 120f - 12f, 120f, () => host.ShowPlaces(chosen), host.FocusedCard == card.Id);
+                    AlertButton(box, host.Text.Get(TextKeys.CityAlertsShow), x - 120f - 12f, 120f, () => { reveal?.Invoke(chosen.Id); host.ShowPlaces(chosen); }, host.FocusedCard == card.Id);
                 }
                 if (open)
                 {
@@ -297,9 +303,10 @@ namespace CityAdvisor.src.UI
                 hasPlan && toggle != null ? () => toggle(key) : null).transform;
 
             // The chip: done (green) or missing (amber). A goal that could not be read is never "done".
-            Image chip = ServicePanel.Box(card, 16f, 10f, 140f, 44f, goal.Met ? Palette.InkGreen : Palette.InkAmber);
+            Color chipFill = goal.Met ? Palette.InkGreen : Palette.InkAmber;
+            Image chip = ServicePanel.Box(card, 16f, 10f, 140f, 44f, chipFill);
             _ = ServicePanel.Text((RectTransform)chip.transform, "<b>" + host.Text.Get(goal.Met ? TextKeys.CityGoalDone : TextKeys.CityGoalMissing) + "</b>",
-                0, 0, 140, 44, 28, TMPro.TextAlignmentOptions.Center).color = Palette.InkOnActive;
+                0, 0, 140, 44, 28, TMPro.TextAlignmentOptions.Center).color = Palette.InkOn(chipFill);
 
             // The title in full, wrapped; the numbers, the bar and the trend under it.
             _ = Para(card, title, 172f, 8f, titleWidth, 32, titleHeight);
@@ -326,8 +333,9 @@ namespace CityAdvisor.src.UI
             {
                 // "Plan" and an arrow under the chip: down when closed, up when open.
                 TMPro.TextMeshProUGUI label = ServicePanel.Text(card, "<b>" + host.Text.Get(TextKeys.CityGoalPlan) + "</b>", 16, 62, 100, 38, 27);
+                label.color = Palette.InkBlue;   // A link: it reads on the card in both themes (4.5 : 1, ThemeColors)
                 _ = ServicePanel.Box(card, 16f + Mathf.Min(WidthOf(label, "<b>" + host.Text.Get(TextKeys.CityGoalPlan) + "</b>"), 100f) + 6f, 68f, 22f, 22f,
-                    Palette.ActiveButton, null, open ? UiSprites.ArrowUp : UiSprites.ArrowDown);
+                    Palette.InkBlue, null, open ? UiSprites.ArrowUp : UiSprites.ArrowDown);
             }
 
             if (open)

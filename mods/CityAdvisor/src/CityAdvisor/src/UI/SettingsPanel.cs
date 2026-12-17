@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using CityAdvisor.src.Core.Analysis;
 using CityAdvisor.src.Core.Localization;
 using UnityEngine;
 using UnityEngine.UI;
@@ -26,9 +27,19 @@ namespace CityAdvisor.src.UI
             public string Group;
         }
 
-        private const float Width = 720f;
-        private const float Margin = -24f;     // The window content starts 48 px in: -24 puts the text 24 px from the edge
-        private const float InnerWidth = 672f;
+        /// <summary>The 1.2.1 rows: the theme (Light | Dark, with its NEW chip).</summary>
+        public sealed class Extras
+        {
+            /// <summary>0 = light, 1 = dark.</summary>
+            public Func<int> Theme;
+            public Action<int> SetTheme;
+            public Func<bool> ThemeChipVisible;
+            public Action DismissThemeChip;
+        }
+
+        private const float Width = 760f;
+        private const float Margin = 0f;       // The rows are drawn inside the scroll list: x = 0 is its left edge
+        private const float InnerWidth = 590f; // Room for the scroll bar on the right
         private const float Gap = 12f;
         private const float RowHeight = 60f;
 
@@ -40,6 +51,7 @@ namespace CityAdvisor.src.UI
 
         private GameObject window;
         private bool confirming;
+        private float savedScroll;   // The list keeps its place when the window is built again (text size, theme, layers)
 
         // The arguments of the last Open, so the window can be rebuilt (confirmation row) in place.
         private string title;
@@ -55,6 +67,7 @@ namespace CityAdvisor.src.UI
         private Action<int> onTextStep;
         private IReadOnlyList<LayerToggle> layers = Array.Empty<LayerToggle>();
         private Action onShowTour;
+        private Extras extras;
 
         public bool IsOpen => window != null;
 
@@ -62,7 +75,7 @@ namespace CityAdvisor.src.UI
         public void Toggle(string title, IReadOnlyList<string> languages, string current,
             Action<string> onLanguage, Action onReset, Action onResetAll, Func<string, string> text,
             Func<string> ringText, Action<int> onRingStep, Func<string> textSizeText, Action<int> onTextStep,
-            IReadOnlyList<LayerToggle> layers, Action onShowTour)
+            IReadOnlyList<LayerToggle> layers, Action onShowTour, Extras extras)
         {
             if (IsOpen)
             {
@@ -70,7 +83,7 @@ namespace CityAdvisor.src.UI
                 return;
             }
 
-            Open(title, languages, current, onLanguage, onReset, onResetAll, text, ringText, onRingStep, textSizeText, onTextStep, layers, onShowTour);
+            Open(title, languages, current, onLanguage, onReset, onResetAll, text, ringText, onRingStep, textSizeText, onTextStep, layers, onShowTour, extras);
         }
 
         /// <param name="current">The language picked now; null = follow the game's language.</param>
@@ -84,7 +97,7 @@ namespace CityAdvisor.src.UI
         public void Open(string title, IReadOnlyList<string> languages, string current,
             Action<string> onLanguage, Action onReset, Action onResetAll, Func<string, string> text,
             Func<string> ringText, Action<int> onRingStep, Func<string> textSizeText, Action<int> onTextStep,
-            IReadOnlyList<LayerToggle> layers, Action onShowTour)
+            IReadOnlyList<LayerToggle> layers, Action onShowTour, Extras extras)
         {
             if (window != null || SGModUIResources._ == null)
             {
@@ -104,7 +117,9 @@ namespace CityAdvisor.src.UI
             this.onTextStep = onTextStep;
             this.layers = layers ?? Array.Empty<LayerToggle>();
             this.onShowTour = onShowTour;
+            this.extras = extras;
             confirming = false;
+            savedScroll = 0f;
             Build();
         }
 
@@ -125,6 +140,8 @@ namespace CityAdvisor.src.UI
         {
             if (window != null)
             {
+                ScrollRect oldScroll = window.GetComponentInChildren<ScrollRect>(true);
+                savedScroll = oldScroll != null ? oldScroll.content.anchoredPosition.y : 0f;
                 GameObject old = window;
                 window = null;
                 SGModUIResources.CloseWindow(old);
@@ -142,7 +159,9 @@ namespace CityAdvisor.src.UI
             float ringButtonsTop = ringTop + 96f;
             float textTop = ringButtonsTop + RowPitch + 16f;   // Text size: label, value, then -, + and reset
             float textButtonsTop = textTop + 96f;
-            float layersTop = textButtonsTop + RowPitch + 16f;   // "Map layers": title, then the choices in two columns
+            float themeTop = textButtonsTop + RowPitch + 16f;     // Theme: title (with its NEW chip), then Light | Dark
+            float themeButtonsTop = themeTop + 52f;
+            float layersTop = extras != null ? themeButtonsTop + RowPitch + 16f : textButtonsTop + RowPitch + 16f;   // "Map layers": title, then the choices in two columns
             List<LayerToggle> plain = layers.Where(l => l.Group == null).ToList();
             List<IGrouping<string, LayerToggle>> groups = layers.Where(l => l.Group != null).GroupBy(l => l.Group).ToList();
             int layerRows = (plain.Count + 1) / 2;
@@ -151,16 +170,29 @@ namespace CityAdvisor.src.UI
             float fleetGrid = fleetTop + 52f;
             float layersBottom = groups.Count > 0 ? fleetGrid + (groups.Count * RowPitch) + 16f : fleetTop;
             float tourTop = layers.Count > 0 ? layersBottom : layersTop;   // "Show the welcome tour again"
-            float iconTop = tourTop + RowPitch;                              // "Reset icon position" moves down one row
+            float iconTop = tourTop + RowPitch;   // "Reset icon position", under the tour button
             float resetAllTop = iconTop + RowPitch;
             float confirmTop = resetAllTop + RowPitch;  // Only when confirming
             float contentBottom = confirming ? confirmTop + RowHeight * 2f + Gap : resetAllTop + RowHeight;
             float contentHeight = contentBottom + 24f;
 
-            RectTransform w = kit.CreateWindow(title, Width, contentHeight + TitleAndFooter, out RectTransform content, () => window = null);
+            // The window never grows past the game canvas (canvas height - 80): the title bar with the close X stays on
+            // screen, and the rows scroll when they do not fit.
+            float windowHeight = Mathf.Min(contentHeight + 16f + TitleAndFooter, GameCanvas.Height - PanelLayout.ScreenMargin);
+            float areaHeight = windowHeight - TitleAndFooter;
+
+            RectTransform w = kit.CreateWindow(title, Width, windowHeight, out RectTransform shell, () => window = null);
             window = w.gameObject;
             ServicePanel.StyleTitle(w);
-            _ = ServicePanel.Box(content, -48f, -12f, Width, contentHeight + 24f, Palette.Sheet);
+            _ = ServicePanel.Box(shell, -48f, -12f, Width, areaHeight + 24f, Palette.Sheet);
+            ScrollRect scroll = kit.CreateScrollList(shell, 0f, 0f, Width - 96f, areaHeight, out RectTransform listRows);
+            Image scrollBackground = scroll.GetComponent<Image>();
+            if (scrollBackground != null)
+            {
+                scrollBackground.sprite = null;
+                scrollBackground.color = Palette.Sheet;
+            }
+            RectTransform content = SGModUIResources.AddRow(listRows, contentHeight);
             w.anchorMin = new Vector2(1f, 0.5f);
             w.anchorMax = new Vector2(1f, 0.5f);
             w.pivot = new Vector2(1f, 0.5f);
@@ -234,6 +266,24 @@ namespace CityAdvisor.src.UI
             Image textReset = ServicePanel.Box(content, Margin + resetLeft, textButtonsTop, fullWidth - resetLeft, RowHeight, Palette.ButtonBackground,
                 () => StepText(0));
             Button(textReset, text(TextKeys.ConfigTextSizeReset));
+
+            // Theme: Light | Dark. The window is built again in the new theme by the host (its windows follow the theme).
+            if (extras != null)
+            {
+                TMPro.TextMeshProUGUI themeLabel = ServicePanel.Text(content, "<b>" + text(TextKeys.ConfigTheme) + "</b>", Margin, themeTop, (int)fullWidth - 130, 44, 32);
+                if (extras.ThemeChipVisible != null && extras.ThemeChipVisible())
+                {
+                    float labelWidth = Mathf.Min(themeLabel.preferredWidth, fullWidth - 260f);
+                    ServicePanel.NewChip(content, Margin + labelWidth + 16f, themeTop + 4f, text(TextKeys.NewChip));
+                }
+                int theme = extras.Theme();
+                Image light = ServicePanel.Box(content, Margin, themeButtonsTop, half, RowHeight,
+                    theme == 0 ? Palette.ActiveButton : Palette.ButtonBackground, () => ChooseTheme(0));
+                Button(light, text(TextKeys.ConfigThemeLight), theme == 0 ? Palette.InkOnActive : null);
+                Image dark = ServicePanel.Box(content, Margin + half + Gap, themeButtonsTop, half, RowHeight,
+                    theme == 1 ? Palette.ActiveButton : Palette.ButtonBackground, () => ChooseTheme(1));
+                Button(dark, text(TextKeys.ConfigThemeDark), theme == 1 ? Palette.InkOnActive : null);
+            }
 
             // Map layers: each one on or off. The window stays open; only the clicked button changes.
             if (layers.Count > 0)
@@ -309,6 +359,23 @@ namespace CityAdvisor.src.UI
                 });
                 Button(no, text(TextKeys.ConfigResetNo));
             }
+
+            // Back to where the list was (a rebuild after a click must not jump to the top).
+            float maxScroll = Mathf.Max(0f, contentHeight - areaHeight + 16f);
+            scroll.content.anchoredPosition = new Vector2(0f, Mathf.Min(savedScroll, maxScroll));
+        }
+
+        /// <summary>A click on Light or Dark. The first click on the row also takes the NEW chip away. The host rebuilds this window.</summary>
+        private void ChooseTheme(int theme)
+        {
+            extras.DismissThemeChip?.Invoke();
+            if (extras.Theme() == theme)
+            {
+                Build();   // Same theme: only the chip changes
+                return;
+            }
+
+            extras.SetTheme(theme);
         }
 
         private void StepText(int direction)

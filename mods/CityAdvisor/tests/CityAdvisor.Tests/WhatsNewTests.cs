@@ -1,0 +1,244 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Text.Json;
+using CityAdvisor.src.Core.Analysis;
+using CityAdvisor.src.Core.Localization;
+using Xunit;
+
+namespace CityAdvisor.Tests
+{
+    /// <summary>Release 1.2.1: the "What's new" window, the NEW chips, the six-step tour and the window height.</summary>
+    public class WhatsNewTests
+    {
+        private static WhatsNewCard Card(string version, string name, WhatsNewAction action = WhatsNewAction.None)
+        {
+            return new WhatsNewCard(version, "t." + name, "b." + name, action);
+        }
+
+        [Fact]
+        public void TheCurrentVersionIsTheOneInModJson()
+        {
+            string dir = AppContext.BaseDirectory;
+            string json = null;
+            while (dir != null && json == null)
+            {
+                string candidate = Path.Combine(dir, "src", "CityAdvisor", "mod.json");
+                json = File.Exists(candidate) ? File.ReadAllText(candidate) : null;
+                dir = Directory.GetParent(dir)?.FullName;
+            }
+            Assert.NotNull(json);
+            using JsonDocument doc = JsonDocument.Parse(json);
+            Assert.Equal(WhatsNew.CurrentVersion, doc.RootElement.GetProperty("version").GetString());
+        }
+
+        [Fact]
+        public void APlayerFrom120SeesTheCardsOfThisVersionOnly()
+        {
+            IReadOnlyList<WhatsNewCard> cards = WhatsNew.CardsFor("1.2.0");
+            Assert.Equal(3, cards.Count);
+            Assert.All(cards, c => Assert.Equal("1.2.1", c.Version));
+        }
+
+        [Fact]
+        public void APlayerFrom110SeesThisVersionAnd120()
+        {
+            Assert.Equal(new[] { "1.2.1", "1.2.1", "1.2.1", "1.2.0" }, WhatsNew.CardsFor("1.1.0").Select(c => c.Version));
+        }
+
+        [Theory]
+        [InlineData("1.0.0")]
+        [InlineData(null)]
+        [InlineData("")]
+        public void APlayerFrom100SeesTheCardsOfEveryVersionNewestFirst(string lastSeen)
+        {
+            Assert.Equal(new[] { "1.2.1", "1.2.1", "1.2.1", "1.2.0", "1.1.0" }, WhatsNew.CardsFor(lastSeen).Select(c => c.Version));
+        }
+
+        [Theory]
+        [InlineData("1.2.1")]
+        [InlineData("1.3.0")]
+        [InlineData("2.0")]
+        public void APlayerWhoSawThisVersionSeesNothing(string lastSeen)
+        {
+            Assert.Empty(WhatsNew.CardsFor(lastSeen));
+        }
+
+        [Fact]
+        public void TheCardsAreTheBusAdviceTheDarkThemeAndTheSpeed()
+        {
+            IReadOnlyList<WhatsNewCard> cards = WhatsNew.CardsFor("1.2.0");
+            Assert.Equal(WhatsNewAction.ShowBusAdvice, cards[0].Action);
+            Assert.Equal(WhatsNewAction.TryDarkTheme, cards[1].Action);
+            Assert.Equal(WhatsNewAction.None, cards[2].Action);
+            Assert.Equal(TextKeys.WhatsNewShow, cards[0].ButtonKey);
+            Assert.Equal(TextKeys.WhatsNewTry, cards[1].ButtonKey);
+            Assert.Null(cards[2].ButtonKey);
+        }
+
+        [Fact]
+        public void TheNewestVersionComesFirstAndAtMostSixCardsShow()
+        {
+            WhatsNewCard[] table =
+            {
+                Card("1.2.0", "a"), Card("1.2.1", "b"), Card("1.2.1", "c"), Card("1.3.0", "d"), Card("1.3.0", "e"), Card("1.3.0", "f"), Card("1.3.0", "g"),
+            };
+
+            Assert.Equal(6, WhatsNew.MaxCards);
+            List<string> shown = WhatsNew.CardsFor(table, "1.1.0", "1.3.0").Select(c => c.TitleKey).ToList();
+            Assert.Equal(new[] { "t.d", "t.e", "t.f", "t.g", "t.b", "t.c" }, shown);
+        }
+
+        [Fact]
+        public void OnlyVersionsAfterTheLastSeenAndUpToTheCurrentShow()
+        {
+            WhatsNewCard[] table = { Card("1.2.0", "a"), Card("1.2.1", "b"), Card("1.3.0", "c") };
+            Assert.Equal(new[] { "t.b" }, WhatsNew.CardsFor(table, "1.2.0", "1.2.1").Select(c => c.TitleKey));
+            Assert.Equal(new[] { "t.c", "t.b" }, WhatsNew.CardsFor(table, "1.2.0", "1.3.0").Select(c => c.TitleKey));
+            Assert.Empty(WhatsNew.CardsFor(table, "1.3.0", "1.3.0"));
+        }
+
+        [Fact]
+        public void VersionsAreComparedAsNumbersNotAsText()
+        {
+            WhatsNewCard[] table = { Card("1.10.0", "a") };
+            Assert.Single(WhatsNew.CardsFor(table, "1.9.0", "1.10.0"));
+        }
+
+        [Fact]
+        public void ANewPlayerGetsTheTourAndNeverTheNews()
+        {
+            Assert.Equal(StartupWindow.Tour, WhatsNew.Startup(false, null));
+            Assert.Equal(StartupWindow.Tour, WhatsNew.Startup(false, "1.2.0"));
+        }
+
+        [Fact]
+        public void AnUpdatingPlayerGetsTheNews()
+        {
+            Assert.Equal(StartupWindow.News, WhatsNew.Startup(true, null));
+            Assert.Equal(StartupWindow.News, WhatsNew.Startup(true, "1.2.0"));
+            Assert.Equal(StartupWindow.None, WhatsNew.Startup(true, WhatsNew.CurrentVersion));
+        }
+
+        [Fact]
+        public void ATourDonePlayerWithoutAVersionCountsFrom100()
+        {
+            // lastSeenVersion is new in 1.2.1 and welcomeDone is older (1.0.0): the file cannot say if he comes from 1.0.0, 1.1.0 or 1.2.0.
+            Assert.Equal(WhatsNew.BaselineVersion, WhatsNew.EffectiveLastSeen(true, null));
+            Assert.Equal(WhatsNew.BaselineVersion, WhatsNew.EffectiveLastSeen(true, " "));
+            Assert.Equal("1.2.0", WhatsNew.EffectiveLastSeen(true, "1.2.0"));
+            Assert.Null(WhatsNew.EffectiveLastSeen(false, null));
+        }
+
+        [Fact]
+        public void EveryCardTextExistsInEnglish()
+        {
+            Dictionary<string, string> english = LocFiles.Load("English.json");
+            foreach (WhatsNewCard card in WhatsNew.Table)
+            {
+                Assert.True(english.ContainsKey(card.TitleKey), card.TitleKey);
+                Assert.True(english.ContainsKey(card.BodyKey), card.BodyKey);
+                Assert.True(card.ButtonKey == null || english.ContainsKey(card.ButtonKey), card.ButtonKey);
+            }
+        }
+
+        [Fact]
+        public void ANewChipShowsUntilItIsClickedOrThreeCitiesLoaded()
+        {
+            Assert.True(WhatsNew.ChipVisible(WhatsNew.ChipTheme, new List<string>(), 0));
+            Assert.True(WhatsNew.ChipVisible(WhatsNew.ChipTheme, new List<string>(), 2));
+            Assert.False(WhatsNew.ChipVisible(WhatsNew.ChipTheme, new List<string>(), 3));
+            Assert.False(WhatsNew.ChipVisible(WhatsNew.ChipTheme, new List<string> { WhatsNew.ChipTheme }, 0));
+            Assert.True(WhatsNew.ChipVisible(WhatsNew.ChipBusAdvice, new List<string> { WhatsNew.ChipTheme }, 0));
+            Assert.True(WhatsNew.ChipVisible(WhatsNew.ChipTheme, null, 0));
+            Assert.False(WhatsNew.ChipVisible(null, null, 0));
+        }
+
+        [Fact]
+        public void ANewInstallSeesTheTourOnceAndNeverTheNews()
+        {
+            bool done = false;
+            string seen = string.Empty;   // A fresh settings file
+            Assert.Equal(StartupWindow.Tour, WhatsNew.Startup(done, seen));
+            (done, seen) = WhatsNew.AfterTour(done, seen);
+            Assert.True(done);
+            Assert.Equal(WhatsNew.CurrentVersion, seen);
+            Assert.Equal(StartupWindow.None, WhatsNew.Startup(done, seen));   // The next load: nothing
+            Assert.Equal(StartupWindow.None, new NewsSession().Decide(done, seen, out _, out string mark));
+            Assert.Null(mark);
+        }
+
+        [Fact]
+        public void AnExistingPlayerNeverSeesTheTourByItself()
+        {
+            foreach (string seen in new[] { null, string.Empty, "1.1.0", "1.2.0", WhatsNew.CurrentVersion })
+            {
+                Assert.NotEqual(StartupWindow.Tour, WhatsNew.Startup(true, seen));
+            }
+            // Watching the tour again from the options changes nothing in the version he saw.
+            Assert.Equal((true, "1.2.0"), WhatsNew.AfterTour(true, "1.2.0"));
+        }
+
+        [Fact]
+        public void TheChipIdsAreTheBusAdviceAndTheTheme()
+        {
+            Assert.Equal(new[] { WhatsNew.ChipBusAdvice, WhatsNew.ChipTheme }, WhatsNew.ChipIds);
+        }
+
+        [Fact]
+        public void TheTourHasEightStepsWithTheirTexts()
+        {
+            Assert.Equal(8, WelcomeTour.StepCount);
+            Dictionary<string, string> english = LocFiles.Load("English.json");
+            for (int i = 1; i <= WelcomeTour.StepCount; i++)
+            {
+                Assert.True(english.ContainsKey("cityadvisor.welcome.s" + i + ".title"), "title " + i);
+                Assert.True(english.ContainsKey("cityadvisor.welcome.s" + i + ".body"), "body " + i);
+            }
+        }
+
+        [Fact]
+        public void TheTourTalksAboutTheCityTabTheBusLinesAndTheTheme()
+        {
+            Dictionary<string, string> english = LocFiles.Load("English.json");
+            Assert.Contains("City", english[TextKeys.WelcomeStep5Title]);
+            Assert.Contains("Do this", english[TextKeys.WelcomeStep5Body]);
+            Assert.Contains("alerts", english[TextKeys.WelcomeStep5Body]);
+            Assert.Contains("bus lines", english[TextKeys.WelcomeStep6Body]);
+            Assert.Contains("jammed streets", english[TextKeys.WelcomeStep6Body]);
+            Assert.Contains("{0}", english[TextKeys.WelcomeStep6Body]);
+            Assert.Contains("bus", english[TextKeys.WelcomeStep7Body], StringComparison.OrdinalIgnoreCase);
+            Assert.Contains("stop", english[TextKeys.WelcomeStep7Body], StringComparison.OrdinalIgnoreCase);
+            Assert.Contains("theme", english[TextKeys.WelcomeStep8Body], StringComparison.OrdinalIgnoreCase);
+        }
+
+        [Fact]
+        public void TheNewsTitleKeepsItsPlaceholder()
+        {
+            foreach (string file in LocFiles.AllFiles())
+            {
+                Dictionary<string, string> texts = LocFiles.Load(file);
+                Assert.Contains("{0}", texts[TextKeys.PanelAndMore]);
+                Assert.Contains("{0}", texts[TextKeys.WhatsNewTitle]);
+            }
+        }
+
+        [Theory]
+        [InlineData(2160f, 1900f)]   // 100 % UI scale at 4K
+        [InlineData(1980f, 1900f)]
+        [InlineData(1800f, 1720f)]
+        [InlineData(1440f, 1360f)]   // 150 % UI scale
+        [InlineData(1080f, 1300f)]   // 200 %: the fixed parts need 1300
+        public void TheWindowFollowsTheGameCanvas(float canvas, float expected)
+        {
+            Assert.Equal(expected, PanelLayout.WindowHeight(canvas));
+        }
+
+        [Fact]
+        public void TheWindowNeverGrowsPastTheMaximum()
+        {
+            Assert.Equal(PanelLayout.MaxWindowHeight, PanelLayout.WindowHeight(100000f));
+        }
+    }
+}

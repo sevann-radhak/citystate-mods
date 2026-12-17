@@ -373,6 +373,102 @@
       "text": "Vérifiez l'énergie, l'eau et l'accès routier ; reconstruisez si nécessaire."
     },
     {
+      "key": "cityadvisor.fix.lowBuildingBudget",
+      "text": "Augmentez le budget du bâtiment dans son inspecteur."
+    },
+    {
+      "key": "cityadvisor.cause.lowBuildingBudget",
+      "text": "Budget du bâtiment : {0}% (financement de la ville : {1}%). Le coût et la qualité du service baissent avec lui."
+    },
+    {
+      "key": "cityadvisor.problem.lowBuildingBudget.title",
+      "text": "{0} sur {1} : budget faible"
+    },
+    {
+      "key": "cityadvisor.status.lowBuildingBudget",
+      "text": "Budget faible"
+    },
+    {
+      "key": "cityadvisor.fix.abandonedFlood",
+      "text": "Démolissez le bâtiment et construisez sur un terrain sec, loin de l'eau."
+    },
+    {
+      "key": "cityadvisor.cause.abandonedFlood",
+      "text": "Le jeu a fermé ce bâtiment : le terrain est sous l'eau."
+    },
+    {
+      "key": "cityadvisor.fix.abandonedLowLandValue",
+      "text": "Augmentez la valeur du terrain avec des parcs et des services proches, ou démolissez le bâtiment."
+    },
+    {
+      "key": "cityadvisor.cause.abandonedLowLandValue",
+      "text": "Le jeu a fermé ce bâtiment : la valeur du terrain alentour est trop faible."
+    },
+    {
+      "key": "cityadvisor.fix.abandonedLowDemand",
+      "text": "Augmentez la demande avec plus de logements et d'emplois autour, ou démolissez le bâtiment."
+    },
+    {
+      "key": "cityadvisor.cause.abandonedLowDemand",
+      "text": "Le jeu a fermé ce bâtiment : la demande est trop faible."
+    },
+    {
+      "key": "cityadvisor.fix.abandonedTransport",
+      "text": "Reliez le terrain au réseau routier et placez une ligne de bus à proximité, puis reconstruisez le bâtiment."
+    },
+    {
+      "key": "cityadvisor.cause.abandonedTransport",
+      "text": "Le jeu a fermé ce bâtiment : les gens ne pouvaient pas y accéder."
+    },
+    {
+      "key": "cityadvisor.fix.abandonedRoad",
+      "text": "Reliez le terrain à une rue, puis reconstruisez le bâtiment."
+    },
+    {
+      "key": "cityadvisor.cause.abandonedRoad",
+      "text": "Le jeu a fermé ce bâtiment : le terrain a perdu son accès routier."
+    },
+    {
+      "key": "cityadvisor.fix.abandonedWater",
+      "text": "Ajoutez de la capacité en eau (voir la carte Eau), puis reconstruisez le bâtiment."
+    },
+    {
+      "key": "cityadvisor.cause.abandonedWater",
+      "text": "Le jeu a fermé ce bâtiment : la ville consomme plus d'eau qu'elle n'en produit."
+    },
+    {
+      "key": "cityadvisor.fix.abandonedPower",
+      "text": "Ajoutez de la capacité électrique (voir la carte Énergie), puis reconstruisez le bâtiment."
+    },
+    {
+      "key": "cityadvisor.cause.abandonedPower",
+      "text": "Le jeu a fermé ce bâtiment : la ville consomme plus d'électricité qu'elle n'en produit."
+    },
+    {
+      "key": "cityadvisor.fix.noRoadRisk",
+      "text": "Reliez le terrain à une rue du réseau routier avant la fin des contrôles."
+    },
+    {
+      "key": "cityadvisor.fix.floodRisk",
+      "text": "Asséchez la zone avec l'outil de terrain Éponge, ou déplacez le bâtiment sur un terrain plus haut, avant la fin des contrôles."
+    },
+    {
+      "key": "cityadvisor.cause.noRoadRisk",
+      "text": "Sans accès routier : contrôle {0} sur {1}. À {1}, le jeu ferme le bâtiment."
+    },
+    {
+      "key": "cityadvisor.cause.floodRisk",
+      "text": "Contrôle d'inondation {0} sur {1}. À {1}, le jeu ferme le bâtiment."
+    },
+    {
+      "key": "cityadvisor.problem.closingRisk.title",
+      "text": "{0} sur {1} : risque de fermeture"
+    },
+    {
+      "key": "cityadvisor.status.closingRisk",
+      "text": "Risque de fermeture"
+    },
+    {
       "key": "cityadvisor.fix.bankrupt",
       "text": "Augmentez les impôts ou réduisez les coûts jusqu'à ce que la trésorerie soit positive. Rouvrez ensuite les bâtiments fermés : le jeu ne les rouvre pas."
     },
@@ -382,7 +478,7 @@
     },
     {
       "key": "cityadvisor.fix.flooded",
-      "text": "Protégez ou déplacez le bâtiment."
+      "text": "Asséchez la zone avec l'outil de terrain Éponge, ou déplacez le bâtiment sur un terrain plus haut."
     },
     {
       "key": "cityadvisor.fix.switchedOff",
@@ -390,11 +486,11 @@
     },
     {
       "key": "cityadvisor.fix.noWorkers",
-      "text": "Peu de gens peuvent occuper ces emplois. Zonez des logements à proximité ou placez une ligne de bus près du bâtiment. N'utilisez pas AGRANDIR."
+      "text": "Zonez des logements à proximité ou placez une ligne de bus près du bâtiment : peu de gens peuvent occuper ces postes. N'utilisez pas AGRANDIR."
     },
     {
       "key": "cityadvisor.fix.nearlyFull",
-      "text": "Prévoyez une extension."
+      "text": "Prévoyez une extension : utilisez AGRANDIR dans l'inspecteur avant qu'il soit plein."
     },
     {
       "key": "cityadvisor.fix.fewWorkers",
@@ -538,7 +634,7 @@
     },
     {
       "key": "cityadvisor.fix.fillingSoon",
-      "text": "Prévoyez une extension maintenant."
+      "text": "Prévoyez une extension maintenant : utilisez AGRANDIR dans l'inspecteur avant qu'il soit plein."
     },
     {
       "key": "cityadvisor.config.title",
@@ -955,6 +1051,122 @@
     {
       "key": "cityadvisor.transit.noRiders.fix",
       "text": "Placez les arrêts près des maisons et des emplois, ou supprimez la ligne."
+    },
+    {
+      "key": "cityadvisor.busadvice.jam.title",
+      "text": "Rues embouteillées ({0})"
+    },
+    {
+      "key": "cityadvisor.busadvice.jam.cause",
+      "text": "Trop de voitures utilisent ces rues. La pire roule à {2}% de la vitesse normale.\n{1}"
+    },
+    {
+      "key": "cityadvisor.busadvice.jam.fix",
+      "text": "Construisez une rue parallèle, ajoutez une voie de bus ou une ligne de bus qui relie les logements et les emplois de ces rues. Un embouteillage rend le bus plus attractif."
+    },
+    {
+      "key": "cityadvisor.busadvice.jam.itemOneWay",
+      "text": "Vitesse {0}% de la normale, {1} m, voies de voiture : {2}, sens unique"
+    },
+    {
+      "key": "cityadvisor.busadvice.jam.itemTwoWay",
+      "text": "Vitesse {0}% de la normale, {1} m, voies de voiture : {2}, double sens"
+    },
+    {
+      "key": "cityadvisor.busadvice.jam.itemLine",
+      "text": ". La ligne {0} passe ici et est lente."
+    },
+    {
+      "key": "cityadvisor.busadvice.riders.title",
+      "text": "Ligne {0} : peu de voyageurs par bus"
+    },
+    {
+      "key": "cityadvisor.busadvice.riders.cause",
+      "text": "La ligne {0} a {1} bus ({2} km) et {3} voyageurs. Coût par voyageur : {4}. Le jeu donne 1 bus pour {5} m de ligne."
+    },
+    {
+      "key": "cityadvisor.busadvice.riders.fix",
+      "text": "Raccourcissez la ligne, ou retirez les parties sans logements ni emplois. Placez les arrêts près des logements denses et des emplois."
+    },
+    {
+      "key": "cityadvisor.busadvice.bothEnds",
+      "text": "Un voyageur a besoin d'un arrêt à la maison et d'un arrêt au travail."
+    },
+    {
+      "key": "cityadvisor.busadvice.slow.title",
+      "text": "La ligne {0} est lente"
+    },
+    {
+      "key": "cityadvisor.busadvice.slow.cause",
+      "text": "Les bus de la ligne {0} roulent à {1}% de la vitesse libre. L'attente et le trajet durent plus longtemps."
+    },
+    {
+      "key": "cityadvisor.busadvice.slow.note",
+      "text": "La pire rue de son trajet roule à {2}% de la vitesse normale."
+    },
+    {
+      "key": "cityadvisor.busadvice.slow.fix",
+      "text": "Déplacez la ligne vers des rues fluides ou avec une voie de bus. Une ligne plus rapide veut moins d'attente."
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.title",
+      "text": "Logements sans arrêt de bus à proximité"
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.cause",
+      "text": "Le jeu cherche un arrêt à moins de {0} m à pied. Ici, {1} habitants et {2} emplois n'en ont pas.{5}"
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.fix",
+      "text": "Suivez les propositions numérotées : ajoutez un arrêt à une ligne, prolongez une ligne ou créez une nouvelle ligne vers une zone d'emplois."
+    },
+    {
+      "key": "cityadvisor.busadvice.emptyStop.title",
+      "text": "Ligne {0} : arrêt presque inutilisé"
+    },
+    {
+      "key": "cityadvisor.busadvice.emptyStop.cause",
+      "text": "À moins de {1} m de cet arrêt, il y a {2} habitants et {3} emplois. Chaque arrêt coûte {4} par mois."
+    },
+    {
+      "key": "cityadvisor.busadvice.emptyStop.fix",
+      "text": "Déplacez l'arrêt près de logements denses ou d'emplois, ou retirez-le de la ligne."
+    },
+    {
+      "key": "cityadvisor.busadvice.close.title",
+      "text": "Ligne {0} : arrêts trop proches"
+    },
+    {
+      "key": "cityadvisor.busadvice.close.cause",
+      "text": "{1} paires d'arrêts sont à moins de {2} m (la plus proche : {3} m). Chaque arrêt coûte {4} par mois et leurs zones se chevauchent."
+    },
+    {
+      "key": "cityadvisor.busadvice.close.fix",
+      "text": "Retirez un arrêt de chaque paire proche. La ligne ira plus vite."
+    },
+    {
+      "key": "cityadvisor.busadvice.far.title",
+      "text": "Ligne {0} : arrêts trop éloignés"
+    },
+    {
+      "key": "cityadvisor.busadvice.far.cause",
+      "text": "{1} intervalles dépassent {2} m. Près du pire : {3} habitants et {4} emplois. Le jeu cherche un arrêt à {5} m, ils ne peuvent donc pas voyager."
+    },
+    {
+      "key": "cityadvisor.busadvice.far.fix",
+      "text": "Ajoutez un arrêt au milieu de l'intervalle."
+    },
+    {
+      "key": "cityadvisor.busadvice.oneWay.title",
+      "text": "Ligne {0} : arrêts dans des rues à sens unique"
+    },
+    {
+      "key": "cityadvisor.busadvice.oneWay.cause",
+      "text": "{1} arrêts sont dans des rues à sens unique, sans arrêt pour le retour à moins de {2} m. Les voyageurs de l'autre sens font presque toute la boucle."
+    },
+    {
+      "key": "cityadvisor.busadvice.oneWay.fix",
+      "text": "Placez un arrêt dans la rue du retour, ou déplacez la ligne vers une rue à double sens."
     },
     {
       "key": "cityadvisor.status.gettingFull",
@@ -1526,31 +1738,39 @@
     },
     {
       "key": "cityadvisor.welcome.s2.body",
-      "text": "Cliquez sur l'icône flottante de City Advisor ou appuyez sur {0}. Chaque carte de service affiche un niveau : OK (vert), À surveiller (jaune), Avertissement (orange) ou Critique (rouge)."
-    },
-    {
-      "key": "cityadvisor.welcome.s3.title",
-      "text": "Réglez les problèmes avant qu'ils n'arrivent"
-    },
-    {
-      "key": "cityadvisor.welcome.s3.body",
-      "text": "L'onglet Problèmes liste d'abord ce qui demande votre attention, avec la cause et la solution. À surveiller signifie « pas encore un problème » : anticipez. Planifier montre le meilleur emplacement pour un nouveau bâtiment, avec son coût."
+      "text": "Cliquez sur l'icône flottante de City Advisor ou appuyez sur {0}. Un badge rouge sur l'icône compte les problèmes qui vous attendent."
     },
     {
       "key": "cityadvisor.welcome.s4.title",
-      "text": "Voyez-le sur la carte"
+      "text": "Réglez les problèmes avant qu'ils n'arrivent"
     },
     {
       "key": "cityadvisor.welcome.s4.body",
-      "text": "Appuyez sur {0} pour afficher les marqueurs. Cliquez sur une carte de service pour filtrer la carte : zones de service, lignes de bus, nature, logements à risque et véhicules de service à suivre."
+      "text": "L'onglet Problèmes liste d'abord ce qui demande votre attention, avec la cause et la solution. À surveiller signifie « pas encore un problème » : anticipez. Planifier montre le meilleur emplacement pour un nouveau bâtiment, avec son coût."
     },
     {
       "key": "cityadvisor.welcome.s5.title",
-      "text": "Vous êtes prêt !"
+      "text": "L'onglet Ville"
     },
     {
       "key": "cityadvisor.welcome.s5.body",
-      "text": "Le pignon du panneau donne accès à la langue, à la taille du texte et aux couches de la carte. Vous pouvez rouvrir ce tutoriel depuis là. Amusez-vous à bâtir votre ville !"
+      "text": "Passez à Ville en haut. Il montre les objectifs de votre prochaine étoile, chacun avec un plan « À faire », vos finances (trésorerie, dette, revenus), le pouls de la ville avec les tendances et les alertes de la ville. Un bouton affiche toutes les alertes sur la carte."
+    },
+    {
+      "key": "cityadvisor.welcome.s6.title",
+      "text": "Voyez-le sur la carte"
+    },
+    {
+      "key": "cityadvisor.welcome.s6.body",
+      "text": "Appuyez sur {0} pour afficher les marqueurs. Cliquez sur une carte de service pour filtrer la carte : zones de service, lignes de bus, rues embouteillées, nature, logements à risque et véhicules de service que vous pouvez suivre."
+    },
+    {
+      "key": "cityadvisor.welcome.s8.title",
+      "text": "Vous êtes prêt !"
+    },
+    {
+      "key": "cityadvisor.welcome.s8.body",
+      "text": "L'engrenage du panneau contient la langue, la taille du texte, les calques de la carte et le thème Clair ou Sombre. Vous pouvez y rouvrir ce tutoriel. Amusez-vous bien à construire votre ville !"
     },
     {
       "key": "cityadvisor.config.showTour",
@@ -1967,6 +2187,10 @@
     {
       "key": "cityadvisor.detail.area",
       "text": "{0} lots desservis · distance moyenne {1} m · max. {2} m · {3} au-delà de 400 m"
+    },
+    {
+      "key": "cityadvisor.detail.budget",
+      "text": "Budget du bâtiment {0}% · Financement de la ville {1}%"
     },
     {
       "key": "cityadvisor.help.legend",
@@ -2658,7 +2882,7 @@
     },
     {
       "key": "cityadvisor.card.parks",
-      "text": "Parcs : {0} · {1}/mois (ligne du budget Parcs)"
+      "text": "Parcs : {0} · {1}/mois"
     },
     {
       "key": "cityadvisor.settings.machine",
@@ -2867,6 +3091,170 @@
     {
       "key": "cityadvisor.coach.effect.part",
       "text": "{0} est à {1} sur 100 : la partie la plus faible."
+    },
+    {
+      "key": "cityadvisor.panel.andMore",
+      "text": "et {0} de plus"
+    },
+    {
+      "key": "cityadvisor.whatsnew.title",
+      "text": "Nouveautés de City Advisor {0}"
+    },
+    {
+      "key": "cityadvisor.whatsnew.show",
+      "text": "Afficher"
+    },
+    {
+      "key": "cityadvisor.whatsnew.try",
+      "text": "Essayer"
+    },
+    {
+      "key": "cityadvisor.whatsnew.close",
+      "text": "Fermer"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v121.bus.title",
+      "text": "Conseils pour les lignes de bus"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v121.bus.body",
+      "text": "City Advisor repère maintenant les rues embouteillées, les lignes peu fréquentées et les zones sans arrêt, et vous dit comment corriger chacune. Cherchez les cartes NOUVEAU dans Transports."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v121.theme.title",
+      "text": "Thème sombre"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v121.theme.body",
+      "text": "Le panneau a maintenant un aspect sombre. Choisissez Clair ou Sombre à tout moment dans l'engrenage. Appuyez sur Essayer pour le voir ; vous pouvez revenir en arrière."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v121.speed.title",
+      "text": "Plus fluide dans les grandes villes"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v121.speed.body",
+      "text": "Le panneau et les analyses ne ralentissent plus les grandes villes."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v120.title",
+      "text": "1.2.0 · Plans d'objectifs et alertes"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v120.body",
+      "text": "L'onglet Ville donne un plan « À faire » pour chaque objectif de votre prochaine étoile. Les alertes du jeu viennent avec leur solution, et toutes peuvent s'afficher sur la carte. Nouveau aussi : les causes du crime par zone, un plan de soulagement, une vérification de l'argent sur chaque suggestion et une épingle de plan qui reste pendant que vous construisez."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v110.title",
+      "text": "1.1.0 · Onglet Ville et finances"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v110.body",
+      "text": "L'onglet Ville montre votre prochaine étoile, vos finances et le pouls de la ville. Les services ont des niveaux Plein et Saturé, et l'argent gaspillé est signalé. Cliquez sur une carte d'arrêt ou une ligne pour la voir sur la carte."
+    },
+    {
+      "key": "cityadvisor.config.theme",
+      "text": "Thème"
+    },
+    {
+      "key": "cityadvisor.config.themeLight",
+      "text": "Clair"
+    },
+    {
+      "key": "cityadvisor.config.themeDark",
+      "text": "Sombre"
+    },
+    {
+      "key": "cityadvisor.new.chip",
+      "text": "NOUVEAU"
+    },
+    {
+      "key": "cityadvisor.welcome.s3.title",
+      "text": "Comprendre les niveaux"
+    },
+    {
+      "key": "cityadvisor.welcome.s3.body",
+      "text": "Chaque carte de service affiche un niveau : OK (vert), À surveiller (jaune), Avertissement (orange) ou Critique (rouge). À surveiller signifie que rien ne va mal pour l'instant. Cliquez sur une carte pour filtrer la liste et la carte selon ce service."
+    },
+    {
+      "key": "cityadvisor.welcome.s7.title",
+      "text": "De meilleurs bus"
+    },
+    {
+      "key": "cityadvisor.welcome.s7.body",
+      "text": "Transports donne des conseils sur les bus : lignes avec peu de voyageurs, lignes lentes, rues embouteillées et logements sans arrêt à pied. Les arrêts suggérés disent quoi faire : ajouter un arrêt à une ligne, prolonger une ligne ou créer une nouvelle ligne vers une zone d'emplois. Utilisez les boutons Afficher pour les voir sur la carte."
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.causeTotal",
+      "text": "Le jeu cherche un arrêt à moins de {0} m à pied. Ici, {1} habitants et {2} emplois n'en ont pas. Au total, {4} habitants ({3}%) n'ont pas d'arrêt.{5}"
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.causeNoJobs",
+      "text": "Le jeu cherche un arrêt à moins de {0} m à pied. Ici, {1} habitants n'en ont pas.{5}"
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.causeTotalNoJobs",
+      "text": "Le jeu cherche un arrêt à moins de {0} m à pied. Ici, {1} habitants n'en ont pas. Au total, {4} habitants ({3}%) n'ont pas d'arrêt.{5}"
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.stops",
+      "text": "\nQuoi faire, le plus utile d'abord :\n{0}"
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.planAdd",
+      "text": "{0}. Ajoutez un arrêt sur la ligne {1} à l'épingle {0} (sur son tracé). Atteint environ {3} habitants.{7}"
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.planAddMany",
+      "text": "{0}. Ajoutez {4} arrêts sur la ligne {1} aux épingles {0} (sur son tracé). Atteignent environ {3} habitants.{7}"
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.planExtend",
+      "text": "{0}. Prolongez la ligne {1} jusqu'à l'épingle {0} : environ {2} m de nouveau tracé. Atteint environ {3} habitants.{7}"
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.planExtendMany",
+      "text": "{0}. Prolongez la ligne {1} jusqu'à l'épingle {0} et ajoutez {4} arrêts : environ {2} m de nouveau tracé. Atteignent environ {3} habitants.{7}"
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.planNew",
+      "text": "{0}. Nouvelle ligne de l'épingle {0} à la zone d'emplois de l'épingle {5} (environ {2:0.0} km). Atteint environ {3} habitants."
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.planNewMany",
+      "text": "{0}. Nouvelle ligne par les {4} épingles {0} jusqu'à la zone d'emplois de l'épingle {5} (environ {2:0.0} km). Atteignent environ {3} habitants."
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.planNewNoJobs",
+      "text": "{0}. Nouvelle ligne : commencez à l'épingle {0} et menez-la là où les gens travaillent (pas de grande zone d'emplois trouvée). Atteint environ {3} habitants."
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.planLineJobs",
+      "text": " La ligne {1} atteint déjà {6} emplois."
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.planLineFewJobs",
+      "text": " La ligne {1} atteint peu d'emplois : ajoutez aussi un arrêt à la zone d'emplois, épingle {5} (environ {8:0.0} km)."
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.fixNoStops",
+      "text": "Ajoutez un arrêt sur une ligne proche, ou créez une nouvelle ligne qui atteint aussi une zone d'emplois."
+    },
+    {
+      "key": "cityadvisor.action.showLine",
+      "text": "Voir la ligne"
+    },
+    {
+      "key": "cityadvisor.action.showStreets",
+      "text": "Voir les rues ({0})"
+    },
+    {
+      "key": "cityadvisor.action.goStop",
+      "text": "Aller à l'arrêt"
+    },
+    {
+      "key": "cityadvisor.action.showHomesStops",
+      "text": "Voir maisons et arrêts"
     }
   ]
 }

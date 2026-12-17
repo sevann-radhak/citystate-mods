@@ -373,6 +373,102 @@
       "text": "检查电力、水务和道路连接；必要时重建。"
     },
     {
+      "key": "cityadvisor.fix.lowBuildingBudget",
+      "text": "在建筑的检查器中提高它的预算。"
+    },
+    {
+      "key": "cityadvisor.cause.lowBuildingBudget",
+      "text": "建筑预算 {0}% (城市资金 {1}%)。成本和服务质量会随之下降。"
+    },
+    {
+      "key": "cityadvisor.problem.lowBuildingBudget.title",
+      "text": "{1}：{0} 个预算偏低"
+    },
+    {
+      "key": "cityadvisor.status.lowBuildingBudget",
+      "text": "预算偏低"
+    },
+    {
+      "key": "cityadvisor.fix.abandonedFlood",
+      "text": "拆除该建筑，在远离水的干燥土地上重建。"
+    },
+    {
+      "key": "cityadvisor.cause.abandonedFlood",
+      "text": "游戏关闭了该建筑：这块地被水淹没。"
+    },
+    {
+      "key": "cityadvisor.fix.abandonedLowLandValue",
+      "text": "在附近建公园和服务设施来提高地价，或拆除该建筑。"
+    },
+    {
+      "key": "cityadvisor.cause.abandonedLowLandValue",
+      "text": "游戏关闭了该建筑：周围地价太低。"
+    },
+    {
+      "key": "cityadvisor.fix.abandonedLowDemand",
+      "text": "在周围增加住宅和工作岗位来提高需求，或拆除该建筑。"
+    },
+    {
+      "key": "cityadvisor.cause.abandonedLowDemand",
+      "text": "游戏关闭了该建筑：需求太低。"
+    },
+    {
+      "key": "cityadvisor.fix.abandonedTransport",
+      "text": "把这块地连到道路网并在附近设一条公交线，然后重建该建筑。"
+    },
+    {
+      "key": "cityadvisor.cause.abandonedTransport",
+      "text": "游戏关闭了该建筑：人们无法到达这里。"
+    },
+    {
+      "key": "cityadvisor.fix.abandonedRoad",
+      "text": "把这块地连到街道，然后重建该建筑。"
+    },
+    {
+      "key": "cityadvisor.cause.abandonedRoad",
+      "text": "游戏关闭了该建筑：这块地失去了道路连接。"
+    },
+    {
+      "key": "cityadvisor.fix.abandonedWater",
+      "text": "增加供水容量 (见“水务”卡片)，然后重建该建筑。"
+    },
+    {
+      "key": "cityadvisor.cause.abandonedWater",
+      "text": "游戏关闭了该建筑：城市用水多于供水。"
+    },
+    {
+      "key": "cityadvisor.fix.abandonedPower",
+      "text": "增加电力容量 (见“能源”卡片)，然后重建该建筑。"
+    },
+    {
+      "key": "cityadvisor.cause.abandonedPower",
+      "text": "游戏关闭了该建筑：城市用电多于发电。"
+    },
+    {
+      "key": "cityadvisor.fix.noRoadRisk",
+      "text": "在检查用完之前，把这块地连到道路网的一条街道。"
+    },
+    {
+      "key": "cityadvisor.fix.floodRisk",
+      "text": "在检查用完之前，用地形工具“海绵”排干该区域，或把建筑搬到更高的地方。"
+    },
+    {
+      "key": "cityadvisor.cause.noRoadRisk",
+      "text": "没有道路连接：检查 {0}/{1}。到 {1} 时游戏会关闭该建筑。"
+    },
+    {
+      "key": "cityadvisor.cause.floodRisk",
+      "text": "洪水检查 {0}/{1}。到 {1} 时游戏会关闭该建筑。"
+    },
+    {
+      "key": "cityadvisor.problem.closingRisk.title",
+      "text": "{1}：{0} 个有关闭风险"
+    },
+    {
+      "key": "cityadvisor.status.closingRisk",
+      "text": "有关闭风险"
+    },
+    {
       "key": "cityadvisor.fix.bankrupt",
       "text": "提高税收或削减开支，直到资金为正。然后重新开启被关闭的建筑：游戏不会自动开启它们。"
     },
@@ -382,7 +478,7 @@
     },
     {
       "key": "cityadvisor.fix.flooded",
-      "text": "保护或搬迁建筑。"
+      "text": "用地形工具“海绵”排干该区域，或把建筑搬到更高的地方。"
     },
     {
       "key": "cityadvisor.fix.switchedOff",
@@ -390,11 +486,11 @@
     },
     {
       "key": "cityadvisor.fix.noWorkers",
-      "text": "能担任这些岗位的人很少。在附近划分住宅区，或在附近设公交线路。不要用扩建。"
+      "text": "在附近划分住宅区或在附近设一条公交线：能担任这些岗位的人很少。不要使用扩建。"
     },
     {
       "key": "cityadvisor.fix.nearlyFull",
-      "text": "规划扩建。"
+      "text": "规划扩建：在建筑满员前，在检查器中使用扩建。"
     },
     {
       "key": "cityadvisor.fix.fewWorkers",
@@ -538,7 +634,7 @@
     },
     {
       "key": "cityadvisor.fix.fillingSoon",
-      "text": "现在就规划扩建。"
+      "text": "现在就规划扩建：在建筑满员前，在检查器中使用扩建。"
     },
     {
       "key": "cityadvisor.config.title",
@@ -955,6 +1051,122 @@
     {
       "key": "cityadvisor.transit.noRiders.fix",
       "text": "把站点移到住宅和工作地附近，或删除线路。"
+    },
+    {
+      "key": "cityadvisor.busadvice.jam.title",
+      "text": "拥堵街道（{0}）"
+    },
+    {
+      "key": "cityadvisor.busadvice.jam.cause",
+      "text": "这些街道上的车太多。最差的一条只有正常速度的{2}%。\n{1}"
+    },
+    {
+      "key": "cityadvisor.busadvice.jam.fix",
+      "text": "修一条平行街道，增加公交专用道，或增加一条连接这些街道的住宅和工作岗位的公交线路。拥堵会让公交更有吸引力。"
+    },
+    {
+      "key": "cityadvisor.busadvice.jam.itemOneWay",
+      "text": "速度为正常的{0}%，{1} 米，车道：{2}，单行"
+    },
+    {
+      "key": "cityadvisor.busadvice.jam.itemTwoWay",
+      "text": "速度为正常的{0}%，{1} 米，车道：{2}，双向"
+    },
+    {
+      "key": "cityadvisor.busadvice.jam.itemLine",
+      "text": "。{0}号线经过这里，速度很慢。"
+    },
+    {
+      "key": "cityadvisor.busadvice.riders.title",
+      "text": "{0}号线：每辆公交的乘客很少"
+    },
+    {
+      "key": "cityadvisor.busadvice.riders.cause",
+      "text": "{0}号线有{1}辆公交（{2} 公里）和{3}名乘客。每名乘客的成本：{4}。游戏每{5} 米线路给1辆公交。"
+    },
+    {
+      "key": "cityadvisor.busadvice.riders.fix",
+      "text": "缩短线路，或去掉没有住宅和工作岗位的路段。把站点放在密集的住宅和工作岗位附近。"
+    },
+    {
+      "key": "cityadvisor.busadvice.bothEnds",
+      "text": "乘客需要在家和工作地点各有一个站点。"
+    },
+    {
+      "key": "cityadvisor.busadvice.slow.title",
+      "text": "{0}号线很慢"
+    },
+    {
+      "key": "cityadvisor.busadvice.slow.cause",
+      "text": "{0}号线的公交以自由速度的{1}%行驶。等待和乘车都更花时间。"
+    },
+    {
+      "key": "cityadvisor.busadvice.slow.note",
+      "text": "路线上最差的街道只有正常速度的{2}%。"
+    },
+    {
+      "key": "cityadvisor.busadvice.slow.fix",
+      "text": "把线路改到畅通的街道或有公交专用道的街道。线路更快，等待更少。"
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.title",
+      "text": "附近没有公交站的住宅"
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.cause",
+      "text": "游戏在步行{0} 米内寻找站点。这里有{1}名居民和{2}个工作岗位没有站点。{5}"
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.fix",
+      "text": "按编号的建议去做：给线路加站点、延伸线路，或新建一条通向工作区的线路。"
+    },
+    {
+      "key": "cityadvisor.busadvice.emptyStop.title",
+      "text": "{0}号线：站点几乎没人用"
+    },
+    {
+      "key": "cityadvisor.busadvice.emptyStop.cause",
+      "text": "此站点{1} 米内有{2}名居民和{3}个工作岗位。每个站点每月花费{4}。"
+    },
+    {
+      "key": "cityadvisor.busadvice.emptyStop.fix",
+      "text": "把站点移到密集的住宅或工作岗位附近，或把它从线路中去掉。"
+    },
+    {
+      "key": "cityadvisor.busadvice.close.title",
+      "text": "{0}号线：站点太近"
+    },
+    {
+      "key": "cityadvisor.busadvice.close.cause",
+      "text": "{1}对站点相距不到{2} 米（最近：{3} 米）。每个站点每月花费{4}，而且服务范围重叠。"
+    },
+    {
+      "key": "cityadvisor.busadvice.close.fix",
+      "text": "每对相近站点去掉一个。线路会更快。"
+    },
+    {
+      "key": "cityadvisor.busadvice.far.title",
+      "text": "{0}号线：站点相距太远"
+    },
+    {
+      "key": "cityadvisor.busadvice.far.cause",
+      "text": "{1}段间距超过{2} 米。最差间距附近：{3}名居民和{4}个工作岗位。游戏在{5} 米内寻找站点，所以他们无法乘车。"
+    },
+    {
+      "key": "cityadvisor.busadvice.far.fix",
+      "text": "在间距中间增加一个站点。"
+    },
+    {
+      "key": "cityadvisor.busadvice.oneWay.title",
+      "text": "{0}号线：单行街道上的站点"
+    },
+    {
+      "key": "cityadvisor.busadvice.oneWay.cause",
+      "text": "{1}个站点在单行街道上，{2} 米内没有返程方向的站点。反方向的乘客几乎要绕整圈。"
+    },
+    {
+      "key": "cityadvisor.busadvice.oneWay.fix",
+      "text": "在返程方向的街道上设一个站点，或把线路改到双向街道。"
     },
     {
       "key": "cityadvisor.status.gettingFull",
@@ -1526,31 +1738,39 @@
     },
     {
       "key": "cityadvisor.welcome.s2.body",
-      "text": "点击悬浮的 City Advisor 图标或按 {0}。每张服务卡显示一个等级：OK（绿）、留意（黄）、警告（橙）或严重（红）。"
-    },
-    {
-      "key": "cityadvisor.welcome.s3.title",
-      "text": "防患于未然"
-    },
-    {
-      "key": "cityadvisor.welcome.s3.body",
-      "text": "“问题”标签页会先列出最需要你处理的事项，并附上原因和解决方法。“关注”表示“还不是问题”，请提前规划。“规划”会显示新建筑的最佳位置及其费用。"
+      "text": "点击悬浮的 City Advisor 图标或按 {0}。图标上的红色角标显示等待你处理的问题数量。"
     },
     {
       "key": "cityadvisor.welcome.s4.title",
-      "text": "在地图上查看"
+      "text": "防患于未然"
     },
     {
       "key": "cityadvisor.welcome.s4.body",
-      "text": "按 {0} 显示标记。点击服务卡可筛选地图：服务范围、公交线路、自然、有风险的住宅和可以跟随的服务车辆。"
+      "text": "“问题”标签页会先列出最需要你处理的事项，并附上原因和解决方法。“关注”表示“还不是问题”，请提前规划。“规划”会显示新建筑的最佳位置及其费用。"
     },
     {
       "key": "cityadvisor.welcome.s5.title",
-      "text": "你已准备就绪！"
+      "text": "城市标签页"
     },
     {
       "key": "cityadvisor.welcome.s5.body",
-      "text": "面板中的齿轮可以设置语言、文字大小和地图图层。你可以在那里重新打开这个教程。祝你建设城市愉快！"
+      "text": "在顶部切换到城市。这里有下一颗星的目标（每个都有“这样做”计划）、你的财务（现金、债务、收入）、带趋势的城市脉搏，以及城市警报。一个按钮即可在地图上显示所有警报。"
+    },
+    {
+      "key": "cityadvisor.welcome.s6.title",
+      "text": "在地图上查看"
+    },
+    {
+      "key": "cityadvisor.welcome.s6.body",
+      "text": "按 {0} 显示标记。点击服务卡片可筛选地图：服务范围、公交线路、拥堵街道、自然、有风险的住宅和可跟随的服务车辆。"
+    },
+    {
+      "key": "cityadvisor.welcome.s8.title",
+      "text": "你已准备就绪！"
+    },
+    {
+      "key": "cityadvisor.welcome.s8.body",
+      "text": "面板中的齿轮包含语言、文字大小、地图图层以及浅色或深色主题。你可以从那里再次打开本导览。祝你建城愉快！"
     },
     {
       "key": "cityadvisor.config.showTour",
@@ -1967,6 +2187,10 @@
     {
       "key": "cityadvisor.detail.area",
       "text": "已服务 {0} 个地块 · 平均 {1} 米 · 最远 {2} 米 · {3} 个超出 400 米"
+    },
+    {
+      "key": "cityadvisor.detail.budget",
+      "text": "建筑预算 {0}% · 城市资金 {1}%"
     },
     {
       "key": "cityadvisor.help.legend",
@@ -2658,7 +2882,7 @@
     },
     {
       "key": "cityadvisor.card.parks",
-      "text": "公园建筑：{0} · 每月 {1}（预算项目 公园）"
+      "text": "公园：{0} · 每月 {1}"
     },
     {
       "key": "cityadvisor.settings.machine",
@@ -2867,6 +3091,170 @@
     {
       "key": "cityadvisor.coach.effect.part",
       "text": "{0} 为 {1}（满分 100）：最弱的部分。"
+    },
+    {
+      "key": "cityadvisor.panel.andMore",
+      "text": "另有{0}项"
+    },
+    {
+      "key": "cityadvisor.whatsnew.title",
+      "text": "City Advisor {0}新功能"
+    },
+    {
+      "key": "cityadvisor.whatsnew.show",
+      "text": "显示"
+    },
+    {
+      "key": "cityadvisor.whatsnew.try",
+      "text": "试用"
+    },
+    {
+      "key": "cityadvisor.whatsnew.close",
+      "text": "关闭"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v121.bus.title",
+      "text": "公交线路建议"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v121.bus.body",
+      "text": "City Advisor 现在能找出拥堵的街道、乘客很少的线路和没有站点的区域，并告诉你如何解决。请在交通中查找“新”卡片。"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v121.theme.title",
+      "text": "深色主题"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v121.theme.body",
+      "text": "面板现在有深色外观。你可以随时在齿轮中选择浅色或深色。点击试用即可查看，也可以切换回来。"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v121.speed.title",
+      "text": "大城市更流畅"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v121.speed.body",
+      "text": "面板和扫描不再拖慢大城市。"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v120.title",
+      "text": "1.2.0 · 目标计划与警报"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v120.body",
+      "text": "城市标签页为下一颗星的每个目标给出“这样做”计划。游戏警报附带解决办法，并且都能显示在地图上。还有新功能：各区域的犯罪成因、缓解计划、每条建议的资金检查，以及建造时保留的计划图钉。"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v110.title",
+      "text": "1.1.0 · 城市标签页与财务"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v110.body",
+      "text": "城市标签页显示下一颗星、你的财务和城市的脉搏。服务有“已满”和“饱和”两个等级，浪费的钱会被标出。点击站点卡片或线路，即可在地图上聚焦它。"
+    },
+    {
+      "key": "cityadvisor.config.theme",
+      "text": "主题"
+    },
+    {
+      "key": "cityadvisor.config.themeLight",
+      "text": "浅色"
+    },
+    {
+      "key": "cityadvisor.config.themeDark",
+      "text": "深色"
+    },
+    {
+      "key": "cityadvisor.new.chip",
+      "text": "新"
+    },
+    {
+      "key": "cityadvisor.welcome.s3.title",
+      "text": "看懂等级"
+    },
+    {
+      "key": "cityadvisor.welcome.s3.body",
+      "text": "每张服务卡显示一个等级：OK（绿）、留意（黄）、警告（橙）或严重（红）。“留意”表示目前还没有问题。点击一张卡片，即可按该服务筛选列表和地图。"
+    },
+    {
+      "key": "cityadvisor.welcome.s7.title",
+      "text": "更好的公交"
+    },
+    {
+      "key": "cityadvisor.welcome.s7.body",
+      "text": "交通给出公交建议：乘客少的线路、慢线路、拥堵的街道，以及步行范围内没有站点的住宅。建议的站点会说明怎么做：给线路加站点、延伸线路，或新建一条通向工作区的线路。用“显示”按钮可在地图上查看。"
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.causeTotal",
+      "text": "游戏在步行{0} 米内寻找站点。这里有{1}名居民和{2}个工作岗位没有站点。总共有{4}名居民（{3}%）没有站点。{5}"
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.causeNoJobs",
+      "text": "游戏在步行{0} 米内寻找站点。这里有{1}名居民没有站点。{5}"
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.causeTotalNoJobs",
+      "text": "游戏在步行{0} 米内寻找站点。这里有{1}名居民没有站点。总共有{4}名居民（{3}%）没有站点。{5}"
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.stops",
+      "text": "\n该怎么做（最有用的在前）：\n{0}"
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.planAdd",
+      "text": "{0}。在图钉{0}处（线路上）给{1}号线加一个站点。可覆盖约{3}名居民。{7}"
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.planAddMany",
+      "text": "{0}。在图钉{0}处（线路上）给{1}号线加{4}个站点。可覆盖约{3}名居民。{7}"
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.planExtend",
+      "text": "{0}。把{1}号线延伸到图钉{0}：新增线路约{2}米。可覆盖约{3}名居民。{7}"
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.planExtendMany",
+      "text": "{0}。把{1}号线延伸到图钉{0}并加{4}个站点：新增线路约{2}米。可覆盖约{3}名居民。{7}"
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.planNew",
+      "text": "{0}。新线路：从图钉{0}到图钉{5}处的工作区（约{2:0.0}公里）。可覆盖约{3}名居民。"
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.planNewMany",
+      "text": "{0}。新线路：经过{4}个图钉{0}，到图钉{5}处的工作区（约{2:0.0}公里）。可覆盖约{3}名居民。"
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.planNewNoJobs",
+      "text": "{0}。新线路：从图钉{0}出发，通向人们工作的地方（没有找到大的工作区）。可覆盖约{3}名居民。"
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.planLineJobs",
+      "text": "{1}号线已能到达{6}个工作岗位。"
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.planLineFewJobs",
+      "text": "{1}号线能到达的工作岗位很少：也要在工作区加一个站点，图钉{5}（约{8:0.0}公里）。"
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.fixNoStops",
+      "text": "在附近经过的线路上增加站点，或新建一条也能到达工作区的线路。"
+    },
+    {
+      "key": "cityadvisor.action.showLine",
+      "text": "显示线路"
+    },
+    {
+      "key": "cityadvisor.action.showStreets",
+      "text": "显示街道 ({0})"
+    },
+    {
+      "key": "cityadvisor.action.goStop",
+      "text": "前往站点"
+    },
+    {
+      "key": "cityadvisor.action.showHomesStops",
+      "text": "显示住宅和站点"
     }
   ]
 }

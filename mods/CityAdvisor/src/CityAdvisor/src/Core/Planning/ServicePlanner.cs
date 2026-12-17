@@ -81,17 +81,32 @@ namespace CityAdvisor.src.Core.Planning
         /// <summary>Lot indices of the open buildings with more users than places.</summary>
         public static ISet<int> FullBuildings(CapacityBalance balance)
         {
-            return new HashSet<int>(Full(balance).Select(b => b.Snapshot.LotIndex));
+            var set = new HashSet<int>();
+            foreach (BuildingReport b in balance.Open)
+            {
+                if (b.Snapshot.Users > b.Snapshot.Capacity)
+                {
+                    set.Add(b.Snapshot.LotIndex);
+                }
+            }
+            return set;
         }
 
         private static ServiceDecision ForShortage(CapacityBalance balance, IReadOnlyList<LotNeedSnapshot> lots,
             ServiceNumbers numbers, float totalServiceCost)
         {
             // §3: workers are part of the capacity, so empty jobs are checked first.
-            BuildingReport understaffed = balance.Open
-                .Where(IsUnderstaffed)
-                .OrderByDescending(b => b.Snapshot.ExpectedCapacity - b.Snapshot.Capacity)
-                .FirstOrDefault();
+            BuildingReport understaffed = null;
+            float understaffedGap = 0f;
+            foreach (BuildingReport b in balance.Open)
+            {
+                float gap = b.Snapshot.ExpectedCapacity - b.Snapshot.Capacity;
+                if (IsUnderstaffed(b) && (understaffed == null || gap.CompareTo(understaffedGap) > 0))
+                {
+                    understaffed = b;   // The first of the largest gaps, as OrderByDescending gives
+                    understaffedGap = gap;
+                }
+            }
             if (understaffed != null && balance.Expected >= balance.Users)
             {
                 return new ServiceDecision { Action = ServiceAction.Staff, Target = understaffed, Understaffed = understaffed };
@@ -103,10 +118,19 @@ namespace CityAdvisor.src.Core.Planning
                 return new ServiceDecision { Action = ServiceAction.Restore, Understaffed = understaffed };
             }
 
-            BuildingReport overloaded = balance.Open
-                .Where(b => GameRules.IsOverloaded(b.Snapshot.Users, b.Snapshot.Capacity))
-                .OrderByDescending(b => b.Usage)
-                .FirstOrDefault(CanImprove);
+            BuildingReport overloaded = null;
+            if (balance.Free > 0f)
+            {
+                foreach (BuildingReport b in balance.Open)
+                {
+                    // The most used building that can be improved; the first one when two are equally used.
+                    if (GameRules.IsOverloaded(b.Snapshot.Users, b.Snapshot.Capacity) && CanImprove(b)
+                        && (overloaded == null || b.Usage.CompareTo(overloaded.Usage) > 0))
+                    {
+                        overloaded = b;
+                    }
+                }
+            }
             if (overloaded != null && balance.Free > 0f)
             {
                 return new ServiceDecision { Action = ServiceAction.Improve, Target = overloaded, Understaffed = understaffed };
@@ -119,16 +143,14 @@ namespace CityAdvisor.src.Core.Planning
             ServiceNumbers numbers, float totalServiceCost, float needed, BuildingReport understaffed)
         {
             ISet<int> full = FullBuildings(balance);
-            List<(float X, float Y, float Z)> existing = balance.Open.Concat(balance.Idle).Distinct()
-                .Select(b => (b.Snapshot.X, b.Snapshot.Y, b.Snapshot.Z))
-                .ToList();
+            List<(float X, float Y, float Z)> existing = ExistingPlaces(balance);
             bool hasSite = SitePlanner.TryPlan(lots, balance.Service, existing, out SitePlan site, n => NeedsPlaces(n, full));
             if (hasSite)
             {
+                using ForecastContext context = AssignmentForecast.Prepare(balance.Service, lots, balance.Open, site.X, site.Z);   // once for every size
                 for (int blocks = BuildingAdvisor.BlocksFor(needed, numbers); blocks > 0; blocks--)
                 {
-                    ForecastResult result = AssignmentForecast.Run(balance.Service, lots, balance.Open, site.X, site.Z,
-                        blocks * numbers.BlockCapacity, numbers.BlockCapacity);
+                    ForecastResult result = AssignmentForecast.RunDetailed(context, blocks * numbers.BlockCapacity, numbers.BlockCapacity).Result;
                     if (result == ForecastResult.Safe)
                     {
                         // SPEC v8.5, 5: a small full building beside the new site is replaced, not kept beside it.
@@ -180,6 +202,28 @@ namespace CityAdvisor.src.Core.Planning
                     && Distance2(b, site) <= ReplaceRadius * ReplaceRadius)
                 .OrderBy(b => Distance2(b, site))
                 .FirstOrDefault();
+        }
+
+        /// <summary>Places of the buildings of the service that exist or are being built, each building once.</summary>
+        public static List<(float X, float Y, float Z)> ExistingPlaces(CapacityBalance balance)
+        {
+            var seen = new HashSet<BuildingReport>();
+            var places = new List<(float X, float Y, float Z)>(balance.Open.Count + balance.Idle.Count);
+            foreach (BuildingReport b in balance.Open)
+            {
+                if (seen.Add(b))
+                {
+                    places.Add((b.Snapshot.X, b.Snapshot.Y, b.Snapshot.Z));
+                }
+            }
+            foreach (BuildingReport b in balance.Idle)
+            {
+                if (seen.Add(b))
+                {
+                    places.Add((b.Snapshot.X, b.Snapshot.Y, b.Snapshot.Z));
+                }
+            }
+            return places;
         }
 
         private static IEnumerable<BuildingReport> Full(CapacityBalance balance)

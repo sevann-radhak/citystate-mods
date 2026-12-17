@@ -7,7 +7,7 @@ namespace CityAdvisor.src.Core.Analysis
     /// <summary>
     /// The last monthly loads of each utility network, for the forecast "critical within 6 months" (SPEC v8.3).
     /// Reuses <see cref="UsageTrend"/>: a sample is (load × 100, critical mark × 100), so "full" means the critical mark.
-    /// Kept in memory only: after loading a city the forecast needs two months.
+    /// Saved with the city (history.json, R-07), so the forecast works at once after loading.
     /// </summary>
     public sealed class NetworkHistory
     {
@@ -50,6 +50,27 @@ namespace CityAdvisor.src.Core.Analysis
         public void Clear()
         {
             samples.Clear();
+        }
+
+        /// <summary>The samples of one network, oldest first. Empty when there are none.</summary>
+        public IReadOnlyList<UsageSample> SamplesOf(Category category)
+        {
+            return samples.TryGetValue(category, out List<UsageSample> list) ? list : new List<UsageSample>();
+        }
+
+        /// <summary>Restores the samples of one network from a saved file. A damaged list, or a category that is not a network, is ignored.</summary>
+        public void Restore(Category category, IEnumerable<UsageSample> restored)
+        {
+            if (System.Array.IndexOf(Networks, category) < 0)
+            {
+                return;
+            }
+
+            List<UsageSample> clean = HistoryValidation.CleanSamples(restored, UsageHistory.MaxSamples);
+            if (clean != null)
+            {
+                samples[category] = clean;
+            }
         }
     }
 }
