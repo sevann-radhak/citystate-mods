@@ -1,0 +1,218 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Reflection;
+using CityAdvisor.src.Core.Domain;
+using CityAdvisor.src.Core.Outcomes;
+using Xunit;
+using Xunit.Abstractions;
+
+namespace CityAdvisor.ContractTests
+{
+    /// <summary>
+    /// R-06/Q-01: everything City Advisor reads from the game by name, by position or by a copy of its enum is checked against
+    /// the installed game (Assembly-CSharp.dll, loaded by path). The public members are also checked by the compiler of the mod, but
+    /// only against the DLL it was built with; this test says what an updated game changed. The lists are what Game/*.cs reads.
+    /// </summary>
+    public class ContractTests
+    {
+        private readonly ITestOutputHelper output;
+
+        public ContractTests(ITestOutputHelper output)
+        {
+            this.output = output;
+        }
+
+        /// <summary>Runs a check when the game is there; otherwise passes with a message.</summary>
+        private void WithGame(Action<Assembly> check)
+        {
+            Assembly game = GameAssembly.Get();
+            if (game == null)
+            {
+                output.WriteLine(GameAssembly.SkipMessage());
+                return;
+            }
+            check(game);
+        }
+
+        private static Type Need(string name)
+        {
+            Type type = GameAssembly.TypeOf(name);
+            Assert.True(type != null, "The game has no type '" + name + "'");
+            return type;
+        }
+
+        private static void NeedMembers(string typeName, params string[] members)
+        {
+            Type type = Need(typeName);
+            string[] missing = members.Where(m => !GameAssembly.HasMember(type, m)).ToArray();
+            Assert.True(missing.Length == 0, typeName + " has no: " + string.Join(", ", missing));
+        }
+
+        // ---------- enums the mod copies or reads by name ----------
+
+        [Fact]
+        public void LotStateMatchesTheModsLotStatus()
+        {
+            WithGame(_ =>
+            {
+                Type game = Need("LotState");
+                Assert.Equal(Enum.GetNames(typeof(LotStatus)), Enum.GetNames(game));   // Same names, same order
+                foreach (string name in Enum.GetNames(game))
+                {
+                    Assert.Equal(Convert.ToInt64(Enum.Parse(game, name)), Convert.ToInt64(Enum.Parse(typeof(LotStatus), name)));
+                }
+            });
+        }
+
+        [Fact]
+        public void AlertMatchesTheModsGameAlert()
+        {
+            WithGame(_ =>
+            {
+                Type game = Need("Alert");
+                Assert.Equal(Enum.GetNames(typeof(GameAlert)), Enum.GetNames(game));
+            });
+        }
+
+        [Fact]
+        public void TheAlertArraysOfTheInterfaceExist()
+        {
+            WithGame(_ =>
+            {
+                Type ui = Need("MainInterface");
+                FieldInfo alerts = GameAssembly.FieldOf(ui, "alerts");
+                Assert.True(alerts != null && !alerts.IsPublic, "MainInterface.alerts (private) is read by reflection");
+                FieldInfo counts = GameAssembly.FieldOf(ui, "alertCounts");
+                Assert.True(counts != null && counts.FieldType.IsArray, "MainInterface.alertCounts is an array");
+                NeedMembers("MainInterface", "_", "wasteLoad");
+            });
+        }
+
+        [Theory]
+        [InlineData("ServiceType", "Elementary,HighSchool,University,Hospital,Police,Fire,Prison,Landfill,Recycling,Gas,Depot,Pump,Park")]
+        [InlineData("EstateType", "EDU,HOS,POL,FIR,POW,WAT,WAS,TRA,LEI")]
+        [InlineData("RCI", "R,S")]
+        public void EnumMembersTheModUsesExist(string typeName, string members)
+        {
+            WithGame(_ =>
+            {
+                string[] names = Enum.GetNames(Need(typeName));
+                string[] missing = members.Split(',').Where(m => !names.Contains(m)).ToArray();
+                Assert.True(missing.Length == 0, typeName + " has no: " + string.Join(", ", missing));
+            });
+        }
+
+        // ---------- fields and properties ----------
+
+        [Fact]
+        public void TheLotTypesHaveTheFieldsTheReaderUses()
+        {
+            WithGame(_ =>
+            {
+                NeedMembers("LotUnit", "data", "realtime", "estate", "serviceType", "rci", "subscribersLotIndices", "roadlessPasses",
+                    "lostRoadAccess", "floodChecks", "busesInUse", "noRoutePasses",
+                    "GetServiceCapacity", "GetServiceExpectedCapacity", "GetServiceUtilization", "ConstructionPrice");
+                NeedMembers("LotData", "center", "state", "residents", "service", "jobs", "workers", "floorsReal", "serviceSubTo", "households",
+                    "budget", "booleans", "serviceFleet", "estate", "xSize", "zSize", "failedPathfinds", "education", "accessSplinePercent",
+                    "accessAllRoadsIndex", "GetServiceCost");
+                NeedMembers("LotManager", "lots", "_", "propAreaData", "GetServiceUsage");
+                NeedMembers("LotBuilding", "CountInhabitedBlocks");
+            });
+        }
+
+        [Fact]
+        public void TheLotStateAndBudgetFieldsKeepTheirTypes()
+        {
+            WithGame(_ =>
+            {
+                Type data = Need("LotData");
+                Assert.Equal(typeof(byte), GameAssembly.FieldOf(data, "budget")?.FieldType);   // 0 to 100; the reader copies it as a number
+                Assert.Equal(Need("LotState"), GameAssembly.FieldOf(data, "state")?.FieldType);
+                Assert.Equal(typeof(bool[]), GameAssembly.FieldOf(data, "booleans")?.FieldType);   // booleans[6] is "open" (LotData.GetServiceCost uses [1] and [6])
+                Type unit = Need("LotUnit");
+                Assert.Equal(typeof(bool), GameAssembly.FieldOf(unit, "lostRoadAccess")?.FieldType);
+                Assert.Equal(typeof(int), GameAssembly.FieldOf(unit, "roadlessPasses")?.FieldType);
+                Assert.Equal(typeof(int), GameAssembly.FieldOf(unit, "floodChecks")?.FieldType);
+            });
+        }
+
+        [Fact]
+        public void TheBudgetAndEstateApisExist()
+        {
+            WithGame(_ =>
+            {
+                NeedMembers("Budget", "_", "GetGlobalFunding", "balance", "monthlyCashFlow", "WageIndex", "IsBankrupt", "CanAfford");
+                NeedMembers("EstateUtils", "serviceTypeData", "NextFloors", "ServiceMaxFloors", "FloorsToStep", "Occupants", "ServiceCapacityPerWorker",
+                    "ServiceWorkersPerBlock", "ServiceCostPerWorker", "ServiceCostLot", "GetEstateLocKey", "GetEstateColor");
+                NeedMembers("PowerWaterWaste", "PeoplePerUnit", "power_Capacity", "power_Consumption", "water_Capacity", "water_Consumption",
+                    "waste_Capacity", "waste_Consumption", "trashPileCount");
+                NeedMembers("World", "_", "estateManager", "population");
+                NeedMembers("Census", "_", "ShowLotData");
+                NeedMembers("Loc", "_", "OnLanguageChanged", "GetIndexForKey");
+            });
+        }
+
+        // ---------- private fields read by reflection (strings in the mod) ----------
+
+        [Fact]
+        public void ThePrivateFieldsReadByReflectionExist()
+        {
+            WithGame(_ =>
+            {
+                Type loc = Need("Loc");
+                Assert.True(GameAssembly.FieldOf(loc, "modTexts") != null, "Loc.modTexts (the mod has a fallback: only a log line)");
+                Type dataUi = Need("DataUI");
+                Assert.True(GameAssembly.FieldOf(dataUi, "dataPanelOpened") != null, "DataUI.dataPanelOpened");
+            });
+        }
+
+        [Theory]
+        [InlineData("ambulanceWorkersPerVehicle")]
+        [InlineData("policeWorkersPerVehicle")]
+        [InlineData("garbageWorkersPerVehicle")]
+        [InlineData("schoolBusWorkersPerVehicle")]
+        public void TheWorkersPerVehicleFieldsExist(string name)
+        {
+            WithGame(_ =>
+            {
+                FieldInfo field = GameAssembly.FieldOf(Need("TrafficManager"), name);
+                Assert.True(field != null, "TrafficManager." + name);
+                Assert.True(field.FieldType == typeof(int) || field.FieldType == typeof(float), "TrafficManager." + name + " is an int or a float");
+            });
+        }
+
+        // ---------- indices and positions ----------
+
+        [Fact]
+        public void TheStatsSnapshotIsAFloatArray()
+        {
+            WithGame(_ =>
+            {
+                FieldInfo snapshot = GameAssembly.FieldOf(Need("StatsUI"), "currentSnapshot");
+                Assert.True(snapshot != null, "StatsUI.currentSnapshot");
+                Assert.Equal(typeof(float[]), snapshot.FieldType);   // The pulse reads it by position: 69 values or more (checked in the game, at the first scan)
+            });
+        }
+
+        [Fact]
+        public void TheModApiEventsExist()
+        {
+            WithGame(_ =>
+            {
+                NeedMembers("SGModAPI", "TrafficUpdated", "LotBuilt", "LotRemoved", "RoadNetworkChanged", "PassCompleted", "MonthStarted",
+                    "EscapeHandlers", "ActiveTool", "RegisterKey", "LoadSprite", "Notify", "AddToolButton");
+                NeedMembers("SGCodeMod", "OnLoad", "OnSceneReady", "OnLoadData", "OnCityReady", "OnSave", "OnSceneUnloading", "OnSettingsUI");
+                NeedMembers("SGModSettings", "Load", "Save");
+            });
+        }
+
+        [Fact]
+        public void WhenTheGameIsMissingTheTestsSayWhy()
+        {
+            // Always passes: it only writes the state to the output.
+            output.WriteLine(GameAssembly.Get() == null ? GameAssembly.SkipMessage() : "Game assembly loaded from " + GameAssembly.ManagedDir);
+            Assert.NotNull(GameAssembly.ManagedDir);
+        }
+    }
+}

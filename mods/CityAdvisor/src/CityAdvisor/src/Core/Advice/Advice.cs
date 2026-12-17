@@ -28,6 +28,28 @@ namespace CityAdvisor.src.Core.Advising
     /// <summary>A text of the game itself (its localization key), as an argument. It is resolved in the game's language.</summary>
     public sealed record GameTextRef(string Key);
 
+    /// <summary>A list of texts, one per line (a stop list on a card). Each item is a text reference with its own numbers.</summary>
+    public sealed record LineList(IReadOnlyList<TextRef> Items);
+
+    /// <summary>What the map button of a card does. The label of the button follows it.</summary>
+    public enum CardMapAction
+    {
+        /// <summary>Marks the homes of the card ("Show homes (N)", "Go to the home"). The default.</summary>
+        Homes,
+
+        /// <summary>Marks the jammed streets of the card ("Show streets (N)").</summary>
+        Streets,
+
+        /// <summary>Shows the bus line of the card and moves the camera to it ("Show the line").</summary>
+        Line,
+
+        /// <summary>Goes to one stop ("Go to the stop").</summary>
+        Stop,
+
+        /// <summary>Marks the homes with no stop and the suggested stops ("Show homes and stops").</summary>
+        HomesAndStops,
+    }
+
     /// <summary>A point on the map.</summary>
     public sealed record MapTarget(float X, float Y, float Z);
 
@@ -94,6 +116,12 @@ namespace CityAdvisor.src.Core.Advising
         }
 
         public AdvicePlan Plan { get; init; }
+
+        /// <summary>What the map button does. The default marks the homes.</summary>
+        public CardMapAction MapAction { get; init; }
+
+        /// <summary>The bus line of a <see cref="CardMapAction.Line"/> card (the game's line id).</summary>
+        public int LineId { get; init; }
 
         /// <summary>Category card the advice belongs to.</summary>
         public Category Category { get; init; }

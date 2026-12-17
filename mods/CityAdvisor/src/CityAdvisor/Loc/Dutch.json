@@ -373,6 +373,102 @@
       "text": "Controleer energie, water en toegang tot de weg; bouw opnieuw als dat nodig is."
     },
     {
+      "key": "cityadvisor.fix.lowBuildingBudget",
+      "text": "Verhoog het budget van het gebouw in zijn inspecteur."
+    },
+    {
+      "key": "cityadvisor.cause.lowBuildingBudget",
+      "text": "Gebouwbudget {0}% (financiering van de stad {1}%). Kosten en servicekwaliteit dalen daarmee."
+    },
+    {
+      "key": "cityadvisor.problem.lowBuildingBudget.title",
+      "text": "{0} van {1}: laag budget"
+    },
+    {
+      "key": "cityadvisor.status.lowBuildingBudget",
+      "text": "Laag budget"
+    },
+    {
+      "key": "cityadvisor.fix.abandonedFlood",
+      "text": "Sloop het gebouw en bouw op droog land, ver van het water."
+    },
+    {
+      "key": "cityadvisor.cause.abandonedFlood",
+      "text": "Het spel heeft dit gebouw gesloten: het perceel staat onder water."
+    },
+    {
+      "key": "cityadvisor.fix.abandonedLowLandValue",
+      "text": "Verhoog de grondwaarde met parken en voorzieningen in de buurt, of sloop het gebouw."
+    },
+    {
+      "key": "cityadvisor.cause.abandonedLowLandValue",
+      "text": "Het spel heeft dit gebouw gesloten: de grondwaarde in de omgeving is te laag."
+    },
+    {
+      "key": "cityadvisor.fix.abandonedLowDemand",
+      "text": "Verhoog de vraag met meer woningen en banen in de buurt, of sloop het gebouw."
+    },
+    {
+      "key": "cityadvisor.cause.abandonedLowDemand",
+      "text": "Het spel heeft dit gebouw gesloten: de vraag is te laag."
+    },
+    {
+      "key": "cityadvisor.fix.abandonedTransport",
+      "text": "Verbind het perceel met het wegennet en zet een buslijn in de buurt; bouw daarna het gebouw opnieuw."
+    },
+    {
+      "key": "cityadvisor.cause.abandonedTransport",
+      "text": "Het spel heeft dit gebouw gesloten: mensen konden er niet komen."
+    },
+    {
+      "key": "cityadvisor.fix.abandonedRoad",
+      "text": "Verbind het perceel met een straat en bouw het gebouw opnieuw."
+    },
+    {
+      "key": "cityadvisor.cause.abandonedRoad",
+      "text": "Het spel heeft dit gebouw gesloten: het perceel heeft de toegang tot de weg verloren."
+    },
+    {
+      "key": "cityadvisor.fix.abandonedWater",
+      "text": "Voeg watercapaciteit toe (zie de kaart Water) en bouw het gebouw opnieuw."
+    },
+    {
+      "key": "cityadvisor.cause.abandonedWater",
+      "text": "Het spel heeft dit gebouw gesloten: de stad verbruikt meer water dan ze levert."
+    },
+    {
+      "key": "cityadvisor.fix.abandonedPower",
+      "text": "Voeg stroomcapaciteit toe (zie de kaart Energie) en bouw het gebouw opnieuw."
+    },
+    {
+      "key": "cityadvisor.cause.abandonedPower",
+      "text": "Het spel heeft dit gebouw gesloten: de stad verbruikt meer stroom dan ze opwekt."
+    },
+    {
+      "key": "cityadvisor.fix.noRoadRisk",
+      "text": "Verbind het perceel met een straat van het wegennet voordat de controles op zijn."
+    },
+    {
+      "key": "cityadvisor.fix.floodRisk",
+      "text": "Droog het gebied met het terreingereedschap Spons, of verplaats het gebouw naar hoger gelegen grond, voordat de controles op zijn."
+    },
+    {
+      "key": "cityadvisor.cause.noRoadRisk",
+      "text": "Geen toegang tot de weg: controle {0} van {1}. Bij {1} sluit het spel het gebouw."
+    },
+    {
+      "key": "cityadvisor.cause.floodRisk",
+      "text": "Overstromingscontrole {0} van {1}. Bij {1} sluit het spel het gebouw."
+    },
+    {
+      "key": "cityadvisor.problem.closingRisk.title",
+      "text": "{0} van {1}: sluitingsrisico"
+    },
+    {
+      "key": "cityadvisor.status.closingRisk",
+      "text": "Sluitingsrisico"
+    },
+    {
       "key": "cityadvisor.fix.bankrupt",
       "text": "Verhoog de belastingen of verlaag de kosten tot de kas positief is. Open daarna de gesloten gebouwen weer: het spel doet dat niet."
     },
@@ -382,7 +478,7 @@
     },
     {
       "key": "cityadvisor.fix.flooded",
-      "text": "Bescherm of verplaats het gebouw."
+      "text": "Droog het gebied met het terreingereedschap Spons, of verplaats het gebouw naar hoger gelegen grond."
     },
     {
       "key": "cityadvisor.fix.switchedOff",
@@ -390,11 +486,11 @@
     },
     {
       "key": "cityadvisor.fix.noWorkers",
-      "text": "Weinig mensen kunnen deze banen vervullen. Zone huizen in de buurt of zet een buslijn in de buurt. Gebruik niet UITBREIDEN."
+      "text": "Zone woningen in de buurt of zet een buslijn in de buurt: weinig mensen kunnen deze banen vervullen. Gebruik geen UITBREIDEN."
     },
     {
       "key": "cityadvisor.fix.nearlyFull",
-      "text": "Plan een uitbreiding."
+      "text": "Plan een uitbreiding: gebruik UITBREIDEN in de inspecteur voordat het vol is."
     },
     {
       "key": "cityadvisor.fix.fewWorkers",
@@ -538,7 +634,7 @@
     },
     {
       "key": "cityadvisor.fix.fillingSoon",
-      "text": "Plan nu een uitbreiding."
+      "text": "Plan nu een uitbreiding: gebruik UITBREIDEN in de inspecteur voordat het vol is."
     },
     {
       "key": "cityadvisor.config.title",
@@ -955,6 +1051,122 @@
     {
       "key": "cityadvisor.transit.noRiders.fix",
       "text": "Zet de haltes bij huizen en banen, of verwijder de lijn."
+    },
+    {
+      "key": "cityadvisor.busadvice.jam.title",
+      "text": "Vastgelopen straten ({0})"
+    },
+    {
+      "key": "cityadvisor.busadvice.jam.cause",
+      "text": "Te veel auto's gebruiken deze straten. De ergste rijdt met {2}% van de normale snelheid.\n{1}"
+    },
+    {
+      "key": "cityadvisor.busadvice.jam.fix",
+      "text": "Bouw een parallelle straat, voeg een busbaan toe of een buslijn die de woningen en banen van deze straten verbindt. Een file maakt de bus aantrekkelijker."
+    },
+    {
+      "key": "cityadvisor.busadvice.jam.itemOneWay",
+      "text": "Snelheid {0}% van normaal, {1} m, autostroken: {2}, eenrichtingsverkeer"
+    },
+    {
+      "key": "cityadvisor.busadvice.jam.itemTwoWay",
+      "text": "Snelheid {0}% van normaal, {1} m, autostroken: {2}, tweerichtingsverkeer"
+    },
+    {
+      "key": "cityadvisor.busadvice.jam.itemLine",
+      "text": ". Lijn {0} loopt hier en is traag."
+    },
+    {
+      "key": "cityadvisor.busadvice.riders.title",
+      "text": "Lijn {0}: weinig reizigers per bus"
+    },
+    {
+      "key": "cityadvisor.busadvice.riders.cause",
+      "text": "Lijn {0} heeft {1} bussen ({2} km) en {3} reizigers. Kosten per reiziger: {4}. Het spel geeft 1 bus per {5} m lijn."
+    },
+    {
+      "key": "cityadvisor.busadvice.riders.fix",
+      "text": "Maak de lijn korter, of haal delen zonder woningen of banen weg. Zet haltes bij dichte woningen en banen."
+    },
+    {
+      "key": "cityadvisor.busadvice.bothEnds",
+      "text": "Een reiziger heeft een halte thuis en een halte op het werk nodig."
+    },
+    {
+      "key": "cityadvisor.busadvice.slow.title",
+      "text": "Lijn {0} is traag"
+    },
+    {
+      "key": "cityadvisor.busadvice.slow.cause",
+      "text": "De bussen van lijn {0} rijden met {1}% van de vrije snelheid. Wachten en de rit duren langer."
+    },
+    {
+      "key": "cityadvisor.busadvice.slow.note",
+      "text": "De slechtste straat op de route rijdt met {2}% van de normale snelheid."
+    },
+    {
+      "key": "cityadvisor.busadvice.slow.fix",
+      "text": "Verplaats de lijn naar vrije straten of straten met een busbaan. Een snellere lijn betekent minder wachten."
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.title",
+      "text": "Woningen zonder bushalte in de buurt"
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.cause",
+      "text": "Het spel zoekt een halte binnen {0} m loopafstand. {1} inwoners en {2} banen hier hebben er geen.{5}"
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.fix",
+      "text": "Volg de genummerde voorstellen: voeg een halte toe aan een lijn, verleng een lijn of maak een nieuwe lijn naar een werkgebied."
+    },
+    {
+      "key": "cityadvisor.busadvice.emptyStop.title",
+      "text": "Lijn {0}: halte bijna ongebruikt"
+    },
+    {
+      "key": "cityadvisor.busadvice.emptyStop.cause",
+      "text": "Binnen {1} m van deze halte wonen {2} inwoners en zijn {3} banen. Elke halte kost {4} per maand."
+    },
+    {
+      "key": "cityadvisor.busadvice.emptyStop.fix",
+      "text": "Verplaats de halte naar dichte woningen of banen, of haal hem van de lijn."
+    },
+    {
+      "key": "cityadvisor.busadvice.close.title",
+      "text": "Lijn {0}: haltes te dicht bij elkaar"
+    },
+    {
+      "key": "cityadvisor.busadvice.close.cause",
+      "text": "{1} paar haltes liggen minder dan {2} m uit elkaar (dichtstbij: {3} m). Elke halte kost {4} per maand en hun gebieden overlappen."
+    },
+    {
+      "key": "cityadvisor.busadvice.close.fix",
+      "text": "Haal een halte van elk dicht paar weg. De lijn wordt sneller."
+    },
+    {
+      "key": "cityadvisor.busadvice.far.title",
+      "text": "Lijn {0}: haltes te ver uit elkaar"
+    },
+    {
+      "key": "cityadvisor.busadvice.far.cause",
+      "text": "{1} stukken zijn langer dan {2} m. Bij het ergste: {3} inwoners en {4} banen. Het spel zoekt een halte binnen {5} m, dus ze kunnen niet reizen."
+    },
+    {
+      "key": "cityadvisor.busadvice.far.fix",
+      "text": "Voeg een halte toe in het midden van het stuk."
+    },
+    {
+      "key": "cityadvisor.busadvice.oneWay.title",
+      "text": "Lijn {0}: haltes in eenrichtingsstraten"
+    },
+    {
+      "key": "cityadvisor.busadvice.oneWay.cause",
+      "text": "{1} haltes liggen in eenrichtingsstraten, zonder halte voor de terugweg binnen {2} m. Reizigers de andere kant op rijden bijna de hele lus."
+    },
+    {
+      "key": "cityadvisor.busadvice.oneWay.fix",
+      "text": "Zet een halte in de straat voor de terugweg, of verplaats de lijn naar een straat met tweerichtingsverkeer."
     },
     {
       "key": "cityadvisor.status.gettingFull",
@@ -1526,31 +1738,39 @@
     },
     {
       "key": "cityadvisor.welcome.s2.body",
-      "text": "Klik op het zwevende City Advisor-pictogram of druk op {0}. Elke dienstkaart toont een niveau: OK (groen), Opletten (geel), Waarschuwing (oranje) of Kritiek (rood)."
-    },
-    {
-      "key": "cityadvisor.welcome.s3.title",
-      "text": "Los problemen op voordat ze ontstaan"
-    },
-    {
-      "key": "cityadvisor.welcome.s3.body",
-      "text": "Het tabblad Problemen toont eerst wat jou nodig heeft, met de oorzaak en de oplossing. In de gaten houden betekent 'nog geen probleem': plan vooruit. Plannen toont de beste plek voor een nieuw gebouw, met de kosten."
+      "text": "Klik op het zwevende City Advisor-pictogram of druk op {0}. Een rood bolletje op het pictogram telt de problemen die op je wachten."
     },
     {
       "key": "cityadvisor.welcome.s4.title",
-      "text": "Bekijk het op de kaart"
+      "text": "Los problemen op voordat ze ontstaan"
     },
     {
       "key": "cityadvisor.welcome.s4.body",
-      "text": "Druk op {0} om de markeringen te tonen. Klik op een dienstkaart om de kaart te filteren: dekkingsgebieden, buslijnen, natuur, huizen in gevaar en dienstvoertuigen die je kunt volgen."
+      "text": "Het tabblad Problemen toont eerst wat jou nodig heeft, met de oorzaak en de oplossing. In de gaten houden betekent 'nog geen probleem': plan vooruit. Plannen toont de beste plek voor een nieuw gebouw, met de kosten."
     },
     {
       "key": "cityadvisor.welcome.s5.title",
-      "text": "Je bent klaar!"
+      "text": "Het tabblad Stad"
     },
     {
       "key": "cityadvisor.welcome.s5.body",
-      "text": "Het tandwiel in het paneel bevat de taal, de tekstgrootte en de kaartlagen. Vanaf daar kun je deze rondleiding opnieuw openen. Veel plezier met het bouwen van je stad!"
+      "text": "Schakel bovenaan naar Stad. Je ziet de doelen van je volgende ster, elk met een plan \"Doe dit\", je financiën (kas, schuld, inkomsten), de pols van de stad met trends en de stadsmeldingen. Eén knop toont alle meldingen op de kaart."
+    },
+    {
+      "key": "cityadvisor.welcome.s6.title",
+      "text": "Bekijk het op de kaart"
+    },
+    {
+      "key": "cityadvisor.welcome.s6.body",
+      "text": "Druk op {0} om de markeringen te tonen. Klik op een dienstkaart om de kaart te filteren: dienstgebieden, buslijnen, vastgelopen straten, natuur, woningen in gevaar en dienstvoertuigen die je kunt volgen."
+    },
+    {
+      "key": "cityadvisor.welcome.s8.title",
+      "text": "Je bent klaar!"
+    },
+    {
+      "key": "cityadvisor.welcome.s8.body",
+      "text": "Het tandwiel in het paneel heeft de taal, de tekstgrootte, de kaartlagen en het thema Licht of Donker. Daar kun je deze rondleiding opnieuw openen. Veel plezier met het bouwen van je stad!"
     },
     {
       "key": "cityadvisor.config.showTour",
@@ -1967,6 +2187,10 @@
     {
       "key": "cityadvisor.detail.area",
       "text": "{0} percelen bediend · gemiddeld {1} m · verst {2} m · {3} voorbij 400 m"
+    },
+    {
+      "key": "cityadvisor.detail.budget",
+      "text": "Gebouwbudget {0}% · Financiering van de stad {1}%"
     },
     {
       "key": "cityadvisor.help.legend",
@@ -2658,7 +2882,7 @@
     },
     {
       "key": "cityadvisor.card.parks",
-      "text": "Parkgebouwen: {0} · {1}/maand (budgetpost Parken)"
+      "text": "Parken: {0} · {1}/maand"
     },
     {
       "key": "cityadvisor.settings.machine",
@@ -2867,6 +3091,170 @@
     {
       "key": "cityadvisor.coach.effect.part",
       "text": "{0} staat op {1} van 100: het zwakste onderdeel."
+    },
+    {
+      "key": "cityadvisor.panel.andMore",
+      "text": "en nog {0}"
+    },
+    {
+      "key": "cityadvisor.whatsnew.title",
+      "text": "Wat is er nieuw in City Advisor {0}"
+    },
+    {
+      "key": "cityadvisor.whatsnew.show",
+      "text": "Tonen"
+    },
+    {
+      "key": "cityadvisor.whatsnew.try",
+      "text": "Proberen"
+    },
+    {
+      "key": "cityadvisor.whatsnew.close",
+      "text": "Sluiten"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v121.bus.title",
+      "text": "Advies voor buslijnen"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v121.bus.body",
+      "text": "City Advisor vindt nu vastgelopen straten, lijnen met weinig reizigers en gebieden zonder halte, en zegt hoe je elk probleem oplost. Zoek de NIEUW-kaarten bij Vervoer."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v121.theme.title",
+      "text": "Donker thema"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v121.theme.body",
+      "text": "Het paneel heeft nu een donkere look. Kies op elk moment Licht of Donker in het tandwiel. Druk op Proberen om het te zien; je kunt terugschakelen."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v121.speed.title",
+      "text": "Vlotter in grote steden"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v121.speed.body",
+      "text": "Het paneel en de scans houden grote steden niet meer op."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v120.title",
+      "text": "1.2.0 · Doelplannen en meldingen"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v120.body",
+      "text": "Het tabblad Stad geeft een plan \"Doe dit\" voor elk doel van je volgende ster. Spelmeldingen komen met oplossingen en alle meldingen kunnen op de kaart worden getoond. Ook nieuw: oorzaken van criminaliteit per gebied, een ontlastingsplan, een geldcontrole bij elk advies en een planpin die blijft staan terwijl je bouwt."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v110.title",
+      "text": "1.1.0 · Tabblad Stad en financiën"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v110.body",
+      "text": "Het tabblad Stad toont je volgende ster, je financiën en de hartslag van de stad. Diensten hebben de niveaus Vol en Verzadigd, en verspild geld wordt gemarkeerd. Klik op een halte of lijn om die op de kaart te tonen."
+    },
+    {
+      "key": "cityadvisor.config.theme",
+      "text": "Thema"
+    },
+    {
+      "key": "cityadvisor.config.themeLight",
+      "text": "Licht"
+    },
+    {
+      "key": "cityadvisor.config.themeDark",
+      "text": "Donker"
+    },
+    {
+      "key": "cityadvisor.new.chip",
+      "text": "NIEUW"
+    },
+    {
+      "key": "cityadvisor.welcome.s3.title",
+      "text": "Begrijp de niveaus"
+    },
+    {
+      "key": "cityadvisor.welcome.s3.body",
+      "text": "Elke dienstkaart toont een niveau: OK (groen), Opletten (geel), Waarschuwing (oranje) of Kritiek (rood). Opletten betekent dat er nog niets mis is. Klik op een kaart om de lijst en de kaart op die dienst te filteren."
+    },
+    {
+      "key": "cityadvisor.welcome.s7.title",
+      "text": "Betere bussen"
+    },
+    {
+      "key": "cityadvisor.welcome.s7.body",
+      "text": "Vervoer geeft busadvies: lijnen met weinig reizigers, trage lijnen, vastgelopen straten en woningen zonder halte op loopafstand. Voorgestelde haltes zeggen wat je moet doen: een halte aan een lijn toevoegen, een lijn verlengen of een nieuwe lijn naar een werkgebied maken. Gebruik de knoppen Tonen om ze op de kaart te zien."
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.causeTotal",
+      "text": "Het spel zoekt een halte binnen {0} m loopafstand. {1} inwoners en {2} banen hier hebben er geen. In totaal hebben {4} inwoners ({3}%) geen halte.{5}"
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.causeNoJobs",
+      "text": "Het spel zoekt een halte binnen {0} m loopafstand. {1} inwoners hier hebben er geen.{5}"
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.causeTotalNoJobs",
+      "text": "Het spel zoekt een halte binnen {0} m loopafstand. {1} inwoners hier hebben er geen. In totaal hebben {4} inwoners ({3}%) geen halte.{5}"
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.stops",
+      "text": "\nWat te doen, de nuttigste eerst:\n{0}"
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.planAdd",
+      "text": "{0}. Voeg een halte toe aan lijn {1} bij pin {0} (op de route). Bereikt ongeveer {3} inwoners.{7}"
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.planAddMany",
+      "text": "{0}. Voeg {4} haltes toe aan lijn {1} bij de pins {0} (op de route). Bereiken ongeveer {3} inwoners.{7}"
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.planExtend",
+      "text": "{0}. Verleng lijn {1} tot pin {0}: ongeveer {2} m nieuwe route. Bereikt ongeveer {3} inwoners.{7}"
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.planExtendMany",
+      "text": "{0}. Verleng lijn {1} tot pin {0} en voeg {4} haltes toe: ongeveer {2} m nieuwe route. Bereiken ongeveer {3} inwoners.{7}"
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.planNew",
+      "text": "{0}. Nieuwe lijn van pin {0} naar het werkgebied bij pin {5} (ongeveer {2:0.0} km). Bereikt ongeveer {3} inwoners."
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.planNewMany",
+      "text": "{0}. Nieuwe lijn langs de {4} pins {0} naar het werkgebied bij pin {5} (ongeveer {2:0.0} km). Bereiken ongeveer {3} inwoners."
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.planNewNoJobs",
+      "text": "{0}. Nieuwe lijn: begin bij pin {0} en rijd naar waar mensen werken (geen groot werkgebied gevonden). Bereikt ongeveer {3} inwoners."
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.planLineJobs",
+      "text": " Lijn {1} bereikt al {6} banen."
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.planLineFewJobs",
+      "text": " Lijn {1} bereikt weinig banen: voeg ook een halte toe bij het werkgebied, pin {5} (ongeveer {8:0.0} km)."
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.fixNoStops",
+      "text": "Voeg een halte toe aan een lijn in de buurt, of maak een nieuwe lijn die ook een werkgebied bereikt."
+    },
+    {
+      "key": "cityadvisor.action.showLine",
+      "text": "Toon de lijn"
+    },
+    {
+      "key": "cityadvisor.action.showStreets",
+      "text": "Toon straten ({0})"
+    },
+    {
+      "key": "cityadvisor.action.goStop",
+      "text": "Ga naar de halte"
+    },
+    {
+      "key": "cityadvisor.action.showHomesStops",
+      "text": "Toon huizen en haltes"
     }
   ]
 }

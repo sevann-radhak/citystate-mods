@@ -352,9 +352,9 @@ namespace CityAdvisor.Tests
             Assert.Equal(HealthKeys.Title("critical") + HealthKeys.OneSuffix, card.TitleKey);
 
             var text = new TextFormatter(new TestData.DictionarySource(LocFiles.Load("Spanish.json")));
-            Assert.Equal("1 casa: asistencia sanitaria deficiente", new AdviceTexts(text, new ProblemTexts(text), null).Title(card));
-            Assert.Equal("1 casa en riesgo", text.Get(HealthKeys.Counted(TextKeys.CardHomesAtRisk, 1), 1));
-            Assert.Equal("2 casas en riesgo", text.Get(HealthKeys.Counted(TextKeys.CardHomesAtRisk, 2), 2));
+            Assert.Equal("1 vivienda: asistencia sanitaria deficiente", new AdviceTexts(text, new ProblemTexts(text), null).Title(card));
+            Assert.Equal("1 vivienda en riesgo", text.Get(HealthKeys.Counted(TextKeys.CardHomesAtRisk, 1), 1));
+            Assert.Equal("2 viviendas en riesgo", text.Get(HealthKeys.Counted(TextKeys.CardHomesAtRisk, 2), 2));
         }
 
         [Theory]

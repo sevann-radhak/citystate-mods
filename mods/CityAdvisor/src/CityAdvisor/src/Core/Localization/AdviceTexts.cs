@@ -158,6 +158,7 @@ namespace CityAdvisor.src.Core.Localization
                 TextRef reference => text.Get(reference.Key, (reference.Args ?? new object[0]).Select(Name).ToArray()),
                 NumberedSteps steps => string.Concat(steps.Lines.Select((l, i) => (i + 1) + ". " + Name(l.Text) + (l.End != null ? Name(l.End) : string.Empty) + "\n")),
                 IReadOnlyList<TextRef> references => string.Join(" · ", references.Select(Name)),
+                LineList list => string.Join("\n", list.Items.Select(i => (string)Name(i))),
                 BuildingReport building => problems.BuildingName(building),
                 IReadOnlyList<BuildingReport> buildings => string.Join(", ", buildings.Take(MaxNames).Select(problems.BuildingName))
                     + (buildings.Count > MaxNames ? ", …" : string.Empty),

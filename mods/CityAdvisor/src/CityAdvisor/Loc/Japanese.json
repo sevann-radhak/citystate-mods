@@ -373,6 +373,102 @@
       "text": "電力、水道、道路接続を確認してください。必要なら建て直してください。"
     },
     {
+      "key": "cityadvisor.fix.lowBuildingBudget",
+      "text": "建物のインスペクターで予算を上げてください。"
+    },
+    {
+      "key": "cityadvisor.cause.lowBuildingBudget",
+      "text": "建物の予算は {0}% です (都市の資金 {1}%)。コストとサービスの質も予算に合わせて下がります。"
+    },
+    {
+      "key": "cityadvisor.problem.lowBuildingBudget.title",
+      "text": "{0}/{1}: 予算が低い"
+    },
+    {
+      "key": "cityadvisor.status.lowBuildingBudget",
+      "text": "予算が低い"
+    },
+    {
+      "key": "cityadvisor.fix.abandonedFlood",
+      "text": "建物を取り壊し、水から離れた乾いた土地に建て直してください。"
+    },
+    {
+      "key": "cityadvisor.cause.abandonedFlood",
+      "text": "ゲームがこの建物を閉鎖しました: 区画が水没しています。"
+    },
+    {
+      "key": "cityadvisor.fix.abandonedLowLandValue",
+      "text": "近くに公園とサービスを作って地価を上げるか、建物を取り壊してください。"
+    },
+    {
+      "key": "cityadvisor.cause.abandonedLowLandValue",
+      "text": "ゲームがこの建物を閉鎖しました: 周辺の地価が低すぎます。"
+    },
+    {
+      "key": "cityadvisor.fix.abandonedLowDemand",
+      "text": "周りに住宅と仕事を増やして需要を上げるか、建物を取り壊してください。"
+    },
+    {
+      "key": "cityadvisor.cause.abandonedLowDemand",
+      "text": "ゲームがこの建物を閉鎖しました: 需要が低すぎます。"
+    },
+    {
+      "key": "cityadvisor.fix.abandonedTransport",
+      "text": "区画を道路網につなぎ、近くにバス路線を作ってから建物を建て直してください。"
+    },
+    {
+      "key": "cityadvisor.cause.abandonedTransport",
+      "text": "ゲームがこの建物を閉鎖しました: 人々がたどり着けませんでした。"
+    },
+    {
+      "key": "cityadvisor.fix.abandonedRoad",
+      "text": "区画を道路につなぎ、建物を建て直してください。"
+    },
+    {
+      "key": "cityadvisor.cause.abandonedRoad",
+      "text": "ゲームがこの建物を閉鎖しました: 区画が道路への接続を失いました。"
+    },
+    {
+      "key": "cityadvisor.fix.abandonedWater",
+      "text": "水道の容量を増やし (「水道」カードを参照)、建物を建て直してください。"
+    },
+    {
+      "key": "cityadvisor.cause.abandonedWater",
+      "text": "ゲームがこの建物を閉鎖しました: 都市の水の使用量が供給量を上回っています。"
+    },
+    {
+      "key": "cityadvisor.fix.abandonedPower",
+      "text": "電力の容量を増やし (「エネルギー」カードを参照)、建物を建て直してください。"
+    },
+    {
+      "key": "cityadvisor.cause.abandonedPower",
+      "text": "ゲームがこの建物を閉鎖しました: 都市の電力消費が発電量を上回っています。"
+    },
+    {
+      "key": "cityadvisor.fix.noRoadRisk",
+      "text": "チェックが尽きる前に、この区画を道路網の道路につないでください。"
+    },
+    {
+      "key": "cityadvisor.fix.floodRisk",
+      "text": "チェックが尽きる前に、地形ツールのスポンジで水を抜くか、建物を高い場所に移動してください。"
+    },
+    {
+      "key": "cityadvisor.cause.noRoadRisk",
+      "text": "道路に接続なし: チェック {0}/{1}。{1} になるとゲームが建物を閉鎖します。"
+    },
+    {
+      "key": "cityadvisor.cause.floodRisk",
+      "text": "浸水チェック {0}/{1}。{1} になるとゲームが建物を閉鎖します。"
+    },
+    {
+      "key": "cityadvisor.problem.closingRisk.title",
+      "text": "{0}/{1}: 閉鎖の恐れ"
+    },
+    {
+      "key": "cityadvisor.status.closingRisk",
+      "text": "閉鎖の恐れ"
+    },
+    {
       "key": "cityadvisor.fix.bankrupt",
       "text": "資金がプラスになるまで税金を上げるか、費用を減らしてください。その後、閉鎖された建物をもう一度開いてください。ゲームは自動では開きません。"
     },
@@ -382,7 +478,7 @@
     },
     {
       "key": "cityadvisor.fix.flooded",
-      "text": "建物を守るか、移動してください。"
+      "text": "地形ツールのスポンジで水を抜くか、建物を高い場所に移動してください。"
     },
     {
       "key": "cityadvisor.fix.switchedOff",
@@ -390,11 +486,11 @@
     },
     {
       "key": "cityadvisor.fix.noWorkers",
-      "text": "この仕事に就ける人が少ないです。近くに住宅をゾーニングするか、近くにバス路線を置きます。拡張は使わないでください。"
+      "text": "近くに住宅をゾーニングするか、近くにバス路線を作ってください: この仕事に就ける人が少ないためです。拡張は使わないでください。"
     },
     {
       "key": "cityadvisor.fix.nearlyFull",
-      "text": "拡張を計画してください。"
+      "text": "拡張を計画してください: 満員になる前にインスペクターで拡張してください。"
     },
     {
       "key": "cityadvisor.fix.fewWorkers",
@@ -538,7 +634,7 @@
     },
     {
       "key": "cityadvisor.fix.fillingSoon",
-      "text": "今すぐ拡張を計画してください。"
+      "text": "今すぐ拡張を計画してください: 満員になる前にインスペクターで拡張してください。"
     },
     {
       "key": "cityadvisor.config.title",
@@ -955,6 +1051,122 @@
     {
       "key": "cityadvisor.transit.noRiders.fix",
       "text": "停留所を家や職場の近くに移すか、路線を削除してください。"
+    },
+    {
+      "key": "cityadvisor.busadvice.jam.title",
+      "text": "渋滞している道路（{0}）"
+    },
+    {
+      "key": "cityadvisor.busadvice.jam.cause",
+      "text": "これらの道路を使う車が多すぎます。最悪の道路は通常速度の{2}%で走っています。\n{1}"
+    },
+    {
+      "key": "cityadvisor.busadvice.jam.fix",
+      "text": "並行する道路を作るか、バスレーンを追加するか、これらの道路沿いの住宅と仕事をつなぐバス路線を追加してください。渋滞するとバスの魅力が上がります。"
+    },
+    {
+      "key": "cityadvisor.busadvice.jam.itemOneWay",
+      "text": "速度は通常の{0}%、{1} m、車線数：{2}、一方通行"
+    },
+    {
+      "key": "cityadvisor.busadvice.jam.itemTwoWay",
+      "text": "速度は通常の{0}%、{1} m、車線数：{2}、対面通行"
+    },
+    {
+      "key": "cityadvisor.busadvice.jam.itemLine",
+      "text": "。路線{0}がここを通り、遅れています。"
+    },
+    {
+      "key": "cityadvisor.busadvice.riders.title",
+      "text": "路線{0}：バス1台あたりの乗客が少ない"
+    },
+    {
+      "key": "cityadvisor.busadvice.riders.cause",
+      "text": "路線{0}にはバス{1}台（{2} km）と乗客{3}人がいます。乗客1人あたりのコスト：{4}。ゲームは路線{5} mにつきバス1台を割り当てます。"
+    },
+    {
+      "key": "cityadvisor.busadvice.riders.fix",
+      "text": "路線を短くするか、住宅も仕事もない区間を外してください。停留所は密集した住宅や仕事の近くに置いてください。"
+    },
+    {
+      "key": "cityadvisor.busadvice.bothEnds",
+      "text": "乗客には、自宅と職場の両方に停留所が必要です。"
+    },
+    {
+      "key": "cityadvisor.busadvice.slow.title",
+      "text": "路線{0}が遅い"
+    },
+    {
+      "key": "cityadvisor.busadvice.slow.cause",
+      "text": "路線{0}のバスは自由速度の{1}%で走っています。待ち時間も乗車時間も長くなります。"
+    },
+    {
+      "key": "cityadvisor.busadvice.slow.note",
+      "text": "経路で最も悪い道路は通常速度の{2}%で走っています。"
+    },
+    {
+      "key": "cityadvisor.busadvice.slow.fix",
+      "text": "路線を空いている道路かバスレーンのある道路に移してください。速い路線は待ち時間が短くなります。"
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.title",
+      "text": "近くにバス停がない住宅"
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.cause",
+      "text": "ゲームは徒歩{0} m以内の停留所を探します。ここでは住民{1}人と仕事{2}件に停留所がありません。{5}"
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.fix",
+      "text": "番号付きの提案に従ってください: 路線に停留所を追加する、路線を延長する、または職場エリアへの新しい路線を作る。"
+    },
+    {
+      "key": "cityadvisor.busadvice.emptyStop.title",
+      "text": "路線{0}：ほとんど使われない停留所"
+    },
+    {
+      "key": "cityadvisor.busadvice.emptyStop.cause",
+      "text": "この停留所から{1} m以内には住民{2}人と仕事{3}件があります。停留所は1つにつき毎月{4}かかります。"
+    },
+    {
+      "key": "cityadvisor.busadvice.emptyStop.fix",
+      "text": "停留所を密集した住宅や仕事の近くに移すか、路線から外してください。"
+    },
+    {
+      "key": "cityadvisor.busadvice.close.title",
+      "text": "路線{0}：停留所が近すぎる"
+    },
+    {
+      "key": "cityadvisor.busadvice.close.cause",
+      "text": "{1}組の停留所が{2} m未満の間隔です（最短：{3} m）。停留所は1つにつき毎月{4}かかり、対象エリアも重なります。"
+    },
+    {
+      "key": "cityadvisor.busadvice.close.fix",
+      "text": "近い組ごとに停留所を1つ外してください。路線が速くなります。"
+    },
+    {
+      "key": "cityadvisor.busadvice.far.title",
+      "text": "路線{0}：停留所が離れすぎ"
+    },
+    {
+      "key": "cityadvisor.busadvice.far.cause",
+      "text": "{1}か所の間隔が{2} mを超えています。最悪の間隔の近く：住民{3}人と仕事{4}件。ゲームは{5} m以内の停留所を探すため、乗れません。"
+    },
+    {
+      "key": "cityadvisor.busadvice.far.fix",
+      "text": "間隔の中間に停留所を追加してください。"
+    },
+    {
+      "key": "cityadvisor.busadvice.oneWay.title",
+      "text": "路線{0}：一方通行の道路にある停留所"
+    },
+    {
+      "key": "cityadvisor.busadvice.oneWay.cause",
+      "text": "{1}か所の停留所が一方通行の道路にあり、{2} m以内に戻り方向の停留所がありません。反対方向の乗客はほぼ一周します。"
+    },
+    {
+      "key": "cityadvisor.busadvice.oneWay.fix",
+      "text": "戻り方向の道路に停留所を置くか、路線を対面通行の道路に移してください。"
     },
     {
       "key": "cityadvisor.status.gettingFull",
@@ -1526,31 +1738,39 @@
     },
     {
       "key": "cityadvisor.welcome.s2.body",
-      "text": "浮かんでいる City Advisor のアイコンをクリックするか、{0} を押します。各サービスカードにレベルが表示されます: OK (緑)、注意 (黄)、警告 (オレンジ)、危機 (赤)。"
-    },
-    {
-      "key": "cityadvisor.welcome.s3.title",
-      "text": "問題が起きる前に解決する"
-    },
-    {
-      "key": "cityadvisor.welcome.s3.body",
-      "text": "「問題」タブには、原因と解決策とともに、優先すべきものが並びます。「注視」は「まだ問題ではない」という意味で、先を見越して計画してください。「計画」は新しい建物に最適な場所とその費用を示します。"
+      "text": "浮かんでいる City Advisor のアイコンをクリックするか、{0} を押します。アイコンの赤いバッジは、対応待ちの問題の数です。"
     },
     {
       "key": "cityadvisor.welcome.s4.title",
-      "text": "地図で確認する"
+      "text": "問題が起きる前に解決する"
     },
     {
       "key": "cityadvisor.welcome.s4.body",
-      "text": "{0} を押すとマーカーが表示されます。サービスカードをクリックするとマップを絞り込めます: サービス範囲、バス路線、自然、危険な住宅、追跡できるサービス車両。"
+      "text": "「問題」タブには、原因と解決策とともに、優先すべきものが並びます。「注視」は「まだ問題ではない」という意味で、先を見越して計画してください。「計画」は新しい建物に最適な場所とその費用を示します。"
     },
     {
       "key": "cityadvisor.welcome.s5.title",
-      "text": "準備完了です！"
+      "text": "「都市」タブ"
     },
     {
       "key": "cityadvisor.welcome.s5.body",
-      "text": "パネルの歯車には、言語、文字サイズ、地図レイヤーの設定があります。そこからこのツアーをもう一度開けます。楽しく都市を作ってください！"
+      "text": "上の「都市」に切り替えます。次の星の目標(それぞれに「やること」プラン付き)、財政(現金、負債、収入)、推移を含む街の脈拍、街のアラートが表示されます。ボタン1つで、すべてのアラートをマップに表示できます。"
+    },
+    {
+      "key": "cityadvisor.welcome.s6.title",
+      "text": "地図で確認する"
+    },
+    {
+      "key": "cityadvisor.welcome.s6.body",
+      "text": "{0}を押すとマーカーが表示されます。サービスカードをクリックすると地図を絞り込めます。サービス範囲、バス路線、渋滞している道路、自然、危険な住宅、追跡できるサービス車両が表示されます。"
+    },
+    {
+      "key": "cityadvisor.welcome.s8.title",
+      "text": "準備完了です！"
+    },
+    {
+      "key": "cityadvisor.welcome.s8.body",
+      "text": "パネルの歯車には、言語、文字サイズ、地図レイヤー、ライト/ダークのテーマがあります。ここからこのツアーをもう一度開けます。街づくりを楽しんでください!"
     },
     {
       "key": "cityadvisor.config.showTour",
@@ -1967,6 +2187,10 @@
     {
       "key": "cityadvisor.detail.area",
       "text": "{0} 区画にサービス · 平均 {1} m · 最大 {2} m · 400 m 超 {3} 区画"
+    },
+    {
+      "key": "cityadvisor.detail.budget",
+      "text": "建物の予算 {0}% · 都市の資金 {1}%"
     },
     {
       "key": "cityadvisor.help.legend",
@@ -2658,7 +2882,7 @@
     },
     {
       "key": "cityadvisor.card.parks",
-      "text": "公園の建物: {0} · 月 {1} (予算項目 公園)"
+      "text": "公園: {0} · 月 {1}"
     },
     {
       "key": "cityadvisor.settings.machine",
@@ -2867,6 +3091,170 @@
     {
       "key": "cityadvisor.coach.effect.part",
       "text": "{0} は 100 点中 {1}: 最も弱い部分です。"
+    },
+    {
+      "key": "cityadvisor.panel.andMore",
+      "text": "ほか{0}件"
+    },
+    {
+      "key": "cityadvisor.whatsnew.title",
+      "text": "City Advisor {0}の新機能"
+    },
+    {
+      "key": "cityadvisor.whatsnew.show",
+      "text": "表示"
+    },
+    {
+      "key": "cityadvisor.whatsnew.try",
+      "text": "試す"
+    },
+    {
+      "key": "cityadvisor.whatsnew.close",
+      "text": "閉じる"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v121.bus.title",
+      "text": "バス路線のアドバイス"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v121.bus.body",
+      "text": "City Advisorが、渋滞している道路、利用者の少ない路線、停留所のないエリアを見つけ、それぞれの解決方法を教えます。交通の「新規」カードを探してください。"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v121.theme.title",
+      "text": "ダークテーマ"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v121.theme.body",
+      "text": "パネルにダークな見た目が加わりました。歯車からいつでも「ライト」か「ダーク」を選べます。「試す」を押すと確認でき、元に戻すこともできます。"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v121.speed.title",
+      "text": "大都市でもなめらか"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v121.speed.body",
+      "text": "パネルとスキャンが大都市で引っかからなくなりました。"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v120.title",
+      "text": "1.2.0 · 目標プランとアラート"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v120.body",
+      "text": "「都市」タブでは、次の星の各目標に「やること」プランが出ます。ゲームのアラートには対処法が付き、すべて地図に表示できます。ほかにも新機能として、地区ごとの犯罪の原因、負担軽減プラン、すべての提案のお金チェック、建設中も残るプランのピンがあります。"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v110.title",
+      "text": "1.1.0 · 「都市」タブと財政"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v110.body",
+      "text": "「都市」タブには次の星、財政、街の鼓動が表示されます。サービスに「満員」と「飽和」のレベルが加わり、無駄なお金は印が付きます。停留所カードや路線をクリックすると地図で注目できます。"
+    },
+    {
+      "key": "cityadvisor.config.theme",
+      "text": "テーマ"
+    },
+    {
+      "key": "cityadvisor.config.themeLight",
+      "text": "ライト"
+    },
+    {
+      "key": "cityadvisor.config.themeDark",
+      "text": "ダーク"
+    },
+    {
+      "key": "cityadvisor.new.chip",
+      "text": "新規"
+    },
+    {
+      "key": "cityadvisor.welcome.s3.title",
+      "text": "レベルの見方"
+    },
+    {
+      "key": "cityadvisor.welcome.s3.body",
+      "text": "各サービスカードにレベルが表示されます: OK (緑)、注意 (黄)、警告 (オレンジ)、危機 (赤)。「注意」はまだ問題がないという意味です。カードをクリックすると、そのサービスで一覧とマップを絞り込めます。"
+    },
+    {
+      "key": "cityadvisor.welcome.s7.title",
+      "text": "より良いバス"
+    },
+    {
+      "key": "cityadvisor.welcome.s7.body",
+      "text": "交通ではバスのアドバイスが出ます: 乗客の少ない路線、遅い路線、渋滞した道、徒歩圏に停留所のない住宅。おすすめの停留所は、路線に停留所を追加する、路線を延長する、職場エリアへの新しい路線を作る、のどれをすべきか教えてくれます。「表示」ボタンで地図に出せます。"
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.causeTotal",
+      "text": "ゲームは徒歩{0} m以内の停留所を探します。ここでは住民{1}人と仕事{2}件に停留所がありません。全体では住民{4}人（{3}%）に停留所がありません。{5}"
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.causeNoJobs",
+      "text": "ゲームは徒歩{0} m以内の停留所を探します。ここでは住民{1}人に停留所がありません。{5}"
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.causeTotalNoJobs",
+      "text": "ゲームは徒歩{0} m以内の停留所を探します。ここでは住民{1}人に停留所がありません。全体では住民{4}人（{3}%）に停留所がありません。{5}"
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.stops",
+      "text": "\nやること（効果の高い順）:\n{0}"
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.planAdd",
+      "text": "{0}. ピン{0}（路線上）に路線{1}の停留所を追加: 住民およそ{3}人に届きます。{7}"
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.planAddMany",
+      "text": "{0}. ピン{0}（路線上）に路線{1}の停留所を{4}か所追加: 住民およそ{3}人に届きます。{7}"
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.planExtend",
+      "text": "{0}. 路線{1}をピン{0}まで延長: 新しいルートは約{2} m。住民およそ{3}人に届きます。{7}"
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.planExtendMany",
+      "text": "{0}. 路線{1}をピン{0}まで延長し、停留所を{4}か所追加: 新しいルートは約{2} m。住民およそ{3}人に届きます。{7}"
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.planNew",
+      "text": "{0}. 新しい路線: ピン{0}からピン{5}の職場エリアまで（約{2:0.0} km）。住民およそ{3}人に届きます。"
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.planNewMany",
+      "text": "{0}. 新しい路線: {4}か所のピン{0}を通ってピン{5}の職場エリアまで（約{2:0.0} km）。住民およそ{3}人に届きます。"
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.planNewNoJobs",
+      "text": "{0}. 新しい路線: ピン{0}から始めて、人が働く場所まで走らせます（大きな職場エリアは見つかりません）。住民およそ{3}人に届きます。"
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.planLineJobs",
+      "text": " 路線{1}はすでに仕事{6}件に届いています。"
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.planLineFewJobs",
+      "text": " 路線{1}が届く仕事は少なめです: 職場エリア（ピン{5}、約{8:0.0} km）にも停留所を追加してください。"
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.fixNoStops",
+      "text": "近くを通る路線に停留所を追加するか、職場エリアにも届く新しい路線を作ってください。"
+    },
+    {
+      "key": "cityadvisor.action.showLine",
+      "text": "路線を表示"
+    },
+    {
+      "key": "cityadvisor.action.showStreets",
+      "text": "道路を表示 ({0})"
+    },
+    {
+      "key": "cityadvisor.action.goStop",
+      "text": "停留所へ移動"
+    },
+    {
+      "key": "cityadvisor.action.showHomesStops",
+      "text": "住宅と停留所を表示"
     }
   ]
 }

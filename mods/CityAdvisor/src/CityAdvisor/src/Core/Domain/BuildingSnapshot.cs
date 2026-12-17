@@ -24,6 +24,9 @@ namespace CityAdvisor.src.Core.Domain
         public bool IsUpgrading { get; init; }
         public bool IsVacant { get; init; }
 
+        /// <summary>The game's state of the lot (LotState). Null: unknown (old snapshots and tests). Used for the cause of an abandoned building.</summary>
+        public LotStatus? Status { get; init; }
+
         /// <summary>Residents or users served.</summary>
         public float Users { get; init; }
 
@@ -38,6 +41,9 @@ namespace CityAdvisor.src.Core.Domain
 
         /// <summary>Budget funding for this estate type, 0 to 100.</summary>
         public float FundingPercent { get; init; } = 100f;
+
+        /// <summary>Budget of this building, 0 to 100 (LotData.budget, set in the inspector). It scales the cost and the quality of the service.</summary>
+        public float BuildingBudget { get; init; } = 100f;
 
         /// <summary>Layout yield multiplier from the building design.</summary>
         public float DesignYield { get; init; }
@@ -83,6 +89,9 @@ namespace CityAdvisor.src.Core.Domain
 
         /// <summary>Checks that found no road access. Five or more means blocked.</summary>
         public int RoadlessPasses { get; init; }
+
+        /// <summary>LotUnit.lostRoadAccess: the lot lost its street. After five checks the game closes it.</summary>
+        public bool LostRoadAccess { get; init; }
 
         /// <summary>LotData.failedPathfinds: path searches of the workers that failed (LotData.cs:95). The game's NoRoute alert needs it.</summary>
         public int FailedPathfinds { get; init; }

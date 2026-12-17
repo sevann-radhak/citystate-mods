@@ -1,0 +1,760 @@
+using CityAdvisor.src.Core.Analysis;
+using CityAdvisor.src.Core.City;
+using CityAdvisor.src.Core.Coverage;
+using CityAdvisor.src.Core.Domain;
+using CityAdvisor.src.Core.Outcomes;
+using CityAdvisor.src.Core.Transit;
+using System.Collections.Generic;
+
+namespace CityAdvisor.src.Game
+{
+    /// <summary>The parts of a sweep over the lots. A sweep reads only the parts asked for.</summary>
+    [System.Flags]
+    public enum SweepParts
+    {
+        None = 0,
+
+        /// <summary>Homes (nature, health), parks, jobs, the counts of residential lots and fire, the crime candidates and the alert grid.</summary>
+        City = 1,
+
+        /// <summary>The service buildings.</summary>
+        Buildings = 2,
+
+        /// <summary>The service needs of homes and businesses.</summary>
+        Needs = 4,
+
+        /// <summary>Residents and jobs per lot, for the bus coverage advice.</summary>
+        Points = 8,
+
+        All = City | Buildings | Needs | Points,
+    }
+
+    /// <summary>
+    /// What one sweep over the lots collects (design 1.5). The scratch parts (candidates, grid, counters) are cleared and reused by
+    /// the next sweep; the lists that leave with the result (buildings, needs, homes, nature, parks, points, crime) are new each time, because
+    /// the analysis keeps them on a worker thread and indexes the list of needs once (NeedIndex caches per list instance).
+    /// </summary>
+    public sealed class LotSweep
+    {
+        internal LotUnit[] Lots;
+        internal int Count;
+        internal int Cursor;
+        internal SweepParts Parts;
+
+        // Handed to the result.
+        public List<NatureLot> Nature;
+        public List<HomeHealthInput> Homes;
+        public List<ParkSnapshot> Parks;
+        public List<BuildingSnapshot> Buildings;
+        public List<LotNeedSnapshot> Needs;
+        public List<LotPoint> Points;
+        public List<CrimeInput> Crime;
+        public int ResidentialLots;
+        public bool HasFire;
+
+        // Jobs.
+        internal readonly int[] SectorJobs = new int[6];
+        internal int FreeJobs, Low, Middle, Upper;
+        internal string JobsError;
+
+        // Parks.
+        internal string ParksError;
+
+        // Crime.
+        internal readonly List<int> CrimeCandidates = new();
+        internal readonly HashSet<(int, int)> RiskCells = new();
+        internal string CrimeError;
+        internal bool CrimeStarted, CrimeDone;
+        internal int CrimeCursor;
+        internal Dictionary<int, float> Resilience;
+        internal float Population;
+        internal CrimeClasses CrimeClasses;
+
+        // Alerts.
+        internal readonly List<(UnityEngine.Vector3, Alert)> AlertCopy = new();
+        internal bool BuildGrid;
+        internal readonly Dictionary<(int, int), List<int>> Grid = new();
+        internal readonly Stack<List<int>> GridPool = new();
+        internal string AlertListError;
+        internal IReadOnlyList<AlertSpot> Spots = new List<AlertSpot>();
+        internal IReadOnlyList<AlertLot> AlertLots = new List<AlertLot>();
+        internal JobsSnapshot Jobs;
+
+        internal readonly ServiceNeed[] NeedScratch = new ServiceNeed[8];
+
+        public bool Done => Cursor >= Count;
+
+        /// <summary>The lots this sweep walks (the array captured at its start).</summary>
+        public LotUnit[] CapturedLots => Lots;
+
+        internal void Reset(SweepParts parts, LotUnit[] lots)
+        {
+            Parts = parts;
+            Lots = lots ?? new LotUnit[0];
+            Count = Lots.Length;
+            Cursor = 0;
+            Nature = new List<NatureLot>();
+            Homes = new List<HomeHealthInput>();
+            Parks = new List<ParkSnapshot>();
+            Buildings = new List<BuildingSnapshot>();
+            Needs = new List<LotNeedSnapshot>();
+            Points = new List<LotPoint>();
+            Crime = new List<CrimeInput>();
+            ResidentialLots = 0;
+            HasFire = false;
+            System.Array.Clear(SectorJobs, 0, SectorJobs.Length);
+            FreeJobs = Low = Middle = Upper = 0;
+            JobsError = null;
+            ParksError = null;
+            CrimeCandidates.Clear();
+            RiskCells.Clear();
+            CrimeError = null;
+            CrimeStarted = CrimeDone = false;
+            CrimeCursor = 0;
+            Resilience = null;
+            CrimeClasses = null;
+            AlertCopy.Clear();
+            BuildGrid = false;
+            foreach (List<int> cell in Grid.Values)
+            {
+                cell.Clear();
+                GridPool.Push(cell);
+            }
+            Grid.Clear();
+            AlertListError = null;
+            Spots = new List<AlertSpot>();
+            AlertLots = new List<AlertLot>();
+            Jobs = null;
+        }
+    }
+
+    public sealed partial class GameReader
+    {
+        private static readonly EstateType[] Sectors = { EstateType.BR, EstateType.BO, EstateType.BI, EstateType.AR, EstateType.AO, EstateType.AI };
+
+        /// <summary>Index of a business estate in <see cref="Sectors"/>; -1 for any other.</summary>
+        private static int SectorOf(EstateType estate)
+        {
+            switch (estate)
+            {
+                case EstateType.BR: return 0;
+                case EstateType.BO: return 1;
+                case EstateType.BI: return 2;
+                case EstateType.AR: return 3;
+                case EstateType.AO: return 4;
+                case EstateType.AI: return 5;
+                default: return -1;
+            }
+        }
+
+        /// <summary>
+        /// Starts a sweep over the lots: captures the array (the sweep walks this one, also if the game replaces it), clears the
+        /// counters and reads the alert list of the game once. <paramref name="reuse"/> gives back its scratch memory.
+        /// </summary>
+        public LotSweep BeginSweep(SweepParts parts, LotSweep reuse = null)
+        {
+            LotSweep s = reuse ?? new LotSweep();
+            s.Reset(parts, LotManager.lots);
+            if ((parts & SweepParts.City) != 0)
+            {
+                CrimeReadError = null;
+                SchoolQualityGap = -1f;
+                AlertReadError = null;
+                alertSpots = s.Spots;
+                ReadAlertList(s);
+                s.Population = World._ != null ? World._.population : 0f;
+            }
+            if ((parts & SweepParts.Buildings) != 0)
+            {
+                peoplePerUnit.Clear();
+            }
+            return s;
+        }
+
+        /// <summary>
+        /// The icons of the game's alerts (MainInterface.alerts is private: read with reflection, the field is cached), copied into
+        /// the sweep, so the matching a frame later does not see the game change the list. A grid of the built lots is made during the
+        /// sweep only when there is any alert.
+        /// </summary>
+        private static void ReadAlertList(LotSweep s)
+        {
+            try
+            {
+                MainInterface ui = MainInterface._;
+                if (ui == null || s.Count == 0)
+                {
+                    return;
+                }
+
+                alertsField ??= typeof(MainInterface).GetField("alerts", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+                if (alertsField == null)
+                {
+                    s.AlertListError = "alerts: field not found";
+                    return;
+                }
+
+                if (alertsField.GetValue(ui) is not List<(UnityEngine.Vector3, Alert)> list || list.Count == 0)
+                {
+                    return;
+                }
+
+                int count = System.Math.Min(list.Count, MaxAlertSpots);
+                for (int n = 0; n < count; n++)
+                {
+                    s.AlertCopy.Add(list[n]);
+                }
+                s.BuildGrid = true;
+            }
+            catch (System.Exception e)
+            {
+                s.AlertListError = "alerts: " + e.GetType().Name + ": " + e.Message;
+                s.AlertCopy.Clear();
+                s.BuildGrid = false;
+            }
+        }
+
+        /// <summary>
+        /// Reads lots from the cursor on until the sweep ends or the clock passes <paramref name="deadlineMs"/> (checked every 128 lots).
+        /// Returns true when the sweep is over. A lot that is null or has no data is skipped.
+        /// </summary>
+        public bool Sweep(LotSweep s, System.Diagnostics.Stopwatch clock, double deadlineMs)
+        {
+            LotUnit[] lots = s.Lots;
+            int count = s.Count;
+            int sinceCheck = 0;
+            while (s.Cursor < count)
+            {
+                int i = s.Cursor++;
+                Visit(s, lots, i);
+                if (++sinceCheck >= 128)
+                {
+                    sinceCheck = 0;
+                    if (clock.Elapsed.TotalMilliseconds >= deadlineMs && s.Cursor < count)
+                    {
+                        return false;
+                    }
+                }
+            }
+            return true;
+        }
+
+        private void Visit(LotSweep s, LotUnit[] lots, int i)
+        {
+            LotUnit lu = lots[i];
+            if (lu == null)
+            {
+                return;
+            }
+
+            LotData data = lu.data;
+            if (data == null)
+            {
+                return;
+            }
+
+            SweepParts parts = s.Parts;
+            LotState state = data.state;
+            RCI rci = lu.rci;
+            bool built = state == LotState.Built;
+            bool builtOrUpgrading = built || state == LotState.Upgrading;
+
+            if ((parts & SweepParts.City) != 0)
+            {
+                VisitCity(s, lots, i, lu, data, state, rci, built, builtOrUpgrading);
+            }
+
+            if ((parts & SweepParts.Buildings) != 0 && rci == RCI.S && state != LotState.Provisional)
+            {
+                Category? category = CategoryOf(lu);
+                if (category.HasValue)
+                {
+                    s.Buildings.Add(Snapshot(i, lu, category.Value));
+                }
+            }
+
+            if ((parts & SweepParts.Needs) != 0 && rci != RCI.S && builtOrUpgrading)
+            {
+                bool residential = rci == RCI.R;
+                bool business = rci is RCI.C or RCI.I or RCI.O;
+                if (residential || business)
+                {
+                    ServiceType[] types = residential ? ResidentialNeeds : BusinessNeeds;
+                    int n = 0;
+                    for (int k = 0; k < types.Length; k++)
+                    {
+                        ServiceNeed need = NeedOf(lots, lu, types[k]);
+                        if (need != null)
+                        {
+                            s.NeedScratch[n++] = need;
+                        }
+                    }
+
+                    if (n > 0)
+                    {
+                        ServiceNeed[] needs = new ServiceNeed[n];
+                        System.Array.Copy(s.NeedScratch, needs, n);
+                        s.Needs.Add(new LotNeedSnapshot(i, residential, data.center.x, data.center.y, data.center.z, needs));
+                    }
+                }
+            }
+
+            if ((parts & SweepParts.Points) != 0 && builtOrUpgrading)
+            {
+                int residents = rci == RCI.R ? data.residents : 0;
+                int jobs = rci == RCI.R ? 0 : data.jobs;
+                if (residents > 0 || jobs > 0)
+                {
+                    s.Points.Add(new LotPoint(data.center.x, data.center.z, residents, jobs, data.center.y));
+                }
+            }
+        }
+
+        private void VisitCity(LotSweep s, LotUnit[] lots, int i, LotUnit lu, LotData data, LotState state, RCI rci, bool built, bool builtOrUpgrading)
+        {
+            if (rci == RCI.R)
+            {
+                s.ResidentialLots++;
+            }
+
+            if (built && lu.serviceType == ServiceType.Fire)
+            {
+                s.HasFire = true;
+            }
+
+            // Homes with residents: nature and health values.
+            if (rci == RCI.R && data.residents > 0 && builtOrUpgrading)
+            {
+                s.Nature.Add(new NatureLot(i, data.residents, lu.realtime.parksNature, data.center.x, data.center.y, data.center.z));
+
+                int[] subs = data.serviceSubTo;
+                const int hospitalIndex = 6;   // LotUtils.UpdateResidentialServiceStats reads serviceSubTo[6]
+                int hospital = subs != null && hospitalIndex < subs.Length ? subs[hospitalIndex] : -1;
+                LotUnit hospitalLot = hospital >= 0 && hospital < lots.Length ? lots[hospital] : null;
+                s.Homes.Add(new HomeHealthInput
+                {
+                    LotIndex = i,
+                    Residents = data.residents,
+                    X = data.center.x,
+                    Y = data.center.y,
+                    Z = data.center.z,
+                    HealthTarget = lu.realtime.healthTarget,
+                    HasHospital = hospital != -1,
+                    HospitalQuality = hospitalLot != null ? hospitalLot.realtime.serviceQuality : 0f,
+                    CommuteHospital = lu.realtime.commuteHospital,
+                    ParksNature = lu.realtime.parksNature,
+                    AirQuality = lu.realtime.airQuality,
+                    Quietness = lu.realtime.quietness,
+                });
+            }
+
+            // Parks (ServiceType.Park, estate LEI): an error leaves the list empty.
+            if (s.ParksError == null && rci == RCI.S && state != LotState.Provisional && (lu.serviceType == ServiceType.Park || lu.estate == EstateType.LEI))
+            {
+                try
+                {
+                    s.Parks.Add(new ParkSnapshot(i, data.center.x, data.center.y, data.center.z, built, (int)data.jobs, (int)data.workers, MonthlyCostOf(lu, false)));
+                }
+                catch (System.Exception e)
+                {
+                    s.ParksError = e.GetType().Name + ": " + e.Message;
+                    s.Parks.Clear();
+                }
+            }
+
+            // The labour market: built homes by class, built businesses by sector.
+            if (built && s.JobsError == null)
+            {
+                try
+                {
+                    if (rci == RCI.R)
+                    {
+                        if (lu.estate == EstateType.LC) s.Low += data.residents;
+                        else if (lu.estate == EstateType.MC) s.Middle += data.residents;
+                        else if (lu.estate == EstateType.UC) s.Upper += data.residents;
+                    }
+                    else if (rci is RCI.C or RCI.I or RCI.O)
+                    {
+                        s.FreeJobs += System.Math.Max(0, data.jobs - data.workers);
+                        int sector = SectorOf(lu.estate);
+                        if (sector >= 0)
+                        {
+                            s.SectorJobs[sector] += data.jobs;
+                        }
+                    }
+                }
+                catch (System.Exception e)
+                {
+                    s.JobsError = e.GetType().Name + ": " + e.Message;
+                }
+            }
+
+            // Crime, first pass: the lots that make crime, and the cells of those with low security.
+            if (s.CrimeError == null && IsCrimeLot(lu))
+            {
+                try
+                {
+                    s.CrimeCandidates.Add(i);
+                    if (lu.realtime.security < CrimeMath.WatchSecurity)
+                    {
+                        _ = s.RiskCells.Add(CrimeCell(data.center.x, data.center.z));
+                    }
+                }
+                catch (System.Exception e)
+                {
+                    s.CrimeError = e.GetType().Name + ": " + e.Message;
+                }
+            }
+
+            // The built lots in a grid, to find the lot of each alert icon.
+            if (s.BuildGrid && built)
+            {
+                (int, int) key = AlertKey(data.center.x, data.center.z);
+                if (!s.Grid.TryGetValue(key, out List<int> cell))
+                {
+                    cell = s.GridPool.Count > 0 ? s.GridPool.Pop() : new List<int>();
+                    s.Grid[key] = cell;
+                }
+                cell.Add(i);
+            }
+        }
+
+        /// <summary>
+        /// Crime, second pass, over the candidates of the sweep: the values the crime formula needs (LotUtils.ComputeAreaEffect) for the lots
+        /// within one cell of a lot with low security. A city without any lot at risk reads nothing. Returns true when done. An error keeps what
+        /// was read and its message in <see cref="CrimeReadError"/>.
+        /// </summary>
+        public bool CrimeStep(LotSweep s, System.Diagnostics.Stopwatch clock, double deadlineMs)
+        {
+            if (s.CrimeDone || (s.Parts & SweepParts.City) == 0)
+            {
+                return true;
+            }
+
+            try
+            {
+                if (!s.CrimeStarted)
+                {
+                    s.CrimeStarted = true;
+                    if (s.CrimeError != null)
+                    {
+                        CrimeReadError = s.CrimeError;
+                        s.CrimeDone = true;
+                        return true;
+                    }
+
+                    if (s.Count == 0 || LotManager._ == null || LotManager._.estateData == null || s.RiskCells.Count == 0)
+                    {
+                        s.CrimeDone = true;
+                        return true;
+                    }
+
+                    s.Resilience = new Dictionary<int, float>();
+                    EstateData[] estates = LotManager._.estateData;
+                    int low = (int)EstateType.LC;
+                    int middle = (int)EstateType.MC;
+                    s.Resilience[low] = estates[low].securityResilience;
+                    s.Resilience[middle] = estates[middle].securityResilience;
+                }
+
+                LotUnit[] lots = s.Lots;
+                int low2 = (int)EstateType.LC;
+                int middle2 = (int)EstateType.MC;
+                int sinceCheck = 0;
+                while (s.CrimeCursor < s.CrimeCandidates.Count)
+                {
+                    int i = s.CrimeCandidates[s.CrimeCursor++];
+                    LotUnit lu = lots[i];
+                    if (IsCrimeLot(lu) && NearRisk(s.RiskCells, lu.data.center.x, lu.data.center.z))
+                    {
+                        s.Crime.Add(CrimeInputOf(s, lots, i, lu));
+                    }
+
+                    if (++sinceCheck >= 64)
+                    {
+                        sinceCheck = 0;
+                        if (clock.Elapsed.TotalMilliseconds >= deadlineMs && s.CrimeCursor < s.CrimeCandidates.Count)
+                        {
+                            return false;
+                        }
+                    }
+                }
+
+                s.CrimeClasses = new CrimeClasses(s.Resilience, low2, middle2);
+                s.CrimeDone = true;
+                return true;
+            }
+            catch (System.Exception e)
+            {
+                CrimeReadError = e.GetType().Name + ": " + e.Message;
+                s.CrimeDone = true;
+                return true;
+            }
+        }
+
+        private CrimeInput CrimeInputOf(LotSweep s, LotUnit[] lots, int i, LotUnit lu)
+        {
+            int estate = (int)lu.estate;
+            if (!s.Resilience.TryGetValue(estate, out float resilient))
+            {
+                resilient = LotManager._.estateData[estate].securityResilience;
+                s.Resilience[estate] = resilient;
+            }
+
+            bool home = lu.rci == RCI.R;
+            int[] subs = lu.data.serviceSubTo;
+            int police = SubOf(subs, ServiceType.Police);
+            LotUnit policeLot = ServiceLotOf(lots, police, ServiceType.Police);
+            float population = s.Population;
+            return new CrimeInput
+            {
+                LotIndex = i,
+                X = lu.data.center.x,
+                Y = lu.data.center.y,
+                Z = lu.data.center.z,
+                Radius = BuildingData.LotRadius(lu.data.xSize, lu.data.zSize),
+                Occupants = lu.data.residents + lu.data.jobs,
+                IsHome = home,
+                Estate = estate,
+                Resilience = resilient,
+                Education = lu.data.education,
+                EducationTarget = lu.realtime.educationTarget,
+                PoliceLot = policeLot != null ? police : -1,
+                PoliceQuality = policeLot != null ? policeLot.realtime.serviceQuality : 0f,
+                PoliceUsage = UsageOf(policeLot),
+                PoliceUtilization = policeLot != null ? policeLot.GetServiceUtilization() : 100f,
+                PoliceBudget = policeLot != null ? policeLot.data.budget : 100f,
+                PoliceFunding = policeLot != null ? FundingOf(policeLot) : 100f,
+                Security = lu.realtime.security,
+                Elementary = home ? SchoolOf(lots, subs, ServiceType.Elementary, lu.realtime.commuteElementary, population) : new SchoolLink(-1, 0f, 0f, 0f),
+                HighSchool = home ? SchoolOf(lots, subs, ServiceType.HighSchool, lu.realtime.commuteHighSchool, population) : new SchoolLink(-1, 0f, 0f, 0f),
+                University = home ? SchoolOf(lots, subs, ServiceType.University, 0f, population) : new SchoolLink(-1, 0f, 0f, 0f),
+            };
+        }
+
+        /// <summary>
+        /// After the sweep: the lot of each alert icon (found in the grid, within 30 m), the labour market from the sweep's counters,
+        /// and the numbers of the lots with a land value, parking or workers alert. Reads only. Each part has its own error message.
+        /// </summary>
+        public void FinishAlerts(LotSweep s)
+        {
+            if ((s.Parts & SweepParts.City) == 0)
+            {
+                return;
+            }
+
+            // Spots
+            List<AlertSpot> spots = new();
+            AlertReadError = s.AlertListError;
+            try
+            {
+                LotUnit[] lots = s.Lots;
+                for (int n = 0; n < s.AlertCopy.Count; n++)
+                {
+                    (UnityEngine.Vector3 position, Alert alert) = s.AlertCopy[n];
+                    int best = -1;
+                    float bestDistance = AlertLotRadius * AlertLotRadius;
+                    (int cx, int cz) = AlertKey(position.x, position.z);
+                    for (int dx = -1; dx <= 1; dx++)
+                    {
+                        for (int dz = -1; dz <= 1; dz++)
+                        {
+                            if (!s.Grid.TryGetValue((cx + dx, cz + dz), out List<int> cell))
+                            {
+                                continue;
+                            }
+
+                            for (int c = 0; c < cell.Count; c++)
+                            {
+                                int index = cell[c];
+                                LotUnit candidate = lots[index];
+                                if (candidate == null || candidate.data == null)
+                                {
+                                    continue;
+                                }
+
+                                float ex = candidate.data.center.x - position.x;
+                                float ez = candidate.data.center.z - position.z;
+                                float d = (ex * ex) + (ez * ez);
+                                if (d < bestDistance)
+                                {
+                                    bestDistance = d;
+                                    best = index;
+                                }
+                            }
+                        }
+                    }
+                    spots.Add(new AlertSpot((GameAlert)(int)alert, best, position.x, position.y, position.z));
+                }
+            }
+            catch (System.Exception e)
+            {
+                AlertReadError = "alerts: " + e.GetType().Name + ": " + e.Message;
+                spots.Clear();
+            }
+            s.Spots = spots;
+            alertSpots = spots;
+
+            // Jobs
+            s.Jobs = BuildJobs(s);
+
+            // Numbers of the lots with an alert about land value, parking or workers.
+            List<AlertLot> alertLots = new();
+            try
+            {
+                LotUnit[] lots = s.Lots;
+                HashSet<int> done = new();
+                foreach (AlertSpot spot in spots)
+                {
+                    if (spot.LotIndex < 0 || !done.Add(spot.LotIndex)
+                        || spot.Alert is not (GameAlert.LandValue or GameAlert.Parking or GameAlert.NoWorkforce or GameAlert.NoWorkforceWarning))
+                    {
+                        continue;
+                    }
+
+                    LotUnit lu = lots[spot.LotIndex];
+                    if (lu == null || lu.data == null)
+                    {
+                        continue;
+                    }
+
+                    alertLots.Add(new AlertLot
+                    {
+                        LotIndex = spot.LotIndex,
+                        LandValue = lu.realtime.landValue,
+                        Needed = Economy.LandValueNeeded((EstateType)lu.data.estate, lu.data.floorsReal),
+                        Security = lu.realtime.security,
+                        Air = lu.realtime.airQuality,
+                        Road = LotUtils.GetLotRoadValueScore(lu.data),
+                        Parking = lu.realtime.parking,
+                        CarShare = lu.realtime.carShare <= 1.5f ? lu.realtime.carShare * 100f : lu.realtime.carShare,
+                        Jobs = lu.data.jobs,
+                        Workers = lu.data.workers,
+                    });
+                }
+            }
+            catch (System.Exception e)
+            {
+                AlertReadError = "lots of alerts: " + e.GetType().Name + ": " + e.Message;
+                alertLots.Clear();
+            }
+            s.AlertLots = alertLots;
+        }
+
+        /// <summary>The labour market: the unemployed, the free jobs of businesses, the demand and tax of the six sectors and the people of the three classes. Null on any error.</summary>
+        private JobsSnapshot BuildJobs(LotSweep s)
+        {
+            try
+            {
+                World world = World._;
+                if (s.Count == 0 || world == null || world.estateManager == null)
+                {
+                    return null;
+                }
+
+                if (s.JobsError != null)
+                {
+                    AlertReadError = "jobs: " + s.JobsError;
+                    return null;
+                }
+
+                EstateManager estates = world.estateManager;
+                List<SectorJobs> list = new();
+                for (int k = 0; k < Sectors.Length; k++)
+                {
+                    Estate data = estates.Get(Sectors[k]);
+                    list.Add(new SectorJobs(k, data.demand, data.taxRate, s.SectorJobs[k]));
+                }
+
+                int workforce = (int)world.activeWorkforce;
+                int jobless = (int)world.unemployedWorkforce;
+                float demand = estates.Get(EstateType.LC).demand + estates.Get(EstateType.MC).demand + estates.Get(EstateType.UC).demand;
+                return new JobsSnapshot
+                {
+                    Workforce = workforce,
+                    Jobless = jobless,
+                    Rate = workforce > 0 ? 100f * jobless / workforce : 0f,
+                    FreeBusinessJobs = s.FreeJobs,
+                    Sectors = list,
+                    ResidentialDemand = (int)demand,
+                    LC = s.Low,
+                    MC = s.Middle,
+                    UC = s.Upper,
+                };
+            }
+            catch (System.Exception e)
+            {
+                AlertReadError = "jobs: " + e.GetType().Name + ": " + e.Message;
+                return null;
+            }
+        }
+
+        /// <summary>The city from the singletons of the game and the counters of a finished sweep that had <see cref="SweepParts.City"/>.</summary>
+        public CityState BuildCity(LotSweep s, CityOverview overview)
+        {
+            MainInterface ui = MainInterface._;
+            TrafficManager traffic = TrafficManager._;
+            return new CityState
+            {
+                IsBankrupt = Budget._ != null && Budget._.IsBankrupt(),
+                HasFireBuildings = s.HasFire,
+                Population = World._ != null ? World._.population : (int?)null,
+                PopulationChange30 = PopulationChange(),
+                MonthlyCashFlow = Budget._ != null ? (float)Budget._.monthlyCashFlow : (float?)null,
+                PowerLoad = ui != null ? ui.powerLoad : 0f,
+                WaterLoad = ui != null ? ui.waterLoad : 0f,
+                WasteLoad = ui != null ? ui.wasteLoad : 0f,
+                LinesBusesNeeded = traffic != null ? traffic.linesBusesNeeded : 0,
+                DepotBuses = traffic != null ? traffic.depotBuses : 0,
+                Nature = NatureSummary.Of(s.Nature),
+                Homes = s.Homes,
+                GameAlerts = ui != null && ui.alertCounts != null ? (int[])ui.alertCounts.Clone() : new int[0],
+                NetworkUse = ReadNetworkUse(),
+                ResidentialLots = s.ResidentialLots,
+                Crime = s.Crime,
+                CrimeClasses = s.CrimeClasses,
+                AlertSpots = s.Spots,
+                Jobs = s.Jobs,
+                AlertLots = s.AlertLots,
+                Overview = overview,
+                Parks = s.Parks,
+            };
+        }
+
+        /// <summary>One whole sweep with no time limit, for the synchronous readers.</summary>
+        private LotSweep SweepAll(SweepParts parts)
+        {
+            LotSweep s = BeginSweep(parts);
+            System.Diagnostics.Stopwatch clock = System.Diagnostics.Stopwatch.StartNew();
+            while (!Sweep(s, clock, double.MaxValue))
+            {
+            }
+            while (!CrimeStep(s, clock, double.MaxValue))
+            {
+            }
+            FinishAlerts(s);
+            return s;
+        }
+
+        /// <summary>The city and its lots, read at once (all the frames of a <see cref="ScanJob"/> in one call).</summary>
+        public CityState ReadCity()
+        {
+            LotSweep s = SweepAll(SweepParts.City);
+            return BuildCity(s, CityOverviewReader.Read());
+        }
+
+        /// <summary>Copies every service lot. Uses the same filter as the game's own building inspector.</summary>
+        public IReadOnlyList<BuildingSnapshot> ReadBuildings()
+        {
+            return SweepAll(SweepParts.Buildings).Buildings;
+        }
+
+        /// <summary>
+        /// Copies the service needs of every residential and business lot that is built or upgrading.
+        /// Lots without any need are skipped. A new list each call.
+        /// </summary>
+        public IReadOnlyList<LotNeedSnapshot> ReadLotNeeds()
+        {
+            return SweepAll(SweepParts.Needs).Needs;
+        }
+    }
+}

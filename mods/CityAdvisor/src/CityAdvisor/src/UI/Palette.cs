@@ -1,3 +1,4 @@
+using System;
 using CityAdvisor.src.Core.Analysis;
 using CityAdvisor.src.Core.Domain;
 using CityAdvisor.src.Game;
@@ -15,29 +16,72 @@ namespace CityAdvisor.src.UI
         public static readonly Color DarkOutline = new(0.02f, 0.06f, 0.06f, 1f);
         public static readonly Color Pill = new(0.04f, 0.12f, 0.12f, 0.92f);
 
-        // Panel surfaces
-        public static readonly Color Sheet = Hex("#E6EFEA");
-        public static readonly Color ListBackground = Hex("#D5E3DD");
-        public static readonly Color RowBackground = Hex("#F7FAF7");
-        public static readonly Color SelectedRow = Hex("#CDE7E1");
-        public static readonly Color ButtonBackground = Hex("#BFDAD3");
-        public static readonly Color ActiveButton = Hex("#23686A");
-        public static readonly Color Track = Hex("#B9CBC5");
+        /// <summary>The look of the panel windows. Change it with <see cref="SetTheme"/>; open windows must be rebuilt by the host.</summary>
+        public static UiTheme Theme { get; private set; } = UiTheme.Light;
 
-        // Panel text. All of them are readable on the light surfaces above.
-        // Window title bar: teal with light text (contrast about 5.4 : 1).
-        public static readonly Color Header = Hex("#2E6F6A");
-        public static readonly Color HeaderInk = Hex("#F3ECD9");
-        public static readonly Color Ink = Hex("#16343A");
-        public static readonly Color InkOnActive = Hex("#FFFFFF");
-        public static readonly Color InkMuted = Hex("#3E5653");   // At least 4.5 : 1, also on a chosen category card
-        public static readonly Color InkRed = Hex("#A8231B");
-        public static readonly Color InkAmber = Hex("#7A4A00");
-        public static readonly Color InkGreen = Hex("#1B6135");
-        public static readonly Color InkBlue = Hex("#1C568F");
-        public static readonly Color InkWatch = Hex("#7A6200");   // Text of "watch" on the light panel (dark yellow)
+        /// <summary>Raised after the theme changed, so the host can rebuild the open windows.</summary>
+        public static event Action ThemeChanged;
+
+        public static void SetTheme(UiTheme theme)
+        {
+            if (theme == Theme)
+            {
+                return;
+            }
+
+            Theme = theme;
+            ThemeChanged?.Invoke();
+        }
+
+        public static bool IsDark => Theme == UiTheme.Dark;
+
+        private static readonly Color[][] Cache = new Color[2][];
+
+        /// <summary>Colour of a panel role in the active theme. Hex values live in the pure ThemeColors table.</summary>
+        public static Color Of(ColorRole role)
+        {
+            int t = (int)Theme;
+            Color[] row = Cache[t] ??= new Color[Enum.GetValues(typeof(ColorRole)).Length];
+            int i = (int)role;
+            if (row[i].a == 0f)
+            {
+                row[i] = Hex(ThemeColors.Hex(Theme, role));
+            }
+
+            return row[i];
+        }
+
+        // Panel surfaces
+        public static Color Sheet => Of(ColorRole.Sheet);
+        public static Color ListBackground => Of(ColorRole.ListBackground);
+        public static Color RowBackground => Of(ColorRole.RowBackground);
+        public static Color SelectedRow => Of(ColorRole.SelectedRow);
+        public static Color ButtonBackground => Of(ColorRole.ButtonBackground);
+        public static Color ActiveButton => Of(ColorRole.ActiveButton);
+        public static Color Track => Of(ColorRole.Track);
+
+        // Panel text. Every ink reads (4.5 : 1 or more) on the surfaces of its theme; see ThemeColors and its tests.
+        public static Color Header => Of(ColorRole.Header);
+        public static Color HeaderInk => Of(ColorRole.HeaderInk);
+        public static Color Ink => Of(ColorRole.Ink);
+        public static Color InkOnActive => Of(ColorRole.InkOnActive);
+        public static Color InkMuted => Of(ColorRole.InkMuted);
+
+        /// <summary>The ink of the small second lines of a category card (7 : 1 on every card, see ThemeColors.CardMutedHex).</summary>
+        public static Color CardMuted => Hex(ThemeColors.CardMutedHex(Theme));
+        public static Color InkRed => Of(ColorRole.InkRed);
+        public static Color InkAmber => Of(ColorRole.InkAmber);
+        public static Color InkGreen => Of(ColorRole.InkGreen);
+        public static Color InkBlue => Of(ColorRole.InkBlue);
+        public static Color InkWatch => Of(ColorRole.InkWatch);
 
         // SPEC v8.3 level chips: Ok green, Watch yellow, Warning orange, Critical red.
+        /// <summary>Numbered pin of a suggested bus stop on the map.</summary>
+        public static readonly Color StopPin = Hex("#1565C0");
+
+        /// <summary>Pin "J" of a job area (bus advice): violet, so it is never taken for a stop.</summary>
+        public static readonly Color JobPin = Hex("#6A1B9A");
+
         public static readonly Color ChipOk = Hex("#1B6135");
         public static readonly Color ChipWatch = Hex("#E6C34A");
         public static readonly Color ChipWarning = Hex("#E8892B");
@@ -48,6 +92,9 @@ namespace CityAdvisor.src.UI
 
         /// <summary>The ring around a badge.</summary>
         public static readonly Color BadgeRing = Hex("#FFFFFF");
+
+        /// <summary>A thin dark line outside the white ring: the badge stands out on a light panel and on a dark one.</summary>
+        public static readonly Color BadgeOuter = Hex("#1B1B1B");
 
         /// <summary>Chip colour of a level, and the colour of its text (dark on yellow and orange).</summary>
         public static Color ChipOf(Severity level)
@@ -64,6 +111,12 @@ namespace CityAdvisor.src.UI
         public static Color ChipInkOf(Severity level)
         {
             return level is Severity.Watch or Severity.Warning ? Hex("#1E1A0E") : InkOnActive;
+        }
+
+        /// <summary>The ink (dark or white) that reads best on a fill: chips, disabled buttons.</summary>
+        public static Color InkOn(Color fill)
+        {
+            return Hex(ThemeColors.InkFor("#" + ColorUtility.ToHtmlStringRGB(fill)));
         }
 
         // Map markers
@@ -124,29 +177,19 @@ namespace CityAdvisor.src.UI
         /// <summary>Pastel card background of a category. The active card has a stronger tint.</summary>
         public static Color CardTint(Category category, bool active)
         {
-            return Color.Lerp(Color.white, ForCategory(category), active ? 0.42f : 0.22f);
+            // The mix is cut when a bright category colour would make an ink of the panel unreadable (ThemeColors, 4.5 : 1).
+            return Hex(ThemeColors.CategoryCardTint(Theme, "#" + ColorUtility.ToHtmlStringRGB(ForCategory(category)), active));
         }
 
         /// <summary>Darker version of the category colour, for icons on the light cards.</summary>
         public static Color IconTint(Category category)
         {
-            return Color.Lerp(ForCategory(category), Ink, 0.55f);
+            return IsDark ? Color.Lerp(ForCategory(category), Color.white, 0.25f) : Color.Lerp(ForCategory(category), Ink, 0.55f);
         }
 
         private static Color FallbackFor(Category category)
         {
-            return category switch
-            {
-                Category.Education => Hex("#5b9cff"),
-                Category.Health => Hex("#ff7eb6"),
-                Category.Security => Hex("#9b9bff"),
-                Category.Energy => Hex("#ffd84a"),
-                Category.Water => Hex("#38e1ef"),
-                Category.Waste => Hex("#c49a6c"),
-                Category.Nature => Hex("#6fdc6a"),
-                Category.Transport => Hex("#ff9a3c"),
-                _ => Color.white,
-            };
+            return Hex(ThemeColors.FallbackHex(category));
         }
 
         /// <summary>Colour of a usage band on the map: the game's own status colours.</summary>
@@ -209,7 +252,7 @@ namespace CityAdvisor.src.UI
         }
 
         /// <summary>Body ink of the header counts (SPEC v8.5): #2B2B2B.</summary>
-        public static readonly Color HeaderBody = Hex("#2B2B2B");
+        public static Color HeaderBody => Of(ColorRole.HeaderBody);
 
         /// <summary>A header count in its level colour, kept near the body ink: 35 % level + 65 % #2B2B2B.</summary>
         public static Color HeaderTint(Color level)

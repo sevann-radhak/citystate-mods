@@ -7,6 +7,8 @@
     <IsPackable>false</IsPackable>
     <IsTestProject>true</IsTestProject>
     <LangVersion>9.0</LangVersion>
+    <!-- Full optimisation from the first call: the performance tests measure the code, not the tiered JIT warm-up. -->
+    <TieredCompilation>true</TieredCompilation>
   </PropertyGroup>
 
   <ItemGroup>

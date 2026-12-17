@@ -217,7 +217,13 @@ namespace CityAdvisor.src.Game
             try
             {
                 MainInterface ui = MainInterface._;
-                return ui != null && ui.loadingParent != null && ui.loadingParent.activeSelf;
+                if (ui != null && ui.loadingParent != null && ui.loadingParent.activeSelf)
+                {
+                    return true;
+                }
+
+                // The game draws its loading background while this counter runs (a new city, a load, the city closing).
+                return MainInterface.loadingTime >= 0f;
             }
             catch (Exception)
             {

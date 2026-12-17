@@ -100,29 +100,42 @@ namespace CityAdvisor.src.Core.Outcomes
         public IReadOnlyList<HomeAtRisk> Homes
         {
             get => homes;
-            init { homes = value ?? Array.Empty<HomeAtRisk>(); level = null; worst = null; }
+            init
+            {
+                // The level and the worst homes are worked out here, once: reading them later from two threads would race.
+                homes = value ?? Array.Empty<HomeAtRisk>();
+                Severity top = Severity.Ok;
+                for (int i = 0; i < homes.Count; i++)
+                {
+                    if (homes[i].Level > top)
+                    {
+                        top = homes[i].Level;
+                    }
+                }
+
+                List<HomeAtRisk> worstHomes = new();
+                if (homes.Count > 0)
+                {
+                    for (int i = 0; i < homes.Count; i++)
+                    {
+                        if (homes[i].Level == top)
+                        {
+                            worstHomes.Add(homes[i]);
+                        }
+                    }
+                }
+                Level = homes.Count == 0 ? Severity.Ok : top;
+                Worst = worstHomes;
+            }
         }
 
         private readonly IReadOnlyList<HomeAtRisk> homes = Array.Empty<HomeAtRisk>();
-        private Severity? level;
-        private IReadOnlyList<HomeAtRisk> worst;
 
-        /// <summary>The worst level of the homes. Ok when none is at risk. Computed once (Homes does not change).</summary>
-        public Severity Level => level ??= homes.Count == 0 ? Severity.Ok : homes.Max(h => h.Level);
+        /// <summary>The worst level of the homes. Ok when none is at risk.</summary>
+        public Severity Level { get; private set; } = Severity.Ok;
 
-        /// <summary>The homes of the worst level. Computed once: O(H), not O(H²).</summary>
-        public IReadOnlyList<HomeAtRisk> Worst
-        {
-            get
-            {
-                if (worst == null)
-                {
-                    Severity top = Level;
-                    worst = homes.Where(h => h.Level == top).ToList();
-                }
-                return worst;
-            }
-        }
+        /// <summary>The homes of the worst level.</summary>
+        public IReadOnlyList<HomeAtRisk> Worst { get; private set; } = Array.Empty<HomeAtRisk>();
 
         /// <summary>The causes of the worst homes, most points first, without the causes that take nothing.</summary>
         public IReadOnlyList<CausePoints> Causes { get; init; } = Array.Empty<CausePoints>();

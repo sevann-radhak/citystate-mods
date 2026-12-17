@@ -73,6 +73,106 @@ namespace CityAdvisor.src.UI
         private RectTransform focusLabel;
         private TMPro.TextMeshProUGUI focusLabelText;
 
+        // Suggested bus stops: a numbered blue pin per stop, and a violet pin "J" per job area (bus advice, "Show homes and stops").
+        private sealed class StopPin
+        {
+            public RectTransform Root;
+            public TMPro.TextMeshProUGUI Number;
+            public Image Disc;
+            public Vector3 At;
+        }
+        private readonly List<StopPin> stopPool = new();
+        private int stopCount;
+        private string stopKey;
+
+        /// <summary>
+        /// Pins of the stop proposals: a blue pin with the number of its proposal on each suggested stop, and a violet pin with the label
+        /// of the job area ("J", "J1") on each job area. Null or empty clears them.
+        /// </summary>
+        public void SetStopPins(IReadOnlyList<(Vector3 At, string Label, bool Job)> places)
+        {
+            if (host == null)
+            {
+                return;
+            }
+
+            int count = places == null ? 0 : places.Count;
+            var key = new System.Text.StringBuilder(count + ":");
+            for (int i = 0; i < count; i++)
+            {
+                _ = key.Append('|').Append(Mathf.RoundToInt(places[i].At.x)).Append(',').Append(Mathf.RoundToInt(places[i].At.z))
+                    .Append(places[i].Label).Append(places[i].Job ? "j" : "s");
+            }
+            if (key.ToString() == stopKey)
+            {
+                return;
+            }
+
+            stopKey = key.ToString();
+            stopCount = count;
+            for (int i = 0; i < count; i++)
+            {
+                if (i >= stopPool.Count)
+                {
+                    stopPool.Add(NewStopPin());
+                }
+                stopPool[i].At = places[i].At;
+                stopPool[i].Number.text = places[i].Label;
+                stopPool[i].Number.fontSize = places[i].Label.Length > 1 ? 38f : 48f;
+                stopPool[i].Disc.color = places[i].Job ? Palette.JobPin : Palette.StopPin;
+            }
+            for (int i = count; i < stopPool.Count; i++)
+            {
+                stopPool[i].Root.gameObject.SetActive(false);
+            }
+        }
+
+        /// <summary>Raised when the stop pins are cleared: the host clears the guide lines that go with them.</summary>
+        public event Action StopPinsCleared;
+
+        public void ClearStopPins()
+        {
+            SetStopPins(null);
+            StopPinsCleared?.Invoke();
+        }
+
+        private StopPin NewStopPin()
+        {
+            GameObject go = new("CA Stop Pin", typeof(RectTransform));
+            go.transform.SetParent(canvasRect, false);
+            go.transform.SetAsFirstSibling();
+            var pin = new StopPin { Root = (RectTransform)go.transform };
+            Center(pin.Root, 0f, 0f, 84f, 84f);
+            _ = Img(pin.Root, UiSprites.Disc, Color.white, 84f, 84f);
+            pin.Disc = Img(pin.Root, UiSprites.Disc, Palette.StopPin, 72f, 72f);
+            pin.Number = MarkerText(pin.Root, 0f, 0f, 72f, 72f, 48, TMPro.TextAlignmentOptions.Center);
+            pin.Number.fontStyle = TMPro.FontStyles.Bold;
+            go.SetActive(false);
+            return pin;
+        }
+
+        private void ProjectStopPins(Camera cam, Rect rect, Rect? under)
+        {
+            for (int i = 0; i < stopCount; i++)
+            {
+                StopPin pin = stopPool[i];
+                Vector3 screen = cam.WorldToScreenPoint(pin.At);
+                Vector2 local = default;
+                bool visible = screen.z > 0f && ToCanvas(screen, out local) && InsideCanvas(local, rect)
+                    && !(under.HasValue && Covered(local, under.Value));
+                if (pin.Root.gameObject.activeSelf != visible)
+                {
+                    pin.Root.gameObject.SetActive(visible);
+                }
+                if (visible)
+                {
+                    pin.Root.anchoredPosition = local;
+                    float scale = Mathf.Lerp(1f, 0.7f, Mathf.InverseLerp(300f, 3000f, screen.z));
+                    pin.Root.localScale = new Vector3(scale, scale, 1f);
+                }
+            }
+        }
+
         /// <summary>Tooltip text of a marker (hover). Null = no tooltip.</summary>
         public Func<BuildingReport, string> TooltipOf { get; set; }
 
@@ -101,6 +201,7 @@ namespace CityAdvisor.src.UI
             canvasRect = (RectTransform)host.transform;
             planHost = NewCanvas("City Advisor Plan Pin", false);
             planRect = (RectTransform)planHost.transform;
+            ApplyHidden();   // Made while the loading screen or the tour is up: starts hidden
             font = SGModUIResources._?.label.font;
             CreateSuggestion();
             CreateHover();
@@ -128,8 +229,9 @@ namespace CityAdvisor.src.UI
             }
             CanvasScaler scaler = go.GetComponent<CanvasScaler>();
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-            scaler.referenceResolution = new Vector2(3840f, 2160f);
+            scaler.referenceResolution = new Vector2(3840f, 2160f);   // The first values, until the game's scaler is read (U-03)
             scaler.matchWidthOrHeight = 0.5f;
+            GameCanvas.Follow(scaler);
             return go;
         }
 
@@ -326,6 +428,7 @@ namespace CityAdvisor.src.UI
         public void ClearFocus()
         {
             SetFocus(null, null);
+            ClearStopPins();
         }
 
         /// <summary>Number of focused homes now.</summary>
@@ -409,11 +512,16 @@ namespace CityAdvisor.src.UI
 
             host = null;
             planHost = null;
+            requestedHidden = false;
+            requestedPlanHidden = false;
             pool.Clear();
             activeCount = 0;
             focusPool.Clear();
             focusCount = 0;
             focusKey = null;
+            stopPool.Clear();
+            stopCount = 0;
+            stopKey = null;
         }
 
         /// <summary>
@@ -461,14 +569,50 @@ namespace CityAdvisor.src.UI
         /// <summary>Hides the whole marker layer (a game tool or menu is open). The markers keep their state.</summary>
         public void SetHidden(bool hidden)
         {
-            host?.SetActive(!hidden);
+            requestedHidden = hidden;
+            ApplyHidden();
         }
 
         /// <summary>Hides or shows the plan pin on its own canvas (it stays while a game build tool is open).</summary>
         public void SetPlanHidden(bool hidden)
         {
-            planHost?.SetActive(!hidden);
+            requestedPlanHidden = hidden;
+            ApplyHidden();
         }
+
+        private bool requestedHidden;
+        private bool requestedPlanHidden;
+        private bool forceHidden;
+
+        /// <summary>
+        /// The welcome tour, the news window or the loading screen is up: the markers and the plan pin stay hidden whatever
+        /// else asks to show them (a key, a tool closing). Set to false and the last request counts again.
+        /// </summary>
+        public bool ForceHidden
+        {
+            get => forceHidden;
+            set
+            {
+                forceHidden = value;
+                ApplyHidden();
+            }
+        }
+
+        private void ApplyHidden()
+        {
+            bool markersOn = !requestedHidden && !forceHidden;
+            if (host != null && host.activeSelf != markersOn)
+            {
+                host.SetActive(markersOn);
+            }
+            bool pinOn = !requestedPlanHidden && !forceHidden;
+            if (planHost != null && planHost.activeSelf != pinOn)
+            {
+                planHost.SetActive(pinOn);
+            }
+        }
+
+        private readonly Vector3[] panelCorners = new Vector3[4];   // Reused by every frame (P-03)
 
         /// <summary>The panel's rectangle in canvas space, or null when no panel is open.</summary>
         internal Rect? PanelArea(RectTransform panel)
@@ -478,7 +622,7 @@ namespace CityAdvisor.src.UI
                 return null;
             }
 
-            Vector3[] corners = new Vector3[4];
+            Vector3[] corners = panelCorners;
             panel.GetWorldCorners(corners);
             float minX = float.MaxValue, minY = float.MaxValue, maxX = float.MinValue, maxY = float.MinValue;
             foreach (Vector3 corner in corners)
@@ -509,6 +653,9 @@ namespace CityAdvisor.src.UI
                 return;
             }
 
+            // U-03: the canvases follow the game's UI scale (its scaler changes with the player's UI scale setting).
+            GameCanvas.Follow(host.GetComponent<CanvasScaler>());
+            GameCanvas.Follow(planHost != null ? planHost.GetComponent<CanvasScaler>() : null);
             bool hostOn = host.activeInHierarchy;
             Rect rect = canvasRect.rect;
             Rect? under = hostOn ? PanelArea(panel) : null;
@@ -516,6 +663,7 @@ namespace CityAdvisor.src.UI
             if (hostOn)
             {
                 ProjectFocus(cam, rect, under, phase);
+                ProjectStopPins(cam, rect, under);
             }
 
             if (suggestOn && planHost != null && planHost.activeInHierarchy)

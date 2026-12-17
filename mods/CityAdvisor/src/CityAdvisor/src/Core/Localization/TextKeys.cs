@@ -270,6 +270,10 @@ namespace CityAdvisor.src.Core.Localization
         public const string ActionShowHomes = Prefix + "action.showHomes";
         public const string ActionGoHome = Prefix + "action.goHome";
         public const string ActionShowHomesTooltip = Prefix + "action.showHomesTooltip";
+        public const string ActionShowLine = Prefix + "action.showLine";
+        public const string ActionShowStreets = Prefix + "action.showStreets";
+        public const string ActionGoStop = Prefix + "action.goStop";
+        public const string ActionShowHomesStops = Prefix + "action.showHomesStops";
         public const string MapAffectedHome = Prefix + "map.affectedHome";
         public const string ConfigResetIcon = Prefix + "config.resetIcon";
         public const string ConfigResetAll = Prefix + "config.resetAll";
@@ -278,7 +282,7 @@ namespace CityAdvisor.src.Core.Localization
         public const string ConfigResetNo = Prefix + "config.resetNo";
         public const string ConfigTooltip = Prefix + "config.tooltip";
 
-        // Welcome tour (SPEC welcome-tour): window texts and the five steps
+        // Welcome tour (SPEC welcome-tour): window texts and the eight steps
         public const string WelcomeTitle = Prefix + "welcome.title";
         public const string WelcomeStep = Prefix + "welcome.step";
         public const string WelcomeNext = Prefix + "welcome.next";
@@ -287,14 +291,20 @@ namespace CityAdvisor.src.Core.Localization
         public const string WelcomeDone = Prefix + "welcome.done";
         public const string WelcomeStep1Title = Prefix + "welcome.s1.title";
         public const string WelcomeStep2Title = Prefix + "welcome.s2.title";
-        public const string WelcomeStep3Title = Prefix + "welcome.s3.title";
         public const string WelcomeStep4Title = Prefix + "welcome.s4.title";
         public const string WelcomeStep5Title = Prefix + "welcome.s5.title";
+        public const string WelcomeStep6Title = Prefix + "welcome.s6.title";
         public const string WelcomeStep1Body = Prefix + "welcome.s1.body";
         public const string WelcomeStep2Body = Prefix + "welcome.s2.body";
-        public const string WelcomeStep3Body = Prefix + "welcome.s3.body";
         public const string WelcomeStep4Body = Prefix + "welcome.s4.body";
         public const string WelcomeStep5Body = Prefix + "welcome.s5.body";
+        public const string WelcomeStep6Body = Prefix + "welcome.s6.body";
+        public const string WelcomeStep8Title = Prefix + "welcome.s8.title";
+        public const string WelcomeStep8Body = Prefix + "welcome.s8.body";
+        public const string WelcomeStep3Title = Prefix + "welcome.s3.title";
+        public const string WelcomeStep3Body = Prefix + "welcome.s3.body";
+        public const string WelcomeStep7Title = Prefix + "welcome.s7.title";
+        public const string WelcomeStep7Body = Prefix + "welcome.s7.body";
         public const string ConfigShowTour = Prefix + "config.showTour";
 
         // Release 1.1.0: capacity bands, the City tab, finances and the payment check
@@ -330,6 +340,7 @@ namespace CityAdvisor.src.Core.Localization
         public const string CityPulseFix = Prefix + "city.pulse.fix";
         public const string CityPulseParts = Prefix + "city.pulse.parts";
         public const string DetailArea = Prefix + "detail.area";
+        public const string DetailBudget = Prefix + "detail.budget";
         public const string HelpLegend = Prefix + "help.legend";
         public const string HelpCityVerdict = Prefix + "help.city.verdict";
         public const string HelpCityCash = Prefix + "help.city.cash";
@@ -454,5 +465,26 @@ namespace CityAdvisor.src.Core.Localization
         public const string ContractMenus = Prefix + "contract.menus";
         public const string CoachDoThis = Prefix + "coach.doThis";
         public const string CoachWhy = Prefix + "coach.why";
+
+        // Release 1.2.1: what is new, theme, NEW chip
+        public const string PanelAndMore = Prefix + "panel.andMore";
+        public const string WhatsNewTitle = Prefix + "whatsnew.title";
+        public const string WhatsNewShow = Prefix + "whatsnew.show";
+        public const string WhatsNewTry = Prefix + "whatsnew.try";
+        public const string WhatsNewClose = Prefix + "whatsnew.close";
+        public const string WhatsNewV121BusTitle = Prefix + "whatsnew.v121.bus.title";
+        public const string WhatsNewV121BusBody = Prefix + "whatsnew.v121.bus.body";
+        public const string WhatsNewV121ThemeTitle = Prefix + "whatsnew.v121.theme.title";
+        public const string WhatsNewV121ThemeBody = Prefix + "whatsnew.v121.theme.body";
+        public const string WhatsNewV121SpeedTitle = Prefix + "whatsnew.v121.speed.title";
+        public const string WhatsNewV121SpeedBody = Prefix + "whatsnew.v121.speed.body";
+        public const string WhatsNewV120Title = Prefix + "whatsnew.v120.title";
+        public const string WhatsNewV120Body = Prefix + "whatsnew.v120.body";
+        public const string WhatsNewV110Title = Prefix + "whatsnew.v110.title";
+        public const string WhatsNewV110Body = Prefix + "whatsnew.v110.body";
+        public const string ConfigTheme = Prefix + "config.theme";
+        public const string ConfigThemeLight = Prefix + "config.themeLight";
+        public const string ConfigThemeDark = Prefix + "config.themeDark";
+        public const string NewChip = Prefix + "new.chip";
     }
 }

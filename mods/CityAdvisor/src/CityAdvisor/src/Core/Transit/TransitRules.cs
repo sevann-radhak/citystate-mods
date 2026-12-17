@@ -29,13 +29,36 @@ namespace CityAdvisor.src.Core.Transit
 
         private readonly Dictionary<int, int> emptyScans = new();
 
-        /// <summary>Called once per scan. Lines without numbers give no advice.</summary>
+        /// <summary>Called once per scan. Lines without numbers give no advice. Keeps the counts between calls.</summary>
         public IReadOnlyList<Advice> Evaluate(IReadOnlyList<TransitLine> lines)
         {
-            List<Advice> result = new();
-            Dictionary<int, int> next = new();
-            foreach (TransitLine line in lines ?? new TransitLine[0])
+            IReadOnlyList<Advice> result = Evaluate(lines, emptyScans, out Dictionary<int, int> next);
+            emptyScans.Clear();
+            foreach (KeyValuePair<int, int> pair in next)
             {
+                emptyScans[pair.Key] = pair.Value;
+            }
+            return result;
+        }
+
+        /// <summary>
+        /// The same rules without memory: the scans without riders of the last call come in as <paramref name="previous"/> and the
+        /// new counts go out as <paramref name="next"/> (only lines with no riders are in it). Touches nothing else, so it can run on
+        /// a worker thread.
+        /// </summary>
+        public static IReadOnlyList<Advice> Evaluate(IReadOnlyList<TransitLine> lines, IReadOnlyDictionary<int, int> previous,
+            out Dictionary<int, int> next)
+        {
+            List<Advice> result = new();
+            next = new Dictionary<int, int>();
+            if (lines == null)
+            {
+                return result;
+            }
+
+            for (int i = 0; i < lines.Count; i++)
+            {
+                TransitLine line = lines[i];
                 TransitLineStats s = line.Stats;
                 if (s == null)
                 {
@@ -50,20 +73,18 @@ namespace CityAdvisor.src.Core.Transit
 
                 if (s.Users <= 0)
                 {
-                    _ = emptyScans.TryGetValue(line.Id, out int previous);
-                    next[line.Id] = previous + 1;
-                    if (previous + 1 >= NoRiderScans)
+                    int before = 0;
+                    if (previous != null)
+                    {
+                        _ = previous.TryGetValue(line.Id, out before);
+                    }
+                    next[line.Id] = before + 1;
+                    if (before + 1 >= NoRiderScans)
                     {
                         result.Add(Card(line, "noRiders", Severity.Info, NoRidersTitle, NoRidersCause, NoRidersFix,
                             new object[] { line.Number, s.Stops }));
                     }
                 }
-            }
-
-            emptyScans.Clear();
-            foreach (KeyValuePair<int, int> pair in next)
-            {
-                emptyScans[pair.Key] = pair.Value;
             }
             return result;
         }

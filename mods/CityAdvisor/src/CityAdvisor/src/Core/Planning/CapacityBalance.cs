@@ -1,5 +1,6 @@
 using CityAdvisor.src.Core.Analysis;
 using CityAdvisor.src.Core.Coverage;
+using CityAdvisor.src.Core.Domain;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -65,26 +66,58 @@ namespace CityAdvisor.src.Core.Planning
         public static CapacityBalance Of(CoverageService service, IEnumerable<BuildingReport> buildings,
             IEnumerable<LotNeedSnapshot> lots, ServiceNumbers numbers)
         {
-            List<BuildingReport> all = buildings
-                .Where(b => b.Snapshot.Service == service && !b.Snapshot.IsVacant)
-                .ToList();
-            List<BuildingReport> open = all.Where(b => b.IsOpen).ToList();
-            List<ServiceNeed> needs = lots
-                .Select(l => l.NeedFor(service))
-                .Where(n => n != null && n.Users > 0f)
-                .ToList();
+            // Sums are made in double, as the LINQ Sum of floats does, so the numbers are the same as before.
+            List<BuildingReport> open = new();
+            List<BuildingReport> idle = new();
+            double users = 0, capacity = 0, expected = 0, free = 0;
+            foreach (BuildingReport b in buildings)
+            {
+                BuildingSnapshot s = b.Snapshot;
+                if (s.Service != service || s.IsVacant)
+                {
+                    continue;
+                }
+
+                if (b.IsOpen)
+                {
+                    open.Add(b);
+                    users += s.Users;
+                    capacity += s.Capacity;
+                    expected += s.ExpectedCapacity;
+                    free += Math.Max(0f, s.Capacity - s.Users);
+                }
+                if (!b.IsOpen || s.Capacity <= 0f)
+                {
+                    idle.Add(b);
+                }
+            }
+
+            double demand = 0, uncovered = 0;
+            NeedIndex index = NeedIndex.Of(lots);
+            for (int i = 0; i < index.Count(service); i++)
+            {
+                ServiceNeed need = index.Need(service, i);
+                if (need.Users > 0f)
+                {
+                    demand += need.Users;
+                    if (need.IsUncovered)
+                    {
+                        uncovered += need.Users;
+                    }
+                }
+            }
 
             var balance = new CapacityBalance
             {
                 Service = service,
-                Demand = needs.Sum(n => n.Users),
-                UncoveredDemand = needs.Where(n => n.IsUncovered).Sum(n => n.Users),
-                Users = open.Sum(b => b.Snapshot.Users),
-                Capacity = open.Sum(b => b.Snapshot.Capacity),
-                Expected = open.Sum(b => b.Snapshot.ExpectedCapacity),
-                Free = open.Sum(b => Math.Max(0f, b.Snapshot.Capacity - b.Snapshot.Users)),
+                Demand = (float)demand,
+                UncoveredDemand = (float)uncovered,
+                Users = (float)users,
+                Capacity = (float)capacity,
+                Expected = (float)expected,
+                Free = (float)free,
                 Open = open,
-                Idle = all.Where(b => !b.IsOpen || b.Snapshot.Capacity <= 0f).ToList(),
+                Idle = idle,
             };
             balance.Decide(numbers.BlockCapacity);
             return balance;
@@ -93,7 +126,16 @@ namespace CityAdvisor.src.Core.Planning
         /// <summary>The first verdict that matches wins.</summary>
         private void Decide(float blockCapacity)
         {
-            if (Demand > 0f && !Open.Any(b => b.Snapshot.Capacity > 0f))
+            bool anyCapacity = false;
+            foreach (BuildingReport b in Open)
+            {
+                if (b.Snapshot.Capacity > 0f)
+                {
+                    anyCapacity = true;
+                    break;
+                }
+            }
+            if (Demand > 0f && !anyCapacity)
             {
                 Verdict = BalanceVerdict.NoService;
                 return;
@@ -106,21 +148,46 @@ namespace CityAdvisor.src.Core.Planning
             }
 
             // §6, rule 2: the game needs subscribers for this alert, so a building without users is left out.
-            List<BuildingReport> oversized = Open
-                .Where(b => b.Snapshot.Users > 0f
+            int oversizedCount = 0;
+            foreach (BuildingReport b in Open)
+            {
+                if (b.Snapshot.Users > 0f
                     && GameRules.IsOversized(b.Snapshot.Users, blockCapacity, b.Snapshot.ExpectedCapacity))
-                .ToList();
+                {
+                    oversizedCount++;
+                }
+            }
             bool wholeType = Users < GameRules.ExpensesShare * Expected;
-            if (oversized.Count == 0 && !wholeType)
+            if (oversizedCount == 0 && !wholeType)
             {
                 Verdict = BalanceVerdict.Balanced;
                 return;
             }
 
             Verdict = BalanceVerdict.Oversupply;
-            Oversized = (oversized.Count > 0 ? oversized : Open.Where(b => b.Snapshot.ExpectedCapacity > 0f))
-                .OrderBy(b => b.Snapshot.Users / b.Snapshot.ExpectedCapacity)
-                .First();
+
+            // The least used of the oversized buildings (or of those with capacity): the first one when two are equal.
+            BuildingReport least = null;
+            float leastUsage = 0f;
+            foreach (BuildingReport b in Open)
+            {
+                BuildingSnapshot s = b.Snapshot;
+                bool candidate = oversizedCount > 0
+                    ? s.Users > 0f && GameRules.IsOversized(s.Users, blockCapacity, s.ExpectedCapacity)
+                    : s.ExpectedCapacity > 0f;
+                if (!candidate)
+                {
+                    continue;
+                }
+
+                float usage = s.Users / s.ExpectedCapacity;
+                if (least == null || usage.CompareTo(leastUsage) < 0)
+                {
+                    least = b;
+                    leastUsage = usage;
+                }
+            }
+            Oversized = least ?? throw new InvalidOperationException("No building to name for the oversupply.");
         }
     }
 }

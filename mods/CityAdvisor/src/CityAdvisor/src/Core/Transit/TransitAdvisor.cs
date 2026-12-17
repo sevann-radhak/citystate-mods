@@ -1,0 +1,783 @@
+using CityAdvisor.src.Core.Advising;
+using CityAdvisor.src.Core.Analysis;
+using CityAdvisor.src.Core.Domain;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+namespace CityAdvisor.src.Core.Transit
+{
+    /// <summary>
+    /// Bus line advice, phase A (design 1.2.1, section 5): jammed streets (A1), health of each line (A2), coverage of
+    /// homes and jobs (A3) and the distance between stops (A4). Pure and stateless: the state goes in and out through
+    /// <see cref="TransitAdviceInput.State"/> and <see cref="TransitAdviceResult.State"/>, so it can run on a worker thread.
+    /// The advice only diagnoses. It never says to remove buses.
+    /// </summary>
+    public static class TransitAdvisor
+    {
+        // ---- A1 jammed streets ----
+
+        /// <summary>The congestion of the game is reliable from this pass.</summary>
+        public const int MinCongestionPasses = 20;
+
+        /// <summary>Weight of a new reading in the smoothed flow of a road, per scan.</summary>
+        public const float FlowSmoothing = 0.3f;
+
+        /// <summary>A road shorter than this (m) is not a candidate.</summary>
+        public const float MinRoadMeters = 30f;
+
+        /// <summary>A smoothed flow below this is a jam: Info.</summary>
+        public const float JamInfoFlow = 0.5f;
+
+        /// <summary>A smoothed flow below this is a bad jam: Warning.</summary>
+        public const float JamWarningFlow = 0.35f;
+
+        /// <summary>Streets in the list of the card.</summary>
+        public const int MaxJamRoads = 5;
+
+        /// <summary>A line runs on a road when the road is at most this far (m) from the route.</summary>
+        public const float RoadOnLineMeters = 15f;
+
+        private const int MaxRoadsMatchedToLine = 40;
+
+        // ---- A2 line health ----
+
+        /// <summary>Scans a line must stay unchanged before its cards: the game's numbers need two passes after a change.</summary>
+        public const int StableScans = 2;
+
+        /// <summary>A line needs at least this many buses for the riders card.</summary>
+        public const int MinBusesForRiders = 5;
+
+        /// <summary>Riders per bus below this: Warning.</summary>
+        public const float RidersPerBusWarning = 3f;
+
+        /// <summary>Riders per bus below this: Info.</summary>
+        public const float RidersPerBusInfo = 8f;
+
+        /// <summary>The game's own metres of line per bus (optimalVehicles = length / 357). Shown in the text.</summary>
+        public const float MetersPerBus = 357f;
+
+        /// <summary>Line speed (1 = free) below this: Warning.</summary>
+        public const float LineSpeedWarning = 0.6f;
+
+        /// <summary>Line speed (1 = free) below this: Info.</summary>
+        public const float LineSpeedInfo = 0.8f;
+
+        // ---- A3 coverage ----
+
+        /// <summary>The game's default reach, used when the host gives none.</summary>
+        public const float DefaultReachMeters = 400f;
+
+        /// <summary>The group with no stop needs at least this many residents for a card.</summary>
+        public const int MinClusterResidents = 200;
+
+        /// <summary>The "here" group of the coverage card: the cells with no stop within this many metres of the densest one.</summary>
+        public const float LocalAreaMeters = 1000f;
+
+        /// <summary>Share of all residents with no stop above which the card is a Warning.</summary>
+        public const float UncoveredShareWarning = 0.30f;
+
+        /// <summary>A stop with fewer residents than this and fewer jobs than <see cref="EmptyStopMinJobs"/> in reach is almost unused.</summary>
+        public const int EmptyStopMinResidents = 50;
+
+        public const int EmptyStopMinJobs = 50;
+
+        /// <summary>Most "almost unused" stop cards in one scan.</summary>
+        public const int MaxEmptyStopCards = 3;
+
+        // ---- A4 stop distance ----
+
+        /// <summary>Stops closer than this share of the reach are too close.</summary>
+        public const float CloseReachFactor = 0.5f;
+
+        /// <summary>Stops further than this many reaches are too far apart, when homes or jobs lie between.</summary>
+        public const float FarReachFactor = 2f;
+
+        /// <summary>Residents or jobs at the middle of a long gap (within reach) for the card.</summary>
+        public const int FarGapMinPeople = 100;
+
+        /// <summary>Two stops of a line closer than this (m) along the route are one stop.</summary>
+        public const float SameStopMeters = 3f;
+
+        /// <summary>A stop of the other way is at least this many reaches along the route from the stop, and within reach on the ground.</summary>
+        public const float ReturnArcFactor = 3f;
+
+        /// <summary>A stop projects on the route only when it is at most this far (m) from it.</summary>
+        public const float StopOnRouteMeters = 60f;
+
+        /// <summary>The game's monthly upkeep of one bus stop, before the wage index.</summary>
+        public const float StopMonthlyCost = 40f;
+
+        private const string Domain = "transit|" + nameof(TransitMode.Bus) + "|";
+
+        /// <summary>Id of the "jammed streets" card. The host draws the streets while its place button is on.</summary>
+        public const string JamCardId = Domain + "jam";
+
+        /// <summary>Id of the "homes with no stop" card. The host marks the homes while its place button is on.</summary>
+        public const string CoverageCardId = Domain + "coverage";
+
+        /// <summary>Runs every rule once. Never throws for empty or partial input.</summary>
+        public static TransitAdviceResult Evaluate(TransitAdviceInput input)
+        {
+            input ??= new TransitAdviceInput();
+            IReadOnlyList<RoadSnapshot> roads = input.Roads ?? Array.Empty<RoadSnapshot>();
+            IReadOnlyList<TransitLine> lines = (input.Lines ?? Array.Empty<TransitLine>()).Where(l => l != null).ToList();
+            IReadOnlyList<LotPoint> lots = input.Lots ?? Array.Empty<LotPoint>();
+            TransitAdviceState previous = input.State ?? TransitAdviceState.Empty;
+            float reach = input.ReachMeters > 0f ? input.ReachMeters : DefaultReachMeters;
+            float stopCost = StopMonthlyCost * (input.WageIndex > 0f ? input.WageIndex : 1f);
+
+            List<Advice> cards = new();
+
+            // Line change state first: A2 and A4 wait for settled lines.
+            Dictionary<int, LineMemory> lineState = UpdateLines(lines, previous);
+            HashSet<int> settled = new(lineState.Where(p => p.Value.ScansSinceChange >= StableScans).Select(p => p.Key));
+
+            // A1
+            Dictionary<int, float> ema = UpdateFlow(roads, previous, input.CongestionPasses);
+            List<Jam> jams = input.CongestionPasses >= MinCongestionPasses ? FindJams(roads, ema) : new List<Jam>();
+            List<CongestedRoad> congested = new();
+            if (jams.Count > 0)
+            {
+                congested = JamCard(jams, lines, cards);
+            }
+
+            // A2
+            foreach (TransitLine line in lines)
+            {
+                if (line.Stats == null || !settled.Contains(line.Id))
+                {
+                    continue;
+                }
+                RidersCard(line, stopCost, cards);
+                SlowCard(line, jams, cards);
+            }
+
+            // A3
+            List<int> uncovered = new();
+            int uncoveredResidents = 0;
+            int uncoveredJobs = 0;
+            IReadOnlyList<SuggestedStop> suggested = Array.Empty<SuggestedStop>();
+            StopPlan stopPlan = StopPlan.Empty;
+            if (lots.Count > 0 && (lines.Count > 0 || input.Population >= input.PopulationThreshold))
+            {
+                Coverage(lines, lots, roads, reach, stopCost, cards, uncovered, out uncoveredResidents, out uncoveredJobs, out suggested, out stopPlan);
+            }
+
+            // A4
+            foreach (TransitLine line in lines)
+            {
+                if (!settled.Contains(line.Id))
+                {
+                    continue;
+                }
+                StopDistanceCards(line, roads, lots, reach, stopCost, cards);
+            }
+
+            return new TransitAdviceResult
+            {
+                Cards = cards,
+                State = new TransitAdviceState(ema, lineState, true),
+                CongestedRoads = congested,
+                UncoveredHomeLots = uncovered,
+                UncoveredResidents = uncoveredResidents,
+                UncoveredJobs = uncoveredJobs,
+                SuggestedStops = suggested,
+                StopPlan = stopPlan,
+            };
+        }
+
+        /// <summary>Every key of the cards, for the language files.</summary>
+        public static IEnumerable<string> Keys => BusAdviceKeys.Keys;
+
+        // ================= state =================
+
+        private static Dictionary<int, LineMemory> UpdateLines(IReadOnlyList<TransitLine> lines, TransitAdviceState previous)
+        {
+            Dictionary<int, LineMemory> next = new();
+            foreach (TransitLine line in lines)
+            {
+                string key = line.ShapeKey + ":" + (line.Stats != null ? Rounding.Whole(line.Stats.LengthMeters) + ":" + line.Stats.Stops : "-");
+                if (previous.Lines.TryGetValue(line.Id, out LineMemory old))
+                {
+                    next[line.Id] = old.Key == key ? new LineMemory(key, Math.Min(old.ScansSinceChange + 1, 1000)) : new LineMemory(key, 0);
+                }
+                else
+                {
+                    // At the first scan the lines are old (a loaded city). Later, a line that appears is new.
+                    next[line.Id] = new LineMemory(key, previous.Started ? 0 : StableScans);
+                }
+            }
+            return next;
+        }
+
+        private static Dictionary<int, float> UpdateFlow(IReadOnlyList<RoadSnapshot> roads, TransitAdviceState previous, int passes)
+        {
+            Dictionary<int, float> next = new();
+            if (passes < MinCongestionPasses)
+            {
+                // The readings are not reliable yet: keep what we have.
+                foreach (KeyValuePair<int, float> pair in previous.FlowAverage)
+                {
+                    next[pair.Key] = pair.Value;
+                }
+                return next;
+            }
+
+            foreach (RoadSnapshot road in roads)
+            {
+                if (road == null || road.LengthMeters < MinRoadMeters)
+                {
+                    continue;
+                }
+                float flow = Math.Max(0f, Math.Min(1f, road.Flow));
+                next[road.Index] = previous.FlowAverage.TryGetValue(road.Index, out float old)
+                    ? old + (FlowSmoothing * (flow - old))
+                    : flow;
+            }
+            return next;
+        }
+
+        // ================= A1 =================
+
+        private sealed record Jam(RoadSnapshot Road, float Flow, float Score);
+
+        private static List<Jam> FindJams(IReadOnlyList<RoadSnapshot> roads, Dictionary<int, float> ema)
+        {
+            List<Jam> jams = new();
+            foreach (RoadSnapshot road in roads)
+            {
+                if (road == null || road.LengthMeters < MinRoadMeters || !ema.TryGetValue(road.Index, out float flow) || flow >= JamInfoFlow)
+                {
+                    continue;
+                }
+                jams.Add(new Jam(road, flow, (1f - flow) * road.LengthMeters));
+            }
+            return jams.OrderByDescending(j => j.Score).ThenByDescending(j => j.Road.Volume).ThenBy(j => j.Road.Index).ToList();
+        }
+
+        private static List<CongestedRoad> JamCard(List<Jam> jams, IReadOnlyList<TransitLine> lines, List<Advice> cards)
+        {
+            List<Jam> top = jams.Take(MaxJamRoads).ToList();
+            List<StepLine> steps = new();
+            List<CongestedRoad> roads = new();
+            List<MapTarget> places = new();
+            List<Severity> levels = new();
+            foreach (Jam jam in top)
+            {
+                TransitLine onLine = lines.FirstOrDefault(l => RunsOn(l, jam.Road));
+                Severity level = jam.Flow < JamWarningFlow ? Severity.Warning : Severity.Info;
+                TextRef item = new(jam.Road.OneWay ? BusAdviceKeys.JamItemOneWay : BusAdviceKeys.JamItemTwoWay,
+                    Rounding.Whole(jam.Flow * 100f), Rounding.Whole(jam.Road.LengthMeters), jam.Road.CarLanes);
+                steps.Add(new StepLine(item, onLine != null ? new TextRef(BusAdviceKeys.JamItemLine, onLine.Number) : null));
+                roads.Add(new CongestedRoad(jam.Road.Index, new[] { jam.Road.Start, jam.Road.Mid, jam.Road.End }, level, jam.Flow, onLine?.Number ?? 0));
+                places.Add(new MapTarget(jam.Road.Mid.X, jam.Road.Mid.Y, jam.Road.Mid.Z));
+                levels.Add(level);
+            }
+
+            Severity worst = levels.Contains(Severity.Warning) ? Severity.Warning : Severity.Info;
+            cards.Add(new Advice
+            {
+                Id = Domain + "jam",
+                Domain = AdviceDomain.Transit,
+                Severity = worst,
+                TitleKey = BusAdviceKeys.JamTitle,
+                CauseKey = BusAdviceKeys.JamCause,
+                FixKey = BusAdviceKeys.JamFix,
+                Args = new object[] { top.Count, new NumberedSteps(steps), Rounding.Whole(top[0].Flow * 100f) },
+                Category = Category.Transport,
+                Impact = ImpactRules.Of(Category.Transport),
+                Target = places[0],
+                Places = places,
+                PlaceLevels = levels,
+                MapAction = CardMapAction.Streets,
+                Homes = 0,
+            });
+            return roads;
+        }
+
+        /// <summary>True when the route of the line passes within <see cref="RoadOnLineMeters"/> of the road.</summary>
+        private static bool RunsOn(TransitLine line, RoadSnapshot road)
+        {
+            if (line.Points.Count < 2)
+            {
+                return false;
+            }
+            return TransitGeometry.ToPolyline(road.Mid.X, road.Mid.Z, line.Points) <= RoadOnLineMeters
+                || TransitGeometry.ToPolyline(road.Start.X, road.Start.Z, line.Points) <= RoadOnLineMeters && TransitGeometry.ToPolyline(road.End.X, road.End.Z, line.Points) <= RoadOnLineMeters;
+        }
+
+        // ================= A2 =================
+
+        private static void RidersCard(TransitLine line, float stopCost, List<Advice> cards)
+        {
+            TransitLineStats s = line.Stats;
+            if (s.Assigned < MinBusesForRiders || s.Users <= 0)
+            {
+                // No riders at all is the "no riders" card of TransitRules.
+                return;
+            }
+
+            float perBus = (float)s.Users / s.Assigned;
+            Severity? level = perBus < RidersPerBusWarning ? Severity.Warning : perBus < RidersPerBusInfo ? Severity.Info : null;
+            if (level == null)
+            {
+                return;
+            }
+
+            cards.Add(LineCard(line, "riders", level.Value, BusAdviceKeys.RidersTitle, BusAdviceKeys.RidersCause, BusAdviceKeys.RidersFix,
+                new object[] { line.Number, s.Assigned, Math.Round(s.LengthMeters / 1000f, 1), s.Users, new MoneyArg(s.CostPerCommuter), Rounding.Whole(MetersPerBus) },
+                BusAdviceKeys.BothEnds));
+        }
+
+        private static void SlowCard(TransitLine line, List<Jam> jams, List<Advice> cards)
+        {
+            TransitLineStats s = line.Stats;
+            if (s.Speed <= 0f)
+            {
+                return;   // No reading
+            }
+            Severity? level = s.Speed < LineSpeedWarning ? Severity.Warning : s.Speed < LineSpeedInfo ? Severity.Info : null;
+            if (level == null)
+            {
+                return;
+            }
+
+            Jam worst = jams.Take(MaxRoadsMatchedToLine).FirstOrDefault(j => RunsOn(line, j.Road));
+            Advice card = LineCard(line, "slow", level.Value, BusAdviceKeys.SlowTitle, BusAdviceKeys.SlowCause, BusAdviceKeys.SlowFix,
+                new object[] { line.Number, Rounding.Whole(s.Speed * 100f), worst != null ? Rounding.Whole(worst.Flow * 100f) : 0 },
+                worst != null ? BusAdviceKeys.SlowNote : null);
+            if (worst != null)
+            {
+                MapTarget at = new(worst.Road.Mid.X, worst.Road.Mid.Y, worst.Road.Mid.Z);
+                card = card with { Places = new[] { at }, PlaceLevels = new[] { worst.Flow < JamWarningFlow ? Severity.Warning : Severity.Info } };
+            }
+            cards.Add(card);
+        }
+
+        private static Advice LineCard(TransitLine line, string name, Severity severity, string title, string cause, string fix, object[] args, string note = null, MapTarget target = null)
+        {
+            MapPoint? centre = line.Centre;
+            return new Advice
+            {
+                Id = Domain + line.Id + "|" + name,
+                Domain = AdviceDomain.Transit,
+                Severity = severity,
+                TitleKey = title,
+                CauseKey = cause,
+                FixKey = fix,
+                NoteKey = note,
+                Args = args,
+                Category = Category.Transport,
+                Impact = ImpactRules.Of(Category.Transport),
+                MapAction = CardMapAction.Line,
+                LineId = line.Id,
+                Target = target ?? (centre.HasValue ? new MapTarget(centre.Value.X, centre.Value.Y, centre.Value.Z) : null),
+            };
+        }
+
+        // ================= A3 =================
+
+        /// <summary>One line of the coverage card: what to do with a proposal (add the stop to a line, extend a line, or a new line).</summary>
+        private static TextRef ProposalText(StopProposal p)
+        {
+            bool many = p.Stops.Count > 1;
+            object note = string.Empty;
+            if (p.Kind != PlanKind.NewLine)
+            {
+                if (p.LineReachesJobs)
+                {
+                    note = new TextRef(BusAdviceKeys.PlanLineJobs, p.Number, p.LineNumber, 0, 0, 0, p.JobLabel ?? string.Empty, p.LineJobs, string.Empty, 0f);
+                }
+                else if (p.Job != null)
+                {
+                    note = new TextRef(BusAdviceKeys.PlanLineFewJobs, p.Number, p.LineNumber, 0, 0, 0, p.JobLabel, p.LineJobs, string.Empty, p.JobMeters / 1000f);
+                }
+            }
+
+            float km = p.JobMeters / 1000f;
+            switch (p.Kind)
+            {
+                case PlanKind.AddStop:
+                    return new TextRef(many ? BusAdviceKeys.PlanAddMany : BusAdviceKeys.PlanAdd, p.Number, p.LineNumber, Rounding.Whole(p.LineMeters),
+                        p.Residents, p.Stops.Count, p.JobLabel ?? string.Empty, p.LineJobs, note, km);
+                case PlanKind.Extend:
+                    return new TextRef(many ? BusAdviceKeys.PlanExtendMany : BusAdviceKeys.PlanExtend, p.Number, p.LineNumber, Rounding.Whole(p.LineMeters),
+                        p.Residents, p.Stops.Count, p.JobLabel ?? string.Empty, p.LineJobs, note, km);
+                default:
+                    return p.Job == null
+                        ? new TextRef(BusAdviceKeys.PlanNewNoJobs, p.Number, 0, 0, p.Residents, p.Stops.Count, string.Empty, 0, string.Empty, 0f)
+                        : new TextRef(many ? BusAdviceKeys.PlanNewMany : BusAdviceKeys.PlanNew, p.Number, 0, km, p.Residents, p.Stops.Count, p.JobLabel, 0,
+                            string.Empty, km);
+            }
+        }
+
+        private static void Coverage(IReadOnlyList<TransitLine> lines, IReadOnlyList<LotPoint> lots, IReadOnlyList<RoadSnapshot> roads, float reach,
+            float stopCost, List<Advice> cards, List<int> uncovered, out int uncoveredResidents, out int uncoveredJobs, out IReadOnlyList<SuggestedStop> suggested, out StopPlan stopPlan)
+        {
+            suggested = Array.Empty<SuggestedStop>();
+            stopPlan = StopPlan.Empty;
+            List<int> uncoveredPeople = new();
+            IReadOnlyList<StopPlace> places = StopPlaces.Of(lines);
+            PointGrid stops = new(places.Select(p => new MapPoint(p.X, p.Y, p.Z)), reach);
+
+            int totalResidents = 0;
+            uncoveredResidents = 0;
+            uncoveredJobs = 0;
+            Dictionary<(int, int), Cell> cells = new();
+            for (int i = 0; i < lots.Count; i++)
+            {
+                LotPoint lot = lots[i];
+                totalResidents += lot.Residents;
+                if (lot.Residents <= 0 && lot.Jobs <= 0)
+                {
+                    continue;
+                }
+                if (stops.AnyWithin(lot.X, lot.Z, reach))
+                {
+                    continue;
+                }
+
+                uncoveredResidents += lot.Residents;
+                uncoveredJobs += lot.Jobs;
+                uncoveredPeople.Add(i);
+                if (lot.Residents > 0)
+                {
+                    uncovered.Add(i);
+                }
+                (int, int) key = ((int)Math.Floor(lot.X / reach), (int)Math.Floor(lot.Z / reach));
+                if (!cells.TryGetValue(key, out Cell cell))
+                {
+                    cell = new Cell();
+                    cells[key] = cell;
+                }
+                cell.Residents += lot.Residents;
+                if (lot.Residents > 0)
+                {
+                    cell.Lots++;
+                }
+                cell.Jobs += lot.Jobs;
+                cell.SumX += lot.X * Math.Max(1, lot.Residents);
+                cell.SumZ += lot.Z * Math.Max(1, lot.Residents);
+                cell.Weight += Math.Max(1, lot.Residents);
+            }
+
+            Cluster best = BestCluster(cells, reach);
+            if (best != null && best.Residents >= MinClusterResidents)
+            {
+                float share = totalResidents > 0 ? (float)uncoveredResidents / totalResidents : 0f;
+                MapTarget at = new(best.X, 0f, best.Z);
+                suggested = StopSuggester.Suggest(lots, uncoveredPeople, roads, reach);
+
+                // "In all" only when it adds something: when the local group is all the city has, the sentence is dropped.
+                bool all = best.Residents >= uncoveredResidents;
+                stopPlan = LinePlanHint.Plan(suggested, lines, lots, reach, uncoveredPeople);
+                object stopsBlock = stopPlan.Proposals.Count == 0
+                    ? string.Empty
+                    : new TextRef(BusAdviceKeys.CoverageStops, new LineList(stopPlan.Proposals.Select(ProposalText).ToList()));
+                cards.Add(new Advice
+                {
+                    Id = Domain + "coverage",
+                    Domain = AdviceDomain.Transit,
+                    Severity = share > UncoveredShareWarning ? Severity.Warning : Severity.Info,
+                    TitleKey = BusAdviceKeys.CoverageTitle,
+                    CauseKey = best.Jobs <= 0
+                        ? (all ? BusAdviceKeys.CoverageCauseNoJobs : BusAdviceKeys.CoverageCauseTotalNoJobs)
+                        : (all ? BusAdviceKeys.CoverageCause : BusAdviceKeys.CoverageCauseTotal),
+                    FixKey = suggested.Count > 0 ? BusAdviceKeys.CoverageFix : BusAdviceKeys.CoverageFixNoStops,
+                    NoteKey = BusAdviceKeys.BothEnds,
+                    Args = new object[] { Rounding.Whole(reach), best.Residents, best.Jobs, Rounding.Whole(share * 100f), uncoveredResidents, stopsBlock },
+                    Category = Category.Transport,
+                    Impact = ImpactRules.Of(Category.Transport),
+                    MapAction = suggested.Count > 0 ? CardMapAction.HomesAndStops : CardMapAction.Homes,
+                    Target = at,
+                    Places = new[] { at },
+                    Homes = best.Lots,
+                });
+            }
+
+            // Stops with almost nobody in reach.
+            if (places.Count > 0)
+            {
+                LotGrid grid = new(lots, reach);
+                List<(StopPlace Place, int Residents, int Jobs)> empty = new();
+                foreach (StopPlace place in places)
+                {
+                    grid.Sum(place.X, place.Z, reach, out int residents, out int jobs);
+                    if (residents < EmptyStopMinResidents && jobs < EmptyStopMinJobs)
+                    {
+                        empty.Add((place, residents, jobs));
+                    }
+                }
+
+                foreach ((StopPlace place, int residents, int jobs) in empty.OrderBy(e => e.Residents + e.Jobs).Take(MaxEmptyStopCards))
+                {
+                    TransitLine first = place.Lines.Count > 0 ? place.Lines[0] : null;
+                    MapTarget at = new(place.X, place.Y, place.Z);
+                    cards.Add(new Advice
+                    {
+                        Id = Domain + "stop|" + Rounding.Whole(place.X) + "|" + Rounding.Whole(place.Z),
+                        Domain = AdviceDomain.Transit,
+                        Severity = Severity.Info,
+                        TitleKey = BusAdviceKeys.EmptyStopTitle,
+                        CauseKey = BusAdviceKeys.EmptyStopCause,
+                        FixKey = BusAdviceKeys.EmptyStopFix,
+                        Args = new object[] { first?.Number ?? 0, Rounding.Whole(reach), residents, jobs, new MoneyArg(stopCost) },
+                        Category = Category.Transport,
+                        Impact = ImpactRules.Of(Category.Transport),
+                        MapAction = CardMapAction.Stop,
+                        Target = at,
+                        Places = new[] { at },
+                    });
+                }
+            }
+        }
+
+        private sealed class Cell
+        {
+            public int Residents;
+            public int Jobs;
+            public float SumX;
+            public float SumZ;
+            public float Weight;
+            public int Lots;
+        }
+
+        private sealed class Cluster
+        {
+            public int Residents;
+            public int Jobs;
+            public int Lots;
+            public float X;
+            public float Z;
+            public List<(int, int)> Keys = new();
+        }
+
+        /// <summary>A stop item mentions the jobs only from this many.</summary>
+        public const int MinJobsToMention = 10;
+
+        /// <summary>
+        /// The local area with the most people with no stop: the group of neighbouring cells (8 neighbours) with the most residents,
+        /// cut to the cells within <see cref="LocalAreaMeters"/> of its densest cell, so "here" is one place of the map, not a whole district.
+        /// </summary>
+        private static Cluster BestCluster(Dictionary<(int, int), Cell> cells, float reach)
+        {
+            HashSet<(int, int)> seen = new();
+            Cluster best = null;
+            foreach ((int, int) start in cells.Keys.OrderBy(k => k.Item1).ThenBy(k => k.Item2))
+            {
+                if (!seen.Add(start))
+                {
+                    continue;
+                }
+
+                Cluster cluster = new();
+                Queue<(int, int)> queue = new();
+                queue.Enqueue(start);
+                while (queue.Count > 0)
+                {
+                    (int cx, int cz) = queue.Dequeue();
+                    Cell cell = cells[(cx, cz)];
+                    cluster.Residents += cell.Residents;
+                    cluster.Keys.Add((cx, cz));
+                    for (int dx = -1; dx <= 1; dx++)
+                    {
+                        for (int dz = -1; dz <= 1; dz++)
+                        {
+                            (int, int) n = (cx + dx, cz + dz);
+                            if ((dx != 0 || dz != 0) && cells.ContainsKey(n) && seen.Add(n))
+                            {
+                                queue.Enqueue(n);
+                            }
+                        }
+                    }
+                }
+
+                if (best == null || cluster.Residents > best.Residents)
+                {
+                    best = cluster;
+                }
+            }
+
+            return best == null ? null : Local(best, cells, reach);
+        }
+
+        /// <summary>The cells of the cluster within <see cref="LocalAreaMeters"/> of its densest cell, with their totals and centre.</summary>
+        private static Cluster Local(Cluster whole, Dictionary<(int, int), Cell> cells, float reach)
+        {
+            (int, int) densest = whole.Keys
+                .OrderByDescending(k => cells[k].Residents).ThenBy(k => k.Item1).ThenBy(k => k.Item2).First();
+            float dx0 = (densest.Item1 + 0.5f) * reach;
+            float dz0 = (densest.Item2 + 0.5f) * reach;
+
+            Cluster local = new();
+            float sumX = 0f, sumZ = 0f, weight = 0f;
+            foreach ((int, int) key in whole.Keys)
+            {
+                float dx = ((key.Item1 + 0.5f) * reach) - dx0;
+                float dz = ((key.Item2 + 0.5f) * reach) - dz0;
+                if ((dx * dx) + (dz * dz) > LocalAreaMeters * LocalAreaMeters)
+                {
+                    continue;
+                }
+
+                Cell cell = cells[key];
+                local.Residents += cell.Residents;
+                local.Jobs += cell.Jobs;
+                local.Lots += cell.Lots;
+                local.Keys.Add(key);
+                sumX += cell.SumX;
+                sumZ += cell.SumZ;
+                weight += cell.Weight;
+            }
+
+            local.X = weight > 0f ? sumX / weight : dx0;
+            local.Z = weight > 0f ? sumZ / weight : dz0;
+            return local;
+        }
+
+        // ================= A4 =================
+
+        private static void StopDistanceCards(TransitLine line, IReadOnlyList<RoadSnapshot> roads, IReadOnlyList<LotPoint> lots,
+            float reach, float stopCost, List<Advice> cards)
+        {
+            if (line.Points.Count < 2 || line.Stops.Count < 2)
+            {
+                return;
+            }
+
+            float[] cumulative = TransitGeometry.Cumulative(line.Points);
+            List<(float Arc, MapPoint Stop)> stops = new();
+            foreach (MapPoint stop in line.Stops)
+            {
+                float arc = TransitGeometry.Project(stop.X, stop.Z, line.Points, cumulative, out float distance);
+                if (distance <= StopOnRouteMeters)
+                {
+                    stops.Add((arc, stop));
+                }
+            }
+            stops = stops.OrderBy(s => s.Arc).ToList();
+
+            float closeLimit = CloseReachFactor * reach;
+            float farLimit = FarReachFactor * reach;
+            LotGrid grid = lots.Count > 0 ? new LotGrid(lots, reach) : null;
+
+            int close = 0;
+            float nearest = float.MaxValue;
+            MapTarget closeAt = null;
+            int far = 0;
+            int farResidents = 0, farJobs = 0, farBest = -1;
+            MapTarget farAt = null;
+            List<MapTarget> farPlaces = new();
+
+            for (int i = 0; i < stops.Count - 1; i++)
+            {
+                float gap = stops[i + 1].Arc - stops[i].Arc;
+                if (gap < SameStopMeters)
+                {
+                    continue;
+                }
+
+                if (gap < closeLimit)
+                {
+                    close++;
+                    nearest = Math.Min(nearest, gap);
+                    if (closeAt == null)
+                    {
+                        closeAt = new MapTarget(stops[i].Stop.X, stops[i].Stop.Y, stops[i].Stop.Z);
+                    }
+                }
+                else if (gap > farLimit && grid != null)
+                {
+                    MapPoint mid = TransitGeometry.PointAt(line.Points, cumulative, (stops[i].Arc + stops[i + 1].Arc) / 2f);
+                    grid.Sum(mid.X, mid.Z, reach, out int residents, out int jobs);
+                    if (residents >= FarGapMinPeople || jobs >= FarGapMinPeople)
+                    {
+                        far++;
+                        MapTarget at = new(mid.X, mid.Y, mid.Z);
+                        farPlaces.Add(at);
+                        if (residents + jobs > farBest)
+                        {
+                            farBest = residents + jobs;
+                            farResidents = residents;
+                            farJobs = jobs;
+                            farAt = at;
+                        }
+                    }
+                }
+            }
+
+            if (close > 0)
+            {
+                cards.Add(LineCard(line, "close", Severity.Info, BusAdviceKeys.CloseTitle, BusAdviceKeys.CloseCause, BusAdviceKeys.CloseFix,
+                    new object[] { line.Number, close, Rounding.Whole(closeLimit), Rounding.Whole(nearest), new MoneyArg(stopCost) }, null, closeAt));
+            }
+            if (far > 0)
+            {
+                Advice card = LineCard(line, "far", Severity.Warning, BusAdviceKeys.FarTitle, BusAdviceKeys.FarCause, BusAdviceKeys.FarFix,
+                    new object[] { line.Number, far, Rounding.Whole(farLimit), farResidents, farJobs, Rounding.Whole(reach) }, null, farAt);
+                cards.Add(card with { Places = farPlaces });
+            }
+
+            OneWayCard(line, roads, stops, reach, cards);
+        }
+
+        /// <summary>Stops on a one-way street with no stop of the same line for the way back within reach.</summary>
+        private static void OneWayCard(TransitLine line, IReadOnlyList<RoadSnapshot> roads, List<(float Arc, MapPoint Stop)> stops, float reach, List<Advice> cards)
+        {
+            if (!roads.Any(r => r != null && r.OneWay))
+            {
+                return;
+            }
+
+            List<MapTarget> places = new();
+            foreach ((float arc, MapPoint stop) in stops)
+            {
+                if (!OnOneWay(stop, roads))
+                {
+                    continue;
+                }
+
+                bool hasReturn = stops.Any(o => Math.Abs(o.Arc - arc) >= ReturnArcFactor * reach
+                    && TransitGeometry.Manhattan(stop.X, stop.Z, o.Stop.X, o.Stop.Z) <= reach);
+                if (!hasReturn)
+                {
+                    places.Add(new MapTarget(stop.X, stop.Y, stop.Z));
+                }
+            }
+
+            if (places.Count > 0)
+            {
+                Advice card = LineCard(line, "oneWay", Severity.Info, BusAdviceKeys.OneWayTitle, BusAdviceKeys.OneWayCause, BusAdviceKeys.OneWayFix,
+                    new object[] { line.Number, places.Count, Rounding.Whole(reach) }, null, places[0]);
+                cards.Add(card with { Places = places });
+            }
+        }
+
+        /// <summary>The nearest road to the stop (within a street width) is one-way.</summary>
+        private static bool OnOneWay(MapPoint stop, IReadOnlyList<RoadSnapshot> roads)
+        {
+            float best = OneWayRoadMeters;
+            bool oneWay = false;
+            foreach (RoadSnapshot road in roads)
+            {
+                if (road == null)
+                {
+                    continue;
+                }
+                float d = Math.Min(
+                    TransitGeometry.ToSegment(stop.X, stop.Z, road.Start, road.Mid, out _),
+                    TransitGeometry.ToSegment(stop.X, stop.Z, road.Mid, road.End, out _));
+                if (d <= best)
+                {
+                    best = d;
+                    oneWay = road.OneWay;
+                }
+            }
+            return oneWay;
+        }
+
+        /// <summary>A stop is on a road when its kerb place is at most this far (m) from the road line.</summary>
+        public const float OneWayRoadMeters = 12f;
+    }
+}

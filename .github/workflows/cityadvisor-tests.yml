@@ -1,0 +1,30 @@
+name: City Advisor tests
+
+# Unit tests of the pure core of City Advisor (no game or Unity DLLs needed: the test project compiles src/Core directly).
+# The time checks of the performance tests only run with CITYADVISOR_PERF_STRICT=1 (not set here: shared runners are too noisy);
+# the garbage budgets always run. The contract test project (tests/CityAdvisor.ContractTests) needs the game and is not run here.
+on:
+  push:
+    branches: [main, "release/**"]
+    paths:
+      - "mods/CityAdvisor/**"
+      - ".github/workflows/cityadvisor-tests.yml"
+  pull_request:
+    branches: [main, "release/**"]
+    paths:
+      - "mods/CityAdvisor/**"
+      - ".github/workflows/cityadvisor-tests.yml"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+
+      - name: Test
+        run: dotnet test mods/CityAdvisor/tests/CityAdvisor.Tests/CityAdvisor.Tests.csproj -c Release --logger "console;verbosity=normal"

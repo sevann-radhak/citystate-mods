@@ -33,7 +33,7 @@ namespace CityAdvisor.src.Core.Analysis
             return problem switch
             {
                 ProblemId.Bankrupt or ProblemId.NetworkOverloaded or ProblemId.NetworkNearLimit or ProblemId.NetworkWatch => Impact.CityWide,
-                ProblemId.Flooded or ProblemId.NoRoad => Impact.Danger,
+                ProblemId.Flooded or ProblemId.NoRoad or ProblemId.FloodRisk or ProblemId.NoRoadRisk => Impact.Danger,
                 ProblemId.Expenses or ProblemId.NetworkExpenses => Impact.Economy,
                 _ => Of(category),
             };

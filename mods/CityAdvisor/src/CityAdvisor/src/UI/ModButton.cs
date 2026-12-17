@@ -1,3 +1,4 @@
+using CityAdvisor.src.Core.Analysis;
 using System;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -136,12 +137,9 @@ namespace CityAdvisor.src.UI
 
             if (badgeDisc == null)
             {
-                // The same red as the badges of the panel, with a white ring.
-                badgeDisc = ServicePanel.Box(iconButton.transform, Size - 36f, 0f, 38f, 38f, Palette.BadgeRing, null, UiSprites.Disc);   // Round (SPEC v8.5)
-                UnityEngine.UI.Image inner = ServicePanel.Box((RectTransform)badgeDisc.transform, 2f, 2f, 34f, 34f, Palette.BadgeRed, null, UiSprites.Disc);
-                badgeText = ServicePanel.Text((RectTransform)inner.transform, string.Empty, 0, 0, 34, 34, 22,
-                    TMPro.TextAlignmentOptions.Center);
-                badgeText.color = Palette.InkOnActive;
+                // The same badge as the tabs of the panel (red disc, white ring, thin dark line), at the top right corner of the icon.
+                float d = BadgeLabel.Diameter(1f);
+                (badgeDisc, badgeText) = ServicePanel.CountBadge(iconButton.transform, Size - d + 8f, 0f, d, Math.Max(1, count));
             }
 
             bool show = count > 0;
@@ -151,7 +149,7 @@ namespace CityAdvisor.src.UI
             }
             if (show)
             {
-                badgeText.text = "<b>" + (count > 99 ? "99+" : count.ToString()) + "</b>";
+                ServicePanel.SetBadgeCount(badgeText, count, BadgeLabel.Diameter(1f));
             }
         }
 

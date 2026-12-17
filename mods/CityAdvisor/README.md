@@ -2,7 +2,28 @@
 
 A read-only advisor for Citystate Metropolis. It shows public services, explains problems, and proposes where to build next. It never changes the city.
 
-**Version:** 1.2.0 · **Languages:** 14 · **Tests:** 706 · **License:** MIT
+**Version:** 1.2.1 · **Languages:** 14 · **Tests:** 927 (+17 local contract tests) · **License:** MIT
+
+## Changes in 1.2.1
+
+- **Smoother in big cities.** The city is read over several frames and analysed on a worker thread, so a city of 5,000 lots no longer stops the game for a long scan. The panel keeps its last report.
+- **Dark theme.** Pick Light or Dark in the gear (Light is the default). The panel, the options, the tour and the vehicle card follow it; the map colours do not change. Reset all goes back to Light.
+- **What's new window.** It shows once, the first time you open the game after an update, and covers everything new since the version you had (from 1.0.0: the cards of 1.1.0, 1.2.0 and 1.2.1; at most six cards, newest first). The version is marked and `settings.json` is written at the moment the window first shows, so closing it any way, or closing the game, never brings it back. A game tool that closes it may reopen it in the same session, twice at most. A settings file with the tour done and no saved version counts as 1.0.0 (the field is new). New players see the tour instead, and the options window no longer has a "See what's new" button: "Show the welcome tour again" is the complete tour. New functions carry a small NEW chip until you click them or load three cities. On the bus card, Show opens the panel on Transport and the window steps aside; it comes back at the next card when you close the panel. On the theme card, Try turns on the dark theme and the same button then says Light to go back. Skip (or the card button), Back and Next have the same gap between them.
+- **Count badges.** The red counts on the Services and City tabs and on the mod icon are a little bigger than in 1.2.0 (48 units) and sit inside their tab, with a small gap from the edge.
+- **Panel refresh.** After a scan the panel rebuilds only the parts that changed, and an opened group draws at most 30 rows (then "and N more").
+- **Panel height follows the game.** The window is as tall as the game screen allows (at most 1900, 80 less than the canvas), and the map icons follow the game's UI scale.
+- **Bus line advice.** New cards in Transport: jammed streets, lines with few riders, and areas with no stop near. The coverage card says what to do with each suggested stop, one numbered line each: "add a stop on line N at pin K (on its route)" when a line passes within 300 m (the pin is moved onto the route and the residents are counted again from there; if the route keeps under 60% of them, or under 200, it becomes an extension), "extend line N to pin K: about X m of new route" up to 1,000 m, and otherwise "new line from pin K to the job area at pin J (about X km)". It also says when the nearest line already reaches jobs. Stops within 1,200 m of each other are one proposal; stops under 200 residents, or under 10% of the best one, are dropped. On the map: a numbered blue pin on each stop (always on a road where the game can put a stop), a violet pin J on each job area, the route of each line a proposal names, and a thin dashed guide from each extension to its line or its job pin. Each card button says what it does: "Show the line", "Show streets (N)", "Go to the stop", "Show homes and stops". Jammed streets are drawn as wide opaque bands (red, orange) that grow with the zoom.
+- **Readable category cards.** The small second lines of the cards (money at the top right, "full now", homes at risk, the Nature note, buses in use) use a stronger ink, at least 7:1 on every card in both themes (it was the panel's muted ink at about 4.6:1, faint in the dark theme). The Nature note is as big as the other sub lines and shorter ("Parks: N · X/month").
+- **Options window.** It never grows past the game screen: it scrolls, and its title bar with the close button stays in view.
+- **Tour and maps.** The map icons and drawings hide while the tour or the news window is open, and on the loading screen and when a city closes. The tour has eight steps and shows only the first time.
+- **Budget of each building.** A building whose own budget (set in the inspector) is under 100% gets a "Low budget" card: warning under 75%. The detail shows the building budget and the city funding.
+- **Risk of closing from the first check.** A building that starts to fail the game's flood or road checks says "Risk of closing" with the count ("2 of 5"), before the game closes it.
+- **Why a building was abandoned.** One cause and one fix for each state (power, water, road access, transport, low demand, low land value, flood). A building under construction or expanding is never "Abandoned".
+- **Safer saved history.** `history.json` ignores damaged values (not a number, negative, or too long), tells one lot from another by index and position, and now also saves the utility network history, so the "critical soon" forecast works at once after loading. Old files still load.
+- **Settings save once.** `settings.json` is written 0.5 s after the last change (and on city unload, game save and quit). An old settings file (schema below 2) is reset with a warning in the log.
+- **Clearer Spanish.** One glossary for the Spanish texts (`docs/GLOSARIO.md`), checked by a test; fix lines that gave no action now say what to do.
+- **Tests and CI.** GitHub Actions runs the unit tests on every push and pull request to `main` and `release/**`. A local contract test checks the game's fields, enums and indices against the installed game.
+- Details: [`docs/DESIGN-v1.2.1.md`](../../docs/DESIGN-v1.2.1.md).
 
 ## Features
 
@@ -30,7 +51,7 @@ A read-only advisor for Citystate Metropolis. It shows public services, explains
 | Game alerts | The game's alerts have real cards at the game's level: unemployment (jobs needed, sectors that ask for land, or the tax cut that gives jobs), businesses without workers, low land value (weakest part and fix), parking, no access or route, flood. The homes are marked on the map |
 | Plan | Proposed site for a new building, with cost and cash flow. The site ring closes with another selection, filter, tab, map icon or F6 off. It stays while a game build tool is open |
 | Options | Gear of the panel: language, ring strength, text size (- / + / reset), map layers, icon place, reset all |
-| Welcome tour | Shown once at the first city: 5 short steps, Next / Back / Skip. Open it again from the gear |
+| Welcome tour | Shown once at the first city: 6 short steps (now with the City tab and the theme), Next / Back / Skip. Open it again from the gear |
 | Languages | Follows the game language. English and Spanish are hand-written; others are automatic and say so on their language button in the options |
 
 ## Controls
@@ -71,7 +92,21 @@ cd mods\CityAdvisor\tests\CityAdvisor.Tests
 dotnet test
 ```
 
-Tests need no game files. They cover rules, filters, balance, planning, and every `Loc/*.json` file.
+Tests need no game files. They cover rules, filters, balance, planning, the Spanish glossary, and every `Loc/*.json` file.
+GitHub Actions (`.github/workflows/cityadvisor-tests.yml`) runs them on Ubuntu with .NET 8.
+
+The performance tests always check the garbage budgets. The time checks need `CITYADVISOR_PERF_STRICT=1` (set it on your own
+machine; otherwise the measured times are only written to the test output). `CITYADVISOR_PERF_SCALE=2` doubles the time budgets on a slow machine.
+
+Contract test (local only, needs the game; it passes with a message when the game is not found):
+
+```
+cd mods\CityAdvisor\tests\CityAdvisor.ContractTests
+dotnet test -c Release
+```
+
+It loads the game's `Assembly-CSharp.dll` by path and checks the private fields, enums and indices that City Advisor reads.
+Run it after each game update. Another Steam library: add `-p:GameDir="D:\...\Citystate Metropolis"`.
 
 ## Layout
 
@@ -87,7 +122,9 @@ mods/CityAdvisor/
 │   │   └── CityAdvisorMod.cs
 │   ├── Loc/          One JSON file per language
 │   └── Icons/
-└── tests/CityAdvisor.Tests/
+└── tests/
+    ├── CityAdvisor.Tests/           Unit tests of Core (also run by the CI)
+    └── CityAdvisor.ContractTests/   Checks against the installed game (local only)
 ```
 
 ## Adding a language

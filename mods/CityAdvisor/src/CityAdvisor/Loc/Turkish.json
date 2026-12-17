@@ -373,6 +373,102 @@
       "text": "Enerjiyi, suyu ve yol erişimini kontrol et; gerekirse yeniden inşa et."
     },
     {
+      "key": "cityadvisor.fix.lowBuildingBudget",
+      "text": "Binanın bütçesini denetçisinden artır."
+    },
+    {
+      "key": "cityadvisor.cause.lowBuildingBudget",
+      "text": "Bina bütçesi %{0} (şehir finansmanı %{1}). Maliyet ve hizmet kalitesi onunla birlikte düşer."
+    },
+    {
+      "key": "cityadvisor.problem.lowBuildingBudget.title",
+      "text": "{0} / {1}: düşük bütçe"
+    },
+    {
+      "key": "cityadvisor.status.lowBuildingBudget",
+      "text": "Düşük bütçe"
+    },
+    {
+      "key": "cityadvisor.fix.abandonedFlood",
+      "text": "Binayı yık ve sudan uzak, kuru bir arazide yeniden inşa et."
+    },
+    {
+      "key": "cityadvisor.cause.abandonedFlood",
+      "text": "Oyun bu binayı kapattı: parsel su altında."
+    },
+    {
+      "key": "cityadvisor.fix.abandonedLowLandValue",
+      "text": "Yakına park ve hizmet yaparak arazi değerini artır ya da binayı yık."
+    },
+    {
+      "key": "cityadvisor.cause.abandonedLowLandValue",
+      "text": "Oyun bu binayı kapattı: çevredeki arazi değeri çok düşük."
+    },
+    {
+      "key": "cityadvisor.fix.abandonedLowDemand",
+      "text": "Çevreye daha fazla konut ve iş ekleyerek talebi artır ya da binayı yık."
+    },
+    {
+      "key": "cityadvisor.cause.abandonedLowDemand",
+      "text": "Oyun bu binayı kapattı: talep çok düşük."
+    },
+    {
+      "key": "cityadvisor.fix.abandonedTransport",
+      "text": "Parseli yol ağına bağla ve yakına bir otobüs hattı koy; sonra binayı yeniden inşa et."
+    },
+    {
+      "key": "cityadvisor.cause.abandonedTransport",
+      "text": "Oyun bu binayı kapattı: insanlar ona ulaşamadı."
+    },
+    {
+      "key": "cityadvisor.fix.abandonedRoad",
+      "text": "Parseli bir sokağa bağla, sonra binayı yeniden inşa et."
+    },
+    {
+      "key": "cityadvisor.cause.abandonedRoad",
+      "text": "Oyun bu binayı kapattı: parsel yol erişimini kaybetti."
+    },
+    {
+      "key": "cityadvisor.fix.abandonedWater",
+      "text": "Su kapasitesi ekle (Su kartına bak), sonra binayı yeniden inşa et."
+    },
+    {
+      "key": "cityadvisor.cause.abandonedWater",
+      "text": "Oyun bu binayı kapattı: şehir ürettiğinden fazla su harcıyor."
+    },
+    {
+      "key": "cityadvisor.fix.abandonedPower",
+      "text": "Elektrik kapasitesi ekle (Enerji kartına bak), sonra binayı yeniden inşa et."
+    },
+    {
+      "key": "cityadvisor.cause.abandonedPower",
+      "text": "Oyun bu binayı kapattı: şehir ürettiğinden fazla elektrik harcıyor."
+    },
+    {
+      "key": "cityadvisor.fix.noRoadRisk",
+      "text": "Kontroller bitmeden bu parseli yol ağındaki bir sokağa bağla."
+    },
+    {
+      "key": "cityadvisor.fix.floodRisk",
+      "text": "Kontroller bitmeden bölgeyi Sünger arazi aracıyla kurut veya binayı daha yüksek bir araziye taşı."
+    },
+    {
+      "key": "cityadvisor.cause.noRoadRisk",
+      "text": "Yol erişimi yok: kontrol {0} / {1}. {1} olunca oyun binayı kapatır."
+    },
+    {
+      "key": "cityadvisor.cause.floodRisk",
+      "text": "Su baskını kontrolü {0} / {1}. {1} olunca oyun binayı kapatır."
+    },
+    {
+      "key": "cityadvisor.problem.closingRisk.title",
+      "text": "{0} / {1}: kapanma riski"
+    },
+    {
+      "key": "cityadvisor.status.closingRisk",
+      "text": "Kapanma riski"
+    },
+    {
       "key": "cityadvisor.fix.bankrupt",
       "text": "Kasa pozitif olana kadar vergileri artır veya giderleri azalt. Sonra kapalı binaları yeniden aç: oyun onları açmaz."
     },
@@ -382,7 +478,7 @@
     },
     {
       "key": "cityadvisor.fix.flooded",
-      "text": "Binayı koru ya da taşı."
+      "text": "Bölgeyi Sünger arazi aracıyla kurut veya binayı daha yüksek bir araziye taşı."
     },
     {
       "key": "cityadvisor.fix.switchedOff",
@@ -390,11 +486,11 @@
     },
     {
       "key": "cityadvisor.fix.noWorkers",
-      "text": "Bu işleri alabilecek az kişi var. Yakına konut bölgesi oluşturun veya yakına bir otobüs hattı koyun. GENİŞLET kullanmayın."
+      "text": "Yakına konut bölgesi oluştur ya da yakına bir otobüs hattı koy: bu işleri üstlenebilecek kişi az. GENİŞLET'i kullanma."
     },
     {
       "key": "cityadvisor.fix.nearlyFull",
-      "text": "Genişletme planla."
+      "text": "Genişletme planla: dolmadan önce İnceleyicide GENİŞLET'i kullan."
     },
     {
       "key": "cityadvisor.fix.fewWorkers",
@@ -538,7 +634,7 @@
     },
     {
       "key": "cityadvisor.fix.fillingSoon",
-      "text": "Şimdi bir genişleme planlayın."
+      "text": "Şimdi bir genişleme planla: dolmadan önce İnceleyicide GENİŞLET'i kullan."
     },
     {
       "key": "cityadvisor.config.title",
@@ -955,6 +1051,122 @@
     {
       "key": "cityadvisor.transit.noRiders.fix",
       "text": "Durakları evlere ve işlere yaklaştırın veya hattı kaldırın."
+    },
+    {
+      "key": "cityadvisor.busadvice.jam.title",
+      "text": "Tıkanık sokaklar ({0})"
+    },
+    {
+      "key": "cityadvisor.busadvice.jam.cause",
+      "text": "Bu sokakları çok fazla araba kullanıyor. En kötüsü normal hızın %{2} kadarıyla gidiyor.\n{1}"
+    },
+    {
+      "key": "cityadvisor.busadvice.jam.fix",
+      "text": "Paralel bir sokak yap, otobüs şeridi ekle ya da bu sokakların evlerini ve işlerini bağlayan bir otobüs hattı ekle. Trafik sıkışıklığı otobüsü daha cazip yapar."
+    },
+    {
+      "key": "cityadvisor.busadvice.jam.itemOneWay",
+      "text": "Hız normalin %{0} kadarı, {1} m, araba şeritleri: {2}, tek yönlü"
+    },
+    {
+      "key": "cityadvisor.busadvice.jam.itemTwoWay",
+      "text": "Hız normalin %{0} kadarı, {1} m, araba şeritleri: {2}, çift yönlü"
+    },
+    {
+      "key": "cityadvisor.busadvice.jam.itemLine",
+      "text": ". {0} numaralı hat buradan geçiyor ve yavaş."
+    },
+    {
+      "key": "cityadvisor.busadvice.riders.title",
+      "text": "Hat {0}: otobüs başına az yolcu"
+    },
+    {
+      "key": "cityadvisor.busadvice.riders.cause",
+      "text": "Hat {0} için {1} otobüs ({2} km) ve {3} yolcu var. Yolcu başına maliyet: {4}. Oyun hattın her {5} m'si için 1 otobüs verir."
+    },
+    {
+      "key": "cityadvisor.busadvice.riders.fix",
+      "text": "Hattı kısalt ya da ev ve iş olmayan bölümleri çıkar. Durakları yoğun evlerin ve işlerin yanına koy."
+    },
+    {
+      "key": "cityadvisor.busadvice.bothEnds",
+      "text": "Bir yolcunun evde ve işte birer durağa ihtiyacı vardır."
+    },
+    {
+      "key": "cityadvisor.busadvice.slow.title",
+      "text": "Hat {0} yavaş"
+    },
+    {
+      "key": "cityadvisor.busadvice.slow.cause",
+      "text": "Hat {0} otobüsleri serbest hızın %{1} kadarıyla gidiyor. Bekleme ve yolculuk daha uzun sürüyor."
+    },
+    {
+      "key": "cityadvisor.busadvice.slow.note",
+      "text": "Güzergahtaki en kötü sokak normal hızın %{2} kadarıyla gidiyor."
+    },
+    {
+      "key": "cityadvisor.busadvice.slow.fix",
+      "text": "Hattı trafiği akıcı sokaklara ya da otobüs şeridi olan sokaklara taşı. Daha hızlı hat daha az bekleme demektir."
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.title",
+      "text": "Yakında otobüs durağı olmayan evler"
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.cause",
+      "text": "Oyun yürüyerek {0} m içinde bir durak arar. Burada {1} sakin ve {2} işin durağı yok.{5}"
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.fix",
+      "text": "Numaralı önerileri izle: bir hatta durak ekle, bir hattı uzat veya bir iş bölgesine yeni hat kur."
+    },
+    {
+      "key": "cityadvisor.busadvice.emptyStop.title",
+      "text": "Hat {0}: durak neredeyse kullanılmıyor"
+    },
+    {
+      "key": "cityadvisor.busadvice.emptyStop.cause",
+      "text": "Bu durağın {1} m çevresinde {2} sakin ve {3} iş var. Her durak ayda {4} tutar."
+    },
+    {
+      "key": "cityadvisor.busadvice.emptyStop.fix",
+      "text": "Durağı yoğun evlerin ya da işlerin yanına taşı ya da hattan çıkar."
+    },
+    {
+      "key": "cityadvisor.busadvice.close.title",
+      "text": "Hat {0}: duraklar çok yakın"
+    },
+    {
+      "key": "cityadvisor.busadvice.close.cause",
+      "text": "{1} durak çifti {2} m'den yakın (en yakını: {3} m). Her durak ayda {4} tutar ve alanları örtüşür."
+    },
+    {
+      "key": "cityadvisor.busadvice.close.fix",
+      "text": "Her yakın çiftten bir durağı çıkar. Hat hızlanır."
+    },
+    {
+      "key": "cityadvisor.busadvice.far.title",
+      "text": "Hat {0}: duraklar çok uzak"
+    },
+    {
+      "key": "cityadvisor.busadvice.far.cause",
+      "text": "{1} aralık {2} m'den uzun. En kötüsünün yanında: {3} sakin ve {4} iş. Oyun {5} m içinde durak arar, bu yüzden yolculuk edemezler."
+    },
+    {
+      "key": "cityadvisor.busadvice.far.fix",
+      "text": "Aralığın ortasına bir durak ekle."
+    },
+    {
+      "key": "cityadvisor.busadvice.oneWay.title",
+      "text": "Hat {0}: tek yönlü sokaklarda duraklar"
+    },
+    {
+      "key": "cityadvisor.busadvice.oneWay.cause",
+      "text": "{1} durak tek yönlü sokaklarda ve {2} m içinde dönüş yönü için durak yok. Diğer yöne giden yolcular neredeyse tüm döngüyü gider."
+    },
+    {
+      "key": "cityadvisor.busadvice.oneWay.fix",
+      "text": "Dönüş yolundaki sokağa bir durak koy ya da hattı çift yönlü bir sokağa taşı."
     },
     {
       "key": "cityadvisor.status.gettingFull",
@@ -1526,31 +1738,39 @@
     },
     {
       "key": "cityadvisor.welcome.s2.body",
-      "text": "Yüzen City Advisor simgesine tıklayın veya {0} tuşuna basın. Her hizmet kartı bir seviye gösterir: OK (yeşil), İzle (sarı), Uyarı (turuncu) veya Kritik (kırmızı)."
-    },
-    {
-      "key": "cityadvisor.welcome.s3.title",
-      "text": "Sorunlar olmadan önce çözün"
-    },
-    {
-      "key": "cityadvisor.welcome.s3.body",
-      "text": "Sorunlar sekmesi, önce ilgilenmeniz gerekenleri nedeni ve çözümüyle listeler. İzle, \"henüz sorun değil\" demektir: önceden planlayın. Planla, yeni bir bina için en iyi yeri ve maliyetini gösterir."
+      "text": "Yüzen City Advisor simgesine tıklayın veya {0} tuşuna basın. Simgedeki kırmızı rozet sizi bekleyen sorunları sayar."
     },
     {
       "key": "cityadvisor.welcome.s4.title",
-      "text": "Haritada görün"
+      "text": "Sorunlar olmadan önce çözün"
     },
     {
       "key": "cityadvisor.welcome.s4.body",
-      "text": "İşaretleri göstermek için {0} tuşuna basın. Haritayı süzmek için bir hizmet kartına tıklayın: hizmet alanları, otobüs hatları, doğa, risk altındaki evler ve takip edebileceğiniz hizmet araçları."
+      "text": "Sorunlar sekmesi, önce ilgilenmeniz gerekenleri nedeni ve çözümüyle listeler. İzle, \"henüz sorun değil\" demektir: önceden planlayın. Planla, yeni bir bina için en iyi yeri ve maliyetini gösterir."
     },
     {
       "key": "cityadvisor.welcome.s5.title",
-      "text": "Hazırsınız!"
+      "text": "Şehir sekmesi"
     },
     {
       "key": "cityadvisor.welcome.s5.body",
-      "text": "Panelin dişlisinde dil, yazı boyutu ve harita katmanları var. Bu turu oradan yeniden açabilirsiniz. Şehrinizi kurarken iyi eğlenceler!"
+      "text": "Üstten Şehir'e geçin. Sonraki yıldızın hedeflerini (her biri bir \"Bunu yapın\" planıyla), mali durumunuzu (nakit, borç, gelir), eğilimlerle şehrin nabzını ve şehir uyarılarını gösterir. Tek bir düğme tüm uyarıları haritada gösterir."
+    },
+    {
+      "key": "cityadvisor.welcome.s6.title",
+      "text": "Haritada görün"
+    },
+    {
+      "key": "cityadvisor.welcome.s6.body",
+      "text": "İşaretleri göstermek için {0} tuşuna basın. Haritayı süzmek için bir hizmet kartına tıklayın: hizmet alanları, otobüs hatları, tıkalı sokaklar, doğa, risk altındaki evler ve takip edebileceğiniz hizmet araçları."
+    },
+    {
+      "key": "cityadvisor.welcome.s8.title",
+      "text": "Hazırsınız!"
+    },
+    {
+      "key": "cityadvisor.welcome.s8.body",
+      "text": "Paneldeki dişlide dil, yazı boyutu, harita katmanları ve Açık veya Koyu tema var. Bu turu oradan yeniden açabilirsiniz. Şehrinizi kurarken iyi eğlenceler!"
     },
     {
       "key": "cityadvisor.config.showTour",
@@ -1967,6 +2187,10 @@
     {
       "key": "cityadvisor.detail.area",
       "text": "{0} parsel hizmet alıyor · ortalama {1} m · en uzak {2} m · {3} tanesi 400 m ötede"
+    },
+    {
+      "key": "cityadvisor.detail.budget",
+      "text": "Bina bütçesi %{0} · Şehir finansmanı %{1}"
     },
     {
       "key": "cityadvisor.help.legend",
@@ -2658,7 +2882,7 @@
     },
     {
       "key": "cityadvisor.card.parks",
-      "text": "Park binaları: {0} · {1}/ay (bütçe kalemi Parklar)"
+      "text": "Parklar: {0} · {1}/ay"
     },
     {
       "key": "cityadvisor.settings.machine",
@@ -2867,6 +3091,170 @@
     {
       "key": "cityadvisor.coach.effect.part",
       "text": "{0}, 100 üzerinden {1}: en zayıf bölüm."
+    },
+    {
+      "key": "cityadvisor.panel.andMore",
+      "text": "ve {0} tane daha"
+    },
+    {
+      "key": "cityadvisor.whatsnew.title",
+      "text": "City Advisor {0} sürümündeki yenilikler"
+    },
+    {
+      "key": "cityadvisor.whatsnew.show",
+      "text": "Göster"
+    },
+    {
+      "key": "cityadvisor.whatsnew.try",
+      "text": "Dene"
+    },
+    {
+      "key": "cityadvisor.whatsnew.close",
+      "text": "Kapat"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v121.bus.title",
+      "text": "Otobüs hattı önerileri"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v121.bus.body",
+      "text": "City Advisor artık tıkalı sokakları, yolcusu az hatları ve durağı olmayan bölgeleri bulur ve her birinin nasıl düzeltileceğini söyler. Ulaşım içinde YENİ kartlarını arayın."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v121.theme.title",
+      "text": "Koyu tema"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v121.theme.body",
+      "text": "Panelin artık koyu bir görünümü var. Dişli simgesinden istediğiniz zaman Açık veya Koyu seçin. Görmek için Dene'ye basın; geri dönebilirsiniz."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v121.speed.title",
+      "text": "Büyük şehirlerde daha akıcı"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v121.speed.body",
+      "text": "Panel ve taramalar artık büyük şehirleri yavaşlatmıyor."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v120.title",
+      "text": "1.2.0 · Hedef planları ve uyarılar"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v120.body",
+      "text": "Şehir sekmesi, sonraki yıldızın her hedefi için bir \"Bunu yapın\" planı verir. Oyun uyarıları çözümüyle gelir ve hepsi haritada gösterilebilir. Ayrıca yeni: bölge başına suç nedenleri, rahatlatma planı, her öneride para kontrolü ve inşa ederken kalan plan iğnesi."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v110.title",
+      "text": "1.1.0 · Şehir sekmesi ve mali durum"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v110.body",
+      "text": "Şehir sekmesi sonraki yıldızı, mali durumunuzu ve şehrin nabzını gösterir. Hizmetlerin Dolu ve Doygun seviyeleri var, boşa giden para işaretlenir. Haritada görmek için bir durak kartına veya hatta tıklayın."
+    },
+    {
+      "key": "cityadvisor.config.theme",
+      "text": "Tema"
+    },
+    {
+      "key": "cityadvisor.config.themeLight",
+      "text": "Açık"
+    },
+    {
+      "key": "cityadvisor.config.themeDark",
+      "text": "Koyu"
+    },
+    {
+      "key": "cityadvisor.new.chip",
+      "text": "YENİ"
+    },
+    {
+      "key": "cityadvisor.welcome.s3.title",
+      "text": "Seviyeleri anlayın"
+    },
+    {
+      "key": "cityadvisor.welcome.s3.body",
+      "text": "Her hizmet kartı bir seviye gösterir: OK (yeşil), İzle (sarı), Uyarı (turuncu) veya Kritik (kırmızı). İzle, henüz bir sorun olmadığı anlamına gelir. Listeyi ve haritayı o hizmete göre süzmek için bir karta tıklayın."
+    },
+    {
+      "key": "cityadvisor.welcome.s7.title",
+      "text": "Daha iyi otobüsler"
+    },
+    {
+      "key": "cityadvisor.welcome.s7.body",
+      "text": "Ulaşım otobüs önerileri verir: az yolcusu olan hatlar, yavaş hatlar, tıkanık sokaklar ve yürüme mesafesinde durağı olmayan evler. Önerilen duraklar ne yapılacağını söyler: bir hatta durak eklemek, bir hattı uzatmak veya iş bölgesine yeni hat kurmak. Haritada görmek için Göster düğmelerini kullanın."
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.causeTotal",
+      "text": "Oyun yürüyerek {0} m içinde bir durak arar. Burada {1} sakin ve {2} işin durağı yok. Toplamda {4} sakinin (%{3}) durağı yok.{5}"
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.causeNoJobs",
+      "text": "Oyun yürüyerek {0} m içinde bir durak arar. Burada {1} sakinin durağı yok.{5}"
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.causeTotalNoJobs",
+      "text": "Oyun yürüyerek {0} m içinde bir durak arar. Burada {1} sakinin durağı yok. Toplamda {4} sakinin (%{3}) durağı yok.{5}"
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.stops",
+      "text": "\nNe yapmalı, en yararlı olan önce:\n{0}"
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.planAdd",
+      "text": "{0}. {1} numaralı hatta {0} numaralı iğnede bir durak ekle (güzergâhı üzerinde). Yaklaşık {3} sakine ulaşır.{7}"
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.planAddMany",
+      "text": "{0}. {1} numaralı hatta {0} numaralı iğnelerde {4} durak ekle (güzergâhı üzerinde). Yaklaşık {3} sakine ulaşır.{7}"
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.planExtend",
+      "text": "{0}. {1} numaralı hattı {0} numaralı iğneye uzat: yaklaşık {2} m yeni güzergâh. Yaklaşık {3} sakine ulaşır.{7}"
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.planExtendMany",
+      "text": "{0}. {1} numaralı hattı {0} numaralı iğneye uzat ve {4} durak ekle: yaklaşık {2} m yeni güzergâh. Yaklaşık {3} sakine ulaşır.{7}"
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.planNew",
+      "text": "{0}. Yeni hat: {0} numaralı iğneden {5} iğnesindeki iş bölgesine (yaklaşık {2:0.0} km). Yaklaşık {3} sakine ulaşır."
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.planNewMany",
+      "text": "{0}. Yeni hat: {0} numaralı {4} iğneden geçerek {5} iğnesindeki iş bölgesine (yaklaşık {2:0.0} km). Yaklaşık {3} sakine ulaşır."
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.planNewNoJobs",
+      "text": "{0}. Yeni hat: {0} numaralı iğneden başlat ve insanların çalıştığı yere götür (büyük bir iş bölgesi bulunamadı). Yaklaşık {3} sakine ulaşır."
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.planLineJobs",
+      "text": " {1} numaralı hat zaten {6} işe ulaşıyor."
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.planLineFewJobs",
+      "text": " {1} numaralı hat az sayıda işe ulaşıyor: iş bölgesine de bir durak ekle, {5} iğnesi (yaklaşık {8:0.0} km)."
+    },
+    {
+      "key": "cityadvisor.busadvice.coverage.fixNoStops",
+      "text": "Yakından geçen bir hatta durak ekle ya da bir iş bölgesine de ulaşan yeni bir hat kur."
+    },
+    {
+      "key": "cityadvisor.action.showLine",
+      "text": "Hattı göster"
+    },
+    {
+      "key": "cityadvisor.action.showStreets",
+      "text": "Sokakları göster ({0})"
+    },
+    {
+      "key": "cityadvisor.action.goStop",
+      "text": "Durağa git"
+    },
+    {
+      "key": "cityadvisor.action.showHomesStops",
+      "text": "Evleri ve durakları göster"
     }
   ]
 }

@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Local contract test: checks that what City Advisor reads in the game still exists in the installed game version.
+       It loads Assembly-CSharp.dll by path (it does not reference it), and when the DLL is not there every test passes with a message.
+       It is NOT part of the CI (the game files are not on GitHub).
+       Run:  dotnet test -c Release
+       Another Steam library:  dotnet test -c Release -p:GameDir="D:\SteamLibrary\steamapps\common\Citystate Metropolis" -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <LangVersion>9.0</LangVersion>
+    <GameDir Condition="'$(GameDir)' == ''">C:\Program Files (x86)\Steam\steamapps\common\Citystate Metropolis</GameDir>
+    <ManagedDir Condition="'$(ManagedDir)' == ''">$(GameDir)\Citystate Metropolis_Data\Managed</ManagedDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Only the two copies of game enums that the mod keeps in Core. -->
+    <Compile Include="..\..\src\CityAdvisor\src\Core\Domain\LotStatus.cs" Link="Core\LotStatus.cs" />
+    <Compile Include="..\..\src\CityAdvisor\src\Core\Outcomes\GameAlerts.cs" Link="Core\GameAlerts.cs" />
+    <Compile Include="..\..\src\CityAdvisor\src\Core\Domain\Category.cs" Link="Core\Category.cs" />
+    <Compile Include="..\..\src\CityAdvisor\src\Core\Domain\Severity.cs" Link="Core\Severity.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+      <_Parameter1>ManagedDir</_Parameter1>
+      <_Parameter2>$(ManagedDir)</_Parameter2>
+    </AssemblyAttribute>
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
+    <PackageReference Include="xunit" Version="2.9.2" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2" />
+  </ItemGroup>
+</Project>

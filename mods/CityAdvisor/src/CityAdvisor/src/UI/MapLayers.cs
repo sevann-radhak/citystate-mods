@@ -32,7 +32,7 @@ namespace CityAdvisor.src.UI
         private const float NatureLift = 1.0f;
 
         private Material groundMat;
-        private readonly LayerMesh lines = new(), nature = new(), health = new(), route = new();
+        private readonly LayerMesh lines = new(), nature = new(), health = new(), route = new(), jams = new(), guides = new();
         private string linesKey, natureKey, healthKey;
 
         // The last nature content, so the dots can be rebuilt at another size when the camera height changes.
@@ -73,6 +73,8 @@ namespace CityAdvisor.src.UI
             ClearTransit();
             ClearNature();
             ClearHealth();
+            ClearJams();
+            ClearGuides();
             ClearRoute();
             DestroyMaterial(ref groundMat);
         }
@@ -143,6 +145,184 @@ namespace CityAdvisor.src.UI
                 }
             }
             lines.Set(b);
+        }
+
+        /// <summary>Width of the jammed streets, in metres at the nearest zoom. It grows with the camera height, like the vehicle route.</summary>
+        public const float JamWidth = 12f;
+
+        /// <summary>Dark edge around the band, in metres more than the band, so it reads on roads, grass and a transit line.</summary>
+        public const float JamEdgeExtra = 5f;
+
+        /// <summary>#E53935: a jam that is a warning.</summary>
+        public static readonly Color JamWarningColour = new(0.8980f, 0.2235f, 0.2078f, 1f);
+
+        /// <summary>#FB8C00: a jam that is information.</summary>
+        public static readonly Color JamInfoColour = new(0.9843f, 0.5490f, 0f, 1f);
+
+        /// <summary>Almost black edge of the jam bands.</summary>
+        public static readonly Color JamEdgeColour = new(0.0784f, 0.0314f, 0.1020f, 1f);
+
+        private const float JamLift = LineLift + 0.25f;   // Above the roads and the transit lines, below a chosen line
+        private string jamsKey;
+        private IReadOnlyList<CongestedRoad> jamRoads;
+        private float jamZoom = 1f;
+
+        /// <summary>
+        /// The streets of the "jammed streets" card: an opaque band (red #E53935 for a warning, orange #FB8C00 for information) on a
+        /// dark edge, above the roads. The band grows with the camera height. A road is drawn through its start, middle and end.
+        /// Rebuilt only when the streets or the zoom step change.
+        /// </summary>
+        public void ShowJams(IReadOnlyList<CongestedRoad> roads)
+        {
+            if (roads == null || roads.Count == 0)
+            {
+                ClearJams();
+                return;
+            }
+
+            System.Text.StringBuilder key = new();
+            for (int i = 0; i < roads.Count; i++)
+            {
+                _ = key.Append(roads[i].RoadIndex).Append(':').Append((int)roads[i].Severity).Append('|');
+            }
+            string text = key.ToString();
+            if (text == jamsKey && jams.HasMesh)
+            {
+                return;
+            }
+
+            jamsKey = text;
+            jamRoads = roads;
+            BuildJams();
+        }
+
+        private void BuildJams()
+        {
+            IReadOnlyList<CongestedRoad> roads = jamRoads;
+            float zoom = Mathf.Max(1f, jamZoom);
+            var b = new MeshBuilder();
+            for (int i = 0; i < roads.Count; i++)
+            {
+                b.Polyline(roads[i].Points, (JamWidth + JamEdgeExtra) * zoom, JamEdgeColour, JamLift);
+            }
+            for (int i = 0; i < roads.Count; i++)
+            {
+                b.Polyline(roads[i].Points, JamWidth * zoom, roads[i].Severity == Severity.Warning ? JamWarningColour : JamInfoColour, JamLift + 0.1f);
+            }
+            jams.Set(b);
+        }
+
+        private void FollowJamZoom(Camera cam)
+        {
+            if (jamRoads == null || jamRoads.Count == 0 || !jams.HasMesh)
+            {
+                return;
+            }
+
+            float zoom = NatureLayer.ZoomScale(cam.transform.position.y - jamRoads[0].Points[0].Y);
+            if (!Mathf.Approximately(zoom, jamZoom))
+            {
+                jamZoom = zoom;
+                BuildJams();
+            }
+        }
+
+        // Guide lines of the stop proposals: a thin dashed straight line from a suggested stop to the nearest point of its bus line, or to
+        // its job pin. Dark blue on a white edge; the dashes grow with the zoom like the other drawings.
+        public static readonly Color GuideColour = new(0.0824f, 0.3961f, 0.7529f, 1f);   // #1565C0, the colour of the stop pins
+        public static readonly Color GuideEdgeColour = new(1f, 1f, 1f, 0.95f);
+        public const float GuideWidth = 3f;
+        public const float GuideDash = 22f;
+        public const float GuideGap = 14f;
+        private const float GuideLift = LineLift + 0.35f;
+        private string guidesKey;
+        private IReadOnlyList<(MapPoint From, MapPoint To)> guideSegments;
+        private float guideZoom = 1f;
+
+        /// <summary>Dashed straight guides. Rebuilt only when the segments or the zoom step change. Null or empty clears them.</summary>
+        public void ShowGuides(IReadOnlyList<(MapPoint From, MapPoint To)> segments)
+        {
+            if (segments == null || segments.Count == 0)
+            {
+                ClearGuides();
+                return;
+            }
+
+            System.Text.StringBuilder key = new();
+            foreach ((MapPoint from, MapPoint to) in segments)
+            {
+                _ = key.Append(Mathf.RoundToInt(from.X)).Append(',').Append(Mathf.RoundToInt(from.Z)).Append('>')
+                    .Append(Mathf.RoundToInt(to.X)).Append(',').Append(Mathf.RoundToInt(to.Z)).Append('|');
+            }
+            string text = key.ToString();
+            if (text == guidesKey && guides.HasMesh)
+            {
+                return;
+            }
+
+            guidesKey = text;
+            guideSegments = segments;
+            BuildGuides();
+        }
+
+        private void BuildGuides()
+        {
+            float zoom = Mathf.Max(1f, guideZoom);
+            var b = new MeshBuilder();
+            foreach ((MapPoint from, MapPoint to) in guideSegments)
+            {
+                float length = from.GroundDistance(to);
+                if (length < 1f)
+                {
+                    continue;
+                }
+
+                float step = (GuideDash + GuideGap) * zoom;
+                float dash = GuideDash * zoom;
+                for (float at = 0f; at < length; at += step)
+                {
+                    float end = Mathf.Min(length, at + dash);
+                    MapPoint a = Along(from, to, at / length);
+                    MapPoint c = Along(from, to, end / length);
+                    b.Polyline(new[] { a, c }, (GuideWidth + 2f) * zoom, GuideEdgeColour, GuideLift);
+                    b.Polyline(new[] { a, c }, GuideWidth * zoom, GuideColour, GuideLift + 0.1f);
+                }
+            }
+            guides.Set(b);
+        }
+
+        private static MapPoint Along(MapPoint a, MapPoint b, float t)
+        {
+            return new MapPoint(a.X + ((b.X - a.X) * t), a.Y + ((b.Y - a.Y) * t), a.Z + ((b.Z - a.Z) * t));
+        }
+
+        private void FollowGuideZoom(Camera cam)
+        {
+            if (guideSegments == null || guideSegments.Count == 0 || !guides.HasMesh)
+            {
+                return;
+            }
+
+            float zoom = NatureLayer.ZoomScale(cam.transform.position.y - guideSegments[0].From.Y);
+            if (!Mathf.Approximately(zoom, guideZoom))
+            {
+                guideZoom = zoom;
+                BuildGuides();
+            }
+        }
+
+        public void ClearGuides()
+        {
+            guides.Clear();
+            guidesKey = null;
+            guideSegments = null;
+        }
+
+        public void ClearJams()
+        {
+            jams.Clear();
+            jamsKey = null;
+            jamRoads = null;
         }
 
         public void ClearTransit()
@@ -369,9 +549,13 @@ namespace CityAdvisor.src.UI
 
             FollowZoom(cam);
             FollowRouteZoom(cam);
+            FollowJamZoom(cam);
+            FollowGuideZoom(cam);
             nature.Draw(groundMat, cam);
             health.Draw(groundMat, cam);
             lines.Draw(groundMat, cam);
+            jams.Draw(groundMat, cam);
+            guides.Draw(groundMat, cam);
             route.Draw(groundMat, cam);
         }
 
