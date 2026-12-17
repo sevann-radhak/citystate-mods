@@ -10,6 +10,7 @@ namespace CityAdvisor.src.Core.Localization
         public const string PlanHide = Prefix + "plan.hide";
         public const string PlanTitle = Prefix + "plan.title";
         public const string PlanWhy = Prefix + "plan.why";
+        public const string PlanRelief = Prefix + "plan.relief";
         public const string PlanWhyFull = Prefix + "plan.whyFull";
         public const string PlanDistance = Prefix + "plan.distance";
         public const string PlanBuild = Prefix + "plan.build";

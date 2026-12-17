@@ -435,9 +435,8 @@ namespace CityAdvisor.Tests
             List<Advice> cards = AdvisorGameAlerts(counts, new List<Advice>());
             Advice education = cards.Single(a => a.Category == Category.Education && !a.AnyCategory);
             Assert.Equal(Severity.Warning, education.Severity);
-            Advice others = cards.Single(a => a.AnyCategory);
-            Assert.Equal(Severity.Info, others.Severity);
-            Assert.Equal(12, others.Args[0]);
+            // Unemployment and parking have their own cards (AlertAdvisor): nothing is left for "other alerts".
+            Assert.DoesNotContain(cards, a => a.AnyCategory);
 
             // A problem card of the category already says it: no extra card.
             var existing = new List<Advice> { new() { Category = Category.Education, Severity = Severity.Critical } };

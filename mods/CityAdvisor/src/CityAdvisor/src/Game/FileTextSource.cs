@@ -36,7 +36,7 @@ namespace CityAdvisor.src.Game
             }
             catch (Exception e)
             {
-                Problem = "file unreadable: " + e.Message;
+                Problem = "file unreadable: " + CityAdvisor.src.Core.Robustness.PathScrub.Clean(e.Message, Home());
             }
 
             if (texts.Count == 0)
@@ -119,6 +119,12 @@ namespace CityAdvisor.src.Game
                 }
             }
             return result;
+        }
+
+        private static string Home()
+        {
+            try { return Environment.GetFolderPath(Environment.SpecialFolder.UserProfile); }
+            catch (Exception) { return null; }
         }
     }
 }

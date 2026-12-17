@@ -1,6 +1,7 @@
 using CityAdvisor.src.Core.Fleet;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Reflection;
 using UnityEngine;
 
@@ -23,6 +24,13 @@ namespace CityAdvisor.src.Game.Fleet
 
         private static readonly HashSet<FleetKind> logged = new();
         private static readonly Dictionary<string, FieldInfo> fields = new();
+
+        /// <summary>True when the four TrafficManager fields exist (game check). The reads have a fallback, but a missing field means a new game version.</summary>
+        public static bool AllFieldsPresent()
+        {
+            const BindingFlags Flags = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Instance;
+            return FieldNames.Values.All(name => typeof(TrafficManager).GetField(name, Flags) != null);
+        }
 
         /// <summary>Workers per vehicle of a fleet. Null for buses (no staff rule).</summary>
         public static int? WorkersPerVehicle(FleetKind kind)

@@ -37,7 +37,7 @@ namespace CityAdvisor.src.UI
             }
         }
 
-        // A simple tree (round crown and trunk), used for parks: the game has no park icon in its UI.
+        // A simple tree (round crown and trunk), used for nature and parks: the game has no tree icon in its UI.
         public static Sprite Tree
         {
             get
@@ -154,6 +154,29 @@ namespace CityAdvisor.src.UI
                 }
 
                 return cross;
+            }
+        }
+
+        private static Sprite close;
+
+        /// <summary>A white X: the cross turned 45 degrees.</summary>
+        public static Sprite Close
+        {
+            get
+            {
+                if (close == null)
+                {
+                    close = Make(64, (x, y) =>
+                    {
+                        float u = (x + y) * 0.7071f;
+                        float v = (x - y) * 0.7071f;
+                        float horizontal = Mathf.Max(Mathf.Abs(u) - 0.26f, Mathf.Abs(v) - 0.8f);
+                        float vertical = Mathf.Max(Mathf.Abs(v) - 0.26f, Mathf.Abs(u) - 0.8f);
+                        return Mathf.Clamp01(0.5f - (Mathf.Min(horizontal, vertical) * 40f));
+                    });
+                }
+
+                return close;
             }
         }
 

@@ -14,7 +14,7 @@
     },
     {
       "key": "cityadvisor.panel.footer",
-      "text": "F6 markeringen · F9 paneel · Klik op een gebouw om het te selecteren"
+      "text": "{0} markeringen · {1} paneel · Klik op een gebouw om het te selecteren"
     },
     {
       "key": "cityadvisor.panel.showingAll",
@@ -66,7 +66,7 @@
     },
     {
       "key": "cityadvisor.detail.network",
-      "text": "Netwerk op {0} %"
+      "text": "Netwerk op {0}%"
     },
     {
       "key": "cityadvisor.action.view",
@@ -90,7 +90,7 @@
     },
     {
       "key": "cityadvisor.action.showHomesTooltip",
-      "text": "Kiest het filter Gezondheid en markeert de huizen op de kaart: rood kritiek, oranje waarschuwing, geel in de gaten houden. De camera gaat erheen."
+      "text": "Toont alleen deze huizen op de kaart: rood kritiek, oranje waarschuwing, geel in de gaten houden. Klik nogmaals, druk op {0} of op het X in de kaartbalk om alles te zien."
     },
     {
       "key": "cityadvisor.map.affectedHome",
@@ -102,11 +102,11 @@
     },
     {
       "key": "cityadvisor.card.usage",
-      "text": "gebruik {0} %"
+      "text": "gebruik {0}%"
     },
     {
       "key": "cityadvisor.card.network",
-      "text": "netwerk {0} %"
+      "text": "netwerk {0}%"
     },
     {
       "key": "cityadvisor.card.critical",
@@ -122,7 +122,7 @@
     },
     {
       "key": "cityadvisor.value.ratio",
-      "text": "{0} / {1} ({2} %)"
+      "text": "{0} / {1} ({2}%)"
     },
     {
       "key": "cityadvisor.value.workers",
@@ -162,7 +162,7 @@
     },
     {
       "key": "cityadvisor.settings.markers",
-      "text": "Markeringen tonen (F6)"
+      "text": "Markeringen tonen ({0})"
     },
     {
       "key": "cityadvisor.settings.labels",
@@ -186,7 +186,7 @@
     },
     {
       "key": "cityadvisor.fix.fundingSuffix",
-      "text": "Verhoog de financiering (nu {0} %)."
+      "text": "Verhoog de financiering (nu {0}%, ongeveer +{1}/maand)."
     },
     {
       "key": "cityadvisor.category.education",
@@ -310,7 +310,7 @@
     },
     {
       "key": "cityadvisor.problem.network.title",
-      "text": "Netwerk {0} op {1} %"
+      "text": "Netwerk {0} op {1}%"
     },
     {
       "key": "cityadvisor.cause.underConstruction",
@@ -326,7 +326,7 @@
     },
     {
       "key": "cityadvisor.cause.abandoned",
-      "text": "Het gebouw werkt niet."
+      "text": "Het spel heeft dit gebouw gesloten. Veelvoorkomende oorzaken: geen stroom, water, straat of vraag, of lage grondwaarde."
     },
     {
       "key": "cityadvisor.cause.bankrupt",
@@ -350,7 +350,7 @@
     },
     {
       "key": "cityadvisor.cause.overCapacity",
-      "text": "{0} gebruikers voor {1} plaatsen ({2} %)."
+      "text": "{0} gebruikers voor {1} plaatsen ({2}%)."
     },
     {
       "key": "cityadvisor.cause.nearlyFull",
@@ -358,7 +358,7 @@
     },
     {
       "key": "cityadvisor.cause.fewWorkers",
-      "text": "{0} van {1} banen bezet."
+      "text": "{0} van {1} banen vervuld. Met alle banen vervuld: {2} plaatsen voor {3} gebruikers."
     },
     {
       "key": "cityadvisor.cause.networkOverloaded",
@@ -378,7 +378,7 @@
     },
     {
       "key": "cityadvisor.fix.noRoad",
-      "text": "Werknemers en bezoekers kunnen dit perceel niet bereiken."
+      "text": "Verbind dit perceel met een straat van het wegennet."
     },
     {
       "key": "cityadvisor.fix.flooded",
@@ -390,7 +390,7 @@
     },
     {
       "key": "cityadvisor.fix.noWorkers",
-      "text": "Weinig werklozen in de buurt: zoneer meer woningen of verbeter het vervoer."
+      "text": "Weinig mensen kunnen deze banen vervullen. Zone huizen in de buurt of zet een buslijn in de buurt. Gebruik niet UITBREIDEN."
     },
     {
       "key": "cityadvisor.fix.nearlyFull",
@@ -398,7 +398,7 @@
     },
     {
       "key": "cityadvisor.fix.fewWorkers",
-      "text": "Zoneer meer woningen in de buurt."
+      "text": "Vul eerst de banen: zone huizen in de buurt of zet een buslijn in de buurt. Gebruik niet UITBREIDEN."
     },
     {
       "key": "cityadvisor.fix.networkEnergy",
@@ -450,15 +450,15 @@
     },
     {
       "key": "cityadvisor.trend.falling",
-      "text": "{0} %/maand"
+      "text": "{0}%/maand"
     },
     {
       "key": "cityadvisor.trend.rising",
-      "text": "{0} %/maand · vol over ~{1} maanden"
+      "text": "{0}%/maand · vol over ongeveer {1} maanden"
     },
     {
       "key": "cityadvisor.trend.risingNow",
-      "text": "{0} %/maand · nu vol"
+      "text": "{0}%/maand · nu vol"
     },
     {
       "key": "cityadvisor.insight.expensive",
@@ -474,7 +474,7 @@
     },
     {
       "key": "cityadvisor.card.fullIn",
-      "text": "eerste vol over ~{0} mnd"
+      "text": "eerste vol over ongeveer {0} mnd"
     },
     {
       "key": "cityadvisor.panel.monthlyCost",
@@ -562,7 +562,7 @@
     },
     {
       "key": "cityadvisor.config.textSizeValue",
-      "text": "Tekstgrootte: {0} %"
+      "text": "Tekstgrootte: {0}%"
     },
     {
       "key": "cityadvisor.config.textSizeReset",
@@ -574,7 +574,7 @@
     },
     {
       "key": "cityadvisor.rings.strength",
-      "text": "Sterkte ringen: {0} %"
+      "text": "Sterkte ringen: {0}%"
     },
     {
       "key": "cityadvisor.settings.ringStrength",
@@ -585,12 +585,8 @@
       "text": "Toont: {0} · {1}"
     },
     {
-      "key": "cityadvisor.panel.doFirst",
-      "text": "Eerst: {0}"
-    },
-    {
       "key": "cityadvisor.marker.tooltip",
-      "text": "{0} · {1} % · {2}. {3}"
+      "text": "{0} · {1}% · {2}. {3}"
     },
     {
       "key": "cityadvisor.marker.level.critical",
@@ -622,7 +618,7 @@
     },
     {
       "key": "cityadvisor.plan.why",
-      "text": "Waarom hier: dekt {0} van {1} percelen zonder {2} binnen 400 m ({3} %)."
+      "text": "Waarom hier: dekt {0} van {1} percelen zonder {2} binnen 400 m ({3}%)."
     },
     {
       "key": "cityadvisor.plan.distance",
@@ -634,7 +630,7 @@
     },
     {
       "key": "cityadvisor.plan.cost",
-      "text": "Kosten: ongeveer {0} per maand (+{1} % van je dienstenuitgaven)."
+      "text": "Kosten: ongeveer {0} per maand (+{1}% van je dienstenuitgaven)."
     },
     {
       "key": "cityadvisor.chip.count",
@@ -738,7 +734,7 @@
     },
     {
       "key": "cityadvisor.plan.whyFull",
-      "text": "Waarom hier: binnen 400 m van {0} van de {1} percelen zonder plaats in {2} ({3} %)."
+      "text": "Waarom hier: binnen 400 m van {0} van de {1} percelen zonder plaats in {2} ({3}%)."
     },
     {
       "key": "cityadvisor.plan.cashFlow",
@@ -758,7 +754,7 @@
     },
     {
       "key": "cityadvisor.panel.keepFilterTooltip",
-      "text": "F6 toont alleen dit filter, ook met het paneel gesloten. Wijzig of wis het hier wanneer je wilt."
+      "text": "{0} toont alleen dit filter, ook met het paneel dicht. Wijzig of wis het hier op elk moment."
     },
     {
       "key": "cityadvisor.panel.staff",
@@ -810,7 +806,7 @@
     },
     {
       "key": "cityadvisor.card.natureBelow",
-      "text": "{0} % van bewoners onder 50"
+      "text": "{0}% van bewoners onder 50"
     },
     {
       "key": "cityadvisor.status.busFleetShort",
@@ -822,7 +818,7 @@
     },
     {
       "key": "cityadvisor.cause.busFleetShort",
-      "text": "Lijnen hebben {0} bussen nodig; de remises hebben er {1} ({2} %)."
+      "text": "Lijnen hebben {0} bussen nodig; de remises hebben er {1} ({2}%)."
     },
     {
       "key": "cityadvisor.fix.busFleetShort",
@@ -854,11 +850,11 @@
     },
     {
       "key": "cityadvisor.cause.lowNature",
-      "text": "Natuur bij woningen: gemiddeld {0} van 100; {1} % van de bewoners woont onder 50."
+      "text": "Natuur bij woningen: gemiddeld {0} van 100; {1}% van de bewoners woont onder 50."
     },
     {
       "key": "cityadvisor.fix.lowNature",
-      "text": "Plaats bomen, bloemen of decoraties dicht bij woningen: elk object helpt alleen de directe omgeving. Gezondheid stijgt tot +10."
+      "text": "Plaats bomen, bloemen, decoraties of hekken bij huizen. Gezondheid loopt van −10 bij natuur 0 tot +10 bij natuur 100."
     },
     {
       "key": "cityadvisor.detail.busesFree",
@@ -874,7 +870,7 @@
     },
     {
       "key": "cityadvisor.card.natureHelp",
-      "text": "Natuur komt van bomen, bloemen, decoratie en hekken bij huizen. Elk item helpt maar een paar meter.\nSpelweergave: Milieu."
+      "text": "Natuur komt van de bomen op het land, water, en de bomen, bloemen, decoraties en hekken die je plaatst. Het spel combineert ze in zijn Omgevingskaart. Parkgebouwen helpen via de voorwerpen eromheen.\nSpeloverlay: Omgeving."
     },
     {
       "key": "cityadvisor.map.natureTooltip",
@@ -970,7 +966,7 @@
     },
     {
       "key": "cityadvisor.cause.gettingFull",
-      "text": "{0} van {1} plaatsen gebruikt ({2} %)."
+      "text": "{0} van {1} plaatsen gebruikt ({2}%)."
     },
     {
       "key": "cityadvisor.fix.gettingFull",
@@ -978,7 +974,7 @@
     },
     {
       "key": "cityadvisor.cause.networkWatch",
-      "text": "Het net gebruikt meer dan 80 % van zijn capaciteit. Plan nu nieuwe capaciteit."
+      "text": "Het net gebruikt meer dan 80% van zijn capaciteit. Plan nu nieuwe capaciteit."
     },
     {
       "key": "cityadvisor.status.busFleetTight",
@@ -986,11 +982,11 @@
     },
     {
       "key": "cityadvisor.problem.busFleetTight.title",
-      "text": "De lijnen gebruiken {0} % van de bussen"
+      "text": "De lijnen gebruiken {0}% van de bussen"
     },
     {
       "key": "cityadvisor.cause.busFleetTight",
-      "text": "De lijnen vragen {0} bussen; de depots hebben {1} ({2} %)."
+      "text": "De lijnen vragen {0} bussen; de depots hebben {1} ({2}%)."
     },
     {
       "key": "cityadvisor.fix.busFleetTight",
@@ -1090,7 +1086,7 @@
     },
     {
       "key": "cityadvisor.health.fix.pollution",
-      "text": "Houd industrie en drukke wegen weg van deze huizen. Bomen geven natuur, geen schone lucht."
+      "text": "Verplaats industrie en drukke wegen weg van deze huizen. Bomen en decoraties voegen natuur toe; ze halen de vervuiling niet weg."
     },
     {
       "key": "cityadvisor.gameAlert.title",
@@ -1330,7 +1326,7 @@
     },
     {
       "key": "cityadvisor.advice.note.networkNeed",
-      "text": "Voeg ongeveer {0} capaciteit toe (verbruik × 1,15 - capaciteit)."
+      "text": "Bouw ongeveer {0} meer capaciteit: 15% boven wat de stad nu gebruikt."
     },
     {
       "key": "cityadvisor.advice.networksFirst.title",
@@ -1414,7 +1410,7 @@
     },
     {
       "key": "cityadvisor.card.percent",
-      "text": "{0} %"
+      "text": "{0}%"
     },
     {
       "key": "cityadvisor.card.destination",
@@ -1470,15 +1466,11 @@
     },
     {
       "key": "cityadvisor.panel.icons",
-      "text": "Tonen/Verbergen (F6)"
+      "text": "Tonen/Verbergen ({0})"
     },
     {
       "key": "cityadvisor.panel.iconsTooltip",
-      "text": "Kaartpictogrammen tonen of verbergen (F6)"
-    },
-    {
-      "key": "cityadvisor.panel.headerBuildings",
-      "text": "Gebouwen {0}"
+      "text": "Kaartpictogrammen tonen of verbergen ({0})"
     },
     {
       "key": "cityadvisor.panel.headerCritical",
@@ -1534,7 +1526,7 @@
     },
     {
       "key": "cityadvisor.welcome.s2.body",
-      "text": "Klik op het zwevende City Advisor-pictogram of druk op F9. Elke dienstkaart toont een niveau: OK (groen), In de gaten houden (geel), Waarschuwing (oranje) of Kritiek (rood)."
+      "text": "Klik op het zwevende City Advisor-pictogram of druk op {0}. Elke dienstkaart toont een niveau: OK (groen), Opletten (geel), Waarschuwing (oranje) of Kritiek (rood)."
     },
     {
       "key": "cityadvisor.welcome.s3.title",
@@ -1550,7 +1542,7 @@
     },
     {
       "key": "cityadvisor.welcome.s4.body",
-      "text": "Druk op F6 om de markeringen te tonen. Klik op een dienstkaart om de kaart te filteren: dienstgebieden, buslijnen, natuur, huizen in gevaar en dienstvoertuigen die je kunt volgen."
+      "text": "Druk op {0} om de markeringen te tonen. Klik op een dienstkaart om de kaart te filteren: dekkingsgebieden, buslijnen, natuur, huizen in gevaar en dienstvoertuigen die je kunt volgen."
     },
     {
       "key": "cityadvisor.welcome.s5.title",
@@ -1570,7 +1562,7 @@
     },
     {
       "key": "cityadvisor.cause.full",
-      "text": "{0} gebruikers voor {1} plaatsen ({2} %)."
+      "text": "{0} gebruikers voor {1} plaatsen ({2}%)."
     },
     {
       "key": "cityadvisor.problem.full.title",
@@ -1602,7 +1594,7 @@
     },
     {
       "key": "cityadvisor.cause.networkExpenses",
-      "text": "Het netwerk gebruikt maar {0} % van zijn capaciteit. Het spel markeert deze gebouwen als verspild geld."
+      "text": "Het netwerk gebruikt maar {0}% van zijn capaciteit. Het spel markeert deze gebouwen als verspild geld."
     },
     {
       "key": "cityadvisor.problem.networkExpenses.title",
@@ -1630,7 +1622,7 @@
     },
     {
       "key": "cityadvisor.fix.expandGain",
-      "text": "UITBREIDEN geeft +{0} plaatsen voor {1}."
+      "text": "UITBREIDEN geeft +{0} plaatsen voor {1} (ongeveer +{2}/maand)."
     },
     {
       "key": "cityadvisor.fix.expandNoCash",
@@ -1642,7 +1634,7 @@
     },
     {
       "key": "cityadvisor.problem.groupFullest",
-      "text": "Totaal: {0} gebruikers voor {1} plaatsen ({2} %). Het volst: {3} met {4} %."
+      "text": "Totaal: {0} gebruikers voor {1} plaatsen ({2}%). Het volst: {3} met {4}%."
     },
     {
       "key": "cityadvisor.detail.level",
@@ -1658,11 +1650,7 @@
     },
     {
       "key": "cityadvisor.help.overFull",
-      "text": "Het spel laat geen woning zonder deze dienst. Boven 100 % bedient het gebouw al zijn gebruikers, maar de kwaliteit daalt. Bij 200 % is de kwaliteit 0. Gebruik UITBREIDEN of bouw een ander gebouw."
-    },
-    {
-      "key": "cityadvisor.gameAlert.fix.securityEducation",
-      "text": "De opleiding van deze huizen is {2} van 100. Lage opleiding verhoogt de criminaliteit. Bouw of verbeter scholen in de buurt, en een politiebureau."
+      "text": "Het spel laat geen huis zonder deze voorziening. Boven 100% bedient het gebouw al zijn gebruikers, maar de kwaliteit daalt. Bij 200% geven politie en brandweer geen kwaliteit meer; ziekenhuizen en scholen houden een beetje. Gebruik UITBREIDEN of bouw nog een gebouw."
     },
     {
       "key": "cityadvisor.city.noData",
@@ -1734,7 +1722,7 @@
     },
     {
       "key": "cityadvisor.city.finance.debtValue",
-      "text": "{0} ({1} % van het bbp)"
+      "text": "{0} ({1}% van het bbp)"
     },
     {
       "key": "cityadvisor.city.finance.debtLimit",
@@ -1754,7 +1742,7 @@
     },
     {
       "key": "cityadvisor.city.finance.repaymentValue",
-      "text": "{0} per maand ({1} %)"
+      "text": "{0} per maand ({1}%)"
     },
     {
       "key": "cityadvisor.city.finance.interest",
@@ -1770,7 +1758,7 @@
     },
     {
       "key": "cityadvisor.city.finance.inflationValue",
-      "text": "{0} % ({1} per maand)"
+      "text": "{0}% ({1} per maand)"
     },
     {
       "key": "cityadvisor.city.finance.spending",
@@ -1786,7 +1774,7 @@
     },
     {
       "key": "cityadvisor.city.tax.value",
-      "text": "{0} %: {1} per maand"
+      "text": "{0}%: {1} per maand"
     },
     {
       "key": "cityadvisor.city.tax.nobody",
@@ -1858,11 +1846,11 @@
     },
     {
       "key": "cityadvisor.finance.debt.title",
-      "text": "Hoge schuld: {0} % van de limiet"
+      "text": "Hoge schuld: {0}% van de limiet"
     },
     {
       "key": "cityadvisor.finance.debt.cause",
-      "text": "Schuld {1} bij een limiet van {2}. Het spel toont zijn schuldicoon boven 50 %."
+      "text": "Schuld {1} bij een limiet van {2}. Het spel toont zijn schuldicoon boven 50%."
     },
     {
       "key": "cityadvisor.finance.debt.fix",
@@ -1878,7 +1866,7 @@
     },
     {
       "key": "cityadvisor.plan.payLoan",
-      "text": "Je kunt het betalen met een automatische lening: de schuld stijgt naar {0} ({1} % van het bbp)."
+      "text": "Je kunt het betalen met een automatische lening: de schuld stijgt tot {0} ({1}% van het bbp) en kost ongeveer {2}/maand extra."
     },
     {
       "key": "cityadvisor.plan.payNo",
@@ -1918,7 +1906,7 @@
     },
     {
       "key": "cityadvisor.legend.commute",
-      "text": "Reizen naar werk: auto {0} % · bus {1} % · te voet {2} %"
+      "text": "Reizen naar werk: auto {0}% · bus {1}% · te voet {2}%"
     },
     {
       "key": "cityadvisor.legend.showAll",
@@ -1946,7 +1934,7 @@
     },
     {
       "key": "cityadvisor.city.head.debt",
-      "text": "Schuld {0} % van het bbp"
+      "text": "Schuld {0}% van het bbp"
     },
     {
       "key": "cityadvisor.city.verdict.surplus",
@@ -1962,7 +1950,7 @@
     },
     {
       "key": "cityadvisor.city.taxCover",
-      "text": "Belastingen betalen {0} % van de dienstkosten."
+      "text": "Belastingen betalen {0}% van de dienstkosten."
     },
     {
       "key": "cityadvisor.city.pulse.productivityLabel",
@@ -1998,7 +1986,7 @@
     },
     {
       "key": "cityadvisor.help.city.tax",
-      "text": "<b>Belastinginkomsten</b>\nWat huizen en bedrijven elke maand betalen. Elke klasse betaalt haar tarief over haar activiteit: bij 15 % geeft één punt meer ongeveer 6,7 % meer inkomsten van die klasse.\nMaar hogere belastingen remmen de stad: gezinnen hebben minder geld en bedrijven produceren minder."
+      "text": "<b>Belastinginkomsten</b>\nWat huizen en bedrijven elke maand betalen. Elke klasse betaalt haar tarief over haar activiteit: bij 15% geeft één punt meer ongeveer 6,7% meer inkomsten van die klasse.\nMaar hogere belastingen remmen de stad: gezinnen hebben minder geld en bedrijven produceren minder."
     },
     {
       "key": "cityadvisor.help.city.costs",
@@ -2006,7 +1994,7 @@
     },
     {
       "key": "cityadvisor.help.city.debt",
-      "text": "<b>Schuld</b>\nWat de stad verschuldigd is en hoe groot dat is ten opzichte van de economie (bbp). Elke maand betaal je een deel terug plus rente.\nGroen: minder dan 30 % van de schuldlimiet. Oranje: 30–50 %. Rood: meer dan de helft van de limiet; daar waarschuwt het spel. De pijl is de verandering in 12 maanden."
+      "text": "<b>Schuld</b>\nWat de stad verschuldigd is en hoe groot dat is ten opzichte van de economie (bbp). Elke maand betaal je een deel terug plus rente.\nGroen: minder dan 30% van de schuldlimiet. Oranje: 30–50%. Rood: meer dan de helft van de limiet; daar waarschuwt het spel. De pijl is de verandering in 12 maanden."
     },
     {
       "key": "cityadvisor.help.city.limit",
@@ -2070,7 +2058,815 @@
     },
     {
       "key": "cityadvisor.help.pulse.bcondi",
-      "text": "<b>Ondernemersklimaat</b>\n60 % komt van lage belastingen en lage inflatie. 40 % komt van genoeg werknemers voor de bedrijfsbanen.\nStaan banen leeg, bouw dan huizen voor de werknemers."
+      "text": "<b>Ondernemersklimaat</b>\n60% komt van lage belastingen en lage inflatie. 40% komt van genoeg werknemers voor de bedrijfsbanen.\nStaan banen leeg, bouw dan huizen voor de werknemers."
+    },
+    {
+      "key": "cityadvisor.advice.fix.relief",
+      "text": "Bouw een {0} met minstens {1} plaatsen ({2} blokken) op de gemarkeerde plek, dicht bij de huizen van het volle gebouw."
+    },
+    {
+      "key": "cityadvisor.advice.note.relief",
+      "text": "Het neemt ongeveer {3} gebruikers over van {4} ({5}% → {6}%). Het dekt {7} percelen op meer dan 400 m. Gemiddelde afstand {8} → {9} m."
+    },
+    {
+      "key": "cityadvisor.plan.relief",
+      "text": "Waarom hier: de huizen van het volle gebouw hebben geen ander gebouw binnen 400 m. Het nieuwe gebouw zou voor {0}% gebruikt worden."
+    },
+    {
+      "key": "cityadvisor.crime.title",
+      "text": "Onveilig gebied: {0} gebouwen"
+    },
+    {
+      "key": "cityadvisor.crime.title.one",
+      "text": "1 onveilig gebouw"
+    },
+    {
+      "key": "cityadvisor.crime.title.many",
+      "text": "{0} onveilige gebouwen in {5} gebieden"
+    },
+    {
+      "key": "cityadvisor.crime.cause",
+      "text": "Veiligheid {1}/100. Hoofdoorzaak: {2}."
+    },
+    {
+      "key": "cityadvisor.crime.fix",
+      "text": "{3}Het % is hoeveel elke stap de misdaad hier verlaagt."
+    },
+    {
+      "key": "cityadvisor.crime.step.wait",
+      "text": "Wacht: de opleiding stijgt vanzelf van {0} naar {1}"
+    },
+    {
+      "key": "cityadvisor.card.atRisk",
+      "text": "{0} gebouwen in gevaar"
+    },
+    {
+      "key": "cityadvisor.card.atRisk.one",
+      "text": "1 gebouw in gevaar"
+    },
+    {
+      "key": "cityadvisor.city.security.title",
+      "text": "Veiligheid"
+    },
+    {
+      "key": "cityadvisor.city.security.total",
+      "text": "{0} gebouwen met weinig veiligheid, {1} in de gaten houden."
+    },
+    {
+      "key": "cityadvisor.city.goal.plan",
+      "text": "Plan"
+    },
+    {
+      "key": "cityadvisor.coach.tax.cost",
+      "text": "Woonbelasting verlagen naar 10% kost {0}/maand. Saldo daarna: {1}/maand."
+    },
+    {
+      "key": "cityadvisor.coach.tax.points",
+      "text": "Verlaag 1 punt per maand. Je kunt nu {0} punten verlagen zonder negatief saldo ({1}/maand per punt)."
+    },
+    {
+      "key": "cityadvisor.coach.tax.sources",
+      "text": "Zoek eerst het geld: gebouwen met het label Te groot kosten {0}/maand."
+    },
+    {
+      "key": "cityadvisor.coach.tax.wealth",
+      "text": "Elk punt minder geeft ongeveer {0} welvaart extra aan elk huis: het helpt bij het doel middenklasse."
+    },
+    {
+      "key": "cityadvisor.coach.class.ready",
+      "text": "{0} huizen hebben al een welvaart boven {2}: ze stijgen door als grondwaarde en vraag het toelaten. Nu gemiddeld: {1}."
+    },
+    {
+      "key": "cityadvisor.coach.class.productivity",
+      "text": "Lage lonen: de gemiddelde productiviteit van hun banen is {0}. Banen met opgeleide werknemers betalen meer."
+    },
+    {
+      "key": "cityadvisor.coach.class.health",
+      "text": "Gezondheidskosten nemen {0} punten welvaart weg. Betere gezondheid verlaagt ze."
+    },
+    {
+      "key": "cityadvisor.coach.class.commute",
+      "text": "{0}% van de bewoners reist meer dan 400 s naar het werk ({1} punten verloren). Zet banen en vervoer bij hen in de buurt."
+    },
+    {
+      "key": "cityadvisor.coach.class.tax",
+      "text": "Woonbelasting boven 18% neemt welvaart weg."
+    },
+    {
+      "key": "cityadvisor.coach.edu.full",
+      "text": "Volle scholen verliezen kwaliteit: {0}."
+    },
+    {
+      "key": "cityadvisor.coach.edu.university",
+      "text": "{0}% van de huizen heeft geen universiteit: hun opleiding stopt bij 80."
+    },
+    {
+      "key": "cityadvisor.coach.edu.quality",
+      "text": "Laagste schoolkwaliteit: {0} ({1}). Kwaliteit groeit met een gemengd sociaal niveau en een volledig budget."
+    },
+    {
+      "key": "cityadvisor.coach.edu.slow",
+      "text": "Opleiding verandert langzaam: elke update dicht 10% van het verschil."
+    },
+    {
+      "key": "cityadvisor.coach.schools.mix",
+      "text": "Scholen met weinig sociale menging: {0} (laagste {1}). Bouw woningen voor middelhoge of hoge inkomens in hun buurt."
+    },
+    {
+      "key": "cityadvisor.coach.debt.months",
+      "text": "Bij {1}% per maand bereikt de schuld in ongeveer {0} maanden 50% van het bbp."
+    },
+    {
+      "key": "cityadvisor.coach.debt.rate",
+      "text": "Je saldo laat een hoger aflossingspercentage toe."
+    },
+    {
+      "key": "cityadvisor.coach.health.cause",
+      "text": "{0}: {1} punten gezondheid verloren."
+    },
+    {
+      "key": "cityadvisor.coach.part",
+      "text": "Verhoog {0}: nu {1} van 100."
+    },
+    {
+      "key": "cityadvisor.coach.jobs",
+      "text": "Werkloosheid {0}%. Vraag naar banen: {1}. Zone kantoren, winkels of industrie."
+    },
+    {
+      "key": "cityadvisor.coach.pop",
+      "text": "Woonvraag: {0}. Zone woningen waar banen en diensten zijn."
+    },
+    {
+      "key": "cityadvisor.crime.why.newHomes",
+      "text": "nieuwe huizen, opleiding {0}"
+    },
+    {
+      "key": "cityadvisor.crime.why.schools",
+      "text": "scholen geven weinig opleiding"
+    },
+    {
+      "key": "cityadvisor.crime.why.police",
+      "text": "politie overbelast of met een klein budget"
+    },
+    {
+      "key": "cityadvisor.crime.why.lowClass",
+      "text": "veel huizen met een laag inkomen"
+    },
+    {
+      "key": "cityadvisor.crime.why.dense",
+      "text": "veel mensen in weinig gebouwen"
+    },
+    {
+      "key": "cityadvisor.crime.cut",
+      "text": " → ongeveer {0}% minder criminaliteit"
+    },
+    {
+      "key": "cityadvisor.crime.step.schoolRoom",
+      "text": "Geef ruimte aan {0} ({1}%): breid uit of bouw er nog een in de buurt"
+    },
+    {
+      "key": "cityadvisor.crime.step.schoolBudget",
+      "text": "Budget van {0} naar 100% (nu {1}%)"
+    },
+    {
+      "key": "cityadvisor.crime.step.newElementary",
+      "text": "Bouw een basisschool op de gemarkeerde plek (Plan)"
+    },
+    {
+      "key": "cityadvisor.crime.step.newHighSchool",
+      "text": "Bouw een middelbare school op de gemarkeerde plek (Plan)"
+    },
+    {
+      "key": "cityadvisor.crime.step.policeBudget",
+      "text": "Budget van {0} naar 100% (nu {1}%)"
+    },
+    {
+      "key": "cityadvisor.crime.step.policeRoom",
+      "text": "{0} zit op {1}%: bouw een politiebureau op de gemarkeerde plek (Plan)"
+    },
+    {
+      "key": "cityadvisor.crime.step.newPolice",
+      "text": "Bouw een politiebureau op de gemarkeerde plek (Plan)"
+    },
+    {
+      "key": "cityadvisor.crime.step.middleClass",
+      "text": "Help deze huizen naar de middenklasse ({0}% van de mensen hier heeft een laag inkomen)"
+    },
+    {
+      "key": "cityadvisor.crime.step.none",
+      "text": "Geen enkele actie helpt veel: houd scholen met vrije plaatsen en de politie onder 100%."
+    },
+    {
+      "key": "cityadvisor.crime.note.dense",
+      "text": "{0} veroorzaakt {1}% van de criminaliteit hier ({2} personen): maak het hier niet dichter."
+    },
+    {
+      "key": "cityadvisor.crime.note.policeOk",
+      "text": "Politie: al op haar best."
+    },
+    {
+      "key": "cityadvisor.crime.note",
+      "text": "{6}"
+    },
+    {
+      "key": "cityadvisor.crime.oneBuilding",
+      "text": "Eén gebouw"
+    },
+    {
+      "key": "cityadvisor.help.crime",
+      "text": "<b>Criminaliteit</b>\nElk gebouw veroorzaakt criminaliteit: meer mensen, meer criminaliteit. Lage opleiding en huizen met een laag inkomen veroorzaken meer.\nEen politiebureau onder 100% gebruik en met zijn volle budget haalt tot 75% weg.\nNieuwe huizen beginnen met opleiding 0. Ze stijgt in de loop van maanden naar wat de scholen geven.\nVoordat je torens bouwt: scholen met vrije plaatsen, politie onder 100%, volle budgetten."
+    },
+    {
+      "key": "cityadvisor.alert.jobs.title",
+      "text": "Werkloosheid: het spel markeert {0} huizen"
+    },
+    {
+      "key": "cityadvisor.alert.jobs.title.one",
+      "text": "Werkloosheid: het spel markeert 1 huis"
+    },
+    {
+      "key": "cityadvisor.alert.jobs.cause",
+      "text": "Werkloosheid {1}%: {2} mensen zonder baan en {3} vrije banen bij bedrijven."
+    },
+    {
+      "key": "cityadvisor.alert.jobs.fixZone",
+      "text": "Zone ongeveer {4} banen bij de gemarkeerde huizen. Bedrijven willen grond: {5}."
+    },
+    {
+      "key": "cityadvisor.alert.jobs.fixTax",
+      "text": "Bedrijven willen geen extra grond. Verlaag de belasting van {5} (nu {6}%): elk punt minder geeft ongeveer {7} banen en kost ongeveer {8}/maand aan belastingen."
+    },
+    {
+      "key": "cityadvisor.alert.jobs.fixRoute",
+      "text": "Er zijn genoeg vrije banen, maar mensen bereiken ze niet: controleer de straten en routes vanaf deze huizen."
+    },
+    {
+      "key": "cityadvisor.alert.jobs.sector",
+      "text": "{0} +{1}"
+    },
+    {
+      "key": "cityadvisor.alert.sector.br",
+      "text": "basishandel"
+    },
+    {
+      "key": "cityadvisor.alert.sector.bo",
+      "text": "basiskantoren"
+    },
+    {
+      "key": "cityadvisor.alert.sector.bi",
+      "text": "basisindustrie"
+    },
+    {
+      "key": "cityadvisor.alert.sector.ar",
+      "text": "geavanceerde handel"
+    },
+    {
+      "key": "cityadvisor.alert.sector.ao",
+      "text": "geavanceerde kantoren"
+    },
+    {
+      "key": "cityadvisor.alert.sector.ai",
+      "text": "geavanceerde industrie"
+    },
+    {
+      "key": "cityadvisor.alert.workers.title",
+      "text": "Geen werknemers: het spel markeert {0}"
+    },
+    {
+      "key": "cityadvisor.alert.workers.title.one",
+      "text": "Geen werknemers: het spel markeert 1"
+    },
+    {
+      "key": "cityadvisor.alert.workers.cause",
+      "text": "Ze missen {1} werknemers. Vraag naar woningen: {2}."
+    },
+    {
+      "key": "cityadvisor.alert.workers.fix",
+      "text": "Zone huizen bij deze gebouwen. Een openbaar gebouw kan ook een buslijn of een straat ernaartoe nodig hebben."
+    },
+    {
+      "key": "cityadvisor.alert.workers.jobless",
+      "text": "Er zijn {3} mensen zonder baan: controleer of straten hen verbinden."
+    },
+    {
+      "key": "cityadvisor.alert.land.title",
+      "text": "Lage grondwaarde: het spel markeert {0}"
+    },
+    {
+      "key": "cityadvisor.alert.land.title.one",
+      "text": "Lage grondwaarde: het spel markeert 1"
+    },
+    {
+      "key": "cityadvisor.alert.land.cause",
+      "text": "Grondwaarde {1}; de hoogte vraagt {2}. Laagste hier: {3} {4}/100."
+    },
+    {
+      "key": "cityadvisor.alert.part.security",
+      "text": "veiligheid"
+    },
+    {
+      "key": "cityadvisor.alert.part.air",
+      "text": "schone lucht"
+    },
+    {
+      "key": "cityadvisor.alert.part.road",
+      "text": "straat"
+    },
+    {
+      "key": "cityadvisor.alert.land.fixSecurity",
+      "text": "Verhoog hier de veiligheid (zie de criminaliteitskaart)."
+    },
+    {
+      "key": "cityadvisor.alert.land.fixAir",
+      "text": "Verplaats industrie en zwaar verkeer weg van hier."
+    },
+    {
+      "key": "cityadvisor.alert.land.fixRoad",
+      "text": "Gebruik een bredere straat, of een met bomen op de stoep."
+    },
+    {
+      "key": "cityadvisor.alert.land.note",
+      "text": "Als de waarde niet stijgt, laat het spel het gebouw verlaten."
+    },
+    {
+      "key": "cityadvisor.alert.parking.title",
+      "text": "Geen parkeerplaats: het spel markeert {0}"
+    },
+    {
+      "key": "cityadvisor.alert.parking.title.one",
+      "text": "Geen parkeerplaats: het spel markeert 1"
+    },
+    {
+      "key": "cityadvisor.alert.parking.cause",
+      "text": "Parkeren {1}/100: {2}% van de mensen gaat met de auto."
+    },
+    {
+      "key": "cityadvisor.alert.parking.fix",
+      "text": "Gebruik straten met parkeren op de stoep of zet een buslijn in de buurt: minder auto's."
+    },
+    {
+      "key": "cityadvisor.alert.access.title",
+      "text": "Geen toegang of route: het spel markeert {0}"
+    },
+    {
+      "key": "cityadvisor.alert.access.title.one",
+      "text": "Geen toegang of route: het spel markeert 1"
+    },
+    {
+      "key": "cityadvisor.alert.access.cause",
+      "text": "Geen toegang tot straat: {1} · geen route: {2}."
+    },
+    {
+      "key": "cityadvisor.alert.access.fix",
+      "text": "Verbind hun straat met het wegennet. Zonder route bereiken mensen werk of diensten niet."
+    },
+    {
+      "key": "cityadvisor.alert.flood.title",
+      "text": "Overstroming: het spel markeert {0}"
+    },
+    {
+      "key": "cityadvisor.alert.flood.title.one",
+      "text": "Overstroming: het spel markeert 1"
+    },
+    {
+      "key": "cityadvisor.alert.flood.cause",
+      "text": "Het land hier overstroomt."
+    },
+    {
+      "key": "cityadvisor.alert.flood.fix",
+      "text": "Droog het gebied met het terreingereedschap Spons, of bouw niet op laag land bij water."
+    },
+    {
+      "key": "cityadvisor.focus.bar",
+      "text": "Op de kaart: {0}"
+    },
+    {
+      "key": "cityadvisor.problems.city",
+      "text": "Problemen van de stad ({0})"
+    },
+    {
+      "key": "cityadvisor.problems.services",
+      "text": "Openbare diensten ({0})"
+    },
+    {
+      "key": "cityadvisor.card.first",
+      "text": "Eerst"
+    },
+    {
+      "key": "cityadvisor.panel.header.problems",
+      "text": "Problemen {0}"
+    },
+    {
+      "key": "cityadvisor.mode.city.badge",
+      "text": "{0} problemen van de stad"
+    },
+    {
+      "key": "cityadvisor.city.alerts.title",
+      "text": "Stadsmeldingen"
+    },
+    {
+      "key": "cityadvisor.city.alerts.none",
+      "text": "Nu geen stadsmeldingen."
+    },
+    {
+      "key": "cityadvisor.city.alerts.show",
+      "text": "Kaart"
+    },
+    {
+      "key": "cityadvisor.city.alerts.open",
+      "text": "Details"
+    },
+    {
+      "key": "cityadvisor.action.cityGoal",
+      "text": "Plan in Stad"
+    },
+    {
+      "key": "cityadvisor.focus.barAll",
+      "text": "Op de kaart: alle meldingen ({0})"
+    },
+    {
+      "key": "cityadvisor.focus.exit",
+      "text": "Terug naar de normale kaart"
+    },
+    {
+      "key": "cityadvisor.focus.cardOff",
+      "text": "Van de kaart halen"
+    },
+    {
+      "key": "cityadvisor.mode.services.badge",
+      "text": "{0} problemen van openbare diensten"
+    },
+    {
+      "key": "cityadvisor.panel.header.help",
+      "text": "<b>Wat de getallen tellen</b>\n{0} problemen in deze lijst: {1} van de stad en {2} van de openbare diensten. \"In de gaten houden\" telt niet mee.\nDe knoppen Stad en Diensten tonen hun eigen getal voor de hele stad; de modknop toont de som. Met een filter toont deze lijst alleen het filter."
+    },
+    {
+      "key": "cityadvisor.toolbar.tooltipCount",
+      "text": "City Advisor: {0} problemen ({1} stad, {2} openbare diensten)"
+    },
+    {
+      "key": "cityadvisor.money.cash",
+      "text": "Kost ongeveer {0}: je betaalt het met de kas."
+    },
+    {
+      "key": "cityadvisor.money.loan",
+      "text": "Kost ongeveer {0}: je betaalt het met een automatische lening van {1} (schuld {2}% van het bbp)."
+    },
+    {
+      "key": "cityadvisor.money.no",
+      "text": "Kost ongeveer {0}: je kunt het nu niet betalen ({1} te weinig)."
+    },
+    {
+      "key": "cityadvisor.money.monthly",
+      "text": "+{0}/maand: saldo {1} → {2}/maand."
+    },
+    {
+      "key": "cityadvisor.money.monthsAfter",
+      "text": "Kas en automatische lening gaan ongeveer {0} maanden mee."
+    },
+    {
+      "key": "cityadvisor.money.first",
+      "text": "Eerst het geld: kas en lening gaan ongeveer {0} maanden mee. Wat geld kost kan wachten: begin met de gratis stappen."
+    },
+    {
+      "key": "cityadvisor.card.noMoney",
+      "text": "Geen geld"
+    },
+    {
+      "key": "cityadvisor.card.moneyRisk",
+      "text": "Geldrisico"
+    },
+    {
+      "key": "cityadvisor.fix.expandLoan",
+      "text": "Je betaalt het met een automatische lening."
+    },
+    {
+      "key": "cityadvisor.crime.step.schoolBudgetCost",
+      "text": "Budget van {0} naar 100% (nu {1}%, ongeveer +{2}/maand)"
+    },
+    {
+      "key": "cityadvisor.crime.step.policeBudgetCost",
+      "text": "Budget van {0} naar 100% (nu {1}%, ongeveer +{2}/maand)"
+    },
+    {
+      "key": "cityadvisor.coach.tax.months",
+      "text": "Met dat saldo gaan kas en automatische lening ongeveer {0} maanden mee."
+    },
+    {
+      "key": "cityadvisor.coach.tax.debtPay",
+      "text": "De schuldaflossing ({1}%) kost {0}/maand. Bij 0% blijft dit geld over, maar de schuld daalt niet en de rente ({2}/maand) blijft."
+    },
+    {
+      "key": "cityadvisor.finance.negative.fixDebt",
+      "text": "De belastingen betalen de diensten. Het verlies is de schuldaflossing ({2}) en de rente ({3}). Het stopt als de schuld is afbetaald; een lager aflossingspercentage in het budget helpt nu."
+    },
+    {
+      "key": "cityadvisor.city.verdict.parts",
+      "text": "Zo ontstaat het saldo: belastingen min diensten {0} · schuldaflossing {1} · rente {2} · inflatie {3} · fonds {4}"
+    },
+    {
+      "key": "cityadvisor.city.head.popTip",
+      "text": "Inwoners: {0} in de laatste 30 dagen (hetzelfde getal als de balk van het spel)."
+    },
+    {
+      "key": "cityadvisor.city.head.popTip12",
+      "text": "In 12 maanden: {0}."
+    },
+    {
+      "key": "cityadvisor.city.trendN",
+      "text": "{0} in {1} maanden"
+    },
+    {
+      "key": "cityadvisor.help.city.trendNote",
+      "text": "De pijl vergelijkt met {0} maanden geleden. Het spel bewaart geen geldgeschiedenis, dus de mod bewaart één getal per maand voor deze stad (vanaf de eerste maand die hij ziet)."
+    },
+    {
+      "key": "cityadvisor.focus.item",
+      "text": "{0} ({1})"
+    },
+    {
+      "key": "cityadvisor.focus.name.crime",
+      "text": "onveilig gebied"
+    },
+    {
+      "key": "cityadvisor.focus.name.health",
+      "text": "slechte gezondheidszorg"
+    },
+    {
+      "key": "cityadvisor.focus.name.jobs",
+      "text": "werkloosheid"
+    },
+    {
+      "key": "cityadvisor.focus.name.workers",
+      "text": "geen werknemers"
+    },
+    {
+      "key": "cityadvisor.focus.name.land",
+      "text": "lage grondwaarde"
+    },
+    {
+      "key": "cityadvisor.focus.name.parking",
+      "text": "geen parkeerplaats"
+    },
+    {
+      "key": "cityadvisor.focus.name.access",
+      "text": "geen toegang of route"
+    },
+    {
+      "key": "cityadvisor.focus.name.flood",
+      "text": "overstroming"
+    },
+    {
+      "key": "cityadvisor.focus.name.expenses",
+      "text": "verspild geld: {0}"
+    },
+    {
+      "key": "cityadvisor.city.alerts.mapAll",
+      "text": "Alles op de kaart"
+    },
+    {
+      "key": "cityadvisor.status.noWorkerRoute",
+      "text": "Werknemers komen er niet"
+    },
+    {
+      "key": "cityadvisor.problem.noWorkerRoute.title",
+      "text": "{0} van {1}: werknemers komen er niet"
+    },
+    {
+      "key": "cityadvisor.cause.noWorkerRoute",
+      "text": "{0} van {1} banen vervuld. Werknemers vinden geen route naar dit gebouw."
+    },
+    {
+      "key": "cityadvisor.fix.noWorkerRoute",
+      "text": "Verbind het met het wegennet of zet een buslijn in de buurt."
+    },
+    {
+      "key": "cityadvisor.fix.staffFirst",
+      "text": "Vul eerst de {0} lege banen: zone huizen in de buurt."
+    },
+    {
+      "key": "cityadvisor.fix.expandWaste",
+      "text": "Gebruik niet UITBREIDEN: met zo weinig gebruikers zou het spel het als verspild geld markeren."
+    },
+    {
+      "key": "cityadvisor.cause.expensesStaff",
+      "text": "Groot voor zijn {0} gebruikers ({1} plaatsen met al zijn werknemers), en slechts {2} van {3} banen zijn vervuld."
+    },
+    {
+      "key": "cityadvisor.fix.expensesStaff",
+      "text": "Vul eerst de banen: zone huizen in de buurt. Gebruik niet UITBREIDEN. Het spel markeert het als verspild geld tot het meer gebruikers heeft."
+    },
+    {
+      "key": "cityadvisor.card.parks",
+      "text": "Parkgebouwen: {0} · {1}/maand (budgetpost Parken)"
+    },
+    {
+      "key": "cityadvisor.settings.machine",
+      "text": "Machinevertaling"
+    },
+    {
+      "key": "cityadvisor.notice.update",
+      "text": "City Advisor heeft een update nodig voor deze spelversie. Uit: {0}."
+    },
+    {
+      "key": "cityadvisor.contract.alerts",
+      "text": "spelmeldingen"
+    },
+    {
+      "key": "cityadvisor.contract.pulse",
+      "text": "stadspuls en sterren"
+    },
+    {
+      "key": "cityadvisor.contract.fleet",
+      "text": "dienstvoertuigen"
+    },
+    {
+      "key": "cityadvisor.contract.expenses",
+      "text": "controle op verspild geld"
+    },
+    {
+      "key": "cityadvisor.contract.crime",
+      "text": "misdaadstappen"
+    },
+    {
+      "key": "cityadvisor.contract.menus",
+      "text": "verbergen onder het gegevensmenu van het spel"
+    },
+    {
+      "key": "cityadvisor.notice.layerFailed",
+      "text": "City Advisor: een kaartlaag is mislukt en verborgen. De mod probeert het elke minuut opnieuw."
+    },
+    {
+      "key": "cityadvisor.coach.doThis",
+      "text": "Doe dit"
+    },
+    {
+      "key": "cityadvisor.coach.why",
+      "text": "Waarom"
+    },
+    {
+      "key": "cityadvisor.coach.cost.free",
+      "text": "Gratis"
+    },
+    {
+      "key": "cityadvisor.coach.cost.monthly",
+      "text": "Kosten: ongeveer {0}/maand"
+    },
+    {
+      "key": "cityadvisor.coach.cost.once",
+      "text": "Kosten: ongeveer {0}, daarna {1}/maand"
+    },
+    {
+      "key": "cityadvisor.coach.cost.taxes",
+      "text": "Kosten: {0}/maand minder belasting"
+    },
+    {
+      "key": "cityadvisor.coach.cost.taxesPerPoint",
+      "text": "Kosten: {0}/maand minder belasting per punt"
+    },
+    {
+      "key": "cityadvisor.coach.cost.monthlyPerPoint",
+      "text": "Kosten: {0}/maand meer per punt"
+    },
+    {
+      "key": "cityadvisor.coach.cost.props",
+      "text": "Kosten: een klein onderhoud per voorwerp (budgetpost Parken)"
+    },
+    {
+      "key": "cityadvisor.coach.do.cutWaste",
+      "text": "Verlaag het budget van de gebouwen die als Te groot zijn gemarkeerd (Diensten, sorteer op Kosten)."
+    },
+    {
+      "key": "cityadvisor.coach.effect.cutWaste",
+      "text": "Ze kosten nu {0}/maand."
+    },
+    {
+      "key": "cityadvisor.coach.do.debtRateDown",
+      "text": "Verlaag in het Budgetvenster het aflossingspercentage van de schuld."
+    },
+    {
+      "key": "cityadvisor.coach.effect.debtRateDown",
+      "text": "Tot {0}/maand nu vrij. De schuld daalt langzamer."
+    },
+    {
+      "key": "cityadvisor.coach.do.taxTo",
+      "text": "Verlaag de woonbelastingen (laag, midden en hoog inkomen) naar {0}%."
+    },
+    {
+      "key": "cityadvisor.coach.effect.goalDone",
+      "text": "Het doel is bereikt."
+    },
+    {
+      "key": "cityadvisor.coach.do.taxPoints",
+      "text": "Verlaag de woonbelastingen nu met {0} punten, daarna met 1 punt per maand."
+    },
+    {
+      "key": "cityadvisor.coach.effect.wealthPerPoint",
+      "text": "Elk punt voegt ongeveer {0} welvaart toe aan elk huis."
+    },
+    {
+      "key": "cityadvisor.coach.do.education",
+      "text": "Geef deze huizen goede scholen en een universiteit in de buurt."
+    },
+    {
+      "key": "cityadvisor.coach.do.healthCard",
+      "text": "Verbeter de gezondheidszorg: volg de gezondheidskaart."
+    },
+    {
+      "key": "cityadvisor.coach.do.commute",
+      "text": "Zone banen bij deze huizen of voeg buslijnen toe."
+    },
+    {
+      "key": "cityadvisor.coach.do.taxOne",
+      "text": "Verlaag de belasting van {0} met 1 punt."
+    },
+    {
+      "key": "cityadvisor.coach.effect.wealth",
+      "text": "Tot +{0} welvaart per huis."
+    },
+    {
+      "key": "cityadvisor.coach.do.expandSchools",
+      "text": "Gebruik UITBREIDEN bij de volle scholen: {0}."
+    },
+    {
+      "key": "cityadvisor.coach.do.newSchool",
+      "text": "Bouw een school bij de volle (de knop Plan in Diensten toont waar)."
+    },
+    {
+      "key": "cityadvisor.coach.effect.schoolQuality",
+      "text": "Betere schoolkwaliteit; opleiding stijgt over de maanden."
+    },
+    {
+      "key": "cityadvisor.coach.do.university",
+      "text": "Bouw een universiteit (de knop Plan in Diensten toont waar)."
+    },
+    {
+      "key": "cityadvisor.coach.effect.university",
+      "text": "{0}% van de huizen kan opleiding 80 halen."
+    },
+    {
+      "key": "cityadvisor.coach.do.mixHomes",
+      "text": "Zone huizen met midden- of hoog inkomen bij: {0}."
+    },
+    {
+      "key": "cityadvisor.coach.do.debtRateUp",
+      "text": "Verhoog in het Budgetvenster het aflossingspercentage van de schuld."
+    },
+    {
+      "key": "cityadvisor.coach.effect.debtSooner",
+      "text": "De schuld haalt het doel eerder."
+    },
+    {
+      "key": "cityadvisor.coach.do.hospital",
+      "text": "Bouw een ziekenhuis bij de huizen in gevaar (de knop Plan toont waar)."
+    },
+    {
+      "key": "cityadvisor.coach.do.hospitalFund",
+      "text": "Financier de ziekenhuizen tot 100% en houd ze onder 100% gebruik."
+    },
+    {
+      "key": "cityadvisor.coach.do.nature",
+      "text": "Plaats bomen en decoraties bij huizen."
+    },
+    {
+      "key": "cityadvisor.coach.do.pollution",
+      "text": "Verplaats industrie en drukke wegen weg van huizen."
+    },
+    {
+      "key": "cityadvisor.coach.effect.health",
+      "text": "Tot +{0} gezondheidspunten."
+    },
+    {
+      "key": "cityadvisor.coach.do.shops",
+      "text": "Zone winkels bij huizen."
+    },
+    {
+      "key": "cityadvisor.coach.do.traffic",
+      "text": "Voeg buslijnen toe en gebruik bredere wegen waar het verkeer traag is."
+    },
+    {
+      "key": "cityadvisor.coach.do.utility",
+      "text": "Voeg capaciteit toe aan {0} tot de kaart OK is."
+    },
+    {
+      "key": "cityadvisor.coach.do.crimeCard",
+      "text": "Verlaag de misdaad: volg de misdaadkaart."
+    },
+    {
+      "key": "cityadvisor.coach.do.homesForJobs",
+      "text": "Zone huizen bij de banen."
+    },
+    {
+      "key": "cityadvisor.coach.do.jobs",
+      "text": "Zone kantoren, winkels of industrie bij de huizen."
+    },
+    {
+      "key": "cityadvisor.coach.do.homes",
+      "text": "Zone huizen waar banen en diensten zijn."
+    },
+    {
+      "key": "cityadvisor.coach.effect.part",
+      "text": "{0} staat op {1} van 100: het zwakste onderdeel."
     }
   ]
 }

@@ -14,7 +14,7 @@
     },
     {
       "key": "cityadvisor.panel.footer",
-      "text": "F6 เครื่องหมาย · F9 แผง · คลิกอาคารเพื่อเลือก"
+      "text": "{0} เครื่องหมาย · {1} แผง · คลิกอาคารเพื่อเลือก"
     },
     {
       "key": "cityadvisor.panel.showingAll",
@@ -66,7 +66,7 @@
     },
     {
       "key": "cityadvisor.detail.network",
-      "text": "เครือข่ายที่ {0} %"
+      "text": "เครือข่ายที่ {0}%"
     },
     {
       "key": "cityadvisor.action.view",
@@ -90,7 +90,7 @@
     },
     {
       "key": "cityadvisor.action.showHomesTooltip",
-      "text": "เลือกตัวกรองสุขภาพและทำเครื่องหมายบ้านบนแผนที่: แดงวิกฤต ส้มเตือน เหลืองเฝ้าดู กล้องจะเลื่อนไปที่นั่น"
+      "text": "แสดงบนแผนที่เฉพาะบ้านเหล่านี้: แดงวิกฤต ส้มเตือน เหลืองเฝ้าดู คลิกอีกครั้ง กด {0} หรือกด X บนแถบแผนที่เพื่อดูทั้งหมด"
     },
     {
       "key": "cityadvisor.map.affectedHome",
@@ -102,11 +102,11 @@
     },
     {
       "key": "cityadvisor.card.usage",
-      "text": "การใช้งาน {0} %"
+      "text": "การใช้งาน {0}%"
     },
     {
       "key": "cityadvisor.card.network",
-      "text": "เครือข่าย {0} %"
+      "text": "เครือข่าย {0}%"
     },
     {
       "key": "cityadvisor.card.critical",
@@ -122,7 +122,7 @@
     },
     {
       "key": "cityadvisor.value.ratio",
-      "text": "{0} / {1} ({2} %)"
+      "text": "{0} / {1} ({2}%)"
     },
     {
       "key": "cityadvisor.value.workers",
@@ -162,7 +162,7 @@
     },
     {
       "key": "cityadvisor.settings.markers",
-      "text": "แสดงเครื่องหมาย (F6)"
+      "text": "แสดงเครื่องหมาย ({0})"
     },
     {
       "key": "cityadvisor.settings.labels",
@@ -186,7 +186,7 @@
     },
     {
       "key": "cityadvisor.fix.fundingSuffix",
-      "text": "เพิ่มงบประมาณ (ตอนนี้ {0} %)"
+      "text": "เพิ่มเงินทุน (ตอนนี้ {0}% ประมาณ +{1}/เดือน)"
     },
     {
       "key": "cityadvisor.category.education",
@@ -310,7 +310,7 @@
     },
     {
       "key": "cityadvisor.problem.network.title",
-      "text": "เครือข่าย{0} ที่ {1} %"
+      "text": "เครือข่าย{0} ที่ {1}%"
     },
     {
       "key": "cityadvisor.cause.underConstruction",
@@ -326,7 +326,7 @@
     },
     {
       "key": "cityadvisor.cause.abandoned",
-      "text": "อาคารไม่ทำงาน"
+      "text": "เกมปิดอาคารนี้ สาเหตุที่พบบ่อย: ไม่มีไฟฟ้า น้ำ ถนน หรือความต้องการ หรือราคาที่ดินต่ำ"
     },
     {
       "key": "cityadvisor.cause.bankrupt",
@@ -350,7 +350,7 @@
     },
     {
       "key": "cityadvisor.cause.overCapacity",
-      "text": "ผู้ใช้ {0} คนสำหรับ {1} ที่ ({2} %)"
+      "text": "ผู้ใช้ {0} คนสำหรับ {1} ที่ ({2}%)"
     },
     {
       "key": "cityadvisor.cause.nearlyFull",
@@ -358,7 +358,7 @@
     },
     {
       "key": "cityadvisor.cause.fewWorkers",
-      "text": "มีคนทำงาน {0} จาก {1} ตำแหน่ง"
+      "text": "งานถูกเติมแล้ว {0} จาก {1} ตำแหน่ง ถ้างานเต็มทั้งหมด: {2} ที่สำหรับผู้ใช้ {3} คน"
     },
     {
       "key": "cityadvisor.cause.networkOverloaded",
@@ -378,7 +378,7 @@
     },
     {
       "key": "cityadvisor.fix.noRoad",
-      "text": "แรงงานและผู้เยี่ยมชมไม่สามารถเข้าถึงแปลงนี้ได้"
+      "text": "เชื่อมที่ดินนี้กับถนนของเครือข่ายถนน"
     },
     {
       "key": "cityadvisor.fix.flooded",
@@ -390,7 +390,7 @@
     },
     {
       "key": "cityadvisor.fix.noWorkers",
-      "text": "มีคนว่างงานใกล้ ๆ น้อย: กำหนดเขตที่อยู่อาศัยเพิ่มหรือปรับปรุงการขนส่ง"
+      "text": "มีคนน้อยที่รับงานเหล่านี้ได้ กำหนดโซนบ้านไว้ใกล้ ๆ หรือวางเส้นทางรถเมล์ไว้ใกล้ ๆ อย่าใช้ขยาย"
     },
     {
       "key": "cityadvisor.fix.nearlyFull",
@@ -398,7 +398,7 @@
     },
     {
       "key": "cityadvisor.fix.fewWorkers",
-      "text": "กำหนดเขตที่อยู่อาศัยเพิ่มใกล้ ๆ"
+      "text": "เติมงานให้เต็มก่อน: กำหนดโซนบ้านไว้ใกล้ ๆ หรือวางเส้นทางรถเมล์ไว้ใกล้ ๆ อย่าใช้ขยาย"
     },
     {
       "key": "cityadvisor.fix.networkEnergy",
@@ -450,15 +450,15 @@
     },
     {
       "key": "cityadvisor.trend.falling",
-      "text": "{0} %/เดือน"
+      "text": "{0}%/เดือน"
     },
     {
       "key": "cityadvisor.trend.rising",
-      "text": "{0} %/เดือน · เต็มในประมาณ {1} เดือน"
+      "text": "{0}%/เดือน · เต็มในประมาณ {1} เดือน"
     },
     {
       "key": "cityadvisor.trend.risingNow",
-      "text": "{0} %/เดือน · เต็มแล้ว"
+      "text": "{0}%/เดือน · เต็มแล้ว"
     },
     {
       "key": "cityadvisor.insight.expensive",
@@ -474,7 +474,7 @@
     },
     {
       "key": "cityadvisor.card.fullIn",
-      "text": "แห่งแรกเต็มใน ~{0} เดือน"
+      "text": "แห่งแรกเต็มใน ประมาณ {0} เดือน"
     },
     {
       "key": "cityadvisor.panel.monthlyCost",
@@ -562,7 +562,7 @@
     },
     {
       "key": "cityadvisor.config.textSizeValue",
-      "text": "ขนาดข้อความ: {0} %"
+      "text": "ขนาดข้อความ: {0}%"
     },
     {
       "key": "cityadvisor.config.textSizeReset",
@@ -574,7 +574,7 @@
     },
     {
       "key": "cityadvisor.rings.strength",
-      "text": "ความเข้มวงแหวน: {0} %"
+      "text": "ความเข้มวงแหวน: {0}%"
     },
     {
       "key": "cityadvisor.settings.ringStrength",
@@ -585,12 +585,8 @@
       "text": "แสดง: {0} · {1}"
     },
     {
-      "key": "cityadvisor.panel.doFirst",
-      "text": "ทำก่อน: {0}"
-    },
-    {
       "key": "cityadvisor.marker.tooltip",
-      "text": "{0} · {1} % · {2}. {3}"
+      "text": "{0} · {1}% · {2}. {3}"
     },
     {
       "key": "cityadvisor.marker.level.critical",
@@ -622,7 +618,7 @@
     },
     {
       "key": "cityadvisor.plan.why",
-      "text": "เหตุผล: ครอบคลุม {0} จาก {1} แปลงที่ไม่มี{2}ภายใน 400 ม. ({3} %)"
+      "text": "เหตุผล: ครอบคลุม {0} จาก {1} แปลงที่ไม่มี{2}ภายใน 400 ม. ({3}%)"
     },
     {
       "key": "cityadvisor.plan.distance",
@@ -634,7 +630,7 @@
     },
     {
       "key": "cityadvisor.plan.cost",
-      "text": "ค่าใช้จ่าย: ประมาณ {0} ต่อเดือน (+{1} % ของค่าบริการ)"
+      "text": "ค่าใช้จ่าย: ประมาณ {0} ต่อเดือน (+{1}% ของค่าบริการ)"
     },
     {
       "key": "cityadvisor.chip.count",
@@ -738,7 +734,7 @@
     },
     {
       "key": "cityadvisor.plan.whyFull",
-      "text": "เหตุผล: อยู่ภายใน 400 ม. จาก {0} ใน {1} แปลงที่ไม่มีที่ใน{2} ({3} %)"
+      "text": "เหตุผล: อยู่ภายใน 400 ม. จาก {0} ใน {1} แปลงที่ไม่มีที่ใน{2} ({3}%)"
     },
     {
       "key": "cityadvisor.plan.cashFlow",
@@ -758,7 +754,7 @@
     },
     {
       "key": "cityadvisor.panel.keepFilterTooltip",
-      "text": "F6 แสดงเฉพาะตัวกรองนี้ แม้ปิดแผงแล้ว เปลี่ยนหรือล้างได้ที่นี่ทุกเมื่อ"
+      "text": "{0} แสดงเฉพาะตัวกรองนี้ แม้ปิดแผงอยู่ เปลี่ยนหรือล้างได้ที่นี่ทุกเมื่อ"
     },
     {
       "key": "cityadvisor.panel.staff",
@@ -810,7 +806,7 @@
     },
     {
       "key": "cityadvisor.card.natureBelow",
-      "text": "ผู้อยู่อาศัย {0} % ต่ำกว่า 50"
+      "text": "ผู้อยู่อาศัย {0}% ต่ำกว่า 50"
     },
     {
       "key": "cityadvisor.status.busFleetShort",
@@ -822,7 +818,7 @@
     },
     {
       "key": "cityadvisor.cause.busFleetShort",
-      "text": "สายรถต้องการรถบัส {0} คัน อู่มี {1} คัน ({2} %)"
+      "text": "สายรถต้องการรถบัส {0} คัน อู่มี {1} คัน ({2}%)"
     },
     {
       "key": "cityadvisor.fix.busFleetShort",
@@ -854,11 +850,11 @@
     },
     {
       "key": "cityadvisor.cause.lowNature",
-      "text": "ธรรมชาติใกล้บ้าน: เฉลี่ย {0} จาก 100 ผู้อยู่อาศัย {1} % อยู่ต่ำกว่า 50"
+      "text": "ธรรมชาติใกล้บ้าน: เฉลี่ย {0} จาก 100 ผู้อยู่อาศัย {1}% อยู่ต่ำกว่า 50"
     },
     {
       "key": "cityadvisor.fix.lowNature",
-      "text": "วางต้นไม้ ดอกไม้ หรือของตกแต่งใกล้บ้าน แต่ละชิ้นช่วยเฉพาะพื้นที่ใกล้ตัว สุขภาพเพิ่มได้ถึง +10"
+      "text": "วางต้นไม้ ดอกไม้ ของตกแต่ง หรือรั้วไว้ใกล้บ้าน สุขภาพเพิ่มจาก −10 ที่ธรรมชาติ 0 ไปเป็น +10 ที่ธรรมชาติ 100"
     },
     {
       "key": "cityadvisor.detail.busesFree",
@@ -874,7 +870,7 @@
     },
     {
       "key": "cityadvisor.card.natureHelp",
-      "text": "ธรรมชาติมาจากต้นไม้ ดอกไม้ ของตกแต่ง และรั้วใกล้บ้าน แต่ละชิ้นช่วยได้แค่ไม่กี่เมตร\nชั้นแผนที่ของเกม: สิ่งแวดล้อม"
+      "text": "ธรรมชาติมาจากต้นไม้บนพื้นที่ น้ำ และต้นไม้ ดอกไม้ ของตกแต่ง และรั้วที่คุณวาง เกมรวมสิ่งเหล่านี้ไว้ในแผนที่สิ่งแวดล้อม อาคารสวนสาธารณะช่วยผ่านสิ่งของรอบ ๆ\nชั้นแผนที่ของเกม: สิ่งแวดล้อม"
     },
     {
       "key": "cityadvisor.map.natureTooltip",
@@ -970,7 +966,7 @@
     },
     {
       "key": "cityadvisor.cause.gettingFull",
-      "text": "ใช้ {0} จาก {1} ที่ ({2} %)"
+      "text": "ใช้ {0} จาก {1} ที่ ({2}%)"
     },
     {
       "key": "cityadvisor.fix.gettingFull",
@@ -978,7 +974,7 @@
     },
     {
       "key": "cityadvisor.cause.networkWatch",
-      "text": "เครือข่ายใช้เกิน 80 % ของความจุ วางแผนเพิ่มความจุตอนนี้"
+      "text": "เครือข่ายใช้เกิน 80% ของความจุ วางแผนเพิ่มความจุตอนนี้"
     },
     {
       "key": "cityadvisor.status.busFleetTight",
@@ -986,11 +982,11 @@
     },
     {
       "key": "cityadvisor.problem.busFleetTight.title",
-      "text": "สายรถใช้รถบัส {0} %"
+      "text": "สายรถใช้รถบัส {0}%"
     },
     {
       "key": "cityadvisor.cause.busFleetTight",
-      "text": "สายรถต้องการรถบัส {0} คัน อู่มี {1} คัน ({2} %)"
+      "text": "สายรถต้องการรถบัส {0} คัน อู่มี {1} คัน ({2}%)"
     },
     {
       "key": "cityadvisor.fix.busFleetTight",
@@ -1090,7 +1086,7 @@
     },
     {
       "key": "cityadvisor.health.fix.pollution",
-      "text": "ย้ายอุตสาหกรรมและถนนที่พลุกพล่านออกห่างจากบ้านเหล่านี้ ต้นไม้เพิ่มธรรมชาติ ไม่ใช่อากาศสะอาด"
+      "text": "ย้ายอุตสาหกรรมและถนนที่พลุกพล่านให้ห่างจากบ้านเหล่านี้ ต้นไม้และของตกแต่งเพิ่มธรรมชาติ แต่ไม่ได้ลดมลพิษ"
     },
     {
       "key": "cityadvisor.gameAlert.title",
@@ -1330,7 +1326,7 @@
     },
     {
       "key": "cityadvisor.advice.note.networkNeed",
-      "text": "เพิ่มความจุประมาณ {0} (การใช้ × 1.15 - ความจุ)"
+      "text": "สร้างความจุเพิ่มประมาณ {0}: มากกว่าที่เมืองใช้อยู่ตอนนี้ 15%"
     },
     {
       "key": "cityadvisor.advice.networksFirst.title",
@@ -1414,7 +1410,7 @@
     },
     {
       "key": "cityadvisor.card.percent",
-      "text": "{0} %"
+      "text": "{0}%"
     },
     {
       "key": "cityadvisor.card.destination",
@@ -1470,15 +1466,11 @@
     },
     {
       "key": "cityadvisor.panel.icons",
-      "text": "แสดง/ซ่อน (F6)"
+      "text": "แสดง/ซ่อน ({0})"
     },
     {
       "key": "cityadvisor.panel.iconsTooltip",
-      "text": "แสดงหรือซ่อนไอคอนบนแผนที่ (F6)"
-    },
-    {
-      "key": "cityadvisor.panel.headerBuildings",
-      "text": "อาคาร {0}"
+      "text": "แสดงหรือซ่อนไอคอนบนแผนที่ ({0})"
     },
     {
       "key": "cityadvisor.panel.headerCritical",
@@ -1534,7 +1526,7 @@
     },
     {
       "key": "cityadvisor.welcome.s2.body",
-      "text": "คลิกไอคอน City Advisor ที่ลอยอยู่ หรือกด F9 การ์ดบริการแต่ละใบจะแสดงระดับ: ปกติ (เขียว), เฝ้าดู (เหลือง), เตือน (ส้ม) หรือ วิกฤต (แดง)"
+      "text": "คลิกไอคอน City Advisor ที่ลอยอยู่หรือกด {0} การ์ดบริการแต่ละใบแสดงระดับ: OK (เขียว) เฝ้าดู (เหลือง) เตือน (ส้ม) หรือวิกฤต (แดง)"
     },
     {
       "key": "cityadvisor.welcome.s3.title",
@@ -1550,7 +1542,7 @@
     },
     {
       "key": "cityadvisor.welcome.s4.body",
-      "text": "กด F6 เพื่อแสดงเครื่องหมาย คลิกการ์ดบริการเพื่อกรองแผนที่: พื้นที่บริการ เส้นทางรถบัส ธรรมชาติ บ้านที่มีความเสี่ยง และยานพาหนะบริการที่คุณติดตามได้"
+      "text": "กด {0} เพื่อแสดงเครื่องหมาย คลิกการ์ดบริการเพื่อกรองแผนที่: พื้นที่บริการ เส้นทางรถเมล์ ธรรมชาติ บ้านที่เสี่ยง และรถบริการที่ติดตามได้"
     },
     {
       "key": "cityadvisor.welcome.s5.title",
@@ -1570,7 +1562,7 @@
     },
     {
       "key": "cityadvisor.cause.full",
-      "text": "ผู้ใช้ {0} คนสำหรับ {1} ที่ ({2} %)"
+      "text": "ผู้ใช้ {0} คนสำหรับ {1} ที่ ({2}%)"
     },
     {
       "key": "cityadvisor.problem.full.title",
@@ -1602,7 +1594,7 @@
     },
     {
       "key": "cityadvisor.cause.networkExpenses",
-      "text": "เครือข่ายใช้เพียง {0} % ของความจุ เกมระบุว่าอาคารเหล่านี้เป็นเงินที่สูญเปล่า"
+      "text": "เครือข่ายใช้เพียง {0}% ของความจุ เกมระบุว่าอาคารเหล่านี้เป็นเงินที่สูญเปล่า"
     },
     {
       "key": "cityadvisor.problem.networkExpenses.title",
@@ -1630,7 +1622,7 @@
     },
     {
       "key": "cityadvisor.fix.expandGain",
-      "text": "ขยายเพิ่มได้ +{0} ที่ ราคา {1}"
+      "text": "ขยายได้ +{0} ที่ ราคา {1} (ประมาณ +{2}/เดือน)"
     },
     {
       "key": "cityadvisor.fix.expandNoCash",
@@ -1642,7 +1634,7 @@
     },
     {
       "key": "cityadvisor.problem.groupFullest",
-      "text": "รวม: ผู้ใช้ {0} คนสำหรับ {1} ที่ ({2} %) เต็มที่สุด: {3} ที่ {4} %"
+      "text": "รวม: ผู้ใช้ {0} คนสำหรับ {1} ที่ ({2}%) เต็มที่สุด: {3} ที่ {4}%"
     },
     {
       "key": "cityadvisor.detail.level",
@@ -1658,11 +1650,7 @@
     },
     {
       "key": "cityadvisor.help.overFull",
-      "text": "เกมไม่ปล่อยให้บ้านไหนขาดบริการนี้ เมื่อเกิน 100 % อาคารจะให้บริการผู้ใช้ทั้งหมด แต่คุณภาพจะลดลง ที่ 200 % คุณภาพเป็น 0 ใช้ขยายหรือสร้างอาคารอีกหลัง"
-    },
-    {
-      "key": "cityadvisor.gameAlert.fix.securityEducation",
-      "text": "ระดับการศึกษาของบ้านเหล่านี้คือ {2} จาก 100 การศึกษาต่ำทำให้อาชญากรรมเพิ่มขึ้น สร้างหรือปรับปรุงโรงเรียนใกล้ ๆ และสร้างสถานีตำรวจ"
+      "text": "เกมไม่ปล่อยให้บ้านขาดบริการนี้ เกิน 100% อาคารยังรองรับผู้ใช้ทุกคน แต่คุณภาพลดลง ที่ 200% ตำรวจและดับเพลิงไม่ให้คุณภาพ โรงพยาบาลและโรงเรียนยังเหลือบ้าง ใช้ขยายหรือสร้างอาคารเพิ่ม"
     },
     {
       "key": "cityadvisor.city.noData",
@@ -1734,7 +1722,7 @@
     },
     {
       "key": "cityadvisor.city.finance.debtValue",
-      "text": "{0} ({1} % ของ GDP)"
+      "text": "{0} ({1}% ของ GDP)"
     },
     {
       "key": "cityadvisor.city.finance.debtLimit",
@@ -1754,7 +1742,7 @@
     },
     {
       "key": "cityadvisor.city.finance.repaymentValue",
-      "text": "{0} ต่อเดือน ({1} %)"
+      "text": "{0} ต่อเดือน ({1}%)"
     },
     {
       "key": "cityadvisor.city.finance.interest",
@@ -1770,7 +1758,7 @@
     },
     {
       "key": "cityadvisor.city.finance.inflationValue",
-      "text": "{0} % ({1} ต่อเดือน)"
+      "text": "{0}% ({1} ต่อเดือน)"
     },
     {
       "key": "cityadvisor.city.finance.spending",
@@ -1786,7 +1774,7 @@
     },
     {
       "key": "cityadvisor.city.tax.value",
-      "text": "{0} %: {1} ต่อเดือน"
+      "text": "{0}%: {1} ต่อเดือน"
     },
     {
       "key": "cityadvisor.city.tax.nobody",
@@ -1858,11 +1846,11 @@
     },
     {
       "key": "cityadvisor.finance.debt.title",
-      "text": "หนี้สูง: {0} % ของเพดาน"
+      "text": "หนี้สูง: {0}% ของเพดาน"
     },
     {
       "key": "cityadvisor.finance.debt.cause",
-      "text": "หนี้ {1} จากเพดาน {2} เกมแสดงไอคอนหนี้เมื่อเกิน 50 %"
+      "text": "หนี้ {1} จากเพดาน {2} เกมแสดงไอคอนหนี้เมื่อเกิน 50%"
     },
     {
       "key": "cityadvisor.finance.debt.fix",
@@ -1878,7 +1866,7 @@
     },
     {
       "key": "cityadvisor.plan.payLoan",
-      "text": "คุณจ่ายด้วยเงินกู้อัตโนมัติได้: หนี้จะเพิ่มเป็น {0} ({1} % ของ GDP)"
+      "text": "จ่ายด้วยเงินกู้อัตโนมัติได้: หนี้เพิ่มเป็น {0} ({1}% ของ GDP) และเสียเพิ่มประมาณ {2}/เดือน"
     },
     {
       "key": "cityadvisor.plan.payNo",
@@ -1918,7 +1906,7 @@
     },
     {
       "key": "cityadvisor.legend.commute",
-      "text": "การเดินทางไปทำงาน: รถยนต์ {0} % · รถเมล์ {1} % · เดิน {2} %"
+      "text": "การเดินทางไปทำงาน: รถยนต์ {0}% · รถเมล์ {1}% · เดิน {2}%"
     },
     {
       "key": "cityadvisor.legend.showAll",
@@ -1946,7 +1934,7 @@
     },
     {
       "key": "cityadvisor.city.head.debt",
-      "text": "หนี้ {0} % ของ GDP"
+      "text": "หนี้ {0}% ของ GDP"
     },
     {
       "key": "cityadvisor.city.verdict.surplus",
@@ -1962,7 +1950,7 @@
     },
     {
       "key": "cityadvisor.city.taxCover",
-      "text": "ภาษีครอบคลุม {0} % ของต้นทุนบริการ"
+      "text": "ภาษีครอบคลุม {0}% ของต้นทุนบริการ"
     },
     {
       "key": "cityadvisor.city.pulse.productivityLabel",
@@ -1998,7 +1986,7 @@
     },
     {
       "key": "cityadvisor.help.city.tax",
-      "text": "<b>รายได้ภาษี</b>\nสิ่งที่บ้านและธุรกิจจ่ายทุกเดือน แต่ละกลุ่มจ่ายตามอัตราของตนจากกิจกรรมเศรษฐกิจของตน: ที่ 15 % เพิ่มอีก 1 จุดให้รายได้จากกลุ่มนั้นเพิ่มราว 6.7 %\nแต่ภาษีสูงทำให้เมืองช้าลง: ครอบครัวมีเงินน้อยลงและธุรกิจผลิตได้น้อยลง"
+      "text": "<b>รายได้ภาษี</b>\nสิ่งที่บ้านและธุรกิจจ่ายทุกเดือน แต่ละกลุ่มจ่ายตามอัตราของตนจากกิจกรรมเศรษฐกิจของตน: ที่ 15% เพิ่มอีก 1 จุดให้รายได้จากกลุ่มนั้นเพิ่มราว 6.7%\nแต่ภาษีสูงทำให้เมืองช้าลง: ครอบครัวมีเงินน้อยลงและธุรกิจผลิตได้น้อยลง"
     },
     {
       "key": "cityadvisor.help.city.costs",
@@ -2006,7 +1994,7 @@
     },
     {
       "key": "cityadvisor.help.city.debt",
-      "text": "<b>หนี้</b>\nสิ่งที่เมืองเป็นหนี้ และขนาดเมื่อเทียบกับเศรษฐกิจ (GDP) ทุกเดือนคุณจ่ายคืนบางส่วนและดอกเบี้ย\nเขียว: ต่ำกว่า 30 % ของวงเงินหนี้ เหลืองอำพัน: 30–50 % แดง: เกินครึ่งของวงเงิน เกมเตือนตรงนี้ ลูกศรคือการเปลี่ยนแปลงใน 12 เดือน"
+      "text": "<b>หนี้</b>\nสิ่งที่เมืองเป็นหนี้ และขนาดเมื่อเทียบกับเศรษฐกิจ (GDP) ทุกเดือนคุณจ่ายคืนบางส่วนและดอกเบี้ย\nเขียว: ต่ำกว่า 30% ของวงเงินหนี้ เหลืองอำพัน: 30–50% แดง: เกินครึ่งของวงเงิน เกมเตือนตรงนี้ ลูกศรคือการเปลี่ยนแปลงใน 12 เดือน"
     },
     {
       "key": "cityadvisor.help.city.limit",
@@ -2070,7 +2058,815 @@
     },
     {
       "key": "cityadvisor.help.pulse.bcondi",
-      "text": "<b>สภาพธุรกิจ</b>\n60 % มาจากภาษีต่ำและเงินเฟ้อต่ำ 40 % มาจากการมีคนงานพอสำหรับงานของธุรกิจ\nถ้างานว่างอยู่ ให้สร้างบ้านสำหรับคนงาน"
+      "text": "<b>สภาพธุรกิจ</b>\n60% มาจากภาษีต่ำและเงินเฟ้อต่ำ 40% มาจากการมีคนงานพอสำหรับงานของธุรกิจ\nถ้างานว่างอยู่ ให้สร้างบ้านสำหรับคนงาน"
+    },
+    {
+      "key": "cityadvisor.advice.fix.relief",
+      "text": "สร้าง{0}ที่รองรับอย่างน้อย {1} คน ({2} บล็อก) ตรงจุดที่ทำเครื่องหมายไว้ ใกล้บ้านของอาคารที่เต็ม"
+    },
+    {
+      "key": "cityadvisor.advice.note.relief",
+      "text": "จะรับผู้ใช้ประมาณ {3} คนจาก {4} ({5}% → {6}%) ครอบคลุม {7} แปลงที่ไกลเกิน 400 ม. ระยะเฉลี่ย {8} → {9} ม."
+    },
+    {
+      "key": "cityadvisor.plan.relief",
+      "text": "เหตุผล: บ้านของอาคารที่เต็มไม่มีอาคารอื่นภายใน 400 ม. อาคารใหม่จะถูกใช้ {0}%"
+    },
+    {
+      "key": "cityadvisor.crime.title",
+      "text": "พื้นที่ไม่ปลอดภัย: {0} อาคาร"
+    },
+    {
+      "key": "cityadvisor.crime.title.one",
+      "text": "อาคารไม่ปลอดภัย 1 หลัง"
+    },
+    {
+      "key": "cityadvisor.crime.title.many",
+      "text": "อาคารไม่ปลอดภัย {0} หลังใน {5} พื้นที่"
+    },
+    {
+      "key": "cityadvisor.crime.cause",
+      "text": "ความปลอดภัย {1}/100 สาเหตุหลัก: {2}"
+    },
+    {
+      "key": "cityadvisor.crime.fix",
+      "text": "{3}ค่า % คือจำนวนที่แต่ละขั้นตอนลดอาชญากรรมในที่นี้"
+    },
+    {
+      "key": "cityadvisor.crime.step.wait",
+      "text": "รอ: การศึกษาจะขึ้นเองจาก {0} เป็น {1}"
+    },
+    {
+      "key": "cityadvisor.card.atRisk",
+      "text": "อาคารเสี่ยง {0} หลัง"
+    },
+    {
+      "key": "cityadvisor.card.atRisk.one",
+      "text": "อาคารเสี่ยง 1 หลัง"
+    },
+    {
+      "key": "cityadvisor.city.security.title",
+      "text": "ความปลอดภัย"
+    },
+    {
+      "key": "cityadvisor.city.security.total",
+      "text": "อาคาร {0} หลังที่ความปลอดภัยต่ำ เฝ้าดู {1} หลัง"
+    },
+    {
+      "key": "cityadvisor.city.goal.plan",
+      "text": "แผน"
+    },
+    {
+      "key": "cityadvisor.coach.tax.cost",
+      "text": "ลดภาษีที่อยู่อาศัยเหลือ 10% ต้องเสียเดือนละ {0} ดุลหลังจากนั้น: เดือนละ {1}"
+    },
+    {
+      "key": "cityadvisor.coach.tax.points",
+      "text": "ลดทีละ 1 จุดต่อเดือน ตอนนี้ลดได้ {0} จุดโดยดุลไม่ติดลบ (จุดละ {1}/เดือน)"
+    },
+    {
+      "key": "cityadvisor.coach.tax.sources",
+      "text": "หาเงินก่อน: อาคารที่ติดป้ายใหญ่เกินไปเสีย {0}/เดือน"
+    },
+    {
+      "key": "cityadvisor.coach.tax.wealth",
+      "text": "ทุกจุดที่ลดจะเพิ่มความมั่งคั่งให้แต่ละบ้านประมาณ {0}: ช่วยเป้าหมายชนชั้นกลาง"
+    },
+    {
+      "key": "cityadvisor.coach.class.ready",
+      "text": "บ้าน {0} หลังมีความมั่งคั่งเกิน {2} แล้ว: จะขยับชนชั้นเมื่อมูลค่าที่ดินและความต้องการเอื้ออำนวย ค่าเฉลี่ยตอนนี้: {1}"
+    },
+    {
+      "key": "cityadvisor.coach.class.productivity",
+      "text": "ค่าจ้างต่ำ: ผลิตภาพเฉลี่ยของงานของพวกเขาคือ {0} งานที่มีคนงานมีการศึกษาจ่ายมากกว่า"
+    },
+    {
+      "key": "cityadvisor.coach.class.health",
+      "text": "ค่ารักษาพยาบาลกินความมั่งคั่งไป {0} จุด สุขภาพที่ดีขึ้นช่วยลดได้"
+    },
+    {
+      "key": "cityadvisor.coach.class.commute",
+      "text": "ผู้อยู่อาศัย {0}% เดินทางไปทำงานเกิน 400 วินาที (เสียไป {1} จุด) วางงานและการขนส่งไว้ใกล้พวกเขา"
+    },
+    {
+      "key": "cityadvisor.coach.class.tax",
+      "text": "ภาษีที่อยู่อาศัยเกิน 18% ลดความมั่งคั่ง"
+    },
+    {
+      "key": "cityadvisor.coach.edu.full",
+      "text": "โรงเรียนที่เต็มสูญเสียคุณภาพ: {0}"
+    },
+    {
+      "key": "cityadvisor.coach.edu.university",
+      "text": "บ้าน {0}% ไม่มีมหาวิทยาลัย: การศึกษาหยุดที่ 80"
+    },
+    {
+      "key": "cityadvisor.coach.edu.quality",
+      "text": "คุณภาพโรงเรียนต่ำสุด: {0} ({1}) คุณภาพเพิ่มขึ้นเมื่อสังคมผสมผสานและงบเต็ม"
+    },
+    {
+      "key": "cityadvisor.coach.edu.slow",
+      "text": "การศึกษาเปลี่ยนช้า: ทุกการอัปเดตลดช่องว่างลง 10%"
+    },
+    {
+      "key": "cityadvisor.coach.schools.mix",
+      "text": "โรงเรียนที่การผสมผสานทางสังคมต่ำ: {0} (ต่ำสุด {1}) สร้างบ้านรายได้ปานกลางหรือสูงในพื้นที่ของโรงเรียน"
+    },
+    {
+      "key": "cityadvisor.coach.debt.months",
+      "text": "ที่ {1}% ต่อเดือน หนี้จะถึง 50% ของ GDP ในประมาณ {0} เดือน"
+    },
+    {
+      "key": "cityadvisor.coach.debt.rate",
+      "text": "ดุลของคุณรองรับอัตราจ่ายหนี้ที่สูงขึ้นได้"
+    },
+    {
+      "key": "cityadvisor.coach.health.cause",
+      "text": "{0}: สูญเสียสุขภาพ {1} จุด"
+    },
+    {
+      "key": "cityadvisor.coach.part",
+      "text": "เพิ่ม{0}: ตอนนี้ {1} จาก 100"
+    },
+    {
+      "key": "cityadvisor.coach.jobs",
+      "text": "อัตราว่างงาน {0}% ความต้องการงาน: {1} กำหนดโซนสำนักงาน ร้านค้า หรืออุตสาหกรรม"
+    },
+    {
+      "key": "cityadvisor.coach.pop",
+      "text": "ความต้องการที่อยู่อาศัย: {0} กำหนดโซนที่อยู่อาศัยในที่ที่มีงานและบริการ"
+    },
+    {
+      "key": "cityadvisor.crime.why.newHomes",
+      "text": "บ้านใหม่ การศึกษา {0}"
+    },
+    {
+      "key": "cityadvisor.crime.why.schools",
+      "text": "โรงเรียนให้การศึกษาน้อย"
+    },
+    {
+      "key": "cityadvisor.crime.why.police",
+      "text": "ตำรวจงานล้นหรืองบน้อย"
+    },
+    {
+      "key": "cityadvisor.crime.why.lowClass",
+      "text": "มีบ้านรายได้ต่ำเยอะ"
+    },
+    {
+      "key": "cityadvisor.crime.why.dense",
+      "text": "คนเยอะในอาคารไม่กี่หลัง"
+    },
+    {
+      "key": "cityadvisor.crime.cut",
+      "text": " → อาชญากรรมลดลงประมาณ {0}%"
+    },
+    {
+      "key": "cityadvisor.crime.step.schoolRoom",
+      "text": "เพิ่มที่ว่างให้ {0} ({1}%): ขยายหรือสร้างอีกแห่งใกล้ ๆ"
+    },
+    {
+      "key": "cityadvisor.crime.step.schoolBudget",
+      "text": "งบของ {0} เป็น 100% (ตอนนี้ {1}%)"
+    },
+    {
+      "key": "cityadvisor.crime.step.newElementary",
+      "text": "สร้างโรงเรียนประถมตรงจุดที่ทำเครื่องหมาย (แผน)"
+    },
+    {
+      "key": "cityadvisor.crime.step.newHighSchool",
+      "text": "สร้างโรงเรียนมัธยมตรงจุดที่ทำเครื่องหมาย (แผน)"
+    },
+    {
+      "key": "cityadvisor.crime.step.policeBudget",
+      "text": "งบของ {0} เป็น 100% (ตอนนี้ {1}%)"
+    },
+    {
+      "key": "cityadvisor.crime.step.policeRoom",
+      "text": "{0} ใช้งาน {1}%: สร้างสถานีตำรวจตรงจุดที่ทำเครื่องหมาย (แผน)"
+    },
+    {
+      "key": "cityadvisor.crime.step.newPolice",
+      "text": "สร้างสถานีตำรวจตรงจุดที่ทำเครื่องหมาย (แผน)"
+    },
+    {
+      "key": "cityadvisor.crime.step.middleClass",
+      "text": "ช่วยให้บ้านเหล่านี้ขึ้นเป็นชนชั้นกลาง (คนที่นี่ {0}% รายได้ต่ำ)"
+    },
+    {
+      "key": "cityadvisor.crime.step.none",
+      "text": "ไม่มีการกระทำเดียวที่ช่วยได้มาก: รักษาโรงเรียนที่มีที่ว่างและตำรวจให้ต่ำกว่า 100%"
+    },
+    {
+      "key": "cityadvisor.crime.note.dense",
+      "text": "{0} ก่อให้เกิดอาชญากรรม {1}% ที่นี่ ({2} คน): อย่าเพิ่มความหนาแน่นที่นี่"
+    },
+    {
+      "key": "cityadvisor.crime.note.policeOk",
+      "text": "ตำรวจ: ทำงานได้ดีที่สุดแล้ว"
+    },
+    {
+      "key": "cityadvisor.crime.note",
+      "text": "{6}"
+    },
+    {
+      "key": "cityadvisor.crime.oneBuilding",
+      "text": "อาคารหนึ่งหลัง"
+    },
+    {
+      "key": "cityadvisor.help.crime",
+      "text": "<b>อาชญากรรม</b>\nทุกอาคารก่อให้เกิดอาชญากรรม: คนมากขึ้น อาชญากรรมมากขึ้น การศึกษาต่ำและบ้านรายได้ต่ำก่อมากกว่า\nสถานีตำรวจที่ใช้งานต่ำกว่า 100% และมีงบเต็มลดได้ถึง 75%\nบ้านใหม่เริ่มที่การศึกษา 0 แล้วค่อย ๆ ขึ้นตามเดือนไปสู่ระดับที่โรงเรียนให้\nก่อนสร้างตึกสูง: โรงเรียนที่มีที่ว่าง ตำรวจต่ำกว่า 100% งบเต็ม"
+    },
+    {
+      "key": "cityadvisor.alert.jobs.title",
+      "text": "การว่างงาน: เกมทำเครื่องหมายบ้าน {0} หลัง"
+    },
+    {
+      "key": "cityadvisor.alert.jobs.title.one",
+      "text": "การว่างงาน: เกมทำเครื่องหมายบ้าน 1 หลัง"
+    },
+    {
+      "key": "cityadvisor.alert.jobs.cause",
+      "text": "ว่างงาน {1}%: {2} คนไม่มีงาน และมีงานว่างในธุรกิจ {3} ตำแหน่ง"
+    },
+    {
+      "key": "cityadvisor.alert.jobs.fixZone",
+      "text": "กำหนดโซนประมาณ {4} งานใกล้บ้านที่ทำเครื่องหมาย ธุรกิจต้องการที่ดิน: {5}"
+    },
+    {
+      "key": "cityadvisor.alert.jobs.fixTax",
+      "text": "ธุรกิจไม่ต้องการที่ดินเพิ่ม ลดภาษีของ {5} (ตอนนี้ {6}%): ทุกหนึ่งจุดที่ลดได้งานประมาณ {7} ตำแหน่ง และเสียรายได้ภาษีประมาณ {8}/เดือน"
+    },
+    {
+      "key": "cityadvisor.alert.jobs.fixRoute",
+      "text": "มีงานว่างพอ แต่คนไปไม่ถึง: ตรวจถนนและเส้นทางจากบ้านเหล่านี้"
+    },
+    {
+      "key": "cityadvisor.alert.jobs.sector",
+      "text": "{0} +{1}"
+    },
+    {
+      "key": "cityadvisor.alert.sector.br",
+      "text": "ค้าปลีกพื้นฐาน"
+    },
+    {
+      "key": "cityadvisor.alert.sector.bo",
+      "text": "สำนักงานพื้นฐาน"
+    },
+    {
+      "key": "cityadvisor.alert.sector.bi",
+      "text": "อุตสาหกรรมพื้นฐาน"
+    },
+    {
+      "key": "cityadvisor.alert.sector.ar",
+      "text": "ค้าปลีกขั้นสูง"
+    },
+    {
+      "key": "cityadvisor.alert.sector.ao",
+      "text": "สำนักงานขั้นสูง"
+    },
+    {
+      "key": "cityadvisor.alert.sector.ai",
+      "text": "อุตสาหกรรมขั้นสูง"
+    },
+    {
+      "key": "cityadvisor.alert.workers.title",
+      "text": "ไม่มีคนงาน: เกมทำเครื่องหมาย {0}"
+    },
+    {
+      "key": "cityadvisor.alert.workers.title.one",
+      "text": "ไม่มีคนงาน: เกมทำเครื่องหมาย 1"
+    },
+    {
+      "key": "cityadvisor.alert.workers.cause",
+      "text": "ขาดคนงานอีก {1} คน ความต้องการที่อยู่อาศัย: {2}"
+    },
+    {
+      "key": "cityadvisor.alert.workers.fix",
+      "text": "กำหนดโซนบ้านไว้ใกล้อาคารเหล่านี้ อาคารสาธารณะอาจต้องมีเส้นทางรถเมล์หรือถนนไปถึงด้วย"
+    },
+    {
+      "key": "cityadvisor.alert.workers.jobless",
+      "text": "มี {3} คนไม่มีงาน: ตรวจว่าถนนเชื่อมถึงพวกเขา"
+    },
+    {
+      "key": "cityadvisor.alert.land.title",
+      "text": "ราคาที่ดินต่ำ: เกมทำเครื่องหมาย {0}"
+    },
+    {
+      "key": "cityadvisor.alert.land.title.one",
+      "text": "ราคาที่ดินต่ำ: เกมทำเครื่องหมาย 1"
+    },
+    {
+      "key": "cityadvisor.alert.land.cause",
+      "text": "ค่าที่ดิน {1} ความสูงต้องการ {2} ต่ำสุดที่นี่: {3} {4}/100"
+    },
+    {
+      "key": "cityadvisor.alert.part.security",
+      "text": "ความปลอดภัย"
+    },
+    {
+      "key": "cityadvisor.alert.part.air",
+      "text": "อากาศสะอาด"
+    },
+    {
+      "key": "cityadvisor.alert.part.road",
+      "text": "ถนน"
+    },
+    {
+      "key": "cityadvisor.alert.land.fixSecurity",
+      "text": "เพิ่มความปลอดภัยที่นี่ (ดูการ์ดอาชญากรรม)"
+    },
+    {
+      "key": "cityadvisor.alert.land.fixAir",
+      "text": "ย้ายอุตสาหกรรมและการจราจรหนักออกจากที่นี่"
+    },
+    {
+      "key": "cityadvisor.alert.land.fixRoad",
+      "text": "ใช้ถนนที่กว้างกว่า หรือถนนที่มีต้นไม้บนทางเท้า"
+    },
+    {
+      "key": "cityadvisor.alert.land.note",
+      "text": "ถ้าค่าที่ดินไม่ขึ้น เกมจะทิ้งอาคาร"
+    },
+    {
+      "key": "cityadvisor.alert.parking.title",
+      "text": "ไม่มีที่จอดรถ: เกมทำเครื่องหมาย {0}"
+    },
+    {
+      "key": "cityadvisor.alert.parking.title.one",
+      "text": "ไม่มีที่จอดรถ: เกมทำเครื่องหมาย 1"
+    },
+    {
+      "key": "cityadvisor.alert.parking.cause",
+      "text": "ที่จอดรถ {1}/100: {2}% ของคนไปด้วยรถ"
+    },
+    {
+      "key": "cityadvisor.alert.parking.fix",
+      "text": "ใช้ถนนที่จอดบนทางเท้าได้ หรือวางสายรถเมล์ใกล้ ๆ: รถน้อยลง"
+    },
+    {
+      "key": "cityadvisor.alert.access.title",
+      "text": "ไม่มีทางเข้าหรือเส้นทาง: เกมทำเครื่องหมาย {0}"
+    },
+    {
+      "key": "cityadvisor.alert.access.title.one",
+      "text": "ไม่มีทางเข้าหรือเส้นทาง: เกมทำเครื่องหมาย 1"
+    },
+    {
+      "key": "cityadvisor.alert.access.cause",
+      "text": "ไม่มีทางเข้าถนน: {1} · ไม่มีเส้นทาง: {2}"
+    },
+    {
+      "key": "cityadvisor.alert.access.fix",
+      "text": "เชื่อมถนนของพวกเขากับเครือข่ายถนน ถ้าไม่มีเส้นทาง คนจะไปทำงานหรือใช้บริการไม่ถึง"
+    },
+    {
+      "key": "cityadvisor.alert.flood.title",
+      "text": "น้ำท่วม: เกมทำเครื่องหมาย {0}"
+    },
+    {
+      "key": "cityadvisor.alert.flood.title.one",
+      "text": "น้ำท่วม: เกมทำเครื่องหมาย 1"
+    },
+    {
+      "key": "cityadvisor.alert.flood.cause",
+      "text": "ที่ดินตรงนี้น้ำท่วม"
+    },
+    {
+      "key": "cityadvisor.alert.flood.fix",
+      "text": "ระบายน้ำในพื้นที่ด้วยเครื่องมือภูมิประเทศ ฟองน้ำ หรืออย่าสร้างบนที่ต่ำใกล้น้ำ"
+    },
+    {
+      "key": "cityadvisor.focus.bar",
+      "text": "บนแผนที่: {0}"
+    },
+    {
+      "key": "cityadvisor.problems.city",
+      "text": "ปัญหาของเมือง ({0})"
+    },
+    {
+      "key": "cityadvisor.problems.services",
+      "text": "บริการสาธารณะ ({0})"
+    },
+    {
+      "key": "cityadvisor.card.first",
+      "text": "ก่อน"
+    },
+    {
+      "key": "cityadvisor.panel.header.problems",
+      "text": "ปัญหา {0}"
+    },
+    {
+      "key": "cityadvisor.mode.city.badge",
+      "text": "ปัญหาของเมือง {0} รายการ"
+    },
+    {
+      "key": "cityadvisor.city.alerts.title",
+      "text": "การแจ้งเตือนของเมือง"
+    },
+    {
+      "key": "cityadvisor.city.alerts.none",
+      "text": "ตอนนี้ไม่มีการแจ้งเตือนของเมือง"
+    },
+    {
+      "key": "cityadvisor.city.alerts.show",
+      "text": "แผนที่"
+    },
+    {
+      "key": "cityadvisor.city.alerts.open",
+      "text": "รายละเอียด"
+    },
+    {
+      "key": "cityadvisor.action.cityGoal",
+      "text": "แผนในแท็บเมือง"
+    },
+    {
+      "key": "cityadvisor.focus.barAll",
+      "text": "บนแผนที่: การแจ้งเตือนทั้งหมด ({0})"
+    },
+    {
+      "key": "cityadvisor.focus.exit",
+      "text": "กลับไปแผนที่ปกติ"
+    },
+    {
+      "key": "cityadvisor.focus.cardOff",
+      "text": "เอาออกจากแผนที่"
+    },
+    {
+      "key": "cityadvisor.mode.services.badge",
+      "text": "ปัญหาบริการสาธารณะ {0} รายการ"
+    },
+    {
+      "key": "cityadvisor.panel.header.help",
+      "text": "<b>ตัวเลขนับอะไร</b>\nรายการนี้มี {0} ปัญหา: ของเมือง {1} และของบริการสาธารณะ {2} \"เฝ้าดู\" ไม่นับ\nปุ่มเมืองและบริการแสดงตัวเลขของตัวเองสำหรับทั้งเมือง ปุ่มของม็อดแสดงผลรวม เมื่อใช้ตัวกรอง รายการนี้แสดงเฉพาะตัวกรอง"
+    },
+    {
+      "key": "cityadvisor.toolbar.tooltipCount",
+      "text": "City Advisor: {0} ปัญหา (เมือง {1}, บริการสาธารณะ {2})"
+    },
+    {
+      "key": "cityadvisor.money.cash",
+      "text": "ราคาประมาณ {0}: จ่ายด้วยเงินสด"
+    },
+    {
+      "key": "cityadvisor.money.loan",
+      "text": "ราคาประมาณ {0}: จ่ายด้วยเงินกู้อัตโนมัติ {1} (หนี้ {2}% ของ GDP)"
+    },
+    {
+      "key": "cityadvisor.money.no",
+      "text": "ราคาประมาณ {0}: ตอนนี้จ่ายไม่ได้ (ขาด {1})"
+    },
+    {
+      "key": "cityadvisor.money.monthly",
+      "text": "+{0}/เดือน: ยอดดุล {1} → {2}/เดือน"
+    },
+    {
+      "key": "cityadvisor.money.monthsAfter",
+      "text": "เงินสดและเงินกู้อัตโนมัติอยู่ได้ประมาณ {0} เดือน"
+    },
+    {
+      "key": "cityadvisor.money.first",
+      "text": "เรื่องเงินก่อน: เงินสดและเงินกู้อยู่ได้ประมาณ {0} เดือน สิ่งที่ต้องใช้เงินรอได้ เริ่มจากขั้นตอนที่ไม่เสียเงิน"
+    },
+    {
+      "key": "cityadvisor.card.noMoney",
+      "text": "ไม่มีเงิน"
+    },
+    {
+      "key": "cityadvisor.card.moneyRisk",
+      "text": "เสี่ยงเงินสด"
+    },
+    {
+      "key": "cityadvisor.fix.expandLoan",
+      "text": "จ่ายด้วยเงินกู้อัตโนมัติ"
+    },
+    {
+      "key": "cityadvisor.crime.step.schoolBudgetCost",
+      "text": "งบประมาณ {0} เป็น 100% (ตอนนี้ {1}% ประมาณ +{2}/เดือน)"
+    },
+    {
+      "key": "cityadvisor.crime.step.policeBudgetCost",
+      "text": "งบประมาณ {0} เป็น 100% (ตอนนี้ {1}% ประมาณ +{2}/เดือน)"
+    },
+    {
+      "key": "cityadvisor.coach.tax.months",
+      "text": "ด้วยยอดดุลนี้ เงินสดและเงินกู้อัตโนมัติอยู่ได้ประมาณ {0} เดือน"
+    },
+    {
+      "key": "cityadvisor.coach.tax.debtPay",
+      "text": "การจ่ายหนี้ ({1}%) ใช้ {0}/เดือน ที่ 0% เงินนี้เหลืออยู่ แต่หนี้ไม่ลดและดอกเบี้ย ({2}/เดือน) ยังอยู่"
+    },
+    {
+      "key": "cityadvisor.finance.negative.fixDebt",
+      "text": "ภาษีจ่ายค่าบริการได้ ส่วนที่ขาดคือการจ่ายหนี้ ({2}) และดอกเบี้ย ({3}) จะหมดเมื่อชำระหนี้ครบ การลดอัตราจ่ายในงบประมาณช่วยได้ตอนนี้"
+    },
+    {
+      "key": "cityadvisor.city.verdict.parts",
+      "text": "ยอดดุลเกิดจาก: ภาษีลบบริการ {0} · จ่ายหนี้ {1} · ดอกเบี้ย {2} · เงินเฟ้อ {3} · กองทุน {4}"
+    },
+    {
+      "key": "cityadvisor.city.head.popTip",
+      "text": "ประชากร: {0} ใน 30 วันที่ผ่านมา (ตัวเลขเดียวกับแถบของเกม)"
+    },
+    {
+      "key": "cityadvisor.city.head.popTip12",
+      "text": "ใน 12 เดือน: {0}"
+    },
+    {
+      "key": "cityadvisor.city.trendN",
+      "text": "{0} ใน {1} เดือน"
+    },
+    {
+      "key": "cityadvisor.help.city.trendNote",
+      "text": "ลูกศรเทียบกับ {0} เดือนก่อน เกมไม่เก็บประวัติเงิน ม็อดจึงเก็บตัวเลขเดือนละหนึ่งค่าของเมืองนี้ (ตั้งแต่เดือนแรกที่เห็น)"
+    },
+    {
+      "key": "cityadvisor.focus.item",
+      "text": "{0} ({1})"
+    },
+    {
+      "key": "cityadvisor.focus.name.crime",
+      "text": "พื้นที่ไม่ปลอดภัย"
+    },
+    {
+      "key": "cityadvisor.focus.name.health",
+      "text": "การรักษาพยาบาลไม่ดี"
+    },
+    {
+      "key": "cityadvisor.focus.name.jobs",
+      "text": "การว่างงาน"
+    },
+    {
+      "key": "cityadvisor.focus.name.workers",
+      "text": "ไม่มีคนงาน"
+    },
+    {
+      "key": "cityadvisor.focus.name.land",
+      "text": "ราคาที่ดินต่ำ"
+    },
+    {
+      "key": "cityadvisor.focus.name.parking",
+      "text": "ไม่มีที่จอดรถ"
+    },
+    {
+      "key": "cityadvisor.focus.name.access",
+      "text": "ไม่มีทางเข้าหรือเส้นทาง"
+    },
+    {
+      "key": "cityadvisor.focus.name.flood",
+      "text": "น้ำท่วม"
+    },
+    {
+      "key": "cityadvisor.focus.name.expenses",
+      "text": "เงินที่สูญเปล่า: {0}"
+    },
+    {
+      "key": "cityadvisor.city.alerts.mapAll",
+      "text": "แสดงทั้งหมดบนแผนที่"
+    },
+    {
+      "key": "cityadvisor.status.noWorkerRoute",
+      "text": "คนงานเดินทางมาไม่ได้"
+    },
+    {
+      "key": "cityadvisor.problem.noWorkerRoute.title",
+      "text": "{0} จาก {1}: คนงานเดินทางมาไม่ได้"
+    },
+    {
+      "key": "cityadvisor.cause.noWorkerRoute",
+      "text": "งานถูกเติมแล้ว {0} จาก {1} ตำแหน่ง คนงานหาเส้นทางไปยังอาคารนี้ไม่เจอ"
+    },
+    {
+      "key": "cityadvisor.fix.noWorkerRoute",
+      "text": "เชื่อมอาคารกับเครือข่ายถนน หรือวางเส้นทางรถเมล์ไว้ใกล้ ๆ"
+    },
+    {
+      "key": "cityadvisor.fix.staffFirst",
+      "text": "เติมงานว่าง {0} ตำแหน่งก่อน: กำหนดโซนบ้านไว้ใกล้ ๆ"
+    },
+    {
+      "key": "cityadvisor.fix.expandWaste",
+      "text": "อย่าใช้ขยาย: เมื่อมีผู้ใช้น้อยขนาดนี้ เกมจะทำเครื่องหมายว่าเป็นเงินที่สูญเปล่า"
+    },
+    {
+      "key": "cityadvisor.cause.expensesStaff",
+      "text": "ใหญ่เกินไปสำหรับผู้ใช้ {0} คน (มี {1} ที่เมื่อมีคนงานครบ) และงานถูกเติมเพียง {2} จาก {3} ตำแหน่ง"
+    },
+    {
+      "key": "cityadvisor.fix.expensesStaff",
+      "text": "เติมงานให้เต็มก่อน: กำหนดโซนบ้านไว้ใกล้ ๆ อย่าใช้ขยาย เกมจะทำเครื่องหมายว่าเป็นเงินที่สูญเปล่าจนกว่าจะมีผู้ใช้มากขึ้น"
+    },
+    {
+      "key": "cityadvisor.card.parks",
+      "text": "อาคารสวนสาธารณะ: {0} · {1}/เดือน (รายการงบประมาณ สวนสาธารณะ)"
+    },
+    {
+      "key": "cityadvisor.settings.machine",
+      "text": "แปลโดยเครื่อง"
+    },
+    {
+      "key": "cityadvisor.notice.update",
+      "text": "City Advisor ต้องอัปเดตสำหรับเกมเวอร์ชันนี้ ปิดอยู่: {0}"
+    },
+    {
+      "key": "cityadvisor.contract.alerts",
+      "text": "การแจ้งเตือนของเกม"
+    },
+    {
+      "key": "cityadvisor.contract.pulse",
+      "text": "ชีพจรเมืองและดาว"
+    },
+    {
+      "key": "cityadvisor.contract.fleet",
+      "text": "รถบริการ"
+    },
+    {
+      "key": "cityadvisor.contract.expenses",
+      "text": "การตรวจเงินที่สูญเปล่า"
+    },
+    {
+      "key": "cityadvisor.contract.crime",
+      "text": "ขั้นตอนเรื่องอาชญากรรม"
+    },
+    {
+      "key": "cityadvisor.contract.menus",
+      "text": "การซ่อนใต้เมนูข้อมูลของเกม"
+    },
+    {
+      "key": "cityadvisor.notice.layerFailed",
+      "text": "City Advisor: ชั้นแผนที่ล้มเหลวและถูกซ่อนไว้ ม็อดจะลองใหม่ทุกนาที"
+    },
+    {
+      "key": "cityadvisor.coach.doThis",
+      "text": "ทำสิ่งนี้"
+    },
+    {
+      "key": "cityadvisor.coach.why",
+      "text": "เหตุผล"
+    },
+    {
+      "key": "cityadvisor.coach.cost.free",
+      "text": "ฟรี"
+    },
+    {
+      "key": "cityadvisor.coach.cost.monthly",
+      "text": "ค่าใช้จ่าย: ประมาณ {0}/เดือน"
+    },
+    {
+      "key": "cityadvisor.coach.cost.once",
+      "text": "ค่าใช้จ่าย: ประมาณ {0} แล้ว {1}/เดือน"
+    },
+    {
+      "key": "cityadvisor.coach.cost.taxes",
+      "text": "ค่าใช้จ่าย: ภาษีลดลง {0}/เดือน"
+    },
+    {
+      "key": "cityadvisor.coach.cost.taxesPerPoint",
+      "text": "ค่าใช้จ่าย: ภาษีลดลง {0}/เดือนต่อหนึ่งจุด"
+    },
+    {
+      "key": "cityadvisor.coach.cost.monthlyPerPoint",
+      "text": "ค่าใช้จ่าย: เพิ่มขึ้น {0}/เดือนต่อหนึ่งจุด"
+    },
+    {
+      "key": "cityadvisor.coach.cost.props",
+      "text": "ค่าใช้จ่าย: ค่าบำรุงรักษาเล็กน้อยต่อชิ้น (รายการงบประมาณ สวนสาธารณะ)"
+    },
+    {
+      "key": "cityadvisor.coach.do.cutWaste",
+      "text": "ลดงบประมาณของอาคารที่ทำเครื่องหมายว่าใหญ่เกิน (บริการ เรียงตามค่าใช้จ่าย)"
+    },
+    {
+      "key": "cityadvisor.coach.effect.cutWaste",
+      "text": "ตอนนี้ใช้เงิน {0}/เดือน"
+    },
+    {
+      "key": "cityadvisor.coach.do.debtRateDown",
+      "text": "ในหน้าต่างงบประมาณ ลดอัตราการชำระหนี้"
+    },
+    {
+      "key": "cityadvisor.coach.effect.debtRateDown",
+      "text": "ว่างได้สูงสุด {0}/เดือนตอนนี้ หนี้จะลดลงช้าลง"
+    },
+    {
+      "key": "cityadvisor.coach.do.taxTo",
+      "text": "ลดภาษีบ้าน (รายได้ต่ำ กลาง และสูง) เหลือ {0}%"
+    },
+    {
+      "key": "cityadvisor.coach.effect.goalDone",
+      "text": "บรรลุเป้าหมายแล้ว"
+    },
+    {
+      "key": "cityadvisor.coach.do.taxPoints",
+      "text": "ลดภาษีบ้านตอนนี้ {0} จุด แล้วลดเดือนละ 1 จุด"
+    },
+    {
+      "key": "cityadvisor.coach.effect.wealthPerPoint",
+      "text": "แต่ละจุดเพิ่มความมั่งคั่งประมาณ {0} ให้แต่ละบ้าน"
+    },
+    {
+      "key": "cityadvisor.coach.do.education",
+      "text": "ให้บ้านเหล่านี้มีโรงเรียนดี ๆ และมหาวิทยาลัยอยู่ใกล้"
+    },
+    {
+      "key": "cityadvisor.coach.do.healthCard",
+      "text": "ปรับปรุงการรักษาพยาบาล: ทำตามการ์ดสุขภาพ"
+    },
+    {
+      "key": "cityadvisor.coach.do.commute",
+      "text": "กำหนดโซนงานไว้ใกล้บ้านเหล่านี้ หรือเพิ่มเส้นทางรถเมล์"
+    },
+    {
+      "key": "cityadvisor.coach.do.taxOne",
+      "text": "ลดภาษีของ {0} ลง 1 จุด"
+    },
+    {
+      "key": "cityadvisor.coach.effect.wealth",
+      "text": "สูงสุด +{0} ความมั่งคั่งต่อบ้าน"
+    },
+    {
+      "key": "cityadvisor.coach.do.expandSchools",
+      "text": "ใช้ขยายกับโรงเรียนที่เต็ม: {0}"
+    },
+    {
+      "key": "cityadvisor.coach.do.newSchool",
+      "text": "สร้างโรงเรียนใกล้โรงเรียนที่เต็ม (ปุ่มแผนในบริการจะบอกตำแหน่ง)"
+    },
+    {
+      "key": "cityadvisor.coach.effect.schoolQuality",
+      "text": "คุณภาพโรงเรียนดีขึ้น การศึกษาจะเพิ่มขึ้นตลอดหลายเดือน"
+    },
+    {
+      "key": "cityadvisor.coach.do.university",
+      "text": "สร้างมหาวิทยาลัย (ปุ่มแผนในบริการจะบอกตำแหน่ง)"
+    },
+    {
+      "key": "cityadvisor.coach.effect.university",
+      "text": "{0}% ของบ้านสามารถผ่านการศึกษา 80 ได้"
+    },
+    {
+      "key": "cityadvisor.coach.do.mixHomes",
+      "text": "กำหนดโซนบ้านรายได้กลางหรือสูงใกล้: {0}"
+    },
+    {
+      "key": "cityadvisor.coach.do.debtRateUp",
+      "text": "ในหน้าต่างงบประมาณ เพิ่มอัตราการชำระหนี้"
+    },
+    {
+      "key": "cityadvisor.coach.effect.debtSooner",
+      "text": "หนี้ถึงเป้าหมายเร็วขึ้น"
+    },
+    {
+      "key": "cityadvisor.coach.do.hospital",
+      "text": "สร้างโรงพยาบาลใกล้บ้านที่เสี่ยง (ปุ่มแผนจะบอกตำแหน่ง)"
+    },
+    {
+      "key": "cityadvisor.coach.do.hospitalFund",
+      "text": "ให้งบโรงพยาบาลเต็ม 100% และรักษาการใช้งานต่ำกว่า 100%"
+    },
+    {
+      "key": "cityadvisor.coach.do.nature",
+      "text": "วางต้นไม้และของตกแต่งไว้ใกล้บ้าน"
+    },
+    {
+      "key": "cityadvisor.coach.do.pollution",
+      "text": "ย้ายอุตสาหกรรมและถนนที่พลุกพล่านให้ห่างจากบ้าน"
+    },
+    {
+      "key": "cityadvisor.coach.effect.health",
+      "text": "สูงสุด +{0} แต้มสุขภาพ"
+    },
+    {
+      "key": "cityadvisor.coach.do.shops",
+      "text": "กำหนดโซนร้านค้าไว้ใกล้บ้าน"
+    },
+    {
+      "key": "cityadvisor.coach.do.traffic",
+      "text": "เพิ่มเส้นทางรถเมล์และใช้ถนนที่กว้างขึ้นในที่ที่การจราจรช้า"
+    },
+    {
+      "key": "cityadvisor.coach.do.utility",
+      "text": "เพิ่มความจุให้ {0} จนกว่าการ์ดจะเป็น OK"
+    },
+    {
+      "key": "cityadvisor.coach.do.crimeCard",
+      "text": "ลดอาชญากรรม: ทำตามการ์ดอาชญากรรม"
+    },
+    {
+      "key": "cityadvisor.coach.do.homesForJobs",
+      "text": "กำหนดโซนบ้านไว้ใกล้งาน"
+    },
+    {
+      "key": "cityadvisor.coach.do.jobs",
+      "text": "กำหนดโซนสำนักงาน ร้านค้า หรืออุตสาหกรรมไว้ใกล้บ้าน"
+    },
+    {
+      "key": "cityadvisor.coach.do.homes",
+      "text": "กำหนดโซนบ้านในที่ที่มีงานและบริการ"
+    },
+    {
+      "key": "cityadvisor.coach.effect.part",
+      "text": "{0} อยู่ที่ {1} จาก 100: ส่วนที่อ่อนที่สุด"
     }
   ]
 }

@@ -31,6 +31,10 @@ namespace CityAdvisor.src.UI
         private const float InnerWidth = 672f;
         private const float Gap = 12f;
         private const float RowHeight = 60f;
+
+        /// <summary>The language buttons are taller: a machine translation says so on a second line.</summary>
+        private const float LanguageHeight = 76f;
+        private const float LanguagePitch = LanguageHeight + Gap;
         private const float RowPitch = RowHeight + Gap;
         private const float TitleAndFooter = 168f;   // Kit window: title bar above the content, margin below
 
@@ -133,7 +137,7 @@ namespace CityAdvisor.src.UI
             // Vertical layout, computed from the rows so nothing overlaps or leaves the window.
             float languageTitle = 24f;
             float gridTop = languageTitle + 52f;
-            float gridBottom = gridTop + rows * RowPitch - Gap;
+            float gridBottom = gridTop + rows * LanguagePitch - Gap;
             float ringTop = gridBottom + 28f;           // Label, value, then the two step buttons
             float ringButtonsTop = ringTop + 96f;
             float textTop = ringButtonsTop + RowPitch + 16f;   // Text size: label, value, then -, + and reset
@@ -174,16 +178,25 @@ namespace CityAdvisor.src.UI
                 string label = language ?? text(TextKeys.ConfigFollowGame);
                 bool active = language == current;
                 float x = Margin + (i % 2) * (half + Gap);
-                float y = gridTop + (i / 2) * RowPitch;
-                Image bg = ServicePanel.Box(content, x, y, half, RowHeight,
+                float y = gridTop + (i / 2) * LanguagePitch;
+                Image bg = ServicePanel.Box(content, x, y, half, LanguageHeight,
                     active ? Palette.ActiveButton : Palette.ButtonBackground, () =>
                     {
                         Close();
                         onLanguage(language);
                     });
-                TMPro.TextMeshProUGUI name = ServicePanel.Text((RectTransform)bg.transform, "<b>" + label + "</b>",
-                    8, 0, (int)half - 16, (int)RowHeight, 28, TMPro.TextAlignmentOptions.Center);
+                bool machine = LanguageCatalog.IsMachineTranslated(language);
+                TMPro.TextMeshProUGUI name = machine
+                    ? ServicePanel.Text((RectTransform)bg.transform, "<b>" + label + "</b>", 8, 6, (int)half - 16, 40, 28, TMPro.TextAlignmentOptions.Center)
+                    : ServicePanel.Text((RectTransform)bg.transform, "<b>" + label + "</b>", 8, 0, (int)half - 16, (int)LanguageHeight, 28, TMPro.TextAlignmentOptions.Center);
                 name.color = active ? Palette.InkOnActive : Palette.Ink;
+                if (machine)
+                {
+                    // Under the name, smaller: the translation was made by machine from the English text.
+                    TMPro.TextMeshProUGUI note = ServicePanel.Text((RectTransform)bg.transform, text(TextKeys.SettingsMachine), 8, 46, (int)half - 16, 26, 20,
+                        TMPro.TextAlignmentOptions.Center);
+                    note.color = active ? Palette.InkOnActive : Palette.InkMuted;
+                }
             }
 
             // Ring strength: label, value, and two step buttons.

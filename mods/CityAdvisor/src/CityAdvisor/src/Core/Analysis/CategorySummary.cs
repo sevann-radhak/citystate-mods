@@ -34,6 +34,9 @@ namespace CityAdvisor.src.Core.Analysis
         /// <summary>Homes at risk (health): the homes of the worst level. Zero for other categories.</summary>
         public int HomesAtRisk { get; set; }
 
+        /// <summary>Buildings with low security (below 35): the Security card. Zero for other categories.</summary>
+        public int AtRisk { get; set; }
+
         /// <summary>Alerts the game shows for this category (MainInterface.alertCounts). Zero when none.</summary>
         public int GameAlerts { get; set; }
 

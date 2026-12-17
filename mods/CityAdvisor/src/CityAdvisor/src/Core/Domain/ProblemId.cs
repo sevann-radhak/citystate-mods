@@ -29,5 +29,6 @@ namespace CityAdvisor.src.Core.Domain
         Full,
         Expenses,
         NetworkExpenses,
+        NoWorkerRoute,
     }
 }

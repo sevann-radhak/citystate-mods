@@ -62,7 +62,7 @@ namespace CityAdvisor.src.Core.City
         {
             switch (unit)
             {
-                case "%": return value.ToString("0.0", culture) + " %";
+                case "%": return value.ToString("0.0", culture) + "%";
                 case "#": return "#" + ((int)value).ToString(culture);
                 default: return value.ToString("#,0", culture);
             }

@@ -72,7 +72,6 @@ namespace CityAdvisor.src.Core.Localization
         public const string RingsStrength = Prefix + "rings.strength";
         public const string SettingsRingStrength = Prefix + "settings.ringStrength";
         public const string ShowingSub = Prefix + "panel.showingSub";
-        public const string DoFirst = Prefix + "panel.doFirst";
         public const string ChipCount = Prefix + "chip.count";
         public const string KindElementary = Prefix + "kind.elementary";
         public const string KindHighSchool = Prefix + "kind.highSchool";
@@ -188,7 +187,32 @@ namespace CityAdvisor.src.Core.Localization
         // Panel (SPEC v8.5, 2 and 5)
         public const string PanelIcons = Prefix + "panel.icons";
         public const string PanelIconsTooltip = Prefix + "panel.iconsTooltip";
-        public const string PanelHeaderBuildings = Prefix + "panel.headerBuildings";
+        public const string PanelHeaderProblems = Prefix + "panel.header.problems";
+        public const string FocusBar = Prefix + "focus.bar";
+        public const string MoneyCash = Prefix + "money.cash";
+        public const string MoneyLoan = Prefix + "money.loan";
+        public const string MoneyNo = Prefix + "money.no";
+        public const string MoneyMonthly = Prefix + "money.monthly";
+        public const string MoneyMonthsAfter = Prefix + "money.monthsAfter";
+        public const string MoneyFirst = Prefix + "money.first";
+        public const string CardNoMoney = Prefix + "card.noMoney";
+        public const string CardMoneyRisk = Prefix + "card.moneyRisk";
+        public const string FocusExit = Prefix + "focus.exit";
+        public const string FocusCardOff = Prefix + "focus.cardOff";
+        public const string FocusBarAll = Prefix + "focus.barAll";
+        public const string CityAlertsMapAll = Prefix + "city.alerts.mapAll";
+        public const string ModeServicesBadge = Prefix + "mode.services.badge";
+        public const string PanelHeaderHelp = Prefix + "panel.header.help";
+        public const string ToolbarTooltipCount = Prefix + "toolbar.tooltipCount";
+        public const string ProblemsCity = Prefix + "problems.city";
+        public const string ProblemsServices = Prefix + "problems.services";
+        public const string CardFirst = Prefix + "card.first";
+        public const string ModeCityBadge = Prefix + "mode.city.badge";
+        public const string CityAlertsTitle = Prefix + "city.alerts.title";
+        public const string CityAlertsNone = Prefix + "city.alerts.none";
+        public const string CityAlertsShow = Prefix + "city.alerts.show";
+        public const string CityAlertsOpen = Prefix + "city.alerts.open";
+        public const string ActionCityGoal = Prefix + "action.cityGoal";
         public const string PanelHeaderCritical = Prefix + "panel.headerCritical";
         public const string PanelHeaderWarning = Prefix + "panel.headerWarning";
         public const string PanelHeaderWatch = Prefix + "panel.headerWatch";
@@ -278,6 +302,7 @@ namespace CityAdvisor.src.Core.Localization
         public const string FixFullMax = Prefix + "fix.fullMax";
         public const string FixFillingSoonMax = Prefix + "fix.fillingSoonMax";
         public const string FixExpandGain = Prefix + "fix.expandGain";
+        public const string FixExpandLoan = Prefix + "fix.expandLoan";
         public const string FixExpandNoCash = Prefix + "fix.expandNoCash";
         public const string FixMixedMax = Prefix + "fix.mixedMax";
         public const string ProblemGroupFullest = Prefix + "problem.groupFullest";
@@ -285,7 +310,6 @@ namespace CityAdvisor.src.Core.Localization
         public const string DetailStudents = Prefix + "detail.students";
         public const string DetailResidentsServed = Prefix + "detail.residentsServed";
         public const string HelpOverFull = Prefix + "help.overFull";
-        public const string GameAlertFixSecurityEducation = Prefix + "gameAlert.fix.securityEducation";
         public const string StopTitle = Prefix + "stop.title";
         public const string StopBuses = Prefix + "stop.buses";
         public const string StopReach = Prefix + "stop.reach";
@@ -309,6 +333,10 @@ namespace CityAdvisor.src.Core.Localization
         public const string HelpLegend = Prefix + "help.legend";
         public const string HelpCityVerdict = Prefix + "help.city.verdict";
         public const string HelpCityCash = Prefix + "help.city.cash";
+        public const string CityHeadPopTip = Prefix + "city.head.popTip";
+        public const string CityHeadPopTip12 = Prefix + "city.head.popTip12";
+        public const string CityTrendN = Prefix + "city.trendN";
+        public const string HelpCityTrendNote = Prefix + "help.city.trendNote";
         public const string HelpCityFlow = Prefix + "help.city.flow";
         public const string HelpCityTax = Prefix + "help.city.tax";
         public const string HelpCityCosts = Prefix + "help.city.costs";
@@ -380,6 +408,8 @@ namespace CityAdvisor.src.Core.Localization
         public const string FinanceBankruptFix = Prefix + "finance.bankrupt.fix";
         public const string FinanceNegativeTitle = Prefix + "finance.negative.title";
         public const string FinanceNegativeCause = Prefix + "finance.negative.cause";
+        public const string FinanceNegativeFixDebt = Prefix + "finance.negative.fixDebt";
+        public const string CityVerdictParts = Prefix + "city.verdict.parts";
         public const string FinanceNegativeFix = Prefix + "finance.negative.fix";
         public const string FinanceDebtTitle = Prefix + "finance.debt.title";
         public const string FinanceDebtCause = Prefix + "finance.debt.cause";
@@ -388,5 +418,41 @@ namespace CityAdvisor.src.Core.Localization
         public const string PlanPayCash = Prefix + "plan.payCash";
         public const string PlanPayLoan = Prefix + "plan.payLoan";
         public const string PlanPayNo = Prefix + "plan.payNo";
+
+        // Release 1.2.0: areas with low security, goal plans
+        public const string CardAtRisk = Prefix + "card.atRisk";
+        public const string CardAtRiskOne = CardAtRisk + HealthKeys.OneSuffix;
+        public const string CitySecurityTitle = Prefix + "city.security.title";
+        public const string CitySecurityTotal = Prefix + "city.security.total";
+        public const string HelpCrime = Prefix + "help.crime";
+        public const string CityGoalPlan = Prefix + "city.goal.plan";
+
+        // Release 1.2.0, part F: focus band, staff first, game check, parks
+        public const string FocusItem = Prefix + "focus.item";
+        public const string FocusNameCrime = Prefix + "focus.name.crime";
+        public const string FocusNameHealth = Prefix + "focus.name.health";
+        public const string FocusNameJobs = Prefix + "focus.name.jobs";
+        public const string FocusNameWorkers = Prefix + "focus.name.workers";
+        public const string FocusNameLand = Prefix + "focus.name.land";
+        public const string FocusNameParking = Prefix + "focus.name.parking";
+        public const string FocusNameAccess = Prefix + "focus.name.access";
+        public const string FocusNameFlood = Prefix + "focus.name.flood";
+        public const string FocusNameExpenses = Prefix + "focus.name.expenses";
+        public const string FixStaffFirst = Prefix + "fix.staffFirst";
+        public const string FixExpandWaste = Prefix + "fix.expandWaste";
+        public const string CauseExpensesStaff = Prefix + "cause.expensesStaff";
+        public const string FixExpensesStaff = Prefix + "fix.expensesStaff";
+        public const string CardParks = Prefix + "card.parks";
+        public const string SettingsMachine = Prefix + "settings.machine";
+        public const string NoticeUpdate = Prefix + "notice.update";
+        public const string NoticeLayerFailed = Prefix + "notice.layerFailed";
+        public const string ContractAlerts = Prefix + "contract.alerts";
+        public const string ContractPulse = Prefix + "contract.pulse";
+        public const string ContractFleet = Prefix + "contract.fleet";
+        public const string ContractExpenses = Prefix + "contract.expenses";
+        public const string ContractCrime = Prefix + "contract.crime";
+        public const string ContractMenus = Prefix + "contract.menus";
+        public const string CoachDoThis = Prefix + "coach.doThis";
+        public const string CoachWhy = Prefix + "coach.why";
     }
 }

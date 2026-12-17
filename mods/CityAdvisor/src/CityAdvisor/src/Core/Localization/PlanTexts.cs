@@ -46,8 +46,10 @@ namespace CityAdvisor.src.Core.Localization
             var lines = new List<string>
             {
                 text.Get(CoverageKeys.PlanTitle, name),
-                text.Get(plan.ForUnserved ? CoverageKeys.PlanWhy : CoverageKeys.PlanWhyFull,
-                    site.CoveredLots, site.TotalGapLots, name, Rounding.Whole(site.CoveredShare * 100f)),
+                plan.Relief != null
+                    ? text.Get(CoverageKeys.PlanRelief, Rounding.Whole(plan.Relief.NewUsage * 100f))
+                    : text.Get(plan.ForUnserved ? CoverageKeys.PlanWhy : CoverageKeys.PlanWhyFull,
+                        site.CoveredLots, site.TotalGapLots, name, Rounding.Whole(site.CoveredShare * 100f)),
             };
 
             // Without any building there is no distance to compare.
@@ -60,7 +62,7 @@ namespace CityAdvisor.src.Core.Localization
             lines.Add(text.Get(CoverageKeys.PlanCost, money(building.MonthlyCost), Rounding.Whole(building.ShareOfServiceSpend * 100f)));
             if (plan.CashFlow.HasValue)
             {
-                float after = plan.CashFlow.Value - building.MonthlyCost;
+                float after = plan.CashFlow.Value - building.MonthlyCost - (float)(plan.Payment?.LoanMonthly ?? 0.0);
                 lines.Add(text.Get(CoverageKeys.PlanCashFlow, money(plan.CashFlow.Value), money(after)));
                 if (after < 0f)
                 {
@@ -88,7 +90,8 @@ namespace CityAdvisor.src.Core.Localization
                     break;
                 case PayVerdict.Loan:
                     lines.Add(text.Get(TextKeys.PlanPayLoan, money((float)payment.DebtAfter),
-                        payment.DebtToGdpAfter.HasValue ? Rounding.Whole((float)payment.DebtToGdpAfter.Value).ToString() : "\u2014"));
+                        payment.DebtToGdpAfter.HasValue ? Rounding.Whole((float)payment.DebtToGdpAfter.Value).ToString() : "\u2014",
+                        money((float)payment.LoanMonthly)));
                     break;
                 default:
                     lines.Add(text.Get(TextKeys.PlanPayNo, money((float)payment.Missing)));

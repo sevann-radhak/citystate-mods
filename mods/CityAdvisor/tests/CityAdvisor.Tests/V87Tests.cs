@@ -139,7 +139,7 @@ namespace CityAdvisor.Tests
             Assert.Equal("Line 2", rows["Line"]);
             Assert.Equal("90", rows["Line riders"]);
             Assert.Equal("≈ 30 per bus (line average)", rows["Riders per bus"]);
-            Assert.Equal("60 %", rows["Line speed"]);
+            Assert.Equal("60%", rows["Line speed"]);
             Assert.Equal("410 m away", rows["Destination"]);
             Assert.Equal(0.75f, card.BarFill.Value, 3);
             Assert.Equal("Buses on the line 3/4", card.BarLabel);
@@ -179,7 +179,7 @@ namespace CityAdvisor.Tests
             Assert.Equal(new[] { "Owner", "Status", "Speed", "Destination", "Trash piles in the city", "Waste network load" },
                 card.Rows.Select(r => r.Label).ToArray());
             Assert.Equal("On duty (game)", card.Rows[1].Value);
-            Assert.Equal("42 %", card.Rows[5].Value);
+            Assert.Equal("42%", card.Rows[5].Value);
             Assert.DoesNotContain(card.Rows, r => r.Label.IndexOf("load", StringComparison.OrdinalIgnoreCase) >= 0 && r.Label != "Waste network load");
         }
 

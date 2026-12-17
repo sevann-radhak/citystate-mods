@@ -37,8 +37,29 @@ namespace CityAdvisor.src.Core.Domain
         /// <summary>Price of EXPAND (0: unknown).</summary>
         public float ExpandPrice { get; init; }
 
+        /// <summary>Jobs still empty (Jobs - Workers). The fix text says to fill them first.</summary>
+        public int MissingWorkers { get; init; }
+
+        /// <summary>EXPAND would leave the building with so few users that the game marks it as wasted money.</summary>
+        public bool ExpandWaste { get; init; }
+
+        /// <summary>Own cause key (null: by problem). Used when two problems meet in one building.</summary>
+        public string CauseKey { get; init; }
+
+        /// <summary>Own fix key (null: by problem).</summary>
+        public string FixKey { get; init; }
+
         /// <summary>False when the cash cannot pay EXPAND.</summary>
         public bool CanAffordExpand { get; init; } = true;
+
+        /// <summary>EXPAND would be paid with an automatic loan.</summary>
+        public bool ExpandWithLoan { get; init; }
+
+        /// <summary>About what EXPAND adds to the monthly cost (proportional to the places it adds). 0: unknown.</summary>
+        public float ExpandMonthly { get; init; }
+
+        /// <summary>About what raising the funding to 100 % adds to the monthly cost. 0: unknown or already 100 %.</summary>
+        public float FundingMonthly { get; init; }
 
         /// <summary>A building with no problem.</summary>
         public static Diagnosis Ok { get; } = new Diagnosis(Severity.Ok, ProblemId.None);

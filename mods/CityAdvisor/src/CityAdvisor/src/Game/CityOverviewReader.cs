@@ -1,5 +1,7 @@
 using CityAdvisor.src.Core.City;
+using CityAdvisor.src.Core.Domain;
 using System.Collections.Generic;
+using UnityEngine;
 
 namespace CityAdvisor.src.Game
 {
@@ -20,7 +22,119 @@ namespace CityAdvisor.src.Game
                 Finance = ReadFinance(),
                 Milestones = ReadMilestones(),
                 Pulse = ReadPulse(),
+                Economy = ReadEconomy(),
             };
+        }
+
+        private const float MiddleWealth = 40f;   // Wealth from which a low-income home moves up (LotUtils.GetEstateWealthRange)
+        private const float UpperWealth = 70f;    // The same for a middle-income home
+
+        /// <summary>
+        /// The numbers of the goal plans: the wealth of the three income classes and what takes it down, the schools, the
+        /// unemployment and the demands. One pass over the lots. Null on any error. Reads only.
+        /// </summary>
+        private static CityEconomy ReadEconomy()
+        {
+            try
+            {
+                LotUnit[] lots = LotManager.lots;
+                StatsUI stats = StatsUI._;
+                if (lots == null || World._ == null || World._.estateManager == null)
+                {
+                    return null;
+                }
+
+                EstateManager estates = World._.estateManager;
+                EstateType[] classes = { EstateType.LC, EstateType.MC, EstateType.UC };
+                ClassSums[] sums = { new ClassSums(), new ClassSums(), new ClassSums() };
+                List<SchoolStats> schools = new();
+                double noUniversity = 0.0, residentsTotal = 0.0;
+                for (int i = 0; i < lots.Length; i++)
+                {
+                    LotUnit lu = lots[i];
+                    if (lu == null || lu.data == null || lu.data.state != LotState.Built)
+                    {
+                        continue;
+                    }
+
+                    if (lu.rci == RCI.R && lu.data.residents > 0)
+                    {
+                        int c = System.Array.IndexOf(classes, lu.estate);
+                        if (c < 0)
+                        {
+                            continue;
+                        }
+
+                        double residents = lu.data.residents;
+                        ClassSums s = sums[c];
+                        s.Residents += residents;
+                        s.Lots++;
+                        s.Wealth += lu.realtime.wealth * residents;
+                        s.Productivity += lu.realtime.productivity * residents;
+                        s.Health += lu.realtime.healthcareCost * residents;
+                        if (lu.realtime.commuteSeconds > 400f)
+                        {
+                            s.CommuteOver += residents;
+                        }
+                        s.Penalty += Mathf.Clamp01((lu.realtime.commuteSeconds - 400f) / 1600f) * 30f * residents;
+                        if (c < 2 && lu.realtime.wealth > (c == 0 ? MiddleWealth : UpperWealth))
+                        {
+                            s.Ready++;
+                        }
+
+                        residentsTotal += residents;
+                        int[] subs = lu.data.serviceSubTo;
+                        int university = (int)ServiceType.University;
+                        if (subs == null || university >= subs.Length || subs[university] < 0)
+                        {
+                            noUniversity += residents;
+                        }
+                    }
+                    else if (lu.rci == RCI.S && lu.serviceType is ServiceType.Elementary or ServiceType.HighSchool or ServiceType.University)
+                    {
+                        float capacity = (float)lu.GetServiceCapacity();
+                        if (capacity > 0f)
+                        {
+                            schools.Add(new SchoolStats(i, ServiceTypes.KindOf(lu.serviceType), lu.realtime.socioEconomic,
+                                lu.data.residents / capacity, lu.realtime.serviceQuality));
+                        }
+                    }
+                }
+
+                float[] snapshot = stats?.currentSnapshot;
+                float residential = Demand(estates, EstateType.LC) + Demand(estates, EstateType.MC) + Demand(estates, EstateType.UC);
+                float jobs = Demand(estates, EstateType.BR) + Demand(estates, EstateType.BO) + Demand(estates, EstateType.BI)
+                    + Demand(estates, EstateType.AR) + Demand(estates, EstateType.AO) + Demand(estates, EstateType.AI);
+                return new CityEconomy(sums[0].Of(estates.Get(classes[0]).taxRate), sums[1].Of(estates.Get(classes[1]).taxRate),
+                    sums[2].Of(estates.Get(classes[2]).taxRate), schools, snapshot != null && snapshot.Length > 42 ? snapshot[42] : 0f, residential, jobs)
+                {
+                    NoUniversityShare = residentsTotal > 0.0 ? (float)(noUniversity / residentsTotal * 100.0) : 0f,
+                };
+            }
+            catch (System.Exception)
+            {
+                return null;
+            }
+        }
+
+        private static float Demand(EstateManager estates, EstateType type)
+        {
+            return estates.Get(type).demand;
+        }
+
+        /// <summary>Sums of one income class, weighted by residents.</summary>
+        private sealed class ClassSums
+        {
+            public double Residents, Wealth, Productivity, Health, CommuteOver, Penalty;
+            public int Lots, Ready;
+
+            public ClassStats Of(float taxRate)
+            {
+                double r = Residents > 0.0 ? Residents : 1.0;
+                float taxScore = Mathf.Clamp(100f * (1f - (taxRate / 45f)), 0f, 100f);
+                return new ClassStats((int)Residents, Lots, (float)(Wealth / r), Ready, (float)(Productivity / r), (float)(Health / r),
+                    (float)(CommuteOver / r * 100.0), taxScore, (float)(Penalty / r));
+            }
         }
 
         private static FinanceSnapshot ReadFinance()

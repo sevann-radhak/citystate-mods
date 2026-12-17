@@ -1,8 +1,10 @@
 using CityAdvisor.src.Core.Analysis;
+using CityAdvisor.src.Core.City;
 using CityAdvisor.src.Core.Domain;
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using UnityEngine;
 
 namespace CityAdvisor.src.Game
@@ -11,8 +13,21 @@ namespace CityAdvisor.src.Game
     [Serializable]
     public sealed class HistoryFile
     {
-        public int version = 2;
+        public int version = 3;
         public List<HistoryLot> lots = new();
+
+        /// <summary>Version 3: one sample of the city per month (residents and money). A version 2 file has none: the list stays empty.</summary>
+        public List<CityHistorySample> city = new();
+    }
+
+    [Serializable]
+    public sealed class CityHistorySample
+    {
+        public int population;
+        public double tax;
+        public double costs;
+        public double flow;
+        public double balance;
     }
 
     [Serializable]
@@ -35,7 +50,7 @@ namespace CityAdvisor.src.Game
     {
         public const string FileName = "history.json";
 
-        public static void Save(string folder, UsageHistory history)
+        public static void Save(string folder, UsageHistory history, CityTrendHistory trends = null)
         {
             if (string.IsNullOrEmpty(folder) || history == null)
             {
@@ -53,11 +68,18 @@ namespace CityAdvisor.src.Game
                 }
                 file.lots.Add(entry);
             }
+            if (trends != null)
+            {
+                foreach (CitySample s in trends.Samples)
+                {
+                    file.city.Add(new CityHistorySample { population = s.Population, tax = s.TaxRevenue, costs = s.ServiceCosts, flow = s.CashFlow, balance = s.Balance });
+                }
+            }
             File.WriteAllText(Path.Combine(folder, FileName), JsonUtility.ToJson(file));
         }
 
         /// <summary>Restores the history. A missing or damaged file leaves the history empty.</summary>
-        public static void Load(string folder, UsageHistory history)
+        public static void Load(string folder, UsageHistory history, CityTrendHistory trends = null)
         {
             if (string.IsNullOrEmpty(folder) || history == null)
             {
@@ -71,7 +93,17 @@ namespace CityAdvisor.src.Game
             }
 
             HistoryFile file = JsonUtility.FromJson<HistoryFile>(File.ReadAllText(path));
-            if (file?.lots == null)
+            if (file == null)
+            {
+                return;
+            }
+
+            // Older files (version 2 or less) have no "city" list: the old samples are kept and the trends start empty.
+            if (trends != null && file.city != null)
+            {
+                trends.Restore(file.city.Where(c => c != null).Select(c => new CitySample(c.population, c.tax, c.costs, c.flow, c.balance)));
+            }
+            if (file.lots == null)
             {
                 return;
             }

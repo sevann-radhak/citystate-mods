@@ -17,13 +17,14 @@ namespace CityAdvisor.src.Core.Rules
             yield return new SwitchedOffRule();
             yield return new OpenUtilityRule();
             yield return new FleetRule();
+            yield return new NoWorkerRouteRule();
             yield return new ExpensesRule();
             yield return new NoWorkersRule();
+            yield return new FewWorkersRule();
             yield return new OverCapacityRule();
             yield return new FullRule();
             yield return new NearlyFullRule();
             yield return new FillingSoonRule();
-            yield return new FewWorkersRule();
             yield return new WatchRule();
         }
     }

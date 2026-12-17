@@ -8,5 +8,8 @@ namespace CityAdvisor.src.Core.City
         public MilestoneSnapshot Milestones { get; init; }
 
         public PulseSnapshot Pulse { get; init; }
+
+        /// <summary>The numbers of the goal plans. Null when the game could not give them.</summary>
+        public CityEconomy Economy { get; init; }
     }
 }

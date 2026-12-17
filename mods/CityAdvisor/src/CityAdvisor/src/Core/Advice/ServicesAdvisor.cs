@@ -37,7 +37,12 @@ namespace CityAdvisor.src.Core.Advising
                 }
             }
 
-            result.AddRange(city.Report.Problems.Select(g => FromGroup(g, city.Report.LotNeeds, city.State)));
+            // Full buildings at their maximum size: a relief building near their homes. One per service, at most.
+            HashSet<CoverageService> planned = new(result.Where(a => a.Plan != null && a.Service.HasValue).Select(a => a.Service.Value));
+            foreach (ProblemGroup group in city.Report.Problems)
+            {
+                result.Add(WithRelief(FromGroup(group, city.Report.LotNeeds, city.State), group, city, planned));
+            }
             Advice networksFirst = NetworksFirstAdvice(city);
             if (networksFirst != null)
             {
@@ -54,8 +59,275 @@ namespace CityAdvisor.src.Core.Advising
             {
                 result.Add(health);
             }
-            result.AddRange(GameAlertAdvice(city.Report.GameAlerts, result, city.State?.SecurityAlertEducation));
+            result.AddRange(CrimeAdvice(city, new HashSet<CoverageService>(result.Where(a => a.Plan != null && a.Service.HasValue).Select(a => a.Service.Value))));
+            result.AddRange(GameAlertAdvice(city.Report.GameAlerts, result, city.State?.Contract));
             return result;
+        }
+
+        /// <summary>
+        /// The relief plan of a group of full buildings (ReliefPlanner): when one of them is at its maximum size, the card
+        /// proposes a new building near the homes that use it, with its site, size and the users it takes. Other cards
+        /// are unchanged. Args: {0} service, {1} places, {2} blocks, {3} users that move, {4} the building they leave,
+        /// {5} its usage before (%), {6} after (%), {7} lots covered, {8} average distance before, {9} after.
+        /// </summary>
+        private static Advice WithRelief(Advice card, ProblemGroup group, CitySnapshot city, ISet<CoverageService> planned)
+        {
+            if (group.Problem is not ProblemId.Full and not ProblemId.OverCapacity || city.Services == null)
+            {
+                return card;
+            }
+
+            float totalCost = city.Report.Categories.Sum(c => c.Cost);
+            ReliefPlan best = null;
+            CoverageService bestService = default;
+            ISet<int> bestFull = null;
+            foreach (CoverageService service in group.Buildings.Where(b => b.Snapshot.Service.HasValue).Select(b => b.Snapshot.Service.Value).Distinct())
+            {
+                if (planned.Contains(service) || !city.Services.TryGetValue(service, out ServiceNumbers numbers))
+                {
+                    continue;
+                }
+
+                CapacityBalance balance = CapacityBalance.Of(service, city.Report.Buildings, city.Report.LotNeeds, numbers);
+                IReadOnlyList<BuildingReport> full = ReliefPlanner.FullAtMax(balance);
+                ReliefPlan plan = ReliefPlanner.Plan(balance, full, city.Report.LotNeeds, numbers, totalCost, numbers.MaxBlocks);
+                if (plan != null && (best == null || plan.UsersMoved > best.UsersMoved))
+                {
+                    best = plan;
+                    bestService = service;
+                    bestFull = new HashSet<int>(full.Select(b => b.Snapshot.LotIndex));
+                }
+            }
+            if (best == null)
+            {
+                return card;
+            }
+
+            _ = planned.Add(bestService);
+            ReliefMove main = best.Moves.OrderByDescending(m => m.UsersMoved).First();
+            List<LotNeedSnapshot> lots = city.Report.LotNeeds
+                .Where(l => l.NeedFor(bestService) is ServiceNeed n && n.Users > 0f && ServicePlanner.NeedsPlaces(n, bestFull))
+                .ToList();
+            return card with
+            {
+                FixKey = AdviceKeys.FixRelief,
+                NoteKey = AdviceKeys.NoteRelief,
+                Service = bestService,
+                Target = new MapTarget(best.Site.X, best.Site.Y, best.Site.Z),
+                Args = new object[]
+                {
+                    bestService, Rounding.Whole(best.Places), best.Blocks,
+                    Rounding.Whole(best.UsersMoved), main.From, Rounding.Whole(main.UsageBefore * 100f), Rounding.Whole(main.UsageAfter * 100f),
+                    best.Site.CoveredLots, Rounding.Whole(best.Site.AvgDistanceBefore), Rounding.Whole(best.Site.AvgDistanceAfter),
+                },
+                Plan = new AdvicePlan
+                {
+                    Site = best.Site,
+                    Building = best.Building,
+                    Lots = lots,
+                    ForUnserved = false,
+                    CashFlow = city.State.MonthlyCashFlow,
+                    Payment = PaymentOf(city, bestService, best.Blocks),
+                    Relief = best,
+                },
+            };
+        }
+
+        /// <summary>
+        /// One card for each area with low security (at most <see cref="CrimeOutlook.MaxCards"/>; the last one also holds the
+        /// areas that do not fit). The card says the main cause and up to three numbered steps, each with how much crime it takes
+        /// away, about (the game blurs the spread of crime). A step that needs a new building gets a site from the planner; the
+        /// first one also gives the card its Plan. Args: see <see cref="CrimeKeys"/>.
+        /// </summary>
+        /// <param name="planned">Services another card already plans a building for: their steps are left out.</param>
+        private const string MiddleGoal = "ms_middle";
+
+        public static IReadOnlyList<Advice> CrimeAdvice(CitySnapshot city, ISet<CoverageService> planned = null)
+        {
+            CrimeOutlook outlook = city?.Report?.Crime;
+            List<Advice> cards = new();
+            // The game check turned the crime steps off: the game's own Security card shows instead.
+            if (outlook == null || outlook.Zones.Count == 0 || (city.State?.Contract != null && !city.State.Contract.Crime))
+            {
+                return cards;
+            }
+
+            planned ??= new HashSet<CoverageService>();
+            int shown = Math.Min(outlook.Zones.Count, CrimeOutlook.MaxCards);
+            for (int i = 0; i < shown; i++)
+            {
+                CrimeZone zone = outlook.Zones[i];
+                bool rest = i == shown - 1 && outlook.Zones.Count > shown;
+                List<CrimeInput> members = new(zone.Members);
+                Severity level = zone.Level;
+                if (rest)
+                {
+                    foreach (CrimeZone other in outlook.Zones.Skip(shown))
+                    {
+                        members.AddRange(other.Members);
+                        level = (Severity)Math.Max((int)level, (int)other.Level);
+                    }
+                }
+
+                // Steps that need a new building: the first one with a site gives the card its Plan; a service another card plans is left out.
+                AdvicePlan plan = null;
+                CoverageService? planService = null;
+                List<CrimeStep> steps = new();
+                foreach (CrimeStep step in zone.Steps)
+                {
+                    CoverageService? service = ServiceOf(step.Action);
+                    if (service == null)
+                    {
+                        steps.Add(step);
+                    }
+                    else if (plan == null && !planned.Contains(service.Value))
+                    {
+                        AdvicePlan site = CrimePlan(city, service.Value, zone.Members);
+                        if (site != null)
+                        {
+                            plan = site;
+                            planService = service;
+                            steps.Add(step);
+                        }
+                    }
+                }
+
+                List<StepLine> lines = steps.Select(s => new StepLine(CrimeStepText(s, city), new TextRef(CrimeKeys.Cut, Rounding.Whole(s.Cut * 100f)))).ToList();
+                if (lines.Count == 0)
+                {
+                    lines.Add(new StepLine(new TextRef(CrimeKeys.StepNone)));
+                }
+
+                CrimeInput top = zone.TopEmitters.Count > 0 ? zone.TopEmitters[0].Lot : zone.Members[0];
+                object note = string.Empty;
+                if (zone.TopEmitters.Count > 0)
+                {
+                    object name = BuildingOf(city, top.LotIndex) is BuildingReport b ? b : new TextRef(CrimeKeys.OneBuilding);
+                    note = new TextRef(CrimeKeys.NoteDense, name, Rounding.Whole(zone.TopEmitters[0].Share * 100f), top.Occupants);
+                }
+                else if (zone.PoliceAtBest && !steps.Any(s => s.Action is CrimeAction.PoliceBudget or CrimeAction.PoliceRoom or CrimeAction.NewPolice))
+                {
+                    note = new TextRef(CrimeKeys.NotePoliceOk);
+                }
+
+                MapTarget target = plan != null ? new MapTarget(plan.Site.X, plan.Site.Y, plan.Site.Z)
+                    : steps.Count > 0 && steps[0].TargetLot >= 0 && BuildingOf(city, steps[0].TargetLot) is BuildingReport t
+                        ? new MapTarget(t.Snapshot.X, t.Snapshot.Y, t.Snapshot.Z)
+                        : new MapTarget(top.X, top.Y, top.Z);
+                string title = rest ? CrimeKeys.TitleMany : HealthKeys.Counted(CrimeKeys.Title, members.Count);
+                CrimeAction? first = steps.Count > 0 ? steps[0].Action : null;
+                TextRef why = first == CrimeAction.Wait
+                    ? new TextRef(CrimeKeys.WhyNewHomes, steps[0].Args[0])
+                    : new TextRef(CrimeKeys.Why(first));
+
+                cards.Add(new Advice
+                {
+                    Id = "crime|" + zone.Members.Min(m => m.LotIndex),
+                    Domain = AdviceDomain.Services,
+                    Severity = level,
+                    TitleKey = title,
+                    CauseKey = CrimeKeys.Cause,
+                    FixKey = CrimeKeys.Fix,
+                    NoteKey = note is string ? null : CrimeKeys.Note,
+                    Args = new object[]
+                    {
+                        members.Count, Rounding.Whole(zone.MinSecurity), why, new NumberedSteps(lines), string.Empty,   // {4} was the final security: not given (the formula is not checked yet)
+                        outlook.Zones.Count - shown + 1, note,
+                    },
+                    Category = Category.Security,
+                    Service = planService ?? CoverageService.Police,
+                    Impact = ImpactRules.Of(Category.Security),
+                    Homes = members.Count,
+                    Target = target,
+                    Places = members.Select(m => new MapTarget(m.X, m.Y, m.Z)).ToList(),
+                    PlaceLevels = members.Select(m => m.Security < CrimeMath.AlertSecurity ? Severity.Warning : Severity.Watch).ToList(),
+                    Plan = plan,
+                    CityGoal = steps.Any(s => s.Action == CrimeAction.MiddleClass)
+                        && city.State.Overview?.Milestones?.Goals.Any(g => !g.Met && g.LabelKey == MiddleGoal) == true ? MiddleGoal : null,
+                });
+                if (planService.HasValue)
+                {
+                    planned.Add(planService.Value);
+                }
+            }
+            return cards;
+        }
+
+        /// <summary>The service whose new building a step asks for. Null for the other steps.</summary>
+        private static CoverageService? ServiceOf(CrimeAction action)
+        {
+            return action switch
+            {
+                CrimeAction.NewElementary => CoverageService.Elementary,
+                CrimeAction.NewHighSchool => CoverageService.HighSchool,
+                CrimeAction.PoliceRoom or CrimeAction.NewPolice => CoverageService.Police,
+                _ => null,
+            };
+        }
+
+        private static BuildingReport BuildingOf(CitySnapshot city, int lot) => city.Report.Buildings.FirstOrDefault(b => b.Snapshot.LotIndex == lot);
+
+        /// <summary>The text of a step with its numbers; the school or station is named from the report.</summary>
+        private static TextRef CrimeStepText(CrimeStep step, CitySnapshot city)
+        {
+            object Name(CoverageService fallback) => BuildingOf(city, step.TargetLot) is BuildingReport b ? b : fallback;
+            object[] args = step.Action switch
+            {
+                CrimeAction.SchoolRoom or CrimeAction.SchoolBudget => new[] { Name(CoverageService.Elementary), step.Args[0] },
+                CrimeAction.PoliceBudget or CrimeAction.PoliceRoom => new[] { Name(CoverageService.Police), step.Args[0] },
+                _ => step.Args.ToArray(),
+            };
+            if (step.Action is CrimeAction.SchoolBudget or CrimeAction.PoliceBudget && BuildingOf(city, step.TargetLot) is BuildingReport target
+                && step.Args.Count > 0 && step.Args[0] is int budget && budget > 0 && budget < 100)
+            {
+                // The monthly cost of the building grows with its budget: from B to 100 % it adds cost x (100 - B) / B (LotData.GetServiceCost).
+                float raise = target.Snapshot.MonthlyCost * (100f - budget) / budget;
+                if (raise > 0f)
+                {
+                    return new TextRef(CrimeKeys.StepWithCost(step.Action), args[0], args[1], new MoneyArg(raise));
+                }
+            }
+            return new TextRef(CrimeKeys.Step(step.Action), args);
+        }
+
+        /// <summary>
+        /// A building for the homes of the area: the site comes from the planner with the area's lots (the members and the homes
+        /// within 250 m of them), one block. Null when there is no site, the service has no numbers or nobody would use it.
+        /// </summary>
+        private static AdvicePlan CrimePlan(CitySnapshot city, CoverageService service, IReadOnlyList<CrimeInput> members)
+        {
+            if (city.Services == null || !city.Services.TryGetValue(service, out ServiceNumbers numbers))
+            {
+                return null;
+            }
+
+            float near2 = CrimeMath.ZoneLink * CrimeMath.ZoneLink;
+            List<LotNeedSnapshot> lots = city.Report.LotNeeds.Where(l => l.NeedFor(service) != null
+                && members.Any(m => m.LotIndex == l.LotIndex || (((m.X - l.X) * (m.X - l.X)) + ((m.Z - l.Z) * (m.Z - l.Z)) <= near2))).ToList();
+            List<(float X, float Y, float Z)> existing = city.Report.Buildings
+                .Where(b => b.Snapshot.Kind == ServiceKinds.KindOf(service) && b.Snapshot.IsBuilt)
+                .Select(b => (b.Snapshot.X, b.Snapshot.Y, b.Snapshot.Z))
+                .ToList();
+            if (!SitePlanner.TryPlan(lots, service, existing, out SitePlan site, _ => true))
+            {
+                return null;
+            }
+
+            float needed = lots.Sum(l => l.NeedFor(service)?.Users ?? 0f);
+            if (needed <= 0f)
+            {
+                return null;
+            }
+
+            return new AdvicePlan
+            {
+                Site = site,
+                Building = BuildingAdvisor.Plan(needed, 1, numbers, city.Report.Categories.Sum(c => c.Cost)),
+                Lots = lots,
+                ForUnserved = false,
+                CashFlow = city.State.MonthlyCashFlow,
+                Payment = PaymentOf(city, service, 1),
+            };
         }
 
         /// <summary>
@@ -145,8 +417,14 @@ namespace CityAdvisor.src.Core.Advising
         /// The game's alerts (SPEC v8.3). An alert of a category with no problem card of the mod gets a warning card,
         /// so a card is never better than the game. The alerts without a card of the mod are listed on one card.
         /// </summary>
-        public static IEnumerable<Advice> GameAlertAdvice(IReadOnlyList<int> counts, IReadOnlyList<Advice> cards, float? securityEducation = null)
+        public static IEnumerable<Advice> GameAlertAdvice(IReadOnlyList<int> counts, IReadOnlyList<Advice> cards,
+            CityAdvisor.src.Core.Robustness.ContractState contract = null)
         {
+            if (contract != null && !contract.Alerts)
+            {
+                yield break;   // The game check: the alert list no longer matches this game version
+            }
+
             foreach (GameAlert alert in (GameAlert[])Enum.GetValues(typeof(GameAlert)))
             {
                 Category? category = GameAlerts.CategoryOf(alert);
@@ -156,8 +434,12 @@ namespace CityAdvisor.src.Core.Advising
                     continue;
                 }
 
-                // Low education of the homes without security raises crime: the fix says so ({2}: average education).
-                bool lowEducation = alert == GameAlert.Security && securityEducation.HasValue && securityEducation.Value < Thresholds.LowEducation;
+                // The crime cards explain the same alert with causes: the generic card would only repeat it.
+                if (alert == GameAlert.Security && cards.Any(a => a.Id != null && a.Id.StartsWith("crime|", StringComparison.Ordinal)))
+                {
+                    continue;
+                }
+
                 yield return new Advice
                 {
                     Id = "game|" + GameAlerts.Key(alert),
@@ -165,17 +447,15 @@ namespace CityAdvisor.src.Core.Advising
                     Severity = Severity.Warning,
                     TitleKey = HealthKeys.Counted(HealthKeys.GameAlertTitle, count),
                     CauseKey = HealthKeys.GameAlertCause,
-                    FixKey = lowEducation ? TextKeys.GameAlertFixSecurityEducation : HealthKeys.GameAlertFix(alert),
-                    Args = lowEducation
-                        ? new object[] { count, new TextRef(HealthKeys.GameAlertName(alert)), Rounding.Whole(securityEducation.Value) }
-                        : new object[] { count, new TextRef(HealthKeys.GameAlertName(alert)) },
+                    FixKey = HealthKeys.GameAlertFix(alert),
+                    Args = new object[] { count, new TextRef(HealthKeys.GameAlertName(alert)) },
                     Category = category.Value,
                     Impact = ImpactRules.Of(category.Value),
                     Homes = count,
                 };
             }
 
-            IReadOnlyList<(GameAlert Alert, int Count)> others = GameAlerts.Uncovered(counts);
+            IReadOnlyList<(GameAlert Alert, int Count)> others = GameAlerts.Uncovered(counts, contract?.Expenses ?? true);
             if (others.Count > 0)
             {
                 yield return new Advice
@@ -314,8 +594,8 @@ namespace CityAdvisor.src.Core.Advising
         }
 
         /// <summary>
-        /// Low nature near the homes: information below 50, warning below 35. The game has no park buildings: props
-        /// near the homes raise it (PropTool, LotUtils). {0} average, {1} percent of residents below 50.
+        /// Low nature near the homes: information below 50, warning below 35. Nature is a map of the environment: trees,
+        /// flowers, decorations and fences near the homes raise it (PropTool, LotUtils). {0} average, {1} percent of residents below 50.
         /// </summary>
         public static Advice NatureAdvice(NatureSummary nature)
         {
@@ -431,7 +711,7 @@ namespace CityAdvisor.src.Core.Advising
             {
                 ServiceAction.Restore => AdviceKeys.FixRestore,
                 ServiceAction.Staff => AdviceKeys.FixStaff,
-                ServiceAction.Improve => decision.Target != null && !decision.Target.Snapshot.CanExpand
+                ServiceAction.Improve => decision.Target != null && !(decision.Target.Snapshot.CanExpand && GameRules.ExpandIsSafe(decision.Target.Snapshot))
                     ? AdviceKeys.FixImproveNoExpand
                     : AdviceKeys.FixImprove,
                 ServiceAction.Expand => AdviceKeys.FixExpand,

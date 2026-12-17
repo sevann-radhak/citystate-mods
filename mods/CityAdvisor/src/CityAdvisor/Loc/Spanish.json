@@ -10,7 +10,7 @@
     },
     {
       "key": "cityadvisor.panel.footer",
-      "text": "F6 marcadores · F9 panel · Clic en un edificio para seleccionarlo"
+      "text": "{0} marcadores · {1} panel · Clic en un edificio para seleccionarlo"
     },
     {
       "key": "cityadvisor.panel.showingAll",
@@ -62,7 +62,7 @@
     },
     {
       "key": "cityadvisor.detail.network",
-      "text": "Red al {0} %"
+      "text": "Red al {0}%"
     },
     {
       "key": "cityadvisor.action.view",
@@ -86,7 +86,7 @@
     },
     {
       "key": "cityadvisor.action.showHomesTooltip",
-      "text": "Elige el filtro Salud y marca las casas en el mapa: rojo crítico, ámbar aviso, amarillo vigilar. La cámara va hacia ellas."
+      "text": "Muestra en el mapa solo estas casas: rojo crítico, naranja aviso, amarillo vigilar. Pulsa otra vez, {0} o la X de la barra del mapa para verlo todo."
     },
     {
       "key": "cityadvisor.map.affectedHome",
@@ -98,11 +98,11 @@
     },
     {
       "key": "cityadvisor.card.usage",
-      "text": "uso {0} %"
+      "text": "uso {0}%"
     },
     {
       "key": "cityadvisor.card.network",
-      "text": "red {0} %"
+      "text": "red {0}%"
     },
     {
       "key": "cityadvisor.card.critical",
@@ -118,7 +118,7 @@
     },
     {
       "key": "cityadvisor.value.ratio",
-      "text": "{0} / {1} ({2} %)"
+      "text": "{0} / {1} ({2}%)"
     },
     {
       "key": "cityadvisor.value.workers",
@@ -158,7 +158,7 @@
     },
     {
       "key": "cityadvisor.settings.markers",
-      "text": "Mostrar marcadores (F6)"
+      "text": "Mostrar marcadores ({0})"
     },
     {
       "key": "cityadvisor.settings.labels",
@@ -182,7 +182,7 @@
     },
     {
       "key": "cityadvisor.fix.fundingSuffix",
-      "text": "Sube la financiación (ahora {0} %)."
+      "text": "Sube la financiación (ahora {0}%, unos +{1}/mes)."
     },
     {
       "key": "cityadvisor.category.education",
@@ -306,7 +306,7 @@
     },
     {
       "key": "cityadvisor.problem.network.title",
-      "text": "Red de {0} al {1} %"
+      "text": "Red de {0} al {1}%"
     },
     {
       "key": "cityadvisor.cause.underConstruction",
@@ -322,7 +322,7 @@
     },
     {
       "key": "cityadvisor.cause.abandoned",
-      "text": "El edificio no funciona."
+      "text": "El juego cerró este edificio. Causas comunes: sin energía, agua, calle o demanda, o valor del suelo bajo."
     },
     {
       "key": "cityadvisor.cause.bankrupt",
@@ -346,7 +346,7 @@
     },
     {
       "key": "cityadvisor.cause.overCapacity",
-      "text": "{0} usuarios para {1} plazas ({2} %)."
+      "text": "{0} usuarios para {1} plazas ({2}%)."
     },
     {
       "key": "cityadvisor.cause.nearlyFull",
@@ -354,7 +354,7 @@
     },
     {
       "key": "cityadvisor.cause.fewWorkers",
-      "text": "{0} de {1} puestos cubiertos."
+      "text": "{0} de {1} puestos cubiertos. Con todos los puestos: {2} plazas para {3} usuarios."
     },
     {
       "key": "cityadvisor.cause.networkOverloaded",
@@ -374,7 +374,7 @@
     },
     {
       "key": "cityadvisor.fix.noRoad",
-      "text": "Obreros y visitantes no pueden llegar a este lote."
+      "text": "Conecta este lote a una calle de la red."
     },
     {
       "key": "cityadvisor.fix.flooded",
@@ -386,7 +386,7 @@
     },
     {
       "key": "cityadvisor.fix.noWorkers",
-      "text": "Falta desempleo cerca: zonifica más vivienda o mejora el transporte."
+      "text": "Poca gente puede ocupar estos puestos. Zonifica viviendas cerca o pon una línea de bus. No uses AMPLIAR."
     },
     {
       "key": "cityadvisor.fix.nearlyFull",
@@ -394,7 +394,7 @@
     },
     {
       "key": "cityadvisor.fix.fewWorkers",
-      "text": "Zonifica más vivienda cerca."
+      "text": "Cubre primero los puestos: zonifica viviendas cerca o pon una línea de bus. No uses AMPLIAR."
     },
     {
       "key": "cityadvisor.fix.networkEnergy",
@@ -446,15 +446,15 @@
     },
     {
       "key": "cityadvisor.trend.falling",
-      "text": "{0} %/mes"
+      "text": "{0}%/mes"
     },
     {
       "key": "cityadvisor.trend.rising",
-      "text": "{0} %/mes · llena en ~{1} meses"
+      "text": "{0}%/mes · llena en unos {1} meses"
     },
     {
       "key": "cityadvisor.trend.risingNow",
-      "text": "{0} %/mes · lleno ya"
+      "text": "{0}%/mes · lleno ya"
     },
     {
       "key": "cityadvisor.insight.expensive",
@@ -470,7 +470,7 @@
     },
     {
       "key": "cityadvisor.card.fullIn",
-      "text": "uno se llena en ~{0} meses"
+      "text": "uno se llena en unos {0} meses"
     },
     {
       "key": "cityadvisor.panel.monthlyCost",
@@ -558,7 +558,7 @@
     },
     {
       "key": "cityadvisor.config.textSizeValue",
-      "text": "Tamaño del texto: {0} %"
+      "text": "Tamaño del texto: {0}%"
     },
     {
       "key": "cityadvisor.config.textSizeReset",
@@ -570,7 +570,7 @@
     },
     {
       "key": "cityadvisor.rings.strength",
-      "text": "Intensidad de anillos: {0} %"
+      "text": "Intensidad de anillos: {0}%"
     },
     {
       "key": "cityadvisor.settings.ringStrength",
@@ -581,12 +581,8 @@
       "text": "Mostrando: {0} · {1}"
     },
     {
-      "key": "cityadvisor.panel.doFirst",
-      "text": "Primero: {0}"
-    },
-    {
       "key": "cityadvisor.marker.tooltip",
-      "text": "{0} · {1} % · {2}. {3}"
+      "text": "{0} · {1}% · {2}. {3}"
     },
     {
       "key": "cityadvisor.marker.level.critical",
@@ -618,7 +614,7 @@
     },
     {
       "key": "cityadvisor.plan.why",
-      "text": "Por qué aquí: cubre {0} de {1} lotes sin {2} a menos de 400 m ({3} %)."
+      "text": "Por qué aquí: cubre {0} de {1} lotes sin {2} a menos de 400 m ({3}%)."
     },
     {
       "key": "cityadvisor.plan.distance",
@@ -630,7 +626,7 @@
     },
     {
       "key": "cityadvisor.plan.cost",
-      "text": "Coste: unos {0} al mes (+{1} % de tu gasto en servicios)."
+      "text": "Coste: unos {0} al mes (+{1}% de tu gasto en servicios)."
     },
     {
       "key": "cityadvisor.chip.count",
@@ -734,7 +730,7 @@
     },
     {
       "key": "cityadvisor.plan.whyFull",
-      "text": "Por qué aquí: está a menos de 400 m de {0} de los {1} lotes sin plaza en {2} ({3} %)."
+      "text": "Por qué aquí: está a menos de 400 m de {0} de los {1} lotes sin plaza en {2} ({3}%)."
     },
     {
       "key": "cityadvisor.plan.cashFlow",
@@ -754,7 +750,7 @@
     },
     {
       "key": "cityadvisor.panel.keepFilterTooltip",
-      "text": "F6 muestra solo este filtro, también con el panel cerrado. Cámbialo o quítalo aquí cuando quieras."
+      "text": "{0} muestra solo este filtro, también con el panel cerrado. Cámbialo o quítalo aquí cuando quieras."
     },
     {
       "key": "cityadvisor.panel.staff",
@@ -806,7 +802,7 @@
     },
     {
       "key": "cityadvisor.card.natureBelow",
-      "text": "{0} % de residentes bajo 50"
+      "text": "{0}% de residentes bajo 50"
     },
     {
       "key": "cityadvisor.status.busFleetShort",
@@ -818,7 +814,7 @@
     },
     {
       "key": "cityadvisor.cause.busFleetShort",
-      "text": "Las líneas necesitan {0} autobuses; las cocheras tienen {1} ({2} %)."
+      "text": "Las líneas necesitan {0} autobuses; las cocheras tienen {1} ({2}%)."
     },
     {
       "key": "cityadvisor.fix.busFleetShort",
@@ -850,11 +846,11 @@
     },
     {
       "key": "cityadvisor.cause.lowNature",
-      "text": "Naturaleza cerca de las casas: {0} de 100 de media; {1} % de los residentes vive bajo 50."
+      "text": "Naturaleza cerca de las casas: {0} de 100 de media; {1}% de los residentes vive bajo 50."
     },
     {
       "key": "cityadvisor.fix.lowNature",
-      "text": "Coloca árboles, flores o decoración cerca de las casas: cada elemento solo ayuda a su zona cercana. La salud sube hasta +10."
+      "text": "Coloca árboles, flores, decoración o vallas cerca de las casas. La salud va de −10 con naturaleza 0 a +10 con naturaleza 100."
     },
     {
       "key": "cityadvisor.detail.busesFree",
@@ -870,7 +866,7 @@
     },
     {
       "key": "cityadvisor.card.natureHelp",
-      "text": "La naturaleza viene de árboles, flores, decoración y vallas cerca de las casas. Cada elemento solo ayuda a pocos metros.\nCapa del juego: Medio ambiente."
+      "text": "La naturaleza viene de los árboles del terreno, el agua y los árboles, flores, decoración y vallas que colocas. El juego los mezcla en su mapa de Medio ambiente. Los edificios de parque ayudan por los elementos que tienen alrededor.\nCapa del juego: Medio ambiente."
     },
     {
       "key": "cityadvisor.map.natureTooltip",
@@ -966,7 +962,7 @@
     },
     {
       "key": "cityadvisor.cause.gettingFull",
-      "text": "{0} de {1} plazas en uso ({2} %)."
+      "text": "{0} de {1} plazas en uso ({2}%)."
     },
     {
       "key": "cityadvisor.fix.gettingFull",
@@ -974,7 +970,7 @@
     },
     {
       "key": "cityadvisor.cause.networkWatch",
-      "text": "La red usa más del 80 % de su capacidad. Planifica más capacidad ahora."
+      "text": "La red usa más del 80% de su capacidad. Planifica más capacidad ahora."
     },
     {
       "key": "cityadvisor.status.busFleetTight",
@@ -982,11 +978,11 @@
     },
     {
       "key": "cityadvisor.problem.busFleetTight.title",
-      "text": "Las líneas usan el {0} % de los buses"
+      "text": "Las líneas usan el {0}% de los buses"
     },
     {
       "key": "cityadvisor.cause.busFleetTight",
-      "text": "Las líneas necesitan {0} buses; las cocheras tienen {1} ({2} %)."
+      "text": "Las líneas necesitan {0} buses; las cocheras tienen {1} ({2}%)."
     },
     {
       "key": "cityadvisor.fix.busFleetTight",
@@ -1086,7 +1082,7 @@
     },
     {
       "key": "cityadvisor.health.fix.pollution",
-      "text": "Aleja la industria y las calles con mucho tráfico de estas casas. Los árboles dan naturaleza, no aire limpio."
+      "text": "Aleja la industria y las calles con mucho tráfico de estas casas. Los árboles y la decoración dan naturaleza; no quitan la contaminación."
     },
     {
       "key": "cityadvisor.gameAlert.title",
@@ -1326,7 +1322,7 @@
     },
     {
       "key": "cityadvisor.advice.note.networkNeed",
-      "text": "Añade unos {0} de capacidad (consumo × 1,15 - capacidad)."
+      "text": "Construye unos {0} más de capacidad: un 15% por encima del consumo actual."
     },
     {
       "key": "cityadvisor.advice.networksFirst.title",
@@ -1410,7 +1406,7 @@
     },
     {
       "key": "cityadvisor.card.percent",
-      "text": "{0} %"
+      "text": "{0}%"
     },
     {
       "key": "cityadvisor.card.destination",
@@ -1466,15 +1462,11 @@
     },
     {
       "key": "cityadvisor.panel.icons",
-      "text": "Ver/Ocultar (F6)"
+      "text": "Ver/Ocultar ({0})"
     },
     {
       "key": "cityadvisor.panel.iconsTooltip",
-      "text": "Mostrar u ocultar iconos del mapa (F6)"
-    },
-    {
-      "key": "cityadvisor.panel.headerBuildings",
-      "text": "Edificios {0}"
+      "text": "Mostrar u ocultar iconos del mapa ({0})"
     },
     {
       "key": "cityadvisor.panel.headerCritical",
@@ -1530,7 +1522,7 @@
     },
     {
       "key": "cityadvisor.welcome.s2.body",
-      "text": "Haz clic en el icono flotante de City Advisor o pulsa F9. Cada tarjeta de servicio muestra un nivel: OK (verde), Vigilar (amarillo), Aviso (naranja) o Crítico (rojo)."
+      "text": "Haz clic en el icono flotante de City Advisor o pulsa {0}. Cada tarjeta de servicio muestra un nivel: OK (verde), Vigilar (amarillo), Aviso (naranja) o Crítico (rojo)."
     },
     {
       "key": "cityadvisor.welcome.s3.title",
@@ -1546,7 +1538,7 @@
     },
     {
       "key": "cityadvisor.welcome.s4.body",
-      "text": "Pulsa F6 para ver los marcadores. Haz clic en una tarjeta de servicio para filtrar el mapa: áreas de servicio, líneas de bus, naturaleza, casas en riesgo y vehículos de servicio que puedes seguir."
+      "text": "Pulsa {0} para ver los marcadores. Haz clic en una tarjeta de servicio para filtrar el mapa: áreas de servicio, líneas de bus, naturaleza, casas en riesgo y vehículos de servicio que puedes seguir."
     },
     {
       "key": "cityadvisor.welcome.s5.title",
@@ -1566,7 +1558,7 @@
     },
     {
       "key": "cityadvisor.cause.full",
-      "text": "{0} usuarios para {1} plazas ({2} %)."
+      "text": "{0} usuarios para {1} plazas ({2}%)."
     },
     {
       "key": "cityadvisor.problem.full.title",
@@ -1598,7 +1590,7 @@
     },
     {
       "key": "cityadvisor.cause.networkExpenses",
-      "text": "La red usa solo el {0} % de su capacidad. El juego marca estos edificios como dinero malgastado."
+      "text": "La red usa solo el {0}% de su capacidad. El juego marca estos edificios como dinero malgastado."
     },
     {
       "key": "cityadvisor.problem.networkExpenses.title",
@@ -1626,7 +1618,7 @@
     },
     {
       "key": "cityadvisor.fix.expandGain",
-      "text": "AMPLIAR da +{0} plazas por {1}."
+      "text": "AMPLIAR da +{0} plazas por {1} (unos +{2}/mes)."
     },
     {
       "key": "cityadvisor.fix.expandNoCash",
@@ -1638,7 +1630,7 @@
     },
     {
       "key": "cityadvisor.problem.groupFullest",
-      "text": "Total: {0} usuarios para {1} plazas ({2} %). El más lleno: {3} al {4} %."
+      "text": "Total: {0} usuarios para {1} plazas ({2}%). El más lleno: {3} al {4}%."
     },
     {
       "key": "cityadvisor.detail.level",
@@ -1654,11 +1646,7 @@
     },
     {
       "key": "cityadvisor.help.overFull",
-      "text": "El juego no deja ningún hogar sin este servicio. Por encima del 100 % el edificio atiende a todos, pero la calidad baja. Al 200 % la calidad es 0. Usa AMPLIAR o construye otro edificio."
-    },
-    {
-      "key": "cityadvisor.gameAlert.fix.securityEducation",
-      "text": "La educación de estas casas es {2} de 100. Poca educación sube el crimen. Construye o mejora escuelas cerca, y una comisaría."
+      "text": "El juego no deja ningún hogar sin este servicio. Por encima del 100% el edificio atiende a todos, pero la calidad baja. Al 200% la policía y los bomberos no dan calidad; hospitales y escuelas conservan un poco. Usa AMPLIAR o construye otro edificio."
     },
     {
       "key": "cityadvisor.city.noData",
@@ -1730,7 +1718,7 @@
     },
     {
       "key": "cityadvisor.city.finance.debtValue",
-      "text": "{0} ({1} % del PIB)"
+      "text": "{0} ({1}% del PIB)"
     },
     {
       "key": "cityadvisor.city.finance.debtLimit",
@@ -1750,7 +1738,7 @@
     },
     {
       "key": "cityadvisor.city.finance.repaymentValue",
-      "text": "{0} al mes ({1} %)"
+      "text": "{0} al mes ({1}%)"
     },
     {
       "key": "cityadvisor.city.finance.interest",
@@ -1766,7 +1754,7 @@
     },
     {
       "key": "cityadvisor.city.finance.inflationValue",
-      "text": "{0} % ({1} al mes)"
+      "text": "{0}% ({1} al mes)"
     },
     {
       "key": "cityadvisor.city.finance.spending",
@@ -1782,7 +1770,7 @@
     },
     {
       "key": "cityadvisor.city.tax.value",
-      "text": "{0} %: {1} al mes"
+      "text": "{0}%: {1} al mes"
     },
     {
       "key": "cityadvisor.city.tax.nobody",
@@ -1854,11 +1842,11 @@
     },
     {
       "key": "cityadvisor.finance.debt.title",
-      "text": "Deuda alta: {0} % del límite"
+      "text": "Deuda alta: {0}% del límite"
     },
     {
       "key": "cityadvisor.finance.debt.cause",
-      "text": "Deuda de {1} con un límite de {2}. El juego muestra su icono de deuda por encima del 50 %."
+      "text": "Deuda de {1} con un límite de {2}. El juego muestra su icono de deuda por encima del 50%."
     },
     {
       "key": "cityadvisor.finance.debt.fix",
@@ -1874,7 +1862,7 @@
     },
     {
       "key": "cityadvisor.plan.payLoan",
-      "text": "Lo puedes pagar con un préstamo automático: la deuda sube a {0} ({1} % del PIB)."
+      "text": "Lo puedes pagar con un préstamo automático: la deuda sube a {0} ({1}% del PIB) y cuesta unos {2}/mes más."
     },
     {
       "key": "cityadvisor.plan.payNo",
@@ -1914,7 +1902,7 @@
     },
     {
       "key": "cityadvisor.legend.commute",
-      "text": "Viajes al trabajo: coche {0} % · bus {1} % · a pie {2} %"
+      "text": "Viajes al trabajo: coche {0}% · bus {1}% · a pie {2}%"
     },
     {
       "key": "cityadvisor.legend.showAll",
@@ -1942,7 +1930,7 @@
     },
     {
       "key": "cityadvisor.city.head.debt",
-      "text": "Deuda {0} % del PIB"
+      "text": "Deuda {0}% del PIB"
     },
     {
       "key": "cityadvisor.city.verdict.surplus",
@@ -1958,7 +1946,7 @@
     },
     {
       "key": "cityadvisor.city.taxCover",
-      "text": "Los impuestos pagan el {0} % de los gastos de servicios."
+      "text": "Los impuestos pagan el {0}% de los gastos de servicios."
     },
     {
       "key": "cityadvisor.city.pulse.productivityLabel",
@@ -1994,7 +1982,7 @@
     },
     {
       "key": "cityadvisor.help.city.tax",
-      "text": "<b>Ingresos fiscales</b>\nLo que pagan hogares y empresas cada mes. Cada clase paga su tipo sobre su actividad: al 15 %, un punto más da un 6,7 % más de esa clase.\nPero más impuestos frenan la ciudad: las familias tienen menos dinero y las empresas producen menos."
+      "text": "<b>Ingresos fiscales</b>\nLo que pagan hogares y empresas cada mes. Cada clase paga su tipo sobre su actividad: al 15%, un punto más da un 6,7% más de esa clase.\nPero más impuestos frenan la ciudad: las familias tienen menos dinero y las empresas producen menos."
     },
     {
       "key": "cityadvisor.help.city.costs",
@@ -2002,7 +1990,7 @@
     },
     {
       "key": "cityadvisor.help.city.debt",
-      "text": "<b>Deuda</b>\nLo que la ciudad debe y su tamaño frente a la economía (PIB). Cada mes devuelves una parte y pagas intereses.\nVerde: menos del 30 % del límite. Ámbar: 30–50 %. Rojo: más de la mitad del límite; ahí el juego te avisa. La flecha es el cambio en 12 meses."
+      "text": "<b>Deuda</b>\nLo que la ciudad debe y su tamaño frente a la economía (PIB). Cada mes devuelves una parte y pagas intereses.\nVerde: menos del 30% del límite. Ámbar: 30–50%. Rojo: más de la mitad del límite; ahí el juego te avisa. La flecha es el cambio en 12 meses."
     },
     {
       "key": "cityadvisor.help.city.limit",
@@ -2066,7 +2054,815 @@
     },
     {
       "key": "cityadvisor.help.pulse.bcondi",
-      "text": "<b>Clima empresarial</b>\nEl 60 % sale de impuestos bajos e inflación baja. El 40 % sale de tener trabajadores para los empleos de las empresas.\nSi hay puestos vacíos, construye viviendas para los trabajadores."
+      "text": "<b>Clima empresarial</b>\nEl 60% sale de impuestos bajos e inflación baja. El 40% sale de tener trabajadores para los empleos de las empresas.\nSi hay puestos vacíos, construye viviendas para los trabajadores."
+    },
+    {
+      "key": "cityadvisor.advice.fix.relief",
+      "text": "Construye una {0} de al menos {1} plazas ({2} bloques) en el lugar marcado, cerca de los hogares del edificio lleno."
+    },
+    {
+      "key": "cityadvisor.advice.note.relief",
+      "text": "Toma unos {3} usuarios de {4} ({5}% → {6}%). Cubre {7} lotes a más de 400 m. Distancia media {8} → {9} m."
+    },
+    {
+      "key": "cityadvisor.plan.relief",
+      "text": "Por qué aquí: los hogares del edificio lleno no tienen otro edificio a menos de 400 m. El nuevo edificio se usaría al {0}%."
+    },
+    {
+      "key": "cityadvisor.crime.title",
+      "text": "Zona insegura: {0} edificios"
+    },
+    {
+      "key": "cityadvisor.crime.title.one",
+      "text": "1 edificio inseguro"
+    },
+    {
+      "key": "cityadvisor.crime.title.many",
+      "text": "{0} edificios inseguros en {5} zonas"
+    },
+    {
+      "key": "cityadvisor.crime.cause",
+      "text": "Seguridad {1}/100. Causa principal: {2}."
+    },
+    {
+      "key": "cityadvisor.crime.fix",
+      "text": "{3}El % es cuánto baja el crimen aquí con cada paso."
+    },
+    {
+      "key": "cityadvisor.crime.step.wait",
+      "text": "Espera: la educación sube sola de {0} a {1}"
+    },
+    {
+      "key": "cityadvisor.card.atRisk",
+      "text": "{0} edificios en riesgo"
+    },
+    {
+      "key": "cityadvisor.card.atRisk.one",
+      "text": "1 edificio en riesgo"
+    },
+    {
+      "key": "cityadvisor.city.security.title",
+      "text": "Seguridad"
+    },
+    {
+      "key": "cityadvisor.city.security.total",
+      "text": "{0} edificios con poca seguridad, {1} para vigilar."
+    },
+    {
+      "key": "cityadvisor.city.goal.plan",
+      "text": "Plan"
+    },
+    {
+      "key": "cityadvisor.coach.tax.cost",
+      "text": "Bajar los impuestos residenciales a 10% cuesta {0}/mes. Balance después: {1}/mes."
+    },
+    {
+      "key": "cityadvisor.coach.tax.points",
+      "text": "Baja 1 punto al mes. Ahora puedes bajar {0} puntos sin balance negativo ({1}/mes por punto)."
+    },
+    {
+      "key": "cityadvisor.coach.tax.sources",
+      "text": "Busca primero el dinero: los edificios marcados como Sobra cuestan {0}/mes."
+    },
+    {
+      "key": "cityadvisor.coach.tax.wealth",
+      "text": "Cada punto menos suma unos {0} de riqueza a cada hogar: ayuda al objetivo de clase media."
+    },
+    {
+      "key": "cityadvisor.coach.class.ready",
+      "text": "{0} hogares ya tienen riqueza por encima de {2}: suben de clase cuando el suelo y la demanda lo permiten. Media ahora: {1}."
+    },
+    {
+      "key": "cityadvisor.coach.class.productivity",
+      "text": "Sueldos bajos: la productividad media de sus empleos es {0}. Los empleos con trabajadores educados pagan más."
+    },
+    {
+      "key": "cityadvisor.coach.class.health",
+      "text": "Los gastos de salud quitan {0} puntos de riqueza. Mejor salud los baja."
+    },
+    {
+      "key": "cityadvisor.coach.class.commute",
+      "text": "El {0}% de los residentes viaja más de 400 s al trabajo ({1} puntos menos). Pon empleos y transporte cerca."
+    },
+    {
+      "key": "cityadvisor.coach.class.tax",
+      "text": "Los impuestos residenciales por encima del 18% quitan riqueza."
+    },
+    {
+      "key": "cityadvisor.coach.edu.full",
+      "text": "Las escuelas llenas pierden calidad: {0}."
+    },
+    {
+      "key": "cityadvisor.coach.edu.university",
+      "text": "El {0}% de los hogares no tiene universidad: su educación se queda en 80 como máximo."
+    },
+    {
+      "key": "cityadvisor.coach.edu.quality",
+      "text": "Calidad escolar más baja: {0} ({1}). La calidad sube con mezcla social y presupuesto completo."
+    },
+    {
+      "key": "cityadvisor.coach.edu.slow",
+      "text": "La educación cambia despacio: cada actualización cierra el 10% de la diferencia."
+    },
+    {
+      "key": "cityadvisor.coach.schools.mix",
+      "text": "Escuelas con poca mezcla social: {0} (la más baja {1}). Construye viviendas de renta media o alta en su zona."
+    },
+    {
+      "key": "cityadvisor.coach.debt.months",
+      "text": "Al {1}% al mes, la deuda llega al 50% del PIB en unos {0} meses."
+    },
+    {
+      "key": "cityadvisor.coach.debt.rate",
+      "text": "Tu balance permite una tasa de pago de deuda más alta."
+    },
+    {
+      "key": "cityadvisor.coach.health.cause",
+      "text": "{0}: {1} puntos de salud perdidos."
+    },
+    {
+      "key": "cityadvisor.coach.part",
+      "text": "Sube {0}: ahora {1} de 100."
+    },
+    {
+      "key": "cityadvisor.coach.jobs",
+      "text": "Paro {0}%. Demanda de empleo: {1}. Zonifica oficinas, comercio o industria."
+    },
+    {
+      "key": "cityadvisor.coach.pop",
+      "text": "Demanda residencial: {0}. Zonifica viviendas donde hay empleo y servicios."
+    },
+    {
+      "key": "cityadvisor.crime.why.newHomes",
+      "text": "casas nuevas, educación {0}"
+    },
+    {
+      "key": "cityadvisor.crime.why.schools",
+      "text": "las escuelas dan poca educación"
+    },
+    {
+      "key": "cityadvisor.crime.why.police",
+      "text": "policía saturada o con poco presupuesto"
+    },
+    {
+      "key": "cityadvisor.crime.why.lowClass",
+      "text": "muchas casas de renta baja"
+    },
+    {
+      "key": "cityadvisor.crime.why.dense",
+      "text": "mucha gente en pocos edificios"
+    },
+    {
+      "key": "cityadvisor.crime.cut",
+      "text": " → unos {0}% menos crimen"
+    },
+    {
+      "key": "cityadvisor.crime.step.schoolRoom",
+      "text": "Da sitio a {0} ({1}%): amplíala o construye otra cerca"
+    },
+    {
+      "key": "cityadvisor.crime.step.schoolBudget",
+      "text": "Presupuesto de {0} al 100% (ahora {1}%)"
+    },
+    {
+      "key": "cityadvisor.crime.step.newElementary",
+      "text": "Construye una primaria en el lugar marcado (Plan)"
+    },
+    {
+      "key": "cityadvisor.crime.step.newHighSchool",
+      "text": "Construye una secundaria en el lugar marcado (Plan)"
+    },
+    {
+      "key": "cityadvisor.crime.step.policeBudget",
+      "text": "Presupuesto de {0} al 100% (ahora {1}%)"
+    },
+    {
+      "key": "cityadvisor.crime.step.policeRoom",
+      "text": "{0} está al {1}%: construye una comisaría en el lugar marcado (Plan)"
+    },
+    {
+      "key": "cityadvisor.crime.step.newPolice",
+      "text": "Construye una comisaría en el lugar marcado (Plan)"
+    },
+    {
+      "key": "cityadvisor.crime.step.middleClass",
+      "text": "Ayuda a estas casas a llegar a clase media (aquí el {0}% es de renta baja)"
+    },
+    {
+      "key": "cityadvisor.crime.step.none",
+      "text": "Ninguna acción sola ayuda mucho: escuelas con plazas libres y policía por debajo del 100%."
+    },
+    {
+      "key": "cityadvisor.crime.note.dense",
+      "text": "{0} da el {1}% del crimen de aquí ({2} personas): no densifiques más aquí."
+    },
+    {
+      "key": "cityadvisor.crime.note.policeOk",
+      "text": "Policía: ya rinde al máximo."
+    },
+    {
+      "key": "cityadvisor.crime.note",
+      "text": "{6}"
+    },
+    {
+      "key": "cityadvisor.crime.oneBuilding",
+      "text": "Un edificio"
+    },
+    {
+      "key": "cityadvisor.help.crime",
+      "text": "<b>Crimen</b>\nCada edificio genera crimen: más gente, más crimen. La educación baja y las casas de renta baja generan más.\nUna comisaría por debajo del 100% de uso y con todo su presupuesto quita hasta un 75%.\nLas casas nuevas empiezan con educación 0. Sube con los meses hacia lo que dan las escuelas.\nAntes de construir torres: escuelas con plazas libres, policía por debajo del 100%, presupuestos completos."
+    },
+    {
+      "key": "cityadvisor.alert.jobs.title",
+      "text": "Desempleo: el juego marca {0} casas"
+    },
+    {
+      "key": "cityadvisor.alert.jobs.title.one",
+      "text": "Desempleo: el juego marca 1 casa"
+    },
+    {
+      "key": "cityadvisor.alert.jobs.cause",
+      "text": "Paro {1}%: {2} personas sin trabajo y {3} puestos libres en empresas."
+    },
+    {
+      "key": "cityadvisor.alert.jobs.fixZone",
+      "text": "Zonifica unos {4} empleos cerca de las casas marcadas. Las empresas piden suelo: {5}."
+    },
+    {
+      "key": "cityadvisor.alert.jobs.fixTax",
+      "text": "Las empresas no piden más suelo. Baja el impuesto de {5} (ahora {6}%): cada punto menos da unos {7} empleos y cuesta unos {8}/mes de impuestos."
+    },
+    {
+      "key": "cityadvisor.alert.jobs.fixRoute",
+      "text": "Hay puestos libres de sobra, pero la gente no llega: revisa las calles y rutas desde estas casas."
+    },
+    {
+      "key": "cityadvisor.alert.jobs.sector",
+      "text": "{0} +{1}"
+    },
+    {
+      "key": "cityadvisor.alert.sector.br",
+      "text": "comercio básico"
+    },
+    {
+      "key": "cityadvisor.alert.sector.bo",
+      "text": "oficinas básicas"
+    },
+    {
+      "key": "cityadvisor.alert.sector.bi",
+      "text": "industria básica"
+    },
+    {
+      "key": "cityadvisor.alert.sector.ar",
+      "text": "comercio avanzado"
+    },
+    {
+      "key": "cityadvisor.alert.sector.ao",
+      "text": "oficinas avanzadas"
+    },
+    {
+      "key": "cityadvisor.alert.sector.ai",
+      "text": "industria avanzada"
+    },
+    {
+      "key": "cityadvisor.alert.workers.title",
+      "text": "Sin trabajadores: el juego marca {0}"
+    },
+    {
+      "key": "cityadvisor.alert.workers.title.one",
+      "text": "Sin trabajadores: el juego marca 1"
+    },
+    {
+      "key": "cityadvisor.alert.workers.cause",
+      "text": "Les faltan {1} trabajadores. Demanda de viviendas: {2}."
+    },
+    {
+      "key": "cityadvisor.alert.workers.fix",
+      "text": "Zonifica viviendas cerca de estos edificios. Un edificio público también puede necesitar una línea de bus o una calle hasta él."
+    },
+    {
+      "key": "cityadvisor.alert.workers.jobless",
+      "text": "Hay {3} personas sin trabajo: revisa que las calles las conecten."
+    },
+    {
+      "key": "cityadvisor.alert.land.title",
+      "text": "Valor del suelo bajo: el juego marca {0}"
+    },
+    {
+      "key": "cityadvisor.alert.land.title.one",
+      "text": "Valor del suelo bajo: el juego marca 1"
+    },
+    {
+      "key": "cityadvisor.alert.land.cause",
+      "text": "Valor del suelo {1}; su altura necesita {2}. Lo más bajo aquí: {3} {4}/100."
+    },
+    {
+      "key": "cityadvisor.alert.part.security",
+      "text": "seguridad"
+    },
+    {
+      "key": "cityadvisor.alert.part.air",
+      "text": "aire limpio"
+    },
+    {
+      "key": "cityadvisor.alert.part.road",
+      "text": "calle"
+    },
+    {
+      "key": "cityadvisor.alert.land.fixSecurity",
+      "text": "Sube la seguridad aquí (mira la tarjeta de crimen)."
+    },
+    {
+      "key": "cityadvisor.alert.land.fixAir",
+      "text": "Aleja de aquí la industria y el tráfico pesado."
+    },
+    {
+      "key": "cityadvisor.alert.land.fixRoad",
+      "text": "Usa una calle más ancha o con árboles en la acera."
+    },
+    {
+      "key": "cityadvisor.alert.land.note",
+      "text": "Si el valor no sube, el juego abandona el edificio."
+    },
+    {
+      "key": "cityadvisor.alert.parking.title",
+      "text": "Sin aparcamiento: el juego marca {0}"
+    },
+    {
+      "key": "cityadvisor.alert.parking.title.one",
+      "text": "Sin aparcamiento: el juego marca 1"
+    },
+    {
+      "key": "cityadvisor.alert.parking.cause",
+      "text": "Aparcamiento {1}/100: el {2}% va en coche."
+    },
+    {
+      "key": "cityadvisor.alert.parking.fix",
+      "text": "Usa calles con aparcamiento en la acera o pon una línea de bus cerca: menos coches."
+    },
+    {
+      "key": "cityadvisor.alert.access.title",
+      "text": "Sin acceso o ruta: el juego marca {0}"
+    },
+    {
+      "key": "cityadvisor.alert.access.title.one",
+      "text": "Sin acceso o ruta: el juego marca 1"
+    },
+    {
+      "key": "cityadvisor.alert.access.cause",
+      "text": "Sin acceso a calle: {1} · sin ruta: {2}."
+    },
+    {
+      "key": "cityadvisor.alert.access.fix",
+      "text": "Conecta su calle a la red. Sin ruta, la gente no llega al trabajo ni a los servicios."
+    },
+    {
+      "key": "cityadvisor.alert.flood.title",
+      "text": "Inundación: el juego marca {0}"
+    },
+    {
+      "key": "cityadvisor.alert.flood.title.one",
+      "text": "Inundación: el juego marca 1"
+    },
+    {
+      "key": "cityadvisor.alert.flood.cause",
+      "text": "El terreno aquí se inunda."
+    },
+    {
+      "key": "cityadvisor.alert.flood.fix",
+      "text": "Seca la zona con la herramienta de terreno Esponja, o no construyas en zonas bajas junto al agua."
+    },
+    {
+      "key": "cityadvisor.focus.bar",
+      "text": "En el mapa: {0}"
+    },
+    {
+      "key": "cityadvisor.problems.city",
+      "text": "Problemas de la ciudad ({0})"
+    },
+    {
+      "key": "cityadvisor.problems.services",
+      "text": "Servicios públicos ({0})"
+    },
+    {
+      "key": "cityadvisor.card.first",
+      "text": "Primero"
+    },
+    {
+      "key": "cityadvisor.panel.header.problems",
+      "text": "Problemas {0}"
+    },
+    {
+      "key": "cityadvisor.mode.city.badge",
+      "text": "{0} problemas de la ciudad"
+    },
+    {
+      "key": "cityadvisor.city.alerts.title",
+      "text": "Alertas de la ciudad"
+    },
+    {
+      "key": "cityadvisor.city.alerts.none",
+      "text": "Ahora no hay alertas de la ciudad."
+    },
+    {
+      "key": "cityadvisor.city.alerts.show",
+      "text": "Mapa"
+    },
+    {
+      "key": "cityadvisor.city.alerts.open",
+      "text": "Detalle"
+    },
+    {
+      "key": "cityadvisor.action.cityGoal",
+      "text": "Plan en Ciudad"
+    },
+    {
+      "key": "cityadvisor.focus.barAll",
+      "text": "En el mapa: todas las alertas ({0})"
+    },
+    {
+      "key": "cityadvisor.focus.exit",
+      "text": "Volver al mapa normal"
+    },
+    {
+      "key": "cityadvisor.focus.cardOff",
+      "text": "Quitar del mapa"
+    },
+    {
+      "key": "cityadvisor.mode.services.badge",
+      "text": "{0} problemas de servicios públicos"
+    },
+    {
+      "key": "cityadvisor.panel.header.help",
+      "text": "<b>Qué cuentan los números</b>\n{0} problemas en esta lista: {1} de la ciudad y {2} de servicios públicos. \"Para vigilar\" no cuenta.\nLos botones Ciudad y Servicios muestran su número para toda la ciudad; el botón del mod muestra la suma. Con un filtro, esta lista muestra solo el filtro."
+    },
+    {
+      "key": "cityadvisor.toolbar.tooltipCount",
+      "text": "City Advisor: {0} problemas ({1} de la ciudad, {2} de servicios públicos)"
+    },
+    {
+      "key": "cityadvisor.money.cash",
+      "text": "Cuesta unos {0}: lo pagas con la caja."
+    },
+    {
+      "key": "cityadvisor.money.loan",
+      "text": "Cuesta unos {0}: lo pagas con un préstamo automático de {1} (deuda {2}% del PIB)."
+    },
+    {
+      "key": "cityadvisor.money.no",
+      "text": "Cuesta unos {0}: ahora no lo puedes pagar (faltan {1})."
+    },
+    {
+      "key": "cityadvisor.money.monthly",
+      "text": "+{0}/mes: balance {1} → {2}/mes."
+    },
+    {
+      "key": "cityadvisor.money.monthsAfter",
+      "text": "La caja y el préstamo automático duran unos {0} meses."
+    },
+    {
+      "key": "cityadvisor.money.first",
+      "text": "Primero el dinero: la caja y el préstamo duran unos {0} meses. Lo que cuesta dinero puede esperar: empieza por los pasos gratis."
+    },
+    {
+      "key": "cityadvisor.card.noMoney",
+      "text": "Sin dinero"
+    },
+    {
+      "key": "cityadvisor.card.moneyRisk",
+      "text": "Riesgo de caja"
+    },
+    {
+      "key": "cityadvisor.fix.expandLoan",
+      "text": "Lo pagas con un préstamo automático."
+    },
+    {
+      "key": "cityadvisor.crime.step.schoolBudgetCost",
+      "text": "Presupuesto de {0} al 100% (ahora {1}%, unos +{2}/mes)"
+    },
+    {
+      "key": "cityadvisor.crime.step.policeBudgetCost",
+      "text": "Presupuesto de {0} al 100% (ahora {1}%, unos +{2}/mes)"
+    },
+    {
+      "key": "cityadvisor.coach.tax.months",
+      "text": "Con ese balance, la caja y el préstamo automático duran unos {0} meses."
+    },
+    {
+      "key": "cityadvisor.coach.tax.debtPay",
+      "text": "El pago de deuda ({1}%) se lleva {0}/mes. Al 0% ese dinero se queda, pero la deuda no baja y sus intereses ({2}/mes) siguen."
+    },
+    {
+      "key": "cityadvisor.finance.negative.fixDebt",
+      "text": "Los impuestos pagan los servicios. La pérdida es el pago de deuda ({2}) y sus intereses ({3}). Se acaba al pagar la deuda; un pago más bajo en el presupuesto ayuda ahora."
+    },
+    {
+      "key": "cityadvisor.city.verdict.parts",
+      "text": "Así se forma el balance: impuestos menos servicios {0} · pago de deuda {1} · intereses {2} · inflación {3} · fondo {4}"
+    },
+    {
+      "key": "cityadvisor.city.head.popTip",
+      "text": "Residentes: {0} en los últimos 30 días (la misma cifra que la barra del juego)."
+    },
+    {
+      "key": "cityadvisor.city.head.popTip12",
+      "text": "En 12 meses: {0}."
+    },
+    {
+      "key": "cityadvisor.city.trendN",
+      "text": "{0} en {1} meses"
+    },
+    {
+      "key": "cityadvisor.help.city.trendNote",
+      "text": "La flecha compara con hace {0} meses. El juego no guarda historia del dinero, así que el mod guarda una cifra al mes de esta ciudad (desde el primer mes que ve)."
+    },
+    {
+      "key": "cityadvisor.focus.item",
+      "text": "{0} ({1})"
+    },
+    {
+      "key": "cityadvisor.focus.name.crime",
+      "text": "zona insegura"
+    },
+    {
+      "key": "cityadvisor.focus.name.health",
+      "text": "asistencia sanitaria deficiente"
+    },
+    {
+      "key": "cityadvisor.focus.name.jobs",
+      "text": "desempleo"
+    },
+    {
+      "key": "cityadvisor.focus.name.workers",
+      "text": "sin trabajadores"
+    },
+    {
+      "key": "cityadvisor.focus.name.land",
+      "text": "valor del suelo bajo"
+    },
+    {
+      "key": "cityadvisor.focus.name.parking",
+      "text": "sin aparcamiento"
+    },
+    {
+      "key": "cityadvisor.focus.name.access",
+      "text": "sin acceso o ruta"
+    },
+    {
+      "key": "cityadvisor.focus.name.flood",
+      "text": "inundación"
+    },
+    {
+      "key": "cityadvisor.focus.name.expenses",
+      "text": "dinero malgastado: {0}"
+    },
+    {
+      "key": "cityadvisor.city.alerts.mapAll",
+      "text": "Todas en el mapa"
+    },
+    {
+      "key": "cityadvisor.status.noWorkerRoute",
+      "text": "El personal no llega"
+    },
+    {
+      "key": "cityadvisor.problem.noWorkerRoute.title",
+      "text": "{0} de {1}: el personal no llega"
+    },
+    {
+      "key": "cityadvisor.cause.noWorkerRoute",
+      "text": "{0} de {1} puestos cubiertos. El personal no encuentra ruta hasta este edificio."
+    },
+    {
+      "key": "cityadvisor.fix.noWorkerRoute",
+      "text": "Conéctalo a la red de calles o pon una línea de bus cerca."
+    },
+    {
+      "key": "cityadvisor.fix.staffFirst",
+      "text": "Primero cubre los {0} puestos vacíos: zonifica viviendas cerca."
+    },
+    {
+      "key": "cityadvisor.fix.expandWaste",
+      "text": "No uses AMPLIAR: con tan pocos usuarios, el juego lo marcaría como dinero malgastado."
+    },
+    {
+      "key": "cityadvisor.cause.expensesStaff",
+      "text": "Es grande para sus {0} usuarios ({1} plazas con todo su personal) y solo tiene {2} de {3} puestos cubiertos."
+    },
+    {
+      "key": "cityadvisor.fix.expensesStaff",
+      "text": "Cubre primero los puestos: zonifica viviendas cerca. No uses AMPLIAR. El juego lo marca como dinero malgastado hasta que tenga más usuarios."
+    },
+    {
+      "key": "cityadvisor.card.parks",
+      "text": "Edificios de parque: {0} · {1}/mes (línea Parques del presupuesto)"
+    },
+    {
+      "key": "cityadvisor.settings.machine",
+      "text": "Traducción automática"
+    },
+    {
+      "key": "cityadvisor.notice.update",
+      "text": "City Advisor necesita una actualización para esta versión del juego. Apagado: {0}."
+    },
+    {
+      "key": "cityadvisor.contract.alerts",
+      "text": "alertas del juego"
+    },
+    {
+      "key": "cityadvisor.contract.pulse",
+      "text": "pulso y estrellas"
+    },
+    {
+      "key": "cityadvisor.contract.fleet",
+      "text": "vehículos de servicio"
+    },
+    {
+      "key": "cityadvisor.contract.expenses",
+      "text": "control de dinero malgastado"
+    },
+    {
+      "key": "cityadvisor.contract.crime",
+      "text": "pasos contra el crimen"
+    },
+    {
+      "key": "cityadvisor.contract.menus",
+      "text": "ocultarse bajo el menú de datos del juego"
+    },
+    {
+      "key": "cityadvisor.notice.layerFailed",
+      "text": "City Advisor: una capa del mapa falló y está oculta. El mod lo intenta otra vez cada minuto."
+    },
+    {
+      "key": "cityadvisor.coach.doThis",
+      "text": "Haz esto"
+    },
+    {
+      "key": "cityadvisor.coach.why",
+      "text": "Por qué"
+    },
+    {
+      "key": "cityadvisor.coach.cost.free",
+      "text": "Gratis"
+    },
+    {
+      "key": "cityadvisor.coach.cost.monthly",
+      "text": "Coste: unos {0}/mes"
+    },
+    {
+      "key": "cityadvisor.coach.cost.once",
+      "text": "Coste: unos {0} y luego {1}/mes"
+    },
+    {
+      "key": "cityadvisor.coach.cost.taxes",
+      "text": "Coste: {0}/mes menos de impuestos"
+    },
+    {
+      "key": "cityadvisor.coach.cost.taxesPerPoint",
+      "text": "Coste: {0}/mes menos de impuestos por punto"
+    },
+    {
+      "key": "cityadvisor.coach.cost.monthlyPerPoint",
+      "text": "Coste: {0}/mes más por punto"
+    },
+    {
+      "key": "cityadvisor.coach.cost.props",
+      "text": "Coste: un pequeño mantenimiento por elemento (línea Parques)"
+    },
+    {
+      "key": "cityadvisor.coach.do.cutWaste",
+      "text": "Baja el presupuesto de los edificios marcados como Sobra (Servicios, ordena por Coste)."
+    },
+    {
+      "key": "cityadvisor.coach.effect.cutWaste",
+      "text": "Ahora cuestan {0}/mes."
+    },
+    {
+      "key": "cityadvisor.coach.do.debtRateDown",
+      "text": "En la ventana Presupuesto, baja el pago de deuda."
+    },
+    {
+      "key": "cityadvisor.coach.effect.debtRateDown",
+      "text": "Hasta {0}/mes libres ahora. La deuda baja más despacio."
+    },
+    {
+      "key": "cityadvisor.coach.do.taxTo",
+      "text": "Baja los impuestos de vivienda (renta baja, media y alta) al {0}%."
+    },
+    {
+      "key": "cityadvisor.coach.effect.goalDone",
+      "text": "El objetivo se cumple."
+    },
+    {
+      "key": "cityadvisor.coach.do.taxPoints",
+      "text": "Baja los impuestos de vivienda {0} puntos ahora y luego 1 punto al mes."
+    },
+    {
+      "key": "cityadvisor.coach.effect.wealthPerPoint",
+      "text": "Cada punto suma unos {0} de riqueza a cada hogar."
+    },
+    {
+      "key": "cityadvisor.coach.do.education",
+      "text": "Da a estas casas buenas escuelas y una universidad cerca."
+    },
+    {
+      "key": "cityadvisor.coach.do.healthCard",
+      "text": "Mejora la sanidad: sigue la tarjeta de salud."
+    },
+    {
+      "key": "cityadvisor.coach.do.commute",
+      "text": "Zonifica empleo cerca de estas casas o añade líneas de bus."
+    },
+    {
+      "key": "cityadvisor.coach.do.taxOne",
+      "text": "Baja 1 punto el impuesto de {0}."
+    },
+    {
+      "key": "cityadvisor.coach.effect.wealth",
+      "text": "Hasta +{0} de riqueza por hogar."
+    },
+    {
+      "key": "cityadvisor.coach.do.expandSchools",
+      "text": "Usa AMPLIAR en las escuelas llenas: {0}."
+    },
+    {
+      "key": "cityadvisor.coach.do.newSchool",
+      "text": "Construye una escuela cerca de las llenas (el botón Plan de Servicios muestra dónde)."
+    },
+    {
+      "key": "cityadvisor.coach.effect.schoolQuality",
+      "text": "Más calidad escolar; la educación sube con los meses."
+    },
+    {
+      "key": "cityadvisor.coach.do.university",
+      "text": "Construye una universidad (el botón Plan de Servicios muestra dónde)."
+    },
+    {
+      "key": "cityadvisor.coach.effect.university",
+      "text": "El {0}% de los hogares puede pasar de educación 80."
+    },
+    {
+      "key": "cityadvisor.coach.do.mixHomes",
+      "text": "Zonifica viviendas de renta media o alta cerca de: {0}."
+    },
+    {
+      "key": "cityadvisor.coach.do.debtRateUp",
+      "text": "En la ventana Presupuesto, sube el pago de deuda."
+    },
+    {
+      "key": "cityadvisor.coach.effect.debtSooner",
+      "text": "La deuda llega antes al objetivo."
+    },
+    {
+      "key": "cityadvisor.coach.do.hospital",
+      "text": "Construye un hospital cerca de las casas en riesgo (el botón Plan muestra dónde)."
+    },
+    {
+      "key": "cityadvisor.coach.do.hospitalFund",
+      "text": "Financia los hospitales al 100% y mantenlos por debajo del 100% de uso."
+    },
+    {
+      "key": "cityadvisor.coach.do.nature",
+      "text": "Coloca árboles y decoración cerca de las casas."
+    },
+    {
+      "key": "cityadvisor.coach.do.pollution",
+      "text": "Aleja la industria y las calles con mucho tráfico de las casas."
+    },
+    {
+      "key": "cityadvisor.coach.effect.health",
+      "text": "Hasta +{0} puntos de salud."
+    },
+    {
+      "key": "cityadvisor.coach.do.shops",
+      "text": "Zonifica comercio cerca de las casas."
+    },
+    {
+      "key": "cityadvisor.coach.do.traffic",
+      "text": "Añade líneas de bus y usa calles más anchas donde el tráfico es lento."
+    },
+    {
+      "key": "cityadvisor.coach.do.utility",
+      "text": "Añade capacidad a {0} hasta que su tarjeta esté OK."
+    },
+    {
+      "key": "cityadvisor.coach.do.crimeCard",
+      "text": "Baja el crimen: sigue la tarjeta de crimen."
+    },
+    {
+      "key": "cityadvisor.coach.do.homesForJobs",
+      "text": "Zonifica viviendas cerca del empleo."
+    },
+    {
+      "key": "cityadvisor.coach.do.jobs",
+      "text": "Zonifica oficinas, comercio o industria cerca de las casas."
+    },
+    {
+      "key": "cityadvisor.coach.do.homes",
+      "text": "Zonifica viviendas donde hay empleo y servicios."
+    },
+    {
+      "key": "cityadvisor.coach.effect.part",
+      "text": "{0} está en {1} de 100: la parte más débil."
     }
   ]
 }

@@ -53,7 +53,7 @@ namespace CityAdvisor.Tests
                 FundingPercent = 100f, PeoplePerUnit = 1f,
             };
             CityReport report = Analyze(TestData.Calm(), school);
-            Assert.Equal("50 %", Texts().Chip(report.Buildings[0]));
+            Assert.Equal("50%", Texts().Chip(report.Buildings[0]));
         }
 
         [Fact]

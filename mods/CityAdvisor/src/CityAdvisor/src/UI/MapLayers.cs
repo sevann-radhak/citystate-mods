@@ -39,6 +39,13 @@ namespace CityAdvisor.src.UI
         private IReadOnlyList<NatureSource> natureSources = new NatureSource[0];
         private IReadOnlyList<(NatureLot Lot, NatureBand Band)> natureHomes = new (NatureLot, NatureBand)[0];
         private bool natureShowSources, natureShowHomes, natureOn;
+        private IReadOnlyList<ParkSnapshot> natureParks = new ParkSnapshot[0];
+
+        /// <summary>Most parks drawn on the Nature layer.</summary>
+        public const int MaxParks = 200;
+
+        /// <summary>Diameter of the disc of a park, in metres at the nearest zoom.</summary>
+        public const float ParkMeters = 24f;
         private float natureZoom = 1f;
 
         // Strong green with a dark green edge: it reads on grass and trees, also from far.
@@ -146,8 +153,9 @@ namespace CityAdvisor.src.UI
 
         /// <summary>Green dots on the nature sources (size by weight) and an orange or yellow disc on the homes with little nature.</summary>
         public void ShowNature(IReadOnlyList<NatureSource> sources, IReadOnlyList<(NatureLot Lot, NatureBand Band)> homes,
-            bool showSources, bool showHomes)
+            bool showSources, bool showHomes, IReadOnlyList<ParkSnapshot> parks = null)
         {
+            natureParks = parks ?? new ParkSnapshot[0];
             natureSources = sources ?? new NatureSource[0];
             natureHomes = homes ?? new (NatureLot, NatureBand)[0];
             natureShowSources = showSources;
@@ -162,7 +170,8 @@ namespace CityAdvisor.src.UI
             IReadOnlyList<NatureSource> sources = natureSources;
             IReadOnlyList<(NatureLot Lot, NatureBand Band)> homes = natureHomes;
             bool showSources = natureShowSources, showHomes = natureShowHomes;
-            string key = (showSources ? sources.Count + ":" + sources.Sum(s => s.Weight).ToString("0.0", System.Globalization.CultureInfo.InvariantCulture) : "-") + "/"
+            int parkCount = Mathf.Min(natureParks.Count, MaxParks);
+            string key = "p" + parkCount + (parkCount > 0 ? ":" + natureParks[0].LotIndex : string.Empty) + "/" + (showSources ? sources.Count + ":" + sources.Sum(s => s.Weight).ToString("0.0", System.Globalization.CultureInfo.InvariantCulture) : "-") + "/"
                 + (showHomes ? homes.Count + ":" + (homes.Count > 0 ? homes[0].Lot.LotIndex : -1) : "-")
                 + "@" + natureZoom.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture);
             if (key == natureKey && nature.HasMesh)
@@ -182,6 +191,15 @@ namespace CityAdvisor.src.UI
                     b.Disc(at, radius + 0.8f * natureZoom, NatureEdge, 8);
                     b.Disc(at + (Vector3.up * 0.05f), radius, NatureFill, 8);
                 }
+            }
+            // One green disc per park lot (ServiceType.Park), with the Nature layer on.
+            for (int i = 0; i < parkCount; i++)
+            {
+                ParkSnapshot park = natureParks[i];
+                Vector3 at = new(park.X, park.Y + NatureLift + 0.2f, park.Z);
+                float radius = ParkMeters * Mathf.Max(1f, natureZoom) / 2f;
+                b.Disc(at, radius + (1.2f * natureZoom), NatureEdge, 16);
+                b.Disc(at + (Vector3.up * 0.05f), radius, NatureFill, 16);
             }
             if (showHomes)
             {
@@ -209,6 +227,7 @@ namespace CityAdvisor.src.UI
             natureOn = false;
             natureSources = new NatureSource[0];
             natureHomes = new (NatureLot, NatureBand)[0];
+            natureParks = new ParkSnapshot[0];
         }
 
         /// <summary>The dots grow with the camera height: rebuilds them when the zoom step changes.</summary>
@@ -216,12 +235,13 @@ namespace CityAdvisor.src.UI
         {
             bool sources = natureShowSources && natureSources.Count > 0;
             bool homes = natureShowHomes && natureHomes.Count > 0;
-            if (!natureOn || (!sources && !homes))
+            bool parks = natureParks.Count > 0;
+            if (!natureOn || (!sources && !homes && !parks))
             {
                 return;
             }
 
-            float ground = sources ? natureSources[0].Y : natureHomes[0].Lot.Y;
+            float ground = sources ? natureSources[0].Y : homes ? natureHomes[0].Lot.Y : natureParks[0].Y;
             float zoom = NatureLayer.ZoomScale(cam.transform.position.y - ground);
             if (!Mathf.Approximately(zoom, natureZoom))
             {
@@ -261,22 +281,30 @@ namespace CityAdvisor.src.UI
             healthKey = null;
         }
 
-        /// <summary>Width of the route of the chosen vehicle, in metres (SPEC v8.8: wider, so it reads beside the lines).</summary>
-        public const float RouteWidth = 5f;
+        /// <summary>Width of the route of the chosen vehicle, in metres at the nearest zoom. It grows with the zoom.</summary>
+        public const float RouteWidth = 7f;
 
-        /// <summary>Width of the white edge under the route, in metres.</summary>
-        public const float RouteEdgeWidth = 8f;
+        /// <summary>Width of the dark edge under the route, in metres at the nearest zoom.</summary>
+        public const float RouteEdgeWidth = 13f;
 
         /// <summary>Opacity of the route of the chosen vehicle.</summary>
-        public const float RouteOpacity = 0.95f;
+        public const float RouteOpacity = 1f;
+
+        /// <summary>Magenta: no other drawing of the mod uses it, so the route is never mistaken for a line or a layer.</summary>
+        public static readonly Color RouteColour = new(1f, 0.1686f, 0.8392f, RouteOpacity);   // #FF2BD6
+
+        /// <summary>Almost black edge: the route reads on roads and on grass, also without colour (colour blindness).</summary>
+        public static readonly Color RouteEdgeColour = new(0.0784f, 0.0314f, 0.1020f, 1f);   // #14081A
 
         private string routeKey;
+        private IReadOnlyList<MapPoint> routePoints;
+        private float routeZoom = 1f;
 
         /// <summary>
-        /// The route of the chosen vehicle: a band in its category colour on a white edge, above the transit lines.
-        /// Rebuilt only when the key (route and colour) changes.
+        /// The route of the chosen vehicle: a magenta band on a dark edge, above the transit lines. Rebuilt when the key
+        /// (route) changes, and when the zoom step changes (the band grows with the camera height).
         /// </summary>
-        public void ShowRoute(IReadOnlyList<MapPoint> points, Color categoryColour, string key)
+        public void ShowRoute(IReadOnlyList<MapPoint> points, string key)
         {
             if (points == null || points.Count < 2)
             {
@@ -289,22 +317,46 @@ namespace CityAdvisor.src.UI
             }
 
             routeKey = key;
-            Color colour = categoryColour;
-            colour.a = RouteOpacity;
+            routePoints = new List<MapPoint>(points);
+            BuildRoute();
+        }
+
+        private void BuildRoute()
+        {
+            IReadOnlyList<MapPoint> points = routePoints;
+            float zoom = Mathf.Max(1f, routeZoom);
             var b = new MeshBuilder();
-            b.Polyline(points, RouteEdgeWidth, new Color(1f, 1f, 1f, 0.85f), LineLift + 0.3f);
-            b.Polyline(points, RouteWidth, colour, LineLift + 0.4f);
+            b.Polyline(points, RouteEdgeWidth * zoom, RouteEdgeColour, LineLift + 0.3f);
+            b.Polyline(points, RouteWidth * zoom, RouteColour, LineLift + 0.4f);
             MapPoint end = points[points.Count - 1];
             Vector3 at = new(end.X, end.Y + StopLift + 0.4f, end.Z);
-            b.Disc(at, 7f, Color.white);
-            b.Disc(at + (Vector3.up * 0.05f), 5f, colour);
+            b.Disc(at, 11f * zoom, RouteEdgeColour);
+            b.Disc(at + (Vector3.up * 0.05f), 8f * zoom, RouteColour);
+            b.Disc(at + (Vector3.up * 0.1f), 3f * zoom, Color.white);
             route.Set(b);
+        }
+
+        /// <summary>The route grows with the camera height, in the same steps as the nature dots.</summary>
+        private void FollowRouteZoom(Camera cam)
+        {
+            if (routePoints == null || routePoints.Count < 2 || !route.HasMesh)
+            {
+                return;
+            }
+
+            float zoom = NatureLayer.ZoomScale(cam.transform.position.y - routePoints[0].Y);
+            if (!Mathf.Approximately(zoom, routeZoom))
+            {
+                routeZoom = zoom;
+                BuildRoute();
+            }
         }
 
         public void ClearRoute()
         {
             route.Clear();
             routeKey = null;
+            routePoints = null;
         }
 
         /// <summary>Draws the meshes for this frame. Call from LateUpdate.</summary>
@@ -316,6 +368,7 @@ namespace CityAdvisor.src.UI
             }
 
             FollowZoom(cam);
+            FollowRouteZoom(cam);
             nature.Draw(groundMat, cam);
             health.Draw(groundMat, cam);
             lines.Draw(groundMat, cam);

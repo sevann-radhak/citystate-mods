@@ -1,7 +1,11 @@
+using CityAdvisor.src.Core.Advising;
 using CityAdvisor.src.Core.City;
 using CityAdvisor.src.Core.Domain;
 using CityAdvisor.src.Core.Localization;
+using CityAdvisor.src.Core.Outcomes;
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -22,16 +26,28 @@ namespace CityAdvisor.src.UI
         private readonly IPanelHost host;
         private readonly Func<string, float, int, float> measure;
         private readonly Action<RectTransform, string, string, string, float, float> help;
+        private readonly Func<string, bool> isOpen;
+        private readonly Action<string> toggle;
+        private readonly Action<Advice> drawCard;
 
         /// <param name="host">What the panel needs from the mod.</param>
         /// <param name="measure">Height of a wrapped text at a width and font size.</param>
         /// <param name="help">Draws a (?) sign: parent, stable id, help key, optional body that replaces the key's text, x, y.</param>
-        public CityTab(IPanelHost host, Func<string, float, int, float> measure, Action<RectTransform, string, string, string, float, float> help)
+        /// <param name="isOpen">True when the plan of a goal (its key) is open.</param>
+        /// <param name="toggle">Opens or closes the plan of a goal (its key) and draws the panel again.</param>
+        public CityTab(IPanelHost host, Func<string, float, int, float> measure, Action<RectTransform, string, string, string, float, float> help,
+            Func<string, bool> isOpen, Action<string> toggle, Action<Advice> drawCard)
         {
+            this.drawCard = drawCard;
             this.host = host;
             this.measure = measure;
             this.help = help;
+            this.isOpen = isOpen;
+            this.toggle = toggle;
         }
+
+        /// <summary>The key under which the open plan of a goal is remembered by the panel.</summary>
+        public static string GoalKey(MilestoneGoalView goal) => "goal:" + goal.LabelKey;
 
         private void Help(RectTransform parent, string id, string key, float x, float y, string body = null)
         {
@@ -82,8 +98,15 @@ namespace CityAdvisor.src.UI
             return label.GetPreferredValues(text, 10000f, 0f).x;
         }
 
+        /// <summary>The goal key ("goal:ms_middle") whose row the panel scrolls to, set before Fill.</summary>
+        public string ScrollToGoal { get; set; }
+
+        /// <summary>The row of <see cref="ScrollToGoal"/> after Fill. Null when not drawn.</summary>
+        public RectTransform GoalRow { get; private set; }
+
         public void Fill(RectTransform rows, float width)
         {
+            GoalRow = null;
             CityOverview overview = host.Report?.Overview;
             if (overview == null || (overview.Finance == null && overview.Milestones == null && overview.Pulse == null))
             {
@@ -92,17 +115,96 @@ namespace CityAdvisor.src.UI
                 return;
             }
 
-            if (overview.Milestones != null)
+            ServicePanel.FocusBand(host, rows, width);
+            Alerts(rows, width);
+            if (overview.Milestones != null && host.Contract.Pulse)
             {
                 Stars(rows, width, overview.Milestones);
             }
+            Security(rows, width);
             if (overview.Finance != null)
             {
                 Finance(rows, width, overview.Finance);
             }
-            if (overview.Pulse != null)
+            if (overview.Pulse != null && host.Contract.Pulse)
             {
                 Pulse(rows, width, overview.Pulse);
+            }
+        }
+
+        // ---- City alerts ----
+
+        /// <summary>The problems of the whole city (game alerts, security, finances), one compact row each, before everything else.</summary>
+        private void Alerts(RectTransform rows, float width)
+        {
+            List<Advice> cards = host.Advice.Where(a => a.IsCityProblem && a.IsProblem)
+                .OrderByDescending(a => a.Severity).ThenByDescending(a => a.Impact).ThenByDescending(a => a.Homes).ToList();
+            IReadOnlyList<Advice> onMap = FocusPlaces.Cards(host.Advice);
+            RectTransform head = SGModUIResources.AddRow(rows, HeadingHeight);
+            _ = ServicePanel.Text(head, "<b>" + Colored(host.Text.Get(TextKeys.CityAlertsTitle), Palette.Ink) + "</b>", 12, HeadingHeight > 56f ? 14 : 8,
+                (int)width - 24 - (onMap.Count >= 2 ? 330 : 0), (int)HeadingHeight - 12, 34);
+            ServicePanel.MapAllToggle(host, head, width - 8f, HeadingHeight > 56f ? 10f : 4f);
+            FinanceSnapshot money = host.Report?.Overview?.Finance;
+            if (money != null && FinanceView.Verdict(money) == FinanceVerdict.Urgent)
+            {
+                // Money first: what costs money can wait while the cash lasts 6 months or less.
+                Line(rows, width, ServicePanel.Amber("<b>" + host.Text.Get(TextKeys.MoneyFirst, FinanceMath.MonthsOfCash(money) ?? 0) + "</b>"));
+                cards = ProblemSections.MoneyLast(cards).ToList();
+            }
+            if (cards.Count == 0)
+            {
+                Line(rows, width, host.Text.Get(TextKeys.CityAlertsNone));
+                return;
+            }
+
+            const float buttonsWidth = 120f + 140f + 36f;
+            foreach (Advice card in cards)
+            {
+                string key = "alert:" + card.Id;
+                bool open = isOpen != null && isOpen(key);
+                int colour = host.FocusIsAll ? IndexOf(onMap, card) : -1;
+                float titleX = colour >= 0 ? 58f : 30f;
+                RectTransform row = SGModUIResources.AddRow(rows, 62f);
+                RectTransform box = (RectTransform)ServicePanel.Box(row, 0f, 0f, width, 56f, Palette.RowBackground).transform;
+                _ = ServicePanel.Box(box, 0f, 0f, 16f, 56f, Palette.ForSeverity(card.Severity));
+                if (colour >= 0)
+                {
+                    _ = ServicePanel.Box(box, 30f, 17f, 22f, 22f, Palette.AlertColours[colour % Palette.AlertColours.Length], null, UiSprites.Disc);
+                }
+                _ = ServicePanel.Text(box, "<b>" + host.AdviceTexts.Title(card) + "</b>", titleX, 10, (int)(width - titleX - buttonsWidth), 38, 29);
+                float x = width - 140f - 12f;
+                Advice chosen = card;
+                AlertButton(box, host.Text.Get(open ? TextKeys.ActionHide : TextKeys.CityAlertsOpen), x, 140f, () => toggle?.Invoke(key), open);
+                if (card.Places.Count > 0)
+                {
+                    AlertButton(box, host.Text.Get(TextKeys.CityAlertsShow), x - 120f - 12f, 120f, () => host.ShowPlaces(chosen), host.FocusedCard == card.Id);
+                }
+                if (open)
+                {
+                    drawCard?.Invoke(card);   // The same card as in Services, under its row
+                }
+            }
+        }
+
+        private static int IndexOf(IReadOnlyList<Advice> list, Advice card)
+        {
+            for (int i = 0; i < list.Count; i++)
+            {
+                if (list[i].Id == card.Id)
+                {
+                    return i;
+                }
+            }
+            return -1;
+        }
+
+        private static void AlertButton(RectTransform parent, string label, float x, float w, Action click, bool active)
+        {
+            Image button = ServicePanel.Box(parent, x, 6f, w, 44f, active ? Palette.ActiveButton : Palette.ButtonBackground, click);
+            TMPro.TextMeshProUGUI text = ServicePanel.Text((RectTransform)button.transform, "<b>" + label + "</b>", 0, 0, (int)w, 44, 28, TMPro.TextAlignmentOptions.Center);
+            if (active)
+            {
+                text.color = Palette.InkOnActive;
             }
         }
 
@@ -139,8 +241,60 @@ namespace CityAdvisor.src.UI
             float adviceTop = line2 + 48f;
             float height = adviceTop + adviceHeight + 14f;
 
+            // The plan of a goal that is not met: numbered steps from the numbers of the city now. A click opens or closes it.
+            IReadOnlyList<CoachStep> plan = goal.Met ? Array.Empty<CoachStep>() : GoalCoach.Plan(goal, host.CoachInputs);
+            IReadOnlyList<CoachAction> actions = goal.Met ? Array.Empty<CoachAction>() : GoalCoach.Actions(goal, host.CoachInputs);
+            bool hasPlan = plan.Count > 0 || actions.Count > 0;
+            string key = GoalKey(goal);
+            bool open = hasPlan && isOpen != null && isOpen(key);
+            List<string> steps = new();
+            List<float> stepHeights = new();
+            float stepsTop = height;
+            // "Do this": one box per action (what to do, then what it gives and costs), then "Why" and the data lines.
+            const float whyHeading = 38f;
+            string doThis = "<b>" + host.Text.Get(TextKeys.CoachDoThis) + "</b>";
+            string why = ServicePanel.Muted(host.Text.Get(TextKeys.CoachWhy));
+            List<string> doLines = new();
+            List<string> effectLines = new();
+            List<float> doHeights = new();
+            List<float> effectHeights = new();
+            int stepSize = actions.Count > 0 ? 24 : 28;
+            if (open)
+            {
+                for (int i = 0; i < actions.Count; i++)
+                {
+                    string line = (i + 1) + ". <b>" + host.AdviceTexts.Do(actions[i]) + "</b>";
+                    string effect = ServicePanel.Muted(host.AdviceTexts.EffectAndCost(actions[i]));
+                    doLines.Add(line);
+                    effectLines.Add(effect);
+                    doHeights.Add(measure(line, width - 96f, 28));
+                    effectHeights.Add(effect.Length > 0 ? measure(effect, width - 96f, 24) : 0f);
+                }
+                for (int i = 0; i < plan.Count; i++)
+                {
+                    string step = (i + 1) + ". " + host.AdviceTexts.Text(plan[i]);
+                    steps.Add(step);
+                    stepHeights.Add(measure(step, width - 72f, stepSize));
+                }
+                if (actions.Count > 0)
+                {
+                    height += 14f + 44f + Enumerable.Range(0, actions.Count).Sum(i => doHeights[i] + effectHeights[i] + 20f)
+                        + (steps.Count > 0 ? whyHeading : 0f);
+                }
+                else
+                {
+                    height += 14f;
+                }
+                height += stepHeights.Sum() + (steps.Count * 8f) + 8f;
+            }
+
             RectTransform row = SGModUIResources.AddRow(rows, height + 8f);
-            RectTransform card = (RectTransform)ServicePanel.Box(row, 0f, 0f, width, height, Palette.RowBackground).transform;
+            if (ScrollToGoal != null && ScrollToGoal == key)
+            {
+                GoalRow = row;
+            }
+            RectTransform card = (RectTransform)ServicePanel.Box(row, 0f, 0f, width, height, Palette.RowBackground,
+                hasPlan && toggle != null ? () => toggle(key) : null).transform;
 
             // The chip: done (green) or missing (amber). A goal that could not be read is never "done".
             Image chip = ServicePanel.Box(card, 16f, 10f, 140f, 44f, goal.Met ? Palette.InkGreen : Palette.InkAmber);
@@ -167,6 +321,64 @@ namespace CityAdvisor.src.UI
             }
 
             _ = Para(card, advice, 24f, adviceTop, width - 48f, 27, adviceHeight);
+
+            if (hasPlan)
+            {
+                // "Plan" and an arrow under the chip: down when closed, up when open.
+                TMPro.TextMeshProUGUI label = ServicePanel.Text(card, "<b>" + host.Text.Get(TextKeys.CityGoalPlan) + "</b>", 16, 62, 100, 38, 27);
+                _ = ServicePanel.Box(card, 16f + Mathf.Min(WidthOf(label, "<b>" + host.Text.Get(TextKeys.CityGoalPlan) + "</b>"), 100f) + 6f, 68f, 22f, 22f,
+                    Palette.ActiveButton, null, open ? UiSprites.ArrowUp : UiSprites.ArrowDown);
+            }
+
+            if (open)
+            {
+                _ = ServicePanel.Box(card, 12f, stepsTop - 4f, width - 24f, height - stepsTop - 4f, Palette.ListBackground);
+                float y = stepsTop + 8f;
+                if (actions.Count > 0)
+                {
+                    _ = ServicePanel.Text(card, doThis, 28, (int)y, (int)width - 56, 40, 30);
+                    y += 44f;
+                    for (int i = 0; i < actions.Count; i++)
+                    {
+                        float boxHeight = doHeights[i] + effectHeights[i] + 16f;
+                        RectTransform action = (RectTransform)ServicePanel.Box(card, 24f, y, width - 48f, boxHeight, Palette.RowBackground).transform;
+                        _ = Para(action, doLines[i], 16f, 6f, width - 96f, 28, doHeights[i]);
+                        if (effectHeights[i] > 0f)
+                        {
+                            _ = Para(action, effectLines[i], 16f, 6f + doHeights[i], width - 96f, 24, effectHeights[i]);
+                        }
+                        y += boxHeight + 4f;
+                    }
+                    if (steps.Count > 0)
+                    {
+                        _ = ServicePanel.Text(card, why, 28, (int)y + 4, (int)width - 56, 34, 26);
+                        y += whyHeading;
+                    }
+                }
+                for (int i = 0; i < steps.Count; i++)
+                {
+                    _ = Para(card, steps[i], 36f, y, width - 72f, stepSize, stepHeights[i]);
+                    y += stepHeights[i] + 8f;
+                }
+            }
+        }
+
+        // ---- Security ----
+
+        /// <summary>
+        /// The areas with low security: the count, the zones (title and causes of their cards) and the prevention line. Nothing when
+        /// no building is below the mark.
+        /// </summary>
+        private void Security(RectTransform rows, float width)
+        {
+            CrimeOutlook crime = host.Report?.Crime;
+            if (crime == null || crime.AtRiskCount == 0)
+            {
+                return;
+            }
+
+            Heading(rows, width, host.Text.Get(TextKeys.CitySecurityTitle), Palette.Ink);
+            Line(rows, width, host.Text.Get(TextKeys.CitySecurityTotal, crime.AlertCount, crime.AtRiskCount - crime.AlertCount));
         }
 
         // ---- Finances ----
@@ -182,10 +394,24 @@ namespace CityAdvisor.src.UI
             Mood flowMood = f.MonthlyCashFlow >= 0 ? Mood.Good : Mood.Bad;
             Row(rows, width, host.Text.Get(TextKeys.CityBalance), Money(f.Balance), "city.cash", TextKeys.HelpCityCash, cashMood, flowDirection, Trend.MoodOf(flowDirection, true));
             string flow = Money(f.MonthlyCashFlow);
+            CityTrends trends = host.Report?.Trends ?? CityTrends.None;
+            string note = "\n\n" + host.Text.Get(TextKeys.HelpCityTrendNote, trends.HasMoney ? trends.Span : 3);
+            TrendDirection flowArrow = trends.HasMoney && trends.FlowChange.HasValue
+                ? Trend.Of(trends.FlowChange, Math.Max(1.0, 0.01 * Math.Abs(f.MonthlyCashFlow))) : TrendDirection.Unknown;
             Row(rows, width, host.Text.Get(TextKeys.CityCashFlow), f.MonthlyCashFlow >= 0 ? ServicePanel.Green("<b>" + flow + "</b>") : Colored("<b>" + flow + "</b>", Palette.InkRed),
-                "city.flow", TextKeys.HelpCityFlow, flowMood);
-            Row(rows, width, host.Text.Get(TextKeys.CityTaxRevenue), Money(f.TaxRevenue), "city.tax", TextKeys.HelpCityTax, Mood.Neutral);
-            Row(rows, width, host.Text.Get(TextKeys.CityServiceCosts), Money(f.ServiceCosts), "city.costs", TextKeys.HelpCityCosts, Mood.Neutral);
+                "city.flow", TextKeys.HelpCityFlow, flowMood, flowArrow, Trend.MoodOf(flowArrow, true), after: flowArrow == TrendDirection.Unknown ? null
+                    : host.Text.Get(TextKeys.CityTrendN, SignedMoney(trends.FlowChange.Value), trends.Span),
+                helpBody: host.Text.Get(TextKeys.HelpCityFlow) + note);
+            TrendDirection taxArrow = trends.HasMoney && trends.TaxChangePercent.HasValue ? Trend.Of(trends.TaxChangePercent, 0.5) : TrendDirection.Unknown;
+            Row(rows, width, host.Text.Get(TextKeys.CityTaxRevenue), Money(f.TaxRevenue), "city.tax", TextKeys.HelpCityTax, Mood.Neutral,
+                taxArrow, Trend.MoodOf(taxArrow, true), after: taxArrow == TrendDirection.Unknown ? null
+                    : host.Text.Get(TextKeys.CityTrendN, SignedPercent(trends.TaxChangePercent.Value), trends.Span),
+                helpBody: host.Text.Get(TextKeys.HelpCityTax) + note);
+            TrendDirection costArrow = trends.HasMoney && trends.CostChangePercent.HasValue ? Trend.Of(trends.CostChangePercent, 0.5) : TrendDirection.Unknown;
+            Row(rows, width, host.Text.Get(TextKeys.CityServiceCosts), Money(f.ServiceCosts), "city.costs", TextKeys.HelpCityCosts, Mood.Neutral,
+                costArrow, Trend.MoodOf(costArrow, false), after: costArrow == TrendDirection.Unknown ? null
+                    : host.Text.Get(TextKeys.CityTrendN, SignedPercent(trends.CostChangePercent.Value), trends.Span),
+                helpBody: host.Text.Get(TextKeys.HelpCityCosts) + note);
 
             TrendDirection debtDirection = Trend.Of(f.DebtTrend12, 0.05);
             Row(rows, width, host.Text.Get(TextKeys.CityDebt), f.DebtToGdp.HasValue
@@ -261,7 +487,13 @@ namespace CityAdvisor.src.UI
             string bold = "<b>" + sentence + "</b>";
             float sentenceHeight = measure(bold, textWidth, 30);
             float coverHeight = coverText != null ? measure(coverText, textWidth, 27) : 0f;
-            float height = 16f + sentenceHeight + (coverText != null ? 8f + coverHeight : 0f) + 14f;
+
+            // How the monthly balance is made (taxes minus services, debt payment, interest, inflation, fund).
+            (double taxes, double payment, double interest, double inflation, double fund) = FinanceMath.Parts(f);
+            string partsText = ServicePanel.Muted(host.Text.Get(TextKeys.CityVerdictParts, SignedMoney(taxes), SignedMoney(payment),
+                SignedMoney(interest), SignedMoney(inflation), SignedMoney(fund)));
+            float partsHeight = measure(partsText, textWidth, 27);
+            float height = 16f + sentenceHeight + (coverText != null ? 8f + coverHeight : 0f) + 8f + partsHeight + 14f;
 
             RectTransform row = SGModUIResources.AddRow(rows, height + 8f);
             RectTransform card = (RectTransform)ServicePanel.Box(row, 0f, 0f, width, height, Palette.RowBackground).transform;
@@ -272,8 +504,13 @@ namespace CityAdvisor.src.UI
             {
                 _ = Para(card, coverText, 76f, 14f + sentenceHeight + 8f, textWidth, 27, coverHeight);
             }
+            _ = Para(card, partsText, 76f, 14f + sentenceHeight + 8f + (coverText != null ? coverHeight + 8f : 0f), textWidth, 27, partsHeight);
             Help(card, "city.verdict", TextKeys.HelpCityVerdict, width - HelpX, 14f);
         }
+
+        private string SignedPercent(double value) => (value >= 0.0 ? "+" : "−") + Math.Abs(value).ToString("0.0", host.Text.Culture) + "%";
+
+        private string SignedMoney(double value) => (value >= 0.0 ? "+" : string.Empty) + Money(value);
 
         private static Category CategoryOf(SpendGroup group)
         {
@@ -405,7 +642,8 @@ namespace CityAdvisor.src.UI
         /// share of the debt limit, and the (?) sign at the right.
         /// </summary>
         private void Row(RectTransform rows, float width, string label, string value, string helpId, string helpKey, Mood mood,
-            TrendDirection arrow = TrendDirection.Unknown, Mood arrowMood = Mood.Neutral, float? bar = null, Color? barColour = null)
+            TrendDirection arrow = TrendDirection.Unknown, Mood arrowMood = Mood.Neutral, float? bar = null, Color? barColour = null,
+            string after = null, string helpBody = null)
         {
             RectTransform row = SGModUIResources.AddRow(rows, RowHeight + 6f);
             RectTransform card = (RectTransform)ServicePanel.Box(row, 0f, 0f, width, RowHeight, Palette.RowBackground).transform;
@@ -414,13 +652,18 @@ namespace CityAdvisor.src.UI
             TMPro.TextMeshProUGUI text = ServicePanel.Text(card, value, 580, 6, (int)width - 700, 40, 29);
             if (arrow != TrendDirection.Unknown)
             {
-                Arrow(card, 580f + Mathf.Min(WidthOf(text, value), width - 760f) + 12f, 12f, arrow, arrowMood);
+                float arrowX = 580f + Mathf.Min(WidthOf(text, value), width - 760f) + 12f;
+                Arrow(card, arrowX, 12f, arrow, arrowMood);
+                if (after != null)
+                {
+                    _ = ServicePanel.Text(card, ServicePanel.Muted(after), arrowX + ArrowSize + 8f, 8, 330, 36, 26);
+                }
             }
             if (bar.HasValue)
             {
                 Bar(card, 900f, 18f, 200f, 12f, bar.Value, barColour ?? Palette.ActiveButton);
             }
-            Help(card, helpId, helpKey, width - HelpX, 7f);
+            Help(card, helpId, helpKey, width - HelpX, 7f, helpBody);
         }
 
         private void PairText(RectTransform rows, float width, string label, string value, string note = null, float? share = null, Color? shareColour = null)
@@ -437,7 +680,7 @@ namespace CityAdvisor.src.UI
                 float shareTextX = width - shareTextWidth - 20f;
                 float barWidth = Mathf.Max(60f, shareTextX - 16f - 900f);
                 Bar(card, 900f, 17f, barWidth, 14f, share.Value, shareColour ?? Palette.ActiveButton);
-                _ = ServicePanel.Text(card, ServicePanel.Muted(Rounding.Whole(share.Value * 100f) + " %"), shareTextX, 8, (int)shareTextWidth, 38, 26,
+                _ = ServicePanel.Text(card, ServicePanel.Muted(Rounding.Whole(share.Value * 100f) + "%"), shareTextX, 8, (int)shareTextWidth, 38, 26,
                     TMPro.TextAlignmentOptions.TopRight);
             }
             if (note != null)

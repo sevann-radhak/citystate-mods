@@ -1,0 +1,80 @@
+using System.Collections.Generic;
+
+namespace CityAdvisor.src.Core.Localization
+{
+    /// <summary>
+    /// Keys of the cards of the game's alerts (unemployment, workers, land value, parking, access, flood).
+    /// Each topic has a title (with a ".one" form), a cause, one or more fixes and sometimes a note.
+    /// </summary>
+    public static class AlertKeys
+    {
+        private const string Prefix = "cityadvisor.alert.";
+
+        public const string JobsTitle = Prefix + "jobs.title";
+        public const string JobsCause = Prefix + "jobs.cause";
+        public const string JobsFixZone = Prefix + "jobs.fixZone";
+        public const string JobsFixTax = Prefix + "jobs.fixTax";
+        public const string JobsFixRoute = Prefix + "jobs.fixRoute";
+        public const string JobsSector = Prefix + "jobs.sector";
+
+        public const string WorkersTitle = Prefix + "workers.title";
+        public const string WorkersCause = Prefix + "workers.cause";
+        public const string WorkersFix = Prefix + "workers.fix";
+        public const string WorkersJobless = Prefix + "workers.jobless";
+
+        public const string LandTitle = Prefix + "land.title";
+        public const string LandCause = Prefix + "land.cause";
+        public const string LandFixSecurity = Prefix + "land.fixSecurity";
+        public const string LandFixAir = Prefix + "land.fixAir";
+        public const string LandFixRoad = Prefix + "land.fixRoad";
+        public const string LandNote = Prefix + "land.note";
+
+        public const string ParkingTitle = Prefix + "parking.title";
+        public const string ParkingCause = Prefix + "parking.cause";
+        public const string ParkingFix = Prefix + "parking.fix";
+
+        public const string AccessTitle = Prefix + "access.title";
+        public const string AccessCause = Prefix + "access.cause";
+        public const string AccessFix = Prefix + "access.fix";
+
+        public const string FloodTitle = Prefix + "flood.title";
+        public const string FloodCause = Prefix + "flood.cause";
+        public const string FloodFix = Prefix + "flood.fix";
+
+        public const string PartSecurity = Prefix + "part.security";
+        public const string PartAir = Prefix + "part.air";
+        public const string PartRoad = Prefix + "part.road";
+
+        private static readonly string[] SectorKeys =
+        {
+            Prefix + "sector.br", Prefix + "sector.bo", Prefix + "sector.bi", Prefix + "sector.ar", Prefix + "sector.ao", Prefix + "sector.ai",
+        };
+
+        /// <summary>The name of a business sector (0 to 5).</summary>
+        public static string Sector(int sector) => SectorKeys[sector];
+
+        /// <summary>The keys of the titles that have a ".one" form.</summary>
+        public static readonly string[] Titles = { JobsTitle, WorkersTitle, LandTitle, ParkingTitle, AccessTitle, FloodTitle };
+
+        /// <summary>Every key of this class, for the localization tests.</summary>
+        public static IEnumerable<string> Keys
+        {
+            get
+            {
+                List<string> keys = new()
+                {
+                    JobsCause, JobsFixZone, JobsFixTax, JobsFixRoute, JobsSector, WorkersCause, WorkersFix, WorkersJobless,
+                    LandCause, LandFixSecurity, LandFixAir, LandFixRoad, LandNote, ParkingCause, ParkingFix, AccessCause, AccessFix,
+                    FloodCause, FloodFix, PartSecurity, PartAir, PartRoad,
+                };
+                foreach (string title in Titles)
+                {
+                    keys.Add(title);
+                    keys.Add(HealthKeys.Counted(title, 1));
+                }
+                keys.AddRange(SectorKeys);
+                return keys;
+            }
+        }
+    }
+}

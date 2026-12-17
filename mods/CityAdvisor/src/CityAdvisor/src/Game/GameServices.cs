@@ -475,12 +475,28 @@ namespace CityAdvisor.src.Game
             }
             catch (Exception e)
             {
-                Debug.LogWarning("City Advisor: icon " + file + " not loaded: " + e.Message);
+                Debug.LogWarning("City Advisor: icon " + file + " not loaded: " + CityAdvisor.src.Core.Robustness.PathScrub.Clean(e.Message, HomeFolder));
             }
 
-            Debug.Log("City Advisor: icon " + category + " source = " + (result != null ? path : "missing (" + file + ")"));
+            // Only file names in the log (never the player's folders), and only with the developer log on.
+            if (Diagnostics)
+            {
+                Debug.Log("City Advisor: icon " + category + " source = " + (result != null ? Path.GetFileName(path) : "missing (" + file + ")"));
+            }
             solidIcons[category] = result;
             return result;
+        }
+
+        /// <summary>The developer log is on ("diagnostics" in settings.json): set by the mod.</summary>
+        public static bool Diagnostics { get; set; }
+
+        private static string HomeFolder
+        {
+            get
+            {
+                try { return Environment.GetFolderPath(Environment.SpecialFolder.UserProfile); }
+                catch (Exception) { return null; }
+            }
         }
 
         public static Sprite IconFor(Category category)

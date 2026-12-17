@@ -18,6 +18,12 @@ namespace CityAdvisor.src.Core.Planning
     }
 
     /// <summary>
+    /// The detailed result of a forecast. The arrays have one entry per open building (same order as the list given) and
+    /// the new building last.
+    /// </summary>
+    public sealed record ForecastOutcome(ForecastResult Result, float[] UsersBefore, float[] UsersAfter, float[] Capacity);
+
+    /// <summary>
     /// Repeats the game's own assignment of lots to buildings (GAME-MECHANICS §2) with one more building,
     /// then checks every building against the game's alerts (§6). Pure logic.
     /// </summary>
@@ -33,6 +39,13 @@ namespace CityAdvisor.src.Core.Planning
         /// <param name="newCapacity">Capacity of the new building with every job filled.</param>
         /// <param name="blockCapacity">Capacity of one block of the service.</param>
         public static ForecastResult Run(CoverageService service, IReadOnlyList<LotNeedSnapshot> lots,
+            IReadOnlyList<BuildingReport> open, float siteX, float siteZ, float newCapacity, float blockCapacity)
+        {
+            return RunDetailed(service, lots, open, siteX, siteZ, newCapacity, blockCapacity).Result;
+        }
+
+        /// <summary>The same forecast, with the users of every building before and after the passes (same parameters as <see cref="Run"/>).</summary>
+        public static ForecastOutcome RunDetailed(CoverageService service, IReadOnlyList<LotNeedSnapshot> lots,
             IReadOnlyList<BuildingReport> open, float siteX, float siteZ, float newCapacity, float blockCapacity)
         {
             int count = open.Count + 1;
@@ -82,6 +95,7 @@ namespace CityAdvisor.src.Core.Planning
                 assigned.Add(current);
             }
 
+            float[] before = (float[])users.Clone();
             for (int pass = 0; pass < Passes; pass++)
             {
                 for (int i = 0; i < demand.Count; i++)
@@ -100,16 +114,26 @@ namespace CityAdvisor.src.Core.Planning
                 }
             }
 
+            // Only the alerts that the new building creates count. A building that was already Oversized or overloaded
+            // before keeps its alert whatever we build, and the game needs subscribers for Expenses (MainInterface.cs:430):
+            // a building left with no users has none. The new building is always tested (0 users = Oversized).
             bool oversized = false;
             for (int b = 0; b < count; b++)
             {
-                if (GameRules.IsOverloaded(users[b], capacity[b]))
+                bool isNew = b == count - 1;
+                bool overBefore = !isNew && GameRules.IsOverloaded(before[b], capacity[b]);
+                if (!overBefore && GameRules.IsOverloaded(users[b], capacity[b]))
                 {
-                    return ForecastResult.Overloaded;
+                    return new ForecastOutcome(ForecastResult.Overloaded, before, users, capacity);
                 }
-                oversized |= GameRules.IsOversized(users[b], blockCapacity, expected[b]);
+
+                bool oversizedBefore = !isNew && GameRules.IsOversized(before[b], blockCapacity, expected[b]);
+                if (!oversizedBefore && (isNew || users[b] > 0f) && GameRules.IsOversized(users[b], blockCapacity, expected[b]))
+                {
+                    oversized = true;
+                }
             }
-            return oversized ? ForecastResult.Oversized : ForecastResult.Safe;
+            return new ForecastOutcome(oversized ? ForecastResult.Oversized : ForecastResult.Safe, before, users, capacity);
         }
 
         /// <summary>The building a lot uses next: the lowest score, with the game's 15 % hysteresis.</summary>

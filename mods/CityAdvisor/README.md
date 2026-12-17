@@ -2,37 +2,47 @@
 
 A read-only advisor for Citystate Metropolis. It shows public services, explains problems, and proposes where to build next. It never changes the city.
 
-**Version:** 1.1.0 · **Languages:** 14 · **Tests:** 569 · **License:** MIT
+**Version:** 1.2.0 · **Languages:** 14 · **Tests:** 706 · **License:** MIT
 
 ## Features
 
 | Area | What it does |
 |---|---|
 | Map | One marker per service building, service area lines, 400 m reference rings |
-| Map layers | Transport filter: bus lines in the game colours, stops and moving buses. Nature filter: nature sources and homes with low nature (orange: low, yellow: fair; larger when the camera is far). Each layer can be turned off in the options |
+| Map layers | Transport filter: bus lines in the game colours, stops and moving buses. Nature filter: nature sources, park buildings (the game's Park lots) and homes with low nature (orange: low, yellow: fair; larger when the camera is far). Each layer can be turned off in the options |
 | Vehicles | A small icon on each vehicle of the filter's fleet: buses (Transport), garbage trucks (Waste), ambulances (Health), police (Security), school buses (Education). It follows the vehicle. Hover: type, building or line, state. Every fleet is on in its filter by default; parked vehicles and the view of all: options. The detail shows "Vehicles: 5 (3 on the road, 2 parked)" and "Show vehicles" |
 | Vehicle card | Click a vehicle icon: state, speed, owner, bus line (or "Going back to the depot" for a bus without a line) and destination ("Landfill #2 · 620 m away"). "Go to destination" moves the camera and puts a "Destination" ring on the building. "Show route" draws the route still ahead of the vehicle. "Follow" keeps the camera on it. A bus on its line has no destination or route buttons: the line is on the map |
 | Vehicle list | Buildings tab: under the selected depot or service building, "Vehicles on the road (N)" with state, speed and line or distance. "Hide" / "View" closes and opens it. Click a row to open the vehicle card |
 | City tab | Next star goals with the game's advice, finances (cash, debt, loan room, costs, taxes), city pulse |
+| Goal plans | Click a goal that is not met: a short plan with the numbers of your city now (taxes, income classes, schools, debt, pulse). The first goal not met starts open |
+| Staff first | A building with few workers is a staff problem: the card says to fill the jobs first and never offers EXPAND while it would end up as wasted money |
+| The plan pin stays while you build | When you open a game build tool from a plan, the pin and ring stay on the map; the panel and markers hide. Menus, loading and confirmation screens hide the pin too, and the plan closes when you build the service near it |
+| Wasted money on the all-alerts map | The "All on the map" button also marks the buildings the game flags as wasted money, with a legend row |
+| Game version check | At each city load the mod checks the game's lists it reads. If a game update changes them, only the affected part switches off and the panel says which; a normal city shows nothing |
+| Crime causes per area | Buildings with low security are grouped by area. Each area has a short card: the main cause, up to three numbered steps with how much crime each takes away (about). A step that needs a new school or police station has a Plan button. Replaces the generic security alert card |
+| Relief plan for full buildings | A full building at its maximum size gets a Plan: a new building near its homes, with the users that move, the usage before and after, and the lots it covers |
+| Money check on every suggestion | Every card with a building says its price, how it is paid (cash, automatic loan, not possible) and how the monthly balance changes; the same for EXPAND, budget raises and tax cuts |
+| Trends of residents and money | Residents of the last 30 days next to the population; arrows on tax income, service costs and the monthly balance (the mod saves one sample a month in the city history) |
+| All city alerts on the map | One button shows the homes of every city alert, one colour per alert, with a legend; the way back restores the map exactly |
 | Panel | Summary, 8 categories, problems with fixes, balance advice, building list and detail |
 | Levels | Four levels on each card: OK (green), Watch (yellow, not a problem yet), Warning (orange), Critical (red). Networks: watch from 80 % or critical within 6 months, warning from 90 %, critical from 96 %. Buildings: watch from 80 % or full within 6 months, warning from 95 % ("nearly full"), from 100 % ("full") or within 3 months, critical from 120 % ("saturated"). A service building or a network much larger than its use gets a "wasted money" warning (the game's Expenses alert). Buses: 85 / 95 / above 105 % |
 | Health of homes | Homes at risk of the game's "poor healthcare" alert, with the game limit, the main causes in points and a fix. Health filter shows them on the map. "Show homes" (or "Go to the home" for one) chooses the filter, moves the camera and puts a pulsing ring on each home (red critical, orange warning, yellow watch; "Affected home" label on a single one) |
-| Game alerts | A card is never better than the game's own alerts. Alerts without a card of the mod are listed on one card |
-| Plan | Proposed site for a new building, with cost and cash flow. The site ring closes with another selection, filter, tab, map icon, game tool or F6 off |
+| Game alerts | The game's alerts have real cards at the game's level: unemployment (jobs needed, sectors that ask for land, or the tax cut that gives jobs), businesses without workers, low land value (weakest part and fix), parking, no access or route, flood. The homes are marked on the map |
+| Plan | Proposed site for a new building, with cost and cash flow. The site ring closes with another selection, filter, tab, map icon or F6 off. It stays while a game build tool is open |
 | Options | Gear of the panel: language, ring strength, text size (- / + / reset), map layers, icon place, reset all |
 | Welcome tour | Shown once at the first city: 5 short steps, Next / Back / Skip. Open it again from the gear |
-| Languages | Follows the game language. English and Spanish are hand-written; others are automatic |
+| Languages | Follows the game language. English and Spanish are hand-written; others are automatic and say so on their language button in the options |
 
 ## Controls
 
 | Input | Action |
 |---|---|
 | Floating icon | Click to open the panel. Drag to move it. |
-| F9 | Open or close the panel |
+| F9 | Open or close the panel (the texts show your own keys if you change them in the game's Input settings) |
 | F6 | Show or hide everything the mod draws on the map. On again: only what the filters and "Keep filter" give. The panel button "Show/Hide (F6)" does the same |
 
 The panel and markers hide while another game menu is open, and when the game UI is hidden (U).
-Escape and right click clear the mod's selection first; with nothing to clear, Escape opens the game menu as usual.
+Escape and a right click without dragging the camera clear the mod's selection first; with nothing to clear, Escape opens the game menu as usual.
 
 ## Build and deploy (Windows)
 

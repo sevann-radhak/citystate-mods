@@ -2,8 +2,10 @@ using CityAdvisor.src.Core.Analysis;
 using CityAdvisor.src.Core.City;
 using CityAdvisor.src.Core.Coverage;
 using CityAdvisor.src.Core.Domain;
+using CityAdvisor.src.Core.Planning;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace CityAdvisor.src.Core.Advising
 {
@@ -16,6 +18,15 @@ namespace CityAdvisor.src.Core.Advising
 
     /// <summary>A text argument that is itself a localized text: key and arguments. Lists of them are joined with " · ".</summary>
     public sealed record TextRef(string Key, params object[] Args);
+
+    /// <summary>One line of a numbered list: a text and an optional end (the effect), on its own line.</summary>
+    public sealed record StepLine(TextRef Text, TextRef End = null);
+
+    /// <summary>A list of steps written as "1. text", "2. text", each on its own line (ending with a new line).</summary>
+    public sealed record NumberedSteps(IReadOnlyList<StepLine> Lines);
+
+    /// <summary>A text of the game itself (its localization key), as an argument. It is resolved in the game's language.</summary>
+    public sealed record GameTextRef(string Key);
 
     /// <summary>A point on the map.</summary>
     public sealed record MapTarget(float X, float Y, float Z);
@@ -38,6 +49,9 @@ namespace CityAdvisor.src.Core.Advising
 
         /// <summary>How the building price would be paid (cash, automatic loan, no). Null when unknown.</summary>
         public PaymentCheck Payment { get; init; }
+
+        /// <summary>The relief data when the building takes users from full buildings at their maximum size. Null otherwise.</summary>
+        public ReliefPlan Relief { get; init; }
     }
 
     /// <summary>One card of the panel: keys and arguments only, no text. The panel does not know its domain.</summary>
@@ -98,6 +112,23 @@ namespace CityAdvisor.src.Core.Advising
 
         /// <summary>A card about the whole city: shown only when no category is chosen.</summary>
         public bool AnyCategory { get; init; }
+
+        /// <summary>
+        /// The goal (its label key, like "ms_middle") whose plan in the City mode this card points to with a button.
+        /// Null when none.
+        /// </summary>
+        public string CityGoal { get; init; }
+
+        /// <summary>What the card's building would cost and how the money stands after it. Null when the card spends nothing. Set by <see cref="MoneyPass"/>.</summary>
+        public SpendCheck Spend { get; init; }
+
+        /// <summary>True when the card spends money the city cannot pay, or that leaves the cash for 6 months or less: never "First".</summary>
+        public bool IsUnaffordable => Spend != null && Spend.Risk is MoneyRisk.CannotPay or MoneyRisk.Danger;
+
+        /// <summary>A problem of the whole city (game alerts, crime, finances), not of one public service.</summary>
+        public bool IsCityProblem => AnyCategory || (Id != null && CityPrefixes.Any(p => Id.StartsWith(p, StringComparison.Ordinal)));
+
+        private static readonly string[] CityPrefixes = { "crime|", "alert|", "game|", "finance|", "outcomes|" };
 
         /// <summary>Info cards are not problems: they are not counted (tab, icon) and are never "do first".</summary>
         public bool IsProblem => Severity is Severity.Warning or Severity.Critical;

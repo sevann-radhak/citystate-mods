@@ -32,8 +32,14 @@ namespace CityAdvisor.src.Core.Analysis
         /// <summary>Nature near the homes. Empty when not read.</summary>
         public NatureSummary Nature { get; init; } = NatureSummary.Empty;
 
+        /// <summary>Park lots (ServiceType.Park): the game creates none, other mods can. Not a category. Empty when none.</summary>
+        public IReadOnlyList<ParkSnapshot> Parks { get; init; } = System.Array.Empty<ParkSnapshot>();
+
         /// <summary>Homes at risk of the game's health alert (SPEC v8.3). Empty when not read.</summary>
         public Outcomes.HealthOutlook Health { get; init; } = Outcomes.HealthOutlook.Empty;
+
+        /// <summary>Areas with low security: why and what to do (SPEC 1.2.0). Empty when none or not read.</summary>
+        public Outcomes.CrimeOutlook Crime { get; init; } = Outcomes.CrimeOutlook.Empty;
 
         /// <summary>The game's alert counts, index = (int)GameAlert. Empty when not read.</summary>
         public IReadOnlyList<int> GameAlerts { get; init; } = System.Array.Empty<int>();
@@ -43,6 +49,9 @@ namespace CityAdvisor.src.Core.Analysis
 
         /// <summary>Residents of the city (for the City header). Null when unknown.</summary>
         public int? Population { get; init; }
+
+        /// <summary>Changes of residents and money over the last months. Set after the analysis; <see cref="CityTrends.None"/> before.</summary>
+        public CityAdvisor.src.Core.City.CityTrends Trends { get; set; } = CityAdvisor.src.Core.City.CityTrends.None;
 
         /// <summary>Level of the city's bus fleet (buses the lines need / buses of the depots). Ok without lines.</summary>
         public Severity FleetLevel { get; init; } = Severity.Ok;
