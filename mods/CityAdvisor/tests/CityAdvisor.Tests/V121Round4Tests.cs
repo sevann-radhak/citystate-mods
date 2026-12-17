@@ -229,10 +229,10 @@ namespace CityAdvisor.Tests
         [Fact]
         public void TheBadgeGrowsWithTheTextSize()
         {
-            Assert.Equal(60f, BadgeLabel.Diameter(1f));
+            Assert.Equal(48f, BadgeLabel.Diameter(1f));
             Assert.True(BadgeLabel.Diameter(1.4f) > BadgeLabel.Diameter(1f));
             Assert.True(BadgeLabel.Diameter(0.7f) < BadgeLabel.Diameter(1f));
-            Assert.Equal(60f, BadgeLabel.Diameter(0f));
+            Assert.Equal(48f, BadgeLabel.Diameter(0f));
         }
     }
 }

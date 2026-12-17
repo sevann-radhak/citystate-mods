@@ -704,6 +704,10 @@ namespace CityAdvisor.src
             // The welcome tour (new players) or "What's new" (after an update): once, a few seconds after the city is ready,
             // when no game tool is open. A game tool closes it; the tour and the news come back at the same step, twice at most.
             // The news mark their version the moment they are shown (see NewsSession), so they never come back after a restart.
+            if (newsSession.Paused && !panel.IsOpen)
+            {
+                newsSession.Resume();   // The player closed the panel after Show: the news continue at the next card
+            }
             if (!welcome.IsOpen && !busy && Time.realtimeSinceStartup - cityReadyAt >= WelcomeDelay)
             {
                 StartupWindow startup = newsSession.Decide(settings.welcomeDone, settings.lastSeenVersion, out IReadOnlyList<WhatsNewCard> startCards, out string markSeen);
@@ -1445,10 +1449,25 @@ namespace CityAdvisor.src
             switch (action)
             {
                 case WhatsNewAction.ShowBusAdvice:
-                    ShowTransportPanel();
-                    return true;
+                    {
+                        // The window hides the map, so it steps aside while the player looks at the panel. It is not finished:
+                        // when the panel closes, it opens again at the next card. On the last card there is nothing left: it closes.
+                        int next = welcome.Step + 1;
+                        if (next >= newsCards.Count)
+                        {
+                            ShowTransportPanel();
+                            return true;
+                        }
+
+                        welcomeResume = next;
+                        newsSession.Pause();
+                        welcome.Close();
+                        ShowTransportPanel();
+                        return false;
+                    }
                 case WhatsNewAction.TryDarkTheme:
-                    SetTheme((int)UiTheme.Dark);   // The window is built again in the dark theme, at the same card
+                    // A toggle: dark from light, light from dark. The window is built again in the new theme, at the same card.
+                    SetTheme(Palette.IsDark ? (int)UiTheme.Light : (int)UiTheme.Dark);
                     return false;
                 default:
                     return false;

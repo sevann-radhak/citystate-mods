@@ -36,11 +36,11 @@ namespace CityAdvisor.src.Core.Analysis
             return count > Cap ? Cap.ToString(culture) + "+" : count.ToString(culture);
         }
 
-        /// <summary>The disc diameter (design units): 60 at the normal text size, growing and shrinking with it.</summary>
+        /// <summary>The disc diameter (design units): 48 at the normal text size, growing and shrinking with it.</summary>
         public static float Diameter(float textScale)
         {
             float scale = textScale <= 0f ? 1f : textScale;
-            return (float)Math.Round(60f * scale);
+            return (float)Math.Round(48f * scale);
         }
     }
 }

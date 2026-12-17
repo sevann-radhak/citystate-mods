@@ -78,6 +78,16 @@ namespace CityAdvisor.Tests
         }
 
         [Fact]
+        public void TheThemeButtonTogglesItsLabel()
+        {
+            IReadOnlyList<WhatsNewCard> cards = WhatsNew.CardsFor("1.2.0");
+            Assert.Equal(TextKeys.WhatsNewTry, cards[1].ButtonKeyFor(false));
+            Assert.Equal(TextKeys.ConfigThemeLight, cards[1].ButtonKeyFor(true));
+            Assert.Equal(TextKeys.WhatsNewShow, cards[0].ButtonKeyFor(true));
+            Assert.Null(cards[2].ButtonKeyFor(true));
+        }
+
+        [Fact]
         public void TheNewestVersionComesFirstAndAtMostSixCardsShow()
         {
             WhatsNewCard[] table =

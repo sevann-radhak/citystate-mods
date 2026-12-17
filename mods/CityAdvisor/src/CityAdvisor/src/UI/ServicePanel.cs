@@ -867,9 +867,15 @@ namespace CityAdvisor.src.UI
 
             // The problems (Critical and Warning cards) of the whole city, at the corner of each button: red when one is Critical.
             ProblemCounts.Totals t = ProblemCounts.Split(host.Advice);
-            Badge(services, Width - 216f + 8f, t.Services, t.ServicesCritical, TextKeys.ModeServicesBadge);
-            Badge(city, Width - 8f + 8f, t.City, t.CityCritical, TextKeys.ModeCityBadge);
+            Badge(services, Width - 216f - BadgeInset, t.Services, t.ServicesCritical, TextKeys.ModeServicesBadge);
+            Badge(city, Width - 8f - BadgeInset, t.City, t.CityCritical, TextKeys.ModeCityBadge);
         }
+
+        /// <summary>The gap between the count badge and the right edge of its tab: the badge sits inside the tab.</summary>
+        private const float BadgeInset = 6f;
+
+        /// <summary>The height of the Services and City tabs.</summary>
+        private const float ModeTabHeight = 52f;
 
         private void Badge(Image button, float right, int count, bool critical, string tooltipKey)
         {
@@ -878,17 +884,18 @@ namespace CityAdvisor.src.UI
                 return;
             }
 
-            // One red for all the badges (the tooltip says how many are critical). Round, at the top right corner of the tab, not clipped:
-            // it starts at the top edge of the header and hangs out of the tab only by a few units to the right.
+            // One red for all the badges (the tooltip says how many are critical). Round, inside the tab at its right end,
+            // a small gap from the edge and centred in the height (a big text size can make it taller than the tab: then it starts at the top).
             float d = BadgeLabel.Diameter(TextScale);
-            (_, TMPro.TextMeshProUGUI label) = CountBadge(top, right - d, 0f, d, count);
+            float y = Mathf.Max(0f, (ModeTabHeight - d) / 2f);
+            (_, TMPro.TextMeshProUGUI label) = CountBadge(top, right - d, y, d, count);
             SGModUIResources.SetTooltip(button, host.Text.Get(tooltipKey, count));
 
             // The tab's own label moves left of the badge.
             TMPro.TextMeshProUGUI own = button.GetComponentInChildren<TMPro.TextMeshProUGUI>();
             if (own != null)
             {
-                own.margin = new Vector4(0f, 0f, d * 0.55f, 0f);
+                own.margin = new Vector4(0f, 0f, d + BadgeInset, 0f);
             }
         }
 

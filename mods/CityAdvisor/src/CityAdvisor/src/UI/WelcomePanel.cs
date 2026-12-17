@@ -29,9 +29,11 @@ namespace CityAdvisor.src.UI
         private const float DotGap = 10f;
         private const float ButtonHeight = 60f;
         private const float CounterHeight = 32f;
-        private const float SkipWidth = 260f;
+        // One row of buttons with a gap between each: Skip (or the card button) + Back + Next fill the inner width exactly
+        // (220 + 12 + 180 + 12 + 288 = 712), so Back never runs under Next.
+        private const float SkipWidth = 220f;
         private const float BackWidth = 180f;
-        private const float NextWidth = 280f;
+        private const float NextWidth = InnerWidth - SkipWidth - BackWidth - (2f * Gap);
 
         private static readonly string[] TitleKeys =
         {
@@ -192,7 +194,7 @@ namespace CityAdvisor.src.UI
                 Button(skip, text(TextKeys.WelcomeSkip));
                 x += SkipWidth + Gap;
             }
-            else if (isNews && card.ButtonKey != null)
+            else if (isNews && card.ButtonKeyFor(Palette.IsDark) != null)
             {
                 WhatsNewAction action = card.Action;
                 Image act = ServicePanel.Box(content, x, buttonsTop, SkipWidth, ButtonHeight, Palette.ButtonBackground, () =>
@@ -202,7 +204,7 @@ namespace CityAdvisor.src.UI
                         Finish();
                     }
                 });
-                Button(act, text(card.ButtonKey));
+                Button(act, text(card.ButtonKeyFor(Palette.IsDark)));
                 x += SkipWidth + Gap;
             }
 

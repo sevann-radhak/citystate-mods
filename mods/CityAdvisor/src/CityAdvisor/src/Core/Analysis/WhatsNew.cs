@@ -14,7 +14,7 @@ namespace CityAdvisor.src.Core.Analysis
         /// <summary>Opens the panel on the Transport category (the bus advice).</summary>
         ShowBusAdvice,
 
-        /// <summary>Switches to the dark theme (the player can switch back in the gear).</summary>
+        /// <summary>Switches to the dark theme; pressed again in the dark theme, switches back to light (the label says which).</summary>
         TryDarkTheme,
     }
 
@@ -28,6 +28,15 @@ namespace CityAdvisor.src.Core.Analysis
             WhatsNewAction.TryDarkTheme => TextKeys.WhatsNewTry,
             _ => null,
         };
+
+        /// <summary>
+        /// The label key of the button in the theme shown now. The theme button toggles: "Try" in the light theme,
+        /// "Light" in the dark theme, so the player can go back from the same card.
+        /// </summary>
+        public string ButtonKeyFor(bool darkTheme)
+        {
+            return Action == WhatsNewAction.TryDarkTheme && darkTheme ? TextKeys.ConfigThemeLight : ButtonKey;
+        }
     }
 
     /// <summary>What the host opens when a city is ready.</summary>

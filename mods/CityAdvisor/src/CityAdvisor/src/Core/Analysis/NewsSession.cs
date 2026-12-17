@@ -13,9 +13,16 @@ namespace CityAdvisor.src.Core.Analysis
     {
         private IReadOnlyList<WhatsNewCard> cards;
         private int interrupts;
+        private bool paused;
 
         /// <summary>True while the cards of this session were shown and not finished.</summary>
         public bool Active => cards != null;
+
+        /// <summary>
+        /// True while a card button (Show) put the window aside to show its feature in the panel. The window stays closed until
+        /// the host calls <see cref="Resume"/> (the player closed the panel), then it opens again at the next card.
+        /// </summary>
+        public bool Paused => cards != null && paused;
 
         /// <summary>Times a game tool closed the window in this session.</summary>
         public int Interrupts => interrupts;
@@ -31,7 +38,7 @@ namespace CityAdvisor.src.Core.Analysis
             markSeen = null;
             if (cards != null)
             {
-                if (interrupts > WhatsNew.MaxInterrupts)
+                if (paused || interrupts > WhatsNew.MaxInterrupts)
                 {
                     return StartupWindow.None;
                 }
@@ -59,11 +66,27 @@ namespace CityAdvisor.src.Core.Analysis
             }
         }
 
-        /// <summary>The player closed the window (Close, the X, a card button that leaves).</summary>
+        /// <summary>A card button showed its feature: the window waits until <see cref="Resume"/>. Not an interruption.</summary>
+        public void Pause()
+        {
+            if (cards != null)
+            {
+                paused = true;
+            }
+        }
+
+        /// <summary>The player is done with the feature (closed the panel): the window may open again.</summary>
+        public void Resume()
+        {
+            paused = false;
+        }
+
+        /// <summary>The player closed the window (Close, the X, a card button on the last card).</summary>
         public void Finished()
         {
             cards = null;
             interrupts = 0;
+            paused = false;
         }
 
         /// <summary>The scene unloads: this session does not reopen the window any more (the version is marked already).</summary>

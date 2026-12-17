@@ -136,6 +136,30 @@ namespace CityAdvisor.Tests
         }
 
         [Fact]
+        public void ShowPausesTheNewsUntilThePanelClosesThenTheSameCardsComeBack()
+        {
+            Player p = new() { WelcomeDone = true, LastSeen = "1.2.0" };
+            IReadOnlyList<WhatsNewCard> first = p.Start(out _);
+
+            p.Session.Pause();   // Show: the panel opens, the window steps aside
+            Assert.True(p.Session.Paused);
+            Assert.Null(p.Start(out StartupWindow window));
+            Assert.Equal(StartupWindow.None, window);
+            Assert.Equal(0, p.Session.Interrupts);   // Not a game tool: it does not use up a reopening
+
+            p.Session.Resume();  // The player closed the panel
+            Assert.False(p.Session.Paused);
+            Assert.Same(first, p.Start(out window));
+            Assert.Equal(StartupWindow.News, window);
+            Assert.Equal(1, p.Saves);   // No second mark
+
+            p.Session.Pause();
+            p.Session.Finished();
+            Assert.False(p.Session.Paused);
+            Assert.Null(p.Start(out window));
+        }
+
+        [Fact]
         public void AfterFinishingTheWindowItIsNotOpenedAgainInTheSession()
         {
             Player p = new() { WelcomeDone = true, LastSeen = "1.2.0" };
