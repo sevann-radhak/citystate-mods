@@ -402,7 +402,7 @@ namespace CityAdvisor.Tests
                 },
             };
             Assert.Equal("12 homes: poor health care", texts.Title(card));
-            Assert.Contains("Limit now: 36 points", texts.Cause(card));
+            Assert.Contains("health below 36", texts.Cause(card));
             Assert.Contains("long trip to the hospital −9 pts · pollution and noise −7 pts", texts.Cause(card));
             Assert.Contains("40 homes", texts.Note(card));
         }

@@ -95,6 +95,7 @@ namespace CityAdvisor.Tests
                 ServiceCosts = costs,
                 DebtTotal = debt,
                 DebtLimit = limit,
+                ModeledGdp = limit,   // 1.3.0: a debt is judged only with the GDP of the same moment
             };
         }
 

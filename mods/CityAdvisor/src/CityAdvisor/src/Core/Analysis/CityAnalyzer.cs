@@ -42,7 +42,15 @@ namespace CityAdvisor.src.Core.Analysis
 
             IReadOnlyList<ProblemGroup> groups = ProblemGrouper.Build(buildings, city);
             HealthOutlook health = HomeHealth.Evaluate(city.Homes, city.Population);
-            CrimeOutlook crime = CrimeOutlook.Evaluate(city.Crime, city.CrimeClasses);
+            // 1.3.0: a new police station has the places of one block (the size of the Plan), not unlimited places.
+            float policeBlock = buildings.Where(b => b.Snapshot.Service == CoverageService.Police && b.Snapshot.BlockCapacity > 0f)
+                .Select(b => b.Snapshot.BlockCapacity).DefaultIfEmpty(0f).Max();
+            List<OffStation> offStations = buildings
+                .Where(b => b.Snapshot.Service == CoverageService.Police && b.Snapshot.IsBuilt && !b.Snapshot.IsOpen && !b.Snapshot.IsConstructing)
+                .Select(b => new OffStation(b.Snapshot.LotIndex, b.Snapshot.X, b.Snapshot.Z,
+                    Math.Max(b.Snapshot.Capacity, Math.Max(b.Snapshot.ExpectedCapacity, b.Snapshot.BlockCapacity)), b.Snapshot.Jobs))
+                .ToList();
+            CrimeOutlook crime = CrimeOutlook.Evaluate(city.Crime, city.CrimeClasses, policeBlock, offStations);
             return new CityReport(buildings, Summarize(buildings, city, groups, health, crime), groups, lotNeeds)
             {
                 Nature = city.Nature ?? NatureSummary.Empty,

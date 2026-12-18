@@ -113,7 +113,7 @@ namespace CityAdvisor.src.UI
         {
             GoalRow = null;
             CityOverview overview = host.Report?.Overview;
-            if (overview == null || (overview.Finance == null && overview.Milestones == null && overview.Pulse == null))
+            if (overview == null || (overview.Finance == null && overview.Milestones == null && overview.Pulse == null && overview.Demand == null))
             {
                 RectTransform row = SGModUIResources.AddRow(rows, 80f);
                 _ = ServicePanel.Text(row, ServicePanel.Muted(host.Text.Get(TextKeys.CityNoData)), 20, 16, (int)width - 40, 50, 33);
@@ -124,17 +124,31 @@ namespace CityAdvisor.src.UI
             Alerts(rows, width);
             if (overview.Milestones != null && host.Contract.Pulse)
             {
-                Stars(rows, width, overview.Milestones);
+                if (host.Report.Population is int people && people > 0 && overview.GameStatsReady)
+                {
+                    Stars(rows, width, overview.Milestones);
+                }
+                else
+                {
+                    // 1.3.0: goals in % of residents are wrong before the population is read: no "Now 0.0%".
+                    RectTransform row = SGModUIResources.AddRow(rows, 60f);
+                    _ = ServicePanel.Text(row, ServicePanel.Muted(host.Text.Get(TextKeys.CityReading)), 20, 10, (int)width - 40, 40, 30);
+                }
             }
             Security(rows, width);
             if (overview.Finance != null)
             {
                 Finance(rows, width, overview.Finance);
             }
+            if (overview.Demand != null)
+            {
+                Demand(rows, width, overview.Demand);
+            }
             if (overview.Pulse != null && host.Contract.Pulse)
             {
                 Pulse(rows, width, overview.Pulse);
             }
+            Practices(rows, width);
         }
 
         // ---- City alerts ----
@@ -394,11 +408,15 @@ namespace CityAdvisor.src.UI
         private void Finance(RectTransform rows, float width, FinanceSnapshot f)
         {
             Heading(rows, width, host.Text.Get(TextKeys.CityFinanceTitle), Palette.Ink);
-            Verdict(rows, width, f);
+            // 1.3.0: no verdict and no monthly balance from a load until the game confirms the balance at the first new month.
+            if (!f.Provisional)
+            {
+                Verdict(rows, width, f);
+            }
 
             FinanceVerdict verdict = FinanceView.Verdict(f);
             Mood cashMood = verdict == FinanceVerdict.Surplus ? Mood.Good : verdict == FinanceVerdict.Deficit ? Mood.Fair : Mood.Bad;
-            TrendDirection flowDirection = f.MonthlyCashFlow > 0 ? TrendDirection.Up : f.MonthlyCashFlow < 0 ? TrendDirection.Down : TrendDirection.Flat;
+            TrendDirection flowDirection = f.Provisional ? TrendDirection.Unknown : f.MonthlyCashFlow > 0 ? TrendDirection.Up : f.MonthlyCashFlow < 0 ? TrendDirection.Down : TrendDirection.Flat;
             Mood flowMood = f.MonthlyCashFlow >= 0 ? Mood.Good : Mood.Bad;
             Row(rows, width, host.Text.Get(TextKeys.CityBalance), Money(f.Balance), "city.cash", TextKeys.HelpCityCash, cashMood, flowDirection, Trend.MoodOf(flowDirection, true));
             string flow = Money(f.MonthlyCashFlow);
@@ -406,10 +424,13 @@ namespace CityAdvisor.src.UI
             string note = "\n\n" + host.Text.Get(TextKeys.HelpCityTrendNote, trends.HasMoney ? trends.Span : 3);
             TrendDirection flowArrow = trends.HasMoney && trends.FlowChange.HasValue
                 ? Trend.Of(trends.FlowChange, Math.Max(1.0, 0.01 * Math.Abs(f.MonthlyCashFlow))) : TrendDirection.Unknown;
+            if (!f.Provisional)
+            {
             Row(rows, width, host.Text.Get(TextKeys.CityCashFlow), f.MonthlyCashFlow >= 0 ? ServicePanel.Green("<b>" + flow + "</b>") : Colored("<b>" + flow + "</b>", Palette.InkRed),
                 "city.flow", TextKeys.HelpCityFlow, flowMood, flowArrow, Trend.MoodOf(flowArrow, true), after: flowArrow == TrendDirection.Unknown ? null
                     : host.Text.Get(TextKeys.CityTrendN, SignedMoney(trends.FlowChange.Value), trends.Span),
                 helpBody: host.Text.Get(TextKeys.HelpCityFlow) + note);
+            }
             TrendDirection taxArrow = trends.HasMoney && trends.TaxChangePercent.HasValue ? Trend.Of(trends.TaxChangePercent, 0.5) : TrendDirection.Unknown;
             Row(rows, width, host.Text.Get(TextKeys.CityTaxRevenue), Money(f.TaxRevenue), "city.tax", TextKeys.HelpCityTax, Mood.Neutral,
                 taxArrow, Trend.MoodOf(taxArrow, true), after: taxArrow == TrendDirection.Unknown ? null
@@ -426,7 +447,7 @@ namespace CityAdvisor.src.UI
                 ? host.Text.Get(TextKeys.CityDebtValue, Money(f.DebtTotal), Rounding.Whole((float)f.DebtToGdp.Value))
                 : Money(f.DebtTotal), "city.debt", TextKeys.HelpCityDebt, FinanceView.DebtLevel(f), debtDirection, Trend.MoodOf(debtDirection, false));
             float? debtShare = FinanceView.DebtShareOfLimit(f);
-            Row(rows, width, host.Text.Get(TextKeys.CityDebtLimit), Money(f.DebtLimit), "city.limit", TextKeys.HelpCityLimit, Mood.Neutral,
+            Row(rows, width, host.Text.Get(TextKeys.CityDebtLimit), f.DebtReady ? Money(f.DebtLimit) : ServicePanel.Muted(host.Text.Get(TextKeys.CityReading)), "city.limit", TextKeys.HelpCityLimit, Mood.Neutral,
                 bar: debtShare, barColour: MoodColour(FinanceView.DebtLevel(f)));
             string loan = f.AutoLoan ? Money(f.AutoLoanRoom) : ServicePanel.Muted(host.Text.Get(TextKeys.CityLoanOff));
             if (!f.AutoLoan && f.MonthlyCashFlow < 0)
@@ -483,7 +504,10 @@ namespace CityAdvisor.src.UI
                     sprite = UiSprites.ArrowDown;
                     break;
                 default:
-                    sentence = host.Text.Get(TextKeys.CityVerdictUrgent, months);
+                    // Less than a month (or bankrupt): never "about 0 months" (G-13).
+                    sentence = months == 0
+                        ? host.Text.Get(TextKeys.ConsequenceFinanceNegativeNow)
+                        : host.Text.Get(TextKeys.CityVerdictUrgent, months);
                     colour = Palette.InkRed;
                     sprite = UiSprites.ArrowDown;
                     break;
@@ -547,6 +571,89 @@ namespace CityAdvisor.src.UI
                 case TaxClass.AdvancedOffice: return TextKeys.CityTaxAdvancedOffice;
                 case TaxClass.BasicIndustry: return TextKeys.CityTaxBasicIndustry;
                 default: return TextKeys.CityTaxAdvancedIndustry;
+            }
+        }
+
+        // ---- Demand ----
+
+        /// <summary>
+        /// The demand in plain words: the homes, then the businesses. Each class has its signed value, a bar from its minimum to its
+        /// maximum with a mark at zero, and its state sentence (with the direction after it).
+        /// </summary>
+        private void Demand(RectTransform rows, float width, DemandSnapshot demand)
+        {
+            // G-03: the game has not set the caps yet (a new city): no rows.
+            List<DemandLine> shown = demand.Lines.Where(l => l.Max > 0f).ToList();
+            if (shown.Count == 0)
+            {
+                return;
+            }
+
+            Heading(rows, width, host.Text.Get(TextKeys.CityDemandTitle), Palette.Ink, HeadingHeight, 34, "city.demand", TextKeys.HelpCityDemand);
+            Heading(rows, width, host.Text.Get(TextKeys.CityDemandHomes), Palette.Ink, 52f, 31);
+            foreach (DemandLine line in shown.Where(l => DemandSnapshot.IsHome(l.Class)))
+            {
+                DemandRow(rows, width, demand, line);
+            }
+            Heading(rows, width, host.Text.Get(TextKeys.CityDemandBusiness), Palette.Ink, 52f, 31);
+            foreach (DemandLine line in shown.Where(l => !DemandSnapshot.IsHome(l.Class)))
+            {
+                DemandRow(rows, width, demand, line);
+            }
+        }
+
+        /// <summary>One class: the mood stripe, the name, the signed value and the bar on the first line; the state sentence below.</summary>
+        private void DemandRow(RectTransform rows, float width, DemandSnapshot demand, DemandLine line)
+        {
+            DemandState state = DemandMath.StateOf(line);
+            Mood mood = DemandMood(state);
+            float textWidth = width - 24f - 80f;
+            string sentence = ServicePanel.Muted(DemandText.Resolve(host.Text, DemandText.Sentence(demand, line)));
+            float sentenceHeight = Mathf.Max(36f, measure(sentence, textWidth, 26));
+            float cardHeight = 52f + sentenceHeight + 8f;
+
+            RectTransform row = SGModUIResources.AddRow(rows, cardHeight + 6f);
+            RectTransform card = (RectTransform)ServicePanel.Box(row, 0f, 0f, width, cardHeight, Palette.RowBackground).transform;
+            _ = ServicePanel.Box(card, 0f, 0f, 6f, cardHeight, state == DemandState.Balance ? Palette.Track : MoodColour(mood));
+            _ = ServicePanel.Text(card, host.Text.Get(DemandText.ClassKey(line.Class)), 24, 8, 460, 40, 29);
+            int whole = Rounding.Whole(line.Demand);
+            string value = whole > 0 ? "+" + whole.ToString("N0", host.Text.Culture)
+                : whole < 0 ? "\u2212" + (-whole).ToString("N0", host.Text.Culture) : "0";
+            _ = ServicePanel.Text(card, Colored("<b>" + value + "</b>", MoodInk(mood)), 500, 8, 110, 40, 31);
+            DemandBar(card, 620f, 22f, 190f, 14f, line, MoodColour(mood));
+            _ = Para(card, sentence, 24f, 52f, textWidth, 26, sentenceHeight);
+        }
+
+        /// <summary>The bar of a class: the track from its minimum to its maximum, the fill from zero to its demand, and a mark at zero.</summary>
+        private static void DemandBar(RectTransform parent, float x, float y, float width, float height, DemandLine line, Color colour)
+        {
+            float span = line.Max - line.Min;
+            if (span <= 0f)
+            {
+                return;
+            }
+
+            _ = ServicePanel.Box(parent, x, y, width, height, Palette.Track);
+            float zero = Mathf.Clamp01(-line.Min / span);
+            float at = Mathf.Clamp01((line.Demand - line.Min) / span);
+            float from = Mathf.Min(zero, at) * width;
+            float to = Mathf.Max(zero, at) * width;
+            if (to - from >= 1f)
+            {
+                _ = ServicePanel.Box(parent, x + from, y, to - from, height, colour);
+            }
+            _ = ServicePanel.Box(parent, x + (zero * width) - 1.5f, y - 4f, 3f, height + 8f, Palette.Ink);
+        }
+
+        private static Mood DemandMood(DemandState state)
+        {
+            switch (state)
+            {
+                case DemandState.Risk: return Mood.Bad;
+                case DemandState.Surplus:
+                case DemandState.Max: return Mood.Fair;
+                case DemandState.Need: return Mood.Good;
+                default: return Mood.Neutral;
             }
         }
 
@@ -630,6 +737,18 @@ namespace CityAdvisor.src.UI
                 case 26: return TextKeys.HelpPulseInfrast;
                 default: return TextKeys.HelpPulseBcondi;
             }
+        }
+
+        // ---- Good practices ----
+
+        /// <summary>The four good practices of a city that grows well, in the game's words. Always at the end of the tab.</summary>
+        private void Practices(RectTransform rows, float width)
+        {
+            Heading(rows, width, host.Text.Get(TextKeys.CityPracticesTitle), Palette.Ink);
+            Line(rows, width, host.Text.Get(TextKeys.CityPracticesProtect));
+            Line(rows, width, host.Text.Get(TextKeys.CityPracticesRead));
+            Line(rows, width, host.Text.Get(TextKeys.CityPracticesStop));
+            Line(rows, width, host.Text.Get(TextKeys.CityPracticesCheck));
         }
 
         // ---- Rows ----

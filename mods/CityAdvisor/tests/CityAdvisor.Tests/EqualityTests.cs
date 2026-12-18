@@ -26,7 +26,7 @@ namespace CityAdvisor.Tests
                 var analyzer = new CityAnalyzer(DiagnosisEngine.Default);
                 CityReport report = analyzer.Analyze(c.Buildings, c.City, c.Needs);
                 var snapshot = new CitySnapshot(report, c.City, c.Numbers);
-                var advisors = new IAdvisor[] { new ServicesAdvisor(), new AlertAdvisor(), new FinanceAdvisor() };
+                var advisors = new IAdvisor[] { new ServicesAdvisor(), new AlertAdvisor(), new FinanceAdvisor(), new DemandAdvisor() };
                 IReadOnlyList<Advice> cards = advisors.SelectMany(a => a.Evaluate(snapshot)).ToList();
                 cards = MoneyPass.Apply(cards, report.Overview?.Finance);
                 lines.Add("=== city " + (demand.HasValue ? "calibrated" : "benchmark"));

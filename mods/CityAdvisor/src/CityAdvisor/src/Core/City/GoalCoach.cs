@@ -76,7 +76,9 @@ namespace CityAdvisor.src.Core.City
                     steps = Pulse(input, 33, 3);
                     if (input.Economy != null)
                     {
-                        steps.Add(Step(CoachKeys.Jobs, Round1(input.Economy.Unemployment), Round1(input.Economy.JobDemand)));
+                        steps.Add(input.Economy.JobDemand < 1f
+                            ? Step(CoachKeys.JobsNone, Round1(input.Economy.Unemployment))
+                            : Step(CoachKeys.Jobs, Round1(input.Economy.Unemployment), Rounding.Whole(input.Economy.JobDemand)));
                     }
                     break;
                 default:
@@ -183,7 +185,7 @@ namespace CityAdvisor.src.Core.City
                 return steps;
             }
 
-            steps.Add(Step(CoachKeys.ClassReady, s.ReadyToUpgrade, Rounding.Whole(s.AvgWealth), Rounding.Whole(wealthNeeded)));
+            steps.Add(Step(s.ReadyToUpgrade == 1 ? CoachKeys.ClassReadyOne : CoachKeys.ClassReady, s.ReadyToUpgrade, Rounding.Whole(s.AvgWealth), Rounding.Whole(wealthNeeded)));
             steps.AddRange(Brakes(s).Select(b => b.Step));
             return steps;
         }
@@ -203,7 +205,8 @@ namespace CityAdvisor.src.Core.City
             };
             if (s.AvgTaxScore < GoodTaxScore)
             {
-                brakes.Add((s.AvgProductivity / 100f * 0.7f * (GoodTaxScore - s.AvgTaxScore), Brake.Tax, Step(CoachKeys.ClassTax)));
+                float taxPoints = s.AvgProductivity / 100f * 0.7f * (GoodTaxScore - s.AvgTaxScore);
+                brakes.Add((taxPoints, Brake.Tax, Step(CoachKeys.ClassTax, Rounding.Whole(taxPoints))));
             }
 
             return brakes.Where(b => b.Points >= 0.5f).OrderByDescending(b => b.Points).Take(3).ToList();
@@ -331,7 +334,9 @@ namespace CityAdvisor.src.Core.City
             List<CoachStep> steps = Pulse(input, 14, 3);
             if (input.Economy != null)
             {
-                steps.Add(Step(CoachKeys.Pop, Round1(input.Economy.ResidentialDemand)));
+                steps.Add(input.Economy.ResidentialDemand < 1f
+                    ? Step(CoachKeys.PopNone)
+                    : Step(CoachKeys.Pop, Rounding.Whole(input.Economy.ResidentialDemand)));
             }
             return steps;
         }

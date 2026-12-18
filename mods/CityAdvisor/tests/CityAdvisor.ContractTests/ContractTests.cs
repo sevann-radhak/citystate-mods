@@ -142,14 +142,35 @@ namespace CityAdvisor.ContractTests
         {
             WithGame(_ =>
             {
-                NeedMembers("Budget", "_", "GetGlobalFunding", "balance", "monthlyCashFlow", "WageIndex", "IsBankrupt", "CanAfford");
+                NeedMembers("Budget", "_", "GetGlobalFunding", "balance", "monthlyCashFlow", "WageIndex", "IsBankrupt", "CanAfford", "repayAmount", "investAmount", "withdrawAmount");
                 NeedMembers("EstateUtils", "serviceTypeData", "NextFloors", "ServiceMaxFloors", "FloorsToStep", "Occupants", "ServiceCapacityPerWorker",
                     "ServiceWorkersPerBlock", "ServiceCostPerWorker", "ServiceCostLot", "GetEstateLocKey", "GetEstateColor");
                 NeedMembers("PowerWaterWaste", "PeoplePerUnit", "power_Capacity", "power_Consumption", "water_Capacity", "water_Consumption",
                     "waste_Capacity", "waste_Consumption", "trashPileCount");
-                NeedMembers("World", "_", "estateManager", "population");
+                NeedMembers("World", "_", "estateManager", "population", "economy");
+                NeedMembers("Economy", "unemployment");   // the shown unemployment (1.3.0, C5)
+                NeedMembers("Estate", "demand", "maxDemand", "minDemand", "demandForecast", "population", "taxRate");   // demand of each class (1.3.0, C4)
+                NeedMembers("EstateManager", "Get");
                 NeedMembers("Census", "_", "ShowLotData");
                 NeedMembers("Loc", "_", "OnLanguageChanged", "GetIndexForKey");
+            });
+        }
+
+        /// <summary>R-01 (1.3.0 audit): numbers the mod copies from the game, and writes in its texts, still have the same value.</summary>
+        [Fact]
+        public void TheGameNumbersTheModCopiesAreTheSame()
+        {
+            WithGame(_ =>
+            {
+                const BindingFlags Statics = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static;
+                Type economy = Need("Economy");
+                Assert.Equal(30f, (float)economy.GetField("ConstructionDemandMargin", Statics).GetRawConstantValue());   // help.city.demand: "plus 30"
+                MethodInfo tooLow = economy.GetMethod("DemandTooLowForThisLot", BindingFlags.Public | BindingFlags.Instance);
+                Assert.Equal(60f, (float)tooLow.GetParameters()[1].DefaultValue);   // DemandMath.RiskLimit = -60
+                Type budget = Need("Budget");
+                Assert.Equal(10000000.0, (double)budget.GetField("RESERVE_MAX", Statics).GetRawConstantValue());   // FinanceSnapshot.ReserveMax
+                Assert.Equal(0.005f, (float)budget.GetField("DEBT_MONTHLY_RATE", Statics).GetRawConstantValue());  // FinanceMath.DebtMonthlyInterest
+                Assert.Equal(2f, (float)budget.GetField("RESERVE_MAX_ANNUAL_RATE", Statics).GetRawConstantValue()); // "the fund earns up to 2%"
             });
         }
 

@@ -215,6 +215,7 @@ namespace CityAdvisor.src.Core.Pipeline
             {
                 h.Add(city.Jobs.Workforce);
                 h.Add(city.Jobs.Jobless);
+                h.Add(city.Jobs.ShownRate, 100);
                 h.Add(city.Jobs.FreeBusinessJobs);
                 h.Add(city.Jobs.ResidentialDemand);
                 h.Add(city.Jobs.LC);
@@ -257,6 +258,7 @@ namespace CityAdvisor.src.Core.Pipeline
             {
                 h.Add(f.Balance, 1);
                 h.Add(f.MonthlyCashFlow, 1);
+                h.Add(f.Provisional);
                 h.Add(f.TaxRevenue, 1);
                 h.Add(f.ServiceCosts, 1);
                 h.Add(f.DebtTotal, 1);
@@ -264,6 +266,7 @@ namespace CityAdvisor.src.Core.Pipeline
                 h.Add(f.DebtPayment, 1);
                 h.Add(f.DebtInterest, 1);
                 h.Add(f.DebtRepaymentRate);
+                h.Add(f.ManualStep, 1);
                 h.Add(f.AutoLoan);
                 h.Add(f.AutoLoanRoom, 1);
                 h.Add(f.Reserves, 1);
@@ -311,6 +314,20 @@ namespace CityAdvisor.src.Core.Pipeline
                 AddClass(ref h, e.High);
                 h.Add(e.Schools?.Count ?? 0);
                 h.Add(e.NoUniversityShare, 100);
+            }
+
+            CityAdvisor.src.Core.City.DemandSnapshot dm = overview.Demand;
+            if (dm != null)
+            {
+                foreach (CityAdvisor.src.Core.City.DemandLine d in dm.Lines)
+                {
+                    h.Add(Rounding.Whole(d.Demand));
+                    h.Add(Rounding.Whole(d.Max));
+                    h.Add(Rounding.Whole(d.Min));
+                    h.Add(Rounding.Whole(d.Forecast));
+                    h.Add(d.Occupants);
+                    h.Add(Rounding.Whole(d.TaxRate));
+                }
             }
         }
 

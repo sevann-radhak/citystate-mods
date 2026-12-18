@@ -241,6 +241,21 @@ namespace CityAdvisor.Tests
         }
 
         [Fact]
+        public void ANetworkWithNoUseYetAfterALoadIsNotWastedMoney()
+        {
+            // 1.3.0: just after a load the game gives 0 use while people live in the city: wait for the data.
+            CityState loading = new CityState
+            {
+                Population = 65259,
+                NetworkUse = new Dictionary<Category, (float Consumption, float Capacity)> { [Category.Energy] = (0f, 1000f) },
+            };
+            Assert.DoesNotContain(Analyze(loading, Plant()).Problems, g => g.Problem == ProblemId.NetworkExpenses);
+
+            // A city with no people and an empty network still gets the card ("normal at the start").
+            Assert.Contains(Analyze(Network(0f, 1000f), Plant()).Problems, g => g.Problem == ProblemId.NetworkExpenses);
+        }
+
+        [Fact]
         public void ANetworkWithoutCapacityIsNotWastedMoney()
         {
             Assert.DoesNotContain(Analyze(Network(0.1f, 0f), Plant()).Problems, g => g.Problem == ProblemId.NetworkExpenses);

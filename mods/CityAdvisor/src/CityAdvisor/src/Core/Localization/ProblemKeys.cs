@@ -42,6 +42,43 @@ namespace CityAdvisor.src.Core.Localization
             };
         }
 
+        /// <summary>
+        /// The "If you do nothing" line of a building problem (1.3.0, C2). Null when the game gives no fact for it
+        /// (the waste network, the bus fleet "tight" level, and the others).
+        /// </summary>
+        public static string Consequence(ProblemId problem, Category category)
+        {
+            switch (problem)
+            {
+                case ProblemId.Full:
+                case ProblemId.OverCapacity:
+                    return category switch
+                    {
+                        Category.Education => TextKeys.ConsequenceFullEducation,
+                        Category.Health => TextKeys.ConsequenceFullHealth,
+                        Category.Security => TextKeys.ConsequenceFullSecurity,
+                        _ => TextKeys.ConsequenceFull,
+                    };
+                case ProblemId.NearlyFull:
+                case ProblemId.FillingSoon:
+                case ProblemId.GettingFull:
+                    return TextKeys.ConsequenceFillingSoon;
+                case ProblemId.FewWorkers:
+                    return TextKeys.ConsequenceFewWorkers;
+                case ProblemId.NoWorkers:
+                    return TextKeys.ConsequenceNoWorkers;
+                case ProblemId.NetworkOverloaded:
+                    return category == Category.Waste ? null : TextKeys.ConsequenceNetwork;
+                case ProblemId.Expenses:
+                case ProblemId.NetworkExpenses:
+                    return TextKeys.ConsequenceExpenses;
+                case ProblemId.BusFleetShort:
+                    return TextKeys.ConsequenceBusFleetShort;
+                default:
+                    return null;
+            }
+        }
+
         /// <summary>Key of a category name, e.g. cityadvisor.category.education.</summary>
         public static string CategoryName(Category category)
         {

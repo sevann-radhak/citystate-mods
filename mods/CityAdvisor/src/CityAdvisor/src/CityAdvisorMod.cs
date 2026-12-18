@@ -507,7 +507,7 @@ namespace CityAdvisor.src
             // The vehicles of the map are copied here, the only moment the traffic jobs do not write them (CodeMods.md, Traffic).
             SGModAPI.TrafficUpdated += () => fleetReader.CopyAgents();
             // A new month: one history sample per building at the next scan.
-            SGModAPI.MonthStarted += () => { monthDue = true; dirty = true; };
+            SGModAPI.MonthStarted += () => { monthDue = true; dirty = true; CityAdvisor.src.Game.CityOverviewReader.BalanceConfirmed = true; };
             // Escape: the mod clears its selection first; the game opens its menu only when the mod used nothing.
             SGModAPI.EscapeHandlers.Add(() => Instance != null && Instance.ConsumeEscape());
         }
@@ -523,6 +523,7 @@ namespace CityAdvisor.src
             busy = false;
             uiHidden = false;
             monthDue = false;
+            CityAdvisor.src.Game.CityOverviewReader.BalanceConfirmed = false;   // 1.3.0: provisional until the first new month
             // Trend arrows: Unicode when the game font has the glyphs (fallbacks included), plain signs otherwise.
             insight.Arrows = GameServices.HasArrowGlyphs() ? InsightTexts.ArrowSet.Unicode : InsightTexts.ArrowSet.Ascii;
             ApplyLanguage();
@@ -1210,7 +1211,11 @@ namespace CityAdvisor.src
                 + ", alloc " + (allocated / 1048576d).ToString("0.0", inv) + " MB"
                 + ", lots " + lots + ", buildings " + report.Buildings.Count + ", population " + lastPopulation
                 + ", at risk " + report.Health.Homes.Count + ", advice " + advice.Count + ", lines " + transitLines.Count
-                + ", on screen " + onScreen + ", fps " + fps.ToString("0", inv));
+                + ", on screen " + onScreen + ", fps " + fps.ToString("0", inv)
+                // 1.3.0 check: the monthly balance the cards use (report) and the one the game holds now (Budget.monthlyCashFlow,
+                // set at load, at each month and by the budget panel; the bar of the game shows it only after a load or a spend).
+                + ", balance report " + (report.Overview?.Finance != null ? report.Overview.Finance.MonthlyCashFlow.ToString("0", inv) : "-")
+                + " game " + (Budget._ != null ? Budget._.monthlyCashFlow.ToString("0", inv) : "-"));
         }
 
         /// <summary>A developer log line: written only with "diagnostics": true in settings.json.</summary>
@@ -1562,7 +1567,7 @@ namespace CityAdvisor.src
 
         bool IPanelHost.IsNewChipVisible(string id)
         {
-            return WhatsNew.ChipVisible(id, settings.seenNew, settings.newCityLoads);
+            return WhatsNew.ChipShown(id, settings.seenNew, settings.newCityLoads);
         }
 
         void IPanelHost.DismissNewChip(string id)
@@ -1806,7 +1811,7 @@ namespace CityAdvisor.src
                 {
                     Theme = () => settings.theme,
                     SetTheme = SetTheme,
-                    ThemeChipVisible = () => WhatsNew.ChipVisible(WhatsNew.ChipTheme, settings.seenNew, settings.newCityLoads),
+                    ThemeChipVisible = () => WhatsNew.ChipShown(WhatsNew.ChipTheme, settings.seenNew, settings.newCityLoads),
                     DismissThemeChip = () => ((IPanelHost)this).DismissNewChip(WhatsNew.ChipTheme),
                 });
         }
@@ -2883,7 +2888,8 @@ namespace CityAdvisor.src
                 return;
             }
 
-            string line = "Expenses check: mod " + mod + ", game " + game;
+            string line = "Expenses check: mod " + mod + ", game " + game
+                + (city.GameAlerts == null || city.GameAlerts.Sum() <= 0 ? " (game alerts 0: not ready, no compare)" : string.Empty);
             if (line != lastExpensesLine)
             {
                 lastExpensesLine = line;
@@ -2996,7 +3002,8 @@ namespace CityAdvisor.src
             string line = "Crime: at risk " + crime.AtRiskCount + " (below 20: " + crime.AlertCount + ", game alerts " + game + "), zones "
                 + crime.Zones.Count + ", lots read " + (city.Crime?.Count ?? 0) + ", school quality gap mod vs game "
                 + (diagScans < 2 ? "skipped (first scan after the load)"
-                    : reader.SchoolQualityGap.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture) + (reader.SchoolQualityGap >= 1f ? " (CHECK THE FORMULA)" : string.Empty));
+                    : reader.SchoolQualityGap.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture) + (reader.SchoolQualityGap >= 1f ? " (CHECK THE FORMULA)" : string.Empty))
+                + ", switch on police:" + CityAdvisor.src.Core.Outcomes.CrimeOutlook.SwitchOnTrace;
             if (line != lastCrimeLine)
             {
                 lastCrimeLine = line;
@@ -3454,7 +3461,8 @@ namespace CityAdvisor.src
             // The 400 m rings follow the markers (F6): hidden when the markers are off.
             if (settings.showRings && settings.showMarkers)
             {
-                var shown = report.Buildings.Where(b => b.Snapshot.IsBuilt && b.IsOpen
+                // 1.3.0: switched-off buildings get their ring too (where they would serve once switched on).
+                var shown = report.Buildings.Where(b => b.Snapshot.IsBuilt && !b.Snapshot.IsConstructing
                     && b.Snapshot.Service.HasValue && view.PassesBuilding(b)).ToList();
                 overlay.ShowRings(shown);
                 if (shown.Count != ringsLogged)
@@ -3656,7 +3664,8 @@ namespace CityAdvisor.src
             }
 
             string status = fleet != null ? texts.Title(fleet) : texts.Status(d);
-            string cause = fleet != null ? texts.Cause(fleet) : texts.Cause(d);
+            // "Switched off" needs no cause: "Switched off: Switched off in the inspector." said it twice. The fix names the button.
+            string cause = fleet != null ? texts.Cause(fleet) : d.Problem == ProblemId.SwitchedOff ? string.Empty : texts.Cause(d);
             string what = string.IsNullOrEmpty(cause) ? status : status + ": " + cause;
             string fix = fleet != null ? texts.Fix(fleet) : texts.Fix(d);
             return string.IsNullOrEmpty(fix)

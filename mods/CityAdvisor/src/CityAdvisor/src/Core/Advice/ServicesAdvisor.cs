@@ -71,8 +71,272 @@ namespace CityAdvisor.src.Core.Advising
             }
             result.AddRange(CrimeAdvice(city, PlannedServices(result)));
             result.AddRange(GameAlertAdvice(city.Report.GameAlerts, result, city.State?.Contract));
+            for (int i = 0; i < result.Count; i++)
+            {
+                result[i] = WithSwitchOn(result[i], city);
+            }
+            result.AddRange(BudgetLowerAdvice(city, result));
             return result;
         }
+
+        /// <summary>
+        /// Buildings of the service that are off (1.3.0): a card that asks for a new building, a crime card or the bus fleet
+        /// card gets a first step "switch on the N buildings that are off", with their monthly cost when on. To switch on
+        /// costs no price, so it comes before any build. Cards are unchanged when no building of the service is off.
+        /// </summary>
+        public static Advice WithSwitchOn(Advice card, CitySnapshot city)
+        {
+            if (card == null || city?.Report?.Buildings == null)
+            {
+                return card;
+            }
+
+            if (card.Group?.Problem is ProblemId.BusFleetShort or ProblemId.BusFleetTight)
+            {
+                int depots = city.Report.Buildings.Count(b => b.Snapshot.IsFleet && IsOff(b));
+                return depots > 0 ? WithFirst(card, new TextRef(TextKeys.SwitchOnDepots, depots)) : card;
+            }
+
+            if (card.Id != null && card.Id.StartsWith("crime|", StringComparison.Ordinal))
+            {
+                return card;   // 1.3.0: the crime model has its own "switch on" step with its real cut (CrimeAction.SwitchOnPolice)
+            }
+
+            CoverageService? service = card.Id == HealthId ? CoverageService.Hospital
+                : card.Plan != null ? card.Service
+                : null;
+            if (!service.HasValue)
+            {
+                return card;
+            }
+
+            (int all, _) = SwitchedOff(city, service.Value);
+            if (all == 0)
+            {
+                return card;
+            }
+
+            // Health (1.3.0): only the hospitals that are off within reach (400 m) of the homes at risk. One at a time: the
+            // one with the most homes for each ₼ first, with its own cost; the others after it, while the balance allows.
+            // They serve those homes; a new hospital (the plan) is only for the homes far from them, so the two are not
+            // compared: both steps stay.
+            if (card.Id == HealthId && HospitalOrder(city, PlacesOf(card)) is { Count: > 0 } order)
+            {
+                var best = order[0];
+                List<TextRef> steps = new() { new TextRef(TextKeys.SwitchOnOneHospital, best.Building, best.Homes, new MoneyArg(best.Monthly)) };
+                if (order.Count > 1)
+                {
+                    steps.Add(new TextRef(NegativeNow(city) ? TextKeys.SwitchOnMoreHospitalsNegative : TextKeys.SwitchOnMoreHospitals, order.Count - 1, order.Skip(1).Sum(o => o.Homes),
+                        new MoneyArg(order.Skip(1).Sum(o => o.Monthly))));
+                }
+                if (card.FixFirst != null)
+                {
+                    steps.AddRange(card.FixFirst);
+                }
+                return WithNegative(card with { FixFirst = steps, FirstMonthly = best.Monthly }, city, best.Monthly);
+            }
+
+            // Only the ones near the card's places when there are some: the others do not help here. One at a time (1.3.0):
+            // the one that reaches the most places for each ₼ first (without places: the most capacity for each ₼).
+            var offOrder = OffOrder(city, service.Value, PlacesOf(card), NearSwitchOn);
+            if (offOrder.Count == 0)
+            {
+                offOrder = OffOrder(city, service.Value, Array.Empty<MapTarget>(), NearSwitchOn);
+            }
+            int count = offOrder.Count;
+            float monthly = offOrder.Sum(o => o.Monthly);
+
+            // Switch on or build (1.3.0): a building that is off where a new one is planned gives at least the same; the cheaper
+            // one over a year comes first. A plan the city cannot pay never wins.
+            double switchYear = YearCost(0.0, monthly);
+            bool canBuild = card.Plan != null && card.Plan.Payment?.Verdict != PayVerdict.CannotPay;
+            double buildYear = card.Plan == null ? double.MaxValue : YearCost(card.Plan.Payment?.Price ?? 0.0, card.Plan.Building.MonthlyCost);
+            if (canBuild && switchYear > buildYear)
+            {
+                TextRef later = new(TextKeys.SwitchOnLater, count, service.Value, new MoneyArg(monthly), new MoneyArg((float)buildYear));
+                return card with { FixAfter = new List<TextRef> { later } };
+            }
+
+            if (monthly <= 0f)
+            {
+                return WithFirst(card, new TextRef(TextKeys.SwitchOnFirstNoCost, count, service.Value)) with { FirstMonthly = 0f };
+            }
+
+            var top = offOrder[0];
+            List<TextRef> oneByOne = new() { new TextRef(TextKeys.SwitchOnOne, top.Building, new MoneyArg(top.Monthly)) };
+            if (count > 1)
+            {
+                oneByOne.Add(new TextRef(NegativeNow(city) ? TextKeys.SwitchOnMoreNegative : TextKeys.SwitchOnMore, count - 1, service.Value, new MoneyArg(monthly - top.Monthly)));
+            }
+            if (card.FixFirst != null)
+            {
+                oneByOne.AddRange(card.FixFirst);
+            }
+            return WithNegative(card with { FixFirst = oneByOne, FirstMonthly = top.Monthly }, city, top.Monthly);
+        }
+
+        /// <summary>1.3.0: the monthly balance is already negative: the other buildings wait until it is positive again.</summary>
+        public static bool NegativeNow(CitySnapshot city) => city.State?.MonthlyCashFlow is float flow && flow < 0f;
+
+        /// <summary>1.3.0: from a load until the first new month the game has not confirmed the balance: no balance numbers then.</summary>
+        public static bool BalanceProvisional(CitySnapshot city) => city.State?.Overview?.Finance?.Provisional == true;
+
+        /// <summary>When switching on makes the monthly balance negative, the second step says so.</summary>
+        private static Advice WithNegative(Advice result, CitySnapshot city, float monthly)
+        {
+            float? flow = city.State?.MonthlyCashFlow;
+            if (flow.HasValue && !BalanceProvisional(city) && monthly > 0f && flow.Value - monthly < 0f)
+            {
+                List<TextRef> steps = result.FixFirst.ToList();
+                steps.Insert(1, new TextRef(TextKeys.SwitchOnNegative, new MoneyArg(flow.Value), new MoneyArg(flow.Value - monthly)));
+                result = result with { FixFirst = steps };
+            }
+            return result;
+        }
+
+        /// <summary>All the hospitals of <see cref="HospitalOrder"/>: count, monthly cost when on, homes reached.</summary>
+        public static (int Count, float Monthly, int Homes) HospitalsToSwitchOn(CitySnapshot city, IReadOnlyList<MapTarget> homes)
+        {
+            var order = HospitalOrder(city, homes);
+            return (order.Count, order.Sum(o => o.Monthly), order.Sum(o => o.Homes));
+        }
+
+        /// <summary>
+        /// The hospitals that are off within <see cref="NearHospital"/> of the homes (1.3.0), one at a time: each time the one
+        /// with the most homes not yet reached for each ₼ a month, until no other one adds a home. Each with the new homes
+        /// it reaches and its monthly cost when on.
+        /// </summary>
+        public static List<(BuildingReport Building, int Homes, float Monthly)> HospitalOrder(CitySnapshot city, IReadOnlyList<MapTarget> homes) =>
+            homes == null || homes.Count == 0 ? new() : OffOrder(city, CoverageService.Hospital, homes, NearHospital);
+
+        /// <summary>
+        /// The buildings of the service that are off (1.3.0), one at a time, best first. With places: those within the radius of
+        /// a place, each time the one with the most places not yet reached for each ₼ a month, until no other one adds a place.
+        /// Without places: all of them, the most capacity for each ₼ first. Each with the places it adds and its monthly cost.
+        /// </summary>
+        public static List<(BuildingReport Building, int Homes, float Monthly)> OffOrder(CitySnapshot city, CoverageService service,
+            IReadOnlyList<MapTarget> homes, float radius)
+        {
+            List<(BuildingReport Building, int Homes, float Monthly)> result = new();
+            if (city?.Report?.Buildings == null)
+            {
+                return result;
+            }
+            ServiceNumbers numbers = null;
+            _ = city.Services?.TryGetValue(service, out numbers);
+            float CostOf(BuildingReport b) => numbers == null ? 0f : BuildingAdvisor.SwitchOnCost(b.Snapshot.Jobs, b.Snapshot.BuildingBudget, numbers);
+            IEnumerable<BuildingReport> offAll = city.Report.Buildings.Where(b => b.Snapshot.Service == service && !b.Snapshot.IsFleet && IsOff(b));
+            if (homes == null || homes.Count == 0)
+            {
+                return offAll
+                    .Select(b => (b, Cost: CostOf(b), Places: Math.Max(b.Snapshot.Capacity, Math.Max(b.Snapshot.ExpectedCapacity, b.Snapshot.BlockCapacity))))
+                    .OrderByDescending(x => x.Places / Math.Max(1f, x.Cost))
+                    .Select(x => (x.b, 0, x.Cost))
+                    .ToList();
+            }
+            float r2 = radius * radius;
+            List<(BuildingReport B, List<int> Reach)> off = offAll
+                .Select(b => (b, Enumerable.Range(0, homes.Count)
+                    .Where(i => ((homes[i].X - b.Snapshot.X) * (homes[i].X - b.Snapshot.X)) + ((homes[i].Z - b.Snapshot.Z) * (homes[i].Z - b.Snapshot.Z)) <= r2)
+                    .ToList()))
+                .Where(x => x.Item2.Count > 0)
+                .ToList();
+            HashSet<int> reached = new();
+            while (off.Count > 0)
+            {
+                var best = off
+                    .Select(x => (x.B, x.Reach, New: x.Reach.Count(i => !reached.Contains(i)), Cost: CostOf(x.B)))
+                    .OrderByDescending(x => x.New / Math.Max(1f, x.Cost))
+                    .ThenByDescending(x => x.New)
+                    .First();
+                if (best.New == 0)
+                {
+                    break;
+                }
+                reached.UnionWith(best.Reach);
+                off.RemoveAll(x => x.B == best.B);
+                result.Add((best.B, best.New, best.Cost));
+            }
+            return result;
+        }
+
+        /// <summary>The crime cause when police stations are built but none is on: "N police stations switched off". Null otherwise.</summary>
+        public static TextRef PoliceOffWhy(CitySnapshot city)
+        {
+            int off = SwitchedOff(city, CoverageService.Police).Count;
+            bool anyOn = city.Report.Buildings.Any(b => b.Snapshot.Service == CoverageService.Police && b.Snapshot.IsBuilt && b.Snapshot.IsOpen);
+            return off > 0 && !anyOn ? new TextRef(TextKeys.CrimeWhyPoliceOff, off) : null;
+        }
+
+        /// <summary>A building that is off this close (m) to a place of the card helps there.</summary>
+        public const float NearSwitchOn = 600f;
+
+        private static IReadOnlyList<MapTarget> PlacesOf(Advice card) =>
+            card.Places != null && card.Places.Count > 0 ? card.Places
+            : card.Target != null ? new[] { card.Target }
+            : Array.Empty<MapTarget>();
+
+        /// <summary>
+        /// 1.3.0: a "line needs more buses" card says first to switch on the bus depots that are off; without a depot no bus runs,
+        /// so "add buses" comes after. Other cards are unchanged.
+        /// </summary>
+        public static IReadOnlyList<Advice> WithDepotsFirst(IReadOnlyList<Advice> cards, CityReport report)
+        {
+            int depots = report?.Buildings?.Count(b => b.Snapshot.IsFleet && IsOff(b)) ?? 0;
+            if (depots == 0 || cards == null)
+            {
+                return cards;
+            }
+            // Only the first line card says it (the fleet card says it too); the others keep their own fix.
+            bool said = false;
+            return cards.Select(c =>
+            {
+                if (said || c.Id == null || !c.Id.StartsWith("transit|", StringComparison.Ordinal) || !c.Id.EndsWith("|short", StringComparison.Ordinal))
+                {
+                    return c;
+                }
+                said = true;
+                return WithFirst(c, new TextRef(TextKeys.SwitchOnDepots, depots));
+            }).ToList();
+        }
+
+        /// <summary>The card with this step first, before the steps it already has.</summary>
+        private static Advice WithFirst(Advice card, TextRef step)
+        {
+            List<TextRef> steps = new() { step };
+            if (card.FixFirst != null)
+            {
+                steps.AddRange(card.FixFirst);
+            }
+            return card with { FixFirst = steps };
+        }
+
+        /// <summary>The built buildings of the service that are off, and their monthly cost when they are on (0 when unknown).</summary>
+        public static (int Count, float Monthly) SwitchedOff(CitySnapshot city, CoverageService service, IReadOnlyList<MapTarget> near = null)
+        {
+            float near2 = NearSwitchOn * NearSwitchOn;
+            int count = 0;
+            double monthly = 0.0;
+            ServiceNumbers numbers = null;
+            _ = city.Services?.TryGetValue(service, out numbers);
+            foreach (BuildingReport b in city.Report.Buildings)
+            {
+                if (b.Snapshot.Service == service && !b.Snapshot.IsFleet && IsOff(b)
+                    && (near == null || near.Count == 0 || near.Any(p => ((p.X - b.Snapshot.X) * (p.X - b.Snapshot.X)) + ((p.Z - b.Snapshot.Z) * (p.Z - b.Snapshot.Z)) <= near2)))
+                {
+                    count++;
+                    if (numbers != null)
+                    {
+                        monthly += BuildingAdvisor.SwitchOnCost(b.Snapshot.Jobs, b.Snapshot.BuildingBudget, numbers);
+                    }
+                }
+            }
+            return (count, (float)monthly);
+        }
+
+        private const string HealthId = "outcomes|health";
+
+        private static bool IsOff(BuildingReport b) => b.Snapshot.IsBuilt && !b.Snapshot.IsConstructing && !b.Snapshot.IsOpen;
 
         /// <summary>
         /// The relief plan of a group of full buildings (ReliefPlanner): when one of them is at its maximum size, the card
@@ -260,7 +524,11 @@ namespace CityAdvisor.src.Core.Advising
                     }
                 }
 
-                List<StepLine> lines = steps.Select(s => new StepLine(CrimeStepText(s, city), new TextRef(CrimeKeys.Cut, Rounding.Whole(s.Cut * 100f)))).ToList();
+                steps = OrderByValue(steps, s => CrimeStepCost(s, city, plan), s => ServiceOf(s.Action) != null && plan?.Payment?.Verdict == PayVerdict.CannotPay);
+                // 1.3.0: "first this station, then the others" has its % inside, after the first station: the % is for that one only.
+                List<StepLine> lines = steps.Select(s => CrimeStepText(s, city) is TextRef text && (text.Key == CrimeKeys.StepSwitchOnPoliceOneMore || text.Key == CrimeKeys.StepSwitchOnPoliceOneMoreNegative)
+                    ? new StepLine(text)
+                    : new StepLine(CrimeStepText(s, city), new TextRef(CrimeKeys.Cut, Rounding.Whole(s.Cut * 100f)))).ToList();
                 if (lines.Count == 0)
                 {
                     lines.Add(new StepLine(new TextRef(CrimeKeys.StepNone)));
@@ -284,9 +552,16 @@ namespace CityAdvisor.src.Core.Advising
                         : new MapTarget(top.X, top.Y, top.Z);
                 string title = rest ? CrimeKeys.TitleMany : HealthKeys.Counted(CrimeKeys.Title, members.Count);
                 CrimeAction? first = steps.Count > 0 ? steps[0].Action : null;
-                TextRef why = first == CrimeAction.Wait
+                List<TextRef> after = null;
+                float? flow = city.State?.MonthlyCashFlow;
+                if (first == CrimeAction.SwitchOnPolice && flow.HasValue && !BalanceProvisional(city) && SwitchOnMonthly(steps[0], city) is float on && on > 0f && flow.Value - on < 0f)
+                {
+                    after = new List<TextRef> { new TextRef(TextKeys.SwitchOnNegative, new MoneyArg(flow.Value), new MoneyArg(flow.Value - on)) };
+                }
+                TextRef why = PoliceOffWhy(city)   // 1.3.0: not "overloaded" when every station is off
+                    ?? (first == CrimeAction.Wait
                     ? new TextRef(CrimeKeys.WhyNewHomes, steps[0].Args[0])
-                    : new TextRef(CrimeKeys.Why(first));
+                    : new TextRef(CrimeKeys.Why(first)));
 
                 cards.Add(new Advice
                 {
@@ -297,6 +572,7 @@ namespace CityAdvisor.src.Core.Advising
                     CauseKey = CrimeKeys.Cause,
                     FixKey = CrimeKeys.Fix,
                     NoteKey = note is string ? null : CrimeKeys.Note,
+                    ConsequenceKey = TextKeys.ConsequenceCrime,
                     Args = new object[]
                     {
                         members.Count, Rounding.Whole(zone.MinSecurity), why, new NumberedSteps(lines), string.Empty,   // {4} was the final security: not given (the formula is not checked yet)
@@ -310,6 +586,7 @@ namespace CityAdvisor.src.Core.Advising
                     Places = members.Select(m => new MapTarget(m.X, m.Y, m.Z)).ToList(),
                     PlaceLevels = members.Select(m => m.Security < CrimeMath.AlertSecurity ? Severity.Warning : Severity.Watch).ToList(),
                     Plan = plan,
+                    FixAfter = after,
                     CityGoal = steps.Any(s => s.Action == CrimeAction.MiddleClass)
                         && city.State.Overview?.Milestones?.Goals.Any(g => !g.Met && g.LabelKey == MiddleGoal) == true ? MiddleGoal : null,
                 });
@@ -319,6 +596,82 @@ namespace CityAdvisor.src.Core.Advising
                 }
             }
             return cards;
+        }
+
+        /// <summary>
+        /// Improve or build (1.3.0): the steps that cost money change places among themselves by crime cut for each ₼ (price + one
+        /// year). Free steps and steps of unknown cost keep their place. A step the city cannot pay goes after the others. At the
+        /// same value a step on an existing building comes first when it cuts at least half of the new building's cut.
+        /// </summary>
+        public static List<CrimeStep> OrderByValue(IReadOnlyList<CrimeStep> steps, Func<CrimeStep, double?> yearCost, Func<CrimeStep, bool> cannotPay)
+        {
+            List<int> slots = new();
+            for (int i = 0; i < steps.Count; i++)
+            {
+                if (yearCost(steps[i]) is double c && c > 1.0)
+                {
+                    slots.Add(i);
+                }
+            }
+
+            float newCut = steps.Where(s => ServiceOf(s.Action) != null).Select(s => s.Cut).DefaultIfEmpty(0f).Max();
+            List<CrimeStep> costed = slots.Select(i => steps[i])
+                .OrderBy(s => cannotPay(s))
+                .ThenByDescending(s => Math.Round(Value(s.Cut, yearCost(s).Value), 9))
+                .ThenByDescending(s => ServiceOf(s.Action) == null && s.Cut >= newCut * CrimeOutlook.ExistingShare)
+                .ThenByDescending(s => s.Cut)
+                .ToList();
+            List<CrimeStep> result = steps.ToList();
+            for (int k = 0; k < slots.Count; k++)
+            {
+                result[slots[k]] = costed[k];
+            }
+            return result;
+        }
+
+        /// <summary>The year cost of a crime step: a budget raise for 12 months, or the new building's price plus 12 months. Null when free or unknown.</summary>
+        private static double? CrimeStepCost(CrimeStep step, CitySnapshot city, AdvicePlan plan)
+        {
+            if (ServiceOf(step.Action) != null)
+            {
+                return plan == null ? null : YearCost(plan.Payment?.Price ?? 0.0, plan.Building.MonthlyCost);
+            }
+            if (step.Action is CrimeAction.SchoolBudget or CrimeAction.PoliceBudget or CrimeAction.UniversityBudget && BuildingOf(city, step.TargetLot) is BuildingReport b)
+            {
+                return YearCost(0.0, BudgetRaise(b.Snapshot));
+            }
+            if (step.Action == CrimeAction.EducationFunding)
+            {
+                return YearCost(0.0, EducationFundingRaise(city));
+            }
+            if (step.Action == CrimeAction.SwitchOnPolice)
+            {
+                return YearCost(0.0, SwitchOnMonthly(step, city));
+            }
+            if (step.Action == CrimeAction.PoliceFunding)
+            {
+                return YearCost(0.0, FundingRaise(city, CoverageService.Police));
+            }
+            return null;
+        }
+
+        /// <summary>The monthly cost of the stations a "switch on" crime step names (Args[1]: their lots). 0 when unknown.</summary>
+        public static float SwitchOnMonthly(CrimeStep step, CitySnapshot city)
+        {
+            if (step.Args.Count < 2 || step.Args[1] is not int[] lots || city.Services == null
+                || !city.Services.TryGetValue(CoverageService.Police, out ServiceNumbers numbers))
+            {
+                return 0f;
+            }
+            double sum = 0.0;
+            foreach (int lot in lots)
+            {
+                if (BuildingOf(city, lot) is BuildingReport b)
+                {
+                    sum += BuildingAdvisor.SwitchOnCost(b.Snapshot.Jobs, b.Snapshot.BuildingBudget, numbers);
+                }
+            }
+            return (float)sum;
         }
 
         /// <summary>The service whose new building a step asks for. Null for the other steps.</summary>
@@ -339,13 +692,34 @@ namespace CityAdvisor.src.Core.Advising
         private static TextRef CrimeStepText(CrimeStep step, CitySnapshot city)
         {
             object Name(CoverageService fallback) => BuildingOf(city, step.TargetLot) is BuildingReport b ? b : fallback;
+            if (step.Action == CrimeAction.SwitchOnPolice)
+            {
+                // 1.3.0: one station first, named, with its own cost; the others that are off near here after it.
+                if (step.Args[0] is int one && one == 1 && BuildingOf(city, step.TargetLot) is BuildingReport station)
+                {
+                    int others = step.Args.Count > 2 && step.Args[2] is int o ? o : 0;
+                    return others > 0
+                        ? new TextRef(NegativeNow(city) ? CrimeKeys.StepSwitchOnPoliceOneMoreNegative : CrimeKeys.StepSwitchOnPoliceOneMore, station, new MoneyArg(SwitchOnMonthly(step, city)), others, Rounding.Whole(step.Cut * 100f))
+                        : new TextRef(CrimeKeys.StepSwitchOnPoliceOne, station, new MoneyArg(SwitchOnMonthly(step, city)));
+                }
+                return new TextRef(CrimeKeys.Step(step.Action), step.Args[0], new MoneyArg(SwitchOnMonthly(step, city)));
+            }
+            if (step.Action is CrimeAction.PoliceFunding or CrimeAction.EducationFunding)
+            {
+                float raise = step.Action == CrimeAction.PoliceFunding ? FundingRaise(city, CoverageService.Police) : EducationFundingRaise(city);
+                return raise > 0f
+                    ? new TextRef(CrimeKeys.StepWithCost(step.Action), step.Args[0], new MoneyArg(raise))
+                    : new TextRef(CrimeKeys.Step(step.Action), step.Args[0]);
+            }
+
             object[] args = step.Action switch
             {
                 CrimeAction.SchoolRoom or CrimeAction.SchoolBudget => new[] { Name(CoverageService.Elementary), step.Args[0] },
+                CrimeAction.UniversityBudget => new[] { Name(CoverageService.University), step.Args[0] },
                 CrimeAction.PoliceBudget or CrimeAction.PoliceRoom => new[] { Name(CoverageService.Police), step.Args[0] },
                 _ => step.Args.ToArray(),
             };
-            if (step.Action is CrimeAction.SchoolBudget or CrimeAction.PoliceBudget && BuildingOf(city, step.TargetLot) is BuildingReport target
+            if (step.Action is CrimeAction.SchoolBudget or CrimeAction.PoliceBudget or CrimeAction.UniversityBudget && BuildingOf(city, step.TargetLot) is BuildingReport target
                 && step.Args.Count > 0 && step.Args[0] is int budget && budget > 0 && budget < 100)
             {
                 // The monthly cost of the building grows with its budget: from B to 100 % it adds cost x (100 - B) / B (LotData.GetServiceCost).
@@ -371,7 +745,7 @@ namespace CityAdvisor.src.Core.Advising
 
             List<LotNeedSnapshot> lots = LotsNearMembers(city.Report.LotNeeds, service, members);
             List<(float X, float Y, float Z)> existing = BuiltPlaces(city, service);
-            if (!SitePlanner.TryPlan(lots, service, existing, out SitePlan site, _ => true))
+            if (!SitePlanner.TryPlan(lots, service, existing, out SitePlan site, _ => true) || AddsLittle(city, service, site))
             {
                 return null;
             }
@@ -480,22 +854,85 @@ namespace CityAdvisor.src.Core.Advising
             int limitPopulation = watch ? population + HomeHealth.GrowthResidents : population;
             float limit = HomeHealth.Limit(limitPopulation) ?? HomeHealth.MinLimit;
             HealthCause main = outlook.Causes.Count > 0 ? outlook.Causes[0].Cause : HealthCause.WeakHospital;
+            // "No hospital" while hospitals are off: say they are off (1.3.0).
+            int hospitalsOff = SwitchedOff(city, CoverageService.Hospital).Count;
             List<TextRef> causes = outlook.Causes.Take(2)
-                .Select(c => new TextRef(HealthKeys.Part(c.Cause), c.Points))
+                .Select(c => c.Cause == HealthCause.NoHospital && hospitalsOff > 0
+                    ? new TextRef(TextKeys.HealthPartHospitalsOff, c.Points, hospitalsOff)
+                    : new TextRef(HealthKeys.Part(c.Cause), c.Points))
                 .ToList();
             int full = outlook.AtFullPopulation ?? 0;
             string level = outlook.Level == Severity.Critical ? "critical" : outlook.Level == Severity.Warning ? "warning" : "watch";
 
+            // Improve or build (1.3.0): both options are compared by homes helped for each ₼ (price + one year of monthly cost).
+            // The better one comes first; a new hospital the city cannot pay never wins.
+            bool build = main is HealthCause.NoHospital or HealthCause.LongTrip;
+            // Use what exists first (1.3.0): the homes within reach of a hospital that is off are served by switching it on.
+            // A new hospital is planned only for the other homes.
+            List<HomeAtRisk> farFromOff = worst.Where(h => !IdleNear(city, CoverageService.Hospital, h.Home.X, h.Home.Z)).ToList();
+            bool offServes = farFromOff.Count < worst.Count;
+            AdvicePlan newHospital = build && !hospitalPlanned && farFromOff.Count > 0 ? HospitalPlan(city, farFromOff) : null;
+            List<TextRef> first = null;
+            float? improveMonthly = null;
+            if (build && HospitalToImprove(city, worst) is (BuildingReport near, int nearHomes) && nearHomes > 0)
+            {
+                double improveCost = YearCost(0.0, BudgetRaise(near.Snapshot));
+                double newCost = newHospital == null ? 0.0 : YearCost(newHospital.Payment?.Price ?? 0.0, newHospital.Building.MonthlyCost);
+                bool canBuild = newHospital != null && newHospital.Payment?.Verdict != PayVerdict.CannotPay;
+                if (!canBuild || Value(nearHomes, improveCost) >= Value(worst.Count, newCost))
+                {
+                    improveMonthly = BudgetRaise(near.Snapshot);
+                    first = new List<TextRef>
+                    {
+                        new TextRef(TextKeys.HealthFixImproveNear, near, Rounding.Whole(near.Snapshot.BuildingBudget),
+                            Rounding.Whole(near.Snapshot.Workers), Rounding.Whole(near.Snapshot.Jobs)),
+                    };
+                    if (newHospital != null)
+                    {
+                        first.Add(new TextRef(TextKeys.HealthFixImproveWhy, new MoneyArg((float)improveCost), nearHomes,
+                            new MoneyArg((float)newCost), worst.Count));
+                    }
+                }
+            }
+
+            // Health funding (1.3.0): compared by homes helped for each ₼ with the other first step and with the new hospital.
+            if (HealthFunding(city, worst) is (int fundHomes, int funding, float fundMonthly))
+            {
+                double fundCost = YearCost(0.0, fundMonthly);
+                double newCost = newHospital == null ? 0.0 : YearCost(newHospital.Payment?.Price ?? 0.0, newHospital.Building.MonthlyCost);
+                bool canBuild = newHospital != null && newHospital.Payment?.Verdict != PayVerdict.CannotPay;
+                if (!canBuild || Value(fundHomes, fundCost) >= Value(worst.Count, newCost))
+                {
+                    var line = new TextRef(TextKeys.HealthFixFunding, funding, new MoneyArg(fundMonthly), fundHomes);
+                    double improveValue = first != null && improveMonthly.HasValue && HospitalToImprove(city, worst) is (BuildingReport _, int h)
+                        ? Value(h, YearCost(0.0, improveMonthly.Value)) : -1.0;
+                    first ??= new List<TextRef>();
+                    if (Value(fundHomes, fundCost) > improveValue)
+                    {
+                        first.Insert(0, line);
+                        improveMonthly = fundMonthly;
+                    }
+                    else
+                    {
+                        first.Add(line);
+                    }
+                }
+            }
+
             return new Advice
             {
-                Id = "outcomes|health",
+                Id = HealthId,
                 Domain = AdviceDomain.Services,
                 Severity = outlook.Level,
                 TitleKey = HealthKeys.Title(level, worst.Count),
                 CauseKey = watch ? HealthKeys.CauseWatch : HealthKeys.Cause,
-                FixKey = HealthKeys.Fix(main),
+                FixKey = build && offServes ? (newHospital == null ? TextKeys.HealthFixSwitchOnFirst : TextKeys.HealthFixSwitchOnThenBuild)
+                    : HealthKeys.Fix(main),
                 NoteKey = full > 0 ? HealthKeys.Counted(HealthKeys.Forecast, full) : null,
+                ConsequenceKey = TextKeys.ConsequenceHealth,
                 Args = new object[] { worst.Count, Rounding.Whole(limit), causes, full, limitPopulation },
+                FixFirst = first,
+                FirstMonthly = improveMonthly,
                 Category = Category.Health,
                 Service = CoverageService.Hospital,
                 Impact = ImpactRules.Of(Category.Health),
@@ -503,9 +940,177 @@ namespace CityAdvisor.src.Core.Advising
                 Target = Centre(worst),
                 Places = worst.Select(h => new MapTarget(h.Home.X, h.Home.Y, h.Home.Z)).ToList(),
                 PlaceLevels = worst.Select(h => h.Level).ToList(),
-                Plan = main is HealthCause.NoHospital or HealthCause.LongTrip && !hospitalPlanned ? HospitalPlan(city, worst) : null,
+                Plan = newHospital,
             };
         }
+
+        /// <summary>Use what exists first (1.3.0): a new building must bring the homes at least this much closer (m) ...</summary>
+        public const float SmallGainMetres = 50f;
+
+        /// <summary>... or this share of the distance now, the larger of the two.</summary>
+        public const float SmallGainShare = 0.1f;
+
+        /// <summary>True when the new building brings the homes closer by less than 50 m or 10 % of the distance now.</summary>
+        public static bool SmallGain(float before, float after) =>
+            before > 0f && before - after < Math.Max(SmallGainMetres, SmallGainShare * before);
+
+        /// <summary>
+        /// A building of the service that is off, without staff or not finished, within <see cref="NearHospital"/> (400 m, the
+        /// game's service reach) of the point. Switching it on, staffing or finishing it comes before a new one.
+        /// </summary>
+        public static bool IdleNear(CitySnapshot city, CoverageService service, float x, float z)
+        {
+            float r2 = NearHospital * NearHospital;
+            return city.Report.Buildings.Any(b => b.Snapshot.Service == service && !b.Snapshot.IsFleet
+                && (!b.Snapshot.IsOpen || b.Snapshot.IsConstructing || (b.Snapshot.Jobs > 0f && b.Snapshot.Workers <= 0f))
+                && ((b.Snapshot.X - x) * (b.Snapshot.X - x)) + ((b.Snapshot.Z - z) * (b.Snapshot.Z - z)) <= r2);
+        }
+
+        /// <summary>A new building at the site adds little: an idle one of the service is near it and the homes come only a little closer.</summary>
+        public static bool AddsLittle(CitySnapshot city, CoverageService service, SitePlan site) =>
+            IdleNear(city, service, site.X, site.Z) && SmallGain(site.AvgDistanceBefore, site.AvgDistanceAfter);
+
+        /// <summary>A hospital this close (m) to a home at risk can serve it: it is improved before a new one is built.</summary>
+        public const float NearHospital = 400f;
+
+        /// <summary>
+        /// The open hospital within <see cref="NearHospital"/> of the most homes at risk that can give more care: jobs not filled,
+        /// or full (90 % of its places) with a budget below 100 %. A hospital with free places and full staff is left out: more
+        /// money does not bring it closer. Null when there is none.
+        /// </summary>
+        public static (BuildingReport Hospital, int Homes)? HospitalToImprove(CitySnapshot city, IReadOnlyList<HomeAtRisk> homes)
+        {
+            BuildingReport best = null;
+            int bestCount = 0;
+            float near2 = NearHospital * NearHospital;
+            foreach (BuildingReport b in city.Report.Buildings)
+            {
+                BuildingSnapshot s = b.Snapshot;
+                bool staffShort = s.Workers < s.Jobs;
+                bool fullAndCut = s.BuildingBudget < 100f && s.Capacity > 0f && s.Users >= 0.9f * s.Capacity;
+                if (s.Service != CoverageService.Hospital || !s.IsBuilt || !s.IsOpen || s.IsConstructing || !(staffShort || fullAndCut))
+                {
+                    continue;
+                }
+
+                int count = 0;
+                foreach (HomeAtRisk h in homes)
+                {
+                    float dx = h.Home.X - s.X;
+                    float dz = h.Home.Z - s.Z;
+                    if ((dx * dx) + (dz * dz) <= near2)
+                    {
+                        count++;
+                    }
+                }
+                if (count > bestCount)
+                {
+                    best = b;
+                    bestCount = count;
+                }
+            }
+            return best == null ? null : (best, bestCount);
+        }
+
+        /// <summary>A cost to compare options: the price plus one year of the monthly cost.</summary>
+        public static double YearCost(double price, double monthly) => Math.Max(0.0, price) + (12.0 * Math.Max(0.0, monthly));
+
+        /// <summary>What an option gives for each ₼: its reduction over its year cost. A free option is worth the most.</summary>
+        public static double Value(double reduction, double yearCost) => reduction <= 0.0 ? 0.0 : yearCost <= 1.0 ? double.MaxValue : reduction / yearCost;
+
+        /// <summary>
+        /// The added monthly cost to raise the city funding of a service to 100 % (the budget panel): the open buildings of the
+        /// service, cost x (100 - F) / F each. The funding is one value for the group, read per building (Budget.GetGlobalFunding).
+        /// </summary>
+        public static float FundingRaise(CitySnapshot city, CoverageService service) =>
+            city.Report.Buildings.Where(b => b.Snapshot.Service == service && b.IsOpen && !b.Snapshot.IsFleet
+                    && b.Snapshot.FundingPercent > 0f && b.Snapshot.FundingPercent < 100f)
+                .Sum(b => b.Snapshot.MonthlyCost * (100f - b.Snapshot.FundingPercent) / b.Snapshot.FundingPercent);
+
+        /// <summary>The added monthly cost to raise the education funding to 100 %: elementary, high schools and universities.</summary>
+        public static float EducationFundingRaise(CitySnapshot city) =>
+            FundingRaise(city, CoverageService.Elementary) + FundingRaise(city, CoverageService.HighSchool) + FundingRaise(city, CoverageService.University);
+
+        /// <summary>
+        /// Health funding (1.3.0): the homes at risk within <see cref="NearHospital"/> of an open hospital whose city funding is below
+        /// 100 %, the lowest funding and the monthly cost to raise it to 100 %. Quality is in proportion to the funding. Null when none.
+        /// </summary>
+        public static (int Homes, int Funding, float Monthly)? HealthFunding(CitySnapshot city, IReadOnlyList<HomeAtRisk> homes)
+        {
+            List<BuildingReport> low = city.Report.Buildings.Where(b => b.Snapshot.Service == CoverageService.Hospital && b.IsOpen
+                && !b.Snapshot.IsFleet && b.Snapshot.FundingPercent > 0f && b.Snapshot.FundingPercent < 100f).ToList();
+            if (low.Count == 0 || homes == null)
+            {
+                return null;
+            }
+            float r2 = NearHospital * NearHospital;
+            int helped = homes.Count(h => low.Any(b => ((h.Home.X - b.Snapshot.X) * (h.Home.X - b.Snapshot.X)) + ((h.Home.Z - b.Snapshot.Z) * (h.Home.Z - b.Snapshot.Z)) <= r2));
+            return helped == 0 ? null : (helped, Rounding.Whole(low.Min(b => b.Snapshot.FundingPercent)), FundingRaise(city, CoverageService.Hospital));
+        }
+
+        /// <summary>Budget a building can go down to without a warning (the "low budget" rule warns below it).</summary>
+        public const float LowerBudgetTo = Thresholds.BuildingBudgetWarning;
+
+        /// <summary>A building uses at most this share of its places to be "underused" (1.3.0, budget advice).</summary>
+        public const float UnderusedShare = 0.5f;
+
+        /// <summary>
+        /// Lower the budget (1.3.0): the monthly balance is negative, the service has no warning or critical card, and some of its
+        /// open buildings use at most half of their places at a budget above 75 %. To 75 % saves cost x (B - 75) / B a month each;
+        /// their quality falls by the same share (quality is in proportion to the budget). One card per service, the biggest saving first.
+        /// </summary>
+        public static IReadOnlyList<Advice> BudgetLowerAdvice(CitySnapshot city, IReadOnlyList<Advice> cards)
+        {
+            List<Advice> result = new();
+            float? flow = city.State?.MonthlyCashFlow;
+            if (!flow.HasValue || flow.Value >= 0f)
+            {
+                return result;
+            }
+            foreach (IGrouping<CoverageService, BuildingReport> g in city.Report.Buildings
+                .Where(Underused).GroupBy(b => b.Snapshot.Service.Value))
+            {
+                if (HasProblem(g.Key, cards))
+                {
+                    continue;
+                }
+                List<BuildingReport> list = g.ToList();
+                float saving = list.Sum(b => b.Snapshot.MonthlyCost * (b.Snapshot.BuildingBudget - LowerBudgetTo) / b.Snapshot.BuildingBudget);
+                if (saving < 1f)
+                {
+                    continue;
+                }
+                result.Add(Card(g.Key, "budgetLower", Severity.Info) with
+                {
+                    TitleKey = TextKeys.BudgetLowerTitle,
+                    CauseKey = TextKeys.BudgetLowerCause,
+                    FixKey = TextKeys.BudgetLowerFix,
+                    Args = new object[] { g.Key, list.Count, new MoneyArg(flow.Value), Rounding.Whole(UnderusedShare * 100f),
+                        Rounding.Whole(LowerBudgetTo), new MoneyArg(saving), Rounding.Whole(100f - (LowerBudgetTo / list.Max(b => b.Snapshot.BuildingBudget) * 100f)) },
+                    Impact = Impact.Economy,
+                    Places = list.Select(b => new MapTarget(b.Snapshot.X, b.Snapshot.Y, b.Snapshot.Z)).ToList(),
+                    Target = new MapTarget(list[0].Snapshot.X, list[0].Snapshot.Y, list[0].Snapshot.Z),
+                });
+            }
+            return result.OrderByDescending(a => ((MoneyArg)a.Args[5]).Value).ToList();
+        }
+
+        /// <summary>An open building with a budget above 75 % that uses at most half of its places (no utility, no depot).</summary>
+        public static bool Underused(BuildingReport b) =>
+            b.IsOpen && b.Snapshot.IsBuilt && !b.Snapshot.IsFleet && b.Snapshot.Service.HasValue && !b.Snapshot.Category.IsUtility()
+            && b.Snapshot.Capacity > 0f && b.Snapshot.MonthlyCost > 0f && b.Snapshot.BuildingBudget > LowerBudgetTo
+            && b.Snapshot.Users <= b.Snapshot.Capacity * UnderusedShare;
+
+        /// <summary>The service has a warning or critical card (its own, or crime for the police, health for hospitals).</summary>
+        private static bool HasProblem(CoverageService service, IReadOnlyList<Advice> cards) =>
+            // 1.3.0: "wasted money" is no problem against a lower budget: the lower budget is its saving.
+            cards.Any(c => c.Severity >= Severity.Warning && c.Group?.Problem is not (ProblemId.Expenses or ProblemId.NetworkExpenses) && (c.Service == service
+                || (service == CoverageService.Police && c.Id != null && c.Id.StartsWith("crime|", StringComparison.Ordinal))
+                || (service == CoverageService.Hospital && c.Id == HealthId)));
+
+        /// <summary>The added monthly cost to raise the building's budget to 100 %: cost x (100 - B) / B (LotData.GetServiceCost).</summary>
+        public static float BudgetRaise(BuildingSnapshot s) =>
+            s.BuildingBudget > 0f && s.BuildingBudget < 100f ? s.MonthlyCost * (100f - s.BuildingBudget) / s.BuildingBudget : 0f;
 
         /// <summary>A hospital for the homes at risk only (SitePlanner with those homes). Null when it cannot be planned.</summary>
         private static AdvicePlan HospitalPlan(CitySnapshot city, IReadOnlyList<HomeAtRisk> homes)
@@ -529,7 +1134,7 @@ namespace CityAdvisor.src.Core.Advising
                 }
             }
             List<(float X, float Y, float Z)> existing = BuiltPlaces(city, CoverageService.Hospital);
-            if (!SitePlanner.TryPlan(lots, CoverageService.Hospital, existing, out SitePlan site, _ => true))
+            if (!SitePlanner.TryPlan(lots, CoverageService.Hospital, existing, out SitePlan site, _ => true) || AddsLittle(city, CoverageService.Hospital, site))
             {
                 return null;
             }
@@ -639,7 +1244,10 @@ namespace CityAdvisor.src.Core.Advising
                 case BalanceVerdict.Shortage:
                     if (CityStage.IsTooEarly(service, city.State.Population) && !HasOverCapacity(balance))
                     {
-                        return NotNeededYet(service, city.State.Population.Value);
+                        // Population 0: not read yet (just after a load). Built buildings of the service: it is needed (1.3.0).
+                        return city.State.Population.Value <= 0 ? null
+                            : HasBuilt(city, service) ? null
+                            : NotNeededYet(service, city.State.Population.Value);
                     }
                     ServiceDecision decision = ServicePlanner.Decide(balance, lots, numbers, TotalCost(city));
                     return balance.Verdict == BalanceVerdict.NoService
@@ -652,6 +1260,10 @@ namespace CityAdvisor.src.Core.Advising
                     return null;
             }
         }
+
+        /// <summary>True when the city has a built building of the service, on or off.</summary>
+        public static bool HasBuilt(CitySnapshot city, CoverageService service) =>
+            city.Report.Buildings.Any(b => b.Snapshot.Service == service && !b.Snapshot.IsFleet && b.Snapshot.IsBuilt);
 
         /// <summary>The same mark as the "over capacity" diagnosis, so both cards agree in a small city.</summary>
         private static bool HasOverCapacity(CapacityBalance balance)
@@ -724,6 +1336,7 @@ namespace CityAdvisor.src.Core.Advising
                 TitleKey = AdviceKeys.OversupplyTitle,
                 CauseKey = AdviceKeys.OversupplyCause,
                 FixKey = AdviceKeys.OversupplyFix,
+                ConsequenceKey = TextKeys.ConsequenceExpenses,
                 Args = new object[] { balance.Service, balance.Oversized, Rounding.Whole(b.Users), Rounding.Whole(b.ExpectedCapacity) },
                 Impact = Impact.Economy,
                 Homes = HomesOf(balance.Service, new HashSet<int> { b.LotIndex }, lots),
@@ -818,6 +1431,7 @@ namespace CityAdvisor.src.Core.Advising
             return new Advice
             {
                 NoteKey = needed.HasValue ? AdviceKeys.NoteNetworkNeed : null,
+                ConsequenceKey = ProblemKeys.Consequence(group.Problem, group.Category),
                 Args = needed.HasValue ? new object[] { Rounding.Whole(needed.Value) } : Array.Empty<object>(),
                 Id = "buildings|" + group.Key,
                 Domain = AdviceDomain.Services,

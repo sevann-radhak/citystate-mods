@@ -33,6 +33,18 @@ namespace CityAdvisor.Tests
             new TaxLine(TaxClass.LowIncome, 15f, 30000f), new TaxLine(TaxClass.MiddleIncome, 12f, 20000f), new TaxLine(TaxClass.HighIncome, 9f, 5000f),
         };
 
+        /// <summary>G-12 (1.3.0 audit): the jobs step shows whole numbers for the demand.</summary>
+        [Fact]
+        public void TheJobsStepHasWholeNumbers()
+        {
+            IReadOnlyList<CoachStep> steps = GoalCoach.Plan(Goal("ms_unemployment", 10f),
+                Inputs(economy: new CityEconomy(null, null, null, System.Array.Empty<SchoolStats>(), 9.4f, 37.4f, 37.4f)));
+
+            CoachStep step = Assert.Single(steps, s => s.Key == CoachKeys.Jobs);
+            Assert.IsType<int>(step.Args[1]);
+            Assert.Equal(37, step.Args[1]);
+        }
+
         // ---------- 1. Taxes ----------
 
         [Fact]
@@ -97,6 +109,8 @@ namespace CityAdvisor.Tests
             IReadOnlyList<CoachStep> steps = GoalCoach.Plan(Goal("ms_middle", 50f, false), Inputs(economy: Economy(badTax)));
 
             Assert.Equal(CoachKeys.ClassTax, steps[1].Key);
+            Assert.Single(steps[1].Args);
+            Assert.True(steps[1].Args[0] is int taxPoints && taxPoints >= 1);
             Assert.DoesNotContain(GoalCoach.Plan(Goal("ms_middle", 50f, false), Inputs(economy: Economy(Low(80f, 0f, 0f, 60f)))),
                 s => s.Key == CoachKeys.ClassTax);
         }

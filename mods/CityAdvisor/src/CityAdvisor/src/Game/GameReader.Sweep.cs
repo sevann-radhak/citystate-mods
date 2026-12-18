@@ -673,6 +673,7 @@ namespace CityAdvisor.src.Game
                     Workforce = workforce,
                     Jobless = jobless,
                     Rate = workforce > 0 ? 100f * jobless / workforce : 0f,
+                    ShownRate = world.economy != null ? world.economy.unemployment : 0f,
                     FreeBusinessJobs = s.FreeJobs,
                     Sectors = list,
                     ResidentialDemand = (int)demand,
@@ -697,7 +698,7 @@ namespace CityAdvisor.src.Game
             {
                 IsBankrupt = Budget._ != null && Budget._.IsBankrupt(),
                 HasFireBuildings = s.HasFire,
-                Population = World._ != null ? World._.population : (int?)null,
+                Population = CityAdvisor.src.Core.Planning.CityStage.PopulationOf(World._ != null ? World._.population : (int?)null, s.Homes),
                 PopulationChange30 = PopulationChange(),
                 MonthlyCashFlow = Budget._ != null ? (float)Budget._.monthlyCashFlow : (float?)null,
                 PowerLoad = ui != null ? ui.powerLoad : 0f,

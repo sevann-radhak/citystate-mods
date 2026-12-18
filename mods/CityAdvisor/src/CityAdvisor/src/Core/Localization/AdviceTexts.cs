@@ -48,13 +48,25 @@ namespace CityAdvisor.src.Core.Localization
         public string Fix(Advice advice)
         {
             // A relief plan replaces the group's generic fix with the new building to build.
-            return advice.Group != null && advice.Plan?.Relief == null ? problems.Fix(advice.Group) : Get(advice.FixKey, advice);
+            string fix = advice.Group != null && advice.Plan?.Relief == null ? problems.Fix(advice.Group) : Get(advice.FixKey, advice);
+            // Buildings of the service that are off: switch them on first, build after.
+            if (advice.FixFirst != null && advice.FixFirst.Count > 0)
+            {
+                fix = string.Join("\n", advice.FixFirst.Select(Name)) + "\n" + fix;
+            }
+            return advice.FixAfter == null || advice.FixAfter.Count == 0 ? fix : fix + "\n" + string.Join("\n", advice.FixAfter.Select(Name));
         }
 
         /// <summary>The line that comes before the fix. Empty when there is none.</summary>
         public string Note(Advice advice)
         {
             return advice.NoteKey == null ? string.Empty : Get(advice.NoteKey, advice);
+        }
+
+        /// <summary>The "If you do nothing" line: what the problem puts at stake. Empty when the card has none.</summary>
+        public string Consequence(Advice advice)
+        {
+            return advice.ConsequenceKey == null ? string.Empty : Get(advice.ConsequenceKey, advice);
         }
 
         /// <summary>
@@ -88,10 +100,15 @@ namespace CityAdvisor.src.Core.Localization
                 }
             }
 
-            parts.Add(text.Get(TextKeys.MoneyMonthly, money((float)(s.Monthly + (pay?.LoanMonthly ?? 0.0))), money((float)s.FlowNow), money((float)s.FlowAfter)));
+            parts.Add(s.Provisional
+                ? text.Get(TextKeys.MoneyMonthlyOnly, money((float)(s.Monthly + (pay?.LoanMonthly ?? 0.0))))
+                : text.Get(TextKeys.MoneyMonthly, money((float)(s.Monthly + (pay?.LoanMonthly ?? 0.0))), money((float)s.FlowNow), money((float)s.FlowAfter)));
             if (s.MonthsAfter.HasValue)
             {
-                parts.Add(text.Get(TextKeys.MoneyMonthsAfter, s.MonthsAfter.Value));
+                // Less than a month: never "about 0 months" (G-13).
+                parts.Add(s.MonthsAfter.Value == 0
+                    ? text.Get(TextKeys.FinanceNegativeCauseNow)
+                    : text.Get(TextKeys.MoneyMonthsAfter, s.MonthsAfter.Value));
             }
             return string.Join(" ", parts);
         }

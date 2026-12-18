@@ -714,11 +714,11 @@
     },
     {
       "key": "cityadvisor.plan.why",
-      "text": "理由: 400m以内に{2}がない{1}区画のうち{0}区画をカバー（{3}%）。"
+      "text": "理由: 400m以内に{2}がない{1}区画のうち{0}区画をカバー（人の{3}%）。"
     },
     {
       "key": "cityadvisor.plan.distance",
-      "text": "平均距離: {0}m から {1}m へ。"
+      "text": "{2}までの現在の平均距離: {0} m。新設後: {1} m。"
     },
     {
       "key": "cityadvisor.plan.build",
@@ -830,7 +830,7 @@
     },
     {
       "key": "cityadvisor.plan.whyFull",
-      "text": "理由: {2}に空きがない {1} 区画のうち {0} 区画が 400 m 以内です（{3}%）。"
+      "text": "理由: {2}に空きがない {1} 区画のうち {0} 区画が 400 m 以内です（人の{3}%）。"
     },
     {
       "key": "cityadvisor.plan.cashFlow",
@@ -839,6 +839,10 @@
     {
       "key": "cityadvisor.plan.negative",
       "text": "この建物を建てると収支が赤字になります。増税するか、待ってください。"
+    },
+    {
+      "key": "cityadvisor.plan.stillNegative",
+      "text": "月の収支はすでにマイナスで、この建物でさらに下がります: 税を上げるか待ってください。"
     },
     {
       "key": "cityadvisor.detail.beyondTooltip",
@@ -1141,6 +1145,10 @@
       "text": "{1}組の停留所が{2} m未満の間隔です（最短：{3} m）。停留所は1つにつき毎月{4}かかり、対象エリアも重なります。"
     },
     {
+      "key": "cityadvisor.busadvice.close.causeOne",
+      "text": "1組の停留所が{2} m未満の間隔です（最短：{3} m）。停留所は1つにつき毎月{4}かかり、対象エリアも重なります。"
+    },
+    {
       "key": "cityadvisor.busadvice.close.fix",
       "text": "近い組ごとに停留所を1つ外してください。路線が速くなります。"
     },
@@ -1246,7 +1254,7 @@
     },
     {
       "key": "cityadvisor.health.cause",
-      "text": "ゲームは住宅ごとに健康を確認します。現在の限界: {1}ポイント。主な原因: {2}。"
+      "text": "ゲームは、健康度が{1}未満の住宅にこのアラートを出します。主な原因：{2}。"
     },
     {
       "key": "cityadvisor.health.causeWatch",
@@ -1310,7 +1318,7 @@
     },
     {
       "key": "cityadvisor.gameAlert.cause",
-      "text": "このMODにはまだこのカードがありません。ゲームの警告が優先です。"
+      "text": "City Advisorには、このアラートに対するアドバイスはまだありません。数えるだけです。"
     },
     {
       "key": "cityadvisor.gameAlert.others.title",
@@ -1554,7 +1562,7 @@
     },
     {
       "key": "cityadvisor.advice.fix.replace",
-      "text": "{3} を置き換え: 小さな建物を解体し、{7} ブロックの建物を建設してください。「計画」ボタンで場所を表示します。"
+      "text": "{3} を置き換え: 先に{7}ブロックの建物を建て、そのあと小さい建物を解体してください。これで利用者の建物が途切れません。「計画」ボタンで場所を表示します。"
     },
     {
       "key": "cityadvisor.card.chipOnRoad",
@@ -1806,7 +1814,7 @@
     },
     {
       "key": "cityadvisor.fix.expenses",
-      "text": "序盤は普通のことです。街が成長すれば埋まります。満員になるまで、この種類の建物はこれ以上建てないでください。建物を小さくすることはできません。"
+      "text": "序盤は普通のことです。街が成長すれば埋まります。満員になるまで、この種類の建物はこれ以上建てないでください。収支がマイナスなら、予算を下げると節約できます(予算カード)。"
     },
     {
       "key": "cityadvisor.status.networkExpenses",
@@ -2061,6 +2069,10 @@
       "text": "自動ローンを含めて約 {1} か月分の資金があります。"
     },
     {
+      "key": "cityadvisor.finance.negative.cause.one",
+      "text": "自動ローンを含めて約 {1} か月分の資金があります。"
+    },
+    {
       "key": "cityadvisor.finance.negative.fix",
       "text": "「都市」タブでサービス別の費用を確認してください。税金を少し上げるか、利用者よりずっと大きいサービスを減らしてください。"
     },
@@ -2165,7 +2177,15 @@
       "text": "収入より支出が多いです: 月 {0}。現金と自動ローンで約 {1} か月持ちます。"
     },
     {
+      "key": "cityadvisor.city.verdict.deficit.one",
+      "text": "収入より支出が多いです: 月 {0}。現金と自動ローンで約 {1} か月持ちます。"
+    },
+    {
       "key": "cityadvisor.city.verdict.urgent",
+      "text": "お金は約 {0} か月で尽きます。今すぐ対処してください: (?) を開いて対策を確認しましょう。"
+    },
+    {
+      "key": "cityadvisor.city.verdict.urgent.one",
       "text": "お金は約 {0} か月で尽きます。今すぐ対処してください: (?) を開いて対策を確認しましょう。"
     },
     {
@@ -2210,11 +2230,11 @@
     },
     {
       "key": "cityadvisor.help.city.tax",
-      "text": "<b>税収</b>\n住宅と企業が毎月払う額。各階層は自分の経済活動に税率をかけて払います: 15% では 1 ポイント上げるとその階層の収入が約 6.7% 増えます。\nただし増税は都市を鈍らせます: 家庭のお金が減り、企業の生産が落ちます。"
+      "text": "<b>税収</b>\n住宅と企業が毎月払う額です。\n例：クラスが毎月1,500を払い、税率15%なら、16%では約100多く払います。\nただし高い税金は都市の成長を遅らせます。住民のお金は減り、企業は生産を減らし、仕事も減らします。\n中立点は18%です。それより下では、住宅の資産が増えます。"
     },
     {
       "key": "cityadvisor.help.city.costs",
-      "text": "<b>サービス費用</b>\nすべての公共建物の給与と維持費。給与は都市の生産性に連動します: 60 を超えるとすべてのサービスの費用が増えます。"
+      "text": "<b>サービスの費用</b>\nすべての公共施設の給与と維持費です。\n給与は都市の生産性に連動します。60までは変わりません。それを超えると上がります。生産性75では、すべてのサービスが25%高くなります。"
     },
     {
       "key": "cityadvisor.help.city.debt",
@@ -2230,19 +2250,19 @@
     },
     {
       "key": "cityadvisor.help.city.repayment",
-      "text": "<b>債務の返済</b>\n毎月返す債務の額とその割合。"
+      "text": "<b>借金の返済</b>\n毎月返済する借金の割合。最初は1%です。予算ウィンドウで変えられます。\n返済を増やすと借金は早く減りますが、今の月次収支は下がります。\n0%にすると借金は減らず、利息もそのままです。"
     },
     {
       "key": "cityadvisor.help.city.interest",
-      "text": "<b>利子</b>\n債務の月額コスト。債務が少なければ利子も少なくなります。"
+      "text": "<b>利息</b>\n借金の月ごとのコスト：毎月、借金の0.5%（年6%）です。借金が少ないほど利息も少なくなります。"
     },
     {
       "key": "cityadvisor.help.city.reserves",
-      "text": "<b>ソブリンファンド</b>\n都市が現金とは別に保管しているお金。"
+      "text": "<b>ソブリンファンド</b>\n都市が現金とは別に貯めているお金。予算ウィンドウで、一度に5万ずつ出し入れします。上限は1000万です。\n現金はインフレで毎月価値が下がります。ファンドは年に最大2%の利益を生みます。インフレが2%以下なら損はありません。\n借金より大きいファンドは、インフレを最大1ポイント下げます。\n借金があるなら、まず返しましょう。年6%の利息がかかります。"
     },
     {
       "key": "cityadvisor.help.city.inflation",
-      "text": "<b>インフレ</b>\n物価が上がります。2 つ目の数字は都市への月額コストです。高いインフレはパルスのビジネス環境も下げます。"
+      "text": "<b>インフレ</b>\n毎月、インフレはお金の価値を奪います。2つ目の数字は、今月失われる額です。\n基準は年2%です。借金が増えると上がります。経済に対して借金が多いほど、インフレも高くなります。\nソブリンファンドが借金より大きいと、1%まで下がります。\n高いインフレは、企業の生産性やビジネス環境も下げます。"
     },
     {
       "key": "cityadvisor.help.city.spending",
@@ -2250,7 +2270,7 @@
     },
     {
       "key": "cityadvisor.help.city.taxes",
-      "text": "<b>税</b>\n各階層の税率と月収入。バーは税収に占める割合です。\n住宅: 1 ポイント下げるごとに家庭の手元に残るお金が増え、中間層への移行を助けます(次の星の目標)。\n企業: 税を下げるとパルスのビジネス環境が良くなります。"
+      "text": "<b>税</b>\n各階層の税率と月収入。バーは税収に占める割合です。\n住宅: 1 ポイント下げるごとに家庭の手元に残るお金が増えます。中間層に上がりやすくなります。これは次の星の目標です。\n企業: 税を下げると、企業の生産性、求める仕事の数、パルスのビジネス環境が上がります。"
     },
     {
       "key": "cityadvisor.help.pulse",
@@ -2258,7 +2278,7 @@
     },
     {
       "key": "cityadvisor.help.pulse.productivity",
-      "text": "<b>生産性</b>\n企業がどれだけ生産するか。そこで働く家庭の収入を決めます。\n主に労働者の教育と生活の質から、次に職場の環境と家賃、治安、駐車、配送時間、電力・水道・下水の供給から決まります。\n60 を超えると公共サービスの給与も上がります。"
+      "text": "<b>生産性</b>\n企業がどれだけ生産するか。そこで働く家庭の収入を決めます。\n最も影響が大きいのは労働者の教育です。\n次に、同程度の重みで: 労働者の生活の質、職場の環境、そして企業の税金とインフレ率です。\n影響は小さい: 家賃、治安、駐車場、配送時間。電力・水道・下水がなければ、すべてが下がります。\n60を超えると公共サービスの賃金も上がります。"
     },
     {
       "key": "cityadvisor.help.pulse.edulvl",
@@ -2270,7 +2290,7 @@
     },
     {
       "key": "cityadvisor.help.pulse.qol",
-      "text": "<b>生活の質</b>\n住民が日常をどう感じるか: 環境、健康、近所の店、治安、通勤時間、駐車、都市の星。星の目標にはこのスコアを求めるものがあります。"
+      "text": "<b>生活の質</b>\n住民が日々の暮らしをどう感じているか。一部の目標の星はこの点数を求めます。\n最も大きいのは住まいの周りの環境（40%）です。次に健康、通勤、家の近くの店です。\n最も減らすのは、水がないこと（20点）、駐車場がないこと（20）、電力がないこと（15）、治安の低さ（最大12）です。\n生活の質が高いと住民が増え、中所得の住民も増えます。"
     },
     {
       "key": "cityadvisor.help.pulse.environ",
@@ -2342,7 +2362,7 @@
     },
     {
       "key": "cityadvisor.coach.tax.cost",
-      "text": "住宅税を10%に下げると月{0}かかります。その後の収支: 月{1}。"
+      "text": "住宅税を10%に下げると今、月{0}かかります。その後の収支: 月{1}。"
     },
     {
       "key": "cityadvisor.coach.tax.points",
@@ -2361,6 +2381,10 @@
       "text": "{0}件の住宅はすでに豊かさが{2}を超えています。地価と需要が許せば階層が上がります。現在の平均: {1}。"
     },
     {
+      "key": "cityadvisor.coach.class.readyOne",
+      "text": "1件の住宅はすでに豊かさが{2}を超えています。地価と需要が許せば階層が上がります。現在の平均: {1}。"
+    },
+    {
       "key": "cityadvisor.coach.class.productivity",
       "text": "賃金が低い: 仕事の平均生産性は{0}です。教育を受けた労働者の仕事は賃金が高くなります。"
     },
@@ -2370,11 +2394,11 @@
     },
     {
       "key": "cityadvisor.coach.class.commute",
-      "text": "住民の{0}%が通勤に400秒以上かけています（{1}ポイント減）。近くに仕事と交通を置いてください。"
+      "text": "住民の{0}%は、通勤に400ゲーム秒以上かかります（{1}点減少）。近くに仕事と交通機関を配置してください。"
     },
     {
       "key": "cityadvisor.coach.class.tax",
-      "text": "18%を超える住宅税は豊かさを奪います。"
+      "text": "税金で豊かさが{0}ポイント減ります。ゲームは住宅の税（60%）と職場の税（40%）を合算します。合計すると18%を超えます。"
     },
     {
       "key": "cityadvisor.coach.edu.full",
@@ -2390,7 +2414,7 @@
     },
     {
       "key": "cityadvisor.coach.edu.slow",
-      "text": "教育はゆっくり変わります。更新のたびに差の10%が縮まります。"
+      "text": "教育はゆっくり上がります。毎回、足りない分の10分の1ずつ埋まります。効果は数か月かけて現れます。"
     },
     {
       "key": "cityadvisor.coach.schools.mix",
@@ -2398,7 +2422,7 @@
     },
     {
       "key": "cityadvisor.coach.debt.months",
-      "text": "月{1}%の返済では、借金は約{0}か月でGDPの50%になります。"
+      "text": "月{1}%の返済では、借金は約{0}か月でGDPの50%になります。これは経済が変わらず、新たな借入をしない場合に当てはまります。"
     },
     {
       "key": "cityadvisor.coach.debt.rate",
@@ -2414,11 +2438,11 @@
     },
     {
       "key": "cityadvisor.coach.jobs",
-      "text": "失業率 {0}%。仕事の需要: {1}。オフィス、商業、工業のゾーンを作ってください。"
+      "text": "失業率 {0}%。企業は約{1}件分の仕事を増やす場所を求めています。オフィス、商業、工業のゾーンを作ってください。"
     },
     {
       "key": "cityadvisor.coach.pop",
-      "text": "住宅の需要: {0}。仕事とサービスのある場所に住宅ゾーンを作ってください。"
+      "text": "あと約{0}人の住民が来たがっています。仕事とサービスのある場所に住宅ゾーンを作ってください。"
     },
     {
       "key": "cityadvisor.crime.why.newHomes",
@@ -2510,7 +2534,7 @@
     },
     {
       "key": "cityadvisor.alert.jobs.cause",
-      "text": "失業率 {1}%: 仕事のない人 {2}人、企業の空き求人 {3}件。"
+      "text": "失業率{1}%：仕事のない人は{2}人、企業の空きポストは{3}です。仕事のない人100人あたり、空きポストは{9}です。"
     },
     {
       "key": "cityadvisor.alert.jobs.fixZone",
@@ -2518,7 +2542,7 @@
     },
     {
       "key": "cityadvisor.alert.jobs.fixTax",
-      "text": "企業はこれ以上の土地を求めていません。{5} の税率を下げましょう (現在 {6}%)。1ポイント下げるごとに約 {7} 人の雇用が増え、税収は月に約 {8} 減ります。"
+      "text": "企業はこれ以上の土地を求めていません。{5} の税率を下げましょう (現在 {6}%)。1ポイント下げるごとに約 {7} 人の雇用が増え、今は税収が月に約 {8} 減ります。"
     },
     {
       "key": "cityadvisor.alert.jobs.fixRoute",
@@ -2582,7 +2606,7 @@
     },
     {
       "key": "cityadvisor.alert.land.cause",
-      "text": "地価 {1}。その高さには {2} が必要。ここで最も低いもの: {3} {4}/100。"
+      "text": "ここの地価は{1}です。この高さの建物には{2}が必要です。最も下げているのは{3}（100中{4}）です。"
     },
     {
       "key": "cityadvisor.alert.part.security",
@@ -2702,7 +2726,7 @@
     },
     {
       "key": "cityadvisor.action.cityGoal",
-      "text": "都市タブで計画"
+      "text": "中間層の目標"
     },
     {
       "key": "cityadvisor.focus.barAll",
@@ -2745,12 +2769,148 @@
       "text": "+{0}/月: 収支 {1} → {2}/月。"
     },
     {
+      "key": "cityadvisor.money.monthlyOnly",
+      "text": "+{0}/月。"
+    },
+    {
       "key": "cityadvisor.money.monthsAfter",
+      "text": "現金と自動ローンで約 {0} か月持ちます。"
+    },
+    {
+      "key": "cityadvisor.money.monthsAfter.one",
       "text": "現金と自動ローンで約 {0} か月持ちます。"
     },
     {
       "key": "cityadvisor.money.first",
       "text": "まずお金: 現金とローンで約 {0} か月持ちます。お金のかかることは後回しにして、無料の手順から始めましょう。"
+    },
+    {
+      "key": "cityadvisor.money.first.one",
+      "text": "まずお金: 現金とローンで約 {0} か月持ちます。お金のかかることは後回しにして、無料の手順から始めましょう。"
+    },
+    {
+      "key": "cityadvisor.switchOn.one",
+      "text": "まず {0} を稼働させてください (インスペクターの電源ボタン): 月約 +{1}、購入費は不要です。"
+    },
+    {
+      "key": "cityadvisor.switchOn.firstNoCost",
+      "text": "まず停止中の{1}の建物{0}棟を入れてください(インスペクターの電源ボタン): 購入費なし。"
+    },
+    {
+      "key": "cityadvisor.switchOn.depots",
+      "text": "まず停止中のバス車庫{0}か所を入れてください(インスペクターの電源ボタン)。車庫がないとバスは走りません。"
+    },
+    {
+      "key": "cityadvisor.health.part.hospitalsOff",
+      "text": "停止中の病院{1}棟 −{0}pt"
+    },
+    {
+      "key": "cityadvisor.city.reading",
+      "text": "都市データを読み込み中…"
+    },
+    {
+      "key": "cityadvisor.budget.lower.title",
+      "text": "{0}: 半分空いている{1}棟の予算を下げる"
+    },
+    {
+      "key": "cityadvisor.budget.lower.cause",
+      "text": "月の収支は{2}です。これらの建物の利用は定員の{3}%以下で、{0}に問題はありません。"
+    },
+    {
+      "key": "cityadvisor.budget.lower.fix",
+      "text": "インスペクターで予算を{4}%にしてください: 月約{5}の節約。サービスの質は約{6}%下がります。"
+    },
+    {
+      "key": "cityadvisor.crime.step.policeFunding",
+      "text": "警察への市の資金を100%に(現在{0}%、予算パネル)"
+    },
+    {
+      "key": "cityadvisor.crime.step.policeFundingCost",
+      "text": "警察への市の資金を100%に(現在{0}%、予算パネル、月約+{1})"
+    },
+    {
+      "key": "cityadvisor.crime.step.educationFunding",
+      "text": "教育への市の資金を100%に(現在{0}%、予算パネル)"
+    },
+    {
+      "key": "cityadvisor.crime.step.educationFundingCost",
+      "text": "教育への市の資金を100%に(現在{0}%、予算パネル、月約+{1})"
+    },
+    {
+      "key": "cityadvisor.crime.step.universityBudget",
+      "text": "{0}の予算を100%に(現在{1}%)"
+    },
+    {
+      "key": "cityadvisor.crime.step.universityBudgetCost",
+      "text": "{0}の予算を100%に(現在{1}%、月約+{2})"
+    },
+    {
+      "key": "cityadvisor.health.fix.funding",
+      "text": "保健への市の資金を100%に上げてください(現在{0}%、予算パネル): 月約+{1}。開いている病院の近くのリスクのある住宅{2}件を助けます。"
+    },
+    {
+      "key": "cityadvisor.health.fix.switchOnFirst",
+      "text": "まず既存の病院の電源を入れてください。これらの住宅の近くにあります。新しい病院の効果は小さいです。"
+    },
+    {
+      "key": "cityadvisor.health.fix.switchOnThenBuild",
+      "text": "停止中の病院から遠い住宅には、病院を建設してください (プランボタン)。"
+    },
+    {
+      "key": "cityadvisor.crime.step.switchOnPolice",
+      "text": "近くの停止中の警察署{0}棟をオンにしてください(インスペクターの電源ボタン): 月約+{1}"
+    },
+    {
+      "key": "cityadvisor.crime.step.switchOnPoliceOne",
+      "text": "{0} を稼働させてください (インスペクターの電源ボタン): 月約 +{1}"
+    },
+    {
+      "key": "cityadvisor.crime.step.switchOnPoliceOneMore",
+      "text": "まず {0} を稼働させてください (インスペクターの電源ボタン): 月約 +{1} → 犯罪が約{3}%減。その後、近くで停止中の残り {2} か所を、収支がプラスのうちに 1 か所ずつ"
+    },
+    {
+      "key": "cityadvisor.crime.step.switchOnPoliceOneMore.negative",
+      "text": "まず {0} を稼働させてください (インスペクターの電源ボタン): 月約 +{1} → 犯罪が約{3}%減。その後、近くで停止中の残り {2} か所は、月間収支がプラスになってから (増税または支出削減)"
+    },
+    {
+      "key": "cityadvisor.switchOn.more",
+      "text": "その後、月の収支がプラスのうちに 1 棟ずつ: 停止中の {1} の建物があと {0} 棟、合計で月約 +{2}。"
+    },
+    {
+      "key": "cityadvisor.switchOn.more.negative",
+      "text": "その後、停止中の残り {0} 棟の {1} (合計で月約 +{2}) は、月間収支がプラスになってから (増税または支出削減)。"
+    },
+    {
+      "key": "cityadvisor.switchOn.later",
+      "text": "停止中の{1}の建物{0}棟をオンにすると月約+{2}かかります: 1年ではここに新設するより高くなります(約{3})。必要な分だけオンにしてください。"
+    },
+    {
+      "key": "cityadvisor.switchOn.oneHospital",
+      "text": "まず {0} を稼働させてください (インスペクターの電源ボタン): これらの住宅のうち {1} 戸の近くにあります。月約 +{2}、購入費は不要です。"
+    },
+    {
+      "key": "cityadvisor.switchOn.moreHospitals",
+      "text": "その後、月の収支がプラスのうちに 1 棟ずつ: ほかの住宅 {1} 戸の近くで停止中の病院があと {0} 棟、合計で月約 +{2}。"
+    },
+    {
+      "key": "cityadvisor.switchOn.moreHospitals.negative",
+      "text": "その後、他の {1} 戸の近くで停止中の残り {0} 病院 (合計で月約 +{2}) は、月間収支がプラスになってから (増税または支出削減)。"
+    },
+    {
+      "key": "cityadvisor.switchOn.negative",
+      "text": "月間収支が{0}から{1}になります: 税を上げるか、オンにする数を減らしてください。"
+    },
+    {
+      "key": "cityadvisor.crime.why.policeOff",
+      "text": "警察署{0}棟が停止中"
+    },
+    {
+      "key": "cityadvisor.health.fix.improveNear",
+      "text": "まず{0}を改善してください: これらの住宅の近くにあり、予算{1}%、雇用{3}人中{2}人です。予算を100%に上げるか雇用を埋めてください。"
+    },
+    {
+      "key": "cityadvisor.health.fix.improveWhy",
+      "text": "理由: {1}軒の住宅に年間約{0}。新しい病院は{3}軒の住宅に約{2}(価格+1年)かかります。足りない場合は次へ:"
     },
     {
       "key": "cityadvisor.card.noMoney",
@@ -2774,6 +2934,10 @@
     },
     {
       "key": "cityadvisor.coach.tax.months",
+      "text": "その収支では、現金と自動ローンで約 {0} か月持ちます。"
+    },
+    {
+      "key": "cityadvisor.coach.tax.months.one",
       "text": "その収支では、現金と自動ローンで約 {0} か月持ちます。"
     },
     {
@@ -2942,11 +3106,11 @@
     },
     {
       "key": "cityadvisor.coach.cost.taxes",
-      "text": "費用: 税収が月 {0} 減る"
+      "text": "今の費用: 税収が月 {0} 減る"
     },
     {
       "key": "cityadvisor.coach.cost.taxesPerPoint",
-      "text": "費用: 1 ポイントごとに税収が月 {0} 減る"
+      "text": "今の費用: 1 ポイントごとに税収が月 {0} 減る"
     },
     {
       "key": "cityadvisor.coach.cost.monthlyPerPoint",
@@ -3113,30 +3277,6 @@
       "text": "閉じる"
     },
     {
-      "key": "cityadvisor.whatsnew.v121.bus.title",
-      "text": "バス路線のアドバイス"
-    },
-    {
-      "key": "cityadvisor.whatsnew.v121.bus.body",
-      "text": "City Advisorが、渋滞している道路、利用者の少ない路線、停留所のないエリアを見つけ、それぞれの解決方法を教えます。交通の「新規」カードを探してください。"
-    },
-    {
-      "key": "cityadvisor.whatsnew.v121.theme.title",
-      "text": "ダークテーマ"
-    },
-    {
-      "key": "cityadvisor.whatsnew.v121.theme.body",
-      "text": "パネルにダークな見た目が加わりました。歯車からいつでも「ライト」か「ダーク」を選べます。「試す」を押すと確認でき、元に戻すこともできます。"
-    },
-    {
-      "key": "cityadvisor.whatsnew.v121.speed.title",
-      "text": "大都市でもなめらか"
-    },
-    {
-      "key": "cityadvisor.whatsnew.v121.speed.body",
-      "text": "パネルとスキャンが大都市で引っかからなくなりました。"
-    },
-    {
       "key": "cityadvisor.whatsnew.v120.title",
       "text": "1.2.0 · 目標プランとアラート"
     },
@@ -3255,6 +3395,362 @@
     {
       "key": "cityadvisor.action.showHomesStops",
       "text": "住宅と停留所を表示"
+    },
+    {
+      "key": "cityadvisor.coach.jobs.none",
+      "text": "失業率 {0}%。企業は今のところ、これ以上の場所を求めていません。企業税を下げるか、待ちましょう。住民が増えると企業も増えます。"
+    },
+    {
+      "key": "cityadvisor.coach.pop.none",
+      "text": "今は、これ以上住みたい人はいません。失業率を下げ、生活の質を上げましょう。"
+    },
+    {
+      "key": "cityadvisor.detail.consequence",
+      "text": "何もしないと："
+    },
+    {
+      "key": "cityadvisor.consequence.full",
+      "text": "そのサービスの利用者全員にとって、サービスの質が下がります。利用率200%では、警察と消防はサービスを提供しません。"
+    },
+    {
+      "key": "cityadvisor.consequence.full.education",
+      "text": "学校の質が下がります。数か月かけて、その学校を使う住宅の教育水準が下がり、給与も下がります。"
+    },
+    {
+      "key": "cityadvisor.consequence.full.health",
+      "text": "病院の治療が低下します。そこに住む住宅の健康度が下がり、医療費が上がります。中所得層に入るのが難しくなります。"
+    },
+    {
+      "key": "cityadvisor.consequence.full.security",
+      "text": "その地域の犯罪が増えます。生活の質と地価が下がります。"
+    },
+    {
+      "key": "cityadvisor.consequence.fillingSoon",
+      "text": "満員になると、サービスの質が下がります。"
+    },
+    {
+      "key": "cityadvisor.consequence.fewWorkers",
+      "text": "この建物が受け入れる人数は減ります。定員は埋まっている仕事の数に左右されます。"
+    },
+    {
+      "key": "cityadvisor.consequence.noWorkers",
+      "text": "その建物は誰にもサービスを提供しません。"
+    },
+    {
+      "key": "cityadvisor.consequence.network",
+      "text": "ネットワークが100%を超えると、都市では新しい建物が建てられなくなります。102%を超えると、ゲームは建物を放棄し始めます。"
+    },
+    {
+      "key": "cityadvisor.consequence.expenses",
+      "text": "毎月、誰も使わない定員分の費用を払っています。"
+    },
+    {
+      "key": "cityadvisor.consequence.busFleetShort",
+      "text": "バスが減ると待ち時間が長くなり、バスを使う人が減ります。"
+    },
+    {
+      "key": "cityadvisor.consequence.finance.negative",
+      "text": "約{1}か月で現金と融資が尽きます。その後、ゲームは電力・水道・ごみ以外のすべてのサービスを停止します。"
+    },
+    {
+      "key": "cityadvisor.consequence.finance.debt",
+      "text": "借金は、インフレと利息を上げます。上限（{2}）に達すると、ゲームはもう貸しません。現金がなければ破産です。"
+    },
+    {
+      "key": "cityadvisor.consequence.alert.jobs",
+      "text": "ゲームが失業率12%と表示すると、新しい住民は来なくなります。それを超えると人は出ていきます。星1は10%以下を求めています。"
+    },
+    {
+      "key": "cityadvisor.consequence.alert.workers",
+      "text": "従業員のいない企業は何も生産せず、税金も払いません。"
+    },
+    {
+      "key": "cityadvisor.consequence.alert.parking",
+      "text": "駐車場がないと、住宅の生活の質が最大20点下がります。"
+    },
+    {
+      "key": "cityadvisor.consequence.alert.access",
+      "text": "ゲームによる5回のチェックの後、その建物は放棄されます。"
+    },
+    {
+      "key": "cityadvisor.consequence.alert.flood",
+      "text": "5回の洪水チェックの後、ゲームはその建物を放棄します。"
+    },
+    {
+      "key": "cityadvisor.consequence.crime",
+      "text": "治安の低さは生活の質を最大12点下げ、その地域の地価も下げます。"
+    },
+    {
+      "key": "cityadvisor.consequence.health",
+      "text": "健康状態が悪いと、低所得の住宅の資産を最大14点減らします。そのため中所得層に入れません。"
+    },
+    {
+      "key": "cityadvisor.finance.idleDebt.title",
+      "text": "余剰現金：借金を{0}返済"
+    },
+    {
+      "key": "cityadvisor.finance.idleDebt.cause",
+      "text": "現金は{1}、借金は{2}あります。借金の利息は月{3}です。現金は何も生みません。"
+    },
+    {
+      "key": "cityadvisor.finance.idleDebt.consequence",
+      "text": "その利息を払い続けることになります。さらに、インフレで現金から月に約{4}が失われます。"
+    },
+    {
+      "key": "cityadvisor.finance.idleDebt.fix",
+      "text": "予算ウィンドウで、\"{9}\"を使って借金を{0}返済します。月次収支は約{7}増えます。手元に{8}残ります。少なくとも3か月分の費用です。"
+    },
+    {
+      "key": "cityadvisor.finance.idleFund.title",
+      "text": "余剰現金：{0}をソブリンファンドへ"
+    },
+    {
+      "key": "cityadvisor.finance.idleFund.cause",
+      "text": "現金は{1}で、借金はありません。インフレ（{2}%）で現金から月に約{3}が失われます。"
+    },
+    {
+      "key": "cityadvisor.finance.idleFund.consequence",
+      "text": "現金は年に約{4}失われます。ファンドのお金は価値を保ちます。"
+    },
+    {
+      "key": "cityadvisor.finance.idleFund.fix",
+      "text": "予算ウィンドウで、\"{8}\"を使ってファンドに{0}入れます。お金はいつでも引き出せます。手元に{7}残ります。少なくとも3か月分の費用です。"
+    },
+    {
+      "key": "cityadvisor.finance.fundDebt.title",
+      "text": "ファンドの利益は借金の利息より少ない"
+    },
+    {
+      "key": "cityadvisor.finance.fundDebt.cause",
+      "text": "ソブリンファンドに{0}、借金が{1}あります。ファンドは年に最大2%の利益を生みます。借金は年{2}%の利息がかかります。"
+    },
+    {
+      "key": "cityadvisor.finance.fundDebt.fix",
+      "text": "予算ウィンドウで、\"{5}\"を使ってファンドから{3}を引き出します。次に\"{7}\"を使って借金を{6}返済します。月に約{4}の節約になります。"
+    },
+    {
+      "key": "cityadvisor.jobs.growth.title",
+      "text": "失業率{0}%：都市の成長が鈍化"
+    },
+    {
+      "key": "cityadvisor.jobs.stop.title",
+      "text": "失業率{0}%：新しい住民が来なくなる"
+    },
+    {
+      "key": "cityadvisor.jobs.note.small",
+      "text": "ゲームには{10}%と表示されます。住民8000人未満の都市では、この数字は平滑化されています。実際の失業率は{11}%です。"
+    },
+    {
+      "key": "cityadvisor.help.city.demand",
+      "text": "<b>需要</b>\n住宅に来たい人の数と、企業が開きたい仕事の数です。\nプラス：空きスペースが足りません。もっとゾーニングしてください。マイナス：多すぎます。これ以上ゾーニングしないでください。\nひどいマイナス：ゲームは人の少ない建物を、少しずつ放棄します。中所得と高所得の住宅は、先に階級が下がることがあります。\n建物は需要に合うときだけ建設されます。最大でも需要＋30人です。大きすぎる区画は空いたままです。\n高所得の住宅は外から来るのではなく、一つ上の階級に上がる家族から生まれます。高度な企業は中所得と高所得の住民から生まれます。"
+    },
+    {
+      "key": "cityadvisor.consequence.demand.abandon",
+      "text": "ゲームはこれらの階級の建物を、少しずつ放棄します。"
+    },
+    {
+      "key": "cityadvisor.consequence.demand.max",
+      "text": "上限では需要は自然に下がります。その人たちは来ません。"
+    },
+    {
+      "key": "cityadvisor.city.demand.title",
+      "text": "需要"
+    },
+    {
+      "key": "cityadvisor.city.demand.homes",
+      "text": "住宅"
+    },
+    {
+      "key": "cityadvisor.city.demand.business",
+      "text": "企業"
+    },
+    {
+      "key": "cityadvisor.demand.homes.risk",
+      "text": "住宅が多すぎます。住民が{0}人未満の建物は、ゲームが放棄することがあります。"
+    },
+    {
+      "key": "cityadvisor.demand.homes.surplus",
+      "text": "約{0}人分、住宅が多すぎます。この種類はこれ以上ゾーニングしないでください。"
+    },
+    {
+      "key": "cityadvisor.demand.homes.max",
+      "text": "需要が上限に達しています。今すぐゾーニングしてください。上限では需要は自然に下がります。"
+    },
+    {
+      "key": "cityadvisor.demand.homes.need",
+      "text": "約{0}人分の住宅が不足しています。"
+    },
+    {
+      "key": "cityadvisor.demand.jobs.risk",
+      "text": "仕事が多すぎます。仕事が{0}件未満の企業は、ゲームが放棄することがあります。"
+    },
+    {
+      "key": "cityadvisor.demand.jobs.surplus",
+      "text": "約{0}件の仕事が多すぎます。このタイプはこれ以上ゾーニングしないでください。"
+    },
+    {
+      "key": "cityadvisor.demand.jobs.max",
+      "text": "需要が上限に達しています。このタイプのゾーニングを増やしてください。"
+    },
+    {
+      "key": "cityadvisor.demand.jobs.need",
+      "text": "約{0}件分の仕事のスペースが不足しています。"
+    },
+    {
+      "key": "cityadvisor.demand.balance",
+      "text": "均衡しています。"
+    },
+    {
+      "key": "cityadvisor.demand.rising",
+      "text": "上昇中。"
+    },
+    {
+      "key": "cityadvisor.demand.falling",
+      "text": "下降中。"
+    },
+    {
+      "key": "cityadvisor.demand.toward",
+      "text": "行き先：約{0}の仕事分のスペースが足りません。"
+    },
+    {
+      "key": "cityadvisor.demand.joined",
+      "text": "{0} {1}"
+    },
+    {
+      "key": "cityadvisor.demand.lines",
+      "text": "{1}"
+    },
+    {
+      "key": "cityadvisor.demand.abandon.title",
+      "text": "建てすぎです：{0}"
+    },
+    {
+      "key": "cityadvisor.demand.abandon.fixHomes",
+      "text": "これらの住宅はこれ以上ゾーニングしないでください。仕事を増やし、生活の質を上げてください。そうすれば住みたい人が増えます。"
+    },
+    {
+      "key": "cityadvisor.demand.abandon.fixJobs",
+      "text": "これらの企業はこれ以上ゾーニングしないでください。住宅をゾーニングするか、税率を下げてください。税率が1ポイント下がるごとに、企業はより多くの仕事を求めます。"
+    },
+    {
+      "key": "cityadvisor.demand.surplus.title",
+      "text": "これ以上ゾーニングしない：{0}"
+    },
+    {
+      "key": "cityadvisor.demand.surplus.fix",
+      "text": "ゾーニングを増やす前に待ちましょう。街が成長すると需要は再び上がります。"
+    },
+    {
+      "key": "cityadvisor.demand.max.title",
+      "text": "住宅が不足：{0}"
+    },
+    {
+      "key": "cityadvisor.demand.max.fix",
+      "text": "仕事とサービスのある場所に、この種類の住宅をゾーニングしてください。"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v130.money.title",
+      "text": "余剰現金の使い道"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v130.money.body",
+      "text": "City Advisorは、借金をいつ返すか、ソブリン・ファンドをいつ使うかを教えます。得られる額と、手元に残る額も示します。"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v130.demand.title",
+      "text": "需要をわかりやすく"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v130.demand.body",
+      "text": "「都市」タブには、各種類で住民と仕事が不足しているか多すぎるかが表示されます。ゲームが建物を放棄する前に警告します。"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v130.consequence.title",
+      "text": "何もしないと"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v130.consequence.body",
+      "text": "問題のカードには、原因と解決策に加えて、何もしなかった場合に何が起きるかも表示されるようになりました。"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v121.title",
+      "text": "1.2.1 · バス助言とダークテーマ"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v121.body",
+      "text": "バス路線に、渋滞した道路、利用者の少ない路線、停留所のないエリアへの助言が表示されます。パネルにダークテーマが加わり、大きな都市でも走査が止まらなくなりました。"
+    },
+    {
+      "key": "cityadvisor.finance.negative.causeNow",
+      "text": "自動ローンを含めても、資金は1か月分に満たません。"
+    },
+    {
+      "key": "cityadvisor.consequence.finance.negativeNow",
+      "text": "1か月もたたないうちに現金と融資が尽きます。その後、ゲームは電力・水道・ごみ以外のすべてのサービスを停止します。"
+    },
+    {
+      "key": "cityadvisor.finance.negative.note",
+      "text": "月次収支が黒字になるまでは、急ぎのものだけを建設してください。"
+    },
+    {
+      "key": "cityadvisor.jobs.growth.fixZone",
+      "text": "住宅の近くに約{4}の仕事をゾーニングしてください。企業は土地を求めています：{5}。"
+    },
+    {
+      "key": "cityadvisor.jobs.growth.fixRoute",
+      "text": "空いている仕事は十分ありますが、人がたどり着けません。住宅と企業の間の道路とバス路線を確認してください。"
+    },
+    {
+      "key": "cityadvisor.demand.homes.riskDown",
+      "text": "住宅が多すぎます。ゲームは建物の階級を下げることがあり、住民が{0}人未満の建物を放棄することもあります。"
+    },
+    {
+      "key": "cityadvisor.demand.towardSurplus",
+      "text": "行き先：仕事が約{0}多すぎます。"
+    },
+    {
+      "key": "cityadvisor.demand.towardBalance",
+      "text": "行き先：均衡しています。"
+    },
+    {
+      "key": "cityadvisor.demand.named",
+      "text": "{0}: {1}"
+    },
+    {
+      "key": "cityadvisor.demand.names.more",
+      "text": "{0}ほか{1}件"
+    },
+    {
+      "key": "cityadvisor.demand.fixLines",
+      "text": "{2}"
+    },
+    {
+      "key": "cityadvisor.demand.abandon.fixHigh",
+      "text": "高所得の住宅はこれ以上ゾーニングしないでください。上の階級に上がる家族からしか生まれません。中所得の住宅の豊かさを上げてください。"
+    },
+    {
+      "key": "cityadvisor.fix.expandFinal",
+      "text": "拡張は元に戻せません。インスペクターには、建物を小さくするボタンがありません。"
+    },
+    {
+      "key": "cityadvisor.city.practices.title",
+      "text": "良い習慣"
+    },
+    {
+      "key": "cityadvisor.city.practices.protect",
+      "text": "<b>取り戻しにくいものを先に守りましょう。</b>電力と水道は100%未満に保ち、現金は3か月分の費用を残します。赤いカードを先に対処します。"
+    },
+    {
+      "key": "cityadvisor.city.practices.read",
+      "text": "<b>行動する前に限界を読みましょう。</b>拡張は元に戻せません。建物を小さくするボタンはありません。各カードは費用を示します。"
+    },
+    {
+      "key": "cityadvisor.city.practices.stop",
+      "text": "<b>早めに止まりましょう。</b>月次収支がマイナスなら、急ぎのものだけを建設します。需要がゼロ未満なら、その階級はこれ以上ゾーニングしません。"
+    },
+    {
+      "key": "cityadvisor.city.practices.check",
+      "text": "<b>選択を確かめましょう。</b>変更したら、このタブに戻ります。収支や需要が悪化したら、できれば変更を元に戻します。"
     }
   ]
 }

@@ -19,6 +19,9 @@ namespace CityAdvisor.src.Core.Outcomes
         /// <summary>Jobless share of the workforce, in percent.</summary>
         public float Rate { get; init; }
 
+        /// <summary>The unemployment the game shows and uses for the growth (Economy.unemployment), in percent. Softened below 8 000 residents.</summary>
+        public float ShownRate { get; init; }
+
         /// <summary>Sum of the free jobs (jobs less workers) of the built commercial, industrial and office lots.</summary>
         public int FreeBusinessJobs { get; init; }
 

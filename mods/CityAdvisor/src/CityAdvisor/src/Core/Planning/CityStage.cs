@@ -24,6 +24,27 @@ namespace CityAdvisor.src.Core.Planning
         /// </summary>
         public const int BusAdviceFrom = 3500;
 
+        /// <summary>
+        /// The population to use (1.3.0): the game's number, or, when the game still says 0 just after a load, the residents of the
+        /// homes the mod read. Null when neither is known (the panel says it is reading the city).
+        /// </summary>
+        public static int? PopulationOf(int? game, System.Collections.Generic.IEnumerable<CityAdvisor.src.Core.Outcomes.HomeHealthInput> homes)
+        {
+            if (game.HasValue && game.Value > 0)
+            {
+                return game;
+            }
+            int residents = 0;
+            if (homes != null)
+            {
+                foreach (CityAdvisor.src.Core.Outcomes.HomeHealthInput h in homes)
+                {
+                    residents += System.Math.Max(0, h.Residents);
+                }
+            }
+            return residents > 0 ? residents : (int?)null;
+        }
+
         /// <summary>True when the city is still too small for the service. False when the population is unknown.</summary>
         public static bool IsTooEarly(CoverageService service, int? population)
         {

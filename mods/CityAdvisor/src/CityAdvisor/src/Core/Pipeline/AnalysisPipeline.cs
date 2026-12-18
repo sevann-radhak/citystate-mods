@@ -89,7 +89,8 @@ namespace CityAdvisor.src.Core.Pipeline
         private static AnalysisOutput Finish(AnalysisInput input, CityReport report, List<Advice> baseCards, double analysisMs, Stopwatch clock, bool reused)
         {
             List<Advice> cards = new(baseCards);
-            cards.AddRange(TransitRules.Evaluate(input.TransitLines, input.PreviousTransitCounts, out Dictionary<int, int> counts));
+            cards.AddRange(ServicesAdvisor.WithDepotsFirst(
+                TransitRules.Evaluate(input.TransitLines, input.PreviousTransitCounts, out Dictionary<int, int> counts), report));
             TransitAdviceResult bus = null;
             if (input.BusAdvice != null)
             {
@@ -117,6 +118,6 @@ namespace CityAdvisor.src.Core.Pipeline
         }
 
         // The advisors keep no state: one set of them serves every run, on any thread.
-        private static readonly IAdvisor[] Advisors = { new ServicesAdvisor(), new AlertAdvisor(), new FinanceAdvisor() };
+        private static readonly IAdvisor[] Advisors = { new ServicesAdvisor(), new AlertAdvisor(), new FinanceAdvisor(), new DemandAdvisor() };
     }
 }

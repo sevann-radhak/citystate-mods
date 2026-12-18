@@ -45,6 +45,13 @@ namespace CityAdvisor.src.Core.Localization
                 return text;
             }
 
+            // Singular (1.3.0): the month texts have a "<key>.one" text for a count of 1 ("about 1 month", not "1 months").
+            // The count is their one int argument; money is not a count.
+            if (MonthKeys.Contains(key) && Array.Exists(args, a => a is int n && n == 1) && source.TryGet(key + OneSuffix, out string one))
+            {
+                text = one;
+            }
+
             object[] converted = new object[args.Length];
             for (int i = 0; i < args.Length; i++)
             {
@@ -61,6 +68,16 @@ namespace CityAdvisor.src.Core.Localization
                 return text;
             }
         }
+
+        /// <summary>The key suffix of the singular text, used when the int argument is 1.</summary>
+        public const string OneSuffix = ".one";
+
+        /// <summary>The cash and loan texts with "about {n} months": each has one int argument, the months.</summary>
+        public static readonly ISet<string> MonthKeys = new HashSet<string>(StringComparer.Ordinal)
+        {
+            TextKeys.FinanceNegativeCause, TextKeys.CityVerdictDeficit, TextKeys.CityVerdictUrgent,
+            TextKeys.MoneyMonthsAfter, TextKeys.MoneyFirst, CoachKeys.TaxMonths,
+        };
 
         private object Convert(object value)
         {

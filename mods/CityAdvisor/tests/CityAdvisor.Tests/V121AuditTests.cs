@@ -63,7 +63,7 @@ namespace CityAdvisor.Tests
         [InlineData(0f, ProblemId.LowBuildingBudget, Severity.Warning)]
         public void LowBuildingBudgetHasItsLevels(float budget, ProblemId problem, Severity severity)
         {
-            Diagnosis d = Engine.Diagnose(Building(b => b.BuildingBudget = budget), TestData.Calm());
+            Diagnosis d = Engine.Diagnose(Building(b => { b.BuildingBudget = budget; b.Users = b.Capacity * 0.6f; }), TestData.Calm());   // 1.3.0: a half-empty building at 75 % or more is not a problem
             Assert.Equal(problem, d.Problem);
             Assert.Equal(severity, d.Severity);
         }

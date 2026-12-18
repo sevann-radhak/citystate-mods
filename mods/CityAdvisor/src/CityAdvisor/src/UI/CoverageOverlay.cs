@@ -118,6 +118,7 @@ namespace CityAdvisor.src.UI
                 foreach (BuildingReport building in buildings)
                 {
                     Vector3 centre = new(building.Snapshot.X, building.Snapshot.Y, building.Snapshot.Z);
+                    // Every ring keeps the colour of its building, also when the building is switched off.
                     list.Add((centre, Palette.ForBuilding(building.Category, building.Snapshot.Kind)));
                 }
             }

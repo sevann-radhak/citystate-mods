@@ -25,6 +25,7 @@ namespace CityAdvisor.Tests
                 var sb = new StringBuilder();
                 sb.Append(a.Id).Append('|').Append(a.Severity).Append('|').Append(a.Category).Append('|').Append(a.Service).Append('|').Append(a.Impact).Append('|').Append(a.Homes);
                 sb.Append("|k:").Append(a.TitleKey).Append(',').Append(a.CauseKey).Append(',').Append(a.FixKey).Append(',').Append(a.NoteKey);
+                sb.Append("|c:").Append(a.ConsequenceKey);
                 sb.Append("|args:").Append(Fmt(a.Args));
                 sb.Append("|t:").Append(Fmt(a.Target));
                 sb.Append("|places:").Append(a.Places.Count).Append('/').Append(a.PlaceLevels.Count);

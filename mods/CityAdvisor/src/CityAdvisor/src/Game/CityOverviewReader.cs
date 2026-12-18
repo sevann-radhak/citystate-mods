@@ -12,6 +12,9 @@ namespace CityAdvisor.src.Game
     /// </summary>
     public static class CityOverviewReader
     {
+        /// <summary>1.3.0: false from a load until the first new month: the balance of the game is provisional (see FinanceSnapshot.Provisional).</summary>
+        public static bool BalanceConfirmed { get; set; }
+
         private const int HistoryMonthsForChange3 = 4;
         private const int HistoryMonthsForChange12 = 13;
 
@@ -23,6 +26,7 @@ namespace CityAdvisor.src.Game
                 Milestones = ReadMilestones(),
                 Pulse = ReadPulse(),
                 Economy = ReadEconomy(),
+                Demand = ReadDemand(),
             };
         }
 
@@ -72,6 +76,7 @@ namespace CityAdvisor.src.Game
                         s.Wealth += lu.realtime.wealth * residents;
                         s.Productivity += lu.realtime.productivity * residents;
                         s.Health += lu.realtime.healthcareCost * residents;
+                        s.Tax += lu.realtime.tax * residents;
                         if (lu.realtime.commuteSeconds > 400f)
                         {
                             s.CommuteOver += residents;
@@ -102,9 +107,10 @@ namespace CityAdvisor.src.Game
                 }
 
                 float[] snapshot = stats?.currentSnapshot;
-                float residential = Demand(estates, EstateType.LC) + Demand(estates, EstateType.MC) + Demand(estates, EstateType.UC);
-                float jobs = Demand(estates, EstateType.BR) + Demand(estates, EstateType.BO) + Demand(estates, EstateType.BI)
-                    + Demand(estates, EstateType.AR) + Demand(estates, EstateType.AO) + Demand(estates, EstateType.AI);
+                // G-12: only the classes that ask for more; a sector at +80 and one at -80 are not 0.
+                float residential = Mathf.Max(0f, Demand(estates, EstateType.LC)) + Mathf.Max(0f, Demand(estates, EstateType.MC)) + Mathf.Max(0f, Demand(estates, EstateType.UC));
+                float jobs = Mathf.Max(0f, Demand(estates, EstateType.BR)) + Mathf.Max(0f, Demand(estates, EstateType.BO)) + Mathf.Max(0f, Demand(estates, EstateType.BI))
+                    + Mathf.Max(0f, Demand(estates, EstateType.AR)) + Mathf.Max(0f, Demand(estates, EstateType.AO)) + Mathf.Max(0f, Demand(estates, EstateType.AI));
                 return new CityEconomy(sums[0].Of(estates.Get(classes[0]).taxRate), sums[1].Of(estates.Get(classes[1]).taxRate),
                     sums[2].Of(estates.Get(classes[2]).taxRate), schools, snapshot != null && snapshot.Length > 42 ? snapshot[42] : 0f, residential, jobs)
                 {
@@ -125,15 +131,59 @@ namespace CityAdvisor.src.Game
         /// <summary>Sums of one income class, weighted by residents.</summary>
         private sealed class ClassSums
         {
-            public double Residents, Wealth, Productivity, Health, CommuteOver, Penalty;
+            public double Residents, Wealth, Productivity, Health, CommuteOver, Penalty, Tax;
             public int Lots, Ready;
 
             public ClassStats Of(float taxRate)
             {
                 double r = Residents > 0.0 ? Residents : 1.0;
-                float taxScore = Mathf.Clamp(100f * (1f - (taxRate / 45f)), 0f, 100f);
+                // The game's own tax score of each home (LotUtils.UpdateResidentialProductivity): 60 % the rate of the home's
+                // class and 40 % the rates of its work places. It is not clamped: above 45 % it goes below zero and the wealth
+                // keeps falling. Without residents: the score of the class rate alone.
+                float taxScore = Residents > 0.0 ? (float)(Tax / r) : Mathf.Clamp(100f * (1f - (taxRate / 45f)), 0f, 100f);
                 return new ClassStats((int)Residents, Lots, (float)(Wealth / r), Ready, (float)(Productivity / r), (float)(Health / r),
                     (float)(CommuteOver / r * 100.0), taxScore, (float)(Penalty / r));
+            }
+        }
+
+        /// <summary>
+        /// The demand of each tax class (Estate.demand, maxDemand, minDemand, demandForecast, population, taxRate). Null on any
+        /// error. Reads only.
+        /// </summary>
+        private static DemandSnapshot ReadDemand()
+        {
+            try
+            {
+                if (World._ == null || World._.estateManager == null)
+                {
+                    return null;
+                }
+
+                EstateManager estates = World._.estateManager;
+                (TaxClass Class, EstateType Type)[] classes =
+                {
+                    (TaxClass.LowIncome, EstateType.LC),
+                    (TaxClass.MiddleIncome, EstateType.MC),
+                    (TaxClass.HighIncome, EstateType.UC),
+                    (TaxClass.BasicRetail, EstateType.BR),
+                    (TaxClass.AdvancedRetail, EstateType.AR),
+                    (TaxClass.BasicOffice, EstateType.BO),
+                    (TaxClass.AdvancedOffice, EstateType.AO),
+                    (TaxClass.BasicIndustry, EstateType.BI),
+                    (TaxClass.AdvancedIndustry, EstateType.AI),
+                };
+                List<DemandLine> lines = new();
+                foreach ((TaxClass taxClass, EstateType type) in classes)
+                {
+                    Estate estate = estates.Get(type);
+                    lines.Add(new DemandLine(taxClass, estate.demand, estate.maxDemand, estate.minDemand, estate.demandForecast,
+                        estate.population, estate.taxRate));
+                }
+                return new DemandSnapshot(lines);
+            }
+            catch (System.Exception)
+            {
+                return null;
             }
         }
 
@@ -152,6 +202,7 @@ namespace CityAdvisor.src.Game
                 {
                     Balance = budget.balance,
                     MonthlyCashFlow = budget.monthlyCashFlow,
+                    Provisional = !BalanceConfirmed,
                     TaxRevenue = budget.totalTaxRevenue,
                     ServiceCosts = budget.totalExpenses,
                     DebtTotal = budget.debtTotal,
@@ -160,6 +211,9 @@ namespace CityAdvisor.src.Game
                     DebtPayment = budget.debtPayment,
                     DebtInterest = budget.debtInterest,
                     DebtRepaymentRate = budget.debtRepaymentRate,
+                    ManualStep = budget.repayAmount,
+                    InvestStep = budget.investAmount,
+                    WithdrawStep = budget.withdrawAmount,
                     ModeledGdp = budget.modeledCityGDP,
                     AutoLoan = budget.autoLoan,
                     AutoLoanRoom = budget.AutoLoanRoom(),

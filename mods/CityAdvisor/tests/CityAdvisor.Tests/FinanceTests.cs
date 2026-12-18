@@ -118,9 +118,35 @@ namespace CityAdvisor.Tests
         [Fact]
         public void HighDebtIsAboveHalfTheLimit()
         {
-            Assert.False(FinanceMath.IsHighDebt(Finance(debt: 500, limit: 1000)));
-            Assert.True(FinanceMath.IsHighDebt(Finance(debt: 501, limit: 1000)));
+            Assert.False(FinanceMath.IsHighDebt(Finance(debt: 500, limit: 1000, gdp: 1000)));
+            Assert.True(FinanceMath.IsHighDebt(Finance(debt: 501, limit: 1000, gdp: 1000)));
             Assert.False(FinanceMath.IsHighDebt(Finance(debt: 501, limit: 0)));
+        }
+
+        // ---------- 1.3.0: the balance is provisional from a load until the first new month ----------
+
+        [Fact]
+        public void AProvisionalBalanceGivesNoMonthsOfCash()
+        {
+            FinanceSnapshot f = Finance(balance: 1000, flow: -100) with { Provisional = true };
+            Assert.Null(FinanceMath.MonthsOfCash(f));
+            Assert.Equal(FinanceVerdict.Deficit, FinanceView.Verdict(f));   // never "urgent" from months that are not known
+            Assert.Null(FinanceMath.Spend(f, 0.0, 50.0).MonthsAfter);
+            Assert.Equal(10, FinanceMath.MonthsOfCash(f with { Provisional = false }));
+        }
+
+        [Fact]
+        public void NoNegativeCardAndNoBalanceInTheMoneyLineBeforeTheGameConfirmsTheBalance()
+        {
+            Assert.DoesNotContain(Cards(Finance(balance: 1000, flow: -100) with { Provisional = true }), a => a.TitleKey == TextKeys.FinanceNegativeTitle);
+            Assert.Contains(Cards(Finance(balance: 1000, flow: -100)), a => a.TitleKey == TextKeys.FinanceNegativeTitle);
+            Assert.True(FinanceMath.Spend(Finance(balance: 1000, flow: -100) with { Provisional = true }, 0.0, 50.0).Provisional);
+            foreach (string file in LocFiles.AllFiles())
+            {
+                Dictionary<string, string> loc = LocFiles.Load(file);
+                Assert.True(loc.ContainsKey(TextKeys.MoneyMonthlyOnly), file);
+                Assert.DoesNotContain("{1}", loc[TextKeys.MoneyMonthlyOnly]);
+            }
         }
 
         // ---------- Cards ----------
@@ -169,7 +195,7 @@ namespace CityAdvisor.Tests
         [Fact]
         public void HighDebtGetsAWarningCard()
         {
-            Advice a = Assert.Single(Cards(Finance(flow: 10, debt: 600, limit: 1000)));
+            Advice a = Assert.Single(Cards(Finance(flow: 10, debt: 600, limit: 1000, gdp: 1000)));
 
             Assert.Equal("finance|debt", a.Id);
             Assert.Equal(Severity.Warning, a.Severity);
@@ -201,6 +227,23 @@ namespace CityAdvisor.Tests
             var f = new TextFormatter(new TestData.DictionarySource(LocFiles.Load("English.json")));
             f.SetLanguage("English");
             Assert.Equal("The city loses $50 a month", new AdviceTexts(f, new ProblemTexts(f), _ => "x", v => "$" + Rounding.Whole(v)).Title(negative));
+        }
+
+        [Fact]
+        public void TheMoneyLineSaysLessThanAMonthInsteadOfZeroMonths()
+        {
+            foreach (string language in new[] { "English", "Spanish" })
+            {
+                var f = new TextFormatter(new TestData.DictionarySource(LocFiles.Load(language + ".json")));
+                f.SetLanguage(language);
+                var texts = new AdviceTexts(f, new ProblemTexts(f), _ => "x", v => "$" + Rounding.Whole(v));
+                var pay = new PaymentCheck(218000, PayVerdict.CannotPay, 0, 0, null, 98537);
+                string zero = texts.Money(new Advice { Spend = new SpendCheck(pay, 27160, -8519, -35679, 0, MoneyRisk.CannotPay) });
+                string three = texts.Money(new Advice { Spend = new SpendCheck(pay, 27160, -8519, -35679, 3, MoneyRisk.Danger) });
+                Assert.Contains(f.Get(TextKeys.FinanceNegativeCauseNow), zero);
+                Assert.DoesNotContain(f.Get(TextKeys.MoneyMonthsAfter, 0), zero);
+                Assert.Contains(f.Get(TextKeys.MoneyMonthsAfter, 3), three);
+            }
         }
 
         // ---------- Plan lines ----------
@@ -259,6 +302,225 @@ namespace CityAdvisor.Tests
             Assert.NotNull(card.Plan.Payment);
             Assert.Equal(card.Plan.Building.Blocks * 100.0, card.Plan.Payment.Price);
             Assert.Equal(PayVerdict.CannotPay, card.Plan.Payment.Verdict);
+        }
+
+        // ---------- 1.3.0 C1: spare cash ----------
+
+        /// <summary>Costs 100 000 a month, 10 000 of debt payment; the debt interest is the debt times the rate.</summary>
+        private static FinanceSnapshot Spare(double balance = 1000000, double debt = 0, double reserves = 0, double flow = 20000,
+            double rate = 0.005, float inflation = 2f)
+        {
+            return new FinanceSnapshot
+            {
+                Balance = balance, MonthlyCashFlow = flow, ServiceCosts = 100000, DebtPayment = 10000, DebtInterest = debt * rate,
+                DebtTotal = debt, DebtRepaymentRate = 1, ManualStep = 50000, ReserveMax = 10000000, Reserves = reserves,
+                InflationRate = inflation,
+            };
+        }
+
+        [Fact]
+        public void NoSpareCashAdviceWithANegativeMonthlyBalance()
+        {
+            Assert.Null(FinanceMath.IdleCash(Spare(flow: -1)));
+        }
+
+        [Fact]
+        public void NoSpareCashAdviceWhenBankrupt()
+        {
+            Assert.Null(FinanceMath.IdleCash(Spare() with { IsBankrupt = true }));
+        }
+
+        [Fact]
+        public void NoSpareCashAdviceWhenTheSpareIsLessThanAStep()
+        {
+            // Cushion 3 x (100 000 + 10 000 + 10 000) = 360 000; the spare is 40 000, less than the 50 000 step. No fund to move.
+            Assert.Null(FinanceMath.IdleCash(Spare(balance: 400000, debt: 2000000)));
+        }
+
+        [Fact]
+        public void DebtCaseSpendsTheWholeStepsOfTheSpare()
+        {
+            // Cushion 360 000, spare 640 000 = 12 whole steps of 50 000; the debt is larger.
+            IdleCashAdvice idle = FinanceMath.IdleCash(Spare(debt: 2000000));
+
+            Assert.Equal(IdleCase.Debt, idle.Case);
+            Assert.Equal(600000, idle.Amount, 6);
+            Assert.Equal(12, idle.Presses);
+            Assert.Equal(50000, idle.PerPress, 6);
+            Assert.Equal(400000, idle.KeptCash, 6);
+            Assert.Equal(600000 * (0.005 + 0.01), idle.MonthlyGain, 6);   // rate 0.5 % + repayment 1 %
+            Assert.Equal(1000000 * 2 / 100.0 / 12.0, idle.InflationLoss, 6);
+        }
+
+        [Fact]
+        public void DebtCaseOfLessThanAStepPaysTheDebtInOneTime()
+        {
+            IdleCashAdvice idle = FinanceMath.IdleCash(Spare(debt: 30000));
+
+            Assert.Equal(IdleCase.Debt, idle.Case);
+            Assert.Equal(30000, idle.Amount, 6);
+            Assert.Equal(1, idle.Presses);
+            Assert.Equal(30000, idle.PerPress, 6);
+        }
+
+        [Fact]
+        public void FundCaseInvestsTheSpareInTheFund()
+        {
+            IdleCashAdvice idle = FinanceMath.IdleCash(Spare(reserves: 100000));
+
+            Assert.Equal(IdleCase.Fund, idle.Case);
+            Assert.Equal(650000, idle.Amount, 6);
+            Assert.Equal(13, idle.Presses);
+            Assert.Equal(350000, idle.KeptCash, 6);
+        }
+
+        [Fact]
+        public void FundCaseStopsAtTheMaximumOfTheFund()
+        {
+            IdleCashAdvice idle = FinanceMath.IdleCash(Spare(reserves: 9800000));
+
+            Assert.Equal(IdleCase.Fund, idle.Case);
+            Assert.Equal(200000, idle.Amount, 6);
+            Assert.Equal(4, idle.Presses);
+        }
+
+        [Fact]
+        public void AFullFundGivesNoFundCase()
+        {
+            Assert.Null(FinanceMath.IdleCash(Spare(reserves: 10000000)));
+        }
+
+        [Fact]
+        public void FundWithDebtMovesTheSmallerOfFundAndDebt()
+        {
+            // The spare is less than a step, so the debt case does not apply: the fund pays the debt (2 % a year against 6 %).
+            IdleCashAdvice idle = FinanceMath.IdleCash(Spare(balance: 390000, debt: 2000000, reserves: 300000));
+
+            Assert.Equal(IdleCase.FundDebt, idle.Case);
+            Assert.Equal(300000, idle.Amount, 6);
+            Assert.Equal(300000 * 0.005, idle.MonthlyGain, 6);   // inflation 2 % = the fund's 2 %: only the debt rate counts
+            Assert.Equal(6.0, idle.DebtRatePerYear, 6);
+        }
+
+        [Fact]
+        public void TheDebtCaseComesBeforeTheFundWithDebt()
+        {
+            Assert.Equal(IdleCase.Debt, FinanceMath.IdleCash(Spare(debt: 2000000, reserves: 300000))!.Case);
+        }
+
+        [Fact]
+        public void TheInterestOfTheDebtIsReadFromTheGame()
+        {
+            // The game's interest is 2 % of the debt a month, not the base game's 0.5 %.
+            var f = new FinanceSnapshot { DebtTotal = 2000000, DebtInterest = 40000 };
+
+            Assert.Equal(0.02, FinanceMath.InterestRate(f), 9);
+            Assert.Equal(0.005, FinanceMath.InterestRate(new FinanceSnapshot()), 9);   // no debt: the base game's 0.5 %
+        }
+
+        [Fact]
+        public void TheLoanPaymentOfTheCheckUsesTheReadInterest()
+        {
+            var f = new FinanceSnapshot
+            {
+                Balance = 100, AutoLoan = true, AutoLoanRoom = 10000, AutoLoanStep = 100, DebtTotal = 2000000, DebtInterest = 20000,
+                DebtRepaymentRate = 5, ModeledGdp = 10000000,
+            };
+
+            PaymentCheck pay = FinanceMath.Check(f, 1000);
+
+            Assert.Equal(PayVerdict.Loan, pay.Verdict);
+            Assert.Equal(900 * (0.05 + 0.01), pay.LoanMonthly, 6);   // the loan 900; rate 5 % + interest 1 % (read from the game)
+        }
+
+        [Fact]
+        public void ATutorialDebtWithNoInterestGivesNoSpareCashAdvice()
+        {
+            Assert.Null(FinanceMath.IdleCash(Spare(debt: 2000000, rate: 0)));
+        }
+
+        [Fact]
+        public void ADebtUnderOneCountsAsNoDebt()
+        {
+            Assert.Equal(IdleCase.Fund, FinanceMath.IdleCash(Spare(debt: 0.4)).Case);
+        }
+
+        [Fact]
+        public void TheKeptCashIsAlwaysAtLeastTheCushion()
+        {
+            foreach (FinanceSnapshot f in new[] { Spare(debt: 7000, balance: 700000), Spare(reserves: 100000) })
+            {
+                IdleCashAdvice idle = FinanceMath.IdleCash(f);
+                Assert.NotNull(idle);
+                Assert.True(idle.KeptCash >= 3 * (100000 + 10000 + f.DebtInterest), "kept " + idle.KeptCash);
+            }
+
+            IdleCashAdvice small = FinanceMath.IdleCash(Spare(debt: 7000, balance: 700000));
+            Assert.Equal(7000, small.Amount);
+            Assert.Equal(693000, small.KeptCash);
+        }
+
+        [Fact]
+        public void TheFundToDebtCaseTakesWholePressesOutOfTheFund()
+        {
+            IdleCashAdvice idle = FinanceMath.IdleCash(Spare(balance: 360000, debt: 70000, reserves: 120000));   // spare 28 950: less than one step
+
+            Assert.Equal(IdleCase.FundDebt, idle.Case);
+            Assert.Equal(70000, idle.Amount);
+            Assert.Equal(100000, idle.Withdrawn);
+            Assert.Equal(50000, idle.PerPress);
+        }
+
+        [Fact]
+        public void TheFundCaseUsesTheInvestStep()
+        {
+            IdleCashAdvice idle = FinanceMath.IdleCash(Spare(reserves: 100000) with { InvestStep = 100000 });
+
+            Assert.Equal(IdleCase.Fund, idle.Case);
+            Assert.Equal(600000, idle.Amount);
+            Assert.Equal(6, idle.Presses);
+        }
+
+        [Fact]
+        public void TheFinanceAdvisorGivesOneSpareCashCardAtWatchLevel()
+        {
+            var city = new CityState { Overview = new CityOverview { Finance = Spare(debt: 2000000) } };
+            CitySnapshot snapshot = new(null, city, new Dictionary<CityAdvisor.src.Core.Coverage.CoverageService, CityAdvisor.src.Core.Planning.ServiceNumbers>());
+
+            Advice card = new FinanceAdvisor().Evaluate(snapshot).Single(a => a.Id.StartsWith("finance|idle", System.StringComparison.Ordinal));
+
+            Assert.Equal("finance|idleDebt", card.Id);
+            Assert.Equal(Severity.Watch, card.Severity);
+            Assert.False(card.IsProblem);
+            Assert.Equal(TextKeys.FinanceIdleDebtConsequence, card.ConsequenceKey);
+            Assert.Equal(10, card.Args.Count);   // 1.3.0 audit: the {9} argument is the name of the Budget button
+        }
+
+        [Fact]
+        public void EveryIdleCardReadsInEnglishWithAllItsPlaceholdersFilled()
+        {
+            var formatter = new TextFormatter(new TestData.DictionarySource(LocFiles.Load("English.json")));
+            var texts = new AdviceTexts(formatter, new ProblemTexts(formatter), _ => "Elementary School");
+            FinanceSnapshot[] cases =
+            {
+                Spare(debt: 2000000), Spare(reserves: 100000), Spare(balance: 390000, debt: 2000000, reserves: 300000),
+            };
+            foreach (FinanceSnapshot f in cases)
+            {
+                var city = new CityState { Overview = new CityOverview { Finance = f } };
+                CitySnapshot snapshot = new(null, city, new Dictionary<CityAdvisor.src.Core.Coverage.CoverageService, CityAdvisor.src.Core.Planning.ServiceNumbers>());
+                Advice card = new FinanceAdvisor().Evaluate(snapshot).Single(a => a.Id.StartsWith("finance|idle", System.StringComparison.Ordinal)
+                    || a.Id == "finance|fundDebt");
+
+                Assert.False(string.IsNullOrWhiteSpace(texts.Title(card)));
+                Assert.False(string.IsNullOrWhiteSpace(texts.Cause(card)));
+                Assert.False(string.IsNullOrWhiteSpace(texts.Fix(card)));
+                foreach (string text in new[] { texts.Title(card), texts.Cause(card), texts.Fix(card), texts.Consequence(card) })
+                {
+                    Assert.DoesNotContain("{", text);   // an unfilled placeholder would show here
+                    Assert.DoesNotContain("}", text);
+                }
+            }
         }
     }
 }
