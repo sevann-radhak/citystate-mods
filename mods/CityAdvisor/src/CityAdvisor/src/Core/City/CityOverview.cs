@@ -11,5 +11,8 @@ namespace CityAdvisor.src.Core.City
 
         /// <summary>The numbers of the goal plans. Null when the game could not give them.</summary>
         public CityEconomy Economy { get; init; }
+
+        /// <summary>The demand of the nine tax classes, in people (1.3.0, C4). Null when the game could not give it.</summary>
+        public DemandSnapshot Demand { get; init; }
     }
 }

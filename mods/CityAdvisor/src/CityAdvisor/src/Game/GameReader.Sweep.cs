@@ -673,6 +673,7 @@ namespace CityAdvisor.src.Game
                     Workforce = workforce,
                     Jobless = jobless,
                     Rate = workforce > 0 ? 100f * jobless / workforce : 0f,
+                    ShownRate = world.economy != null ? world.economy.unemployment : 0f,
                     FreeBusinessJobs = s.FreeJobs,
                     Sectors = list,
                     ResidentialDemand = (int)demand,

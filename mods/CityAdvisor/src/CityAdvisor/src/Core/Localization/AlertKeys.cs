@@ -16,6 +16,13 @@ namespace CityAdvisor.src.Core.Localization
         public const string JobsFixTax = Prefix + "jobs.fixTax";
         public const string JobsFixRoute = Prefix + "jobs.fixRoute";
         public const string JobsSector = Prefix + "jobs.sector";
+        /// <summary>The card of the game's growth without its alert (1.3.0, C5): watch level, then the warning level. Full keys, not under the alert prefix.</summary>
+        public const string JobsGrowthTitle = "cityadvisor.jobs.growth.title";
+        public const string JobsStopTitle = "cityadvisor.jobs.stop.title";
+        /// <summary>The note of a small city, where the game softens the shown unemployment (1.3.0, C5).</summary>
+        public const string JobsNoteSmall = "cityadvisor.jobs.note.small";
+        public const string JobsGrowthFixZone = "cityadvisor.jobs.growth.fixZone";
+        public const string JobsGrowthFixRoute = "cityadvisor.jobs.growth.fixRoute";
 
         public const string WorkersTitle = Prefix + "workers.title";
         public const string WorkersCause = Prefix + "workers.cause";
@@ -63,7 +70,9 @@ namespace CityAdvisor.src.Core.Localization
             {
                 List<string> keys = new()
                 {
-                    JobsCause, JobsFixZone, JobsFixTax, JobsFixRoute, JobsSector, WorkersCause, WorkersFix, WorkersJobless,
+                    JobsCause, JobsFixZone, JobsFixTax, JobsFixRoute, JobsSector, JobsGrowthTitle, JobsStopTitle, JobsNoteSmall,
+                    JobsGrowthFixZone, JobsGrowthFixRoute,
+                    WorkersCause, WorkersFix, WorkersJobless,
                     LandCause, LandFixSecurity, LandFixAir, LandFixRoad, LandNote, ParkingCause, ParkingFix, AccessCause, AccessFix,
                     FloodCause, FloodFix, PartSecurity, PartAir, PartRoad,
                 };

@@ -38,6 +38,73 @@ namespace CityAdvisor.src.Core.City
                 : (int)Math.Floor(Math.Max(0.0, f.Balance + Room(f)) / -f.MonthlyCashFlow);
         }
 
+        /// <summary>
+        /// The monthly interest rate of the debt (E10, 1.3.0): its interest over the debt. Without debt, the base game's 0.5 %.
+        /// A mod that changes the interest is read from the game, not from the constant.
+        /// </summary>
+        public static double InterestRate(FinanceSnapshot f)
+        {
+            return f != null && f.DebtTotal > 0.0 ? f.DebtInterest / f.DebtTotal : DebtMonthlyInterest;
+        }
+
+        /// <summary>
+        /// The spare cash advice (C1, 1.3.0). Null without advice: bankruptcy, a negative monthly balance, or no spare cash for a
+        /// step when there is no fund to move. The cushion is 3 months of fixed costs (a choice of the mod).
+        /// Cases, first that applies: pay back debt from the spare cash; invest the spare cash in the fund; move the fund to the debt.
+        /// </summary>
+        public static IdleCashAdvice IdleCash(FinanceSnapshot f)
+        {
+            if (f == null || f.IsBankrupt || f.MonthlyCashFlow < 0.0 || f.ManualStep <= 0.0)
+            {
+                return null;
+            }
+
+            double debt = f.DebtTotal >= 1.0 ? f.DebtTotal : 0.0;   // G-08: a debt under 1 is no debt
+            if (debt > 0.0 && f.DebtInterest <= 0.0)
+            {
+                return null;   // G-06: the tutorial waives the debt (no payment, no interest)
+            }
+
+            double cushion = IdleCushionMonths * (f.ServiceCosts + f.DebtPayment + f.DebtInterest);
+            double spare = f.Balance - cushion;
+            double inflationLoss = f.Balance * f.InflationRate / 100.0 / 12.0;
+            double rate = InterestRate(f);
+
+            if (debt > 0.0 && spare >= f.ManualStep)
+            {
+                double amount = Math.Min(Math.Floor(spare / f.ManualStep) * f.ManualStep, debt);
+                return IdleAdvice(IdleCase.Debt, amount, f.ManualStep, f, inflationLoss, amount * (rate + f.DebtRepaymentRate / 100.0));
+            }
+
+            if (debt <= 0.0 && f.InvestStep > 0.0 && spare >= f.InvestStep && f.Reserves < f.ReserveMax)
+            {
+                double amount = Math.Min(Math.Floor(spare / f.InvestStep) * f.InvestStep, f.ReserveMax - f.Reserves);
+                return IdleAdvice(IdleCase.Fund, amount, f.InvestStep, f, inflationLoss, 0.0);
+            }
+
+            if (debt > 0.0 && f.Reserves > 0.0 && f.WithdrawStep > 0.0)
+            {
+                // The fund earns up to 2 % a year (the game's reserve earnings); the debt costs its rate. Moving the money saves both.
+                // The button takes min(step, fund) each time: whole presses, never more than the fund.
+                double amount = Math.Min(f.Reserves, debt);
+                double withdrawn = Math.Min(f.Reserves, Math.Ceiling(amount / f.WithdrawStep) * f.WithdrawStep);
+                double saving = amount * (rate + (f.InflationRate - Math.Min(f.InflationRate, 2f)) / 1200.0);
+                return IdleAdvice(IdleCase.FundDebt, amount, f.WithdrawStep, f, inflationLoss, saving)
+                    with { PerPress = Math.Min(f.WithdrawStep, f.Reserves), Withdrawn = withdrawn };
+            }
+
+            return null;
+        }
+
+        /// <summary>Months of fixed costs kept as cash (the mod's choice for 1.3.0).</summary>
+        public const int IdleCushionMonths = 3;
+
+        private static IdleCashAdvice IdleAdvice(IdleCase kind, double amount, double step, FinanceSnapshot f, double inflationLoss, double monthlyGain)
+        {
+            return new IdleCashAdvice(kind, amount, (int)Math.Ceiling(amount / step), Math.Min(step, amount), f.Balance - amount,
+                monthlyGain, inflationLoss, InterestRate(f) * 12.0 * 100.0);
+        }
+
         public static bool IsHighDebt(FinanceSnapshot f)
         {
             return f.DebtLimit > 0 && f.DebtTotal > HighDebtShare * f.DebtLimit;
@@ -62,7 +129,7 @@ namespace CityAdvisor.src.Core.City
                 double loan = Math.Min(Math.Ceiling((price - f.Balance) / step), Math.Floor(f.AutoLoanRoom / step)) * step;
                 double debtAfter = f.DebtTotal + loan;
                 double? ratio = f.ModeledGdp > 0 ? debtAfter / f.ModeledGdp * 100.0 : (double?)null;
-                double loanMonthly = loan * ((f.DebtRepaymentRate / 100.0) + DebtMonthlyInterest);
+                double loanMonthly = loan * ((f.DebtRepaymentRate / 100.0) + InterestRate(f));
                 return new PaymentCheck(price, PayVerdict.Loan, loan, debtAfter, ratio, 0.0, loanMonthly);
             }
 

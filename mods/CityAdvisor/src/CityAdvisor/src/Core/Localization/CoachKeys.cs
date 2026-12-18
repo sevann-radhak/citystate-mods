@@ -43,6 +43,10 @@ namespace CityAdvisor.src.Core.Localization
         public const string Jobs = Prefix + "jobs";
         public const string Pop = Prefix + "pop";
 
+        // The step when the demand is below 1 (no more jobs or residents wanted): 1.3.0, B4
+        public const string JobsNone = Prefix + "jobs.none";
+        public const string PopNone = Prefix + "pop.none";
+
 
         // The "Do this" list of a goal plan (GoalCoach.Actions)
         public const string CostFree = Prefix + "cost.free";
@@ -92,7 +96,7 @@ namespace CityAdvisor.src.Core.Localization
         {
             TaxCost, TaxPoints, TaxSources, TaxMonths, TaxDebtPay, TaxWealth, ClassReady, ClassProductivity, ClassHealth, ClassCommute, ClassTax,
             CostFree, CostMonthly, CostOnce, CostTaxes, CostTaxesPerPoint, CostMonthlyPerPoint, CostProps, DoCutWaste, EffectCutWaste, DoDebtRateDown, EffectDebtRateDown, DoTaxTo, EffectGoalDone, DoTaxPoints, EffectWealthPerPoint, DoEducation, DoHealthCard, DoCommute, DoTaxOne, EffectWealth, DoExpandSchools, DoNewSchool, EffectSchoolQuality, DoUniversity, EffectUniversity, DoMixHomes, DoDebtRateUp, EffectDebtSooner, DoHospital, DoHospitalFund, DoNature, DoPollution, EffectHealth, DoShops, DoTraffic, DoUtility, DoCrimeCard, DoHomesForJobs, DoJobs, DoHomes, EffectPart,
-            EduFull, EduUniversity, EduQuality, EduSlow, SchoolsMix, DebtMonths, DebtRate, HealthCause, Part, Jobs, Pop,
+            EduFull, EduUniversity, EduQuality, EduSlow, SchoolsMix, DebtMonths, DebtRate, HealthCause, Part, Jobs, Pop, JobsNone, PopNone,
         };
     }
 }

@@ -297,6 +297,7 @@ namespace CityAdvisor.src.Core.Advising
                     CauseKey = CrimeKeys.Cause,
                     FixKey = CrimeKeys.Fix,
                     NoteKey = note is string ? null : CrimeKeys.Note,
+                    ConsequenceKey = TextKeys.ConsequenceCrime,
                     Args = new object[]
                     {
                         members.Count, Rounding.Whole(zone.MinSecurity), why, new NumberedSteps(lines), string.Empty,   // {4} was the final security: not given (the formula is not checked yet)
@@ -495,6 +496,7 @@ namespace CityAdvisor.src.Core.Advising
                 CauseKey = watch ? HealthKeys.CauseWatch : HealthKeys.Cause,
                 FixKey = HealthKeys.Fix(main),
                 NoteKey = full > 0 ? HealthKeys.Counted(HealthKeys.Forecast, full) : null,
+                ConsequenceKey = TextKeys.ConsequenceHealth,
                 Args = new object[] { worst.Count, Rounding.Whole(limit), causes, full, limitPopulation },
                 Category = Category.Health,
                 Service = CoverageService.Hospital,
@@ -724,6 +726,7 @@ namespace CityAdvisor.src.Core.Advising
                 TitleKey = AdviceKeys.OversupplyTitle,
                 CauseKey = AdviceKeys.OversupplyCause,
                 FixKey = AdviceKeys.OversupplyFix,
+                ConsequenceKey = TextKeys.ConsequenceExpenses,
                 Args = new object[] { balance.Service, balance.Oversized, Rounding.Whole(b.Users), Rounding.Whole(b.ExpectedCapacity) },
                 Impact = Impact.Economy,
                 Homes = HomesOf(balance.Service, new HashSet<int> { b.LotIndex }, lots),
@@ -818,6 +821,7 @@ namespace CityAdvisor.src.Core.Advising
             return new Advice
             {
                 NoteKey = needed.HasValue ? AdviceKeys.NoteNetworkNeed : null,
+                ConsequenceKey = ProblemKeys.Consequence(group.Problem, group.Category),
                 Args = needed.HasValue ? new object[] { Rounding.Whole(needed.Value) } : Array.Empty<object>(),
                 Id = "buildings|" + group.Key,
                 Domain = AdviceDomain.Services,

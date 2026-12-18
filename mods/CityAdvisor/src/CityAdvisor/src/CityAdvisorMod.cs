@@ -1562,7 +1562,7 @@ namespace CityAdvisor.src
 
         bool IPanelHost.IsNewChipVisible(string id)
         {
-            return WhatsNew.ChipVisible(id, settings.seenNew, settings.newCityLoads);
+            return WhatsNew.ChipShown(id, settings.seenNew, settings.newCityLoads);
         }
 
         void IPanelHost.DismissNewChip(string id)
@@ -1806,7 +1806,7 @@ namespace CityAdvisor.src
                 {
                     Theme = () => settings.theme,
                     SetTheme = SetTheme,
-                    ThemeChipVisible = () => WhatsNew.ChipVisible(WhatsNew.ChipTheme, settings.seenNew, settings.newCityLoads),
+                    ThemeChipVisible = () => WhatsNew.ChipShown(WhatsNew.ChipTheme, settings.seenNew, settings.newCityLoads),
                     DismissThemeChip = () => ((IPanelHost)this).DismissNewChip(WhatsNew.ChipTheme),
                 });
         }

@@ -34,17 +34,16 @@ namespace CityAdvisor.Tests
         }
 
         [Fact]
-        public void APlayerFrom120SeesTheCardsOfThisVersionOnly()
+        public void APlayerFrom120SeesTheCardsAfterHisVersion()
         {
             IReadOnlyList<WhatsNewCard> cards = WhatsNew.CardsFor("1.2.0");
-            Assert.Equal(3, cards.Count);
-            Assert.All(cards, c => Assert.Equal("1.2.1", c.Version));
+            Assert.Equal(new[] { "1.3.0", "1.3.0", "1.3.0", "1.2.1" }, cards.Select(c => c.Version));
         }
 
         [Fact]
         public void APlayerFrom110SeesThisVersionAnd120()
         {
-            Assert.Equal(new[] { "1.2.1", "1.2.1", "1.2.1", "1.2.0" }, WhatsNew.CardsFor("1.1.0").Select(c => c.Version));
+            Assert.Equal(new[] { "1.3.0", "1.3.0", "1.3.0", "1.2.1", "1.2.0" }, WhatsNew.CardsFor("1.1.0").Select(c => c.Version));
         }
 
         [Theory]
@@ -53,11 +52,10 @@ namespace CityAdvisor.Tests
         [InlineData("")]
         public void APlayerFrom100SeesTheCardsOfEveryVersionNewestFirst(string lastSeen)
         {
-            Assert.Equal(new[] { "1.2.1", "1.2.1", "1.2.1", "1.2.0", "1.1.0" }, WhatsNew.CardsFor(lastSeen).Select(c => c.Version));
+            Assert.Equal(new[] { "1.3.0", "1.3.0", "1.3.0", "1.2.1", "1.2.0", "1.1.0" }, WhatsNew.CardsFor(lastSeen).Select(c => c.Version));
         }
 
         [Theory]
-        [InlineData("1.2.1")]
         [InlineData("1.3.0")]
         [InlineData("2.0")]
         public void APlayerWhoSawThisVersionSeesNothing(string lastSeen)
@@ -66,25 +64,24 @@ namespace CityAdvisor.Tests
         }
 
         [Fact]
-        public void TheCardsAreTheBusAdviceTheDarkThemeAndTheSpeed()
+        public void TheCardsOfThisVersionHaveNoButton()
         {
             IReadOnlyList<WhatsNewCard> cards = WhatsNew.CardsFor("1.2.0");
-            Assert.Equal(WhatsNewAction.ShowBusAdvice, cards[0].Action);
-            Assert.Equal(WhatsNewAction.TryDarkTheme, cards[1].Action);
-            Assert.Equal(WhatsNewAction.None, cards[2].Action);
-            Assert.Equal(TextKeys.WhatsNewShow, cards[0].ButtonKey);
-            Assert.Equal(TextKeys.WhatsNewTry, cards[1].ButtonKey);
-            Assert.Null(cards[2].ButtonKey);
+            Assert.All(cards, c => Assert.Equal(WhatsNewAction.None, c.Action));
+            Assert.All(cards, c => Assert.Null(c.ButtonKey));
         }
 
         [Fact]
-        public void TheThemeButtonTogglesItsLabel()
+        public void TheBusAdviceAndTheThemeButtonsStillWork()
         {
-            IReadOnlyList<WhatsNewCard> cards = WhatsNew.CardsFor("1.2.0");
-            Assert.Equal(TextKeys.WhatsNewTry, cards[1].ButtonKeyFor(false));
-            Assert.Equal(TextKeys.ConfigThemeLight, cards[1].ButtonKeyFor(true));
-            Assert.Equal(TextKeys.WhatsNewShow, cards[0].ButtonKeyFor(true));
-            Assert.Null(cards[2].ButtonKeyFor(true));
+            var bus = new WhatsNewCard("1.2.1", "t", "b", WhatsNewAction.ShowBusAdvice);
+            var theme = new WhatsNewCard("1.2.1", "t", "b", WhatsNewAction.TryDarkTheme);
+            Assert.Equal(TextKeys.WhatsNewShow, bus.ButtonKey);
+            Assert.Equal(TextKeys.WhatsNewTry, theme.ButtonKey);
+            Assert.Equal(TextKeys.WhatsNewTry, theme.ButtonKeyFor(false));
+            Assert.Equal(TextKeys.ConfigThemeLight, theme.ButtonKeyFor(true));
+            Assert.Equal(TextKeys.WhatsNewShow, bus.ButtonKeyFor(true));
+            Assert.Null(new WhatsNewCard("1.2.1", "t", "b", WhatsNewAction.None).ButtonKeyFor(true));
         }
 
         [Fact]
@@ -191,9 +188,11 @@ namespace CityAdvisor.Tests
         }
 
         [Fact]
-        public void TheChipIdsAreTheBusAdviceAndTheTheme()
+        public void Version130HasNoNewChips()
         {
-            Assert.Equal(new[] { WhatsNew.ChipBusAdvice, WhatsNew.ChipTheme }, WhatsNew.ChipIds);
+            Assert.Empty(WhatsNew.ChipIds);
+            Assert.False(WhatsNew.ChipShown(WhatsNew.ChipBusAdvice, new List<string>(), 0));
+            Assert.False(WhatsNew.ChipShown(WhatsNew.ChipTheme, null, 0));
         }
 
         [Fact]

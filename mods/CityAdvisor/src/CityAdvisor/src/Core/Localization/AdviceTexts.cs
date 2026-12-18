@@ -57,6 +57,12 @@ namespace CityAdvisor.src.Core.Localization
             return advice.NoteKey == null ? string.Empty : Get(advice.NoteKey, advice);
         }
 
+        /// <summary>The "If you do nothing" line: what the problem puts at stake. Empty when the card has none.</summary>
+        public string Consequence(Advice advice)
+        {
+            return advice.ConsequenceKey == null ? string.Empty : Get(advice.ConsequenceKey, advice);
+        }
+
         /// <summary>
         /// The money of a card that spends: price and how it is paid, the monthly cost with the balance before and after, and
         /// the months the cash lasts when the balance turns negative. Empty when the card spends nothing.

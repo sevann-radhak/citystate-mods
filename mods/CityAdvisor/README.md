@@ -2,7 +2,19 @@
 
 A read-only advisor for Citystate Metropolis. It shows public services, explains problems, and proposes where to build next. It never changes the city.
 
-**Version:** 1.2.1 · **Languages:** 14 · **Tests:** 927 (+17 local contract tests) · **License:** MIT
+**Version:** 1.3.0 · **Languages:** 14 · **Tests:** 1048 (+18 local contract tests) · **License:** MIT
+
+## Changes in 1.3.0
+
+- **If you do nothing.** Problem cards have a new line between the cause and the solution: what the game does if you do not act. Only facts read in the game's code.
+- **What to do with your cash.** With spare cash, a card says to pay back debt, to put money in the sovereign fund, or to move the fund to the debt. It names the button of the Budget window, says how much your monthly balance goes up, and always keeps at least 3 months of costs in cash.
+- **Demand in plain words.** The City tab has a Demand section: for each class, how many residents or jobs are missing or too many, where business demand is going, and a warning before the game abandons buildings or moves homes down a class.
+- **Unemployment in one sentence.** Free jobs per 100 people without a job, a card when the city grows more slowly (from 8% shown) or stops (12%), and a note when a small city's shown number differs from the real one.
+- **Good practices.** The City tab ends with four habits: protect what is hard to get back, read the limits (EXPAND cannot be undone), stop in time, and check your choice.
+- **Clearer texts.** Help texts of money, quality of life and productivity give the game's real numbers. EXPAND advice for a building that is nearly full says that it cannot be undone. Replacing a building: build the new one first.
+- **Detail box.** A selected problem card gets a taller box when the window has room; the solution always has priority and nothing is drawn under the buttons.
+- **What's new window.** Three cards for 1.3.0. The 1.2.1 news is one card without buttons, and the NEW chips of 1.2.1 are gone.
+- Details: [`docs/DESIGN-v1.3.0.md`](../../docs/DESIGN-v1.3.0.md).
 
 ## Changes in 1.2.1
 
@@ -34,7 +46,7 @@ A read-only advisor for Citystate Metropolis. It shows public services, explains
 | Vehicles | A small icon on each vehicle of the filter's fleet: buses (Transport), garbage trucks (Waste), ambulances (Health), police (Security), school buses (Education). It follows the vehicle. Hover: type, building or line, state. Every fleet is on in its filter by default; parked vehicles and the view of all: options. The detail shows "Vehicles: 5 (3 on the road, 2 parked)" and "Show vehicles" |
 | Vehicle card | Click a vehicle icon: state, speed, owner, bus line (or "Going back to the depot" for a bus without a line) and destination ("Landfill #2 · 620 m away"). "Go to destination" moves the camera and puts a "Destination" ring on the building. "Show route" draws the route still ahead of the vehicle. "Follow" keeps the camera on it. A bus on its line has no destination or route buttons: the line is on the map |
 | Vehicle list | Buildings tab: under the selected depot or service building, "Vehicles on the road (N)" with state, speed and line or distance. "Hide" / "View" closes and opens it. Click a row to open the vehicle card |
-| City tab | Next star goals with the game's advice, finances (cash, debt, loan room, costs, taxes), city pulse |
+| City tab | Next star goals with the game's advice, finances (cash, debt, loan room, costs, taxes), demand of each class, city pulse, good practices |
 | Goal plans | Click a goal that is not met: a short plan with the numbers of your city now (taxes, income classes, schools, debt, pulse). The first goal not met starts open |
 | Staff first | A building with few workers is a staff problem: the card says to fill the jobs first and never offers EXPAND while it would end up as wasted money |
 | The plan pin stays while you build | When you open a game build tool from a plan, the pin and ring stay on the map; the panel and markers hide. Menus, loading and confirmation screens hide the pin too, and the plan closes when you build the service near it |
@@ -51,7 +63,7 @@ A read-only advisor for Citystate Metropolis. It shows public services, explains
 | Game alerts | The game's alerts have real cards at the game's level: unemployment (jobs needed, sectors that ask for land, or the tax cut that gives jobs), businesses without workers, low land value (weakest part and fix), parking, no access or route, flood. The homes are marked on the map |
 | Plan | Proposed site for a new building, with cost and cash flow. The site ring closes with another selection, filter, tab, map icon or F6 off. It stays while a game build tool is open |
 | Options | Gear of the panel: language, ring strength, text size (- / + / reset), map layers, icon place, reset all |
-| Welcome tour | Shown once at the first city: 6 short steps (now with the City tab and the theme), Next / Back / Skip. Open it again from the gear |
+| Welcome tour | Shown once at the first city: 8 short steps, Next / Back / Skip. Open it again from the gear |
 | Languages | Follows the game language. English and Spanish are hand-written; others are automatic and say so on their language button in the options |
 
 ## Controls

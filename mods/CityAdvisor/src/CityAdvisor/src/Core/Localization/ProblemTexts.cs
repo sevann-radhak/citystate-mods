@@ -97,11 +97,11 @@ namespace CityAdvisor.src.Core.Localization
             {
                 ProblemId.None or ProblemId.UnderConstruction or ProblemId.Upgrading or ProblemId.Vacant => string.Empty,
                 ProblemId.DepotFull => string.Empty,   // Not a problem: other depots give buses. The fleet card has the real fix.
-                ProblemId.NearlyFull => CapacityFix(diagnosis, ProblemKeys.Fix(ProblemId.NearlyFull), TextKeys.FixNearlyFullMax),
+                ProblemId.NearlyFull => CapacityFix(diagnosis, ProblemKeys.Fix(ProblemId.NearlyFull), TextKeys.FixNearlyFullMax, early: true),
                 ProblemId.Full => CapacityFix(diagnosis, ProblemKeys.Fix(ProblemId.Full), TextKeys.FixFullMax),
                 ProblemId.OverCapacity => CapacityFix(diagnosis, TextKeys.FixOverCapacityExpand, TextKeys.FixOverCapacityMax),
                 ProblemId.FillingSoon when diagnosis.Severity == Severity.Warning =>
-                    CapacityFix(diagnosis, ProblemKeys.Fix(ProblemId.FillingSoon), TextKeys.FixFillingSoonMax),
+                    CapacityFix(diagnosis, ProblemKeys.Fix(ProblemId.FillingSoon), TextKeys.FixFillingSoonMax, early: true),
                 _ => text.Get(ProblemKeys.Fix(diagnosis.Problem)),
             };
         }
@@ -202,7 +202,7 @@ namespace CityAdvisor.src.Core.Localization
         /// Fix of a capacity problem: EXPAND when the game allows it (with what it gives and costs), else a new building.
         /// A funding hint follows when the funding is below 100 %.
         /// </summary>
-        private string CapacityFix(Diagnosis diagnosis, string expandKey, string maxKey)
+        private string CapacityFix(Diagnosis diagnosis, string expandKey, string maxKey, bool early = false)
         {
             // Staff first: the empty jobs come before any EXPAND (the game's EXPAND adds jobs, not workers).
             string fix = diagnosis.MissingWorkers > 0 ? text.Get(TextKeys.FixStaffFirst, diagnosis.MissingWorkers) + " " : string.Empty;
@@ -225,6 +225,10 @@ namespace CityAdvisor.src.Core.Localization
                 {
                     fix += " " + text.Get(TextKeys.FixExpandLoan);
                 }
+            }
+            if (early && diagnosis.CanExpand)
+            {
+                fix += " " + text.Get(TextKeys.FixExpandFinal);   // Practice 2: name the step that cannot be undone
             }
             if (diagnosis.CanExpand && !diagnosis.CanAffordExpand)
             {

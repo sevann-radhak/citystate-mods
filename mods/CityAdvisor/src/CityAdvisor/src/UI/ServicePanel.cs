@@ -369,17 +369,20 @@ namespace CityAdvisor.src.UI
                 tab = TabProblems;
             }
 
-            // The detail is one line when nothing is selected; the list grows to use the space. City mode has no detail.
-            bool hasSelection = !cityMode && (Find(report, host.SelectedLot) != null || host.SelectedProblem != null);
-            detailTop = hasSelection ? FooterTop - DetailHeight - 8f : EmptyDetailTop;
-            detailHeight = hasSelection ? DetailHeight : EmptyDetailHeight;
-
             // The rows under the cards: filter, chips (or the bus line of Transport), tabs, then the list.
             IReadOnlyList<ServiceKind> chips = host.ChipKinds;
             CategorySummary transport = report.Categories.FirstOrDefault(c => c.Category == Category.Transport);
             bool transportLine = chips.Count == 0 && filter.Contains(Category.Transport) && transport != null && transport.Count > 0;
             float tabTop = chips.Count > 0 || transportLine ? ChipTop + 64f : ChipTop;
             float listTop = cityMode ? CityListTop : tabTop + TabHeight + 12f;
+
+            // The detail is one line when nothing is selected; the list grows to use the space. City mode has no detail.
+            // U-01: a problem card gets a taller box when the list keeps its minimum (PanelLayout.ProblemDetailHeight).
+            bool buildingChosen = !cityMode && Find(report, host.SelectedLot) != null;
+            bool problemChosen = !cityMode && !buildingChosen && host.SelectedProblem != null;
+            bool hasSelection = buildingChosen || problemChosen;
+            detailHeight = problemChosen ? PanelLayout.ProblemDetailHeight(FooterTop, listTop) : hasSelection ? DetailHeight : EmptyDetailHeight;
+            detailTop = hasSelection ? FooterTop - detailHeight - 8f : EmptyDetailTop;
             float listBottom = cityMode ? FooterTop - 8f : detailTop - 12f;
 
             IReadOnlyList<Advice> cards = cityMode ? null : view.Cards(host.Advice);
@@ -757,6 +760,7 @@ namespace CityAdvisor.src.UI
             d.Add((int)Palette.Theme);
             d.Add(TextScale, 100);
             d.Add(hasSelection);
+            d.Add(detailHeight, 1);
             d.Add(host.SelectedLot);
             d.Add(host.SelectedProblem);
             BuildingReport selected = Find(report, host.SelectedLot);
@@ -796,6 +800,7 @@ namespace CityAdvisor.src.UI
             h.Add(host.AdviceTexts.Title(a));
             h.Add(host.AdviceTexts.Cause(a));
             h.Add(host.AdviceTexts.Note(a));
+            h.Add(host.AdviceTexts.Consequence(a));
             h.Add(host.AdviceTexts.Fix(a));
             h.Add(host.AdviceTexts.Money(a));
             h.Add(a.Places.Count);
@@ -1452,6 +1457,8 @@ namespace CityAdvisor.src.UI
             }
             string cause = host.AdviceTexts.Cause(advice);
             string note = host.AdviceTexts.Note(advice);
+            string consequence = host.AdviceTexts.Consequence(advice);
+            string consequenceLine = consequence.Length > 0 ? Amber(host.Text.Get(TextKeys.DetailConsequence)) + " " + consequence : string.Empty;
             string fix = Green(host.Text.Get(TextKeys.DetailSolution)) + " " + host.AdviceTexts.Fix(advice);
             string money = host.AdviceTexts.Money(advice);
             Color moneyInk = advice.Spend == null || advice.Spend.Risk == MoneyRisk.Fine ? Palette.InkMuted
@@ -1461,8 +1468,9 @@ namespace CityAdvisor.src.UI
             float causeHeight = Measure(cause, width, CardTextSize);
             float noteHeight = note.Length > 0 ? Measure(Amber(note), width, CardTextSize) : 0f;
             float fixHeight = Measure(fix, width, CardTextSize);
+            float consequenceHeight = consequence.Length > 0 ? Measure(consequenceLine, width, CardTextSize) : 0f;
             float moneyHeight = money.Length > 0 ? Measure(moneyLine, width, CardTextSize) : 0f;
-            float textBottom = 10f + titleHeight + 4f + causeHeight + 6f + (note.Length > 0 ? noteHeight + 6f : 0f) + fixHeight + 16f
+            float textBottom = 10f + titleHeight + 4f + causeHeight + 6f + (consequence.Length > 0 ? consequenceHeight + 6f : 0f) + (note.Length > 0 ? noteHeight + 6f : 0f) + fixHeight + 16f
                 + (money.Length > 0 ? moneyHeight + 6f : 0f);
             float body = Mathf.Max(textBottom, ActionsHeight(actions.Count));
 
@@ -1517,6 +1525,11 @@ namespace CityAdvisor.src.UI
             float y = 10f + titleHeight + 4f;
             _ = Para(r, cause, 28f, y, width, CardTextSize, causeHeight);
             y += causeHeight + 6f;
+            if (consequence.Length > 0)
+            {
+                _ = Para(r, consequenceLine, 28f, y, width, CardTextSize, consequenceHeight);
+                y += consequenceHeight + 6f;
+            }
             if (note.Length > 0)
             {
                 _ = Para(r, Amber(note), 28f, y, width, CardTextSize, noteHeight);
@@ -1847,7 +1860,6 @@ namespace CityAdvisor.src.UI
         /// buttons), and its buttons (places, plan, "Go" for one building) in one row at the right.
         /// </summary>
         private const int DetailTextSize = 28;
-        private const float DetailLine = 38f;
 
         private void ProblemDetail(RectTransform box, Advice advice)
         {
@@ -1862,21 +1874,31 @@ namespace CityAdvisor.src.UI
             _ = Box(box, 0f, 0f, 8f, detailHeight, Palette.ForSeverity(advice.Severity));
             _ = Text(box, "<b>" + host.AdviceTexts.Title(advice) + "</b>", 30, 10, (int)width, 54, 37);
 
-            // The cause, then the fix; both end above the row of buttons. The cause is not left out: a card shown with
-            // only a title and a fix (1.2.0) left the player with the question "why?" and a big empty box.
+            // U-01 (1.3.0 audit): cause, "If you do nothing" and fix share the room above the buttons (DetailLayout).
+            // The fix keeps two lines first; the consequence goes before the fix is cut. The list card shows every line in full.
             float bottom = actions.Count > 0 ? detailHeight - ActionHeight - 20f : detailHeight - 12f;
             float top = 68f;
-            string cause = host.AdviceTexts.Cause(advice);
+            const float textGap = 6f;
+            string cause = host.AdviceTexts.Cause(advice) ?? string.Empty;
             string fix = Green("<b>" + host.Text.Get(TextKeys.DetailSolution) + "</b>") + " " + host.AdviceTexts.Fix(advice);
-            float fixHeight = Mathf.Min(Measure(fix, width, DetailTextSize), 2f * DetailLine);
-            float causeRoom = Mathf.Max(DetailLine, bottom - top - fixHeight - 6f);
-            if (!string.IsNullOrEmpty(cause))
+            string consequence = host.AdviceTexts.Consequence(advice);
+            string consequenceLine = consequence.Length > 0 ? Amber("<b>" + host.Text.Get(TextKeys.DetailConsequence) + "</b>") + " " + consequence : string.Empty;
+            float line = Measure("Ag", width, DetailTextSize);
+            (float causeHeight, float consequenceHeight, float fixHeight) = DetailLayout.Split(bottom - top, line, textGap,
+                cause.Length > 0 ? Measure(cause, width, DetailTextSize) : 0f,
+                consequence.Length > 0 ? Measure(consequenceLine, width, DetailTextSize) : 0f,
+                Measure(fix, width, DetailTextSize));
+            if (causeHeight > 0f)
             {
-                float causeHeight = Mathf.Min(Measure(cause, width, DetailTextSize), causeRoom);
-                _ = Text(box, cause, 30, (int)top, (int)width, (int)causeHeight, DetailTextSize, wrap: true);
-                top += causeHeight + 6f;
+                DetailText(box, cause, top, causeHeight);
+                top += causeHeight + textGap;
             }
-            _ = Text(box, fix, 30, (int)top, (int)width, (int)Mathf.Min(fixHeight, Mathf.Max(DetailLine, bottom - top)), DetailTextSize, wrap: true);
+            if (consequenceHeight > 0f)
+            {
+                DetailText(box, consequenceLine, top, consequenceHeight);
+                top += consequenceHeight + textGap;
+            }
+            DetailText(box, fix, top, fixHeight);
 
             // One row at the right, at the foot of the box.
             const float buttonWidth = 250f, gap = 12f;
@@ -1891,6 +1913,14 @@ namespace CityAdvisor.src.UI
                     SGModUIResources.SetTooltip(button, a.Tooltip);
                 }
             }
+        }
+
+        /// <summary>A text of the problem detail: it wraps at the box width, keeps its size, and ends with "…" when its height is cut.</summary>
+        private void DetailText(RectTransform box, string s, float y, float height)
+        {
+            TMPro.TextMeshProUGUI label = Text(box, s, 30f, Mathf.Floor(y), (int)(Width - 60f), Mathf.CeilToInt(height), DetailTextSize, wrap: true);
+            label.enableAutoSizing = false;
+            label.fontSize = Scaled(DetailTextSize);
         }
 
         private void FillDetail(CityReport report, ProblemTexts texts)

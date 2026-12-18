@@ -14,7 +14,7 @@ namespace CityAdvisor.src.Core.Advising
     public static class AlertMath
     {
         /// <summary>Weights of the sectors in the business job target: (LC, MC, UC) for BR, BO, BI, AR, AO, AI (Economy.ComputeAndAddBusinessDemand).</summary>
-        private static readonly float[][] Weights =
+        internal static readonly float[][] Weights =
         {
             new[] { 0.33f, 0.25f, 0f },
             new[] { 0.33f, 0.20f, 0f },

@@ -55,10 +55,10 @@ namespace CityAdvisor.src.Core.Analysis
     public static class WhatsNew
     {
         /// <summary>The mod's version. A test keeps it equal to the one in mod.json.</summary>
-        public const string CurrentVersion = "1.2.1";
+        public const string CurrentVersion = "1.3.0";
 
         /// <summary>
-        /// The window shows at most this many cards, the newest first. 1.2.1 has three, 1.2.0 and 1.1.0 one each: a player coming from
+        /// The window shows at most this many cards, the newest first. 1.3.0 has three, 1.2.1, 1.2.0 and 1.1.0 one each: a player coming from
         /// 1.0.0 sees them all.
         /// </summary>
         public const int MaxCards = 6;
@@ -83,15 +83,22 @@ namespace CityAdvisor.src.Core.Analysis
         /// <summary>Chip id of the theme row in the options window.</summary>
         public const string ChipTheme = "theme";
 
-        /// <summary>Every NEW chip of the current version.</summary>
-        public static readonly IReadOnlyList<string> ChipIds = new[] { ChipBusAdvice, ChipTheme };
+        /// <summary>Every NEW chip of the current version. 1.3.0 has none: the chips of 1.2.1 are old news.</summary>
+        public static readonly IReadOnlyList<string> ChipIds = Array.Empty<string>();
+
+        /// <summary>A NEW chip shows only when it belongs to the current version (<see cref="ChipIds"/>) and is still visible.</summary>
+        public static bool ChipShown(string id, IReadOnlyCollection<string> retired, int cityLoads)
+        {
+            return id != null && ChipIds.Contains(id) && ChipVisible(id, retired, cityLoads);
+        }
 
         /// <summary>The cards of every version, in the order they are shown inside one version.</summary>
         public static readonly IReadOnlyList<WhatsNewCard> Table = new[]
         {
-            new WhatsNewCard("1.2.1", TextKeys.WhatsNewV121BusTitle, TextKeys.WhatsNewV121BusBody, WhatsNewAction.ShowBusAdvice),
-            new WhatsNewCard("1.2.1", TextKeys.WhatsNewV121ThemeTitle, TextKeys.WhatsNewV121ThemeBody, WhatsNewAction.TryDarkTheme),
-            new WhatsNewCard("1.2.1", TextKeys.WhatsNewV121SpeedTitle, TextKeys.WhatsNewV121SpeedBody, WhatsNewAction.None),
+            new WhatsNewCard("1.3.0", TextKeys.WhatsNewV130MoneyTitle, TextKeys.WhatsNewV130MoneyBody, WhatsNewAction.None),
+            new WhatsNewCard("1.3.0", TextKeys.WhatsNewV130DemandTitle, TextKeys.WhatsNewV130DemandBody, WhatsNewAction.None),
+            new WhatsNewCard("1.3.0", TextKeys.WhatsNewV130ConsequenceTitle, TextKeys.WhatsNewV130ConsequenceBody, WhatsNewAction.None),
+            new WhatsNewCard("1.2.1", TextKeys.WhatsNewV121Title, TextKeys.WhatsNewV121Body, WhatsNewAction.None),
             new WhatsNewCard("1.2.0", TextKeys.WhatsNewV120Title, TextKeys.WhatsNewV120Body, WhatsNewAction.None),
             new WhatsNewCard("1.1.0", TextKeys.WhatsNewV110Title, TextKeys.WhatsNewV110Body, WhatsNewAction.None),
         };

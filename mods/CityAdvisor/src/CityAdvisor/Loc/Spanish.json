@@ -402,7 +402,7 @@
     },
     {
       "key": "cityadvisor.fix.abandonedLowDemand",
-      "text": "Sube la demanda con más viviendas y empleos alrededor, o demuele el edificio."
+      "text": "Sube la demanda con más viviendas y puestos alrededor, o demuele el edificio."
     },
     {
       "key": "cityadvisor.cause.abandonedLowDemand",
@@ -1242,7 +1242,7 @@
     },
     {
       "key": "cityadvisor.health.cause",
-      "text": "El juego mira la salud de cada vivienda. Límite ahora: {1} puntos. Causas principales: {2}."
+      "text": "El juego da esta alerta a las viviendas con salud por debajo de {1}. Causas principales: {2}."
     },
     {
       "key": "cityadvisor.health.causeWatch",
@@ -1306,7 +1306,7 @@
     },
     {
       "key": "cityadvisor.gameAlert.cause",
-      "text": "El mod todavía no tiene una tarjeta para esto. Cuenta la alerta del juego."
+      "text": "City Advisor todavía no tiene consejo para esta alerta. Solo la cuenta."
     },
     {
       "key": "cityadvisor.gameAlert.others.title",
@@ -1550,7 +1550,7 @@
     },
     {
       "key": "cityadvisor.advice.fix.replace",
-      "text": "Reemplaza {3}: demuele el edificio pequeño y construye uno de {7} bloques. El botón Plan muestra el lugar."
+      "text": "Reemplaza {3}: primero construye uno de {7} bloques y después demuele el pequeño. Así sus usuarios siempre tienen un edificio. El botón Plan muestra el lugar."
     },
     {
       "key": "cityadvisor.card.chipOnRoad",
@@ -1806,7 +1806,7 @@
     },
     {
       "key": "cityadvisor.status.networkExpenses",
-      "text": "Sobra"
+      "text": "Sobredimensionado"
     },
     {
       "key": "cityadvisor.cause.networkExpenses",
@@ -2206,11 +2206,11 @@
     },
     {
       "key": "cityadvisor.help.city.tax",
-      "text": "<b>Ingresos fiscales</b>\nLo que pagan viviendas y empresas cada mes. Cada clase paga su tipo sobre su actividad: al 15%, un punto más da un 6,7% más de esa clase.\nPero más impuestos frenan la ciudad: las familias tienen menos dinero y las empresas producen menos."
+      "text": "<b>Ingresos fiscales</b>\nLo que pagan viviendas y empresas cada mes.\nEjemplo: una clase que paga 1 500 al mes con un tipo del 15% paga unos 100 más con el 16%.\nPero los impuestos altos frenan la ciudad: las familias tienen menos dinero, y las empresas producen menos y piden menos puestos.\nEl punto neutro es 18%. Por debajo, la riqueza de las viviendas sube."
     },
     {
       "key": "cityadvisor.help.city.costs",
-      "text": "<b>Costes de servicios</b>\nSueldos y mantenimiento de todos los edificios públicos. Los sueldos siguen a la productividad de la ciudad: por encima de 60, todos los servicios cuestan más."
+      "text": "<b>Costes de servicios</b>\nSueldos y mantenimiento de todos los edificios públicos.\nLos sueldos siguen a la productividad de la ciudad. Hasta 60 no cambian. Por encima suben: con productividad 75, todos los servicios cuestan un 25% más."
     },
     {
       "key": "cityadvisor.help.city.debt",
@@ -2226,19 +2226,19 @@
     },
     {
       "key": "cityadvisor.help.city.repayment",
-      "text": "<b>Pago de deuda</b>\nLa parte de la deuda que devuelves cada mes y su porcentaje."
+      "text": "<b>Pago de deuda</b>\nLa parte de la deuda que devuelves cada mes. Empieza en 1%. La cambias en la ventana Presupuesto.\nCon más pago, la deuda baja antes, pero el balance mensual baja ahora.\nAl 0% la deuda no baja y los intereses siguen."
     },
     {
       "key": "cityadvisor.help.city.interest",
-      "text": "<b>Intereses</b>\nEl precio mensual de la deuda. Menos deuda, menos intereses."
+      "text": "<b>Intereses</b>\nEl precio mensual de la deuda: un 0,5% de la deuda cada mes (6% al año). Menos deuda, menos intereses."
     },
     {
       "key": "cityadvisor.help.city.reserves",
-      "text": "<b>Fondo soberano</b>\nDinero que la ciudad guarda aparte de la caja."
+      "text": "<b>Fondo soberano</b>\nDinero que la ciudad ahorra aparte de la caja. Lo metes y lo sacas en la ventana Presupuesto, de 50 000 en 50 000. Máximo: 10 millones.\nLa caja pierde valor cada mes por la inflación. El fondo rinde hasta un 2% al año: con inflación de 2% o menos no pierde nada.\nUn fondo mayor que la deuda baja la inflación hasta 1 punto.\nSi tienes deuda, devuélvela primero: cuesta un 6% al año."
     },
     {
       "key": "cityadvisor.help.city.inflation",
-      "text": "<b>Inflación</b>\nLos precios suben. El segundo número es lo que le cuesta a la ciudad cada mes. Una inflación alta también baja el clima empresarial del pulso."
+      "text": "<b>Inflación</b>\nCada mes la inflación quita valor a tu dinero. El segundo número es lo que pierdes este mes.\nLa base es 2% al año. Sube con la deuda: más deuda frente a tu economía, más inflación.\nBaja hasta 1% cuando el fondo soberano es mayor que la deuda.\nUna inflación alta también baja la productividad de las empresas y el clima empresarial."
     },
     {
       "key": "cityadvisor.help.city.spending",
@@ -2246,7 +2246,7 @@
     },
     {
       "key": "cityadvisor.help.city.taxes",
-      "text": "<b>Impuestos</b>\nTipo e ingreso mensual de cada clase; la barra es su parte de los ingresos fiscales.\nViviendas: cada punto menos deja más dinero a las familias y las ayuda a subir a clase media (un objetivo de las próximas estrellas).\nEmpresas: menos impuestos suben el clima empresarial del pulso."
+      "text": "<b>Impuestos</b>\nTipo e ingreso mensual de cada clase; la barra es su parte de los ingresos fiscales.\nViviendas: cada punto menos deja más dinero a las familias. Las ayuda a subir a clase media, un objetivo de las próximas estrellas.\nEmpresas: menos impuestos suben su productividad, los puestos que piden y el clima empresarial del pulso."
     },
     {
       "key": "cityadvisor.help.pulse",
@@ -2254,7 +2254,7 @@
     },
     {
       "key": "cityadvisor.help.pulse.productivity",
-      "text": "<b>Productividad</b>\nCuánto producen las empresas. Marca los ingresos de las familias que trabajan en ellas.\nSale sobre todo de la educación y la calidad de vida de los trabajadores; después, del entorno y el alquiler del lugar de trabajo, la seguridad, el aparcamiento, el tiempo de reparto y el suministro de energía, agua y saneamiento.\nPor encima de 60 también sube los sueldos de los servicios públicos."
+      "text": "<b>Productividad</b>\nCuánto producen las empresas. Marca los ingresos de las familias que trabajan en ellas.\nLo que más pesa: la educación de los trabajadores.\nDespués, con un peso parecido: su calidad de vida, el entorno del lugar de trabajo, y el impuesto de la empresa junto con la inflación.\nPesa poco: el alquiler, la seguridad, el aparcamiento y el tiempo de reparto. Sin energía, agua o saneamiento baja todo.\nPor encima de 60 también sube los sueldos de los servicios públicos."
     },
     {
       "key": "cityadvisor.help.pulse.edulvl",
@@ -2266,7 +2266,7 @@
     },
     {
       "key": "cityadvisor.help.pulse.qol",
-      "text": "<b>Calidad de vida</b>\nCómo viven los residentes su día a día: entorno, salud, tiendas cerca, seguridad, tiempo de viaje, aparcamiento y las estrellas de la ciudad. Algunos objetivos de estrella piden esta puntuación."
+      "text": "<b>Calidad de vida</b>\nCómo viven los residentes su día a día. Algunos objetivos de estrella piden esta puntuación.\nLo que más pesa: el entorno de la vivienda (40%). Después: la salud, el viaje al trabajo y las tiendas cerca.\nLo que más quita: no tener agua (20 puntos), no tener aparcamiento (20), no tener energía (15) y poca seguridad (hasta 12).\nMás calidad de vida trae más residentes, y más de ellos son de renta media."
     },
     {
       "key": "cityadvisor.help.pulse.environ",
@@ -2338,7 +2338,7 @@
     },
     {
       "key": "cityadvisor.coach.tax.cost",
-      "text": "Bajar los impuestos residenciales a 10% cuesta {0}/mes. Balance después: {1}/mes."
+      "text": "Bajar los impuestos residenciales a 10% cuesta {0}/mes ahora. Balance después: {1}/mes."
     },
     {
       "key": "cityadvisor.coach.tax.points",
@@ -2346,7 +2346,7 @@
     },
     {
       "key": "cityadvisor.coach.tax.sources",
-      "text": "Busca primero el dinero: los edificios marcados como Sobra cuestan {0}/mes."
+      "text": "Busca primero el dinero: los edificios marcados como Sobredimensionado cuestan {0}/mes."
     },
     {
       "key": "cityadvisor.coach.tax.wealth",
@@ -2366,11 +2366,11 @@
     },
     {
       "key": "cityadvisor.coach.class.commute",
-      "text": "El {0}% de los residentes viaja más de 400 s al trabajo ({1} puntos menos). Pon empleos y transporte cerca."
+      "text": "El {0}% de los residentes tarda más de 400 segundos de juego en llegar al trabajo ({1} puntos menos). Pon puestos y transporte cerca."
     },
     {
       "key": "cityadvisor.coach.class.tax",
-      "text": "Los impuestos residenciales por encima del 18% quitan riqueza."
+      "text": "Los impuestos quitan {0} puntos de riqueza. El juego suma el impuesto de la vivienda (60%) y el del lugar de trabajo (40%). Juntos pasan del 18%."
     },
     {
       "key": "cityadvisor.coach.edu.full",
@@ -2386,7 +2386,7 @@
     },
     {
       "key": "cityadvisor.coach.edu.slow",
-      "text": "La educación cambia despacio: cada actualización cierra el 10% de la diferencia."
+      "text": "La educación sube despacio: cada vez recorre una décima parte de lo que falta. Verás el efecto con los meses."
     },
     {
       "key": "cityadvisor.coach.schools.mix",
@@ -2394,7 +2394,7 @@
     },
     {
       "key": "cityadvisor.coach.debt.months",
-      "text": "Al {1}% al mes, la deuda llega al 50% del PIB en unos {0} meses."
+      "text": "Al {1}% al mes, la deuda llega al 50% del PIB en unos {0} meses. Vale si la economía no cambia y no pides más préstamos."
     },
     {
       "key": "cityadvisor.coach.debt.rate",
@@ -2410,11 +2410,11 @@
     },
     {
       "key": "cityadvisor.coach.jobs",
-      "text": "Desempleo {0}%. Demanda de empleo: {1}. Zonifica oficinas, comercio o industria."
+      "text": "Desempleo {0}%. Las empresas piden sitio para unos {1} puestos más. Zonifica oficinas, comercio o industria."
     },
     {
       "key": "cityadvisor.coach.pop",
-      "text": "Demanda residencial: {0}. Zonifica viviendas donde hay empleo y servicios."
+      "text": "Quieren venir unos {0} residentes más. Zonifica viviendas donde hay empleo y servicios."
     },
     {
       "key": "cityadvisor.crime.why.newHomes",
@@ -2506,15 +2506,15 @@
     },
     {
       "key": "cityadvisor.alert.jobs.cause",
-      "text": "Desempleo {1}%: {2} personas sin trabajo y {3} puestos libres en empresas."
+      "text": "Desempleo {1}%: {2} personas sin trabajo y {3} puestos libres en empresas. Son {9} puestos libres por cada 100 personas sin trabajo."
     },
     {
       "key": "cityadvisor.alert.jobs.fixZone",
-      "text": "Zonifica unos {4} empleos cerca de las viviendas marcadas. Las empresas piden suelo: {5}."
+      "text": "Zonifica unos {4} puestos cerca de las viviendas marcadas. Las empresas piden suelo: {5}."
     },
     {
       "key": "cityadvisor.alert.jobs.fixTax",
-      "text": "Las empresas no piden más suelo. Baja el impuesto de {5} (ahora {6}%): cada punto menos da unos {7} empleos y cuesta unos {8}/mes de impuestos."
+      "text": "Las empresas no piden más suelo. Baja el impuesto de {5} (ahora {6}%): cada punto menos da unos {7} puestos y cuesta ahora unos {8}/mes de impuestos."
     },
     {
       "key": "cityadvisor.alert.jobs.fixRoute",
@@ -2578,7 +2578,7 @@
     },
     {
       "key": "cityadvisor.alert.land.cause",
-      "text": "Valor del suelo {1}; su altura necesita {2}. Lo más bajo aquí: {3} {4}/100."
+      "text": "El valor del suelo aquí es {1}. Un edificio de esta altura necesita {2}. Lo que más lo baja: {3} ({4} de 100)."
     },
     {
       "key": "cityadvisor.alert.part.security",
@@ -2938,11 +2938,11 @@
     },
     {
       "key": "cityadvisor.coach.cost.taxes",
-      "text": "Coste: {0}/mes menos de impuestos"
+      "text": "Coste ahora: {0}/mes menos de impuestos"
     },
     {
       "key": "cityadvisor.coach.cost.taxesPerPoint",
-      "text": "Coste: {0}/mes menos de impuestos por punto"
+      "text": "Coste ahora: {0}/mes menos de impuestos por punto"
     },
     {
       "key": "cityadvisor.coach.cost.monthlyPerPoint",
@@ -2954,7 +2954,7 @@
     },
     {
       "key": "cityadvisor.coach.do.cutWaste",
-      "text": "Baja el presupuesto de los edificios marcados como Sobra (Servicios, ordena por Coste)."
+      "text": "Baja el presupuesto de los edificios marcados como Sobredimensionado (Servicios, ordena por Coste)."
     },
     {
       "key": "cityadvisor.coach.effect.cutWaste",
@@ -3109,30 +3109,6 @@
       "text": "Cerrar"
     },
     {
-      "key": "cityadvisor.whatsnew.v121.bus.title",
-      "text": "Consejos de líneas de bus"
-    },
-    {
-      "key": "cityadvisor.whatsnew.v121.bus.body",
-      "text": "City Advisor ahora encuentra calles atascadas, líneas con pocos viajeros y zonas sin parada, y te dice cómo arreglar cada una. Busca las tarjetas NUEVO en Transporte."
-    },
-    {
-      "key": "cityadvisor.whatsnew.v121.theme.title",
-      "text": "Tema oscuro"
-    },
-    {
-      "key": "cityadvisor.whatsnew.v121.theme.body",
-      "text": "El panel tiene un aspecto oscuro. Elige Claro u Oscuro cuando quieras en el engranaje. Pulsa Probar para verlo; puedes volver."
-    },
-    {
-      "key": "cityadvisor.whatsnew.v121.speed.title",
-      "text": "Más fluido en ciudades grandes"
-    },
-    {
-      "key": "cityadvisor.whatsnew.v121.speed.body",
-      "text": "El panel y los escaneos ya no frenan las ciudades grandes."
-    },
-    {
       "key": "cityadvisor.whatsnew.v120.title",
       "text": "1.2.0 · Planes de objetivos y alertas"
     },
@@ -3251,6 +3227,362 @@
     {
       "key": "cityadvisor.action.showHomesStops",
       "text": "Ver viviendas y paradas"
+    },
+    {
+      "key": "cityadvisor.coach.jobs.none",
+      "text": "Desempleo {0}%. Las empresas no piden más sitio ahora. Baja un impuesto de empresas, o espera: más residentes traen más empresas."
+    },
+    {
+      "key": "cityadvisor.coach.pop.none",
+      "text": "Ahora no quiere venir nadie más. Baja el desempleo y sube la calidad de vida."
+    },
+    {
+      "key": "cityadvisor.detail.consequence",
+      "text": "Si no actúas:"
+    },
+    {
+      "key": "cityadvisor.consequence.full",
+      "text": "La calidad del servicio baja para todos sus usuarios. Al 200% de uso, la policía y los bomberos ya no dan servicio."
+    },
+    {
+      "key": "cityadvisor.consequence.full.education",
+      "text": "La calidad de la escuela baja. Con los meses baja la educación de sus viviendas, y con ella sus sueldos."
+    },
+    {
+      "key": "cityadvisor.consequence.full.health",
+      "text": "El hospital atiende peor. Baja la salud de sus viviendas y sube su coste de salud: les cuesta más llegar a clase media."
+    },
+    {
+      "key": "cityadvisor.consequence.full.security",
+      "text": "Sube el crimen en su zona. Bajan la calidad de vida y el valor del suelo."
+    },
+    {
+      "key": "cityadvisor.consequence.fillingSoon",
+      "text": "Cuando se llene, la calidad del servicio baja."
+    },
+    {
+      "key": "cityadvisor.consequence.fewWorkers",
+      "text": "El edificio atiende a menos gente: sus plazas dependen de los puestos cubiertos."
+    },
+    {
+      "key": "cityadvisor.consequence.noWorkers",
+      "text": "El edificio no atiende a nadie."
+    },
+    {
+      "key": "cityadvisor.consequence.network",
+      "text": "Con la red por encima del 100% no se construye ningún edificio nuevo en la ciudad. Por encima del 102%, el juego empieza a abandonar edificios."
+    },
+    {
+      "key": "cityadvisor.consequence.expenses",
+      "text": "Cada mes pagas plazas que nadie usa."
+    },
+    {
+      "key": "cityadvisor.consequence.busFleetShort",
+      "text": "Con menos buses, la espera es más larga y menos gente toma el bus."
+    },
+    {
+      "key": "cityadvisor.consequence.finance.negative",
+      "text": "En unos {1} meses se acaban la caja y el préstamo. Entonces el juego cierra todos los servicios menos energía, agua y residuos."
+    },
+    {
+      "key": "cityadvisor.consequence.finance.debt",
+      "text": "La deuda sube la inflación y los intereses. En el límite ({2}) el juego ya no presta: sin caja, es la bancarrota."
+    },
+    {
+      "key": "cityadvisor.consequence.alert.jobs",
+      "text": "Cuando el juego muestra un 12% de desempleo, dejan de llegar residentes. Por encima, la gente se va. La estrella 1 pide 10% o menos."
+    },
+    {
+      "key": "cityadvisor.consequence.alert.workers",
+      "text": "Una empresa sin trabajadores no produce y no paga impuestos."
+    },
+    {
+      "key": "cityadvisor.consequence.alert.parking",
+      "text": "Sin aparcamiento, una vivienda pierde hasta 20 puntos de calidad de vida."
+    },
+    {
+      "key": "cityadvisor.consequence.alert.access",
+      "text": "Después de 5 comprobaciones del juego, el edificio queda abandonado."
+    },
+    {
+      "key": "cityadvisor.consequence.alert.flood",
+      "text": "Después de 5 comprobaciones de inundación, el juego abandona el edificio."
+    },
+    {
+      "key": "cityadvisor.consequence.crime",
+      "text": "La poca seguridad quita hasta 12 puntos de calidad de vida y baja el valor del suelo de la zona."
+    },
+    {
+      "key": "cityadvisor.consequence.health",
+      "text": "La mala salud quita hasta 14 puntos de riqueza a una vivienda de renta baja. Así no llega a clase media."
+    },
+    {
+      "key": "cityadvisor.finance.idleDebt.title",
+      "text": "Caja de sobra: devuelve {0} de deuda"
+    },
+    {
+      "key": "cityadvisor.finance.idleDebt.cause",
+      "text": "Tienes {1} en caja y {2} de deuda. La deuda cuesta {3} al mes de intereses. La caja no rinde nada."
+    },
+    {
+      "key": "cityadvisor.finance.idleDebt.consequence",
+      "text": "Sigues pagando esos intereses. Además, la inflación quita unos {4} al mes a tu caja."
+    },
+    {
+      "key": "cityadvisor.finance.idleDebt.fix",
+      "text": "En la ventana Presupuesto, devuelve {0} de deuda con \"{9}\". Tu balance mensual sube unos {7}. Te quedan {8} en caja: al menos 3 meses de costes."
+    },
+    {
+      "key": "cityadvisor.finance.idleFund.title",
+      "text": "Caja de sobra: pasa {0} al fondo soberano"
+    },
+    {
+      "key": "cityadvisor.finance.idleFund.cause",
+      "text": "Tienes {1} en caja y no tienes deuda. La inflación ({2}%) quita unos {3} al mes a la caja."
+    },
+    {
+      "key": "cityadvisor.finance.idleFund.consequence",
+      "text": "La caja pierde unos {4} al año. El dinero en el fondo mantiene su valor."
+    },
+    {
+      "key": "cityadvisor.finance.idleFund.fix",
+      "text": "En la ventana Presupuesto, mete {0} en el fondo con \"{8}\". Puedes sacarlo cuando quieras. Te quedan {7} en caja: al menos 3 meses de costes."
+    },
+    {
+      "key": "cityadvisor.finance.fundDebt.title",
+      "text": "El fondo rinde menos de lo que cuesta la deuda"
+    },
+    {
+      "key": "cityadvisor.finance.fundDebt.cause",
+      "text": "Tienes {0} en el fondo soberano y {1} de deuda. El fondo rinde hasta un 2% al año. La deuda cuesta un {2}% al año."
+    },
+    {
+      "key": "cityadvisor.finance.fundDebt.fix",
+      "text": "En la ventana Presupuesto, saca {3} del fondo con \"{5}\". Después devuelve {6} de deuda con \"{7}\". Ahorras unos {4} al mes."
+    },
+    {
+      "key": "cityadvisor.jobs.growth.title",
+      "text": "Desempleo {0}%: la ciudad crece más despacio"
+    },
+    {
+      "key": "cityadvisor.jobs.stop.title",
+      "text": "Desempleo {0}%: no llegan residentes nuevos"
+    },
+    {
+      "key": "cityadvisor.jobs.note.small",
+      "text": "El juego muestra {10}%. En una ciudad de menos de 8 000 residentes suaviza la cifra. El desempleo real es {11}%."
+    },
+    {
+      "key": "cityadvisor.help.city.demand",
+      "text": "<b>Demanda</b>\nCuánta gente quiere venir (viviendas) y cuántos puestos quieren abrir las empresas.\nPositiva: falta sitio. Zonifica más. Negativa: sobra. No zonifiques más.\nMuy negativa: el juego abandona edificios con poca gente, unos pocos cada vez. Las viviendas de renta media y alta pueden antes bajar de clase.\nUn edificio se construye solo si cabe en la demanda: como mucho la demanda más 30 personas. Un lote demasiado grande se queda vacío.\nLas viviendas de renta alta no llegan de fuera: salen de familias que suben de clase. Las empresas avanzadas salen de residentes de renta media y alta."
+    },
+    {
+      "key": "cityadvisor.consequence.demand.abandon",
+      "text": "El juego abandona edificios de estas clases, unos pocos cada vez."
+    },
+    {
+      "key": "cityadvisor.consequence.demand.max",
+      "text": "En el máximo, la demanda baja sola: esa gente no viene."
+    },
+    {
+      "key": "cityadvisor.city.demand.title",
+      "text": "Demanda"
+    },
+    {
+      "key": "cityadvisor.city.demand.homes",
+      "text": "Viviendas"
+    },
+    {
+      "key": "cityadvisor.city.demand.business",
+      "text": "Empresas"
+    },
+    {
+      "key": "cityadvisor.demand.homes.risk",
+      "text": "Sobran viviendas. El juego puede abandonar los edificios con menos de {0} residentes."
+    },
+    {
+      "key": "cityadvisor.demand.homes.surplus",
+      "text": "Sobran viviendas para unos {0} residentes. No zonifiques más de esta clase."
+    },
+    {
+      "key": "cityadvisor.demand.homes.max",
+      "text": "Demanda al máximo. Zonifica ya: en el máximo, la demanda baja sola."
+    },
+    {
+      "key": "cityadvisor.demand.homes.need",
+      "text": "Faltan viviendas para unos {0} residentes."
+    },
+    {
+      "key": "cityadvisor.demand.jobs.risk",
+      "text": "Sobran puestos. El juego puede abandonar las empresas con menos de {0} puestos."
+    },
+    {
+      "key": "cityadvisor.demand.jobs.surplus",
+      "text": "Sobran unos {0} puestos. No zonifiques más de este tipo."
+    },
+    {
+      "key": "cityadvisor.demand.jobs.max",
+      "text": "Demanda al máximo. Zonifica más de este tipo."
+    },
+    {
+      "key": "cityadvisor.demand.jobs.need",
+      "text": "Falta sitio para unos {0} puestos."
+    },
+    {
+      "key": "cityadvisor.demand.balance",
+      "text": "En equilibrio."
+    },
+    {
+      "key": "cityadvisor.demand.rising",
+      "text": "Sube."
+    },
+    {
+      "key": "cityadvisor.demand.falling",
+      "text": "Baja."
+    },
+    {
+      "key": "cityadvisor.demand.toward",
+      "text": "Hacia dónde va: falta sitio para unos {0} puestos."
+    },
+    {
+      "key": "cityadvisor.demand.joined",
+      "text": "{0} {1}"
+    },
+    {
+      "key": "cityadvisor.demand.lines",
+      "text": "{1}"
+    },
+    {
+      "key": "cityadvisor.demand.abandon.title",
+      "text": "Hay demasiado construido: {0}"
+    },
+    {
+      "key": "cityadvisor.demand.abandon.fixHomes",
+      "text": "No zonifiques más de estas viviendas. Añade puestos y sube la calidad de vida: más gente querrá venir."
+    },
+    {
+      "key": "cityadvisor.demand.abandon.fixJobs",
+      "text": "No zonifiques más de estas empresas. Zonifica viviendas, o baja su impuesto: con cada punto menos las empresas piden más puestos."
+    },
+    {
+      "key": "cityadvisor.demand.surplus.title",
+      "text": "No zonifiques más: {0}"
+    },
+    {
+      "key": "cityadvisor.demand.surplus.fix",
+      "text": "Espera antes de zonificar más. La demanda vuelve a subir cuando la ciudad crece."
+    },
+    {
+      "key": "cityadvisor.demand.max.title",
+      "text": "Faltan viviendas: {0}"
+    },
+    {
+      "key": "cityadvisor.demand.max.fix",
+      "text": "Zonifica viviendas de esta clase donde hay empleo y servicios."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v130.money.title",
+      "text": "Qué hacer con la caja"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v130.money.body",
+      "text": "City Advisor te dice cuándo devolver deuda y cuándo usar el fondo soberano. Te muestra lo que ganas y lo que te queda en caja."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v130.demand.title",
+      "text": "La demanda, en palabras"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v130.demand.body",
+      "text": "La pestaña Ciudad dice cuántos residentes y puestos faltan o sobran en cada clase. Te avisa antes de que el juego abandone edificios."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v130.consequence.title",
+      "text": "Si no actúas"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v130.consequence.body",
+      "text": "Las tarjetas de problema dicen ahora qué pasa si no haces nada, junto a la causa y la solución."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v121.title",
+      "text": "1.2.1 · Consejos de bus y tema oscuro"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v121.body",
+      "text": "Las líneas de bus tienen consejos sobre calles atascadas, pocos usuarios y zonas sin parada. El panel tiene ahora un tema oscuro, y los escaneos ya no frenan las ciudades grandes."
+    },
+    {
+      "key": "cityadvisor.finance.negative.causeNow",
+      "text": "Caja para menos de un mes, con el préstamo automático."
+    },
+    {
+      "key": "cityadvisor.consequence.finance.negativeNow",
+      "text": "La caja y el préstamo se acaban en menos de un mes. Entonces el juego cierra todos los servicios menos energía, agua y residuos."
+    },
+    {
+      "key": "cityadvisor.finance.negative.note",
+      "text": "Hasta que el balance mensual sea positivo, construye solo lo urgente."
+    },
+    {
+      "key": "cityadvisor.jobs.growth.fixZone",
+      "text": "Zonifica unos {4} puestos cerca de las viviendas. Las empresas piden suelo: {5}."
+    },
+    {
+      "key": "cityadvisor.jobs.growth.fixRoute",
+      "text": "Hay puestos libres de sobra, pero la gente no llega. Revisa las calles y las líneas de bus entre viviendas y empresas."
+    },
+    {
+      "key": "cityadvisor.demand.homes.riskDown",
+      "text": "Sobran viviendas. El juego puede bajar edificios de clase, o abandonar los de menos de {0} residentes."
+    },
+    {
+      "key": "cityadvisor.demand.towardSurplus",
+      "text": "Hacia dónde va: sobran unos {0} puestos."
+    },
+    {
+      "key": "cityadvisor.demand.towardBalance",
+      "text": "Hacia dónde va: en equilibrio."
+    },
+    {
+      "key": "cityadvisor.demand.named",
+      "text": "{0}: {1}"
+    },
+    {
+      "key": "cityadvisor.demand.names.more",
+      "text": "{0} y {1} más"
+    },
+    {
+      "key": "cityadvisor.demand.fixLines",
+      "text": "{2}"
+    },
+    {
+      "key": "cityadvisor.demand.abandon.fixHigh",
+      "text": "No zonifiques más viviendas de renta alta. Solo llegan de familias que suben de clase: sube la riqueza de las viviendas de renta media."
+    },
+    {
+      "key": "cityadvisor.fix.expandFinal",
+      "text": "AMPLIAR no se puede deshacer: el inspector no tiene botón para reducir un edificio."
+    },
+    {
+      "key": "cityadvisor.city.practices.title",
+      "text": "Buenas prácticas"
+    },
+    {
+      "key": "cityadvisor.city.practices.protect",
+      "text": "<b>Protege primero lo que cuesta recuperar.</b> Mantén la energía y el agua bajo el 100%, y caja para 3 meses de costes. Atiende primero las tarjetas rojas."
+    },
+    {
+      "key": "cityadvisor.city.practices.read",
+      "text": "<b>Lee los límites antes de actuar.</b> AMPLIAR no se puede deshacer: ningún botón reduce un edificio. Cada tarjeta dice cuánto cuesta."
+    },
+    {
+      "key": "cityadvisor.city.practices.stop",
+      "text": "<b>Para a tiempo.</b> Con el balance mensual negativo, construye solo lo urgente. Con la demanda por debajo de cero, no zonifiques más de esa clase."
+    },
+    {
+      "key": "cityadvisor.city.practices.check",
+      "text": "<b>Revisa tu decisión.</b> Después de un cambio, vuelve a esta pestaña. Si el balance o la demanda empeoran, deshaz el cambio si puedes."
     }
   ]
 }

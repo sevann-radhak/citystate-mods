@@ -1246,7 +1246,7 @@
     },
     {
       "key": "cityadvisor.health.cause",
-      "text": "Gra sprawdza zdrowie każdego domu. Granica teraz: {1} pkt. Główne przyczyny: {2}."
+      "text": "Gra daje ten alert domom ze zdrowiem poniżej {1}. Główne przyczyny: {2}."
     },
     {
       "key": "cityadvisor.health.causeWatch",
@@ -1310,7 +1310,7 @@
     },
     {
       "key": "cityadvisor.gameAlert.cause",
-      "text": "Mod nie ma jeszcze karty dla tego. Liczy się alert gry."
+      "text": "City Advisor nie ma jeszcze porady dla tego alertu. Tylko go liczy."
     },
     {
       "key": "cityadvisor.gameAlert.others.title",
@@ -1554,7 +1554,7 @@
     },
     {
       "key": "cityadvisor.advice.fix.replace",
-      "text": "Zastąp {3}: wyburz mały budynek, potem zbuduj nowy z {7} blokami. Przycisk Plan pokazuje miejsce."
+      "text": "Zastąp {3}: najpierw zbuduj budynek z {7} blokami, potem wyburz mały. Dzięki temu jego użytkownicy zawsze mają budynek. Przycisk Plan pokazuje miejsce."
     },
     {
       "key": "cityadvisor.card.chipOnRoad",
@@ -2210,11 +2210,11 @@
     },
     {
       "key": "cityadvisor.help.city.tax",
-      "text": "<b>Przychody z podatków</b>\nTo, co domy i firmy płacą co miesiąc. Każda klasa płaci swoją stawkę od swojej działalności: przy 15% jeden punkt więcej daje ok. 6,7% więcej przychodu z tej klasy.\nAle wyższe podatki hamują miasto: rodziny mają mniej pieniędzy, a firmy produkują mniej."
+      "text": "<b>Dochody z podatków</b>\nCo domy i firmy płacą co miesiąc.\nPrzykład: klasa, która płaci 1 500 miesięcznie przy stawce 15%, przy 16% płaci około 100 więcej.\nAle wysokie podatki hamują miasto: rodziny mają mniej pieniędzy, firmy produkują mniej i chcą mniej miejsc pracy.\nPunkt neutralny to 18%. Poniżej niego majątek domów rośnie."
     },
     {
       "key": "cityadvisor.help.city.costs",
-      "text": "<b>Koszty usług</b>\nPłace i utrzymanie wszystkich budynków publicznych. Płace zależą od produktywności miasta: powyżej 60 każda usługa kosztuje więcej."
+      "text": "<b>Koszty usług</b>\nPensje i utrzymanie wszystkich budynków publicznych.\nPensje zależą od produktywności miasta. Do 60 się nie zmieniają. Powyżej rosną: przy produktywności 75 każda usługa kosztuje o 25% więcej."
     },
     {
       "key": "cityadvisor.help.city.debt",
@@ -2230,19 +2230,19 @@
     },
     {
       "key": "cityadvisor.help.city.repayment",
-      "text": "<b>Spłata długu</b>\nCzęść długu spłacana co miesiąc i jej stawka."
+      "text": "<b>Spłata długu</b>\nCzęść długu, którą spłacasz co miesiąc. Zaczyna się od 1%. Zmienisz ją w oknie Budżet.\nWyższa spłata: dług maleje szybciej, ale saldo miesięczne jest teraz niższe.\nPrzy 0% dług nie maleje, a odsetki zostają."
     },
     {
       "key": "cityadvisor.help.city.interest",
-      "text": "<b>Odsetki</b>\nMiesięczna cena długu. Mniej długu, mniej odsetek."
+      "text": "<b>Odsetki</b>\nMiesięczna cena długu: 0,5% długu co miesiąc (6% rocznie). Mniej długu, mniejsze odsetki."
     },
     {
       "key": "cityadvisor.help.city.reserves",
-      "text": "<b>Fundusz państwowy</b>\nPieniądze, które miasto trzyma osobno od kasy."
+      "text": "<b>Fundusz państwowy</b>\nPieniądze, które miasto odkłada osobno od kasy. Wpłaca się je i wypłaca w oknie Budżet, po 50 000. Maksimum: 10 milionów.\nGotówka co miesiąc traci wartość przez inflację. Fundusz przynosi do 2% rocznie: przy inflacji 2% lub mniejszej nie traci nic.\nFundusz większy od długu obniża inflację nawet o 1 punkt.\nJeśli masz dług, najpierw go spłać: kosztuje 6% rocznie."
     },
     {
       "key": "cityadvisor.help.city.inflation",
-      "text": "<b>Inflacja</b>\nCeny rosną. Druga liczba to koszt dla miasta co miesiąc. Wysoka inflacja obniża też warunki dla biznesu w pulsie."
+      "text": "<b>Inflacja</b>\nCo miesiąc inflacja odbiera wartość twoim pieniądzom. Druga liczba to kwota, którą tracisz w tym miesiącu.\nPodstawa to 2% rocznie. Rośnie wraz z długiem: im więcej długu wobec twojej gospodarki, tym wyższa inflacja.\nSpada do 1%, gdy fundusz państwowy jest większy od długu.\nWysoka inflacja obniża też produktywność firm i warunki biznesowe."
     },
     {
       "key": "cityadvisor.help.city.spending",
@@ -2250,7 +2250,7 @@
     },
     {
       "key": "cityadvisor.help.city.taxes",
-      "text": "<b>Podatki</b>\nStawka i miesięczny przychód każdej klasy; pasek to jej udział w przychodach z podatków.\nDomy: każdy punkt mniej zostawia rodzinom więcej pieniędzy i pomaga im wejść do klasy średniej (cel kolejnych gwiazdek).\nFirmy: niższe podatki poprawiają warunki dla biznesu w pulsie."
+      "text": "<b>Podatki</b>\nStawka i miesięczny przychód każdej klasy; pasek to jej udział w przychodach z podatków.\nDomy: każdy punkt mniej zostawia rodzinom więcej pieniędzy. Pomaga im wejść do klasy średniej, celu kolejnych gwiazdek.\nFirmy: niższe podatki podnoszą ich produktywność, liczbę miejsc pracy, których szukają, i warunki dla biznesu w pulsie."
     },
     {
       "key": "cityadvisor.help.pulse",
@@ -2258,7 +2258,7 @@
     },
     {
       "key": "cityadvisor.help.pulse.productivity",
-      "text": "<b>Produktywność</b>\nIle produkują firmy. Wyznacza dochód rodzin, które tam pracują.\nWynika głównie z wykształcenia i jakości życia pracowników, potem ze środowiska i czynszu miejsca pracy, bezpieczeństwa, parkowania, czasu dostaw oraz zasilania w prąd, wodę i kanalizację.\nPowyżej 60 podnosi też płace służb publicznych."
+      "text": "<b>Produktywność</b>\nIle produkują firmy. Wyznacza dochód rodzin, które tam pracują.\nNajbardziej liczy się wykształcenie pracowników.\nDalej, o podobnej wadze: ich jakość życia, otoczenie miejsca pracy oraz podatek firmy razem z inflacją.\nMała waga: czynsz, bezpieczeństwo, parkowanie i czas dostawy. Bez prądu, wody czy kanalizacji wszystko spada.\nPowyżej 60 podnosi też płace w usługach publicznych."
     },
     {
       "key": "cityadvisor.help.pulse.edulvl",
@@ -2270,7 +2270,7 @@
     },
     {
       "key": "cityadvisor.help.pulse.qol",
-      "text": "<b>Jakość życia</b>\nJak mieszkańcy odczuwają codzienność: środowisko, zdrowie, sklepy blisko domu, bezpieczeństwo, czas dojazdu, parkowanie i gwiazdki miasta. Niektóre cele gwiazdek wymagają tego wyniku."
+      "text": "<b>Jakość życia</b>\nJak mieszkańcy odbierają codzienność. Niektóre cele gwiazdkowe wymagają tego wyniku.\nNajbardziej liczy się otoczenie domu (40%). Dalej: zdrowie, dojazd do pracy i sklepy w pobliżu domu.\nNajwięcej odbiera: brak wody (20 punktów), brak parkingu (20), brak energii (15) i niskie bezpieczeństwo (do 12).\nWyższa jakość życia sprowadza więcej mieszkańców, a więcej z nich to osoby o średnich dochodach."
     },
     {
       "key": "cityadvisor.help.pulse.environ",
@@ -2342,7 +2342,7 @@
     },
     {
       "key": "cityadvisor.coach.tax.cost",
-      "text": "Obniżenie podatków mieszkaniowych do 10% kosztuje {0}/miesiąc. Bilans potem: {1}/miesiąc."
+      "text": "Obniżenie podatków mieszkaniowych do 10% kosztuje teraz {0}/mies. Bilans potem: {1}/mies."
     },
     {
       "key": "cityadvisor.coach.tax.points",
@@ -2370,11 +2370,11 @@
     },
     {
       "key": "cityadvisor.coach.class.commute",
-      "text": "{0}% mieszkańców jedzie do pracy ponad 400 s (utracone punkty: {1}). Postaw miejsca pracy i transport blisko nich."
+      "text": "{0}% mieszkańców potrzebuje ponad 400 sekund gry, by dojechać do pracy ({1} punktów mniej). Postaw w pobliżu miejsca pracy i transport."
     },
     {
       "key": "cityadvisor.coach.class.tax",
-      "text": "Podatki mieszkaniowe powyżej 18% zabierają zamożność."
+      "text": "Podatki zabierają {0} punktów zamożności. Gra liczy podatek od domu (60%) i podatek od miejsca pracy (40%). Razem przekraczają 18%."
     },
     {
       "key": "cityadvisor.coach.edu.full",
@@ -2390,7 +2390,7 @@
     },
     {
       "key": "cityadvisor.coach.edu.slow",
-      "text": "Wykształcenie zmienia się powoli: każda aktualizacja zamyka 10% różnicy."
+      "text": "Edukacja rośnie powoli: za każdym razem nadrabia jedną dziesiątą brakującej części. Efekt widać po kilku miesiącach."
     },
     {
       "key": "cityadvisor.coach.schools.mix",
@@ -2398,7 +2398,7 @@
     },
     {
       "key": "cityadvisor.coach.debt.months",
-      "text": "Przy {1}% miesięcznie dług osiągnie 50% PKB za około {0} mies."
+      "text": "Przy {1}% miesięcznie dług osiągnie 50% PKB za około {0} mies. To prawda, jeśli gospodarka pozostanie taka sama i nie weźmiesz nowych pożyczek."
     },
     {
       "key": "cityadvisor.coach.debt.rate",
@@ -2414,11 +2414,11 @@
     },
     {
       "key": "cityadvisor.coach.jobs",
-      "text": "Bezrobocie {0}%. Popyt na pracę: {1}. Wyznacz strefy biur, sklepów lub przemysłu."
+      "text": "Bezrobocie {0}%. Firmy chcą miejsca na około {1} kolejnych miejsc pracy. Wyznacz strefy biur, sklepów lub przemysłu."
     },
     {
       "key": "cityadvisor.coach.pop",
-      "text": "Popyt mieszkaniowy: {0}. Wyznacz strefy mieszkaniowe tam, gdzie są praca i usługi."
+      "text": "Około {0} kolejnych mieszkańców chce się tu wprowadzić. Wyznacz strefy mieszkaniowe tam, gdzie są praca i usługi."
     },
     {
       "key": "cityadvisor.crime.why.newHomes",
@@ -2510,7 +2510,7 @@
     },
     {
       "key": "cityadvisor.alert.jobs.cause",
-      "text": "Bezrobocie {1}%: {2} osób bez pracy i {3} wolnych miejsc pracy w firmach."
+      "text": "Bezrobocie {1}%: {2} osób bez pracy i {3} wolnych miejsc pracy w firmach. To {9} wolnych miejsc na każde 100 osób bez pracy."
     },
     {
       "key": "cityadvisor.alert.jobs.fixZone",
@@ -2518,7 +2518,7 @@
     },
     {
       "key": "cityadvisor.alert.jobs.fixTax",
-      "text": "Firmy nie chcą więcej ziemi. Obniż podatek: {5} (teraz {6}%): każdy punkt mniej daje około {7} miejsc pracy i kosztuje około {8}/mies. podatków."
+      "text": "Firmy nie chcą więcej ziemi. Obniż podatek: {5} (teraz {6}%): każdy punkt mniej daje około {7} miejsc pracy i kosztuje teraz około {8}/mies. podatków."
     },
     {
       "key": "cityadvisor.alert.jobs.fixRoute",
@@ -2582,7 +2582,7 @@
     },
     {
       "key": "cityadvisor.alert.land.cause",
-      "text": "Wartość gruntu {1}; jego wysokość wymaga {2}. Najniższe tutaj: {3} {4}/100."
+      "text": "Wartość gruntu tutaj to {1}. Budynek tak wysoki potrzebuje {2}. Najbardziej go obniża: {3} ({4} na 100)."
     },
     {
       "key": "cityadvisor.alert.part.security",
@@ -2942,11 +2942,11 @@
     },
     {
       "key": "cityadvisor.coach.cost.taxes",
-      "text": "Koszt: o {0}/mies. mniej podatków"
+      "text": "Koszt teraz: o {0}/mies. mniej podatków"
     },
     {
       "key": "cityadvisor.coach.cost.taxesPerPoint",
-      "text": "Koszt: o {0}/mies. mniej podatków na punkt"
+      "text": "Koszt teraz: o {0}/mies. mniej podatków na punkt"
     },
     {
       "key": "cityadvisor.coach.cost.monthlyPerPoint",
@@ -3113,30 +3113,6 @@
       "text": "Zamknij"
     },
     {
-      "key": "cityadvisor.whatsnew.v121.bus.title",
-      "text": "Porady dla linii autobusowych"
-    },
-    {
-      "key": "cityadvisor.whatsnew.v121.bus.body",
-      "text": "City Advisor wykrywa teraz zakorkowane ulice, linie z małą liczbą pasażerów i obszary bez przystanku oraz podpowiada, jak to naprawić. Szukaj kart NOWE w Transport."
-    },
-    {
-      "key": "cityadvisor.whatsnew.v121.theme.title",
-      "text": "Ciemny motyw"
-    },
-    {
-      "key": "cityadvisor.whatsnew.v121.theme.body",
-      "text": "Panel ma teraz ciemny wygląd. W kole zębatym możesz w każdej chwili wybrać Jasny lub Ciemny. Kliknij Wypróbuj, aby go zobaczyć; możesz wrócić."
-    },
-    {
-      "key": "cityadvisor.whatsnew.v121.speed.title",
-      "text": "Płynniej w dużych miastach"
-    },
-    {
-      "key": "cityadvisor.whatsnew.v121.speed.body",
-      "text": "Panel i skanowanie nie zwalniają już dużych miast."
-    },
-    {
       "key": "cityadvisor.whatsnew.v120.title",
       "text": "1.2.0 · Plany celów i alerty"
     },
@@ -3255,6 +3231,362 @@
     {
       "key": "cityadvisor.action.showHomesStops",
       "text": "Pokaż domy i przystanki"
+    },
+    {
+      "key": "cityadvisor.coach.jobs.none",
+      "text": "Bezrobocie {0}%. Firmy teraz nie chcą więcej miejsca. Obniż podatek od firm albo poczekaj: więcej mieszkańców przyciąga więcej firm."
+    },
+    {
+      "key": "cityadvisor.coach.pop.none",
+      "text": "Teraz nikt więcej nie chce się wprowadzić. Obniż bezrobocie i podnieś jakość życia."
+    },
+    {
+      "key": "cityadvisor.detail.consequence",
+      "text": "Jeśli nic nie zrobisz:"
+    },
+    {
+      "key": "cityadvisor.consequence.full",
+      "text": "Jakość usługi spada dla wszystkich jej użytkowników. Przy 200% wykorzystania policja i straż pożarna nie świadczą usług."
+    },
+    {
+      "key": "cityadvisor.consequence.full.education",
+      "text": "Jakość szkoły spada. Z czasem spada wykształcenie mieszkańców domów, które z niej korzystają, a wraz z nim ich pensje."
+    },
+    {
+      "key": "cityadvisor.consequence.full.health",
+      "text": "Szpital udziela mniej opieki. Zdrowie domów spada, a koszty leczenia rosną: trudniej im dojść do klasy średniej."
+    },
+    {
+      "key": "cityadvisor.consequence.full.security",
+      "text": "W jego okolicy rośnie przestępczość. Spada jakość życia i wartość gruntów."
+    },
+    {
+      "key": "cityadvisor.consequence.fillingSoon",
+      "text": "Gdy się zapełni, jakość usługi spadnie."
+    },
+    {
+      "key": "cityadvisor.consequence.fewWorkers",
+      "text": "Budynek obsługuje mniej osób: jego miejsca zależą od obsadzonych etatów."
+    },
+    {
+      "key": "cityadvisor.consequence.noWorkers",
+      "text": "Budynek nikomu nie służy."
+    },
+    {
+      "key": "cityadvisor.consequence.network",
+      "text": "Gdy sieć przekracza 100%, w mieście nie powstaje żaden nowy budynek. Powyżej 102% gra zaczyna porzucać budynki."
+    },
+    {
+      "key": "cityadvisor.consequence.expenses",
+      "text": "Co miesiąc płacisz za miejsca, z których nikt nie korzysta."
+    },
+    {
+      "key": "cityadvisor.consequence.busFleetShort",
+      "text": "Przy mniejszej liczbie autobusów czeka się dłużej i mniej osób jeździ autobusem."
+    },
+    {
+      "key": "cityadvisor.consequence.finance.negative",
+      "text": "Za około {1} miesięcy skończą się gotówka i pożyczka. Wtedy gra zamyka wszystkie usługi oprócz energii, wody i odpadów."
+    },
+    {
+      "key": "cityadvisor.consequence.finance.debt",
+      "text": "Dług podnosi inflację i odsetki. Przy limicie ({2}) gra już nie pożycza: bez gotówki to bankructwo."
+    },
+    {
+      "key": "cityadvisor.consequence.alert.jobs",
+      "text": "Gdy gra pokazuje 12% bezrobocia, nie przybywają nowi mieszkańcy. Powyżej ludzie wyjeżdżają. Gwiazdka 1 wymaga 10% lub mniej."
+    },
+    {
+      "key": "cityadvisor.consequence.alert.workers",
+      "text": "Firma bez pracowników nic nie produkuje i nie płaci podatków."
+    },
+    {
+      "key": "cityadvisor.consequence.alert.parking",
+      "text": "Bez parkingu dom traci do 20 punktów jakości życia."
+    },
+    {
+      "key": "cityadvisor.consequence.alert.access",
+      "text": "Po 5 sprawdzeniach przez grę budynek zostaje porzucony."
+    },
+    {
+      "key": "cityadvisor.consequence.alert.flood",
+      "text": "Po 5 sprawdzeniach powodzi gra porzuca budynek."
+    },
+    {
+      "key": "cityadvisor.consequence.crime",
+      "text": "Niskie bezpieczeństwo odbiera do 12 punktów jakości życia i obniża wartość gruntów w okolicy."
+    },
+    {
+      "key": "cityadvisor.consequence.health",
+      "text": "Zła kondycja zdrowotna odbiera domowi o niskich dochodach do 14 punktów majątku. Dlatego nie wchodzi do klasy średniej."
+    },
+    {
+      "key": "cityadvisor.finance.idleDebt.title",
+      "text": "Wolna gotówka: spłać {0} długu"
+    },
+    {
+      "key": "cityadvisor.finance.idleDebt.cause",
+      "text": "Masz {1} gotówki i {2} długu. Dług kosztuje {3} miesięcznie w odsetkach. Gotówka nic nie przynosi."
+    },
+    {
+      "key": "cityadvisor.finance.idleDebt.consequence",
+      "text": "Dalej płacisz te odsetki. Inflacja zabiera też około {4} miesięcznie z gotówki."
+    },
+    {
+      "key": "cityadvisor.finance.idleDebt.fix",
+      "text": "W oknie Budżet spłać {0} długu przyciskiem \"{9}\". Saldo miesięczne wzrośnie o około {7}. Zostanie {8} gotówki: co najmniej 3 miesiące kosztów."
+    },
+    {
+      "key": "cityadvisor.finance.idleFund.title",
+      "text": "Wolna gotówka: przenieś {0} do funduszu państwowego"
+    },
+    {
+      "key": "cityadvisor.finance.idleFund.cause",
+      "text": "Masz {1} gotówki i nie masz długu. Inflacja ({2}%) zabiera z gotówki około {3} miesięcznie."
+    },
+    {
+      "key": "cityadvisor.finance.idleFund.consequence",
+      "text": "Gotówka traci około {4} rocznie. Pieniądze w funduszu zachowują wartość."
+    },
+    {
+      "key": "cityadvisor.finance.idleFund.fix",
+      "text": "W oknie Budżet wpłać {0} do funduszu przyciskiem \"{8}\". Możesz je wypłacić w każdej chwili. Zostanie {7} gotówki: co najmniej 3 miesiące kosztów."
+    },
+    {
+      "key": "cityadvisor.finance.fundDebt.title",
+      "text": "Fundusz przynosi mniej, niż kosztuje dług"
+    },
+    {
+      "key": "cityadvisor.finance.fundDebt.cause",
+      "text": "Masz {0} w funduszu państwowym i {1} długu. Fundusz przynosi do 2% rocznie. Dług kosztuje {2}% rocznie."
+    },
+    {
+      "key": "cityadvisor.finance.fundDebt.fix",
+      "text": "W oknie Budżet wypłać {3} z funduszu przyciskiem \"{5}\". Potem spłać {6} długu przyciskiem \"{7}\". Oszczędzasz około {4} miesięcznie."
+    },
+    {
+      "key": "cityadvisor.jobs.growth.title",
+      "text": "Bezrobocie {0}%: miasto rośnie wolniej"
+    },
+    {
+      "key": "cityadvisor.jobs.stop.title",
+      "text": "Bezrobocie {0}%: nie przychodzą nowi mieszkańcy"
+    },
+    {
+      "key": "cityadvisor.jobs.note.small",
+      "text": "Gra pokazuje {10}%. W mieście z mniej niż 8 000 mieszkańcami wygładza tę liczbę. Rzeczywiste bezrobocie wynosi {11}%."
+    },
+    {
+      "key": "cityadvisor.help.city.demand",
+      "text": "<b>Popyt</b>\nIlu osób chce się tu przeprowadzić (domy) i ile miejsc pracy chcą otworzyć firmy.\nDodatni: brakuje miejsca. Wyznacz więcej stref. Ujemny: jest za dużo. Nie wyznaczaj już stref.\nBardzo ujemny: gra porzuca budynki z małą liczbą ludzi, po kilka naraz. Domy o średnich i wysokich dochodach mogą najpierw spaść o klasę.\nBudynek powstaje tylko wtedy, gdy mieści się w popycie: co najwyżej popyt plus 30 osób. Zbyt duża działka zostaje pusta.\nDomy o wysokich dochodach nie przychodzą z zewnątrz: biorą się z rodzin, które awansują o klasę. Zaawansowane firmy biorą się z mieszkańców o średnich i wysokich dochodach."
+    },
+    {
+      "key": "cityadvisor.consequence.demand.abandon",
+      "text": "Gra porzuca budynki tych klas, po kilka naraz."
+    },
+    {
+      "key": "cityadvisor.consequence.demand.max",
+      "text": "Na maksimum popyt spada sam: ci ludzie nie przyjdą."
+    },
+    {
+      "key": "cityadvisor.city.demand.title",
+      "text": "Popyt"
+    },
+    {
+      "key": "cityadvisor.city.demand.homes",
+      "text": "Domy"
+    },
+    {
+      "key": "cityadvisor.city.demand.business",
+      "text": "Firmy"
+    },
+    {
+      "key": "cityadvisor.demand.homes.risk",
+      "text": "Za dużo domów. Gra może porzucić budynki z mniej niż {0} mieszkańcami."
+    },
+    {
+      "key": "cityadvisor.demand.homes.surplus",
+      "text": "Domów za dużo o około {0} mieszkańców. Nie wyznaczaj już stref tej klasy."
+    },
+    {
+      "key": "cityadvisor.demand.homes.max",
+      "text": "Popyt jest na maksimum. Wyznacz strefy teraz: na maksimum popyt spada sam."
+    },
+    {
+      "key": "cityadvisor.demand.homes.need",
+      "text": "Brakuje domów dla około {0} mieszkańców."
+    },
+    {
+      "key": "cityadvisor.demand.jobs.risk",
+      "text": "Za dużo miejsc pracy. Gra może porzucić firmy z mniej niż {0} miejscami pracy."
+    },
+    {
+      "key": "cityadvisor.demand.jobs.surplus",
+      "text": "Około {0} miejsc pracy za dużo. Nie wyznaczaj już stref tego typu."
+    },
+    {
+      "key": "cityadvisor.demand.jobs.max",
+      "text": "Popyt jest na maksimum. Wyznacz więcej stref tego typu."
+    },
+    {
+      "key": "cityadvisor.demand.jobs.need",
+      "text": "Brakuje miejsca dla około {0} miejsc pracy."
+    },
+    {
+      "key": "cityadvisor.demand.balance",
+      "text": "W równowadze."
+    },
+    {
+      "key": "cityadvisor.demand.rising",
+      "text": "Rośnie."
+    },
+    {
+      "key": "cityadvisor.demand.falling",
+      "text": "Spada."
+    },
+    {
+      "key": "cityadvisor.demand.toward",
+      "text": "Dokąd zmierza: brakuje miejsca na około {0} miejsc pracy."
+    },
+    {
+      "key": "cityadvisor.demand.joined",
+      "text": "{0} {1}"
+    },
+    {
+      "key": "cityadvisor.demand.lines",
+      "text": "{1}"
+    },
+    {
+      "key": "cityadvisor.demand.abandon.title",
+      "text": "Zbudowano za dużo: {0}"
+    },
+    {
+      "key": "cityadvisor.demand.abandon.fixHomes",
+      "text": "Nie wyznaczaj już stref na te domy. Dodaj miejsca pracy i podnieś jakość życia: więcej osób będzie chciało się tu przeprowadzić."
+    },
+    {
+      "key": "cityadvisor.demand.abandon.fixJobs",
+      "text": "Nie wyznaczaj już stref na te firmy. Wyznacz domy albo obniż ich podatek: z każdym punktem mniej firmy chcą więcej miejsc pracy."
+    },
+    {
+      "key": "cityadvisor.demand.surplus.title",
+      "text": "Nie wyznaczaj już stref: {0}"
+    },
+    {
+      "key": "cityadvisor.demand.surplus.fix",
+      "text": "Poczekaj, zanim wyznaczysz więcej stref. Popyt wzrośnie, gdy miasto się rozwinie."
+    },
+    {
+      "key": "cityadvisor.demand.max.title",
+      "text": "Brakuje domów: {0}"
+    },
+    {
+      "key": "cityadvisor.demand.max.fix",
+      "text": "Wyznacz strefy na domy tej klasy tam, gdzie są miejsca pracy i usługi."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v130.money.title",
+      "text": "Co zrobić z gotówką"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v130.money.body",
+      "text": "City Advisor podpowie, kiedy spłacić dług, a kiedy użyć funduszu suwerennego. Pokaże, ile zyskujesz i ile zostaje w gotówce."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v130.demand.title",
+      "text": "Popyt prostymi słowami"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v130.demand.body",
+      "text": "Zakładka Miasto pokazuje, ilu mieszkańców i miejsc pracy brakuje lub jest za dużo w każdej klasie. Ostrzega, zanim gra porzuci budynki."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v130.consequence.title",
+      "text": "Jeśli nic nie zrobisz"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v130.consequence.body",
+      "text": "Karty problemów mówią teraz, co się stanie, jeśli nic nie zrobisz, obok przyczyny i rozwiązania."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v121.title",
+      "text": "1.2.1 · Porady o autobusach i ciemny motyw"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v121.body",
+      "text": "Linie autobusowe dostają porady o zakorkowanych ulicach, liniach z niewielką liczbą pasażerów i obszarach bez przystanku. Panel ma teraz ciemny motyw, a skanowanie nie zacina dużych miast."
+    },
+    {
+      "key": "cityadvisor.finance.negative.causeNow",
+      "text": "Gotówki na mniej niż miesiąc, wliczając automatyczną pożyczkę."
+    },
+    {
+      "key": "cityadvisor.consequence.finance.negativeNow",
+      "text": "Gotówka i pożyczka skończą się za mniej niż miesiąc. Wtedy gra zamyka wszystkie usługi oprócz energii, wody i odpadów."
+    },
+    {
+      "key": "cityadvisor.finance.negative.note",
+      "text": "Dopóki saldo miesięczne nie jest dodatnie, buduj tylko to, co pilne."
+    },
+    {
+      "key": "cityadvisor.jobs.growth.fixZone",
+      "text": "Wyznacz strefę na około {4} miejsc pracy blisko domów. Firmy potrzebują terenu: {5}."
+    },
+    {
+      "key": "cityadvisor.jobs.growth.fixRoute",
+      "text": "Wolnych miejsc pracy jest dość, ale ludzie do nich nie docierają. Sprawdź ulice i linie autobusowe między domami a firmami."
+    },
+    {
+      "key": "cityadvisor.demand.homes.riskDown",
+      "text": "Za dużo domów. Gra może obniżyć budynki o klasę albo porzucić te z mniej niż {0} mieszkańcami."
+    },
+    {
+      "key": "cityadvisor.demand.towardSurplus",
+      "text": "Dokąd zmierza: około {0} miejsc pracy za dużo."
+    },
+    {
+      "key": "cityadvisor.demand.towardBalance",
+      "text": "Dokąd zmierza: równowaga."
+    },
+    {
+      "key": "cityadvisor.demand.named",
+      "text": "{0}: {1}"
+    },
+    {
+      "key": "cityadvisor.demand.names.more",
+      "text": "{0} i {1} więcej"
+    },
+    {
+      "key": "cityadvisor.demand.fixLines",
+      "text": "{2}"
+    },
+    {
+      "key": "cityadvisor.demand.abandon.fixHigh",
+      "text": "Nie wyznaczaj już stref na domy o wysokich dochodach. Powstają tylko z rodzin, które awansują: podnieś zamożność domów o średnich dochodach."
+    },
+    {
+      "key": "cityadvisor.fix.expandFinal",
+      "text": "ROZBUDUJ nie da się cofnąć: inspektor nie ma przycisku, by zmniejszyć budynek."
+    },
+    {
+      "key": "cityadvisor.city.practices.title",
+      "text": "Dobre praktyki"
+    },
+    {
+      "key": "cityadvisor.city.practices.protect",
+      "text": "<b>Najpierw chroń to, co trudno odzyskać.</b> Trzymaj energię i wodę poniżej 100% oraz gotówkę na 3 miesiące kosztów. Najpierw zajmij się czerwonymi kartami."
+    },
+    {
+      "key": "cityadvisor.city.practices.read",
+      "text": "<b>Poznaj granice, zanim zadziałasz.</b> ROZBUDUJ nie da się cofnąć: żaden przycisk nie zmniejsza budynku. Każda karta mówi, ile to kosztuje."
+    },
+    {
+      "key": "cityadvisor.city.practices.stop",
+      "text": "<b>Zatrzymaj się w porę.</b> Przy ujemnym saldzie miesięcznym buduj tylko to, co pilne. Przy popycie poniżej zera nie wyznaczaj już stref tej klasy."
+    },
+    {
+      "key": "cityadvisor.city.practices.check",
+      "text": "<b>Sprawdź swój wybór.</b> Po zmianie wróć do tej karty. Jeśli saldo lub popyt się pogorszą, cofnij zmianę, jeśli możesz."
     }
   ]
 }

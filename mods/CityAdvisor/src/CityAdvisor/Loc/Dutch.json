@@ -1246,7 +1246,7 @@
     },
     {
       "key": "cityadvisor.health.cause",
-      "text": "Het spel controleert de gezondheid van elk huis. Grens nu: {1} punten. Hoofdoorzaken: {2}."
+      "text": "Het spel geeft deze melding aan woningen met een gezondheid onder {1}. Belangrijkste oorzaken: {2}."
     },
     {
       "key": "cityadvisor.health.causeWatch",
@@ -1310,7 +1310,7 @@
     },
     {
       "key": "cityadvisor.gameAlert.cause",
-      "text": "De mod heeft hier nog geen kaart voor. De spelmelding telt."
+      "text": "City Advisor heeft nog geen advies voor deze melding. Het telt die alleen."
     },
     {
       "key": "cityadvisor.gameAlert.others.title",
@@ -1554,7 +1554,7 @@
     },
     {
       "key": "cityadvisor.advice.fix.replace",
-      "text": "Vervang {3}: sloop het kleine gebouw en bouw er een met {7} blokken. De knop Plan toont de plek."
+      "text": "Vervang {3}: bouw eerst een gebouw met {7} blokken en sloop dan het kleine. Zo hebben de gebruikers altijd een gebouw. De knop Plan toont de plek."
     },
     {
       "key": "cityadvisor.card.chipOnRoad",
@@ -2210,11 +2210,11 @@
     },
     {
       "key": "cityadvisor.help.city.tax",
-      "text": "<b>Belastinginkomsten</b>\nWat huizen en bedrijven elke maand betalen. Elke klasse betaalt haar tarief over haar activiteit: bij 15% geeft één punt meer ongeveer 6,7% meer inkomsten van die klasse.\nMaar hogere belastingen remmen de stad: gezinnen hebben minder geld en bedrijven produceren minder."
+      "text": "<b>Belastinginkomsten</b>\nWat woningen en bedrijven elke maand betalen.\nVoorbeeld: een klasse die 1 500 per maand betaalt bij een tarief van 15%, betaalt bij 16% ongeveer 100 meer.\nMaar hoge belastingen remmen de stad: gezinnen hebben minder geld, bedrijven produceren minder en willen minder banen.\nHet neutrale punt is 18%. Daaronder stijgt het vermogen van de woningen."
     },
     {
       "key": "cityadvisor.help.city.costs",
-      "text": "<b>Dienstkosten</b>\nLonen en onderhoud van alle openbare gebouwen. De lonen volgen de productiviteit van de stad: boven 60 kosten alle diensten meer."
+      "text": "<b>Kosten van diensten</b>\nSalarissen en onderhoud van alle openbare gebouwen.\nDe salarissen volgen de productiviteit van de stad. Tot 60 veranderen ze niet. Daarboven stijgen ze: bij productiviteit 75 kost elke dienst 25% meer."
     },
     {
       "key": "cityadvisor.help.city.debt",
@@ -2230,19 +2230,19 @@
     },
     {
       "key": "cityadvisor.help.city.repayment",
-      "text": "<b>Schuldaflossing</b>\nHet deel van de schuld dat je elke maand terugbetaalt, en het percentage."
+      "text": "<b>Schuldaflossing</b>\nHet deel van de schuld dat je elke maand terugbetaalt. Het begint bij 1%. Je past het aan in het venster Begroting.\nEen hogere aflossing: de schuld daalt sneller, maar het maandelijkse saldo is nu lager.\nBij 0% daalt de schuld niet en blijven de rente en de schuld staan."
     },
     {
       "key": "cityadvisor.help.city.interest",
-      "text": "<b>Rente</b>\nDe maandelijkse prijs van de schuld. Minder schuld, minder rente."
+      "text": "<b>Rente</b>\nDe maandelijkse prijs van de schuld: 0,5% van de schuld elke maand (6% per jaar). Minder schuld, minder rente."
     },
     {
       "key": "cityadvisor.help.city.reserves",
-      "text": "<b>Staatsfonds</b>\nGeld dat de stad los van de kas bewaart."
+      "text": "<b>Staatsfonds</b>\nGeld dat de stad apart van de kas spaart. Je zet er geld in en haalt het eruit in het venster Begroting, per 50 000. Maximum: 10 miljoen.\nDe kas verliest elke maand waarde door inflatie. Het fonds levert tot 2% per jaar op: bij een inflatie van 2% of minder verliest het niets.\nEen fonds dat groter is dan de schuld, verlaagt de inflatie tot 1 punt.\nHeb je schulden, betaal die dan eerst terug: ze kosten 6% per jaar."
     },
     {
       "key": "cityadvisor.help.city.inflation",
-      "text": "<b>Inflatie</b>\nDe prijzen stijgen. Het tweede getal is wat het de stad elke maand kost. Hoge inflatie verlaagt ook het ondernemersklimaat van de pols."
+      "text": "<b>Inflatie</b>\nElke maand haalt inflatie waarde van je geld af. Het tweede getal is wat je deze maand verliest.\nDe basis is 2% per jaar. Die stijgt met schulden: hoe meer schuld ten opzichte van je economie, hoe meer inflatie.\nZe zakt tot 1% als het staatsfonds groter is dan de schuld.\nHoge inflatie verlaagt ook de productiviteit van bedrijven en het bedrijfsklimaat."
     },
     {
       "key": "cityadvisor.help.city.spending",
@@ -2250,7 +2250,7 @@
     },
     {
       "key": "cityadvisor.help.city.taxes",
-      "text": "<b>Belastingen</b>\nTarief en maandinkomsten van elke klasse; de balk is haar aandeel in de belastinginkomsten.\nHuizen: elk punt minder laat gezinnen meer geld over en helpt hen naar de middenklasse (een doel van de volgende sterren).\nBedrijven: lagere belastingen verbeteren het ondernemersklimaat van de pols."
+      "text": "<b>Belastingen</b>\nTarief en maandinkomsten van elke klasse; de balk is haar aandeel in de belastinginkomsten.\nHuizen: elk punt minder laat gezinnen meer geld over. Het helpt hen naar de middenklasse, een doel van de volgende sterren.\nBedrijven: lagere belastingen verhogen hun productiviteit, de banen die ze willen en het ondernemersklimaat van de pols."
     },
     {
       "key": "cityadvisor.help.pulse",
@@ -2258,7 +2258,7 @@
     },
     {
       "key": "cityadvisor.help.pulse.productivity",
-      "text": "<b>Productiviteit</b>\nHoeveel de bedrijven produceren. Het bepaalt het inkomen van de gezinnen die er werken.\nHet komt vooral van opleiding en levenskwaliteit van de werknemers, daarna van omgeving en huur van de werkplek, veiligheid, parkeren, levertijd en levering van stroom, water en riolering.\nBoven 60 verhoogt het ook de lonen van openbare diensten."
+      "text": "<b>Productiviteit</b>\nHoeveel de bedrijven produceren. Het bepaalt het inkomen van de gezinnen die er werken.\nHet zwaarst weegt de opleiding van de werknemers.\nDaarna, met een vergelijkbaar gewicht: hun levenskwaliteit, de omgeving van de werkplek, en de belasting van het bedrijf samen met inflatie.\nLicht gewicht: huur, veiligheid, parkeren en levertijd. Zonder stroom, water of riolering zakt alles.\nBoven 60 verhoogt het ook de lonen van openbare diensten."
     },
     {
       "key": "cityadvisor.help.pulse.edulvl",
@@ -2270,7 +2270,7 @@
     },
     {
       "key": "cityadvisor.help.pulse.qol",
-      "text": "<b>Levenskwaliteit</b>\nHoe inwoners het dagelijks leven ervaren: omgeving, gezondheid, winkels dichtbij, veiligheid, reistijd, parkeren en de sterren van de stad. Sommige sterdoelen vragen om deze score."
+      "text": "<b>Leefkwaliteit</b>\nHoe bewoners hun dagelijks leven ervaren. Sommige sterdoelen vragen om deze score.\nWat het zwaarst telt: de omgeving rond de woning (40%). Daarna: gezondheid, de reis naar het werk en winkels in de buurt.\nWat het meest kost: geen water (20 punten), geen parkeerplaats (20), geen stroom (15) en weinig veiligheid (tot 12).\nEen hogere leefkwaliteit trekt meer bewoners aan, en meer van hen hebben een middeninkomen."
     },
     {
       "key": "cityadvisor.help.pulse.environ",
@@ -2342,7 +2342,7 @@
     },
     {
       "key": "cityadvisor.coach.tax.cost",
-      "text": "Woonbelasting verlagen naar 10% kost {0}/maand. Saldo daarna: {1}/maand."
+      "text": "Woonbelasting verlagen naar 10% kost nu {0}/maand. Saldo daarna: {1}/maand."
     },
     {
       "key": "cityadvisor.coach.tax.points",
@@ -2370,11 +2370,11 @@
     },
     {
       "key": "cityadvisor.coach.class.commute",
-      "text": "{0}% van de bewoners reist meer dan 400 s naar het werk ({1} punten verloren). Zet banen en vervoer bij hen in de buurt."
+      "text": "{0}% van de bewoners heeft meer dan 400 spelseconden nodig om naar het werk te gaan ({1} punten minder). Zet banen en openbaar vervoer dichtbij."
     },
     {
       "key": "cityadvisor.coach.class.tax",
-      "text": "Woonbelasting boven 18% neemt welvaart weg."
+      "text": "Belastingen nemen {0} punten welvaart weg. Het spel telt de belasting van de woning (60%) en die van de werkplek (40%). Samen zijn ze boven 18%."
     },
     {
       "key": "cityadvisor.coach.edu.full",
@@ -2390,7 +2390,7 @@
     },
     {
       "key": "cityadvisor.coach.edu.slow",
-      "text": "Opleiding verandert langzaam: elke update dicht 10% van het verschil."
+      "text": "Onderwijs stijgt langzaam: elke keer dekt het een tiende van wat er nog ontbreekt. Je ziet het effect na verloop van maanden."
     },
     {
       "key": "cityadvisor.coach.schools.mix",
@@ -2398,7 +2398,7 @@
     },
     {
       "key": "cityadvisor.coach.debt.months",
-      "text": "Bij {1}% per maand bereikt de schuld in ongeveer {0} maanden 50% van het bbp."
+      "text": "Bij {1}% per maand bereikt de schuld in ongeveer {0} maanden 50% van het bbp. Dit geldt als de economie gelijk blijft en je geen nieuwe leningen neemt."
     },
     {
       "key": "cityadvisor.coach.debt.rate",
@@ -2414,11 +2414,11 @@
     },
     {
       "key": "cityadvisor.coach.jobs",
-      "text": "Werkloosheid {0}%. Vraag naar banen: {1}. Zone kantoren, winkels of industrie."
+      "text": "Werkloosheid {0}%. Bedrijven willen ruimte voor ongeveer {1} extra banen. Zone kantoren, winkels of industrie."
     },
     {
       "key": "cityadvisor.coach.pop",
-      "text": "Woonvraag: {0}. Zone woningen waar banen en diensten zijn."
+      "text": "Ongeveer {0} extra bewoners willen komen. Zone woningen waar banen en diensten zijn."
     },
     {
       "key": "cityadvisor.crime.why.newHomes",
@@ -2510,7 +2510,7 @@
     },
     {
       "key": "cityadvisor.alert.jobs.cause",
-      "text": "Werkloosheid {1}%: {2} mensen zonder baan en {3} vrije banen bij bedrijven."
+      "text": "Werkloosheid {1}%: {2} mensen zonder baan en {3} vrije banen bij bedrijven. Dat zijn {9} vrije banen voor elke 100 mensen zonder baan."
     },
     {
       "key": "cityadvisor.alert.jobs.fixZone",
@@ -2518,7 +2518,7 @@
     },
     {
       "key": "cityadvisor.alert.jobs.fixTax",
-      "text": "Bedrijven willen geen extra grond. Verlaag de belasting van {5} (nu {6}%): elk punt minder geeft ongeveer {7} banen en kost ongeveer {8}/maand aan belastingen."
+      "text": "Bedrijven willen geen extra grond. Verlaag de belasting van {5} (nu {6}%): elk punt minder geeft ongeveer {7} banen en kost nu ongeveer {8}/maand aan belastingen."
     },
     {
       "key": "cityadvisor.alert.jobs.fixRoute",
@@ -2582,7 +2582,7 @@
     },
     {
       "key": "cityadvisor.alert.land.cause",
-      "text": "Grondwaarde {1}; de hoogte vraagt {2}. Laagste hier: {3} {4}/100."
+      "text": "De grondwaarde hier is {1}. Een gebouw van deze hoogte heeft {2} nodig. Wat het meest drukt: {3} ({4} van 100)."
     },
     {
       "key": "cityadvisor.alert.part.security",
@@ -2942,11 +2942,11 @@
     },
     {
       "key": "cityadvisor.coach.cost.taxes",
-      "text": "Kosten: {0}/maand minder belasting"
+      "text": "Kosten nu: {0}/maand minder belasting"
     },
     {
       "key": "cityadvisor.coach.cost.taxesPerPoint",
-      "text": "Kosten: {0}/maand minder belasting per punt"
+      "text": "Kosten nu: {0}/maand minder belasting per punt"
     },
     {
       "key": "cityadvisor.coach.cost.monthlyPerPoint",
@@ -3113,30 +3113,6 @@
       "text": "Sluiten"
     },
     {
-      "key": "cityadvisor.whatsnew.v121.bus.title",
-      "text": "Advies voor buslijnen"
-    },
-    {
-      "key": "cityadvisor.whatsnew.v121.bus.body",
-      "text": "City Advisor vindt nu vastgelopen straten, lijnen met weinig reizigers en gebieden zonder halte, en zegt hoe je elk probleem oplost. Zoek de NIEUW-kaarten bij Vervoer."
-    },
-    {
-      "key": "cityadvisor.whatsnew.v121.theme.title",
-      "text": "Donker thema"
-    },
-    {
-      "key": "cityadvisor.whatsnew.v121.theme.body",
-      "text": "Het paneel heeft nu een donkere look. Kies op elk moment Licht of Donker in het tandwiel. Druk op Proberen om het te zien; je kunt terugschakelen."
-    },
-    {
-      "key": "cityadvisor.whatsnew.v121.speed.title",
-      "text": "Vlotter in grote steden"
-    },
-    {
-      "key": "cityadvisor.whatsnew.v121.speed.body",
-      "text": "Het paneel en de scans houden grote steden niet meer op."
-    },
-    {
       "key": "cityadvisor.whatsnew.v120.title",
       "text": "1.2.0 · Doelplannen en meldingen"
     },
@@ -3255,6 +3231,362 @@
     {
       "key": "cityadvisor.action.showHomesStops",
       "text": "Toon huizen en haltes"
+    },
+    {
+      "key": "cityadvisor.coach.jobs.none",
+      "text": "Werkloosheid {0}%. Bedrijven willen nu geen extra ruimte. Verlaag een bedrijfsbelasting, of wacht: meer bewoners brengen meer bedrijven."
+    },
+    {
+      "key": "cityadvisor.coach.pop.none",
+      "text": "Nu willen geen extra bewoners komen. Verlaag de werkloosheid en verhoog de leefkwaliteit."
+    },
+    {
+      "key": "cityadvisor.detail.consequence",
+      "text": "Als je niets doet:"
+    },
+    {
+      "key": "cityadvisor.consequence.full",
+      "text": "De kwaliteit van de dienst daalt voor alle gebruikers. Bij 200% gebruik leveren politie en brandweer geen dienst meer."
+    },
+    {
+      "key": "cityadvisor.consequence.full.education",
+      "text": "De kwaliteit van de school daalt. Na verloop van maanden daalt de opleiding van de woningen die er gebruik van maken, en daarmee hun salaris."
+    },
+    {
+      "key": "cityadvisor.consequence.full.health",
+      "text": "Het ziekenhuis geeft minder zorg. De gezondheid van de woningen daalt en hun kosten voor zorg stijgen: het wordt moeilijker voor hen om de middenklasse te bereiken."
+    },
+    {
+      "key": "cityadvisor.consequence.full.security",
+      "text": "De criminaliteit stijgt in het gebied eromheen. De leefkwaliteit en de grondwaarde dalen."
+    },
+    {
+      "key": "cityadvisor.consequence.fillingSoon",
+      "text": "Als het vol is, daalt de kwaliteit van de dienst."
+    },
+    {
+      "key": "cityadvisor.consequence.fewWorkers",
+      "text": "Het gebouw bedient minder mensen: de plaatsen hangen af van de banen die bezet zijn."
+    },
+    {
+      "key": "cityadvisor.consequence.noWorkers",
+      "text": "Het gebouw bedient niemand."
+    },
+    {
+      "key": "cityadvisor.consequence.network",
+      "text": "Als het net boven 100% zit, wordt er in de stad geen nieuw gebouw meer gebouwd. Boven 102% begint het spel gebouwen te verlaten."
+    },
+    {
+      "key": "cityadvisor.consequence.expenses",
+      "text": "Elke maand betaal je voor plaatsen die niemand gebruikt."
+    },
+    {
+      "key": "cityadvisor.consequence.busFleetShort",
+      "text": "Met minder bussen is de wachttijd langer en nemen minder mensen de bus."
+    },
+    {
+      "key": "cityadvisor.consequence.finance.negative",
+      "text": "Over ongeveer {1} maanden zijn de kas en de lening op. Dan sluit het spel elke dienst behalve stroom, water en afval."
+    },
+    {
+      "key": "cityadvisor.consequence.finance.debt",
+      "text": "Schuld verhoogt de inflatie en de rente. Bij de limiet ({2}) leent het spel niets meer: zonder kas is dat een faillissement."
+    },
+    {
+      "key": "cityadvisor.consequence.alert.jobs",
+      "text": "Als het spel 12% werkloosheid toont, komen er geen nieuwe bewoners meer. Daarboven vertrekken mensen. Ster 1 vraagt 10% of minder."
+    },
+    {
+      "key": "cityadvisor.consequence.alert.workers",
+      "text": "Een bedrijf zonder werknemers produceert niets en betaalt geen belasting."
+    },
+    {
+      "key": "cityadvisor.consequence.alert.parking",
+      "text": "Zonder parkeerplaats verliest een woning tot 20 punten leefkwaliteit."
+    },
+    {
+      "key": "cityadvisor.consequence.alert.access",
+      "text": "Na 5 controles van het spel wordt het gebouw verlaten."
+    },
+    {
+      "key": "cityadvisor.consequence.alert.flood",
+      "text": "Na 5 overstromingscontroles laat het spel het gebouw verlaten."
+    },
+    {
+      "key": "cityadvisor.consequence.crime",
+      "text": "Weinig veiligheid haalt tot 12 punten leefkwaliteit weg en verlaagt de grondwaarde van het gebied."
+    },
+    {
+      "key": "cityadvisor.consequence.health",
+      "text": "Slechte gezondheid haalt tot 14 punten vermogen weg bij een woning met een laag inkomen. Zo bereikt die de middenklasse niet."
+    },
+    {
+      "key": "cityadvisor.finance.idleDebt.title",
+      "text": "Kas over: betaal {0} schuld terug"
+    },
+    {
+      "key": "cityadvisor.finance.idleDebt.cause",
+      "text": "Je hebt {1} in kas en {2} schuld. De schuld kost {3} per maand aan rente. De kas levert niets op."
+    },
+    {
+      "key": "cityadvisor.finance.idleDebt.consequence",
+      "text": "Je blijft die rente betalen. Inflatie haalt bovendien ongeveer {4} per maand uit je kas."
+    },
+    {
+      "key": "cityadvisor.finance.idleDebt.fix",
+      "text": "Betaal in het venster Begroting {0} schuld terug met \"{9}\". Je maandelijks saldo stijgt ongeveer {7}. Je houdt {8} in kas: minstens 3 maanden aan kosten."
+    },
+    {
+      "key": "cityadvisor.finance.idleFund.title",
+      "text": "Kas over: zet {0} in het staatsfonds"
+    },
+    {
+      "key": "cityadvisor.finance.idleFund.cause",
+      "text": "Je hebt {1} in kas en geen schuld. Inflatie ({2}%) haalt ongeveer {3} per maand uit de kas."
+    },
+    {
+      "key": "cityadvisor.finance.idleFund.consequence",
+      "text": "De kas verliest ongeveer {4} per jaar. Geld in het fonds behoudt zijn waarde."
+    },
+    {
+      "key": "cityadvisor.finance.idleFund.fix",
+      "text": "Zet in het venster Begroting {0} in het fonds met \"{8}\". Je kunt het altijd terugnemen. Je houdt {7} in kas: minstens 3 maanden aan kosten."
+    },
+    {
+      "key": "cityadvisor.finance.fundDebt.title",
+      "text": "Het fonds levert minder op dan de schuld kost"
+    },
+    {
+      "key": "cityadvisor.finance.fundDebt.cause",
+      "text": "Je hebt {0} in het staatsfonds en {1} schuld. Het fonds levert tot 2% per jaar op. De schuld kost {2}% per jaar."
+    },
+    {
+      "key": "cityadvisor.finance.fundDebt.fix",
+      "text": "Haal in het venster Begroting {3} uit het fonds met \"{5}\". Betaal daarna {6} schuld terug met \"{7}\". Je bespaart ongeveer {4} per maand."
+    },
+    {
+      "key": "cityadvisor.jobs.growth.title",
+      "text": "Werkloosheid {0}%: de stad groeit langzamer"
+    },
+    {
+      "key": "cityadvisor.jobs.stop.title",
+      "text": "Werkloosheid {0}%: er komen geen nieuwe bewoners"
+    },
+    {
+      "key": "cityadvisor.jobs.note.small",
+      "text": "Het spel toont {10}%. In een stad met minder dan 8 000 inwoners verzacht het spel het getal. De echte werkloosheid is {11}%."
+    },
+    {
+      "key": "cityadvisor.help.city.demand",
+      "text": "<b>Vraag</b>\nHoeveel mensen willen komen (woningen) en hoeveel banen bedrijven willen openen.\nPositief: er is te weinig ruimte. Zoneer meer. Negatief: er is te veel. Zoneer niet meer.\nZeer negatief: het spel laat gebouwen met weinig mensen verlaten, een paar tegelijk. Woningen met middelhoog en hoog inkomen kunnen eerst een klasse zakken.\nEen gebouw wordt alleen gebouwd als het past bij de vraag: hooguit de vraag plus 30 mensen. Een perceel dat te groot is, blijft leeg.\nWoningen met hoog inkomen komen niet van buitenaf: ze komen van gezinnen die een klasse omhoog gaan. Geavanceerde bedrijven komen van bewoners met middelhoog en hoog inkomen."
+    },
+    {
+      "key": "cityadvisor.consequence.demand.abandon",
+      "text": "Het spel laat gebouwen van deze klassen verlaten, een paar tegelijk."
+    },
+    {
+      "key": "cityadvisor.consequence.demand.max",
+      "text": "Op het maximum daalt de vraag vanzelf: die mensen komen niet."
+    },
+    {
+      "key": "cityadvisor.city.demand.title",
+      "text": "Vraag"
+    },
+    {
+      "key": "cityadvisor.city.demand.homes",
+      "text": "Woningen"
+    },
+    {
+      "key": "cityadvisor.city.demand.business",
+      "text": "Bedrijven"
+    },
+    {
+      "key": "cityadvisor.demand.homes.risk",
+      "text": "Te veel woningen. Het spel kan gebouwen met minder dan {0} inwoners laten verlaten."
+    },
+    {
+      "key": "cityadvisor.demand.homes.surplus",
+      "text": "Woningen voor ongeveer {0} inwoners te veel. Zoneer niet meer van deze klasse."
+    },
+    {
+      "key": "cityadvisor.demand.homes.max",
+      "text": "Vraag op het maximum. Zoneer nu: op het maximum daalt de vraag vanzelf."
+    },
+    {
+      "key": "cityadvisor.demand.homes.need",
+      "text": "Er ontbreken woningen voor ongeveer {0} inwoners."
+    },
+    {
+      "key": "cityadvisor.demand.jobs.risk",
+      "text": "Te veel banen. Het spel kan bedrijven met minder dan {0} banen laten verlaten."
+    },
+    {
+      "key": "cityadvisor.demand.jobs.surplus",
+      "text": "Ongeveer {0} banen te veel. Zoneer niet meer van dit type."
+    },
+    {
+      "key": "cityadvisor.demand.jobs.max",
+      "text": "Vraag op het maximum. Zoneer meer van dit type."
+    },
+    {
+      "key": "cityadvisor.demand.jobs.need",
+      "text": "Er ontbreekt ruimte voor ongeveer {0} banen."
+    },
+    {
+      "key": "cityadvisor.demand.balance",
+      "text": "In balans."
+    },
+    {
+      "key": "cityadvisor.demand.rising",
+      "text": "Stijgt."
+    },
+    {
+      "key": "cityadvisor.demand.falling",
+      "text": "Daalt."
+    },
+    {
+      "key": "cityadvisor.demand.toward",
+      "text": "Waar het naartoe gaat: ruimte ontbreekt voor ongeveer {0} banen."
+    },
+    {
+      "key": "cityadvisor.demand.joined",
+      "text": "{0} {1}"
+    },
+    {
+      "key": "cityadvisor.demand.lines",
+      "text": "{1}"
+    },
+    {
+      "key": "cityadvisor.demand.abandon.title",
+      "text": "Er is te veel gebouwd: {0}"
+    },
+    {
+      "key": "cityadvisor.demand.abandon.fixHomes",
+      "text": "Zoneer geen van deze woningen meer. Voeg banen toe en verhoog de leefkwaliteit: dan willen meer mensen komen."
+    },
+    {
+      "key": "cityadvisor.demand.abandon.fixJobs",
+      "text": "Zoneer geen van deze bedrijven meer. Zoneer woningen, of verlaag hun belasting: bij elk punt minder willen bedrijven meer banen."
+    },
+    {
+      "key": "cityadvisor.demand.surplus.title",
+      "text": "Zoneer niet meer: {0}"
+    },
+    {
+      "key": "cityadvisor.demand.surplus.fix",
+      "text": "Wacht voordat je meer zoneert. De vraag stijgt weer als de stad groeit."
+    },
+    {
+      "key": "cityadvisor.demand.max.title",
+      "text": "Er ontbreken woningen: {0}"
+    },
+    {
+      "key": "cityadvisor.demand.max.fix",
+      "text": "Zoneer woningen van deze klasse waar banen en voorzieningen zijn."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v130.money.title",
+      "text": "Wat te doen met je kas"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v130.money.body",
+      "text": "City Advisor zegt wanneer je schuld terugbetaalt en wanneer je het staatsfonds gebruikt. Het toont wat je wint en wat je in kas houdt."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v130.demand.title",
+      "text": "Vraag in gewone woorden"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v130.demand.body",
+      "text": "Het tabblad Stad zegt hoeveel inwoners en banen er per klasse ontbreken of te veel zijn. Het waarschuwt je voordat het spel gebouwen laat verlaten."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v130.consequence.title",
+      "text": "Als je niets doet"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v130.consequence.body",
+      "text": "Probleemkaarten zeggen nu wat er gebeurt als je niets doet, naast de oorzaak en de oplossing."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v121.title",
+      "text": "1.2.1 · Busadvies en donker thema"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v121.body",
+      "text": "Buslijnen krijgen advies over vastgelopen straten, lijnen met weinig reizigers en gebieden zonder halte. Het paneel heeft nu een donker thema, en de scans vertragen grote steden niet meer."
+    },
+    {
+      "key": "cityadvisor.finance.negative.causeNow",
+      "text": "Kas voor minder dan een maand, met de automatische lening."
+    },
+    {
+      "key": "cityadvisor.consequence.finance.negativeNow",
+      "text": "De kas en de lening zijn binnen een maand op. Dan sluit het spel elke dienst behalve stroom, water en afval."
+    },
+    {
+      "key": "cityadvisor.finance.negative.note",
+      "text": "Zolang het maandelijks saldo niet positief is, bouw je alleen wat dringend is."
+    },
+    {
+      "key": "cityadvisor.jobs.growth.fixZone",
+      "text": "Zoneer ongeveer {4} banen bij de woningen. Bedrijven willen grond: {5}."
+    },
+    {
+      "key": "cityadvisor.jobs.growth.fixRoute",
+      "text": "Er zijn genoeg vrije banen, maar mensen komen er niet. Controleer de straten en buslijnen tussen woningen en bedrijven."
+    },
+    {
+      "key": "cityadvisor.demand.homes.riskDown",
+      "text": "Te veel woningen. Het spel kan gebouwen een klasse lager zetten, of gebouwen met minder dan {0} inwoners laten verlaten."
+    },
+    {
+      "key": "cityadvisor.demand.towardSurplus",
+      "text": "Waar het naartoe gaat: ongeveer {0} banen te veel."
+    },
+    {
+      "key": "cityadvisor.demand.towardBalance",
+      "text": "Waar het naartoe gaat: in evenwicht."
+    },
+    {
+      "key": "cityadvisor.demand.named",
+      "text": "{0}: {1}"
+    },
+    {
+      "key": "cityadvisor.demand.names.more",
+      "text": "{0} en {1} meer"
+    },
+    {
+      "key": "cityadvisor.demand.fixLines",
+      "text": "{2}"
+    },
+    {
+      "key": "cityadvisor.demand.abandon.fixHigh",
+      "text": "Zoneer geen woningen met hoog inkomen meer. Ze komen alleen van gezinnen die een klasse omhoog gaan: verhoog de welvaart van woningen met middelhoog inkomen."
+    },
+    {
+      "key": "cityadvisor.fix.expandFinal",
+      "text": "UITBREIDEN kun je niet ongedaan maken: de inspecteur heeft geen knop om een gebouw kleiner te maken."
+    },
+    {
+      "key": "cityadvisor.city.practices.title",
+      "text": "Goede gewoonten"
+    },
+    {
+      "key": "cityadvisor.city.practices.protect",
+      "text": "<b>Bescherm eerst wat moeilijk terug te krijgen is.</b> Houd stroom en water onder 100% en kas voor 3 maanden aan kosten. Pak eerst de rode kaarten aan."
+    },
+    {
+      "key": "cityadvisor.city.practices.read",
+      "text": "<b>Lees de grenzen voordat je handelt.</b> UITBREIDEN kun je niet ongedaan maken: geen knop maakt een gebouw kleiner. Elke kaart zegt wat het kost."
+    },
+    {
+      "key": "cityadvisor.city.practices.stop",
+      "text": "<b>Stop op tijd.</b> Bij een negatief maandelijks saldo bouw je alleen wat dringend is. Bij een vraag onder nul zoneer je niet meer van die klasse."
+    },
+    {
+      "key": "cityadvisor.city.practices.check",
+      "text": "<b>Controleer je keuze.</b> Kom na een wijziging terug naar dit tabblad. Wordt het saldo of de vraag slechter, maak de wijziging dan ongedaan als het kan."
     }
   ]
 }

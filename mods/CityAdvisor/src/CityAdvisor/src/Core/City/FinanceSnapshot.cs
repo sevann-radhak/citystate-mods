@@ -47,6 +47,18 @@ namespace CityAdvisor.src.Core.City
 
         public int DebtRepaymentRate { get; init; }
 
+        /// <summary>Budget.repayAmount: the step of the repay button, 50 000 in the base game (the invest button has its own step, equal by default).</summary>
+        public double ManualStep { get; init; } = 50000.0;
+
+        /// <summary>Budget.investAmount: the step of the invest button, 50 000 in the base game.</summary>
+        public double InvestStep { get; init; } = 50000.0;
+
+        /// <summary>Budget.withdrawAmount: the step of the button that takes money out of the fund, 50 000 in the base game.</summary>
+        public double WithdrawStep { get; init; } = 50000.0;
+
+        /// <summary>The most the sovereign fund can hold: 10 000 000 in the base game (Budget.invest, investAmount limit).</summary>
+        public double ReserveMax { get; init; } = 10000000.0;
+
         /// <summary>modeledCityGDP</summary>
         public double ModeledGdp { get; init; }
 
