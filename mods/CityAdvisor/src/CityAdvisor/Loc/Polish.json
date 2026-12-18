@@ -2069,6 +2069,10 @@
       "text": "Gotówki wystarczy na około {1} mies., wliczając automatyczną pożyczkę."
     },
     {
+      "key": "cityadvisor.finance.negative.cause.one",
+      "text": "Gotówki wystarczy na około {1} mies., wliczając automatyczną pożyczkę."
+    },
+    {
       "key": "cityadvisor.finance.negative.fix",
       "text": "Sprawdź koszty według usług w zakładce Miasto. Podnieś trochę podatki albo ogranicz usługi znacznie większe niż liczba ich użytkowników."
     },
@@ -2173,7 +2177,15 @@
       "text": "Wydajesz więcej, niż zarabiasz: {0} miesięcznie. Kasy i automatycznej pożyczki wystarczy na około {1} mies."
     },
     {
+      "key": "cityadvisor.city.verdict.deficit.one",
+      "text": "Wydajesz więcej, niż zarabiasz: {0} miesięcznie. Kasy i automatycznej pożyczki wystarczy na około {1} mies."
+    },
+    {
       "key": "cityadvisor.city.verdict.urgent",
+      "text": "Pieniądze skończą się za około {0} mies. Działaj teraz: otwórz (?), aby zobaczyć, co robić."
+    },
+    {
+      "key": "cityadvisor.city.verdict.urgent.one",
       "text": "Pieniądze skończą się za około {0} mies. Działaj teraz: otwórz (?), aby zobaczyć, co robić."
     },
     {
@@ -2761,8 +2773,16 @@
       "text": "Kasa i automatyczna pożyczka wystarczą na około {0} miesięcy."
     },
     {
+      "key": "cityadvisor.money.monthsAfter.one",
+      "text": "Kasa i automatyczna pożyczka wystarczą na około {0} miesiąc."
+    },
+    {
       "key": "cityadvisor.money.first",
       "text": "Najpierw pieniądze: kasa i pożyczka wystarczą na około {0} miesięcy. To, co kosztuje, może poczekać: zacznij od darmowych kroków."
+    },
+    {
+      "key": "cityadvisor.money.first.one",
+      "text": "Najpierw pieniądze: kasa i pożyczka wystarczą na około {0} miesiąc. To, co kosztuje, może poczekać: zacznij od darmowych kroków."
     },
     {
       "key": "cityadvisor.switchOn.first",
@@ -2829,6 +2849,10 @@
       "text": "Najpierw włącz istniejące szpitale: są blisko tych domów. Nowy niewiele doda."
     },
     {
+      "key": "cityadvisor.health.fix.switchOnThenBuild",
+      "text": "Najpierw włącz wyłączone szpitale blisko tych domów. Dla domów daleko od nich zbuduj szpital (przycisk Plan)."
+    },
+    {
       "key": "cityadvisor.crime.step.switchOnPolice",
       "text": "Włącz {0} wyłączonych komisariatów w pobliżu (przycisk zasilania w inspektorze): około +{1}/mies."
     },
@@ -2839,6 +2863,10 @@
     {
       "key": "cityadvisor.switchOn.later",
       "text": "Włączenie {0} wyłączonych budynków {1} kosztuje około +{2}/mies.: w ciągu roku więcej niż budowa nowego tutaj (około {3}). Włącz tylko potrzebne."
+    },
+    {
+      "key": "cityadvisor.switchOn.firstHomes",
+      "text": "Najpierw włącz {0} wyłączonych budynków {1} blisko {3} z tych domów (przycisk zasilania w inspektorze): około +{2}/mies., bez ceny do zapłaty."
     },
     {
       "key": "cityadvisor.switchOn.negative",
@@ -2879,6 +2907,10 @@
     {
       "key": "cityadvisor.coach.tax.months",
       "text": "Przy tym bilansie kasa i automatyczna pożyczka wystarczą na około {0} miesięcy."
+    },
+    {
+      "key": "cityadvisor.coach.tax.months.one",
+      "text": "Przy tym bilansie kasa i automatyczna pożyczka wystarczą na około {0} miesiąc."
     },
     {
       "key": "cityadvisor.coach.tax.debtPay",

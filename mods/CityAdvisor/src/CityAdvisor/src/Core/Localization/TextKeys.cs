@@ -228,6 +228,7 @@ namespace CityAdvisor.src.Core.Localization
         public const string HealthPartHospitalsOff = Prefix + "health.part.hospitalsOff";
         public const string SwitchOnFirstNear = Prefix + "switchOn.firstNear";
         public const string SwitchOnLater = Prefix + "switchOn.later";
+        public const string SwitchOnFirstHomes = Prefix + "switchOn.firstHomes";
         public const string SwitchOnNegative = Prefix + "switchOn.negative";
         public const string CrimeWhyPoliceOff = Prefix + "crime.why.policeOff";
         public const string HealthFixImproveNear = Prefix + "health.fix.improveNear";
@@ -372,6 +373,7 @@ namespace CityAdvisor.src.Core.Localization
         public const string BudgetLowerFix = Prefix + "budget.lower.fix";
         public const string HealthFixFunding = Prefix + "health.fix.funding";
         public const string HealthFixSwitchOnFirst = Prefix + "health.fix.switchOnFirst";
+        public const string HealthFixSwitchOnThenBuild = Prefix + "health.fix.switchOnThenBuild";
         public const string CityHeadStars = Prefix + "city.head.stars";
         public const string CityHeadCash = Prefix + "city.head.cash";
         public const string CityHeadFlow = Prefix + "city.head.flow";

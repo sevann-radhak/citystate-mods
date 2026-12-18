@@ -2069,6 +2069,10 @@
       "text": "Cassa per circa {1} mesi, con il prestito automatico."
     },
     {
+      "key": "cityadvisor.finance.negative.cause.one",
+      "text": "Cassa per circa {1} mese, con il prestito automatico."
+    },
+    {
       "key": "cityadvisor.finance.negative.fix",
       "text": "Guarda i costi per servizio nella scheda Città. Alza un po' le tasse, o riduci i servizi molto più grandi dei loro utenti."
     },
@@ -2173,8 +2177,16 @@
       "text": "Spendi più di quanto guadagni: {0} al mese. Cassa e prestito automatico durano circa {1} mesi."
     },
     {
+      "key": "cityadvisor.city.verdict.deficit.one",
+      "text": "Spendi più di quanto guadagni: {0} al mese. Cassa e prestito automatico durano circa {1} mese."
+    },
+    {
       "key": "cityadvisor.city.verdict.urgent",
       "text": "I soldi finiscono tra circa {0} mesi. Agisci ora: apri il (?) per vedere cosa fare."
+    },
+    {
+      "key": "cityadvisor.city.verdict.urgent.one",
+      "text": "I soldi finiscono tra circa {0} mese. Agisci ora: apri il (?) per vedere cosa fare."
     },
     {
       "key": "cityadvisor.city.taxCover",
@@ -2761,8 +2773,16 @@
       "text": "La cassa e il prestito automatico durano circa {0} mesi."
     },
     {
+      "key": "cityadvisor.money.monthsAfter.one",
+      "text": "La cassa e il prestito automatico durano circa {0} mese."
+    },
+    {
       "key": "cityadvisor.money.first",
       "text": "Prima i soldi: la cassa e il prestito durano circa {0} mesi. Ciò che costa può aspettare: inizia dai passi gratuiti."
+    },
+    {
+      "key": "cityadvisor.money.first.one",
+      "text": "Prima i soldi: la cassa e il prestito durano circa {0} mese. Ciò che costa può aspettare: inizia dai passi gratuiti."
     },
     {
       "key": "cityadvisor.switchOn.first",
@@ -2829,6 +2849,10 @@
       "text": "Accendi prima gli ospedali esistenti: sono vicini a queste case. Uno nuovo aggiunge poco."
     },
     {
+      "key": "cityadvisor.health.fix.switchOnThenBuild",
+      "text": "Prima accendi gli ospedali spenti vicino a queste case. Per le case lontane, costruisci un ospedale (pulsante Piano)."
+    },
+    {
       "key": "cityadvisor.crime.step.switchOnPolice",
       "text": "Accendi le {0} stazioni di polizia spente qui vicino (pulsante di accensione nell'ispettore): circa +{1}/mese"
     },
@@ -2839,6 +2863,10 @@
     {
       "key": "cityadvisor.switchOn.later",
       "text": "Accendere i {0} edifici {1} spenti costa circa +{2}/mese: in un anno, più che costruirne uno nuovo qui (circa {3}). Accendi solo quelli che servono."
+    },
+    {
+      "key": "cityadvisor.switchOn.firstHomes",
+      "text": "Prima accendi {0} edifici {1} spenti vicino a {3} di queste case (pulsante di accensione nell'ispettore): circa +{2}/mese, nessun prezzo da pagare."
     },
     {
       "key": "cityadvisor.switchOn.negative",
@@ -2879,6 +2907,10 @@
     {
       "key": "cityadvisor.coach.tax.months",
       "text": "Con quel bilancio, la cassa e il prestito automatico durano circa {0} mesi."
+    },
+    {
+      "key": "cityadvisor.coach.tax.months.one",
+      "text": "Con quel bilancio, la cassa e il prestito automatico durano circa {0} mese."
     },
     {
       "key": "cityadvisor.coach.tax.debtPay",

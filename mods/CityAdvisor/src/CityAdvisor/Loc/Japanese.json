@@ -2069,6 +2069,10 @@
       "text": "自動ローンを含めて約 {1} か月分の資金があります。"
     },
     {
+      "key": "cityadvisor.finance.negative.cause.one",
+      "text": "自動ローンを含めて約 {1} か月分の資金があります。"
+    },
+    {
       "key": "cityadvisor.finance.negative.fix",
       "text": "「都市」タブでサービス別の費用を確認してください。税金を少し上げるか、利用者よりずっと大きいサービスを減らしてください。"
     },
@@ -2173,7 +2177,15 @@
       "text": "収入より支出が多いです: 月 {0}。現金と自動ローンで約 {1} か月持ちます。"
     },
     {
+      "key": "cityadvisor.city.verdict.deficit.one",
+      "text": "収入より支出が多いです: 月 {0}。現金と自動ローンで約 {1} か月持ちます。"
+    },
+    {
       "key": "cityadvisor.city.verdict.urgent",
+      "text": "お金は約 {0} か月で尽きます。今すぐ対処してください: (?) を開いて対策を確認しましょう。"
+    },
+    {
+      "key": "cityadvisor.city.verdict.urgent.one",
       "text": "お金は約 {0} か月で尽きます。今すぐ対処してください: (?) を開いて対策を確認しましょう。"
     },
     {
@@ -2761,7 +2773,15 @@
       "text": "現金と自動ローンで約 {0} か月持ちます。"
     },
     {
+      "key": "cityadvisor.money.monthsAfter.one",
+      "text": "現金と自動ローンで約 {0} か月持ちます。"
+    },
+    {
       "key": "cityadvisor.money.first",
+      "text": "まずお金: 現金とローンで約 {0} か月持ちます。お金のかかることは後回しにして、無料の手順から始めましょう。"
+    },
+    {
+      "key": "cityadvisor.money.first.one",
       "text": "まずお金: 現金とローンで約 {0} か月持ちます。お金のかかることは後回しにして、無料の手順から始めましょう。"
     },
     {
@@ -2829,6 +2849,10 @@
       "text": "まず既存の病院の電源を入れてください。これらの住宅の近くにあります。新しい病院の効果は小さいです。"
     },
     {
+      "key": "cityadvisor.health.fix.switchOnThenBuild",
+      "text": "まず、これらの住宅の近くで停止中の病院を稼働させてください。遠い住宅には病院を建設してください (計画ボタン)。"
+    },
+    {
       "key": "cityadvisor.crime.step.switchOnPolice",
       "text": "近くの停止中の警察署{0}棟をオンにしてください(インスペクターの電源ボタン): 月約+{1}"
     },
@@ -2839,6 +2863,10 @@
     {
       "key": "cityadvisor.switchOn.later",
       "text": "停止中の{1}の建物{0}棟をオンにすると月約+{2}かかります: 1年ではここに新設するより高くなります(約{3})。必要な分だけオンにしてください。"
+    },
+    {
+      "key": "cityadvisor.switchOn.firstHomes",
+      "text": "まず、これらの住宅のうち {3} 戸の近くで停止中の {1} の建物 {0} 棟を稼働させてください (インスペクターの電源ボタン): 月約 +{2}、購入費は不要です。"
     },
     {
       "key": "cityadvisor.switchOn.negative",
@@ -2878,6 +2906,10 @@
     },
     {
       "key": "cityadvisor.coach.tax.months",
+      "text": "その収支では、現金と自動ローンで約 {0} か月持ちます。"
+    },
+    {
+      "key": "cityadvisor.coach.tax.months.one",
       "text": "その収支では、現金と自動ローンで約 {0} か月持ちます。"
     },
     {

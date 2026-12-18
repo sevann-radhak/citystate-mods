@@ -2069,6 +2069,10 @@
       "text": "算上自动贷款，资金大约可维持 {1} 个月。"
     },
     {
+      "key": "cityadvisor.finance.negative.cause.one",
+      "text": "算上自动贷款，资金大约可维持 {1} 个月。"
+    },
+    {
       "key": "cityadvisor.finance.negative.fix",
       "text": "在“城市”标签页查看各服务的费用。可以稍微提高税收，或削减规模远大于用户数的服务。"
     },
@@ -2173,7 +2177,15 @@
       "text": "你的支出高于收入:每月 {0}。现金和自动贷款大约能撑 {1} 个月。"
     },
     {
+      "key": "cityadvisor.city.verdict.deficit.one",
+      "text": "你的支出高于收入:每月 {0}。现金和自动贷款大约能撑 {1} 个月。"
+    },
+    {
       "key": "cityadvisor.city.verdict.urgent",
+      "text": "资金大约 {0} 个月后耗尽。请立即行动:打开 (?) 查看该怎么做。"
+    },
+    {
+      "key": "cityadvisor.city.verdict.urgent.one",
       "text": "资金大约 {0} 个月后耗尽。请立即行动:打开 (?) 查看该怎么做。"
     },
     {
@@ -2761,7 +2773,15 @@
       "text": "现金和自动贷款约可维持 {0} 个月。"
     },
     {
+      "key": "cityadvisor.money.monthsAfter.one",
+      "text": "现金和自动贷款约可维持 {0} 个月。"
+    },
+    {
       "key": "cityadvisor.money.first",
+      "text": "先管钱: 现金和贷款约可维持 {0} 个月。花钱的事可以等, 先做免费的步骤。"
+    },
+    {
+      "key": "cityadvisor.money.first.one",
       "text": "先管钱: 现金和贷款约可维持 {0} 个月。花钱的事可以等, 先做免费的步骤。"
     },
     {
@@ -2829,6 +2849,10 @@
       "text": "先开启现有的医院：它们离这些住宅很近。新建一座作用不大。"
     },
     {
+      "key": "cityadvisor.health.fix.switchOnThenBuild",
+      "text": "先开启这些住宅附近已关闭的医院。离它们较远的住宅, 请建造医院 (计划按钮)。"
+    },
+    {
       "key": "cityadvisor.crime.step.switchOnPolice",
       "text": "开启附近已关闭的{0}座警察局(检查器中的电源按钮):每月约+{1}"
     },
@@ -2839,6 +2863,10 @@
     {
       "key": "cityadvisor.switchOn.later",
       "text": "开启{0}座已关闭的{1}建筑每月约需+{2}:一年下来比在这里新建更贵(约{3})。只开启需要的。"
+    },
+    {
+      "key": "cityadvisor.switchOn.firstHomes",
+      "text": "先开启这些住宅中 {3} 户附近已关闭的 {0} 座{1}建筑 (检查器中的电源按钮): 每月约 +{2}, 无需购买费用。"
     },
     {
       "key": "cityadvisor.switchOn.negative",
@@ -2878,6 +2906,10 @@
     },
     {
       "key": "cityadvisor.coach.tax.months",
+      "text": "按这个收支, 现金和自动贷款约可维持 {0} 个月。"
+    },
+    {
+      "key": "cityadvisor.coach.tax.months.one",
       "text": "按这个收支, 现金和自动贷款约可维持 {0} 个月。"
     },
     {

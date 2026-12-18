@@ -2065,6 +2065,10 @@
       "text": "Caja para unos {1} meses, con el préstamo automático."
     },
     {
+      "key": "cityadvisor.finance.negative.cause.one",
+      "text": "Caja para cerca de {1} mes, con el préstamo automático."
+    },
+    {
       "key": "cityadvisor.finance.negative.fix",
       "text": "Mira los costes por servicio en la pestaña Ciudad. Sube un poco los impuestos, o recorta los servicios mucho más grandes que sus usuarios."
     },
@@ -2169,8 +2173,16 @@
       "text": "Gastas más de lo que ingresas: {0} al mes. Con la caja y el préstamo automático tienes para unos {1} meses."
     },
     {
+      "key": "cityadvisor.city.verdict.deficit.one",
+      "text": "Gastas más de lo que ingresas: {0} al mes. Con la caja y el préstamo automático tienes para cerca de {1} mes."
+    },
+    {
       "key": "cityadvisor.city.verdict.urgent",
       "text": "El dinero se acaba en unos {0} meses. Actúa ya: abre la (?) para ver qué hacer."
+    },
+    {
+      "key": "cityadvisor.city.verdict.urgent.one",
+      "text": "El dinero se acaba en cerca de {0} mes. Actúa ya: abre la (?) para ver qué hacer."
     },
     {
       "key": "cityadvisor.city.taxCover",
@@ -2757,8 +2769,16 @@
       "text": "La caja y el préstamo automático duran unos {0} meses."
     },
     {
+      "key": "cityadvisor.money.monthsAfter.one",
+      "text": "La caja y el préstamo automático duran cerca de {0} mes."
+    },
+    {
       "key": "cityadvisor.money.first",
       "text": "Primero el dinero: la caja y el préstamo duran unos {0} meses. Lo que cuesta dinero puede esperar: empieza por los pasos gratis."
+    },
+    {
+      "key": "cityadvisor.money.first.one",
+      "text": "Primero el dinero: la caja y el préstamo duran cerca de {0} mes. Lo que cuesta dinero puede esperar: empieza por los pasos gratis."
     },
     {
       "key": "cityadvisor.switchOn.first",
@@ -2825,6 +2845,10 @@
       "text": "Enciende primero los hospitales que ya existen: están cerca de estas viviendas. Uno nuevo aporta poco."
     },
     {
+      "key": "cityadvisor.health.fix.switchOnThenBuild",
+      "text": "Primero enciende los hospitales apagados cerca de estas viviendas. Para las viviendas lejos de ellos, construye un hospital (botón Plan)."
+    },
+    {
       "key": "cityadvisor.crime.step.switchOnPolice",
       "text": "Enciende las {0} comisarías apagadas cerca de aquí (botón de energía del inspector): unos +{1}/mes"
     },
@@ -2835,6 +2859,10 @@
     {
       "key": "cityadvisor.switchOn.later",
       "text": "Encender los {0} edificios de {1} apagados cuesta unos +{2}/mes: en un año, más que construir uno nuevo aquí (unos {3}). Enciende solo los que necesitas."
+    },
+    {
+      "key": "cityadvisor.switchOn.firstHomes",
+      "text": "Primero enciende {0} edificios de {1} apagados cerca de {3} de estas viviendas (botón de encendido en el inspector): unos +{2}/mes, sin precio que pagar."
     },
     {
       "key": "cityadvisor.switchOn.negative",
@@ -2875,6 +2903,10 @@
     {
       "key": "cityadvisor.coach.tax.months",
       "text": "Con ese balance, la caja y el préstamo automático duran unos {0} meses."
+    },
+    {
+      "key": "cityadvisor.coach.tax.months.one",
+      "text": "Con ese balance, la caja y el préstamo automático duran cerca de {0} mes."
     },
     {
       "key": "cityadvisor.coach.tax.debtPay",

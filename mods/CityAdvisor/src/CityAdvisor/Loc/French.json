@@ -2069,6 +2069,10 @@
       "text": "Trésorerie pour environ {1} mois, avec le prêt automatique."
     },
     {
+      "key": "cityadvisor.finance.negative.cause.one",
+      "text": "Trésorerie pour environ {1} mois, avec le prêt automatique."
+    },
+    {
       "key": "cityadvisor.finance.negative.fix",
       "text": "Regardez les coûts par service dans l'onglet Ville. Augmentez un peu les impôts, ou réduisez les services bien plus grands que leurs utilisateurs."
     },
@@ -2173,7 +2177,15 @@
       "text": "Vous dépensez plus que vous ne gagnez : {0} par mois. La caisse et le prêt automatique durent environ {1} mois."
     },
     {
+      "key": "cityadvisor.city.verdict.deficit.one",
+      "text": "Vous dépensez plus que vous ne gagnez : {0} par mois. La caisse et le prêt automatique durent environ {1} mois."
+    },
+    {
       "key": "cityadvisor.city.verdict.urgent",
+      "text": "L'argent sera épuisé dans environ {0} mois. Agissez maintenant : ouvrez le (?) pour voir quoi faire."
+    },
+    {
+      "key": "cityadvisor.city.verdict.urgent.one",
       "text": "L'argent sera épuisé dans environ {0} mois. Agissez maintenant : ouvrez le (?) pour voir quoi faire."
     },
     {
@@ -2761,7 +2773,15 @@
       "text": "La caisse et le prêt automatique durent environ {0} mois."
     },
     {
+      "key": "cityadvisor.money.monthsAfter.one",
+      "text": "La caisse et le prêt automatique durent environ {0} mois."
+    },
+    {
       "key": "cityadvisor.money.first",
+      "text": "L'argent d'abord : la caisse et le prêt durent environ {0} mois. Ce qui coûte de l'argent peut attendre : commencez par les étapes gratuites."
+    },
+    {
+      "key": "cityadvisor.money.first.one",
       "text": "L'argent d'abord : la caisse et le prêt durent environ {0} mois. Ce qui coûte de l'argent peut attendre : commencez par les étapes gratuites."
     },
     {
@@ -2829,6 +2849,10 @@
       "text": "Rallumez d'abord les hôpitaux existants : ils sont près de ces logements. Un nouveau apporte peu."
     },
     {
+      "key": "cityadvisor.health.fix.switchOnThenBuild",
+      "text": "Allumez d'abord les hôpitaux éteints près de ces logements. Pour les logements éloignés, construisez un hôpital (bouton Plan)."
+    },
+    {
       "key": "cityadvisor.crime.step.switchOnPolice",
       "text": "Allumez les {0} commissariats éteints près d'ici (bouton d'alimentation dans l'inspecteur) : environ +{1}/mois"
     },
@@ -2839,6 +2863,10 @@
     {
       "key": "cityadvisor.switchOn.later",
       "text": "Allumer les {0} bâtiments {1} éteints coûte environ +{2}/mois : sur un an, plus que construire du neuf ici (environ {3}). N'allumez que ceux dont vous avez besoin."
+    },
+    {
+      "key": "cityadvisor.switchOn.firstHomes",
+      "text": "Allumez d'abord {0} bâtiments {1} éteints près de {3} de ces logements (bouton d'alimentation dans l'inspecteur) : environ +{2}/mois, aucun prix à payer."
     },
     {
       "key": "cityadvisor.switchOn.negative",
@@ -2878,6 +2906,10 @@
     },
     {
       "key": "cityadvisor.coach.tax.months",
+      "text": "Avec ce solde, la caisse et le prêt automatique durent environ {0} mois."
+    },
+    {
+      "key": "cityadvisor.coach.tax.months.one",
       "text": "Avec ce solde, la caisse et le prêt automatique durent environ {0} mois."
     },
     {

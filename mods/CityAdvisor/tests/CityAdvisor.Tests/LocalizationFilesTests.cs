@@ -62,6 +62,7 @@ namespace CityAdvisor.Tests
             keys.UnionWith(CoachKeys.Keys);
             keys.UnionWith(AlertKeys.Keys);
             keys.UnionWith(CityAdvisor.src.Core.Transit.TransitAdvisor.Keys);
+            keys.UnionWith(TextFormatter.MonthKeys.Select(k => k + TextFormatter.OneSuffix));   // 1.3.0 singular "1 month"
             return keys;
         }
 

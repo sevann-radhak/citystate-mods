@@ -116,6 +116,15 @@ namespace CityAdvisor.src.Core.Advising
                 return card;
             }
 
+            // Health (1.3.0): only the hospitals that are off within reach (400 m) of the homes at risk, the fewest that reach
+            // them all. They serve those homes; a new hospital (the plan) is only for the homes far from them, so the two
+            // are not compared: both steps stay.
+            if (card.Id == HealthId && HospitalsToSwitchOn(city, PlacesOf(card)) is { Count: > 0 } reach)
+            {
+                TextRef homesStep = new(TextKeys.SwitchOnFirstHomes, reach.Count, service.Value, new MoneyArg(reach.Monthly), reach.Homes);
+                return WithNegative(WithFirst(card, homesStep) with { FirstMonthly = reach.Monthly }, city, reach.Monthly);
+            }
+
             // Only the ones near the card's places when there are some: the others do not help here.
             (int count, float monthly) = SwitchedOff(city, service.Value, PlacesOf(card));
             bool near = count > 0 && count < all;
@@ -138,7 +147,12 @@ namespace CityAdvisor.src.Core.Advising
             TextRef first = monthly <= 0f ? new TextRef(TextKeys.SwitchOnFirstNoCost, count, service.Value)
                 : near ? new TextRef(TextKeys.SwitchOnFirstNear, count, service.Value, new MoneyArg(monthly))
                 : new TextRef(TextKeys.SwitchOnFirst, count, service.Value, new MoneyArg(monthly));
-            Advice result = WithFirst(card, first) with { FirstMonthly = monthly };
+            return WithNegative(WithFirst(card, first) with { FirstMonthly = monthly }, city, monthly);
+        }
+
+        /// <summary>When switching on makes the monthly balance negative, the second step says so.</summary>
+        private static Advice WithNegative(Advice result, CitySnapshot city, float monthly)
+        {
             float? flow = city.State?.MonthlyCashFlow;
             if (flow.HasValue && monthly > 0f && flow.Value - monthly < 0f)
             {
@@ -147,6 +161,47 @@ namespace CityAdvisor.src.Core.Advising
                 result = result with { FixFirst = steps };
             }
             return result;
+        }
+
+        /// <summary>
+        /// The hospitals that are off within <see cref="NearHospital"/> of the homes (1.3.0): each time the one that reaches
+        /// the most homes not yet reached, until no other one adds a home. Count, monthly cost when on, homes reached.
+        /// </summary>
+        public static (int Count, float Monthly, int Homes) HospitalsToSwitchOn(CitySnapshot city, IReadOnlyList<MapTarget> homes)
+        {
+            if (city?.Report?.Buildings == null || homes == null || homes.Count == 0)
+            {
+                return (0, 0f, 0);
+            }
+            ServiceNumbers numbers = null;
+            _ = city.Services?.TryGetValue(CoverageService.Hospital, out numbers);
+            float r2 = NearHospital * NearHospital;
+            List<(BuildingReport B, List<int> Reach)> off = city.Report.Buildings
+                .Where(b => b.Snapshot.Service == CoverageService.Hospital && !b.Snapshot.IsFleet && IsOff(b))
+                .Select(b => (b, Enumerable.Range(0, homes.Count)
+                    .Where(i => ((homes[i].X - b.Snapshot.X) * (homes[i].X - b.Snapshot.X)) + ((homes[i].Z - b.Snapshot.Z) * (homes[i].Z - b.Snapshot.Z)) <= r2)
+                    .ToList()))
+                .Where(x => x.Item2.Count > 0)
+                .ToList();
+            HashSet<int> reached = new();
+            int count = 0;
+            double monthly = 0.0;
+            while (off.Count > 0)
+            {
+                var best = off.OrderByDescending(x => x.Reach.Count(i => !reached.Contains(i))).First();
+                if (best.Reach.All(reached.Contains))
+                {
+                    break;
+                }
+                reached.UnionWith(best.Reach);
+                off.Remove(best);
+                count++;
+                if (numbers != null)
+                {
+                    monthly += BuildingAdvisor.SwitchOnCost(best.B.Snapshot.Jobs, best.B.Snapshot.BuildingBudget, numbers);
+                }
+            }
+            return (count, (float)monthly, reached.Count);
         }
 
         /// <summary>The crime cause when police stations are built but none is on: "N police stations switched off". Null otherwise.</summary>
@@ -804,7 +859,8 @@ namespace CityAdvisor.src.Core.Advising
                 Severity = outlook.Level,
                 TitleKey = HealthKeys.Title(level, worst.Count),
                 CauseKey = watch ? HealthKeys.CauseWatch : HealthKeys.Cause,
-                FixKey = build && offServes && newHospital == null ? TextKeys.HealthFixSwitchOnFirst : HealthKeys.Fix(main),
+                FixKey = build && offServes ? (newHospital == null ? TextKeys.HealthFixSwitchOnFirst : TextKeys.HealthFixSwitchOnThenBuild)
+                    : HealthKeys.Fix(main),
                 NoteKey = full > 0 ? HealthKeys.Counted(HealthKeys.Forecast, full) : null,
                 ConsequenceKey = TextKeys.ConsequenceHealth,
                 Args = new object[] { worst.Count, Rounding.Whole(limit), causes, full, limitPopulation },

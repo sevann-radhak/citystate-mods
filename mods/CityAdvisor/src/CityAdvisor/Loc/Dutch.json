@@ -2069,6 +2069,10 @@
       "text": "Kas voor ongeveer {1} maanden, met de automatische lening."
     },
     {
+      "key": "cityadvisor.finance.negative.cause.one",
+      "text": "Kas voor ongeveer {1} maand, met de automatische lening."
+    },
+    {
       "key": "cityadvisor.finance.negative.fix",
       "text": "Bekijk de kosten per dienst op het tabblad Stad. Verhoog de belastingen een beetje, of snoei diensten die veel groter zijn dan hun gebruikers."
     },
@@ -2173,8 +2177,16 @@
       "text": "Je geeft meer uit dan je verdient: {0} per maand. Kas en automatische lening gaan ongeveer {1} maanden mee."
     },
     {
+      "key": "cityadvisor.city.verdict.deficit.one",
+      "text": "Je geeft meer uit dan je verdient: {0} per maand. Kas en automatische lening gaan ongeveer {1} maand mee."
+    },
+    {
       "key": "cityadvisor.city.verdict.urgent",
       "text": "Het geld is over ongeveer {0} maanden op. Grijp nu in: open de (?) om te zien wat je kunt doen."
+    },
+    {
+      "key": "cityadvisor.city.verdict.urgent.one",
+      "text": "Het geld is over ongeveer {0} maand op. Grijp nu in: open de (?) om te zien wat je kunt doen."
     },
     {
       "key": "cityadvisor.city.taxCover",
@@ -2761,8 +2773,16 @@
       "text": "Kas en automatische lening gaan ongeveer {0} maanden mee."
     },
     {
+      "key": "cityadvisor.money.monthsAfter.one",
+      "text": "Kas en automatische lening gaan ongeveer {0} maand mee."
+    },
+    {
       "key": "cityadvisor.money.first",
       "text": "Eerst het geld: kas en lening gaan ongeveer {0} maanden mee. Wat geld kost kan wachten: begin met de gratis stappen."
+    },
+    {
+      "key": "cityadvisor.money.first.one",
+      "text": "Eerst het geld: kas en lening gaan ongeveer {0} maand mee. Wat geld kost kan wachten: begin met de gratis stappen."
     },
     {
       "key": "cityadvisor.switchOn.first",
@@ -2829,6 +2849,10 @@
       "text": "Zet eerst de bestaande ziekenhuizen aan: ze liggen dicht bij deze huizen. Een nieuw ziekenhuis voegt weinig toe."
     },
     {
+      "key": "cityadvisor.health.fix.switchOnThenBuild",
+      "text": "Zet eerst de uitgeschakelde ziekenhuizen bij deze woningen aan. Bouw voor de woningen ver ervandaan een ziekenhuis (knop Plan)."
+    },
+    {
       "key": "cityadvisor.crime.step.switchOnPolice",
       "text": "Zet de {0} politiebureaus in de buurt aan die uit staan (aan-knop in de inspector): ongeveer +{1}/maand"
     },
@@ -2839,6 +2863,10 @@
     {
       "key": "cityadvisor.switchOn.later",
       "text": "De {0} {1}-gebouwen die uit staan kosten ongeveer +{2}/maand om aan te zetten: over een jaar meer dan hier nieuw bouwen (ongeveer {3}). Zet alleen aan wat je nodig hebt."
+    },
+    {
+      "key": "cityadvisor.switchOn.firstHomes",
+      "text": "Zet eerst {0} uitgeschakelde {1}-gebouwen bij {3} van deze woningen aan (aan-knop in de inspector): ongeveer +{2}/maand, geen prijs te betalen."
     },
     {
       "key": "cityadvisor.switchOn.negative",
@@ -2879,6 +2907,10 @@
     {
       "key": "cityadvisor.coach.tax.months",
       "text": "Met dat saldo gaan kas en automatische lening ongeveer {0} maanden mee."
+    },
+    {
+      "key": "cityadvisor.coach.tax.months.one",
+      "text": "Met dat saldo gaan kas en automatische lening ongeveer {0} maand mee."
     },
     {
       "key": "cityadvisor.coach.tax.debtPay",

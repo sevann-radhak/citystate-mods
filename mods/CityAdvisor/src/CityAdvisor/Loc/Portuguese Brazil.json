@@ -2069,6 +2069,10 @@
       "text": "Caixa para cerca de {1} meses, com o empréstimo automático."
     },
     {
+      "key": "cityadvisor.finance.negative.cause.one",
+      "text": "Caixa para cerca de {1} mês, com o empréstimo automático."
+    },
+    {
       "key": "cityadvisor.finance.negative.fix",
       "text": "Veja os custos por serviço na aba Cidade. Aumente um pouco os impostos ou corte os serviços muito maiores que seus usuários."
     },
@@ -2173,8 +2177,16 @@
       "text": "Você gasta mais do que ganha: {0} por mês. O caixa e o empréstimo automático duram cerca de {1} meses."
     },
     {
+      "key": "cityadvisor.city.verdict.deficit.one",
+      "text": "Você gasta mais do que ganha: {0} por mês. O caixa e o empréstimo automático duram cerca de {1} mês."
+    },
+    {
       "key": "cityadvisor.city.verdict.urgent",
       "text": "O dinheiro acaba em cerca de {0} meses. Aja agora: abra o (?) para ver o que fazer."
+    },
+    {
+      "key": "cityadvisor.city.verdict.urgent.one",
+      "text": "O dinheiro acaba em cerca de {0} mês. Aja agora: abra o (?) para ver o que fazer."
     },
     {
       "key": "cityadvisor.city.taxCover",
@@ -2761,8 +2773,16 @@
       "text": "O caixa e o empréstimo automático duram cerca de {0} meses."
     },
     {
+      "key": "cityadvisor.money.monthsAfter.one",
+      "text": "O caixa e o empréstimo automático duram cerca de {0} mês."
+    },
+    {
       "key": "cityadvisor.money.first",
       "text": "Primeiro o dinheiro: o caixa e o empréstimo duram cerca de {0} meses. O que custa dinheiro pode esperar: comece pelos passos grátis."
+    },
+    {
+      "key": "cityadvisor.money.first.one",
+      "text": "Primeiro o dinheiro: o caixa e o empréstimo duram cerca de {0} mês. O que custa dinheiro pode esperar: comece pelos passos grátis."
     },
     {
       "key": "cityadvisor.switchOn.first",
@@ -2829,6 +2849,10 @@
       "text": "Ligue primeiro os hospitais que já existem: estão perto destas casas. Um novo acrescenta pouco."
     },
     {
+      "key": "cityadvisor.health.fix.switchOnThenBuild",
+      "text": "Primeiro ligue os hospitais desligados perto destas casas. Para as casas longe deles, construa um hospital (botão Plano)."
+    },
+    {
       "key": "cityadvisor.crime.step.switchOnPolice",
       "text": "Ligue as {0} delegacias desligadas aqui perto (botão de energia no inspetor): cerca de +{1}/mês"
     },
@@ -2839,6 +2863,10 @@
     {
       "key": "cityadvisor.switchOn.later",
       "text": "Ligar os {0} prédios de {1} desligados custa cerca de +{2}/mês: em um ano, mais do que construir um novo aqui (cerca de {3}). Ligue só os que você precisa."
+    },
+    {
+      "key": "cityadvisor.switchOn.firstHomes",
+      "text": "Primeiro ligue {0} edifícios de {1} desligados perto de {3} destas casas (botão de energia no inspetor): cerca de +{2}/mês, sem preço a pagar."
     },
     {
       "key": "cityadvisor.switchOn.negative",
@@ -2879,6 +2907,10 @@
     {
       "key": "cityadvisor.coach.tax.months",
       "text": "Com esse saldo, o caixa e o empréstimo automático duram cerca de {0} meses."
+    },
+    {
+      "key": "cityadvisor.coach.tax.months.one",
+      "text": "Com esse saldo, o caixa e o empréstimo automático duram cerca de {0} mês."
     },
     {
       "key": "cityadvisor.coach.tax.debtPay",

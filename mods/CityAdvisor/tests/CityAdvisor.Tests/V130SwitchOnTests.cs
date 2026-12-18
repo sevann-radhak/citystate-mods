@@ -102,12 +102,15 @@ namespace CityAdvisor.Tests
             (Advice card, CitySnapshot city) = HealthCard(Hospital(10, false), Hospital(11, false, 60f), Hospital(12, true));
 
             Assert.NotNull(card.FixFirst);
-            Assert.Equal(TextKeys.SwitchOnFirst, card.FixFirst[0].Key);
-            Assert.Equal(2, card.FixFirst[0].Args[0]);
+            // 1.3.0: both off hospitals reach the 2 homes: one is enough ("switch on only the ones you need").
+            Assert.Equal(TextKeys.SwitchOnFirstHomes, card.FixFirst[0].Key);
+            Assert.Equal(1, card.FixFirst[0].Args[0]);
             Assert.Equal(CoverageService.Hospital, card.FixFirst[0].Args[1]);
-            float expected = BuildingAdvisor.SwitchOnCost(124f, 100f, Numbers) + BuildingAdvisor.SwitchOnCost(60f, 100f, Numbers);
+            Assert.Equal(2, card.FixFirst[0].Args[3]);
+            float expected = BuildingAdvisor.SwitchOnCost(124f, 100f, Numbers);
             Assert.Equal(expected, ((MoneyArg)card.FixFirst[0].Args[2]).Value, 1);
-            Assert.Equal((2, expected), (ServicesAdvisor.SwitchedOff(city, CoverageService.Hospital).Count, ServicesAdvisor.SwitchedOff(city, CoverageService.Hospital).Monthly));
+            float all = expected + BuildingAdvisor.SwitchOnCost(60f, 100f, Numbers);
+            Assert.Equal((2, all), (ServicesAdvisor.SwitchedOff(city, CoverageService.Hospital).Count, ServicesAdvisor.SwitchedOff(city, CoverageService.Hospital).Monthly));
 
             foreach (string language in new[] { "English", "Spanish" })
             {
@@ -115,6 +118,7 @@ namespace CityAdvisor.Tests
                 string fix = texts.Fix(card);
                 string first = fix.Split('\n')[0];
                 Assert.DoesNotContain("cityadvisor.", fix);
+                Assert.Contains("1", first);
                 Assert.Contains("2", first);
                 Assert.Contains("$" + Rounding.Whole(expected), first);
                 Assert.True(fix.Split('\n').Length >= 2, "the build step must follow the switch-on step");

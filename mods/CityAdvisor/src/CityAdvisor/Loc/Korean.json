@@ -2069,6 +2069,10 @@
       "text": "자동 대출을 포함해 약 {1}개월 동안 버틸 수 있는 현금입니다."
     },
     {
+      "key": "cityadvisor.finance.negative.cause.one",
+      "text": "자동 대출을 포함해 약 {1}개월 동안 버틸 수 있는 현금입니다."
+    },
+    {
       "key": "cityadvisor.finance.negative.fix",
       "text": "도시 탭에서 서비스별 비용을 확인하세요. 세금을 조금 올리거나, 이용자보다 훨씬 큰 서비스를 줄이세요."
     },
@@ -2173,7 +2177,15 @@
       "text": "수입보다 지출이 많습니다: 월 {0}. 현금과 자동 대출로 약 {1}개월 버팁니다."
     },
     {
+      "key": "cityadvisor.city.verdict.deficit.one",
+      "text": "수입보다 지출이 많습니다: 월 {0}. 현금과 자동 대출로 약 {1}개월 버팁니다."
+    },
+    {
       "key": "cityadvisor.city.verdict.urgent",
+      "text": "돈이 약 {0}개월 뒤에 바닥납니다. 지금 대처하세요: (?)를 열어 할 일을 확인하세요."
+    },
+    {
+      "key": "cityadvisor.city.verdict.urgent.one",
       "text": "돈이 약 {0}개월 뒤에 바닥납니다. 지금 대처하세요: (?)를 열어 할 일을 확인하세요."
     },
     {
@@ -2761,7 +2773,15 @@
       "text": "현금과 자동 대출로 약 {0}개월 버팁니다."
     },
     {
+      "key": "cityadvisor.money.monthsAfter.one",
+      "text": "현금과 자동 대출로 약 {0}개월 버팁니다."
+    },
+    {
       "key": "cityadvisor.money.first",
+      "text": "돈이 먼저: 현금과 대출로 약 {0}개월 버팁니다. 돈이 드는 일은 미루고 무료 단계부터 하세요."
+    },
+    {
+      "key": "cityadvisor.money.first.one",
       "text": "돈이 먼저: 현금과 대출로 약 {0}개월 버팁니다. 돈이 드는 일은 미루고 무료 단계부터 하세요."
     },
     {
@@ -2829,6 +2849,10 @@
       "text": "먼저 기존 병원을 켜세요. 이 주택들과 가깝습니다. 새 병원은 효과가 적습니다."
     },
     {
+      "key": "cityadvisor.health.fix.switchOnThenBuild",
+      "text": "먼저 이 주택 근처에 꺼져 있는 병원을 켜세요. 멀리 있는 주택에는 병원을 지으세요 (계획 버튼)."
+    },
+    {
       "key": "cityadvisor.crime.step.switchOnPolice",
       "text": "근처의 꺼진 경찰서 {0}곳을 켜세요(인스펙터의 전원 버튼): 월 약 +{1}"
     },
@@ -2839,6 +2863,10 @@
     {
       "key": "cityadvisor.switchOn.later",
       "text": "꺼진 {1} 건물 {0}개를 켜면 월 약 +{2}가 듭니다: 1년이면 여기에 새로 짓는 것보다 비쌉니다(약 {3}). 필요한 것만 켜세요."
+    },
+    {
+      "key": "cityadvisor.switchOn.firstHomes",
+      "text": "먼저 이 주택 중 {3}곳 근처에 꺼져 있는 {1} 건물 {0}개를 켜세요 (인스펙터의 전원 버튼): 월 약 +{2}, 구입 비용 없음."
     },
     {
       "key": "cityadvisor.switchOn.negative",
@@ -2878,6 +2906,10 @@
     },
     {
       "key": "cityadvisor.coach.tax.months",
+      "text": "그 수지로는 현금과 자동 대출로 약 {0}개월 버팁니다."
+    },
+    {
+      "key": "cityadvisor.coach.tax.months.one",
       "text": "그 수지로는 현금과 자동 대출로 약 {0}개월 버팁니다."
     },
     {

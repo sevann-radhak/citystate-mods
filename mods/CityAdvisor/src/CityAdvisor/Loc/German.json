@@ -2069,6 +2069,10 @@
       "text": "Kasse für etwa {1} Monate, mit dem automatischen Kredit."
     },
     {
+      "key": "cityadvisor.finance.negative.cause.one",
+      "text": "Kasse für etwa {1} Monat, mit dem automatischen Kredit."
+    },
+    {
       "key": "cityadvisor.finance.negative.fix",
       "text": "Sieh dir die Kosten pro Dienst im Tab Stadt an. Erhöhe die Steuern etwas oder kürze Dienste, die viel größer sind als ihre Nutzer."
     },
@@ -2173,8 +2177,16 @@
       "text": "Du gibst mehr aus, als du einnimmst: {0} im Monat. Kasse und automatischer Kredit reichen etwa {1} Monate."
     },
     {
+      "key": "cityadvisor.city.verdict.deficit.one",
+      "text": "Du gibst mehr aus, als du einnimmst: {0} im Monat. Kasse und automatischer Kredit reichen etwa {1} Monat."
+    },
+    {
       "key": "cityadvisor.city.verdict.urgent",
       "text": "Das Geld ist in etwa {0} Monaten aus. Handle jetzt: Öffne das (?), um zu sehen, was zu tun ist."
+    },
+    {
+      "key": "cityadvisor.city.verdict.urgent.one",
+      "text": "Das Geld ist in etwa {0} Monat aus. Handle jetzt: Öffne das (?), um zu sehen, was zu tun ist."
     },
     {
       "key": "cityadvisor.city.taxCover",
@@ -2761,8 +2773,16 @@
       "text": "Kasse und automatischer Kredit reichen etwa {0} Monate."
     },
     {
+      "key": "cityadvisor.money.monthsAfter.one",
+      "text": "Kasse und automatischer Kredit reichen etwa {0} Monat."
+    },
+    {
       "key": "cityadvisor.money.first",
       "text": "Erst das Geld: Kasse und Kredit reichen etwa {0} Monate. Was Geld kostet, kann warten: Beginne mit den kostenlosen Schritten."
+    },
+    {
+      "key": "cityadvisor.money.first.one",
+      "text": "Erst das Geld: Kasse und Kredit reichen etwa {0} Monat. Was Geld kostet, kann warten: Beginne mit den kostenlosen Schritten."
     },
     {
       "key": "cityadvisor.switchOn.first",
@@ -2829,6 +2849,10 @@
       "text": "Schalte zuerst die vorhandenen Krankenhäuser ein: Sie liegen nahe an diesen Häusern. Ein neues bringt wenig."
     },
     {
+      "key": "cityadvisor.health.fix.switchOnThenBuild",
+      "text": "Schalte zuerst die ausgeschalteten Krankenhäuser nahe diesen Wohnungen ein. Für die Wohnungen weit davon baue ein Krankenhaus (Plan-Taste)."
+    },
+    {
       "key": "cityadvisor.crime.step.switchOnPolice",
       "text": "Schalte die {0} ausgeschalteten Polizeiwachen in der Nähe ein (Einschaltknopf im Inspektor): etwa +{1}/Monat"
     },
@@ -2839,6 +2863,10 @@
     {
       "key": "cityadvisor.switchOn.later",
       "text": "Die {0} ausgeschalteten {1}-Gebäude kosten eingeschaltet etwa +{2}/Monat: über ein Jahr mehr als hier neu zu bauen (etwa {3}). Schalte nur die ein, die du brauchst."
+    },
+    {
+      "key": "cityadvisor.switchOn.firstHomes",
+      "text": "Schalte zuerst {0} ausgeschaltete {1}-Gebäude nahe {3} dieser Wohnungen ein (Ein-Taste im Inspektor): etwa +{2}/Monat, kein Kaufpreis."
     },
     {
       "key": "cityadvisor.switchOn.negative",
@@ -2879,6 +2907,10 @@
     {
       "key": "cityadvisor.coach.tax.months",
       "text": "Mit dieser Bilanz reichen Kasse und automatischer Kredit etwa {0} Monate."
+    },
+    {
+      "key": "cityadvisor.coach.tax.months.one",
+      "text": "Mit dieser Bilanz reichen Kasse und automatischer Kredit etwa {0} Monat."
     },
     {
       "key": "cityadvisor.coach.tax.debtPay",

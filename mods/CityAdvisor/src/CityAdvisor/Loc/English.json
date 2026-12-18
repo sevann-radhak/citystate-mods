@@ -2065,6 +2065,10 @@
       "text": "Cash for about {1} months, with the automatic loan."
     },
     {
+      "key": "cityadvisor.finance.negative.cause.one",
+      "text": "Cash for about {1} month, with the automatic loan."
+    },
+    {
       "key": "cityadvisor.finance.negative.fix",
       "text": "Look at the costs by service in the City tab. Raise taxes a little, or cut the services that are much larger than their users."
     },
@@ -2169,8 +2173,16 @@
       "text": "You spend more than you earn: {0} a month. Cash and automatic loan last about {1} months."
     },
     {
+      "key": "cityadvisor.city.verdict.deficit.one",
+      "text": "You spend more than you earn: {0} a month. Cash and automatic loan last about {1} month."
+    },
+    {
       "key": "cityadvisor.city.verdict.urgent",
       "text": "The money runs out in about {0} months. Act now: open the (?) to see what to do."
+    },
+    {
+      "key": "cityadvisor.city.verdict.urgent.one",
+      "text": "The money runs out in about {0} month. Act now: open the (?) to see what to do."
     },
     {
       "key": "cityadvisor.city.taxCover",
@@ -2757,8 +2769,16 @@
       "text": "Cash and automatic loan last about {0} months."
     },
     {
+      "key": "cityadvisor.money.monthsAfter.one",
+      "text": "Cash and automatic loan last about {0} month."
+    },
+    {
       "key": "cityadvisor.money.first",
       "text": "Money first: cash and loan last about {0} months. What costs money can wait: start with the free steps."
+    },
+    {
+      "key": "cityadvisor.money.first.one",
+      "text": "Money first: cash and loan last about {0} month. What costs money can wait: start with the free steps."
     },
     {
       "key": "cityadvisor.switchOn.first",
@@ -2825,6 +2845,10 @@
       "text": "Switch on the existing hospitals first: they are close to these homes. A new one adds little."
     },
     {
+      "key": "cityadvisor.health.fix.switchOnThenBuild",
+      "text": "Switch on the hospitals that are off near these homes first. For the homes far from them, build a hospital (Plan button)."
+    },
+    {
       "key": "cityadvisor.crime.step.switchOnPolice",
       "text": "Switch on the {0} police stations that are off near here (power button in the inspector): about +{1}/month"
     },
@@ -2835,6 +2859,10 @@
     {
       "key": "cityadvisor.switchOn.later",
       "text": "The {0} {1} buildings that are off cost about +{2}/month to switch on: more over a year than building new here (about {3}). Switch on only the ones you need."
+    },
+    {
+      "key": "cityadvisor.switchOn.firstHomes",
+      "text": "First switch on {0} {1} buildings that are off near {3} of these homes (power button in the inspector): about +{2}/month, no price to pay."
     },
     {
       "key": "cityadvisor.switchOn.negative",
@@ -2875,6 +2903,10 @@
     {
       "key": "cityadvisor.coach.tax.months",
       "text": "With that balance, cash and automatic loan last about {0} months."
+    },
+    {
+      "key": "cityadvisor.coach.tax.months.one",
+      "text": "With that balance, cash and automatic loan last about {0} month."
     },
     {
       "key": "cityadvisor.coach.tax.debtPay",
