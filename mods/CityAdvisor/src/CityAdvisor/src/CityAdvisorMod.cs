@@ -507,7 +507,7 @@ namespace CityAdvisor.src
             // The vehicles of the map are copied here, the only moment the traffic jobs do not write them (CodeMods.md, Traffic).
             SGModAPI.TrafficUpdated += () => fleetReader.CopyAgents();
             // A new month: one history sample per building at the next scan.
-            SGModAPI.MonthStarted += () => { monthDue = true; dirty = true; };
+            SGModAPI.MonthStarted += () => { monthDue = true; dirty = true; CityAdvisor.src.Game.CityOverviewReader.BalanceConfirmed = true; };
             // Escape: the mod clears its selection first; the game opens its menu only when the mod used nothing.
             SGModAPI.EscapeHandlers.Add(() => Instance != null && Instance.ConsumeEscape());
         }
@@ -523,6 +523,7 @@ namespace CityAdvisor.src
             busy = false;
             uiHidden = false;
             monthDue = false;
+            CityAdvisor.src.Game.CityOverviewReader.BalanceConfirmed = false;   // 1.3.0: provisional until the first new month
             // Trend arrows: Unicode when the game font has the glyphs (fallbacks included), plain signs otherwise.
             insight.Arrows = GameServices.HasArrowGlyphs() ? InsightTexts.ArrowSet.Unicode : InsightTexts.ArrowSet.Ascii;
             ApplyLanguage();

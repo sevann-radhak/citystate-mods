@@ -33,12 +33,18 @@ namespace CityAdvisor.src.Core.Advising
                 // When the taxes pay the services, the loss is the debt (payment and interest), not the taxes.
                 string fix = f.TaxRevenue - f.ServiceCosts >= 0.0 ? TextKeys.FinanceNegativeFixDebt : TextKeys.FinanceNegativeFix;
                 // G-13: with less than a month of cash the text says so, and the cause is not "0 months".
-                string causeKey = months == 0 ? TextKeys.FinanceNegativeCauseNow : TextKeys.FinanceNegativeCause;
+                string causeKey = f.Provisional ? TextKeys.FinanceNegativeCauseProvisional
+                    : months == 0 ? TextKeys.FinanceNegativeCauseNow : TextKeys.FinanceNegativeCause;
+                if (f.Provisional)
+                {
+                    severity = Severity.Watch;   // 1.3.0: no months of cash before the first new month after a load
+                }
                 result.Add(Card("negative", severity, Impact.Economy, TextKeys.FinanceNegativeTitle,
                     causeKey, fix, new MoneyArg((float)-f.MonthlyCashFlow), months,
                     new MoneyArg((float)f.DebtPayment), new MoneyArg((float)f.DebtInterest)) with
                 {
-                    ConsequenceKey = months == 0 ? TextKeys.ConsequenceFinanceNegativeNow : TextKeys.ConsequenceFinanceNegative,
+                    ConsequenceKey = f.Provisional ? TextKeys.ConsequenceFinanceNegativeProvisional
+                        : months == 0 ? TextKeys.ConsequenceFinanceNegativeNow : TextKeys.ConsequenceFinanceNegative,
                     NoteKey = TextKeys.FinanceNegativeNote,   // practice 3: stop in time
                 });
             }

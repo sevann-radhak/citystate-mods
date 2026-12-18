@@ -27,6 +27,12 @@ namespace CityAdvisor.src.Core.City
         /// <summary>Budget.monthlyCashFlow</summary>
         public double MonthlyCashFlow { get; init; }
 
+        /// <summary>
+        /// 1.3.0: true from a load until the first new month. The game computes the balance at the load before the costs of the
+        /// month are known (each load of the same save gave another number); it confirms it at the first month. No months of cash then.
+        /// </summary>
+        public bool Provisional { get; init; }
+
         /// <summary>totalTaxRevenue</summary>
         public double TaxRevenue { get; init; }
 

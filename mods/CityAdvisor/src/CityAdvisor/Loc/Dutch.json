@@ -2069,6 +2069,10 @@
       "text": "Kas voor ongeveer {1} maanden, met de automatische lening."
     },
     {
+      "key": "cityadvisor.finance.negative.cause.provisional",
+      "text": "Het saldo is een benadering tot de maandwissel: dan bevestigt het spel het en worden de maanden kas getoond."
+    },
+    {
       "key": "cityadvisor.finance.negative.cause.one",
       "text": "Kas voor ongeveer {1} maand, met de automatische lening."
     },
@@ -2165,6 +2169,10 @@
       "text": "Saldo {0}/maand"
     },
     {
+      "key": "cityadvisor.city.head.flow.provisional",
+      "text": "Saldo ca. {0}/maand (bevestigd bij de maandwissel)"
+    },
+    {
       "key": "cityadvisor.city.head.debt",
       "text": "Schuld {0}% van het bbp"
     },
@@ -2175,6 +2183,10 @@
     {
       "key": "cityadvisor.city.verdict.deficit",
       "text": "Je geeft meer uit dan je verdient: {0} per maand. Kas en automatische lening gaan ongeveer {1} maanden mee."
+    },
+    {
+      "key": "cityadvisor.city.verdict.deficit.provisional",
+      "text": "Je geeft meer uit dan je verdient: ongeveer {0} per maand. Benadering: het spel bevestigt het saldo bij de maandwissel."
     },
     {
       "key": "cityadvisor.city.verdict.deficit.one",
@@ -3447,6 +3459,10 @@
     {
       "key": "cityadvisor.consequence.finance.negative",
       "text": "Over ongeveer {1} maanden zijn de kas en de lening op. Dan sluit het spel elke dienst behalve stroom, water en afval."
+    },
+    {
+      "key": "cityadvisor.consequence.finance.negative.provisional",
+      "text": "Als kas en lening op zijn, sluit het spel alle diensten behalve stroom, water en afval."
     },
     {
       "key": "cityadvisor.consequence.finance.debt",

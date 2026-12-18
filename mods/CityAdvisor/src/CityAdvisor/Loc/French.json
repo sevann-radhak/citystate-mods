@@ -2069,6 +2069,10 @@
       "text": "Trésorerie pour environ {1} mois, avec le prêt automatique."
     },
     {
+      "key": "cityadvisor.finance.negative.cause.provisional",
+      "text": "Le solde est approximatif jusqu'au changement de mois : le jeu le confirme alors et les mois de trésorerie s'affichent."
+    },
+    {
       "key": "cityadvisor.finance.negative.cause.one",
       "text": "Trésorerie pour environ {1} mois, avec le prêt automatique."
     },
@@ -2165,6 +2169,10 @@
       "text": "Solde {0}/mois"
     },
     {
+      "key": "cityadvisor.city.head.flow.provisional",
+      "text": "Solde approx. {0}/mois (confirmé au changement de mois)"
+    },
+    {
       "key": "cityadvisor.city.head.debt",
       "text": "Dette {0}% du PIB"
     },
@@ -2175,6 +2183,10 @@
     {
       "key": "cityadvisor.city.verdict.deficit",
       "text": "Vous dépensez plus que vous ne gagnez : {0} par mois. La caisse et le prêt automatique durent environ {1} mois."
+    },
+    {
+      "key": "cityadvisor.city.verdict.deficit.provisional",
+      "text": "Vous dépensez plus que vous ne gagnez : environ {0} par mois. Approximatif : le jeu confirme le solde au changement de mois."
     },
     {
       "key": "cityadvisor.city.verdict.deficit.one",
@@ -3447,6 +3459,10 @@
     {
       "key": "cityadvisor.consequence.finance.negative",
       "text": "Dans environ {1} mois, la caisse et le prêt seront épuisés. Le jeu ferme alors tous les services, sauf l'énergie, l'eau et les déchets."
+    },
+    {
+      "key": "cityadvisor.consequence.finance.negative.provisional",
+      "text": "Quand la trésorerie et le prêt sont épuisés, le jeu ferme tous les services sauf l'électricité, l'eau et les déchets."
     },
     {
       "key": "cityadvisor.consequence.finance.debt",

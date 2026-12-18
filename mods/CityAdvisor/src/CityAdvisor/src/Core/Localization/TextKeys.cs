@@ -381,6 +381,11 @@ namespace CityAdvisor.src.Core.Localization
         public const string CityHeadStars = Prefix + "city.head.stars";
         public const string CityHeadCash = Prefix + "city.head.cash";
         public const string CityHeadFlow = Prefix + "city.head.flow";
+        /// <summary>1.3.0: the balance of the game is provisional from a load until the first new month.</summary>
+        public const string CityHeadFlowProvisional = Prefix + "city.head.flow.provisional";
+        public const string CityVerdictDeficitProvisional = Prefix + "city.verdict.deficit.provisional";
+        public const string FinanceNegativeCauseProvisional = Prefix + "finance.negative.cause.provisional";
+        public const string ConsequenceFinanceNegativeProvisional = Prefix + "consequence.finance.negative.provisional";
         public const string CityHeadDebt = Prefix + "city.head.debt";
         public const string CityVerdictSurplus = Prefix + "city.verdict.surplus";
         public const string CityVerdictDeficit = Prefix + "city.verdict.deficit";

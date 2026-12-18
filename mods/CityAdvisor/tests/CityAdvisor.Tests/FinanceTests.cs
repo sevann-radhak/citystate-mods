@@ -123,6 +123,37 @@ namespace CityAdvisor.Tests
             Assert.False(FinanceMath.IsHighDebt(Finance(debt: 501, limit: 0)));
         }
 
+        // ---------- 1.3.0: the balance is provisional from a load until the first new month ----------
+
+        [Fact]
+        public void AProvisionalBalanceGivesNoMonthsOfCash()
+        {
+            FinanceSnapshot f = Finance(balance: 1000, flow: -100) with { Provisional = true };
+            Assert.Null(FinanceMath.MonthsOfCash(f));
+            Assert.Equal(FinanceVerdict.Deficit, FinanceView.Verdict(f));   // never "urgent" from months that are not known
+            Assert.Null(FinanceMath.Spend(f, 0.0, 50.0).MonthsAfter);
+            Assert.Equal(10, FinanceMath.MonthsOfCash(f with { Provisional = false }));
+        }
+
+        [Fact]
+        public void TheNegativeCardSaysTheBalanceIsApproximateAndGivesNoMonths()
+        {
+            Advice card = Cards(Finance(balance: 1000, flow: -100) with { Provisional = true }).Single(a => a.TitleKey == TextKeys.FinanceNegativeTitle);
+            Assert.Equal(TextKeys.FinanceNegativeCauseProvisional, card.CauseKey);
+            Assert.Equal(TextKeys.ConsequenceFinanceNegativeProvisional, card.ConsequenceKey);
+            Assert.Equal(Severity.Watch, card.Severity);
+            foreach (string file in LocFiles.AllFiles())
+            {
+                Dictionary<string, string> loc = LocFiles.Load(file);
+                foreach (string key in new[] { TextKeys.CityHeadFlowProvisional, TextKeys.CityVerdictDeficitProvisional,
+                    TextKeys.FinanceNegativeCauseProvisional, TextKeys.ConsequenceFinanceNegativeProvisional })
+                {
+                    Assert.True(loc.ContainsKey(key), file + " " + key);
+                }
+                Assert.DoesNotContain("{1}", loc[TextKeys.FinanceNegativeCauseProvisional]);
+            }
+        }
+
         // ---------- Cards ----------
 
         private static List<Advice> Cards(FinanceSnapshot finance)

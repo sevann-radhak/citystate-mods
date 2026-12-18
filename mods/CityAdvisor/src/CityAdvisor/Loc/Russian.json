@@ -2069,6 +2069,10 @@
       "text": "Денег хватит примерно на {1} мес. с учётом автоматического кредита."
     },
     {
+      "key": "cityadvisor.finance.negative.cause.provisional",
+      "text": "Баланс приблизительный до смены месяца: тогда игра подтверждает его и показываются месяцы денег."
+    },
+    {
       "key": "cityadvisor.finance.negative.cause.one",
       "text": "Денег хватит примерно на {1} мес. с учётом автоматического кредита."
     },
@@ -2165,6 +2169,10 @@
       "text": "Баланс {0}/мес."
     },
     {
+      "key": "cityadvisor.city.head.flow.provisional",
+      "text": "Баланс прибл. {0}/мес. (подтверждается при смене месяца)"
+    },
+    {
       "key": "cityadvisor.city.head.debt",
       "text": "Долг {0}% ВВП"
     },
@@ -2175,6 +2183,10 @@
     {
       "key": "cityadvisor.city.verdict.deficit",
       "text": "Вы тратите больше, чем зарабатываете: {0} в месяц. Кассы и автоматического займа хватит примерно на {1} мес."
+    },
+    {
+      "key": "cityadvisor.city.verdict.deficit.provisional",
+      "text": "Вы тратите больше, чем зарабатываете: около {0} в месяц. Приблизительно: игра подтверждает баланс при смене месяца."
     },
     {
       "key": "cityadvisor.city.verdict.deficit.one",
@@ -3447,6 +3459,10 @@
     {
       "key": "cityadvisor.consequence.finance.negative",
       "text": "Примерно через {1} мес. кончатся касса и кредит. Тогда игра закроет все услуги, кроме энергии, воды и отходов."
+    },
+    {
+      "key": "cityadvisor.consequence.finance.negative.provisional",
+      "text": "Когда деньги и кредит закончатся, игра закроет все службы, кроме электричества, воды и отходов."
     },
     {
       "key": "cityadvisor.consequence.finance.debt",

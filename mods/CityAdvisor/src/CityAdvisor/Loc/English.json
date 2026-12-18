@@ -2065,6 +2065,10 @@
       "text": "Cash for about {1} months, with the automatic loan."
     },
     {
+      "key": "cityadvisor.finance.negative.cause.provisional",
+      "text": "The balance is approximate until the month changes: then the game confirms it and the months of cash are shown."
+    },
+    {
       "key": "cityadvisor.finance.negative.cause.one",
       "text": "Cash for about {1} month, with the automatic loan."
     },
@@ -2161,6 +2165,10 @@
       "text": "Balance {0}/month"
     },
     {
+      "key": "cityadvisor.city.head.flow.provisional",
+      "text": "Balance approx. {0}/month (confirmed when the month changes)"
+    },
+    {
       "key": "cityadvisor.city.head.debt",
       "text": "Debt {0}% of GDP"
     },
@@ -2171,6 +2179,10 @@
     {
       "key": "cityadvisor.city.verdict.deficit",
       "text": "You spend more than you earn: {0} a month. Cash and automatic loan last about {1} months."
+    },
+    {
+      "key": "cityadvisor.city.verdict.deficit.provisional",
+      "text": "You spend more than you earn: about {0} a month. Approximate: the game confirms the balance when the month changes."
     },
     {
       "key": "cityadvisor.city.verdict.deficit.one",
@@ -3443,6 +3455,10 @@
     {
       "key": "cityadvisor.consequence.finance.negative",
       "text": "In about {1} months the cash and the loan run out. Then the game closes every service except power, water and waste."
+    },
+    {
+      "key": "cityadvisor.consequence.finance.negative.provisional",
+      "text": "When the cash and the loan run out, the game closes every service except power, water and waste."
     },
     {
       "key": "cityadvisor.consequence.finance.debt",

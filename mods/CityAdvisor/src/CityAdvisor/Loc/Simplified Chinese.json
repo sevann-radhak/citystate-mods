@@ -2069,6 +2069,10 @@
       "text": "算上自动贷款，资金大约可维持 {1} 个月。"
     },
     {
+      "key": "cityadvisor.finance.negative.cause.provisional",
+      "text": "收支在月份变更前为近似值: 届时游戏会确认, 并显示资金可维持的月数。"
+    },
+    {
       "key": "cityadvisor.finance.negative.cause.one",
       "text": "算上自动贷款，资金大约可维持 {1} 个月。"
     },
@@ -2165,6 +2169,10 @@
       "text": "收支 {0}/月"
     },
     {
+      "key": "cityadvisor.city.head.flow.provisional",
+      "text": "收支 约 {0}/月 (月份变更时确认)"
+    },
+    {
       "key": "cityadvisor.city.head.debt",
       "text": "债务占 GDP {0}%"
     },
@@ -2175,6 +2183,10 @@
     {
       "key": "cityadvisor.city.verdict.deficit",
       "text": "你的支出高于收入:每月 {0}。现金和自动贷款大约能撑 {1} 个月。"
+    },
+    {
+      "key": "cityadvisor.city.verdict.deficit.provisional",
+      "text": "支出多于收入: 每月约 {0}。近似值: 月份变更时游戏会确认收支。"
     },
     {
       "key": "cityadvisor.city.verdict.deficit.one",
@@ -3447,6 +3459,10 @@
     {
       "key": "cityadvisor.consequence.finance.negative",
       "text": "约{1}个月后，现金和贷款将耗尽。之后游戏会关闭除电力、水和垃圾之外的所有服务。"
+    },
+    {
+      "key": "cityadvisor.consequence.finance.negative.provisional",
+      "text": "资金和贷款用尽时, 游戏会关闭除电力、供水和垃圾以外的所有服务。"
     },
     {
       "key": "cityadvisor.consequence.finance.debt",

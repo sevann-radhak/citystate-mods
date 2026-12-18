@@ -1156,7 +1156,7 @@ namespace CityAdvisor.src.UI
             }
 
             string flow = f != null ? host.Money((float)f.MonthlyCashFlow) : none;
-            string line = "<b>" + Colored(host.Text.Get(TextKeys.CityHeadFlow, flow), f == null || f.MonthlyCashFlow >= 0 ? Palette.InkGreen : Palette.InkRed) + "</b>";
+            string line = "<b>" + Colored(host.Text.Get(f != null && f.Provisional ? TextKeys.CityHeadFlowProvisional : TextKeys.CityHeadFlow, flow), f == null || f.MonthlyCashFlow >= 0 ? Palette.InkGreen : Palette.InkRed) + "</b>";
             if (f != null && f.DebtToGdp.HasValue)
             {
                 CityAdvisor.src.Core.City.Mood debtMood = CityAdvisor.src.Core.City.FinanceView.DebtLevel(f);

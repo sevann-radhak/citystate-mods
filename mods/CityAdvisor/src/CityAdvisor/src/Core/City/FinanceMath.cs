@@ -33,7 +33,7 @@ namespace CityAdvisor.src.Core.City
         /// <summary>Whole months until cash + loan room is used up. Null when the cash flow is not negative.</summary>
         public static int? MonthsOfCash(FinanceSnapshot f)
         {
-            return f.MonthlyCashFlow >= 0
+            return f.MonthlyCashFlow >= 0 || f.Provisional
                 ? (int?)null
                 : (int)Math.Floor(Math.Max(0.0, f.Balance + Room(f)) / -f.MonthlyCashFlow);
         }
@@ -149,7 +149,7 @@ namespace CityAdvisor.src.Core.City
 
             PaymentCheck pay = price > 0.0 ? Check(f, price) : null;
             double flowAfter = f.MonthlyCashFlow - monthly - (pay?.LoanMonthly ?? 0.0);
-            int? months = flowAfter < 0.0
+            int? months = flowAfter < 0.0 && !f.Provisional
                 ? (int)Math.Floor(Math.Max(0.0, f.Balance + Room(f) - Math.Max(0.0, price)) / -flowAfter)
                 : (int?)null;
             MoneyRisk risk = pay?.Verdict == PayVerdict.CannotPay ? MoneyRisk.CannotPay

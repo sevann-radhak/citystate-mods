@@ -2069,6 +2069,10 @@
       "text": "เงินพอใช้ประมาณ {1} เดือน รวมเงินกู้อัตโนมัติ"
     },
     {
+      "key": "cityadvisor.finance.negative.cause.provisional",
+      "text": "ยอดดุลเป็นค่าประมาณจนกว่าจะเปลี่ยนเดือน: จากนั้นเกมจะยืนยันและแสดงจำนวนเดือนของเงินสด"
+    },
+    {
       "key": "cityadvisor.finance.negative.cause.one",
       "text": "เงินพอใช้ประมาณ {1} เดือน รวมเงินกู้อัตโนมัติ"
     },
@@ -2165,6 +2169,10 @@
       "text": "ดุล {0}/เดือน"
     },
     {
+      "key": "cityadvisor.city.head.flow.provisional",
+      "text": "ยอดดุลประมาณ {0}/เดือน (ยืนยันเมื่อเปลี่ยนเดือน)"
+    },
+    {
       "key": "cityadvisor.city.head.debt",
       "text": "หนี้ {0}% ของ GDP"
     },
@@ -2175,6 +2183,10 @@
     {
       "key": "cityadvisor.city.verdict.deficit",
       "text": "คุณมีรายจ่ายมากกว่ารายได้: เดือนละ {0} เงินสดและเงินกู้อัตโนมัติอยู่ได้ประมาณ {1} เดือน"
+    },
+    {
+      "key": "cityadvisor.city.verdict.deficit.provisional",
+      "text": "คุณใช้จ่ายมากกว่ารายได้: ประมาณ {0} ต่อเดือน ค่าประมาณ: เกมจะยืนยันยอดดุลเมื่อเปลี่ยนเดือน"
     },
     {
       "key": "cityadvisor.city.verdict.deficit.one",
@@ -3447,6 +3459,10 @@
     {
       "key": "cityadvisor.consequence.finance.negative",
       "text": "ในประมาณ {1} เดือน เงินสดและเงินกู้จะหมด จากนั้นเกมจะปิดทุกบริการ ยกเว้นไฟฟ้า น้ำ และขยะ"
+    },
+    {
+      "key": "cityadvisor.consequence.finance.negative.provisional",
+      "text": "เมื่อเงินสดและเงินกู้หมด เกมจะปิดบริการทั้งหมด ยกเว้นไฟฟ้า น้ำ และขยะ"
     },
     {
       "key": "cityadvisor.consequence.finance.debt",

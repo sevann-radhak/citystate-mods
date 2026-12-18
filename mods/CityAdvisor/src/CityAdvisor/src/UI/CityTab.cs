@@ -492,7 +492,9 @@ namespace CityAdvisor.src.UI
                     sprite = UiSprites.ArrowUp;
                     break;
                 case FinanceVerdict.Deficit:
-                    sentence = host.Text.Get(TextKeys.CityVerdictDeficit, Money(-f.MonthlyCashFlow), months);
+                    sentence = f.Provisional
+                        ? host.Text.Get(TextKeys.CityVerdictDeficitProvisional, Money(-f.MonthlyCashFlow))
+                        : host.Text.Get(TextKeys.CityVerdictDeficit, Money(-f.MonthlyCashFlow), months);
                     colour = Palette.ChipWarning;
                     sprite = UiSprites.ArrowDown;
                     break;
