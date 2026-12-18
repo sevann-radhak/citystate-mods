@@ -82,6 +82,7 @@ namespace CityAdvisor.src.Core.Localization
         /// <summary>1.3.0: switch on one police station first (the best one); with the others that are off near here after it.</summary>
         public const string StepSwitchOnPoliceOne = Prefix + "step.switchOnPoliceOne";
         public const string StepSwitchOnPoliceOneMore = Prefix + "step.switchOnPoliceOneMore";
+        public const string StepSwitchOnPoliceOneMoreNegative = Prefix + "step.switchOnPoliceOneMore.negative";
 
         /// <summary>Every key of this class, for the localization tests.</summary>
         public static IEnumerable<string> Keys
@@ -92,7 +93,7 @@ namespace CityAdvisor.src.Core.Localization
                 {
                     Title, TitleOne, TitleMany, Cause, Fix, Note, Cut, StepNone, NoteDense, NotePoliceOk,
                     WhyNewHomes, WhySchools, WhyPolice, WhyLowClass, WhyDense, OneBuilding,
-                    StepSwitchOnPoliceOne, StepSwitchOnPoliceOneMore,
+                    StepSwitchOnPoliceOne, StepSwitchOnPoliceOneMore, StepSwitchOnPoliceOneMoreNegative,
                 };
                 foreach (CrimeAction action in (CrimeAction[])System.Enum.GetValues(typeof(CrimeAction)))
                 {

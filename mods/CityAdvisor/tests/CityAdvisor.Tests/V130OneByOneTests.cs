@@ -135,6 +135,50 @@ namespace CityAdvisor.Tests
             Assert.Equal(BuildingAdvisor.SwitchOnCost(100f, 100f, Numbers), ((MoneyArg)result.FixFirst[1].Args[2]).Value, 1);
         }
 
+        [Theory]
+        [InlineData(100_000f, false)]
+        [InlineData(-17_758f, true)]
+        public void WithANegativeBalanceTheOthersWaitUntilItIsPositive(float flow, bool negative)
+        {
+            BuildingSnapshot[] off = { Off(CoverageService.Elementary, Category.Education, 5, 0f, 100f), Off(CoverageService.Elementary, Category.Education, 6, 5_000f, 30f) };
+            CityState state = new() { MonthlyCashFlow = flow };
+            CityReport report = new CityAnalyzer(DiagnosisEngine.Default).Analyze(off, state);
+            var city = new CitySnapshot(report, state, new Dictionary<CoverageService, ServiceNumbers> { [CoverageService.Elementary] = Numbers });
+            var card = new Advice
+            {
+                Id = "services|test",
+                FixKey = HealthKeys.Fix(HealthCause.NoHospital),
+                Service = CoverageService.Elementary,
+                Plan = new AdvicePlan { Building = BuildingAdvisor.Plan(1_000f, 50, Numbers, 0f) },
+            };
+
+            Advice result = ServicesAdvisor.WithSwitchOn(card, city);
+
+            string expected = negative ? TextKeys.SwitchOnMoreNegative : TextKeys.SwitchOnMore;
+            Assert.Contains(result.FixFirst, t => t.Key == expected);
+            foreach (string language in new[] { "English", "Spanish" })
+            {
+                string fix = Texts(language).Fix(result);
+                Assert.DoesNotContain("cityadvisor.", fix);
+                if (negative)
+                {
+                    Assert.DoesNotContain(language == "English" ? "stays positive" : "siga positivo", fix);
+                }
+            }
+        }
+
+        [Fact]
+        public void EveryLanguageHasTheNegativeBalanceTexts()
+        {
+            foreach (string file in LocFiles.AllFiles())
+            {
+                Dictionary<string, string> loc = LocFiles.Load(file);
+                Assert.True(loc.ContainsKey(TextKeys.SwitchOnMoreNegative), file);
+                Assert.True(loc.ContainsKey(TextKeys.SwitchOnMoreHospitalsNegative), file);
+                Assert.Contains("{3}", loc[CrimeKeys.StepSwitchOnPoliceOneMoreNegative]);
+            }
+        }
+
         [Fact]
         public void ThePoliceStepNamesOneStationWhenSeveralAreOffNearTheArea()
         {

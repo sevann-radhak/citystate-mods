@@ -2861,8 +2861,16 @@
       "text": "Switch on {0} first (power button in the inspector): about +{1}/month → about {3}% less crime. Then the other {2} that are off near here, one at a time while the balance stays positive"
     },
     {
+      "key": "cityadvisor.crime.step.switchOnPoliceOneMore.negative",
+      "text": "Switch on {0} first (power button in the inspector): about +{1}/month → about {3}% less crime. Then the other {2} that are off near here, only when the monthly balance is positive (raise taxes or cut costs)"
+    },
+    {
       "key": "cityadvisor.switchOn.more",
       "text": "Then, one at a time while the monthly balance stays positive: {0} more {1} buildings that are off, about +{2}/month in all."
+    },
+    {
+      "key": "cityadvisor.switchOn.more.negative",
+      "text": "Then the other {0} {1} buildings that are off (about +{2}/month in all), only when the monthly balance is positive (raise taxes or cut costs)."
     },
     {
       "key": "cityadvisor.switchOn.later",
@@ -2875,6 +2883,10 @@
     {
       "key": "cityadvisor.switchOn.moreHospitals",
       "text": "Then, one at a time while the monthly balance stays positive: {0} more hospitals that are off near {1} other homes, about +{2}/month in all."
+    },
+    {
+      "key": "cityadvisor.switchOn.moreHospitals.negative",
+      "text": "Then the other {0} hospitals that are off near {1} other homes (about +{2}/month in all), only when the monthly balance is positive (raise taxes or cut costs)."
     },
     {
       "key": "cityadvisor.switchOn.negative",

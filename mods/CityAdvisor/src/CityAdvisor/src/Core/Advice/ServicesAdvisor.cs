@@ -126,7 +126,7 @@ namespace CityAdvisor.src.Core.Advising
                 List<TextRef> steps = new() { new TextRef(TextKeys.SwitchOnOneHospital, best.Building, best.Homes, new MoneyArg(best.Monthly)) };
                 if (order.Count > 1)
                 {
-                    steps.Add(new TextRef(TextKeys.SwitchOnMoreHospitals, order.Count - 1, order.Skip(1).Sum(o => o.Homes),
+                    steps.Add(new TextRef(NegativeNow(city) ? TextKeys.SwitchOnMoreHospitalsNegative : TextKeys.SwitchOnMoreHospitals, order.Count - 1, order.Skip(1).Sum(o => o.Homes),
                         new MoneyArg(order.Skip(1).Sum(o => o.Monthly))));
                 }
                 if (card.FixFirst != null)
@@ -166,7 +166,7 @@ namespace CityAdvisor.src.Core.Advising
             List<TextRef> oneByOne = new() { new TextRef(TextKeys.SwitchOnOne, top.Building, new MoneyArg(top.Monthly)) };
             if (count > 1)
             {
-                oneByOne.Add(new TextRef(TextKeys.SwitchOnMore, count - 1, service.Value, new MoneyArg(monthly - top.Monthly)));
+                oneByOne.Add(new TextRef(NegativeNow(city) ? TextKeys.SwitchOnMoreNegative : TextKeys.SwitchOnMore, count - 1, service.Value, new MoneyArg(monthly - top.Monthly)));
             }
             if (card.FixFirst != null)
             {
@@ -174,6 +174,9 @@ namespace CityAdvisor.src.Core.Advising
             }
             return WithNegative(card with { FixFirst = oneByOne, FirstMonthly = top.Monthly }, city, top.Monthly);
         }
+
+        /// <summary>1.3.0: the monthly balance is already negative: the other buildings wait until it is positive again.</summary>
+        public static bool NegativeNow(CitySnapshot city) => city.State?.MonthlyCashFlow is float flow && flow < 0f;
 
         /// <summary>When switching on makes the monthly balance negative, the second step says so.</summary>
         private static Advice WithNegative(Advice result, CitySnapshot city, float monthly)
@@ -520,7 +523,7 @@ namespace CityAdvisor.src.Core.Advising
 
                 steps = OrderByValue(steps, s => CrimeStepCost(s, city, plan), s => ServiceOf(s.Action) != null && plan?.Payment?.Verdict == PayVerdict.CannotPay);
                 // 1.3.0: "first this station, then the others" has its % inside, after the first station: the % is for that one only.
-                List<StepLine> lines = steps.Select(s => CrimeStepText(s, city) is TextRef text && text.Key == CrimeKeys.StepSwitchOnPoliceOneMore
+                List<StepLine> lines = steps.Select(s => CrimeStepText(s, city) is TextRef text && (text.Key == CrimeKeys.StepSwitchOnPoliceOneMore || text.Key == CrimeKeys.StepSwitchOnPoliceOneMoreNegative)
                     ? new StepLine(text)
                     : new StepLine(CrimeStepText(s, city), new TextRef(CrimeKeys.Cut, Rounding.Whole(s.Cut * 100f)))).ToList();
                 if (lines.Count == 0)
@@ -693,7 +696,7 @@ namespace CityAdvisor.src.Core.Advising
                 {
                     int others = step.Args.Count > 2 && step.Args[2] is int o ? o : 0;
                     return others > 0
-                        ? new TextRef(CrimeKeys.StepSwitchOnPoliceOneMore, station, new MoneyArg(SwitchOnMonthly(step, city)), others, Rounding.Whole(step.Cut * 100f))
+                        ? new TextRef(NegativeNow(city) ? CrimeKeys.StepSwitchOnPoliceOneMoreNegative : CrimeKeys.StepSwitchOnPoliceOneMore, station, new MoneyArg(SwitchOnMonthly(step, city)), others, Rounding.Whole(step.Cut * 100f))
                         : new TextRef(CrimeKeys.StepSwitchOnPoliceOne, station, new MoneyArg(SwitchOnMonthly(step, city)));
                 }
                 return new TextRef(CrimeKeys.Step(step.Action), step.Args[0], new MoneyArg(SwitchOnMonthly(step, city)));

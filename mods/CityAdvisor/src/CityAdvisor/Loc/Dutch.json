@@ -2865,8 +2865,16 @@
       "text": "Zet eerst {0} aan (aan-knop in de inspector): ongeveer +{1}/maand → ongeveer {3}% minder criminaliteit. Daarna de andere {2} uitgeschakelde hier in de buurt, één voor één zolang het saldo positief blijft"
     },
     {
+      "key": "cityadvisor.crime.step.switchOnPoliceOneMore.negative",
+      "text": "Zet eerst {0} aan (aan-knop in de inspector): ongeveer +{1}/maand → ongeveer {3}% minder criminaliteit. Daarna de andere {2} uitgeschakelde hier in de buurt, pas als het maandsaldo positief is (verhoog belastingen of verlaag kosten)"
+    },
+    {
       "key": "cityadvisor.switchOn.more",
       "text": "Daarna één voor één zolang het maandsaldo positief blijft: nog {0} uitgeschakelde {1}-gebouwen, samen ongeveer +{2}/maand."
+    },
+    {
+      "key": "cityadvisor.switchOn.more.negative",
+      "text": "Daarna de andere {0} uitgeschakelde {1}-gebouwen (in totaal ongeveer +{2}/maand), pas als het maandsaldo positief is (verhoog belastingen of verlaag kosten)."
     },
     {
       "key": "cityadvisor.switchOn.later",
@@ -2879,6 +2887,10 @@
     {
       "key": "cityadvisor.switchOn.moreHospitals",
       "text": "Daarna één voor één zolang het maandsaldo positief blijft: nog {0} uitgeschakelde ziekenhuizen bij {1} andere woningen, samen ongeveer +{2}/maand."
+    },
+    {
+      "key": "cityadvisor.switchOn.moreHospitals.negative",
+      "text": "Daarna de andere {0} uitgeschakelde ziekenhuizen bij {1} andere woningen (in totaal ongeveer +{2}/maand), pas als het maandsaldo positief is (verhoog belastingen of verlaag kosten)."
     },
     {
       "key": "cityadvisor.switchOn.negative",

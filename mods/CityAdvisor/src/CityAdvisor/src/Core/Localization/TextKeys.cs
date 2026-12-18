@@ -230,6 +230,9 @@ namespace CityAdvisor.src.Core.Localization
         public const string SwitchOnOne = Prefix + "switchOn.one";
         public const string SwitchOnMore = Prefix + "switchOn.more";
         public const string SwitchOnMoreHospitals = Prefix + "switchOn.moreHospitals";
+        /// <summary>1.3.0: the same steps when the monthly balance is already negative.</summary>
+        public const string SwitchOnMoreNegative = Prefix + "switchOn.more.negative";
+        public const string SwitchOnMoreHospitalsNegative = Prefix + "switchOn.moreHospitals.negative";
         public const string SwitchOnNegative = Prefix + "switchOn.negative";
         public const string CrimeWhyPoliceOff = Prefix + "crime.why.policeOff";
         public const string HealthFixImproveNear = Prefix + "health.fix.improveNear";

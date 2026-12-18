@@ -2865,8 +2865,16 @@
       "text": "Schalte zuerst {0} ein (Ein-Taste im Inspektor): etwa +{1}/Monat → etwa {3}% weniger Kriminalität. Danach die anderen {2} ausgeschalteten in der Nähe, einzeln, solange die Bilanz positiv bleibt"
     },
     {
+      "key": "cityadvisor.crime.step.switchOnPoliceOneMore.negative",
+      "text": "Schalte zuerst {0} ein (Ein-Taste im Inspektor): etwa +{1}/Monat → etwa {3}% weniger Kriminalität. Danach die anderen {2} ausgeschalteten in der Nähe, erst wenn die Monatsbilanz positiv ist (Steuern erhöhen oder Kosten senken)"
+    },
+    {
       "key": "cityadvisor.switchOn.more",
       "text": "Danach einzeln, solange die Monatsbilanz positiv bleibt: {0} weitere ausgeschaltete {1}-Gebäude, insgesamt etwa +{2}/Monat."
+    },
+    {
+      "key": "cityadvisor.switchOn.more.negative",
+      "text": "Danach die anderen {0} ausgeschalteten {1}-Gebäude (insgesamt etwa +{2}/Monat), erst wenn die Monatsbilanz positiv ist (Steuern erhöhen oder Kosten senken)."
     },
     {
       "key": "cityadvisor.switchOn.later",
@@ -2879,6 +2887,10 @@
     {
       "key": "cityadvisor.switchOn.moreHospitals",
       "text": "Danach einzeln, solange die Monatsbilanz positiv bleibt: {0} weitere ausgeschaltete Krankenhäuser nahe {1} anderen Wohnungen, insgesamt etwa +{2}/Monat."
+    },
+    {
+      "key": "cityadvisor.switchOn.moreHospitals.negative",
+      "text": "Danach die anderen {0} ausgeschalteten Krankenhäuser bei {1} weiteren Wohnungen (insgesamt etwa +{2}/Monat), erst wenn die Monatsbilanz positiv ist (Steuern erhöhen oder Kosten senken)."
     },
     {
       "key": "cityadvisor.switchOn.negative",

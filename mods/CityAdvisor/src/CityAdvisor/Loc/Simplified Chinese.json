@@ -2865,8 +2865,16 @@
       "text": "先开启 {0} (检查器中的电源按钮): 每月约 +{1} → 犯罪约减少 {3}%。然后在收支保持为正时, 逐一开启附近其余 {2} 座已关闭的警察局"
     },
     {
+      "key": "cityadvisor.crime.step.switchOnPoliceOneMore.negative",
+      "text": "先开启 {0} (检查器中的电源按钮): 每月约 +{1} → 犯罪约减少 {3}%。然后, 附近其余 {2} 座已关闭的警察局, 只在月度收支为正时开启 (提高税收或削减开支)"
+    },
+    {
       "key": "cityadvisor.switchOn.more",
       "text": "然后, 在月度收支保持为正时逐一开启: 另有 {0} 座已关闭的{1}建筑, 合计每月约 +{2}。"
+    },
+    {
+      "key": "cityadvisor.switchOn.more.negative",
+      "text": "然后, 其余 {0} 座已关闭的 {1} 建筑 (合计每月约 +{2}), 只在月度收支为正时开启 (提高税收或削减开支)。"
     },
     {
       "key": "cityadvisor.switchOn.later",
@@ -2879,6 +2887,10 @@
     {
       "key": "cityadvisor.switchOn.moreHospitals",
       "text": "然后, 在月度收支保持为正时逐一开启: 另有 {0} 座已关闭的医院靠近其他 {1} 户住宅, 合计每月约 +{2}。"
+    },
+    {
+      "key": "cityadvisor.switchOn.moreHospitals.negative",
+      "text": "然后, 其他 {1} 户住宅附近已关闭的其余 {0} 座医院 (合计每月约 +{2}), 只在月度收支为正时开启 (提高税收或削减开支)。"
     },
     {
       "key": "cityadvisor.switchOn.negative",

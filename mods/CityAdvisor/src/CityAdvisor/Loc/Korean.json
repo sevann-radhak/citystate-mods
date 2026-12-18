@@ -2865,8 +2865,16 @@
       "text": "먼저 {0}을(를) 켜세요 (인스펙터의 전원 버튼): 월 약 +{1} → 범죄 약 {3}% 감소. 그다음 근처에 꺼져 있는 나머지 {2}곳을 수지가 흑자인 동안 하나씩"
     },
     {
+      "key": "cityadvisor.crime.step.switchOnPoliceOneMore.negative",
+      "text": "먼저 {0}을(를) 켜세요 (인스펙터의 전원 버튼): 월 약 +{1} → 범죄 약 {3}% 감소. 그다음 근처에 꺼진 나머지 {2}곳은 월간 수지가 흑자일 때만 켜세요(세금 인상 또는 지출 감소)"
+    },
+    {
       "key": "cityadvisor.switchOn.more",
       "text": "그다음 월 수지가 흑자인 동안 하나씩: 꺼져 있는 {1} 건물 {0}개 더, 합계 월 약 +{2}."
+    },
+    {
+      "key": "cityadvisor.switchOn.more.negative",
+      "text": "그다음 꺼진 {1} 건물 {0}곳(합계 월 약 +{2})은 월간 수지가 흑자일 때만 켜세요(세금 인상 또는 지출 감소)."
     },
     {
       "key": "cityadvisor.switchOn.later",
@@ -2879,6 +2887,10 @@
     {
       "key": "cityadvisor.switchOn.moreHospitals",
       "text": "그다음 월 수지가 흑자인 동안 하나씩: 다른 주택 {1}곳 근처에 꺼져 있는 병원 {0}개 더, 합계 월 약 +{2}."
+    },
+    {
+      "key": "cityadvisor.switchOn.moreHospitals.negative",
+      "text": "그다음 다른 {1}채 주변의 꺼진 병원 {0}곳(합계 월 약 +{2})은 월간 수지가 흑자일 때만 켜세요(세금 인상 또는 지출 감소)."
     },
     {
       "key": "cityadvisor.switchOn.negative",

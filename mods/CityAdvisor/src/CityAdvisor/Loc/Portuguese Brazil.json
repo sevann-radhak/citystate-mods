@@ -2865,8 +2865,16 @@
       "text": "Ligue primeiro {0} (botão de energia no inspetor): cerca de +{1}/mês → cerca de {3}% menos crime. Depois as outras {2} desligadas aqui perto, uma de cada vez enquanto o saldo continuar positivo"
     },
     {
+      "key": "cityadvisor.crime.step.switchOnPoliceOneMore.negative",
+      "text": "Ligue primeiro {0} (botão de energia no inspetor): cerca de +{1}/mês → cerca de {3}% menos crime. Depois as outras {2} desligadas aqui perto, só quando o saldo mensal for positivo (aumente impostos ou reduza gastos)"
+    },
+    {
       "key": "cityadvisor.switchOn.more",
       "text": "Depois, um de cada vez enquanto o saldo mensal continuar positivo: mais {0} edifícios de {1} desligados, cerca de +{2}/mês no total."
+    },
+    {
+      "key": "cityadvisor.switchOn.more.negative",
+      "text": "Depois os outros {0} edifícios de {1} desligados (cerca de +{2}/mês no total), só quando o saldo mensal for positivo (aumente impostos ou reduza gastos)."
     },
     {
       "key": "cityadvisor.switchOn.later",
@@ -2879,6 +2887,10 @@
     {
       "key": "cityadvisor.switchOn.moreHospitals",
       "text": "Depois, um de cada vez enquanto o saldo mensal continuar positivo: mais {0} hospitais desligados perto de outras {1} casas, cerca de +{2}/mês no total."
+    },
+    {
+      "key": "cityadvisor.switchOn.moreHospitals.negative",
+      "text": "Depois os outros {0} hospitais desligados perto de outras {1} moradias (cerca de +{2}/mês no total), só quando o saldo mensal for positivo (aumente impostos ou reduza gastos)."
     },
     {
       "key": "cityadvisor.switchOn.negative",

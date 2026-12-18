@@ -2865,8 +2865,16 @@
       "text": "Allumez d'abord {0} (bouton d'alimentation dans l'inspecteur) : environ +{1}/mois → environ {3}% de criminalité en moins. Puis les {2} autres éteints près d'ici, un par un tant que le solde reste positif"
     },
     {
+      "key": "cityadvisor.crime.step.switchOnPoliceOneMore.negative",
+      "text": "Allumez d'abord {0} (bouton d'alimentation dans l'inspecteur) : environ +{1}/mois → environ {3}% de criminalité en moins. Puis les {2} autres éteints près d'ici, seulement quand le solde mensuel est positif (augmentez les impôts ou baissez les dépenses)"
+    },
+    {
       "key": "cityadvisor.switchOn.more",
       "text": "Ensuite, un par un tant que le solde mensuel reste positif : {0} autres bâtiments {1} éteints, environ +{2}/mois au total."
+    },
+    {
+      "key": "cityadvisor.switchOn.more.negative",
+      "text": "Puis les {0} autres bâtiments {1} éteints (environ +{2}/mois au total), seulement quand le solde mensuel est positif (augmentez les impôts ou baissez les dépenses)."
     },
     {
       "key": "cityadvisor.switchOn.later",
@@ -2879,6 +2887,10 @@
     {
       "key": "cityadvisor.switchOn.moreHospitals",
       "text": "Ensuite, un par un tant que le solde mensuel reste positif : {0} autres hôpitaux éteints près de {1} autres logements, environ +{2}/mois au total."
+    },
+    {
+      "key": "cityadvisor.switchOn.moreHospitals.negative",
+      "text": "Puis les {0} autres hôpitaux éteints près de {1} autres logements (environ +{2}/mois au total), seulement quand le solde mensuel est positif (augmentez les impôts ou baissez les dépenses)."
     },
     {
       "key": "cityadvisor.switchOn.negative",

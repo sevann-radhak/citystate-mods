@@ -2865,8 +2865,16 @@
       "text": "Önce {0} binasını aç (denetleyicideki güç düğmesi): ayda yaklaşık +{1} → yaklaşık %{3} daha az suç. Sonra yakındaki diğer {2} kapalı karakolu, bakiye pozitif kaldıkça tek tek aç"
     },
     {
+      "key": "cityadvisor.crime.step.switchOnPoliceOneMore.negative",
+      "text": "Önce {0} binasını aç (denetleyicideki güç düğmesi): ayda yaklaşık +{1} → yaklaşık %{3} daha az suç. Sonra yakındaki diğer {2} kapalı karakolu yalnızca aylık bakiye pozitif olduğunda aç (vergileri artır veya giderleri azalt)"
+    },
+    {
       "key": "cityadvisor.switchOn.more",
       "text": "Sonra, aylık bakiye pozitif kaldıkça tek tek: {0} kapalı {1} binası daha, toplam ayda yaklaşık +{2}."
+    },
+    {
+      "key": "cityadvisor.switchOn.more.negative",
+      "text": "Sonra diğer {0} kapalı {1} binasını (toplam ayda yaklaşık +{2}), yalnızca aylık bakiye pozitif olduğunda aç (vergileri artır veya giderleri azalt)."
     },
     {
       "key": "cityadvisor.switchOn.later",
@@ -2879,6 +2887,10 @@
     {
       "key": "cityadvisor.switchOn.moreHospitals",
       "text": "Sonra, aylık bakiye pozitif kaldıkça tek tek: {1} başka eve yakın {0} kapalı hastane daha, toplam ayda yaklaşık +{2}."
+    },
+    {
+      "key": "cityadvisor.switchOn.moreHospitals.negative",
+      "text": "Sonra {1} diğer konutun yakınındaki kapalı {0} hastaneyi (toplam ayda yaklaşık +{2}), yalnızca aylık bakiye pozitif olduğunda aç (vergileri artır veya giderleri azalt)."
     },
     {
       "key": "cityadvisor.switchOn.negative",

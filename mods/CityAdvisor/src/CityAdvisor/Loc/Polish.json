@@ -2865,8 +2865,16 @@
       "text": "Najpierw włącz {0} (przycisk zasilania w inspektorze): około +{1}/mies. → około {3}% mniej przestępczości Potem pozostałe {2} wyłączone w pobliżu, po jednym, dopóki bilans jest dodatni"
     },
     {
+      "key": "cityadvisor.crime.step.switchOnPoliceOneMore.negative",
+      "text": "Najpierw włącz {0} (przycisk zasilania w inspektorze): około +{1}/mies. → około {3}% mniej przestępczości Potem pozostałe {2} wyłączone w pobliżu, dopiero gdy bilans miesięczny będzie dodatni (podnieś podatki lub obniż koszty)"
+    },
+    {
       "key": "cityadvisor.switchOn.more",
       "text": "Potem po jednym, dopóki miesięczny bilans jest dodatni: jeszcze {0} wyłączonych budynków {1}, łącznie około +{2}/mies."
+    },
+    {
+      "key": "cityadvisor.switchOn.more.negative",
+      "text": "Potem pozostałe {0} wyłączone budynki {1} (łącznie około +{2}/mies.), dopiero gdy bilans miesięczny będzie dodatni (podnieś podatki lub obniż koszty)."
     },
     {
       "key": "cityadvisor.switchOn.later",
@@ -2879,6 +2887,10 @@
     {
       "key": "cityadvisor.switchOn.moreHospitals",
       "text": "Potem po jednym, dopóki miesięczny bilans jest dodatni: jeszcze {0} wyłączonych szpitali blisko {1} innych domów, łącznie około +{2}/mies."
+    },
+    {
+      "key": "cityadvisor.switchOn.moreHospitals.negative",
+      "text": "Potem pozostałe {0} wyłączone szpitale przy {1} innych domach (łącznie około +{2}/mies.), dopiero gdy bilans miesięczny będzie dodatni (podnieś podatki lub obniż koszty)."
     },
     {
       "key": "cityadvisor.switchOn.negative",

@@ -2865,8 +2865,16 @@
       "text": "Accendi prima {0} (pulsante di accensione nell'ispettore): circa +{1}/mese → circa il {3}% di criminalità in meno. Poi le altre {2} spente qui vicino, una alla volta finché il bilancio resta positivo"
     },
     {
+      "key": "cityadvisor.crime.step.switchOnPoliceOneMore.negative",
+      "text": "Accendi prima {0} (pulsante di accensione nell'ispettore): circa +{1}/mese → circa il {3}% di criminalità in meno. Poi le altre {2} spente qui vicino, solo quando il bilancio mensile è positivo (alza le tasse o riduci le spese)"
+    },
+    {
       "key": "cityadvisor.switchOn.more",
       "text": "Poi, uno alla volta finché il bilancio mensile resta positivo: altri {0} edifici {1} spenti, circa +{2}/mese in tutto."
+    },
+    {
+      "key": "cityadvisor.switchOn.more.negative",
+      "text": "Poi gli altri {0} edifici {1} spenti (circa +{2}/mese in totale), solo quando il bilancio mensile è positivo (alza le tasse o riduci le spese)."
     },
     {
       "key": "cityadvisor.switchOn.later",
@@ -2879,6 +2887,10 @@
     {
       "key": "cityadvisor.switchOn.moreHospitals",
       "text": "Poi, uno alla volta finché il bilancio mensile resta positivo: altri {0} ospedali spenti vicino ad altre {1} case, circa +{2}/mese in tutto."
+    },
+    {
+      "key": "cityadvisor.switchOn.moreHospitals.negative",
+      "text": "Poi gli altri {0} ospedali spenti vicino ad altre {1} abitazioni (circa +{2}/mese in totale), solo quando il bilancio mensile è positivo (alza le tasse o riduci le spese)."
     },
     {
       "key": "cityadvisor.switchOn.negative",

@@ -2861,8 +2861,16 @@
       "text": "Enciende primero {0} (botón de encendido en el inspector): unos +{1}/mes → un {3}% menos de crimen. Después las otras {2} apagadas cerca, de una en una mientras el balance siga positivo"
     },
     {
+      "key": "cityadvisor.crime.step.switchOnPoliceOneMore.negative",
+      "text": "Enciende primero {0} (botón de encendido en el inspector): unos +{1}/mes → un {3}% menos de crimen. Después las otras {2} apagadas cerca, solo cuando el balance mensual sea positivo (sube impuestos o baja costes)"
+    },
+    {
       "key": "cityadvisor.switchOn.more",
       "text": "Después, de uno en uno mientras el balance mensual siga positivo: {0} edificios más de {1} apagados, unos +{2}/mes en total."
+    },
+    {
+      "key": "cityadvisor.switchOn.more.negative",
+      "text": "Después, los otros {0} edificios de {1} apagados (unos +{2}/mes en total), solo cuando el balance mensual sea positivo (sube impuestos o baja costes)."
     },
     {
       "key": "cityadvisor.switchOn.later",
@@ -2875,6 +2883,10 @@
     {
       "key": "cityadvisor.switchOn.moreHospitals",
       "text": "Después, de uno en uno mientras el balance mensual siga positivo: {0} hospitales apagados más cerca de otras {1} viviendas, unos +{2}/mes en total."
+    },
+    {
+      "key": "cityadvisor.switchOn.moreHospitals.negative",
+      "text": "Después, los otros {0} hospitales apagados cerca de otras {1} viviendas (unos +{2}/mes en total), solo cuando el balance mensual sea positivo (sube impuestos o baja costes)."
     },
     {
       "key": "cityadvisor.switchOn.negative",

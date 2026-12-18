@@ -2865,8 +2865,16 @@
       "text": "まず {0} を稼働させてください (インスペクターの電源ボタン): 月約 +{1} → 犯罪が約{3}%減。その後、近くで停止中の残り {2} か所を、収支がプラスのうちに 1 か所ずつ"
     },
     {
+      "key": "cityadvisor.crime.step.switchOnPoliceOneMore.negative",
+      "text": "まず {0} を稼働させてください (インスペクターの電源ボタン): 月約 +{1} → 犯罪が約{3}%減。その後、近くで停止中の残り {2} か所は、月間収支がプラスになってから (増税または支出削減)"
+    },
+    {
       "key": "cityadvisor.switchOn.more",
       "text": "その後、月の収支がプラスのうちに 1 棟ずつ: 停止中の {1} の建物があと {0} 棟、合計で月約 +{2}。"
+    },
+    {
+      "key": "cityadvisor.switchOn.more.negative",
+      "text": "その後、停止中の残り {0} 棟の {1} (合計で月約 +{2}) は、月間収支がプラスになってから (増税または支出削減)。"
     },
     {
       "key": "cityadvisor.switchOn.later",
@@ -2879,6 +2887,10 @@
     {
       "key": "cityadvisor.switchOn.moreHospitals",
       "text": "その後、月の収支がプラスのうちに 1 棟ずつ: ほかの住宅 {1} 戸の近くで停止中の病院があと {0} 棟、合計で月約 +{2}。"
+    },
+    {
+      "key": "cityadvisor.switchOn.moreHospitals.negative",
+      "text": "その後、他の {1} 戸の近くで停止中の残り {0} 病院 (合計で月約 +{2}) は、月間収支がプラスになってから (増税または支出削減)。"
     },
     {
       "key": "cityadvisor.switchOn.negative",
