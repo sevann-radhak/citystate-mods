@@ -1146,7 +1146,9 @@ namespace CityAdvisor.src.UI
             string cash = f != null ? host.Text.Get(TextKeys.CityHeadCash, host.Money((float)f.Balance)) : host.Text.Get(TextKeys.CityHeadCash, none);
             TMPro.TextMeshProUGUI cashLabel = Text(top, "<b>" + cash + "</b>", 0, 58, 700, 44, 32);
             float cashWidth = Mathf.Min(cashLabel.GetPreferredValues(cashLabel.text, 10000f, 0f).x, 700f);
-            if (f != null)
+            // 1.3.0: the balance is not shown from a load until the game confirms it at the first new month.
+            bool flowKnown = f != null && !f.Provisional;
+            if (flowKnown)
             {
                 CityAdvisor.src.Core.City.TrendDirection direction = f.MonthlyCashFlow > 0 ? CityAdvisor.src.Core.City.TrendDirection.Up
                     : f.MonthlyCashFlow < 0 ? CityAdvisor.src.Core.City.TrendDirection.Down : CityAdvisor.src.Core.City.TrendDirection.Flat;
@@ -1156,14 +1158,15 @@ namespace CityAdvisor.src.UI
             }
 
             string flow = f != null ? host.Money((float)f.MonthlyCashFlow) : none;
-            string line = "<b>" + Colored(host.Text.Get(f != null && f.Provisional ? TextKeys.CityHeadFlowProvisional : TextKeys.CityHeadFlow, flow), f == null || f.MonthlyCashFlow >= 0 ? Palette.InkGreen : Palette.InkRed) + "</b>";
+            string line = f != null && f.Provisional ? ""
+                : "<b>" + Colored(host.Text.Get(TextKeys.CityHeadFlow, flow), f == null || f.MonthlyCashFlow >= 0 ? Palette.InkGreen : Palette.InkRed) + "</b>";
             if (f != null && f.DebtToGdp.HasValue)
             {
                 CityAdvisor.src.Core.City.Mood debtMood = CityAdvisor.src.Core.City.FinanceView.DebtLevel(f);
                 Color debtColour = debtMood == CityAdvisor.src.Core.City.Mood.Good ? Palette.InkGreen
                     : debtMood == CityAdvisor.src.Core.City.Mood.Bad ? Palette.InkRed
                     : debtMood == CityAdvisor.src.Core.City.Mood.Fair ? Palette.InkAmber : Palette.InkMuted;
-                line += Muted(" · ") + "<b>" + Colored(host.Text.Get(TextKeys.CityHeadDebt, Rounding.Whole((float)f.DebtToGdp.Value)), debtColour) + "</b>";
+                line += (line.Length > 0 ? Muted(" · ") : "") + "<b>" + Colored(host.Text.Get(TextKeys.CityHeadDebt, Rounding.Whole((float)f.DebtToGdp.Value)), debtColour) + "</b>";
             }
             _ = Text(top, line, (int)(cashWidth + 48f), 58, (int)(Width - cashWidth - 48f), 44, 32);
         }

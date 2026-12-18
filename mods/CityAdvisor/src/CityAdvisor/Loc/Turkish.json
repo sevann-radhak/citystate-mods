@@ -2069,10 +2069,6 @@
       "text": "Otomatik krediyle birlikte yaklaşık {1} ay yetecek kasa."
     },
     {
-      "key": "cityadvisor.finance.negative.cause.provisional",
-      "text": "Bakiye ay değişene kadar yaklaşıktır: o zaman oyun onu doğrular ve nakit ayları gösterilir."
-    },
-    {
       "key": "cityadvisor.finance.negative.cause.one",
       "text": "Otomatik krediyle birlikte yaklaşık {1} ay yetecek kasa."
     },
@@ -2169,10 +2165,6 @@
       "text": "Bakiye {0}/ay"
     },
     {
-      "key": "cityadvisor.city.head.flow.provisional",
-      "text": "Bakiye yaklaşık {0}/ay (ay değişince doğrulanır)"
-    },
-    {
       "key": "cityadvisor.city.head.debt",
       "text": "Borç GSYH'nin %{0}'i"
     },
@@ -2183,10 +2175,6 @@
     {
       "key": "cityadvisor.city.verdict.deficit",
       "text": "Kazandığından fazla harcıyorsun: ayda {0}. Kasa ve otomatik kredi yaklaşık {1} ay yeter."
-    },
-    {
-      "key": "cityadvisor.city.verdict.deficit.provisional",
-      "text": "Kazandığından fazla harcıyorsun: ayda yaklaşık {0}. Yaklaşık: oyun bakiyeyi ay değişince doğrular."
     },
     {
       "key": "cityadvisor.city.verdict.deficit.one",
@@ -2779,6 +2767,10 @@
     {
       "key": "cityadvisor.money.monthly",
       "text": "+{0}/ay: bakiye {1} → {2}/ay."
+    },
+    {
+      "key": "cityadvisor.money.monthlyOnly",
+      "text": "+{0}/ay."
     },
     {
       "key": "cityadvisor.money.monthsAfter",
@@ -3459,10 +3451,6 @@
     {
       "key": "cityadvisor.consequence.finance.negative",
       "text": "Yaklaşık {1} ayda kasa ve kredi biter. Sonra oyun, elektrik, su ve atık dışındaki tüm hizmetleri kapatır."
-    },
-    {
-      "key": "cityadvisor.consequence.finance.negative.provisional",
-      "text": "Nakit ve kredi bitince oyun elektrik, su ve atık dışındaki tüm hizmetleri kapatır."
     },
     {
       "key": "cityadvisor.consequence.finance.debt",

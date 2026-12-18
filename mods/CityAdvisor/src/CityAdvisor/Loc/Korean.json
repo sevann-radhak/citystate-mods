@@ -2069,10 +2069,6 @@
       "text": "자동 대출을 포함해 약 {1}개월 동안 버틸 수 있는 현금입니다."
     },
     {
-      "key": "cityadvisor.finance.negative.cause.provisional",
-      "text": "수지는 월이 바뀔 때까지 대략적인 값입니다: 그때 게임이 확정하고 자금 개월 수가 표시됩니다."
-    },
-    {
       "key": "cityadvisor.finance.negative.cause.one",
       "text": "자동 대출을 포함해 약 {1}개월 동안 버틸 수 있는 현금입니다."
     },
@@ -2169,10 +2165,6 @@
       "text": "수지 {0}/월"
     },
     {
-      "key": "cityadvisor.city.head.flow.provisional",
-      "text": "수지 약 {0}/월 (월이 바뀌면 확정)"
-    },
-    {
       "key": "cityadvisor.city.head.debt",
       "text": "부채 GDP의 {0}%"
     },
@@ -2183,10 +2175,6 @@
     {
       "key": "cityadvisor.city.verdict.deficit",
       "text": "수입보다 지출이 많습니다: 월 {0}. 현금과 자동 대출로 약 {1}개월 버팁니다."
-    },
-    {
-      "key": "cityadvisor.city.verdict.deficit.provisional",
-      "text": "수입보다 지출이 많습니다: 월 약 {0}. 대략적인 값: 월이 바뀌면 게임이 수지를 확정합니다."
     },
     {
       "key": "cityadvisor.city.verdict.deficit.one",
@@ -2779,6 +2767,10 @@
     {
       "key": "cityadvisor.money.monthly",
       "text": "+{0}/월: 수지 {1} → {2}/월."
+    },
+    {
+      "key": "cityadvisor.money.monthlyOnly",
+      "text": "+{0}/월."
     },
     {
       "key": "cityadvisor.money.monthsAfter",
@@ -3459,10 +3451,6 @@
     {
       "key": "cityadvisor.consequence.finance.negative",
       "text": "약 {1}개월 후 현금과 대출이 바닥납니다. 그러면 게임은 전기, 수도, 쓰레기를 뺀 모든 서비스를 닫습니다."
-    },
-    {
-      "key": "cityadvisor.consequence.finance.negative.provisional",
-      "text": "자금과 대출이 바닥나면 게임은 전기, 수도, 쓰레기를 제외한 모든 서비스를 닫습니다."
     },
     {
       "key": "cityadvisor.consequence.finance.debt",

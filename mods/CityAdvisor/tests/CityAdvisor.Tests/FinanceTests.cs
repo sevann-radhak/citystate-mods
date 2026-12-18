@@ -136,21 +136,16 @@ namespace CityAdvisor.Tests
         }
 
         [Fact]
-        public void TheNegativeCardSaysTheBalanceIsApproximateAndGivesNoMonths()
+        public void NoNegativeCardAndNoBalanceInTheMoneyLineBeforeTheGameConfirmsTheBalance()
         {
-            Advice card = Cards(Finance(balance: 1000, flow: -100) with { Provisional = true }).Single(a => a.TitleKey == TextKeys.FinanceNegativeTitle);
-            Assert.Equal(TextKeys.FinanceNegativeCauseProvisional, card.CauseKey);
-            Assert.Equal(TextKeys.ConsequenceFinanceNegativeProvisional, card.ConsequenceKey);
-            Assert.Equal(Severity.Watch, card.Severity);
+            Assert.DoesNotContain(Cards(Finance(balance: 1000, flow: -100) with { Provisional = true }), a => a.TitleKey == TextKeys.FinanceNegativeTitle);
+            Assert.Contains(Cards(Finance(balance: 1000, flow: -100)), a => a.TitleKey == TextKeys.FinanceNegativeTitle);
+            Assert.True(FinanceMath.Spend(Finance(balance: 1000, flow: -100) with { Provisional = true }, 0.0, 50.0).Provisional);
             foreach (string file in LocFiles.AllFiles())
             {
                 Dictionary<string, string> loc = LocFiles.Load(file);
-                foreach (string key in new[] { TextKeys.CityHeadFlowProvisional, TextKeys.CityVerdictDeficitProvisional,
-                    TextKeys.FinanceNegativeCauseProvisional, TextKeys.ConsequenceFinanceNegativeProvisional })
-                {
-                    Assert.True(loc.ContainsKey(key), file + " " + key);
-                }
-                Assert.DoesNotContain("{1}", loc[TextKeys.FinanceNegativeCauseProvisional]);
+                Assert.True(loc.ContainsKey(TextKeys.MoneyMonthlyOnly), file);
+                Assert.DoesNotContain("{1}", loc[TextKeys.MoneyMonthlyOnly]);
             }
         }
 

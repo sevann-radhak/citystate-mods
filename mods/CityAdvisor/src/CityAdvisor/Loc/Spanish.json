@@ -2065,10 +2065,6 @@
       "text": "Caja para unos {1} meses, con el préstamo automático."
     },
     {
-      "key": "cityadvisor.finance.negative.cause.provisional",
-      "text": "El balance es aproximado hasta el cambio de mes: entonces el juego lo confirma y se muestran los meses de caja."
-    },
-    {
       "key": "cityadvisor.finance.negative.cause.one",
       "text": "Caja para cerca de {1} mes, con el préstamo automático."
     },
@@ -2165,10 +2161,6 @@
       "text": "Balance {0}/mes"
     },
     {
-      "key": "cityadvisor.city.head.flow.provisional",
-      "text": "Balance aprox. {0}/mes (se confirma al cambiar de mes)"
-    },
-    {
       "key": "cityadvisor.city.head.debt",
       "text": "Deuda {0}% del PIB"
     },
@@ -2179,10 +2171,6 @@
     {
       "key": "cityadvisor.city.verdict.deficit",
       "text": "Gastas más de lo que ingresas: {0} al mes. Con la caja y el préstamo automático tienes para unos {1} meses."
-    },
-    {
-      "key": "cityadvisor.city.verdict.deficit.provisional",
-      "text": "Gastas más de lo que ingresas: unos {0} al mes. Aproximado: el juego confirma el balance al cambiar de mes."
     },
     {
       "key": "cityadvisor.city.verdict.deficit.one",
@@ -2775,6 +2763,10 @@
     {
       "key": "cityadvisor.money.monthly",
       "text": "+{0}/mes: balance {1} → {2}/mes."
+    },
+    {
+      "key": "cityadvisor.money.monthlyOnly",
+      "text": "+{0}/mes."
     },
     {
       "key": "cityadvisor.money.monthsAfter",
@@ -3455,10 +3447,6 @@
     {
       "key": "cityadvisor.consequence.finance.negative",
       "text": "En unos {1} meses se acaban la caja y el préstamo. Entonces el juego cierra todos los servicios menos energía, agua y residuos."
-    },
-    {
-      "key": "cityadvisor.consequence.finance.negative.provisional",
-      "text": "Cuando se acaben la caja y el préstamo, el juego cierra todos los servicios excepto electricidad, agua y residuos."
     },
     {
       "key": "cityadvisor.consequence.finance.debt",

@@ -2069,10 +2069,6 @@
       "text": "Kasse für etwa {1} Monate, mit dem automatischen Kredit."
     },
     {
-      "key": "cityadvisor.finance.negative.cause.provisional",
-      "text": "Die Bilanz ist bis zum Monatswechsel ungefähr: dann bestätigt das Spiel sie und die Monate an Geld werden angezeigt."
-    },
-    {
       "key": "cityadvisor.finance.negative.cause.one",
       "text": "Kasse für etwa {1} Monat, mit dem automatischen Kredit."
     },
@@ -2169,10 +2165,6 @@
       "text": "Bilanz {0}/Monat"
     },
     {
-      "key": "cityadvisor.city.head.flow.provisional",
-      "text": "Bilanz ca. {0}/Monat (wird beim Monatswechsel bestätigt)"
-    },
-    {
       "key": "cityadvisor.city.head.debt",
       "text": "Schulden {0}% des BIP"
     },
@@ -2183,10 +2175,6 @@
     {
       "key": "cityadvisor.city.verdict.deficit",
       "text": "Du gibst mehr aus, als du einnimmst: {0} im Monat. Kasse und automatischer Kredit reichen etwa {1} Monate."
-    },
-    {
-      "key": "cityadvisor.city.verdict.deficit.provisional",
-      "text": "Du gibst mehr aus, als du einnimmst: etwa {0} pro Monat. Ungefähr: das Spiel bestätigt die Bilanz beim Monatswechsel."
     },
     {
       "key": "cityadvisor.city.verdict.deficit.one",
@@ -2779,6 +2767,10 @@
     {
       "key": "cityadvisor.money.monthly",
       "text": "+{0}/Monat: Bilanz {1} → {2}/Monat."
+    },
+    {
+      "key": "cityadvisor.money.monthlyOnly",
+      "text": "+{0}/Monat."
     },
     {
       "key": "cityadvisor.money.monthsAfter",
@@ -3459,10 +3451,6 @@
     {
       "key": "cityadvisor.consequence.finance.negative",
       "text": "In etwa {1} Monaten sind Kasse und Kredit aufgebraucht. Dann schließt das Spiel alle Dienste außer Strom, Wasser und Müll."
-    },
-    {
-      "key": "cityadvisor.consequence.finance.negative.provisional",
-      "text": "Wenn Geld und Kredit aufgebraucht sind, schließt das Spiel alle Dienste außer Strom, Wasser und Abfall."
     },
     {
       "key": "cityadvisor.consequence.finance.debt",

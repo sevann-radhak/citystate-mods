@@ -2069,10 +2069,6 @@
       "text": "Gotówki wystarczy na około {1} mies., wliczając automatyczną pożyczkę."
     },
     {
-      "key": "cityadvisor.finance.negative.cause.provisional",
-      "text": "Bilans jest przybliżony do zmiany miesiąca: wtedy gra go potwierdza i pokazują się miesiące gotówki."
-    },
-    {
       "key": "cityadvisor.finance.negative.cause.one",
       "text": "Gotówki wystarczy na około {1} mies., wliczając automatyczną pożyczkę."
     },
@@ -2169,10 +2165,6 @@
       "text": "Bilans {0}/miesiąc"
     },
     {
-      "key": "cityadvisor.city.head.flow.provisional",
-      "text": "Bilans ok. {0}/mies. (potwierdzany przy zmianie miesiąca)"
-    },
-    {
       "key": "cityadvisor.city.head.debt",
       "text": "Dług {0}% PKB"
     },
@@ -2183,10 +2175,6 @@
     {
       "key": "cityadvisor.city.verdict.deficit",
       "text": "Wydajesz więcej, niż zarabiasz: {0} miesięcznie. Kasy i automatycznej pożyczki wystarczy na około {1} mies."
-    },
-    {
-      "key": "cityadvisor.city.verdict.deficit.provisional",
-      "text": "Wydajesz więcej, niż zarabiasz: około {0} miesięcznie. W przybliżeniu: gra potwierdza bilans przy zmianie miesiąca."
     },
     {
       "key": "cityadvisor.city.verdict.deficit.one",
@@ -2779,6 +2767,10 @@
     {
       "key": "cityadvisor.money.monthly",
       "text": "+{0}/mies.: bilans {1} → {2}/mies."
+    },
+    {
+      "key": "cityadvisor.money.monthlyOnly",
+      "text": "+{0}/mies."
     },
     {
       "key": "cityadvisor.money.monthsAfter",
@@ -3459,10 +3451,6 @@
     {
       "key": "cityadvisor.consequence.finance.negative",
       "text": "Za około {1} miesięcy skończą się gotówka i pożyczka. Wtedy gra zamyka wszystkie usługi oprócz energii, wody i odpadów."
-    },
-    {
-      "key": "cityadvisor.consequence.finance.negative.provisional",
-      "text": "Gdy skończą się gotówka i pożyczka, gra zamyka wszystkie usługi poza prądem, wodą i odpadami."
     },
     {
       "key": "cityadvisor.consequence.finance.debt",

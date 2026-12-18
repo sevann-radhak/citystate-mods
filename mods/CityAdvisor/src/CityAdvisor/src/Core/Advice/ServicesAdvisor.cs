@@ -178,11 +178,14 @@ namespace CityAdvisor.src.Core.Advising
         /// <summary>1.3.0: the monthly balance is already negative: the other buildings wait until it is positive again.</summary>
         public static bool NegativeNow(CitySnapshot city) => city.State?.MonthlyCashFlow is float flow && flow < 0f;
 
+        /// <summary>1.3.0: from a load until the first new month the game has not confirmed the balance: no balance numbers then.</summary>
+        public static bool BalanceProvisional(CitySnapshot city) => city.State?.Overview?.Finance?.Provisional == true;
+
         /// <summary>When switching on makes the monthly balance negative, the second step says so.</summary>
         private static Advice WithNegative(Advice result, CitySnapshot city, float monthly)
         {
             float? flow = city.State?.MonthlyCashFlow;
-            if (flow.HasValue && monthly > 0f && flow.Value - monthly < 0f)
+            if (flow.HasValue && !BalanceProvisional(city) && monthly > 0f && flow.Value - monthly < 0f)
             {
                 List<TextRef> steps = result.FixFirst.ToList();
                 steps.Insert(1, new TextRef(TextKeys.SwitchOnNegative, new MoneyArg(flow.Value), new MoneyArg(flow.Value - monthly)));
@@ -551,7 +554,7 @@ namespace CityAdvisor.src.Core.Advising
                 CrimeAction? first = steps.Count > 0 ? steps[0].Action : null;
                 List<TextRef> after = null;
                 float? flow = city.State?.MonthlyCashFlow;
-                if (first == CrimeAction.SwitchOnPolice && flow.HasValue && SwitchOnMonthly(steps[0], city) is float on && on > 0f && flow.Value - on < 0f)
+                if (first == CrimeAction.SwitchOnPolice && flow.HasValue && !BalanceProvisional(city) && SwitchOnMonthly(steps[0], city) is float on && on > 0f && flow.Value - on < 0f)
                 {
                     after = new List<TextRef> { new TextRef(TextKeys.SwitchOnNegative, new MoneyArg(flow.Value), new MoneyArg(flow.Value - on)) };
                 }

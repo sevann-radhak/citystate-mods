@@ -13,7 +13,8 @@ namespace CityAdvisor.src.Core.City
     public enum MoneyRisk { Fine, Strain, Danger, CannotPay }
 
     /// <summary>The check of one spending: price and how it is paid, the monthly cost, the balance before and after, and the months of cash after.</summary>
-    public sealed record SpendCheck(PaymentCheck Pay, double Monthly, double FlowNow, double FlowAfter, int? MonthsAfter, MoneyRisk Risk);
+    public sealed record SpendCheck(PaymentCheck Pay, double Monthly, double FlowNow, double FlowAfter, int? MonthsAfter, MoneyRisk Risk,
+        bool Provisional = false);
 
     /// <summary>Pure finance rules of the game, for the City tab and the plan texts.</summary>
     public static class FinanceMath
@@ -156,7 +157,7 @@ namespace CityAdvisor.src.Core.City
                 : months.HasValue && months.Value <= WarningMonths ? MoneyRisk.Danger
                 : flowAfter < 0.0 ? MoneyRisk.Strain
                 : MoneyRisk.Fine;
-            return new SpendCheck(pay, monthly, f.MonthlyCashFlow, flowAfter, months, risk);
+            return new SpendCheck(pay, monthly, f.MonthlyCashFlow, flowAfter, months, risk, f.Provisional);
         }
 
         /// <summary>

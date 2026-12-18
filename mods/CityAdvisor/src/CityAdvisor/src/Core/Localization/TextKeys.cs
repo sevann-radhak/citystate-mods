@@ -219,6 +219,8 @@ namespace CityAdvisor.src.Core.Localization
         public const string MoneyNo = Prefix + "money.no";
         public const string MoneyMonthly = Prefix + "money.monthly";
         public const string MoneyMonthsAfter = Prefix + "money.monthsAfter";
+        /// <summary>1.3.0: the monthly cost alone, while the balance of the game is not confirmed (from a load until the first new month).</summary>
+        public const string MoneyMonthlyOnly = Prefix + "money.monthlyOnly";
         public const string MoneyFirst = Prefix + "money.first";
 
         // Buildings that are off: switch them on before you build (1.3.0)
@@ -381,11 +383,6 @@ namespace CityAdvisor.src.Core.Localization
         public const string CityHeadStars = Prefix + "city.head.stars";
         public const string CityHeadCash = Prefix + "city.head.cash";
         public const string CityHeadFlow = Prefix + "city.head.flow";
-        /// <summary>1.3.0: the balance of the game is provisional from a load until the first new month.</summary>
-        public const string CityHeadFlowProvisional = Prefix + "city.head.flow.provisional";
-        public const string CityVerdictDeficitProvisional = Prefix + "city.verdict.deficit.provisional";
-        public const string FinanceNegativeCauseProvisional = Prefix + "finance.negative.cause.provisional";
-        public const string ConsequenceFinanceNegativeProvisional = Prefix + "consequence.finance.negative.provisional";
         public const string CityHeadDebt = Prefix + "city.head.debt";
         public const string CityVerdictSurplus = Prefix + "city.verdict.surplus";
         public const string CityVerdictDeficit = Prefix + "city.verdict.deficit";

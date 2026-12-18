@@ -100,7 +100,9 @@ namespace CityAdvisor.src.Core.Localization
                 }
             }
 
-            parts.Add(text.Get(TextKeys.MoneyMonthly, money((float)(s.Monthly + (pay?.LoanMonthly ?? 0.0))), money((float)s.FlowNow), money((float)s.FlowAfter)));
+            parts.Add(s.Provisional
+                ? text.Get(TextKeys.MoneyMonthlyOnly, money((float)(s.Monthly + (pay?.LoanMonthly ?? 0.0))))
+                : text.Get(TextKeys.MoneyMonthly, money((float)(s.Monthly + (pay?.LoanMonthly ?? 0.0))), money((float)s.FlowNow), money((float)s.FlowAfter)));
             if (s.MonthsAfter.HasValue)
             {
                 // Less than a month: never "about 0 months" (G-13).
