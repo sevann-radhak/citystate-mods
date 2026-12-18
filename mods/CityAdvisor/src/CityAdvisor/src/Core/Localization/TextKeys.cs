@@ -370,6 +370,7 @@ namespace CityAdvisor.src.Core.Localization
         public const string BudgetLowerTitle = Prefix + "budget.lower.title";
         public const string BudgetLowerCause = Prefix + "budget.lower.cause";
         public const string BudgetLowerFix = Prefix + "budget.lower.fix";
+        public const string HealthFixFunding = Prefix + "health.fix.funding";
         public const string CityHeadStars = Prefix + "city.head.stars";
         public const string CityHeadCash = Prefix + "city.head.cash";
         public const string CityHeadFlow = Prefix + "city.head.flow";

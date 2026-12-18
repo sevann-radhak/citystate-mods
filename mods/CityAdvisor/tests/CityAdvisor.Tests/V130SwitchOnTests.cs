@@ -394,8 +394,9 @@ namespace CityAdvisor.Tests
         public void ASmallNewStationForManyPeopleGivesALowQuality()
         {
             CrimeInput[] lots = Enumerable.Range(1, 30).Select(i => Lot(i, i * 10f, 100)).ToArray();   // 3 000 people
-            (_, float quality) = CrimeOutlook.NewStation(lots, lots, 600f);
-            Assert.Equal(20f, quality, 1);   // 600 places for 3 000 people: 20 %, not 100 %
+            (_, float quality) = CrimeOutlook.NewStation(lots, lots, 2_000f);
+            Assert.Equal(50f, quality, 1);   // Game utilization: 200 - 100 x 3 000 / 2 000 = 50
+            Assert.Equal(0f, CrimeOutlook.NewStation(lots, lots, 600f).Quality, 1);   // 5 times full: no quality
             Assert.True(quality * CrimeMath.MaxPoliceCut < 0.75f * 100f);
         }
 
@@ -424,13 +425,13 @@ namespace CityAdvisor.Tests
         {
             CrimeInput[] lots = Enumerable.Range(1, 30).Select(i => Lot(i, i * 10f, 100)).ToArray();   // 3 000 people
             var big = new OffStation(50, 0f, 0f, 3_000f);
-            var small = new OffStation(51, 0f, 0f, 600f);
+            var small = new OffStation(51, 0f, 0f, 2_000f);
             var far = new OffStation(52, 5_000f, 0f, 3_000f);
             Dictionary<int, float> withBig = CrimeOutlook.SwitchOn(lots, lots, new[] { big }, out int[] used);
             Assert.Equal(new[] { 50 }, used);
             Assert.All(withBig.Values, q => Assert.Equal(100f, q, 1));   // 3 000 places for 3 000 people
             Dictionary<int, float> withSmall = CrimeOutlook.SwitchOn(lots, lots, new[] { small }, out _);
-            Assert.All(withSmall.Values, q => Assert.Equal(20f, q, 1));   // Same as a new station of 600 places
+            Assert.All(withSmall.Values, q => Assert.Equal(50f, q, 1));   // Same as a new station of 2 000 places
             Assert.Empty(CrimeOutlook.SwitchOn(lots, lots, new[] { far }, out int[] none));
             Assert.Empty(none);
         }

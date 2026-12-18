@@ -2801,6 +2801,26 @@
       "text": "将警察的城市资金调到100%(当前{0}%,预算面板,每月约+{1})"
     },
     {
+      "key": "cityadvisor.crime.step.educationFunding",
+      "text": "将教育的城市资金调到100%(当前{0}%,预算面板)"
+    },
+    {
+      "key": "cityadvisor.crime.step.educationFundingCost",
+      "text": "将教育的城市资金调到100%(当前{0}%,预算面板,每月约+{1})"
+    },
+    {
+      "key": "cityadvisor.crime.step.universityBudget",
+      "text": "将{0}的预算调到100%(当前{1}%)"
+    },
+    {
+      "key": "cityadvisor.crime.step.universityBudgetCost",
+      "text": "将{0}的预算调到100%(当前{1}%,每月约+{2})"
+    },
+    {
+      "key": "cityadvisor.health.fix.funding",
+      "text": "将医疗的城市资金提高到100%(当前{0}%,预算面板):每月约+{1}。可帮助开放医院附近{2}座有风险的住宅。"
+    },
+    {
       "key": "cityadvisor.crime.step.switchOnPolice",
       "text": "开启附近已关闭的{0}座警察局(检查器中的电源按钮):每月约+{1}"
     },

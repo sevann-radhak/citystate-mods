@@ -522,9 +522,13 @@ namespace CityAdvisor.src.Core.Advising
             {
                 return plan == null ? null : YearCost(plan.Payment?.Price ?? 0.0, plan.Building.MonthlyCost);
             }
-            if (step.Action is CrimeAction.SchoolBudget or CrimeAction.PoliceBudget && BuildingOf(city, step.TargetLot) is BuildingReport b)
+            if (step.Action is CrimeAction.SchoolBudget or CrimeAction.PoliceBudget or CrimeAction.UniversityBudget && BuildingOf(city, step.TargetLot) is BuildingReport b)
             {
                 return YearCost(0.0, BudgetRaise(b.Snapshot));
+            }
+            if (step.Action == CrimeAction.EducationFunding)
+            {
+                return YearCost(0.0, EducationFundingRaise(city));
             }
             if (step.Action == CrimeAction.SwitchOnPolice)
             {
@@ -578,9 +582,9 @@ namespace CityAdvisor.src.Core.Advising
             {
                 return new TextRef(CrimeKeys.Step(step.Action), step.Args[0], new MoneyArg(SwitchOnMonthly(step, city)));
             }
-            if (step.Action == CrimeAction.PoliceFunding)
+            if (step.Action is CrimeAction.PoliceFunding or CrimeAction.EducationFunding)
             {
-                float raise = FundingRaise(city, CoverageService.Police);
+                float raise = step.Action == CrimeAction.PoliceFunding ? FundingRaise(city, CoverageService.Police) : EducationFundingRaise(city);
                 return raise > 0f
                     ? new TextRef(CrimeKeys.StepWithCost(step.Action), step.Args[0], new MoneyArg(raise))
                     : new TextRef(CrimeKeys.Step(step.Action), step.Args[0]);
@@ -589,10 +593,11 @@ namespace CityAdvisor.src.Core.Advising
             object[] args = step.Action switch
             {
                 CrimeAction.SchoolRoom or CrimeAction.SchoolBudget => new[] { Name(CoverageService.Elementary), step.Args[0] },
+                CrimeAction.UniversityBudget => new[] { Name(CoverageService.University), step.Args[0] },
                 CrimeAction.PoliceBudget or CrimeAction.PoliceRoom => new[] { Name(CoverageService.Police), step.Args[0] },
                 _ => step.Args.ToArray(),
             };
-            if (step.Action is CrimeAction.SchoolBudget or CrimeAction.PoliceBudget && BuildingOf(city, step.TargetLot) is BuildingReport target
+            if (step.Action is CrimeAction.SchoolBudget or CrimeAction.PoliceBudget or CrimeAction.UniversityBudget && BuildingOf(city, step.TargetLot) is BuildingReport target
                 && step.Args.Count > 0 && step.Args[0] is int budget && budget > 0 && budget < 100)
             {
                 // The monthly cost of the building grows with its budget: from B to 100 % it adds cost x (100 - B) / B (LotData.GetServiceCost).
@@ -764,6 +769,30 @@ namespace CityAdvisor.src.Core.Advising
                 }
             }
 
+            // Health funding (1.3.0): compared by homes helped for each ₼ with the other first step and with the new hospital.
+            if (HealthFunding(city, worst) is (int fundHomes, int funding, float fundMonthly))
+            {
+                double fundCost = YearCost(0.0, fundMonthly);
+                double newCost = newHospital == null ? 0.0 : YearCost(newHospital.Payment?.Price ?? 0.0, newHospital.Building.MonthlyCost);
+                bool canBuild = newHospital != null && newHospital.Payment?.Verdict != PayVerdict.CannotPay;
+                if (!canBuild || Value(fundHomes, fundCost) >= Value(worst.Count, newCost))
+                {
+                    var line = new TextRef(TextKeys.HealthFixFunding, funding, new MoneyArg(fundMonthly), fundHomes);
+                    double improveValue = first != null && improveMonthly.HasValue && HospitalToImprove(city, worst) is (BuildingReport _, int h)
+                        ? Value(h, YearCost(0.0, improveMonthly.Value)) : -1.0;
+                    first ??= new List<TextRef>();
+                    if (Value(fundHomes, fundCost) > improveValue)
+                    {
+                        first.Insert(0, line);
+                        improveMonthly = fundMonthly;
+                    }
+                    else
+                    {
+                        first.Add(line);
+                    }
+                }
+            }
+
             return new Advice
             {
                 Id = HealthId,
@@ -844,6 +873,27 @@ namespace CityAdvisor.src.Core.Advising
             city.Report.Buildings.Where(b => b.Snapshot.Service == service && b.IsOpen && !b.Snapshot.IsFleet
                     && b.Snapshot.FundingPercent > 0f && b.Snapshot.FundingPercent < 100f)
                 .Sum(b => b.Snapshot.MonthlyCost * (100f - b.Snapshot.FundingPercent) / b.Snapshot.FundingPercent);
+
+        /// <summary>The added monthly cost to raise the education funding to 100 %: elementary, high schools and universities.</summary>
+        public static float EducationFundingRaise(CitySnapshot city) =>
+            FundingRaise(city, CoverageService.Elementary) + FundingRaise(city, CoverageService.HighSchool) + FundingRaise(city, CoverageService.University);
+
+        /// <summary>
+        /// Health funding (1.3.0): the homes at risk within <see cref="NearHospital"/> of an open hospital whose city funding is below
+        /// 100 %, the lowest funding and the monthly cost to raise it to 100 %. Quality is in proportion to the funding. Null when none.
+        /// </summary>
+        public static (int Homes, int Funding, float Monthly)? HealthFunding(CitySnapshot city, IReadOnlyList<HomeAtRisk> homes)
+        {
+            List<BuildingReport> low = city.Report.Buildings.Where(b => b.Snapshot.Service == CoverageService.Hospital && b.IsOpen
+                && !b.Snapshot.IsFleet && b.Snapshot.FundingPercent > 0f && b.Snapshot.FundingPercent < 100f).ToList();
+            if (low.Count == 0 || homes == null)
+            {
+                return null;
+            }
+            float r2 = NearHospital * NearHospital;
+            int helped = homes.Count(h => low.Any(b => ((h.Home.X - b.Snapshot.X) * (h.Home.X - b.Snapshot.X)) + ((h.Home.Z - b.Snapshot.Z) * (h.Home.Z - b.Snapshot.Z)) <= r2));
+            return helped == 0 ? null : (helped, Rounding.Whole(low.Min(b => b.Snapshot.FundingPercent)), FundingRaise(city, CoverageService.Hospital));
+        }
 
         /// <summary>Budget a building can go down to without a warning (the "low budget" rule warns below it).</summary>
         public const float LowerBudgetTo = Thresholds.BuildingBudgetWarning;

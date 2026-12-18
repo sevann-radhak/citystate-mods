@@ -2801,6 +2801,26 @@
       "text": "Finansowanie policji przez miasto do 100% (teraz {0}%, panel budżetu, około +{1}/mies.)"
     },
     {
+      "key": "cityadvisor.crime.step.educationFunding",
+      "text": "Finansowanie edukacji przez miasto do 100% (teraz {0}%, panel budżetu)"
+    },
+    {
+      "key": "cityadvisor.crime.step.educationFundingCost",
+      "text": "Finansowanie edukacji przez miasto do 100% (teraz {0}%, panel budżetu, około +{1}/mies.)"
+    },
+    {
+      "key": "cityadvisor.crime.step.universityBudget",
+      "text": "Budżet {0} do 100% (teraz {1}%)"
+    },
+    {
+      "key": "cityadvisor.crime.step.universityBudgetCost",
+      "text": "Budżet {0} do 100% (teraz {1}%, około +{2}/mies.)"
+    },
+    {
+      "key": "cityadvisor.health.fix.funding",
+      "text": "Podnieś finansowanie zdrowia do 100% (teraz {0}%, panel budżetu): około +{1}/mies. Pomaga {2} zagrożonym domom blisko otwartych szpitali."
+    },
+    {
       "key": "cityadvisor.crime.step.switchOnPolice",
       "text": "Włącz {0} wyłączonych komisariatów w pobliżu (przycisk zasilania w inspektorze): około +{1}/mies."
     },

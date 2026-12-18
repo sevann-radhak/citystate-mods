@@ -2801,6 +2801,26 @@
       "text": "Stadsfinanciering van de politie naar 100% (nu {0}%, budgetpaneel, ongeveer +{1}/maand)"
     },
     {
+      "key": "cityadvisor.crime.step.educationFunding",
+      "text": "Stadsfinanciering van onderwijs naar 100% (nu {0}%, budgetpaneel)"
+    },
+    {
+      "key": "cityadvisor.crime.step.educationFundingCost",
+      "text": "Stadsfinanciering van onderwijs naar 100% (nu {0}%, budgetpaneel, ongeveer +{1}/maand)"
+    },
+    {
+      "key": "cityadvisor.crime.step.universityBudget",
+      "text": "Budget van {0} naar 100% (nu {1}%)"
+    },
+    {
+      "key": "cityadvisor.crime.step.universityBudgetCost",
+      "text": "Budget van {0} naar 100% (nu {1}%, ongeveer +{2}/maand)"
+    },
+    {
+      "key": "cityadvisor.health.fix.funding",
+      "text": "Verhoog de stadsfinanciering van zorg naar 100% (nu {0}%, budgetpaneel): ongeveer +{1}/maand. Het helpt {2} huizen in gevaar bij open ziekenhuizen."
+    },
+    {
       "key": "cityadvisor.crime.step.switchOnPolice",
       "text": "Zet de {0} politiebureaus in de buurt aan die uit staan (aan-knop in de inspector): ongeveer +{1}/maand"
     },

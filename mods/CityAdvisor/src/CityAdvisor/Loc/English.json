@@ -2797,6 +2797,26 @@
       "text": "City funding for the police to 100% (now {0}%, budget panel, about +{1}/month)"
     },
     {
+      "key": "cityadvisor.crime.step.educationFunding",
+      "text": "City funding for education to 100% (now {0}%, budget panel)"
+    },
+    {
+      "key": "cityadvisor.crime.step.educationFundingCost",
+      "text": "City funding for education to 100% (now {0}%, budget panel, about +{1}/month)"
+    },
+    {
+      "key": "cityadvisor.crime.step.universityBudget",
+      "text": "Budget of {0} to 100% (now {1}%)"
+    },
+    {
+      "key": "cityadvisor.crime.step.universityBudgetCost",
+      "text": "Budget of {0} to 100% (now {1}%, about +{2}/month)"
+    },
+    {
+      "key": "cityadvisor.health.fix.funding",
+      "text": "Raise the city funding for health to 100% (now {0}%, budget panel): about +{1}/month. It helps {2} homes at risk near open hospitals."
+    },
+    {
       "key": "cityadvisor.crime.step.switchOnPolice",
       "text": "Switch on the {0} police stations that are off near here (power button in the inspector): about +{1}/month"
     },

@@ -45,6 +45,8 @@ namespace CityAdvisor.src.Core.Localization
                 CrimeAction.NewPolice => Prefix + "step.newPolice",
                 CrimeAction.SwitchOnPolice => Prefix + "step.switchOnPolice",
                 CrimeAction.PoliceFunding => Prefix + "step.policeFunding",
+                CrimeAction.EducationFunding => Prefix + "step.educationFunding",
+                CrimeAction.UniversityBudget => Prefix + "step.universityBudget",
                 _ => Prefix + "step.middleClass",
             };
         }
@@ -57,6 +59,8 @@ namespace CityAdvisor.src.Core.Localization
                 CrimeAction.SchoolBudget => Prefix + "step.schoolBudgetCost",
                 CrimeAction.PoliceBudget => Prefix + "step.policeBudgetCost",
                 CrimeAction.PoliceFunding => Prefix + "step.policeFundingCost",
+                CrimeAction.EducationFunding => Prefix + "step.educationFundingCost",
+                CrimeAction.UniversityBudget => Prefix + "step.universityBudgetCost",
                 _ => Step(action),
             };
         }
@@ -67,7 +71,8 @@ namespace CityAdvisor.src.Core.Localization
             return first switch
             {
                 CrimeAction.Wait => WhyNewHomes,
-                CrimeAction.SchoolRoom or CrimeAction.SchoolBudget or CrimeAction.NewElementary or CrimeAction.NewHighSchool => WhySchools,
+                CrimeAction.SchoolRoom or CrimeAction.SchoolBudget or CrimeAction.NewElementary or CrimeAction.NewHighSchool
+                    or CrimeAction.EducationFunding or CrimeAction.UniversityBudget => WhySchools,
                 CrimeAction.PoliceBudget or CrimeAction.PoliceRoom or CrimeAction.NewPolice or CrimeAction.SwitchOnPolice or CrimeAction.PoliceFunding => WhyPolice,
                 CrimeAction.MiddleClass => WhyLowClass,
                 _ => WhyDense,

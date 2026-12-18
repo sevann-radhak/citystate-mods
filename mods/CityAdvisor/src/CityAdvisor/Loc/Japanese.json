@@ -2801,6 +2801,26 @@
       "text": "警察への市の資金を100%に(現在{0}%、予算パネル、月約+{1})"
     },
     {
+      "key": "cityadvisor.crime.step.educationFunding",
+      "text": "教育への市の資金を100%に(現在{0}%、予算パネル)"
+    },
+    {
+      "key": "cityadvisor.crime.step.educationFundingCost",
+      "text": "教育への市の資金を100%に(現在{0}%、予算パネル、月約+{1})"
+    },
+    {
+      "key": "cityadvisor.crime.step.universityBudget",
+      "text": "{0}の予算を100%に(現在{1}%)"
+    },
+    {
+      "key": "cityadvisor.crime.step.universityBudgetCost",
+      "text": "{0}の予算を100%に(現在{1}%、月約+{2})"
+    },
+    {
+      "key": "cityadvisor.health.fix.funding",
+      "text": "保健への市の資金を100%に上げてください(現在{0}%、予算パネル): 月約+{1}。開いている病院の近くのリスクのある住宅{2}件を助けます。"
+    },
+    {
       "key": "cityadvisor.crime.step.switchOnPolice",
       "text": "近くの停止中の警察署{0}棟をオンにしてください(インスペクターの電源ボタン): 月約+{1}"
     },

@@ -109,13 +109,72 @@ namespace CityAdvisor.Tests
             Assert.Equal(CrimeAction.PoliceFunding, order[0].Action);
         }
 
+        private static CrimeInput SchoolLot(float funding, float uniBudget) => Lot(100f) with
+        {
+            PoliceQuality = 100f, Education = 20f, EducationTarget = 20f,
+            Elementary = new SchoolLink(3, 40f, 0.8f, 90f, 60f, 100f, 100f, funding),
+            HighSchool = new SchoolLink(4, 40f, 0.8f, 90f, 60f, 100f, 100f, funding),
+            University = new SchoolLink(5, 30f, 0.8f, 90f, 60f, 100f, uniBudget, 100f),
+        };
+
+        [Fact]
+        public void LowEducationFundingGivesARaiseStep()
+        {
+            CrimeZone zone = CrimeOutlook.Evaluate(new[] { SchoolLot(50f, 100f) }, Classes()).Zones[0];
+            CrimeStep fund = zone.Steps.Single(s => s.Action == CrimeAction.EducationFunding);
+            Assert.Equal(50, fund.Args[0]);
+            Assert.True(fund.Cut > 0f);
+            Assert.DoesNotContain(CrimeOutlook.Evaluate(new[] { SchoolLot(100f, 100f) }, Classes()).Zones[0].Steps, s => s.Action == CrimeAction.EducationFunding);
+        }
+
+        [Fact]
+        public void AUniversityWithALowBudgetGivesARaiseStep()
+        {
+            CrimeZone zone = CrimeOutlook.Evaluate(new[] { SchoolLot(100f, 40f) }, Classes()).Zones[0];
+            CrimeStep uni = zone.Steps.Single(s => s.Action == CrimeAction.UniversityBudget);
+            Assert.Equal(5, uni.TargetLot);
+            Assert.Equal(40, uni.Args[0]);
+            Assert.True(uni.Cut > 0f);
+        }
+
+        [Fact]
+        public void EducationFundingCostsTheSchoolsAndTheUniversities()
+        {
+            BuildingSnapshot School(int lot, CoverageService service) => new()
+            {
+                LotIndex = lot, Category = Category.Education, Service = service, IsBuilt = true, IsOpen = true,
+                Users = 10f, Capacity = 100f, FundingPercent = 50f, MonthlyCost = 500f,
+            };
+            CitySnapshot city = City(100f, School(1, CoverageService.Elementary), School(2, CoverageService.HighSchool), School(3, CoverageService.University));
+            Assert.Equal(1_500f, ServicesAdvisor.EducationFundingRaise(city), 1);
+        }
+
+        [Fact]
+        public void HealthFundingCountsTheHomesNearOpenHospitals()
+        {
+            var hospital = new BuildingSnapshot
+            {
+                LotIndex = 12, Category = Category.Health, Service = CoverageService.Hospital, IsBuilt = true, IsOpen = true,
+                Users = 10f, Capacity = 100f, Workers = 10f, Jobs = 10f, FundingPercent = 50f, MonthlyCost = 800f,
+            };
+            CitySnapshot city = City(100f, hospital);
+            var near = new HomeAtRisk(new HomeHealthInput { LotIndex = 1, X = 100f, Z = 0f, Residents = 4 }, Severity.Warning, default);
+            var far = new HomeAtRisk(new HomeHealthInput { LotIndex = 2, X = 5_000f, Z = 0f, Residents = 4 }, Severity.Warning, default);
+            (int homes, int funding, float monthly) = ServicesAdvisor.HealthFunding(city, new[] { near, far }).Value;
+            Assert.Equal(1, homes);
+            Assert.Equal(50, funding);
+            Assert.Equal(800f, monthly, 1);
+            Assert.Null(ServicesAdvisor.HealthFunding(city, new[] { far }));
+        }
+
         [Fact]
         public void BudgetTextsExistInEnglishAndSpanish()
         {
             Dictionary<string, string> en = LocFiles.Load("English.json");
             Dictionary<string, string> es = LocFiles.Load("Spanish.json");
             foreach (string key in new[] { TextKeys.BudgetLowerTitle, TextKeys.BudgetLowerCause, TextKeys.BudgetLowerFix,
-                CrimeKeys.Step(CrimeAction.PoliceFunding), CrimeKeys.StepWithCost(CrimeAction.PoliceFunding) })
+                CrimeKeys.Step(CrimeAction.PoliceFunding), CrimeKeys.StepWithCost(CrimeAction.PoliceFunding),
+                CrimeKeys.Step(CrimeAction.EducationFunding), CrimeKeys.StepWithCost(CrimeAction.UniversityBudget), TextKeys.HealthFixFunding })
             {
                 Assert.True(en.ContainsKey(key), key);
                 Assert.True(es.ContainsKey(key), key);

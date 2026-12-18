@@ -136,6 +136,10 @@ namespace CityAdvisor.src.Core.Outcomes
         /// penalty), less what the places in use take (100 less the utilization), times the budget and the funding. For a police
         /// station the base is 100.
         /// </summary>
+        /// <summary>The game's utilization (LotUtils.GetServiceUtilization): clamp(200 - 100 x users / capacity, 0, 100). Up to full: 100; at twice full: 0.</summary>
+        public static float Utilization(float users, float capacity) =>
+            capacity <= 0f || users <= 0f ? 100f : Math.Max(0f, Math.Min(100f, 200f - (100f * users / capacity)));
+
         public static float SchoolQuality(float baseScore, float utilization, float budget, float funding)
         {
             return Math.Max(0f, baseScore - (100f - utilization)) * budget / 100f * funding / 100f;
@@ -179,6 +183,12 @@ namespace CityAdvisor.src.Core.Outcomes
 
         /// <summary>1.3.0: the city funding of the police (budget panel) is below 100 %. Args: the funding now.</summary>
         PoliceFunding,
+
+        /// <summary>1.3.0: the city funding of education (budget panel) is below 100 % for the schools of the homes. Args: the funding now.</summary>
+        EducationFunding,
+
+        /// <summary>1.3.0: the university of the homes has a budget below 100 % (20 % of the education target). Args: its budget.</summary>
+        UniversityBudget,
     }
 
     /// <summary>A built police station that is switched off (1.3.0): where it is and its places.</summary>
@@ -347,12 +357,14 @@ namespace CityAdvisor.src.Core.Outcomes
             public readonly Dictionary<int, float> SwitchedOn = new();
             public bool Middle;
             public bool FundPolice;
+            public bool FundSchools;
+            public readonly HashSet<int> UniversityBudget = new();
 
-            public bool ChangesSchools => SchoolRoom.Count > 0 || SchoolBudget.Count > 0 || NewElementary || NewHighSchool;
+            public bool ChangesSchools => SchoolRoom.Count > 0 || SchoolBudget.Count > 0 || NewElementary || NewHighSchool || FundSchools || UniversityBudget.Count > 0;
 
             public Scenario Copy()
             {
-                Scenario c = new() { Educate = Educate, NewElementary = NewElementary, NewHighSchool = NewHighSchool, NewPolice = NewPolice, NewPoliceQuality = NewPoliceQuality, Middle = Middle, FundPolice = FundPolice };
+                Scenario c = new() { Educate = Educate, NewElementary = NewElementary, NewHighSchool = NewHighSchool, NewPolice = NewPolice, NewPoliceQuality = NewPoliceQuality, Middle = Middle, FundPolice = FundPolice, FundSchools = FundSchools };
                 c.NewPoliceLots.UnionWith(NewPoliceLots);
                 foreach (KeyValuePair<int, float> p in SwitchedOn)
                 {
@@ -362,6 +374,7 @@ namespace CityAdvisor.src.Core.Outcomes
                 c.SchoolBudget.UnionWith(SchoolBudget);
                 c.PoliceBudget.UnionWith(PoliceBudget);
                 c.PoliceRoom.UnionWith(PoliceRoom);
+                c.UniversityBudget.UnionWith(UniversityBudget);
                 return c;
             }
         }
@@ -396,7 +409,20 @@ namespace CityAdvisor.src.Core.Outcomes
 
             float old = CrimeMath.SchoolQuality(link.Base, link.Utilization, link.Budget, link.Funding);
             float now = CrimeMath.SchoolQuality(link.Base, s.SchoolRoom.Contains(link.Lot) ? 100f : link.Utilization,
-                s.SchoolBudget.Contains(link.Lot) ? 100f : link.Budget, link.Funding);
+                s.SchoolBudget.Contains(link.Lot) ? 100f : link.Budget, s.FundSchools ? 100f : link.Funding);
+            return link with { Quality = Math.Max(0f, Math.Min(100f, link.Quality + (now - old))) };
+        }
+
+        /// <summary>The university under a scenario (1.3.0): its budget and the education funding to 100 %.</summary>
+        private static SchoolLink AdjustUniversity(SchoolLink link, Scenario s)
+        {
+            if (link.Lot < 0 || link.Base <= 0f)
+            {
+                return link;
+            }
+            float old = CrimeMath.SchoolQuality(link.Base, link.Utilization, link.Budget, link.Funding);
+            float now = CrimeMath.SchoolQuality(link.Base, link.Utilization, s.UniversityBudget.Contains(link.Lot) ? 100f : link.Budget,
+                s.FundSchools ? 100f : link.Funding);
             return link with { Quality = Math.Max(0f, Math.Min(100f, link.Quality + (now - old))) };
         }
 
@@ -409,7 +435,7 @@ namespace CityAdvisor.src.Core.Outcomes
                 float target = l.EducationTarget;
                 if (s.ChangesSchools)
                 {
-                    target += CrimeMath.EducationTarget(Adjust(l.Elementary, s, true, ctx.Elementary), Adjust(l.HighSchool, s, false, ctx.HighSchool), l.University)
+                    target += CrimeMath.EducationTarget(Adjust(l.Elementary, s, true, ctx.Elementary), Adjust(l.HighSchool, s, false, ctx.HighSchool), AdjustUniversity(l.University, s))
                         - CrimeMath.EducationTarget(l.Elementary, l.HighSchool, l.University);
                 }
                 education = Math.Max(education, target);
@@ -547,6 +573,32 @@ namespace CityAdvisor.src.Core.Outcomes
                     }
                 }
                 IEnumerable<SchoolLink> top6 = schools.Values.OrderByDescending(s => people[s.Lot]).Take(6).ToList();
+
+                // 1.3.0: the universities of the homes around (their budget) and the education funding (one value for the group).
+                Dictionary<int, SchoolLink> universities = new();
+                List<SchoolLink> allLinks = new();
+                foreach ((CrimeInput lot, float _) in near)
+                {
+                    if (lot.IsHome)
+                    {
+                        if (lot.University.Lot >= 0)
+                        {
+                            universities[lot.University.Lot] = lot.University;
+                        }
+                        allLinks.Add(lot.Elementary);
+                        allLinks.Add(lot.HighSchool);
+                        allLinks.Add(lot.University);
+                    }
+                }
+                BestOf(CrimeAction.UniversityBudget, universities.Values.Where(u => u.Base > 0f && u.Budget < 100f).Select(u => (u.Lot, Rounding.Whole(u.Budget))),
+                    (s, lot) => s.UniversityBudget.Add(lot));
+                List<SchoolLink> underfundedSchools = allLinks.Where(k => k.Lot >= 0 && k.Base > 0f && k.Funding < 100f).ToList();
+                if (underfundedSchools.Count > 0)
+                {
+                    Scenario s = waited.Copy();
+                    s.FundSchools = true;
+                    Add(CrimeAction.EducationFunding, CutOf(s), -1, Rounding.Whole(underfundedSchools.Min(k => k.Funding)));
+                }
                 BestOf(CrimeAction.SchoolRoom, top6.Where(s => s.Base > 0f && s.Utilization < 100f).Select(s => (s.Lot, Rounding.Whole(s.Usage * 100f))),
                     (s, lot) => s.SchoolRoom.Add(lot));
                 BestOf(CrimeAction.SchoolBudget, top6.Where(s => s.Base > 0f && s.Budget < 100f).Select(s => (s.Lot, Rounding.Whole(s.Budget))),
@@ -665,6 +717,8 @@ namespace CityAdvisor.src.Core.Outcomes
                         case CrimeAction.NewPolice: all.NewPolice = true; all.NewPoliceLots.UnionWith(newPoliceLots); all.NewPoliceQuality = newPoliceQuality; break;
                         case CrimeAction.MiddleClass: all.Middle = true; break;
                         case CrimeAction.PoliceFunding: all.FundPolice = true; break;
+                        case CrimeAction.EducationFunding: all.FundSchools = true; break;
+                        case CrimeAction.UniversityBudget: all.UniversityBudget.Add(step.TargetLot); break;
                         case CrimeAction.SwitchOnPolice:
                             foreach (KeyValuePair<int, float> p in switchedOn)
                             {
@@ -708,7 +762,7 @@ namespace CityAdvisor.src.Core.Outcomes
 
             HashSet<int> lots = new(best.Select(l => l.LotIndex));
             float users = Math.Max(0, bestPeople);
-            float utilization = capacity <= 0f || users <= 0f ? 100f : Math.Min(100f, capacity / users * 100f);
+            float utilization = CrimeMath.Utilization(users, capacity);
             return (lots, CrimeMath.SchoolQuality(100f, utilization, 100f, 100f));
         }
 
@@ -738,7 +792,7 @@ namespace CityAdvisor.src.Core.Outcomes
                 }
                 List<CrimeInput> served = without.Where(In).ToList();
                 float users = served.Sum(l => l.Occupants);
-                float utilization = st.Capacity <= 0f || users <= 0f ? 100f : Math.Min(100f, st.Capacity / users * 100f);
+                float utilization = CrimeMath.Utilization(users, st.Capacity);
                 float quality = CrimeMath.SchoolQuality(100f, utilization, 100f, 100f);
                 served = served.Where(l => l.PoliceLot < 0 || l.PoliceQuality < quality).ToList();
                 if (served.Count == 0)
