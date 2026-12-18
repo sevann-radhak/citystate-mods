@@ -2846,7 +2846,7 @@
     },
     {
       "key": "cityadvisor.health.fix.switchOnThenBuild",
-      "text": "Primero enciende los hospitales apagados cerca de estas viviendas. Para las viviendas lejos de ellos, construye un hospital (botón Plan)."
+      "text": "Para las viviendas lejos de los hospitales apagados, construye un hospital (botón Plan)."
     },
     {
       "key": "cityadvisor.crime.step.switchOnPolice",
@@ -2858,7 +2858,7 @@
     },
     {
       "key": "cityadvisor.crime.step.switchOnPoliceOneMore",
-      "text": "Enciende primero {0} (botón de encendido en el inspector): unos +{1}/mes. Después las otras {2} apagadas cerca, de una en una mientras el balance siga positivo"
+      "text": "Enciende primero {0} (botón de encendido en el inspector): unos +{1}/mes → un {3}% menos de crimen. Después las otras {2} apagadas cerca, de una en una mientras el balance siga positivo"
     },
     {
       "key": "cityadvisor.switchOn.more",

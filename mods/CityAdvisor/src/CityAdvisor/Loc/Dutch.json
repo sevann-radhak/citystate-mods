@@ -2850,7 +2850,7 @@
     },
     {
       "key": "cityadvisor.health.fix.switchOnThenBuild",
-      "text": "Zet eerst de uitgeschakelde ziekenhuizen bij deze woningen aan. Bouw voor de woningen ver ervandaan een ziekenhuis (knop Plan)."
+      "text": "Voor de woningen ver van de uitgeschakelde ziekenhuizen: bouw een ziekenhuis (knop Plan)."
     },
     {
       "key": "cityadvisor.crime.step.switchOnPolice",
@@ -2862,7 +2862,7 @@
     },
     {
       "key": "cityadvisor.crime.step.switchOnPoliceOneMore",
-      "text": "Zet eerst {0} aan (aan-knop in de inspector): ongeveer +{1}/maand. Daarna de andere {2} uitgeschakelde hier in de buurt, één voor één zolang het saldo positief blijft"
+      "text": "Zet eerst {0} aan (aan-knop in de inspector): ongeveer +{1}/maand → ongeveer {3}% minder criminaliteit. Daarna de andere {2} uitgeschakelde hier in de buurt, één voor één zolang het saldo positief blijft"
     },
     {
       "key": "cityadvisor.switchOn.more",

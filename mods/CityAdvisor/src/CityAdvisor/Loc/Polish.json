@@ -2850,7 +2850,7 @@
     },
     {
       "key": "cityadvisor.health.fix.switchOnThenBuild",
-      "text": "Najpierw włącz wyłączone szpitale blisko tych domów. Dla domów daleko od nich zbuduj szpital (przycisk Plan)."
+      "text": "Dla domów daleko od wyłączonych szpitali zbuduj szpital (przycisk Plan)."
     },
     {
       "key": "cityadvisor.crime.step.switchOnPolice",
@@ -2862,7 +2862,7 @@
     },
     {
       "key": "cityadvisor.crime.step.switchOnPoliceOneMore",
-      "text": "Najpierw włącz {0} (przycisk zasilania w inspektorze): około +{1}/mies. Potem pozostałe {2} wyłączone w pobliżu, po jednym, dopóki bilans jest dodatni"
+      "text": "Najpierw włącz {0} (przycisk zasilania w inspektorze): około +{1}/mies. → około {3}% mniej przestępczości Potem pozostałe {2} wyłączone w pobliżu, po jednym, dopóki bilans jest dodatni"
     },
     {
       "key": "cityadvisor.switchOn.more",

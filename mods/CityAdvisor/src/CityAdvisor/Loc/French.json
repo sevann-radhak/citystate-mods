@@ -2850,7 +2850,7 @@
     },
     {
       "key": "cityadvisor.health.fix.switchOnThenBuild",
-      "text": "Allumez d'abord les hôpitaux éteints près de ces logements. Pour les logements éloignés, construisez un hôpital (bouton Plan)."
+      "text": "Pour les logements loin des hôpitaux éteints, construisez un hôpital (bouton Plan)."
     },
     {
       "key": "cityadvisor.crime.step.switchOnPolice",
@@ -2862,7 +2862,7 @@
     },
     {
       "key": "cityadvisor.crime.step.switchOnPoliceOneMore",
-      "text": "Allumez d'abord {0} (bouton d'alimentation dans l'inspecteur) : environ +{1}/mois. Puis les {2} autres éteints près d'ici, un par un tant que le solde reste positif"
+      "text": "Allumez d'abord {0} (bouton d'alimentation dans l'inspecteur) : environ +{1}/mois → environ {3}% de criminalité en moins. Puis les {2} autres éteints près d'ici, un par un tant que le solde reste positif"
     },
     {
       "key": "cityadvisor.switchOn.more",

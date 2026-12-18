@@ -2850,7 +2850,7 @@
     },
     {
       "key": "cityadvisor.health.fix.switchOnThenBuild",
-      "text": "Prima accendi gli ospedali spenti vicino a queste case. Per le case lontane, costruisci un ospedale (pulsante Piano)."
+      "text": "Per le abitazioni lontane dagli ospedali spenti, costruisci un ospedale (pulsante Piano)."
     },
     {
       "key": "cityadvisor.crime.step.switchOnPolice",
@@ -2862,7 +2862,7 @@
     },
     {
       "key": "cityadvisor.crime.step.switchOnPoliceOneMore",
-      "text": "Accendi prima {0} (pulsante di accensione nell'ispettore): circa +{1}/mese. Poi le altre {2} spente qui vicino, una alla volta finché il bilancio resta positivo"
+      "text": "Accendi prima {0} (pulsante di accensione nell'ispettore): circa +{1}/mese → circa il {3}% di criminalità in meno. Poi le altre {2} spente qui vicino, una alla volta finché il bilancio resta positivo"
     },
     {
       "key": "cityadvisor.switchOn.more",

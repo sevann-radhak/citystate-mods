@@ -663,7 +663,8 @@ namespace CityAdvisor.src.Core.Outcomes
                     if (stationLots.Length > 1)
                     {
                         // One at a time (1.3.0): the station with the most cut for each job (the cost grows with the jobs) first.
-                        var one = stationLots
+                        // Owner's choice (1.3.0): the most cut per ₼ first; but when another station cuts almost double (1.8x or more), that one goes first.
+                        var options = stationLots
                             .Select(lot => ctx.OffStations.First(o => o.Lot == lot))
                             .Select(st =>
                             {
@@ -676,7 +677,9 @@ namespace CityAdvisor.src.Core.Outcomes
                             })
                             .OrderByDescending(x => x.Cut / Math.Max(1f, x.Jobs))
                             .ThenByDescending(x => x.Cut)
-                            .First();
+                            .ToList();
+                        int strong = options.FindIndex(x => x.Cut > options[0].Cut && x.Cut >= 1.8f * options[0].Cut);
+                        var one = options[strong >= 0 ? strong : 0];
                         trace.Append(", best " + one.Lot + " cut " + (one.Cut * 100f).ToString("0", System.Globalization.CultureInfo.InvariantCulture) + "%");
                         Add(CrimeAction.SwitchOnPolice, one.Cut, one.Lot, 1, new[] { one.Lot }, stationLots.Length - 1);
                     }

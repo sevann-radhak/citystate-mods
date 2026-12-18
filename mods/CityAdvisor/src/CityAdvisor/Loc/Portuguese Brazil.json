@@ -2850,7 +2850,7 @@
     },
     {
       "key": "cityadvisor.health.fix.switchOnThenBuild",
-      "text": "Primeiro ligue os hospitais desligados perto destas casas. Para as casas longe deles, construa um hospital (botão Plano)."
+      "text": "Para as moradias longe dos hospitais desligados, construa um hospital (botão Plano)."
     },
     {
       "key": "cityadvisor.crime.step.switchOnPolice",
@@ -2862,7 +2862,7 @@
     },
     {
       "key": "cityadvisor.crime.step.switchOnPoliceOneMore",
-      "text": "Ligue primeiro {0} (botão de energia no inspetor): cerca de +{1}/mês. Depois as outras {2} desligadas aqui perto, uma de cada vez enquanto o saldo continuar positivo"
+      "text": "Ligue primeiro {0} (botão de energia no inspetor): cerca de +{1}/mês → cerca de {3}% menos crime. Depois as outras {2} desligadas aqui perto, uma de cada vez enquanto o saldo continuar positivo"
     },
     {
       "key": "cityadvisor.switchOn.more",

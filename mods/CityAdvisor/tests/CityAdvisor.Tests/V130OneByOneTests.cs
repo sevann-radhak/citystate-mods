@@ -154,5 +154,36 @@ namespace CityAdvisor.Tests
             Assert.Equal(new[] { 51 }, (int[])step.Args[1]);
             Assert.Equal(2, step.Args[2]);             // the other two come after it
         }
+
+        [Fact]
+        public void AStationThatCutsAlmostDoubleGoesFirst()
+        {
+            var classes = new CrimeClasses(new Dictionary<int, float> { [0] = 0.3f, [1] = 0.6f }, 0, 1);
+            CrimeInput[] lots = Enumerable.Range(1, 20).Select(i => new CrimeInput
+            {
+                LotIndex = i, X = i * 10f, Z = 0f, Radius = 32f, Occupants = 100, IsHome = true, Resilience = 0.3f,
+                Education = 60f, EducationTarget = 60f, PoliceLot = -1, Security = 10f,
+                Elementary = new SchoolLink(3, 90f, 0.8f, 90f), HighSchool = new SchoolLink(4, 90f, 0.8f, 90f),
+            }).ToArray();
+            // Small station: few places (serves few lots), 10 jobs: best cut per job. Big one cuts almost double or more: it goes first.
+            OffStation[] stations = { new(50, 0f, 0f, 150f, 10f), new(51, 100f, 0f, 3_000f, 18f) };
+            CrimeZone zone = CrimeOutlook.Evaluate(lots, classes, 3_000f, stations).Zones[0];
+
+            CrimeStep step = zone.Steps.Single(s => s.Action == CrimeAction.SwitchOnPolice);
+            Assert.Equal(51, step.TargetLot);
+        }
+
+        [Fact]
+        public void ThePoliceCutIsRightAfterTheFirstStationInEveryLanguage()
+        {
+            foreach (string file in LocFiles.AllFiles())
+            {
+                string text = LocFiles.Load(file)[CrimeKeys.StepSwitchOnPoliceOneMore];
+                Assert.Contains("{3}", text);
+                Assert.True(text.IndexOf("{3}", System.StringComparison.Ordinal) < text.IndexOf("{2}", System.StringComparison.Ordinal), file);
+            }
+            string english = LocFiles.Load("English.json")[TextKeys.HealthFixSwitchOnThenBuild];
+            Assert.DoesNotContain("Switch on", english);
+        }
     }
 }

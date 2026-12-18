@@ -2850,7 +2850,7 @@
     },
     {
       "key": "cityadvisor.health.fix.switchOnThenBuild",
-      "text": "Schalte zuerst die ausgeschalteten Krankenhäuser nahe diesen Wohnungen ein. Für die Wohnungen weit davon baue ein Krankenhaus (Plan-Taste)."
+      "text": "Für die Wohnungen weit weg von den ausgeschalteten Krankenhäusern: baue ein Krankenhaus (Plan-Taste)."
     },
     {
       "key": "cityadvisor.crime.step.switchOnPolice",
@@ -2862,7 +2862,7 @@
     },
     {
       "key": "cityadvisor.crime.step.switchOnPoliceOneMore",
-      "text": "Schalte zuerst {0} ein (Ein-Taste im Inspektor): etwa +{1}/Monat. Danach die anderen {2} ausgeschalteten in der Nähe, einzeln, solange die Bilanz positiv bleibt"
+      "text": "Schalte zuerst {0} ein (Ein-Taste im Inspektor): etwa +{1}/Monat → etwa {3}% weniger Kriminalität. Danach die anderen {2} ausgeschalteten in der Nähe, einzeln, solange die Bilanz positiv bleibt"
     },
     {
       "key": "cityadvisor.switchOn.more",

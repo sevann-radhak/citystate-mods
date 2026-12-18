@@ -2850,7 +2850,7 @@
     },
     {
       "key": "cityadvisor.health.fix.switchOnThenBuild",
-      "text": "먼저 이 주택 근처에 꺼져 있는 병원을 켜세요. 멀리 있는 주택에는 병원을 지으세요 (계획 버튼)."
+      "text": "꺼져 있는 병원에서 먼 주택에는 병원을 지으세요 (계획 버튼)."
     },
     {
       "key": "cityadvisor.crime.step.switchOnPolice",
@@ -2862,7 +2862,7 @@
     },
     {
       "key": "cityadvisor.crime.step.switchOnPoliceOneMore",
-      "text": "먼저 {0}을(를) 켜세요 (인스펙터의 전원 버튼): 월 약 +{1}. 그다음 근처에 꺼져 있는 나머지 {2}곳을 수지가 흑자인 동안 하나씩"
+      "text": "먼저 {0}을(를) 켜세요 (인스펙터의 전원 버튼): 월 약 +{1} → 범죄 약 {3}% 감소. 그다음 근처에 꺼져 있는 나머지 {2}곳을 수지가 흑자인 동안 하나씩"
     },
     {
       "key": "cityadvisor.switchOn.more",

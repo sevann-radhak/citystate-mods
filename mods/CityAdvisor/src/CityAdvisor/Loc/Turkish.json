@@ -2850,7 +2850,7 @@
     },
     {
       "key": "cityadvisor.health.fix.switchOnThenBuild",
-      "text": "Önce bu evlere yakın kapalı hastaneleri aç. Onlara uzak evler için bir hastane inşa et (Plan düğmesi)."
+      "text": "Kapalı hastanelerden uzak konutlar için bir hastane inşa et (Plan düğmesi)."
     },
     {
       "key": "cityadvisor.crime.step.switchOnPolice",
@@ -2862,7 +2862,7 @@
     },
     {
       "key": "cityadvisor.crime.step.switchOnPoliceOneMore",
-      "text": "Önce {0} binasını aç (denetleyicideki güç düğmesi): ayda yaklaşık +{1}. Sonra yakındaki diğer {2} kapalı karakolu, bakiye pozitif kaldıkça tek tek aç"
+      "text": "Önce {0} binasını aç (denetleyicideki güç düğmesi): ayda yaklaşık +{1} → yaklaşık %{3} daha az suç. Sonra yakındaki diğer {2} kapalı karakolu, bakiye pozitif kaldıkça tek tek aç"
     },
     {
       "key": "cityadvisor.switchOn.more",

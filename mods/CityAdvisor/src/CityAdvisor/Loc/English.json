@@ -2846,7 +2846,7 @@
     },
     {
       "key": "cityadvisor.health.fix.switchOnThenBuild",
-      "text": "Switch on the hospitals that are off near these homes first. For the homes far from them, build a hospital (Plan button)."
+      "text": "Build a hospital for the homes far from the hospitals that are off (Plan button)."
     },
     {
       "key": "cityadvisor.crime.step.switchOnPolice",
@@ -2858,7 +2858,7 @@
     },
     {
       "key": "cityadvisor.crime.step.switchOnPoliceOneMore",
-      "text": "Switch on {0} first (power button in the inspector): about +{1}/month. Then the other {2} that are off near here, one at a time while the balance stays positive"
+      "text": "Switch on {0} first (power button in the inspector): about +{1}/month → about {3}% less crime. Then the other {2} that are off near here, one at a time while the balance stays positive"
     },
     {
       "key": "cityadvisor.switchOn.more",

@@ -2850,7 +2850,7 @@
     },
     {
       "key": "cityadvisor.health.fix.switchOnThenBuild",
-      "text": "先开启这些住宅附近已关闭的医院。离它们较远的住宅, 请建造医院 (计划按钮)。"
+      "text": "对于远离已关闭医院的住宅, 请建造一座医院 (规划按钮)。"
     },
     {
       "key": "cityadvisor.crime.step.switchOnPolice",
@@ -2862,7 +2862,7 @@
     },
     {
       "key": "cityadvisor.crime.step.switchOnPoliceOneMore",
-      "text": "先开启 {0} (检查器中的电源按钮): 每月约 +{1}。然后在收支保持为正时, 逐一开启附近其余 {2} 座已关闭的警察局"
+      "text": "先开启 {0} (检查器中的电源按钮): 每月约 +{1} → 犯罪约减少 {3}%。然后在收支保持为正时, 逐一开启附近其余 {2} 座已关闭的警察局"
     },
     {
       "key": "cityadvisor.switchOn.more",

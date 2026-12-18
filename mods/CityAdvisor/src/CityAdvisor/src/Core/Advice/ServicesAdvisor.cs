@@ -519,7 +519,10 @@ namespace CityAdvisor.src.Core.Advising
                 }
 
                 steps = OrderByValue(steps, s => CrimeStepCost(s, city, plan), s => ServiceOf(s.Action) != null && plan?.Payment?.Verdict == PayVerdict.CannotPay);
-                List<StepLine> lines = steps.Select(s => new StepLine(CrimeStepText(s, city), new TextRef(CrimeKeys.Cut, Rounding.Whole(s.Cut * 100f)))).ToList();
+                // 1.3.0: "first this station, then the others" has its % inside, after the first station: the % is for that one only.
+                List<StepLine> lines = steps.Select(s => CrimeStepText(s, city) is TextRef text && text.Key == CrimeKeys.StepSwitchOnPoliceOneMore
+                    ? new StepLine(text)
+                    : new StepLine(CrimeStepText(s, city), new TextRef(CrimeKeys.Cut, Rounding.Whole(s.Cut * 100f)))).ToList();
                 if (lines.Count == 0)
                 {
                     lines.Add(new StepLine(new TextRef(CrimeKeys.StepNone)));
@@ -690,7 +693,7 @@ namespace CityAdvisor.src.Core.Advising
                 {
                     int others = step.Args.Count > 2 && step.Args[2] is int o ? o : 0;
                     return others > 0
-                        ? new TextRef(CrimeKeys.StepSwitchOnPoliceOneMore, station, new MoneyArg(SwitchOnMonthly(step, city)), others)
+                        ? new TextRef(CrimeKeys.StepSwitchOnPoliceOneMore, station, new MoneyArg(SwitchOnMonthly(step, city)), others, Rounding.Whole(step.Cut * 100f))
                         : new TextRef(CrimeKeys.StepSwitchOnPoliceOne, station, new MoneyArg(SwitchOnMonthly(step, city)));
                 }
                 return new TextRef(CrimeKeys.Step(step.Action), step.Args[0], new MoneyArg(SwitchOnMonthly(step, city)));

@@ -2850,7 +2850,7 @@
     },
     {
       "key": "cityadvisor.health.fix.switchOnThenBuild",
-      "text": "まず、これらの住宅の近くで停止中の病院を稼働させてください。遠い住宅には病院を建設してください (計画ボタン)。"
+      "text": "停止中の病院から遠い住宅には、病院を建設してください (プランボタン)。"
     },
     {
       "key": "cityadvisor.crime.step.switchOnPolice",
@@ -2862,7 +2862,7 @@
     },
     {
       "key": "cityadvisor.crime.step.switchOnPoliceOneMore",
-      "text": "まず {0} を稼働させてください (インスペクターの電源ボタン): 月約 +{1}。その後、近くで停止中の残り {2} か所を、収支がプラスのうちに 1 か所ずつ"
+      "text": "まず {0} を稼働させてください (インスペクターの電源ボタン): 月約 +{1} → 犯罪が約{3}%減。その後、近くで停止中の残り {2} か所を、収支がプラスのうちに 1 か所ずつ"
     },
     {
       "key": "cityadvisor.switchOn.more",
