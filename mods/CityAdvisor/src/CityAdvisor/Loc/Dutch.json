@@ -2825,6 +2825,10 @@
       "text": "Verhoog de stadsfinanciering van zorg naar 100% (nu {0}%, budgetpaneel): ongeveer +{1}/maand. Het helpt {2} huizen in gevaar bij open ziekenhuizen."
     },
     {
+      "key": "cityadvisor.health.fix.switchOnFirst",
+      "text": "Zet eerst de bestaande ziekenhuizen aan: ze liggen dicht bij deze huizen. Een nieuw ziekenhuis voegt weinig toe."
+    },
+    {
       "key": "cityadvisor.crime.step.switchOnPolice",
       "text": "Zet de {0} politiebureaus in de buurt aan die uit staan (aan-knop in de inspector): ongeveer +{1}/maand"
     },

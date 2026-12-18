@@ -2825,6 +2825,10 @@
       "text": "Erhöhe die städtische Finanzierung der Gesundheit auf 100% (jetzt {0}%, Budgetfenster): etwa +{1}/Monat. Es hilft {2} gefährdeten Häusern nahe offenen Krankenhäusern."
     },
     {
+      "key": "cityadvisor.health.fix.switchOnFirst",
+      "text": "Schalte zuerst die vorhandenen Krankenhäuser ein: Sie liegen nahe an diesen Häusern. Ein neues bringt wenig."
+    },
+    {
       "key": "cityadvisor.crime.step.switchOnPolice",
       "text": "Schalte die {0} ausgeschalteten Polizeiwachen in der Nähe ein (Einschaltknopf im Inspektor): etwa +{1}/Monat"
     },

@@ -2825,6 +2825,10 @@
       "text": "Podnieś finansowanie zdrowia do 100% (teraz {0}%, panel budżetu): około +{1}/mies. Pomaga {2} zagrożonym domom blisko otwartych szpitali."
     },
     {
+      "key": "cityadvisor.health.fix.switchOnFirst",
+      "text": "Najpierw włącz istniejące szpitale: są blisko tych domów. Nowy niewiele doda."
+    },
+    {
       "key": "cityadvisor.crime.step.switchOnPolice",
       "text": "Włącz {0} wyłączonych komisariatów w pobliżu (przycisk zasilania w inspektorze): około +{1}/mies."
     },

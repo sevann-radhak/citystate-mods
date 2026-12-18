@@ -2825,6 +2825,10 @@
       "text": "将医疗的城市资金提高到100%(当前{0}%,预算面板):每月约+{1}。可帮助开放医院附近{2}座有风险的住宅。"
     },
     {
+      "key": "cityadvisor.health.fix.switchOnFirst",
+      "text": "先开启现有的医院：它们离这些住宅很近。新建一座作用不大。"
+    },
+    {
       "key": "cityadvisor.crime.step.switchOnPolice",
       "text": "开启附近已关闭的{0}座警察局(检查器中的电源按钮):每月约+{1}"
     },

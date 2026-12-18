@@ -86,6 +86,17 @@ namespace CityAdvisor.Tests
         }
 
         [Fact]
+        public void AHospitalThatIsOffNearTheHomesMeansNoNewHospital()
+        {
+            (Advice near, _) = HealthCard(Hospital(10, false, x: 100f));
+            Assert.Equal(TextKeys.HealthFixSwitchOnFirst, near.FixKey);
+            Assert.Null(near.Plan);
+
+            (Advice far, _) = HealthCard(Hospital(10, false, x: 5_000f));
+            Assert.NotEqual(TextKeys.HealthFixSwitchOnFirst, far.FixKey);
+        }
+
+        [Fact]
         public void HospitalsThatAreOffComeFirstInTheHealthCard()
         {
             (Advice card, CitySnapshot city) = HealthCard(Hospital(10, false), Hospital(11, false, 60f), Hospital(12, true));

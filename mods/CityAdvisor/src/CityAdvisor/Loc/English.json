@@ -2821,6 +2821,10 @@
       "text": "Raise the city funding for health to 100% (now {0}%, budget panel): about +{1}/month. It helps {2} homes at risk near open hospitals."
     },
     {
+      "key": "cityadvisor.health.fix.switchOnFirst",
+      "text": "Switch on the existing hospitals first: they are close to these homes. A new one adds little."
+    },
+    {
       "key": "cityadvisor.crime.step.switchOnPolice",
       "text": "Switch on the {0} police stations that are off near here (power button in the inspector): about +{1}/month"
     },

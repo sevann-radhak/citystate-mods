@@ -2825,6 +2825,10 @@
       "text": "보건 시 재정을 100%로 올리세요 (현재 {0}%, 예산 패널): 월 약 +{1}. 열린 병원 근처 위험 주택 {2}채를 돕습니다."
     },
     {
+      "key": "cityadvisor.health.fix.switchOnFirst",
+      "text": "먼저 기존 병원을 켜세요. 이 주택들과 가깝습니다. 새 병원은 효과가 적습니다."
+    },
+    {
       "key": "cityadvisor.crime.step.switchOnPolice",
       "text": "근처의 꺼진 경찰서 {0}곳을 켜세요(인스펙터의 전원 버튼): 월 약 +{1}"
     },

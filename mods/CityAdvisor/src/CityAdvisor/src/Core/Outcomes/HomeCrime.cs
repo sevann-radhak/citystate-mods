@@ -666,7 +666,8 @@ namespace CityAdvisor.src.Core.Outcomes
 
                 if (members.Any(m => m.PoliceLot < 0))
                 {
-                    (HashSet<int> covered, float quality) = NewStation(members, near.Select(n => n.Lot), ctx.NewPoliceCapacity);
+                    // Use what exists first (1.3.0): the lots that the stations switched on serve need no new station.
+                    (HashSet<int> covered, float quality) = NewStation(members.Where(m => !switchedOn.ContainsKey(m.LotIndex)), near.Select(n => n.Lot), ctx.NewPoliceCapacity);
                     newPoliceLots = covered;
                     newPoliceQuality = quality;
                     if (covered.Count > 0)

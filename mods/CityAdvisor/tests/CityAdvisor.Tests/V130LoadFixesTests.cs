@@ -103,6 +103,43 @@ namespace CityAdvisor.Tests
         }
 
         [Fact]
+        public void ANewBuildingThatBringsTheHomesOnlyALittleCloserAddsLittle()
+        {
+            Assert.True(ServicesAdvisor.SmallGain(234f, 232f));     // 2 m: no new building
+            Assert.True(ServicesAdvisor.SmallGain(800f, 730f));     // 70 m is below 10 % of 800 (80 m)
+            Assert.False(ServicesAdvisor.SmallGain(800f, 500f));    // 300 m: a big gain
+            Assert.False(ServicesAdvisor.SmallGain(0f, 0f));        // No building now: nothing to compare
+        }
+
+        [Fact]
+        public void IdleBuildingsCountOnlyNearAndOfTheSameService()
+        {
+            BuildingSnapshot Off(CoverageService service, float x, bool open = false) => new()
+            {
+                LotIndex = (int)x + 1, Category = service.Category(), Service = service, IsBuilt = true, IsOpen = open,
+                Jobs = 10f, Workers = open ? 10f : 0f, X = x, Capacity = 100f,
+            };
+            CitySnapshot city = City(0f, Off(CoverageService.Police, 100f), Off(CoverageService.Elementary, 2_000f), Off(CoverageService.Fire, 300f, open: true));
+            Assert.True(ServicesAdvisor.IdleNear(city, CoverageService.Police, 0f, 0f));
+            Assert.False(ServicesAdvisor.IdleNear(city, CoverageService.Elementary, 0f, 0f));   // Too far
+            Assert.False(ServicesAdvisor.IdleNear(city, CoverageService.Fire, 0f, 0f));         // Open and staffed
+            Assert.False(ServicesAdvisor.IdleNear(city, CoverageService.Hospital, 0f, 0f));     // None of the service
+        }
+
+        [Fact]
+        public void APoliceStationThatIsOffNearMeansNoNewStation()
+        {
+            var classes = new CrimeClasses(new Dictionary<int, float> { [0] = 0.3f, [1] = 0.6f }, 0, 1);
+            CrimeInput[] lots = Enumerable.Range(1, 5).Select(i => Lot(i, i * 10f)).ToArray();
+            CrimeZone near = CrimeOutlook.Evaluate(lots, classes, 3_000f, new[] { new OffStation(50, 0f, 0f, 3_000f) }).Zones[0];
+            Assert.Contains(near.Steps, s => s.Action == CrimeAction.SwitchOnPolice);
+            Assert.DoesNotContain(near.Steps, s => s.Action == CrimeAction.NewPolice);
+
+            CrimeZone far = CrimeOutlook.Evaluate(lots, classes, 3_000f, new[] { new OffStation(50, 5_000f, 0f, 3_000f) }).Zones[0];
+            Assert.Contains(far.Steps, s => s.Action == CrimeAction.NewPolice);
+        }
+
+        [Fact]
         public void AnAlreadyNegativeBalanceHasItsOwnText()
         {
             Assert.Contains(CoverageKeys.PlanStillNegative, LocalizationKeys());

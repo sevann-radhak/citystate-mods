@@ -2821,6 +2821,10 @@
       "text": "Sube la financiación de salud al 100% (ahora {0}%, panel de presupuesto): unos +{1}/mes. Ayuda a {2} viviendas en riesgo cerca de hospitales abiertos."
     },
     {
+      "key": "cityadvisor.health.fix.switchOnFirst",
+      "text": "Enciende primero los hospitales que ya existen: están cerca de estas viviendas. Uno nuevo aporta poco."
+    },
+    {
       "key": "cityadvisor.crime.step.switchOnPolice",
       "text": "Enciende las {0} comisarías apagadas cerca de aquí (botón de energía del inspector): unos +{1}/mes"
     },

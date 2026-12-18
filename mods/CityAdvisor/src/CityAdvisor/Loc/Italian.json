@@ -2825,6 +2825,10 @@
       "text": "Porta il finanziamento della sanità al 100% (ora {0}%, pannello del budget): circa +{1}/mese. Aiuta {2} case a rischio vicino a ospedali aperti."
     },
     {
+      "key": "cityadvisor.health.fix.switchOnFirst",
+      "text": "Accendi prima gli ospedali esistenti: sono vicini a queste case. Uno nuovo aggiunge poco."
+    },
+    {
       "key": "cityadvisor.crime.step.switchOnPolice",
       "text": "Accendi le {0} stazioni di polizia spente qui vicino (pulsante di accensione nell'ispettore): circa +{1}/mese"
     },

@@ -2825,6 +2825,10 @@
       "text": "Sağlık için şehir finansmanını %100'e çıkar (şu an %{0}, bütçe paneli): ayda yaklaşık +{1}. Açık hastanelere yakın {2} riskli eve yardım eder."
     },
     {
+      "key": "cityadvisor.health.fix.switchOnFirst",
+      "text": "Önce mevcut hastaneleri aç: bu evlere yakınlar. Yenisi az katkı sağlar."
+    },
+    {
       "key": "cityadvisor.crime.step.switchOnPolice",
       "text": "Yakındaki kapalı {0} karakolu aç (denetleyicideki güç düğmesi): ayda yaklaşık +{1}"
     },

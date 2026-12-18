@@ -623,7 +623,7 @@ namespace CityAdvisor.src.Core.Advising
 
             List<LotNeedSnapshot> lots = LotsNearMembers(city.Report.LotNeeds, service, members);
             List<(float X, float Y, float Z)> existing = BuiltPlaces(city, service);
-            if (!SitePlanner.TryPlan(lots, service, existing, out SitePlan site, _ => true))
+            if (!SitePlanner.TryPlan(lots, service, existing, out SitePlan site, _ => true) || AddsLittle(city, service, site))
             {
                 return null;
             }
@@ -745,7 +745,11 @@ namespace CityAdvisor.src.Core.Advising
             // Improve or build (1.3.0): both options are compared by homes helped for each ₼ (price + one year of monthly cost).
             // The better one comes first; a new hospital the city cannot pay never wins.
             bool build = main is HealthCause.NoHospital or HealthCause.LongTrip;
-            AdvicePlan newHospital = build && !hospitalPlanned ? HospitalPlan(city, worst) : null;
+            // Use what exists first (1.3.0): the homes within reach of a hospital that is off are served by switching it on.
+            // A new hospital is planned only for the other homes.
+            List<HomeAtRisk> farFromOff = worst.Where(h => !IdleNear(city, CoverageService.Hospital, h.Home.X, h.Home.Z)).ToList();
+            bool offServes = farFromOff.Count < worst.Count;
+            AdvicePlan newHospital = build && !hospitalPlanned && farFromOff.Count > 0 ? HospitalPlan(city, farFromOff) : null;
             List<TextRef> first = null;
             float? improveMonthly = null;
             if (build && HospitalToImprove(city, worst) is (BuildingReport near, int nearHomes) && nearHomes > 0)
@@ -800,7 +804,7 @@ namespace CityAdvisor.src.Core.Advising
                 Severity = outlook.Level,
                 TitleKey = HealthKeys.Title(level, worst.Count),
                 CauseKey = watch ? HealthKeys.CauseWatch : HealthKeys.Cause,
-                FixKey = HealthKeys.Fix(main),
+                FixKey = build && offServes && newHospital == null ? TextKeys.HealthFixSwitchOnFirst : HealthKeys.Fix(main),
                 NoteKey = full > 0 ? HealthKeys.Counted(HealthKeys.Forecast, full) : null,
                 ConsequenceKey = TextKeys.ConsequenceHealth,
                 Args = new object[] { worst.Count, Rounding.Whole(limit), causes, full, limitPopulation },
@@ -816,6 +820,32 @@ namespace CityAdvisor.src.Core.Advising
                 Plan = newHospital,
             };
         }
+
+        /// <summary>Use what exists first (1.3.0): a new building must bring the homes at least this much closer (m) ...</summary>
+        public const float SmallGainMetres = 50f;
+
+        /// <summary>... or this share of the distance now, the larger of the two.</summary>
+        public const float SmallGainShare = 0.1f;
+
+        /// <summary>True when the new building brings the homes closer by less than 50 m or 10 % of the distance now.</summary>
+        public static bool SmallGain(float before, float after) =>
+            before > 0f && before - after < Math.Max(SmallGainMetres, SmallGainShare * before);
+
+        /// <summary>
+        /// A building of the service that is off, without staff or not finished, within <see cref="NearHospital"/> (400 m, the
+        /// game's service reach) of the point. Switching it on, staffing or finishing it comes before a new one.
+        /// </summary>
+        public static bool IdleNear(CitySnapshot city, CoverageService service, float x, float z)
+        {
+            float r2 = NearHospital * NearHospital;
+            return city.Report.Buildings.Any(b => b.Snapshot.Service == service && !b.Snapshot.IsFleet
+                && (!b.Snapshot.IsOpen || b.Snapshot.IsConstructing || (b.Snapshot.Jobs > 0f && b.Snapshot.Workers <= 0f))
+                && ((b.Snapshot.X - x) * (b.Snapshot.X - x)) + ((b.Snapshot.Z - z) * (b.Snapshot.Z - z)) <= r2);
+        }
+
+        /// <summary>A new building at the site adds little: an idle one of the service is near it and the homes come only a little closer.</summary>
+        public static bool AddsLittle(CitySnapshot city, CoverageService service, SitePlan site) =>
+            IdleNear(city, service, site.X, site.Z) && SmallGain(site.AvgDistanceBefore, site.AvgDistanceAfter);
 
         /// <summary>A hospital this close (m) to a home at risk can serve it: it is improved before a new one is built.</summary>
         public const float NearHospital = 400f;
@@ -981,7 +1011,7 @@ namespace CityAdvisor.src.Core.Advising
                 }
             }
             List<(float X, float Y, float Z)> existing = BuiltPlaces(city, CoverageService.Hospital);
-            if (!SitePlanner.TryPlan(lots, CoverageService.Hospital, existing, out SitePlan site, _ => true))
+            if (!SitePlanner.TryPlan(lots, CoverageService.Hospital, existing, out SitePlan site, _ => true) || AddsLittle(city, CoverageService.Hospital, site))
             {
                 return null;
             }

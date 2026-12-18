@@ -2825,6 +2825,10 @@
       "text": "Suba o financiamento da saúde para 100% (agora {0}%, painel de orçamento): cerca de +{1}/mês. Ajuda {2} casas em risco perto de hospitais abertos."
     },
     {
+      "key": "cityadvisor.health.fix.switchOnFirst",
+      "text": "Ligue primeiro os hospitais que já existem: estão perto destas casas. Um novo acrescenta pouco."
+    },
+    {
       "key": "cityadvisor.crime.step.switchOnPolice",
       "text": "Ligue as {0} delegacias desligadas aqui perto (botão de energia no inspetor): cerca de +{1}/mês"
     },
