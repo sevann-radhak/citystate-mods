@@ -1738,7 +1738,7 @@
     },
     {
       "key": "cityadvisor.welcome.s1.body",
-      "text": "City Advisor houdt je openbare diensten in de gaten en vertelt je wat je moet oplossen voordat je burgers klagen. Het leest alleen je stad: het verandert nooit iets. Deze korte rondleiding duurt 30 seconden."
+      "text": "Het leest je stad en zegt wat je eerst moet oplossen: de oorzaak, de oplossing en de kosten. Het verandert nooit iets aan je stad."
     },
     {
       "key": "cityadvisor.welcome.s2.title",
@@ -1746,39 +1746,23 @@
     },
     {
       "key": "cityadvisor.welcome.s2.body",
-      "text": "Klik op het zwevende City Advisor-pictogram of druk op {0}. Een rood bolletje op het pictogram telt de problemen die op je wachten."
+      "text": "Klik op het zwevende pictogram of druk op {0}. De rode badge telt de problemen."
     },
     {
       "key": "cityadvisor.welcome.s4.title",
-      "text": "Los problemen op voordat ze ontstaan"
-    },
-    {
-      "key": "cityadvisor.welcome.s4.body",
-      "text": "Het tabblad Problemen toont eerst wat jou nodig heeft, met de oorzaak en de oplossing. In de gaten houden betekent 'nog geen probleem': plan vooruit. Plannen toont de beste plek voor een nieuw gebouw, met de kosten."
-    },
-    {
-      "key": "cityadvisor.welcome.s5.title",
       "text": "Het tabblad Stad"
     },
     {
-      "key": "cityadvisor.welcome.s5.body",
-      "text": "Schakel bovenaan naar Stad. Je ziet de doelen van je volgende ster, elk met een plan \"Doe dit\", je financiën (kas, schuld, inkomsten), de pols van de stad met trends en de stadsmeldingen. Eén knop toont alle meldingen op de kaart."
+      "key": "cityadvisor.welcome.s4.body",
+      "text": "Je volgende ster met een plan, je geld en de stadsmeldingen."
     },
     {
-      "key": "cityadvisor.welcome.s6.title",
-      "text": "Bekijk het op de kaart"
-    },
-    {
-      "key": "cityadvisor.welcome.s6.body",
-      "text": "Druk op {0} om de markeringen te tonen. Klik op een dienstkaart om de kaart te filteren: dienstgebieden, buslijnen, vastgelopen straten, natuur, woningen in gevaar en dienstvoertuigen die je kunt volgen."
-    },
-    {
-      "key": "cityadvisor.welcome.s8.title",
+      "key": "cityadvisor.welcome.s5.title",
       "text": "Je bent klaar!"
     },
     {
-      "key": "cityadvisor.welcome.s8.body",
-      "text": "Het tandwiel in het paneel heeft de taal, de tekstgrootte, de kaartlagen en het thema Licht of Donker. Daar kun je deze rondleiding opnieuw openen. Veel plezier met het bouwen van je stad!"
+      "key": "cityadvisor.welcome.s5.body",
+      "text": "Druk op {0} voor de kaartmarkeringen. Het tandwiel opent de opties en deze rondleiding."
     },
     {
       "key": "cityadvisor.config.showTour",
@@ -3277,22 +3261,6 @@
       "text": "Sluiten"
     },
     {
-      "key": "cityadvisor.whatsnew.v120.title",
-      "text": "1.2.0 · Doelplannen en meldingen"
-    },
-    {
-      "key": "cityadvisor.whatsnew.v120.body",
-      "text": "Het tabblad Stad geeft een plan \"Doe dit\" voor elk doel van je volgende ster. Spelmeldingen komen met oplossingen en alle meldingen kunnen op de kaart worden getoond. Ook nieuw: oorzaken van criminaliteit per gebied, een ontlastingsplan, een geldcontrole bij elk advies en een planpin die blijft staan terwijl je bouwt."
-    },
-    {
-      "key": "cityadvisor.whatsnew.v110.title",
-      "text": "1.1.0 · Tabblad Stad en financiën"
-    },
-    {
-      "key": "cityadvisor.whatsnew.v110.body",
-      "text": "Het tabblad Stad toont je volgende ster, je financiën en de hartslag van de stad. Diensten hebben de niveaus Vol en Verzadigd, en verspild geld wordt gemarkeerd. Klik op een halte of lijn om die op de kaart te tonen."
-    },
-    {
       "key": "cityadvisor.config.theme",
       "text": "Thema"
     },
@@ -3310,19 +3278,11 @@
     },
     {
       "key": "cityadvisor.welcome.s3.title",
-      "text": "Begrijp de niveaus"
+      "text": "Begin met 'Eerst'"
     },
     {
       "key": "cityadvisor.welcome.s3.body",
-      "text": "Elke dienstkaart toont een niveau: OK (groen), Opletten (geel), Waarschuwing (oranje) of Kritiek (rood). Opletten betekent dat er nog niets mis is. Klik op een kaart om de lijst en de kaart op die dienst te filteren."
-    },
-    {
-      "key": "cityadvisor.welcome.s7.title",
-      "text": "Betere bussen"
-    },
-    {
-      "key": "cityadvisor.welcome.s7.body",
-      "text": "Vervoer geeft busadvies: lijnen met weinig reizigers, trage lijnen, vastgelopen straten en woningen zonder halte op loopafstand. Voorgestelde haltes zeggen wat je moet doen: een halte aan een lijn toevoegen, een lijn verlengen of een nieuwe lijn naar een werkgebied maken. Gebruik de knoppen Tonen om ze op de kaart te zien."
+      "text": "In Problemen lost de kaart 'Eerst' het meest op voor je geld. Gratis stappen komen eerst."
     },
     {
       "key": "cityadvisor.busadvice.coverage.causeTotal",
@@ -3649,36 +3609,20 @@
       "text": "Zoneer woningen van deze klasse waar banen en voorzieningen zijn."
     },
     {
+      "key": "cityadvisor.whatsnew.v130.value.title",
+      "text": "Beste waarde eerst"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v130.value.body",
+      "text": "Elk probleem vergelijkt inschakelen, financieren en bouwen: de oplossing die het meest oplost voor je geld komt eerst."
+    },
+    {
       "key": "cityadvisor.whatsnew.v130.money.title",
-      "text": "Wat te doen met je kas"
+      "text": "Geld en vraag"
     },
     {
       "key": "cityadvisor.whatsnew.v130.money.body",
-      "text": "City Advisor zegt wanneer je schuld terugbetaalt en wanneer je het staatsfonds gebruikt. Het toont wat je wint en wat je in kas houdt."
-    },
-    {
-      "key": "cityadvisor.whatsnew.v130.demand.title",
-      "text": "Vraag in gewone woorden"
-    },
-    {
-      "key": "cityadvisor.whatsnew.v130.demand.body",
-      "text": "Het tabblad Stad zegt hoeveel inwoners en banen er per klasse ontbreken of te veel zijn. Het waarschuwt je voordat het spel gebouwen laat verlaten."
-    },
-    {
-      "key": "cityadvisor.whatsnew.v130.consequence.title",
-      "text": "Als je niets doet"
-    },
-    {
-      "key": "cityadvisor.whatsnew.v130.consequence.body",
-      "text": "Probleemkaarten zeggen nu wat er gebeurt als je niets doet, naast de oorzaak en de oplossing."
-    },
-    {
-      "key": "cityadvisor.whatsnew.v121.title",
-      "text": "1.2.1 · Busadvies en donker thema"
-    },
-    {
-      "key": "cityadvisor.whatsnew.v121.body",
-      "text": "Buslijnen krijgen advies over vastgelopen straten, lijnen met weinig reizigers en gebieden zonder halte. Het paneel heeft nu een donker thema, en de scans vertragen grote steden niet meer."
+      "text": "Advies over schuld en fonds, ontbrekende inwoners en banen, en wat er gebeurt als je niets doet."
     },
     {
       "key": "cityadvisor.finance.negative.causeNow",

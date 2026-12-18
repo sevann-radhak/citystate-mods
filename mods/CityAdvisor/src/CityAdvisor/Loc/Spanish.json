@@ -1734,7 +1734,7 @@
     },
     {
       "key": "cityadvisor.welcome.s1.body",
-      "text": "City Advisor vigila tus servicios públicos y te dice qué arreglar antes de que tus ciudadanos se quejen. Solo lee tu ciudad: nunca cambia nada. Este tutorial dura 30 segundos."
+      "text": "Lee tu ciudad y te dice qué arreglar primero: la causa, la solución y el coste. Nunca cambia tu ciudad."
     },
     {
       "key": "cityadvisor.welcome.s2.title",
@@ -1742,39 +1742,23 @@
     },
     {
       "key": "cityadvisor.welcome.s2.body",
-      "text": "Haz clic en el icono flotante de City Advisor o pulsa {0}. Una insignia roja en el icono cuenta los problemas que te esperan."
+      "text": "Haz clic en el icono flotante o pulsa {0}. La insignia roja cuenta los problemas."
     },
     {
       "key": "cityadvisor.welcome.s4.title",
-      "text": "Resuelve los problemas antes de que pasen"
-    },
-    {
-      "key": "cityadvisor.welcome.s4.body",
-      "text": "La pestaña Problemas muestra primero lo más urgente, con la causa y la solución. Vigilar significa \"todavía no es un problema\": planifica con tiempo. Plan muestra el mejor lugar para un edificio nuevo, con su coste."
-    },
-    {
-      "key": "cityadvisor.welcome.s5.title",
       "text": "La pestaña Ciudad"
     },
     {
-      "key": "cityadvisor.welcome.s5.body",
-      "text": "Cambia a Ciudad arriba. Muestra los objetivos de tu próxima estrella, cada uno con un plan \"Haz esto\", tus finanzas (caja, deuda, ingresos), el pulso de la ciudad con tendencias y las alertas de la ciudad. Un botón muestra todas las alertas en el mapa."
+      "key": "cityadvisor.welcome.s4.body",
+      "text": "Tu próxima estrella con un plan, tu dinero y las alertas de la ciudad."
     },
     {
-      "key": "cityadvisor.welcome.s6.title",
-      "text": "Míralo en el mapa"
-    },
-    {
-      "key": "cityadvisor.welcome.s6.body",
-      "text": "Pulsa {0} para ver los marcadores. Haz clic en una tarjeta de servicio para filtrar el mapa: áreas de servicio, líneas de bus, calles atascadas, naturaleza, viviendas en riesgo y vehículos de servicio que puedes seguir."
-    },
-    {
-      "key": "cityadvisor.welcome.s8.title",
+      "key": "cityadvisor.welcome.s5.title",
       "text": "¡Listo!"
     },
     {
-      "key": "cityadvisor.welcome.s8.body",
-      "text": "El engranaje del panel tiene el idioma, el tamaño del texto, las capas del mapa y el tema Claro u Oscuro. Desde ahí puedes abrir este tutorial otra vez. ¡Diviértete construyendo tu ciudad!"
+      "key": "cityadvisor.welcome.s5.body",
+      "text": "Pulsa {0} para los marcadores del mapa. El engranaje abre las opciones y este tour."
     },
     {
       "key": "cityadvisor.config.showTour",
@@ -3273,22 +3257,6 @@
       "text": "Cerrar"
     },
     {
-      "key": "cityadvisor.whatsnew.v120.title",
-      "text": "1.2.0 · Planes de objetivos y alertas"
-    },
-    {
-      "key": "cityadvisor.whatsnew.v120.body",
-      "text": "La pestaña Ciudad da un plan \"Haz esto\" para cada objetivo de tu próxima estrella. Las alertas del juego traen su solución y todas se pueden ver en el mapa. También es nuevo: las causas del crimen por zona, un plan de alivio, una comprobación de dinero en cada sugerencia y una chincheta del plan que se queda mientras construyes."
-    },
-    {
-      "key": "cityadvisor.whatsnew.v110.title",
-      "text": "1.1.0 · Pestaña Ciudad y finanzas"
-    },
-    {
-      "key": "cityadvisor.whatsnew.v110.body",
-      "text": "La pestaña Ciudad muestra tu próxima estrella, tus finanzas y el pulso de la ciudad. Los servicios tienen niveles Lleno y Saturado, y el dinero malgastado se señala. Pulsa una tarjeta de parada o una línea para verla en el mapa."
-    },
-    {
       "key": "cityadvisor.config.theme",
       "text": "Tema"
     },
@@ -3306,19 +3274,11 @@
     },
     {
       "key": "cityadvisor.welcome.s3.title",
-      "text": "Entiende los niveles"
+      "text": "Empieza por «Primero»"
     },
     {
       "key": "cityadvisor.welcome.s3.body",
-      "text": "Cada tarjeta de servicio muestra un nivel: OK (verde), Vigilar (amarillo), Aviso (naranja) o Crítico (rojo). Vigilar significa que todavía no hay problema. Haz clic en una tarjeta para filtrar la lista y el mapa por ese servicio."
-    },
-    {
-      "key": "cityadvisor.welcome.s7.title",
-      "text": "Mejores buses"
-    },
-    {
-      "key": "cityadvisor.welcome.s7.body",
-      "text": "Transporte da consejos sobre buses: líneas con pocos viajeros, líneas lentas, calles atascadas y viviendas sin parada a pie. Las paradas sugeridas dicen qué hacer: poner una parada en una línea, alargar una línea o crear una línea nueva hasta una zona de empleo. Usa los botones Mostrar para verlas en el mapa."
+      "text": "En Problemas, la tarjeta «Primero» resuelve más por tu dinero. Los pasos gratis van primero."
     },
     {
       "key": "cityadvisor.busadvice.coverage.causeTotal",
@@ -3645,36 +3605,20 @@
       "text": "Zonifica viviendas de esta clase donde hay empleo y servicios."
     },
     {
+      "key": "cityadvisor.whatsnew.v130.value.title",
+      "text": "Lo que más rinde, primero"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v130.value.body",
+      "text": "Cada problema compara encender, financiar y construir: va primero la solución que más resuelve por tu dinero."
+    },
+    {
       "key": "cityadvisor.whatsnew.v130.money.title",
-      "text": "Qué hacer con la caja"
+      "text": "Dinero y demanda"
     },
     {
       "key": "cityadvisor.whatsnew.v130.money.body",
-      "text": "City Advisor te dice cuándo devolver deuda y cuándo usar el fondo soberano. Te muestra lo que ganas y lo que te queda en caja."
-    },
-    {
-      "key": "cityadvisor.whatsnew.v130.demand.title",
-      "text": "La demanda, en palabras"
-    },
-    {
-      "key": "cityadvisor.whatsnew.v130.demand.body",
-      "text": "La pestaña Ciudad dice cuántos residentes y puestos faltan o sobran en cada clase. Te avisa antes de que el juego abandone edificios."
-    },
-    {
-      "key": "cityadvisor.whatsnew.v130.consequence.title",
-      "text": "Si no actúas"
-    },
-    {
-      "key": "cityadvisor.whatsnew.v130.consequence.body",
-      "text": "Las tarjetas de problema dicen ahora qué pasa si no haces nada, junto a la causa y la solución."
-    },
-    {
-      "key": "cityadvisor.whatsnew.v121.title",
-      "text": "1.2.1 · Consejos de bus y tema oscuro"
-    },
-    {
-      "key": "cityadvisor.whatsnew.v121.body",
-      "text": "Las líneas de bus tienen consejos sobre calles atascadas, pocos usuarios y zonas sin parada. El panel tiene ahora un tema oscuro, y los escaneos ya no frenan las ciudades grandes."
+      "text": "Consejos sobre la deuda y el fondo, los residentes y puestos de trabajo que faltan, y qué pasa si no haces nada."
     },
     {
       "key": "cityadvisor.finance.negative.causeNow",

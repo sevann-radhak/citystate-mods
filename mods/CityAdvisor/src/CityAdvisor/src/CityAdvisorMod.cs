@@ -1406,7 +1406,7 @@ namespace CityAdvisor.src
         private string WelcomeText(string key)
         {
             return key == TextKeys.WelcomeStep2Body ? formatter.Get(key, KeyLabel(windowKey))
-                : key == TextKeys.WelcomeStep6Body ? formatter.Get(key, KeyLabel(markersKey))
+                : key == TextKeys.WelcomeStep5Body ? formatter.Get(key, KeyLabel(markersKey))
                 : formatter.Get(key);
         }
 

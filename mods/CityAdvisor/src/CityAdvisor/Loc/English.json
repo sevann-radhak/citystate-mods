@@ -1734,7 +1734,7 @@
     },
     {
       "key": "cityadvisor.welcome.s1.body",
-      "text": "City Advisor watches your public services and tells you what to fix before your citizens complain. It only reads your city: it never changes anything. This quick tour takes 30 seconds."
+      "text": "It reads your city and tells you what to fix first: the cause, the fix and the cost. It never changes your city."
     },
     {
       "key": "cityadvisor.welcome.s2.title",
@@ -1742,39 +1742,23 @@
     },
     {
       "key": "cityadvisor.welcome.s2.body",
-      "text": "Click the floating City Advisor icon or press {0}. A red badge on the icon counts the problems waiting for you."
+      "text": "Click the floating icon or press {0}. The red badge counts the problems."
     },
     {
       "key": "cityadvisor.welcome.s4.title",
-      "text": "Fix problems before they happen"
-    },
-    {
-      "key": "cityadvisor.welcome.s4.body",
-      "text": "The Problems tab lists what needs you first, with the cause and the fix. Watch means \"not a problem yet\": plan ahead. Plan shows the best place for a new building, with its cost."
-    },
-    {
-      "key": "cityadvisor.welcome.s5.title",
       "text": "The City tab"
     },
     {
-      "key": "cityadvisor.welcome.s5.body",
-      "text": "Switch to City at the top. It shows the goals of your next star, each with a \"Do this\" plan, your finances (cash, debt, income), the pulse of the city with trends, and the city alerts. One button shows all the alerts on the map."
+      "key": "cityadvisor.welcome.s4.body",
+      "text": "Your next star with a plan, your money and the city alerts."
     },
     {
-      "key": "cityadvisor.welcome.s6.title",
-      "text": "See it on the map"
-    },
-    {
-      "key": "cityadvisor.welcome.s6.body",
-      "text": "Press {0} to show the markers. Click a service card to filter the map: service areas, bus lines, jammed streets, nature, homes at risk and service vehicles you can follow."
-    },
-    {
-      "key": "cityadvisor.welcome.s8.title",
+      "key": "cityadvisor.welcome.s5.title",
       "text": "You are ready!"
     },
     {
-      "key": "cityadvisor.welcome.s8.body",
-      "text": "The gear in the panel has the language, text size, map layers and the Light or Dark theme. You can open this tour again from there. Have fun building your city!"
+      "key": "cityadvisor.welcome.s5.body",
+      "text": "Press {0} for the map markers. The gear opens the options and this tour."
     },
     {
       "key": "cityadvisor.config.showTour",
@@ -3273,22 +3257,6 @@
       "text": "Close"
     },
     {
-      "key": "cityadvisor.whatsnew.v120.title",
-      "text": "1.2.0 · Goal plans and alerts"
-    },
-    {
-      "key": "cityadvisor.whatsnew.v120.body",
-      "text": "The City tab gives a \"Do this\" plan for each goal of your next star. Game alerts come with fixes, and all of them can be shown on the map. Also new: crime causes per area, a relief plan, a money check on every suggestion, and a plan pin that stays while you build."
-    },
-    {
-      "key": "cityadvisor.whatsnew.v110.title",
-      "text": "1.1.0 · City tab and finances"
-    },
-    {
-      "key": "cityadvisor.whatsnew.v110.body",
-      "text": "The City tab shows your next star, your finances and the pulse of the city. Services have Full and Saturated levels, and wasted money is flagged. Click a stop card or a line to focus it on the map."
-    },
-    {
       "key": "cityadvisor.config.theme",
       "text": "Theme"
     },
@@ -3306,19 +3274,11 @@
     },
     {
       "key": "cityadvisor.welcome.s3.title",
-      "text": "Read the levels"
+      "text": "Start with First"
     },
     {
       "key": "cityadvisor.welcome.s3.body",
-      "text": "Each service card shows a level: OK (green), Watch (yellow), Warning (orange) or Critical (red). Watch means nothing is wrong yet. Click a card to filter the list and the map by that service."
-    },
-    {
-      "key": "cityadvisor.welcome.s7.title",
-      "text": "Better buses"
-    },
-    {
-      "key": "cityadvisor.welcome.s7.body",
-      "text": "Transport gives bus advice: lines with few riders, slow lines, jammed streets, and homes with no stop within walking distance. Suggested stops say what to do: add a stop to a line, extend a line, or make a new line to a job area. Use the Show buttons to see them on the map."
+      "text": "In Problems, the card marked First solves the most for your money. Free steps come first."
     },
     {
       "key": "cityadvisor.busadvice.coverage.causeTotal",
@@ -3645,36 +3605,20 @@
       "text": "Zone homes of this class where there are jobs and services."
     },
     {
+      "key": "cityadvisor.whatsnew.v130.value.title",
+      "text": "Best value first"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v130.value.body",
+      "text": "Each problem weighs switching on, funding and building: the fix that solves most for your money comes first."
+    },
+    {
       "key": "cityadvisor.whatsnew.v130.money.title",
-      "text": "What to do with your cash"
+      "text": "Money and demand"
     },
     {
       "key": "cityadvisor.whatsnew.v130.money.body",
-      "text": "City Advisor tells you when to pay back debt and when to use the sovereign fund. It shows what you gain and what you keep in cash."
-    },
-    {
-      "key": "cityadvisor.whatsnew.v130.demand.title",
-      "text": "Demand in plain words"
-    },
-    {
-      "key": "cityadvisor.whatsnew.v130.demand.body",
-      "text": "The City tab says how many residents and jobs are missing or too many in each class. It warns you before the game abandons buildings."
-    },
-    {
-      "key": "cityadvisor.whatsnew.v130.consequence.title",
-      "text": "If you do nothing"
-    },
-    {
-      "key": "cityadvisor.whatsnew.v130.consequence.body",
-      "text": "Problem cards now say what happens if you do nothing, next to the cause and the solution."
-    },
-    {
-      "key": "cityadvisor.whatsnew.v121.title",
-      "text": "1.2.1 · Bus advice and dark theme"
-    },
-    {
-      "key": "cityadvisor.whatsnew.v121.body",
-      "text": "Bus lines get advice on jammed streets, few riders and areas without a stop. The panel has a dark theme now, and the scans no longer stall large cities."
+      "text": "Advice on debt and the fund, missing residents and jobs, and what happens if you do nothing."
     },
     {
       "key": "cityadvisor.finance.negative.causeNow",

@@ -13,7 +13,14 @@ using Xunit;
 
 namespace CityAdvisor.Tests
 {
+    /// <summary>CrimeOutlook.SwitchOnTrace is static: the tests that read it run alone, not in parallel with other crime tests.</summary>
+    [CollectionDefinition("Static crime trace", DisableParallelization = true)]
+    public class StaticCrimeTraceCollection
+    {
+    }
+
     /// <summary>1.3.0: fixes from the tests of two cities (a load, a small new city).</summary>
+    [Collection("Static crime trace")]
     public class V130LoadFixesTests
     {
         private static CrimeInput Lot(int i, float x) => new()

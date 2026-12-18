@@ -33,26 +33,16 @@ namespace CityAdvisor.Tests
             Assert.Equal(WhatsNew.CurrentVersion, doc.RootElement.GetProperty("version").GetString());
         }
 
-        [Fact]
-        public void APlayerFrom120SeesTheCardsAfterHisVersion()
-        {
-            IReadOnlyList<WhatsNewCard> cards = WhatsNew.CardsFor("1.2.0");
-            Assert.Equal(new[] { "1.3.0", "1.3.0", "1.3.0", "1.2.1" }, cards.Select(c => c.Version));
-        }
-
-        [Fact]
-        public void APlayerFrom110SeesThisVersionAnd120()
-        {
-            Assert.Equal(new[] { "1.3.0", "1.3.0", "1.3.0", "1.2.1", "1.2.0" }, WhatsNew.CardsFor("1.1.0").Select(c => c.Version));
-        }
-
         [Theory]
+        [InlineData("1.2.1")]
+        [InlineData("1.2.0")]
+        [InlineData("1.1.0")]
         [InlineData("1.0.0")]
         [InlineData(null)]
         [InlineData("")]
-        public void APlayerFrom100SeesTheCardsOfEveryVersionNewestFirst(string lastSeen)
+        public void EveryOlderPlayerSeesTheTwoCardsOf130(string lastSeen)
         {
-            Assert.Equal(new[] { "1.3.0", "1.3.0", "1.3.0", "1.2.1", "1.2.0", "1.1.0" }, WhatsNew.CardsFor(lastSeen).Select(c => c.Version));
+            Assert.Equal(new[] { TextKeys.WhatsNewV130ValueTitle, TextKeys.WhatsNewV130MoneyTitle }, WhatsNew.CardsFor(lastSeen).Select(c => c.TitleKey));
         }
 
         [Theory]
@@ -85,16 +75,16 @@ namespace CityAdvisor.Tests
         }
 
         [Fact]
-        public void TheNewestVersionComesFirstAndAtMostSixCardsShow()
+        public void TheNewestVersionComesFirstAndAtMostTwoCardsShow()
         {
             WhatsNewCard[] table =
             {
-                Card("1.2.0", "a"), Card("1.2.1", "b"), Card("1.2.1", "c"), Card("1.3.0", "d"), Card("1.3.0", "e"), Card("1.3.0", "f"), Card("1.3.0", "g"),
+                Card("1.2.0", "a"), Card("1.2.1", "b"), Card("1.3.0", "c"),
             };
 
-            Assert.Equal(6, WhatsNew.MaxCards);
+            Assert.Equal(2, WhatsNew.MaxCards);
             List<string> shown = WhatsNew.CardsFor(table, "1.1.0", "1.3.0").Select(c => c.TitleKey).ToList();
-            Assert.Equal(new[] { "t.d", "t.e", "t.f", "t.g", "t.b", "t.c" }, shown);
+            Assert.Equal(new[] { "t.c", "t.b" }, shown);
         }
 
         [Fact]
@@ -196,9 +186,9 @@ namespace CityAdvisor.Tests
         }
 
         [Fact]
-        public void TheTourHasEightStepsWithTheirTexts()
+        public void TheTourHasFiveStepsWithTheirTexts()
         {
-            Assert.Equal(8, WelcomeTour.StepCount);
+            Assert.Equal(5, WelcomeTour.StepCount);
             Dictionary<string, string> english = LocFiles.Load("English.json");
             for (int i = 1; i <= WelcomeTour.StepCount; i++)
             {
@@ -208,18 +198,52 @@ namespace CityAdvisor.Tests
         }
 
         [Fact]
-        public void TheTourTalksAboutTheCityTabTheBusLinesAndTheTheme()
+        public void TheTourTalksAboutFirstTheCityTabTheMarkersAndTheGear()
         {
             Dictionary<string, string> english = LocFiles.Load("English.json");
-            Assert.Contains("City", english[TextKeys.WelcomeStep5Title]);
-            Assert.Contains("Do this", english[TextKeys.WelcomeStep5Body]);
-            Assert.Contains("alerts", english[TextKeys.WelcomeStep5Body]);
-            Assert.Contains("bus lines", english[TextKeys.WelcomeStep6Body]);
-            Assert.Contains("jammed streets", english[TextKeys.WelcomeStep6Body]);
-            Assert.Contains("{0}", english[TextKeys.WelcomeStep6Body]);
-            Assert.Contains("bus", english[TextKeys.WelcomeStep7Body], StringComparison.OrdinalIgnoreCase);
-            Assert.Contains("stop", english[TextKeys.WelcomeStep7Body], StringComparison.OrdinalIgnoreCase);
-            Assert.Contains("theme", english[TextKeys.WelcomeStep8Body], StringComparison.OrdinalIgnoreCase);
+            Assert.Contains(english[TextKeys.CardFirst], english[TextKeys.WelcomeStep3Body]);
+            Assert.Contains("City", english[TextKeys.WelcomeStep4Title]);
+            Assert.Contains("alerts", english[TextKeys.WelcomeStep4Body]);
+            Assert.Contains("{0}", english[TextKeys.WelcomeStep5Body]);
+            Assert.Contains("gear", english[TextKeys.WelcomeStep5Body]);
+        }
+
+        // ---------- Release rule (skill city-advisor-release-tutorials): tour <= 30 s, What's new <= 15 s for any gap ----------
+
+        /// <summary>4 words a second, plus 1 s for each click (one per step or card).</summary>
+        private static double Seconds(IEnumerable<string> texts, int clicks)
+        {
+            int words = texts.Sum(t => t.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries).Length);
+            return (words / 4.0) + clicks;
+        }
+
+        [Fact]
+        public void TheTourTakesAtMost30Seconds()
+        {
+            Dictionary<string, string> english = LocFiles.Load("English.json");
+            var texts = new List<string>();
+            for (int i = 1; i <= WelcomeTour.StepCount; i++)
+            {
+                texts.Add(english["cityadvisor.welcome.s" + i + ".title"]);
+                texts.Add(english["cityadvisor.welcome.s" + i + ".body"]);
+            }
+            Assert.True(Seconds(texts, WelcomeTour.StepCount) <= 30.0, Seconds(texts, WelcomeTour.StepCount) + " s");
+        }
+
+        [Theory]
+        [InlineData("1.2.1")]
+        [InlineData("1.2.0")]
+        [InlineData("1.1.0")]
+        [InlineData("1.0.0")]
+        [InlineData(WhatsNew.BaselineVersion)]
+        [InlineData(null)]
+        public void TheNewsTakeAtMost15SecondsForAnyGap(string lastSeen)
+        {
+            Dictionary<string, string> english = LocFiles.Load("English.json");
+            IReadOnlyList<WhatsNewCard> cards = WhatsNew.CardsFor(WhatsNew.EffectiveLastSeen(true, lastSeen));
+            var texts = new List<string> { english[TextKeys.WhatsNewTitle] };
+            texts.AddRange(cards.SelectMany(c => new[] { english[c.TitleKey], english[c.BodyKey] }));
+            Assert.True(Seconds(texts, cards.Count) <= 15.0, lastSeen + ": " + Seconds(texts, cards.Count) + " s");
         }
 
         [Fact]

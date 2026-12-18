@@ -58,10 +58,10 @@ namespace CityAdvisor.src.Core.Analysis
         public const string CurrentVersion = "1.3.0";
 
         /// <summary>
-        /// The window shows at most this many cards, the newest first. 1.3.0 has three, 1.2.1, 1.2.0 and 1.1.0 one each: a player coming from
-        /// 1.0.0 sees them all.
+        /// The window shows at most this many cards, the newest first. Release rule: 15 seconds to read for any gap (see TutorialTime).
+        /// 1.3.0 has two cards; the cards of 1.1.0 to 1.2.1 went out, so a player from 1.0.0 also reads only the two newest.
         /// </summary>
-        public const int MaxCards = 6;
+        public const int MaxCards = 2;
 
         /// <summary>
         /// The version of a player who has the tour done but no <c>lastSeenVersion</c> in settings.json. That field is new in 1.2.1,
@@ -95,12 +95,8 @@ namespace CityAdvisor.src.Core.Analysis
         /// <summary>The cards of every version, in the order they are shown inside one version.</summary>
         public static readonly IReadOnlyList<WhatsNewCard> Table = new[]
         {
+            new WhatsNewCard("1.3.0", TextKeys.WhatsNewV130ValueTitle, TextKeys.WhatsNewV130ValueBody, WhatsNewAction.None),
             new WhatsNewCard("1.3.0", TextKeys.WhatsNewV130MoneyTitle, TextKeys.WhatsNewV130MoneyBody, WhatsNewAction.None),
-            new WhatsNewCard("1.3.0", TextKeys.WhatsNewV130DemandTitle, TextKeys.WhatsNewV130DemandBody, WhatsNewAction.None),
-            new WhatsNewCard("1.3.0", TextKeys.WhatsNewV130ConsequenceTitle, TextKeys.WhatsNewV130ConsequenceBody, WhatsNewAction.None),
-            new WhatsNewCard("1.2.1", TextKeys.WhatsNewV121Title, TextKeys.WhatsNewV121Body, WhatsNewAction.None),
-            new WhatsNewCard("1.2.0", TextKeys.WhatsNewV120Title, TextKeys.WhatsNewV120Body, WhatsNewAction.None),
-            new WhatsNewCard("1.1.0", TextKeys.WhatsNewV110Title, TextKeys.WhatsNewV110Body, WhatsNewAction.None),
         };
 
         /// <summary>

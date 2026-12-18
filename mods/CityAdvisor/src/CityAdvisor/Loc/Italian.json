@@ -1738,7 +1738,7 @@
     },
     {
       "key": "cityadvisor.welcome.s1.body",
-      "text": "City Advisor tiene d'occhio i tuoi servizi pubblici e ti dice cosa sistemare prima che i cittadini si lamentino. Legge soltanto la tua città: non cambia mai nulla. Questo breve tour dura 30 secondi."
+      "text": "Legge la tua città e ti dice cosa sistemare prima: la causa, la soluzione e il costo. Non cambia mai la tua città."
     },
     {
       "key": "cityadvisor.welcome.s2.title",
@@ -1746,39 +1746,23 @@
     },
     {
       "key": "cityadvisor.welcome.s2.body",
-      "text": "Clicca sull'icona mobile di City Advisor o premi {0}. Un badge rosso sull'icona conta i problemi che ti aspettano."
+      "text": "Fai clic sull'icona mobile o premi {0}. Il badge rosso conta i problemi."
     },
     {
       "key": "cityadvisor.welcome.s4.title",
-      "text": "Risolvi i problemi prima che accadano"
-    },
-    {
-      "key": "cityadvisor.welcome.s4.body",
-      "text": "La scheda Problemi elenca per prima cosa ciò che richiede la tua attenzione, con la causa e la soluzione. Da tenere d'occhio significa «non è ancora un problema»: pianifica in anticipo. Pianifica mostra il posto migliore per un nuovo edificio, con il suo costo."
-    },
-    {
-      "key": "cityadvisor.welcome.s5.title",
       "text": "La scheda Città"
     },
     {
-      "key": "cityadvisor.welcome.s5.body",
-      "text": "Passa a Città in alto. Mostra gli obiettivi della tua prossima stella, ognuno con un piano “Fai questo”, le tue finanze (cassa, debito, entrate), il polso della città con le tendenze e gli avvisi della città. Un pulsante mostra tutti gli avvisi sulla mappa."
+      "key": "cityadvisor.welcome.s4.body",
+      "text": "La tua prossima stella con un piano, il tuo denaro e gli avvisi della città."
     },
     {
-      "key": "cityadvisor.welcome.s6.title",
-      "text": "Guardalo sulla mappa"
-    },
-    {
-      "key": "cityadvisor.welcome.s6.body",
-      "text": "Premi {0} per mostrare i marcatori. Fai clic su una scheda di servizio per filtrare la mappa: aree di servizio, linee bus, strade congestionate, natura, case a rischio e veicoli di servizio che puoi seguire."
-    },
-    {
-      "key": "cityadvisor.welcome.s8.title",
+      "key": "cityadvisor.welcome.s5.title",
       "text": "Sei pronto!"
     },
     {
-      "key": "cityadvisor.welcome.s8.body",
-      "text": "L'ingranaggio del pannello contiene la lingua, la dimensione del testo, i livelli della mappa e il tema Chiaro o Scuro. Da lì puoi riaprire questo tutorial. Divertiti a costruire la tua città!"
+      "key": "cityadvisor.welcome.s5.body",
+      "text": "Premi {0} per i segnalini sulla mappa. L'ingranaggio apre le opzioni e questo tour."
     },
     {
       "key": "cityadvisor.config.showTour",
@@ -3277,22 +3261,6 @@
       "text": "Chiudi"
     },
     {
-      "key": "cityadvisor.whatsnew.v120.title",
-      "text": "1.2.0 · Piani degli obiettivi e avvisi"
-    },
-    {
-      "key": "cityadvisor.whatsnew.v120.body",
-      "text": "La scheda Città dà un piano \"Fai questo\" per ogni obiettivo della tua prossima stella. Gli avvisi del gioco arrivano con la soluzione e tutti si possono mostrare sulla mappa. Nuovi anche: le cause del crimine per zona, un piano di sollievo, un controllo dei soldi su ogni suggerimento e una puntina del piano che resta mentre costruisci."
-    },
-    {
-      "key": "cityadvisor.whatsnew.v110.title",
-      "text": "1.1.0 · Scheda Città e finanze"
-    },
-    {
-      "key": "cityadvisor.whatsnew.v110.body",
-      "text": "La scheda Città mostra la tua prossima stella, le tue finanze e il polso della città. I servizi hanno i livelli Pieno e Saturo, e i soldi sprecati sono segnalati. Clicca una scheda fermata o una linea per vederla sulla mappa."
-    },
-    {
       "key": "cityadvisor.config.theme",
       "text": "Tema"
     },
@@ -3310,19 +3278,11 @@
     },
     {
       "key": "cityadvisor.welcome.s3.title",
-      "text": "Capisci i livelli"
+      "text": "Inizia da «Prima»"
     },
     {
       "key": "cityadvisor.welcome.s3.body",
-      "text": "Ogni scheda di servizio mostra un livello: OK (verde), Da seguire (giallo), Avviso (arancione) o Critico (rosso). Da seguire significa che non c'è ancora nessun problema. Fai clic su una scheda per filtrare l'elenco e la mappa per quel servizio."
-    },
-    {
-      "key": "cityadvisor.welcome.s7.title",
-      "text": "Bus migliori"
-    },
-    {
-      "key": "cityadvisor.welcome.s7.body",
-      "text": "Trasporti dà consigli sui bus: linee con pochi passeggeri, linee lente, strade intasate e case senza fermata a piedi. Le fermate suggerite dicono cosa fare: aggiungere una fermata a una linea, estendere una linea o creare una nuova linea verso una zona di lavoro. Usa i pulsanti Mostra per vederle sulla mappa."
+      "text": "In Problemi, la scheda «Prima» risolve di più per il tuo denaro. I passi gratuiti vengono prima."
     },
     {
       "key": "cityadvisor.busadvice.coverage.causeTotal",
@@ -3649,36 +3609,20 @@
       "text": "Zonizza case di questa classe dove ci sono posti di lavoro e servizi."
     },
     {
+      "key": "cityadvisor.whatsnew.v130.value.title",
+      "text": "Il miglior valore prima"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v130.value.body",
+      "text": "Ogni problema confronta accendere, finanziare e costruire: la soluzione che risolve di più per il tuo denaro viene prima."
+    },
+    {
       "key": "cityadvisor.whatsnew.v130.money.title",
-      "text": "Cosa fare con la cassa"
+      "text": "Denaro e domanda"
     },
     {
       "key": "cityadvisor.whatsnew.v130.money.body",
-      "text": "City Advisor ti dice quando restituire il debito e quando usare il fondo sovrano. Mostra quanto guadagni e quanto ti resta in cassa."
-    },
-    {
-      "key": "cityadvisor.whatsnew.v130.demand.title",
-      "text": "La domanda, in parole semplici"
-    },
-    {
-      "key": "cityadvisor.whatsnew.v130.demand.body",
-      "text": "La scheda Città dice quanti residenti e posti di lavoro mancano o sono in più in ogni classe. Ti avvisa prima che il gioco abbandoni edifici."
-    },
-    {
-      "key": "cityadvisor.whatsnew.v130.consequence.title",
-      "text": "Se non fai nulla"
-    },
-    {
-      "key": "cityadvisor.whatsnew.v130.consequence.body",
-      "text": "Le schede dei problemi ora dicono cosa succede se non fai nulla, accanto alla causa e alla soluzione."
-    },
-    {
-      "key": "cityadvisor.whatsnew.v121.title",
-      "text": "1.2.1 · Consigli sui bus e tema scuro"
-    },
-    {
-      "key": "cityadvisor.whatsnew.v121.body",
-      "text": "Le linee dei bus ricevono consigli su strade intasate, linee con pochi passeggeri e zone senza fermata. Il pannello ha ora un tema scuro, e le scansioni non bloccano più le città grandi."
+      "text": "Consigli su debito e fondo, residenti e lavori mancanti, e cosa succede se non fai nulla."
     },
     {
       "key": "cityadvisor.finance.negative.causeNow",

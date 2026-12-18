@@ -1,12 +1,12 @@
 namespace CityAdvisor.src.Core.Analysis
 {
     /// <summary>
-    /// The step of the welcome tour: eight short steps, first to last. Pure logic: the window reads it.
+    /// The step of the welcome tour: five short steps, first to last, 30 seconds at most (see TutorialTime). Pure logic: the window reads it.
     /// Next on the last step returns false: the tour is finished.
     /// </summary>
     public sealed class WelcomeTour
     {
-        public const int StepCount = 8;
+        public const int StepCount = 5;
 
         /// <summary>0 .. StepCount - 1.</summary>
         public int Step { get; private set; }

@@ -304,7 +304,7 @@ namespace CityAdvisor.Tests
             Assert.Contains("{1}", english[TextKeys.PanelFooter]);
             Assert.Contains("{0}", english[TextKeys.SettingsMarkers]);
             Assert.Contains("{0}", english[TextKeys.WelcomeStep2Body]);
-            Assert.Contains("{0}", english[TextKeys.WelcomeStep6Body]);
+            Assert.Contains("{0}", english[TextKeys.WelcomeStep5Body]);
         }
 
         [Fact]

@@ -1738,7 +1738,7 @@
     },
     {
       "key": "cityadvisor.welcome.s1.body",
-      "text": "City Advisor는 공공 서비스를 살펴보고, 시민들이 불평하기 전에 무엇을 고쳐야 할지 알려 줍니다. 도시를 읽기만 할 뿐 아무것도 바꾸지 않습니다. 이 짧은 투어는 30초면 끝납니다."
+      "text": "도시를 읽고 무엇을 먼저 고칠지 원인, 해결책, 비용과 함께 알려 줍니다. 도시를 절대 바꾸지 않습니다."
     },
     {
       "key": "cityadvisor.welcome.s2.title",
@@ -1746,39 +1746,23 @@
     },
     {
       "key": "cityadvisor.welcome.s2.body",
-      "text": "떠 있는 City Advisor 아이콘을 클릭하거나 {0}을(를) 누르세요. 아이콘의 빨간 배지는 처리해야 할 문제의 수입니다."
+      "text": "떠 있는 아이콘을 클릭하거나 {0} 키를 누르세요. 빨간 배지는 문제 수입니다."
     },
     {
       "key": "cityadvisor.welcome.s4.title",
-      "text": "문제가 생기기 전에 해결하세요"
-    },
-    {
-      "key": "cityadvisor.welcome.s4.body",
-      "text": "문제 탭은 원인과 해결책과 함께 가장 먼저 처리할 항목을 보여 줍니다. 주시는 '아직 문제는 아님'을 뜻하니 미리 계획하세요. 계획은 새 건물을 지을 최적의 위치와 비용을 보여 줍니다."
-    },
-    {
-      "key": "cityadvisor.welcome.s5.title",
       "text": "도시 탭"
     },
     {
-      "key": "cityadvisor.welcome.s5.body",
-      "text": "위에서 도시로 전환하세요. 다음 별의 목표(각각 \"할 일\" 계획 포함), 재정(현금, 부채, 수입), 추세가 담긴 도시의 맥박, 도시 경고가 보입니다. 버튼 하나로 모든 경고를 지도에 표시합니다."
+      "key": "cityadvisor.welcome.s4.body",
+      "text": "계획이 있는 다음 별, 돈, 도시 알림."
     },
     {
-      "key": "cityadvisor.welcome.s6.title",
-      "text": "지도에서 확인하세요"
-    },
-    {
-      "key": "cityadvisor.welcome.s6.body",
-      "text": "{0} 키를 누르면 표시가 나타납니다. 서비스 카드를 클릭하면 지도를 걸러 볼 수 있습니다. 서비스 범위, 버스 노선, 막히는 도로, 자연, 위험한 주택, 따라갈 수 있는 서비스 차량이 표시됩니다."
-    },
-    {
-      "key": "cityadvisor.welcome.s8.title",
+      "key": "cityadvisor.welcome.s5.title",
       "text": "준비되었습니다!"
     },
     {
-      "key": "cityadvisor.welcome.s8.body",
-      "text": "패널의 톱니바퀴에는 언어, 글자 크기, 지도 레이어, 라이트/다크 테마가 있습니다. 여기서 이 둘러보기를 다시 열 수 있습니다. 즐겁게 도시를 만드세요!"
+      "key": "cityadvisor.welcome.s5.body",
+      "text": "{0} 키로 지도 표시를 봅니다. 톱니바퀴는 옵션과 이 투어를 엽니다."
     },
     {
       "key": "cityadvisor.config.showTour",
@@ -3277,22 +3261,6 @@
       "text": "닫기"
     },
     {
-      "key": "cityadvisor.whatsnew.v120.title",
-      "text": "1.2.0 · 목표 계획과 경보"
-    },
-    {
-      "key": "cityadvisor.whatsnew.v120.body",
-      "text": "도시 탭이 다음 별의 각 목표에 '할 일' 계획을 알려 줍니다. 게임 경보에는 해결책이 붙고, 모두 지도에 표시할 수 있습니다. 또한 지역별 범죄 원인, 완화 계획, 모든 제안의 자금 확인, 건설 중에도 남는 계획 핀이 새로 생겼습니다."
-    },
-    {
-      "key": "cityadvisor.whatsnew.v110.title",
-      "text": "1.1.0 · 도시 탭과 재정"
-    },
-    {
-      "key": "cityadvisor.whatsnew.v110.body",
-      "text": "도시 탭에 다음 별, 재정, 도시의 맥박이 표시됩니다. 서비스에 '가득'과 '포화' 단계가 생기고, 낭비된 돈이 표시됩니다. 정류장 카드나 노선을 누르면 지도에서 보여 줍니다."
-    },
-    {
       "key": "cityadvisor.config.theme",
       "text": "테마"
     },
@@ -3310,19 +3278,11 @@
     },
     {
       "key": "cityadvisor.welcome.s3.title",
-      "text": "단계 이해하기"
+      "text": "'먼저'부터 시작"
     },
     {
       "key": "cityadvisor.welcome.s3.body",
-      "text": "각 서비스 카드에 단계가 표시됩니다: OK (초록), 주시 (노랑), 경고 (주황), 위험 (빨강). 주시는 아직 문제가 없다는 뜻입니다. 카드를 클릭하면 해당 서비스로 목록과 지도를 필터링합니다."
-    },
-    {
-      "key": "cityadvisor.welcome.s7.title",
-      "text": "더 나은 버스"
-    },
-    {
-      "key": "cityadvisor.welcome.s7.body",
-      "text": "교통은 버스 조언을 줍니다: 승객이 적은 노선, 느린 노선, 막힌 도로, 걸어서 갈 정류장이 없는 주택. 추천 정류장은 할 일을 알려 줍니다: 노선에 정류장 추가, 노선 연장, 또는 일자리 지역으로 가는 새 노선 만들기. 표시 버튼으로 지도에서 볼 수 있습니다."
+      "text": "문제 탭에서 '먼저' 카드가 비용 대비 가장 많이 해결합니다. 무료 단계가 먼저입니다."
     },
     {
       "key": "cityadvisor.busadvice.coverage.causeTotal",
@@ -3649,36 +3609,20 @@
       "text": "일자리와 서비스가 있는 곳에 이 종류의 주택을 지정하세요."
     },
     {
+      "key": "cityadvisor.whatsnew.v130.value.title",
+      "text": "가성비 좋은 것부터"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v130.value.body",
+      "text": "각 문제는 켜기, 예산, 건설을 비교합니다: 비용 대비 가장 많이 해결하는 방법이 먼저입니다."
+    },
+    {
       "key": "cityadvisor.whatsnew.v130.money.title",
-      "text": "현금 활용법"
+      "text": "돈과 수요"
     },
     {
       "key": "cityadvisor.whatsnew.v130.money.body",
-      "text": "City Advisor는 언제 부채를 갚고 언제 국부펀드를 쓸지 알려 줍니다. 얼마나 얻는지, 현금이 얼마나 남는지도 보여 줍니다."
-    },
-    {
-      "key": "cityadvisor.whatsnew.v130.demand.title",
-      "text": "수요를 쉽게"
-    },
-    {
-      "key": "cityadvisor.whatsnew.v130.demand.body",
-      "text": "도시 탭은 각 종류에서 주민과 일자리가 부족한지 많은지 알려 줍니다. 게임이 건물을 버리기 전에 미리 경고합니다."
-    },
-    {
-      "key": "cityadvisor.whatsnew.v130.consequence.title",
-      "text": "아무것도 하지 않으면"
-    },
-    {
-      "key": "cityadvisor.whatsnew.v130.consequence.body",
-      "text": "문제 카드에는 원인과 해결책 옆에 아무것도 하지 않으면 어떻게 되는지도 표시됩니다."
-    },
-    {
-      "key": "cityadvisor.whatsnew.v121.title",
-      "text": "1.2.1 · 버스 조언과 어두운 테마"
-    },
-    {
-      "key": "cityadvisor.whatsnew.v121.body",
-      "text": "버스 노선에는 막힌 도로, 승객이 적은 노선, 정류장이 없는 지역에 대한 조언이 나옵니다. 패널에 어두운 테마가 생겼고, 검사가 큰 도시를 더 이상 멈추지 않습니다."
+      "text": "부채와 기금, 부족한 주민과 일자리, 아무것도 하지 않으면 어떻게 되는지 조언합니다."
     },
     {
       "key": "cityadvisor.finance.negative.causeNow",

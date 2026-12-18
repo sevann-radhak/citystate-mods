@@ -1738,7 +1738,7 @@
     },
     {
       "key": "cityadvisor.welcome.s1.body",
-      "text": "City Advisor は公共サービスを監視し、市民が不満を言う前に直すべき点を知らせます。都市を読み取るだけで、何かを変更することはありません。この短いツアーは 30 秒です。"
+      "text": "都市を読み取り、最初に直すべきことを原因・対策・費用とともに伝えます。都市を変更することはありません。"
     },
     {
       "key": "cityadvisor.welcome.s2.title",
@@ -1746,39 +1746,23 @@
     },
     {
       "key": "cityadvisor.welcome.s2.body",
-      "text": "浮かんでいる City Advisor のアイコンをクリックするか、{0} を押します。アイコンの赤いバッジは、対応待ちの問題の数です。"
+      "text": "浮かんでいるアイコンをクリックするか {0} を押します。赤いバッジは問題の数です。"
     },
     {
       "key": "cityadvisor.welcome.s4.title",
-      "text": "問題が起きる前に解決する"
-    },
-    {
-      "key": "cityadvisor.welcome.s4.body",
-      "text": "「問題」タブには、原因と解決策とともに、優先すべきものが並びます。「注視」は「まだ問題ではない」という意味で、先を見越して計画してください。「計画」は新しい建物に最適な場所とその費用を示します。"
-    },
-    {
-      "key": "cityadvisor.welcome.s5.title",
       "text": "「都市」タブ"
     },
     {
-      "key": "cityadvisor.welcome.s5.body",
-      "text": "上の「都市」に切り替えます。次の星の目標(それぞれに「やること」プラン付き)、財政(現金、負債、収入)、推移を含む街の脈拍、街のアラートが表示されます。ボタン1つで、すべてのアラートをマップに表示できます。"
+      "key": "cityadvisor.welcome.s4.body",
+      "text": "次の星への計画、お金、都市のアラート。"
     },
     {
-      "key": "cityadvisor.welcome.s6.title",
-      "text": "地図で確認する"
-    },
-    {
-      "key": "cityadvisor.welcome.s6.body",
-      "text": "{0}を押すとマーカーが表示されます。サービスカードをクリックすると地図を絞り込めます。サービス範囲、バス路線、渋滞している道路、自然、危険な住宅、追跡できるサービス車両が表示されます。"
-    },
-    {
-      "key": "cityadvisor.welcome.s8.title",
+      "key": "cityadvisor.welcome.s5.title",
       "text": "準備完了です！"
     },
     {
-      "key": "cityadvisor.welcome.s8.body",
-      "text": "パネルの歯車には、言語、文字サイズ、地図レイヤー、ライト/ダークのテーマがあります。ここからこのツアーをもう一度開けます。街づくりを楽しんでください!"
+      "key": "cityadvisor.welcome.s5.body",
+      "text": "{0} で地図のマーカーを表示。歯車でオプションとこのツアーを開きます。"
     },
     {
       "key": "cityadvisor.config.showTour",
@@ -3277,22 +3261,6 @@
       "text": "閉じる"
     },
     {
-      "key": "cityadvisor.whatsnew.v120.title",
-      "text": "1.2.0 · 目標プランとアラート"
-    },
-    {
-      "key": "cityadvisor.whatsnew.v120.body",
-      "text": "「都市」タブでは、次の星の各目標に「やること」プランが出ます。ゲームのアラートには対処法が付き、すべて地図に表示できます。ほかにも新機能として、地区ごとの犯罪の原因、負担軽減プラン、すべての提案のお金チェック、建設中も残るプランのピンがあります。"
-    },
-    {
-      "key": "cityadvisor.whatsnew.v110.title",
-      "text": "1.1.0 · 「都市」タブと財政"
-    },
-    {
-      "key": "cityadvisor.whatsnew.v110.body",
-      "text": "「都市」タブには次の星、財政、街の鼓動が表示されます。サービスに「満員」と「飽和」のレベルが加わり、無駄なお金は印が付きます。停留所カードや路線をクリックすると地図で注目できます。"
-    },
-    {
       "key": "cityadvisor.config.theme",
       "text": "テーマ"
     },
@@ -3310,19 +3278,11 @@
     },
     {
       "key": "cityadvisor.welcome.s3.title",
-      "text": "レベルの見方"
+      "text": "「最初」から始める"
     },
     {
       "key": "cityadvisor.welcome.s3.body",
-      "text": "各サービスカードにレベルが表示されます: OK (緑)、注意 (黄)、警告 (オレンジ)、危機 (赤)。「注意」はまだ問題がないという意味です。カードをクリックすると、そのサービスで一覧とマップを絞り込めます。"
-    },
-    {
-      "key": "cityadvisor.welcome.s7.title",
-      "text": "より良いバス"
-    },
-    {
-      "key": "cityadvisor.welcome.s7.body",
-      "text": "交通ではバスのアドバイスが出ます: 乗客の少ない路線、遅い路線、渋滞した道、徒歩圏に停留所のない住宅。おすすめの停留所は、路線に停留所を追加する、路線を延長する、職場エリアへの新しい路線を作る、のどれをすべきか教えてくれます。「表示」ボタンで地図に出せます。"
+      "text": "「問題」では「最初」のカードが費用あたり最も多く解決します。無料の手順が先です。"
     },
     {
       "key": "cityadvisor.busadvice.coverage.causeTotal",
@@ -3649,36 +3609,20 @@
       "text": "仕事とサービスのある場所に、この種類の住宅をゾーニングしてください。"
     },
     {
+      "key": "cityadvisor.whatsnew.v130.value.title",
+      "text": "費用対効果の高いものから"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v130.value.body",
+      "text": "各問題でオンにする・予算を出す・建てるを比べ、費用あたり最も解決する対策を先に示します。"
+    },
+    {
       "key": "cityadvisor.whatsnew.v130.money.title",
-      "text": "余剰現金の使い道"
+      "text": "お金と需要"
     },
     {
       "key": "cityadvisor.whatsnew.v130.money.body",
-      "text": "City Advisorは、借金をいつ返すか、ソブリン・ファンドをいつ使うかを教えます。得られる額と、手元に残る額も示します。"
-    },
-    {
-      "key": "cityadvisor.whatsnew.v130.demand.title",
-      "text": "需要をわかりやすく"
-    },
-    {
-      "key": "cityadvisor.whatsnew.v130.demand.body",
-      "text": "「都市」タブには、各種類で住民と仕事が不足しているか多すぎるかが表示されます。ゲームが建物を放棄する前に警告します。"
-    },
-    {
-      "key": "cityadvisor.whatsnew.v130.consequence.title",
-      "text": "何もしないと"
-    },
-    {
-      "key": "cityadvisor.whatsnew.v130.consequence.body",
-      "text": "問題のカードには、原因と解決策に加えて、何もしなかった場合に何が起きるかも表示されるようになりました。"
-    },
-    {
-      "key": "cityadvisor.whatsnew.v121.title",
-      "text": "1.2.1 · バス助言とダークテーマ"
-    },
-    {
-      "key": "cityadvisor.whatsnew.v121.body",
-      "text": "バス路線に、渋滞した道路、利用者の少ない路線、停留所のないエリアへの助言が表示されます。パネルにダークテーマが加わり、大きな都市でも走査が止まらなくなりました。"
+      "text": "借金と基金、不足している住民と仕事、何もしないとどうなるかを助言します。"
     },
     {
       "key": "cityadvisor.finance.negative.causeNow",

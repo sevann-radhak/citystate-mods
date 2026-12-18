@@ -1738,7 +1738,7 @@
     },
     {
       "key": "cityadvisor.welcome.s1.body",
-      "text": "City Advisor surveille vos services publics et vous indique quoi corriger avant que vos citoyens se plaignent. Il ne fait que lire votre ville : il ne change jamais rien. Ce court tutoriel dure 30 secondes."
+      "text": "Il lit votre ville et vous dit quoi corriger d'abord : la cause, la solution et le coût. Il ne modifie jamais votre ville."
     },
     {
       "key": "cityadvisor.welcome.s2.title",
@@ -1746,39 +1746,23 @@
     },
     {
       "key": "cityadvisor.welcome.s2.body",
-      "text": "Cliquez sur l'icône flottante de City Advisor ou appuyez sur {0}. Un badge rouge sur l'icône compte les problèmes qui vous attendent."
+      "text": "Cliquez sur l'icône flottante ou appuyez sur {0}. Le badge rouge compte les problèmes."
     },
     {
       "key": "cityadvisor.welcome.s4.title",
-      "text": "Réglez les problèmes avant qu'ils n'arrivent"
-    },
-    {
-      "key": "cityadvisor.welcome.s4.body",
-      "text": "L'onglet Problèmes liste d'abord ce qui demande votre attention, avec la cause et la solution. À surveiller signifie « pas encore un problème » : anticipez. Planifier montre le meilleur emplacement pour un nouveau bâtiment, avec son coût."
-    },
-    {
-      "key": "cityadvisor.welcome.s5.title",
       "text": "L'onglet Ville"
     },
     {
-      "key": "cityadvisor.welcome.s5.body",
-      "text": "Passez à Ville en haut. Il montre les objectifs de votre prochaine étoile, chacun avec un plan « À faire », vos finances (trésorerie, dette, revenus), le pouls de la ville avec les tendances et les alertes de la ville. Un bouton affiche toutes les alertes sur la carte."
+      "key": "cityadvisor.welcome.s4.body",
+      "text": "Votre prochaine étoile avec un plan, votre argent et les alertes de la ville."
     },
     {
-      "key": "cityadvisor.welcome.s6.title",
-      "text": "Voyez-le sur la carte"
-    },
-    {
-      "key": "cityadvisor.welcome.s6.body",
-      "text": "Appuyez sur {0} pour afficher les marqueurs. Cliquez sur une carte de service pour filtrer la carte : zones de service, lignes de bus, rues embouteillées, nature, logements à risque et véhicules de service que vous pouvez suivre."
-    },
-    {
-      "key": "cityadvisor.welcome.s8.title",
+      "key": "cityadvisor.welcome.s5.title",
       "text": "Vous êtes prêt !"
     },
     {
-      "key": "cityadvisor.welcome.s8.body",
-      "text": "L'engrenage du panneau contient la langue, la taille du texte, les calques de la carte et le thème Clair ou Sombre. Vous pouvez y rouvrir ce tutoriel. Amusez-vous bien à construire votre ville !"
+      "key": "cityadvisor.welcome.s5.body",
+      "text": "Appuyez sur {0} pour les marqueurs de la carte. L'engrenage ouvre les options et cette visite."
     },
     {
       "key": "cityadvisor.config.showTour",
@@ -3277,22 +3261,6 @@
       "text": "Fermer"
     },
     {
-      "key": "cityadvisor.whatsnew.v120.title",
-      "text": "1.2.0 · Plans d'objectifs et alertes"
-    },
-    {
-      "key": "cityadvisor.whatsnew.v120.body",
-      "text": "L'onglet Ville donne un plan « À faire » pour chaque objectif de votre prochaine étoile. Les alertes du jeu viennent avec leur solution, et toutes peuvent s'afficher sur la carte. Nouveau aussi : les causes du crime par zone, un plan de soulagement, une vérification de l'argent sur chaque suggestion et une épingle de plan qui reste pendant que vous construisez."
-    },
-    {
-      "key": "cityadvisor.whatsnew.v110.title",
-      "text": "1.1.0 · Onglet Ville et finances"
-    },
-    {
-      "key": "cityadvisor.whatsnew.v110.body",
-      "text": "L'onglet Ville montre votre prochaine étoile, vos finances et le pouls de la ville. Les services ont des niveaux Plein et Saturé, et l'argent gaspillé est signalé. Cliquez sur une carte d'arrêt ou une ligne pour la voir sur la carte."
-    },
-    {
       "key": "cityadvisor.config.theme",
       "text": "Thème"
     },
@@ -3310,19 +3278,11 @@
     },
     {
       "key": "cityadvisor.welcome.s3.title",
-      "text": "Comprendre les niveaux"
+      "text": "Commencez par « D'abord »"
     },
     {
       "key": "cityadvisor.welcome.s3.body",
-      "text": "Chaque carte de service affiche un niveau : OK (vert), À surveiller (jaune), Avertissement (orange) ou Critique (rouge). À surveiller signifie que rien ne va mal pour l'instant. Cliquez sur une carte pour filtrer la liste et la carte selon ce service."
-    },
-    {
-      "key": "cityadvisor.welcome.s7.title",
-      "text": "De meilleurs bus"
-    },
-    {
-      "key": "cityadvisor.welcome.s7.body",
-      "text": "Transports donne des conseils sur les bus : lignes avec peu de voyageurs, lignes lentes, rues embouteillées et logements sans arrêt à pied. Les arrêts suggérés disent quoi faire : ajouter un arrêt à une ligne, prolonger une ligne ou créer une nouvelle ligne vers une zone d'emplois. Utilisez les boutons Afficher pour les voir sur la carte."
+      "text": "Dans Problèmes, la carte « D'abord » résout le plus pour votre argent. Les étapes gratuites passent en premier."
     },
     {
       "key": "cityadvisor.busadvice.coverage.causeTotal",
@@ -3649,36 +3609,20 @@
       "text": "Zonez des maisons de cette classe là où il y a des emplois et des services."
     },
     {
+      "key": "cityadvisor.whatsnew.v130.value.title",
+      "text": "Le meilleur rapport d'abord"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v130.value.body",
+      "text": "Chaque problème compare allumer, financer et construire : la solution qui résout le plus pour votre argent passe en premier."
+    },
+    {
       "key": "cityadvisor.whatsnew.v130.money.title",
-      "text": "Que faire de la caisse"
+      "text": "Argent et demande"
     },
     {
       "key": "cityadvisor.whatsnew.v130.money.body",
-      "text": "City Advisor vous dit quand rembourser la dette et quand utiliser le fonds souverain. Il montre ce que vous gagnez et ce qu'il vous reste en caisse."
-    },
-    {
-      "key": "cityadvisor.whatsnew.v130.demand.title",
-      "text": "La demande, en clair"
-    },
-    {
-      "key": "cityadvisor.whatsnew.v130.demand.body",
-      "text": "L'onglet Ville indique combien d'habitants et d'emplois manquent ou sont en trop dans chaque classe. Il prévient avant que le jeu n'abandonne des bâtiments."
-    },
-    {
-      "key": "cityadvisor.whatsnew.v130.consequence.title",
-      "text": "Si on ne fait rien"
-    },
-    {
-      "key": "cityadvisor.whatsnew.v130.consequence.body",
-      "text": "Les cartes de problème indiquent maintenant ce qui se passe si l'on ne fait rien, à côté de la cause et de la solution."
-    },
-    {
-      "key": "cityadvisor.whatsnew.v121.title",
-      "text": "1.2.1 · Conseils de bus et thème sombre"
-    },
-    {
-      "key": "cityadvisor.whatsnew.v121.body",
-      "text": "Les lignes de bus ont des conseils sur les rues bloquées, les lignes peu fréquentées et les zones sans arrêt. Le panneau a maintenant un thème sombre, et les analyses ne figent plus les grandes villes."
+      "text": "Conseils sur la dette et le fonds, les habitants et emplois manquants, et ce qui arrive si vous ne faites rien."
     },
     {
       "key": "cityadvisor.finance.negative.causeNow",

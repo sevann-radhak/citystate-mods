@@ -337,18 +337,12 @@ namespace CityAdvisor.src.Core.Localization
         public const string WelcomeStep2Title = Prefix + "welcome.s2.title";
         public const string WelcomeStep4Title = Prefix + "welcome.s4.title";
         public const string WelcomeStep5Title = Prefix + "welcome.s5.title";
-        public const string WelcomeStep6Title = Prefix + "welcome.s6.title";
         public const string WelcomeStep1Body = Prefix + "welcome.s1.body";
         public const string WelcomeStep2Body = Prefix + "welcome.s2.body";
         public const string WelcomeStep4Body = Prefix + "welcome.s4.body";
         public const string WelcomeStep5Body = Prefix + "welcome.s5.body";
-        public const string WelcomeStep6Body = Prefix + "welcome.s6.body";
-        public const string WelcomeStep8Title = Prefix + "welcome.s8.title";
-        public const string WelcomeStep8Body = Prefix + "welcome.s8.body";
         public const string WelcomeStep3Title = Prefix + "welcome.s3.title";
         public const string WelcomeStep3Body = Prefix + "welcome.s3.body";
-        public const string WelcomeStep7Title = Prefix + "welcome.s7.title";
-        public const string WelcomeStep7Body = Prefix + "welcome.s7.body";
         public const string ConfigShowTour = Prefix + "config.showTour";
 
         // Release 1.1.0: capacity bands, the City tab, finances and the payment check
@@ -576,18 +570,10 @@ namespace CityAdvisor.src.Core.Localization
         public const string WhatsNewShow = Prefix + "whatsnew.show";
         public const string WhatsNewTry = Prefix + "whatsnew.try";
         public const string WhatsNewClose = Prefix + "whatsnew.close";
+        public const string WhatsNewV130ValueTitle = Prefix + "whatsnew.v130.value.title";
+        public const string WhatsNewV130ValueBody = Prefix + "whatsnew.v130.value.body";
         public const string WhatsNewV130MoneyTitle = Prefix + "whatsnew.v130.money.title";
         public const string WhatsNewV130MoneyBody = Prefix + "whatsnew.v130.money.body";
-        public const string WhatsNewV130DemandTitle = Prefix + "whatsnew.v130.demand.title";
-        public const string WhatsNewV130DemandBody = Prefix + "whatsnew.v130.demand.body";
-        public const string WhatsNewV130ConsequenceTitle = Prefix + "whatsnew.v130.consequence.title";
-        public const string WhatsNewV130ConsequenceBody = Prefix + "whatsnew.v130.consequence.body";
-        public const string WhatsNewV121Title = Prefix + "whatsnew.v121.title";
-        public const string WhatsNewV121Body = Prefix + "whatsnew.v121.body";
-        public const string WhatsNewV120Title = Prefix + "whatsnew.v120.title";
-        public const string WhatsNewV120Body = Prefix + "whatsnew.v120.body";
-        public const string WhatsNewV110Title = Prefix + "whatsnew.v110.title";
-        public const string WhatsNewV110Body = Prefix + "whatsnew.v110.body";
         public const string ConfigTheme = Prefix + "config.theme";
         public const string ConfigThemeLight = Prefix + "config.themeLight";
         public const string ConfigThemeDark = Prefix + "config.themeDark";

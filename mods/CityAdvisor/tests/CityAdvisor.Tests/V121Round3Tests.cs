@@ -53,11 +53,11 @@ namespace CityAdvisor.Tests
         [Fact]
         public void From120TheNewsOf121ShowOnceEvenWhenTheFileHasNoVersion()
         {
-            // A 1.2.0 settings file: no lastSeenVersion. It counts from 1.0.0, so the cards are those of 1.1.0, 1.2.0, 1.2.1 and 1.3.0.
+            // A 1.2.0 settings file: no lastSeenVersion. It counts from 1.0.0; the window keeps 15 s, so only the two 1.3.0 cards show.
             Player p = new() { WelcomeDone = true };
             IReadOnlyList<WhatsNewCard> cards = p.Start(out StartupWindow window);
             Assert.Equal(StartupWindow.News, window);
-            Assert.Equal(new[] { "1.3.0", "1.3.0", "1.3.0", "1.2.1", "1.2.0", "1.1.0" }, cards.Select(c => c.Version));
+            Assert.Equal(new[] { "1.3.0", "1.3.0" }, cards.Select(c => c.Version));
             Assert.Equal(WhatsNew.CurrentVersion, p.LastSeen);
             Assert.Equal(1, p.Saves);
 
@@ -71,10 +71,8 @@ namespace CityAdvisor.Tests
         {
             Player p = new() { WelcomeDone = true, LastSeen = "1.0.0" };
             IReadOnlyList<WhatsNewCard> cards = p.Start(out _);
-            Assert.Contains(cards, c => c.Version == "1.1.0");
-            Assert.Contains(cards, c => c.Version == "1.2.0");
-            Assert.Equal(3, cards.Count(c => c.Version == "1.3.0"));
-            Assert.Single(cards, c => c.Version == "1.2.1");
+            Assert.Equal(2, cards.Count);
+            Assert.All(cards, c => Assert.Equal("1.3.0", c.Version));
             p.Restart();
             Assert.Null(p.Start(out StartupWindow window));
             Assert.Equal(StartupWindow.None, window);
@@ -84,7 +82,7 @@ namespace CityAdvisor.Tests
         public void From120WithTheVersionSavedOnlyTheNewCardsShow()
         {
             Player p = new() { WelcomeDone = true, LastSeen = "1.2.0" };
-            Assert.Equal(new[] { "1.3.0", "1.3.0", "1.3.0", "1.2.1" }, p.Start(out _).Select(c => c.Version));
+            Assert.Equal(new[] { "1.3.0", "1.3.0" }, p.Start(out _).Select(c => c.Version));
         }
 
         [Fact]
@@ -174,7 +172,7 @@ namespace CityAdvisor.Tests
         public void ADamagedVersionCountsAsMissing()
         {
             Player p = new() { WelcomeDone = true, LastSeen = "abc" };
-            Assert.Equal(6, p.Start(out _).Count);
+            Assert.Equal(2, p.Start(out _).Count);
         }
 
         [Fact]
@@ -192,13 +190,11 @@ namespace CityAdvisor.Tests
         }
 
         [Fact]
-        public void TheTourCoversTheBusAdviceAndTheSuggestedStops()
+        public void TheTourNoLongerHasTheBusStep()
         {
+            // 1.3.0 release rule: the tour keeps 30 s; the bus step went out (the Transport card still gives the bus advice).
             Dictionary<string, string> english = LocFiles.Load("English.json");
-            string body = english["cityadvisor.welcome.s7.body"];
-            Assert.Contains("bus", body, StringComparison.OrdinalIgnoreCase);
-            Assert.Contains("suggested stops", body, StringComparison.OrdinalIgnoreCase);
-            Assert.Contains("new line", body, StringComparison.OrdinalIgnoreCase);
+            Assert.False(english.ContainsKey("cityadvisor.welcome.s7.body"));
         }
 
         // ---------- what to do with a suggested stop ----------

@@ -1738,7 +1738,7 @@
     },
     {
       "key": "cityadvisor.welcome.s1.body",
-      "text": "City Advisor 会监控你的公共服务，并在市民抱怨之前告诉你需要修复什么。它只读取你的城市，从不做任何更改。这个简短的教程只需 30 秒。"
+      "text": "它读取你的城市，告诉你先修什么：原因、解决办法和费用。它从不改动你的城市。"
     },
     {
       "key": "cityadvisor.welcome.s2.title",
@@ -1746,39 +1746,23 @@
     },
     {
       "key": "cityadvisor.welcome.s2.body",
-      "text": "点击悬浮的 City Advisor 图标或按 {0}。图标上的红色角标显示等待你处理的问题数量。"
+      "text": "点击悬浮图标或按 {0}。红色徽章显示问题数量。"
     },
     {
       "key": "cityadvisor.welcome.s4.title",
-      "text": "防患于未然"
-    },
-    {
-      "key": "cityadvisor.welcome.s4.body",
-      "text": "“问题”标签页会先列出最需要你处理的事项，并附上原因和解决方法。“关注”表示“还不是问题”，请提前规划。“规划”会显示新建筑的最佳位置及其费用。"
-    },
-    {
-      "key": "cityadvisor.welcome.s5.title",
       "text": "城市标签页"
     },
     {
-      "key": "cityadvisor.welcome.s5.body",
-      "text": "在顶部切换到城市。这里有下一颗星的目标（每个都有“这样做”计划）、你的财务（现金、债务、收入）、带趋势的城市脉搏，以及城市警报。一个按钮即可在地图上显示所有警报。"
+      "key": "cityadvisor.welcome.s4.body",
+      "text": "下一颗星的计划、你的资金和城市警报。"
     },
     {
-      "key": "cityadvisor.welcome.s6.title",
-      "text": "在地图上查看"
-    },
-    {
-      "key": "cityadvisor.welcome.s6.body",
-      "text": "按 {0} 显示标记。点击服务卡片可筛选地图：服务范围、公交线路、拥堵街道、自然、有风险的住宅和可跟随的服务车辆。"
-    },
-    {
-      "key": "cityadvisor.welcome.s8.title",
+      "key": "cityadvisor.welcome.s5.title",
       "text": "你已准备就绪！"
     },
     {
-      "key": "cityadvisor.welcome.s8.body",
-      "text": "面板中的齿轮包含语言、文字大小、地图图层以及浅色或深色主题。你可以从那里再次打开本导览。祝你建城愉快！"
+      "key": "cityadvisor.welcome.s5.body",
+      "text": "按 {0} 显示地图标记。齿轮可打开选项和本教程。"
     },
     {
       "key": "cityadvisor.config.showTour",
@@ -3277,22 +3261,6 @@
       "text": "关闭"
     },
     {
-      "key": "cityadvisor.whatsnew.v120.title",
-      "text": "1.2.0 · 目标计划与警报"
-    },
-    {
-      "key": "cityadvisor.whatsnew.v120.body",
-      "text": "城市标签页为下一颗星的每个目标给出“这样做”计划。游戏警报附带解决办法，并且都能显示在地图上。还有新功能：各区域的犯罪成因、缓解计划、每条建议的资金检查，以及建造时保留的计划图钉。"
-    },
-    {
-      "key": "cityadvisor.whatsnew.v110.title",
-      "text": "1.1.0 · 城市标签页与财务"
-    },
-    {
-      "key": "cityadvisor.whatsnew.v110.body",
-      "text": "城市标签页显示下一颗星、你的财务和城市的脉搏。服务有“已满”和“饱和”两个等级，浪费的钱会被标出。点击站点卡片或线路，即可在地图上聚焦它。"
-    },
-    {
       "key": "cityadvisor.config.theme",
       "text": "主题"
     },
@@ -3310,19 +3278,11 @@
     },
     {
       "key": "cityadvisor.welcome.s3.title",
-      "text": "看懂等级"
+      "text": "从“优先”开始"
     },
     {
       "key": "cityadvisor.welcome.s3.body",
-      "text": "每张服务卡显示一个等级：OK（绿）、留意（黄）、警告（橙）或严重（红）。“留意”表示目前还没有问题。点击一张卡片，即可按该服务筛选列表和地图。"
-    },
-    {
-      "key": "cityadvisor.welcome.s7.title",
-      "text": "更好的公交"
-    },
-    {
-      "key": "cityadvisor.welcome.s7.body",
-      "text": "交通给出公交建议：乘客少的线路、慢线路、拥堵的街道，以及步行范围内没有站点的住宅。建议的站点会说明怎么做：给线路加站点、延伸线路，或新建一条通向工作区的线路。用“显示”按钮可在地图上查看。"
+      "text": "在“问题”中，标有“优先”的卡片花同样的钱解决最多。免费步骤排在前面。"
     },
     {
       "key": "cityadvisor.busadvice.coverage.causeTotal",
@@ -3649,36 +3609,20 @@
       "text": "在有岗位和服务的地方为此类住宅划区。"
     },
     {
+      "key": "cityadvisor.whatsnew.v130.value.title",
+      "text": "性价比优先"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v130.value.body",
+      "text": "每个问题都会比较开启、拨款和新建：花同样的钱解决最多的办法排在前面。"
+    },
+    {
       "key": "cityadvisor.whatsnew.v130.money.title",
-      "text": "现金怎么用"
+      "text": "资金与需求"
     },
     {
       "key": "cityadvisor.whatsnew.v130.money.body",
-      "text": "City Advisor会告诉你何时偿还债务、何时动用主权基金。它还会显示你的收益和剩余现金。"
-    },
-    {
-      "key": "cityadvisor.whatsnew.v130.demand.title",
-      "text": "用通俗的话解读需求"
-    },
-    {
-      "key": "cityadvisor.whatsnew.v130.demand.body",
-      "text": "“城市”页签显示每个类别缺少或多出多少居民和岗位。在游戏放弃建筑之前，它会提醒你。"
-    },
-    {
-      "key": "cityadvisor.whatsnew.v130.consequence.title",
-      "text": "如果不采取行动"
-    },
-    {
-      "key": "cityadvisor.whatsnew.v130.consequence.body",
-      "text": "问题卡片现在会在原因和解决办法旁边说明：如果不采取行动会怎样。"
-    },
-    {
-      "key": "cityadvisor.whatsnew.v121.title",
-      "text": "1.2.1 · 公交建议与深色主题"
-    },
-    {
-      "key": "cityadvisor.whatsnew.v121.body",
-      "text": "公交线路会获得关于拥堵路段、乘客少的线路和没有站点区域的建议。面板现在有深色主题，扫描也不会再卡住大城市。"
+      "text": "关于债务和基金、缺少的居民和工作，以及不采取行动会发生什么的建议。"
     },
     {
       "key": "cityadvisor.finance.negative.causeNow",

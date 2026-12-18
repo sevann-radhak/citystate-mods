@@ -42,9 +42,8 @@ namespace CityAdvisor.Tests
             "demand.jobs.need", "demand.balance", "demand.rising", "demand.falling", "demand.toward",
             "demand.joined", "demand.lines", "demand.abandon.title", "demand.abandon.fixHomes",
             "demand.abandon.fixJobs", "demand.surplus.title", "demand.surplus.fix", "demand.max.title",
-            "demand.max.fix", "whatsnew.v130.money.title", "whatsnew.v130.money.body", "whatsnew.v130.demand.title",
-            "whatsnew.v130.demand.body", "whatsnew.v130.consequence.title", "whatsnew.v130.consequence.body",
-            "whatsnew.v121.title", "whatsnew.v121.body",
+            "demand.max.fix", "whatsnew.v130.money.title", "whatsnew.v130.money.body", "whatsnew.v130.value.title",
+            "whatsnew.v130.value.body",
         };
 
         /// <summary>1.3.0 C1, C5 and the audit fixes: the keys that the audit added or changed (also in <see cref="ChangedKeys"/>).</summary>

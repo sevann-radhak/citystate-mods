@@ -2,10 +2,12 @@
 
 A read-only advisor for Citystate Metropolis. It shows public services, explains problems, and proposes where to build next. It never changes the city.
 
-**Version:** 1.3.0 · **Languages:** 14 · **Tests:** 1048 (+18 local contract tests) · **License:** MIT
+**Version:** 1.3.0 · **Languages:** 14 · **Tests:** 1137 (+18 local contract tests) · **License:** MIT
 
 ## Changes in 1.3.0
 
+- **Best value first.** For each problem the mod compares improving what exists (switch on a closed building, raise its budget) and building new, in one model. The option that solves most of the problem for each ₼ (price plus 12 months of costs) wins. Closed buildings are switched on one at a time, best value first; with a negative monthly balance the others wait until it is positive. The police station that cuts most crime per ₼ comes first, unless another one cuts almost double.
+- **Balance after a load.** From a load until the first month change the game's monthly balance is not final, so the mod does not show it (header, Finances, money lines and months of cash). It shows up by itself when the game confirms it.
 - **If you do nothing.** Problem cards have a new line between the cause and the solution: what the game does if you do not act. Only facts read in the game's code.
 - **What to do with your cash.** With spare cash, a card says to pay back debt, to put money in the sovereign fund, or to move the fund to the debt. It names the button of the Budget window, says how much your monthly balance goes up, and always keeps at least 3 months of costs in cash.
 - **Demand in plain words.** The City tab has a Demand section: for each class, how many residents or jobs are missing or too many, where business demand is going, and a warning before the game abandons buildings or moves homes down a class.
@@ -13,7 +15,7 @@ A read-only advisor for Citystate Metropolis. It shows public services, explains
 - **Good practices.** The City tab ends with four habits: protect what is hard to get back, read the limits (EXPAND cannot be undone), stop in time, and check your choice.
 - **Clearer texts.** Help texts of money, quality of life and productivity give the game's real numbers. EXPAND advice for a building that is nearly full says that it cannot be undone. Replacing a building: build the new one first.
 - **Detail box.** A selected problem card gets a taller box when the window has room; the solution always has priority and nothing is drawn under the buttons.
-- **What's new window.** Three cards for 1.3.0. The 1.2.1 news is one card without buttons, and the NEW chips of 1.2.1 are gone.
+- **Tutorials (release rule).** The welcome tour has 5 steps and reads in about 28 s (limit 30 s). The What's new window has two 1.3.0 cards and reads in about 14 s (limit 15 s) for any version a player comes from; older cards went out. A unit test checks both limits.
 - Details: [`docs/DESIGN-v1.3.0.md`](../../docs/DESIGN-v1.3.0.md).
 
 ## Changes in 1.2.1

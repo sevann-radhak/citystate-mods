@@ -1738,7 +1738,7 @@
     },
     {
       "key": "cityadvisor.welcome.s1.body",
-      "text": "City Advisor kamu hizmetlerinizi izler ve vatandaşlar şikayet etmeden önce neyi düzeltmeniz gerektiğini söyler. Yalnızca şehrinizi okur, hiçbir şeyi değiştirmez. Bu kısa tur 30 saniye sürer."
+      "text": "Şehrinizi okur ve önce neyi düzeltmeniz gerektiğini söyler: neden, çözüm ve maliyet. Şehrinizi asla değiştirmez."
     },
     {
       "key": "cityadvisor.welcome.s2.title",
@@ -1746,39 +1746,23 @@
     },
     {
       "key": "cityadvisor.welcome.s2.body",
-      "text": "Yüzen City Advisor simgesine tıklayın veya {0} tuşuna basın. Simgedeki kırmızı rozet sizi bekleyen sorunları sayar."
+      "text": "Yüzen simgeye tıklayın veya {0} tuşuna basın. Kırmızı rozet sorunları sayar."
     },
     {
       "key": "cityadvisor.welcome.s4.title",
-      "text": "Sorunlar olmadan önce çözün"
-    },
-    {
-      "key": "cityadvisor.welcome.s4.body",
-      "text": "Sorunlar sekmesi, önce ilgilenmeniz gerekenleri nedeni ve çözümüyle listeler. İzle, \"henüz sorun değil\" demektir: önceden planlayın. Planla, yeni bir bina için en iyi yeri ve maliyetini gösterir."
-    },
-    {
-      "key": "cityadvisor.welcome.s5.title",
       "text": "Şehir sekmesi"
     },
     {
-      "key": "cityadvisor.welcome.s5.body",
-      "text": "Üstten Şehir'e geçin. Sonraki yıldızın hedeflerini (her biri bir \"Bunu yapın\" planıyla), mali durumunuzu (nakit, borç, gelir), eğilimlerle şehrin nabzını ve şehir uyarılarını gösterir. Tek bir düğme tüm uyarıları haritada gösterir."
+      "key": "cityadvisor.welcome.s4.body",
+      "text": "Bir planla sonraki yıldızınız, paranız ve şehir uyarıları."
     },
     {
-      "key": "cityadvisor.welcome.s6.title",
-      "text": "Haritada görün"
-    },
-    {
-      "key": "cityadvisor.welcome.s6.body",
-      "text": "İşaretleri göstermek için {0} tuşuna basın. Haritayı süzmek için bir hizmet kartına tıklayın: hizmet alanları, otobüs hatları, tıkalı sokaklar, doğa, risk altındaki evler ve takip edebileceğiniz hizmet araçları."
-    },
-    {
-      "key": "cityadvisor.welcome.s8.title",
+      "key": "cityadvisor.welcome.s5.title",
       "text": "Hazırsınız!"
     },
     {
-      "key": "cityadvisor.welcome.s8.body",
-      "text": "Paneldeki dişlide dil, yazı boyutu, harita katmanları ve Açık veya Koyu tema var. Bu turu oradan yeniden açabilirsiniz. Şehrinizi kurarken iyi eğlenceler!"
+      "key": "cityadvisor.welcome.s5.body",
+      "text": "Harita işaretleri için {0} tuşuna basın. Dişli, seçenekleri ve bu turu açar."
     },
     {
       "key": "cityadvisor.config.showTour",
@@ -3277,22 +3261,6 @@
       "text": "Kapat"
     },
     {
-      "key": "cityadvisor.whatsnew.v120.title",
-      "text": "1.2.0 · Hedef planları ve uyarılar"
-    },
-    {
-      "key": "cityadvisor.whatsnew.v120.body",
-      "text": "Şehir sekmesi, sonraki yıldızın her hedefi için bir \"Bunu yapın\" planı verir. Oyun uyarıları çözümüyle gelir ve hepsi haritada gösterilebilir. Ayrıca yeni: bölge başına suç nedenleri, rahatlatma planı, her öneride para kontrolü ve inşa ederken kalan plan iğnesi."
-    },
-    {
-      "key": "cityadvisor.whatsnew.v110.title",
-      "text": "1.1.0 · Şehir sekmesi ve mali durum"
-    },
-    {
-      "key": "cityadvisor.whatsnew.v110.body",
-      "text": "Şehir sekmesi sonraki yıldızı, mali durumunuzu ve şehrin nabzını gösterir. Hizmetlerin Dolu ve Doygun seviyeleri var, boşa giden para işaretlenir. Haritada görmek için bir durak kartına veya hatta tıklayın."
-    },
-    {
       "key": "cityadvisor.config.theme",
       "text": "Tema"
     },
@@ -3310,19 +3278,11 @@
     },
     {
       "key": "cityadvisor.welcome.s3.title",
-      "text": "Seviyeleri anlayın"
+      "text": "«Önce» ile başlayın"
     },
     {
       "key": "cityadvisor.welcome.s3.body",
-      "text": "Her hizmet kartı bir seviye gösterir: OK (yeşil), İzle (sarı), Uyarı (turuncu) veya Kritik (kırmızı). İzle, henüz bir sorun olmadığı anlamına gelir. Listeyi ve haritayı o hizmete göre süzmek için bir karta tıklayın."
-    },
-    {
-      "key": "cityadvisor.welcome.s7.title",
-      "text": "Daha iyi otobüsler"
-    },
-    {
-      "key": "cityadvisor.welcome.s7.body",
-      "text": "Ulaşım otobüs önerileri verir: az yolcusu olan hatlar, yavaş hatlar, tıkanık sokaklar ve yürüme mesafesinde durağı olmayan evler. Önerilen duraklar ne yapılacağını söyler: bir hatta durak eklemek, bir hattı uzatmak veya iş bölgesine yeni hat kurmak. Haritada görmek için Göster düğmelerini kullanın."
+      "text": "Sorunlar'da «Önce» kartı paranıza göre en çok sorunu çözer. Ücretsiz adımlar önce gelir."
     },
     {
       "key": "cityadvisor.busadvice.coverage.causeTotal",
@@ -3649,36 +3609,20 @@
       "text": "Bu sınıftan konutları iş ve hizmetlerin olduğu yerlerde imar et."
     },
     {
+      "key": "cityadvisor.whatsnew.v130.value.title",
+      "text": "En iyi değer önce"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v130.value.body",
+      "text": "Her sorun açmayı, finanse etmeyi ve inşa etmeyi karşılaştırır: paranıza göre en çok çözen çözüm önce gelir."
+    },
+    {
       "key": "cityadvisor.whatsnew.v130.money.title",
-      "text": "Kasayla ne yapılır"
+      "text": "Para ve talep"
     },
     {
       "key": "cityadvisor.whatsnew.v130.money.body",
-      "text": "City Advisor, borcu ne zaman ödemen, egemen fonu ne zaman kullanman gerektiğini söyler. Ne kazandığını ve kasada ne kaldığını gösterir."
-    },
-    {
-      "key": "cityadvisor.whatsnew.v130.demand.title",
-      "text": "Talep, sade bir dille"
-    },
-    {
-      "key": "cityadvisor.whatsnew.v130.demand.body",
-      "text": "Şehir sekmesi, her sınıfta kaç sakin ve işin eksik ya da fazla olduğunu söyler. Oyun binaları terk etmeden önce uyarır."
-    },
-    {
-      "key": "cityadvisor.whatsnew.v130.consequence.title",
-      "text": "Hiçbir şey yapmazsan"
-    },
-    {
-      "key": "cityadvisor.whatsnew.v130.consequence.body",
-      "text": "Sorun kartları artık neden ve çözümün yanında, hiçbir şey yapmazsan ne olacağını da söyler."
-    },
-    {
-      "key": "cityadvisor.whatsnew.v121.title",
-      "text": "1.2.1 · Otobüs önerileri ve koyu tema"
-    },
-    {
-      "key": "cityadvisor.whatsnew.v121.body",
-      "text": "Otobüs hatları tıkalı sokaklar, az yolcusu olan hatlar ve durağı olmayan alanlar için öneriler alır. Panelin artık koyu bir teması var ve taramalar büyük şehirleri artık dondurmaz."
+      "text": "Borç ve fon, eksik sakinler ve işler, hiçbir şey yapmazsanız ne olacağı hakkında öneriler."
     },
     {
       "key": "cityadvisor.finance.negative.causeNow",
