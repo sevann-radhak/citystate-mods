@@ -2781,6 +2781,26 @@
       "text": "Stadsgegevens lezen…"
     },
     {
+      "key": "cityadvisor.budget.lower.title",
+      "text": "{0}: verlaag het budget van {1} halflege gebouwen"
+    },
+    {
+      "key": "cityadvisor.budget.lower.cause",
+      "text": "Je maandsaldo is {2}. Deze gebouwen gebruiken hoogstens {3}% van hun plaatsen en {0} heeft geen probleem."
+    },
+    {
+      "key": "cityadvisor.budget.lower.fix",
+      "text": "Zet hun budget op {4}% in de inspector: bespaart ongeveer {5}/maand. Hun servicekwaliteit daalt met ongeveer {6}%."
+    },
+    {
+      "key": "cityadvisor.crime.step.policeFunding",
+      "text": "Stadsfinanciering van de politie naar 100% (nu {0}%, budgetpaneel)"
+    },
+    {
+      "key": "cityadvisor.crime.step.policeFundingCost",
+      "text": "Stadsfinanciering van de politie naar 100% (nu {0}%, budgetpaneel, ongeveer +{1}/maand)"
+    },
+    {
       "key": "cityadvisor.crime.step.switchOnPolice",
       "text": "Zet de {0} politiebureaus in de buurt aan die uit staan (aan-knop in de inspector): ongeveer +{1}/maand"
     },

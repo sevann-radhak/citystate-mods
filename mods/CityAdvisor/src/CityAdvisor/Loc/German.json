@@ -2781,6 +2781,26 @@
       "text": "Stadtdaten werden gelesen…"
     },
     {
+      "key": "cityadvisor.budget.lower.title",
+      "text": "{0}: Budget von {1} halb leeren Gebäuden senken"
+    },
+    {
+      "key": "cityadvisor.budget.lower.cause",
+      "text": "Dein Monatssaldo ist {2}. Diese Gebäude nutzen höchstens {3}% ihrer Plätze und {0} hat kein Problem."
+    },
+    {
+      "key": "cityadvisor.budget.lower.fix",
+      "text": "Setze ihr Budget im Inspektor auf {4}%: spart etwa {5}/Monat. Ihre Servicequalität sinkt um etwa {6}%."
+    },
+    {
+      "key": "cityadvisor.crime.step.policeFunding",
+      "text": "Städtische Finanzierung der Polizei auf 100% (jetzt {0}%, Budgetfenster)"
+    },
+    {
+      "key": "cityadvisor.crime.step.policeFundingCost",
+      "text": "Städtische Finanzierung der Polizei auf 100% (jetzt {0}%, Budgetfenster, etwa +{1}/Monat)"
+    },
+    {
       "key": "cityadvisor.crime.step.switchOnPolice",
       "text": "Schalte die {0} ausgeschalteten Polizeiwachen in der Nähe ein (Einschaltknopf im Inspektor): etwa +{1}/Monat"
     },

@@ -2781,6 +2781,26 @@
       "text": "都市データを読み込み中…"
     },
     {
+      "key": "cityadvisor.budget.lower.title",
+      "text": "{0}: 半分空いている{1}棟の予算を下げる"
+    },
+    {
+      "key": "cityadvisor.budget.lower.cause",
+      "text": "月の収支は{2}です。これらの建物の利用は定員の{3}%以下で、{0}に問題はありません。"
+    },
+    {
+      "key": "cityadvisor.budget.lower.fix",
+      "text": "インスペクターで予算を{4}%にしてください: 月約{5}の節約。サービスの質は約{6}%下がります。"
+    },
+    {
+      "key": "cityadvisor.crime.step.policeFunding",
+      "text": "警察への市の資金を100%に(現在{0}%、予算パネル)"
+    },
+    {
+      "key": "cityadvisor.crime.step.policeFundingCost",
+      "text": "警察への市の資金を100%に(現在{0}%、予算パネル、月約+{1})"
+    },
+    {
       "key": "cityadvisor.crime.step.switchOnPolice",
       "text": "近くの停止中の警察署{0}棟をオンにしてください(インスペクターの電源ボタン): 月約+{1}"
     },

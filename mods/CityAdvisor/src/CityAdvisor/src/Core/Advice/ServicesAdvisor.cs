@@ -75,6 +75,7 @@ namespace CityAdvisor.src.Core.Advising
             {
                 result[i] = WithSwitchOn(result[i], city);
             }
+            result.AddRange(BudgetLowerAdvice(city, result));
             return result;
         }
 
@@ -529,6 +530,10 @@ namespace CityAdvisor.src.Core.Advising
             {
                 return YearCost(0.0, SwitchOnMonthly(step, city));
             }
+            if (step.Action == CrimeAction.PoliceFunding)
+            {
+                return YearCost(0.0, FundingRaise(city, CoverageService.Police));
+            }
             return null;
         }
 
@@ -572,6 +577,13 @@ namespace CityAdvisor.src.Core.Advising
             if (step.Action == CrimeAction.SwitchOnPolice)
             {
                 return new TextRef(CrimeKeys.Step(step.Action), step.Args[0], new MoneyArg(SwitchOnMonthly(step, city)));
+            }
+            if (step.Action == CrimeAction.PoliceFunding)
+            {
+                float raise = FundingRaise(city, CoverageService.Police);
+                return raise > 0f
+                    ? new TextRef(CrimeKeys.StepWithCost(step.Action), step.Args[0], new MoneyArg(raise))
+                    : new TextRef(CrimeKeys.Step(step.Action), step.Args[0]);
             }
 
             object[] args = step.Action switch
@@ -823,6 +835,74 @@ namespace CityAdvisor.src.Core.Advising
 
         /// <summary>What an option gives for each ₼: its reduction over its year cost. A free option is worth the most.</summary>
         public static double Value(double reduction, double yearCost) => reduction <= 0.0 ? 0.0 : yearCost <= 1.0 ? double.MaxValue : reduction / yearCost;
+
+        /// <summary>
+        /// The added monthly cost to raise the city funding of a service to 100 % (the budget panel): the open buildings of the
+        /// service, cost x (100 - F) / F each. The funding is one value for the group, read per building (Budget.GetGlobalFunding).
+        /// </summary>
+        public static float FundingRaise(CitySnapshot city, CoverageService service) =>
+            city.Report.Buildings.Where(b => b.Snapshot.Service == service && b.IsOpen && !b.Snapshot.IsFleet
+                    && b.Snapshot.FundingPercent > 0f && b.Snapshot.FundingPercent < 100f)
+                .Sum(b => b.Snapshot.MonthlyCost * (100f - b.Snapshot.FundingPercent) / b.Snapshot.FundingPercent);
+
+        /// <summary>Budget a building can go down to without a warning (the "low budget" rule warns below it).</summary>
+        public const float LowerBudgetTo = Thresholds.BuildingBudgetWarning;
+
+        /// <summary>A building uses at most this share of its places to be "underused" (1.3.0, budget advice).</summary>
+        public const float UnderusedShare = 0.5f;
+
+        /// <summary>
+        /// Lower the budget (1.3.0): the monthly balance is negative, the service has no warning or critical card, and some of its
+        /// open buildings use at most half of their places at a budget above 75 %. To 75 % saves cost x (B - 75) / B a month each;
+        /// their quality falls by the same share (quality is in proportion to the budget). One card per service, the biggest saving first.
+        /// </summary>
+        public static IReadOnlyList<Advice> BudgetLowerAdvice(CitySnapshot city, IReadOnlyList<Advice> cards)
+        {
+            List<Advice> result = new();
+            float? flow = city.State?.MonthlyCashFlow;
+            if (!flow.HasValue || flow.Value >= 0f)
+            {
+                return result;
+            }
+            foreach (IGrouping<CoverageService, BuildingReport> g in city.Report.Buildings
+                .Where(Underused).GroupBy(b => b.Snapshot.Service.Value))
+            {
+                if (HasProblem(g.Key, cards))
+                {
+                    continue;
+                }
+                List<BuildingReport> list = g.ToList();
+                float saving = list.Sum(b => b.Snapshot.MonthlyCost * (b.Snapshot.BuildingBudget - LowerBudgetTo) / b.Snapshot.BuildingBudget);
+                if (saving < 1f)
+                {
+                    continue;
+                }
+                result.Add(Card(g.Key, "budgetLower", Severity.Info) with
+                {
+                    TitleKey = TextKeys.BudgetLowerTitle,
+                    CauseKey = TextKeys.BudgetLowerCause,
+                    FixKey = TextKeys.BudgetLowerFix,
+                    Args = new object[] { g.Key, list.Count, new MoneyArg(flow.Value), Rounding.Whole(UnderusedShare * 100f),
+                        Rounding.Whole(LowerBudgetTo), new MoneyArg(saving), Rounding.Whole(100f - (LowerBudgetTo / list.Max(b => b.Snapshot.BuildingBudget) * 100f)) },
+                    Impact = Impact.Economy,
+                    Places = list.Select(b => new MapTarget(b.Snapshot.X, b.Snapshot.Y, b.Snapshot.Z)).ToList(),
+                    Target = new MapTarget(list[0].Snapshot.X, list[0].Snapshot.Y, list[0].Snapshot.Z),
+                });
+            }
+            return result.OrderByDescending(a => ((MoneyArg)a.Args[5]).Value).ToList();
+        }
+
+        /// <summary>An open building with a budget above 75 % that uses at most half of its places (no utility, no depot).</summary>
+        public static bool Underused(BuildingReport b) =>
+            b.IsOpen && b.Snapshot.IsBuilt && !b.Snapshot.IsFleet && b.Snapshot.Service.HasValue && !b.Snapshot.Category.IsUtility()
+            && b.Snapshot.Capacity > 0f && b.Snapshot.MonthlyCost > 0f && b.Snapshot.BuildingBudget > LowerBudgetTo
+            && b.Snapshot.Users <= b.Snapshot.Capacity * UnderusedShare;
+
+        /// <summary>The service has a warning or critical card (its own, or crime for the police, health for hospitals).</summary>
+        private static bool HasProblem(CoverageService service, IReadOnlyList<Advice> cards) =>
+            cards.Any(c => c.Severity >= Severity.Warning && (c.Service == service
+                || (service == CoverageService.Police && c.Id != null && c.Id.StartsWith("crime|", StringComparison.Ordinal))
+                || (service == CoverageService.Hospital && c.Id == HealthId)));
 
         /// <summary>The added monthly cost to raise the building's budget to 100 %: cost x (100 - B) / B (LotData.GetServiceCost).</summary>
         public static float BudgetRaise(BuildingSnapshot s) =>

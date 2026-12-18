@@ -2777,6 +2777,26 @@
       "text": "Reading city data…"
     },
     {
+      "key": "cityadvisor.budget.lower.title",
+      "text": "{0}: lower the budget of {1} half-empty buildings"
+    },
+    {
+      "key": "cityadvisor.budget.lower.cause",
+      "text": "Your monthly balance is {2}. These buildings use at most {3}% of their places, and {0} has no problem."
+    },
+    {
+      "key": "cityadvisor.budget.lower.fix",
+      "text": "Set their budget to {4}% in the inspector: saves about {5}/month. Their service quality falls by about {6}%."
+    },
+    {
+      "key": "cityadvisor.crime.step.policeFunding",
+      "text": "City funding for the police to 100% (now {0}%, budget panel)"
+    },
+    {
+      "key": "cityadvisor.crime.step.policeFundingCost",
+      "text": "City funding for the police to 100% (now {0}%, budget panel, about +{1}/month)"
+    },
+    {
       "key": "cityadvisor.crime.step.switchOnPolice",
       "text": "Switch on the {0} police stations that are off near here (power button in the inspector): about +{1}/month"
     },

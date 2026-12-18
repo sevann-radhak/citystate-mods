@@ -367,6 +367,9 @@ namespace CityAdvisor.src.Core.Localization
         public const string LegendRowTooltip = Prefix + "legend.rowTooltip";
         public const string CityHeadPopulation = Prefix + "city.head.population";
         public const string CityReading = Prefix + "city.reading";
+        public const string BudgetLowerTitle = Prefix + "budget.lower.title";
+        public const string BudgetLowerCause = Prefix + "budget.lower.cause";
+        public const string BudgetLowerFix = Prefix + "budget.lower.fix";
         public const string CityHeadStars = Prefix + "city.head.stars";
         public const string CityHeadCash = Prefix + "city.head.cash";
         public const string CityHeadFlow = Prefix + "city.head.flow";

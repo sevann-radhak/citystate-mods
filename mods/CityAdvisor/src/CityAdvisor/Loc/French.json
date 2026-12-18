@@ -2781,6 +2781,26 @@
       "text": "Lecture des données de la ville…"
     },
     {
+      "key": "cityadvisor.budget.lower.title",
+      "text": "{0} : baissez le budget de {1} bâtiments à moitié vides"
+    },
+    {
+      "key": "cityadvisor.budget.lower.cause",
+      "text": "Votre solde mensuel est de {2}. Ces bâtiments utilisent au plus {3}% de leurs places et {0} n'a pas de problème."
+    },
+    {
+      "key": "cityadvisor.budget.lower.fix",
+      "text": "Mettez leur budget à {4}% dans l'inspecteur : économise environ {5}/mois. La qualité de leur service baisse d'environ {6}%."
+    },
+    {
+      "key": "cityadvisor.crime.step.policeFunding",
+      "text": "Financement de la police à 100% (maintenant {0}%, panneau du budget)"
+    },
+    {
+      "key": "cityadvisor.crime.step.policeFundingCost",
+      "text": "Financement de la police à 100% (maintenant {0}%, panneau du budget, environ +{1}/mois)"
+    },
+    {
       "key": "cityadvisor.crime.step.switchOnPolice",
       "text": "Allumez les {0} commissariats éteints près d'ici (bouton d'alimentation dans l'inspecteur) : environ +{1}/mois"
     },

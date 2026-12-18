@@ -2781,6 +2781,26 @@
       "text": "Şehir verileri okunuyor…"
     },
     {
+      "key": "cityadvisor.budget.lower.title",
+      "text": "{0}: yarı boş {1} binanın bütçesini düşür"
+    },
+    {
+      "key": "cityadvisor.budget.lower.cause",
+      "text": "Aylık bakiyen {2}. Bu binalar yerlerinin en fazla %{3}'ünü kullanıyor ve {0} için sorun yok."
+    },
+    {
+      "key": "cityadvisor.budget.lower.fix",
+      "text": "Denetleyicide bütçelerini %{4} yap: ayda yaklaşık {5} tasarruf. Hizmet kalitesi yaklaşık %{6} düşer."
+    },
+    {
+      "key": "cityadvisor.crime.step.policeFunding",
+      "text": "Polis için şehir finansmanını %100 yap (şu an %{0}, bütçe paneli)"
+    },
+    {
+      "key": "cityadvisor.crime.step.policeFundingCost",
+      "text": "Polis için şehir finansmanını %100 yap (şu an %{0}, bütçe paneli, ayda yaklaşık +{1})"
+    },
+    {
       "key": "cityadvisor.crime.step.switchOnPolice",
       "text": "Yakındaki kapalı {0} karakolu aç (denetleyicideki güç düğmesi): ayda yaklaşık +{1}"
     },

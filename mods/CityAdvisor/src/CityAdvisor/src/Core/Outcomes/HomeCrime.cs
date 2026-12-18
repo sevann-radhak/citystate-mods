@@ -176,6 +176,9 @@ namespace CityAdvisor.src.Core.Outcomes
 
         /// <summary>1.3.0: police stations near the area are switched off. Args: count, lots of the stations (int[]).</summary>
         SwitchOnPolice,
+
+        /// <summary>1.3.0: the city funding of the police (budget panel) is below 100 %. Args: the funding now.</summary>
+        PoliceFunding,
     }
 
     /// <summary>A built police station that is switched off (1.3.0): where it is and its places.</summary>
@@ -343,12 +346,13 @@ namespace CityAdvisor.src.Core.Outcomes
             public float NewPoliceQuality;
             public readonly Dictionary<int, float> SwitchedOn = new();
             public bool Middle;
+            public bool FundPolice;
 
             public bool ChangesSchools => SchoolRoom.Count > 0 || SchoolBudget.Count > 0 || NewElementary || NewHighSchool;
 
             public Scenario Copy()
             {
-                Scenario c = new() { Educate = Educate, NewElementary = NewElementary, NewHighSchool = NewHighSchool, NewPolice = NewPolice, NewPoliceQuality = NewPoliceQuality, Middle = Middle };
+                Scenario c = new() { Educate = Educate, NewElementary = NewElementary, NewHighSchool = NewHighSchool, NewPolice = NewPolice, NewPoliceQuality = NewPoliceQuality, Middle = Middle, FundPolice = FundPolice };
                 c.NewPoliceLots.UnionWith(NewPoliceLots);
                 foreach (KeyValuePair<int, float> p in SwitchedOn)
                 {
@@ -417,10 +421,11 @@ namespace CityAdvisor.src.Core.Outcomes
             {
                 bool room = s.PoliceRoom.Contains(l.PoliceLot);
                 bool budget = s.PoliceBudget.Contains(l.PoliceLot);
-                if (room || budget)
+                bool fund = s.FundPolice && l.PoliceFunding < 100f;
+                if (room || budget || fund)
                 {
                     float old = CrimeMath.SchoolQuality(100f, l.PoliceUtilization, l.PoliceBudget, l.PoliceFunding);
-                    float now = CrimeMath.SchoolQuality(100f, room ? 100f : l.PoliceUtilization, budget ? 100f : l.PoliceBudget, l.PoliceFunding);
+                    float now = CrimeMath.SchoolQuality(100f, room ? 100f : l.PoliceUtilization, budget ? 100f : l.PoliceBudget, fund ? 100f : l.PoliceFunding);
                     quality = Math.Max(0f, Math.Min(100f, quality + (now - old)));
                 }
             }
@@ -579,6 +584,15 @@ namespace CityAdvisor.src.Core.Outcomes
                     (s, lot) => s.PoliceBudget.Add(lot));
                 BestOf(CrimeAction.PoliceRoom, top4.Where(l => l.PoliceUtilization < 100f).Select(l => (l.PoliceLot, Rounding.Whole(l.PoliceUsage * 100f))),
                     (s, lot) => s.PoliceRoom.Add(lot));
+                // 1.3.0: the city funding of the police (one value for all stations) to 100 %.
+                List<CrimeInput> underfunded = near.Select(n => n.Lot).Where(l => l.PoliceLot >= 0 && l.PoliceFunding < 100f).ToList();
+                if (underfunded.Count > 0)
+                {
+                    Scenario s = waited.Copy();
+                    s.FundPolice = true;
+                    Add(CrimeAction.PoliceFunding, CutOf(s), -1, Rounding.Whole(underfunded.Min(l => l.PoliceFunding)));
+                }
+
                 // 1.3.0: the stations that are off near the area, switched on, with their real places and reach.
                 Dictionary<int, float> switched = SwitchOn(members, near.Select(n => n.Lot), ctx.OffStations, out int[] stationLots);
                 trace.Append(" [" + members.Count + " lots: off " + ctx.OffStations.Count + ", near " + stationLots.Length + ", serve " + switched.Count
@@ -650,6 +664,7 @@ namespace CityAdvisor.src.Core.Outcomes
                         case CrimeAction.PoliceRoom: all.PoliceRoom.Add(step.TargetLot); break;
                         case CrimeAction.NewPolice: all.NewPolice = true; all.NewPoliceLots.UnionWith(newPoliceLots); all.NewPoliceQuality = newPoliceQuality; break;
                         case CrimeAction.MiddleClass: all.Middle = true; break;
+                        case CrimeAction.PoliceFunding: all.FundPolice = true; break;
                         case CrimeAction.SwitchOnPolice:
                             foreach (KeyValuePair<int, float> p in switchedOn)
                             {

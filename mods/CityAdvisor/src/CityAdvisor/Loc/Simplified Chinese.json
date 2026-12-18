@@ -2781,6 +2781,26 @@
       "text": "正在读取城市数据…"
     },
     {
+      "key": "cityadvisor.budget.lower.title",
+      "text": "{0}:降低{1}座半空建筑的预算"
+    },
+    {
+      "key": "cityadvisor.budget.lower.cause",
+      "text": "你的月度收支为{2}。这些建筑最多使用{3}%的名额,且{0}没有问题。"
+    },
+    {
+      "key": "cityadvisor.budget.lower.fix",
+      "text": "在检查器中把预算设为{4}%:每月约节省{5}。服务质量下降约{6}%。"
+    },
+    {
+      "key": "cityadvisor.crime.step.policeFunding",
+      "text": "将警察的城市资金调到100%(当前{0}%,预算面板)"
+    },
+    {
+      "key": "cityadvisor.crime.step.policeFundingCost",
+      "text": "将警察的城市资金调到100%(当前{0}%,预算面板,每月约+{1})"
+    },
+    {
       "key": "cityadvisor.crime.step.switchOnPolice",
       "text": "开启附近已关闭的{0}座警察局(检查器中的电源按钮):每月约+{1}"
     },

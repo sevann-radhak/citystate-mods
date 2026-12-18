@@ -2781,6 +2781,26 @@
       "text": "도시 데이터를 읽는 중…"
     },
     {
+      "key": "cityadvisor.budget.lower.title",
+      "text": "{0}: 절반이 빈 건물 {1}곳의 예산 낮추기"
+    },
+    {
+      "key": "cityadvisor.budget.lower.cause",
+      "text": "월 수지는 {2}입니다. 이 건물들은 자리의 {3}% 이하만 쓰고 {0}에는 문제가 없습니다."
+    },
+    {
+      "key": "cityadvisor.budget.lower.fix",
+      "text": "인스펙터에서 예산을 {4}%로 설정하세요: 월 약 {5} 절약. 서비스 품질은 약 {6}% 떨어집니다."
+    },
+    {
+      "key": "cityadvisor.crime.step.policeFunding",
+      "text": "경찰 시 재정을 100%로 (현재 {0}%, 예산 패널)"
+    },
+    {
+      "key": "cityadvisor.crime.step.policeFundingCost",
+      "text": "경찰 시 재정을 100%로 (현재 {0}%, 예산 패널, 월 약 +{1})"
+    },
+    {
       "key": "cityadvisor.crime.step.switchOnPolice",
       "text": "근처의 꺼진 경찰서 {0}곳을 켜세요(인스펙터의 전원 버튼): 월 약 +{1}"
     },
