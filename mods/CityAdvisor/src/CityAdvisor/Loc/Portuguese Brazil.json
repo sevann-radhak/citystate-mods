@@ -841,6 +841,10 @@
       "text": "Seu orçamento fica negativo com este edifício: aumente os impostos ou espere."
     },
     {
+      "key": "cityadvisor.plan.stillNegative",
+      "text": "Seu saldo mensal já é negativo e cai mais com este edifício: suba os impostos ou espere."
+    },
+    {
       "key": "cityadvisor.detail.beyondTooltip",
       "text": "O jogo soma um custo de distância acima de 400 m. Estas casas ainda têm este serviço."
     },
@@ -1810,7 +1814,7 @@
     },
     {
       "key": "cityadvisor.fix.expenses",
-      "text": "Normal no início: a cidade cresce até preenchê-lo. Não construa mais deste tipo até que ele encha. Não é possível reduzir um edifício."
+      "text": "Normal no início: a cidade cresce até preenchê-lo. Não construa mais deste tipo até que ele encha. Com saldo negativo, um orçamento menor economiza dinheiro (cartão de orçamento)."
     },
     {
       "key": "cityadvisor.status.networkExpenses",

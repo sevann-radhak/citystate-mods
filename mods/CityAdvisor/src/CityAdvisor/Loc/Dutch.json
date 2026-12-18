@@ -841,6 +841,10 @@
       "text": "Je budget wordt negatief met dit gebouw: verhoog de belastingen of wacht."
     },
     {
+      "key": "cityadvisor.plan.stillNegative",
+      "text": "Je maandsaldo is al negatief en daalt verder met dit gebouw: verhoog belastingen of wacht."
+    },
+    {
       "key": "cityadvisor.detail.beyondTooltip",
       "text": "Het spel rekent afstandskosten boven 400 m. Deze woningen hebben deze dienst wel."
     },
@@ -1810,7 +1814,7 @@
     },
     {
       "key": "cityadvisor.fix.expenses",
-      "text": "Normaal in het begin: de stad groeit erin. Bouw er niet meer van dit type tot het vol zit. Een gebouw kun je niet kleiner maken."
+      "text": "Normaal in het begin: de stad groeit erin. Bouw er niet meer van dit type tot het vol zit. Met een negatief saldo bespaart een lager budget geld (budgetkaart)."
     },
     {
       "key": "cityadvisor.status.networkExpenses",

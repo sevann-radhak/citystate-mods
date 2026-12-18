@@ -837,6 +837,10 @@
       "text": "Your budget goes negative with this building: raise taxes or wait."
     },
     {
+      "key": "cityadvisor.plan.stillNegative",
+      "text": "Your monthly balance is already negative and goes lower with this building: raise taxes or wait."
+    },
+    {
       "key": "cityadvisor.detail.beyondTooltip",
       "text": "The game adds a distance cost beyond 400 m. These homes still have this service."
     },
@@ -1806,7 +1810,7 @@
     },
     {
       "key": "cityadvisor.fix.expenses",
-      "text": "Normal at the start: the city grows into it. Do not build more of this type until it fills up. You cannot make a building smaller."
+      "text": "Normal at the start: the city grows into it. Do not build more of this type until it fills up. With a negative balance, a lower budget saves money (budget card)."
     },
     {
       "key": "cityadvisor.status.networkExpenses",

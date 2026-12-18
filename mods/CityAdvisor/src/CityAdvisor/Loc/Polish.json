@@ -841,6 +841,10 @@
       "text": "Z tym budynkiem budżet będzie ujemny: podnieś podatki lub poczekaj."
     },
     {
+      "key": "cityadvisor.plan.stillNegative",
+      "text": "Twój miesięczny bilans jest już ujemny i spadnie jeszcze z tym budynkiem: podnieś podatki lub poczekaj."
+    },
+    {
       "key": "cityadvisor.detail.beyondTooltip",
       "text": "Gra dolicza koszt odległości powyżej 400 m. Te domy nadal mają tę usługę."
     },
@@ -1810,7 +1814,7 @@
     },
     {
       "key": "cityadvisor.fix.expenses",
-      "text": "Na początku to normalne: miasto dorośnie do tego budynku. Nie buduj więcej takich budynków, dopóki się nie zapełni. Budynku nie można zmniejszyć."
+      "text": "Na początku to normalne: miasto dorośnie do tego budynku. Nie buduj więcej takich budynków, dopóki się nie zapełni. Przy ujemnym bilansie niższy budżet oszczędza pieniądze (karta budżetu)."
     },
     {
       "key": "cityadvisor.status.networkExpenses",

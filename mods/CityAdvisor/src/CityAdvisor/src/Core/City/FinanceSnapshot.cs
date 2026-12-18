@@ -64,6 +64,12 @@ namespace CityAdvisor.src.Core.City
 
         public double? DebtToGdp => ModeledGdp > 0 ? DebtTotal / ModeledGdp * 100.0 : (double?)null;
 
+        /// <summary>
+        /// 1.3.0: the debt limit is from the same moment as the GDP. The game: limit = max(100 000, 0.67 x modeledCityGDP).
+        /// After a load the GDP is 0 for some seconds and the limit is the floor: a debt % from it is false.
+        /// </summary>
+        public bool DebtReady => ModeledGdp > 0 && DebtLimit > 0 && DebtLimit >= 0.99 * 0.67 * ModeledGdp;
+
         public bool AutoLoan { get; init; }
 
         /// <summary>AutoLoanRoom()</summary>

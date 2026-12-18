@@ -841,6 +841,10 @@
       "text": "建造后你的预算将为负：请提高税收或等待。"
     },
     {
+      "key": "cityadvisor.plan.stillNegative",
+      "text": "每月收支已为负，建造此建筑后会更低：提高税率或等待。"
+    },
+    {
       "key": "cityadvisor.detail.beyondTooltip",
       "text": "超过 400 米后，游戏会增加距离成本。这些住宅仍然享有此服务。"
     },
@@ -1810,7 +1814,7 @@
     },
     {
       "key": "cityadvisor.fix.expenses",
-      "text": "初期属于正常现象：城市会逐渐增长来填满它。在它住满之前，不要再建这种类型的建筑。建筑无法缩小。"
+      "text": "初期属于正常现象：城市会逐渐增长来填满它。在它住满之前，不要再建这种类型的建筑。收支为负时，降低预算可以省钱（预算卡片）。"
     },
     {
       "key": "cityadvisor.status.networkExpenses",

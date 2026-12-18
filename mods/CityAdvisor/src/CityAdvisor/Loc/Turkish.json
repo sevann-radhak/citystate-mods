@@ -841,6 +841,10 @@
       "text": "Bu binayla bütçen eksiye düşer: vergileri artır ya da bekle."
     },
     {
+      "key": "cityadvisor.plan.stillNegative",
+      "text": "Aylık bakiyen zaten negatif ve bu binayla daha da düşer: vergileri artır veya bekle."
+    },
+    {
       "key": "cityadvisor.detail.beyondTooltip",
       "text": "Oyun 400 m'den sonra mesafe maliyeti ekler. Bu evler bu hizmeti yine de alır."
     },
@@ -1810,7 +1814,7 @@
     },
     {
       "key": "cityadvisor.fix.expenses",
-      "text": "Başlangıçta normaldir: şehir büyüdükçe dolacak. Dolana kadar bu türden daha fazla bina yapma. Bir binayı küçültemezsin."
+      "text": "Başlangıçta normaldir: şehir büyüdükçe dolacak. Dolana kadar bu türden daha fazla bina yapma. Bakiye negatifse, daha düşük bütçe para kazandırır (bütçe kartı)."
     },
     {
       "key": "cityadvisor.status.networkExpenses",

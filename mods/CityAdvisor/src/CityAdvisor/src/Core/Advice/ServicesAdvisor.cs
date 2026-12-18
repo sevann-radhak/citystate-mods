@@ -950,7 +950,8 @@ namespace CityAdvisor.src.Core.Advising
 
         /// <summary>The service has a warning or critical card (its own, or crime for the police, health for hospitals).</summary>
         private static bool HasProblem(CoverageService service, IReadOnlyList<Advice> cards) =>
-            cards.Any(c => c.Severity >= Severity.Warning && (c.Service == service
+            // 1.3.0: "wasted money" is no problem against a lower budget: the lower budget is its saving.
+            cards.Any(c => c.Severity >= Severity.Warning && c.Group?.Problem is not (ProblemId.Expenses or ProblemId.NetworkExpenses) && (c.Service == service
                 || (service == CoverageService.Police && c.Id != null && c.Id.StartsWith("crime|", StringComparison.Ordinal))
                 || (service == CoverageService.Hospital && c.Id == HealthId)));
 

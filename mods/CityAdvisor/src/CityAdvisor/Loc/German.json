@@ -841,6 +841,10 @@
       "text": "Dein Budget wird mit diesem Gebäude negativ: erhöhe die Steuern oder warte."
     },
     {
+      "key": "cityadvisor.plan.stillNegative",
+      "text": "Dein Monatssaldo ist schon negativ und sinkt mit diesem Gebäude weiter: erhöhe die Steuern oder warte."
+    },
+    {
       "key": "cityadvisor.detail.beyondTooltip",
       "text": "Das Spiel berechnet ab 400 m Entfernungskosten. Diese Wohnungen haben den Dienst trotzdem."
     },
@@ -1810,7 +1814,7 @@
     },
     {
       "key": "cityadvisor.fix.expenses",
-      "text": "Am Anfang normal: die Stadt wächst hinein. Baue nicht mehr von dieser Art, bis es voll ist. Ein Gebäude lässt sich nicht verkleinern."
+      "text": "Am Anfang normal: die Stadt wächst hinein. Baue nicht mehr von dieser Art, bis es voll ist. Bei negativem Saldo spart ein niedrigeres Budget Geld (Budgetkarte)."
     },
     {
       "key": "cityadvisor.status.networkExpenses",

@@ -242,6 +242,7 @@ namespace CityAdvisor.src.Core.Outcomes
         public static CrimeOutlook Evaluate(IReadOnlyList<CrimeInput> lots, CrimeClasses classes = null, float newPoliceCapacity = 0f,
             IReadOnlyList<OffStation> offStations = null)
         {
+            SwitchOnTrace = string.Empty;   // 1.3.0: never keep the line of an earlier city or scan
             if (lots == null || lots.Count == 0)
             {
                 return Empty;

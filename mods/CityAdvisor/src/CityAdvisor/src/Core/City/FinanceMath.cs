@@ -107,7 +107,7 @@ namespace CityAdvisor.src.Core.City
 
         public static bool IsHighDebt(FinanceSnapshot f)
         {
-            return f.DebtLimit > 0 && f.DebtTotal > HighDebtShare * f.DebtLimit;
+            return f.DebtReady && f.DebtTotal > HighDebtShare * f.DebtLimit;
         }
 
         /// <summary>The game's CanAfford and TriggerAutoLoan. Null when f is null or the price is not positive.</summary>

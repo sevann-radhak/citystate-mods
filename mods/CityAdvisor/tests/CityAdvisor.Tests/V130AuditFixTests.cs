@@ -169,7 +169,7 @@ namespace CityAdvisor.Tests
             Assert.Equal(TextKeys.ConsequenceAlertWorkers, alerts.Single(a => a.Id == "alert|workers").ConsequenceKey);
             Assert.Equal(TextKeys.ConsequenceAlertAccess, alerts.Single(a => a.Id == "alert|access").ConsequenceKey);
 
-            var f = new FinanceSnapshot { Balance = 100000, DebtTotal = 600000, DebtLimit = 1000000, MonthlyCashFlow = 1000 };
+            var f = new FinanceSnapshot { Balance = 100000, DebtTotal = 600000, DebtLimit = 1000000, ModeledGdp = 1000000, MonthlyCashFlow = 1000 };
             Assert.Equal(TextKeys.ConsequenceFinanceDebt, FinanceCard(f, "finance|debt").ConsequenceKey);
         }
 

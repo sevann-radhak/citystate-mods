@@ -2883,7 +2883,8 @@ namespace CityAdvisor.src
                 return;
             }
 
-            string line = "Expenses check: mod " + mod + ", game " + game;
+            string line = "Expenses check: mod " + mod + ", game " + game
+                + (city.GameAlerts == null || city.GameAlerts.Sum() <= 0 ? " (game alerts 0: not ready, no compare)" : string.Empty);
             if (line != lastExpensesLine)
             {
                 lastExpensesLine = line;

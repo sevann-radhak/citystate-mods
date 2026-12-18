@@ -837,6 +837,10 @@
       "text": "Tu presupuesto queda en negativo con este edificio: sube impuestos o espera."
     },
     {
+      "key": "cityadvisor.plan.stillNegative",
+      "text": "Tu balance mensual ya es negativo y baja más con este edificio: sube impuestos o espera."
+    },
+    {
       "key": "cityadvisor.detail.beyondTooltip",
       "text": "El juego suma un coste por distancia desde los 400 m. Estas viviendas sí tienen este servicio."
     },
@@ -1806,7 +1810,7 @@
     },
     {
       "key": "cityadvisor.fix.expenses",
-      "text": "Normal al inicio: la ciudad crecerá hasta llenarlo. No construyas más de este tipo hasta que se llene. Un edificio no se puede reducir."
+      "text": "Normal al inicio: la ciudad crecerá hasta llenarlo. No construyas más de este tipo hasta que se llene. Con balance negativo, un presupuesto más bajo ahorra dinero (tarjeta de presupuesto)."
     },
     {
       "key": "cityadvisor.status.networkExpenses",

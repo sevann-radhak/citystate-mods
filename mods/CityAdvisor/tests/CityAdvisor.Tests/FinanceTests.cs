@@ -118,8 +118,8 @@ namespace CityAdvisor.Tests
         [Fact]
         public void HighDebtIsAboveHalfTheLimit()
         {
-            Assert.False(FinanceMath.IsHighDebt(Finance(debt: 500, limit: 1000)));
-            Assert.True(FinanceMath.IsHighDebt(Finance(debt: 501, limit: 1000)));
+            Assert.False(FinanceMath.IsHighDebt(Finance(debt: 500, limit: 1000, gdp: 1000)));
+            Assert.True(FinanceMath.IsHighDebt(Finance(debt: 501, limit: 1000, gdp: 1000)));
             Assert.False(FinanceMath.IsHighDebt(Finance(debt: 501, limit: 0)));
         }
 
@@ -169,7 +169,7 @@ namespace CityAdvisor.Tests
         [Fact]
         public void HighDebtGetsAWarningCard()
         {
-            Advice a = Assert.Single(Cards(Finance(flow: 10, debt: 600, limit: 1000)));
+            Advice a = Assert.Single(Cards(Finance(flow: 10, debt: 600, limit: 1000, gdp: 1000)));
 
             Assert.Equal("finance|debt", a.Id);
             Assert.Equal(Severity.Warning, a.Severity);

@@ -66,7 +66,7 @@ namespace CityAdvisor.src.Core.Localization
                 lines.Add(text.Get(CoverageKeys.PlanCashFlow, money(plan.CashFlow.Value), money(after)));
                 if (after < 0f)
                 {
-                    lines.Add(text.Get(CoverageKeys.PlanNegative));
+                    lines.Add(text.Get(plan.CashFlow.Value < 0f ? CoverageKeys.PlanStillNegative : CoverageKeys.PlanNegative));
                 }
             }
 

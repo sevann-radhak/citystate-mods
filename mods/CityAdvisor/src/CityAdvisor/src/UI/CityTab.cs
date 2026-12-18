@@ -124,7 +124,7 @@ namespace CityAdvisor.src.UI
             Alerts(rows, width);
             if (overview.Milestones != null && host.Contract.Pulse)
             {
-                if (host.Report.Population is int people && people > 0)
+                if (host.Report.Population is int people && people > 0 && overview.GameStatsReady)
                 {
                     Stars(rows, width, overview.Milestones);
                 }
@@ -440,7 +440,7 @@ namespace CityAdvisor.src.UI
                 ? host.Text.Get(TextKeys.CityDebtValue, Money(f.DebtTotal), Rounding.Whole((float)f.DebtToGdp.Value))
                 : Money(f.DebtTotal), "city.debt", TextKeys.HelpCityDebt, FinanceView.DebtLevel(f), debtDirection, Trend.MoodOf(debtDirection, false));
             float? debtShare = FinanceView.DebtShareOfLimit(f);
-            Row(rows, width, host.Text.Get(TextKeys.CityDebtLimit), Money(f.DebtLimit), "city.limit", TextKeys.HelpCityLimit, Mood.Neutral,
+            Row(rows, width, host.Text.Get(TextKeys.CityDebtLimit), f.DebtReady ? Money(f.DebtLimit) : ServicePanel.Muted(host.Text.Get(TextKeys.CityReading)), "city.limit", TextKeys.HelpCityLimit, Mood.Neutral,
                 bar: debtShare, barColour: MoodColour(FinanceView.DebtLevel(f)));
             string loan = f.AutoLoan ? Money(f.AutoLoanRoom) : ServicePanel.Muted(host.Text.Get(TextKeys.CityLoanOff));
             if (!f.AutoLoan && f.MonthlyCashFlow < 0)

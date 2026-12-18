@@ -841,6 +841,10 @@
       "text": "Il tuo bilancio va in negativo con questo edificio: alza le tasse o aspetta."
     },
     {
+      "key": "cityadvisor.plan.stillNegative",
+      "text": "Il saldo mensile è già negativo e scende ancora con questo edificio: alza le tasse o aspetta."
+    },
+    {
       "key": "cityadvisor.detail.beyondTooltip",
       "text": "Il gioco aggiunge un costo di distanza oltre 400 m. Queste case hanno comunque il servizio."
     },
@@ -1810,7 +1814,7 @@
     },
     {
       "key": "cityadvisor.fix.expenses",
-      "text": "Normale all'inizio: la città crescerà fino a riempirlo. Non costruire altri edifici di questo tipo finché non si riempie. Un edificio non si può ridurre."
+      "text": "Normale all'inizio: la città crescerà fino a riempirlo. Non costruire altri edifici di questo tipo finché non si riempie. Con saldo negativo, un budget più basso fa risparmiare (scheda del budget)."
     },
     {
       "key": "cityadvisor.status.networkExpenses",

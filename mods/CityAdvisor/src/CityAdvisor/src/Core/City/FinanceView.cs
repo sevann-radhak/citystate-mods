@@ -40,7 +40,7 @@ namespace CityAdvisor.src.Core.City
         /// <summary>Debt over the debt limit, 0 to 1 or more. Null without a limit.</summary>
         public static float? DebtShareOfLimit(FinanceSnapshot f)
         {
-            return f.DebtLimit <= 0 ? (float?)null : (float)(f.DebtTotal / f.DebtLimit);
+            return !f.DebtReady ? (float?)null : (float)(f.DebtTotal / f.DebtLimit);
         }
 
         /// <summary>Share of the tax income that one class pays. 0 without tax income.</summary>
