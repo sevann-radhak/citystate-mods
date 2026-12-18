@@ -1210,7 +1210,11 @@ namespace CityAdvisor.src
                 + ", alloc " + (allocated / 1048576d).ToString("0.0", inv) + " MB"
                 + ", lots " + lots + ", buildings " + report.Buildings.Count + ", population " + lastPopulation
                 + ", at risk " + report.Health.Homes.Count + ", advice " + advice.Count + ", lines " + transitLines.Count
-                + ", on screen " + onScreen + ", fps " + fps.ToString("0", inv));
+                + ", on screen " + onScreen + ", fps " + fps.ToString("0", inv)
+                // 1.3.0 check: the monthly balance the cards use (report) and the one the game holds now (Budget.monthlyCashFlow,
+                // set at load, at each month and by the budget panel; the bar of the game shows it only after a load or a spend).
+                + ", balance report " + (report.Overview?.Finance != null ? report.Overview.Finance.MonthlyCashFlow.ToString("0", inv) : "-")
+                + " game " + (Budget._ != null ? Budget._.monthlyCashFlow.ToString("0", inv) : "-"));
         }
 
         /// <summary>A developer log line: written only with "diagnostics": true in settings.json.</summary>
