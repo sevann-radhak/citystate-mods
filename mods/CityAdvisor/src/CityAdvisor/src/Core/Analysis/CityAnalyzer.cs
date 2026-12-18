@@ -48,7 +48,7 @@ namespace CityAdvisor.src.Core.Analysis
             List<OffStation> offStations = buildings
                 .Where(b => b.Snapshot.Service == CoverageService.Police && b.Snapshot.IsBuilt && !b.Snapshot.IsOpen && !b.Snapshot.IsConstructing)
                 .Select(b => new OffStation(b.Snapshot.LotIndex, b.Snapshot.X, b.Snapshot.Z,
-                    Math.Max(b.Snapshot.Capacity, Math.Max(b.Snapshot.ExpectedCapacity, b.Snapshot.BlockCapacity))))
+                    Math.Max(b.Snapshot.Capacity, Math.Max(b.Snapshot.ExpectedCapacity, b.Snapshot.BlockCapacity)), b.Snapshot.Jobs))
                 .ToList();
             CrimeOutlook crime = CrimeOutlook.Evaluate(city.Crime, city.CrimeClasses, policeBlock, offStations);
             return new CityReport(buildings, Summarize(buildings, city, groups, health, crime), groups, lotNeeds)

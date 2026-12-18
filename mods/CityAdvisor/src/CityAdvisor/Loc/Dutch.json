@@ -2785,8 +2785,8 @@
       "text": "Eerst het geld: kas en lening gaan ongeveer {0} maand mee. Wat geld kost kan wachten: begin met de gratis stappen."
     },
     {
-      "key": "cityadvisor.switchOn.first",
-      "text": "Zet eerst de {0} uitgeschakelde gebouwen van {1} aan (energieknop in de inspecteur): ongeveer +{2}/maand, geen aankoopprijs."
+      "key": "cityadvisor.switchOn.one",
+      "text": "Zet eerst {0} aan (aan-knop in de inspector): ongeveer +{1}/maand, geen prijs te betalen."
     },
     {
       "key": "cityadvisor.switchOn.firstNoCost",
@@ -2857,16 +2857,28 @@
       "text": "Zet de {0} politiebureaus in de buurt aan die uit staan (aan-knop in de inspector): ongeveer +{1}/maand"
     },
     {
-      "key": "cityadvisor.switchOn.firstNear",
-      "text": "Zet eerst de {0} {1}-gebouwen in de buurt aan die uit staan (aan-knop in de inspector): ongeveer +{2}/maand, geen aankoopprijs."
+      "key": "cityadvisor.crime.step.switchOnPoliceOne",
+      "text": "Zet {0} aan (aan-knop in de inspector): ongeveer +{1}/maand"
+    },
+    {
+      "key": "cityadvisor.crime.step.switchOnPoliceOneMore",
+      "text": "Zet eerst {0} aan (aan-knop in de inspector): ongeveer +{1}/maand. Daarna de andere {2} uitgeschakelde hier in de buurt, één voor één zolang het saldo positief blijft"
+    },
+    {
+      "key": "cityadvisor.switchOn.more",
+      "text": "Daarna één voor één zolang het maandsaldo positief blijft: nog {0} uitgeschakelde {1}-gebouwen, samen ongeveer +{2}/maand."
     },
     {
       "key": "cityadvisor.switchOn.later",
       "text": "De {0} {1}-gebouwen die uit staan kosten ongeveer +{2}/maand om aan te zetten: over een jaar meer dan hier nieuw bouwen (ongeveer {3}). Zet alleen aan wat je nodig hebt."
     },
     {
-      "key": "cityadvisor.switchOn.firstHomes",
-      "text": "Zet eerst {0} uitgeschakelde {1}-gebouwen bij {3} van deze woningen aan (aan-knop in de inspector): ongeveer +{2}/maand, geen prijs te betalen."
+      "key": "cityadvisor.switchOn.oneHospital",
+      "text": "Zet eerst {0} aan (aan-knop in de inspector): het ligt bij {1} van deze woningen, ongeveer +{2}/maand, geen prijs te betalen."
+    },
+    {
+      "key": "cityadvisor.switchOn.moreHospitals",
+      "text": "Daarna één voor één zolang het maandsaldo positief blijft: nog {0} uitgeschakelde ziekenhuizen bij {1} andere woningen, samen ongeveer +{2}/maand."
     },
     {
       "key": "cityadvisor.switchOn.negative",

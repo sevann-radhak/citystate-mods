@@ -88,12 +88,12 @@ namespace CityAdvisor.Tests
 
             Assert.Equal(5, ServicesAdvisor.SwitchedOff(city, CoverageService.Hospital).Count);
             (int count, float monthly, int reached) = ServicesAdvisor.HospitalsToSwitchOn(city, card.Places);
-            Assert.Equal(1, count);            // the first one reaches all 323: the second adds no home
+            Assert.Equal(1, count);            // both reach all 323: the cheaper one (60 jobs) is enough
             Assert.Equal(323, reached);
-            Assert.Equal(BuildingAdvisor.SwitchOnCost(124f, 100f, Numbers), monthly, 1);
+            Assert.Equal(BuildingAdvisor.SwitchOnCost(60f, 100f, Numbers), monthly, 1);
 
-            Assert.Equal(TextKeys.SwitchOnFirstHomes, card.FixFirst[0].Key);
-            Assert.Equal(323, card.FixFirst[0].Args[3]);
+            Assert.Equal(TextKeys.SwitchOnOneHospital, card.FixFirst[0].Key);
+            Assert.Equal(323, card.FixFirst[0].Args[1]);
             Assert.Equal(monthly, card.FirstMonthly.Value, 1);
             Assert.Null(card.FixAfter);          // not compared with the cost of all 5 hospitals
             Assert.NotEqual(HealthKeys.Fix(HealthCause.NoHospital), card.FixKey);
@@ -101,6 +101,7 @@ namespace CityAdvisor.Tests
 
             string fix = Texts("English").Fix(card);
             Assert.Contains("near 323 of these homes", fix);
+            Assert.DoesNotContain("more hospitals", fix);   // the second one adds no home
             Assert.DoesNotContain("cityadvisor.", fix);
         }
 
@@ -110,7 +111,7 @@ namespace CityAdvisor.Tests
             List<HomeHealthInput> homes = Enumerable.Range(0, 10).Select(i => Home(1000 + i, 0f)).ToList();
             (Advice card, CitySnapshot city) = HealthCard(homes, OffHospital(1, 5000f));
             Assert.Equal(0, ServicesAdvisor.HospitalsToSwitchOn(city, card.Places).Count);
-            Assert.NotEqual(TextKeys.SwitchOnFirstHomes, card.FixFirst?.FirstOrDefault()?.Key);
+            Assert.NotEqual(TextKeys.SwitchOnOneHospital, card.FixFirst?.FirstOrDefault()?.Key);
         }
 
         [Fact]
@@ -146,7 +147,12 @@ namespace CityAdvisor.Tests
                 {
                     Assert.True(loc.ContainsKey(key + TextFormatter.OneSuffix), language + " " + key);
                 }
-                Assert.True(loc.ContainsKey(TextKeys.SwitchOnFirstHomes), language);
+                Assert.True(loc.ContainsKey(TextKeys.SwitchOnOneHospital), language);
+                Assert.True(loc.ContainsKey(TextKeys.SwitchOnMoreHospitals), language);
+                Assert.True(loc.ContainsKey(TextKeys.SwitchOnOne), language);
+                Assert.True(loc.ContainsKey(TextKeys.SwitchOnMore), language);
+                Assert.True(loc.ContainsKey(CrimeKeys.StepSwitchOnPoliceOne), language);
+                Assert.True(loc.ContainsKey(CrimeKeys.StepSwitchOnPoliceOneMore), language);
                 Assert.True(loc.ContainsKey(TextKeys.HealthFixSwitchOnThenBuild), language);
             }
             var en = new TextFormatter(new TestData.DictionarySource(LocFiles.Load("English.json")));

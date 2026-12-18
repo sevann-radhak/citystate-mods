@@ -222,13 +222,14 @@ namespace CityAdvisor.src.Core.Localization
         public const string MoneyFirst = Prefix + "money.first";
 
         // Buildings that are off: switch them on before you build (1.3.0)
-        public const string SwitchOnFirst = Prefix + "switchOn.first";
         public const string SwitchOnFirstNoCost = Prefix + "switchOn.firstNoCost";
         public const string SwitchOnDepots = Prefix + "switchOn.depots";
         public const string HealthPartHospitalsOff = Prefix + "health.part.hospitalsOff";
-        public const string SwitchOnFirstNear = Prefix + "switchOn.firstNear";
         public const string SwitchOnLater = Prefix + "switchOn.later";
-        public const string SwitchOnFirstHomes = Prefix + "switchOn.firstHomes";
+        public const string SwitchOnOneHospital = Prefix + "switchOn.oneHospital";
+        public const string SwitchOnOne = Prefix + "switchOn.one";
+        public const string SwitchOnMore = Prefix + "switchOn.more";
+        public const string SwitchOnMoreHospitals = Prefix + "switchOn.moreHospitals";
         public const string SwitchOnNegative = Prefix + "switchOn.negative";
         public const string CrimeWhyPoliceOff = Prefix + "crime.why.policeOff";
         public const string HealthFixImproveNear = Prefix + "health.fix.improveNear";

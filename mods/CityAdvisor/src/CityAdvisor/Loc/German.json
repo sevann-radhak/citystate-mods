@@ -2785,8 +2785,8 @@
       "text": "Erst das Geld: Kasse und Kredit reichen etwa {0} Monat. Was Geld kostet, kann warten: Beginne mit den kostenlosen Schritten."
     },
     {
-      "key": "cityadvisor.switchOn.first",
-      "text": "Schalte zuerst die {0} ausgeschalteten Gebäude von {1} ein (Energieknopf im Inspektor): etwa +{2}/Monat, kein Kaufpreis."
+      "key": "cityadvisor.switchOn.one",
+      "text": "Schalte zuerst {0} ein (Ein-Taste im Inspektor): etwa +{1}/Monat, kein Kaufpreis."
     },
     {
       "key": "cityadvisor.switchOn.firstNoCost",
@@ -2857,16 +2857,28 @@
       "text": "Schalte die {0} ausgeschalteten Polizeiwachen in der Nähe ein (Einschaltknopf im Inspektor): etwa +{1}/Monat"
     },
     {
-      "key": "cityadvisor.switchOn.firstNear",
-      "text": "Schalte zuerst die {0} ausgeschalteten {1}-Gebäude in der Nähe ein (Einschaltknopf im Inspektor): etwa +{2}/Monat, kein Kaufpreis."
+      "key": "cityadvisor.crime.step.switchOnPoliceOne",
+      "text": "Schalte {0} ein (Ein-Taste im Inspektor): etwa +{1}/Monat"
+    },
+    {
+      "key": "cityadvisor.crime.step.switchOnPoliceOneMore",
+      "text": "Schalte zuerst {0} ein (Ein-Taste im Inspektor): etwa +{1}/Monat. Danach die anderen {2} ausgeschalteten in der Nähe, einzeln, solange die Bilanz positiv bleibt"
+    },
+    {
+      "key": "cityadvisor.switchOn.more",
+      "text": "Danach einzeln, solange die Monatsbilanz positiv bleibt: {0} weitere ausgeschaltete {1}-Gebäude, insgesamt etwa +{2}/Monat."
     },
     {
       "key": "cityadvisor.switchOn.later",
       "text": "Die {0} ausgeschalteten {1}-Gebäude kosten eingeschaltet etwa +{2}/Monat: über ein Jahr mehr als hier neu zu bauen (etwa {3}). Schalte nur die ein, die du brauchst."
     },
     {
-      "key": "cityadvisor.switchOn.firstHomes",
-      "text": "Schalte zuerst {0} ausgeschaltete {1}-Gebäude nahe {3} dieser Wohnungen ein (Ein-Taste im Inspektor): etwa +{2}/Monat, kein Kaufpreis."
+      "key": "cityadvisor.switchOn.oneHospital",
+      "text": "Schalte zuerst {0} ein (Ein-Taste im Inspektor): Es liegt nahe {1} dieser Wohnungen, etwa +{2}/Monat, kein Kaufpreis."
+    },
+    {
+      "key": "cityadvisor.switchOn.moreHospitals",
+      "text": "Danach einzeln, solange die Monatsbilanz positiv bleibt: {0} weitere ausgeschaltete Krankenhäuser nahe {1} anderen Wohnungen, insgesamt etwa +{2}/Monat."
     },
     {
       "key": "cityadvisor.switchOn.negative",

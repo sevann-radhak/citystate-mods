@@ -2785,8 +2785,8 @@
       "text": "まずお金: 現金とローンで約 {0} か月持ちます。お金のかかることは後回しにして、無料の手順から始めましょう。"
     },
     {
-      "key": "cityadvisor.switchOn.first",
-      "text": "まず停止中の{1}の建物{0}棟を入れてください(インスペクターの電源ボタン): 約+{2}/月、購入費なし。"
+      "key": "cityadvisor.switchOn.one",
+      "text": "まず {0} を稼働させてください (インスペクターの電源ボタン): 月約 +{1}、購入費は不要です。"
     },
     {
       "key": "cityadvisor.switchOn.firstNoCost",
@@ -2857,16 +2857,28 @@
       "text": "近くの停止中の警察署{0}棟をオンにしてください(インスペクターの電源ボタン): 月約+{1}"
     },
     {
-      "key": "cityadvisor.switchOn.firstNear",
-      "text": "まず近くの停止中の{1}の建物{0}棟をオンにしてください(インスペクターの電源ボタン): 月約+{2}、購入費なし。"
+      "key": "cityadvisor.crime.step.switchOnPoliceOne",
+      "text": "{0} を稼働させてください (インスペクターの電源ボタン): 月約 +{1}"
+    },
+    {
+      "key": "cityadvisor.crime.step.switchOnPoliceOneMore",
+      "text": "まず {0} を稼働させてください (インスペクターの電源ボタン): 月約 +{1}。その後、近くで停止中の残り {2} か所を、収支がプラスのうちに 1 か所ずつ"
+    },
+    {
+      "key": "cityadvisor.switchOn.more",
+      "text": "その後、月の収支がプラスのうちに 1 棟ずつ: 停止中の {1} の建物があと {0} 棟、合計で月約 +{2}。"
     },
     {
       "key": "cityadvisor.switchOn.later",
       "text": "停止中の{1}の建物{0}棟をオンにすると月約+{2}かかります: 1年ではここに新設するより高くなります(約{3})。必要な分だけオンにしてください。"
     },
     {
-      "key": "cityadvisor.switchOn.firstHomes",
-      "text": "まず、これらの住宅のうち {3} 戸の近くで停止中の {1} の建物 {0} 棟を稼働させてください (インスペクターの電源ボタン): 月約 +{2}、購入費は不要です。"
+      "key": "cityadvisor.switchOn.oneHospital",
+      "text": "まず {0} を稼働させてください (インスペクターの電源ボタン): これらの住宅のうち {1} 戸の近くにあります。月約 +{2}、購入費は不要です。"
+    },
+    {
+      "key": "cityadvisor.switchOn.moreHospitals",
+      "text": "その後、月の収支がプラスのうちに 1 棟ずつ: ほかの住宅 {1} 戸の近くで停止中の病院があと {0} 棟、合計で月約 +{2}。"
     },
     {
       "key": "cityadvisor.switchOn.negative",

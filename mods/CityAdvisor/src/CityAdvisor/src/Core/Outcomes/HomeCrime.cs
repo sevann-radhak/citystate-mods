@@ -192,7 +192,7 @@ namespace CityAdvisor.src.Core.Outcomes
     }
 
     /// <summary>A built police station that is switched off (1.3.0): where it is and its places.</summary>
-    public sealed record OffStation(int Lot, float X, float Z, float Capacity);
+    public sealed record OffStation(int Lot, float X, float Z, float Capacity, float Jobs = 0f);
 
     /// <summary>
     /// One step: the action, the share of the area's crime it takes away (0 to 1), the lot it is about (the school or the station;
@@ -660,7 +660,30 @@ namespace CityAdvisor.src.Core.Outcomes
                     }
                     float onCut = CutOf(s);
                     trace.Append(", cut " + (onCut * 100f).ToString("0", System.Globalization.CultureInfo.InvariantCulture) + "%");
-                    Add(CrimeAction.SwitchOnPolice, onCut, -1, stationLots.Length, stationLots);
+                    if (stationLots.Length > 1)
+                    {
+                        // One at a time (1.3.0): the station with the most cut for each job (the cost grows with the jobs) first.
+                        var one = stationLots
+                            .Select(lot => ctx.OffStations.First(o => o.Lot == lot))
+                            .Select(st =>
+                            {
+                                Scenario single = waited.Copy();
+                                foreach (KeyValuePair<int, float> p in SwitchOn(members, near.Select(n => n.Lot), new[] { st }, out _))
+                                {
+                                    single.SwitchedOn[p.Key] = p.Value;
+                                }
+                                return (st.Lot, Cut: CutOf(single), st.Jobs);
+                            })
+                            .OrderByDescending(x => x.Cut / Math.Max(1f, x.Jobs))
+                            .ThenByDescending(x => x.Cut)
+                            .First();
+                        trace.Append(", best " + one.Lot + " cut " + (one.Cut * 100f).ToString("0", System.Globalization.CultureInfo.InvariantCulture) + "%");
+                        Add(CrimeAction.SwitchOnPolice, one.Cut, one.Lot, 1, new[] { one.Lot }, stationLots.Length - 1);
+                    }
+                    else
+                    {
+                        Add(CrimeAction.SwitchOnPolice, onCut, stationLots.Length == 1 ? stationLots[0] : -1, stationLots.Length, stationLots, 0);
+                    }
                 }
                 trace.Append(']');
 

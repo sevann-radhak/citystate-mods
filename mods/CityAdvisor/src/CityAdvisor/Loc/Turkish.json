@@ -2785,8 +2785,8 @@
       "text": "Önce para: kasa ve kredi yaklaşık {0} ay yeter. Para tutan şeyler bekleyebilir: ücretsiz adımlarla başla."
     },
     {
-      "key": "cityadvisor.switchOn.first",
-      "text": "Önce kapalı {0} {1} binasını aç (inceleyicideki güç düğmesi): yaklaşık +{2}/ay, satın alma bedeli yok."
+      "key": "cityadvisor.switchOn.one",
+      "text": "Önce {0} binasını aç (denetleyicideki güç düğmesi): ayda yaklaşık +{1}, ödenecek fiyat yok."
     },
     {
       "key": "cityadvisor.switchOn.firstNoCost",
@@ -2857,16 +2857,28 @@
       "text": "Yakındaki kapalı {0} karakolu aç (denetleyicideki güç düğmesi): ayda yaklaşık +{1}"
     },
     {
-      "key": "cityadvisor.switchOn.firstNear",
-      "text": "Önce yakındaki kapalı {0} {1} binasını aç (denetleyicideki güç düğmesi): ayda yaklaşık +{2}, satın alma fiyatı yok."
+      "key": "cityadvisor.crime.step.switchOnPoliceOne",
+      "text": "{0} binasını aç (denetleyicideki güç düğmesi): ayda yaklaşık +{1}"
+    },
+    {
+      "key": "cityadvisor.crime.step.switchOnPoliceOneMore",
+      "text": "Önce {0} binasını aç (denetleyicideki güç düğmesi): ayda yaklaşık +{1}. Sonra yakındaki diğer {2} kapalı karakolu, bakiye pozitif kaldıkça tek tek aç"
+    },
+    {
+      "key": "cityadvisor.switchOn.more",
+      "text": "Sonra, aylık bakiye pozitif kaldıkça tek tek: {0} kapalı {1} binası daha, toplam ayda yaklaşık +{2}."
     },
     {
       "key": "cityadvisor.switchOn.later",
       "text": "Kapalı {0} {1} binasını açmak ayda yaklaşık +{2} tutar: bir yılda burada yenisini inşa etmekten pahalı (yaklaşık {3}). Sadece gerekenleri aç."
     },
     {
-      "key": "cityadvisor.switchOn.firstHomes",
-      "text": "Önce bu evlerin {3} tanesine yakın kapalı {0} {1} binasını aç (denetleyicideki güç düğmesi): ayda yaklaşık +{2}, ödenecek fiyat yok."
+      "key": "cityadvisor.switchOn.oneHospital",
+      "text": "Önce {0} binasını aç (denetleyicideki güç düğmesi): bu evlerin {1} tanesine yakın, ayda yaklaşık +{2}, ödenecek fiyat yok."
+    },
+    {
+      "key": "cityadvisor.switchOn.moreHospitals",
+      "text": "Sonra, aylık bakiye pozitif kaldıkça tek tek: {1} başka eve yakın {0} kapalı hastane daha, toplam ayda yaklaşık +{2}."
     },
     {
       "key": "cityadvisor.switchOn.negative",

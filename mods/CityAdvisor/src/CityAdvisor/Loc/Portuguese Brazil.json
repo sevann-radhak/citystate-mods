@@ -2785,8 +2785,8 @@
       "text": "Primeiro o dinheiro: o caixa e o empréstimo duram cerca de {0} mês. O que custa dinheiro pode esperar: comece pelos passos grátis."
     },
     {
-      "key": "cityadvisor.switchOn.first",
-      "text": "Primeiro ligue os {0} prédios de {1} desligados (botão de energia no inspetor): cerca de +{2}/mês, sem preço de compra."
+      "key": "cityadvisor.switchOn.one",
+      "text": "Primeiro ligue {0} (botão de energia no inspetor): cerca de +{1}/mês, sem preço a pagar."
     },
     {
       "key": "cityadvisor.switchOn.firstNoCost",
@@ -2857,16 +2857,28 @@
       "text": "Ligue as {0} delegacias desligadas aqui perto (botão de energia no inspetor): cerca de +{1}/mês"
     },
     {
-      "key": "cityadvisor.switchOn.firstNear",
-      "text": "Primeiro ligue os {0} prédios de {1} desligados aqui perto (botão de energia no inspetor): cerca de +{2}/mês, sem preço de compra."
+      "key": "cityadvisor.crime.step.switchOnPoliceOne",
+      "text": "Ligue {0} (botão de energia no inspetor): cerca de +{1}/mês"
+    },
+    {
+      "key": "cityadvisor.crime.step.switchOnPoliceOneMore",
+      "text": "Ligue primeiro {0} (botão de energia no inspetor): cerca de +{1}/mês. Depois as outras {2} desligadas aqui perto, uma de cada vez enquanto o saldo continuar positivo"
+    },
+    {
+      "key": "cityadvisor.switchOn.more",
+      "text": "Depois, um de cada vez enquanto o saldo mensal continuar positivo: mais {0} edifícios de {1} desligados, cerca de +{2}/mês no total."
     },
     {
       "key": "cityadvisor.switchOn.later",
       "text": "Ligar os {0} prédios de {1} desligados custa cerca de +{2}/mês: em um ano, mais do que construir um novo aqui (cerca de {3}). Ligue só os que você precisa."
     },
     {
-      "key": "cityadvisor.switchOn.firstHomes",
-      "text": "Primeiro ligue {0} edifícios de {1} desligados perto de {3} destas casas (botão de energia no inspetor): cerca de +{2}/mês, sem preço a pagar."
+      "key": "cityadvisor.switchOn.oneHospital",
+      "text": "Primeiro ligue {0} (botão de energia no inspetor): ele fica perto de {1} destas casas, cerca de +{2}/mês, sem preço a pagar."
+    },
+    {
+      "key": "cityadvisor.switchOn.moreHospitals",
+      "text": "Depois, um de cada vez enquanto o saldo mensal continuar positivo: mais {0} hospitais desligados perto de outras {1} casas, cerca de +{2}/mês no total."
     },
     {
       "key": "cityadvisor.switchOn.negative",

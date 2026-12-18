@@ -2785,8 +2785,8 @@
       "text": "돈이 먼저: 현금과 대출로 약 {0}개월 버팁니다. 돈이 드는 일은 미루고 무료 단계부터 하세요."
     },
     {
-      "key": "cityadvisor.switchOn.first",
-      "text": "먼저 꺼진 {1} 건물 {0}개를 켜세요(인스펙터의 전원 버튼): 약 +{2}/월, 구매 비용 없음."
+      "key": "cityadvisor.switchOn.one",
+      "text": "먼저 {0}을(를) 켜세요 (인스펙터의 전원 버튼): 월 약 +{1}, 구입 비용 없음."
     },
     {
       "key": "cityadvisor.switchOn.firstNoCost",
@@ -2857,16 +2857,28 @@
       "text": "근처의 꺼진 경찰서 {0}곳을 켜세요(인스펙터의 전원 버튼): 월 약 +{1}"
     },
     {
-      "key": "cityadvisor.switchOn.firstNear",
-      "text": "먼저 근처의 꺼진 {1} 건물 {0}개를 켜세요(인스펙터의 전원 버튼): 월 약 +{2}, 구매 비용 없음."
+      "key": "cityadvisor.crime.step.switchOnPoliceOne",
+      "text": "{0}을(를) 켜세요 (인스펙터의 전원 버튼): 월 약 +{1}"
+    },
+    {
+      "key": "cityadvisor.crime.step.switchOnPoliceOneMore",
+      "text": "먼저 {0}을(를) 켜세요 (인스펙터의 전원 버튼): 월 약 +{1}. 그다음 근처에 꺼져 있는 나머지 {2}곳을 수지가 흑자인 동안 하나씩"
+    },
+    {
+      "key": "cityadvisor.switchOn.more",
+      "text": "그다음 월 수지가 흑자인 동안 하나씩: 꺼져 있는 {1} 건물 {0}개 더, 합계 월 약 +{2}."
     },
     {
       "key": "cityadvisor.switchOn.later",
       "text": "꺼진 {1} 건물 {0}개를 켜면 월 약 +{2}가 듭니다: 1년이면 여기에 새로 짓는 것보다 비쌉니다(약 {3}). 필요한 것만 켜세요."
     },
     {
-      "key": "cityadvisor.switchOn.firstHomes",
-      "text": "먼저 이 주택 중 {3}곳 근처에 꺼져 있는 {1} 건물 {0}개를 켜세요 (인스펙터의 전원 버튼): 월 약 +{2}, 구입 비용 없음."
+      "key": "cityadvisor.switchOn.oneHospital",
+      "text": "먼저 {0}을(를) 켜세요 (인스펙터의 전원 버튼): 이 주택 중 {1}곳 근처에 있습니다. 월 약 +{2}, 구입 비용 없음."
+    },
+    {
+      "key": "cityadvisor.switchOn.moreHospitals",
+      "text": "그다음 월 수지가 흑자인 동안 하나씩: 다른 주택 {1}곳 근처에 꺼져 있는 병원 {0}개 더, 합계 월 약 +{2}."
     },
     {
       "key": "cityadvisor.switchOn.negative",

@@ -2785,8 +2785,8 @@
       "text": "L'argent d'abord : la caisse et le prêt durent environ {0} mois. Ce qui coûte de l'argent peut attendre : commencez par les étapes gratuites."
     },
     {
-      "key": "cityadvisor.switchOn.first",
-      "text": "Rallumez d'abord les {0} bâtiments de {1} éteints (bouton d'énergie de l'inspecteur) : environ +{2}/mois, sans prix d'achat."
+      "key": "cityadvisor.switchOn.one",
+      "text": "Allumez d'abord {0} (bouton d'alimentation dans l'inspecteur) : environ +{1}/mois, aucun prix à payer."
     },
     {
       "key": "cityadvisor.switchOn.firstNoCost",
@@ -2857,16 +2857,28 @@
       "text": "Allumez les {0} commissariats éteints près d'ici (bouton d'alimentation dans l'inspecteur) : environ +{1}/mois"
     },
     {
-      "key": "cityadvisor.switchOn.firstNear",
-      "text": "Allumez d'abord les {0} bâtiments {1} éteints près d'ici (bouton d'alimentation dans l'inspecteur) : environ +{2}/mois, sans prix d'achat."
+      "key": "cityadvisor.crime.step.switchOnPoliceOne",
+      "text": "Allumez {0} (bouton d'alimentation dans l'inspecteur) : environ +{1}/mois"
+    },
+    {
+      "key": "cityadvisor.crime.step.switchOnPoliceOneMore",
+      "text": "Allumez d'abord {0} (bouton d'alimentation dans l'inspecteur) : environ +{1}/mois. Puis les {2} autres éteints près d'ici, un par un tant que le solde reste positif"
+    },
+    {
+      "key": "cityadvisor.switchOn.more",
+      "text": "Ensuite, un par un tant que le solde mensuel reste positif : {0} autres bâtiments {1} éteints, environ +{2}/mois au total."
     },
     {
       "key": "cityadvisor.switchOn.later",
       "text": "Allumer les {0} bâtiments {1} éteints coûte environ +{2}/mois : sur un an, plus que construire du neuf ici (environ {3}). N'allumez que ceux dont vous avez besoin."
     },
     {
-      "key": "cityadvisor.switchOn.firstHomes",
-      "text": "Allumez d'abord {0} bâtiments {1} éteints près de {3} de ces logements (bouton d'alimentation dans l'inspecteur) : environ +{2}/mois, aucun prix à payer."
+      "key": "cityadvisor.switchOn.oneHospital",
+      "text": "Allumez d'abord {0} (bouton d'alimentation dans l'inspecteur) : il est près de {1} de ces logements, environ +{2}/mois, aucun prix à payer."
+    },
+    {
+      "key": "cityadvisor.switchOn.moreHospitals",
+      "text": "Ensuite, un par un tant que le solde mensuel reste positif : {0} autres hôpitaux éteints près de {1} autres logements, environ +{2}/mois au total."
     },
     {
       "key": "cityadvisor.switchOn.negative",

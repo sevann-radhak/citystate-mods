@@ -2785,8 +2785,8 @@
       "text": "先管钱: 现金和贷款约可维持 {0} 个月。花钱的事可以等, 先做免费的步骤。"
     },
     {
-      "key": "cityadvisor.switchOn.first",
-      "text": "先开启{0}座已关闭的{1}建筑(检查器中的电源按钮): 约+{2}/月,无需购买费用。"
+      "key": "cityadvisor.switchOn.one",
+      "text": "先开启 {0} (检查器中的电源按钮): 每月约 +{1}, 无需购买费用。"
     },
     {
       "key": "cityadvisor.switchOn.firstNoCost",
@@ -2857,16 +2857,28 @@
       "text": "开启附近已关闭的{0}座警察局(检查器中的电源按钮):每月约+{1}"
     },
     {
-      "key": "cityadvisor.switchOn.firstNear",
-      "text": "先开启附近已关闭的{0}座{1}建筑(检查器中的电源按钮):每月约+{2},无需购买价格。"
+      "key": "cityadvisor.crime.step.switchOnPoliceOne",
+      "text": "开启 {0} (检查器中的电源按钮): 每月约 +{1}"
+    },
+    {
+      "key": "cityadvisor.crime.step.switchOnPoliceOneMore",
+      "text": "先开启 {0} (检查器中的电源按钮): 每月约 +{1}。然后在收支保持为正时, 逐一开启附近其余 {2} 座已关闭的警察局"
+    },
+    {
+      "key": "cityadvisor.switchOn.more",
+      "text": "然后, 在月度收支保持为正时逐一开启: 另有 {0} 座已关闭的{1}建筑, 合计每月约 +{2}。"
     },
     {
       "key": "cityadvisor.switchOn.later",
       "text": "开启{0}座已关闭的{1}建筑每月约需+{2}:一年下来比在这里新建更贵(约{3})。只开启需要的。"
     },
     {
-      "key": "cityadvisor.switchOn.firstHomes",
-      "text": "先开启这些住宅中 {3} 户附近已关闭的 {0} 座{1}建筑 (检查器中的电源按钮): 每月约 +{2}, 无需购买费用。"
+      "key": "cityadvisor.switchOn.oneHospital",
+      "text": "先开启 {0} (检查器中的电源按钮): 它靠近这些住宅中的 {1} 户, 每月约 +{2}, 无需购买费用。"
+    },
+    {
+      "key": "cityadvisor.switchOn.moreHospitals",
+      "text": "然后, 在月度收支保持为正时逐一开启: 另有 {0} 座已关闭的医院靠近其他 {1} 户住宅, 合计每月约 +{2}。"
     },
     {
       "key": "cityadvisor.switchOn.negative",

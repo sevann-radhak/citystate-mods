@@ -2781,8 +2781,8 @@
       "text": "Primero el dinero: la caja y el préstamo duran cerca de {0} mes. Lo que cuesta dinero puede esperar: empieza por los pasos gratis."
     },
     {
-      "key": "cityadvisor.switchOn.first",
-      "text": "Primero enciende los {0} edificios de {1} apagados (botón de energía del inspector): cerca de +{2}/mes, sin precio de compra."
+      "key": "cityadvisor.switchOn.one",
+      "text": "Primero enciende {0} (botón de encendido en el inspector): unos +{1}/mes, sin precio que pagar."
     },
     {
       "key": "cityadvisor.switchOn.firstNoCost",
@@ -2853,16 +2853,28 @@
       "text": "Enciende las {0} comisarías apagadas cerca de aquí (botón de energía del inspector): unos +{1}/mes"
     },
     {
-      "key": "cityadvisor.switchOn.firstNear",
-      "text": "Primero enciende los {0} edificios de {1} apagados cerca de aquí (botón de energía del inspector): unos +{2}/mes, sin precio de compra."
+      "key": "cityadvisor.crime.step.switchOnPoliceOne",
+      "text": "Enciende {0} (botón de encendido en el inspector): unos +{1}/mes"
+    },
+    {
+      "key": "cityadvisor.crime.step.switchOnPoliceOneMore",
+      "text": "Enciende primero {0} (botón de encendido en el inspector): unos +{1}/mes. Después las otras {2} apagadas cerca, de una en una mientras el balance siga positivo"
+    },
+    {
+      "key": "cityadvisor.switchOn.more",
+      "text": "Después, de uno en uno mientras el balance mensual siga positivo: {0} edificios más de {1} apagados, unos +{2}/mes en total."
     },
     {
       "key": "cityadvisor.switchOn.later",
       "text": "Encender los {0} edificios de {1} apagados cuesta unos +{2}/mes: en un año, más que construir uno nuevo aquí (unos {3}). Enciende solo los que necesitas."
     },
     {
-      "key": "cityadvisor.switchOn.firstHomes",
-      "text": "Primero enciende {0} edificios de {1} apagados cerca de {3} de estas viviendas (botón de encendido en el inspector): unos +{2}/mes, sin precio que pagar."
+      "key": "cityadvisor.switchOn.oneHospital",
+      "text": "Primero enciende {0} (botón de encendido en el inspector): está cerca de {1} de estas viviendas, unos +{2}/mes, sin precio que pagar."
+    },
+    {
+      "key": "cityadvisor.switchOn.moreHospitals",
+      "text": "Después, de uno en uno mientras el balance mensual siga positivo: {0} hospitales apagados más cerca de otras {1} viviendas, unos +{2}/mes en total."
     },
     {
       "key": "cityadvisor.switchOn.negative",

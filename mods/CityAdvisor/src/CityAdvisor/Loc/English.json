@@ -2781,8 +2781,8 @@
       "text": "Money first: cash and loan last about {0} month. What costs money can wait: start with the free steps."
     },
     {
-      "key": "cityadvisor.switchOn.first",
-      "text": "First switch on the {0} {1} buildings that are off (power button in the inspector): about +{2}/month, no price to pay."
+      "key": "cityadvisor.switchOn.one",
+      "text": "First switch on {0} (power button in the inspector): about +{1}/month, no price to pay."
     },
     {
       "key": "cityadvisor.switchOn.firstNoCost",
@@ -2853,16 +2853,28 @@
       "text": "Switch on the {0} police stations that are off near here (power button in the inspector): about +{1}/month"
     },
     {
-      "key": "cityadvisor.switchOn.firstNear",
-      "text": "First switch on the {0} {1} buildings that are off near here (power button in the inspector): about +{2}/month, no price to pay."
+      "key": "cityadvisor.crime.step.switchOnPoliceOne",
+      "text": "Switch on {0} (power button in the inspector): about +{1}/month"
+    },
+    {
+      "key": "cityadvisor.crime.step.switchOnPoliceOneMore",
+      "text": "Switch on {0} first (power button in the inspector): about +{1}/month. Then the other {2} that are off near here, one at a time while the balance stays positive"
+    },
+    {
+      "key": "cityadvisor.switchOn.more",
+      "text": "Then, one at a time while the monthly balance stays positive: {0} more {1} buildings that are off, about +{2}/month in all."
     },
     {
       "key": "cityadvisor.switchOn.later",
       "text": "The {0} {1} buildings that are off cost about +{2}/month to switch on: more over a year than building new here (about {3}). Switch on only the ones you need."
     },
     {
-      "key": "cityadvisor.switchOn.firstHomes",
-      "text": "First switch on {0} {1} buildings that are off near {3} of these homes (power button in the inspector): about +{2}/month, no price to pay."
+      "key": "cityadvisor.switchOn.oneHospital",
+      "text": "First switch on {0} (power button in the inspector): it is near {1} of these homes, about +{2}/month, no price to pay."
+    },
+    {
+      "key": "cityadvisor.switchOn.moreHospitals",
+      "text": "Then, one at a time while the monthly balance stays positive: {0} more hospitals that are off near {1} other homes, about +{2}/month in all."
     },
     {
       "key": "cityadvisor.switchOn.negative",

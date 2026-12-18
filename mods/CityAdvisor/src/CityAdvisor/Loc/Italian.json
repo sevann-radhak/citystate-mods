@@ -2785,8 +2785,8 @@
       "text": "Prima i soldi: la cassa e il prestito durano circa {0} mese. Ciò che costa può aspettare: inizia dai passi gratuiti."
     },
     {
-      "key": "cityadvisor.switchOn.first",
-      "text": "Prima accendi i {0} edifici di {1} spenti (pulsante di energia nell'ispettore): circa +{2}/mese, nessun prezzo d'acquisto."
+      "key": "cityadvisor.switchOn.one",
+      "text": "Prima accendi {0} (pulsante di accensione nell'ispettore): circa +{1}/mese, nessun prezzo da pagare."
     },
     {
       "key": "cityadvisor.switchOn.firstNoCost",
@@ -2857,16 +2857,28 @@
       "text": "Accendi le {0} stazioni di polizia spente qui vicino (pulsante di accensione nell'ispettore): circa +{1}/mese"
     },
     {
-      "key": "cityadvisor.switchOn.firstNear",
-      "text": "Prima accendi i {0} edifici {1} spenti qui vicino (pulsante di accensione nell'ispettore): circa +{2}/mese, senza prezzo d'acquisto."
+      "key": "cityadvisor.crime.step.switchOnPoliceOne",
+      "text": "Accendi {0} (pulsante di accensione nell'ispettore): circa +{1}/mese"
+    },
+    {
+      "key": "cityadvisor.crime.step.switchOnPoliceOneMore",
+      "text": "Accendi prima {0} (pulsante di accensione nell'ispettore): circa +{1}/mese. Poi le altre {2} spente qui vicino, una alla volta finché il bilancio resta positivo"
+    },
+    {
+      "key": "cityadvisor.switchOn.more",
+      "text": "Poi, uno alla volta finché il bilancio mensile resta positivo: altri {0} edifici {1} spenti, circa +{2}/mese in tutto."
     },
     {
       "key": "cityadvisor.switchOn.later",
       "text": "Accendere i {0} edifici {1} spenti costa circa +{2}/mese: in un anno, più che costruirne uno nuovo qui (circa {3}). Accendi solo quelli che servono."
     },
     {
-      "key": "cityadvisor.switchOn.firstHomes",
-      "text": "Prima accendi {0} edifici {1} spenti vicino a {3} di queste case (pulsante di accensione nell'ispettore): circa +{2}/mese, nessun prezzo da pagare."
+      "key": "cityadvisor.switchOn.oneHospital",
+      "text": "Prima accendi {0} (pulsante di accensione nell'ispettore): è vicino a {1} di queste case, circa +{2}/mese, nessun prezzo da pagare."
+    },
+    {
+      "key": "cityadvisor.switchOn.moreHospitals",
+      "text": "Poi, uno alla volta finché il bilancio mensile resta positivo: altri {0} ospedali spenti vicino ad altre {1} case, circa +{2}/mese in tutto."
     },
     {
       "key": "cityadvisor.switchOn.negative",

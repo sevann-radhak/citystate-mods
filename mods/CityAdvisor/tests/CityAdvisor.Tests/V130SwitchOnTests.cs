@@ -103,13 +103,13 @@ namespace CityAdvisor.Tests
 
             Assert.NotNull(card.FixFirst);
             // 1.3.0: both off hospitals reach the 2 homes: one is enough ("switch on only the ones you need").
-            Assert.Equal(TextKeys.SwitchOnFirstHomes, card.FixFirst[0].Key);
-            Assert.Equal(1, card.FixFirst[0].Args[0]);
-            Assert.Equal(CoverageService.Hospital, card.FixFirst[0].Args[1]);
-            Assert.Equal(2, card.FixFirst[0].Args[3]);
-            float expected = BuildingAdvisor.SwitchOnCost(124f, 100f, Numbers);
+            // 1.3.0 one at a time: the one with the most homes for each ₼ (the small one, 60 jobs) is named first.
+            Assert.Equal(TextKeys.SwitchOnOneHospital, card.FixFirst[0].Key);
+            Assert.Equal(11, ((BuildingReport)card.FixFirst[0].Args[0]).Snapshot.LotIndex);
+            Assert.Equal(2, card.FixFirst[0].Args[1]);
+            float expected = BuildingAdvisor.SwitchOnCost(60f, 100f, Numbers);
             Assert.Equal(expected, ((MoneyArg)card.FixFirst[0].Args[2]).Value, 1);
-            float all = expected + BuildingAdvisor.SwitchOnCost(60f, 100f, Numbers);
+            float all = expected + BuildingAdvisor.SwitchOnCost(124f, 100f, Numbers);
             Assert.Equal((2, all), (ServicesAdvisor.SwitchedOff(city, CoverageService.Hospital).Count, ServicesAdvisor.SwitchedOff(city, CoverageService.Hospital).Monthly));
 
             foreach (string language in new[] { "English", "Spanish" })
@@ -118,7 +118,6 @@ namespace CityAdvisor.Tests
                 string fix = texts.Fix(card);
                 string first = fix.Split('\n')[0];
                 Assert.DoesNotContain("cityadvisor.", fix);
-                Assert.Contains("1", first);
                 Assert.Contains("2", first);
                 Assert.Contains("$" + Rounding.Whole(expected), first);
                 Assert.True(fix.Split('\n').Length >= 2, "the build step must follow the switch-on step");
@@ -328,7 +327,7 @@ namespace CityAdvisor.Tests
         {
             // 10 jobs: (100 + 100) x 1.5 = 300/month -> 3 600 a year, less than 5 400. Balance 42 -> -258.
             Advice card = ServicesAdvisor.WithSwitchOn(CrimeCardWithPlan(), PoliceCity(42f, Station(5, 0f, 10f)));
-            Assert.Equal(TextKeys.SwitchOnFirst, card.FixFirst[0].Key);
+            Assert.Equal(TextKeys.SwitchOnOne, card.FixFirst[0].Key);
             Assert.Equal(TextKeys.SwitchOnNegative, card.FixFirst[1].Key);
             Assert.Equal(-258f, ((MoneyArg)card.FixFirst[1].Args[1]).Value, 1);
             Assert.Equal(300f, card.FirstMonthly.Value, 1);
@@ -340,9 +339,9 @@ namespace CityAdvisor.Tests
         public void OnlyTheStationsNearTheAreaAreSwitchedOn()
         {
             Advice card = ServicesAdvisor.WithSwitchOn(CrimeCardWithPlan(), PoliceCity(10_000f, Station(5, 0f, 10f), Station(6, 5_000f, 10f)));
-            Assert.Equal(TextKeys.SwitchOnFirstNear, card.FixFirst[0].Key);
-            Assert.Equal(1, card.FixFirst[0].Args[0]);
-            Assert.Single(card.FixFirst);   // The balance stays positive: no warning
+            Assert.Equal(TextKeys.SwitchOnOne, card.FixFirst[0].Key);
+            Assert.Equal(5, ((BuildingReport)card.FixFirst[0].Args[0]).Snapshot.LotIndex);
+            Assert.Single(card.FixFirst);   // The far one does not help here: no "then the others" step   // The balance stays positive: no warning
         }
 
         [Fact]
