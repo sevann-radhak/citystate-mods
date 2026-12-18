@@ -124,7 +124,16 @@ namespace CityAdvisor.src.UI
             Alerts(rows, width);
             if (overview.Milestones != null && host.Contract.Pulse)
             {
-                Stars(rows, width, overview.Milestones);
+                if (host.Report.Population is int people && people > 0)
+                {
+                    Stars(rows, width, overview.Milestones);
+                }
+                else
+                {
+                    // 1.3.0: goals in % of residents are wrong before the population is read: no "Now 0.0%".
+                    RectTransform row = SGModUIResources.AddRow(rows, 60f);
+                    _ = ServicePanel.Text(row, ServicePanel.Muted(host.Text.Get(TextKeys.CityReading)), 20, 10, (int)width - 40, 40, 30);
+                }
             }
             Security(rows, width);
             if (overview.Finance != null)
@@ -488,7 +497,10 @@ namespace CityAdvisor.src.UI
                     sprite = UiSprites.ArrowDown;
                     break;
                 default:
-                    sentence = host.Text.Get(TextKeys.CityVerdictUrgent, months);
+                    // Less than a month (or bankrupt): never "about 0 months" (G-13).
+                    sentence = months == 0
+                        ? host.Text.Get(TextKeys.ConsequenceFinanceNegativeNow)
+                        : host.Text.Get(TextKeys.CityVerdictUrgent, months);
                     colour = Palette.InkRed;
                     sprite = UiSprites.ArrowDown;
                     break;

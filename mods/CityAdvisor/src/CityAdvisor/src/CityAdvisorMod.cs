@@ -2996,7 +2996,8 @@ namespace CityAdvisor.src
             string line = "Crime: at risk " + crime.AtRiskCount + " (below 20: " + crime.AlertCount + ", game alerts " + game + "), zones "
                 + crime.Zones.Count + ", lots read " + (city.Crime?.Count ?? 0) + ", school quality gap mod vs game "
                 + (diagScans < 2 ? "skipped (first scan after the load)"
-                    : reader.SchoolQualityGap.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture) + (reader.SchoolQualityGap >= 1f ? " (CHECK THE FORMULA)" : string.Empty));
+                    : reader.SchoolQualityGap.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture) + (reader.SchoolQualityGap >= 1f ? " (CHECK THE FORMULA)" : string.Empty))
+                + ", switch on police:" + CityAdvisor.src.Core.Outcomes.CrimeOutlook.SwitchOnTrace;
             if (line != lastCrimeLine)
             {
                 lastCrimeLine = line;
@@ -3454,7 +3455,8 @@ namespace CityAdvisor.src
             // The 400 m rings follow the markers (F6): hidden when the markers are off.
             if (settings.showRings && settings.showMarkers)
             {
-                var shown = report.Buildings.Where(b => b.Snapshot.IsBuilt && b.IsOpen
+                // 1.3.0: switched-off buildings get their ring too (where they would serve once switched on).
+                var shown = report.Buildings.Where(b => b.Snapshot.IsBuilt && !b.Snapshot.IsConstructing
                     && b.Snapshot.Service.HasValue && view.PassesBuilding(b)).ToList();
                 overlay.ShowRings(shown);
                 if (shown.Count != ringsLogged)
@@ -3656,7 +3658,8 @@ namespace CityAdvisor.src
             }
 
             string status = fleet != null ? texts.Title(fleet) : texts.Status(d);
-            string cause = fleet != null ? texts.Cause(fleet) : texts.Cause(d);
+            // "Switched off" needs no cause: "Switched off: Switched off in the inspector." said it twice. The fix names the button.
+            string cause = fleet != null ? texts.Cause(fleet) : d.Problem == ProblemId.SwitchedOff ? string.Empty : texts.Cause(d);
             string what = string.IsNullOrEmpty(cause) ? status : status + ": " + cause;
             string fix = fleet != null ? texts.Fix(fleet) : texts.Fix(d);
             return string.IsNullOrEmpty(fix)

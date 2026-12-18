@@ -714,11 +714,11 @@
     },
     {
       "key": "cityadvisor.plan.why",
-      "text": "Waarom hier: dekt {0} van {1} percelen zonder {2} binnen 400 m ({3}%)."
+      "text": "Waarom hier: dekt {0} van {1} percelen zonder {2} binnen 400 m ({3}% van de mensen)."
     },
     {
       "key": "cityadvisor.plan.distance",
-      "text": "Gemiddelde afstand: van {0} m naar {1} m."
+      "text": "Huidige gemiddelde afstand tot een {2}: {0} m. Met de nieuwe: {1} m."
     },
     {
       "key": "cityadvisor.plan.build",
@@ -830,7 +830,7 @@
     },
     {
       "key": "cityadvisor.plan.whyFull",
-      "text": "Waarom hier: binnen 400 m van {0} van de {1} percelen zonder plaats in {2} ({3}%)."
+      "text": "Waarom hier: binnen 400 m van {0} van de {1} percelen zonder plaats in {2} ({3}% van de mensen)."
     },
     {
       "key": "cityadvisor.plan.cashFlow",
@@ -1139,6 +1139,10 @@
     {
       "key": "cityadvisor.busadvice.close.cause",
       "text": "{1} paar haltes liggen minder dan {2} m uit elkaar (dichtstbij: {3} m). Elke halte kost {4} per maand en hun gebieden overlappen."
+    },
+    {
+      "key": "cityadvisor.busadvice.close.causeOne",
+      "text": "1 paar haltes ligt minder dan {2} m uit elkaar (dichtstbij: {3} m). Elke halte kost {4} per maand en hun gebieden overlappen."
     },
     {
       "key": "cityadvisor.busadvice.close.fix",
@@ -2361,6 +2365,10 @@
       "text": "{0} huizen hebben al een welvaart boven {2}: ze stijgen door als grondwaarde en vraag het toelaten. Nu gemiddeld: {1}."
     },
     {
+      "key": "cityadvisor.coach.class.readyOne",
+      "text": "1 huis heeft al een welvaart boven {2}: het stijgt door als grondwaarde en vraag het toelaten. Nu gemiddeld: {1}."
+    },
+    {
       "key": "cityadvisor.coach.class.productivity",
       "text": "Lage lonen: de gemiddelde productiviteit van hun banen is {0}. Banen met opgeleide werknemers betalen meer."
     },
@@ -2702,7 +2710,7 @@
     },
     {
       "key": "cityadvisor.action.cityGoal",
-      "text": "Plan in Stad"
+      "text": "Doel middenklasse"
     },
     {
       "key": "cityadvisor.focus.barAll",
@@ -2751,6 +2759,54 @@
     {
       "key": "cityadvisor.money.first",
       "text": "Eerst het geld: kas en lening gaan ongeveer {0} maanden mee. Wat geld kost kan wachten: begin met de gratis stappen."
+    },
+    {
+      "key": "cityadvisor.switchOn.first",
+      "text": "Zet eerst de {0} uitgeschakelde gebouwen van {1} aan (energieknop in de inspecteur): ongeveer +{2}/maand, geen aankoopprijs."
+    },
+    {
+      "key": "cityadvisor.switchOn.firstNoCost",
+      "text": "Zet eerst de {0} uitgeschakelde gebouwen van {1} aan (energieknop in de inspecteur): geen aankoopprijs."
+    },
+    {
+      "key": "cityadvisor.switchOn.depots",
+      "text": "Zet eerst de {0} uitgeschakelde busdepots aan (energieknop in de inspecteur). Zonder depot rijdt er geen bus."
+    },
+    {
+      "key": "cityadvisor.health.part.hospitalsOff",
+      "text": "{1} ziekenhuizen uitgeschakeld −{0} ptn"
+    },
+    {
+      "key": "cityadvisor.city.reading",
+      "text": "Stadsgegevens lezen…"
+    },
+    {
+      "key": "cityadvisor.crime.step.switchOnPolice",
+      "text": "Zet de {0} politiebureaus in de buurt aan die uit staan (aan-knop in de inspector): ongeveer +{1}/maand"
+    },
+    {
+      "key": "cityadvisor.switchOn.firstNear",
+      "text": "Zet eerst de {0} {1}-gebouwen in de buurt aan die uit staan (aan-knop in de inspector): ongeveer +{2}/maand, geen aankoopprijs."
+    },
+    {
+      "key": "cityadvisor.switchOn.later",
+      "text": "De {0} {1}-gebouwen die uit staan kosten ongeveer +{2}/maand om aan te zetten: over een jaar meer dan hier nieuw bouwen (ongeveer {3}). Zet alleen aan wat je nodig hebt."
+    },
+    {
+      "key": "cityadvisor.switchOn.negative",
+      "text": "Je maandsaldo gaat van {0} naar {1}: verhoog de belasting of zet er minder aan."
+    },
+    {
+      "key": "cityadvisor.crime.why.policeOff",
+      "text": "{0} politiebureaus uitgeschakeld"
+    },
+    {
+      "key": "cityadvisor.health.fix.improveNear",
+      "text": "Verbeter eerst {0}: het ligt dicht bij deze woningen, met budget {1}% en {2} van {3} banen bezet. Verhoog het budget naar 100% of vul de banen."
+    },
+    {
+      "key": "cityadvisor.health.fix.improveWhy",
+      "text": "Waarom: ongeveer {0} per jaar voor {1} woningen. Een nieuw ziekenhuis kost ongeveer {2} (prijs + 1 jaar) voor {3} woningen. Als dat niet genoeg is:"
     },
     {
       "key": "cityadvisor.card.noMoney",

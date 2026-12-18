@@ -58,5 +58,17 @@ namespace CityAdvisor.src.Core.Coverage
             return new BuildingAdvice((int)Math.Ceiling(places - RoundingMargin), workers, blocks, cost,
                 totalServiceCost > 0f ? cost / totalServiceCost : 0f);
         }
+
+        /// <summary>
+        /// Monthly cost of a building that is off, when it is switched on with all its jobs filled: wages and lot cost, at the
+        /// funding, the wage index and its own budget (the same terms as <see cref="Plan"/>). An off building costs 0 in the game.
+        /// </summary>
+        public static float SwitchOnCost(float jobs, float buildingBudget, ServiceNumbers numbers)
+        {
+            float funding = Math.Max(0f, Math.Min(100f, numbers.FundingPercent)) / 100f;
+            float wage = numbers.WageIndex > 0f ? numbers.WageIndex : 1f;
+            float budget = Math.Max(0f, Math.Min(100f, buildingBudget)) / 100f;
+            return ((Math.Max(0f, jobs) * numbers.CostPerWorker) + numbers.CostPerLot) * funding * wage * budget;
+        }
     }
 }

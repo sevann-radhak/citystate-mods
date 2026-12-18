@@ -1075,8 +1075,11 @@ namespace CityAdvisor.src.UI
             const string none = "—";
             const int lineWidth = (int)Width - 440;   // The mode switch is at the right of line 1
 
-            string population = report.Population.HasValue ? report.Population.Value.ToString("N0", host.Text.Culture) : none;
-            TMPro.TextMeshProUGUI residents = Text(top, "<b>" + host.Text.Get(TextKeys.CityHeadPopulation, population) + "</b>", 0, 0, lineWidth, 52, 38);
+            // 1.3.0: no population yet (just after a load): "Reading city data…", never "0 residents".
+            string head = report.Population.HasValue && report.Population.Value > 0
+                ? host.Text.Get(TextKeys.CityHeadPopulation, report.Population.Value.ToString("N0", host.Text.Culture))
+                : host.Text.Get(TextKeys.CityReading);
+            TMPro.TextMeshProUGUI residents = Text(top, "<b>" + head + "</b>", 0, 0, lineWidth, 52, 38);
             float residentsWidth = residents.GetPreferredValues(residents.text, 10000f, 0f).x;
 
             // The change of the last 30 days (the number of the game's bar), with an arrow. Nothing when it could not be read.

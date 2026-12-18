@@ -709,7 +709,7 @@ namespace CityAdvisor.src.Core.Transit
 
             if (close > 0)
             {
-                cards.Add(LineCard(line, "close", Severity.Info, BusAdviceKeys.CloseTitle, BusAdviceKeys.CloseCause, BusAdviceKeys.CloseFix,
+                cards.Add(LineCard(line, "close", Severity.Info, BusAdviceKeys.CloseTitle, close == 1 ? BusAdviceKeys.CloseCauseOne : BusAdviceKeys.CloseCause, BusAdviceKeys.CloseFix,
                     new object[] { line.Number, close, Rounding.Whole(closeLimit), Rounding.Whole(nearest), new MoneyArg(stopCost) }, null, closeAt));
             }
             if (far > 0)

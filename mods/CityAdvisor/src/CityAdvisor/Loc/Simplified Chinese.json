@@ -714,11 +714,11 @@
     },
     {
       "key": "cityadvisor.plan.why",
-      "text": "选址理由：在 400 米内为 {0}/{1} 个缺少{2}的地块提供服务（{3}%）。"
+      "text": "选址理由：在 400 米内为 {0}/{1} 个缺少{2}的地块提供服务（{3}%的人）。"
     },
     {
       "key": "cityadvisor.plan.distance",
-      "text": "平均距离：从 {0} 米到 {1} 米。"
+      "text": "当前到{2}的平均距离:{0} 米。新建后:{1} 米。"
     },
     {
       "key": "cityadvisor.plan.build",
@@ -830,7 +830,7 @@
     },
     {
       "key": "cityadvisor.plan.whyFull",
-      "text": "选址理由：{1} 个在{2}没有名额的地块中，有 {0} 个在 400 米内（{3}%）。"
+      "text": "选址理由：{1} 个在{2}没有名额的地块中，有 {0} 个在 400 米内（{3}%的人）。"
     },
     {
       "key": "cityadvisor.plan.cashFlow",
@@ -1139,6 +1139,10 @@
     {
       "key": "cityadvisor.busadvice.close.cause",
       "text": "{1}对站点相距不到{2} 米（最近：{3} 米）。每个站点每月花费{4}，而且服务范围重叠。"
+    },
+    {
+      "key": "cityadvisor.busadvice.close.causeOne",
+      "text": "1对站点相距不到{2} 米（最近：{3} 米）。每个站点每月花费{4}，而且服务范围重叠。"
     },
     {
       "key": "cityadvisor.busadvice.close.fix",
@@ -2361,6 +2365,10 @@
       "text": "{0} 座住宅的财富已超过 {2}：地价和需求允许时会升级。现在平均：{1}。"
     },
     {
+      "key": "cityadvisor.coach.class.readyOne",
+      "text": "1 座住宅的财富已超过 {2}：地价和需求允许时会升级。现在平均：{1}。"
+    },
+    {
       "key": "cityadvisor.coach.class.productivity",
       "text": "工资低：他们工作的平均生产力为 {0}。有教育的工人的工作报酬更高。"
     },
@@ -2702,7 +2710,7 @@
     },
     {
       "key": "cityadvisor.action.cityGoal",
-      "text": "在城市页制定计划"
+      "text": "中产阶级目标"
     },
     {
       "key": "cityadvisor.focus.barAll",
@@ -2751,6 +2759,54 @@
     {
       "key": "cityadvisor.money.first",
       "text": "先管钱: 现金和贷款约可维持 {0} 个月。花钱的事可以等, 先做免费的步骤。"
+    },
+    {
+      "key": "cityadvisor.switchOn.first",
+      "text": "先开启{0}座已关闭的{1}建筑(检查器中的电源按钮): 约+{2}/月,无需购买费用。"
+    },
+    {
+      "key": "cityadvisor.switchOn.firstNoCost",
+      "text": "先开启{0}座已关闭的{1}建筑(检查器中的电源按钮): 无需购买费用。"
+    },
+    {
+      "key": "cityadvisor.switchOn.depots",
+      "text": "先开启{0}座已关闭的公交车库(检查器中的电源按钮)。没有车库,就没有公交车运行。"
+    },
+    {
+      "key": "cityadvisor.health.part.hospitalsOff",
+      "text": "{1}座医院已关闭 −{0}分"
+    },
+    {
+      "key": "cityadvisor.city.reading",
+      "text": "正在读取城市数据…"
+    },
+    {
+      "key": "cityadvisor.crime.step.switchOnPolice",
+      "text": "开启附近已关闭的{0}座警察局(检查器中的电源按钮):每月约+{1}"
+    },
+    {
+      "key": "cityadvisor.switchOn.firstNear",
+      "text": "先开启附近已关闭的{0}座{1}建筑(检查器中的电源按钮):每月约+{2},无需购买价格。"
+    },
+    {
+      "key": "cityadvisor.switchOn.later",
+      "text": "开启{0}座已关闭的{1}建筑每月约需+{2}:一年下来比在这里新建更贵(约{3})。只开启需要的。"
+    },
+    {
+      "key": "cityadvisor.switchOn.negative",
+      "text": "你的月度余额将从{0}变为{1}:提高税收或少开启一些。"
+    },
+    {
+      "key": "cityadvisor.crime.why.policeOff",
+      "text": "{0}座警察局已关闭"
+    },
+    {
+      "key": "cityadvisor.health.fix.improveNear",
+      "text": "先改善{0}:它靠近这些住宅,预算{1}%,{3}个岗位中有{2}个已填补。将预算提高到100%或填补岗位。"
+    },
+    {
+      "key": "cityadvisor.health.fix.improveWhy",
+      "text": "原因:每年约{0},惠及{1}户住宅。新医院约需{2}(价格+1年),惠及{3}户住宅。如果不够,再:"
     },
     {
       "key": "cityadvisor.card.noMoney",

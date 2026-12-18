@@ -203,6 +203,23 @@ namespace CityAdvisor.Tests
             Assert.Equal("The city loses $50 a month", new AdviceTexts(f, new ProblemTexts(f), _ => "x", v => "$" + Rounding.Whole(v)).Title(negative));
         }
 
+        [Fact]
+        public void TheMoneyLineSaysLessThanAMonthInsteadOfZeroMonths()
+        {
+            foreach (string language in new[] { "English", "Spanish" })
+            {
+                var f = new TextFormatter(new TestData.DictionarySource(LocFiles.Load(language + ".json")));
+                f.SetLanguage(language);
+                var texts = new AdviceTexts(f, new ProblemTexts(f), _ => "x", v => "$" + Rounding.Whole(v));
+                var pay = new PaymentCheck(218000, PayVerdict.CannotPay, 0, 0, null, 98537);
+                string zero = texts.Money(new Advice { Spend = new SpendCheck(pay, 27160, -8519, -35679, 0, MoneyRisk.CannotPay) });
+                string three = texts.Money(new Advice { Spend = new SpendCheck(pay, 27160, -8519, -35679, 3, MoneyRisk.Danger) });
+                Assert.Contains(f.Get(TextKeys.FinanceNegativeCauseNow), zero);
+                Assert.DoesNotContain(f.Get(TextKeys.MoneyMonthsAfter, 0), zero);
+                Assert.Contains(f.Get(TextKeys.MoneyMonthsAfter, 3), three);
+            }
+        }
+
         // ---------- Plan lines ----------
 
         private static IReadOnlyList<string> PlanLines(PaymentCheck payment)

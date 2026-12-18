@@ -710,11 +710,11 @@
     },
     {
       "key": "cityadvisor.plan.why",
-      "text": "Why here: it covers {0} of {1} lots without {2} within 400 m ({3}%)."
+      "text": "Why here: it covers {0} of {1} lots without {2} within 400 m ({3}% of the people)."
     },
     {
       "key": "cityadvisor.plan.distance",
-      "text": "Average distance: from {0} m to {1} m."
+      "text": "Current average distance to a {2}: {0} m. With the new one: {1} m."
     },
     {
       "key": "cityadvisor.plan.build",
@@ -826,7 +826,7 @@
     },
     {
       "key": "cityadvisor.plan.whyFull",
-      "text": "Why here: it is within 400 m of {0} of the {1} lots without places in {2} ({3}%)."
+      "text": "Why here: it is within 400 m of {0} of the {1} lots without places in {2} ({3}% of the people)."
     },
     {
       "key": "cityadvisor.plan.cashFlow",
@@ -1135,6 +1135,10 @@
     {
       "key": "cityadvisor.busadvice.close.cause",
       "text": "{1} pairs of stops are less than {2} m apart (nearest: {3} m). Each stop costs {4} each month, and their areas overlap."
+    },
+    {
+      "key": "cityadvisor.busadvice.close.causeOne",
+      "text": "1 pair of stops is less than {2} m apart (nearest: {3} m). Each stop costs {4} each month, and their areas overlap."
     },
     {
       "key": "cityadvisor.busadvice.close.fix",
@@ -2357,6 +2361,10 @@
       "text": "{0} homes already have wealth above {2}: they move up when land value and demand allow. Average now: {1}."
     },
     {
+      "key": "cityadvisor.coach.class.readyOne",
+      "text": "1 home already has wealth above {2}: it moves up when land value and demand allow. Average now: {1}."
+    },
+    {
       "key": "cityadvisor.coach.class.productivity",
       "text": "Low pay: the average productivity of their jobs is {0}. Jobs with educated workers pay more."
     },
@@ -2698,7 +2706,7 @@
     },
     {
       "key": "cityadvisor.action.cityGoal",
-      "text": "Plan in City"
+      "text": "Middle-class goal"
     },
     {
       "key": "cityadvisor.focus.barAll",
@@ -2747,6 +2755,54 @@
     {
       "key": "cityadvisor.money.first",
       "text": "Money first: cash and loan last about {0} months. What costs money can wait: start with the free steps."
+    },
+    {
+      "key": "cityadvisor.switchOn.first",
+      "text": "First switch on the {0} {1} buildings that are off (power button in the inspector): about +{2}/month, no price to pay."
+    },
+    {
+      "key": "cityadvisor.switchOn.firstNoCost",
+      "text": "First switch on the {0} {1} buildings that are off (power button in the inspector): no price to pay."
+    },
+    {
+      "key": "cityadvisor.switchOn.depots",
+      "text": "First switch on the {0} bus depots that are off (power button in the inspector). Without a depot, no bus runs."
+    },
+    {
+      "key": "cityadvisor.health.part.hospitalsOff",
+      "text": "{1} hospitals switched off −{0} pts"
+    },
+    {
+      "key": "cityadvisor.city.reading",
+      "text": "Reading city data…"
+    },
+    {
+      "key": "cityadvisor.crime.step.switchOnPolice",
+      "text": "Switch on the {0} police stations that are off near here (power button in the inspector): about +{1}/month"
+    },
+    {
+      "key": "cityadvisor.switchOn.firstNear",
+      "text": "First switch on the {0} {1} buildings that are off near here (power button in the inspector): about +{2}/month, no price to pay."
+    },
+    {
+      "key": "cityadvisor.switchOn.later",
+      "text": "The {0} {1} buildings that are off cost about +{2}/month to switch on: more over a year than building new here (about {3}). Switch on only the ones you need."
+    },
+    {
+      "key": "cityadvisor.switchOn.negative",
+      "text": "Your monthly balance goes from {0} to {1}: raise taxes or switch on fewer."
+    },
+    {
+      "key": "cityadvisor.crime.why.policeOff",
+      "text": "{0} police stations switched off"
+    },
+    {
+      "key": "cityadvisor.health.fix.improveNear",
+      "text": "Improve {0} first: it is near these homes, with budget {1}% and {2} of {3} jobs filled. Raise its budget to 100% or fill its jobs."
+    },
+    {
+      "key": "cityadvisor.health.fix.improveWhy",
+      "text": "Why: about {0} a year for {1} homes. A new hospital costs about {2} (price + 1 year) for {3} homes. If it is not enough, then:"
     },
     {
       "key": "cityadvisor.card.noMoney",

@@ -714,11 +714,11 @@
     },
     {
       "key": "cityadvisor.plan.why",
-      "text": "Perché qui: copre {0} lotti su {1} senza {2} entro 400 m ({3}%)."
+      "text": "Perché qui: copre {0} lotti su {1} senza {2} entro 400 m ({3}% delle persone)."
     },
     {
       "key": "cityadvisor.plan.distance",
-      "text": "Distanza media: da {0} m a {1} m."
+      "text": "Distanza media attuale da {2}: {0} m. Con il nuovo: {1} m."
     },
     {
       "key": "cityadvisor.plan.build",
@@ -830,7 +830,7 @@
     },
     {
       "key": "cityadvisor.plan.whyFull",
-      "text": "Perché qui: entro 400 m da {0} dei {1} lotti senza posto in {2} ({3}%)."
+      "text": "Perché qui: entro 400 m da {0} dei {1} lotti senza posto in {2} ({3}% delle persone)."
     },
     {
       "key": "cityadvisor.plan.cashFlow",
@@ -1139,6 +1139,10 @@
     {
       "key": "cityadvisor.busadvice.close.cause",
       "text": "{1} coppie di fermate distano meno di {2} m (la più vicina: {3} m). Ogni fermata costa {4} al mese e le loro zone si sovrappongono."
+    },
+    {
+      "key": "cityadvisor.busadvice.close.causeOne",
+      "text": "1 coppia di fermate dista meno di {2} m (la più vicina: {3} m). Ogni fermata costa {4} al mese e le loro zone si sovrappongono."
     },
     {
       "key": "cityadvisor.busadvice.close.fix",
@@ -2361,6 +2365,10 @@
       "text": "{0} case hanno già una ricchezza sopra {2}: salgono di classe quando valore del terreno e domanda lo permettono. Media ora: {1}."
     },
     {
+      "key": "cityadvisor.coach.class.readyOne",
+      "text": "1 casa ha già una ricchezza sopra {2}: sale di classe quando valore del terreno e domanda lo permettono. Media ora: {1}."
+    },
+    {
       "key": "cityadvisor.coach.class.productivity",
       "text": "Stipendi bassi: la produttività media dei loro lavori è {0}. I lavori con lavoratori istruiti pagano di più."
     },
@@ -2702,7 +2710,7 @@
     },
     {
       "key": "cityadvisor.action.cityGoal",
-      "text": "Piano in Città"
+      "text": "Meta ceto medio"
     },
     {
       "key": "cityadvisor.focus.barAll",
@@ -2751,6 +2759,54 @@
     {
       "key": "cityadvisor.money.first",
       "text": "Prima i soldi: la cassa e il prestito durano circa {0} mesi. Ciò che costa può aspettare: inizia dai passi gratuiti."
+    },
+    {
+      "key": "cityadvisor.switchOn.first",
+      "text": "Prima accendi i {0} edifici di {1} spenti (pulsante di energia nell'ispettore): circa +{2}/mese, nessun prezzo d'acquisto."
+    },
+    {
+      "key": "cityadvisor.switchOn.firstNoCost",
+      "text": "Prima accendi i {0} edifici di {1} spenti (pulsante di energia nell'ispettore): nessun prezzo d'acquisto."
+    },
+    {
+      "key": "cityadvisor.switchOn.depots",
+      "text": "Prima accendi i {0} depositi di autobus spenti (pulsante di energia nell'ispettore). Senza deposito nessun autobus circola."
+    },
+    {
+      "key": "cityadvisor.health.part.hospitalsOff",
+      "text": "{1} ospedali spenti −{0} pt"
+    },
+    {
+      "key": "cityadvisor.city.reading",
+      "text": "Lettura dei dati della città…"
+    },
+    {
+      "key": "cityadvisor.crime.step.switchOnPolice",
+      "text": "Accendi le {0} stazioni di polizia spente qui vicino (pulsante di accensione nell'ispettore): circa +{1}/mese"
+    },
+    {
+      "key": "cityadvisor.switchOn.firstNear",
+      "text": "Prima accendi i {0} edifici {1} spenti qui vicino (pulsante di accensione nell'ispettore): circa +{2}/mese, senza prezzo d'acquisto."
+    },
+    {
+      "key": "cityadvisor.switchOn.later",
+      "text": "Accendere i {0} edifici {1} spenti costa circa +{2}/mese: in un anno, più che costruirne uno nuovo qui (circa {3}). Accendi solo quelli che servono."
+    },
+    {
+      "key": "cityadvisor.switchOn.negative",
+      "text": "Il saldo mensile passa da {0} a {1}: alza le tasse o accendine meno."
+    },
+    {
+      "key": "cityadvisor.crime.why.policeOff",
+      "text": "{0} stazioni di polizia spente"
+    },
+    {
+      "key": "cityadvisor.health.fix.improveNear",
+      "text": "Migliora prima {0}: è vicino a queste abitazioni, con budget {1}% e {2} posti di lavoro coperti su {3}. Porta il budget al 100% o copri i posti."
+    },
+    {
+      "key": "cityadvisor.health.fix.improveWhy",
+      "text": "Perché: circa {0} all'anno per {1} abitazioni. Un nuovo ospedale costa circa {2} (prezzo + 1 anno) per {3} abitazioni. Se non basta, allora:"
     },
     {
       "key": "cityadvisor.card.noMoney",

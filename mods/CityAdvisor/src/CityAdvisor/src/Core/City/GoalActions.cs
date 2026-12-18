@@ -109,7 +109,12 @@ namespace CityAdvisor.src.Core.City
         /// <summary>The cost of the first card of a category that spends money: its price and its monthly cost. None without one.</summary>
         public static CoachCost CostOf(IReadOnlyList<Advice> cards, Category category)
         {
-            Advice card = cards?.FirstOrDefault(a => a.Category == category && !a.AnyCategory && a.Spend != null);
+            Advice card = cards?.FirstOrDefault(a => a.Category == category && !a.AnyCategory && (a.FirstMonthly.HasValue || a.Spend != null));
+            if (card?.FirstMonthly is float first)
+            {
+                // The card's first step is not the plan (switch on, raise a budget): its cost, not the price of a new building (1.3.0).
+                return first > 0f ? new CoachCost(CoachCostKind.Monthly, first) : new CoachCost(CoachCostKind.Free);
+            }
             return card?.Spend == null
                 ? NoCost
                 : new CoachCost(CoachCostKind.Once, card.Spend.Pay?.Price ?? 0.0, card.Spend.Monthly);

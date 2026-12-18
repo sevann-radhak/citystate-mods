@@ -714,11 +714,11 @@
     },
     {
       "key": "cityadvisor.plan.why",
-      "text": "Neden burası: 400 m içinde {2} olmayan {1} parselden {0} tanesine hizmet eder (%{3})."
+      "text": "Neden burası: 400 m içinde {2} olmayan {1} parselden {0} tanesine hizmet eder (kişilerin %{3}'i)."
     },
     {
       "key": "cityadvisor.plan.distance",
-      "text": "Ortalama mesafe: {0} m'den {1} m'ye."
+      "text": "{2} için şu anki ortalama mesafe: {0} m. Yenisiyle: {1} m."
     },
     {
       "key": "cityadvisor.plan.build",
@@ -830,7 +830,7 @@
     },
     {
       "key": "cityadvisor.plan.whyFull",
-      "text": "Neden burası: {2} için yeri olmayan {1} parselden {0} tanesine en fazla 400 m (%{3})."
+      "text": "Neden burası: {2} için yeri olmayan {1} parselden {0} tanesine en fazla 400 m (kişilerin %{3}'i)."
     },
     {
       "key": "cityadvisor.plan.cashFlow",
@@ -1139,6 +1139,10 @@
     {
       "key": "cityadvisor.busadvice.close.cause",
       "text": "{1} durak çifti {2} m'den yakın (en yakını: {3} m). Her durak ayda {4} tutar ve alanları örtüşür."
+    },
+    {
+      "key": "cityadvisor.busadvice.close.causeOne",
+      "text": "1 durak çifti {2} m'den yakın (en yakını: {3} m). Her durak ayda {4} tutar ve alanları örtüşür."
     },
     {
       "key": "cityadvisor.busadvice.close.fix",
@@ -2361,6 +2365,10 @@
       "text": "{0} evin refahı zaten {2} üzerinde: arsa değeri ve talep izin verince sınıf atlarlar. Şimdiki ortalama: {1}."
     },
     {
+      "key": "cityadvisor.coach.class.readyOne",
+      "text": "1 evin refahı zaten {2} üzerinde: arsa değeri ve talep izin verince sınıf atlar. Şimdiki ortalama: {1}."
+    },
+    {
       "key": "cityadvisor.coach.class.productivity",
       "text": "Düşük maaş: işlerinin ortalama verimliliği {0}. Eğitimli çalışanlı işler daha çok öder."
     },
@@ -2702,7 +2710,7 @@
     },
     {
       "key": "cityadvisor.action.cityGoal",
-      "text": "Şehir'de plan"
+      "text": "Orta sınıf hedefi"
     },
     {
       "key": "cityadvisor.focus.barAll",
@@ -2751,6 +2759,54 @@
     {
       "key": "cityadvisor.money.first",
       "text": "Önce para: kasa ve kredi yaklaşık {0} ay yeter. Para tutan şeyler bekleyebilir: ücretsiz adımlarla başla."
+    },
+    {
+      "key": "cityadvisor.switchOn.first",
+      "text": "Önce kapalı {0} {1} binasını aç (inceleyicideki güç düğmesi): yaklaşık +{2}/ay, satın alma bedeli yok."
+    },
+    {
+      "key": "cityadvisor.switchOn.firstNoCost",
+      "text": "Önce kapalı {0} {1} binasını aç (inceleyicideki güç düğmesi): satın alma bedeli yok."
+    },
+    {
+      "key": "cityadvisor.switchOn.depots",
+      "text": "Önce kapalı {0} otobüs garajını aç (inceleyicideki güç düğmesi). Garaj olmadan otobüs çalışmaz."
+    },
+    {
+      "key": "cityadvisor.health.part.hospitalsOff",
+      "text": "{1} hastane kapalı −{0} puan"
+    },
+    {
+      "key": "cityadvisor.city.reading",
+      "text": "Şehir verileri okunuyor…"
+    },
+    {
+      "key": "cityadvisor.crime.step.switchOnPolice",
+      "text": "Yakındaki kapalı {0} karakolu aç (denetleyicideki güç düğmesi): ayda yaklaşık +{1}"
+    },
+    {
+      "key": "cityadvisor.switchOn.firstNear",
+      "text": "Önce yakındaki kapalı {0} {1} binasını aç (denetleyicideki güç düğmesi): ayda yaklaşık +{2}, satın alma fiyatı yok."
+    },
+    {
+      "key": "cityadvisor.switchOn.later",
+      "text": "Kapalı {0} {1} binasını açmak ayda yaklaşık +{2} tutar: bir yılda burada yenisini inşa etmekten pahalı (yaklaşık {3}). Sadece gerekenleri aç."
+    },
+    {
+      "key": "cityadvisor.switchOn.negative",
+      "text": "Aylık bakiyen {0} iken {1} olur: vergileri artır veya daha azını aç."
+    },
+    {
+      "key": "cityadvisor.crime.why.policeOff",
+      "text": "{0} karakol kapalı"
+    },
+    {
+      "key": "cityadvisor.health.fix.improveNear",
+      "text": "Önce {0} binasını iyileştir: bu konutlara yakın, bütçesi %{1} ve {3} işten {2} tanesi dolu. Bütçesini %100'e çıkar veya işlerini doldur."
+    },
+    {
+      "key": "cityadvisor.health.fix.improveWhy",
+      "text": "Neden: {1} konut için yılda yaklaşık {0}. Yeni bir hastane {3} konut için yaklaşık {2} (fiyat + 1 yıl) tutar. Yetmezse, sonra:"
     },
     {
       "key": "cityadvisor.card.noMoney",

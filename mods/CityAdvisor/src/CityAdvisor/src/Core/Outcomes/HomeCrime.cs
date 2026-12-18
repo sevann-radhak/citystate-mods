@@ -173,7 +173,13 @@ namespace CityAdvisor.src.Core.Outcomes
 
         /// <summary>Many low-income homes: the middle class makes less crime.</summary>
         MiddleClass,
+
+        /// <summary>1.3.0: police stations near the area are switched off. Args: count, lots of the stations (int[]).</summary>
+        SwitchOnPolice,
     }
+
+    /// <summary>A built police station that is switched off (1.3.0): where it is and its places.</summary>
+    public sealed record OffStation(int Lot, float X, float Z, float Capacity);
 
     /// <summary>
     /// One step: the action, the share of the area's crime it takes away (0 to 1), the lot it is about (the school or the station;
@@ -200,6 +206,12 @@ namespace CityAdvisor.src.Core.Outcomes
         /// <summary>A step that takes less than this share is not worth saying.</summary>
         public const float MinCut = 0.05f;
 
+        /// <summary>Diagnostics (1.3.0): per zone, the switched-off stations near it and the cut of switching them on. Last evaluation.</summary>
+        public static string SwitchOnTrace { get; private set; } = string.Empty;
+
+        [System.ThreadStatic] private static System.Text.StringBuilder traceBuilder;
+        private static System.Text.StringBuilder trace => traceBuilder ??= new System.Text.StringBuilder();
+
         /// <summary>Most steps of a card.</summary>
         public const int MaxSteps = 3;
 
@@ -214,7 +226,8 @@ namespace CityAdvisor.src.Core.Outcomes
 
         public Severity Level { get; init; } = Severity.Ok;
 
-        public static CrimeOutlook Evaluate(IReadOnlyList<CrimeInput> lots, CrimeClasses classes = null)
+        public static CrimeOutlook Evaluate(IReadOnlyList<CrimeInput> lots, CrimeClasses classes = null, float newPoliceCapacity = 0f,
+            IReadOnlyList<OffStation> offStations = null)
         {
             if (lots == null || lots.Count == 0)
             {
@@ -248,8 +261,10 @@ namespace CityAdvisor.src.Core.Outcomes
             }
 
             List<List<int>> groups = Link(lots, risk, riskGrid);
-            Ctx ctx = new(classes, CityQuality(lots, l => l.Elementary), CityQuality(lots, l => l.HighSchool));
+            Ctx ctx = new(classes, CityQuality(lots, l => l.Elementary), CityQuality(lots, l => l.HighSchool)) { NewPoliceCapacity = newPoliceCapacity, OffStations = offStations ?? Array.Empty<OffStation>() };
+            trace.Clear();
             List<CrimeZone> zones = groups.Select(g => Zone(lots, g, allGrid, ctx)).ToList();
+            SwitchOnTrace = trace.ToString();
             zones = zones.OrderBy(z => z.MinSecurity).ThenByDescending(z => z.Members.Count).ToList();
             return new CrimeOutlook
             {
@@ -299,6 +314,12 @@ namespace CityAdvisor.src.Core.Outcomes
 
             public CrimeClasses Classes { get; }
 
+            /// <summary>Places of a new police station of one block (the Plan's size). 0 when unknown: full quality.</summary>
+            public float NewPoliceCapacity { get; init; }
+
+            /// <summary>Police stations that are switched off (1.3.0).</summary>
+            public IReadOnlyList<OffStation> OffStations { get; init; } = Array.Empty<OffStation>();
+
             public float Elementary { get; }
 
             public float HighSchool { get; }
@@ -318,13 +339,21 @@ namespace CityAdvisor.src.Core.Outcomes
             public bool NewElementary;
             public bool NewHighSchool;
             public bool NewPolice;
+            public readonly HashSet<int> NewPoliceLots = new();
+            public float NewPoliceQuality;
+            public readonly Dictionary<int, float> SwitchedOn = new();
             public bool Middle;
 
             public bool ChangesSchools => SchoolRoom.Count > 0 || SchoolBudget.Count > 0 || NewElementary || NewHighSchool;
 
             public Scenario Copy()
             {
-                Scenario c = new() { Educate = Educate, NewElementary = NewElementary, NewHighSchool = NewHighSchool, NewPolice = NewPolice, Middle = Middle };
+                Scenario c = new() { Educate = Educate, NewElementary = NewElementary, NewHighSchool = NewHighSchool, NewPolice = NewPolice, NewPoliceQuality = NewPoliceQuality, Middle = Middle };
+                c.NewPoliceLots.UnionWith(NewPoliceLots);
+                foreach (KeyValuePair<int, float> p in SwitchedOn)
+                {
+                    c.SwitchedOn[p.Key] = p.Value;
+                }
                 c.SchoolRoom.UnionWith(SchoolRoom);
                 c.SchoolBudget.UnionWith(SchoolBudget);
                 c.PoliceBudget.UnionWith(PoliceBudget);
@@ -395,10 +424,18 @@ namespace CityAdvisor.src.Core.Outcomes
                     quality = Math.Max(0f, Math.Min(100f, quality + (now - old)));
                 }
             }
-            else if (s.NewPolice)
+            if (s.SwitchedOn.TryGetValue(l.LotIndex, out float on) && (!hasPolice || on > quality)
+                && (!s.NewPolice || !s.NewPoliceLots.Contains(l.LotIndex) || on >= s.NewPoliceQuality))
             {
+                // 1.3.0: a station that is off now serves the lot, at the quality its places give (when it is better than now).
                 hasPolice = true;
-                quality = 100f;
+                quality = on;
+            }
+            else if (!hasPolice && s.NewPolice && s.NewPoliceLots.Contains(l.LotIndex))
+            {
+                // 1.3.0: only lots within reach of the new station, at the quality its places give.
+                hasPolice = true;
+                quality = s.NewPoliceQuality;
             }
 
             float resilience = l.Resilience;
@@ -408,6 +445,9 @@ namespace CityAdvisor.src.Core.Outcomes
             }
             return CrimeMath.Emission(l, resilience, education, hasPolice, quality);
         }
+
+        /// <summary>At the same cut for each ₼, a step on an existing building comes first when it cuts at least this share of the new building's cut.</summary>
+        public const float ExistingShare = 0.5f;
 
         private static bool IsFree(CrimeAction a) => a is CrimeAction.Wait or CrimeAction.MiddleClass;   // A budget raise costs money each month
 
@@ -436,6 +476,9 @@ namespace CityAdvisor.src.Core.Outcomes
             Scenario waited = new() { Educate = true };
             float e0 = Total(none);
             List<CrimeStep> steps = new();
+            HashSet<int> newPoliceLots = new();
+            Dictionary<int, float> switchedOn = new();
+            float newPoliceQuality = 100f;
             float eb = e0;
             if (e0 > 0f)
             {
@@ -536,11 +579,37 @@ namespace CityAdvisor.src.Core.Outcomes
                     (s, lot) => s.PoliceBudget.Add(lot));
                 BestOf(CrimeAction.PoliceRoom, top4.Where(l => l.PoliceUtilization < 100f).Select(l => (l.PoliceLot, Rounding.Whole(l.PoliceUsage * 100f))),
                     (s, lot) => s.PoliceRoom.Add(lot));
+                // 1.3.0: the stations that are off near the area, switched on, with their real places and reach.
+                Dictionary<int, float> switched = SwitchOn(members, near.Select(n => n.Lot), ctx.OffStations, out int[] stationLots);
+                trace.Append(" [" + members.Count + " lots: off " + ctx.OffStations.Count + ", near " + stationLots.Length + ", serve " + switched.Count
+                    + (switched.Count > 0 ? ", quality " + switched.Values.Average().ToString("0", System.Globalization.CultureInfo.InvariantCulture) : string.Empty));
+                if (switched.Count > 0)
+                {
+                    switchedOn = switched;
+                    Scenario s = waited.Copy();
+                    foreach (KeyValuePair<int, float> p in switched)
+                    {
+                        s.SwitchedOn[p.Key] = p.Value;
+                    }
+                    float onCut = CutOf(s);
+                    trace.Append(", cut " + (onCut * 100f).ToString("0", System.Globalization.CultureInfo.InvariantCulture) + "%");
+                    Add(CrimeAction.SwitchOnPolice, onCut, -1, stationLots.Length, stationLots);
+                }
+                trace.Append(']');
+
                 if (members.Any(m => m.PoliceLot < 0))
                 {
-                    Scenario s = waited.Copy();
-                    s.NewPolice = true;
-                    Add(CrimeAction.NewPolice, CutOf(s), -1);
+                    (HashSet<int> covered, float quality) = NewStation(members, near.Select(n => n.Lot), ctx.NewPoliceCapacity);
+                    newPoliceLots = covered;
+                    newPoliceQuality = quality;
+                    if (covered.Count > 0)
+                    {
+                        Scenario s = waited.Copy();
+                        s.NewPolice = true;
+                        s.NewPoliceLots.UnionWith(covered);
+                        s.NewPoliceQuality = quality;
+                        Add(CrimeAction.NewPolice, CutOf(s), -1);
+                    }
                 }
 
                 int occupants = members.Sum(m => m.Occupants);
@@ -579,8 +648,14 @@ namespace CityAdvisor.src.Core.Outcomes
                         case CrimeAction.NewHighSchool: all.NewHighSchool = true; break;
                         case CrimeAction.PoliceBudget: all.PoliceBudget.Add(step.TargetLot); break;
                         case CrimeAction.PoliceRoom: all.PoliceRoom.Add(step.TargetLot); break;
-                        case CrimeAction.NewPolice: all.NewPolice = true; break;
+                        case CrimeAction.NewPolice: all.NewPolice = true; all.NewPoliceLots.UnionWith(newPoliceLots); all.NewPoliceQuality = newPoliceQuality; break;
                         case CrimeAction.MiddleClass: all.Middle = true; break;
+                        case CrimeAction.SwitchOnPolice:
+                            foreach (KeyValuePair<int, float> p in switchedOn)
+                            {
+                                all.SwitchedOn[p.Key] = p.Value;
+                            }
+                            break;
                     }
                 }
                 combined = Math.Max(0f, Math.Min(1f, 1f - (Total(all) / e0)));
@@ -589,6 +664,80 @@ namespace CityAdvisor.src.Core.Outcomes
             bool policeAtBest = members.All(m => m.PoliceLot >= 0 && m.PoliceQuality >= 90f);
             Severity level = members.Any(m => m.Security < CrimeMath.AlertSecurity) ? Severity.Warning : Severity.Watch;
             return new CrimeZone(members, level, e0, top, steps, CrimeMath.SecurityAfter(members[0].Security, combined), members[0].Security, policeAtBest);
+        }
+
+        /// <summary>A new police station reaches lots this close (m) to its site.</summary>
+        public const float NewPoliceReach = 400f;
+
+        /// <summary>
+        /// The lots a new police station would serve and its quality (1.3.0). Site: the member without police that has the most
+        /// people without police within <see cref="NewPoliceReach"/>. Served: the lots without police within that reach. Quality:
+        /// the game's rule for a full building (places / users, at most 100 %), like a budget or room step. Capacity 0: 100 %.
+        /// </summary>
+        public static (HashSet<int> Lots, float Quality) NewStation(IEnumerable<CrimeInput> members, IEnumerable<CrimeInput> around, float capacity)
+        {
+            List<CrimeInput> without = around.Where(l => l.PoliceLot < 0).ToList();
+            float reach2 = NewPoliceReach * NewPoliceReach;
+            List<CrimeInput> best = new();
+            int bestPeople = -1;
+            foreach (CrimeInput site in members.Where(m => m.PoliceLot < 0))
+            {
+                List<CrimeInput> served = without.Where(l => ((l.X - site.X) * (l.X - site.X)) + ((l.Z - site.Z) * (l.Z - site.Z)) <= reach2).ToList();
+                int people = served.Sum(l => l.Occupants);
+                if (people > bestPeople)
+                {
+                    best = served;
+                    bestPeople = people;
+                }
+            }
+
+            HashSet<int> lots = new(best.Select(l => l.LotIndex));
+            float users = Math.Max(0, bestPeople);
+            float utilization = capacity <= 0f || users <= 0f ? 100f : Math.Min(100f, capacity / users * 100f);
+            return (lots, CrimeMath.SchoolQuality(100f, utilization, 100f, 100f));
+        }
+
+        /// <summary>A lot that can gain from a station: no police, or police quality below 100.</summary>
+        private static bool Weak(CrimeInput l) => l.PoliceLot < 0 || l.PoliceQuality < 100f;
+
+        /// <summary>
+        /// The lots without police that the switched-off stations would serve, with the quality each gives (1.3.0): a station counts
+        /// when a member without police is within <see cref="NewPoliceReach"/> of it; it serves the lots without police in that reach,
+        /// at places / users (at most 100 %). A lot reached by two stations takes the better one.
+        /// </summary>
+        public static Dictionary<int, float> SwitchOn(IEnumerable<CrimeInput> members, IEnumerable<CrimeInput> around, IReadOnlyList<OffStation> stations,
+            out int[] stationLots)
+        {
+            Dictionary<int, float> result = new();
+            List<int> used = new();
+            float reach2 = NewPoliceReach * NewPoliceReach;
+            // A lot can gain when it has no police or a police quality below 100 (the game may give it a station that is far or full).
+            List<CrimeInput> without = around.Where(Weak).ToList();
+            List<CrimeInput> lonely = members.Where(Weak).ToList();
+            foreach (OffStation st in stations ?? Array.Empty<OffStation>())
+            {
+                bool In(CrimeInput l) => ((l.X - st.X) * (l.X - st.X)) + ((l.Z - st.Z) * (l.Z - st.Z)) <= reach2;
+                if (!lonely.Any(In))
+                {
+                    continue;
+                }
+                List<CrimeInput> served = without.Where(In).ToList();
+                float users = served.Sum(l => l.Occupants);
+                float utilization = st.Capacity <= 0f || users <= 0f ? 100f : Math.Min(100f, st.Capacity / users * 100f);
+                float quality = CrimeMath.SchoolQuality(100f, utilization, 100f, 100f);
+                served = served.Where(l => l.PoliceLot < 0 || l.PoliceQuality < quality).ToList();
+                if (served.Count == 0)
+                {
+                    continue;
+                }
+                foreach (CrimeInput l in served)
+                {
+                    result[l.LotIndex] = result.TryGetValue(l.LotIndex, out float q) ? Math.Max(q, quality) : quality;
+                }
+                used.Add(st.Lot);
+            }
+            stationLots = used.ToArray();
+            return result;
         }
 
         /// <summary>At least a fifth of the homes have no school of the type, or a trip that scores under 60.</summary>

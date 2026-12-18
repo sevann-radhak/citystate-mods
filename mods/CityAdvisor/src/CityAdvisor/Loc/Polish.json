@@ -714,11 +714,11 @@
     },
     {
       "key": "cityadvisor.plan.why",
-      "text": "Dlaczego tutaj: obejmuje {0} z {1} działek bez „{2}” w promieniu 400 m ({3}%)."
+      "text": "Dlaczego tutaj: obejmuje {0} z {1} działek bez „{2}” w promieniu 400 m ({3}% ludzi)."
     },
     {
       "key": "cityadvisor.plan.distance",
-      "text": "Średnia odległość: z {0} m do {1} m."
+      "text": "Obecna średnia odległość do {2}: {0} m. Z nowym: {1} m."
     },
     {
       "key": "cityadvisor.plan.build",
@@ -830,7 +830,7 @@
     },
     {
       "key": "cityadvisor.plan.whyFull",
-      "text": "Dlaczego tutaj: do 400 m od {0} z {1} działek bez miejsca w „{2}” ({3}%)."
+      "text": "Dlaczego tutaj: do 400 m od {0} z {1} działek bez miejsca w „{2}” ({3}% ludzi)."
     },
     {
       "key": "cityadvisor.plan.cashFlow",
@@ -1139,6 +1139,10 @@
     {
       "key": "cityadvisor.busadvice.close.cause",
       "text": "{1} par przystanków dzieli mniej niż {2} m (najbliższe: {3} m). Każdy przystanek kosztuje {4} miesięcznie, a ich strefy nakładają się."
+    },
+    {
+      "key": "cityadvisor.busadvice.close.causeOne",
+      "text": "1 para przystanków dzieli mniej niż {2} m (najbliższe: {3} m). Każdy przystanek kosztuje {4} miesięcznie, a ich strefy nakładają się."
     },
     {
       "key": "cityadvisor.busadvice.close.fix",
@@ -2361,6 +2365,10 @@
       "text": "{0} domów ma już zamożność powyżej {2}: awansują, gdy pozwolą na to wartość gruntu i popyt. Średnia teraz: {1}."
     },
     {
+      "key": "cityadvisor.coach.class.readyOne",
+      "text": "1 dom ma już zamożność powyżej {2}: awansuje, gdy pozwolą na to wartość gruntu i popyt. Średnia teraz: {1}."
+    },
+    {
       "key": "cityadvisor.coach.class.productivity",
       "text": "Niskie płace: średnia produktywność ich miejsc pracy to {0}. Praca z wykształconymi pracownikami płaci więcej."
     },
@@ -2702,7 +2710,7 @@
     },
     {
       "key": "cityadvisor.action.cityGoal",
-      "text": "Plan w Mieście"
+      "text": "Cel: klasa średnia"
     },
     {
       "key": "cityadvisor.focus.barAll",
@@ -2751,6 +2759,54 @@
     {
       "key": "cityadvisor.money.first",
       "text": "Najpierw pieniądze: kasa i pożyczka wystarczą na około {0} miesięcy. To, co kosztuje, może poczekać: zacznij od darmowych kroków."
+    },
+    {
+      "key": "cityadvisor.switchOn.first",
+      "text": "Najpierw włącz {0} wyłączonych budynków: {1} (przycisk zasilania w inspektorze): około +{2}/mies., bez ceny zakupu."
+    },
+    {
+      "key": "cityadvisor.switchOn.firstNoCost",
+      "text": "Najpierw włącz {0} wyłączonych budynków: {1} (przycisk zasilania w inspektorze): bez ceny zakupu."
+    },
+    {
+      "key": "cityadvisor.switchOn.depots",
+      "text": "Najpierw włącz {0} wyłączonych zajezdni autobusowych (przycisk zasilania w inspektorze). Bez zajezdni nie jeździ żaden autobus."
+    },
+    {
+      "key": "cityadvisor.health.part.hospitalsOff",
+      "text": "wyłączone szpitale: {1} −{0} pkt"
+    },
+    {
+      "key": "cityadvisor.city.reading",
+      "text": "Odczyt danych miasta…"
+    },
+    {
+      "key": "cityadvisor.crime.step.switchOnPolice",
+      "text": "Włącz {0} wyłączonych komisariatów w pobliżu (przycisk zasilania w inspektorze): około +{1}/mies."
+    },
+    {
+      "key": "cityadvisor.switchOn.firstNear",
+      "text": "Najpierw włącz {0} wyłączonych budynków {1} w pobliżu (przycisk zasilania w inspektorze): około +{2}/mies., bez ceny zakupu."
+    },
+    {
+      "key": "cityadvisor.switchOn.later",
+      "text": "Włączenie {0} wyłączonych budynków {1} kosztuje około +{2}/mies.: w ciągu roku więcej niż budowa nowego tutaj (około {3}). Włącz tylko potrzebne."
+    },
+    {
+      "key": "cityadvisor.switchOn.negative",
+      "text": "Twoje saldo miesięczne zmienia się z {0} na {1}: podnieś podatki lub włącz mniej."
+    },
+    {
+      "key": "cityadvisor.crime.why.policeOff",
+      "text": "{0} komisariatów wyłączonych"
+    },
+    {
+      "key": "cityadvisor.health.fix.improveNear",
+      "text": "Najpierw ulepsz {0}: jest blisko tych domów, budżet {1}%, obsadzone {2} z {3} miejsc pracy. Podnieś budżet do 100% lub obsadź miejsca pracy."
+    },
+    {
+      "key": "cityadvisor.health.fix.improveWhy",
+      "text": "Dlaczego: około {0} rocznie dla {1} domów. Nowy szpital kosztuje około {2} (cena + 1 rok) dla {3} domów. Jeśli to nie wystarczy, wtedy:"
     },
     {
       "key": "cityadvisor.card.noMoney",

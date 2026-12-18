@@ -92,6 +92,18 @@ namespace CityAdvisor.src.Core.Advising
 
         public string FixKey { get; init; }
 
+        /// <summary>
+        /// Steps that go before the fix, one per line (1.3.0): switch on the buildings of the service that are off, improve an existing
+        /// building. Null when there is none.
+        /// </summary>
+        public IReadOnlyList<TextRef> FixFirst { get; init; }
+
+        /// <summary>Lines that go after the fix (1.3.0): an option that is worth less than the fix, said with its cost. Null when none.</summary>
+        public IReadOnlyList<TextRef> FixAfter { get; init; }
+
+        /// <summary>The monthly cost of the first step when it is not the plan (switch on, budget). Null when the first step is the plan.</summary>
+        public float? FirstMonthly { get; init; }
+
         /// <summary>An extra line that comes before the fix. Null when there is none.</summary>
         public string NoteKey { get; init; }
 

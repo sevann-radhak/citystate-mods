@@ -714,11 +714,11 @@
     },
     {
       "key": "cityadvisor.plan.why",
-      "text": "理由: 400m以内に{2}がない{1}区画のうち{0}区画をカバー（{3}%）。"
+      "text": "理由: 400m以内に{2}がない{1}区画のうち{0}区画をカバー（人の{3}%）。"
     },
     {
       "key": "cityadvisor.plan.distance",
-      "text": "平均距離: {0}m から {1}m へ。"
+      "text": "{2}までの現在の平均距離: {0} m。新設後: {1} m。"
     },
     {
       "key": "cityadvisor.plan.build",
@@ -830,7 +830,7 @@
     },
     {
       "key": "cityadvisor.plan.whyFull",
-      "text": "理由: {2}に空きがない {1} 区画のうち {0} 区画が 400 m 以内です（{3}%）。"
+      "text": "理由: {2}に空きがない {1} 区画のうち {0} 区画が 400 m 以内です（人の{3}%）。"
     },
     {
       "key": "cityadvisor.plan.cashFlow",
@@ -1139,6 +1139,10 @@
     {
       "key": "cityadvisor.busadvice.close.cause",
       "text": "{1}組の停留所が{2} m未満の間隔です（最短：{3} m）。停留所は1つにつき毎月{4}かかり、対象エリアも重なります。"
+    },
+    {
+      "key": "cityadvisor.busadvice.close.causeOne",
+      "text": "1組の停留所が{2} m未満の間隔です（最短：{3} m）。停留所は1つにつき毎月{4}かかり、対象エリアも重なります。"
     },
     {
       "key": "cityadvisor.busadvice.close.fix",
@@ -2361,6 +2365,10 @@
       "text": "{0}件の住宅はすでに豊かさが{2}を超えています。地価と需要が許せば階層が上がります。現在の平均: {1}。"
     },
     {
+      "key": "cityadvisor.coach.class.readyOne",
+      "text": "1件の住宅はすでに豊かさが{2}を超えています。地価と需要が許せば階層が上がります。現在の平均: {1}。"
+    },
+    {
       "key": "cityadvisor.coach.class.productivity",
       "text": "賃金が低い: 仕事の平均生産性は{0}です。教育を受けた労働者の仕事は賃金が高くなります。"
     },
@@ -2702,7 +2710,7 @@
     },
     {
       "key": "cityadvisor.action.cityGoal",
-      "text": "都市タブで計画"
+      "text": "中間層の目標"
     },
     {
       "key": "cityadvisor.focus.barAll",
@@ -2751,6 +2759,54 @@
     {
       "key": "cityadvisor.money.first",
       "text": "まずお金: 現金とローンで約 {0} か月持ちます。お金のかかることは後回しにして、無料の手順から始めましょう。"
+    },
+    {
+      "key": "cityadvisor.switchOn.first",
+      "text": "まず停止中の{1}の建物{0}棟を入れてください(インスペクターの電源ボタン): 約+{2}/月、購入費なし。"
+    },
+    {
+      "key": "cityadvisor.switchOn.firstNoCost",
+      "text": "まず停止中の{1}の建物{0}棟を入れてください(インスペクターの電源ボタン): 購入費なし。"
+    },
+    {
+      "key": "cityadvisor.switchOn.depots",
+      "text": "まず停止中のバス車庫{0}か所を入れてください(インスペクターの電源ボタン)。車庫がないとバスは走りません。"
+    },
+    {
+      "key": "cityadvisor.health.part.hospitalsOff",
+      "text": "停止中の病院{1}棟 −{0}pt"
+    },
+    {
+      "key": "cityadvisor.city.reading",
+      "text": "都市データを読み込み中…"
+    },
+    {
+      "key": "cityadvisor.crime.step.switchOnPolice",
+      "text": "近くの停止中の警察署{0}棟をオンにしてください(インスペクターの電源ボタン): 月約+{1}"
+    },
+    {
+      "key": "cityadvisor.switchOn.firstNear",
+      "text": "まず近くの停止中の{1}の建物{0}棟をオンにしてください(インスペクターの電源ボタン): 月約+{2}、購入費なし。"
+    },
+    {
+      "key": "cityadvisor.switchOn.later",
+      "text": "停止中の{1}の建物{0}棟をオンにすると月約+{2}かかります: 1年ではここに新設するより高くなります(約{3})。必要な分だけオンにしてください。"
+    },
+    {
+      "key": "cityadvisor.switchOn.negative",
+      "text": "月間収支が{0}から{1}になります: 税を上げるか、オンにする数を減らしてください。"
+    },
+    {
+      "key": "cityadvisor.crime.why.policeOff",
+      "text": "警察署{0}棟が停止中"
+    },
+    {
+      "key": "cityadvisor.health.fix.improveNear",
+      "text": "まず{0}を改善してください: これらの住宅の近くにあり、予算{1}%、雇用{3}人中{2}人です。予算を100%に上げるか雇用を埋めてください。"
+    },
+    {
+      "key": "cityadvisor.health.fix.improveWhy",
+      "text": "理由: {1}軒の住宅に年間約{0}。新しい病院は{3}軒の住宅に約{2}(価格+1年)かかります。足りない場合は次へ:"
     },
     {
       "key": "cityadvisor.card.noMoney",

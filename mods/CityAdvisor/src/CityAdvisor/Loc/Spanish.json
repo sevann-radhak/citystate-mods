@@ -710,11 +710,11 @@
     },
     {
       "key": "cityadvisor.plan.why",
-      "text": "Por qué aquí: cubre {0} de {1} lotes sin {2} a menos de 400 m ({3}%)."
+      "text": "Por qué aquí: cubre {0} de {1} lotes sin {2} a menos de 400 m ({3}% de las personas)."
     },
     {
       "key": "cityadvisor.plan.distance",
-      "text": "Distancia media: de {0} m a {1} m."
+      "text": "Distancia media actual a {2}: {0} m. Con el nuevo edificio: {1} m."
     },
     {
       "key": "cityadvisor.plan.build",
@@ -826,7 +826,7 @@
     },
     {
       "key": "cityadvisor.plan.whyFull",
-      "text": "Por qué aquí: está a menos de 400 m de {0} de los {1} lotes sin plaza en {2} ({3}%)."
+      "text": "Por qué aquí: está a menos de 400 m de {0} de los {1} lotes sin plaza en {2} ({3}% de las personas)."
     },
     {
       "key": "cityadvisor.plan.cashFlow",
@@ -1135,6 +1135,10 @@
     {
       "key": "cityadvisor.busadvice.close.cause",
       "text": "{1} pares de paradas están a menos de {2} m (la más cercana: {3} m). Cada parada cuesta {4} al mes y sus zonas se solapan."
+    },
+    {
+      "key": "cityadvisor.busadvice.close.causeOne",
+      "text": "1 par de paradas está a menos de {2} m (la más cercana: {3} m). Cada parada cuesta {4} al mes y sus zonas se solapan."
     },
     {
       "key": "cityadvisor.busadvice.close.fix",
@@ -2357,6 +2361,10 @@
       "text": "{0} viviendas ya tienen riqueza por encima de {2}: suben de clase cuando el suelo y la demanda lo permiten. Media ahora: {1}."
     },
     {
+      "key": "cityadvisor.coach.class.readyOne",
+      "text": "1 vivienda ya tiene riqueza por encima de {2}: sube de clase cuando el suelo y la demanda lo permiten. Media ahora: {1}."
+    },
+    {
       "key": "cityadvisor.coach.class.productivity",
       "text": "Sueldos bajos: la productividad media de sus empleos es {0}. Los empleos con trabajadores educados pagan más."
     },
@@ -2698,7 +2706,7 @@
     },
     {
       "key": "cityadvisor.action.cityGoal",
-      "text": "Plan en Ciudad"
+      "text": "Meta clase media"
     },
     {
       "key": "cityadvisor.focus.barAll",
@@ -2747,6 +2755,54 @@
     {
       "key": "cityadvisor.money.first",
       "text": "Primero el dinero: la caja y el préstamo duran unos {0} meses. Lo que cuesta dinero puede esperar: empieza por los pasos gratis."
+    },
+    {
+      "key": "cityadvisor.switchOn.first",
+      "text": "Primero enciende los {0} edificios de {1} apagados (botón de energía del inspector): cerca de +{2}/mes, sin precio de compra."
+    },
+    {
+      "key": "cityadvisor.switchOn.firstNoCost",
+      "text": "Primero enciende los {0} edificios de {1} apagados (botón de energía del inspector): sin precio de compra."
+    },
+    {
+      "key": "cityadvisor.switchOn.depots",
+      "text": "Primero enciende las {0} cocheras de buses apagadas (botón de energía del inspector). Sin cochera no circula ningún bus."
+    },
+    {
+      "key": "cityadvisor.health.part.hospitalsOff",
+      "text": "{1} hospitales apagados −{0} pts"
+    },
+    {
+      "key": "cityadvisor.city.reading",
+      "text": "Leyendo los datos de la ciudad…"
+    },
+    {
+      "key": "cityadvisor.crime.step.switchOnPolice",
+      "text": "Enciende las {0} comisarías apagadas cerca de aquí (botón de energía del inspector): unos +{1}/mes"
+    },
+    {
+      "key": "cityadvisor.switchOn.firstNear",
+      "text": "Primero enciende los {0} edificios de {1} apagados cerca de aquí (botón de energía del inspector): unos +{2}/mes, sin precio de compra."
+    },
+    {
+      "key": "cityadvisor.switchOn.later",
+      "text": "Encender los {0} edificios de {1} apagados cuesta unos +{2}/mes: en un año, más que construir uno nuevo aquí (unos {3}). Enciende solo los que necesitas."
+    },
+    {
+      "key": "cityadvisor.switchOn.negative",
+      "text": "Tu saldo mensual pasa de {0} a {1}: sube impuestos o enciende menos."
+    },
+    {
+      "key": "cityadvisor.crime.why.policeOff",
+      "text": "{0} comisarías apagadas"
+    },
+    {
+      "key": "cityadvisor.health.fix.improveNear",
+      "text": "Mejora primero {0}: está cerca de estas viviendas, con presupuesto {1}% y {2} de {3} puestos cubiertos. Sube su presupuesto al 100% o cubre sus puestos."
+    },
+    {
+      "key": "cityadvisor.health.fix.improveWhy",
+      "text": "Por qué: unos {0} al año para {1} viviendas. Un hospital nuevo cuesta unos {2} (precio + 1 año) para {3} viviendas. Si no basta, entonces:"
     },
     {
       "key": "cityadvisor.card.noMoney",

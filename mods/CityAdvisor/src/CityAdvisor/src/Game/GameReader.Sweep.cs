@@ -698,7 +698,7 @@ namespace CityAdvisor.src.Game
             {
                 IsBankrupt = Budget._ != null && Budget._.IsBankrupt(),
                 HasFireBuildings = s.HasFire,
-                Population = World._ != null ? World._.population : (int?)null,
+                Population = CityAdvisor.src.Core.Planning.CityStage.PopulationOf(World._ != null ? World._.population : (int?)null, s.Homes),
                 PopulationChange30 = PopulationChange(),
                 MonthlyCashFlow = Budget._ != null ? (float)Budget._.monthlyCashFlow : (float?)null,
                 PowerLoad = ui != null ? ui.powerLoad : 0f,

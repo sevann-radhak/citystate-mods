@@ -714,11 +714,11 @@
     },
     {
       "key": "cityadvisor.plan.why",
-      "text": "선정 이유: 400m 안에 {2}이(가) 없는 {1}개 구역 중 {0}개를 커버 ({3}%)."
+      "text": "선정 이유: 400m 안에 {2}이(가) 없는 {1}개 구역 중 {0}개를 커버 (사람의 {3}%)."
     },
     {
       "key": "cityadvisor.plan.distance",
-      "text": "평균 거리: {0}m에서 {1}m로."
+      "text": "현재 {2}까지 평균 거리: {0} m. 새 건물로: {1} m."
     },
     {
       "key": "cityadvisor.plan.build",
@@ -830,7 +830,7 @@
     },
     {
       "key": "cityadvisor.plan.whyFull",
-      "text": "선정 이유: {2}에 자리가 없는 {1}개 구역 중 {0}개가 400 m 안에 있습니다 ({3}%)."
+      "text": "선정 이유: {2}에 자리가 없는 {1}개 구역 중 {0}개가 400 m 안에 있습니다 (사람의 {3}%)."
     },
     {
       "key": "cityadvisor.plan.cashFlow",
@@ -1139,6 +1139,10 @@
     {
       "key": "cityadvisor.busadvice.close.cause",
       "text": "{1}쌍의 정류장이 {2} m 미만으로 떨어져 있습니다(가장 가까운 거리: {3} m). 정류장 하나당 매달 {4}이 들고 영역이 겹칩니다."
+    },
+    {
+      "key": "cityadvisor.busadvice.close.causeOne",
+      "text": "1쌍의 정류장이 {2} m 미만으로 떨어져 있습니다(가장 가까운 거리: {3} m). 정류장 하나당 매달 {4}이 들고 영역이 겹칩니다."
     },
     {
       "key": "cityadvisor.busadvice.close.fix",
@@ -2361,6 +2365,10 @@
       "text": "주택 {0}채는 이미 부유함이 {2}을(를) 넘었습니다. 땅값과 수요가 허락하면 계층이 오릅니다. 현재 평균: {1}."
     },
     {
+      "key": "cityadvisor.coach.class.readyOne",
+      "text": "주택 1채는 이미 부유함이 {2}을(를) 넘었습니다. 땅값과 수요가 허락하면 계층이 오릅니다. 현재 평균: {1}."
+    },
+    {
       "key": "cityadvisor.coach.class.productivity",
       "text": "낮은 임금: 일자리의 평균 생산성이 {0}입니다. 교육받은 노동자의 일자리는 더 많이 줍니다."
     },
@@ -2702,7 +2710,7 @@
     },
     {
       "key": "cityadvisor.action.cityGoal",
-      "text": "도시 탭에서 계획"
+      "text": "중산층 목표"
     },
     {
       "key": "cityadvisor.focus.barAll",
@@ -2751,6 +2759,54 @@
     {
       "key": "cityadvisor.money.first",
       "text": "돈이 먼저: 현금과 대출로 약 {0}개월 버팁니다. 돈이 드는 일은 미루고 무료 단계부터 하세요."
+    },
+    {
+      "key": "cityadvisor.switchOn.first",
+      "text": "먼저 꺼진 {1} 건물 {0}개를 켜세요(인스펙터의 전원 버튼): 약 +{2}/월, 구매 비용 없음."
+    },
+    {
+      "key": "cityadvisor.switchOn.firstNoCost",
+      "text": "먼저 꺼진 {1} 건물 {0}개를 켜세요(인스펙터의 전원 버튼): 구매 비용 없음."
+    },
+    {
+      "key": "cityadvisor.switchOn.depots",
+      "text": "먼저 꺼진 버스 차고 {0}개를 켜세요(인스펙터의 전원 버튼). 차고가 없으면 버스가 다니지 않습니다."
+    },
+    {
+      "key": "cityadvisor.health.part.hospitalsOff",
+      "text": "꺼진 병원 {1}개 −{0}점"
+    },
+    {
+      "key": "cityadvisor.city.reading",
+      "text": "도시 데이터를 읽는 중…"
+    },
+    {
+      "key": "cityadvisor.crime.step.switchOnPolice",
+      "text": "근처의 꺼진 경찰서 {0}곳을 켜세요(인스펙터의 전원 버튼): 월 약 +{1}"
+    },
+    {
+      "key": "cityadvisor.switchOn.firstNear",
+      "text": "먼저 근처의 꺼진 {1} 건물 {0}개를 켜세요(인스펙터의 전원 버튼): 월 약 +{2}, 구매 비용 없음."
+    },
+    {
+      "key": "cityadvisor.switchOn.later",
+      "text": "꺼진 {1} 건물 {0}개를 켜면 월 약 +{2}가 듭니다: 1년이면 여기에 새로 짓는 것보다 비쌉니다(약 {3}). 필요한 것만 켜세요."
+    },
+    {
+      "key": "cityadvisor.switchOn.negative",
+      "text": "월 잔액이 {0}에서 {1}(으)로 바뀝니다: 세금을 올리거나 더 적게 켜세요."
+    },
+    {
+      "key": "cityadvisor.crime.why.policeOff",
+      "text": "경찰서 {0}곳 꺼짐"
+    },
+    {
+      "key": "cityadvisor.health.fix.improveNear",
+      "text": "먼저 {0}을(를) 개선하세요: 이 주택들 가까이에 있으며 예산 {1}%, 일자리 {3}개 중 {2}개가 채워져 있습니다. 예산을 100%로 올리거나 일자리를 채우세요."
+    },
+    {
+      "key": "cityadvisor.health.fix.improveWhy",
+      "text": "이유: 주택 {1}채에 연간 약 {0}. 새 병원은 주택 {3}채에 약 {2}(가격 + 1년)가 듭니다. 부족하면 다음:"
     },
     {
       "key": "cityadvisor.card.noMoney",

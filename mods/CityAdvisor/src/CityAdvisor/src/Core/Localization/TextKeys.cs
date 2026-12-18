@@ -220,6 +220,18 @@ namespace CityAdvisor.src.Core.Localization
         public const string MoneyMonthly = Prefix + "money.monthly";
         public const string MoneyMonthsAfter = Prefix + "money.monthsAfter";
         public const string MoneyFirst = Prefix + "money.first";
+
+        // Buildings that are off: switch them on before you build (1.3.0)
+        public const string SwitchOnFirst = Prefix + "switchOn.first";
+        public const string SwitchOnFirstNoCost = Prefix + "switchOn.firstNoCost";
+        public const string SwitchOnDepots = Prefix + "switchOn.depots";
+        public const string HealthPartHospitalsOff = Prefix + "health.part.hospitalsOff";
+        public const string SwitchOnFirstNear = Prefix + "switchOn.firstNear";
+        public const string SwitchOnLater = Prefix + "switchOn.later";
+        public const string SwitchOnNegative = Prefix + "switchOn.negative";
+        public const string CrimeWhyPoliceOff = Prefix + "crime.why.policeOff";
+        public const string HealthFixImproveNear = Prefix + "health.fix.improveNear";
+        public const string HealthFixImproveWhy = Prefix + "health.fix.improveWhy";
         public const string CardNoMoney = Prefix + "card.noMoney";
         public const string CardMoneyRisk = Prefix + "card.moneyRisk";
         public const string FocusExit = Prefix + "focus.exit";
@@ -354,6 +366,7 @@ namespace CityAdvisor.src.Core.Localization
         public const string LegendShowAll = Prefix + "legend.showAll";
         public const string LegendRowTooltip = Prefix + "legend.rowTooltip";
         public const string CityHeadPopulation = Prefix + "city.head.population";
+        public const string CityReading = Prefix + "city.reading";
         public const string CityHeadStars = Prefix + "city.head.stars";
         public const string CityHeadCash = Prefix + "city.head.cash";
         public const string CityHeadFlow = Prefix + "city.head.flow";

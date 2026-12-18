@@ -714,11 +714,11 @@
     },
     {
       "key": "cityadvisor.plan.why",
-      "text": "Warum hier: deckt {0} von {1} Grundstücken ohne {2} im Umkreis von 400 m ab ({3}%)."
+      "text": "Warum hier: deckt {0} von {1} Grundstücken ohne {2} im Umkreis von 400 m ab ({3}% der Menschen)."
     },
     {
       "key": "cityadvisor.plan.distance",
-      "text": "Durchschnittliche Entfernung: von {0} m auf {1} m."
+      "text": "Aktuelle mittlere Entfernung zu {2}: {0} m. Mit dem neuen: {1} m."
     },
     {
       "key": "cityadvisor.plan.build",
@@ -830,7 +830,7 @@
     },
     {
       "key": "cityadvisor.plan.whyFull",
-      "text": "Warum hier: höchstens 400 m von {0} der {1} Grundstücke ohne Platz in {2} ({3}%)."
+      "text": "Warum hier: höchstens 400 m von {0} der {1} Grundstücke ohne Platz in {2} ({3}% der Menschen)."
     },
     {
       "key": "cityadvisor.plan.cashFlow",
@@ -1139,6 +1139,10 @@
     {
       "key": "cityadvisor.busadvice.close.cause",
       "text": "{1} Haltestellenpaare liegen weniger als {2} m auseinander (am nächsten: {3} m). Jede Haltestelle kostet {4} pro Monat und ihre Gebiete überlappen sich."
+    },
+    {
+      "key": "cityadvisor.busadvice.close.causeOne",
+      "text": "1 Haltestellenpaar liegt weniger als {2} m auseinander (am nächsten: {3} m). Jede Haltestelle kostet {4} pro Monat und ihre Gebiete überlappen sich."
     },
     {
       "key": "cityadvisor.busadvice.close.fix",
@@ -2361,6 +2365,10 @@
       "text": "{0} Häuser haben schon Wohlstand über {2}: Sie steigen auf, wenn Bodenwert und Nachfrage es erlauben. Jetzt im Mittel: {1}."
     },
     {
+      "key": "cityadvisor.coach.class.readyOne",
+      "text": "1 Haus hat schon Wohlstand über {2}: Es steigt auf, wenn Bodenwert und Nachfrage es erlauben. Jetzt im Mittel: {1}."
+    },
+    {
       "key": "cityadvisor.coach.class.productivity",
       "text": "Niedrige Löhne: Die mittlere Produktivität ihrer Jobs ist {0}. Jobs mit gebildeten Arbeitern zahlen mehr."
     },
@@ -2702,7 +2710,7 @@
     },
     {
       "key": "cityadvisor.action.cityGoal",
-      "text": "Plan unter Stadt"
+      "text": "Ziel Mittelschicht"
     },
     {
       "key": "cityadvisor.focus.barAll",
@@ -2751,6 +2759,54 @@
     {
       "key": "cityadvisor.money.first",
       "text": "Erst das Geld: Kasse und Kredit reichen etwa {0} Monate. Was Geld kostet, kann warten: Beginne mit den kostenlosen Schritten."
+    },
+    {
+      "key": "cityadvisor.switchOn.first",
+      "text": "Schalte zuerst die {0} ausgeschalteten Gebäude von {1} ein (Energieknopf im Inspektor): etwa +{2}/Monat, kein Kaufpreis."
+    },
+    {
+      "key": "cityadvisor.switchOn.firstNoCost",
+      "text": "Schalte zuerst die {0} ausgeschalteten Gebäude von {1} ein (Energieknopf im Inspektor): kein Kaufpreis."
+    },
+    {
+      "key": "cityadvisor.switchOn.depots",
+      "text": "Schalte zuerst die {0} ausgeschalteten Busdepots ein (Energieknopf im Inspektor). Ohne Depot fährt kein Bus."
+    },
+    {
+      "key": "cityadvisor.health.part.hospitalsOff",
+      "text": "{1} Krankenhäuser ausgeschaltet −{0} Pkt."
+    },
+    {
+      "key": "cityadvisor.city.reading",
+      "text": "Stadtdaten werden gelesen…"
+    },
+    {
+      "key": "cityadvisor.crime.step.switchOnPolice",
+      "text": "Schalte die {0} ausgeschalteten Polizeiwachen in der Nähe ein (Einschaltknopf im Inspektor): etwa +{1}/Monat"
+    },
+    {
+      "key": "cityadvisor.switchOn.firstNear",
+      "text": "Schalte zuerst die {0} ausgeschalteten {1}-Gebäude in der Nähe ein (Einschaltknopf im Inspektor): etwa +{2}/Monat, kein Kaufpreis."
+    },
+    {
+      "key": "cityadvisor.switchOn.later",
+      "text": "Die {0} ausgeschalteten {1}-Gebäude kosten eingeschaltet etwa +{2}/Monat: über ein Jahr mehr als hier neu zu bauen (etwa {3}). Schalte nur die ein, die du brauchst."
+    },
+    {
+      "key": "cityadvisor.switchOn.negative",
+      "text": "Dein Monatssaldo geht von {0} auf {1}: erhöhe die Steuern oder schalte weniger ein."
+    },
+    {
+      "key": "cityadvisor.crime.why.policeOff",
+      "text": "{0} Polizeiwachen ausgeschaltet"
+    },
+    {
+      "key": "cityadvisor.health.fix.improveNear",
+      "text": "Verbessere zuerst {0}: Es liegt nahe bei diesen Wohnungen, mit Budget {1}% und {2} von {3} Stellen besetzt. Erhöhe das Budget auf 100% oder besetze die Stellen."
+    },
+    {
+      "key": "cityadvisor.health.fix.improveWhy",
+      "text": "Warum: etwa {0} pro Jahr für {1} Wohnungen. Ein neues Krankenhaus kostet etwa {2} (Preis + 1 Jahr) für {3} Wohnungen. Wenn das nicht reicht, dann:"
     },
     {
       "key": "cityadvisor.card.noMoney",
