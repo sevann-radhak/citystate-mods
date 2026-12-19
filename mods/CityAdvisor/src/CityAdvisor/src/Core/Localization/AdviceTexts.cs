@@ -48,7 +48,13 @@ namespace CityAdvisor.src.Core.Localization
         public string Fix(Advice advice)
         {
             // A relief plan replaces the group's generic fix with the new building to build.
-            return advice.Group != null && advice.Plan?.Relief == null ? problems.Fix(advice.Group) : Get(advice.FixKey, advice);
+            string fix = advice.Group != null && advice.Plan?.Relief == null ? problems.Fix(advice.Group) : Get(advice.FixKey, advice);
+            // Buildings of the service that are off: switch them on first, build after.
+            if (advice.FixFirst != null && advice.FixFirst.Count > 0)
+            {
+                fix = string.Join("\n", advice.FixFirst.Select(Name)) + "\n" + fix;
+            }
+            return advice.FixAfter == null || advice.FixAfter.Count == 0 ? fix : fix + "\n" + string.Join("\n", advice.FixAfter.Select(Name));
         }
 
         /// <summary>The line that comes before the fix. Empty when there is none.</summary>
@@ -94,7 +100,9 @@ namespace CityAdvisor.src.Core.Localization
                 }
             }
 
-            parts.Add(text.Get(TextKeys.MoneyMonthly, money((float)(s.Monthly + (pay?.LoanMonthly ?? 0.0))), money((float)s.FlowNow), money((float)s.FlowAfter)));
+            parts.Add(s.Provisional
+                ? text.Get(TextKeys.MoneyMonthlyOnly, money((float)(s.Monthly + (pay?.LoanMonthly ?? 0.0))))
+                : text.Get(TextKeys.MoneyMonthly, money((float)(s.Monthly + (pay?.LoanMonthly ?? 0.0))), money((float)s.FlowNow), money((float)s.FlowAfter)));
             if (s.MonthsAfter.HasValue)
             {
                 parts.Add(text.Get(MonthKeys.Of(TextKeys.MoneyMonthsAfter, s.MonthsAfter.Value), s.MonthsAfter.Value));

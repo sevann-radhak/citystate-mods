@@ -38,13 +38,13 @@ namespace CityAdvisor.src.UI
         private static readonly string[] TitleKeys =
         {
             TextKeys.WelcomeStep1Title, TextKeys.WelcomeStep2Title, TextKeys.WelcomeStep3Title, TextKeys.WelcomeStep4Title,
-            TextKeys.WelcomeStep5Title, TextKeys.WelcomeStep6Title, TextKeys.WelcomeStep7Title, TextKeys.WelcomeStep8Title,
+            TextKeys.WelcomeStep5Title,
         };
 
         private static readonly string[] BodyKeys =
         {
             TextKeys.WelcomeStep1Body, TextKeys.WelcomeStep2Body, TextKeys.WelcomeStep3Body, TextKeys.WelcomeStep4Body,
-            TextKeys.WelcomeStep5Body, TextKeys.WelcomeStep6Body, TextKeys.WelcomeStep7Body, TextKeys.WelcomeStep8Body,
+            TextKeys.WelcomeStep5Body,
         };
 
         private readonly WelcomeTour tour = new();

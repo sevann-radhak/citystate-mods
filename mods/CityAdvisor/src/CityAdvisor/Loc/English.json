@@ -557,10 +557,6 @@
       "text": "Up to 400 m, distance does not count against a building. Farther, it does. It is not a hard limit."
     },
     {
-      "key": "cityadvisor.rings.noneOpen",
-      "text": "Open a service to see its 400 m rings."
-    },
-    {
       "key": "cityadvisor.settings.rings",
       "text": "Show 400 m rings"
     },
@@ -774,11 +770,11 @@
     },
     {
       "key": "cityadvisor.plan.why",
-      "text": "Why here: it covers {0} of {1} lots without {2} within 400 m ({3}%)."
+      "text": "Why here: it covers {0} of {1} lots without {2} within 400 m ({3}% of the people)."
     },
     {
       "key": "cityadvisor.plan.distance",
-      "text": "Average distance: from {0} m to {1} m."
+      "text": "Current average distance to a {2}: {0} m. With the new one: {1} m."
     },
     {
       "key": "cityadvisor.plan.build",
@@ -894,7 +890,7 @@
     },
     {
       "key": "cityadvisor.plan.whyFull",
-      "text": "Why here: it is within 400 m of {0} of the {1} lots without places in {2} ({3}%)."
+      "text": "Why here: it is within 400 m of {0} of the {1} lots without places in {2} ({3}% of the people)."
     },
     {
       "key": "cityadvisor.plan.cashFlow",
@@ -903,6 +899,10 @@
     {
       "key": "cityadvisor.plan.negative",
       "text": "Your budget goes negative with this building: raise taxes or wait."
+    },
+    {
+      "key": "cityadvisor.plan.stillNegative",
+      "text": "Your monthly balance is already negative and goes lower with this building: raise taxes or wait."
     },
     {
       "key": "cityadvisor.detail.beyondTooltip",
@@ -1203,6 +1203,10 @@
     {
       "key": "cityadvisor.busadvice.close.cause",
       "text": "{1} pairs of stops are less than {2} m apart (nearest: {3} m). Each stop costs {4} each month, and their areas overlap."
+    },
+    {
+      "key": "cityadvisor.busadvice.close.causeOne",
+      "text": "1 pair of stops is less than {2} m apart (nearest: {3} m). Each stop costs {4} each month, and their areas overlap."
     },
     {
       "key": "cityadvisor.busadvice.close.fix",
@@ -1802,7 +1806,7 @@
     },
     {
       "key": "cityadvisor.welcome.s1.body",
-      "text": "City Advisor watches your public services and tells you what to fix before your citizens complain. It only reads your city: it never changes anything. This quick tour takes 30 seconds."
+      "text": "It reads your city and tells you what to fix first: the cause, the fix and the cost. It never changes your city."
     },
     {
       "key": "cityadvisor.welcome.s2.title",
@@ -1810,39 +1814,23 @@
     },
     {
       "key": "cityadvisor.welcome.s2.body",
-      "text": "Click the floating City Advisor icon or press {0}. A red badge on the icon counts the problems waiting for you."
+      "text": "Click the floating icon or press {0}. The red badge counts the problems."
     },
     {
       "key": "cityadvisor.welcome.s4.title",
-      "text": "Fix problems before they happen"
-    },
-    {
-      "key": "cityadvisor.welcome.s4.body",
-      "text": "The Problems tab lists what needs you first, with the cause and the fix. Watch means \"not a problem yet\": plan ahead. Plan shows the best place for a new building, with its cost."
-    },
-    {
-      "key": "cityadvisor.welcome.s5.title",
       "text": "The City tab"
     },
     {
-      "key": "cityadvisor.welcome.s5.body",
-      "text": "Switch to City at the top. It shows the goals of your next star, each with a \"Do this\" plan, your finances (cash, debt, income), the pulse of the city with trends, and the city alerts. One button shows all the alerts on the map."
+      "key": "cityadvisor.welcome.s4.body",
+      "text": "Your next star with a plan, your money and the city alerts."
     },
     {
-      "key": "cityadvisor.welcome.s6.title",
-      "text": "See it on the map"
-    },
-    {
-      "key": "cityadvisor.welcome.s6.body",
-      "text": "Press {0} to show the markers. Click a service card to filter the map: service areas, bus lines, jammed streets, nature, homes at risk and service vehicles you can follow."
-    },
-    {
-      "key": "cityadvisor.welcome.s8.title",
+      "key": "cityadvisor.welcome.s5.title",
       "text": "You are ready!"
     },
     {
-      "key": "cityadvisor.welcome.s8.body",
-      "text": "The gear in the panel has the language, text size, map layers and the Light or Dark theme. You can open this tour again from there. Have fun building your city!"
+      "key": "cityadvisor.welcome.s5.body",
+      "text": "Press {0} for the map markers. The gear opens the options and this tour."
     },
     {
       "key": "cityadvisor.config.showTour",
@@ -1878,7 +1866,7 @@
     },
     {
       "key": "cityadvisor.fix.expenses",
-      "text": "Normal at the start: the city grows into it. Do not build more of this type until it fills up. You cannot make a building smaller."
+      "text": "Normal at the start: the city grows into it. Do not build more of this type until it fills up. With a negative balance, a lower budget saves money (budget card)."
     },
     {
       "key": "cityadvisor.status.networkExpenses",
@@ -2269,6 +2257,10 @@
       "text": "You spend more than you earn: {0} a month. Cash and automatic loan last about {1} months."
     },
     {
+      "key": "cityadvisor.city.verdict.deficit.one",
+      "text": "You spend more than you earn: {0} a month. Cash and automatic loan last about {1} month."
+    },
+    {
       "key": "cityadvisor.city.verdict.urgent",
       "text": "The money runs out in about {0} months. Act now: open the (?) to see what to do."
     },
@@ -2475,6 +2467,10 @@
     {
       "key": "cityadvisor.coach.class.ready",
       "text": "{0} homes already have wealth above {2}: they move up when land value and demand allow. Average now: {1}."
+    },
+    {
+      "key": "cityadvisor.coach.class.readyOne",
+      "text": "1 home already has wealth above {2}: it moves up when land value and demand allow. Average now: {1}."
     },
     {
       "key": "cityadvisor.coach.class.productivity",
@@ -2862,7 +2858,7 @@
     },
     {
       "key": "cityadvisor.action.cityGoal",
-      "text": "Plan in City"
+      "text": "Middle-class goal"
     },
     {
       "key": "cityadvisor.focus.barAll",
@@ -2905,6 +2901,10 @@
       "text": "+{0}/month: balance {1} → {2}/month."
     },
     {
+      "key": "cityadvisor.money.monthlyOnly",
+      "text": "+{0}/month."
+    },
+    {
       "key": "cityadvisor.money.monthsAfter",
       "text": "Cash and automatic loan last about {0} months."
     },
@@ -2927,6 +2927,130 @@
     {
       "key": "cityadvisor.money.first.one",
       "text": "Money first: cash and loan last about {0} month. What costs money can wait: start with the free steps."
+    },
+    {
+      "key": "cityadvisor.switchOn.one",
+      "text": "First switch on {0} (power button in the inspector): about +{1}/month, no price to pay."
+    },
+    {
+      "key": "cityadvisor.switchOn.firstNoCost",
+      "text": "First switch on the {0} {1} buildings that are off (power button in the inspector): no price to pay."
+    },
+    {
+      "key": "cityadvisor.switchOn.depots",
+      "text": "First switch on the {0} bus depots that are off (power button in the inspector). Without a depot, no bus runs."
+    },
+    {
+      "key": "cityadvisor.health.part.hospitalsOff",
+      "text": "{1} hospitals switched off −{0} pts"
+    },
+    {
+      "key": "cityadvisor.city.reading",
+      "text": "Reading city data…"
+    },
+    {
+      "key": "cityadvisor.budget.lower.title",
+      "text": "{0}: lower the budget of {1} half-empty buildings"
+    },
+    {
+      "key": "cityadvisor.budget.lower.cause",
+      "text": "Your monthly balance is {2}. These buildings use at most {3}% of their places, and {0} has no problem."
+    },
+    {
+      "key": "cityadvisor.budget.lower.fix",
+      "text": "Set their budget to {4}% in the inspector: saves about {5}/month. Their service quality falls by about {6}%."
+    },
+    {
+      "key": "cityadvisor.crime.step.policeFunding",
+      "text": "City funding for the police to 100% (now {0}%, budget panel)"
+    },
+    {
+      "key": "cityadvisor.crime.step.policeFundingCost",
+      "text": "City funding for the police to 100% (now {0}%, budget panel, about +{1}/month)"
+    },
+    {
+      "key": "cityadvisor.crime.step.educationFunding",
+      "text": "City funding for education to 100% (now {0}%, budget panel)"
+    },
+    {
+      "key": "cityadvisor.crime.step.educationFundingCost",
+      "text": "City funding for education to 100% (now {0}%, budget panel, about +{1}/month)"
+    },
+    {
+      "key": "cityadvisor.crime.step.universityBudget",
+      "text": "Budget of {0} to 100% (now {1}%)"
+    },
+    {
+      "key": "cityadvisor.crime.step.universityBudgetCost",
+      "text": "Budget of {0} to 100% (now {1}%, about +{2}/month)"
+    },
+    {
+      "key": "cityadvisor.health.fix.funding",
+      "text": "Raise the city funding for health to 100% (now {0}%, budget panel): about +{1}/month. It helps {2} homes at risk near open hospitals."
+    },
+    {
+      "key": "cityadvisor.health.fix.switchOnFirst",
+      "text": "Switch on the existing hospitals first: they are close to these homes. A new one adds little."
+    },
+    {
+      "key": "cityadvisor.health.fix.switchOnThenBuild",
+      "text": "Build a hospital for the homes far from the hospitals that are off (Plan button)."
+    },
+    {
+      "key": "cityadvisor.crime.step.switchOnPolice",
+      "text": "Switch on the {0} police stations that are off near here (power button in the inspector): about +{1}/month"
+    },
+    {
+      "key": "cityadvisor.crime.step.switchOnPoliceOne",
+      "text": "Switch on {0} (power button in the inspector): about +{1}/month"
+    },
+    {
+      "key": "cityadvisor.crime.step.switchOnPoliceOneMore",
+      "text": "Switch on {0} first (power button in the inspector): about +{1}/month → about {3}% less crime. Then the other {2} that are off near here, one at a time while the balance stays positive"
+    },
+    {
+      "key": "cityadvisor.crime.step.switchOnPoliceOneMore.negative",
+      "text": "Switch on {0} first (power button in the inspector): about +{1}/month → about {3}% less crime. Then the other {2} that are off near here, only when the monthly balance is positive (raise taxes or cut costs)"
+    },
+    {
+      "key": "cityadvisor.switchOn.more",
+      "text": "Then, one at a time while the monthly balance stays positive: {0} more {1} buildings that are off, about +{2}/month in all."
+    },
+    {
+      "key": "cityadvisor.switchOn.more.negative",
+      "text": "Then the other {0} {1} buildings that are off (about +{2}/month in all), only when the monthly balance is positive (raise taxes or cut costs)."
+    },
+    {
+      "key": "cityadvisor.switchOn.later",
+      "text": "The {0} {1} buildings that are off cost about +{2}/month to switch on: more over a year than building new here (about {3}). Switch on only the ones you need."
+    },
+    {
+      "key": "cityadvisor.switchOn.oneHospital",
+      "text": "First switch on {0} (power button in the inspector): it is near {1} of these homes, about +{2}/month, no price to pay."
+    },
+    {
+      "key": "cityadvisor.switchOn.moreHospitals",
+      "text": "Then, one at a time while the monthly balance stays positive: {0} more hospitals that are off near {1} other homes, about +{2}/month in all."
+    },
+    {
+      "key": "cityadvisor.switchOn.moreHospitals.negative",
+      "text": "Then the other {0} hospitals that are off near {1} other homes (about +{2}/month in all), only when the monthly balance is positive (raise taxes or cut costs)."
+    },
+    {
+      "key": "cityadvisor.switchOn.negative",
+      "text": "Your monthly balance goes from {0} to {1}: raise taxes or switch on fewer."
+    },
+    {
+      "key": "cityadvisor.crime.why.policeOff",
+      "text": "{0} police stations switched off"
+    },
+    {
+      "key": "cityadvisor.health.fix.improveNear",
+      "text": "Improve {0} first: it is near these homes, with budget {1}% and {2} of {3} jobs filled. Raise its budget to 100% or fill its jobs."
+    },
+    {
+      "key": "cityadvisor.health.fix.improveWhy",
+      "text": "Why: about {0} a year for {1} homes. A new hospital costs about {2} (price + 1 year) for {3} homes. If it is not enough, then:"
     },
     {
       "key": "cityadvisor.card.noMoney",
@@ -3349,22 +3473,6 @@
       "text": "Close"
     },
     {
-      "key": "cityadvisor.whatsnew.v120.title",
-      "text": "1.2.0 · Goal plans and alerts"
-    },
-    {
-      "key": "cityadvisor.whatsnew.v120.body",
-      "text": "The City tab gives a \"Do this\" plan for each goal of your next star. Game alerts come with fixes, and all of them can be shown on the map. Also new: crime causes per area, a relief plan, a money check on every suggestion, and a plan pin that stays while you build."
-    },
-    {
-      "key": "cityadvisor.whatsnew.v110.title",
-      "text": "1.1.0 · City tab and finances"
-    },
-    {
-      "key": "cityadvisor.whatsnew.v110.body",
-      "text": "The City tab shows your next star, your finances and the pulse of the city. Services have Full and Saturated levels, and wasted money is flagged. Click a stop card or a line to focus it on the map."
-    },
-    {
       "key": "cityadvisor.config.theme",
       "text": "Theme"
     },
@@ -3382,19 +3490,11 @@
     },
     {
       "key": "cityadvisor.welcome.s3.title",
-      "text": "Read the levels"
+      "text": "Start with First"
     },
     {
       "key": "cityadvisor.welcome.s3.body",
-      "text": "Each service card shows a level: OK (green), Watch (yellow), Warning (orange) or Critical (red). Watch means nothing is wrong yet. Click a card to filter the list and the map by that service."
-    },
-    {
-      "key": "cityadvisor.welcome.s7.title",
-      "text": "Better buses"
-    },
-    {
-      "key": "cityadvisor.welcome.s7.body",
-      "text": "Transport gives bus advice: lines with few riders, slow lines, jammed streets, and homes with no stop within walking distance. Suggested stops say what to do: add a stop to a line, extend a line, or make a new line to a job area. Use the Show buttons to see them on the map."
+      "text": "In Problems, the card marked First solves the most for your money. Free steps come first."
     },
     {
       "key": "cityadvisor.busadvice.coverage.causeTotal",
@@ -3733,36 +3833,20 @@
       "text": "Zone homes of this class where there are jobs and services."
     },
     {
+      "key": "cityadvisor.whatsnew.v130.value.title",
+      "text": "Best value first"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v130.value.body",
+      "text": "Each problem weighs switching on, funding and building: the fix that solves most for your money comes first."
+    },
+    {
       "key": "cityadvisor.whatsnew.v130.money.title",
-      "text": "What to do with your cash"
+      "text": "Money and demand"
     },
     {
       "key": "cityadvisor.whatsnew.v130.money.body",
-      "text": "City Advisor tells you when to pay back debt and when to use the sovereign fund. It shows what you gain and what you keep in cash."
-    },
-    {
-      "key": "cityadvisor.whatsnew.v130.demand.title",
-      "text": "Demand in plain words"
-    },
-    {
-      "key": "cityadvisor.whatsnew.v130.demand.body",
-      "text": "The City tab says how many residents and jobs are missing or too many in each class. It warns you before the game abandons buildings."
-    },
-    {
-      "key": "cityadvisor.whatsnew.v130.consequence.title",
-      "text": "If you do nothing"
-    },
-    {
-      "key": "cityadvisor.whatsnew.v130.consequence.body",
-      "text": "Problem cards now say what happens if you do nothing, next to the cause and the solution."
-    },
-    {
-      "key": "cityadvisor.whatsnew.v121.title",
-      "text": "1.2.1 · Bus advice and dark theme"
-    },
-    {
-      "key": "cityadvisor.whatsnew.v121.body",
-      "text": "Bus lines get advice on jammed streets, few riders and areas without a stop. The panel has a dark theme now, and the scans no longer stall large cities."
+      "text": "Advice on debt and the fund, missing residents and jobs, and what happens if you do nothing."
     },
     {
       "key": "cityadvisor.finance.negative.causeNow",

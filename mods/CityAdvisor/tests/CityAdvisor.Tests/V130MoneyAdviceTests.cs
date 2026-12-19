@@ -145,7 +145,7 @@ namespace CityAdvisor.Tests
         [Fact]
         public void AHighDebtCardSaysTheRateThatTheBalanceAllows()
         {
-            var f = new FinanceSnapshot { MonthlyCashFlow = 30000, DebtTotal = 600000, DebtLimit = 1000000, DebtRepaymentRate = 1 };
+            var f = new FinanceSnapshot { MonthlyCashFlow = 30000, DebtTotal = 600000, DebtLimit = 1000000, ModeledGdp = 1000000, DebtRepaymentRate = 1 };
             Assert.Equal("In the Budget window, raise the debt payment from 1% to 3%: it costs about $12000/month more. The debt falls below half of its limit in about 6 months.",
                 Texts().Fix(Card(f, "finance|debt")));
         }

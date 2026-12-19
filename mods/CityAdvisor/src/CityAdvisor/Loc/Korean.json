@@ -561,10 +561,6 @@
       "text": "400 m 이내는 거리가 건물에 불이익이 없습니다. 더 멀면 불이익이 있습니다. 엄격한 제한은 아닙니다."
     },
     {
-      "key": "cityadvisor.rings.noneOpen",
-      "text": "400m 원을 보려면 서비스 시설을 여세요."
-    },
-    {
       "key": "cityadvisor.settings.rings",
       "text": "400 m 반경 표시"
     },
@@ -778,11 +774,11 @@
     },
     {
       "key": "cityadvisor.plan.why",
-      "text": "선정 이유: 400m 안에 {2}이(가) 없는 {1}개 구역 중 {0}개를 커버 ({3}%)."
+      "text": "선정 이유: 400m 안에 {2}이(가) 없는 {1}개 구역 중 {0}개를 커버 (사람의 {3}%)."
     },
     {
       "key": "cityadvisor.plan.distance",
-      "text": "평균 거리: {0}m에서 {1}m로."
+      "text": "현재 {2}까지 평균 거리: {0} m. 새 건물로: {1} m."
     },
     {
       "key": "cityadvisor.plan.build",
@@ -898,7 +894,7 @@
     },
     {
       "key": "cityadvisor.plan.whyFull",
-      "text": "선정 이유: {2}에 자리가 없는 {1}개 구역 중 {0}개가 400 m 안에 있습니다 ({3}%)."
+      "text": "선정 이유: {2}에 자리가 없는 {1}개 구역 중 {0}개가 400 m 안에 있습니다 (사람의 {3}%)."
     },
     {
       "key": "cityadvisor.plan.cashFlow",
@@ -907,6 +903,10 @@
     {
       "key": "cityadvisor.plan.negative",
       "text": "이 건물을 지으면 예산이 적자가 됩니다. 세금을 올리거나 기다리세요."
+    },
+    {
+      "key": "cityadvisor.plan.stillNegative",
+      "text": "월 수지가 이미 마이너스이며 이 건물로 더 내려갑니다: 세금을 올리거나 기다리세요."
     },
     {
       "key": "cityadvisor.detail.beyondTooltip",
@@ -1207,6 +1207,10 @@
     {
       "key": "cityadvisor.busadvice.close.cause",
       "text": "{1}쌍의 정류장이 {2} m 미만으로 떨어져 있습니다(가장 가까운 거리: {3} m). 정류장 하나당 매달 {4}이 들고 영역이 겹칩니다."
+    },
+    {
+      "key": "cityadvisor.busadvice.close.causeOne",
+      "text": "1쌍의 정류장이 {2} m 미만으로 떨어져 있습니다(가장 가까운 거리: {3} m). 정류장 하나당 매달 {4}이 들고 영역이 겹칩니다."
     },
     {
       "key": "cityadvisor.busadvice.close.fix",
@@ -1806,7 +1810,7 @@
     },
     {
       "key": "cityadvisor.welcome.s1.body",
-      "text": "City Advisor는 공공 서비스를 살펴보고, 시민들이 불평하기 전에 무엇을 고쳐야 할지 알려 줍니다. 도시를 읽기만 할 뿐 아무것도 바꾸지 않습니다. 이 짧은 투어는 30초면 끝납니다."
+      "text": "도시를 읽고 무엇을 먼저 고칠지 원인, 해결책, 비용과 함께 알려 줍니다. 도시를 절대 바꾸지 않습니다."
     },
     {
       "key": "cityadvisor.welcome.s2.title",
@@ -1814,39 +1818,23 @@
     },
     {
       "key": "cityadvisor.welcome.s2.body",
-      "text": "떠 있는 City Advisor 아이콘을 클릭하거나 {0}을(를) 누르세요. 아이콘의 빨간 배지는 처리해야 할 문제의 수입니다."
+      "text": "떠 있는 아이콘을 클릭하거나 {0} 키를 누르세요. 빨간 배지는 문제 수입니다."
     },
     {
       "key": "cityadvisor.welcome.s4.title",
-      "text": "문제가 생기기 전에 해결하세요"
-    },
-    {
-      "key": "cityadvisor.welcome.s4.body",
-      "text": "문제 탭은 원인과 해결책과 함께 가장 먼저 처리할 항목을 보여 줍니다. 주시는 '아직 문제는 아님'을 뜻하니 미리 계획하세요. 계획은 새 건물을 지을 최적의 위치와 비용을 보여 줍니다."
-    },
-    {
-      "key": "cityadvisor.welcome.s5.title",
       "text": "도시 탭"
     },
     {
-      "key": "cityadvisor.welcome.s5.body",
-      "text": "위에서 도시로 전환하세요. 다음 별의 목표(각각 \"할 일\" 계획 포함), 재정(현금, 부채, 수입), 추세가 담긴 도시의 맥박, 도시 경고가 보입니다. 버튼 하나로 모든 경고를 지도에 표시합니다."
+      "key": "cityadvisor.welcome.s4.body",
+      "text": "계획이 있는 다음 별, 돈, 도시 알림."
     },
     {
-      "key": "cityadvisor.welcome.s6.title",
-      "text": "지도에서 확인하세요"
-    },
-    {
-      "key": "cityadvisor.welcome.s6.body",
-      "text": "{0} 키를 누르면 표시가 나타납니다. 서비스 카드를 클릭하면 지도를 걸러 볼 수 있습니다. 서비스 범위, 버스 노선, 막히는 도로, 자연, 위험한 주택, 따라갈 수 있는 서비스 차량이 표시됩니다."
-    },
-    {
-      "key": "cityadvisor.welcome.s8.title",
+      "key": "cityadvisor.welcome.s5.title",
       "text": "준비되었습니다!"
     },
     {
-      "key": "cityadvisor.welcome.s8.body",
-      "text": "패널의 톱니바퀴에는 언어, 글자 크기, 지도 레이어, 라이트/다크 테마가 있습니다. 여기서 이 둘러보기를 다시 열 수 있습니다. 즐겁게 도시를 만드세요!"
+      "key": "cityadvisor.welcome.s5.body",
+      "text": "{0} 키로 지도 표시를 봅니다. 톱니바퀴는 옵션과 이 투어를 엽니다."
     },
     {
       "key": "cityadvisor.config.showTour",
@@ -1882,7 +1870,7 @@
     },
     {
       "key": "cityadvisor.fix.expenses",
-      "text": "초반에는 정상입니다. 도시가 자라면 채워집니다. 가득 찰 때까지 이 종류의 건물을 더 짓지 마세요. 건물을 줄일 수는 없습니다."
+      "text": "초반에는 정상입니다. 도시가 자라면 채워집니다. 가득 찰 때까지 이 종류의 건물을 더 짓지 마세요. 수지가 마이너스이면 예산을 낮춰 돈을 아낄 수 있습니다(예산 카드)."
     },
     {
       "key": "cityadvisor.status.networkExpenses",
@@ -2273,6 +2261,10 @@
       "text": "수입보다 지출이 많습니다: 월 {0}. 현금과 자동 대출로 약 {1}개월 버팁니다."
     },
     {
+      "key": "cityadvisor.city.verdict.deficit.one",
+      "text": "수입보다 지출이 많습니다: 월 {0}. 현금과 자동 대출로 약 {1}개월 버팁니다."
+    },
+    {
       "key": "cityadvisor.city.verdict.urgent",
       "text": "돈이 약 {0}개월 뒤에 바닥납니다. 지금 대처하세요: (?)를 열어 할 일을 확인하세요."
     },
@@ -2479,6 +2471,10 @@
     {
       "key": "cityadvisor.coach.class.ready",
       "text": "주택 {0}채는 이미 부유함이 {2}을(를) 넘었습니다. 땅값과 수요가 허락하면 계층이 오릅니다. 현재 평균: {1}."
+    },
+    {
+      "key": "cityadvisor.coach.class.readyOne",
+      "text": "주택 1채는 이미 부유함이 {2}을(를) 넘었습니다. 땅값과 수요가 허락하면 계층이 오릅니다. 현재 평균: {1}."
     },
     {
       "key": "cityadvisor.coach.class.productivity",
@@ -2866,7 +2862,7 @@
     },
     {
       "key": "cityadvisor.action.cityGoal",
-      "text": "도시 탭에서 계획"
+      "text": "중산층 목표"
     },
     {
       "key": "cityadvisor.focus.barAll",
@@ -2909,6 +2905,10 @@
       "text": "+{0}/월: 수지 {1} → {2}/월."
     },
     {
+      "key": "cityadvisor.money.monthlyOnly",
+      "text": "+{0}/월."
+    },
+    {
       "key": "cityadvisor.money.monthsAfter",
       "text": "현금과 자동 대출로 약 {0}개월 버팁니다."
     },
@@ -2931,6 +2931,130 @@
     {
       "key": "cityadvisor.money.first.one",
       "text": "돈이 먼저: 현금과 대출로 약 {0}개월 버팁니다. 돈이 드는 일은 미루고 무료 단계부터 하세요."
+    },
+    {
+      "key": "cityadvisor.switchOn.one",
+      "text": "먼저 {0}을(를) 켜세요 (인스펙터의 전원 버튼): 월 약 +{1}, 구입 비용 없음."
+    },
+    {
+      "key": "cityadvisor.switchOn.firstNoCost",
+      "text": "먼저 꺼진 {1} 건물 {0}개를 켜세요(인스펙터의 전원 버튼): 구매 비용 없음."
+    },
+    {
+      "key": "cityadvisor.switchOn.depots",
+      "text": "먼저 꺼진 버스 차고 {0}개를 켜세요(인스펙터의 전원 버튼). 차고가 없으면 버스가 다니지 않습니다."
+    },
+    {
+      "key": "cityadvisor.health.part.hospitalsOff",
+      "text": "꺼진 병원 {1}개 −{0}점"
+    },
+    {
+      "key": "cityadvisor.city.reading",
+      "text": "도시 데이터를 읽는 중…"
+    },
+    {
+      "key": "cityadvisor.budget.lower.title",
+      "text": "{0}: 절반이 빈 건물 {1}곳의 예산 낮추기"
+    },
+    {
+      "key": "cityadvisor.budget.lower.cause",
+      "text": "월 수지는 {2}입니다. 이 건물들은 자리의 {3}% 이하만 쓰고 {0}에는 문제가 없습니다."
+    },
+    {
+      "key": "cityadvisor.budget.lower.fix",
+      "text": "인스펙터에서 예산을 {4}%로 설정하세요: 월 약 {5} 절약. 서비스 품질은 약 {6}% 떨어집니다."
+    },
+    {
+      "key": "cityadvisor.crime.step.policeFunding",
+      "text": "경찰 시 재정을 100%로 (현재 {0}%, 예산 패널)"
+    },
+    {
+      "key": "cityadvisor.crime.step.policeFundingCost",
+      "text": "경찰 시 재정을 100%로 (현재 {0}%, 예산 패널, 월 약 +{1})"
+    },
+    {
+      "key": "cityadvisor.crime.step.educationFunding",
+      "text": "교육 시 재정을 100%로 (현재 {0}%, 예산 패널)"
+    },
+    {
+      "key": "cityadvisor.crime.step.educationFundingCost",
+      "text": "교육 시 재정을 100%로 (현재 {0}%, 예산 패널, 월 약 +{1})"
+    },
+    {
+      "key": "cityadvisor.crime.step.universityBudget",
+      "text": "{0} 예산을 100%로 (현재 {1}%)"
+    },
+    {
+      "key": "cityadvisor.crime.step.universityBudgetCost",
+      "text": "{0} 예산을 100%로 (현재 {1}%, 월 약 +{2})"
+    },
+    {
+      "key": "cityadvisor.health.fix.funding",
+      "text": "보건 시 재정을 100%로 올리세요 (현재 {0}%, 예산 패널): 월 약 +{1}. 열린 병원 근처 위험 주택 {2}채를 돕습니다."
+    },
+    {
+      "key": "cityadvisor.health.fix.switchOnFirst",
+      "text": "먼저 기존 병원을 켜세요. 이 주택들과 가깝습니다. 새 병원은 효과가 적습니다."
+    },
+    {
+      "key": "cityadvisor.health.fix.switchOnThenBuild",
+      "text": "꺼져 있는 병원에서 먼 주택에는 병원을 지으세요 (계획 버튼)."
+    },
+    {
+      "key": "cityadvisor.crime.step.switchOnPolice",
+      "text": "근처의 꺼진 경찰서 {0}곳을 켜세요(인스펙터의 전원 버튼): 월 약 +{1}"
+    },
+    {
+      "key": "cityadvisor.crime.step.switchOnPoliceOne",
+      "text": "{0}을(를) 켜세요 (인스펙터의 전원 버튼): 월 약 +{1}"
+    },
+    {
+      "key": "cityadvisor.crime.step.switchOnPoliceOneMore",
+      "text": "먼저 {0}을(를) 켜세요 (인스펙터의 전원 버튼): 월 약 +{1} → 범죄 약 {3}% 감소. 그다음 근처에 꺼져 있는 나머지 {2}곳을 수지가 흑자인 동안 하나씩"
+    },
+    {
+      "key": "cityadvisor.crime.step.switchOnPoliceOneMore.negative",
+      "text": "먼저 {0}을(를) 켜세요 (인스펙터의 전원 버튼): 월 약 +{1} → 범죄 약 {3}% 감소. 그다음 근처에 꺼진 나머지 {2}곳은 월간 수지가 흑자일 때만 켜세요(세금 인상 또는 지출 감소)"
+    },
+    {
+      "key": "cityadvisor.switchOn.more",
+      "text": "그다음 월 수지가 흑자인 동안 하나씩: 꺼져 있는 {1} 건물 {0}개 더, 합계 월 약 +{2}."
+    },
+    {
+      "key": "cityadvisor.switchOn.more.negative",
+      "text": "그다음 꺼진 {1} 건물 {0}곳(합계 월 약 +{2})은 월간 수지가 흑자일 때만 켜세요(세금 인상 또는 지출 감소)."
+    },
+    {
+      "key": "cityadvisor.switchOn.later",
+      "text": "꺼진 {1} 건물 {0}개를 켜면 월 약 +{2}가 듭니다: 1년이면 여기에 새로 짓는 것보다 비쌉니다(약 {3}). 필요한 것만 켜세요."
+    },
+    {
+      "key": "cityadvisor.switchOn.oneHospital",
+      "text": "먼저 {0}을(를) 켜세요 (인스펙터의 전원 버튼): 이 주택 중 {1}곳 근처에 있습니다. 월 약 +{2}, 구입 비용 없음."
+    },
+    {
+      "key": "cityadvisor.switchOn.moreHospitals",
+      "text": "그다음 월 수지가 흑자인 동안 하나씩: 다른 주택 {1}곳 근처에 꺼져 있는 병원 {0}개 더, 합계 월 약 +{2}."
+    },
+    {
+      "key": "cityadvisor.switchOn.moreHospitals.negative",
+      "text": "그다음 다른 {1}채 주변의 꺼진 병원 {0}곳(합계 월 약 +{2})은 월간 수지가 흑자일 때만 켜세요(세금 인상 또는 지출 감소)."
+    },
+    {
+      "key": "cityadvisor.switchOn.negative",
+      "text": "월 잔액이 {0}에서 {1}(으)로 바뀝니다: 세금을 올리거나 더 적게 켜세요."
+    },
+    {
+      "key": "cityadvisor.crime.why.policeOff",
+      "text": "경찰서 {0}곳 꺼짐"
+    },
+    {
+      "key": "cityadvisor.health.fix.improveNear",
+      "text": "먼저 {0}을(를) 개선하세요: 이 주택들 가까이에 있으며 예산 {1}%, 일자리 {3}개 중 {2}개가 채워져 있습니다. 예산을 100%로 올리거나 일자리를 채우세요."
+    },
+    {
+      "key": "cityadvisor.health.fix.improveWhy",
+      "text": "이유: 주택 {1}채에 연간 약 {0}. 새 병원은 주택 {3}채에 약 {2}(가격 + 1년)가 듭니다. 부족하면 다음:"
     },
     {
       "key": "cityadvisor.card.noMoney",
@@ -3353,22 +3477,6 @@
       "text": "닫기"
     },
     {
-      "key": "cityadvisor.whatsnew.v120.title",
-      "text": "1.2.0 · 목표 계획과 경보"
-    },
-    {
-      "key": "cityadvisor.whatsnew.v120.body",
-      "text": "도시 탭이 다음 별의 각 목표에 '할 일' 계획을 알려 줍니다. 게임 경보에는 해결책이 붙고, 모두 지도에 표시할 수 있습니다. 또한 지역별 범죄 원인, 완화 계획, 모든 제안의 자금 확인, 건설 중에도 남는 계획 핀이 새로 생겼습니다."
-    },
-    {
-      "key": "cityadvisor.whatsnew.v110.title",
-      "text": "1.1.0 · 도시 탭과 재정"
-    },
-    {
-      "key": "cityadvisor.whatsnew.v110.body",
-      "text": "도시 탭에 다음 별, 재정, 도시의 맥박이 표시됩니다. 서비스에 '가득'과 '포화' 단계가 생기고, 낭비된 돈이 표시됩니다. 정류장 카드나 노선을 누르면 지도에서 보여 줍니다."
-    },
-    {
       "key": "cityadvisor.config.theme",
       "text": "테마"
     },
@@ -3386,19 +3494,11 @@
     },
     {
       "key": "cityadvisor.welcome.s3.title",
-      "text": "단계 이해하기"
+      "text": "'먼저'부터 시작"
     },
     {
       "key": "cityadvisor.welcome.s3.body",
-      "text": "각 서비스 카드에 단계가 표시됩니다: OK (초록), 주시 (노랑), 경고 (주황), 위험 (빨강). 주시는 아직 문제가 없다는 뜻입니다. 카드를 클릭하면 해당 서비스로 목록과 지도를 필터링합니다."
-    },
-    {
-      "key": "cityadvisor.welcome.s7.title",
-      "text": "더 나은 버스"
-    },
-    {
-      "key": "cityadvisor.welcome.s7.body",
-      "text": "교통은 버스 조언을 줍니다: 승객이 적은 노선, 느린 노선, 막힌 도로, 걸어서 갈 정류장이 없는 주택. 추천 정류장은 할 일을 알려 줍니다: 노선에 정류장 추가, 노선 연장, 또는 일자리 지역으로 가는 새 노선 만들기. 표시 버튼으로 지도에서 볼 수 있습니다."
+      "text": "문제 탭에서 '먼저' 카드가 비용 대비 가장 많이 해결합니다. 무료 단계가 먼저입니다."
     },
     {
       "key": "cityadvisor.busadvice.coverage.causeTotal",
@@ -3737,36 +3837,20 @@
       "text": "일자리와 서비스가 있는 곳에 이 종류의 주택을 지정하세요."
     },
     {
+      "key": "cityadvisor.whatsnew.v130.value.title",
+      "text": "가성비 좋은 것부터"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v130.value.body",
+      "text": "각 문제는 켜기, 예산, 건설을 비교합니다: 비용 대비 가장 많이 해결하는 방법이 먼저입니다."
+    },
+    {
       "key": "cityadvisor.whatsnew.v130.money.title",
-      "text": "현금 활용법"
+      "text": "돈과 수요"
     },
     {
       "key": "cityadvisor.whatsnew.v130.money.body",
-      "text": "City Advisor는 언제 부채를 갚고 언제 국부펀드를 쓸지 알려 줍니다. 얼마나 얻는지, 현금이 얼마나 남는지도 보여 줍니다."
-    },
-    {
-      "key": "cityadvisor.whatsnew.v130.demand.title",
-      "text": "수요를 쉽게"
-    },
-    {
-      "key": "cityadvisor.whatsnew.v130.demand.body",
-      "text": "도시 탭은 각 종류에서 주민과 일자리가 부족한지 많은지 알려 줍니다. 게임이 건물을 버리기 전에 미리 경고합니다."
-    },
-    {
-      "key": "cityadvisor.whatsnew.v130.consequence.title",
-      "text": "아무것도 하지 않으면"
-    },
-    {
-      "key": "cityadvisor.whatsnew.v130.consequence.body",
-      "text": "문제 카드에는 원인과 해결책 옆에 아무것도 하지 않으면 어떻게 되는지도 표시됩니다."
-    },
-    {
-      "key": "cityadvisor.whatsnew.v121.title",
-      "text": "1.2.1 · 버스 조언과 어두운 테마"
-    },
-    {
-      "key": "cityadvisor.whatsnew.v121.body",
-      "text": "버스 노선에는 막힌 도로, 승객이 적은 노선, 정류장이 없는 지역에 대한 조언이 나옵니다. 패널에 어두운 테마가 생겼고, 검사가 큰 도시를 더 이상 멈추지 않습니다."
+      "text": "부채와 기금, 부족한 주민과 일자리, 아무것도 하지 않으면 어떻게 되는지 조언합니다."
     },
     {
       "key": "cityadvisor.finance.negative.causeNow",

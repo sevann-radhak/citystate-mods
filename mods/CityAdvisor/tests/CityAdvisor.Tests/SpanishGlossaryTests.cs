@@ -76,7 +76,7 @@ namespace CityAdvisor.Tests
             string[] notes =
             {
                 "cityadvisor.fix.mixedMax", "cityadvisor.fix.expandGain", "cityadvisor.fix.expandNoCash", "cityadvisor.fix.expandLoan",
-                "cityadvisor.fix.depotFull", "cityadvisor.fix.fundingSuffix", "cityadvisor.crime.fix", "cityadvisor.fix.expandFinal",
+                "cityadvisor.fix.depotFull", "cityadvisor.fix.fundingSuffix", "cityadvisor.crime.fix", "cityadvisor.fix.expandFinal", "cityadvisor.health.fix.improveWhy",
             };
             string verbs = "Use|Build|Raise|Check|Connect|Protect|Dry|Switch|Plan|Fill|Zone|Add|Lower|Move|Place|Put|Look|Pay|Improve|Replace|Take|Make|Wait|Give|Do not|Nothing|First|Normal|It is|Already|Not a problem|Open|Fund|Help|Keep|Bulldoze|Delete|Sell";
             Regex action = new Regex("^(" + verbs + ")\\b|: (use|build|zone|add|raise|lower|plan)");

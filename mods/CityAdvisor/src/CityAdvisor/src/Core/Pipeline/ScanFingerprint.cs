@@ -259,6 +259,7 @@ namespace CityAdvisor.src.Core.Pipeline
             {
                 h.Add(f.Balance, 1);
                 h.Add(f.MonthlyCashFlow, 1);
+                h.Add(f.Provisional);
                 h.Add(f.TaxRevenue, 1);
                 h.Add(f.ServiceCosts, 1);
                 h.Add(f.DebtTotal, 1);

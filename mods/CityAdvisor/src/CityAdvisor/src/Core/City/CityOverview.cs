@@ -14,5 +14,14 @@ namespace CityAdvisor.src.Core.City
 
         /// <summary>The demand of the nine tax classes, in people (1.3.0, C4). Null when the game could not give it.</summary>
         public DemandSnapshot Demand { get; init; }
+
+        /// <summary>
+        /// 1.3.0: false for the first seconds after a load, when the game's GDP or its population goal is still 0. The goals and the
+        /// debt are not shown then.
+        /// </summary>
+        public bool GameStatsReady =>
+            (Finance == null || Finance.ModeledGdp > 0)
+            && (Milestones == null || !System.Linq.Enumerable.Any(Milestones.Goals,
+                g => g.LabelKey != null && g.LabelKey.StartsWith("ms_pop", System.StringComparison.Ordinal) && g.Value is float v && v <= 0f));
     }
 }

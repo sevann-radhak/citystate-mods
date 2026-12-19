@@ -124,7 +124,16 @@ namespace CityAdvisor.src.UI
             Alerts(rows, width);
             if (overview.Milestones != null && host.Contract.Pulse)
             {
-                Stars(rows, width, overview.Milestones);
+                if (host.Report.Population is int people && people > 0 && overview.GameStatsReady)
+                {
+                    Stars(rows, width, overview.Milestones);
+                }
+                else
+                {
+                    // 1.3.0: goals in % of residents are wrong before the population is read: no "Now 0.0%".
+                    RectTransform row = SGModUIResources.AddRow(rows, 60f);
+                    _ = ServicePanel.Text(row, ServicePanel.Muted(host.Text.Get(TextKeys.CityReading)), 20, 10, (int)width - 40, 40, 30);
+                }
             }
             Security(rows, width);
             if (overview.Finance != null)
@@ -402,11 +411,15 @@ namespace CityAdvisor.src.UI
         private void Finance(RectTransform rows, float width, FinanceSnapshot f)
         {
             Heading(rows, width, host.Text.Get(TextKeys.CityFinanceTitle), Palette.Ink);
-            Verdict(rows, width, f);
+            // 1.3.0: no verdict and no monthly balance from a load until the game confirms the balance at the first new month.
+            if (!f.Provisional)
+            {
+                Verdict(rows, width, f);
+            }
 
             FinanceVerdict verdict = FinanceView.Verdict(f);
             Mood cashMood = verdict == FinanceVerdict.Surplus ? Mood.Good : verdict == FinanceVerdict.Deficit ? Mood.Fair : Mood.Bad;
-            TrendDirection flowDirection = f.MonthlyCashFlow > 0 ? TrendDirection.Up : f.MonthlyCashFlow < 0 ? TrendDirection.Down : TrendDirection.Flat;
+            TrendDirection flowDirection = f.Provisional ? TrendDirection.Unknown : f.MonthlyCashFlow > 0 ? TrendDirection.Up : f.MonthlyCashFlow < 0 ? TrendDirection.Down : TrendDirection.Flat;
             Mood flowMood = f.MonthlyCashFlow >= 0 ? Mood.Good : Mood.Bad;
             Row(rows, width, host.Text.Get(TextKeys.CityBalance), Money(f.Balance), "city.cash", TextKeys.HelpCityCash, cashMood, flowDirection, Trend.MoodOf(flowDirection, true));
             string flow = Money(f.MonthlyCashFlow);
@@ -414,10 +427,13 @@ namespace CityAdvisor.src.UI
             string note = "\n\n" + host.Text.Get(TextKeys.HelpCityTrendNote, trends.HasMoney ? trends.Span : 3);
             TrendDirection flowArrow = trends.HasMoney && trends.FlowChange.HasValue
                 ? Trend.Of(trends.FlowChange, Math.Max(1.0, 0.01 * Math.Abs(f.MonthlyCashFlow))) : TrendDirection.Unknown;
+            if (!f.Provisional)
+            {
             Row(rows, width, host.Text.Get(TextKeys.CityCashFlow), f.MonthlyCashFlow >= 0 ? ServicePanel.Green("<b>" + flow + "</b>") : Colored("<b>" + flow + "</b>", Palette.InkRed),
                 "city.flow", TextKeys.HelpCityFlow, flowMood, flowArrow, Trend.MoodOf(flowArrow, true), after: flowArrow == TrendDirection.Unknown ? null
                     : host.Text.Get(TextKeys.CityTrendN, SignedMoney(trends.FlowChange.Value), trends.Span),
                 helpBody: host.Text.Get(TextKeys.HelpCityFlow) + note);
+            }
             TrendDirection taxArrow = trends.HasMoney && trends.TaxChangePercent.HasValue ? Trend.Of(trends.TaxChangePercent, 0.5) : TrendDirection.Unknown;
             Row(rows, width, host.Text.Get(TextKeys.CityTaxRevenue), Money(f.TaxRevenue), "city.tax", TextKeys.HelpCityTax, Mood.Neutral,
                 taxArrow, Trend.MoodOf(taxArrow, true), after: taxArrow == TrendDirection.Unknown ? null
@@ -434,7 +450,7 @@ namespace CityAdvisor.src.UI
                 ? host.Text.Get(TextKeys.CityDebtValue, Money(f.DebtTotal), Rounding.Whole((float)f.DebtToGdp.Value))
                 : Money(f.DebtTotal), "city.debt", TextKeys.HelpCityDebt, FinanceView.DebtLevel(f), debtDirection, Trend.MoodOf(debtDirection, false));
             float? debtShare = FinanceView.DebtShareOfLimit(f);
-            Row(rows, width, host.Text.Get(TextKeys.CityDebtLimit), Money(f.DebtLimit), "city.limit", TextKeys.HelpCityLimit, Mood.Neutral,
+            Row(rows, width, host.Text.Get(TextKeys.CityDebtLimit), f.DebtReady ? Money(f.DebtLimit) : ServicePanel.Muted(host.Text.Get(TextKeys.CityReading)), "city.limit", TextKeys.HelpCityLimit, Mood.Neutral,
                 bar: debtShare, barColour: MoodColour(FinanceView.DebtLevel(f)));
             string loan = f.AutoLoan ? Money(f.AutoLoanRoom) : ServicePanel.Muted(host.Text.Get(TextKeys.CityLoanOff));
             if (!f.AutoLoan && f.MonthlyCashFlow < 0)
@@ -486,7 +502,7 @@ namespace CityAdvisor.src.UI
                     sprite = UiSprites.ArrowUp;
                     break;
                 case FinanceVerdict.Deficit:
-                    sentence = host.Text.Get(TextKeys.CityVerdictDeficit, Money(-f.MonthlyCashFlow), months);
+                    sentence = host.Text.Get(MonthKeys.Of(TextKeys.CityVerdictDeficit, months), Money(-f.MonthlyCashFlow), months);
                     colour = Palette.ChipWarning;
                     sprite = UiSprites.ArrowDown;
                     break;

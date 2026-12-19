@@ -561,10 +561,6 @@
       "text": "Do 400 m odległość nie obciąża budynku. Dalej — obciąża. To nie jest twarde ograniczenie."
     },
     {
-      "key": "cityadvisor.rings.noneOpen",
-      "text": "Otwórz usługę, aby zobaczyć jej pierścienie 400 m."
-    },
-    {
       "key": "cityadvisor.settings.rings",
       "text": "Pokaż okręgi 400 m"
     },
@@ -778,11 +774,11 @@
     },
     {
       "key": "cityadvisor.plan.why",
-      "text": "Dlaczego tutaj: obejmuje {0} z {1} działek bez „{2}” w promieniu 400 m ({3}%)."
+      "text": "Dlaczego tutaj: obejmuje {0} z {1} działek bez „{2}” w promieniu 400 m ({3}% ludzi)."
     },
     {
       "key": "cityadvisor.plan.distance",
-      "text": "Średnia odległość: z {0} m do {1} m."
+      "text": "Obecna średnia odległość do {2}: {0} m. Z nowym: {1} m."
     },
     {
       "key": "cityadvisor.plan.build",
@@ -898,7 +894,7 @@
     },
     {
       "key": "cityadvisor.plan.whyFull",
-      "text": "Dlaczego tutaj: do 400 m od {0} z {1} działek bez miejsca w „{2}” ({3}%)."
+      "text": "Dlaczego tutaj: do 400 m od {0} z {1} działek bez miejsca w „{2}” ({3}% ludzi)."
     },
     {
       "key": "cityadvisor.plan.cashFlow",
@@ -907,6 +903,10 @@
     {
       "key": "cityadvisor.plan.negative",
       "text": "Z tym budynkiem budżet będzie ujemny: podnieś podatki lub poczekaj."
+    },
+    {
+      "key": "cityadvisor.plan.stillNegative",
+      "text": "Twój miesięczny bilans jest już ujemny i spadnie jeszcze z tym budynkiem: podnieś podatki lub poczekaj."
     },
     {
       "key": "cityadvisor.detail.beyondTooltip",
@@ -1207,6 +1207,10 @@
     {
       "key": "cityadvisor.busadvice.close.cause",
       "text": "{1} par przystanków dzieli mniej niż {2} m (najbliższe: {3} m). Każdy przystanek kosztuje {4} miesięcznie, a ich strefy nakładają się."
+    },
+    {
+      "key": "cityadvisor.busadvice.close.causeOne",
+      "text": "1 para przystanków dzieli mniej niż {2} m (najbliższe: {3} m). Każdy przystanek kosztuje {4} miesięcznie, a ich strefy nakładają się."
     },
     {
       "key": "cityadvisor.busadvice.close.fix",
@@ -1806,7 +1810,7 @@
     },
     {
       "key": "cityadvisor.welcome.s1.body",
-      "text": "City Advisor czuwa nad usługami publicznymi i mówi, co naprawić, zanim mieszkańcy zaczną narzekać. Tylko odczytuje twoje miasto: nigdy niczego nie zmienia. Ten krótki samouczek trwa 30 sekund."
+      "text": "Czyta twoje miasto i mówi, co naprawić najpierw: przyczynę, rozwiązanie i koszt. Nigdy nic nie zmienia w mieście."
     },
     {
       "key": "cityadvisor.welcome.s2.title",
@@ -1814,39 +1818,23 @@
     },
     {
       "key": "cityadvisor.welcome.s2.body",
-      "text": "Kliknij pływającą ikonę City Advisor lub naciśnij {0}. Czerwona plakietka na ikonie pokazuje liczbę problemów, które na Ciebie czekają."
+      "text": "Kliknij pływającą ikonę lub naciśnij {0}. Czerwona plakietka liczy problemy."
     },
     {
       "key": "cityadvisor.welcome.s4.title",
-      "text": "Napraw problemy, zanim się pojawią"
-    },
-    {
-      "key": "cityadvisor.welcome.s4.body",
-      "text": "Karta Problemy pokazuje najpierw to, co wymaga uwagi, wraz z przyczyną i rozwiązaniem. Do obserwacji oznacza „jeszcze nie problem”: planuj z wyprzedzeniem. Planuj pokazuje najlepsze miejsce na nowy budynek wraz z kosztem."
-    },
-    {
-      "key": "cityadvisor.welcome.s5.title",
       "text": "Karta Miasto"
     },
     {
-      "key": "cityadvisor.welcome.s5.body",
-      "text": "Przełącz na Miasto u góry. Zobaczysz cele następnej gwiazdki, każdy z planem „Zrób to”, swoje finanse (gotówka, dług, przychody), puls miasta z trendami oraz alerty miasta. Jeden przycisk pokazuje wszystkie alerty na mapie."
+      "key": "cityadvisor.welcome.s4.body",
+      "text": "Twoja następna gwiazdka z planem, twoje pieniądze i alerty miasta."
     },
     {
-      "key": "cityadvisor.welcome.s6.title",
-      "text": "Zobacz to na mapie"
-    },
-    {
-      "key": "cityadvisor.welcome.s6.body",
-      "text": "Naciśnij {0}, aby pokazać znaczniki. Kliknij kartę usługi, aby przefiltrować mapę: obszary usług, linie autobusowe, zakorkowane ulice, przyrodę, zagrożone domy i pojazdy służb, za którymi możesz podążać."
-    },
-    {
-      "key": "cityadvisor.welcome.s8.title",
+      "key": "cityadvisor.welcome.s5.title",
       "text": "Jesteś gotowy!"
     },
     {
-      "key": "cityadvisor.welcome.s8.body",
-      "text": "Koło zębate w panelu zawiera język, rozmiar tekstu, warstwy mapy oraz motyw Jasny lub Ciemny. Stamtąd możesz ponownie otworzyć ten samouczek. Miłej budowy miasta!"
+      "key": "cityadvisor.welcome.s5.body",
+      "text": "Naciśnij {0}, aby zobaczyć znaczniki na mapie. Zębatka otwiera opcje i ten samouczek."
     },
     {
       "key": "cityadvisor.config.showTour",
@@ -1882,7 +1870,7 @@
     },
     {
       "key": "cityadvisor.fix.expenses",
-      "text": "Na początku to normalne: miasto dorośnie do tego budynku. Nie buduj więcej takich budynków, dopóki się nie zapełni. Budynku nie można zmniejszyć."
+      "text": "Na początku to normalne: miasto dorośnie do tego budynku. Nie buduj więcej takich budynków, dopóki się nie zapełni. Przy ujemnym bilansie niższy budżet oszczędza pieniądze (karta budżetu)."
     },
     {
       "key": "cityadvisor.status.networkExpenses",
@@ -2273,6 +2261,10 @@
       "text": "Wydajesz więcej, niż zarabiasz: {0} miesięcznie. Kasy i automatycznej pożyczki wystarczy na około {1} mies."
     },
     {
+      "key": "cityadvisor.city.verdict.deficit.one",
+      "text": "Wydajesz więcej, niż zarabiasz: {0} miesięcznie. Kasy i automatycznej pożyczki wystarczy na około {1} mies."
+    },
+    {
       "key": "cityadvisor.city.verdict.urgent",
       "text": "Pieniądze skończą się za około {0} mies. Działaj teraz: otwórz (?), aby zobaczyć, co robić."
     },
@@ -2479,6 +2471,10 @@
     {
       "key": "cityadvisor.coach.class.ready",
       "text": "{0} domów ma już zamożność powyżej {2}: awansują, gdy pozwolą na to wartość gruntu i popyt. Średnia teraz: {1}."
+    },
+    {
+      "key": "cityadvisor.coach.class.readyOne",
+      "text": "1 dom ma już zamożność powyżej {2}: awansuje, gdy pozwolą na to wartość gruntu i popyt. Średnia teraz: {1}."
     },
     {
       "key": "cityadvisor.coach.class.productivity",
@@ -2866,7 +2862,7 @@
     },
     {
       "key": "cityadvisor.action.cityGoal",
-      "text": "Plan w Mieście"
+      "text": "Cel: klasa średnia"
     },
     {
       "key": "cityadvisor.focus.barAll",
@@ -2909,6 +2905,10 @@
       "text": "+{0}/mies.: bilans {1} → {2}/mies."
     },
     {
+      "key": "cityadvisor.money.monthlyOnly",
+      "text": "+{0}/mies."
+    },
+    {
       "key": "cityadvisor.money.monthsAfter",
       "text": "Kasa i automatyczna pożyczka wystarczą na około {0} miesięcy."
     },
@@ -2931,6 +2931,130 @@
     {
       "key": "cityadvisor.money.first.one",
       "text": "Najpierw pieniądze: kasa i pożyczka wystarczą na około {0} miesiąc. To, co kosztuje, może poczekać: zacznij od darmowych kroków."
+    },
+    {
+      "key": "cityadvisor.switchOn.one",
+      "text": "Najpierw włącz {0} (przycisk zasilania w inspektorze): około +{1}/mies., bez ceny do zapłaty."
+    },
+    {
+      "key": "cityadvisor.switchOn.firstNoCost",
+      "text": "Najpierw włącz {0} wyłączonych budynków: {1} (przycisk zasilania w inspektorze): bez ceny zakupu."
+    },
+    {
+      "key": "cityadvisor.switchOn.depots",
+      "text": "Najpierw włącz {0} wyłączonych zajezdni autobusowych (przycisk zasilania w inspektorze). Bez zajezdni nie jeździ żaden autobus."
+    },
+    {
+      "key": "cityadvisor.health.part.hospitalsOff",
+      "text": "wyłączone szpitale: {1} −{0} pkt"
+    },
+    {
+      "key": "cityadvisor.city.reading",
+      "text": "Odczyt danych miasta…"
+    },
+    {
+      "key": "cityadvisor.budget.lower.title",
+      "text": "{0}: obniż budżet {1} w połowie pustych budynków"
+    },
+    {
+      "key": "cityadvisor.budget.lower.cause",
+      "text": "Twoje saldo miesięczne to {2}. Te budynki używają najwyżej {3}% miejsc, a {0} nie ma problemu."
+    },
+    {
+      "key": "cityadvisor.budget.lower.fix",
+      "text": "Ustaw ich budżet na {4}% w inspektorze: oszczędza około {5}/mies. Jakość ich usług spada o około {6}%."
+    },
+    {
+      "key": "cityadvisor.crime.step.policeFunding",
+      "text": "Finansowanie policji przez miasto do 100% (teraz {0}%, panel budżetu)"
+    },
+    {
+      "key": "cityadvisor.crime.step.policeFundingCost",
+      "text": "Finansowanie policji przez miasto do 100% (teraz {0}%, panel budżetu, około +{1}/mies.)"
+    },
+    {
+      "key": "cityadvisor.crime.step.educationFunding",
+      "text": "Finansowanie edukacji przez miasto do 100% (teraz {0}%, panel budżetu)"
+    },
+    {
+      "key": "cityadvisor.crime.step.educationFundingCost",
+      "text": "Finansowanie edukacji przez miasto do 100% (teraz {0}%, panel budżetu, około +{1}/mies.)"
+    },
+    {
+      "key": "cityadvisor.crime.step.universityBudget",
+      "text": "Budżet {0} do 100% (teraz {1}%)"
+    },
+    {
+      "key": "cityadvisor.crime.step.universityBudgetCost",
+      "text": "Budżet {0} do 100% (teraz {1}%, około +{2}/mies.)"
+    },
+    {
+      "key": "cityadvisor.health.fix.funding",
+      "text": "Podnieś finansowanie zdrowia do 100% (teraz {0}%, panel budżetu): około +{1}/mies. Pomaga {2} zagrożonym domom blisko otwartych szpitali."
+    },
+    {
+      "key": "cityadvisor.health.fix.switchOnFirst",
+      "text": "Najpierw włącz istniejące szpitale: są blisko tych domów. Nowy niewiele doda."
+    },
+    {
+      "key": "cityadvisor.health.fix.switchOnThenBuild",
+      "text": "Dla domów daleko od wyłączonych szpitali zbuduj szpital (przycisk Plan)."
+    },
+    {
+      "key": "cityadvisor.crime.step.switchOnPolice",
+      "text": "Włącz {0} wyłączonych komisariatów w pobliżu (przycisk zasilania w inspektorze): około +{1}/mies."
+    },
+    {
+      "key": "cityadvisor.crime.step.switchOnPoliceOne",
+      "text": "Włącz {0} (przycisk zasilania w inspektorze): około +{1}/mies."
+    },
+    {
+      "key": "cityadvisor.crime.step.switchOnPoliceOneMore",
+      "text": "Najpierw włącz {0} (przycisk zasilania w inspektorze): około +{1}/mies. → około {3}% mniej przestępczości Potem pozostałe {2} wyłączone w pobliżu, po jednym, dopóki bilans jest dodatni"
+    },
+    {
+      "key": "cityadvisor.crime.step.switchOnPoliceOneMore.negative",
+      "text": "Najpierw włącz {0} (przycisk zasilania w inspektorze): około +{1}/mies. → około {3}% mniej przestępczości Potem pozostałe {2} wyłączone w pobliżu, dopiero gdy bilans miesięczny będzie dodatni (podnieś podatki lub obniż koszty)"
+    },
+    {
+      "key": "cityadvisor.switchOn.more",
+      "text": "Potem po jednym, dopóki miesięczny bilans jest dodatni: jeszcze {0} wyłączonych budynków {1}, łącznie około +{2}/mies."
+    },
+    {
+      "key": "cityadvisor.switchOn.more.negative",
+      "text": "Potem pozostałe {0} wyłączone budynki {1} (łącznie około +{2}/mies.), dopiero gdy bilans miesięczny będzie dodatni (podnieś podatki lub obniż koszty)."
+    },
+    {
+      "key": "cityadvisor.switchOn.later",
+      "text": "Włączenie {0} wyłączonych budynków {1} kosztuje około +{2}/mies.: w ciągu roku więcej niż budowa nowego tutaj (około {3}). Włącz tylko potrzebne."
+    },
+    {
+      "key": "cityadvisor.switchOn.oneHospital",
+      "text": "Najpierw włącz {0} (przycisk zasilania w inspektorze): jest blisko {1} z tych domów, około +{2}/mies., bez ceny do zapłaty."
+    },
+    {
+      "key": "cityadvisor.switchOn.moreHospitals",
+      "text": "Potem po jednym, dopóki miesięczny bilans jest dodatni: jeszcze {0} wyłączonych szpitali blisko {1} innych domów, łącznie około +{2}/mies."
+    },
+    {
+      "key": "cityadvisor.switchOn.moreHospitals.negative",
+      "text": "Potem pozostałe {0} wyłączone szpitale przy {1} innych domach (łącznie około +{2}/mies.), dopiero gdy bilans miesięczny będzie dodatni (podnieś podatki lub obniż koszty)."
+    },
+    {
+      "key": "cityadvisor.switchOn.negative",
+      "text": "Twoje saldo miesięczne zmienia się z {0} na {1}: podnieś podatki lub włącz mniej."
+    },
+    {
+      "key": "cityadvisor.crime.why.policeOff",
+      "text": "{0} komisariatów wyłączonych"
+    },
+    {
+      "key": "cityadvisor.health.fix.improveNear",
+      "text": "Najpierw ulepsz {0}: jest blisko tych domów, budżet {1}%, obsadzone {2} z {3} miejsc pracy. Podnieś budżet do 100% lub obsadź miejsca pracy."
+    },
+    {
+      "key": "cityadvisor.health.fix.improveWhy",
+      "text": "Dlaczego: około {0} rocznie dla {1} domów. Nowy szpital kosztuje około {2} (cena + 1 rok) dla {3} domów. Jeśli to nie wystarczy, wtedy:"
     },
     {
       "key": "cityadvisor.card.noMoney",
@@ -3353,22 +3477,6 @@
       "text": "Zamknij"
     },
     {
-      "key": "cityadvisor.whatsnew.v120.title",
-      "text": "1.2.0 · Plany celów i alerty"
-    },
-    {
-      "key": "cityadvisor.whatsnew.v120.body",
-      "text": "Karta Miasto daje plan „Zrób to” dla każdego celu następnej gwiazdki. Alerty gry mają swoje rozwiązania i wszystkie można pokazać na mapie. Nowe są też: przyczyny przestępczości w obszarach, plan ulgi, sprawdzenie pieniędzy przy każdej podpowiedzi i pinezka planu, która zostaje podczas budowy."
-    },
-    {
-      "key": "cityadvisor.whatsnew.v110.title",
-      "text": "1.1.0 · Karta Miasto i finanse"
-    },
-    {
-      "key": "cityadvisor.whatsnew.v110.body",
-      "text": "Karta Miasto pokazuje następną gwiazdkę, finanse i puls miasta. Usługi mają poziomy Pełne i Przeciążone, a zmarnowane pieniądze są oznaczone. Kliknij kartę przystanku lub linię, aby zobaczyć ją na mapie."
-    },
-    {
       "key": "cityadvisor.config.theme",
       "text": "Motyw"
     },
@@ -3386,19 +3494,11 @@
     },
     {
       "key": "cityadvisor.welcome.s3.title",
-      "text": "Zrozum poziomy"
+      "text": "Zacznij od „Najpierw”"
     },
     {
       "key": "cityadvisor.welcome.s3.body",
-      "text": "Każda karta usługi pokazuje poziom: OK (zielony), Obserwuj (żółty), Ostrzeżenie (pomarańczowy) lub Krytyczny (czerwony). Obserwuj oznacza, że jeszcze nic się nie dzieje. Kliknij kartę, aby przefiltrować listę i mapę według tej usługi."
-    },
-    {
-      "key": "cityadvisor.welcome.s7.title",
-      "text": "Lepsze autobusy"
-    },
-    {
-      "key": "cityadvisor.welcome.s7.body",
-      "text": "Transport daje porady o autobusach: linie z małą liczbą pasażerów, wolne linie, zakorkowane ulice i domy bez przystanku w zasięgu spaceru. Proponowane przystanki mówią, co zrobić: dodać przystanek do linii, przedłużyć linię albo zbudować nową linię do strefy pracy. Przyciskami Pokaż zobaczysz je na mapie."
+      "text": "W Problemach karta „Najpierw” rozwiązuje najwięcej za twoje pieniądze. Darmowe kroki są pierwsze."
     },
     {
       "key": "cityadvisor.busadvice.coverage.causeTotal",
@@ -3737,36 +3837,20 @@
       "text": "Wyznacz strefy na domy tej klasy tam, gdzie są miejsca pracy i usługi."
     },
     {
+      "key": "cityadvisor.whatsnew.v130.value.title",
+      "text": "Najlepsza wartość najpierw"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v130.value.body",
+      "text": "Każdy problem porównuje włączenie, finansowanie i budowę: najpierw jest rozwiązanie, które daje najwięcej za twoje pieniądze."
+    },
+    {
       "key": "cityadvisor.whatsnew.v130.money.title",
-      "text": "Co zrobić z gotówką"
+      "text": "Pieniądze i popyt"
     },
     {
       "key": "cityadvisor.whatsnew.v130.money.body",
-      "text": "City Advisor podpowie, kiedy spłacić dług, a kiedy użyć funduszu suwerennego. Pokaże, ile zyskujesz i ile zostaje w gotówce."
-    },
-    {
-      "key": "cityadvisor.whatsnew.v130.demand.title",
-      "text": "Popyt prostymi słowami"
-    },
-    {
-      "key": "cityadvisor.whatsnew.v130.demand.body",
-      "text": "Zakładka Miasto pokazuje, ilu mieszkańców i miejsc pracy brakuje lub jest za dużo w każdej klasie. Ostrzega, zanim gra porzuci budynki."
-    },
-    {
-      "key": "cityadvisor.whatsnew.v130.consequence.title",
-      "text": "Jeśli nic nie zrobisz"
-    },
-    {
-      "key": "cityadvisor.whatsnew.v130.consequence.body",
-      "text": "Karty problemów mówią teraz, co się stanie, jeśli nic nie zrobisz, obok przyczyny i rozwiązania."
-    },
-    {
-      "key": "cityadvisor.whatsnew.v121.title",
-      "text": "1.2.1 · Porady o autobusach i ciemny motyw"
-    },
-    {
-      "key": "cityadvisor.whatsnew.v121.body",
-      "text": "Linie autobusowe dostają porady o zakorkowanych ulicach, liniach z niewielką liczbą pasażerów i obszarach bez przystanku. Panel ma teraz ciemny motyw, a skanowanie nie zacina dużych miast."
+      "text": "Porady o długu i funduszu, brakujących mieszkańcach i miejscach pracy oraz o tym, co się stanie, gdy nic nie zrobisz."
     },
     {
       "key": "cityadvisor.finance.negative.causeNow",

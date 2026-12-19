@@ -561,10 +561,6 @@
       "text": "Tot 400 m telt de afstand niet mee voor een gebouw. Verder wel. Het is geen harde grens."
     },
     {
-      "key": "cityadvisor.rings.noneOpen",
-      "text": "Open een dienst om de ringen van 400 m te zien."
-    },
-    {
       "key": "cityadvisor.settings.rings",
       "text": "Cirkels van 400 m tonen"
     },
@@ -778,11 +774,11 @@
     },
     {
       "key": "cityadvisor.plan.why",
-      "text": "Waarom hier: dekt {0} van {1} percelen zonder {2} binnen 400 m ({3}%)."
+      "text": "Waarom hier: dekt {0} van {1} percelen zonder {2} binnen 400 m ({3}% van de mensen)."
     },
     {
       "key": "cityadvisor.plan.distance",
-      "text": "Gemiddelde afstand: van {0} m naar {1} m."
+      "text": "Huidige gemiddelde afstand tot een {2}: {0} m. Met de nieuwe: {1} m."
     },
     {
       "key": "cityadvisor.plan.build",
@@ -898,7 +894,7 @@
     },
     {
       "key": "cityadvisor.plan.whyFull",
-      "text": "Waarom hier: binnen 400 m van {0} van de {1} percelen zonder plaats in {2} ({3}%)."
+      "text": "Waarom hier: binnen 400 m van {0} van de {1} percelen zonder plaats in {2} ({3}% van de mensen)."
     },
     {
       "key": "cityadvisor.plan.cashFlow",
@@ -907,6 +903,10 @@
     {
       "key": "cityadvisor.plan.negative",
       "text": "Je budget wordt negatief met dit gebouw: verhoog de belastingen of wacht."
+    },
+    {
+      "key": "cityadvisor.plan.stillNegative",
+      "text": "Je maandsaldo is al negatief en daalt verder met dit gebouw: verhoog belastingen of wacht."
     },
     {
       "key": "cityadvisor.detail.beyondTooltip",
@@ -1207,6 +1207,10 @@
     {
       "key": "cityadvisor.busadvice.close.cause",
       "text": "{1} paar haltes liggen minder dan {2} m uit elkaar (dichtstbij: {3} m). Elke halte kost {4} per maand en hun gebieden overlappen."
+    },
+    {
+      "key": "cityadvisor.busadvice.close.causeOne",
+      "text": "1 paar haltes ligt minder dan {2} m uit elkaar (dichtstbij: {3} m). Elke halte kost {4} per maand en hun gebieden overlappen."
     },
     {
       "key": "cityadvisor.busadvice.close.fix",
@@ -1806,7 +1810,7 @@
     },
     {
       "key": "cityadvisor.welcome.s1.body",
-      "text": "City Advisor houdt je openbare diensten in de gaten en vertelt je wat je moet oplossen voordat je burgers klagen. Het leest alleen je stad: het verandert nooit iets. Deze korte rondleiding duurt 30 seconden."
+      "text": "Het leest je stad en zegt wat je eerst moet oplossen: de oorzaak, de oplossing en de kosten. Het verandert nooit iets aan je stad."
     },
     {
       "key": "cityadvisor.welcome.s2.title",
@@ -1814,39 +1818,23 @@
     },
     {
       "key": "cityadvisor.welcome.s2.body",
-      "text": "Klik op het zwevende City Advisor-pictogram of druk op {0}. Een rood bolletje op het pictogram telt de problemen die op je wachten."
+      "text": "Klik op het zwevende pictogram of druk op {0}. De rode badge telt de problemen."
     },
     {
       "key": "cityadvisor.welcome.s4.title",
-      "text": "Los problemen op voordat ze ontstaan"
-    },
-    {
-      "key": "cityadvisor.welcome.s4.body",
-      "text": "Het tabblad Problemen toont eerst wat jou nodig heeft, met de oorzaak en de oplossing. In de gaten houden betekent 'nog geen probleem': plan vooruit. Plannen toont de beste plek voor een nieuw gebouw, met de kosten."
-    },
-    {
-      "key": "cityadvisor.welcome.s5.title",
       "text": "Het tabblad Stad"
     },
     {
-      "key": "cityadvisor.welcome.s5.body",
-      "text": "Schakel bovenaan naar Stad. Je ziet de doelen van je volgende ster, elk met een plan \"Doe dit\", je financiën (kas, schuld, inkomsten), de pols van de stad met trends en de stadsmeldingen. Eén knop toont alle meldingen op de kaart."
+      "key": "cityadvisor.welcome.s4.body",
+      "text": "Je volgende ster met een plan, je geld en de stadsmeldingen."
     },
     {
-      "key": "cityadvisor.welcome.s6.title",
-      "text": "Bekijk het op de kaart"
-    },
-    {
-      "key": "cityadvisor.welcome.s6.body",
-      "text": "Druk op {0} om de markeringen te tonen. Klik op een dienstkaart om de kaart te filteren: dienstgebieden, buslijnen, vastgelopen straten, natuur, woningen in gevaar en dienstvoertuigen die je kunt volgen."
-    },
-    {
-      "key": "cityadvisor.welcome.s8.title",
+      "key": "cityadvisor.welcome.s5.title",
       "text": "Je bent klaar!"
     },
     {
-      "key": "cityadvisor.welcome.s8.body",
-      "text": "Het tandwiel in het paneel heeft de taal, de tekstgrootte, de kaartlagen en het thema Licht of Donker. Daar kun je deze rondleiding opnieuw openen. Veel plezier met het bouwen van je stad!"
+      "key": "cityadvisor.welcome.s5.body",
+      "text": "Druk op {0} voor de kaartmarkeringen. Het tandwiel opent de opties en deze rondleiding."
     },
     {
       "key": "cityadvisor.config.showTour",
@@ -1882,7 +1870,7 @@
     },
     {
       "key": "cityadvisor.fix.expenses",
-      "text": "Normaal in het begin: de stad groeit erin. Bouw er niet meer van dit type tot het vol zit. Een gebouw kun je niet kleiner maken."
+      "text": "Normaal in het begin: de stad groeit erin. Bouw er niet meer van dit type tot het vol zit. Met een negatief saldo bespaart een lager budget geld (budgetkaart)."
     },
     {
       "key": "cityadvisor.status.networkExpenses",
@@ -2273,6 +2261,10 @@
       "text": "Je geeft meer uit dan je verdient: {0} per maand. Kas en automatische lening gaan ongeveer {1} maanden mee."
     },
     {
+      "key": "cityadvisor.city.verdict.deficit.one",
+      "text": "Je geeft meer uit dan je verdient: {0} per maand. Kas en automatische lening gaan ongeveer {1} maand mee."
+    },
+    {
       "key": "cityadvisor.city.verdict.urgent",
       "text": "Het geld is over ongeveer {0} maanden op. Grijp nu in: open de (?) om te zien wat je kunt doen."
     },
@@ -2479,6 +2471,10 @@
     {
       "key": "cityadvisor.coach.class.ready",
       "text": "{0} huizen hebben al een welvaart boven {2}: ze stijgen door als grondwaarde en vraag het toelaten. Nu gemiddeld: {1}."
+    },
+    {
+      "key": "cityadvisor.coach.class.readyOne",
+      "text": "1 huis heeft al een welvaart boven {2}: het stijgt door als grondwaarde en vraag het toelaten. Nu gemiddeld: {1}."
     },
     {
       "key": "cityadvisor.coach.class.productivity",
@@ -2866,7 +2862,7 @@
     },
     {
       "key": "cityadvisor.action.cityGoal",
-      "text": "Plan in Stad"
+      "text": "Doel middenklasse"
     },
     {
       "key": "cityadvisor.focus.barAll",
@@ -2909,6 +2905,10 @@
       "text": "+{0}/maand: saldo {1} → {2}/maand."
     },
     {
+      "key": "cityadvisor.money.monthlyOnly",
+      "text": "+{0}/maand."
+    },
+    {
       "key": "cityadvisor.money.monthsAfter",
       "text": "Kas en automatische lening gaan ongeveer {0} maanden mee."
     },
@@ -2931,6 +2931,130 @@
     {
       "key": "cityadvisor.money.first.one",
       "text": "Eerst het geld: kas en lening gaan ongeveer {0} maand mee. Wat geld kost kan wachten: begin met de gratis stappen."
+    },
+    {
+      "key": "cityadvisor.switchOn.one",
+      "text": "Zet eerst {0} aan (aan-knop in de inspector): ongeveer +{1}/maand, geen prijs te betalen."
+    },
+    {
+      "key": "cityadvisor.switchOn.firstNoCost",
+      "text": "Zet eerst de {0} uitgeschakelde gebouwen van {1} aan (energieknop in de inspecteur): geen aankoopprijs."
+    },
+    {
+      "key": "cityadvisor.switchOn.depots",
+      "text": "Zet eerst de {0} uitgeschakelde busdepots aan (energieknop in de inspecteur). Zonder depot rijdt er geen bus."
+    },
+    {
+      "key": "cityadvisor.health.part.hospitalsOff",
+      "text": "{1} ziekenhuizen uitgeschakeld −{0} ptn"
+    },
+    {
+      "key": "cityadvisor.city.reading",
+      "text": "Stadsgegevens lezen…"
+    },
+    {
+      "key": "cityadvisor.budget.lower.title",
+      "text": "{0}: verlaag het budget van {1} halflege gebouwen"
+    },
+    {
+      "key": "cityadvisor.budget.lower.cause",
+      "text": "Je maandsaldo is {2}. Deze gebouwen gebruiken hoogstens {3}% van hun plaatsen en {0} heeft geen probleem."
+    },
+    {
+      "key": "cityadvisor.budget.lower.fix",
+      "text": "Zet hun budget op {4}% in de inspector: bespaart ongeveer {5}/maand. Hun servicekwaliteit daalt met ongeveer {6}%."
+    },
+    {
+      "key": "cityadvisor.crime.step.policeFunding",
+      "text": "Stadsfinanciering van de politie naar 100% (nu {0}%, budgetpaneel)"
+    },
+    {
+      "key": "cityadvisor.crime.step.policeFundingCost",
+      "text": "Stadsfinanciering van de politie naar 100% (nu {0}%, budgetpaneel, ongeveer +{1}/maand)"
+    },
+    {
+      "key": "cityadvisor.crime.step.educationFunding",
+      "text": "Stadsfinanciering van onderwijs naar 100% (nu {0}%, budgetpaneel)"
+    },
+    {
+      "key": "cityadvisor.crime.step.educationFundingCost",
+      "text": "Stadsfinanciering van onderwijs naar 100% (nu {0}%, budgetpaneel, ongeveer +{1}/maand)"
+    },
+    {
+      "key": "cityadvisor.crime.step.universityBudget",
+      "text": "Budget van {0} naar 100% (nu {1}%)"
+    },
+    {
+      "key": "cityadvisor.crime.step.universityBudgetCost",
+      "text": "Budget van {0} naar 100% (nu {1}%, ongeveer +{2}/maand)"
+    },
+    {
+      "key": "cityadvisor.health.fix.funding",
+      "text": "Verhoog de stadsfinanciering van zorg naar 100% (nu {0}%, budgetpaneel): ongeveer +{1}/maand. Het helpt {2} huizen in gevaar bij open ziekenhuizen."
+    },
+    {
+      "key": "cityadvisor.health.fix.switchOnFirst",
+      "text": "Zet eerst de bestaande ziekenhuizen aan: ze liggen dicht bij deze huizen. Een nieuw ziekenhuis voegt weinig toe."
+    },
+    {
+      "key": "cityadvisor.health.fix.switchOnThenBuild",
+      "text": "Voor de woningen ver van de uitgeschakelde ziekenhuizen: bouw een ziekenhuis (knop Plan)."
+    },
+    {
+      "key": "cityadvisor.crime.step.switchOnPolice",
+      "text": "Zet de {0} politiebureaus in de buurt aan die uit staan (aan-knop in de inspector): ongeveer +{1}/maand"
+    },
+    {
+      "key": "cityadvisor.crime.step.switchOnPoliceOne",
+      "text": "Zet {0} aan (aan-knop in de inspector): ongeveer +{1}/maand"
+    },
+    {
+      "key": "cityadvisor.crime.step.switchOnPoliceOneMore",
+      "text": "Zet eerst {0} aan (aan-knop in de inspector): ongeveer +{1}/maand → ongeveer {3}% minder criminaliteit. Daarna de andere {2} uitgeschakelde hier in de buurt, één voor één zolang het saldo positief blijft"
+    },
+    {
+      "key": "cityadvisor.crime.step.switchOnPoliceOneMore.negative",
+      "text": "Zet eerst {0} aan (aan-knop in de inspector): ongeveer +{1}/maand → ongeveer {3}% minder criminaliteit. Daarna de andere {2} uitgeschakelde hier in de buurt, pas als het maandsaldo positief is (verhoog belastingen of verlaag kosten)"
+    },
+    {
+      "key": "cityadvisor.switchOn.more",
+      "text": "Daarna één voor één zolang het maandsaldo positief blijft: nog {0} uitgeschakelde {1}-gebouwen, samen ongeveer +{2}/maand."
+    },
+    {
+      "key": "cityadvisor.switchOn.more.negative",
+      "text": "Daarna de andere {0} uitgeschakelde {1}-gebouwen (in totaal ongeveer +{2}/maand), pas als het maandsaldo positief is (verhoog belastingen of verlaag kosten)."
+    },
+    {
+      "key": "cityadvisor.switchOn.later",
+      "text": "De {0} {1}-gebouwen die uit staan kosten ongeveer +{2}/maand om aan te zetten: over een jaar meer dan hier nieuw bouwen (ongeveer {3}). Zet alleen aan wat je nodig hebt."
+    },
+    {
+      "key": "cityadvisor.switchOn.oneHospital",
+      "text": "Zet eerst {0} aan (aan-knop in de inspector): het ligt bij {1} van deze woningen, ongeveer +{2}/maand, geen prijs te betalen."
+    },
+    {
+      "key": "cityadvisor.switchOn.moreHospitals",
+      "text": "Daarna één voor één zolang het maandsaldo positief blijft: nog {0} uitgeschakelde ziekenhuizen bij {1} andere woningen, samen ongeveer +{2}/maand."
+    },
+    {
+      "key": "cityadvisor.switchOn.moreHospitals.negative",
+      "text": "Daarna de andere {0} uitgeschakelde ziekenhuizen bij {1} andere woningen (in totaal ongeveer +{2}/maand), pas als het maandsaldo positief is (verhoog belastingen of verlaag kosten)."
+    },
+    {
+      "key": "cityadvisor.switchOn.negative",
+      "text": "Je maandsaldo gaat van {0} naar {1}: verhoog de belasting of zet er minder aan."
+    },
+    {
+      "key": "cityadvisor.crime.why.policeOff",
+      "text": "{0} politiebureaus uitgeschakeld"
+    },
+    {
+      "key": "cityadvisor.health.fix.improveNear",
+      "text": "Verbeter eerst {0}: het ligt dicht bij deze woningen, met budget {1}% en {2} van {3} banen bezet. Verhoog het budget naar 100% of vul de banen."
+    },
+    {
+      "key": "cityadvisor.health.fix.improveWhy",
+      "text": "Waarom: ongeveer {0} per jaar voor {1} woningen. Een nieuw ziekenhuis kost ongeveer {2} (prijs + 1 jaar) voor {3} woningen. Als dat niet genoeg is:"
     },
     {
       "key": "cityadvisor.card.noMoney",
@@ -3353,22 +3477,6 @@
       "text": "Sluiten"
     },
     {
-      "key": "cityadvisor.whatsnew.v120.title",
-      "text": "1.2.0 · Doelplannen en meldingen"
-    },
-    {
-      "key": "cityadvisor.whatsnew.v120.body",
-      "text": "Het tabblad Stad geeft een plan \"Doe dit\" voor elk doel van je volgende ster. Spelmeldingen komen met oplossingen en alle meldingen kunnen op de kaart worden getoond. Ook nieuw: oorzaken van criminaliteit per gebied, een ontlastingsplan, een geldcontrole bij elk advies en een planpin die blijft staan terwijl je bouwt."
-    },
-    {
-      "key": "cityadvisor.whatsnew.v110.title",
-      "text": "1.1.0 · Tabblad Stad en financiën"
-    },
-    {
-      "key": "cityadvisor.whatsnew.v110.body",
-      "text": "Het tabblad Stad toont je volgende ster, je financiën en de hartslag van de stad. Diensten hebben de niveaus Vol en Verzadigd, en verspild geld wordt gemarkeerd. Klik op een halte of lijn om die op de kaart te tonen."
-    },
-    {
       "key": "cityadvisor.config.theme",
       "text": "Thema"
     },
@@ -3386,19 +3494,11 @@
     },
     {
       "key": "cityadvisor.welcome.s3.title",
-      "text": "Begrijp de niveaus"
+      "text": "Begin met 'Eerst'"
     },
     {
       "key": "cityadvisor.welcome.s3.body",
-      "text": "Elke dienstkaart toont een niveau: OK (groen), Opletten (geel), Waarschuwing (oranje) of Kritiek (rood). Opletten betekent dat er nog niets mis is. Klik op een kaart om de lijst en de kaart op die dienst te filteren."
-    },
-    {
-      "key": "cityadvisor.welcome.s7.title",
-      "text": "Betere bussen"
-    },
-    {
-      "key": "cityadvisor.welcome.s7.body",
-      "text": "Vervoer geeft busadvies: lijnen met weinig reizigers, trage lijnen, vastgelopen straten en woningen zonder halte op loopafstand. Voorgestelde haltes zeggen wat je moet doen: een halte aan een lijn toevoegen, een lijn verlengen of een nieuwe lijn naar een werkgebied maken. Gebruik de knoppen Tonen om ze op de kaart te zien."
+      "text": "In Problemen lost de kaart 'Eerst' het meest op voor je geld. Gratis stappen komen eerst."
     },
     {
       "key": "cityadvisor.busadvice.coverage.causeTotal",
@@ -3737,36 +3837,20 @@
       "text": "Zoneer woningen van deze klasse waar banen en voorzieningen zijn."
     },
     {
+      "key": "cityadvisor.whatsnew.v130.value.title",
+      "text": "Beste waarde eerst"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v130.value.body",
+      "text": "Elk probleem vergelijkt inschakelen, financieren en bouwen: de oplossing die het meest oplost voor je geld komt eerst."
+    },
+    {
       "key": "cityadvisor.whatsnew.v130.money.title",
-      "text": "Wat te doen met je kas"
+      "text": "Geld en vraag"
     },
     {
       "key": "cityadvisor.whatsnew.v130.money.body",
-      "text": "City Advisor zegt wanneer je schuld terugbetaalt en wanneer je het staatsfonds gebruikt. Het toont wat je wint en wat je in kas houdt."
-    },
-    {
-      "key": "cityadvisor.whatsnew.v130.demand.title",
-      "text": "Vraag in gewone woorden"
-    },
-    {
-      "key": "cityadvisor.whatsnew.v130.demand.body",
-      "text": "Het tabblad Stad zegt hoeveel inwoners en banen er per klasse ontbreken of te veel zijn. Het waarschuwt je voordat het spel gebouwen laat verlaten."
-    },
-    {
-      "key": "cityadvisor.whatsnew.v130.consequence.title",
-      "text": "Als je niets doet"
-    },
-    {
-      "key": "cityadvisor.whatsnew.v130.consequence.body",
-      "text": "Probleemkaarten zeggen nu wat er gebeurt als je niets doet, naast de oorzaak en de oplossing."
-    },
-    {
-      "key": "cityadvisor.whatsnew.v121.title",
-      "text": "1.2.1 · Busadvies en donker thema"
-    },
-    {
-      "key": "cityadvisor.whatsnew.v121.body",
-      "text": "Buslijnen krijgen advies over vastgelopen straten, lijnen met weinig reizigers en gebieden zonder halte. Het paneel heeft nu een donker thema, en de scans vertragen grote steden niet meer."
+      "text": "Advies over schuld en fonds, ontbrekende inwoners en banen, en wat er gebeurt als je niets doet."
     },
     {
       "key": "cityadvisor.finance.negative.causeNow",

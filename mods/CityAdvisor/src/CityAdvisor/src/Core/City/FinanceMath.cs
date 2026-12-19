@@ -13,7 +13,8 @@ namespace CityAdvisor.src.Core.City
     public enum MoneyRisk { Fine, Strain, Danger, CannotPay }
 
     /// <summary>The check of one spending: price and how it is paid, the monthly cost, the balance before and after, and the months of cash after.</summary>
-    public sealed record SpendCheck(PaymentCheck Pay, double Monthly, double FlowNow, double FlowAfter, int? MonthsAfter, MoneyRisk Risk);
+    public sealed record SpendCheck(PaymentCheck Pay, double Monthly, double FlowNow, double FlowAfter, int? MonthsAfter, MoneyRisk Risk,
+        bool Provisional = false);
 
     /// <summary>Pure finance rules of the game, for the City tab and the plan texts.</summary>
     public static class FinanceMath
@@ -33,7 +34,7 @@ namespace CityAdvisor.src.Core.City
         /// <summary>Whole months until cash + loan room is used up. Null when the cash flow is not negative.</summary>
         public static int? MonthsOfCash(FinanceSnapshot f)
         {
-            return f.MonthlyCashFlow >= 0
+            return f.MonthlyCashFlow >= 0 || f.Provisional
                 ? (int?)null
                 : (int)Math.Floor(Math.Max(0.0, f.Balance + Room(f)) / -f.MonthlyCashFlow);
         }
@@ -107,7 +108,7 @@ namespace CityAdvisor.src.Core.City
 
         public static bool IsHighDebt(FinanceSnapshot f)
         {
-            return f.DebtLimit > 0 && f.DebtTotal > HighDebtShare * f.DebtLimit;
+            return f.DebtReady && f.DebtTotal > HighDebtShare * f.DebtLimit;
         }
 
         /// <summary>The game's CanAfford and TriggerAutoLoan. Null when f is null or the price is not positive.</summary>
@@ -149,14 +150,14 @@ namespace CityAdvisor.src.Core.City
 
             PaymentCheck pay = price > 0.0 ? Check(f, price) : null;
             double flowAfter = f.MonthlyCashFlow - monthly - (pay?.LoanMonthly ?? 0.0);
-            int? months = flowAfter < 0.0
+            int? months = flowAfter < 0.0 && !f.Provisional
                 ? (int)Math.Floor(Math.Max(0.0, f.Balance + Room(f) - Math.Max(0.0, price)) / -flowAfter)
                 : (int?)null;
             MoneyRisk risk = pay?.Verdict == PayVerdict.CannotPay ? MoneyRisk.CannotPay
                 : months.HasValue && months.Value <= WarningMonths ? MoneyRisk.Danger
                 : flowAfter < 0.0 ? MoneyRisk.Strain
                 : MoneyRisk.Fine;
-            return new SpendCheck(pay, monthly, f.MonthlyCashFlow, flowAfter, months, risk);
+            return new SpendCheck(pay, monthly, f.MonthlyCashFlow, flowAfter, months, risk, f.Provisional);
         }
 
         /// <summary>

@@ -561,10 +561,6 @@
       "text": "400 m'ye kadar mesafe bir binaya ceza getirmez. Daha uzakta getirir. Kesin bir sınır değildir."
     },
     {
-      "key": "cityadvisor.rings.noneOpen",
-      "text": "400 m halkalarını görmek için bir hizmeti aç."
-    },
-    {
       "key": "cityadvisor.settings.rings",
       "text": "400 m halkalarını göster"
     },
@@ -778,11 +774,11 @@
     },
     {
       "key": "cityadvisor.plan.why",
-      "text": "Neden burası: 400 m içinde {2} olmayan {1} parselden {0} tanesine hizmet eder (%{3})."
+      "text": "Neden burası: 400 m içinde {2} olmayan {1} parselden {0} tanesine hizmet eder (kişilerin %{3}'i)."
     },
     {
       "key": "cityadvisor.plan.distance",
-      "text": "Ortalama mesafe: {0} m'den {1} m'ye."
+      "text": "{2} için şu anki ortalama mesafe: {0} m. Yenisiyle: {1} m."
     },
     {
       "key": "cityadvisor.plan.build",
@@ -898,7 +894,7 @@
     },
     {
       "key": "cityadvisor.plan.whyFull",
-      "text": "Neden burası: {2} için yeri olmayan {1} parselden {0} tanesine en fazla 400 m (%{3})."
+      "text": "Neden burası: {2} için yeri olmayan {1} parselden {0} tanesine en fazla 400 m (kişilerin %{3}'i)."
     },
     {
       "key": "cityadvisor.plan.cashFlow",
@@ -907,6 +903,10 @@
     {
       "key": "cityadvisor.plan.negative",
       "text": "Bu binayla bütçen eksiye düşer: vergileri artır ya da bekle."
+    },
+    {
+      "key": "cityadvisor.plan.stillNegative",
+      "text": "Aylık bakiyen zaten negatif ve bu binayla daha da düşer: vergileri artır veya bekle."
     },
     {
       "key": "cityadvisor.detail.beyondTooltip",
@@ -1207,6 +1207,10 @@
     {
       "key": "cityadvisor.busadvice.close.cause",
       "text": "{1} durak çifti {2} m'den yakın (en yakını: {3} m). Her durak ayda {4} tutar ve alanları örtüşür."
+    },
+    {
+      "key": "cityadvisor.busadvice.close.causeOne",
+      "text": "1 durak çifti {2} m'den yakın (en yakını: {3} m). Her durak ayda {4} tutar ve alanları örtüşür."
     },
     {
       "key": "cityadvisor.busadvice.close.fix",
@@ -1806,7 +1810,7 @@
     },
     {
       "key": "cityadvisor.welcome.s1.body",
-      "text": "City Advisor kamu hizmetlerinizi izler ve vatandaşlar şikayet etmeden önce neyi düzeltmeniz gerektiğini söyler. Yalnızca şehrinizi okur, hiçbir şeyi değiştirmez. Bu kısa tur 30 saniye sürer."
+      "text": "Şehrinizi okur ve önce neyi düzeltmeniz gerektiğini söyler: neden, çözüm ve maliyet. Şehrinizi asla değiştirmez."
     },
     {
       "key": "cityadvisor.welcome.s2.title",
@@ -1814,39 +1818,23 @@
     },
     {
       "key": "cityadvisor.welcome.s2.body",
-      "text": "Yüzen City Advisor simgesine tıklayın veya {0} tuşuna basın. Simgedeki kırmızı rozet sizi bekleyen sorunları sayar."
+      "text": "Yüzen simgeye tıklayın veya {0} tuşuna basın. Kırmızı rozet sorunları sayar."
     },
     {
       "key": "cityadvisor.welcome.s4.title",
-      "text": "Sorunlar olmadan önce çözün"
-    },
-    {
-      "key": "cityadvisor.welcome.s4.body",
-      "text": "Sorunlar sekmesi, önce ilgilenmeniz gerekenleri nedeni ve çözümüyle listeler. İzle, \"henüz sorun değil\" demektir: önceden planlayın. Planla, yeni bir bina için en iyi yeri ve maliyetini gösterir."
-    },
-    {
-      "key": "cityadvisor.welcome.s5.title",
       "text": "Şehir sekmesi"
     },
     {
-      "key": "cityadvisor.welcome.s5.body",
-      "text": "Üstten Şehir'e geçin. Sonraki yıldızın hedeflerini (her biri bir \"Bunu yapın\" planıyla), mali durumunuzu (nakit, borç, gelir), eğilimlerle şehrin nabzını ve şehir uyarılarını gösterir. Tek bir düğme tüm uyarıları haritada gösterir."
+      "key": "cityadvisor.welcome.s4.body",
+      "text": "Bir planla sonraki yıldızınız, paranız ve şehir uyarıları."
     },
     {
-      "key": "cityadvisor.welcome.s6.title",
-      "text": "Haritada görün"
-    },
-    {
-      "key": "cityadvisor.welcome.s6.body",
-      "text": "İşaretleri göstermek için {0} tuşuna basın. Haritayı süzmek için bir hizmet kartına tıklayın: hizmet alanları, otobüs hatları, tıkalı sokaklar, doğa, risk altındaki evler ve takip edebileceğiniz hizmet araçları."
-    },
-    {
-      "key": "cityadvisor.welcome.s8.title",
+      "key": "cityadvisor.welcome.s5.title",
       "text": "Hazırsınız!"
     },
     {
-      "key": "cityadvisor.welcome.s8.body",
-      "text": "Paneldeki dişlide dil, yazı boyutu, harita katmanları ve Açık veya Koyu tema var. Bu turu oradan yeniden açabilirsiniz. Şehrinizi kurarken iyi eğlenceler!"
+      "key": "cityadvisor.welcome.s5.body",
+      "text": "Harita işaretleri için {0} tuşuna basın. Dişli, seçenekleri ve bu turu açar."
     },
     {
       "key": "cityadvisor.config.showTour",
@@ -1882,7 +1870,7 @@
     },
     {
       "key": "cityadvisor.fix.expenses",
-      "text": "Başlangıçta normaldir: şehir büyüdükçe dolacak. Dolana kadar bu türden daha fazla bina yapma. Bir binayı küçültemezsin."
+      "text": "Başlangıçta normaldir: şehir büyüdükçe dolacak. Dolana kadar bu türden daha fazla bina yapma. Bakiye negatifse, daha düşük bütçe para kazandırır (bütçe kartı)."
     },
     {
       "key": "cityadvisor.status.networkExpenses",
@@ -2273,6 +2261,10 @@
       "text": "Kazandığından fazla harcıyorsun: ayda {0}. Kasa ve otomatik kredi yaklaşık {1} ay yeter."
     },
     {
+      "key": "cityadvisor.city.verdict.deficit.one",
+      "text": "Kazandığından fazla harcıyorsun: ayda {0}. Kasa ve otomatik kredi yaklaşık {1} ay yeter."
+    },
+    {
       "key": "cityadvisor.city.verdict.urgent",
       "text": "Para yaklaşık {0} ay içinde bitecek. Şimdi harekete geç: ne yapacağını görmek için (?) simgesini aç."
     },
@@ -2479,6 +2471,10 @@
     {
       "key": "cityadvisor.coach.class.ready",
       "text": "{0} evin refahı zaten {2} üzerinde: arsa değeri ve talep izin verince sınıf atlarlar. Şimdiki ortalama: {1}."
+    },
+    {
+      "key": "cityadvisor.coach.class.readyOne",
+      "text": "1 evin refahı zaten {2} üzerinde: arsa değeri ve talep izin verince sınıf atlar. Şimdiki ortalama: {1}."
     },
     {
       "key": "cityadvisor.coach.class.productivity",
@@ -2866,7 +2862,7 @@
     },
     {
       "key": "cityadvisor.action.cityGoal",
-      "text": "Şehir'de plan"
+      "text": "Orta sınıf hedefi"
     },
     {
       "key": "cityadvisor.focus.barAll",
@@ -2909,6 +2905,10 @@
       "text": "+{0}/ay: bakiye {1} → {2}/ay."
     },
     {
+      "key": "cityadvisor.money.monthlyOnly",
+      "text": "+{0}/ay."
+    },
+    {
       "key": "cityadvisor.money.monthsAfter",
       "text": "Kasa ve otomatik kredi yaklaşık {0} ay yeter."
     },
@@ -2931,6 +2931,130 @@
     {
       "key": "cityadvisor.money.first.one",
       "text": "Önce para: kasa ve kredi yaklaşık {0} ay yeter. Para tutan şeyler bekleyebilir: ücretsiz adımlarla başla."
+    },
+    {
+      "key": "cityadvisor.switchOn.one",
+      "text": "Önce {0} binasını aç (denetleyicideki güç düğmesi): ayda yaklaşık +{1}, ödenecek fiyat yok."
+    },
+    {
+      "key": "cityadvisor.switchOn.firstNoCost",
+      "text": "Önce kapalı {0} {1} binasını aç (inceleyicideki güç düğmesi): satın alma bedeli yok."
+    },
+    {
+      "key": "cityadvisor.switchOn.depots",
+      "text": "Önce kapalı {0} otobüs garajını aç (inceleyicideki güç düğmesi). Garaj olmadan otobüs çalışmaz."
+    },
+    {
+      "key": "cityadvisor.health.part.hospitalsOff",
+      "text": "{1} hastane kapalı −{0} puan"
+    },
+    {
+      "key": "cityadvisor.city.reading",
+      "text": "Şehir verileri okunuyor…"
+    },
+    {
+      "key": "cityadvisor.budget.lower.title",
+      "text": "{0}: yarı boş {1} binanın bütçesini düşür"
+    },
+    {
+      "key": "cityadvisor.budget.lower.cause",
+      "text": "Aylık bakiyen {2}. Bu binalar yerlerinin en fazla %{3}'ünü kullanıyor ve {0} için sorun yok."
+    },
+    {
+      "key": "cityadvisor.budget.lower.fix",
+      "text": "Denetleyicide bütçelerini %{4} yap: ayda yaklaşık {5} tasarruf. Hizmet kalitesi yaklaşık %{6} düşer."
+    },
+    {
+      "key": "cityadvisor.crime.step.policeFunding",
+      "text": "Polis için şehir finansmanını %100 yap (şu an %{0}, bütçe paneli)"
+    },
+    {
+      "key": "cityadvisor.crime.step.policeFundingCost",
+      "text": "Polis için şehir finansmanını %100 yap (şu an %{0}, bütçe paneli, ayda yaklaşık +{1})"
+    },
+    {
+      "key": "cityadvisor.crime.step.educationFunding",
+      "text": "Eğitim için şehir finansmanını %100 yap (şu an %{0}, bütçe paneli)"
+    },
+    {
+      "key": "cityadvisor.crime.step.educationFundingCost",
+      "text": "Eğitim için şehir finansmanını %100 yap (şu an %{0}, bütçe paneli, ayda yaklaşık +{1})"
+    },
+    {
+      "key": "cityadvisor.crime.step.universityBudget",
+      "text": "{0} bütçesini %100 yap (şu an %{1})"
+    },
+    {
+      "key": "cityadvisor.crime.step.universityBudgetCost",
+      "text": "{0} bütçesini %100 yap (şu an %{1}, ayda yaklaşık +{2})"
+    },
+    {
+      "key": "cityadvisor.health.fix.funding",
+      "text": "Sağlık için şehir finansmanını %100'e çıkar (şu an %{0}, bütçe paneli): ayda yaklaşık +{1}. Açık hastanelere yakın {2} riskli eve yardım eder."
+    },
+    {
+      "key": "cityadvisor.health.fix.switchOnFirst",
+      "text": "Önce mevcut hastaneleri aç: bu evlere yakınlar. Yenisi az katkı sağlar."
+    },
+    {
+      "key": "cityadvisor.health.fix.switchOnThenBuild",
+      "text": "Kapalı hastanelerden uzak konutlar için bir hastane inşa et (Plan düğmesi)."
+    },
+    {
+      "key": "cityadvisor.crime.step.switchOnPolice",
+      "text": "Yakındaki kapalı {0} karakolu aç (denetleyicideki güç düğmesi): ayda yaklaşık +{1}"
+    },
+    {
+      "key": "cityadvisor.crime.step.switchOnPoliceOne",
+      "text": "{0} binasını aç (denetleyicideki güç düğmesi): ayda yaklaşık +{1}"
+    },
+    {
+      "key": "cityadvisor.crime.step.switchOnPoliceOneMore",
+      "text": "Önce {0} binasını aç (denetleyicideki güç düğmesi): ayda yaklaşık +{1} → yaklaşık %{3} daha az suç. Sonra yakındaki diğer {2} kapalı karakolu, bakiye pozitif kaldıkça tek tek aç"
+    },
+    {
+      "key": "cityadvisor.crime.step.switchOnPoliceOneMore.negative",
+      "text": "Önce {0} binasını aç (denetleyicideki güç düğmesi): ayda yaklaşık +{1} → yaklaşık %{3} daha az suç. Sonra yakındaki diğer {2} kapalı karakolu yalnızca aylık bakiye pozitif olduğunda aç (vergileri artır veya giderleri azalt)"
+    },
+    {
+      "key": "cityadvisor.switchOn.more",
+      "text": "Sonra, aylık bakiye pozitif kaldıkça tek tek: {0} kapalı {1} binası daha, toplam ayda yaklaşık +{2}."
+    },
+    {
+      "key": "cityadvisor.switchOn.more.negative",
+      "text": "Sonra diğer {0} kapalı {1} binasını (toplam ayda yaklaşık +{2}), yalnızca aylık bakiye pozitif olduğunda aç (vergileri artır veya giderleri azalt)."
+    },
+    {
+      "key": "cityadvisor.switchOn.later",
+      "text": "Kapalı {0} {1} binasını açmak ayda yaklaşık +{2} tutar: bir yılda burada yenisini inşa etmekten pahalı (yaklaşık {3}). Sadece gerekenleri aç."
+    },
+    {
+      "key": "cityadvisor.switchOn.oneHospital",
+      "text": "Önce {0} binasını aç (denetleyicideki güç düğmesi): bu evlerin {1} tanesine yakın, ayda yaklaşık +{2}, ödenecek fiyat yok."
+    },
+    {
+      "key": "cityadvisor.switchOn.moreHospitals",
+      "text": "Sonra, aylık bakiye pozitif kaldıkça tek tek: {1} başka eve yakın {0} kapalı hastane daha, toplam ayda yaklaşık +{2}."
+    },
+    {
+      "key": "cityadvisor.switchOn.moreHospitals.negative",
+      "text": "Sonra {1} diğer konutun yakınındaki kapalı {0} hastaneyi (toplam ayda yaklaşık +{2}), yalnızca aylık bakiye pozitif olduğunda aç (vergileri artır veya giderleri azalt)."
+    },
+    {
+      "key": "cityadvisor.switchOn.negative",
+      "text": "Aylık bakiyen {0} iken {1} olur: vergileri artır veya daha azını aç."
+    },
+    {
+      "key": "cityadvisor.crime.why.policeOff",
+      "text": "{0} karakol kapalı"
+    },
+    {
+      "key": "cityadvisor.health.fix.improveNear",
+      "text": "Önce {0} binasını iyileştir: bu konutlara yakın, bütçesi %{1} ve {3} işten {2} tanesi dolu. Bütçesini %100'e çıkar veya işlerini doldur."
+    },
+    {
+      "key": "cityadvisor.health.fix.improveWhy",
+      "text": "Neden: {1} konut için yılda yaklaşık {0}. Yeni bir hastane {3} konut için yaklaşık {2} (fiyat + 1 yıl) tutar. Yetmezse, sonra:"
     },
     {
       "key": "cityadvisor.card.noMoney",
@@ -3353,22 +3477,6 @@
       "text": "Kapat"
     },
     {
-      "key": "cityadvisor.whatsnew.v120.title",
-      "text": "1.2.0 · Hedef planları ve uyarılar"
-    },
-    {
-      "key": "cityadvisor.whatsnew.v120.body",
-      "text": "Şehir sekmesi, sonraki yıldızın her hedefi için bir \"Bunu yapın\" planı verir. Oyun uyarıları çözümüyle gelir ve hepsi haritada gösterilebilir. Ayrıca yeni: bölge başına suç nedenleri, rahatlatma planı, her öneride para kontrolü ve inşa ederken kalan plan iğnesi."
-    },
-    {
-      "key": "cityadvisor.whatsnew.v110.title",
-      "text": "1.1.0 · Şehir sekmesi ve mali durum"
-    },
-    {
-      "key": "cityadvisor.whatsnew.v110.body",
-      "text": "Şehir sekmesi sonraki yıldızı, mali durumunuzu ve şehrin nabzını gösterir. Hizmetlerin Dolu ve Doygun seviyeleri var, boşa giden para işaretlenir. Haritada görmek için bir durak kartına veya hatta tıklayın."
-    },
-    {
       "key": "cityadvisor.config.theme",
       "text": "Tema"
     },
@@ -3386,19 +3494,11 @@
     },
     {
       "key": "cityadvisor.welcome.s3.title",
-      "text": "Seviyeleri anlayın"
+      "text": "«Önce» ile başlayın"
     },
     {
       "key": "cityadvisor.welcome.s3.body",
-      "text": "Her hizmet kartı bir seviye gösterir: OK (yeşil), İzle (sarı), Uyarı (turuncu) veya Kritik (kırmızı). İzle, henüz bir sorun olmadığı anlamına gelir. Listeyi ve haritayı o hizmete göre süzmek için bir karta tıklayın."
-    },
-    {
-      "key": "cityadvisor.welcome.s7.title",
-      "text": "Daha iyi otobüsler"
-    },
-    {
-      "key": "cityadvisor.welcome.s7.body",
-      "text": "Ulaşım otobüs önerileri verir: az yolcusu olan hatlar, yavaş hatlar, tıkanık sokaklar ve yürüme mesafesinde durağı olmayan evler. Önerilen duraklar ne yapılacağını söyler: bir hatta durak eklemek, bir hattı uzatmak veya iş bölgesine yeni hat kurmak. Haritada görmek için Göster düğmelerini kullanın."
+      "text": "Sorunlar'da «Önce» kartı paranıza göre en çok sorunu çözer. Ücretsiz adımlar önce gelir."
     },
     {
       "key": "cityadvisor.busadvice.coverage.causeTotal",
@@ -3737,36 +3837,20 @@
       "text": "Bu sınıftan konutları iş ve hizmetlerin olduğu yerlerde imar et."
     },
     {
+      "key": "cityadvisor.whatsnew.v130.value.title",
+      "text": "En iyi değer önce"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v130.value.body",
+      "text": "Her sorun açmayı, finanse etmeyi ve inşa etmeyi karşılaştırır: paranıza göre en çok çözen çözüm önce gelir."
+    },
+    {
       "key": "cityadvisor.whatsnew.v130.money.title",
-      "text": "Kasayla ne yapılır"
+      "text": "Para ve talep"
     },
     {
       "key": "cityadvisor.whatsnew.v130.money.body",
-      "text": "City Advisor, borcu ne zaman ödemen, egemen fonu ne zaman kullanman gerektiğini söyler. Ne kazandığını ve kasada ne kaldığını gösterir."
-    },
-    {
-      "key": "cityadvisor.whatsnew.v130.demand.title",
-      "text": "Talep, sade bir dille"
-    },
-    {
-      "key": "cityadvisor.whatsnew.v130.demand.body",
-      "text": "Şehir sekmesi, her sınıfta kaç sakin ve işin eksik ya da fazla olduğunu söyler. Oyun binaları terk etmeden önce uyarır."
-    },
-    {
-      "key": "cityadvisor.whatsnew.v130.consequence.title",
-      "text": "Hiçbir şey yapmazsan"
-    },
-    {
-      "key": "cityadvisor.whatsnew.v130.consequence.body",
-      "text": "Sorun kartları artık neden ve çözümün yanında, hiçbir şey yapmazsan ne olacağını da söyler."
-    },
-    {
-      "key": "cityadvisor.whatsnew.v121.title",
-      "text": "1.2.1 · Otobüs önerileri ve koyu tema"
-    },
-    {
-      "key": "cityadvisor.whatsnew.v121.body",
-      "text": "Otobüs hatları tıkalı sokaklar, az yolcusu olan hatlar ve durağı olmayan alanlar için öneriler alır. Panelin artık koyu bir teması var ve taramalar büyük şehirleri artık dondurmaz."
+      "text": "Borç ve fon, eksik sakinler ve işler, hiçbir şey yapmazsanız ne olacağı hakkında öneriler."
     },
     {
       "key": "cityadvisor.finance.negative.causeNow",

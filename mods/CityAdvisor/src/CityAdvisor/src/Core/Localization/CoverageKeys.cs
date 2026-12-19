@@ -17,5 +17,6 @@ namespace CityAdvisor.src.Core.Localization
         public const string PlanCost = Prefix + "plan.cost";
         public const string PlanCashFlow = Prefix + "plan.cashFlow";
         public const string PlanNegative = Prefix + "plan.negative";
+        public const string PlanStillNegative = Prefix + "plan.stillNegative";
     }
 }

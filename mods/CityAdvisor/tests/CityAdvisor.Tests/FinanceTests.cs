@@ -118,9 +118,35 @@ namespace CityAdvisor.Tests
         [Fact]
         public void HighDebtIsAboveHalfTheLimit()
         {
-            Assert.False(FinanceMath.IsHighDebt(Finance(debt: 500, limit: 1000)));
-            Assert.True(FinanceMath.IsHighDebt(Finance(debt: 501, limit: 1000)));
+            Assert.False(FinanceMath.IsHighDebt(Finance(debt: 500, limit: 1000, gdp: 1000)));
+            Assert.True(FinanceMath.IsHighDebt(Finance(debt: 501, limit: 1000, gdp: 1000)));
             Assert.False(FinanceMath.IsHighDebt(Finance(debt: 501, limit: 0)));
+        }
+
+        // ---------- 1.3.0: the balance is provisional from a load until the first new month ----------
+
+        [Fact]
+        public void AProvisionalBalanceGivesNoMonthsOfCash()
+        {
+            FinanceSnapshot f = Finance(balance: 1000, flow: -100) with { Provisional = true };
+            Assert.Null(FinanceMath.MonthsOfCash(f));
+            Assert.Equal(FinanceVerdict.Deficit, FinanceView.Verdict(f));   // never "urgent" from months that are not known
+            Assert.Null(FinanceMath.Spend(f, 0.0, 50.0).MonthsAfter);
+            Assert.Equal(10, FinanceMath.MonthsOfCash(f with { Provisional = false }));
+        }
+
+        [Fact]
+        public void NoNegativeCardAndNoBalanceInTheMoneyLineBeforeTheGameConfirmsTheBalance()
+        {
+            Assert.DoesNotContain(Cards(Finance(balance: 1000, flow: -100) with { Provisional = true }), a => a.TitleKey == TextKeys.FinanceNegativeTitle);
+            Assert.Contains(Cards(Finance(balance: 1000, flow: -100)), a => a.TitleKey == TextKeys.FinanceNegativeTitle);
+            Assert.True(FinanceMath.Spend(Finance(balance: 1000, flow: -100) with { Provisional = true }, 0.0, 50.0).Provisional);
+            foreach (string file in LocFiles.AllFiles())
+            {
+                Dictionary<string, string> loc = LocFiles.Load(file);
+                Assert.True(loc.ContainsKey(TextKeys.MoneyMonthlyOnly), file);
+                Assert.DoesNotContain("{1}", loc[TextKeys.MoneyMonthlyOnly]);
+            }
         }
 
         // ---------- Cards ----------
@@ -169,7 +195,7 @@ namespace CityAdvisor.Tests
         [Fact]
         public void HighDebtGetsAWarningCard()
         {
-            Advice a = Assert.Single(Cards(Finance(flow: 10, debt: 600, limit: 1000)));
+            Advice a = Assert.Single(Cards(Finance(flow: 10, debt: 600, limit: 1000, gdp: 1000)));
 
             Assert.Equal("finance|debt", a.Id);
             Assert.Equal(Severity.Warning, a.Severity);
@@ -201,6 +227,23 @@ namespace CityAdvisor.Tests
             var f = new TextFormatter(new TestData.DictionarySource(LocFiles.Load("English.json")));
             f.SetLanguage("English");
             Assert.Equal("The city loses $50 a month", new AdviceTexts(f, new ProblemTexts(f), _ => "x", v => "$" + Rounding.Whole(v)).Title(negative));
+        }
+
+        [Fact]
+        public void TheMoneyLineSaysLessThanAMonthInsteadOfZeroMonths()
+        {
+            foreach (string language in new[] { "English", "Spanish" })
+            {
+                var f = new TextFormatter(new TestData.DictionarySource(LocFiles.Load(language + ".json")));
+                f.SetLanguage(language);
+                var texts = new AdviceTexts(f, new ProblemTexts(f), _ => "x", v => "$" + Rounding.Whole(v));
+                var pay = new PaymentCheck(218000, PayVerdict.CannotPay, 0, 0, null, 98537);
+                string zero = texts.Money(new Advice { Spend = new SpendCheck(pay, 27160, -8519, -35679, 0, MoneyRisk.CannotPay) });
+                string three = texts.Money(new Advice { Spend = new SpendCheck(pay, 27160, -8519, -35679, 3, MoneyRisk.Danger) });
+                Assert.Contains(f.Get(MonthKeys.Of(TextKeys.MoneyMonthsAfter, 0)), zero);
+                Assert.DoesNotContain(f.Get(TextKeys.MoneyMonthsAfter, 0), zero);
+                Assert.Contains(f.Get(TextKeys.MoneyMonthsAfter, 3), three);
+            }
         }
 
         // ---------- Plan lines ----------

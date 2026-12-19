@@ -102,6 +102,10 @@ namespace CityAdvisor.src.Core.Analysis
                 {
                     continue;
                 }
+                if (use.Consumption <= 0f && city.Population > 0)
+                {
+                    continue;   // 1.3.0: just after a load the game gives no network use yet (0 %): not "too large"
+                }
 
                 float load = city.NetworkLoad(category);
                 List<BuildingReport> members = reports

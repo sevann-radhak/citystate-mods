@@ -12,6 +12,9 @@ namespace CityAdvisor.src.Game
     /// </summary>
     public static class CityOverviewReader
     {
+        /// <summary>1.3.0: false from a load until the first new month: the balance of the game is provisional (see FinanceSnapshot.Provisional).</summary>
+        public static bool BalanceConfirmed { get; set; }
+
         private const int HistoryMonthsForChange3 = 4;
         private const int HistoryMonthsForChange12 = 13;
 
@@ -209,6 +212,7 @@ namespace CityAdvisor.src.Game
                 {
                     Balance = budget.balance,
                     MonthlyCashFlow = budget.monthlyCashFlow,
+                    Provisional = !BalanceConfirmed,
                     TaxRevenue = budget.totalTaxRevenue,
                     ServiceCosts = budget.totalExpenses,
                     DebtTotal = budget.debtTotal,

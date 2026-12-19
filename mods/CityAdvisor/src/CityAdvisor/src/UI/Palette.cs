@@ -145,6 +145,9 @@ namespace CityAdvisor.src.UI
             return game.HasValue && Saturation(game.Value) >= MinSaturation ? game.Value : FallbackFor(category);
         }
 
+        /// <summary>The 400 m ring of a closed building: neutral grey, no service colour.</summary>
+        public static readonly Color ClosedRing = new(0.6f, 0.6f, 0.6f);
+
         private const float MinSaturation = 0.3f;
 
         private static float Saturation(Color c)

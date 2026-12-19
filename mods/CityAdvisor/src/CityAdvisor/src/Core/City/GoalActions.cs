@@ -24,7 +24,7 @@ namespace CityAdvisor.src.Core.City
     }
 
     /// <summary>The cost of an action: <see cref="Amount"/> (price, loss or monthly) and, for a one-time cost, the <see cref="Monthly"/> that follows.</summary>
-    public sealed record CoachCost(CoachCostKind Kind, double Amount = 0, double Monthly = 0);
+    public sealed record CoachCost(CoachCostKind Kind, double Amount = 0, double Monthly = 0, bool CannotPay = false);
 
     /// <summary>One thing to do for a goal: what to do, what it gives and what it costs.</summary>
     public sealed record CoachAction(TextRef Do, TextRef Effect, CoachCost Cost);
@@ -94,8 +94,19 @@ namespace CityAdvisor.src.Core.City
                     }
                     break;
             }
-            return list.Take(MaxActions).ToList();
+            // 1.3.0: the cheapest first. Free steps, then small or tax costs, then monthly and one-time costs; what the city cannot
+            // pay now goes last (the order is stable: the weakest part first inside a group).
+            return list.OrderBy(a => CostRank(a.Cost)).Take(MaxActions).ToList();
         }
+
+        private static int CostRank(CoachCost cost) => cost.CannotPay ? 4 : cost.Kind switch
+        {
+            CoachCostKind.Free => 0,
+            CoachCostKind.Props => 1,
+            CoachCostKind.None => 2,
+            CoachCostKind.Taxes or CoachCostKind.TaxesPerPoint or CoachCostKind.MonthlyPerPoint => 2,
+            _ => 3,
+        };
 
         /// <summary>Adds an action. A second action with the same text is dropped (the first wins).</summary>
         private static void Add(List<CoachAction> list, TextRef doText, TextRef effect, CoachCost cost)
@@ -109,10 +120,15 @@ namespace CityAdvisor.src.Core.City
         /// <summary>The cost of the first card of a category that spends money: its price and its monthly cost. None without one.</summary>
         public static CoachCost CostOf(IReadOnlyList<Advice> cards, Category category)
         {
-            Advice card = cards?.FirstOrDefault(a => a.Category == category && !a.AnyCategory && a.Spend != null);
+            Advice card = cards?.FirstOrDefault(a => a.Category == category && !a.AnyCategory && (a.FirstMonthly.HasValue || a.Spend != null));
+            if (card?.FirstMonthly is float first)
+            {
+                // The card's first step is not the plan (switch on, raise a budget): its cost, not the price of a new building (1.3.0).
+                return first > 0f ? new CoachCost(CoachCostKind.Monthly, first) : new CoachCost(CoachCostKind.Free);
+            }
             return card?.Spend == null
                 ? NoCost
-                : new CoachCost(CoachCostKind.Once, card.Spend.Pay?.Price ?? 0.0, card.Spend.Monthly);
+                : new CoachCost(CoachCostKind.Once, card.Spend.Pay?.Price ?? 0.0, card.Spend.Monthly, card.Spend.Pay?.Verdict == PayVerdict.CannotPay);
         }
 
         // ---- Residential taxes at the goal ----
@@ -301,7 +317,7 @@ namespace CityAdvisor.src.Core.City
                 {
                     case HealthCause.NoHospital:
                     case HealthCause.LongTrip:
-                        Add(list, new TextRef(CoachKeys.DoHospital), effect, CostOf(input.Cards, Category.Health));
+                        HospitalAction(list, input, effect);
                         break;
                     case HealthCause.WeakHospital:
                         HospitalFunding funding = HospitalFunding.Of(input.Report);
@@ -339,7 +355,7 @@ namespace CityAdvisor.src.Core.City
                         break;
                     case "healthlvl":
                     case "hospcomm":
-                        Add(list, new TextRef(CoachKeys.DoHospital), effect, CostOf(input.Cards, Category.Health));
+                        HospitalAction(list, input, effect);
                         break;
                     case "rby":
                         Add(list, new TextRef(CoachKeys.DoShops), effect, FreeCost);
@@ -373,6 +389,20 @@ namespace CityAdvisor.src.Core.City
                         break;
                 }
             }
+        }
+
+        /// <summary>
+        /// 1.3.0: a hospital step only for homes at risk. When the health card starts with another step (switch on, funding),
+        /// the step says "follow the health card", with the cost of that step.
+        /// </summary>
+        private static void HospitalAction(List<CoachAction> list, CoachInputs input, TextRef effect)
+        {
+            if (input.Report?.Health == null || input.Report.Health.Homes.Count == 0)
+            {
+                return;
+            }
+            Advice card = input.Cards?.FirstOrDefault(a => a.Category == Category.Health && !a.AnyCategory && (a.FirstMonthly.HasValue || a.Spend != null));
+            Add(list, new TextRef(card?.FirstMonthly.HasValue == true ? CoachKeys.DoHealthCard : CoachKeys.DoHospital), effect, CostOf(input.Cards, Category.Health));
         }
 
         private static void UtilityAction(List<CoachAction> list, CoachInputs input, Category category, TextRef effect)

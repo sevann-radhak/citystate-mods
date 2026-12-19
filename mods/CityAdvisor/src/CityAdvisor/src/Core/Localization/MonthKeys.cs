@@ -17,7 +17,7 @@ namespace CityAdvisor.src.Core.Localization
         private static readonly string[] WithOne = WithZero.Concat(new[]
         {
             TextKeys.TrendRising, TextKeys.CardFullIn, TextKeys.CauseFillingSoon, TextKeys.FinanceBankruptFixTax, TextKeys.FinanceBankruptFixWait,
-            TextKeys.FinanceNegativeCause, TextKeys.FinanceDebtFixRate, TextKeys.ConsequenceFinanceNegative,
+            TextKeys.CityVerdictDeficit, TextKeys.FinanceNegativeCause, TextKeys.FinanceDebtFixRate, TextKeys.ConsequenceFinanceNegative,
             CoachKeys.DebtMonths, CoachKeys.EffectDebtSooner, CoachKeys.EffectDebtSoonerZero,
         }).ToArray();
 

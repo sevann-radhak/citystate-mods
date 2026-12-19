@@ -465,7 +465,6 @@ namespace CityAdvisor.src.UI
                 }
                 else
                 {
-                    RingsNote(report);
                     if (tab == TabProblems)
                     {
                         FillProblems(cards, texts);
@@ -705,7 +704,6 @@ namespace CityAdvisor.src.UI
             l.Add(host.FocusIsAll);
             l.Add(host.FocusAllCount);
             l.Add(host.ActivePlan?.Id);
-            l.Add(RingsMissing(report));
             int open = 0;
             foreach (string key in expanded)
             {
@@ -1082,8 +1080,11 @@ namespace CityAdvisor.src.UI
             const string none = "—";
             const int lineWidth = (int)Width - 440;   // The mode switch is at the right of line 1
 
-            string population = report.Population.HasValue ? report.Population.Value.ToString("N0", host.Text.Culture) : none;
-            TMPro.TextMeshProUGUI residents = Text(top, "<b>" + host.Text.Get(TextKeys.CityHeadPopulation, population) + "</b>", 0, 0, lineWidth, 52, 38);
+            // 1.3.0: no population yet (just after a load): "Reading city data…", never "0 residents".
+            string head = report.Population.HasValue && report.Population.Value > 0
+                ? host.Text.Get(TextKeys.CityHeadPopulation, report.Population.Value.ToString("N0", host.Text.Culture))
+                : host.Text.Get(TextKeys.CityReading);
+            TMPro.TextMeshProUGUI residents = Text(top, "<b>" + head + "</b>", 0, 0, lineWidth, 52, 38);
             float residentsWidth = residents.GetPreferredValues(residents.text, 10000f, 0f).x;
 
             // The change of the last 30 days (the number of the game's bar), with an arrow. Nothing when it could not be read.
@@ -1150,7 +1151,9 @@ namespace CityAdvisor.src.UI
             string cash = f != null ? host.Text.Get(TextKeys.CityHeadCash, host.Money((float)f.Balance)) : host.Text.Get(TextKeys.CityHeadCash, none);
             TMPro.TextMeshProUGUI cashLabel = Text(top, "<b>" + cash + "</b>", 0, 58, 700, 44, 32);
             float cashWidth = Mathf.Min(cashLabel.GetPreferredValues(cashLabel.text, 10000f, 0f).x, 700f);
-            if (f != null)
+            // 1.3.0: the balance is not shown from a load until the game confirms it at the first new month.
+            bool flowKnown = f != null && !f.Provisional;
+            if (flowKnown)
             {
                 CityAdvisor.src.Core.City.TrendDirection direction = f.MonthlyCashFlow > 0 ? CityAdvisor.src.Core.City.TrendDirection.Up
                     : f.MonthlyCashFlow < 0 ? CityAdvisor.src.Core.City.TrendDirection.Down : CityAdvisor.src.Core.City.TrendDirection.Flat;
@@ -1160,14 +1163,15 @@ namespace CityAdvisor.src.UI
             }
 
             string flow = f != null ? host.Money((float)f.MonthlyCashFlow) : none;
-            string line = "<b>" + Colored(host.Text.Get(TextKeys.CityHeadFlow, flow), f == null || f.MonthlyCashFlow >= 0 ? Palette.InkGreen : Palette.InkRed) + "</b>";
+            string line = f != null && f.Provisional ? ""
+                : "<b>" + Colored(host.Text.Get(TextKeys.CityHeadFlow, flow), f == null || f.MonthlyCashFlow >= 0 ? Palette.InkGreen : Palette.InkRed) + "</b>";
             if (f != null && f.DebtToGdp.HasValue)
             {
                 CityAdvisor.src.Core.City.Mood debtMood = CityAdvisor.src.Core.City.FinanceView.DebtLevel(f);
                 Color debtColour = debtMood == CityAdvisor.src.Core.City.Mood.Good ? Palette.InkGreen
                     : debtMood == CityAdvisor.src.Core.City.Mood.Bad ? Palette.InkRed
                     : debtMood == CityAdvisor.src.Core.City.Mood.Fair ? Palette.InkAmber : Palette.InkMuted;
-                line += Muted(" · ") + "<b>" + Colored(host.Text.Get(TextKeys.CityHeadDebt, Rounding.Whole((float)f.DebtToGdp.Value)), debtColour) + "</b>";
+                line += (line.Length > 0 ? Muted(" · ") : "") + "<b>" + Colored(host.Text.Get(TextKeys.CityHeadDebt, Rounding.Whole((float)f.DebtToGdp.Value)), debtColour) + "</b>";
             }
             _ = Text(top, line, (int)(cashWidth + 48f), 58, (int)(Width - cashWidth - 48f), 44, 32);
         }
@@ -1274,25 +1278,6 @@ namespace CityAdvisor.src.UI
                 + Colored(host.Text.Get(TextKeys.PanelHeaderCritical, critical), Palette.HeaderTint(Palette.ChipCritical)) + space
                 + Colored(host.Text.Get(TextKeys.PanelHeaderWarning, warning), Palette.HeaderTint(Palette.ChipWarning)) + space
                 + Colored(host.Text.Get(TextKeys.PanelHeaderWatch, watch), Palette.HeaderTint(Palette.ChipWatch));
-        }
-
-        /// <summary>True when the rings are on but every service that can have one is closed: the map shows none.</summary>
-        private bool RingsMissing(CityReport report)
-        {
-            return host.ShowRings && host.IconsShown && RingRules.AllClosed(report.Buildings);
-        }
-
-        /// <summary>Says why the map has no rings, at the top of the list.</summary>
-        private void RingsNote(CityReport report)
-        {
-            if (!RingsMissing(report))
-            {
-                return;
-            }
-            string note = Amber("<b>" + host.Text.Get(TextKeys.RingsNoneOpen) + "</b>");
-            float height = Measure(note, RowWidth - 40f, 28);
-            RectTransform row = SGModUIResources.AddRow(listRows, height + 12f);
-            _ = Para(row, note, 20f, 4f, RowWidth - 40f, 28, height);
         }
 
         // ---------- Problems tab ----------

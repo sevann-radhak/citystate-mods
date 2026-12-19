@@ -66,7 +66,7 @@ namespace CityAdvisor.src.Core.City
         public static DebtRateChange RaiseDebtRate(FinanceSnapshot f)
         {
             double perPoint = (f?.DebtTotal ?? 0.0) / 100.0;
-            if (perPoint <= 0.0 || perPoint >= f.MonthlyCashFlow || f.DebtRepaymentRate >= 100)
+            if (perPoint <= 0.0 || f.Provisional || perPoint >= f.MonthlyCashFlow || f.DebtRepaymentRate >= 100)
             {
                 return null;
             }

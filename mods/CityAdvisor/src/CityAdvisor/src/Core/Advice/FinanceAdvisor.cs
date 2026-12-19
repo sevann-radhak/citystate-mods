@@ -29,7 +29,7 @@ namespace CityAdvisor.src.Core.Advising
                 result.Add(Card("bankrupt", Severity.Critical, Impact.CityWide, TextKeys.FinanceBankruptTitle,
                     TextKeys.FinanceBankruptCause, bankruptFix, new object[] { new MoneyArg((float)f.Balance) }.Concat(numbers).ToArray()));
             }
-            else if (f.MonthlyCashFlow < 0)
+            else if (f.MonthlyCashFlow < 0 && !f.Provisional)   // 1.3.0: no card before the game confirms the balance
             {
                 int months = FinanceMath.MonthsOfCash(f) ?? 0;
                 Severity severity = months < FinanceMath.WarningMonths ? Severity.Warning : Severity.Watch;
@@ -96,6 +96,11 @@ namespace CityAdvisor.src.Core.Advising
         /// <summary>The fix of a bankrupt city and its numbers, from {1}: a positive cash within <see cref="MoneyPlans.RecoveryMonths"/> months.</summary>
         private static (string Key, object[] Args) BankruptFix(FinanceSnapshot f)
         {
+            if (f.Provisional)
+            {
+                return (TextKeys.FinanceBankruptFix, Array.Empty<object>());   // No numbers before the game confirms the balance
+            }
+
             double hole = Math.Max(0.0, -f.Balance);
             double need = (hole / MoneyPlans.RecoveryMonths) - f.MonthlyCashFlow;
             if (need <= 0.0 && f.MonthlyCashFlow > 0.0)

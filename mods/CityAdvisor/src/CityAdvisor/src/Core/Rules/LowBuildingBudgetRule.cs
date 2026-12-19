@@ -17,6 +17,13 @@ namespace CityAdvisor.src.Core.Rules
                 return null;
             }
 
+            // 1.3.0: a budget of 75 % or more on a building that uses at most half of its places is a choice that saves money (the
+            // budget advice may propose it): not a problem.
+            if (b.BuildingBudget >= Thresholds.BuildingBudgetWarning && b.Capacity > 0f && b.Users <= b.Capacity * 0.5f)
+            {
+                return null;
+            }
+
             object[] args = { Rounding.Whole(b.BuildingBudget), Rounding.Whole(b.FundingPercent) };
             Severity severity = b.BuildingBudget < Thresholds.BuildingBudgetWarning ? Severity.Warning : Severity.Watch;
             return new Diagnosis(severity, ProblemId.LowBuildingBudget, args)

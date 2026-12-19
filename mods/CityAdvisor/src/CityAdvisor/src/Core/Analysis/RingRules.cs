@@ -1,25 +1,20 @@
-using System.Collections.Generic;
-using System.Linq;
-
 namespace CityAdvisor.src.Core.Analysis
 {
-    /// <summary>Which buildings have a 400 m ring: the open ones of a service with an area (school, hospital, police, fire).</summary>
+    /// <summary>
+    /// Which buildings have a 400 m ring: the built ones of a service with an area (school, hospital, police, fire). A switched-off
+    /// building has its ring too: where it would serve once switched on (1.3.0).
+    /// </summary>
     public static class RingRules
     {
         public static bool HasRing(BuildingReport building)
         {
-            return CanHaveRing(building) && building.IsOpen;
+            return building.Snapshot.IsBuilt && !building.Snapshot.IsConstructing && building.Snapshot.Service.HasValue;
         }
 
-        /// <summary>True when the city has buildings that could have a ring and all of them are closed.</summary>
-        public static bool AllClosed(IReadOnlyList<BuildingReport> buildings)
+        /// <summary>A closed building serves nobody now: its ring has no service colour, only a grey edge and a faint fill.</summary>
+        public static bool IsGrey(BuildingReport building)
         {
-            return buildings != null && buildings.Any(CanHaveRing) && !buildings.Any(HasRing);
-        }
-
-        private static bool CanHaveRing(BuildingReport building)
-        {
-            return building.Snapshot.IsBuilt && building.Snapshot.Service.HasValue;
+            return HasRing(building) && !building.IsOpen;
         }
     }
 }

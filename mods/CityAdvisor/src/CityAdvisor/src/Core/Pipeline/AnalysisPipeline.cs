@@ -89,7 +89,8 @@ namespace CityAdvisor.src.Core.Pipeline
         private static AnalysisOutput Finish(AnalysisInput input, CityReport report, List<Advice> baseCards, double analysisMs, Stopwatch clock, bool reused)
         {
             List<Advice> cards = new(baseCards);
-            cards.AddRange(TransitRules.Evaluate(input.TransitLines, input.PreviousTransitCounts, out Dictionary<int, int> counts));
+            cards.AddRange(ServicesAdvisor.WithDepotsFirst(
+                TransitRules.Evaluate(input.TransitLines, input.PreviousTransitCounts, out Dictionary<int, int> counts), report));
             TransitAdviceResult bus = null;
             if (input.BusAdvice != null)
             {

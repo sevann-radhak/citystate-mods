@@ -55,7 +55,7 @@ namespace CityAdvisor.src.Core.Localization
             // Without any building there is no distance to compare.
             if (site.AvgDistanceBefore > 0f)
             {
-                lines.Add(text.Get(CoverageKeys.PlanDistance, Rounding.Whole(site.AvgDistanceBefore), Rounding.Whole(site.AvgDistanceAfter)));
+                lines.Add(text.Get(CoverageKeys.PlanDistance, Rounding.Whole(site.AvgDistanceBefore), Rounding.Whole(site.AvgDistanceAfter), name));
             }
 
             lines.Add(text.Get(CoverageKeys.PlanBuild, building.People, building.Workers, building.Blocks));
@@ -66,7 +66,7 @@ namespace CityAdvisor.src.Core.Localization
                 lines.Add(text.Get(CoverageKeys.PlanCashFlow, money(plan.CashFlow.Value), money(after)));
                 if (after < 0f)
                 {
-                    lines.Add(text.Get(CoverageKeys.PlanNegative));
+                    lines.Add(text.Get(plan.CashFlow.Value < 0f ? CoverageKeys.PlanStillNegative : CoverageKeys.PlanNegative));
                 }
             }
 

@@ -10,7 +10,7 @@ using Xunit;
 
 namespace CityAdvisor.Tests
 {
-    /// <summary>1.3.0: "1 point" and not "1 points", and the note when no service can have a 400 m ring.</summary>
+    /// <summary>1.3.0: "1 point" and not "1 points", and the 400 m rings of closed services.</summary>
     public class V130SingularAndRingsTests
     {
         private static string Render(string language, TextRef text)
@@ -44,20 +44,29 @@ namespace CityAdvisor.Tests
         }
 
         [Fact]
-        public void TheRingNoteShowsOnlyWhenEveryServiceWithARingIsClosed()
+        public void AClosedServiceHasItsRingToo()
         {
-            BuildingReport closed = Building(CoverageService.Hospital, false);
-            BuildingReport open = Building(CoverageService.Elementary, true);
-            BuildingReport power = Building(null, true);
+            Assert.True(RingRules.HasRing(Building(CoverageService.Elementary, true)));
+            Assert.True(RingRules.HasRing(Building(CoverageService.Hospital, false)));
+            Assert.False(RingRules.HasRing(Building(CoverageService.Hospital, false, false)));
+            Assert.False(RingRules.HasRing(Building(null, true)));
+        }
 
-            Assert.True(RingRules.AllClosed(new[] { closed, power }));
-            Assert.False(RingRules.AllClosed(new[] { closed, open }));
-            Assert.False(RingRules.AllClosed(new[] { power }));
-            Assert.False(RingRules.AllClosed(new[] { Building(CoverageService.Hospital, false, false) }));
-            Assert.False(RingRules.AllClosed(new List<BuildingReport>()));
-            Assert.True(RingRules.HasRing(open));
-            Assert.False(RingRules.HasRing(closed));
-            Assert.False(RingRules.HasRing(power));
+        [Fact]
+        public void OnlyTheRingOfAClosedServiceIsGrey()
+        {
+            Assert.True(RingRules.IsGrey(Building(CoverageService.Hospital, false)));
+            Assert.False(RingRules.IsGrey(Building(CoverageService.Hospital, true)));
+            Assert.False(RingRules.IsGrey(Building(null, false)));
+            Assert.False(RingRules.IsGrey(Building(CoverageService.Hospital, false, false)));
+        }
+
+        [Fact]
+        public void NoMoneyNumbersBeforeTheGameConfirmsTheBalance()
+        {
+            var f = new FinanceSnapshot { Balance = -5000, MonthlyCashFlow = 1000, IsBankrupt = true, DebtTotal = 10000, DebtRepaymentRate = 5, Provisional = true };
+            Assert.Null(MoneyPlans.RaiseDebtRate(f));
+            Assert.NotNull(MoneyPlans.RaiseDebtRate(f with { Provisional = false }));
         }
     }
 }

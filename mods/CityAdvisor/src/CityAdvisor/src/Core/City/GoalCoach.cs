@@ -206,7 +206,7 @@ namespace CityAdvisor.src.Core.City
                 return steps;
             }
 
-            steps.Add(Step(CoachKeys.ClassReady, s.ReadyToUpgrade, Rounding.Whole(s.AvgWealth), Rounding.Whole(wealthNeeded)));
+            steps.Add(Step(s.ReadyToUpgrade == 1 ? CoachKeys.ClassReadyOne : CoachKeys.ClassReady, s.ReadyToUpgrade, Rounding.Whole(s.AvgWealth), Rounding.Whole(wealthNeeded)));
             steps.AddRange(Brakes(s).Select(b => b.Step));
             if (wealthNeeded == UpperWealth)
             {

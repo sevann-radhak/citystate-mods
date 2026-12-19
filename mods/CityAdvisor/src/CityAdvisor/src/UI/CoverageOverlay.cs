@@ -108,17 +108,19 @@ namespace CityAdvisor.src.UI
 
         /// <summary>
         /// The 400 m rings of the shown buildings: one soft disc each, in the colour of the building's level or
-        /// category. Overlapping discs add up, so the places with most coverage are darkest.
+        /// category. Overlapping discs add up, so the places with most coverage are darkest. A closed building has a grey,
+        /// almost empty ring: where it would serve once switched on.
         /// </summary>
         public void ShowRings(IEnumerable<BuildingReport> buildings)
         {
-            var list = new List<(Vector3 Centre, Color Colour)>();
+            var list = new List<(Vector3 Centre, Color Colour, bool Faint)>();
             if (buildings != null)
             {
                 foreach (BuildingReport building in buildings)
                 {
                     Vector3 centre = new(building.Snapshot.X, building.Snapshot.Y, building.Snapshot.Z);
-                    list.Add((centre, Palette.ForBuilding(building.Category, building.Snapshot.Kind)));
+                    bool grey = RingRules.IsGrey(building);
+                    list.Add((centre, grey ? Palette.ClosedRing : Palette.ForBuilding(building.Category, building.Snapshot.Kind), grey));
                 }
             }
             rings.Build(list);

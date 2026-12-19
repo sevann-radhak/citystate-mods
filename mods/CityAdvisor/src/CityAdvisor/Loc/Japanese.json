@@ -561,10 +561,6 @@
       "text": "400 m以内は距離が建物の不利になりません。それより遠いと不利になります。厳密な上限ではありません。"
     },
     {
-      "key": "cityadvisor.rings.noneOpen",
-      "text": "400 m の円を表示するには、サービス施設を開いてください。"
-    },
-    {
       "key": "cityadvisor.settings.rings",
       "text": "400 mの範囲を表示"
     },
@@ -778,11 +774,11 @@
     },
     {
       "key": "cityadvisor.plan.why",
-      "text": "理由: 400m以内に{2}がない{1}区画のうち{0}区画をカバー（{3}%）。"
+      "text": "理由: 400m以内に{2}がない{1}区画のうち{0}区画をカバー（人の{3}%）。"
     },
     {
       "key": "cityadvisor.plan.distance",
-      "text": "平均距離: {0}m から {1}m へ。"
+      "text": "{2}までの現在の平均距離: {0} m。新設後: {1} m。"
     },
     {
       "key": "cityadvisor.plan.build",
@@ -898,7 +894,7 @@
     },
     {
       "key": "cityadvisor.plan.whyFull",
-      "text": "理由: {2}に空きがない {1} 区画のうち {0} 区画が 400 m 以内です（{3}%）。"
+      "text": "理由: {2}に空きがない {1} 区画のうち {0} 区画が 400 m 以内です（人の{3}%）。"
     },
     {
       "key": "cityadvisor.plan.cashFlow",
@@ -907,6 +903,10 @@
     {
       "key": "cityadvisor.plan.negative",
       "text": "この建物を建てると収支が赤字になります。増税するか、待ってください。"
+    },
+    {
+      "key": "cityadvisor.plan.stillNegative",
+      "text": "月の収支はすでにマイナスで、この建物でさらに下がります: 税を上げるか待ってください。"
     },
     {
       "key": "cityadvisor.detail.beyondTooltip",
@@ -1207,6 +1207,10 @@
     {
       "key": "cityadvisor.busadvice.close.cause",
       "text": "{1}組の停留所が{2} m未満の間隔です（最短：{3} m）。停留所は1つにつき毎月{4}かかり、対象エリアも重なります。"
+    },
+    {
+      "key": "cityadvisor.busadvice.close.causeOne",
+      "text": "1組の停留所が{2} m未満の間隔です（最短：{3} m）。停留所は1つにつき毎月{4}かかり、対象エリアも重なります。"
     },
     {
       "key": "cityadvisor.busadvice.close.fix",
@@ -1806,7 +1810,7 @@
     },
     {
       "key": "cityadvisor.welcome.s1.body",
-      "text": "City Advisor は公共サービスを監視し、市民が不満を言う前に直すべき点を知らせます。都市を読み取るだけで、何かを変更することはありません。この短いツアーは 30 秒です。"
+      "text": "都市を読み取り、最初に直すべきことを原因・対策・費用とともに伝えます。都市を変更することはありません。"
     },
     {
       "key": "cityadvisor.welcome.s2.title",
@@ -1814,39 +1818,23 @@
     },
     {
       "key": "cityadvisor.welcome.s2.body",
-      "text": "浮かんでいる City Advisor のアイコンをクリックするか、{0} を押します。アイコンの赤いバッジは、対応待ちの問題の数です。"
+      "text": "浮かんでいるアイコンをクリックするか {0} を押します。赤いバッジは問題の数です。"
     },
     {
       "key": "cityadvisor.welcome.s4.title",
-      "text": "問題が起きる前に解決する"
-    },
-    {
-      "key": "cityadvisor.welcome.s4.body",
-      "text": "「問題」タブには、原因と解決策とともに、優先すべきものが並びます。「注視」は「まだ問題ではない」という意味で、先を見越して計画してください。「計画」は新しい建物に最適な場所とその費用を示します。"
-    },
-    {
-      "key": "cityadvisor.welcome.s5.title",
       "text": "「都市」タブ"
     },
     {
-      "key": "cityadvisor.welcome.s5.body",
-      "text": "上の「都市」に切り替えます。次の星の目標(それぞれに「やること」プラン付き)、財政(現金、負債、収入)、推移を含む街の脈拍、街のアラートが表示されます。ボタン1つで、すべてのアラートをマップに表示できます。"
+      "key": "cityadvisor.welcome.s4.body",
+      "text": "次の星への計画、お金、都市のアラート。"
     },
     {
-      "key": "cityadvisor.welcome.s6.title",
-      "text": "地図で確認する"
-    },
-    {
-      "key": "cityadvisor.welcome.s6.body",
-      "text": "{0}を押すとマーカーが表示されます。サービスカードをクリックすると地図を絞り込めます。サービス範囲、バス路線、渋滞している道路、自然、危険な住宅、追跡できるサービス車両が表示されます。"
-    },
-    {
-      "key": "cityadvisor.welcome.s8.title",
+      "key": "cityadvisor.welcome.s5.title",
       "text": "準備完了です！"
     },
     {
-      "key": "cityadvisor.welcome.s8.body",
-      "text": "パネルの歯車には、言語、文字サイズ、地図レイヤー、ライト/ダークのテーマがあります。ここからこのツアーをもう一度開けます。街づくりを楽しんでください!"
+      "key": "cityadvisor.welcome.s5.body",
+      "text": "{0} で地図のマーカーを表示。歯車でオプションとこのツアーを開きます。"
     },
     {
       "key": "cityadvisor.config.showTour",
@@ -1882,7 +1870,7 @@
     },
     {
       "key": "cityadvisor.fix.expenses",
-      "text": "序盤は普通のことです。街が成長すれば埋まります。満員になるまで、この種類の建物はこれ以上建てないでください。建物を小さくすることはできません。"
+      "text": "序盤は普通のことです。街が成長すれば埋まります。満員になるまで、この種類の建物はこれ以上建てないでください。収支がマイナスなら、予算を下げると節約できます(予算カード)。"
     },
     {
       "key": "cityadvisor.status.networkExpenses",
@@ -2273,6 +2261,10 @@
       "text": "収入より支出が多いです: 月 {0}。現金と自動ローンで約 {1} か月持ちます。"
     },
     {
+      "key": "cityadvisor.city.verdict.deficit.one",
+      "text": "収入より支出が多いです: 月 {0}。現金と自動ローンで約 {1} か月持ちます。"
+    },
+    {
       "key": "cityadvisor.city.verdict.urgent",
       "text": "お金は約 {0} か月で尽きます。今すぐ対処してください: (?) を開いて対策を確認しましょう。"
     },
@@ -2479,6 +2471,10 @@
     {
       "key": "cityadvisor.coach.class.ready",
       "text": "{0}件の住宅はすでに豊かさが{2}を超えています。地価と需要が許せば階層が上がります。現在の平均: {1}。"
+    },
+    {
+      "key": "cityadvisor.coach.class.readyOne",
+      "text": "1件の住宅はすでに豊かさが{2}を超えています。地価と需要が許せば階層が上がります。現在の平均: {1}。"
     },
     {
       "key": "cityadvisor.coach.class.productivity",
@@ -2866,7 +2862,7 @@
     },
     {
       "key": "cityadvisor.action.cityGoal",
-      "text": "都市タブで計画"
+      "text": "中間層の目標"
     },
     {
       "key": "cityadvisor.focus.barAll",
@@ -2909,6 +2905,10 @@
       "text": "+{0}/月: 収支 {1} → {2}/月。"
     },
     {
+      "key": "cityadvisor.money.monthlyOnly",
+      "text": "+{0}/月。"
+    },
+    {
       "key": "cityadvisor.money.monthsAfter",
       "text": "現金と自動ローンで約 {0} か月持ちます。"
     },
@@ -2931,6 +2931,130 @@
     {
       "key": "cityadvisor.money.first.one",
       "text": "まずお金: 現金とローンで約 {0} か月持ちます。お金のかかることは後回しにして、無料の手順から始めましょう。"
+    },
+    {
+      "key": "cityadvisor.switchOn.one",
+      "text": "まず {0} を稼働させてください (インスペクターの電源ボタン): 月約 +{1}、購入費は不要です。"
+    },
+    {
+      "key": "cityadvisor.switchOn.firstNoCost",
+      "text": "まず停止中の{1}の建物{0}棟を入れてください(インスペクターの電源ボタン): 購入費なし。"
+    },
+    {
+      "key": "cityadvisor.switchOn.depots",
+      "text": "まず停止中のバス車庫{0}か所を入れてください(インスペクターの電源ボタン)。車庫がないとバスは走りません。"
+    },
+    {
+      "key": "cityadvisor.health.part.hospitalsOff",
+      "text": "停止中の病院{1}棟 −{0}pt"
+    },
+    {
+      "key": "cityadvisor.city.reading",
+      "text": "都市データを読み込み中…"
+    },
+    {
+      "key": "cityadvisor.budget.lower.title",
+      "text": "{0}: 半分空いている{1}棟の予算を下げる"
+    },
+    {
+      "key": "cityadvisor.budget.lower.cause",
+      "text": "月の収支は{2}です。これらの建物の利用は定員の{3}%以下で、{0}に問題はありません。"
+    },
+    {
+      "key": "cityadvisor.budget.lower.fix",
+      "text": "インスペクターで予算を{4}%にしてください: 月約{5}の節約。サービスの質は約{6}%下がります。"
+    },
+    {
+      "key": "cityadvisor.crime.step.policeFunding",
+      "text": "警察への市の資金を100%に(現在{0}%、予算パネル)"
+    },
+    {
+      "key": "cityadvisor.crime.step.policeFundingCost",
+      "text": "警察への市の資金を100%に(現在{0}%、予算パネル、月約+{1})"
+    },
+    {
+      "key": "cityadvisor.crime.step.educationFunding",
+      "text": "教育への市の資金を100%に(現在{0}%、予算パネル)"
+    },
+    {
+      "key": "cityadvisor.crime.step.educationFundingCost",
+      "text": "教育への市の資金を100%に(現在{0}%、予算パネル、月約+{1})"
+    },
+    {
+      "key": "cityadvisor.crime.step.universityBudget",
+      "text": "{0}の予算を100%に(現在{1}%)"
+    },
+    {
+      "key": "cityadvisor.crime.step.universityBudgetCost",
+      "text": "{0}の予算を100%に(現在{1}%、月約+{2})"
+    },
+    {
+      "key": "cityadvisor.health.fix.funding",
+      "text": "保健への市の資金を100%に上げてください(現在{0}%、予算パネル): 月約+{1}。開いている病院の近くのリスクのある住宅{2}件を助けます。"
+    },
+    {
+      "key": "cityadvisor.health.fix.switchOnFirst",
+      "text": "まず既存の病院の電源を入れてください。これらの住宅の近くにあります。新しい病院の効果は小さいです。"
+    },
+    {
+      "key": "cityadvisor.health.fix.switchOnThenBuild",
+      "text": "停止中の病院から遠い住宅には、病院を建設してください (プランボタン)。"
+    },
+    {
+      "key": "cityadvisor.crime.step.switchOnPolice",
+      "text": "近くの停止中の警察署{0}棟をオンにしてください(インスペクターの電源ボタン): 月約+{1}"
+    },
+    {
+      "key": "cityadvisor.crime.step.switchOnPoliceOne",
+      "text": "{0} を稼働させてください (インスペクターの電源ボタン): 月約 +{1}"
+    },
+    {
+      "key": "cityadvisor.crime.step.switchOnPoliceOneMore",
+      "text": "まず {0} を稼働させてください (インスペクターの電源ボタン): 月約 +{1} → 犯罪が約{3}%減。その後、近くで停止中の残り {2} か所を、収支がプラスのうちに 1 か所ずつ"
+    },
+    {
+      "key": "cityadvisor.crime.step.switchOnPoliceOneMore.negative",
+      "text": "まず {0} を稼働させてください (インスペクターの電源ボタン): 月約 +{1} → 犯罪が約{3}%減。その後、近くで停止中の残り {2} か所は、月間収支がプラスになってから (増税または支出削減)"
+    },
+    {
+      "key": "cityadvisor.switchOn.more",
+      "text": "その後、月の収支がプラスのうちに 1 棟ずつ: 停止中の {1} の建物があと {0} 棟、合計で月約 +{2}。"
+    },
+    {
+      "key": "cityadvisor.switchOn.more.negative",
+      "text": "その後、停止中の残り {0} 棟の {1} (合計で月約 +{2}) は、月間収支がプラスになってから (増税または支出削減)。"
+    },
+    {
+      "key": "cityadvisor.switchOn.later",
+      "text": "停止中の{1}の建物{0}棟をオンにすると月約+{2}かかります: 1年ではここに新設するより高くなります(約{3})。必要な分だけオンにしてください。"
+    },
+    {
+      "key": "cityadvisor.switchOn.oneHospital",
+      "text": "まず {0} を稼働させてください (インスペクターの電源ボタン): これらの住宅のうち {1} 戸の近くにあります。月約 +{2}、購入費は不要です。"
+    },
+    {
+      "key": "cityadvisor.switchOn.moreHospitals",
+      "text": "その後、月の収支がプラスのうちに 1 棟ずつ: ほかの住宅 {1} 戸の近くで停止中の病院があと {0} 棟、合計で月約 +{2}。"
+    },
+    {
+      "key": "cityadvisor.switchOn.moreHospitals.negative",
+      "text": "その後、他の {1} 戸の近くで停止中の残り {0} 病院 (合計で月約 +{2}) は、月間収支がプラスになってから (増税または支出削減)。"
+    },
+    {
+      "key": "cityadvisor.switchOn.negative",
+      "text": "月間収支が{0}から{1}になります: 税を上げるか、オンにする数を減らしてください。"
+    },
+    {
+      "key": "cityadvisor.crime.why.policeOff",
+      "text": "警察署{0}棟が停止中"
+    },
+    {
+      "key": "cityadvisor.health.fix.improveNear",
+      "text": "まず{0}を改善してください: これらの住宅の近くにあり、予算{1}%、雇用{3}人中{2}人です。予算を100%に上げるか雇用を埋めてください。"
+    },
+    {
+      "key": "cityadvisor.health.fix.improveWhy",
+      "text": "理由: {1}軒の住宅に年間約{0}。新しい病院は{3}軒の住宅に約{2}(価格+1年)かかります。足りない場合は次へ:"
     },
     {
       "key": "cityadvisor.card.noMoney",
@@ -3353,22 +3477,6 @@
       "text": "閉じる"
     },
     {
-      "key": "cityadvisor.whatsnew.v120.title",
-      "text": "1.2.0 · 目標プランとアラート"
-    },
-    {
-      "key": "cityadvisor.whatsnew.v120.body",
-      "text": "「都市」タブでは、次の星の各目標に「やること」プランが出ます。ゲームのアラートには対処法が付き、すべて地図に表示できます。ほかにも新機能として、地区ごとの犯罪の原因、負担軽減プラン、すべての提案のお金チェック、建設中も残るプランのピンがあります。"
-    },
-    {
-      "key": "cityadvisor.whatsnew.v110.title",
-      "text": "1.1.0 · 「都市」タブと財政"
-    },
-    {
-      "key": "cityadvisor.whatsnew.v110.body",
-      "text": "「都市」タブには次の星、財政、街の鼓動が表示されます。サービスに「満員」と「飽和」のレベルが加わり、無駄なお金は印が付きます。停留所カードや路線をクリックすると地図で注目できます。"
-    },
-    {
       "key": "cityadvisor.config.theme",
       "text": "テーマ"
     },
@@ -3386,19 +3494,11 @@
     },
     {
       "key": "cityadvisor.welcome.s3.title",
-      "text": "レベルの見方"
+      "text": "「最初」から始める"
     },
     {
       "key": "cityadvisor.welcome.s3.body",
-      "text": "各サービスカードにレベルが表示されます: OK (緑)、注意 (黄)、警告 (オレンジ)、危機 (赤)。「注意」はまだ問題がないという意味です。カードをクリックすると、そのサービスで一覧とマップを絞り込めます。"
-    },
-    {
-      "key": "cityadvisor.welcome.s7.title",
-      "text": "より良いバス"
-    },
-    {
-      "key": "cityadvisor.welcome.s7.body",
-      "text": "交通ではバスのアドバイスが出ます: 乗客の少ない路線、遅い路線、渋滞した道、徒歩圏に停留所のない住宅。おすすめの停留所は、路線に停留所を追加する、路線を延長する、職場エリアへの新しい路線を作る、のどれをすべきか教えてくれます。「表示」ボタンで地図に出せます。"
+      "text": "「問題」では「最初」のカードが費用あたり最も多く解決します。無料の手順が先です。"
     },
     {
       "key": "cityadvisor.busadvice.coverage.causeTotal",
@@ -3737,36 +3837,20 @@
       "text": "仕事とサービスのある場所に、この種類の住宅をゾーニングしてください。"
     },
     {
+      "key": "cityadvisor.whatsnew.v130.value.title",
+      "text": "費用対効果の高いものから"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v130.value.body",
+      "text": "各問題でオンにする・予算を出す・建てるを比べ、費用あたり最も解決する対策を先に示します。"
+    },
+    {
       "key": "cityadvisor.whatsnew.v130.money.title",
-      "text": "余剰現金の使い道"
+      "text": "お金と需要"
     },
     {
       "key": "cityadvisor.whatsnew.v130.money.body",
-      "text": "City Advisorは、借金をいつ返すか、ソブリン・ファンドをいつ使うかを教えます。得られる額と、手元に残る額も示します。"
-    },
-    {
-      "key": "cityadvisor.whatsnew.v130.demand.title",
-      "text": "需要をわかりやすく"
-    },
-    {
-      "key": "cityadvisor.whatsnew.v130.demand.body",
-      "text": "「都市」タブには、各種類で住民と仕事が不足しているか多すぎるかが表示されます。ゲームが建物を放棄する前に警告します。"
-    },
-    {
-      "key": "cityadvisor.whatsnew.v130.consequence.title",
-      "text": "何もしないと"
-    },
-    {
-      "key": "cityadvisor.whatsnew.v130.consequence.body",
-      "text": "問題のカードには、原因と解決策に加えて、何もしなかった場合に何が起きるかも表示されるようになりました。"
-    },
-    {
-      "key": "cityadvisor.whatsnew.v121.title",
-      "text": "1.2.1 · バス助言とダークテーマ"
-    },
-    {
-      "key": "cityadvisor.whatsnew.v121.body",
-      "text": "バス路線に、渋滞した道路、利用者の少ない路線、停留所のないエリアへの助言が表示されます。パネルにダークテーマが加わり、大きな都市でも走査が止まらなくなりました。"
+      "text": "借金と基金、不足している住民と仕事、何もしないとどうなるかを助言します。"
     },
     {
       "key": "cityadvisor.finance.negative.causeNow",

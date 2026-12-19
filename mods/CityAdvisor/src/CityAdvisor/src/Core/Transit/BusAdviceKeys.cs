@@ -74,6 +74,7 @@ namespace CityAdvisor.src.Core.Transit
         // A4 stops too close. {0} line, {1} pairs, {2} limit m, {3} nearest gap m, {4} monthly cost of a stop
         public const string CloseTitle = P + "close.title";
         public const string CloseCause = P + "close.cause";
+        public const string CloseCauseOne = P + "close.causeOne";
         public const string CloseFix = P + "close.fix";
 
         // A4 stops too far apart. {0} line, {1} gaps, {2} limit m, {3} residents at the worst gap, {4} jobs there, {5} reach m
@@ -95,7 +96,7 @@ namespace CityAdvisor.src.Core.Transit
             CoverageTitle, CoverageCause, CoverageCauseTotal, CoverageCauseNoJobs, CoverageCauseTotalNoJobs, CoverageStops, PlanAdd, PlanAddMany, PlanExtend, PlanExtendMany, PlanNew, PlanNewMany, PlanNewNoJobs, PlanLineJobs, PlanLineFewJobs,
             CoverageFix, CoverageFixNoStops,
             EmptyStopTitle, EmptyStopCause, EmptyStopFix,
-            CloseTitle, CloseCause, CloseFix,
+            CloseTitle, CloseCause, CloseCauseOne, CloseFix,
             FarTitle, FarCause, FarFix,
             OneWayTitle, OneWayCause, OneWayFix,
         };

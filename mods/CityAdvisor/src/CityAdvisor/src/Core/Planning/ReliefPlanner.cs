@@ -78,6 +78,13 @@ namespace CityAdvisor.src.Core.Planning
                 return null;
             }
 
+            // Use what exists first (1.3.0): a building of the service that is off or not finished near the site takes the users first.
+            float r2 = ServicePlanner.ReplaceRadius * ServicePlanner.ReplaceRadius;
+            if (balance.Idle != null && balance.Idle.Any(b => ((b.Snapshot.X - site.X) * (b.Snapshot.X - site.X)) + ((b.Snapshot.Z - site.Z) * (b.Snapshot.Z - site.Z)) <= r2))
+            {
+                return null;
+            }
+
             int first = Math.Max(1, BuildingAdvisor.BlocksFor(excess, numbers));
             using ForecastContext context = AssignmentForecast.Prepare(balance.Service, lots, balance.Open, site.X, site.Z);   // once: the lots and their costs do not depend on the size
             for (int blocks = first; blocks <= Math.Max(first, maxBlocks); blocks++)
