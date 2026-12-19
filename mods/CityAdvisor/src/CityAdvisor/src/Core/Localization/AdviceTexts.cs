@@ -97,7 +97,7 @@ namespace CityAdvisor.src.Core.Localization
             parts.Add(text.Get(TextKeys.MoneyMonthly, money((float)(s.Monthly + (pay?.LoanMonthly ?? 0.0))), money((float)s.FlowNow), money((float)s.FlowAfter)));
             if (s.MonthsAfter.HasValue)
             {
-                parts.Add(text.Get(TextKeys.MoneyMonthsAfter, s.MonthsAfter.Value));
+                parts.Add(text.Get(MonthKeys.Of(TextKeys.MoneyMonthsAfter, s.MonthsAfter.Value), s.MonthsAfter.Value));
             }
             return string.Join(" ", parts);
         }

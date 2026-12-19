@@ -601,6 +601,10 @@
       "text": "{0}%/maand · vol over ongeveer {1} maanden"
     },
     {
+      "key": "cityadvisor.trend.rising.one",
+      "text": "{0}%/maand · vol over ongeveer {1} maand"
+    },
+    {
       "key": "cityadvisor.trend.risingNow",
       "text": "{0}%/maand · nu vol"
     },
@@ -622,6 +626,10 @@
     },
     {
       "key": "cityadvisor.card.fullIn",
+      "text": "eerste vol over ongeveer {0} mnd"
+    },
+    {
+      "key": "cityadvisor.card.fullIn.one",
       "text": "eerste vol over ongeveer {0} mnd"
     },
     {
@@ -683,6 +691,10 @@
     {
       "key": "cityadvisor.cause.fillingSoon",
       "text": "Over ongeveer {0} maanden vol in dit tempo."
+    },
+    {
+      "key": "cityadvisor.cause.fillingSoon.one",
+      "text": "Over ongeveer {0} maand vol in dit tempo."
     },
     {
       "key": "cityadvisor.fix.fillingSoon",
@@ -2121,6 +2133,10 @@
       "text": "Verhoog alle belastingen (punten: {1}): het saldo gaat naar ongeveer {2}/maand en de kas is over ongeveer {3} maanden positief. Open daarna de gesloten gebouwen weer."
     },
     {
+      "key": "cityadvisor.finance.bankrupt.fixTax.one",
+      "text": "Verhoog alle belastingen (punten: {1}): het saldo gaat naar ongeveer {2}/maand en de kas is over ongeveer {3} maand positief. Open daarna de gesloten gebouwen weer."
+    },
+    {
       "key": "cityadvisor.finance.bankrupt.fixTaxPart",
       "text": "Verhoog alle belastingen (punten: {1}): ongeveer +{2}/maand. Verlaag ook de kosten met {3}/maand, zodat de kas in {4} maanden positief is. Open daarna de gesloten gebouwen weer."
     },
@@ -2129,12 +2145,20 @@
       "text": "Houd dit saldo ({1}/maand) en geef niets uit: de kas is over ongeveer {2} maanden positief. Open daarna de gesloten gebouwen weer."
     },
     {
+      "key": "cityadvisor.finance.bankrupt.fixWait.one",
+      "text": "Houd dit saldo ({1}/maand) en geef niets uit: de kas is over ongeveer {2} maand positief. Open daarna de gesloten gebouwen weer."
+    },
+    {
       "key": "cityadvisor.finance.negative.title",
       "text": "De stad verliest {0} per maand"
     },
     {
       "key": "cityadvisor.finance.negative.cause",
       "text": "Kas voor ongeveer {1} maanden, met de automatische lening."
+    },
+    {
+      "key": "cityadvisor.finance.negative.cause.one",
+      "text": "Kas voor ongeveer {1} maand, met de automatische lening."
     },
     {
       "key": "cityadvisor.finance.negative.fix",
@@ -2155,6 +2179,10 @@
     {
       "key": "cityadvisor.finance.debt.fixRate",
       "text": "Verhoog in het Budgetvenster de schuldaflossing van {3}% naar {4}%: dat kost ongeveer {5}/maand meer. De schuld zakt over ongeveer {6} maanden onder de helft van de limiet."
+    },
+    {
+      "key": "cityadvisor.finance.debt.fixRate.one",
+      "text": "Verhoog in het Budgetvenster de schuldaflossing van {3}% naar {4}%: dat kost ongeveer {5}/maand meer. De schuld zakt over ongeveer {6} maand onder de helft van de limiet."
     },
     {
       "key": "cityadvisor.plan.price",
@@ -2247,6 +2275,14 @@
     {
       "key": "cityadvisor.city.verdict.urgent",
       "text": "Het geld is over ongeveer {0} maanden op. Grijp nu in: open de (?) om te zien wat je kunt doen."
+    },
+    {
+      "key": "cityadvisor.city.verdict.urgent.zero",
+      "text": "Het geld is binnen 1 maand op. Grijp nu in: open de (?) om te zien wat je kunt doen."
+    },
+    {
+      "key": "cityadvisor.city.verdict.urgent.one",
+      "text": "Het geld is over ongeveer {0} maand op. Grijp nu in: open de (?) om te zien wat je kunt doen."
     },
     {
       "key": "cityadvisor.city.taxCover",
@@ -2519,6 +2555,10 @@
     {
       "key": "cityadvisor.coach.debt.months",
       "text": "Bij {1}% per maand bereikt de schuld in ongeveer {0} maanden 50% van het bbp. Dit geldt als de economie gelijk blijft en je geen nieuwe leningen neemt."
+    },
+    {
+      "key": "cityadvisor.coach.debt.months.one",
+      "text": "Bij {1}% per maand bereikt de schuld in ongeveer {0} maand 50% van het bbp. Dit geldt als de economie gelijk blijft en je geen nieuwe leningen neemt."
     },
     {
       "key": "cityadvisor.coach.debt.rate",
@@ -2873,8 +2913,24 @@
       "text": "Kas en automatische lening gaan ongeveer {0} maanden mee."
     },
     {
+      "key": "cityadvisor.money.monthsAfter.zero",
+      "text": "Kas en automatische lening gaan minder dan 1 maand mee."
+    },
+    {
+      "key": "cityadvisor.money.monthsAfter.one",
+      "text": "Kas en automatische lening gaan ongeveer {0} maand mee."
+    },
+    {
       "key": "cityadvisor.money.first",
       "text": "Eerst het geld: kas en lening gaan ongeveer {0} maanden mee. Wat geld kost kan wachten: begin met de gratis stappen."
+    },
+    {
+      "key": "cityadvisor.money.first.zero",
+      "text": "Eerst het geld: kas en lening gaan minder dan 1 maand mee. Wat geld kost kan wachten: begin met de gratis stappen."
+    },
+    {
+      "key": "cityadvisor.money.first.one",
+      "text": "Eerst het geld: kas en lening gaan ongeveer {0} maand mee. Wat geld kost kan wachten: begin met de gratis stappen."
     },
     {
       "key": "cityadvisor.card.noMoney",
@@ -2899,6 +2955,14 @@
     {
       "key": "cityadvisor.coach.tax.months",
       "text": "Met dat saldo gaan kas en automatische lening ongeveer {0} maanden mee."
+    },
+    {
+      "key": "cityadvisor.coach.tax.months.zero",
+      "text": "Met dat saldo gaan kas en automatische lening minder dan 1 maand mee."
+    },
+    {
+      "key": "cityadvisor.coach.tax.months.one",
+      "text": "Met dat saldo gaan kas en automatische lening ongeveer {0} maand mee."
     },
     {
       "key": "cityadvisor.coach.tax.debtPay",
@@ -3197,8 +3261,16 @@
       "text": "De schuld bereikt het doel in ongeveer {0} maanden, niet in {1}."
     },
     {
+      "key": "cityadvisor.coach.effect.debtSooner.one",
+      "text": "De schuld bereikt het doel in ongeveer {0} maand, niet in {1}."
+    },
+    {
       "key": "cityadvisor.coach.effect.debtSoonerZero",
       "text": "De schuld bereikt het doel in ongeveer {0} maanden. Bij 0% daalt ze nooit."
+    },
+    {
+      "key": "cityadvisor.coach.effect.debtSoonerZero.one",
+      "text": "De schuld bereikt het doel in ongeveer {0} maand. Bij 0% daalt ze nooit."
     },
     {
       "key": "cityadvisor.coach.do.hospital",
@@ -3459,6 +3531,10 @@
     {
       "key": "cityadvisor.consequence.finance.negative",
       "text": "Over ongeveer {1} maanden zijn de kas en de lening op. Dan sluit het spel elke dienst behalve stroom, water en afval."
+    },
+    {
+      "key": "cityadvisor.consequence.finance.negative.one",
+      "text": "Over ongeveer {1} maand zijn de kas en de lening op. Dan sluit het spel elke dienst behalve stroom, water en afval."
     },
     {
       "key": "cityadvisor.consequence.finance.debt",

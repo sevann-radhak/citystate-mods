@@ -601,6 +601,10 @@
       "text": "{0}%/月 · 约{1}个月后满员"
     },
     {
+      "key": "cityadvisor.trend.rising.one",
+      "text": "{0}%/月 · 约{1}个月后满员"
+    },
+    {
       "key": "cityadvisor.trend.risingNow",
       "text": "{0}%/月 · 已满员"
     },
@@ -622,6 +626,10 @@
     },
     {
       "key": "cityadvisor.card.fullIn",
+      "text": "首座约 {0} 个月后满员"
+    },
+    {
+      "key": "cityadvisor.card.fullIn.one",
       "text": "首座约 {0} 个月后满员"
     },
     {
@@ -682,6 +690,10 @@
     },
     {
       "key": "cityadvisor.cause.fillingSoon",
+      "text": "按此速度约{0}个月后满员。"
+    },
+    {
+      "key": "cityadvisor.cause.fillingSoon.one",
       "text": "按此速度约{0}个月后满员。"
     },
     {
@@ -2121,6 +2133,10 @@
       "text": "提高所有税率（点数：{1}）：收支变为每月约 {2}，资金约在 {3} 个月后为正。然后重新开启被关闭的建筑。"
     },
     {
+      "key": "cityadvisor.finance.bankrupt.fixTax.one",
+      "text": "提高所有税率（点数：{1}）：收支变为每月约 {2}，资金约在 {3} 个月后为正。然后重新开启被关闭的建筑。"
+    },
+    {
       "key": "cityadvisor.finance.bankrupt.fixTaxPart",
       "text": "提高所有税率（点数：{1}）：每月约 +{2}。同时每月削减 {3} 的开支，使资金在 {4} 个月内为正。然后重新开启被关闭的建筑。"
     },
@@ -2129,11 +2145,19 @@
       "text": "保持当前收支（每月 {1}）并且不要花钱：资金约在 {2} 个月后为正。然后重新开启被关闭的建筑。"
     },
     {
+      "key": "cityadvisor.finance.bankrupt.fixWait.one",
+      "text": "保持当前收支（每月 {1}）并且不要花钱：资金约在 {2} 个月后为正。然后重新开启被关闭的建筑。"
+    },
+    {
       "key": "cityadvisor.finance.negative.title",
       "text": "城市每月亏损 {0}"
     },
     {
       "key": "cityadvisor.finance.negative.cause",
+      "text": "算上自动贷款，资金大约可维持 {1} 个月。"
+    },
+    {
+      "key": "cityadvisor.finance.negative.cause.one",
       "text": "算上自动贷款，资金大约可维持 {1} 个月。"
     },
     {
@@ -2154,6 +2178,10 @@
     },
     {
       "key": "cityadvisor.finance.debt.fixRate",
+      "text": "在预算窗口中把偿债比例从 {3}% 提高到 {4}%：每月约多花 {5}。债务约在 {6} 个月后降到上限的一半以下。"
+    },
+    {
+      "key": "cityadvisor.finance.debt.fixRate.one",
       "text": "在预算窗口中把偿债比例从 {3}% 提高到 {4}%：每月约多花 {5}。债务约在 {6} 个月后降到上限的一半以下。"
     },
     {
@@ -2246,6 +2274,14 @@
     },
     {
       "key": "cityadvisor.city.verdict.urgent",
+      "text": "资金大约 {0} 个月后耗尽。请立即行动:打开 (?) 查看该怎么做。"
+    },
+    {
+      "key": "cityadvisor.city.verdict.urgent.zero",
+      "text": "资金不到 1 个月就会耗尽。请立即行动:打开 (?) 查看该怎么做。"
+    },
+    {
+      "key": "cityadvisor.city.verdict.urgent.one",
       "text": "资金大约 {0} 个月后耗尽。请立即行动:打开 (?) 查看该怎么做。"
     },
     {
@@ -2518,6 +2554,10 @@
     },
     {
       "key": "cityadvisor.coach.debt.months",
+      "text": "以每月{1}%计算，债务将在约{0}个月内达到GDP的50%。前提是经济保持不变且不再借新贷款。"
+    },
+    {
+      "key": "cityadvisor.coach.debt.months.one",
       "text": "以每月{1}%计算，债务将在约{0}个月内达到GDP的50%。前提是经济保持不变且不再借新贷款。"
     },
     {
@@ -2873,7 +2913,23 @@
       "text": "现金和自动贷款约可维持 {0} 个月。"
     },
     {
+      "key": "cityadvisor.money.monthsAfter.zero",
+      "text": "现金和自动贷款只能维持不到 1 个月。"
+    },
+    {
+      "key": "cityadvisor.money.monthsAfter.one",
+      "text": "现金和自动贷款约可维持 {0} 个月。"
+    },
+    {
       "key": "cityadvisor.money.first",
+      "text": "先管钱: 现金和贷款约可维持 {0} 个月。花钱的事可以等, 先做免费的步骤。"
+    },
+    {
+      "key": "cityadvisor.money.first.zero",
+      "text": "先管钱: 现金和贷款只能维持不到 1 个月。花钱的事可以等, 先做免费的步骤。"
+    },
+    {
+      "key": "cityadvisor.money.first.one",
       "text": "先管钱: 现金和贷款约可维持 {0} 个月。花钱的事可以等, 先做免费的步骤。"
     },
     {
@@ -2898,6 +2954,14 @@
     },
     {
       "key": "cityadvisor.coach.tax.months",
+      "text": "按这个收支, 现金和自动贷款约可维持 {0} 个月。"
+    },
+    {
+      "key": "cityadvisor.coach.tax.months.zero",
+      "text": "按这个收支, 现金和自动贷款只能维持不到 1 个月。"
+    },
+    {
+      "key": "cityadvisor.coach.tax.months.one",
       "text": "按这个收支, 现金和自动贷款约可维持 {0} 个月。"
     },
     {
@@ -3197,7 +3261,15 @@
       "text": "债务约在 {0} 个月后达到目标，而不是 {1} 个月。"
     },
     {
+      "key": "cityadvisor.coach.effect.debtSooner.one",
+      "text": "债务约在 {0} 个月后达到目标，而不是 {1} 个月。"
+    },
+    {
       "key": "cityadvisor.coach.effect.debtSoonerZero",
+      "text": "债务约在 {0} 个月后达到目标。设为0%时永远不会减少。"
+    },
+    {
+      "key": "cityadvisor.coach.effect.debtSoonerZero.one",
       "text": "债务约在 {0} 个月后达到目标。设为0%时永远不会减少。"
     },
     {
@@ -3458,6 +3530,10 @@
     },
     {
       "key": "cityadvisor.consequence.finance.negative",
+      "text": "约{1}个月后，现金和贷款将耗尽。之后游戏会关闭除电力、水和垃圾之外的所有服务。"
+    },
+    {
+      "key": "cityadvisor.consequence.finance.negative.one",
       "text": "约{1}个月后，现金和贷款将耗尽。之后游戏会关闭除电力、水和垃圾之外的所有服务。"
     },
     {

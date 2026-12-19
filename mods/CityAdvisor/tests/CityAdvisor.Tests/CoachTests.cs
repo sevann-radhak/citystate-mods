@@ -55,7 +55,7 @@ namespace CityAdvisor.Tests
             Assert.Equal(CoachKeys.TaxCost, steps[0].Key);
             Assert.Equal(13333.33f, ((MoneyArg)steps[0].Args[0]).Value, 1);
             Assert.Equal(8000f - 13333.33f, ((MoneyArg)steps[0].Args[1]).Value, 1);
-            Assert.Equal(CoachKeys.TaxMonths, steps[1].Key);   // The cut turns the balance negative: how long the cash lasts
+            Assert.Equal(CoachKeys.TaxMonths + MonthKeys.ZeroSuffix, steps[1].Key);   // The cut turns the balance negative: how long the cash lasts
             Assert.Equal(CoachKeys.TaxPoints, steps[2].Key);
             Assert.Equal(2, steps[2].Args[0]);
             Assert.Contains(steps, s => s.Key == CoachKeys.TaxDebtPay);

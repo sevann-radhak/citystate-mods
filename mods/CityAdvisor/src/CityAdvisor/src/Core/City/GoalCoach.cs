@@ -135,7 +135,7 @@ namespace CityAdvisor.src.Core.City
             {
                 // How long the cash and the automatic loan last with that balance.
                 int months = (int)Math.Floor(Math.Max(0.0, f.Balance + FinanceMath.Room(f)) / -(flow - loss));
-                steps.Add(Step(CoachKeys.TaxMonths, months));
+                steps.Add(Step(MonthKeys.Of(CoachKeys.TaxMonths, months), months));
             }
 
             if (flow > 0f && perPoint > 0f)
@@ -331,7 +331,8 @@ namespace CityAdvisor.src.Core.City
             if (rate > 0 && rate < 100 && f.DebtTotal > 0 && f.ModeledGdp > 0)
             {
                 double months = Math.Log(goal.Target / 100.0 * f.ModeledGdp / f.DebtTotal) / Math.Log(1.0 - (rate / 100.0));
-                steps.Add(Step(CoachKeys.DebtMonths, Math.Max(1, (int)Math.Ceiling(months)), rate));
+                int whole = Math.Max(1, (int)Math.Ceiling(months));
+                steps.Add(Step(MonthKeys.Of(CoachKeys.DebtMonths, whole), whole, rate));
             }
             DebtRateChange raise = MoneyPlans.RaiseDebtRate(f);
             if (raise != null)

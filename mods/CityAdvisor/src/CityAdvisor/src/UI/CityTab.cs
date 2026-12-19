@@ -158,7 +158,8 @@ namespace CityAdvisor.src.UI
             if (money != null && FinanceView.Verdict(money) == FinanceVerdict.Urgent)
             {
                 // Money first: what costs money can wait while the cash lasts 6 months or less.
-                Line(rows, width, ServicePanel.Amber("<b>" + host.Text.Get(TextKeys.MoneyFirst, FinanceMath.MonthsOfCash(money) ?? 0) + "</b>"));
+                int left = FinanceMath.MonthsOfCash(money) ?? 0;
+                Line(rows, width, ServicePanel.Amber("<b>" + host.Text.Get(MonthKeys.Of(TextKeys.MoneyFirst, left), left) + "</b>"));
                 cards = ProblemSections.MoneyLast(cards).ToList();
             }
             if (cards.Count == 0)
@@ -490,7 +491,7 @@ namespace CityAdvisor.src.UI
                     sprite = UiSprites.ArrowDown;
                     break;
                 default:
-                    sentence = host.Text.Get(TextKeys.CityVerdictUrgent, months);
+                    sentence = host.Text.Get(MonthKeys.Of(TextKeys.CityVerdictUrgent, months), months);
                     colour = Palette.InkRed;
                     sprite = UiSprites.ArrowDown;
                     break;

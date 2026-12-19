@@ -597,6 +597,10 @@
       "text": "{0}%/mes · llena en unos {1} meses"
     },
     {
+      "key": "cityadvisor.trend.rising.one",
+      "text": "{0}%/mes · llena en alrededor de {1} mes"
+    },
+    {
       "key": "cityadvisor.trend.risingNow",
       "text": "{0}%/mes · lleno ya"
     },
@@ -619,6 +623,10 @@
     {
       "key": "cityadvisor.card.fullIn",
       "text": "uno se llena en unos {0} meses"
+    },
+    {
+      "key": "cityadvisor.card.fullIn.one",
+      "text": "uno se llena en alrededor de {0} mes"
     },
     {
       "key": "cityadvisor.panel.monthlyCost",
@@ -679,6 +687,10 @@
     {
       "key": "cityadvisor.cause.fillingSoon",
       "text": "Llenos en unos {0} meses al ritmo actual."
+    },
+    {
+      "key": "cityadvisor.cause.fillingSoon.one",
+      "text": "Llenos en alrededor de {0} mes al ritmo actual."
     },
     {
       "key": "cityadvisor.fix.fillingSoon",
@@ -2117,6 +2129,10 @@
       "text": "Sube todos los impuestos (puntos: {1}): el balance pasa a unos {2}/mes y la caja es positiva en unos {3} meses. Después abre otra vez los edificios cerrados."
     },
     {
+      "key": "cityadvisor.finance.bankrupt.fixTax.one",
+      "text": "Sube todos los impuestos (puntos: {1}): el balance pasa a unos {2}/mes y la caja es positiva en alrededor de {3} mes. Después abre otra vez los edificios cerrados."
+    },
+    {
       "key": "cityadvisor.finance.bankrupt.fixTaxPart",
       "text": "Sube todos los impuestos (puntos: {1}): unos +{2}/mes. Baja también {3}/mes de costes, para tener caja positiva en {4} meses. Después abre otra vez los edificios cerrados."
     },
@@ -2125,12 +2141,20 @@
       "text": "Mantén este balance ({1}/mes) y no gastes: la caja es positiva en unos {2} meses. Después abre otra vez los edificios cerrados."
     },
     {
+      "key": "cityadvisor.finance.bankrupt.fixWait.one",
+      "text": "Mantén este balance ({1}/mes) y no gastes: la caja es positiva en alrededor de {2} mes. Después abre otra vez los edificios cerrados."
+    },
+    {
       "key": "cityadvisor.finance.negative.title",
       "text": "La ciudad pierde {0} al mes"
     },
     {
       "key": "cityadvisor.finance.negative.cause",
       "text": "Caja para unos {1} meses, con el préstamo automático."
+    },
+    {
+      "key": "cityadvisor.finance.negative.cause.one",
+      "text": "Caja para alrededor de {1} mes, con el préstamo automático."
     },
     {
       "key": "cityadvisor.finance.negative.fix",
@@ -2151,6 +2175,10 @@
     {
       "key": "cityadvisor.finance.debt.fixRate",
       "text": "En la ventana Presupuesto, sube el pago de deuda del {3}% al {4}%: cuesta unos {5}/mes más. La deuda baja de la mitad de su límite en unos {6} meses."
+    },
+    {
+      "key": "cityadvisor.finance.debt.fixRate.one",
+      "text": "En la ventana Presupuesto, sube el pago de deuda del {3}% al {4}%: cuesta unos {5}/mes más. La deuda baja de la mitad de su límite en alrededor de {6} mes."
     },
     {
       "key": "cityadvisor.plan.price",
@@ -2243,6 +2271,14 @@
     {
       "key": "cityadvisor.city.verdict.urgent",
       "text": "El dinero se acaba en unos {0} meses. Actúa ya: abre la (?) para ver qué hacer."
+    },
+    {
+      "key": "cityadvisor.city.verdict.urgent.zero",
+      "text": "El dinero se acaba en menos de 1 mes. Actúa ya: abre la (?) para ver qué hacer."
+    },
+    {
+      "key": "cityadvisor.city.verdict.urgent.one",
+      "text": "El dinero se acaba en alrededor de {0} mes. Actúa ya: abre la (?) para ver qué hacer."
     },
     {
       "key": "cityadvisor.city.taxCover",
@@ -2515,6 +2551,10 @@
     {
       "key": "cityadvisor.coach.debt.months",
       "text": "Al {1}% al mes, la deuda llega al 50% del PIB en unos {0} meses. Vale si la economía no cambia y no pides más préstamos."
+    },
+    {
+      "key": "cityadvisor.coach.debt.months.one",
+      "text": "Al {1}% al mes, la deuda llega al 50% del PIB en alrededor de {0} mes. Vale si la economía no cambia y no pides más préstamos."
     },
     {
       "key": "cityadvisor.coach.debt.rate",
@@ -2869,8 +2909,24 @@
       "text": "La caja y el préstamo automático duran unos {0} meses."
     },
     {
+      "key": "cityadvisor.money.monthsAfter.zero",
+      "text": "La caja y el préstamo automático duran menos de 1 mes."
+    },
+    {
+      "key": "cityadvisor.money.monthsAfter.one",
+      "text": "La caja y el préstamo automático duran alrededor de {0} mes."
+    },
+    {
       "key": "cityadvisor.money.first",
       "text": "Primero el dinero: la caja y el préstamo duran unos {0} meses. Lo que cuesta dinero puede esperar: empieza por los pasos gratis."
+    },
+    {
+      "key": "cityadvisor.money.first.zero",
+      "text": "Primero el dinero: la caja y el préstamo duran menos de 1 mes. Lo que cuesta dinero puede esperar: empieza por los pasos gratis."
+    },
+    {
+      "key": "cityadvisor.money.first.one",
+      "text": "Primero el dinero: la caja y el préstamo duran alrededor de {0} mes. Lo que cuesta dinero puede esperar: empieza por los pasos gratis."
     },
     {
       "key": "cityadvisor.card.noMoney",
@@ -2895,6 +2951,14 @@
     {
       "key": "cityadvisor.coach.tax.months",
       "text": "Con ese balance, la caja y el préstamo automático duran unos {0} meses."
+    },
+    {
+      "key": "cityadvisor.coach.tax.months.zero",
+      "text": "Con ese balance, la caja y el préstamo automático duran menos de 1 mes."
+    },
+    {
+      "key": "cityadvisor.coach.tax.months.one",
+      "text": "Con ese balance, la caja y el préstamo automático duran alrededor de {0} mes."
     },
     {
       "key": "cityadvisor.coach.tax.debtPay",
@@ -3193,8 +3257,16 @@
       "text": "La deuda llega al objetivo en unos {0} meses, no en {1}."
     },
     {
+      "key": "cityadvisor.coach.effect.debtSooner.one",
+      "text": "La deuda llega al objetivo en alrededor de {0} mes, no en {1}."
+    },
+    {
       "key": "cityadvisor.coach.effect.debtSoonerZero",
       "text": "La deuda llega al objetivo en unos {0} meses. Al 0% no baja nunca."
+    },
+    {
+      "key": "cityadvisor.coach.effect.debtSoonerZero.one",
+      "text": "La deuda llega al objetivo en alrededor de {0} mes. Al 0% no baja nunca."
     },
     {
       "key": "cityadvisor.coach.do.hospital",
@@ -3455,6 +3527,10 @@
     {
       "key": "cityadvisor.consequence.finance.negative",
       "text": "En unos {1} meses se acaban la caja y el préstamo. Entonces el juego cierra todos los servicios menos energía, agua y residuos."
+    },
+    {
+      "key": "cityadvisor.consequence.finance.negative.one",
+      "text": "En alrededor de {1} mes se acaban la caja y el préstamo. Entonces el juego cierra todos los servicios menos energía, agua y residuos."
     },
     {
       "key": "cityadvisor.consequence.finance.debt",

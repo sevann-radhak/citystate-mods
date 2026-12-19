@@ -601,6 +601,10 @@
       "text": "{0}%/mies. · pełny za ok. {1} mies."
     },
     {
+      "key": "cityadvisor.trend.rising.one",
+      "text": "{0}%/mies. · pełny za ok. {1} mies."
+    },
+    {
       "key": "cityadvisor.trend.risingNow",
       "text": "{0}%/mies. · już pełny"
     },
@@ -622,6 +626,10 @@
     },
     {
       "key": "cityadvisor.card.fullIn",
+      "text": "pierwszy pełny za około {0} mies."
+    },
+    {
+      "key": "cityadvisor.card.fullIn.one",
       "text": "pierwszy pełny za około {0} mies."
     },
     {
@@ -682,6 +690,10 @@
     },
     {
       "key": "cityadvisor.cause.fillingSoon",
+      "text": "Pełny za ok. {0} mies. przy obecnym tempie."
+    },
+    {
+      "key": "cityadvisor.cause.fillingSoon.one",
       "text": "Pełny za ok. {0} mies. przy obecnym tempie."
     },
     {
@@ -2121,6 +2133,10 @@
       "text": "Podnieś wszystkie podatki (punkty: {1}): bilans wyniesie około {2}/mies., a gotówka będzie dodatnia za około {3} mies. Potem otwórz ponownie zamknięte budynki."
     },
     {
+      "key": "cityadvisor.finance.bankrupt.fixTax.one",
+      "text": "Podnieś wszystkie podatki (punkty: {1}): bilans wyniesie około {2}/mies., a gotówka będzie dodatnia za około {3} mies. Potem otwórz ponownie zamknięte budynki."
+    },
+    {
       "key": "cityadvisor.finance.bankrupt.fixTaxPart",
       "text": "Podnieś wszystkie podatki (punkty: {1}): około +{2}/mies. Obniż też koszty o {3}/mies., aby gotówka była dodatnia w ciągu {4} mies. Potem otwórz ponownie zamknięte budynki."
     },
@@ -2129,11 +2145,19 @@
       "text": "Utrzymaj ten bilans ({1}/mies.) i nie wydawaj: gotówka będzie dodatnia za około {2} mies. Potem otwórz ponownie zamknięte budynki."
     },
     {
+      "key": "cityadvisor.finance.bankrupt.fixWait.one",
+      "text": "Utrzymaj ten bilans ({1}/mies.) i nie wydawaj: gotówka będzie dodatnia za około {2} mies. Potem otwórz ponownie zamknięte budynki."
+    },
+    {
       "key": "cityadvisor.finance.negative.title",
       "text": "Miasto traci {0} miesięcznie"
     },
     {
       "key": "cityadvisor.finance.negative.cause",
+      "text": "Gotówki wystarczy na około {1} mies., wliczając automatyczną pożyczkę."
+    },
+    {
+      "key": "cityadvisor.finance.negative.cause.one",
       "text": "Gotówki wystarczy na około {1} mies., wliczając automatyczną pożyczkę."
     },
     {
@@ -2154,6 +2178,10 @@
     },
     {
       "key": "cityadvisor.finance.debt.fixRate",
+      "text": "W oknie Budżet podnieś spłatę długu z {3}% do {4}%: kosztuje to około {5}/mies. więcej. Dług spadnie poniżej połowy limitu za około {6} mies."
+    },
+    {
+      "key": "cityadvisor.finance.debt.fixRate.one",
       "text": "W oknie Budżet podnieś spłatę długu z {3}% do {4}%: kosztuje to około {5}/mies. więcej. Dług spadnie poniżej połowy limitu za około {6} mies."
     },
     {
@@ -2246,6 +2274,14 @@
     },
     {
       "key": "cityadvisor.city.verdict.urgent",
+      "text": "Pieniądze skończą się za około {0} mies. Działaj teraz: otwórz (?), aby zobaczyć, co robić."
+    },
+    {
+      "key": "cityadvisor.city.verdict.urgent.zero",
+      "text": "Pieniądze skończą się za mniej niż 1 miesiąc. Działaj teraz: otwórz (?), aby zobaczyć, co robić."
+    },
+    {
+      "key": "cityadvisor.city.verdict.urgent.one",
       "text": "Pieniądze skończą się za około {0} mies. Działaj teraz: otwórz (?), aby zobaczyć, co robić."
     },
     {
@@ -2518,6 +2554,10 @@
     },
     {
       "key": "cityadvisor.coach.debt.months",
+      "text": "Przy {1}% miesięcznie dług osiągnie 50% PKB za około {0} mies. To prawda, jeśli gospodarka pozostanie taka sama i nie weźmiesz nowych pożyczek."
+    },
+    {
+      "key": "cityadvisor.coach.debt.months.one",
       "text": "Przy {1}% miesięcznie dług osiągnie 50% PKB za około {0} mies. To prawda, jeśli gospodarka pozostanie taka sama i nie weźmiesz nowych pożyczek."
     },
     {
@@ -2873,8 +2913,24 @@
       "text": "Kasa i automatyczna pożyczka wystarczą na około {0} miesięcy."
     },
     {
+      "key": "cityadvisor.money.monthsAfter.zero",
+      "text": "Kasa i automatyczna pożyczka wystarczą na mniej niż 1 miesiąc."
+    },
+    {
+      "key": "cityadvisor.money.monthsAfter.one",
+      "text": "Kasa i automatyczna pożyczka wystarczą na około {0} miesiąc."
+    },
+    {
       "key": "cityadvisor.money.first",
       "text": "Najpierw pieniądze: kasa i pożyczka wystarczą na około {0} miesięcy. To, co kosztuje, może poczekać: zacznij od darmowych kroków."
+    },
+    {
+      "key": "cityadvisor.money.first.zero",
+      "text": "Najpierw pieniądze: kasa i pożyczka wystarczą na mniej niż 1 miesiąc. To, co kosztuje, może poczekać: zacznij od darmowych kroków."
+    },
+    {
+      "key": "cityadvisor.money.first.one",
+      "text": "Najpierw pieniądze: kasa i pożyczka wystarczą na około {0} miesiąc. To, co kosztuje, może poczekać: zacznij od darmowych kroków."
     },
     {
       "key": "cityadvisor.card.noMoney",
@@ -2899,6 +2955,14 @@
     {
       "key": "cityadvisor.coach.tax.months",
       "text": "Przy tym bilansie kasa i automatyczna pożyczka wystarczą na około {0} miesięcy."
+    },
+    {
+      "key": "cityadvisor.coach.tax.months.zero",
+      "text": "Przy tym bilansie kasa i automatyczna pożyczka wystarczą na mniej niż 1 miesiąc."
+    },
+    {
+      "key": "cityadvisor.coach.tax.months.one",
+      "text": "Przy tym bilansie kasa i automatyczna pożyczka wystarczą na około {0} miesiąc."
     },
     {
       "key": "cityadvisor.coach.tax.debtPay",
@@ -3197,7 +3261,15 @@
       "text": "Dług osiągnie cel za około {0} mies., a nie za {1}."
     },
     {
+      "key": "cityadvisor.coach.effect.debtSooner.one",
+      "text": "Dług osiągnie cel za około {0} mies., a nie za {1}."
+    },
+    {
       "key": "cityadvisor.coach.effect.debtSoonerZero",
+      "text": "Dług osiągnie cel za około {0} mies. Przy 0% nigdy nie maleje."
+    },
+    {
+      "key": "cityadvisor.coach.effect.debtSoonerZero.one",
       "text": "Dług osiągnie cel za około {0} mies. Przy 0% nigdy nie maleje."
     },
     {
@@ -3459,6 +3531,10 @@
     {
       "key": "cityadvisor.consequence.finance.negative",
       "text": "Za około {1} miesięcy skończą się gotówka i pożyczka. Wtedy gra zamyka wszystkie usługi oprócz energii, wody i odpadów."
+    },
+    {
+      "key": "cityadvisor.consequence.finance.negative.one",
+      "text": "Za około {1} miesiąc skończą się gotówka i pożyczka. Wtedy gra zamyka wszystkie usługi oprócz energii, wody i odpadów."
     },
     {
       "key": "cityadvisor.consequence.finance.debt",

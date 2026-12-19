@@ -1310,8 +1310,8 @@ namespace CityAdvisor.src.UI
             {
                 int months = FinanceMath.MonthsOfCash(host.Report.Overview.Finance) ?? 0;
                 RectTransform note = SGModUIResources.AddRow(listRows, 72);
-                float noteHeight = Measure(Amber(host.Text.Get(TextKeys.MoneyFirst, months)), RowWidth - 40f, 28);
-                _ = Para(note, Amber("<b>" + host.Text.Get(TextKeys.MoneyFirst, months) + "</b>"), 20f, 4f, RowWidth - 40f, 28, Mathf.Min(noteHeight, 64f));
+                float noteHeight = Measure(Amber(host.Text.Get(MonthKeys.Of(TextKeys.MoneyFirst, months), months)), RowWidth - 40f, 28);
+                _ = Para(note, Amber("<b>" + host.Text.Get(MonthKeys.Of(TextKeys.MoneyFirst, months), months) + "</b>"), 20f, 4f, RowWidth - 40f, 28, Mathf.Min(noteHeight, 64f));
                 city = ProblemSections.MoneyLast(city);
                 services = ProblemSections.MoneyLast(services);
             }

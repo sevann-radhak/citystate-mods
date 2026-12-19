@@ -266,6 +266,7 @@ namespace CityAdvisor.src.Core.Localization
         public const string CostLabel = Prefix + "cost.label";
         public const string CostValue = Prefix + "cost.value";
         public const string CardFullNow = Prefix + "card.fullNow";
+        public const string CauseFillingSoon = Prefix + "cause.fillingSoon";   // Also ProblemKeys.Cause(FillingSoon)
         public const string CardFullIn = Prefix + "card.fullIn";
         public const string PanelStaff = Prefix + "panel.staff";
         public const string PanelStaffVacant = Prefix + "panel.staffVacant";

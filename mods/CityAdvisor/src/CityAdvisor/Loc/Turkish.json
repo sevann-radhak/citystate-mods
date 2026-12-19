@@ -601,6 +601,10 @@
       "text": "{0}%/ay · yaklaşık {1} ayda dolar"
     },
     {
+      "key": "cityadvisor.trend.rising.one",
+      "text": "{0}%/ay · yaklaşık {1} ayda dolar"
+    },
+    {
       "key": "cityadvisor.trend.risingNow",
       "text": "{0}%/ay · şimdi dolu"
     },
@@ -622,6 +626,10 @@
     },
     {
       "key": "cityadvisor.card.fullIn",
+      "text": "ilki yaklaşık {0} ayda dolar"
+    },
+    {
+      "key": "cityadvisor.card.fullIn.one",
       "text": "ilki yaklaşık {0} ayda dolar"
     },
     {
@@ -682,6 +690,10 @@
     },
     {
       "key": "cityadvisor.cause.fillingSoon",
+      "text": "Bu hızla yaklaşık {0} ayda dolar."
+    },
+    {
+      "key": "cityadvisor.cause.fillingSoon.one",
       "text": "Bu hızla yaklaşık {0} ayda dolar."
     },
     {
@@ -2121,6 +2133,10 @@
       "text": "Tüm vergileri artır (puan: {1}): bakiye ayda yaklaşık {2} olur ve kasa yaklaşık {3} ayda pozitife döner. Sonra kapalı binaları yeniden aç."
     },
     {
+      "key": "cityadvisor.finance.bankrupt.fixTax.one",
+      "text": "Tüm vergileri artır (puan: {1}): bakiye ayda yaklaşık {2} olur ve kasa yaklaşık {3} ayda pozitife döner. Sonra kapalı binaları yeniden aç."
+    },
+    {
       "key": "cityadvisor.finance.bankrupt.fixTaxPart",
       "text": "Tüm vergileri artır (puan: {1}): ayda yaklaşık +{2}. Kasanın {4} ayda pozitife dönmesi için giderleri de ayda {3} azalt. Sonra kapalı binaları yeniden aç."
     },
@@ -2129,11 +2145,19 @@
       "text": "Bu bakiyeyi ({1}/ay) koru ve harcama yapma: kasa yaklaşık {2} ayda pozitife döner. Sonra kapalı binaları yeniden aç."
     },
     {
+      "key": "cityadvisor.finance.bankrupt.fixWait.one",
+      "text": "Bu bakiyeyi ({1}/ay) koru ve harcama yapma: kasa yaklaşık {2} ayda pozitife döner. Sonra kapalı binaları yeniden aç."
+    },
+    {
       "key": "cityadvisor.finance.negative.title",
       "text": "Şehir ayda {0} kaybediyor"
     },
     {
       "key": "cityadvisor.finance.negative.cause",
+      "text": "Otomatik krediyle birlikte yaklaşık {1} ay yetecek kasa."
+    },
+    {
+      "key": "cityadvisor.finance.negative.cause.one",
       "text": "Otomatik krediyle birlikte yaklaşık {1} ay yetecek kasa."
     },
     {
@@ -2154,6 +2178,10 @@
     },
     {
       "key": "cityadvisor.finance.debt.fixRate",
+      "text": "Bütçe penceresinde borç ödemesini %{3} değerinden %{4} değerine yükselt: ayda yaklaşık {5} daha fazla tutar. Borç yaklaşık {6} ayda sınırının yarısının altına iner."
+    },
+    {
+      "key": "cityadvisor.finance.debt.fixRate.one",
       "text": "Bütçe penceresinde borç ödemesini %{3} değerinden %{4} değerine yükselt: ayda yaklaşık {5} daha fazla tutar. Borç yaklaşık {6} ayda sınırının yarısının altına iner."
     },
     {
@@ -2246,6 +2274,14 @@
     },
     {
       "key": "cityadvisor.city.verdict.urgent",
+      "text": "Para yaklaşık {0} ay içinde bitecek. Şimdi harekete geç: ne yapacağını görmek için (?) simgesini aç."
+    },
+    {
+      "key": "cityadvisor.city.verdict.urgent.zero",
+      "text": "Para 1 aydan kısa sürede bitecek. Şimdi harekete geç: ne yapacağını görmek için (?) simgesini aç."
+    },
+    {
+      "key": "cityadvisor.city.verdict.urgent.one",
       "text": "Para yaklaşık {0} ay içinde bitecek. Şimdi harekete geç: ne yapacağını görmek için (?) simgesini aç."
     },
     {
@@ -2518,6 +2554,10 @@
     },
     {
       "key": "cityadvisor.coach.debt.months",
+      "text": "Aylık %{1} ile borç yaklaşık {0} ayda GSYH'nin %50'sine ulaşır. Bu, ekonomi aynı kalırsa ve yeni kredi almazsan geçerlidir."
+    },
+    {
+      "key": "cityadvisor.coach.debt.months.one",
       "text": "Aylık %{1} ile borç yaklaşık {0} ayda GSYH'nin %50'sine ulaşır. Bu, ekonomi aynı kalırsa ve yeni kredi almazsan geçerlidir."
     },
     {
@@ -2873,7 +2913,23 @@
       "text": "Kasa ve otomatik kredi yaklaşık {0} ay yeter."
     },
     {
+      "key": "cityadvisor.money.monthsAfter.zero",
+      "text": "Kasa ve otomatik kredi 1 aydan az yeter."
+    },
+    {
+      "key": "cityadvisor.money.monthsAfter.one",
+      "text": "Kasa ve otomatik kredi yaklaşık {0} ay yeter."
+    },
+    {
       "key": "cityadvisor.money.first",
+      "text": "Önce para: kasa ve kredi yaklaşık {0} ay yeter. Para tutan şeyler bekleyebilir: ücretsiz adımlarla başla."
+    },
+    {
+      "key": "cityadvisor.money.first.zero",
+      "text": "Önce para: kasa ve kredi 1 aydan az yeter. Para tutan şeyler bekleyebilir: ücretsiz adımlarla başla."
+    },
+    {
+      "key": "cityadvisor.money.first.one",
       "text": "Önce para: kasa ve kredi yaklaşık {0} ay yeter. Para tutan şeyler bekleyebilir: ücretsiz adımlarla başla."
     },
     {
@@ -2898,6 +2954,14 @@
     },
     {
       "key": "cityadvisor.coach.tax.months",
+      "text": "Bu bakiyeyle kasa ve otomatik kredi yaklaşık {0} ay yeter."
+    },
+    {
+      "key": "cityadvisor.coach.tax.months.zero",
+      "text": "Bu bakiyeyle kasa ve otomatik kredi 1 aydan az yeter."
+    },
+    {
+      "key": "cityadvisor.coach.tax.months.one",
       "text": "Bu bakiyeyle kasa ve otomatik kredi yaklaşık {0} ay yeter."
     },
     {
@@ -3197,7 +3261,15 @@
       "text": "Borç hedefe {1} ay yerine yaklaşık {0} ayda ulaşır."
     },
     {
+      "key": "cityadvisor.coach.effect.debtSooner.one",
+      "text": "Borç hedefe {1} ay yerine yaklaşık {0} ayda ulaşır."
+    },
+    {
       "key": "cityadvisor.coach.effect.debtSoonerZero",
+      "text": "Borç hedefe yaklaşık {0} ayda ulaşır. %0'da hiç azalmaz."
+    },
+    {
+      "key": "cityadvisor.coach.effect.debtSoonerZero.one",
       "text": "Borç hedefe yaklaşık {0} ayda ulaşır. %0'da hiç azalmaz."
     },
     {
@@ -3458,6 +3530,10 @@
     },
     {
       "key": "cityadvisor.consequence.finance.negative",
+      "text": "Yaklaşık {1} ayda kasa ve kredi biter. Sonra oyun, elektrik, su ve atık dışındaki tüm hizmetleri kapatır."
+    },
+    {
+      "key": "cityadvisor.consequence.finance.negative.one",
       "text": "Yaklaşık {1} ayda kasa ve kredi biter. Sonra oyun, elektrik, su ve atık dışındaki tüm hizmetleri kapatır."
     },
     {

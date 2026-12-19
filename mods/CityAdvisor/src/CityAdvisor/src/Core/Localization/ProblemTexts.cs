@@ -76,7 +76,12 @@ namespace CityAdvisor.src.Core.Localization
                 return string.Empty;
             }
 
-            string cause = text.Get(diagnosis.CauseKey ?? ProblemKeys.Cause(diagnosis.Problem), diagnosis.Args.ToArray());
+            string key = diagnosis.CauseKey ?? ProblemKeys.Cause(diagnosis.Problem);
+            if (diagnosis.Args.Count > 0 && diagnosis.Args[0] is int months)
+            {
+                key = MonthKeys.Of(key, months);   // Only the text of a building that fills soon has a form for 1 month
+            }
+            string cause = text.Get(key, diagnosis.Args.ToArray());
             // A full depot: the buses that the other depots still have free (third number, set by the analyzer).
             if (diagnosis.Problem == ProblemId.DepotFull && diagnosis.Args.Count > 2 && diagnosis.Args[2] is int free && free > 0)
             {

@@ -601,6 +601,10 @@
       "text": "{0}%/mese · piena tra circa {1} mesi"
     },
     {
+      "key": "cityadvisor.trend.rising.one",
+      "text": "{0}%/mese · piena tra circa {1} mese"
+    },
+    {
       "key": "cityadvisor.trend.risingNow",
       "text": "{0}%/mese · piena ora"
     },
@@ -623,6 +627,10 @@
     {
       "key": "cityadvisor.card.fullIn",
       "text": "il primo pieno in circa {0} mesi"
+    },
+    {
+      "key": "cityadvisor.card.fullIn.one",
+      "text": "il primo pieno in circa {0} mese"
     },
     {
       "key": "cityadvisor.panel.monthlyCost",
@@ -683,6 +691,10 @@
     {
       "key": "cityadvisor.cause.fillingSoon",
       "text": "Pieno in circa {0} mesi a questo ritmo."
+    },
+    {
+      "key": "cityadvisor.cause.fillingSoon.one",
+      "text": "Pieno in circa {0} mese a questo ritmo."
     },
     {
       "key": "cityadvisor.fix.fillingSoon",
@@ -2121,6 +2133,10 @@
       "text": "Alza tutte le tasse (punti: {1}): il bilancio passa a circa {2}/mese e la cassa è positiva in circa {3} mesi. Poi riapri gli edifici chiusi."
     },
     {
+      "key": "cityadvisor.finance.bankrupt.fixTax.one",
+      "text": "Alza tutte le tasse (punti: {1}): il bilancio passa a circa {2}/mese e la cassa è positiva in circa {3} mese. Poi riapri gli edifici chiusi."
+    },
+    {
       "key": "cityadvisor.finance.bankrupt.fixTaxPart",
       "text": "Alza tutte le tasse (punti: {1}): circa +{2}/mese. Riduci anche i costi di {3}/mese, per avere la cassa positiva in {4} mesi. Poi riapri gli edifici chiusi."
     },
@@ -2129,12 +2145,20 @@
       "text": "Mantieni questo bilancio ({1}/mese) e non spendere: la cassa è positiva in circa {2} mesi. Poi riapri gli edifici chiusi."
     },
     {
+      "key": "cityadvisor.finance.bankrupt.fixWait.one",
+      "text": "Mantieni questo bilancio ({1}/mese) e non spendere: la cassa è positiva in circa {2} mese. Poi riapri gli edifici chiusi."
+    },
+    {
       "key": "cityadvisor.finance.negative.title",
       "text": "La città perde {0} al mese"
     },
     {
       "key": "cityadvisor.finance.negative.cause",
       "text": "Cassa per circa {1} mesi, con il prestito automatico."
+    },
+    {
+      "key": "cityadvisor.finance.negative.cause.one",
+      "text": "Cassa per circa {1} mese, con il prestito automatico."
     },
     {
       "key": "cityadvisor.finance.negative.fix",
@@ -2155,6 +2179,10 @@
     {
       "key": "cityadvisor.finance.debt.fixRate",
       "text": "Nella finestra Bilancio, alza il pagamento del debito dal {3}% al {4}%: costa circa {5}/mese in più. Il debito scende sotto la metà del suo limite in circa {6} mesi."
+    },
+    {
+      "key": "cityadvisor.finance.debt.fixRate.one",
+      "text": "Nella finestra Bilancio, alza il pagamento del debito dal {3}% al {4}%: costa circa {5}/mese in più. Il debito scende sotto la metà del suo limite in circa {6} mese."
     },
     {
       "key": "cityadvisor.plan.price",
@@ -2247,6 +2275,14 @@
     {
       "key": "cityadvisor.city.verdict.urgent",
       "text": "I soldi finiscono tra circa {0} mesi. Agisci ora: apri il (?) per vedere cosa fare."
+    },
+    {
+      "key": "cityadvisor.city.verdict.urgent.zero",
+      "text": "I soldi finiscono tra meno di 1 mese. Agisci ora: apri il (?) per vedere cosa fare."
+    },
+    {
+      "key": "cityadvisor.city.verdict.urgent.one",
+      "text": "I soldi finiscono tra circa {0} mese. Agisci ora: apri il (?) per vedere cosa fare."
     },
     {
       "key": "cityadvisor.city.taxCover",
@@ -2519,6 +2555,10 @@
     {
       "key": "cityadvisor.coach.debt.months",
       "text": "All'{1}% al mese, il debito arriva al 50% del PIL in circa {0} mesi. Vale se l'economia resta com'è e non fai nuovi prestiti."
+    },
+    {
+      "key": "cityadvisor.coach.debt.months.one",
+      "text": "All'{1}% al mese, il debito arriva al 50% del PIL in circa {0} mese. Vale se l'economia resta com'è e non fai nuovi prestiti."
     },
     {
       "key": "cityadvisor.coach.debt.rate",
@@ -2873,8 +2913,24 @@
       "text": "La cassa e il prestito automatico durano circa {0} mesi."
     },
     {
+      "key": "cityadvisor.money.monthsAfter.zero",
+      "text": "La cassa e il prestito automatico durano meno di 1 mese."
+    },
+    {
+      "key": "cityadvisor.money.monthsAfter.one",
+      "text": "La cassa e il prestito automatico durano circa {0} mese."
+    },
+    {
       "key": "cityadvisor.money.first",
       "text": "Prima i soldi: la cassa e il prestito durano circa {0} mesi. Ciò che costa può aspettare: inizia dai passi gratuiti."
+    },
+    {
+      "key": "cityadvisor.money.first.zero",
+      "text": "Prima i soldi: la cassa e il prestito durano meno di 1 mese. Ciò che costa può aspettare: inizia dai passi gratuiti."
+    },
+    {
+      "key": "cityadvisor.money.first.one",
+      "text": "Prima i soldi: la cassa e il prestito durano circa {0} mese. Ciò che costa può aspettare: inizia dai passi gratuiti."
     },
     {
       "key": "cityadvisor.card.noMoney",
@@ -2899,6 +2955,14 @@
     {
       "key": "cityadvisor.coach.tax.months",
       "text": "Con quel bilancio, la cassa e il prestito automatico durano circa {0} mesi."
+    },
+    {
+      "key": "cityadvisor.coach.tax.months.zero",
+      "text": "Con quel bilancio, la cassa e il prestito automatico durano meno di 1 mese."
+    },
+    {
+      "key": "cityadvisor.coach.tax.months.one",
+      "text": "Con quel bilancio, la cassa e il prestito automatico durano circa {0} mese."
     },
     {
       "key": "cityadvisor.coach.tax.debtPay",
@@ -3197,8 +3261,16 @@
       "text": "Il debito raggiunge l'obiettivo in circa {0} mesi, non in {1}."
     },
     {
+      "key": "cityadvisor.coach.effect.debtSooner.one",
+      "text": "Il debito raggiunge l'obiettivo in circa {0} mese, non in {1}."
+    },
+    {
       "key": "cityadvisor.coach.effect.debtSoonerZero",
       "text": "Il debito raggiunge l'obiettivo in circa {0} mesi. Allo 0% non scende mai."
+    },
+    {
+      "key": "cityadvisor.coach.effect.debtSoonerZero.one",
+      "text": "Il debito raggiunge l'obiettivo in circa {0} mese. Allo 0% non scende mai."
     },
     {
       "key": "cityadvisor.coach.do.hospital",
@@ -3459,6 +3531,10 @@
     {
       "key": "cityadvisor.consequence.finance.negative",
       "text": "Tra circa {1} mesi cassa e prestito finiscono. Poi il gioco chiude tutti i servizi tranne energia, acqua e rifiuti."
+    },
+    {
+      "key": "cityadvisor.consequence.finance.negative.one",
+      "text": "Tra circa {1} mese cassa e prestito finiscono. Poi il gioco chiude tutti i servizi tranne energia, acqua e rifiuti."
     },
     {
       "key": "cityadvisor.consequence.finance.debt",

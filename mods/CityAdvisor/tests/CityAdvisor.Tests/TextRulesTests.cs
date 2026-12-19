@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
+using CityAdvisor.src.Core.Localization;
 using Xunit;
 
 namespace CityAdvisor.Tests
@@ -83,7 +84,7 @@ namespace CityAdvisor.Tests
         /// <summary>T6: words and units that the game or the code uses, not the player.</summary>
         private static readonly string[] InternalWords = { " 400 s", "pasada", "update", "pass " };
 
-        private static IEnumerable<string> FullKeys() => ChangedKeys.Concat(AuditKeys).Distinct().Select(k => "cityadvisor." + k);
+        private static IEnumerable<string> FullKeys() => ChangedKeys.Concat(AuditKeys).Distinct().Select(k => "cityadvisor." + k).Concat(MonthKeys.Keys);
 
         [Fact]
         public void TheChangedKeysExistInEnglishAndSpanish()

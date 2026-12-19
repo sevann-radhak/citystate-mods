@@ -35,12 +35,12 @@ namespace CityAdvisor.src.Core.Advising
                 Severity severity = months < FinanceMath.WarningMonths ? Severity.Warning : Severity.Watch;
                 (string fix, object[] numbers) = NegativeFix(f);
                 // G-13: with less than a month of cash the text says so, and the cause is not "0 months".
-                string causeKey = months == 0 ? TextKeys.FinanceNegativeCauseNow : TextKeys.FinanceNegativeCause;
+                string causeKey = months == 0 ? TextKeys.FinanceNegativeCauseNow : MonthKeys.Of(TextKeys.FinanceNegativeCause, months);
                 result.Add(Card("negative", severity, Impact.Economy, TextKeys.FinanceNegativeTitle,
                     causeKey, fix, new object[] { new MoneyArg((float)-f.MonthlyCashFlow), months,
                     new MoneyArg((float)f.DebtPayment), new MoneyArg((float)f.DebtInterest) }.Concat(numbers).ToArray()) with
                 {
-                    ConsequenceKey = months == 0 ? TextKeys.ConsequenceFinanceNegativeNow : TextKeys.ConsequenceFinanceNegative,
+                    ConsequenceKey = months == 0 ? TextKeys.ConsequenceFinanceNegativeNow : MonthKeys.Of(TextKeys.ConsequenceFinanceNegative, months),
                     NoteKey = TextKeys.FinanceNegativeNote,   // practice 3: stop in time
                 });
             }
@@ -48,13 +48,10 @@ namespace CityAdvisor.src.Core.Advising
             if (FinanceMath.IsHighDebt(f))
             {
                 DebtRateChange raise = MoneyPlans.RaiseDebtRate(f);
-                object[] numbers = raise == null ? Array.Empty<object>() : new object[]
-                {
-                    raise.From, raise.To, new MoneyArg((float)raise.Monthly),
-                    MoneyPlans.MonthsToShare(FinanceMath.HighDebtShare * f.DebtLimit / f.DebtTotal, raise.To) ?? 0,
-                };
+                int toHalf = raise == null ? 0 : MoneyPlans.MonthsToShare(FinanceMath.HighDebtShare * f.DebtLimit / f.DebtTotal, raise.To) ?? 0;
+                object[] numbers = raise == null ? Array.Empty<object>() : new object[] { raise.From, raise.To, new MoneyArg((float)raise.Monthly), toHalf };
                 result.Add(Card("debt", Severity.Warning, Impact.Economy, TextKeys.FinanceDebtTitle, TextKeys.FinanceDebtCause,
-                    raise == null ? TextKeys.FinanceDebtFix : TextKeys.FinanceDebtFixRate, new object[] { Rounding.Whole((float)(f.DebtTotal / f.DebtLimit * 100.0)),
+                    raise == null ? TextKeys.FinanceDebtFix : MonthKeys.Of(TextKeys.FinanceDebtFixRate, toHalf), new object[] { Rounding.Whole((float)(f.DebtTotal / f.DebtLimit * 100.0)),
                     new MoneyArg((float)f.DebtTotal), new MoneyArg((float)f.DebtLimit) }.Concat(numbers).ToArray()) with { ConsequenceKey = TextKeys.ConsequenceFinanceDebt });
             }
 
@@ -103,7 +100,8 @@ namespace CityAdvisor.src.Core.Advising
             double need = (hole / MoneyPlans.RecoveryMonths) - f.MonthlyCashFlow;
             if (need <= 0.0 && f.MonthlyCashFlow > 0.0)
             {
-                return (TextKeys.FinanceBankruptFixWait, new object[] { new MoneyArg((float)f.MonthlyCashFlow), MonthsFor(hole, f.MonthlyCashFlow) });
+                int wait = MonthsFor(hole, f.MonthlyCashFlow);
+                return (MonthKeys.Of(TextKeys.FinanceBankruptFixWait, wait), new object[] { new MoneyArg((float)f.MonthlyCashFlow), wait });
             }
 
             TaxRaise raise = MoneyPlans.RaiseFor(f, need);
@@ -115,7 +113,7 @@ namespace CityAdvisor.src.Core.Advising
             double after = f.MonthlyCashFlow + raise.Gain;
             return raise.Missing > 0.0
                 ? (TextKeys.FinanceBankruptFixTaxPart, new object[] { raise.Points, new MoneyArg((float)raise.Gain), new MoneyArg((float)raise.Missing), MoneyPlans.RecoveryMonths })
-                : (TextKeys.FinanceBankruptFixTax, new object[] { raise.Points, new MoneyArg((float)after), MonthsFor(hole, after) });
+                : (MonthKeys.Of(TextKeys.FinanceBankruptFixTax, MonthsFor(hole, after)), new object[] { raise.Points, new MoneyArg((float)after), MonthsFor(hole, after) });
         }
 
         private static int MonthsFor(double hole, double flow) => flow <= 0.0 ? MoneyPlans.RecoveryMonths : Math.Max(1, (int)Math.Ceiling(hole / flow));

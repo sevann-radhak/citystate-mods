@@ -601,6 +601,10 @@
       "text": "{0}%/月 · 約{1}か月で満員"
     },
     {
+      "key": "cityadvisor.trend.rising.one",
+      "text": "{0}%/月 · 約{1}か月で満員"
+    },
+    {
       "key": "cityadvisor.trend.risingNow",
       "text": "{0}%/月 · 満員"
     },
@@ -622,6 +626,10 @@
     },
     {
       "key": "cityadvisor.card.fullIn",
+      "text": "最初の満杯まで約{0}か月"
+    },
+    {
+      "key": "cityadvisor.card.fullIn.one",
       "text": "最初の満杯まで約{0}か月"
     },
     {
@@ -682,6 +690,10 @@
     },
     {
       "key": "cityadvisor.cause.fillingSoon",
+      "text": "このペースだと約{0}か月で満員になります。"
+    },
+    {
+      "key": "cityadvisor.cause.fillingSoon.one",
       "text": "このペースだと約{0}か月で満員になります。"
     },
     {
@@ -2121,6 +2133,10 @@
       "text": "すべての税を上げてください (ポイント: {1})。収支は月に約 {2} になり、資金は約 {3} か月でプラスになります。その後、閉鎖された建物をもう一度開いてください。"
     },
     {
+      "key": "cityadvisor.finance.bankrupt.fixTax.one",
+      "text": "すべての税を上げてください (ポイント: {1})。収支は月に約 {2} になり、資金は約 {3} か月でプラスになります。その後、閉鎖された建物をもう一度開いてください。"
+    },
+    {
       "key": "cityadvisor.finance.bankrupt.fixTaxPart",
       "text": "すべての税を上げてください (ポイント: {1})。月に約 +{2} です。{4} か月で資金をプラスにするには、費用も月に {3} 減らしてください。その後、閉鎖された建物をもう一度開いてください。"
     },
@@ -2129,11 +2145,19 @@
       "text": "この収支 (月 {1}) を保ち、支出しないでください。資金は約 {2} か月でプラスになります。その後、閉鎖された建物をもう一度開いてください。"
     },
     {
+      "key": "cityadvisor.finance.bankrupt.fixWait.one",
+      "text": "この収支 (月 {1}) を保ち、支出しないでください。資金は約 {2} か月でプラスになります。その後、閉鎖された建物をもう一度開いてください。"
+    },
+    {
       "key": "cityadvisor.finance.negative.title",
       "text": "都市は月に {0} の赤字です"
     },
     {
       "key": "cityadvisor.finance.negative.cause",
+      "text": "自動ローンを含めて約 {1} か月分の資金があります。"
+    },
+    {
+      "key": "cityadvisor.finance.negative.cause.one",
       "text": "自動ローンを含めて約 {1} か月分の資金があります。"
     },
     {
@@ -2154,6 +2178,10 @@
     },
     {
       "key": "cityadvisor.finance.debt.fixRate",
+      "text": "予算ウィンドウで、債務の返済を {3}% から {4}% に上げてください。費用は月に約 {5} 増えます。債務は約 {6} か月で上限の半分を下回ります。"
+    },
+    {
+      "key": "cityadvisor.finance.debt.fixRate.one",
       "text": "予算ウィンドウで、債務の返済を {3}% から {4}% に上げてください。費用は月に約 {5} 増えます。債務は約 {6} か月で上限の半分を下回ります。"
     },
     {
@@ -2246,6 +2274,14 @@
     },
     {
       "key": "cityadvisor.city.verdict.urgent",
+      "text": "お金は約 {0} か月で尽きます。今すぐ対処してください: (?) を開いて対策を確認しましょう。"
+    },
+    {
+      "key": "cityadvisor.city.verdict.urgent.zero",
+      "text": "お金は 1 か月以内に尽きます。今すぐ対処してください: (?) を開いて対策を確認しましょう。"
+    },
+    {
+      "key": "cityadvisor.city.verdict.urgent.one",
       "text": "お金は約 {0} か月で尽きます。今すぐ対処してください: (?) を開いて対策を確認しましょう。"
     },
     {
@@ -2518,6 +2554,10 @@
     },
     {
       "key": "cityadvisor.coach.debt.months",
+      "text": "月{1}%の返済では、借金は約{0}か月でGDPの50%になります。これは経済が変わらず、新たな借入をしない場合に当てはまります。"
+    },
+    {
+      "key": "cityadvisor.coach.debt.months.one",
       "text": "月{1}%の返済では、借金は約{0}か月でGDPの50%になります。これは経済が変わらず、新たな借入をしない場合に当てはまります。"
     },
     {
@@ -2873,7 +2913,23 @@
       "text": "現金と自動ローンで約 {0} か月持ちます。"
     },
     {
+      "key": "cityadvisor.money.monthsAfter.zero",
+      "text": "現金と自動ローンで持つのは 1 か月未満です。"
+    },
+    {
+      "key": "cityadvisor.money.monthsAfter.one",
+      "text": "現金と自動ローンで約 {0} か月持ちます。"
+    },
+    {
       "key": "cityadvisor.money.first",
+      "text": "まずお金: 現金とローンで約 {0} か月持ちます。お金のかかることは後回しにして、無料の手順から始めましょう。"
+    },
+    {
+      "key": "cityadvisor.money.first.zero",
+      "text": "まずお金: 現金とローンで持つのは 1 か月未満です。お金のかかることは後回しにして、無料の手順から始めましょう。"
+    },
+    {
+      "key": "cityadvisor.money.first.one",
       "text": "まずお金: 現金とローンで約 {0} か月持ちます。お金のかかることは後回しにして、無料の手順から始めましょう。"
     },
     {
@@ -2898,6 +2954,14 @@
     },
     {
       "key": "cityadvisor.coach.tax.months",
+      "text": "その収支では、現金と自動ローンで約 {0} か月持ちます。"
+    },
+    {
+      "key": "cityadvisor.coach.tax.months.zero",
+      "text": "その収支では、現金と自動ローンで持つのは 1 か月未満です。"
+    },
+    {
+      "key": "cityadvisor.coach.tax.months.one",
       "text": "その収支では、現金と自動ローンで約 {0} か月持ちます。"
     },
     {
@@ -3197,7 +3261,15 @@
       "text": "債務は {1} か月ではなく約 {0} か月で目標に達します。"
     },
     {
+      "key": "cityadvisor.coach.effect.debtSooner.one",
+      "text": "債務は {1} か月ではなく約 {0} か月で目標に達します。"
+    },
+    {
       "key": "cityadvisor.coach.effect.debtSoonerZero",
+      "text": "債務は約 {0} か月で目標に達します。0%では減りません。"
+    },
+    {
+      "key": "cityadvisor.coach.effect.debtSoonerZero.one",
       "text": "債務は約 {0} か月で目標に達します。0%では減りません。"
     },
     {
@@ -3458,6 +3530,10 @@
     },
     {
       "key": "cityadvisor.consequence.finance.negative",
+      "text": "約{1}か月で現金と融資が尽きます。その後、ゲームは電力・水道・ごみ以外のすべてのサービスを停止します。"
+    },
+    {
+      "key": "cityadvisor.consequence.finance.negative.one",
       "text": "約{1}か月で現金と融資が尽きます。その後、ゲームは電力・水道・ごみ以外のすべてのサービスを停止します。"
     },
     {

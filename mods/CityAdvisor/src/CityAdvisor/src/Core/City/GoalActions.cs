@@ -282,7 +282,7 @@ namespace CityAdvisor.src.Core.City
                 int months = MoneyPlans.MonthsToShare(share, raise.To) ?? 0;
                 int? now = MoneyPlans.MonthsToShare(share, raise.From);
                 Add(list, new TextRef(CoachKeys.DoDebtRateUp, raise.From, raise.To),
-                    now.HasValue ? new TextRef(CoachKeys.EffectDebtSooner, months, now.Value) : new TextRef(CoachKeys.EffectDebtSoonerZero, months),
+                    now.HasValue ? new TextRef(MonthKeys.Of(CoachKeys.EffectDebtSooner, months), months, now.Value) : new TextRef(MonthKeys.Of(CoachKeys.EffectDebtSoonerZero, months), months),
                     new CoachCost(CoachCostKind.Monthly, raise.Monthly));
             }
         }

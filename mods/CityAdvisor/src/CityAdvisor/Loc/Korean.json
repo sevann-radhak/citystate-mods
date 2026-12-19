@@ -601,6 +601,10 @@
       "text": "{0}%/월 · 약 {1}개월 후 가득 참"
     },
     {
+      "key": "cityadvisor.trend.rising.one",
+      "text": "{0}%/월 · 약 {1}개월 후 가득 참"
+    },
+    {
       "key": "cityadvisor.trend.risingNow",
       "text": "{0}%/월 · 지금 가득 참"
     },
@@ -622,6 +626,10 @@
     },
     {
       "key": "cityadvisor.card.fullIn",
+      "text": "약 {0}개월 후 첫 만원"
+    },
+    {
+      "key": "cityadvisor.card.fullIn.one",
       "text": "약 {0}개월 후 첫 만원"
     },
     {
@@ -682,6 +690,10 @@
     },
     {
       "key": "cityadvisor.cause.fillingSoon",
+      "text": "이 속도면 약 {0}개월 후 가득 찹니다."
+    },
+    {
+      "key": "cityadvisor.cause.fillingSoon.one",
       "text": "이 속도면 약 {0}개월 후 가득 찹니다."
     },
     {
@@ -2121,6 +2133,10 @@
       "text": "모든 세금을 올리세요 (포인트: {1}). 수지는 월 약 {2}이(가) 되고 현금은 약 {3}개월 뒤 플러스가 됩니다. 그다음 닫힌 건물을 다시 여세요."
     },
     {
+      "key": "cityadvisor.finance.bankrupt.fixTax.one",
+      "text": "모든 세금을 올리세요 (포인트: {1}). 수지는 월 약 {2}이(가) 되고 현금은 약 {3}개월 뒤 플러스가 됩니다. 그다음 닫힌 건물을 다시 여세요."
+    },
+    {
       "key": "cityadvisor.finance.bankrupt.fixTaxPart",
       "text": "모든 세금을 올리세요 (포인트: {1}). 월 약 +{2}입니다. {4}개월 안에 현금이 플러스가 되도록 비용도 월 {3} 줄이세요. 그다음 닫힌 건물을 다시 여세요."
     },
@@ -2129,11 +2145,19 @@
       "text": "이 수지(월 {1})를 유지하고 지출하지 마세요. 현금은 약 {2}개월 뒤 플러스가 됩니다. 그다음 닫힌 건물을 다시 여세요."
     },
     {
+      "key": "cityadvisor.finance.bankrupt.fixWait.one",
+      "text": "이 수지(월 {1})를 유지하고 지출하지 마세요. 현금은 약 {2}개월 뒤 플러스가 됩니다. 그다음 닫힌 건물을 다시 여세요."
+    },
+    {
       "key": "cityadvisor.finance.negative.title",
       "text": "도시가 매달 {0}씩 잃고 있습니다"
     },
     {
       "key": "cityadvisor.finance.negative.cause",
+      "text": "자동 대출을 포함해 약 {1}개월 동안 버틸 수 있는 현금입니다."
+    },
+    {
+      "key": "cityadvisor.finance.negative.cause.one",
       "text": "자동 대출을 포함해 약 {1}개월 동안 버틸 수 있는 현금입니다."
     },
     {
@@ -2154,6 +2178,10 @@
     },
     {
       "key": "cityadvisor.finance.debt.fixRate",
+      "text": "예산 창에서 부채 상환을 {3}%에서 {4}%로 올리세요. 비용이 월 약 {5} 늘어납니다. 부채는 약 {6}개월 뒤 한도의 절반 아래로 내려갑니다."
+    },
+    {
+      "key": "cityadvisor.finance.debt.fixRate.one",
       "text": "예산 창에서 부채 상환을 {3}%에서 {4}%로 올리세요. 비용이 월 약 {5} 늘어납니다. 부채는 약 {6}개월 뒤 한도의 절반 아래로 내려갑니다."
     },
     {
@@ -2246,6 +2274,14 @@
     },
     {
       "key": "cityadvisor.city.verdict.urgent",
+      "text": "돈이 약 {0}개월 뒤에 바닥납니다. 지금 대처하세요: (?)를 열어 할 일을 확인하세요."
+    },
+    {
+      "key": "cityadvisor.city.verdict.urgent.zero",
+      "text": "돈이 1개월 안에 바닥납니다. 지금 대처하세요: (?)를 열어 할 일을 확인하세요."
+    },
+    {
+      "key": "cityadvisor.city.verdict.urgent.one",
       "text": "돈이 약 {0}개월 뒤에 바닥납니다. 지금 대처하세요: (?)를 열어 할 일을 확인하세요."
     },
     {
@@ -2518,6 +2554,10 @@
     },
     {
       "key": "cityadvisor.coach.debt.months",
+      "text": "월 {1}%로는 부채가 약 {0}개월 뒤 GDP의 50%에 이릅니다. 이는 경제가 그대로이고 새로운 대출을 받지 않을 때 해당합니다."
+    },
+    {
+      "key": "cityadvisor.coach.debt.months.one",
       "text": "월 {1}%로는 부채가 약 {0}개월 뒤 GDP의 50%에 이릅니다. 이는 경제가 그대로이고 새로운 대출을 받지 않을 때 해당합니다."
     },
     {
@@ -2873,7 +2913,23 @@
       "text": "현금과 자동 대출로 약 {0}개월 버팁니다."
     },
     {
+      "key": "cityadvisor.money.monthsAfter.zero",
+      "text": "현금과 자동 대출로 1개월도 못 버팁니다."
+    },
+    {
+      "key": "cityadvisor.money.monthsAfter.one",
+      "text": "현금과 자동 대출로 약 {0}개월 버팁니다."
+    },
+    {
       "key": "cityadvisor.money.first",
+      "text": "돈이 먼저: 현금과 대출로 약 {0}개월 버팁니다. 돈이 드는 일은 미루고 무료 단계부터 하세요."
+    },
+    {
+      "key": "cityadvisor.money.first.zero",
+      "text": "돈이 먼저: 현금과 대출로 1개월도 못 버팁니다. 돈이 드는 일은 미루고 무료 단계부터 하세요."
+    },
+    {
+      "key": "cityadvisor.money.first.one",
       "text": "돈이 먼저: 현금과 대출로 약 {0}개월 버팁니다. 돈이 드는 일은 미루고 무료 단계부터 하세요."
     },
     {
@@ -2898,6 +2954,14 @@
     },
     {
       "key": "cityadvisor.coach.tax.months",
+      "text": "그 수지로는 현금과 자동 대출로 약 {0}개월 버팁니다."
+    },
+    {
+      "key": "cityadvisor.coach.tax.months.zero",
+      "text": "그 수지로는 현금과 자동 대출로 1개월도 못 버팁니다."
+    },
+    {
+      "key": "cityadvisor.coach.tax.months.one",
       "text": "그 수지로는 현금과 자동 대출로 약 {0}개월 버팁니다."
     },
     {
@@ -3197,7 +3261,15 @@
       "text": "부채가 {1}개월이 아니라 약 {0}개월 뒤 목표에 도달합니다."
     },
     {
+      "key": "cityadvisor.coach.effect.debtSooner.one",
+      "text": "부채가 {1}개월이 아니라 약 {0}개월 뒤 목표에 도달합니다."
+    },
+    {
       "key": "cityadvisor.coach.effect.debtSoonerZero",
+      "text": "부채가 약 {0}개월 뒤 목표에 도달합니다. 0%에서는 전혀 줄지 않습니다."
+    },
+    {
+      "key": "cityadvisor.coach.effect.debtSoonerZero.one",
       "text": "부채가 약 {0}개월 뒤 목표에 도달합니다. 0%에서는 전혀 줄지 않습니다."
     },
     {
@@ -3458,6 +3530,10 @@
     },
     {
       "key": "cityadvisor.consequence.finance.negative",
+      "text": "약 {1}개월 후 현금과 대출이 바닥납니다. 그러면 게임은 전기, 수도, 쓰레기를 뺀 모든 서비스를 닫습니다."
+    },
+    {
+      "key": "cityadvisor.consequence.finance.negative.one",
       "text": "약 {1}개월 후 현금과 대출이 바닥납니다. 그러면 게임은 전기, 수도, 쓰레기를 뺀 모든 서비스를 닫습니다."
     },
     {

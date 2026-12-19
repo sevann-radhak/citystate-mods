@@ -601,6 +601,10 @@
       "text": "{0}%/mois · plein dans environ {1} mois"
     },
     {
+      "key": "cityadvisor.trend.rising.one",
+      "text": "{0}%/mois · plein dans environ {1} mois"
+    },
+    {
       "key": "cityadvisor.trend.risingNow",
       "text": "{0}%/mois · plein maintenant"
     },
@@ -622,6 +626,10 @@
     },
     {
       "key": "cityadvisor.card.fullIn",
+      "text": "premier plein dans environ {0} mois"
+    },
+    {
+      "key": "cityadvisor.card.fullIn.one",
       "text": "premier plein dans environ {0} mois"
     },
     {
@@ -682,6 +690,10 @@
     },
     {
       "key": "cityadvisor.cause.fillingSoon",
+      "text": "Plein dans environ {0} mois à ce rythme."
+    },
+    {
+      "key": "cityadvisor.cause.fillingSoon.one",
       "text": "Plein dans environ {0} mois à ce rythme."
     },
     {
@@ -2121,6 +2133,10 @@
       "text": "Augmentez tous les impôts (points : {1}) : le solde passe à environ {2}/mois et la trésorerie est positive dans environ {3} mois. Rouvrez ensuite les bâtiments fermés."
     },
     {
+      "key": "cityadvisor.finance.bankrupt.fixTax.one",
+      "text": "Augmentez tous les impôts (points : {1}) : le solde passe à environ {2}/mois et la trésorerie est positive dans environ {3} mois. Rouvrez ensuite les bâtiments fermés."
+    },
+    {
       "key": "cityadvisor.finance.bankrupt.fixTaxPart",
       "text": "Augmentez tous les impôts (points : {1}) : environ +{2}/mois. Réduisez aussi les coûts de {3}/mois, pour une trésorerie positive en {4} mois. Rouvrez ensuite les bâtiments fermés."
     },
@@ -2129,11 +2145,19 @@
       "text": "Gardez ce solde ({1}/mois) et ne dépensez pas : la trésorerie est positive dans environ {2} mois. Rouvrez ensuite les bâtiments fermés."
     },
     {
+      "key": "cityadvisor.finance.bankrupt.fixWait.one",
+      "text": "Gardez ce solde ({1}/mois) et ne dépensez pas : la trésorerie est positive dans environ {2} mois. Rouvrez ensuite les bâtiments fermés."
+    },
+    {
       "key": "cityadvisor.finance.negative.title",
       "text": "La ville perd {0} par mois"
     },
     {
       "key": "cityadvisor.finance.negative.cause",
+      "text": "Trésorerie pour environ {1} mois, avec le prêt automatique."
+    },
+    {
+      "key": "cityadvisor.finance.negative.cause.one",
       "text": "Trésorerie pour environ {1} mois, avec le prêt automatique."
     },
     {
@@ -2154,6 +2178,10 @@
     },
     {
       "key": "cityadvisor.finance.debt.fixRate",
+      "text": "Dans la fenêtre Budget, augmentez le remboursement de la dette de {3}% à {4}% : cela coûte environ {5}/mois de plus. La dette passe sous la moitié de sa limite dans environ {6} mois."
+    },
+    {
+      "key": "cityadvisor.finance.debt.fixRate.one",
       "text": "Dans la fenêtre Budget, augmentez le remboursement de la dette de {3}% à {4}% : cela coûte environ {5}/mois de plus. La dette passe sous la moitié de sa limite dans environ {6} mois."
     },
     {
@@ -2246,6 +2274,14 @@
     },
     {
       "key": "cityadvisor.city.verdict.urgent",
+      "text": "L'argent sera épuisé dans environ {0} mois. Agissez maintenant : ouvrez le (?) pour voir quoi faire."
+    },
+    {
+      "key": "cityadvisor.city.verdict.urgent.zero",
+      "text": "L'argent sera épuisé dans moins d'un mois. Agissez maintenant : ouvrez le (?) pour voir quoi faire."
+    },
+    {
+      "key": "cityadvisor.city.verdict.urgent.one",
       "text": "L'argent sera épuisé dans environ {0} mois. Agissez maintenant : ouvrez le (?) pour voir quoi faire."
     },
     {
@@ -2518,6 +2554,10 @@
     },
     {
       "key": "cityadvisor.coach.debt.months",
+      "text": "À {1}% par mois, la dette atteint 50% du PIB dans environ {0} mois. C'est vrai si l'économie reste la même et si vous ne prenez aucun nouvel emprunt."
+    },
+    {
+      "key": "cityadvisor.coach.debt.months.one",
       "text": "À {1}% par mois, la dette atteint 50% du PIB dans environ {0} mois. C'est vrai si l'économie reste la même et si vous ne prenez aucun nouvel emprunt."
     },
     {
@@ -2873,7 +2913,23 @@
       "text": "La caisse et le prêt automatique durent environ {0} mois."
     },
     {
+      "key": "cityadvisor.money.monthsAfter.zero",
+      "text": "La caisse et le prêt automatique durent moins d'un mois."
+    },
+    {
+      "key": "cityadvisor.money.monthsAfter.one",
+      "text": "La caisse et le prêt automatique durent environ {0} mois."
+    },
+    {
       "key": "cityadvisor.money.first",
+      "text": "L'argent d'abord : la caisse et le prêt durent environ {0} mois. Ce qui coûte de l'argent peut attendre : commencez par les étapes gratuites."
+    },
+    {
+      "key": "cityadvisor.money.first.zero",
+      "text": "L'argent d'abord : la caisse et le prêt durent moins d'un mois. Ce qui coûte de l'argent peut attendre : commencez par les étapes gratuites."
+    },
+    {
+      "key": "cityadvisor.money.first.one",
       "text": "L'argent d'abord : la caisse et le prêt durent environ {0} mois. Ce qui coûte de l'argent peut attendre : commencez par les étapes gratuites."
     },
     {
@@ -2898,6 +2954,14 @@
     },
     {
       "key": "cityadvisor.coach.tax.months",
+      "text": "Avec ce solde, la caisse et le prêt automatique durent environ {0} mois."
+    },
+    {
+      "key": "cityadvisor.coach.tax.months.zero",
+      "text": "Avec ce solde, la caisse et le prêt automatique durent moins d'un mois."
+    },
+    {
+      "key": "cityadvisor.coach.tax.months.one",
       "text": "Avec ce solde, la caisse et le prêt automatique durent environ {0} mois."
     },
     {
@@ -3197,7 +3261,15 @@
       "text": "La dette atteint l'objectif dans environ {0} mois, au lieu de {1}."
     },
     {
+      "key": "cityadvisor.coach.effect.debtSooner.one",
+      "text": "La dette atteint l'objectif dans environ {0} mois, au lieu de {1}."
+    },
+    {
       "key": "cityadvisor.coach.effect.debtSoonerZero",
+      "text": "La dette atteint l'objectif dans environ {0} mois. À 0%, elle ne baisse jamais."
+    },
+    {
+      "key": "cityadvisor.coach.effect.debtSoonerZero.one",
       "text": "La dette atteint l'objectif dans environ {0} mois. À 0%, elle ne baisse jamais."
     },
     {
@@ -3458,6 +3530,10 @@
     },
     {
       "key": "cityadvisor.consequence.finance.negative",
+      "text": "Dans environ {1} mois, la caisse et le prêt seront épuisés. Le jeu ferme alors tous les services, sauf l'énergie, l'eau et les déchets."
+    },
+    {
+      "key": "cityadvisor.consequence.finance.negative.one",
       "text": "Dans environ {1} mois, la caisse et le prêt seront épuisés. Le jeu ferme alors tous les services, sauf l'énergie, l'eau et les déchets."
     },
     {

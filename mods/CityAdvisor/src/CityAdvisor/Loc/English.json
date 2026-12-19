@@ -597,6 +597,10 @@
       "text": "{0}%/month · full in about {1} months"
     },
     {
+      "key": "cityadvisor.trend.rising.one",
+      "text": "{0}%/month · full in about {1} month"
+    },
+    {
       "key": "cityadvisor.trend.risingNow",
       "text": "{0}%/month · full now"
     },
@@ -619,6 +623,10 @@
     {
       "key": "cityadvisor.card.fullIn",
       "text": "first full in about {0} months"
+    },
+    {
+      "key": "cityadvisor.card.fullIn.one",
+      "text": "first full in about {0} month"
     },
     {
       "key": "cityadvisor.panel.monthlyCost",
@@ -679,6 +687,10 @@
     {
       "key": "cityadvisor.cause.fillingSoon",
       "text": "Full in about {0} months at this pace."
+    },
+    {
+      "key": "cityadvisor.cause.fillingSoon.one",
+      "text": "Full in about {0} month at this pace."
     },
     {
       "key": "cityadvisor.fix.fillingSoon",
@@ -2117,6 +2129,10 @@
       "text": "Raise all taxes (points: {1}): the balance goes to about {2}/month, and the cash is positive in about {3} months. Then open the closed buildings again."
     },
     {
+      "key": "cityadvisor.finance.bankrupt.fixTax.one",
+      "text": "Raise all taxes (points: {1}): the balance goes to about {2}/month, and the cash is positive in about {3} month. Then open the closed buildings again."
+    },
+    {
       "key": "cityadvisor.finance.bankrupt.fixTaxPart",
       "text": "Raise all taxes (points: {1}): about +{2}/month. Also cut {3}/month of costs, to have positive cash in {4} months. Then open the closed buildings again."
     },
@@ -2125,12 +2141,20 @@
       "text": "Keep this balance ({1}/month) and do not spend: the cash is positive in about {2} months. Then open the closed buildings again."
     },
     {
+      "key": "cityadvisor.finance.bankrupt.fixWait.one",
+      "text": "Keep this balance ({1}/month) and do not spend: the cash is positive in about {2} month. Then open the closed buildings again."
+    },
+    {
       "key": "cityadvisor.finance.negative.title",
       "text": "The city loses {0} a month"
     },
     {
       "key": "cityadvisor.finance.negative.cause",
       "text": "Cash for about {1} months, with the automatic loan."
+    },
+    {
+      "key": "cityadvisor.finance.negative.cause.one",
+      "text": "Cash for about {1} month, with the automatic loan."
     },
     {
       "key": "cityadvisor.finance.negative.fix",
@@ -2151,6 +2175,10 @@
     {
       "key": "cityadvisor.finance.debt.fixRate",
       "text": "In the Budget window, raise the debt payment from {3}% to {4}%: it costs about {5}/month more. The debt falls below half of its limit in about {6} months."
+    },
+    {
+      "key": "cityadvisor.finance.debt.fixRate.one",
+      "text": "In the Budget window, raise the debt payment from {3}% to {4}%: it costs about {5}/month more. The debt falls below half of its limit in about {6} month."
     },
     {
       "key": "cityadvisor.plan.price",
@@ -2243,6 +2271,14 @@
     {
       "key": "cityadvisor.city.verdict.urgent",
       "text": "The money runs out in about {0} months. Act now: open the (?) to see what to do."
+    },
+    {
+      "key": "cityadvisor.city.verdict.urgent.zero",
+      "text": "The money runs out in less than 1 month. Act now: open the (?) to see what to do."
+    },
+    {
+      "key": "cityadvisor.city.verdict.urgent.one",
+      "text": "The money runs out in about {0} month. Act now: open the (?) to see what to do."
     },
     {
       "key": "cityadvisor.city.taxCover",
@@ -2515,6 +2551,10 @@
     {
       "key": "cityadvisor.coach.debt.months",
       "text": "At {1}% per month, debt reaches 50% of the GDP in about {0} months. This is true if the economy stays the same and you take no new loans."
+    },
+    {
+      "key": "cityadvisor.coach.debt.months.one",
+      "text": "At {1}% per month, debt reaches 50% of the GDP in about {0} month. This is true if the economy stays the same and you take no new loans."
     },
     {
       "key": "cityadvisor.coach.debt.rate",
@@ -2869,8 +2909,24 @@
       "text": "Cash and automatic loan last about {0} months."
     },
     {
+      "key": "cityadvisor.money.monthsAfter.zero",
+      "text": "Cash and automatic loan last less than 1 month."
+    },
+    {
+      "key": "cityadvisor.money.monthsAfter.one",
+      "text": "Cash and automatic loan last about {0} month."
+    },
+    {
       "key": "cityadvisor.money.first",
       "text": "Money first: cash and loan last about {0} months. What costs money can wait: start with the free steps."
+    },
+    {
+      "key": "cityadvisor.money.first.zero",
+      "text": "Money first: cash and loan last less than 1 month. What costs money can wait: start with the free steps."
+    },
+    {
+      "key": "cityadvisor.money.first.one",
+      "text": "Money first: cash and loan last about {0} month. What costs money can wait: start with the free steps."
     },
     {
       "key": "cityadvisor.card.noMoney",
@@ -2895,6 +2951,14 @@
     {
       "key": "cityadvisor.coach.tax.months",
       "text": "With that balance, cash and automatic loan last about {0} months."
+    },
+    {
+      "key": "cityadvisor.coach.tax.months.zero",
+      "text": "With that balance, cash and automatic loan last less than 1 month."
+    },
+    {
+      "key": "cityadvisor.coach.tax.months.one",
+      "text": "With that balance, cash and automatic loan last about {0} month."
     },
     {
       "key": "cityadvisor.coach.tax.debtPay",
@@ -3193,8 +3257,16 @@
       "text": "The debt reaches the goal in about {0} months, not {1}."
     },
     {
+      "key": "cityadvisor.coach.effect.debtSooner.one",
+      "text": "The debt reaches the goal in about {0} month, not {1}."
+    },
+    {
       "key": "cityadvisor.coach.effect.debtSoonerZero",
       "text": "The debt reaches the goal in about {0} months. At 0% it never goes down."
+    },
+    {
+      "key": "cityadvisor.coach.effect.debtSoonerZero.one",
+      "text": "The debt reaches the goal in about {0} month. At 0% it never goes down."
     },
     {
       "key": "cityadvisor.coach.do.hospital",
@@ -3455,6 +3527,10 @@
     {
       "key": "cityadvisor.consequence.finance.negative",
       "text": "In about {1} months the cash and the loan run out. Then the game closes every service except power, water and waste."
+    },
+    {
+      "key": "cityadvisor.consequence.finance.negative.one",
+      "text": "In about {1} month the cash and the loan run out. Then the game closes every service except power, water and waste."
     },
     {
       "key": "cityadvisor.consequence.finance.debt",

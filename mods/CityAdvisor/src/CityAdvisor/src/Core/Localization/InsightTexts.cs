@@ -63,7 +63,7 @@ namespace CityAdvisor.src.Core.Localization
             return trend.IsRising && trend.MonthsToFull.HasValue
                 ? trend.MonthsToFull.Value == 0
                     ? text.Get(TextKeys.TrendRisingNow, percent)
-                    : text.Get(TextKeys.TrendRising, percent, trend.MonthsToFull.Value)
+                    : text.Get(MonthKeys.Of(TextKeys.TrendRising, trend.MonthsToFull.Value), percent, trend.MonthsToFull.Value)
                 : text.Get(TextKeys.TrendFalling, percent);
         }
 
@@ -105,7 +105,7 @@ namespace CityAdvisor.src.Core.Localization
             return summary.FullNow > 0
                 ? text.Get(TextKeys.CardFullNow, summary.FullNow)
                 : summary.SoonestFullMonths.HasValue
-                    ? text.Get(TextKeys.CardFullIn, summary.SoonestFullMonths.Value)
+                    ? text.Get(MonthKeys.Of(TextKeys.CardFullIn, summary.SoonestFullMonths.Value), summary.SoonestFullMonths.Value)
                     : string.Empty;
         }
 
