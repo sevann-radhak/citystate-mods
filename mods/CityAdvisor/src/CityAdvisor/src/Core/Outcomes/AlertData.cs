@@ -1,10 +1,15 @@
+using CityAdvisor.src.Core.Domain;
 using System;
 using System.Collections.Generic;
 
 namespace CityAdvisor.src.Core.Outcomes
 {
     /// <summary>One alert icon of the game: its kind, the built lot it sits on (-1 when none was found within 30 m) and its position.</summary>
-    public sealed record AlertSpot(GameAlert Alert, int LotIndex, float X, float Y, float Z);
+    public sealed record AlertSpot(GameAlert Alert, int LotIndex, float X, float Y, float Z)
+    {
+        /// <summary>The kind of the lot (home, shop, office...). Building when no lot was found.</summary>
+        public PlaceKind Kind { get; init; }
+    }
 
     /// <summary>Jobs of one business sector: 0 to 5 = basic retail, offices, industry, advanced retail, offices, industry.</summary>
     public sealed record SectorJobs(int Sector, float Demand, float TaxRate, int Jobs);

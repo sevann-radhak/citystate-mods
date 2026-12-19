@@ -93,8 +93,44 @@
       "text": "Zeigt nur diese Wohnhäuser auf der Karte: rot kritisch, orange Warnung, gelb beobachten. Erneut klicken, {0} drücken oder das X in der Kartenleiste, um alles zu sehen."
     },
     {
+      "key": "cityadvisor.action.showBuildings",
+      "text": "Gebäude zeigen ({0})"
+    },
+    {
+      "key": "cityadvisor.action.goBuilding",
+      "text": "Zum Gebäude"
+    },
+    {
+      "key": "cityadvisor.action.showPlacesTooltip",
+      "text": "Zeigt nur diese Orte auf der Karte: rot kritisch, orange Warnung, gelb beobachten. Noch einmal drücken, {0} oder das X der Kartenleiste, um alles zu sehen."
+    },
+    {
       "key": "cityadvisor.map.affectedHome",
       "text": "Betroffenes Haus"
+    },
+    {
+      "key": "cityadvisor.map.affectedBuilding",
+      "text": "Betroffenes Gebäude"
+    },
+    {
+      "key": "cityadvisor.map.affectedShop",
+      "text": "Betroffenes Geschäft"
+    },
+    {
+      "key": "cityadvisor.map.affectedOffice",
+      "text": "Betroffenes Büro"
+    },
+    {
+      "key": "cityadvisor.map.affectedIndustry",
+      "text": "Betroffene Industrie"
+    },
+    {
+      "key": "cityadvisor.map.affectedStreet",
+      "text": "Betroffene Straße"
+    },
+    {
+      "key": "cityadvisor.map.affectedStop",
+      "text": "Betroffene Haltestelle"
     },
     {
       "key": "cityadvisor.card.none",
@@ -377,6 +413,14 @@
       "text": "Erhöhe das Budget des Gebäudes in seinem Inspektor."
     },
     {
+      "key": "cityadvisor.fix.lowBuildingBudgetCost",
+      "text": "Erhöhe das Budget des Gebäudes in seinem Inspektor von {0}% auf 100%: etwa {1}/Monat mehr. Seine Dienstqualität steigt im gleichen Verhältnis."
+    },
+    {
+      "key": "cityadvisor.fix.lowBuildingBudgetGroup",
+      "text": "Erhöhe das Budget im Inspektor jedes Gebäudes ({0}) auf 100%: insgesamt etwa {1}/Monat mehr. Die Dienstqualität steigt im gleichen Verhältnis."
+    },
+    {
       "key": "cityadvisor.cause.lowBuildingBudget",
       "text": "Gebäudebudget {0}% (Finanzierung der Stadt {1}%). Kosten und Servicequalität sinken damit."
     },
@@ -517,6 +561,10 @@
       "text": "Bis 400 m zählt die Entfernung nicht gegen ein Gebäude. Weiter weg schon. Es ist keine harte Grenze."
     },
     {
+      "key": "cityadvisor.rings.noneOpen",
+      "text": "Öffne einen Dienst, um seine 400-m-Ringe zu sehen."
+    },
+    {
       "key": "cityadvisor.settings.rings",
       "text": "400-m-Radien anzeigen"
     },
@@ -559,6 +607,10 @@
     {
       "key": "cityadvisor.insight.expensive",
       "text": "Teuer für die Nutzung: Budget senken oder schließen erwägen."
+    },
+    {
+      "key": "cityadvisor.insight.expensiveSave",
+      "text": "Teuer für die Nutzung: 10 Punkte weniger Budget sparen {0}/Monat; Schließen spart {1}/Monat."
     },
     {
       "key": "cityadvisor.cost.label",
@@ -787,6 +839,10 @@
     {
       "key": "cityadvisor.advice.oversupply.fix",
       "text": "Senke das Budget oder baue vorerst nicht mehr davon: {0}."
+    },
+    {
+      "key": "cityadvisor.advice.oversupply.fixSave",
+      "text": "Senke sein Budget um 10 Punkte: Das spart etwa {4}/Monat und seine Dienstqualität sinkt im gleichen Verhältnis. Baue vorerst nicht mehr davon: {0}."
     },
     {
       "key": "cityadvisor.advice.notNeeded.title",
@@ -1287,6 +1343,14 @@
     {
       "key": "cityadvisor.health.fix.weakHospital",
       "text": "Verbessere das Krankenhaus: Personal, Budget oder mehr Plätze. Ein volles Krankenhaus versorgt schlechter."
+    },
+    {
+      "key": "cityadvisor.health.fix.weakHospitalFund",
+      "text": "Erhöhe die Finanzierung und das Budget der Krankenhäuser auf 100%: etwa {5}/Monat mehr und bis zu +{6} Gesundheitspunkte für diese Wohnhäuser. Ist ein Krankenhaus voll, füge Personal oder Plätze hinzu."
+    },
+    {
+      "key": "cityadvisor.health.fix.weakHospitalFund.one",
+      "text": "Erhöhe die Finanzierung und das Budget der Krankenhäuser auf 100%: etwa {5}/Monat mehr und bis zu +{6} Gesundheitspunkt für diese Wohnhäuser. Ist ein Krankenhaus voll, füge Personal oder Plätze hinzu."
     },
     {
       "key": "cityadvisor.health.fix.longTrip",
@@ -2053,6 +2117,18 @@
       "text": "Erhöhe die Steuern oder senke die Kosten, bis die Kasse positiv ist. Öffne danach die geschlossenen Gebäude wieder."
     },
     {
+      "key": "cityadvisor.finance.bankrupt.fixTax",
+      "text": "Erhöhe alle Steuern (Punkte: {1}): Die Bilanz steigt auf etwa {2}/Monat und die Kasse ist in etwa {3} Monaten positiv. Öffne danach die geschlossenen Gebäude wieder."
+    },
+    {
+      "key": "cityadvisor.finance.bankrupt.fixTaxPart",
+      "text": "Erhöhe alle Steuern (Punkte: {1}): etwa +{2}/Monat. Senke auch die Kosten um {3}/Monat, damit die Kasse in {4} Monaten positiv ist. Öffne danach die geschlossenen Gebäude wieder."
+    },
+    {
+      "key": "cityadvisor.finance.bankrupt.fixWait",
+      "text": "Halte diese Bilanz ({1}/Monat) und gib nichts aus: Die Kasse ist in etwa {2} Monaten positiv. Öffne danach die geschlossenen Gebäude wieder."
+    },
+    {
       "key": "cityadvisor.finance.negative.title",
       "text": "Die Stadt verliert {0} pro Monat"
     },
@@ -2075,6 +2151,10 @@
     {
       "key": "cityadvisor.finance.debt.fix",
       "text": "Zahle Schulden zurück, wenn die monatliche Bilanz positiv ist. Mehr Schulden bedeuten mehr Inflation."
+    },
+    {
+      "key": "cityadvisor.finance.debt.fixRate",
+      "text": "Erhöhe im Budgetfenster die Schuldentilgung von {3}% auf {4}%: Das kostet etwa {5}/Monat mehr. Die Schulden fallen in etwa {6} Monaten unter die Hälfte ihres Limits."
     },
     {
       "key": "cityadvisor.plan.price",
@@ -2349,6 +2429,10 @@
       "text": "Senke 1 Punkt pro Monat. Du kannst jetzt {0} Punkte senken, ohne negative Bilanz ({1}/Monat pro Punkt)."
     },
     {
+      "key": "cityadvisor.coach.tax.points.one",
+      "text": "Senke 1 Punkt pro Monat. Du kannst jetzt {0} Punkt senken, ohne negative Bilanz ({1}/Monat pro Punkt)."
+    },
+    {
       "key": "cityadvisor.coach.tax.sources",
       "text": "Such zuerst das Geld: Gebäude mit der Markierung Überdimensioniert kosten {0}/Monat."
     },
@@ -2369,12 +2453,48 @@
       "text": "Gesundheitskosten nehmen {0} Punkte Wohlstand. Bessere Gesundheit senkt sie."
     },
     {
+      "key": "cityadvisor.coach.class.health.one",
+      "text": "Gesundheitskosten nehmen {0} Punkt Wohlstand. Bessere Gesundheit senkt sie."
+    },
+    {
       "key": "cityadvisor.coach.class.commute",
       "text": "{0}% der Bewohner brauchen mehr als 400 Spielsekunden für den Weg zur Arbeit ({1} Punkte verloren). Setze Jobs und Nahverkehr in die Nähe."
     },
     {
+      "key": "cityadvisor.coach.class.commute.one",
+      "text": "{0}% der Bewohner brauchen mehr als 400 Spielsekunden für den Weg zur Arbeit ({1} Punkt verloren). Setze Jobs und Nahverkehr in die Nähe."
+    },
+    {
       "key": "cityadvisor.coach.class.tax",
       "text": "Steuern nehmen {0} Punkte Wohlstand weg. Das Spiel zählt die Steuer der Wohnung (60%) und die des Arbeitsplatzes (40%). Zusammen liegen sie über 18%."
+    },
+    {
+      "key": "cityadvisor.coach.class.tax.one",
+      "text": "Steuern nehmen {0} Punkt Wohlstand weg. Das Spiel zählt die Steuer der Wohnung (60%) und die des Arbeitsplatzes (40%). Zusammen liegen sie über 18%."
+    },
+    {
+      "key": "cityadvisor.coach.class.housing",
+      "text": "Wohnen kostet {0} Punkte Wohlstand. Hauptursache: {1}."
+    },
+    {
+      "key": "cityadvisor.coach.class.housing.one",
+      "text": "Wohnen kostet {0} Punkt Wohlstand. Hauptursache: {1}."
+    },
+    {
+      "key": "cityadvisor.coach.class.housingLand",
+      "text": "teures Bauland"
+    },
+    {
+      "key": "cityadvisor.coach.class.housingBuilding",
+      "text": "ein teures Gebäude"
+    },
+    {
+      "key": "cityadvisor.coach.class.upperTax",
+      "text": "Für die obere Klasse: Senke die Steuer für mittlere Einkommen. Bei 5% reicht eine Produktivität von 83 bis 96. Bei 0%, 77 bis 88."
+    },
+    {
+      "key": "cityadvisor.coach.class.upperTaxCost",
+      "text": "Für die obere Klasse: Senke die Steuer für mittlere Einkommen (jetzt {0}%). Bei 5% reicht eine Produktivität von 83 bis 96: Das kostet jetzt {1}/Monat. Bei 0%, 77 bis 88: {2}/Monat."
     },
     {
       "key": "cityadvisor.coach.edu.full",
@@ -2402,11 +2522,15 @@
     },
     {
       "key": "cityadvisor.coach.debt.rate",
-      "text": "Deine Bilanz erlaubt einen höheren Tilgungssatz."
+      "text": "Deine Bilanz erlaubt eine Schuldentilgung von {1}% (jetzt {0}%): etwa {2}/Monat mehr."
     },
     {
       "key": "cityadvisor.coach.health.cause",
       "text": "{0}: {1} Punkte Gesundheit verloren."
+    },
+    {
+      "key": "cityadvisor.coach.health.cause.one",
+      "text": "{0}: {1} Punkt Gesundheit verloren."
     },
     {
       "key": "cityadvisor.coach.part",
@@ -2785,6 +2909,22 @@
       "text": "Die Steuern bezahlen die Dienste. Der Verlust ist die Schuldentilgung ({2}) und ihre Zinsen ({3}). Er endet, wenn die Schulden bezahlt sind; ein niedrigerer Tilgungssatz im Budget hilft jetzt."
     },
     {
+      "key": "cityadvisor.finance.negative.fixDebtRate",
+      "text": "Senke im Budgetfenster die Schuldentilgung von {4}% auf {5}%: Die Bilanz steigt auf etwa {6}/Monat. Die Schulden halbieren sich dann in etwa {7} Monaten statt in {8}."
+    },
+    {
+      "key": "cityadvisor.finance.negative.fixDebtStop",
+      "text": "Senke im Budgetfenster die Schuldentilgung von {4}% auf 0%: Die Bilanz steigt auf etwa {5}/Monat. Bei 0% sinken die Schulden nicht und ihre Zinsen ({3}/Monat) bleiben."
+    },
+    {
+      "key": "cityadvisor.finance.negative.fixTax",
+      "text": "Erhöhe alle Steuern (Punkte: {4}): Die Bilanz steigt auf etwa {5}/Monat. Oder senke die Kosten um {0}/Monat: Sieh dir jeden Dienst im Tab Stadt an. Höhere Steuern senken Wohlstand und Jobs."
+    },
+    {
+      "key": "cityadvisor.finance.negative.fixTaxPart",
+      "text": "Erhöhe alle Steuern (Punkte: {4}): etwa +{5}/Monat. Senke auch die Kosten um {6}/Monat: Sieh dir jeden Dienst im Tab Stadt an. Höhere Steuern senken Wohlstand und Jobs."
+    },
+    {
       "key": "cityadvisor.city.verdict.parts",
       "text": "So entsteht die Bilanz: Steuern minus Dienste {0} · Schuldentilgung {1} · Zinsen {2} · Inflation {3} · Fonds {4}"
     },
@@ -2961,16 +3101,28 @@
       "text": "Senke das Budget der als Überdimensioniert markierten Gebäude (Dienste, nach Kosten sortieren)."
     },
     {
+      "key": "cityadvisor.coach.do.cutWasteTen",
+      "text": "Senke das Budget der als Überdimensioniert markierten Gebäude um 10 Punkte (Dienste, nach Kosten sortieren)."
+    },
+    {
       "key": "cityadvisor.coach.effect.cutWaste",
       "text": "Sie kosten jetzt {0}/Monat."
     },
     {
+      "key": "cityadvisor.coach.effect.cutWasteTen",
+      "text": "Sie kosten jetzt {0}/Monat: Das spart etwa {1}/Monat. Ihre Dienstqualität sinkt im gleichen Verhältnis."
+    },
+    {
       "key": "cityadvisor.coach.do.debtRateDown",
-      "text": "Senke im Budgetfenster den Tilgungssatz der Schulden."
+      "text": "Senke im Budgetfenster die Schuldentilgung von {0}% auf {1}%."
     },
     {
       "key": "cityadvisor.coach.effect.debtRateDown",
-      "text": "Bis zu {0}/Monat jetzt frei. Die Schulden sinken langsamer."
+      "text": "Etwa {0}/Monat jetzt frei. Die Schulden halbieren sich in etwa {1} Monaten statt in {2}."
+    },
+    {
+      "key": "cityadvisor.coach.effect.debtRateStop",
+      "text": "Etwa {0}/Monat jetzt frei. Bei 0% sinken die Schulden nicht und ihre Zinsen bleiben."
     },
     {
       "key": "cityadvisor.coach.do.taxTo",
@@ -2983,6 +3135,10 @@
     {
       "key": "cityadvisor.coach.do.taxPoints",
       "text": "Senke die Wohnsteuern jetzt um {0} Punkte, dann um 1 Punkt pro Monat."
+    },
+    {
+      "key": "cityadvisor.coach.do.taxPoints.one",
+      "text": "Senke die Wohnsteuern jetzt um {0} Punkt, dann um 1 Punkt pro Monat."
     },
     {
       "key": "cityadvisor.coach.effect.wealthPerPoint",
@@ -3034,11 +3190,15 @@
     },
     {
       "key": "cityadvisor.coach.do.debtRateUp",
-      "text": "Erhöhe im Budgetfenster den Tilgungssatz der Schulden."
+      "text": "Erhöhe im Budgetfenster die Schuldentilgung von {0}% auf {1}%."
     },
     {
       "key": "cityadvisor.coach.effect.debtSooner",
-      "text": "Die Schulden erreichen das Ziel früher."
+      "text": "Die Schulden erreichen das Ziel in etwa {0} Monaten statt in {1}."
+    },
+    {
+      "key": "cityadvisor.coach.effect.debtSoonerZero",
+      "text": "Die Schulden erreichen das Ziel in etwa {0} Monaten. Bei 0% sinken sie nie."
     },
     {
       "key": "cityadvisor.coach.do.hospital",
@@ -3059,6 +3219,10 @@
     {
       "key": "cityadvisor.coach.effect.health",
       "text": "Bis zu +{0} Gesundheitspunkte."
+    },
+    {
+      "key": "cityadvisor.coach.effect.health.one",
+      "text": "Bis zu +{0} Gesundheitspunkt."
     },
     {
       "key": "cityadvisor.coach.do.shops",
@@ -3091,6 +3255,10 @@
     {
       "key": "cityadvisor.coach.effect.part",
       "text": "{0} liegt bei {1} von 100: der schwächste Teil."
+    },
+    {
+      "key": "cityadvisor.coach.effect.partJobs",
+      "text": "{0} liegt bei {1} von 100: der schwächste Teil. Jeder Punkt weniger bringt etwa {2} Jobs."
     },
     {
       "key": "cityadvisor.panel.andMore",
@@ -3235,6 +3403,10 @@
     {
       "key": "cityadvisor.coach.jobs.none",
       "text": "Arbeitslosigkeit {0}%. Betriebe wollen im Moment keinen Platz mehr. Senke eine Unternehmenssteuer oder warte: Mehr Bewohner bringen mehr Betriebe."
+    },
+    {
+      "key": "cityadvisor.coach.jobs.noneTax",
+      "text": "Arbeitslosigkeit {0}%. Betriebe wollen im Moment keinen Platz mehr. Senke die Steuer von {1} um 1 Punkt: etwa {2} Jobs mehr, für {3}/Monat weniger Steuern jetzt."
     },
     {
       "key": "cityadvisor.coach.pop.none",
@@ -3467,6 +3639,10 @@
     {
       "key": "cityadvisor.demand.abandon.fixJobs",
       "text": "Zoniere keine dieser Betriebe mehr. Zoniere Häuser oder senke ihre Steuer: Bei jedem Punkt weniger wollen Betriebe mehr Jobs."
+    },
+    {
+      "key": "cityadvisor.demand.abandon.fixJobsTax",
+      "text": "Zoniere keine dieser Betriebe mehr. Zoniere Häuser oder senke die Steuer von {0} um 1 Punkt: etwa {1} Jobs mehr, für {2}/Monat weniger Steuern jetzt."
     },
     {
       "key": "cityadvisor.demand.surplus.title",

@@ -20,6 +20,7 @@ namespace CityAdvisor.src.Core.Localization
         public const string OversupplyTitle = Prefix + "oversupply.title";
         public const string OversupplyCause = Prefix + "oversupply.cause";
         public const string OversupplyFix = Prefix + "oversupply.fix";
+        public const string OversupplyFixSave = Prefix + "oversupply.fixSave";
 
         // {0} service, {1} residents from which the game expects it, {2} residents now
         public const string NotNeededTitle = Prefix + "notNeeded.title";

@@ -463,13 +463,17 @@ namespace CityAdvisor.src.UI
                         selectedRow = cityTab.GoalRow;
                     }
                 }
-                else if (tab == TabProblems)
-                {
-                    FillProblems(cards, texts);
-                }
                 else
                 {
-                    FillBuildings(buildings, texts);
+                    RingsNote(report);
+                    if (tab == TabProblems)
+                    {
+                        FillProblems(cards, texts);
+                    }
+                    else
+                    {
+                        FillBuildings(buildings, texts);
+                    }
                 }
 
                 RestoreScroll(scroll, savedPixelY);
@@ -498,13 +502,15 @@ namespace CityAdvisor.src.UI
             }
             else
             {
-                TMPro.TextMeshProUGUI headerText = Text(top, Header(report, view), 0, 0, headerWidth, headerHeight, headerSize);
+                // The label leaves room for the (?): with a large text size the text shrinks instead of going under the sign.
+                const int headerTextWidth = headerWidth - (int)HelpSize - 16;
+                TMPro.TextMeshProUGUI headerText = Text(top, Header(report, view), 0, 0, headerTextWidth, headerHeight, headerSize);
                 if (report.Buildings.Count > 0)
                 {
                     // The (?) says what the numbers count: this list, and the buttons and the mod icon for the whole city.
                     (IReadOnlyList<Advice> inCity, IReadOnlyList<Advice> inServices, IReadOnlyList<Advice> _) = ProblemSections.Split(view.Cards(host.Advice));
                     string body = host.Text.Get(TextKeys.PanelHeaderHelp, inCity.Count + inServices.Count, inCity.Count, inServices.Count);
-                    float w = Mathf.Min(headerText.preferredWidth, headerWidth - HelpSize - 16f);
+                    float w = DrawnWidth(headerText, headerTextWidth);
                     Help(top, "header", TextKeys.PanelHeaderHelp, w + 12f, 8f, 0f, w + 12f + HelpSize, body);
                 }
             }
@@ -699,6 +705,7 @@ namespace CityAdvisor.src.UI
             l.Add(host.FocusIsAll);
             l.Add(host.FocusAllCount);
             l.Add(host.ActivePlan?.Id);
+            l.Add(RingsMissing(report));
             int open = 0;
             foreach (string key in expanded)
             {
@@ -1175,7 +1182,7 @@ namespace CityAdvisor.src.UI
             if (totals.Jobs > 0f)
             {
                 TMPro.TextMeshProUGUI staff = Text(top, Muted(host.Insight.Staff(totals)), 0, y, (int)Width - 50, 36, 28);
-                float staffWidth = Mathf.Min(staff.preferredWidth, Width - 50f);
+                float staffWidth = DrawnWidth(staff, Width - 50f);
                 Help(top, "staff", TextKeys.PanelStaffTooltip, staffWidth + 12f, y + 1f, 0f, staffWidth + 12f + HelpSize);
                 x = staffWidth + 12f + HelpSize + 18f;
             }
@@ -1184,7 +1191,7 @@ namespace CityAdvisor.src.UI
                 string cost = Muted((x > 0f ? "·  " : string.Empty) + host.Text.Get(TextKeys.PanelMonthlyCost, host.Money(totals.Cost)));
                 float room = Width - x - HelpSize - 20f;
                 TMPro.TextMeshProUGUI label = Text(top, cost, x, y, (int)room, 36, 28);
-                float costWidth = Mathf.Min(label.preferredWidth, room);
+                float costWidth = DrawnWidth(label, room);
                 Help(top, "cost", TextKeys.PanelCostTooltip, x + costWidth + 12f, y + 1f, x, costWidth + 12f + HelpSize);
             }
         }
@@ -1267,6 +1274,25 @@ namespace CityAdvisor.src.UI
                 + Colored(host.Text.Get(TextKeys.PanelHeaderCritical, critical), Palette.HeaderTint(Palette.ChipCritical)) + space
                 + Colored(host.Text.Get(TextKeys.PanelHeaderWarning, warning), Palette.HeaderTint(Palette.ChipWarning)) + space
                 + Colored(host.Text.Get(TextKeys.PanelHeaderWatch, watch), Palette.HeaderTint(Palette.ChipWatch));
+        }
+
+        /// <summary>True when the rings are on but every service that can have one is closed: the map shows none.</summary>
+        private bool RingsMissing(CityReport report)
+        {
+            return host.ShowRings && host.IconsShown && RingRules.AllClosed(report.Buildings);
+        }
+
+        /// <summary>Says why the map has no rings, at the top of the list.</summary>
+        private void RingsNote(CityReport report)
+        {
+            if (!RingsMissing(report))
+            {
+                return;
+            }
+            string note = Amber("<b>" + host.Text.Get(TextKeys.RingsNoneOpen) + "</b>");
+            float height = Measure(note, RowWidth - 40f, 28);
+            RectTransform row = SGModUIResources.AddRow(listRows, height + 12f);
+            _ = Para(row, note, 20f, 4f, RowWidth - 40f, 28, height);
         }
 
         // ---------- Problems tab ----------
@@ -1354,7 +1380,7 @@ namespace CityAdvisor.src.UI
         private List<CardAction> Actions(Advice advice, bool withGroup, bool withPlaces = true)
         {
             List<CardAction> list = new();
-            string placesTip = host.Text.Get(TextKeys.ActionShowHomesTooltip, host.KeyLabels.Markers);
+            string placesTip = host.Text.Get(PlaceNames.TooltipKey(advice), host.KeyLabels.Markers);
             bool focused = host.FocusedCard == advice.Id;
             if (!withPlaces)
             {
@@ -1369,7 +1395,7 @@ namespace CityAdvisor.src.UI
                     CardMapAction.Streets => host.Text.Get(TextKeys.ActionShowStreets, advice.Places.Count),
                     CardMapAction.Stop => host.Text.Get(TextKeys.ActionGoStop),
                     CardMapAction.HomesAndStops => host.Text.Get(TextKeys.ActionShowHomesStops),
-                    _ => advice.Places.Count == 1 ? host.Text.Get(TextKeys.ActionGoHome) : host.Text.Get(TextKeys.ActionShowHomes, advice.Places.Count),
+                    _ => host.Text.Get(PlaceNames.ButtonKey(advice), advice.Places.Count),
                 };
                 list.Add(new CardAction(focused ? host.Text.Get(TextKeys.FocusCardOff) : label, () => { RevealCard(advice.Id); host.ShowPlaces(advice); }, focused, placesTip));
             }
@@ -1998,7 +2024,10 @@ namespace CityAdvisor.src.UI
                 string budgetLine = host.Text.Get(TextKeys.DetailBudget, Rounding.Whole(s.BuildingBudget), Rounding.Whole(s.FundingPercent));
                 line = line.Length > 0 ? budgetLine + " · " + line : budgetLine;
             }
-            string note = CostInsight.IsExpensiveForUse(b, CostInsight.MedianCost(report.Buildings, b.Category)) ? Amber(host.Insight.Expensive()) : null;
+            float tenPoints = CostInsight.TenPointSaving(s);
+            string note = CostInsight.IsExpensiveForUse(b, CostInsight.MedianCost(report.Buildings, b.Category))
+                ? Amber(tenPoints > 0f ? host.Insight.Expensive(host.Money(tenPoints), host.Money(s.MonthlyCost)) : host.Insight.Expensive())
+                : null;
             if (line.Length > 0 || note != null)
             {
                 string text = (line.Length > 0 ? Muted(line) : string.Empty) + (line.Length > 0 && note != null ? Muted(" · ") : string.Empty) + (note ?? string.Empty);
@@ -2552,6 +2581,17 @@ namespace CityAdvisor.src.UI
             label.enableWordWrapping = wrap;
             label.overflowMode = TMPro.TextOverflowModes.Ellipsis;
             return label;
+        }
+
+        /// <summary>
+        /// The width of a text as it is drawn, after the auto size. preferredWidth measures the largest size, so a sign placed
+        /// with it lands too far from a text that shrank.
+        /// </summary>
+        private static float DrawnWidth(TMPro.TextMeshProUGUI label, float max)
+        {
+            label.ForceMeshUpdate(true);
+            float drawn = label.textBounds.size.x;
+            return Mathf.Min(drawn > 0f ? drawn : label.preferredWidth, max);
         }
 
         /// <summary>A font size with the player's text size.</summary>

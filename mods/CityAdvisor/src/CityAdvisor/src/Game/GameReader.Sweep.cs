@@ -491,6 +491,18 @@ namespace CityAdvisor.src.Game
             }
         }
 
+        private static PlaceKind KindOf(RCI rci)
+        {
+            return rci switch
+            {
+                RCI.R => PlaceKind.Home,
+                RCI.C => PlaceKind.Shop,
+                RCI.O => PlaceKind.Office,
+                RCI.I => PlaceKind.Industry,
+                _ => PlaceKind.Building,
+            };
+        }
+
         private CrimeInput CrimeInputOf(LotSweep s, LotUnit[] lots, int i, LotUnit lu)
         {
             int estate = (int)lu.estate;
@@ -583,7 +595,10 @@ namespace CityAdvisor.src.Game
                             }
                         }
                     }
-                    spots.Add(new AlertSpot((GameAlert)(int)alert, best, position.x, position.y, position.z));
+                    spots.Add(new AlertSpot((GameAlert)(int)alert, best, position.x, position.y, position.z)
+                    {
+                        Kind = best >= 0 ? KindOf(lots[best].rci) : PlaceKind.Building,
+                    });
                 }
             }
             catch (System.Exception e)

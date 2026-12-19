@@ -97,6 +97,8 @@ namespace CityAdvisor.src.Core.Localization
             {
                 ProblemId.None or ProblemId.UnderConstruction or ProblemId.Upgrading or ProblemId.Vacant => string.Empty,
                 ProblemId.DepotFull => string.Empty,   // Not a problem: other depots give buses. The fleet card has the real fix.
+                ProblemId.LowBuildingBudget when diagnosis.BudgetMonthly > 0f =>
+                    text.Get(TextKeys.FixLowBuildingBudgetCost, diagnosis.Args[0], money(diagnosis.BudgetMonthly)),
                 ProblemId.NearlyFull => CapacityFix(diagnosis, ProblemKeys.Fix(ProblemId.NearlyFull), TextKeys.FixNearlyFullMax, early: true),
                 ProblemId.Full => CapacityFix(diagnosis, ProblemKeys.Fix(ProblemId.Full), TextKeys.FixFullMax),
                 ProblemId.OverCapacity => CapacityFix(diagnosis, TextKeys.FixOverCapacityExpand, TextKeys.FixOverCapacityMax),
@@ -182,6 +184,11 @@ namespace CityAdvisor.src.Core.Localization
 
             if (!IsCapacityProblem(group.Problem))
             {
+                float budgets = group.Buildings.Sum(b => b.Diagnosis.BudgetMonthly);
+                if (group.Problem == ProblemId.LowBuildingBudget && group.Buildings.Count > 1 && budgets > 0f)
+                {
+                    return text.Get(TextKeys.FixLowBuildingBudgetGroup, group.Buildings.Count, money(budgets));
+                }
                 return Fix(group.Buildings[0].Diagnosis);
             }
 

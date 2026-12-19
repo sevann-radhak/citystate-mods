@@ -309,6 +309,7 @@ namespace CityAdvisor.src.Core.Advising
                     Homes = members.Count,
                     Target = target,
                     Places = members.Select(m => new MapTarget(m.X, m.Y, m.Z)).ToList(),
+                    PlaceKinds = members.Select(m => m.IsHome ? PlaceKind.Home : PlaceKind.Building).ToList(),
                     PlaceLevels = members.Select(m => m.Security < CrimeMath.AlertSecurity ? Severity.Warning : Severity.Watch).ToList(),
                     Plan = plan,
                     CityGoal = steps.Any(s => s.Action == CrimeAction.MiddleClass)
@@ -485,6 +486,14 @@ namespace CityAdvisor.src.Core.Advising
                 .Select(c => new TextRef(HealthKeys.Part(c.Cause), c.Points))
                 .ToList();
             int full = outlook.AtFullPopulation ?? 0;
+            // A hospital with less than its full budget: what the full budget costs and gives comes first.
+            HospitalFunding funding = main == HealthCause.WeakHospital ? HospitalFunding.Of(city.Report) : null;
+            var args = new List<object> { worst.Count, Rounding.Whole(limit), causes, full, limitPopulation };
+            if (funding != null)
+            {
+                args.Add(new MoneyArg((float)funding.Monthly));
+                args.Add(funding.HealthPoints);
+            }
             string level = outlook.Level == Severity.Critical ? "critical" : outlook.Level == Severity.Warning ? "warning" : "watch";
 
             return new Advice
@@ -494,16 +503,17 @@ namespace CityAdvisor.src.Core.Advising
                 Severity = outlook.Level,
                 TitleKey = HealthKeys.Title(level, worst.Count),
                 CauseKey = watch ? HealthKeys.CauseWatch : HealthKeys.Cause,
-                FixKey = HealthKeys.Fix(main),
+                FixKey = funding != null ? HealthKeys.Counted(HealthKeys.FixWeakHospitalFund, funding.HealthPoints) : HealthKeys.Fix(main),
                 NoteKey = full > 0 ? HealthKeys.Counted(HealthKeys.Forecast, full) : null,
                 ConsequenceKey = TextKeys.ConsequenceHealth,
-                Args = new object[] { worst.Count, Rounding.Whole(limit), causes, full, limitPopulation },
+                Args = args.ToArray(),
                 Category = Category.Health,
                 Service = CoverageService.Hospital,
                 Impact = ImpactRules.Of(Category.Health),
                 Homes = worst.Count,
                 Target = Centre(worst),
                 Places = worst.Select(h => new MapTarget(h.Home.X, h.Home.Y, h.Home.Z)).ToList(),
+                PlaceKinds = worst.Select(_ => PlaceKind.Home).ToList(),
                 PlaceLevels = worst.Select(h => h.Level).ToList(),
                 Plan = main is HealthCause.NoHospital or HealthCause.LongTrip && !hospitalPlanned ? HospitalPlan(city, worst) : null,
             };
@@ -721,13 +731,19 @@ namespace CityAdvisor.src.Core.Advising
         private static Advice Oversupply(CapacityBalance balance, IReadOnlyList<LotNeedSnapshot> lots)
         {
             BuildingSnapshot b = balance.Oversized.Snapshot;
+            float saving = CostInsight.TenPointSaving(b);
+            var args = new List<object> { balance.Service, balance.Oversized, Rounding.Whole(b.Users), Rounding.Whole(b.ExpectedCapacity) };
+            if (saving > 0f)
+            {
+                args.Add(new MoneyArg(saving));
+            }
             return Card(balance.Service, "oversupply", Severity.Warning) with
             {
                 TitleKey = AdviceKeys.OversupplyTitle,
                 CauseKey = AdviceKeys.OversupplyCause,
-                FixKey = AdviceKeys.OversupplyFix,
+                FixKey = saving > 0f ? AdviceKeys.OversupplyFixSave : AdviceKeys.OversupplyFix,
                 ConsequenceKey = TextKeys.ConsequenceExpenses,
-                Args = new object[] { balance.Service, balance.Oversized, Rounding.Whole(b.Users), Rounding.Whole(b.ExpectedCapacity) },
+                Args = args.ToArray(),
                 Impact = Impact.Economy,
                 Homes = HomesOf(balance.Service, new HashSet<int> { b.LotIndex }, lots),
                 Target = new MapTarget(b.X, b.Y, b.Z),

@@ -27,8 +27,10 @@ namespace CityAdvisor.src.Game
             };
         }
 
-        private const float MiddleWealth = 40f;   // Wealth from which a low-income home moves up (LotUtils.GetEstateWealthRange)
-        private const float UpperWealth = 70f;    // The same for a middle-income home
+        // Wealth from which a home moves up, in whole points: the game's potential is 1 from 41.0 (low) and 71.0 (middle).
+        // At 40.6 or 70.6 the game still says no, so the mod must not say yes.
+        private const int MiddleWealth = 41;
+        private const int UpperWealth = 71;
 
         /// <summary>
         /// The numbers of the goal plans: the wealth of the three income classes and what takes it down, the schools, the
@@ -74,12 +76,15 @@ namespace CityAdvisor.src.Game
                         s.Productivity += lu.realtime.productivity * residents;
                         s.Health += lu.realtime.healthcareCost * residents;
                         s.Tax += lu.realtime.tax * residents;
+                        s.PropertyRent += lu.realtime.propertyRent * residents;
+                        s.LandAffordable += lu.realtime.landAffordable * residents;
+                        s.BuildingAffordable += lu.realtime.buildingAffordable * residents;
                         if (lu.realtime.commuteSeconds > 400f)
                         {
                             s.CommuteOver += residents;
                         }
                         s.Penalty += Mathf.Clamp01((lu.realtime.commuteSeconds - 400f) / 1600f) * 30f * residents;
-                        if (c < 2 && lu.realtime.wealth > (c == 0 ? MiddleWealth : UpperWealth))
+                        if (c < 2 && (int)lu.realtime.wealth >= (c == 0 ? MiddleWealth : UpperWealth))
                         {
                             s.Ready++;
                         }
@@ -128,7 +133,7 @@ namespace CityAdvisor.src.Game
         /// <summary>Sums of one income class, weighted by residents.</summary>
         private sealed class ClassSums
         {
-            public double Residents, Wealth, Productivity, Health, CommuteOver, Penalty, Tax;
+            public double Residents, Wealth, Productivity, Health, CommuteOver, Penalty, Tax, PropertyRent, LandAffordable, BuildingAffordable;
             public int Lots, Ready;
 
             public ClassStats Of(float taxRate)
@@ -139,7 +144,12 @@ namespace CityAdvisor.src.Game
                 // keeps falling. Without residents: the score of the class rate alone.
                 float taxScore = Residents > 0.0 ? (float)(Tax / r) : Mathf.Clamp(100f * (1f - (taxRate / 45f)), 0f, 100f);
                 return new ClassStats((int)Residents, Lots, (float)(Wealth / r), Ready, (float)(Productivity / r), (float)(Health / r),
-                    (float)(CommuteOver / r * 100.0), taxScore, (float)(Penalty / r));
+                    (float)(CommuteOver / r * 100.0), taxScore, (float)(Penalty / r))
+                {
+                    AvgPropertyRent = (float)(PropertyRent / r),
+                    AvgLandAffordable = (float)(LandAffordable / r),
+                    AvgBuildingAffordable = (float)(BuildingAffordable / r),
+                };
             }
         }
 

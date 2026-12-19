@@ -191,6 +191,7 @@ namespace CityAdvisor.src.Core.Pipeline
                 {
                     h.Add((int)city.AlertSpots[i].Alert);
                     h.Add(city.AlertSpots[i].LotIndex);
+                    h.Add((int)city.AlertSpots[i].Kind);
                 }
             }
 
@@ -274,6 +275,14 @@ namespace CityAdvisor.src.Core.Pipeline
                 h.Add(f.DebtTrend12 ?? float.NaN, 100);
                 h.Add(f.Spending?.Count ?? 0);
                 h.Add(f.Taxes?.Count ?? 0);
+                if (f.Taxes != null)
+                {
+                    foreach (CityAdvisor.src.Core.City.TaxLine t in f.Taxes)
+                    {
+                        h.Add(t.Rate, 10);
+                        h.Add(t.Income, 1);
+                    }
+                }
             }
 
             CityAdvisor.src.Core.City.MilestoneSnapshot m = overview.Milestones;
@@ -343,6 +352,9 @@ namespace CityAdvisor.src.Core.Pipeline
             h.Add(c.AvgWealth, 1);
             h.Add(c.ReadyToUpgrade);
             h.Add(c.AvgProductivity, 1);
+            h.Add(c.AvgPropertyRent ?? -1f, 1);
+            h.Add(c.AvgLandAffordable ?? -1f, 1);
+            h.Add(c.AvgBuildingAffordable ?? -1f, 1);
         }
 
         private static void AddServices(ref Fnv h, IReadOnlyDictionary<CoverageService, CityAdvisor.src.Core.Planning.ServiceNumbers> services)

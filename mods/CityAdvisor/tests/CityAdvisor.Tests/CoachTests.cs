@@ -97,7 +97,7 @@ namespace CityAdvisor.Tests
 
             Assert.Equal(CoachKeys.ClassReady, steps[0].Key);
             Assert.Equal(12, steps[0].Args[0]);
-            Assert.Equal(40, steps[0].Args[2]);
+            Assert.Equal(41, steps[0].Args[2]);
             Assert.Equal(new[] { CoachKeys.ClassProductivity, CoachKeys.ClassHealth, CoachKeys.ClassCommute }, steps.Skip(1).Select(s => s.Key));
         }
 

@@ -269,7 +269,7 @@ namespace CityAdvisor.src.UI
             List<string> effectLines = new();
             List<float> doHeights = new();
             List<float> effectHeights = new();
-            int stepSize = actions.Count > 0 ? 24 : 28;
+            int stepSize = actions.Count > 0 ? 27 : 28;
             if (open)
             {
                 for (int i = 0; i < actions.Count; i++)
@@ -320,8 +320,10 @@ namespace CityAdvisor.src.UI
                 now, MilestoneRules.Format(goal.Target, goal.Unit, host.Text.Culture));
             _ = ServicePanel.Text(card, numbers, 172, line2, 560, 44, 29);
 
-            const float barWidth = 300f;
-            Bar(card, width - 560f, line2 + 14f, barWidth, 14f, MilestoneRules.Progress(goal), goal.Met ? Palette.InkGreen : Palette.ChipWarning);
+            // The bar starts after the box of the numbers (172 + 560), so a large text size never reaches it.
+            const float barLeft = 172f + 560f + 16f;
+            float barWidth = width - 260f - barLeft;
+            Bar(card, barLeft, line2 + 14f, barWidth, 14f, MilestoneRules.Progress(goal), goal.Met ? Palette.InkGreen : Palette.ChipWarning);
 
             if (goal.Change3.HasValue)
             {
@@ -364,7 +366,7 @@ namespace CityAdvisor.src.UI
                     }
                     if (steps.Count > 0)
                     {
-                        _ = ServicePanel.Text(card, why, 28, (int)y + 4, (int)width - 56, 34, 26);
+                        _ = ServicePanel.Text(card, why, 28, (int)y + 2, (int)width - 56, 36, 28);
                         y += whyHeading;
                     }
                 }

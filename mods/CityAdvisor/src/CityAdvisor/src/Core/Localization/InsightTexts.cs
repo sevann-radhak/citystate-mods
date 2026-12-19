@@ -73,9 +73,10 @@ namespace CityAdvisor.src.Core.Localization
             return text.Get(TextKeys.CostValue, monthly, perUser);
         }
 
-        public string Expensive()
+        /// <summary>The "expensive for its use" note. The money texts of 10 points less budget and of closing; null: without numbers.</summary>
+        public string Expensive(string tenPoints = null, string closing = null)
         {
-            return text.Get(TextKeys.InsightExpensive);
+            return tenPoints == null ? text.Get(TextKeys.InsightExpensive) : text.Get(TextKeys.InsightExpensiveSave, tenPoints, closing);
         }
 
         /// <summary>Workers and jobs of the header. Vacant jobs and extra workers appear only when there are some.</summary>

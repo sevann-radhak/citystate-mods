@@ -118,6 +118,15 @@ namespace CityAdvisor.src.Core.Advising
             return index >= 0 && index < PlaceLevels.Count ? PlaceLevels[index] : Severity;
         }
 
+        /// <summary>What stands at each place, in the order of <see cref="Places"/>. Empty: every place is a building.</summary>
+        public IReadOnlyList<PlaceKind> PlaceKinds { get; init; } = Array.Empty<PlaceKind>();
+
+        /// <summary>What stands at the place at <paramref name="index"/>: it chooses the label of the marker and of the map button.</summary>
+        public PlaceKind KindOfPlace(int index)
+        {
+            return index >= 0 && index < PlaceKinds.Count ? PlaceKinds[index] : PlaceKind.Building;
+        }
+
         public AdvicePlan Plan { get; init; }
 
         /// <summary>What the map button does. The default marks the homes.</summary>

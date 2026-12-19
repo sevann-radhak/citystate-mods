@@ -289,6 +289,7 @@ namespace CityAdvisor.src.Core.Transit
                 Impact = ImpactRules.Of(Category.Transport),
                 Target = places[0],
                 Places = places,
+                PlaceKinds = places.Select(_ => PlaceKind.Street).ToList(),
                 PlaceLevels = levels,
                 MapAction = CardMapAction.Streets,
                 Homes = 0,
@@ -350,7 +351,7 @@ namespace CityAdvisor.src.Core.Transit
             if (worst != null)
             {
                 MapTarget at = new(worst.Road.Mid.X, worst.Road.Mid.Y, worst.Road.Mid.Z);
-                card = card with { Places = new[] { at }, PlaceLevels = new[] { worst.Flow < JamWarningFlow ? Severity.Warning : Severity.Info } };
+                card = card with { Places = new[] { at }, PlaceKinds = new[] { PlaceKind.Street }, PlaceLevels = new[] { worst.Flow < JamWarningFlow ? Severity.Warning : Severity.Info } };
             }
             cards.Add(card);
         }
@@ -492,6 +493,7 @@ namespace CityAdvisor.src.Core.Transit
                     MapAction = suggested.Count > 0 ? CardMapAction.HomesAndStops : CardMapAction.Homes,
                     Target = at,
                     Places = new[] { at },
+                    PlaceKinds = new[] { PlaceKind.Home },
                     Homes = best.Lots,
                 });
             }
@@ -526,6 +528,7 @@ namespace CityAdvisor.src.Core.Transit
                         Category = Category.Transport,
                         Impact = ImpactRules.Of(Category.Transport),
                         MapAction = CardMapAction.Stop,
+                        PlaceKinds = new[] { PlaceKind.Stop },
                         Target = at,
                         Places = new[] { at },
                     });
@@ -716,7 +719,7 @@ namespace CityAdvisor.src.Core.Transit
             {
                 Advice card = LineCard(line, "far", Severity.Warning, BusAdviceKeys.FarTitle, BusAdviceKeys.FarCause, BusAdviceKeys.FarFix,
                     new object[] { line.Number, far, Rounding.Whole(farLimit), farResidents, farJobs, Rounding.Whole(reach) }, null, farAt);
-                cards.Add(card with { Places = farPlaces });
+                cards.Add(card with { Places = farPlaces, PlaceKinds = farPlaces.Select(_ => PlaceKind.Street).ToList() });
             }
 
             OneWayCard(line, roads, stops, reach, cards);
@@ -750,7 +753,7 @@ namespace CityAdvisor.src.Core.Transit
             {
                 Advice card = LineCard(line, "oneWay", Severity.Info, BusAdviceKeys.OneWayTitle, BusAdviceKeys.OneWayCause, BusAdviceKeys.OneWayFix,
                     new object[] { line.Number, places.Count, Rounding.Whole(reach) }, null, places[0]);
-                cards.Add(card with { Places = places });
+                cards.Add(card with { Places = places, PlaceKinds = places.Select(_ => PlaceKind.Stop).ToList() });
             }
         }
 

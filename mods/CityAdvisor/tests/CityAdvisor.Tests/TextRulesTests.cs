@@ -19,6 +19,9 @@ namespace CityAdvisor.Tests
         /// <summary>The keys added or changed in 1.3.0 (Parts A, B and C2 and the moved land note), without the prefix.</summary>
         private static readonly string[] ChangedKeys =
         {
+            // 1.3.0: the singular texts ("1 point") and the note of the rings
+            "health.fix.weakHospitalFund.one", "coach.tax.points.one", "coach.class.health.one", "coach.class.commute.one", "coach.class.tax.one",
+            "coach.class.housing.one", "coach.health.cause.one", "coach.do.taxPoints.one", "coach.effect.health.one", "rings.noneOpen",
             // Part A (approved texts)
             "coach.class.tax", "coach.tax.cost", "coach.cost.taxes", "coach.cost.taxesPerPoint", "alert.jobs.fixTax",
             "coach.debt.months", "help.pulse.productivity",
@@ -45,6 +48,14 @@ namespace CityAdvisor.Tests
             "demand.max.fix", "whatsnew.v130.money.title", "whatsnew.v130.money.body", "whatsnew.v130.demand.title",
             "whatsnew.v130.demand.body", "whatsnew.v130.consequence.title", "whatsnew.v130.consequence.body",
             "whatsnew.v121.title", "whatsnew.v121.body",
+            // The money advice: how much and its impact
+            "finance.bankrupt.fixTax", "finance.bankrupt.fixTaxPart", "finance.bankrupt.fixWait", "finance.negative.fixDebtRate",
+            "finance.negative.fixDebtStop", "finance.negative.fixTax", "finance.negative.fixTaxPart", "finance.debt.fixRate",
+            "demand.abandon.fixJobsTax", "insight.expensiveSave", "fix.lowBuildingBudgetCost", "fix.lowBuildingBudgetGroup",
+            "advice.oversupply.fixSave", "health.fix.weakHospitalFund", "coach.class.upperTaxCost", "coach.jobs.noneTax",
+            "coach.do.cutWasteTen", "coach.effect.cutWasteTen", "coach.effect.debtRateStop", "coach.effect.debtSoonerZero",
+            "coach.effect.partJobs", "coach.do.debtRateDown", "coach.do.debtRateUp", "coach.effect.debtRateDown",
+            "coach.effect.debtSooner", "coach.debt.rate",
         };
 
         /// <summary>1.3.0 C1, C5 and the audit fixes: the keys that the audit added or changed (also in <see cref="ChangedKeys"/>).</summary>

@@ -26,8 +26,8 @@ namespace CityAdvisor.src.Core.City
     {
         public const int MaxSteps = 6;
 
-        private const float MiddleWealth = 40f;     // Wealth from which a low-income home moves up
-        private const float UpperWealth = 70f;      // The same for a middle-income home
+        private const float MiddleWealth = 41f;     // Wealth from which a low-income home moves up (the game: potential 1 from 41.0)
+        private const float UpperWealth = 71f;      // The same for a middle-income home (from 71.0)
         private const float GoodTaxScore = 60f;     // At this tax score the tax neither adds nor takes wealth
 
         public static IReadOnlyList<CoachStep> Plan(MilestoneGoalView goal, CoachInputs input)
@@ -44,11 +44,11 @@ namespace CityAdvisor.src.Core.City
                     steps = Taxes(goal, input);
                     break;
                 case "ms_middle":
-                    steps = Class(input.Economy?.Low, MiddleWealth);
+                    steps = Class(input.Economy?.Low, MiddleWealth, input.Finance);
                     break;
                 case "ms_upper5":
                 case "ms_upper20":
-                    steps = Class(input.Economy?.Middle, UpperWealth);
+                    steps = Class(input.Economy?.Middle, UpperWealth, input.Finance);
                     break;
                 case "ms_education60":
                 case "ms_education90":
@@ -77,7 +77,7 @@ namespace CityAdvisor.src.Core.City
                     if (input.Economy != null)
                     {
                         steps.Add(input.Economy.JobDemand < 1f
-                            ? Step(CoachKeys.JobsNone, Round1(input.Economy.Unemployment))
+                            ? NoJobs(input)
                             : Step(CoachKeys.Jobs, Round1(input.Economy.Unemployment), Rounding.Whole(input.Economy.JobDemand)));
                     }
                     break;
@@ -89,6 +89,20 @@ namespace CityAdvisor.src.Core.City
         }
 
         private static CoachStep Step(string key, params object[] args) => new(key, args);
+
+        /// <summary>A step with a count of points: the singular text for 1 point.</summary>
+        private static CoachStep PointStep(string key, int points, params object[] args) => new(HealthKeys.Counted(key, points), args);
+
+        /// <summary>The businesses want no more room: lower the dearest business tax, with its jobs and its cost when they are known.</summary>
+        private static CoachStep NoJobs(CoachInputs input)
+        {
+            float unemployment = Round1(input.Economy.Unemployment);
+            TaxLine top = input.Finance?.Taxes.Where(t => t.Class >= TaxClass.BasicRetail && t.Rate > 0f).OrderByDescending(t => t.Rate).FirstOrDefault();
+            int jobs = top == null ? 0 : JobsPerPoint(input.Economy, top);
+            return jobs > 0
+                ? Step(CoachKeys.JobsNoneTax, unemployment, new TextRef(BusinessClassKey(top.Class)), jobs, new MoneyArg(top.Income / top.Rate))
+                : Step(CoachKeys.JobsNone, unemployment);
+        }
 
         private static float Round1(float value) => (float)Math.Round(value, 1);
 
@@ -129,7 +143,7 @@ namespace CityAdvisor.src.Core.City
                 int points = (int)Math.Floor(flow / perPoint);
                 if (points >= 1)
                 {
-                    steps.Add(Step(CoachKeys.TaxPoints, points, new MoneyArg(perPoint)));
+                    steps.Add(PointStep(CoachKeys.TaxPoints, points, points, new MoneyArg(perPoint)));
                 }
             }
 
@@ -152,7 +166,7 @@ namespace CityAdvisor.src.Core.City
             {
                 // Each point of residential rate is 0.6 × 100 / 45 points of tax score (the work place's rate weighs the
                 // other 0.4); the tax term of the wealth is productivity × score / 100 × 0.7. So about 0.93 × productivity / 100.
-                steps.Add(Step(CoachKeys.TaxWealth, Round1(0.7f * (0.6f * 100f / 45f) * low.AvgProductivity / 100f)));
+                steps.Add(Step(CoachKeys.TaxWealth, Round1(MoneyPlans.WealthPerTaxPoint(low.AvgProductivity))));
             }
             return steps;
         }
@@ -175,9 +189,16 @@ namespace CityAdvisor.src.Core.City
                 .Sum(g => g.First().Snapshot.MonthlyCost);
         }
 
+        /// <summary>What 10 points less budget saves each month in the oversized buildings that have a budget of their own.</summary>
+        private static float OversizedSaving(CityReport report)
+        {
+            return report == null ? 0f
+                : report.Buildings.Where(b => b.Diagnosis.Problem == ProblemId.Expenses).Sum(b => CostInsight.TenPointSaving(b.Snapshot));
+        }
+
         // ---- Middle and high income classes ----
 
-        private static List<CoachStep> Class(ClassStats s, float wealthNeeded)
+        private static List<CoachStep> Class(ClassStats s, float wealthNeeded, FinanceSnapshot finance)
         {
             List<CoachStep> steps = new();
             if (s == null || s.Lots <= 0)
@@ -187,10 +208,22 @@ namespace CityAdvisor.src.Core.City
 
             steps.Add(Step(CoachKeys.ClassReady, s.ReadyToUpgrade, Rounding.Whole(s.AvgWealth), Rounding.Whole(wealthNeeded)));
             steps.AddRange(Brakes(s).Select(b => b.Step));
+            if (wealthNeeded == UpperWealth)
+            {
+                // The upper class comes only from the middle class, so the tax of the middle-income class is the one that counts.
+                TaxLine middle = finance?.Taxes.FirstOrDefault(t => t.Class == TaxClass.MiddleIncome);
+                steps.Add(middle != null && middle.Rate > UpperClassTax && middle.Income > 0f
+                    ? Step(CoachKeys.ClassUpperTaxCost, Rounding.Whole(middle.Rate), new MoneyArg(middle.Income * (middle.Rate - UpperClassTax) / middle.Rate),
+                        new MoneyArg(middle.Income))
+                    : Step(CoachKeys.ClassUpperTax));
+            }
             return steps;
         }
 
-        private enum Brake { Productivity, Health, Commute, Tax }
+        /// <summary>The middle-income rate that the upper-class text names.</summary>
+        private const float UpperClassTax = 5f;
+
+        private enum Brake { Productivity, Health, Commute, Housing, Tax }
 
         /// <summary>
         /// The brakes of a class, in points of wealth from the game's formula. The three largest, from the largest.
@@ -200,13 +233,23 @@ namespace CityAdvisor.src.Core.City
             List<(float Points, Brake Kind, CoachStep Step)> brakes = new()
             {
                 ((100f - s.AvgProductivity) * 0.42f, Brake.Productivity, Step(CoachKeys.ClassProductivity, Rounding.Whole(s.AvgProductivity))),
-                (0.7f * s.AvgHealthcareCost, Brake.Health, Step(CoachKeys.ClassHealth, Rounding.Whole(0.7f * s.AvgHealthcareCost))),
-                (s.AvgCommutePenalty, Brake.Commute, Step(CoachKeys.ClassCommute, Rounding.Whole(s.ShareCommuteOver400), Rounding.Whole(s.AvgCommutePenalty))),
+                (0.7f * s.AvgHealthcareCost, Brake.Health, PointStep(CoachKeys.ClassHealth, Rounding.Whole(0.7f * s.AvgHealthcareCost), Rounding.Whole(0.7f * s.AvgHealthcareCost))),
+                (s.AvgCommutePenalty, Brake.Commute, PointStep(CoachKeys.ClassCommute, Rounding.Whole(s.AvgCommutePenalty), Rounding.Whole(s.ShareCommuteOver400), Rounding.Whole(s.AvgCommutePenalty))),
             };
+            if (s.AvgPropertyRent is float rent)
+            {
+                // The rent takes 0.3 of the room below 100 (the spec of P7.2). Not shown when the rent was not read.
+                float housingPoints = 0.3f * (100f - rent);
+                // The cause is the cost with less affordability: the land or the building.
+                bool land = (s.AvgLandAffordable ?? 0f) <= (s.AvgBuildingAffordable ?? 0f);
+                brakes.Add((housingPoints, Brake.Housing, PointStep(CoachKeys.ClassHousing, Rounding.Whole(housingPoints), Rounding.Whole(housingPoints),
+                    new TextRef(land ? CoachKeys.ClassHousingLand : CoachKeys.ClassHousingBuilding))));
+            }
+
             if (s.AvgTaxScore < GoodTaxScore)
             {
                 float taxPoints = s.AvgProductivity / 100f * 0.7f * (GoodTaxScore - s.AvgTaxScore);
-                brakes.Add((taxPoints, Brake.Tax, Step(CoachKeys.ClassTax, Rounding.Whole(taxPoints))));
+                brakes.Add((taxPoints, Brake.Tax, PointStep(CoachKeys.ClassTax, Rounding.Whole(taxPoints), Rounding.Whole(taxPoints))));
             }
 
             return brakes.Where(b => b.Points >= 0.5f).OrderByDescending(b => b.Points).Take(3).ToList();
@@ -290,9 +333,10 @@ namespace CityAdvisor.src.Core.City
                 double months = Math.Log(goal.Target / 100.0 * f.ModeledGdp / f.DebtTotal) / Math.Log(1.0 - (rate / 100.0));
                 steps.Add(Step(CoachKeys.DebtMonths, Math.Max(1, (int)Math.Ceiling(months)), rate));
             }
-            if (f.DebtTotal / 100.0 < f.MonthlyCashFlow)
+            DebtRateChange raise = MoneyPlans.RaiseDebtRate(f);
+            if (raise != null)
             {
-                steps.Add(Step(CoachKeys.DebtRate));
+                steps.Add(Step(CoachKeys.DebtRate, raise.From, raise.To, new MoneyArg((float)raise.Monthly)));
             }
             return steps;
         }
@@ -307,7 +351,7 @@ namespace CityAdvisor.src.Core.City
 
             foreach (CausePoints cause in input.Report.Health.Causes.Take(2))
             {
-                steps.Add(Step(CoachKeys.HealthCause, new TextRef(HealthKeys.Part(cause.Cause)), cause.Points));
+                steps.Add(PointStep(CoachKeys.HealthCause, cause.Points, new TextRef(HealthKeys.Part(cause.Cause)), cause.Points));
             }
             return steps;
         }

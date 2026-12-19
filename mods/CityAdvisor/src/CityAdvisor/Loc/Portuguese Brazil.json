@@ -93,8 +93,44 @@
       "text": "Mostra no mapa só estas casas: vermelho crítico, laranja aviso, amarelo observar. Clique de novo, aperte {0} ou o X da barra do mapa para ver tudo."
     },
     {
+      "key": "cityadvisor.action.showBuildings",
+      "text": "Ver edifícios ({0})"
+    },
+    {
+      "key": "cityadvisor.action.goBuilding",
+      "text": "Ir ao edifício"
+    },
+    {
+      "key": "cityadvisor.action.showPlacesTooltip",
+      "text": "Mostra no mapa só estes lugares: vermelho crítico, laranja aviso, amarelo observar. Pressione de novo, {0} ou o X da barra do mapa para ver tudo."
+    },
+    {
       "key": "cityadvisor.map.affectedHome",
       "text": "Casa afetada"
+    },
+    {
+      "key": "cityadvisor.map.affectedBuilding",
+      "text": "Edifício afetado"
+    },
+    {
+      "key": "cityadvisor.map.affectedShop",
+      "text": "Comércio afetado"
+    },
+    {
+      "key": "cityadvisor.map.affectedOffice",
+      "text": "Escritório afetado"
+    },
+    {
+      "key": "cityadvisor.map.affectedIndustry",
+      "text": "Indústria afetada"
+    },
+    {
+      "key": "cityadvisor.map.affectedStreet",
+      "text": "Rua afetada"
+    },
+    {
+      "key": "cityadvisor.map.affectedStop",
+      "text": "Parada afetada"
     },
     {
       "key": "cityadvisor.card.none",
@@ -377,6 +413,14 @@
       "text": "Aumente o orçamento do edifício no inspetor dele."
     },
     {
+      "key": "cityadvisor.fix.lowBuildingBudgetCost",
+      "text": "Aumente o orçamento do edifício de {0}% para 100% no inspetor dele: cerca de {1}/mês a mais. A qualidade do serviço sobe na mesma proporção."
+    },
+    {
+      "key": "cityadvisor.fix.lowBuildingBudgetGroup",
+      "text": "Aumente o orçamento para 100% no inspetor de cada edifício ({0}): cerca de {1}/mês a mais no total. A qualidade do serviço sobe na mesma proporção."
+    },
+    {
       "key": "cityadvisor.cause.lowBuildingBudget",
       "text": "Orçamento do edifício {0}% (financiamento da cidade {1}%). O custo e a qualidade do serviço caem com ele."
     },
@@ -517,6 +561,10 @@
       "text": "Até 400 m, a distância não penaliza um prédio. Mais longe, penaliza. Não é um limite rígido."
     },
     {
+      "key": "cityadvisor.rings.noneOpen",
+      "text": "Abra um serviço para ver seus anéis de 400 m."
+    },
+    {
       "key": "cityadvisor.settings.rings",
       "text": "Mostrar anéis de 400 m"
     },
@@ -559,6 +607,10 @@
     {
       "key": "cityadvisor.insight.expensive",
       "text": "Caro para o uso: considere reduzir o orçamento ou fechar."
+    },
+    {
+      "key": "cityadvisor.insight.expensiveSave",
+      "text": "Caro para o uso: 10 pontos a menos de orçamento economizam {0}/mês; fechar economiza {1}/mês."
     },
     {
       "key": "cityadvisor.cost.label",
@@ -787,6 +839,10 @@
     {
       "key": "cityadvisor.advice.oversupply.fix",
       "text": "Reduza o orçamento dele ou não construa mais {0} por enquanto."
+    },
+    {
+      "key": "cityadvisor.advice.oversupply.fixSave",
+      "text": "Reduza o orçamento dele em 10 pontos: economiza cerca de {4}/mês e a qualidade do serviço cai na mesma proporção. Não construa mais {0} por enquanto."
     },
     {
       "key": "cityadvisor.advice.notNeeded.title",
@@ -1287,6 +1343,14 @@
     {
       "key": "cityadvisor.health.fix.weakHospital",
       "text": "Melhore o hospital: funcionários, orçamento ou mais vagas. Um hospital lotado atende pior."
+    },
+    {
+      "key": "cityadvisor.health.fix.weakHospitalFund",
+      "text": "Aumente o financiamento e o orçamento dos hospitais para 100%: cerca de {5}/mês a mais e até +{6} pontos de saúde para estas casas. Se um hospital estiver lotado, adicione funcionários ou vagas."
+    },
+    {
+      "key": "cityadvisor.health.fix.weakHospitalFund.one",
+      "text": "Aumente o financiamento e o orçamento dos hospitais para 100%: cerca de {5}/mês a mais e até +{6} ponto de saúde para estas casas. Se um hospital estiver lotado, adicione funcionários ou vagas."
     },
     {
       "key": "cityadvisor.health.fix.longTrip",
@@ -2053,6 +2117,18 @@
       "text": "Aumente os impostos ou corte custos até o caixa ficar positivo. Depois abra de novo os edifícios fechados."
     },
     {
+      "key": "cityadvisor.finance.bankrupt.fixTax",
+      "text": "Aumente todos os impostos (pontos: {1}): o saldo vai para cerca de {2}/mês e o caixa fica positivo em cerca de {3} meses. Depois abra de novo os edifícios fechados."
+    },
+    {
+      "key": "cityadvisor.finance.bankrupt.fixTaxPart",
+      "text": "Aumente todos os impostos (pontos: {1}): cerca de +{2}/mês. Corte também {3}/mês de custos, para ter caixa positivo em {4} meses. Depois abra de novo os edifícios fechados."
+    },
+    {
+      "key": "cityadvisor.finance.bankrupt.fixWait",
+      "text": "Mantenha este saldo ({1}/mês) e não gaste: o caixa fica positivo em cerca de {2} meses. Depois abra de novo os edifícios fechados."
+    },
+    {
       "key": "cityadvisor.finance.negative.title",
       "text": "A cidade perde {0} por mês"
     },
@@ -2075,6 +2151,10 @@
     {
       "key": "cityadvisor.finance.debt.fix",
       "text": "Pague a dívida quando o balanço mensal for positivo. Mais dívida gera mais inflação."
+    },
+    {
+      "key": "cityadvisor.finance.debt.fixRate",
+      "text": "Na janela Orçamento, aumente o pagamento da dívida de {3}% para {4}%: custa cerca de {5}/mês a mais. A dívida fica abaixo da metade do limite em cerca de {6} meses."
     },
     {
       "key": "cityadvisor.plan.price",
@@ -2349,6 +2429,10 @@
       "text": "Baixe 1 ponto por mês. Agora você pode baixar {0} pontos sem saldo negativo ({1}/mês por ponto)."
     },
     {
+      "key": "cityadvisor.coach.tax.points.one",
+      "text": "Baixe 1 ponto por mês. Agora você pode baixar {0} ponto sem saldo negativo ({1}/mês por ponto)."
+    },
+    {
       "key": "cityadvisor.coach.tax.sources",
       "text": "Procure primeiro o dinheiro: os prédios marcados como Excesso custam {0}/mês."
     },
@@ -2369,12 +2453,48 @@
       "text": "Os gastos com saúde tiram {0} pontos de riqueza. Melhor saúde os reduz."
     },
     {
+      "key": "cityadvisor.coach.class.health.one",
+      "text": "Os gastos com saúde tiram {0} ponto de riqueza. Melhor saúde os reduz."
+    },
+    {
       "key": "cityadvisor.coach.class.commute",
       "text": "{0}% dos moradores levam mais de 400 segundos de jogo para chegar ao trabalho ({1} pontos perdidos). Coloque empregos e transporte por perto."
     },
     {
+      "key": "cityadvisor.coach.class.commute.one",
+      "text": "{0}% dos moradores levam mais de 400 segundos de jogo para chegar ao trabalho ({1} ponto perdido). Coloque empregos e transporte por perto."
+    },
+    {
       "key": "cityadvisor.coach.class.tax",
       "text": "Os impostos tiram {0} pontos de riqueza. O jogo soma o imposto da casa (60%) e o do local de trabalho (40%). Juntos passam de 18%."
+    },
+    {
+      "key": "cityadvisor.coach.class.tax.one",
+      "text": "Os impostos tiram {0} ponto de riqueza. O jogo soma o imposto da casa (60%) e o do local de trabalho (40%). Juntos passam de 18%."
+    },
+    {
+      "key": "cityadvisor.coach.class.housing",
+      "text": "A moradia tira {0} pontos de riqueza. Causa principal: {1}."
+    },
+    {
+      "key": "cityadvisor.coach.class.housing.one",
+      "text": "A moradia tira {0} ponto de riqueza. Causa principal: {1}."
+    },
+    {
+      "key": "cityadvisor.coach.class.housingLand",
+      "text": "terreno caro"
+    },
+    {
+      "key": "cityadvisor.coach.class.housingBuilding",
+      "text": "um edifício caro"
+    },
+    {
+      "key": "cityadvisor.coach.class.upperTax",
+      "text": "Para a classe alta: reduza o imposto da renda média. Com 5%, basta produtividade de 83 a 96. Com 0%, de 77 a 88."
+    },
+    {
+      "key": "cityadvisor.coach.class.upperTaxCost",
+      "text": "Para a classe alta: reduza o imposto da renda média (agora {0}%). Com 5%, basta produtividade de 83 a 96: custa {1}/mês agora. Com 0%, de 77 a 88: {2}/mês."
     },
     {
       "key": "cityadvisor.coach.edu.full",
@@ -2402,11 +2522,15 @@
     },
     {
       "key": "cityadvisor.coach.debt.rate",
-      "text": "Seu saldo permite uma taxa de pagamento da dívida maior."
+      "text": "Seu saldo permite um pagamento da dívida de {1}% (agora {0}%): cerca de {2}/mês a mais."
     },
     {
       "key": "cityadvisor.coach.health.cause",
       "text": "{0}: {1} pontos de saúde perdidos."
+    },
+    {
+      "key": "cityadvisor.coach.health.cause.one",
+      "text": "{0}: {1} ponto de saúde perdido."
     },
     {
       "key": "cityadvisor.coach.part",
@@ -2785,6 +2909,22 @@
       "text": "Os impostos pagam os serviços. A perda é o pagamento da dívida ({2}) e seus juros ({3}). Acaba quando a dívida é paga; uma taxa de pagamento menor no orçamento ajuda agora."
     },
     {
+      "key": "cityadvisor.finance.negative.fixDebtRate",
+      "text": "Na janela Orçamento, baixe o pagamento da dívida de {4}% para {5}%: o saldo vai para cerca de {6}/mês. A dívida cai então pela metade em cerca de {7} meses, não em {8}."
+    },
+    {
+      "key": "cityadvisor.finance.negative.fixDebtStop",
+      "text": "Na janela Orçamento, baixe o pagamento da dívida de {4}% para 0%: o saldo vai para cerca de {5}/mês. Com 0%, a dívida não diminui e os juros ({3}/mês) continuam."
+    },
+    {
+      "key": "cityadvisor.finance.negative.fixTax",
+      "text": "Aumente todos os impostos (pontos: {4}): o saldo vai para cerca de {5}/mês. Ou corte {0}/mês de custos: veja cada serviço na aba Cidade. Mais impostos reduzem a riqueza e as vagas."
+    },
+    {
+      "key": "cityadvisor.finance.negative.fixTaxPart",
+      "text": "Aumente todos os impostos (pontos: {4}): cerca de +{5}/mês. Corte também {6}/mês de custos: veja cada serviço na aba Cidade. Mais impostos reduzem a riqueza e as vagas."
+    },
+    {
       "key": "cityadvisor.city.verdict.parts",
       "text": "Como o saldo se forma: impostos menos serviços {0} · pagamento da dívida {1} · juros {2} · inflação {3} · fundo {4}"
     },
@@ -2961,16 +3101,28 @@
       "text": "Baixe o orçamento dos prédios marcados como Superdimensionado (Serviços, ordene por Custo)."
     },
     {
+      "key": "cityadvisor.coach.do.cutWasteTen",
+      "text": "Baixe em 10 pontos o orçamento dos prédios marcados como Superdimensionado (Serviços, ordene por Custo)."
+    },
+    {
       "key": "cityadvisor.coach.effect.cutWaste",
       "text": "Agora custam {0}/mês."
     },
     {
+      "key": "cityadvisor.coach.effect.cutWasteTen",
+      "text": "Agora custam {0}/mês: isso economiza cerca de {1}/mês. A qualidade do serviço cai na mesma proporção."
+    },
+    {
       "key": "cityadvisor.coach.do.debtRateDown",
-      "text": "Na janela Orçamento, baixe a taxa de pagamento da dívida."
+      "text": "Na janela Orçamento, baixe o pagamento da dívida de {0}% para {1}%."
     },
     {
       "key": "cityadvisor.coach.effect.debtRateDown",
-      "text": "Até {0}/mês livres agora. A dívida cai mais devagar."
+      "text": "Cerca de {0}/mês livres agora. A dívida cai pela metade em cerca de {1} meses, não em {2}."
+    },
+    {
+      "key": "cityadvisor.coach.effect.debtRateStop",
+      "text": "Cerca de {0}/mês livres agora. Com 0%, a dívida não diminui e os juros continuam."
     },
     {
       "key": "cityadvisor.coach.do.taxTo",
@@ -2983,6 +3135,10 @@
     {
       "key": "cityadvisor.coach.do.taxPoints",
       "text": "Baixe agora os impostos das casas em {0} pontos, depois 1 ponto por mês."
+    },
+    {
+      "key": "cityadvisor.coach.do.taxPoints.one",
+      "text": "Baixe agora os impostos das casas em {0} ponto, depois 1 ponto por mês."
     },
     {
       "key": "cityadvisor.coach.effect.wealthPerPoint",
@@ -3034,11 +3190,15 @@
     },
     {
       "key": "cityadvisor.coach.do.debtRateUp",
-      "text": "Na janela Orçamento, aumente a taxa de pagamento da dívida."
+      "text": "Na janela Orçamento, aumente o pagamento da dívida de {0}% para {1}%."
     },
     {
       "key": "cityadvisor.coach.effect.debtSooner",
-      "text": "A dívida chega à meta mais cedo."
+      "text": "A dívida chega à meta em cerca de {0} meses, não em {1}."
+    },
+    {
+      "key": "cityadvisor.coach.effect.debtSoonerZero",
+      "text": "A dívida chega à meta em cerca de {0} meses. Com 0%, ela nunca diminui."
     },
     {
       "key": "cityadvisor.coach.do.hospital",
@@ -3059,6 +3219,10 @@
     {
       "key": "cityadvisor.coach.effect.health",
       "text": "Até +{0} pontos de saúde."
+    },
+    {
+      "key": "cityadvisor.coach.effect.health.one",
+      "text": "Até +{0} ponto de saúde."
     },
     {
       "key": "cityadvisor.coach.do.shops",
@@ -3091,6 +3255,10 @@
     {
       "key": "cityadvisor.coach.effect.part",
       "text": "{0} está em {1} de 100: a parte mais fraca."
+    },
+    {
+      "key": "cityadvisor.coach.effect.partJobs",
+      "text": "{0} está em {1} de 100: a parte mais fraca. Cada ponto a menos dá cerca de {2} vagas."
     },
     {
       "key": "cityadvisor.panel.andMore",
@@ -3235,6 +3403,10 @@
     {
       "key": "cityadvisor.coach.jobs.none",
       "text": "Desemprego {0}%. As empresas não querem mais espaço agora. Reduza um imposto sobre empresas, ou espere: mais moradores trazem mais empresas."
+    },
+    {
+      "key": "cityadvisor.coach.jobs.noneTax",
+      "text": "Desemprego {0}%. As empresas não querem mais espaço agora. Baixe o imposto de {1} em 1 ponto: cerca de {2} vagas a mais, por {3}/mês a menos em impostos agora."
     },
     {
       "key": "cityadvisor.coach.pop.none",
@@ -3467,6 +3639,10 @@
     {
       "key": "cityadvisor.demand.abandon.fixJobs",
       "text": "Não zoneie mais destas empresas. Zoneie casas, ou baixe o imposto delas: com cada ponto a menos, as empresas querem mais vagas."
+    },
+    {
+      "key": "cityadvisor.demand.abandon.fixJobsTax",
+      "text": "Não zoneie mais destas empresas. Zoneie casas, ou baixe o imposto de {0} em 1 ponto: cerca de {1} vagas a mais, por {2}/mês a menos em impostos agora."
     },
     {
       "key": "cityadvisor.demand.surplus.title",

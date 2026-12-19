@@ -3454,8 +3454,7 @@ namespace CityAdvisor.src
             // The 400 m rings follow the markers (F6): hidden when the markers are off.
             if (settings.showRings && settings.showMarkers)
             {
-                var shown = report.Buildings.Where(b => b.Snapshot.IsBuilt && b.IsOpen
-                    && b.Snapshot.Service.HasValue && view.PassesBuilding(b)).ToList();
+                var shown = report.Buildings.Where(b => RingRules.HasRing(b) && view.PassesBuilding(b)).ToList();
                 overlay.ShowRings(shown);
                 if (shown.Count != ringsLogged)
                 {
@@ -3474,7 +3473,7 @@ namespace CityAdvisor.src
 
         /// <summary>
         /// The pulsing rings on the homes of the focused card: red critical, orange warning, yellow watch, and the
-        /// label "Affected home" on a single one. They go when the markers go off (F6) or the card's category leaves the
+        /// label of its kind ("Affected home", "Affected shop"...) on a single one. They go when the markers go off (F6) or the card's category leaves the
         /// filter, and do not come back.
         /// </summary>
         private void RedrawFocus(ViewFilter view)
@@ -3532,7 +3531,7 @@ namespace CityAdvisor.src
                 Color colour = level == Severity.Critical ? Palette.MapRed : level == Severity.Warning ? Palette.ChipWarning : Palette.ChipWatch;
                 places.Add((new Vector3(p.X, p.Y + 8f, p.Z), colour));
             }
-            map.SetFocus(places, formatter.Get(TextKeys.MapAffectedHome));
+            map.SetFocus(places, formatter.Get(PlaceNames.MarkerKey(focused.KindOfPlace(0))));
         }
 
         /// <summary>The lines named by the stop proposals of the coverage card, to draw their routes with the pins. Null for any other card.</summary>

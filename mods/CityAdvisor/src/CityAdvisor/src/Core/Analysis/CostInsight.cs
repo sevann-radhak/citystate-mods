@@ -33,6 +33,15 @@ namespace CityAdvisor.src.Core.Analysis
             return b.Category.IsUtility() || b.Users <= 0f ? 0f : b.MonthlyCost / b.Users;
         }
 
+        /// <summary>
+        /// What 10 points less of the building's own budget saves each month: the cost is in proportion to the budget
+        /// (LotData.GetServiceCost). 0 for utilities and depots (no budget of their own) and for a budget of 10 % or less.
+        /// </summary>
+        public static float TenPointSaving(BuildingSnapshot b)
+        {
+            return b.Category.IsUtility() || b.IsFleet || b.BuildingBudget <= 10f ? 0f : b.MonthlyCost * 10f / b.BuildingBudget;
+        }
+
         /// <summary>Little used and costing more than the median of its category.</summary>
         public static bool IsExpensiveForUse(BuildingReport report, float median)
         {

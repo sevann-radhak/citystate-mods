@@ -2,7 +2,9 @@ using CityAdvisor.src.Core.Analysis;
 using CityAdvisor.src.Core.City;
 using CityAdvisor.src.Core.Domain;
 using CityAdvisor.src.Core.Localization;
+using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace CityAdvisor.src.Core.Advising
 {
@@ -23,20 +25,20 @@ namespace CityAdvisor.src.Core.Advising
 
             if (f.IsBankrupt)
             {
+                (string bankruptFix, object[] numbers) = BankruptFix(f);
                 result.Add(Card("bankrupt", Severity.Critical, Impact.CityWide, TextKeys.FinanceBankruptTitle,
-                    TextKeys.FinanceBankruptCause, TextKeys.FinanceBankruptFix, new MoneyArg((float)f.Balance)));
+                    TextKeys.FinanceBankruptCause, bankruptFix, new object[] { new MoneyArg((float)f.Balance) }.Concat(numbers).ToArray()));
             }
             else if (f.MonthlyCashFlow < 0)
             {
                 int months = FinanceMath.MonthsOfCash(f) ?? 0;
                 Severity severity = months < FinanceMath.WarningMonths ? Severity.Warning : Severity.Watch;
-                // When the taxes pay the services, the loss is the debt (payment and interest), not the taxes.
-                string fix = f.TaxRevenue - f.ServiceCosts >= 0.0 ? TextKeys.FinanceNegativeFixDebt : TextKeys.FinanceNegativeFix;
+                (string fix, object[] numbers) = NegativeFix(f);
                 // G-13: with less than a month of cash the text says so, and the cause is not "0 months".
                 string causeKey = months == 0 ? TextKeys.FinanceNegativeCauseNow : TextKeys.FinanceNegativeCause;
                 result.Add(Card("negative", severity, Impact.Economy, TextKeys.FinanceNegativeTitle,
-                    causeKey, fix, new MoneyArg((float)-f.MonthlyCashFlow), months,
-                    new MoneyArg((float)f.DebtPayment), new MoneyArg((float)f.DebtInterest)) with
+                    causeKey, fix, new object[] { new MoneyArg((float)-f.MonthlyCashFlow), months,
+                    new MoneyArg((float)f.DebtPayment), new MoneyArg((float)f.DebtInterest) }.Concat(numbers).ToArray()) with
                 {
                     ConsequenceKey = months == 0 ? TextKeys.ConsequenceFinanceNegativeNow : TextKeys.ConsequenceFinanceNegative,
                     NoteKey = TextKeys.FinanceNegativeNote,   // practice 3: stop in time
@@ -45,9 +47,15 @@ namespace CityAdvisor.src.Core.Advising
 
             if (FinanceMath.IsHighDebt(f))
             {
+                DebtRateChange raise = MoneyPlans.RaiseDebtRate(f);
+                object[] numbers = raise == null ? Array.Empty<object>() : new object[]
+                {
+                    raise.From, raise.To, new MoneyArg((float)raise.Monthly),
+                    MoneyPlans.MonthsToShare(FinanceMath.HighDebtShare * f.DebtLimit / f.DebtTotal, raise.To) ?? 0,
+                };
                 result.Add(Card("debt", Severity.Warning, Impact.Economy, TextKeys.FinanceDebtTitle, TextKeys.FinanceDebtCause,
-                    TextKeys.FinanceDebtFix, Rounding.Whole((float)(f.DebtTotal / f.DebtLimit * 100.0)),
-                    new MoneyArg((float)f.DebtTotal), new MoneyArg((float)f.DebtLimit)) with { ConsequenceKey = TextKeys.ConsequenceFinanceDebt });
+                    raise == null ? TextKeys.FinanceDebtFix : TextKeys.FinanceDebtFixRate, new object[] { Rounding.Whole((float)(f.DebtTotal / f.DebtLimit * 100.0)),
+                    new MoneyArg((float)f.DebtTotal), new MoneyArg((float)f.DebtLimit) }.Concat(numbers).ToArray()) with { ConsequenceKey = TextKeys.ConsequenceFinanceDebt });
             }
 
             // At most one card about the spare cash (1.3.0, C1). Watch level: not a problem.
@@ -58,6 +66,59 @@ namespace CityAdvisor.src.Core.Advising
             }
             return result;
         }
+
+        /// <summary>
+        /// The fix of a negative balance and its numbers, from {4}. When the taxes pay the services, the loss is the debt: a lower
+        /// payment rate. Else, the points to raise. Without those data, the texts without numbers.
+        /// </summary>
+        private static (string Key, object[] Args) NegativeFix(FinanceSnapshot f)
+        {
+            double need = -f.MonthlyCashFlow;
+            bool debtLoss = f.TaxRevenue - f.ServiceCosts >= 0.0;
+            DebtRateChange lower = debtLoss ? MoneyPlans.LowerDebtRate(f, need) : null;
+            if (lower != null)
+            {
+                var after = new MoneyArg((float)(f.MonthlyCashFlow + lower.Monthly));
+                int? slower = MoneyPlans.MonthsToShare(0.5, lower.To);
+                return slower.HasValue
+                    ? (TextKeys.FinanceNegativeFixDebtRate, new object[] { lower.From, lower.To, after, slower.Value, MoneyPlans.MonthsToShare(0.5, lower.From) ?? 0 })
+                    : (TextKeys.FinanceNegativeFixDebtStop, new object[] { lower.From, after });
+            }
+
+            TaxRaise raise = MoneyPlans.RaiseFor(f, need);
+            if (raise == null)
+            {
+                return (debtLoss ? TextKeys.FinanceNegativeFixDebt : TextKeys.FinanceNegativeFix, Array.Empty<object>());
+            }
+
+            return raise.Missing > 0.0
+                ? (TextKeys.FinanceNegativeFixTaxPart, new object[] { raise.Points, new MoneyArg((float)raise.Gain), new MoneyArg((float)raise.Missing) })
+                : (TextKeys.FinanceNegativeFixTax, new object[] { raise.Points, new MoneyArg((float)(f.MonthlyCashFlow + raise.Gain)) });
+        }
+
+        /// <summary>The fix of a bankrupt city and its numbers, from {1}: a positive cash within <see cref="MoneyPlans.RecoveryMonths"/> months.</summary>
+        private static (string Key, object[] Args) BankruptFix(FinanceSnapshot f)
+        {
+            double hole = Math.Max(0.0, -f.Balance);
+            double need = (hole / MoneyPlans.RecoveryMonths) - f.MonthlyCashFlow;
+            if (need <= 0.0 && f.MonthlyCashFlow > 0.0)
+            {
+                return (TextKeys.FinanceBankruptFixWait, new object[] { new MoneyArg((float)f.MonthlyCashFlow), MonthsFor(hole, f.MonthlyCashFlow) });
+            }
+
+            TaxRaise raise = MoneyPlans.RaiseFor(f, need);
+            if (raise == null)
+            {
+                return (TextKeys.FinanceBankruptFix, Array.Empty<object>());
+            }
+
+            double after = f.MonthlyCashFlow + raise.Gain;
+            return raise.Missing > 0.0
+                ? (TextKeys.FinanceBankruptFixTaxPart, new object[] { raise.Points, new MoneyArg((float)raise.Gain), new MoneyArg((float)raise.Missing), MoneyPlans.RecoveryMonths })
+                : (TextKeys.FinanceBankruptFixTax, new object[] { raise.Points, new MoneyArg((float)after), MonthsFor(hole, after) });
+        }
+
+        private static int MonthsFor(double hole, double flow) => flow <= 0.0 ? MoneyPlans.RecoveryMonths : Math.Max(1, (int)Math.Ceiling(hole / flow));
 
         private static Advice IdleCard(FinanceSnapshot f, IdleCashAdvice idle)
         {

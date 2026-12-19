@@ -93,8 +93,44 @@
       "text": "Toont alleen deze huizen op de kaart: rood kritiek, oranje waarschuwing, geel in de gaten houden. Klik nogmaals, druk op {0} of op het X in de kaartbalk om alles te zien."
     },
     {
+      "key": "cityadvisor.action.showBuildings",
+      "text": "Toon gebouwen ({0})"
+    },
+    {
+      "key": "cityadvisor.action.goBuilding",
+      "text": "Ga naar het gebouw"
+    },
+    {
+      "key": "cityadvisor.action.showPlacesTooltip",
+      "text": "Toont alleen deze plekken op de kaart: rood kritiek, oranje waarschuwing, geel in de gaten houden. Druk nogmaals, {0} of de X van de kaartbalk om alles te zien."
+    },
+    {
       "key": "cityadvisor.map.affectedHome",
       "text": "Getroffen huis"
+    },
+    {
+      "key": "cityadvisor.map.affectedBuilding",
+      "text": "Getroffen gebouw"
+    },
+    {
+      "key": "cityadvisor.map.affectedShop",
+      "text": "Getroffen winkel"
+    },
+    {
+      "key": "cityadvisor.map.affectedOffice",
+      "text": "Getroffen kantoor"
+    },
+    {
+      "key": "cityadvisor.map.affectedIndustry",
+      "text": "Getroffen industrie"
+    },
+    {
+      "key": "cityadvisor.map.affectedStreet",
+      "text": "Getroffen straat"
+    },
+    {
+      "key": "cityadvisor.map.affectedStop",
+      "text": "Getroffen halte"
     },
     {
       "key": "cityadvisor.card.none",
@@ -377,6 +413,14 @@
       "text": "Verhoog het budget van het gebouw in zijn inspecteur."
     },
     {
+      "key": "cityadvisor.fix.lowBuildingBudgetCost",
+      "text": "Verhoog het budget van het gebouw in zijn inspecteur van {0}% naar 100%: ongeveer {1}/maand meer. De kwaliteit van de dienst stijgt in dezelfde verhouding."
+    },
+    {
+      "key": "cityadvisor.fix.lowBuildingBudgetGroup",
+      "text": "Verhoog het budget naar 100% in de inspecteur van elk gebouw ({0}): samen ongeveer {1}/maand meer. De kwaliteit van de dienst stijgt in dezelfde verhouding."
+    },
+    {
       "key": "cityadvisor.cause.lowBuildingBudget",
       "text": "Gebouwbudget {0}% (financiering van de stad {1}%). Kosten en servicekwaliteit dalen daarmee."
     },
@@ -517,6 +561,10 @@
       "text": "Tot 400 m telt de afstand niet mee voor een gebouw. Verder wel. Het is geen harde grens."
     },
     {
+      "key": "cityadvisor.rings.noneOpen",
+      "text": "Open een dienst om de ringen van 400 m te zien."
+    },
+    {
       "key": "cityadvisor.settings.rings",
       "text": "Cirkels van 400 m tonen"
     },
@@ -559,6 +607,10 @@
     {
       "key": "cityadvisor.insight.expensive",
       "text": "Duur voor het gebruik: overweeg het budget te verlagen of te sluiten."
+    },
+    {
+      "key": "cityadvisor.insight.expensiveSave",
+      "text": "Duur voor het gebruik: 10 punten minder budget bespaart {0}/maand; sluiten bespaart {1}/maand."
     },
     {
       "key": "cityadvisor.cost.label",
@@ -787,6 +839,10 @@
     {
       "key": "cityadvisor.advice.oversupply.fix",
       "text": "Verlaag het budget, of bouw voorlopig niet meer van: {0}."
+    },
+    {
+      "key": "cityadvisor.advice.oversupply.fixSave",
+      "text": "Verlaag het budget met 10 punten: dat bespaart ongeveer {4}/maand en de kwaliteit van de dienst daalt in dezelfde verhouding. Bouw voorlopig niet meer van: {0}."
     },
     {
       "key": "cityadvisor.advice.notNeeded.title",
@@ -1287,6 +1343,14 @@
     {
       "key": "cityadvisor.health.fix.weakHospital",
       "text": "Verbeter het ziekenhuis: personeel, budget of meer plaatsen. Een vol ziekenhuis geeft minder zorg."
+    },
+    {
+      "key": "cityadvisor.health.fix.weakHospitalFund",
+      "text": "Verhoog de financiering en het budget van de ziekenhuizen naar 100%: ongeveer {5}/maand meer en tot +{6} gezondheidspunten voor deze woningen. Is een ziekenhuis vol, voeg dan personeel of plaatsen toe."
+    },
+    {
+      "key": "cityadvisor.health.fix.weakHospitalFund.one",
+      "text": "Verhoog de financiering en het budget van de ziekenhuizen naar 100%: ongeveer {5}/maand meer en tot +{6} gezondheidspunt voor deze woningen. Is een ziekenhuis vol, voeg dan personeel of plaatsen toe."
     },
     {
       "key": "cityadvisor.health.fix.longTrip",
@@ -2053,6 +2117,18 @@
       "text": "Verhoog de belastingen of verlaag de kosten tot de kas positief is. Open daarna de gesloten gebouwen weer."
     },
     {
+      "key": "cityadvisor.finance.bankrupt.fixTax",
+      "text": "Verhoog alle belastingen (punten: {1}): het saldo gaat naar ongeveer {2}/maand en de kas is over ongeveer {3} maanden positief. Open daarna de gesloten gebouwen weer."
+    },
+    {
+      "key": "cityadvisor.finance.bankrupt.fixTaxPart",
+      "text": "Verhoog alle belastingen (punten: {1}): ongeveer +{2}/maand. Verlaag ook de kosten met {3}/maand, zodat de kas in {4} maanden positief is. Open daarna de gesloten gebouwen weer."
+    },
+    {
+      "key": "cityadvisor.finance.bankrupt.fixWait",
+      "text": "Houd dit saldo ({1}/maand) en geef niets uit: de kas is over ongeveer {2} maanden positief. Open daarna de gesloten gebouwen weer."
+    },
+    {
       "key": "cityadvisor.finance.negative.title",
       "text": "De stad verliest {0} per maand"
     },
@@ -2075,6 +2151,10 @@
     {
       "key": "cityadvisor.finance.debt.fix",
       "text": "Los schuld af als het maandelijks saldo positief is. Meer schuld geeft meer inflatie."
+    },
+    {
+      "key": "cityadvisor.finance.debt.fixRate",
+      "text": "Verhoog in het Budgetvenster de schuldaflossing van {3}% naar {4}%: dat kost ongeveer {5}/maand meer. De schuld zakt over ongeveer {6} maanden onder de helft van de limiet."
     },
     {
       "key": "cityadvisor.plan.price",
@@ -2349,6 +2429,10 @@
       "text": "Verlaag 1 punt per maand. Je kunt nu {0} punten verlagen zonder negatief saldo ({1}/maand per punt)."
     },
     {
+      "key": "cityadvisor.coach.tax.points.one",
+      "text": "Verlaag 1 punt per maand. Je kunt nu {0} punt verlagen zonder negatief saldo ({1}/maand per punt)."
+    },
+    {
       "key": "cityadvisor.coach.tax.sources",
       "text": "Zoek eerst het geld: gebouwen met het label Te groot kosten {0}/maand."
     },
@@ -2369,12 +2453,48 @@
       "text": "Gezondheidskosten nemen {0} punten welvaart weg. Betere gezondheid verlaagt ze."
     },
     {
+      "key": "cityadvisor.coach.class.health.one",
+      "text": "Gezondheidskosten nemen {0} punt welvaart weg. Betere gezondheid verlaagt ze."
+    },
+    {
       "key": "cityadvisor.coach.class.commute",
       "text": "{0}% van de bewoners heeft meer dan 400 spelseconden nodig om naar het werk te gaan ({1} punten minder). Zet banen en openbaar vervoer dichtbij."
     },
     {
+      "key": "cityadvisor.coach.class.commute.one",
+      "text": "{0}% van de bewoners heeft meer dan 400 spelseconden nodig om naar het werk te gaan ({1} punt minder). Zet banen en openbaar vervoer dichtbij."
+    },
+    {
       "key": "cityadvisor.coach.class.tax",
       "text": "Belastingen nemen {0} punten welvaart weg. Het spel telt de belasting van de woning (60%) en die van de werkplek (40%). Samen zijn ze boven 18%."
+    },
+    {
+      "key": "cityadvisor.coach.class.tax.one",
+      "text": "Belastingen nemen {0} punt welvaart weg. Het spel telt de belasting van de woning (60%) en die van de werkplek (40%). Samen zijn ze boven 18%."
+    },
+    {
+      "key": "cityadvisor.coach.class.housing",
+      "text": "Wonen kost {0} punten welvaart. Belangrijkste oorzaak: {1}."
+    },
+    {
+      "key": "cityadvisor.coach.class.housing.one",
+      "text": "Wonen kost {0} punt welvaart. Belangrijkste oorzaak: {1}."
+    },
+    {
+      "key": "cityadvisor.coach.class.housingLand",
+      "text": "dure grond"
+    },
+    {
+      "key": "cityadvisor.coach.class.housingBuilding",
+      "text": "een duur gebouw"
+    },
+    {
+      "key": "cityadvisor.coach.class.upperTax",
+      "text": "Voor de hoge klasse: verlaag de belasting op middeninkomens. Bij 5% is productiviteit 83 tot 96 genoeg. Bij 0%, 77 tot 88."
+    },
+    {
+      "key": "cityadvisor.coach.class.upperTaxCost",
+      "text": "Voor de hoge klasse: verlaag de belasting op middeninkomens (nu {0}%). Bij 5% is productiviteit 83 tot 96 genoeg: dat kost nu {1}/maand. Bij 0%, 77 tot 88: {2}/maand."
     },
     {
       "key": "cityadvisor.coach.edu.full",
@@ -2402,11 +2522,15 @@
     },
     {
       "key": "cityadvisor.coach.debt.rate",
-      "text": "Je saldo laat een hoger aflossingspercentage toe."
+      "text": "Je saldo laat een schuldaflossing van {1}% toe (nu {0}%): ongeveer {2}/maand meer."
     },
     {
       "key": "cityadvisor.coach.health.cause",
       "text": "{0}: {1} punten gezondheid verloren."
+    },
+    {
+      "key": "cityadvisor.coach.health.cause.one",
+      "text": "{0}: {1} punt gezondheid verloren."
     },
     {
       "key": "cityadvisor.coach.part",
@@ -2785,6 +2909,22 @@
       "text": "De belastingen betalen de diensten. Het verlies is de schuldaflossing ({2}) en de rente ({3}). Het stopt als de schuld is afbetaald; een lager aflossingspercentage in het budget helpt nu."
     },
     {
+      "key": "cityadvisor.finance.negative.fixDebtRate",
+      "text": "Verlaag in het Budgetvenster de schuldaflossing van {4}% naar {5}%: het saldo gaat naar ongeveer {6}/maand. De schuld halveert dan in ongeveer {7} maanden, niet in {8}."
+    },
+    {
+      "key": "cityadvisor.finance.negative.fixDebtStop",
+      "text": "Verlaag in het Budgetvenster de schuldaflossing van {4}% naar 0%: het saldo gaat naar ongeveer {5}/maand. Bij 0% daalt de schuld niet en de rente ({3}/maand) blijft."
+    },
+    {
+      "key": "cityadvisor.finance.negative.fixTax",
+      "text": "Verhoog alle belastingen (punten: {4}): het saldo gaat naar ongeveer {5}/maand. Of verlaag de kosten met {0}/maand: bekijk elke dienst op het tabblad Stad. Hogere belastingen verlagen de welvaart en de banen."
+    },
+    {
+      "key": "cityadvisor.finance.negative.fixTaxPart",
+      "text": "Verhoog alle belastingen (punten: {4}): ongeveer +{5}/maand. Verlaag ook de kosten met {6}/maand: bekijk elke dienst op het tabblad Stad. Hogere belastingen verlagen de welvaart en de banen."
+    },
+    {
       "key": "cityadvisor.city.verdict.parts",
       "text": "Zo ontstaat het saldo: belastingen min diensten {0} · schuldaflossing {1} · rente {2} · inflatie {3} · fonds {4}"
     },
@@ -2961,16 +3101,28 @@
       "text": "Verlaag het budget van de gebouwen die als Te groot zijn gemarkeerd (Diensten, sorteer op Kosten)."
     },
     {
+      "key": "cityadvisor.coach.do.cutWasteTen",
+      "text": "Verlaag het budget van de gebouwen die als Te groot zijn gemarkeerd met 10 punten (Diensten, sorteer op Kosten)."
+    },
+    {
       "key": "cityadvisor.coach.effect.cutWaste",
       "text": "Ze kosten nu {0}/maand."
     },
     {
+      "key": "cityadvisor.coach.effect.cutWasteTen",
+      "text": "Ze kosten nu {0}/maand: dit bespaart ongeveer {1}/maand. De kwaliteit van de dienst daalt in dezelfde verhouding."
+    },
+    {
       "key": "cityadvisor.coach.do.debtRateDown",
-      "text": "Verlaag in het Budgetvenster het aflossingspercentage van de schuld."
+      "text": "Verlaag in het Budgetvenster de schuldaflossing van {0}% naar {1}%."
     },
     {
       "key": "cityadvisor.coach.effect.debtRateDown",
-      "text": "Tot {0}/maand nu vrij. De schuld daalt langzamer."
+      "text": "Ongeveer {0}/maand nu vrij. De schuld halveert in ongeveer {1} maanden, niet in {2}."
+    },
+    {
+      "key": "cityadvisor.coach.effect.debtRateStop",
+      "text": "Ongeveer {0}/maand nu vrij. Bij 0% daalt de schuld niet en de rente blijft."
     },
     {
       "key": "cityadvisor.coach.do.taxTo",
@@ -2983,6 +3135,10 @@
     {
       "key": "cityadvisor.coach.do.taxPoints",
       "text": "Verlaag de woonbelastingen nu met {0} punten, daarna met 1 punt per maand."
+    },
+    {
+      "key": "cityadvisor.coach.do.taxPoints.one",
+      "text": "Verlaag de woonbelastingen nu met {0} punt, daarna met 1 punt per maand."
     },
     {
       "key": "cityadvisor.coach.effect.wealthPerPoint",
@@ -3034,11 +3190,15 @@
     },
     {
       "key": "cityadvisor.coach.do.debtRateUp",
-      "text": "Verhoog in het Budgetvenster het aflossingspercentage van de schuld."
+      "text": "Verhoog in het Budgetvenster de schuldaflossing van {0}% naar {1}%."
     },
     {
       "key": "cityadvisor.coach.effect.debtSooner",
-      "text": "De schuld haalt het doel eerder."
+      "text": "De schuld bereikt het doel in ongeveer {0} maanden, niet in {1}."
+    },
+    {
+      "key": "cityadvisor.coach.effect.debtSoonerZero",
+      "text": "De schuld bereikt het doel in ongeveer {0} maanden. Bij 0% daalt ze nooit."
     },
     {
       "key": "cityadvisor.coach.do.hospital",
@@ -3059,6 +3219,10 @@
     {
       "key": "cityadvisor.coach.effect.health",
       "text": "Tot +{0} gezondheidspunten."
+    },
+    {
+      "key": "cityadvisor.coach.effect.health.one",
+      "text": "Tot +{0} gezondheidspunt."
     },
     {
       "key": "cityadvisor.coach.do.shops",
@@ -3091,6 +3255,10 @@
     {
       "key": "cityadvisor.coach.effect.part",
       "text": "{0} staat op {1} van 100: het zwakste onderdeel."
+    },
+    {
+      "key": "cityadvisor.coach.effect.partJobs",
+      "text": "{0} staat op {1} van 100: het zwakste onderdeel. Elk punt minder geeft ongeveer {2} banen."
     },
     {
       "key": "cityadvisor.panel.andMore",
@@ -3235,6 +3403,10 @@
     {
       "key": "cityadvisor.coach.jobs.none",
       "text": "Werkloosheid {0}%. Bedrijven willen nu geen extra ruimte. Verlaag een bedrijfsbelasting, of wacht: meer bewoners brengen meer bedrijven."
+    },
+    {
+      "key": "cityadvisor.coach.jobs.noneTax",
+      "text": "Werkloosheid {0}%. Bedrijven willen nu geen extra ruimte. Verlaag de belasting van {1} met 1 punt: ongeveer {2} banen meer, voor nu {3}/maand minder belasting."
     },
     {
       "key": "cityadvisor.coach.pop.none",
@@ -3467,6 +3639,10 @@
     {
       "key": "cityadvisor.demand.abandon.fixJobs",
       "text": "Zoneer geen van deze bedrijven meer. Zoneer woningen, of verlaag hun belasting: bij elk punt minder willen bedrijven meer banen."
+    },
+    {
+      "key": "cityadvisor.demand.abandon.fixJobsTax",
+      "text": "Zoneer geen van deze bedrijven meer. Zoneer woningen, of verlaag de belasting van {0} met 1 punt: ongeveer {1} banen meer, voor nu {2}/maand minder belasting."
     },
     {
       "key": "cityadvisor.demand.surplus.title",
