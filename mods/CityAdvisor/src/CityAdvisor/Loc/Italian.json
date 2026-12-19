@@ -3838,11 +3838,11 @@
     },
     {
       "key": "cityadvisor.whatsnew.v130.value.title",
-      "text": "Il miglior valore prima"
+      "text": "Prima il miglior valore"
     },
     {
       "key": "cityadvisor.whatsnew.v130.value.body",
-      "text": "Ogni problema confronta accendere, finanziare e costruire: la soluzione che risolve di più per il tuo denaro viene prima."
+      "text": "La soluzione che risolve di più per i tuoi soldi viene prima."
     },
     {
       "key": "cityadvisor.whatsnew.v130.money.title",
@@ -3851,6 +3851,22 @@
     {
       "key": "cityadvisor.whatsnew.v130.money.body",
       "text": "Consigli su debito e fondo, residenti e lavori mancanti, e cosa succede se non fai nulla."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v131.home.title",
+      "text": "Perché un'abitazione non sale"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v131.home.body",
+      "text": "Apri un'abitazione e vedi cosa frena la classe successiva."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v131.risk.title",
+      "text": "Avviso prima dello svuotamento"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v131.risk.body",
+      "text": "Le abitazioni a rischio ricevono una scheda, con la causa esatta."
     },
     {
       "key": "cityadvisor.finance.negative.causeNow",

@@ -3838,11 +3838,11 @@
     },
     {
       "key": "cityadvisor.whatsnew.v130.value.title",
-      "text": "Beste waarde eerst"
+      "text": "Eerst de beste waarde"
     },
     {
       "key": "cityadvisor.whatsnew.v130.value.body",
-      "text": "Elk probleem vergelijkt inschakelen, financieren en bouwen: de oplossing die het meest oplost voor je geld komt eerst."
+      "text": "De oplossing die het meest oplost voor je geld komt eerst."
     },
     {
       "key": "cityadvisor.whatsnew.v130.money.title",
@@ -3851,6 +3851,22 @@
     {
       "key": "cityadvisor.whatsnew.v130.money.body",
       "text": "Advies over schuld en fonds, ontbrekende inwoners en banen, en wat er gebeurt als je niets doet."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v131.home.title",
+      "text": "Waarom een woning niet stijgt"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v131.home.body",
+      "text": "Open een woning en zie wat de volgende klasse tegenhoudt."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v131.risk.title",
+      "text": "Waarschuwing voor leegloop"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v131.risk.body",
+      "text": "Risicowoningen krijgen een kaart, met de exacte oorzaak."
     },
     {
       "key": "cityadvisor.finance.negative.causeNow",

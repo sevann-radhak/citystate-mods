@@ -3842,7 +3842,7 @@
     },
     {
       "key": "cityadvisor.whatsnew.v130.value.body",
-      "text": "Her sorun açmayı, finanse etmeyi ve inşa etmeyi karşılaştırır: paranıza göre en çok çözen çözüm önce gelir."
+      "text": "Paranıza en çok fayda sağlayan çözüm önce gelir."
     },
     {
       "key": "cityadvisor.whatsnew.v130.money.title",
@@ -3851,6 +3851,22 @@
     {
       "key": "cityadvisor.whatsnew.v130.money.body",
       "text": "Borç ve fon, eksik sakinler ve işler, hiçbir şey yapmazsanız ne olacağı hakkında öneriler."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v131.home.title",
+      "text": "Bir konut neden yükselmiyor"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v131.home.body",
+      "text": "Konutu açın, bir sonraki sınıfı neyin engellediğini görün."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v131.risk.title",
+      "text": "Boşalmadan uyarı"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v131.risk.body",
+      "text": "Riskli konutlar, tam nedeniyle birlikte bir kart alır."
     },
     {
       "key": "cityadvisor.finance.negative.causeNow",

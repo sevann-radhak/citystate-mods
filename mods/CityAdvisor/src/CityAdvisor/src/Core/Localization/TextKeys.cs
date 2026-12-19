@@ -598,6 +598,10 @@ namespace CityAdvisor.src.Core.Localization
         public const string WhatsNewV130ValueBody = Prefix + "whatsnew.v130.value.body";
         public const string WhatsNewV130MoneyTitle = Prefix + "whatsnew.v130.money.title";
         public const string WhatsNewV130MoneyBody = Prefix + "whatsnew.v130.money.body";
+        public const string WhatsNewV131HomeTitle = Prefix + "whatsnew.v131.home.title";
+        public const string WhatsNewV131HomeBody = Prefix + "whatsnew.v131.home.body";
+        public const string WhatsNewV131RiskTitle = Prefix + "whatsnew.v131.risk.title";
+        public const string WhatsNewV131RiskBody = Prefix + "whatsnew.v131.risk.body";
         public const string ConfigTheme = Prefix + "config.theme";
         public const string ConfigThemeLight = Prefix + "config.themeLight";
         public const string ConfigThemeDark = Prefix + "config.themeDark";

@@ -3834,11 +3834,11 @@
     },
     {
       "key": "cityadvisor.whatsnew.v130.value.title",
-      "text": "Lo que más rinde, primero"
+      "text": "Lo mejor primero"
     },
     {
       "key": "cityadvisor.whatsnew.v130.value.body",
-      "text": "Cada problema compara encender, financiar y construir: va primero la solución que más resuelve por tu dinero."
+      "text": "La solución que más resuelve por tu dinero va primero."
     },
     {
       "key": "cityadvisor.whatsnew.v130.money.title",
@@ -3847,6 +3847,22 @@
     {
       "key": "cityadvisor.whatsnew.v130.money.body",
       "text": "Consejos sobre la deuda y el fondo, los residentes y puestos de trabajo que faltan, y qué pasa si no haces nada."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v131.home.title",
+      "text": "Por qué una vivienda no sube"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v131.home.body",
+      "text": "Abre una vivienda y verás qué frena su siguiente clase."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v131.risk.title",
+      "text": "Aviso antes de que se vacíe"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v131.risk.body",
+      "text": "Las viviendas en riesgo reciben una tarjeta, con la causa exacta."
     },
     {
       "key": "cityadvisor.finance.negative.causeNow",

@@ -3838,11 +3838,11 @@
     },
     {
       "key": "cityadvisor.whatsnew.v130.value.title",
-      "text": "Bester Wert zuerst"
+      "text": "Bestes Preis-Leistung zuerst"
     },
     {
       "key": "cityadvisor.whatsnew.v130.value.body",
-      "text": "Jedes Problem vergleicht Einschalten, Finanzieren und Bauen: Die Lösung, die am meisten für dein Geld löst, kommt zuerst."
+      "text": "Die Lösung, die für dein Geld am meisten bringt, kommt zuerst."
     },
     {
       "key": "cityadvisor.whatsnew.v130.money.title",
@@ -3851,6 +3851,22 @@
     {
       "key": "cityadvisor.whatsnew.v130.money.body",
       "text": "Rat zu Schulden und Fonds, fehlenden Einwohnern und Jobs und was passiert, wenn du nichts tust."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v131.home.title",
+      "text": "Warum eine Wohnung nicht aufsteigt"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v131.home.body",
+      "text": "Öffne eine Wohnung und sieh, was die nächste Klasse bremst."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v131.risk.title",
+      "text": "Warnung vor Leerstand"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v131.risk.body",
+      "text": "Gefährdete Wohnungen bekommen eine Karte, mit der genauen Ursache."
     },
     {
       "key": "cityadvisor.finance.negative.causeNow",

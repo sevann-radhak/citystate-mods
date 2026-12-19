@@ -3842,7 +3842,7 @@
     },
     {
       "key": "cityadvisor.whatsnew.v130.value.body",
-      "text": "Chaque problème compare allumer, financer et construire : la solution qui résout le plus pour votre argent passe en premier."
+      "text": "La solution qui résout le plus pour votre argent passe en premier."
     },
     {
       "key": "cityadvisor.whatsnew.v130.money.title",
@@ -3851,6 +3851,22 @@
     {
       "key": "cityadvisor.whatsnew.v130.money.body",
       "text": "Conseils sur la dette et le fonds, les habitants et emplois manquants, et ce qui arrive si vous ne faites rien."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v131.home.title",
+      "text": "Pourquoi un logement ne monte pas"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v131.home.body",
+      "text": "Ouvrez un logement pour voir ce qui freine sa classe suivante."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v131.risk.title",
+      "text": "Alerte avant qu'un logement se vide"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v131.risk.body",
+      "text": "Les logements à risque reçoivent une carte, avec la cause exacte."
     },
     {
       "key": "cityadvisor.finance.negative.causeNow",

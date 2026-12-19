@@ -55,13 +55,13 @@ namespace CityAdvisor.src.Core.Analysis
     public static class WhatsNew
     {
         /// <summary>The mod's version. A test keeps it equal to the one in mod.json.</summary>
-        public const string CurrentVersion = "1.3.0";
+        public const string CurrentVersion = "1.3.1";
 
         /// <summary>
         /// The window shows at most this many cards, the newest first. Release rule: 15 seconds to read for any gap (see TutorialTime).
-        /// 1.3.0 has two cards; the cards of 1.1.0 to 1.2.1 went out, so a player from 1.0.0 also reads only the two newest.
+        /// 1.3.1 has three cards: the two of 1.3.1 and the main card of 1.3.0, so a player from 1.2.x reads the news of both.
         /// </summary>
-        public const int MaxCards = 2;
+        public const int MaxCards = 3;
 
         /// <summary>
         /// The version of a player who has the tour done but no <c>lastSeenVersion</c> in settings.json. That field is new in 1.2.1,
@@ -83,7 +83,7 @@ namespace CityAdvisor.src.Core.Analysis
         /// <summary>Chip id of the theme row in the options window.</summary>
         public const string ChipTheme = "theme";
 
-        /// <summary>Every NEW chip of the current version. 1.3.0 has none: the chips of 1.2.1 are old news.</summary>
+        /// <summary>Every NEW chip of the current version. 1.3.1 has none: the chips of 1.2.1 are old news.</summary>
         public static readonly IReadOnlyList<string> ChipIds = Array.Empty<string>();
 
         /// <summary>A NEW chip shows only when it belongs to the current version (<see cref="ChipIds"/>) and is still visible.</summary>
@@ -95,8 +95,9 @@ namespace CityAdvisor.src.Core.Analysis
         /// <summary>The cards of every version, in the order they are shown inside one version.</summary>
         public static readonly IReadOnlyList<WhatsNewCard> Table = new[]
         {
+            new WhatsNewCard("1.3.1", TextKeys.WhatsNewV131HomeTitle, TextKeys.WhatsNewV131HomeBody, WhatsNewAction.None),
+            new WhatsNewCard("1.3.1", TextKeys.WhatsNewV131RiskTitle, TextKeys.WhatsNewV131RiskBody, WhatsNewAction.None),
             new WhatsNewCard("1.3.0", TextKeys.WhatsNewV130ValueTitle, TextKeys.WhatsNewV130ValueBody, WhatsNewAction.None),
-            new WhatsNewCard("1.3.0", TextKeys.WhatsNewV130MoneyTitle, TextKeys.WhatsNewV130MoneyBody, WhatsNewAction.None),
         };
 
         /// <summary>

@@ -3838,7 +3838,7 @@
     },
     {
       "key": "cityadvisor.whatsnew.v130.value.body",
-      "text": "Each problem weighs switching on, funding and building: the fix that solves most for your money comes first."
+      "text": "The fix that solves most for your money comes first."
     },
     {
       "key": "cityadvisor.whatsnew.v130.money.title",
@@ -3847,6 +3847,22 @@
     {
       "key": "cityadvisor.whatsnew.v130.money.body",
       "text": "Advice on debt and the fund, missing residents and jobs, and what happens if you do nothing."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v131.home.title",
+      "text": "Why a home stays put"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v131.home.body",
+      "text": "Open a home to see what blocks its next class."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v131.risk.title",
+      "text": "Warning before homes empty"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v131.risk.body",
+      "text": "Risky homes get a card, with the exact cause."
     },
     {
       "key": "cityadvisor.finance.negative.causeNow",

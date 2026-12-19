@@ -3838,11 +3838,11 @@
     },
     {
       "key": "cityadvisor.whatsnew.v130.value.title",
-      "text": "Najlepsza wartość najpierw"
+      "text": "Najpierw najlepsza wartość"
     },
     {
       "key": "cityadvisor.whatsnew.v130.value.body",
-      "text": "Każdy problem porównuje włączenie, finansowanie i budowę: najpierw jest rozwiązanie, które daje najwięcej za twoje pieniądze."
+      "text": "Rozwiązanie, które najwięcej daje za Twoje pieniądze, idzie pierwsze."
     },
     {
       "key": "cityadvisor.whatsnew.v130.money.title",
@@ -3851,6 +3851,22 @@
     {
       "key": "cityadvisor.whatsnew.v130.money.body",
       "text": "Porady o długu i funduszu, brakujących mieszkańcach i miejscach pracy oraz o tym, co się stanie, gdy nic nie zrobisz."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v131.home.title",
+      "text": "Dlaczego dom nie awansuje"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v131.home.body",
+      "text": "Otwórz dom, by zobaczyć, co hamuje jego następną klasę."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v131.risk.title",
+      "text": "Ostrzeżenie przed pustkami"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v131.risk.body",
+      "text": "Domy zagrożone dostają kartę, z dokładną przyczyną."
     },
     {
       "key": "cityadvisor.finance.negative.causeNow",

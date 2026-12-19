@@ -3838,11 +3838,11 @@
     },
     {
       "key": "cityadvisor.whatsnew.v130.value.title",
-      "text": "가성비 좋은 것부터"
+      "text": "가성비 좋은 순서로"
     },
     {
       "key": "cityadvisor.whatsnew.v130.value.body",
-      "text": "각 문제는 켜기, 예산, 건설을 비교합니다: 비용 대비 가장 많이 해결하는 방법이 먼저입니다."
+      "text": "비용 대비 효과가 가장 큰 해결책이 먼저 나옵니다."
     },
     {
       "key": "cityadvisor.whatsnew.v130.money.title",
@@ -3851,6 +3851,22 @@
     {
       "key": "cityadvisor.whatsnew.v130.money.body",
       "text": "부채와 기금, 부족한 주민과 일자리, 아무것도 하지 않으면 어떻게 되는지 조언합니다."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v131.home.title",
+      "text": "주택이 오르지 않는 이유"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v131.home.body",
+      "text": "주택을 열어 다음 등급을 막는 원인을 확인하세요."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v131.risk.title",
+      "text": "비기 전에 경고"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v131.risk.body",
+      "text": "위험한 주택은 정확한 원인이 담긴 카드로 알려 줍니다."
     },
     {
       "key": "cityadvisor.finance.negative.causeNow",

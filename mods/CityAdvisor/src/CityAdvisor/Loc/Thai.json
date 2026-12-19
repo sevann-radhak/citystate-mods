@@ -3838,11 +3838,11 @@
     },
     {
       "key": "cityadvisor.whatsnew.v130.value.title",
-      "text": "คุ้มค่าที่สุดก่อน"
+      "text": "คุ้มค่าที่สุดมาก่อน"
     },
     {
       "key": "cityadvisor.whatsnew.v130.value.body",
-      "text": "แต่ละปัญหาเปรียบเทียบการเปิด การให้งบ และการสร้าง วิธีที่แก้ได้มากที่สุดต่อเงินมาก่อน"
+      "text": "วิธีแก้ที่ได้ผลมากที่สุดต่อเงินของคุณจะอยู่ก่อน"
     },
     {
       "key": "cityadvisor.whatsnew.v130.money.title",
@@ -3851,6 +3851,22 @@
     {
       "key": "cityadvisor.whatsnew.v130.money.body",
       "text": "คำแนะนำเรื่องหนี้และกองทุน ผู้อยู่อาศัยและงานที่ขาด และสิ่งที่จะเกิดขึ้นถ้าคุณไม่ทำอะไร"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v131.home.title",
+      "text": "ทำไมบ้านไม่ขึ้นระดับ"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v131.home.body",
+      "text": "เปิดดูบ้านเพื่อเห็นสิ่งที่ขวางระดับถัดไป"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v131.risk.title",
+      "text": "เตือนก่อนบ้านว่าง"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v131.risk.body",
+      "text": "บ้านที่มีความเสี่ยงจะได้การ์ดพร้อมสาเหตุที่แน่ชัด"
     },
     {
       "key": "cityadvisor.finance.negative.causeNow",

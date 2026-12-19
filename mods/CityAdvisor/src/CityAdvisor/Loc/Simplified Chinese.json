@@ -3838,11 +3838,11 @@
     },
     {
       "key": "cityadvisor.whatsnew.v130.value.title",
-      "text": "性价比优先"
+      "text": "优先看性价比"
     },
     {
       "key": "cityadvisor.whatsnew.v130.value.body",
-      "text": "每个问题都会比较开启、拨款和新建：花同样的钱解决最多的办法排在前面。"
+      "text": "对你的钱解决问题最多的方案排在最前。"
     },
     {
       "key": "cityadvisor.whatsnew.v130.money.title",
@@ -3851,6 +3851,22 @@
     {
       "key": "cityadvisor.whatsnew.v130.money.body",
       "text": "关于债务和基金、缺少的居民和工作，以及不采取行动会发生什么的建议。"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v131.home.title",
+      "text": "住宅为何不升级"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v131.home.body",
+      "text": "打开一座住宅，看看是什么阻碍它升到下一级。"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v131.risk.title",
+      "text": "住宅空置前预警"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v131.risk.body",
+      "text": "有风险的住宅会显示一张卡片，写明确切原因。"
     },
     {
       "key": "cityadvisor.finance.negative.causeNow",

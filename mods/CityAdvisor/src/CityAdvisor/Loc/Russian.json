@@ -3838,11 +3838,11 @@
     },
     {
       "key": "cityadvisor.whatsnew.v130.value.title",
-      "text": "Лучшая отдача — первой"
+      "text": "Сначала лучшая выгода"
     },
     {
       "key": "cityadvisor.whatsnew.v130.value.body",
-      "text": "Каждая проблема сравнивает включение, финансирование и стройку: первым идёт решение, которое даёт больше всего за ваши деньги."
+      "text": "Решение, которое даёт больше всего за ваши деньги, идёт первым."
     },
     {
       "key": "cityadvisor.whatsnew.v130.money.title",
@@ -3851,6 +3851,22 @@
     {
       "key": "cityadvisor.whatsnew.v130.money.body",
       "text": "Советы по долгу и фонду, нехватке жителей и рабочих мест и о том, что будет, если ничего не делать."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v131.home.title",
+      "text": "Почему дом не растёт в классе"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v131.home.body",
+      "text": "Откройте дом и узнайте, что мешает следующему классу."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v131.risk.title",
+      "text": "Предупреждение до опустения"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v131.risk.body",
+      "text": "Дома в опасности получают карточку с точной причиной."
     },
     {
       "key": "cityadvisor.finance.negative.causeNow",

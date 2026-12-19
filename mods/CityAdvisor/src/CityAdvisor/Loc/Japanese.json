@@ -3838,11 +3838,11 @@
     },
     {
       "key": "cityadvisor.whatsnew.v130.value.title",
-      "text": "費用対効果の高いものから"
+      "text": "コスパの良い対策から"
     },
     {
       "key": "cityadvisor.whatsnew.v130.value.body",
-      "text": "各問題でオンにする・予算を出す・建てるを比べ、費用あたり最も解決する対策を先に示します。"
+      "text": "お金に対して最も効果が大きい対策が先に出ます。"
     },
     {
       "key": "cityadvisor.whatsnew.v130.money.title",
@@ -3851,6 +3851,22 @@
     {
       "key": "cityadvisor.whatsnew.v130.money.body",
       "text": "借金と基金、不足している住民と仕事、何もしないとどうなるかを助言します。"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v131.home.title",
+      "text": "住宅が上がらない理由"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v131.home.body",
+      "text": "住宅を開いて、次のクラスを妨げているものを確認。"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v131.risk.title",
+      "text": "空室になる前の警告"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v131.risk.body",
+      "text": "危ない住宅にはカードで原因を知らせます。"
     },
     {
       "key": "cityadvisor.finance.negative.causeNow",
