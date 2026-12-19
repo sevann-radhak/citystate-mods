@@ -49,6 +49,9 @@ namespace CityAdvisor.src.Game
         public List<LotNeedSnapshot> Needs;
         public List<LotPoint> Points;
         public List<CrimeInput> Crime;
+
+        /// <summary>The wealth values of the homes with residents (P1, P2, P9).</summary>
+        public List<HomeWealthInput> WealthHomes;
         public int ResidentialLots;
         public bool HasFire;
 
@@ -59,6 +62,15 @@ namespace CityAdvisor.src.Game
 
         // Parks.
         internal string ParksError;
+
+        // Wealth.
+        internal string WealthError;
+
+        /// <summary>The first error of the abandon values (P3). The wealth values stay.</summary>
+        internal string AbandonError;
+
+        /// <summary>The game's abandon list, copied once per sweep. Null when not read.</summary>
+        internal HashSet<LotUnit> ToAbandon;
 
         // Crime.
         internal readonly List<int> CrimeCandidates = new();
@@ -100,6 +112,10 @@ namespace CityAdvisor.src.Game
             Needs = new List<LotNeedSnapshot>();
             Points = new List<LotPoint>();
             Crime = new List<CrimeInput>();
+            WealthHomes = new List<HomeWealthInput>();
+            WealthError = null;
+            AbandonError = null;
+            ToAbandon = HomeWealthReader.AbandonSet();
             ResidentialLots = 0;
             HasFire = false;
             System.Array.Clear(SectorJobs, 0, SectorJobs.Length);
@@ -345,6 +361,24 @@ namespace CityAdvisor.src.Game
                     AirQuality = lu.realtime.airQuality,
                     Quietness = lu.realtime.quietness,
                 });
+
+                // The wealth formula of the home: an error leaves the list out of the city.
+                if (s.WealthError == null)
+                {
+                    try
+                    {
+                        HomeWealthInput w = HomeWealthReader.Read(lots, i, lu, s.ToAbandon, ref s.AbandonError);
+                        if (w != null)
+                        {
+                            s.WealthHomes.Add(w);
+                        }
+                    }
+                    catch (System.Exception e)
+                    {
+                        s.WealthError = e.GetType().Name + ": " + e.Message;
+                        s.WealthHomes.Clear();
+                    }
+                }
             }
 
             // Parks (ServiceType.Park, estate LEI): an error leaves the list empty.
@@ -491,6 +525,18 @@ namespace CityAdvisor.src.Game
             }
         }
 
+        private static PlaceKind KindOf(RCI rci)
+        {
+            return rci switch
+            {
+                RCI.R => PlaceKind.Home,
+                RCI.C => PlaceKind.Shop,
+                RCI.O => PlaceKind.Office,
+                RCI.I => PlaceKind.Industry,
+                _ => PlaceKind.Building,
+            };
+        }
+
         private CrimeInput CrimeInputOf(LotSweep s, LotUnit[] lots, int i, LotUnit lu)
         {
             int estate = (int)lu.estate;
@@ -583,7 +629,10 @@ namespace CityAdvisor.src.Game
                             }
                         }
                     }
-                    spots.Add(new AlertSpot((GameAlert)(int)alert, best, position.x, position.y, position.z));
+                    spots.Add(new AlertSpot((GameAlert)(int)alert, best, position.x, position.y, position.z)
+                    {
+                        Kind = best >= 0 ? KindOf(lots[best].rci) : PlaceKind.Building,
+                    });
                 }
             }
             catch (System.Exception e)
@@ -694,6 +743,8 @@ namespace CityAdvisor.src.Game
         {
             MainInterface ui = MainInterface._;
             TrafficManager traffic = TrafficManager._;
+            WealthReadError = s.WealthError;
+            AbandonReadError = s.AbandonError;
             return new CityState
             {
                 IsBankrupt = Budget._ != null && Budget._.IsBankrupt(),
@@ -708,6 +759,7 @@ namespace CityAdvisor.src.Game
                 DepotBuses = traffic != null ? traffic.depotBuses : 0,
                 Nature = NatureSummary.Of(s.Nature),
                 Homes = s.Homes,
+                WealthHomes = s.WealthError == null ? s.WealthHomes : null,
                 GameAlerts = ui != null && ui.alertCounts != null ? (int[])ui.alertCounts.Clone() : new int[0],
                 NetworkUse = ReadNetworkUse(),
                 ResidentialLots = s.ResidentialLots,

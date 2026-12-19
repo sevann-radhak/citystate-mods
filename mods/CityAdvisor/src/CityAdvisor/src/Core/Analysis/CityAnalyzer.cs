@@ -1,3 +1,4 @@
+using CityAdvisor.src.Core.City;
 using CityAdvisor.src.Core.Coverage;
 using CityAdvisor.src.Core.Domain;
 using CityAdvisor.src.Core.Outcomes;
@@ -42,6 +43,11 @@ namespace CityAdvisor.src.Core.Analysis
 
             IReadOnlyList<ProblemGroup> groups = ProblemGrouper.Build(buildings, city);
             HealthOutlook health = HomeHealth.Evaluate(city.Homes, city.Population);
+            DemandSnapshot demand = city.Overview?.Demand;
+            IReadOnlyList<ClassLine> classes = ClassLinesOf(city.Overview?.Classes, demand, city.WealthHomes);
+            IReadOnlyList<HomeRiskLine> risks = city.WealthHomes == null || demand == null
+                ? Array.Empty<HomeRiskLine>()
+                : HomeRisk.Evaluate(city.WealthHomes, demand, city.Overview?.WarmingUp ?? true);
             // 1.3.0: a new police station has the places of one block (the size of the Plan), not unlimited places.
             float policeBlock = buildings.Where(b => b.Snapshot.Service == CoverageService.Police && b.Snapshot.BlockCapacity > 0f)
                 .Select(b => b.Snapshot.BlockCapacity).DefaultIfEmpty(0f).Max();
@@ -59,9 +65,27 @@ namespace CityAdvisor.src.Core.Analysis
                 Crime = crime,
                 GameAlerts = city.GameAlerts ?? System.Array.Empty<int>(),
                 Overview = city.Overview,
+                Classes = classes,
+                HomeRisks = risks,
                 FleetLevel = ProblemGrouper.FleetSeverity(city),
                 Population = city.Population,
             };
+        }
+
+        /// <summary>The outlook of the three home classes (P2). Null when a part was not read. The contract is applied in the view.</summary>
+        private static IReadOnlyList<ClassLine> ClassLinesOf(ClassPotentials potentials, DemandSnapshot demand, IReadOnlyList<HomeWealthInput> homes)
+        {
+            if (potentials == null || demand == null || homes == null)
+            {
+                return null;
+            }
+            return ClassMath.Evaluate(potentials, NowOf(HomeClass.Low, demand.Of(TaxClass.LowIncome)),
+                NowOf(HomeClass.Middle, demand.Of(TaxClass.MiddleIncome)), NowOf(HomeClass.High, demand.Of(TaxClass.HighIncome)), homes);
+        }
+
+        private static ClassNow NowOf(HomeClass homeClass, DemandLine line)
+        {
+            return line == null ? null : new ClassNow(homeClass, line.Demand, line.Occupants);
         }
 
         /// <summary>Free places of every open depot together, summed once (a full depot subtracts its own: see <see cref="WithFreeElsewhere"/>).</summary>

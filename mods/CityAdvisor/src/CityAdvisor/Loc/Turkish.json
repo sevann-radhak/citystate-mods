@@ -26,7 +26,7 @@
     },
     {
       "key": "cityadvisor.panel.clearFilter",
-      "text": "Filtreyi temizle"
+      "text": "Filtreyi sil"
     },
     {
       "key": "cityadvisor.panel.showMore",
@@ -82,7 +82,7 @@
     },
     {
       "key": "cityadvisor.action.showHomes",
-      "text": "Evleri göster ({0})"
+      "text": "Evler ({0})"
     },
     {
       "key": "cityadvisor.action.goHome",
@@ -93,8 +93,44 @@
       "text": "Haritada yalnızca bu evleri gösterir: kırmızı kritik, turuncu uyarı, sarı izle. Hepsini görmek için tekrar tıklayın, {0} tuşuna basın veya harita çubuğundaki X'e tıklayın."
     },
     {
+      "key": "cityadvisor.action.showBuildings",
+      "text": "Binalar ({0})"
+    },
+    {
+      "key": "cityadvisor.action.goBuilding",
+      "text": "Binaya git"
+    },
+    {
+      "key": "cityadvisor.action.showPlacesTooltip",
+      "text": "Haritada yalnızca bu yerleri gösterir: kırmızı kritik, turuncu uyarı, sarı izle. Her şeyi görmek için tekrar bas, {0} veya harita çubuğundaki X."
+    },
+    {
       "key": "cityadvisor.map.affectedHome",
       "text": "Etkilenen ev"
+    },
+    {
+      "key": "cityadvisor.map.affectedBuilding",
+      "text": "Etkilenen bina"
+    },
+    {
+      "key": "cityadvisor.map.affectedShop",
+      "text": "Etkilenen dükkân"
+    },
+    {
+      "key": "cityadvisor.map.affectedOffice",
+      "text": "Etkilenen ofis"
+    },
+    {
+      "key": "cityadvisor.map.affectedIndustry",
+      "text": "Etkilenen sanayi"
+    },
+    {
+      "key": "cityadvisor.map.affectedStreet",
+      "text": "Etkilenen sokak"
+    },
+    {
+      "key": "cityadvisor.map.affectedStop",
+      "text": "Etkilenen durak"
     },
     {
       "key": "cityadvisor.card.none",
@@ -377,6 +413,14 @@
       "text": "Binanın bütçesini denetçisinden artır."
     },
     {
+      "key": "cityadvisor.fix.lowBuildingBudgetCost",
+      "text": "Binanın bütçesini denetçisinden %{0} değerinden %100'e artır: ayda yaklaşık {1} daha fazla. Hizmet kalitesi aynı oranda yükselir."
+    },
+    {
+      "key": "cityadvisor.fix.lowBuildingBudgetGroup",
+      "text": "Her binanın ({0}) denetçisinden bütçeyi %100'e artır: toplamda ayda yaklaşık {1} daha fazla. Hizmet kalitesi aynı oranda yükselir."
+    },
+    {
       "key": "cityadvisor.cause.lowBuildingBudget",
       "text": "Bina bütçesi %{0} (şehir finansmanı %{1}). Maliyet ve hizmet kalitesi onunla birlikte düşer."
     },
@@ -553,12 +597,20 @@
       "text": "{0}%/ay · yaklaşık {1} ayda dolar"
     },
     {
+      "key": "cityadvisor.trend.rising.one",
+      "text": "{0}%/ay · yaklaşık {1} ayda dolar"
+    },
+    {
       "key": "cityadvisor.trend.risingNow",
       "text": "{0}%/ay · şimdi dolu"
     },
     {
       "key": "cityadvisor.insight.expensive",
       "text": "Kullanımına göre pahalı: bütçesini düşürmeyi veya kapatmayı düşünün."
+    },
+    {
+      "key": "cityadvisor.insight.expensiveSave",
+      "text": "Kullanımına göre pahalı: 10 puan daha az bütçe ayda {0} tasarruf sağlar; kapatmak ayda {1} tasarruf sağlar."
     },
     {
       "key": "cityadvisor.cost.label",
@@ -570,6 +622,10 @@
     },
     {
       "key": "cityadvisor.card.fullIn",
+      "text": "ilki yaklaşık {0} ayda dolar"
+    },
+    {
+      "key": "cityadvisor.card.fullIn.one",
       "text": "ilki yaklaşık {0} ayda dolar"
     },
     {
@@ -630,6 +686,10 @@
     },
     {
       "key": "cityadvisor.cause.fillingSoon",
+      "text": "Bu hızla yaklaşık {0} ayda dolar."
+    },
+    {
+      "key": "cityadvisor.cause.fillingSoon.one",
       "text": "Bu hızla yaklaşık {0} ayda dolar."
     },
     {
@@ -789,6 +849,10 @@
       "text": "Bütçesini düşür ya da şimdilik daha fazla yapma: {0}."
     },
     {
+      "key": "cityadvisor.advice.oversupply.fixSave",
+      "text": "Bütçesini 10 puan düşür: ayda yaklaşık {4} tasarruf sağlar ve hizmet kalitesi aynı oranda düşer. Şimdilik daha fazla yapma: {0}."
+    },
+    {
       "key": "cityadvisor.advice.notNeeded.title",
       "text": "{0}: henüz gerekli değil"
     },
@@ -894,7 +958,7 @@
     },
     {
       "key": "cityadvisor.card.buses",
-      "text": "{1} otobüsten {0} tanesi kullanımda"
+      "text": "Otobüs: {0}/{1}"
     },
     {
       "key": "cityadvisor.panel.buses",
@@ -1297,6 +1361,14 @@
       "text": "Hastaneyi iyileştir: çalışan, bütçe veya daha fazla yer. Dolu hastane daha az bakım verir."
     },
     {
+      "key": "cityadvisor.health.fix.weakHospitalFund",
+      "text": "Hastanelerin finansmanını ve bütçesini %100'e çıkar: ayda yaklaşık {5} daha fazla ve bu evler için en fazla +{6} sağlık puanı. Hastane doluysa çalışan veya yer ekle."
+    },
+    {
+      "key": "cityadvisor.health.fix.weakHospitalFund.one",
+      "text": "Hastanelerin finansmanını ve bütçesini %100'e çıkar: ayda yaklaşık {5} daha fazla ve bu evler için en fazla +{6} sağlık puanı. Hastane doluysa çalışan veya yer ekle."
+    },
+    {
       "key": "cityadvisor.health.fix.longTrip",
       "text": "Bu evlere daha yakın bir hastane yap (Planla düğmesi)."
     },
@@ -1434,11 +1506,11 @@
     },
     {
       "key": "cityadvisor.layer.fleetParked",
-      "text": "Park halinde"
+      "text": "Park"
     },
     {
       "key": "cityadvisor.layer.fleetAllView",
-      "text": "Tüm görünüm"
+      "text": "Tümü"
     },
     {
       "key": "cityadvisor.fleet.bus",
@@ -1686,7 +1758,7 @@
     },
     {
       "key": "cityadvisor.panel.icons",
-      "text": "Göster/Gizle ({0})"
+      "text": "Simgeler ({0})"
     },
     {
       "key": "cityadvisor.panel.iconsTooltip",
@@ -2045,6 +2117,26 @@
       "text": "Kasa pozitif olana kadar vergileri artır veya giderleri azalt. Sonra kapalı binaları yeniden aç."
     },
     {
+      "key": "cityadvisor.finance.bankrupt.fixTax",
+      "text": "Tüm vergileri artır (puan: {1}): bakiye ayda yaklaşık {2} olur ve kasa yaklaşık {3} ayda pozitife döner. Sonra kapalı binaları yeniden aç."
+    },
+    {
+      "key": "cityadvisor.finance.bankrupt.fixTax.one",
+      "text": "Tüm vergileri artır (puan: {1}): bakiye ayda yaklaşık {2} olur ve kasa yaklaşık {3} ayda pozitife döner. Sonra kapalı binaları yeniden aç."
+    },
+    {
+      "key": "cityadvisor.finance.bankrupt.fixTaxPart",
+      "text": "Tüm vergileri artır (puan: {1}): ayda yaklaşık +{2}. Kasanın {4} ayda pozitife dönmesi için giderleri de ayda {3} azalt. Sonra kapalı binaları yeniden aç."
+    },
+    {
+      "key": "cityadvisor.finance.bankrupt.fixWait",
+      "text": "Bu bakiyeyi ({1}/ay) koru ve harcama yapma: kasa yaklaşık {2} ayda pozitife döner. Sonra kapalı binaları yeniden aç."
+    },
+    {
+      "key": "cityadvisor.finance.bankrupt.fixWait.one",
+      "text": "Bu bakiyeyi ({1}/ay) koru ve harcama yapma: kasa yaklaşık {2} ayda pozitife döner. Sonra kapalı binaları yeniden aç."
+    },
+    {
       "key": "cityadvisor.finance.negative.title",
       "text": "Şehir ayda {0} kaybediyor"
     },
@@ -2071,6 +2163,14 @@
     {
       "key": "cityadvisor.finance.debt.fix",
       "text": "Aylık bakiye pozitifken borcu öde. Daha fazla borç daha fazla enflasyon demektir."
+    },
+    {
+      "key": "cityadvisor.finance.debt.fixRate",
+      "text": "Bütçe penceresinde borç ödemesini %{3} değerinden %{4} değerine yükselt: ayda yaklaşık {5} daha fazla tutar. Borç yaklaşık {6} ayda sınırının yarısının altına iner."
+    },
+    {
+      "key": "cityadvisor.finance.debt.fixRate.one",
+      "text": "Bütçe penceresinde borç ödemesini %{3} değerinden %{4} değerine yükselt: ayda yaklaşık {5} daha fazla tutar. Borç yaklaşık {6} ayda sınırının yarısının altına iner."
     },
     {
       "key": "cityadvisor.plan.price",
@@ -2167,6 +2267,10 @@
     {
       "key": "cityadvisor.city.verdict.urgent",
       "text": "Para yaklaşık {0} ay içinde bitecek. Şimdi harekete geç: ne yapacağını görmek için (?) simgesini aç."
+    },
+    {
+      "key": "cityadvisor.city.verdict.urgent.zero",
+      "text": "Para 1 aydan kısa sürede bitecek. Şimdi harekete geç: ne yapacağını görmek için (?) simgesini aç."
     },
     {
       "key": "cityadvisor.city.verdict.urgent.one",
@@ -2353,6 +2457,10 @@
       "text": "Ayda 1 puan indir. Şimdi negatif bilanço olmadan {0} puan indirebilirsin (puan başına ayda {1})."
     },
     {
+      "key": "cityadvisor.coach.tax.points.one",
+      "text": "Ayda 1 puan indir. Şimdi negatif bilanço olmadan {0} puan indirebilirsin (puan başına ayda {1})."
+    },
+    {
       "key": "cityadvisor.coach.tax.sources",
       "text": "Önce parayı bul: Fazla işaretli binalar ayda {0} tutar."
     },
@@ -2377,12 +2485,48 @@
       "text": "Sağlık giderleri {0} puan refah götürür. Daha iyi sağlık bunu azaltır."
     },
     {
+      "key": "cityadvisor.coach.class.health.one",
+      "text": "Sağlık giderleri {0} puan refah götürür. Daha iyi sağlık bunu azaltır."
+    },
+    {
       "key": "cityadvisor.coach.class.commute",
+      "text": "Sakinlerin %{0}'i işe gitmek için oyun içinde 400 saniyeden fazla süre harcıyor ({1} puan kaybı). Yakınına iş yerleri ve toplu taşıma koy."
+    },
+    {
+      "key": "cityadvisor.coach.class.commute.one",
       "text": "Sakinlerin %{0}'i işe gitmek için oyun içinde 400 saniyeden fazla süre harcıyor ({1} puan kaybı). Yakınına iş yerleri ve toplu taşıma koy."
     },
     {
       "key": "cityadvisor.coach.class.tax",
       "text": "Vergiler {0} puan refahı alır. Oyun, konutun vergisini (%60) ve iş yerinin vergisini (%40) sayar. Birlikte %18'i aşar."
+    },
+    {
+      "key": "cityadvisor.coach.class.tax.one",
+      "text": "Vergiler {0} puan refahı alır. Oyun, konutun vergisini (%60) ve iş yerinin vergisini (%40) sayar. Birlikte %18'i aşar."
+    },
+    {
+      "key": "cityadvisor.coach.class.housing",
+      "text": "Konut {0} puan refah kaybettiriyor. Ana neden: {1}."
+    },
+    {
+      "key": "cityadvisor.coach.class.housing.one",
+      "text": "Konut {0} puan refah kaybettiriyor. Ana neden: {1}."
+    },
+    {
+      "key": "cityadvisor.coach.class.housingLand",
+      "text": "pahalı arsa"
+    },
+    {
+      "key": "cityadvisor.coach.class.housingBuilding",
+      "text": "pahalı bina"
+    },
+    {
+      "key": "cityadvisor.coach.class.upperTax",
+      "text": "Üst sınıf için: orta gelirli vergisini düşürün. %5 ile 83 ila 96 üretkenlik yeterli. %0 ile 77 ila 88."
+    },
+    {
+      "key": "cityadvisor.coach.class.upperTaxCost",
+      "text": "Üst sınıf için: orta gelirli vergisini düşürün (şu an %{0}). %5 ile 83 ila 96 üretkenlik yeterli: şimdi ayda {1} tutar. %0 ile 77 ila 88: ayda {2}."
     },
     {
       "key": "cityadvisor.coach.edu.full",
@@ -2409,11 +2553,19 @@
       "text": "Aylık %{1} ile borç yaklaşık {0} ayda GSYH'nin %50'sine ulaşır. Bu, ekonomi aynı kalırsa ve yeni kredi almazsan geçerlidir."
     },
     {
+      "key": "cityadvisor.coach.debt.months.one",
+      "text": "Aylık %{1} ile borç yaklaşık {0} ayda GSYH'nin %50'sine ulaşır. Bu, ekonomi aynı kalırsa ve yeni kredi almazsan geçerlidir."
+    },
+    {
       "key": "cityadvisor.coach.debt.rate",
-      "text": "Bilançon daha yüksek bir borç ödeme oranına izin veriyor."
+      "text": "Bakiyeniz %{1} borç ödemesine izin veriyor (şu an %{0}): ayda yaklaşık {2} daha fazla."
     },
     {
       "key": "cityadvisor.coach.health.cause",
+      "text": "{0}: {1} puan sağlık kaybı."
+    },
+    {
+      "key": "cityadvisor.coach.health.cause.one",
       "text": "{0}: {1} puan sağlık kaybı."
     },
     {
@@ -2761,12 +2913,20 @@
       "text": "Kasa ve otomatik kredi yaklaşık {0} ay yeter."
     },
     {
+      "key": "cityadvisor.money.monthsAfter.zero",
+      "text": "Kasa ve otomatik kredi 1 aydan az yeter."
+    },
+    {
       "key": "cityadvisor.money.monthsAfter.one",
       "text": "Kasa ve otomatik kredi yaklaşık {0} ay yeter."
     },
     {
       "key": "cityadvisor.money.first",
       "text": "Önce para: kasa ve kredi yaklaşık {0} ay yeter. Para tutan şeyler bekleyebilir: ücretsiz adımlarla başla."
+    },
+    {
+      "key": "cityadvisor.money.first.zero",
+      "text": "Önce para: kasa ve kredi 1 aydan az yeter. Para tutan şeyler bekleyebilir: ücretsiz adımlarla başla."
     },
     {
       "key": "cityadvisor.money.first.one",
@@ -2921,6 +3081,10 @@
       "text": "Bu bakiyeyle kasa ve otomatik kredi yaklaşık {0} ay yeter."
     },
     {
+      "key": "cityadvisor.coach.tax.months.zero",
+      "text": "Bu bakiyeyle kasa ve otomatik kredi 1 aydan az yeter."
+    },
+    {
       "key": "cityadvisor.coach.tax.months.one",
       "text": "Bu bakiyeyle kasa ve otomatik kredi yaklaşık {0} ay yeter."
     },
@@ -2931,6 +3095,22 @@
     {
       "key": "cityadvisor.finance.negative.fixDebt",
       "text": "Vergiler hizmetleri öder. Kayıp, borç ödemesi ({2}) ve faizidir ({3}). Borç bitince biter; bütçede daha düşük ödeme oranı şimdi yardımcı olur."
+    },
+    {
+      "key": "cityadvisor.finance.negative.fixDebtRate",
+      "text": "Bütçe penceresinde borç ödemesini %{4} değerinden %{5} değerine düşür: bakiye ayda yaklaşık {6} olur. Borç o zaman {8} ay yerine yaklaşık {7} ayda yarıya iner."
+    },
+    {
+      "key": "cityadvisor.finance.negative.fixDebtStop",
+      "text": "Bütçe penceresinde borç ödemesini %{4} değerinden %0'a düşür: bakiye ayda yaklaşık {5} olur. %0'da borç azalmaz ve faizi ({3}/ay) devam eder."
+    },
+    {
+      "key": "cityadvisor.finance.negative.fixTax",
+      "text": "Tüm vergileri artır (puan: {4}): bakiye ayda yaklaşık {5} olur. Ya da giderleri ayda {0} azalt: her hizmete Şehir sekmesinde bak. Yüksek vergiler serveti ve işleri azaltır."
+    },
+    {
+      "key": "cityadvisor.finance.negative.fixTaxPart",
+      "text": "Tüm vergileri artır (puan: {4}): ayda yaklaşık +{5}. Giderleri de ayda {6} azalt: her hizmete Şehir sekmesinde bak. Yüksek vergiler serveti ve işleri azaltır."
     },
     {
       "key": "cityadvisor.city.verdict.parts",
@@ -3109,16 +3289,28 @@
       "text": "Aşırı büyük olarak işaretli binaların bütçesini düşürün (Hizmetler, Maliyete göre sırala)."
     },
     {
+      "key": "cityadvisor.coach.do.cutWasteTen",
+      "text": "Aşırı büyük olarak işaretli binaların bütçesini 10 puan düşürün (Hizmetler, Maliyete göre sırala)."
+    },
+    {
       "key": "cityadvisor.coach.effect.cutWaste",
       "text": "Şu an ayda {0} tutuyorlar."
     },
     {
+      "key": "cityadvisor.coach.effect.cutWasteTen",
+      "text": "Şu an ayda {0} tutuyorlar: bu, ayda yaklaşık {1} tasarruf sağlar. Hizmet kaliteleri aynı oranda düşer."
+    },
+    {
       "key": "cityadvisor.coach.do.debtRateDown",
-      "text": "Bütçe penceresinde borç ödeme oranını düşürün."
+      "text": "Bütçe penceresinde borç ödemesini %{0} değerinden %{1} değerine düşürün."
     },
     {
       "key": "cityadvisor.coach.effect.debtRateDown",
-      "text": "Şimdi ayda {0}'a kadar serbest kalır. Borç daha yavaş düşer."
+      "text": "Şimdi ayda yaklaşık {0} serbest kalır. Borç {2} ay yerine yaklaşık {1} ayda yarıya iner."
+    },
+    {
+      "key": "cityadvisor.coach.effect.debtRateStop",
+      "text": "Şimdi ayda yaklaşık {0} serbest kalır. %0'da borç azalmaz ve faizi devam eder."
     },
     {
       "key": "cityadvisor.coach.do.taxTo",
@@ -3130,6 +3322,10 @@
     },
     {
       "key": "cityadvisor.coach.do.taxPoints",
+      "text": "Konut vergilerini şimdi {0} puan düşürün, sonra ayda 1 puan."
+    },
+    {
+      "key": "cityadvisor.coach.do.taxPoints.one",
       "text": "Konut vergilerini şimdi {0} puan düşürün, sonra ayda 1 puan."
     },
     {
@@ -3182,11 +3378,23 @@
     },
     {
       "key": "cityadvisor.coach.do.debtRateUp",
-      "text": "Bütçe penceresinde borç ödeme oranını yükseltin."
+      "text": "Bütçe penceresinde borç ödemesini %{0} değerinden %{1} değerine yükseltin."
     },
     {
       "key": "cityadvisor.coach.effect.debtSooner",
-      "text": "Borç hedefe daha erken ulaşır."
+      "text": "Borç hedefe {1} ay yerine yaklaşık {0} ayda ulaşır."
+    },
+    {
+      "key": "cityadvisor.coach.effect.debtSooner.one",
+      "text": "Borç hedefe {1} ay yerine yaklaşık {0} ayda ulaşır."
+    },
+    {
+      "key": "cityadvisor.coach.effect.debtSoonerZero",
+      "text": "Borç hedefe yaklaşık {0} ayda ulaşır. %0'da hiç azalmaz."
+    },
+    {
+      "key": "cityadvisor.coach.effect.debtSoonerZero.one",
+      "text": "Borç hedefe yaklaşık {0} ayda ulaşır. %0'da hiç azalmaz."
     },
     {
       "key": "cityadvisor.coach.do.hospital",
@@ -3206,6 +3414,10 @@
     },
     {
       "key": "cityadvisor.coach.effect.health",
+      "text": "En fazla +{0} sağlık puanı."
+    },
+    {
+      "key": "cityadvisor.coach.effect.health.one",
       "text": "En fazla +{0} sağlık puanı."
     },
     {
@@ -3239,6 +3451,10 @@
     {
       "key": "cityadvisor.coach.effect.part",
       "text": "{0}, 100 üzerinden {1}: en zayıf bölüm."
+    },
+    {
+      "key": "cityadvisor.coach.effect.partJobs",
+      "text": "{0}, 100 üzerinden {1}: en zayıf bölüm. Her puan düşüş yaklaşık {2} iş sağlar."
     },
     {
       "key": "cityadvisor.panel.andMore",
@@ -3346,7 +3562,7 @@
     },
     {
       "key": "cityadvisor.action.showStreets",
-      "text": "Sokakları göster ({0})"
+      "text": "Sokaklar ({0})"
     },
     {
       "key": "cityadvisor.action.goStop",
@@ -3354,11 +3570,15 @@
     },
     {
       "key": "cityadvisor.action.showHomesStops",
-      "text": "Evleri ve durakları göster"
+      "text": "Evler ve duraklar"
     },
     {
       "key": "cityadvisor.coach.jobs.none",
       "text": "İşsizlik %{0}. İşletmeler şu an daha fazla yer istemiyor. Bir işletme vergisini düşür ya da bekle: daha fazla sakin, daha fazla işletme getirir."
+    },
+    {
+      "key": "cityadvisor.coach.jobs.noneTax",
+      "text": "İşsizlik %{0}. İşletmeler şu an daha fazla yer istemiyor. {1} vergisini 1 puan düşür: yaklaşık {2} iş daha, şimdi ayda {3} daha az vergi karşılığında."
     },
     {
       "key": "cityadvisor.coach.pop.none",
@@ -3410,6 +3630,10 @@
     },
     {
       "key": "cityadvisor.consequence.finance.negative",
+      "text": "Yaklaşık {1} ayda kasa ve kredi biter. Sonra oyun, elektrik, su ve atık dışındaki tüm hizmetleri kapatır."
+    },
+    {
+      "key": "cityadvisor.consequence.finance.negative.one",
       "text": "Yaklaşık {1} ayda kasa ve kredi biter. Sonra oyun, elektrik, su ve atık dışındaki tüm hizmetleri kapatır."
     },
     {
@@ -3593,6 +3817,10 @@
       "text": "Bu işletmelerden daha fazla imar etme. Konut imar et ya da vergilerini düşür: her puan azaldıkça işletmeler daha çok iş ister."
     },
     {
+      "key": "cityadvisor.demand.abandon.fixJobsTax",
+      "text": "Bu işletmelerden daha fazla imar etme. Konut imar et ya da {0} vergisini 1 puan düşür: yaklaşık {1} iş daha, şimdi ayda {2} daha az vergi karşılığında."
+    },
+    {
       "key": "cityadvisor.demand.surplus.title",
       "text": "Daha fazla imar etme: {0}"
     },
@@ -3614,7 +3842,7 @@
     },
     {
       "key": "cityadvisor.whatsnew.v130.value.body",
-      "text": "Her sorun açmayı, finanse etmeyi ve inşa etmeyi karşılaştırır: paranıza göre en çok çözen çözüm önce gelir."
+      "text": "Paranıza en çok fayda sağlayan çözüm önce gelir."
     },
     {
       "key": "cityadvisor.whatsnew.v130.money.title",
@@ -3623,6 +3851,22 @@
     {
       "key": "cityadvisor.whatsnew.v130.money.body",
       "text": "Borç ve fon, eksik sakinler ve işler, hiçbir şey yapmazsanız ne olacağı hakkında öneriler."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v131.home.title",
+      "text": "Bir konut neden yükselmiyor"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v131.home.body",
+      "text": "Konutu açın, bir sonraki sınıfı neyin engellediğini görün."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v131.risk.title",
+      "text": "Boşalmadan uyarı"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v131.risk.body",
+      "text": "Riskli konutlar, tam nedeniyle birlikte bir kart alır."
     },
     {
       "key": "cityadvisor.finance.negative.causeNow",
@@ -3695,6 +3939,438 @@
     {
       "key": "cityadvisor.city.practices.check",
       "text": "<b>Seçimini kontrol et.</b> Bir değişiklikten sonra bu sekmeye dön. Bakiye veya talep kötüleşirse, mümkünse değişikliği geri al."
+    },
+    {
+      "key": "cityadvisor.contract.wealth",
+      "text": "zenginlik dökümü"
+    },
+    {
+      "key": "cityadvisor.contract.classes",
+      "text": "sınıf öngörüsü"
+    },
+    {
+      "key": "cityadvisor.home.title",
+      "text": "Bu konutun zenginliği"
+    },
+    {
+      "key": "cityadvisor.home.classLow",
+      "text": "Düşük gelirli konut"
+    },
+    {
+      "key": "cityadvisor.home.classMiddle",
+      "text": "Orta gelirli konut"
+    },
+    {
+      "key": "cityadvisor.home.classHigh",
+      "text": "Yüksek gelirli konut"
+    },
+    {
+      "key": "cityadvisor.home.nameLow",
+      "text": "düşük gelir"
+    },
+    {
+      "key": "cityadvisor.home.nameMiddle",
+      "text": "orta gelir"
+    },
+    {
+      "key": "cityadvisor.home.nameHigh",
+      "text": "yüksek gelir"
+    },
+    {
+      "key": "cityadvisor.home.status.toMiddle",
+      "text": "Orta gelire çıkmak için {0} puan daha gerekli."
+    },
+    {
+      "key": "cityadvisor.home.status.toHigh",
+      "text": "Yüksek gelire çıkmak için {0} puan daha gerekli."
+    },
+    {
+      "key": "cityadvisor.home.status.readyMiddle",
+      "text": "Zenginlik orta gelir için yeterli."
+    },
+    {
+      "key": "cityadvisor.home.status.readyHigh",
+      "text": "Zenginlik yüksek gelir için yeterli."
+    },
+    {
+      "key": "cityadvisor.home.status.below",
+      "text": "Sınıfının alt sınırının {0} puan altında."
+    },
+    {
+      "key": "cityadvisor.home.status.above",
+      "text": "Sınıfının alt sınırının {0} puan üstünde."
+    },
+    {
+      "key": "cityadvisor.home.status.zero",
+      "text": "Satırların toplamı {0}. Zenginlik 0'ın altına inmez."
+    },
+    {
+      "key": "cityadvisor.home.status.tooltip",
+      "text": "Zenginlik, sınıf atlamanın bir koşuludur. Oyun ayrıca üst sınıf için talep, bölgede o sınıfa izin ve uygun arazi ister."
+    },
+    {
+      "key": "cityadvisor.home.chip.ready",
+      "text": "Hazır"
+    },
+    {
+      "key": "cityadvisor.home.chip.low",
+      "text": "Çok düşük"
+    },
+    {
+      "key": "cityadvisor.home.row.jobs",
+      "text": "İş"
+    },
+    {
+      "key": "cityadvisor.home.row.health",
+      "text": "Sağlık"
+    },
+    {
+      "key": "cityadvisor.home.row.housing",
+      "text": "Konut"
+    },
+    {
+      "key": "cityadvisor.home.row.taxes",
+      "text": "Vergiler"
+    },
+    {
+      "key": "cityadvisor.home.row.commute",
+      "text": "İşe yolculuk"
+    },
+    {
+      "key": "cityadvisor.home.row.canWin",
+      "text": "{0} kazanabilir"
+    },
+    {
+      "key": "cityadvisor.home.brake",
+      "text": "Ana fren"
+    },
+    {
+      "key": "cityadvisor.home.cause.noWorkers",
+      "text": "Bu konutta çalışma yaşında kimse yok. İş satırı 0 sayılır."
+    },
+    {
+      "key": "cityadvisor.home.fix.noWorkers",
+      "text": "Diğer satırları yükseltin: konut ve vergiler."
+    },
+    {
+      "key": "cityadvisor.home.cause.unemployed",
+      "text": "İşçilerin %{0} kadarının işi yok. Her biri verimlilik 0 sayılır. Bu {1} puan götürür."
+    },
+    {
+      "key": "cityadvisor.home.fix.unemployed",
+      "text": "Bu konutun yakınına iş alanı ayırın, iyi bir yol veya otobüsle."
+    },
+    {
+      "key": "cityadvisor.home.cause.weakJobs",
+      "text": "Sakinler verimliliğin 100 üzerinden {0} olduğu yerlerde çalışıyor. Bu {1} puan götürür."
+    },
+    {
+      "key": "cityadvisor.home.fix.weakJobs",
+      "text": "Bu iş yerlerinin verimliliğini artırın: eğitim, yaşam kalitesi ve daha az boş kadro. Yakında daha iyi işler de yardımcı olur."
+    },
+    {
+      "key": "cityadvisor.home.cause.health",
+      "text": "Bu konutun sağlığı 100 üzerinden {0}. Sağlık giderleri {1} puan götürür."
+    },
+    {
+      "key": "cityadvisor.home.fix.health",
+      "text": "Yakına iyi bir hastane koyun. Parklar, temiz hava ve sakin sokaklar da sağlığı artırır."
+    },
+    {
+      "key": "cityadvisor.home.cause.land",
+      "text": "Arazi bu sınıf için pahalı (arazi uygunluğu 100 üzerinden {0}). Bu {1} puan götürür."
+    },
+    {
+      "key": "cityadvisor.home.fix.land",
+      "text": "Bu sınıfı daha ucuz araziye ayırın veya burada daha üst bir sınıfa izin verin. Pahalı arazi yüksek gelire uyar."
+    },
+    {
+      "key": "cityadvisor.home.cause.floors",
+      "text": "Binanın {0} katı var. Her kat onu pahalılaştırır. Bu {1} puan götürür."
+    },
+    {
+      "key": "cityadvisor.home.fix.floors",
+      "text": "Bu sınıf için bölgenin azami yüksekliğini düşürün."
+    },
+    {
+      "key": "cityadvisor.home.cause.garage",
+      "text": "{0} kat ve az yüzey otoparkıyla bina yeraltı otoparkı ister. Bu {1} puan götürür."
+    },
+    {
+      "key": "cityadvisor.home.fix.garage",
+      "text": "Bölgeyi 10 katın altında tutun veya daha fazla yüzey otoparkı bırakın."
+    },
+    {
+      "key": "cityadvisor.home.cause.shape",
+      "text": "Binanın şekli onu pahalılaştırır. Bu yaklaşık {0} puan götürür."
+    },
+    {
+      "key": "cityadvisor.home.fix.shape",
+      "text": "Bu sınıf için kompakt bir blok, ince kanatlar ve avlulardan daha ucuzdur."
+    },
+    {
+      "key": "cityadvisor.home.cause.livability",
+      "text": "Yaşanabilirlik 100 üzerinden {0}. Bu {1} puan götürür."
+    },
+    {
+      "key": "cityadvisor.home.fix.livability",
+      "text": "Parsele kanatlar ve avlular, ağaçlar ve süs verin; boyutuna göre daha az sakin olsun."
+    },
+    {
+      "key": "cityadvisor.home.cause.housingOther",
+      "text": "Konut {1} olası puanın {0} kadarını veriyor."
+    },
+    {
+      "key": "cityadvisor.home.cause.taxes",
+      "text": "Vergiler {0} puan götürür."
+    },
+    {
+      "key": "cityadvisor.home.cause.taxesPlus",
+      "text": "Vergiler {0} puan veriyor. %0 ile {1} verirdi."
+    },
+    {
+      "key": "cityadvisor.home.fix.taxes",
+      "text": "'{0}' sınıfının vergisini düşürün. %60 sayılır. İş yerlerinin vergisi %40 sayılır."
+    },
+    {
+      "key": "cityadvisor.home.cause.commute",
+      "text": "Ortalama işe yolculuk {0} saniye. 400 saniyenin üstünde puan götürür: burada {1}."
+    },
+    {
+      "key": "cityadvisor.home.fix.commute",
+      "text": "Otobüs hatları ekleyin veya iş alanlarını bu konuta daha yakın ayırın."
+    },
+    {
+      "key": "cityadvisor.home.cause.none",
+      "text": "Hiçbir satır yarım puandan fazla kazanamaz."
+    },
+    {
+      "key": "cityadvisor.home.seeClass",
+      "text": "Sınıfını göster"
+    },
+    {
+      "key": "cityadvisor.home.formulaChanged",
+      "text": "Oyun formülünü değiştirdi. Döküm, mod güncellenene kadar gizli."
+    },
+    {
+      "key": "cityadvisor.settings.homeCard",
+      "text": "Zenginlik kartı"
+    },
+    {
+      "key": "cityadvisor.class.state.stable",
+      "text": "Sabit"
+    },
+    {
+      "key": "cityadvisor.class.state.falling",
+      "text": "Düşüyor"
+    },
+    {
+      "key": "cityadvisor.class.state.downgrade",
+      "text": "Düşme riski"
+    },
+    {
+      "key": "cityadvisor.class.state.abandon",
+      "text": "Terk riski"
+    },
+    {
+      "key": "cityadvisor.class.outlook",
+      "text": "Öngörü"
+    },
+    {
+      "key": "cityadvisor.class.supported",
+      "text": "{0} kişi yaşıyor. Zenginlikleri {1} kişiyi taşıyor."
+    },
+    {
+      "key": "cityadvisor.class.toward",
+      "text": "Bugünkü talep: {0}. {1} yönüne gidiyor, günde yaklaşık {2}."
+    },
+    {
+      "key": "cityadvisor.class.downIn",
+      "text": "Konutlar yaklaşık {0} içinde sınıf düşebilir."
+    },
+    {
+      "key": "cityadvisor.class.abandonIn",
+      "text": "Konutlar yaklaşık {0} içinde terk edilebilir."
+    },
+    {
+      "key": "cityadvisor.class.downNow",
+      "text": "Bu sınıfın konutları şimdi sınıf düşebilir."
+    },
+    {
+      "key": "cityadvisor.class.abandonNow",
+      "text": "Bu sınıfın konutları şimdi terk edilebilir."
+    },
+    {
+      "key": "cityadvisor.class.days",
+      "text": "{0} gün"
+    },
+    {
+      "key": "cityadvisor.class.months",
+      "text": "{0} ay"
+    },
+    {
+      "key": "cityadvisor.class.justified",
+      "text": "Bu sakinlerin yalnızca %{0} kadarı bu sınıf için yeterli kazanıyor."
+    },
+    {
+      "key": "cityadvisor.class.firstHeading",
+      "text": "İlk düşecekler"
+    },
+    {
+      "key": "cityadvisor.class.homeRow",
+      "text": "Zenginlik {0} · {1} sakin · {2}"
+    },
+    {
+      "key": "cityadvisor.class.highNote",
+      "text": "Yüksek gelir dışarıdan gelmez. Yalnızca orta gelirli konutlar zenginlik 71'e ulaşınca büyür."
+    },
+    {
+      "key": "cityadvisor.class.help",
+      "text": "<b>Sınıf öngörüsü</b>\nOyun her gün bir sınıfın talebini, konutlarının zenginliğinin taşıdığı değere doğru kaydırır.\nTalep bir konutun sakin sayısının eksisinin altına inince o konut sınıf düşebilir. 60 aşağıda terk edilebilir.\nGöç de düşük ve orta gelir ekler. Burada sayılmaz: bu bir tahmindir."
+    },
+    {
+      "key": "cityadvisor.class.fix.low",
+      "text": "Şimdilik daha fazla düşük gelir ayırmayın. İşsizlik yüksekse önce iş alanı ayırın."
+    },
+    {
+      "key": "cityadvisor.class.fix.middle",
+      "text": "Bu konutların zenginliğini artırın (\"Git\" nedenini gösterir) veya bölgelerinde düşük gelire izin verin."
+    },
+    {
+      "key": "cityadvisor.class.fix.high",
+      "text": "Bu konutların zenginliğini artırın (\"Git\" nedenini gösterir) veya bölgelerinde orta gelire izin verin."
+    },
+    {
+      "key": "cityadvisor.class.card.titleDown",
+      "text": "{0}: konutlar sınıf düşecek"
+    },
+    {
+      "key": "cityadvisor.class.card.titleAbandon",
+      "text": "{0}: terk edilme riski"
+    },
+    {
+      "key": "cityadvisor.class.card.cause",
+      "text": "Bu konutlarda {0} kişi yaşıyor. Zenginlikleri {1} kişiyi taşıyor. Talep günde yaklaşık {2} düşüyor."
+    },
+    {
+      "key": "cityadvisor.class.card.consequence",
+      "text": "Yaklaşık {0} içinde oyun bu sınıfın en yoksul konutlarını düşürür veya terk eder."
+    },
+    {
+      "key": "cityadvisor.risk.flood.title",
+      "text": "Terk edilmek üzere olan su basmış konutlar: {0}"
+    },
+    {
+      "key": "cityadvisor.risk.flood.cause",
+      "text": "Oyun bu parsellerde su buluyor. 5 kontrolden sonra konutu terk eder. En kötüsü 5'te {0}."
+    },
+    {
+      "key": "cityadvisor.risk.flood.fix",
+      "text": "Bu parsellerdeki suyu kaldırın veya onları başka bir kullanıma ayırın."
+    },
+    {
+      "key": "cityadvisor.risk.road.title",
+      "text": "Terk edilmek üzere olan yolsuz konutlar: {0}"
+    },
+    {
+      "key": "cityadvisor.risk.road.cause",
+      "text": "Bu parseller yollarını kaybetti. 5 kontrolden sonra oyun konutu terk eder. En kötüsü 5'te {0}."
+    },
+    {
+      "key": "cityadvisor.risk.road.fix",
+      "text": "Bu parselleri yeniden bir yola bağlayın."
+    },
+    {
+      "key": "cityadvisor.risk.route.title",
+      "text": "Terk edilmek üzere olan işe rotası olmayan konutlar: {0}"
+    },
+    {
+      "key": "cityadvisor.risk.route.cause",
+      "text": "Sakinlerin çoğu işe rota bulamıyor. Bu uzun yolculuk değil: yol yok. En kötüsü 5'te {0}."
+    },
+    {
+      "key": "cityadvisor.risk.route.fix",
+      "text": "Bu sokakları iş bölgelerine bağlayın. Kesik yolları ve çıkmazları arayın."
+    },
+    {
+      "key": "cityadvisor.risk.land.title",
+      "text": "Terk edilmek üzere olan arazi değeri çok düşük konutlar: {0}"
+    },
+    {
+      "key": "cityadvisor.risk.land.cause",
+      "text": "Bu binaların arazi değerinin taşıyabileceğinden fazla katı var. En kötüsü 5'te {0}."
+    },
+    {
+      "key": "cityadvisor.risk.land.fix",
+      "text": "Arazi değerini artırın: parklar, güvenlik ve ağaçlı kaldırımlar. Ya da bölgenin yüksekliğini düşürün."
+    },
+    {
+      "key": "cityadvisor.risk.noDown.title",
+      "text": "Sınıf düşemeyen '{1}' konutları: {0}"
+    },
+    {
+      "key": "cityadvisor.risk.noDown.cause",
+      "text": "Çok fazla '{0}' konutu var. Bunlar sınıf düşemez: bölgeleri '{1}' sınıfına izin vermiyor. Talep düşmeye devam ederse terk edilirler."
+    },
+    {
+      "key": "cityadvisor.risk.noDown.causeLow",
+      "text": "Çok fazla düşük gelirli konut var. Düşük gelir sınıf düşemez. Talep düşmeye devam ederse en yoksullar terk edilir."
+    },
+    {
+      "key": "cityadvisor.risk.noDown.fix",
+      "text": "Bu sınıftan daha fazla ayırmayın. Bu konutların zenginliğini artırın veya bölgelerinde alt sınıfa izin verin."
+    },
+    {
+      "key": "cityadvisor.risk.down.title",
+      "text": "Sınıf düşecek '{1}' konutları: {0}"
+    },
+    {
+      "key": "cityadvisor.risk.down.cause",
+      "text": "Çok fazla '{0}' konutu var. En yoksullar, arazi uygunsa '{1}' sınıfına düşer."
+    },
+    {
+      "key": "cityadvisor.risk.down.fix",
+      "text": "Onları korumak için zenginliklerini artırın. \"Git\" her birinin neden yoksul olduğunu gösterir."
+    },
+    {
+      "key": "cityadvisor.risk.consequence",
+      "text": "Oyun bu konutları terk eder. Sakinleri şehirden ayrılır."
+    },
+    {
+      "key": "cityadvisor.risk.counter",
+      "text": "5 kontrolden {0}"
+    },
+    {
+      "key": "cityadvisor.risk.banner.soon",
+      "text": "Terk edilmek üzere: {0}."
+    },
+    {
+      "key": "cityadvisor.risk.banner.down",
+      "text": "Bu konut '{0}' sınıfına düşecek."
+    },
+    {
+      "key": "cityadvisor.risk.banner.noDown",
+      "text": "Bu konut sınıf düşemez. Talep düşmeye devam ederse terk edilir."
+    },
+    {
+      "key": "cityadvisor.risk.short.flood",
+      "text": "su baskını"
+    },
+    {
+      "key": "cityadvisor.risk.short.road",
+      "text": "yol yok"
+    },
+    {
+      "key": "cityadvisor.risk.short.route",
+      "text": "işe rota yok"
+    },
+    {
+      "key": "cityadvisor.risk.short.land",
+      "text": "arazi değeri çok düşük"
+    },
+    {
+      "key": "cityadvisor.risk.short.demand",
+      "text": "düşük talep"
     }
   ]
 }

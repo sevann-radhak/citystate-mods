@@ -165,6 +165,24 @@ namespace CityAdvisor.src.Core.Pipeline
                 }
             }
 
+            // P1 to P3: the wealth of the homes and the game's abandon counters.
+            h.Add(city.WealthHomes?.Count ?? -1);
+            if (city.WealthHomes != null)
+            {
+                for (int i = 0; i < city.WealthHomes.Count; i++)
+                {
+                    CityAdvisor.src.Core.Outcomes.HomeWealthInput w = city.WealthHomes[i];
+                    h.Add(w.LotIndex);
+                    h.Add(w.GameWealth, 1);
+                    h.Add(w.Occupants);
+                    h.Add(w.FloodChecks);
+                    h.Add(w.RoadlessPasses);
+                    h.Add(w.NoRoutePasses);
+                    h.Add(w.LowLandValuePasses);
+                    h.Add(((int)w.Class << 2) | (w.InAbandonList ? 1 : 0) | (w.LowerClassAllowed ? 2 : 0));
+                }
+            }
+
             if (city.Crime != null)
             {
                 h.Add(city.Crime.Count);
@@ -191,6 +209,7 @@ namespace CityAdvisor.src.Core.Pipeline
                 {
                     h.Add((int)city.AlertSpots[i].Alert);
                     h.Add(city.AlertSpots[i].LotIndex);
+                    h.Add((int)city.AlertSpots[i].Kind);
                 }
             }
 
@@ -275,6 +294,14 @@ namespace CityAdvisor.src.Core.Pipeline
                 h.Add(f.DebtTrend12 ?? float.NaN, 100);
                 h.Add(f.Spending?.Count ?? 0);
                 h.Add(f.Taxes?.Count ?? 0);
+                if (f.Taxes != null)
+                {
+                    foreach (CityAdvisor.src.Core.City.TaxLine t in f.Taxes)
+                    {
+                        h.Add(t.Rate, 10);
+                        h.Add(t.Income, 1);
+                    }
+                }
             }
 
             CityAdvisor.src.Core.City.MilestoneSnapshot m = overview.Milestones;
@@ -316,6 +343,17 @@ namespace CityAdvisor.src.Core.Pipeline
                 h.Add(e.NoUniversityShare, 100);
             }
 
+            h.Add(overview.WarmingUp);
+            CityAdvisor.src.Core.City.ClassPotentials cp = overview.Classes;
+            if (cp != null)
+            {
+                h.Add(cp.Informal, 0.1);
+                h.Add(cp.Low, 0.1);
+                h.Add(cp.Middle, 0.1);
+                h.Add(cp.High, 0.1);
+                h.Add(cp.Population, 0.1);
+            }
+
             CityAdvisor.src.Core.City.DemandSnapshot dm = overview.Demand;
             if (dm != null)
             {
@@ -344,6 +382,9 @@ namespace CityAdvisor.src.Core.Pipeline
             h.Add(c.AvgWealth, 1);
             h.Add(c.ReadyToUpgrade);
             h.Add(c.AvgProductivity, 1);
+            h.Add(c.AvgPropertyRent ?? -1f, 1);
+            h.Add(c.AvgLandAffordable ?? -1f, 1);
+            h.Add(c.AvgBuildingAffordable ?? -1f, 1);
         }
 
         private static void AddServices(ref Fnv h, IReadOnlyDictionary<CoverageService, CityAdvisor.src.Core.Planning.ServiceNumbers> services)

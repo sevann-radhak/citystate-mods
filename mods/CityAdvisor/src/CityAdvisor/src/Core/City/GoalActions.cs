@@ -159,11 +159,24 @@ namespace CityAdvisor.src.Core.City
                 float oversized = OversizedCost(input.Report);
                 if (oversized > 0f)
                 {
-                    Add(list, new TextRef(CoachKeys.DoCutWaste), new TextRef(CoachKeys.EffectCutWaste, new MoneyArg(oversized)), FreeCost);
+                    float saving = OversizedSaving(input.Report);
+                    if (saving > 0f)
+                    {
+                        Add(list, new TextRef(CoachKeys.DoCutWasteTen), new TextRef(CoachKeys.EffectCutWasteTen, new MoneyArg(oversized), new MoneyArg(saving)), FreeCost);
+                    }
+                    else
+                    {
+                        Add(list, new TextRef(CoachKeys.DoCutWaste), new TextRef(CoachKeys.EffectCutWaste, new MoneyArg(oversized)), FreeCost);
+                    }
                 }
-                if (f.DebtRepaymentRate >= 1)
+                DebtRateChange lower = MoneyPlans.LowerDebtRate(f, loss - flow);
+                if (lower != null)
                 {
-                    Add(list, new TextRef(CoachKeys.DoDebtRateDown), new TextRef(CoachKeys.EffectDebtRateDown, new MoneyArg((float)f.DebtPayment)), FreeCost);
+                    int? slower = MoneyPlans.MonthsToShare(0.5, lower.To);
+                    TextRef debtEffect = slower.HasValue
+                        ? new TextRef(CoachKeys.EffectDebtRateDown, new MoneyArg((float)lower.Monthly), slower.Value, MoneyPlans.MonthsToShare(0.5, lower.From) ?? 0)
+                        : new TextRef(CoachKeys.EffectDebtRateStop, new MoneyArg((float)lower.Monthly));
+                    Add(list, new TextRef(CoachKeys.DoDebtRateDown, lower.From, lower.To), debtEffect, FreeCost);
                 }
             }
 
@@ -179,8 +192,8 @@ namespace CityAdvisor.src.Core.City
                 ClassStats low = input.Economy?.Low;
                 TextRef effect = low == null
                     ? null
-                    : new TextRef(CoachKeys.EffectWealthPerPoint, Round1(0.7f * (0.6f * 100f / 45f) * low.AvgProductivity / 100f));
-                Add(list, new TextRef(CoachKeys.DoTaxPoints, points), effect, new CoachCost(CoachCostKind.TaxesPerPoint, perPoint));
+                    : new TextRef(CoachKeys.EffectWealthPerPoint, Round1(MoneyPlans.WealthPerTaxPoint(low.AvgProductivity)));
+                Add(list, new TextRef(HealthKeys.Counted(CoachKeys.DoTaxPoints, points), points), effect, new CoachCost(CoachCostKind.TaxesPerPoint, perPoint));
             }
         }
 
@@ -207,9 +220,13 @@ namespace CityAdvisor.src.Core.City
                     case Brake.Commute:
                         Add(list, new TextRef(CoachKeys.DoCommute), effect, NoCost);
                         break;
+                    case Brake.Housing:
+                        break;   // No action yet: the housing cause is explained in P1
                     default:
+                        // The brake counts the whole tax; the action is one point, so its effect is the one of a point.
                         double one = FinanceMath.TaxPerPoint(input.Finance, taxClass);
-                        Add(list, new TextRef(CoachKeys.DoTaxOne, new TextRef(className)), effect,
+                        Add(list, new TextRef(CoachKeys.DoTaxOne, new TextRef(className)),
+                            new TextRef(CoachKeys.EffectWealthPerPoint, Round1(MoneyPlans.WealthPerTaxPoint(s.AvgProductivity))),
                             one > 0.0 ? new CoachCost(CoachCostKind.TaxesPerPoint, one) : NoCost);
                         break;
                 }
@@ -274,10 +291,15 @@ namespace CityAdvisor.src.Core.City
                 return;
             }
 
-            if (f.DebtTotal / 100.0 < f.MonthlyCashFlow)
+            DebtRateChange raise = MoneyPlans.RaiseDebtRate(f);
+            if (raise != null)
             {
-                Add(list, new TextRef(CoachKeys.DoDebtRateUp), new TextRef(CoachKeys.EffectDebtSooner),
-                    new CoachCost(CoachCostKind.MonthlyPerPoint, f.DebtTotal / 100.0));
+                double share = goal.Target / ratio.Value;
+                int months = MoneyPlans.MonthsToShare(share, raise.To) ?? 0;
+                int? now = MoneyPlans.MonthsToShare(share, raise.From);
+                Add(list, new TextRef(CoachKeys.DoDebtRateUp, raise.From, raise.To),
+                    now.HasValue ? new TextRef(MonthKeys.Of(CoachKeys.EffectDebtSooner, months), months, now.Value) : new TextRef(MonthKeys.Of(CoachKeys.EffectDebtSoonerZero, months), months),
+                    new CoachCost(CoachCostKind.Monthly, raise.Monthly));
             }
         }
 
@@ -290,7 +312,7 @@ namespace CityAdvisor.src.Core.City
 
             foreach (CausePoints cause in input.Report.Health.Causes.Take(2))
             {
-                TextRef effect = new(CoachKeys.EffectHealth, cause.Points);
+                TextRef effect = HealthEffect(cause.Points);
                 switch (cause.Cause)
                 {
                     case HealthCause.NoHospital:
@@ -298,7 +320,10 @@ namespace CityAdvisor.src.Core.City
                         HospitalAction(list, input, effect);
                         break;
                     case HealthCause.WeakHospital:
-                        Add(list, new TextRef(CoachKeys.DoHospitalFund), effect, FundingCost(input.Report));
+                        HospitalFunding funding = HospitalFunding.Of(input.Report);
+                        Add(list, new TextRef(CoachKeys.DoHospitalFund),
+                            funding != null ? HealthEffect(Math.Min(cause.Points, funding.HealthPoints)) : effect,
+                            funding != null ? new CoachCost(CoachCostKind.Monthly, funding.Monthly) : NoCost);
                         break;
                     case HealthCause.LowNature:
                         Add(list, new TextRef(CoachKeys.DoNature), effect, new CoachCost(CoachCostKind.Props));
@@ -309,17 +334,6 @@ namespace CityAdvisor.src.Core.City
                 }
             }
         }
-
-        /// <summary>What it costs each month to fund the hospitals under 100 % to 100 % (the game's cost grows with the budget).</summary>
-        private static CoachCost FundingCost(CityReport report)
-        {
-            double sum = report.Buildings
-                .Where(b => b.Snapshot.Category == Category.Health && !b.Snapshot.IsFleet && b.Snapshot.FundingPercent > 0f && b.Snapshot.FundingPercent < Thresholds100)
-                .Sum(b => (double)b.Snapshot.MonthlyCost * (Thresholds100 - b.Snapshot.FundingPercent) / b.Snapshot.FundingPercent);
-            return sum > 0.0 ? new CoachCost(CoachCostKind.Monthly, sum) : NoCost;
-        }
-
-        private const float Thresholds100 = 100f;
 
         /// <summary>The weakest parts of a pulse indicator, as things to do. A part with no known action is skipped.</summary>
         private static void PulseActions(List<CoachAction> list, CoachInputs input, int variable, int count)
@@ -408,8 +422,20 @@ namespace CityAdvisor.src.Core.City
                 return;
             }
 
+            int jobs = JobsPerPoint(input.Economy, top);
+            if (jobs > 0)
+            {
+                effect = new TextRef(CoachKeys.EffectPartJobs, effect.Args[0], effect.Args[1], jobs);
+            }
             Add(list, new TextRef(CoachKeys.DoTaxOne, new TextRef(BusinessClassKey(top.Class))), effect,
                 new CoachCost(CoachCostKind.TaxesPerPoint, top.Income / top.Rate));
+        }
+
+        /// <summary>Jobs that a point less of a business tax gives (the same rule as the unemployment card). 0 when unknown.</summary>
+        private static int JobsPerPoint(CityEconomy e, TaxLine tax)
+        {
+            return e == null ? 0 : Rounding.Whole(AlertMath.JobsPerTaxPoint(DemandMath.SectorOf(tax.Class), tax.Rate,
+                e.Low?.Residents ?? 0, e.Middle?.Residents ?? 0, e.High?.Residents ?? 0));
         }
 
         private static string BusinessClassKey(TaxClass c)
@@ -424,6 +450,9 @@ namespace CityAdvisor.src.Core.City
                 _ => TextKeys.CityTaxAdvancedIndustry,
             };
         }
+
+        /// <summary>"Up to +4 health points": the singular text for 1 point.</summary>
+        private static TextRef HealthEffect(int points) => new(HealthKeys.Counted(CoachKeys.EffectHealth, points), points);
 
         /// <summary>The cost of an action as a text, or null when it has none to show ("Free" is a text).</summary>
         public static TextRef CostText(CoachCost cost)

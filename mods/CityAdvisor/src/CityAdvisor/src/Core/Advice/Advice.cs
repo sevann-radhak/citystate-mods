@@ -2,6 +2,7 @@ using CityAdvisor.src.Core.Analysis;
 using CityAdvisor.src.Core.City;
 using CityAdvisor.src.Core.Coverage;
 using CityAdvisor.src.Core.Domain;
+using CityAdvisor.src.Core.Outcomes;
 using CityAdvisor.src.Core.Planning;
 using System;
 using System.Collections.Generic;
@@ -52,6 +53,9 @@ namespace CityAdvisor.src.Core.Advising
 
     /// <summary>A point on the map.</summary>
     public sealed record MapTarget(float X, float Y, float Z);
+
+    /// <summary>One home of a card's list (P2, P3). Counter: the game's abandon counter (1 to 4), or null.</summary>
+    public sealed record HomeLink(HomeWealthInput Home, int? Counter);
 
     /// <summary>The proposal of an advice: one new building and its effect on the budget.</summary>
     public sealed record AdvicePlan
@@ -116,6 +120,12 @@ namespace CityAdvisor.src.Core.Advising
         /// </summary>
         public IReadOnlyList<object> Args { get; init; } = Array.Empty<object>();
 
+        /// <summary>The arguments of the cause when they are not <see cref="Args"/>. Null: the same.</summary>
+        public IReadOnlyList<object> CauseArgs { get; init; }
+
+        /// <summary>The arguments of the consequence when they are not <see cref="Args"/>. Null: the same.</summary>
+        public IReadOnlyList<object> ConsequenceArgs { get; init; }
+
         public MapTarget Target { get; init; }
 
         /// <summary>The places the card is about (e.g. the homes at risk), worst first. Empty when it has none.</summary>
@@ -128,6 +138,15 @@ namespace CityAdvisor.src.Core.Advising
         public Severity PlaceLevel(int index)
         {
             return index >= 0 && index < PlaceLevels.Count ? PlaceLevels[index] : Severity;
+        }
+
+        /// <summary>What stands at each place, in the order of <see cref="Places"/>. Empty: every place is a building.</summary>
+        public IReadOnlyList<PlaceKind> PlaceKinds { get; init; } = Array.Empty<PlaceKind>();
+
+        /// <summary>What stands at the place at <paramref name="index"/>: it chooses the label of the marker and of the map button.</summary>
+        public PlaceKind KindOfPlace(int index)
+        {
+            return index >= 0 && index < PlaceKinds.Count ? PlaceKinds[index] : PlaceKind.Building;
         }
 
         public AdvicePlan Plan { get; init; }
@@ -149,6 +168,20 @@ namespace CityAdvisor.src.Core.Advising
 
         /// <summary>Homes affected: the order inside one impact. Homes, not users, so that services compare.</summary>
         public int Homes { get; init; }
+
+        /// <summary>Homes the card is about, worst first (P2, P3). The panel lists up to 5 when the card is opened.</summary>
+        public IReadOnlyList<HomeLink> HomeList { get; init; } = Array.Empty<HomeLink>();
+
+        /// <summary>The same card with its homes: the list, and their places on the map in the same order.</summary>
+        public Advice WithHomes(IReadOnlyList<HomeLink> homes)
+        {
+            return this with
+            {
+                HomeList = homes,
+                Places = homes.Select(l => new MapTarget(l.Home.X, l.Home.Y, l.Home.Z)).ToList(),
+                PlaceKinds = homes.Select(_ => PlaceKind.Home).ToList(),
+            };
+        }
 
         /// <summary>The building problems this card shows. Its texts come from the diagnosis. Null for other cards.</summary>
         public ProblemGroup Group { get; init; }

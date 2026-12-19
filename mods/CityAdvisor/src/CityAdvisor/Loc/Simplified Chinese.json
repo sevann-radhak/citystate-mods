@@ -93,8 +93,44 @@
       "text": "地图上只显示这些住宅：红色严重，橙色警告，黄色留意。再点一次、按 {0} 或点地图栏上的 X 即可看到全部。"
     },
     {
+      "key": "cityadvisor.action.showBuildings",
+      "text": "显示建筑 ({0})"
+    },
+    {
+      "key": "cityadvisor.action.goBuilding",
+      "text": "前往建筑"
+    },
+    {
+      "key": "cityadvisor.action.showPlacesTooltip",
+      "text": "地图上只显示这些地点：红色严重，橙色警告，黄色留意。再按一次、按 {0} 或地图栏的 X 可查看全部。"
+    },
+    {
       "key": "cityadvisor.map.affectedHome",
       "text": "受影响的住宅"
+    },
+    {
+      "key": "cityadvisor.map.affectedBuilding",
+      "text": "受影响的建筑"
+    },
+    {
+      "key": "cityadvisor.map.affectedShop",
+      "text": "受影响的商店"
+    },
+    {
+      "key": "cityadvisor.map.affectedOffice",
+      "text": "受影响的办公楼"
+    },
+    {
+      "key": "cityadvisor.map.affectedIndustry",
+      "text": "受影响的工业"
+    },
+    {
+      "key": "cityadvisor.map.affectedStreet",
+      "text": "受影响的街道"
+    },
+    {
+      "key": "cityadvisor.map.affectedStop",
+      "text": "受影响的车站"
     },
     {
       "key": "cityadvisor.card.none",
@@ -377,6 +413,14 @@
       "text": "在建筑的检查器中提高它的预算。"
     },
     {
+      "key": "cityadvisor.fix.lowBuildingBudgetCost",
+      "text": "在建筑的检查器中把预算从 {0}% 提高到 100%：每月约多花 {1}。服务质量按相同比例提高。"
+    },
+    {
+      "key": "cityadvisor.fix.lowBuildingBudgetGroup",
+      "text": "在每栋建筑（{0}）的检查器中把预算提高到 100%：每月总共约多花 {1}。服务质量按相同比例提高。"
+    },
+    {
       "key": "cityadvisor.cause.lowBuildingBudget",
       "text": "建筑预算 {0}% (城市资金 {1}%)。成本和服务质量会随之下降。"
     },
@@ -553,12 +597,20 @@
       "text": "{0}%/月 · 约{1}个月后满员"
     },
     {
+      "key": "cityadvisor.trend.rising.one",
+      "text": "{0}%/月 · 约{1}个月后满员"
+    },
+    {
       "key": "cityadvisor.trend.risingNow",
       "text": "{0}%/月 · 已满员"
     },
     {
       "key": "cityadvisor.insight.expensive",
       "text": "使用率低但成本高于同类：考虑降低预算或关闭。"
+    },
+    {
+      "key": "cityadvisor.insight.expensiveSave",
+      "text": "使用率低但成本高于同类：预算降低 10 个点每月节省 {0}；关闭每月节省 {1}。"
     },
     {
       "key": "cityadvisor.cost.label",
@@ -570,6 +622,10 @@
     },
     {
       "key": "cityadvisor.card.fullIn",
+      "text": "首座约 {0} 个月后满员"
+    },
+    {
+      "key": "cityadvisor.card.fullIn.one",
       "text": "首座约 {0} 个月后满员"
     },
     {
@@ -630,6 +686,10 @@
     },
     {
       "key": "cityadvisor.cause.fillingSoon",
+      "text": "按此速度约{0}个月后满员。"
+    },
+    {
+      "key": "cityadvisor.cause.fillingSoon.one",
       "text": "按此速度约{0}个月后满员。"
     },
     {
@@ -789,6 +849,10 @@
       "text": "降低其预算，或暂时不要再建{0}。"
     },
     {
+      "key": "cityadvisor.advice.oversupply.fixSave",
+      "text": "把它的预算降低 10 个点：每月约节省 {4}，服务质量按相同比例下降。暂时不要再建{0}。"
+    },
+    {
       "key": "cityadvisor.advice.notNeeded.title",
       "text": "{0}：暂时不需要"
     },
@@ -894,7 +958,7 @@
     },
     {
       "key": "cityadvisor.card.buses",
-      "text": "{1} 辆公交中 {0} 辆在用"
+      "text": "公交 {0}/{1} 辆在用"
     },
     {
       "key": "cityadvisor.panel.buses",
@@ -1297,6 +1361,14 @@
       "text": "改善医院: 员工、预算或更多名额。满员的医院照护更少。"
     },
     {
+      "key": "cityadvisor.health.fix.weakHospitalFund",
+      "text": "把医院的拨款和预算提高到 100%：每月约多花 {5}，这些住宅最多 +{6} 健康点数。如果医院已满，请增加员工或名额。"
+    },
+    {
+      "key": "cityadvisor.health.fix.weakHospitalFund.one",
+      "text": "把医院的拨款和预算提高到 100%：每月约多花 {5}，这些住宅最多 +{6} 健康点数。如果医院已满，请增加员工或名额。"
+    },
+    {
       "key": "cityadvisor.health.fix.longTrip",
       "text": "在离这些住宅更近的地方建医院（规划按钮）。"
     },
@@ -1686,7 +1758,7 @@
     },
     {
       "key": "cityadvisor.panel.icons",
-      "text": "显示/隐藏（{0}）"
+      "text": "图标（{0}）"
     },
     {
       "key": "cityadvisor.panel.iconsTooltip",
@@ -2045,6 +2117,26 @@
       "text": "提高税收或削减开支，直到资金为正。然后重新开启被关闭的建筑。"
     },
     {
+      "key": "cityadvisor.finance.bankrupt.fixTax",
+      "text": "提高所有税率（点数：{1}）：收支变为每月约 {2}，资金约在 {3} 个月后为正。然后重新开启被关闭的建筑。"
+    },
+    {
+      "key": "cityadvisor.finance.bankrupt.fixTax.one",
+      "text": "提高所有税率（点数：{1}）：收支变为每月约 {2}，资金约在 {3} 个月后为正。然后重新开启被关闭的建筑。"
+    },
+    {
+      "key": "cityadvisor.finance.bankrupt.fixTaxPart",
+      "text": "提高所有税率（点数：{1}）：每月约 +{2}。同时每月削减 {3} 的开支，使资金在 {4} 个月内为正。然后重新开启被关闭的建筑。"
+    },
+    {
+      "key": "cityadvisor.finance.bankrupt.fixWait",
+      "text": "保持当前收支（每月 {1}）并且不要花钱：资金约在 {2} 个月后为正。然后重新开启被关闭的建筑。"
+    },
+    {
+      "key": "cityadvisor.finance.bankrupt.fixWait.one",
+      "text": "保持当前收支（每月 {1}）并且不要花钱：资金约在 {2} 个月后为正。然后重新开启被关闭的建筑。"
+    },
+    {
       "key": "cityadvisor.finance.negative.title",
       "text": "城市每月亏损 {0}"
     },
@@ -2071,6 +2163,14 @@
     {
       "key": "cityadvisor.finance.debt.fix",
       "text": "当月度收支为正时偿还债务。债务越多，通胀越高。"
+    },
+    {
+      "key": "cityadvisor.finance.debt.fixRate",
+      "text": "在预算窗口中把偿债比例从 {3}% 提高到 {4}%：每月约多花 {5}。债务约在 {6} 个月后降到上限的一半以下。"
+    },
+    {
+      "key": "cityadvisor.finance.debt.fixRate.one",
+      "text": "在预算窗口中把偿债比例从 {3}% 提高到 {4}%：每月约多花 {5}。债务约在 {6} 个月后降到上限的一半以下。"
     },
     {
       "key": "cityadvisor.plan.price",
@@ -2167,6 +2267,10 @@
     {
       "key": "cityadvisor.city.verdict.urgent",
       "text": "资金大约 {0} 个月后耗尽。请立即行动:打开 (?) 查看该怎么做。"
+    },
+    {
+      "key": "cityadvisor.city.verdict.urgent.zero",
+      "text": "资金不到 1 个月就会耗尽。请立即行动:打开 (?) 查看该怎么做。"
     },
     {
       "key": "cityadvisor.city.verdict.urgent.one",
@@ -2353,6 +2457,10 @@
       "text": "每月降 1 点。现在可以降 {0} 点而收支不为负（每点每月 {1}）。"
     },
     {
+      "key": "cityadvisor.coach.tax.points.one",
+      "text": "每月降 1 点。现在可以降 {0} 点而收支不为负（每点每月 {1}）。"
+    },
+    {
       "key": "cityadvisor.coach.tax.sources",
       "text": "先找钱: 标为过大的建筑每月花费 {0}。"
     },
@@ -2377,12 +2485,48 @@
       "text": "医疗费用拿走 {0} 点财富。更好的健康可以减少它。"
     },
     {
+      "key": "cityadvisor.coach.class.health.one",
+      "text": "医疗费用拿走 {0} 点财富。更好的健康可以减少它。"
+    },
+    {
       "key": "cityadvisor.coach.class.commute",
+      "text": "{0}%的居民需要超过400游戏秒才能到达工作地点（损失{1}分）。把工作岗位和公共交通设在附近。"
+    },
+    {
+      "key": "cityadvisor.coach.class.commute.one",
       "text": "{0}%的居民需要超过400游戏秒才能到达工作地点（损失{1}分）。把工作岗位和公共交通设在附近。"
     },
     {
       "key": "cityadvisor.coach.class.tax",
       "text": "税收会拿走 {0} 点财富。游戏会计算住宅税（60%）和工作场所税（40%）。两者合计超过 18%。"
+    },
+    {
+      "key": "cityadvisor.coach.class.tax.one",
+      "text": "税收会拿走 {0} 点财富。游戏会计算住宅税（60%）和工作场所税（40%）。两者合计超过 18%。"
+    },
+    {
+      "key": "cityadvisor.coach.class.housing",
+      "text": "住房使财富减少{0}点。主要原因：{1}"
+    },
+    {
+      "key": "cityadvisor.coach.class.housing.one",
+      "text": "住房使财富减少{0}点。主要原因：{1}"
+    },
+    {
+      "key": "cityadvisor.coach.class.housingLand",
+      "text": "土地昂贵"
+    },
+    {
+      "key": "cityadvisor.coach.class.housingBuilding",
+      "text": "建筑昂贵"
+    },
+    {
+      "key": "cityadvisor.coach.class.upperTax",
+      "text": "高收入阶层：降低中等收入税。税率为5%时，生产力83到96即可；为0%时，77到88即可。"
+    },
+    {
+      "key": "cityadvisor.coach.class.upperTaxCost",
+      "text": "高收入阶层：降低中等收入税（现在为{0}%）。税率为5%时，生产力83到96即可，现在每月花费 {1}；为0%时，77到88即可，每月 {2}。"
     },
     {
       "key": "cityadvisor.coach.edu.full",
@@ -2409,11 +2553,19 @@
       "text": "以每月{1}%计算，债务将在约{0}个月内达到GDP的50%。前提是经济保持不变且不再借新贷款。"
     },
     {
+      "key": "cityadvisor.coach.debt.months.one",
+      "text": "以每月{1}%计算，债务将在约{0}个月内达到GDP的50%。前提是经济保持不变且不再借新贷款。"
+    },
+    {
       "key": "cityadvisor.coach.debt.rate",
-      "text": "你的收支允许更高的还债比例。"
+      "text": "你的收支允许把偿债比例设为 {1}%（现在为 {0}%）：每月约多花 {2}。"
     },
     {
       "key": "cityadvisor.coach.health.cause",
+      "text": "{0}：损失 {1} 点健康。"
+    },
+    {
+      "key": "cityadvisor.coach.health.cause.one",
       "text": "{0}：损失 {1} 点健康。"
     },
     {
@@ -2761,12 +2913,20 @@
       "text": "现金和自动贷款约可维持 {0} 个月。"
     },
     {
+      "key": "cityadvisor.money.monthsAfter.zero",
+      "text": "现金和自动贷款只能维持不到 1 个月。"
+    },
+    {
       "key": "cityadvisor.money.monthsAfter.one",
       "text": "现金和自动贷款约可维持 {0} 个月。"
     },
     {
       "key": "cityadvisor.money.first",
       "text": "先管钱: 现金和贷款约可维持 {0} 个月。花钱的事可以等, 先做免费的步骤。"
+    },
+    {
+      "key": "cityadvisor.money.first.zero",
+      "text": "先管钱: 现金和贷款只能维持不到 1 个月。花钱的事可以等, 先做免费的步骤。"
     },
     {
       "key": "cityadvisor.money.first.one",
@@ -2921,6 +3081,10 @@
       "text": "按这个收支, 现金和自动贷款约可维持 {0} 个月。"
     },
     {
+      "key": "cityadvisor.coach.tax.months.zero",
+      "text": "按这个收支, 现金和自动贷款只能维持不到 1 个月。"
+    },
+    {
       "key": "cityadvisor.coach.tax.months.one",
       "text": "按这个收支, 现金和自动贷款约可维持 {0} 个月。"
     },
@@ -2931,6 +3095,22 @@
     {
       "key": "cityadvisor.finance.negative.fixDebt",
       "text": "税收可以支付服务。亏损来自偿债 ({2}) 和利息 ({3})。债务还清后就结束; 现在在预算里降低偿还比例会有帮助。"
+    },
+    {
+      "key": "cityadvisor.finance.negative.fixDebtRate",
+      "text": "在预算窗口中把偿债比例从 {4}% 降到 {5}%：收支变为每月约 {6}。之后债务减半约需 {7} 个月，而不是 {8} 个月。"
+    },
+    {
+      "key": "cityadvisor.finance.negative.fixDebtStop",
+      "text": "在预算窗口中把偿债比例从 {4}% 降到 0%：收支变为每月约 {5}。设为0%时债务不会减少，利息（每月 {3}）仍在。"
+    },
+    {
+      "key": "cityadvisor.finance.negative.fixTax",
+      "text": "提高所有税率（点数：{4}）：收支变为每月约 {5}。或者每月削减 {0} 的开支：在“城市”标签页查看各服务。税率越高，财富和岗位越少。"
+    },
+    {
+      "key": "cityadvisor.finance.negative.fixTaxPart",
+      "text": "提高所有税率（点数：{4}）：每月约 +{5}。同时每月削减 {6} 的开支：在“城市”标签页查看各服务。税率越高，财富和岗位越少。"
     },
     {
       "key": "cityadvisor.city.verdict.parts",
@@ -3109,16 +3289,28 @@
       "text": "降低标为过大的建筑的预算（服务中按费用排序）。"
     },
     {
+      "key": "cityadvisor.coach.do.cutWasteTen",
+      "text": "把标为过大的建筑的预算降低 10 个点（服务中按费用排序）。"
+    },
+    {
       "key": "cityadvisor.coach.effect.cutWaste",
       "text": "它们现在每月花费 {0}。"
     },
     {
+      "key": "cityadvisor.coach.effect.cutWasteTen",
+      "text": "它们现在每月花费 {0}：这样每月约节省 {1}。服务质量按相同比例下降。"
+    },
+    {
       "key": "cityadvisor.coach.do.debtRateDown",
-      "text": "在预算窗口中降低偿债比例。"
+      "text": "在预算窗口中把偿债比例从 {0}% 降到 {1}%。"
     },
     {
       "key": "cityadvisor.coach.effect.debtRateDown",
-      "text": "现在每月最多可腾出 {0}。债务下降会更慢。"
+      "text": "现在每月约可腾出 {0}。债务减半约需 {1} 个月，而不是 {2} 个月。"
+    },
+    {
+      "key": "cityadvisor.coach.effect.debtRateStop",
+      "text": "现在每月约可腾出 {0}。设为0%时债务不会减少，利息仍在。"
     },
     {
       "key": "cityadvisor.coach.do.taxTo",
@@ -3130,6 +3322,10 @@
     },
     {
       "key": "cityadvisor.coach.do.taxPoints",
+      "text": "现在把住宅税降低 {0} 个点，之后每月降 1 个点。"
+    },
+    {
+      "key": "cityadvisor.coach.do.taxPoints.one",
       "text": "现在把住宅税降低 {0} 个点，之后每月降 1 个点。"
     },
     {
@@ -3182,11 +3378,23 @@
     },
     {
       "key": "cityadvisor.coach.do.debtRateUp",
-      "text": "在预算窗口中提高偿债比例。"
+      "text": "在预算窗口中把偿债比例从 {0}% 提高到 {1}%。"
     },
     {
       "key": "cityadvisor.coach.effect.debtSooner",
-      "text": "债务会更快达到目标。"
+      "text": "债务约在 {0} 个月后达到目标，而不是 {1} 个月。"
+    },
+    {
+      "key": "cityadvisor.coach.effect.debtSooner.one",
+      "text": "债务约在 {0} 个月后达到目标，而不是 {1} 个月。"
+    },
+    {
+      "key": "cityadvisor.coach.effect.debtSoonerZero",
+      "text": "债务约在 {0} 个月后达到目标。设为0%时永远不会减少。"
+    },
+    {
+      "key": "cityadvisor.coach.effect.debtSoonerZero.one",
+      "text": "债务约在 {0} 个月后达到目标。设为0%时永远不会减少。"
     },
     {
       "key": "cityadvisor.coach.do.hospital",
@@ -3206,6 +3414,10 @@
     },
     {
       "key": "cityadvisor.coach.effect.health",
+      "text": "最多 +{0} 健康点数。"
+    },
+    {
+      "key": "cityadvisor.coach.effect.health.one",
       "text": "最多 +{0} 健康点数。"
     },
     {
@@ -3239,6 +3451,10 @@
     {
       "key": "cityadvisor.coach.effect.part",
       "text": "{0} 为 {1}（满分 100）：最弱的部分。"
+    },
+    {
+      "key": "cityadvisor.coach.effect.partJobs",
+      "text": "{0} 为 {1}（满分 100）：最弱的部分。每降低一点约增加 {2} 个岗位。"
     },
     {
       "key": "cityadvisor.panel.andMore",
@@ -3361,6 +3577,10 @@
       "text": "失业率 {0}%。企业目前不需要更多空间。降低企业税，或等待：更多居民会带来更多企业。"
     },
     {
+      "key": "cityadvisor.coach.jobs.noneTax",
+      "text": "失业率 {0}%。企业目前不需要更多空间。把 {1} 的税降低 1 个点：约增加 {2} 个岗位，现在每月税收减少 {3}。"
+    },
+    {
       "key": "cityadvisor.coach.pop.none",
       "text": "目前没有更多居民想要迁入。降低失业率，提高生活质量。"
     },
@@ -3410,6 +3630,10 @@
     },
     {
       "key": "cityadvisor.consequence.finance.negative",
+      "text": "约{1}个月后，现金和贷款将耗尽。之后游戏会关闭除电力、水和垃圾之外的所有服务。"
+    },
+    {
+      "key": "cityadvisor.consequence.finance.negative.one",
       "text": "约{1}个月后，现金和贷款将耗尽。之后游戏会关闭除电力、水和垃圾之外的所有服务。"
     },
     {
@@ -3593,6 +3817,10 @@
       "text": "不要再为这些企业划区。请划定住宅区，或降低它们的税率：每降低一个点，企业就会需要更多岗位。"
     },
     {
+      "key": "cityadvisor.demand.abandon.fixJobsTax",
+      "text": "不要再为这些企业划区。请划定住宅区，或把 {0} 的税降低 1 个点：约增加 {1} 个岗位，现在每月税收减少 {2}。"
+    },
+    {
       "key": "cityadvisor.demand.surplus.title",
       "text": "不要再划区：{0}"
     },
@@ -3610,11 +3838,11 @@
     },
     {
       "key": "cityadvisor.whatsnew.v130.value.title",
-      "text": "性价比优先"
+      "text": "优先看性价比"
     },
     {
       "key": "cityadvisor.whatsnew.v130.value.body",
-      "text": "每个问题都会比较开启、拨款和新建：花同样的钱解决最多的办法排在前面。"
+      "text": "对你的钱解决问题最多的方案排在最前。"
     },
     {
       "key": "cityadvisor.whatsnew.v130.money.title",
@@ -3623,6 +3851,22 @@
     {
       "key": "cityadvisor.whatsnew.v130.money.body",
       "text": "关于债务和基金、缺少的居民和工作，以及不采取行动会发生什么的建议。"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v131.home.title",
+      "text": "住宅为何不升级"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v131.home.body",
+      "text": "打开一座住宅，看看是什么阻碍它升到下一级。"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v131.risk.title",
+      "text": "住宅空置前预警"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v131.risk.body",
+      "text": "有风险的住宅会显示一张卡片，写明确切原因。"
     },
     {
       "key": "cityadvisor.finance.negative.causeNow",
@@ -3695,6 +3939,438 @@
     {
       "key": "cityadvisor.city.practices.check",
       "text": "<b>检查你的选择。</b>改动之后，回到这个标签页。如果结余或需求变差，可能的话请撤销改动。"
+    },
+    {
+      "key": "cityadvisor.contract.wealth",
+      "text": "财富构成"
+    },
+    {
+      "key": "cityadvisor.contract.classes",
+      "text": "阶层预测"
+    },
+    {
+      "key": "cityadvisor.home.title",
+      "text": "该住宅的财富"
+    },
+    {
+      "key": "cityadvisor.home.classLow",
+      "text": "低收入住宅"
+    },
+    {
+      "key": "cityadvisor.home.classMiddle",
+      "text": "中等收入住宅"
+    },
+    {
+      "key": "cityadvisor.home.classHigh",
+      "text": "高收入住宅"
+    },
+    {
+      "key": "cityadvisor.home.nameLow",
+      "text": "低收入"
+    },
+    {
+      "key": "cityadvisor.home.nameMiddle",
+      "text": "中等收入"
+    },
+    {
+      "key": "cityadvisor.home.nameHigh",
+      "text": "高收入"
+    },
+    {
+      "key": "cityadvisor.home.status.toMiddle",
+      "text": "还差 {0} 分升到中等收入。"
+    },
+    {
+      "key": "cityadvisor.home.status.toHigh",
+      "text": "还差 {0} 分升到高收入。"
+    },
+    {
+      "key": "cityadvisor.home.status.readyMiddle",
+      "text": "财富足够中等收入。"
+    },
+    {
+      "key": "cityadvisor.home.status.readyHigh",
+      "text": "财富足够高收入。"
+    },
+    {
+      "key": "cityadvisor.home.status.below",
+      "text": "比所属阶层的最低值低 {0} 分。"
+    },
+    {
+      "key": "cityadvisor.home.status.above",
+      "text": "比所属阶层的最低值高 {0} 分。"
+    },
+    {
+      "key": "cityadvisor.home.status.zero",
+      "text": "各行合计 {0}。财富不会低于 0。"
+    },
+    {
+      "key": "cityadvisor.home.status.tooltip",
+      "text": "财富只是升级的条件之一。游戏还需要更高阶层的需求、该阶层在分区中被允许，以及合适的土地。"
+    },
+    {
+      "key": "cityadvisor.home.chip.ready",
+      "text": "已就绪"
+    },
+    {
+      "key": "cityadvisor.home.chip.low",
+      "text": "过低"
+    },
+    {
+      "key": "cityadvisor.home.row.jobs",
+      "text": "就业"
+    },
+    {
+      "key": "cityadvisor.home.row.health",
+      "text": "健康"
+    },
+    {
+      "key": "cityadvisor.home.row.housing",
+      "text": "住房"
+    },
+    {
+      "key": "cityadvisor.home.row.taxes",
+      "text": "税收"
+    },
+    {
+      "key": "cityadvisor.home.row.commute",
+      "text": "通勤"
+    },
+    {
+      "key": "cityadvisor.home.row.canWin",
+      "text": "可增加 {0}"
+    },
+    {
+      "key": "cityadvisor.home.brake",
+      "text": "主要拖累"
+    },
+    {
+      "key": "cityadvisor.home.cause.noWorkers",
+      "text": "该住宅中没有处于工作年龄的人。就业一行计为 0。"
+    },
+    {
+      "key": "cityadvisor.home.fix.noWorkers",
+      "text": "提高其他行：住房和税收。"
+    },
+    {
+      "key": "cityadvisor.home.cause.unemployed",
+      "text": "{0}% 的劳动者没有工作。每人按生产力 0 计算。这扣除 {1} 分。"
+    },
+    {
+      "key": "cityadvisor.home.fix.unemployed",
+      "text": "在该住宅附近规划就业区，并用好的道路或公交连通。"
+    },
+    {
+      "key": "cityadvisor.home.cause.weakJobs",
+      "text": "居民工作的地方生产力为 {0}/100。这扣除 {1} 分。"
+    },
+    {
+      "key": "cityadvisor.home.fix.weakJobs",
+      "text": "提高这些工作场所的生产力：教育、生活质量和更少的空缺岗位。附近更好的工作也有帮助。"
+    },
+    {
+      "key": "cityadvisor.home.cause.health",
+      "text": "该住宅的健康为 {0}/100。医疗费用扣除 {1} 分。"
+    },
+    {
+      "key": "cityadvisor.home.fix.health",
+      "text": "在附近建一座好医院。公园、清洁的空气和安静的街道也能提高健康。"
+    },
+    {
+      "key": "cityadvisor.home.cause.land",
+      "text": "对该阶层来说土地太贵（土地可负担性 {0}/100）。这扣除 {1} 分。"
+    },
+    {
+      "key": "cityadvisor.home.fix.land",
+      "text": "把该阶层规划到更便宜的土地上，或在此允许更高阶层。昂贵的土地适合高收入。"
+    },
+    {
+      "key": "cityadvisor.home.cause.floors",
+      "text": "建筑有 {0} 层。每多一层就更贵。这扣除 {1} 分。"
+    },
+    {
+      "key": "cityadvisor.home.fix.floors",
+      "text": "降低该阶层分区的最大高度。"
+    },
+    {
+      "key": "cityadvisor.home.cause.garage",
+      "text": "{0} 层且地面停车位少，建筑需要地下车库。这扣除 {1} 分。"
+    },
+    {
+      "key": "cityadvisor.home.fix.garage",
+      "text": "让分区保持在 10 层以下，或留出更多地面停车位。"
+    },
+    {
+      "key": "cityadvisor.home.cause.shape",
+      "text": "建筑的形状让它更贵。这扣除约 {0} 分。"
+    },
+    {
+      "key": "cityadvisor.home.fix.shape",
+      "text": "对该阶层来说，紧凑的楼块比细长的翼楼和庭院更便宜。"
+    },
+    {
+      "key": "cityadvisor.home.cause.livability",
+      "text": "宜居度为 {0}/100。这扣除 {1} 分。"
+    },
+    {
+      "key": "cityadvisor.home.fix.livability",
+      "text": "给地块加上翼楼和庭院、树木和装饰，并按面积减少居民。"
+    },
+    {
+      "key": "cityadvisor.home.cause.housingOther",
+      "text": "住房提供 {0} 分，最多可得 {1} 分。"
+    },
+    {
+      "key": "cityadvisor.home.cause.taxes",
+      "text": "税收扣除 {0} 分。"
+    },
+    {
+      "key": "cityadvisor.home.cause.taxesPlus",
+      "text": "税收提供 {0} 分。税率为 0% 时将提供 {1} 分。"
+    },
+    {
+      "key": "cityadvisor.home.fix.taxes",
+      "text": "降低{0}的税率。它占 60%。工作场所的税率占 40%。"
+    },
+    {
+      "key": "cityadvisor.home.cause.commute",
+      "text": "平均通勤时间为 {0} 秒。超过 400 秒就会扣分：这里扣 {1}。"
+    },
+    {
+      "key": "cityadvisor.home.fix.commute",
+      "text": "增加公交线路，或在离该住宅更近的地方规划就业区。"
+    },
+    {
+      "key": "cityadvisor.home.cause.none",
+      "text": "没有任何一行能增加超过半分。"
+    },
+    {
+      "key": "cityadvisor.home.seeClass",
+      "text": "查看其阶层"
+    },
+    {
+      "key": "cityadvisor.home.formulaChanged",
+      "text": "游戏更改了公式。在模组更新前隐藏明细。"
+    },
+    {
+      "key": "cityadvisor.settings.homeCard",
+      "text": "住宅财富卡片"
+    },
+    {
+      "key": "cityadvisor.class.state.stable",
+      "text": "稳定"
+    },
+    {
+      "key": "cityadvisor.class.state.falling",
+      "text": "下降中"
+    },
+    {
+      "key": "cityadvisor.class.state.downgrade",
+      "text": "降级风险"
+    },
+    {
+      "key": "cityadvisor.class.state.abandon",
+      "text": "废弃风险"
+    },
+    {
+      "key": "cityadvisor.class.outlook",
+      "text": "预测"
+    },
+    {
+      "key": "cityadvisor.class.supported",
+      "text": "居住 {0} 人。他们的财富能支撑 {1} 人。"
+    },
+    {
+      "key": "cityadvisor.class.toward",
+      "text": "当前需求：{0}。正朝 {1} 变化，每天约 {2}。"
+    },
+    {
+      "key": "cityadvisor.class.downIn",
+      "text": "住宅可能在约 {0} 后降级。"
+    },
+    {
+      "key": "cityadvisor.class.abandonIn",
+      "text": "住宅可能在约 {0} 后被废弃。"
+    },
+    {
+      "key": "cityadvisor.class.downNow",
+      "text": "该阶层的住宅现在就可能降级。"
+    },
+    {
+      "key": "cityadvisor.class.abandonNow",
+      "text": "该阶层的住宅现在就可能被废弃。"
+    },
+    {
+      "key": "cityadvisor.class.days",
+      "text": "{0} 天"
+    },
+    {
+      "key": "cityadvisor.class.months",
+      "text": "{0} 个月"
+    },
+    {
+      "key": "cityadvisor.class.justified",
+      "text": "这些居民中只有 {0}% 的收入够得上该阶层。"
+    },
+    {
+      "key": "cityadvisor.class.firstHeading",
+      "text": "最先受影响"
+    },
+    {
+      "key": "cityadvisor.class.homeRow",
+      "text": "财富 {0} · 居民 {1} · {2}"
+    },
+    {
+      "key": "cityadvisor.class.highNote",
+      "text": "高收入不会从外部迁入。只有当中等收入住宅的财富达到 71 时才会增加。"
+    },
+    {
+      "key": "cityadvisor.class.help",
+      "text": "<b>阶层预测</b>\n游戏每天把一个阶层的需求推向其住宅财富能支撑的人数。\n当需求低于某住宅居民数的负值时，该住宅可能降级。再低 60，就可能被废弃。\n迁入也会增加低收入和中等收入。这里不计入：这是估算。"
+    },
+    {
+      "key": "cityadvisor.class.fix.low",
+      "text": "暂时不要再规划低收入。如果失业率高，先规划就业区。"
+    },
+    {
+      "key": "cityadvisor.class.fix.middle",
+      "text": "提高这些住宅的财富（“前往”会显示原因），或在其分区中允许低收入。"
+    },
+    {
+      "key": "cityadvisor.class.fix.high",
+      "text": "提高这些住宅的财富（“前往”会显示原因），或在其分区中允许中等收入。"
+    },
+    {
+      "key": "cityadvisor.class.card.titleDown",
+      "text": "{0}：住宅将降级"
+    },
+    {
+      "key": "cityadvisor.class.card.titleAbandon",
+      "text": "{0}：废弃风险"
+    },
+    {
+      "key": "cityadvisor.class.card.cause",
+      "text": "这些住宅中居住 {0} 人。他们的财富能支撑 {1} 人。需求每天约下降 {2}。"
+    },
+    {
+      "key": "cityadvisor.class.card.consequence",
+      "text": "约 {0} 后，游戏会把该阶层最穷的住宅降级或废弃。"
+    },
+    {
+      "key": "cityadvisor.risk.flood.title",
+      "text": "即将被废弃的被淹住宅：{0}"
+    },
+    {
+      "key": "cityadvisor.risk.flood.cause",
+      "text": "游戏在这些地块上检测到积水。检查 5 次后会废弃住宅。最严重的已有 {0}/5 次。"
+    },
+    {
+      "key": "cityadvisor.risk.flood.fix",
+      "text": "清除这些地块上的水，或把它们规划为其他用途。"
+    },
+    {
+      "key": "cityadvisor.risk.road.title",
+      "text": "即将被废弃的无道路住宅：{0}"
+    },
+    {
+      "key": "cityadvisor.risk.road.cause",
+      "text": "这些地块失去了道路。检查 5 次后游戏会废弃住宅。最严重的已有 {0}/5 次。"
+    },
+    {
+      "key": "cityadvisor.risk.road.fix",
+      "text": "把这些地块重新连接到道路。"
+    },
+    {
+      "key": "cityadvisor.risk.route.title",
+      "text": "即将被废弃的无通勤路线住宅：{0}"
+    },
+    {
+      "key": "cityadvisor.risk.route.cause",
+      "text": "大多数居民找不到去上班的路线。这不是通勤太长：而是没有路。最严重的已有 {0}/5 次。"
+    },
+    {
+      "key": "cityadvisor.risk.route.fix",
+      "text": "把这些街道连接到就业区。查找断开的道路和死胡同。"
+    },
+    {
+      "key": "cityadvisor.risk.land.title",
+      "text": "即将被废弃的地价过低住宅：{0}"
+    },
+    {
+      "key": "cityadvisor.risk.land.cause",
+      "text": "这些建筑的层数超过了地价所能支撑的。最严重的已有 {0}/5 次。"
+    },
+    {
+      "key": "cityadvisor.risk.land.fix",
+      "text": "提高地价：公园、治安和有树的人行道。或降低分区高度。"
+    },
+    {
+      "key": "cityadvisor.risk.noDown.title",
+      "text": "无法降级的{1}住宅：{0}"
+    },
+    {
+      "key": "cityadvisor.risk.noDown.cause",
+      "text": "{0}住宅过多。这些住宅无法降级：其分区不允许{1}。如果需求继续下降，它们会被废弃。"
+    },
+    {
+      "key": "cityadvisor.risk.noDown.causeLow",
+      "text": "低收入住宅过多。低收入无法再降级。如果需求继续下降，最穷的住宅会被废弃。"
+    },
+    {
+      "key": "cityadvisor.risk.noDown.fix",
+      "text": "不要再规划该阶层。提高这些住宅的财富，或在其分区中允许更低阶层。"
+    },
+    {
+      "key": "cityadvisor.risk.down.title",
+      "text": "将要降级的{1}住宅：{0}"
+    },
+    {
+      "key": "cityadvisor.risk.down.cause",
+      "text": "{0}住宅过多。如果土地合适，最穷的住宅会降为{1}。"
+    },
+    {
+      "key": "cityadvisor.risk.down.fix",
+      "text": "要保住它们，就提高它们的财富。“前往”会显示每座住宅贫穷的原因。"
+    },
+    {
+      "key": "cityadvisor.risk.consequence",
+      "text": "游戏会废弃这些住宅。居民会离开城市。"
+    },
+    {
+      "key": "cityadvisor.risk.counter",
+      "text": "已检查 {0}/5 次"
+    },
+    {
+      "key": "cityadvisor.risk.banner.soon",
+      "text": "即将被废弃：{0}。"
+    },
+    {
+      "key": "cityadvisor.risk.banner.down",
+      "text": "该住宅将降为{0}。"
+    },
+    {
+      "key": "cityadvisor.risk.banner.noDown",
+      "text": "该住宅无法降级。如果需求继续下降，它会被废弃。"
+    },
+    {
+      "key": "cityadvisor.risk.short.flood",
+      "text": "积水"
+    },
+    {
+      "key": "cityadvisor.risk.short.road",
+      "text": "无道路"
+    },
+    {
+      "key": "cityadvisor.risk.short.route",
+      "text": "无通勤路线"
+    },
+    {
+      "key": "cityadvisor.risk.short.land",
+      "text": "地价过低"
+    },
+    {
+      "key": "cityadvisor.risk.short.demand",
+      "text": "需求不足"
     }
   ]
 }

@@ -40,13 +40,19 @@ namespace CityAdvisor.Tests
         [InlineData("1.0.0")]
         [InlineData(null)]
         [InlineData("")]
-        public void EveryOlderPlayerSeesTheTwoCardsOf130(string lastSeen)
+        public void EveryOlderPlayerSeesTheThreeCardsOf131And130(string lastSeen)
         {
-            Assert.Equal(new[] { TextKeys.WhatsNewV130ValueTitle, TextKeys.WhatsNewV130MoneyTitle }, WhatsNew.CardsFor(lastSeen).Select(c => c.TitleKey));
+            Assert.Equal(new[] { TextKeys.WhatsNewV131HomeTitle, TextKeys.WhatsNewV131RiskTitle, TextKeys.WhatsNewV130ValueTitle }, WhatsNew.CardsFor(lastSeen).Select(c => c.TitleKey));
+        }
+
+        [Fact]
+        public void A130PlayerSeesOnlyTheTwoCardsOf131()
+        {
+            Assert.Equal(new[] { TextKeys.WhatsNewV131HomeTitle, TextKeys.WhatsNewV131RiskTitle }, WhatsNew.CardsFor("1.3.0").Select(c => c.TitleKey));
         }
 
         [Theory]
-        [InlineData("1.3.0")]
+        [InlineData("1.3.1")]
         [InlineData("2.0")]
         public void APlayerWhoSawThisVersionSeesNothing(string lastSeen)
         {
@@ -82,9 +88,9 @@ namespace CityAdvisor.Tests
                 Card("1.2.0", "a"), Card("1.2.1", "b"), Card("1.3.0", "c"),
             };
 
-            Assert.Equal(2, WhatsNew.MaxCards);
+            Assert.Equal(3, WhatsNew.MaxCards);
             List<string> shown = WhatsNew.CardsFor(table, "1.1.0", "1.3.0").Select(c => c.TitleKey).ToList();
-            Assert.Equal(new[] { "t.c", "t.b" }, shown);
+            Assert.Equal(new[] { "t.c", "t.b", "t.a" }, shown);
         }
 
         [Fact]

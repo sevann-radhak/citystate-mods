@@ -93,8 +93,44 @@
       "text": "แสดงบนแผนที่เฉพาะบ้านเหล่านี้: แดงวิกฤต ส้มเตือน เหลืองเฝ้าดู คลิกอีกครั้ง กด {0} หรือกด X บนแถบแผนที่เพื่อดูทั้งหมด"
     },
     {
+      "key": "cityadvisor.action.showBuildings",
+      "text": "ดูอาคาร ({0})"
+    },
+    {
+      "key": "cityadvisor.action.goBuilding",
+      "text": "ไปที่อาคาร"
+    },
+    {
+      "key": "cityadvisor.action.showPlacesTooltip",
+      "text": "แสดงเฉพาะสถานที่เหล่านี้บนแผนที่: แดงวิกฤต ส้มเตือน เหลืองเฝ้าดู กดอีกครั้ง {0} หรือ X บนแถบแผนที่เพื่อดูทั้งหมด"
+    },
+    {
       "key": "cityadvisor.map.affectedHome",
       "text": "บ้านที่ได้รับผลกระทบ"
+    },
+    {
+      "key": "cityadvisor.map.affectedBuilding",
+      "text": "อาคารที่ได้รับผลกระทบ"
+    },
+    {
+      "key": "cityadvisor.map.affectedShop",
+      "text": "ร้านค้าที่ได้รับผลกระทบ"
+    },
+    {
+      "key": "cityadvisor.map.affectedOffice",
+      "text": "สำนักงานที่ได้รับผลกระทบ"
+    },
+    {
+      "key": "cityadvisor.map.affectedIndustry",
+      "text": "อุตสาหกรรมที่ได้รับผลกระทบ"
+    },
+    {
+      "key": "cityadvisor.map.affectedStreet",
+      "text": "ถนนที่ได้รับผลกระทบ"
+    },
+    {
+      "key": "cityadvisor.map.affectedStop",
+      "text": "ป้ายที่ได้รับผลกระทบ"
     },
     {
       "key": "cityadvisor.card.none",
@@ -377,6 +413,14 @@
       "text": "เพิ่มงบประมาณของอาคารในตัวตรวจสอบของอาคาร"
     },
     {
+      "key": "cityadvisor.fix.lowBuildingBudgetCost",
+      "text": "เพิ่มงบประมาณของอาคารจาก {0}% เป็น 100% ในตัวตรวจสอบของอาคาร: เพิ่มประมาณ {1}/เดือน คุณภาพบริการเพิ่มขึ้นในสัดส่วนเดียวกัน"
+    },
+    {
+      "key": "cityadvisor.fix.lowBuildingBudgetGroup",
+      "text": "เพิ่มงบประมาณเป็น 100% ในตัวตรวจสอบของแต่ละอาคาร ({0}): เพิ่มรวมประมาณ {1}/เดือน คุณภาพบริการเพิ่มขึ้นในสัดส่วนเดียวกัน"
+    },
+    {
       "key": "cityadvisor.cause.lowBuildingBudget",
       "text": "งบประมาณอาคาร {0}% (เงินทุนของเมือง {1}%) ต้นทุนและคุณภาพบริการจะลดลงตามไปด้วย"
     },
@@ -553,12 +597,20 @@
       "text": "{0}%/เดือน · เต็มในประมาณ {1} เดือน"
     },
     {
+      "key": "cityadvisor.trend.rising.one",
+      "text": "{0}%/เดือน · เต็มในประมาณ {1} เดือน"
+    },
+    {
       "key": "cityadvisor.trend.risingNow",
       "text": "{0}%/เดือน · เต็มแล้ว"
     },
     {
       "key": "cityadvisor.insight.expensive",
       "text": "แพงเมื่อเทียบกับการใช้งาน: ควรลดงบหรือปิดอาคาร"
+    },
+    {
+      "key": "cityadvisor.insight.expensiveSave",
+      "text": "แพงเมื่อเทียบกับการใช้งาน: ลดงบ 10 จุดประหยัด {0}/เดือน ปิดอาคารประหยัด {1}/เดือน"
     },
     {
       "key": "cityadvisor.cost.label",
@@ -570,6 +622,10 @@
     },
     {
       "key": "cityadvisor.card.fullIn",
+      "text": "แห่งแรกเต็มใน ประมาณ {0} เดือน"
+    },
+    {
+      "key": "cityadvisor.card.fullIn.one",
       "text": "แห่งแรกเต็มใน ประมาณ {0} เดือน"
     },
     {
@@ -630,6 +686,10 @@
     },
     {
       "key": "cityadvisor.cause.fillingSoon",
+      "text": "ที่อัตรานี้จะเต็มในประมาณ {0} เดือน"
+    },
+    {
+      "key": "cityadvisor.cause.fillingSoon.one",
       "text": "ที่อัตรานี้จะเต็มในประมาณ {0} เดือน"
     },
     {
@@ -787,6 +847,10 @@
     {
       "key": "cityadvisor.advice.oversupply.fix",
       "text": "ลดงบประมาณ หรืออย่าเพิ่งสร้าง{0}เพิ่มในตอนนี้"
+    },
+    {
+      "key": "cityadvisor.advice.oversupply.fixSave",
+      "text": "ลดงบประมาณลง 10 จุด: ประหยัดประมาณ {4}/เดือน และคุณภาพบริการลดลงในสัดส่วนเดียวกัน อย่าเพิ่งสร้าง{0}เพิ่มในตอนนี้"
     },
     {
       "key": "cityadvisor.advice.notNeeded.title",
@@ -1297,6 +1361,14 @@
       "text": "ปรับปรุงโรงพยาบาล: พนักงาน งบประมาณ หรือที่เพิ่ม โรงพยาบาลที่เต็มดูแลได้น้อยลง"
     },
     {
+      "key": "cityadvisor.health.fix.weakHospitalFund",
+      "text": "เพิ่มเงินสนับสนุนและงบประมาณของโรงพยาบาลเป็น 100%: เพิ่มประมาณ {5}/เดือน และได้สูงสุด +{6} แต้มสุขภาพสำหรับบ้านเหล่านี้ ถ้าโรงพยาบาลเต็ม ให้เพิ่มพนักงานหรือที่"
+    },
+    {
+      "key": "cityadvisor.health.fix.weakHospitalFund.one",
+      "text": "เพิ่มเงินสนับสนุนและงบประมาณของโรงพยาบาลเป็น 100%: เพิ่มประมาณ {5}/เดือน และได้สูงสุด +{6} แต้มสุขภาพสำหรับบ้านเหล่านี้ ถ้าโรงพยาบาลเต็ม ให้เพิ่มพนักงานหรือที่"
+    },
+    {
       "key": "cityadvisor.health.fix.longTrip",
       "text": "สร้างโรงพยาบาลให้ใกล้บ้านเหล่านี้มากขึ้น (ปุ่มวางแผน)"
     },
@@ -1438,7 +1510,7 @@
     },
     {
       "key": "cityadvisor.layer.fleetAllView",
-      "text": "มุมมองทั้งหมด"
+      "text": "ทั้งหมด"
     },
     {
       "key": "cityadvisor.fleet.bus",
@@ -1686,7 +1758,7 @@
     },
     {
       "key": "cityadvisor.panel.icons",
-      "text": "แสดง/ซ่อน ({0})"
+      "text": "ไอคอน ({0})"
     },
     {
       "key": "cityadvisor.panel.iconsTooltip",
@@ -2045,6 +2117,26 @@
       "text": "เพิ่มภาษีหรือลดค่าใช้จ่ายจนเงินสดเป็นบวก จากนั้นเปิดอาคารที่ปิดอยู่อีกครั้ง"
     },
     {
+      "key": "cityadvisor.finance.bankrupt.fixTax",
+      "text": "เพิ่มภาษีทั้งหมด (จำนวนจุด: {1}): ยอดดุลจะเป็นประมาณ {2}/เดือน และเงินสดเป็นบวกในประมาณ {3} เดือน จากนั้นเปิดอาคารที่ปิดอยู่อีกครั้ง"
+    },
+    {
+      "key": "cityadvisor.finance.bankrupt.fixTax.one",
+      "text": "เพิ่มภาษีทั้งหมด (จำนวนจุด: {1}): ยอดดุลจะเป็นประมาณ {2}/เดือน และเงินสดเป็นบวกในประมาณ {3} เดือน จากนั้นเปิดอาคารที่ปิดอยู่อีกครั้ง"
+    },
+    {
+      "key": "cityadvisor.finance.bankrupt.fixTaxPart",
+      "text": "เพิ่มภาษีทั้งหมด (จำนวนจุด: {1}): ประมาณ +{2}/เดือน ลดค่าใช้จ่าย {3}/เดือนด้วย เพื่อให้เงินสดเป็นบวกใน {4} เดือน จากนั้นเปิดอาคารที่ปิดอยู่อีกครั้ง"
+    },
+    {
+      "key": "cityadvisor.finance.bankrupt.fixWait",
+      "text": "รักษายอดดุลนี้ ({1}/เดือน) และอย่าใช้จ่าย: เงินสดเป็นบวกในประมาณ {2} เดือน จากนั้นเปิดอาคารที่ปิดอยู่อีกครั้ง"
+    },
+    {
+      "key": "cityadvisor.finance.bankrupt.fixWait.one",
+      "text": "รักษายอดดุลนี้ ({1}/เดือน) และอย่าใช้จ่าย: เงินสดเป็นบวกในประมาณ {2} เดือน จากนั้นเปิดอาคารที่ปิดอยู่อีกครั้ง"
+    },
+    {
       "key": "cityadvisor.finance.negative.title",
       "text": "เมืองขาดทุน {0} ต่อเดือน"
     },
@@ -2071,6 +2163,14 @@
     {
       "key": "cityadvisor.finance.debt.fix",
       "text": "ชำระหนี้คืนเมื่อดุลรายเดือนเป็นบวก หนี้มากขึ้นทำให้เงินเฟ้อสูงขึ้น"
+    },
+    {
+      "key": "cityadvisor.finance.debt.fixRate",
+      "text": "ในหน้าต่างงบประมาณ เพิ่มการจ่ายหนี้จาก {3}% เป็น {4}%: ใช้เงินเพิ่มประมาณ {5}/เดือน หนี้จะต่ำกว่าครึ่งหนึ่งของเพดานในประมาณ {6} เดือน"
+    },
+    {
+      "key": "cityadvisor.finance.debt.fixRate.one",
+      "text": "ในหน้าต่างงบประมาณ เพิ่มการจ่ายหนี้จาก {3}% เป็น {4}%: ใช้เงินเพิ่มประมาณ {5}/เดือน หนี้จะต่ำกว่าครึ่งหนึ่งของเพดานในประมาณ {6} เดือน"
     },
     {
       "key": "cityadvisor.plan.price",
@@ -2167,6 +2267,10 @@
     {
       "key": "cityadvisor.city.verdict.urgent",
       "text": "เงินจะหมดในราว {0} เดือน ลงมือทันที: เปิด (?) เพื่อดูว่าต้องทำอะไร"
+    },
+    {
+      "key": "cityadvisor.city.verdict.urgent.zero",
+      "text": "เงินจะหมดภายในไม่ถึง 1 เดือน ลงมือทันที: เปิด (?) เพื่อดูว่าต้องทำอะไร"
     },
     {
       "key": "cityadvisor.city.verdict.urgent.one",
@@ -2353,6 +2457,10 @@
       "text": "ลดทีละ 1 จุดต่อเดือน ตอนนี้ลดได้ {0} จุดโดยดุลไม่ติดลบ (จุดละ {1}/เดือน)"
     },
     {
+      "key": "cityadvisor.coach.tax.points.one",
+      "text": "ลดทีละ 1 จุดต่อเดือน ตอนนี้ลดได้ {0} จุดโดยดุลไม่ติดลบ (จุดละ {1}/เดือน)"
+    },
+    {
       "key": "cityadvisor.coach.tax.sources",
       "text": "หาเงินก่อน: อาคารที่ติดป้ายใหญ่เกินไปเสีย {0}/เดือน"
     },
@@ -2377,12 +2485,48 @@
       "text": "ค่ารักษาพยาบาลกินความมั่งคั่งไป {0} จุด สุขภาพที่ดีขึ้นช่วยลดได้"
     },
     {
+      "key": "cityadvisor.coach.class.health.one",
+      "text": "ค่ารักษาพยาบาลกินความมั่งคั่งไป {0} จุด สุขภาพที่ดีขึ้นช่วยลดได้"
+    },
+    {
       "key": "cityadvisor.coach.class.commute",
+      "text": "{0}% ของประชาชนต้องใช้เวลามากกว่า 400 วินาทีในเกมเพื่อไปทำงาน (เสีย {1} คะแนน) วางงานและระบบขนส่งไว้ใกล้ ๆ"
+    },
+    {
+      "key": "cityadvisor.coach.class.commute.one",
       "text": "{0}% ของประชาชนต้องใช้เวลามากกว่า 400 วินาทีในเกมเพื่อไปทำงาน (เสีย {1} คะแนน) วางงานและระบบขนส่งไว้ใกล้ ๆ"
     },
     {
       "key": "cityadvisor.coach.class.tax",
       "text": "ภาษีดึงความมั่งคั่งออก {0} แต้ม เกมนับภาษีของที่อยู่อาศัย (60%) และภาษีของสถานที่ทำงาน (40%) รวมกันแล้วเกิน 18%"
+    },
+    {
+      "key": "cityadvisor.coach.class.tax.one",
+      "text": "ภาษีดึงความมั่งคั่งออก {0} แต้ม เกมนับภาษีของที่อยู่อาศัย (60%) และภาษีของสถานที่ทำงาน (40%) รวมกันแล้วเกิน 18%"
+    },
+    {
+      "key": "cityadvisor.coach.class.housing",
+      "text": "ที่อยู่อาศัยหักความมั่งคั่ง {0} แต้ม สาเหตุหลัก: {1}"
+    },
+    {
+      "key": "cityadvisor.coach.class.housing.one",
+      "text": "ที่อยู่อาศัยหักความมั่งคั่ง {0} แต้ม สาเหตุหลัก: {1}"
+    },
+    {
+      "key": "cityadvisor.coach.class.housingLand",
+      "text": "ที่ดินแพง"
+    },
+    {
+      "key": "cityadvisor.coach.class.housingBuilding",
+      "text": "อาคารแพง"
+    },
+    {
+      "key": "cityadvisor.coach.class.upperTax",
+      "text": "สำหรับชนชั้นสูง: ลดภาษีรายได้ปานกลาง ที่ 5% ผลผลิต 83 ถึง 96 ก็เพียงพอ ที่ 0% ใช้ 77 ถึง 88"
+    },
+    {
+      "key": "cityadvisor.coach.class.upperTaxCost",
+      "text": "สำหรับชนชั้นสูง: ลดภาษีรายได้ปานกลาง (ตอนนี้ {0}%) ที่ 5% ผลผลิต 83 ถึง 96 ก็เพียงพอ: ใช้เงิน {1}/เดือนตอนนี้ ที่ 0% ใช้ 77 ถึง 88: {2}/เดือน"
     },
     {
       "key": "cityadvisor.coach.edu.full",
@@ -2409,11 +2553,19 @@
       "text": "ที่อัตรา {1}% ต่อเดือน หนี้จะถึง 50% ของ GDP ในประมาณ {0} เดือน ซึ่งจะเป็นจริงหากเศรษฐกิจยังคงเดิมและคุณไม่กู้เงินเพิ่ม"
     },
     {
+      "key": "cityadvisor.coach.debt.months.one",
+      "text": "ที่อัตรา {1}% ต่อเดือน หนี้จะถึง 50% ของ GDP ในประมาณ {0} เดือน ซึ่งจะเป็นจริงหากเศรษฐกิจยังคงเดิมและคุณไม่กู้เงินเพิ่ม"
+    },
+    {
       "key": "cityadvisor.coach.debt.rate",
-      "text": "ดุลของคุณรองรับอัตราจ่ายหนี้ที่สูงขึ้นได้"
+      "text": "ยอดดุลของคุณรองรับการจ่ายหนี้ {1}% (ตอนนี้ {0}%): เพิ่มประมาณ {2}/เดือน"
     },
     {
       "key": "cityadvisor.coach.health.cause",
+      "text": "{0}: สูญเสียสุขภาพ {1} จุด"
+    },
+    {
+      "key": "cityadvisor.coach.health.cause.one",
       "text": "{0}: สูญเสียสุขภาพ {1} จุด"
     },
     {
@@ -2761,12 +2913,20 @@
       "text": "เงินสดและเงินกู้อัตโนมัติอยู่ได้ประมาณ {0} เดือน"
     },
     {
+      "key": "cityadvisor.money.monthsAfter.zero",
+      "text": "เงินสดและเงินกู้อัตโนมัติอยู่ได้ไม่ถึง 1 เดือน"
+    },
+    {
       "key": "cityadvisor.money.monthsAfter.one",
       "text": "เงินสดและเงินกู้อัตโนมัติอยู่ได้ประมาณ {0} เดือน"
     },
     {
       "key": "cityadvisor.money.first",
       "text": "เรื่องเงินก่อน: เงินสดและเงินกู้อยู่ได้ประมาณ {0} เดือน สิ่งที่ต้องใช้เงินรอได้ เริ่มจากขั้นตอนที่ไม่เสียเงิน"
+    },
+    {
+      "key": "cityadvisor.money.first.zero",
+      "text": "เรื่องเงินก่อน: เงินสดและเงินกู้อยู่ได้ไม่ถึง 1 เดือน สิ่งที่ต้องใช้เงินรอได้ เริ่มจากขั้นตอนที่ไม่เสียเงิน"
     },
     {
       "key": "cityadvisor.money.first.one",
@@ -2921,6 +3081,10 @@
       "text": "ด้วยยอดดุลนี้ เงินสดและเงินกู้อัตโนมัติอยู่ได้ประมาณ {0} เดือน"
     },
     {
+      "key": "cityadvisor.coach.tax.months.zero",
+      "text": "ด้วยยอดดุลนี้ เงินสดและเงินกู้อัตโนมัติอยู่ได้ไม่ถึง 1 เดือน"
+    },
+    {
       "key": "cityadvisor.coach.tax.months.one",
       "text": "ด้วยยอดดุลนี้ เงินสดและเงินกู้อัตโนมัติอยู่ได้ประมาณ {0} เดือน"
     },
@@ -2931,6 +3095,22 @@
     {
       "key": "cityadvisor.finance.negative.fixDebt",
       "text": "ภาษีจ่ายค่าบริการได้ ส่วนที่ขาดคือการจ่ายหนี้ ({2}) และดอกเบี้ย ({3}) จะหมดเมื่อชำระหนี้ครบ การลดอัตราจ่ายในงบประมาณช่วยได้ตอนนี้"
+    },
+    {
+      "key": "cityadvisor.finance.negative.fixDebtRate",
+      "text": "ในหน้าต่างงบประมาณ ลดการจ่ายหนี้จาก {4}% เป็น {5}%: ยอดดุลจะเป็นประมาณ {6}/เดือน จากนั้นหนี้จะลดลงครึ่งหนึ่งในประมาณ {7} เดือน ไม่ใช่ {8}"
+    },
+    {
+      "key": "cityadvisor.finance.negative.fixDebtStop",
+      "text": "ในหน้าต่างงบประมาณ ลดการจ่ายหนี้จาก {4}% เป็น 0%: ยอดดุลจะเป็นประมาณ {5}/เดือน ที่ 0% หนี้ไม่ลดและดอกเบี้ย ({3}/เดือน) ยังอยู่"
+    },
+    {
+      "key": "cityadvisor.finance.negative.fixTax",
+      "text": "เพิ่มภาษีทั้งหมด (จำนวนจุด: {4}): ยอดดุลจะเป็นประมาณ {5}/เดือน หรือลดค่าใช้จ่าย {0}/เดือน: ดูแต่ละบริการในแท็บเมือง ภาษีที่สูงขึ้นลดความมั่งคั่งและงาน"
+    },
+    {
+      "key": "cityadvisor.finance.negative.fixTaxPart",
+      "text": "เพิ่มภาษีทั้งหมด (จำนวนจุด: {4}): ประมาณ +{5}/เดือน ลดค่าใช้จ่าย {6}/เดือนด้วย: ดูแต่ละบริการในแท็บเมือง ภาษีที่สูงขึ้นลดความมั่งคั่งและงาน"
     },
     {
       "key": "cityadvisor.city.verdict.parts",
@@ -3030,7 +3210,7 @@
     },
     {
       "key": "cityadvisor.card.parks",
-      "text": "สวนสาธารณะ: {0} · {1}/เดือน"
+      "text": "สวน: {0} · {1}/เดือน"
     },
     {
       "key": "cityadvisor.settings.machine",
@@ -3109,16 +3289,28 @@
       "text": "ลดงบประมาณของอาคารที่ทำเครื่องหมายว่าใหญ่เกิน (บริการ เรียงตามค่าใช้จ่าย)"
     },
     {
+      "key": "cityadvisor.coach.do.cutWasteTen",
+      "text": "ลดงบประมาณของอาคารที่ทำเครื่องหมายว่าใหญ่เกินลง 10 จุด (บริการ เรียงตามค่าใช้จ่าย)"
+    },
+    {
       "key": "cityadvisor.coach.effect.cutWaste",
       "text": "ตอนนี้ใช้เงิน {0}/เดือน"
     },
     {
+      "key": "cityadvisor.coach.effect.cutWasteTen",
+      "text": "ตอนนี้ใช้เงิน {0}/เดือน: วิธีนี้ประหยัดประมาณ {1}/เดือน คุณภาพบริการลดลงในสัดส่วนเดียวกัน"
+    },
+    {
       "key": "cityadvisor.coach.do.debtRateDown",
-      "text": "ในหน้าต่างงบประมาณ ลดอัตราการชำระหนี้"
+      "text": "ในหน้าต่างงบประมาณ ลดการจ่ายหนี้จาก {0}% เป็น {1}%"
     },
     {
       "key": "cityadvisor.coach.effect.debtRateDown",
-      "text": "ว่างได้สูงสุด {0}/เดือนตอนนี้ หนี้จะลดลงช้าลง"
+      "text": "ว่างประมาณ {0}/เดือนตอนนี้ หนี้จะลดลงครึ่งหนึ่งในประมาณ {1} เดือน ไม่ใช่ {2}"
+    },
+    {
+      "key": "cityadvisor.coach.effect.debtRateStop",
+      "text": "ว่างประมาณ {0}/เดือนตอนนี้ ที่ 0% หนี้ไม่ลดและดอกเบี้ยยังอยู่"
     },
     {
       "key": "cityadvisor.coach.do.taxTo",
@@ -3130,6 +3322,10 @@
     },
     {
       "key": "cityadvisor.coach.do.taxPoints",
+      "text": "ลดภาษีบ้านตอนนี้ {0} จุด แล้วลดเดือนละ 1 จุด"
+    },
+    {
+      "key": "cityadvisor.coach.do.taxPoints.one",
       "text": "ลดภาษีบ้านตอนนี้ {0} จุด แล้วลดเดือนละ 1 จุด"
     },
     {
@@ -3182,11 +3378,23 @@
     },
     {
       "key": "cityadvisor.coach.do.debtRateUp",
-      "text": "ในหน้าต่างงบประมาณ เพิ่มอัตราการชำระหนี้"
+      "text": "ในหน้าต่างงบประมาณ เพิ่มการจ่ายหนี้จาก {0}% เป็น {1}%"
     },
     {
       "key": "cityadvisor.coach.effect.debtSooner",
-      "text": "หนี้ถึงเป้าหมายเร็วขึ้น"
+      "text": "หนี้ถึงเป้าหมายในประมาณ {0} เดือน ไม่ใช่ {1}"
+    },
+    {
+      "key": "cityadvisor.coach.effect.debtSooner.one",
+      "text": "หนี้ถึงเป้าหมายในประมาณ {0} เดือน ไม่ใช่ {1}"
+    },
+    {
+      "key": "cityadvisor.coach.effect.debtSoonerZero",
+      "text": "หนี้ถึงเป้าหมายในประมาณ {0} เดือน ที่ 0% หนี้ไม่ลดเลย"
+    },
+    {
+      "key": "cityadvisor.coach.effect.debtSoonerZero.one",
+      "text": "หนี้ถึงเป้าหมายในประมาณ {0} เดือน ที่ 0% หนี้ไม่ลดเลย"
     },
     {
       "key": "cityadvisor.coach.do.hospital",
@@ -3206,6 +3414,10 @@
     },
     {
       "key": "cityadvisor.coach.effect.health",
+      "text": "สูงสุด +{0} แต้มสุขภาพ"
+    },
+    {
+      "key": "cityadvisor.coach.effect.health.one",
       "text": "สูงสุด +{0} แต้มสุขภาพ"
     },
     {
@@ -3239,6 +3451,10 @@
     {
       "key": "cityadvisor.coach.effect.part",
       "text": "{0} อยู่ที่ {1} จาก 100: ส่วนที่อ่อนที่สุด"
+    },
+    {
+      "key": "cityadvisor.coach.effect.partJobs",
+      "text": "{0} อยู่ที่ {1} จาก 100: ส่วนที่อ่อนที่สุด ทุกจุดที่ลดลงให้งานประมาณ {2} ตำแหน่ง"
     },
     {
       "key": "cityadvisor.panel.andMore",
@@ -3361,6 +3577,10 @@
       "text": "อัตราว่างงาน {0}% ตอนนี้ธุรกิจไม่ต้องการพื้นที่เพิ่ม ลดภาษีธุรกิจลงหนึ่งประเภท หรือรอ: ประชาชนที่มากขึ้นจะนำธุรกิจมาเพิ่ม"
     },
     {
+      "key": "cityadvisor.coach.jobs.noneTax",
+      "text": "อัตราว่างงาน {0}% ตอนนี้ธุรกิจไม่ต้องการพื้นที่เพิ่ม ลดภาษีของ {1} ลง 1 จุด: งานเพิ่มประมาณ {2} ตำแหน่ง แลกกับภาษีที่ลดลง {3}/เดือนตอนนี้"
+    },
+    {
       "key": "cityadvisor.coach.pop.none",
       "text": "ตอนนี้ไม่มีประชาชนอยากย้ายมาอีกแล้ว ลดอัตราว่างงานและเพิ่มคุณภาพชีวิต"
     },
@@ -3410,6 +3630,10 @@
     },
     {
       "key": "cityadvisor.consequence.finance.negative",
+      "text": "ในประมาณ {1} เดือน เงินสดและเงินกู้จะหมด จากนั้นเกมจะปิดทุกบริการ ยกเว้นไฟฟ้า น้ำ และขยะ"
+    },
+    {
+      "key": "cityadvisor.consequence.finance.negative.one",
       "text": "ในประมาณ {1} เดือน เงินสดและเงินกู้จะหมด จากนั้นเกมจะปิดทุกบริการ ยกเว้นไฟฟ้า น้ำ และขยะ"
     },
     {
@@ -3593,6 +3817,10 @@
       "text": "อย่ากำหนดเขตธุรกิจเหล่านี้เพิ่ม กำหนดเขตบ้าน หรือลดภาษีของธุรกิจ ทุกๆ 1 จุดที่ลดลง ธุรกิจจะต้องการงานมากขึ้น"
     },
     {
+      "key": "cityadvisor.demand.abandon.fixJobsTax",
+      "text": "อย่ากำหนดเขตธุรกิจเหล่านี้เพิ่ม กำหนดเขตบ้าน หรือลดภาษีของ {0} ลง 1 จุด: งานเพิ่มประมาณ {1} ตำแหน่ง แลกกับภาษีที่ลดลง {2}/เดือนตอนนี้"
+    },
+    {
       "key": "cityadvisor.demand.surplus.title",
       "text": "อย่ากำหนดเขตเพิ่ม: {0}"
     },
@@ -3610,11 +3838,11 @@
     },
     {
       "key": "cityadvisor.whatsnew.v130.value.title",
-      "text": "คุ้มค่าที่สุดก่อน"
+      "text": "คุ้มค่าที่สุดมาก่อน"
     },
     {
       "key": "cityadvisor.whatsnew.v130.value.body",
-      "text": "แต่ละปัญหาเปรียบเทียบการเปิด การให้งบ และการสร้าง วิธีที่แก้ได้มากที่สุดต่อเงินมาก่อน"
+      "text": "วิธีแก้ที่ได้ผลมากที่สุดต่อเงินของคุณจะอยู่ก่อน"
     },
     {
       "key": "cityadvisor.whatsnew.v130.money.title",
@@ -3623,6 +3851,22 @@
     {
       "key": "cityadvisor.whatsnew.v130.money.body",
       "text": "คำแนะนำเรื่องหนี้และกองทุน ผู้อยู่อาศัยและงานที่ขาด และสิ่งที่จะเกิดขึ้นถ้าคุณไม่ทำอะไร"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v131.home.title",
+      "text": "ทำไมบ้านไม่ขึ้นระดับ"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v131.home.body",
+      "text": "เปิดดูบ้านเพื่อเห็นสิ่งที่ขวางระดับถัดไป"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v131.risk.title",
+      "text": "เตือนก่อนบ้านว่าง"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v131.risk.body",
+      "text": "บ้านที่มีความเสี่ยงจะได้การ์ดพร้อมสาเหตุที่แน่ชัด"
     },
     {
       "key": "cityadvisor.finance.negative.causeNow",
@@ -3695,6 +3939,438 @@
     {
       "key": "cityadvisor.city.practices.check",
       "text": "<b>ตรวจสอบการตัดสินใจของคุณ</b> หลังเปลี่ยนแปลง ให้กลับมาที่แท็บนี้ ถ้ายอดคงเหลือหรือความต้องการแย่ลง ให้ยกเลิกการเปลี่ยนแปลงหากทำได้"
+    },
+    {
+      "key": "cityadvisor.contract.wealth",
+      "text": "รายละเอียดความมั่งคั่ง"
+    },
+    {
+      "key": "cityadvisor.contract.classes",
+      "text": "แนวโน้มชนชั้น"
+    },
+    {
+      "key": "cityadvisor.home.title",
+      "text": "ความมั่งคั่งของบ้านหลังนี้"
+    },
+    {
+      "key": "cityadvisor.home.classLow",
+      "text": "บ้านรายได้ต่ำ"
+    },
+    {
+      "key": "cityadvisor.home.classMiddle",
+      "text": "บ้านรายได้ปานกลาง"
+    },
+    {
+      "key": "cityadvisor.home.classHigh",
+      "text": "บ้านรายได้สูง"
+    },
+    {
+      "key": "cityadvisor.home.nameLow",
+      "text": "รายได้ต่ำ"
+    },
+    {
+      "key": "cityadvisor.home.nameMiddle",
+      "text": "รายได้ปานกลาง"
+    },
+    {
+      "key": "cityadvisor.home.nameHigh",
+      "text": "รายได้สูง"
+    },
+    {
+      "key": "cityadvisor.home.status.toMiddle",
+      "text": "ขาดอีก {0} คะแนนเพื่อขึ้นเป็นรายได้ปานกลาง"
+    },
+    {
+      "key": "cityadvisor.home.status.toHigh",
+      "text": "ขาดอีก {0} คะแนนเพื่อขึ้นเป็นรายได้สูง"
+    },
+    {
+      "key": "cityadvisor.home.status.readyMiddle",
+      "text": "ความมั่งคั่งพอสำหรับรายได้ปานกลาง"
+    },
+    {
+      "key": "cityadvisor.home.status.readyHigh",
+      "text": "ความมั่งคั่งพอสำหรับรายได้สูง"
+    },
+    {
+      "key": "cityadvisor.home.status.below",
+      "text": "ต่ำกว่าขั้นต่ำของชนชั้นตัวเอง {0} คะแนน"
+    },
+    {
+      "key": "cityadvisor.home.status.above",
+      "text": "สูงกว่าขั้นต่ำของชนชั้นตัวเอง {0} คะแนน"
+    },
+    {
+      "key": "cityadvisor.home.status.zero",
+      "text": "แถวทั้งหมดรวมได้ {0} ความมั่งคั่งไม่ต่ำกว่า 0"
+    },
+    {
+      "key": "cityadvisor.home.status.tooltip",
+      "text": "ความมั่งคั่งเป็นเงื่อนไขหนึ่งในการเลื่อนขั้น เกมยังต้องการความต้องการของชนชั้นที่สูงกว่า โซนที่อนุญาตชนชั้นนั้น และที่ดินที่เหมาะสม"
+    },
+    {
+      "key": "cityadvisor.home.chip.ready",
+      "text": "พร้อม"
+    },
+    {
+      "key": "cityadvisor.home.chip.low",
+      "text": "ต่ำเกินไป"
+    },
+    {
+      "key": "cityadvisor.home.row.jobs",
+      "text": "งาน"
+    },
+    {
+      "key": "cityadvisor.home.row.health",
+      "text": "สุขภาพ"
+    },
+    {
+      "key": "cityadvisor.home.row.housing",
+      "text": "ที่อยู่อาศัย"
+    },
+    {
+      "key": "cityadvisor.home.row.taxes",
+      "text": "ภาษี"
+    },
+    {
+      "key": "cityadvisor.home.row.commute",
+      "text": "การเดินทาง"
+    },
+    {
+      "key": "cityadvisor.home.row.canWin",
+      "text": "เพิ่มได้ {0}"
+    },
+    {
+      "key": "cityadvisor.home.brake",
+      "text": "ตัวฉุดหลัก"
+    },
+    {
+      "key": "cityadvisor.home.cause.noWorkers",
+      "text": "ไม่มีใครในบ้านนี้อยู่ในวัยทำงาน แถวงานนับเป็น 0"
+    },
+    {
+      "key": "cityadvisor.home.fix.noWorkers",
+      "text": "เพิ่มแถวอื่น: ที่อยู่อาศัยและภาษี"
+    },
+    {
+      "key": "cityadvisor.home.cause.unemployed",
+      "text": "แรงงาน {0}% ไม่มีงาน แต่ละคนนับเป็นผลิตภาพ 0 ทำให้เสีย {1} คะแนน"
+    },
+    {
+      "key": "cityadvisor.home.fix.unemployed",
+      "text": "กำหนดโซนงานใกล้บ้านนี้ โดยมีถนนหรือรถบัสที่ดีไปถึง"
+    },
+    {
+      "key": "cityadvisor.home.cause.weakJobs",
+      "text": "ผู้อยู่อาศัยทำงานในที่ที่ผลิตภาพ {0}/100 ทำให้เสีย {1} คะแนน"
+    },
+    {
+      "key": "cityadvisor.home.fix.weakJobs",
+      "text": "เพิ่มผลิตภาพของที่ทำงานเหล่านั้น: การศึกษา คุณภาพชีวิต และตำแหน่งว่างน้อยลง งานที่ดีกว่าใกล้ ๆ ก็ช่วยได้"
+    },
+    {
+      "key": "cityadvisor.home.cause.health",
+      "text": "สุขภาพของบ้านนี้คือ {0}/100 ค่ารักษาพยาบาลทำให้เสีย {1} คะแนน"
+    },
+    {
+      "key": "cityadvisor.home.fix.health",
+      "text": "สร้างโรงพยาบาลที่ดีใกล้ ๆ สวนสาธารณะ อากาศสะอาด และถนนที่เงียบก็เพิ่มสุขภาพ"
+    },
+    {
+      "key": "cityadvisor.home.cause.land",
+      "text": "ที่ดินแพงสำหรับชนชั้นนี้ (ความสามารถจ่ายค่าที่ดิน {0}/100) ทำให้เสีย {1} คะแนน"
+    },
+    {
+      "key": "cityadvisor.home.fix.land",
+      "text": "กำหนดชนชั้นนี้บนที่ดินที่ถูกกว่า หรืออนุญาตชนชั้นที่สูงกว่าที่นี่ ที่ดินแพงเหมาะกับรายได้สูง"
+    },
+    {
+      "key": "cityadvisor.home.cause.floors",
+      "text": "อาคารมี {0} ชั้น ยิ่งมีชั้นมากยิ่งแพง ทำให้เสีย {1} คะแนน"
+    },
+    {
+      "key": "cityadvisor.home.fix.floors",
+      "text": "ลดความสูงสูงสุดของโซนสำหรับชนชั้นนี้"
+    },
+    {
+      "key": "cityadvisor.home.cause.garage",
+      "text": "มี {0} ชั้นและที่จอดรถบนดินน้อย อาคารจึงต้องมีลานจอดใต้ดิน ทำให้เสีย {1} คะแนน"
+    },
+    {
+      "key": "cityadvisor.home.fix.garage",
+      "text": "ให้โซนต่ำกว่า 10 ชั้น หรือเหลือที่จอดรถบนดินมากขึ้น"
+    },
+    {
+      "key": "cityadvisor.home.cause.shape",
+      "text": "รูปทรงของอาคารทำให้แพง ทำให้เสียประมาณ {0} คะแนน"
+    },
+    {
+      "key": "cityadvisor.home.fix.shape",
+      "text": "สำหรับชนชั้นนี้ อาคารทรงกะทัดรัดถูกกว่าปีกบางและลานกลาง"
+    },
+    {
+      "key": "cityadvisor.home.cause.livability",
+      "text": "ความน่าอยู่คือ {0}/100 ทำให้เสีย {1} คะแนน"
+    },
+    {
+      "key": "cityadvisor.home.fix.livability",
+      "text": "ให้แปลงที่ดินมีปีกและลานกลาง ต้นไม้และของตกแต่ง และผู้อยู่อาศัยน้อยลงตามขนาด"
+    },
+    {
+      "key": "cityadvisor.home.cause.housingOther",
+      "text": "ที่อยู่อาศัยให้ {0} จาก {1} คะแนนที่เป็นไปได้"
+    },
+    {
+      "key": "cityadvisor.home.cause.taxes",
+      "text": "ภาษีทำให้เสีย {0} คะแนน"
+    },
+    {
+      "key": "cityadvisor.home.cause.taxesPlus",
+      "text": "ภาษีให้ {0} คะแนน ถ้าเป็น 0% จะให้ {1}"
+    },
+    {
+      "key": "cityadvisor.home.fix.taxes",
+      "text": "ลดภาษีของ{0} มีน้ำหนัก 60% ภาษีของที่ทำงานมีน้ำหนัก 40%"
+    },
+    {
+      "key": "cityadvisor.home.cause.commute",
+      "text": "การเดินทางไปทำงานเฉลี่ย {0} วินาที เกิน 400 วินาทีจะเสียคะแนน: ที่นี่ {1}"
+    },
+    {
+      "key": "cityadvisor.home.fix.commute",
+      "text": "เพิ่มสายรถบัส หรือกำหนดโซนงานใกล้บ้านนี้มากขึ้น"
+    },
+    {
+      "key": "cityadvisor.home.cause.none",
+      "text": "ไม่มีแถวใดเพิ่มได้เกินครึ่งคะแนน"
+    },
+    {
+      "key": "cityadvisor.home.seeClass",
+      "text": "ดูชนชั้นของบ้าน"
+    },
+    {
+      "key": "cityadvisor.home.formulaChanged",
+      "text": "เกมเปลี่ยนสูตร รายละเอียดจะถูกซ่อนจนกว่าม็อดจะอัปเดต"
+    },
+    {
+      "key": "cityadvisor.settings.homeCard",
+      "text": "การ์ดความมั่งคั่ง"
+    },
+    {
+      "key": "cityadvisor.class.state.stable",
+      "text": "คงที่"
+    },
+    {
+      "key": "cityadvisor.class.state.falling",
+      "text": "กำลังลดลง"
+    },
+    {
+      "key": "cityadvisor.class.state.downgrade",
+      "text": "เสี่ยงลดชั้น"
+    },
+    {
+      "key": "cityadvisor.class.state.abandon",
+      "text": "เสี่ยงถูกทิ้งร้าง"
+    },
+    {
+      "key": "cityadvisor.class.outlook",
+      "text": "แนวโน้ม"
+    },
+    {
+      "key": "cityadvisor.class.supported",
+      "text": "อาศัยอยู่ {0} คน ความมั่งคั่งของพวกเขารองรับได้ {1} คน"
+    },
+    {
+      "key": "cityadvisor.class.toward",
+      "text": "ความต้องการวันนี้: {0} กำลังไปทาง {1} ประมาณวันละ {2}"
+    },
+    {
+      "key": "cityadvisor.class.downIn",
+      "text": "บ้านอาจลดชั้นในอีกประมาณ {0}"
+    },
+    {
+      "key": "cityadvisor.class.abandonIn",
+      "text": "บ้านอาจถูกทิ้งร้างในอีกประมาณ {0}"
+    },
+    {
+      "key": "cityadvisor.class.downNow",
+      "text": "บ้านของชนชั้นนี้อาจลดชั้นได้แล้ว"
+    },
+    {
+      "key": "cityadvisor.class.abandonNow",
+      "text": "บ้านของชนชั้นนี้อาจถูกทิ้งร้างได้แล้ว"
+    },
+    {
+      "key": "cityadvisor.class.days",
+      "text": "{0} วัน"
+    },
+    {
+      "key": "cityadvisor.class.months",
+      "text": "{0} เดือน"
+    },
+    {
+      "key": "cityadvisor.class.justified",
+      "text": "มีผู้อยู่อาศัยเพียง {0}% ที่มีรายได้พอสำหรับชนชั้นนี้"
+    },
+    {
+      "key": "cityadvisor.class.firstHeading",
+      "text": "จะได้รับผลก่อน"
+    },
+    {
+      "key": "cityadvisor.class.homeRow",
+      "text": "ความมั่งคั่ง {0} · ผู้อยู่อาศัย {1} · {2}"
+    },
+    {
+      "key": "cityadvisor.class.highNote",
+      "text": "รายได้สูงไม่ได้มาจากภายนอก จะเพิ่มขึ้นก็ต่อเมื่อบ้านรายได้ปานกลางมีความมั่งคั่งถึง 71"
+    },
+    {
+      "key": "cityadvisor.class.help",
+      "text": "<b>แนวโน้มชนชั้น</b>\nทุกวัน เกมจะขยับความต้องการของชนชั้นไปหาจำนวนที่ความมั่งคั่งของบ้านในชนชั้นนั้นรองรับได้\nเมื่อความต้องการต่ำกว่าลบจำนวนผู้อยู่อาศัยของบ้านหลังหนึ่ง บ้านหลังนั้นอาจลดชั้น ต่ำลงอีก 60 อาจถูกทิ้งร้าง\nการย้ายเข้าก็เพิ่มรายได้ต่ำและปานกลาง ไม่ได้นับรวมที่นี่: นี่เป็นค่าประมาณ"
+    },
+    {
+      "key": "cityadvisor.class.fix.low",
+      "text": "ตอนนี้อย่ากำหนดโซนรายได้ต่ำเพิ่ม ถ้าการว่างงานสูง ให้กำหนดโซนงานก่อน"
+    },
+    {
+      "key": "cityadvisor.class.fix.middle",
+      "text": "เพิ่มความมั่งคั่งของบ้านเหล่านี้ (\"ไป\" จะบอกเหตุผล) หรืออนุญาตรายได้ต่ำในโซนของบ้าน"
+    },
+    {
+      "key": "cityadvisor.class.fix.high",
+      "text": "เพิ่มความมั่งคั่งของบ้านเหล่านี้ (\"ไป\" จะบอกเหตุผล) หรืออนุญาตรายได้ปานกลางในโซนของบ้าน"
+    },
+    {
+      "key": "cityadvisor.class.card.titleDown",
+      "text": "{0}: บ้านจะลดชั้น"
+    },
+    {
+      "key": "cityadvisor.class.card.titleAbandon",
+      "text": "{0}: เสี่ยงถูกทิ้งร้าง"
+    },
+    {
+      "key": "cityadvisor.class.card.cause",
+      "text": "มี {0} คนอาศัยในบ้านเหล่านี้ ความมั่งคั่งของพวกเขารองรับได้ {1} คน ความต้องการลดลงประมาณวันละ {2}"
+    },
+    {
+      "key": "cityadvisor.class.card.consequence",
+      "text": "ในอีกประมาณ {0} เกมจะลดชั้นหรือทิ้งร้างบ้านที่จนที่สุดของชนชั้นนี้"
+    },
+    {
+      "key": "cityadvisor.risk.flood.title",
+      "text": "บ้านน้ำท่วมที่ใกล้ถูกทิ้งร้าง: {0}"
+    },
+    {
+      "key": "cityadvisor.risk.flood.cause",
+      "text": "เกมพบน้ำบนแปลงเหล่านี้ หลังตรวจ 5 ครั้งจะทิ้งร้างบ้าน หลังที่แย่ที่สุดถูกตรวจแล้ว {0} จาก 5"
+    },
+    {
+      "key": "cityadvisor.risk.flood.fix",
+      "text": "เอาน้ำออกจากแปลงเหล่านี้ หรือกำหนดโซนเป็นอย่างอื่น"
+    },
+    {
+      "key": "cityadvisor.risk.road.title",
+      "text": "บ้านไม่มีถนนที่ใกล้ถูกทิ้งร้าง: {0}"
+    },
+    {
+      "key": "cityadvisor.risk.road.cause",
+      "text": "แปลงเหล่านี้ขาดถนน หลังตรวจ 5 ครั้งเกมจะทิ้งร้างบ้าน หลังที่แย่ที่สุดถูกตรวจแล้ว {0} จาก 5"
+    },
+    {
+      "key": "cityadvisor.risk.road.fix",
+      "text": "เชื่อมแปลงเหล่านี้กับถนนอีกครั้ง"
+    },
+    {
+      "key": "cityadvisor.risk.route.title",
+      "text": "บ้านไม่มีเส้นทางไปทำงานที่ใกล้ถูกทิ้งร้าง: {0}"
+    },
+    {
+      "key": "cityadvisor.risk.route.cause",
+      "text": "ผู้อยู่อาศัยส่วนใหญ่หาเส้นทางไปทำงานไม่ได้ ไม่ใช่เพราะเดินทางไกล: แต่ไม่มีทาง หลังที่แย่ที่สุดถูกตรวจแล้ว {0} จาก 5"
+    },
+    {
+      "key": "cityadvisor.risk.route.fix",
+      "text": "เชื่อมถนนเหล่านี้กับเขตงาน มองหาถนนที่ขาดและทางตัน"
+    },
+    {
+      "key": "cityadvisor.risk.land.title",
+      "text": "บ้านที่มูลค่าที่ดินต่ำเกินไปที่ใกล้ถูกทิ้งร้าง: {0}"
+    },
+    {
+      "key": "cityadvisor.risk.land.cause",
+      "text": "อาคารเหล่านี้มีชั้นมากกว่าที่มูลค่าที่ดินรองรับได้ หลังที่แย่ที่สุดถูกตรวจแล้ว {0} จาก 5"
+    },
+    {
+      "key": "cityadvisor.risk.land.fix",
+      "text": "เพิ่มมูลค่าที่ดิน: สวนสาธารณะ ความปลอดภัย และทางเท้าที่มีต้นไม้ หรือลดความสูงของโซน"
+    },
+    {
+      "key": "cityadvisor.risk.noDown.title",
+      "text": "บ้าน{1}ที่ลดชั้นไม่ได้: {0}"
+    },
+    {
+      "key": "cityadvisor.risk.noDown.cause",
+      "text": "มีบ้าน{0}มากเกินไป บ้านเหล่านี้ลดชั้นไม่ได้: โซนไม่อนุญาต{1} ถ้าความต้องการยังลดลง บ้านจะถูกทิ้งร้าง"
+    },
+    {
+      "key": "cityadvisor.risk.noDown.causeLow",
+      "text": "มีบ้านรายได้ต่ำมากเกินไป รายได้ต่ำลดชั้นต่อไม่ได้ ถ้าความต้องการยังลดลง บ้านที่จนที่สุดจะถูกทิ้งร้าง"
+    },
+    {
+      "key": "cityadvisor.risk.noDown.fix",
+      "text": "อย่ากำหนดโซนชนชั้นนี้เพิ่ม เพิ่มความมั่งคั่งของบ้านเหล่านี้ หรืออนุญาตชนชั้นที่ต่ำกว่าในโซนของบ้าน"
+    },
+    {
+      "key": "cityadvisor.risk.down.title",
+      "text": "บ้าน{1}ที่จะลดชั้น: {0}"
+    },
+    {
+      "key": "cityadvisor.risk.down.cause",
+      "text": "มีบ้าน{0}มากเกินไป บ้านที่จนที่สุดจะลดเป็น{1} ถ้าที่ดินเหมาะสม"
+    },
+    {
+      "key": "cityadvisor.risk.down.fix",
+      "text": "ถ้าจะเก็บไว้ ให้เพิ่มความมั่งคั่ง \"ไป\" จะบอกว่าทำไมแต่ละหลังจึงจน"
+    },
+    {
+      "key": "cityadvisor.risk.consequence",
+      "text": "เกมจะทิ้งร้างบ้านเหล่านี้ ผู้อยู่อาศัยจะออกจากเมือง"
+    },
+    {
+      "key": "cityadvisor.risk.counter",
+      "text": "ตรวจแล้ว {0} จาก 5 ครั้ง"
+    },
+    {
+      "key": "cityadvisor.risk.banner.soon",
+      "text": "ใกล้ถูกทิ้งร้าง: {0}"
+    },
+    {
+      "key": "cityadvisor.risk.banner.down",
+      "text": "บ้านหลังนี้จะลดเป็น{0}"
+    },
+    {
+      "key": "cityadvisor.risk.banner.noDown",
+      "text": "บ้านหลังนี้ลดชั้นไม่ได้ ถ้าความต้องการยังลดลง จะถูกทิ้งร้าง"
+    },
+    {
+      "key": "cityadvisor.risk.short.flood",
+      "text": "น้ำท่วม"
+    },
+    {
+      "key": "cityadvisor.risk.short.road",
+      "text": "ไม่มีถนน"
+    },
+    {
+      "key": "cityadvisor.risk.short.route",
+      "text": "ไม่มีเส้นทางไปทำงาน"
+    },
+    {
+      "key": "cityadvisor.risk.short.land",
+      "text": "มูลค่าที่ดินต่ำเกินไป"
+    },
+    {
+      "key": "cityadvisor.risk.short.demand",
+      "text": "ความต้องการต่ำ"
     }
   ]
 }

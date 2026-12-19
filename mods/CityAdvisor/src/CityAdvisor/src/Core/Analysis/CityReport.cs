@@ -47,6 +47,12 @@ namespace CityAdvisor.src.Core.Analysis
         /// <summary>Finances, goals of the next star and pulse of the city. Null when not read.</summary>
         public CityOverview Overview { get; init; }
 
+        /// <summary>The outlook of the three home classes (P2). Null without data.</summary>
+        public IReadOnlyList<ClassLine> Classes { get; init; }
+
+        /// <summary>The homes at risk now, worst first (P3). Empty when none or not read.</summary>
+        public IReadOnlyList<Outcomes.HomeRiskLine> HomeRisks { get; init; } = Array.Empty<Outcomes.HomeRiskLine>();
+
         /// <summary>Residents of the city (for the City header). Null when unknown.</summary>
         public int? Population { get; init; }
 

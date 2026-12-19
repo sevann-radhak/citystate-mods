@@ -9,7 +9,15 @@ namespace CityAdvisor.src.Core.City
     /// formula, LotUtils.GetResidentialIncomeData). Percent values are 0 to 100.
     /// </summary>
     public sealed record ClassStats(int Residents, int Lots, float AvgWealth, int ReadyToUpgrade, float AvgProductivity,
-        float AvgHealthcareCost, float ShareCommuteOver400, float AvgTaxScore, float AvgCommutePenalty);
+        float AvgHealthcareCost, float ShareCommuteOver400, float AvgTaxScore, float AvgCommutePenalty)
+    {
+        /// <summary>Average rent of the homes (realtime.propertyRent). Null when not read.</summary>
+        public float? AvgPropertyRent { get; init; }
+
+        /// <summary>Average affordability of the land and of the building (realtime.landAffordable, buildingAffordable): higher is cheaper.</summary>
+        public float? AvgLandAffordable { get; init; }
+        public float? AvgBuildingAffordable { get; init; }
+    }
 
     /// <summary>A school: its lot, kind, social mix (0 to 100), usage (1 = full) and service quality (0 to 100).</summary>
     public sealed record SchoolStats(int Lot, ServiceKind Kind, float SocioEconomic, float Usage, float Quality);

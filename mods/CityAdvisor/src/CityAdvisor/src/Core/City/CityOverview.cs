@@ -15,6 +15,12 @@ namespace CityAdvisor.src.Core.City
         /// <summary>The demand of the nine tax classes, in people (1.3.0, C4). Null when the game could not give it.</summary>
         public DemandSnapshot Demand { get; init; }
 
+        /// <summary>The game's class potentials and the population (P2). Null when the game could not give them.</summary>
+        public ClassPotentials Classes { get; init; }
+
+        /// <summary>World.cityWarmingUp: the first 3 passes. The game neither builds nor abandons.</summary>
+        public bool WarmingUp { get; init; }
+
         /// <summary>
         /// 1.3.0: false for the first seconds after a load, when the game's GDP or its population goal is still 0. The goals and the
         /// debt are not shown then.

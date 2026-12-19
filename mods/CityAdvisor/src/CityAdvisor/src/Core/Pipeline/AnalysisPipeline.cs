@@ -118,6 +118,7 @@ namespace CityAdvisor.src.Core.Pipeline
         }
 
         // The advisors keep no state: one set of them serves every run, on any thread.
-        private static readonly IAdvisor[] Advisors = { new ServicesAdvisor(), new AlertAdvisor(), new FinanceAdvisor(), new DemandAdvisor() };
+        private static readonly IAdvisor[] Advisors = { new ServicesAdvisor(), new AlertAdvisor(), new FinanceAdvisor(), new DemandAdvisor(),
+            new ClassOutlookAdvisor(), new HomeRiskAdvisor() };
     }
 }

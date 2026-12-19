@@ -584,6 +584,7 @@ namespace CityAdvisor.src.Core.Advising
                     Homes = members.Count,
                     Target = target,
                     Places = members.Select(m => new MapTarget(m.X, m.Y, m.Z)).ToList(),
+                    PlaceKinds = members.Select(m => m.IsHome ? PlaceKind.Home : PlaceKind.Building).ToList(),
                     PlaceLevels = members.Select(m => m.Security < CrimeMath.AlertSecurity ? Severity.Warning : Severity.Watch).ToList(),
                     Plan = plan,
                     FixAfter = after,
@@ -862,6 +863,14 @@ namespace CityAdvisor.src.Core.Advising
                     : new TextRef(HealthKeys.Part(c.Cause), c.Points))
                 .ToList();
             int full = outlook.AtFullPopulation ?? 0;
+            // A hospital with less than its full budget: what the full budget costs and gives comes first.
+            HospitalFunding hospitalFunding = main == HealthCause.WeakHospital ? HospitalFunding.Of(city.Report) : null;
+            var args = new List<object> { worst.Count, Rounding.Whole(limit), causes, full, limitPopulation };
+            if (hospitalFunding != null)
+            {
+                args.Add(new MoneyArg((float)hospitalFunding.Monthly));
+                args.Add(hospitalFunding.HealthPoints);
+            }
             string level = outlook.Level == Severity.Critical ? "critical" : outlook.Level == Severity.Warning ? "warning" : "watch";
 
             // Improve or build (1.3.0): both options are compared by homes helped for each ₼ (price + one year of monthly cost).
@@ -896,7 +905,8 @@ namespace CityAdvisor.src.Core.Advising
             }
 
             // Health funding (1.3.0): compared by homes helped for each ₼ with the other first step and with the new hospital.
-            if (HealthFunding(city, worst) is (int fundHomes, int funding, float fundMonthly))
+            // Not when the fix already says the full budget of the hospitals, with its cost and its points.
+            if (hospitalFunding == null && HealthFunding(city, worst) is (int fundHomes, int funding, float fundMonthly))
             {
                 double fundCost = YearCost(0.0, fundMonthly);
                 double newCost = newHospital == null ? 0.0 : YearCost(newHospital.Payment?.Price ?? 0.0, newHospital.Building.MonthlyCost);
@@ -926,19 +936,21 @@ namespace CityAdvisor.src.Core.Advising
                 Severity = outlook.Level,
                 TitleKey = HealthKeys.Title(level, worst.Count),
                 CauseKey = watch ? HealthKeys.CauseWatch : HealthKeys.Cause,
-                FixKey = build && offServes ? (newHospital == null ? TextKeys.HealthFixSwitchOnFirst : TextKeys.HealthFixSwitchOnThenBuild)
+                FixKey = hospitalFunding != null ? HealthKeys.Counted(HealthKeys.FixWeakHospitalFund, hospitalFunding.HealthPoints)
+                    : build && offServes ? (newHospital == null ? TextKeys.HealthFixSwitchOnFirst : TextKeys.HealthFixSwitchOnThenBuild)
                     : HealthKeys.Fix(main),
                 NoteKey = full > 0 ? HealthKeys.Counted(HealthKeys.Forecast, full) : null,
                 ConsequenceKey = TextKeys.ConsequenceHealth,
-                Args = new object[] { worst.Count, Rounding.Whole(limit), causes, full, limitPopulation },
+                Args = args.ToArray(),
                 FixFirst = first,
-                FirstMonthly = improveMonthly,
+                FirstMonthly = improveMonthly ?? (float?)hospitalFunding?.Monthly,
                 Category = Category.Health,
                 Service = CoverageService.Hospital,
                 Impact = ImpactRules.Of(Category.Health),
                 Homes = worst.Count,
                 Target = Centre(worst),
                 Places = worst.Select(h => new MapTarget(h.Home.X, h.Home.Y, h.Home.Z)).ToList(),
+                PlaceKinds = worst.Select(_ => PlaceKind.Home).ToList(),
                 PlaceLevels = worst.Select(h => h.Level).ToList(),
                 Plan = newHospital,
             };
@@ -1331,13 +1343,19 @@ namespace CityAdvisor.src.Core.Advising
         private static Advice Oversupply(CapacityBalance balance, IReadOnlyList<LotNeedSnapshot> lots)
         {
             BuildingSnapshot b = balance.Oversized.Snapshot;
+            float saving = CostInsight.TenPointSaving(b);
+            var args = new List<object> { balance.Service, balance.Oversized, Rounding.Whole(b.Users), Rounding.Whole(b.ExpectedCapacity) };
+            if (saving > 0f)
+            {
+                args.Add(new MoneyArg(saving));
+            }
             return Card(balance.Service, "oversupply", Severity.Warning) with
             {
                 TitleKey = AdviceKeys.OversupplyTitle,
                 CauseKey = AdviceKeys.OversupplyCause,
-                FixKey = AdviceKeys.OversupplyFix,
+                FixKey = saving > 0f ? AdviceKeys.OversupplyFixSave : AdviceKeys.OversupplyFix,
                 ConsequenceKey = TextKeys.ConsequenceExpenses,
-                Args = new object[] { balance.Service, balance.Oversized, Rounding.Whole(b.Users), Rounding.Whole(b.ExpectedCapacity) },
+                Args = args.ToArray(),
                 Impact = Impact.Economy,
                 Homes = HomesOf(balance.Service, new HashSet<int> { b.LotIndex }, lots),
                 Target = new MapTarget(b.X, b.Y, b.Z),

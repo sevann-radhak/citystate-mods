@@ -32,6 +32,15 @@ namespace CityAdvisor.src.Core.Localization
         public const string ClassHealth = Prefix + "class.health";
         public const string ClassCommute = Prefix + "class.commute";
         public const string ClassTax = Prefix + "class.tax";
+
+        // {0} points that the housing takes, {1} the cause (ClassHousingLand or ClassHousingBuilding)
+        public const string ClassHousing = Prefix + "class.housing";
+        public const string ClassHousingLand = Prefix + "class.housingLand";
+        public const string ClassHousingBuilding = Prefix + "class.housingBuilding";
+
+        // The upper-class goal: lower the middle-income tax, with the productivity ranges of the game (M §2.6)
+        public const string ClassUpperTax = Prefix + "class.upperTax";
+        public const string ClassUpperTaxCost = Prefix + "class.upperTaxCost";
         public const string EduFull = Prefix + "edu.full";
         public const string EduUniversity = Prefix + "edu.university";
         public const string EduQuality = Prefix + "edu.quality";
@@ -46,6 +55,7 @@ namespace CityAdvisor.src.Core.Localization
 
         // The step when the demand is below 1 (no more jobs or residents wanted): 1.3.0, B4
         public const string JobsNone = Prefix + "jobs.none";
+        public const string JobsNoneTax = Prefix + "jobs.noneTax";
         public const string PopNone = Prefix + "pop.none";
 
 
@@ -58,9 +68,12 @@ namespace CityAdvisor.src.Core.Localization
         public const string CostMonthlyPerPoint = Prefix + "cost.monthlyPerPoint";
         public const string CostProps = Prefix + "cost.props";
         public const string DoCutWaste = Prefix + "do.cutWaste";
+        public const string DoCutWasteTen = Prefix + "do.cutWasteTen";
         public const string EffectCutWaste = Prefix + "effect.cutWaste";
+        public const string EffectCutWasteTen = Prefix + "effect.cutWasteTen";
         public const string DoDebtRateDown = Prefix + "do.debtRateDown";
         public const string EffectDebtRateDown = Prefix + "effect.debtRateDown";
+        public const string EffectDebtRateStop = Prefix + "effect.debtRateStop";
         public const string DoTaxTo = Prefix + "do.taxTo";
         public const string EffectGoalDone = Prefix + "effect.goalDone";
         public const string DoTaxPoints = Prefix + "do.taxPoints";
@@ -78,6 +91,7 @@ namespace CityAdvisor.src.Core.Localization
         public const string DoMixHomes = Prefix + "do.mixHomes";
         public const string DoDebtRateUp = Prefix + "do.debtRateUp";
         public const string EffectDebtSooner = Prefix + "effect.debtSooner";
+        public const string EffectDebtSoonerZero = Prefix + "effect.debtSoonerZero";
         public const string DoHospital = Prefix + "do.hospital";
         public const string DoHospitalFund = Prefix + "do.hospitalFund";
         public const string DoNature = Prefix + "do.nature";
@@ -91,11 +105,15 @@ namespace CityAdvisor.src.Core.Localization
         public const string DoJobs = Prefix + "do.jobs";
         public const string DoHomes = Prefix + "do.homes";
         public const string EffectPart = Prefix + "effect.part";
+        public const string EffectPartJobs = Prefix + "effect.partJobs";
 
         /// <summary>Every key of this class, for the localization tests.</summary>
         public static IEnumerable<string> Keys => new[]
         {
-            TaxCost, TaxPoints, TaxSources, TaxMonths, TaxDebtPay, TaxWealth, ClassReady, ClassReadyOne, ClassProductivity, ClassHealth, ClassCommute, ClassTax,
+            TaxPoints + HealthKeys.OneSuffix, ClassHealth + HealthKeys.OneSuffix, ClassCommute + HealthKeys.OneSuffix, ClassTax + HealthKeys.OneSuffix,
+            ClassHousing + HealthKeys.OneSuffix, HealthCause + HealthKeys.OneSuffix, DoTaxPoints + HealthKeys.OneSuffix, EffectHealth + HealthKeys.OneSuffix,
+            ClassUpperTaxCost, JobsNoneTax, DoCutWasteTen, EffectCutWasteTen, EffectDebtRateStop, EffectDebtSoonerZero, EffectPartJobs,
+            TaxCost, TaxPoints, TaxSources, TaxMonths, TaxDebtPay, TaxWealth, ClassReady, ClassReadyOne, ClassProductivity, ClassHealth, ClassCommute, ClassTax, ClassHousing, ClassHousingLand, ClassHousingBuilding, ClassUpperTax,
             CostFree, CostMonthly, CostOnce, CostTaxes, CostTaxesPerPoint, CostMonthlyPerPoint, CostProps, DoCutWaste, EffectCutWaste, DoDebtRateDown, EffectDebtRateDown, DoTaxTo, EffectGoalDone, DoTaxPoints, EffectWealthPerPoint, DoEducation, DoHealthCard, DoCommute, DoTaxOne, EffectWealth, DoExpandSchools, DoNewSchool, EffectSchoolQuality, DoUniversity, EffectUniversity, DoMixHomes, DoDebtRateUp, EffectDebtSooner, DoHospital, DoHospitalFund, DoNature, DoPollution, EffectHealth, DoShops, DoTraffic, DoUtility, DoCrimeCard, DoHomesForJobs, DoJobs, DoHomes, EffectPart,
             EduFull, EduUniversity, EduQuality, EduSlow, SchoolsMix, DebtMonths, DebtRate, HealthCause, Part, Jobs, Pop, JobsNone, PopNone,
         };

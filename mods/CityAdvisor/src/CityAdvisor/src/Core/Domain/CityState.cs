@@ -54,6 +54,9 @@ namespace CityAdvisor.src.Core.Domain
         /// <summary>The health values of the homes with residents (SPEC v8.3). Empty when not read.</summary>
         public IReadOnlyList<HomeHealthInput> Homes { get; init; } = Array.Empty<HomeHealthInput>();
 
+        /// <summary>Wealth values of the homes with residents (P1, P2, P9). Null on a read error.</summary>
+        public IReadOnlyList<HomeWealthInput> WealthHomes { get; init; }
+
         /// <summary>Nature near the homes. Empty when not read.</summary>
         public NatureSummary Nature { get; init; } = NatureSummary.Empty;
 

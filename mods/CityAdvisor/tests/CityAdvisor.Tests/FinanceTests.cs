@@ -240,7 +240,7 @@ namespace CityAdvisor.Tests
                 var pay = new PaymentCheck(218000, PayVerdict.CannotPay, 0, 0, null, 98537);
                 string zero = texts.Money(new Advice { Spend = new SpendCheck(pay, 27160, -8519, -35679, 0, MoneyRisk.CannotPay) });
                 string three = texts.Money(new Advice { Spend = new SpendCheck(pay, 27160, -8519, -35679, 3, MoneyRisk.Danger) });
-                Assert.Contains(f.Get(TextKeys.FinanceNegativeCauseNow), zero);
+                Assert.Contains(f.Get(MonthKeys.Of(TextKeys.MoneyMonthsAfter, 0)), zero);
                 Assert.DoesNotContain(f.Get(TextKeys.MoneyMonthsAfter, 0), zero);
                 Assert.Contains(f.Get(TextKeys.MoneyMonthsAfter, 3), three);
             }

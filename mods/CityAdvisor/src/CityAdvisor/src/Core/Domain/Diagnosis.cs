@@ -61,6 +61,9 @@ namespace CityAdvisor.src.Core.Domain
         /// <summary>About what raising the funding to 100 % adds to the monthly cost. 0: unknown or already 100 %.</summary>
         public float FundingMonthly { get; init; }
 
+        /// <summary>What raising the building's own budget to 100 % adds to the monthly cost. 0: unknown or already 100 %.</summary>
+        public float BudgetMonthly { get; init; }
+
         /// <summary>A building with no problem.</summary>
         public static Diagnosis Ok { get; } = new Diagnosis(Severity.Ok, ProblemId.None);
 

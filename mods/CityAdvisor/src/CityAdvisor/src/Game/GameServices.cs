@@ -171,6 +171,123 @@ namespace CityAdvisor.src.Game
             }
         }
 
+        /// <summary>Opens the game's info panel of a lot by index (homes too). Nothing when the lot is not found.</summary>
+        public static void OpenInspector(int lotIndex)
+        {
+            LotUnit lot = LotAt(lotIndex);
+            if (Census._ != null && lot != null)
+            {
+                Census._.ShowLotData(lot);
+            }
+        }
+
+        private static LotUnit censusLot;   // The last lot of the info panel and its index: the array is searched once per lot
+        private static int censusIndex = -1;
+
+        /// <summary>The lot index of the building in the game's info panel, or -1.</summary>
+        public static int CensusLotIndex()
+        {
+            try
+            {
+                LotUnit open = Census._ != null ? Census._.GetCurrentCensusLot() : null;
+                LotUnit[] lots = LotManager.lots;
+                if (open == null || lots == null)
+                {
+                    return -1;
+                }
+                if (!ReferenceEquals(open, censusLot) || censusIndex < 0 || censusIndex >= lots.Length || !ReferenceEquals(lots[censusIndex], open))
+                {
+                    censusLot = open;
+                    censusIndex = Array.IndexOf(lots, open);
+                }
+                return censusIndex;
+            }
+            catch (Exception)
+            {
+                return -1;
+            }
+        }
+
+        private static FieldInfo censusPanel;
+        private static readonly Vector3[] censusCorners = new Vector3[4];
+
+        /// <summary>The screen rectangle (pixels, origin bottom left) of the game's info panel, or null when unknown.</summary>
+        public static Rect? CensusScreenRect()
+        {
+            try
+            {
+                if (Census._ == null)
+                {
+                    return null;
+                }
+
+                // The game's own reference to its panel; without it, the object of the Census.
+                censusPanel ??= typeof(Census).GetField("panelRectTransform", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance);
+                RectTransform rect = censusPanel?.GetValue(Census._) as RectTransform;
+                if (rect == null)
+                {
+                    rect = Census._.transform as RectTransform;
+                }
+                if (rect == null)
+                {
+                    return null;
+                }
+
+                Canvas root = rect.GetComponentInParent<Canvas>()?.rootCanvas;
+                Camera cam = root != null && root.renderMode != RenderMode.ScreenSpaceOverlay ? root.worldCamera : null;
+                rect.GetWorldCorners(censusCorners);
+                Vector2 min = RectTransformUtility.WorldToScreenPoint(cam, censusCorners[0]);
+                Vector2 max = RectTransformUtility.WorldToScreenPoint(cam, censusCorners[2]);
+                float width = max.x - min.x;
+                return width < 1f || width > Screen.width * 0.6f ? (Rect?)null : Rect.MinMaxRect(min.x, min.y, max.x, max.y);   // Wider: a container, not the panel
+            }
+            catch (Exception)
+            {
+                return null;
+            }
+        }
+
+        /// <summary>
+        /// For the end of a city. When an object with a tooltip is disabled, the game hides its tooltip (ToolTipTrigger.OnDisable) with no check,
+        /// and at the end of the scene the CanvasGroup of the tooltip can be gone already: a NullReferenceException in the log. Unity writes it
+        /// there itself, so a try/catch around our Destroy does not stop it. A tooltip without its group gets one on our canvas, which goes with it.
+        /// </summary>
+        public static void KeepTooltipAlive(RectTransform host)
+        {
+            try
+            {
+                GiveTooltipAGroup(host);
+            }
+            catch (Exception)
+            {
+                // Another version of the game: the line in the log at the exit does no harm
+            }
+        }
+
+        private static void GiveTooltipAGroup(RectTransform host)
+        {
+            ToolTip tip = ToolTip._;
+            if (host == null || ReferenceEquals(tip, null))   // A destroyed tooltip still answers: the game calls it too
+            {
+                return;
+            }
+
+            tooltipGroup ??= typeof(ToolTip).GetField("canvasGroup", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance);
+            if (tooltipGroup == null || (tooltipGroup.GetValue(tip) as CanvasGroup) != null)
+            {
+                return;
+            }
+
+            CanvasGroup group = host.GetComponent<CanvasGroup>();
+            if (group == null)
+            {
+                group = host.gameObject.AddComponent<CanvasGroup>();
+            }
+            tooltipGroup.SetValue(tip, group);
+        }
+
+        private static FieldInfo tooltipGroup;
+
         /// <summary>Moves the game camera to a point in the world, keeping the zoom.</summary>
         public static void MoveTo(float x, float y, float z)
         {

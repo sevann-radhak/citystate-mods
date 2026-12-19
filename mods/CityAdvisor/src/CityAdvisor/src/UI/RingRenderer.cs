@@ -18,6 +18,9 @@ namespace CityAdvisor.src.UI
         private const int Segments = 48;
         private const float EdgeWidth = 3f;
         private const float Lift = 2f;
+
+        /// <summary>A faint ring (closed building): its share of the fill and edge opacity. At the default strength: fill 0.02, edge 0.25.</summary>
+        private const float FaintFill = 0.25f, FaintEdge = 0.78f;
         private static readonly float Radius = CoverageThresholds.FreeDistanceMeters;
 
         private Material fillMat, edgeMat, previewMat;
@@ -118,8 +121,8 @@ namespace CityAdvisor.src.UI
             SetFloats(previewMat, opacity * 1.5f, 0f, 1f, 0f);
         }
 
-        /// <summary>Rebuilds the meshes: one soft disc and one edge per building, in the building's colour.</summary>
-        public void Build(IReadOnlyList<(Vector3 Centre, Color Colour)> rings)
+        /// <summary>Rebuilds the meshes: one soft disc and one edge per building, in its colour. A faint ring is almost only its edge.</summary>
+        public void Build(IReadOnlyList<(Vector3 Centre, Color Colour, bool Faint)> rings)
         {
             ClearMeshes();
             Count = rings?.Count ?? 0;
@@ -131,12 +134,14 @@ namespace CityAdvisor.src.UI
             var fill = new MeshData();
             var edge = new MeshData();
             Vector3 min = rings[0].Centre, max = rings[0].Centre;
-            foreach ((Vector3 centre, Color colour) in rings)
+            foreach ((Vector3 centre, Color colour, bool faint) in rings)
             {
-                Color solid = colour;
-                solid.a = 1f;
-                AddDisc(fill, centre + Vector3.up * Lift, Radius, solid);
-                AddAnnulus(edge, centre + Vector3.up * Lift, Radius - EdgeWidth / 2f, Radius + EdgeWidth / 2f, solid);
+                // The vertex alpha multiplies the opacity of the material.
+                Color inside = colour, outline = colour;
+                inside.a = faint ? FaintFill : 1f;
+                outline.a = faint ? FaintEdge : 1f;
+                AddDisc(fill, centre + Vector3.up * Lift, Radius, inside);
+                AddAnnulus(edge, centre + Vector3.up * Lift, Radius - EdgeWidth / 2f, Radius + EdgeWidth / 2f, outline);
                 min = Vector3.Min(min, centre);
                 max = Vector3.Max(max, centre);
             }

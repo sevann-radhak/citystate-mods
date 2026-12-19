@@ -17,6 +17,7 @@ namespace CityAdvisor.Tests
         private static HashSet<string> UsedKeys()
         {
             var keys = new HashSet<string>();
+            keys.UnionWith(WealthKeys.Keys);
 
             foreach (FieldInfo field in typeof(TextKeys).GetFields(BindingFlags.Public | BindingFlags.Static))
             {
@@ -60,9 +61,9 @@ namespace CityAdvisor.Tests
             keys.UnionWith(HealthKeys.Keys);
             keys.UnionWith(CrimeKeys.Keys);
             keys.UnionWith(CoachKeys.Keys);
+            keys.UnionWith(MonthKeys.Keys);
             keys.UnionWith(AlertKeys.Keys);
             keys.UnionWith(CityAdvisor.src.Core.Transit.TransitAdvisor.Keys);
-            keys.UnionWith(TextFormatter.MonthKeys.Select(k => k + TextFormatter.OneSuffix));   // 1.3.0 singular "1 month"
             return keys;
         }
 

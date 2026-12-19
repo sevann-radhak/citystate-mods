@@ -76,6 +76,7 @@ namespace CityAdvisor.src.Core.Advising
                 Homes = count,
                 Target = target,
                 Places = spots.Select(s => new MapTarget(s.X, s.Y, s.Z)).ToList(),
+                PlaceKinds = spots.Select(s => s.Alert == GameAlert.DeadEnd ? PlaceKind.Street : s.Kind).ToList(),
                 PlaceLevels = spots.Select(s => GameAlerts.SeverityOf(s.Alert)).ToList(),
             };
         }

@@ -18,6 +18,7 @@ namespace CityAdvisor.src.Core.Localization
 
         public const string Cause = Prefix + "cause";
         public const string CauseWatch = Prefix + "causeWatch";
+        public const string FixWeakHospitalFund = Prefix + "fix.weakHospitalFund";
         public const string Forecast = Prefix + "forecast";
         public const string ForecastOne = Forecast + OneSuffix;
 
@@ -50,7 +51,7 @@ namespace CityAdvisor.src.Core.Localization
         {
             get
             {
-                List<string> keys = new() { Cause, CauseWatch, Forecast, ForecastOne, GameAlertTitle, GameAlertTitleOne,
+                List<string> keys = new() { Cause, CauseWatch, FixWeakHospitalFund, FixWeakHospitalFund + OneSuffix, Forecast, ForecastOne, GameAlertTitle, GameAlertTitleOne,
                     GameAlertCause, OtherAlertsTitle, OtherAlertsCause, OtherAlertsFix, OtherAlertLine };
                 keys.AddRange(Levels.Select(l => Title(l)));
                 keys.AddRange(Levels.Select(l => Title(l, 1)));

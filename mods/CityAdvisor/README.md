@@ -2,7 +2,17 @@
 
 A read-only advisor for Citystate Metropolis. It shows public services, explains problems, and proposes where to build next. It never changes the city.
 
-**Version:** 1.3.0 · **Languages:** 14 · **Tests:** 1137 (+18 local contract tests) · **License:** MIT
+**Version:** 1.3.1 · **Languages:** 14 · **Tests:** 1283 (+19 local contract tests) · **License:** MIT
+
+## Changes in 1.3.1
+
+- **Home wealth card.** Open a home to see its wealth, how many points it needs to move up a class, and which row holds it back most: jobs, health, housing, taxes or commute. Each row says what to do.
+- **Class outlook.** The City tab shows where the demand of each class is going, what the wealth of its residents supports, and about when homes can move down a class or be abandoned.
+- **Homes at risk.** A card warns before the game abandons homes or moves them down a class, with the exact cause: flood, no road, no route to jobs, land value too low or low demand.
+- **Calmer panel.** Neutral category cards with a thin colour strip, two button styles, visible borders, and bigger small text.
+- **Theme button.** The moon or sun button next to the gear switches between Light and Dark.
+- **Safe after game updates.** If the game changes its wealth formula, the breakdown stays hidden until a new version of the mod.
+- **Tutorials (release rule).** The welcome tour reads in about 29 s (limit 30 s). The What's new window reads in about 11 s from 1.3.0 (two cards) and about 15 s from any older version (three cards; limit 15 s).
 
 ## Changes in 1.3.0
 

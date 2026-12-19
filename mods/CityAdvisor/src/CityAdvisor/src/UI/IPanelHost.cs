@@ -140,6 +140,12 @@ namespace CityAdvisor.src.UI
         /// <summary>Shows the places of a card on the map (its category filter) and moves the camera to them.</summary>
         void ShowPlaces(Advice advice);
 
+        /// <summary>The outlook of the three home classes (P2), or null. Null also when Contract.Classes is false.</summary>
+        IReadOnlyList<CityAdvisor.src.Core.City.ClassLine> Classes { get; }
+
+        /// <summary>Moves the camera to a home, opens the game's panel on it and shows the home card (also with the option off).</summary>
+        void OpenHome(int lotIndex);
+
         /// <summary>The fleet row of a building ("Vehicles: 5 (3 on the road, 2 parked)"); null when it has no vehicles.</summary>
         string FleetRow(int lotIndex);
 
@@ -160,6 +166,9 @@ namespace CityAdvisor.src.UI
 
         /// <summary>The gear of the panel: the options window (language, icon position, ring strength).</summary>
         void OpenSettings();
+
+        /// <summary>The moon or sun of the panel: the other theme, saved, as in the options window.</summary>
+        void ToggleTheme();
 
         /// <summary>Trend, cost and sort/filter texts.</summary>
         InsightTexts Insight { get; }

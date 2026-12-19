@@ -16,7 +16,7 @@ namespace CityAdvisor.src.Game
     {
         private const BindingFlags AnyField = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static;
 
-        /// <summary>The state of Alerts, Fleet and Menus. The other parts start on; the scans can turn them off.</summary>
+        /// <summary>The state of Alerts, Fleet, Menus, Wealth and Classes. The other parts start on; the scans can turn them off.</summary>
         public static ContractState Check(Action<string> log)
         {
             bool alerts = Run("game alerts", log, AlertsMatch);
@@ -26,7 +26,44 @@ namespace CityAdvisor.src.Game
             // Loc.modTexts has a fallback (the files of the mod): only a log line.
             _ = Run("Loc.modTexts", log, () => typeof(Loc).GetField("modTexts", AnyField) != null);
 
-            return new ContractState { Alerts = alerts, Fleet = fleet, Menus = menus };
+            bool wealth = Run("wealth fields", log, WealthMembersExist);
+            bool classes = Run("class demand fields", log, ClassMembersExist);
+
+            return new ContractState { Alerts = alerts, Fleet = fleet, Menus = menus, Wealth = wealth, Classes = classes };
+        }
+
+        /// <summary>What HomeWealthReader reads (P1).</summary>
+        private static bool WealthMembersExist()
+        {
+            return HasFields(typeof(LotRealtime), "productivity", "tax", "propertyRent", "homeValue", "healthcareCost", "commuteSeconds", "wealth",
+                    "landValue", "landAffordable", "buildingAffordable", "buildingScore", "livability")
+                && HasFields(typeof(LotData), "health", "floorsReal", "households", "residents", "booleans")
+                && typeof(LotData).GetField("health", AnyField).FieldType == typeof(byte)
+                && HasMethods(typeof(LotData), "Occupants")
+                && HasFields(typeof(LotHousehold), "workLotIndex", "members")
+                && HasMethods(typeof(LotHousehold), "GetWorkingMembers")
+                && HasMethods(typeof(LotUnit), "RequireUndergroundParking")
+                && HasFields(typeof(LotUnit), "floodChecks", "roadlessPasses", "lostRoadAccess", "noRoutePasses", "lowLandValuePasses")
+                && HasFields(typeof(LotData), "center");
+        }
+
+        /// <summary>What the class outlook reads, and the rules of the game it copies (P2).</summary>
+        private static bool ClassMembersExist()
+        {
+            return HasFields(typeof(Economy), "potentialINF", "potentialLC", "potentialMC", "potentialUC", "toAbandon")
+                && HasMethods(typeof(Economy), "DemandTooLowForThisLot", "CanConvertDown", "GetLotWealthPotential", "GetWealthClassShares")
+                && HasFields(typeof(Estate), "demand", "population")
+                && typeof(World).GetProperty("cityWarmingUp", AnyField) != null;
+        }
+
+        private static bool HasFields(Type type, params string[] names)
+        {
+            return names.All(n => type.GetField(n, AnyField) != null);
+        }
+
+        private static bool HasMethods(Type type, params string[] names)
+        {
+            return names.All(n => type.GetMethods(AnyField).Any(m => m.Name == n));   // By name: GetMethod throws on overloads
         }
 
         /// <summary>The pulse reads the snapshot of the stats by position (69 values or more). Tested at the first scan that has it.</summary>

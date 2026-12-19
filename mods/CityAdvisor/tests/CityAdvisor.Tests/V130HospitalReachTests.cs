@@ -127,14 +127,14 @@ namespace CityAdvisor.Tests
         [Theory]
         [InlineData("English", 1, "about 1 month.")]
         [InlineData("English", 2, "about 2 months.")]
-        [InlineData("English", 0, "about 0 months.")]
-        [InlineData("Spanish", 1, "cerca de 1 mes.")]
+        [InlineData("English", 0, "less than 1 month.")]
+        [InlineData("Spanish", 1, "alrededor de 1 mes.")]
         [InlineData("Spanish", 3, "unos 3 meses.")]
         public void CashMonthsUseTheSingularForOne(string language, int months, string expected)
         {
             var f = new TextFormatter(new TestData.DictionarySource(LocFiles.Load(language + ".json")));
             f.SetLanguage(language);
-            Assert.EndsWith(expected, f.Get(TextKeys.MoneyMonthsAfter, months));
+            Assert.EndsWith(expected, f.Get(MonthKeys.Of(TextKeys.MoneyMonthsAfter, months), months));
         }
 
         [Fact]
@@ -143,9 +143,9 @@ namespace CityAdvisor.Tests
             foreach (string file in LocFiles.AllFiles())
             {
                 IReadOnlyDictionary<string, string> loc = LocFiles.Load(file); string language = file;
-                foreach (string key in TextFormatter.MonthKeys)
+                foreach (string key in MonthKeys.Keys)
                 {
-                    Assert.True(loc.ContainsKey(key + TextFormatter.OneSuffix), language + " " + key);
+                    Assert.True(loc.ContainsKey(key), language + " " + key);
                 }
                 Assert.True(loc.ContainsKey(TextKeys.SwitchOnOneHospital), language);
                 Assert.True(loc.ContainsKey(TextKeys.SwitchOnMoreHospitals), language);
@@ -156,8 +156,8 @@ namespace CityAdvisor.Tests
                 Assert.True(loc.ContainsKey(TextKeys.HealthFixSwitchOnThenBuild), language);
             }
             var en = new TextFormatter(new TestData.DictionarySource(LocFiles.Load("English.json")));
-            Assert.EndsWith("about 1 month.", en.Get(TextKeys.CityVerdictDeficit, "$5", 1));
-            Assert.Contains("last about 1 month.", en.Get(TextKeys.MoneyFirst, 1));
+            Assert.EndsWith("about 1 month.", en.Get(MonthKeys.Of(TextKeys.CityVerdictDeficit, 1), "$5", 1));
+            Assert.Contains("last about 1 month.", en.Get(MonthKeys.Of(TextKeys.MoneyFirst, 1), 1));
             Assert.Contains("about 4 months.", en.Get(TextKeys.MoneyFirst, 4));
         }
     }

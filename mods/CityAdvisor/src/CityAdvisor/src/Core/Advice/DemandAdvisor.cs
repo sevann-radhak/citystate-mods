@@ -2,6 +2,7 @@ using CityAdvisor.src.Core.Analysis;
 using CityAdvisor.src.Core.City;
 using CityAdvisor.src.Core.Domain;
 using CityAdvisor.src.Core.Localization;
+using CityAdvisor.src.Core.Outcomes;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -28,7 +29,7 @@ namespace CityAdvisor.src.Core.Advising
             List<DemandLine> risk = lines.Where(l => DemandMath.StateOf(l) == DemandState.Risk).ToList();
             if (risk.Count > 0)
             {
-                result.Add(AbandonCard(demand, risk));
+                result.Add(WithHomes(AbandonCard(demand, risk, city.State.Overview.Finance), city));
             }
 
             List<DemandLine> surplus = lines.Where(l => DemandMath.StateOf(l) != DemandState.Risk && l.Demand <= l.Min / 2f).ToList();
@@ -47,16 +48,36 @@ namespace CityAdvisor.src.Core.Advising
             return result;
         }
 
+        /// <summary>The homes that the game abandons now for low demand (P3): the list of the card and its places.</summary>
+        private static Advice WithHomes(Advice card, CitySnapshot city)
+        {
+            List<HomeLink> homes = city.State.WealthHomes == null || city.Report?.HomeRisks == null
+                ? new List<HomeLink>()
+                : city.Report.HomeRisks.Where(r => r.Cause == RiskCause.LowDemand).Select(r => new HomeLink(r.Home, null)).ToList();
+            return homes.Count == 0 ? card : card.WithHomes(homes);
+        }
+
         /// <summary>The card of the classes that the game can abandon, with one fix line per group at risk.</summary>
-        private static Advice AbandonCard(DemandSnapshot demand, List<DemandLine> risk)
+        private static Advice AbandonCard(DemandSnapshot demand, List<DemandLine> risk, FinanceSnapshot finance)
         {
             // G-04: one fix line per group at risk: low and middle income, high income, businesses.
             var fixes = new List<TextRef>();
             if (risk.Any(l => l.Class is TaxClass.LowIncome or TaxClass.MiddleIncome)) fixes.Add(new TextRef(TextKeys.DemandAbandonFixHomes));
             if (risk.Any(l => l.Class == TaxClass.HighIncome)) fixes.Add(new TextRef(TextKeys.DemandAbandonFixHigh));
-            if (risk.Any(l => !DemandSnapshot.IsHome(l.Class))) fixes.Add(new TextRef(TextKeys.DemandAbandonFixJobs));
+            if (risk.Any(l => !DemandSnapshot.IsHome(l.Class))) fixes.Add(JobsFix(demand, risk, finance));
             return Card(demand, "abandon", Severity.Warning, Impact.Social, risk, TextKeys.DemandAbandonTitle, TextKeys.DemandFixLines,
                 TextKeys.ConsequenceDemandAbandon, new LineList(fixes));
+        }
+
+        /// <summary>The fix of the businesses at risk: one point less of their dearest tax, with its jobs and its cost when they are known.</summary>
+        private static TextRef JobsFix(DemandSnapshot demand, List<DemandLine> risk, FinanceSnapshot finance)
+        {
+            DemandLine top = risk.Where(l => !DemandSnapshot.IsHome(l.Class)).OrderByDescending(l => l.TaxRate).First();
+            int jobs = Rounding.Whole(AlertMath.JobsPerTaxPoint(DemandMath.SectorOf(top.Class), top.TaxRate, demand.Of(TaxClass.LowIncome)?.Occupants ?? 0,
+                demand.Of(TaxClass.MiddleIncome)?.Occupants ?? 0, demand.Of(TaxClass.HighIncome)?.Occupants ?? 0));
+            return jobs > 0 && finance != null
+                ? new TextRef(TextKeys.DemandAbandonFixJobsTax, DemandText.ClassName(top.Class), jobs, new MoneyArg((float)FinanceMath.TaxPerPoint(finance, top.Class)))
+                : new TextRef(TextKeys.DemandAbandonFixJobs);
         }
 
         /// <summary>
