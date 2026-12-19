@@ -11,6 +11,8 @@ namespace CityAdvisor.src.Core.Robustness
         public bool Expenses { get; init; } = true;
         public bool Crime { get; init; } = true;
         public bool Menus { get; init; } = true;
+        public bool Wealth { get; init; } = true;
+        public bool Classes { get; init; } = true;
 
         public static ContractState Ok { get; } = new ContractState();
 
@@ -24,6 +26,8 @@ namespace CityAdvisor.src.Core.Robustness
             if (!Expenses) { keys.Add("cityadvisor.contract.expenses"); }
             if (!Crime) { keys.Add("cityadvisor.contract.crime"); }
             if (!Menus) { keys.Add("cityadvisor.contract.menus"); }
+            if (!Wealth) { keys.Add("cityadvisor.contract.wealth"); }
+            if (!Classes) { keys.Add("cityadvisor.contract.classes"); }
             return keys;
         }
     }

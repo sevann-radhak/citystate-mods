@@ -23,8 +23,10 @@ namespace CityAdvisor.src.UI
         private const float TitleHeight = 68f;
         private const float ButtonHeight = 54f;
         private const float Gap = 60f;   // Canvas units between the vehicle and the card
-        private const int LabelSize = 22;  // 11 px
-        private const int ValueSize = 28;  // 14 px
+        private const int LabelSize = 26;  // 13 px
+        private const float LabelHeight = 34f;
+        private const float ValueHeight = 40f;
+        private const int ValueSize = 30;  // 15 px
 
         private RectTransform root;
         private Action onFollow, onClose, onDestination, onRoute;
@@ -193,22 +195,18 @@ namespace CityAdvisor.src.UI
             TMPro.TextMeshProUGUI title = ServicePanel.Text(bar.transform, "<b>" + model.Title + "</b>", 70f, 12f, (int)(Width - 140f), 46, 30);
             title.color = Palette.HeaderInk;
             title.raycastTarget = false;
-            Image close = ServicePanel.Box(bar.transform, Width - 58f, 10f, 48f, 48f, Palette.ActiveButton, () => onClose?.Invoke());
-            close.preserveAspect = false;
-            TMPro.TextMeshProUGUI x = ServicePanel.Text(close.transform, "<b>X</b>", 0f, 0f, 48, 48, 28, TMPro.TextAlignmentOptions.Center);
-            x.color = Palette.InkOnActive;
-            x.raycastTarget = false;
+            _ = ServicePanel.PrimaryButton(bar.transform, "X", Width - 58f, 10f, 48f, 48f, 28, () => onClose?.Invoke());
 
             float y = TitleHeight + 14f;
 
             // State chip
             Color chipColour = ChipColour(model.ChipKind);
-            TMPro.TextMeshProUGUI chipText = ServicePanel.Text(root, "<b>" + model.Chip + "</b>", 0f, 0f, (int)(Width - (2f * Pad)), 40, 24);
+            TMPro.TextMeshProUGUI chipText = ServicePanel.Text(root, "<b>" + model.Chip + "</b>", 0f, 0f, (int)(Width - (2f * Pad)), 40, 26);
             float chipWidth = Mathf.Min(Width - (2f * Pad), chipText.preferredWidth + 32f);
             UnityEngine.Object.Destroy(chipText.gameObject);
             Image chip = ServicePanel.Box(root, Pad, y, chipWidth, 40f, chipColour);
             chip.preserveAspect = false;
-            TMPro.TextMeshProUGUI chipLabel = ServicePanel.Text(chip.transform, "<b>" + model.Chip + "</b>", 0f, 0f, (int)chipWidth, 40, 24,
+            TMPro.TextMeshProUGUI chipLabel = ServicePanel.Text(chip.transform, "<b>" + model.Chip + "</b>", 0f, 0f, (int)chipWidth, 40, 26,
                 TMPro.TextAlignmentOptions.Center);
             chipLabel.color = Palette.InkOn(chipColour);
             y += 54f;
@@ -218,21 +216,21 @@ namespace CityAdvisor.src.UI
             for (int i = 0; i < model.Rows.Count; i++)
             {
                 CardRow row = model.Rows[i];
-                TMPro.TextMeshProUGUI label = ServicePanel.Text(root, row.Label, Pad, y, (int)textWidth, 28, LabelSize);
-                label.color = Palette.InkMuted;
-                y += 28f;
+                TMPro.TextMeshProUGUI label = ServicePanel.Text(root, row.Label, Pad, y, (int)textWidth, (int)LabelHeight, LabelSize);
+                label.color = Palette.TextInk(Palette.InkMuted);
+                y += LabelHeight;
 
                 bool dot = i == 0 && lineColour.HasValue;
                 float valueX = dot ? Pad + 30f : Pad;
                 if (dot)
                 {
-                    _ = ServicePanel.Box(root, Pad, y + 8f, 22f, 22f, lineColour.Value, null, UiSprites.Disc);
+                    _ = ServicePanel.Box(root, Pad, y + 9f, 22f, 22f, lineColour.Value, null, UiSprites.Disc);
                 }
-                TMPro.TextMeshProUGUI value = ServicePanel.Text(root, row.Value, valueX, y, (int)(textWidth - (valueX - Pad)), 36, ValueSize, wrap: true);
+                TMPro.TextMeshProUGUI value = ServicePanel.Text(root, row.Value, valueX, y, (int)(textWidth - (valueX - Pad)), (int)ValueHeight, ValueSize, wrap: true);
                 value.enableAutoSizing = false;
                 value.fontSize = ServicePanel.Scaled(ValueSize);
                 value.overflowMode = TMPro.TextOverflowModes.Overflow;
-                float h = Mathf.Max(36f, Mathf.Ceil(value.GetPreferredValues(row.Value, textWidth - (valueX - Pad), 0f).y) + 2f);
+                float h = Mathf.Max(ValueHeight, Mathf.Ceil(value.GetPreferredValues(row.Value, textWidth - (valueX - Pad), 0f).y) + 2f);
                 value.rectTransform.sizeDelta = new Vector2(textWidth - (valueX - Pad), h);
                 y += h + 8f;
             }
@@ -240,9 +238,9 @@ namespace CityAdvisor.src.UI
             // The bus bar: buses on the line against the game's optimal number.
             if (model.BarFill.HasValue)
             {
-                TMPro.TextMeshProUGUI barLabel = ServicePanel.Text(root, model.BarLabel, Pad, y, (int)textWidth, 28, LabelSize);
-                barLabel.color = Palette.InkMuted;
-                y += 30f;
+                TMPro.TextMeshProUGUI barLabel = ServicePanel.Text(root, model.BarLabel, Pad, y, (int)textWidth, (int)LabelHeight, LabelSize);
+                barLabel.color = Palette.TextInk(Palette.InkMuted);
+                y += LabelHeight + 2f;
                 Image track = ServicePanel.Box(root, Pad, y, textWidth, 16f, Palette.Track);
                 track.preserveAspect = false;
                 float fill = Mathf.Clamp01(model.BarFill.Value);
@@ -256,9 +254,9 @@ namespace CityAdvisor.src.UI
 
             if (!string.IsNullOrEmpty(note))
             {
-                TMPro.TextMeshProUGUI noteText = ServicePanel.Text(root, "<i>" + note + "</i>", Pad, y, (int)textWidth, 36, 24, wrap: true);
-                noteText.color = Palette.InkAmber;
-                y += 40f;
+                TMPro.TextMeshProUGUI noteText = ServicePanel.Text(root, "<i>" + note + "</i>", Pad, y, (int)textWidth, 40, 26, wrap: true);
+                noteText.color = Palette.TextInk(Palette.InkAmber);
+                y += 44f;
             }
 
             // Buttons: "Go to destination" and "Show route" share a row; "Follow" has its own.
@@ -280,12 +278,16 @@ namespace CityAdvisor.src.UI
 
         private Image Button(string label, float x, float y, float w, bool active, bool enabled, Action click)
         {
-            Color colour = !enabled ? Palette.Grey : active ? Palette.ActiveButton : Palette.ButtonBackground;
-            Image bg = ServicePanel.Box(root, x, y, w, ButtonHeight, colour, enabled ? click : null);
-            bg.preserveAspect = false;
-            TMPro.TextMeshProUGUI text = ServicePanel.Text(bg.transform, "<b>" + label + "</b>", 6f, 0f, (int)w - 12, (int)ButtonHeight, 26,
+            if (enabled)
+            {
+                return ServicePanel.MakeButton(root, label, x, y, w, ButtonHeight, 26, click, active);
+            }
+
+            // Not available (parked or gone vehicle): grey, no click.
+            Image bg = ServicePanel.BorderedBox(root, x, y, w, ButtonHeight, Palette.Grey, Palette.Border);
+            TMPro.TextMeshProUGUI text = ServicePanel.Text(bg.transform, "<b>" + label + "</b>", 4f, 0f, (int)w - 12, (int)ButtonHeight - 4, 26,
                 TMPro.TextAlignmentOptions.Center);
-            text.color = !enabled ? Palette.InkOn(colour) : active ? Palette.InkOnActive : Palette.Ink;
+            text.color = Palette.InkOn(Palette.Grey);
             text.raycastTarget = false;
             return bg;
         }
@@ -302,7 +304,7 @@ namespace CityAdvisor.src.UI
         }
 
         /// <summary>Moves the card with the mouse while the title bar is dragged.</summary>
-        private sealed class CardDrag : MonoBehaviour, IBeginDragHandler, IDragHandler
+        internal sealed class CardDrag : MonoBehaviour, IBeginDragHandler, IDragHandler
         {
             public RectTransform Target;
             public Action Moved;

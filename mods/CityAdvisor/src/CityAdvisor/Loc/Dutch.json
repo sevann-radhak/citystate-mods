@@ -82,7 +82,7 @@
     },
     {
       "key": "cityadvisor.action.showHomes",
-      "text": "Toon huizen ({0})"
+      "text": "Huizen ({0})"
     },
     {
       "key": "cityadvisor.action.goHome",
@@ -94,11 +94,11 @@
     },
     {
       "key": "cityadvisor.action.showBuildings",
-      "text": "Toon gebouwen ({0})"
+      "text": "Gebouwen ({0})"
     },
     {
       "key": "cityadvisor.action.goBuilding",
-      "text": "Ga naar het gebouw"
+      "text": "Naar gebouw"
     },
     {
       "key": "cityadvisor.action.showPlacesTooltip",
@@ -554,7 +554,7 @@
     },
     {
       "key": "cityadvisor.rings.toggle",
-      "text": "Cirkels van 400 m"
+      "text": "Cirkels 400 m"
     },
     {
       "key": "cityadvisor.rings.tooltip",
@@ -958,7 +958,7 @@
     },
     {
       "key": "cityadvisor.card.buses",
-      "text": "{0} van {1} bussen in gebruik"
+      "text": "Bussen: {0} van {1}"
     },
     {
       "key": "cityadvisor.panel.buses",
@@ -1078,7 +1078,7 @@
     },
     {
       "key": "cityadvisor.layer.lowNature",
-      "text": "Huizen met weinig natuur"
+      "text": "Weinig natuur"
     },
     {
       "key": "cityadvisor.status.depotFull",
@@ -1506,11 +1506,11 @@
     },
     {
       "key": "cityadvisor.layer.fleetParked",
-      "text": "Geparkeerd"
+      "text": "Stilstaand"
     },
     {
       "key": "cityadvisor.layer.fleetAllView",
-      "text": "Totaaloverzicht"
+      "text": "Totaal"
     },
     {
       "key": "cityadvisor.fleet.bus",
@@ -1758,7 +1758,7 @@
     },
     {
       "key": "cityadvisor.panel.icons",
-      "text": "Tonen/Verbergen ({0})"
+      "text": "Iconen ({0})"
     },
     {
       "key": "cityadvisor.panel.iconsTooltip",
@@ -1798,7 +1798,7 @@
     },
     {
       "key": "cityadvisor.welcome.skip",
-      "text": "Rondleiding overslaan"
+      "text": "Overslaan"
     },
     {
       "key": "cityadvisor.welcome.done",
@@ -2874,7 +2874,7 @@
     },
     {
       "key": "cityadvisor.focus.cardOff",
-      "text": "Van de kaart halen"
+      "text": "Van kaart halen"
     },
     {
       "key": "cityadvisor.mode.services.badge",
@@ -3562,7 +3562,7 @@
     },
     {
       "key": "cityadvisor.action.showStreets",
-      "text": "Toon straten ({0})"
+      "text": "Straten ({0})"
     },
     {
       "key": "cityadvisor.action.goStop",
@@ -3570,7 +3570,7 @@
     },
     {
       "key": "cityadvisor.action.showHomesStops",
-      "text": "Toon huizen en haltes"
+      "text": "Huizen en haltes"
     },
     {
       "key": "cityadvisor.coach.jobs.none",
@@ -3923,6 +3923,438 @@
     {
       "key": "cityadvisor.city.practices.check",
       "text": "<b>Controleer je keuze.</b> Kom na een wijziging terug naar dit tabblad. Wordt het saldo of de vraag slechter, maak de wijziging dan ongedaan als het kan."
+    },
+    {
+      "key": "cityadvisor.contract.wealth",
+      "text": "opbouw van welvaart"
+    },
+    {
+      "key": "cityadvisor.contract.classes",
+      "text": "vooruitzicht per klasse"
+    },
+    {
+      "key": "cityadvisor.home.title",
+      "text": "Welvaart van deze woning"
+    },
+    {
+      "key": "cityadvisor.home.classLow",
+      "text": "Woning met laag inkomen"
+    },
+    {
+      "key": "cityadvisor.home.classMiddle",
+      "text": "Woning met middeninkomen"
+    },
+    {
+      "key": "cityadvisor.home.classHigh",
+      "text": "Woning met hoog inkomen"
+    },
+    {
+      "key": "cityadvisor.home.nameLow",
+      "text": "laag inkomen"
+    },
+    {
+      "key": "cityadvisor.home.nameMiddle",
+      "text": "middeninkomen"
+    },
+    {
+      "key": "cityadvisor.home.nameHigh",
+      "text": "hoog inkomen"
+    },
+    {
+      "key": "cityadvisor.home.status.toMiddle",
+      "text": "Nog {0} punten om naar middeninkomen te stijgen."
+    },
+    {
+      "key": "cityadvisor.home.status.toHigh",
+      "text": "Nog {0} punten om naar hoog inkomen te stijgen."
+    },
+    {
+      "key": "cityadvisor.home.status.readyMiddle",
+      "text": "De welvaart is genoeg voor middeninkomen."
+    },
+    {
+      "key": "cityadvisor.home.status.readyHigh",
+      "text": "De welvaart is genoeg voor hoog inkomen."
+    },
+    {
+      "key": "cityadvisor.home.status.below",
+      "text": "{0} punten onder het minimum van haar klasse."
+    },
+    {
+      "key": "cityadvisor.home.status.above",
+      "text": "{0} punten boven het minimum van haar klasse."
+    },
+    {
+      "key": "cityadvisor.home.status.zero",
+      "text": "De rijen tellen op tot {0}. Welvaart gaat niet onder 0."
+    },
+    {
+      "key": "cityadvisor.home.status.tooltip",
+      "text": "Welvaart is één voorwaarde om te stijgen. Het spel vraagt ook vraag naar de hogere klasse, die klasse toegestaan in de zone en grond die past."
+    },
+    {
+      "key": "cityadvisor.home.chip.ready",
+      "text": "Klaar"
+    },
+    {
+      "key": "cityadvisor.home.chip.low",
+      "text": "Te laag"
+    },
+    {
+      "key": "cityadvisor.home.row.jobs",
+      "text": "Werk"
+    },
+    {
+      "key": "cityadvisor.home.row.health",
+      "text": "Gezondheid"
+    },
+    {
+      "key": "cityadvisor.home.row.housing",
+      "text": "Wonen"
+    },
+    {
+      "key": "cityadvisor.home.row.taxes",
+      "text": "Belasting"
+    },
+    {
+      "key": "cityadvisor.home.row.commute",
+      "text": "Woon-werkreis"
+    },
+    {
+      "key": "cityadvisor.home.row.canWin",
+      "text": "kan {0} winnen"
+    },
+    {
+      "key": "cityadvisor.home.brake",
+      "text": "Grootste rem"
+    },
+    {
+      "key": "cityadvisor.home.cause.noWorkers",
+      "text": "Niemand in deze woning is in de werkende leeftijd. De rij werk telt 0."
+    },
+    {
+      "key": "cityadvisor.home.fix.noWorkers",
+      "text": "Verhoog de andere rijen: wonen en belasting."
+    },
+    {
+      "key": "cityadvisor.home.cause.unemployed",
+      "text": "{0}% van de werkers heeft geen baan. Elk telt als productiviteit 0. Dit kost {1} punten."
+    },
+    {
+      "key": "cityadvisor.home.fix.unemployed",
+      "text": "Bestem werk dicht bij deze woning, met een goede weg of bus ernaartoe."
+    },
+    {
+      "key": "cityadvisor.home.cause.weakJobs",
+      "text": "De bewoners werken waar de productiviteit {0} van 100 is. Dit kost {1} punten."
+    },
+    {
+      "key": "cityadvisor.home.fix.weakJobs",
+      "text": "Verhoog de productiviteit van die werkplekken: onderwijs, levenskwaliteit en minder vacatures. Beter werk dichtbij helpt ook."
+    },
+    {
+      "key": "cityadvisor.home.cause.health",
+      "text": "De gezondheid van deze woning is {0} van 100. Zorgkosten kosten {1} punten."
+    },
+    {
+      "key": "cityadvisor.home.fix.health",
+      "text": "Zet een goed ziekenhuis in de buurt. Parken, schone lucht en rustige straten verhogen de gezondheid ook."
+    },
+    {
+      "key": "cityadvisor.home.cause.land",
+      "text": "De grond is duur voor deze klasse (betaalbaarheid grond {0} van 100). Dit kost {1} punten."
+    },
+    {
+      "key": "cityadvisor.home.fix.land",
+      "text": "Bestem deze klasse op goedkopere grond, of sta hier een hogere klasse toe. Dure grond past bij hoog inkomen."
+    },
+    {
+      "key": "cityadvisor.home.cause.floors",
+      "text": "Het gebouw heeft {0} verdiepingen. Elke verdieping maakt het duurder. Dit kost {1} punten."
+    },
+    {
+      "key": "cityadvisor.home.fix.floors",
+      "text": "Verlaag de maximale hoogte van de zone voor deze klasse."
+    },
+    {
+      "key": "cityadvisor.home.cause.garage",
+      "text": "Met {0} verdiepingen en weinig parkeerplaats op straatniveau heeft het gebouw een ondergrondse garage nodig. Dit kost {1} punten."
+    },
+    {
+      "key": "cityadvisor.home.fix.garage",
+      "text": "Houd de zone onder 10 verdiepingen, of laat meer parkeerplaats op straatniveau."
+    },
+    {
+      "key": "cityadvisor.home.cause.shape",
+      "text": "De vorm van het gebouw maakt het duur. Dit kost ongeveer {0} punten."
+    },
+    {
+      "key": "cityadvisor.home.fix.shape",
+      "text": "Voor deze klasse is een compact blok goedkoper dan smalle vleugels en binnenplaatsen."
+    },
+    {
+      "key": "cityadvisor.home.cause.livability",
+      "text": "De leefbaarheid is {0} van 100. Dit kost {1} punten."
+    },
+    {
+      "key": "cityadvisor.home.fix.livability",
+      "text": "Geef het perceel vleugels en binnenplaatsen, bomen en decoratie, en minder bewoners voor zijn grootte."
+    },
+    {
+      "key": "cityadvisor.home.cause.housingOther",
+      "text": "Wonen geeft {0} van {1} mogelijke punten."
+    },
+    {
+      "key": "cityadvisor.home.cause.taxes",
+      "text": "Belasting kost {0} punten."
+    },
+    {
+      "key": "cityadvisor.home.cause.taxesPlus",
+      "text": "Belasting geeft {0} punten. Met 0% zou het {1} geven."
+    },
+    {
+      "key": "cityadvisor.home.fix.taxes",
+      "text": "Verlaag de belasting op {0}. Die telt 60%. De belasting van de werkplekken telt 40%."
+    },
+    {
+      "key": "cityadvisor.home.cause.commute",
+      "text": "De gemiddelde reis naar het werk duurt {0} seconden. Boven 400 seconden kost dat punten: hier {1}."
+    },
+    {
+      "key": "cityadvisor.home.fix.commute",
+      "text": "Voeg buslijnen toe, of bestem werk dichter bij deze woning."
+    },
+    {
+      "key": "cityadvisor.home.cause.none",
+      "text": "Geen rij kan meer dan een halve punt winnen."
+    },
+    {
+      "key": "cityadvisor.home.seeClass",
+      "text": "Bekijk haar klasse"
+    },
+    {
+      "key": "cityadvisor.home.formulaChanged",
+      "text": "Het spel heeft zijn formule veranderd. De opbouw blijft verborgen tot de mod is bijgewerkt."
+    },
+    {
+      "key": "cityadvisor.settings.homeCard",
+      "text": "Welvaartskaart"
+    },
+    {
+      "key": "cityadvisor.class.state.stable",
+      "text": "Stabiel"
+    },
+    {
+      "key": "cityadvisor.class.state.falling",
+      "text": "Dalend"
+    },
+    {
+      "key": "cityadvisor.class.state.downgrade",
+      "text": "Risico op daling"
+    },
+    {
+      "key": "cityadvisor.class.state.abandon",
+      "text": "Risico op verlating"
+    },
+    {
+      "key": "cityadvisor.class.outlook",
+      "text": "Vooruitzicht"
+    },
+    {
+      "key": "cityadvisor.class.supported",
+      "text": "Er wonen {0}. Hun welvaart draagt er {1}."
+    },
+    {
+      "key": "cityadvisor.class.toward",
+      "text": "Vraag vandaag: {0}. Die gaat naar {1}, ongeveer {2} per dag."
+    },
+    {
+      "key": "cityadvisor.class.downIn",
+      "text": "Woningen kunnen over ongeveer {0} een klasse dalen."
+    },
+    {
+      "key": "cityadvisor.class.abandonIn",
+      "text": "Woningen kunnen over ongeveer {0} verlaten worden."
+    },
+    {
+      "key": "cityadvisor.class.downNow",
+      "text": "Woningen van deze klasse kunnen nu dalen."
+    },
+    {
+      "key": "cityadvisor.class.abandonNow",
+      "text": "Woningen van deze klasse kunnen nu verlaten worden."
+    },
+    {
+      "key": "cityadvisor.class.days",
+      "text": "{0} dagen"
+    },
+    {
+      "key": "cityadvisor.class.months",
+      "text": "{0} maanden"
+    },
+    {
+      "key": "cityadvisor.class.justified",
+      "text": "Slechts {0}% van deze bewoners verdient genoeg voor deze klasse."
+    },
+    {
+      "key": "cityadvisor.class.firstHeading",
+      "text": "Eerst getroffen"
+    },
+    {
+      "key": "cityadvisor.class.homeRow",
+      "text": "Welvaart {0} · {1} bewoners · {2}"
+    },
+    {
+      "key": "cityadvisor.class.highNote",
+      "text": "Hoog inkomen komt niet van buiten. Het groeit alleen als woningen met middeninkomen welvaart 71 halen."
+    },
+    {
+      "key": "cityadvisor.class.help",
+      "text": "<b>Vooruitzicht per klasse</b>\nElke dag brengt het spel de vraag van een klasse naar wat de welvaart van haar woningen draagt.\nAls de vraag lager is dan min de bewoners van een woning, kan die woning een klasse dalen. 60 lager kan ze verlaten worden.\nMigratie voegt ook laag en middeninkomen toe. Dat telt hier niet: dit is een schatting."
+    },
+    {
+      "key": "cityadvisor.class.fix.low",
+      "text": "Bestem voorlopig geen laag inkomen meer. Is de werkloosheid hoog, bestem dan eerst werk."
+    },
+    {
+      "key": "cityadvisor.class.fix.middle",
+      "text": "Verhoog de welvaart van deze woningen (\"Ga\" toont waarom), of sta laag inkomen toe in hun zones."
+    },
+    {
+      "key": "cityadvisor.class.fix.high",
+      "text": "Verhoog de welvaart van deze woningen (\"Ga\" toont waarom), of sta middeninkomen toe in hun zones."
+    },
+    {
+      "key": "cityadvisor.class.card.titleDown",
+      "text": "{0}: woningen gaan een klasse dalen"
+    },
+    {
+      "key": "cityadvisor.class.card.titleAbandon",
+      "text": "{0}: risico op leegstand"
+    },
+    {
+      "key": "cityadvisor.class.card.cause",
+      "text": "In deze woningen wonen {0}. Hun welvaart draagt er {1}. De vraag daalt ongeveer {2} per dag."
+    },
+    {
+      "key": "cityadvisor.class.card.consequence",
+      "text": "Over ongeveer {0} laat het spel de armste woningen van deze klasse dalen of verlaten."
+    },
+    {
+      "key": "cityadvisor.risk.flood.title",
+      "text": "Overstroomde woningen bijna verlaten: {0}"
+    },
+    {
+      "key": "cityadvisor.risk.flood.cause",
+      "text": "Het spel vindt water op deze percelen. Na 5 controles verlaat het de woning. De ergste staat op {0} van 5."
+    },
+    {
+      "key": "cityadvisor.risk.flood.fix",
+      "text": "Haal het water van deze percelen, of bestem ze voor iets anders."
+    },
+    {
+      "key": "cityadvisor.risk.road.title",
+      "text": "Woningen zonder weg bijna verlaten: {0}"
+    },
+    {
+      "key": "cityadvisor.risk.road.cause",
+      "text": "Deze percelen zijn hun weg kwijt. Na 5 controles verlaat het spel de woning. De ergste staat op {0} van 5."
+    },
+    {
+      "key": "cityadvisor.risk.road.fix",
+      "text": "Sluit deze percelen weer aan op een weg."
+    },
+    {
+      "key": "cityadvisor.risk.route.title",
+      "text": "Woningen zonder route naar werk bijna verlaten: {0}"
+    },
+    {
+      "key": "cityadvisor.risk.route.cause",
+      "text": "De meeste bewoners vinden geen route naar hun werk. Dit is geen lange reis: er is geen weg. De ergste staat op {0} van 5."
+    },
+    {
+      "key": "cityadvisor.risk.route.fix",
+      "text": "Verbind deze straten met de werkgebieden. Zoek naar onderbroken wegen en doodlopende straten."
+    },
+    {
+      "key": "cityadvisor.risk.land.title",
+      "text": "Woningen met te lage grondwaarde bijna verlaten: {0}"
+    },
+    {
+      "key": "cityadvisor.risk.land.cause",
+      "text": "Deze gebouwen hebben meer verdiepingen dan hun grondwaarde draagt. De ergste staat op {0} van 5."
+    },
+    {
+      "key": "cityadvisor.risk.land.fix",
+      "text": "Verhoog de grondwaarde: parken, veiligheid en stoepen met bomen. Of verlaag de hoogte van de zone."
+    },
+    {
+      "key": "cityadvisor.risk.noDown.title",
+      "text": "Woningen met {1} die geen klasse kunnen dalen: {0}"
+    },
+    {
+      "key": "cityadvisor.risk.noDown.cause",
+      "text": "Er zijn te veel woningen met {0}. Deze kunnen niet dalen: hun zone staat {1} niet toe. Blijft de vraag dalen, dan worden ze verlaten."
+    },
+    {
+      "key": "cityadvisor.risk.noDown.causeLow",
+      "text": "Er zijn te veel woningen met laag inkomen. Laag inkomen kan niet dalen. Blijft de vraag dalen, dan worden de armste verlaten."
+    },
+    {
+      "key": "cityadvisor.risk.noDown.fix",
+      "text": "Bestem niet meer van deze klasse. Verhoog de welvaart van deze woningen, of sta de lagere klasse toe in hun zones."
+    },
+    {
+      "key": "cityadvisor.risk.down.title",
+      "text": "Woningen met {1} die een klasse gaan dalen: {0}"
+    },
+    {
+      "key": "cityadvisor.risk.down.cause",
+      "text": "Er zijn te veel woningen met {0}. De armste dalen naar {1}, als de grond past."
+    },
+    {
+      "key": "cityadvisor.risk.down.fix",
+      "text": "Verhoog hun welvaart om ze te houden. \"Ga\" toont waarom elk arm is."
+    },
+    {
+      "key": "cityadvisor.risk.consequence",
+      "text": "Het spel verlaat deze woningen. Hun bewoners verlaten de stad."
+    },
+    {
+      "key": "cityadvisor.risk.counter",
+      "text": "{0} van 5 controles"
+    },
+    {
+      "key": "cityadvisor.risk.banner.soon",
+      "text": "Bijna verlaten: {0}."
+    },
+    {
+      "key": "cityadvisor.risk.banner.down",
+      "text": "Deze woning gaat naar {0}."
+    },
+    {
+      "key": "cityadvisor.risk.banner.noDown",
+      "text": "Deze woning kan geen klasse dalen. Blijft de vraag dalen, dan wordt ze verlaten."
+    },
+    {
+      "key": "cityadvisor.risk.short.flood",
+      "text": "overstroming"
+    },
+    {
+      "key": "cityadvisor.risk.short.road",
+      "text": "geen weg"
+    },
+    {
+      "key": "cityadvisor.risk.short.route",
+      "text": "geen route naar werk"
+    },
+    {
+      "key": "cityadvisor.risk.short.land",
+      "text": "grondwaarde te laag"
+    },
+    {
+      "key": "cityadvisor.risk.short.demand",
+      "text": "lage vraag"
     }
   ]
 }

@@ -82,7 +82,7 @@
     },
     {
       "key": "cityadvisor.action.showHomes",
-      "text": "Pokaż domy ({0})"
+      "text": "Domy ({0})"
     },
     {
       "key": "cityadvisor.action.goHome",
@@ -94,7 +94,7 @@
     },
     {
       "key": "cityadvisor.action.showBuildings",
-      "text": "Pokaż budynki ({0})"
+      "text": "Budynki ({0})"
     },
     {
       "key": "cityadvisor.action.goBuilding",
@@ -138,7 +138,7 @@
     },
     {
       "key": "cityadvisor.card.usage",
-      "text": "wykorzystanie {0}%"
+      "text": "użycie {0}%"
     },
     {
       "key": "cityadvisor.card.network",
@@ -958,7 +958,7 @@
     },
     {
       "key": "cityadvisor.card.buses",
-      "text": "{0} z {1} autobusów w użyciu"
+      "text": "Autobusy: {0} z {1}"
     },
     {
       "key": "cityadvisor.panel.buses",
@@ -970,7 +970,7 @@
     },
     {
       "key": "cityadvisor.card.natureBelow",
-      "text": "{0}% mieszkańców poniżej 50"
+      "text": "{0}% mieszk. poniżej 50"
     },
     {
       "key": "cityadvisor.status.busFleetShort",
@@ -1078,7 +1078,7 @@
     },
     {
       "key": "cityadvisor.layer.lowNature",
-      "text": "Domy z małą naturą"
+      "text": "Mało natury"
     },
     {
       "key": "cityadvisor.status.depotFull",
@@ -1506,11 +1506,11 @@
     },
     {
       "key": "cityadvisor.layer.fleetParked",
-      "text": "Zaparkowane"
+      "text": "Postój"
     },
     {
       "key": "cityadvisor.layer.fleetAllView",
-      "text": "Widok całości"
+      "text": "Całość"
     },
     {
       "key": "cityadvisor.fleet.bus",
@@ -1758,7 +1758,7 @@
     },
     {
       "key": "cityadvisor.panel.icons",
-      "text": "Pokaż/Ukryj ({0})"
+      "text": "Ikony ({0})"
     },
     {
       "key": "cityadvisor.panel.iconsTooltip",
@@ -1798,7 +1798,7 @@
     },
     {
       "key": "cityadvisor.welcome.skip",
-      "text": "Pomiń samouczek"
+      "text": "Pomiń"
     },
     {
       "key": "cityadvisor.welcome.done",
@@ -2430,7 +2430,7 @@
     },
     {
       "key": "cityadvisor.card.atRisk",
-      "text": "{0} budynków zagrożonych"
+      "text": "{0} bud. zagrożonych"
     },
     {
       "key": "cityadvisor.card.atRisk.one",
@@ -3562,7 +3562,7 @@
     },
     {
       "key": "cityadvisor.action.showStreets",
-      "text": "Pokaż ulice ({0})"
+      "text": "Ulice ({0})"
     },
     {
       "key": "cityadvisor.action.goStop",
@@ -3570,7 +3570,7 @@
     },
     {
       "key": "cityadvisor.action.showHomesStops",
-      "text": "Pokaż domy i przystanki"
+      "text": "Domy i przystanki"
     },
     {
       "key": "cityadvisor.coach.jobs.none",
@@ -3923,6 +3923,438 @@
     {
       "key": "cityadvisor.city.practices.check",
       "text": "<b>Sprawdź swój wybór.</b> Po zmianie wróć do tej karty. Jeśli saldo lub popyt się pogorszą, cofnij zmianę, jeśli możesz."
+    },
+    {
+      "key": "cityadvisor.contract.wealth",
+      "text": "rozbicie zamożności"
+    },
+    {
+      "key": "cityadvisor.contract.classes",
+      "text": "prognoza klas"
+    },
+    {
+      "key": "cityadvisor.home.title",
+      "text": "Zamożność tego domu"
+    },
+    {
+      "key": "cityadvisor.home.classLow",
+      "text": "Dom o niskich dochodach"
+    },
+    {
+      "key": "cityadvisor.home.classMiddle",
+      "text": "Dom o średnich dochodach"
+    },
+    {
+      "key": "cityadvisor.home.classHigh",
+      "text": "Dom o wysokich dochodach"
+    },
+    {
+      "key": "cityadvisor.home.nameLow",
+      "text": "niskie dochody"
+    },
+    {
+      "key": "cityadvisor.home.nameMiddle",
+      "text": "średnie dochody"
+    },
+    {
+      "key": "cityadvisor.home.nameHigh",
+      "text": "wysokie dochody"
+    },
+    {
+      "key": "cityadvisor.home.status.toMiddle",
+      "text": "Brakuje {0} pkt do klasy „średnie dochody”."
+    },
+    {
+      "key": "cityadvisor.home.status.toHigh",
+      "text": "Brakuje {0} pkt do klasy „wysokie dochody”."
+    },
+    {
+      "key": "cityadvisor.home.status.readyMiddle",
+      "text": "Zamożność wystarcza na średnie dochody."
+    },
+    {
+      "key": "cityadvisor.home.status.readyHigh",
+      "text": "Zamożność wystarcza na wysokie dochody."
+    },
+    {
+      "key": "cityadvisor.home.status.below",
+      "text": "{0} pkt poniżej minimum swojej klasy."
+    },
+    {
+      "key": "cityadvisor.home.status.above",
+      "text": "{0} pkt powyżej minimum swojej klasy."
+    },
+    {
+      "key": "cityadvisor.home.status.zero",
+      "text": "Wiersze dają razem {0}. Zamożność nie spada poniżej 0."
+    },
+    {
+      "key": "cityadvisor.home.status.tooltip",
+      "text": "Zamożność to jeden warunek awansu. Gra wymaga też popytu na wyższą klasę, zgody na tę klasę w strefie i pasującego terenu."
+    },
+    {
+      "key": "cityadvisor.home.chip.ready",
+      "text": "Gotowy"
+    },
+    {
+      "key": "cityadvisor.home.chip.low",
+      "text": "Za niska"
+    },
+    {
+      "key": "cityadvisor.home.row.jobs",
+      "text": "Praca"
+    },
+    {
+      "key": "cityadvisor.home.row.health",
+      "text": "Zdrowie"
+    },
+    {
+      "key": "cityadvisor.home.row.housing",
+      "text": "Mieszkanie"
+    },
+    {
+      "key": "cityadvisor.home.row.taxes",
+      "text": "Podatki"
+    },
+    {
+      "key": "cityadvisor.home.row.commute",
+      "text": "Dojazd"
+    },
+    {
+      "key": "cityadvisor.home.row.canWin",
+      "text": "maks. +{0}"
+    },
+    {
+      "key": "cityadvisor.home.brake",
+      "text": "Główny hamulec"
+    },
+    {
+      "key": "cityadvisor.home.cause.noWorkers",
+      "text": "Nikt w tym domu nie jest w wieku produkcyjnym. Wiersz pracy liczy 0."
+    },
+    {
+      "key": "cityadvisor.home.fix.noWorkers",
+      "text": "Podnieś pozostałe wiersze: mieszkanie i podatki."
+    },
+    {
+      "key": "cityadvisor.home.cause.unemployed",
+      "text": "{0}% pracowników nie ma pracy. Każdy liczy się jako produktywność 0. To zabiera {1} pkt."
+    },
+    {
+      "key": "cityadvisor.home.fix.unemployed",
+      "text": "Wyznacz miejsca pracy blisko tego domu, z dobrą drogą lub autobusem."
+    },
+    {
+      "key": "cityadvisor.home.cause.weakJobs",
+      "text": "Mieszkańcy pracują tam, gdzie produktywność wynosi {0} na 100. To zabiera {1} pkt."
+    },
+    {
+      "key": "cityadvisor.home.fix.weakJobs",
+      "text": "Podnieś produktywność tych miejsc pracy: wykształcenie, jakość życia i mniej wolnych etatów. Lepsza praca w pobliżu też pomaga."
+    },
+    {
+      "key": "cityadvisor.home.cause.health",
+      "text": "Zdrowie tego domu wynosi {0} na 100. Koszty leczenia zabierają {1} pkt."
+    },
+    {
+      "key": "cityadvisor.home.fix.health",
+      "text": "Postaw dobry szpital w pobliżu. Parki, czyste powietrze i ciche ulice też podnoszą zdrowie."
+    },
+    {
+      "key": "cityadvisor.home.cause.land",
+      "text": "Teren jest drogi dla tej klasy (dostępność terenu {0} na 100). To zabiera {1} pkt."
+    },
+    {
+      "key": "cityadvisor.home.fix.land",
+      "text": "Wyznacz tę klasę na tańszym terenie albo zezwól tu na wyższą klasę. Drogi teren pasuje do wysokich dochodów."
+    },
+    {
+      "key": "cityadvisor.home.cause.floors",
+      "text": "Budynek ma {0} pięter. Każde piętro go podraża. To zabiera {1} pkt."
+    },
+    {
+      "key": "cityadvisor.home.fix.floors",
+      "text": "Obniż maksymalną wysokość strefy dla tej klasy."
+    },
+    {
+      "key": "cityadvisor.home.cause.garage",
+      "text": "Przy {0} piętrach i małym parkingu naziemnym budynek potrzebuje garażu podziemnego. To zabiera {1} pkt."
+    },
+    {
+      "key": "cityadvisor.home.fix.garage",
+      "text": "Trzymaj strefę poniżej 10 pięter albo zostaw więcej parkingu naziemnego."
+    },
+    {
+      "key": "cityadvisor.home.cause.shape",
+      "text": "Kształt budynku go podraża. To zabiera około {0} pkt."
+    },
+    {
+      "key": "cityadvisor.home.fix.shape",
+      "text": "Dla tej klasy zwarty blok jest tańszy niż cienkie skrzydła i dziedzińce."
+    },
+    {
+      "key": "cityadvisor.home.cause.livability",
+      "text": "Komfort mieszkania wynosi {0} na 100. To zabiera {1} pkt."
+    },
+    {
+      "key": "cityadvisor.home.fix.livability",
+      "text": "Daj działce skrzydła i dziedzińce, drzewa i dekoracje oraz mniej mieszkańców na jej rozmiar."
+    },
+    {
+      "key": "cityadvisor.home.cause.housingOther",
+      "text": "Mieszkanie daje {0} z {1} możliwych pkt."
+    },
+    {
+      "key": "cityadvisor.home.cause.taxes",
+      "text": "Podatki zabierają {0} pkt."
+    },
+    {
+      "key": "cityadvisor.home.cause.taxesPlus",
+      "text": "Podatki dają {0} pkt. Przy 0% dałyby {1}."
+    },
+    {
+      "key": "cityadvisor.home.fix.taxes",
+      "text": "Obniż podatek klasy „{0}”. Liczy się w 60%. Podatek miejsc pracy liczy się w 40%."
+    },
+    {
+      "key": "cityadvisor.home.cause.commute",
+      "text": "Średni dojazd trwa {0} sekund. Powyżej 400 sekund zabiera punkty: tutaj {1}."
+    },
+    {
+      "key": "cityadvisor.home.fix.commute",
+      "text": "Dodaj linie autobusowe albo wyznacz miejsca pracy bliżej tego domu."
+    },
+    {
+      "key": "cityadvisor.home.cause.none",
+      "text": "Żaden wiersz nie może zyskać więcej niż pół punktu."
+    },
+    {
+      "key": "cityadvisor.home.seeClass",
+      "text": "Pokaż jego klasę"
+    },
+    {
+      "key": "cityadvisor.home.formulaChanged",
+      "text": "Gra zmieniła swój wzór. Rozbicie jest ukryte do aktualizacji moda."
+    },
+    {
+      "key": "cityadvisor.settings.homeCard",
+      "text": "Karta zamożności"
+    },
+    {
+      "key": "cityadvisor.class.state.stable",
+      "text": "Stabilna"
+    },
+    {
+      "key": "cityadvisor.class.state.falling",
+      "text": "Spada"
+    },
+    {
+      "key": "cityadvisor.class.state.downgrade",
+      "text": "Ryzyko spadku"
+    },
+    {
+      "key": "cityadvisor.class.state.abandon",
+      "text": "Ryzyko opuszczenia"
+    },
+    {
+      "key": "cityadvisor.class.outlook",
+      "text": "Prognoza"
+    },
+    {
+      "key": "cityadvisor.class.supported",
+      "text": "Mieszka tu {0}. Ich zamożność utrzymuje {1}."
+    },
+    {
+      "key": "cityadvisor.class.toward",
+      "text": "Popyt dziś: {0}. Zmierza do {1}, około {2} dziennie."
+    },
+    {
+      "key": "cityadvisor.class.downIn",
+      "text": "Domy mogą spaść o klasę za około {0}."
+    },
+    {
+      "key": "cityadvisor.class.abandonIn",
+      "text": "Domy mogą zostać opuszczone za około {0}."
+    },
+    {
+      "key": "cityadvisor.class.downNow",
+      "text": "Domy tej klasy mogą już spaść."
+    },
+    {
+      "key": "cityadvisor.class.abandonNow",
+      "text": "Domy tej klasy mogą już zostać opuszczone."
+    },
+    {
+      "key": "cityadvisor.class.days",
+      "text": "{0} dni"
+    },
+    {
+      "key": "cityadvisor.class.months",
+      "text": "{0} mies."
+    },
+    {
+      "key": "cityadvisor.class.justified",
+      "text": "Tylko {0}% tych mieszkańców zarabia dość na tę klasę."
+    },
+    {
+      "key": "cityadvisor.class.firstHeading",
+      "text": "Pierwsze do spadku"
+    },
+    {
+      "key": "cityadvisor.class.homeRow",
+      "text": "Zamożność {0} · mieszkańcy: {1} · {2}"
+    },
+    {
+      "key": "cityadvisor.class.highNote",
+      "text": "Wysokie dochody nie przychodzą z zewnątrz. Rosną tylko wtedy, gdy domy o średnich dochodach osiągną zamożność 71."
+    },
+    {
+      "key": "cityadvisor.class.help",
+      "text": "<b>Prognoza klas</b>\nCodziennie gra przesuwa popyt klasy w stronę tego, co utrzymuje zamożność jej domów.\nGdy popyt spadnie poniżej minus liczby mieszkańców domu, ten dom może spaść o klasę. 60 niżej może zostać opuszczony.\nMigracja dodaje też niskie i średnie dochody. Nie jest liczona: to szacunek."
+    },
+    {
+      "key": "cityadvisor.class.fix.low",
+      "text": "Na razie nie wyznaczaj więcej niskich dochodów. Przy wysokim bezrobociu najpierw wyznacz miejsca pracy."
+    },
+    {
+      "key": "cityadvisor.class.fix.middle",
+      "text": "Podnieś zamożność tych domów („Idź” pokazuje dlaczego) albo zezwól na niskie dochody w ich strefach."
+    },
+    {
+      "key": "cityadvisor.class.fix.high",
+      "text": "Podnieś zamożność tych domów („Idź” pokazuje dlaczego) albo zezwól na średnie dochody w ich strefach."
+    },
+    {
+      "key": "cityadvisor.class.card.titleDown",
+      "text": "{0}: domy spadną o klasę"
+    },
+    {
+      "key": "cityadvisor.class.card.titleAbandon",
+      "text": "{0}: ryzyko opuszczenia"
+    },
+    {
+      "key": "cityadvisor.class.card.cause",
+      "text": "W tych domach mieszka {0}. Ich zamożność utrzymuje {1}. Popyt spada o około {2} dziennie."
+    },
+    {
+      "key": "cityadvisor.class.card.consequence",
+      "text": "Za około {0} gra obniży klasę lub opuści najbiedniejsze domy tej klasy."
+    },
+    {
+      "key": "cityadvisor.risk.flood.title",
+      "text": "Zalane domy bliskie opuszczenia: {0}"
+    },
+    {
+      "key": "cityadvisor.risk.flood.cause",
+      "text": "Gra znajduje wodę na tych działkach. Po 5 kontrolach opuszcza dom. Najgorszy ma {0} z 5."
+    },
+    {
+      "key": "cityadvisor.risk.flood.fix",
+      "text": "Usuń wodę z tych działek albo przeznacz je na coś innego."
+    },
+    {
+      "key": "cityadvisor.risk.road.title",
+      "text": "Domy bez dojazdu drogą bliskie opuszczenia: {0}"
+    },
+    {
+      "key": "cityadvisor.risk.road.cause",
+      "text": "Te działki straciły drogę. Po 5 kontrolach gra opuszcza dom. Najgorszy ma {0} z 5."
+    },
+    {
+      "key": "cityadvisor.risk.road.fix",
+      "text": "Połącz te działki ponownie z drogą."
+    },
+    {
+      "key": "cityadvisor.risk.route.title",
+      "text": "Domy bez trasy do pracy bliskie opuszczenia: {0}"
+    },
+    {
+      "key": "cityadvisor.risk.route.cause",
+      "text": "Większość mieszkańców nie znajduje trasy do pracy. To nie długi dojazd: nie ma drogi. Najgorszy ma {0} z 5."
+    },
+    {
+      "key": "cityadvisor.risk.route.fix",
+      "text": "Połącz te ulice ze strefami pracy. Szukaj przerwanych dróg i ślepych uliczek."
+    },
+    {
+      "key": "cityadvisor.risk.land.title",
+      "text": "Domy na zbyt taniej ziemi bliskie opuszczenia: {0}"
+    },
+    {
+      "key": "cityadvisor.risk.land.cause",
+      "text": "Te budynki mają więcej pięter, niż utrzyma wartość ich terenu. Najgorszy ma {0} z 5."
+    },
+    {
+      "key": "cityadvisor.risk.land.fix",
+      "text": "Podnieś wartość terenu: parki, bezpieczeństwo i chodniki z drzewami. Albo obniż wysokość strefy."
+    },
+    {
+      "key": "cityadvisor.risk.noDown.title",
+      "text": "Domy klasy „{1}”, które nie mogą spaść o klasę: {0}"
+    },
+    {
+      "key": "cityadvisor.risk.noDown.cause",
+      "text": "Jest za dużo domów klasy „{0}”. Te nie mogą spaść: ich strefa nie zezwala na „{1}”. Jeśli popyt dalej spada, zostaną opuszczone."
+    },
+    {
+      "key": "cityadvisor.risk.noDown.causeLow",
+      "text": "Jest za dużo domów o niskich dochodach. Niskie dochody nie mogą spaść niżej. Jeśli popyt dalej spada, najbiedniejsze zostaną opuszczone."
+    },
+    {
+      "key": "cityadvisor.risk.noDown.fix",
+      "text": "Nie wyznaczaj więcej tej klasy. Podnieś zamożność tych domów albo zezwól na niższą klasę w ich strefach."
+    },
+    {
+      "key": "cityadvisor.risk.down.title",
+      "text": "Domy klasy „{1}”, które spadną o klasę: {0}"
+    },
+    {
+      "key": "cityadvisor.risk.down.cause",
+      "text": "Jest za dużo domów klasy „{0}”. Najbiedniejsze spadną do klasy „{1}”, jeśli teren pasuje."
+    },
+    {
+      "key": "cityadvisor.risk.down.fix",
+      "text": "Aby je zatrzymać, podnieś ich zamożność. „Idź” pokazuje, dlaczego każdy jest biedny."
+    },
+    {
+      "key": "cityadvisor.risk.consequence",
+      "text": "Gra opuszcza te domy. Ich mieszkańcy opuszczają miasto."
+    },
+    {
+      "key": "cityadvisor.risk.counter",
+      "text": "{0} z 5 kontroli"
+    },
+    {
+      "key": "cityadvisor.risk.banner.soon",
+      "text": "Bliski opuszczenia: {0}."
+    },
+    {
+      "key": "cityadvisor.risk.banner.down",
+      "text": "Ten dom spadnie do klasy „{0}”."
+    },
+    {
+      "key": "cityadvisor.risk.banner.noDown",
+      "text": "Ten dom nie może spaść o klasę. Jeśli popyt dalej spada, zostanie opuszczony."
+    },
+    {
+      "key": "cityadvisor.risk.short.flood",
+      "text": "zalanie"
+    },
+    {
+      "key": "cityadvisor.risk.short.road",
+      "text": "brak drogi"
+    },
+    {
+      "key": "cityadvisor.risk.short.route",
+      "text": "brak trasy do pracy"
+    },
+    {
+      "key": "cityadvisor.risk.short.land",
+      "text": "za niska wartość terenu"
+    },
+    {
+      "key": "cityadvisor.risk.short.demand",
+      "text": "niski popyt"
     }
   ]
 }

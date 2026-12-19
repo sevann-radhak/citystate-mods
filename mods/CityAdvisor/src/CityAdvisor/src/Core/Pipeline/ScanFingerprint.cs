@@ -165,6 +165,24 @@ namespace CityAdvisor.src.Core.Pipeline
                 }
             }
 
+            // P1 to P3: the wealth of the homes and the game's abandon counters.
+            h.Add(city.WealthHomes?.Count ?? -1);
+            if (city.WealthHomes != null)
+            {
+                for (int i = 0; i < city.WealthHomes.Count; i++)
+                {
+                    CityAdvisor.src.Core.Outcomes.HomeWealthInput w = city.WealthHomes[i];
+                    h.Add(w.LotIndex);
+                    h.Add(w.GameWealth, 1);
+                    h.Add(w.Occupants);
+                    h.Add(w.FloodChecks);
+                    h.Add(w.RoadlessPasses);
+                    h.Add(w.NoRoutePasses);
+                    h.Add(w.LowLandValuePasses);
+                    h.Add(((int)w.Class << 2) | (w.InAbandonList ? 1 : 0) | (w.LowerClassAllowed ? 2 : 0));
+                }
+            }
+
             if (city.Crime != null)
             {
                 h.Add(city.Crime.Count);
@@ -323,6 +341,17 @@ namespace CityAdvisor.src.Core.Pipeline
                 AddClass(ref h, e.High);
                 h.Add(e.Schools?.Count ?? 0);
                 h.Add(e.NoUniversityShare, 100);
+            }
+
+            h.Add(overview.WarmingUp);
+            CityAdvisor.src.Core.City.ClassPotentials cp = overview.Classes;
+            if (cp != null)
+            {
+                h.Add(cp.Informal, 0.1);
+                h.Add(cp.Low, 0.1);
+                h.Add(cp.Middle, 0.1);
+                h.Add(cp.High, 0.1);
+                h.Add(cp.Population, 0.1);
             }
 
             CityAdvisor.src.Core.City.DemandSnapshot dm = overview.Demand;

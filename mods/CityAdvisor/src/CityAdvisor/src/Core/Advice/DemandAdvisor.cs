@@ -2,6 +2,7 @@ using CityAdvisor.src.Core.Analysis;
 using CityAdvisor.src.Core.City;
 using CityAdvisor.src.Core.Domain;
 using CityAdvisor.src.Core.Localization;
+using CityAdvisor.src.Core.Outcomes;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -28,7 +29,7 @@ namespace CityAdvisor.src.Core.Advising
             List<DemandLine> risk = lines.Where(l => DemandMath.StateOf(l) == DemandState.Risk).ToList();
             if (risk.Count > 0)
             {
-                result.Add(AbandonCard(demand, risk, city.State.Overview.Finance));
+                result.Add(WithHomes(AbandonCard(demand, risk, city.State.Overview.Finance), city));
             }
 
             List<DemandLine> surplus = lines.Where(l => DemandMath.StateOf(l) != DemandState.Risk && l.Demand <= l.Min / 2f).ToList();
@@ -45,6 +46,15 @@ namespace CityAdvisor.src.Core.Advising
                     TextKeys.ConsequenceDemandMax));
             }
             return result;
+        }
+
+        /// <summary>The homes that the game abandons now for low demand (P3): the list of the card and its places.</summary>
+        private static Advice WithHomes(Advice card, CitySnapshot city)
+        {
+            List<HomeLink> homes = city.State.WealthHomes == null || city.Report?.HomeRisks == null
+                ? new List<HomeLink>()
+                : city.Report.HomeRisks.Where(r => r.Cause == RiskCause.LowDemand).Select(r => new HomeLink(r.Home, null)).ToList();
+            return homes.Count == 0 ? card : card.WithHomes(homes);
         }
 
         /// <summary>The card of the classes that the game can abandon, with one fix line per group at risk.</summary>

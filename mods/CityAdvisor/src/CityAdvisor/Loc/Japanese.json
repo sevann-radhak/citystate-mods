@@ -26,7 +26,7 @@
     },
     {
       "key": "cityadvisor.panel.clearFilter",
-      "text": "フィルターを解除"
+      "text": "絞り込み解除"
     },
     {
       "key": "cityadvisor.panel.showMore",
@@ -142,7 +142,7 @@
     },
     {
       "key": "cityadvisor.card.network",
-      "text": "ネットワーク {0}%"
+      "text": "供給網 {0}%"
     },
     {
       "key": "cityadvisor.card.critical",
@@ -914,7 +914,7 @@
     },
     {
       "key": "cityadvisor.panel.keepFilter",
-      "text": "フィルター保持"
+      "text": "絞り込み保持"
     },
     {
       "key": "cityadvisor.panel.keepFilterTooltip",
@@ -958,7 +958,7 @@
     },
     {
       "key": "cityadvisor.card.buses",
-      "text": "バス {0}/{1} 台が運行中"
+      "text": "バス {0}/{1} 台"
     },
     {
       "key": "cityadvisor.panel.buses",
@@ -1758,7 +1758,7 @@
     },
     {
       "key": "cityadvisor.panel.icons",
-      "text": "表示/非表示 ({0})"
+      "text": "アイコン ({0})"
     },
     {
       "key": "cityadvisor.panel.iconsTooltip",
@@ -3570,7 +3570,7 @@
     },
     {
       "key": "cityadvisor.action.showHomesStops",
-      "text": "住宅と停留所を表示"
+      "text": "住宅と停留所"
     },
     {
       "key": "cityadvisor.coach.jobs.none",
@@ -3923,6 +3923,438 @@
     {
       "key": "cityadvisor.city.practices.check",
       "text": "<b>選択を確かめましょう。</b>変更したら、このタブに戻ります。収支や需要が悪化したら、できれば変更を元に戻します。"
+    },
+    {
+      "key": "cityadvisor.contract.wealth",
+      "text": "富の内訳"
+    },
+    {
+      "key": "cityadvisor.contract.classes",
+      "text": "階層の見通し"
+    },
+    {
+      "key": "cityadvisor.home.title",
+      "text": "この住宅の豊かさ"
+    },
+    {
+      "key": "cityadvisor.home.classLow",
+      "text": "低所得住宅"
+    },
+    {
+      "key": "cityadvisor.home.classMiddle",
+      "text": "中所得住宅"
+    },
+    {
+      "key": "cityadvisor.home.classHigh",
+      "text": "高所得住宅"
+    },
+    {
+      "key": "cityadvisor.home.nameLow",
+      "text": "低所得"
+    },
+    {
+      "key": "cityadvisor.home.nameMiddle",
+      "text": "中所得"
+    },
+    {
+      "key": "cityadvisor.home.nameHigh",
+      "text": "高所得"
+    },
+    {
+      "key": "cityadvisor.home.status.toMiddle",
+      "text": "中所得に上がるまであと{0}ポイント。"
+    },
+    {
+      "key": "cityadvisor.home.status.toHigh",
+      "text": "高所得に上がるまであと{0}ポイント。"
+    },
+    {
+      "key": "cityadvisor.home.status.readyMiddle",
+      "text": "豊かさは中所得に足ります。"
+    },
+    {
+      "key": "cityadvisor.home.status.readyHigh",
+      "text": "豊かさは高所得に足ります。"
+    },
+    {
+      "key": "cityadvisor.home.status.below",
+      "text": "階層の最低値より{0}ポイント低い。"
+    },
+    {
+      "key": "cityadvisor.home.status.above",
+      "text": "階層の最低値より{0}ポイント高い。"
+    },
+    {
+      "key": "cityadvisor.home.status.zero",
+      "text": "各行の合計は{0}です。豊かさは0未満になりません。"
+    },
+    {
+      "key": "cityadvisor.home.status.tooltip",
+      "text": "豊かさは昇格の条件の一つです。上の階層の需要、その階層がゾーンで許可されていること、合う土地も必要です。"
+    },
+    {
+      "key": "cityadvisor.home.chip.ready",
+      "text": "準備完了"
+    },
+    {
+      "key": "cityadvisor.home.chip.low",
+      "text": "低すぎ"
+    },
+    {
+      "key": "cityadvisor.home.row.jobs",
+      "text": "仕事"
+    },
+    {
+      "key": "cityadvisor.home.row.health",
+      "text": "健康"
+    },
+    {
+      "key": "cityadvisor.home.row.housing",
+      "text": "住宅"
+    },
+    {
+      "key": "cityadvisor.home.row.taxes",
+      "text": "税金"
+    },
+    {
+      "key": "cityadvisor.home.row.commute",
+      "text": "通勤"
+    },
+    {
+      "key": "cityadvisor.home.row.canWin",
+      "text": "最大{0}上がる"
+    },
+    {
+      "key": "cityadvisor.home.brake",
+      "text": "主なブレーキ"
+    },
+    {
+      "key": "cityadvisor.home.cause.noWorkers",
+      "text": "この住宅には働ける年齢の人がいません。仕事の行は0です。"
+    },
+    {
+      "key": "cityadvisor.home.fix.noWorkers",
+      "text": "他の行を上げてください: 住宅と税金。"
+    },
+    {
+      "key": "cityadvisor.home.cause.unemployed",
+      "text": "労働者の{0}%に仕事がありません。それぞれ生産性0として数えます。これで{1}ポイント下がります。"
+    },
+    {
+      "key": "cityadvisor.home.fix.unemployed",
+      "text": "この住宅の近くに仕事のゾーンを作り、良い道路かバスでつないでください。"
+    },
+    {
+      "key": "cityadvisor.home.cause.weakJobs",
+      "text": "住民は生産性{0}/100の職場で働いています。これで{1}ポイント下がります。"
+    },
+    {
+      "key": "cityadvisor.home.fix.weakJobs",
+      "text": "その職場の生産性を上げてください: 教育、生活の質、空きポストを減らす。近くのより良い仕事も役立ちます。"
+    },
+    {
+      "key": "cityadvisor.home.cause.health",
+      "text": "この住宅の健康は{0}/100です。医療費で{1}ポイント下がります。"
+    },
+    {
+      "key": "cityadvisor.home.fix.health",
+      "text": "近くに良い病院を置いてください。公園、きれいな空気、静かな通りも健康を上げます。"
+    },
+    {
+      "key": "cityadvisor.home.cause.land",
+      "text": "この階層には土地が高価です(土地の手頃さ {0}/100)。これで{1}ポイント下がります。"
+    },
+    {
+      "key": "cityadvisor.home.fix.land",
+      "text": "この階層はより安い土地にゾーン指定するか、ここで上の階層を許可してください。高い土地は高所得に向いています。"
+    },
+    {
+      "key": "cityadvisor.home.cause.floors",
+      "text": "建物は{0}階建てです。階が増えるほど高くなります。これで{1}ポイント下がります。"
+    },
+    {
+      "key": "cityadvisor.home.fix.floors",
+      "text": "この階層のゾーンの最大高さを下げてください。"
+    },
+    {
+      "key": "cityadvisor.home.cause.garage",
+      "text": "{0}階建てで地上駐車場が少ないため、地下駐車場が必要です。これで{1}ポイント下がります。"
+    },
+    {
+      "key": "cityadvisor.home.fix.garage",
+      "text": "ゾーンを10階未満に保つか、地上駐車場を増やしてください。"
+    },
+    {
+      "key": "cityadvisor.home.cause.shape",
+      "text": "建物の形が高くつきます。これで約{0}ポイント下がります。"
+    },
+    {
+      "key": "cityadvisor.home.fix.shape",
+      "text": "この階層には、細い翼や中庭よりコンパクトな建物が安くなります。"
+    },
+    {
+      "key": "cityadvisor.home.cause.livability",
+      "text": "居住性は{0}/100です。これで{1}ポイント下がります。"
+    },
+    {
+      "key": "cityadvisor.home.fix.livability",
+      "text": "区画に翼と中庭、木と装飾を与え、広さに対して住民を減らしてください。"
+    },
+    {
+      "key": "cityadvisor.home.cause.housingOther",
+      "text": "住宅は可能な{1}ポイントのうち{0}を与えています。"
+    },
+    {
+      "key": "cityadvisor.home.cause.taxes",
+      "text": "税金で{0}ポイント下がります。"
+    },
+    {
+      "key": "cityadvisor.home.cause.taxesPlus",
+      "text": "税金は{0}ポイントを与えています。0%なら{1}になります。"
+    },
+    {
+      "key": "cityadvisor.home.fix.taxes",
+      "text": "{0}の税金を下げてください。60%の重みです。職場の税金は40%の重みです。"
+    },
+    {
+      "key": "cityadvisor.home.cause.commute",
+      "text": "平均通勤時間は{0}秒です。400秒を超えるとポイントが下がります: ここでは{1}。"
+    },
+    {
+      "key": "cityadvisor.home.fix.commute",
+      "text": "バス路線を追加するか、この住宅の近くに仕事のゾーンを作ってください。"
+    },
+    {
+      "key": "cityadvisor.home.cause.none",
+      "text": "0.5ポイント以上上がる行はありません。"
+    },
+    {
+      "key": "cityadvisor.home.seeClass",
+      "text": "階層を見る"
+    },
+    {
+      "key": "cityadvisor.home.formulaChanged",
+      "text": "ゲームの計算式が変わりました。MODが更新されるまで内訳は表示されません。"
+    },
+    {
+      "key": "cityadvisor.settings.homeCard",
+      "text": "住宅の豊かさカード"
+    },
+    {
+      "key": "cityadvisor.class.state.stable",
+      "text": "安定"
+    },
+    {
+      "key": "cityadvisor.class.state.falling",
+      "text": "減少中"
+    },
+    {
+      "key": "cityadvisor.class.state.downgrade",
+      "text": "降格の危険"
+    },
+    {
+      "key": "cityadvisor.class.state.abandon",
+      "text": "放棄の危険"
+    },
+    {
+      "key": "cityadvisor.class.outlook",
+      "text": "見通し"
+    },
+    {
+      "key": "cityadvisor.class.supported",
+      "text": "{0}人が住んでいます。その豊かさが支えるのは{1}人です。"
+    },
+    {
+      "key": "cityadvisor.class.toward",
+      "text": "今日の需要: {0}。{1}に向かっています(1日約{2})。"
+    },
+    {
+      "key": "cityadvisor.class.downIn",
+      "text": "約{0}で住宅が階層を下げる可能性があります。"
+    },
+    {
+      "key": "cityadvisor.class.abandonIn",
+      "text": "約{0}で住宅が放棄される可能性があります。"
+    },
+    {
+      "key": "cityadvisor.class.downNow",
+      "text": "この階層の住宅はもう降格する可能性があります。"
+    },
+    {
+      "key": "cityadvisor.class.abandonNow",
+      "text": "この階層の住宅はもう放棄される可能性があります。"
+    },
+    {
+      "key": "cityadvisor.class.days",
+      "text": "{0}日"
+    },
+    {
+      "key": "cityadvisor.class.months",
+      "text": "{0}か月"
+    },
+    {
+      "key": "cityadvisor.class.justified",
+      "text": "この階層に足る収入があるのは住民の{0}%だけです。"
+    },
+    {
+      "key": "cityadvisor.class.firstHeading",
+      "text": "最初に落ちる住宅"
+    },
+    {
+      "key": "cityadvisor.class.homeRow",
+      "text": "豊かさ {0} · 住民 {1} · {2}"
+    },
+    {
+      "key": "cityadvisor.class.highNote",
+      "text": "高所得は外から来ません。中所得住宅が豊かさ71に達したときだけ増えます。"
+    },
+    {
+      "key": "cityadvisor.class.help",
+      "text": "<b>階層の見通し</b>\n毎日、ゲームは階層の需要を、その住宅の豊かさが支える人数へ近づけます。\n需要が住宅の住民数のマイナスを下回ると、その住宅は階層を下げることがあります。さらに60下がると放棄されることがあります。\n移住も低所得と中所得を増やします。ここでは数えません: これは推定です。"
+    },
+    {
+      "key": "cityadvisor.class.fix.low",
+      "text": "今は低所得をこれ以上ゾーン指定しないでください。失業率が高ければ、先に仕事のゾーンを作ってください。"
+    },
+    {
+      "key": "cityadvisor.class.fix.middle",
+      "text": "これらの住宅の豊かさを上げてください(「移動」で理由がわかります)。またはそのゾーンで低所得を許可してください。"
+    },
+    {
+      "key": "cityadvisor.class.fix.high",
+      "text": "これらの住宅の豊かさを上げてください(「移動」で理由がわかります)。またはそのゾーンで中所得を許可してください。"
+    },
+    {
+      "key": "cityadvisor.class.card.titleDown",
+      "text": "{0}: 住宅が階層を下げます"
+    },
+    {
+      "key": "cityadvisor.class.card.titleAbandon",
+      "text": "{0}: 放棄の危険"
+    },
+    {
+      "key": "cityadvisor.class.card.cause",
+      "text": "これらの住宅に{0}人が住んでいます。その豊かさが支えるのは{1}人です。需要は1日約{2}下がっています。"
+    },
+    {
+      "key": "cityadvisor.class.card.consequence",
+      "text": "約{0}後、ゲームはこの階層の最も貧しい住宅を降格または放棄します。"
+    },
+    {
+      "key": "cityadvisor.risk.flood.title",
+      "text": "まもなく放棄される浸水住宅: {0}"
+    },
+    {
+      "key": "cityadvisor.risk.flood.cause",
+      "text": "ゲームはこれらの区画で水を検出しています。5回の確認で住宅は放棄されます。最悪は5回中{0}回です。"
+    },
+    {
+      "key": "cityadvisor.risk.flood.fix",
+      "text": "これらの区画から水を取り除くか、別の用途にゾーン指定してください。"
+    },
+    {
+      "key": "cityadvisor.risk.road.title",
+      "text": "まもなく放棄される道路のない住宅: {0}"
+    },
+    {
+      "key": "cityadvisor.risk.road.cause",
+      "text": "これらの区画は道路を失いました。5回の確認でゲームは住宅を放棄します。最悪は5回中{0}回です。"
+    },
+    {
+      "key": "cityadvisor.risk.road.fix",
+      "text": "これらの区画を再び道路につないでください。"
+    },
+    {
+      "key": "cityadvisor.risk.route.title",
+      "text": "まもなく放棄される職場への経路がない住宅: {0}"
+    },
+    {
+      "key": "cityadvisor.risk.route.cause",
+      "text": "ほとんどの住民が職場への経路を見つけられません。長い通勤ではなく、道がありません。最悪は5回中{0}回です。"
+    },
+    {
+      "key": "cityadvisor.risk.route.fix",
+      "text": "これらの通りを仕事のエリアにつないでください。途切れた道路や行き止まりを探してください。"
+    },
+    {
+      "key": "cityadvisor.risk.land.title",
+      "text": "まもなく放棄される地価が低すぎる住宅: {0}"
+    },
+    {
+      "key": "cityadvisor.risk.land.cause",
+      "text": "これらの建物は地価が支えるより多くの階があります。最悪は5回中{0}回です。"
+    },
+    {
+      "key": "cityadvisor.risk.land.fix",
+      "text": "地価を上げてください: 公園、治安、木のある歩道。またはゾーンの高さを下げてください。"
+    },
+    {
+      "key": "cityadvisor.risk.noDown.title",
+      "text": "降格できない{1}住宅: {0}"
+    },
+    {
+      "key": "cityadvisor.risk.noDown.cause",
+      "text": "{0}の住宅が多すぎます。これらは降格できません: ゾーンが{1}を許可していません。需要が下がり続けると放棄されます。"
+    },
+    {
+      "key": "cityadvisor.risk.noDown.causeLow",
+      "text": "低所得住宅が多すぎます。低所得はこれ以上下がれません。需要が下がり続けると、最も貧しい住宅が放棄されます。"
+    },
+    {
+      "key": "cityadvisor.risk.noDown.fix",
+      "text": "この階層をこれ以上ゾーン指定しないでください。これらの住宅の豊かさを上げるか、そのゾーンで下の階層を許可してください。"
+    },
+    {
+      "key": "cityadvisor.risk.down.title",
+      "text": "降格する{1}住宅: {0}"
+    },
+    {
+      "key": "cityadvisor.risk.down.cause",
+      "text": "{0}の住宅が多すぎます。土地が合えば、最も貧しい住宅が{1}に下がります。"
+    },
+    {
+      "key": "cityadvisor.risk.down.fix",
+      "text": "残すには豊かさを上げてください。「移動」でそれぞれが貧しい理由がわかります。"
+    },
+    {
+      "key": "cityadvisor.risk.consequence",
+      "text": "ゲームはこれらの住宅を放棄します。住民は街を去ります。"
+    },
+    {
+      "key": "cityadvisor.risk.counter",
+      "text": "5回中{0}回の確認"
+    },
+    {
+      "key": "cityadvisor.risk.banner.soon",
+      "text": "まもなく放棄: {0}。"
+    },
+    {
+      "key": "cityadvisor.risk.banner.down",
+      "text": "この住宅は{0}に下がります。"
+    },
+    {
+      "key": "cityadvisor.risk.banner.noDown",
+      "text": "この住宅は降格できません。需要が下がり続けると放棄されます。"
+    },
+    {
+      "key": "cityadvisor.risk.short.flood",
+      "text": "浸水"
+    },
+    {
+      "key": "cityadvisor.risk.short.road",
+      "text": "道路なし"
+    },
+    {
+      "key": "cityadvisor.risk.short.route",
+      "text": "職場への経路なし"
+    },
+    {
+      "key": "cityadvisor.risk.short.land",
+      "text": "地価が低すぎる"
+    },
+    {
+      "key": "cityadvisor.risk.short.demand",
+      "text": "需要不足"
     }
   ]
 }

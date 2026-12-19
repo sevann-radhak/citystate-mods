@@ -78,7 +78,7 @@
     },
     {
       "key": "cityadvisor.action.showHomes",
-      "text": "Ver viviendas ({0})"
+      "text": "Viviendas ({0})"
     },
     {
       "key": "cityadvisor.action.goHome",
@@ -90,7 +90,7 @@
     },
     {
       "key": "cityadvisor.action.showBuildings",
-      "text": "Ver edificios ({0})"
+      "text": "Edificios ({0})"
     },
     {
       "key": "cityadvisor.action.goBuilding",
@@ -550,7 +550,7 @@
     },
     {
       "key": "cityadvisor.rings.toggle",
-      "text": "Anillos de 400 m"
+      "text": "Anillos 400 m"
     },
     {
       "key": "cityadvisor.rings.tooltip",
@@ -954,7 +954,7 @@
     },
     {
       "key": "cityadvisor.card.buses",
-      "text": "{0} de {1} buses en uso"
+      "text": "Buses: {0} de {1}"
     },
     {
       "key": "cityadvisor.panel.buses",
@@ -1074,7 +1074,7 @@
     },
     {
       "key": "cityadvisor.layer.lowNature",
-      "text": "Viviendas con poca naturaleza"
+      "text": "Poca naturaleza"
     },
     {
       "key": "cityadvisor.status.depotFull",
@@ -1502,11 +1502,11 @@
     },
     {
       "key": "cityadvisor.layer.fleetParked",
-      "text": "Estacionados"
+      "text": "Aparcados"
     },
     {
       "key": "cityadvisor.layer.fleetAllView",
-      "text": "En vista total"
+      "text": "Total"
     },
     {
       "key": "cityadvisor.fleet.bus",
@@ -1754,7 +1754,7 @@
     },
     {
       "key": "cityadvisor.panel.icons",
-      "text": "Ver/Ocultar ({0})"
+      "text": "Iconos ({0})"
     },
     {
       "key": "cityadvisor.panel.iconsTooltip",
@@ -3566,7 +3566,7 @@
     },
     {
       "key": "cityadvisor.action.showHomesStops",
-      "text": "Ver viviendas y paradas"
+      "text": "Viviendas y paradas"
     },
     {
       "key": "cityadvisor.coach.jobs.none",
@@ -3919,6 +3919,438 @@
     {
       "key": "cityadvisor.city.practices.check",
       "text": "<b>Revisa tu decisión.</b> Después de un cambio, vuelve a esta pestaña. Si el balance o la demanda empeoran, deshaz el cambio si puedes."
+    },
+    {
+      "key": "cityadvisor.contract.wealth",
+      "text": "desglose de riqueza"
+    },
+    {
+      "key": "cityadvisor.contract.classes",
+      "text": "previsión de clases"
+    },
+    {
+      "key": "cityadvisor.home.title",
+      "text": "Riqueza de esta vivienda"
+    },
+    {
+      "key": "cityadvisor.home.classLow",
+      "text": "Vivienda de renta baja"
+    },
+    {
+      "key": "cityadvisor.home.classMiddle",
+      "text": "Vivienda de renta media"
+    },
+    {
+      "key": "cityadvisor.home.classHigh",
+      "text": "Vivienda de renta alta"
+    },
+    {
+      "key": "cityadvisor.home.nameLow",
+      "text": "renta baja"
+    },
+    {
+      "key": "cityadvisor.home.nameMiddle",
+      "text": "renta media"
+    },
+    {
+      "key": "cityadvisor.home.nameHigh",
+      "text": "renta alta"
+    },
+    {
+      "key": "cityadvisor.home.status.toMiddle",
+      "text": "Faltan {0} puntos para subir a renta media."
+    },
+    {
+      "key": "cityadvisor.home.status.toHigh",
+      "text": "Faltan {0} puntos para subir a renta alta."
+    },
+    {
+      "key": "cityadvisor.home.status.readyMiddle",
+      "text": "La riqueza basta para renta media."
+    },
+    {
+      "key": "cityadvisor.home.status.readyHigh",
+      "text": "La riqueza basta para renta alta."
+    },
+    {
+      "key": "cityadvisor.home.status.below",
+      "text": "{0} puntos por debajo del mínimo de su clase."
+    },
+    {
+      "key": "cityadvisor.home.status.above",
+      "text": "{0} puntos por encima del mínimo de su clase."
+    },
+    {
+      "key": "cityadvisor.home.status.zero",
+      "text": "Las filas suman {0}. La riqueza no baja de 0."
+    },
+    {
+      "key": "cityadvisor.home.status.tooltip",
+      "text": "La riqueza es una condición para subir. El juego también pide demanda de la clase superior, esa clase permitida en la zona y un terreno que encaje."
+    },
+    {
+      "key": "cityadvisor.home.chip.ready",
+      "text": "Lista"
+    },
+    {
+      "key": "cityadvisor.home.chip.low",
+      "text": "Muy baja"
+    },
+    {
+      "key": "cityadvisor.home.row.jobs",
+      "text": "Empleo"
+    },
+    {
+      "key": "cityadvisor.home.row.health",
+      "text": "Salud"
+    },
+    {
+      "key": "cityadvisor.home.row.housing",
+      "text": "Vivienda"
+    },
+    {
+      "key": "cityadvisor.home.row.taxes",
+      "text": "Impuestos"
+    },
+    {
+      "key": "cityadvisor.home.row.commute",
+      "text": "Trayecto"
+    },
+    {
+      "key": "cityadvisor.home.row.canWin",
+      "text": "hasta +{0}"
+    },
+    {
+      "key": "cityadvisor.home.brake",
+      "text": "Freno principal"
+    },
+    {
+      "key": "cityadvisor.home.cause.noWorkers",
+      "text": "Nadie en esta vivienda está en edad de trabajar. La fila de empleo cuenta 0."
+    },
+    {
+      "key": "cityadvisor.home.fix.noWorkers",
+      "text": "Sube las otras filas: vivienda e impuestos."
+    },
+    {
+      "key": "cityadvisor.home.cause.unemployed",
+      "text": "El {0}% de los trabajadores no tiene puesto. Cada uno cuenta como productividad 0. Esto quita {1} puntos."
+    },
+    {
+      "key": "cityadvisor.home.fix.unemployed",
+      "text": "Zonifica puestos cerca de esta vivienda, con buena calle o bus hasta ellos."
+    },
+    {
+      "key": "cityadvisor.home.cause.weakJobs",
+      "text": "Los residentes trabajan donde la productividad es {0} de 100. Esto quita {1} puntos."
+    },
+    {
+      "key": "cityadvisor.home.fix.weakJobs",
+      "text": "Sube la productividad de esos lugares de trabajo: educación, calidad de vida y menos puestos vacantes. Puestos mejores cerca también ayudan."
+    },
+    {
+      "key": "cityadvisor.home.cause.health",
+      "text": "La salud de esta vivienda es {0} de 100. El coste sanitario quita {1} puntos."
+    },
+    {
+      "key": "cityadvisor.home.fix.health",
+      "text": "Pon un buen hospital cerca. Los parques, el aire limpio y las calles tranquilas también suben la salud."
+    },
+    {
+      "key": "cityadvisor.home.cause.land",
+      "text": "El terreno es caro para esta clase (asequibilidad del terreno {0} de 100). Esto quita {1} puntos."
+    },
+    {
+      "key": "cityadvisor.home.fix.land",
+      "text": "Zonifica esta clase en terreno más barato, o permite aquí una clase superior. El terreno caro conviene a la renta alta."
+    },
+    {
+      "key": "cityadvisor.home.cause.floors",
+      "text": "El edificio tiene {0} plantas. Cada planta lo encarece. Esto quita {1} puntos."
+    },
+    {
+      "key": "cityadvisor.home.fix.floors",
+      "text": "Baja la altura máxima de la zona para esta clase."
+    },
+    {
+      "key": "cityadvisor.home.cause.garage",
+      "text": "Con {0} plantas y poco aparcamiento en superficie, el edificio necesita garaje subterráneo. Esto quita {1} puntos."
+    },
+    {
+      "key": "cityadvisor.home.fix.garage",
+      "text": "Deja la zona por debajo de 10 plantas, o deja más aparcamiento en superficie."
+    },
+    {
+      "key": "cityadvisor.home.cause.shape",
+      "text": "La forma del edificio lo encarece. Esto quita unos {0} puntos."
+    },
+    {
+      "key": "cityadvisor.home.fix.shape",
+      "text": "Para esta clase, un bloque compacto es más barato que alas finas y patios."
+    },
+    {
+      "key": "cityadvisor.home.cause.livability",
+      "text": "La habitabilidad es {0} de 100. Esto quita {1} puntos."
+    },
+    {
+      "key": "cityadvisor.home.fix.livability",
+      "text": "Da a la parcela alas y patios, árboles y decoración, y menos residentes para su tamaño."
+    },
+    {
+      "key": "cityadvisor.home.cause.housingOther",
+      "text": "La vivienda da {0} de {1} puntos posibles."
+    },
+    {
+      "key": "cityadvisor.home.cause.taxes",
+      "text": "Los impuestos quitan {0} puntos."
+    },
+    {
+      "key": "cityadvisor.home.cause.taxesPlus",
+      "text": "Los impuestos dan {0} puntos. Con 0% darían {1}."
+    },
+    {
+      "key": "cityadvisor.home.fix.taxes",
+      "text": "Baja el impuesto de {0}. Cuenta un 60%. El impuesto de los lugares de trabajo cuenta un 40%."
+    },
+    {
+      "key": "cityadvisor.home.cause.commute",
+      "text": "El trayecto medio es de {0} segundos. Por encima de 400 segundos quita puntos: aquí {1}."
+    },
+    {
+      "key": "cityadvisor.home.fix.commute",
+      "text": "Añade líneas de bus, o zonifica puestos más cerca de esta vivienda."
+    },
+    {
+      "key": "cityadvisor.home.cause.none",
+      "text": "Ninguna fila puede ganar más de medio punto."
+    },
+    {
+      "key": "cityadvisor.home.seeClass",
+      "text": "Ver su clase"
+    },
+    {
+      "key": "cityadvisor.home.formulaChanged",
+      "text": "El juego cambió su fórmula. El desglose queda oculto hasta que se actualice el mod."
+    },
+    {
+      "key": "cityadvisor.settings.homeCard",
+      "text": "Tarjeta de riqueza"
+    },
+    {
+      "key": "cityadvisor.class.state.stable",
+      "text": "Estable"
+    },
+    {
+      "key": "cityadvisor.class.state.falling",
+      "text": "En descenso"
+    },
+    {
+      "key": "cityadvisor.class.state.downgrade",
+      "text": "Riesgo de bajar"
+    },
+    {
+      "key": "cityadvisor.class.state.abandon",
+      "text": "Riesgo de abandono"
+    },
+    {
+      "key": "cityadvisor.class.outlook",
+      "text": "Previsión"
+    },
+    {
+      "key": "cityadvisor.class.supported",
+      "text": "Viven {0}. Su riqueza sostiene a {1}."
+    },
+    {
+      "key": "cityadvisor.class.toward",
+      "text": "Demanda hoy: {0}. Va hacia {1}, unos {2} al día."
+    },
+    {
+      "key": "cityadvisor.class.downIn",
+      "text": "Las viviendas pueden bajar de clase en unos {0}."
+    },
+    {
+      "key": "cityadvisor.class.abandonIn",
+      "text": "Las viviendas pueden abandonarse en unos {0}."
+    },
+    {
+      "key": "cityadvisor.class.downNow",
+      "text": "Las viviendas de esta clase ya pueden bajar."
+    },
+    {
+      "key": "cityadvisor.class.abandonNow",
+      "text": "Las viviendas de esta clase ya pueden abandonarse."
+    },
+    {
+      "key": "cityadvisor.class.days",
+      "text": "{0} días"
+    },
+    {
+      "key": "cityadvisor.class.months",
+      "text": "{0} meses"
+    },
+    {
+      "key": "cityadvisor.class.justified",
+      "text": "Solo el {0}% de estos residentes gana lo suficiente para esta clase."
+    },
+    {
+      "key": "cityadvisor.class.firstHeading",
+      "text": "Primero caen"
+    },
+    {
+      "key": "cityadvisor.class.homeRow",
+      "text": "Riqueza {0} · {1} residentes · {2}"
+    },
+    {
+      "key": "cityadvisor.class.highNote",
+      "text": "La renta alta no llega de fuera. Solo crece cuando viviendas de renta media llegan a riqueza 71."
+    },
+    {
+      "key": "cityadvisor.class.help",
+      "text": "<b>Previsión de clase</b>\nCada día el juego mueve la demanda de una clase hacia lo que sostiene la riqueza de sus viviendas.\nCuando la demanda baja de menos los residentes de una vivienda, esa vivienda puede bajar de clase. 60 más abajo, puede abandonarse.\nLa migración también suma renta baja y media. No se cuenta: es una estimación."
+    },
+    {
+      "key": "cityadvisor.class.fix.low",
+      "text": "No zonifiques más renta baja por ahora. Si el desempleo es alto, zonifica puestos primero."
+    },
+    {
+      "key": "cityadvisor.class.fix.middle",
+      "text": "Sube la riqueza de estas viviendas (Ir muestra por qué), o permite renta baja en sus zonas."
+    },
+    {
+      "key": "cityadvisor.class.fix.high",
+      "text": "Sube la riqueza de estas viviendas (Ir muestra por qué), o permite renta media en sus zonas."
+    },
+    {
+      "key": "cityadvisor.class.card.titleDown",
+      "text": "{0}: viviendas van a bajar de clase"
+    },
+    {
+      "key": "cityadvisor.class.card.titleAbandon",
+      "text": "{0}: riesgo de abandono"
+    },
+    {
+      "key": "cityadvisor.class.card.cause",
+      "text": "Viven {0} en estas viviendas. Su riqueza sostiene a {1}. La demanda baja unos {2} al día."
+    },
+    {
+      "key": "cityadvisor.class.card.consequence",
+      "text": "En unos {0}, el juego baja de clase o abandona las viviendas más pobres de esta clase."
+    },
+    {
+      "key": "cityadvisor.risk.flood.title",
+      "text": "Viviendas inundadas a punto de abandonarse: {0}"
+    },
+    {
+      "key": "cityadvisor.risk.flood.cause",
+      "text": "El juego encuentra agua en estas parcelas. Tras 5 comprobaciones abandona la vivienda. La peor lleva {0} de 5."
+    },
+    {
+      "key": "cityadvisor.risk.flood.fix",
+      "text": "Quita el agua de estas parcelas, o zonifícalas para otro uso."
+    },
+    {
+      "key": "cityadvisor.risk.road.title",
+      "text": "Viviendas sin calle a punto de abandonarse: {0}"
+    },
+    {
+      "key": "cityadvisor.risk.road.cause",
+      "text": "Estas parcelas perdieron su calle. Tras 5 comprobaciones el juego abandona la vivienda. La peor lleva {0} de 5."
+    },
+    {
+      "key": "cityadvisor.risk.road.fix",
+      "text": "Vuelve a conectar estas parcelas a una calle."
+    },
+    {
+      "key": "cityadvisor.risk.route.title",
+      "text": "Viviendas sin ruta a los puestos a punto de abandonarse: {0}"
+    },
+    {
+      "key": "cityadvisor.risk.route.cause",
+      "text": "La mayoría de los residentes no encuentra ruta al trabajo. No es un trayecto largo: no hay camino. La peor lleva {0} de 5."
+    },
+    {
+      "key": "cityadvisor.risk.route.fix",
+      "text": "Conecta estas calles con las zonas de puestos. Busca calles cortadas y sin salida."
+    },
+    {
+      "key": "cityadvisor.risk.land.title",
+      "text": "Viviendas en terreno de poco valor por abandonarse: {0}"
+    },
+    {
+      "key": "cityadvisor.risk.land.cause",
+      "text": "Estos edificios tienen más plantas de las que su valor del terreno sostiene. La peor lleva {0} de 5."
+    },
+    {
+      "key": "cityadvisor.risk.land.fix",
+      "text": "Sube el valor del terreno: parques, seguridad y aceras con árboles. O baja la altura de la zona."
+    },
+    {
+      "key": "cityadvisor.risk.noDown.title",
+      "text": "Viviendas de {1} que no pueden bajar de clase: {0}"
+    },
+    {
+      "key": "cityadvisor.risk.noDown.cause",
+      "text": "Hay demasiadas viviendas de {0}. Estas no pueden bajar: su zona no permite {1}. Si la demanda sigue bajando, se abandonan."
+    },
+    {
+      "key": "cityadvisor.risk.noDown.causeLow",
+      "text": "Hay demasiadas viviendas de renta baja. La renta baja no puede bajar. Si la demanda sigue bajando, se abandonan las más pobres."
+    },
+    {
+      "key": "cityadvisor.risk.noDown.fix",
+      "text": "No zonifiques más de esta clase. Sube la riqueza de estas viviendas, o permite la clase inferior en sus zonas."
+    },
+    {
+      "key": "cityadvisor.risk.down.title",
+      "text": "Viviendas de {1} que van a bajar de clase: {0}"
+    },
+    {
+      "key": "cityadvisor.risk.down.cause",
+      "text": "Hay demasiadas viviendas de {0}. Las más pobres bajan a {1}, si el terreno encaja."
+    },
+    {
+      "key": "cityadvisor.risk.down.fix",
+      "text": "Para conservarlas, sube su riqueza. Ir muestra por qué cada una es pobre."
+    },
+    {
+      "key": "cityadvisor.risk.consequence",
+      "text": "El juego abandona estas viviendas. Sus residentes se van de la ciudad."
+    },
+    {
+      "key": "cityadvisor.risk.counter",
+      "text": "{0} de 5 comprobaciones"
+    },
+    {
+      "key": "cityadvisor.risk.banner.soon",
+      "text": "A punto de abandonarse: {0}."
+    },
+    {
+      "key": "cityadvisor.risk.banner.down",
+      "text": "Esta vivienda va a bajar a {0}."
+    },
+    {
+      "key": "cityadvisor.risk.banner.noDown",
+      "text": "Esta vivienda no puede bajar de clase. Si la demanda sigue bajando, se abandona."
+    },
+    {
+      "key": "cityadvisor.risk.short.flood",
+      "text": "inundación"
+    },
+    {
+      "key": "cityadvisor.risk.short.road",
+      "text": "sin calle"
+    },
+    {
+      "key": "cityadvisor.risk.short.route",
+      "text": "sin ruta a los puestos"
+    },
+    {
+      "key": "cityadvisor.risk.short.land",
+      "text": "valor del terreno muy bajo"
+    },
+    {
+      "key": "cityadvisor.risk.short.demand",
+      "text": "demanda baja"
     }
   ]
 }

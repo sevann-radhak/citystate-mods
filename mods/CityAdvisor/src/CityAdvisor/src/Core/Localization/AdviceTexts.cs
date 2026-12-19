@@ -37,12 +37,21 @@ namespace CityAdvisor.src.Core.Localization
 
         public string Title(Advice advice)
         {
-            return advice.Group != null ? problems.Title(advice.Group) : Get(advice.TitleKey, advice);
+            if (advice.Group != null)
+            {
+                return problems.Title(advice.Group);
+            }
+
+            string title = Get(advice.TitleKey, advice);
+            // English: "{1} homes that will move down…" starts with the name of the class, which is written for the middle of a sentence.
+            return title.Length > 0 && advice.Id != null && advice.Id.StartsWith(HomeRiskAdvisor.IdPrefix, StringComparison.Ordinal)
+                ? char.ToUpper(title[0], text.Culture) + title.Substring(1)
+                : title;
         }
 
         public string Cause(Advice advice)
         {
-            return advice.Group != null ? problems.Cause(advice.Group) : Get(advice.CauseKey, advice);
+            return advice.Group != null ? problems.Cause(advice.Group) : Get(advice.CauseKey, advice.CauseArgs ?? advice.Args);
         }
 
         public string Fix(Advice advice)
@@ -66,7 +75,7 @@ namespace CityAdvisor.src.Core.Localization
         /// <summary>The "If you do nothing" line: what the problem puts at stake. Empty when the card has none.</summary>
         public string Consequence(Advice advice)
         {
-            return advice.ConsequenceKey == null ? string.Empty : Get(advice.ConsequenceKey, advice);
+            return advice.ConsequenceKey == null ? string.Empty : Get(advice.ConsequenceKey, advice.ConsequenceArgs ?? advice.Args);
         }
 
         /// <summary>
@@ -159,7 +168,12 @@ namespace CityAdvisor.src.Core.Localization
 
         private string Get(string key, Advice advice)
         {
-            return text.Get(key, advice.Args.Select(Name).ToArray());
+            return Get(key, advice.Args);
+        }
+
+        private string Get(string key, IReadOnlyList<object> args)
+        {
+            return text.Get(key, args.Select(Name).ToArray());
         }
 
         private object Name(object arg)
@@ -168,6 +182,7 @@ namespace CityAdvisor.src.Core.Localization
             {
                 CoverageService service => ServiceName(service),
                 MoneyArg amount => money(amount.Value),
+                DecimalArg number => WealthText.Points(number.Value, text.Culture),
                 GameTextRef game => gameText != null ? gameText(game.Key) : game.Key,
                 TextRef reference => text.Get(reference.Key, (reference.Args ?? new object[0]).Select(Name).ToArray()),
                 NumberedSteps steps => string.Concat(steps.Lines.Select((l, i) => (i + 1) + ". " + Name(l.Text) + (l.End != null ? Name(l.End) : string.Empty) + "\n")),

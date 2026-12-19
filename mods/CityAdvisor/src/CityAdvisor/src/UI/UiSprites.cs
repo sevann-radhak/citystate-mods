@@ -79,6 +79,95 @@ namespace CityAdvisor.src.UI
             }
         }
 
+        private static Sprite rounded;
+
+        /// <summary>The corner radius of <see cref="Rounded"/> in pixels, and its nine-slice margin.</summary>
+        public const float RoundedRadius = 8f;
+        public const float RoundedSlice = 10f;
+
+        /// <summary>A rounded rectangle for nine-slice drawing: buttons, cards and rows.</summary>
+        public static Sprite Rounded
+        {
+            get
+            {
+                if (rounded == null)
+                {
+                    const int size = 32;
+                    const float half = size / 2f;
+                    Texture2D tex = new(size, size, TextureFormat.RGBA32, false)
+                    {
+                        wrapMode = TextureWrapMode.Clamp,
+                        filterMode = FilterMode.Bilinear
+                    };
+                    Color32[] px = new Color32[size * size];
+                    for (int py = 0; py < size; py++)
+                    {
+                        for (int px0 = 0; px0 < size; px0++)
+                        {
+                            // Signed distance to the rounded rectangle, in pixels. The straight sides are fully opaque up to the edge.
+                            float dx = Mathf.Abs(px0 + 0.5f - half) - (half - RoundedRadius);
+                            float dy = Mathf.Abs(py + 0.5f - half) - (half - RoundedRadius);
+                            float ox = Mathf.Max(dx, 0f), oy = Mathf.Max(dy, 0f);
+                            float d = Mathf.Sqrt((ox * ox) + (oy * oy)) + Mathf.Min(Mathf.Max(dx, dy), 0f) - RoundedRadius;
+                            px[(py * size) + px0] = new Color32(255, 255, 255, (byte)(Mathf.Clamp01(0.5f - d) * 255f));
+                        }
+                    }
+                    tex.SetPixels32(px);
+                    tex.Apply();
+                    rounded = Sprite.Create(tex, new Rect(0, 0, size, size), new Vector2(0.5f, 0.5f), 100f, 0, SpriteMeshType.FullRect,
+                        new Vector4(RoundedSlice, RoundedSlice, RoundedSlice, RoundedSlice));
+                }
+
+                return rounded;
+            }
+        }
+
+        private static Sprite moon, sun;
+
+        /// <summary>A crescent: a disc less a second disc moved up and right. The theme button in the light theme.</summary>
+        public static Sprite Moon
+        {
+            get
+            {
+                if (moon == null)
+                {
+                    moon = Make(64, (x, y) =>
+                    {
+                        float dx = x - 0.38f, dy = y - 0.22f;
+                        return Mathf.Clamp01((0.8f - Mathf.Sqrt((x * x) + (y * y))) * 40f)
+                            * Mathf.Clamp01((Mathf.Sqrt((dx * dx) + (dy * dy)) - 0.64f) * 40f);
+                    });
+                }
+
+                return moon;
+            }
+        }
+
+        /// <summary>A sun: a disc and eight separate rays. The theme button in the dark theme.</summary>
+        public static Sprite Sun
+        {
+            get
+            {
+                if (sun == null)
+                {
+                    sun = Make(64, (x, y) =>
+                    {
+                        float r = Mathf.Sqrt((x * x) + (y * y));
+                        float core = Mathf.Clamp01((0.42f - r) * 40f);
+
+                        // The nearest of the eight rays, turned to point right: a short thick line outside the disc.
+                        const float step = Mathf.PI / 4f;
+                        float angle = Mathf.Atan2(y, x);
+                        angle -= Mathf.Round(angle / step) * step;
+                        float ray = Line(r * Mathf.Cos(angle), r * Mathf.Sin(angle), 0.66f, 0f, 0.86f, 0f);
+                        return Mathf.Max(core, Mathf.Clamp01((0.085f - ray) * 40f));
+                    });
+                }
+
+                return sun;
+            }
+        }
+
         private static Sprite check;
 
         /// <summary>A check mark: the sign of a chosen card or button, so colour is not the only sign.</summary>

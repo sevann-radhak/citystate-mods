@@ -156,6 +156,40 @@ namespace CityAdvisor.ContractTests
             });
         }
 
+        /// <summary>P1, P2: what HomeWealthReader and ReadClasses read, and the game rules the mod copies.</summary>
+        [Fact]
+        public void TheWealthAndClassMembersExist()
+        {
+            WithGame(_ =>
+            {
+                NeedMembers("LotRealtime", "productivity", "tax", "propertyRent", "homeValue", "healthcareCost", "commuteSeconds", "wealth",
+                    "landValue", "landAffordable", "buildingAffordable", "buildingScore", "livability");
+                NeedMembers("LotData", "health", "floorsReal", "households", "residents", "booleans", "Occupants", "center");
+                NeedMembers("LotHousehold", "workLotIndex", "members", "GetWorkingMembers");
+                NeedMembers("LotUnit", "RequireUndergroundParking", "floodChecks", "roadlessPasses", "lostRoadAccess", "noRoutePasses", "lowLandValuePasses");
+                NeedMembers("World", "cityWarmingUp");
+                NeedMembers("Economy", "potentialINF", "potentialLC", "potentialMC", "potentialUC", "toAbandon",
+                    "DemandTooLowForThisLot", "CanConvertDown", "GetLotWealthPotential", "GetWealthClassShares");
+                NeedMembers("Estate", "demand", "population");
+
+                Type data = Need("LotData");
+                Assert.Equal(typeof(byte), GameAssembly.FieldOf(data, "health")?.FieldType);
+                Assert.Equal(typeof(byte), GameAssembly.FieldOf(data, "floorsReal")?.FieldType);
+                Type realtime = Need("LotRealtime");
+                foreach (string name in new[] { "wealth", "healthcareCost", "productivity", "tax" })
+                {
+                    Assert.Equal(typeof(float), GameAssembly.FieldOf(realtime, name)?.FieldType);
+                }
+
+                Type economy = Need("Economy");
+                FieldInfo potential = GameAssembly.FieldOf(economy, "potentialMC");
+                Assert.True(potential.IsStatic, "Economy.potentialMC is static");
+                Assert.Equal(typeof(float), potential.FieldType);
+                MethodInfo lotPotential = economy.GetMethods(GameAssembly.Any).Single(m => m.Name == "GetLotWealthPotential");
+                Assert.Equal(new[] { data, typeof(float) }, lotPotential.GetParameters().Select(p => p.ParameterType));
+            });
+        }
+
         /// <summary>R-01 (1.3.0 audit): numbers the mod copies from the game, and writes in its texts, still have the same value.</summary>
         [Fact]
         public void TheGameNumbersTheModCopiesAreTheSame()

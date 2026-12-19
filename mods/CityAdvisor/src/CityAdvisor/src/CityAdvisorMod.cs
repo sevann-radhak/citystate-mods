@@ -53,6 +53,7 @@ namespace CityAdvisor.src
             public int theme;                       // 1.2.1: 0 = light, 1 = dark (UiTheme).
             public string lastSeenVersion;          // 1.2.1: the last version whose "What's new" window the player saw. Null = never.
             public List<string> seenNew = new();    // 1.2.1: ids of the NEW chips already clicked (WhatsNew.ChipIds).
+            public bool homeCard = true;            // 1.3.1: wealth card beside the game's panel of a home (P1)
             public int newCityLoads;                // 1.2.1: city loads since the update; the NEW chips go away after three.
         }
 
@@ -535,6 +536,8 @@ namespace CityAdvisor.src
             vehicleMarkers.Create(map, OnVehicleClicked);
             follow.Clear();
             card.Create(map.CanvasRect, ToggleFollow, ClearVehicle, GoToDestination, ToggleRoute);
+            homeCard.Create(map.CanvasRect, CloseHomeCard, OpenCityClass);
+            homeCardLot = homeCardClosedLot = homeCardForcedLot = -1;
             overlay.Create();
             overlay.SetRingStrength(settings.ringOpacity);
             layers.Create();
@@ -575,6 +578,9 @@ namespace CityAdvisor.src
             contract = CityAdvisor.src.Core.Robustness.ContractState.Ok;
             expensesCheck = new CityAdvisor.src.Core.Robustness.SelfCheck();
             crimeCheck = new CityAdvisor.src.Core.Robustness.SelfCheck();
+            wealthCheck = new CityAdvisor.src.Core.Robustness.SelfCheck();
+            classCheck = new CityAdvisor.src.Core.Robustness.SelfCheck();
+            wealthRound = 0;
             pulseChecked = false;
             toolPlan = false;
             scanNotice = null;
@@ -586,6 +592,8 @@ namespace CityAdvisor.src
             button.Destroy();
             follow.Clear();
             card.Destroy();
+            GameServices.KeepTooltipAlive(map.CanvasRect);   // Before our objects with a tooltip go
+            homeCard.Destroy();
             vehicleMarkers.Destroy();
             map.Destroy();
             overlay.Destroy();
@@ -687,6 +695,7 @@ namespace CityAdvisor.src
             {
                 contractChecked = true;
                 RunContractChecks();
+                CheckGameFingerprint();
             }
 
             // A game tool or menu, or the game UI hidden by the player (key U): the mod hides too.
@@ -810,6 +819,7 @@ namespace CityAdvisor.src
             Guard(() => map.ClearFocus());
             Guard(() => vehicleMarkers.Clear());
             Guard(() => card.Hide());
+            Guard(() => homeCard.Hide());
             Guard(() => overlay.ClearCatchment());
             Guard(() => overlay.ClearGap());
             Guard(() => overlay.ClearRings());
@@ -1047,7 +1057,7 @@ namespace CityAdvisor.src
             ScanResult read = scan.Read;
             memory.Remember(output, scan.Fingerprint);
             report = output.Report;
-            advice = output.Advice;
+            advice = CardContract.Apply(output.Advice, contract);   // Without the cards of a formula that no longer matches
             busResult = output.BusResult;
             busLots = read.Points;
             map.FleetLevel = report.FleetLevel;   // A depot's marker colour follows the bus fleet of the city
@@ -1816,6 +1826,12 @@ namespace CityAdvisor.src
                 });
         }
 
+        void IPanelHost.ToggleTheme()
+        {
+            ((IPanelHost)this).DismissNewChip(WhatsNew.ChipTheme);
+            SetTheme(Palette.IsDark ? (int)UiTheme.Light : (int)UiTheme.Dark);
+        }
+
         /// <summary>The "Map layers" choices: per transit mode lines, stops and vehicles, then the two nature layers.</summary>
         private IReadOnlyList<SettingsPanel.LayerToggle> LayerToggles()
         {
@@ -1828,6 +1844,7 @@ namespace CityAdvisor.src
             }
             list.Add(Toggle(TextKeys.LayerNatureSources, () => settings.showNatureSources, on => settings.showNatureSources = on));
             list.Add(Toggle(TextKeys.LayerLowNature, () => settings.showLowNature, on => settings.showLowNature = on));
+            list.Add(Toggle(WealthKeys.SettingsHomeCard, () => settings.homeCard, on => settings.homeCard = on));
 
             // Vehicles: one row per fleet with three choices. Grey when the position check failed.
             foreach (FleetKind kind in FleetKinds.All)
@@ -1882,6 +1899,7 @@ namespace CityAdvisor.src
             }
             settings.showNatureSources = fresh.showNatureSources;
             settings.showLowNature = fresh.showLowNature;
+            settings.homeCard = fresh.homeCard;
             settings.fleetLayers = new List<FleetLayerSettings>();
             foreach (FleetKind kind in FleetKinds.All)
             {
@@ -1914,6 +1932,7 @@ namespace CityAdvisor.src
             vehicleMarkers.Project(cam, panel.WindowRect, settings.markerScale);
             fleetClock.Stop();
             ProjectVehicleCard(cam);
+            ProjectHomeCard();
             if (vehicleMarkers.ActiveCount > 0)
             {
                 Count(ref drawMs, ref drawMaxMs, ref drawCount);
@@ -2536,6 +2555,128 @@ namespace CityAdvisor.src
             }
         }
 
+        // ---- The wealth card of a home (P1) ----
+
+        private readonly HomeCard homeCard = new();
+        private int homeCardLot = -1;         // The home of the game's info panel
+        private int homeCardClosedLot = -1;   // The player closed the card of this home: it comes back with another home
+        private int homeCardForcedLot = -1;   // "Go" from a list: the card is shown with the option off too
+        private float homeCardForcedAt;
+        private float homeCardNextRead;
+        private bool homeCardRectLogged;
+        private const float HomeCardSeconds = 1f;
+
+        /// <summary>Every frame: the card stands beside the game's info panel while it shows a home. One home is read per second.</summary>
+        private void ProjectHomeCard()
+        {
+            int lot = !MapSuppressed && GameBusy.InspectorOpen() ? GameServices.CensusLotIndex() : -1;
+            if (lot < 0)
+            {
+                homeCard.Hide();
+                homeCard.ResetPlace();
+                homeCardLot = homeCardClosedLot = -1;
+                if (Time.unscaledTime - homeCardForcedAt > HomeCardSeconds)
+                {
+                    homeCardForcedLot = -1;   // Not at once: the game's panel may need a frame to open
+                }
+                return;
+            }
+
+            if (lot != homeCardLot)
+            {
+                homeCardLot = lot;
+                homeCardNextRead = 0f;
+            }
+            if (lot != homeCardClosedLot)
+            {
+                homeCardClosedLot = -1;
+            }
+            if (lot == homeCardClosedLot || (!settings.homeCard && lot != homeCardForcedLot))
+            {
+                homeCard.Hide();
+                homeCardNextRead = 0f;
+                return;
+            }
+
+            if (Time.unscaledTime >= homeCardNextRead)
+            {
+                homeCardNextRead = Time.unscaledTime + HomeCardSeconds;
+                FillHomeCard(lot);
+            }
+            if (!homeCard.IsShown)
+            {
+                return;
+            }
+
+            Rect? census = GameServices.CensusScreenRect();
+            if (!homeCardRectLogged && settings.diagnostics)
+            {
+                homeCardRectLogged = true;
+                Diag("Home card: census rect " + (census.HasValue ? census.Value.ToString() : "null"));
+            }
+            homeCard.Place(map, census);
+        }
+
+        private void FillHomeCard(int lot)
+        {
+            CityAdvisor.src.Core.Outcomes.HomeWealthInput h = HomeWealthReader.ReadOne(lot);
+            if (h == null)
+            {
+                homeCard.Hide();   // Not a home with residents
+                return;
+            }
+
+            CityAdvisor.src.Core.City.CityOverview overview = report.Overview;
+            float? demand = overview?.Demand?.Of(WealthText.TaxOf(h.Class))?.Demand;
+            CityAdvisor.src.Core.Outcomes.HomeRiskLine risk = demand.HasValue && !overview.WarmingUp
+                ? CityAdvisor.src.Core.Outcomes.HomeRisk.Of(h, demand.Value)
+                : null;
+            bool seeClass = ((IPanelHost)this).Classes?.Any(c => c.Class == h.Class) ?? false;
+            homeCard.Set(CityAdvisor.src.Core.Outcomes.HomeCardBuilder.Build(h, risk, contract.Wealth, formatter, formatter.Culture), formatter, seeClass);
+        }
+
+        private void CloseHomeCard()
+        {
+            homeCardClosedLot = homeCardLot;
+            homeCard.Hide();
+        }
+
+        IReadOnlyList<CityAdvisor.src.Core.City.ClassLine> IPanelHost.Classes => contract.Classes ? report?.Classes : null;
+
+        void IPanelHost.OpenHome(int lotIndex)
+        {
+            CityAdvisor.src.Core.Outcomes.HomeWealthInput h = HomeWealthReader.ReadOne(lotIndex);
+            if (h == null)
+            {
+                return;   // The home is gone since the last scan
+            }
+
+            ClosePlan();
+            ClearVehicle();
+            GameServices.GoTo(h.X, h.Y, h.Z, panel.ScreenRect());
+            GameServices.OpenInspector(lotIndex);
+            homeCardForcedLot = lotIndex;
+            homeCardForcedAt = Time.unscaledTime;
+            homeCardClosedLot = -1;
+            homeCardNextRead = 0f;
+            panel.SetVisible(false);   // Our panel steps aside, as with a click on a marker
+        }
+
+        /// <summary>"See its class" of the home card: the panel in City mode, with the outlook of the class open.</summary>
+        private void OpenCityClass(CityAdvisor.src.Core.Outcomes.HomeClass homeClass)
+        {
+            if (!cityReady)
+            {
+                return;
+            }
+            if (!panel.IsOpen)
+            {
+                panel.Open(this, formatter.Get(TextKeys.PanelTitle));
+            }
+            panel.SetVisible(true);
+            panel.OpenCityClass(homeClass);
+        }
+
         /// <summary>"Garbage truck · Landfill #1 · moving 32 km/h".</summary>
         private string VehicleTooltip(VehicleSnapshot v)
         {
@@ -2903,6 +3044,14 @@ namespace CityAdvisor.src
         private bool pulseChecked;
         private CityAdvisor.src.Core.Robustness.SelfCheck expensesCheck = new();
         private CityAdvisor.src.Core.Robustness.SelfCheck crimeCheck = new();
+        private CityAdvisor.src.Core.Robustness.SelfCheck wealthCheck = new();
+        private CityAdvisor.src.Core.Robustness.SelfCheck classCheck = new();
+        private int wealthRound;
+        private string lastWealthLine;
+        private string lastPotentialsLine;
+        private string lastHomeLine;
+        private string lastAbandonError;
+        private static string gameDllHash;   // Read once per game session
 
         /// <summary>Once per city load: the lists and fields the mod reads by name or position. Silent when all pass.</summary>
         private void RunContractChecks()
@@ -2910,8 +3059,8 @@ namespace CityAdvisor.src
             try
             {
                 CityAdvisor.src.Core.Robustness.ContractState found = GameContract.Check(LogWarning);
-                contract = contract with { Alerts = found.Alerts, Fleet = found.Fleet, Menus = found.Menus };
-                if (!found.Alerts || !found.Fleet || !found.Menus)
+                contract = contract with { Alerts = found.Alerts, Fleet = found.Fleet, Menus = found.Menus, Wealth = found.Wealth, Classes = found.Classes };
+                if (!found.Alerts || !found.Fleet || !found.Menus || !found.Wealth || !found.Classes)
                 {
                     dirty = true;
                 }
@@ -2919,6 +3068,42 @@ namespace CityAdvisor.src
             catch (Exception e)
             {
                 LogError("Game check not run: " + e.Message);
+            }
+        }
+
+        /// <summary>
+        /// P9: is the game DLL the one the wealth formulas were checked with? Once per game session. Only a log line: the
+        /// self-checks decide what is switched off, and the player sees nothing.
+        /// </summary>
+        private void CheckGameFingerprint()
+        {
+            if (gameDllHash != null)
+            {
+                return;
+            }
+
+            gameDllHash = string.Empty;   // Unknown until read; a failure is not tried again
+            try
+            {
+                string path = typeof(Economy).Assembly.Location;
+                if (string.IsNullOrEmpty(path) || !File.Exists(path))
+                {
+                    return;
+                }
+
+                using (System.Security.Cryptography.SHA256 sha = System.Security.Cryptography.SHA256.Create())
+                using (FileStream file = File.OpenRead(path))
+                {
+                    gameDllHash = BitConverter.ToString(sha.ComputeHash(file)).Replace("-", string.Empty).ToLowerInvariant();
+                }
+                if (CityAdvisor.src.Core.Robustness.GameFingerprint.IsVerified(gameDllHash) == false)
+                {
+                    LogWarning("Game DLL differs from the one the wealth formulas were checked with. The self-checks decide.");
+                }
+            }
+            catch (Exception e)
+            {
+                LogWarning("Game DLL not checked: " + e.Message);
             }
         }
 
@@ -2954,11 +3139,122 @@ namespace CityAdvisor.src
             {
                 TurnOff("crime steps (school quality gap " + gap.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture) + ")", c => c with { Crime = false });
             }
+
+            // P9: without the wealth values there is nothing to show or to check.
+            if (city.WealthHomes == null && reader.WealthReadError != null && (contract.Wealth || contract.Classes))
+            {
+                TurnOff("wealth read: " + reader.WealthReadError, c => c with { Wealth = false, Classes = false });
+            }
+
+            // P9: the mod's copy of the wealth formula must give the game's own number.
+            CityAdvisor.src.Core.Robustness.WealthCheckResult wealth = null;
+            if (contract.Wealth && city.WealthHomes != null)
+            {
+                wealth = CityAdvisor.src.Core.Robustness.WealthCheck.Compare(city.WealthHomes, wealthRound++);
+                if (wealth.Pass.HasValue && wealthCheck.Add(wealth.Pass.Value) == CityAdvisor.src.Core.Robustness.SelfCheckResult.Failed)
+                {
+                    TurnOff("wealth breakdown (" + wealth.Off + " of " + wealth.Sampled + " homes off, max gap "
+                        + wealth.MaxGap.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture) + ")", c => c with { Wealth = false });
+                }
+            }
+
+            // P9: the game's class potentials must match the sum of the homes.
+            bool? classes = CityAdvisor.src.Core.Robustness.WealthCheck.PotentialsMatch(city.Overview?.Classes, city.WealthHomes);
+            if (contract.Classes && classes.HasValue && classCheck.Add(classes.Value) == CityAdvisor.src.Core.Robustness.SelfCheckResult.Failed)
+            {
+                TurnOff("class outlook (potentials differ)", c => c with { Classes = false });
+            }
+
+            DiagWealth(city, wealth, classes);
+        }
+
+        /// <summary>
+        /// Developer lines (P9), each written only when it changes: the result of the wealth check, the potential of each class in the
+        /// game and in the mod (difference = mod - game), and the numbers of the home whose
+        /// panel is open in the game, to compare by hand.
+        /// </summary>
+        private void DiagWealth(CityState city, CityAdvisor.src.Core.Robustness.WealthCheckResult check, bool? potentials)
+        {
+            if (settings == null || !settings.diagnostics)
+            {
+                return;
+            }
+
+            System.Globalization.CultureInfo inv = System.Globalization.CultureInfo.InvariantCulture;
+            if (check != null)
+            {
+                string line = string.Format(inv, "Wealth check: sampled {0}, off {1}, max gap {2}; potentials {3}", check.Sampled, check.Off,
+                    check.MaxGap.ToString("0.000", inv), potentials.HasValue ? (potentials.Value ? "true" : "false") : "-");
+                if (line != lastWealthLine)
+                {
+                    lastWealthLine = line;
+                    Diag(line);
+                }
+            }
+
+            ClassPotentials game = city.Overview?.Classes;
+            ClassPotentials mod = CityAdvisor.src.Core.Robustness.WealthCheck.ModPotentials(game, city.WealthHomes);
+            if (mod != null)
+            {
+                string Part(string name, float g, float m) => string.Format(inv, "{0} game {1:0} ({2:0.00}%) mod {3:0} ({4:0.00}%) diff {5:+0;-0;0}",
+                    name, g, 100f * g / game.Total, m, mod.Total > 0f ? 100f * m / mod.Total : 0f, m - g);
+                string line = "Class potentials: " + string.Join("; ", Part("Informal", game.Informal, mod.Informal), Part("Low", game.Low, mod.Low),
+                    Part("Middle", game.Middle, mod.Middle), Part("High", game.High, mod.High));
+                if (line != lastPotentialsLine)
+                {
+                    lastPotentialsLine = line;
+                    Diag(line);
+                }
+            }
+
+            if (reader.AbandonReadError != null && reader.AbandonReadError != lastAbandonError)
+            {
+                lastAbandonError = reader.AbandonReadError;
+                Diag("Abandon counters not read: " + lastAbandonError);
+            }
+
+            string home = OpenHomeLine(inv);
+            if (home != null && home != lastHomeLine)
+            {
+                lastHomeLine = home;
+                Diag(home);
+            }
+        }
+
+        /// <summary>The wealth of the home in the game's building panel: the game's number, the mod's, the rows and the causes. Null without one.</summary>
+        private static string OpenHomeLine(System.Globalization.CultureInfo inv)
+        {
+            try
+            {
+                LotUnit open = Game.GameBusy.InspectorOpen() ? Census._.GetCurrentCensusLot() : null;
+                LotUnit[] lots = LotManager.lots;
+                CityAdvisor.src.Core.Outcomes.HomeWealthInput h = open == null || lots == null ? null : HomeWealthReader.ReadOne(Array.IndexOf(lots, open));
+                if (h == null)
+                {
+                    return null;
+                }
+
+                CityAdvisor.src.Core.Outcomes.WealthCauses c = CityAdvisor.src.Core.Outcomes.HomeWealth.Causes(h);
+                return "Wealth of home " + h.LotIndex.ToString(inv) + " (" + h.Class + "): game " + h.GameWealth.ToString("0.000", inv)
+                    + ", mod " + CityAdvisor.src.Core.Outcomes.HomeWealth.Wealth(h).ToString("0.000", inv) + "; "
+                    + string.Join(", ", CityAdvisor.src.Core.Outcomes.HomeWealth.Parts(h).Select(p => p.Row + " " + p.Points.ToString("0.00", inv)))
+                    + "; brake " + (CityAdvisor.src.Core.Outcomes.HomeWealth.MainBrake(h)?.ToString() ?? "-")
+                    + string.Format(inv, "; FloodChecks {0}, RoadlessPasses {1}, NoRoutePasses {2}, LowLandValuePasses {3}, abandon list {4}",
+                        h.FloodChecks, h.RoadlessPasses, h.NoRoutePasses, h.LowLandValuePasses, h.InAbandonList)
+                    + string.Format(inv, "; jobs {0} (unemployed {1:0.00}, weak {2:0.00}, employed {3} of {4})", c.Jobs, c.UnemployedPoints, c.WeakJobsPoints, h.Employed, h.Workers)
+                    + string.Format(inv, "; housing {0} (land {1:0.00}, floors {2:0.00}, garage {3:0.00}, shape {4:0.00}{5}, livability {6:0.00})", c.Housing,
+                        c.LandPoints, c.FloorsPoints, c.GaragePoints, c.ShapePoints, c.ShapeIsGuess ? "?" : string.Empty, c.LivabilityPoints);
+            }
+            catch (Exception e)
+            {
+                return "Wealth of home: " + e.GetType().Name + ": " + e.Message;
+            }
         }
 
         private void TurnOff(string name, Func<CityAdvisor.src.Core.Robustness.ContractState, CityAdvisor.src.Core.Robustness.ContractState> change)
         {
             contract = change(contract);
+            advice = CardContract.Apply(advice, contract);
             LogWarning("Game check failed: " + name);
             dirty = true;   // The next scan builds the cards without the part that is off
         }

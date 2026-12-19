@@ -583,6 +583,8 @@ namespace CityAdvisor.src.Core.Localization
         public const string ContractExpenses = Prefix + "contract.expenses";
         public const string ContractCrime = Prefix + "contract.crime";
         public const string ContractMenus = Prefix + "contract.menus";
+        public const string ContractWealth = Prefix + "contract.wealth";
+        public const string ContractClasses = Prefix + "contract.classes";
         public const string CoachDoThis = Prefix + "coach.doThis";
         public const string CoachWhy = Prefix + "coach.why";
 

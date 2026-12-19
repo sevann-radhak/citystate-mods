@@ -1510,7 +1510,7 @@
     },
     {
       "key": "cityadvisor.layer.fleetAllView",
-      "text": "มุมมองทั้งหมด"
+      "text": "ทั้งหมด"
     },
     {
       "key": "cityadvisor.fleet.bus",
@@ -1758,7 +1758,7 @@
     },
     {
       "key": "cityadvisor.panel.icons",
-      "text": "แสดง/ซ่อน ({0})"
+      "text": "ไอคอน ({0})"
     },
     {
       "key": "cityadvisor.panel.iconsTooltip",
@@ -3210,7 +3210,7 @@
     },
     {
       "key": "cityadvisor.card.parks",
-      "text": "สวนสาธารณะ: {0} · {1}/เดือน"
+      "text": "สวน: {0} · {1}/เดือน"
     },
     {
       "key": "cityadvisor.settings.machine",
@@ -3923,6 +3923,438 @@
     {
       "key": "cityadvisor.city.practices.check",
       "text": "<b>ตรวจสอบการตัดสินใจของคุณ</b> หลังเปลี่ยนแปลง ให้กลับมาที่แท็บนี้ ถ้ายอดคงเหลือหรือความต้องการแย่ลง ให้ยกเลิกการเปลี่ยนแปลงหากทำได้"
+    },
+    {
+      "key": "cityadvisor.contract.wealth",
+      "text": "รายละเอียดความมั่งคั่ง"
+    },
+    {
+      "key": "cityadvisor.contract.classes",
+      "text": "แนวโน้มชนชั้น"
+    },
+    {
+      "key": "cityadvisor.home.title",
+      "text": "ความมั่งคั่งของบ้านหลังนี้"
+    },
+    {
+      "key": "cityadvisor.home.classLow",
+      "text": "บ้านรายได้ต่ำ"
+    },
+    {
+      "key": "cityadvisor.home.classMiddle",
+      "text": "บ้านรายได้ปานกลาง"
+    },
+    {
+      "key": "cityadvisor.home.classHigh",
+      "text": "บ้านรายได้สูง"
+    },
+    {
+      "key": "cityadvisor.home.nameLow",
+      "text": "รายได้ต่ำ"
+    },
+    {
+      "key": "cityadvisor.home.nameMiddle",
+      "text": "รายได้ปานกลาง"
+    },
+    {
+      "key": "cityadvisor.home.nameHigh",
+      "text": "รายได้สูง"
+    },
+    {
+      "key": "cityadvisor.home.status.toMiddle",
+      "text": "ขาดอีก {0} คะแนนเพื่อขึ้นเป็นรายได้ปานกลาง"
+    },
+    {
+      "key": "cityadvisor.home.status.toHigh",
+      "text": "ขาดอีก {0} คะแนนเพื่อขึ้นเป็นรายได้สูง"
+    },
+    {
+      "key": "cityadvisor.home.status.readyMiddle",
+      "text": "ความมั่งคั่งพอสำหรับรายได้ปานกลาง"
+    },
+    {
+      "key": "cityadvisor.home.status.readyHigh",
+      "text": "ความมั่งคั่งพอสำหรับรายได้สูง"
+    },
+    {
+      "key": "cityadvisor.home.status.below",
+      "text": "ต่ำกว่าขั้นต่ำของชนชั้นตัวเอง {0} คะแนน"
+    },
+    {
+      "key": "cityadvisor.home.status.above",
+      "text": "สูงกว่าขั้นต่ำของชนชั้นตัวเอง {0} คะแนน"
+    },
+    {
+      "key": "cityadvisor.home.status.zero",
+      "text": "แถวทั้งหมดรวมได้ {0} ความมั่งคั่งไม่ต่ำกว่า 0"
+    },
+    {
+      "key": "cityadvisor.home.status.tooltip",
+      "text": "ความมั่งคั่งเป็นเงื่อนไขหนึ่งในการเลื่อนขั้น เกมยังต้องการความต้องการของชนชั้นที่สูงกว่า โซนที่อนุญาตชนชั้นนั้น และที่ดินที่เหมาะสม"
+    },
+    {
+      "key": "cityadvisor.home.chip.ready",
+      "text": "พร้อม"
+    },
+    {
+      "key": "cityadvisor.home.chip.low",
+      "text": "ต่ำเกินไป"
+    },
+    {
+      "key": "cityadvisor.home.row.jobs",
+      "text": "งาน"
+    },
+    {
+      "key": "cityadvisor.home.row.health",
+      "text": "สุขภาพ"
+    },
+    {
+      "key": "cityadvisor.home.row.housing",
+      "text": "ที่อยู่อาศัย"
+    },
+    {
+      "key": "cityadvisor.home.row.taxes",
+      "text": "ภาษี"
+    },
+    {
+      "key": "cityadvisor.home.row.commute",
+      "text": "การเดินทาง"
+    },
+    {
+      "key": "cityadvisor.home.row.canWin",
+      "text": "เพิ่มได้ {0}"
+    },
+    {
+      "key": "cityadvisor.home.brake",
+      "text": "ตัวฉุดหลัก"
+    },
+    {
+      "key": "cityadvisor.home.cause.noWorkers",
+      "text": "ไม่มีใครในบ้านนี้อยู่ในวัยทำงาน แถวงานนับเป็น 0"
+    },
+    {
+      "key": "cityadvisor.home.fix.noWorkers",
+      "text": "เพิ่มแถวอื่น: ที่อยู่อาศัยและภาษี"
+    },
+    {
+      "key": "cityadvisor.home.cause.unemployed",
+      "text": "แรงงาน {0}% ไม่มีงาน แต่ละคนนับเป็นผลิตภาพ 0 ทำให้เสีย {1} คะแนน"
+    },
+    {
+      "key": "cityadvisor.home.fix.unemployed",
+      "text": "กำหนดโซนงานใกล้บ้านนี้ โดยมีถนนหรือรถบัสที่ดีไปถึง"
+    },
+    {
+      "key": "cityadvisor.home.cause.weakJobs",
+      "text": "ผู้อยู่อาศัยทำงานในที่ที่ผลิตภาพ {0}/100 ทำให้เสีย {1} คะแนน"
+    },
+    {
+      "key": "cityadvisor.home.fix.weakJobs",
+      "text": "เพิ่มผลิตภาพของที่ทำงานเหล่านั้น: การศึกษา คุณภาพชีวิต และตำแหน่งว่างน้อยลง งานที่ดีกว่าใกล้ ๆ ก็ช่วยได้"
+    },
+    {
+      "key": "cityadvisor.home.cause.health",
+      "text": "สุขภาพของบ้านนี้คือ {0}/100 ค่ารักษาพยาบาลทำให้เสีย {1} คะแนน"
+    },
+    {
+      "key": "cityadvisor.home.fix.health",
+      "text": "สร้างโรงพยาบาลที่ดีใกล้ ๆ สวนสาธารณะ อากาศสะอาด และถนนที่เงียบก็เพิ่มสุขภาพ"
+    },
+    {
+      "key": "cityadvisor.home.cause.land",
+      "text": "ที่ดินแพงสำหรับชนชั้นนี้ (ความสามารถจ่ายค่าที่ดิน {0}/100) ทำให้เสีย {1} คะแนน"
+    },
+    {
+      "key": "cityadvisor.home.fix.land",
+      "text": "กำหนดชนชั้นนี้บนที่ดินที่ถูกกว่า หรืออนุญาตชนชั้นที่สูงกว่าที่นี่ ที่ดินแพงเหมาะกับรายได้สูง"
+    },
+    {
+      "key": "cityadvisor.home.cause.floors",
+      "text": "อาคารมี {0} ชั้น ยิ่งมีชั้นมากยิ่งแพง ทำให้เสีย {1} คะแนน"
+    },
+    {
+      "key": "cityadvisor.home.fix.floors",
+      "text": "ลดความสูงสูงสุดของโซนสำหรับชนชั้นนี้"
+    },
+    {
+      "key": "cityadvisor.home.cause.garage",
+      "text": "มี {0} ชั้นและที่จอดรถบนดินน้อย อาคารจึงต้องมีลานจอดใต้ดิน ทำให้เสีย {1} คะแนน"
+    },
+    {
+      "key": "cityadvisor.home.fix.garage",
+      "text": "ให้โซนต่ำกว่า 10 ชั้น หรือเหลือที่จอดรถบนดินมากขึ้น"
+    },
+    {
+      "key": "cityadvisor.home.cause.shape",
+      "text": "รูปทรงของอาคารทำให้แพง ทำให้เสียประมาณ {0} คะแนน"
+    },
+    {
+      "key": "cityadvisor.home.fix.shape",
+      "text": "สำหรับชนชั้นนี้ อาคารทรงกะทัดรัดถูกกว่าปีกบางและลานกลาง"
+    },
+    {
+      "key": "cityadvisor.home.cause.livability",
+      "text": "ความน่าอยู่คือ {0}/100 ทำให้เสีย {1} คะแนน"
+    },
+    {
+      "key": "cityadvisor.home.fix.livability",
+      "text": "ให้แปลงที่ดินมีปีกและลานกลาง ต้นไม้และของตกแต่ง และผู้อยู่อาศัยน้อยลงตามขนาด"
+    },
+    {
+      "key": "cityadvisor.home.cause.housingOther",
+      "text": "ที่อยู่อาศัยให้ {0} จาก {1} คะแนนที่เป็นไปได้"
+    },
+    {
+      "key": "cityadvisor.home.cause.taxes",
+      "text": "ภาษีทำให้เสีย {0} คะแนน"
+    },
+    {
+      "key": "cityadvisor.home.cause.taxesPlus",
+      "text": "ภาษีให้ {0} คะแนน ถ้าเป็น 0% จะให้ {1}"
+    },
+    {
+      "key": "cityadvisor.home.fix.taxes",
+      "text": "ลดภาษีของ{0} มีน้ำหนัก 60% ภาษีของที่ทำงานมีน้ำหนัก 40%"
+    },
+    {
+      "key": "cityadvisor.home.cause.commute",
+      "text": "การเดินทางไปทำงานเฉลี่ย {0} วินาที เกิน 400 วินาทีจะเสียคะแนน: ที่นี่ {1}"
+    },
+    {
+      "key": "cityadvisor.home.fix.commute",
+      "text": "เพิ่มสายรถบัส หรือกำหนดโซนงานใกล้บ้านนี้มากขึ้น"
+    },
+    {
+      "key": "cityadvisor.home.cause.none",
+      "text": "ไม่มีแถวใดเพิ่มได้เกินครึ่งคะแนน"
+    },
+    {
+      "key": "cityadvisor.home.seeClass",
+      "text": "ดูชนชั้นของบ้าน"
+    },
+    {
+      "key": "cityadvisor.home.formulaChanged",
+      "text": "เกมเปลี่ยนสูตร รายละเอียดจะถูกซ่อนจนกว่าม็อดจะอัปเดต"
+    },
+    {
+      "key": "cityadvisor.settings.homeCard",
+      "text": "การ์ดความมั่งคั่ง"
+    },
+    {
+      "key": "cityadvisor.class.state.stable",
+      "text": "คงที่"
+    },
+    {
+      "key": "cityadvisor.class.state.falling",
+      "text": "กำลังลดลง"
+    },
+    {
+      "key": "cityadvisor.class.state.downgrade",
+      "text": "เสี่ยงลดชั้น"
+    },
+    {
+      "key": "cityadvisor.class.state.abandon",
+      "text": "เสี่ยงถูกทิ้งร้าง"
+    },
+    {
+      "key": "cityadvisor.class.outlook",
+      "text": "แนวโน้ม"
+    },
+    {
+      "key": "cityadvisor.class.supported",
+      "text": "อาศัยอยู่ {0} คน ความมั่งคั่งของพวกเขารองรับได้ {1} คน"
+    },
+    {
+      "key": "cityadvisor.class.toward",
+      "text": "ความต้องการวันนี้: {0} กำลังไปทาง {1} ประมาณวันละ {2}"
+    },
+    {
+      "key": "cityadvisor.class.downIn",
+      "text": "บ้านอาจลดชั้นในอีกประมาณ {0}"
+    },
+    {
+      "key": "cityadvisor.class.abandonIn",
+      "text": "บ้านอาจถูกทิ้งร้างในอีกประมาณ {0}"
+    },
+    {
+      "key": "cityadvisor.class.downNow",
+      "text": "บ้านของชนชั้นนี้อาจลดชั้นได้แล้ว"
+    },
+    {
+      "key": "cityadvisor.class.abandonNow",
+      "text": "บ้านของชนชั้นนี้อาจถูกทิ้งร้างได้แล้ว"
+    },
+    {
+      "key": "cityadvisor.class.days",
+      "text": "{0} วัน"
+    },
+    {
+      "key": "cityadvisor.class.months",
+      "text": "{0} เดือน"
+    },
+    {
+      "key": "cityadvisor.class.justified",
+      "text": "มีผู้อยู่อาศัยเพียง {0}% ที่มีรายได้พอสำหรับชนชั้นนี้"
+    },
+    {
+      "key": "cityadvisor.class.firstHeading",
+      "text": "จะได้รับผลก่อน"
+    },
+    {
+      "key": "cityadvisor.class.homeRow",
+      "text": "ความมั่งคั่ง {0} · ผู้อยู่อาศัย {1} · {2}"
+    },
+    {
+      "key": "cityadvisor.class.highNote",
+      "text": "รายได้สูงไม่ได้มาจากภายนอก จะเพิ่มขึ้นก็ต่อเมื่อบ้านรายได้ปานกลางมีความมั่งคั่งถึง 71"
+    },
+    {
+      "key": "cityadvisor.class.help",
+      "text": "<b>แนวโน้มชนชั้น</b>\nทุกวัน เกมจะขยับความต้องการของชนชั้นไปหาจำนวนที่ความมั่งคั่งของบ้านในชนชั้นนั้นรองรับได้\nเมื่อความต้องการต่ำกว่าลบจำนวนผู้อยู่อาศัยของบ้านหลังหนึ่ง บ้านหลังนั้นอาจลดชั้น ต่ำลงอีก 60 อาจถูกทิ้งร้าง\nการย้ายเข้าก็เพิ่มรายได้ต่ำและปานกลาง ไม่ได้นับรวมที่นี่: นี่เป็นค่าประมาณ"
+    },
+    {
+      "key": "cityadvisor.class.fix.low",
+      "text": "ตอนนี้อย่ากำหนดโซนรายได้ต่ำเพิ่ม ถ้าการว่างงานสูง ให้กำหนดโซนงานก่อน"
+    },
+    {
+      "key": "cityadvisor.class.fix.middle",
+      "text": "เพิ่มความมั่งคั่งของบ้านเหล่านี้ (\"ไป\" จะบอกเหตุผล) หรืออนุญาตรายได้ต่ำในโซนของบ้าน"
+    },
+    {
+      "key": "cityadvisor.class.fix.high",
+      "text": "เพิ่มความมั่งคั่งของบ้านเหล่านี้ (\"ไป\" จะบอกเหตุผล) หรืออนุญาตรายได้ปานกลางในโซนของบ้าน"
+    },
+    {
+      "key": "cityadvisor.class.card.titleDown",
+      "text": "{0}: บ้านจะลดชั้น"
+    },
+    {
+      "key": "cityadvisor.class.card.titleAbandon",
+      "text": "{0}: เสี่ยงถูกทิ้งร้าง"
+    },
+    {
+      "key": "cityadvisor.class.card.cause",
+      "text": "มี {0} คนอาศัยในบ้านเหล่านี้ ความมั่งคั่งของพวกเขารองรับได้ {1} คน ความต้องการลดลงประมาณวันละ {2}"
+    },
+    {
+      "key": "cityadvisor.class.card.consequence",
+      "text": "ในอีกประมาณ {0} เกมจะลดชั้นหรือทิ้งร้างบ้านที่จนที่สุดของชนชั้นนี้"
+    },
+    {
+      "key": "cityadvisor.risk.flood.title",
+      "text": "บ้านน้ำท่วมที่ใกล้ถูกทิ้งร้าง: {0}"
+    },
+    {
+      "key": "cityadvisor.risk.flood.cause",
+      "text": "เกมพบน้ำบนแปลงเหล่านี้ หลังตรวจ 5 ครั้งจะทิ้งร้างบ้าน หลังที่แย่ที่สุดถูกตรวจแล้ว {0} จาก 5"
+    },
+    {
+      "key": "cityadvisor.risk.flood.fix",
+      "text": "เอาน้ำออกจากแปลงเหล่านี้ หรือกำหนดโซนเป็นอย่างอื่น"
+    },
+    {
+      "key": "cityadvisor.risk.road.title",
+      "text": "บ้านไม่มีถนนที่ใกล้ถูกทิ้งร้าง: {0}"
+    },
+    {
+      "key": "cityadvisor.risk.road.cause",
+      "text": "แปลงเหล่านี้ขาดถนน หลังตรวจ 5 ครั้งเกมจะทิ้งร้างบ้าน หลังที่แย่ที่สุดถูกตรวจแล้ว {0} จาก 5"
+    },
+    {
+      "key": "cityadvisor.risk.road.fix",
+      "text": "เชื่อมแปลงเหล่านี้กับถนนอีกครั้ง"
+    },
+    {
+      "key": "cityadvisor.risk.route.title",
+      "text": "บ้านไม่มีเส้นทางไปทำงานที่ใกล้ถูกทิ้งร้าง: {0}"
+    },
+    {
+      "key": "cityadvisor.risk.route.cause",
+      "text": "ผู้อยู่อาศัยส่วนใหญ่หาเส้นทางไปทำงานไม่ได้ ไม่ใช่เพราะเดินทางไกล: แต่ไม่มีทาง หลังที่แย่ที่สุดถูกตรวจแล้ว {0} จาก 5"
+    },
+    {
+      "key": "cityadvisor.risk.route.fix",
+      "text": "เชื่อมถนนเหล่านี้กับเขตงาน มองหาถนนที่ขาดและทางตัน"
+    },
+    {
+      "key": "cityadvisor.risk.land.title",
+      "text": "บ้านที่มูลค่าที่ดินต่ำเกินไปที่ใกล้ถูกทิ้งร้าง: {0}"
+    },
+    {
+      "key": "cityadvisor.risk.land.cause",
+      "text": "อาคารเหล่านี้มีชั้นมากกว่าที่มูลค่าที่ดินรองรับได้ หลังที่แย่ที่สุดถูกตรวจแล้ว {0} จาก 5"
+    },
+    {
+      "key": "cityadvisor.risk.land.fix",
+      "text": "เพิ่มมูลค่าที่ดิน: สวนสาธารณะ ความปลอดภัย และทางเท้าที่มีต้นไม้ หรือลดความสูงของโซน"
+    },
+    {
+      "key": "cityadvisor.risk.noDown.title",
+      "text": "บ้าน{1}ที่ลดชั้นไม่ได้: {0}"
+    },
+    {
+      "key": "cityadvisor.risk.noDown.cause",
+      "text": "มีบ้าน{0}มากเกินไป บ้านเหล่านี้ลดชั้นไม่ได้: โซนไม่อนุญาต{1} ถ้าความต้องการยังลดลง บ้านจะถูกทิ้งร้าง"
+    },
+    {
+      "key": "cityadvisor.risk.noDown.causeLow",
+      "text": "มีบ้านรายได้ต่ำมากเกินไป รายได้ต่ำลดชั้นต่อไม่ได้ ถ้าความต้องการยังลดลง บ้านที่จนที่สุดจะถูกทิ้งร้าง"
+    },
+    {
+      "key": "cityadvisor.risk.noDown.fix",
+      "text": "อย่ากำหนดโซนชนชั้นนี้เพิ่ม เพิ่มความมั่งคั่งของบ้านเหล่านี้ หรืออนุญาตชนชั้นที่ต่ำกว่าในโซนของบ้าน"
+    },
+    {
+      "key": "cityadvisor.risk.down.title",
+      "text": "บ้าน{1}ที่จะลดชั้น: {0}"
+    },
+    {
+      "key": "cityadvisor.risk.down.cause",
+      "text": "มีบ้าน{0}มากเกินไป บ้านที่จนที่สุดจะลดเป็น{1} ถ้าที่ดินเหมาะสม"
+    },
+    {
+      "key": "cityadvisor.risk.down.fix",
+      "text": "ถ้าจะเก็บไว้ ให้เพิ่มความมั่งคั่ง \"ไป\" จะบอกว่าทำไมแต่ละหลังจึงจน"
+    },
+    {
+      "key": "cityadvisor.risk.consequence",
+      "text": "เกมจะทิ้งร้างบ้านเหล่านี้ ผู้อยู่อาศัยจะออกจากเมือง"
+    },
+    {
+      "key": "cityadvisor.risk.counter",
+      "text": "ตรวจแล้ว {0} จาก 5 ครั้ง"
+    },
+    {
+      "key": "cityadvisor.risk.banner.soon",
+      "text": "ใกล้ถูกทิ้งร้าง: {0}"
+    },
+    {
+      "key": "cityadvisor.risk.banner.down",
+      "text": "บ้านหลังนี้จะลดเป็น{0}"
+    },
+    {
+      "key": "cityadvisor.risk.banner.noDown",
+      "text": "บ้านหลังนี้ลดชั้นไม่ได้ ถ้าความต้องการยังลดลง จะถูกทิ้งร้าง"
+    },
+    {
+      "key": "cityadvisor.risk.short.flood",
+      "text": "น้ำท่วม"
+    },
+    {
+      "key": "cityadvisor.risk.short.road",
+      "text": "ไม่มีถนน"
+    },
+    {
+      "key": "cityadvisor.risk.short.route",
+      "text": "ไม่มีเส้นทางไปทำงาน"
+    },
+    {
+      "key": "cityadvisor.risk.short.land",
+      "text": "มูลค่าที่ดินต่ำเกินไป"
+    },
+    {
+      "key": "cityadvisor.risk.short.demand",
+      "text": "ความต้องการต่ำ"
     }
   ]
 }

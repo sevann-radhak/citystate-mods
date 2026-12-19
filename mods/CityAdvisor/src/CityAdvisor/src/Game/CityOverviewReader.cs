@@ -27,7 +27,42 @@ namespace CityAdvisor.src.Game
                 Pulse = ReadPulse(),
                 Economy = ReadEconomy(),
                 Demand = ReadDemand(),
+                Classes = ReadClasses(),
+                WarmingUp = ReadWarmingUp(),
             };
+        }
+
+        /// <summary>World.cityWarmingUp (P3). False on any error.</summary>
+        private static bool ReadWarmingUp()
+        {
+            try
+            {
+                return WarmingUpNow();
+            }
+            catch (System.Exception)
+            {
+                return false;
+            }
+        }
+
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
+        private static bool WarmingUpNow() => World._ != null && World.cityWarmingUp;
+
+        /// <summary>The game's class potentials (Economy.potentialINF to UC, written at the end of each pass) and the population. Null on any error.</summary>
+        private static ClassPotentials ReadClasses()
+        {
+            try
+            {
+                if (World._ == null)
+                {
+                    return null;
+                }
+                return new ClassPotentials(World._.population, Economy.potentialINF, Economy.potentialLC, Economy.potentialMC, Economy.potentialUC);
+            }
+            catch (System.Exception)
+            {
+                return null;
+            }
         }
 
         // Wealth from which a home moves up, in whole points: the game's potential is 1 from 41.0 (low) and 71.0 (middle).

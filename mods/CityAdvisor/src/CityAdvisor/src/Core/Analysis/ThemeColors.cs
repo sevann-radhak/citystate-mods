@@ -31,6 +31,9 @@ namespace CityAdvisor.src.Core.Analysis
         InkBlue,
         InkWatch,
         HeaderBody,
+
+        /// <summary>The line around every button, card and row (3 : 1 on the surfaces, WCAG 1.4.11). Keep it last: the tables go by position.</summary>
+        Border,
     }
 
     /// <summary>Hex values of every panel colour per theme (pure data, no Unity) and the WCAG contrast ratio.</summary>
@@ -41,12 +44,14 @@ namespace CityAdvisor.src.Core.Analysis
         {
             "#E6EFEA", "#D5E3DD", "#F7FAF7", "#CDE7E1", "#BFDAD3", "#23686A", "#B9CBC5", "#2E6F6A", "#F3ECD9",
             "#16343A", "#FFFFFF", "#3E5653", "#A8231B", "#7A4A00", "#1B6135", "#1C568F", "#7A6200", "#2B2B2B",
+            "#5F7A72",
         };
 
         private static readonly string[] DarkHex =
         {
             "#1E2526", "#151B1C", "#263031", "#2F4A48", "#33403F", "#25736F", "#3A4746", "#173E3B", "#F3ECD9",
             "#E6EEEC", "#FFFFFF", "#A9BAB7", "#FF9A90", "#FFC067", "#7ED49A", "#8CC4FF", "#F2D36B", "#E6EEEC",
+            "#7C9C98",
         };
 
         /// <summary>The mod's own colour of a category, used when the game's one is grey or missing. Palette.ForCategory falls back to it.</summary>
@@ -97,15 +102,19 @@ namespace CityAdvisor.src.Core.Analysis
         /// <summary>The contrast the card ink must have on a card (WCAG AAA for normal text).</summary>
         public const double CardMutedMinContrast = 7.0;
 
+        /// <summary>The share of the category colour in the background of a card, and of a chosen card.</summary>
+        public const double CardMix = 0.06;
+        public const double ActiveCardMix = 0.14;
+
         /// <summary>
         /// Background of a category card: the surface (white in the light theme, the row background in the dark one) mixed with the
-        /// colour of the category. The mix is as strong as it can be (30 or 45 % dark, 22 or 42 % light) while every ink of the panel
-        /// still has a contrast of 4.5 or more on it and the card ink of the second lines 7 or more, so a bright category colour never makes the text of the card unreadable.
+        /// colour of the category. The mix is very low (6 %, 14 % for a chosen card): the cards look neutral and only the strip and the icon
+        /// carry the colour. It is cut further when needed, so every ink of the panel still has a contrast of 4.5 or more on it and the card ink of the second lines 7 or more, so a bright category colour never makes the text of the card unreadable.
         /// </summary>
         public static string CategoryCardTint(UiTheme theme, string categoryHex, bool active)
         {
             string surface = theme == UiTheme.Dark ? Hex(theme, ColorRole.RowBackground) : "#FFFFFF";
-            double mix = theme == UiTheme.Dark ? (active ? 0.45 : 0.30) : (active ? 0.42 : 0.22);
+            double mix = active ? ActiveCardMix : CardMix;
             string tint = Mix(surface, categoryHex, mix);
             while (mix > 0.0 && !CardInksRead(theme, tint))
             {
@@ -151,6 +160,29 @@ namespace CityAdvisor.src.Core.Analysis
         public static string Hex(UiTheme theme, ColorRole role)
         {
             return (theme == UiTheme.Dark ? DarkHex : LightHex)[(int)role];
+        }
+
+        /// <summary>
+        /// The colour to give to a text (a "&lt;color&gt;" tag or the colour of a label) so the screen shows <paramref name="hex"/>. The game draws in
+        /// linear space and darkens the colour of every text one time, but not the colour of a box: the muted ink of the dark theme, 7 : 1 in the table, was drawn at about 3 : 1
+        /// (measured in the game). The dark theme undoes that step. The light theme keeps its colours: there the step only makes the ink stronger.
+        /// </summary>
+        public static string TagHex(UiTheme theme, string hex)
+        {
+            if (theme != UiTheme.Dark)
+            {
+                return hex;
+            }
+
+            string h = hex.TrimStart('#');
+            string tag = "#";
+            for (int i = 0; i < 6; i += 2)
+            {
+                double linear = Convert.ToInt32(h.Substring(i, 2), 16) / 255.0;
+                double gamma = linear <= 0.0031308 ? linear * 12.92 : (1.055 * Math.Pow(linear, 1.0 / 2.4)) - 0.055;
+                tag += ((int)Math.Round(gamma * 255.0)).ToString("X2");
+            }
+            return tag;
         }
 
         /// <summary>WCAG 2.1 contrast ratio of two "#RRGGBB" colours, from 1 to 21.</summary>

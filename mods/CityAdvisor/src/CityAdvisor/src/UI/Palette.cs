@@ -60,6 +60,9 @@ namespace CityAdvisor.src.UI
         public static Color ActiveButton => Of(ColorRole.ActiveButton);
         public static Color Track => Of(ColorRole.Track);
 
+        /// <summary>The line around buttons, cards and rows (3 : 1 or more on the surfaces of its theme).</summary>
+        public static Color Border => Of(ColorRole.Border);
+
         // Panel text. Every ink reads (4.5 : 1 or more) on the surfaces of its theme; see ThemeColors and its tests.
         public static Color Header => Of(ColorRole.Header);
         public static Color HeaderInk => Of(ColorRole.HeaderInk);
@@ -117,6 +120,18 @@ namespace CityAdvisor.src.UI
         public static Color InkOn(Color fill)
         {
             return Hex(ThemeColors.InkFor("#" + ColorUtility.ToHtmlStringRGB(fill)));
+        }
+
+        /// <summary>The value of a text tag that shows this colour on the panel (see ThemeColors.TagHex).</summary>
+        public static string TagHex(Color color)
+        {
+            return ThemeColors.TagHex(Theme, "#" + ColorUtility.ToHtmlStringRGB(color));
+        }
+
+        /// <summary>The same, for the colour property of a label: the game darkens it in the same way. For the secondary inks; the main ink is strong as it is.</summary>
+        public static Color TextInk(Color color)
+        {
+            return Hex(TagHex(color));
         }
 
         // Map markers
@@ -177,7 +192,7 @@ namespace CityAdvisor.src.UI
             }
         }
 
-        /// <summary>Pastel card background of a category. The active card has a stronger tint.</summary>
+        /// <summary>Near-neutral card background of a category. The active card has a little more of its colour.</summary>
         public static Color CardTint(Category category, bool active)
         {
             // The mix is cut when a bright category colour would make an ink of the panel unreadable (ThemeColors, 4.5 : 1).
@@ -256,13 +271,5 @@ namespace CityAdvisor.src.UI
 
         /// <summary>Body ink of the header counts (SPEC v8.5): #2B2B2B.</summary>
         public static Color HeaderBody => Of(ColorRole.HeaderBody);
-
-        /// <summary>A header count in its level colour, kept near the body ink: 35 % level + 65 % #2B2B2B.</summary>
-        public static Color HeaderTint(Color level)
-        {
-            Color c = Color.Lerp(HeaderBody, level, 0.35f);
-            c.a = 1f;
-            return c;
-        }
     }
 }

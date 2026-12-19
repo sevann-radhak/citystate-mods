@@ -90,7 +90,7 @@
     },
     {
       "key": "cityadvisor.action.showBuildings",
-      "text": "Show buildings ({0})"
+      "text": "Buildings ({0})"
     },
     {
       "key": "cityadvisor.action.goBuilding",
@@ -1754,7 +1754,7 @@
     },
     {
       "key": "cityadvisor.panel.icons",
-      "text": "Show/Hide ({0})"
+      "text": "Icons ({0})"
     },
     {
       "key": "cityadvisor.panel.iconsTooltip",
@@ -3566,7 +3566,7 @@
     },
     {
       "key": "cityadvisor.action.showHomesStops",
-      "text": "Show homes and stops"
+      "text": "Homes and stops"
     },
     {
       "key": "cityadvisor.coach.jobs.none",
@@ -3919,6 +3919,438 @@
     {
       "key": "cityadvisor.city.practices.check",
       "text": "<b>Check your choice.</b> After a change, come back to this tab. If the balance or the demand gets worse, undo the change if you can."
+    },
+    {
+      "key": "cityadvisor.contract.wealth",
+      "text": "wealth breakdown"
+    },
+    {
+      "key": "cityadvisor.contract.classes",
+      "text": "class outlook"
+    },
+    {
+      "key": "cityadvisor.home.title",
+      "text": "Wealth of this home"
+    },
+    {
+      "key": "cityadvisor.home.classLow",
+      "text": "Low-income home"
+    },
+    {
+      "key": "cityadvisor.home.classMiddle",
+      "text": "Middle-income home"
+    },
+    {
+      "key": "cityadvisor.home.classHigh",
+      "text": "High-income home"
+    },
+    {
+      "key": "cityadvisor.home.nameLow",
+      "text": "low income"
+    },
+    {
+      "key": "cityadvisor.home.nameMiddle",
+      "text": "middle income"
+    },
+    {
+      "key": "cityadvisor.home.nameHigh",
+      "text": "high income"
+    },
+    {
+      "key": "cityadvisor.home.status.toMiddle",
+      "text": "{0} points more to move up to middle income."
+    },
+    {
+      "key": "cityadvisor.home.status.toHigh",
+      "text": "{0} points more to move up to high income."
+    },
+    {
+      "key": "cityadvisor.home.status.readyMiddle",
+      "text": "Wealth is enough for middle income."
+    },
+    {
+      "key": "cityadvisor.home.status.readyHigh",
+      "text": "Wealth is enough for high income."
+    },
+    {
+      "key": "cityadvisor.home.status.below",
+      "text": "{0} points below the minimum of its class."
+    },
+    {
+      "key": "cityadvisor.home.status.above",
+      "text": "{0} points above the minimum of its class."
+    },
+    {
+      "key": "cityadvisor.home.status.zero",
+      "text": "The rows add up to {0}. Wealth does not go below 0."
+    },
+    {
+      "key": "cityadvisor.home.status.tooltip",
+      "text": "Wealth is one condition to move up. The game also needs demand for the higher class, that class allowed in the zone, and land that fits."
+    },
+    {
+      "key": "cityadvisor.home.chip.ready",
+      "text": "Ready"
+    },
+    {
+      "key": "cityadvisor.home.chip.low",
+      "text": "Too low"
+    },
+    {
+      "key": "cityadvisor.home.row.jobs",
+      "text": "Jobs"
+    },
+    {
+      "key": "cityadvisor.home.row.health",
+      "text": "Health"
+    },
+    {
+      "key": "cityadvisor.home.row.housing",
+      "text": "Housing"
+    },
+    {
+      "key": "cityadvisor.home.row.taxes",
+      "text": "Taxes"
+    },
+    {
+      "key": "cityadvisor.home.row.commute",
+      "text": "Commute"
+    },
+    {
+      "key": "cityadvisor.home.row.canWin",
+      "text": "can win {0}"
+    },
+    {
+      "key": "cityadvisor.home.brake",
+      "text": "Main brake"
+    },
+    {
+      "key": "cityadvisor.home.cause.noWorkers",
+      "text": "Nobody in this home is of working age. The jobs row counts 0."
+    },
+    {
+      "key": "cityadvisor.home.fix.noWorkers",
+      "text": "Raise the other rows: housing and taxes."
+    },
+    {
+      "key": "cityadvisor.home.cause.unemployed",
+      "text": "{0}% of the workers have no job. Each one counts as productivity 0. This takes {1} points."
+    },
+    {
+      "key": "cityadvisor.home.fix.unemployed",
+      "text": "Zone jobs near this home, with a good road or bus to them."
+    },
+    {
+      "key": "cityadvisor.home.cause.weakJobs",
+      "text": "The residents work where productivity is {0} of 100. This takes {1} points."
+    },
+    {
+      "key": "cityadvisor.home.fix.weakJobs",
+      "text": "Raise the productivity of those workplaces: education, quality of life and fewer empty posts. Better jobs nearby also help."
+    },
+    {
+      "key": "cityadvisor.home.cause.health",
+      "text": "Health of this home is {0} of 100. Healthcare costs take {1} points."
+    },
+    {
+      "key": "cityadvisor.home.fix.health",
+      "text": "Put a good hospital near it. Parks, clean air and quiet streets also raise health."
+    },
+    {
+      "key": "cityadvisor.home.cause.land",
+      "text": "The land is expensive for this class (land affordability {0} of 100). This takes {1} points."
+    },
+    {
+      "key": "cityadvisor.home.fix.land",
+      "text": "Zone this class on cheaper land, or allow a higher class here. Expensive land suits high income."
+    },
+    {
+      "key": "cityadvisor.home.cause.floors",
+      "text": "The building has {0} floors. Each floor makes it more expensive. This takes {1} points."
+    },
+    {
+      "key": "cityadvisor.home.fix.floors",
+      "text": "Lower the maximum height of the zone for this class."
+    },
+    {
+      "key": "cityadvisor.home.cause.garage",
+      "text": "With {0} floors and little surface parking, the building needs an underground garage. This takes {1} points."
+    },
+    {
+      "key": "cityadvisor.home.fix.garage",
+      "text": "Keep the zone under 10 floors, or leave more surface parking."
+    },
+    {
+      "key": "cityadvisor.home.cause.shape",
+      "text": "The shape of the building makes it expensive. This takes about {0} points."
+    },
+    {
+      "key": "cityadvisor.home.fix.shape",
+      "text": "Use a compact block. For this class it is cheaper than thin wings and courtyards."
+    },
+    {
+      "key": "cityadvisor.home.cause.livability",
+      "text": "Livability is {0} of 100. This takes {1} points."
+    },
+    {
+      "key": "cityadvisor.home.fix.livability",
+      "text": "Give the lot wings and courtyards, trees and decoration, and fewer residents for its size."
+    },
+    {
+      "key": "cityadvisor.home.cause.housingOther",
+      "text": "Housing gives {0} of {1} possible points."
+    },
+    {
+      "key": "cityadvisor.home.cause.taxes",
+      "text": "Taxes take {0} points."
+    },
+    {
+      "key": "cityadvisor.home.cause.taxesPlus",
+      "text": "Taxes give {0} points. With 0% they would give {1}."
+    },
+    {
+      "key": "cityadvisor.home.fix.taxes",
+      "text": "Lower the tax of {0}. It counts 60%. The tax of the workplaces counts 40%."
+    },
+    {
+      "key": "cityadvisor.home.cause.commute",
+      "text": "The average commute is {0} seconds. Above 400 seconds it takes points: here {1}."
+    },
+    {
+      "key": "cityadvisor.home.fix.commute",
+      "text": "Add bus lines, or zone jobs closer to this home."
+    },
+    {
+      "key": "cityadvisor.home.cause.none",
+      "text": "No row can win more than half a point."
+    },
+    {
+      "key": "cityadvisor.home.seeClass",
+      "text": "See its class"
+    },
+    {
+      "key": "cityadvisor.home.formulaChanged",
+      "text": "The game changed its formula. The breakdown stays hidden until a new version of the mod."
+    },
+    {
+      "key": "cityadvisor.settings.homeCard",
+      "text": "Home wealth card"
+    },
+    {
+      "key": "cityadvisor.class.state.stable",
+      "text": "Stable"
+    },
+    {
+      "key": "cityadvisor.class.state.falling",
+      "text": "Falling"
+    },
+    {
+      "key": "cityadvisor.class.state.downgrade",
+      "text": "Move-down risk"
+    },
+    {
+      "key": "cityadvisor.class.state.abandon",
+      "text": "Abandon risk"
+    },
+    {
+      "key": "cityadvisor.class.outlook",
+      "text": "Outlook"
+    },
+    {
+      "key": "cityadvisor.class.supported",
+      "text": "{0} live here. Their wealth supports {1}."
+    },
+    {
+      "key": "cityadvisor.class.toward",
+      "text": "Demand today: {0}. It moves toward {1}, about {2} a day."
+    },
+    {
+      "key": "cityadvisor.class.downIn",
+      "text": "Homes can move down a class in about {0}."
+    },
+    {
+      "key": "cityadvisor.class.abandonIn",
+      "text": "Homes can be abandoned in about {0}."
+    },
+    {
+      "key": "cityadvisor.class.downNow",
+      "text": "Homes of this class can move down now."
+    },
+    {
+      "key": "cityadvisor.class.abandonNow",
+      "text": "Homes of this class can be abandoned now."
+    },
+    {
+      "key": "cityadvisor.class.days",
+      "text": "{0} days"
+    },
+    {
+      "key": "cityadvisor.class.months",
+      "text": "{0} months"
+    },
+    {
+      "key": "cityadvisor.class.justified",
+      "text": "Only {0}% of these residents earn enough for this class."
+    },
+    {
+      "key": "cityadvisor.class.firstHeading",
+      "text": "First to fall"
+    },
+    {
+      "key": "cityadvisor.class.homeRow",
+      "text": "Wealth {0} · {1} residents · {2}"
+    },
+    {
+      "key": "cityadvisor.class.highNote",
+      "text": "High income does not come from outside. It only grows when middle-income homes reach wealth 71."
+    },
+    {
+      "key": "cityadvisor.class.help",
+      "text": "<b>Class outlook</b>\nEach day the game moves the demand of a class toward what the wealth of its homes supports.\nWhen the demand is below minus the residents of a home, that home can move down a class. 60 lower, it can be abandoned.\nMigration also adds low and middle income. It is not counted: this is an estimate."
+    },
+    {
+      "key": "cityadvisor.class.fix.low",
+      "text": "Do not zone more low income for now. If unemployment is high, zone jobs first."
+    },
+    {
+      "key": "cityadvisor.class.fix.middle",
+      "text": "Raise the wealth of these homes (Go shows why), or allow low income in their zones."
+    },
+    {
+      "key": "cityadvisor.class.fix.high",
+      "text": "Raise the wealth of these homes (Go shows why), or allow middle income in their zones."
+    },
+    {
+      "key": "cityadvisor.class.card.titleDown",
+      "text": "{0}: homes will move down a class"
+    },
+    {
+      "key": "cityadvisor.class.card.titleAbandon",
+      "text": "{0}: abandonment risk"
+    },
+    {
+      "key": "cityadvisor.class.card.cause",
+      "text": "{0} live in these homes. Their wealth supports {1}. The demand falls about {2} a day."
+    },
+    {
+      "key": "cityadvisor.class.card.consequence",
+      "text": "In about {0}, the game moves down or abandons the poorest homes of this class."
+    },
+    {
+      "key": "cityadvisor.risk.flood.title",
+      "text": "Flooded homes about to be abandoned: {0}"
+    },
+    {
+      "key": "cityadvisor.risk.flood.cause",
+      "text": "The game finds water on these lots. After 5 checks it abandons the home. The worst has {0} of 5."
+    },
+    {
+      "key": "cityadvisor.risk.flood.fix",
+      "text": "Stop the water on these lots, or zone them for something else."
+    },
+    {
+      "key": "cityadvisor.risk.road.title",
+      "text": "Homes without road access about to be abandoned: {0}"
+    },
+    {
+      "key": "cityadvisor.risk.road.cause",
+      "text": "These lots lost their road. After 5 checks the game abandons the home. The worst has {0} of 5."
+    },
+    {
+      "key": "cityadvisor.risk.road.fix",
+      "text": "Connect these lots to a road again."
+    },
+    {
+      "key": "cityadvisor.risk.route.title",
+      "text": "Homes with no route to jobs about to be abandoned: {0}"
+    },
+    {
+      "key": "cityadvisor.risk.route.cause",
+      "text": "Most residents find no route to work. This is not a long commute: there is no path. The worst has {0} of 5."
+    },
+    {
+      "key": "cityadvisor.risk.route.fix",
+      "text": "Connect these streets to the job areas. Look for cut roads and dead ends."
+    },
+    {
+      "key": "cityadvisor.risk.land.title",
+      "text": "Homes on too low land value about to be abandoned: {0}"
+    },
+    {
+      "key": "cityadvisor.risk.land.cause",
+      "text": "These buildings have more floors than their land value supports. The worst has {0} of 5."
+    },
+    {
+      "key": "cityadvisor.risk.land.fix",
+      "text": "Raise the land value: parks, safety and sidewalks with trees. Or lower the height of the zone."
+    },
+    {
+      "key": "cityadvisor.risk.noDown.title",
+      "text": "{1} homes that cannot move down a class: {0}"
+    },
+    {
+      "key": "cityadvisor.risk.noDown.cause",
+      "text": "There are too many {0} homes. These cannot move down: their zone does not allow {1}. If demand keeps falling, they are abandoned."
+    },
+    {
+      "key": "cityadvisor.risk.noDown.causeLow",
+      "text": "There are too many low-income homes. Low income cannot move down. If demand keeps falling, the poorest are abandoned."
+    },
+    {
+      "key": "cityadvisor.risk.noDown.fix",
+      "text": "Do not zone more of this class. Raise the wealth of these homes, or allow the class below in their zones."
+    },
+    {
+      "key": "cityadvisor.risk.down.title",
+      "text": "{1} homes that will move down a class: {0}"
+    },
+    {
+      "key": "cityadvisor.risk.down.cause",
+      "text": "There are too many {0} homes. The poorest move down to {1}, if the land fits."
+    },
+    {
+      "key": "cityadvisor.risk.down.fix",
+      "text": "To keep them, raise their wealth. Go shows why each one is poor."
+    },
+    {
+      "key": "cityadvisor.risk.consequence",
+      "text": "The game abandons these homes. Their residents leave the city."
+    },
+    {
+      "key": "cityadvisor.risk.counter",
+      "text": "{0} of 5 checks"
+    },
+    {
+      "key": "cityadvisor.risk.banner.soon",
+      "text": "About to be abandoned: {0}."
+    },
+    {
+      "key": "cityadvisor.risk.banner.down",
+      "text": "This home will move down to {0}."
+    },
+    {
+      "key": "cityadvisor.risk.banner.noDown",
+      "text": "This home cannot move down. If demand keeps falling, it is abandoned."
+    },
+    {
+      "key": "cityadvisor.risk.short.flood",
+      "text": "flood"
+    },
+    {
+      "key": "cityadvisor.risk.short.road",
+      "text": "no road"
+    },
+    {
+      "key": "cityadvisor.risk.short.route",
+      "text": "no route to jobs"
+    },
+    {
+      "key": "cityadvisor.risk.short.land",
+      "text": "land value too low"
+    },
+    {
+      "key": "cityadvisor.risk.short.demand",
+      "text": "low demand"
     }
   ]
 }

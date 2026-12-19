@@ -17,6 +17,7 @@ namespace CityAdvisor.Tests
         private static HashSet<string> UsedKeys()
         {
             var keys = new HashSet<string>();
+            keys.UnionWith(WealthKeys.Keys);
 
             foreach (FieldInfo field in typeof(TextKeys).GetFields(BindingFlags.Public | BindingFlags.Static))
             {

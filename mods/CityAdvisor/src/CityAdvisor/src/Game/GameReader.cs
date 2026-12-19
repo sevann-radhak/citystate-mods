@@ -79,6 +79,12 @@ namespace CityAdvisor.src.Game
         /// <summary>Set when the last crime read stopped on an error: the message, for one diagnostics line. Null otherwise.</summary>
         public string CrimeReadError { get; private set; }
 
+        /// <summary>The error of the last read of the wealth values (CityState.WealthHomes is then null). Null when all went well.</summary>
+        public string WealthReadError { get; private set; }
+
+        /// <summary>The error of the last read of the abandon counters (P3: they are then 0). Null when all went well.</summary>
+        public string AbandonReadError { get; private set; }
+
         /// <summary>Largest gap, in points, between the mod's school quality (<see cref="CrimeMath.SchoolQuality"/>) and the game's, in the last crime read. -1 when no school was compared.</summary>
         public float SchoolQualityGap { get; private set; } = -1f;
 
