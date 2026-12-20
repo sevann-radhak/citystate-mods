@@ -2,7 +2,20 @@
 
 A read-only advisor for Citystate Metropolis. It shows public services, explains problems, and proposes where to build next. It never changes the city.
 
-**Version:** 1.3.1 · **Languages:** 14 · **Tests:** 1283 (+19 local contract tests) · **License:** MIT
+**Version:** 1.3.2 · **Languages:** 14 · **Tests:** 1369 (+19 local contract tests) · **License:** MIT
+
+## Changes in 1.3.2
+
+From a full playtest of a new city up to star 2 (11,000 residents). Details: [`docs/SPEC-v1.3.2.md`](../../docs/SPEC-v1.3.2.md), [`docs/playtest-1.3.2/INFORME-2.md`](../../docs/playtest-1.3.2/INFORME-2.md).
+
+- **One card per full building.** A full building gets one card with the best fix. When EXPAND is cheaper per place, the card of the building stays, with places, price, monthly cost and the View and Go buttons. When a new building is better, the card with the build plan stays.
+- **Real cost of EXPAND.** Services and networks (water, power) give the extra places and the extra monthly cost of the game. Measured in game: water +₼896 said, +₼895 real; schools, hospital and police within 2-9 % (the game pays extra workers for a short time after an expansion).
+- **Warnings before the problem.** Services warn when a building is nearly full, with the months left. After an expansion the forecast uses the new places at once.
+- **One card per school type.** Elementary, high school and university are told apart. The university waits until about 15,000 residents.
+- **Unemployment.** The watch card shows one rate, the one the game shows, from 10 % (before the game's alert at 12 %).
+- **Energy.** A plant at its top level is not told to expand: the card says to build another plant.
+- **Clearer texts and fixes.** 26 fixes in all (F1-F11 from the first playtest, N1-N15 from the second), each with a test.
+- **Tutorials (release rule).** The welcome tour is unchanged (about 29 s, limit 30 s). What's new has one 1.3.2 card: about 6 s from 1.3.1 and at most about 15 s from any older version (three cards).
 
 ## Changes in 1.3.1
 
