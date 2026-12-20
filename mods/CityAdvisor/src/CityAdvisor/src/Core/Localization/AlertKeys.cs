@@ -32,6 +32,7 @@ namespace CityAdvisor.src.Core.Localization
         public const string WorkersCauseHired = Prefix + "workers.causeHired";
         public const string WorkersFixWait = Prefix + "workers.fixWait";
         public const string WorkersFixRoute = Prefix + "workers.fixRoute";
+        public const string WorkersFixNew = Prefix + "workers.fixNew";
 
         public const string LandTitle = Prefix + "land.title";
         public const string LandCause = Prefix + "land.cause";
@@ -76,7 +77,7 @@ namespace CityAdvisor.src.Core.Localization
                 {
                     JobsCause, JobsFixZone, JobsFixTax, JobsFixRoute, JobsSector, JobsGrowthTitle, JobsStopTitle, JobsNoteSmall,
                     JobsGrowthFixZone, JobsGrowthFixRoute,
-                    WorkersCause, WorkersFix, WorkersJobless, WorkersCauseHired, WorkersFixWait, WorkersFixRoute,
+                    WorkersCause, WorkersFix, WorkersJobless, WorkersCauseHired, WorkersFixWait, WorkersFixRoute, WorkersFixNew,
                     LandCause, LandFixSecurity, LandFixAir, LandFixRoad, LandNote, ParkingCause, ParkingFix, AccessCause, AccessFix,
                     FloodCause, FloodFix, PartSecurity, PartAir, PartRoad,
                 };

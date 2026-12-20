@@ -2454,11 +2454,11 @@
     },
     {
       "key": "cityadvisor.coach.tax.points",
-      "text": "每月降 1 点。现在可以降 {0} 点而收支不为负（每点每月 {1}）。"
+      "text": "现在可以降 {0} 点而收支不为负（每点每月 {1}）。"
     },
     {
       "key": "cityadvisor.coach.tax.points.one",
-      "text": "每月降 1 点。现在可以降 {0} 点而收支不为负（每点每月 {1}）。"
+      "text": "现在可以降 {0} 点而收支不为负（每点每月 {1}）。"
     },
     {
       "key": "cityadvisor.coach.tax.sources",
@@ -4387,6 +4387,10 @@
     {
       "key": "cityadvisor.alert.workers.fixWait",
       "text": "现在无需操作。等几天再说。"
+    },
+    {
+      "key": "cityadvisor.alert.workers.fixNew",
+      "text": "新建筑：它会在最初 3 个月内招聘工人。请等待，然后再检查。"
     },
     {
       "key": "cityadvisor.alert.workers.fixRoute",

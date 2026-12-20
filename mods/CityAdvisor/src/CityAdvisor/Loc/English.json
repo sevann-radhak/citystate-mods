@@ -2450,11 +2450,11 @@
     },
     {
       "key": "cityadvisor.coach.tax.points",
-      "text": "Lower 1 point per month. You can lower {0} points now without a negative balance ({1}/month per point)."
+      "text": "You can lower {0} points now without a negative balance ({1}/month per point)."
     },
     {
       "key": "cityadvisor.coach.tax.points.one",
-      "text": "Lower 1 point per month. You can lower {0} point now without a negative balance ({1}/month per point)."
+      "text": "You can lower {0} point now without a negative balance ({1}/month per point)."
     },
     {
       "key": "cityadvisor.coach.tax.sources",
@@ -4383,6 +4383,10 @@
     {
       "key": "cityadvisor.alert.workers.fixWait",
       "text": "Nothing to do now. Wait some days."
+    },
+    {
+      "key": "cityadvisor.alert.workers.fixNew",
+      "text": "New building: it hires its workers in its first 3 months. Wait, then check again."
     },
     {
       "key": "cityadvisor.alert.workers.fixRoute",

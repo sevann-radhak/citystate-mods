@@ -2454,11 +2454,11 @@
     },
     {
       "key": "cityadvisor.coach.tax.points",
-      "text": "Senke 1 Punkt pro Monat. Du kannst jetzt {0} Punkte senken, ohne negative Bilanz ({1}/Monat pro Punkt)."
+      "text": "Du kannst jetzt {0} Punkte senken, ohne negative Bilanz ({1}/Monat pro Punkt)."
     },
     {
       "key": "cityadvisor.coach.tax.points.one",
-      "text": "Senke 1 Punkt pro Monat. Du kannst jetzt {0} Punkt senken, ohne negative Bilanz ({1}/Monat pro Punkt)."
+      "text": "Du kannst jetzt {0} Punkt senken, ohne negative Bilanz ({1}/Monat pro Punkt)."
     },
     {
       "key": "cityadvisor.coach.tax.sources",
@@ -4387,6 +4387,10 @@
     {
       "key": "cityadvisor.alert.workers.fixWait",
       "text": "Jetzt gibt es nichts zu tun. Warte ein paar Tage."
+    },
+    {
+      "key": "cityadvisor.alert.workers.fixNew",
+      "text": "Neues Gebäude: Es stellt seine Arbeiter in den ersten 3 Monaten ein. Warte und prüfe es danach erneut."
     },
     {
       "key": "cityadvisor.alert.workers.fixRoute",

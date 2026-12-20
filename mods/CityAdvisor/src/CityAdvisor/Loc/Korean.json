@@ -2454,11 +2454,11 @@
     },
     {
       "key": "cityadvisor.coach.tax.points",
-      "text": "한 달에 1포인트씩 낮추세요. 수지가 적자가 되지 않게 지금 {0}포인트 낮출 수 있습니다(포인트당 월 {1})."
+      "text": "수지가 적자가 되지 않게 지금 {0}포인트 낮출 수 있습니다(포인트당 월 {1})."
     },
     {
       "key": "cityadvisor.coach.tax.points.one",
-      "text": "한 달에 1포인트씩 낮추세요. 수지가 적자가 되지 않게 지금 {0}포인트 낮출 수 있습니다(포인트당 월 {1})."
+      "text": "수지가 적자가 되지 않게 지금 {0}포인트 낮출 수 있습니다(포인트당 월 {1})."
     },
     {
       "key": "cityadvisor.coach.tax.sources",
@@ -4387,6 +4387,10 @@
     {
       "key": "cityadvisor.alert.workers.fixWait",
       "text": "지금은 할 일이 없습니다. 며칠 기다리세요."
+    },
+    {
+      "key": "cityadvisor.alert.workers.fixNew",
+      "text": "새 건물입니다. 처음 3개월 동안 직원을 고용합니다. 기다린 다음 다시 확인하세요."
     },
     {
       "key": "cityadvisor.alert.workers.fixRoute",

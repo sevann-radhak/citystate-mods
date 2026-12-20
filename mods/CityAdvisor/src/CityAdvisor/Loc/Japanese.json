@@ -2454,11 +2454,11 @@
     },
     {
       "key": "cityadvisor.coach.tax.points",
-      "text": "月に1ポイントずつ下げてください。収支をマイナスにせず、今は{0}ポイント下げられます（1ポイントあたり月{1}）。"
+      "text": "収支をマイナスにせず、今は{0}ポイント下げられます（1ポイントあたり月{1}）。"
     },
     {
       "key": "cityadvisor.coach.tax.points.one",
-      "text": "月に1ポイントずつ下げてください。収支をマイナスにせず、今は{0}ポイント下げられます（1ポイントあたり月{1}）。"
+      "text": "収支をマイナスにせず、今は{0}ポイント下げられます（1ポイントあたり月{1}）。"
     },
     {
       "key": "cityadvisor.coach.tax.sources",
@@ -4387,6 +4387,10 @@
     {
       "key": "cityadvisor.alert.workers.fixWait",
       "text": "今はできることはありません。数日待ってください。"
+    },
+    {
+      "key": "cityadvisor.alert.workers.fixNew",
+      "text": "新しい建物です。最初の3か月で労働者を雇います。待ってから、もう一度確認してください。"
     },
     {
       "key": "cityadvisor.alert.workers.fixRoute",

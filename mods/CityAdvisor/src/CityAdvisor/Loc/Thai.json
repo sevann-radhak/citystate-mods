@@ -2454,11 +2454,11 @@
     },
     {
       "key": "cityadvisor.coach.tax.points",
-      "text": "ลดทีละ 1 จุดต่อเดือน ตอนนี้ลดได้ {0} จุดโดยดุลไม่ติดลบ (จุดละ {1}/เดือน)"
+      "text": "ตอนนี้ลดได้ {0} จุดโดยดุลไม่ติดลบ (จุดละ {1}/เดือน)"
     },
     {
       "key": "cityadvisor.coach.tax.points.one",
-      "text": "ลดทีละ 1 จุดต่อเดือน ตอนนี้ลดได้ {0} จุดโดยดุลไม่ติดลบ (จุดละ {1}/เดือน)"
+      "text": "ตอนนี้ลดได้ {0} จุดโดยดุลไม่ติดลบ (จุดละ {1}/เดือน)"
     },
     {
       "key": "cityadvisor.coach.tax.sources",
@@ -4387,6 +4387,10 @@
     {
       "key": "cityadvisor.alert.workers.fixWait",
       "text": "ตอนนี้ไม่มีอะไรต้องทำ รอสักสองสามวัน"
+    },
+    {
+      "key": "cityadvisor.alert.workers.fixNew",
+      "text": "อาคารใหม่: จะจ้างคนงานในช่วง 3 เดือนแรก รอแล้วค่อยตรวจสอบอีกครั้ง"
     },
     {
       "key": "cityadvisor.alert.workers.fixRoute",

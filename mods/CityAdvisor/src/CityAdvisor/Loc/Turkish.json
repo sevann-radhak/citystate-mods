@@ -2454,11 +2454,11 @@
     },
     {
       "key": "cityadvisor.coach.tax.points",
-      "text": "Ayda 1 puan indir. Şimdi negatif bilanço olmadan {0} puan indirebilirsin (puan başına ayda {1})."
+      "text": "Şimdi negatif bilanço olmadan {0} puan indirebilirsin (puan başına ayda {1})."
     },
     {
       "key": "cityadvisor.coach.tax.points.one",
-      "text": "Ayda 1 puan indir. Şimdi negatif bilanço olmadan {0} puan indirebilirsin (puan başına ayda {1})."
+      "text": "Şimdi negatif bilanço olmadan {0} puan indirebilirsin (puan başına ayda {1})."
     },
     {
       "key": "cityadvisor.coach.tax.sources",
@@ -4387,6 +4387,10 @@
     {
       "key": "cityadvisor.alert.workers.fixWait",
       "text": "Şimdilik yapacak bir şey yok. Birkaç gün bekleyin."
+    },
+    {
+      "key": "cityadvisor.alert.workers.fixNew",
+      "text": "Yeni bina: işçilerini ilk 3 ayında işe alır. Bekleyin, sonra tekrar kontrol edin."
     },
     {
       "key": "cityadvisor.alert.workers.fixRoute",

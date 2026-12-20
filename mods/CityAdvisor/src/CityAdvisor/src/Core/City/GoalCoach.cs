@@ -399,6 +399,11 @@ namespace CityAdvisor.src.Core.City
         private static List<CoachStep> Population(CoachInputs input)
         {
             List<CoachStep> steps = Pulse(input, 14, 3);
+            if (JobsLimitGrowth(input.Economy))
+            {
+                // 1.4.0 R8: the jobs come first in the reasons too.
+                steps.Insert(0, Step(CoachKeys.Jobs, Round1(input.Economy.Unemployment), Rounding.Whole(input.Economy.JobDemand)));
+            }
             if (input.Economy != null)
             {
                 steps.Add(input.Economy.ResidentialDemand < 1f

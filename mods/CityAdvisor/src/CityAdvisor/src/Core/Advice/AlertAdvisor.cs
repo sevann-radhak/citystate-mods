@@ -229,6 +229,9 @@ namespace CityAdvisor.src.Core.Advising
 
         // ---------- Businesses without workers ----------
 
+        /// <summary>1.4.0 R9: a building younger than this (months) is still hiring (LotUtils: the game waits 3 months to develop a lot).</summary>
+        public const int NewBuildingMonths = 3;
+
         private static Advice Workers(CitySnapshot city, IReadOnlyList<int> counts)
         {
             int count = Count(counts, GameAlert.NoWorkforce, GameAlert.NoWorkforceWarning);
@@ -250,6 +253,20 @@ namespace CityAdvisor.src.Core.Advising
                     Severity = Severity.Watch,
                     CauseKey = AlertKeys.WorkersCauseHired,
                     FixKey = AlertKeys.WorkersFixWait,
+                    NoteKey = null,
+                    ConsequenceKey = TextKeys.ConsequenceAlertWorkers,
+                    Args = new object[] { count, missing, city.State.Jobs?.ResidentialDemand ?? 0, jobless },
+                };
+            }
+
+            // 1.4.0 R9: every marked building is new: it still hires (the game develops a lot only from 3 months too). Watch, wait.
+            if (missing > 0 && lots.Count > 0 && lots.All(l => l.AgeMonths is int age && age >= 0 && age < NewBuildingMonths))
+            {
+                return advice with
+                {
+                    Severity = Severity.Watch,
+                    CauseKey = AlertKeys.WorkersCause,
+                    FixKey = AlertKeys.WorkersFixNew,
                     NoteKey = null,
                     ConsequenceKey = TextKeys.ConsequenceAlertWorkers,
                     Args = new object[] { count, missing, city.State.Jobs?.ResidentialDemand ?? 0, jobless },

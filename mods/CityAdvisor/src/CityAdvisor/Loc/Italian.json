@@ -2454,11 +2454,11 @@
     },
     {
       "key": "cityadvisor.coach.tax.points",
-      "text": "Abbassa di 1 punto al mese. Ora puoi abbassare di {0} punti senza bilancio negativo ({1}/mese per punto)."
+      "text": "Ora puoi abbassare di {0} punti senza bilancio negativo ({1}/mese per punto)."
     },
     {
       "key": "cityadvisor.coach.tax.points.one",
-      "text": "Abbassa di 1 punto al mese. Ora puoi abbassare di {0} punto senza bilancio negativo ({1}/mese per punto)."
+      "text": "Ora puoi abbassare di {0} punto senza bilancio negativo ({1}/mese per punto)."
     },
     {
       "key": "cityadvisor.coach.tax.sources",
@@ -4387,6 +4387,10 @@
     {
       "key": "cityadvisor.alert.workers.fixWait",
       "text": "Per ora non c'è nulla da fare. Aspetta qualche giorno."
+    },
+    {
+      "key": "cityadvisor.alert.workers.fixNew",
+      "text": "Edificio nuovo: assume i suoi lavoratori nei primi 3 mesi. Aspetta, poi controlla di nuovo."
     },
     {
       "key": "cityadvisor.alert.workers.fixRoute",

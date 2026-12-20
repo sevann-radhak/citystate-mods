@@ -2454,11 +2454,11 @@
     },
     {
       "key": "cityadvisor.coach.tax.points",
-      "text": "Verlaag 1 punt per maand. Je kunt nu {0} punten verlagen zonder negatief saldo ({1}/maand per punt)."
+      "text": "Je kunt nu {0} punten verlagen zonder negatief saldo ({1}/maand per punt)."
     },
     {
       "key": "cityadvisor.coach.tax.points.one",
-      "text": "Verlaag 1 punt per maand. Je kunt nu {0} punt verlagen zonder negatief saldo ({1}/maand per punt)."
+      "text": "Je kunt nu {0} punt verlagen zonder negatief saldo ({1}/maand per punt)."
     },
     {
       "key": "cityadvisor.coach.tax.sources",
@@ -4387,6 +4387,10 @@
     {
       "key": "cityadvisor.alert.workers.fixWait",
       "text": "Nu valt er niets te doen. Wacht een paar dagen."
+    },
+    {
+      "key": "cityadvisor.alert.workers.fixNew",
+      "text": "Nieuw gebouw: het neemt zijn werknemers aan in de eerste 3 maanden. Wacht en kijk daarna opnieuw."
     },
     {
       "key": "cityadvisor.alert.workers.fixRoute",
