@@ -341,9 +341,12 @@ namespace CityAdvisor.src.Core.Pipeline
                 AddClass(ref h, e.High);
                 h.Add(e.Schools?.Count ?? 0);
                 h.Add(e.NoUniversityShare, 100);
+                h.Add(e.HasElementary);   // 1.3.2 F1
+                h.Add(e.HasHighSchool);
             }
 
             h.Add(overview.WarmingUp);
+            h.Add(overview.Settling);
             CityAdvisor.src.Core.City.ClassPotentials cp = overview.Classes;
             if (cp != null)
             {

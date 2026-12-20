@@ -1,5 +1,6 @@
 using CityAdvisor.src.Core.Advising;
 using CityAdvisor.src.Core.Analysis;
+using CityAdvisor.src.Core.Coverage;
 using CityAdvisor.src.Core.Domain;
 using CityAdvisor.src.Core.Localization;
 using CityAdvisor.src.Core.Outcomes;
@@ -52,7 +53,7 @@ namespace CityAdvisor.src.Core.City
                     break;
                 case "ms_education60":
                 case "ms_education90":
-                    steps = Education(input);
+                    steps = Education(input, goal);
                     break;
                 case "ms_schools":
                     steps = Schools(input);
@@ -257,7 +258,7 @@ namespace CityAdvisor.src.Core.City
 
         // ---- Education and schools ----
 
-        private static List<CoachStep> Education(CoachInputs input)
+        private static List<CoachStep> Education(CoachInputs input, MilestoneGoalView goal)
         {
             List<CoachStep> steps = new();
             CityEconomy e = input.Economy;
@@ -271,7 +272,17 @@ namespace CityAdvisor.src.Core.City
             {
                 steps.Add(Step(CoachKeys.EduFull, full));
             }
-            if (e.NoUniversityShare > 20f)
+
+            // 1.3.2 F1: a missing level first, then the high school; the university only for the 90 goal with a high school.
+            if (!e.HasElementary)
+            {
+                steps.Add(Step(CoachKeys.EduElementary));
+            }
+            else if (!e.HasHighSchool)
+            {
+                steps.Add(Step(CoachKeys.EduHighSchool));
+            }
+            if (e.HasHighSchool && e.NoUniversityShare > 20f && goal.LabelKey == "ms_education90")
             {
                 steps.Add(Step(CoachKeys.EduUniversity, Rounding.Whole(e.NoUniversityShare)));
             }
@@ -345,7 +356,17 @@ namespace CityAdvisor.src.Core.City
         private static List<CoachStep> Health(CoachInputs input)
         {
             List<CoachStep> steps = new();
-            if (input.Report?.Health == null)
+            if (input.Report == null)
+            {
+                return steps;
+            }
+
+            // 1.3.2 F10: no hospital at all: the step comes first, whether or not any home is at risk.
+            if (!HasHospital(input.Report))
+            {
+                steps.Add(Step(CoachKeys.HealthNoHospital));
+            }
+            if (input.Report.Health == null)
             {
                 return steps;
             }
@@ -367,7 +388,8 @@ namespace CityAdvisor.src.Core.City
                 return steps;
             }
 
-            foreach (PulsePart part in indicator.Parts.Take(count))
+            // 1.3.2 F7: a part at 90 or more is good enough; it is not a step.
+            foreach (PulsePart part in indicator.Parts.Where(p => p.Value < PulseCatalog.GoodEnough).Take(count))
             {
                 steps.Add(Step(CoachKeys.Part, new GameTextRef(part.Key), Rounding.Whole(part.Value)));
             }

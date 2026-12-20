@@ -145,7 +145,7 @@ namespace CityAdvisor.ContractTests
                 NeedMembers("Budget", "_", "GetGlobalFunding", "balance", "monthlyCashFlow", "WageIndex", "IsBankrupt", "CanAfford", "repayAmount", "investAmount", "withdrawAmount");
                 NeedMembers("EstateUtils", "serviceTypeData", "NextFloors", "ServiceMaxFloors", "FloorsToStep", "Occupants", "ServiceCapacityPerWorker",
                     "ServiceWorkersPerBlock", "ServiceCostPerWorker", "ServiceCostLot", "GetEstateLocKey", "GetEstateColor");
-                NeedMembers("PowerWaterWaste", "PeoplePerUnit", "power_Capacity", "power_Consumption", "water_Capacity", "water_Consumption",
+                NeedMembers("PowerWaterWaste", "IsUtility", "PeoplePerUnit", "power_Capacity", "power_Consumption", "water_Capacity", "water_Consumption",
                     "waste_Capacity", "waste_Consumption", "trashPileCount");
                 NeedMembers("World", "_", "estateManager", "population", "economy");
                 NeedMembers("Economy", "unemployment");   // the shown unemployment (1.3.0, C5)
@@ -167,7 +167,7 @@ namespace CityAdvisor.ContractTests
                 NeedMembers("LotData", "health", "floorsReal", "households", "residents", "booleans", "Occupants", "center");
                 NeedMembers("LotHousehold", "workLotIndex", "members", "GetWorkingMembers");
                 NeedMembers("LotUnit", "RequireUndergroundParking", "floodChecks", "roadlessPasses", "lostRoadAccess", "noRoutePasses", "lowLandValuePasses");
-                NeedMembers("World", "cityWarmingUp");
+                NeedMembers("World", "cityWarmingUp", "godLoopPasses");
                 NeedMembers("Economy", "potentialINF", "potentialLC", "potentialMC", "potentialUC", "toAbandon",
                     "DemandTooLowForThisLot", "CanConvertDown", "GetLotWealthPotential", "GetWealthClassShares");
                 NeedMembers("Estate", "demand", "population");

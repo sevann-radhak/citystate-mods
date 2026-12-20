@@ -37,7 +37,9 @@ namespace CityAdvisor.src.Game
                 }
 
                 int day = w.day;
-                return day >= 0 && day < w.populationByDay.Length ? w.population - w.populationByDay[day] : (int?)null;
+                return day >= 0 && day < w.populationByDay.Length
+                    ? CityAdvisor.src.Core.Planning.CityStage.ChangeFrom(w.population, w.populationByDay[day])
+                    : (int?)null;
             }
             catch (System.Exception)
             {
@@ -370,7 +372,8 @@ namespace CityAdvisor.src.Game
         }
 
         /// <summary>The numbers of the game's EXPAND button (Census.GetExpansion). Leaves the defaults on a read error.</summary>
-        private static (bool? CanExpand, float Capacity, float Price, bool CanAfford, int Level, int MaxLevel, bool WithLoan) ReadExpansion(LotUnit lu)
+        private static (bool? CanExpand, float Capacity, float Price, bool CanAfford, int Level, int MaxLevel, bool WithLoan,
+            float MonthlyAfter, float Factor, float CopyPrice) ReadExpansion(LotUnit lu)
         {
             try
             {
@@ -378,18 +381,40 @@ namespace CityAdvisor.src.Game
                 int max = EstateUtils.ServiceMaxFloors(lu.data.service);
                 bool can = lu.data.state == LotState.Built && next <= max;
                 double price = lu.ConstructionPrice(next) - lu.ConstructionPrice(lu.data.floorsReal);
-                float newCapacity = EstateUtils.Occupants(lu.estate, next, lu.data.service,
-                        LotBuilding.CountInhabitedBlocks(lu, lu.estate, next))
-                    * EstateUtils.ServiceCapacityPerWorker(lu.data.service) * lu.realtime.layoutYield;
+                var newOccupants = EstateUtils.Occupants(lu.estate, next, lu.data.service,
+                    LotBuilding.CountInhabitedBlocks(lu, lu.estate, next));
+                float newCapacity = newOccupants * EstateUtils.ServiceCapacityPerWorker(lu.data.service) * lu.realtime.layoutYield;
                 int level = EstateUtils.FloorsToStep(lu.estate, lu.data.floorsReal) + 1;
                 int maxLevel = EstateUtils.FloorsToStep(lu.estate, max) + 1;
                 bool afford = Budget._ == null || Budget._.CanAfford(price);
                 bool withLoan = Budget._ != null && afford && price > Budget._.balance;   // The cash is short: the game takes an automatic loan
-                return (can, newCapacity, (float)price, afford, level, maxLevel, withLoan);
+
+                // 1.3.2 F2: the numbers that compare "expand" with "build new": the monthly cost after EXPAND, the growth of the
+                // capacity and the price of a new building with the same floors.
+                float monthlyAfter = 0f;
+                float factor = 0f;
+                float copyPrice = 0f;
+                try
+                {
+                    // Utilities: the game ignores the staff it gets and counts the jobs of now, so the added jobs go on top.
+                    monthlyAfter = PowerWaterWaste.IsUtility(lu.estate)
+                        ? CityAdvisor.src.Core.Planning.NetworkChoice.MonthlyAfterExpand(lu.data.GetServiceCost(lu.data.jobs), lu.data.jobs, newOccupants,
+                            EstateUtils.ServiceCostPerWorker(lu.data.service), Budget._.WageIndex())
+                        : lu.data.GetServiceCost(newOccupants);
+                    factor = lu.data.jobs > 0 ? (float)newOccupants / lu.data.jobs : 0f;
+                    copyPrice = (float)lu.ConstructionPrice(lu.data.floorsReal);
+                }
+                catch (System.Exception)
+                {
+                    monthlyAfter = 0f;
+                    factor = 0f;
+                    copyPrice = 0f;
+                }
+                return (can, newCapacity, (float)price, afford, level, maxLevel, withLoan, monthlyAfter, factor, copyPrice);
             }
             catch (System.Exception)
             {
-                return (null, 0f, 0f, true, 0, 0, false);
+                return (null, 0f, 0f, true, 0, 0, false, 0f, 0f, 0f);
             }
         }
 
@@ -406,9 +431,12 @@ namespace CityAdvisor.src.Game
             int level = 0;
             int maxLevel = 0;
             bool expandWithLoan = false;
+            float expandMonthly = 0f;
+            float expandFactor = 0f;
+            float copyPrice = 0f;
             if (built && !fleet)
             {
-                (gameCanExpand, expandCapacity, expandPrice, canAffordExpand, level, maxLevel, expandWithLoan) = ReadExpansion(lu);
+                (gameCanExpand, expandCapacity, expandPrice, canAffordExpand, level, maxLevel, expandWithLoan, expandMonthly, expandFactor, copyPrice) = ReadExpansion(lu);
             }
 
             float blockCapacity = 0f;
@@ -438,6 +466,9 @@ namespace CityAdvisor.src.Game
                 ExpandPrice = expandPrice,
                 CanAffordExpand = canAffordExpand,
                 ExpandWithLoan = expandWithLoan,
+                ExpandMonthlyCost = expandMonthly,
+                ExpandFactor = expandFactor,
+                CopyPrice = copyPrice,
                 Level = level,
                 MaxLevel = maxLevel,
                 PeoplePerUnit = noPlaces ? 1f : PeoplePerUnitOf(lu),

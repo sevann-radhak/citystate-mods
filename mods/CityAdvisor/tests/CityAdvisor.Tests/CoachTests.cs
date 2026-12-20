@@ -133,7 +133,8 @@ namespace CityAdvisor.Tests
 
             Assert.Equal(CoachKeys.EduFull, steps[0].Key);
             Assert.Single((IReadOnlyList<BuildingReport>)steps[0].Args[0]);
-            Assert.Contains(steps, s => s.Key == CoachKeys.EduUniversity && (int)s.Args[0] == 35);
+            // 1.3.2 F1: the 60 goal never asks for the university (the education stops at 80 without it).
+            Assert.DoesNotContain(steps, s => s.Key == CoachKeys.EduUniversity);
             Assert.Equal(CoachKeys.EduSlow, steps[^1].Key);
         }
 

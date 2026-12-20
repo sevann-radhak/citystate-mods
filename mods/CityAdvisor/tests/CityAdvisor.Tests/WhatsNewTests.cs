@@ -40,19 +40,25 @@ namespace CityAdvisor.Tests
         [InlineData("1.0.0")]
         [InlineData(null)]
         [InlineData("")]
-        public void EveryOlderPlayerSeesTheThreeCardsOf131And130(string lastSeen)
+        public void EveryOlderPlayerSeesTheThreeNewestCards(string lastSeen)
         {
-            Assert.Equal(new[] { TextKeys.WhatsNewV131HomeTitle, TextKeys.WhatsNewV131RiskTitle, TextKeys.WhatsNewV130ValueTitle }, WhatsNew.CardsFor(lastSeen).Select(c => c.TitleKey));
+            Assert.Equal(new[] { TextKeys.WhatsNewV132ExpandTitle, TextKeys.WhatsNewV131HomeTitle, TextKeys.WhatsNewV131RiskTitle }, WhatsNew.CardsFor(lastSeen).Select(c => c.TitleKey));
         }
 
         [Fact]
-        public void A130PlayerSeesOnlyTheTwoCardsOf131()
+        public void A130PlayerSeesTheCardsOf132And131()
         {
-            Assert.Equal(new[] { TextKeys.WhatsNewV131HomeTitle, TextKeys.WhatsNewV131RiskTitle }, WhatsNew.CardsFor("1.3.0").Select(c => c.TitleKey));
+            Assert.Equal(new[] { TextKeys.WhatsNewV132ExpandTitle, TextKeys.WhatsNewV131HomeTitle, TextKeys.WhatsNewV131RiskTitle }, WhatsNew.CardsFor("1.3.0").Select(c => c.TitleKey));
+        }
+
+        [Fact]
+        public void A131PlayerSeesOnlyTheCardOf132()
+        {
+            Assert.Equal(new[] { TextKeys.WhatsNewV132ExpandTitle }, WhatsNew.CardsFor("1.3.1").Select(c => c.TitleKey));
         }
 
         [Theory]
-        [InlineData("1.3.1")]
+        [InlineData("1.3.2")]
         [InlineData("2.0")]
         public void APlayerWhoSawThisVersionSeesNothing(string lastSeen)
         {
@@ -237,6 +243,8 @@ namespace CityAdvisor.Tests
         }
 
         [Theory]
+        [InlineData("1.3.1")]
+        [InlineData("1.3.0")]
         [InlineData("1.2.1")]
         [InlineData("1.2.0")]
         [InlineData("1.1.0")]

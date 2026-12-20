@@ -1618,7 +1618,7 @@
     },
     {
       "key": "cityadvisor.advice.note.networkNeed",
-      "text": "Yaklaşık {0} daha fazla kapasite yapın: şehrin şu an kullandığından %15 fazla."
+      "text": "Şebekenin yaklaşık %{0} daha fazla kapasiteye ihtiyacı var: şehrin şu an kullandığından %15 fazla."
     },
     {
       "key": "cityadvisor.advice.networksFirst.title",
@@ -3869,6 +3869,14 @@
       "text": "Riskli konutlar, tam nedeniyle birlikte bir kart alır."
     },
     {
+      "key": "cityadvisor.whatsnew.v132.expand.title",
+      "text": "Genişlet ya da inşa et"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v132.expand.body",
+      "text": "Dolu binalar: genişlet ya da yenisini yap, gerçek aylık maliyetle."
+    },
+    {
       "key": "cityadvisor.finance.negative.causeNow",
       "text": "Otomatik krediyle birlikte bile bir aydan kısa süreye yetecek kasa."
     },
@@ -4226,7 +4234,7 @@
     },
     {
       "key": "cityadvisor.class.help",
-      "text": "<b>Sınıf öngörüsü</b>\nOyun her gün bir sınıfın talebini, konutlarının zenginliğinin taşıdığı değere doğru kaydırır.\nTalep bir konutun sakin sayısının eksisinin altına inince o konut sınıf düşebilir. 60 aşağıda terk edilebilir.\nGöç de düşük ve orta gelir ekler. Burada sayılmaz: bu bir tahmindir."
+      "text": "<b>Sınıf öngörüsü</b>\nOyun her gün bir sınıfın talebini, konutlarının zenginliğinin taşıdığı değere doğru kaydırır.\nTalep bir konutun sakin sayısının eksisinin altına inince o konut sınıf düşebilir. 60 aşağıda terk edilebilir.\nGöç de düşük ve orta gelir ekler; bugünkü işsizlik ve yaşam kalitesiyle hesaplanır. Sayılır, ama bu bir tahmindir."
     },
     {
       "key": "cityadvisor.class.fix.low",
@@ -4371,6 +4379,86 @@
     {
       "key": "cityadvisor.risk.short.demand",
       "text": "düşük talep"
+    },
+    {
+      "key": "cityadvisor.alert.workers.causeHired",
+      "text": "Artık tüm işçileri var. Oyunun uyarısı daha sonra kaybolur."
+    },
+    {
+      "key": "cityadvisor.alert.workers.fixWait",
+      "text": "Şimdilik yapacak bir şey yok. Birkaç gün bekleyin."
+    },
+    {
+      "key": "cityadvisor.alert.workers.fixRoute",
+      "text": "Daha fazla konut bölgelendirmeyin: {3} kişinin işi yok. Evlerini bu binalara bir cadde veya otobüs hattıyla bağlayın."
+    },
+    {
+      "key": "cityadvisor.cause.networkFull",
+      "text": "Şebeke neredeyse dolu. %100'ün üzerinde şehir inşa etmeyi durdurur."
+    },
+    {
+      "key": "cityadvisor.fix.networkExpand",
+      "text": "{1} üzerinde GENİŞLET kullan: {2}, sonra ayda +{3}, o binada %{4} daha fazla kapasite. Yenisinden daha az maliyetli."
+    },
+    {
+      "key": "cityadvisor.coach.do.elementary",
+      "text": "Konutların yakınına bir ilkokul yapın (Hizmet Planı düğmesi yeri gösterir)."
+    },
+    {
+      "key": "cityadvisor.coach.do.highSchool",
+      "text": "Konutların yakınına bir lise yapın."
+    },
+    {
+      "key": "cityadvisor.coach.effect.highSchool",
+      "text": "Lise, eğitim düzeyinin %30'udur."
+    },
+    {
+      "key": "cityadvisor.coach.edu.highSchool",
+      "text": "Şehirde lise yok: lise, eğitim düzeyinin %30'udur."
+    },
+    {
+      "key": "cityadvisor.coach.edu.elementary",
+      "text": "Şehirde henüz ilkokul yok."
+    },
+    {
+      "key": "cityadvisor.advice.notNeeded.causeUniversity",
+      "text": "Küçük bir şehirde az sakin üniversiteye gider ve her ay çok masraf çıkarır. {1} sakin olana kadar bekleyin. Sizde {2} var."
+    },
+    {
+      "key": "cityadvisor.coach.do.firstHospital",
+      "text": "Bakiye her ay ödeyebildiğinde konutların yakınına bir hastane yapın."
+    },
+    {
+      "key": "cityadvisor.coach.health.noHospital",
+      "text": "Şehirde hastane yok: sağlık çok düşük kalır."
+    },
+    {
+      "key": "cityadvisor.advice.prepare.title",
+      "text": "{0}: hazırlanın"
+    },
+    {
+      "key": "cityadvisor.advice.prepare.cause",
+      "text": "Oyun bunu {1} sakinden itibaren bekler. Sizde {2} var."
+    },
+    {
+      "key": "cityadvisor.advice.prepare.fix",
+      "text": "Para biriktirin ve konutların yakınında bir yer ayırın. {1} sakine ulaşmadan inşa edin."
+    },
+    {
+      "key": "cityadvisor.advice.prepare.causeStar",
+      "text": "Sonraki yıldız için sağlık 50 gerekir. Hastane olmadan sağlık çok düşük kalır."
+    },
+    {
+      "key": "cityadvisor.advice.prepare.fixStar",
+      "text": "Para biriktirin ve konutların yakınında yer ayırın. Bütçe her ay ödeyebildiğinde inşa edin."
+    },
+    {
+      "key": "cityadvisor.advice.fix.expandCheaper",
+      "text": "{3} üzerinde GENİŞLET kullanın. Her yeni yer, yeni bir binadakinden daha az maliyetli."
+    },
+    {
+      "key": "cityadvisor.finance.negative.fixEmpty",
+      "text": "Henüz vergi ödeyen sakin yok. Önce konutları ve işyerlerini bölgelendirin."
     }
   ]
 }

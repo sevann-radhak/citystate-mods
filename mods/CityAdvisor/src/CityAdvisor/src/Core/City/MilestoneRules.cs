@@ -28,6 +28,9 @@ namespace CityAdvisor.src.Core.City
             }
         }
 
+        /// <summary>Just after a load the game's debt share is still 0 while the city has a debt: the goal has no value yet.</summary>
+        public static bool DebtNotReady(string label, float value, double debtTotal) => label == "ms_debt" && value <= 0f && debtTotal >= 1.0;
+
         /// <summary>How far a goal is, 0 to 1: no value 0, met 1, at least value / target, at most target / value.</summary>
         public static float Progress(MilestoneGoalView g)
         {

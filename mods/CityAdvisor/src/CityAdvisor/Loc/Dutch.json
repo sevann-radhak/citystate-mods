@@ -1618,7 +1618,7 @@
     },
     {
       "key": "cityadvisor.advice.note.networkNeed",
-      "text": "Bouw ongeveer {0} meer capaciteit: 15% boven wat de stad nu gebruikt."
+      "text": "Het netwerk heeft ongeveer {0}% meer capaciteit nodig: 15% boven wat de stad nu gebruikt."
     },
     {
       "key": "cityadvisor.advice.networksFirst.title",
@@ -3869,6 +3869,14 @@
       "text": "Risicowoningen krijgen een kaart, met de exacte oorzaak."
     },
     {
+      "key": "cityadvisor.whatsnew.v132.expand.title",
+      "text": "Uitbreiden of bouwen"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v132.expand.body",
+      "text": "Volle gebouwen: uitbreiden of bouwen, met de echte maandkosten."
+    },
+    {
       "key": "cityadvisor.finance.negative.causeNow",
       "text": "Kas voor minder dan een maand, met de automatische lening."
     },
@@ -4226,7 +4234,7 @@
     },
     {
       "key": "cityadvisor.class.help",
-      "text": "<b>Vooruitzicht per klasse</b>\nElke dag brengt het spel de vraag van een klasse naar wat de welvaart van haar woningen draagt.\nAls de vraag lager is dan min de bewoners van een woning, kan die woning een klasse dalen. 60 lager kan ze verlaten worden.\nMigratie voegt ook laag en middeninkomen toe. Dat telt hier niet: dit is een schatting."
+      "text": "<b>Vooruitzicht per klasse</b>\nElke dag brengt het spel de vraag van een klasse naar wat de welvaart van haar woningen draagt.\nAls de vraag lager is dan min de bewoners van een woning, kan die woning een klasse dalen. 60 lager kan ze verlaten worden.\nMigratie voegt ook laag en middeninkomen toe, met de huidige werkloosheid en levenskwaliteit. Die telt mee, maar het is een schatting."
     },
     {
       "key": "cityadvisor.class.fix.low",
@@ -4371,6 +4379,86 @@
     {
       "key": "cityadvisor.risk.short.demand",
       "text": "lage vraag"
+    },
+    {
+      "key": "cityadvisor.alert.workers.causeHired",
+      "text": "Ze hebben nu al hun werknemers. De waarschuwing van het spel verdwijnt later."
+    },
+    {
+      "key": "cityadvisor.alert.workers.fixWait",
+      "text": "Nu valt er niets te doen. Wacht een paar dagen."
+    },
+    {
+      "key": "cityadvisor.alert.workers.fixRoute",
+      "text": "Zoneer geen nieuwe woningen: {3} mensen hebben geen baan. Verbind hun woningen met deze gebouwen via een straat of een buslijn."
+    },
+    {
+      "key": "cityadvisor.cause.networkFull",
+      "text": "Het netwerk is bijna vol. Boven 100% stopt de stad met bouwen."
+    },
+    {
+      "key": "cityadvisor.fix.networkExpand",
+      "text": "Gebruik UITBREIDEN op {1}: {2}, daarna +{3} per maand, voor {4}% meer capaciteit in dat gebouw. Het kost minder dan een nieuw gebouw."
+    },
+    {
+      "key": "cityadvisor.coach.do.elementary",
+      "text": "Bouw een basisschool dicht bij de woningen (de knop Dienstenplan laat zien waar)."
+    },
+    {
+      "key": "cityadvisor.coach.do.highSchool",
+      "text": "Bouw een middelbare school dicht bij de woningen."
+    },
+    {
+      "key": "cityadvisor.coach.effect.highSchool",
+      "text": "De middelbare school is 30% van het onderwijsniveau."
+    },
+    {
+      "key": "cityadvisor.coach.edu.highSchool",
+      "text": "De stad heeft geen middelbare school: die is 30% van het onderwijsniveau."
+    },
+    {
+      "key": "cityadvisor.coach.edu.elementary",
+      "text": "De stad heeft nog geen basisschool."
+    },
+    {
+      "key": "cityadvisor.advice.notNeeded.causeUniversity",
+      "text": "In een kleine stad gaan weinig inwoners naar de universiteit, en die kost elke maand veel. Wacht tot {1} inwoners. Jij hebt {2}."
+    },
+    {
+      "key": "cityadvisor.coach.do.firstHospital",
+      "text": "Bouw een ziekenhuis dicht bij de woningen zodra het saldo het elke maand kan betalen."
+    },
+    {
+      "key": "cityadvisor.coach.health.noHospital",
+      "text": "De stad heeft geen ziekenhuis: de gezondheid blijft heel laag."
+    },
+    {
+      "key": "cityadvisor.advice.prepare.title",
+      "text": "{0}: maak je klaar"
+    },
+    {
+      "key": "cityadvisor.advice.prepare.cause",
+      "text": "Het spel verwacht het vanaf {1} inwoners. Jij hebt {2}."
+    },
+    {
+      "key": "cityadvisor.advice.prepare.fix",
+      "text": "Spaar geld en houd een plek vrij dicht bij de woningen. Bouw het voordat er {1} inwoners zijn."
+    },
+    {
+      "key": "cityadvisor.advice.prepare.causeStar",
+      "text": "De volgende ster vraagt gezondheid 50. Zonder ziekenhuis blijft de gezondheid erg laag."
+    },
+    {
+      "key": "cityadvisor.advice.prepare.fixStar",
+      "text": "Spaar geld en houd een plek vrij bij de woningen. Bouw het als het saldo het elke maand kan betalen."
+    },
+    {
+      "key": "cityadvisor.advice.fix.expandCheaper",
+      "text": "Gebruik UITBREIDEN op {3}. Elke nieuwe plek kost minder dan in een nieuw gebouw."
+    },
+    {
+      "key": "cityadvisor.finance.negative.fixEmpty",
+      "text": "Er betalen nog geen inwoners belasting. Zoneer eerst woningen en bedrijven."
     }
   ]
 }

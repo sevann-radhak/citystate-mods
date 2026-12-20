@@ -22,6 +22,15 @@ namespace CityAdvisor.src.Core.City
         public bool WarmingUp { get; init; }
 
         /// <summary>
+        /// 1.3.2: the first passes after a load (World.godLoopPasses below <see cref="SettledPasses"/>). The land value and the nature
+        /// still come from empty maps, so their cards would be false alarms.
+        /// </summary>
+        public bool Settling { get; init; }
+
+        /// <summary>3 passes of warm-up, then one full pass with the real maps that clears the counters of the warm-up.</summary>
+        public const int SettledPasses = 5;
+
+        /// <summary>
         /// 1.3.0: false for the first seconds after a load, when the game's GDP or its population goal is still 0. The goals and the
         /// debt are not shown then.
         /// </summary>

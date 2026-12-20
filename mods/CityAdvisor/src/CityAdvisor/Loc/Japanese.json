@@ -1618,7 +1618,7 @@
     },
     {
       "key": "cityadvisor.advice.note.networkNeed",
-      "text": "約 {0} 分の容量を追加で建ててください: 現在の都市の使用量より 15% 多く。"
+      "text": "ネットワークには約{0}%の追加容量が必要です。現在の都市の使用量より15%多い量です。"
     },
     {
       "key": "cityadvisor.advice.networksFirst.title",
@@ -3869,6 +3869,14 @@
       "text": "危ない住宅にはカードで原因を知らせます。"
     },
     {
+      "key": "cityadvisor.whatsnew.v132.expand.title",
+      "text": "拡張か新築か"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v132.expand.body",
+      "text": "満員の建物：拡張か新築かを、実際の月額コストとともに表示。"
+    },
+    {
       "key": "cityadvisor.finance.negative.causeNow",
       "text": "自動ローンを含めても、資金は1か月分に満たません。"
     },
@@ -4226,7 +4234,7 @@
     },
     {
       "key": "cityadvisor.class.help",
-      "text": "<b>階層の見通し</b>\n毎日、ゲームは階層の需要を、その住宅の豊かさが支える人数へ近づけます。\n需要が住宅の住民数のマイナスを下回ると、その住宅は階層を下げることがあります。さらに60下がると放棄されることがあります。\n移住も低所得と中所得を増やします。ここでは数えません: これは推定です。"
+      "text": "<b>階層の見通し</b>\n毎日、ゲームは階層の需要を、その住宅の豊かさが支える人数へ近づけます。\n需要が住宅の住民数のマイナスを下回ると、その住宅は階層を下げることがあります。さらに60下がると放棄されることがあります。\n移住も低所得と中所得を増やし、現在の失業率と生活の質で計算します。これは推定です。"
     },
     {
       "key": "cityadvisor.class.fix.low",
@@ -4371,6 +4379,86 @@
     {
       "key": "cityadvisor.risk.short.demand",
       "text": "需要不足"
+    },
+    {
+      "key": "cityadvisor.alert.workers.causeHired",
+      "text": "必要な労働者はすべて揃っています。ゲームの警告は後で消えます。"
+    },
+    {
+      "key": "cityadvisor.alert.workers.fixWait",
+      "text": "今はできることはありません。数日待ってください。"
+    },
+    {
+      "key": "cityadvisor.alert.workers.fixRoute",
+      "text": "これ以上住宅を区画指定しないでください。{3}人が仕事についていません。道路またはバス路線で、その住宅をこれらの建物につなげてください。"
+    },
+    {
+      "key": "cityadvisor.cause.networkFull",
+      "text": "ネットワークはほぼ満杯です。100%を超えると、都市は建設を止めます。"
+    },
+    {
+      "key": "cityadvisor.fix.networkExpand",
+      "text": "{1}で拡張を使う: {2}、その後は月に+{3}、その建物の容量が{4}%増えます。新築より安くなります。"
+    },
+    {
+      "key": "cityadvisor.coach.do.elementary",
+      "text": "住宅の近くに小学校を建てる（サービス計画ボタンで場所を確認できます）。"
+    },
+    {
+      "key": "cityadvisor.coach.do.highSchool",
+      "text": "住宅の近くに高校を建てる。"
+    },
+    {
+      "key": "cityadvisor.coach.effect.highSchool",
+      "text": "高校は教育水準の30%です。"
+    },
+    {
+      "key": "cityadvisor.coach.edu.highSchool",
+      "text": "この都市には高校がありません。教育水準の30%を占めます。"
+    },
+    {
+      "key": "cityadvisor.coach.edu.elementary",
+      "text": "この都市にはまだ小学校がありません。"
+    },
+    {
+      "key": "cityadvisor.advice.notNeeded.causeUniversity",
+      "text": "小さな都市では大学に通う住民は少なく、毎月の費用もかかります。{1}人になるまで待ってください。現在は{2}人です。"
+    },
+    {
+      "key": "cityadvisor.coach.do.firstHospital",
+      "text": "残高で毎月の費用を払えるようになったら、住宅の近くに病院を建てる。"
+    },
+    {
+      "key": "cityadvisor.coach.health.noHospital",
+      "text": "この都市には病院がありません。健康度は非常に低いままです。"
+    },
+    {
+      "key": "cityadvisor.advice.prepare.title",
+      "text": "{0}: 準備する"
+    },
+    {
+      "key": "cityadvisor.advice.prepare.cause",
+      "text": "ゲームは{1}人からこれを求めます。現在は{2}人です。"
+    },
+    {
+      "key": "cityadvisor.advice.prepare.fix",
+      "text": "お金を貯め、住宅の近くに場所を空けておいてください。{1}人に達する前に建ててください。"
+    },
+    {
+      "key": "cityadvisor.advice.prepare.causeStar",
+      "text": "次の星には健康度50が必要です。病院がないと健康度はとても低いままです。"
+    },
+    {
+      "key": "cityadvisor.advice.prepare.fixStar",
+      "text": "資金をため、住宅の近くに場所を残してください。毎月の収支で払えるようになったら建設します。"
+    },
+    {
+      "key": "cityadvisor.advice.fix.expandCheaper",
+      "text": "{3}で拡張を使う。新しい枠の1つ1つは新築の建物より安くなります。"
+    },
+    {
+      "key": "cityadvisor.finance.negative.fixEmpty",
+      "text": "まだ税金を払う住民はいません。まず住宅と事業所を区画指定してください。"
     }
   ]
 }

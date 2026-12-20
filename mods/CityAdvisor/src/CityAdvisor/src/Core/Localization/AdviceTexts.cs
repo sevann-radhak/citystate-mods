@@ -57,7 +57,9 @@ namespace CityAdvisor.src.Core.Localization
         public string Fix(Advice advice)
         {
             // A relief plan replaces the group's generic fix with the new building to build.
-            string fix = advice.Group != null && advice.Plan?.Relief == null ? problems.Fix(advice.Group) : Get(advice.FixKey, advice);
+            // 1.3.2 F2: the expansion of a network has its own text, with the building and the numbers of the card.
+            bool expand = advice.FixKey == ProblemKeys.NetworkExpand;
+            string fix = advice.Group != null && advice.Plan?.Relief == null && !expand ? problems.Fix(advice.Group) : Get(advice.FixKey, advice);
             // Buildings of the service that are off: switch them on first, build after.
             if (advice.FixFirst != null && advice.FixFirst.Count > 0)
             {

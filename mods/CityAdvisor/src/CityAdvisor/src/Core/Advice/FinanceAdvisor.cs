@@ -33,7 +33,10 @@ namespace CityAdvisor.src.Core.Advising
             {
                 int months = FinanceMath.MonthsOfCash(f) ?? 0;
                 Severity severity = months < FinanceMath.WarningMonths ? Severity.Warning : Severity.Watch;
-                (string fix, object[] numbers) = NegativeFix(f);
+                // 1.3.2 F11: with no residents nobody pays the taxes: a tax rise is no fix. Only with population 0 read (null: as before).
+                (string fix, object[] numbers) = city.State.Population == 0
+                    ? (TextKeys.FinanceNegativeFixEmpty, Array.Empty<object>())
+                    : NegativeFix(f);
                 // G-13: with less than a month of cash the text says so, and the cause is not "0 months".
                 string causeKey = months == 0 ? TextKeys.FinanceNegativeCauseNow : MonthKeys.Of(TextKeys.FinanceNegativeCause, months);
                 result.Add(Card("negative", severity, Impact.Economy, TextKeys.FinanceNegativeTitle,

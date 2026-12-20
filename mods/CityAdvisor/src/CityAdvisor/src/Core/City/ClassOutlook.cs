@@ -36,7 +36,9 @@ namespace CityAdvisor.src.Core.City
 
     /// <summary>
     /// The potential of each income class against its people (P2). The daily move is the game's own
-    /// (Economy.MoveDemandBetweenClasses, checked 2026-12-19); the demand that migration adds each day is not in it. Pure.
+    /// (Economy.MoveDemandBetweenClasses, checked 2026-12-19). 1.3.2 F6: the demand that migration adds each day
+    /// (<see cref="Migration"/>, the game's residential demand of GAME-MECHANICS-economy §9) is added to the destination, with the
+    /// unemployment and the quality of life of today. Pure.
     /// </summary>
     public static class ClassMath
     {
@@ -58,8 +60,59 @@ namespace CityAdvisor.src.Core.City
         /// <summary>The people of a class that the wealth of the city supports.</summary>
         public static float Supported(ClassPotentials p, HomeClass c, float scale) => PotentialOf(p, c) * scale;
 
-        /// <summary>The demand the class moves to while nothing else changes.</summary>
-        public static float Destination(ClassPotentials p, ClassNow now, float scale) => Supported(p, now.Class, scale) - now.Population;
+        /// <summary>
+        /// The demand the class moves to while nothing else changes. 1.3.2 F6: plus the migration of the class, which is a daily
+        /// amount: divided by the daily rate it is the demand it adds in the long run (0 when not given).
+        /// </summary>
+        public static float Destination(ClassPotentials p, ClassNow now, float scale, float migration = 0f) =>
+            Supported(p, now.Class, scale) - now.Population + migration / DailyRate;
+
+        /// <summary>
+        /// 1.3.2 F6: the residential demand that migration adds each day (GAME-MECHANICS-economy §9): the base of the population (3 at
+        /// 1 000 residents to 9 at 200 000, smoothstep), times the unemployment factor, times (1 + (QoL - 50) / 100) when positive,
+        /// times the share of the class (low: lerp(1, 0.8, QoL); middle: lerp(0, 0.2, QoL); high: 0). The unemployment is the shown one.
+        /// </summary>
+        public static float Migration(HomeClass c, int population, float shownUnemployment, float qol)
+        {
+            if (c == HomeClass.High)
+            {
+                return 0f;
+            }
+
+            float t = Math.Clamp((population - 1000f) / (200000f - 1000f), 0f, 1f);
+            float baseDemand = 3f + ((9f - 3f) * t * t * (3f - (2f * t)));   // smoothstep from 3 to 9
+
+            float factor = UnemploymentFactor(shownUnemployment);
+            // The game's floors: 0.3 under 2 000 residents, -1 under 6 000 (the stronger one applies).
+            factor = Math.Max(factor, population < 2000 ? 0.3f : population < 6000 ? -1f : float.MinValue);
+
+            float product = baseDemand * factor;
+            if (product > 0f)
+            {
+                product *= 1f + ((qol - 50f) / 100f);
+            }
+
+            float qolShare = Math.Clamp(qol / 100f, 0f, 1f);
+            float share = c == HomeClass.Low ? Lerp(1f, 0.8f, qolShare) : Lerp(0f, 0.2f, qolShare);
+            return product * share;
+        }
+
+        /// <summary>The unemployment factor: 4 at 0 %, 3 at 3 %, 0 at 12 %, -6 at 40 % and above (linear between).</summary>
+        public static float UnemploymentFactor(float unemployment)
+        {
+            float u = Math.Max(0f, unemployment);
+            if (u <= 3f)
+            {
+                return Lerp(4f, 3f, u / 3f);
+            }
+            if (u <= 12f)
+            {
+                return Lerp(3f, 0f, (u - 3f) / 9f);
+            }
+            return u <= 40f ? Lerp(0f, -6f, (u - 12f) / 28f) : -6f;
+        }
+
+        private static float Lerp(float a, float b, float t) => a + ((b - a) * t);
 
         /// <summary>The change of the demand in the next day.</summary>
         public static float DailyStep(float demand, float destination) => DailyRate * (destination - demand);
@@ -101,16 +154,19 @@ namespace CityAdvisor.src.Core.City
 
         /// <summary>The three classes, low to high. Null when a part was not read or the city has no potential.</summary>
         public static IReadOnlyList<ClassLine> Evaluate(ClassPotentials p, ClassNow low, ClassNow middle, ClassNow high,
-            IReadOnlyList<HomeWealthInput> homes)
+            IReadOnlyList<HomeWealthInput> homes, float lowMigration = 0f, float middleMigration = 0f, float highMigration = 0f)
         {
             if (p == null || low == null || middle == null || high == null || homes == null || !(Scale(p, low, middle, high) is float scale))
             {
                 return null;
             }
-            return new[] { LineOf(p, low, scale, homes), LineOf(p, middle, scale, homes), LineOf(p, high, scale, homes) };
+            return new[]
+            {
+                LineOf(p, low, scale, homes, lowMigration), LineOf(p, middle, scale, homes, middleMigration), LineOf(p, high, scale, homes, highMigration),
+            };
         }
 
-        private static ClassLine LineOf(ClassPotentials p, ClassNow now, float scale, IReadOnlyList<HomeWealthInput> homes)
+        private static ClassLine LineOf(ClassPotentials p, ClassNow now, float scale, IReadOnlyList<HomeWealthInput> homes, float migration)
         {
             List<HomeWealthInput> own = homes.Where(h => h.Class == now.Class).ToList();
             int? smallest = null, smallestNoDown = null;
@@ -126,7 +182,7 @@ namespace CityAdvisor.src.Core.City
                 justified += h.Residents * (double)HomeWealth.OwnClassShare(now.Class, h.GameWealth, p.Population);
             }
 
-            float destination = Destination(p, now, scale);
+            float destination = Destination(p, now, scale, migration);
             float? daysDown = null, daysAbandon = null;
             if (smallest is int min)
             {

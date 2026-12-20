@@ -44,10 +44,11 @@ namespace CityAdvisor.src.Core.Analysis
             IReadOnlyList<ProblemGroup> groups = ProblemGrouper.Build(buildings, city);
             HealthOutlook health = HomeHealth.Evaluate(city.Homes, city.Population);
             DemandSnapshot demand = city.Overview?.Demand;
-            IReadOnlyList<ClassLine> classes = ClassLinesOf(city.Overview?.Classes, demand, city.WealthHomes);
+            IReadOnlyList<ClassLine> classes = ClassLinesOf(city.Overview?.Classes, demand, city.WealthHomes, city);
             IReadOnlyList<HomeRiskLine> risks = city.WealthHomes == null || demand == null
                 ? Array.Empty<HomeRiskLine>()
-                : HomeRisk.Evaluate(city.WealthHomes, demand, city.Overview?.WarmingUp ?? true);
+                : HomeRisk.Evaluate(city.WealthHomes, demand, city.Overview?.WarmingUp ?? true)
+                    .Where(r => r.Cause != RiskCause.LowLandValue || !city.Overview.Settling).ToList();
             // 1.3.0: a new police station has the places of one block (the size of the Plan), not unlimited places.
             float policeBlock = buildings.Where(b => b.Snapshot.Service == CoverageService.Police && b.Snapshot.BlockCapacity > 0f)
                 .Select(b => b.Snapshot.BlockCapacity).DefaultIfEmpty(0f).Max();
@@ -72,15 +73,28 @@ namespace CityAdvisor.src.Core.Analysis
             };
         }
 
+        /// <summary>Pulse indicator of the quality of life (the game's variable 14), for the migration of the class outlook (1.3.2 F6).</summary>
+        private const int QualityOfLifeVariable = 14;
+
         /// <summary>The outlook of the three home classes (P2). Null when a part was not read. The contract is applied in the view.</summary>
-        private static IReadOnlyList<ClassLine> ClassLinesOf(ClassPotentials potentials, DemandSnapshot demand, IReadOnlyList<HomeWealthInput> homes)
+        private static IReadOnlyList<ClassLine> ClassLinesOf(ClassPotentials potentials, DemandSnapshot demand, IReadOnlyList<HomeWealthInput> homes, CityState city)
         {
             if (potentials == null || demand == null || homes == null)
             {
                 return null;
             }
+
+            // 1.3.2 F6: the migration of each class with the unemployment shown and the quality of life of today. Without them, 0 (as before).
+            float qol = city.Overview?.Pulse?.Indicators.FirstOrDefault(i => i.Variable == QualityOfLifeVariable)?.Value ?? 50f;
+            int population = city.Population ?? 0;
+            float unemployment = city.Jobs?.ShownRate ?? 0f;
+            float migration(HomeClass c) => city.Population == null || city.Jobs == null || city.Overview?.Pulse == null
+                ? 0f
+                : ClassMath.Migration(c, population, unemployment, qol);
+
             return ClassMath.Evaluate(potentials, NowOf(HomeClass.Low, demand.Of(TaxClass.LowIncome)),
-                NowOf(HomeClass.Middle, demand.Of(TaxClass.MiddleIncome)), NowOf(HomeClass.High, demand.Of(TaxClass.HighIncome)), homes);
+                NowOf(HomeClass.Middle, demand.Of(TaxClass.MiddleIncome)), NowOf(HomeClass.High, demand.Of(TaxClass.HighIncome)), homes,
+                migration(HomeClass.Low), migration(HomeClass.Middle), migration(HomeClass.High));
         }
 
         private static ClassNow NowOf(HomeClass homeClass, DemandLine line)

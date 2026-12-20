@@ -530,6 +530,8 @@ namespace CityAdvisor.src.Core.Localization
         public const string FinanceNegativeFixTaxPart = Prefix + "finance.negative.fixTaxPart";
         public const string CityVerdictParts = Prefix + "city.verdict.parts";
         public const string FinanceNegativeFix = Prefix + "finance.negative.fix";
+        /// <summary>1.3.2 F11: a negative balance in a city with no residents (population 0 read): no tax to raise.</summary>
+        public const string FinanceNegativeFixEmpty = Prefix + "finance.negative.fixEmpty";
         public const string FinanceDebtTitle = Prefix + "finance.debt.title";
         public const string FinanceDebtCause = Prefix + "finance.debt.cause";
         public const string FinanceDebtFix = Prefix + "finance.debt.fix";
@@ -602,6 +604,8 @@ namespace CityAdvisor.src.Core.Localization
         public const string WhatsNewV131HomeBody = Prefix + "whatsnew.v131.home.body";
         public const string WhatsNewV131RiskTitle = Prefix + "whatsnew.v131.risk.title";
         public const string WhatsNewV131RiskBody = Prefix + "whatsnew.v131.risk.body";
+        public const string WhatsNewV132ExpandTitle = Prefix + "whatsnew.v132.expand.title";
+        public const string WhatsNewV132ExpandBody = Prefix + "whatsnew.v132.expand.body";
         public const string ConfigTheme = Prefix + "config.theme";
         public const string ConfigThemeLight = Prefix + "config.themeLight";
         public const string ConfigThemeDark = Prefix + "config.themeDark";

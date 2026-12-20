@@ -10,8 +10,9 @@ namespace CityAdvisor.src.Core.Analysis
     public sealed class ProblemGroup
     {
         public ProblemGroup(Category category, ProblemId problem, Severity severity,
-            IReadOnlyList<BuildingReport> buildings, float totalUsers, float totalCapacity, float networkLoad)
+            IReadOnlyList<BuildingReport> buildings, float totalUsers, float totalCapacity, float networkLoad, string kind = "")
         {
+            Kind = kind ?? string.Empty;
             Category = category;
             Problem = problem;
             Severity = severity;
@@ -38,10 +39,13 @@ namespace CityAdvisor.src.Core.Analysis
         /// <summary>Network load, for network groups only.</summary>
         public float NetworkLoad { get; }
 
+        /// <summary>The building type when one category holds several services (education: elementary, high school, university). Empty otherwise.</summary>
+        public string Kind { get; }
+
         public bool IsNetwork =>
             Problem is ProblemId.NetworkOverloaded or ProblemId.NetworkNearLimit or ProblemId.NetworkWatch;
 
         /// <summary>Stable identifier of the group, used to remember which cards are expanded.</summary>
-        public string Key => Category + "|" + Problem;
+        public string Key => Kind.Length == 0 ? Category + "|" + Problem : Category + "|" + Problem + "|" + Kind;
     }
 }

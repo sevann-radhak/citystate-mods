@@ -476,26 +476,33 @@ namespace CityAdvisor.src.Core.Transit
                 object stopsBlock = stopPlan.Proposals.Count == 0
                     ? string.Empty
                     : new TextRef(BusAdviceKeys.CoverageStops, new LineList(stopPlan.Proposals.Select(ProposalText).ToList()));
-                cards.Add(new Advice
+                if (stopPlan.Walkable && stopPlan.Proposals.Count == 0)
                 {
-                    Id = Domain + "coverage",
-                    Domain = AdviceDomain.Transit,
-                    Severity = share > UncoveredShareWarning ? Severity.Warning : Severity.Info,
-                    TitleKey = BusAdviceKeys.CoverageTitle,
-                    CauseKey = best.Jobs <= 0
-                        ? (all ? BusAdviceKeys.CoverageCauseNoJobs : BusAdviceKeys.CoverageCauseTotalNoJobs)
-                        : (all ? BusAdviceKeys.CoverageCause : BusAdviceKeys.CoverageCauseTotal),
-                    FixKey = suggested.Count > 0 ? BusAdviceKeys.CoverageFix : BusAdviceKeys.CoverageFixNoStops,
-                    NoteKey = BusAdviceKeys.BothEnds,
-                    Args = new object[] { Rounding.Whole(reach), best.Residents, best.Jobs, Rounding.Whole(share * 100f), uncoveredResidents, stopsBlock },
-                    Category = Category.Transport,
-                    Impact = ImpactRules.Of(Category.Transport),
-                    MapAction = suggested.Count > 0 ? CardMapAction.HomesAndStops : CardMapAction.Homes,
-                    Target = at,
-                    Places = new[] { at },
-                    PlaceKinds = new[] { PlaceKind.Home },
-                    Homes = best.Lots,
-                });
+                    suggested = Array.Empty<SuggestedStop>();   // Every home walks to its jobs: no line to make yet, so no card
+                }
+                else
+                {
+                    cards.Add(new Advice
+                    {
+                        Id = Domain + "coverage",
+                        Domain = AdviceDomain.Transit,
+                        Severity = share > UncoveredShareWarning ? Severity.Warning : Severity.Info,
+                        TitleKey = BusAdviceKeys.CoverageTitle,
+                        CauseKey = best.Jobs <= 0
+                            ? (all ? BusAdviceKeys.CoverageCauseNoJobs : BusAdviceKeys.CoverageCauseTotalNoJobs)
+                            : (all ? BusAdviceKeys.CoverageCause : BusAdviceKeys.CoverageCauseTotal),
+                        FixKey = suggested.Count > 0 ? BusAdviceKeys.CoverageFix : BusAdviceKeys.CoverageFixNoStops,
+                        NoteKey = BusAdviceKeys.BothEnds,
+                        Args = new object[] { Rounding.Whole(reach), best.Residents, best.Jobs, Rounding.Whole(share * 100f), uncoveredResidents, stopsBlock },
+                        Category = Category.Transport,
+                        Impact = ImpactRules.Of(Category.Transport),
+                        MapAction = suggested.Count > 0 ? CardMapAction.HomesAndStops : CardMapAction.Homes,
+                        Target = at,
+                        Places = new[] { at },
+                        PlaceKinds = new[] { PlaceKind.Home },
+                        Homes = best.Lots,
+                    });
+                }
             }
 
             // Stops with almost nobody in reach.

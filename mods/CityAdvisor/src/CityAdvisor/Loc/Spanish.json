@@ -1614,7 +1614,7 @@
     },
     {
       "key": "cityadvisor.advice.note.networkNeed",
-      "text": "Construye unos {0} más de capacidad: un 15% por encima del consumo actual."
+      "text": "La red necesita cerca de un {0}% más de capacidad: un 15% por encima del consumo actual."
     },
     {
       "key": "cityadvisor.advice.networksFirst.title",
@@ -3865,6 +3865,14 @@
       "text": "Las viviendas en riesgo reciben una tarjeta, con la causa exacta."
     },
     {
+      "key": "cityadvisor.whatsnew.v132.expand.title",
+      "text": "Ampliar o construir"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v132.expand.body",
+      "text": "Edificios llenos: ampliar o construir, con el coste mensual real."
+    },
+    {
       "key": "cityadvisor.finance.negative.causeNow",
       "text": "Caja para menos de un mes, con el préstamo automático."
     },
@@ -4222,7 +4230,7 @@
     },
     {
       "key": "cityadvisor.class.help",
-      "text": "<b>Previsión de clase</b>\nCada día el juego mueve la demanda de una clase hacia lo que sostiene la riqueza de sus viviendas.\nCuando la demanda baja de menos los residentes de una vivienda, esa vivienda puede bajar de clase. 60 más abajo, puede abandonarse.\nLa migración también suma renta baja y media. No se cuenta: es una estimación."
+      "text": "<b>Previsión de clase</b>\nCada día el juego mueve la demanda de una clase hacia lo que sostiene la riqueza de sus viviendas.\nCuando la demanda baja de menos los residentes de una vivienda, esa vivienda puede bajar de clase. 60 más abajo, puede abandonarse.\nLa migración también suma renta baja y media, con el desempleo y la calidad de vida de hoy. Se cuenta, pero es una estimación."
     },
     {
       "key": "cityadvisor.class.fix.low",
@@ -4367,6 +4375,86 @@
     {
       "key": "cityadvisor.risk.short.demand",
       "text": "demanda baja"
+    },
+    {
+      "key": "cityadvisor.alert.workers.causeHired",
+      "text": "Ya tienen todos sus trabajadores. La alerta del juego desaparece después."
+    },
+    {
+      "key": "cityadvisor.alert.workers.fixWait",
+      "text": "Nada que hacer ahora. Espera unos días."
+    },
+    {
+      "key": "cityadvisor.alert.workers.fixRoute",
+      "text": "No zonifiques más viviendas: hay {3} personas sin trabajo. Conecta sus viviendas con estos edificios con una calle o una línea de bus."
+    },
+    {
+      "key": "cityadvisor.cause.networkFull",
+      "text": "La red está casi llena. Por encima del 100% la ciudad deja de construir."
+    },
+    {
+      "key": "cityadvisor.fix.networkExpand",
+      "text": "Usa AMPLIAR en {1}: {2} y después +{3} al mes, por un {4}% más de capacidad en ese edificio. Cuesta menos que uno nuevo."
+    },
+    {
+      "key": "cityadvisor.coach.do.elementary",
+      "text": "Construye una escuela primaria cerca de las viviendas (el botón Plan de Servicios muestra dónde)."
+    },
+    {
+      "key": "cityadvisor.coach.do.highSchool",
+      "text": "Construye una secundaria cerca de las viviendas."
+    },
+    {
+      "key": "cityadvisor.coach.effect.highSchool",
+      "text": "La secundaria es el 30% del nivel educativo."
+    },
+    {
+      "key": "cityadvisor.coach.edu.highSchool",
+      "text": "La ciudad no tiene secundaria: es el 30% del nivel educativo."
+    },
+    {
+      "key": "cityadvisor.coach.edu.elementary",
+      "text": "La ciudad todavía no tiene primaria."
+    },
+    {
+      "key": "cityadvisor.advice.notNeeded.causeUniversity",
+      "text": "En una ciudad pequeña, pocos habitantes van a la universidad, y cuesta mucho al mes. Espera a tener {1} habitantes. Tienes {2}."
+    },
+    {
+      "key": "cityadvisor.coach.do.firstHospital",
+      "text": "Construye un hospital cerca de las viviendas cuando el balance pueda pagarlo cada mes."
+    },
+    {
+      "key": "cityadvisor.coach.health.noHospital",
+      "text": "La ciudad no tiene hospital: la salud se queda muy baja."
+    },
+    {
+      "key": "cityadvisor.advice.prepare.title",
+      "text": "{0}: prepárate"
+    },
+    {
+      "key": "cityadvisor.advice.prepare.cause",
+      "text": "El juego lo espera desde {1} habitantes. Tienes {2}."
+    },
+    {
+      "key": "cityadvisor.advice.prepare.fix",
+      "text": "Ahorra y guarda un lugar cerca de las viviendas. Constrúyelo antes de llegar a {1} habitantes."
+    },
+    {
+      "key": "cityadvisor.advice.prepare.causeStar",
+      "text": "La próxima estrella pide salud 50. Sin hospital, la salud sigue muy baja."
+    },
+    {
+      "key": "cityadvisor.advice.prepare.fixStar",
+      "text": "Ahorra y guarda un lugar cerca de las viviendas. Constrúyelo cuando el balance pueda pagarlo cada mes."
+    },
+    {
+      "key": "cityadvisor.advice.fix.expandCheaper",
+      "text": "Usa AMPLIAR en {3}. Cada plaza nueva cuesta menos que en un edificio nuevo."
+    },
+    {
+      "key": "cityadvisor.finance.negative.fixEmpty",
+      "text": "Todavía no hay habitantes que paguen impuestos. Primero zonifica viviendas y empresas."
     }
   ]
 }

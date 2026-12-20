@@ -1614,7 +1614,7 @@
     },
     {
       "key": "cityadvisor.advice.note.networkNeed",
-      "text": "Build about {0} more capacity: 15% above what the city uses now."
+      "text": "The network needs about {0}% more capacity: 15% above what the city uses now."
     },
     {
       "key": "cityadvisor.advice.networksFirst.title",
@@ -3865,6 +3865,14 @@
       "text": "Risky homes get a card, with the exact cause."
     },
     {
+      "key": "cityadvisor.whatsnew.v132.expand.title",
+      "text": "Expand or build"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v132.expand.body",
+      "text": "Full buildings: expand or build, with the real monthly cost."
+    },
+    {
       "key": "cityadvisor.finance.negative.causeNow",
       "text": "Cash for less than a month, with the automatic loan."
     },
@@ -4222,7 +4230,7 @@
     },
     {
       "key": "cityadvisor.class.help",
-      "text": "<b>Class outlook</b>\nEach day the game moves the demand of a class toward what the wealth of its homes supports.\nWhen the demand is below minus the residents of a home, that home can move down a class. 60 lower, it can be abandoned.\nMigration also adds low and middle income. It is not counted: this is an estimate."
+      "text": "<b>Class outlook</b>\nEach day the game moves the demand of a class toward what the wealth of its homes supports.\nWhen the demand is below minus the residents of a home, that home can move down a class. 60 lower, it can be abandoned.\nMigration also adds low and middle income, with today's unemployment and quality of life. It is counted, but it is an estimate."
     },
     {
       "key": "cityadvisor.class.fix.low",
@@ -4367,6 +4375,86 @@
     {
       "key": "cityadvisor.risk.short.demand",
       "text": "low demand"
+    },
+    {
+      "key": "cityadvisor.alert.workers.causeHired",
+      "text": "They have all their workers now. The game's alert goes away later."
+    },
+    {
+      "key": "cityadvisor.alert.workers.fixWait",
+      "text": "Nothing to do now. Wait some days."
+    },
+    {
+      "key": "cityadvisor.alert.workers.fixRoute",
+      "text": "Do not zone more homes: {3} people have no job. Connect their homes to these buildings with a street or a bus line."
+    },
+    {
+      "key": "cityadvisor.cause.networkFull",
+      "text": "The network is almost full. Above 100% the city stops building."
+    },
+    {
+      "key": "cityadvisor.fix.networkExpand",
+      "text": "Use EXPAND on {1}: {2}, then +{3} a month, for {4}% more capacity in that building. It costs less than a new one."
+    },
+    {
+      "key": "cityadvisor.coach.do.elementary",
+      "text": "Build an elementary school near the homes (the Services Plan button shows where)."
+    },
+    {
+      "key": "cityadvisor.coach.do.highSchool",
+      "text": "Build a high school near the homes."
+    },
+    {
+      "key": "cityadvisor.coach.effect.highSchool",
+      "text": "High school is 30% of the education level."
+    },
+    {
+      "key": "cityadvisor.coach.edu.highSchool",
+      "text": "The city has no high school: it is 30% of the education level."
+    },
+    {
+      "key": "cityadvisor.coach.edu.elementary",
+      "text": "The city has no elementary school yet."
+    },
+    {
+      "key": "cityadvisor.advice.notNeeded.causeUniversity",
+      "text": "Few residents go to university in a small city, and it costs a lot each month. Wait until {1} residents. You have {2}."
+    },
+    {
+      "key": "cityadvisor.coach.do.firstHospital",
+      "text": "Build a hospital near the homes when the balance can pay it each month."
+    },
+    {
+      "key": "cityadvisor.coach.health.noHospital",
+      "text": "The city has no hospital: health stays very low."
+    },
+    {
+      "key": "cityadvisor.advice.prepare.title",
+      "text": "{0}: get ready"
+    },
+    {
+      "key": "cityadvisor.advice.prepare.cause",
+      "text": "The game expects it from {1} residents. You have {2}."
+    },
+    {
+      "key": "cityadvisor.advice.prepare.fix",
+      "text": "Save money and keep a place for it near the homes. Build it before {1} residents."
+    },
+    {
+      "key": "cityadvisor.advice.prepare.causeStar",
+      "text": "The next star needs health 50. Without a hospital, health stays very low."
+    },
+    {
+      "key": "cityadvisor.advice.prepare.fixStar",
+      "text": "Save money and keep a place near the homes. Build it when the balance can pay it each month."
+    },
+    {
+      "key": "cityadvisor.advice.fix.expandCheaper",
+      "text": "Use EXPAND on {3}. Each new place costs less than in a new building."
+    },
+    {
+      "key": "cityadvisor.finance.negative.fixEmpty",
+      "text": "No residents pay taxes yet. Zone homes and businesses first."
     }
   ]
 }

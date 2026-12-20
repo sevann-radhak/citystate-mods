@@ -78,7 +78,7 @@ namespace CityAdvisor.src.Core.Analysis
             foreach (BuildingSnapshot b in buildings)
             {
                 b.Trend = IsEligible(b) && byLot.TryGetValue(b.LotIndex, out LotHistory history) && history.Matches(b)
-                    ? UsageTrend.From(history.Samples)
+                    ? UsageTrend.From(history.Samples, b.Users, b.Capacity > 0f ? b.Capacity : null)
                     : UsageTrend.Unknown;
             }
         }

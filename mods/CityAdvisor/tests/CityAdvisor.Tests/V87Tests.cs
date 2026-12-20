@@ -332,11 +332,12 @@ namespace CityAdvisor.Tests
         [Fact]
         public void SchoolsWaitForTheirStage()
         {
-            // 3 000 residents and homes without a school: "not needed yet" (information), never a problem.
+            // 2 000 residents (far from the 3 500 mark: 1.3.2 F8 says 80 % and up is "get ready") and homes without a school:
+            // "not needed yet" (information), never a problem.
             LotNeedSnapshot[] lots = Enumerable.Range(0, 5)
                 .Select(i => new LotNeedSnapshot(i, true, i * 10f, 0f, 0f, new[] { new ServiceNeed(CoverageService.Elementary, 20f, -1, -1f) }))
                 .ToArray();
-            List<Advice> cards = Advise(new CityState { Population = 3000 }, new BuildingSnapshot[0], lots);
+            List<Advice> cards = Advise(new CityState { Population = 2000 }, new BuildingSnapshot[0], lots);
             Advice school = cards.Single(a => a.Service == CoverageService.Elementary);
             Assert.Equal(Severity.Info, school.Severity);
             Assert.Equal(AdviceKeys.NotNeededTitle, school.TitleKey);
@@ -352,7 +353,8 @@ namespace CityAdvisor.Tests
             Assert.NotNull(card);
             Assert.Equal(AdviceKeys.NoteNetworkNeed, card.NoteKey);
             string note = new AdviceTexts(English(), new ProblemTexts(English()), s => s.ToString()).Note(card);
-            Assert.Contains("9", note);
+            // 1.3.2 F3: the note is in percent of the capacity: 95 x 1.15 - 100 = 9.25, which is 9.25 % of 100, rounded up to 10.
+            Assert.Contains("about 10%", note);
         }
 
         [Fact]

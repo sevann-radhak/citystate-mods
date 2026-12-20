@@ -2631,6 +2631,10 @@ namespace CityAdvisor.src
             CityAdvisor.src.Core.Outcomes.HomeRiskLine risk = demand.HasValue && !overview.WarmingUp
                 ? CityAdvisor.src.Core.Outcomes.HomeRisk.Of(h, demand.Value)
                 : null;
+            if (risk != null && risk.Cause == CityAdvisor.src.Core.Outcomes.RiskCause.LowLandValue && overview.Settling)
+            {
+                risk = null;   // Just after a load the land value is not real yet
+            }
             bool seeClass = ((IPanelHost)this).Classes?.Any(c => c.Class == h.Class) ?? false;
             homeCard.Set(CityAdvisor.src.Core.Outcomes.HomeCardBuilder.Build(h, risk, contract.Wealth, formatter, formatter.Culture), formatter, seeClass);
         }
