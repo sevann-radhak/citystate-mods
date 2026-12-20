@@ -26,6 +26,14 @@ namespace CityAdvisor.src.Core.Localization
         public const string NotNeededTitle = Prefix + "notNeeded.title";
         public const string NotNeededCause = Prefix + "notNeeded.cause";
         public const string NotNeededFix = Prefix + "notNeeded.fix";
+        /// <summary>1.3.2 F1: the cause of the university "not needed yet" card: {1} the residents it waits for, {2} the residents now.</summary>
+        public const string NotNeededCauseUniversity = Prefix + "notNeeded.causeUniversity";
+        /// <summary>1.3.2 F8: "get ready" card (Watch) for a service the city will need soon: {0} the service, {1} residents it waits for, {2} residents now.</summary>
+        public const string PrepareTitle = Prefix + "prepare.title";
+        public const string PrepareCause = Prefix + "prepare.cause";
+        public const string PrepareFix = Prefix + "prepare.fix";
+        public const string PrepareStarCause = Prefix + "prepare.causeStar";
+        public const string PrepareStarFix = Prefix + "prepare.fixStar";
 
         // Fixes of "no service" and "shortage", by action
         public const string FixRestore = Prefix + "fix.restore";
@@ -33,6 +41,8 @@ namespace CityAdvisor.src.Core.Localization
         public const string FixImprove = Prefix + "fix.improve";
         public const string FixImproveNoExpand = Prefix + "fix.improveNoExpand";
         public const string FixExpand = Prefix + "fix.expand";
+        /// <summary>1.3.2 F9: EXPAND is cheaper per place than a new building (Args as <see cref="FixExpand"/>).</summary>
+        public const string FixExpandCheaper = Prefix + "fix.expandCheaper";
         public const string FixBuild = Prefix + "fix.build";
 
         // SPEC v8.5: {3} the small building to replace, {7} blocks of the new one

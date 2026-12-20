@@ -43,6 +43,17 @@ namespace CityAdvisor.src.Core.Localization
         public const string ClassUpperTaxCost = Prefix + "class.upperTaxCost";
         public const string EduFull = Prefix + "edu.full";
         public const string EduUniversity = Prefix + "edu.university";
+        /// <summary>1.3.2 F1: the city has no elementary school yet.</summary>
+        public const string EduElementary = Prefix + "edu.elementary";
+        /// <summary>1.3.2 F10: the first hospital of a city without one (the health goal 50).</summary>
+        public const string DoFirstHospital = Prefix + "do.firstHospital";
+        /// <summary>1.3.2 F10: the city has no hospital: health stays very low.</summary>
+        public const string HealthNoHospital = Prefix + "health.noHospital";
+        /// <summary>1.3.2 F1: the city has no high school: it is 30 % of the education level.</summary>
+        public const string EduHighSchool = Prefix + "edu.highSchool";
+        public const string DoElementary = Prefix + "do.elementary";
+        public const string DoHighSchool = Prefix + "do.highSchool";
+        public const string EffectHighSchool = Prefix + "effect.highSchool";
         public const string EduQuality = Prefix + "edu.quality";
         public const string EduSlow = Prefix + "edu.slow";
         public const string SchoolsMix = Prefix + "schools.mix";
@@ -115,7 +126,7 @@ namespace CityAdvisor.src.Core.Localization
             ClassUpperTaxCost, JobsNoneTax, DoCutWasteTen, EffectCutWasteTen, EffectDebtRateStop, EffectDebtSoonerZero, EffectPartJobs,
             TaxCost, TaxPoints, TaxSources, TaxMonths, TaxDebtPay, TaxWealth, ClassReady, ClassReadyOne, ClassProductivity, ClassHealth, ClassCommute, ClassTax, ClassHousing, ClassHousingLand, ClassHousingBuilding, ClassUpperTax,
             CostFree, CostMonthly, CostOnce, CostTaxes, CostTaxesPerPoint, CostMonthlyPerPoint, CostProps, DoCutWaste, EffectCutWaste, DoDebtRateDown, EffectDebtRateDown, DoTaxTo, EffectGoalDone, DoTaxPoints, EffectWealthPerPoint, DoEducation, DoHealthCard, DoCommute, DoTaxOne, EffectWealth, DoExpandSchools, DoNewSchool, EffectSchoolQuality, DoUniversity, EffectUniversity, DoMixHomes, DoDebtRateUp, EffectDebtSooner, DoHospital, DoHospitalFund, DoNature, DoPollution, EffectHealth, DoShops, DoTraffic, DoUtility, DoCrimeCard, DoHomesForJobs, DoJobs, DoHomes, EffectPart,
-            EduFull, EduUniversity, EduQuality, EduSlow, SchoolsMix, DebtMonths, DebtRate, HealthCause, Part, Jobs, Pop, JobsNone, PopNone,
+            EduFull, EduUniversity, EduQuality, EduSlow, EduElementary, EduHighSchool, DoElementary, DoHighSchool, EffectHighSchool, DoFirstHospital, HealthNoHospital, SchoolsMix, DebtMonths, DebtRate, HealthCause, Part, Jobs, Pop, JobsNone, PopNone,
         };
     }
 }

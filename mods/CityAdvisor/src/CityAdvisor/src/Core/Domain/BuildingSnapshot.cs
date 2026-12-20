@@ -69,6 +69,15 @@ namespace CityAdvisor.src.Core.Domain
         /// <summary>EXPAND costs more than the cash but the game can pay it with an automatic loan.</summary>
         public bool ExpandWithLoan { get; init; }
 
+        /// <summary>1.3.2 F2: monthly cost after EXPAND (LotData.GetServiceCost of the occupants after it). 0 when unknown.</summary>
+        public float ExpandMonthlyCost { get; init; }
+
+        /// <summary>1.3.2 F2: capacity after EXPAND divided by the capacity now (the jobs). 0 when unknown.</summary>
+        public float ExpandFactor { get; init; }
+
+        /// <summary>1.3.2 F2: price of a new building with the same floors (ConstructionPrice(floors now)). 0 when unknown.</summary>
+        public float CopyPrice { get; init; }
+
         /// <summary>Size step, 1-based (EstateUtils.FloorsToStep + 1). 0 when unknown.</summary>
         public int Level { get; init; }
 

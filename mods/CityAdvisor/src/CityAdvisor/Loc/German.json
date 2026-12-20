@@ -1618,7 +1618,7 @@
     },
     {
       "key": "cityadvisor.advice.note.networkNeed",
-      "text": "Baue etwa {0} mehr Kapazität: 15% über dem, was die Stadt jetzt nutzt."
+      "text": "Das Netz braucht etwa {0}% mehr Kapazität: 15% über dem, was die Stadt jetzt verbraucht."
     },
     {
       "key": "cityadvisor.advice.networksFirst.title",
@@ -3869,6 +3869,14 @@
       "text": "Gefährdete Wohnungen bekommen eine Karte, mit der genauen Ursache."
     },
     {
+      "key": "cityadvisor.whatsnew.v132.expand.title",
+      "text": "Erweitern oder bauen"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v132.expand.body",
+      "text": "Volle Gebäude: erweitern oder bauen, mit den echten Monatskosten."
+    },
+    {
       "key": "cityadvisor.finance.negative.causeNow",
       "text": "Kasse für weniger als einen Monat, mit dem automatischen Kredit."
     },
@@ -4226,7 +4234,7 @@
     },
     {
       "key": "cityadvisor.class.help",
-      "text": "<b>Klassenprognose</b>\nJeden Tag bewegt das Spiel den Bedarf einer Klasse zu dem, was der Wohlstand ihrer Wohnungen trägt.\nLiegt der Bedarf unter minus den Bewohnern einer Wohnung, kann diese eine Klasse absteigen. 60 tiefer kann sie verlassen werden.\nZuzug bringt auch niedriges und mittleres Einkommen. Er wird nicht gezählt: Dies ist eine Schätzung."
+      "text": "<b>Klassenprognose</b>\nJeden Tag bewegt das Spiel den Bedarf einer Klasse zu dem, was der Wohlstand ihrer Wohnungen trägt.\nLiegt der Bedarf unter minus den Bewohnern einer Wohnung, kann diese eine Klasse absteigen. 60 tiefer kann sie verlassen werden.\nZuzug bringt auch niedriges und mittleres Einkommen, mit der heutigen Arbeitslosigkeit und Lebensqualität. Er wird mitgezählt, ist aber eine Schätzung."
     },
     {
       "key": "cityadvisor.class.fix.low",
@@ -4371,6 +4379,86 @@
     {
       "key": "cityadvisor.risk.short.demand",
       "text": "geringer Bedarf"
+    },
+    {
+      "key": "cityadvisor.alert.workers.causeHired",
+      "text": "Sie haben jetzt alle ihre Arbeitskräfte. Die Warnung des Spiels verschwindet später."
+    },
+    {
+      "key": "cityadvisor.alert.workers.fixWait",
+      "text": "Jetzt gibt es nichts zu tun. Warte ein paar Tage."
+    },
+    {
+      "key": "cityadvisor.alert.workers.fixRoute",
+      "text": "Weise keine weiteren Wohnungen aus: {3} Menschen haben keine Arbeit. Verbinde ihre Wohnungen mit diesen Gebäuden durch eine Straße oder eine Buslinie."
+    },
+    {
+      "key": "cityadvisor.cause.networkFull",
+      "text": "Das Netz ist fast voll. Über 100% baut die Stadt nicht mehr."
+    },
+    {
+      "key": "cityadvisor.fix.networkExpand",
+      "text": "Nutze ERWEITERN bei {1}: {2}, danach +{3} im Monat, für {4}% mehr Kapazität in diesem Gebäude. Das kostet weniger als ein neues."
+    },
+    {
+      "key": "cityadvisor.coach.do.elementary",
+      "text": "Baue eine Grundschule nahe den Wohnungen (die Schaltfläche Dienstplan zeigt, wo)."
+    },
+    {
+      "key": "cityadvisor.coach.do.highSchool",
+      "text": "Baue eine weiterführende Schule nahe den Wohnungen."
+    },
+    {
+      "key": "cityadvisor.coach.effect.highSchool",
+      "text": "Die weiterführende Schule macht 30% des Bildungsniveaus aus."
+    },
+    {
+      "key": "cityadvisor.coach.edu.highSchool",
+      "text": "Die Stadt hat keine weiterführende Schule: sie macht 30% des Bildungsniveaus aus."
+    },
+    {
+      "key": "cityadvisor.coach.edu.elementary",
+      "text": "Die Stadt hat noch keine Grundschule."
+    },
+    {
+      "key": "cityadvisor.advice.notNeeded.causeUniversity",
+      "text": "In einer kleinen Stadt gehen nur wenige Einwohner zur Universität, und sie kostet jeden Monat viel. Warte, bis {1} Einwohner da sind. Du hast {2}."
+    },
+    {
+      "key": "cityadvisor.coach.do.firstHospital",
+      "text": "Baue ein Krankenhaus nahe den Wohnungen, sobald der Kontostand es jeden Monat bezahlen kann."
+    },
+    {
+      "key": "cityadvisor.coach.health.noHospital",
+      "text": "Die Stadt hat kein Krankenhaus: die Gesundheit bleibt sehr niedrig."
+    },
+    {
+      "key": "cityadvisor.advice.prepare.title",
+      "text": "{0}: mach dich bereit"
+    },
+    {
+      "key": "cityadvisor.advice.prepare.cause",
+      "text": "Das Spiel erwartet es ab {1} Einwohnern. Du hast {2}."
+    },
+    {
+      "key": "cityadvisor.advice.prepare.fix",
+      "text": "Spare Geld und halte einen Platz nahe den Wohnungen frei. Baue es, bevor {1} Einwohner erreicht sind."
+    },
+    {
+      "key": "cityadvisor.advice.prepare.causeStar",
+      "text": "Der nächste Stern braucht Gesundheit 50. Ohne Krankenhaus bleibt die Gesundheit sehr niedrig."
+    },
+    {
+      "key": "cityadvisor.advice.prepare.fixStar",
+      "text": "Spare Geld und halte einen Platz nahe den Wohnungen frei. Baue es, wenn die Bilanz es jeden Monat bezahlen kann."
+    },
+    {
+      "key": "cityadvisor.advice.fix.expandCheaper",
+      "text": "Nutze ERWEITERN bei {3}. Jeder neue Platz kostet weniger als in einem neuen Gebäude."
+    },
+    {
+      "key": "cityadvisor.finance.negative.fixEmpty",
+      "text": "Noch keine Einwohner zahlen Steuern. Weise zuerst Wohnungen und Gewerbe aus."
     }
   ]
 }

@@ -1,5 +1,6 @@
 using CityAdvisor.src.Core.Advising;
 using CityAdvisor.src.Core.Analysis;
+using CityAdvisor.src.Core.Coverage;
 using CityAdvisor.src.Core.Domain;
 using CityAdvisor.src.Core.Localization;
 using CityAdvisor.src.Core.Outcomes;
@@ -59,7 +60,7 @@ namespace CityAdvisor.src.Core.City
                     break;
                 case "ms_education60":
                 case "ms_education90":
-                    EducationActions(list, input);
+                    EducationActions(list, goal, input);
                     break;
                 case "ms_schools":
                     SchoolActions(list, input);
@@ -120,7 +121,17 @@ namespace CityAdvisor.src.Core.City
         /// <summary>The cost of the first card of a category that spends money: its price and its monthly cost. None without one.</summary>
         public static CoachCost CostOf(IReadOnlyList<Advice> cards, Category category)
         {
-            Advice card = cards?.FirstOrDefault(a => a.Category == category && !a.AnyCategory && (a.FirstMonthly.HasValue || a.Spend != null));
+            return CostOfCard(cards?.FirstOrDefault(a => a.Category == category && !a.AnyCategory && (a.FirstMonthly.HasValue || a.Spend != null)));
+        }
+
+        /// <summary>1.3.2 F1: the cost of the first card of one service (a school, a hospital): not the first card of its category. None without one.</summary>
+        public static CoachCost CostOf(IReadOnlyList<Advice> cards, CoverageService service)
+        {
+            return CostOfCard(cards?.FirstOrDefault(a => a.Service == service && (a.FirstMonthly.HasValue || a.Spend != null)));
+        }
+
+        private static CoachCost CostOfCard(Advice card)
+        {
             if (card?.FirstMonthly is float first)
             {
                 // The card's first step is not the plan (switch on, raise a budget): its cost, not the price of a new building (1.3.0).
@@ -235,7 +246,7 @@ namespace CityAdvisor.src.Core.City
 
         // ---- Education and schools ----
 
-        private static void EducationActions(List<CoachAction> list, CoachInputs input)
+        private static void EducationActions(List<CoachAction> list, MilestoneGoalView goal, CoachInputs input)
         {
             CityEconomy e = input.Economy;
             if (e == null)
@@ -249,18 +260,28 @@ namespace CityAdvisor.src.Core.City
             if (expandable.Count > 0)
             {
                 double price = expandable.Sum(b => (double)b.Snapshot.ExpandPrice);
-                double monthly = expandable.Sum(b => b.Snapshot.ExpectedCapacity > 0f
-                    ? (double)b.Snapshot.MonthlyCost * (b.Snapshot.ExpandCapacity - b.Snapshot.ExpectedCapacity) / b.Snapshot.ExpectedCapacity
-                    : 0.0);
+                double monthly = expandable.Sum(b => (double)CityAdvisor.src.Core.Planning.NetworkChoice.AddedMonthly(b.Snapshot));
                 Add(list, new TextRef(CoachKeys.DoExpandSchools, expandable), quality, new CoachCost(CoachCostKind.Once, price, monthly));
             }
             if (full.Count > expandable.Count)
             {
                 Add(list, new TextRef(CoachKeys.DoNewSchool), quality, CostOf(input.Cards, Category.Education));
             }
-            if (e.NoUniversityShare > 20f)
+
+            // 1.3.2 F1: the levels in order. A missing level is the next step; each one costs what its own card says.
+            if (!e.HasElementary)
             {
-                Add(list, new TextRef(CoachKeys.DoUniversity), new TextRef(CoachKeys.EffectUniversity, Rounding.Whole(e.NoUniversityShare)), CostOf(input.Cards, Category.Education));
+                Add(list, new TextRef(CoachKeys.DoElementary), null, CostOf(input.Cards, CoverageService.Elementary));
+            }
+            else if (!e.HasHighSchool)
+            {
+                Add(list, new TextRef(CoachKeys.DoHighSchool), new TextRef(CoachKeys.EffectHighSchool), CostOf(input.Cards, CoverageService.HighSchool));
+            }
+
+            // The university only with a high school, and only for the 90 goal: without it the education stops at 80.
+            if (e.HasHighSchool && e.NoUniversityShare > 20f && goal.LabelKey == "ms_education90")
+            {
+                Add(list, new TextRef(CoachKeys.DoUniversity), new TextRef(CoachKeys.EffectUniversity, Rounding.Whole(e.NoUniversityShare)), CostOf(input.Cards, CoverageService.University));
             }
         }
 
@@ -305,7 +326,20 @@ namespace CityAdvisor.src.Core.City
 
         private static void HealthActions(List<CoachAction> list, CoachInputs input)
         {
-            if (input.Report?.Health == null)
+            if (input.Report == null)
+            {
+                return;
+            }
+
+            // 1.3.2 F10: no hospital at all: the first one, whether or not any home is at risk. It replaces the hospital
+            // steps of the causes below (no second hospital action).
+            bool noHospital = !HasHospital(input.Report);
+            if (noHospital)
+            {
+                Add(list, new TextRef(CoachKeys.DoFirstHospital), null, CostOf(input.Cards, Category.Health));
+            }
+
+            if (input.Report.Health == null)
             {
                 return;
             }
@@ -317,7 +351,10 @@ namespace CityAdvisor.src.Core.City
                 {
                     case HealthCause.NoHospital:
                     case HealthCause.LongTrip:
-                        HospitalAction(list, input, effect);
+                        if (!noHospital)
+                        {
+                            HospitalAction(list, input, effect);
+                        }
                         break;
                     case HealthCause.WeakHospital:
                         HospitalFunding funding = HospitalFunding.Of(input.Report);
@@ -344,7 +381,8 @@ namespace CityAdvisor.src.Core.City
                 return;
             }
 
-            foreach (PulsePart part in indicator.Parts.Take(count))
+            // 1.3.2 F7: a part at 90 or more is good enough; nothing to do for it.
+            foreach (PulsePart part in indicator.Parts.Where(p => p.Value < PulseCatalog.GoodEnough).Take(count))
             {
                 TextRef effect = new(CoachKeys.EffectPart, new GameTextRef(part.Key), Rounding.Whole(part.Value));
                 switch (part.Key)
@@ -358,7 +396,11 @@ namespace CityAdvisor.src.Core.City
                         HospitalAction(list, input, effect);
                         break;
                     case "rby":
-                        Add(list, new TextRef(CoachKeys.DoShops), effect, FreeCost);
+                        // 1.3.2 F4: the game has no retail demand: a shop would not get customers, so no shop.
+                        if (!NoRetailDemand(input))
+                        {
+                            Add(list, new TextRef(CoachKeys.DoShops), effect, FreeCost);
+                        }
                         break;
                     case "cspeed":
                     case "trafficflow":
@@ -378,7 +420,11 @@ namespace CityAdvisor.src.Core.City
                         break;
                     case "labsup":
                     case "wrkp":
-                        Add(list, new TextRef(CoachKeys.DoHomesForJobs), effect, FreeCost);
+                        // 1.3.2 F4: more homes do not help without residential demand or when unemployment is high.
+                        if (!HomesForJobsNotNeeded(input.Economy))
+                        {
+                            Add(list, new TextRef(CoachKeys.DoHomesForJobs), effect, FreeCost);
+                        }
                         break;
                     case "txbonus":
                         BusinessTaxAction(list, input, effect);
@@ -390,6 +436,22 @@ namespace CityAdvisor.src.Core.City
                 }
             }
         }
+
+        /// <summary>1.3.2 F4: both retail classes have demand 0 or less. False when the game's demand is not read.</summary>
+        public static bool NoRetailDemand(CoachInputs input)
+        {
+            DemandSnapshot demand = input.Report?.Overview?.Demand;
+            DemandLine basic = demand?.Of(TaxClass.BasicRetail);
+            DemandLine advanced = demand?.Of(TaxClass.AdvancedRetail);
+            return basic != null && advanced != null && basic.Demand <= 0f && advanced.Demand <= 0f;
+        }
+
+        /// <summary>1.3.2 F4: no residential demand, or unemployment of 8 % or more. False without economy data.</summary>
+        public static bool HomesForJobsNotNeeded(CityEconomy e) => e != null && (e.ResidentialDemand <= 0f || e.Unemployment >= 8f);
+
+        /// <summary>1.3.2 F10: a built hospital in the city.</summary>
+        public static bool HasHospital(CityReport report) =>
+            report?.Buildings != null && report.Buildings.Any(b => b.Snapshot.Service == CoverageService.Hospital && b.Snapshot.IsBuilt);
 
         /// <summary>
         /// 1.3.0: a hospital step only for homes at risk. When the health card starts with another step (switch on, funding),

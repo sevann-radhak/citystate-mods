@@ -1618,7 +1618,7 @@
     },
     {
       "key": "cityadvisor.advice.note.networkNeed",
-      "text": "Zbuduj około {0} więcej pojemności: o 15% więcej, niż miasto zużywa teraz."
+      "text": "Sieć potrzebuje około {0}% więcej pojemności: 15% ponad to, co miasto zużywa teraz."
     },
     {
       "key": "cityadvisor.advice.networksFirst.title",
@@ -3869,6 +3869,14 @@
       "text": "Domy zagrożone dostają kartę, z dokładną przyczyną."
     },
     {
+      "key": "cityadvisor.whatsnew.v132.expand.title",
+      "text": "Rozbudować czy budować"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v132.expand.body",
+      "text": "Pełne budynki: rozbudowa lub nowy budynek, z prawdziwym kosztem miesięcznym."
+    },
+    {
       "key": "cityadvisor.finance.negative.causeNow",
       "text": "Gotówki na mniej niż miesiąc, wliczając automatyczną pożyczkę."
     },
@@ -4226,7 +4234,7 @@
     },
     {
       "key": "cityadvisor.class.help",
-      "text": "<b>Prognoza klas</b>\nCodziennie gra przesuwa popyt klasy w stronę tego, co utrzymuje zamożność jej domów.\nGdy popyt spadnie poniżej minus liczby mieszkańców domu, ten dom może spaść o klasę. 60 niżej może zostać opuszczony.\nMigracja dodaje też niskie i średnie dochody. Nie jest liczona: to szacunek."
+      "text": "<b>Prognoza klas</b>\nCodziennie gra przesuwa popyt klasy w stronę tego, co utrzymuje zamożność jej domów.\nGdy popyt spadnie poniżej minus liczby mieszkańców domu, ten dom może spaść o klasę. 60 niżej może zostać opuszczony.\nMigracja dodaje też niskie i średnie dochody, przy dzisiejszym bezrobociu i jakości życia. Jest wliczona, ale to szacunek."
     },
     {
       "key": "cityadvisor.class.fix.low",
@@ -4371,6 +4379,86 @@
     {
       "key": "cityadvisor.risk.short.demand",
       "text": "niski popyt"
+    },
+    {
+      "key": "cityadvisor.alert.workers.causeHired",
+      "text": "Mają już wszystkich pracowników. Alarm w grze zniknie później."
+    },
+    {
+      "key": "cityadvisor.alert.workers.fixWait",
+      "text": "Teraz nie ma nic do zrobienia. Poczekaj kilka dni."
+    },
+    {
+      "key": "cityadvisor.alert.workers.fixRoute",
+      "text": "Nie wyznaczaj więcej domów: {3} osób nie ma pracy. Połącz ich domy z tymi budynkami ulicą lub linią autobusową."
+    },
+    {
+      "key": "cityadvisor.cause.networkFull",
+      "text": "Sieć jest prawie pełna. Powyżej 100% miasto przestaje budować."
+    },
+    {
+      "key": "cityadvisor.fix.networkExpand",
+      "text": "Użyj ROZBUDUJ na {1}: {2}, potem +{3} miesięcznie, za {4}% większą pojemność w tym budynku. Kosztuje mniej niż nowy."
+    },
+    {
+      "key": "cityadvisor.coach.do.elementary",
+      "text": "Zbuduj szkołę podstawową blisko domów (przycisk Plan usług pokazuje, gdzie)."
+    },
+    {
+      "key": "cityadvisor.coach.do.highSchool",
+      "text": "Zbuduj liceum blisko domów."
+    },
+    {
+      "key": "cityadvisor.coach.effect.highSchool",
+      "text": "Liceum to 30% poziomu edukacji."
+    },
+    {
+      "key": "cityadvisor.coach.edu.highSchool",
+      "text": "W mieście nie ma liceum: to 30% poziomu edukacji."
+    },
+    {
+      "key": "cityadvisor.coach.edu.elementary",
+      "text": "Miasto nie ma jeszcze szkoły podstawowej."
+    },
+    {
+      "key": "cityadvisor.advice.notNeeded.causeUniversity",
+      "text": "W małym mieście niewielu mieszkańców chodzi na uniwersytet, a kosztuje on dużo co miesiąc. Poczekaj, aż będzie {1} mieszkańców. Masz {2}."
+    },
+    {
+      "key": "cityadvisor.coach.do.firstHospital",
+      "text": "Zbuduj szpital blisko domów, gdy saldo pozwoli go utrzymać co miesiąc."
+    },
+    {
+      "key": "cityadvisor.coach.health.noHospital",
+      "text": "Miasto nie ma szpitala: zdrowie pozostaje bardzo niskie."
+    },
+    {
+      "key": "cityadvisor.advice.prepare.title",
+      "text": "{0}: przygotuj się"
+    },
+    {
+      "key": "cityadvisor.advice.prepare.cause",
+      "text": "Gra oczekuje tego od {1} mieszkańców. Masz {2}."
+    },
+    {
+      "key": "cityadvisor.advice.prepare.fix",
+      "text": "Oszczędzaj i zostaw miejsce blisko domów. Zbuduj to, zanim będzie {1} mieszkańców."
+    },
+    {
+      "key": "cityadvisor.advice.prepare.causeStar",
+      "text": "Następna gwiazdka wymaga zdrowia 50. Bez szpitala zdrowie pozostaje bardzo niskie."
+    },
+    {
+      "key": "cityadvisor.advice.prepare.fixStar",
+      "text": "Oszczędzaj i zachowaj miejsce blisko domów. Zbuduj go, gdy bilans pozwoli opłacać go co miesiąc."
+    },
+    {
+      "key": "cityadvisor.advice.fix.expandCheaper",
+      "text": "Użyj ROZBUDUJ na {3}. Każde nowe miejsce kosztuje mniej niż w nowym budynku."
+    },
+    {
+      "key": "cityadvisor.finance.negative.fixEmpty",
+      "text": "Jeszcze nikt nie płaci podatków. Najpierw wyznacz domy i firmy."
     }
   ]
 }

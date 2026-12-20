@@ -1618,7 +1618,7 @@
     },
     {
       "key": "cityadvisor.advice.note.networkNeed",
-      "text": "再建约 {0} 的容量：比城市现在的使用量多 15%。"
+      "text": "电网还需要约 {0}% 的额外容量：比城市当前用量高出 15%。"
     },
     {
       "key": "cityadvisor.advice.networksFirst.title",
@@ -3869,6 +3869,14 @@
       "text": "有风险的住宅会显示一张卡片，写明确切原因。"
     },
     {
+      "key": "cityadvisor.whatsnew.v132.expand.title",
+      "text": "扩建还是新建"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v132.expand.body",
+      "text": "满员建筑：扩建或新建，并显示真实的月度费用。"
+    },
+    {
       "key": "cityadvisor.finance.negative.causeNow",
       "text": "算上自动贷款，资金也不足一个月。"
     },
@@ -4226,7 +4234,7 @@
     },
     {
       "key": "cityadvisor.class.help",
-      "text": "<b>阶层预测</b>\n游戏每天把一个阶层的需求推向其住宅财富能支撑的人数。\n当需求低于某住宅居民数的负值时，该住宅可能降级。再低 60，就可能被废弃。\n迁入也会增加低收入和中等收入。这里不计入：这是估算。"
+      "text": "<b>阶层预测</b>\n游戏每天把一个阶层的需求推向其住宅财富能支撑的人数。\n当需求低于某住宅居民数的负值时，该住宅可能降级。再低 60，就可能被废弃。\n迁入也会增加低收入和中等收入，按当前的失业率和生活质量计算。已计入，但这是估算。"
     },
     {
       "key": "cityadvisor.class.fix.low",
@@ -4371,6 +4379,86 @@
     {
       "key": "cityadvisor.risk.short.demand",
       "text": "需求不足"
+    },
+    {
+      "key": "cityadvisor.alert.workers.causeHired",
+      "text": "他们现在已经有了所有工人。游戏的警报之后会消失。"
+    },
+    {
+      "key": "cityadvisor.alert.workers.fixWait",
+      "text": "现在无需操作。等几天再说。"
+    },
+    {
+      "key": "cityadvisor.alert.workers.fixRoute",
+      "text": "不要再划定住宅区：{3} 人没有工作。用道路或公交线路把他们的住宅与这些建筑连接起来。"
+    },
+    {
+      "key": "cityadvisor.cause.networkFull",
+      "text": "电网快满了。超过 100% 时，城市将停止建设。"
+    },
+    {
+      "key": "cityadvisor.fix.networkExpand",
+      "text": "对{1}使用扩建：{2}，之后每月 +{3}，该建筑容量增加 {4}%。比新建便宜。"
+    },
+    {
+      "key": "cityadvisor.coach.do.elementary",
+      "text": "在住宅附近建造小学（“服务计划”按钮会显示位置）。"
+    },
+    {
+      "key": "cityadvisor.coach.do.highSchool",
+      "text": "在住宅附近建造中学。"
+    },
+    {
+      "key": "cityadvisor.coach.effect.highSchool",
+      "text": "中学占教育水平的 30%。"
+    },
+    {
+      "key": "cityadvisor.coach.edu.highSchool",
+      "text": "城市没有中学：中学占教育水平的 30%。"
+    },
+    {
+      "key": "cityadvisor.coach.edu.elementary",
+      "text": "城市还没有小学。"
+    },
+    {
+      "key": "cityadvisor.advice.notNeeded.causeUniversity",
+      "text": "在小城市里，很少有居民上大学，而且每月费用很高。等到有 {1} 名居民再说。你现在有 {2} 名。"
+    },
+    {
+      "key": "cityadvisor.coach.do.firstHospital",
+      "text": "当余额能每月支付时，在住宅附近建造医院。"
+    },
+    {
+      "key": "cityadvisor.coach.health.noHospital",
+      "text": "城市没有医院：健康度会一直很低。"
+    },
+    {
+      "key": "cityadvisor.advice.prepare.title",
+      "text": "{0}：做好准备"
+    },
+    {
+      "key": "cityadvisor.advice.prepare.cause",
+      "text": "游戏在 {1} 名居民时就会需要它。你现在有 {2} 名。"
+    },
+    {
+      "key": "cityadvisor.advice.prepare.fix",
+      "text": "攒钱，并在住宅附近留出位置。在达到 {1} 名居民之前建造。"
+    },
+    {
+      "key": "cityadvisor.advice.prepare.causeStar",
+      "text": "下一颗星需要健康度 50。没有医院，健康度会一直很低。"
+    },
+    {
+      "key": "cityadvisor.advice.prepare.fixStar",
+      "text": "存钱并在住宅附近留出位置。等每月收支能负担时再建造。"
+    },
+    {
+      "key": "cityadvisor.advice.fix.expandCheaper",
+      "text": "对{3}使用扩建。每个新增名额的成本比新建建筑低。"
+    },
+    {
+      "key": "cityadvisor.finance.negative.fixEmpty",
+      "text": "还没有居民缴税。请先划定住宅区和商业区。"
     }
   ]
 }

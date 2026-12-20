@@ -29,6 +29,12 @@ namespace CityAdvisor.src.Core.City
         /// <summary>Share of the residents (percent) whose home has no university: their education stops at 80.</summary>
         public float NoUniversityShare { get; init; }
 
+        /// <summary>1.3.2 F1: the city has a built elementary school (true when unknown: no card then).</summary>
+        public bool HasElementary { get; init; } = true;
+
+        /// <summary>1.3.2 F1: the city has a built high school (true when unknown: no card then).</summary>
+        public bool HasHighSchool { get; init; } = true;
+
         public static CityEconomy Empty { get; } = new(null, null, null, Array.Empty<SchoolStats>(), 0f, 0f, 0f);
     }
 }

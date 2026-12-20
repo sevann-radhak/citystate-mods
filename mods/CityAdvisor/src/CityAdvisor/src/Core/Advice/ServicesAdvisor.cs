@@ -44,12 +44,13 @@ namespace CityAdvisor.src.Core.Advising
             {
                 result.Add(WithRelief(FromGroup(group, city.Report.LotNeeds, city.State), group, city, planned, reliefs));
             }
+            OneCardForOneFact(result);
             Advice networksFirst = NetworksFirstAdvice(city);
             if (networksFirst != null)
             {
                 result.Add(networksFirst);
             }
-            Advice nature = NatureAdvice(city.Report.Nature);
+            Advice nature = city.Report.Overview?.Settling == true ? null : NatureAdvice(city.Report.Nature);
             if (nature != null)
             {
                 result.Add(nature);
@@ -1257,11 +1258,15 @@ namespace CityAdvisor.src.Core.Advising
                     if (CityStage.IsTooEarly(service, city.State.Population) && !HasOverCapacity(balance))
                     {
                         // Population 0: not read yet (just after a load). Built buildings of the service: it is needed (1.3.0).
+                        // 1.3.2 F8: close to the mark: "get ready" (Watch); far: "not needed yet" (Info).
                         return city.State.Population.Value <= 0 ? null
                             : HasBuilt(city, service) ? null
+                            : service == CoverageService.Hospital && StarNeedsHealth(city) ? PrepareForStar(city.State.Population.Value)
+                            : CityStage.IsSoon(service, city.State.Population, city.State.PopulationChange30) ? Prepare(service, city.State.Population.Value)
                             : NotNeededYet(service, city.State.Population.Value);
                     }
-                    ServiceDecision decision = ServicePlanner.Decide(balance, lots, numbers, TotalCost(city));
+                    ServiceDecision decision = ServicePlanner.Decide(balance, lots, numbers, TotalCost(city),
+                        ServicePlanner.GrowthShare(city.State.Population, city.State.PopulationChange30));
                     return balance.Verdict == BalanceVerdict.NoService
                         ? NoService(balance, decision, city)
                         : Shortage(balance, decision, city);
@@ -1284,12 +1289,72 @@ namespace CityAdvisor.src.Core.Advising
                 && b.Snapshot.Users >= b.Snapshot.Capacity * Thresholds.OverCapacity);
         }
 
+        /// <summary>1.3.2 F8: the service is not needed yet, but soon: the city should keep a place and the money for it.</summary>
+        private static Advice Prepare(CoverageService service, int population)
+        {
+            return Card(service, "prepare", Severity.Watch) with
+            {
+                TitleKey = AdviceKeys.PrepareTitle,
+                CauseKey = service == CoverageService.University ? AdviceKeys.NotNeededCauseUniversity : AdviceKeys.PrepareCause,
+                FixKey = AdviceKeys.PrepareFix,
+                Args = new object[] { service, CityStage.ExpectedFrom(service).Value, population },
+            };
+        }
+
+        /// <summary>The next star has an open health goal: the hospital card must not say "nothing to do" while the goal asks for one.</summary>
+        private static bool StarNeedsHealth(CitySnapshot city)
+        {
+            MilestoneSnapshot s = city.Report.Overview?.Milestones;
+            return s != null && !s.Cheated && s.Stars < 5 && s.Goals.Any(g => g.LabelKey == "ms_health50" && !g.Met);
+        }
+
+        /// <summary>1.3.2: the game does not expect the hospital yet, but the next star needs health: get ready for it.</summary>
+        private static Advice PrepareForStar(int population)
+        {
+            return Prepare(CoverageService.Hospital, population) with
+            {
+                CauseKey = AdviceKeys.PrepareStarCause,
+                FixKey = AdviceKeys.PrepareStarFix,
+            };
+        }
+
+        /// <summary>
+        /// 1.3.2 F8: the level of "no service". Police: Critical with a security alert of the game; Warning from 3 500 residents or with
+        /// lots at risk of crime; Watch otherwise. Without the alerts (not read) or the population: Critical, as before. The university
+        /// is a Warning: the game gives no alert for lacking it.
+        /// </summary>
+        private static Severity NoServiceLevel(CoverageService service, CitySnapshot city)
+        {
+            if (service == CoverageService.University)
+            {
+                return Severity.Warning;
+            }
+            if (service != CoverageService.Police)
+            {
+                return Severity.Critical;
+            }
+
+            IReadOnlyList<int> alerts = city.State.GameAlerts;
+            if (alerts == null || alerts.Count == 0 || !city.State.Population.HasValue)
+            {
+                return Severity.Critical;
+            }
+            if (GameAlerts.Count(alerts, GameAlert.Security) > 0)
+            {
+                return Severity.Critical;
+            }
+            return (city.Report.Crime?.AtRiskCount ?? 0) > 0 || city.State.Population.Value >= CityStage.PoliceWarningFrom
+                ? Severity.Warning
+                : Severity.Watch;
+        }
+
         private static Advice NotNeededYet(CoverageService service, int population)
         {
             return Card(service, "notNeeded", Severity.Info) with
             {
                 TitleKey = AdviceKeys.NotNeededTitle,
-                CauseKey = AdviceKeys.NotNeededCause,
+                // 1.3.2 F1: the university has its own cause (few residents, a high monthly cost).
+                CauseKey = service == CoverageService.University ? AdviceKeys.NotNeededCauseUniversity : AdviceKeys.NotNeededCause,
                 FixKey = AdviceKeys.NotNeededFix,
                 Args = new object[] { service, CityStage.ExpectedFrom(service).Value, population },
             };
@@ -1298,7 +1363,7 @@ namespace CityAdvisor.src.Core.Advising
         private static Advice NoService(CapacityBalance balance, ServiceDecision decision, CitySnapshot city)
         {
             List<LotNeedSnapshot> lots = LotsFor(balance, city.Report.LotNeeds);
-            return Card(balance.Service, "noService", Severity.Critical) with
+            return Card(balance.Service, "noService", NoServiceLevel(balance.Service, city)) with
             {
                 TitleKey = AdviceKeys.NoServiceTitle,
                 CauseKey = AdviceKeys.NoServiceCause,
@@ -1429,6 +1494,38 @@ namespace CityAdvisor.src.Core.Advising
         }
 
         /// <summary>
+        /// 1.3.2: "Police Station: more users than places" and "1 of Security: full" told the same fact twice, each with a fix.
+        /// A new building with a plan: the service card stays (it has the plan) and the group card of the same full buildings goes.
+        /// EXPAND of a full building of the group: the group card stays (places, price, monthly cost, View and Go) and the service
+        /// card goes. With another fix (staff, funding, wait) both stay: they say different things.
+        /// </summary>
+        public static void OneCardForOneFact(List<Advice> cards)
+        {
+            for (int i = cards.Count - 1; i >= 0; i--)
+            {
+                Advice shortage = cards[i];
+                if (shortage.Service == null || shortage.Id == null || !shortage.Id.EndsWith("|shortage", StringComparison.Ordinal))
+                {
+                    continue;
+                }
+
+                BuildingReport target = shortage.Args != null && shortage.Args.Count > 3 ? shortage.Args[3] as BuildingReport : null;
+                bool expand = target != null && shortage.FixKey is AdviceKeys.FixExpand or AdviceKeys.FixExpandCheaper;
+                bool SameFull(Advice c) => c.Group != null && c.Group.Problem is ProblemId.Full or ProblemId.OverCapacity
+                    && c.Group.Buildings.Count > 0 && c.Group.Buildings.All(b => b.Snapshot.Service == shortage.Service);
+                if (shortage.Plan != null)
+                {
+                    cards.RemoveAll(SameFull);
+                    i = Math.Min(i, cards.Count);
+                }
+                else if (expand && cards.Exists(c => SameFull(c) && c.Group.Buildings.Contains(target)))
+                {
+                    cards.RemoveAt(i);
+                }
+            }
+        }
+
+        /// <summary>
         /// A card of building problems. A network card (SPEC v8.5, 5) gets the capacity to add as its note:
         /// consumption × 1.15 − capacity, only at the warning load or above. Args: {0} capacity to add.
         /// </summary>
@@ -1439,24 +1536,42 @@ namespace CityAdvisor.src.Core.Advising
             {
                 buildings.Add(b.Snapshot.LotIndex);
             }
-            float? needed = null;
+            // 1.3.2 F3: the note gives the need in percent of the capacity (the game's inspector scale), not in the mod's units.
+            int? needed = null;
             if (group.IsNetwork && state?.NetworkUse != null
                 && state.NetworkUse.TryGetValue(group.Category, out (float Consumption, float Capacity) use))
             {
-                needed = NetworkNeed.Needed(use.Consumption, use.Capacity);
+                needed = NetworkNeed.NeededPercent(use.Consumption, use.Capacity);
+            }
+
+            // 1.3.2 F2: a full network with a building that can expand more cheaply than a new one: EXPAND it, not a new building.
+            BuildingReport expand = group.IsNetwork ? NetworkChoice.Best(group.Buildings, group.NetworkLoad) : null;
+            object[] args = needed.HasValue ? new object[] { needed.Value } : Array.Empty<object>();
+            if (expand != null)
+            {
+                BuildingSnapshot s = expand.Snapshot;
+                args = new object[]
+                {
+                    needed ?? 0,
+                    expand,
+                    new MoneyArg(s.ExpandPrice),
+                    new MoneyArg(s.ExpandMonthlyCost - s.MonthlyCost),
+                    Rounding.Whole((s.ExpandFactor - 1f) * 100f),
+                };
             }
 
             return new Advice
             {
                 NoteKey = needed.HasValue ? AdviceKeys.NoteNetworkNeed : null,
                 ConsequenceKey = ProblemKeys.Consequence(group.Problem, group.Category),
-                Args = needed.HasValue ? new object[] { Rounding.Whole(needed.Value) } : Array.Empty<object>(),
+                Args = args,
+                Target = expand == null ? null : new MapTarget(expand.Snapshot.X, expand.Snapshot.Y, expand.Snapshot.Z),
                 Id = "buildings|" + group.Key,
                 Domain = AdviceDomain.Services,
                 Severity = group.Severity,
                 TitleKey = ProblemKeys.Title(group.Problem),
-                CauseKey = ProblemKeys.Cause(group.Problem),
-                FixKey = group.IsNetwork ? ProblemKeys.NetworkFix(group.Category) : ProblemKeys.Fix(group.Problem),
+                CauseKey = group.IsNetwork ? ProblemKeys.NetworkCause(group.Problem, group.Category, group.NetworkLoad) : ProblemKeys.Cause(group.Problem),
+                FixKey = expand != null ? ProblemKeys.NetworkExpand : group.IsNetwork ? ProblemKeys.NetworkFix(group.Category) : ProblemKeys.Fix(group.Problem),
                 Category = group.Category,
                 Impact = ImpactRules.Of(group.Problem, group.Category),
                 // A network serves every home. Other buildings: the homes that use one of them.
@@ -1511,7 +1626,7 @@ namespace CityAdvisor.src.Core.Advising
                 ServiceAction.Improve => decision.Target != null && !(decision.Target.Snapshot.CanExpand && GameRules.ExpandIsSafe(decision.Target.Snapshot))
                     ? AdviceKeys.FixImproveNoExpand
                     : AdviceKeys.FixImprove,
-                ServiceAction.Expand => AdviceKeys.FixExpand,
+                ServiceAction.Expand => decision.CheaperThanNew ? AdviceKeys.FixExpandCheaper : AdviceKeys.FixExpand,
                 ServiceAction.Build => AdviceKeys.FixBuild,
                 ServiceAction.Replace => AdviceKeys.FixReplace,
                 _ => AdviceKeys.FixWait,

@@ -122,6 +122,12 @@ namespace CityAdvisor.src.Core.Localization
             }
 
             string category = text.Get(ProblemKeys.CategoryName(group.Category));
+            string type = group.Kind.Length > 0 && group.Buildings.Count > 0 ? group.Buildings[0].Snapshot.TypeName : null;
+            if (!string.IsNullOrEmpty(type))
+            {
+                category = type;   // 1.3.2: one card per school type, named by the game's type ("Secondary"), not "Education"
+            }
+
             return group.IsNetwork
                 ? text.Get(ProblemKeys.Title(group.Problem), category, Rounding.Whole(group.NetworkLoad * 100f))
                 : text.Get(ProblemKeys.Title(group.Problem), group.Buildings.Count, category);
@@ -132,7 +138,7 @@ namespace CityAdvisor.src.Core.Localization
         {
             if (group.IsNetwork)
             {
-                return text.Get(ProblemKeys.Cause(group.Problem));
+                return text.Get(ProblemKeys.NetworkCause(group.Problem, group.Category, group.NetworkLoad));
             }
 
             if (group.Problem is ProblemId.BusFleetShort or ProblemId.BusFleetTight)

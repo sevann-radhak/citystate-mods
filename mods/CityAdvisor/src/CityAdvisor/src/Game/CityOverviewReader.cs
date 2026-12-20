@@ -1,6 +1,7 @@
 using CityAdvisor.src.Core.City;
 using CityAdvisor.src.Core.Domain;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 namespace CityAdvisor.src.Game
@@ -29,6 +30,7 @@ namespace CityAdvisor.src.Game
                 Demand = ReadDemand(),
                 Classes = ReadClasses(),
                 WarmingUp = ReadWarmingUp(),
+                Settling = ReadSettling(),
             };
         }
 
@@ -47,6 +49,22 @@ namespace CityAdvisor.src.Game
 
         [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
         private static bool WarmingUpNow() => World._ != null && World.cityWarmingUp;
+
+        /// <summary>World.godLoopPasses, the passes since the load (1.3.2). False on any error.</summary>
+        private static bool ReadSettling()
+        {
+            try
+            {
+                return SettlingNow();
+            }
+            catch (System.Exception)
+            {
+                return false;
+            }
+        }
+
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
+        private static bool SettlingNow() => World._ != null && World.godLoopPasses < CityOverview.SettledPasses;
 
         /// <summary>The game's class potentials (Economy.potentialINF to UC, written at the end of each pass) and the population. Null on any error.</summary>
         private static ClassPotentials ReadClasses()
@@ -155,6 +173,8 @@ namespace CityAdvisor.src.Game
                     sums[2].Of(estates.Get(classes[2]).taxRate), schools, snapshot != null && snapshot.Length > 42 ? snapshot[42] : 0f, residential, jobs)
                 {
                     NoUniversityShare = residentsTotal > 0.0 ? (float)(noUniversity / residentsTotal * 100.0) : 0f,
+                    HasElementary = schools.Any(s => s.Kind == ServiceKind.Elementary),
+                    HasHighSchool = schools.Any(s => s.Kind == ServiceKind.HighSchool),
                 };
             }
             catch (System.Exception)
@@ -358,6 +378,11 @@ namespace CityAdvisor.src.Game
             {
                 value = goal.value();
                 met = goal.Met();
+                if (MilestoneRules.DebtNotReady(goal.label, value.Value, Budget._ != null ? Budget._.debtTotal : 0.0))
+                {
+                    value = null;
+                    met = false;
+                }
             }
             catch (System.Exception)
             {
@@ -469,7 +494,7 @@ namespace CityAdvisor.src.Game
                         change = null;
                     }
 
-                    (PulseCatalog.Part Part, float Value)? weakest = PulseCatalog.Weakest(indicator.Parts, snapshot);
+                    (PulseCatalog.Part Part, float Value)? weakest = PulseCatalog.Weakest(indicator.Parts, snapshot, World._ != null ? World._.population : (int?)null);
                     indicators.Add(new PulseIndicator
                     {
                         Variable = indicator.Variable,

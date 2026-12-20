@@ -150,7 +150,8 @@ namespace CityAdvisor.src.Core.Advising
                 NoteKey = SmallCityNote(city, jobs) ? AlertKeys.JobsNoteSmall : null,
                 AnyCategory = true,
                 Impact = Impact.Social,
-                Args = JobsArgs((int)Math.Floor(jobs.ShownRate), jobs, jobs.Jobless, jobs.FreeBusinessJobs, fix),
+                // 1.3.2: the title and the cause show the same rate, the one the game shows ("10%" and "11%" on one card read as an error).
+                Args = JobsArgs((int)Math.Floor(jobs.ShownRate), jobs, jobs.Jobless, jobs.FreeBusinessJobs, fix, (int)Math.Floor(jobs.ShownRate)),
             };
         }
 
@@ -159,12 +160,12 @@ namespace CityAdvisor.src.Core.Advising
         /// {4} the jobs needed, {5} to {8} the fix, {9} the free jobs per 100 jobless, {10} the shown rate and {11} the real rate
         /// (the note of a small city).
         /// </summary>
-        private static object[] JobsArgs(int first, JobsSnapshot jobs, int jobless, int free, JobsFix fix)
+        private static object[] JobsArgs(int first, JobsSnapshot jobs, int jobless, int free, JobsFix fix, int? causeRate = null)
         {
             int per100 = jobless > 0 ? Rounding.Whole(100f * free / jobless) : 0;
             return new object[]
             {
-                first, Rounding.Whole(jobs?.Rate ?? 0f), jobless, free, AlertMath.JobsNeeded(jobless, free), fix.ZoneOrTax,
+                first, causeRate ?? Rounding.Whole(jobs?.Rate ?? 0f), jobless, free, AlertMath.JobsNeeded(jobless, free), fix.ZoneOrTax,
                 Rounding.Whole(fix.TaxRate), fix.PerPoint, new MoneyArg((float)fix.TaxPerPoint), per100,
                 Rounding.Whole(jobs?.ShownRate ?? 0f), Rounding.Whole(jobs?.Rate ?? 0f),
             };
@@ -236,9 +237,39 @@ namespace CityAdvisor.src.Core.Advising
                 return null;
             }
 
-            int missing = LotsOf(city, GameAlert.NoWorkforce, GameAlert.NoWorkforceWarning).Sum(l => Math.Max(0, l.Jobs - l.Workers));
+            List<AlertLot> lots = LotsOf(city, GameAlert.NoWorkforce, GameAlert.NoWorkforceWarning).ToList();
+            int missing = lots.Sum(l => Math.Max(0, l.Jobs - l.Workers));
             int jobless = city.State.Jobs?.Jobless ?? 0;
-            return Base("alert|workers", AlertKeys.WorkersTitle, count, Impact.Economy, counts, city, GameAlert.NoWorkforce, GameAlert.NoWorkforceWarning) with
+            Advice advice = Base("alert|workers", AlertKeys.WorkersTitle, count, Impact.Economy, counts, city, GameAlert.NoWorkforce, GameAlert.NoWorkforceWarning);
+
+            // 1.3.2 F5: nothing is missing (the game's alert is late): wait, Watch level, no note. Only when the lots were read.
+            if (lots.Count > 0 && missing == 0)
+            {
+                return advice with
+                {
+                    Severity = Severity.Watch,
+                    CauseKey = AlertKeys.WorkersCauseHired,
+                    FixKey = AlertKeys.WorkersFixWait,
+                    NoteKey = null,
+                    ConsequenceKey = TextKeys.ConsequenceAlertWorkers,
+                    Args = new object[] { count, missing, city.State.Jobs?.ResidentialDemand ?? 0, jobless },
+                };
+            }
+
+            // 1.3.2 F5: the jobless cover the missing jobs: the fix is the route, not more homes. The text gives the number.
+            if (missing > 0 && jobless >= missing)
+            {
+                return advice with
+                {
+                    CauseKey = AlertKeys.WorkersCause,
+                    FixKey = AlertKeys.WorkersFixRoute,
+                    NoteKey = null,
+                    ConsequenceKey = TextKeys.ConsequenceAlertWorkers,
+                    Args = new object[] { count, missing, city.State.Jobs?.ResidentialDemand ?? 0, jobless },
+                };
+            }
+
+            return advice with
             {
                 CauseKey = AlertKeys.WorkersCause,
                 FixKey = AlertKeys.WorkersFix,
@@ -253,7 +284,7 @@ namespace CityAdvisor.src.Core.Advising
         private static Advice Land(CitySnapshot city, IReadOnlyList<int> counts)
         {
             int count = Count(counts, GameAlert.LandValue);
-            if (count <= 0)
+            if (count <= 0 || city.Report.Overview?.Settling == true)   // Just after a load the land value is not real yet
             {
                 return null;
             }

@@ -129,5 +129,84 @@ namespace CityAdvisor.Tests
             Assert.Null(ClassMath.Evaluate(none, low, middle, high, new HomeWealthInput[0]));
             Assert.Null(ClassMath.Evaluate(null, low, middle, high, new HomeWealthInput[0]));
         }
+
+        // ---------- 1.3.2 F6: the migration in the outlook ----------
+
+        [Fact]
+        public void LowMigrationIsTheBaseTimesTheUnemploymentFactorTimesTheShare()
+        {
+            // 1 000 residents: base 3; 0 % unemployment: factor 4; QoL 50: no change; Low share lerp(1, 0.8, 0.5) = 0.9.
+            Near(10.8f, ClassMath.Migration(HomeClass.Low, 1000, 0f, 50f), 0.01f);
+        }
+
+        [Fact]
+        public void MigrationBaseReachesNineAtTwoHundredThousandResidents()
+        {
+            // 200 000 residents: base 9; 3 % unemployment: factor 3; Low share 0.9 at QoL 50.
+            Near(24.3f, ClassMath.Migration(HomeClass.Low, 200000, 3f, 50f), 0.01f);
+        }
+
+        [Fact]
+        public void MiddleMigrationIsMoreWithBetterQualityOfLife()
+        {
+            // Product 3 x 4 = 12, QoL multiplier 1 + 50/100 = 1.5 (positive product) -> 18; Middle share lerp(0, 0.2, 1) = 0.2 -> 3.6.
+            Near(3.6f, ClassMath.Migration(HomeClass.Middle, 1000, 0f, 100f), 0.01f);
+        }
+
+        [Fact]
+        public void HighIncomeHasNoMigration()
+        {
+            Assert.Equal(0f, ClassMath.Migration(HomeClass.High, 50000, 0f, 80f));
+        }
+
+        [Fact]
+        public void SmallCityFloorKeepsTheFactorAtLeastPointThree()
+        {
+            // 1 500 residents: the factor is at least 0.3, so the product stays 0.9 at 0 % in a 40 % city.
+            Near(0.81f, ClassMath.Migration(HomeClass.Low, 1500, 40f, 50f), 0.01f);
+        }
+
+        [Fact]
+        public void HighUnemploymentMigrationIsNegative()
+        {
+            Assert.True(ClassMath.Migration(HomeClass.Middle, 8000, 40f, 50f) < 0f);
+        }
+
+        [Fact]
+        public void MiddleClassWithMigrationAndNoRiskInTheExampleOfTheSpec()
+        {
+            // 3 600 residents, 8 % unemployment, QoL 50: the migration is positive; a destination of -50 is no risk.
+            Assert.True(ClassMath.Migration(HomeClass.Middle, 3600, 8f, 50f) > 0f);
+            ClassState state = ClassMath.StateOf(HomeClass.Middle, 0f, -50f, 100, null);
+            Assert.NotEqual(ClassState.DowngradeRisk, state);
+            Assert.NotEqual(ClassState.AbandonRisk, state);
+        }
+
+        [Fact]
+        public void MigrationIsAddedToTheDestinationPerDailyRate()
+        {
+            var p = new ClassPotentials(1000, 0f, 0f, 0f, 0f);
+            var now = new ClassNow(HomeClass.Low, 0f, 0);
+            Near(0.6f / ClassMath.DailyRate, ClassMath.Destination(p, now, 1f, 0.6f), 0.01f);
+        }
+
+        [Fact]
+        public void WithoutMigrationTheDestinationIsAsBefore()
+        {
+            var p = new ClassPotentials(1000, 0f, 0f, 0f, 0f);
+            var now = new ClassNow(HomeClass.Low, 0f, 0);
+            Assert.Equal(ClassMath.Destination(p, now, 1f), ClassMath.Destination(p, now, 1f, 0f));
+        }
+
+        [Fact]
+        public void HighUnemploymentMakesTheMiddleClassMoreAtRisk()
+        {
+            var p = new ClassPotentials(3600, 0f, 0f, 0f, 0f);
+            var now = new ClassNow(HomeClass.Middle, 0f, 0);
+            float calm = ClassMath.Destination(p, now, 1f, 0f);
+            float bad = ClassMath.Destination(p, now, 1f, ClassMath.Migration(HomeClass.Middle, 8000, 40f, 50f));
+            Assert.Equal(ClassState.Stable, ClassMath.StateOf(HomeClass.Middle, 0f, calm, 100, null));
+            Assert.Equal(ClassState.DowngradeRisk, ClassMath.StateOf(HomeClass.Middle, 0f, bad, 100, null));
+        }
     }
 }

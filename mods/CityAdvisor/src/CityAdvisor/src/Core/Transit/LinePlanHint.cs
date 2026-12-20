@@ -48,7 +48,8 @@ namespace CityAdvisor.src.Core.Transit
     }
 
     /// <summary>What the coverage card and the map show for the suggested stops.</summary>
-    public sealed record StopPlan(IReadOnlyList<StopProposal> Proposals, IReadOnlyList<JobPin> JobPins)
+    /// <param name="Walkable">True when a new line was left out because its homes walk to their jobs.</param>
+    public sealed record StopPlan(IReadOnlyList<StopProposal> Proposals, IReadOnlyList<JobPin> JobPins, bool Walkable = false)
     {
         public static readonly StopPlan Empty = new(Array.Empty<StopProposal>(), Array.Empty<JobPin>());
     }
@@ -74,6 +75,9 @@ namespace CityAdvisor.src.Core.Transit
 
         /// <summary>A line "already reaches jobs" when the jobs near its stops are at least this many.</summary>
         public const int MinLineJobs = 100;
+
+        /// <summary>A new line needs a trip of at least this many walking reaches. On a shorter trip people walk, and the line is wasted money.</summary>
+        public const float MinTripReaches = 2f;
 
         private const float JobAreaShareOfBest = 0.25f;
         private const int MaxJobAreas = 8;
@@ -117,6 +121,7 @@ namespace CityAdvisor.src.Core.Transit
 
             List<List<SuggestedStop>> groups = Group(stops);
             List<Draft> drafts = new();
+            bool walkable = false;
             for (int g = 0; g < groups.Count; g++)
             {
                 List<SuggestedStop> group = groups[g];
@@ -171,6 +176,17 @@ namespace CityAdvisor.src.Core.Transit
 
                 SuggestedStop head = finalStops[0];
                 JobArea job = NearestJobArea(areas, head, out float jobMeters);
+                if (kind == PlanKind.NewLine && job != null && jobMeters < walk * MinTripReaches)
+                {
+                    // The nearest jobs are a walk away: the line is for the nearest area that is not. Without one, no line is needed.
+                    job = NearestJobArea(areas, head, out jobMeters, walk * MinTripReaches);
+                    if (job == null)
+                    {
+                        walkable = true;
+                        continue;
+                    }
+                }
+
                 int jobsOfLine = 0;
                 if (kind != PlanKind.NewLine && !lineJobs.TryGetValue(line.Id, out jobsOfLine))
                 {
@@ -212,7 +228,7 @@ namespace CityAdvisor.src.Core.Transit
                 proposals.Add(new StopProposal(i + 1, r.Kind, r.Stops, r.Stops.Sum(s => s.Residents), r.Line?.Number ?? 0, r.LineMeters, r.LinePoint,
                     r.Job, pin?.Label, r.JobMeters, r.LineJobs, r.Line?.Id ?? 0));
             }
-            return new StopPlan(proposals, pins);
+            return new StopPlan(proposals, pins, walkable);
         }
 
         /// <summary>Groups: a stop joins the first group whose first stop is within <see cref="GroupMeters"/>, else it starts one.</summary>
@@ -372,14 +388,14 @@ namespace CityAdvisor.src.Core.Transit
             return areas;
         }
 
-        private static JobArea NearestJobArea(IReadOnlyList<JobArea> areas, SuggestedStop stop, out float meters)
+        private static JobArea NearestJobArea(IReadOnlyList<JobArea> areas, SuggestedStop stop, out float meters, float min = 0f)
         {
             JobArea best = null;
             meters = float.PositiveInfinity;
             foreach (JobArea area in areas)
             {
                 float d = Ground(stop.X, stop.Z, area.X, area.Z);
-                if (d < meters)
+                if (d >= min && d < meters)
                 {
                     meters = d;
                     best = area;
