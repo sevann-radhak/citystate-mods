@@ -1121,6 +1121,18 @@
       "text": "Mieszkańcy wybierają autobus tylko przy przeprowadzce lub zmianie pracy, więc nowa linia zapełnia się powoli. Jeśli dalej jest pusta, przesuń przystanki bliżej domów i miejsc pracy albo usuń linię."
     },
     {
+      "key": "cityadvisor.transit.noRiders.readyCause",
+      "text": "Nikt nie jechał linią {0} ({1} przystanków) od {2} miesięcy. {3} pracujących mieszka przy jednym z jej przystanków i pracuje przy innym."
+    },
+    {
+      "key": "cityadvisor.transit.noRiders.noneCause",
+      "text": "Żaden pracujący nie mieszka przy przystanku linii {0} i nie pracuje przy innym, więc nikt nie może z niej korzystać."
+    },
+    {
+      "key": "cityadvisor.transit.noRiders.noneFix",
+      "text": "Pasażer potrzebuje przystanku do 400 m od domu i drugiego do 400 m od pracy, na tej samej linii. Postaw przystanki przy domach i przy miejscach pracy tych samych osób albo doprowadź linię do ich strefy pracy."
+    },
+    {
       "key": "cityadvisor.busadvice.jam.title",
       "text": "Zakorkowane ulice ({0})"
     },
@@ -3431,6 +3443,14 @@
     {
       "key": "cityadvisor.coach.do.shops",
       "text": "Wyznacz strefy sklepów przy domach."
+    },
+    {
+      "key": "cityadvisor.coach.do.homesNearShops",
+      "text": "Wyznacz nowe domy obok istniejących sklepów: podstawowych sklepów jest już za dużo."
+    },
+    {
+      "key": "cityadvisor.coach.do.shopsAdvanced",
+      "text": "Wyznacz zaawansowane sklepy blisko domów: podstawowych sklepów jest już za dużo."
     },
     {
       "key": "cityadvisor.coach.do.traffic",

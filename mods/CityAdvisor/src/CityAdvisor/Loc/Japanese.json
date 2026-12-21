@@ -1121,6 +1121,18 @@
       "text": "住民がバスを選ぶのは引っ越しや転職のときだけなので、新しい路線はゆっくり利用者が増えます。空のままなら、停留所を住宅や職場の近くに移すか、路線を削除してください。"
     },
     {
+      "key": "cityadvisor.transit.noRiders.readyCause",
+      "text": "{2}か月間、路線{0}（停留所{1}か所）の利用者がいません。{3}人の働き手が、ある停留所の近くに住み、別の停留所の近くで働いています。"
+    },
+    {
+      "key": "cityadvisor.transit.noRiders.noneCause",
+      "text": "路線{0}のある停留所の近くに住み、別の停留所の近くで働く人がいないため、誰も利用できません。"
+    },
+    {
+      "key": "cityadvisor.transit.noRiders.noneFix",
+      "text": "利用者には、同じ路線で自宅から400m以内の停留所と、職場から400m以内の別の停留所が必要です。同じ人の住宅の近くと職場の近くに停留所を置くか、路線を職場のエリアまで延ばしてください。"
+    },
+    {
       "key": "cityadvisor.busadvice.jam.title",
       "text": "渋滞している道路（{0}）"
     },
@@ -3431,6 +3443,14 @@
     {
       "key": "cityadvisor.coach.do.shops",
       "text": "住宅の近くに商店をゾーニングします。"
+    },
+    {
+      "key": "cityadvisor.coach.do.homesNearShops",
+      "text": "今ある店の近くに新しい住宅を区画してください。基本的な店はすでに多すぎます。"
+    },
+    {
+      "key": "cityadvisor.coach.do.shopsAdvanced",
+      "text": "住宅の近くに高度な店を区画してください。基本的な店はすでに多すぎます。"
     },
     {
       "key": "cityadvisor.coach.do.traffic",

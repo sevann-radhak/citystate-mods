@@ -981,6 +981,7 @@ namespace CityAdvisor.src
                     Roads = read.Roads,
                     Lines = read.TransitLines,
                     Lots = read.Points,
+                    Flows = read.Flows,
                     ReachMeters = read.ReachMeters,
                     MaxWalkingMeters = read.MaxWalkingMeters,
                     CongestionPasses = read.CongestionPasses,
@@ -1091,6 +1092,7 @@ namespace CityAdvisor.src
             if (settings.diagnostics)
             {
                 DiagCrime(read.City, output.AdvisorsMs);
+                DiagBusTrips(read);
             }
             if (activePlan != null && !toolPlan)
             {
@@ -1227,6 +1229,25 @@ namespace CityAdvisor.src
                 // set at load, at each month and by the budget panel; the bar of the game shows it only after a load or a spend).
                 + ", balance report " + (report.Overview?.Finance != null ? report.Overview.Finance.MonthlyCashFlow.ToString("0", inv) : "-")
                 + " game " + (Budget._ != null ? Budget._.monthlyCashFlow.ToString("0", inv) : "-"));
+        }
+
+        /// <summary>1.4.2 B6: the trips read and the workers each line can carry, once per scan (diagnostics only).</summary>
+        private void DiagBusTrips(ScanResult read)
+        {
+            if (read?.Flows == null)
+            {
+                Diag("Bus trips: not read");
+                return;
+            }
+            int workers = 0, byBus = 0;
+            foreach (CityAdvisor.src.Core.Transit.CommuteFlow f in read.Flows)
+            {
+                workers += f.Workers;
+                byBus += f.ByBus ? f.Workers : 0;
+            }
+            IReadOnlyDictionary<int, int> ready = CityAdvisor.src.Core.Transit.BusTrips.ByLine(read.TransitLines, read.Flows, read.ReachMeters);
+            Diag("Bus trips: households " + read.Flows.Count + ", workers " + workers + ", by bus " + byBus + ", can ride: "
+                + string.Join(", ", ready.Select(p => "line " + p.Key + " = " + p.Value)) + ", stale stop roads " + BusTransitSource.StaleStopRoads);
         }
 
         /// <summary>A developer log line: written only with "diagnostics": true in settings.json.</summary>

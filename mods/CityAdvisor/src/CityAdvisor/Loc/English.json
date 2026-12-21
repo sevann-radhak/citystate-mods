@@ -1117,6 +1117,18 @@
       "text": "People choose the bus only when they move in or change jobs, so a new line fills slowly. If it stays empty, move the stops near homes and jobs, or remove the line."
     },
     {
+      "key": "cityadvisor.transit.noRiders.readyCause",
+      "text": "No one has ridden line {0} ({1} stops) in {2} months. {3} workers live near one of its stops and work near another."
+    },
+    {
+      "key": "cityadvisor.transit.noRiders.noneCause",
+      "text": "No worker lives near one stop of line {0} and works near another, so no one can ride it."
+    },
+    {
+      "key": "cityadvisor.transit.noRiders.noneFix",
+      "text": "A rider needs a stop within 400 m of home and another within 400 m of work, on the same line. Put stops next to homes and next to the jobs of the same people, or take the line to their job area."
+    },
+    {
       "key": "cityadvisor.busadvice.jam.title",
       "text": "Jammed streets ({0})"
     },
@@ -3427,6 +3439,14 @@
     {
       "key": "cityadvisor.coach.do.shops",
       "text": "Zone shops near homes."
+    },
+    {
+      "key": "cityadvisor.coach.do.homesNearShops",
+      "text": "Zone new homes next to the shops you have: basic shops are already too many."
+    },
+    {
+      "key": "cityadvisor.coach.do.shopsAdvanced",
+      "text": "Zone advanced shops near homes: basic shops are already too many."
     },
     {
       "key": "cityadvisor.coach.do.traffic",

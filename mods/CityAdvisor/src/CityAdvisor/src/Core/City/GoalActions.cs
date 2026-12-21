@@ -408,10 +408,11 @@ namespace CityAdvisor.src.Core.City
                         HospitalAction(list, input, effect);
                         break;
                     case "rby":
-                        // 1.3.2 F4: the game has no retail demand: a shop would not get customers, so no shop.
-                        if (!NoRetailDemand(input))
+                        // 1.3.2 F4: no shop the game has no demand for. 1.4.2 S1: not "zone shops" when basic retail is over-built.
+                        TextRef shops = ShopsStep(input);
+                        if (shops != null)
                         {
-                            Add(list, new TextRef(CoachKeys.DoShops), effect, FreeCost);
+                            Add(list, shops, effect, FreeCost);
                         }
                         break;
                     case "cspeed":
@@ -447,6 +448,28 @@ namespace CityAdvisor.src.Core.City
                         break;
                 }
             }
+        }
+
+        /// <summary>
+        /// 1.4.2 S1: the step for a weak "Retail Nearby". The plan said "zone shops near homes" while the city card said "too much
+        /// built: basic retail". Basic retail with demand: zone shops. Over-built basic retail and people who want homes: zone the
+        /// homes next to the shops there are (that raises Retail Nearby too). Else advanced shops when they have demand. Else nothing.
+        /// Without the game's demand: zone shops, as before.
+        /// </summary>
+        public static TextRef ShopsStep(CoachInputs input)
+        {
+            DemandSnapshot demand = input.Report?.Overview?.Demand;
+            DemandLine basic = demand?.Of(TaxClass.BasicRetail);
+            DemandLine advanced = demand?.Of(TaxClass.AdvancedRetail);
+            if (basic == null || advanced == null || basic.Demand > 0f)
+            {
+                return new TextRef(CoachKeys.DoShops);
+            }
+            if (input.Economy != null && input.Economy.ResidentialDemand > 0f)
+            {
+                return new TextRef(CoachKeys.DoHomesNearShops);
+            }
+            return advanced.Demand > 0f ? new TextRef(CoachKeys.DoShopsAdvanced) : null;
         }
 
         /// <summary>1.3.2 F4: both retail classes have demand 0 or less. False when the game's demand is not read.</summary>

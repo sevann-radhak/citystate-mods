@@ -1121,6 +1121,18 @@
       "text": "주민은 이사하거나 직장을 바꿀 때만 버스를 선택하므로 새 노선은 천천히 찹니다. 계속 비어 있으면 정류장을 주거지와 일자리 가까이 옮기거나 노선을 삭제하세요."
     },
     {
+      "key": "cityadvisor.transit.noRiders.readyCause",
+      "text": "{2}개월 동안 {0}번 노선(정류장 {1}개)을 탄 사람이 없습니다. 근로자 {3}명이 한 정류장 근처에 살고 다른 정류장 근처에서 일합니다."
+    },
+    {
+      "key": "cityadvisor.transit.noRiders.noneCause",
+      "text": "{0}번 노선의 한 정류장 근처에 살면서 다른 정류장 근처에서 일하는 근로자가 없어 아무도 탈 수 없습니다."
+    },
+    {
+      "key": "cityadvisor.transit.noRiders.noneFix",
+      "text": "승객에게는 같은 노선에서 집 400m 이내의 정류장과 직장 400m 이내의 다른 정류장이 필요합니다. 같은 사람들의 집 근처와 직장 근처에 정류장을 두거나, 노선을 그들의 일자리 지역까지 연장하세요."
+    },
+    {
       "key": "cityadvisor.busadvice.jam.title",
       "text": "막힌 도로 ({0})"
     },
@@ -3431,6 +3443,14 @@
     {
       "key": "cityadvisor.coach.do.shops",
       "text": "집 근처에 상점을 구역으로 지정하세요."
+    },
+    {
+      "key": "cityadvisor.coach.do.homesNearShops",
+      "text": "기존 상점 옆에 새 주거지를 지정하세요. 기본 상점은 이미 너무 많습니다."
+    },
+    {
+      "key": "cityadvisor.coach.do.shopsAdvanced",
+      "text": "주거지 근처에 고급 상점을 지정하세요. 기본 상점은 이미 너무 많습니다."
     },
     {
       "key": "cityadvisor.coach.do.traffic",

@@ -32,6 +32,11 @@ namespace CityAdvisor.src.Core.Transit
         public const string NoRidersCause = Prefix + "noRiders.cause";
         public const string NoRidersFix = Prefix + "noRiders.fix";
 
+        // 1.4.2 B6. {0} line number, {1} stops, {2} months without riders, {3} workers who can ride
+        public const string NoRidersReadyCause = Prefix + "noRiders.readyCause";
+        public const string NoRidersNoneCause = Prefix + "noRiders.noneCause";
+        public const string NoRidersNoneFix = Prefix + "noRiders.noneFix";
+
         private readonly Dictionary<int, int> emptyScans = new();
 
         /// <summary>Called once per scan. Lines without numbers give no advice. Keeps the counts between calls.</summary>
@@ -52,8 +57,12 @@ namespace CityAdvisor.src.Core.Transit
         /// a worker thread.
         /// </summary>
         /// <param name="month">World.totalMonths, or -1 when not known: then the values count scans.</param>
+        /// <param name="ready">
+        /// 1.4.2 B6: the workers each line can carry (<see cref="BusTrips.ByLine"/>), or null when not known. With 0 nobody can ever ride:
+        /// the card comes at once, as a warning, and says where the stops must go. With more, the card waits as before and gives the count.
+        /// </param>
         public static IReadOnlyList<Advice> Evaluate(IReadOnlyList<TransitLine> lines, IReadOnlyDictionary<int, int> previous,
-            out Dictionary<int, int> next, int month = -1)
+            out Dictionary<int, int> next, int month = -1, IReadOnlyDictionary<int, int> ready = null)
         {
             List<Advice> result = new();
             next = new Dictionary<int, int>();
@@ -79,6 +88,11 @@ namespace CityAdvisor.src.Core.Transit
 
                 if (s.Users <= 0)
                 {
+                    int canRide = -1;
+                    if (ready != null && ready.TryGetValue(line.Id, out int r))
+                    {
+                        canRide = r;
+                    }
                     int before = 0;
                     bool had = previous != null && previous.TryGetValue(line.Id, out before);
                     if (month >= 0)
@@ -86,17 +100,28 @@ namespace CityAdvisor.src.Core.Transit
                         int first = had && before <= month ? before : month;
                         next[line.Id] = first;
                         int waited = month - first;
-                        if (waited >= NoRiderMonths)
+                        if (canRide == 0)
                         {
-                            result.Add(Card(line, "noRiders", Severity.Info, NoRidersTitle, NoRidersCause, NoRidersFix,
-                                new object[] { line.Number, s.Stops, waited }));
+                            result.Add(NoneCard(line, waited));
+                        }
+                        else if (waited >= NoRiderMonths)
+                        {
+                            result.Add(canRide > 0
+                                ? Card(line, "noRiders", Severity.Info, NoRidersTitle, NoRidersReadyCause, NoRidersFix,
+                                    new object[] { line.Number, s.Stops, waited, canRide })
+                                : Card(line, "noRiders", Severity.Info, NoRidersTitle, NoRidersCause, NoRidersFix,
+                                    new object[] { line.Number, s.Stops, waited }));
                         }
                     }
                     else
                     {
                         int count = (had ? before : 0) + 1;
                         next[line.Id] = count;
-                        if (count >= NoRiderScans)
+                        if (canRide == 0)
+                        {
+                            result.Add(NoneCard(line, 0));
+                        }
+                        else if (count >= NoRiderScans)
                         {
                             result.Add(Card(line, "noRiders", Severity.Info, NoRidersTitle, NoRidersCause, NoRidersFix,
                                 new object[] { line.Number, s.Stops, NoRiderMonths }));
@@ -132,7 +157,17 @@ namespace CityAdvisor.src.Core.Transit
         }
 
         /// <summary>Every key of the transit cards, for the language files.</summary>
-        public static IEnumerable<string> Keys => new[] { ShortTitle, ShortCause, ShortFix, NoRidersTitle, NoRidersCause, NoRidersFix };
+        public static IEnumerable<string> Keys => new[]
+        {
+            ShortTitle, ShortCause, ShortFix, NoRidersTitle, NoRidersCause, NoRidersFix, NoRidersReadyCause, NoRidersNoneCause, NoRidersNoneFix,
+        };
+
+        /// <summary>1.4.2 B6: nobody can ride the line (no home and job near two of its stops). Months are those seen without riders.</summary>
+        private static Advice NoneCard(TransitLine line, int waited)
+        {
+            return Card(line, "noRiders", Severity.Warning, NoRidersTitle, NoRidersNoneCause, NoRidersNoneFix,
+                new object[] { line.Number, line.Stats?.Stops ?? line.Stops.Count, waited, 0 });
+        }
 
         private static Advice Card(TransitLine line, string name, Severity severity, string title, string cause, string fix, object[] args)
         {

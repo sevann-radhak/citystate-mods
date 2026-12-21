@@ -1117,6 +1117,18 @@
       "text": "La gente elige el bus solo al mudarse o cambiar de empleo, así que una línea nueva se llena despacio. Si sigue vacía, acerca las paradas a viviendas y empleos, o quita la línea."
     },
     {
+      "key": "cityadvisor.transit.noRiders.readyCause",
+      "text": "Nadie ha usado la línea {0} ({1} paradas) en {2} meses. {3} trabajadores viven cerca de una de sus paradas y trabajan cerca de otra."
+    },
+    {
+      "key": "cityadvisor.transit.noRiders.noneCause",
+      "text": "Ningún trabajador vive cerca de una parada de la línea {0} y trabaja cerca de otra, así que nadie puede usarla."
+    },
+    {
+      "key": "cityadvisor.transit.noRiders.noneFix",
+      "text": "Para usar el bus, una persona necesita una parada a 400 m de su vivienda y otra a 400 m del trabajo, en la misma línea. Pon paradas junto a las viviendas y junto a los empleos de esas mismas personas, o lleva la línea hasta su zona de empleo."
+    },
+    {
       "key": "cityadvisor.busadvice.jam.title",
       "text": "Calles atascadas ({0})"
     },
@@ -3427,6 +3439,14 @@
     {
       "key": "cityadvisor.coach.do.shops",
       "text": "Zonifica comercio cerca de las viviendas."
+    },
+    {
+      "key": "cityadvisor.coach.do.homesNearShops",
+      "text": "Zonifica viviendas nuevas junto a las tiendas que ya tienes: ya sobran tiendas básicas."
+    },
+    {
+      "key": "cityadvisor.coach.do.shopsAdvanced",
+      "text": "Zonifica tiendas avanzadas cerca de las viviendas: ya sobran tiendas básicas."
     },
     {
       "key": "cityadvisor.coach.do.traffic",

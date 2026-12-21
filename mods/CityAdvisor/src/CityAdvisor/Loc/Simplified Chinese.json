@@ -1121,6 +1121,18 @@
       "text": "居民只在搬家或换工作时才会选择公交，所以新线路的乘客增长很慢。如果一直没人坐，把车站移到住宅和工作岗位附近，或删除这条线路。"
     },
     {
+      "key": "cityadvisor.transit.noRiders.readyCause",
+      "text": "{2} 个月内没有人乘坐 {0} 号线（{1} 个站）。有 {3} 名工作者住在其中一个站附近，并在另一个站附近工作。"
+    },
+    {
+      "key": "cityadvisor.transit.noRiders.noneCause",
+      "text": "没有工作者住在 {0} 号线某个站附近并在另一个站附近工作，所以没人能乘坐这条线路。"
+    },
+    {
+      "key": "cityadvisor.transit.noRiders.noneFix",
+      "text": "乘客需要在同一条线路上有一个离家 400 米内的站和另一个离工作地点 400 米内的站。把车站放在同一批人的住宅和工作岗位旁边，或把线路延伸到他们的工作区域。"
+    },
+    {
       "key": "cityadvisor.busadvice.jam.title",
       "text": "拥堵街道（{0}）"
     },
@@ -3431,6 +3443,14 @@
     {
       "key": "cityadvisor.coach.do.shops",
       "text": "在住宅附近划分商店区。"
+    },
+    {
+      "key": "cityadvisor.coach.do.homesNearShops",
+      "text": "在现有商店旁规划新住宅：基础商店已经太多了。"
+    },
+    {
+      "key": "cityadvisor.coach.do.shopsAdvanced",
+      "text": "在住宅附近规划高级商店：基础商店已经太多了。"
     },
     {
       "key": "cityadvisor.coach.do.traffic",
