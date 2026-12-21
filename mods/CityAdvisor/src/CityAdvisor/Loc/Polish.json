@@ -1121,6 +1121,18 @@
       "text": "Mieszkańcy wybierają autobus tylko przy przeprowadzce lub zmianie pracy, więc nowa linia zapełnia się powoli. Jeśli dalej jest pusta, przesuń przystanki bliżej domów i miejsc pracy albo usuń linię."
     },
     {
+      "key": "cityadvisor.transit.noRiders.readyCause",
+      "text": "Nikt nie jechał linią {0} ({1} przystanków) od {2} miesięcy. {3} pracujących mieszka przy jednym z jej przystanków i pracuje przy innym."
+    },
+    {
+      "key": "cityadvisor.transit.noRiders.noneCause",
+      "text": "Żaden pracujący nie mieszka przy przystanku linii {0} i nie pracuje przy innym, więc nikt nie może z niej korzystać."
+    },
+    {
+      "key": "cityadvisor.transit.noRiders.noneFix",
+      "text": "Pasażer potrzebuje przystanku do 400 m od domu i drugiego do 400 m od pracy, na tej samej linii. Postaw przystanki przy domach i przy miejscach pracy tych samych osób albo doprowadź linię do ich strefy pracy."
+    },
+    {
       "key": "cityadvisor.busadvice.jam.title",
       "text": "Zakorkowane ulice ({0})"
     },
@@ -3433,6 +3445,14 @@
       "text": "Wyznacz strefy sklepów przy domach."
     },
     {
+      "key": "cityadvisor.coach.do.homesNearShops",
+      "text": "Wyznacz nowe domy obok istniejących sklepów: podstawowych sklepów jest już za dużo."
+    },
+    {
+      "key": "cityadvisor.coach.do.shopsAdvanced",
+      "text": "Wyznacz zaawansowane sklepy blisko domów: podstawowych sklepów jest już za dużo."
+    },
+    {
       "key": "cityadvisor.coach.do.traffic",
       "text": "Dodaj linie autobusowe i użyj szerszych dróg tam, gdzie ruch jest wolny."
     },
@@ -3463,6 +3483,14 @@
     {
       "key": "cityadvisor.coach.effect.partJobs",
       "text": "{0} ma {1} ze 100: to najsłabsza część. Każdy punkt mniej daje około {2} miejsc pracy."
+    },
+    {
+      "key": "cityadvisor.coach.effect.partScore",
+      "text": "{0} ma {1} ze 100."
+    },
+    {
+      "key": "cityadvisor.coach.effect.partScoreJobs",
+      "text": "{0} ma {1} ze 100. Każdy punkt mniej daje około {2} miejsc pracy."
     },
     {
       "key": "cityadvisor.panel.andMore",
@@ -3931,6 +3959,22 @@
     {
       "key": "cityadvisor.whatsnew.v141.bus.body",
       "text": "Linie pojawiają się wcześniej. Nowe mają czas, by się zapełnić."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v142.riders.title",
+      "text": "Kto może jechać autobusem"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v142.riders.body",
+      "text": "Linie wiedzą, kto może jechać: przystanek blisko domu i drugi blisko pracy."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v142.counts.title",
+      "text": "Zgodne liczby"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v142.counts.body",
+      "text": "Każdy kafelek usługi liczy karty ze swojej listy."
     },
     {
       "key": "cityadvisor.finance.negative.causeNow",

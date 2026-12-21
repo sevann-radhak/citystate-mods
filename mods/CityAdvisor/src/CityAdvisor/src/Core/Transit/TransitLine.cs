@@ -27,6 +27,9 @@ namespace CityAdvisor.src.Core.Transit
         /// <summary>The stops of the line.</summary>
         public IReadOnlyList<MapPoint> Stops { get; init; } = Array.Empty<MapPoint>();
 
+        /// <summary>1.4.2 B6: the game's road index of each stop, in the order of <see cref="Stops"/>. Empty when not read.</summary>
+        public IReadOnlyList<int> StopRoads { get; init; } = Array.Empty<int>();
+
         /// <summary>The game's numbers. Null when the game lists do not match.</summary>
         public TransitLineStats Stats { get; init; }
 

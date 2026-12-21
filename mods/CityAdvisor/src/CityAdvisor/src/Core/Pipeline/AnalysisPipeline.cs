@@ -92,7 +92,8 @@ namespace CityAdvisor.src.Core.Pipeline
             List<Advice> cards = new(baseCards);
             bool depotsCard = report?.Problems?.Any(g => g.Problem is Domain.ProblemId.BusFleetShort or Domain.ProblemId.BusFleetTight) ?? false;
             cards.AddRange(ServicesAdvisor.WithDepotsFirst(TransitRules.WithoutRepeatedShortage(
-                TransitRules.Evaluate(input.TransitLines, input.PreviousTransitCounts, out Dictionary<int, int> counts, input.GameMonth), depotsCard), report));
+                TransitRules.Evaluate(input.TransitLines, input.PreviousTransitCounts, out Dictionary<int, int> counts, input.GameMonth,
+                    BusTrips.ByLine(input.TransitLines, input.BusAdvice?.Flows, input.BusAdvice?.ReachMeters ?? TransitAdvisor.DefaultReachMeters)), depotsCard), report));
             TransitAdviceResult bus = null;
             if (input.BusAdvice != null)
             {

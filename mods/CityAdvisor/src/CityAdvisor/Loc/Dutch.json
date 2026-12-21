@@ -1121,6 +1121,18 @@
       "text": "Inwoners kiezen de bus alleen als ze verhuizen of van baan wisselen, dus een nieuwe lijn loopt langzaam vol. Blijft hij leeg, zet de haltes dichter bij woningen en banen of verwijder de lijn."
     },
     {
+      "key": "cityadvisor.transit.noRiders.readyCause",
+      "text": "Niemand heeft in {2} maanden lijn {0} ({1} haltes) gebruikt. {3} werkenden wonen bij een van de haltes en werken bij een andere."
+    },
+    {
+      "key": "cityadvisor.transit.noRiders.noneCause",
+      "text": "Geen werkende woont bij een halte van lijn {0} en werkt bij een andere, dus niemand kan de lijn gebruiken."
+    },
+    {
+      "key": "cityadvisor.transit.noRiders.noneFix",
+      "text": "Een reiziger heeft een halte binnen 400 m van huis nodig en een andere binnen 400 m van het werk, op dezelfde lijn. Zet haltes bij de woningen en bij de banen van dezelfde mensen, of leid de lijn naar hun werkgebied."
+    },
+    {
       "key": "cityadvisor.busadvice.jam.title",
       "text": "Vastgelopen straten ({0})"
     },
@@ -3433,6 +3445,14 @@
       "text": "Zone winkels bij huizen."
     },
     {
+      "key": "cityadvisor.coach.do.homesNearShops",
+      "text": "Wijs nieuwe woningen aan naast je bestaande winkels: er zijn al te veel basiswinkels."
+    },
+    {
+      "key": "cityadvisor.coach.do.shopsAdvanced",
+      "text": "Wijs geavanceerde winkels aan bij de woningen: er zijn al te veel basiswinkels."
+    },
+    {
       "key": "cityadvisor.coach.do.traffic",
       "text": "Voeg buslijnen toe en gebruik bredere wegen waar het verkeer traag is."
     },
@@ -3463,6 +3483,14 @@
     {
       "key": "cityadvisor.coach.effect.partJobs",
       "text": "{0} staat op {1} van 100: het zwakste onderdeel. Elk punt minder geeft ongeveer {2} banen."
+    },
+    {
+      "key": "cityadvisor.coach.effect.partScore",
+      "text": "{0} staat op {1} van 100."
+    },
+    {
+      "key": "cityadvisor.coach.effect.partScoreJobs",
+      "text": "{0} staat op {1} van 100. Elk punt minder geeft ongeveer {2} banen."
     },
     {
       "key": "cityadvisor.panel.andMore",
@@ -3931,6 +3959,22 @@
     {
       "key": "cityadvisor.whatsnew.v141.bus.body",
       "text": "Lijnen komen eerder. Nieuwe lijnen krijgen tijd om vol te lopen."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v142.riders.title",
+      "text": "Wie de bus kan nemen"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v142.riders.body",
+      "text": "Lijnen weten wie kan meerijden: een halte bij huis en een bij het werk."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v142.counts.title",
+      "text": "Tellingen die kloppen"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v142.counts.body",
+      "text": "Elke dienstkaart telt de kaarten in haar lijst."
     },
     {
       "key": "cityadvisor.finance.negative.causeNow",

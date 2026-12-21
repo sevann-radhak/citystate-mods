@@ -63,6 +63,34 @@ namespace CityAdvisor.src.Core.Advising
             return new Totals(city, cityCritical, services, servicesCritical);
         }
 
+        /// <summary>
+        /// 1.4.2 T1: the chip of a service card counts the cards of the Problems list, not buildings, so the red and amber chips add up
+        /// to the "Services" badge. Critical and Warning cards of the category (city cards left out), in the colour of the worst one;
+        /// with none, its Watch cards in the watch colour; with none, Ok and 0.
+        /// </summary>
+        public static (Severity Level, int Count) Chip(IEnumerable<Advice> all, Category category)
+        {
+            int critical = 0, warning = 0, watch = 0;
+            foreach (Advice a in all)
+            {
+                if (a == null || a.IsCityProblem || (a.Group?.Category ?? a.Category) != category)
+                {
+                    continue;
+                }
+                switch (a.Severity)
+                {
+                    case Severity.Critical: critical++; break;
+                    case Severity.Warning: warning++; break;
+                    case Severity.Watch: watch++; break;
+                }
+            }
+            if (critical + warning > 0)
+            {
+                return (critical > 0 ? Severity.Critical : Severity.Warning, critical + warning);
+            }
+            return watch > 0 ? (Severity.Watch, watch) : (Severity.Ok, 0);
+        }
+
         public static (int Total, int Critical, int Warning, int Watch) Of(IEnumerable<Advice> cards, ViewFilter view)
         {
             List<Advice> shown = cards.Where(view.PassesAdvice).ToList();

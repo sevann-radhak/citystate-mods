@@ -48,6 +48,10 @@ namespace CityAdvisor.src.Game
         public List<BuildingSnapshot> Buildings;
         public List<LotNeedSnapshot> Needs;
         public List<LotPoint> Points;
+
+        /// <summary>1.4.2 B6: the trips to work of the households (home, job, workers, by bus).</summary>
+        public List<CommuteFlow> Flows;
+        internal bool FlowsFailed;
         public List<CrimeInput> Crime;
 
         /// <summary>The wealth values of the homes with residents (P1, P2, P9).</summary>
@@ -111,6 +115,8 @@ namespace CityAdvisor.src.Game
             Buildings = new List<BuildingSnapshot>();
             Needs = new List<LotNeedSnapshot>();
             Points = new List<LotPoint>();
+            Flows = new List<CommuteFlow>();
+            FlowsFailed = false;
             Crime = new List<CrimeInput>();
             WealthHomes = new List<HomeWealthInput>();
             WealthError = null;
@@ -322,6 +328,52 @@ namespace CityAdvisor.src.Game
                 {
                     s.Points.Add(new LotPoint(data.center.x, data.center.z, residents, jobs, data.center.y));
                 }
+                if (residents > 0 && !s.FlowsFailed)
+                {
+                    try
+                    {
+                        AddFlows(s, lots, data);
+                    }
+                    catch (System.Exception)
+                    {
+                        // A changed game type: no trips, the bus cards fall back to the old text.
+                        s.FlowsFailed = true;
+                        s.Flows = null;
+                    }
+                }
+            }
+        }
+
+        /// <summary>
+        /// 1.4.2 B6: one trip per household with a job, as TrafficManager.IsPathfindSuccessful sees it: only households of type 0 try
+        /// the bus. Reads only.
+        /// </summary>
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
+        private static void AddFlows(LotSweep s, LotUnit[] lots, LotData data)
+        {
+            LotHousehold[] hs = data.households;
+            if (hs == null)
+            {
+                return;
+            }
+            for (int k = 0; k < hs.Length; k++)
+            {
+                if (hs[k].householdType != 0)
+                {
+                    continue;
+                }
+                int job = hs[k].workLotIndex;
+                if (job < 0 || job >= lots.Length || lots[job] == null || lots[job].data == null)
+                {
+                    continue;
+                }
+                int workers = hs[k].GetWorkingMembers(hs[k].members);
+                if (workers <= 0)
+                {
+                    continue;
+                }
+                var work = lots[job].data.center;
+                s.Flows.Add(new CommuteFlow(data.center.x, data.center.z, work.x, work.z, workers, hs[k].transitUse == 1));
             }
         }
 

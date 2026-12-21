@@ -1121,6 +1121,18 @@
       "text": "居民只在搬家或换工作时才会选择公交，所以新线路的乘客增长很慢。如果一直没人坐，把车站移到住宅和工作岗位附近，或删除这条线路。"
     },
     {
+      "key": "cityadvisor.transit.noRiders.readyCause",
+      "text": "{2} 个月内没有人乘坐 {0} 号线（{1} 个站）。有 {3} 名工作者住在其中一个站附近，并在另一个站附近工作。"
+    },
+    {
+      "key": "cityadvisor.transit.noRiders.noneCause",
+      "text": "没有工作者住在 {0} 号线某个站附近并在另一个站附近工作，所以没人能乘坐这条线路。"
+    },
+    {
+      "key": "cityadvisor.transit.noRiders.noneFix",
+      "text": "乘客需要在同一条线路上有一个离家 400 米内的站和另一个离工作地点 400 米内的站。把车站放在同一批人的住宅和工作岗位旁边，或把线路延伸到他们的工作区域。"
+    },
+    {
       "key": "cityadvisor.busadvice.jam.title",
       "text": "拥堵街道（{0}）"
     },
@@ -3433,6 +3445,14 @@
       "text": "在住宅附近划分商店区。"
     },
     {
+      "key": "cityadvisor.coach.do.homesNearShops",
+      "text": "在现有商店旁规划新住宅：基础商店已经太多了。"
+    },
+    {
+      "key": "cityadvisor.coach.do.shopsAdvanced",
+      "text": "在住宅附近规划高级商店：基础商店已经太多了。"
+    },
+    {
       "key": "cityadvisor.coach.do.traffic",
       "text": "在交通缓慢的地方增加公交线路并使用更宽的道路。"
     },
@@ -3463,6 +3483,14 @@
     {
       "key": "cityadvisor.coach.effect.partJobs",
       "text": "{0} 为 {1}（满分 100）：最弱的部分。每降低一点约增加 {2} 个岗位。"
+    },
+    {
+      "key": "cityadvisor.coach.effect.partScore",
+      "text": "{0} 为 {1}（满分 100）。"
+    },
+    {
+      "key": "cityadvisor.coach.effect.partScoreJobs",
+      "text": "{0} 为 {1}（满分 100）。每少 1 分约对应 {2} 个工作岗位。"
     },
     {
       "key": "cityadvisor.panel.andMore",
@@ -3931,6 +3959,22 @@
     {
       "key": "cityadvisor.whatsnew.v141.bus.body",
       "text": "更早建议线路，并给新线路时间积累乘客。"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v142.riders.title",
+      "text": "谁能坐公交"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v142.riders.body",
+      "text": "线路知道谁能乘坐：住处附近和工作地点附近各需一个站点。"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v142.counts.title",
+      "text": "数字一致"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v142.counts.body",
+      "text": "每个服务卡片统计其列表中的卡片数。"
     },
     {
       "key": "cityadvisor.finance.negative.causeNow",

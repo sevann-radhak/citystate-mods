@@ -15,6 +15,9 @@ namespace CityAdvisor.src.Core.Transit
         /// <summary>The lots with people. A lot index in the result is the index in this list.</summary>
         public IReadOnlyList<LotPoint> Lots { get; init; } = Array.Empty<LotPoint>();
 
+        /// <summary>1.4.2 B6: the trips to work of the households. Null when not read.</summary>
+        public IReadOnlyList<CommuteFlow> Flows { get; init; }
+
         /// <summary>TrafficManager.busStopWalkingReach (the game's value, 400 by default).</summary>
         public float ReachMeters { get; init; } = TransitAdvisor.DefaultReachMeters;
 

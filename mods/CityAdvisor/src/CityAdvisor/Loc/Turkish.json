@@ -1121,6 +1121,18 @@
       "text": "Halk otobüsü yalnızca taşınırken ya da iş değiştirirken seçer, bu yüzden yeni bir hat yavaş dolar. Boş kalırsa durakları evlere ve işlere yaklaştırın ya da hattı kaldırın."
     },
     {
+      "key": "cityadvisor.transit.noRiders.readyCause",
+      "text": "{2} aydır kimse {0} numaralı hatta ({1} durak) binmedi. {3} çalışan duraklarından birinin yakınında oturuyor ve bir diğerinin yakınında çalışıyor."
+    },
+    {
+      "key": "cityadvisor.transit.noRiders.noneCause",
+      "text": "Hiçbir çalışan {0} numaralı hattın bir durağının yakınında oturup başka bir durağının yakınında çalışmıyor, bu yüzden kimse bu hatta binemez."
+    },
+    {
+      "key": "cityadvisor.transit.noRiders.noneFix",
+      "text": "Bir yolcunun aynı hatta, evine 400 m içinde bir durağa ve işine 400 m içinde başka bir durağa ihtiyacı vardır. Durakları aynı kişilerin evlerinin ve işlerinin yanına koyun ya da hattı iş bölgelerine uzatın."
+    },
+    {
       "key": "cityadvisor.busadvice.jam.title",
       "text": "Tıkanık sokaklar ({0})"
     },
@@ -3433,6 +3445,14 @@
       "text": "Evlerin yakınına dükkân bölgesi oluşturun."
     },
     {
+      "key": "cityadvisor.coach.do.homesNearShops",
+      "text": "Yeni konutları mevcut dükkânların yanına imar edin: temel dükkânlar zaten fazla."
+    },
+    {
+      "key": "cityadvisor.coach.do.shopsAdvanced",
+      "text": "Gelişmiş dükkânları konutların yakınına imar edin: temel dükkânlar zaten fazla."
+    },
+    {
       "key": "cityadvisor.coach.do.traffic",
       "text": "Trafiğin yavaş olduğu yerlere otobüs hattı ekleyin ve daha geniş yollar kullanın."
     },
@@ -3463,6 +3483,14 @@
     {
       "key": "cityadvisor.coach.effect.partJobs",
       "text": "{0}, 100 üzerinden {1}: en zayıf bölüm. Her puan düşüş yaklaşık {2} iş sağlar."
+    },
+    {
+      "key": "cityadvisor.coach.effect.partScore",
+      "text": "{0}, 100 üzerinden {1}."
+    },
+    {
+      "key": "cityadvisor.coach.effect.partScoreJobs",
+      "text": "{0}, 100 üzerinden {1}. Her eksik puan yaklaşık {2} iş demektir."
     },
     {
       "key": "cityadvisor.panel.andMore",
@@ -3931,6 +3959,22 @@
     {
       "key": "cityadvisor.whatsnew.v141.bus.body",
       "text": "Hatlar daha erken önerilir. Yeni hatlar dolmak için zaman kazanır."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v142.riders.title",
+      "text": "Otobüse kim binebilir"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v142.riders.body",
+      "text": "Hatlar kimin binebileceğini bilir: evin yakınında bir durak ve işin yakınında bir durak."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v142.counts.title",
+      "text": "Tutan sayılar"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v142.counts.body",
+      "text": "Her hizmet kutusu kendi listesindeki kartları sayar."
     },
     {
       "key": "cityadvisor.finance.negative.causeNow",

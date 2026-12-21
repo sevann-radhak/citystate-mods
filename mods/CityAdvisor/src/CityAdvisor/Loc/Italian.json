@@ -1121,6 +1121,18 @@
       "text": "Gli abitanti scelgono il bus solo quando traslocano o cambiano lavoro, quindi una linea nuova si riempie piano. Se resta vuota, sposta le fermate vicino a case e lavori, o elimina la linea."
     },
     {
+      "key": "cityadvisor.transit.noRiders.readyCause",
+      "text": "Nessuno ha usato la linea {0} ({1} fermate) in {2} mesi. {3} lavoratori vivono vicino a una sua fermata e lavorano vicino a un'altra."
+    },
+    {
+      "key": "cityadvisor.transit.noRiders.noneCause",
+      "text": "Nessun lavoratore vive vicino a una fermata della linea {0} e lavora vicino a un'altra, quindi nessuno può usarla."
+    },
+    {
+      "key": "cityadvisor.transit.noRiders.noneFix",
+      "text": "Chi prende il bus ha bisogno di una fermata entro 400 m da casa e di un'altra entro 400 m dal lavoro, sulla stessa linea. Metti fermate vicino alle case e vicino ai lavori delle stesse persone, o porta la linea fino alla loro zona di lavoro."
+    },
+    {
       "key": "cityadvisor.busadvice.jam.title",
       "text": "Strade congestionate ({0})"
     },
@@ -3433,6 +3445,14 @@
       "text": "Zona negozi vicino alle case."
     },
     {
+      "key": "cityadvisor.coach.do.homesNearShops",
+      "text": "Crea nuove zone residenziali vicino ai negozi che hai: i negozi base sono già troppi."
+    },
+    {
+      "key": "cityadvisor.coach.do.shopsAdvanced",
+      "text": "Crea zone per negozi avanzati vicino alle case: i negozi base sono già troppi."
+    },
+    {
       "key": "cityadvisor.coach.do.traffic",
       "text": "Aggiungi linee di autobus e usa strade più larghe dove il traffico è lento."
     },
@@ -3463,6 +3483,14 @@
     {
       "key": "cityadvisor.coach.effect.partJobs",
       "text": "{0} è a {1} su 100: la parte più debole. Ogni punto in meno dà circa {2} posti di lavoro."
+    },
+    {
+      "key": "cityadvisor.coach.effect.partScore",
+      "text": "{0} è a {1} su 100."
+    },
+    {
+      "key": "cityadvisor.coach.effect.partScoreJobs",
+      "text": "{0} è a {1} su 100. Ogni punto in meno dà circa {2} posti di lavoro."
     },
     {
       "key": "cityadvisor.panel.andMore",
@@ -3931,6 +3959,22 @@
     {
       "key": "cityadvisor.whatsnew.v141.bus.body",
       "text": "Le linee arrivano prima. Quelle nuove hanno tempo per riempirsi."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v142.riders.title",
+      "text": "Chi può prendere il bus"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v142.riders.body",
+      "text": "Le linee sanno chi può salire: una fermata vicino a casa e una vicino al lavoro."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v142.counts.title",
+      "text": "Numeri che coincidono"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v142.counts.body",
+      "text": "Ogni riquadro di servizio conta le schede della sua lista."
     },
     {
       "key": "cityadvisor.finance.negative.causeNow",

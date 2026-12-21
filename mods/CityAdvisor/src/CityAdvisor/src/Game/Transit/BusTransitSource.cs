@@ -24,6 +24,12 @@ namespace CityAdvisor.src.Game.Transit
         // The numbers of a line (users, vehicles) are read fresh at every scan: they are cheap.
         private readonly Dictionary<int, CachedLine> lineCache = new();
         private Dictionary<int, List<MapPoint>> stopCache;
+
+        /// <summary>1.4.2 B6: the road index of each cached stop, in the same order.</summary>
+        private Dictionary<int, List<int>> stopRoadCache;
+
+        /// <summary>Diagnostics: stops whose own road index is not the road that holds them, at the last stop read.</summary>
+        public static int StaleStopRoads { get; private set; }
         private int stopSignature;
 
         public void Invalidate()
@@ -90,6 +96,7 @@ namespace CityAdvisor.src.Game.Transit
                     B = colour.b,
                     Points = CachedPoints(id, paths[id]),
                     Stops = stops.TryGetValue(id, out List<MapPoint> s) ? s : new List<MapPoint>(),
+                    StopRoads = stopRoadCache != null && stopRoadCache.TryGetValue(id, out List<int> sr) ? sr : new List<int>(),
                     Stats = stats.TryGetValue(id, out TransitLineStats st) ? st : null,
                 });
             }
@@ -140,7 +147,7 @@ namespace CityAdvisor.src.Game.Transit
             int signature = StopSignature();
             if (stopCache == null || signature != stopSignature)
             {
-                stopCache = ReadStops();
+                stopCache = ReadStops(out stopRoadCache);
                 stopSignature = signature;
             }
             return stopCache;
@@ -177,17 +184,20 @@ namespace CityAdvisor.src.Game.Transit
         }
 
         /// <summary>The stops of every line, by line id. A stop shared by lines is listed once per line.</summary>
-        private static Dictionary<int, List<MapPoint>> ReadStops()
+        private static Dictionary<int, List<MapPoint>> ReadStops(out Dictionary<int, List<int>> roadsOf)
         {
             Dictionary<int, List<MapPoint>> result = new();
+            roadsOf = new Dictionary<int, List<int>>();
+            int stale = 0;
             SplineComputer[] roads = RoadManager.allRoads;
             if (roads == null)
             {
                 return result;
             }
 
-            foreach (SplineComputer road in roads)
+            for (int r = 0; r < roads.Length; r++)
             {
+                SplineComputer road = roads[r];
                 if (road == null || road.transitStops == null || road.transitStops.Count == 0)
                 {
                     continue;
@@ -195,6 +205,12 @@ namespace CityAdvisor.src.Game.Transit
 
                 foreach (TransitStopData stop in road.transitStops)
                 {
+                    // 1.4.2 T3: only bus stops. A train or tram stop (other transitType) belongs to the source of its own mode.
+                    if (stop.transitType != (int)TransitMode.Bus)
+                    {
+                        continue;
+                    }
+
                     MapPoint? at = StopPosition(road, stop);
                     if (!at.HasValue)
                     {
@@ -205,10 +221,17 @@ namespace CityAdvisor.src.Game.Transit
                     {
                         list = new List<MapPoint>();
                         result[stop.allPathIndex] = list;
+                        roadsOf[stop.allPathIndex] = new List<int>();
                     }
                     list.Add(at.Value);
+                    roadsOf[stop.allPathIndex].Add(r);
+                    if (stop.roadIndex != r)
+                    {
+                        stale++;
+                    }
                 }
             }
+            StaleStopRoads = stale;
             return result;
         }
 

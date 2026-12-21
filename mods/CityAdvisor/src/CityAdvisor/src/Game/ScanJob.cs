@@ -23,6 +23,9 @@ namespace CityAdvisor.src.Game
         /// <summary>Residents and jobs of the lots, for the bus coverage advice.</summary>
         public List<LotPoint> Points { get; init; }
 
+        /// <summary>1.4.2 B6: the trips to work of the households.</summary>
+        public List<CommuteFlow> Flows { get; init; }
+
         public IReadOnlyDictionary<CoverageService, ServiceNumbers> Services { get; init; }
 
         public IReadOnlyList<TransitLine> TransitLines { get; init; }
@@ -312,6 +315,7 @@ namespace CityAdvisor.src.Game
                 Buildings = sweep.Buildings,
                 LotNeeds = sweep.Needs,
                 Points = sweep.Points,
+                Flows = sweep.Flows,
                 Services = services,
                 TransitLines = lines ?? Array.Empty<TransitLine>(),
                 Roads = roads ?? Array.Empty<RoadSnapshot>(),

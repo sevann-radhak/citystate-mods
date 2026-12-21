@@ -1121,6 +1121,18 @@
       "text": "Les habitants choisissent le bus seulement quand ils emménagent ou changent d'emploi : une nouvelle ligne se remplit lentement. Si elle reste vide, rapprochez les arrêts des logements et des emplois, ou supprimez la ligne."
     },
     {
+      "key": "cityadvisor.transit.noRiders.readyCause",
+      "text": "Personne n'a pris la ligne {0} ({1} arrêts) en {2} mois. {3} travailleurs vivent près d'un de ses arrêts et travaillent près d'un autre."
+    },
+    {
+      "key": "cityadvisor.transit.noRiders.noneCause",
+      "text": "Aucun travailleur ne vit près d'un arrêt de la ligne {0} et ne travaille près d'un autre : personne ne peut la prendre."
+    },
+    {
+      "key": "cityadvisor.transit.noRiders.noneFix",
+      "text": "Un usager a besoin d'un arrêt à 400 m de chez lui et d'un autre à 400 m de son travail, sur la même ligne. Placez des arrêts près des logements et près des emplois des mêmes personnes, ou menez la ligne jusqu'à leur zone d'emplois."
+    },
+    {
       "key": "cityadvisor.busadvice.jam.title",
       "text": "Rues embouteillées ({0})"
     },
@@ -3433,6 +3445,14 @@
       "text": "Zonez des commerces près des logements."
     },
     {
+      "key": "cityadvisor.coach.do.homesNearShops",
+      "text": "Zonez de nouveaux logements près des commerces existants : il y a déjà trop de commerces de base."
+    },
+    {
+      "key": "cityadvisor.coach.do.shopsAdvanced",
+      "text": "Zonez des commerces avancés près des logements : il y a déjà trop de commerces de base."
+    },
+    {
       "key": "cityadvisor.coach.do.traffic",
       "text": "Ajoutez des lignes de bus et des routes plus larges là où la circulation est lente."
     },
@@ -3463,6 +3483,14 @@
     {
       "key": "cityadvisor.coach.effect.partJobs",
       "text": "{0} est à {1} sur 100 : la partie la plus faible. Chaque point en moins donne environ {2} emplois."
+    },
+    {
+      "key": "cityadvisor.coach.effect.partScore",
+      "text": "{0} est à {1} sur 100."
+    },
+    {
+      "key": "cityadvisor.coach.effect.partScoreJobs",
+      "text": "{0} est à {1} sur 100. Chaque point de moins donne environ {2} emplois."
     },
     {
       "key": "cityadvisor.panel.andMore",
@@ -3931,6 +3959,22 @@
     {
       "key": "cityadvisor.whatsnew.v141.bus.body",
       "text": "Les lignes arrivent plus tôt. Les nouvelles ont le temps de se remplir."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v142.riders.title",
+      "text": "Qui peut prendre le bus"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v142.riders.body",
+      "text": "Les lignes savent qui peut monter : un arrêt près du logement et un près du travail."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v142.counts.title",
+      "text": "Des chiffres cohérents"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v142.counts.body",
+      "text": "Chaque tuile de service compte les cartes de sa liste."
     },
     {
       "key": "cityadvisor.finance.negative.causeNow",

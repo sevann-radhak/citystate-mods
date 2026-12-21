@@ -1121,6 +1121,18 @@
       "text": "As pessoas escolhem o ônibus só quando se mudam ou trocam de emprego, então uma linha nova enche devagar. Se continuar vazia, aproxime as paradas de casas e empregos, ou remova a linha."
     },
     {
+      "key": "cityadvisor.transit.noRiders.readyCause",
+      "text": "Ninguém usou a linha {0} ({1} paradas) em {2} meses. {3} trabalhadores moram perto de uma de suas paradas e trabalham perto de outra."
+    },
+    {
+      "key": "cityadvisor.transit.noRiders.noneCause",
+      "text": "Nenhum trabalhador mora perto de uma parada da linha {0} e trabalha perto de outra, então ninguém pode usá-la."
+    },
+    {
+      "key": "cityadvisor.transit.noRiders.noneFix",
+      "text": "Um passageiro precisa de uma parada a até 400 m de casa e de outra a até 400 m do trabalho, na mesma linha. Coloque paradas perto das moradias e perto dos empregos das mesmas pessoas, ou leve a linha até a área de empregos delas."
+    },
+    {
       "key": "cityadvisor.busadvice.jam.title",
       "text": "Ruas congestionadas ({0})"
     },
@@ -3433,6 +3445,14 @@
       "text": "Zoneie lojas perto das casas."
     },
     {
+      "key": "cityadvisor.coach.do.homesNearShops",
+      "text": "Zoneie novas moradias perto das lojas que você já tem: já há lojas básicas demais."
+    },
+    {
+      "key": "cityadvisor.coach.do.shopsAdvanced",
+      "text": "Zoneie lojas avançadas perto das moradias: já há lojas básicas demais."
+    },
+    {
       "key": "cityadvisor.coach.do.traffic",
       "text": "Adicione linhas de ônibus e use ruas mais largas onde o trânsito é lento."
     },
@@ -3463,6 +3483,14 @@
     {
       "key": "cityadvisor.coach.effect.partJobs",
       "text": "{0} está em {1} de 100: a parte mais fraca. Cada ponto a menos dá cerca de {2} vagas."
+    },
+    {
+      "key": "cityadvisor.coach.effect.partScore",
+      "text": "{0} está em {1} de 100."
+    },
+    {
+      "key": "cityadvisor.coach.effect.partScoreJobs",
+      "text": "{0} está em {1} de 100. Cada ponto a menos dá cerca de {2} empregos."
     },
     {
       "key": "cityadvisor.panel.andMore",
@@ -3931,6 +3959,22 @@
     {
       "key": "cityadvisor.whatsnew.v141.bus.body",
       "text": "Linhas sugeridas antes. As novas têm tempo para encher."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v142.riders.title",
+      "text": "Quem pode pegar o ônibus"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v142.riders.body",
+      "text": "As linhas sabem quem pode usar: uma parada perto de casa e outra perto do trabalho."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v142.counts.title",
+      "text": "Números que batem"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v142.counts.body",
+      "text": "Cada bloco de serviço conta os cartões da sua lista."
     },
     {
       "key": "cityadvisor.finance.negative.causeNow",

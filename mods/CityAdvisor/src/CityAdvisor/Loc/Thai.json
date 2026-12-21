@@ -1121,6 +1121,18 @@
       "text": "ผู้คนเลือกรถบัสเฉพาะตอนย้ายบ้านหรือเปลี่ยนงาน สายใหม่จึงมีผู้โดยสารเพิ่มขึ้นช้า ถ้ายังว่างอยู่ ให้ย้ายป้ายไปใกล้บ้านและที่ทำงาน หรือลบสายนี้"
     },
     {
+      "key": "cityadvisor.transit.noRiders.readyCause",
+      "text": "ไม่มีใครขึ้นสาย {0} ({1} ป้าย) มา {2} เดือนแล้ว คนทำงาน {3} คนอาศัยใกล้ป้ายหนึ่งของสายนี้และทำงานใกล้อีกป้ายหนึ่ง"
+    },
+    {
+      "key": "cityadvisor.transit.noRiders.noneCause",
+      "text": "ไม่มีคนทำงานคนใดอาศัยใกล้ป้ายหนึ่งของสาย {0} และทำงานใกล้อีกป้ายหนึ่ง จึงไม่มีใครขึ้นสายนี้ได้"
+    },
+    {
+      "key": "cityadvisor.transit.noRiders.noneFix",
+      "text": "ผู้โดยสารต้องมีป้ายในระยะ 400 ม. จากบ้าน และอีกป้ายในระยะ 400 ม. จากที่ทำงาน บนสายเดียวกัน ให้วางป้ายใกล้บ้านและใกล้ที่ทำงานของคนกลุ่มเดียวกัน หรือขยายสายไปถึงย่านที่ทำงานของพวกเขา"
+    },
+    {
       "key": "cityadvisor.busadvice.jam.title",
       "text": "ถนนที่รถติด ({0})"
     },
@@ -3433,6 +3445,14 @@
       "text": "กำหนดโซนร้านค้าไว้ใกล้บ้าน"
     },
     {
+      "key": "cityadvisor.coach.do.homesNearShops",
+      "text": "กำหนดโซนบ้านใหม่ข้างร้านค้าที่มีอยู่: ร้านค้าพื้นฐานมีมากเกินไปแล้ว"
+    },
+    {
+      "key": "cityadvisor.coach.do.shopsAdvanced",
+      "text": "กำหนดโซนร้านค้าขั้นสูงใกล้บ้าน: ร้านค้าพื้นฐานมีมากเกินไปแล้ว"
+    },
+    {
       "key": "cityadvisor.coach.do.traffic",
       "text": "เพิ่มเส้นทางรถเมล์และใช้ถนนที่กว้างขึ้นในที่ที่การจราจรช้า"
     },
@@ -3463,6 +3483,14 @@
     {
       "key": "cityadvisor.coach.effect.partJobs",
       "text": "{0} อยู่ที่ {1} จาก 100: ส่วนที่อ่อนที่สุด ทุกจุดที่ลดลงให้งานประมาณ {2} ตำแหน่ง"
+    },
+    {
+      "key": "cityadvisor.coach.effect.partScore",
+      "text": "{0} อยู่ที่ {1} จาก 100"
+    },
+    {
+      "key": "cityadvisor.coach.effect.partScoreJobs",
+      "text": "{0} อยู่ที่ {1} จาก 100 ทุกคะแนนที่ลดลงให้งานประมาณ {2} ตำแหน่ง"
     },
     {
       "key": "cityadvisor.panel.andMore",
@@ -3931,6 +3959,22 @@
     {
       "key": "cityadvisor.whatsnew.v141.bus.body",
       "text": "เสนอสายเร็วขึ้น และให้เวลาสายใหม่เติมผู้โดยสาร"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v142.riders.title",
+      "text": "ใครขึ้นรถบัสได้"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v142.riders.body",
+      "text": "สายรถรู้ว่าใครขึ้นได้: ต้องมีป้ายใกล้บ้านและใกล้ที่ทำงาน"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v142.counts.title",
+      "text": "ตัวเลขตรงกัน"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v142.counts.body",
+      "text": "แต่ละช่องบริการนับการ์ดในรายการของตัวเอง"
     },
     {
       "key": "cityadvisor.finance.negative.causeNow",

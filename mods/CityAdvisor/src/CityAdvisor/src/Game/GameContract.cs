@@ -40,7 +40,7 @@ namespace CityAdvisor.src.Game
                 && HasFields(typeof(LotData), "health", "floorsReal", "households", "residents", "booleans")
                 && typeof(LotData).GetField("health", AnyField).FieldType == typeof(byte)
                 && HasMethods(typeof(LotData), "Occupants")
-                && HasFields(typeof(LotHousehold), "workLotIndex", "members")
+                && HasFields(typeof(LotHousehold), "workLotIndex", "members", "householdType", "transitUse")
                 && HasMethods(typeof(LotHousehold), "GetWorkingMembers")
                 && HasMethods(typeof(LotUnit), "RequireUndergroundParking")
                 && HasFields(typeof(LotUnit), "floodChecks", "roadlessPasses", "lostRoadAccess", "noRoutePasses", "lowLandValuePasses")
