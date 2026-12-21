@@ -3485,6 +3485,14 @@
       "text": "{0}은(는) 100점 중 {1}: 가장 약한 부분입니다. 1포인트 낮출 때마다 일자리가 약 {2}개 늘어납니다."
     },
     {
+      "key": "cityadvisor.coach.effect.partScore",
+      "text": "{0}은(는) 100점 중 {1}입니다."
+    },
+    {
+      "key": "cityadvisor.coach.effect.partScoreJobs",
+      "text": "{0}은(는) 100점 중 {1}입니다. 1점 낮을 때마다 일자리가 약 {2}개입니다."
+    },
+    {
       "key": "cityadvisor.panel.andMore",
       "text": "외 {0}개"
     },

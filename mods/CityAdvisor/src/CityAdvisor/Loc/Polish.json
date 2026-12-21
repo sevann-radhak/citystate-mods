@@ -3485,6 +3485,14 @@
       "text": "{0} ma {1} ze 100: to najsłabsza część. Każdy punkt mniej daje około {2} miejsc pracy."
     },
     {
+      "key": "cityadvisor.coach.effect.partScore",
+      "text": "{0} ma {1} ze 100."
+    },
+    {
+      "key": "cityadvisor.coach.effect.partScoreJobs",
+      "text": "{0} ma {1} ze 100. Każdy punkt mniej daje około {2} miejsc pracy."
+    },
+    {
       "key": "cityadvisor.panel.andMore",
       "text": "i jeszcze {0}"
     },

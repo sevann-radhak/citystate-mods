@@ -3485,6 +3485,14 @@
       "text": "{0}, 100 üzerinden {1}: en zayıf bölüm. Her puan düşüş yaklaşık {2} iş sağlar."
     },
     {
+      "key": "cityadvisor.coach.effect.partScore",
+      "text": "{0}, 100 üzerinden {1}."
+    },
+    {
+      "key": "cityadvisor.coach.effect.partScoreJobs",
+      "text": "{0}, 100 üzerinden {1}. Her eksik puan yaklaşık {2} iş demektir."
+    },
+    {
       "key": "cityadvisor.panel.andMore",
       "text": "ve {0} tane daha"
     },

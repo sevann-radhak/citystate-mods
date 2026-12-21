@@ -3485,6 +3485,14 @@
       "text": "{0} staat op {1} van 100: het zwakste onderdeel. Elk punt minder geeft ongeveer {2} banen."
     },
     {
+      "key": "cityadvisor.coach.effect.partScore",
+      "text": "{0} staat op {1} van 100."
+    },
+    {
+      "key": "cityadvisor.coach.effect.partScoreJobs",
+      "text": "{0} staat op {1} van 100. Elk punt minder geeft ongeveer {2} banen."
+    },
+    {
       "key": "cityadvisor.panel.andMore",
       "text": "en nog {0}"
     },

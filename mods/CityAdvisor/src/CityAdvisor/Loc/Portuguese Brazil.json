@@ -3485,6 +3485,14 @@
       "text": "{0} está em {1} de 100: a parte mais fraca. Cada ponto a menos dá cerca de {2} vagas."
     },
     {
+      "key": "cityadvisor.coach.effect.partScore",
+      "text": "{0} está em {1} de 100."
+    },
+    {
+      "key": "cityadvisor.coach.effect.partScoreJobs",
+      "text": "{0} está em {1} de 100. Cada ponto a menos dá cerca de {2} empregos."
+    },
+    {
       "key": "cityadvisor.panel.andMore",
       "text": "e mais {0}"
     },

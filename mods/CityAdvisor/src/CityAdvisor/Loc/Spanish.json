@@ -3481,6 +3481,14 @@
       "text": "{0} está en {1} de 100: la parte más débil. Cada punto menos da unos {2} puestos."
     },
     {
+      "key": "cityadvisor.coach.effect.partScore",
+      "text": "{0} está en {1} de 100."
+    },
+    {
+      "key": "cityadvisor.coach.effect.partScoreJobs",
+      "text": "{0} está en {1} de 100. Cada punto menos da unos {2} empleos."
+    },
+    {
       "key": "cityadvisor.panel.andMore",
       "text": "y {0} más"
     },

@@ -3485,6 +3485,14 @@
       "text": "{0} est à {1} sur 100 : la partie la plus faible. Chaque point en moins donne environ {2} emplois."
     },
     {
+      "key": "cityadvisor.coach.effect.partScore",
+      "text": "{0} est à {1} sur 100."
+    },
+    {
+      "key": "cityadvisor.coach.effect.partScoreJobs",
+      "text": "{0} est à {1} sur 100. Chaque point de moins donne environ {2} emplois."
+    },
+    {
       "key": "cityadvisor.panel.andMore",
       "text": "et {0} de plus"
     },

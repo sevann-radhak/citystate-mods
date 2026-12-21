@@ -125,6 +125,12 @@ namespace CityAdvisor.src.Core.Localization
         public const string EffectPart = Prefix + "effect.part";
         public const string EffectPartJobs = Prefix + "effect.partJobs";
 
+        /// <summary>1.4.2 T2: a part that is not the weakest one: its score only.</summary>
+        public const string EffectPartScore = Prefix + "effect.partScore";
+
+        /// <summary>1.4.2 T2: the jobs variant of EffectPartScore.</summary>
+        public const string EffectPartScoreJobs = Prefix + "effect.partScoreJobs";
+
         /// <summary>Every key of this class, for the localization tests.</summary>
         public static IEnumerable<string> Keys => new[]
         {
@@ -132,7 +138,7 @@ namespace CityAdvisor.src.Core.Localization
             ClassHousing + HealthKeys.OneSuffix, HealthCause + HealthKeys.OneSuffix, DoTaxPoints + HealthKeys.OneSuffix, EffectHealth + HealthKeys.OneSuffix,
             ClassUpperTaxCost, JobsNoneTax, DoCutWasteTen, EffectCutWasteTen, EffectDebtRateStop, EffectDebtSoonerZero, EffectPartJobs,
             TaxCost, TaxPoints, TaxSources, TaxMonths, TaxDebtPay, TaxWealth, ClassReady, ClassReadyOne, ClassProductivity, ClassHealth, ClassCommute, ClassTax, ClassHousing, ClassHousingLand, ClassHousingBuilding, ClassUpperTax,
-            CostFree, CostMonthly, CostOnce, CostTaxes, CostTaxesPerPoint, CostMonthlyPerPoint, CostProps, DoCutWaste, EffectCutWaste, DoDebtRateDown, EffectDebtRateDown, DoTaxTo, EffectGoalDone, DoTaxPoints, EffectWealthPerPoint, DoEducation, DoHealthCard, DoCommute, DoTaxOne, EffectWealth, DoExpandSchools, DoNewSchool, EffectSchoolQuality, DoUniversity, EffectUniversity, DoMixHomes, DoDebtRateUp, EffectDebtSooner, DoHospital, DoHospitalFund, DoNature, DoPollution, EffectHealth, DoShops, DoHomesNearShops, DoShopsAdvanced, DoTraffic, DoUtility, DoCrimeCard, DoHomesForJobs, DoJobs, DoHomes, EffectPart,
+            CostFree, CostMonthly, CostOnce, CostTaxes, CostTaxesPerPoint, CostMonthlyPerPoint, CostProps, DoCutWaste, EffectCutWaste, DoDebtRateDown, EffectDebtRateDown, DoTaxTo, EffectGoalDone, DoTaxPoints, EffectWealthPerPoint, DoEducation, DoHealthCard, DoCommute, DoTaxOne, EffectWealth, DoExpandSchools, DoNewSchool, EffectSchoolQuality, DoUniversity, EffectUniversity, DoMixHomes, DoDebtRateUp, EffectDebtSooner, DoHospital, DoHospitalFund, DoNature, DoPollution, EffectHealth, DoShops, DoHomesNearShops, DoShopsAdvanced, DoTraffic, DoUtility, DoCrimeCard, DoHomesForJobs, DoJobs, DoHomes, EffectPart, EffectPartScore, EffectPartScoreJobs,
             EduFull, EduUniversity, EduQuality, EduSlow, EduElementary, EduHighSchool, DoElementary, DoHighSchool, EffectHighSchool, DoFirstHospital, HealthNoHospital, SchoolsMix, DebtMonths, DebtRate, HealthCause, Part, Jobs, Pop, JobsNone, PopNone, Settling,
         };
     }

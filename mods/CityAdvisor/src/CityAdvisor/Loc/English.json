@@ -3481,6 +3481,14 @@
       "text": "{0} is {1} of 100: the weakest part. Each point less gives about {2} jobs."
     },
     {
+      "key": "cityadvisor.coach.effect.partScore",
+      "text": "{0} is {1} of 100."
+    },
+    {
+      "key": "cityadvisor.coach.effect.partScoreJobs",
+      "text": "{0} is {1} of 100. Each point less gives about {2} jobs."
+    },
+    {
       "key": "cityadvisor.panel.andMore",
       "text": "and {0} more"
     },

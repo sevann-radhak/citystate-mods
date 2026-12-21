@@ -150,5 +150,21 @@ namespace CityAdvisor.Tests
             Advice city = new() { Id = "x", Category = Category.Energy, Severity = Severity.Critical, AnyCategory = true };
             Assert.Equal((Severity.Ok, 0), ProblemCounts.Chip(new[] { city }, Category.Energy));
         }
+        // ---------- T2: only the lowest part is "the weakest part" ----------
+
+        [Fact]
+        public void OnlyTheLowestPartIsCalledTheWeakest()
+        {
+            // The playtest plan: Retail Nearby 73 and Environment 58 both said "the weakest part".
+            CoachInputs basis = Inputs(40f, 0f, 0f);
+            PulseSnapshot pulse = new() { Indicators = new[] { new PulseIndicator { Variable = 14, Parts = new[] { new PulsePart("rby", 73f), new PulsePart("environ", 58f) } } } };
+            CoachInputs input = new(null, basis.Economy, pulse, basis.Report);
+            MilestoneGoalView goal = new() { LabelKey = "ms_qol70", Target = 70f, AtMost = false, Met = false, Value = 60f, Unit = "" };
+
+            IReadOnlyList<CoachAction> actions = GoalCoach.Actions(goal, input);
+
+            Assert.Equal(CoachKeys.EffectPartScore, actions.Single(a => a.Do.Key == CoachKeys.DoShops).Effect.Key);
+            Assert.Equal(CoachKeys.EffectPart, actions.Single(a => a.Do.Key == CoachKeys.DoNature).Effect.Key);
+        }
     }
 }

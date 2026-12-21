@@ -3485,6 +3485,14 @@
       "text": "{0} 为 {1}（满分 100）：最弱的部分。每降低一点约增加 {2} 个岗位。"
     },
     {
+      "key": "cityadvisor.coach.effect.partScore",
+      "text": "{0} 为 {1}（满分 100）。"
+    },
+    {
+      "key": "cityadvisor.coach.effect.partScoreJobs",
+      "text": "{0} 为 {1}（满分 100）。每少 1 分约对应 {2} 个工作岗位。"
+    },
+    {
       "key": "cityadvisor.panel.andMore",
       "text": "另有{0}项"
     },

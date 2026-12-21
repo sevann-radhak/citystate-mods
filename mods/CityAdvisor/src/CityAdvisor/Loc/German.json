@@ -3485,6 +3485,14 @@
       "text": "{0} liegt bei {1} von 100: der schwächste Teil. Jeder Punkt weniger bringt etwa {2} Jobs."
     },
     {
+      "key": "cityadvisor.coach.effect.partScore",
+      "text": "{0} liegt bei {1} von 100."
+    },
+    {
+      "key": "cityadvisor.coach.effect.partScoreJobs",
+      "text": "{0} liegt bei {1} von 100. Jeder Punkt weniger ergibt etwa {2} Arbeitsplätze."
+    },
+    {
       "key": "cityadvisor.panel.andMore",
       "text": "und {0} weitere"
     },

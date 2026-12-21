@@ -3485,6 +3485,14 @@
       "text": "{0}: {1} из 100 — самая слабая часть. Каждый пункт вниз даёт около {2} рабочих мест."
     },
     {
+      "key": "cityadvisor.coach.effect.partScore",
+      "text": "{0}: {1} из 100."
+    },
+    {
+      "key": "cityadvisor.coach.effect.partScoreJobs",
+      "text": "{0}: {1} из 100. Каждый пункт меньше даёт около {2} рабочих мест."
+    },
+    {
       "key": "cityadvisor.panel.andMore",
       "text": "и ещё {0}"
     },

@@ -394,9 +394,12 @@ namespace CityAdvisor.src.Core.City
             }
 
             // 1.3.2 F7: a part at 90 or more is good enough; nothing to do for it.
+            // 1.4.2 T2: only the lowest part says "the weakest part"; the steps are sorted by cost later, so the order does not say it.
+            float lowest = indicator.Parts.Count > 0 ? indicator.Parts.Min(p => p.Value) : 0f;
             foreach (PulsePart part in indicator.Parts.Where(p => p.Value < PulseCatalog.GoodEnough).Take(count))
             {
-                TextRef effect = new(CoachKeys.EffectPart, new GameTextRef(part.Key), Rounding.Whole(part.Value));
+                string key = part.Value <= lowest ? CoachKeys.EffectPart : CoachKeys.EffectPartScore;
+                TextRef effect = new(key, new GameTextRef(part.Key), Rounding.Whole(part.Value));
                 switch (part.Key)
                 {
                     case "nat":
@@ -531,7 +534,7 @@ namespace CityAdvisor.src.Core.City
             int jobs = JobsPerPoint(input.Economy, top);
             if (jobs > 0)
             {
-                effect = new TextRef(CoachKeys.EffectPartJobs, effect.Args[0], effect.Args[1], jobs);
+                effect = new TextRef(effect.Key == CoachKeys.EffectPart ? CoachKeys.EffectPartJobs : CoachKeys.EffectPartScoreJobs, effect.Args[0], effect.Args[1], jobs);
             }
             Add(list, new TextRef(CoachKeys.DoTaxOne, new TextRef(BusinessClassKey(top.Class))), effect,
                 new CoachCost(CoachCostKind.TaxesPerPoint, top.Income / top.Rate));

@@ -3485,6 +3485,14 @@
       "text": "{0} è a {1} su 100: la parte più debole. Ogni punto in meno dà circa {2} posti di lavoro."
     },
     {
+      "key": "cityadvisor.coach.effect.partScore",
+      "text": "{0} è a {1} su 100."
+    },
+    {
+      "key": "cityadvisor.coach.effect.partScoreJobs",
+      "text": "{0} è a {1} su 100. Ogni punto in meno dà circa {2} posti di lavoro."
+    },
+    {
       "key": "cityadvisor.panel.andMore",
       "text": "e altri {0}"
     },

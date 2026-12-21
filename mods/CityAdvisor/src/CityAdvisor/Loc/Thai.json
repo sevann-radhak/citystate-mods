@@ -3485,6 +3485,14 @@
       "text": "{0} อยู่ที่ {1} จาก 100: ส่วนที่อ่อนที่สุด ทุกจุดที่ลดลงให้งานประมาณ {2} ตำแหน่ง"
     },
     {
+      "key": "cityadvisor.coach.effect.partScore",
+      "text": "{0} อยู่ที่ {1} จาก 100"
+    },
+    {
+      "key": "cityadvisor.coach.effect.partScoreJobs",
+      "text": "{0} อยู่ที่ {1} จาก 100 ทุกคะแนนที่ลดลงให้งานประมาณ {2} ตำแหน่ง"
+    },
+    {
       "key": "cityadvisor.panel.andMore",
       "text": "และอีก {0} รายการ"
     },

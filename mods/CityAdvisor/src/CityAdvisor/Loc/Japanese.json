@@ -3485,6 +3485,14 @@
       "text": "{0} は 100 点中 {1}: 最も弱い部分です。1 ポイント下げるごとに雇用が約 {2} 人増えます。"
     },
     {
+      "key": "cityadvisor.coach.effect.partScore",
+      "text": "{0} は 100 点中 {1} です。"
+    },
+    {
+      "key": "cityadvisor.coach.effect.partScoreJobs",
+      "text": "{0} は 100 点中 {1} です。1 点下がるごとに約 {2} 件の雇用になります。"
+    },
+    {
       "key": "cityadvisor.panel.andMore",
       "text": "ほか{0}件"
     },
