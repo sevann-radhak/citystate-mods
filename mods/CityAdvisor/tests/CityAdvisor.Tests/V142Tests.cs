@@ -122,5 +122,33 @@ namespace CityAdvisor.Tests
             Assert.Equal(TransitRules.NoRidersCause, Assert.Single(cards).CauseKey);
             Assert.Null(BusTrips.ByLine(new[] { line }, null, 400f));
         }
+        // ---------- T1: the service chips count the cards of the Problems list ----------
+
+        private static Advice Card(Category c, Severity s, string id = "x") => new() { Id = id + c + s, Category = c, Severity = s };
+
+        [Fact]
+        public void ChipsAddUpToTheServicesBadge()
+        {
+            // The playtest screen: badge 8, chips 5 before (buildings of the worst level only).
+            Advice[] cards =
+            {
+                Card(Category.Energy, Severity.Critical), Card(Category.Transport, Severity.Critical, "a"), Card(Category.Transport, Severity.Warning, "b"),
+                Card(Category.Transport, Severity.Warning, "c"), Card(Category.Transport, Severity.Warning, "d"), Card(Category.Education, Severity.Warning, "e"),
+                Card(Category.Education, Severity.Warning, "f"), Card(Category.Security, Severity.Warning), Card(Category.Waste, Severity.Watch),
+            };
+            int chips = Enum.GetValues(typeof(Category)).Cast<Category>().Select(c => ProblemCounts.Chip(cards, c))
+                .Where(x => x.Level is Severity.Critical or Severity.Warning).Sum(x => x.Count);
+            Assert.Equal(ProblemCounts.Split(cards).Services, chips);
+            Assert.Equal((Severity.Critical, 4), ProblemCounts.Chip(cards, Category.Transport));
+            Assert.Equal((Severity.Watch, 1), ProblemCounts.Chip(cards, Category.Waste));
+            Assert.Equal((Severity.Ok, 0), ProblemCounts.Chip(cards, Category.Water));
+        }
+
+        [Fact]
+        public void CityCardsAreNotInAServiceChip()
+        {
+            Advice city = new() { Id = "x", Category = Category.Energy, Severity = Severity.Critical, AnyCategory = true };
+            Assert.Equal((Severity.Ok, 0), ProblemCounts.Chip(new[] { city }, Category.Energy));
+        }
     }
 }

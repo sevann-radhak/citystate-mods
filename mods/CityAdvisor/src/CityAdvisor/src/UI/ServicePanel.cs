@@ -716,8 +716,9 @@ namespace CityAdvisor.src.UI
             {
                 t.Add((int)c.Category);
                 t.Add(c.Count);
-                t.Add((int)c.Level);
-                t.Add(c.LevelCount);
+                (Severity chipLevel, int chipCount) = ProblemCounts.Chip(host.Advice, c.Category);
+                t.Add((int)chipLevel);
+                t.Add(chipCount);
                 t.Add(c.Usage, 100);
                 t.Add(c.Cost, 1);
                 t.Add(c.HomesAtRisk);
@@ -2539,8 +2540,9 @@ namespace CityAdvisor.src.UI
                     18, 96, 180, 34, 28);
 
                 // Status chip (SPEC v8.3): the worst level and its count. Red critical, amber warning, blue watch, green "OK".
-                Severity level = c.Level;
-                string chipText = level == Severity.Ok ? host.Text.Get(TextKeys.CardOk) : c.LevelCount.ToString(host.Text.Culture);
+                // 1.4.2 T1: the count is the cards of the Problems list, so the chips add up to the "Services" badge.
+                (Severity level, int chipCount) = ProblemCounts.Chip(host.Advice, c.Category);
+                string chipText = level == Severity.Ok ? host.Text.Get(TextKeys.CardOk) : chipCount.ToString(host.Text.Culture);
                 Image badge = Box(r, 200f, 96f, 92f, 32f, Palette.ChipOf(level));
                 TMPro.TextMeshProUGUI badgeText = Text((RectTransform)badge.transform, "<b>" + chipText + "</b>", 0, 0, 92, 32, 26,
                     TMPro.TextAlignmentOptions.Center);
