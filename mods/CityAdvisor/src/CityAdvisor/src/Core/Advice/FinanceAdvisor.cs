@@ -59,7 +59,8 @@ namespace CityAdvisor.src.Core.Advising
             }
 
             // At most one card about the spare cash (1.3.0, C1). Watch level: not a problem.
-            IdleCashAdvice idle = FinanceMath.IdleCash(f);
+            MilestoneGoalView taxGoal = city.State.Overview.Milestones?.Goals?.FirstOrDefault(g => g.LabelKey == FinanceMath.TaxGoalKey);
+            IdleCashAdvice idle = FinanceMath.IdleCash(f, taxGoal);
             if (idle != null)
             {
                 result.Add(IdleCard(f, idle));
@@ -131,11 +132,19 @@ namespace CityAdvisor.src.Core.Advising
             switch (idle.Case)
             {
                 case IdleCase.Debt:
+                    // 1.4.0 C1: with the residential tax goal open, the fix says how many points the monthly gain pays (one model).
                     return Card("idleDebt", Severity.Watch, Impact.Economy, TextKeys.FinanceIdleDebtTitle, TextKeys.FinanceIdleDebtCause,
-                        TextKeys.FinanceIdleDebtFix, new MoneyArg((float)idle.Amount), new MoneyArg((float)f.Balance),
+                        idle.TaxPoints >= 1 ? HealthKeys.Counted(TextKeys.FinanceIdleDebtFixTax, idle.TaxPoints) : TextKeys.FinanceIdleDebtFix,
+                        new MoneyArg((float)idle.Amount), new MoneyArg((float)f.Balance),
                         new MoneyArg((float)f.DebtTotal), new MoneyArg((float)f.DebtInterest), new MoneyArg((float)idle.InflationLoss),
                         idle.Presses, new MoneyArg((float)idle.PerPress), new MoneyArg((float)idle.MonthlyGain),
-                        new MoneyArg((float)idle.KeptCash), new GameTextRef("repay")) with { ConsequenceKey = TextKeys.FinanceIdleDebtConsequence };
+                        new MoneyArg((float)idle.KeptCash), new GameTextRef("repay"), idle.TaxPoints, new MoneyArg((float)idle.TaxPerPoint),
+                        Rounding.Whole(idle.TaxTarget)) with { ConsequenceKey = TextKeys.FinanceIdleDebtConsequence };
+                case IdleCase.Tax:
+                    return Card("idleTax", Severity.Watch, Impact.Economy, TextKeys.FinanceIdleTaxTitle, TextKeys.FinanceIdleTaxCause,
+                        HealthKeys.Counted(TextKeys.FinanceIdleTaxFix, idle.TaxPoints), new MoneyArg((float)f.Balance),
+                        new MoneyArg((float)f.MonthlyCashFlow), Rounding.Whole(idle.TaxRate), Rounding.Whole(idle.TaxTarget), idle.TaxPoints,
+                        new MoneyArg((float)idle.TaxPerPoint), new MoneyArg((float)(f.MonthlyCashFlow + idle.MonthlyGain)));
                 case IdleCase.Fund:
                     return Card("idleFund", Severity.Watch, Impact.Economy, TextKeys.FinanceIdleFundTitle, TextKeys.FinanceIdleFundCause,
                         TextKeys.FinanceIdleFundFix, new MoneyArg((float)idle.Amount), new MoneyArg((float)f.Balance),

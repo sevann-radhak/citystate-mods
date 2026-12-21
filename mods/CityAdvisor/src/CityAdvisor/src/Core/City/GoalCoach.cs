@@ -38,6 +38,12 @@ namespace CityAdvisor.src.Core.City
                 return Array.Empty<CoachStep>();
             }
 
+            if (input.Report?.Overview?.Settling == true)
+            {
+                // 1.4.0 R2: just after a load the nature, environment and land value still come from empty maps.
+                return new[] { Step(CoachKeys.Settling) };
+            }
+
             List<CoachStep> steps;
             switch (goal.LabelKey)
             {

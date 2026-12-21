@@ -770,7 +770,7 @@
     },
     {
       "key": "cityadvisor.plan.title",
-      "text": "Voorstel: {0} op de plek"
+      "text": "Voorstel: {0} bij de plek (op een vrije plaats)"
     },
     {
       "key": "cityadvisor.plan.why",
@@ -2314,7 +2314,7 @@
     },
     {
       "key": "cityadvisor.help.city.flow",
-      "text": "<b>Maandsaldo</b>\nInkomsten min kosten in één maand. Lang negatief betekent meer schuld."
+      "text": "<b>Maandsaldo</b>\nHetzelfde getal als de balk van het spel (tussen haakjes): inkomsten min kosten van een hele maand (belasting min diensten, schuld en inflatie). Het spel werkt het elke maand bij en wanneer je het budget wijzigt. Bouwkosten gaan van de kas af, niet van dit saldo. Lang negatief betekent meer schuld."
     },
     {
       "key": "cityadvisor.help.city.tax",
@@ -2575,6 +2575,10 @@
     {
       "key": "cityadvisor.coach.jobs",
       "text": "Werkloosheid {0}%. Bedrijven willen ruimte voor ongeveer {1} extra banen. Zone kantoren, winkels of industrie."
+    },
+    {
+      "key": "cityadvisor.coach.settling",
+      "text": "De stad is net geladen: het spel werkt zijn kaarten nog bij. Het plan komt over een paar dagen terug."
     },
     {
       "key": "cityadvisor.coach.pop",
@@ -3282,7 +3286,7 @@
     },
     {
       "key": "cityadvisor.coach.cost.props",
-      "text": "Kosten: een klein onderhoud per voorwerp (budgetpost Parken)"
+      "text": "Kosten: bomen zijn gratis; decoratiegebieden hebben klein onderhoud (budgetpost Parken)"
     },
     {
       "key": "cityadvisor.coach.do.cutWaste",
@@ -3685,6 +3689,30 @@
       "text": "Betaal in het venster Begroting {0} schuld terug met \"{9}\". Je maandelijks saldo stijgt ongeveer {7}. Je houdt {8} in kas: minstens 3 maanden aan kosten."
     },
     {
+      "key": "cityadvisor.finance.idleDebt.fixTax",
+      "text": "Betaal in het venster Begroting {0} schuld terug met \"{9}\". Je maandelijks saldo stijgt ongeveer {7}. Je houdt {8} in kas: minstens 3 maanden aan kosten. Met dat extra kun je de woonbelasting nog {10} punten verlagen richting het sterdoel ({12}% of minder, {11}/maand per punt)."
+    },
+    {
+      "key": "cityadvisor.finance.idleDebt.fixTax.one",
+      "text": "Betaal in het venster Begroting {0} schuld terug met \"{9}\". Je maandelijks saldo stijgt ongeveer {7}. Je houdt {8} in kas: minstens 3 maanden aan kosten. Met dat extra kun je de woonbelasting nog {10} punt verlagen richting het sterdoel ({12}% of minder, {11}/maand per punt)."
+    },
+    {
+      "key": "cityadvisor.finance.idleTax.title",
+      "text": "Geld over: verlaag de woonbelasting"
+    },
+    {
+      "key": "cityadvisor.finance.idleTax.cause",
+      "text": "Je hebt {0} in kas, meer dan 3 maanden kosten, en je verdient {1} per maand. De woonbelasting is {2}%. De volgende ster vraagt {3}% of minder."
+    },
+    {
+      "key": "cityadvisor.finance.idleTax.fix",
+      "text": "Verlaag in het Budgetvenster de woonbelasting met {4} punten. Elk punt kost ongeveer {5} per maand. Je saldo blijft positief: ongeveer {6} per maand."
+    },
+    {
+      "key": "cityadvisor.finance.idleTax.fix.one",
+      "text": "Verlaag in het Budgetvenster de woonbelasting met {4} punt. Dat kost ongeveer {5} per maand. Je saldo blijft positief: ongeveer {6} per maand."
+    },
+    {
       "key": "cityadvisor.finance.idleFund.title",
       "text": "Kas over: zet {0} in het staatsfonds"
     },
@@ -3875,6 +3903,22 @@
     {
       "key": "cityadvisor.whatsnew.v132.expand.body",
       "text": "Volle gebouwen: uitbreiden of bouwen, met de echte maandkosten."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v140.plans.title",
+      "text": "Slimmere sterplannen"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v140.plans.body",
+      "text": "Plannen vragen eerst om banen als werk ontbreekt. Geld over verlaagt belasting."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v140.icon.title",
+      "text": "Icoon blijft staan"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v140.icon.body",
+      "text": "De knop houdt zijn hoek als je de resolutie wijzigt."
     },
     {
       "key": "cityadvisor.finance.negative.causeNow",

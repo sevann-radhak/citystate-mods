@@ -770,7 +770,7 @@
     },
     {
       "key": "cityadvisor.plan.title",
-      "text": "Proposta: {0} nel punto"
+      "text": "Proposta: {0} vicino al punto (in uno spazio libero)"
     },
     {
       "key": "cityadvisor.plan.why",
@@ -2314,7 +2314,7 @@
     },
     {
       "key": "cityadvisor.help.city.flow",
-      "text": "<b>Saldo mensile</b>\nEntrate meno uscite di un mese. Negativo a lungo significa più debito."
+      "text": "<b>Saldo mensile</b>\nLa stessa cifra della barra del gioco (tra parentesi): entrate meno uscite di un mese intero (tasse meno servizi, debito e inflazione). Il gioco la aggiorna ogni mese e quando cambi il bilancio. I lavori si pagano con la cassa, non con questo saldo. Negativo a lungo significa più debito."
     },
     {
       "key": "cityadvisor.help.city.tax",
@@ -2575,6 +2575,10 @@
     {
       "key": "cityadvisor.coach.jobs",
       "text": "Disoccupazione {0}%. Le aziende vogliono spazio per circa {1} posti di lavoro in più. Zona uffici, negozi o industria."
+    },
+    {
+      "key": "cityadvisor.coach.settling",
+      "text": "La città è appena stata caricata: il gioco sta ancora aggiornando le mappe. Il piano torna tra pochi giorni."
     },
     {
       "key": "cityadvisor.coach.pop",
@@ -3282,7 +3286,7 @@
     },
     {
       "key": "cityadvisor.coach.cost.props",
-      "text": "Costo: una piccola manutenzione per oggetto (voce di bilancio Parchi)"
+      "text": "Costo: gli alberi sono gratis; le aree decorative hanno una piccola manutenzione (voce di bilancio Parchi)"
     },
     {
       "key": "cityadvisor.coach.do.cutWaste",
@@ -3685,6 +3689,30 @@
       "text": "Nella finestra Bilancio, restituisci {0} di debito con \"{9}\". Il tuo bilancio mensile sale di circa {7}. Ti restano {8} in cassa: almeno 3 mesi di costi."
     },
     {
+      "key": "cityadvisor.finance.idleDebt.fixTax",
+      "text": "Nella finestra Bilancio, restituisci {0} di debito con \"{9}\". Il tuo bilancio mensile sale di circa {7}. Ti restano {8} in cassa: almeno 3 mesi di costi. Con questo extra puoi abbassare le tasse residenziali di altri {10} punti verso l'obiettivo della stella ({12}% o meno, {11}/mese per punto)."
+    },
+    {
+      "key": "cityadvisor.finance.idleDebt.fixTax.one",
+      "text": "Nella finestra Bilancio, restituisci {0} di debito con \"{9}\". Il tuo bilancio mensile sale di circa {7}. Ti restano {8} in cassa: almeno 3 mesi di costi. Con questo extra puoi abbassare le tasse residenziali di {10} punto in più verso l'obiettivo della stella ({12}% o meno, {11}/mese per punto)."
+    },
+    {
+      "key": "cityadvisor.finance.idleTax.title",
+      "text": "Contanti in eccesso: abbassa le tasse residenziali"
+    },
+    {
+      "key": "cityadvisor.finance.idleTax.cause",
+      "text": "Hai {0} in cassa, più di 3 mesi di costi, e guadagni {1} al mese. La tassa residenziale è al {2}%. La prossima stella chiede {3}% o meno."
+    },
+    {
+      "key": "cityadvisor.finance.idleTax.fix",
+      "text": "Nella finestra Bilancio, abbassa le tasse residenziali di {4} punti. Ogni punto costa circa {5} al mese. Il bilancio resta positivo: circa {6} al mese."
+    },
+    {
+      "key": "cityadvisor.finance.idleTax.fix.one",
+      "text": "Nella finestra Bilancio, abbassa le tasse residenziali di {4} punto. Costa circa {5} al mese. Il bilancio resta positivo: circa {6} al mese."
+    },
+    {
       "key": "cityadvisor.finance.idleFund.title",
       "text": "Cassa in eccesso: sposta {0} nel fondo sovrano"
     },
@@ -3875,6 +3903,22 @@
     {
       "key": "cityadvisor.whatsnew.v132.expand.body",
       "text": "Edifici pieni: ampliare o costruire, con il vero costo mensile."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v140.plans.title",
+      "text": "Piani stella più furbi"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v140.plans.body",
+      "text": "I piani chiedono prima lavoro se manca. I contanti in eccesso abbassano le tasse."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v140.icon.title",
+      "text": "L'icona resta ferma"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v140.icon.body",
+      "text": "Il pulsante mantiene il suo angolo quando cambi risoluzione."
     },
     {
       "key": "cityadvisor.finance.negative.causeNow",

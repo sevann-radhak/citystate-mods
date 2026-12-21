@@ -766,7 +766,7 @@
     },
     {
       "key": "cityadvisor.plan.title",
-      "text": "Propuesta: {0} en el pin"
+      "text": "Propuesta: {0} cerca del pin (en un sitio libre)"
     },
     {
       "key": "cityadvisor.plan.why",
@@ -2310,7 +2310,7 @@
     },
     {
       "key": "cityadvisor.help.city.flow",
-      "text": "<b>Balance mensual</b>\nIngresos menos costes de un mes. Negativo durante mucho tiempo significa más deuda."
+      "text": "<b>Balance mensual</b>\nLa misma cifra que la barra del juego (entre paréntesis): ingresos menos costes de un mes entero (impuestos menos servicios, deuda e inflación). El juego la actualiza cada mes y cuando cambias el presupuesto. Las obras se pagan con la caja, no con este balance. Negativo durante mucho tiempo significa más deuda."
     },
     {
       "key": "cityadvisor.help.city.tax",
@@ -2571,6 +2571,10 @@
     {
       "key": "cityadvisor.coach.jobs",
       "text": "Desempleo {0}%. Las empresas piden sitio para unos {1} puestos más. Zonifica oficinas, comercio o industria."
+    },
+    {
+      "key": "cityadvisor.coach.settling",
+      "text": "La ciudad se acaba de cargar: el juego aún actualiza sus mapas. El plan vuelve en unos días."
     },
     {
       "key": "cityadvisor.coach.pop",
@@ -3278,7 +3282,7 @@
     },
     {
       "key": "cityadvisor.coach.cost.props",
-      "text": "Coste: un pequeño mantenimiento por elemento (línea Parques)"
+      "text": "Coste: los árboles son gratis; las áreas de decoración tienen un pequeño mantenimiento (línea Parques)"
     },
     {
       "key": "cityadvisor.coach.do.cutWaste",
@@ -3681,6 +3685,30 @@
       "text": "En la ventana Presupuesto, devuelve {0} de deuda con \"{9}\". Tu balance mensual sube unos {7}. Te quedan {8} en caja: al menos 3 meses de costes."
     },
     {
+      "key": "cityadvisor.finance.idleDebt.fixTax",
+      "text": "En la ventana Presupuesto, devuelve {0} de deuda con \"{9}\". Tu balance mensual sube unos {7}. Te quedan {8} en caja: al menos 3 meses de costes. Con ese extra puedes bajar los impuestos residenciales {10} puntos más hacia la meta de la estrella ({12}% o menos, {11}/mes por punto)."
+    },
+    {
+      "key": "cityadvisor.finance.idleDebt.fixTax.one",
+      "text": "En la ventana Presupuesto, devuelve {0} de deuda con \"{9}\". Tu balance mensual sube unos {7}. Te quedan {8} en caja: al menos 3 meses de costes. Con ese extra puedes bajar los impuestos residenciales {10} punto más hacia la meta de la estrella ({12}% o menos, {11}/mes por punto)."
+    },
+    {
+      "key": "cityadvisor.finance.idleTax.title",
+      "text": "Caja de sobra: baja los impuestos residenciales"
+    },
+    {
+      "key": "cityadvisor.finance.idleTax.cause",
+      "text": "Tienes {0} en caja, más de 3 meses de gastos, y ganas {1} al mes. El impuesto residencial está en {2}%. La siguiente estrella pide {3}% o menos."
+    },
+    {
+      "key": "cityadvisor.finance.idleTax.fix",
+      "text": "En la ventana Presupuesto, baja los impuestos residenciales {4} puntos. Cada punto cuesta unos {5} al mes. Tu balance sigue positivo: unos {6} al mes."
+    },
+    {
+      "key": "cityadvisor.finance.idleTax.fix.one",
+      "text": "En la ventana Presupuesto, baja los impuestos residenciales {4} punto. Cuesta unos {5} al mes. Tu balance sigue positivo: unos {6} al mes."
+    },
+    {
       "key": "cityadvisor.finance.idleFund.title",
       "text": "Caja de sobra: pasa {0} al fondo soberano"
     },
@@ -3871,6 +3899,22 @@
     {
       "key": "cityadvisor.whatsnew.v132.expand.body",
       "text": "Edificios llenos: ampliar o construir, con el coste mensual real."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v140.plans.title",
+      "text": "Planes de estrella más listos"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v140.plans.body",
+      "text": "Los planes piden empleos primero si falta trabajo. La caja de sobra baja impuestos."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v140.icon.title",
+      "text": "El icono no se mueve"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v140.icon.body",
+      "text": "El botón mantiene su esquina al cambiar la resolución."
     },
     {
       "key": "cityadvisor.finance.negative.causeNow",

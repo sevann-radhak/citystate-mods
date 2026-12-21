@@ -770,7 +770,7 @@
     },
     {
       "key": "cityadvisor.plan.title",
-      "text": "Propozycja: {0} w punkcie"
+      "text": "Propozycja: {0} blisko punktu (na wolnym miejscu)"
     },
     {
       "key": "cityadvisor.plan.why",
@@ -2314,7 +2314,7 @@
     },
     {
       "key": "cityadvisor.help.city.flow",
-      "text": "<b>Bilans miesięczny</b>\nPrzychody minus koszty w miesiącu. Długo ujemny oznacza większy dług."
+      "text": "<b>Bilans miesięczny</b>\nTa sama liczba co na pasku gry (w nawiasie): przychody minus koszty za cały miesiąc (podatki minus usługi, dług i inflacja). Gra aktualizuje go co miesiąc i po zmianie budżetu. Budowy płaci się z kasy, nie z tego bilansu. Długo ujemny oznacza większy dług."
     },
     {
       "key": "cityadvisor.help.city.tax",
@@ -2575,6 +2575,10 @@
     {
       "key": "cityadvisor.coach.jobs",
       "text": "Bezrobocie {0}%. Firmy chcą miejsca na około {1} kolejnych miejsc pracy. Wyznacz strefy biur, sklepów lub przemysłu."
+    },
+    {
+      "key": "cityadvisor.coach.settling",
+      "text": "Miasto właśnie się wczytało: gra wciąż aktualizuje swoje mapy. Plan wróci za kilka dni."
     },
     {
       "key": "cityadvisor.coach.pop",
@@ -3282,7 +3286,7 @@
     },
     {
       "key": "cityadvisor.coach.cost.props",
-      "text": "Koszt: niewielkie utrzymanie za przedmiot (pozycja budżetu Parki)"
+      "text": "Koszt: drzewa są darmowe; obszary dekoracji mają niewielkie utrzymanie (pozycja budżetu Parki)"
     },
     {
       "key": "cityadvisor.coach.do.cutWaste",
@@ -3685,6 +3689,30 @@
       "text": "W oknie Budżet spłać {0} długu przyciskiem \"{9}\". Saldo miesięczne wzrośnie o około {7}. Zostanie {8} gotówki: co najmniej 3 miesiące kosztów."
     },
     {
+      "key": "cityadvisor.finance.idleDebt.fixTax",
+      "text": "W oknie Budżet spłać {0} długu przyciskiem \"{9}\". Saldo miesięczne wzrośnie o około {7}. Zostanie {8} gotówki: co najmniej 3 miesiące kosztów. Ta nadwyżka pozwala obniżyć podatki mieszkaniowe o kolejne {10} pkt w stronę celu gwiazdki ({12}% lub mniej, {11}/miesiąc za punkt)."
+    },
+    {
+      "key": "cityadvisor.finance.idleDebt.fixTax.one",
+      "text": "W oknie Budżet spłać {0} długu przyciskiem \"{9}\". Saldo miesięczne wzrośnie o około {7}. Zostanie {8} gotówki: co najmniej 3 miesiące kosztów. Ta nadwyżka pozwala obniżyć podatki mieszkaniowe o kolejny {10} punkt w stronę celu gwiazdki ({12}% lub mniej, {11}/miesiąc za punkt)."
+    },
+    {
+      "key": "cityadvisor.finance.idleTax.title",
+      "text": "Wolna gotówka: obniż podatki mieszkaniowe"
+    },
+    {
+      "key": "cityadvisor.finance.idleTax.cause",
+      "text": "Masz {0} w kasie, ponad 3 miesiące kosztów, i zarabiasz {1} miesięcznie. Podatek mieszkaniowy wynosi {2}%. Następna gwiazdka wymaga {3}% lub mniej."
+    },
+    {
+      "key": "cityadvisor.finance.idleTax.fix",
+      "text": "W oknie Budżet obniż podatki mieszkaniowe o {4} pkt. Każdy punkt kosztuje około {5} miesięcznie. Bilans pozostaje dodatni: około {6} miesięcznie."
+    },
+    {
+      "key": "cityadvisor.finance.idleTax.fix.one",
+      "text": "W oknie Budżet obniż podatki mieszkaniowe o {4} punkt. Kosztuje to około {5} miesięcznie. Bilans pozostaje dodatni: około {6} miesięcznie."
+    },
+    {
       "key": "cityadvisor.finance.idleFund.title",
       "text": "Wolna gotówka: przenieś {0} do funduszu państwowego"
     },
@@ -3875,6 +3903,22 @@
     {
       "key": "cityadvisor.whatsnew.v132.expand.body",
       "text": "Pełne budynki: rozbudowa lub nowy budynek, z prawdziwym kosztem miesięcznym."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v140.plans.title",
+      "text": "Mądrzejsze plany gwiazdek"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v140.plans.body",
+      "text": "Plany najpierw proszą o miejsca pracy, gdy brakuje pracy. Wolna gotówka obniża podatki."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v140.icon.title",
+      "text": "Ikona zostaje na miejscu"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v140.icon.body",
+      "text": "Przycisk trzyma swój róg po zmianie rozdzielczości."
     },
     {
       "key": "cityadvisor.finance.negative.causeNow",

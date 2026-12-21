@@ -45,6 +45,11 @@ namespace CityAdvisor.src.Core.City
                 return Array.Empty<CoachAction>();
             }
 
+            if (input.Report?.Overview?.Settling == true)
+            {
+                return Array.Empty<CoachAction>();   // 1.4.0 R2: no actions from the values of the empty maps after a load
+            }
+
             var list = new List<CoachAction>();
             switch (goal.LabelKey)
             {

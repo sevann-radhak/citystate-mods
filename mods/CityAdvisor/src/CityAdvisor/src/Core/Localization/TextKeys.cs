@@ -540,6 +540,12 @@ namespace CityAdvisor.src.Core.Localization
         public const string FinanceIdleDebtCause = Prefix + "finance.idleDebt.cause";
         public const string FinanceIdleDebtConsequence = Prefix + "finance.idleDebt.consequence";
         public const string FinanceIdleDebtFix = Prefix + "finance.idleDebt.fix";
+        public const string FinanceIdleDebtFixTax = Prefix + "finance.idleDebt.fixTax";
+        public const string FinanceIdleTaxTitle = Prefix + "finance.idleTax.title";
+        public const string FinanceIdleTaxCause = Prefix + "finance.idleTax.cause";
+        public const string FinanceIdleTaxFix = Prefix + "finance.idleTax.fix";
+        public const string FinanceIdleTaxFixOne = FinanceIdleTaxFix + HealthKeys.OneSuffix;
+        public const string FinanceIdleDebtFixTaxOne = FinanceIdleDebtFixTax + HealthKeys.OneSuffix;
         public const string FinanceIdleFundTitle = Prefix + "finance.idleFund.title";
         public const string FinanceIdleFundCause = Prefix + "finance.idleFund.cause";
         public const string FinanceIdleFundConsequence = Prefix + "finance.idleFund.consequence";
@@ -606,6 +612,10 @@ namespace CityAdvisor.src.Core.Localization
         public const string WhatsNewV131RiskBody = Prefix + "whatsnew.v131.risk.body";
         public const string WhatsNewV132ExpandTitle = Prefix + "whatsnew.v132.expand.title";
         public const string WhatsNewV132ExpandBody = Prefix + "whatsnew.v132.expand.body";
+        public const string WhatsNewV140PlansTitle = Prefix + "whatsnew.v140.plans.title";
+        public const string WhatsNewV140PlansBody = Prefix + "whatsnew.v140.plans.body";
+        public const string WhatsNewV140IconTitle = Prefix + "whatsnew.v140.icon.title";
+        public const string WhatsNewV140IconBody = Prefix + "whatsnew.v140.icon.body";
         public const string ConfigTheme = Prefix + "config.theme";
         public const string ConfigThemeLight = Prefix + "config.themeLight";
         public const string ConfigThemeDark = Prefix + "config.themeDark";

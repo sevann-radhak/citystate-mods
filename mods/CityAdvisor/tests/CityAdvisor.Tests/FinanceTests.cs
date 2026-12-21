@@ -493,7 +493,7 @@ namespace CityAdvisor.Tests
             Assert.Equal(Severity.Watch, card.Severity);
             Assert.False(card.IsProblem);
             Assert.Equal(TextKeys.FinanceIdleDebtConsequence, card.ConsequenceKey);
-            Assert.Equal(10, card.Args.Count);   // 1.3.0 audit: the {9} argument is the name of the Budget button
+            Assert.Equal(13, card.Args.Count);   // 1.3.0 audit: {9} is the name of the Budget button; 1.4.0 C1: {10}-{12} the tax goal
         }
 
         [Fact]

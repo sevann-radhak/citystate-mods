@@ -16,6 +16,9 @@ namespace CityAdvisor.src.Core.City
     public sealed record SpendCheck(PaymentCheck Pay, double Monthly, double FlowNow, double FlowAfter, int? MonthsAfter, MoneyRisk Risk,
         bool Provisional = false);
 
+    /// <summary>1.4.0 C1: the residential tax goal of the star (see <see cref="FinanceMath.ResidentialTaxGoal"/>).</summary>
+    public sealed record TaxGoalRoom(float Target, float Rate, double PerPoint, int PointsToGoal);
+
     /// <summary>Pure finance rules of the game, for the City tab and the plan texts.</summary>
     public static class FinanceMath
     {
@@ -53,7 +56,7 @@ namespace CityAdvisor.src.Core.City
         /// step when there is no fund to move. The cushion is 3 months of fixed costs (a choice of the mod).
         /// Cases, first that applies: pay back debt from the spare cash; invest the spare cash in the fund; move the fund to the debt.
         /// </summary>
-        public static IdleCashAdvice IdleCash(FinanceSnapshot f)
+        public static IdleCashAdvice IdleCash(FinanceSnapshot f, MilestoneGoalView taxGoal = null)
         {
             if (f == null || f.IsBankrupt || f.MonthlyCashFlow < 0.0 || f.ManualStep <= 0.0)
             {
@@ -71,10 +74,21 @@ namespace CityAdvisor.src.Core.City
             double inflationLoss = f.Balance * f.InflationRate / 100.0 / 12.0;
             double rate = InterestRate(f);
 
+            TaxGoalRoom room = ResidentialTaxGoal(f, taxGoal);
             if (debt > 0.0 && spare >= f.ManualStep)
             {
                 double amount = Math.Min(Math.Floor(spare / f.ManualStep) * f.ManualStep, debt);
-                return IdleAdvice(IdleCase.Debt, amount, f.ManualStep, f, inflationLoss, amount * (rate + f.DebtRepaymentRate / 100.0));
+                double gain = amount * (rate + f.DebtRepaymentRate / 100.0);
+                return WithTax(IdleAdvice(IdleCase.Debt, amount, f.ManualStep, f, inflationLoss, gain), room, TaxPointsFor(room, gain));
+            }
+
+            // 1.4.0 C1: no debt, the residential tax goal of the star is open and the balance pays some points: lower the tax first.
+            // The fund earns at most 2 % a year; the points move the city to the next star and raise the wealth of the homes.
+            int taxPoints = debt <= 0.0 && spare > 0.0 ? TaxPointsFor(room, f.MonthlyCashFlow) : 0;
+            if (taxPoints >= 1)
+            {
+                return WithTax(new IdleCashAdvice(IdleCase.Tax, 0.0, 0, 0.0, f.Balance, -taxPoints * room.PerPoint, inflationLoss,
+                    rate * 12.0 * 100.0), room, taxPoints);
             }
 
             if (debt <= 0.0 && f.InvestStep > 0.0 && spare >= f.InvestStep && f.Reserves < f.ReserveMax)
@@ -95,6 +109,47 @@ namespace CityAdvisor.src.Core.City
             }
 
             return null;
+        }
+
+        /// <summary>Game key of the star goal "residential taxes at N % or less".</summary>
+        public const string TaxGoalKey = "ms_taxes10";
+
+        /// <summary>
+        /// 1.4.0 C1: the residential tax goal of the star, when it is open: the goal's rate, the highest residential rate above it,
+        /// the income of one point of the residential rates above the goal (income is in proportion to the rate) and the points
+        /// to the goal. Null when the goal is met or unknown, or no residential rate is above it.
+        /// </summary>
+        public static TaxGoalRoom ResidentialTaxGoal(FinanceSnapshot f, MilestoneGoalView goal)
+        {
+            if (f?.Taxes == null || goal == null || goal.Met || goal.LabelKey != TaxGoalKey)
+            {
+                return null;
+            }
+
+            TaxLine[] over = f.Taxes
+                .Where(t => t.Class is TaxClass.LowIncome or TaxClass.MiddleIncome or TaxClass.HighIncome && t.Rate > goal.Target && t.Rate > 0f)
+                .ToArray();
+            double perPoint = over.Sum(t => (double)t.Income / t.Rate);
+            if (over.Length == 0 || perPoint <= 0.0)
+            {
+                return null;
+            }
+
+            float top = over.Max(t => t.Rate);
+            return new TaxGoalRoom(goal.Target, top, perPoint, Math.Max(1, (int)Math.Ceiling(top - goal.Target - 0.001f)));
+        }
+
+        /// <summary>Whole points of residential tax that <paramref name="monthly"/> pays, at most the points to the goal.</summary>
+        public static int TaxPointsFor(TaxGoalRoom room, double monthly)
+        {
+            return room == null || monthly <= 0.0 ? 0 : Math.Min(room.PointsToGoal, (int)Math.Floor(monthly / room.PerPoint));
+        }
+
+        private static IdleCashAdvice WithTax(IdleCashAdvice advice, TaxGoalRoom room, int points)
+        {
+            return room == null || points < 1
+                ? advice
+                : advice with { TaxPoints = points, TaxPerPoint = room.PerPoint, TaxTarget = room.Target, TaxRate = room.Rate };
         }
 
         /// <summary>Months of fixed costs kept as cash (the mod's choice for 1.3.0).</summary>

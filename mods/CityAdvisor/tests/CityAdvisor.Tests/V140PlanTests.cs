@@ -96,5 +96,17 @@ namespace CityAdvisor.Tests
         {
             Assert.Equal(AlertKeys.WorkersFixRoute, WorkerCard(ageMonths: age).FixKey);
         }
+
+        [Fact]
+        public void JustAfterALoadThePlanWaitsForTheMaps()
+        {
+            CoachInputs settled = Inputs(9f, 450f, 72f);
+            var state = new CityState { Overview = new CityOverview { Settling = true } };
+            CoachInputs loading = settled with { Report = new CityAnalyzer(DiagnosisEngine.Default).Analyze(new BuildingSnapshot[0], state) };
+
+            Assert.Equal(CoachKeys.Settling, Assert.Single(GoalCoach.Plan(Pop50k, loading)).Key);
+            Assert.Empty(GoalCoach.Actions(Pop50k, loading));
+            Assert.NotEmpty(GoalCoach.Actions(Pop50k, settled));
+        }
     }
 }

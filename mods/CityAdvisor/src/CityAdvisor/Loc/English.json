@@ -766,7 +766,7 @@
     },
     {
       "key": "cityadvisor.plan.title",
-      "text": "Proposal: {0} at the pin"
+      "text": "Proposal: {0} near the pin (on a free spot)"
     },
     {
       "key": "cityadvisor.plan.why",
@@ -2310,7 +2310,7 @@
     },
     {
       "key": "cityadvisor.help.city.flow",
-      "text": "<b>Monthly balance</b>\nIncome minus costs in one month. Negative for a long time means more debt."
+      "text": "<b>Monthly balance</b>\nThe same figure as the game's bar (in brackets): income minus costs for a whole month (taxes minus services, debt and inflation). The game updates it each month and when you change the budget. Construction costs come out of the cash, not out of this balance. Negative for a long time means more debt."
     },
     {
       "key": "cityadvisor.help.city.tax",
@@ -2571,6 +2571,10 @@
     {
       "key": "cityadvisor.coach.jobs",
       "text": "Unemployment {0}%. Businesses want room for about {1} more jobs. Zone offices, shops or industry."
+    },
+    {
+      "key": "cityadvisor.coach.settling",
+      "text": "The city was just loaded: the game is still updating its maps. The plan comes back in a few days."
     },
     {
       "key": "cityadvisor.coach.pop",
@@ -3278,7 +3282,7 @@
     },
     {
       "key": "cityadvisor.coach.cost.props",
-      "text": "Cost: a small upkeep per item (budget line Parks)"
+      "text": "Cost: trees are free; decoration areas have a small upkeep (budget line Parks)"
     },
     {
       "key": "cityadvisor.coach.do.cutWaste",
@@ -3681,6 +3685,30 @@
       "text": "In the Budget window, pay back {0} of debt with \"{9}\". Your monthly balance goes up about {7}. You keep {8} in cash: at least 3 months of costs."
     },
     {
+      "key": "cityadvisor.finance.idleDebt.fixTax",
+      "text": "In the Budget window, pay back {0} of debt with \"{9}\". Your monthly balance goes up about {7}. You keep {8} in cash: at least 3 months of costs. That extra lets you lower the residential taxes {10} more points toward the star goal ({12}% or less, {11}/month per point)."
+    },
+    {
+      "key": "cityadvisor.finance.idleDebt.fixTax.one",
+      "text": "In the Budget window, pay back {0} of debt with \"{9}\". Your monthly balance goes up about {7}. You keep {8} in cash: at least 3 months of costs. That extra lets you lower the residential taxes {10} more point toward the star goal ({12}% or less, {11}/month per point)."
+    },
+    {
+      "key": "cityadvisor.finance.idleTax.title",
+      "text": "Spare cash: lower the residential taxes"
+    },
+    {
+      "key": "cityadvisor.finance.idleTax.cause",
+      "text": "You have {0} in cash, more than 3 months of costs, and you earn {1} a month. The residential tax is {2}%. The next star asks for {3}% or less."
+    },
+    {
+      "key": "cityadvisor.finance.idleTax.fix",
+      "text": "In the Budget window, lower the residential taxes {4} points. Each point costs about {5} a month. Your balance stays positive: about {6} a month."
+    },
+    {
+      "key": "cityadvisor.finance.idleTax.fix.one",
+      "text": "In the Budget window, lower the residential taxes {4} point. It costs about {5} a month. Your balance stays positive: about {6} a month."
+    },
+    {
       "key": "cityadvisor.finance.idleFund.title",
       "text": "Spare cash: move {0} to the sovereign fund"
     },
@@ -3871,6 +3899,22 @@
     {
       "key": "cityadvisor.whatsnew.v132.expand.body",
       "text": "Full buildings: expand or build, with the real monthly cost."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v140.plans.title",
+      "text": "Smarter star plans"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v140.plans.body",
+      "text": "Plans ask for jobs first when people lack work. Spare cash lowers taxes."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v140.icon.title",
+      "text": "Icon stays put"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v140.icon.body",
+      "text": "The button keeps its corner when you change the resolution."
     },
     {
       "key": "cityadvisor.finance.negative.causeNow",

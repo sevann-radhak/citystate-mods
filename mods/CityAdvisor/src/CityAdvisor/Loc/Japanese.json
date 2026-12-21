@@ -770,7 +770,7 @@
     },
     {
       "key": "cityadvisor.plan.title",
-      "text": "提案: {0}（ピン位置）"
+      "text": "提案: ピン付近の空き地に{0}"
     },
     {
       "key": "cityadvisor.plan.why",
@@ -2314,7 +2314,7 @@
     },
     {
       "key": "cityadvisor.help.city.flow",
-      "text": "<b>月の収支</b>\n1 か月の収入から費用を引いた額。長く赤字だと債務が増えます。"
+      "text": "<b>月の収支</b>\nゲームのバー（かっこ内）と同じ数値です：1か月分の収入から費用を引いた額（税収からサービス、債務、インフレを引く）。ゲームは毎月と予算の変更時に更新します。建設費はこの収支ではなく資金から引かれます。長く赤字だと債務が増えます。"
     },
     {
       "key": "cityadvisor.help.city.tax",
@@ -2575,6 +2575,10 @@
     {
       "key": "cityadvisor.coach.jobs",
       "text": "失業率 {0}%。企業は約{1}件分の仕事を増やす場所を求めています。オフィス、商業、工業のゾーンを作ってください。"
+    },
+    {
+      "key": "cityadvisor.coach.settling",
+      "text": "都市を読み込んだばかりです。ゲームはまだマップを更新中です。数日後に計画が戻ります。"
     },
     {
       "key": "cityadvisor.coach.pop",
@@ -3282,7 +3286,7 @@
     },
     {
       "key": "cityadvisor.coach.cost.props",
-      "text": "費用: 1 個ごとにわずかな維持費 (予算項目 公園)"
+      "text": "費用: 木は無料。装飾エリアにはわずかな維持費 (予算項目 公園)"
     },
     {
       "key": "cityadvisor.coach.do.cutWaste",
@@ -3685,6 +3689,30 @@
       "text": "予算ウィンドウで、\"{9}\"を使って借金を{0}返済します。月次収支は約{7}増えます。手元に{8}残ります。少なくとも3か月分の費用です。"
     },
     {
+      "key": "cityadvisor.finance.idleDebt.fixTax",
+      "text": "予算ウィンドウで、\"{9}\"を使って借金を{0}返済します。月次収支は約{7}増えます。手元に{8}残ります。少なくとも3か月分の費用です。この増加分で、星の目標（{12}%以下、1ポイントあたり月{11}）に向けて住宅税をさらに{10}ポイント下げられます。"
+    },
+    {
+      "key": "cityadvisor.finance.idleDebt.fixTax.one",
+      "text": "予算ウィンドウで、\"{9}\"を使って借金を{0}返済します。月次収支は約{7}増えます。手元に{8}残ります。少なくとも3か月分の費用です。この増加分で、星の目標（{12}%以下、1ポイントあたり月{11}）に向けて住宅税をさらに{10}ポイント下げられます。"
+    },
+    {
+      "key": "cityadvisor.finance.idleTax.title",
+      "text": "余剰資金：住宅税を下げる"
+    },
+    {
+      "key": "cityadvisor.finance.idleTax.cause",
+      "text": "資金は{0}で、3か月分の費用を超えています。毎月{1}の黒字です。住宅税は{2}%です。次の星は{3}%以下を求めています。"
+    },
+    {
+      "key": "cityadvisor.finance.idleTax.fix",
+      "text": "予算画面で住宅税を{4}ポイント下げてください。1ポイントあたり月約{5}です。収支はプラスのままです：月約{6}。"
+    },
+    {
+      "key": "cityadvisor.finance.idleTax.fix.one",
+      "text": "予算画面で住宅税を{4}ポイント下げてください。月約{5}です。収支はプラスのままです：月約{6}。"
+    },
+    {
       "key": "cityadvisor.finance.idleFund.title",
       "text": "余剰現金：{0}をソブリンファンドへ"
     },
@@ -3875,6 +3903,22 @@
     {
       "key": "cityadvisor.whatsnew.v132.expand.body",
       "text": "満員の建物：拡張か新築かを、実際の月額コストとともに表示。"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v140.plans.title",
+      "text": "賢くなった星の計画"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v140.plans.body",
+      "text": "仕事が足りないとき、計画はまず雇用を求めます。余剰資金で税を下げます。"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v140.icon.title",
+      "text": "アイコンが動かない"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v140.icon.body",
+      "text": "解像度を変えてもボタンは同じ角に残ります。"
     },
     {
       "key": "cityadvisor.finance.negative.causeNow",
