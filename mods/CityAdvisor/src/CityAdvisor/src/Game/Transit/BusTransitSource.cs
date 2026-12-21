@@ -205,6 +205,12 @@ namespace CityAdvisor.src.Game.Transit
 
                 foreach (TransitStopData stop in road.transitStops)
                 {
+                    // 1.4.2 T3: only bus stops. A train or tram stop (other transitType) belongs to the source of its own mode.
+                    if (stop.transitType != (int)TransitMode.Bus)
+                    {
+                        continue;
+                    }
+
                     MapPoint? at = StopPosition(road, stop);
                     if (!at.HasValue)
                     {

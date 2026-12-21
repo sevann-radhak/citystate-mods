@@ -166,5 +166,14 @@ namespace CityAdvisor.Tests
             Assert.Equal(CoachKeys.EffectPartScore, actions.Single(a => a.Do.Key == CoachKeys.DoShops).Effect.Key);
             Assert.Equal(CoachKeys.EffectPart, actions.Single(a => a.Do.Key == CoachKeys.DoNature).Effect.Key);
         }
+        // ---------- T3: transit modes follow the game's TransitTool.Transit ----------
+
+        [Fact]
+        public void TransitModesHaveTheGameNumbers()
+        {
+            Assert.Equal(0, (int)TransitMode.Bus);
+            Assert.Equal(1, (int)TransitMode.Train);
+            Assert.Equal(2, (int)TransitMode.Tram);
+        }
     }
 }

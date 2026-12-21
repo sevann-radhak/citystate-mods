@@ -1,11 +1,14 @@
 namespace CityAdvisor.src.Core.Transit
 {
     /// <summary>
-    /// A kind of public transit. The game has buses only. Later modes get their own source and settings:
-    /// Tram, Train, Metro, Air, Ferry.
+    /// A kind of public transit. The values are the game's TransitTool.Transit (Bus, Train, Tram), the same number the game
+    /// writes in TransitStopData.transitType. The game runs buses only today. A new mode is one more ITransitSource that reads
+    /// the stops of its own type; the rules, the cards and the map work per line, so they need only its texts and its numbers.
     /// </summary>
     public enum TransitMode
     {
         Bus = 0,
+        Train = 1,
+        Tram = 2,
     }
 }
