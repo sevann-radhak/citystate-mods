@@ -30,6 +30,9 @@ namespace CityAdvisor.src.Game
 
         public IReadOnlyList<TransitLine> TransitLines { get; init; }
 
+        /// <summary>1.5.0 P5: the game's lane graph (a copy, see LaneGraphReader). Null when not read.</summary>
+        public LaneGraph Lanes { get; init; }
+
         public IReadOnlyList<RoadSnapshot> Roads { get; init; }
 
         public int CongestionPasses { get; init; }
@@ -79,6 +82,8 @@ namespace CityAdvisor.src.Game
 
         private readonly GameReader reader;
         private readonly Func<IReadOnlyList<TransitLine>> readTransit;
+        private readonly Func<IReadOnlyList<TransitLine>, LaneGraph> readLanes;   // 1.5.0 P5: null when the graph is not read
+        private LaneGraph lanes;
         private readonly Func<IReadOnlyList<RoadSnapshot>> readRoads;
         private readonly Stopwatch clock = new();
         private readonly HashSet<int> removed = new();
@@ -104,10 +109,12 @@ namespace CityAdvisor.src.Game
 
         private ScanResult result;
 
-        public ScanJob(GameReader reader, Func<IReadOnlyList<TransitLine>> readTransit, Func<IReadOnlyList<RoadSnapshot>> readRoads)
+        public ScanJob(GameReader reader, Func<IReadOnlyList<TransitLine>> readTransit, Func<IReadOnlyList<RoadSnapshot>> readRoads,
+            Func<IReadOnlyList<TransitLine>, LaneGraph> readLanes = null)
         {
             this.reader = reader;
             this.readTransit = readTransit;
+            this.readLanes = readLanes;
             this.readRoads = readRoads;
         }
 
@@ -267,6 +274,7 @@ namespace CityAdvisor.src.Game
                     break;
                 case 3:
                     lines = readTransit();
+                    lanes = readLanes?.Invoke(lines);
                     break;
                 default:
                     ReadRoadData();
@@ -318,6 +326,7 @@ namespace CityAdvisor.src.Game
                 Flows = sweep.Flows,
                 Services = services,
                 TransitLines = lines ?? Array.Empty<TransitLine>(),
+                Lanes = lanes,
                 Roads = roads ?? Array.Empty<RoadSnapshot>(),
                 CongestionPasses = passes,
                 ReachMeters = reach,

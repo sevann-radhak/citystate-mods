@@ -159,6 +159,9 @@ namespace CityAdvisor.src.UI
         /// <summary>#FB8C00: a jam that is information.</summary>
         public static readonly Color JamInfoColour = new(0.9843f, 0.5490f, 0f, 1f);
 
+        /// <summary>1.5.0 P5: the new way of a detour (green), the old way is <see cref="JamWarningColour"/> (red).</summary>
+        public static readonly Color JamOkColour = new(0.1804f, 0.6196f, 0.3098f, 1f);
+
         /// <summary>Almost black edge of the jam bands.</summary>
         public static readonly Color JamEdgeColour = new(0.0784f, 0.0314f, 0.1020f, 1f);
 
@@ -207,7 +210,7 @@ namespace CityAdvisor.src.UI
             }
             for (int i = 0; i < roads.Count; i++)
             {
-                b.Polyline(roads[i].Points, JamWidth * zoom, roads[i].Severity == Severity.Warning ? JamWarningColour : JamInfoColour, JamLift + 0.1f);
+                b.Polyline(roads[i].Points, JamWidth * zoom, roads[i].Severity == Severity.Warning ? JamWarningColour : roads[i].Severity == Severity.Ok ? JamOkColour : JamInfoColour, JamLift + 0.1f);
             }
             jams.Set(b);
         }

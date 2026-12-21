@@ -228,7 +228,36 @@ namespace CityAdvisor.src.Core.City
             return (taxes, payment, interest, inflation, f.MonthlyCashFlow - (taxes + payment + interest + inflation));
         }
 
+        /// <summary>
+        /// Game rule (Economy.SectorInvestment, 1.5.0 P2): the investment of a business sector at a tax rate, 0 to 1.
+        /// Each point above 2 % takes 1/160 of it.
+        /// </summary>
+        public static double SectorInvestment(double rate) => Math.Max(0.0, Math.Min(1.0, 1.0 - ((rate - 2.0) / 160.0)));
+
+        /// <summary>Investment that one more point of a business tax takes from its sector (1/160 of it, while the sector is not at 0 or 1).</summary>
+        public static double SectorInvestmentDrop(double rate) => SectorInvestment(rate) - SectorInvestment(rate + 1.0);
+
+        /// <summary>
+        /// Monthly income of the sovereign fund (Budget: reserveEarnings = reserves Ã— min(inflation, 2) / 100 / 12), 1.5.0 P2.
+        /// </summary>
+        public static double FundMonthlyGain(double reserves, double inflation) => reserves * Math.Min(inflation, 2.0) / 100.0 / 12.0;
+
+        /// <summary>
+        /// Points that the fund takes off the inflation (Budget: reserveInflationEffect = min(1, (reserves âˆ’ debt) / (6 Ã— tax revenue))).
+        /// Zero while the reserves do not pass the debt. At most 1 point.
+        /// </summary>
+        public static double ReserveInflationEffect(double reserves, double debt, double taxRevenue)
+        {
+            if (reserves <= debt || taxRevenue <= 0.0)
+            {
+                return 0.0;
+            }
+
+            return Math.Min(1.0, (reserves - debt) / (6.0 * taxRevenue));
+        }
+
         /// <summary>Income of one point of the rate of a tax class (income is in proportion to the rate). Zero when the rate is zero.</summary>
+
         public static double TaxPerPoint(FinanceSnapshot f, TaxClass c)
         {
             TaxLine line = f?.Taxes.FirstOrDefault(t => t.Class == c);

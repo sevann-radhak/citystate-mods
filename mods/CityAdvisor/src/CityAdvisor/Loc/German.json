@@ -1190,7 +1190,63 @@
     },
     {
       "key": "cityadvisor.busadvice.slow.fix",
-      "text": "Lege die Linie auf freie Straßen oder mit Busspur. Eine schnellere Linie bedeutet weniger Warten."
+      "text": "Lege Busspuren auf die Straßen des Korridors, oder verlege die Linie auf Straßen mit freiem Verkehr."
+    },
+    {
+      "key": "cityadvisor.busadvice.corridor.title",
+      "text": "Busspur-Korridor (Straßen: {0})"
+    },
+    {
+      "key": "cityadvisor.busadvice.corridor.cause",
+      "text": "Busspuren auf diesen {0} Straßen ({1} m, davon {2} von mehreren Linien genutzt) bringen jede Linie auf:\n{3}"
+    },
+    {
+      "key": "cityadvisor.busadvice.corridor.item",
+      "text": "Linie {0}: von {1}% auf {2}%"
+    },
+    {
+      "key": "cityadvisor.busadvice.corridor.note",
+      "text": "Auf einer Busspur steckt der Bus nie im Stau. Eine Straße mit Busspur ist breiter: Gebäude daneben müssen eventuell weichen."
+    },
+    {
+      "key": "cityadvisor.busadvice.corridor.fix",
+      "text": "Baue diese Straßen als Straßen mit Busspur neu (Show the streets). Beginne mit den Straßen, die mehrere Linien teilen."
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.title",
+      "text": "Linie {0} kann die Busspur nicht nutzen"
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.causeExit",
+      "text": "Auf {1} m Straßen mit Busspur fährt Linie {0} auf den Autospuren und verliert {2} s pro Fahrt. Am Ende der Straße biegt sie in eine Straße ab, zu der die Busspur nicht führt (orange)."
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.causeEntry",
+      "text": "Auf {1} m Straßen mit Busspur fährt Linie {0} auf den Autospuren und verliert {2} s pro Fahrt. Sie kommt aus einer Straße, deren Spuren nicht in die Busspur führen."
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.causeOther",
+      "text": "Auf {1} m Straßen mit Busspur fährt Linie {0} auf den Autospuren und verliert {2} s pro Fahrt."
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.fix",
+      "text": "Verlege eine Haltestelle, damit die Linie geradeaus fährt, wohin die Busspur führt, oder gib auch der nächsten Straße (orange) eine Busspur."
+    },
+    {
+      "key": "cityadvisor.busadvice.detour.title",
+      "text": "Linie {0}: eine Umleitung zwischen Haltestelle {1} und Haltestelle {2}"
+    },
+    {
+      "key": "cityadvisor.busadvice.detour.cause",
+      "text": "Fügen Sie eine Haltestelle in der grün markierten Straße mit {3} m hinzu: Die Linie würde diesen Weg nehmen und spart etwa {4} s pro Fahrt ({5}% dieses Abschnitts). Der verstopfte Abschnitt ist rot markiert."
+    },
+    {
+      "key": "cityadvisor.busadvice.detour.note",
+      "text": "Der Bus im Spiel nimmt die kürzeste Straße zwischen zwei Haltestellen, nicht die schnellste. Eine neue Haltestelle ändert diese Wahl; die Ersparnis ist eine Schätzung mit dem aktuellen Verkehr."
+    },
+    {
+      "key": "cityadvisor.busadvice.detour.fix",
+      "text": "Fügen Sie eine Haltestelle an der grünen Straße hinzu oder verlegen Sie eine Haltestelle dieser Linie dorthin (Umleitung anzeigen). Prüfen Sie die Linie nach einigen Tagen erneut."
     },
     {
       "key": "cityadvisor.busadvice.coverage.title",
@@ -3977,6 +4033,22 @@
       "text": "Jede Dienstkachel zählt die Karten in ihrer Liste."
     },
     {
+      "key": "cityadvisor.whatsnew.v150.bus.title",
+      "text": "Langsame Linien"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v150.bus.body",
+      "text": "Sieh die Straßen, die jede Linie bremsen."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v150.class.title",
+      "text": "Plan für die Mittelschicht"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v150.class.body",
+      "text": "Sieh, wohin die Stadt geht. Senke zuerst Steuern, die niemand zahlt."
+    },
+    {
       "key": "cityadvisor.finance.negative.causeNow",
       "text": "Kasse für weniger als einen Monat, mit dem automatischen Kredit."
     },
@@ -4563,6 +4635,70 @@
     {
       "key": "cityadvisor.finance.negative.fixEmpty",
       "text": "Noch keine Einwohner zahlen Steuern. Weise zuerst Wohnungen und Gewerbe aus."
+    },
+    {
+      "key": "cityadvisor.coach.class.protectMiddle",
+      "text": "Schütze zuerst die Wohnungen mit mittlerem Einkommen: Sie drohen verlassen zu werden."
+    },
+    {
+      "key": "cityadvisor.coach.class.heading",
+      "text": "Wohin sich die Stadt entwickelt: {0}%"
+    },
+    {
+      "key": "cityadvisor.coach.class.allSteps",
+      "text": "Mit allen Schritten steuert die Stadt auf etwa {0}% zu (Ziel {1}%)."
+    },
+    {
+      "key": "cityadvisor.coach.class.allStepsShort",
+      "text": "Mit allen Schritten steuert die Stadt auf etwa {0}% zu (Ziel {1}%). Es fehlen noch {2} Punkte."
+    },
+    {
+      "key": "cityadvisor.coach.effect.wealthGoal",
+      "text": "Bis zu +{0} Wohlstand je Wohnung: +{1} Punkte des Ziels."
+    },
+    {
+      "key": "cityadvisor.coach.effect.wealthGoal.one",
+      "text": "Bis zu +{0} Wohlstand je Wohnung: +{1} Punkt des Ziels."
+    },
+    {
+      "key": "cityadvisor.coach.effect.wealthGoalLess",
+      "text": "Bis zu +{0} Wohlstand je Wohnung: weniger als 1 Punkt des Ziels."
+    },
+    {
+      "key": "cityadvisor.coach.do.taxClassFree",
+      "text": "Senke die Steuer von {0} auf {1}%. Niemand zahlt sie, also kostet es nichts."
+    },
+    {
+      "key": "cityadvisor.coach.do.taxClassTo",
+      "text": "Senke die Steuer von {0} auf {1}%."
+    },
+    {
+      "key": "cityadvisor.coach.do.fundingTax",
+      "text": "Erhöhe die Steuer von {0} um 1 Punkt, um es zu finanzieren."
+    },
+    {
+      "key": "cityadvisor.coach.effect.fundingGain",
+      "text": "Bringt etwa {0} im Monat. Seine Investition sinkt um {1}%."
+    },
+    {
+      "key": "cityadvisor.finance.idleFund.gain",
+      "text": "Mit {0} im Fonds bringt er etwa {1} im Monat ({2}% im Jahr). Mit mehr Reserven als Schulden senkt er die Inflation um bis zu 1 Punkt."
+    },
+    {
+      "key": "cityadvisor.busadvice.slow.lossNote",
+      "text": "Die langsamste Straße ({3} m, {4} Fahrspuren) kostet {5}% der Zeit der Linie. Die markierten Straßen zusammen: {6}%. Busspur jetzt: {7} von {8} m."
+    },
+    {
+      "key": "cityadvisor.action.showLossStreet",
+      "text": "Straße zeigen"
+    },
+    {
+      "key": "cityadvisor.action.showCorridorStreets",
+      "text": "Straßen zeigen"
+    },
+    {
+      "key": "cityadvisor.action.showDetour",
+      "text": "Umleitung anzeigen"
     }
   ]
 }

@@ -30,12 +30,16 @@ namespace CityAdvisor.src.UI
             public TMPro.TextMeshProUGUI Name, ChipText;
             public BuildingSnapshot Building;
             public Color StatusColor;
+            public int LabelRank;   // 1.5.0 P4: 0 critical, 1 warning, 2 watch, 3 the rest (LabelLayout.Rank)
             public bool Pulsing;
             public TMPro.TextMeshProUGUI Level;
             public string TipText;
         }
 
         private readonly List<Marker> pool = new();
+
+        /// <summary>1.5.0 P4: the labels in view this frame, with their rank, depth and rectangle; placed by <see cref="PlaceLabels"/>.</summary>
+        private readonly List<(GameObject Label, int Rank, float Depth, LabelBox Box)> labelCandidates = new();
         private GameObject host;
         private RectTransform canvasRect;
 
@@ -695,6 +699,7 @@ namespace CityAdvisor.src.UI
             bool mouseIn = ToCanvas(Input.mousePosition, out Vector2 mouse);
             Marker over = null;
             float overDistance = float.MaxValue;
+            labelCandidates.Clear();
             for (int i = 0; i < activeCount; i++)
             {
                 Marker m = pool[i];
@@ -741,10 +746,18 @@ namespace CityAdvisor.src.UI
                     }
                 }
 
-                bool labels = showLabels && screen.z < LabelMaxDistance;
-                if (m.Label.activeSelf != labels)
+                // 1.5.0 P4: the label is a candidate for a place (PlaceLabels decides); a label out of range or with the labels off is hidden.
+                if (showLabels && screen.z < LabelMaxDistance)
                 {
-                    m.Label.SetActive(labels);
+                    RectTransform labelRect = (RectTransform)m.Label.transform;
+                    Vector2 centre = local + (labelRect.anchoredPosition * scale);
+                    Vector2 size = labelRect.sizeDelta * scale;
+                    labelCandidates.Add((m.Label, m.LabelRank, screen.z,
+                        new LabelBox(centre.x - (size.x / 2f), centre.y - (size.y / 2f), size.x, size.y)));
+                }
+                else if (m.Label.activeSelf)
+                {
+                    m.Label.SetActive(false);
                 }
 
                 if (m.Pulsing)
@@ -754,7 +767,31 @@ namespace CityAdvisor.src.UI
                     m.Pulse.color = new Color(c.r, c.g, c.b, 1f - phase);
                 }
             }
+            PlaceLabels();
             UpdateBuildingTip(over, rect);
+        }
+
+        /// <summary>
+        /// 1.5.0 P4: the labels by priority (critical, warning, watch, the rest; then the nearest to the camera). A label whose
+        /// rectangle overlaps one already shown is hidden. The icons always stay (<see cref="LabelLayout"/>).
+        /// </summary>
+        private void PlaceLabels()
+        {
+            var items = new List<(int Rank, float Depth, LabelBox Box)>(labelCandidates.Count);
+            foreach (var candidate in labelCandidates)
+            {
+                items.Add((candidate.Rank, candidate.Depth, candidate.Box));
+            }
+
+            bool[] shown = LabelLayout.Place(items);
+            for (int i = 0; i < labelCandidates.Count; i++)
+            {
+                GameObject label = labelCandidates[i].Label;
+                if (label.activeSelf != shown[i])
+                {
+                    label.SetActive(shown[i]);
+                }
+            }
         }
 
         private void CreateSuggestion()
@@ -787,7 +824,9 @@ namespace CityAdvisor.src.UI
             BuildingSnapshot b = report.Snapshot;
             m.Building = b;
             m.StatusColor = StatusColorOf(report, FleetLevel);
+            m.LabelRank = LabelLayout.Rank(report.Diagnosis.Severity);
             m.Ring.color = m.StatusColor;
+
             // The game's own picture of the building when it has one (white, as drawn); else the category glyph (dark).
             // The game's category icon first (cross, cap, shield...). The building's own picture only when there is none.
             Sprite category = iconOf != null ? iconOf(b.Category) : null;

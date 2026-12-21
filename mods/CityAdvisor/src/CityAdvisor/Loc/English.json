@@ -1186,7 +1186,63 @@
     },
     {
       "key": "cityadvisor.busadvice.slow.fix",
-      "text": "Move the line to streets with free traffic or a bus lane. A faster line means less waiting."
+      "text": "Put bus lanes on the streets of the corridor card, or move the line to streets with free traffic."
+    },
+    {
+      "key": "cityadvisor.busadvice.corridor.title",
+      "text": "Bus lane corridor (streets: {0})"
+    },
+    {
+      "key": "cityadvisor.busadvice.corridor.cause",
+      "text": "Bus lanes on these {0} streets ({1} m, {2} shared by several lines) would take each line to:\n{3}"
+    },
+    {
+      "key": "cityadvisor.busadvice.corridor.item",
+      "text": "Line {0}: from {1}% to {2}%"
+    },
+    {
+      "key": "cityadvisor.busadvice.corridor.note",
+      "text": "On a bus lane, buses never wait in traffic. A bus lane road is wider: buildings beside it may need to go."
+    },
+    {
+      "key": "cityadvisor.busadvice.corridor.fix",
+      "text": "Rebuild these streets as roads with a bus lane (Show the streets). Start with the streets that several lines share."
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.title",
+      "text": "Line {0} cannot use the bus lane"
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.causeExit",
+      "text": "On {1} m of streets with a bus lane, line {0} drives in the car lanes and loses {2} s per trip. At the end of the street it turns into a street the bus lane does not lead to (orange)."
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.causeEntry",
+      "text": "On {1} m of streets with a bus lane, line {0} drives in the car lanes and loses {2} s per trip. It comes from a street whose lanes do not lead into the bus lane."
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.causeOther",
+      "text": "On {1} m of streets with a bus lane, line {0} drives in the car lanes and loses {2} s per trip."
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.fix",
+      "text": "Move a stop so the line goes straight on where the bus lane leads, or give the next street (orange) a bus lane too."
+    },
+    {
+      "key": "cityadvisor.busadvice.detour.title",
+      "text": "Line {0}: a detour between stop {1} and stop {2}"
+    },
+    {
+      "key": "cityadvisor.busadvice.detour.cause",
+      "text": "Add a stop on the street of {3} m marked in green: the line would take this way and save about {4} s per trip ({5}% of this part). The jammed part is marked in red."
+    },
+    {
+      "key": "cityadvisor.busadvice.detour.note",
+      "text": "The game's bus takes the shortest street between two stops, not the fastest one. A new stop changes that choice; the saving is an estimate from the current traffic."
+    },
+    {
+      "key": "cityadvisor.busadvice.detour.fix",
+      "text": "Add a stop on the green street, or move a stop of this line onto it (Show the detour). Check the line again after a few days."
     },
     {
       "key": "cityadvisor.busadvice.coverage.title",
@@ -3973,6 +4029,22 @@
       "text": "Each service tile counts the cards in its list."
     },
     {
+      "key": "cityadvisor.whatsnew.v150.bus.title",
+      "text": "Slow lines"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v150.bus.body",
+      "text": "See the streets that slow each line."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v150.class.title",
+      "text": "Middle class plan"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v150.class.body",
+      "text": "See where the city is heading. Cut unpaid taxes first."
+    },
+    {
       "key": "cityadvisor.finance.negative.causeNow",
       "text": "Cash for less than a month, with the automatic loan."
     },
@@ -4559,6 +4631,70 @@
     {
       "key": "cityadvisor.finance.negative.fixEmpty",
       "text": "No residents pay taxes yet. Zone homes and businesses first."
+    },
+    {
+      "key": "cityadvisor.coach.class.protectMiddle",
+      "text": "Protect the middle-income homes first: they are at risk of abandonment."
+    },
+    {
+      "key": "cityadvisor.coach.class.heading",
+      "text": "Where the city is heading: {0}%"
+    },
+    {
+      "key": "cityadvisor.coach.class.allSteps",
+      "text": "With all steps, the city heads to about {0}% (goal {1}%)."
+    },
+    {
+      "key": "cityadvisor.coach.class.allStepsShort",
+      "text": "With all steps, the city heads to about {0}% (goal {1}%). {2} points are still missing."
+    },
+    {
+      "key": "cityadvisor.coach.effect.wealthGoal",
+      "text": "Up to +{0} wealth per home: +{1} points of the goal."
+    },
+    {
+      "key": "cityadvisor.coach.effect.wealthGoal.one",
+      "text": "Up to +{0} wealth per home: +{1} point of the goal."
+    },
+    {
+      "key": "cityadvisor.coach.effect.wealthGoalLess",
+      "text": "Up to +{0} wealth per home: less than 1 point of the goal."
+    },
+    {
+      "key": "cityadvisor.coach.do.taxClassFree",
+      "text": "Lower the tax of {0} to {1}%. Nobody pays it, so it costs nothing."
+    },
+    {
+      "key": "cityadvisor.coach.do.taxClassTo",
+      "text": "Lower the tax of {0} to {1}%."
+    },
+    {
+      "key": "cityadvisor.coach.do.fundingTax",
+      "text": "Raise the tax of {0} by 1 point to pay for it."
+    },
+    {
+      "key": "cityadvisor.coach.effect.fundingGain",
+      "text": "Gives about {0} a month. Its investment falls {1}%."
+    },
+    {
+      "key": "cityadvisor.finance.idleFund.gain",
+      "text": "With {0} in the fund it earns about {1} a month ({2}% a year). With more reserves than debt, it lowers inflation by up to 1 point."
+    },
+    {
+      "key": "cityadvisor.busadvice.slow.lossNote",
+      "text": "The slowest street ({3} m, {4} car lanes) takes {5}% of the line's time. The marked streets together: {6}%. Bus lane now: {7} of {8} m."
+    },
+    {
+      "key": "cityadvisor.action.showLossStreet",
+      "text": "Show the street"
+    },
+    {
+      "key": "cityadvisor.action.showCorridorStreets",
+      "text": "Show the streets"
+    },
+    {
+      "key": "cityadvisor.action.showDetour",
+      "text": "Show the detour"
     }
   ]
 }

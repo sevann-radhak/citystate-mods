@@ -41,13 +41,17 @@ namespace CityAdvisor.src.Core.Planning
     {
         public const float TargetUsage = 0.95f;
 
-        /// <summary>The open buildings of the service that are full (usage 100 % or more) and cannot expand.</summary>
-        public static IReadOnlyList<BuildingReport> FullAtMax(CapacityBalance balance)
+        /// <summary>
+        /// The open buildings of the service that cannot expand and have reached <paramref name="minUsage"/> of their
+        /// capacity: full (1, the default) or nearly full (Thresholds.NearlyFull, 1.5.0 P5).
+        /// </summary>
+        public static IReadOnlyList<BuildingReport> FullAtMax(CapacityBalance balance, float minUsage = 1f)
         {
             List<BuildingReport> result = new();
             foreach (BuildingReport b in balance.Open)
             {
-                if (b.Snapshot.Capacity > 0f && b.Snapshot.Users >= b.Snapshot.Capacity && !b.Snapshot.CanExpand)
+                if (b.Snapshot.Capacity > 0f && b.Snapshot.Users >= b.Snapshot.Capacity * minUsage && !b.Snapshot.CanExpand)
+
                 {
                     result.Add(b);
                 }

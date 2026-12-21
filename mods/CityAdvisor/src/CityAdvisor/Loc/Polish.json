@@ -1190,7 +1190,63 @@
     },
     {
       "key": "cityadvisor.busadvice.slow.fix",
-      "text": "Przenieś linię na wolne ulice lub z buspasem. Szybsza linia to krótsze czekanie."
+      "text": "Zrób buspasy na ulicach korytarza albo przenieś linię na ulice z wolnym ruchem."
+    },
+    {
+      "key": "cityadvisor.busadvice.corridor.title",
+      "text": "Korytarz buspasów (ulice: {0})"
+    },
+    {
+      "key": "cityadvisor.busadvice.corridor.cause",
+      "text": "Buspasy na tych {0} ulicach ({1} m, {2} wspólnych dla kilku linii) podniosłyby każdą linię do:\n{3}"
+    },
+    {
+      "key": "cityadvisor.busadvice.corridor.item",
+      "text": "Linia {0}: z {1}% do {2}%"
+    },
+    {
+      "key": "cityadvisor.busadvice.corridor.note",
+      "text": "Na buspasie autobusy nigdy nie stoją w korku. Ulica z buspasem jest szersza: budynki przy niej mogą trzeba będzie usunąć."
+    },
+    {
+      "key": "cityadvisor.busadvice.corridor.fix",
+      "text": "Przebuduj te ulice na drogi z buspasem (Show the streets). Zacznij od ulic, którymi jeździ kilka linii."
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.title",
+      "text": "Linia {0} nie może użyć buspasa"
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.causeExit",
+      "text": "Na {1} m ulic z buspasem linia {0} jedzie pasami dla aut i traci {2} s na kurs. Na końcu ulicy skręca w ulicę, do której buspas nie prowadzi (pomarańczowa)."
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.causeEntry",
+      "text": "Na {1} m ulic z buspasem linia {0} jedzie pasami dla aut i traci {2} s na kurs. Wjeżdża z ulicy, której pasy nie prowadzą na buspas."
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.causeOther",
+      "text": "Na {1} m ulic z buspasem linia {0} jedzie pasami dla aut i traci {2} s na kurs."
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.fix",
+      "text": "Przenieś przystanek, aby linia jechała prosto tam, dokąd prowadzi buspas, albo daj buspas także następnej ulicy (pomarańczowej)."
+    },
+    {
+      "key": "cityadvisor.busadvice.detour.title",
+      "text": "Linia {0}: objazd między przystankiem {1} a przystankiem {2}"
+    },
+    {
+      "key": "cityadvisor.busadvice.detour.cause",
+      "text": "Dodaj przystanek na ulicy o długości {3} m oznaczonej na zielono: linia jechałaby tą drogą i oszczędziła około {4} s na kurs ({5}% tego odcinka). Zakorkowany odcinek jest oznaczony na czerwono."
+    },
+    {
+      "key": "cityadvisor.busadvice.detour.note",
+      "text": "Autobus w grze wybiera najkrótszą ulicę między dwoma przystankami, a nie najszybszą. Nowy przystanek zmienia ten wybór; oszczędność to szacunek przy obecnym ruchu."
+    },
+    {
+      "key": "cityadvisor.busadvice.detour.fix",
+      "text": "Dodaj przystanek na zielonej ulicy albo przenieś tam przystanek tej linii (Pokaż objazd). Sprawdź linię ponownie po kilku dniach."
     },
     {
       "key": "cityadvisor.busadvice.coverage.title",
@@ -3977,6 +4033,22 @@
       "text": "Każdy kafelek usługi liczy karty ze swojej listy."
     },
     {
+      "key": "cityadvisor.whatsnew.v150.bus.title",
+      "text": "Wolne linie"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v150.bus.body",
+      "text": "Zobacz ulice, które spowalniają każdą linię."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v150.class.title",
+      "text": "Plan dla klasy średniej"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v150.class.body",
+      "text": "Zobacz, dokąd zmierza miasto. Najpierw obniż podatki, których nikt nie płaci."
+    },
+    {
       "key": "cityadvisor.finance.negative.causeNow",
       "text": "Gotówki na mniej niż miesiąc, wliczając automatyczną pożyczkę."
     },
@@ -4563,6 +4635,70 @@
     {
       "key": "cityadvisor.finance.negative.fixEmpty",
       "text": "Jeszcze nikt nie płaci podatków. Najpierw wyznacz domy i firmy."
+    },
+    {
+      "key": "cityadvisor.coach.class.protectMiddle",
+      "text": "Najpierw chroń domy o średnich dochodach: grozi im opuszczenie."
+    },
+    {
+      "key": "cityadvisor.coach.class.heading",
+      "text": "Dokąd zmierza miasto: {0}%"
+    },
+    {
+      "key": "cityadvisor.coach.class.allSteps",
+      "text": "Po wszystkich krokach miasto zmierza do około {0}% (cel {1}%)."
+    },
+    {
+      "key": "cityadvisor.coach.class.allStepsShort",
+      "text": "Po wszystkich krokach miasto zmierza do około {0}% (cel {1}%). Brakuje jeszcze {2} punktów."
+    },
+    {
+      "key": "cityadvisor.coach.effect.wealthGoal",
+      "text": "Do +{0} bogactwa na dom: +{1} punktów celu."
+    },
+    {
+      "key": "cityadvisor.coach.effect.wealthGoal.one",
+      "text": "Do +{0} bogactwa na dom: +{1} punkt celu."
+    },
+    {
+      "key": "cityadvisor.coach.effect.wealthGoalLess",
+      "text": "Do +{0} bogactwa na dom: mniej niż 1 punkt celu."
+    },
+    {
+      "key": "cityadvisor.coach.do.taxClassFree",
+      "text": "Obniż podatek: {0} do {1}%. Nikt go nie płaci, więc to nic nie kosztuje."
+    },
+    {
+      "key": "cityadvisor.coach.do.taxClassTo",
+      "text": "Obniż podatek: {0} do {1}%."
+    },
+    {
+      "key": "cityadvisor.coach.do.fundingTax",
+      "text": "Podnieś podatek: {0} o 1 punkt, aby to sfinansować."
+    },
+    {
+      "key": "cityadvisor.coach.effect.fundingGain",
+      "text": "Daje około {0} miesięcznie. Jego inwestycje spadają o {1}%."
+    },
+    {
+      "key": "cityadvisor.finance.idleFund.gain",
+      "text": "Przy {0} w funduszu zarabia około {1} miesięcznie ({2}% rocznie). Gdy rezerwy przewyższają dług, obniża inflację nawet o 1 punkt."
+    },
+    {
+      "key": "cityadvisor.busadvice.slow.lossNote",
+      "text": "Najwolniejsza ulica ({3} m, {4} pasy) zabiera {5}% czasu linii. Zaznaczone ulice razem: {6}%. Buspas teraz: {7} z {8} m."
+    },
+    {
+      "key": "cityadvisor.action.showLossStreet",
+      "text": "Pokaż ulicę"
+    },
+    {
+      "key": "cityadvisor.action.showCorridorStreets",
+      "text": "Pokaż ulice"
+    },
+    {
+      "key": "cityadvisor.action.showDetour",
+      "text": "Pokaż objazd"
     }
   ]
 }

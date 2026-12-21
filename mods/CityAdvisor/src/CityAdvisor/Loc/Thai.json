@@ -1190,7 +1190,63 @@
     },
     {
       "key": "cityadvisor.busadvice.slow.fix",
-      "text": "ย้ายสายไปถนนที่โล่งหรือมีช่องทางรถบัส สายที่เร็วขึ้นหมายถึงรอน้อยลง"
+      "text": "ทำเลนรถบัสบนถนนในระเบียง หรือย้ายสายไปถนนที่การจราจรโล่ง"
+    },
+    {
+      "key": "cityadvisor.busadvice.corridor.title",
+      "text": "ระเบียงเลนรถบัส (ถนน: {0})"
+    },
+    {
+      "key": "cityadvisor.busadvice.corridor.cause",
+      "text": "หากทำเลนรถบัสบนถนน {0} สาย ({1} ม., {2} สายใช้ร่วมกันหลายสาย) แต่ละสายจะเพิ่มความเร็วเป็น:\n{3}"
+    },
+    {
+      "key": "cityadvisor.busadvice.corridor.item",
+      "text": "สาย {0}: จาก {1}% เป็น {2}%"
+    },
+    {
+      "key": "cityadvisor.busadvice.corridor.note",
+      "text": "บนเลนรถบัส รถบัสจะไม่ต้องรอในการจราจร ถนนที่มีเลนรถบัสจะกว้างขึ้น อาคารข้างถนนอาจต้องรื้อ"
+    },
+    {
+      "key": "cityadvisor.busadvice.corridor.fix",
+      "text": "สร้างถนนเหล่านี้ใหม่ให้มีช่องทางรถเมล์ (Show the streets) เริ่มจากถนนที่หลายสายใช้ร่วมกัน"
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.title",
+      "text": "สาย {0} ใช้ช่องทางรถเมล์ไม่ได้"
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.causeExit",
+      "text": "บนถนนที่มีช่องทางรถเมล์ {1} ม. สาย {0} วิ่งในช่องทางรถยนต์และเสียเวลา {2} วินาทีต่อเที่ยว ที่ปลายถนนจะเลี้ยวเข้าถนนที่ช่องทางรถเมล์ไปไม่ถึง (สีส้ม)"
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.causeEntry",
+      "text": "บนถนนที่มีช่องทางรถเมล์ {1} ม. สาย {0} วิ่งในช่องทางรถยนต์และเสียเวลา {2} วินาทีต่อเที่ยว โดยมาจากถนนที่ช่องทางไม่ต่อเข้าช่องทางรถเมล์"
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.causeOther",
+      "text": "บนถนนที่มีช่องทางรถเมล์ {1} ม. สาย {0} วิ่งในช่องทางรถยนต์และเสียเวลา {2} วินาทีต่อเที่ยว"
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.fix",
+      "text": "ย้ายป้ายหนึ่งป้ายให้สายวิ่งตรงไปทางที่ช่องทางรถเมล์ต่อไป หรือทำช่องทางรถเมล์ที่ถนนถัดไป (สีส้ม) ด้วย"
+    },
+    {
+      "key": "cityadvisor.busadvice.detour.title",
+      "text": "สาย {0}: เส้นทางอ้อมระหว่างป้าย {1} และป้าย {2}"
+    },
+    {
+      "key": "cityadvisor.busadvice.detour.cause",
+      "text": "เพิ่มป้ายบนถนนยาว {3} เมตรที่ทำเครื่องหมายสีเขียว: สายจะวิ่งเส้นทางนี้และประหยัดได้ราว {4} วินาทีต่อเที่ยว ({5}% ของช่วงนี้) ส่วนที่รถติดทำเครื่องหมายสีแดง"
+    },
+    {
+      "key": "cityadvisor.busadvice.detour.note",
+      "text": "รถบัสในเกมเลือกถนนที่สั้นที่สุดระหว่างสองป้าย ไม่ใช่ถนนที่เร็วที่สุด ป้ายใหม่จะเปลี่ยนการเลือกนี้ ค่าที่ประหยัดเป็นการประมาณจากการจราจรปัจจุบัน"
+    },
+    {
+      "key": "cityadvisor.busadvice.detour.fix",
+      "text": "เพิ่มป้ายบนถนนสีเขียว หรือย้ายป้ายของสายนี้ไปที่นั่น (แสดงเส้นทางอ้อม) ตรวจสอบสายอีกครั้งหลังจากไม่กี่วัน"
     },
     {
       "key": "cityadvisor.busadvice.coverage.title",
@@ -3977,6 +4033,22 @@
       "text": "แต่ละช่องบริการนับการ์ดในรายการของตัวเอง"
     },
     {
+      "key": "cityadvisor.whatsnew.v150.bus.title",
+      "text": "สายที่ช้า"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v150.bus.body",
+      "text": "ดูถนนที่ทำให้แต่ละสายช้า"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v150.class.title",
+      "text": "แผนชนชั้นกลาง"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v150.class.body",
+      "text": "ดูว่าเมืองกำลังมุ่งไปทางไหน ลดภาษีที่ไม่มีใครจ่ายก่อน"
+    },
+    {
       "key": "cityadvisor.finance.negative.causeNow",
       "text": "เงินสดไม่ถึงหนึ่งเดือน รวมเงินกู้อัตโนมัติ"
     },
@@ -4563,6 +4635,70 @@
     {
       "key": "cityadvisor.finance.negative.fixEmpty",
       "text": "ยังไม่มีผู้อยู่อาศัยที่เสียภาษี ให้โซนบ้านและธุรกิจก่อน"
+    },
+    {
+      "key": "cityadvisor.coach.class.protectMiddle",
+      "text": "ปกป้องบ้านรายได้ปานกลางก่อน: บ้านเหล่านี้เสี่ยงถูกทิ้งร้าง"
+    },
+    {
+      "key": "cityadvisor.coach.class.heading",
+      "text": "เมืองกำลังมุ่งไป: {0}%"
+    },
+    {
+      "key": "cityadvisor.coach.class.allSteps",
+      "text": "เมื่อทำทุกขั้นตอน เมืองจะไปสู่ประมาณ {0}% (เป้าหมาย {1}%)"
+    },
+    {
+      "key": "cityadvisor.coach.class.allStepsShort",
+      "text": "เมื่อทำทุกขั้นตอน เมืองจะไปสู่ประมาณ {0}% (เป้าหมาย {1}%) ยังขาดอีก {2} คะแนน"
+    },
+    {
+      "key": "cityadvisor.coach.effect.wealthGoal",
+      "text": "ทรัพย์สินต่อบ้านสูงสุด +{0}: เป้าหมาย +{1} คะแนน"
+    },
+    {
+      "key": "cityadvisor.coach.effect.wealthGoal.one",
+      "text": "ทรัพย์สินต่อบ้านสูงสุด +{0}: เป้าหมาย +{1} คะแนน"
+    },
+    {
+      "key": "cityadvisor.coach.effect.wealthGoalLess",
+      "text": "ทรัพย์สินต่อบ้านสูงสุด +{0}: เป้าหมายไม่ถึง 1 คะแนน"
+    },
+    {
+      "key": "cityadvisor.coach.do.taxClassFree",
+      "text": "ลดภาษีของ {0} เหลือ {1}% ไม่มีใครจ่าย จึงไม่มีค่าใช้จ่าย"
+    },
+    {
+      "key": "cityadvisor.coach.do.taxClassTo",
+      "text": "ลดภาษีของ {0} เหลือ {1}%"
+    },
+    {
+      "key": "cityadvisor.coach.do.fundingTax",
+      "text": "เพิ่มภาษีของ {0} อีก 1 จุด เพื่อนำมาจ่ายค่าใช้จ่ายนี้"
+    },
+    {
+      "key": "cityadvisor.coach.effect.fundingGain",
+      "text": "ได้เงินประมาณ {0} ต่อเดือน การลงทุนของภาคนี้ลดลง {1}%"
+    },
+    {
+      "key": "cityadvisor.finance.idleFund.gain",
+      "text": "เมื่อมี {0} ในกองทุน จะได้ประมาณ {1} ต่อเดือน ({2}% ต่อปี) เมื่อเงินสำรองมากกว่าหนี้ จะลดเงินเฟ้อได้สูงสุด 1 จุด"
+    },
+    {
+      "key": "cityadvisor.busadvice.slow.lossNote",
+      "text": "ถนนที่ช้าที่สุด ({3} ม., {4} ช่องจราจร) ใช้เวลา {5}% ของสาย ถนนที่ทำเครื่องหมายรวมกัน: {6}% เลนรถบัสตอนนี้: {7} จาก {8} ม."
+    },
+    {
+      "key": "cityadvisor.action.showLossStreet",
+      "text": "แสดงถนน"
+    },
+    {
+      "key": "cityadvisor.action.showCorridorStreets",
+      "text": "แสดงถนนเหล่านี้"
+    },
+    {
+      "key": "cityadvisor.action.showDetour",
+      "text": "แสดงเส้นทางอ้อม"
     }
   ]
 }

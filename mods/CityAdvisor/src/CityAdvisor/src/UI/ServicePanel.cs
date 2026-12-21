@@ -1525,6 +1525,10 @@ namespace CityAdvisor.src.UI
                 {
                     CardMapAction.Line => host.Text.Get(TextKeys.ActionShowLine),
                     CardMapAction.Streets => host.Text.Get(TextKeys.ActionShowStreets, advice.Places.Count),
+                    CardMapAction.LossStreets => host.Text.Get(TextKeys.ActionShowLossStreet),
+                    CardMapAction.CorridorStreets => host.Text.Get(TextKeys.ActionShowCorridorStreets),
+                    CardMapAction.Detour => host.Text.Get(TextKeys.ActionShowDetour),
+
                     CardMapAction.Stop => host.Text.Get(TextKeys.ActionGoStop),
                     CardMapAction.HomesAndStops => host.Text.Get(TextKeys.ActionShowHomesStops),
                     _ => host.Text.Get(PlaceNames.ButtonKey(advice), advice.Places.Count),

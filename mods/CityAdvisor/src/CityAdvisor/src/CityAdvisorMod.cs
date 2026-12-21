@@ -184,6 +184,7 @@ namespace CityAdvisor.src
         private readonly RoadReader roadReader = new();
         private readonly PipelineMemory memory = new();
         private ScanJob scanJob;                       // Made in OnLoad
+        private readonly LaneGraphReader laneGraphReader = new();   // 1.5.0 P5: the game's lane graph, copied now and then
         private System.Threading.Tasks.Task<AnalysisOutput> pending;   // The analysis on the worker; one at a time
         private PendingScan pendingScan;
         private bool forceFull;                        // The next analysis runs in full (a new month, a new language)
@@ -222,10 +223,16 @@ namespace CityAdvisor.src
             {
                 ClearVehicle();   // The camera goes to the line
                 highlightLine = lineId;
-                MapPoint? centre = transitLines.FirstOrDefault(l => l.Id == lineId)?.Centre;
-                if (centre.HasValue)
+                TransitLine line = transitLines.FirstOrDefault(l => l.Id == lineId);
+                IReadOnlyList<MapPoint> points = line?.Points;
+                if (points != null && points.Count > 1)
                 {
-                    GameServices.MoveTo(centre.Value.X, centre.Value.Y, centre.Value.Z);
+                    // 1.5.0: the whole line on screen, beside the panel.
+                    GameServices.Frame(points.Select(p => new Vector3(p.X, p.Y, p.Z)).ToList(), panel.ScreenRect());
+                }
+                else if (line?.Centre is MapPoint centre)
+                {
+                    GameServices.MoveTo(centre.X, centre.Y, centre.Z);
                 }
             }
             Redraw();
@@ -495,7 +502,7 @@ namespace CityAdvisor.src
             // Refresh when the city changes. The scan is throttled (see Tick).
             SGModAPI.PassCompleted += () => dirty = true;
             // A lot built or removed while the read runs over several frames: the job drops the removed ones and asks for a new scan.
-            scanJob = new ScanJob(reader, ReadTransit, roadReader.Read);
+            scanJob = new ScanJob(reader, ReadTransit, roadReader.Read, laneGraphReader.Next);
             SGModAPI.LotBuilt += _ => { scanJob.NoteLotBuilt(); dirty = true; };
             SGModAPI.LotRemoved += lot => { scanJob.NoteLotRemoved(LotIndexOf(lot)); dirty = true; };
             // Road edits can move a bus route: its cached shape is sampled again at the next scan, and the roads are read again.
@@ -671,6 +678,11 @@ namespace CityAdvisor.src
         /// <summary>Called every frame by the runner: keys, then the throttled scan.</summary>
         public void Tick()
         {
+            if (settings != null && settings.diagnostics)
+            {
+                GameServices.FrameCheck(Time.unscaledTime);
+            }
+
             if (settingsSave.IsDue(Time.unscaledTime))
             {
                 FlushSettings();
@@ -989,6 +1001,7 @@ namespace CityAdvisor.src
                     Population = city.Population ?? 0,
                     PopulationThreshold = CityAdvisor.src.Core.Planning.CityStage.BusAdviceFrom,
                     State = memory.BusState,
+                    Lanes = read.Lanes,   // 1.5.0 P5
                 },
                 Generation = memory.Generation,
                 Sequence = memory.NextSequence(),
@@ -1061,6 +1074,15 @@ namespace CityAdvisor.src
             report = output.Report;
             advice = CardContract.Apply(output.Advice, contract);   // Without the cards of a formula that no longer matches
             busResult = output.BusResult;
+            foreach (CityAdvisor.src.Core.Transit.LineDetour d in busResult?.Detours ?? Array.Empty<CityAdvisor.src.Core.Transit.LineDetour>())
+            {
+                // 1.5.0 P5: one line per detour suggestion.
+                CityAdvisor.src.Core.Transit.DetourSuggestion s = d.Suggestion;
+                Diag("Detour: line " + d.LineNumber + " stops " + s.FromStop + " to " + s.ToStop + ", now " + s.CurrentSeconds.ToString("F0")
+                    + " s, fast way " + s.FastSeconds.ToString("F0") + " s, with a stop on road " + s.NewRoad + " (" + s.NewRoadMeters.ToString("F0")
+                    + " m) " + s.PredictedSeconds.ToString("F0") + " s, saves " + s.SavedSeconds.ToString("F0") + " s (" + (s.SavedShare * 100.0).ToString("F0")
+                    + "%); old roads " + string.Join("+", s.OldRoads) + ", new roads " + string.Join("+", s.NewRoads));
+            }
             busLots = read.Points;
             map.FleetLevel = report.FleetLevel;   // A depot's marker colour follows the bus fleet of the city
             DiagExpenses(read.City);
@@ -1088,7 +1110,8 @@ namespace CityAdvisor.src
                 highlightLine = -1;
             }
             coachInputs = new CityAdvisor.src.Core.City.CoachInputs(report.Overview?.Finance, report.Overview?.Economy, report.Overview?.Pulse, report);
-            coachInputs = coachInputs with { Cards = advice };   // "Do this" takes its costs from the cards
+            coachInputs = coachInputs with { Cards = advice, Homes = read.City?.WealthHomes };   // "Do this" takes its costs from the cards; 1.5.0 P1: the homes' wealth
+
             if (settings.diagnostics)
             {
                 DiagCrime(read.City, output.AdvisorsMs);
@@ -1248,6 +1271,112 @@ namespace CityAdvisor.src
             IReadOnlyDictionary<int, int> ready = CityAdvisor.src.Core.Transit.BusTrips.ByLine(read.TransitLines, read.Flows, read.ReachMeters);
             Diag("Bus trips: households " + read.Flows.Count + ", workers " + workers + ", by bus " + byBus + ", can ride: "
                 + string.Join(", ", ready.Select(p => "line " + p.Key + " = " + p.Value)) + ", stale stop roads " + BusTransitSource.StaleStopRoads);
+            foreach (CityAdvisor.src.Core.Transit.TransitLine l in read.TransitLines ?? Array.Empty<CityAdvisor.src.Core.Transit.TransitLine>())
+            {
+                CityAdvisor.src.Core.Transit.LineTimeLoss t = l.Loss;
+                if (t == null)
+                {
+                    continue;
+                }
+                Diag("Line time: line " + l.Number + " game speed " + (l.Stats != null ? (l.Stats.Speed * 100f).ToString("F0") : "?") + "%, real " + t.RealTime.ToString("F0")
+                    + " s, free " + t.FreeTime.ToString("F0") + " s, route " + t.Meters.ToString("F0") + " m, bus lane " + t.BusLaneMeters.ToString("F0") + " m, top "
+                    + string.Join(" / ", t.Top.Select(r => "road " + r.Road + " lost " + r.Lost.ToString("F0") + " s")));
+                if (t.Missed.Count > 0)
+                {
+                    Diag("Missed bus lane: line " + l.Number + " " + string.Join(", ", t.Missed.Select(m => "road " + m.Road + " " + m.Meters.ToString("F0") + " m lost "
+                        + m.Lost.ToString("F0") + " s, next " + m.NextRoad + ", " + m.Reason)));
+                }
+                if (t.Top.Count > 0 && l.Route != null)
+                {
+                    // 1.5.0: the lanes of the worst street (slot:commute, 0 car, 1 walk, 2 bus) and the slots the line drives on it.
+                    int worst = t.Top[0].Road;
+                    TrafficNode[] all = TrafficManager.allNodes;
+                    List<string> slots = new();
+                    for (int slot = 0; slot < 20 && all != null; slot++)
+                    {
+                        int n = worst * 20 + slot;
+                        if (n < all.Length && all[n].exists)
+                        {
+                            slots.Add(slot + ":" + all[n].commute);
+                        }
+                    }
+                    CityAdvisor.src.Core.Transit.RoadSnapshot snap = (read.Roads ?? Array.Empty<CityAdvisor.src.Core.Transit.RoadSnapshot>()).FirstOrDefault(r => r.Index == worst);
+                    Diag("Road check: line " + l.Number + " road " + worst + " car lanes " + (snap?.CarLanes ?? -1) + " bus lane " + (snap?.HasBusLane ?? false)
+                        + ", nodes " + string.Join(" ", slots) + ", line drives slots " + string.Join(" ", l.Route.Where(n => n.Node / 20 == worst).Select(n => (n.Node % 20).ToString())));
+                    // The nodes just before and after each visit of the worst street, with the targets of the node before (lane links).
+                    int[] es = TrafficNetwork.edgeStart;
+                    int[] et = TrafficNetwork.edgeTarget;
+                    List<string> around = new();
+                    for (int k = 1; k + 1 < l.Route.Count && es != null && et != null; k++)
+                    {
+                        int here = l.Route[k].Node;
+                        int before = l.Route[k - 1].Node;
+                        if (here / 20 != worst || before / 20 == worst)
+                        {
+                            continue;
+                        }
+                        List<string> links = new();
+                        for (int j = es[before]; j < es[before + 1]; j++)
+                        {
+                            links.Add(et[j] / 20 + "." + et[j] % 20);
+                        }
+                        around.Add("from " + before / 20 + "." + before % 20 + " (commute " + all[before].commute + ") into " + worst + "." + here % 20 + ", from links " + string.Join(" ", links));
+                    }
+                    // The links of every lane end of the worst street, and the node the line takes after each visit.
+                    List<string> ends = new();
+                    for (int slot = 0; slot < 20 && es != null; slot++)
+                    {
+                        int n = worst * 20 + slot;
+                        if (n + 1 < es.Length && all != null && n < all.Length && all[n].exists && all[n].commute != 1)
+                        {
+                            List<string> links = new();
+                            for (int j = es[n]; j < es[n + 1]; j++)
+                            {
+                                links.Add(et[j] / 20 + "." + et[j] % 20);
+                            }
+                            ends.Add(slot + "->" + string.Join(",", links));
+                        }
+                    }
+                    List<string> after = new();
+                    for (int k = 0; k + 1 < l.Route.Count; k++)
+                    {
+                        if (l.Route[k].Node / 20 == worst && l.Route[k + 1].Node / 20 != worst)
+                        {
+                            after.Add(worst + "." + l.Route[k].Node % 20 + " to " + l.Route[k + 1].Node / 20 + "." + l.Route[k + 1].Node % 20);
+                        }
+                    }
+                    Diag("Road entry: line " + l.Number + " " + string.Join(" | ", around) + "; exits " + string.Join(" | ", after) + "; lane links " + string.Join(" ", ends)
+                        + "; stops on road " + (l.Route.Any(n => n.Stop && n.Node / 20 == worst)));
+                }
+            }
+            // 1.5.0 P4: the bus lane corridor plan of the same lines.
+            CityAdvisor.src.Core.Transit.BusCorridorPlan plan = CityAdvisor.src.Core.Transit.BusCorridorPlanner.Plan(
+                (read.TransitLines ?? Array.Empty<CityAdvisor.src.Core.Transit.TransitLine>())
+                    .Where(l => l.Loss != null).Select(l => new CityAdvisor.src.Core.Transit.CorridorLine(l.Number, l.Loss)).ToList(),
+                (read.Roads ?? Array.Empty<CityAdvisor.src.Core.Transit.RoadSnapshot>()).GroupBy(r => r.Index).ToDictionary(g => g.Key, g => (double)g.First().LengthMeters));
+            Diag("Bus corridor: " + plan.Roads.Count + " roads, " + plan.Meters.ToString("F0") + " m, shared " + plan.SharedRoads + ", roads "
+                + string.Join(", ", plan.Roads.Select(r => r.Road + " (" + r.Meters.ToString("F0") + " m, lines " + string.Join("+", r.Lines) + ")"))
+                + "; " + string.Join(", ", plan.Lines.Select(l => "line " + l.Number + " " + (l.Before * 100.0).ToString("F0") + "% -> " + (l.After * 100.0).ToString("F0") + "%")));
+            Diag("Detour check: lane graph " + (read.Lanes == null ? "none" : read.Lanes.NodeCount + " nodes") + ", route stops " + string.Join("/", (read.TransitLines ?? Array.Empty<CityAdvisor.src.Core.Transit.TransitLine>()).Select(l => l.Route?.Count(n => n.Stop) ?? -1)) + "; "
+                + string.Join("; ", CityAdvisor.src.Core.Transit.TransitAdvisor.DetourReports.OrderBy(p => p.Key).Select(p => "line " + p.Key + " " + p.Value)));
+            // 1.5.0: the car traffic of the whole city and of the bus lane streets, to compare before and after a change.
+            List<CityAdvisor.src.Core.Transit.RoadSnapshot> carRoads = (read.Roads ?? Array.Empty<CityAdvisor.src.Core.Transit.RoadSnapshot>())
+                .Where(r => r != null && !r.IsPedestrian && r.CarLanes > 0 && r.LengthMeters > 0f).GroupBy(r => r.Index).Select(g => g.First()).ToList();
+            if (carRoads.Count > 0)
+            {
+                static string Pct(double v) => (v * 100.0).ToString("F0") + "%";
+                double laneMeters = carRoads.Sum(r => (double)r.LengthMeters * r.CarLanes);
+                double cityFlow = carRoads.Sum(r => (double)r.Flow * r.LengthMeters * r.CarLanes) / laneMeters;
+                List<CityAdvisor.src.Core.Transit.RoadSnapshot> slowRoads = carRoads.Where(r => r.Flow < 0.5f).ToList();
+                List<CityAdvisor.src.Core.Transit.RoadSnapshot> busRoads = carRoads.Where(r => r.HasBusLane).ToList();
+                double busMeters = busRoads.Sum(r => (double)r.LengthMeters);
+                double busFlow = busMeters > 0 ? busRoads.Sum(r => (double)r.Flow * r.LengthMeters) / busMeters : 1.0;
+                Diag("Traffic: roads " + carRoads.Count + ", car speed " + Pct(cityFlow) + " (by lane metre), under 50%: " + slowRoads.Count + " roads "
+                    + slowRoads.Sum(r => r.LengthMeters).ToString("F0") + " m; bus lane roads " + busRoads.Count + " (" + busMeters.ToString("F0") + " m) car speed "
+                    + Pct(busFlow) + ": " + string.Join(" ", busRoads.OrderBy(r => r.Index).Select(r => r.Index + "=" + Pct(r.Flow)))
+                    + "; worst " + string.Join(", ", carRoads.OrderBy(r => r.Flow).ThenByDescending(r => r.LengthMeters).Take(6)
+                        .Select(r => r.Index + " " + Pct(r.Flow) + " " + r.LengthMeters.ToString("F0") + " m " + r.CarLanes + " lanes" + (r.HasBusLane ? " +bus" : ""))));
+            }
         }
 
         /// <summary>A developer log line: written only with "diagnostics": true in settings.json.</summary>
@@ -3691,6 +3820,11 @@ namespace CityAdvisor.src
                 {
                     layers.ShowJams(busResult.CongestedRoads);
                 }
+                else if (busResult != null && focusId != null && busResult.LossRoads.TryGetValue(focusId, out IReadOnlyList<CongestedRoad> lossStreets) && lossStreets.Count > 0)
+                {
+                    layers.ShowJams(lossStreets);   // 1.5.0 P3: the streets that lose the line's time, red for the worst
+                }
+
                 else
                 {
                     layers.ClearJams();
@@ -3754,10 +3888,13 @@ namespace CityAdvisor.src
             RedrawFocus(view);
 
             // Transit lines and stops, while the Transport card is chosen and the markers are on (F6).
-            transitShown = settings.showMarkers && view.Categories.Contains(Category.Transport) && transitLines.Count > 0;
+            // 1.5.0: a line chosen in the panel is drawn also with the markers off: one click shows it.
+            TransitLine chosenLine = highlightLine >= 0 ? transitLines.FirstOrDefault(l => l.Id == highlightLine) : null;
+            transitShown = view.Categories.Contains(Category.Transport) && transitLines.Count > 0 && (settings.showMarkers || chosenLine != null);
             if (transitShown)
             {
-                layers.ShowLines(transitLines, mode => TransitLayerSettings.For(settings.transitLayers, mode), highlightLine);
+                IReadOnlyList<TransitLine> drawnLines = settings.showMarkers ? transitLines : new[] { chosenLine };
+                layers.ShowLines(drawnLines, mode => TransitLayerSettings.For(settings.transitLayers, mode), highlightLine);
             }
             else
             {

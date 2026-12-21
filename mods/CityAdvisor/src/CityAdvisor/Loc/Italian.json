@@ -1190,7 +1190,63 @@
     },
     {
       "key": "cityadvisor.busadvice.slow.fix",
-      "text": "Sposta la linea su strade libere o con corsia bus. Una linea più veloce significa meno attesa."
+      "text": "Metti corsie bus sulle strade del corridoio, oppure sposta la linea su strade con traffico libero."
+    },
+    {
+      "key": "cityadvisor.busadvice.corridor.title",
+      "text": "Corridoio corsie bus (strade: {0})"
+    },
+    {
+      "key": "cityadvisor.busadvice.corridor.cause",
+      "text": "Corsie bus su queste {0} strade ({1} m, {2} condivise da più linee) porterebbero ogni linea a:\n{3}"
+    },
+    {
+      "key": "cityadvisor.busadvice.corridor.item",
+      "text": "Linea {0}: da {1}% a {2}%"
+    },
+    {
+      "key": "cityadvisor.busadvice.corridor.note",
+      "text": "Su una corsia bus i bus non restano mai nel traffico. Una strada con corsia bus è più larga: gli edifici accanto potrebbero dover essere abbattuti."
+    },
+    {
+      "key": "cityadvisor.busadvice.corridor.fix",
+      "text": "Ricostruisci queste strade con una corsia bus (Show the streets). Inizia dalle strade che più linee condividono."
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.title",
+      "text": "La linea {0} non può usare la corsia bus"
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.causeExit",
+      "text": "Su {1} m di strade con corsia bus, la linea {0} va nelle corsie delle auto e perde {2} s per viaggio. In fondo alla strada gira verso una strada dove la corsia bus non porta (arancione)."
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.causeEntry",
+      "text": "Su {1} m di strade con corsia bus, la linea {0} va nelle corsie delle auto e perde {2} s per viaggio. Arriva da una strada le cui corsie non portano alla corsia bus."
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.causeOther",
+      "text": "Su {1} m di strade con corsia bus, la linea {0} va nelle corsie delle auto e perde {2} s per viaggio."
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.fix",
+      "text": "Sposta una fermata perché la linea vada dritta dove porta la corsia bus, o dai una corsia bus anche alla strada seguente (arancione)."
+    },
+    {
+      "key": "cityadvisor.busadvice.detour.title",
+      "text": "Linea {0}: una deviazione tra la fermata {1} e la fermata {2}"
+    },
+    {
+      "key": "cityadvisor.busadvice.detour.cause",
+      "text": "Aggiungi una fermata nella strada di {3} m segnata in verde: la linea prenderebbe questa via e risparmierebbe circa {4} s a corsa ({5}% di questo tratto). Il tratto congestionato è segnato in rosso."
+    },
+    {
+      "key": "cityadvisor.busadvice.detour.note",
+      "text": "L'autobus del gioco prende la strada più corta tra due fermate, non la più veloce. Una nuova fermata cambia questa scelta; il risparmio è una stima con il traffico attuale."
+    },
+    {
+      "key": "cityadvisor.busadvice.detour.fix",
+      "text": "Aggiungi una fermata sulla strada verde, o sposta lì una fermata di questa linea (Mostra la deviazione). Ricontrolla la linea dopo alcuni giorni."
     },
     {
       "key": "cityadvisor.busadvice.coverage.title",
@@ -3977,6 +4033,22 @@
       "text": "Ogni riquadro di servizio conta le schede della sua lista."
     },
     {
+      "key": "cityadvisor.whatsnew.v150.bus.title",
+      "text": "Linee lente"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v150.bus.body",
+      "text": "Vedi le strade che rallentano ogni linea."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v150.class.title",
+      "text": "Piano per il ceto medio"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v150.class.body",
+      "text": "Vedi dove va la città. Abbassa prima le tasse che nessuno paga."
+    },
+    {
       "key": "cityadvisor.finance.negative.causeNow",
       "text": "Cassa per meno di un mese, con il prestito automatico."
     },
@@ -4563,6 +4635,70 @@
     {
       "key": "cityadvisor.finance.negative.fixEmpty",
       "text": "Non ci sono ancora residenti che pagano tasse. Prima zonizza abitazioni e attività."
+    },
+    {
+      "key": "cityadvisor.coach.class.protectMiddle",
+      "text": "Proteggi per primi gli alloggi a reddito medio: rischiano l'abbandono."
+    },
+    {
+      "key": "cityadvisor.coach.class.heading",
+      "text": "Dove va la città: {0}%"
+    },
+    {
+      "key": "cityadvisor.coach.class.allSteps",
+      "text": "Con tutti i passi, la città va verso circa il {0}% (obiettivo {1}%)."
+    },
+    {
+      "key": "cityadvisor.coach.class.allStepsShort",
+      "text": "Con tutti i passi, la città va verso circa il {0}% (obiettivo {1}%). Mancano ancora {2} punti."
+    },
+    {
+      "key": "cityadvisor.coach.effect.wealthGoal",
+      "text": "Fino a +{0} di ricchezza per alloggio: +{1} punti dell'obiettivo."
+    },
+    {
+      "key": "cityadvisor.coach.effect.wealthGoal.one",
+      "text": "Fino a +{0} di ricchezza per alloggio: +{1} punto dell'obiettivo."
+    },
+    {
+      "key": "cityadvisor.coach.effect.wealthGoalLess",
+      "text": "Fino a +{0} di ricchezza per alloggio: meno di 1 punto dell'obiettivo."
+    },
+    {
+      "key": "cityadvisor.coach.do.taxClassFree",
+      "text": "Abbassa la tassa di {0} al {1}%. Nessuno la paga: non costa nulla."
+    },
+    {
+      "key": "cityadvisor.coach.do.taxClassTo",
+      "text": "Abbassa la tassa di {0} al {1}%."
+    },
+    {
+      "key": "cityadvisor.coach.do.fundingTax",
+      "text": "Alza di 1 punto la tassa di {0} per coprire la spesa."
+    },
+    {
+      "key": "cityadvisor.coach.effect.fundingGain",
+      "text": "Rende circa {0} al mese. Il suo investimento scende di {1}%."
+    },
+    {
+      "key": "cityadvisor.finance.idleFund.gain",
+      "text": "Con {0} nel fondo rende circa {1} al mese ({2}% l'anno). Con più riserve che debiti, abbassa l'inflazione fino a 1 punto."
+    },
+    {
+      "key": "cityadvisor.busadvice.slow.lossNote",
+      "text": "La strada più lenta ({3} m, {4} corsie) prende il {5}% del tempo della linea. Le strade segnate insieme: {6}%. Corsia bus ora: {7} di {8} m."
+    },
+    {
+      "key": "cityadvisor.action.showLossStreet",
+      "text": "Mostra la strada"
+    },
+    {
+      "key": "cityadvisor.action.showCorridorStreets",
+      "text": "Mostra le strade"
+    },
+    {
+      "key": "cityadvisor.action.showDetour",
+      "text": "Mostra la deviazione"
     }
   ]
 }

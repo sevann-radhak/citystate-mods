@@ -38,6 +38,9 @@ namespace CityAdvisor.src.Core.Transit
 
         /// <summary>The state the last call returned. Null at the first scan.</summary>
         public TransitAdviceState State { get; init; }
+
+        /// <summary>1.5.0 P5: the game's lane graph (a copy). Null when not read: no detour card.</summary>
+        public LaneGraph Lanes { get; init; }
     }
 
     /// <summary>The memory of one line between scans: a key of its shape and the scans since the key changed.</summary>
@@ -65,6 +68,9 @@ namespace CityAdvisor.src.Core.Transit
         public bool Started { get; }
     }
 
+    /// <summary>1.5.0 P5: the detour found for a line.</summary>
+    public sealed record LineDetour(int LineNumber, DetourSuggestion Suggestion);
+
     /// <summary>A congested road for the map: its points (start, middle, end) and its level.</summary>
     public sealed record CongestedRoad(int RoadIndex, IReadOnlyList<MapPoint> Points, Severity Severity, float SmoothedFlow, int LineNumber);
 
@@ -78,7 +84,12 @@ namespace CityAdvisor.src.Core.Transit
         /// <summary>The roads of the "jammed streets" card, worst first. Empty before the warm-up.</summary>
         public IReadOnlyList<CongestedRoad> CongestedRoads { get; init; } = Array.Empty<CongestedRoad>();
 
+        /// <summary>1.5.0 P3: the streets that a slow line card marks, by card id ("Show the street"). Empty when none.</summary>
+        public IReadOnlyDictionary<string, IReadOnlyList<CongestedRoad>> LossRoads { get; init; } =
+            new Dictionary<string, IReadOnlyList<CongestedRoad>>();
+
         /// <summary>Indexes (in the input lots) of the homes with no stop in reach. Empty when the coverage rule did not run.</summary>
+
         public IReadOnlyList<int> UncoveredHomeLots { get; init; } = Array.Empty<int>();
 
         /// <summary>The suggested stop points of the coverage card, the best first (at most <see cref="StopSuggester.MaxStops"/>). Empty when none.</summary>
@@ -86,6 +97,9 @@ namespace CityAdvisor.src.Core.Transit
 
         /// <summary>What to do with the suggested stops: add to a line, extend a line, or a new line to a job area (and the job pins). Empty when none.</summary>
         public StopPlan StopPlan { get; init; } = StopPlan.Empty;
+
+        /// <summary>1.5.0 P5: the detours found, one per line at most (for the diagnostics log).</summary>
+        public IReadOnlyList<LineDetour> Detours { get; init; } = Array.Empty<LineDetour>();
 
         /// <summary>Residents with no stop in reach (all the city).</summary>
         public int UncoveredResidents { get; init; }

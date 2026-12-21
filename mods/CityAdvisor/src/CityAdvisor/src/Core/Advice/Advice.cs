@@ -41,6 +41,16 @@ namespace CityAdvisor.src.Core.Advising
         /// <summary>Marks the jammed streets of the card ("Show streets (N)").</summary>
         Streets,
 
+        /// <summary>1.5.0 P3: marks the streets that lose the time of a slow line ("Show the street").</summary>
+        LossStreets,
+
+        /// <summary>1.5.0 P4: marks the streets of the bus lane corridor card ("Show the streets").</summary>
+        CorridorStreets,
+
+        /// <summary>1.5.0 P5: marks the part of a detour in red (the old way) and in green (the new way) ("Show the detour").</summary>
+        Detour,
+
+
         /// <summary>Shows the bus line of the card and moves the camera to it ("Show the line").</summary>
         Line,
 

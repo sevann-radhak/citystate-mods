@@ -1190,7 +1190,63 @@
     },
     {
       "key": "cityadvisor.busadvice.slow.fix",
-      "text": "Déplacez la ligne vers des rues fluides ou avec une voie de bus. Une ligne plus rapide veut moins d'attente."
+      "text": "Mettez des voies bus sur les rues du couloir, ou déplacez la ligne vers des rues fluides."
+    },
+    {
+      "key": "cityadvisor.busadvice.corridor.title",
+      "text": "Couloir de voies bus (rues : {0})"
+    },
+    {
+      "key": "cityadvisor.busadvice.corridor.cause",
+      "text": "Des voies bus sur ces {0} rues ({1} m, {2} partagées par plusieurs lignes) amèneraient chaque ligne à :\n{3}"
+    },
+    {
+      "key": "cityadvisor.busadvice.corridor.item",
+      "text": "Ligne {0} : de {1}% à {2}%"
+    },
+    {
+      "key": "cityadvisor.busadvice.corridor.note",
+      "text": "Sur une voie bus, les bus n'attendent jamais dans les embouteillages. Une rue avec voie bus est plus large : des bâtiments voisins devront peut-être disparaître."
+    },
+    {
+      "key": "cityadvisor.busadvice.corridor.fix",
+      "text": "Reconstruisez ces rues avec une voie de bus (Show the streets). Commencez par les rues que partagent plusieurs lignes."
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.title",
+      "text": "La ligne {0} ne peut pas utiliser la voie de bus"
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.causeExit",
+      "text": "Sur {1} m de rues avec voie de bus, la ligne {0} roule sur les voies des voitures et perd {2} s par trajet. Au bout de la rue, elle tourne vers une rue où la voie de bus ne mène pas (orange)."
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.causeEntry",
+      "text": "Sur {1} m de rues avec voie de bus, la ligne {0} roule sur les voies des voitures et perd {2} s par trajet. Elle vient d'une rue dont les voies ne mènent pas à la voie de bus."
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.causeOther",
+      "text": "Sur {1} m de rues avec voie de bus, la ligne {0} roule sur les voies des voitures et perd {2} s par trajet."
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.fix",
+      "text": "Déplacez un arrêt pour que la ligne aille tout droit là où mène la voie de bus, ou donnez aussi une voie de bus à la rue suivante (orange)."
+    },
+    {
+      "key": "cityadvisor.busadvice.detour.title",
+      "text": "Ligne {0} : un détour entre l'arrêt {1} et l'arrêt {2}"
+    },
+    {
+      "key": "cityadvisor.busadvice.detour.cause",
+      "text": "Ajoutez un arrêt dans la rue de {3} m marquée en vert : la ligne prendrait ce chemin et gagnerait environ {4} s par trajet ({5}% de ce tronçon). Le tronçon embouteillé est marqué en rouge."
+    },
+    {
+      "key": "cityadvisor.busadvice.detour.note",
+      "text": "Le bus du jeu prend la rue la plus courte entre deux arrêts, pas la plus rapide. Un nouvel arrêt change ce choix ; le gain est une estimation avec la circulation actuelle."
+    },
+    {
+      "key": "cityadvisor.busadvice.detour.fix",
+      "text": "Ajoutez un arrêt dans la rue verte, ou déplacez-y un arrêt de cette ligne (Afficher le détour). Revérifiez la ligne dans quelques jours."
     },
     {
       "key": "cityadvisor.busadvice.coverage.title",
@@ -3977,6 +4033,22 @@
       "text": "Chaque tuile de service compte les cartes de sa liste."
     },
     {
+      "key": "cityadvisor.whatsnew.v150.bus.title",
+      "text": "Lignes lentes"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v150.bus.body",
+      "text": "Voyez les rues qui ralentissent chaque ligne."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v150.class.title",
+      "text": "Plan classe moyenne"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v150.class.body",
+      "text": "Voyez où va la ville. Baissez d'abord les impôts que personne ne paie."
+    },
+    {
       "key": "cityadvisor.finance.negative.causeNow",
       "text": "Caisse pour moins d'un mois, avec le prêt automatique."
     },
@@ -4563,6 +4635,70 @@
     {
       "key": "cityadvisor.finance.negative.fixEmpty",
       "text": "Aucun habitant ne paie encore d'impôts. Zonez d'abord des logements et des entreprises."
+    },
+    {
+      "key": "cityadvisor.coach.class.protectMiddle",
+      "text": "Protégez d'abord les logements à revenu moyen : ils risquent l'abandon."
+    },
+    {
+      "key": "cityadvisor.coach.class.heading",
+      "text": "Vers où va la ville : {0}%"
+    },
+    {
+      "key": "cityadvisor.coach.class.allSteps",
+      "text": "Avec toutes les étapes, la ville va vers environ {0}% (objectif {1}%)."
+    },
+    {
+      "key": "cityadvisor.coach.class.allStepsShort",
+      "text": "Avec toutes les étapes, la ville va vers environ {0}% (objectif {1}%). Il manque encore {2} points."
+    },
+    {
+      "key": "cityadvisor.coach.effect.wealthGoal",
+      "text": "Jusqu'à +{0} de richesse par logement : +{1} points de l'objectif."
+    },
+    {
+      "key": "cityadvisor.coach.effect.wealthGoal.one",
+      "text": "Jusqu'à +{0} de richesse par logement : +{1} point de l'objectif."
+    },
+    {
+      "key": "cityadvisor.coach.effect.wealthGoalLess",
+      "text": "Jusqu'à +{0} de richesse par logement : moins de 1 point de l'objectif."
+    },
+    {
+      "key": "cityadvisor.coach.do.taxClassFree",
+      "text": "Baissez la taxe de {0} à {1}%. Personne ne la paie : cela ne coûte rien."
+    },
+    {
+      "key": "cityadvisor.coach.do.taxClassTo",
+      "text": "Baissez la taxe de {0} à {1}%."
+    },
+    {
+      "key": "cityadvisor.coach.do.fundingTax",
+      "text": "Augmentez de 1 point la taxe de {0} pour la financer."
+    },
+    {
+      "key": "cityadvisor.coach.effect.fundingGain",
+      "text": "Rapporte environ {0} par mois. Son investissement baisse de {1}%."
+    },
+    {
+      "key": "cityadvisor.finance.idleFund.gain",
+      "text": "Avec {0} dans le fonds, il rapporte environ {1} par mois ({2}% par an). Avec plus de réserves que de dette, il baisse l'inflation jusqu'à 1 point."
+    },
+    {
+      "key": "cityadvisor.busadvice.slow.lossNote",
+      "text": "La rue la plus lente ({3} m, {4} voies) prend {5}% du temps de la ligne. Les rues marquées ensemble : {6}%. Voie bus maintenant : {7} sur {8} m."
+    },
+    {
+      "key": "cityadvisor.action.showLossStreet",
+      "text": "Voir la rue"
+    },
+    {
+      "key": "cityadvisor.action.showCorridorStreets",
+      "text": "Voir les rues"
+    },
+    {
+      "key": "cityadvisor.action.showDetour",
+      "text": "Afficher le détour"
     }
   ]
 }

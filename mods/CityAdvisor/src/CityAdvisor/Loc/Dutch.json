@@ -1190,7 +1190,63 @@
     },
     {
       "key": "cityadvisor.busadvice.slow.fix",
-      "text": "Verplaats de lijn naar vrije straten of straten met een busbaan. Een snellere lijn betekent minder wachten."
+      "text": "Leg busbanen aan op de straten van de corridor, of verplaats de lijn naar straten met vrij verkeer."
+    },
+    {
+      "key": "cityadvisor.busadvice.corridor.title",
+      "text": "Busbaancorridor (straten: {0})"
+    },
+    {
+      "key": "cityadvisor.busadvice.corridor.cause",
+      "text": "Busbanen op deze {0} straten ({1} m, {2} gedeeld door meerdere lijnen) brengen elke lijn op:\n{3}"
+    },
+    {
+      "key": "cityadvisor.busadvice.corridor.item",
+      "text": "Lijn {0}: van {1}% naar {2}%"
+    },
+    {
+      "key": "cityadvisor.busadvice.corridor.note",
+      "text": "Op een busbaan staan bussen nooit in de file. Een straat met busbaan is breder: gebouwen ernaast moeten misschien weg."
+    },
+    {
+      "key": "cityadvisor.busadvice.corridor.fix",
+      "text": "Bouw deze straten opnieuw met een busbaan (Show the streets). Begin met de straten die meerdere lijnen delen."
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.title",
+      "text": "Lijn {0} kan de busbaan niet gebruiken"
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.causeExit",
+      "text": "Op {1} m straten met een busbaan rijdt lijn {0} op de autostroken en verliest {2} s per rit. Aan het eind van de straat slaat hij af naar een straat waar de busbaan niet heen leidt (oranje)."
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.causeEntry",
+      "text": "Op {1} m straten met een busbaan rijdt lijn {0} op de autostroken en verliest {2} s per rit. Hij komt uit een straat waarvan de stroken niet naar de busbaan leiden."
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.causeOther",
+      "text": "Op {1} m straten met een busbaan rijdt lijn {0} op de autostroken en verliest {2} s per rit."
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.fix",
+      "text": "Verplaats een halte zodat de lijn rechtdoor gaat waar de busbaan heen leidt, of geef ook de volgende straat (oranje) een busbaan."
+    },
+    {
+      "key": "cityadvisor.busadvice.detour.title",
+      "text": "Lijn {0}: een omleiding tussen halte {1} en halte {2}"
+    },
+    {
+      "key": "cityadvisor.busadvice.detour.cause",
+      "text": "Voeg een halte toe in de straat van {3} m die groen is gemarkeerd: de lijn zou deze weg nemen en bespaart ongeveer {4} s per rit ({5}% van dit deel). Het vastgelopen deel is rood gemarkeerd."
+    },
+    {
+      "key": "cityadvisor.busadvice.detour.note",
+      "text": "De bus in het spel neemt de kortste straat tussen twee haltes, niet de snelste. Een nieuwe halte verandert die keuze; de besparing is een schatting met het huidige verkeer."
+    },
+    {
+      "key": "cityadvisor.busadvice.detour.fix",
+      "text": "Voeg een halte toe aan de groene straat, of verplaats een halte van deze lijn daarheen (Toon de omleiding). Controleer de lijn na enkele dagen opnieuw."
     },
     {
       "key": "cityadvisor.busadvice.coverage.title",
@@ -3977,6 +4033,22 @@
       "text": "Elke dienstkaart telt de kaarten in haar lijst."
     },
     {
+      "key": "cityadvisor.whatsnew.v150.bus.title",
+      "text": "Trage lijnen"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v150.bus.body",
+      "text": "Zie de straten die elke lijn afremmen."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v150.class.title",
+      "text": "Plan voor de middenklasse"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v150.class.body",
+      "text": "Zie waar de stad heen gaat. Verlaag eerst belastingen die niemand betaalt."
+    },
+    {
       "key": "cityadvisor.finance.negative.causeNow",
       "text": "Kas voor minder dan een maand, met de automatische lening."
     },
@@ -4563,6 +4635,70 @@
     {
       "key": "cityadvisor.finance.negative.fixEmpty",
       "text": "Er betalen nog geen inwoners belasting. Zoneer eerst woningen en bedrijven."
+    },
+    {
+      "key": "cityadvisor.coach.class.protectMiddle",
+      "text": "Bescherm eerst de woningen met middeninkomen: ze lopen risico op verlating."
+    },
+    {
+      "key": "cityadvisor.coach.class.heading",
+      "text": "Waar de stad naartoe gaat: {0}%"
+    },
+    {
+      "key": "cityadvisor.coach.class.allSteps",
+      "text": "Met alle stappen gaat de stad naar ongeveer {0}% (doel {1}%)."
+    },
+    {
+      "key": "cityadvisor.coach.class.allStepsShort",
+      "text": "Met alle stappen gaat de stad naar ongeveer {0}% (doel {1}%). Er ontbreken nog {2} punten."
+    },
+    {
+      "key": "cityadvisor.coach.effect.wealthGoal",
+      "text": "Tot +{0} welvaart per woning: +{1} punten van het doel."
+    },
+    {
+      "key": "cityadvisor.coach.effect.wealthGoal.one",
+      "text": "Tot +{0} welvaart per woning: +{1} punt van het doel."
+    },
+    {
+      "key": "cityadvisor.coach.effect.wealthGoalLess",
+      "text": "Tot +{0} welvaart per woning: minder dan 1 punt van het doel."
+    },
+    {
+      "key": "cityadvisor.coach.do.taxClassFree",
+      "text": "Verlaag de belasting van {0} naar {1}%. Niemand betaalt die, dus het kost niets."
+    },
+    {
+      "key": "cityadvisor.coach.do.taxClassTo",
+      "text": "Verlaag de belasting van {0} naar {1}%."
+    },
+    {
+      "key": "cityadvisor.coach.do.fundingTax",
+      "text": "Verhoog de belasting van {0} met 1 punt om het te betalen."
+    },
+    {
+      "key": "cityadvisor.coach.effect.fundingGain",
+      "text": "Levert ongeveer {0} per maand op. De investering daalt met {1}%."
+    },
+    {
+      "key": "cityadvisor.finance.idleFund.gain",
+      "text": "Met {0} in het fonds levert het ongeveer {1} per maand op ({2}% per jaar). Met meer reserves dan schuld verlaagt het de inflatie met maximaal 1 punt."
+    },
+    {
+      "key": "cityadvisor.busadvice.slow.lossNote",
+      "text": "De langzaamste straat ({3} m, {4} rijstroken) neemt {5}% van de tijd van de lijn. De gemarkeerde straten samen: {6}%. Busbaan nu: {7} van {8} m."
+    },
+    {
+      "key": "cityadvisor.action.showLossStreet",
+      "text": "Toon de straat"
+    },
+    {
+      "key": "cityadvisor.action.showCorridorStreets",
+      "text": "Toon de straten"
+    },
+    {
+      "key": "cityadvisor.action.showDetour",
+      "text": "Toon de omleiding"
     }
   ]
 }
