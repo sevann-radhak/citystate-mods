@@ -770,7 +770,7 @@
     },
     {
       "key": "cityadvisor.plan.title",
-      "text": "Öneri: işaretçide {0}"
+      "text": "Öneri: işaretçinin yakınında boş bir yere {0}"
     },
     {
       "key": "cityadvisor.plan.why",
@@ -2314,7 +2314,7 @@
     },
     {
       "key": "cityadvisor.help.city.flow",
-      "text": "<b>Aylık bakiye</b>\nBir aydaki gelir eksi gider. Uzun süre negatif olması daha çok borç demektir."
+      "text": "<b>Aylık bakiye</b>\nOyun çubuğundaki (parantez içindeki) rakamla aynı: tam bir aydaki gelir eksi gider (vergiler eksi hizmetler, borç ve enflasyon). Oyun bunu her ay ve bütçeyi değiştirdiğinde günceller. İnşaat masrafları bu bakiyeden değil, kasadan çıkar. Uzun süre negatif olması daha çok borç demektir."
     },
     {
       "key": "cityadvisor.help.city.tax",
@@ -2454,11 +2454,11 @@
     },
     {
       "key": "cityadvisor.coach.tax.points",
-      "text": "Ayda 1 puan indir. Şimdi negatif bilanço olmadan {0} puan indirebilirsin (puan başına ayda {1})."
+      "text": "Şimdi negatif bilanço olmadan {0} puan indirebilirsin (puan başına ayda {1})."
     },
     {
       "key": "cityadvisor.coach.tax.points.one",
-      "text": "Ayda 1 puan indir. Şimdi negatif bilanço olmadan {0} puan indirebilirsin (puan başına ayda {1})."
+      "text": "Şimdi negatif bilanço olmadan {0} puan indirebilirsin (puan başına ayda {1})."
     },
     {
       "key": "cityadvisor.coach.tax.sources",
@@ -2575,6 +2575,10 @@
     {
       "key": "cityadvisor.coach.jobs",
       "text": "İşsizlik %{0}. İşletmeler yaklaşık {1} iş daha için yer istiyor. Ofis, dükkân veya sanayi bölgesi aç."
+    },
+    {
+      "key": "cityadvisor.coach.settling",
+      "text": "Şehir yeni yüklendi: oyun haritalarını hâlâ güncelliyor. Plan birkaç gün içinde geri gelir."
     },
     {
       "key": "cityadvisor.coach.pop",
@@ -3282,7 +3286,7 @@
     },
     {
       "key": "cityadvisor.coach.cost.props",
-      "text": "Maliyet: öğe başına küçük bir bakım (bütçe kalemi Parklar)"
+      "text": "Maliyet: ağaçlar ücretsiz; dekorasyon alanlarının küçük bir bakımı var (bütçe kalemi Parklar)"
     },
     {
       "key": "cityadvisor.coach.do.cutWaste",
@@ -3685,6 +3689,30 @@
       "text": "Bütçe penceresinde \"{9}\" ile {0} borç öde. Aylık bakiyen yaklaşık {7} artar. Kasada {8} kalır: en az 3 aylık gider."
     },
     {
+      "key": "cityadvisor.finance.idleDebt.fixTax",
+      "text": "Bütçe penceresinde \"{9}\" ile {0} borç öde. Aylık bakiyen yaklaşık {7} artar. Kasada {8} kalır: en az 3 aylık gider. Bu ek gelirle konut vergilerini yıldız hedefine doğru {10} puan daha indirebilirsin ({12}% veya altı, puan başına ayda {11})."
+    },
+    {
+      "key": "cityadvisor.finance.idleDebt.fixTax.one",
+      "text": "Bütçe penceresinde \"{9}\" ile {0} borç öde. Aylık bakiyen yaklaşık {7} artar. Kasada {8} kalır: en az 3 aylık gider. Bu ek gelirle konut vergilerini yıldız hedefine doğru {10} puan daha indirebilirsin ({12}% veya altı, puan başına ayda {11})."
+    },
+    {
+      "key": "cityadvisor.finance.idleTax.title",
+      "text": "Fazla nakit: konut vergilerini indir"
+    },
+    {
+      "key": "cityadvisor.finance.idleTax.cause",
+      "text": "Kasanda {0} var, 3 aylık giderden fazla, ve ayda {1} kazanıyorsun. Konut vergisi %{2}. Sonraki yıldız %{3} veya altını istiyor."
+    },
+    {
+      "key": "cityadvisor.finance.idleTax.fix",
+      "text": "Bütçe penceresinde konut vergilerini {4} puan indir. Her puan ayda yaklaşık {5} tutar. Bilançon pozitif kalır: ayda yaklaşık {6}."
+    },
+    {
+      "key": "cityadvisor.finance.idleTax.fix.one",
+      "text": "Bütçe penceresinde konut vergilerini {4} puan indir. Ayda yaklaşık {5} tutar. Bilançon pozitif kalır: ayda yaklaşık {6}."
+    },
+    {
       "key": "cityadvisor.finance.idleFund.title",
       "text": "Fazla nakit: {0} egemen fona aktar"
     },
@@ -3875,6 +3903,22 @@
     {
       "key": "cityadvisor.whatsnew.v132.expand.body",
       "text": "Dolu binalar: genişlet ya da yenisini yap, gerçek aylık maliyetle."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v140.plans.title",
+      "text": "Daha akıllı yıldız planları"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v140.plans.body",
+      "text": "İş eksikse planlar önce iş ister. Fazla nakit vergileri düşürür."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v140.icon.title",
+      "text": "Simge yerinde kalır"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v140.icon.body",
+      "text": "Çözünürlüğü değiştirdiğinde düğme köşesini korur."
     },
     {
       "key": "cityadvisor.finance.negative.causeNow",
@@ -4387,6 +4431,10 @@
     {
       "key": "cityadvisor.alert.workers.fixWait",
       "text": "Şimdilik yapacak bir şey yok. Birkaç gün bekleyin."
+    },
+    {
+      "key": "cityadvisor.alert.workers.fixNew",
+      "text": "Yeni bina: işçilerini ilk 3 ayında işe alır. Bekleyin, sonra tekrar kontrol edin."
     },
     {
       "key": "cityadvisor.alert.workers.fixRoute",

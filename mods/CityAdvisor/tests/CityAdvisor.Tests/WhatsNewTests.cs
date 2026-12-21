@@ -42,27 +42,33 @@ namespace CityAdvisor.Tests
         [InlineData("")]
         public void EveryOlderPlayerSeesTheThreeNewestCards(string lastSeen)
         {
-            Assert.Equal(new[] { TextKeys.WhatsNewV132ExpandTitle, TextKeys.WhatsNewV131HomeTitle, TextKeys.WhatsNewV131RiskTitle }, WhatsNew.CardsFor(lastSeen).Select(c => c.TitleKey));
+            Assert.Equal(new[] { TextKeys.WhatsNewV140PlansTitle, TextKeys.WhatsNewV140IconTitle, TextKeys.WhatsNewV132ExpandTitle }, WhatsNew.CardsFor(lastSeen).Select(c => c.TitleKey));
         }
 
         [Fact]
-        public void A130PlayerSeesTheCardsOf132And131()
+        public void A130PlayerSeesTheCardsOf140And132()
         {
-            Assert.Equal(new[] { TextKeys.WhatsNewV132ExpandTitle, TextKeys.WhatsNewV131HomeTitle, TextKeys.WhatsNewV131RiskTitle }, WhatsNew.CardsFor("1.3.0").Select(c => c.TitleKey));
+            Assert.Equal(new[] { TextKeys.WhatsNewV140PlansTitle, TextKeys.WhatsNewV140IconTitle, TextKeys.WhatsNewV132ExpandTitle }, WhatsNew.CardsFor("1.3.0").Select(c => c.TitleKey));
         }
 
         [Fact]
-        public void A131PlayerSeesOnlyTheCardOf132()
+        public void A131PlayerSeesTheCardsOf140And132()
         {
-            Assert.Equal(new[] { TextKeys.WhatsNewV132ExpandTitle }, WhatsNew.CardsFor("1.3.1").Select(c => c.TitleKey));
+            Assert.Equal(new[] { TextKeys.WhatsNewV140PlansTitle, TextKeys.WhatsNewV140IconTitle, TextKeys.WhatsNewV132ExpandTitle }, WhatsNew.CardsFor("1.3.1").Select(c => c.TitleKey));
         }
 
         [Theory]
-        [InlineData("1.3.2")]
+        [InlineData("1.4.0")]
         [InlineData("2.0")]
         public void APlayerWhoSawThisVersionSeesNothing(string lastSeen)
         {
             Assert.Empty(WhatsNew.CardsFor(lastSeen));
+        }
+
+        [Fact]
+        public void A132PlayerSeesOnlyTheCardsOf140()
+        {
+            Assert.Equal(new[] { TextKeys.WhatsNewV140PlansTitle, TextKeys.WhatsNewV140IconTitle }, WhatsNew.CardsFor("1.3.2").Select(c => c.TitleKey));
         }
 
         [Fact]
@@ -243,6 +249,7 @@ namespace CityAdvisor.Tests
         }
 
         [Theory]
+        [InlineData("1.3.2")]
         [InlineData("1.3.1")]
         [InlineData("1.3.0")]
         [InlineData("1.2.1")]

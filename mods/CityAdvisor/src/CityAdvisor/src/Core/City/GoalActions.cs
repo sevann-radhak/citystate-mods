@@ -45,6 +45,11 @@ namespace CityAdvisor.src.Core.City
                 return Array.Empty<CoachAction>();
             }
 
+            if (input.Report?.Overview?.Settling == true)
+            {
+                return Array.Empty<CoachAction>();   // 1.4.0 R2: no actions from the values of the empty maps after a load
+            }
+
             var list = new List<CoachAction>();
             switch (goal.LabelKey)
             {
@@ -87,8 +92,15 @@ namespace CityAdvisor.src.Core.City
                 default:
                     if (goal.LabelKey.StartsWith("ms_pop", StringComparison.Ordinal))
                     {
+                        // 1.4.0 R8: residents come for jobs. With unemployment and businesses asking for land, jobs go first,
+                        // and more homes would only add jobless residents.
+                        bool jobsFirst = JobsLimitGrowth(input.Economy);
+                        if (jobsFirst)
+                        {
+                            Add(list, new TextRef(CoachKeys.DoJobs), null, FreeCost);
+                        }
                         PulseActions(list, input, 14, 3);
-                        if (input.Economy != null && input.Economy.ResidentialDemand > 0f)
+                        if (input.Economy != null && input.Economy.ResidentialDemand > 0f && !jobsFirst)
                         {
                             Add(list, new TextRef(CoachKeys.DoHomes), null, FreeCost);
                         }
@@ -445,6 +457,15 @@ namespace CityAdvisor.src.Core.City
             DemandLine advanced = demand?.Of(TaxClass.AdvancedRetail);
             return basic != null && advanced != null && basic.Demand <= 0f && advanced.Demand <= 0f;
         }
+
+        /// <summary>1.4.0 R8: businesses ask for land for jobs while unemployment is from 8 %: jobs limit the growth. False without economy data.</summary>
+        public static bool JobsLimitGrowth(CityEconomy e) => e != null && e.Unemployment >= JobsFirstRate && e.JobDemand >= MinJobDemand;
+
+        /// <summary>The unemployment (percent) from which the game's growth slows (the "jobs|growth" card starts here too).</summary>
+        public const float JobsFirstRate = 8f;
+
+        /// <summary>The business demand below which zoning for jobs is not worth a step (as the unemployment card: 10 jobs).</summary>
+        public const float MinJobDemand = 10f;
 
         /// <summary>1.3.2 F4: no residential demand, or unemployment of 8 % or more. False without economy data.</summary>
         public static bool HomesForJobsNotNeeded(CityEconomy e) => e != null && (e.ResidentialDemand <= 0f || e.Unemployment >= 8f);

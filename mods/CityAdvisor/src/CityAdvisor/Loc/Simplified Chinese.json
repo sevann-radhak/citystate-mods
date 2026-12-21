@@ -770,7 +770,7 @@
     },
     {
       "key": "cityadvisor.plan.title",
-      "text": "方案：{0}（标记点）"
+      "text": "方案：在标记点附近的空地建{0}"
     },
     {
       "key": "cityadvisor.plan.why",
@@ -2314,7 +2314,7 @@
     },
     {
       "key": "cityadvisor.help.city.flow",
-      "text": "<b>月度收支</b>\n一个月内的收入减去成本。长期为负意味着债务增加。"
+      "text": "<b>月度收支</b>\n与游戏栏（括号内）的数字相同：一整个月的收入减去成本（税收减去服务、债务和通胀）。游戏每月以及你修改预算时更新它。建造费用从现金中扣除，而不是从这个收支中扣除。长期为负意味着债务增加。"
     },
     {
       "key": "cityadvisor.help.city.tax",
@@ -2454,11 +2454,11 @@
     },
     {
       "key": "cityadvisor.coach.tax.points",
-      "text": "每月降 1 点。现在可以降 {0} 点而收支不为负（每点每月 {1}）。"
+      "text": "现在可以降 {0} 点而收支不为负（每点每月 {1}）。"
     },
     {
       "key": "cityadvisor.coach.tax.points.one",
-      "text": "每月降 1 点。现在可以降 {0} 点而收支不为负（每点每月 {1}）。"
+      "text": "现在可以降 {0} 点而收支不为负（每点每月 {1}）。"
     },
     {
       "key": "cityadvisor.coach.tax.sources",
@@ -2575,6 +2575,10 @@
     {
       "key": "cityadvisor.coach.jobs",
       "text": "失业率 {0}%。企业需要约{1}个岗位的空间。划出办公、商业或工业区。"
+    },
+    {
+      "key": "cityadvisor.coach.settling",
+      "text": "城市刚刚加载：游戏仍在更新地图。计划将在几天后恢复。"
     },
     {
       "key": "cityadvisor.coach.pop",
@@ -3282,7 +3286,7 @@
     },
     {
       "key": "cityadvisor.coach.cost.props",
-      "text": "费用：每件物品有少量维护费（预算项目 公园）"
+      "text": "费用：树木免费；装饰区域有少量维护费（预算项目 公园）"
     },
     {
       "key": "cityadvisor.coach.do.cutWaste",
@@ -3685,6 +3689,30 @@
       "text": "在预算窗口中，用\"{9}\"偿还{0}债务。你的每月结余约增加{7}。你将保留{8}现金：至少3个月的成本。"
     },
     {
+      "key": "cityadvisor.finance.idleDebt.fixTax",
+      "text": "在预算窗口中，用\"{9}\"偿还{0}债务。你的每月结余约增加{7}。你将保留{8}现金：至少3个月的成本。多出的收入可让你再把住宅税降低 {10} 点，接近星级目标（{12}% 或以下，每点每月 {11}）。"
+    },
+    {
+      "key": "cityadvisor.finance.idleDebt.fixTax.one",
+      "text": "在预算窗口中，用\"{9}\"偿还{0}债务。你的每月结余约增加{7}。你将保留{8}现金：至少3个月的成本。多出的收入可让你再把住宅税降低 {10} 点，接近星级目标（{12}% 或以下，每点每月 {11}）。"
+    },
+    {
+      "key": "cityadvisor.finance.idleTax.title",
+      "text": "闲置资金：降低住宅税"
+    },
+    {
+      "key": "cityadvisor.finance.idleTax.cause",
+      "text": "你有 {0} 现金，超过 3 个月的支出，每月盈余 {1}。住宅税为 {2}%。下一颗星要求 {3}% 或以下。"
+    },
+    {
+      "key": "cityadvisor.finance.idleTax.fix",
+      "text": "在预算窗口中把住宅税降低 {4} 点。每点每月约 {5}。收支仍为正：每月约 {6}。"
+    },
+    {
+      "key": "cityadvisor.finance.idleTax.fix.one",
+      "text": "在预算窗口中把住宅税降低 {4} 点。每月约 {5}。收支仍为正：每月约 {6}。"
+    },
+    {
       "key": "cityadvisor.finance.idleFund.title",
       "text": "闲置现金：将{0}转入主权基金"
     },
@@ -3875,6 +3903,22 @@
     {
       "key": "cityadvisor.whatsnew.v132.expand.body",
       "text": "满员建筑：扩建或新建，并显示真实的月度费用。"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v140.plans.title",
+      "text": "更聪明的星级计划"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v140.plans.body",
+      "text": "缺少工作时，计划会先要求增加就业。闲置资金用于降低税率。"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v140.icon.title",
+      "text": "图标不再移动"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v140.icon.body",
+      "text": "更改分辨率时按钮保持在原来的角落。"
     },
     {
       "key": "cityadvisor.finance.negative.causeNow",
@@ -4387,6 +4431,10 @@
     {
       "key": "cityadvisor.alert.workers.fixWait",
       "text": "现在无需操作。等几天再说。"
+    },
+    {
+      "key": "cityadvisor.alert.workers.fixNew",
+      "text": "新建筑：它会在最初 3 个月内招聘工人。请等待，然后再检查。"
     },
     {
       "key": "cityadvisor.alert.workers.fixRoute",

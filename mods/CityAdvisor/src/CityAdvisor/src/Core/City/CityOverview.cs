@@ -27,8 +27,11 @@ namespace CityAdvisor.src.Core.City
         /// </summary>
         public bool Settling { get; init; }
 
-        /// <summary>3 passes of warm-up, then one full pass with the real maps that clears the counters of the warm-up.</summary>
-        public const int SettledPasses = 5;
+        /// <summary>
+        /// 3 passes of warm-up, then 8 passes: the game updates one lot in 8 each pass (lotIndex % 8), so after 8 passes every
+        /// lot has its real nature and land value (1.4.0 R2/C5: 5 passes left some lots with the values of the empty maps).
+        /// </summary>
+        public const int SettledPasses = 11;
 
         /// <summary>
         /// 1.3.0: false for the first seconds after a load, when the game's GDP or its population goal is still 0. The goals and the

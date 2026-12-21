@@ -67,5 +67,8 @@ namespace CityAdvisor.src.Core.Outcomes
         public int Jobs { get; init; }
 
         public int Workers { get; init; }
+
+        /// <summary>1.4.0 R9: months since the building was built (World.totalMonths - builtMonth). Null when not read.</summary>
+        public int? AgeMonths { get; init; }
     }
 }

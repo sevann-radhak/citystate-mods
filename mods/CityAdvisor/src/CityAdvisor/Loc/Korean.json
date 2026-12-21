@@ -770,7 +770,7 @@
     },
     {
       "key": "cityadvisor.plan.title",
-      "text": "제안: 핀 위치의 {0}"
+      "text": "제안: 핀 근처 빈 땅에 {0}"
     },
     {
       "key": "cityadvisor.plan.why",
@@ -2314,7 +2314,7 @@
     },
     {
       "key": "cityadvisor.help.city.flow",
-      "text": "<b>월 수지</b>\n한 달의 수입에서 비용을 뺀 값. 오래 마이너스이면 부채가 늘어납니다."
+      "text": "<b>월 수지</b>\n게임 바(괄호 안)와 같은 수치입니다: 한 달 전체의 수입에서 비용을 뺀 값(세금에서 서비스, 부채, 인플레이션을 뺌). 게임은 매달, 그리고 예산을 바꿀 때 갱신합니다. 건설비는 이 수지가 아니라 현금에서 빠집니다. 오래 마이너스이면 부채가 늘어납니다."
     },
     {
       "key": "cityadvisor.help.city.tax",
@@ -2454,11 +2454,11 @@
     },
     {
       "key": "cityadvisor.coach.tax.points",
-      "text": "한 달에 1포인트씩 낮추세요. 수지가 적자가 되지 않게 지금 {0}포인트 낮출 수 있습니다(포인트당 월 {1})."
+      "text": "수지가 적자가 되지 않게 지금 {0}포인트 낮출 수 있습니다(포인트당 월 {1})."
     },
     {
       "key": "cityadvisor.coach.tax.points.one",
-      "text": "한 달에 1포인트씩 낮추세요. 수지가 적자가 되지 않게 지금 {0}포인트 낮출 수 있습니다(포인트당 월 {1})."
+      "text": "수지가 적자가 되지 않게 지금 {0}포인트 낮출 수 있습니다(포인트당 월 {1})."
     },
     {
       "key": "cityadvisor.coach.tax.sources",
@@ -2575,6 +2575,10 @@
     {
       "key": "cityadvisor.coach.jobs",
       "text": "실업률 {0}%. 기업들은 약 {1}개의 일자리를 늘릴 공간을 원합니다. 사무실, 상업 또는 산업 구역을 지정하세요."
+    },
+    {
+      "key": "cityadvisor.coach.settling",
+      "text": "도시를 방금 불러왔습니다. 게임이 아직 지도를 갱신하고 있습니다. 며칠 뒤에 계획이 다시 나타납니다."
     },
     {
       "key": "cityadvisor.coach.pop",
@@ -3282,7 +3286,7 @@
     },
     {
       "key": "cityadvisor.coach.cost.props",
-      "text": "비용: 물건마다 작은 유지비 (예산 항목 공원)"
+      "text": "비용: 나무는 무료, 장식 구역은 작은 유지비 (예산 항목 공원)"
     },
     {
       "key": "cityadvisor.coach.do.cutWaste",
@@ -3685,6 +3689,30 @@
       "text": "예산 창에서 \"{9}\"로 부채를 {0}만큼 상환하세요. 월간 잔액이 약 {7} 늘어납니다. 현금 {8}이 남습니다: 최소 3개월치 비용입니다."
     },
     {
+      "key": "cityadvisor.finance.idleDebt.fixTax",
+      "text": "예산 창에서 \"{9}\"로 부채를 {0}만큼 상환하세요. 월간 잔액이 약 {7} 늘어납니다. 현금 {8}이 남습니다: 최소 3개월치 비용입니다. 이 추가분으로 별 목표({12}% 이하, 포인트당 월 {11})를 향해 주거세를 {10}포인트 더 낮출 수 있습니다."
+    },
+    {
+      "key": "cityadvisor.finance.idleDebt.fixTax.one",
+      "text": "예산 창에서 \"{9}\"로 부채를 {0}만큼 상환하세요. 월간 잔액이 약 {7} 늘어납니다. 현금 {8}이 남습니다: 최소 3개월치 비용입니다. 이 추가분으로 별 목표({12}% 이하, 포인트당 월 {11})를 향해 주거세를 {10}포인트 더 낮출 수 있습니다."
+    },
+    {
+      "key": "cityadvisor.finance.idleTax.title",
+      "text": "여유 자금: 주거세를 낮추세요"
+    },
+    {
+      "key": "cityadvisor.finance.idleTax.cause",
+      "text": "현금 {0}이(가) 있어 3개월 비용보다 많고, 매달 {1}을(를) 벌고 있습니다. 주거세는 {2}%입니다. 다음 별은 {3}% 이하를 요구합니다."
+    },
+    {
+      "key": "cityadvisor.finance.idleTax.fix",
+      "text": "예산 창에서 주거세를 {4}포인트 낮추세요. 포인트당 월 약 {5}입니다. 수지는 흑자로 유지됩니다: 월 약 {6}."
+    },
+    {
+      "key": "cityadvisor.finance.idleTax.fix.one",
+      "text": "예산 창에서 주거세를 {4}포인트 낮추세요. 월 약 {5}입니다. 수지는 흑자로 유지됩니다: 월 약 {6}."
+    },
+    {
       "key": "cityadvisor.finance.idleFund.title",
       "text": "남는 현금: {0}을 국부 펀드로 옮기세요"
     },
@@ -3875,6 +3903,22 @@
     {
       "key": "cityadvisor.whatsnew.v132.expand.body",
       "text": "가득 찬 건물: 확장 또는 신축을 실제 월 비용과 함께 표시."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v140.plans.title",
+      "text": "더 똑똑한 별 계획"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v140.plans.body",
+      "text": "일자리가 부족하면 계획이 먼저 일자리를 요청합니다. 여유 자금으로 세금을 낮춥니다."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v140.icon.title",
+      "text": "아이콘 고정"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v140.icon.body",
+      "text": "해상도를 바꿔도 버튼이 같은 모서리에 남습니다."
     },
     {
       "key": "cityadvisor.finance.negative.causeNow",
@@ -4387,6 +4431,10 @@
     {
       "key": "cityadvisor.alert.workers.fixWait",
       "text": "지금은 할 일이 없습니다. 며칠 기다리세요."
+    },
+    {
+      "key": "cityadvisor.alert.workers.fixNew",
+      "text": "새 건물입니다. 처음 3개월 동안 직원을 고용합니다. 기다린 다음 다시 확인하세요."
     },
     {
       "key": "cityadvisor.alert.workers.fixRoute",

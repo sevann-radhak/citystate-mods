@@ -770,7 +770,7 @@
     },
     {
       "key": "cityadvisor.plan.title",
-      "text": "Proposta: {0} no ponto"
+      "text": "Proposta: {0} perto do ponto (em um espaço livre)"
     },
     {
       "key": "cityadvisor.plan.why",
@@ -2314,7 +2314,7 @@
     },
     {
       "key": "cityadvisor.help.city.flow",
-      "text": "<b>Saldo mensal</b>\nReceita menos custos em um mês. Negativo por muito tempo significa mais dívida."
+      "text": "<b>Saldo mensal</b>\nO mesmo número da barra do jogo (entre parênteses): receita menos custos de um mês inteiro (impostos menos serviços, dívida e inflação). O jogo o atualiza todo mês e quando você muda o orçamento. As obras são pagas com o caixa, não com este saldo. Negativo por muito tempo significa mais dívida."
     },
     {
       "key": "cityadvisor.help.city.tax",
@@ -2454,11 +2454,11 @@
     },
     {
       "key": "cityadvisor.coach.tax.points",
-      "text": "Baixe 1 ponto por mês. Agora você pode baixar {0} pontos sem saldo negativo ({1}/mês por ponto)."
+      "text": "Agora você pode baixar {0} pontos sem saldo negativo ({1}/mês por ponto)."
     },
     {
       "key": "cityadvisor.coach.tax.points.one",
-      "text": "Baixe 1 ponto por mês. Agora você pode baixar {0} ponto sem saldo negativo ({1}/mês por ponto)."
+      "text": "Agora você pode baixar {0} ponto sem saldo negativo ({1}/mês por ponto)."
     },
     {
       "key": "cityadvisor.coach.tax.sources",
@@ -2575,6 +2575,10 @@
     {
       "key": "cityadvisor.coach.jobs",
       "text": "Desemprego {0}%. As empresas querem espaço para cerca de {1} empregos a mais. Zoneie escritórios, comércio ou indústria."
+    },
+    {
+      "key": "cityadvisor.coach.settling",
+      "text": "A cidade acabou de ser carregada: o jogo ainda está atualizando os mapas. O plano volta em alguns dias."
     },
     {
       "key": "cityadvisor.coach.pop",
@@ -3282,7 +3286,7 @@
     },
     {
       "key": "cityadvisor.coach.cost.props",
-      "text": "Custo: uma pequena manutenção por item (linha do orçamento Parques)"
+      "text": "Custo: árvores são grátis; áreas de decoração têm pequena manutenção (linha do orçamento Parques)"
     },
     {
       "key": "cityadvisor.coach.do.cutWaste",
@@ -3685,6 +3689,30 @@
       "text": "Na janela Orçamento, pague {0} da dívida com \"{9}\". Seu balanço mensal sobe cerca de {7}. Você fica com {8} em caixa: pelo menos 3 meses de custos."
     },
     {
+      "key": "cityadvisor.finance.idleDebt.fixTax",
+      "text": "Na janela Orçamento, pague {0} da dívida com \"{9}\". Seu balanço mensal sobe cerca de {7}. Você fica com {8} em caixa: pelo menos 3 meses de custos. Com esse extra você pode baixar os impostos residenciais mais {10} pontos rumo à meta da estrela ({12}% ou menos, {11}/mês por ponto)."
+    },
+    {
+      "key": "cityadvisor.finance.idleDebt.fixTax.one",
+      "text": "Na janela Orçamento, pague {0} da dívida com \"{9}\". Seu balanço mensal sobe cerca de {7}. Você fica com {8} em caixa: pelo menos 3 meses de custos. Com esse extra você pode baixar os impostos residenciais mais {10} ponto rumo à meta da estrela ({12}% ou menos, {11}/mês por ponto)."
+    },
+    {
+      "key": "cityadvisor.finance.idleTax.title",
+      "text": "Dinheiro sobrando: baixe os impostos residenciais"
+    },
+    {
+      "key": "cityadvisor.finance.idleTax.cause",
+      "text": "Você tem {0} em caixa, mais de 3 meses de custos, e ganha {1} por mês. O imposto residencial está em {2}%. A próxima estrela pede {3}% ou menos."
+    },
+    {
+      "key": "cityadvisor.finance.idleTax.fix",
+      "text": "Na janela Orçamento, baixe os impostos residenciais em {4} pontos. Cada ponto custa cerca de {5} por mês. Seu saldo continua positivo: cerca de {6} por mês."
+    },
+    {
+      "key": "cityadvisor.finance.idleTax.fix.one",
+      "text": "Na janela Orçamento, baixe os impostos residenciais em {4} ponto. Custa cerca de {5} por mês. Seu saldo continua positivo: cerca de {6} por mês."
+    },
+    {
       "key": "cityadvisor.finance.idleFund.title",
       "text": "Caixa sobrando: passe {0} para o fundo soberano"
     },
@@ -3875,6 +3903,22 @@
     {
       "key": "cityadvisor.whatsnew.v132.expand.body",
       "text": "Prédios cheios: ampliar ou construir, com o custo mensal real."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v140.plans.title",
+      "text": "Planos de estrela mais espertos"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v140.plans.body",
+      "text": "Os planos pedem empregos primeiro se falta trabalho. Dinheiro sobrando baixa impostos."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v140.icon.title",
+      "text": "Ícone fica no lugar"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v140.icon.body",
+      "text": "O botão mantém seu canto quando você muda a resolução."
     },
     {
       "key": "cityadvisor.finance.negative.causeNow",
@@ -4387,6 +4431,10 @@
     {
       "key": "cityadvisor.alert.workers.fixWait",
       "text": "Nada a fazer agora. Espere alguns dias."
+    },
+    {
+      "key": "cityadvisor.alert.workers.fixNew",
+      "text": "Prédio novo: ele contrata seus trabalhadores nos primeiros 3 meses. Espere e verifique de novo depois."
     },
     {
       "key": "cityadvisor.alert.workers.fixRoute",

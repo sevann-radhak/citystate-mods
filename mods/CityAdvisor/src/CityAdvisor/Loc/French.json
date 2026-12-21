@@ -770,7 +770,7 @@
     },
     {
       "key": "cityadvisor.plan.title",
-      "text": "Proposition : {0} au point"
+      "text": "Proposition : {0} près du point (sur un terrain libre)"
     },
     {
       "key": "cityadvisor.plan.why",
@@ -2314,7 +2314,7 @@
     },
     {
       "key": "cityadvisor.help.city.flow",
-      "text": "<b>Solde mensuel</b>\nRevenus moins dépenses sur un mois. Négatif longtemps = plus de dette."
+      "text": "<b>Solde mensuel</b>\nLe même chiffre que la barre du jeu (entre parenthèses) : revenus moins dépenses sur un mois entier (impôts moins services, dette et inflation). Le jeu le met à jour chaque mois et quand vous changez le budget. Les constructions sont payées avec la trésorerie, pas avec ce solde. Négatif longtemps = plus de dette."
     },
     {
       "key": "cityadvisor.help.city.tax",
@@ -2454,11 +2454,11 @@
     },
     {
       "key": "cityadvisor.coach.tax.points",
-      "text": "Baissez de 1 point par mois. Vous pouvez baisser de {0} points maintenant sans solde négatif ({1}/mois par point)."
+      "text": "Vous pouvez baisser de {0} points maintenant sans solde négatif ({1}/mois par point)."
     },
     {
       "key": "cityadvisor.coach.tax.points.one",
-      "text": "Baissez de 1 point par mois. Vous pouvez baisser de {0} point maintenant sans solde négatif ({1}/mois par point)."
+      "text": "Vous pouvez baisser de {0} point maintenant sans solde négatif ({1}/mois par point)."
     },
     {
       "key": "cityadvisor.coach.tax.sources",
@@ -2575,6 +2575,10 @@
     {
       "key": "cityadvisor.coach.jobs",
       "text": "Chômage {0}%. Les entreprises veulent de la place pour environ {1} emplois de plus. Zonez des bureaux, des commerces ou de l'industrie."
+    },
+    {
+      "key": "cityadvisor.coach.settling",
+      "text": "La ville vient d'être chargée : le jeu met encore ses cartes à jour. Le plan revient dans quelques jours."
     },
     {
       "key": "cityadvisor.coach.pop",
@@ -3282,7 +3286,7 @@
     },
     {
       "key": "cityadvisor.coach.cost.props",
-      "text": "Coût : un petit entretien par objet (ligne du budget Parcs)"
+      "text": "Coût : les arbres sont gratuits ; les zones de décoration ont un petit entretien (ligne du budget Parcs)"
     },
     {
       "key": "cityadvisor.coach.do.cutWaste",
@@ -3685,6 +3689,30 @@
       "text": "Dans la fenêtre Budget, remboursez {0} de dette avec \"{9}\". Votre solde mensuel augmente d'environ {7}. Il vous reste {8} en caisse : au moins 3 mois de coûts."
     },
     {
+      "key": "cityadvisor.finance.idleDebt.fixTax",
+      "text": "Dans la fenêtre Budget, remboursez {0} de dette avec \"{9}\". Votre solde mensuel augmente d'environ {7}. Il vous reste {8} en caisse : au moins 3 mois de coûts. Ce gain vous permet de baisser les impôts résidentiels de {10} points de plus vers l'objectif de l'étoile ({12}% ou moins, {11}/mois par point)."
+    },
+    {
+      "key": "cityadvisor.finance.idleDebt.fixTax.one",
+      "text": "Dans la fenêtre Budget, remboursez {0} de dette avec \"{9}\". Votre solde mensuel augmente d'environ {7}. Il vous reste {8} en caisse : au moins 3 mois de coûts. Ce gain vous permet de baisser les impôts résidentiels de {10} point de plus vers l'objectif de l'étoile ({12}% ou moins, {11}/mois par point)."
+    },
+    {
+      "key": "cityadvisor.finance.idleTax.title",
+      "text": "Trésorerie en trop : baissez les impôts résidentiels"
+    },
+    {
+      "key": "cityadvisor.finance.idleTax.cause",
+      "text": "Vous avez {0} en caisse, plus de 3 mois de dépenses, et vous gagnez {1} par mois. L'impôt résidentiel est à {2}%. La prochaine étoile demande {3}% ou moins."
+    },
+    {
+      "key": "cityadvisor.finance.idleTax.fix",
+      "text": "Dans la fenêtre Budget, baissez les impôts résidentiels de {4} points. Chaque point coûte environ {5} par mois. Votre solde reste positif : environ {6} par mois."
+    },
+    {
+      "key": "cityadvisor.finance.idleTax.fix.one",
+      "text": "Dans la fenêtre Budget, baissez les impôts résidentiels de {4} point. Cela coûte environ {5} par mois. Votre solde reste positif : environ {6} par mois."
+    },
+    {
       "key": "cityadvisor.finance.idleFund.title",
       "text": "Caisse en trop : versez {0} dans le fonds souverain"
     },
@@ -3875,6 +3903,22 @@
     {
       "key": "cityadvisor.whatsnew.v132.expand.body",
       "text": "Bâtiments pleins : agrandir ou construire, avec le vrai coût mensuel."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v140.plans.title",
+      "text": "Plans d'étoile plus malins"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v140.plans.body",
+      "text": "Les plans demandent d'abord des emplois si le travail manque. La trésorerie en trop baisse les impôts."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v140.icon.title",
+      "text": "L'icône reste en place"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v140.icon.body",
+      "text": "Le bouton garde son coin quand vous changez la résolution."
     },
     {
       "key": "cityadvisor.finance.negative.causeNow",
@@ -4387,6 +4431,10 @@
     {
       "key": "cityadvisor.alert.workers.fixWait",
       "text": "Rien à faire pour l'instant. Attendez quelques jours."
+    },
+    {
+      "key": "cityadvisor.alert.workers.fixNew",
+      "text": "Bâtiment neuf : il embauche ses travailleurs pendant ses 3 premiers mois. Attendez, puis vérifiez à nouveau."
     },
     {
       "key": "cityadvisor.alert.workers.fixRoute",

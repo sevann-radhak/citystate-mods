@@ -770,7 +770,7 @@
     },
     {
       "key": "cityadvisor.plan.title",
-      "text": "Vorschlag: {0} am Punkt"
+      "text": "Vorschlag: {0} nahe dem Punkt (auf freiem Platz)"
     },
     {
       "key": "cityadvisor.plan.why",
@@ -2314,7 +2314,7 @@
     },
     {
       "key": "cityadvisor.help.city.flow",
-      "text": "<b>Monatsbilanz</b>\nEinnahmen minus Kosten eines Monats. Lange negativ heißt mehr Schulden."
+      "text": "<b>Monatsbilanz</b>\nDieselbe Zahl wie in der Leiste des Spiels (in Klammern): Einnahmen minus Kosten eines ganzen Monats (Steuern minus Dienste, Schulden und Inflation). Das Spiel aktualisiert sie jeden Monat und wenn du das Budget änderst. Baukosten gehen von der Kasse ab, nicht von dieser Bilanz. Lange negativ heißt mehr Schulden."
     },
     {
       "key": "cityadvisor.help.city.tax",
@@ -2454,11 +2454,11 @@
     },
     {
       "key": "cityadvisor.coach.tax.points",
-      "text": "Senke 1 Punkt pro Monat. Du kannst jetzt {0} Punkte senken, ohne negative Bilanz ({1}/Monat pro Punkt)."
+      "text": "Du kannst jetzt {0} Punkte senken, ohne negative Bilanz ({1}/Monat pro Punkt)."
     },
     {
       "key": "cityadvisor.coach.tax.points.one",
-      "text": "Senke 1 Punkt pro Monat. Du kannst jetzt {0} Punkt senken, ohne negative Bilanz ({1}/Monat pro Punkt)."
+      "text": "Du kannst jetzt {0} Punkt senken, ohne negative Bilanz ({1}/Monat pro Punkt)."
     },
     {
       "key": "cityadvisor.coach.tax.sources",
@@ -2575,6 +2575,10 @@
     {
       "key": "cityadvisor.coach.jobs",
       "text": "Arbeitslosigkeit {0}%. Betriebe wollen Platz für etwa {1} weitere Jobs. Weise Büros, Läden oder Industrie aus."
+    },
+    {
+      "key": "cityadvisor.coach.settling",
+      "text": "Die Stadt wurde gerade geladen: Das Spiel aktualisiert noch seine Karten. Der Plan kommt in ein paar Tagen zurück."
     },
     {
       "key": "cityadvisor.coach.pop",
@@ -3282,7 +3286,7 @@
     },
     {
       "key": "cityadvisor.coach.cost.props",
-      "text": "Kosten: ein kleiner Unterhalt pro Objekt (Budgetposten Parks)"
+      "text": "Kosten: Bäume sind kostenlos; Dekorationsflächen haben kleinen Unterhalt (Budgetposten Parks)"
     },
     {
       "key": "cityadvisor.coach.do.cutWaste",
@@ -3685,6 +3689,30 @@
       "text": "Zahle im Fenster Haushalt {0} Schulden mit \"{9}\" zurück. Deine monatliche Bilanz steigt um etwa {7}. Du behältst {8} in der Kasse: mindestens 3 Monate Kosten."
     },
     {
+      "key": "cityadvisor.finance.idleDebt.fixTax",
+      "text": "Zahle im Fenster Haushalt {0} Schulden mit \"{9}\" zurück. Deine monatliche Bilanz steigt um etwa {7}. Du behältst {8} in der Kasse: mindestens 3 Monate Kosten. Mit diesem Plus kannst du die Wohnsteuern um {10} weitere Punkte Richtung Sternziel senken ({12}% oder weniger, {11}/Monat pro Punkt)."
+    },
+    {
+      "key": "cityadvisor.finance.idleDebt.fixTax.one",
+      "text": "Zahle im Fenster Haushalt {0} Schulden mit \"{9}\" zurück. Deine monatliche Bilanz steigt um etwa {7}. Du behältst {8} in der Kasse: mindestens 3 Monate Kosten. Mit diesem Plus kannst du die Wohnsteuern um {10} weiteren Punkt Richtung Sternziel senken ({12}% oder weniger, {11}/Monat pro Punkt)."
+    },
+    {
+      "key": "cityadvisor.finance.idleTax.title",
+      "text": "Überschüssiges Geld: Wohnsteuern senken"
+    },
+    {
+      "key": "cityadvisor.finance.idleTax.cause",
+      "text": "Du hast {0} in der Kasse, mehr als 3 Monate Kosten, und verdienst {1} im Monat. Die Wohnsteuer liegt bei {2}%. Der nächste Stern verlangt {3}% oder weniger."
+    },
+    {
+      "key": "cityadvisor.finance.idleTax.fix",
+      "text": "Senke im Budgetfenster die Wohnsteuern um {4} Punkte. Jeder Punkt kostet etwa {5} im Monat. Deine Bilanz bleibt positiv: etwa {6} im Monat."
+    },
+    {
+      "key": "cityadvisor.finance.idleTax.fix.one",
+      "text": "Senke im Budgetfenster die Wohnsteuern um {4} Punkt. Das kostet etwa {5} im Monat. Deine Bilanz bleibt positiv: etwa {6} im Monat."
+    },
+    {
       "key": "cityadvisor.finance.idleFund.title",
       "text": "Überschüssige Kasse: {0} in den Staatsfonds legen"
     },
@@ -3875,6 +3903,22 @@
     {
       "key": "cityadvisor.whatsnew.v132.expand.body",
       "text": "Volle Gebäude: erweitern oder bauen, mit den echten Monatskosten."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v140.plans.title",
+      "text": "Klügere Sternpläne"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v140.plans.body",
+      "text": "Pläne verlangen zuerst Jobs, wenn Arbeit fehlt. Überschüssiges Geld senkt Steuern."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v140.icon.title",
+      "text": "Symbol bleibt stehen"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v140.icon.body",
+      "text": "Der Knopf behält seine Ecke, wenn du die Auflösung änderst."
     },
     {
       "key": "cityadvisor.finance.negative.causeNow",
@@ -4387,6 +4431,10 @@
     {
       "key": "cityadvisor.alert.workers.fixWait",
       "text": "Jetzt gibt es nichts zu tun. Warte ein paar Tage."
+    },
+    {
+      "key": "cityadvisor.alert.workers.fixNew",
+      "text": "Neues Gebäude: Es stellt seine Arbeiter in den ersten 3 Monaten ein. Warte und prüfe es danach erneut."
     },
     {
       "key": "cityadvisor.alert.workers.fixRoute",

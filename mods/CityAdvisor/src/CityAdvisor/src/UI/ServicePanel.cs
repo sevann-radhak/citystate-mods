@@ -730,6 +730,7 @@ namespace CityAdvisor.src.UI
             }
             NatureSummary nature = report.Nature;
             t.Add(nature != null && nature.HasHomes);
+            t.Add(report.Overview?.Settling == true);
             t.Add(nature?.Average ?? 0f, 10);
             t.Add(nature?.ShareBelowGood ?? 0f, 10);
             IReadOnlyList<ParkSnapshot> parks = report.Parks;
@@ -2587,6 +2588,14 @@ namespace CityAdvisor.src.UI
             if (nature == null || !nature.HasHomes)
             {
                 _ = Text(r, CardMuted(host.Text.Get(TextKeys.CardNone)), 18, 96, 275, 34, 28);
+                return;
+            }
+
+            if (host.Report?.Overview?.Settling == true)
+            {
+                // 1.4.0 C5: just after a load the nature comes from empty maps: no number until every lot is updated.
+                _ = Text(r, "<b>…</b>", 18, 50, 120, 50, 46);
+                Help(r, "nature", TextKeys.CardNatureHelp, 250f, 60f, 130f, 160f);
                 return;
             }
 

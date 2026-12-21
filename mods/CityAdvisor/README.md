@@ -2,7 +2,19 @@
 
 A read-only advisor for Citystate Metropolis. It shows public services, explains problems, and proposes where to build next. It never changes the city.
 
-**Version:** 1.3.2 · **Languages:** 14 · **Tests:** 1369 (+19 local contract tests) · **License:** MIT
+**Version:** 1.4.0 · **Languages:** 14 · **Tests:** 1393 (+19 local contract tests) · **License:** MIT
+
+## Changes in 1.4.0
+
+From a third playtest toward star 3 (11,000 to 14,700 residents). Details: [`docs/SPEC-v1.4.0.md`](../../docs/SPEC-v1.4.0.md), [`docs/playtest-1.4.0/INFORME-3.md`](../../docs/playtest-1.4.0/INFORME-3.md).
+
+- **Floating icon stays put.** The icon is anchored to the nearest edge with a fixed distance, so it keeps its place when the resolution changes. The default place is the same (right edge). Old saved positions convert once.
+- **Jobs first.** With unemployment of 8 % or more and businesses that want room, the residents plan asks for offices, shops or industry first, not more homes.
+- **New buildings.** A building younger than 3 months with missing workers gets a Watch card ("it hires its workers in its first 3 months"), not a critical one.
+- **Spare cash and the tax goal in one model.** With debt, the card says how many points of residential tax the monthly gain pays. Without debt and with the tax goal open, the card lowers the tax before it proposes the fund.
+- **After a load.** The mod waits until the game updates every lot (11 passes): the Nature tile shows "…" and the star plan says the maps are still updating.
+- **Clearer texts.** The tax plan text no longer says "1 point per month"; the monthly balance help says it is the same figure as the game's bar; the site pin says "near the pin (on a free spot)"; trees are free and decoration areas have an upkeep.
+- **Tutorials (release rule).** The welcome tour is unchanged (about 29 s, limit 30 s). What's new has two 1.4.0 cards: about 9 s from 1.3.2 and about 14 s from any older version (three cards, limit 15 s).
 
 ## Changes in 1.3.2
 

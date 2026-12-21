@@ -678,6 +678,7 @@ namespace CityAdvisor.src.Game
                         CarShare = lu.realtime.carShare <= 1.5f ? lu.realtime.carShare * 100f : lu.realtime.carShare,
                         Jobs = lu.data.jobs,
                         Workers = lu.data.workers,
+                        AgeMonths = World._ != null ? World._.totalMonths - lu.data.builtMonth : null,
                     });
                 }
             }
