@@ -3957,6 +3957,22 @@
       "text": "Lines come sooner. New lines get time to fill."
     },
     {
+      "key": "cityadvisor.whatsnew.v142.riders.title",
+      "text": "Who can take the bus"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v142.riders.body",
+      "text": "Lines know who can ride: a stop near home and near work."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v142.counts.title",
+      "text": "Counts that match"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v142.counts.body",
+      "text": "Each service tile counts the cards in its list."
+    },
+    {
       "key": "cityadvisor.finance.negative.causeNow",
       "text": "Cash for less than a month, with the automatic loan."
     },

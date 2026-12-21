@@ -3961,6 +3961,22 @@
       "text": "노선을 더 일찍 제안합니다. 새 노선에는 찰 시간을 줍니다."
     },
     {
+      "key": "cityadvisor.whatsnew.v142.riders.title",
+      "text": "버스를 탈 수 있는 사람"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v142.riders.body",
+      "text": "노선은 탈 수 있는 사람을 압니다: 집 근처와 직장 근처에 정류장이 필요합니다."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v142.counts.title",
+      "text": "일치하는 숫자"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v142.counts.body",
+      "text": "각 서비스 타일은 목록의 카드 수를 셉니다."
+    },
+    {
       "key": "cityadvisor.finance.negative.causeNow",
       "text": "자동 대출을 포함해도 현금이 한 달치가 안 됩니다."
     },

@@ -3961,6 +3961,22 @@
       "text": "Les lignes arrivent plus tôt. Les nouvelles ont le temps de se remplir."
     },
     {
+      "key": "cityadvisor.whatsnew.v142.riders.title",
+      "text": "Qui peut prendre le bus"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v142.riders.body",
+      "text": "Les lignes savent qui peut monter : un arrêt près du logement et un près du travail."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v142.counts.title",
+      "text": "Des chiffres cohérents"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v142.counts.body",
+      "text": "Chaque tuile de service compte les cartes de sa liste."
+    },
+    {
       "key": "cityadvisor.finance.negative.causeNow",
       "text": "Caisse pour moins d'un mois, avec le prêt automatique."
     },

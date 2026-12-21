@@ -3961,6 +3961,22 @@
       "text": "Linie pojawiają się wcześniej. Nowe mają czas, by się zapełnić."
     },
     {
+      "key": "cityadvisor.whatsnew.v142.riders.title",
+      "text": "Kto może jechać autobusem"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v142.riders.body",
+      "text": "Linie wiedzą, kto może jechać: przystanek blisko domu i drugi blisko pracy."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v142.counts.title",
+      "text": "Zgodne liczby"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v142.counts.body",
+      "text": "Każdy kafelek usługi liczy karty ze swojej listy."
+    },
+    {
       "key": "cityadvisor.finance.negative.causeNow",
       "text": "Gotówki na mniej niż miesiąc, wliczając automatyczną pożyczkę."
     },

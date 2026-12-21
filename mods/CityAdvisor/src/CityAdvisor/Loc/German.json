@@ -3961,6 +3961,22 @@
       "text": "Linien kommen früher. Neue Linien haben Zeit, sich zu füllen."
     },
     {
+      "key": "cityadvisor.whatsnew.v142.riders.title",
+      "text": "Wer den Bus nehmen kann"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v142.riders.body",
+      "text": "Linien wissen, wer mitfahren kann: eine Haltestelle nahe der Wohnung und eine nahe der Arbeit."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v142.counts.title",
+      "text": "Zahlen, die passen"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v142.counts.body",
+      "text": "Jede Dienstkachel zählt die Karten in ihrer Liste."
+    },
+    {
       "key": "cityadvisor.finance.negative.causeNow",
       "text": "Kasse für weniger als einen Monat, mit dem automatischen Kredit."
     },

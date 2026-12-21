@@ -3961,6 +3961,22 @@
       "text": "Le linee arrivano prima. Quelle nuove hanno tempo per riempirsi."
     },
     {
+      "key": "cityadvisor.whatsnew.v142.riders.title",
+      "text": "Chi può prendere il bus"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v142.riders.body",
+      "text": "Le linee sanno chi può salire: una fermata vicino a casa e una vicino al lavoro."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v142.counts.title",
+      "text": "Numeri che coincidono"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v142.counts.body",
+      "text": "Ogni riquadro di servizio conta le schede della sua lista."
+    },
+    {
       "key": "cityadvisor.finance.negative.causeNow",
       "text": "Cassa per meno di un mese, con il prestito automatico."
     },

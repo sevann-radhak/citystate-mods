@@ -3961,6 +3961,22 @@
       "text": "เสนอสายเร็วขึ้น และให้เวลาสายใหม่เติมผู้โดยสาร"
     },
     {
+      "key": "cityadvisor.whatsnew.v142.riders.title",
+      "text": "ใครขึ้นรถบัสได้"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v142.riders.body",
+      "text": "สายรถรู้ว่าใครขึ้นได้: ต้องมีป้ายใกล้บ้านและใกล้ที่ทำงาน"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v142.counts.title",
+      "text": "ตัวเลขตรงกัน"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v142.counts.body",
+      "text": "แต่ละช่องบริการนับการ์ดในรายการของตัวเอง"
+    },
+    {
       "key": "cityadvisor.finance.negative.causeNow",
       "text": "เงินสดไม่ถึงหนึ่งเดือน รวมเงินกู้อัตโนมัติ"
     },

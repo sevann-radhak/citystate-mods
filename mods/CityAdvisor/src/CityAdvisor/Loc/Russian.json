@@ -3961,6 +3961,22 @@
       "text": "Линии предлагаются раньше. Новым даётся время заполниться."
     },
     {
+      "key": "cityadvisor.whatsnew.v142.riders.title",
+      "text": "Кто может ездить на автобусе"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v142.riders.body",
+      "text": "Линии знают, кто может ездить: остановка у дома и остановка у работы."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v142.counts.title",
+      "text": "Числа совпадают"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v142.counts.body",
+      "text": "Каждая плитка службы считает карточки своего списка."
+    },
+    {
       "key": "cityadvisor.finance.negative.causeNow",
       "text": "Наличных меньше чем на месяц, с учётом автоматического кредита."
     },

@@ -618,6 +618,10 @@ namespace CityAdvisor.src.Core.Localization
         public const string WhatsNewV140IconBody = Prefix + "whatsnew.v140.icon.body";
         public const string WhatsNewV141BusTitle = Prefix + "whatsnew.v141.bus.title";
         public const string WhatsNewV141BusBody = Prefix + "whatsnew.v141.bus.body";
+        public const string WhatsNewV142RidersTitle = Prefix + "whatsnew.v142.riders.title";
+        public const string WhatsNewV142RidersBody = Prefix + "whatsnew.v142.riders.body";
+        public const string WhatsNewV142CountsTitle = Prefix + "whatsnew.v142.counts.title";
+        public const string WhatsNewV142CountsBody = Prefix + "whatsnew.v142.counts.body";
         public const string ConfigTheme = Prefix + "config.theme";
         public const string ConfigThemeLight = Prefix + "config.themeLight";
         public const string ConfigThemeDark = Prefix + "config.themeDark";

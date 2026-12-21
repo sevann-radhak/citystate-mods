@@ -55,7 +55,7 @@ namespace CityAdvisor.src.Core.Analysis
     public static class WhatsNew
     {
         /// <summary>The mod's version. A test keeps it equal to the one in mod.json.</summary>
-        public const string CurrentVersion = "1.4.1";
+        public const string CurrentVersion = "1.4.2";
 
         /// <summary>
         /// The window shows at most this many cards, the newest first. Release rule: 15 seconds to read for any gap (see TutorialTime).
@@ -95,6 +95,8 @@ namespace CityAdvisor.src.Core.Analysis
         /// <summary>The cards of every version, in the order they are shown inside one version.</summary>
         public static readonly IReadOnlyList<WhatsNewCard> Table = new[]
         {
+            new WhatsNewCard("1.4.2", TextKeys.WhatsNewV142RidersTitle, TextKeys.WhatsNewV142RidersBody, WhatsNewAction.None),
+            new WhatsNewCard("1.4.2", TextKeys.WhatsNewV142CountsTitle, TextKeys.WhatsNewV142CountsBody, WhatsNewAction.None),
             new WhatsNewCard("1.4.1", TextKeys.WhatsNewV141BusTitle, TextKeys.WhatsNewV141BusBody, WhatsNewAction.None),
             new WhatsNewCard("1.4.0", TextKeys.WhatsNewV140PlansTitle, TextKeys.WhatsNewV140PlansBody, WhatsNewAction.None),
             new WhatsNewCard("1.4.0", TextKeys.WhatsNewV140IconTitle, TextKeys.WhatsNewV140IconBody, WhatsNewAction.None),

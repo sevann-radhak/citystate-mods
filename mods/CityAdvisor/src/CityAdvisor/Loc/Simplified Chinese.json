@@ -3961,6 +3961,22 @@
       "text": "更早建议线路，并给新线路时间积累乘客。"
     },
     {
+      "key": "cityadvisor.whatsnew.v142.riders.title",
+      "text": "谁能坐公交"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v142.riders.body",
+      "text": "线路知道谁能乘坐：住处附近和工作地点附近各需一个站点。"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v142.counts.title",
+      "text": "数字一致"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v142.counts.body",
+      "text": "每个服务卡片统计其列表中的卡片数。"
+    },
+    {
       "key": "cityadvisor.finance.negative.causeNow",
       "text": "算上自动贷款，资金也不足一个月。"
     },

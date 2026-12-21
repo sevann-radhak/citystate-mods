@@ -3961,6 +3961,22 @@
       "text": "Linhas sugeridas antes. As novas têm tempo para encher."
     },
     {
+      "key": "cityadvisor.whatsnew.v142.riders.title",
+      "text": "Quem pode pegar o ônibus"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v142.riders.body",
+      "text": "As linhas sabem quem pode usar: uma parada perto de casa e outra perto do trabalho."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v142.counts.title",
+      "text": "Números que batem"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v142.counts.body",
+      "text": "Cada bloco de serviço conta os cartões da sua lista."
+    },
+    {
       "key": "cityadvisor.finance.negative.causeNow",
       "text": "Caixa para menos de um mês, com o empréstimo automático."
     },

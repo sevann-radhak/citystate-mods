@@ -3961,6 +3961,22 @@
       "text": "Hatlar daha erken önerilir. Yeni hatlar dolmak için zaman kazanır."
     },
     {
+      "key": "cityadvisor.whatsnew.v142.riders.title",
+      "text": "Otobüse kim binebilir"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v142.riders.body",
+      "text": "Hatlar kimin binebileceğini bilir: evin yakınında bir durak ve işin yakınında bir durak."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v142.counts.title",
+      "text": "Tutan sayılar"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v142.counts.body",
+      "text": "Her hizmet kutusu kendi listesindeki kartları sayar."
+    },
+    {
       "key": "cityadvisor.finance.negative.causeNow",
       "text": "Otomatik krediyle birlikte bile bir aydan kısa süreye yetecek kasa."
     },

@@ -3961,6 +3961,22 @@
       "text": "Lijnen komen eerder. Nieuwe lijnen krijgen tijd om vol te lopen."
     },
     {
+      "key": "cityadvisor.whatsnew.v142.riders.title",
+      "text": "Wie de bus kan nemen"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v142.riders.body",
+      "text": "Lijnen weten wie kan meerijden: een halte bij huis en een bij het werk."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v142.counts.title",
+      "text": "Tellingen die kloppen"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v142.counts.body",
+      "text": "Elke dienstkaart telt de kaarten in haar lijst."
+    },
+    {
       "key": "cityadvisor.finance.negative.causeNow",
       "text": "Kas voor minder dan een maand, met de automatische lening."
     },

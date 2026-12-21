@@ -3961,6 +3961,22 @@
       "text": "路線をより早く提案。新しい路線には利用者が増える時間を与えます。"
     },
     {
+      "key": "cityadvisor.whatsnew.v142.riders.title",
+      "text": "バスに乗れる人"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v142.riders.body",
+      "text": "路線は乗れる人を把握します: 自宅の近くと職場の近くに停留所が必要です。"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v142.counts.title",
+      "text": "数が一致"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v142.counts.body",
+      "text": "各サービスのタイルは、そのリストのカード数を数えます。"
+    },
+    {
       "key": "cityadvisor.finance.negative.causeNow",
       "text": "自動ローンを含めても、資金は1か月分に満たません。"
     },
