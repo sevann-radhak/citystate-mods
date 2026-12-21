@@ -1114,11 +1114,11 @@
     },
     {
       "key": "cityadvisor.transit.noRiders.cause",
-      "text": "Niemand fährt mit Linie {0} ({1} Haltestellen)."
+      "text": "Niemand ist in {2} Monaten mit Linie {0} ({1} Haltestellen) gefahren."
     },
     {
       "key": "cityadvisor.transit.noRiders.fix",
-      "text": "Lege die Haltestellen nahe an Häuser und Jobs oder entferne die Linie."
+      "text": "Bewohner wählen den Bus nur beim Einzug oder bei einem Jobwechsel, daher füllt sich eine neue Linie langsam. Bleibt sie leer, lege die Haltestellen näher an Wohnungen und Arbeitsplätze oder entferne die Linie."
     },
     {
       "key": "cityadvisor.busadvice.jam.title",
@@ -1159,6 +1159,10 @@
     {
       "key": "cityadvisor.busadvice.bothEnds",
       "text": "Ein Fahrgast braucht eine Haltestelle zu Hause und eine bei der Arbeit."
+    },
+    {
+      "key": "cityadvisor.busadvice.depotFirst",
+      "text": "Baue zuerst ein Busdepot: Ohne Depot fährt kein Bus."
     },
     {
       "key": "cityadvisor.busadvice.slow.title",
@@ -1222,7 +1226,7 @@
     },
     {
       "key": "cityadvisor.busadvice.far.cause",
-      "text": "{1} Abstände sind länger als {2} m. Nahe dem schlimmsten: {3} Einwohner und {4} Jobs. Das Spiel sucht eine Haltestelle innerhalb von {5} m, daher können sie nicht fahren."
+      "text": "{1} Abstände sind länger als {2} m. Am schlimmsten Abstand haben {3} Einwohner und {4} Arbeitsplätze keine Haltestelle im Umkreis von {5} m und können nicht mitfahren."
     },
     {
       "key": "cityadvisor.busadvice.far.fix",
@@ -3921,6 +3925,14 @@
       "text": "Der Knopf behält seine Ecke, wenn du die Auflösung änderst."
     },
     {
+      "key": "cityadvisor.whatsnew.v141.bus.title",
+      "text": "Bessere Bus-Tipps"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v141.bus.body",
+      "text": "Linien kommen früher. Neue Linien haben Zeit, sich zu füllen."
+    },
+    {
       "key": "cityadvisor.finance.negative.causeNow",
       "text": "Kasse für weniger als einen Monat, mit dem automatischen Kredit."
     },
@@ -4094,7 +4106,7 @@
     },
     {
       "key": "cityadvisor.home.brake",
-      "text": "Hauptbremse"
+      "text": "Größtes Hindernis"
     },
     {
       "key": "cityadvisor.home.cause.noWorkers",

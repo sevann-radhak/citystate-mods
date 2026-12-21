@@ -76,8 +76,13 @@ namespace CityAdvisor.src.Core.Transit
         /// <summary>A line "already reaches jobs" when the jobs near its stops are at least this many.</summary>
         public const int MinLineJobs = 100;
 
-        /// <summary>A new line needs a trip of at least this many walking reaches. On a shorter trip people walk, and the line is wasted money.</summary>
-        public const float MinTripReaches = 2f;
+        /// <summary>
+        /// A new line needs a trip of at least this many walking reaches. On a shorter trip people walk, and the line is wasted money.
+        /// 1.4.1 B1: 2 reaches (800 m) was too long. The game walks with the chance (3 - distance / drive time) / 2, and the drive
+        /// time has 2 to 8 minutes of parking in it: at 800 m about half the people take the car. Under one reach (400 m) most walk.
+        /// A compact city of 14,000 people got no line at all.
+        /// </summary>
+        public const float MinTripReaches = 1f;
 
         private const float JobAreaShareOfBest = 0.25f;
         private const int MaxJobAreas = 8;

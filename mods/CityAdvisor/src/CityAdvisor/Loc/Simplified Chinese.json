@@ -1114,11 +1114,11 @@
     },
     {
       "key": "cityadvisor.transit.noRiders.cause",
-      "text": "没有人乘坐线路 {0}（{1} 个站点）。"
+      "text": "{2} 个月内没有人乘坐 {0} 号线（{1} 个站）。"
     },
     {
       "key": "cityadvisor.transit.noRiders.fix",
-      "text": "把站点移到住宅和工作地附近，或删除线路。"
+      "text": "居民只在搬家或换工作时才会选择公交，所以新线路的乘客增长很慢。如果一直没人坐，把车站移到住宅和工作岗位附近，或删除这条线路。"
     },
     {
       "key": "cityadvisor.busadvice.jam.title",
@@ -1159,6 +1159,10 @@
     {
       "key": "cityadvisor.busadvice.bothEnds",
       "text": "乘客需要在家和工作地点各有一个站点。"
+    },
+    {
+      "key": "cityadvisor.busadvice.depotFirst",
+      "text": "先建一个公交车库：没有车库，任何公交车都不会运行。"
     },
     {
       "key": "cityadvisor.busadvice.slow.title",
@@ -1222,7 +1226,7 @@
     },
     {
       "key": "cityadvisor.busadvice.far.cause",
-      "text": "{1}段间距超过{2} 米。最差间距附近：{3}名居民和{4}个工作岗位。游戏在{5} 米内寻找站点，所以他们无法乘车。"
+      "text": "有 {1} 段间距超过 {2} 米。最差一段附近有 {3} 名居民和 {4} 个工作岗位在 {5} 米内没有车站，无法乘车。"
     },
     {
       "key": "cityadvisor.busadvice.far.fix",
@@ -3919,6 +3923,14 @@
     {
       "key": "cityadvisor.whatsnew.v140.icon.body",
       "text": "更改分辨率时按钮保持在原来的角落。"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v141.bus.title",
+      "text": "更好的公交建议"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v141.bus.body",
+      "text": "更早建议线路，并给新线路时间积累乘客。"
     },
     {
       "key": "cityadvisor.finance.negative.causeNow",

@@ -1114,11 +1114,11 @@
     },
     {
       "key": "cityadvisor.transit.noRiders.cause",
-      "text": "Hat {0} kullanılmıyor ({1} durak)."
+      "text": "{2} aydır kimse {0} numaralı hatta ({1} durak) binmedi."
     },
     {
       "key": "cityadvisor.transit.noRiders.fix",
-      "text": "Durakları evlere ve işlere yaklaştırın veya hattı kaldırın."
+      "text": "Halk otobüsü yalnızca taşınırken ya da iş değiştirirken seçer, bu yüzden yeni bir hat yavaş dolar. Boş kalırsa durakları evlere ve işlere yaklaştırın ya da hattı kaldırın."
     },
     {
       "key": "cityadvisor.busadvice.jam.title",
@@ -1159,6 +1159,10 @@
     {
       "key": "cityadvisor.busadvice.bothEnds",
       "text": "Bir yolcunun evde ve işte birer durağa ihtiyacı vardır."
+    },
+    {
+      "key": "cityadvisor.busadvice.depotFirst",
+      "text": "Önce bir otobüs garajı inşa edin: garaj olmadan hiçbir otobüs çalışmaz."
     },
     {
       "key": "cityadvisor.busadvice.slow.title",
@@ -1222,7 +1226,7 @@
     },
     {
       "key": "cityadvisor.busadvice.far.cause",
-      "text": "{1} aralık {2} m'den uzun. En kötüsünün yanında: {3} sakin ve {4} iş. Oyun {5} m içinde durak arar, bu yüzden yolculuk edemezler."
+      "text": "{1} aralık {2} m'den uzun. En kötü aralığın yakınında {3} sakin ve {4} iş için {5} m içinde durak yok, bu yüzden binemiyorlar."
     },
     {
       "key": "cityadvisor.busadvice.far.fix",
@@ -3921,6 +3925,14 @@
       "text": "Çözünürlüğü değiştirdiğinde düğme köşesini korur."
     },
     {
+      "key": "cityadvisor.whatsnew.v141.bus.title",
+      "text": "Daha iyi otobüs tavsiyeleri"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v141.bus.body",
+      "text": "Hatlar daha erken önerilir. Yeni hatlar dolmak için zaman kazanır."
+    },
+    {
       "key": "cityadvisor.finance.negative.causeNow",
       "text": "Otomatik krediyle birlikte bile bir aydan kısa süreye yetecek kasa."
     },
@@ -4094,7 +4106,7 @@
     },
     {
       "key": "cityadvisor.home.brake",
-      "text": "Ana fren"
+      "text": "Ana engel"
     },
     {
       "key": "cityadvisor.home.cause.noWorkers",

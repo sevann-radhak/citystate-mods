@@ -92,7 +92,7 @@ namespace CityAdvisor.Tests
             HomeCardModel m = Build(Case6);
             Assert.Equal(new[] { WealthRow.Jobs, WealthRow.Health, WealthRow.Housing, WealthRow.Taxes, WealthRow.Commute }, m.Rows.Select(r => r.Row));
             Assert.Equal(WealthRow.Jobs, m.Rows.Single(r => r.IsBrake).Row);
-            Assert.Equal("Main brake \u00B7 Jobs", m.BrakeTitle);
+            Assert.Equal("Main blocker \u00B7 Jobs", m.BrakeTitle);
             Assert.Equal("\u22127.0", m.Rows[1].Points);
             Assert.Equal("+17.0", m.Rows[2].Points);
             Assert.Equal("0.0", m.Rows[3].Points);

@@ -1114,11 +1114,11 @@
     },
     {
       "key": "cityadvisor.transit.noRiders.cause",
-      "text": "Nikt nie jeździ linią {0} ({1} przyst.)."
+      "text": "Nikt nie jechał linią {0} ({1} przystanków) od {2} miesięcy."
     },
     {
       "key": "cityadvisor.transit.noRiders.fix",
-      "text": "Przenieś przystanki bliżej domów i pracy albo usuń linię."
+      "text": "Mieszkańcy wybierają autobus tylko przy przeprowadzce lub zmianie pracy, więc nowa linia zapełnia się powoli. Jeśli dalej jest pusta, przesuń przystanki bliżej domów i miejsc pracy albo usuń linię."
     },
     {
       "key": "cityadvisor.busadvice.jam.title",
@@ -1159,6 +1159,10 @@
     {
       "key": "cityadvisor.busadvice.bothEnds",
       "text": "Pasażer potrzebuje przystanku przy domu i przy pracy."
+    },
+    {
+      "key": "cityadvisor.busadvice.depotFirst",
+      "text": "Najpierw zbuduj zajezdnię autobusową: bez niej nie jeździ żaden autobus."
     },
     {
       "key": "cityadvisor.busadvice.slow.title",
@@ -1222,7 +1226,7 @@
     },
     {
       "key": "cityadvisor.busadvice.far.cause",
-      "text": "{1} odstępów jest dłuższych niż {2} m. Przy najgorszym: {3} mieszkańców i {4} miejsc pracy. Gra szuka przystanku w promieniu {5} m, więc nie mogą jeździć."
+      "text": "{1} odcinki są dłuższe niż {2} m. Przy najgorszym odcinku {3} mieszkańców i {4} miejsc pracy nie ma przystanku w promieniu {5} m, więc nie mogą jechać."
     },
     {
       "key": "cityadvisor.busadvice.far.fix",
@@ -3921,6 +3925,14 @@
       "text": "Przycisk trzyma swój róg po zmianie rozdzielczości."
     },
     {
+      "key": "cityadvisor.whatsnew.v141.bus.title",
+      "text": "Lepsze porady o autobusach"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v141.bus.body",
+      "text": "Linie pojawiają się wcześniej. Nowe mają czas, by się zapełnić."
+    },
+    {
       "key": "cityadvisor.finance.negative.causeNow",
       "text": "Gotówki na mniej niż miesiąc, wliczając automatyczną pożyczkę."
     },
@@ -4094,7 +4106,7 @@
     },
     {
       "key": "cityadvisor.home.brake",
-      "text": "Główny hamulec"
+      "text": "Główna przeszkoda"
     },
     {
       "key": "cityadvisor.home.cause.noWorkers",

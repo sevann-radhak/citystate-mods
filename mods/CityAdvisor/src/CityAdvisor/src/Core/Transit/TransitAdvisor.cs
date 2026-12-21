@@ -164,14 +164,17 @@ namespace CityAdvisor.src.Core.Transit
                 Coverage(lines, lots, roads, reach, stopCost, cards, uncovered, out uncoveredResidents, out uncoveredJobs, out suggested, out stopPlan);
             }
 
-            // A4
+            // A4. 1.4.1 B3: a gap counts only the people with no stop of any line in reach; people a stop already serves cannot be
+            // the reason for one more stop (a loop line passes them on the way back).
+            IReadOnlyList<LotPoint> unserved = null;
             foreach (TransitLine line in lines)
             {
                 if (!settled.Contains(line.Id))
                 {
                     continue;
                 }
-                StopDistanceCards(line, roads, lots, reach, stopCost, cards);
+                unserved ??= Unserved(lines, lots, reach);
+                StopDistanceCards(line, roads, unserved, reach, stopCost, cards);
             }
 
             return new TransitAdviceResult
@@ -189,6 +192,38 @@ namespace CityAdvisor.src.Core.Transit
 
         /// <summary>Every key of the cards, for the language files.</summary>
         public static IEnumerable<string> Keys => BusAdviceKeys.Keys;
+
+        /// <summary>
+        /// 1.4.1 B5: with no bus depot no bus runs, and the game says it only inside its line window. The coverage card then
+        /// starts with "build a bus depot first".
+        /// </summary>
+        public static IReadOnlyList<Advice> WithDepotFirst(IReadOnlyList<Advice> cards, bool hasDepot)
+        {
+            if (hasDepot || cards == null)
+            {
+                return cards;
+            }
+            return cards.Select(c =>
+            {
+                if (c.Id != CoverageCardId)
+                {
+                    return c;
+                }
+                List<TextRef> steps = new() { new TextRef(BusAdviceKeys.DepotFirst) };
+                if (c.FixFirst != null)
+                {
+                    steps.AddRange(c.FixFirst);
+                }
+                return c with { FixFirst = steps };
+            }).ToList();
+        }
+
+        /// <summary>The lots with people and no stop of any line within reach.</summary>
+        private static IReadOnlyList<LotPoint> Unserved(IReadOnlyList<TransitLine> lines, IReadOnlyList<LotPoint> lots, float reach)
+        {
+            PointGrid stops = new(StopPlaces.Of(lines).Select(p => new MapPoint(p.X, p.Y, p.Z)), reach);
+            return lots.Where(l => (l.Residents > 0 || l.Jobs > 0) && !stops.AnyWithin(l.X, l.Z, reach)).ToList();
+        }
 
         // ================= state =================
 

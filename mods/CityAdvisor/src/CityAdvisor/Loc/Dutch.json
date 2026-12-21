@@ -1114,11 +1114,11 @@
     },
     {
       "key": "cityadvisor.transit.noRiders.cause",
-      "text": "Niemand rijdt met lijn {0} ({1} haltes)."
+      "text": "Niemand heeft in {2} maanden lijn {0} ({1} haltes) gebruikt."
     },
     {
       "key": "cityadvisor.transit.noRiders.fix",
-      "text": "Zet de haltes bij huizen en banen, of verwijder de lijn."
+      "text": "Inwoners kiezen de bus alleen als ze verhuizen of van baan wisselen, dus een nieuwe lijn loopt langzaam vol. Blijft hij leeg, zet de haltes dichter bij woningen en banen of verwijder de lijn."
     },
     {
       "key": "cityadvisor.busadvice.jam.title",
@@ -1159,6 +1159,10 @@
     {
       "key": "cityadvisor.busadvice.bothEnds",
       "text": "Een reiziger heeft een halte thuis en een halte op het werk nodig."
+    },
+    {
+      "key": "cityadvisor.busadvice.depotFirst",
+      "text": "Bouw eerst een busdepot: zonder depot rijdt er geen bus."
     },
     {
       "key": "cityadvisor.busadvice.slow.title",
@@ -1222,7 +1226,7 @@
     },
     {
       "key": "cityadvisor.busadvice.far.cause",
-      "text": "{1} stukken zijn langer dan {2} m. Bij het ergste: {3} inwoners en {4} banen. Het spel zoekt een halte binnen {5} m, dus ze kunnen niet reizen."
+      "text": "{1} afstanden zijn langer dan {2} m. Bij de slechtste afstand hebben {3} inwoners en {4} banen geen halte binnen {5} m, dus kunnen ze niet mee."
     },
     {
       "key": "cityadvisor.busadvice.far.fix",
@@ -3921,6 +3925,14 @@
       "text": "De knop houdt zijn hoek als je de resolutie wijzigt."
     },
     {
+      "key": "cityadvisor.whatsnew.v141.bus.title",
+      "text": "Betere busadviezen"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v141.bus.body",
+      "text": "Lijnen komen eerder. Nieuwe lijnen krijgen tijd om vol te lopen."
+    },
+    {
       "key": "cityadvisor.finance.negative.causeNow",
       "text": "Kas voor minder dan een maand, met de automatische lening."
     },
@@ -4094,7 +4106,7 @@
     },
     {
       "key": "cityadvisor.home.brake",
-      "text": "Grootste rem"
+      "text": "Grootste obstakel"
     },
     {
       "key": "cityadvisor.home.cause.noWorkers",

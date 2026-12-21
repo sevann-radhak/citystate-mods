@@ -1114,11 +1114,11 @@
     },
     {
       "key": "cityadvisor.transit.noRiders.cause",
-      "text": "Personne ne prend la ligne {0} ({1} arrêts)."
+      "text": "Personne n'a pris la ligne {0} ({1} arrêts) en {2} mois."
     },
     {
       "key": "cityadvisor.transit.noRiders.fix",
-      "text": "Placez les arrêts près des maisons et des emplois, ou supprimez la ligne."
+      "text": "Les habitants choisissent le bus seulement quand ils emménagent ou changent d'emploi : une nouvelle ligne se remplit lentement. Si elle reste vide, rapprochez les arrêts des logements et des emplois, ou supprimez la ligne."
     },
     {
       "key": "cityadvisor.busadvice.jam.title",
@@ -1159,6 +1159,10 @@
     {
       "key": "cityadvisor.busadvice.bothEnds",
       "text": "Un voyageur a besoin d'un arrêt à la maison et d'un arrêt au travail."
+    },
+    {
+      "key": "cityadvisor.busadvice.depotFirst",
+      "text": "Construisez d'abord un dépôt de bus : sans dépôt, aucun bus ne circule."
     },
     {
       "key": "cityadvisor.busadvice.slow.title",
@@ -1222,7 +1226,7 @@
     },
     {
       "key": "cityadvisor.busadvice.far.cause",
-      "text": "{1} intervalles dépassent {2} m. Près du pire : {3} habitants et {4} emplois. Le jeu cherche un arrêt à {5} m, ils ne peuvent donc pas voyager."
+      "text": "{1} écarts dépassent {2} m. Près du pire écart, {3} habitants et {4} emplois n'ont pas d'arrêt à moins de {5} m : ils ne peuvent pas prendre le bus."
     },
     {
       "key": "cityadvisor.busadvice.far.fix",
@@ -3919,6 +3923,14 @@
     {
       "key": "cityadvisor.whatsnew.v140.icon.body",
       "text": "Le bouton garde son coin quand vous changez la résolution."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v141.bus.title",
+      "text": "Meilleurs conseils de bus"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v141.bus.body",
+      "text": "Les lignes arrivent plus tôt. Les nouvelles ont le temps de se remplir."
     },
     {
       "key": "cityadvisor.finance.negative.causeNow",

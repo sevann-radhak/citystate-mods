@@ -691,7 +691,8 @@ namespace CityAdvisor.Tests
 
         [Theory]
         [InlineData(40f, 0)]
-        [InlineData(700f, 0)]
+        [InlineData(300f, 0)]   // 1.4.1 B1: under one reach (400 m) people walk
+        [InlineData(700f, 1)]   // 1.4.1 B1: at 700 m about half of them drive
         [InlineData(900f, 1)]
         public void ANewBusLineNeedsJobsFartherThanAWalk(float jobMeters, int proposals)
         {

@@ -1110,11 +1110,11 @@
     },
     {
       "key": "cityadvisor.transit.noRiders.cause",
-      "text": "Nadie usa la línea {0} ({1} paradas)."
+      "text": "Nadie ha usado la línea {0} ({1} paradas) en {2} meses."
     },
     {
       "key": "cityadvisor.transit.noRiders.fix",
-      "text": "Pon las paradas cerca de viviendas y empleos, o quita la línea."
+      "text": "La gente elige el bus solo al mudarse o cambiar de empleo, así que una línea nueva se llena despacio. Si sigue vacía, acerca las paradas a viviendas y empleos, o quita la línea."
     },
     {
       "key": "cityadvisor.busadvice.jam.title",
@@ -1155,6 +1155,10 @@
     {
       "key": "cityadvisor.busadvice.bothEnds",
       "text": "Para viajar hace falta una parada cerca de la vivienda y otra cerca del trabajo."
+    },
+    {
+      "key": "cityadvisor.busadvice.depotFirst",
+      "text": "Primero construye una cochera de buses: sin ella no circula ningún bus."
     },
     {
       "key": "cityadvisor.busadvice.slow.title",
@@ -1218,7 +1222,7 @@
     },
     {
       "key": "cityadvisor.busadvice.far.cause",
-      "text": "{1} tramos miden más de {2} m. Cerca del peor: {3} residentes y {4} empleos. El juego busca una parada a {5} m, así que no pueden viajar."
+      "text": "{1} tramos miden más de {2} m. Cerca del peor tramo, {3} residentes y {4} empleos no tienen parada a menos de {5} m, así que no pueden viajar."
     },
     {
       "key": "cityadvisor.busadvice.far.fix",
@@ -3915,6 +3919,14 @@
     {
       "key": "cityadvisor.whatsnew.v140.icon.body",
       "text": "El botón mantiene su esquina al cambiar la resolución."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v141.bus.title",
+      "text": "Mejores consejos de buses"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v141.bus.body",
+      "text": "Propone líneas antes. Las nuevas tienen tiempo para llenarse."
     },
     {
       "key": "cityadvisor.finance.negative.causeNow",
