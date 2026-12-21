@@ -6,7 +6,7 @@ A read-only advisor for Citystate Metropolis. It shows public services, explains
 
 ## Changes in 1.4.1
 
-From a bus playtest in "Test Advisor" (14,353 residents, one depot and one line for 12 game months). Details: [`docs/playtest-1.4.1/INFORME-4.md`](../../docs/playtest-1.4.1/INFORME-4.md).
+From a bus playtest in "Test Advisor" (14,353 residents, one depot and one line for 12 game months).
 
 - **Lines are proposed sooner (B1).** A new line needs jobs at least 400 m away, not 800 m. In the game about half the people drive at 800 m (walk chance = (3 - distance / drive time) / 2, with 2 to 8 minutes of parking).
 - **New lines get time (B2).** The "no riders" card waits 6 game months. People choose the bus only when they move in or change jobs, so a new line fills slowly.
@@ -18,7 +18,7 @@ From a bus playtest in "Test Advisor" (14,353 residents, one depot and one line 
 
 ## Changes in 1.4.0
 
-From a third playtest toward star 3 (11,000 to 14,700 residents). Details: [`docs/SPEC-v1.4.0.md`](../../docs/SPEC-v1.4.0.md), [`docs/playtest-1.4.0/INFORME-3.md`](../../docs/playtest-1.4.0/INFORME-3.md).
+From a third playtest toward star 3 (11,000 to 14,700 residents).
 
 - **Floating icon stays put.** The icon is anchored to the nearest edge with a fixed distance, so it keeps its place when the resolution changes. The default place is the same (right edge). Old saved positions convert once.
 - **Jobs first.** With unemployment of 8 % or more and businesses that want room, the residents plan asks for offices, shops or industry first, not more homes.
@@ -30,7 +30,7 @@ From a third playtest toward star 3 (11,000 to 14,700 residents). Details: [`doc
 
 ## Changes in 1.3.2
 
-From a full playtest of a new city up to star 2 (11,000 residents). Details: [`docs/SPEC-v1.3.2.md`](../../docs/SPEC-v1.3.2.md), [`docs/playtest-1.3.2/INFORME-2.md`](../../docs/playtest-1.3.2/INFORME-2.md).
+From a full playtest of a new city up to star 2 (11,000 residents).
 
 - **One card per full building.** A full building gets one card with the best fix. When EXPAND is cheaper per place, the card of the building stays, with places, price, monthly cost and the View and Go buttons. When a new building is better, the card with the build plan stays.
 - **Real cost of EXPAND.** Services and networks (water, power) give the extra places and the extra monthly cost of the game. Measured in game: water +₼896 said, +₼895 real; schools, hospital and police within 2-9 % (the game pays extra workers for a short time after an expansion).
@@ -63,7 +63,7 @@ From a full playtest of a new city up to star 2 (11,000 residents). Details: [`d
 - **Clearer texts.** Help texts of money, quality of life and productivity give the game's real numbers. EXPAND advice for a building that is nearly full says that it cannot be undone. Replacing a building: build the new one first.
 - **Detail box.** A selected problem card gets a taller box when the window has room; the solution always has priority and nothing is drawn under the buttons.
 - **Tutorials (release rule).** The welcome tour has 5 steps and reads in about 28 s (limit 30 s). The What's new window has two 1.3.0 cards and reads in about 14 s (limit 15 s) for any version a player comes from; older cards went out. A unit test checks both limits.
-- Details: [`docs/DESIGN-v1.3.0.md`](../../docs/DESIGN-v1.3.0.md).
+-
 
 ## Changes in 1.2.1
 
@@ -82,9 +82,9 @@ From a full playtest of a new city up to star 2 (11,000 residents). Details: [`d
 - **Why a building was abandoned.** One cause and one fix for each state (power, water, road access, transport, low demand, low land value, flood). A building under construction or expanding is never "Abandoned".
 - **Safer saved history.** `history.json` ignores damaged values (not a number, negative, or too long), tells one lot from another by index and position, and now also saves the utility network history, so the "critical soon" forecast works at once after loading. Old files still load.
 - **Settings save once.** `settings.json` is written 0.5 s after the last change (and on city unload, game save and quit). An old settings file (schema below 2) is reset with a warning in the log.
-- **Clearer Spanish.** One glossary for the Spanish texts (`docs/GLOSARIO.md`), checked by a test; fix lines that gave no action now say what to do.
+- **Clearer Spanish.** One glossary for the Spanish texts, checked by a test; fix lines that gave no action now say what to do.
 - **Tests and CI.** GitHub Actions runs the unit tests on every push and pull request to `main` and `release/**`. A local contract test checks the game's fields, enums and indices against the installed game.
-- Details: [`docs/DESIGN-v1.2.1.md`](../../docs/DESIGN-v1.2.1.md).
+-
 
 ## Features
 

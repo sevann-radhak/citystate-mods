@@ -5,7 +5,7 @@ using Xunit;
 
 namespace CityAdvisor.Tests
 {
-    /// <summary>T-02: Spanish.json follows docs/GLOSARIO.md. One word for one thing; no old words.</summary>
+    /// <summary>T-02: Spanish.json follows the Spanish glossary. One word for one thing; no old words.</summary>
     public class SpanishGlossaryTests
     {
         /// <summary>Forbidden Spanish terms (regex) and the word to use instead.</summary>

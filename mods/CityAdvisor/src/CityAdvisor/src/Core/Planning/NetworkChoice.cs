@@ -9,7 +9,7 @@ namespace CityAdvisor.src.Core.Planning
     /// <summary>
     /// 1.3.2 F2: for a full utility network, "expand a building" or "build a new one". Both are compared in one model: the cost
     /// over 12 months per unit of capacity (the current capacity of a building is 1 unit). The cheaper one wins, as the
-    /// project rule says (docs/DESIGN-v1.3.0.md section 9). Pure logic.
+    /// project rule says (design 1.3.0, section 9). Pure logic.
     /// </summary>
     public static class NetworkChoice
     {

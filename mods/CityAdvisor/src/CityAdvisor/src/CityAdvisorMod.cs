@@ -21,7 +21,7 @@ using UnityEngine;
 
 // City Advisor for Citystate Metropolis: read-only advice about the city (public services for now).
 // Composition root: creates the parts and wires them. The rules live in Core, the game access in Game,
-// and the windows in UI. See docs/SPEC-v8-city-advisor-phase1.md.
+// and the windows in UI.
 namespace CityAdvisor.src
 {
     public class CityAdvisorMod : SGCodeMod, IPanelHost

@@ -15,7 +15,7 @@ using Xunit;
 
 namespace CityAdvisor.Tests
 {
-    /// <summary>1.3.2: fixes from the 1.3.1 playtest (docs/SPEC-v1.3.2.md).</summary>
+    /// <summary>1.3.2: fixes from the 1.3.1 playtest.</summary>
     public class V132PlaytestFixTests
     {
         // ---------- F7: the pulse does not improve what is already good ----------
