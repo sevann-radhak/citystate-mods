@@ -1110,11 +1110,11 @@
     },
     {
       "key": "cityadvisor.transit.noRiders.cause",
-      "text": "No one rides line {0} ({1} stops)."
+      "text": "No one has ridden line {0} ({1} stops) in {2} months."
     },
     {
       "key": "cityadvisor.transit.noRiders.fix",
-      "text": "Move the stops near homes and jobs, or remove the line."
+      "text": "People choose the bus only when they move in or change jobs, so a new line fills slowly. If it stays empty, move the stops near homes and jobs, or remove the line."
     },
     {
       "key": "cityadvisor.busadvice.jam.title",
@@ -1155,6 +1155,10 @@
     {
       "key": "cityadvisor.busadvice.bothEnds",
       "text": "A rider needs a stop at home and a stop at work."
+    },
+    {
+      "key": "cityadvisor.busadvice.depotFirst",
+      "text": "Build a bus depot first: without one, no bus runs."
     },
     {
       "key": "cityadvisor.busadvice.slow.title",
@@ -1218,7 +1222,7 @@
     },
     {
       "key": "cityadvisor.busadvice.far.cause",
-      "text": "{1} gaps are longer than {2} m. Near the worst gap: {3} residents and {4} jobs. The game looks for a stop within {5} m, so they cannot ride."
+      "text": "{1} gaps are longer than {2} m. Near the worst gap, {3} residents and {4} jobs have no stop within {5} m, so they cannot ride."
     },
     {
       "key": "cityadvisor.busadvice.far.fix",
@@ -3917,6 +3921,14 @@
       "text": "The button keeps its corner when you change the resolution."
     },
     {
+      "key": "cityadvisor.whatsnew.v141.bus.title",
+      "text": "Better bus advice"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v141.bus.body",
+      "text": "Lines come sooner. New lines get time to fill."
+    },
+    {
       "key": "cityadvisor.finance.negative.causeNow",
       "text": "Cash for less than a month, with the automatic loan."
     },
@@ -4090,7 +4102,7 @@
     },
     {
       "key": "cityadvisor.home.brake",
-      "text": "Main brake"
+      "text": "Main blocker"
     },
     {
       "key": "cityadvisor.home.cause.noWorkers",

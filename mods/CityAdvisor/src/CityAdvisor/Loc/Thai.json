@@ -1114,11 +1114,11 @@
     },
     {
       "key": "cityadvisor.transit.noRiders.cause",
-      "text": "ไม่มีใครใช้สาย {0} ({1} ป้าย)"
+      "text": "ไม่มีใครขึ้นสาย {0} ({1} ป้าย) มา {2} เดือนแล้ว"
     },
     {
       "key": "cityadvisor.transit.noRiders.fix",
-      "text": "ย้ายป้ายไปใกล้บ้านและที่ทำงาน หรือลบสายนี้"
+      "text": "ผู้คนเลือกรถบัสเฉพาะตอนย้ายบ้านหรือเปลี่ยนงาน สายใหม่จึงมีผู้โดยสารเพิ่มขึ้นช้า ถ้ายังว่างอยู่ ให้ย้ายป้ายไปใกล้บ้านและที่ทำงาน หรือลบสายนี้"
     },
     {
       "key": "cityadvisor.busadvice.jam.title",
@@ -1159,6 +1159,10 @@
     {
       "key": "cityadvisor.busadvice.bothEnds",
       "text": "ผู้โดยสารต้องมีป้ายที่บ้านและป้ายที่ทำงาน"
+    },
+    {
+      "key": "cityadvisor.busadvice.depotFirst",
+      "text": "สร้างอู่รถบัสก่อน: ถ้าไม่มีอู่ จะไม่มีรถบัสวิ่งเลย"
     },
     {
       "key": "cityadvisor.busadvice.slow.title",
@@ -1222,7 +1226,7 @@
     },
     {
       "key": "cityadvisor.busadvice.far.cause",
-      "text": "ช่วงห่าง {1} ช่วงยาวกว่า {2} ม. ใกล้ช่วงที่แย่ที่สุด: ผู้อยู่อาศัย {3} คนและงาน {4} ตำแหน่ง เกมมองหาป้ายภายใน {5} ม. จึงเดินทางไม่ได้"
+      "text": "มี {1} ช่วงที่ยาวกว่า {2} ม. ใกล้ช่วงที่แย่ที่สุด ผู้อยู่อาศัย {3} คนและงาน {4} ตำแหน่งไม่มีป้ายภายใน {5} ม. จึงขึ้นรถไม่ได้"
     },
     {
       "key": "cityadvisor.busadvice.far.fix",
@@ -3919,6 +3923,14 @@
     {
       "key": "cityadvisor.whatsnew.v140.icon.body",
       "text": "ปุ่มอยู่มุมเดิมเมื่อเปลี่ยนความละเอียด"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v141.bus.title",
+      "text": "คำแนะนำรถบัสที่ดีขึ้น"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v141.bus.body",
+      "text": "เสนอสายเร็วขึ้น และให้เวลาสายใหม่เติมผู้โดยสาร"
     },
     {
       "key": "cityadvisor.finance.negative.causeNow",

@@ -1114,11 +1114,11 @@
     },
     {
       "key": "cityadvisor.transit.noRiders.cause",
-      "text": "Nessuno usa la linea {0} ({1} fermate)."
+      "text": "Nessuno ha usato la linea {0} ({1} fermate) in {2} mesi."
     },
     {
       "key": "cityadvisor.transit.noRiders.fix",
-      "text": "Sposta le fermate vicino a case e lavori, o elimina la linea."
+      "text": "Gli abitanti scelgono il bus solo quando traslocano o cambiano lavoro, quindi una linea nuova si riempie piano. Se resta vuota, sposta le fermate vicino a case e lavori, o elimina la linea."
     },
     {
       "key": "cityadvisor.busadvice.jam.title",
@@ -1159,6 +1159,10 @@
     {
       "key": "cityadvisor.busadvice.bothEnds",
       "text": "Un passeggero ha bisogno di una fermata a casa e di una al lavoro."
+    },
+    {
+      "key": "cityadvisor.busadvice.depotFirst",
+      "text": "Costruisci prima un deposito di autobus: senza deposito non circola nessun autobus."
     },
     {
       "key": "cityadvisor.busadvice.slow.title",
@@ -1222,7 +1226,7 @@
     },
     {
       "key": "cityadvisor.busadvice.far.cause",
-      "text": "{1} tratti superano {2} m. Vicino al peggiore: {3} residenti e {4} lavori. Il gioco cerca una fermata entro {5} m, quindi non possono viaggiare."
+      "text": "{1} tratti superano {2} m. Vicino al tratto peggiore, {3} residenti e {4} posti di lavoro non hanno una fermata entro {5} m, quindi non possono viaggiare."
     },
     {
       "key": "cityadvisor.busadvice.far.fix",
@@ -3919,6 +3923,14 @@
     {
       "key": "cityadvisor.whatsnew.v140.icon.body",
       "text": "Il pulsante mantiene il suo angolo quando cambi risoluzione."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v141.bus.title",
+      "text": "Consigli bus migliori"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v141.bus.body",
+      "text": "Le linee arrivano prima. Quelle nuove hanno tempo per riempirsi."
     },
     {
       "key": "cityadvisor.finance.negative.causeNow",

@@ -27,6 +27,9 @@ namespace CityAdvisor.src.Core.Transit
         // Note shared by cards where a rider needs a stop at home and at work. No placeholders.
         public const string BothEnds = P + "bothEnds";
 
+        /// <summary>1.4.1 B5: first step of the coverage card when the city has no bus depot.</summary>
+        public const string DepotFirst = P + "depotFirst";
+
         // A2 slow line. {0} line, {1} speed in % of free speed, {2} speed in % of the worst street (note only)
         public const string SlowTitle = P + "slow.title";
         public const string SlowCause = P + "slow.cause";
@@ -91,7 +94,7 @@ namespace CityAdvisor.src.Core.Transit
         public static IEnumerable<string> Keys => new[]
         {
             JamTitle, JamCause, JamFix, JamItemOneWay, JamItemTwoWay, JamItemLine,
-            RidersTitle, RidersCause, RidersFix, BothEnds,
+            RidersTitle, RidersCause, RidersFix, BothEnds, DepotFirst,
             SlowTitle, SlowCause, SlowNote, SlowFix,
             CoverageTitle, CoverageCause, CoverageCauseTotal, CoverageCauseNoJobs, CoverageCauseTotalNoJobs, CoverageStops, PlanAdd, PlanAddMany, PlanExtend, PlanExtendMany, PlanNew, PlanNewMany, PlanNewNoJobs, PlanLineJobs, PlanLineFewJobs,
             CoverageFix, CoverageFixNoStops,

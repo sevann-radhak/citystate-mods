@@ -1114,11 +1114,11 @@
     },
     {
       "key": "cityadvisor.transit.noRiders.cause",
-      "text": "노선 {0}을 아무도 타지 않습니다 (정류장 {1})."
+      "text": "{2}개월 동안 {0}번 노선(정류장 {1}개)을 탄 사람이 없습니다."
     },
     {
       "key": "cityadvisor.transit.noRiders.fix",
-      "text": "정류장을 집과 일터 가까이 옮기거나 노선을 없애세요."
+      "text": "주민은 이사하거나 직장을 바꿀 때만 버스를 선택하므로 새 노선은 천천히 찹니다. 계속 비어 있으면 정류장을 주거지와 일자리 가까이 옮기거나 노선을 삭제하세요."
     },
     {
       "key": "cityadvisor.busadvice.jam.title",
@@ -1159,6 +1159,10 @@
     {
       "key": "cityadvisor.busadvice.bothEnds",
       "text": "승객에게는 집과 직장 모두에 정류장이 필요합니다."
+    },
+    {
+      "key": "cityadvisor.busadvice.depotFirst",
+      "text": "먼저 버스 차고지를 지으세요. 차고지가 없으면 버스가 다니지 않습니다."
     },
     {
       "key": "cityadvisor.busadvice.slow.title",
@@ -1222,7 +1226,7 @@
     },
     {
       "key": "cityadvisor.busadvice.far.cause",
-      "text": "{1}개 구간이 {2} m보다 깁니다. 가장 나쁜 구간 근처: 주민 {3}명과 일자리 {4}개. 게임은 {5} m 이내의 정류장을 찾기 때문에 탈 수 없습니다."
+      "text": "{1}개 구간이 {2}m보다 깁니다. 가장 나쁜 구간 근처의 주민 {3}명과 일자리 {4}개는 {5}m 안에 정류장이 없어 탈 수 없습니다."
     },
     {
       "key": "cityadvisor.busadvice.far.fix",
@@ -3921,6 +3925,14 @@
       "text": "해상도를 바꿔도 버튼이 같은 모서리에 남습니다."
     },
     {
+      "key": "cityadvisor.whatsnew.v141.bus.title",
+      "text": "더 나은 버스 조언"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v141.bus.body",
+      "text": "노선을 더 일찍 제안합니다. 새 노선에는 찰 시간을 줍니다."
+    },
+    {
       "key": "cityadvisor.finance.negative.causeNow",
       "text": "자동 대출을 포함해도 현금이 한 달치가 안 됩니다."
     },
@@ -4094,7 +4106,7 @@
     },
     {
       "key": "cityadvisor.home.brake",
-      "text": "주요 제동"
+      "text": "주요 걸림돌"
     },
     {
       "key": "cityadvisor.home.cause.noWorkers",

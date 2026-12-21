@@ -6,7 +6,7 @@
     <LangVersion>9.0</LangVersion>
     <AssemblyName>CityAdvisor</AssemblyName>
     <!-- Keep in step with "version" in mod.json and the READMEs. -->
-    <Version>1.4.0</Version>
+    <Version>1.4.1</Version>
     <RootNamespace>CityAdvisor</RootNamespace>
     <Nullable>disable</Nullable>
     <TreatWarningsAsErrors>false</TreatWarningsAsErrors>

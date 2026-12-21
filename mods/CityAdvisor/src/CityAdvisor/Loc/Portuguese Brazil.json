@@ -1114,11 +1114,11 @@
     },
     {
       "key": "cityadvisor.transit.noRiders.cause",
-      "text": "Ninguém usa a linha {0} ({1} paradas)."
+      "text": "Ninguém usou a linha {0} ({1} paradas) em {2} meses."
     },
     {
       "key": "cityadvisor.transit.noRiders.fix",
-      "text": "Ponha as paradas perto de casas e empregos, ou remova a linha."
+      "text": "As pessoas escolhem o ônibus só quando se mudam ou trocam de emprego, então uma linha nova enche devagar. Se continuar vazia, aproxime as paradas de casas e empregos, ou remova a linha."
     },
     {
       "key": "cityadvisor.busadvice.jam.title",
@@ -1159,6 +1159,10 @@
     {
       "key": "cityadvisor.busadvice.bothEnds",
       "text": "Um passageiro precisa de um ponto em casa e de um no trabalho."
+    },
+    {
+      "key": "cityadvisor.busadvice.depotFirst",
+      "text": "Construa primeiro uma garagem de ônibus: sem ela nenhum ônibus circula."
     },
     {
       "key": "cityadvisor.busadvice.slow.title",
@@ -1222,7 +1226,7 @@
     },
     {
       "key": "cityadvisor.busadvice.far.cause",
-      "text": "{1} trechos têm mais de {2} m. Perto do pior: {3} moradores e {4} empregos. O jogo procura um ponto a até {5} m, então eles não conseguem viajar."
+      "text": "{1} trechos passam de {2} m. Perto do pior trecho, {3} moradores e {4} empregos não têm parada a menos de {5} m, então não podem viajar."
     },
     {
       "key": "cityadvisor.busadvice.far.fix",
@@ -3919,6 +3923,14 @@
     {
       "key": "cityadvisor.whatsnew.v140.icon.body",
       "text": "O botão mantém seu canto quando você muda a resolução."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v141.bus.title",
+      "text": "Dicas de ônibus melhores"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v141.bus.body",
+      "text": "Linhas sugeridas antes. As novas têm tempo para encher."
     },
     {
       "key": "cityadvisor.finance.negative.causeNow",

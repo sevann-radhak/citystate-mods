@@ -974,6 +974,7 @@ namespace CityAdvisor.src
                 Services = read.Services,
                 TransitLines = read.TransitLines,
                 PreviousTransitCounts = memory.TransitCounts,
+                GameMonth = World._ != null ? World._.totalMonths : -1,
                 Trends = cityTrends.Of(city.PopulationChange30),
                 BusAdvice = new TransitAdviceInput
                 {

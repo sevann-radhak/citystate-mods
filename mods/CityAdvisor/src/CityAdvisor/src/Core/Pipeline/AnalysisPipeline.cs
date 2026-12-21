@@ -5,6 +5,7 @@ using CityAdvisor.src.Core.Transit;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.Linq;
 
 namespace CityAdvisor.src.Core.Pipeline
 {
@@ -89,13 +90,15 @@ namespace CityAdvisor.src.Core.Pipeline
         private static AnalysisOutput Finish(AnalysisInput input, CityReport report, List<Advice> baseCards, double analysisMs, Stopwatch clock, bool reused)
         {
             List<Advice> cards = new(baseCards);
-            cards.AddRange(ServicesAdvisor.WithDepotsFirst(
-                TransitRules.Evaluate(input.TransitLines, input.PreviousTransitCounts, out Dictionary<int, int> counts), report));
+            bool depotsCard = report?.Problems?.Any(g => g.Problem is Domain.ProblemId.BusFleetShort or Domain.ProblemId.BusFleetTight) ?? false;
+            cards.AddRange(ServicesAdvisor.WithDepotsFirst(TransitRules.WithoutRepeatedShortage(
+                TransitRules.Evaluate(input.TransitLines, input.PreviousTransitCounts, out Dictionary<int, int> counts, input.GameMonth), depotsCard), report));
             TransitAdviceResult bus = null;
             if (input.BusAdvice != null)
             {
                 bus = TransitAdvisor.Evaluate(input.BusAdvice);
-                cards.AddRange(bus.Cards);
+                bool hasDepot = report?.Buildings?.Any(b => b.Snapshot.IsFleet) ?? false;
+                cards.AddRange(TransitAdvisor.WithDepotFirst(bus.Cards, hasDepot));
             }
 
             // Every card that spends gets its money check.

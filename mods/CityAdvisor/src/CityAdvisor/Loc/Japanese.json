@@ -1114,11 +1114,11 @@
     },
     {
       "key": "cityadvisor.transit.noRiders.cause",
-      "text": "路線 {0} の利用者はいません (停留所 {1})。"
+      "text": "{2}か月間、路線{0}（停留所{1}か所）の利用者がいません。"
     },
     {
       "key": "cityadvisor.transit.noRiders.fix",
-      "text": "停留所を家や職場の近くに移すか、路線を削除してください。"
+      "text": "住民がバスを選ぶのは引っ越しや転職のときだけなので、新しい路線はゆっくり利用者が増えます。空のままなら、停留所を住宅や職場の近くに移すか、路線を削除してください。"
     },
     {
       "key": "cityadvisor.busadvice.jam.title",
@@ -1159,6 +1159,10 @@
     {
       "key": "cityadvisor.busadvice.bothEnds",
       "text": "乗客には、自宅と職場の両方に停留所が必要です。"
+    },
+    {
+      "key": "cityadvisor.busadvice.depotFirst",
+      "text": "まずバス車庫を建ててください。車庫がないとバスは走りません。"
     },
     {
       "key": "cityadvisor.busadvice.slow.title",
@@ -1222,7 +1226,7 @@
     },
     {
       "key": "cityadvisor.busadvice.far.cause",
-      "text": "{1}か所の間隔が{2} mを超えています。最悪の間隔の近く：住民{3}人と仕事{4}件。ゲームは{5} m以内の停留所を探すため、乗れません。"
+      "text": "{1}か所の間隔が{2}mを超えています。最悪の間隔の近くでは、住民{3}人と雇用{4}件が{5}m以内に停留所がなく、乗れません。"
     },
     {
       "key": "cityadvisor.busadvice.far.fix",
@@ -3921,6 +3925,14 @@
       "text": "解像度を変えてもボタンは同じ角に残ります。"
     },
     {
+      "key": "cityadvisor.whatsnew.v141.bus.title",
+      "text": "バスの助言を改善"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v141.bus.body",
+      "text": "路線をより早く提案。新しい路線には利用者が増える時間を与えます。"
+    },
+    {
       "key": "cityadvisor.finance.negative.causeNow",
       "text": "自動ローンを含めても、資金は1か月分に満たません。"
     },
@@ -4094,7 +4106,7 @@
     },
     {
       "key": "cityadvisor.home.brake",
-      "text": "主なブレーキ"
+      "text": "主な障害"
     },
     {
       "key": "cityadvisor.home.cause.noWorkers",

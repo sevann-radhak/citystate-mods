@@ -2,7 +2,19 @@
 
 A read-only advisor for Citystate Metropolis. It shows public services, explains problems, and proposes where to build next. It never changes the city.
 
-**Version:** 1.4.0 · **Languages:** 14 · **Tests:** 1393 (+19 local contract tests) · **License:** MIT
+**Version:** 1.4.1 · **Languages:** 14 · **Tests:** 1403 (+19 local contract tests) · **License:** MIT
+
+## Changes in 1.4.1
+
+From a bus playtest in "Test Advisor" (14,353 residents, one depot and one line for 12 game months). Details: [`docs/playtest-1.4.1/INFORME-4.md`](../../docs/playtest-1.4.1/INFORME-4.md).
+
+- **Lines are proposed sooner (B1).** A new line needs jobs at least 400 m away, not 800 m. In the game about half the people drive at 800 m (walk chance = (3 - distance / drive time) / 2, with 2 to 8 minutes of parking).
+- **New lines get time (B2).** The "no riders" card waits 6 game months. People choose the bus only when they move in or change jobs, so a new line fills slowly.
+- **Stop gaps count only people with no stop (B3).** People that a stop of any line already serves are not counted.
+- **One bus shortage card (B4).** With the depots card and only one short line, the line card is not repeated.
+- **Depot first (B5).** With no bus depot, the coverage card starts with "build a bus depot first".
+- **Text.** The housing card title "Main brake" is now "Main blocker" (player report), and "obstacle" in 7 languages that read it as a car brake.
+- **Tutorials (release rule).** Welcome tour unchanged (about 29 s). What's new has one 1.4.1 card: about 4 s from 1.4.0 and about 14.75 s from any older version (three cards, limit 15 s).
 
 ## Changes in 1.4.0
 
