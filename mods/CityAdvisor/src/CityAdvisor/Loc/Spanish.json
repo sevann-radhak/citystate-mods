@@ -1186,7 +1186,63 @@
     },
     {
       "key": "cityadvisor.busadvice.slow.fix",
-      "text": "Lleva la línea por calles libres o con carril bus. Una línea más rápida tiene menos espera."
+      "text": "Pon carriles bus en las calles del corredor, o lleva la línea por calles con tráfico libre."
+    },
+    {
+      "key": "cityadvisor.busadvice.corridor.title",
+      "text": "Corredor de carril bus (calles: {0})"
+    },
+    {
+      "key": "cityadvisor.busadvice.corridor.cause",
+      "text": "Carriles bus en estas {0} calles ({1} m, {2} compartidas por varias líneas) llevarían cada línea a:\n{3}"
+    },
+    {
+      "key": "cityadvisor.busadvice.corridor.item",
+      "text": "Línea {0}: de {1}% a {2}%"
+    },
+    {
+      "key": "cityadvisor.busadvice.corridor.note",
+      "text": "En un carril bus, los buses nunca esperan en el tráfico. Una calle con carril bus es más ancha: puede que haya que derribar algunas viviendas de al lado."
+    },
+    {
+      "key": "cityadvisor.busadvice.corridor.fix",
+      "text": "Reconstruye estas calles como vías con carril bus (Show the streets). Empieza por las que comparten varias líneas."
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.title",
+      "text": "La línea {0} no puede usar el carril bus"
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.causeExit",
+      "text": "En {1} m de calles con carril bus, la línea {0} va por los carriles de autos y pierde {2} s por viaje. Al final de la calle gira hacia una calle a la que el carril bus no lleva (naranja)."
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.causeEntry",
+      "text": "En {1} m de calles con carril bus, la línea {0} va por los carriles de autos y pierde {2} s por viaje. Llega desde una calle cuyos carriles no llevan al carril bus."
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.causeOther",
+      "text": "En {1} m de calles con carril bus, la línea {0} va por los carriles de autos y pierde {2} s por viaje."
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.fix",
+      "text": "Mueve una parada para que la línea siga recto donde lleva el carril bus, o pon carril bus también en la calle siguiente (naranja)."
+    },
+    {
+      "key": "cityadvisor.busadvice.detour.title",
+      "text": "Línea {0}: un desvío entre la parada {1} y la parada {2}"
+    },
+    {
+      "key": "cityadvisor.busadvice.detour.cause",
+      "text": "Añade una parada en la calle de {3} m marcada en verde: la línea tomaría este camino y ahorraría unos {4} s por viaje ({5}% de este tramo). El tramo congestionado está marcado en rojo."
+    },
+    {
+      "key": "cityadvisor.busadvice.detour.note",
+      "text": "El bus del juego toma la calle más corta entre dos paradas, no la más rápida. Una parada nueva cambia esa elección; el ahorro es una estimación con el tráfico actual."
+    },
+    {
+      "key": "cityadvisor.busadvice.detour.fix",
+      "text": "Añade una parada en la calle verde, o mueve a ella una parada de esta línea (Mostrar el desvío). Revisa la línea de nuevo al cabo de unos días."
     },
     {
       "key": "cityadvisor.busadvice.coverage.title",
@@ -3973,6 +4029,22 @@
       "text": "Cada recuadro de servicio cuenta las tarjetas de su lista."
     },
     {
+      "key": "cityadvisor.whatsnew.v150.bus.title",
+      "text": "Líneas lentas"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v150.bus.body",
+      "text": "Mira las calles que frenan cada línea."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v150.class.title",
+      "text": "Plan de clase media"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v150.class.body",
+      "text": "Mira hacia dónde va la ciudad. Baja primero los impuestos que nadie paga."
+    },
+    {
       "key": "cityadvisor.finance.negative.causeNow",
       "text": "Caja para menos de un mes, con el préstamo automático."
     },
@@ -4559,6 +4631,70 @@
     {
       "key": "cityadvisor.finance.negative.fixEmpty",
       "text": "Todavía no hay habitantes que paguen impuestos. Primero zonifica viviendas y empresas."
+    },
+    {
+      "key": "cityadvisor.coach.class.protectMiddle",
+      "text": "Protege primero las viviendas de renta media: corren riesgo de abandono."
+    },
+    {
+      "key": "cityadvisor.coach.class.heading",
+      "text": "Hacia dónde va la ciudad: {0}%"
+    },
+    {
+      "key": "cityadvisor.coach.class.allSteps",
+      "text": "Con todos los pasos, la ciudad va hacia un {0}% (meta {1}%)."
+    },
+    {
+      "key": "cityadvisor.coach.class.allStepsShort",
+      "text": "Con todos los pasos, la ciudad va hacia un {0}% (meta {1}%). Faltan {2} puntos."
+    },
+    {
+      "key": "cityadvisor.coach.effect.wealthGoal",
+      "text": "Hasta +{0} de riqueza por vivienda: +{1} puntos de la meta."
+    },
+    {
+      "key": "cityadvisor.coach.effect.wealthGoal.one",
+      "text": "Hasta +{0} de riqueza por vivienda: +{1} punto de la meta."
+    },
+    {
+      "key": "cityadvisor.coach.effect.wealthGoalLess",
+      "text": "Hasta +{0} de riqueza por vivienda: menos de 1 punto de la meta."
+    },
+    {
+      "key": "cityadvisor.coach.do.taxClassFree",
+      "text": "Baja el impuesto de {0} a {1}%. Nadie lo paga, así que no cuesta nada."
+    },
+    {
+      "key": "cityadvisor.coach.do.taxClassTo",
+      "text": "Baja el impuesto de {0} a {1}%."
+    },
+    {
+      "key": "cityadvisor.coach.do.fundingTax",
+      "text": "Sube 1 punto el impuesto de {0} para pagarlo."
+    },
+    {
+      "key": "cityadvisor.coach.effect.fundingGain",
+      "text": "Da unos {0} al mes. Su inversión baja {1}%."
+    },
+    {
+      "key": "cityadvisor.finance.idleFund.gain",
+      "text": "Con {0} en el fondo gana unos {1} al mes ({2}% al año). Con más reservas que deuda, baja la inflación hasta 1 punto."
+    },
+    {
+      "key": "cityadvisor.busadvice.slow.lossNote",
+      "text": "La calle más lenta ({3} m, {4} carriles de coche) se lleva el {5}% del tiempo de la línea. Las calles marcadas juntas: {6}%. Carril bus ahora: {7} de {8} m."
+    },
+    {
+      "key": "cityadvisor.action.showLossStreet",
+      "text": "Ver la calle"
+    },
+    {
+      "key": "cityadvisor.action.showCorridorStreets",
+      "text": "Ver las calles"
+    },
+    {
+      "key": "cityadvisor.action.showDetour",
+      "text": "Mostrar el desvío"
     }
   ]
 }

@@ -14,7 +14,8 @@ namespace CityAdvisor.src.Core.City
     public sealed record CoachStep(string Key, IReadOnlyList<object> Args);
 
     /// <summary>What the plans read: the finances, the economy, the pulse and the report of the last scan. Each can be null.</summary>
-    public sealed record CoachInputs(FinanceSnapshot Finance, CityEconomy Economy, PulseSnapshot Pulse, CityReport Report, IReadOnlyList<Advice> Cards = null);
+    public sealed record CoachInputs(FinanceSnapshot Finance, CityEconomy Economy, PulseSnapshot Pulse, CityReport Report, IReadOnlyList<Advice> Cards = null,
+    IReadOnlyList<HomeWealthInput> Homes = null);
 
     /// <summary>
     /// The plan of a goal of the next star, from the numbers of the city now: at most <see cref="MaxSteps"/> steps, each a
@@ -26,6 +27,9 @@ namespace CityAdvisor.src.Core.City
     public static partial class GoalCoach
     {
         public const int MaxSteps = 6;
+
+        /// <summary>1.5.0 P1: the middle-class goal has the homes at risk, the city's heading and the summary as well.</summary>
+        public const int MaxMiddleSteps = 8;
 
         private const float MiddleWealth = 41f;     // Wealth from which a low-income home moves up (the game: potential 1 from 41.0)
         private const float UpperWealth = 71f;      // The same for a middle-income home (from 71.0)
@@ -51,7 +55,7 @@ namespace CityAdvisor.src.Core.City
                     steps = Taxes(goal, input);
                     break;
                 case "ms_middle":
-                    steps = Class(input.Economy?.Low, MiddleWealth, input.Finance);
+                    steps = MiddleClass(goal, input);
                     break;
                 case "ms_upper5":
                 case "ms_upper20":
@@ -92,8 +96,52 @@ namespace CityAdvisor.src.Core.City
                     steps = goal.LabelKey.StartsWith("ms_pop", StringComparison.Ordinal) ? Population(input) : new List<CoachStep>();
                     break;
             }
-            return steps.Take(MaxSteps).ToList();
+            return steps.Take(goal.LabelKey == "ms_middle" ? MaxMiddleSteps : MaxSteps).ToList();
         }
+
+        /// <summary>
+        /// The middle-class goal (1.5.0 P1): the middle-income homes at risk first, then the steps of the low-income homes,
+        /// where the city is heading and the share with all the steps.
+        /// </summary>
+        private static List<CoachStep> MiddleClass(MilestoneGoalView goal, CoachInputs input)
+        {
+            List<CoachStep> steps = Class(input.Economy?.Low, MiddleWealth, input.Finance);
+            if (steps.Count == 0)
+            {
+                return steps;
+            }
+
+            if (MiddleAtRisk(input.Cards))
+            {
+                steps.Insert(0, Step(CoachKeys.ClassProtectMiddle));
+            }
+
+            float? heading = MiddleGoal.Heading(input.Report?.Overview?.Classes);
+            if (heading.HasValue)
+            {
+                steps.Add(Step(CoachKeys.ClassHeading, Round1(heading.Value)));
+            }
+
+            // The steps are the brakes of the low-income homes (Brakes): their wealth, added together, is the change with all of them.
+            float total = Brakes(input.Economy.Low).Sum(b => b.Points);
+            float? all = MiddleGoal.AllStepsPercent(input.Homes, total);
+            if (all.HasValue)
+            {
+                float target = goal.Target;
+                steps.Add(all.Value >= target
+                    ? Step(CoachKeys.ClassAllSteps, Rounding.Whole(all.Value), Rounding.Whole(target))
+                    : Step(CoachKeys.ClassAllStepsShort, Rounding.Whole(all.Value), Rounding.Whole(target), Rounding.Whole(target - all.Value)));
+            }
+            return steps;
+        }
+
+        /// <summary>True when the card "middle-income homes at risk of abandonment" is on (ClassOutlookAdvisor).</summary>
+        public static bool MiddleAtRisk(IReadOnlyList<Advice> cards)
+        {
+            return cards != null && cards.Any(c => c.Id == ClassOutlookAdvisor.IdPrefix + HomeClass.Middle
+                && c.TitleKey == WealthKeys.ClassCardTitleAbandon);
+        }
+
 
         private static CoachStep Step(string key, params object[] args) => new(key, args);
 

@@ -131,13 +131,47 @@ namespace CityAdvisor.src.Core.Localization
         /// <summary>1.4.2 T2: the jobs variant of EffectPartScore.</summary>
         public const string EffectPartScoreJobs = Prefix + "effect.partScoreJobs";
 
+        /// <summary>1.5.0 P2a: {0} the residential class, {1} the goal rate: a class that nobody pays goes there for nothing.</summary>
+        public const string DoTaxClassFree = Prefix + "do.taxClassFree";
+
+        /// <summary>1.5.0 P2b: {0} the residential class, {1} the goal rate: one step per class, its cost is the income it loses.</summary>
+        public const string DoTaxClassTo = Prefix + "do.taxClassTo";
+
+        /// <summary>1.5.0 P1: the homes of the middle class at risk of abandonment come first on the middle goal (a step, no numbers).</summary>
+        public const string ClassProtectMiddle = Prefix + "class.protectMiddle";
+
+        /// <summary>1.5.0 P1: {0} where the city is heading, in percent (middle and high potential over the residents).</summary>
+        public const string ClassHeading = Prefix + "class.heading";
+
+        /// <summary>1.5.0 P1: {0} the share with all the steps, {1} the goal, in percent.</summary>
+        public const string ClassAllSteps = Prefix + "class.allSteps";
+
+        /// <summary>1.5.0 P1: {0} the share with all the steps, {1} the goal, {2} the points still missing.</summary>
+        public const string ClassAllStepsShort = Prefix + "class.allStepsShort";
+
+        /// <summary>1.5.0 P1: {0} wealth per home, {1} points of the goal. The singular key (".one") is for 1 point.</summary>
+        public const string EffectWealthGoal = Prefix + "effect.wealthGoal";
+
+        /// <summary>1.5.0 P1: {0} wealth per home; the goal gains less than 1 point.</summary>
+        public const string EffectWealthGoalLess = Prefix + "effect.wealthGoalLess";
+
+        /// <summary>1.5.0 P2c: {0} the business sector: +1 point of its tax.</summary>
+        public const string DoFundingTax = Prefix + "do.fundingTax";
+
+        /// <summary>1.5.0 P2c: {0} the gain a month, {1} the investment the sector loses (percent).</summary>
+        public const string EffectFundingGain = Prefix + "effect.fundingGain";
+
         /// <summary>Every key of this class, for the localization tests.</summary>
         public static IEnumerable<string> Keys => new[]
         {
             TaxPoints + HealthKeys.OneSuffix, ClassHealth + HealthKeys.OneSuffix, ClassCommute + HealthKeys.OneSuffix, ClassTax + HealthKeys.OneSuffix,
             ClassHousing + HealthKeys.OneSuffix, HealthCause + HealthKeys.OneSuffix, DoTaxPoints + HealthKeys.OneSuffix, EffectHealth + HealthKeys.OneSuffix,
             ClassUpperTaxCost, JobsNoneTax, DoCutWasteTen, EffectCutWasteTen, EffectDebtRateStop, EffectDebtSoonerZero, EffectPartJobs,
-            TaxCost, TaxPoints, TaxSources, TaxMonths, TaxDebtPay, TaxWealth, ClassReady, ClassReadyOne, ClassProductivity, ClassHealth, ClassCommute, ClassTax, ClassHousing, ClassHousingLand, ClassHousingBuilding, ClassUpperTax,
+            DoTaxClassFree, DoTaxClassTo, DoFundingTax, EffectFundingGain,
+            ClassProtectMiddle, ClassHeading, ClassAllSteps, ClassAllStepsShort, EffectWealthGoal + HealthKeys.OneSuffix, EffectWealthGoal, EffectWealthGoalLess,
+
+            TaxCost, TaxPoints, TaxSources, TaxMonths, TaxDebtPay, TaxWealth,
+ ClassReady, ClassReadyOne, ClassProductivity, ClassHealth, ClassCommute, ClassTax, ClassHousing, ClassHousingLand, ClassHousingBuilding, ClassUpperTax,
             CostFree, CostMonthly, CostOnce, CostTaxes, CostTaxesPerPoint, CostMonthlyPerPoint, CostProps, DoCutWaste, EffectCutWaste, DoDebtRateDown, EffectDebtRateDown, DoTaxTo, EffectGoalDone, DoTaxPoints, EffectWealthPerPoint, DoEducation, DoHealthCard, DoCommute, DoTaxOne, EffectWealth, DoExpandSchools, DoNewSchool, EffectSchoolQuality, DoUniversity, EffectUniversity, DoMixHomes, DoDebtRateUp, EffectDebtSooner, DoHospital, DoHospitalFund, DoNature, DoPollution, EffectHealth, DoShops, DoHomesNearShops, DoShopsAdvanced, DoTraffic, DoUtility, DoCrimeCard, DoHomesForJobs, DoJobs, DoHomes, EffectPart, EffectPartScore, EffectPartScoreJobs,
             EduFull, EduUniversity, EduQuality, EduSlow, EduElementary, EduHighSchool, DoElementary, DoHighSchool, EffectHighSchool, DoFirstHospital, HealthNoHospital, SchoolsMix, DebtMonths, DebtRate, HealthCause, Part, Jobs, Pop, JobsNone, PopNone, Settling,
         };

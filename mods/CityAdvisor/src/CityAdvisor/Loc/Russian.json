@@ -1190,7 +1190,63 @@
     },
     {
       "key": "cityadvisor.busadvice.slow.fix",
-      "text": "Проведите линию по свободным улицам или с выделенной полосой. Быстрая линия означает меньше ожидания."
+      "text": "Сделайте полосы для автобусов на улицах коридора или переведите линию на улицы со свободным движением."
+    },
+    {
+      "key": "cityadvisor.busadvice.corridor.title",
+      "text": "Коридор полос для автобусов (улиц: {0})"
+    },
+    {
+      "key": "cityadvisor.busadvice.corridor.cause",
+      "text": "Полосы для автобусов на этих {0} улицах ({1} м, {2} общих для нескольких линий) подняли бы каждую линию до:\n{3}"
+    },
+    {
+      "key": "cityadvisor.busadvice.corridor.item",
+      "text": "Линия {0}: с {1}% до {2}%"
+    },
+    {
+      "key": "cityadvisor.busadvice.corridor.note",
+      "text": "На полосе для автобусов автобусы никогда не стоят в пробке. Улица с полосой для автобусов шире: дома рядом могут понадобиться снести."
+    },
+    {
+      "key": "cityadvisor.busadvice.corridor.fix",
+      "text": "Перестройте эти улицы в дороги с автобусной полосой (Show the streets). Начните с улиц, общих для нескольких линий."
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.title",
+      "text": "Линия {0} не может ехать по автобусной полосе"
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.causeExit",
+      "text": "На {1} м улиц с автобусной полосой линия {0} едет по полосам для машин и теряет {2} с за рейс. В конце улицы она поворачивает на улицу, куда автобусная полоса не ведёт (оранжевая)."
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.causeEntry",
+      "text": "На {1} м улиц с автобусной полосой линия {0} едет по полосам для машин и теряет {2} с за рейс. Она въезжает с улицы, полосы которой не ведут на автобусную полосу."
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.causeOther",
+      "text": "На {1} м улиц с автобусной полосой линия {0} едет по полосам для машин и теряет {2} с за рейс."
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.fix",
+      "text": "Перенесите остановку, чтобы линия ехала прямо, куда ведёт автобусная полоса, или сделайте автобусную полосу и на следующей улице (оранжевая)."
+    },
+    {
+      "key": "cityadvisor.busadvice.detour.title",
+      "text": "Линия {0}: объезд между остановкой {1} и остановкой {2}"
+    },
+    {
+      "key": "cityadvisor.busadvice.detour.cause",
+      "text": "Добавьте остановку на улице длиной {3} м, отмеченной зелёным: линия поедет этим путём и будет экономить около {4} с на рейс ({5}% этого участка). Застрявший участок отмечен красным."
+    },
+    {
+      "key": "cityadvisor.busadvice.detour.note",
+      "text": "Автобус в игре выбирает самую короткую улицу между двумя остановками, а не самую быструю. Новая остановка меняет этот выбор; экономия — оценка по текущему движению."
+    },
+    {
+      "key": "cityadvisor.busadvice.detour.fix",
+      "text": "Добавьте остановку на зелёной улице или перенесите туда остановку этой линии (Показать объезд). Проверьте линию через несколько дней."
     },
     {
       "key": "cityadvisor.busadvice.coverage.title",
@@ -3977,6 +4033,22 @@
       "text": "Каждая плитка службы считает карточки своего списка."
     },
     {
+      "key": "cityadvisor.whatsnew.v150.bus.title",
+      "text": "Медленные линии"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v150.bus.body",
+      "text": "Смотрите улицы, которые тормозят каждую линию."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v150.class.title",
+      "text": "План для среднего класса"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v150.class.body",
+      "text": "Смотрите, куда идёт город. Сначала снизьте налоги, которые никто не платит."
+    },
+    {
       "key": "cityadvisor.finance.negative.causeNow",
       "text": "Наличных меньше чем на месяц, с учётом автоматического кредита."
     },
@@ -4563,6 +4635,70 @@
     {
       "key": "cityadvisor.finance.negative.fixEmpty",
       "text": "Пока никто из жителей не платит налоги. Сначала зонируйте жильё и предприятия."
+    },
+    {
+      "key": "cityadvisor.coach.class.protectMiddle",
+      "text": "Сначала защитите дома со средним доходом: им грозит заброшенность."
+    },
+    {
+      "key": "cityadvisor.coach.class.heading",
+      "text": "Куда движется город: {0}%"
+    },
+    {
+      "key": "cityadvisor.coach.class.allSteps",
+      "text": "Со всеми шагами город идёт к примерно {0}% (цель {1}%)."
+    },
+    {
+      "key": "cityadvisor.coach.class.allStepsShort",
+      "text": "Со всеми шагами город идёт к примерно {0}% (цель {1}%). Не хватает ещё {2} пунктов."
+    },
+    {
+      "key": "cityadvisor.coach.effect.wealthGoal",
+      "text": "До +{0} богатства на дом: +{1} очков цели."
+    },
+    {
+      "key": "cityadvisor.coach.effect.wealthGoal.one",
+      "text": "До +{0} богатства на дом: +{1} очко цели."
+    },
+    {
+      "key": "cityadvisor.coach.effect.wealthGoalLess",
+      "text": "До +{0} богатства на дом: меньше 1 очка цели."
+    },
+    {
+      "key": "cityadvisor.coach.do.taxClassFree",
+      "text": "Снизьте налог: {0} до {1}%. Его никто не платит, так что это ничего не стоит."
+    },
+    {
+      "key": "cityadvisor.coach.do.taxClassTo",
+      "text": "Снизьте налог: {0} до {1}%."
+    },
+    {
+      "key": "cityadvisor.coach.do.fundingTax",
+      "text": "Поднимите налог: {0} на 1 пункт, чтобы покрыть расходы."
+    },
+    {
+      "key": "cityadvisor.coach.effect.fundingGain",
+      "text": "Приносит около {0} в месяц. Инвестиции в этот сектор снизятся на {1}%."
+    },
+    {
+      "key": "cityadvisor.finance.idleFund.gain",
+      "text": "При {0} в фонде он приносит около {1} в месяц ({2}% годовых). Когда резервы больше долга, он снижает инфляцию до 1 пункта."
+    },
+    {
+      "key": "cityadvisor.busadvice.slow.lossNote",
+      "text": "Самая медленная улица ({3} м, полос: {4}) занимает {5}% времени линии. Отмеченные улицы вместе: {6}%. Полоса для автобусов сейчас: {7} из {8} м."
+    },
+    {
+      "key": "cityadvisor.action.showLossStreet",
+      "text": "Показать улицу"
+    },
+    {
+      "key": "cityadvisor.action.showCorridorStreets",
+      "text": "Показать улицы"
+    },
+    {
+      "key": "cityadvisor.action.showDetour",
+      "text": "Показать объезд"
     }
   ]
 }

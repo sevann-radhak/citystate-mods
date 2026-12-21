@@ -146,11 +146,22 @@ namespace CityAdvisor.src.Core.Advising
                         new MoneyArg((float)f.MonthlyCashFlow), Rounding.Whole(idle.TaxRate), Rounding.Whole(idle.TaxTarget), idle.TaxPoints,
                         new MoneyArg((float)idle.TaxPerPoint), new MoneyArg((float)(f.MonthlyCashFlow + idle.MonthlyGain)));
                 case IdleCase.Fund:
+                    // 1.5.0 P2e: the monthly gain of the fund with the money moved in, and the inflation it takes off (up to 1 point).
+                    double reservesAfter = f.Reserves + idle.Amount;
                     return Card("idleFund", Severity.Watch, Impact.Economy, TextKeys.FinanceIdleFundTitle, TextKeys.FinanceIdleFundCause,
                         TextKeys.FinanceIdleFundFix, new MoneyArg((float)idle.Amount), new MoneyArg((float)f.Balance),
                         Rounding.Whole(f.InflationRate), new MoneyArg((float)idle.InflationLoss), new MoneyArg((float)(idle.InflationLoss * 12.0)),
                         idle.Presses, new MoneyArg((float)idle.PerPress), new MoneyArg((float)idle.KeptCash), new GameTextRef("invest"))
-                        with { ConsequenceKey = TextKeys.FinanceIdleFundConsequence };
+                        with
+                        {
+                            ConsequenceKey = TextKeys.FinanceIdleFundConsequence,
+                            FixAfter = new List<TextRef>
+                            {
+                                new TextRef(TextKeys.FinanceIdleFundGain, new MoneyArg((float)reservesAfter),
+                                    new MoneyArg((float)FinanceMath.FundMonthlyGain(reservesAfter, f.InflationRate)), Rounding.Whole(Math.Min(f.InflationRate, 2f))),
+                            },
+                        };
+
                 default:
                     return Card("fundDebt", Severity.Watch, Impact.Economy, TextKeys.FinanceFundDebtTitle, TextKeys.FinanceFundDebtCause,
                         TextKeys.FinanceFundDebtFix, new MoneyArg((float)f.Reserves), new MoneyArg((float)f.DebtTotal),

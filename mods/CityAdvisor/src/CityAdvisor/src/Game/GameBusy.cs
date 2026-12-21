@@ -68,7 +68,7 @@ namespace CityAdvisor.src.Game
             try
             {
                 ToolManager tools = ToolManager._;
-                if (tools == null || tools.openMainTool == null || tools.overlayOpen)
+                if (tools == null || tools.openMainTool == null || tools.overlayOpen || tools.optionsOpen)
                 {
                     return false;
                 }
@@ -182,7 +182,8 @@ namespace CityAdvisor.src.Game
             {
                 ToolManager tools = ToolManager._;
                 // bottomLeftOpen is not a menu: it reads True all the time (the bottom-left bar), so it is not used.
-                if (tools != null && (tools.openMainTool != null || tools.overlayOpen))
+                // 1.5.0: optionsOpen is the game's options column (button at the bottom right: settings, save, load, exit).
+                if (tools != null && (tools.openMainTool != null || tools.overlayOpen || tools.optionsOpen))
                 {
                     return true;
                 }

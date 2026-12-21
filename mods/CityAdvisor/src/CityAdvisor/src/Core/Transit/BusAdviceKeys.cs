@@ -34,7 +34,36 @@ namespace CityAdvisor.src.Core.Transit
         public const string SlowTitle = P + "slow.title";
         public const string SlowCause = P + "slow.cause";
         public const string SlowNote = P + "slow.note";
+
+        /// <summary>1.5.0 P3: {3} the street's length (m), {4} its car lanes, {5} the share of the line's time it loses (%).</summary>
+        public const string SlowLossNote = P + "slow.lossNote";
         public const string SlowFix = P + "slow.fix";
+
+        // 1.5.0 P4 bus lane corridor (Transport, after the slow lines). {0} streets, {1} metres, {2} streets shared by several lines, {3} the lines (numbered steps)
+        public const string CorridorTitle = P + "corridor.title";
+        public const string CorridorCause = P + "corridor.cause";
+
+        // One line of the list. {0} line, {1} speed now in %, {2} speed with the bus lanes in %
+        public const string CorridorItem = P + "corridor.item";
+
+        // The note of the card. No placeholders
+        public const string CorridorNote = P + "corridor.note";
+
+        // The fix of the card. No placeholders
+        public const string CorridorFix = P + "corridor.fix";
+
+        // 1.5.0: a line drives in the car lanes of a street with a bus lane. {0} line, {1} metres, {2} seconds lost per trip
+        public const string MissedTitle = P + "missedLane.title";
+        public const string MissedCauseExit = P + "missedLane.causeExit";
+        public const string MissedCauseEntry = P + "missedLane.causeEntry";
+        public const string MissedCauseOther = P + "missedLane.causeOther";
+        public const string MissedFix = P + "missedLane.fix";
+
+        /// <summary>1.5.0 P5: the detour card of a slow line (one per line): title, cause, note and fix.</summary>
+        public const string DetourTitle = P + "detour.title";
+        public const string DetourCause = P + "detour.cause";
+        public const string DetourNote = P + "detour.note";
+        public const string DetourFix = P + "detour.fix";
 
         // A3 homes with no stop. {0} reach m, {1} residents here, {2} jobs here, {3} share of all residents in %, {4} all residents with no stop
         public const string CoverageTitle = P + "coverage.title";
@@ -95,7 +124,11 @@ namespace CityAdvisor.src.Core.Transit
         {
             JamTitle, JamCause, JamFix, JamItemOneWay, JamItemTwoWay, JamItemLine,
             RidersTitle, RidersCause, RidersFix, BothEnds, DepotFirst,
-            SlowTitle, SlowCause, SlowNote, SlowFix,
+            SlowTitle, SlowCause, SlowNote, SlowLossNote, SlowFix,
+            CorridorTitle, CorridorCause, CorridorItem, CorridorNote, CorridorFix,
+            MissedTitle, MissedCauseExit, MissedCauseEntry, MissedCauseOther, MissedFix,
+            DetourTitle, DetourCause, DetourNote, DetourFix,
+
             CoverageTitle, CoverageCause, CoverageCauseTotal, CoverageCauseNoJobs, CoverageCauseTotalNoJobs, CoverageStops, PlanAdd, PlanAddMany, PlanExtend, PlanExtendMany, PlanNew, PlanNewMany, PlanNewNoJobs, PlanLineJobs, PlanLineFewJobs,
             CoverageFix, CoverageFixNoStops,
             EmptyStopTitle, EmptyStopCause, EmptyStopFix,

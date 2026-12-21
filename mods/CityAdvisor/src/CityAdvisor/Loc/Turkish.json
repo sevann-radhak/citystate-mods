@@ -1190,7 +1190,63 @@
     },
     {
       "key": "cityadvisor.busadvice.slow.fix",
-      "text": "Hattı trafiği akıcı sokaklara ya da otobüs şeridi olan sokaklara taşı. Daha hızlı hat daha az bekleme demektir."
+      "text": "Koridordaki sokaklara otobüs şeridi yapın ya da hattı trafiği akıcı sokaklara taşıyın."
+    },
+    {
+      "key": "cityadvisor.busadvice.corridor.title",
+      "text": "Otobüs şeridi koridoru (sokak: {0})"
+    },
+    {
+      "key": "cityadvisor.busadvice.corridor.cause",
+      "text": "Bu {0} sokakta otobüs şeritleri ({1} m, bunların {2} tanesi birden çok hat tarafından ortak kullanılıyor) her hattı şu seviyeye çıkarır:\n{3}"
+    },
+    {
+      "key": "cityadvisor.busadvice.corridor.item",
+      "text": "Hat {0}: %{1}'den %{2}'ye"
+    },
+    {
+      "key": "cityadvisor.busadvice.corridor.note",
+      "text": "Otobüs şeridinde otobüsler trafikte beklemez. Otobüs şeritli sokak daha geniştir: yanındaki binaların kaldırılması gerekebilir."
+    },
+    {
+      "key": "cityadvisor.busadvice.corridor.fix",
+      "text": "Bu sokakları otobüs şeritli yol olarak yeniden yapın (Show the streets). Birden çok hattın paylaştığı sokaklarla başlayın."
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.title",
+      "text": "{0}. hat otobüs şeridini kullanamıyor"
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.causeExit",
+      "text": "Otobüs şeritli {1} m sokakta {0}. hat araç şeritlerinden gidiyor ve sefer başına {2} sn kaybediyor. Sokağın sonunda otobüs şeridinin götürmediği bir sokağa dönüyor (turuncu)."
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.causeEntry",
+      "text": "Otobüs şeritli {1} m sokakta {0}. hat araç şeritlerinden gidiyor ve sefer başına {2} sn kaybediyor. Şeritleri otobüs şeridine çıkmayan bir sokaktan geliyor."
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.causeOther",
+      "text": "Otobüs şeritli {1} m sokakta {0}. hat araç şeritlerinden gidiyor ve sefer başına {2} sn kaybediyor."
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.fix",
+      "text": "Hattın otobüs şeridinin götürdüğü yerde düz gitmesi için bir durağı taşıyın veya sonraki sokağa (turuncu) da otobüs şeridi yapın."
+    },
+    {
+      "key": "cityadvisor.busadvice.detour.title",
+      "text": "Hat {0}: {1}. durak ile {2}. durak arasında bir sapma"
+    },
+    {
+      "key": "cityadvisor.busadvice.detour.cause",
+      "text": "Yeşille işaretli {3} m uzunluğundaki caddeye bir durak ekleyin: hat bu yolu kullanır ve yolculuk başına yaklaşık {4} sn kazanır (bu bölümün {5}%'i). Tıkanan bölüm kırmızıyla işaretlidir."
+    },
+    {
+      "key": "cityadvisor.busadvice.detour.note",
+      "text": "Oyundaki otobüs, iki durak arasında en hızlı değil en kısa caddeyi seçer. Yeni bir durak bu seçimi değiştirir; tasarruf mevcut trafiğe göre bir tahmindir."
+    },
+    {
+      "key": "cityadvisor.busadvice.detour.fix",
+      "text": "Yeşil caddeye bir durak ekleyin veya bu hattın bir durağını oraya taşıyın (Sapmayı göster). Birkaç gün sonra hattı yeniden kontrol edin."
     },
     {
       "key": "cityadvisor.busadvice.coverage.title",
@@ -3977,6 +4033,22 @@
       "text": "Her hizmet kutusu kendi listesindeki kartları sayar."
     },
     {
+      "key": "cityadvisor.whatsnew.v150.bus.title",
+      "text": "Yavaş hatlar"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v150.bus.body",
+      "text": "Her hattı yavaşlatan sokakları görün."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v150.class.title",
+      "text": "Orta sınıf planı"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v150.class.body",
+      "text": "Şehrin nereye gittiğini görün. Önce kimsenin ödemediği vergileri düşürün."
+    },
+    {
       "key": "cityadvisor.finance.negative.causeNow",
       "text": "Otomatik krediyle birlikte bile bir aydan kısa süreye yetecek kasa."
     },
@@ -4563,6 +4635,70 @@
     {
       "key": "cityadvisor.finance.negative.fixEmpty",
       "text": "Henüz vergi ödeyen sakin yok. Önce konutları ve işyerlerini bölgelendirin."
+    },
+    {
+      "key": "cityadvisor.coach.class.protectMiddle",
+      "text": "Önce orta gelirli konutları koruyun: terk edilme riski altındalar."
+    },
+    {
+      "key": "cityadvisor.coach.class.heading",
+      "text": "Şehrin gidişatı: {0}%"
+    },
+    {
+      "key": "cityadvisor.coach.class.allSteps",
+      "text": "Tüm adımlarla şehir yaklaşık %{0} seviyesine gider (hedef %{1})."
+    },
+    {
+      "key": "cityadvisor.coach.class.allStepsShort",
+      "text": "Tüm adımlarla şehir yaklaşık %{0} seviyesine gider (hedef %{1}). Hâlâ {2} puan eksik."
+    },
+    {
+      "key": "cityadvisor.coach.effect.wealthGoal",
+      "text": "Konut başına en fazla +{0} refah: hedefe +{1} puan."
+    },
+    {
+      "key": "cityadvisor.coach.effect.wealthGoal.one",
+      "text": "Konut başına en fazla +{0} refah: hedefe +{1} puan."
+    },
+    {
+      "key": "cityadvisor.coach.effect.wealthGoalLess",
+      "text": "Konut başına en fazla +{0} refah: hedefe 1 puandan az."
+    },
+    {
+      "key": "cityadvisor.coach.do.taxClassFree",
+      "text": "{0} vergisini %{1}'e indir. Kimse ödemiyor, bu yüzden maliyeti yok."
+    },
+    {
+      "key": "cityadvisor.coach.do.taxClassTo",
+      "text": "{0} vergisini %{1}'e indir."
+    },
+    {
+      "key": "cityadvisor.coach.do.fundingTax",
+      "text": "Bunu finanse etmek için {0} vergisini 1 puan artırın."
+    },
+    {
+      "key": "cityadvisor.coach.effect.fundingGain",
+      "text": "Ayda yaklaşık {0} getirir. Yatırımı %{1} düşer."
+    },
+    {
+      "key": "cityadvisor.finance.idleFund.gain",
+      "text": "Fonda {0} varken ayda yaklaşık {1} kazandırır (yıllık %{2}). Rezerv borçtan fazlaysa enflasyonu en fazla 1 puan düşürür."
+    },
+    {
+      "key": "cityadvisor.busadvice.slow.lossNote",
+      "text": "En yavaş sokak ({3} m, {4} şerit) hattın süresinin %{5} kadarını alıyor. İşaretli sokaklar birlikte: %{6}. Şu an otobüs şeridi: {7} / {8} m."
+    },
+    {
+      "key": "cityadvisor.action.showLossStreet",
+      "text": "Sokağı göster"
+    },
+    {
+      "key": "cityadvisor.action.showCorridorStreets",
+      "text": "Sokakları göster"
+    },
+    {
+      "key": "cityadvisor.action.showDetour",
+      "text": "Sapmayı göster"
     }
   ]
 }

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Reflection;
 using CityAdvisor.src.Core.Coverage;
 using CityAdvisor.src.Core.Domain;
@@ -117,6 +118,100 @@ namespace CityAdvisor.src.Game
         {
             Vector3 position = new(x, y, z);
             Metropolis_Camera._?.MoveCameraTo(position + FreeAreaOffset(position.y, panel), keepZoom: true);
+        }
+
+        private static Vector3[] framePoints;
+        private static float frameCheckAt;
+
+        /// <summary>Diagnostics: 2 s after Frame, logs the screen box of the framed points (pixels, origin bottom left).</summary>
+        public static void FrameCheck(float now)
+        {
+            Camera cam = Metropolis_Camera.cam;
+            if (framePoints == null || now < frameCheckAt || cam == null)
+            {
+                return;
+            }
+
+            float minX = float.MaxValue, maxX = float.MinValue, minY = float.MaxValue, maxY = float.MinValue;
+            foreach (Vector3 c in framePoints)
+            {
+                Vector3 s = cam.WorldToScreenPoint(c);
+                minX = Mathf.Min(minX, s.x);
+                maxX = Mathf.Max(maxX, s.x);
+                minY = Mathf.Min(minY, s.y);
+                maxY = Mathf.Max(maxY, s.y);
+            }
+
+            UnityEngine.Debug.Log($"[Code Mod: City Advisor] Frame check: points on screen x {minX:0}..{maxX:0}, y {minY:0}..{maxY:0}, screen {Screen.width}x{Screen.height}, "
+                + "camera distance " + (Metropolis_Camera._ != null ? Metropolis_Camera._.CurrentDistance.ToString("0") : "?"));
+            framePoints = null;
+        }
+
+        /// <summary>
+        /// 1.5.0: frames a set of map points (a whole bus line): the camera zooms out or in so all points fit the free map beside
+        /// the panel, with a margin, and puts them in the middle of that free area. The extent is measured along the camera's own
+        /// screen axes on the ground (the camera is turned), so the frame is tight. Uses the game's MoveCameraTo(position,
+        /// keepZoom: false, distance); the game eases the zoom.
+        /// </summary>
+        public static void Frame(IReadOnlyList<Vector3> points, Rect? panel)
+        {
+            Metropolis_Camera camera = Metropolis_Camera._;
+            Camera cam = Metropolis_Camera.cam;
+            if (camera == null || cam == null || points == null || points.Count == 0)
+            {
+                return;
+            }
+
+            Vector3 side = cam.transform.right;
+            side.y = 0f;
+            side = side.sqrMagnitude > 1e-6f ? side.normalized : Vector3.right;
+            Vector3 ahead = new(-side.z, 0f, side.x);   // On the ground, 90 degrees from the screen's right: the screen's up
+            float minU = float.MaxValue, maxU = float.MinValue, minV = float.MaxValue, maxV = float.MinValue, y = 0f;
+            foreach (Vector3 p in points)
+            {
+                float u = Vector3.Dot(p, side);
+                float v = Vector3.Dot(p, ahead);
+                minU = Mathf.Min(minU, u);
+                maxU = Mathf.Max(maxU, u);
+                minV = Mathf.Min(minV, v);
+                maxV = Mathf.Max(maxV, v);
+                y += p.y;
+            }
+
+            y /= points.Count;
+            framePoints = points.ToArray();
+            frameCheckAt = Time.unscaledTime + 2f;
+
+            float width = Mathf.Max(maxU - minU, 50f);
+            float depth = Mathf.Max(maxV - minV, 50f);
+            float freeShare = 1f;
+            if (panel.HasValue)
+            {
+                Rect r = panel.Value;
+                float free = Mathf.Max(Mathf.Max(0f, r.xMin), Mathf.Max(0f, Screen.width - r.xMax));
+                if (free >= 200f)
+                {
+                    freeShare = Mathf.Clamp(free / Mathf.Max(Screen.width, 1f), 0.2f, 1f);
+                }
+            }
+
+            float tanV = Mathf.Tan(cam.fieldOfView * 0.5f * Mathf.Deg2Rad);
+            float tanH = tanV * cam.aspect;
+            const float Margin = 1.15f;   // A thin border around the line
+            float byWidth = (width / 2f) / (tanH * freeShare);
+            float byDepth = (depth / 2f) / tanV;
+            float distance = Mathf.Clamp(Mathf.Max(byWidth, byDepth) * Margin, 150f, camera.maxZoomDistance);
+
+            // First the camera looks at the centre with the new zoom. The game eases the zoom, so the camera still stands at
+            // its current distance: the offset to the free map area is measured there (ground rays) and scaled to the new
+            // distance (on flat ground the offset grows with the distance). Then the camera looks at the moved point.
+            Vector3 centre = side * ((minU + maxU) / 2f) + ahead * ((minV + maxV) / 2f);
+            centre.y = y;
+            camera.MoveCameraTo(centre, keepZoom: false, distance: distance);
+            float now = Mathf.Max(camera.CurrentDistance, 1f);
+            Vector3 offset = FreeAreaOffset(y, panel) * (distance / now);
+            camera.MoveCameraTo(centre + offset, keepZoom: true);
+            UnityEngine.Debug.Log($"[Code Mod: City Advisor] Frame: area {width:0}x{depth:0} m on screen axes, free {freeShare:0.00}, distance {distance:0} (now {now:0}), offset {offset.magnitude:0} m");
         }
 
         /// <summary>

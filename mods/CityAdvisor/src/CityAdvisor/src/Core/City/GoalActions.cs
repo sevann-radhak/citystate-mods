@@ -109,7 +109,8 @@ namespace CityAdvisor.src.Core.City
             }
             // 1.3.0: the cheapest first. Free steps, then small or tax costs, then monthly and one-time costs; what the city cannot
             // pay now goes last (the order is stable: the weakest part first inside a group).
-            return list.OrderBy(a => CostRank(a.Cost)).Take(MaxActions).ToList();
+            int cap = goal.LabelKey == "ms_taxes10" ? MaxTaxActions : MaxActions;   // 1.5.0 P2: the tax goal has more steps
+            return list.OrderBy(a => CostRank(a.Cost)).Take(cap).ToList();
         }
 
         private static int CostRank(CoachCost cost) => cost.CannotPay ? 4 : cost.Kind switch
@@ -156,6 +157,12 @@ namespace CityAdvisor.src.Core.City
 
         // ---- Residential taxes at the goal ----
 
+        /// <summary>
+        /// The residential tax goal (1.5.0): up to 6 steps, one more than the general cap, so the free step, one step per class,
+        /// the funding step and the cut or debt step fit.
+        /// </summary>
+        public const int MaxTaxActions = 6;
+
         private static void TaxActions(List<CoachAction> list, MilestoneGoalView goal, CoachInputs input)
         {
             FinanceSnapshot f = input.Finance;
@@ -170,6 +177,14 @@ namespace CityAdvisor.src.Core.City
             if (over.Count == 0)
             {
                 return;
+            }
+
+            // 1.5.0 P2a: a residential class that nobody pays (income 0) goes to the goal for nothing. The first step, with or without
+            // a negative balance: the game's goal follows the highest residential rate, so this one alone can keep the goal at its rate.
+            foreach (TaxLine t in over.Where(t => t.Income <= 0f))
+            {
+                list.Add(new CoachAction(new TextRef(CoachKeys.DoTaxClassFree, new TextRef(ClassNameKey(t.Class)), Rounding.Whole(goal.Target)),
+                    null, FreeCost));
             }
 
             float perPoint = over.Sum(t => t.Income / t.Rate);
@@ -203,9 +218,25 @@ namespace CityAdvisor.src.Core.City
                 }
             }
 
+            // 1.5.0 P2b: one step per class that pays, the cheapest first: its cost is the income it loses (income is in proportion to the rate).
+            foreach (TaxLine t in over.Where(t => t.Income > 0f).OrderBy(t => t.Income * (t.Rate - goal.Target) / t.Rate))
+            {
+                float cost = t.Income * (t.Rate - goal.Target) / t.Rate;
+                TextRef effect = t.Class == TaxClass.LowIncome && input.Economy?.Low is ClassStats low
+                    ? new TextRef(CoachKeys.EffectWealthPerPoint, Round1(MoneyPlans.WealthPerTaxPoint(low.AvgProductivity)))
+                    : null;
+                list.Add(new CoachAction(new TextRef(CoachKeys.DoTaxClassTo, new TextRef(ClassNameKey(t.Class)), Rounding.Whole(goal.Target)),
+                    effect, new CoachCost(CoachCostKind.Taxes, cost)));
+            }
+
+            // 1.5.0 P2c: the steps leave the balance negative: a point on a business tax pays for them.
+            if (negative)
+            {
+                AddFundingStep(list, input, f);
+            }
+
             if (!negative)
             {
-                Add(list, new TextRef(CoachKeys.DoTaxTo, Rounding.Whole(goal.Target)), new TextRef(CoachKeys.EffectGoalDone), new CoachCost(CoachCostKind.Taxes, loss));
                 return;
             }
 
@@ -220,6 +251,65 @@ namespace CityAdvisor.src.Core.City
             }
         }
 
+        /// <summary>Name of a residential class in the texts ("low-income").</summary>
+        private static string ClassNameKey(TaxClass c) => c switch
+        {
+            TaxClass.LowIncome => TextKeys.CityTaxLowIncome,
+            TaxClass.MiddleIncome => TextKeys.CityTaxMiddleIncome,
+            _ => TextKeys.CityTaxHighIncome,
+        };
+
+        /// <summary>
+        /// 1.5.0 P2c: +1 point on the business tax that pays the most per point, with the gain (income / rate) and the investment it
+        /// takes (game rule SectorInvestment: 1/160 of the sector's target jobs). A sector in surplus or at risk of abandonment is never
+        /// chosen: a lower target would push it towards abandonment. No other sector: no step.
+        /// </summary>
+        public static TaxLine FundingSector(CoachInputs input, FinanceSnapshot f)
+        {
+            DemandSnapshot demand = input.Report?.Overview?.Demand;
+            if (demand == null || f?.Taxes == null)
+            {
+                return null;
+            }
+
+            TaxLine best = null;
+            foreach (TaxLine t in f.Taxes.Where(t => t.Class >= TaxClass.BasicRetail && t.Rate > 0f && t.Income > 0f))
+            {
+                DemandLine line = demand.Of(t.Class);
+                if (line == null)
+                {
+                    continue;
+                }
+
+                DemandState state = DemandMath.StateOf(line);
+                if (state is DemandState.Risk or DemandState.Surplus)   // A higher tax lowers the sector's target jobs: never where it already has too many
+                {
+                    continue;
+                }
+
+                // The most money per point wins: a point on a small sector pays almost nothing (playtest 1.5.0, San Donato).
+                if (best == null || t.Income / t.Rate > best.Income / best.Rate)
+                {
+                    best = t;
+                }
+            }
+            return best;
+        }
+
+        private static void AddFundingStep(List<CoachAction> list, CoachInputs input, FinanceSnapshot f)
+        {
+            TaxLine sector = FundingSector(input, f);
+            if (sector == null)
+            {
+                return;
+            }
+
+            double gain = sector.Income / sector.Rate;
+            double drop = FinanceMath.SectorInvestmentDrop(sector.Rate) * 100.0;
+            list.Add(new CoachAction(new TextRef(CoachKeys.DoFundingTax, new TextRef(BusinessClassKey(sector.Class))),
+                new TextRef(CoachKeys.EffectFundingGain, new MoneyArg((float)gain), Round1((float)drop)), NoCost));
+        }
+
         // ---- Middle and high income classes ----
 
         private static void ClassActions(List<CoachAction> list, ClassStats s, CoachInputs input, TaxClass taxClass, string className)
@@ -231,7 +321,9 @@ namespace CityAdvisor.src.Core.City
 
             foreach ((float points, Brake kind, CoachStep _) in Brakes(s))
             {
-                TextRef effect = new(CoachKeys.EffectWealth, Rounding.Whole(points));
+                // 1.5.0 P1: on the middle goal the effect also says the points of the goal (the low-income homes gain the wealth).
+                float? goalPoints = taxClass == TaxClass.LowIncome ? MiddleGoal.PointsOf(input.Homes, points) : null;
+                TextRef effect = goalPoints is float gp ? WealthGoalEffect(points, gp) : new(CoachKeys.EffectWealth, Rounding.Whole(points));
                 switch (kind)
                 {
                     case Brake.Productivity:
@@ -256,7 +348,17 @@ namespace CityAdvisor.src.Core.City
             }
         }
 
+        /// <summary>1.5.0 P1: "Up to +N wealth per home: +M points of the goal", or "less than 1 point" when it rounds to 0.</summary>
+        private static TextRef WealthGoalEffect(float points, float goalPoints)
+        {
+            int whole = Rounding.Whole(goalPoints);
+            return whole >= 1
+                ? new TextRef(HealthKeys.Counted(CoachKeys.EffectWealthGoal, whole), Rounding.Whole(points), whole)
+                : new TextRef(CoachKeys.EffectWealthGoalLess, Rounding.Whole(points));
+        }
+
         // ---- Education and schools ----
+
 
         private static void EducationActions(List<CoachAction> list, MilestoneGoalView goal, CoachInputs input)
         {

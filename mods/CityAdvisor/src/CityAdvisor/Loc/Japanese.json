@@ -1190,7 +1190,63 @@
     },
     {
       "key": "cityadvisor.busadvice.slow.fix",
-      "text": "路線を空いている道路かバスレーンのある道路に移してください。速い路線は待ち時間が短くなります。"
+      "text": "回廊の道路にバス専用レーンを設けるか、路線を空いている道路に移してください。"
+    },
+    {
+      "key": "cityadvisor.busadvice.corridor.title",
+      "text": "バス専用レーンの回廊（道路: {0}）"
+    },
+    {
+      "key": "cityadvisor.busadvice.corridor.cause",
+      "text": "これら {0} 本の道路にバス専用レーンを設けると({1} m、うち {2} 本は複数の路線が共用)、各路線は次の水準になります:\n{3}"
+    },
+    {
+      "key": "cityadvisor.busadvice.corridor.item",
+      "text": "路線 {0}: {1}% → {2}%"
+    },
+    {
+      "key": "cityadvisor.busadvice.corridor.note",
+      "text": "バス専用レーンではバスが渋滞に巻き込まれることはありません。バス専用レーンのある道路は広くなるため、沿道の建物の撤去が必要になる場合があります。"
+    },
+    {
+      "key": "cityadvisor.busadvice.corridor.fix",
+      "text": "これらの道路をバスレーン付きの道路に作り直してください (Show the streets)。複数の路線が通る道路から始めましょう。"
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.title",
+      "text": "{0}号線はバスレーンを使えません"
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.causeExit",
+      "text": "バスレーンのある道路 {1} m で、{0}号線は車線を走り、1回の運行で {2} 秒失います。道路の終わりで、バスレーンがつながっていない道路（オレンジ）へ曲がります。"
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.causeEntry",
+      "text": "バスレーンのある道路 {1} m で、{0}号線は車線を走り、1回の運行で {2} 秒失います。車線がバスレーンにつながっていない道路から入ってきます。"
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.causeOther",
+      "text": "バスレーンのある道路 {1} m で、{0}号線は車線を走り、1回の運行で {2} 秒失います。"
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.fix",
+      "text": "バスレーンがつながる方向へ直進するように停留所を移すか、次の道路（オレンジ）にもバスレーンを付けてください。"
+    },
+    {
+      "key": "cityadvisor.busadvice.detour.title",
+      "text": "路線{0}: 停留所{1}と停留所{2}の間の迂回"
+    },
+    {
+      "key": "cityadvisor.busadvice.detour.cause",
+      "text": "緑で示された長さ{3}mの道路に停留所を追加すると、路線はこの道を通り、1便あたり約{4}秒短縮できます（この区間の{5}%）。渋滞している区間は赤で示されています。"
+    },
+    {
+      "key": "cityadvisor.busadvice.detour.note",
+      "text": "ゲームのバスは、2つの停留所の間で最も速い道ではなく最も短い道を選びます。新しい停留所はその選択を変えます。短縮時間は現在の交通量による推定です。"
+    },
+    {
+      "key": "cityadvisor.busadvice.detour.fix",
+      "text": "緑の道路に停留所を追加するか、この路線の停留所をそこへ移動してください（迂回を表示）。数日後に路線を再確認してください。"
     },
     {
       "key": "cityadvisor.busadvice.coverage.title",
@@ -3977,6 +4033,22 @@
       "text": "各サービスのタイルは、そのリストのカード数を数えます。"
     },
     {
+      "key": "cityadvisor.whatsnew.v150.bus.title",
+      "text": "遅い路線"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v150.bus.body",
+      "text": "各路線を遅くしている道路がわかります。"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v150.class.title",
+      "text": "中間層プラン"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v150.class.body",
+      "text": "都市の向かう先がわかります。まず誰も払っていない税を下げます。"
+    },
+    {
       "key": "cityadvisor.finance.negative.causeNow",
       "text": "自動ローンを含めても、資金は1か月分に満たません。"
     },
@@ -4563,6 +4635,70 @@
     {
       "key": "cityadvisor.finance.negative.fixEmpty",
       "text": "まだ税金を払う住民はいません。まず住宅と事業所を区画指定してください。"
+    },
+    {
+      "key": "cityadvisor.coach.class.protectMiddle",
+      "text": "まず中所得の住宅を守ってください: 放棄される危険があります。"
+    },
+    {
+      "key": "cityadvisor.coach.class.heading",
+      "text": "都市の行き先: {0}%"
+    },
+    {
+      "key": "cityadvisor.coach.class.allSteps",
+      "text": "すべての手順を行うと、都市は約 {0}% に向かいます (目標 {1}%)。"
+    },
+    {
+      "key": "cityadvisor.coach.class.allStepsShort",
+      "text": "すべての手順を行うと、都市は約 {0}% に向かいます (目標 {1}%)。あと {2} ポイント足りません。"
+    },
+    {
+      "key": "cityadvisor.coach.effect.wealthGoal",
+      "text": "住宅ごとに最大 +{0} の富: 目標 +{1} ポイント。"
+    },
+    {
+      "key": "cityadvisor.coach.effect.wealthGoal.one",
+      "text": "住宅ごとに最大 +{0} の富: 目標 +{1} ポイント。"
+    },
+    {
+      "key": "cityadvisor.coach.effect.wealthGoalLess",
+      "text": "住宅ごとに最大 +{0} の富: 目標は 1 ポイント未満。"
+    },
+    {
+      "key": "cityadvisor.coach.do.taxClassFree",
+      "text": "{0} の税を {1}% に下げます。誰も払っていないので費用はかかりません。"
+    },
+    {
+      "key": "cityadvisor.coach.do.taxClassTo",
+      "text": "{0} の税を {1}% に下げます。"
+    },
+    {
+      "key": "cityadvisor.coach.do.fundingTax",
+      "text": "{0} の税を 1 ポイント上げて、その費用を賄います。"
+    },
+    {
+      "key": "cityadvisor.coach.effect.fundingGain",
+      "text": "月に約 {0} の収入になります。その産業の投資は {1}% 下がります。"
+    },
+    {
+      "key": "cityadvisor.finance.idleFund.gain",
+      "text": "基金に {0} あると、月に約 {1} の収益になります（年 {2}%）。準備金が負債を上回ると、インフレを最大 1 ポイント下げます。"
+    },
+    {
+      "key": "cityadvisor.busadvice.slow.lossNote",
+      "text": "最も遅い道路 ({3} m、車線 {4} 本) が路線の時間の {5}% を占めます。マークした道路の合計: {6}%。現在のバス専用レーン: {7} / {8} m。"
+    },
+    {
+      "key": "cityadvisor.action.showLossStreet",
+      "text": "道路を表示"
+    },
+    {
+      "key": "cityadvisor.action.showCorridorStreets",
+      "text": "これらの道路を表示"
+    },
+    {
+      "key": "cityadvisor.action.showDetour",
+      "text": "迂回を表示"
     }
   ]
 }

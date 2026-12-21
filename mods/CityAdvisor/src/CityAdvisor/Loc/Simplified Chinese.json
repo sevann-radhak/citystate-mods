@@ -1190,7 +1190,63 @@
     },
     {
       "key": "cityadvisor.busadvice.slow.fix",
-      "text": "把线路改到畅通的街道或有公交专用道的街道。线路更快，等待更少。"
+      "text": "在走廊的街道上设置公交专用道，或把线路改到畅通的街道。"
+    },
+    {
+      "key": "cityadvisor.busadvice.corridor.title",
+      "text": "公交专用道走廊（街道：{0}）"
+    },
+    {
+      "key": "cityadvisor.busadvice.corridor.cause",
+      "text": "在这 {0} 条街道上设置公交专用道（{1} 米，其中 {2} 条由多条线路共用），各线路将提升至：\n{3}"
+    },
+    {
+      "key": "cityadvisor.busadvice.corridor.item",
+      "text": "线路 {0}：从 {1}% 提升到 {2}%"
+    },
+    {
+      "key": "cityadvisor.busadvice.corridor.note",
+      "text": "在公交专用道上，公交车从不堵在车流中。有公交专用道的街道更宽，旁边的建筑可能需要拆除。"
+    },
+    {
+      "key": "cityadvisor.busadvice.corridor.fix",
+      "text": "将这些道路改建为带公交专用道的道路（Show the streets）。先从多条线路共用的道路开始。"
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.title",
+      "text": "{0} 号线无法使用公交专用道"
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.causeExit",
+      "text": "在 {1} 米有公交专用道的道路上，{0} 号线走的是汽车车道，每趟损失 {2} 秒。在道路尽头，它转入公交专用道不通往的道路（橙色）。"
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.causeEntry",
+      "text": "在 {1} 米有公交专用道的道路上，{0} 号线走的是汽车车道，每趟损失 {2} 秒。它来自一条车道不通往公交专用道的道路。"
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.causeOther",
+      "text": "在 {1} 米有公交专用道的道路上，{0} 号线走的是汽车车道，每趟损失 {2} 秒。"
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.fix",
+      "text": "移动一个站点，让线路沿公交专用道通往的方向直行，或者也给下一条道路（橙色）加上公交专用道。"
+    },
+    {
+      "key": "cityadvisor.busadvice.detour.title",
+      "text": "线路{0}：在站点{1}和站点{2}之间绕行"
+    },
+    {
+      "key": "cityadvisor.busadvice.detour.cause",
+      "text": "在绿色标记的长{3}米道路上增设一个站点：线路会改走这条路，每趟约节省{4}秒（该段的{5}%）。拥堵的路段以红色标记。"
+    },
+    {
+      "key": "cityadvisor.busadvice.detour.note",
+      "text": "游戏中的公交车在两个站点之间选择的是最短的街道，而不是最快的。新增站点会改变这一选择；节省时间是基于当前交通的估算。"
+    },
+    {
+      "key": "cityadvisor.busadvice.detour.fix",
+      "text": "在绿色道路上增设站点，或将本线路的一个站点移到那里（显示绕行）。几天后请重新检查该线路。"
     },
     {
       "key": "cityadvisor.busadvice.coverage.title",
@@ -3977,6 +4033,22 @@
       "text": "每个服务卡片统计其列表中的卡片数。"
     },
     {
+      "key": "cityadvisor.whatsnew.v150.bus.title",
+      "text": "缓慢的线路"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v150.bus.body",
+      "text": "查看拖慢每条线路的街道。"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v150.class.title",
+      "text": "中产阶级计划"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v150.class.body",
+      "text": "查看城市的发展方向。先降低没人缴纳的税。"
+    },
+    {
       "key": "cityadvisor.finance.negative.causeNow",
       "text": "算上自动贷款，资金也不足一个月。"
     },
@@ -4563,6 +4635,70 @@
     {
       "key": "cityadvisor.finance.negative.fixEmpty",
       "text": "还没有居民缴税。请先划定住宅区和商业区。"
+    },
+    {
+      "key": "cityadvisor.coach.class.protectMiddle",
+      "text": "先保护中等收入住宅：它们有被弃置的风险。"
+    },
+    {
+      "key": "cityadvisor.coach.class.heading",
+      "text": "城市的走向：{0}%"
+    },
+    {
+      "key": "cityadvisor.coach.class.allSteps",
+      "text": "完成所有步骤后，城市将走向约 {0}%（目标 {1}%）。"
+    },
+    {
+      "key": "cityadvisor.coach.class.allStepsShort",
+      "text": "完成所有步骤后，城市将走向约 {0}%（目标 {1}%）。仍差 {2} 个百分点。"
+    },
+    {
+      "key": "cityadvisor.coach.effect.wealthGoal",
+      "text": "每户最多 +{0} 财富：目标 +{1} 点。"
+    },
+    {
+      "key": "cityadvisor.coach.effect.wealthGoal.one",
+      "text": "每户最多 +{0} 财富：目标 +{1} 点。"
+    },
+    {
+      "key": "cityadvisor.coach.effect.wealthGoalLess",
+      "text": "每户最多 +{0} 财富：目标不到 1 点。"
+    },
+    {
+      "key": "cityadvisor.coach.do.taxClassFree",
+      "text": "把 {0} 的税降到 {1}%。没有人缴这项税，所以不花钱。"
+    },
+    {
+      "key": "cityadvisor.coach.do.taxClassTo",
+      "text": "把 {0} 的税降到 {1}%。"
+    },
+    {
+      "key": "cityadvisor.coach.do.fundingTax",
+      "text": "把 {0} 的税提高 1 个点，用来支付这笔费用。"
+    },
+    {
+      "key": "cityadvisor.coach.effect.fundingGain",
+      "text": "每月约增收 {0}。该行业的投资下降 {1}%。"
+    },
+    {
+      "key": "cityadvisor.finance.idleFund.gain",
+      "text": "基金中有 {0} 时，每月约收益 {1}（年化 {2}%）。储备超过债务时，可将通胀降低至多 1 个点。"
+    },
+    {
+      "key": "cityadvisor.busadvice.slow.lossNote",
+      "text": "最慢的道路（{3} 米，{4} 条车道）占线路时间的 {5}%。标出的道路合计：{6}%。公交专用道现有 {7} 米，共 {8} 米。"
+    },
+    {
+      "key": "cityadvisor.action.showLossStreet",
+      "text": "显示该街道"
+    },
+    {
+      "key": "cityadvisor.action.showCorridorStreets",
+      "text": "显示这些街道"
+    },
+    {
+      "key": "cityadvisor.action.showDetour",
+      "text": "显示绕行"
     }
   ]
 }

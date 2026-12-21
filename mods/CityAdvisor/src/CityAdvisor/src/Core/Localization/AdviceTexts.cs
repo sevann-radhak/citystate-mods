@@ -175,7 +175,12 @@ namespace CityAdvisor.src.Core.Localization
 
         private string Get(string key, IReadOnlyList<object> args)
         {
-            return text.Get(key, args.Select(Name).ToArray());
+            // 1.5.0: a card may have no fix line (the corridor card): no key, no text. The game's Loc throws on a null key.
+            if (string.IsNullOrEmpty(key))
+            {
+                return string.Empty;
+            }
+            return text.Get(key, (args ?? System.Array.Empty<object>()).Select(Name).ToArray());
         }
 
         private object Name(object arg)

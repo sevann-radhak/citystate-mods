@@ -33,6 +33,13 @@ namespace CityAdvisor.src.Core.Transit
         /// <summary>The game's numbers. Null when the game lists do not match.</summary>
         public TransitLineStats Stats { get; init; }
 
+        /// <summary>1.5.0 P3: the time of the route and the streets that lose the most of it (top 3). Null when the route was not read.</summary>
+        public LineTimeLoss Loss { get; init; }
+
+        /// <summary>1.5.0 P5: the route as nodes of the lane graph (node = road × 20 + slot), with the stop visits. Empty when not read.</summary>
+        public IReadOnlyList<RouteNode> Route { get; init; } = Array.Empty<RouteNode>();
+
+
         /// <summary>The middle of the route (the box centre), for the camera. Null without points.</summary>
         public MapPoint? Centre
         {

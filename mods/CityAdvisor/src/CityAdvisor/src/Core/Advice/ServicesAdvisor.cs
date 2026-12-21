@@ -348,7 +348,7 @@ namespace CityAdvisor.src.Core.Advising
         private static Advice WithRelief(Advice card, ProblemGroup group, CitySnapshot city, ISet<CoverageService> planned,
             Dictionary<CoverageService, ReliefEntry> reliefs)
         {
-            if (group.Problem is not ProblemId.Full and not ProblemId.OverCapacity || city.Services == null)
+            if (group.Problem is not (ProblemId.Full or ProblemId.OverCapacity or ProblemId.NearlyFull) || city.Services == null)
             {
                 return card;
             }
@@ -374,7 +374,10 @@ namespace CityAdvisor.src.Core.Advising
                 if (!reliefs.TryGetValue(service, out ReliefEntry entry))
                 {
                     CapacityBalance balance = CapacityBalance.Of(service, city.Report.Buildings, city.Report.LotNeeds, numbers);
-                    IReadOnlyList<BuildingReport> full = ReliefPlanner.FullAtMax(balance);
+                    // 1.5.0 P5: a nearly full card (95 % or more, at maximum size) gets the same relief plan as a full one.
+                    float minUsage = group.Problem == ProblemId.NearlyFull ? Thresholds.NearlyFull : 1f;
+                    IReadOnlyList<BuildingReport> full = ReliefPlanner.FullAtMax(balance, minUsage);
+
                     entry = new ReliefEntry(full, ReliefPlanner.Plan(balance, full, city.Report.LotNeeds, numbers, totalCost, numbers.MaxBlocks));
                     reliefs[service] = entry;
                 }

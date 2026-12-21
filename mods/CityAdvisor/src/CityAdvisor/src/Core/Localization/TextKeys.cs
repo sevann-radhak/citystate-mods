@@ -323,6 +323,16 @@ namespace CityAdvisor.src.Core.Localization
         public const string ActionShowPlacesTooltip = Prefix + "action.showPlacesTooltip";
         public const string ActionShowLine = Prefix + "action.showLine";
         public const string ActionShowStreets = Prefix + "action.showStreets";
+
+        /// <summary>1.5.0 P3: the button of a slow line card that marks its streets ("Show the street").</summary>
+        public const string ActionShowLossStreet = Prefix + "action.showLossStreet";
+
+        /// <summary>1.5.0 P4: the button of the bus lane corridor card that marks its streets ("Show the streets").</summary>
+        public const string ActionShowCorridorStreets = Prefix + "action.showCorridorStreets";
+
+        /// <summary>1.5.0 P5: marks the old part of a detour in red and the new part in green.</summary>
+        public const string ActionShowDetour = Prefix + "action.showDetour";
+
         public const string ActionGoStop = Prefix + "action.goStop";
         public const string ActionShowHomesStops = Prefix + "action.showHomesStops";
         public const string MapAffectedHome = Prefix + "map.affectedHome";
@@ -550,6 +560,10 @@ namespace CityAdvisor.src.Core.Localization
         public const string FinanceIdleFundCause = Prefix + "finance.idleFund.cause";
         public const string FinanceIdleFundConsequence = Prefix + "finance.idleFund.consequence";
         public const string FinanceIdleFundFix = Prefix + "finance.idleFund.fix";
+
+        /// <summary>1.5.0 P2e: {0} the fund with the money moved in, {1} its gain a month, {2} the rate it earns (% a year, at most 2).</summary>
+        public const string FinanceIdleFundGain = Prefix + "finance.idleFund.gain";
+
         public const string FinanceFundDebtTitle = Prefix + "finance.fundDebt.title";
         public const string FinanceFundDebtCause = Prefix + "finance.fundDebt.cause";
         public const string FinanceFundDebtFix = Prefix + "finance.fundDebt.fix";
@@ -622,6 +636,10 @@ namespace CityAdvisor.src.Core.Localization
         public const string WhatsNewV142RidersBody = Prefix + "whatsnew.v142.riders.body";
         public const string WhatsNewV142CountsTitle = Prefix + "whatsnew.v142.counts.title";
         public const string WhatsNewV142CountsBody = Prefix + "whatsnew.v142.counts.body";
+        public const string WhatsNewV150BusTitle = Prefix + "whatsnew.v150.bus.title";
+        public const string WhatsNewV150BusBody = Prefix + "whatsnew.v150.bus.body";
+        public const string WhatsNewV150ClassTitle = Prefix + "whatsnew.v150.class.title";
+        public const string WhatsNewV150ClassBody = Prefix + "whatsnew.v150.class.body";
         public const string ConfigTheme = Prefix + "config.theme";
         public const string ConfigThemeLight = Prefix + "config.themeLight";
         public const string ConfigThemeDark = Prefix + "config.themeDark";
