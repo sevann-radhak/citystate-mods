@@ -7,7 +7,7 @@ Mods for **Citystate Metropolis** (Early Access). One folder per mod, under `mod
 | Mod | Version | Status | Summary |
 |---|---|---|---|
 | [City Advisor](mods/CityAdvisor/README.md) | 1.7.0 | On Steam Workshop | Finds public service buildings, explains problems, shows why homes and businesses do not grow, and advises where to build. Read-only. |
-| [Save Guard](mods/SaveGuard/README.md) | 1.0.1 | Ready for Workshop | Automatic backups of every city, kept for days, restored in two clicks. |
+| [Save Guard](mods/SaveGuard/README.md) | 1.0.1 | On Steam Workshop | Automatic backups of every city, kept for days, restored in two clicks. |
 
 ## Layout
 
