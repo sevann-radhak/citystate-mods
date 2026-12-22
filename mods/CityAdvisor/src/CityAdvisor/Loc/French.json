@@ -2026,7 +2026,7 @@
     },
     {
       "key": "cityadvisor.welcome.s5.body",
-      "text": "Cliquez sur un logement, un commerce ou une parcelle vide : voyez ce qu'il lui faut. Appuyez sur {0} pour les marqueurs de la carte. L'engrenage ouvre les options et ce tutoriel."
+      "text": "Cliquez sur un logement ou un commerce : voyez quoi faire. Pressez {0} : marqueurs. L'engrenage ouvre les options."
     },
     {
       "key": "cityadvisor.config.showTour",
@@ -4198,11 +4198,11 @@
     },
     {
       "key": "cityadvisor.whatsnew.v170.business.title",
-      "text": "Pourquoi un commerce ne grandit pas"
+      "text": "Pourquoi les commerces stagnent"
     },
     {
       "key": "cityadvisor.whatsnew.v170.business.body",
-      "text": "Cliquez sur un commerce, un bureau ou une industrie : voyez ce qui le freine et quoi faire."
+      "text": "Voyez ce qui freine un commerce, et quoi faire."
     },
     {
       "key": "cityadvisor.whatsnew.v170.bus.title",
@@ -4210,7 +4210,7 @@
     },
     {
       "key": "cityadvisor.whatsnew.v170.bus.body",
-      "text": "La carte de la voie bus signale les services publics sur le chemin."
+      "text": "La carte de voie bus signale les services publics gênants."
     },
     {
       "key": "cityadvisor.finance.negative.causeNow",

@@ -2026,7 +2026,7 @@
     },
     {
       "key": "cityadvisor.welcome.s5.body",
-      "text": "Klick auf eine Wohnung, einen Betrieb oder ein leeres Grundstück: Du siehst, was es braucht. Drück {0} für die Kartenmarkierungen. Das Zahnrad öffnet die Optionen und diese Tour."
+      "text": "Klick auf eine Wohnung, einen Betrieb oder ein leeres Grundstück: Du siehst, was es braucht. Drück {0} für die Kartenmarkierungen. Zahnrad öffnet die Optionen und diese Tour."
     },
     {
       "key": "cityadvisor.config.showTour",
@@ -4198,11 +4198,11 @@
     },
     {
       "key": "cityadvisor.whatsnew.v170.business.title",
-      "text": "Warum ein Betrieb nicht wächst"
+      "text": "Warum Betriebe nicht wachsen"
     },
     {
       "key": "cityadvisor.whatsnew.v170.business.body",
-      "text": "Klick auf ein Geschäft, ein Büro oder eine Industrie: Du siehst, was ihn bremst und was zu tun ist."
+      "text": "Sieh, was einen Betrieb bremst, und was du tun kannst."
     },
     {
       "key": "cityadvisor.whatsnew.v170.bus.title",
@@ -4210,7 +4210,7 @@
     },
     {
       "key": "cityadvisor.whatsnew.v170.bus.body",
-      "text": "Die Karte der Busspur markiert die öffentlichen Dienste, die im Weg stehen."
+      "text": "Die Busspur-Karte markiert öffentliche Dienste im Weg."
     },
     {
       "key": "cityadvisor.finance.negative.causeNow",

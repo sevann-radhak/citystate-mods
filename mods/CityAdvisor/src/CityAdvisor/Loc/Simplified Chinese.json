@@ -4202,7 +4202,7 @@
     },
     {
       "key": "cityadvisor.whatsnew.v170.business.body",
-      "text": "点击商店、办公室或工业建筑：查看是什么阻碍了它以及该怎么做。"
+      "text": "查看是什么阻碍了商店、办公室或工业建筑，以及该怎么做。"
     },
     {
       "key": "cityadvisor.whatsnew.v170.bus.title",
@@ -4210,7 +4210,7 @@
     },
     {
       "key": "cityadvisor.whatsnew.v170.bus.body",
-      "text": "公交专用道卡片会标出挡在路上的公共服务设施。"
+      "text": "公交专用道卡片标出挡在路上的公共服务设施。"
     },
     {
       "key": "cityadvisor.finance.negative.causeNow",

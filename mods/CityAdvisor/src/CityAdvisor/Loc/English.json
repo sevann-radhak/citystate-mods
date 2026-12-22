@@ -2022,7 +2022,7 @@
     },
     {
       "key": "cityadvisor.welcome.s5.body",
-      "text": "Click a home, a business or an empty lot: see what it needs. Press {0} for the map markers. The gear opens the options and this tour."
+      "text": "Click a home, a business or an empty lot: see what it needs. Press {0} for map markers. The gear opens options and this tour."
     },
     {
       "key": "cityadvisor.config.showTour",

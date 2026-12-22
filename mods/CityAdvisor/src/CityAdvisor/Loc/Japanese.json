@@ -4198,11 +4198,11 @@
     },
     {
       "key": "cityadvisor.whatsnew.v170.business.title",
-      "text": "事業が成長しない理由"
+      "text": "事業が伸びない理由"
     },
     {
       "key": "cityadvisor.whatsnew.v170.business.body",
-      "text": "店舗、オフィス、工場をクリックすると、何が妨げているかと対策がわかります。"
+      "text": "店舗・事務所・工場の、妨げと対策がわかります。"
     },
     {
       "key": "cityadvisor.whatsnew.v170.bus.title",
@@ -4210,7 +4210,7 @@
     },
     {
       "key": "cityadvisor.whatsnew.v170.bus.body",
-      "text": "バス専用レーンのカードは、邪魔になっている公共サービスを示します。"
+      "text": "バス専用レーンのカードは、道の邪魔になる公共施設を示します。"
     },
     {
       "key": "cityadvisor.finance.negative.causeNow",

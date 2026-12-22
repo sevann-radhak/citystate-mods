@@ -2026,7 +2026,7 @@
     },
     {
       "key": "cityadvisor.welcome.s5.body",
-      "text": "Clique em uma casa, um negócio ou um lote vazio: veja o que ele precisa. Pressione {0} para os marcadores do mapa. A engrenagem abre as opções e este tutorial."
+      "text": "Clique em uma casa, um negócio ou um lote vazio: veja o que ele precisa. Pressione {0} para os marcadores. A engrenagem abre as opções e este tutorial."
     },
     {
       "key": "cityadvisor.config.showTour",
@@ -4198,11 +4198,11 @@
     },
     {
       "key": "cityadvisor.whatsnew.v170.business.title",
-      "text": "Por que um negócio não cresce"
+      "text": "Por que negócios não crescem"
     },
     {
       "key": "cityadvisor.whatsnew.v170.business.body",
-      "text": "Clique em um comércio, um escritório ou uma indústria: veja o que o trava e o que fazer."
+      "text": "Veja o que trava um negócio, e o que fazer."
     },
     {
       "key": "cityadvisor.whatsnew.v170.bus.title",
@@ -4210,7 +4210,7 @@
     },
     {
       "key": "cityadvisor.whatsnew.v170.bus.body",
-      "text": "O cartão da faixa de ônibus marca os serviços públicos que estão no caminho."
+      "text": "O cartão da faixa de ônibus marca serviços públicos no caminho."
     },
     {
       "key": "cityadvisor.finance.negative.causeNow",

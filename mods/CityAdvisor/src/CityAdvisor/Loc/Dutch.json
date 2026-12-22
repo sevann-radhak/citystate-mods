@@ -2026,7 +2026,7 @@
     },
     {
       "key": "cityadvisor.welcome.s5.body",
-      "text": "Klik op een woning, een zaak of een lege kavel: zie wat er nodig is. Druk op {0} voor de kaartmarkeringen. Het tandwiel opent de opties en deze tour."
+      "text": "Klik op een woning, zaak of kavel: zie wat nodig is. Druk op {0} voor kaartmarkeringen. Tandwiel opent opties en deze tour."
     },
     {
       "key": "cityadvisor.config.showTour",
@@ -4198,11 +4198,11 @@
     },
     {
       "key": "cityadvisor.whatsnew.v170.business.title",
-      "text": "Waarom een zaak niet groeit"
+      "text": "Waarom zaken niet groeien"
     },
     {
       "key": "cityadvisor.whatsnew.v170.business.body",
-      "text": "Klik op een winkel, kantoor of industrie: zie wat het tegenhoudt en wat je moet doen."
+      "text": "Zie wat een zaak tegenhoudt en wat je moet doen."
     },
     {
       "key": "cityadvisor.whatsnew.v170.bus.title",
@@ -4210,7 +4210,7 @@
     },
     {
       "key": "cityadvisor.whatsnew.v170.bus.body",
-      "text": "De kaart van de busbaan markeert de openbare voorzieningen die in de weg staan."
+      "text": "De busbaankaart markeert openbare voorzieningen in de weg."
     },
     {
       "key": "cityadvisor.finance.negative.causeNow",

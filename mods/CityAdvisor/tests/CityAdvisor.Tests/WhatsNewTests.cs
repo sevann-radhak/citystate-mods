@@ -295,6 +295,36 @@ namespace CityAdvisor.Tests
             Assert.True(Seconds(texts, cards.Count) <= 15.0, lastSeen + ": " + Seconds(texts, cards.Count) + " s");
         }
 
+        /// <summary>
+        /// 1.7.0 release rule in every language: the three news cards a player from 1.2.1 to 1.5.0 reads take at most 15 s,
+        /// and the welcome tour at most 30 s. Same rule as the English tests (words / 4 + one click per card or step). Japanese,
+        /// Simplified Chinese and Thai write without spaces, so this rule counts them very low: their numbers need a check by hand.
+        /// </summary>
+        [Fact]
+        public void EveryLanguageFitsTheTimeLimits()
+        {
+            foreach (string file in LocFiles.AllFiles())
+            {
+                Dictionary<string, string> t = LocFiles.Load(file);
+                var news = new List<string>
+                {
+                    t[TextKeys.WhatsNewTitle],
+                    t[TextKeys.WhatsNewV170BusinessTitle], t[TextKeys.WhatsNewV170BusinessBody],
+                    t[TextKeys.WhatsNewV170BusTitle], t[TextKeys.WhatsNewV170BusBody],
+                    t[TextKeys.WhatsNewV160ResultTitle], t[TextKeys.WhatsNewV160ResultBody],
+                };
+                Assert.True(Seconds(news, 3) <= 15.0, file + " news: " + Seconds(news, 3) + " s");
+
+                var tour = new List<string>();
+                for (int i = 1; i <= WelcomeTour.StepCount; i++)
+                {
+                    tour.Add(t["cityadvisor.welcome.s" + i + ".title"]);
+                    tour.Add(t["cityadvisor.welcome.s" + i + ".body"]);
+                }
+                Assert.True(Seconds(tour, WelcomeTour.StepCount) <= 30.0, file + " tour: " + Seconds(tour, WelcomeTour.StepCount) + " s");
+            }
+        }
+
         [Fact]
         public void TheNewsTitleKeepsItsPlaceholder()
         {

@@ -4198,11 +4198,11 @@
     },
     {
       "key": "cityadvisor.whatsnew.v170.business.title",
-      "text": "Bir işletme neden büyümüyor"
+      "text": "Neden işletmeler büyümüyor"
     },
     {
       "key": "cityadvisor.whatsnew.v170.business.body",
-      "text": "Bir dükkâna, ofise veya fabrikaya tıklayın: neyin engellediğini ve ne yapmanız gerektiğini görün."
+      "text": "Neyin durdurduğunu ve ne yapılacağını görün."
     },
     {
       "key": "cityadvisor.whatsnew.v170.bus.title",
@@ -4210,7 +4210,7 @@
     },
     {
       "key": "cityadvisor.whatsnew.v170.bus.body",
-      "text": "Otobüs şeridi kartı yolda duran kamu hizmetlerini işaretler."
+      "text": "Otobüs şeridi kartı yoldaki kamu hizmetlerini işaretler."
     },
     {
       "key": "cityadvisor.finance.negative.causeNow",
