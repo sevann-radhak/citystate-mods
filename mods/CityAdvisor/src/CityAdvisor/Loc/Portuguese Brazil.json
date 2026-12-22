@@ -1970,7 +1970,7 @@
     },
     {
       "key": "cityadvisor.welcome.s1.body",
-      "text": "Ele lê sua cidade e diz o que corrigir primeiro: a causa, a solução e o custo. Nunca altera sua cidade."
+      "text": "Ele diz o que corrigir primeiro: a causa, a solução e o custo. Nunca altera sua cidade."
     },
     {
       "key": "cityadvisor.welcome.s2.title",
@@ -1994,7 +1994,7 @@
     },
     {
       "key": "cityadvisor.welcome.s5.body",
-      "text": "Pressione {0} para os marcadores do mapa. A engrenagem abre as opções e este tour."
+      "text": "Clique em uma moradia ou um lote vazio: veja do que precisa. Pressione {0} para os marcadores do mapa. A engrenagem abre as opções e este tour."
     },
     {
       "key": "cityadvisor.config.showTour",
@@ -3690,7 +3690,7 @@
     },
     {
       "key": "cityadvisor.welcome.s3.body",
-      "text": "Em Problemas, o cartão «Primeiro» resolve mais pelo seu dinheiro. Passos grátis vêm primeiro."
+      "text": "Em Problemas, o cartão «Primeiro» resolve mais pelo seu dinheiro."
     },
     {
       "key": "cityadvisor.busadvice.coverage.causeTotal",
@@ -4147,6 +4147,22 @@
     {
       "key": "cityadvisor.whatsnew.v150.class.body",
       "text": "Veja para onde a cidade vai. Baixe primeiro os impostos que ninguém paga."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v160.result.title",
+      "text": "Funcionou?"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v160.result.body",
+      "text": "Siga um conselho e veja o número antes e depois."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v160.lot.title",
+      "text": "Por que nada é construído"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v160.lot.body",
+      "text": "Clique em uma moradia ou um lote vazio: veja o que falta."
     },
     {
       "key": "cityadvisor.finance.negative.causeNow",

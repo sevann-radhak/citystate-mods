@@ -1970,7 +1970,7 @@
     },
     {
       "key": "cityadvisor.welcome.s1.body",
-      "text": "Es liest deine Stadt und sagt dir, was du zuerst beheben solltest: Ursache, Lösung und Kosten. Es ändert nie etwas an deiner Stadt."
+      "text": "Es sagt dir, was du zuerst beheben solltest: Ursache, Lösung und Kosten. Es ändert nie etwas an deiner Stadt."
     },
     {
       "key": "cityadvisor.welcome.s2.title",
@@ -1994,7 +1994,7 @@
     },
     {
       "key": "cityadvisor.welcome.s5.body",
-      "text": "Drücke {0} für die Kartenmarker. Das Zahnrad öffnet die Optionen und diese Tour."
+      "text": "Klicke auf ein Wohnhaus oder ein leeres Grundstück: Sieh, was es braucht. Drücke {0} für die Kartenmarker. Das Zahnrad öffnet die Optionen und diese Tour."
     },
     {
       "key": "cityadvisor.config.showTour",
@@ -3690,7 +3690,7 @@
     },
     {
       "key": "cityadvisor.welcome.s3.body",
-      "text": "Unter Probleme löst die Karte „Zuerst“ am meisten für dein Geld. Kostenlose Schritte kommen zuerst."
+      "text": "Unter Probleme löst die Karte „Zuerst“ am meisten für dein Geld."
     },
     {
       "key": "cityadvisor.busadvice.coverage.causeTotal",
@@ -4147,6 +4147,22 @@
     {
       "key": "cityadvisor.whatsnew.v150.class.body",
       "text": "Sieh, wohin die Stadt geht. Senke zuerst Steuern, die niemand zahlt."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v160.result.title",
+      "text": "Hat es geholfen?"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v160.result.body",
+      "text": "Folge einem Rat und sieh die Zahl vorher und nachher."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v160.lot.title",
+      "text": "Warum nichts gebaut wird"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v160.lot.body",
+      "text": "Klicke auf ein Wohnhaus oder ein leeres Grundstück: Sieh, was fehlt."
     },
     {
       "key": "cityadvisor.finance.negative.causeNow",

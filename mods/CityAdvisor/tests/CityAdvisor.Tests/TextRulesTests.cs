@@ -47,7 +47,7 @@ namespace CityAdvisor.Tests
             "demand.joined", "demand.lines", "demand.abandon.title", "demand.abandon.fixHomes",
             "demand.abandon.fixJobs", "demand.surplus.title", "demand.surplus.fix", "demand.max.title",
             "demand.max.fix", "whatsnew.v130.money.title", "whatsnew.v130.money.body", "whatsnew.v130.value.title",
-            "whatsnew.v130.value.body",
+            "whatsnew.v130.value.body", "whatsnew.v160.result.title", "whatsnew.v160.result.body", "whatsnew.v160.lot.title", "whatsnew.v160.lot.body",
             // The money advice: how much and its impact
             "finance.bankrupt.fixTax", "finance.bankrupt.fixTaxPart", "finance.bankrupt.fixWait", "finance.negative.fixDebtRate",
             "finance.negative.fixDebtStop", "finance.negative.fixTax", "finance.negative.fixTaxPart", "finance.debt.fixRate",

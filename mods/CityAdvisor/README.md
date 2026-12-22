@@ -2,7 +2,7 @@
 
 A read-only advisor for Citystate Metropolis. It shows public services, explains problems, and proposes where to build next. It never changes the city.
 
-**Version:** 1.4.1 · **Languages:** 14 · **Tests:** 1403 (+19 local contract tests) · **License:** MIT
+**Version:** 1.6.0 · **Languages:** 14 · **Tests:** 1799 (+25 local contract tests) · **License:** MIT
 
 ## Changes in 1.6.0
 
@@ -13,7 +13,22 @@ A read-only advisor for Citystate Metropolis. It shows public services, explains
 - **Compatibility shield (M2).** The panel names the other mod that changes a game rule. It warns when two mods use the same key. Buildings from other mods have their own list.
 - **Measured result (M3).** After you follow advice, the panel shows the number before and after.
 - **Why nothing is built (M4).** Click an empty lot or a home: a card beside the game's info panel lists what is missing. "View where" shows the place.
-- **Fixes.** The history, the map layers and the icon place now stay between sessions.
+- **Service staff.** The staff line of the panel says "Service staff": it counts the service buildings in view, not the businesses.
+- **Fixes.** The history, the lists of map layers and the icon place are now saved. In 1.5.0 they were not.
+- **Tutorials (release rule).** Welcome tour: 29.5 s (limit 30 s), with a new line about the click on a home or an empty lot. What's new has two 1.6.0 cards: about 10 s from 1.5.0 and about 13.5 s from any older version (three cards, limit 15 s).
+
+## Changes in 1.5.0
+
+- **Slow lines.** The card of a slow bus line names the streets that slow it and marks them on the map.
+- **Bus lanes.** The mod says where a bus lane helps, and when a line cannot use its bus lane.
+- **Middle class plan.** The star plan shows where the city is heading, with the steps and their cost.
+- **Tax plan.** The plan cuts the taxes that nobody pays first.
+- **Map.** Labels no longer cover each other. A click on a line shows the whole line.
+
+## Changes in 1.4.2
+
+- **Who can take the bus.** Riders need a stop near home and a stop near work: the bus advice checks both.
+- **Counts that match.** Each service tile counts the cards in its list.
 
 ## Changes in 1.4.1
 
@@ -123,7 +138,7 @@ From a full playtest of a new city up to star 2 (11,000 residents).
 | Game alerts | The game's alerts have real cards at the game's level: unemployment (jobs needed, sectors that ask for land, or the tax cut that gives jobs), businesses without workers, low land value (weakest part and fix), parking, no access or route, flood. The homes are marked on the map |
 | Plan | Proposed site for a new building, with cost and cash flow. The site ring closes with another selection, filter, tab, map icon or F6 off. It stays while a game build tool is open |
 | Options | Gear of the panel: language, ring strength, text size (- / + / reset), map layers, icon place, reset all |
-| Welcome tour | Shown once at the first city: 8 short steps, Next / Back / Skip. Open it again from the gear |
+| Welcome tour | Shown once at the first city: 5 short steps, Next / Back / Skip. Open it again from the gear |
 | Languages | Follows the game language. English and Spanish are hand-written; others are automatic and say so on their language button in the options |
 
 ## Controls

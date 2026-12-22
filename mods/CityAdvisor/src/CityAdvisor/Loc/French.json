@@ -1970,7 +1970,7 @@
     },
     {
       "key": "cityadvisor.welcome.s1.body",
-      "text": "Il lit votre ville et vous dit quoi corriger d'abord : la cause, la solution et le coût. Il ne modifie jamais votre ville."
+      "text": "Il vous dit quoi corriger d'abord : la cause, la solution et le coût. Il ne modifie jamais votre ville."
     },
     {
       "key": "cityadvisor.welcome.s2.title",
@@ -1994,7 +1994,7 @@
     },
     {
       "key": "cityadvisor.welcome.s5.body",
-      "text": "Appuyez sur {0} pour les marqueurs de la carte. L'engrenage ouvre les options et cette visite."
+      "text": "Cliquez sur un logement ou un lot vide : voyez ce qu'il lui faut. Appuyez sur {0} pour les marqueurs de la carte. L'engrenage ouvre les options et cette visite."
     },
     {
       "key": "cityadvisor.config.showTour",
@@ -3690,7 +3690,7 @@
     },
     {
       "key": "cityadvisor.welcome.s3.body",
-      "text": "Dans Problèmes, la carte « D'abord » résout le plus pour votre argent. Les étapes gratuites passent en premier."
+      "text": "Dans Problèmes, la carte « D'abord » résout le plus pour votre argent."
     },
     {
       "key": "cityadvisor.busadvice.coverage.causeTotal",
@@ -4147,6 +4147,22 @@
     {
       "key": "cityadvisor.whatsnew.v150.class.body",
       "text": "Voyez où va la ville. Baissez d'abord les impôts que personne ne paie."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v160.result.title",
+      "text": "Est-ce que ça a marché ?"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v160.result.body",
+      "text": "Suivez un conseil, puis voyez le chiffre avant et après."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v160.lot.title",
+      "text": "Pourquoi rien n'est construit"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v160.lot.body",
+      "text": "Cliquez sur un logement ou un lot vide : voyez ce qui manque."
     },
     {
       "key": "cityadvisor.finance.negative.causeNow",

@@ -1966,7 +1966,7 @@
     },
     {
       "key": "cityadvisor.welcome.s1.body",
-      "text": "It reads your city and tells you what to fix first: the cause, the fix and the cost. It never changes your city."
+      "text": "It tells you what to fix first: the cause, the fix and the cost. It never changes your city."
     },
     {
       "key": "cityadvisor.welcome.s2.title",
@@ -1990,7 +1990,7 @@
     },
     {
       "key": "cityadvisor.welcome.s5.body",
-      "text": "Press {0} for the map markers. The gear opens the options and this tour."
+      "text": "Click a home or an empty lot: see what it needs. Press {0} for the map markers. The gear opens the options and this tour."
     },
     {
       "key": "cityadvisor.config.showTour",
@@ -3686,7 +3686,7 @@
     },
     {
       "key": "cityadvisor.welcome.s3.body",
-      "text": "In Problems, the card marked First solves the most for your money. Free steps come first."
+      "text": "In Problems, the card marked First solves the most for your money."
     },
     {
       "key": "cityadvisor.busadvice.coverage.causeTotal",
@@ -4143,6 +4143,22 @@
     {
       "key": "cityadvisor.whatsnew.v150.class.body",
       "text": "See where the city is heading. Cut unpaid taxes first."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v160.result.title",
+      "text": "Did it work?"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v160.result.body",
+      "text": "Follow advice, then see the number before and after."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v160.lot.title",
+      "text": "Why nothing is built"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v160.lot.body",
+      "text": "Click a home or an empty lot: see what is missing."
     },
     {
       "key": "cityadvisor.finance.negative.causeNow",

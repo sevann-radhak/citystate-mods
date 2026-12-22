@@ -1970,7 +1970,7 @@
     },
     {
       "key": "cityadvisor.welcome.s1.body",
-      "text": "Czyta twoje miasto i mówi, co naprawić najpierw: przyczynę, rozwiązanie i koszt. Nigdy nic nie zmienia w mieście."
+      "text": "Mówi, co naprawić najpierw: przyczynę, rozwiązanie i koszt. Nigdy nic nie zmienia w mieście."
     },
     {
       "key": "cityadvisor.welcome.s2.title",
@@ -1994,7 +1994,7 @@
     },
     {
       "key": "cityadvisor.welcome.s5.body",
-      "text": "Naciśnij {0}, aby zobaczyć znaczniki na mapie. Zębatka otwiera opcje i ten samouczek."
+      "text": "Kliknij dom lub pustą działkę: zobacz, czego potrzeba. Naciśnij {0}, aby zobaczyć znaczniki na mapie. Zębatka otwiera opcje i ten samouczek."
     },
     {
       "key": "cityadvisor.config.showTour",
@@ -3690,7 +3690,7 @@
     },
     {
       "key": "cityadvisor.welcome.s3.body",
-      "text": "W Problemach karta „Najpierw” rozwiązuje najwięcej za twoje pieniądze. Darmowe kroki są pierwsze."
+      "text": "W Problemach karta „Najpierw” rozwiązuje najwięcej za twoje pieniądze."
     },
     {
       "key": "cityadvisor.busadvice.coverage.causeTotal",
@@ -4147,6 +4147,22 @@
     {
       "key": "cityadvisor.whatsnew.v150.class.body",
       "text": "Zobacz, dokąd zmierza miasto. Najpierw obniż podatki, których nikt nie płaci."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v160.result.title",
+      "text": "Czy to pomogło?"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v160.result.body",
+      "text": "Skorzystaj z porady i zobacz liczbę przed i po."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v160.lot.title",
+      "text": "Dlaczego nic nie powstaje"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v160.lot.body",
+      "text": "Kliknij dom lub pustą działkę: zobacz, czego brakuje."
     },
     {
       "key": "cityadvisor.finance.negative.causeNow",

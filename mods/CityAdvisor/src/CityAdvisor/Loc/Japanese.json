@@ -1970,7 +1970,7 @@
     },
     {
       "key": "cityadvisor.welcome.s1.body",
-      "text": "都市を読み取り、最初に直すべきことを原因・対策・費用とともに伝えます。都市を変更することはありません。"
+      "text": "最初に直すべきことを原因・対策・費用とともに伝えます。都市を変更することはありません。"
     },
     {
       "key": "cityadvisor.welcome.s2.title",
@@ -1994,7 +1994,7 @@
     },
     {
       "key": "cityadvisor.welcome.s5.body",
-      "text": "{0} で地図のマーカーを表示。歯車でオプションとこのツアーを開きます。"
+      "text": "住宅か空き区画をクリックすると、必要なものがわかります。{0} で地図のマーカーを表示。歯車でオプションとこのツアーを開きます。"
     },
     {
       "key": "cityadvisor.config.showTour",
@@ -3690,7 +3690,7 @@
     },
     {
       "key": "cityadvisor.welcome.s3.body",
-      "text": "「問題」では「最初」のカードが費用あたり最も多く解決します。無料の手順が先です。"
+      "text": "「問題」では「最初」のカードが費用あたり最も多く解決します。"
     },
     {
       "key": "cityadvisor.busadvice.coverage.causeTotal",
@@ -4147,6 +4147,22 @@
     {
       "key": "cityadvisor.whatsnew.v150.class.body",
       "text": "都市の向かう先がわかります。まず誰も払っていない税を下げます。"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v160.result.title",
+      "text": "効果はあった？"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v160.result.body",
+      "text": "アドバイスに従うと、前後の数値がわかります。"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v160.lot.title",
+      "text": "建たない理由"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v160.lot.body",
+      "text": "住宅か空き区画をクリックすると、足りないものがわかります。"
     },
     {
       "key": "cityadvisor.finance.negative.causeNow",

@@ -1970,7 +1970,7 @@
     },
     {
       "key": "cityadvisor.welcome.s1.body",
-      "text": "도시를 읽고 무엇을 먼저 고칠지 원인, 해결책, 비용과 함께 알려 줍니다. 도시를 절대 바꾸지 않습니다."
+      "text": "무엇을 먼저 고칠지 원인, 해결책, 비용과 함께 알려 줍니다. 도시를 절대 바꾸지 않습니다."
     },
     {
       "key": "cityadvisor.welcome.s2.title",
@@ -1994,7 +1994,7 @@
     },
     {
       "key": "cityadvisor.welcome.s5.body",
-      "text": "{0} 키로 지도 표시를 봅니다. 톱니바퀴는 옵션과 이 투어를 엽니다."
+      "text": "주택이나 빈 부지를 클릭하면 필요한 것을 볼 수 있습니다. {0} 키로 지도 표시를 봅니다. 톱니바퀴는 옵션과 이 투어를 엽니다."
     },
     {
       "key": "cityadvisor.config.showTour",
@@ -3690,7 +3690,7 @@
     },
     {
       "key": "cityadvisor.welcome.s3.body",
-      "text": "문제 탭에서 '먼저' 카드가 비용 대비 가장 많이 해결합니다. 무료 단계가 먼저입니다."
+      "text": "문제 탭에서 '먼저' 카드가 비용 대비 가장 많이 해결합니다."
     },
     {
       "key": "cityadvisor.busadvice.coverage.causeTotal",
@@ -4147,6 +4147,22 @@
     {
       "key": "cityadvisor.whatsnew.v150.class.body",
       "text": "도시가 향하는 방향을 봅니다. 아무도 내지 않는 세금부터 낮춥니다."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v160.result.title",
+      "text": "효과가 있었나요?"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v160.result.body",
+      "text": "조언을 따른 뒤 전후 수치를 확인하세요."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v160.lot.title",
+      "text": "아무것도 지어지지 않는 이유"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v160.lot.body",
+      "text": "주택이나 빈 부지를 클릭하면 부족한 것을 볼 수 있습니다."
     },
     {
       "key": "cityadvisor.finance.negative.causeNow",

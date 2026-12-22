@@ -1970,7 +1970,7 @@
     },
     {
       "key": "cityadvisor.welcome.s1.body",
-      "text": "它读取你的城市，告诉你先修什么：原因、解决办法和费用。它从不改动你的城市。"
+      "text": "它告诉你先修什么：原因、解决办法和费用。它从不改动你的城市。"
     },
     {
       "key": "cityadvisor.welcome.s2.title",
@@ -1994,7 +1994,7 @@
     },
     {
       "key": "cityadvisor.welcome.s5.body",
-      "text": "按 {0} 显示地图标记。齿轮可打开选项和本教程。"
+      "text": "点击住宅或空地，查看它需要什么。按 {0} 显示地图标记。齿轮可打开选项和本教程。"
     },
     {
       "key": "cityadvisor.config.showTour",
@@ -3690,7 +3690,7 @@
     },
     {
       "key": "cityadvisor.welcome.s3.body",
-      "text": "在“问题”中，标有“优先”的卡片花同样的钱解决最多。免费步骤排在前面。"
+      "text": "在“问题”中，标有“优先”的卡片花同样的钱解决最多。"
     },
     {
       "key": "cityadvisor.busadvice.coverage.causeTotal",
@@ -4147,6 +4147,22 @@
     {
       "key": "cityadvisor.whatsnew.v150.class.body",
       "text": "查看城市的发展方向。先降低没人缴纳的税。"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v160.result.title",
+      "text": "有效果吗？"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v160.result.body",
+      "text": "采纳建议后，查看前后的数字。"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v160.lot.title",
+      "text": "为何不建造"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v160.lot.body",
+      "text": "点击住宅或空地，查看缺少什么。"
     },
     {
       "key": "cityadvisor.finance.negative.causeNow",

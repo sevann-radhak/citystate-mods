@@ -1970,7 +1970,7 @@
     },
     {
       "key": "cityadvisor.welcome.s1.body",
-      "text": "Legge la tua città e ti dice cosa sistemare prima: la causa, la soluzione e il costo. Non cambia mai la tua città."
+      "text": "Ti dice cosa sistemare prima: la causa, la soluzione e il costo. Non cambia mai la tua città."
     },
     {
       "key": "cityadvisor.welcome.s2.title",
@@ -1994,7 +1994,7 @@
     },
     {
       "key": "cityadvisor.welcome.s5.body",
-      "text": "Premi {0} per i segnalini sulla mappa. L'ingranaggio apre le opzioni e questo tour."
+      "text": "Fai clic su una casa o un lotto vuoto: vedi di cosa ha bisogno. Premi {0} per i segnalini sulla mappa. L'ingranaggio apre le opzioni e questo tour."
     },
     {
       "key": "cityadvisor.config.showTour",
@@ -3690,7 +3690,7 @@
     },
     {
       "key": "cityadvisor.welcome.s3.body",
-      "text": "In Problemi, la scheda «Prima» risolve di più per il tuo denaro. I passi gratuiti vengono prima."
+      "text": "In Problemi, la scheda «Prima» risolve di più per il tuo denaro."
     },
     {
       "key": "cityadvisor.busadvice.coverage.causeTotal",
@@ -4147,6 +4147,22 @@
     {
       "key": "cityadvisor.whatsnew.v150.class.body",
       "text": "Vedi dove va la città. Abbassa prima le tasse che nessuno paga."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v160.result.title",
+      "text": "Ha funzionato?"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v160.result.body",
+      "text": "Segui un consiglio e guarda il numero prima e dopo."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v160.lot.title",
+      "text": "Perché non si costruisce nulla"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v160.lot.body",
+      "text": "Fai clic su una casa o un lotto vuoto: vedi cosa manca."
     },
     {
       "key": "cityadvisor.finance.negative.causeNow",

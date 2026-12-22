@@ -1970,7 +1970,7 @@
     },
     {
       "key": "cityadvisor.welcome.s1.body",
-      "text": "Het leest je stad en zegt wat je eerst moet oplossen: de oorzaak, de oplossing en de kosten. Het verandert nooit iets aan je stad."
+      "text": "Het zegt wat je eerst moet oplossen: de oorzaak, de oplossing en de kosten. Het verandert nooit iets aan je stad."
     },
     {
       "key": "cityadvisor.welcome.s2.title",
@@ -1994,7 +1994,7 @@
     },
     {
       "key": "cityadvisor.welcome.s5.body",
-      "text": "Druk op {0} voor de kaartmarkeringen. Het tandwiel opent de opties en deze rondleiding."
+      "text": "Klik op een woning of een leeg perceel: zie wat er nodig is. Druk op {0} voor de kaartmarkeringen. Het tandwiel opent de opties en deze rondleiding."
     },
     {
       "key": "cityadvisor.config.showTour",
@@ -3690,7 +3690,7 @@
     },
     {
       "key": "cityadvisor.welcome.s3.body",
-      "text": "In Problemen lost de kaart 'Eerst' het meest op voor je geld. Gratis stappen komen eerst."
+      "text": "In Problemen lost de kaart 'Eerst' het meest op voor je geld."
     },
     {
       "key": "cityadvisor.busadvice.coverage.causeTotal",
@@ -4147,6 +4147,22 @@
     {
       "key": "cityadvisor.whatsnew.v150.class.body",
       "text": "Zie waar de stad heen gaat. Verlaag eerst belastingen die niemand betaalt."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v160.result.title",
+      "text": "Heeft het gewerkt?"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v160.result.body",
+      "text": "Volg een advies en zie het getal van voor en na."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v160.lot.title",
+      "text": "Waarom niets wordt gebouwd"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v160.lot.body",
+      "text": "Klik op een woning of een leeg perceel: zie wat er ontbreekt."
     },
     {
       "key": "cityadvisor.finance.negative.causeNow",

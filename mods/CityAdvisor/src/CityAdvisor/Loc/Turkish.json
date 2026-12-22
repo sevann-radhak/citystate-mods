@@ -1970,7 +1970,7 @@
     },
     {
       "key": "cityadvisor.welcome.s1.body",
-      "text": "Şehrinizi okur ve önce neyi düzeltmeniz gerektiğini söyler: neden, çözüm ve maliyet. Şehrinizi asla değiştirmez."
+      "text": "Önce neyi düzeltmeniz gerektiğini söyler: neden, çözüm ve maliyet. Şehrinizi asla değiştirmez."
     },
     {
       "key": "cityadvisor.welcome.s2.title",
@@ -1994,7 +1994,7 @@
     },
     {
       "key": "cityadvisor.welcome.s5.body",
-      "text": "Harita işaretleri için {0} tuşuna basın. Dişli, seçenekleri ve bu turu açar."
+      "text": "Bir konuta veya boş parsele tıklayın: neye ihtiyacı olduğunu görün. Harita işaretleri için {0} tuşuna basın. Dişli, seçenekleri ve bu turu açar."
     },
     {
       "key": "cityadvisor.config.showTour",
@@ -3690,7 +3690,7 @@
     },
     {
       "key": "cityadvisor.welcome.s3.body",
-      "text": "Sorunlar'da «Önce» kartı paranıza göre en çok sorunu çözer. Ücretsiz adımlar önce gelir."
+      "text": "Sorunlar'da «Önce» kartı paranıza göre en çok sorunu çözer."
     },
     {
       "key": "cityadvisor.busadvice.coverage.causeTotal",
@@ -4147,6 +4147,22 @@
     {
       "key": "cityadvisor.whatsnew.v150.class.body",
       "text": "Şehrin nereye gittiğini görün. Önce kimsenin ödemediği vergileri düşürün."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v160.result.title",
+      "text": "İşe yaradı mı?"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v160.result.body",
+      "text": "Bir öneriyi uygulayın, önceki ve sonraki sayıyı görün."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v160.lot.title",
+      "text": "Neden hiçbir şey inşa edilmiyor"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v160.lot.body",
+      "text": "Bir konuta veya boş parsele tıklayın: neyin eksik olduğunu görün."
     },
     {
       "key": "cityadvisor.finance.negative.causeNow",
