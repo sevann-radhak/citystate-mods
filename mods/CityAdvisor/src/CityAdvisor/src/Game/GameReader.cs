@@ -557,7 +557,7 @@ namespace CityAdvisor.src.Game
         }
 
         /// <summary>The game's own name for the building. Empty when the game has none (the UI names parks).</summary>
-        private static string TypeNameOf(LotUnit lu)
+        internal static string TypeNameOf(LotUnit lu)
         {
             string key = EstateUtils.GetEstateLocKey(lu);
             if (string.IsNullOrEmpty(key))

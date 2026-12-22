@@ -1237,8 +1237,40 @@
       "text": "Lijn {0}: van {1}% naar {2}%"
     },
     {
+      "key": "cityadvisor.busadvice.widen.services",
+      "text": "Openbare diensten die worden gesloopt voor de bredere straten: {0}."
+    },
+    {
+      "key": "cityadvisor.busadvice.widen.more",
+      "text": "{0} en nog {1}"
+    },
+    {
+      "key": "cityadvisor.busadvice.widen.others",
+      "text": "Woningen of bedrijven die worden gesloopt voor de bredere straten: {0}."
+    },
+    {
+      "key": "cityadvisor.busadvice.widen.none",
+      "text": "Geen enkel gebouw staat de bredere straten in de weg."
+    },
+    {
+      "key": "cityadvisor.busadvice.widen.sameWidth",
+      "text": "Deze straten worden niet breder: er staat geen gebouw in de weg."
+    },
+    {
+      "key": "cityadvisor.busadvice.widen.unknown",
+      "text": "Straten die niet konden worden gecontroleerd: {0}."
+    },
+    {
+      "key": "cityadvisor.busadvice.widen.tip",
+      "text": "Verplaats eerst de dienst, of begin met een andere straat."
+    },
+    {
       "key": "cityadvisor.busadvice.corridor.note",
       "text": "Op een busbaan staan bussen nooit in de file. Een straat met busbaan is breder: gebouwen ernaast moeten misschien weg."
+    },
+    {
+      "key": "cityadvisor.busadvice.corridor.noteShort",
+      "text": "Op een busbaan staan bussen nooit in de file."
     },
     {
       "key": "cityadvisor.busadvice.corridor.fix",
@@ -4893,6 +4925,102 @@
       "text": "Waarom dit gebouw niet omhoog gaat"
     },
     {
+      "key": "cityadvisor.lotCheck.title.grow",
+      "text": "Waarom dit gebouw niet groeit"
+    },
+    {
+      "key": "cityadvisor.lotCheck.zoneFloors",
+      "text": "Verdiepingen van de zone: {0} toegestaan, {1} nodig"
+    },
+    {
+      "key": "cityadvisor.lotCheck.maxHeight",
+      "text": "Dit gebouw heeft de maximale hoogte van zijn type."
+    },
+    {
+      "key": "cityadvisor.business.productivity",
+      "text": "Productiviteit: {0} van 100"
+    },
+    {
+      "key": "cityadvisor.business.note",
+      "text": "Het remt de groei niet. Het verlaagt de belastingen die dit bedrijf betaalt."
+    },
+    {
+      "key": "cityadvisor.business.brake",
+      "text": "Belangrijkste rem: {0} (−{1} punten)"
+    },
+    {
+      "key": "cityadvisor.business.noWorkers",
+      "text": "Geen werknemers. Controleer de route van de woningen naar deze plek."
+    },
+    {
+      "key": "cityadvisor.business.jobs",
+      "text": "lege banen"
+    },
+    {
+      "key": "cityadvisor.business.fix.jobs",
+      "text": "Zoneer woningen in de buurt of verbeter de route naar het werk."
+    },
+    {
+      "key": "cityadvisor.business.education",
+      "text": "opleiding van de werknemers"
+    },
+    {
+      "key": "cityadvisor.business.fix.education",
+      "text": "Voeg scholen toe dicht bij hun woningen."
+    },
+    {
+      "key": "cityadvisor.business.quality",
+      "text": "levenskwaliteit van de werknemers"
+    },
+    {
+      "key": "cityadvisor.business.fix.quality",
+      "text": "Verbeter parken, veiligheid en gezondheid dicht bij hun woningen."
+    },
+    {
+      "key": "cityadvisor.business.taxes",
+      "text": "belastingen"
+    },
+    {
+      "key": "cityadvisor.business.fix.taxes",
+      "text": "Verlaag de belasting van deze sector als je budget dat toelaat."
+    },
+    {
+      "key": "cityadvisor.business.environment",
+      "text": "omgeving"
+    },
+    {
+      "key": "cityadvisor.business.fix.environment",
+      "text": "Voeg parken en bomen in de buurt toe."
+    },
+    {
+      "key": "cityadvisor.business.rent",
+      "text": "huur"
+    },
+    {
+      "key": "cityadvisor.business.security",
+      "text": "veiligheid"
+    },
+    {
+      "key": "cityadvisor.business.fix.security",
+      "text": "Voeg hier politiedekking toe."
+    },
+    {
+      "key": "cityadvisor.business.delivery",
+      "text": "lange leveringen"
+    },
+    {
+      "key": "cityadvisor.business.fix.delivery",
+      "text": "Verbeter de straten naar deze plek."
+    },
+    {
+      "key": "cityadvisor.business.utilities",
+      "text": "stroom, water of riolering"
+    },
+    {
+      "key": "cityadvisor.business.fix.utilities",
+      "text": "Voeg capaciteit toe."
+    },
+    {
       "key": "cityadvisor.lotCheck.access",
       "text": "Straat en droge grond"
     },
@@ -4999,10 +5127,6 @@
     {
       "key": "cityadvisor.lotCheck.fix.landDear",
       "text": "De grond hier is te duur voor {0}. Sta een hogere klasse toe, of verhoog de maximale verdiepingen."
-    },
-    {
-      "key": "cityadvisor.lotCheck.noteBusiness",
-      "text": "Voor winkels, kantoren en industrie geldt deze lijst alleen voor lege percelen."
     },
     {
       "key": "cityadvisor.contract.lotCheck",

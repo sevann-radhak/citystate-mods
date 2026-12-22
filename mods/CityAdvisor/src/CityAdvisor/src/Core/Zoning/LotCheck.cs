@@ -73,7 +73,8 @@ namespace CityAdvisor.src.Core.Zoning
     {
         Access,          // Road, no flood
         Utilities,       // Power and water enough in the city
-        Wait,            // Upgrade: 3 months since the last work
+        Wait,            // Upgrade and growth: 3 months since the last work
+        ZoneFloors,      // Growth: the zone allows the height the business needs (1.7.0 C2)
         Wealth,          // Upgrade: the homes have the wealth of the higher class
         ClassAllowed,    // Upgrade: a higher class is allowed in the zone. Empty lot: shown only when no class is allowed
         Demand,          // The class has demand for this lot
@@ -98,10 +99,34 @@ namespace CityAdvisor.src.Core.Zoning
         public HalfLimit HalfLimit;      // HalfKept
     }
 
+    /// <summary>
+    /// What the game says about a built business that might grow in height (1.7.0 C2). Null-free numbers; the reader fills them.
+    /// </summary>
+    public sealed class GrowthFacts
+    {
+        public string Estate;            // Sector code: BR, BO, BI, AR, AO, AI
+        public LotMissing Missing;       // Road, dry land, power and water that are missing
+        public int MonthsSinceWork;      // Months since the last construction work on the lot
+        public int MonthsNeeded = LotCheck.UpgradeWaitMonths;
+        public bool MaxHeight;           // The target height is more than the maximum of the sector: no list
+        public int ZoneMax;              // The maximum floors of the zone (and the sector's maximum)
+        public int Target;               // The first floors of the game's series that reach 1.5 times the floors of now
+        public double LandNow;           // Land value of the lot now
+        public double LandNeeded;        // LandValueNeeded(sector, target)
+        public bool LandOk;              // GetLotDensityPotential > 0 and the land is not too low (the game's own rule)
+        public int Demand;               // Demand of the sector now
+        public int DemandNeeded;         // max(1, occupants of the target − 30 − occupants of now)
+        public bool DemandOk;            // Demand is 1 or more, and with enough land the building fits 1.5 times the floors
+        public int FitPer100;            // Tries out of 100 in which the land fits the sector (LandFit)
+        public int FitSide;              // With no fit: -1 the land is too cheap for the sector, 1 too expensive
+    }
+
     /// <summary>The list of one lot. FirstFailing is the index of the first line not met; -1 when all are met.</summary>
     public sealed class LotCheckResult
     {
         public bool Empty;
+        public bool Growth;              // The list of a business that might grow (1.7.0 C2)
+        public bool MaxHeight;           // Growth: the sector has no taller building for this lot: the note says so, no list
         public IReadOnlyList<LotCheckRow> Rows = Array.Empty<LotCheckRow>();
         public int FirstFailing = -1;
 
@@ -177,6 +202,55 @@ namespace CityAdvisor.src.Core.Zoning
                 rows.Add(new LotCheckRow { Step = LotCheckStep.HalfKept, Met = best.HalfKept, Estate = best.Estate, HalfLimit = best.HalfLimit });
             }
             return Finish(false, rows);
+        }
+
+        /// <summary>
+        /// 1.7.0 C2: the list of a built business that might grow. Order: road and dry land, utilities, 3 months, the zone's floors,
+        /// the land, the demand, and the fit of the land. When the sector has no taller building here, the result has no rows.
+        /// </summary>
+        public static LotCheckResult ForGrowth(GrowthFacts facts)
+        {
+            if (facts == null)
+            {
+                throw new ArgumentNullException(nameof(facts));
+            }
+            if (facts.MaxHeight)
+            {
+                return new LotCheckResult { Growth = true, MaxHeight = true };
+            }
+
+            List<LotCheckRow> rows = General(facts.Missing);
+            rows.Add(new LotCheckRow { Step = LotCheckStep.Wait, Met = facts.MonthsSinceWork >= facts.MonthsNeeded, Now = facts.MonthsSinceWork, Needed = facts.MonthsNeeded });
+            rows.Add(new LotCheckRow { Step = LotCheckStep.ZoneFloors, Met = facts.Target <= facts.ZoneMax, Estate = facts.Estate, Now = facts.ZoneMax, Needed = facts.Target });
+            rows.Add(new LotCheckRow { Step = LotCheckStep.LandMin, Met = facts.LandOk, Estate = facts.Estate, Now = facts.LandNow, Needed = facts.LandNeeded });
+            rows.Add(new LotCheckRow { Step = LotCheckStep.Demand, Met = facts.DemandOk, Estate = facts.Estate, Now = facts.Demand, Needed = facts.DemandNeeded });
+            rows.Add(new LotCheckRow { Step = LotCheckStep.LandFit, Met = facts.FitPer100 > 0, Estate = facts.Estate, Fit = facts.FitPer100, FitSide = facts.FitSide });
+            LotCheckResult result = Finish(false, rows);
+            result.Growth = true;
+            return result;
+        }
+
+        /// <summary>
+        /// 1.7.0 C2: the first floors of the game's series, from <paramref name="start"/> with <paramref name="next"/> (EstateUtils.NextFloors),
+        /// that reach 1.5 times the floors of now. Integer form: 2 × floors ≥ 3 × now. The series always grows, so the loop ends.
+        /// </summary>
+        public static int TargetFloors(int floorsNow, int start, Func<int, int> next)
+        {
+            if (next == null)
+            {
+                throw new ArgumentNullException(nameof(next));
+            }
+            int floors = start;
+            for (int steps = 0; steps < 200 && 2 * floors < 3 * floorsNow; steps++)
+            {
+                int after = next(floors);
+                if (after <= floors)
+                {
+                    break;
+                }
+                floors = after;
+            }
+            return floors;
         }
 
         /// <summary>
@@ -292,8 +366,28 @@ namespace CityAdvisor.src.Core.Zoning
                             return false;
                         }
                         break;
+                    case LotCheckStep.ZoneFloors:
+                        // 1.7.0 C5: a business that grows in its sector must have the floors of the zone.
+                        if (previous.Growth && row.Estate == builtEstate)
+                        {
+                            sameClass = true;
+                            if (!row.Met)
+                            {
+                                return false;
+                            }
+                        }
+                        break;
                     case LotCheckStep.LandMin:
-                    case LotCheckStep.LandFit:
+                        if (row.Estate == builtEstate && (previous.Empty || movedUp || previous.Growth))
+                        {
+                            sameClass = true;
+                            if (!row.Met)
+                            {
+                                return false;
+                            }
+                        }
+                        break;
+                    case LotCheckStep.LandFit:   // The draw of the land does not count for a business (C5)
                         if (row.Estate == builtEstate && (previous.Empty || movedUp))
                         {
                             sameClass = true;
@@ -320,6 +414,16 @@ namespace CityAdvisor.src.Core.Zoning
             }
 
             bool access = list.Met(LotCheckStep.Access) == true;
+            if (list.Growth)
+            {
+                // 1.7.0 C5: a business queue needs road, 3 months, the zone's floors and the land (the wealth line does not exist here).
+                if (inQueue)
+                {
+                    return access && list.Met(LotCheckStep.Wait) != false && list.Met(LotCheckStep.ZoneFloors) != false && list.Met(LotCheckStep.LandMin) != false;
+                }
+                bool growable = list.Met(LotCheckStep.Wait) == true && list.Met(LotCheckStep.ZoneFloors) == true && list.Met(LotCheckStep.LandMin) == true;
+                return access && growable ? false : (bool?)null;
+            }
             if (inQueue)
             {
                 return access && list.Met(LotCheckStep.Wait) != false;
@@ -327,6 +431,22 @@ namespace CityAdvisor.src.Core.Zoning
             bool shouldBeIn = access && (list.Empty
                 || (list.Met(LotCheckStep.Wait) == true && list.Met(LotCheckStep.Wealth) == true && list.Met(LotCheckStep.LandMin) == true));
             return shouldBeIn ? false : (bool?)null;
+        }
+
+        /// <summary>
+        /// 1.7.0 C5: the rule check of a business list. The list says it grows when the zone allows the floors and the land is enough
+        /// (ZoneFloors and LandMin met); the game says it grows when GetLotDensityPotential is above 0 and the land is not too low.
+        /// Null when the list has none.
+        /// </summary>
+        /// <param name="gameSaysGrows">GetLotDensityPotential &gt; 0 and not LandValueIsTooLow.</param>
+        public static bool? GrowthRuleAgrees(LotCheckResult list, bool gameSaysGrows)
+        {
+            if (list == null || !list.HasList || !list.Growth)
+            {
+                return null;
+            }
+            bool listSaysGrows = list.Met(LotCheckStep.ZoneFloors) == true && list.Met(LotCheckStep.LandMin) == true;
+            return listSaysGrows == gameSaysGrows;
         }
 
         /// <summary>The new count of contradictions in a row. No information leaves it as it is.</summary>

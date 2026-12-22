@@ -1237,8 +1237,40 @@
       "text": "Hat {0}: %{1}'den %{2}'ye"
     },
     {
+      "key": "cityadvisor.busadvice.widen.services",
+      "text": "Caddeler genişleyince yıkılacak kamu hizmetleri: {0}."
+    },
+    {
+      "key": "cityadvisor.busadvice.widen.more",
+      "text": "{0} ve {1} tane daha"
+    },
+    {
+      "key": "cityadvisor.busadvice.widen.others",
+      "text": "Caddeler genişleyince yıkılacak konut veya işyeri sayısı: {0}."
+    },
+    {
+      "key": "cityadvisor.busadvice.widen.none",
+      "text": "Caddelerin genişlemesine engel olan bina yok."
+    },
+    {
+      "key": "cityadvisor.busadvice.widen.sameWidth",
+      "text": "Bu caddeler genişlemez: engel olan bina yok."
+    },
+    {
+      "key": "cityadvisor.busadvice.widen.unknown",
+      "text": "Kontrol edilemeyen cadde sayısı: {0}."
+    },
+    {
+      "key": "cityadvisor.busadvice.widen.tip",
+      "text": "Önce hizmeti taşıyın ya da başka bir caddeden başlayın."
+    },
+    {
       "key": "cityadvisor.busadvice.corridor.note",
       "text": "Otobüs şeridinde otobüsler trafikte beklemez. Otobüs şeritli sokak daha geniştir: yanındaki binaların kaldırılması gerekebilir."
+    },
+    {
+      "key": "cityadvisor.busadvice.corridor.noteShort",
+      "text": "Otobüs şeridinde otobüsler trafikte beklemez."
     },
     {
       "key": "cityadvisor.busadvice.corridor.fix",
@@ -4893,6 +4925,102 @@
       "text": "Bu bina neden yükselmiyor"
     },
     {
+      "key": "cityadvisor.lotCheck.title.grow",
+      "text": "Bu bina neden büyümüyor"
+    },
+    {
+      "key": "cityadvisor.lotCheck.zoneFloors",
+      "text": "Bölgenin katları: {0} izinli, {1} gerekli"
+    },
+    {
+      "key": "cityadvisor.lotCheck.maxHeight",
+      "text": "Bu binanın türü için izin verilen en yüksek yüksekliği var."
+    },
+    {
+      "key": "cityadvisor.business.productivity",
+      "text": "Verimlilik: 100 üzerinden {0}"
+    },
+    {
+      "key": "cityadvisor.business.note",
+      "text": "Büyümeyi durdurmaz. Bu işletmenin ödediği vergileri düşürür."
+    },
+    {
+      "key": "cityadvisor.business.brake",
+      "text": "Ana engel: {0} (−{1} puan)"
+    },
+    {
+      "key": "cityadvisor.business.noWorkers",
+      "text": "Çalışan yok. Konutlardan bu yere giden yolu kontrol edin."
+    },
+    {
+      "key": "cityadvisor.business.jobs",
+      "text": "boş iş yerleri"
+    },
+    {
+      "key": "cityadvisor.business.fix.jobs",
+      "text": "Yakında konut bölgeleri belirleyin veya işe giden yolu iyileştirin."
+    },
+    {
+      "key": "cityadvisor.business.education",
+      "text": "çalışanların eğitimi"
+    },
+    {
+      "key": "cityadvisor.business.fix.education",
+      "text": "Konutlarının yakınına okul yerleri ekleyin."
+    },
+    {
+      "key": "cityadvisor.business.quality",
+      "text": "çalışanların yaşam kalitesi"
+    },
+    {
+      "key": "cityadvisor.business.fix.quality",
+      "text": "Konutlarının yakınında parkları, güvenliği ve sağlığı iyileştirin."
+    },
+    {
+      "key": "cityadvisor.business.taxes",
+      "text": "vergiler"
+    },
+    {
+      "key": "cityadvisor.business.fix.taxes",
+      "text": "Bütçeniz izin veriyorsa bu sektörün vergisini düşürün."
+    },
+    {
+      "key": "cityadvisor.business.environment",
+      "text": "çevre"
+    },
+    {
+      "key": "cityadvisor.business.fix.environment",
+      "text": "Yakına park ve ağaç ekleyin."
+    },
+    {
+      "key": "cityadvisor.business.rent",
+      "text": "kira"
+    },
+    {
+      "key": "cityadvisor.business.security",
+      "text": "güvenlik"
+    },
+    {
+      "key": "cityadvisor.business.fix.security",
+      "text": "Buraya polis kapsamı ekleyin."
+    },
+    {
+      "key": "cityadvisor.business.delivery",
+      "text": "uzun teslimatlar"
+    },
+    {
+      "key": "cityadvisor.business.fix.delivery",
+      "text": "Bu yere giden yolları iyileştirin."
+    },
+    {
+      "key": "cityadvisor.business.utilities",
+      "text": "elektrik, su veya kanalizasyon"
+    },
+    {
+      "key": "cityadvisor.business.fix.utilities",
+      "text": "Kapasite ekleyin."
+    },
+    {
       "key": "cityadvisor.lotCheck.access",
       "text": "Yol ve kuru arazi"
     },
@@ -4999,10 +5127,6 @@
     {
       "key": "cityadvisor.lotCheck.fix.landDear",
       "text": "Buradaki arazi {0} için çok pahalı. Daha yüksek bir sınıfa izin ver veya en yüksek kat sayısını artır."
-    },
-    {
-      "key": "cityadvisor.lotCheck.noteBusiness",
-      "text": "Dükkânlar, ofisler ve sanayi için bu liste yalnızca boş parselleri kapsar."
     },
     {
       "key": "cityadvisor.contract.lotCheck",

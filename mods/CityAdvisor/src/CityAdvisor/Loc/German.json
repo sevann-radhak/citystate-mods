@@ -1237,8 +1237,40 @@
       "text": "Linie {0}: von {1}% auf {2}%"
     },
     {
+      "key": "cityadvisor.busadvice.widen.services",
+      "text": "Öffentliche Gebäude, die für die breiteren Straßen abgerissen werden: {0}."
+    },
+    {
+      "key": "cityadvisor.busadvice.widen.more",
+      "text": "{0} und {1} weitere"
+    },
+    {
+      "key": "cityadvisor.busadvice.widen.others",
+      "text": "Wohnungen oder Betriebe, die für die breiteren Straßen abgerissen werden: {0}."
+    },
+    {
+      "key": "cityadvisor.busadvice.widen.none",
+      "text": "Kein Gebäude steht den breiteren Straßen im Weg."
+    },
+    {
+      "key": "cityadvisor.busadvice.widen.sameWidth",
+      "text": "Diese Straßen werden nicht breiter: Kein Gebäude steht im Weg."
+    },
+    {
+      "key": "cityadvisor.busadvice.widen.unknown",
+      "text": "Straßen, die nicht geprüft werden konnten: {0}."
+    },
+    {
+      "key": "cityadvisor.busadvice.widen.tip",
+      "text": "Verlege zuerst das öffentliche Gebäude oder beginne mit einer anderen Straße."
+    },
+    {
       "key": "cityadvisor.busadvice.corridor.note",
       "text": "Auf einer Busspur steckt der Bus nie im Stau. Eine Straße mit Busspur ist breiter: Gebäude daneben müssen eventuell weichen."
+    },
+    {
+      "key": "cityadvisor.busadvice.corridor.noteShort",
+      "text": "Auf einer Busspur steckt der Bus nie im Stau."
     },
     {
       "key": "cityadvisor.busadvice.corridor.fix",
@@ -4893,6 +4925,102 @@
       "text": "Warum dieses Gebäude nicht aufsteigt"
     },
     {
+      "key": "cityadvisor.lotCheck.title.grow",
+      "text": "Warum dieses Gebäude nicht wächst"
+    },
+    {
+      "key": "cityadvisor.lotCheck.zoneFloors",
+      "text": "Stockwerke der Zone: {0} erlaubt, {1} nötig"
+    },
+    {
+      "key": "cityadvisor.lotCheck.maxHeight",
+      "text": "Dieses Gebäude hat die maximale Höhe seiner Art."
+    },
+    {
+      "key": "cityadvisor.business.productivity",
+      "text": "Produktivität: {0} von 100"
+    },
+    {
+      "key": "cityadvisor.business.note",
+      "text": "Das bremst das Wachstum nicht. Es senkt die Steuern, die dieser Betrieb zahlt."
+    },
+    {
+      "key": "cityadvisor.business.brake",
+      "text": "Haupthemmnis: {0} (−{1} Punkte)"
+    },
+    {
+      "key": "cityadvisor.business.noWorkers",
+      "text": "Keine Arbeitskräfte. Prüfen Sie die Wege von den Wohnungen zu diesem Ort."
+    },
+    {
+      "key": "cityadvisor.business.jobs",
+      "text": "freie Stellen"
+    },
+    {
+      "key": "cityadvisor.business.fix.jobs",
+      "text": "Wohnungen in der Nähe ausweisen oder den Weg zur Arbeit verbessern."
+    },
+    {
+      "key": "cityadvisor.business.education",
+      "text": "Bildung der Beschäftigten"
+    },
+    {
+      "key": "cityadvisor.business.fix.education",
+      "text": "Schulplätze in der Nähe ihrer Wohnungen schaffen."
+    },
+    {
+      "key": "cityadvisor.business.quality",
+      "text": "Lebensqualität der Beschäftigten"
+    },
+    {
+      "key": "cityadvisor.business.fix.quality",
+      "text": "Parks, Sicherheit und Gesundheit in der Nähe ihrer Wohnungen verbessern."
+    },
+    {
+      "key": "cityadvisor.business.taxes",
+      "text": "Steuern"
+    },
+    {
+      "key": "cityadvisor.business.fix.taxes",
+      "text": "Senken Sie die Steuer dieses Sektors, wenn Ihr Haushalt es erlaubt."
+    },
+    {
+      "key": "cityadvisor.business.environment",
+      "text": "Umgebung"
+    },
+    {
+      "key": "cityadvisor.business.fix.environment",
+      "text": "Parks und Bäume in der Nähe anlegen."
+    },
+    {
+      "key": "cityadvisor.business.rent",
+      "text": "Miete"
+    },
+    {
+      "key": "cityadvisor.business.security",
+      "text": "Sicherheit"
+    },
+    {
+      "key": "cityadvisor.business.fix.security",
+      "text": "Polizeipräsenz hier verstärken."
+    },
+    {
+      "key": "cityadvisor.business.delivery",
+      "text": "lange Lieferwege"
+    },
+    {
+      "key": "cityadvisor.business.fix.delivery",
+      "text": "Straßen zu diesem Ort verbessern."
+    },
+    {
+      "key": "cityadvisor.business.utilities",
+      "text": "Strom, Wasser oder Abwasser"
+    },
+    {
+      "key": "cityadvisor.business.fix.utilities",
+      "text": "Kapazität erhöhen."
+    },
+    {
       "key": "cityadvisor.lotCheck.access",
       "text": "Straße und trockener Boden"
     },
@@ -4999,10 +5127,6 @@
     {
       "key": "cityadvisor.lotCheck.fix.landDear",
       "text": "Das Land hier ist zu teuer für {0}. Erlaube eine höhere Klasse oder erhöhe die maximalen Stockwerke."
-    },
-    {
-      "key": "cityadvisor.lotCheck.noteBusiness",
-      "text": "Bei Läden, Büros und Industrie gilt diese Liste nur für leere Grundstücke."
     },
     {
       "key": "cityadvisor.contract.lotCheck",

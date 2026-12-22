@@ -1237,8 +1237,40 @@
       "text": "노선 {0}: {1}%에서 {2}%로"
     },
     {
+      "key": "cityadvisor.busadvice.widen.services",
+      "text": "도로가 넓어지면 철거되는 공공 시설: {0}."
+    },
+    {
+      "key": "cityadvisor.busadvice.widen.more",
+      "text": "{0} 외 {1}곳"
+    },
+    {
+      "key": "cityadvisor.busadvice.widen.others",
+      "text": "도로가 넓어지면 철거되는 주택이나 상업 건물: {0}곳."
+    },
+    {
+      "key": "cityadvisor.busadvice.widen.none",
+      "text": "도로를 넓히는 데 걸리는 건물이 없습니다."
+    },
+    {
+      "key": "cityadvisor.busadvice.widen.sameWidth",
+      "text": "이 도로들은 넓어지지 않습니다. 걸리는 건물이 없습니다."
+    },
+    {
+      "key": "cityadvisor.busadvice.widen.unknown",
+      "text": "확인할 수 없었던 도로: {0}곳."
+    },
+    {
+      "key": "cityadvisor.busadvice.widen.tip",
+      "text": "먼저 시설을 옮기거나 다른 도로부터 시작하세요."
+    },
+    {
       "key": "cityadvisor.busadvice.corridor.note",
       "text": "버스 전용차로에서는 버스가 교통 체증에 갇히지 않습니다. 버스 전용차로가 있는 도로는 더 넓어서, 길가 건물을 철거해야 할 수도 있습니다."
+    },
+    {
+      "key": "cityadvisor.busadvice.corridor.noteShort",
+      "text": "버스 전용차로에서는 버스가 교통 체증에 갇히지 않습니다."
     },
     {
       "key": "cityadvisor.busadvice.corridor.fix",
@@ -4893,6 +4925,102 @@
       "text": "이 건물이 올라가지 않는 이유"
     },
     {
+      "key": "cityadvisor.lotCheck.title.grow",
+      "text": "이 건물이 성장하지 않는 이유"
+    },
+    {
+      "key": "cityadvisor.lotCheck.zoneFloors",
+      "text": "구역의 층수: 허용 {0}, 필요 {1}"
+    },
+    {
+      "key": "cityadvisor.lotCheck.maxHeight",
+      "text": "이 건물은 같은 종류의 최대 높이입니다."
+    },
+    {
+      "key": "cityadvisor.business.productivity",
+      "text": "생산성: 100점 중 {0}점"
+    },
+    {
+      "key": "cityadvisor.business.note",
+      "text": "성장을 막지 않습니다. 이 사업체가 내는 세금을 낮춥니다."
+    },
+    {
+      "key": "cityadvisor.business.brake",
+      "text": "주요 장애 요인: {0} (−{1}점)"
+    },
+    {
+      "key": "cityadvisor.business.noWorkers",
+      "text": "근로자가 없습니다. 주택에서 이곳까지의 경로를 확인하세요."
+    },
+    {
+      "key": "cityadvisor.business.jobs",
+      "text": "빈 일자리"
+    },
+    {
+      "key": "cityadvisor.business.fix.jobs",
+      "text": "근처에 주택을 지정하거나 출근 경로를 개선하세요."
+    },
+    {
+      "key": "cityadvisor.business.education",
+      "text": "근로자의 교육 수준"
+    },
+    {
+      "key": "cityadvisor.business.fix.education",
+      "text": "주택 근처에 학교 자리를 추가하세요."
+    },
+    {
+      "key": "cityadvisor.business.quality",
+      "text": "근로자의 삶의 질"
+    },
+    {
+      "key": "cityadvisor.business.fix.quality",
+      "text": "주택 근처의 공원, 치안, 보건을 개선하세요."
+    },
+    {
+      "key": "cityadvisor.business.taxes",
+      "text": "세금"
+    },
+    {
+      "key": "cityadvisor.business.fix.taxes",
+      "text": "예산이 허락하면 이 업종의 세금을 낮추세요."
+    },
+    {
+      "key": "cityadvisor.business.environment",
+      "text": "주변 환경"
+    },
+    {
+      "key": "cityadvisor.business.fix.environment",
+      "text": "근처에 공원과 나무를 추가하세요."
+    },
+    {
+      "key": "cityadvisor.business.rent",
+      "text": "임대료"
+    },
+    {
+      "key": "cityadvisor.business.security",
+      "text": "치안"
+    },
+    {
+      "key": "cityadvisor.business.fix.security",
+      "text": "여기에 경찰 순찰을 추가하세요."
+    },
+    {
+      "key": "cityadvisor.business.delivery",
+      "text": "긴 배송 시간"
+    },
+    {
+      "key": "cityadvisor.business.fix.delivery",
+      "text": "이곳까지 가는 도로를 개선하세요."
+    },
+    {
+      "key": "cityadvisor.business.utilities",
+      "text": "전기, 수도 또는 하수"
+    },
+    {
+      "key": "cityadvisor.business.fix.utilities",
+      "text": "용량을 추가하세요."
+    },
+    {
       "key": "cityadvisor.lotCheck.access",
       "text": "도로와 마른 땅"
     },
@@ -4999,10 +5127,6 @@
     {
       "key": "cityadvisor.lotCheck.fix.landDear",
       "text": "이곳 땅은 {0}에 비해 너무 비쌉니다. 더 높은 등급을 허용하거나 최대 층수를 올리세요."
-    },
-    {
-      "key": "cityadvisor.lotCheck.noteBusiness",
-      "text": "상점, 사무실, 산업 건물의 경우 이 목록은 빈 부지에만 해당합니다."
     },
     {
       "key": "cityadvisor.contract.lotCheck",

@@ -37,8 +37,10 @@ namespace CityAdvisor.src.Game
                 && typeof(LotData).GetField("health", AnyField).FieldType == typeof(byte));
             bool classes = Run("class demand fields", log, () => Has(GameMembers.Classes));
             bool lotCheck = Run("lot check members", log, () => Has(GameMembers.LotCheck));
+            bool widening = Run("widening members", log, () => Has(GameMembers.Widening));   // 1.7.0 B5.7
+            bool growth = Run("growth members", log, () => Has(GameMembers.Growth));          // 1.7.0 C6
 
-            return new ContractState { Alerts = alerts, Fleet = fleet, Menus = menus, Wealth = wealth, Classes = classes, LotCheck = lotCheck };
+            return new ContractState { Alerts = alerts, Fleet = fleet, Menus = menus, Wealth = wealth, Classes = classes, LotCheck = lotCheck, Widening = widening, Growth = growth };
         }
 
         /// <summary>True when the game has every member of the list; otherwise their names are kept for the log line.</summary>

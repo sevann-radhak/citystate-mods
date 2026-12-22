@@ -1237,8 +1237,40 @@
       "text": "线路 {0}：从 {1}% 提升到 {2}%"
     },
     {
+      "key": "cityadvisor.busadvice.widen.services",
+      "text": "拓宽道路时会被拆除的公共服务设施：{0}。"
+    },
+    {
+      "key": "cityadvisor.busadvice.widen.more",
+      "text": "{0} 和另外 {1} 个"
+    },
+    {
+      "key": "cityadvisor.busadvice.widen.others",
+      "text": "拓宽道路时会被拆除的住宅或商业建筑：{0} 处。"
+    },
+    {
+      "key": "cityadvisor.busadvice.widen.none",
+      "text": "没有建筑妨碍道路拓宽。"
+    },
+    {
+      "key": "cityadvisor.busadvice.widen.sameWidth",
+      "text": "这些道路不会变宽：没有建筑挡路。"
+    },
+    {
+      "key": "cityadvisor.busadvice.widen.unknown",
+      "text": "无法检查的道路：{0} 条。"
+    },
+    {
+      "key": "cityadvisor.busadvice.widen.tip",
+      "text": "请先移动该服务设施，或从另一条道路开始。"
+    },
+    {
       "key": "cityadvisor.busadvice.corridor.note",
       "text": "在公交专用道上，公交车从不堵在车流中。有公交专用道的街道更宽，旁边的建筑可能需要拆除。"
+    },
+    {
+      "key": "cityadvisor.busadvice.corridor.noteShort",
+      "text": "在公交专用道上，公交车从不堵在车流中。"
     },
     {
       "key": "cityadvisor.busadvice.corridor.fix",
@@ -4893,6 +4925,102 @@
       "text": "这栋建筑为何不升级"
     },
     {
+      "key": "cityadvisor.lotCheck.title.grow",
+      "text": "为什么这栋建筑不会增长"
+    },
+    {
+      "key": "cityadvisor.lotCheck.zoneFloors",
+      "text": "分区层数：允许 {0} 层，需要 {1} 层"
+    },
+    {
+      "key": "cityadvisor.lotCheck.maxHeight",
+      "text": "这栋建筑已达到同类型的最大高度。"
+    },
+    {
+      "key": "cityadvisor.business.productivity",
+      "text": "生产力：100 中的 {0}"
+    },
+    {
+      "key": "cityadvisor.business.note",
+      "text": "不会阻止增长。会降低这家企业缴纳的税。"
+    },
+    {
+      "key": "cityadvisor.business.brake",
+      "text": "主要障碍：{0}（−{1} 点）"
+    },
+    {
+      "key": "cityadvisor.business.noWorkers",
+      "text": "没有工人。请检查从住宅到这里的路线。"
+    },
+    {
+      "key": "cityadvisor.business.jobs",
+      "text": "空缺岗位"
+    },
+    {
+      "key": "cityadvisor.business.fix.jobs",
+      "text": "在附近划定住宅区，或改善通勤路线。"
+    },
+    {
+      "key": "cityadvisor.business.education",
+      "text": "工人的教育"
+    },
+    {
+      "key": "cityadvisor.business.fix.education",
+      "text": "在他们住宅附近增加学校。"
+    },
+    {
+      "key": "cityadvisor.business.quality",
+      "text": "工人的生活质量"
+    },
+    {
+      "key": "cityadvisor.business.fix.quality",
+      "text": "改善他们住宅附近的公园、治安和医疗。"
+    },
+    {
+      "key": "cityadvisor.business.taxes",
+      "text": "税收"
+    },
+    {
+      "key": "cityadvisor.business.fix.taxes",
+      "text": "如果预算允许，降低该行业的税率。"
+    },
+    {
+      "key": "cityadvisor.business.environment",
+      "text": "周边环境"
+    },
+    {
+      "key": "cityadvisor.business.fix.environment",
+      "text": "在附近增加公园和树木。"
+    },
+    {
+      "key": "cityadvisor.business.rent",
+      "text": "租金"
+    },
+    {
+      "key": "cityadvisor.business.security",
+      "text": "治安"
+    },
+    {
+      "key": "cityadvisor.business.fix.security",
+      "text": "在这里增加警力覆盖。"
+    },
+    {
+      "key": "cityadvisor.business.delivery",
+      "text": "配送时间长"
+    },
+    {
+      "key": "cityadvisor.business.fix.delivery",
+      "text": "改善通往这里的道路。"
+    },
+    {
+      "key": "cityadvisor.business.utilities",
+      "text": "电力、水或污水"
+    },
+    {
+      "key": "cityadvisor.business.fix.utilities",
+      "text": "增加容量。"
+    },
+    {
       "key": "cityadvisor.lotCheck.access",
       "text": "街道和干燥的土地"
     },
@@ -4999,10 +5127,6 @@
     {
       "key": "cityadvisor.lotCheck.fix.landDear",
       "text": "这里的土地对{0}来说太贵。请允许更高的等级，或提高最大层数。"
-    },
-    {
-      "key": "cityadvisor.lotCheck.noteBusiness",
-      "text": "对于商店、办公室和工业，此列表仅适用于空地块。"
     },
     {
       "key": "cityadvisor.contract.lotCheck",

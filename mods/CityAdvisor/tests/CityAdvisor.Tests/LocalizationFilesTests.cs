@@ -67,6 +67,7 @@ namespace CityAdvisor.Tests
             keys.UnionWith(CityAdvisor.src.Core.Transit.TransitAdvisor.Keys);
             keys.UnionWith(CityAdvisor.src.Core.Results.ResultAdvisor.Keys);   // 1.6.0 §3.4: result cards
             keys.UnionWith(CityAdvisor.src.Core.Zoning.LotCheckKeys.Keys);     // 1.6.0 §4: lot list and "Ver dónde"
+            keys.UnionWith(CityAdvisor.src.Core.Outcomes.BusinessKeys.All);    // 1.7.0 C4: productivity line of a business
             return keys;
         }
 

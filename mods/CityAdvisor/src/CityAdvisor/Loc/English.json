@@ -1233,8 +1233,40 @@
       "text": "Line {0}: from {1}% to {2}%"
     },
     {
+      "key": "cityadvisor.busadvice.widen.services",
+      "text": "Public services demolished by the wider streets: {0}."
+    },
+    {
+      "key": "cityadvisor.busadvice.widen.more",
+      "text": "{0} and {1} more"
+    },
+    {
+      "key": "cityadvisor.busadvice.widen.others",
+      "text": "Homes or businesses demolished by the wider streets: {0}."
+    },
+    {
+      "key": "cityadvisor.busadvice.widen.none",
+      "text": "No building is in the way of the wider streets."
+    },
+    {
+      "key": "cityadvisor.busadvice.widen.sameWidth",
+      "text": "These streets do not get wider: no building is in the way."
+    },
+    {
+      "key": "cityadvisor.busadvice.widen.unknown",
+      "text": "Streets that could not be checked: {0}."
+    },
+    {
+      "key": "cityadvisor.busadvice.widen.tip",
+      "text": "Move the service first, or start with another street."
+    },
+    {
       "key": "cityadvisor.busadvice.corridor.note",
       "text": "On a bus lane, buses never wait in traffic. A bus lane road is wider: buildings beside it may need to go."
+    },
+    {
+      "key": "cityadvisor.busadvice.corridor.noteShort",
+      "text": "On a bus lane, buses never wait in traffic."
     },
     {
       "key": "cityadvisor.busadvice.corridor.fix",
@@ -4889,6 +4921,102 @@
       "text": "Why this building does not move up"
     },
     {
+      "key": "cityadvisor.lotCheck.title.grow",
+      "text": "Why this building does not grow"
+    },
+    {
+      "key": "cityadvisor.lotCheck.zoneFloors",
+      "text": "Floors of the zone: {0} allowed, {1} needed"
+    },
+    {
+      "key": "cityadvisor.lotCheck.maxHeight",
+      "text": "This building has the maximum height of its type."
+    },
+    {
+      "key": "cityadvisor.business.productivity",
+      "text": "Productivity: {0} of 100"
+    },
+    {
+      "key": "cityadvisor.business.note",
+      "text": "It does not stop growth. It lowers the taxes this business pays."
+    },
+    {
+      "key": "cityadvisor.business.brake",
+      "text": "Main blocker: {0} (−{1} points)"
+    },
+    {
+      "key": "cityadvisor.business.noWorkers",
+      "text": "No workers. Check the route from homes to this place."
+    },
+    {
+      "key": "cityadvisor.business.jobs",
+      "text": "empty jobs"
+    },
+    {
+      "key": "cityadvisor.business.fix.jobs",
+      "text": "Zone homes nearby or improve the route to work."
+    },
+    {
+      "key": "cityadvisor.business.education",
+      "text": "education of the workers"
+    },
+    {
+      "key": "cityadvisor.business.fix.education",
+      "text": "Add school places near their homes."
+    },
+    {
+      "key": "cityadvisor.business.quality",
+      "text": "quality of life of the workers"
+    },
+    {
+      "key": "cityadvisor.business.fix.quality",
+      "text": "Improve parks, safety and health near their homes."
+    },
+    {
+      "key": "cityadvisor.business.taxes",
+      "text": "taxes"
+    },
+    {
+      "key": "cityadvisor.business.fix.taxes",
+      "text": "Lower the tax of this sector if your balance allows it."
+    },
+    {
+      "key": "cityadvisor.business.environment",
+      "text": "surroundings"
+    },
+    {
+      "key": "cityadvisor.business.fix.environment",
+      "text": "Add parks and trees nearby."
+    },
+    {
+      "key": "cityadvisor.business.rent",
+      "text": "rent"
+    },
+    {
+      "key": "cityadvisor.business.security",
+      "text": "security"
+    },
+    {
+      "key": "cityadvisor.business.fix.security",
+      "text": "Add police cover here."
+    },
+    {
+      "key": "cityadvisor.business.delivery",
+      "text": "long deliveries"
+    },
+    {
+      "key": "cityadvisor.business.fix.delivery",
+      "text": "Improve the streets to this place."
+    },
+    {
+      "key": "cityadvisor.business.utilities",
+      "text": "power, water or sewage"
+    },
+    {
+      "key": "cityadvisor.business.fix.utilities",
+      "text": "Add capacity."
+    },
+    {
       "key": "cityadvisor.lotCheck.access",
       "text": "Street and dry land"
     },
@@ -4995,10 +5123,6 @@
     {
       "key": "cityadvisor.lotCheck.fix.landDear",
       "text": "The land here is too expensive for {0}. Allow a higher class, or raise the maximum floors."
-    },
-    {
-      "key": "cityadvisor.lotCheck.noteBusiness",
-      "text": "For shops, offices and industry, this list covers empty lots only."
     },
     {
       "key": "cityadvisor.contract.lotCheck",

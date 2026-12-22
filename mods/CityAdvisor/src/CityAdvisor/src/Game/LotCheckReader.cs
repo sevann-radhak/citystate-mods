@@ -14,7 +14,7 @@ namespace CityAdvisor.src.Game
 
         /// <summary>The list, or null: no list for this lot now (a work in progress, abandoned, a service, not accepted yet, or the game warming up).
         /// ruleAgrees: the comparison with the game's CanLotUpgradeTo; null when there was nothing to compare.</summary>
-        public static LotCheckResult Read(LotUnit lu, out bool? ruleAgrees)
+        public static LotCheckResult Read(LotUnit lu, out bool? ruleAgrees, bool growth = false)
         {
             ruleAgrees = null;
             World world = World._;
@@ -31,6 +31,10 @@ namespace CityAdvisor.src.Game
                     classes.Add(ClassOf(world, lu, estate, out _));
                 }
                 return LotCheck.ForEmptyLot(new EmptyLotFacts { Missing = MissingOf(lu), Classes = classes });
+            }
+            if (lu.data.state == LotState.Built && IsSector(lu.estate))
+            {
+                return growth ? ReadGrowth(world, lu, out ruleAgrees) : null;   // 1.7.0 C2: a business that might grow
             }
             if (lu.data.state != LotState.Built || (lu.estate != EstateType.LC && lu.estate != EstateType.MC))
             {
@@ -80,6 +84,61 @@ namespace CityAdvisor.src.Game
                 ZoneTooLow = zoneMax < lu.data.floorsReal,
                 Higher = higher,
             });
+        }
+
+        /// <summary>1.7.0 C2: the six business sectors. Their list is the growth list (BR, BO, BI, AR, AO, AI).</summary>
+        public static bool IsSector(EstateType estate)
+        {
+            return estate == EstateType.BR || estate == EstateType.BO || estate == EstateType.BI
+                || estate == EstateType.AR || estate == EstateType.AO || estate == EstateType.AI;
+        }
+
+        /// <summary>
+        /// 1.7.0 C2: the facts of a built business that might grow, read from the game's own functions. Reads only.
+        /// The target is the first floors of the game's series that reach 1.5 times the floors of now.
+        /// </summary>
+        private static LotCheckResult ReadGrowth(World world, LotUnit lu, out bool? ruleAgrees)
+        {
+            EstateType estate = lu.estate;
+            EstateUtils.ZoningFloors(lu.data, estate, out int minimum, out int zoneMax);
+            int floorsNow = lu.data.floorsReal;
+            int target = LotCheck.TargetFloors(floorsNow, minimum, floors => EstateUtils.NextFloors(estate, floors));
+            int maxAllowed = LotManager._.estateData[(uint)estate].maxFloorRealAllowed;
+            bool maxHeight = target > maxAllowed;
+
+            float land = lu.realtime.landValue;
+            int density = world.economy.GetLotDensityPotential(lu);
+            bool gameGrows = density > 0 && !world.economy.LandValueIsTooLow(lu);
+            double landNeeded = Economy.LandValueNeeded(estate, target);
+
+            Estate sector = world.estateManager.Get(estate);
+            int occupantsTarget = LotBuilding.CountInhabitedBlocks(lu, estate, target) * EstateUtils.ResidentPerBlock((int)estate, target);
+            int demandNeeded = Math.Max(1, occupantsTarget - 30 - lu.data.Occupants());
+            bool landSuffices = land >= landNeeded;
+            int floorsToBuild = world.economy.FloorsToBuild(lu, estate, out _);
+            bool demandOk = sector.demand >= 1f && (!landSuffices || 2 * floorsToBuild >= 3 * floorsNow);   // 1.5 times, in whole numbers
+
+            ClassFacts fit = ClassOf(world, lu, estate, out _);
+            var facts = new GrowthFacts
+            {
+                Estate = estate.ToString(),
+                Missing = MissingOf(lu),
+                MonthsSinceWork = world.totalMonths - lu.data.builtMonth,
+                MaxHeight = maxHeight,
+                ZoneMax = zoneMax,
+                Target = target,
+                LandNow = land,
+                LandNeeded = landNeeded,
+                LandOk = gameGrows,
+                Demand = Mathf.RoundToInt(sector.demand),
+                DemandNeeded = demandNeeded,
+                DemandOk = demandOk,
+                FitPer100 = fit.FitPer100,
+                FitSide = fit.FitSide,
+            };
+            LotCheckResult result = LotCheck.ForGrowth(facts);
+            ruleAgrees = LotCheckGuard.GrowthRuleAgrees(result, gameGrows);
+            return result;
         }
 
         /// <summary>1.6.0 §4.9.8: the land of the lot fits the class with a roll of 0, and reaches its minimum value.</summary>

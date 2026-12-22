@@ -11,6 +11,9 @@ namespace CityAdvisor.src.Core.Zoning
 
         public const string TitleEmpty = Prefix + "title.empty";
         public const string TitleUp = Prefix + "title.up";
+        public const string TitleGrow = Prefix + "title.grow";     // 1.7.0 C4: a business that might grow
+        public const string ZoneFloors = Prefix + "zoneFloors";     // 1.7.0 C4: "Floors of the zone: {0} allowed, {1} needed"
+        public const string MaxHeight = Prefix + "maxHeight";       // 1.7.0 C4: the sector has no taller building here
         public const string Access = Prefix + "access";
         public const string Utilities = Prefix + "utilities";
         public const string Demand = Prefix + "demand";
@@ -23,7 +26,6 @@ namespace CityAdvisor.src.Core.Zoning
         public const string AllowedAny = Prefix + "allowedAny";
         public const string Half = Prefix + "half";
         public const string LandZone = Prefix + "landZone";
-        public const string NoteBusiness = Prefix + "noteBusiness";
         public const string Ok = Prefix + "ok";
 
         public const string FixUtilities = Prefix + "fix.utilities";
@@ -58,8 +60,8 @@ namespace CityAdvisor.src.Core.Zoning
         /// <summary>Every key of the list and of "Ver dónde" (the Loc files must have them; LocalizationFilesTests checks it).</summary>
         public static readonly string[] Keys =
         {
-            TitleEmpty, TitleUp, Access, Utilities, Demand, LandMin, LandFit, Wait, WaitOk, Wealth, Allowed, AllowedAny, Half, LandZone,
-            NoteBusiness, Ok, FixUtilities, FixDemand, FixDemandWait, FixSmaller, FixAllow, FixAllowAny, FixWait, FixFloors, FixRoad,
+            TitleEmpty, TitleUp, TitleGrow, ZoneFloors, MaxHeight, Access, Utilities, Demand, LandMin, LandFit, Wait, WaitOk, Wealth, Allowed, AllowedAny, Half, LandZone,
+            Ok, FixUtilities, FixDemand, FixDemandWait, FixSmaller, FixAllow, FixAllowAny, FixWait, FixFloors, FixRoad,
             FixFlood, FixLand, FixLandHome, FixLandCheap, FixLandDear, Energy, Water, Contract, ZoneShow, ZoneEmptyFirst, ZoneAreas,
             ZoneEmptyCause, CauseAccess, CauseUtilities, CauseDemand, CauseLand, CauseTurn,
         };

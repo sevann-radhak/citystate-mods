@@ -1237,8 +1237,40 @@
       "text": "สาย {0}: จาก {1}% เป็น {2}%"
     },
     {
+      "key": "cityadvisor.busadvice.widen.services",
+      "text": "บริการสาธารณะที่จะถูกรื้อถอนเมื่อขยายถนน: {0}"
+    },
+    {
+      "key": "cityadvisor.busadvice.widen.more",
+      "text": "{0} และอีก {1} แห่ง"
+    },
+    {
+      "key": "cityadvisor.busadvice.widen.others",
+      "text": "บ้านหรือธุรกิจที่จะถูกรื้อถอนเมื่อขยายถนน: {0} แห่ง"
+    },
+    {
+      "key": "cityadvisor.busadvice.widen.none",
+      "text": "ไม่มีอาคารกีดขวางการขยายถนน"
+    },
+    {
+      "key": "cityadvisor.busadvice.widen.sameWidth",
+      "text": "ถนนเหล่านี้จะไม่กว้างขึ้น: ไม่มีอาคารขวางอยู่"
+    },
+    {
+      "key": "cityadvisor.busadvice.widen.unknown",
+      "text": "ถนนที่ตรวจสอบไม่ได้: {0} สาย"
+    },
+    {
+      "key": "cityadvisor.busadvice.widen.tip",
+      "text": "ย้ายบริการก่อน หรือเริ่มจากถนนเส้นอื่น"
+    },
+    {
       "key": "cityadvisor.busadvice.corridor.note",
       "text": "บนเลนรถบัส รถบัสจะไม่ต้องรอในการจราจร ถนนที่มีเลนรถบัสจะกว้างขึ้น อาคารข้างถนนอาจต้องรื้อ"
+    },
+    {
+      "key": "cityadvisor.busadvice.corridor.noteShort",
+      "text": "บนเลนรถบัส รถบัสจะไม่ต้องรอในการจราจร"
     },
     {
       "key": "cityadvisor.busadvice.corridor.fix",
@@ -4893,6 +4925,102 @@
       "text": "ทำไมอาคารนี้ยังไม่ขยับขึ้นระดับ"
     },
     {
+      "key": "cityadvisor.lotCheck.title.grow",
+      "text": "ทำไมอาคารนี้ไม่ขยาย"
+    },
+    {
+      "key": "cityadvisor.lotCheck.zoneFloors",
+      "text": "จำนวนชั้นของโซน: อนุญาต {0} ต้องการ {1}"
+    },
+    {
+      "key": "cityadvisor.lotCheck.maxHeight",
+      "text": "อาคารนี้สูงสุดตามประเภทของมันแล้ว"
+    },
+    {
+      "key": "cityadvisor.business.productivity",
+      "text": "ผลิตภาพ: {0} จาก 100"
+    },
+    {
+      "key": "cityadvisor.business.note",
+      "text": "ไม่ได้หยุดการเติบโต แต่ช่วยลดภาษีที่ธุรกิจนี้จ่าย"
+    },
+    {
+      "key": "cityadvisor.business.brake",
+      "text": "อุปสรรคหลัก: {0} (−{1} คะแนน)"
+    },
+    {
+      "key": "cityadvisor.business.noWorkers",
+      "text": "ไม่มีแรงงาน ตรวจสอบเส้นทางจากที่พักมายังที่นี่"
+    },
+    {
+      "key": "cityadvisor.business.jobs",
+      "text": "ตำแหน่งงานว่าง"
+    },
+    {
+      "key": "cityadvisor.business.fix.jobs",
+      "text": "กำหนดโซนที่พักใกล้เคียงหรือปรับปรุงเส้นทางไปทำงาน"
+    },
+    {
+      "key": "cityadvisor.business.education",
+      "text": "การศึกษาของแรงงาน"
+    },
+    {
+      "key": "cityadvisor.business.fix.education",
+      "text": "เพิ่มโรงเรียนใกล้ที่พักของพวกเขา"
+    },
+    {
+      "key": "cityadvisor.business.quality",
+      "text": "คุณภาพชีวิตของแรงงาน"
+    },
+    {
+      "key": "cityadvisor.business.fix.quality",
+      "text": "ปรับปรุงสวน ความปลอดภัย และสุขภาพใกล้ที่พักของพวกเขา"
+    },
+    {
+      "key": "cityadvisor.business.taxes",
+      "text": "ภาษี"
+    },
+    {
+      "key": "cityadvisor.business.fix.taxes",
+      "text": "ลดภาษีของภาคนี้หากงบประมาณเอื้ออำนวย"
+    },
+    {
+      "key": "cityadvisor.business.environment",
+      "text": "สภาพแวดล้อม"
+    },
+    {
+      "key": "cityadvisor.business.fix.environment",
+      "text": "เพิ่มสวนและต้นไม้ใกล้เคียง"
+    },
+    {
+      "key": "cityadvisor.business.rent",
+      "text": "ค่าเช่า"
+    },
+    {
+      "key": "cityadvisor.business.security",
+      "text": "ความปลอดภัย"
+    },
+    {
+      "key": "cityadvisor.business.fix.security",
+      "text": "เพิ่มการดูแลของตำรวจที่นี่"
+    },
+    {
+      "key": "cityadvisor.business.delivery",
+      "text": "การขนส่งที่ใช้เวลานาน"
+    },
+    {
+      "key": "cityadvisor.business.fix.delivery",
+      "text": "ปรับปรุงถนนไปยังที่นี่"
+    },
+    {
+      "key": "cityadvisor.business.utilities",
+      "text": "ไฟฟ้า น้ำ หรือระบบระบายน้ำ"
+    },
+    {
+      "key": "cityadvisor.business.fix.utilities",
+      "text": "เพิ่มกำลังการผลิต"
+    },
+    {
       "key": "cityadvisor.lotCheck.access",
       "text": "ถนนและพื้นดินที่แห้ง"
     },
@@ -4999,10 +5127,6 @@
     {
       "key": "cityadvisor.lotCheck.fix.landDear",
       "text": "ที่ดินตรงนี้แพงเกินไปสำหรับ {0} อนุญาตประเภทที่สูงกว่า หรือเพิ่มจำนวนชั้นสูงสุด"
-    },
-    {
-      "key": "cityadvisor.lotCheck.noteBusiness",
-      "text": "สำหรับร้านค้า สำนักงาน และอุตสาหกรรม รายการนี้ครอบคลุมเฉพาะแปลงว่างเท่านั้น"
     },
     {
       "key": "cityadvisor.contract.lotCheck",

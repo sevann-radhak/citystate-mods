@@ -20,6 +20,12 @@ namespace CityAdvisor.src.Core.Robustness
         /// <summary>The investment rule of the taxes is the one of the base game (design 2.3). False: the tax advice shows no jobs or investment.</summary>
         public bool Investment { get; init; } = true;
 
+        /// <summary>The corridor's widening reader (1.7.0 B5.7) matches the game's box query. False: the card keeps the general note of 1.6.0.</summary>
+        public bool Widening { get; init; } = true;
+
+        /// <summary>The growth list of a business (1.7.0 C6) matches the game's functions. False: no list for businesses.</summary>
+        public bool Growth { get; init; } = true;
+
         /// <summary>The watched game methods that other mods patch (design 2.2). Empty when none.</summary>
         public IReadOnlyList<PatchHit> Patches { get; init; } = new PatchHit[0];
 
@@ -46,6 +52,8 @@ namespace CityAdvisor.src.Core.Robustness
                 Classes = Classes && found.Classes,
                 LotCheck = LotCheck && found.LotCheck,
                 Investment = Investment && found.Investment,
+                Widening = Widening && found.Widening,
+                Growth = Growth && found.Growth,
             };
         }
 

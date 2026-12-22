@@ -19,14 +19,20 @@ namespace CityAdvisor.src.Core.Zoning
         public IReadOnlyList<LotListLine> Lines;
         public string Advice;       // Null: the first line not met has no action of its own (the brake of the card)
         public string Note;         // Null: no note
+        public string Productivity; // 1.7.0 C3: a built business: the productivity block under the list. Null: none
     }
 
     /// <summary>Turns a <see cref="LotCheckResult"/> into the lines and the action of the card (design 4.2, 4.4, 4.9.4, 4.9.5). Pure.</summary>
     public static class LotCheckText
     {
-        /// <summary>Null when the lot has no list. business: the lot is a shop, office or industry lot (the note of the empty lots).</summary>
-        public static LotListView Build(LotCheckResult result, TextFormatter text, bool business = false)
+        /// <summary>Null when the lot has no list. The note is only the one of a business at its tallest height (1.7.0 C4).</summary>
+        public static LotListView Build(LotCheckResult result, TextFormatter text)
         {
+            if (result != null && result.MaxHeight)
+            {
+                // 1.7.0 C2: a business at the tallest height of its sector has no list. The card says why.
+                return new LotListView { Title = text.Get(LotCheckKeys.TitleGrow), Lines = new List<LotListLine>(), Advice = null, Note = text.Get(LotCheckKeys.MaxHeight) };
+            }
             if (result == null || !result.HasList)
             {
                 return null;
@@ -47,10 +53,10 @@ namespace CityAdvisor.src.Core.Zoning
 
             return new LotListView
             {
-                Title = text.Get(result.Empty ? LotCheckKeys.TitleEmpty : LotCheckKeys.TitleUp),
+                Title = text.Get(result.Empty ? LotCheckKeys.TitleEmpty : result.Growth ? LotCheckKeys.TitleGrow : LotCheckKeys.TitleUp),
                 Lines = lines,
                 Advice = first < 0 ? text.Get(LotCheckKeys.Ok) : advice,
-                Note = result.Empty && business ? text.Get(LotCheckKeys.NoteBusiness) : null,
+                Note = null,
             };
         }
 
@@ -72,6 +78,8 @@ namespace CityAdvisor.src.Core.Zoning
                     return text.Get(LotCheckKeys.Utilities);
                 case LotCheckStep.Wait:
                     return row.Met ? text.Get(LotCheckKeys.WaitOk) : text.Get(LotCheckKeys.Wait, (int)(row.Needed - row.Now));
+                case LotCheckStep.ZoneFloors:
+                    return text.Get(LotCheckKeys.ZoneFloors, (int)row.Now, (int)row.Needed);
                 case LotCheckStep.Wealth:
                     return text.Get(LotCheckKeys.Wealth, Rounding.Whole((float)row.Now), Rounding.Whole((float)row.Needed));
                 case LotCheckStep.ClassAllowed:
@@ -102,6 +110,8 @@ namespace CityAdvisor.src.Core.Zoning
                     return text.Get(LotCheckKeys.FixUtilities, UtilityNames(row.Missing, text));
                 case LotCheckStep.Wait:
                     return text.Get(LotCheckKeys.FixWait);
+                case LotCheckStep.ZoneFloors:
+                    return text.Get(LotCheckKeys.FixFloors);
                 case LotCheckStep.Wealth:
                     return null;   // The brake of the card says it
                 case LotCheckStep.ClassAllowed:

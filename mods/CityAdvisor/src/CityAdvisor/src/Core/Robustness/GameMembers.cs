@@ -61,6 +61,42 @@ namespace CityAdvisor.src.Core.Robustness
             Fields("Estate", "demand", "population"),
             Properties("World", "cityWarmingUp"));
 
+        /// <summary>What the growth list of a business reads (1.7.0 C6). Read only: the game's own functions, no copies.</summary>
+        public static readonly IReadOnlyList<GameMember> Growth = Of(
+            Methods("Economy", "GetLotDensityPotential", "LandValueIsTooLow", "FloorsToBuild", "LandValueNeeded"),
+            Methods("EstateUtils", "NextFloors", "ResidentPerBlock", "ZoningFloors"),
+            Methods("LotBuilding", "CountInhabitedBlocks"),
+            Fields("EstateData", "maxFloorRealAllowed"),
+            Fields("LotManager", "estateData"),
+            Fields("Estate", "demand"),
+            Fields("LotRealtime", "landValue"),
+            Fields("LotData", "floorsReal", "builtMonth", "zoningMaxFloors"),
+            Methods("LotData", "Occupants"),
+            // 1.7.0 C3: the productivity line reads the game's own numbers (Game/BusinessReader)
+            Fields("LotRealtime", "workforceEducation", "workforceWageAffordability", "workforceQoL", "cost", "tax", "environment",
+                "propertyRent", "security", "deliverySeconds", "utilityMultiplier", "laborSupply", "workforce"),
+            Fields("LotData", "workers", "jobs", "productivity"));
+
+        /// <summary>What WideningReader reads (1.7.0 B5.7). Read only: the game's box query and the street's own fields.</summary>
+        public static readonly IReadOnlyList<GameMember> Widening = Of(
+            Fields("RoadTool", "_", "blockCheckLength", "blockCheckInset"),
+            Fields("Raycaster", "_", "roadsOnly", "buildingsOnly", "sidewalksOnly", "propsOnly"),
+            Fields("Assets", "_"),
+            Fields("RoadMesh", "sidewalkType"),
+            Properties("RoadMesh", "OneWay"),
+            Fields("RoadData", "halfSize", "tunnelSpan"),
+            Methods("RoadData", "RoadMesh"),
+            Fields("SplineComputer", "roadData"),
+            Properties("SplineComputer", "pointCount"),
+            Fields("RoadManager", "allRoads"),
+            Fields("TrafficNetwork", "linksVersion"),
+            Fields("LotUnit", "data"),
+            Properties("LotUnit", "rci"),
+            Fields("LotData", "lotIndex", "state"),
+            Methods("Raycaster", "PickOwner"),
+            Methods("Assets", "RoadMeshes"),
+            Methods("Utils", "CalculateBezierLength2DGeminiSample", "SplineToBezierPoints", "GetPositionAlongBezierCurve"));
+
         /// <summary>The members the game does not have with that kind, as text for the log. Empty: all are there.</summary>
         public static IReadOnlyList<string> Missing(IEnumerable<GameMember> members, Func<string, Type> typeOf)
         {

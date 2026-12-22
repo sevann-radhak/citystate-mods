@@ -1237,8 +1237,40 @@
       "text": "Линия {0}: с {1}% до {2}%"
     },
     {
+      "key": "cityadvisor.busadvice.widen.services",
+      "text": "Городские службы, которые будут снесены при расширении улиц: {0}."
+    },
+    {
+      "key": "cityadvisor.busadvice.widen.more",
+      "text": "{0} и ещё {1}"
+    },
+    {
+      "key": "cityadvisor.busadvice.widen.others",
+      "text": "Жилые дома или предприятия, которые будут снесены при расширении улиц: {0}."
+    },
+    {
+      "key": "cityadvisor.busadvice.widen.none",
+      "text": "Ни одно здание не мешает расширению улиц."
+    },
+    {
+      "key": "cityadvisor.busadvice.widen.sameWidth",
+      "text": "Эти улицы не расширяются: ни одно здание не мешает."
+    },
+    {
+      "key": "cityadvisor.busadvice.widen.unknown",
+      "text": "Улицы, которые не удалось проверить: {0}."
+    },
+    {
+      "key": "cityadvisor.busadvice.widen.tip",
+      "text": "Сначала переместите службу или начните с другой улицы."
+    },
+    {
       "key": "cityadvisor.busadvice.corridor.note",
       "text": "На полосе для автобусов автобусы никогда не стоят в пробке. Улица с полосой для автобусов шире: дома рядом могут понадобиться снести."
+    },
+    {
+      "key": "cityadvisor.busadvice.corridor.noteShort",
+      "text": "На полосе для автобусов автобусы никогда не стоят в пробке."
     },
     {
       "key": "cityadvisor.busadvice.corridor.fix",
@@ -4893,6 +4925,102 @@
       "text": "Почему это здание не повышается"
     },
     {
+      "key": "cityadvisor.lotCheck.title.grow",
+      "text": "Почему это здание не растёт"
+    },
+    {
+      "key": "cityadvisor.lotCheck.zoneFloors",
+      "text": "Этажи зоны: {0} разрешено, {1} нужно"
+    },
+    {
+      "key": "cityadvisor.lotCheck.maxHeight",
+      "text": "Это здание имеет максимальную высоту своего типа."
+    },
+    {
+      "key": "cityadvisor.business.productivity",
+      "text": "Производительность: {0} из 100"
+    },
+    {
+      "key": "cityadvisor.business.note",
+      "text": "Это не останавливает рост. Снижает налоги, которые платит это предприятие."
+    },
+    {
+      "key": "cityadvisor.business.brake",
+      "text": "Главное препятствие: {0} (−{1} очк.)"
+    },
+    {
+      "key": "cityadvisor.business.noWorkers",
+      "text": "Нет работников. Проверьте маршрут от жилья до этого места."
+    },
+    {
+      "key": "cityadvisor.business.jobs",
+      "text": "пустые рабочие места"
+    },
+    {
+      "key": "cityadvisor.business.fix.jobs",
+      "text": "Зонируйте жильё рядом или улучшите дорогу до работы."
+    },
+    {
+      "key": "cityadvisor.business.education",
+      "text": "образование работников"
+    },
+    {
+      "key": "cityadvisor.business.fix.education",
+      "text": "Добавьте школы рядом с их домами."
+    },
+    {
+      "key": "cityadvisor.business.quality",
+      "text": "качество жизни работников"
+    },
+    {
+      "key": "cityadvisor.business.fix.quality",
+      "text": "Улучшите парки, безопасность и здравоохранение рядом с их домами."
+    },
+    {
+      "key": "cityadvisor.business.taxes",
+      "text": "налоги"
+    },
+    {
+      "key": "cityadvisor.business.fix.taxes",
+      "text": "Снизьте налог для этого сектора, если позволяет бюджет."
+    },
+    {
+      "key": "cityadvisor.business.environment",
+      "text": "окружение"
+    },
+    {
+      "key": "cityadvisor.business.fix.environment",
+      "text": "Добавьте парки и деревья рядом."
+    },
+    {
+      "key": "cityadvisor.business.rent",
+      "text": "аренда"
+    },
+    {
+      "key": "cityadvisor.business.security",
+      "text": "безопасность"
+    },
+    {
+      "key": "cityadvisor.business.fix.security",
+      "text": "Добавьте здесь полицейское патрулирование."
+    },
+    {
+      "key": "cityadvisor.business.delivery",
+      "text": "долгие доставки"
+    },
+    {
+      "key": "cityadvisor.business.fix.delivery",
+      "text": "Улучшите дороги до этого места."
+    },
+    {
+      "key": "cityadvisor.business.utilities",
+      "text": "электричество, вода или канализация"
+    },
+    {
+      "key": "cityadvisor.business.fix.utilities",
+      "text": "Добавьте мощности."
+    },
+    {
       "key": "cityadvisor.lotCheck.access",
       "text": "Улица и сухая земля"
     },
@@ -4999,10 +5127,6 @@
     {
       "key": "cityadvisor.lotCheck.fix.landDear",
       "text": "Земля здесь слишком дорогая для {0}. Разрешите более высокий класс или увеличьте максимум этажей."
-    },
-    {
-      "key": "cityadvisor.lotCheck.noteBusiness",
-      "text": "Для магазинов, офисов и промышленности этот список относится только к пустым участкам."
     },
     {
       "key": "cityadvisor.contract.lotCheck",

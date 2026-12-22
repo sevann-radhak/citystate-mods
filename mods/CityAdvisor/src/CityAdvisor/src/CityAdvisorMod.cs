@@ -191,6 +191,13 @@ namespace CityAdvisor.src
         private readonly LaneGraphReader laneGraphReader = new();   // 1.5.0 P5: the game's lane graph, copied now and then
         private readonly CityAdvisor.src.Core.Transit.TransitFallback transitFallback = new();   // 1.7.0 A2
         private readonly CityAdvisor.src.Core.Robustness.LogLimiter transitLog = new();          // 1.7.0 A2
+        private readonly CityAdvisor.src.Game.Transit.WideningReader wideningReader = new();     // 1.7.0 B5.5: the corridor's buildings in the way
+        private readonly System.Diagnostics.Stopwatch widenClock = new();
+        private int widenRoads, widenFrames;
+        private double widenMaxMs;
+        private string widenLine = string.Empty;   // 1.7.0 B6: the line of the card and the pins of the last read that ended
+        private readonly List<(Vector3 At, Category? Category, int NativeType)> widenPins = new();
+        private bool widenDrawn;                   // False until the first result of this focus is drawn
         private bool transitUnreadNow;                                                            // 1.7.0 A2: the last transit read had a failed line
         private System.Threading.Tasks.Task<AnalysisOutput> pending;   // The analysis on the worker; one at a time
         private PendingScan pendingScan;
@@ -847,6 +854,7 @@ namespace CityAdvisor.src
             {
                 toolButton.gameObject.SetActive(!busy);
             }
+            TickWidening();   // 1.7.0 B5.5: one step a frame while the corridor card is the focus
             // 1.7.0 A4 step 1: the canvases are logged once per city, with diagnostics on, when the map has had time to build them.
             if (cityReady && !canvasesLogged && settings != null && settings.diagnostics && Time.realtimeSinceStartup - cityReadyAt > 10f)
             {
@@ -1096,6 +1104,8 @@ namespace CityAdvisor.src
             memory.Reset();
             redrawAfterApply = false;
             forceFull = true;
+            wideningReader.Cancel();   // 1.7.0 B5.5
+            widenDrawn = false;
             busResult = null;
             busLots = Array.Empty<LotPoint>();
             roadReader.Invalidate();
@@ -1389,6 +1399,7 @@ namespace CityAdvisor.src
                     + "%); old roads " + string.Join("+", s.OldRoads) + ", new roads " + string.Join("+", s.NewRoads));
             }
             busLots = read.Points;
+            StartWidening();   // 1.7.0 B5.5: the streets of the focused card may have changed with this scan
             map.FleetLevel = report.FleetLevel;   // A depot's marker colour follows the bus fleet of the city
             DiagExpenses(read.City);
             transitLines = read.TransitLines;
@@ -2214,6 +2225,7 @@ namespace CityAdvisor.src
             focusAll = false;
             focusId = chosen.Id;
             StartFocusKeep(chosen);
+            StartWidening();   // 1.7.0 B5.5
             Redraw();
         }
 
@@ -3081,6 +3093,7 @@ namespace CityAdvisor.src
         // 1.6.0 §4.9.6: three self-checks of the lot list, each with its own count of contradictions in a row (3 hide the list).
         private int lotQueueContradictions;
         private int lotRuleContradictions;
+        private int lotBrakeContradictions;   // 1.7.0 C3: the self-check of the productivity brake of a business
         private int lotWorkContradictions;
         private LotCheckResult lotPrevList;   // The list of the lot read last
         private int lotPrevLot = -1;
@@ -3229,7 +3242,7 @@ namespace CityAdvisor.src
             LotListView view;
             try
             {
-                LotCheckResult result = LotCheckReader.Read(lu, out bool? ruleAgrees);
+                LotCheckResult result = LotCheckReader.Read(lu, out bool? ruleAgrees, contract.Growth);
 
                 // Rule check: the count of the list against the game's CanLotUpgradeTo.
                 lotRuleContradictions = LotCheckGuard.Next(lotRuleContradictions, ruleAgrees);
@@ -3259,7 +3272,20 @@ namespace CityAdvisor.src
                 lotPrevState = now;
                 lotPrevEstate = lu.estate;
 
-                view = LotCheckText.Build(result, formatter, lu.rci != RCI.R);
+                view = LotCheckText.Build(result, formatter);
+                if (view != null && result.Growth && contract.Growth)
+                {
+                    // 1.7.0 C3: the productivity block. The self-check hides its brake after 3 disagreements in a row.
+                    CityAdvisor.src.Core.Outcomes.BusinessFacts facts = BusinessReader.Read(lu);
+                    if (facts != null)
+                    {
+                        // With no workers or no jobs the game does not update the workforce: that reading does not count.
+                        bool? agrees = facts.Workers >= 1 && facts.Jobs >= 1
+                            ? CityAdvisor.src.Core.Outcomes.BusinessProductivity.SelfCheckAgrees(facts) : (bool?)null;
+                        lotBrakeContradictions = LotCheckGuard.Next(lotBrakeContradictions, agrees);
+                        view.Productivity = CityAdvisor.src.Core.Outcomes.BusinessTexts.Block(facts, formatter, !LotCheckGuard.Hidden(lotBrakeContradictions));
+                    }
+                }
             }
             catch (Exception e)
             {
@@ -4340,6 +4366,7 @@ namespace CityAdvisor.src
             {
                 int hash = 17;
                 hash = (hash * 31) + (trafficSettling ? 1 : 0);                          // 1.6.0 §1.9.3: the notices of the list
+                hash = (hash * 31) + (WideningShown ? widenLine.GetHashCode() : 0);      // 1.7.0 B6.2
                 hash = (hash * 31) + (report.Overview?.WarmingUp == true ? 1 : 0);
                 IReadOnlyList<BuildingReport> buildings = report.Buildings;
                 for (int i = 0; i < buildings.Count; i++)
@@ -4660,6 +4687,141 @@ namespace CityAdvisor.src
             focusBusLaneStart = BusLaneMetresOf(card.LineId);
         }
 
+        /// <summary>1.7.0 B5.5: the corridor card's focus is the only one whose streets are read for the buildings in the way.</summary>
+        private bool WideningWanted => cityReady && contract.Widening && focusOnly && !focusAll && focusId == CityAdvisor.src.Core.Transit.TransitAdvisor.CorridorCardId;
+
+        /// <summary>1.7.0 B5.5: starts the read of the focused card's streets. No streets: the read stops.</summary>
+        private void StartWidening()
+        {
+            if (!WideningWanted)
+            {
+                return;
+            }
+
+            List<int> roads = FocusRoads(focusId)?.Select(r => r.RoadIndex).Distinct().ToList();
+            if (roads == null || roads.Count == 0)
+            {
+                wideningReader.Cancel();
+                widenDrawn = false;
+                return;
+            }
+
+            Dictionary<int, int> categories = report.Buildings
+                .GroupBy(b => b.Snapshot.LotIndex)
+                .ToDictionary(g => g.Key, g => (int)g.First().Snapshot.Category);
+            widenRoads = roads.Count;
+            widenFrames = 0;
+            widenMaxMs = 0;
+            wideningReader.Start(roads, id => categories.TryGetValue(id, out int c) ? c : -1);
+        }
+
+        /// <summary>1.7.0 B5.5: one step of the read a frame, while the corridor card is the focus. Its result is logged and drawn when it ends.</summary>
+        private void TickWidening()
+        {
+            if (!WideningWanted)
+            {
+                if (wideningReader.Running || wideningReader.Result != null)
+                {
+                    wideningReader.Cancel();
+                }
+                widenDrawn = false;
+                return;
+            }
+
+            if (busy || loadingNow || !wideningReader.Running)
+            {
+                return;
+            }
+
+            widenClock.Restart();
+            bool ended = wideningReader.Step();
+            widenFrames++;
+            widenMaxMs = Math.Max(widenMaxMs, widenClock.Elapsed.TotalMilliseconds);
+            if (ended)
+            {
+                LogWidening();
+                if (ReadWideningResult() || !widenDrawn)
+                {
+                    // T2: the first result of the focus answers the player's click: at once. A later one is a refresh after a scan:
+                    // it waits while the mouse is on the panel. The same result draws nothing.
+                    bool first = !widenDrawn;
+                    widenDrawn = true;
+                    Redraw(fromScan: !first);
+                }
+            }
+        }
+
+        /// <summary>
+        /// 1.7.0 B6: the line and the pins of the result, from the report and the lots. True when one of them changed. It runs when a
+        /// read ends and when the language changes; the card and the map only show what it left.
+        /// </summary>
+        private bool ReadWideningResult()
+        {
+            CityAdvisor.src.Core.Transit.WideningResult r = wideningReader.Result;
+            var names = new List<string>();
+            var pins = new List<(Vector3 At, Category? Category, int NativeType)>();
+            if (r != null)
+            {
+                foreach (CityAdvisor.src.Core.Transit.WideningBuilding s in r.Services)
+                {
+                    BuildingReport known = report.Buildings.FirstOrDefault(b => b.Snapshot.LotIndex == s.Id);
+                    LotUnit lot = GameServices.LotAt(s.Id);
+                    string type = known != null || lot == null ? null : GameReader.TypeNameOf(lot);
+                    names.Add(known != null ? texts.BuildingName(known) : string.IsNullOrEmpty(type) ? formatter.Get(TextKeys.BuildingParkFallback) : type);
+                    if (lot != null)
+                    {
+                        Vector3 at = lot.data.center;
+                        pins.Add((new Vector3(at.x, at.y + 8f, at.z), s.Category >= 0 ? (Category?)s.Category : null, (int)lot.serviceType));
+                    }
+                }
+            }
+
+            string line = CityAdvisor.src.Core.Transit.WideningText.Line(r, names, key => formatter.Get(key));
+            bool changed = line != widenLine || !pins.SequenceEqual(widenPins);
+            widenLine = line;
+            widenPins.Clear();
+            widenPins.AddRange(pins);
+            return changed;
+        }
+
+        /// <summary>1.7.0 B6: the corridor card is the focus and its streets were read at least once.</summary>
+        private bool WideningShown => WideningWanted && wideningReader.Result != null && widenDrawn;
+
+        string IPanelHost.WideningLine(string cardId)
+        {
+            return WideningShown && cardId == CityAdvisor.src.Core.Transit.TransitAdvisor.CorridorCardId ? widenLine : string.Empty;
+        }
+
+        string IPanelHost.WideningNote(string cardId)
+        {
+            return WideningShown && cardId == CityAdvisor.src.Core.Transit.TransitAdvisor.CorridorCardId
+                && CityAdvisor.src.Core.Transit.WideningText.ReplacesWarning(wideningReader.Result)
+                ? formatter.Get(CityAdvisor.src.Core.Transit.BusAdviceKeys.CorridorNoteShort)
+                : null;
+        }
+
+        /// <summary>1.7.0 B5.6: the first error goes to the log (LogLimiter); with diagnostics, one line per read.</summary>
+        private void LogWidening()
+        {
+            CityAdvisor.src.Core.Transit.WideningResult r = wideningReader.Result;
+            if (r == null)
+            {
+                return;
+            }
+
+            if (wideningReader.FirstError != null && transitLog.Allow("widening", Time.unscaledTime, out int skipped))
+            {
+                LogError("Widening: " + wideningReader.FirstError + (skipped > 0 ? " (" + skipped + " more not written)" : string.Empty));
+            }
+
+            if (settings != null && settings.diagnostics)
+            {
+                Diag("Widening: " + widenRoads + " roads, " + r.Services.Count + " services, " + r.Others + " others, "
+                    + wideningReader.EmptyLots + " empty lots, " + r.Unknown + " unknown, " + widenFrames + " frames, max "
+                    + widenMaxMs.ToString("F2") + " ms");
+            }
+        }
+
         private void ClearFocusKeep()
         {
             focusKept = null;
@@ -4678,6 +4840,7 @@ namespace CityAdvisor.src
         /// </summary>
         private void RedrawFocus(ViewFilter view)
         {
+            map.SetWayPins(WideningShown ? widenPins : null);   // 1.7.0 B6.1: ClearFocus takes them away too
             if (focusAll)
             {
                 IReadOnlyList<Advice> cards = FocusPlaces.Cards(advice);
@@ -4928,6 +5091,11 @@ namespace CityAdvisor.src
             if (arrows.HasValue)
             {
                 insight.Arrows = arrows.Value;
+            }
+
+            if (wideningReader.Result != null)
+            {
+                _ = ReadWideningResult();   // 1.7.0 B6.2: the same result in the new language
             }
 
             // Diagnostic for the language bug: one line per apply, so the log shows which source was used.

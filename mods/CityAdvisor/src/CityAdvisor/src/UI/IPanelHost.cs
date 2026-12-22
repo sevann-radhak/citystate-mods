@@ -54,6 +54,12 @@ namespace CityAdvisor.src.UI
         /// <summary>1.6.0 §1.4: the notice of a focus that closed (the line is done, or the advice is no longer needed). Null when none.</summary>
         string FocusNotice { get; }
 
+        /// <summary>1.7.0 B6.2: what is in the way of the wider streets of this card. Empty when the card has no such line (or not yet).</summary>
+        string WideningLine(string cardId);
+
+        /// <summary>1.7.0 B6.3: the note of the card that goes with that line. Null: the card keeps its own note.</summary>
+        string WideningNote(string cardId);
+
         /// <summary>The homes of all the city alerts, one colour per alert; a second call goes back to the normal map.</summary>
         void FocusAllAlerts();
 

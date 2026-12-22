@@ -58,6 +58,16 @@ namespace CityAdvisor.src.Core.Transit
 
         // The note of the card. No placeholders
         public const string CorridorNote = P + "corridor.note";
+        public const string CorridorNoteShort = P + "corridor.noteShort";   // 1.7.0 B6.3: when the card says what is in the way
+
+        // 1.7.0 B3: the line under the card's fix when a bus-lane street would widen. {0} services (3 at most), {1} more, {2} others
+        public const string WidenServices = P + "widen.services";
+        public const string WidenMore = P + "widen.more";
+        public const string WidenOthers = P + "widen.others";
+        public const string WidenNone = P + "widen.none";
+        public const string WidenSameWidth = P + "widen.sameWidth";
+        public const string WidenUnknown = P + "widen.unknown";
+        public const string WidenTip = P + "widen.tip";
 
         // The fix of the card. No placeholders
         public const string CorridorFix = P + "corridor.fix";
@@ -152,7 +162,8 @@ namespace CityAdvisor.src.Core.Transit
             RidersTitle, RidersCause, RidersFix, BothEnds, DepotFirst,
             SlowTitle, SlowCause, SlowNote, SlowLossNote, SlowFix, SlowLossNoteNoLane, SlowFixHasLane,
             FrozenTitle, FrozenCause, FrozenNote, FrozenFix,
-            CorridorTitle, CorridorCause, CorridorItem, CorridorNote, CorridorFix,
+            CorridorTitle, CorridorCause, CorridorItem, CorridorNote, CorridorNoteShort, CorridorFix,
+            WidenServices, WidenMore, WidenOthers, WidenNone, WidenSameWidth, WidenUnknown, WidenTip,
             MissedTitle, MissedCauseExit, MissedCauseEntry, MissedCauseOldRoute, MissedFixExit, MissedFixEntry, MissedFixOldRoute,
             MissedNote, MissedMore, MissedLeftTurn, MissedDone,
             DetourTitle, DetourCause, DetourNote, DetourFix,

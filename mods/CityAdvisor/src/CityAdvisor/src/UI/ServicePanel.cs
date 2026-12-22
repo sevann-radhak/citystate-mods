@@ -852,6 +852,20 @@ namespace CityAdvisor.src.UI
             return (t.Value, l.Value, d.Value);
         }
 
+        /// <summary>1.7.0 B6.2: the fix of a card, with the line about the wider streets under it when there is one.</summary>
+        private string FixOf(Advice advice)
+        {
+            string line = host.WideningLine(advice.Id);
+            string fix = host.AdviceTexts.Fix(advice);
+            return string.IsNullOrEmpty(line) ? fix : fix + "\n" + line;
+        }
+
+        /// <summary>1.7.0 B6.3: the note of a card. The general warning goes away when the line says what is in the way.</summary>
+        private string NoteOf(Advice advice)
+        {
+            return host.WideningNote(advice.Id) ?? host.AdviceTexts.Note(advice);
+        }
+
         /// <summary>The texts of a card, its level and its open parts: what the card (and its building rows) would show.</summary>
         private void AddCardSignature(ref Fnv h, Advice a, ProblemTexts texts)
         {
@@ -859,9 +873,9 @@ namespace CityAdvisor.src.UI
             h.Add((int)a.Severity);
             h.Add(host.AdviceTexts.Title(a));
             h.Add(host.AdviceTexts.Cause(a));
-            h.Add(host.AdviceTexts.Note(a));
+            h.Add(NoteOf(a));
             h.Add(host.AdviceTexts.Consequence(a));
-            h.Add(host.AdviceTexts.Fix(a));
+            h.Add(FixOf(a));
             h.Add(host.AdviceTexts.Money(a));
             h.Add(a.Places.Count);
             h.Add(a.Plan != null);
@@ -1674,10 +1688,10 @@ namespace CityAdvisor.src.UI
                 title += "  " + Green("<size=80%>" + host.Text.Get(TextKeys.CityStarHelps) + "</size>");
             }
             string cause = host.AdviceTexts.Cause(advice);
-            string note = host.AdviceTexts.Note(advice);
+            string note = NoteOf(advice);
             string consequence = host.AdviceTexts.Consequence(advice);
             string consequenceLine = consequence.Length > 0 ? Amber(host.Text.Get(TextKeys.DetailConsequence)) + " " + consequence : string.Empty;
-            string fix = Green("<b>" + host.Text.Get(TextKeys.DetailSolution) + "</b>") + " " + host.AdviceTexts.Fix(advice);
+            string fix = Green("<b>" + host.Text.Get(TextKeys.DetailSolution) + "</b>") + " " + FixOf(advice);
             string money = host.AdviceTexts.Money(advice);
             Color moneyInk = advice.Spend == null || advice.Spend.Risk == MoneyRisk.Fine ? Palette.InkMuted
                 : advice.Spend.Risk == MoneyRisk.Strain ? Palette.InkAmber : Palette.InkRed;
@@ -2136,7 +2150,7 @@ namespace CityAdvisor.src.UI
             float top = 68f;
             const float textGap = 6f;
             string cause = host.AdviceTexts.Cause(advice) ?? string.Empty;
-            string fix = Green("<b>" + host.Text.Get(TextKeys.DetailSolution) + "</b>") + " " + host.AdviceTexts.Fix(advice);
+            string fix = Green("<b>" + host.Text.Get(TextKeys.DetailSolution) + "</b>") + " " + FixOf(advice);
             string consequence = host.AdviceTexts.Consequence(advice);
             string consequenceLine = consequence.Length > 0 ? Amber("<b>" + host.Text.Get(TextKeys.DetailConsequence) + "</b>") + " " + consequence : string.Empty;
             float line = Measure("Ag", width, DetailTextSize);

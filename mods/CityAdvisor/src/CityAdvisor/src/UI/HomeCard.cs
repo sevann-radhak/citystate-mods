@@ -361,6 +361,12 @@ namespace CityAdvisor.src.UI
                 _ = ServicePanel.Box(root, Pad + 4f, y + 10f, 20f, 20f, mark, null, UiSprites.Disc);
                 y += Wrapped(line.Text, Pad + 40f, y, Inner - 40f, 28, ink) + 6f;
             }
+            if (list.Productivity != null)
+            {
+                // 1.7.0 C3: the productivity of a business, under its list
+                y += BlockGap;
+                y += Wrapped(list.Productivity, Pad, y, Inner, 28, Palette.Ink) + BlockGap;
+            }
             if (list.Advice != null)
             {
                 y += BlockGap;
@@ -381,7 +387,7 @@ namespace CityAdvisor.src.UI
                 return string.Empty;
             }
             return list.Title + "\n" + string.Join("\n", list.Lines.Select(l => (l.Met ? "1" : "0") + (l.Gray ? "g" : "") + l.Text))
-                + "\n" + list.Advice + "\n" + list.Note;
+                + "\n" + list.Productivity + "\n" + list.Advice + "\n" + list.Note;
         }
 
         /// <summary>A filled chip with its word. Returns its width (at most <paramref name="max"/>).</summary>

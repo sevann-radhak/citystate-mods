@@ -330,6 +330,20 @@ namespace CityAdvisor.ContractTests
             });
         }
 
+        /// <summary>1.7.0 C6: what the growth list of a business reads (the game's own functions).</summary>
+        [Fact]
+        public void GrowthMembersExistInTheGame()
+        {
+            WithGame(_ => NeedAll(GameMembers.Growth));
+        }
+
+        /// <summary>1.7.0 B5.7: what the mod reads to find the buildings in the way of a wider street.</summary>
+        [Fact]
+        public void WideningMembersExistInTheGame()
+        {
+            WithGame(_ => NeedAll(GameMembers.Widening));
+        }
+
         /// <summary>Design 4.9 (P3): the numbers of the build rules that the list takes as they are.</summary>
         [Fact]
         public void TheNumbersOfTheBuildRulesAreTheOnesOfTheList()

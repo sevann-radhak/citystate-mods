@@ -1237,8 +1237,40 @@
       "text": "路線 {0}: {1}% → {2}%"
     },
     {
+      "key": "cityadvisor.busadvice.widen.services",
+      "text": "道路の拡幅で取り壊される公共サービス: {0}。"
+    },
+    {
+      "key": "cityadvisor.busadvice.widen.more",
+      "text": "{0} ほか {1} 件"
+    },
+    {
+      "key": "cityadvisor.busadvice.widen.others",
+      "text": "道路の拡幅で取り壊される住宅や店舗: {0} 件。"
+    },
+    {
+      "key": "cityadvisor.busadvice.widen.none",
+      "text": "道路の拡幅の妨げになる建物はありません。"
+    },
+    {
+      "key": "cityadvisor.busadvice.widen.sameWidth",
+      "text": "これらの道路は広がりません。妨げになる建物はありません。"
+    },
+    {
+      "key": "cityadvisor.busadvice.widen.unknown",
+      "text": "確認できなかった道路: {0} 本。"
+    },
+    {
+      "key": "cityadvisor.busadvice.widen.tip",
+      "text": "先にサービスを移動するか、別の道路から始めてください。"
+    },
+    {
       "key": "cityadvisor.busadvice.corridor.note",
       "text": "バス専用レーンではバスが渋滞に巻き込まれることはありません。バス専用レーンのある道路は広くなるため、沿道の建物の撤去が必要になる場合があります。"
+    },
+    {
+      "key": "cityadvisor.busadvice.corridor.noteShort",
+      "text": "バス専用レーンではバスが渋滞に巻き込まれることはありません。"
     },
     {
       "key": "cityadvisor.busadvice.corridor.fix",
@@ -4893,6 +4925,102 @@
       "text": "この建物が上の階層に上がらない理由"
     },
     {
+      "key": "cityadvisor.lotCheck.title.grow",
+      "text": "この建物が成長しない理由"
+    },
+    {
+      "key": "cityadvisor.lotCheck.zoneFloors",
+      "text": "ゾーンの階数: 許可 {0}、必要 {1}"
+    },
+    {
+      "key": "cityadvisor.lotCheck.maxHeight",
+      "text": "この建物は同じ種類で許される最大の高さです。"
+    },
+    {
+      "key": "cityadvisor.business.productivity",
+      "text": "生産性: 100 中 {0}"
+    },
+    {
+      "key": "cityadvisor.business.note",
+      "text": "成長は止まりません。この事業が払う税金を下げます。"
+    },
+    {
+      "key": "cityadvisor.business.brake",
+      "text": "主な阻害要因: {0}（−{1} 点）"
+    },
+    {
+      "key": "cityadvisor.business.noWorkers",
+      "text": "働き手がいません。住宅からここまでの経路を確認してください。"
+    },
+    {
+      "key": "cityadvisor.business.jobs",
+      "text": "空きの仕事"
+    },
+    {
+      "key": "cityadvisor.business.fix.jobs",
+      "text": "近くに住宅を指定するか、通勤経路を改善してください。"
+    },
+    {
+      "key": "cityadvisor.business.education",
+      "text": "働き手の教育"
+    },
+    {
+      "key": "cityadvisor.business.fix.education",
+      "text": "住宅の近くに学校を増やしてください。"
+    },
+    {
+      "key": "cityadvisor.business.quality",
+      "text": "働き手の生活の質"
+    },
+    {
+      "key": "cityadvisor.business.fix.quality",
+      "text": "住宅の近くの公園、治安、医療を改善してください。"
+    },
+    {
+      "key": "cityadvisor.business.taxes",
+      "text": "税金"
+    },
+    {
+      "key": "cityadvisor.business.fix.taxes",
+      "text": "予算が許すなら、この業種の税率を下げてください。"
+    },
+    {
+      "key": "cityadvisor.business.environment",
+      "text": "周辺環境"
+    },
+    {
+      "key": "cityadvisor.business.fix.environment",
+      "text": "近くに公園や木を増やしてください。"
+    },
+    {
+      "key": "cityadvisor.business.rent",
+      "text": "家賃"
+    },
+    {
+      "key": "cityadvisor.business.security",
+      "text": "治安"
+    },
+    {
+      "key": "cityadvisor.business.fix.security",
+      "text": "ここに警察の巡回範囲を加えてください。"
+    },
+    {
+      "key": "cityadvisor.business.delivery",
+      "text": "長い配送時間"
+    },
+    {
+      "key": "cityadvisor.business.fix.delivery",
+      "text": "ここまでの道路を改善してください。"
+    },
+    {
+      "key": "cityadvisor.business.utilities",
+      "text": "電力、水道、下水"
+    },
+    {
+      "key": "cityadvisor.business.fix.utilities",
+      "text": "容量を増やしてください。"
+    },
+    {
       "key": "cityadvisor.lotCheck.access",
       "text": "道路と乾いた土地"
     },
@@ -4999,10 +5127,6 @@
     {
       "key": "cityadvisor.lotCheck.fix.landDear",
       "text": "ここの土地は{0}には高すぎます。より高いクラスを許可するか、最大階数を上げてください。"
-    },
-    {
-      "key": "cityadvisor.lotCheck.noteBusiness",
-      "text": "店舗、オフィス、工業では、このリストは空き区画のみが対象です。"
     },
     {
       "key": "cityadvisor.contract.lotCheck",

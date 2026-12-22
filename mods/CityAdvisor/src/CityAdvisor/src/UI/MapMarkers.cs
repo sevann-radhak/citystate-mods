@@ -179,6 +179,103 @@ namespace CityAdvisor.src.UI
             }
         }
 
+        // ---------- 1.7.0 B6.1: public services in the way of the wider streets ----------
+
+        public const int MaxWayPins = 60;
+
+        private sealed class WayPin
+        {
+            public RectTransform Root;
+            public Image Disc, Icon;
+            public Vector3 At;
+        }
+        private readonly List<WayPin> wayPool = new();
+        private int wayCount;
+        private string wayKey;
+
+        /// <summary>
+        /// An orange ring with the icon of its category on each public service in the way of the focused streets. Category null: a
+        /// service with no category (a park), with the game's own picture. Null or empty clears them.
+        /// </summary>
+        public void SetWayPins(IReadOnlyList<(Vector3 At, Category? Category, int NativeType)> places)
+        {
+            if (host == null)
+            {
+                return;
+            }
+
+            int count = places == null ? 0 : Mathf.Min(places.Count, MaxWayPins);
+            var key = new System.Text.StringBuilder(count + ":");
+            for (int i = 0; i < count; i++)
+            {
+                _ = key.Append('|').Append(Mathf.RoundToInt(places[i].At.x)).Append(',').Append(Mathf.RoundToInt(places[i].At.z))
+                    .Append(',').Append(places[i].Category.HasValue ? (int)places[i].Category.Value : -1).Append(',').Append(places[i].NativeType);
+            }
+            if (key.ToString() == wayKey)
+            {
+                return;
+            }
+
+            wayKey = key.ToString();
+            wayCount = count;
+            for (int i = 0; i < count; i++)
+            {
+                if (i >= wayPool.Count)
+                {
+                    wayPool.Add(NewWayPin());
+                }
+
+                WayPin pin = wayPool[i];
+                pin.At = places[i].At;
+                Category? category = places[i].Category;
+                Sprite glyph = category.HasValue && iconOf != null ? iconOf(category.Value) : null;
+                Sprite native = glyph == null && nativeOf != null ? nativeOf(places[i].NativeType) : null;
+                pin.Disc.color = category.HasValue ? Palette.ForCategory(category.Value) : Palette.Grey;
+                pin.Icon.sprite = glyph != null ? glyph : native != null ? native : UiSprites.Disc;
+                pin.Icon.color = native != null ? Color.white : Palette.Dark;
+            }
+            for (int i = count; i < wayPool.Count; i++)
+            {
+                wayPool[i].Root.gameObject.SetActive(false);
+            }
+        }
+
+        private WayPin NewWayPin()
+        {
+            GameObject go = new("CA Way Pin", typeof(RectTransform));
+            go.transform.SetParent(canvasRect, false);   // Not first: over the rings of the streets
+            var pin = new WayPin { Root = (RectTransform)go.transform };
+            Center(pin.Root, 0f, 0f, 116f, 116f);
+            _ = Img(pin.Root, UiSprites.Disc, Palette.DarkOutline, 112f, 112f);
+            _ = Img(pin.Root, UiSprites.Disc, Palette.ChipWarning, 104f, 104f);   // The orange ring: a disc under the badge
+            pin.Disc = Img(pin.Root, UiSprites.Disc, Color.white, 80f, 80f);
+            pin.Icon = Img(pin.Root, UiSprites.Disc, Palette.Dark, IconSize, IconSize);
+            go.SetActive(false);
+            return pin;
+        }
+
+        private void ProjectWayPins(Camera cam, Rect rect, Rect? under)
+        {
+            for (int i = 0; i < wayCount; i++)
+            {
+                WayPin pin = wayPool[i];
+                Vector3 screen = cam.WorldToScreenPoint(pin.At);
+                Vector2 local = default;
+                bool visible = screen.z > 0f && ToCanvas(screen, out local) && InsideCanvas(local, rect)
+                    && !(under.HasValue && Covered(local, under.Value));
+                if (pin.Root.gameObject.activeSelf != visible)
+                {
+                    pin.Root.gameObject.SetActive(visible);
+                }
+                if (visible)
+                {
+                    pin.Root.anchoredPosition = local;
+                    float scale = Mathf.Lerp(1f, 0.7f, Mathf.InverseLerp(300f, 3000f, screen.z));
+                    pin.Root.localScale = new Vector3(scale, scale, 1f);
+                }
+            }
+        }
+
         /// <summary>Tooltip text of a marker (hover). Null = no tooltip.</summary>
         public Func<BuildingReport, string> TooltipOf { get; set; }
 
@@ -471,6 +568,7 @@ namespace CityAdvisor.src.UI
         {
             SetFocus(null, null);
             ClearStopPins();
+            SetWayPins(null);   // 1.7.0 B6.1
         }
 
         /// <summary>Number of focused homes now.</summary>
@@ -570,6 +668,9 @@ namespace CityAdvisor.src.UI
             stopPool.Clear();
             stopCount = 0;
             stopKey = null;
+            wayPool.Clear();
+            wayCount = 0;
+            wayKey = null;
         }
 
         /// <summary>
@@ -718,6 +819,7 @@ namespace CityAdvisor.src.UI
             {
                 ProjectFocus(cam, rect, under, phase);
                 ProjectStopPins(cam, rect, under);
+                ProjectWayPins(cam, rect, under);   // 1.7.0 B6.1
             }
 
             if (suggestOn && planHost != null && planHost.activeInHierarchy)
