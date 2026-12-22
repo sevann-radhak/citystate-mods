@@ -2,13 +2,20 @@
 
 A read-only advisor for Citystate Metropolis. It shows public services, explains problems, and proposes where to build next. It never changes the city.
 
-**Version:** 1.7.0 · **Languages:** 14 · **Tests:** 1881 (+27 local contract tests) · **License:** MIT
+**Version:** 1.7.0 · **Languages:** 14 · **Tests:** 1882 (+27 local contract tests) · **License:** MIT
 
 ## Changes in 1.7.0
 
 - **Why a business stops growing.** Click a shop, an office or an industry: a list shows the floors, land value and demand it needs, with the first missing step and what to do. The card also shows its productivity, the main brake and the points it costs.
 - **Check before you widen.** The bus lane card marks the public services and the homes or businesses in the way of a wider street. An orange ring marks each service on the map.
-- **Fixes.** Your history, the bus advice cards, the map markers, the lot card and the panel place now behave as designed.
+- **Fixes.**
+  - Your history is read again when a save's first read fails, also after autosaves rotate.
+  - The bus advice cards stay when one line cannot be read.
+  - A map layer that fails shows a notice in the panel.
+  - The map markers stay below the mod options, the panel and the welcome window.
+  - The welcome tour waits for other open windows, so it does not cover another mod's guide.
+  - The lot card opens beside the panel, not over it.
+  - The panel keeps its place when you change theme or language.
 - **Tutorials.** Welcome tour: under 30 s, now with "home, business or empty lot". What's new: two 1.7.0 cards; a player from 1.5.0 or older also sees "Did it work?", within 15 s.
 
 ## Changes in 1.6.0
@@ -129,6 +136,9 @@ From a full playtest of a new city up to star 2 (11,000 residents).
 | Vehicle card | Click a vehicle icon: state, speed, owner, bus line (or "Going back to the depot" for a bus without a line) and destination ("Landfill #2 · 620 m away"). "Go to destination" moves the camera and puts a "Destination" ring on the building. "Show route" draws the route still ahead of the vehicle. "Follow" keeps the camera on it. A bus on its line has no destination or route buttons: the line is on the map |
 | Vehicle list | Buildings tab: under the selected depot or service building, "Vehicles on the road (N)" with state, speed and line or distance. "Hide" / "View" closes and opens it. Click a row to open the vehicle card |
 | City tab | Next star goals with the game's advice, finances (cash, debt, loan room, costs, taxes), demand of each class, city pulse, good practices |
+| Why it does not grow | Click an empty lot, a home, a shop, an office or an industry: a card lists what is ready, what is missing and what to do. For a business it also shows the productivity and its main brake |
+| Bus lane advice | Says where a bus lane helps and why a line cannot use it. Before you widen a street, it marks the public services and the homes or businesses in the way |
+| Did it work? | After you follow advice on a bus line, a tax or a service, a card shows the number before and after |
 | Goal plans | Click a goal that is not met: a short plan with the numbers of your city now (taxes, income classes, schools, debt, pulse). The first goal not met starts open |
 | Staff first | A building with few workers is a staff problem: the card says to fill the jobs first and never offers EXPAND while it would end up as wasted money |
 | The plan pin stays while you build | When you open a game build tool from a plan, the pin and ring stay on the map; the panel and markers hide. Menus, loading and confirmation screens hide the pin too, and the plan closes when you build the service near it |

@@ -6,7 +6,7 @@ Mods for **Citystate Metropolis** (Early Access). One folder per mod, under `mod
 
 | Mod | Version | Status | Summary |
 |---|---|---|---|
-| [City Advisor](mods/CityAdvisor/README.md) | 1.6.0 | On Steam Workshop | Finds public service buildings, explains problems and advises where to build. Read-only. |
+| [City Advisor](mods/CityAdvisor/README.md) | 1.7.0 | On Steam Workshop | Finds public service buildings, explains problems, shows why homes and businesses do not grow, and advises where to build. Read-only. |
 
 ## Layout
 
