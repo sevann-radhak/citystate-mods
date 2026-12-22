@@ -954,7 +954,7 @@
     },
     {
       "key": "cityadvisor.panel.staff",
-      "text": "Çalışanlar: {0} · İşler: {1}"
+      "text": "Hizmet personeli: {0} · İşler: {1}"
     },
     {
       "key": "cityadvisor.detail.workersVacant",
@@ -962,7 +962,7 @@
     },
     {
       "key": "cityadvisor.panel.staffTooltip",
-      "text": "<b>Çalışanlar ve işler</b>\n<b>Eksik:</b> boş işler. Bina daha az kişiye hizmet eder. Yakına konut inşa et.\n<b>Fazla:</b> bu normaldir. Çalışanlar aile olarak gelir ve bazen bir kişi fazla olur. Daha çok kişiye hizmet ederler ama ücret de alırlar.\nBir binadaki fazla çalışanlar başka binadaki işleri doldurmaz.\nEnerji, su ve atıkta fazla çalışanlar hiçbir şeyi değiştirmez."
+      "text": "<b>Çalışanlar ve işler</b>\nYalnızca bu görünümdeki hizmet binaları. İşletmeler ve işsizlik burada sayılmaz.\n<b>Eksik:</b> boş işler. Bina daha az kişiye hizmet eder. Yakına konut inşa et.\n<b>Fazla:</b> bu normaldir. Çalışanlar aile olarak gelir ve bazen bir kişi fazla olur. Daha çok kişiye hizmet ederler ama ücret de alırlar.\nBir binadaki fazla çalışanlar başka binadaki işleri doldurmaz.\nEnerji, su ve atıkta fazla çalışanlar hiçbir şeyi değiştirmez."
     },
     {
       "key": "cityadvisor.card.fullNow",

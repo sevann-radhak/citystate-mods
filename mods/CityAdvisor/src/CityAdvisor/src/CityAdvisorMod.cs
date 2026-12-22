@@ -2944,9 +2944,11 @@ namespace CityAdvisor.src
         /// <summary>Every frame: the card stands beside the game's info panel while it shows a home. One home is read per second.</summary>
         private void ProjectHomeCard()
         {
-            int lot = !MapSuppressed && GameBusy.InspectorOpen() ? GameServices.CensusLotIndex() : -1;
+            bool inspector = GameBusy.InspectorOpen();
+            int lot = !MapSuppressed && inspector ? GameServices.CensusLotIndex() : -1;
             if (lot < 0)
             {
+                NoteHomeCard(-1, !inspector ? "the game's info panel is closed" : MapSuppressed ? "hidden with the map" : "no lot in the game's info panel");
                 homeCard.Hide();
                 homeCard.ResetPlace();
                 ForgetLotList();
@@ -2970,6 +2972,7 @@ namespace CityAdvisor.src
             if (lot == homeCardClosedLot || (!settings.homeCard && lot != homeCardForcedLot))
             {
                 homeCard.Hide();
+                NoteHomeCard(lot, lot == homeCardClosedLot ? "closed by the player" : "off in the settings");
                 homeCardNextRead = 0f;
                 ForgetLotList();
                 return;
@@ -2979,6 +2982,7 @@ namespace CityAdvisor.src
             {
                 homeCardNextRead = Time.unscaledTime + HomeCardSeconds;
                 FillHomeCard(lot);
+                NoteHomeCard(lot, homeCard.IsShown ? "shown" : "no data for this lot");
             }
             if (!homeCard.IsShown)
             {
@@ -2992,6 +2996,23 @@ namespace CityAdvisor.src
                 Diag("Home card: census rect " + (census.HasValue ? census.Value.ToString() : "null"));
             }
             homeCard.Place(map, census);
+        }
+
+        private string homeCardNote;
+
+        /// <summary>Diagnostics only, one line per change: what the home card does with the lot of the game's info panel, and why it is not shown.</summary>
+        private void NoteHomeCard(int lot, string state)
+        {
+            if (!settings.diagnostics)
+            {
+                return;
+            }
+            string note = (lot >= 0 ? "lot " + lot + ", " : string.Empty) + state;
+            if (note != homeCardNote)
+            {
+                homeCardNote = note;
+                Diag("Home card: " + note);
+            }
         }
 
         /// <summary>No lot is read now: its last list gets old, and a check against it would find false contradictions.</summary>
@@ -3563,9 +3584,9 @@ namespace CityAdvisor.src
         {
             try
             {
-                CityAdvisor.src.Core.Robustness.ContractState found = GameContract.Check(LogWarning);
-                contract = contract with { Alerts = found.Alerts, Fleet = found.Fleet, Menus = found.Menus, Wealth = found.Wealth, Classes = found.Classes };
-                if (!found.Alerts || !found.Fleet || !found.Menus || !found.Wealth || !found.Classes)
+                CityAdvisor.src.Core.Robustness.ContractState found = GameContract.Check(LogWarning, settings.diagnostics);
+                contract = contract.And(found);
+                if (found.OffKeys().Count > 0)
                 {
                     dirty = true;
                 }
@@ -3670,12 +3691,14 @@ namespace CityAdvisor.src
                 TurnOff("wealth read: " + reader.WealthReadError, c => c with { Wealth = false, Classes = false });
             }
 
+            bool counts = CityAdvisor.src.Core.Robustness.WealthCheck.Counts(city.Overview);
+
             // P9: the mod's copy of the wealth formula must give the game's own number.
             CityAdvisor.src.Core.Robustness.WealthCheckResult wealth = null;
             if (contract.Wealth && city.WealthHomes != null)
             {
                 wealth = CityAdvisor.src.Core.Robustness.WealthCheck.Compare(city.WealthHomes, wealthRound++);
-                if (wealth.Pass.HasValue && wealthCheck.Add(wealth.Pass.Value) == CityAdvisor.src.Core.Robustness.SelfCheckResult.Failed)
+                if (counts && wealth.Pass.HasValue && wealthCheck.Add(wealth.Pass.Value) == CityAdvisor.src.Core.Robustness.SelfCheckResult.Failed)
                 {
                     TurnOff("wealth breakdown (" + wealth.Off + " of " + wealth.Sampled + " homes off, max gap "
                         + wealth.MaxGap.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture) + ")", c => c with { Wealth = false });
@@ -3684,7 +3707,7 @@ namespace CityAdvisor.src
 
             // P9: the game's class potentials must match the sum of the homes.
             bool? classes = CityAdvisor.src.Core.Robustness.WealthCheck.PotentialsMatch(city.Overview?.Classes, city.WealthHomes);
-            if (contract.Classes && classes.HasValue && classCheck.Add(classes.Value) == CityAdvisor.src.Core.Robustness.SelfCheckResult.Failed)
+            if (counts && contract.Classes && classes.HasValue && classCheck.Add(classes.Value) == CityAdvisor.src.Core.Robustness.SelfCheckResult.Failed)
             {
                 TurnOff("class outlook (potentials differ)", c => c with { Classes = false });
             }
@@ -3707,8 +3730,9 @@ namespace CityAdvisor.src
             System.Globalization.CultureInfo inv = System.Globalization.CultureInfo.InvariantCulture;
             if (check != null)
             {
-                string line = string.Format(inv, "Wealth check: sampled {0}, off {1}, max gap {2}; potentials {3}", check.Sampled, check.Off,
-                    check.MaxGap.ToString("0.000", inv), potentials.HasValue ? (potentials.Value ? "true" : "false") : "-");
+                string line = string.Format(inv, "Wealth check: sampled {0}, off {1}, max gap {2}; potentials {3}{4}", check.Sampled, check.Off,
+                    check.MaxGap.ToString("0.000", inv), potentials.HasValue ? (potentials.Value ? "true" : "false") : "-",
+                    CityAdvisor.src.Core.Robustness.WealthCheck.Counts(city.Overview) ? string.Empty : " (warm-up: not counted)");
                 if (line != lastWealthLine)
                 {
                     lastWealthLine = line;

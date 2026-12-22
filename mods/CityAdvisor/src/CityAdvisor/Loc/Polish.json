@@ -954,7 +954,7 @@
     },
     {
       "key": "cityadvisor.panel.staff",
-      "text": "Pracownicy: {0} · Miejsca pracy: {1}"
+      "text": "Personel usług: {0} · Miejsca pracy: {1}"
     },
     {
       "key": "cityadvisor.detail.workersVacant",
@@ -962,7 +962,7 @@
     },
     {
       "key": "cityadvisor.panel.staffTooltip",
-      "text": "<b>Pracownicy i miejsca pracy</b>\n<b>Brakuje:</b> puste miejsca pracy. Budynek obsługuje mniej osób. Zbuduj mieszkania w pobliżu.\n<b>Nadmiar:</b> to normalne. Pracownicy przychodzą całymi rodzinami i czasem jest o jednego za dużo. Obsługują więcej osób, ale też dostają pensję.\nNadmiar w jednym budynku nie zapełnia miejsc w innym.\nW energii, wodzie i odpadach nadmiar niczego nie zmienia."
+      "text": "<b>Pracownicy i miejsca pracy</b>\nTylko budynki usług w tym widoku. Firmy i bezrobocie nie są tu liczone.\n<b>Brakuje:</b> puste miejsca pracy. Budynek obsługuje mniej osób. Zbuduj mieszkania w pobliżu.\n<b>Nadmiar:</b> to normalne. Pracownicy przychodzą całymi rodzinami i czasem jest o jednego za dużo. Obsługują więcej osób, ale też dostają pensję.\nNadmiar w jednym budynku nie zapełnia miejsc w innym.\nW energii, wodzie i odpadach nadmiar niczego nie zmienia."
     },
     {
       "key": "cityadvisor.card.fullNow",

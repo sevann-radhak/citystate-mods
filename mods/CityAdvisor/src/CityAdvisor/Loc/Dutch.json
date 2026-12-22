@@ -954,7 +954,7 @@
     },
     {
       "key": "cityadvisor.panel.staff",
-      "text": "Werknemers: {0} · Banen: {1}"
+      "text": "Dienstpersoneel: {0} · Banen: {1}"
     },
     {
       "key": "cityadvisor.detail.workersVacant",
@@ -962,7 +962,7 @@
     },
     {
       "key": "cityadvisor.panel.staffTooltip",
-      "text": "<b>Werknemers en banen</b>\n<b>Te weinig:</b> lege banen. Het gebouw helpt minder mensen. Bouw woningen in de buurt.\n<b>Te veel:</b> dit is normaal. Werknemers komen per gezin, en soms komt er één te veel. Ze helpen meer mensen, maar krijgen ook loon.\nExtra werknemers in het ene gebouw vullen geen banen in een ander.\nBij stroom, water en afval veranderen extra werknemers niets."
+      "text": "<b>Werknemers en banen</b>\nAlleen de dienstgebouwen in deze weergave. Bedrijven en werkloosheid tellen hier niet mee.\n<b>Te weinig:</b> lege banen. Het gebouw helpt minder mensen. Bouw woningen in de buurt.\n<b>Te veel:</b> dit is normaal. Werknemers komen per gezin, en soms komt er één te veel. Ze helpen meer mensen, maar krijgen ook loon.\nExtra werknemers in het ene gebouw vullen geen banen in een ander.\nBij stroom, water en afval veranderen extra werknemers niets."
     },
     {
       "key": "cityadvisor.card.fullNow",

@@ -27,6 +27,12 @@ namespace CityAdvisor.src.Core.Robustness
         public const float MaxShareGap = 0.005f;
 
         /// <summary>
+        /// False during the game's warm-up (its first 3 passes after a load): the wealth of the homes is not computed yet, and the pass
+        /// stands still while the game is paused. Such a sample says nothing about the formula: the self-checks do not count it.
+        /// </summary>
+        public static bool Counts(CityOverview overview) => overview?.WarmingUp != true;
+
+        /// <summary>
         /// Compares HomeWealth.Wealth with the game's realtime.wealth on up to 20 homes with residents. The sample is spread
         /// over the list (every k-th) and moves with <paramref name="round"/>, so each scan looks at other homes.
         /// </summary>

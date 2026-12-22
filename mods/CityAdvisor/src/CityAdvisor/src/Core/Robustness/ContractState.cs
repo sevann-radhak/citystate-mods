@@ -31,6 +31,24 @@ namespace CityAdvisor.src.Core.Robustness
 
         public static ContractState Ok { get; } = new ContractState();
 
+        /// <summary>This state with every part that <paramref name="found"/> has off switched off too. A part already off stays off.</summary>
+        public ContractState And(ContractState found)
+        {
+            return this with
+            {
+                Alerts = Alerts && found.Alerts,
+                Pulse = Pulse && found.Pulse,
+                Fleet = Fleet && found.Fleet,
+                Expenses = Expenses && found.Expenses,
+                Crime = Crime && found.Crime,
+                Menus = Menus && found.Menus,
+                Wealth = Wealth && found.Wealth,
+                Classes = Classes && found.Classes,
+                LotCheck = LotCheck && found.LotCheck,
+                Investment = Investment && found.Investment,
+            };
+        }
+
         /// <summary>The text keys of the parts that are off.</summary>
         public IReadOnlyList<string> OffKeys()
         {

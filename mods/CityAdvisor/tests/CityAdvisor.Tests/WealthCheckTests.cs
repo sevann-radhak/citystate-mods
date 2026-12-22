@@ -46,6 +46,29 @@ namespace CityAdvisor.Tests
             Assert.Equal(pass, r.Pass);
         }
 
+        /// <summary>1.6.0 §4.9.10: right after a load 17 of 20 homes are off, because the game has not computed their wealth yet.</summary>
+        [Fact]
+        public void TheWarmUpOfTheGameIsNotCounted()
+        {
+            Assert.False(WealthCheck.Counts(new CityOverview { WarmingUp = true }));
+            Assert.True(WealthCheck.Counts(new CityOverview()));
+            Assert.True(WealthCheck.Counts(null));
+        }
+
+        /// <summary>1.6.0 §4.9.10: the result of the lot check was not copied. A part that is off in one state is off in the sum, for every part.</summary>
+        [Fact]
+        public void EveryPartThatTheGameCheckFindsOffIsSwitchedOff()
+        {
+            foreach (System.Reflection.PropertyInfo part in typeof(ContractState).GetProperties().Where(p => p.PropertyType == typeof(bool)))
+            {
+                var off = new ContractState();
+                part.SetValue(off, false);
+                Assert.False((bool)part.GetValue(new ContractState().And(off)), part.Name);
+                Assert.False((bool)part.GetValue(off.And(new ContractState())), part.Name);
+                Assert.Equal(1, typeof(ContractState).GetProperties().Count(p => p.PropertyType == typeof(bool) && !(bool)p.GetValue(new ContractState().And(off))));
+            }
+        }
+
         [Fact]
         public void WithoutHomesThereIsNoDecision()
         {

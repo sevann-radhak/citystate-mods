@@ -954,7 +954,7 @@
     },
     {
       "key": "cityadvisor.panel.staff",
-      "text": "Employés : {0} · Postes : {1}"
+      "text": "Personnel des services : {0} · Postes : {1}"
     },
     {
       "key": "cityadvisor.detail.workersVacant",
@@ -962,7 +962,7 @@
     },
     {
       "key": "cityadvisor.panel.staffTooltip",
-      "text": "<b>Employés et postes</b>\n<b>Manquants :</b> postes vides. Le bâtiment sert moins de monde. Construisez des logements à proximité.\n<b>En trop :</b> c'est normal. Les employés arrivent par familles, et il y en a parfois un de trop. Ils servent plus de monde, mais ils sont aussi payés.\nLes employés en trop d'un bâtiment n'occupent pas les postes d'un autre.\nPour l'énergie, l'eau et les déchets, les employés en trop ne changent rien."
+      "text": "<b>Employés et postes</b>\nSeulement les bâtiments de service de cette vue. Les entreprises et le chômage ne comptent pas ici.\n<b>Manquants :</b> postes vides. Le bâtiment sert moins de monde. Construisez des logements à proximité.\n<b>En trop :</b> c'est normal. Les employés arrivent par familles, et il y en a parfois un de trop. Ils servent plus de monde, mais ils sont aussi payés.\nLes employés en trop d'un bâtiment n'occupent pas les postes d'un autre.\nPour l'énergie, l'eau et les déchets, les employés en trop ne changent rien."
     },
     {
       "key": "cityadvisor.card.fullNow",

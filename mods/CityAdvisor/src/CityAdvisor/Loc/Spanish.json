@@ -950,7 +950,7 @@
     },
     {
       "key": "cityadvisor.panel.staff",
-      "text": "Trabajadores: {0} · Puestos: {1}"
+      "text": "Personal de servicios: {0} · Puestos: {1}"
     },
     {
       "key": "cityadvisor.detail.workersVacant",
@@ -958,7 +958,7 @@
     },
     {
       "key": "cityadvisor.panel.staffTooltip",
-      "text": "<b>Trabajadores y puestos</b>\n<b>Faltan:</b> puestos vacíos. El edificio atiende a menos gente. Construye viviendas cerca.\n<b>Sobran:</b> es normal. Los trabajadores llegan por familias, y a veces entra uno de más. Atienden a más gente, pero también cobran.\nLos que sobran en un edificio no cubren los puestos de otro.\nEn energía, agua y residuos, los que sobran no cambian nada."
+      "text": "<b>Trabajadores y puestos</b>\nSolo los edificios de servicio de esta vista. Las empresas y el desempleo no cuentan aquí.\n<b>Faltan:</b> puestos vacíos. El edificio atiende a menos gente. Construye viviendas cerca.\n<b>Sobran:</b> es normal. Los trabajadores llegan por familias, y a veces entra uno de más. Atienden a más gente, pero también cobran.\nLos que sobran en un edificio no cubren los puestos de otro.\nEn energía, agua y residuos, los que sobran no cambian nada."
     },
     {
       "key": "cityadvisor.card.fullNow",

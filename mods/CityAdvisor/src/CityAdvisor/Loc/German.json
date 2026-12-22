@@ -954,7 +954,7 @@
     },
     {
       "key": "cityadvisor.panel.staff",
-      "text": "Arbeitskräfte: {0} · Stellen: {1}"
+      "text": "Dienstpersonal: {0} · Stellen: {1}"
     },
     {
       "key": "cityadvisor.detail.workersVacant",
@@ -962,7 +962,7 @@
     },
     {
       "key": "cityadvisor.panel.staffTooltip",
-      "text": "<b>Arbeitskräfte und Stellen</b>\n<b>Fehlen:</b> leere Stellen. Das Gebäude versorgt weniger Menschen. Baue Wohnungen in der Nähe.\n<b>Zu viel:</b> das ist normal. Arbeitskräfte kommen als Familien, manchmal eine Person zu viel. Sie versorgen mehr Menschen, werden aber auch bezahlt.\nÜberzählige in einem Gebäude füllen keine Stellen in einem anderen.\nBei Strom, Wasser und Abfall ändern überzählige Arbeitskräfte nichts."
+      "text": "<b>Arbeitskräfte und Stellen</b>\nNur die Dienstgebäude dieser Ansicht. Betriebe und Arbeitslosigkeit zählen hier nicht.\n<b>Fehlen:</b> leere Stellen. Das Gebäude versorgt weniger Menschen. Baue Wohnungen in der Nähe.\n<b>Zu viel:</b> das ist normal. Arbeitskräfte kommen als Familien, manchmal eine Person zu viel. Sie versorgen mehr Menschen, werden aber auch bezahlt.\nÜberzählige in einem Gebäude füllen keine Stellen in einem anderen.\nBei Strom, Wasser und Abfall ändern überzählige Arbeitskräfte nichts."
     },
     {
       "key": "cityadvisor.card.fullNow",

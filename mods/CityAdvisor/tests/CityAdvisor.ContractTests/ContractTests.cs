@@ -4,6 +4,7 @@ using System.Linq;
 using System.Reflection;
 using CityAdvisor.src.Core.Domain;
 using CityAdvisor.src.Core.Outcomes;
+using CityAdvisor.src.Core.Robustness;
 using Xunit;
 using Xunit.Abstractions;
 
@@ -47,6 +48,21 @@ namespace CityAdvisor.ContractTests
             Type type = Need(typeName);
             string[] missing = members.Where(m => !GameAssembly.HasMember(type, m)).ToArray();
             Assert.True(missing.Length == 0, typeName + " has no: " + string.Join(", ", missing));
+        }
+
+        /// <summary>The same list and the same search as the check of the mod at a city load.</summary>
+        private static void NeedAll(IReadOnlyList<GameMember> members)
+        {
+            IReadOnlyList<string> missing = GameMembers.Missing(members, GameAssembly.TypeOf);
+            Assert.True(missing.Count == 0, "The game does not have: " + string.Join(", ", missing));
+        }
+
+        /// <summary>1.6.0 §4.9.10: the mistake of the first play-test. LotUnit.estate is a property; as a field it must fail, with its name.</summary>
+        [Fact]
+        public void AMemberOfAnotherKindIsMissing()
+        {
+            WithGame(_ => Assert.Equal("LotUnit.estate (Field expected, Property found)",
+                Assert.Single(GameMembers.Missing(new[] { new GameMember("LotUnit", MemberKind.Field, "estate") }, GameAssembly.TypeOf))));
         }
 
         // ---------- enums the mod copies or reads by name ----------
@@ -167,6 +183,8 @@ namespace CityAdvisor.ContractTests
                 NeedMembers("LotData", "health", "floorsReal", "households", "residents", "booleans", "Occupants", "center");
                 NeedMembers("LotHousehold", "workLotIndex", "members", "GetWorkingMembers");
                 NeedMembers("LotUnit", "RequireUndergroundParking", "floodChecks", "roadlessPasses", "lostRoadAccess", "noRoutePasses", "lowLandValuePasses");
+                NeedAll(GameMembers.Wealth);
+                NeedAll(GameMembers.Classes);
                 NeedMembers("World", "cityWarmingUp", "godLoopPasses");
                 NeedMembers("Economy", "potentialINF", "potentialLC", "potentialMC", "potentialUC", "toAbandon",
                     "DemandTooLowForThisLot", "CanConvertDown", "GetLotWealthPotential", "GetWealthClassShares");
@@ -306,17 +324,9 @@ namespace CityAdvisor.ContractTests
         {
             WithGame(_ =>
             {
-                // Public methods of 4.1, with the signatures read from Assembly-CSharp.dll (EA 1.2).
-                NeedMembers("Economy", "DevelopLot", "FloorsToBuild", "RequiredDemand", "GetLandValueBracketGap", "GetLandValueSupportedFloors",
-                    "LandValueIsTooLow", "GetLotWealthPotential", "CanLotUpgradeTo", "toDevelop", "ConstructionDemandMargin", "LandValueBracketRoll");
-                NeedMembers("EstateUtils", "GetAllowedEstates", "GetEstateAbove", "ZoningFloors");
-                NeedMembers("PowerWaterWaste", "HasEnoughCapacity", "power_Consumption", "power_Capacity", "water_Consumption", "water_Capacity");
-                NeedMembers("World", "totalMonths", "cityWarmingUp");
-                NeedMembers("Estate", "demand", "maxDemand");
-                NeedMembers("LotManager", "estateData");
-                NeedMembers("LotUnit", "lostRoadAccess", "floodChecks", "estate");
-                NeedMembers("LotData", "builtMonth", "zoningMaxFloors", "floorsReal", "state", "booleans", "Occupants");
-                NeedMembers("EstateData", "minLandValue");
+                // The mod's own list and search (GameMembers): a property where the mod asks for a field fails here as in the game.
+                NeedAll(GameMembers.LotCheck);
+                NeedMembers("Economy", "CanLotUpgradeTo");   // Optional in the mod: without it, one self-check less
             });
         }
 

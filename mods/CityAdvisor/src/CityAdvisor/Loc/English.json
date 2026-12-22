@@ -950,7 +950,7 @@
     },
     {
       "key": "cityadvisor.panel.staff",
-      "text": "Workers: {0} · Jobs: {1}"
+      "text": "Service staff: {0} · Jobs: {1}"
     },
     {
       "key": "cityadvisor.detail.workersVacant",
@@ -958,7 +958,7 @@
     },
     {
       "key": "cityadvisor.panel.staffTooltip",
-      "text": "<b>Workers and jobs</b>\n<b>Missing:</b> empty jobs. The building serves fewer people. Build homes nearby.\n<b>Extra:</b> this is normal. Workers arrive as families, and sometimes one too many comes in. They serve more people, but they are also paid.\nExtra workers in one building do not fill the jobs of another.\nIn power, water and waste, extra workers change nothing."
+      "text": "<b>Workers and jobs</b>\nOnly the service buildings in this view. Businesses and unemployment are not counted here.\n<b>Missing:</b> empty jobs. The building serves fewer people. Build homes nearby.\n<b>Extra:</b> this is normal. Workers arrive as families, and sometimes one too many comes in. They serve more people, but they are also paid.\nExtra workers in one building do not fill the jobs of another.\nIn power, water and waste, extra workers change nothing."
     },
     {
       "key": "cityadvisor.card.fullNow",

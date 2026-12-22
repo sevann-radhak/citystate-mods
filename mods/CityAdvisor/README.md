@@ -4,6 +4,17 @@ A read-only advisor for Citystate Metropolis. It shows public services, explains
 
 **Version:** 1.4.1 · **Languages:** 14 · **Tests:** 1403 (+19 local contract tests) · **License:** MIT
 
+## Changes in 1.6.0
+
+- **Bus lane advice.** A bus lane on the next street does not fix a left turn. The game lets only the left lanes turn there. The card gives the real cause and the steps: change the lane links, then check the line.
+- **Old traffic card on a bus lane.** The card names the lane that slows the bus.
+- **"Reading the city…".** The panel says this after a load, until the scan ends.
+- **New buttons.** "View the junction" and "View streets (N)" show the place on the map.
+- **Compatibility shield (M2).** The panel names the other mod that changes a game rule. It warns when two mods use the same key. Buildings from other mods have their own list.
+- **Measured result (M3).** After you follow advice, the panel shows the number before and after.
+- **Why nothing is built (M4).** Click an empty lot or a home: a card beside the game's info panel lists what is missing. "View where" shows the place.
+- **Fixes.** The history, the map layers and the icon place now stay between sessions.
+
 ## Changes in 1.4.1
 
 From a bus playtest in "Test Advisor" (14,353 residents, one depot and one line for 12 game months).

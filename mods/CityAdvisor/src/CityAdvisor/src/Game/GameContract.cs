@@ -2,6 +2,7 @@ using CityAdvisor.src.Core.Outcomes;
 using CityAdvisor.src.Core.Robustness;
 using CityAdvisor.src.Game.Fleet;
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 
@@ -16,9 +17,15 @@ namespace CityAdvisor.src.Game
     {
         private const BindingFlags AnyField = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static;
 
+        private static bool withNames;
+        private static string detail;   // What the check that runs now found missing
+
         /// <summary>The state of Alerts, Fleet, Menus, Wealth and Classes. The other parts start on; the scans can turn them off.</summary>
-        public static ContractState Check(Action<string> log)
+        /// <param name="log">One line for each check that fails.</param>
+        /// <param name="names">Diagnostics on: the line also names the missing members, or the error.</param>
+        public static ContractState Check(Action<string> log, bool names)
         {
+            withNames = names;
             bool alerts = Run("game alerts", log, AlertsMatch);
             bool fleet = Run("service vehicle fields", log, FleetStaffReader.AllFieldsPresent);
             bool menus = Run("data menu field", log, () => typeof(DataUI).GetField("dataPanelOpened", AnyField) != null);
@@ -26,64 +33,20 @@ namespace CityAdvisor.src.Game
             // Loc.modTexts has a fallback (the files of the mod): only a log line.
             _ = Run("Loc.modTexts", log, () => typeof(Loc).GetField("modTexts", AnyField) != null);
 
-            bool wealth = Run("wealth fields", log, WealthMembersExist);
-            bool classes = Run("class demand fields", log, ClassMembersExist);
-            bool lotCheck = Run("lot check members", log, LotCheckMembersExist);
+            bool wealth = Run("wealth fields", log, () => Has(GameMembers.Wealth)
+                && typeof(LotData).GetField("health", AnyField).FieldType == typeof(byte));
+            bool classes = Run("class demand fields", log, () => Has(GameMembers.Classes));
+            bool lotCheck = Run("lot check members", log, () => Has(GameMembers.LotCheck));
 
             return new ContractState { Alerts = alerts, Fleet = fleet, Menus = menus, Wealth = wealth, Classes = classes, LotCheck = lotCheck };
         }
 
-        /// <summary>What the lot list reads (design 4.1, 4.9). CanLotUpgradeTo is private and optional: LotCheckReader calls it by reflection.</summary>
-        private static bool LotCheckMembersExist()
+        /// <summary>True when the game has every member of the list; otherwise their names are kept for the log line.</summary>
+        private static bool Has(IReadOnlyList<GameMember> members)
         {
-            return HasMethods(typeof(Economy), "DevelopLot", "FloorsToBuild", "RequiredDemand", "GetLandValueBracketGap", "GetLandValueSupportedFloors",
-                    "LandValueIsTooLow", "GetLotWealthPotential")
-                && HasFields(typeof(Economy), "toDevelop", "ConstructionDemandMargin", "LandValueBracketRoll")
-                && HasMethods(typeof(EstateUtils), "GetAllowedEstates", "GetEstateAbove", "ZoningFloors")
-                && HasMethods(typeof(PowerWaterWaste), "HasEnoughCapacity")
-                && HasFields(typeof(PowerWaterWaste), "power_Consumption", "power_Capacity", "water_Consumption", "water_Capacity")
-                && HasFields(typeof(World), "totalMonths")
-                && typeof(World).GetProperty("cityWarmingUp", AnyField) != null
-                && HasFields(typeof(Estate), "demand", "maxDemand")
-                && HasFields(typeof(LotManager), "estateData")
-                && HasFields(typeof(LotUnit), "lostRoadAccess", "floodChecks", "estate")
-                && HasFields(typeof(LotData), "builtMonth", "zoningMaxFloors", "floorsReal", "state", "booleans")
-                && HasMethods(typeof(LotData), "Occupants")
-                && HasFields(typeof(EstateData), "minLandValue");
-        }
-
-        /// <summary>What HomeWealthReader reads (P1).</summary>
-        private static bool WealthMembersExist()
-        {
-            return HasFields(typeof(LotRealtime), "productivity", "tax", "propertyRent", "homeValue", "healthcareCost", "commuteSeconds", "wealth",
-                    "landValue", "landAffordable", "buildingAffordable", "buildingScore", "livability")
-                && HasFields(typeof(LotData), "health", "floorsReal", "households", "residents", "booleans")
-                && typeof(LotData).GetField("health", AnyField).FieldType == typeof(byte)
-                && HasMethods(typeof(LotData), "Occupants")
-                && HasFields(typeof(LotHousehold), "workLotIndex", "members", "householdType", "transitUse")
-                && HasMethods(typeof(LotHousehold), "GetWorkingMembers")
-                && HasMethods(typeof(LotUnit), "RequireUndergroundParking")
-                && HasFields(typeof(LotUnit), "floodChecks", "roadlessPasses", "lostRoadAccess", "noRoutePasses", "lowLandValuePasses")
-                && HasFields(typeof(LotData), "center");
-        }
-
-        /// <summary>What the class outlook reads, and the rules of the game it copies (P2).</summary>
-        private static bool ClassMembersExist()
-        {
-            return HasFields(typeof(Economy), "potentialINF", "potentialLC", "potentialMC", "potentialUC", "toAbandon")
-                && HasMethods(typeof(Economy), "DemandTooLowForThisLot", "CanConvertDown", "GetLotWealthPotential", "GetWealthClassShares")
-                && HasFields(typeof(Estate), "demand", "population")
-                && typeof(World).GetProperty("cityWarmingUp", AnyField) != null;
-        }
-
-        private static bool HasFields(Type type, params string[] names)
-        {
-            return names.All(n => type.GetField(n, AnyField) != null);
-        }
-
-        private static bool HasMethods(Type type, params string[] names)
-        {
-            return names.All(n => type.GetMethods(AnyField).Any(m => m.Name == n));   // By name: GetMethod throws on overloads
+            IReadOnlyList<string> missing = GameMembers.Missing(members, name => typeof(Economy).Assembly.GetType(name));
+            detail = string.Join(", ", missing);
+            return missing.Count == 0;
         }
 
         /// <summary>The pulse reads the snapshot of the stats by position (69 values or more). Tested at the first scan that has it.</summary>
@@ -117,18 +80,20 @@ namespace CityAdvisor.src.Game
         private static bool Run(string name, Action<string> log, Func<bool> test)
         {
             bool ok;
+            detail = null;
             try
             {
                 ok = test();
             }
-            catch (Exception)
+            catch (Exception e)
             {
                 ok = false;
+                detail = e.GetType().Name + ": " + e.Message;
             }
 
             if (!ok)
             {
-                log?.Invoke("Game check failed: " + name);
+                log?.Invoke("Game check failed: " + name + (withNames && !string.IsNullOrEmpty(detail) ? ": " + detail : string.Empty));
             }
             return ok;
         }
