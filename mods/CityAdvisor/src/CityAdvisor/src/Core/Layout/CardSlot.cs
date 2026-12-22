@@ -37,6 +37,17 @@ namespace CityAdvisor.src.Core.Layout
     /// </summary>
     public static class CardSlot
     {
+        /// <summary>
+        /// S6: the top centre of a card moved inside <paramref name="bounds"/> (the card is 2 x <paramref name="halfWidth"/> wide and
+        /// <paramref name="height"/> high, its top at Y) with <paramref name="margin"/> kept from the edges.
+        /// </summary>
+        public static (float X, float Y) FitInside(float x, float y, float halfWidth, float height, Box bounds, float margin)
+        {
+            float fitX = Math.Min(Math.Max(x, bounds.X0 + halfWidth + margin), bounds.X1 - halfWidth - margin);
+            float fitY = Math.Min(Math.Max(y, bounds.Y0 + height + margin), bounds.Y1 - margin);
+            return (fitX, fitY);
+        }
+
         /// <summary>The index of the chosen candidate, or -1 when there is none.</summary>
         public static int Choose(IReadOnlyList<Box> candidates, Box? obstacle)
         {

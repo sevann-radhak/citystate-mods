@@ -142,7 +142,7 @@ namespace CityAdvisor.src
         private float startupWaited;                      // 1.7.0 A5: seconds the tour waited for another open window (see StartupMayOpen)
         private bool startupClear;                        // R7: the gate has opened in this city: the window search stops
         private bool canvasesLogged;                      // 1.7.0 A4 step 1: the canvases of this city are in the log
-        private object toolButton;                        // 1.7.0 A4: the game's toolbar button of the mod (AddToolButton), when it was made
+        private UnityEngine.UI.Button toolButton;         // 1.7.0 A4: the game's toolbar button of the mod (AddToolButton), when it was made
 
         // Transit and nature map layers (v8.2). One source per transit mode.
         private readonly IReadOnlyList<ITransitSource> transitSources = new ITransitSource[] { new BusTransitSource() };
@@ -642,6 +642,7 @@ namespace CityAdvisor.src
             pulseChecked = false;
             toolPlan = false;
             scanNotice = null;
+            toolButton = null;   // S2: the button of the city that closes is not used again
             markersLayerFailing = false;   // R3: a layer notice of this city does not reach the next one
             ringsLayerFailing = false;
             layerNoticeShown = false;
@@ -767,6 +768,11 @@ namespace CityAdvisor.src
                 Canvas overlay = Resources.FindObjectsOfTypeAll<Canvas>().FirstOrDefault(c => c != null && c.name == "City Advisor Overlay");
                 Diag("Canvases: " + DescribeCanvas("alerts", alerts) + "; " + DescribeCanvas("windows", windows) + "; "
                     + DescribeCanvas("mod overlay", overlay));
+                // S5: every active root canvas that is not world space, for the map of what covers what. One line per city.
+                IEnumerable<string> roots = Resources.FindObjectsOfTypeAll<Canvas>()
+                    .Where(c => c != null && c.isActiveAndEnabled && c.transform.parent == null && c.renderMode != RenderMode.WorldSpace)
+                    .Select(c => c.name + " (" + c.renderMode + ", layer " + c.sortingLayerName + ", order " + c.sortingOrder + ")");
+                Diag("Root canvases: " + string.Join("; ", roots));
             }
             catch (Exception e)
             {
@@ -837,9 +843,9 @@ namespace CityAdvisor.src
             }
             RetryHistory();
             // 1.7.0 A4: the toolbar button hides while the game is busy, as the windows do.
-            if (toolButton is GameObject toolGo && toolGo.activeSelf == busy)
+            if (toolButton != null && toolButton.gameObject.activeSelf == busy)
             {
-                toolGo.SetActive(!busy);
+                toolButton.gameObject.SetActive(!busy);
             }
             // 1.7.0 A4 step 1: the canvases are logged once per city, with diagnostics on, when the map has had time to build them.
             if (cityReady && !canvasesLogged && settings != null && settings.diagnostics && Time.realtimeSinceStartup - cityReadyAt > 10f)

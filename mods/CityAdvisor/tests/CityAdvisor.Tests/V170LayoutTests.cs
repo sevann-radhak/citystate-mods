@@ -56,6 +56,32 @@ namespace CityAdvisor.Tests
         }
 
         [Fact]
+        public void A1280x720ScreenKeepsTheCardInside()
+        {
+            // S6: the card is 720 wide (half 360) and 300 high; the screen is 1280 x 720 around the centre; margin 20.
+            var screen = new Box(-640f, -360f, 640f, 360f);
+            (float x, float y) = CardSlot.FitInside(600f, 100f, 360f, 300f, screen, 20f);
+            Assert.Equal(260f, x);   // 640 - 360 - 20
+            Assert.Equal(100f, y);
+        }
+
+        [Fact]
+        public void APanelMovedRightSendsTheCardToTheLeft()
+        {
+            // S6: the right spot (fitted to x 260) and the left spot (fitted to x -260) on a 1280 x 720 screen.
+            var screen = new Box(-640f, -360f, 640f, 360f);
+            (float rx, float ry) = CardSlot.FitInside(600f, 100f, 360f, 300f, screen, 20f);
+            (float lx, float ly) = CardSlot.FitInside(-600f, 100f, 360f, 300f, screen, 20f);
+            var spots = new List<Box>
+            {
+                new Box(rx - 360f, ry - 300f, rx + 360f, ry),
+                new Box(lx - 360f, ly - 300f, lx + 360f, ly),
+            };
+            var panelOnTheRight = new Box(200f, -360f, 640f, 360f);
+            Assert.Equal(1, CardSlot.Choose(spots, panelOnTheRight));
+        }
+
+        [Fact]
         public void NoSpotGivesNoChoice()
         {
             Assert.Equal(-1, CardSlot.Choose(new List<Box>(), null));

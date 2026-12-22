@@ -152,13 +152,19 @@ namespace CityAdvisor.src.UI
                 }
                 spots.Add(new Vector2(edge, y));
 
+                // S6: each spot is moved inside the screen first, so the choice uses the place the card really takes.
+                const float fitMargin = 20f;
+                Box screen = BoxOf(rect);
+                List<Vector2> fitted = new();
                 List<Box> boxes = new();
                 foreach (Vector2 spot in spots)
                 {
-                    boxes.Add(new Box(spot.x - half, spot.y - height, spot.x + half, spot.y));
+                    (float fx, float fy) = CardSlot.FitInside(spot.x, spot.y, half, height, screen, fitMargin);
+                    fitted.Add(new Vector2(fx, fy));
+                    boxes.Add(new Box(fx - half, fy - height, fx + half, fy));
                 }
                 Box? obstacle = panelScreen.HasValue ? BoxOf(map.ScreenToCanvas(panelScreen.Value)) : (Box?)null;
-                at = spots[Math.Max(0, CardSlot.Choose(boxes, obstacle))];
+                at = fitted[Math.Max(0, CardSlot.Choose(boxes, obstacle))];
             }
 
             const float margin = 20f;

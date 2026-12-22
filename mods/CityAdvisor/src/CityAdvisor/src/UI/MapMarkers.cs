@@ -219,7 +219,7 @@ namespace CityAdvisor.src.UI
             canvasRect = (RectTransform)host.transform;
             planHost = NewCanvas("City Advisor Plan Pin", false);
             planRect = (RectTransform)planHost.transform;
-            cardHost = NewCanvas("City Advisor Card", false, atWindows: true);   // 1.7.0 A6
+            cardHost = NewCanvas("City Advisor Card", true, atWindows: true);   // 1.7.0 A6; S1: a raycaster, so the card's buttons answer
             ApplyHidden();   // Made while the loading screen or the tour is up: starts hidden
             font = SGModUIResources._?.label.font;
             CreateSuggestion();
@@ -658,6 +658,11 @@ namespace CityAdvisor.src.UI
             {
                 planHost.SetActive(pinOn);
             }
+            // S4: the home card goes with the markers: a hidden map must not leave it on the screen.
+            if (cardHost != null && cardHost.activeSelf != markersOn)
+            {
+                cardHost.SetActive(markersOn);
+            }
         }
 
         private readonly Vector3[] panelCorners = new Vector3[4];   // Reused by every frame (P-03)
@@ -704,6 +709,7 @@ namespace CityAdvisor.src.UI
             // U-03: the canvases follow the game's UI scale (its scaler changes with the player's UI scale setting).
             GameCanvas.Follow(host.GetComponent<CanvasScaler>());
             GameCanvas.Follow(planHost != null ? planHost.GetComponent<CanvasScaler>() : null);
+            GameCanvas.Follow(cardHost != null ? cardHost.GetComponent<CanvasScaler>() : null);   // S3: the home card follows the UI scale too
             bool hostOn = host.activeInHierarchy;
             Rect rect = canvasRect.rect;
             Rect? under = hostOn ? PanelArea(panel) : null;
