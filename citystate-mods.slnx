@@ -15,4 +15,12 @@
     <Project Path="mods/SaveGuard/tests/SaveGuard.ContractTests/SaveGuard.ContractTests.csproj" />
     <Project Path="mods/SaveGuard/tests/SaveGuard.Tests/SaveGuard.Tests.csproj" />
   </Folder>
+  <Folder Name="/mods/FireDepartment/" />
+  <Folder Name="/mods/FireDepartment/src/">
+    <Project Path="mods/FireDepartment/src/FireDepartment/FireDepartment.csproj" />
+  </Folder>
+  <Folder Name="/mods/FireDepartment/tests/">
+    <Project Path="mods/FireDepartment/tests/FireDepartment.ContractTests/FireDepartment.ContractTests.csproj" />
+    <Project Path="mods/FireDepartment/tests/FireDepartment.Tests/FireDepartment.Tests.csproj" />
+  </Folder>
 </Solution>
