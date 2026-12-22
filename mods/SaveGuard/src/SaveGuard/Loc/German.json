@@ -1,0 +1,252 @@
+{
+  "entries": [
+    {
+      "key": "sg_title",
+      "text": "Save Guard"
+    },
+    {
+      "key": "sg_backups",
+      "text": "Backups"
+    },
+    {
+      "key": "sg_tool_tip",
+      "text": "Save Guard. Letztes Backup: {0}"
+    },
+    {
+      "key": "sg_tool_tip_none",
+      "text": "Save Guard. Noch kein Backup"
+    },
+    {
+      "key": "sg_city_summary",
+      "text": "Backups dieser Stadt: {0} · Alle Städte: {1} von {2}"
+    },
+    {
+      "key": "sg_autosave",
+      "text": "Automatischer Spielstand"
+    },
+    {
+      "key": "sg_residents",
+      "text": "Bevölkerung: {0}"
+    },
+    {
+      "key": "sg_mark_ok",
+      "text": "Lädt fehlerfrei"
+    },
+    {
+      "key": "sg_mark_failed",
+      "text": "Ließ sich nicht laden"
+    },
+    {
+      "key": "sg_mark_before_game",
+      "text": "Vor dem Spiel-Update {0}"
+    },
+    {
+      "key": "sg_mark_before_mods",
+      "text": "Vor Mod-Änderungen ({0})"
+    },
+    {
+      "key": "sg_mark_restore",
+      "text": "Vor einer Wiederherstellung"
+    },
+    {
+      "key": "sg_mark_older",
+      "text": "Vor dem Laden eines älteren Spielstands"
+    },
+    {
+      "key": "sg_mark_newcity",
+      "text": "Vor einer neuen Stadt mit diesem Namen"
+    },
+    {
+      "key": "sg_mark_warnings",
+      "text": "Mit Warnungen gespeichert"
+    },
+    {
+      "key": "sg_keep",
+      "text": "Behalten"
+    },
+    {
+      "key": "sg_kept",
+      "text": "Geschützt"
+    },
+    {
+      "key": "sg_restore",
+      "text": "Wiederherstellen"
+    },
+    {
+      "key": "sg_save_now",
+      "text": "Jetzt speichern und sichern"
+    },
+    {
+      "key": "sg_open_folder",
+      "text": "Ordner öffnen"
+    },
+    {
+      "key": "sg_options",
+      "text": "Optionen"
+    },
+    {
+      "key": "sg_load_list",
+      "text": "Liste „Laden“ öffnen"
+    },
+    {
+      "key": "sg_empty",
+      "text": "Noch keine Backups. Das erste kommt mit dem nächsten Speichern oder automatischen Speichern."
+    },
+    {
+      "key": "sg_wait",
+      "text": "Backups werden gelesen..."
+    },
+    {
+      "key": "sg_msg_restoring",
+      "text": "Backup wird in deine Spielstände kopiert..."
+    },
+    {
+      "key": "sg_msg_restored",
+      "text": "Als neuer Spielstand wiederhergestellt. Drücke auf Laden."
+    },
+    {
+      "key": "sg_msg_restore_damaged",
+      "text": "Dieses Backup ist beschädigt. Nichts wurde geändert. Wähle ein anderes."
+    },
+    {
+      "key": "sg_msg_restore_space",
+      "text": "Nicht genug Speicherplatz. Nichts wurde geändert."
+    },
+    {
+      "key": "sg_msg_restore_error",
+      "text": "Die Wiederherstellung ist fehlgeschlagen. Nichts wurde geändert."
+    },
+    {
+      "key": "sg_msg_crash",
+      "text": "Das Spiel wurde beim Laden von {0} oder kurz danach geschlossen und hat die Stadt deshalb nicht erneut geladen. Stelle ein Backup wieder her oder versuche es erneut über die Liste Laden."
+    },
+    {
+      "key": "sg_msg_crash_unknown",
+      "text": "Das Spiel wurde beim Laden einer Stadt oder kurz danach geschlossen und hat diesmal keine geladen."
+    },
+    {
+      "key": "sg_msg_failed",
+      "text": "{0} ließ sich nicht laden. Stelle ein anderes Backup wieder her."
+    },
+    {
+      "key": "sg_msg_failed_none",
+      "text": "{0} ließ sich nicht laden. Es gibt noch kein anderes Backup davon."
+    },
+    {
+      "key": "sg_msg_changes",
+      "text": "Änderungen seit diesem Spielstand: {0}. Mach sie wenn möglich zuerst rückgängig."
+    },
+    {
+      "key": "sg_change_added",
+      "text": "{0} (hinzugefügt)"
+    },
+    {
+      "key": "sg_change_removed",
+      "text": "{0} (entfernt)"
+    },
+    {
+      "key": "sg_change_game",
+      "text": "Spielversion {0}"
+    },
+    {
+      "key": "sg_msg_passive",
+      "text": "Das Spiel ist schon in einem anderen Fenster offen. Save Guard arbeitet nur im ersten."
+    },
+    {
+      "key": "sg_msg_off",
+      "text": "Backups sind aus. Schalte sie in den Optionen ein."
+    },
+    {
+      "key": "sg_msg_autosave_off",
+      "text": "Automatisches Speichern ist aus. Save Guard sichert nur, wenn du speicherst."
+    },
+    {
+      "key": "sg_msg_backup_failed",
+      "text": "Save Guard konnte kein Backup erstellen. Siehe Mod-Konsole (F7)."
+    },
+    {
+      "key": "sg_msg_low_space",
+      "text": "Nicht genug Speicherplatz für ein Backup."
+    },
+    {
+      "key": "sg_msg_limit",
+      "text": "Die Backups, die bleiben müssen, belegen mehr Platz als das Speicherlimit. Erhöhe das Limit in den Optionen."
+    },
+    {
+      "key": "sg_msg_save_failed",
+      "text": "Speichern fehlgeschlagen. Dein letztes Backup: {0}"
+    },
+    {
+      "key": "sg_msg_save_failed_none",
+      "text": "Speichern fehlgeschlagen."
+    },
+    {
+      "key": "sg_tip_ok",
+      "text": "„Lädt fehlerfrei“ heißt: Das Spiel hat diesen Spielstand ohne Fehler geöffnet. Ein Backup ohne Markierung wurde noch nicht geöffnet."
+    },
+    {
+      "key": "sg_tip_version",
+      "text": "Spiel: {0}"
+    },
+    {
+      "key": "sg_tip_mods",
+      "text": "Mods: {0}"
+    },
+    {
+      "key": "sg_tip_changes",
+      "text": "Geändert nach diesem Backup: {0}"
+    },
+    {
+      "key": "sg_tip_more",
+      "text": "und {0} weitere"
+    },
+    {
+      "key": "sg_opt_status",
+      "text": "Backups: {0} · Speicherplatz: {1}"
+    },
+    {
+      "key": "sg_opt_enabled",
+      "text": "Backups erstellen"
+    },
+    {
+      "key": "sg_opt_limit",
+      "text": "Speicherlimit (GB)"
+    },
+    {
+      "key": "sg_opt_safe",
+      "text": "Sicherer Start nach Absturz beim Laden"
+    },
+    {
+      "key": "sg_opt_open",
+      "text": "Backups öffnen"
+    },
+    {
+      "key": "sg_opt_folder",
+      "text": "Backup-Ordner öffnen"
+    },
+    {
+      "key": "sg_opt_guide",
+      "text": "Anleitung anzeigen"
+    },
+    {
+      "key": "sg_guide_1",
+      "text": "Save Guard kopiert deine Stadt nach jedem Speichern und automatischen Speichern. Du musst nichts tun."
+    },
+    {
+      "key": "sg_guide_2",
+      "text": "Stadt kaputt? Öffne im Spiel das Fenster Laden und drücke auf Backups. Drücke auf Wiederherstellen und dann auf Laden. Die Stadt kommt als neuer Spielstand zurück. Nichts wird ersetzt."
+    },
+    {
+      "key": "sg_guide_3",
+      "text": "Achte auf „Lädt fehlerfrei“: Das Spiel hat diesen Spielstand ohne Fehler geöffnet. Drücke bei einem Backup, das du nie verlieren willst, auf Behalten."
+    },
+    {
+      "key": "sg_next",
+      "text": "Weiter"
+    },
+    {
+      "key": "sg_close",
+      "text": "Schließen"
+    }
+  ]
+}

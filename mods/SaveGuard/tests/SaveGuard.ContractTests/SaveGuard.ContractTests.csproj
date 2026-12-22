@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Local contract test: every game and Unity member that the built mod uses exists in the installed game.
+       When the game or the built mod is not there, the test passes with a message. It is NOT part of the CI (the game files are not on GitHub).
+       Run:  dotnet build -c Release ..\..\src\SaveGuard  and then  dotnet test
+       Another Steam library:  dotnet test -p:GameDir="D:\SteamLibrary\steamapps\common\Citystate Metropolis" -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <LangVersion>9.0</LangVersion>
+    <GameDir Condition="'$(GameDir)' == ''">C:\Program Files (x86)\Steam\steamapps\common\Citystate Metropolis</GameDir>
+    <ManagedDir Condition="'$(ManagedDir)' == ''">$(GameDir)\Citystate Metropolis_Data\Managed</ManagedDir>
+    <ModDll>$(MSBuildThisFileDirectory)..\..\src\SaveGuard\bin\Release\netstandard2.1\SaveGuard.dll</ModDll>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+      <_Parameter1>ManagedDir</_Parameter1>
+      <_Parameter2>$(ManagedDir)</_Parameter2>
+    </AssemblyAttribute>
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+      <_Parameter1>ModDll</_Parameter1>
+      <_Parameter2>$(ModDll)</_Parameter2>
+    </AssemblyAttribute>
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
+    <PackageReference Include="xunit" Version="2.9.2" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2" />
+  </ItemGroup>
+</Project>

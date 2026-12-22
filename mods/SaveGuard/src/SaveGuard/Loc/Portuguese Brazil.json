@@ -1,0 +1,252 @@
+{
+  "entries": [
+    {
+      "key": "sg_title",
+      "text": "Save Guard"
+    },
+    {
+      "key": "sg_backups",
+      "text": "Backups"
+    },
+    {
+      "key": "sg_tool_tip",
+      "text": "Save Guard. Último backup: {0}"
+    },
+    {
+      "key": "sg_tool_tip_none",
+      "text": "Save Guard. Ainda não há backup"
+    },
+    {
+      "key": "sg_city_summary",
+      "text": "Backups desta cidade: {0} · Todas as cidades: {1} de {2}"
+    },
+    {
+      "key": "sg_autosave",
+      "text": "Salvamento automático"
+    },
+    {
+      "key": "sg_residents",
+      "text": "População: {0}"
+    },
+    {
+      "key": "sg_mark_ok",
+      "text": "Carrega bem"
+    },
+    {
+      "key": "sg_mark_failed",
+      "text": "Não carregou"
+    },
+    {
+      "key": "sg_mark_before_game",
+      "text": "Antes da atualização do jogo {0}"
+    },
+    {
+      "key": "sg_mark_before_mods",
+      "text": "Antes de mudanças nos mods ({0})"
+    },
+    {
+      "key": "sg_mark_restore",
+      "text": "Antes de uma restauração"
+    },
+    {
+      "key": "sg_mark_older",
+      "text": "Antes de carregar um salvamento antigo"
+    },
+    {
+      "key": "sg_mark_newcity",
+      "text": "Antes de uma cidade nova com este nome"
+    },
+    {
+      "key": "sg_mark_warnings",
+      "text": "Salvo com avisos"
+    },
+    {
+      "key": "sg_keep",
+      "text": "Manter"
+    },
+    {
+      "key": "sg_kept",
+      "text": "Mantido"
+    },
+    {
+      "key": "sg_restore",
+      "text": "Restaurar"
+    },
+    {
+      "key": "sg_save_now",
+      "text": "Salvar e fazer backup agora"
+    },
+    {
+      "key": "sg_open_folder",
+      "text": "Abrir pasta"
+    },
+    {
+      "key": "sg_options",
+      "text": "Opções"
+    },
+    {
+      "key": "sg_load_list",
+      "text": "Abrir a lista Carregar"
+    },
+    {
+      "key": "sg_empty",
+      "text": "Ainda não há backups. O primeiro vem com o próximo salvamento ou salvamento automático."
+    },
+    {
+      "key": "sg_wait",
+      "text": "Lendo os backups..."
+    },
+    {
+      "key": "sg_msg_restoring",
+      "text": "Copiando o backup para os seus salvamentos..."
+    },
+    {
+      "key": "sg_msg_restored",
+      "text": "Restaurado como novo salvamento. Clique em Carregar."
+    },
+    {
+      "key": "sg_msg_restore_damaged",
+      "text": "Este backup está danificado. Nada foi alterado. Escolha outro."
+    },
+    {
+      "key": "sg_msg_restore_space",
+      "text": "Sem espaço em disco. Nada foi alterado."
+    },
+    {
+      "key": "sg_msg_restore_error",
+      "text": "A restauração falhou. Nada foi alterado."
+    },
+    {
+      "key": "sg_msg_crash",
+      "text": "O jogo fechou ao carregar {0}, ou logo depois, então não carregou essa cidade de novo. Restaure um backup ou tente outra vez pela lista Carregar."
+    },
+    {
+      "key": "sg_msg_crash_unknown",
+      "text": "O jogo fechou ao carregar uma cidade, ou logo depois, então não carregou nenhuma desta vez."
+    },
+    {
+      "key": "sg_msg_failed",
+      "text": "{0} não carregou. Restaure outro backup."
+    },
+    {
+      "key": "sg_msg_failed_none",
+      "text": "{0} não carregou. Ainda não há outro backup desta cidade."
+    },
+    {
+      "key": "sg_msg_changes",
+      "text": "Mudanças desde esse salvamento: {0}. Se puder, desfaça-as primeiro."
+    },
+    {
+      "key": "sg_change_added",
+      "text": "{0} (adicionado)"
+    },
+    {
+      "key": "sg_change_removed",
+      "text": "{0} (removido)"
+    },
+    {
+      "key": "sg_change_game",
+      "text": "versão do jogo {0}"
+    },
+    {
+      "key": "sg_msg_passive",
+      "text": "Outra instância do jogo está aberta. O Save Guard só funciona na primeira."
+    },
+    {
+      "key": "sg_msg_off",
+      "text": "Os backups estão desativados. Ative-os nas opções."
+    },
+    {
+      "key": "sg_msg_autosave_off",
+      "text": "O salvamento automático está desativado. O Save Guard só faz backup quando você salva."
+    },
+    {
+      "key": "sg_msg_backup_failed",
+      "text": "O Save Guard não conseguiu fazer um backup. Veja o console de mods (F7)."
+    },
+    {
+      "key": "sg_msg_low_space",
+      "text": "Sem espaço em disco para um backup."
+    },
+    {
+      "key": "sg_msg_limit",
+      "text": "Os backups que devem ficar são maiores que o limite do disco. Aumente o limite nas opções."
+    },
+    {
+      "key": "sg_msg_save_failed",
+      "text": "O jogo não conseguiu salvar. Seu último backup: {0}"
+    },
+    {
+      "key": "sg_msg_save_failed_none",
+      "text": "O jogo não conseguiu salvar."
+    },
+    {
+      "key": "sg_tip_ok",
+      "text": "\"Carrega bem\" significa que o jogo abriu este salvamento sem erros. Um backup sem marca ainda não foi aberto."
+    },
+    {
+      "key": "sg_tip_version",
+      "text": "Jogo: {0}"
+    },
+    {
+      "key": "sg_tip_mods",
+      "text": "Mods: {0}"
+    },
+    {
+      "key": "sg_tip_changes",
+      "text": "Mudou depois deste backup: {0}"
+    },
+    {
+      "key": "sg_tip_more",
+      "text": "e mais {0}"
+    },
+    {
+      "key": "sg_opt_status",
+      "text": "Backups: {0} · Espaço em disco: {1}"
+    },
+    {
+      "key": "sg_opt_enabled",
+      "text": "Fazer backups"
+    },
+    {
+      "key": "sg_opt_limit",
+      "text": "Limite de disco (GB)"
+    },
+    {
+      "key": "sg_opt_safe",
+      "text": "Início seguro após uma falha ao carregar"
+    },
+    {
+      "key": "sg_opt_open",
+      "text": "Abrir backups"
+    },
+    {
+      "key": "sg_opt_folder",
+      "text": "Abrir a pasta de backups"
+    },
+    {
+      "key": "sg_opt_guide",
+      "text": "Mostrar o guia"
+    },
+    {
+      "key": "sg_guide_1",
+      "text": "O Save Guard copia sua cidade após cada salvamento e salvamento automático. Você não precisa fazer nada."
+    },
+    {
+      "key": "sg_guide_2",
+      "text": "Cidade com problema? Abra a janela Carregar do jogo e clique em Backups. Clique em Restaurar e depois em Carregar. A cidade volta como um novo salvamento. Nada é substituído."
+    },
+    {
+      "key": "sg_guide_3",
+      "text": "Procure \"Carrega bem\": o jogo abriu esse salvamento sem erros. Clique em Manter num backup que você nunca quer perder."
+    },
+    {
+      "key": "sg_next",
+      "text": "Próximo"
+    },
+    {
+      "key": "sg_close",
+      "text": "Fechar"
+    }
+  ]
+}

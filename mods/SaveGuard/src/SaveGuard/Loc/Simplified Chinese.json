@@ -1,0 +1,252 @@
+{
+  "entries": [
+    {
+      "key": "sg_title",
+      "text": "Save Guard"
+    },
+    {
+      "key": "sg_backups",
+      "text": "备份"
+    },
+    {
+      "key": "sg_tool_tip",
+      "text": "Save Guard。上次备份：{0}"
+    },
+    {
+      "key": "sg_tool_tip_none",
+      "text": "Save Guard。暂无备份"
+    },
+    {
+      "key": "sg_city_summary",
+      "text": "本城市备份：{0} · 所有城市：{1}/{2}"
+    },
+    {
+      "key": "sg_autosave",
+      "text": "自动存档"
+    },
+    {
+      "key": "sg_residents",
+      "text": "人口：{0}"
+    },
+    {
+      "key": "sg_mark_ok",
+      "text": "可正常加载"
+    },
+    {
+      "key": "sg_mark_failed",
+      "text": "无法加载"
+    },
+    {
+      "key": "sg_mark_before_game",
+      "text": "游戏更新{0}之前"
+    },
+    {
+      "key": "sg_mark_before_mods",
+      "text": "模组变更前（{0}）"
+    },
+    {
+      "key": "sg_mark_restore",
+      "text": "还原前"
+    },
+    {
+      "key": "sg_mark_older",
+      "text": "加载旧存档前"
+    },
+    {
+      "key": "sg_mark_newcity",
+      "text": "创建同名新城市前"
+    },
+    {
+      "key": "sg_mark_warnings",
+      "text": "保存时有警告"
+    },
+    {
+      "key": "sg_keep",
+      "text": "保留"
+    },
+    {
+      "key": "sg_kept",
+      "text": "已保留"
+    },
+    {
+      "key": "sg_restore",
+      "text": "还原"
+    },
+    {
+      "key": "sg_save_now",
+      "text": "立即保存并备份"
+    },
+    {
+      "key": "sg_open_folder",
+      "text": "打开文件夹"
+    },
+    {
+      "key": "sg_options",
+      "text": "选项"
+    },
+    {
+      "key": "sg_load_list",
+      "text": "打开“加载”列表"
+    },
+    {
+      "key": "sg_empty",
+      "text": "暂无备份。下次保存或自动存档时会生成第一个。"
+    },
+    {
+      "key": "sg_wait",
+      "text": "正在读取备份..."
+    },
+    {
+      "key": "sg_msg_restoring",
+      "text": "正在将备份复制到你的存档..."
+    },
+    {
+      "key": "sg_msg_restored",
+      "text": "已还原为新存档。请点击“加载”。"
+    },
+    {
+      "key": "sg_msg_restore_damaged",
+      "text": "此备份已损坏。未做任何更改。请选择其他备份。"
+    },
+    {
+      "key": "sg_msg_restore_space",
+      "text": "磁盘空间不足。未做任何更改。"
+    },
+    {
+      "key": "sg_msg_restore_error",
+      "text": "还原失败。未做任何更改。"
+    },
+    {
+      "key": "sg_msg_crash",
+      "text": "游戏在加载{0}时或刚加载后关闭，因此没有再次加载。请还原一个备份，或从“加载”列表重试。"
+    },
+    {
+      "key": "sg_msg_crash_unknown",
+      "text": "游戏在加载城市时或刚加载后关闭，因此这次没有加载城市。"
+    },
+    {
+      "key": "sg_msg_failed",
+      "text": "{0}无法加载。请还原另一个备份。"
+    },
+    {
+      "key": "sg_msg_failed_none",
+      "text": "{0}无法加载，且暂无其他备份。"
+    },
+    {
+      "key": "sg_msg_changes",
+      "text": "自该存档以来的变更：{0}。如果可以，请先撤销这些变更。"
+    },
+    {
+      "key": "sg_change_added",
+      "text": "{0}（新增）"
+    },
+    {
+      "key": "sg_change_removed",
+      "text": "{0}（移除）"
+    },
+    {
+      "key": "sg_change_game",
+      "text": "游戏版本{0}"
+    },
+    {
+      "key": "sg_msg_passive",
+      "text": "已打开另一个游戏窗口。Save Guard 只在第一个窗口中运行。"
+    },
+    {
+      "key": "sg_msg_off",
+      "text": "备份已关闭。请在选项中开启。"
+    },
+    {
+      "key": "sg_msg_autosave_off",
+      "text": "自动存档已关闭。Save Guard 仅在你保存时备份。"
+    },
+    {
+      "key": "sg_msg_backup_failed",
+      "text": "Save Guard 无法创建备份。请查看模组控制台（F7）。"
+    },
+    {
+      "key": "sg_msg_low_space",
+      "text": "磁盘空间不足，无法备份。"
+    },
+    {
+      "key": "sg_msg_limit",
+      "text": "必须保留的备份超过了磁盘上限。请在选项中提高上限。"
+    },
+    {
+      "key": "sg_msg_save_failed",
+      "text": "游戏无法保存。你的上一个备份：{0}"
+    },
+    {
+      "key": "sg_msg_save_failed_none",
+      "text": "游戏无法保存。"
+    },
+    {
+      "key": "sg_tip_ok",
+      "text": "“可正常加载”表示游戏打开此存档时没有错误。没有标记的备份尚未打开过。"
+    },
+    {
+      "key": "sg_tip_version",
+      "text": "游戏：{0}"
+    },
+    {
+      "key": "sg_tip_mods",
+      "text": "模组：{0}"
+    },
+    {
+      "key": "sg_tip_changes",
+      "text": "此备份之后的变更：{0}"
+    },
+    {
+      "key": "sg_tip_more",
+      "text": "另外 {0} 个"
+    },
+    {
+      "key": "sg_opt_status",
+      "text": "备份：{0} · 磁盘空间：{1}"
+    },
+    {
+      "key": "sg_opt_enabled",
+      "text": "创建备份"
+    },
+    {
+      "key": "sg_opt_limit",
+      "text": "磁盘上限（GB）"
+    },
+    {
+      "key": "sg_opt_safe",
+      "text": "加载时崩溃后安全启动"
+    },
+    {
+      "key": "sg_opt_open",
+      "text": "打开备份"
+    },
+    {
+      "key": "sg_opt_folder",
+      "text": "打开备份文件夹"
+    },
+    {
+      "key": "sg_opt_guide",
+      "text": "显示指南"
+    },
+    {
+      "key": "sg_guide_1",
+      "text": "Save Guard 会在每次保存和自动存档后复制你的城市。你无需做任何事。"
+    },
+    {
+      "key": "sg_guide_2",
+      "text": "城市出问题了？打开游戏的“加载”窗口，点击“备份”。点击“还原”，然后点击“加载”。城市会作为新存档回来，不会替换任何内容。"
+    },
+    {
+      "key": "sg_guide_3",
+      "text": "留意“可正常加载”：游戏打开该存档时没有错误。对不想丢失的备份点击“保留”。"
+    },
+    {
+      "key": "sg_next",
+      "text": "下一步"
+    },
+    {
+      "key": "sg_close",
+      "text": "关闭"
+    }
+  ]
+}

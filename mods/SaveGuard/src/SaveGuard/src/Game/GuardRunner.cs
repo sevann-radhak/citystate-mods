@@ -1,0 +1,505 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Runtime.CompilerServices;
+using SaveGuard.Core;
+using SaveGuard.UI;
+using TMPro;
+using UnityEngine;
+using UnityEngine.Events;
+using UnityEngine.UI;
+
+namespace SaveGuard.Game
+{
+    public sealed class GuardRunner : MonoBehaviour
+    {
+        public enum NoticeKind { None, Crash, Failed }
+
+        private const long Gb = 1024L * 1024 * 1024;
+
+        private SaveGuardMod mod;
+        private GuardSettings settings;
+        private GuardCore core;
+        private Action<string> logError;
+        private string backupsFolder;
+        private DataManager subscribed;
+
+        private BackupsWindow window;
+        private GuideWindow guide;
+        private Button openButton;
+
+        private string currentCity;
+        private bool newCity;
+        private bool openWhenVisible;
+        private bool guideWaiting;
+        private float guideQuiet;
+        private NoticeKind notice;
+        private OpeningSave noticeSave;
+        private bool restoring;
+        private string restoreError;
+        private bool openLoadList;
+        private int pressCityAt = -1;
+        private string restoredCity, restoredSave;
+        private GameObject restoredItem;
+        private bool listSeen;
+        private readonly Queue<string> messages = new Queue<string>();
+        private float messageSeen;
+        private bool settingsChanged;
+        private float settingsChangedAt;
+        private int lastViewVersion = -1;
+        private int updateErrors;
+
+        private Action updateStep;
+        private Action<string> updateFailed;
+        private UnityAction toggleWindow;
+
+        public static GuardRunner Current { get; private set; }
+
+        public SaveGuardMod Mod => mod;
+        public GuardSettings Settings => settings;
+        public GuardCore Core => core;
+        public NoticeKind Notice => notice;
+        public OpeningSave NoticeSave => noticeSave;
+        public bool Restoring => restoring;
+        public string RestoreError => restoreError;
+        public string CurrentCity => currentCity;
+        public string BackupsFolder => backupsFolder;
+        public Action<string> LogError => logError;
+
+        public static GuardRunner Create(SaveGuardMod owner)
+        {
+            var go = new GameObject("Save Guard");
+            UnityEngine.Object.DontDestroyOnLoad(go);
+            GuardRunner runner = go.AddComponent<GuardRunner>();
+            runner.enabled = false;
+            Current = runner;
+            runner.Begin(owner);
+            runner.enabled = true;
+            return runner;
+        }
+
+        public static CityView FindCity(GuardView view, string city)
+        {
+            if (city == null) return null;
+            foreach (CityView c in view.Cities)
+            {
+                if (string.Equals(c.City, city, StringComparison.OrdinalIgnoreCase)) return c;
+            }
+            return null;
+        }
+
+        private void Begin(SaveGuardMod owner)
+        {
+            mod = owner;
+            logError = owner.LogError;
+            updateStep = UpdateStep;
+            updateFailed = UpdateFailed;
+            toggleWindow = () => Guard.Run(ToggleWindowStep, logError);
+
+            Directory.CreateDirectory(owner.SettingsFolder);
+            settings = SGModSettings.Load<GuardSettings>(owner);
+            bool file = File.Exists(Path.Combine(owner.SettingsFolder, "settings.json"));
+            bool unreadable = LimitRules.Unreadable(settings.limitGb, file);
+            settings.limitGb = LimitRules.Limit(settings.limitGb, file);
+            if (unreadable)
+            {
+                // Nothing is saved until the player changes an option: the file can be good at the next start.
+                settings.guideSeen = true;
+                owner.LogWarning("The options could not be read. Disk limit for this session: " + settings.limitGb + " GB.");
+            }
+            else if (settings.seenVersion != owner.Mod.manifest.version)
+            {
+                settings.seenVersion = owner.Mod.manifest.version;
+                SGModSettings.Save(owner, settings);
+            }
+
+            string root = Path.GetFullPath(Application.persistentDataPath);
+            backupsFolder = Path.Combine(root, "CityBackups");
+            core = new GuardCore(new CoreOptions
+            {
+                DataRoot = root,
+                MarkerPath = Path.Combine(owner.SettingsFolder, "loading.txt"),
+                Codec = new MemoryPackCodec(),
+                Log = owner.Log,
+            });
+            core.Enabled = settings.enabled;
+            core.LimitBytes = settings.limitGb * Gb;
+
+            OpeningSave crash = core.Start();
+            if (crash != null && settings.safeStart)
+            {
+                GameBridge.StartWithoutCity();
+                notice = NoticeKind.Crash;
+                noticeSave = crash;
+            }
+
+            Application.quitting += () => Guard.Run(Quitting, logError);
+            Loc.OnLanguageChanged += () => Guard.Run(LanguageChanged, logError);
+        }
+
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        public void SceneReady()
+        {
+            window = null;
+            guide = null;
+            openLoadList = false;
+            pressCityAt = -1;
+            restoredSave = null;
+            messages.Clear();
+            messageSeen = 0f;
+
+            DataManager dm = DataManager._;
+            if (dm != null && !ReferenceEquals(dm, subscribed))
+            {
+                subscribed = dm;
+                dm.SaveCompleted += ok => Guard.Run(() => SaveDone(ok), logError);
+                dm.LoadCompleted += ok => Guard.Run(() => LoadDone(ok), logError);
+            }
+
+            if (GameBridge.LoadRequested(out string folder))
+            {
+                // A new load begins: the message of the last one is over. If this one fails too, LoadDone sets it again.
+                notice = NoticeKind.None;
+                currentCity = CityOf(folder);
+                core.Opening(folder, GameBridge.Version(), GameBridge.ActiveMods(mod.Mod.manifest.id));
+            }
+            else
+            {
+                currentCity = null;
+                core.NoOpening();
+            }
+
+            openWhenVisible = notice != NoticeKind.None;
+            MakeButtons();
+        }
+
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        public void CityReady(bool loadedFromSave)
+        {
+            newCity = !loadedFromSave;
+            notice = NoticeKind.None;
+            guideWaiting = !settings.guideSeen;
+            guideQuiet = 0f;
+        }
+
+        public void OpenWindow()
+        {
+            if (window != null) return;
+            core.Rescan();
+            window = new BackupsWindow(this, () => Guard.Run(WindowClosed, logError));
+        }
+
+        public void CloseWindow()
+        {
+            if (window == null) return;
+            if (window.Alive) window.Close();
+            else WindowClosed();
+        }
+
+        public void OpenGuide()
+        {
+            if (guide != null) return;
+            guide = new GuideWindow(logError, () => Guard.Run(GuideClosed, logError));
+        }
+
+        public void OpenLoadList() => OpenLoadList(null, null);
+
+        // The next Update opens the list, as soon as the game is not busy.
+        private void OpenLoadList(string city, string save)
+        {
+            CloseWindow();
+            restoredCity = city;
+            restoredSave = save;
+            openLoadList = true;
+        }
+
+        public void OpenBackupFolder()
+        {
+            GameBridge.OpenFolder(backupsFolder);
+        }
+
+        public void Restore(string id)
+        {
+            restoring = core.Restore(id);
+            restoreError = null;
+        }
+
+        public void SetEnabled(bool value)
+        {
+            settings.enabled = value;
+            core.Enabled = value;
+            MarkSettings();
+        }
+
+        public void SetLimitGb(int value)
+        {
+            settings.limitGb = value;
+            core.LimitBytes = value * Gb;
+            MarkSettings();
+        }
+
+        public void SetSafeStart(bool value)
+        {
+            settings.safeStart = value;
+            MarkSettings();
+        }
+
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        private void SaveDone(bool ok)
+        {
+            if (ok)
+            {
+                string folder = GameBridge.CompletedFolder();
+                currentCity = CityOf(folder);
+                core.Saved(folder, GameBridge.Version(), GameBridge.ActiveMods(mod.Mod.manifest.id),
+                    GameBridge.SaveWarnings(), newCity);
+                newCity = false;
+                return;
+            }
+
+            CityView city = FindCity(core.View, currentCity);
+            if (city != null && city.Backups.Length > 0)
+                messages.Enqueue(Texts.Get("sg_msg_save_failed", GameBridge.Date(city.Backups[0].SaveTicks)));
+            else
+                messages.Enqueue(Texts.Get("sg_msg_save_failed_none"));
+        }
+
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        private void LoadDone(bool ok)
+        {
+            core.Loaded(ok);
+            notice = NoticeKind.None;
+            if (ok || string.IsNullOrEmpty(core.LastOpening?.City)) return;
+            notice = NoticeKind.Failed;
+            noticeSave = core.LastOpening;
+        }
+
+        private void Update() => Guard.Run(updateStep, updateFailed);
+
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        private void UpdateStep()
+        {
+            UpdateWork();
+            updateErrors = 0;
+        }
+
+        private void UpdateWork()
+        {
+            core.Paused = GameBridge.Loading() || GameBridge.Busy();
+            core.Tick();
+            if (settingsChanged && Time.unscaledTime - settingsChangedAt > 0.5f) SaveSettings();
+
+            // The events wait until the player can see a message.
+            if (GameBridge.Loading() || !GameBridge.CanTalk()) return;
+            while (core.TryTakeEvent(out GuardEvent e)) HandleEvent(e);
+
+            if (openWhenVisible)
+            {
+                openWhenVisible = false;
+                OpenWindow();
+            }
+            else if (guideWaiting && window == null && GuideTime())
+            {
+                guideWaiting = false;
+                settings.guideSeen = true;
+                SaveSettings();
+                OpenGuide();
+            }
+
+            // The game can change the scene while the window is open: its objects are gone, but the close action did not run.
+            if (window != null && !window.Alive) window = null;
+            if (window != null) window.Refresh();
+
+            UpdateLoadList();
+            UpdateMessages();
+
+            if (core.ViewVersion != lastViewVersion)
+            {
+                lastViewVersion = core.ViewVersion;
+                UpdateToolTip();
+            }
+        }
+
+        // Other mods show a welcome window too. The guide comes when no window and no tool was open for 4 seconds.
+        // The first frames of a city are long: each one counts as 0.1 seconds at most.
+        private bool GuideTime()
+        {
+            guideQuiet = GameBridge.PlayerIsBusy() ? 0f : guideQuiet + Mathf.Min(Time.unscaledDeltaTime, 0.1f);
+            return guideQuiet >= 4f;
+        }
+
+        // The game keeps the last city and selects its newest save, each time that it makes the list: also after an autosave
+        // while the player reads the list. After a restore, the restored save must stay selected until the panel closes.
+        private void UpdateLoadList()
+        {
+            if (openLoadList)
+            {
+                if (GameBridge.Busy()) return;
+                openLoadList = false;
+                listSeen = false;
+                restoredItem = null;
+                GameBridge.OpenLoadList();
+                pressCityAt = Time.frameCount + 2;   // the old items leave the list at the end of the frame
+            }
+            else if (pressCityAt >= 0)
+            {
+                if (Time.frameCount < pressCityAt) return;
+                pressCityAt = -1;
+                GameBridge.PressCity(restoredCity);
+            }
+            else if (restoredSave != null && GameBridge.SavePanelOpen())
+            {
+                listSeen = true;
+                if (restoredItem != null) return;
+                restoredItem = GameBridge.FindSave(restoredSave);
+                if (restoredItem != null) GameBridge.Press(restoredItem);
+            }
+            else if (listSeen)
+            {
+                restoredSave = null;
+            }
+        }
+
+        // A message leaves the queue when the player saw it for 4 seconds in total.
+        private void UpdateMessages()
+        {
+            if (messages.Count == 0 || !GameBridge.ShowMessage(messages.Peek())) return;
+            messageSeen += Time.unscaledDeltaTime;
+            if (messageSeen < 4f) return;
+            messages.Dequeue();
+            messageSeen = 0f;
+        }
+
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        private void HandleEvent(GuardEvent e)
+        {
+            switch (e.Type)
+            {
+                case GuardEventType.BackupFailed:
+                    messages.Enqueue(Texts.Get("sg_msg_backup_failed"));
+                    break;
+                case GuardEventType.LowSpace:
+                    messages.Enqueue(Texts.Get("sg_msg_low_space"));
+                    break;
+                case GuardEventType.LimitTooSmall:
+                    messages.Enqueue(Texts.Get("sg_msg_limit"));
+                    break;
+                case GuardEventType.RestoreDone:
+                    restoring = false;
+                    notice = NoticeKind.None;
+                    OpenLoadList(FindCity(core.View, e.City)?.CityName, Layout.SaveName(e.Detail));
+                    messages.Enqueue(Texts.Get("sg_msg_restored"));
+                    break;
+                case GuardEventType.RestoreFailed:
+                    restoring = false;
+                    restoreError = e.Detail;
+                    if (window == null) messages.Enqueue(Texts.RestoreFailure(e.Detail));
+                    break;
+            }
+        }
+
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        private void ToggleWindowStep()
+        {
+            if (window != null && window.Alive)
+            {
+                window.Close();
+                return;
+            }
+            window = null;
+            OpenWindow();
+        }
+
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        private void WindowClosed()
+        {
+            window = null;
+            notice = NoticeKind.None;
+            restoreError = null;
+        }
+
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        private void GuideClosed() => guide = null;
+
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        private void MakeButtons()
+        {
+            if (openButton == null)
+                Guard.Run(() => openButton = GameBridge.AddSaveTab(Texts.Get("sg_backups"), toggleWindow), logError);
+
+            if (openButton != null)
+            {
+                Fit.Text(openButton);
+            }
+            else
+            {
+                openButton = Fit.Text(SGModUIResources._.CreateButton(GameBridge.LoadPanel(), Texts.Get("sg_backups"),
+                    0, 0, 420, 72, toggleWindow));
+                var rect = (RectTransform)openButton.transform;
+                rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(0.5f, 0.5f);
+                rect.sizeDelta = new Vector2(420, 72);
+                rect.anchoredPosition = new Vector2(524, -720);
+                mod.Log("The place of the tab is not free: the Backups button is in the Load window.");
+            }
+            UpdateToolTip();
+        }
+
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        private void UpdateToolTip()
+        {
+            if (openButton != null) SGModUIResources.SetTooltip(openButton, ToolTipText());
+        }
+
+        private string ToolTipText()
+        {
+            CityView city = FindCity(core.View, currentCity);
+            if (city == null || city.Backups.Length == 0) return Texts.Get("sg_tool_tip_none");
+            return Texts.Get("sg_tool_tip", GameBridge.Date(city.Backups[0].SaveTicks));
+        }
+
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        private void LanguageChanged()
+        {
+            UpdateToolTip();
+            if (openButton != null)
+                openButton.GetComponentInChildren<TMP_Text>(true).text = Texts.Get("sg_backups");
+            if (window != null) window.Invalidate();
+        }
+
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        private void Quitting()
+        {
+            if (settingsChanged) SaveSettings();
+            core.Quit();
+        }
+
+        private void UpdateFailed(string message)
+        {
+            logError(message);
+            if (++updateErrors == 10)
+            {
+                logError("Save Guard stopped its Update after 10 errors in a row. Backups continue.");
+                core.Paused = false;
+                enabled = false;
+            }
+        }
+
+        private void MarkSettings()
+        {
+            settingsChanged = true;
+            settingsChangedAt = Time.unscaledTime;
+        }
+
+        private void SaveSettings()
+        {
+            SGModSettings.Save(mod, settings);
+            settingsChanged = false;
+        }
+
+        private static string CityOf(string slotFolder)
+        {
+            string trimmed = slotFolder.TrimEnd('\\', '/');
+            return Path.GetFileName(Path.GetDirectoryName(trimmed));
+        }
+    }
+}

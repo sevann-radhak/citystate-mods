@@ -1,0 +1,252 @@
+{
+  "entries": [
+    {
+      "key": "sg_title",
+      "text": "Save Guard"
+    },
+    {
+      "key": "sg_backups",
+      "text": "백업"
+    },
+    {
+      "key": "sg_tool_tip",
+      "text": "Save Guard. 마지막 백업: {0}"
+    },
+    {
+      "key": "sg_tool_tip_none",
+      "text": "Save Guard. 아직 백업이 없습니다"
+    },
+    {
+      "key": "sg_city_summary",
+      "text": "이 도시의 백업: {0} · 전체 도시: {1} / {2}"
+    },
+    {
+      "key": "sg_autosave",
+      "text": "자동 저장"
+    },
+    {
+      "key": "sg_residents",
+      "text": "인구: {0}"
+    },
+    {
+      "key": "sg_mark_ok",
+      "text": "불러오기 정상"
+    },
+    {
+      "key": "sg_mark_failed",
+      "text": "불러오기 실패"
+    },
+    {
+      "key": "sg_mark_before_game",
+      "text": "게임 업데이트 {0} 전"
+    },
+    {
+      "key": "sg_mark_before_mods",
+      "text": "모드 변경 전 ({0})"
+    },
+    {
+      "key": "sg_mark_restore",
+      "text": "복원 전"
+    },
+    {
+      "key": "sg_mark_older",
+      "text": "이전 저장 파일을 불러오기 전"
+    },
+    {
+      "key": "sg_mark_newcity",
+      "text": "같은 이름의 새 도시를 만들기 전"
+    },
+    {
+      "key": "sg_mark_warnings",
+      "text": "경고와 함께 저장됨"
+    },
+    {
+      "key": "sg_keep",
+      "text": "보관"
+    },
+    {
+      "key": "sg_kept",
+      "text": "보관됨"
+    },
+    {
+      "key": "sg_restore",
+      "text": "복원"
+    },
+    {
+      "key": "sg_save_now",
+      "text": "지금 저장하고 백업"
+    },
+    {
+      "key": "sg_open_folder",
+      "text": "폴더 열기"
+    },
+    {
+      "key": "sg_options",
+      "text": "옵션"
+    },
+    {
+      "key": "sg_load_list",
+      "text": "불러오기 목록 열기"
+    },
+    {
+      "key": "sg_empty",
+      "text": "아직 백업이 없습니다. 첫 백업은 다음 저장이나 자동 저장 때 만들어집니다."
+    },
+    {
+      "key": "sg_wait",
+      "text": "백업을 읽는 중..."
+    },
+    {
+      "key": "sg_msg_restoring",
+      "text": "백업을 저장 파일로 복사하는 중..."
+    },
+    {
+      "key": "sg_msg_restored",
+      "text": "새 저장 파일로 복원했습니다. 불러오기를 누르세요."
+    },
+    {
+      "key": "sg_msg_restore_damaged",
+      "text": "이 백업이 손상되었습니다. 아무것도 바뀌지 않았습니다. 다른 백업을 선택하세요."
+    },
+    {
+      "key": "sg_msg_restore_space",
+      "text": "디스크 공간이 부족합니다. 아무것도 바뀌지 않았습니다."
+    },
+    {
+      "key": "sg_msg_restore_error",
+      "text": "복원에 실패했습니다. 아무것도 바뀌지 않았습니다."
+    },
+    {
+      "key": "sg_msg_crash",
+      "text": "{0}을(를) 불러오는 도중 또는 직후에 게임이 종료되어 다시 불러오지 않았습니다. 백업을 복원하거나 불러오기 목록에서 다시 시도하세요."
+    },
+    {
+      "key": "sg_msg_crash_unknown",
+      "text": "도시를 불러오는 도중 또는 직후에 게임이 종료되어 이번에는 도시를 불러오지 않았습니다."
+    },
+    {
+      "key": "sg_msg_failed",
+      "text": "{0}을(를) 불러오지 못했습니다. 다른 백업을 복원하세요."
+    },
+    {
+      "key": "sg_msg_failed_none",
+      "text": "{0}을(를) 불러오지 못했습니다. 아직 다른 백업이 없습니다."
+    },
+    {
+      "key": "sg_msg_changes",
+      "text": "그 저장 이후 변경 사항: {0}. 가능하면 먼저 되돌리세요."
+    },
+    {
+      "key": "sg_change_added",
+      "text": "{0} (추가됨)"
+    },
+    {
+      "key": "sg_change_removed",
+      "text": "{0} (제거됨)"
+    },
+    {
+      "key": "sg_change_game",
+      "text": "게임 버전 {0}"
+    },
+    {
+      "key": "sg_msg_passive",
+      "text": "게임이 이미 다른 창에서 열려 있습니다. Save Guard는 첫 번째 게임에서만 작동합니다."
+    },
+    {
+      "key": "sg_msg_off",
+      "text": "백업이 꺼져 있습니다. 옵션에서 켜세요."
+    },
+    {
+      "key": "sg_msg_autosave_off",
+      "text": "자동 저장이 꺼져 있습니다. Save Guard는 직접 저장할 때만 백업합니다."
+    },
+    {
+      "key": "sg_msg_backup_failed",
+      "text": "Save Guard가 백업을 만들지 못했습니다. 모드 콘솔(F7)을 확인하세요."
+    },
+    {
+      "key": "sg_msg_low_space",
+      "text": "백업할 디스크 공간이 부족합니다."
+    },
+    {
+      "key": "sg_msg_limit",
+      "text": "보관해야 하는 백업의 크기가 디스크 한도를 넘습니다. 옵션에서 한도를 올리세요."
+    },
+    {
+      "key": "sg_msg_save_failed",
+      "text": "게임을 저장하지 못했습니다. 마지막 백업: {0}"
+    },
+    {
+      "key": "sg_msg_save_failed_none",
+      "text": "게임을 저장하지 못했습니다."
+    },
+    {
+      "key": "sg_tip_ok",
+      "text": "\"불러오기 정상\"은 게임이 이 저장 파일을 오류 없이 열었다는 뜻입니다. 표시가 없는 백업은 아직 열린 적이 없습니다."
+    },
+    {
+      "key": "sg_tip_version",
+      "text": "게임: {0}"
+    },
+    {
+      "key": "sg_tip_mods",
+      "text": "모드: {0}"
+    },
+    {
+      "key": "sg_tip_changes",
+      "text": "이 백업 이후 변경됨: {0}"
+    },
+    {
+      "key": "sg_tip_more",
+      "text": "외 {0}개"
+    },
+    {
+      "key": "sg_opt_status",
+      "text": "백업: {0} · 디스크 공간: {1}"
+    },
+    {
+      "key": "sg_opt_enabled",
+      "text": "백업 만들기"
+    },
+    {
+      "key": "sg_opt_limit",
+      "text": "디스크 한도(GB)"
+    },
+    {
+      "key": "sg_opt_safe",
+      "text": "불러오기 중 충돌 후 안전 시작"
+    },
+    {
+      "key": "sg_opt_open",
+      "text": "백업 열기"
+    },
+    {
+      "key": "sg_opt_folder",
+      "text": "백업 폴더 열기"
+    },
+    {
+      "key": "sg_opt_guide",
+      "text": "가이드 보기"
+    },
+    {
+      "key": "sg_guide_1",
+      "text": "Save Guard는 저장하거나 자동 저장할 때마다 도시를 복사합니다. 아무것도 하지 않아도 됩니다."
+    },
+    {
+      "key": "sg_guide_2",
+      "text": "도시가 망가졌나요? 게임의 불러오기 창을 열고 백업을 누르세요. 복원을 누른 다음 불러오기를 누르세요. 도시가 새 저장 파일로 돌아옵니다. 아무것도 대체되지 않습니다."
+    },
+    {
+      "key": "sg_guide_3",
+      "text": "\"불러오기 정상\" 표시를 찾으세요. 게임이 그 저장 파일을 오류 없이 열었다는 뜻입니다. 잃고 싶지 않은 백업은 보관을 누르세요."
+    },
+    {
+      "key": "sg_next",
+      "text": "다음"
+    },
+    {
+      "key": "sg_close",
+      "text": "닫기"
+    }
+  ]
+}

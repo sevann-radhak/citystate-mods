@@ -1,0 +1,252 @@
+{
+  "entries": [
+    {
+      "key": "sg_title",
+      "text": "Save Guard"
+    },
+    {
+      "key": "sg_backups",
+      "text": "Back-ups"
+    },
+    {
+      "key": "sg_tool_tip",
+      "text": "Save Guard. Laatste back-up: {0}"
+    },
+    {
+      "key": "sg_tool_tip_none",
+      "text": "Save Guard. Nog geen back-up"
+    },
+    {
+      "key": "sg_city_summary",
+      "text": "Back-ups van deze stad: {0} · Alle steden: {1} van {2}"
+    },
+    {
+      "key": "sg_autosave",
+      "text": "Automatische opslag"
+    },
+    {
+      "key": "sg_residents",
+      "text": "Bevolking: {0}"
+    },
+    {
+      "key": "sg_mark_ok",
+      "text": "Laadt goed"
+    },
+    {
+      "key": "sg_mark_failed",
+      "text": "Laden mislukt"
+    },
+    {
+      "key": "sg_mark_before_game",
+      "text": "Vóór spelupdate {0}"
+    },
+    {
+      "key": "sg_mark_before_mods",
+      "text": "Vóór mod-wijzigingen ({0})"
+    },
+    {
+      "key": "sg_mark_restore",
+      "text": "Vóór een herstelactie"
+    },
+    {
+      "key": "sg_mark_older",
+      "text": "Vóór het laden van een oudere opslag"
+    },
+    {
+      "key": "sg_mark_newcity",
+      "text": "Vóór een nieuwe stad met deze naam"
+    },
+    {
+      "key": "sg_mark_warnings",
+      "text": "Opgeslagen met waarschuwingen"
+    },
+    {
+      "key": "sg_keep",
+      "text": "Bewaren"
+    },
+    {
+      "key": "sg_kept",
+      "text": "Bewaard"
+    },
+    {
+      "key": "sg_restore",
+      "text": "Herstellen"
+    },
+    {
+      "key": "sg_save_now",
+      "text": "Nu opslaan en back-up maken"
+    },
+    {
+      "key": "sg_open_folder",
+      "text": "Map openen"
+    },
+    {
+      "key": "sg_options",
+      "text": "Opties"
+    },
+    {
+      "key": "sg_load_list",
+      "text": "Open de lijst Laden"
+    },
+    {
+      "key": "sg_empty",
+      "text": "Nog geen back-ups. De eerste komt bij de volgende opslag of automatische opslag."
+    },
+    {
+      "key": "sg_wait",
+      "text": "Back-ups lezen..."
+    },
+    {
+      "key": "sg_msg_restoring",
+      "text": "Back-up naar je opslagen kopiëren..."
+    },
+    {
+      "key": "sg_msg_restored",
+      "text": "Hersteld als nieuwe opslag. Druk op Laden."
+    },
+    {
+      "key": "sg_msg_restore_damaged",
+      "text": "Deze back-up is beschadigd. Er is niets veranderd. Kies een andere."
+    },
+    {
+      "key": "sg_msg_restore_space",
+      "text": "Niet genoeg schijfruimte. Er is niets veranderd."
+    },
+    {
+      "key": "sg_msg_restore_error",
+      "text": "Herstellen is mislukt. Er is niets veranderd."
+    },
+    {
+      "key": "sg_msg_crash",
+      "text": "Het spel sloot af tijdens het laden van {0}, of kort erna, en laadde de stad daarom niet opnieuw. Herstel een back-up of probeer het opnieuw via de lijst Laden."
+    },
+    {
+      "key": "sg_msg_crash_unknown",
+      "text": "Het spel sloot af tijdens het laden van een stad, of kort erna, en laadde er deze keer geen."
+    },
+    {
+      "key": "sg_msg_failed",
+      "text": "{0} kon niet worden geladen. Herstel een andere back-up."
+    },
+    {
+      "key": "sg_msg_failed_none",
+      "text": "{0} kon niet worden geladen. Er is nog geen andere back-up."
+    },
+    {
+      "key": "sg_msg_changes",
+      "text": "Veranderingen sinds die opslag: {0}. Maak ze zo mogelijk eerst ongedaan."
+    },
+    {
+      "key": "sg_change_added",
+      "text": "{0} (toegevoegd)"
+    },
+    {
+      "key": "sg_change_removed",
+      "text": "{0} (verwijderd)"
+    },
+    {
+      "key": "sg_change_game",
+      "text": "spelversie {0}"
+    },
+    {
+      "key": "sg_msg_passive",
+      "text": "Het spel is al geopend in een ander venster. Save Guard werkt alleen in het eerste."
+    },
+    {
+      "key": "sg_msg_off",
+      "text": "Back-ups staan uit. Zet ze aan in de opties."
+    },
+    {
+      "key": "sg_msg_autosave_off",
+      "text": "Automatisch opslaan staat uit. Save Guard maakt alleen een back-up als je opslaat."
+    },
+    {
+      "key": "sg_msg_backup_failed",
+      "text": "Save Guard kon geen back-up maken. Zie de modconsole (F7)."
+    },
+    {
+      "key": "sg_msg_low_space",
+      "text": "Niet genoeg schijfruimte voor een back-up."
+    },
+    {
+      "key": "sg_msg_limit",
+      "text": "De back-ups die moeten blijven nemen meer ruimte in dan de schijflimiet. Verhoog de limiet in de opties."
+    },
+    {
+      "key": "sg_msg_save_failed",
+      "text": "Opslaan is mislukt. Je laatste back-up: {0}"
+    },
+    {
+      "key": "sg_msg_save_failed_none",
+      "text": "Opslaan is mislukt."
+    },
+    {
+      "key": "sg_tip_ok",
+      "text": "\"Laadt goed\" betekent dat het spel deze opslag zonder fouten heeft geopend. Een back-up zonder markering is nog niet geopend."
+    },
+    {
+      "key": "sg_tip_version",
+      "text": "Spel: {0}"
+    },
+    {
+      "key": "sg_tip_mods",
+      "text": "Mods: {0}"
+    },
+    {
+      "key": "sg_tip_changes",
+      "text": "Veranderd na deze back-up: {0}"
+    },
+    {
+      "key": "sg_tip_more",
+      "text": "en {0} meer"
+    },
+    {
+      "key": "sg_opt_status",
+      "text": "Back-ups: {0} · Schijfruimte: {1}"
+    },
+    {
+      "key": "sg_opt_enabled",
+      "text": "Back-ups maken"
+    },
+    {
+      "key": "sg_opt_limit",
+      "text": "Schijflimiet (GB)"
+    },
+    {
+      "key": "sg_opt_safe",
+      "text": "Veilig starten na een crash tijdens het laden"
+    },
+    {
+      "key": "sg_opt_open",
+      "text": "Back-ups openen"
+    },
+    {
+      "key": "sg_opt_folder",
+      "text": "Back-upmap openen"
+    },
+    {
+      "key": "sg_opt_guide",
+      "text": "Handleiding tonen"
+    },
+    {
+      "key": "sg_guide_1",
+      "text": "Save Guard kopieert je stad na elke opslag en automatische opslag. Je hoeft niets te doen."
+    },
+    {
+      "key": "sg_guide_2",
+      "text": "Stad kapot? Open het venster Laden van het spel en druk op Back-ups. Druk op Herstellen en dan op Laden. De stad komt terug als nieuwe opslag. Er wordt niets vervangen."
+    },
+    {
+      "key": "sg_guide_3",
+      "text": "Zoek naar \"Laadt goed\": het spel heeft die opslag zonder fouten geopend. Druk op Bewaren bij een back-up die je nooit kwijt wilt."
+    },
+    {
+      "key": "sg_next",
+      "text": "Volgende"
+    },
+    {
+      "key": "sg_close",
+      "text": "Sluiten"
+    }
+  ]
+}

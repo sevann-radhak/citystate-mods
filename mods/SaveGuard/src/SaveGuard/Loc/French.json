@@ -1,0 +1,252 @@
+{
+  "entries": [
+    {
+      "key": "sg_title",
+      "text": "Save Guard"
+    },
+    {
+      "key": "sg_backups",
+      "text": "Copies de secours"
+    },
+    {
+      "key": "sg_tool_tip",
+      "text": "Save Guard. Dernière copie : {0}"
+    },
+    {
+      "key": "sg_tool_tip_none",
+      "text": "Save Guard. Aucune copie pour l'instant"
+    },
+    {
+      "key": "sg_city_summary",
+      "text": "Copies de cette ville : {0} · Toutes les villes : {1} sur {2}"
+    },
+    {
+      "key": "sg_autosave",
+      "text": "Sauvegarde auto"
+    },
+    {
+      "key": "sg_residents",
+      "text": "Population : {0}"
+    },
+    {
+      "key": "sg_mark_ok",
+      "text": "Se charge bien"
+    },
+    {
+      "key": "sg_mark_failed",
+      "text": "Échec du chargement"
+    },
+    {
+      "key": "sg_mark_before_game",
+      "text": "Avant la mise à jour du jeu {0}"
+    },
+    {
+      "key": "sg_mark_before_mods",
+      "text": "Avant les changements de mods ({0})"
+    },
+    {
+      "key": "sg_mark_restore",
+      "text": "Avant une restauration"
+    },
+    {
+      "key": "sg_mark_older",
+      "text": "Avant d'ouvrir une ancienne sauvegarde"
+    },
+    {
+      "key": "sg_mark_newcity",
+      "text": "Avant une nouvelle ville du même nom"
+    },
+    {
+      "key": "sg_mark_warnings",
+      "text": "Sauvegardée avec avertissements"
+    },
+    {
+      "key": "sg_keep",
+      "text": "Garder"
+    },
+    {
+      "key": "sg_kept",
+      "text": "Gardée"
+    },
+    {
+      "key": "sg_restore",
+      "text": "Restaurer"
+    },
+    {
+      "key": "sg_save_now",
+      "text": "Sauvegarder et copier maintenant"
+    },
+    {
+      "key": "sg_open_folder",
+      "text": "Ouvrir le dossier"
+    },
+    {
+      "key": "sg_options",
+      "text": "Options"
+    },
+    {
+      "key": "sg_load_list",
+      "text": "Ouvrir la liste Charger"
+    },
+    {
+      "key": "sg_empty",
+      "text": "Aucune copie pour l'instant. La première arrive à la prochaine sauvegarde ou sauvegarde auto."
+    },
+    {
+      "key": "sg_wait",
+      "text": "Lecture des copies..."
+    },
+    {
+      "key": "sg_msg_restoring",
+      "text": "Copie en cours vers vos sauvegardes..."
+    },
+    {
+      "key": "sg_msg_restored",
+      "text": "Restaurée comme nouvelle sauvegarde. Cliquez sur Charger."
+    },
+    {
+      "key": "sg_msg_restore_damaged",
+      "text": "Cette copie est endommagée. Rien n'a été modifié. Choisissez-en une autre."
+    },
+    {
+      "key": "sg_msg_restore_space",
+      "text": "Espace disque insuffisant. Rien n'a été modifié."
+    },
+    {
+      "key": "sg_msg_restore_error",
+      "text": "La restauration a échoué. Rien n'a été modifié."
+    },
+    {
+      "key": "sg_msg_crash",
+      "text": "Le jeu s'est fermé pendant le chargement de {0}, ou juste après, donc il n'a pas rechargé cette ville. Restaurez une copie ou réessayez depuis la liste Charger."
+    },
+    {
+      "key": "sg_msg_crash_unknown",
+      "text": "Le jeu s'est fermé pendant le chargement d'une ville, ou juste après, donc il n'en a chargé aucune cette fois."
+    },
+    {
+      "key": "sg_msg_failed",
+      "text": "{0} : échec du chargement. Restaurez une autre copie."
+    },
+    {
+      "key": "sg_msg_failed_none",
+      "text": "{0} : échec du chargement. Il n'existe pas encore d'autre copie."
+    },
+    {
+      "key": "sg_msg_changes",
+      "text": "Changements depuis cette sauvegarde : {0}. Si possible, annulez-les d'abord."
+    },
+    {
+      "key": "sg_change_added",
+      "text": "{0} (ajouté)"
+    },
+    {
+      "key": "sg_change_removed",
+      "text": "{0} (retiré)"
+    },
+    {
+      "key": "sg_change_game",
+      "text": "version du jeu {0}"
+    },
+    {
+      "key": "sg_msg_passive",
+      "text": "Une autre fenêtre du jeu est ouverte. Save Guard ne fonctionne que dans la première."
+    },
+    {
+      "key": "sg_msg_off",
+      "text": "Les copies sont désactivées. Activez-les dans les options."
+    },
+    {
+      "key": "sg_msg_autosave_off",
+      "text": "La sauvegarde auto est désactivée. Save Guard ne copie que quand vous sauvegardez."
+    },
+    {
+      "key": "sg_msg_backup_failed",
+      "text": "Save Guard n'a pas pu faire de copie. Voir la console des mods (F7)."
+    },
+    {
+      "key": "sg_msg_low_space",
+      "text": "Espace disque insuffisant pour une copie."
+    },
+    {
+      "key": "sg_msg_limit",
+      "text": "Les copies à conserver dépassent la limite du disque. Augmentez la limite dans les options."
+    },
+    {
+      "key": "sg_msg_save_failed",
+      "text": "Le jeu n'a pas pu sauvegarder. Votre dernière copie : {0}"
+    },
+    {
+      "key": "sg_msg_save_failed_none",
+      "text": "Le jeu n'a pas pu sauvegarder."
+    },
+    {
+      "key": "sg_tip_ok",
+      "text": "« Se charge bien » signifie que le jeu a ouvert cette sauvegarde sans erreur. Une copie sans marque n'a pas encore été ouverte."
+    },
+    {
+      "key": "sg_tip_version",
+      "text": "Jeu : {0}"
+    },
+    {
+      "key": "sg_tip_mods",
+      "text": "Mods : {0}"
+    },
+    {
+      "key": "sg_tip_changes",
+      "text": "Modifié après cette copie : {0}"
+    },
+    {
+      "key": "sg_tip_more",
+      "text": "et {0} de plus"
+    },
+    {
+      "key": "sg_opt_status",
+      "text": "Copies : {0} · Espace disque : {1}"
+    },
+    {
+      "key": "sg_opt_enabled",
+      "text": "Faire des copies"
+    },
+    {
+      "key": "sg_opt_limit",
+      "text": "Limite disque (Go)"
+    },
+    {
+      "key": "sg_opt_safe",
+      "text": "Démarrage sûr après un plantage au chargement"
+    },
+    {
+      "key": "sg_opt_open",
+      "text": "Ouvrir les copies"
+    },
+    {
+      "key": "sg_opt_folder",
+      "text": "Ouvrir le dossier des copies"
+    },
+    {
+      "key": "sg_opt_guide",
+      "text": "Afficher le guide"
+    },
+    {
+      "key": "sg_guide_1",
+      "text": "Save Guard copie votre ville après chaque sauvegarde et sauvegarde auto. Vous n'avez rien à faire."
+    },
+    {
+      "key": "sg_guide_2",
+      "text": "Ville cassée ? Ouvrez la fenêtre Charger du jeu et cliquez sur Copies de secours. Cliquez sur Restaurer, puis sur Charger. La ville revient comme nouvelle sauvegarde. Rien n'est remplacé."
+    },
+    {
+      "key": "sg_guide_3",
+      "text": "Repérez « Se charge bien » : le jeu a ouvert cette sauvegarde sans erreur. Cliquez sur Garder pour une copie que vous ne voulez jamais perdre."
+    },
+    {
+      "key": "sg_next",
+      "text": "Suivant"
+    },
+    {
+      "key": "sg_close",
+      "text": "Fermer"
+    }
+  ]
+}

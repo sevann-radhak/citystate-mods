@@ -1,0 +1,252 @@
+{
+  "entries": [
+    {
+      "key": "sg_title",
+      "text": "Save Guard"
+    },
+    {
+      "key": "sg_backups",
+      "text": "Kopie zapasowe"
+    },
+    {
+      "key": "sg_tool_tip",
+      "text": "Save Guard. Ostatnia kopia: {0}"
+    },
+    {
+      "key": "sg_tool_tip_none",
+      "text": "Save Guard. Brak kopii"
+    },
+    {
+      "key": "sg_city_summary",
+      "text": "Kopie tego miasta: {0} · Wszystkie miasta: {1} z {2}"
+    },
+    {
+      "key": "sg_autosave",
+      "text": "Autozapis"
+    },
+    {
+      "key": "sg_residents",
+      "text": "Populacja: {0}"
+    },
+    {
+      "key": "sg_mark_ok",
+      "text": "Wczytuje się dobrze"
+    },
+    {
+      "key": "sg_mark_failed",
+      "text": "Nie wczytano"
+    },
+    {
+      "key": "sg_mark_before_game",
+      "text": "Przed aktualizacją gry {0}"
+    },
+    {
+      "key": "sg_mark_before_mods",
+      "text": "Przed zmianą modów ({0})"
+    },
+    {
+      "key": "sg_mark_restore",
+      "text": "Przed przywróceniem"
+    },
+    {
+      "key": "sg_mark_older",
+      "text": "Przed wczytaniem starszego zapisu"
+    },
+    {
+      "key": "sg_mark_newcity",
+      "text": "Przed nowym miastem o tej nazwie"
+    },
+    {
+      "key": "sg_mark_warnings",
+      "text": "Zapisano z ostrzeżeniami"
+    },
+    {
+      "key": "sg_keep",
+      "text": "Zachowaj"
+    },
+    {
+      "key": "sg_kept",
+      "text": "Zachowano"
+    },
+    {
+      "key": "sg_restore",
+      "text": "Przywróć"
+    },
+    {
+      "key": "sg_save_now",
+      "text": "Zapisz i utwórz kopię teraz"
+    },
+    {
+      "key": "sg_open_folder",
+      "text": "Otwórz folder"
+    },
+    {
+      "key": "sg_options",
+      "text": "Opcje"
+    },
+    {
+      "key": "sg_load_list",
+      "text": "Otwórz listę „Wczytywanie”"
+    },
+    {
+      "key": "sg_empty",
+      "text": "Brak kopii. Pierwsza pojawi się przy następnym zapisie lub autozapisie."
+    },
+    {
+      "key": "sg_wait",
+      "text": "Odczytywanie kopii..."
+    },
+    {
+      "key": "sg_msg_restoring",
+      "text": "Kopiowanie do twoich zapisów..."
+    },
+    {
+      "key": "sg_msg_restored",
+      "text": "Przywrócono jako nowy zapis. Naciśnij „Wczytywanie”."
+    },
+    {
+      "key": "sg_msg_restore_damaged",
+      "text": "Ta kopia jest uszkodzona. Nic nie zmieniono. Wybierz inną."
+    },
+    {
+      "key": "sg_msg_restore_space",
+      "text": "Za mało miejsca na dysku. Nic nie zmieniono."
+    },
+    {
+      "key": "sg_msg_restore_error",
+      "text": "Przywracanie nie powiodło się. Nic nie zmieniono."
+    },
+    {
+      "key": "sg_msg_crash",
+      "text": "Gra zamknęła się podczas wczytywania miasta {0} lub tuż po nim, więc nie wczytała go ponownie. Przywróć kopię albo spróbuj jeszcze raz z listy „Wczytywanie”."
+    },
+    {
+      "key": "sg_msg_crash_unknown",
+      "text": "Gra zamknęła się podczas wczytywania miasta lub tuż po nim, więc tym razem żadnego nie wczytała."
+    },
+    {
+      "key": "sg_msg_failed",
+      "text": "Nie udało się wczytać: {0}. Przywróć inną kopię."
+    },
+    {
+      "key": "sg_msg_failed_none",
+      "text": "Nie udało się wczytać: {0}. Nie ma jeszcze innej kopii tego miasta."
+    },
+    {
+      "key": "sg_msg_changes",
+      "text": "Zmiany od tego zapisu: {0}. Jeśli możesz, najpierw je cofnij."
+    },
+    {
+      "key": "sg_change_added",
+      "text": "{0} (dodano)"
+    },
+    {
+      "key": "sg_change_removed",
+      "text": "{0} (usunięto)"
+    },
+    {
+      "key": "sg_change_game",
+      "text": "wersja gry {0}"
+    },
+    {
+      "key": "sg_msg_passive",
+      "text": "Gra jest już uruchomiona w innym oknie. Save Guard działa tylko w pierwszym."
+    },
+    {
+      "key": "sg_msg_off",
+      "text": "Kopie zapasowe są wyłączone. Włącz je w opcjach."
+    },
+    {
+      "key": "sg_msg_autosave_off",
+      "text": "Autozapis jest wyłączony. Save Guard tworzy kopię tylko wtedy, gdy zapisujesz."
+    },
+    {
+      "key": "sg_msg_backup_failed",
+      "text": "Save Guard nie mógł utworzyć kopii. Zobacz konsolę modów (F7)."
+    },
+    {
+      "key": "sg_msg_low_space",
+      "text": "Za mało miejsca na dysku na kopię."
+    },
+    {
+      "key": "sg_msg_limit",
+      "text": "Kopie, które muszą zostać, zajmują więcej miejsca niż limit dysku. Zwiększ limit w opcjach."
+    },
+    {
+      "key": "sg_msg_save_failed",
+      "text": "Nie udało się zapisać gry. Twoja ostatnia kopia: {0}"
+    },
+    {
+      "key": "sg_msg_save_failed_none",
+      "text": "Nie udało się zapisać gry."
+    },
+    {
+      "key": "sg_tip_ok",
+      "text": "„Wczytuje się dobrze” znaczy, że gra otworzyła ten zapis bez błędów. Kopia bez oznaczenia nie była jeszcze otwierana."
+    },
+    {
+      "key": "sg_tip_version",
+      "text": "Gra: {0}"
+    },
+    {
+      "key": "sg_tip_mods",
+      "text": "Mody: {0}"
+    },
+    {
+      "key": "sg_tip_changes",
+      "text": "Zmieniono po tej kopii: {0}"
+    },
+    {
+      "key": "sg_tip_more",
+      "text": "i {0} więcej"
+    },
+    {
+      "key": "sg_opt_status",
+      "text": "Kopie: {0} · Miejsce na dysku: {1}"
+    },
+    {
+      "key": "sg_opt_enabled",
+      "text": "Twórz kopie"
+    },
+    {
+      "key": "sg_opt_limit",
+      "text": "Limit dysku (GB)"
+    },
+    {
+      "key": "sg_opt_safe",
+      "text": "Bezpieczny start po awarii podczas wczytywania"
+    },
+    {
+      "key": "sg_opt_open",
+      "text": "Otwórz kopie"
+    },
+    {
+      "key": "sg_opt_folder",
+      "text": "Otwórz folder kopii"
+    },
+    {
+      "key": "sg_opt_guide",
+      "text": "Pokaż poradnik"
+    },
+    {
+      "key": "sg_guide_1",
+      "text": "Save Guard kopiuje miasto po każdym zapisie i autozapisie. Nie musisz nic robić."
+    },
+    {
+      "key": "sg_guide_2",
+      "text": "Miasto się zepsuło? Otwórz w grze okno „Wczytywanie” i naciśnij „Kopie zapasowe”. Naciśnij „Przywróć”, potem „Wczytywanie”. Miasto wróci jako nowy zapis. Nic nie jest zastępowane."
+    },
+    {
+      "key": "sg_guide_3",
+      "text": "Szukaj oznaczenia „Wczytuje się dobrze”: gra otworzyła ten zapis bez błędów. Naciśnij „Zachowaj” przy kopii, której nigdy nie chcesz stracić."
+    },
+    {
+      "key": "sg_next",
+      "text": "Dalej"
+    },
+    {
+      "key": "sg_close",
+      "text": "Zamknij"
+    }
+  ]
+}
