@@ -4811,6 +4811,62 @@
     {
       "key": "cityadvisor.action.showDetour",
       "text": "Mostrar o desvio"
+    },
+    {
+      "key": "cityadvisor.result.title.better",
+      "text": "Melhor: {0}"
+    },
+    {
+      "key": "cityadvisor.result.title.same",
+      "text": "Quase nenhuma mudança: {0}"
+    },
+    {
+      "key": "cityadvisor.result.title.worse",
+      "text": "Verifique isto: {0}"
+    },
+    {
+      "key": "cityadvisor.result.line",
+      "text": "Desde que a linha {0} tem mais faixa de ônibus, a velocidade dela foi de {1}% para {2}%.\n100% é a velocidade com as ruas vazias."
+    },
+    {
+      "key": "cityadvisor.result.service",
+      "text": "Desde que você construiu {0}, o uso deste serviço foi de {1}% para {2}%."
+    },
+    {
+      "key": "cityadvisor.result.tax",
+      "text": "Imposto de {0}: de {1}% para {2}%.\nDesde essa mudança, o saldo mensal foi de {3} para {4}."
+    },
+    {
+      "key": "cityadvisor.result.taxGoal",
+      "text": "A estrela pede {0}% ou menos. Você está em {1}%."
+    },
+    {
+      "key": "cityadvisor.result.mixed",
+      "text": "Outras coisas mudaram nesses mesmos meses, então isso não vem só da sua mudança."
+    },
+    {
+      "key": "cityadvisor.result.next.line",
+      "text": "Próximo passo: veja a rua que mais atrasa a linha agora."
+    },
+    {
+      "key": "cityadvisor.result.next.jobs",
+      "text": "Próximo passo: preencha as vagas dela. Tem {0} de {1} trabalhadores."
+    },
+    {
+      "key": "cityadvisor.result.next.plan",
+      "text": "Próximo passo: abra de novo o plano deste serviço."
+    },
+    {
+      "key": "cityadvisor.result.next.tax",
+      "text": "Próximo passo: se você não precisar desta mudança, volte para {0}%."
+    },
+    {
+      "key": "cityadvisor.result.dismiss",
+      "text": "Fechar"
+    },
+    {
+      "key": "cityadvisor.result.title.plan",
+      "text": "Resultado: {0}"
     }
   ]
 }

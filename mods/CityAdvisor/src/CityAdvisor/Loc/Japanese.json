@@ -4811,6 +4811,62 @@
     {
       "key": "cityadvisor.action.showDetour",
       "text": "迂回を表示"
+    },
+    {
+      "key": "cityadvisor.result.title.better",
+      "text": "改善：{0}"
+    },
+    {
+      "key": "cityadvisor.result.title.same",
+      "text": "ほぼ変化なし：{0}"
+    },
+    {
+      "key": "cityadvisor.result.title.worse",
+      "text": "確認してください：{0}"
+    },
+    {
+      "key": "cityadvisor.result.line",
+      "text": "路線{0}にバス専用レーンが増えてから、速度は{1}%から{2}%に変わりました。\n100%は道路が空いているときの速度です。"
+    },
+    {
+      "key": "cityadvisor.result.service",
+      "text": "{0}を建ててから、このサービスの利用率は{1}%から{2}%に変わりました。"
+    },
+    {
+      "key": "cityadvisor.result.tax",
+      "text": "{0}の税率：{1}%から{2}%へ。\nこの変更後、月次収支は{3}から{4}に変わりました。"
+    },
+    {
+      "key": "cityadvisor.result.taxGoal",
+      "text": "スターは{0}%以下を求めています。現在は{1}%です。"
+    },
+    {
+      "key": "cityadvisor.result.mixed",
+      "text": "同じ月に他の変化もあったため、これは変更だけによるものではありません。"
+    },
+    {
+      "key": "cityadvisor.result.next.line",
+      "text": "次の手順：今この路線を最も遅くしている道路を確認してください。"
+    },
+    {
+      "key": "cityadvisor.result.next.jobs",
+      "text": "次の手順：その職員を補充してください。{1}人中{0}人が勤務しています。"
+    },
+    {
+      "key": "cityadvisor.result.next.plan",
+      "text": "次の手順：このサービスの計画をもう一度開いてください。"
+    },
+    {
+      "key": "cityadvisor.result.next.tax",
+      "text": "次の手順：この変更が不要なら{0}%に戻してください。"
+    },
+    {
+      "key": "cityadvisor.result.dismiss",
+      "text": "閉じる"
+    },
+    {
+      "key": "cityadvisor.result.title.plan",
+      "text": "結果：{0}"
     }
   ]
 }

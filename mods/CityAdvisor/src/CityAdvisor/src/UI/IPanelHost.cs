@@ -21,6 +21,12 @@ namespace CityAdvisor.src.UI
         /// <summary>1.6.0 §1.9.3: the last scan had bus lines and read the traffic before its first 20 passes. The list says so.</summary>
         bool TrafficSettling { get; }
 
+        /// <summary>1.6.0 §3.2: the "before → after" cards that show now (a line, a service or a tax). Empty when none.</summary>
+        IReadOnlyList<CityAdvisor.src.Core.Results.ResultCard> Results { get; }
+
+        /// <summary>1.6.0 §3.2 rule 6: the player closed the card. A tax still waits for its 6-month reading.</summary>
+        void DismissResult(CityAdvisor.src.Core.Results.FollowUpKind kind, string key);
+
         /// <summary>The line drawn thicker on the map. -1 = none.</summary>
         int HighlightLine { get; }
 

@@ -65,6 +65,7 @@ namespace CityAdvisor.Tests
             keys.UnionWith(AlertKeys.Keys);
             keys.UnionWith(ProblemKeys.Keys);   // 1.3.2 F3: cityadvisor.cause.networkFull
             keys.UnionWith(CityAdvisor.src.Core.Transit.TransitAdvisor.Keys);
+            keys.UnionWith(CityAdvisor.src.Core.Results.ResultAdvisor.Keys);   // 1.6.0 §3.4: result cards
             return keys;
         }
 

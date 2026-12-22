@@ -50,6 +50,11 @@ namespace CityAdvisor.src.Core.City
                 return Array.Empty<CoachAction>();   // 1.4.0 R2: no actions from the values of the empty maps after a load
             }
 
+            if (!input.WealthRules && IsClassGoal(goal))
+            {
+                return Array.Empty<CoachAction>();   // 1.6.0 §2.3: the class limits are not the game's any more
+            }
+
             var list = new List<CoachAction>();
             switch (goal.LabelKey)
             {

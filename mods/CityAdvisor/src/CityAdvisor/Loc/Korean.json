@@ -4811,6 +4811,62 @@
     {
       "key": "cityadvisor.action.showDetour",
       "text": "우회 표시"
+    },
+    {
+      "key": "cityadvisor.result.title.better",
+      "text": "개선: {0}"
+    },
+    {
+      "key": "cityadvisor.result.title.same",
+      "text": "거의 변화 없음: {0}"
+    },
+    {
+      "key": "cityadvisor.result.title.worse",
+      "text": "확인하세요: {0}"
+    },
+    {
+      "key": "cityadvisor.result.line",
+      "text": "노선 {0}에 버스 전용차로가 늘어난 뒤, 속도가 {1}%에서 {2}%로 바뀌었습니다.\n100%는 도로가 비어 있을 때의 속도입니다."
+    },
+    {
+      "key": "cityadvisor.result.service",
+      "text": "{0}을(를) 건설한 뒤, 이 서비스의 이용률이 {1}%에서 {2}%로 바뀌었습니다."
+    },
+    {
+      "key": "cityadvisor.result.tax",
+      "text": "{0} 세율: {1}%에서 {2}%로.\n이 변경 이후 월간 잔액이 {3}에서 {4}로 바뀌었습니다."
+    },
+    {
+      "key": "cityadvisor.result.taxGoal",
+      "text": "별은 {0}% 이하를 요구합니다. 현재 {1}%입니다."
+    },
+    {
+      "key": "cityadvisor.result.mixed",
+      "text": "같은 기간에 다른 변화도 있었으므로, 이것이 당신의 변경 때문만은 아닙니다."
+    },
+    {
+      "key": "cityadvisor.result.next.line",
+      "text": "다음 단계: 지금 이 노선을 가장 많이 늦추는 도로를 확인하세요."
+    },
+    {
+      "key": "cityadvisor.result.next.jobs",
+      "text": "다음 단계: 일자리를 채우세요. {1}개 중 {0}명이 근무 중입니다."
+    },
+    {
+      "key": "cityadvisor.result.next.plan",
+      "text": "다음 단계: 이 서비스의 계획을 다시 여세요."
+    },
+    {
+      "key": "cityadvisor.result.next.tax",
+      "text": "다음 단계: 이 변경이 필요 없다면 {0}%로 되돌리세요."
+    },
+    {
+      "key": "cityadvisor.result.dismiss",
+      "text": "닫기"
+    },
+    {
+      "key": "cityadvisor.result.title.plan",
+      "text": "결과: {0}"
     }
   ]
 }

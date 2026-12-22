@@ -4811,6 +4811,62 @@
     {
       "key": "cityadvisor.action.showDetour",
       "text": "Sapmayı göster"
+    },
+    {
+      "key": "cityadvisor.result.title.better",
+      "text": "Daha iyi: {0}"
+    },
+    {
+      "key": "cityadvisor.result.title.same",
+      "text": "Neredeyse değişiklik yok: {0}"
+    },
+    {
+      "key": "cityadvisor.result.title.worse",
+      "text": "Buna bakın: {0}"
+    },
+    {
+      "key": "cityadvisor.result.line",
+      "text": "{0} hattına otobüs şeridi eklendiğinden beri hızı %{1}'den %{2}'ye değişti.\n%100, sokakların boş olduğu hızdır."
+    },
+    {
+      "key": "cityadvisor.result.service",
+      "text": "{0} inşa ettiğinizden beri bu hizmetin kullanımı %{1}'den %{2}'ye değişti."
+    },
+    {
+      "key": "cityadvisor.result.tax",
+      "text": "{0} vergisi: %{1}'den %{2}'ye.\nBu değişiklikten beri aylık bakiye {3}'den {4}'e değişti."
+    },
+    {
+      "key": "cityadvisor.result.taxGoal",
+      "text": "Yıldız %{0} veya daha az istiyor. Şu an %{1}'desiniz."
+    },
+    {
+      "key": "cityadvisor.result.mixed",
+      "text": "Aynı aylarda başka şeyler de değişti, bu yüzden bu yalnızca sizin değişikliğinizden gelmiyor."
+    },
+    {
+      "key": "cityadvisor.result.next.line",
+      "text": "Sonraki adım: şu an hattı en çok yavaşlatan sokağa bakın."
+    },
+    {
+      "key": "cityadvisor.result.next.jobs",
+      "text": "Sonraki adım: iş yerlerini doldurun. {1} çalışandan {0} tanesi var."
+    },
+    {
+      "key": "cityadvisor.result.next.plan",
+      "text": "Sonraki adım: bu hizmetin planını yeniden açın."
+    },
+    {
+      "key": "cityadvisor.result.next.tax",
+      "text": "Sonraki adım: bu değişikliğe ihtiyacınız yoksa %{0}'e geri dönün."
+    },
+    {
+      "key": "cityadvisor.result.dismiss",
+      "text": "Kapat"
+    },
+    {
+      "key": "cityadvisor.result.title.plan",
+      "text": "Sonuç: {0}"
     }
   ]
 }

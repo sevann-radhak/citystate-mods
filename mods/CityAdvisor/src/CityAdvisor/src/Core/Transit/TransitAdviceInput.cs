@@ -101,6 +101,9 @@ namespace CityAdvisor.src.Core.Transit
         /// <summary>What to do with the suggested stops: add to a line, extend a line, or a new line to a job area (and the job pins). Empty when none.</summary>
         public StopPlan StopPlan { get; init; } = StopPlan.Empty;
 
+        /// <summary>1.6.0 §3.2: the ids of the lines that use a street of the corridor card. Empty without that card.</summary>
+        public IReadOnlyList<int> CorridorLines { get; init; } = Array.Empty<int>();
+
         /// <summary>1.5.0 P5: the detours found, one per line at most (for the diagnostics log).</summary>
         public IReadOnlyList<LineDetour> Detours { get; init; } = Array.Empty<LineDetour>();
 

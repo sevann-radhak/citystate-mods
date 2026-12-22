@@ -125,6 +125,7 @@ namespace CityAdvisor.src.UI
 
             ServicePanel.FocusBand(host, rows, width);
             Alerts(rows, width);
+            Results(rows, width);
             if (overview.Milestones != null && host.Contract.Pulse)
             {
                 if (host.Report.Population is int people && people > 0 && overview.GameStatsReady)
@@ -934,6 +935,45 @@ namespace CityAdvisor.src.UI
             {
                 _ = ServicePanel.Text(card, ServicePanel.Muted(note), 580, 44, (int)width - 604, 34, 26);
             }
+        }
+
+        /// <summary>1.6.0 §3.2 and §3.4: the "before → after" cards. Each one: title, body, notes and the next step, and a button to close it.</summary>
+        private void Results(RectTransform rows, float width)
+        {
+            IReadOnlyList<CityAdvisor.src.Core.Results.ResultCard> cards = host.Results;
+            if (cards == null)
+            {
+                return;
+            }
+
+            foreach (CityAdvisor.src.Core.Results.ResultCard card in cards)
+            {
+                var parts = new List<string> { "<b>" + ResultText(card.Title) + "</b>", ResultText(card.Body) };
+                foreach (TextRef note in card.Notes)
+                {
+                    parts.Add(ServicePanel.Muted(ResultText(note)));
+                }
+                if (card.Next != null)
+                {
+                    parts.Add(ResultText(card.Next));
+                }
+                string text = string.Join("\n", parts);
+                float height = measure(text, width - 48f, 28);
+                RectTransform row = SGModUIResources.AddRow(rows, height + 12f);
+                _ = Para(row, text, 24f, 4f, width - 48f, 28, height);
+
+                RectTransform buttons = SGModUIResources.AddRow(rows, 40f);
+                CityAdvisor.src.Core.Results.ResultCard chosen = card;
+                AlertButton(buttons, host.Text.Get(CityAdvisor.src.Core.Results.ResultKeys.Dismiss), 24f, 140f, () => host.DismissResult(chosen.Kind, chosen.Key), false);
+            }
+        }
+
+        /// <summary>1.6.0 §3.4: a card text in the game's language. Tax balances are shown as money.</summary>
+        private string ResultText(TextRef text)
+        {
+            object[] args = text.Args.Select((a, i) =>
+                text.Key == CityAdvisor.src.Core.Results.ResultKeys.Tax && (i == 3 || i == 4) ? (object)Money(Convert.ToDouble(a)) : a).ToArray();
+            return host.Text.Get(text.Key, args);
         }
 
         private void Line(RectTransform rows, float width, string text)

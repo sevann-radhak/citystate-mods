@@ -4811,6 +4811,62 @@
     {
       "key": "cityadvisor.action.showDetour",
       "text": "แสดงเส้นทางอ้อม"
+    },
+    {
+      "key": "cityadvisor.result.title.better",
+      "text": "ดีขึ้น: {0}"
+    },
+    {
+      "key": "cityadvisor.result.title.same",
+      "text": "แทบไม่เปลี่ยน: {0}"
+    },
+    {
+      "key": "cityadvisor.result.title.worse",
+      "text": "ตรวจสอบเรื่องนี้: {0}"
+    },
+    {
+      "key": "cityadvisor.result.line",
+      "text": "ตั้งแต่สาย {0} มีเลนรถบัสมากขึ้น ความเร็วเปลี่ยนจาก {1}% เป็น {2}%\n100% คือความเร็วเมื่อถนนว่าง"
+    },
+    {
+      "key": "cityadvisor.result.service",
+      "text": "ตั้งแต่คุณสร้าง {0} การใช้บริการนี้เปลี่ยนจาก {1}% เป็น {2}%"
+    },
+    {
+      "key": "cityadvisor.result.tax",
+      "text": "ภาษีของ {0}: จาก {1}% เป็น {2}%\nตั้งแต่การเปลี่ยนแปลงนั้น ยอดคงเหลือรายเดือนเปลี่ยนจาก {3} เป็น {4}"
+    },
+    {
+      "key": "cityadvisor.result.taxGoal",
+      "text": "ดาวต้องการ {0}% หรือต่ำกว่า ตอนนี้คุณอยู่ที่ {1}%"
+    },
+    {
+      "key": "cityadvisor.result.mixed",
+      "text": "ในเดือนเดียวกันมีการเปลี่ยนแปลงอื่นด้วย จึงไม่ได้มาจากการเปลี่ยนของคุณเพียงอย่างเดียว"
+    },
+    {
+      "key": "cityadvisor.result.next.line",
+      "text": "ขั้นต่อไป: ดูถนนที่ทำให้สายนี้ช้าที่สุดตอนนี้"
+    },
+    {
+      "key": "cityadvisor.result.next.jobs",
+      "text": "ขั้นต่อไป: เติมตำแหน่งงาน ตอนนี้มีพนักงาน {0} จาก {1} คน"
+    },
+    {
+      "key": "cityadvisor.result.next.plan",
+      "text": "ขั้นต่อไป: เปิดแผนของบริการนี้อีกครั้ง"
+    },
+    {
+      "key": "cityadvisor.result.next.tax",
+      "text": "ขั้นต่อไป: ถ้าไม่ต้องการการเปลี่ยนแปลงนี้ ให้กลับไปที่ {0}%"
+    },
+    {
+      "key": "cityadvisor.result.dismiss",
+      "text": "ปิด"
+    },
+    {
+      "key": "cityadvisor.result.title.plan",
+      "text": "ผลลัพธ์: {0}"
     }
   ]
 }

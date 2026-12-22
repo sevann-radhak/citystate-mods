@@ -174,9 +174,10 @@ namespace CityAdvisor.src.Core.Transit
                     DetourCard(line, input.Lanes, roads, cards, lossRoads, detours);   // 1.5.0 P5
                 }
             }
+            IReadOnlyList<int> corridorLines = Array.Empty<int>();
             if (measured)
             {
-                CorridorCard(lines, settled, roads, cards, lossRoads, input.LaneToolName);   // 1.5.0 P4: after the slow lines
+                corridorLines = CorridorCard(lines, settled, roads, cards, lossRoads, input.LaneToolName);   // 1.5.0 P4: after the slow lines
             }
 
             // A3
@@ -210,6 +211,7 @@ namespace CityAdvisor.src.Core.Transit
                 CongestedRoads = congested,
                 LossRoads = lossRoads.ToDictionary(p => p.Key, p => (IReadOnlyList<CongestedRoad>)p.Value),
                 Detours = detours,
+                CorridorLines = corridorLines,
                 UncoveredHomeLots = uncovered,
                 UncoveredResidents = uncoveredResidents,
                 UncoveredJobs = uncoveredJobs,
@@ -714,7 +716,7 @@ namespace CityAdvisor.src.Core.Transit
         /// some line by at least 10 points. Its streets are marked (the button, and <paramref name="lossRoads"/>).
         /// Args: {0} streets, {1} metres, {2} streets shared by several lines, {3} the lines (numbered steps).
         /// </summary>
-        private static void CorridorCard(IReadOnlyList<TransitLine> lines, HashSet<int> settled, IReadOnlyList<RoadSnapshot> roads,
+        private static IReadOnlyList<int> CorridorCard(IReadOnlyList<TransitLine> lines, HashSet<int> settled, IReadOnlyList<RoadSnapshot> roads,
             List<Advice> cards, Dictionary<string, List<CongestedRoad>> lossRoads, string laneTool)
         {
             // 1.5.0: a street that has a bus lane already is never proposed again (a line that cannot use it has its own card).
@@ -724,7 +726,7 @@ namespace CityAdvisor.src.Core.Transit
                 .ToList();
             if (routed.Count == 0)
             {
-                return;
+                return Array.Empty<int>();
             }
 
             Dictionary<int, double> lengths = new();
@@ -737,7 +739,7 @@ namespace CityAdvisor.src.Core.Transit
             bool raised = plan.Lines.Any(l => l.After - l.Before >= CorridorMinRaise - 1e-9);
             if (plan.Roads.Count == 0 || !slow || !raised)
             {
-                return;
+                return Array.Empty<int>();
             }
 
             List<CongestedRoad> marks = new();
@@ -754,7 +756,7 @@ namespace CityAdvisor.src.Core.Transit
             }
             if (places.Count == 0)
             {
-                return;
+                return Array.Empty<int>();
             }
 
             List<StepLine> steps = plan.Lines
@@ -782,6 +784,8 @@ namespace CityAdvisor.src.Core.Transit
             };
             cards.Add(card);
             lossRoads[card.Id] = marks;
+            HashSet<int> numbers = new(plan.Roads.SelectMany(r => r.Lines));
+            return lines.Where(l => numbers.Contains(l.Number)).Select(l => l.Id).ToList();
         }
 
         private static Advice LineCard(TransitLine line, string name, Severity severity, string title, string cause, string fix, object[] args, string note = null, MapTarget target = null)

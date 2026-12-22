@@ -4807,6 +4807,62 @@
     {
       "key": "cityadvisor.action.showDetour",
       "text": "Show the detour"
+    },
+    {
+      "key": "cityadvisor.result.title.better",
+      "text": "Better: {0}"
+    },
+    {
+      "key": "cityadvisor.result.title.same",
+      "text": "Almost no change: {0}"
+    },
+    {
+      "key": "cityadvisor.result.title.worse",
+      "text": "Check this: {0}"
+    },
+    {
+      "key": "cityadvisor.result.line",
+      "text": "Since line {0} has more bus lane, its speed went from {1}% to {2}%.\n100% is the speed with empty streets."
+    },
+    {
+      "key": "cityadvisor.result.service",
+      "text": "Since you built {0}, the use of this service went from {1}% to {2}%."
+    },
+    {
+      "key": "cityadvisor.result.tax",
+      "text": "Tax of {0}: from {1}% to {2}%.\nSince that change, the monthly balance went from {3} to {4}."
+    },
+    {
+      "key": "cityadvisor.result.taxGoal",
+      "text": "The star asks for {0}% or less. You are at {1}%."
+    },
+    {
+      "key": "cityadvisor.result.mixed",
+      "text": "Other things changed in the same months, so this is not only from your change."
+    },
+    {
+      "key": "cityadvisor.result.next.line",
+      "text": "Next: look at the street that slows the line most now."
+    },
+    {
+      "key": "cityadvisor.result.next.jobs",
+      "text": "Next: fill its jobs. It has {0} of {1} workers."
+    },
+    {
+      "key": "cityadvisor.result.next.plan",
+      "text": "Next: open the plan of this service again."
+    },
+    {
+      "key": "cityadvisor.result.next.tax",
+      "text": "Next: if you do not need this change, go back to {0}%."
+    },
+    {
+      "key": "cityadvisor.result.dismiss",
+      "text": "Close"
+    },
+    {
+      "key": "cityadvisor.result.title.plan",
+      "text": "Result: {0}"
     }
   ]
 }

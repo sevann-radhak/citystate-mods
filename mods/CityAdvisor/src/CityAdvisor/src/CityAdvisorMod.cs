@@ -4,9 +4,11 @@ using CityAdvisor.src.Core.City;
 using CityAdvisor.src.Core.Coverage;
 using CityAdvisor.src.Core.Domain;
 using CityAdvisor.src.Core.Fleet;
+using CityAdvisor.src.Core.History;
 using CityAdvisor.src.Core.Localization;
 using CityAdvisor.src.Core.Pipeline;
 using CityAdvisor.src.Core.Robustness;
+using CityAdvisor.src.Core.Results;
 using CityAdvisor.src.Core.Rules;
 using CityAdvisor.src.Core.Transit;
 using CityAdvisor.src.Game;
@@ -89,6 +91,14 @@ namespace CityAdvisor.src
         private ModButton button;
         private readonly UsageHistory history = new();
         private readonly CityTrendHistory cityTrends = new();
+
+        /// <summary>1.6.0 §3.2: the follow-ups of the changes ("before → after") and the cards the panel shows.</summary>
+        private readonly ResultTracker resultTracker = new();
+
+        /// <summary>1.6.0 §3.8: the four histories as one file, and what keeps that file safe between a load and the saves.</summary>
+        private readonly CityHistory savedHistory;
+        private readonly HistoryVault vault = new();
+        private IReadOnlyList<ResultCard> resultCards = new ResultCard[0];
         private readonly FleetIdleTracker fleetIdle = new();   // Scans in a row with no bus of a depot in use
         private InsightTexts insight;
         private bool monthDue;     // A new month started: the next scan records one history sample
@@ -431,6 +441,11 @@ namespace CityAdvisor.src
             return GameServices.IconFor(category);
         }
 
+        public CityAdvisorMod()
+        {
+            savedHistory = new CityHistory(history, cityTrends, networkHistory, resultTracker.Follow);
+        }
+
         public override void OnLoad()
         {
             Instance = this;
@@ -669,9 +684,11 @@ namespace CityAdvisor.src
             scanFailures = 0;
             scanPause = ScanPause;
             // The history is kept until the scene unloads: a save loaded before the scene is ready keeps it.
-            history.Clear();
-            cityTrends.Clear();
-            networkHistory.Clear();
+            savedHistory.Clear();
+            vault.Clear();
+            monthDue = false;
+            resultTracker.Clear();   // 1.6.0 §6 rule 4: a new city starts with no follow-ups
+            resultCards = new ResultCard[0];
             fleetIdle.Clear();
         }
 
@@ -679,15 +696,34 @@ namespace CityAdvisor.src
         public override void OnSave(string folder)
         {
             FlushSettings();
-            try { HistoryStore.Save(folder, history, cityTrends, networkHistory); }
-            catch (Exception e) { LogError("History not saved: " + e.Message); }
+            // It never throws: an exception here could cancel the save of the whole city (HistoryVault).
+            LogHistory("saved", vault.Save(new HistoryFolder(folder), savedHistory));
         }
 
-        /// <summary>Loads the usage history of the city. A damaged file is ignored.</summary>
+        /// <summary>One line for the log. A problem is always written; a good load or save only with the diagnostics on.</summary>
+        private void LogHistory(string what, HistoryReport done)
+        {
+            switch (done.Outcome)
+            {
+                case HistoryOutcome.Damaged:
+                    LogWarning("History damaged (" + done.Bytes + " bytes): the next save keeps it as " + HistoryVault.BackupName + " and starts a new one.");
+                    break;
+                case HistoryOutcome.Newer when what == "loaded":
+                    LogWarning("History is of a newer mod version (" + done.Bytes + " bytes): kept as it is, and no history is recorded in this session.");
+                    break;
+                case HistoryOutcome.Unreadable:
+                case HistoryOutcome.Failed:
+                    LogError("History not " + what + ": " + done.Error);
+                    break;
+            }
+            Diag("History " + what + ": " + done.Outcome + ", " + cityTrends.Samples.Count + " months, " + resultTracker.Follow.Items.Count
+                + " follow-ups, " + history.Count + " buildings, last month " + (savedHistory.LastMonth?.ToString() ?? "-") + ", " + done.Bytes + " bytes");
+        }
+
+        /// <summary>Loads the histories of the city.</summary>
         public override void OnLoadData(string folder)
         {
-            try { HistoryStore.Load(folder, history, cityTrends, networkHistory); }
-            catch (Exception e) { LogError("History not loaded: " + e.Message); }
+            LogHistory("loaded", vault.Load(new HistoryFolder(folder), savedHistory));
         }
 
         public override void OnSettingsUI(SGModSettingsUI ui)
@@ -973,6 +1009,132 @@ namespace CityAdvisor.src
             fleetReader.Clear();
         }
 
+        /// <summary>1.6.0 §3.2: the game's month now, or -1 before the world is ready.</summary>
+        private static int GameMonthNow()
+        {
+            return World._ != null ? World._.totalMonths : -1;
+        }
+
+        /// <summary>1.6.0 §3.2: users / places of the open buildings of a service, in %. NaN without places: no follow-up then.</summary>
+        private static double UsageOfService(IEnumerable<BuildingSnapshot> buildings, CoverageService service)
+        {
+            double users = 0.0, places = 0.0;
+            foreach (BuildingSnapshot b in buildings)
+            {
+                if (b.Service == service && b.IsOpen)
+                {
+                    users += b.Users;
+                    places += b.Capacity;
+                }
+            }
+            return places > 0.0 ? users / places * 100.0 : double.NaN;
+        }
+
+        /// <summary>1.6.0 §3.2: a line has a card that makes its bus lane a result: slow, or a missed lane (M1), or it uses a street of the corridor card.</summary>
+        private bool HasLineCard(int lineId)
+        {
+            string prefix = "transit|" + nameof(TransitMode.Bus) + "|" + lineId + "|";
+            return advice.Any(a => a.Id == prefix + "slow" || a.Id == prefix + "missedLane")
+                || (busResult?.CorridorLines.Contains(lineId) ?? false);
+        }
+
+        /// <summary>1.6.0 §3.2: the follow-ups of this scan (lines, taxes, services) and the cards that show now.</summary>
+        private void UpdateResults(ScanResult read)
+        {
+            try
+            {
+                ReadResults(read);
+            }
+            catch (Exception e)
+            {
+                // The result cards are an extra: their failure must not stop the scan.
+                resultCards = new ResultCard[0];
+                Diag("Results not updated: " + e.GetType().Name + ": " + e.Message);
+            }
+        }
+
+        private void ReadResults(ScanResult read)
+        {
+            int month = GameMonthNow();
+            if (month < 0)
+            {
+                resultCards = new ResultCard[0];
+                return;
+            }
+
+            CityAdvisor.src.Core.City.FinanceSnapshot finance = read.City?.Overview?.Finance;
+            // A line whose route was not read stays in the list with no speed (NaN): it is not a deleted line.
+            List<LineSample> lines = (read.TransitLines ?? Array.Empty<TransitLine>())
+                .Select(l => new LineSample(l.Id, l.Number, l.Stops?.Count ?? 0, l.Loss?.Meters ?? 0.0, l.Loss?.BusLaneMeters ?? 0.0,
+                    l.Loss != null && l.Loss.RealTime > 0.0 ? l.Loss.LiveSpeed * 100.0 : double.NaN, HasLineCard(l.Id)))
+                .ToList();
+
+            // The star's residential tax goal, met or not: a player who reached it followed the plan (rule 8).
+            double? goal = read.City?.Overview?.Milestones?.Goals?.FirstOrDefault(g => g.LabelKey == CityAdvisor.src.Core.City.FinanceMath.TaxGoalKey)?.Target;
+            List<TaxSample> taxes = new();
+            if (finance?.Taxes != null)
+            {
+                // The monthly balance is the cash flow (Budget.monthlyCashFlow). Budget.balance is the cash. Not confirmed yet after a load: NaN.
+                double balance = finance.Provisional ? double.NaN : finance.MonthlyCashFlow;
+                foreach (CityAdvisor.src.Core.City.TaxLine t in finance.Taxes)
+                {
+                    taxes.Add(new TaxSample(t.Class.ToString(), t.Rate, balance, finance.TaxRevenue, IsResidentialTax(t.Class.ToString()) ? goal : null));
+                }
+            }
+
+            // The buildings are only needed while a service is followed.
+            List<ServiceSite> sites = null;
+            if (read.Buildings != null && read.Buildings.Count > 0 && resultTracker.Follow.Items.Any(f => f.Kind == FollowUpKind.Service))
+            {
+                Dictionary<CoverageService, double> use = read.Buildings.Where(b => b.Service.HasValue).Select(b => b.Service.Value).Distinct()
+                    .ToDictionary(s => s, s => UsageOfService(read.Buildings, s));
+                sites = read.Buildings
+                    .Where(b => b.Service.HasValue)
+                    .Select(b => new ServiceSite(b.Service.Value.ToString(), b.X, b.Z, b.IsOpen, (int)b.Workers, (int)b.Jobs, use[b.Service.Value]))
+                    .ToList();
+            }
+            resultTracker.Tick(month, read.CongestionPasses, lines, taxes, sites);
+
+            var context = new ResultContext(NameOfResult, f => IsResidentialTax(f.Key) ? goal : null, finance?.TaxRevenue ?? 0.0);
+            resultCards = resultTracker.Cards(month, context).ToArray();
+        }
+
+        private static bool IsResidentialTax(string taxClass)
+        {
+            return taxClass == "LowIncome" || taxClass == "MiddleIncome" || taxClass == "HighIncome";
+        }
+
+        /// <summary>1.6.0 §3.4: the name a card shows: the line's number, the service's game name, or the tax class's text.</summary>
+        private string NameOfResult(FollowUp f)
+        {
+            switch (f.Kind)
+            {
+                case FollowUpKind.BusLane:
+                    return formatter.Get("cityadvisor.legend.line", resultTracker.LineNumberOf(f));
+                case FollowUpKind.Service:
+                    return FollowUpKeys.TryParseService(f.Key, out string service, out _, out _) && Enum.TryParse(service, out CoverageService s)
+                        ? GameServices.NameOf(s)
+                        : f.Key;
+                default:
+                    if (!Enum.TryParse(f.Key, out CityAdvisor.src.Core.City.TaxClass tax))
+                    {
+                        return f.Key;
+                    }
+                    string name = tax.ToString();
+                    return formatter.Get("cityadvisor.city.tax." + char.ToLowerInvariant(name[0]) + name.Substring(1));
+            }
+        }
+
+        /// <summary>1.6.0 §3.2: the result cards of the panel. A card closed by the player is not shown again.</summary>
+        IReadOnlyList<ResultCard> IPanelHost.Results => resultCards;
+
+        void IPanelHost.DismissResult(FollowUpKind kind, string key)
+        {
+            resultTracker.Dismiss(kind, key);
+            resultCards = resultCards.Where(c => !(c.Kind == kind && c.Key == key)).ToArray();
+            Redraw();
+        }
+
         /// <summary>
         /// The read is done: the parts that live on the main thread (the histories, the tool plan, the month) are filled, the input is
         /// made, and the analysis starts on a worker thread. After this nothing in the input is touched here. An unchanged city
@@ -985,32 +1147,36 @@ namespace CityAdvisor.src
             lastPopulation = city.Population ?? 0;
             List<BuildingSnapshot> snapshots = read.Buildings;
             otherModBuildings = read.OtherBuildings ?? new List<OtherModBuilding>();
-            if (toolPlan && toolService.HasValue && CityAdvisor.src.Core.Planning.PlanTracker.BuiltNear(
+            (float X, float Z)? built = toolPlan && toolService.HasValue
+                ? CityAdvisor.src.Core.Planning.PlanTracker.BuiltAt(
                     snapshots.Where(b => b.Service.HasValue).Select(b => (b.LotIndex, b.Service.Value, b.X, b.Z)),
-                    toolLotsBefore, toolService.Value, toolSite.X, toolSite.Z, PlanBuiltRadius))
+                    toolLotsBefore, toolService.Value, toolSite.X, toolSite.Z, PlanBuiltRadius)
+                : null;
+            if (built.HasValue)
             {
-                // The player built the service near the pin: the plan is done.
+                // The player built the service near the pin: the plan is done. 1.6.0 §3.2: its follow-up starts at the building (it can be
+                // up to PlanBuiltRadius from the pin). "Before" = the use now: the new building is not open yet, so it does not count.
+                _ = resultTracker.ServiceBuilt(toolService.Value.ToString(), built.Value.X, built.Value.Z, GameMonthNow(),
+                    UsageOfService(snapshots.Where(b => toolLotsBefore.Contains(b.LotIndex)), toolService.Value));
                 toolPlan = false;
                 ClosePlan();
                 map.SetPlanHidden(true);
             }
 
-            bool newMonth = monthDue;
-            if (monthDue)
+            // Just after a load the networks and the use still read 0: the sample of the month waits for the game's own warm-up.
+            bool newMonth = monthDue && city.Overview?.WarmingUp != true;
+            if (newMonth)
             {
                 monthDue = false;
-                history.RecordMonth(snapshots);
-                networkHistory.RecordMonth(city);
-                // One sample of the city a month: the game keeps no history of residents or money.
-                CityAdvisor.src.Core.City.FinanceSnapshot money = city.Overview?.Finance;
-                if (city.Population.HasValue && money != null)
+                if (!vault.Locked)
                 {
-                    cityTrends.Record(new CitySample(city.Population.Value, money.TaxRevenue, money.ServiceCosts, money.MonthlyCashFlow, money.Balance));
+                    _ = savedHistory.RecordMonth(GameMonthNow(), snapshots, city);
                 }
             }
             city.NetworkMonths = networkHistory.MonthsToCritical();
             history.Fill(snapshots);
             fleetIdle.Fill(snapshots);
+            UpdateResults(read);
             if (read.RoadError != null)
             {
                 Diag("Roads not read: " + read.RoadError);
@@ -1150,7 +1316,7 @@ namespace CityAdvisor.src
                 highlightLine = -1;
             }
             coachInputs = new CityAdvisor.src.Core.City.CoachInputs(report.Overview?.Finance, report.Overview?.Economy, report.Overview?.Pulse, report);
-            coachInputs = coachInputs with { Cards = advice, Homes = read.City?.WealthHomes };   // "Do this" takes its costs from the cards; 1.5.0 P1: the homes' wealth
+            coachInputs = coachInputs with { Cards = advice, Homes = read.City?.WealthHomes, WealthRules = contract.Wealth };   // "Do this" takes its costs from the cards; 1.5.0 P1: the homes' wealth
 
             if (settings.diagnostics)
             {
@@ -3807,6 +3973,12 @@ namespace CityAdvisor.src
                 {
                     hash = (hash * 31) + (cards[i].Id?.GetHashCode() ?? 0);
                     hash = (hash * 31) + (int)cards[i].Severity;
+                }
+                foreach (ResultCard card in resultCards)   // 1.6.0 §3.2: the "before → after" cards
+                {
+                    hash = (hash * 31) + (card.Key?.GetHashCode() ?? 0);
+                    hash = (hash * 31) + (int)card.Verdict;
+                    hash = (hash * 31) + card.Notes.Count;
                 }
                 hash = (hash * 31) + report.Health.Homes.Count;
                 hash = (hash * 31) + transitLines.Count;

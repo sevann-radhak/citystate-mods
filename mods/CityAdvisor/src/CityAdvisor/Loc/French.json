@@ -4811,6 +4811,62 @@
     {
       "key": "cityadvisor.action.showDetour",
       "text": "Afficher le détour"
+    },
+    {
+      "key": "cityadvisor.result.title.better",
+      "text": "Mieux : {0}"
+    },
+    {
+      "key": "cityadvisor.result.title.same",
+      "text": "Presque aucun changement : {0}"
+    },
+    {
+      "key": "cityadvisor.result.title.worse",
+      "text": "À vérifier : {0}"
+    },
+    {
+      "key": "cityadvisor.result.line",
+      "text": "Depuis que la ligne {0} a plus de voie bus, sa vitesse est passée de {1}% à {2}%.\nLe 100% est la vitesse avec les rues vides."
+    },
+    {
+      "key": "cityadvisor.result.service",
+      "text": "Depuis que vous avez construit {0}, l'utilisation de ce service est passée de {1}% à {2}%."
+    },
+    {
+      "key": "cityadvisor.result.tax",
+      "text": "Impôt de {0} : de {1}% à {2}%.\nDepuis ce changement, le solde mensuel est passé de {3} à {4}."
+    },
+    {
+      "key": "cityadvisor.result.taxGoal",
+      "text": "L'étoile demande {0}% ou moins. Vous êtes à {1}%."
+    },
+    {
+      "key": "cityadvisor.result.mixed",
+      "text": "D'autres choses ont changé pendant les mêmes mois, donc ce n'est pas seulement dû à votre changement."
+    },
+    {
+      "key": "cityadvisor.result.next.line",
+      "text": "Suite : regardez la rue qui ralentit le plus la ligne maintenant."
+    },
+    {
+      "key": "cityadvisor.result.next.jobs",
+      "text": "Suite : pourvoyez ses postes. Il a {0} travailleurs sur {1}."
+    },
+    {
+      "key": "cityadvisor.result.next.plan",
+      "text": "Suite : rouvrez le plan de ce service."
+    },
+    {
+      "key": "cityadvisor.result.next.tax",
+      "text": "Suite : si vous n'avez pas besoin de ce changement, revenez à {0}%."
+    },
+    {
+      "key": "cityadvisor.result.dismiss",
+      "text": "Fermer"
+    },
+    {
+      "key": "cityadvisor.result.title.plan",
+      "text": "Résultat : {0}"
     }
   ]
 }

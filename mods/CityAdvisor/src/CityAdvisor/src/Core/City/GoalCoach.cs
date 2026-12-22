@@ -15,7 +15,14 @@ namespace CityAdvisor.src.Core.City
 
     /// <summary>What the plans read: the finances, the economy, the pulse and the report of the last scan. Each can be null.</summary>
     public sealed record CoachInputs(FinanceSnapshot Finance, CityEconomy Economy, PulseSnapshot Pulse, CityReport Report, IReadOnlyList<Advice> Cards = null,
-    IReadOnlyList<HomeWealthInput> Homes = null);
+    IReadOnlyList<HomeWealthInput> Homes = null)
+    {
+        /// <summary>
+        /// 1.6.0 §2.3: false when the self-test of the game's wealth rules failed (HomeWealth.RangesMatch and the formula). The class
+        /// goals then have no plan and no actions: their 41 and 71 points may no longer be the game's.
+        /// </summary>
+        public bool WealthRules { get; init; } = true;
+    }
 
     /// <summary>
     /// The plan of a goal of the next star, from the numbers of the city now: at most <see cref="MaxSteps"/> steps, each a
@@ -46,6 +53,11 @@ namespace CityAdvisor.src.Core.City
             {
                 // 1.4.0 R2: just after a load the nature, environment and land value still come from empty maps.
                 return new[] { Step(CoachKeys.Settling) };
+            }
+
+            if (!input.WealthRules && IsClassGoal(goal))
+            {
+                return Array.Empty<CoachStep>();
             }
 
             List<CoachStep> steps;
@@ -98,6 +110,9 @@ namespace CityAdvisor.src.Core.City
             }
             return steps.Take(goal.LabelKey == "ms_middle" ? MaxMiddleSteps : MaxSteps).ToList();
         }
+
+        /// <summary>The goals whose plan uses the class limits (41 and 71 points of wealth).</summary>
+        private static bool IsClassGoal(MilestoneGoalView goal) => goal.LabelKey is "ms_middle" or "ms_upper5" or "ms_upper20";
 
         /// <summary>
         /// The middle-class goal (1.5.0 P1): the middle-income homes at risk first, then the steps of the low-income homes,

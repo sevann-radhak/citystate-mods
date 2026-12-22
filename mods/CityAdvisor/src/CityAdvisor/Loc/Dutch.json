@@ -4811,6 +4811,62 @@
     {
       "key": "cityadvisor.action.showDetour",
       "text": "Toon de omleiding"
+    },
+    {
+      "key": "cityadvisor.result.title.better",
+      "text": "Beter: {0}"
+    },
+    {
+      "key": "cityadvisor.result.title.same",
+      "text": "Vrijwel geen verandering: {0}"
+    },
+    {
+      "key": "cityadvisor.result.title.worse",
+      "text": "Let hierop: {0}"
+    },
+    {
+      "key": "cityadvisor.result.line",
+      "text": "Sinds lijn {0} meer busbaan heeft, is de snelheid van {1}% naar {2}% gegaan.\n100% is de snelheid met lege straten."
+    },
+    {
+      "key": "cityadvisor.result.service",
+      "text": "Sinds je {0} hebt gebouwd, is het gebruik van deze dienst van {1}% naar {2}% gegaan."
+    },
+    {
+      "key": "cityadvisor.result.tax",
+      "text": "Belasting van {0}: van {1}% naar {2}%.\nSinds die wijziging is het maandelijkse saldo van {3} naar {4} gegaan."
+    },
+    {
+      "key": "cityadvisor.result.taxGoal",
+      "text": "De ster vraagt {0}% of minder. Jij zit op {1}%."
+    },
+    {
+      "key": "cityadvisor.result.mixed",
+      "text": "In diezelfde maanden zijn er andere dingen veranderd, dus dit komt niet alleen door jouw wijziging."
+    },
+    {
+      "key": "cityadvisor.result.next.line",
+      "text": "Volgende stap: kijk naar de straat die de lijn nu het meest vertraagt."
+    },
+    {
+      "key": "cityadvisor.result.next.jobs",
+      "text": "Volgende stap: vul de banen. Er zijn {0} van {1} werknemers."
+    },
+    {
+      "key": "cityadvisor.result.next.plan",
+      "text": "Volgende stap: open het plan van deze dienst opnieuw."
+    },
+    {
+      "key": "cityadvisor.result.next.tax",
+      "text": "Volgende stap: als je deze wijziging niet nodig hebt, ga terug naar {0}%."
+    },
+    {
+      "key": "cityadvisor.result.dismiss",
+      "text": "Sluiten"
+    },
+    {
+      "key": "cityadvisor.result.title.plan",
+      "text": "Resultaat: {0}"
     }
   ]
 }

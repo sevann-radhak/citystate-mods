@@ -4811,6 +4811,62 @@
     {
       "key": "cityadvisor.action.showDetour",
       "text": "Pokaż objazd"
+    },
+    {
+      "key": "cityadvisor.result.title.better",
+      "text": "Lepiej: {0}"
+    },
+    {
+      "key": "cityadvisor.result.title.same",
+      "text": "Prawie bez zmian: {0}"
+    },
+    {
+      "key": "cityadvisor.result.title.worse",
+      "text": "Sprawdź to: {0}"
+    },
+    {
+      "key": "cityadvisor.result.line",
+      "text": "Odkąd linia {0} ma więcej pasa autobusowego, jej prędkość zmieniła się z {1}% na {2}%.\n100% to prędkość przy pustych ulicach."
+    },
+    {
+      "key": "cityadvisor.result.service",
+      "text": "Odkąd zbudowałeś {0}, wykorzystanie tej usługi zmieniło się z {1}% na {2}%."
+    },
+    {
+      "key": "cityadvisor.result.tax",
+      "text": "Podatek od {0}: z {1}% na {2}%.\nOd tej zmiany miesięczny bilans zmienił się z {3} na {4}."
+    },
+    {
+      "key": "cityadvisor.result.taxGoal",
+      "text": "Gwiazdka wymaga {0}% lub mniej. Jesteś na {1}%."
+    },
+    {
+      "key": "cityadvisor.result.mixed",
+      "text": "W tych samych miesiącach zmieniło się też coś innego, więc to nie tylko efekt twojej zmiany."
+    },
+    {
+      "key": "cityadvisor.result.next.line",
+      "text": "Następny krok: sprawdź ulicę, która teraz najbardziej spowalnia linię."
+    },
+    {
+      "key": "cityadvisor.result.next.jobs",
+      "text": "Następny krok: obsadź jej miejsca pracy. Ma {0} z {1} pracowników."
+    },
+    {
+      "key": "cityadvisor.result.next.plan",
+      "text": "Następny krok: otwórz ponownie plan tej usługi."
+    },
+    {
+      "key": "cityadvisor.result.next.tax",
+      "text": "Następny krok: jeśli nie potrzebujesz tej zmiany, wróć do {0}%."
+    },
+    {
+      "key": "cityadvisor.result.dismiss",
+      "text": "Zamknij"
+    },
+    {
+      "key": "cityadvisor.result.title.plan",
+      "text": "Wynik: {0}"
     }
   ]
 }

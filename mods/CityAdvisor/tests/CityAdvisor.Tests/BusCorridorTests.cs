@@ -184,6 +184,19 @@ namespace CityAdvisor.Tests
             Assert.Equal(new[] { 3 }, r.LossRoads[card.Id].Select(m => m.RoadIndex).ToArray());
         }
 
+        // 1.6.0 §3.8: a follow-up is born from the corridor card only on the lines that use one of its streets.
+        [Fact]
+        public void TheCorridorNamesOnlyTheLinesOfItsStreets()
+        {
+            TransitLine slow = SlowLine(0.2f, new RouteEdge(3, 200.0, 25.0, 0.2, 0), new RouteEdge(1, 100.0, 50.0, 0.5, 0));
+            TransitLine other = SlowLine(1f, new RouteEdge(8, 200.0, 25.0, 1.0, 0)) with { Id = 9, Number = 1 };
+            var input = new TransitAdviceInput { Roads = new[] { Street(3, 200f, 2), Street(1, 100f, 1), Street(8, 200f, 1) }, Lines = new[] { other, slow }, CongestionPasses = 20 };
+            TransitAdviceResult r = TransitAdvisor.Evaluate(input with { State = TransitAdvisor.Evaluate(input).State });
+
+            Assert.Contains(r.Cards, c => c.Id == TransitAdvisor.CorridorCardId);
+            Assert.Equal(new[] { 1 }, r.CorridorLines);
+        }
+
         [Fact]
         public void TheSlowLineCardSaysHowMuchOfItsRouteIsBusLane()
         {

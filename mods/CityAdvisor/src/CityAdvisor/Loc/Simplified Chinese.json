@@ -4811,6 +4811,62 @@
     {
       "key": "cityadvisor.action.showDetour",
       "text": "显示绕行"
+    },
+    {
+      "key": "cityadvisor.result.title.better",
+      "text": "更好：{0}"
+    },
+    {
+      "key": "cityadvisor.result.title.same",
+      "text": "几乎没有变化：{0}"
+    },
+    {
+      "key": "cityadvisor.result.title.worse",
+      "text": "请检查：{0}"
+    },
+    {
+      "key": "cityadvisor.result.line",
+      "text": "自从线路{0}增加了公交专用道，它的速度从{1}%变为{2}%。\n100%是街道空无车辆时的速度。"
+    },
+    {
+      "key": "cityadvisor.result.service",
+      "text": "自从你建造了{0}，该服务的使用率从{1}%变为{2}%。"
+    },
+    {
+      "key": "cityadvisor.result.tax",
+      "text": "{0}的税率：从{1}%到{2}%。\n自那次改动后，每月余额从{3}变为{4}。"
+    },
+    {
+      "key": "cityadvisor.result.taxGoal",
+      "text": "星级要求{0}%或更低。你现在是{1}%。"
+    },
+    {
+      "key": "cityadvisor.result.mixed",
+      "text": "同一时期还有其他变化，所以这不完全是你的改动造成的。"
+    },
+    {
+      "key": "cityadvisor.result.next.line",
+      "text": "下一步：查看现在最拖慢该线路的街道。"
+    },
+    {
+      "key": "cityadvisor.result.next.jobs",
+      "text": "下一步：补满它的岗位。目前有{0}名工作人员，共{1}个岗位。"
+    },
+    {
+      "key": "cityadvisor.result.next.plan",
+      "text": "下一步：重新打开这项服务的规划。"
+    },
+    {
+      "key": "cityadvisor.result.next.tax",
+      "text": "下一步：如果不需要这项改动，请改回{0}%。"
+    },
+    {
+      "key": "cityadvisor.result.dismiss",
+      "text": "关闭"
+    },
+    {
+      "key": "cityadvisor.result.title.plan",
+      "text": "结果：{0}"
     }
   ]
 }

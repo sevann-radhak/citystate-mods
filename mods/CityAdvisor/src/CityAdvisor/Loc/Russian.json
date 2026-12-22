@@ -4811,6 +4811,62 @@
     {
       "key": "cityadvisor.action.showDetour",
       "text": "Показать объезд"
+    },
+    {
+      "key": "cityadvisor.result.title.better",
+      "text": "Лучше: {0}"
+    },
+    {
+      "key": "cityadvisor.result.title.same",
+      "text": "Почти без изменений: {0}"
+    },
+    {
+      "key": "cityadvisor.result.title.worse",
+      "text": "Проверьте: {0}"
+    },
+    {
+      "key": "cityadvisor.result.line",
+      "text": "С тех пор как у линии {0} стало больше полосы для автобусов, её скорость изменилась с {1}% до {2}%.\n100% — это скорость при пустых улицах."
+    },
+    {
+      "key": "cityadvisor.result.service",
+      "text": "С тех пор как вы построили {0}, использование этой службы изменилось с {1}% до {2}%."
+    },
+    {
+      "key": "cityadvisor.result.tax",
+      "text": "Налог на {0}: с {1}% до {2}%.\nПосле этого изменения месячный баланс изменился с {3} до {4}."
+    },
+    {
+      "key": "cityadvisor.result.taxGoal",
+      "text": "Звезда требует {0}% или меньше. Сейчас у вас {1}%."
+    },
+    {
+      "key": "cityadvisor.result.mixed",
+      "text": "В те же месяцы изменилось и другое, поэтому это не только из-за вашего изменения."
+    },
+    {
+      "key": "cityadvisor.result.next.line",
+      "text": "Далее: посмотрите улицу, которая сильнее всего замедляет линию."
+    },
+    {
+      "key": "cityadvisor.result.next.jobs",
+      "text": "Далее: заполните её рабочие места. Сейчас занято {0} из {1}."
+    },
+    {
+      "key": "cityadvisor.result.next.plan",
+      "text": "Далее: снова откройте план этой службы."
+    },
+    {
+      "key": "cityadvisor.result.next.tax",
+      "text": "Далее: если это изменение не нужно, верните {0}%."
+    },
+    {
+      "key": "cityadvisor.result.dismiss",
+      "text": "Закрыть"
+    },
+    {
+      "key": "cityadvisor.result.title.plan",
+      "text": "Результат: {0}"
     }
   ]
 }
