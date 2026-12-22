@@ -8,7 +8,7 @@ A read-only advisor for Citystate Metropolis. It shows public services, explains
 
 - **Why a business stops growing.** Click a shop, an office or an industry: a list shows the floors, land value and demand it needs, with the first missing step and what to do. The card also shows its productivity, the main brake and the points it costs.
 - **Check before you widen.** The bus lane card marks the public services and the homes or businesses in the way of a wider street. An orange ring marks each service on the map.
-- **Fixes.** Lists of empty lots and homes keep working when a business list fails its checks. The "Did it work?" and map-layer fixes of 1.6.0 stay.
+- **Fixes.** Your history, the bus advice cards, the map markers, the lot card and the panel place now behave as designed.
 - **Tutorials.** Welcome tour: under 30 s, now with "home, business or empty lot". What's new: two 1.7.0 cards; a player from 1.5.0 or older also sees "Did it work?", within 15 s.
 
 ## Changes in 1.6.0
