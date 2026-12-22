@@ -1,0 +1,252 @@
+{
+  "entries": [
+    {
+      "key": "sg_title",
+      "text": "Save Guard"
+    },
+    {
+      "key": "sg_backups",
+      "text": "Yedekler"
+    },
+    {
+      "key": "sg_tool_tip",
+      "text": "Save Guard. Son yedek: {0}"
+    },
+    {
+      "key": "sg_tool_tip_none",
+      "text": "Save Guard. Henüz yedek yok"
+    },
+    {
+      "key": "sg_city_summary",
+      "text": "Bu şehrin yedekleri: {0} · Tüm şehirler: {1} / {2}"
+    },
+    {
+      "key": "sg_autosave",
+      "text": "Otomatik kayıt"
+    },
+    {
+      "key": "sg_residents",
+      "text": "Nüfus: {0}"
+    },
+    {
+      "key": "sg_mark_ok",
+      "text": "Sorunsuz yükleniyor"
+    },
+    {
+      "key": "sg_mark_failed",
+      "text": "Yüklenmedi"
+    },
+    {
+      "key": "sg_mark_before_game",
+      "text": "Oyun güncellemesinden önce {0}"
+    },
+    {
+      "key": "sg_mark_before_mods",
+      "text": "Mod değişikliklerinden önce ({0})"
+    },
+    {
+      "key": "sg_mark_restore",
+      "text": "Geri yüklemeden önce"
+    },
+    {
+      "key": "sg_mark_older",
+      "text": "Eski bir kaydı yüklemeden önce"
+    },
+    {
+      "key": "sg_mark_newcity",
+      "text": "Aynı adlı yeni şehirden önce"
+    },
+    {
+      "key": "sg_mark_warnings",
+      "text": "Uyarılarla kaydedildi"
+    },
+    {
+      "key": "sg_keep",
+      "text": "Sakla"
+    },
+    {
+      "key": "sg_kept",
+      "text": "Saklandı"
+    },
+    {
+      "key": "sg_restore",
+      "text": "Geri yükle"
+    },
+    {
+      "key": "sg_save_now",
+      "text": "Şimdi kaydet ve yedekle"
+    },
+    {
+      "key": "sg_open_folder",
+      "text": "Klasörü aç"
+    },
+    {
+      "key": "sg_options",
+      "text": "Seçenekler"
+    },
+    {
+      "key": "sg_load_list",
+      "text": "Yükle listesini aç"
+    },
+    {
+      "key": "sg_empty",
+      "text": "Henüz yedek yok. İlki bir sonraki kayıtta veya otomatik kayıtta gelir."
+    },
+    {
+      "key": "sg_wait",
+      "text": "Yedekler okunuyor..."
+    },
+    {
+      "key": "sg_msg_restoring",
+      "text": "Yedek, kayıtlarına kopyalanıyor..."
+    },
+    {
+      "key": "sg_msg_restored",
+      "text": "Yeni kayıt olarak geri yüklendi. Yükle düğmesine bas."
+    },
+    {
+      "key": "sg_msg_restore_damaged",
+      "text": "Bu yedek hasarlı. Hiçbir şey değişmedi. Başka birini seç."
+    },
+    {
+      "key": "sg_msg_restore_space",
+      "text": "Disk alanı yetersiz. Hiçbir şey değişmedi."
+    },
+    {
+      "key": "sg_msg_restore_error",
+      "text": "Geri yükleme başarısız oldu. Hiçbir şey değişmedi."
+    },
+    {
+      "key": "sg_msg_crash",
+      "text": "Oyun {0} yüklenirken veya hemen sonra kapandı, bu yüzden şehri tekrar yüklemedi. Bir yedeği geri yükle veya Yükle listesinden tekrar dene."
+    },
+    {
+      "key": "sg_msg_crash_unknown",
+      "text": "Oyun bir şehir yüklenirken veya hemen sonra kapandı, bu yüzden bu sefer hiçbirini yüklemedi."
+    },
+    {
+      "key": "sg_msg_failed",
+      "text": "{0} yüklenmedi. Başka bir yedeği geri yükle."
+    },
+    {
+      "key": "sg_msg_failed_none",
+      "text": "{0} yüklenmedi. Bunun henüz başka yedeği yok."
+    },
+    {
+      "key": "sg_msg_changes",
+      "text": "O kayıttan beri değişenler: {0}. Mümkünse önce bunları geri al."
+    },
+    {
+      "key": "sg_change_added",
+      "text": "{0} (eklendi)"
+    },
+    {
+      "key": "sg_change_removed",
+      "text": "{0} (kaldırıldı)"
+    },
+    {
+      "key": "sg_change_game",
+      "text": "oyun sürümü {0}"
+    },
+    {
+      "key": "sg_msg_passive",
+      "text": "Oyun zaten başka bir pencerede açık. Save Guard yalnızca ilkinde çalışır."
+    },
+    {
+      "key": "sg_msg_off",
+      "text": "Yedekler kapalı. Seçeneklerden aç."
+    },
+    {
+      "key": "sg_msg_autosave_off",
+      "text": "Otomatik kayıt kapalı. Save Guard yalnızca sen kaydedince yedek alır."
+    },
+    {
+      "key": "sg_msg_backup_failed",
+      "text": "Save Guard yedek alamadı. Mod konsoluna (F7) bak."
+    },
+    {
+      "key": "sg_msg_low_space",
+      "text": "Yedek için disk alanı yetersiz."
+    },
+    {
+      "key": "sg_msg_limit",
+      "text": "Saklanması gereken yedeklerin boyutu disk sınırını aşıyor. Sınırı seçeneklerden yükselt."
+    },
+    {
+      "key": "sg_msg_save_failed",
+      "text": "Oyun kaydedilemedi. Son yedeğin: {0}"
+    },
+    {
+      "key": "sg_msg_save_failed_none",
+      "text": "Oyun kaydedilemedi."
+    },
+    {
+      "key": "sg_tip_ok",
+      "text": "\"Sorunsuz yükleniyor\", oyunun bu kaydı hatasız açtığı anlamına gelir. İşaretsiz bir yedek henüz açılmadı."
+    },
+    {
+      "key": "sg_tip_version",
+      "text": "Oyun: {0}"
+    },
+    {
+      "key": "sg_tip_mods",
+      "text": "Modlar: {0}"
+    },
+    {
+      "key": "sg_tip_changes",
+      "text": "Bu yedekten sonra değişenler: {0}"
+    },
+    {
+      "key": "sg_tip_more",
+      "text": "{0} tane daha"
+    },
+    {
+      "key": "sg_opt_status",
+      "text": "Yedekler: {0} · Disk alanı: {1}"
+    },
+    {
+      "key": "sg_opt_enabled",
+      "text": "Yedek al"
+    },
+    {
+      "key": "sg_opt_limit",
+      "text": "Disk sınırı (GB)"
+    },
+    {
+      "key": "sg_opt_safe",
+      "text": "Yükleme sırasında çökmeden sonra güvenli başlangıç"
+    },
+    {
+      "key": "sg_opt_open",
+      "text": "Yedekleri aç"
+    },
+    {
+      "key": "sg_opt_folder",
+      "text": "Yedek klasörünü aç"
+    },
+    {
+      "key": "sg_opt_guide",
+      "text": "Rehberi göster"
+    },
+    {
+      "key": "sg_guide_1",
+      "text": "Save Guard, her kayıttan ve otomatik kayıttan sonra şehrini kopyalar. Sen hiçbir şey yapmazsın."
+    },
+    {
+      "key": "sg_guide_2",
+      "text": "Şehir bozuldu mu? Oyunun Yükle penceresini aç ve Yedekler sekmesine bas. Geri yükle düğmesine, sonra Yükle düğmesine bas. Şehir yeni bir kayıt olarak geri gelir. Hiçbir şey değiştirilmez."
+    },
+    {
+      "key": "sg_guide_3",
+      "text": "\"Sorunsuz yükleniyor\" işaretini ara: oyun o kaydı hatasız açtı. Asla kaybetmek istemediğin yedekte Sakla düğmesine bas."
+    },
+    {
+      "key": "sg_next",
+      "text": "İleri"
+    },
+    {
+      "key": "sg_close",
+      "text": "Kapat"
+    }
+  ]
+}

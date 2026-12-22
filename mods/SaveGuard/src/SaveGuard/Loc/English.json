@@ -1,0 +1,252 @@
+{
+  "entries": [
+    {
+      "key": "sg_title",
+      "text": "Save Guard"
+    },
+    {
+      "key": "sg_backups",
+      "text": "Backups"
+    },
+    {
+      "key": "sg_tool_tip",
+      "text": "Save Guard. Last backup: {0}"
+    },
+    {
+      "key": "sg_tool_tip_none",
+      "text": "Save Guard. No backup yet"
+    },
+    {
+      "key": "sg_city_summary",
+      "text": "Backups of this city: {0} · All cities: {1} of {2}"
+    },
+    {
+      "key": "sg_autosave",
+      "text": "Autosave"
+    },
+    {
+      "key": "sg_residents",
+      "text": "Population: {0}"
+    },
+    {
+      "key": "sg_mark_ok",
+      "text": "Loads OK"
+    },
+    {
+      "key": "sg_mark_failed",
+      "text": "Did not load"
+    },
+    {
+      "key": "sg_mark_before_game",
+      "text": "Before the game update {0}"
+    },
+    {
+      "key": "sg_mark_before_mods",
+      "text": "Before mod changes ({0})"
+    },
+    {
+      "key": "sg_mark_restore",
+      "text": "Before a restore"
+    },
+    {
+      "key": "sg_mark_older",
+      "text": "Before you loaded an older save"
+    },
+    {
+      "key": "sg_mark_newcity",
+      "text": "Before a new city with this name"
+    },
+    {
+      "key": "sg_mark_warnings",
+      "text": "Saved with warnings"
+    },
+    {
+      "key": "sg_keep",
+      "text": "Keep"
+    },
+    {
+      "key": "sg_kept",
+      "text": "Kept"
+    },
+    {
+      "key": "sg_restore",
+      "text": "Restore"
+    },
+    {
+      "key": "sg_save_now",
+      "text": "Save and back up now"
+    },
+    {
+      "key": "sg_open_folder",
+      "text": "Open folder"
+    },
+    {
+      "key": "sg_options",
+      "text": "Options"
+    },
+    {
+      "key": "sg_load_list",
+      "text": "Open the Load list"
+    },
+    {
+      "key": "sg_empty",
+      "text": "No backups yet. The first one comes with the next save or autosave."
+    },
+    {
+      "key": "sg_wait",
+      "text": "Reading the backups..."
+    },
+    {
+      "key": "sg_msg_restoring",
+      "text": "Copying the backup to your saves..."
+    },
+    {
+      "key": "sg_msg_restored",
+      "text": "Restored as a new save. Press Load."
+    },
+    {
+      "key": "sg_msg_restore_damaged",
+      "text": "This backup is damaged. Nothing was changed. Choose another one."
+    },
+    {
+      "key": "sg_msg_restore_space",
+      "text": "Not enough disk space. Nothing was changed."
+    },
+    {
+      "key": "sg_msg_restore_error",
+      "text": "The restore failed. Nothing was changed."
+    },
+    {
+      "key": "sg_msg_crash",
+      "text": "The game closed while it loaded {0}, or just after, so it did not load it again. Restore a backup, or try again from the Load list."
+    },
+    {
+      "key": "sg_msg_crash_unknown",
+      "text": "The game closed while it loaded a city, or just after, so it did not load one this time."
+    },
+    {
+      "key": "sg_msg_failed",
+      "text": "{0} did not load. Restore another backup."
+    },
+    {
+      "key": "sg_msg_failed_none",
+      "text": "{0} did not load. There is no other backup of it yet."
+    },
+    {
+      "key": "sg_msg_changes",
+      "text": "Changes since that save: {0}. If you can, undo them first."
+    },
+    {
+      "key": "sg_change_added",
+      "text": "{0} (added)"
+    },
+    {
+      "key": "sg_change_removed",
+      "text": "{0} (removed)"
+    },
+    {
+      "key": "sg_change_game",
+      "text": "game version {0}"
+    },
+    {
+      "key": "sg_msg_passive",
+      "text": "The game is already open in another window. Save Guard works only in the first one."
+    },
+    {
+      "key": "sg_msg_off",
+      "text": "Backups are off. Turn them on in the options."
+    },
+    {
+      "key": "sg_msg_autosave_off",
+      "text": "Autosave is off. Save Guard makes a backup only when you save."
+    },
+    {
+      "key": "sg_msg_backup_failed",
+      "text": "Save Guard could not make a backup. See the mod console (F7)."
+    },
+    {
+      "key": "sg_msg_low_space",
+      "text": "Not enough disk space for a backup."
+    },
+    {
+      "key": "sg_msg_limit",
+      "text": "The backups that must stay are bigger than the disk limit. Raise the limit in the options."
+    },
+    {
+      "key": "sg_msg_save_failed",
+      "text": "The game could not save. Your last backup: {0}"
+    },
+    {
+      "key": "sg_msg_save_failed_none",
+      "text": "The game could not save."
+    },
+    {
+      "key": "sg_tip_ok",
+      "text": "\"Loads OK\" means that the game opened this save without errors. A backup without a mark was not opened yet."
+    },
+    {
+      "key": "sg_tip_version",
+      "text": "Game: {0}"
+    },
+    {
+      "key": "sg_tip_mods",
+      "text": "Mods: {0}"
+    },
+    {
+      "key": "sg_tip_changes",
+      "text": "Changed after this backup: {0}"
+    },
+    {
+      "key": "sg_tip_more",
+      "text": "and {0} more"
+    },
+    {
+      "key": "sg_opt_status",
+      "text": "Backups: {0} · Disk space: {1}"
+    },
+    {
+      "key": "sg_opt_enabled",
+      "text": "Make backups"
+    },
+    {
+      "key": "sg_opt_limit",
+      "text": "Disk limit (GB)"
+    },
+    {
+      "key": "sg_opt_safe",
+      "text": "Safe start after a crash during loading"
+    },
+    {
+      "key": "sg_opt_open",
+      "text": "Open backups"
+    },
+    {
+      "key": "sg_opt_folder",
+      "text": "Open the backup folder"
+    },
+    {
+      "key": "sg_opt_guide",
+      "text": "Show the guide"
+    },
+    {
+      "key": "sg_guide_1",
+      "text": "Save Guard copies your city after every save and autosave. You do nothing."
+    },
+    {
+      "key": "sg_guide_2",
+      "text": "City broken? Open the game's Load window and press Backups. Press Restore, then Load. The city comes back as a new save. Nothing is replaced."
+    },
+    {
+      "key": "sg_guide_3",
+      "text": "Look for \"Loads OK\": the game opened that save without errors. Press Keep on a backup you never want to lose."
+    },
+    {
+      "key": "sg_next",
+      "text": "Next"
+    },
+    {
+      "key": "sg_close",
+      "text": "Close"
+    }
+  ]
+}

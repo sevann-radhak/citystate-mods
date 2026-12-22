@@ -1,0 +1,252 @@
+{
+  "entries": [
+    {
+      "key": "sg_title",
+      "text": "Save Guard"
+    },
+    {
+      "key": "sg_backups",
+      "text": "Backup"
+    },
+    {
+      "key": "sg_tool_tip",
+      "text": "Save Guard. Ultimo backup: {0}"
+    },
+    {
+      "key": "sg_tool_tip_none",
+      "text": "Save Guard. Ancora nessun backup"
+    },
+    {
+      "key": "sg_city_summary",
+      "text": "Backup di questa città: {0} · Tutte le città: {1} di {2}"
+    },
+    {
+      "key": "sg_autosave",
+      "text": "Salvataggio automatico"
+    },
+    {
+      "key": "sg_residents",
+      "text": "Popolazione: {0}"
+    },
+    {
+      "key": "sg_mark_ok",
+      "text": "Si carica bene"
+    },
+    {
+      "key": "sg_mark_failed",
+      "text": "Non si è caricato"
+    },
+    {
+      "key": "sg_mark_before_game",
+      "text": "Prima dell'aggiornamento {0}"
+    },
+    {
+      "key": "sg_mark_before_mods",
+      "text": "Prima di modifiche alle mod ({0})"
+    },
+    {
+      "key": "sg_mark_restore",
+      "text": "Prima di un ripristino"
+    },
+    {
+      "key": "sg_mark_older",
+      "text": "Prima di caricare un salvataggio vecchio"
+    },
+    {
+      "key": "sg_mark_newcity",
+      "text": "Prima di una nuova città con questo nome"
+    },
+    {
+      "key": "sg_mark_warnings",
+      "text": "Salvato con avvisi"
+    },
+    {
+      "key": "sg_keep",
+      "text": "Mantieni"
+    },
+    {
+      "key": "sg_kept",
+      "text": "Mantenuto"
+    },
+    {
+      "key": "sg_restore",
+      "text": "Ripristina"
+    },
+    {
+      "key": "sg_save_now",
+      "text": "Salva e crea backup ora"
+    },
+    {
+      "key": "sg_open_folder",
+      "text": "Apri cartella"
+    },
+    {
+      "key": "sg_options",
+      "text": "Opzioni"
+    },
+    {
+      "key": "sg_load_list",
+      "text": "Apri l'elenco «Caricare»"
+    },
+    {
+      "key": "sg_empty",
+      "text": "Ancora nessun backup. Il primo arriva con il prossimo salvataggio o salvataggio automatico."
+    },
+    {
+      "key": "sg_wait",
+      "text": "Lettura dei backup..."
+    },
+    {
+      "key": "sg_msg_restoring",
+      "text": "Copia del backup nei tuoi salvataggi..."
+    },
+    {
+      "key": "sg_msg_restored",
+      "text": "Ripristinato come nuovo salvataggio. Premi «Caricare»."
+    },
+    {
+      "key": "sg_msg_restore_damaged",
+      "text": "Questo backup è danneggiato. Non è stato cambiato nulla. Scegline un altro."
+    },
+    {
+      "key": "sg_msg_restore_space",
+      "text": "Spazio su disco insufficiente. Non è stato cambiato nulla."
+    },
+    {
+      "key": "sg_msg_restore_error",
+      "text": "Il ripristino non è riuscito. Non è stato cambiato nulla."
+    },
+    {
+      "key": "sg_msg_crash",
+      "text": "Il gioco si è chiuso durante il caricamento di {0}, o subito dopo, quindi non ha ricaricato la città. Ripristina un backup o riprova dall'elenco «Caricare»."
+    },
+    {
+      "key": "sg_msg_crash_unknown",
+      "text": "Il gioco si è chiuso durante il caricamento di una città, o subito dopo, quindi stavolta non ne ha caricata nessuna."
+    },
+    {
+      "key": "sg_msg_failed",
+      "text": "Impossibile caricare {0}. Ripristina un altro backup."
+    },
+    {
+      "key": "sg_msg_failed_none",
+      "text": "Impossibile caricare {0}. Non c'è ancora un altro backup."
+    },
+    {
+      "key": "sg_msg_changes",
+      "text": "Modifiche dopo quel salvataggio: {0}. Se puoi, prima annullale."
+    },
+    {
+      "key": "sg_change_added",
+      "text": "{0} (aggiunto)"
+    },
+    {
+      "key": "sg_change_removed",
+      "text": "{0} (rimosso)"
+    },
+    {
+      "key": "sg_change_game",
+      "text": "versione del gioco {0}"
+    },
+    {
+      "key": "sg_msg_passive",
+      "text": "Il gioco è già aperto in un'altra finestra. Save Guard funziona solo nella prima."
+    },
+    {
+      "key": "sg_msg_off",
+      "text": "I backup sono disattivati. Attivali nelle opzioni."
+    },
+    {
+      "key": "sg_msg_autosave_off",
+      "text": "Il salvataggio automatico è disattivato. Save Guard crea un backup solo quando salvi."
+    },
+    {
+      "key": "sg_msg_backup_failed",
+      "text": "Save Guard non è riuscito a creare un backup. Guarda la console delle mod (F7)."
+    },
+    {
+      "key": "sg_msg_low_space",
+      "text": "Spazio su disco insufficiente per un backup."
+    },
+    {
+      "key": "sg_msg_limit",
+      "text": "I backup da conservare superano il limite del disco. Aumenta il limite nelle opzioni."
+    },
+    {
+      "key": "sg_msg_save_failed",
+      "text": "Il gioco non è riuscito a salvare. Il tuo ultimo backup: {0}"
+    },
+    {
+      "key": "sg_msg_save_failed_none",
+      "text": "Il gioco non è riuscito a salvare."
+    },
+    {
+      "key": "sg_tip_ok",
+      "text": "«Si carica bene» significa che il gioco ha aperto questo salvataggio senza errori. Un backup senza segno non è ancora stato aperto."
+    },
+    {
+      "key": "sg_tip_version",
+      "text": "Gioco: {0}"
+    },
+    {
+      "key": "sg_tip_mods",
+      "text": "Mod: {0}"
+    },
+    {
+      "key": "sg_tip_changes",
+      "text": "Cambiato dopo questo backup: {0}"
+    },
+    {
+      "key": "sg_tip_more",
+      "text": "altri: {0}"
+    },
+    {
+      "key": "sg_opt_status",
+      "text": "Backup: {0} · Spazio su disco: {1}"
+    },
+    {
+      "key": "sg_opt_enabled",
+      "text": "Crea backup"
+    },
+    {
+      "key": "sg_opt_limit",
+      "text": "Limite disco (GB)"
+    },
+    {
+      "key": "sg_opt_safe",
+      "text": "Avvio sicuro dopo un crash durante il caricamento"
+    },
+    {
+      "key": "sg_opt_open",
+      "text": "Apri i backup"
+    },
+    {
+      "key": "sg_opt_folder",
+      "text": "Apri la cartella dei backup"
+    },
+    {
+      "key": "sg_opt_guide",
+      "text": "Mostra la guida"
+    },
+    {
+      "key": "sg_guide_1",
+      "text": "Save Guard copia la tua città dopo ogni salvataggio e salvataggio automatico. Non devi fare nulla."
+    },
+    {
+      "key": "sg_guide_2",
+      "text": "Città rotta? Apri la finestra «Caricare» del gioco e premi Backup. Premi Ripristina e poi «Caricare». La città torna come nuovo salvataggio. Non viene sostituito nulla."
+    },
+    {
+      "key": "sg_guide_3",
+      "text": "Cerca «Si carica bene»: il gioco ha aperto quel salvataggio senza errori. Premi Mantieni su un backup che non vuoi mai perdere."
+    },
+    {
+      "key": "sg_next",
+      "text": "Avanti"
+    },
+    {
+      "key": "sg_close",
+      "text": "Chiudi"
+    }
+  ]
+}

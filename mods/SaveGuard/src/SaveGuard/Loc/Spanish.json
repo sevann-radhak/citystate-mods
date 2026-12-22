@@ -1,0 +1,252 @@
+{
+  "entries": [
+    {
+      "key": "sg_title",
+      "text": "Save Guard"
+    },
+    {
+      "key": "sg_backups",
+      "text": "Copias"
+    },
+    {
+      "key": "sg_tool_tip",
+      "text": "Save Guard. Última copia: {0}"
+    },
+    {
+      "key": "sg_tool_tip_none",
+      "text": "Save Guard. Aún no hay copias"
+    },
+    {
+      "key": "sg_city_summary",
+      "text": "Copias de esta ciudad: {0} · Todas las ciudades: {1} de {2}"
+    },
+    {
+      "key": "sg_autosave",
+      "text": "Autoguardado"
+    },
+    {
+      "key": "sg_residents",
+      "text": "Población: {0}"
+    },
+    {
+      "key": "sg_mark_ok",
+      "text": "Carga bien"
+    },
+    {
+      "key": "sg_mark_failed",
+      "text": "No cargó"
+    },
+    {
+      "key": "sg_mark_before_game",
+      "text": "Antes de la actualización {0}"
+    },
+    {
+      "key": "sg_mark_before_mods",
+      "text": "Antes de cambios de mods ({0})"
+    },
+    {
+      "key": "sg_mark_restore",
+      "text": "Antes de una restauración"
+    },
+    {
+      "key": "sg_mark_older",
+      "text": "Antes de cargar una partida más vieja"
+    },
+    {
+      "key": "sg_mark_newcity",
+      "text": "Antes de una ciudad nueva con este nombre"
+    },
+    {
+      "key": "sg_mark_warnings",
+      "text": "Guardada con avisos"
+    },
+    {
+      "key": "sg_keep",
+      "text": "Conservar"
+    },
+    {
+      "key": "sg_kept",
+      "text": "Conservada"
+    },
+    {
+      "key": "sg_restore",
+      "text": "Restaurar"
+    },
+    {
+      "key": "sg_save_now",
+      "text": "Guardar y copiar ahora"
+    },
+    {
+      "key": "sg_open_folder",
+      "text": "Abrir carpeta"
+    },
+    {
+      "key": "sg_options",
+      "text": "Opciones"
+    },
+    {
+      "key": "sg_load_list",
+      "text": "Abrir la lista Cargar"
+    },
+    {
+      "key": "sg_empty",
+      "text": "Aún no hay copias. La primera llega con el próximo guardado o autoguardado."
+    },
+    {
+      "key": "sg_wait",
+      "text": "Leyendo las copias..."
+    },
+    {
+      "key": "sg_msg_restoring",
+      "text": "Copiando a tus partidas..."
+    },
+    {
+      "key": "sg_msg_restored",
+      "text": "Restaurada como partida nueva. Pulsa Cargar."
+    },
+    {
+      "key": "sg_msg_restore_damaged",
+      "text": "Esta copia está dañada. No se cambió nada. Elige otra."
+    },
+    {
+      "key": "sg_msg_restore_space",
+      "text": "No hay espacio en el disco. No se cambió nada."
+    },
+    {
+      "key": "sg_msg_restore_error",
+      "text": "La restauración falló. No se cambió nada."
+    },
+    {
+      "key": "sg_msg_crash",
+      "text": "El juego se cerró mientras cargaba {0}, o justo después, por eso no la cargó otra vez. Restaura una copia o prueba de nuevo desde la lista Cargar."
+    },
+    {
+      "key": "sg_msg_crash_unknown",
+      "text": "El juego se cerró mientras cargaba una ciudad, o justo después, por eso esta vez no cargó ninguna."
+    },
+    {
+      "key": "sg_msg_failed",
+      "text": "{0} no cargó. Restaura otra copia."
+    },
+    {
+      "key": "sg_msg_failed_none",
+      "text": "{0} no cargó. Aún no hay otra copia de esta ciudad."
+    },
+    {
+      "key": "sg_msg_changes",
+      "text": "Cambios desde esa partida: {0}. Si puedes, deshazlos primero."
+    },
+    {
+      "key": "sg_change_added",
+      "text": "{0} (agregado)"
+    },
+    {
+      "key": "sg_change_removed",
+      "text": "{0} (quitado)"
+    },
+    {
+      "key": "sg_change_game",
+      "text": "versión del juego {0}"
+    },
+    {
+      "key": "sg_msg_passive",
+      "text": "El juego ya está abierto en otra ventana. Save Guard solo funciona en la primera."
+    },
+    {
+      "key": "sg_msg_off",
+      "text": "Las copias están apagadas. Actívalas en las opciones."
+    },
+    {
+      "key": "sg_msg_autosave_off",
+      "text": "El autoguardado está apagado. Save Guard solo copia cuando tú guardas."
+    },
+    {
+      "key": "sg_msg_backup_failed",
+      "text": "Save Guard no pudo hacer una copia. Mira la consola de mods (F7)."
+    },
+    {
+      "key": "sg_msg_low_space",
+      "text": "No hay espacio en el disco para una copia."
+    },
+    {
+      "key": "sg_msg_limit",
+      "text": "Las copias que deben quedar ocupan más que el límite. Sube el límite en las opciones."
+    },
+    {
+      "key": "sg_msg_save_failed",
+      "text": "El juego no pudo guardar. Tu última copia: {0}"
+    },
+    {
+      "key": "sg_msg_save_failed_none",
+      "text": "El juego no pudo guardar."
+    },
+    {
+      "key": "sg_tip_ok",
+      "text": "\"Carga bien\" significa que el juego abrió esta partida sin errores. Una copia sin marca aún no se abrió."
+    },
+    {
+      "key": "sg_tip_version",
+      "text": "Juego: {0}"
+    },
+    {
+      "key": "sg_tip_mods",
+      "text": "Mods: {0}"
+    },
+    {
+      "key": "sg_tip_changes",
+      "text": "Cambió después de esta copia: {0}"
+    },
+    {
+      "key": "sg_tip_more",
+      "text": "y {0} más"
+    },
+    {
+      "key": "sg_opt_status",
+      "text": "Copias: {0} · Espacio en disco: {1}"
+    },
+    {
+      "key": "sg_opt_enabled",
+      "text": "Hacer copias"
+    },
+    {
+      "key": "sg_opt_limit",
+      "text": "Límite de disco (GB)"
+    },
+    {
+      "key": "sg_opt_safe",
+      "text": "Inicio seguro después de un cierre durante la carga"
+    },
+    {
+      "key": "sg_opt_open",
+      "text": "Abrir copias"
+    },
+    {
+      "key": "sg_opt_folder",
+      "text": "Abrir la carpeta de copias"
+    },
+    {
+      "key": "sg_opt_guide",
+      "text": "Ver la guía"
+    },
+    {
+      "key": "sg_guide_1",
+      "text": "Save Guard copia tu ciudad después de cada guardado y autoguardado. Tú no haces nada."
+    },
+    {
+      "key": "sg_guide_2",
+      "text": "¿Ciudad rota? Abre la ventana Cargar del juego y pulsa Copias. Pulsa Restaurar y luego Cargar. La ciudad vuelve como partida nueva. No se reemplaza nada."
+    },
+    {
+      "key": "sg_guide_3",
+      "text": "Busca \"Carga bien\": el juego abrió esa partida sin errores. Pulsa Conservar en una copia que nunca quieras perder."
+    },
+    {
+      "key": "sg_next",
+      "text": "Siguiente"
+    },
+    {
+      "key": "sg_close",
+      "text": "Cerrar"
+    }
+  ]
+}

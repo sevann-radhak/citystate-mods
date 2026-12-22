@@ -1,0 +1,252 @@
+{
+  "entries": [
+    {
+      "key": "sg_title",
+      "text": "Save Guard"
+    },
+    {
+      "key": "sg_backups",
+      "text": "バックアップ"
+    },
+    {
+      "key": "sg_tool_tip",
+      "text": "Save Guard。最後のバックアップ：{0}"
+    },
+    {
+      "key": "sg_tool_tip_none",
+      "text": "Save Guard。バックアップはまだありません"
+    },
+    {
+      "key": "sg_city_summary",
+      "text": "この都市のバックアップ：{0} · 全都市：{1} / {2}"
+    },
+    {
+      "key": "sg_autosave",
+      "text": "オートセーブ"
+    },
+    {
+      "key": "sg_residents",
+      "text": "人口：{0}"
+    },
+    {
+      "key": "sg_mark_ok",
+      "text": "ロードOK"
+    },
+    {
+      "key": "sg_mark_failed",
+      "text": "ロード失敗"
+    },
+    {
+      "key": "sg_mark_before_game",
+      "text": "ゲーム更新{0}の前"
+    },
+    {
+      "key": "sg_mark_before_mods",
+      "text": "MOD変更前（{0}）"
+    },
+    {
+      "key": "sg_mark_restore",
+      "text": "復元前"
+    },
+    {
+      "key": "sg_mark_older",
+      "text": "古いセーブをロードする前"
+    },
+    {
+      "key": "sg_mark_newcity",
+      "text": "同名の新しい都市を作る前"
+    },
+    {
+      "key": "sg_mark_warnings",
+      "text": "警告付きで保存"
+    },
+    {
+      "key": "sg_keep",
+      "text": "保持"
+    },
+    {
+      "key": "sg_kept",
+      "text": "保持済み"
+    },
+    {
+      "key": "sg_restore",
+      "text": "復元"
+    },
+    {
+      "key": "sg_save_now",
+      "text": "今すぐセーブしてバックアップ"
+    },
+    {
+      "key": "sg_open_folder",
+      "text": "フォルダを開く"
+    },
+    {
+      "key": "sg_options",
+      "text": "オプション"
+    },
+    {
+      "key": "sg_load_list",
+      "text": "「ロード」リストを開く"
+    },
+    {
+      "key": "sg_empty",
+      "text": "バックアップはまだありません。最初のバックアップは次のセーブかオートセーブで作られます。"
+    },
+    {
+      "key": "sg_wait",
+      "text": "バックアップを読み込み中..."
+    },
+    {
+      "key": "sg_msg_restoring",
+      "text": "バックアップをセーブデータにコピー中..."
+    },
+    {
+      "key": "sg_msg_restored",
+      "text": "新しいセーブとして復元しました。「ロード」を押してください。"
+    },
+    {
+      "key": "sg_msg_restore_damaged",
+      "text": "このバックアップは破損しています。何も変更されていません。別のバックアップを選んでください。"
+    },
+    {
+      "key": "sg_msg_restore_space",
+      "text": "ディスクの空き容量が足りません。何も変更されていません。"
+    },
+    {
+      "key": "sg_msg_restore_error",
+      "text": "復元に失敗しました。何も変更されていません。"
+    },
+    {
+      "key": "sg_msg_crash",
+      "text": "{0}のロード中、またはロード直後にゲームが終了したため、再ロードしませんでした。バックアップを復元するか、「ロード」リストからもう一度試してください。"
+    },
+    {
+      "key": "sg_msg_crash_unknown",
+      "text": "都市のロード中、またはロード直後にゲームが終了したため、今回は都市をロードしませんでした。"
+    },
+    {
+      "key": "sg_msg_failed",
+      "text": "{0}をロードできませんでした。別のバックアップを復元してください。"
+    },
+    {
+      "key": "sg_msg_failed_none",
+      "text": "{0}をロードできませんでした。他のバックアップはまだありません。"
+    },
+    {
+      "key": "sg_msg_changes",
+      "text": "そのセーブ以降の変更：{0}。可能なら、まず元に戻してください。"
+    },
+    {
+      "key": "sg_change_added",
+      "text": "{0}（追加）"
+    },
+    {
+      "key": "sg_change_removed",
+      "text": "{0}（削除）"
+    },
+    {
+      "key": "sg_change_game",
+      "text": "ゲームバージョン{0}"
+    },
+    {
+      "key": "sg_msg_passive",
+      "text": "別のゲームが起動中です。Save Guardは最初に起動したゲームでのみ動作します。"
+    },
+    {
+      "key": "sg_msg_off",
+      "text": "バックアップはオフです。オプションでオンにしてください。"
+    },
+    {
+      "key": "sg_msg_autosave_off",
+      "text": "オートセーブがオフです。Save Guardはセーブしたときだけバックアップします。"
+    },
+    {
+      "key": "sg_msg_backup_failed",
+      "text": "Save Guardはバックアップを作成できませんでした。MODコンソール（F7）を確認してください。"
+    },
+    {
+      "key": "sg_msg_low_space",
+      "text": "バックアップ用のディスク容量が足りません。"
+    },
+    {
+      "key": "sg_msg_limit",
+      "text": "残す必要があるバックアップの合計がディスク上限を超えています。オプションで上限を上げてください。"
+    },
+    {
+      "key": "sg_msg_save_failed",
+      "text": "セーブに失敗しました。最後のバックアップ：{0}"
+    },
+    {
+      "key": "sg_msg_save_failed_none",
+      "text": "セーブに失敗しました。"
+    },
+    {
+      "key": "sg_tip_ok",
+      "text": "「ロードOK」は、ゲームがこのセーブをエラーなしで開いたことを示します。印のないバックアップはまだ開かれていません。"
+    },
+    {
+      "key": "sg_tip_version",
+      "text": "ゲーム：{0}"
+    },
+    {
+      "key": "sg_tip_mods",
+      "text": "MOD：{0}"
+    },
+    {
+      "key": "sg_tip_changes",
+      "text": "このバックアップ以降の変更：{0}"
+    },
+    {
+      "key": "sg_tip_more",
+      "text": "ほか{0}件"
+    },
+    {
+      "key": "sg_opt_status",
+      "text": "バックアップ：{0} · ディスク容量：{1}"
+    },
+    {
+      "key": "sg_opt_enabled",
+      "text": "バックアップを作成"
+    },
+    {
+      "key": "sg_opt_limit",
+      "text": "ディスク上限（GB）"
+    },
+    {
+      "key": "sg_opt_safe",
+      "text": "ロード中のクラッシュ後はセーフスタート"
+    },
+    {
+      "key": "sg_opt_open",
+      "text": "バックアップを開く"
+    },
+    {
+      "key": "sg_opt_folder",
+      "text": "バックアップフォルダを開く"
+    },
+    {
+      "key": "sg_opt_guide",
+      "text": "ガイドを表示"
+    },
+    {
+      "key": "sg_guide_1",
+      "text": "Save Guardは、セーブとオートセーブのたびに都市をコピーします。操作は不要です。"
+    },
+    {
+      "key": "sg_guide_2",
+      "text": "都市が壊れた？ゲームの「ロード」画面を開き、「バックアップ」を押します。「復元」を押してから「ロード」を押します。都市は新しいセーブとして戻ります。何も置き換えられません。"
+    },
+    {
+      "key": "sg_guide_3",
+      "text": "「ロードOK」を探してください。ゲームがそのセーブをエラーなしで開いた印です。失いたくないバックアップは「保持」を押します。"
+    },
+    {
+      "key": "sg_next",
+      "text": "次へ"
+    },
+    {
+      "key": "sg_close",
+      "text": "閉じる"
+    }
+  ]
+}

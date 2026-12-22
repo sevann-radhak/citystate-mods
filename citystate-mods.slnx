@@ -7,4 +7,12 @@
   <Folder Name="/mods/CityAdvisor/tests/">
     <Project Path="mods/CityAdvisor/tests/CityAdvisor.Tests/CityAdvisor.Tests.csproj" />
   </Folder>
+  <Folder Name="/mods/SaveGuard/" />
+  <Folder Name="/mods/SaveGuard/src/">
+    <Project Path="mods/SaveGuard/src/SaveGuard/SaveGuard.csproj" />
+  </Folder>
+  <Folder Name="/mods/SaveGuard/tests/">
+    <Project Path="mods/SaveGuard/tests/SaveGuard.ContractTests/SaveGuard.ContractTests.csproj" />
+    <Project Path="mods/SaveGuard/tests/SaveGuard.Tests/SaveGuard.Tests.csproj" />
+  </Folder>
 </Solution>
