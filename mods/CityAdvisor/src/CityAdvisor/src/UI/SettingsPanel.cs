@@ -80,6 +80,9 @@ namespace CityAdvisor.src.UI
 
         public bool IsOpen => window != null;
 
+        /// <summary>1.7.0 A5/A7: the window's transform, or null when it is closed.</summary>
+        public RectTransform WindowRect => window != null ? window.transform as RectTransform : null;
+
         /// <summary>Closes the window when open, opens it when closed (the gear toggles it).</summary>
         public void Toggle(string title, IReadOnlyList<string> languages, string current,
             Action<string> onLanguage, Action onReset, Action onResetAll, Func<string, string> text,

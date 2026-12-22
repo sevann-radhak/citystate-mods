@@ -1942,16 +1942,20 @@ namespace CityAdvisor.src
                 int keepLot = selectedLot;
                 Advice keepPlan = activePlan;
                 bool wasVisible = panel.IsVisible;
+                Vector2? keepAt = AnchorOf(panel.WindowRect);   // 1.7.0 A7: the window keeps its place
                 panel.Close();
                 panel.Open(this, formatter.Get(TextKeys.PanelTitle));
                 panel.SetVisible(wasVisible);
+                PlaceBack(panel.WindowRect, keepAt);
                 selectedLot = keepLot;
                 activePlan = keepPlan;
             }
             if (settingsPanel.IsOpen)
             {
+                Vector2? keepAt = AnchorOf(settingsPanel.WindowRect);   // 1.7.0 A7
                 settingsPanel.Close();
                 ((IPanelHost)this).OpenSettings();
+                PlaceBack(settingsPanel.WindowRect, keepAt);
             }
             if (welcome.IsOpen)
             {
@@ -1967,6 +1971,41 @@ namespace CityAdvisor.src
                 {
                     OpenWelcome(step);
                 }
+            }
+        }
+
+        /// <summary>1.7.0 A7: the place of an open window, or null.</summary>
+        private static Vector2? AnchorOf(RectTransform rect) => rect != null ? rect.anchoredPosition : (Vector2?)null;
+
+        /// <summary>
+        /// 1.7.0 A7: puts a rebuilt window back where it was, then moves it inside the screen when it is out (a smaller
+        /// language or theme can change the size). Never throws.
+        /// </summary>
+        private void PlaceBack(RectTransform rect, Vector2? at)
+        {
+            if (rect == null || at == null)
+            {
+                return;
+            }
+            try
+            {
+                rect.anchoredPosition = at.Value;
+                RectTransform root = rect.root as RectTransform;
+                if (root == null)
+                {
+                    return;
+                }
+                Vector3[] window = new Vector3[4];
+                Vector3[] screen = new Vector3[4];
+                rect.GetWorldCorners(window);   // 0: bottom left, 2: top right
+                root.GetWorldCorners(screen);
+                float dx = Mathf.Max(0f, screen[0].x - window[0].x) + Mathf.Min(0f, screen[2].x - window[2].x);
+                float dy = Mathf.Max(0f, screen[0].y - window[0].y) + Mathf.Min(0f, screen[2].y - window[2].y);
+                rect.position += new Vector3(dx, dy, 0f);
+            }
+            catch (Exception e)
+            {
+                LogError("Window place not kept: " + e.Message);
             }
         }
 

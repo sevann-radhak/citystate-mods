@@ -60,6 +60,9 @@ namespace CityAdvisor.src.UI
 
         public bool IsOpen => window != null;
 
+        /// <summary>1.7.0 A5/A7: the window's transform, or null when it is closed.</summary>
+        public RectTransform WindowRect => window != null ? window.transform as RectTransform : null;
+
         /// <summary>The step (or card) shown now.</summary>
         public int Step => news != null ? newsIndex : tour.Step;
 
