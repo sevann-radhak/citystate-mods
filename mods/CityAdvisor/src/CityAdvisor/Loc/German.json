@@ -4934,7 +4934,7 @@
     },
     {
       "key": "cityadvisor.lotCheck.maxHeight",
-      "text": "Dieses Gebäude hat die maximale Höhe seiner Art."
+      "text": "Dieses Gebäude hat die maximale Höhe seiner Art erreicht oder fast erreicht. Es wächst nicht weiter."
     },
     {
       "key": "cityadvisor.business.productivity",
@@ -4942,7 +4942,7 @@
     },
     {
       "key": "cityadvisor.business.note",
-      "text": "Das bremst das Wachstum nicht. Es senkt die Steuern, die dieser Betrieb zahlt."
+      "text": "Niedrige Produktivität bremst das Wachstum nicht. Sie senkt die Steuereinnahmen aus diesem Betrieb."
     },
     {
       "key": "cityadvisor.business.brake",
@@ -4950,15 +4950,15 @@
     },
     {
       "key": "cityadvisor.business.noWorkers",
-      "text": "Keine Arbeitskräfte. Prüfen Sie die Wege von den Wohnungen zu diesem Ort."
+      "text": "Keine Arbeitskräfte. Prüfe den Weg von den Wohnungen zu diesem Ort."
     },
     {
       "key": "cityadvisor.business.jobs",
-      "text": "freie Stellen"
+      "text": "unbesetzte Stellen"
     },
     {
       "key": "cityadvisor.business.fix.jobs",
-      "text": "Wohnungen in der Nähe ausweisen oder den Weg zur Arbeit verbessern."
+      "text": "Weise in der Nähe Wohnungen aus oder verbessere den Weg zur Arbeit."
     },
     {
       "key": "cityadvisor.business.education",
@@ -4966,7 +4966,7 @@
     },
     {
       "key": "cityadvisor.business.fix.education",
-      "text": "Schulplätze in der Nähe ihrer Wohnungen schaffen."
+      "text": "Schaffe Schulplätze in der Nähe ihrer Wohnungen."
     },
     {
       "key": "cityadvisor.business.quality",
@@ -4974,7 +4974,7 @@
     },
     {
       "key": "cityadvisor.business.fix.quality",
-      "text": "Parks, Sicherheit und Gesundheit in der Nähe ihrer Wohnungen verbessern."
+      "text": "Verbessere Parks, Sicherheit und Gesundheit in der Nähe ihrer Wohnungen."
     },
     {
       "key": "cityadvisor.business.taxes",
@@ -4982,7 +4982,7 @@
     },
     {
       "key": "cityadvisor.business.fix.taxes",
-      "text": "Senken Sie die Steuer dieses Sektors, wenn Ihr Haushalt es erlaubt."
+      "text": "Senke die Steuer dieses Sektors, wenn dein Haushalt es erlaubt."
     },
     {
       "key": "cityadvisor.business.environment",
@@ -4990,7 +4990,7 @@
     },
     {
       "key": "cityadvisor.business.fix.environment",
-      "text": "Parks und Bäume in der Nähe anlegen."
+      "text": "Lege in der Nähe Parks und Bäume an."
     },
     {
       "key": "cityadvisor.business.rent",
@@ -5002,7 +5002,7 @@
     },
     {
       "key": "cityadvisor.business.fix.security",
-      "text": "Polizeipräsenz hier verstärken."
+      "text": "Verstärke hier die Polizeiabdeckung."
     },
     {
       "key": "cityadvisor.business.delivery",
@@ -5010,7 +5010,7 @@
     },
     {
       "key": "cityadvisor.business.fix.delivery",
-      "text": "Straßen zu diesem Ort verbessern."
+      "text": "Verbessere die Straßen zu diesem Ort."
     },
     {
       "key": "cityadvisor.business.utilities",
@@ -5018,7 +5018,7 @@
     },
     {
       "key": "cityadvisor.business.fix.utilities",
-      "text": "Kapazität erhöhen."
+      "text": "Erhöhe die Kapazität."
     },
     {
       "key": "cityadvisor.lotCheck.access",

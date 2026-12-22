@@ -119,6 +119,33 @@ namespace CityAdvisor.Tests
         }
 
         [Fact]
+        public void ALineNotMetNeverShowsTheNumberItNeeds()
+        {
+            Assert.Equal(39, LotCheck.ShownNow(39.6, 40.0, met: false));
+            Assert.Equal(0, LotCheck.ShownNow(1, 1, met: false));
+            Assert.Equal(12.4, LotCheck.ShownNow(12.4, 40, met: false));
+            Assert.Equal(40.2, LotCheck.ShownNow(40.2, 40, met: true));
+        }
+
+        [Fact]
+        public void ALandTooDearAsksForFloorsOnlyWhenTheSectorAllowsThem()
+        {
+            GrowthFacts f = Facts(fit: 0);
+            f.FitSide = 1;
+            f.ZoneCanRise = true;
+            Assert.Equal(English().Get(LotCheckKeys.FixFloors), LotCheckText.Build(LotCheck.ForGrowth(f), English()).Advice);
+            f.ZoneCanRise = false;
+            Assert.Null(LotCheckText.Build(LotCheck.ForGrowth(f), English()).Advice);
+        }
+
+        [Fact]
+        public void TheRuleCheckSeesALandRuleThatChangedInTheGame()
+        {
+            Assert.False(LotCheckGuard.GrowthRuleAgrees(LotCheck.ForGrowth(Facts(landOk: false)), gameSaysGrows: true).Value);
+            Assert.False(LotCheckGuard.GrowthRuleAgrees(LotCheck.ForGrowth(Facts()), gameSaysGrows: false).Value);
+        }
+
+        [Fact]
         public void TheRuleCheckAgreesWhenTheListAndTheGameSayTheSame()
         {
             LotCheckResult ok = LotCheck.ForGrowth(Facts());

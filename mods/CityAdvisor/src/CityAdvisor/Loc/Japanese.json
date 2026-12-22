@@ -4934,15 +4934,15 @@
     },
     {
       "key": "cityadvisor.lotCheck.maxHeight",
-      "text": "この建物は同じ種類で許される最大の高さです。"
+      "text": "この建物は同じ種類の最大の高さか、それに近い高さです。これ以上は成長しません。"
     },
     {
       "key": "cityadvisor.business.productivity",
-      "text": "生産性: 100 中 {0}"
+      "text": "生産性: {0}/100"
     },
     {
       "key": "cityadvisor.business.note",
-      "text": "成長は止まりません。この事業が払う税金を下げます。"
+      "text": "生産性が低くても成長は止まりません。この事業からの税収が減ります。"
     },
     {
       "key": "cityadvisor.business.brake",
@@ -4954,7 +4954,7 @@
     },
     {
       "key": "cityadvisor.business.jobs",
-      "text": "空きの仕事"
+      "text": "埋まっていない求人"
     },
     {
       "key": "cityadvisor.business.fix.jobs",

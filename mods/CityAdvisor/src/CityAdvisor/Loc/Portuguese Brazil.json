@@ -4934,7 +4934,7 @@
     },
     {
       "key": "cityadvisor.lotCheck.maxHeight",
-      "text": "Este prédio tem a altura máxima do seu tipo."
+      "text": "Este prédio está na altura máxima do seu tipo, ou perto dela. Não cresce mais."
     },
     {
       "key": "cityadvisor.business.productivity",
@@ -4942,7 +4942,7 @@
     },
     {
       "key": "cityadvisor.business.note",
-      "text": "Não impede o crescimento. Reduz os impostos que este negócio paga."
+      "text": "A produtividade baixa não impede o crescimento. Ela reduz a receita de impostos deste negócio."
     },
     {
       "key": "cityadvisor.business.brake",
@@ -4954,7 +4954,7 @@
     },
     {
       "key": "cityadvisor.business.jobs",
-      "text": "vagas vazias"
+      "text": "vagas não preenchidas"
     },
     {
       "key": "cityadvisor.business.fix.jobs",

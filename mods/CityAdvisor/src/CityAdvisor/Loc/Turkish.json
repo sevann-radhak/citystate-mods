@@ -4934,7 +4934,7 @@
     },
     {
       "key": "cityadvisor.lotCheck.maxHeight",
-      "text": "Bu binanın türü için izin verilen en yüksek yüksekliği var."
+      "text": "Bu bina, türünün en yüksek boyunda ya da ona yakın. Daha fazla büyümez."
     },
     {
       "key": "cityadvisor.business.productivity",
@@ -4942,7 +4942,7 @@
     },
     {
       "key": "cityadvisor.business.note",
-      "text": "Büyümeyi durdurmaz. Bu işletmenin ödediği vergileri düşürür."
+      "text": "Düşük verimlilik büyümeyi durdurmaz. Bu işletmeden gelen vergi gelirini düşürür."
     },
     {
       "key": "cityadvisor.business.brake",
@@ -4954,7 +4954,7 @@
     },
     {
       "key": "cityadvisor.business.jobs",
-      "text": "boş iş yerleri"
+      "text": "dolmamış kadrolar"
     },
     {
       "key": "cityadvisor.business.fix.jobs",

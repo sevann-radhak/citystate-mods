@@ -112,7 +112,7 @@ namespace CityAdvisor.Tests
             Assert.Equal("Productivity: 80 of 100", lines[0]);
             Assert.Equal("Main blocker: education of the workers (−13 points)", lines[1]);
             Assert.Equal("Add school places near their homes.", lines[2]);
-            Assert.Equal("It does not stop growth. It lowers the taxes this business pays.", lines[3]);
+            Assert.Equal("Low productivity does not stop growth. It lowers the tax income from this business.", lines[3]);
         }
 
         [Fact]
@@ -121,6 +121,15 @@ namespace CityAdvisor.Tests
             string[] lines = BusinessTexts.Block(Base(), English(), showBrake: false).Split('\n');
             Assert.Equal(2, lines.Length);
             Assert.Equal("Productivity: 80 of 100", lines[0]);
+        }
+
+        [Fact]
+        public void BelowZeroTheNoteAboutGrowthIsNotTrue()
+        {
+            BusinessFacts f = Base();
+            f.Productivity = -3;
+            string[] lines = BusinessTexts.Block(f, English(), showBrake: false).Split('\n');
+            Assert.Equal(new[] { "Productivity: 0 of 100" }, lines);
         }
 
         [Fact]

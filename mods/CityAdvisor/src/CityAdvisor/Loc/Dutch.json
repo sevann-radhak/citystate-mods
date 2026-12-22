@@ -4934,7 +4934,7 @@
     },
     {
       "key": "cityadvisor.lotCheck.maxHeight",
-      "text": "Dit gebouw heeft de maximale hoogte van zijn type."
+      "text": "Dit gebouw heeft de maximale hoogte van zijn type bereikt, of bijna. Het groeit niet verder."
     },
     {
       "key": "cityadvisor.business.productivity",
@@ -4942,7 +4942,7 @@
     },
     {
       "key": "cityadvisor.business.note",
-      "text": "Het remt de groei niet. Het verlaagt de belastingen die dit bedrijf betaalt."
+      "text": "Lage productiviteit remt de groei niet. Ze verlaagt de belastinginkomsten van dit bedrijf."
     },
     {
       "key": "cityadvisor.business.brake",
@@ -4954,7 +4954,7 @@
     },
     {
       "key": "cityadvisor.business.jobs",
-      "text": "lege banen"
+      "text": "onvervulde banen"
     },
     {
       "key": "cityadvisor.business.fix.jobs",

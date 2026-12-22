@@ -4934,7 +4934,7 @@
     },
     {
       "key": "cityadvisor.lotCheck.maxHeight",
-      "text": "Questo edificio ha l'altezza massima del suo tipo."
+      "text": "Questo edificio è all'altezza massima del suo tipo, o quasi. Non cresce più."
     },
     {
       "key": "cityadvisor.business.productivity",
@@ -4942,7 +4942,7 @@
     },
     {
       "key": "cityadvisor.business.note",
-      "text": "Non frena la crescita. Riduce le tasse che paga questa attività."
+      "text": "Una produttività bassa non frena la crescita. Riduce le entrate fiscali di questa attività."
     },
     {
       "key": "cityadvisor.business.brake",

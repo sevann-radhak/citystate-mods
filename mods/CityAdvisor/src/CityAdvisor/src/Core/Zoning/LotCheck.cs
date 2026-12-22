@@ -97,6 +97,8 @@ namespace CityAdvisor.src.Core.Zoning
         public int Fit;                  // LandFit: tries out of 100
         public int FitSide;              // LandFit with 0 tries: -1 too cheap, 1 too expensive
         public HalfLimit HalfLimit;      // HalfKept
+        public bool Growth;              // The row of a built business: it keeps its class, so no action asks for another class
+        public bool ZoneCanRise;         // Growth, LandFit: the maximum floors of the zone can go up
     }
 
     /// <summary>
@@ -112,11 +114,12 @@ namespace CityAdvisor.src.Core.Zoning
         public int ZoneMax;              // The maximum floors of the zone (and the sector's maximum)
         public int Target;               // The first floors of the game's series that reach 1.5 times the floors of now
         public double LandNow;           // Land value of the lot now
-        public double LandNeeded;        // LandValueNeeded(sector, target)
-        public bool LandOk;              // GetLotDensityPotential > 0 and the land is not too low (the game's own rule)
+        public double LandNeeded;        // LandValueNeeded(sector, target); the sector's minimum when the target is the zone's minimum
+        public bool LandOk;              // The land reaches LandNeeded. The zone is not in it: ZoneFloors says that (the rule check compares both with the game)
         public int Demand;               // Demand of the sector now
-        public int DemandNeeded;         // max(1, occupants of the target − 30 − occupants of now)
-        public bool DemandOk;            // Demand is 1 or more, and with enough land the building fits 1.5 times the floors
+        public int DemandNeeded;         // max(1, occupants of the building − 30 − occupants of now), the smallest of the heights that count as growth
+        public bool DemandOk;            // The demand reaches DemandNeeded
+        public bool ZoneCanRise;         // The sector allows more floors than the zone: raising the zone helps
         public int FitPer100;            // Tries out of 100 in which the land fits the sector (LandFit)
         public int FitSide;              // With no fit: -1 the land is too cheap for the sector, 1 too expensive
     }
@@ -222,12 +225,21 @@ namespace CityAdvisor.src.Core.Zoning
             List<LotCheckRow> rows = General(facts.Missing);
             rows.Add(new LotCheckRow { Step = LotCheckStep.Wait, Met = facts.MonthsSinceWork >= facts.MonthsNeeded, Now = facts.MonthsSinceWork, Needed = facts.MonthsNeeded });
             rows.Add(new LotCheckRow { Step = LotCheckStep.ZoneFloors, Met = facts.Target <= facts.ZoneMax, Estate = facts.Estate, Now = facts.ZoneMax, Needed = facts.Target });
-            rows.Add(new LotCheckRow { Step = LotCheckStep.LandMin, Met = facts.LandOk, Estate = facts.Estate, Now = facts.LandNow, Needed = facts.LandNeeded });
-            rows.Add(new LotCheckRow { Step = LotCheckStep.Demand, Met = facts.DemandOk, Estate = facts.Estate, Now = facts.Demand, Needed = facts.DemandNeeded });
-            rows.Add(new LotCheckRow { Step = LotCheckStep.LandFit, Met = facts.FitPer100 > 0, Estate = facts.Estate, Fit = facts.FitPer100, FitSide = facts.FitSide });
+            rows.Add(new LotCheckRow { Step = LotCheckStep.LandMin, Met = facts.LandOk, Estate = facts.Estate, Now = ShownNow(facts.LandNow, facts.LandNeeded, facts.LandOk), Needed = facts.LandNeeded });
+            rows.Add(new LotCheckRow { Step = LotCheckStep.Demand, Met = facts.DemandOk, Estate = facts.Estate, Now = ShownNow(facts.Demand, facts.DemandNeeded, facts.DemandOk), Needed = facts.DemandNeeded });
+            rows.Add(new LotCheckRow { Step = LotCheckStep.LandFit, Met = facts.FitPer100 > 0, Estate = facts.Estate, Fit = facts.FitPer100, FitSide = facts.FitSide, Growth = true, ZoneCanRise = facts.ZoneCanRise });
             LotCheckResult result = Finish(false, rows);
             result.Growth = true;
             return result;
+        }
+
+        /// <summary>
+        /// The number of now for a line. A line not met never reads "40 now, 40 needed" because of the rounding: it then shows one less.
+        /// </summary>
+        public static double ShownNow(double now, double needed, bool met)
+        {
+            double shown = Math.Round(now, MidpointRounding.AwayFromZero), limit = Math.Round(needed, MidpointRounding.AwayFromZero);
+            return !met && shown >= limit ? limit - 1 : now;
         }
 
         /// <summary>

@@ -129,6 +129,10 @@ namespace CityAdvisor.src.Core.Zoning
                     }
                     return text.Get(empty ? LotCheckKeys.FixLand : LotCheckKeys.FixLandHome);
                 case LotCheckStep.LandFit:
+                    if (row.Growth && row.FitSide > 0)
+                    {
+                        return row.ZoneCanRise ? text.Get(LotCheckKeys.FixFloors) : null;   // A built business never changes class
+                    }
                     if (empty)
                     {
                         return text.Get(row.FitSide > 0 ? LotCheckKeys.FixLandDear : LotCheckKeys.FixLandCheap, ClassName(row.Estate, text));

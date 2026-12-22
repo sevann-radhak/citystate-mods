@@ -4934,7 +4934,7 @@
     },
     {
       "key": "cityadvisor.lotCheck.maxHeight",
-      "text": "Ten budynek ma maksymalną wysokość swojego typu."
+      "text": "Ten budynek ma maksymalną wysokość swojego typu lub jest jej bliski. Już nie urośnie."
     },
     {
       "key": "cityadvisor.business.productivity",
@@ -4942,7 +4942,7 @@
     },
     {
       "key": "cityadvisor.business.note",
-      "text": "Nie hamuje wzrostu. Obniża podatki, które płaci ten biznes."
+      "text": "Niska wydajność nie hamuje wzrostu. Obniża wpływy z podatków od tej firmy."
     },
     {
       "key": "cityadvisor.business.brake",
@@ -5018,7 +5018,7 @@
     },
     {
       "key": "cityadvisor.business.fix.utilities",
-      "text": "Dodaj przepustowość."
+      "text": "Zwiększ moc tych usług."
     },
     {
       "key": "cityadvisor.lotCheck.access",

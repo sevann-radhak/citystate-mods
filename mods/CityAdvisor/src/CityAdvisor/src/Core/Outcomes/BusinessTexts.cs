@@ -65,7 +65,10 @@ namespace CityAdvisor.src.Core.Outcomes
                     }
                 }
             }
-            lines.Add(text.Get(BusinessKeys.Note));   // It does not stop growth (C4)
+            if (facts.Productivity >= 0)
+            {
+                lines.Add(text.Get(BusinessKeys.Note));   // It does not stop growth (C4). Below 0 it does: the game asks for 0 or more
+            }
             return string.Join("\n", lines);
         }
 

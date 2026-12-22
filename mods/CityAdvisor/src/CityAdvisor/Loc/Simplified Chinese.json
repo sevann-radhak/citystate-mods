@@ -4926,7 +4926,7 @@
     },
     {
       "key": "cityadvisor.lotCheck.title.grow",
-      "text": "为什么这栋建筑不会增长"
+      "text": "这栋建筑为何不长高"
     },
     {
       "key": "cityadvisor.lotCheck.zoneFloors",
@@ -4934,15 +4934,15 @@
     },
     {
       "key": "cityadvisor.lotCheck.maxHeight",
-      "text": "这栋建筑已达到同类型的最大高度。"
+      "text": "这栋建筑已达到或接近同类型的最大高度，不会再长高。"
     },
     {
       "key": "cityadvisor.business.productivity",
-      "text": "生产力：100 中的 {0}"
+      "text": "生产力：{0}/100"
     },
     {
       "key": "cityadvisor.business.note",
-      "text": "不会阻止增长。会降低这家企业缴纳的税。"
+      "text": "生产力低不会阻止增长，但会减少这家企业带来的税收。"
     },
     {
       "key": "cityadvisor.business.brake",
@@ -4978,7 +4978,7 @@
     },
     {
       "key": "cityadvisor.business.taxes",
-      "text": "税收"
+      "text": "税率"
     },
     {
       "key": "cityadvisor.business.fix.taxes",

@@ -107,16 +107,22 @@ namespace CityAdvisor.src.Game
             bool maxHeight = target > maxAllowed;
 
             float land = lu.realtime.landValue;
-            int density = world.economy.GetLotDensityPotential(lu);
-            bool gameGrows = density > 0 && !world.economy.LandValueIsTooLow(lu);
-            double landNeeded = Economy.LandValueNeeded(estate, target);
+            bool gameGrows = world.economy.GetLotDensityPotential(lu) > 0 && !world.economy.LandValueIsTooLow(lu);
+            // The game asks the sector's minimum for the smallest building of the zone, and LandValueNeeded for a taller one.
+            float landNeeded = target <= minimum ? LotManager._.estateData[(uint)estate].minLandValue : Economy.LandValueNeeded(estate, target);
+            bool landOk = land >= landNeeded;
 
+            // The game builds the tallest height whose occupants fit in the demand, and accepts it from 1.5 times the floors of now
+            // (FloorsToBuild, DevelopLot). So the demand needed is the smallest one of the heights from the target up.
             Estate sector = world.estateManager.Get(estate);
-            int occupantsTarget = LotBuilding.CountInhabitedBlocks(lu, estate, target) * EstateUtils.ResidentPerBlock((int)estate, target);
-            int demandNeeded = Math.Max(1, occupantsTarget - 30 - lu.data.Occupants());
-            bool landSuffices = land >= landNeeded;
-            int floorsToBuild = world.economy.FloorsToBuild(lu, estate, out _);
-            bool demandOk = sector.demand >= 1f && (!landSuffices || 2 * floorsToBuild >= 3 * floorsNow);   // 1.5 times, in whole numbers
+            (int podium, int middle, int top) tiles = LotBuilding.BuildingTilesByLevel(lu);
+            int highest = Math.Max(target, world.economy.GetLandValueSupportedFloors(lu.data, estate, land));
+            int fewest = int.MaxValue;
+            for (int floors = target; floors <= highest; floors = EstateUtils.NextFloors(estate, floors))
+            {
+                fewest = Math.Min(fewest, LotBuilding.CountInhabitedBlocks(lu, estate, floors, tiles) * EstateUtils.ResidentPerBlock((int)estate, floors));
+            }
+            int demandNeeded = Math.Max(1, fewest - 30 - lu.data.Occupants());
 
             ClassFacts fit = ClassOf(world, lu, estate, out _);
             var facts = new GrowthFacts
@@ -129,10 +135,11 @@ namespace CityAdvisor.src.Game
                 Target = target,
                 LandNow = land,
                 LandNeeded = landNeeded,
-                LandOk = gameGrows,
+                LandOk = landOk,
                 Demand = Mathf.RoundToInt(sector.demand),
                 DemandNeeded = demandNeeded,
-                DemandOk = demandOk,
+                DemandOk = sector.demand >= demandNeeded,
+                ZoneCanRise = zoneMax < maxAllowed,
                 FitPer100 = fit.FitPer100,
                 FitSide = fit.FitSide,
             };

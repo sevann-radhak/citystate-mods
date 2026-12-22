@@ -4934,15 +4934,15 @@
     },
     {
       "key": "cityadvisor.lotCheck.maxHeight",
-      "text": "이 건물은 같은 종류의 최대 높이입니다."
+      "text": "이 건물은 같은 종류의 최대 높이이거나 그에 가깝습니다. 더 성장하지 않습니다."
     },
     {
       "key": "cityadvisor.business.productivity",
-      "text": "생산성: 100점 중 {0}점"
+      "text": "생산성: {0}/100"
     },
     {
       "key": "cityadvisor.business.note",
-      "text": "성장을 막지 않습니다. 이 사업체가 내는 세금을 낮춥니다."
+      "text": "생산성이 낮아도 성장은 멈추지 않습니다. 이 사업체에서 걷는 세금 수입이 줄어듭니다."
     },
     {
       "key": "cityadvisor.business.brake",
@@ -4966,7 +4966,7 @@
     },
     {
       "key": "cityadvisor.business.fix.education",
-      "text": "주택 근처에 학교 자리를 추가하세요."
+      "text": "근로자의 집 근처에 학교 정원을 늘리세요."
     },
     {
       "key": "cityadvisor.business.quality",

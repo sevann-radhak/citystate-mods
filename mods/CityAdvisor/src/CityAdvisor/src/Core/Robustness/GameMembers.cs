@@ -63,10 +63,10 @@ namespace CityAdvisor.src.Core.Robustness
 
         /// <summary>What the growth list of a business reads (1.7.0 C6). Read only: the game's own functions, no copies.</summary>
         public static readonly IReadOnlyList<GameMember> Growth = Of(
-            Methods("Economy", "GetLotDensityPotential", "LandValueIsTooLow", "FloorsToBuild", "LandValueNeeded"),
+            Methods("Economy", "GetLotDensityPotential", "LandValueIsTooLow", "GetLandValueSupportedFloors", "LandValueNeeded"),
             Methods("EstateUtils", "NextFloors", "ResidentPerBlock", "ZoningFloors"),
-            Methods("LotBuilding", "CountInhabitedBlocks"),
-            Fields("EstateData", "maxFloorRealAllowed"),
+            Methods("LotBuilding", "CountInhabitedBlocks", "BuildingTilesByLevel"),
+            Fields("EstateData", "maxFloorRealAllowed", "minLandValue"),
             Fields("LotManager", "estateData"),
             Fields("Estate", "demand"),
             Fields("LotRealtime", "landValue"),

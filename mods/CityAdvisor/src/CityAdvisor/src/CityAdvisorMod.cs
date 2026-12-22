@@ -195,6 +195,7 @@ namespace CityAdvisor.src
         private readonly System.Diagnostics.Stopwatch widenClock = new();
         private int widenRoads, widenFrames;
         private double widenMaxMs;
+        private bool widenBlockLogged;             // 1.7.0 B6 diagnostics: the pause of this read is logged once
         private string widenLine = string.Empty;   // 1.7.0 B6: the line of the card and the pins of the last read that ended
         private readonly List<(Vector3 At, Category? Category, int NativeType)> widenPins = new();
         private bool widenDrawn;                   // False until the first result of this focus is drawn
@@ -597,7 +598,7 @@ namespace CityAdvisor.src
             card.Create(map.CanvasRect, ToggleFollow, ClearVehicle, GoToDestination, ToggleRoute);
             homeCard.Create(map.CardRect, CloseHomeCard, OpenCityClass);   // 1.7.0 A6: its own canvas, at the windows' order
             homeCardLot = homeCardClosedLot = homeCardForcedLot = -1;
-            lotQueueContradictions = lotRuleContradictions = lotWorkContradictions = 0;
+            lotQueueContradictions = lotRuleContradictions = lotWorkContradictions = lotBrakeContradictions = 0;
             ForgetLotList();
             lotListFailed = false;
             overlay.Create();
@@ -3248,7 +3249,7 @@ namespace CityAdvisor.src
                 lotRuleContradictions = LotCheckGuard.Next(lotRuleContradictions, ruleAgrees);
                 if (LotCheckGuard.Hidden(lotRuleContradictions))
                 {
-                    TurnOff("lot check (rules)", c => c with { LotCheck = false });
+                    HideLotList("rules", result, ref lotRuleContradictions);
                     return null;
                 }
 
@@ -3263,7 +3264,7 @@ namespace CityAdvisor.src
                     lotWorkContradictions = LotCheckGuard.Next(lotWorkContradictions, agrees);
                     if (LotCheckGuard.Hidden(lotWorkContradictions))
                     {
-                        TurnOff("lot check (work)", c => c with { LotCheck = false });
+                        HideLotList("work", lotPrevList, ref lotWorkContradictions);
                         return null;
                     }
                 }
@@ -3307,6 +3308,22 @@ namespace CityAdvisor.src
         }
 
         /// <summary>
+        /// Three contradictions in a row hide the list. A list of a business hides the growth lists only: the lists of the homes and of
+        /// the empty lots stay (1.7.0 C5). The count starts again for the lists that stay.
+        /// </summary>
+        private void HideLotList(string check, LotCheckResult list, ref int contradictions)
+        {
+            if (list != null && list.Growth)
+            {
+                contradictions = 0;
+                ForgetLotList();
+                TurnOff("growth list (" + check + ")", c => c with { Growth = false });
+                return;
+            }
+            TurnOff("lot check (" + check + ")", c => c with { LotCheck = false });
+        }
+
+        /// <summary>
         /// The queue check (4.9.6): after a pass, the game's queue against the last list of the lot, when the lot is vacant or built.
         /// Runs in the pass-completed event, which the game raises on the main thread.
         /// </summary>
@@ -3323,13 +3340,17 @@ namespace CityAdvisor.src
             {
                 return;
             }
+            if (lotPrevList.Growth && (!contract.Growth || lu.data.productivity < 0f))
+            {
+                return;   // The game does not queue a business with a productivity below 0, and the list has no line for it
+            }
             try
             {
                 bool? agrees = LotCheckGuard.QueueAgrees(lotPrevList, LotCheckReader.InQueue(lu));
                 lotQueueContradictions = LotCheckGuard.Next(lotQueueContradictions, agrees);
                 if (LotCheckGuard.Hidden(lotQueueContradictions))
                 {
-                    TurnOff("lot check (queue)", c => c with { LotCheck = false });
+                    HideLotList("queue", lotPrevList, ref lotQueueContradictions);
                 }
             }
             catch (Exception e)
@@ -4701,10 +4722,13 @@ namespace CityAdvisor.src
             List<int> roads = FocusRoads(focusId)?.Select(r => r.RoadIndex).Distinct().ToList();
             if (roads == null || roads.Count == 0)
             {
+                Diag("Widening: no streets for focus " + focusId + " (roads 0): the read does not start");   // 1.7.0 B6 diagnostics
                 wideningReader.Cancel();
                 widenDrawn = false;
                 return;
             }
+            Diag("Widening: start for focus " + focusId + ", roads " + roads.Count);
+            widenBlockLogged = false;
 
             Dictionary<int, int> categories = report.Buildings
                 .GroupBy(b => b.Snapshot.LotIndex)
@@ -4728,7 +4752,16 @@ namespace CityAdvisor.src
                 return;
             }
 
-            if (busy || loadingNow || !wideningReader.Running)
+            if (busy || loadingNow)
+            {
+                if (wideningReader.Running && !widenBlockLogged)
+                {
+                    widenBlockLogged = true;   // once per read, not per frame
+                    Diag("Widening: paused, busy " + busy + ", loading " + loadingNow + " (focus " + focusId + ", roads " + widenRoads + ")");
+                }
+                return;
+            }
+            if (!wideningReader.Running)
             {
                 return;
             }
