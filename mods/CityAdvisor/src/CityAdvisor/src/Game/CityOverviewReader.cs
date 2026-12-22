@@ -242,7 +242,7 @@ namespace CityAdvisor.src.Game
                 {
                     Estate estate = estates.Get(type);
                     lines.Add(new DemandLine(taxClass, estate.demand, estate.maxDemand, estate.minDemand, estate.demandForecast,
-                        estate.population, estate.taxRate));
+                        estate.population, estate.taxRate, IsBusinessSector(type) ? InvestmentOf(type) : null));
                 }
                 return new DemandSnapshot(lines);
             }
@@ -332,10 +332,34 @@ namespace CityAdvisor.src.Game
             foreach ((TaxClass taxClass, EstateType type) in classes)
             {
                 Estate estate = estates.Get(type);
-                result.Add(new TaxLine(taxClass, estate.taxRate, estate.taxIncome));
+                result.Add(new TaxLine(taxClass, estate.taxRate, estate.taxIncome, IsBusinessSector(type) ? InvestmentOf(type) : null));
             }
             return result;
         }
+
+        /// <summary>Design 2.3: the business sectors, the only ones with the investment rule. Economy.SectorInvestment works for these.</summary>
+        private static bool IsBusinessSector(EstateType type)
+        {
+            return type == EstateType.BR || type == EstateType.AR || type == EstateType.BO
+                || type == EstateType.AO || type == EstateType.BI || type == EstateType.AI;
+        }
+
+        /// <summary>The game's investment of a sector (Economy.SectorInvestment, 0 to 1). Null when the call fails: the copy is then the reserve.</summary>
+        internal static float? InvestmentOf(EstateType type)
+        {
+            try
+            {
+                return ReadInvestment(type);
+            }
+            catch (System.Exception)
+            {
+                return null;
+            }
+        }
+
+        /// <summary>Its own method: a missing game method throws here, inside the try of the caller.</summary>
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
+        private static float ReadInvestment(EstateType type) => Economy.SectorInvestment(type);
 
         private static MilestoneSnapshot ReadMilestones()
         {

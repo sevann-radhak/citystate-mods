@@ -14,6 +14,8 @@ namespace CityAdvisor.src.Core.Localization
         public const string JobsCause = Prefix + "jobs.cause";
         public const string JobsFixZone = Prefix + "jobs.fixZone";
         public const string JobsFixTax = Prefix + "jobs.fixTax";
+        /// <summary>The same without the jobs: the investment rule of the game is not the base one (design 2.3).</summary>
+        public const string JobsFixTaxOnly = Prefix + "jobs.fixTaxOnly";
         public const string JobsFixRoute = Prefix + "jobs.fixRoute";
         public const string JobsSector = Prefix + "jobs.sector";
         /// <summary>The card of the game's growth without its alert (1.3.0, C5): watch level, then the warning level. Full keys, not under the alert prefix.</summary>
@@ -75,7 +77,7 @@ namespace CityAdvisor.src.Core.Localization
             {
                 List<string> keys = new()
                 {
-                    JobsCause, JobsFixZone, JobsFixTax, JobsFixRoute, JobsSector, JobsGrowthTitle, JobsStopTitle, JobsNoteSmall,
+                    JobsCause, JobsFixZone, JobsFixTax, JobsFixTaxOnly, JobsFixRoute, JobsSector, JobsGrowthTitle, JobsStopTitle, JobsNoteSmall,
                     JobsGrowthFixZone, JobsGrowthFixRoute,
                     WorkersCause, WorkersFix, WorkersJobless, WorkersCauseHired, WorkersFixWait, WorkersFixRoute, WorkersFixNew,
                     LandCause, LandFixSecurity, LandFixAir, LandFixRoad, LandNote, ParkingCause, ParkingFix, AccessCause, AccessFix,

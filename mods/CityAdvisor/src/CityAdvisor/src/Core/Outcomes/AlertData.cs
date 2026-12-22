@@ -12,7 +12,7 @@ namespace CityAdvisor.src.Core.Outcomes
     }
 
     /// <summary>Jobs of one business sector: 0 to 5 = basic retail, offices, industry, advanced retail, offices, industry.</summary>
-    public sealed record SectorJobs(int Sector, float Demand, float TaxRate, int Jobs);
+    public sealed record SectorJobs(int Sector, float Demand, float TaxRate, int Jobs, float? GameInvestment = null);
 
     /// <summary>The labour market, read from the game: the unemployed, the free jobs in businesses and what the sectors ask for.</summary>
     public sealed record JobsSnapshot

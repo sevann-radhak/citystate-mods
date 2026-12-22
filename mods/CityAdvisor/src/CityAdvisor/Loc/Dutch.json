@@ -733,6 +733,34 @@
       "text": "Opties"
     },
     {
+      "key": "cityadvisor.config.ruleMods",
+      "text": "Mods die regels wijzigen die City Advisor gebruikt: {0}."
+    },
+    {
+      "key": "cityadvisor.config.ruleMods.tooltip",
+      "text": "Hun adviezen en cijfers kunnen afwijken van het spel. City Advisor controleert zijn eigen formules en verbergt wat niet klopt."
+    },
+    {
+      "key": "cityadvisor.config.keys",
+      "text": "Paneel: {0}. Kaart: {1}. Wijzig ze in Instellingen > Invoer."
+    },
+    {
+      "key": "cityadvisor.config.keyClash",
+      "text": "{0} wordt ook gebruikt door {1}. Eén druk doet beide. Wijzig er één in Instellingen > Invoer."
+    },
+    {
+      "key": "cityadvisor.otherMods.title",
+      "text": "Gebouwen van andere mods ({0})"
+    },
+    {
+      "key": "cityadvisor.otherMods.note",
+      "text": "City Advisor kent hun regels niet, dus geeft er geen advies voor."
+    },
+    {
+      "key": "cityadvisor.otherMods.row",
+      "text": "{0} · Arbeiders: {1} · Kosten: {2} per maand"
+    },
+    {
       "key": "cityadvisor.rings.strength",
       "text": "Sterkte ringen: {0}%"
     },
@@ -1410,7 +1438,7 @@
     },
     {
       "key": "cityadvisor.problems.traffic",
-      "text": "Het spel meet het verkeer nog. Het advies voor buslijnen komt later."
+      "text": "Het spel meet het verkeer nog. Het advies voor buslijnen komt later. In pauze meet het spel het verkeer niet."
     },
     {
       "key": "cityadvisor.card.homesAtRisk",
@@ -2815,6 +2843,10 @@
     {
       "key": "cityadvisor.alert.jobs.fixTax",
       "text": "Bedrijven willen geen extra grond. Verlaag de belasting van {5} (nu {6}%): elk punt minder geeft ongeveer {7} banen en kost nu ongeveer {8}/maand aan belastingen."
+    },
+    {
+      "key": "cityadvisor.alert.jobs.fixTaxOnly",
+      "text": "Bedrijven willen geen extra grond. Verlaag de belasting van {5} (nu {6}%): elk punt minder kost nu ongeveer {8}/maand aan belastingen. De investeringsregel is gewijzigd, dus de banen worden niet getoond."
     },
     {
       "key": "cityadvisor.alert.jobs.fixRoute",
@@ -4398,7 +4430,11 @@
     },
     {
       "key": "cityadvisor.home.formulaChanged",
-      "text": "Het spel heeft zijn formule veranderd. De opbouw blijft verborgen tot de mod is bijgewerkt."
+      "text": "Het spel of een andere mod heeft deze formule veranderd. De uitsplitsing blijft verborgen, zodat er nooit foute cijfers worden getoond."
+    },
+    {
+      "key": "cityadvisor.home.formulaChangedBy",
+      "text": "Deze formule is niet die van het basisspel. Mods die hem veranderen: {0}. De uitsplitsing blijft verborgen."
     },
     {
       "key": "cityadvisor.settings.homeCard",
@@ -4747,6 +4783,10 @@
     {
       "key": "cityadvisor.coach.effect.fundingGain",
       "text": "Levert ongeveer {0} per maand op. De investering daalt met {1}%."
+    },
+    {
+      "key": "cityadvisor.coach.effect.fundingUnknown",
+      "text": "Levert ongeveer {0} per maand op. Het spel of een andere mod heeft de investeringsregel gewijzigd, dus dat verlies wordt niet getoond."
     },
     {
       "key": "cityadvisor.finance.idleFund.gain",

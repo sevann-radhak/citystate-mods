@@ -499,6 +499,7 @@ namespace CityAdvisor.src.UI
                     else
                     {
                         FillBuildings(buildings, texts);
+                        FillOtherMods(host.OtherModBuildings, texts);
                     }
                 }
 
@@ -1840,6 +1841,31 @@ namespace CityAdvisor.src.UI
         }
 
         // ---------- Buildings tab ----------
+
+        /// <summary>
+        /// Design 2.4: the service buildings of other mods, after the buildings. Name, workers and monthly cost, when the game gives them.
+        /// No level, no advice, and they are not in the network sums.
+        /// </summary>
+        private void FillOtherMods(IReadOnlyList<OtherModBuilding> others, ProblemTexts texts)
+        {
+            if (others == null || others.Count == 0)
+            {
+                return;
+            }
+
+            const int limit = 40;   // A large city draws a page of rows, like the buildings
+            RectTransform title = SGModUIResources.AddRow(listRows, 56);
+            _ = Text(title, "<b>" + host.Text.Get(TextKeys.OtherModsTitle, others.Count) + "</b>", 20, 6, (int)RowWidth - 40, 46, 30);
+            RectTransform note = SGModUIResources.AddRow(listRows, 56);
+            _ = Text(note, Muted(host.Text.Get(TextKeys.OtherModsNote)), 20, 4, (int)RowWidth - 40, 48, 26);
+            foreach (OtherModBuilding b in others.Take(limit))
+            {
+                RectTransform row = SGModUIResources.AddRow(listRows, 52);
+                object monthly = b.MonthlyCost.HasValue ? new MoneyArg(b.MonthlyCost.Value) : (object)"\u2014";
+                _ = Text(row, host.Text.Get(TextKeys.OtherModsRow, b.TypeName ?? host.Text.Get("cityadvisor.card.building"), b.Workers, monthly),
+                    20, 6, (int)RowWidth - 40, 44, 26);
+            }
+        }
 
         private void FillBuildings(IReadOnlyList<BuildingReport> buildings, ProblemTexts texts)
         {

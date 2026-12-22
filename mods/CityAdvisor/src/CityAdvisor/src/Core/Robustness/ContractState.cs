@@ -14,6 +14,18 @@ namespace CityAdvisor.src.Core.Robustness
         public bool Wealth { get; init; } = true;
         public bool Classes { get; init; } = true;
 
+        /// <summary>The investment rule of the taxes is the one of the base game (design 2.3). False: the tax advice shows no jobs or investment.</summary>
+        public bool Investment { get; init; } = true;
+
+        /// <summary>The watched game methods that other mods patch (design 2.2). Empty when none.</summary>
+        public IReadOnlyList<PatchHit> Patches { get; init; } = new PatchHit[0];
+
+        /// <summary>Names of the other mods for the settings line (design 2.2). Empty when none.</summary>
+        public IReadOnlyList<string> RuleMods => PatchReport.RuleMods(Patches, Wealth, Investment);
+
+        /// <summary>Names of the mods that patch the wealth formula (design 2.2). Shown on the hidden home card. Empty: none named.</summary>
+        public IReadOnlyList<string> WealthMods { get; init; } = new string[0];
+
         public static ContractState Ok { get; } = new ContractState();
 
         /// <summary>The text keys of the parts that are off.</summary>

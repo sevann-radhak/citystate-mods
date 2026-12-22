@@ -63,12 +63,16 @@ namespace CityAdvisor.src.Core.Outcomes
         private const string Dot = " \u00B7 ";
         private const string NoMargin = "\u2014";
 
-        public static HomeCardModel Build(HomeWealthInput h, HomeRiskLine risk, bool wealthOn, TextFormatter text, CultureInfo culture)
+        /// <param name="changedBy">The mods that patch the wealth formula (design 2.2), or null/empty: the text names no mod.</param>
+        public static HomeCardModel Build(HomeWealthInput h, HomeRiskLine risk, bool wealthOn, TextFormatter text, CultureInfo culture,
+            IReadOnlyList<string> changedBy = null)
         {
             string title = text.Get(WealthKeys.HomeTitle);
             if (!wealthOn)
             {
-                string hidden = text.Get(WealthKeys.HomeFormulaChanged);
+                string hidden = changedBy is { Count: > 0 }
+                    ? text.Get(WealthKeys.HomeFormulaChangedBy, string.Join(", ", changedBy))
+                    : text.Get(WealthKeys.HomeFormulaChanged);
                 return new HomeCardModel { Class = h.Class, Title = title, Hidden = true, HiddenText = hidden, Key = h.Class + "|" + title + "|" + hidden };
             }
 

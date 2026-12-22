@@ -733,6 +733,34 @@
       "text": "オプション"
     },
     {
+      "key": "cityadvisor.config.ruleMods",
+      "text": "City Advisor が使うルールを変えるMOD: {0}"
+    },
+    {
+      "key": "cityadvisor.config.ruleMods.tooltip",
+      "text": "助言や数値がゲームと一致しない場合があります。City Advisor は独自の計算式を確認し、一致しないものを隠します。"
+    },
+    {
+      "key": "cityadvisor.config.keys",
+      "text": "パネル: {0}。マップ: {1}。変更は 設定 > 入力 で行えます。"
+    },
+    {
+      "key": "cityadvisor.config.keyClash",
+      "text": "{0} は {1} でも使われています。1回押すと両方が動きます。設定 > 入力 で一方を変更してください。"
+    },
+    {
+      "key": "cityadvisor.otherMods.title",
+      "text": "他のMODの建物（{0}）"
+    },
+    {
+      "key": "cityadvisor.otherMods.note",
+      "text": "City Advisor はこれらのルールを知らないため、助言はしません。"
+    },
+    {
+      "key": "cityadvisor.otherMods.row",
+      "text": "{0} · 従業員: {1} · 費用: 月 {2}"
+    },
+    {
       "key": "cityadvisor.rings.strength",
       "text": "リングの強さ: {0}%"
     },
@@ -1410,7 +1438,7 @@
     },
     {
       "key": "cityadvisor.problems.traffic",
-      "text": "ゲームはまだ交通量を計測しています。バス路線へのアドバイスは後で表示されます。"
+      "text": "ゲームはまだ交通量を計測しています。バス路線へのアドバイスは後で表示されます。一時停止中は、ゲームは交通量を計測しません。"
     },
     {
       "key": "cityadvisor.card.homesAtRisk",
@@ -2815,6 +2843,10 @@
     {
       "key": "cityadvisor.alert.jobs.fixTax",
       "text": "企業はこれ以上の土地を求めていません。{5} の税率を下げましょう (現在 {6}%)。1ポイント下げるごとに約 {7} 人の雇用が増え、今は税収が月に約 {8} 減ります。"
+    },
+    {
+      "key": "cityadvisor.alert.jobs.fixTaxOnly",
+      "text": "企業はこれ以上の土地を求めていません。{5} の税率を下げましょう (現在 {6}%)。1ポイント下げるごとに、今は税収が月に約 {8} 減ります。投資のルールが変わったため、雇用の数は表示しません。"
     },
     {
       "key": "cityadvisor.alert.jobs.fixRoute",
@@ -4398,7 +4430,11 @@
     },
     {
       "key": "cityadvisor.home.formulaChanged",
-      "text": "ゲームの計算式が変わりました。MODが更新されるまで内訳は表示されません。"
+      "text": "ゲームまたは別のMODがこの計算式を変更しました。誤った数値を表示しないよう、内訳は非表示のままです。"
+    },
+    {
+      "key": "cityadvisor.home.formulaChangedBy",
+      "text": "この計算式はベースゲームのものではありません。変更しているMOD: {0}。内訳は非表示のままです。"
     },
     {
       "key": "cityadvisor.settings.homeCard",
@@ -4747,6 +4783,10 @@
     {
       "key": "cityadvisor.coach.effect.fundingGain",
       "text": "月に約 {0} の収入になります。その産業の投資は {1}% 下がります。"
+    },
+    {
+      "key": "cityadvisor.coach.effect.fundingUnknown",
+      "text": "月に約 {0} の収入になります。ゲームまたは別のModが投資のルールを変更したため、投資の減少は表示しません。"
     },
     {
       "key": "cityadvisor.finance.idleFund.gain",

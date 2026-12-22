@@ -161,13 +161,16 @@ namespace CityAdvisor.src.Core.Localization
         /// <summary>1.5.0 P2c: {0} the gain a month, {1} the investment the sector loses (percent).</summary>
         public const string EffectFundingGain = Prefix + "effect.fundingGain";
 
+        /// <summary>1.6.0 (design 2.3): {0} the gain a month. The investment rule is not the base game's: the loss is not shown, and the text says why.</summary>
+        public const string EffectFundingUnknown = Prefix + "effect.fundingUnknown";
+
         /// <summary>Every key of this class, for the localization tests.</summary>
         public static IEnumerable<string> Keys => new[]
         {
             TaxPoints + HealthKeys.OneSuffix, ClassHealth + HealthKeys.OneSuffix, ClassCommute + HealthKeys.OneSuffix, ClassTax + HealthKeys.OneSuffix,
             ClassHousing + HealthKeys.OneSuffix, HealthCause + HealthKeys.OneSuffix, DoTaxPoints + HealthKeys.OneSuffix, EffectHealth + HealthKeys.OneSuffix,
             ClassUpperTaxCost, JobsNoneTax, DoCutWasteTen, EffectCutWasteTen, EffectDebtRateStop, EffectDebtSoonerZero, EffectPartJobs,
-            DoTaxClassFree, DoTaxClassTo, DoFundingTax, EffectFundingGain,
+            DoTaxClassFree, DoTaxClassTo, DoFundingTax, EffectFundingGain, EffectFundingUnknown,
             ClassProtectMiddle, ClassHeading, ClassAllSteps, ClassAllStepsShort, EffectWealthGoal + HealthKeys.OneSuffix, EffectWealthGoal, EffectWealthGoalLess,
 
             TaxCost, TaxPoints, TaxSources, TaxMonths, TaxDebtPay, TaxWealth,

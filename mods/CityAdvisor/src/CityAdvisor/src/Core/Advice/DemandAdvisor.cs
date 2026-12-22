@@ -74,7 +74,7 @@ namespace CityAdvisor.src.Core.Advising
         {
             DemandLine top = risk.Where(l => !DemandSnapshot.IsHome(l.Class)).OrderByDescending(l => l.TaxRate).First();
             int jobs = Rounding.Whole(AlertMath.JobsPerTaxPoint(DemandMath.SectorOf(top.Class), top.TaxRate, demand.Of(TaxClass.LowIncome)?.Occupants ?? 0,
-                demand.Of(TaxClass.MiddleIncome)?.Occupants ?? 0, demand.Of(TaxClass.HighIncome)?.Occupants ?? 0));
+                demand.Of(TaxClass.MiddleIncome)?.Occupants ?? 0, demand.Of(TaxClass.HighIncome)?.Occupants ?? 0, top.GameInvestment));
             return jobs > 0 && finance != null
                 ? new TextRef(TextKeys.DemandAbandonFixJobsTax, DemandText.ClassName(top.Class), jobs, new MoneyArg((float)FinanceMath.TaxPerPoint(finance, top.Class)))
                 : new TextRef(TextKeys.DemandAbandonFixJobs);

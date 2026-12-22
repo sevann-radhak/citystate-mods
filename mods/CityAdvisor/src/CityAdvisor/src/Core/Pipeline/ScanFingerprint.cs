@@ -300,6 +300,7 @@ namespace CityAdvisor.src.Core.Pipeline
                     {
                         h.Add(t.Rate, 10);
                         h.Add(t.Income, 1);
+                        h.Add(t.GameInvestment ?? -1f, 1000);   // Design 2.3: another investment rule changes the tax advice
                     }
                 }
             }

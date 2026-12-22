@@ -35,6 +35,15 @@ namespace CityAdvisor.src.UI
             public Action<int> SetTheme;
             public Func<bool> ThemeChipVisible;
             public Action DismissThemeChip;
+
+            /// <summary>Names of the other mods that patch a watched game method (design 2.2). Null or empty: no line.</summary>
+            public Func<IReadOnlyList<string>> RuleMods;
+
+            /// <summary>Design 2.5: the line with City Advisor's keys and where they are changed. Null: no line.</summary>
+            public Func<string> KeysLine;
+
+            /// <summary>Design 2.5: one line per City Advisor key that another mod also uses. Null or empty: none.</summary>
+            public Func<List<string>> KeyClashLines;
         }
 
         private const float Width = 760f;
@@ -174,6 +183,22 @@ namespace CityAdvisor.src.UI
             float resetAllTop = iconTop + RowPitch;
             float confirmTop = resetAllTop + RowPitch;  // Only when confirming
             float contentBottom = confirming ? confirmTop + RowHeight * 2f + Gap : resetAllTop + RowHeight;
+            // Bottom of the list: the keys line (2.5), one line per clash (2.5), then the names of the mods that change rules (2.2).
+            // Each text has room for two lines. They are read here: a rebuild (language, key) shows the new ones.
+            const float KeyLinePitch = 80f;
+            string keysLine = extras?.KeysLine?.Invoke();
+            List<string> clashLines = extras?.KeyClashLines?.Invoke();
+            IReadOnlyList<string> ruleMods = extras?.RuleMods?.Invoke();
+            bool showKeys = keysLine != null;
+            int clashCount = clashLines?.Count ?? 0;
+            bool showRuleMods = ruleMods != null && ruleMods.Count > 0;
+            float keysTop = contentBottom + 16f;
+            float clashTop = keysTop + (showKeys ? KeyLinePitch : 0f);
+            float ruleModsTop = clashTop + (clashCount * KeyLinePitch);
+            if (showKeys || clashCount > 0 || showRuleMods)
+            {
+                contentBottom = ruleModsTop + (showRuleMods ? 160f : 0f) + 8f;
+            }
             float contentHeight = contentBottom + 24f;
 
             // The window never grows past the game canvas (canvas height - 80): the title bar with the close X stays on
@@ -342,6 +367,32 @@ namespace CityAdvisor.src.UI
                     confirming = false;
                     Build();
                 });
+            }
+
+            if (showKeys)
+            {
+                TMPro.TextMeshProUGUI keys = ServicePanel.Text(content, keysLine, Margin, keysTop, (int)fullWidth, 72, 26);
+                keys.enableWordWrapping = true;
+                keys.color = Palette.Ink;
+            }
+
+            for (int c = 0; c < clashCount; c++)
+            {
+                TMPro.TextMeshProUGUI clash = ServicePanel.Text(content, clashLines[c], Margin, clashTop + (c * KeyLinePitch), (int)fullWidth, 72, 26);
+                clash.enableWordWrapping = true;
+                clash.color = Palette.Ink;
+            }
+
+            if (showRuleMods)
+            {
+                // "Mods that change rules City Advisor uses: X." and the tooltip text as a second, smaller line.
+                TMPro.TextMeshProUGUI names = ServicePanel.Text(content, string.Format(text(TextKeys.ConfigRuleMods), string.Join(", ", ruleMods)),
+                    Margin, ruleModsTop, (int)fullWidth, 76, 28);
+                names.enableWordWrapping = true;
+                names.color = Palette.Ink;
+                TMPro.TextMeshProUGUI tip = ServicePanel.Text(content, text(TextKeys.ConfigRuleModsTooltip), Margin, ruleModsTop + 80f, (int)fullWidth, 78, 22);
+                tip.enableWordWrapping = true;
+                tip.color = Palette.Ink;
             }
 
             // Back to where the list was (a rebuild after a click must not jump to the top).

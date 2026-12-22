@@ -733,6 +733,34 @@
       "text": "Seçenekler"
     },
     {
+      "key": "cityadvisor.config.ruleMods",
+      "text": "City Advisor'ın kullandığı kuralları değiştiren modlar: {0}."
+    },
+    {
+      "key": "cityadvisor.config.ruleMods.tooltip",
+      "text": "Önerileri ve sayıları oyundakinden farklı olabilir. City Advisor kendi formüllerini denetler ve uymayanları gizler."
+    },
+    {
+      "key": "cityadvisor.config.keys",
+      "text": "Panel: {0}. Harita: {1}. Ayarlar > Kontroller'den değiştirin."
+    },
+    {
+      "key": "cityadvisor.config.keyClash",
+      "text": "{0} tuşu {1} tarafından da kullanılıyor. Tek basış ikisini de yapar. Ayarlar > Kontroller'den birini değiştirin."
+    },
+    {
+      "key": "cityadvisor.otherMods.title",
+      "text": "Diğer modlardan binalar ({0})"
+    },
+    {
+      "key": "cityadvisor.otherMods.note",
+      "text": "City Advisor bu modların kurallarını bilmediği için bunlara öneri vermez."
+    },
+    {
+      "key": "cityadvisor.otherMods.row",
+      "text": "{0} · Çalışan: {1} · Gider: ayda {2}"
+    },
+    {
       "key": "cityadvisor.rings.strength",
       "text": "Halka gücü: {0}%"
     },
@@ -1410,7 +1438,7 @@
     },
     {
       "key": "cityadvisor.problems.traffic",
-      "text": "Oyun hâlâ trafiği ölçüyor. Otobüs hatları için öneriler daha sonra gelecek."
+      "text": "Oyun hâlâ trafiği ölçüyor. Otobüs hatları için öneriler daha sonra gelecek. Oyun duraklatılmışken trafiği ölçmez."
     },
     {
       "key": "cityadvisor.card.homesAtRisk",
@@ -2815,6 +2843,10 @@
     {
       "key": "cityadvisor.alert.jobs.fixTax",
       "text": "İşletmeler daha fazla arazi istemiyor. {5} vergisini düşürün (şu an %{6}): her puan düşüş yaklaşık {7} iş sağlar ve şimdi aylık yaklaşık {8} vergi kaybettirir."
+    },
+    {
+      "key": "cityadvisor.alert.jobs.fixTaxOnly",
+      "text": "İşletmeler daha fazla arazi istemiyor. {5} vergisini düşürün (şu an %{6}): her puan düşüş şimdi aylık yaklaşık {8} vergi kaybettirir. Yatırım kuralı değişti, bu yüzden iş sayısı gösterilmez."
     },
     {
       "key": "cityadvisor.alert.jobs.fixRoute",
@@ -4398,7 +4430,11 @@
     },
     {
       "key": "cityadvisor.home.formulaChanged",
-      "text": "Oyun formülünü değiştirdi. Döküm, mod güncellenene kadar gizli."
+      "text": "Oyun veya başka bir mod bu formülü değiştirdi. Döküm gizli kalır, böylece yanlış sayılar gösterilmez."
+    },
+    {
+      "key": "cityadvisor.home.formulaChangedBy",
+      "text": "Bu formül oyunun temel formülü değil. Bunu değiştiren modlar: {0}. Döküm gizli kalır."
     },
     {
       "key": "cityadvisor.settings.homeCard",
@@ -4747,6 +4783,10 @@
     {
       "key": "cityadvisor.coach.effect.fundingGain",
       "text": "Ayda yaklaşık {0} getirir. Yatırımı %{1} düşer."
+    },
+    {
+      "key": "cityadvisor.coach.effect.fundingUnknown",
+      "text": "Ayda yaklaşık {0} getirir. Oyun veya başka bir mod yatırım kuralını değiştirdi, bu yüzden bu kayıp gösterilmez."
     },
     {
       "key": "cityadvisor.finance.idleFund.gain",

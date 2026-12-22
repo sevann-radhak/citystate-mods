@@ -167,6 +167,21 @@ namespace CityAdvisor.Tests
             Assert.Equal(CoachCostKind.None, funding.Cost.Kind);
         }
 
+        [Theory]
+        [InlineData(null, true)]
+        [InlineData(0.8875f, true)]    // 1 - (20 - 2) / 160: the base game
+        [InlineData(0.5f, false)]      // Another rule: the step stays, without the investment, and says why
+        public void TheFundingStepShowsTheInvestmentOnlyWhenTheRuleIsTheGames(float? game, bool shown)
+        {
+            FinanceSnapshot f = SanDonato() with { Taxes = SanDonato().Taxes.Concat(new[] { new TaxLine(TaxClass.BasicRetail, 20f, 40000f, game) }).ToArray() };
+            var input = new CoachInputs(f, null, null, ReportWithDemand(new DemandLine(TaxClass.BasicRetail, 5f, 100f, -100f, 5f, 100, 20f)));
+
+            CoachAction funding = GoalCoach.Actions(Goal("ms_taxes10", 10f), input).Single(a => a.Do.Key == CoachKeys.DoFundingTax);
+
+            Assert.Equal(shown ? CoachKeys.EffectFundingGain : CoachKeys.EffectFundingUnknown, funding.Effect.Key);
+            Assert.Equal(2000.0, ((MoneyArg)funding.Effect.Args[0]).Value, 1);
+        }
+
         [Fact]
         public void P2_NoSectorWithDemandToSpareMeansNoFundingStep()
         {

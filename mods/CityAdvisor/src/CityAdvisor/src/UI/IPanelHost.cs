@@ -60,6 +60,9 @@ namespace CityAdvisor.src.UI
         /// <summary>The short names of the keys the player set: markers (F6 by default) and panel (F9 by default).</summary>
         (string Markers, string Panel) KeyLabels { get; }
 
+        /// <summary>Design 2.4: the service buildings of other mods, from the last scan. Listed only: no level, advice or network sum.</summary>
+        IReadOnlyList<OtherModBuilding> OtherModBuildings { get; }
+
         /// <summary>A notice for the panel header, e.g. the old mod folder. Null when there is none.</summary>
         string Notice { get; }
 

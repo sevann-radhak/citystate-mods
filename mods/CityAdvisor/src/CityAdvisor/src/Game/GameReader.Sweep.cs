@@ -46,6 +46,7 @@ namespace CityAdvisor.src.Game
         public List<HomeHealthInput> Homes;
         public List<ParkSnapshot> Parks;
         public List<BuildingSnapshot> Buildings;
+        public List<OtherModBuilding> OtherBuildings;   // Design 2.4: service buildings of other mods (no level, no advice)
         public List<LotNeedSnapshot> Needs;
         public List<LotPoint> Points;
 
@@ -113,6 +114,7 @@ namespace CityAdvisor.src.Game
             Homes = new List<HomeHealthInput>();
             Parks = new List<ParkSnapshot>();
             Buildings = new List<BuildingSnapshot>();
+            OtherBuildings = new List<OtherModBuilding>();
             Needs = new List<LotNeedSnapshot>();
             Points = new List<LotPoint>();
             Flows = new List<CommuteFlow>();
@@ -292,6 +294,10 @@ namespace CityAdvisor.src.Game
                 {
                     s.Buildings.Add(Snapshot(i, lu, category.Value));
                 }
+                else if (CityAdvisor.src.Core.Domain.ServiceRules.IsOtherMod((int)lu.serviceType))
+                {
+                    s.OtherBuildings.Add(OtherBuildingOf(i, lu));
+                }
             }
 
             if ((parts & SweepParts.Needs) != 0 && rci != RCI.S && builtOrUpgrading)
@@ -433,8 +439,10 @@ namespace CityAdvisor.src.Game
                 }
             }
 
-            // Parks (ServiceType.Park, estate LEI): an error leaves the list empty.
-            if (s.ParksError == null && rci == RCI.S && state != LotState.Provisional && (lu.serviceType == ServiceType.Park || lu.estate == EstateType.LEI))
+            // Parks (ServiceType.Park, estate LEI): an error leaves the list empty. The free service types have the class LEI in the
+            // game's table: a building of another mod is not a park (design 2.4).
+            if (s.ParksError == null && rci == RCI.S && state != LotState.Provisional && (lu.serviceType == ServiceType.Park || lu.estate == EstateType.LEI)
+                && !CityAdvisor.src.Core.Domain.ServiceRules.IsOtherMod((int)lu.serviceType))
             {
                 try
                 {
@@ -764,7 +772,7 @@ namespace CityAdvisor.src.Game
                 for (int k = 0; k < Sectors.Length; k++)
                 {
                     Estate data = estates.Get(Sectors[k]);
-                    list.Add(new SectorJobs(k, data.demand, data.taxRate, s.SectorJobs[k]));
+                    list.Add(new SectorJobs(k, data.demand, data.taxRate, s.SectorJobs[k], CityOverviewReader.InvestmentOf(Sectors[k])));
                 }
 
                 int workforce = (int)world.activeWorkforce;

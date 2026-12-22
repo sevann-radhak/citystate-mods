@@ -362,6 +362,13 @@ namespace CityAdvisor.src.Core.Localization
         public const string ConfigResetYes = Prefix + "config.resetYes";
         public const string ConfigResetNo = Prefix + "config.resetNo";
         public const string ConfigTooltip = Prefix + "config.tooltip";
+        public const string ConfigRuleMods = Prefix + "config.ruleMods";
+        public const string ConfigRuleModsTooltip = Prefix + "config.ruleMods.tooltip";
+        public const string ConfigKeys = Prefix + "config.keys";
+        public const string ConfigKeyClash = Prefix + "config.keyClash";
+        public const string OtherModsTitle = Prefix + "otherMods.title";
+        public const string OtherModsNote = Prefix + "otherMods.note";
+        public const string OtherModsRow = Prefix + "otherMods.row";
 
         // Welcome tour (SPEC welcome-tour): window texts and the eight steps
         public const string WelcomeTitle = Prefix + "welcome.title";

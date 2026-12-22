@@ -237,6 +237,23 @@ namespace CityAdvisor.src.Core.City
         /// <summary>Investment that one more point of a business tax takes from its sector (1/160 of it, while the sector is not at 0 or 1).</summary>
         public static double SectorInvestmentDrop(double rate) => SectorInvestment(rate) - SectorInvestment(rate + 1.0);
 
+        /// <summary>Largest difference of the investment, 0 to 1, that still counts as the same formula (half a point).</summary>
+        public const float InvestmentGap = 0.005f;
+
+        /// <summary>
+        /// Design 2.3 self-test: the game's Economy.SectorInvestment against the copy at the same tax rate. Null when the game
+        /// value was not read (then the copy is the reserve).
+        /// </summary>
+        public static bool? InvestmentMatches(float? game, double rate)
+        {
+            if (game == null || float.IsNaN(game.Value))
+            {
+                return null;
+            }
+
+            return Math.Abs(game.Value - SectorInvestment(rate)) <= InvestmentGap;
+        }
+
         /// <summary>
         /// Monthly income of the sovereign fund (Budget: reserveEarnings = reserves Ã— min(inflation, 2) / 100 / 12), 1.5.0 P2.
         /// </summary>

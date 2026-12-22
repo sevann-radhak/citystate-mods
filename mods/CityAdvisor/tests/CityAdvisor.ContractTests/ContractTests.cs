@@ -253,6 +253,52 @@ namespace CityAdvisor.ContractTests
             });
         }
 
+        // ---------- design 2.2: the methods the patch watch reads (Game/PatchWatch.cs) ----------
+
+        [Fact]
+        public void PatchWatchMethodsExistInTheGame()
+        {
+            WithGame(_ =>
+            {
+                NeedMembers("Economy", "GetWealthClassShares", "GetEstateWealthRange", "MoveDemandBetweenClasses", "SectorInvestment", "DemandTooLowForThisLot",
+                    "CanConvertDown", "DevelopLot", "FloorsToBuild", "RequiredDemand", "GetLandValueBracketGap",
+                    "GetLandValueSupportedFloors", "LandValueIsTooLow", "GetLotWealthPotential");
+                NeedMembers("LotUtils", "GetIncomeData", "UpdateRealtimeStats", "UpdateResidentialProductivity", "GetServiceScore");
+                NeedMembers("LotManager", "ManageServiceSubscriptions", "GetServiceUsage");
+                NeedMembers("LotUnit", "GetServiceCapacity", "GetServiceExpectedCapacity");
+                NeedMembers("LotData", "GetServiceCost");
+                NeedMembers("MainInterface", "FindLotAlert");
+                NeedMembers("Budget", "WageIndex", "GetGlobalFunding");
+                NeedMembers("TransitTool", "BuildTransitPath");
+                NeedMembers("TrafficNetwork", "UpdateCongestionData");
+                NeedMembers("World", "GodLoop");
+                NeedMembers("SGCodeMods", "Entries", "ModOf", "ModOfHarmony");
+                NeedMembers("SGModAPI", "Keys");
+                NeedMembers("SGModKey", "key", "mod");
+                NeedMembers("SGCodeModEntry", "mod");
+                NeedMembers("SGMod", "Title");
+                NeedMembers("PowerWaterWaste", "IsUtility");
+                NeedMembers("EstateUtils", "GetEstateLocKey");
+                NeedMembers("SGCodeMod", "Mod", "Name");
+            });
+        }
+
+        [Fact]
+        public void PatchWatchTrafficMethodsExistInTheGame()
+        {
+            WithGame(_ =>
+            {
+                // Each of these is looked up on TrafficManager, TrafficNetwork or RoadManager (Game/PatchWatch.cs).
+                string[] methods = { "GetPathTravelTime", "CountBusRiders", "ConnectTrafficNodesAtIntersection" };
+                string[] homes = { "TrafficManager", "TrafficNetwork", "RoadManager" };
+                foreach (string method in methods)
+                {
+                    bool found = homes.Any(h => GameAssembly.TypeOf(h) != null && GameAssembly.HasMember(GameAssembly.TypeOf(h), method));
+                    Assert.True(found, "No watched traffic type has the method '" + method + "'");
+                }
+            });
+        }
+
         // ---------- indices and positions ----------
 
         [Fact]

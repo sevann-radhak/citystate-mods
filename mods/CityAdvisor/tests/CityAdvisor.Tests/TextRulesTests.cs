@@ -61,6 +61,9 @@ namespace CityAdvisor.Tests
         /// <summary>1.3.0 C1, C5 and the audit fixes: the keys that the audit added or changed (also in <see cref="ChangedKeys"/>).</summary>
         private static readonly string[] AuditKeys =
         {
+            // 1.6.0 part 2 (design 2)
+            "home.formulaChanged", "home.formulaChangedBy", "config.ruleMods", "config.ruleMods.tooltip", "config.keys", "config.keyClash",
+            "otherMods.title", "otherMods.note", "otherMods.row", "coach.effect.fundingUnknown", "alert.jobs.fixTaxOnly",
             "finance.idleDebt.title", "finance.idleDebt.cause", "finance.idleDebt.consequence", "finance.idleDebt.fix",
             "finance.idleFund.title", "finance.idleFund.cause", "finance.idleFund.consequence", "finance.idleFund.fix",
             "finance.fundDebt.title", "finance.fundDebt.cause", "finance.fundDebt.fix",

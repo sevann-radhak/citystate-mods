@@ -54,6 +54,7 @@ namespace CityAdvisor.src.Core.Localization
         public const string HomeCauseNone = "cityadvisor.home.cause.none";
         public const string HomeSeeClass = "cityadvisor.home.seeClass";
         public const string HomeFormulaChanged = "cityadvisor.home.formulaChanged";
+        public const string HomeFormulaChangedBy = "cityadvisor.home.formulaChangedBy";
         public const string SettingsHomeCard = "cityadvisor.settings.homeCard";
         public const string ClassStateStable = "cityadvisor.class.state.stable";
         public const string ClassStateFalling = "cityadvisor.class.state.falling";
@@ -164,6 +165,7 @@ namespace CityAdvisor.src.Core.Localization
             HomeCauseNone,
             HomeSeeClass,
             HomeFormulaChanged,
+            HomeFormulaChangedBy,
             SettingsHomeCard,
             ClassStateStable,
             ClassStateFalling,

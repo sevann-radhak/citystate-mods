@@ -129,6 +129,18 @@ namespace CityAdvisor.Tests
             Assert.Null(HomeWealth.PointsAboveFloor(HomeClass.Low, 30f));
         }
 
+        /// <summary>Economy.GetEstateWealthRange: LC 10 to 40, MC 40 to 70, UC 70 to 100 (design 2.3).</summary>
+        [Fact]
+        public void TheClassRangesOfTheGameMatchTheLimits()
+        {
+            Assert.True(HomeWealth.RangesMatch(40f, 40f, 70f, 70f));
+            Assert.False(HomeWealth.RangesMatch(45f, 40f, 70f, 70f));
+            Assert.False(HomeWealth.RangesMatch(40f, 45f, 70f, 70f));
+            Assert.False(HomeWealth.RangesMatch(40f, 40f, 75f, 70f));
+            Assert.False(HomeWealth.RangesMatch(40f, 40f, 70f, 75f));
+            Assert.Null(HomeWealth.RangesMatch(float.NaN, 40f, 70f, 70f));
+        }
+
         [Fact]
         public void TheOwnClassShareIsTheShareOfTheHomesClass()
         {

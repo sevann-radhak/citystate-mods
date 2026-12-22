@@ -228,6 +228,21 @@ namespace CityAdvisor.src.Core.Outcomes
         /// <summary>Wealth below which the residents "can no longer afford" the class (strictly below). Null for a low home.</summary>
         public static float? DownBelow(HomeClass c) => c switch { HomeClass.Middle => 40f, HomeClass.High => 70f, _ => (float?)null };
 
+        /// <summary>
+        /// Design 2.3 self-test: the class ranges of the game (Economy.GetEstateWealthRange) against UpAt and DownBelow. A home moves
+        /// up from the whole point after the maximum of its class, and it is below its class under the minimum. Null on a NaN.
+        /// </summary>
+        public static bool? RangesMatch(float lowMax, float middleMin, float middleMax, float highMin)
+        {
+            if (float.IsNaN(lowMax + middleMin + middleMax + highMin))
+            {
+                return null;
+            }
+
+            return (int)lowMax + 1 == UpAt(HomeClass.Low) && (int)middleMax + 1 == UpAt(HomeClass.Middle)
+                && middleMin == DownBelow(HomeClass.Middle) && highMin == DownBelow(HomeClass.High);
+        }
+
         /// <summary>True when the game's potential is 1 or more: (int)wealth − (int)max ≥ 1 (Economy.GetLotWealthPotential).</summary>
         public static bool ReadyToMoveUp(HomeClass c, float wealth) => UpAt(c) is int up && (int)wealth >= up;
 

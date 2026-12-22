@@ -733,6 +733,34 @@
       "text": "Opções"
     },
     {
+      "key": "cityadvisor.config.ruleMods",
+      "text": "Mods que alteram regras que o City Advisor usa: {0}."
+    },
+    {
+      "key": "cityadvisor.config.ruleMods.tooltip",
+      "text": "Os conselhos e números deles podem não coincidir com os do jogo. O City Advisor confere as próprias fórmulas e oculta o que não bate."
+    },
+    {
+      "key": "cityadvisor.config.keys",
+      "text": "Painel: {0}. Mapa: {1}. Mude-as em Configurações > Controles."
+    },
+    {
+      "key": "cityadvisor.config.keyClash",
+      "text": "{0} também é usada por {1}. Um toque faz as duas coisas. Mude uma em Configurações > Controles."
+    },
+    {
+      "key": "cityadvisor.otherMods.title",
+      "text": "Edifícios de outros mods ({0})"
+    },
+    {
+      "key": "cityadvisor.otherMods.note",
+      "text": "O City Advisor não conhece as regras deles, por isso não dá conselhos sobre eles."
+    },
+    {
+      "key": "cityadvisor.otherMods.row",
+      "text": "{0} · Trabalhadores: {1} · Custo: {2} por mês"
+    },
+    {
       "key": "cityadvisor.rings.strength",
       "text": "Intensidade dos anéis: {0}%"
     },
@@ -1410,7 +1438,7 @@
     },
     {
       "key": "cityadvisor.problems.traffic",
-      "text": "O jogo ainda mede o tráfego. As dicas para as linhas de ônibus virão depois."
+      "text": "O jogo ainda mede o tráfego. As dicas para as linhas de ônibus virão depois. Em pausa, o jogo não mede o tráfego."
     },
     {
       "key": "cityadvisor.card.homesAtRisk",
@@ -2815,6 +2843,10 @@
     {
       "key": "cityadvisor.alert.jobs.fixTax",
       "text": "As empresas não pedem mais terreno. Baixe o imposto de {5} (agora {6}%): cada ponto a menos dá cerca de {7} empregos e custa agora cerca de {8}/mês em impostos."
+    },
+    {
+      "key": "cityadvisor.alert.jobs.fixTaxOnly",
+      "text": "As empresas não pedem mais terreno. Baixe o imposto de {5} (agora {6}%): cada ponto a menos custa agora cerca de {8}/mês em impostos. A regra de investimento mudou: os empregos não são mostrados."
     },
     {
       "key": "cityadvisor.alert.jobs.fixRoute",
@@ -4398,7 +4430,11 @@
     },
     {
       "key": "cityadvisor.home.formulaChanged",
-      "text": "O jogo mudou sua fórmula. O detalhamento fica oculto até o mod ser atualizado."
+      "text": "O jogo ou outro mod alterou esta fórmula. O detalhamento fica oculto para nunca mostrar números errados."
+    },
+    {
+      "key": "cityadvisor.home.formulaChangedBy",
+      "text": "Esta fórmula não é a do jogo base. Mods que a alteram: {0}. O detalhamento fica oculto."
     },
     {
       "key": "cityadvisor.settings.homeCard",
@@ -4747,6 +4783,10 @@
     {
       "key": "cityadvisor.coach.effect.fundingGain",
       "text": "Rende cerca de {0} por mês. Seu investimento cai {1}%."
+    },
+    {
+      "key": "cityadvisor.coach.effect.fundingUnknown",
+      "text": "Rende cerca de {0} por mês. O jogo ou outro mod mudou a regra de investimento: essa perda não é mostrada."
     },
     {
       "key": "cityadvisor.finance.idleFund.gain",

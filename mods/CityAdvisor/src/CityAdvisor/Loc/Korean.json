@@ -733,6 +733,34 @@
       "text": "옵션"
     },
     {
+      "key": "cityadvisor.config.ruleMods",
+      "text": "City Advisor가 쓰는 규칙을 바꾸는 모드: {0}"
+    },
+    {
+      "key": "cityadvisor.config.ruleMods.tooltip",
+      "text": "이 모드의 조언과 수치는 게임과 다를 수 있습니다. City Advisor는 자체 공식을 검사하고 맞지 않는 내용은 숨깁니다."
+    },
+    {
+      "key": "cityadvisor.config.keys",
+      "text": "패널: {0}. 지도: {1}. 설정 > 입력에서 바꿀 수 있습니다."
+    },
+    {
+      "key": "cityadvisor.config.keyClash",
+      "text": "{0}은(는) {1}에서도 사용합니다. 한 번 누르면 둘 다 실행됩니다. 설정 > 입력에서 하나를 바꾸세요."
+    },
+    {
+      "key": "cityadvisor.otherMods.title",
+      "text": "다른 모드의 건물 ({0})"
+    },
+    {
+      "key": "cityadvisor.otherMods.note",
+      "text": "City Advisor는 이들의 규칙을 알지 못하므로 조언을 하지 않습니다."
+    },
+    {
+      "key": "cityadvisor.otherMods.row",
+      "text": "{0} · 근로자: {1} · 비용: 월 {2}"
+    },
+    {
       "key": "cityadvisor.rings.strength",
       "text": "링 강도: {0}%"
     },
@@ -1410,7 +1438,7 @@
     },
     {
       "key": "cityadvisor.problems.traffic",
-      "text": "게임이 아직 교통량을 측정하고 있습니다. 버스 노선에 대한 조언은 나중에 나옵니다."
+      "text": "게임이 아직 교통량을 측정하고 있습니다. 버스 노선에 대한 조언은 나중에 나옵니다. 일시 정지 중에는 게임이 교통량을 측정하지 않습니다."
     },
     {
       "key": "cityadvisor.card.homesAtRisk",
@@ -2815,6 +2843,10 @@
     {
       "key": "cityadvisor.alert.jobs.fixTax",
       "text": "기업이 더 이상 땅을 원하지 않습니다. {5} 세율을 낮추세요 (현재 {6}%). 1포인트 낮출 때마다 일자리 약 {7}개가 늘고 지금 세수는 월 약 {8} 줄어듭니다."
+    },
+    {
+      "key": "cityadvisor.alert.jobs.fixTaxOnly",
+      "text": "기업이 더 이상 땅을 원하지 않습니다. {5} 세율을 낮추세요 (현재 {6}%). 1포인트 낮출 때마다 지금 세수는 월 약 {8} 줄어듭니다. 투자 규칙이 바뀌어 일자리 수는 표시하지 않습니다."
     },
     {
       "key": "cityadvisor.alert.jobs.fixRoute",
@@ -4398,7 +4430,11 @@
     },
     {
       "key": "cityadvisor.home.formulaChanged",
-      "text": "게임 공식이 바뀌었습니다. 모드가 업데이트될 때까지 내역은 숨겨집니다."
+      "text": "게임 또는 다른 모드가 이 공식을 바꾸었습니다. 잘못된 수치를 보여 주지 않도록 내역은 숨겨 둡니다."
+    },
+    {
+      "key": "cityadvisor.home.formulaChangedBy",
+      "text": "이 공식은 기본 게임의 것이 아닙니다. 이를 바꾼 모드: {0}. 내역은 숨겨 둡니다."
     },
     {
       "key": "cityadvisor.settings.homeCard",
@@ -4747,6 +4783,10 @@
     {
       "key": "cityadvisor.coach.effect.fundingGain",
       "text": "한 달에 약 {0}을 가져옵니다. 이 산업의 투자는 {1}% 줄어듭니다."
+    },
+    {
+      "key": "cityadvisor.coach.effect.fundingUnknown",
+      "text": "한 달에 약 {0}을 가져옵니다. 게임이나 다른 모드가 투자 규칙을 바꿔서 투자 감소는 표시하지 않습니다."
     },
     {
       "key": "cityadvisor.finance.idleFund.gain",

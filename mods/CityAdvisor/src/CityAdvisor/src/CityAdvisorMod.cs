@@ -76,6 +76,7 @@ namespace CityAdvisor.src
         public Settings settings;
         public SGModKey markersKey;   // Shows or hides the markers. Key names stay in English.
         public SGModKey windowKey;    // Opens or closes the panel
+        private IReadOnlyList<OtherModBuilding> otherModBuildings = Array.Empty<OtherModBuilding>();   // Design 2.4, from the last scan
 
         private readonly GameReader reader = new();
 
@@ -259,6 +260,31 @@ namespace CityAdvisor.src
         string IPanelHost.Notice => ContractNotice() ?? scanNotice;
 
         (string Markers, string Panel) IPanelHost.KeyLabels => (KeyLabel(markersKey), KeyLabel(windowKey));
+        IReadOnlyList<OtherModBuilding> IPanelHost.OtherModBuildings => otherModBuildings;
+
+        /// <summary>Design 2.5: one line per City Advisor key that another mod also uses. Empty when none does. A failure gives no lines.</summary>
+        private List<string> KeyClashTexts()
+        {
+            var lines = new List<string>();
+            try
+            {
+                var keys = SGModAPI.Keys
+                    .Select(k => (Owner: k.mod?.Mod?.Title ?? k.mod?.Name, Key: (int)k.key, Self: ReferenceEquals(k, markersKey) || ReferenceEquals(k, windowKey)))
+                    .ToList();
+                foreach (SGModKey mine in new[] { markersKey, windowKey })
+                {
+                    foreach (string owner in CityAdvisor.src.Core.Robustness.KeyClash.OwnersOf((int)mine.key, keys))
+                    {
+                        lines.Add(formatter.Get(TextKeys.ConfigKeyClash, KeyLabel(mine), owner));
+                    }
+                }
+            }
+            catch (Exception)
+            {
+                return new List<string>();
+            }
+            return lines;
+        }
 
         /// <summary>The short name of the key the player set for an action (the game's own binding).</summary>
         private static string KeyLabel(SGModKey key)
@@ -958,6 +984,7 @@ namespace CityAdvisor.src
             city.Contract = contract;
             lastPopulation = city.Population ?? 0;
             List<BuildingSnapshot> snapshots = read.Buildings;
+            otherModBuildings = read.OtherBuildings ?? new List<OtherModBuilding>();
             if (toolPlan && toolService.HasValue && CityAdvisor.src.Core.Planning.PlanTracker.BuiltNear(
                     snapshots.Where(b => b.Service.HasValue).Select(b => (b.LotIndex, b.Service.Value, b.X, b.Z)),
                     toolLotsBefore, toolService.Value, toolSite.X, toolSite.Z, PlanBuiltRadius))
@@ -2000,6 +2027,9 @@ namespace CityAdvisor.src
                     SetTheme = SetTheme,
                     ThemeChipVisible = () => WhatsNew.ChipShown(WhatsNew.ChipTheme, settings.seenNew, settings.newCityLoads),
                     DismissThemeChip = () => ((IPanelHost)this).DismissNewChip(WhatsNew.ChipTheme),
+                    RuleMods = () => contract.RuleMods,
+                    KeysLine = () => formatter.Get(TextKeys.ConfigKeys, KeyLabel(windowKey), KeyLabel(markersKey)),   // {0} panel, {1} map
+                    KeyClashLines = KeyClashTexts,
                 });
         }
 
@@ -2813,7 +2843,7 @@ namespace CityAdvisor.src
                 risk = null;   // Just after a load the land value is not real yet
             }
             bool seeClass = ((IPanelHost)this).Classes?.Any(c => c.Class == h.Class) ?? false;
-            homeCard.Set(CityAdvisor.src.Core.Outcomes.HomeCardBuilder.Build(h, risk, contract.Wealth, formatter, formatter.Culture), formatter, seeClass);
+            homeCard.Set(CityAdvisor.src.Core.Outcomes.HomeCardBuilder.Build(h, risk, contract.Wealth, formatter, formatter.Culture, contract.WealthMods), formatter, seeClass);
         }
 
         private void CloseHomeCard()
@@ -3245,6 +3275,20 @@ namespace CityAdvisor.src
                 {
                     dirty = true;
                 }
+
+                // Design 2.2: which other mods patch the watched game methods. Read only; the names go to the settings line and the log.
+                PatchRead patches = PatchWatch.Read(s => UnityEngine.Debug.Log("City Advisor: " + s));
+                // P9 (design 2.2): a failed self-test hides the wealth breakdown, here or later at the scans (WealthCheck). The names of the
+                // patching mods go on the card. Missing game fields are a new game version, not a mod: then no name.
+                IReadOnlyList<string> wealthMods = CityAdvisor.src.Core.Robustness.PatchReport.ModsOf(
+                    patches.Hits.Where(h => found.Wealth && h.Guard == CityAdvisor.src.Core.Robustness.PatchGuard.Wealth));
+                contract = contract with
+                {
+                    Patches = patches.Hits,
+                    WealthMods = wealthMods,
+                    Wealth = contract.Wealth && patches.WealthPass != false,
+                    Investment = patches.InvestmentPass != false,
+                };
             }
             catch (Exception e)
             {

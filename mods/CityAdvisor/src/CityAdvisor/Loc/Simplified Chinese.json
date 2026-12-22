@@ -733,6 +733,34 @@
       "text": "选项"
     },
     {
+      "key": "cityadvisor.config.ruleMods",
+      "text": "修改 City Advisor 所用规则的模组：{0}"
+    },
+    {
+      "key": "cityadvisor.config.ruleMods.tooltip",
+      "text": "它们的建议和数字可能与游戏不一致。City Advisor 会检查自己的公式，并隐藏不一致的内容。"
+    },
+    {
+      "key": "cityadvisor.config.keys",
+      "text": "面板：{0}。地图：{1}。可在 设置 > 输入 中更改。"
+    },
+    {
+      "key": "cityadvisor.config.keyClash",
+      "text": "{1} 也在使用 {0}。一次按键会同时触发两者。请在 设置 > 输入 中改其中一个。"
+    },
+    {
+      "key": "cityadvisor.otherMods.title",
+      "text": "其他模组的建筑（{0}）"
+    },
+    {
+      "key": "cityadvisor.otherMods.note",
+      "text": "City Advisor 不了解它们的规则，因此不提供相关建议。"
+    },
+    {
+      "key": "cityadvisor.otherMods.row",
+      "text": "{0} · 工人：{1} · 费用：每月 {2}"
+    },
+    {
       "key": "cityadvisor.rings.strength",
       "text": "环形强度：{0}%"
     },
@@ -1410,7 +1438,7 @@
     },
     {
       "key": "cityadvisor.problems.traffic",
-      "text": "游戏仍在测量车流。公交线路的建议稍后出现。"
+      "text": "游戏仍在测量车流。公交线路的建议稍后出现。暂停时，游戏不会测量车流。"
     },
     {
       "key": "cityadvisor.card.homesAtRisk",
@@ -2815,6 +2843,10 @@
     {
       "key": "cityadvisor.alert.jobs.fixTax",
       "text": "企业不需要更多土地。降低{5}的税率（现在为{6}%）：每降低一点约增加{7}个工作岗位，现在每点约减少{8}/月的税收。"
+    },
+    {
+      "key": "cityadvisor.alert.jobs.fixTaxOnly",
+      "text": "企业不需要更多土地。降低{5}的税率（现在为{6}%）：现在每降低一点约减少{8}/月的税收。投资规则已更改，因此不显示工作岗位数。"
     },
     {
       "key": "cityadvisor.alert.jobs.fixRoute",
@@ -4398,7 +4430,11 @@
     },
     {
       "key": "cityadvisor.home.formulaChanged",
-      "text": "游戏更改了公式。在模组更新前隐藏明细。"
+      "text": "游戏或其他模组更改了此公式。明细保持隐藏，以免显示错误数字。"
+    },
+    {
+      "key": "cityadvisor.home.formulaChangedBy",
+      "text": "此公式并非原版游戏的。更改它的模组：{0}。明细保持隐藏。"
     },
     {
       "key": "cityadvisor.settings.homeCard",
@@ -4747,6 +4783,10 @@
     {
       "key": "cityadvisor.coach.effect.fundingGain",
       "text": "每月约增收 {0}。该行业的投资下降 {1}%。"
+    },
+    {
+      "key": "cityadvisor.coach.effect.fundingUnknown",
+      "text": "每月约增收 {0}。游戏或其他模组更改了投资规则，因此不显示这项损失。"
     },
     {
       "key": "cityadvisor.finance.idleFund.gain",

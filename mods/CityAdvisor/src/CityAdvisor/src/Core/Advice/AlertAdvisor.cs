@@ -200,10 +200,10 @@ namespace CityAdvisor.src.Core.Advising
                 else
                 {
                     SectorJobs dearest = jobs.Sectors.OrderByDescending(s => s.TaxRate).First();
-                    fix = AlertKeys.JobsFixTax;
+                    fix = FinanceMath.InvestmentMatches(dearest.GameInvestment, dearest.TaxRate) == false ? AlertKeys.JobsFixTaxOnly : AlertKeys.JobsFixTax;
                     taxSector = new TextRef(AlertKeys.Sector(dearest.Sector));
                     taxRate = dearest.TaxRate;
-                    perPoint = Rounding.Whole(AlertMath.JobsPerTaxPoint(dearest.Sector, dearest.TaxRate, jobs.LC, jobs.MC, jobs.UC));
+                    perPoint = Rounding.Whole(AlertMath.JobsPerTaxPoint(dearest.Sector, dearest.TaxRate, jobs.LC, jobs.MC, jobs.UC, dearest.GameInvestment));
                     // What one point less costs in taxes each month.
                     taxPerPoint = FinanceMath.TaxPerPoint(city.State.Overview?.Finance, ClassOfSector(dearest.Sector));
                 }

@@ -418,6 +418,36 @@ namespace CityAdvisor.src.Game
             }
         }
 
+        /// <summary>
+        /// Design 2.4: a service building of another mod. The game gives its name, workers and monthly cost; the cost is null when the call fails.
+        /// </summary>
+        private static OtherModBuilding OtherBuildingOf(int index, LotUnit lu)
+        {
+            float? monthly;
+            try
+            {
+                // The game pays the jobs of a utility and the workers of the other services (LotData.GetServiceCost).
+                monthly = lu.data.GetServiceCost(PowerWaterWaste.IsUtility(lu.estate) ? lu.data.jobs : lu.data.workers);
+            }
+            catch (System.Exception)
+            {
+                monthly = null;
+            }
+
+            string name = null;
+            try
+            {
+                string key = EstateUtils.GetEstateLocKey(lu);   // Empty when the other mod gives its service no name
+                name = CityAdvisor.src.Core.Robustness.PatchReport.CleanName(string.IsNullOrEmpty(key) ? null : GameServices.GameText(key));
+            }
+            catch (System.Exception)
+            {
+                // No name: the row says "Building"
+            }
+
+            return new OtherModBuilding(index, name, lu.data.workers, monthly);
+        }
+
         private BuildingSnapshot Snapshot(int index, LotUnit lu, Category category)
         {
             bool utility = category.IsUtility();
@@ -550,7 +580,9 @@ namespace CityAdvisor.src.Game
                 ServiceType.Pump => (Category?)Category.Water,
                 ServiceType.Landfill or ServiceType.Recycling => (Category?)Category.Waste,
                 ServiceType.Depot => (Category?)Category.Transport,
-                _ => lu.estate switch
+                // Design 2.4 rule 3: only a base-game lot with no service type (None) falls back to its class.
+                // Park and the holes of the enum (other mods' services) have no category: see ServiceRules.
+                ServiceType.None => lu.estate switch
                 {
                     EstateType.EDU => (Category?)Category.Education,
                     EstateType.HOS => (Category?)Category.Health,
@@ -561,6 +593,7 @@ namespace CityAdvisor.src.Game
                     EstateType.TRA => (Category?)Category.Transport,
                     _ => null,
                 },
+                _ => null,
             };
         }
     }

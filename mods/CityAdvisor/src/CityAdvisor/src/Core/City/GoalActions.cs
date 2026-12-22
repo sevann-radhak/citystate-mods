@@ -305,8 +305,17 @@ namespace CityAdvisor.src.Core.City
             }
 
             double gain = sector.Income / sector.Rate;
+            var action = new TextRef(CoachKeys.DoFundingTax, new TextRef(BusinessClassKey(sector.Class)));
+
+            // Design 2.3: the investment that a point takes comes from the copy, only while the copy matches the game (self-test).
+            if (FinanceMath.InvestmentMatches(sector.GameInvestment, sector.Rate) == false)
+            {
+                list.Add(new CoachAction(action, new TextRef(CoachKeys.EffectFundingUnknown, new MoneyArg((float)gain)), NoCost));
+                return;
+            }
+
             double drop = FinanceMath.SectorInvestmentDrop(sector.Rate) * 100.0;
-            list.Add(new CoachAction(new TextRef(CoachKeys.DoFundingTax, new TextRef(BusinessClassKey(sector.Class))),
+            list.Add(new CoachAction(action,
                 new TextRef(CoachKeys.EffectFundingGain, new MoneyArg((float)gain), Round1((float)drop)), NoCost));
         }
 
@@ -646,7 +655,7 @@ namespace CityAdvisor.src.Core.City
         private static int JobsPerPoint(CityEconomy e, TaxLine tax)
         {
             return e == null ? 0 : Rounding.Whole(AlertMath.JobsPerTaxPoint(DemandMath.SectorOf(tax.Class), tax.Rate,
-                e.Low?.Residents ?? 0, e.Middle?.Residents ?? 0, e.High?.Residents ?? 0));
+                e.Low?.Residents ?? 0, e.Middle?.Residents ?? 0, e.High?.Residents ?? 0, tax.GameInvestment));
         }
 
         private static string BusinessClassKey(TaxClass c)

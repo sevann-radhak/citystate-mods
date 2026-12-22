@@ -733,6 +733,34 @@
       "text": "ตัวเลือก"
     },
     {
+      "key": "cityadvisor.config.ruleMods",
+      "text": "ม็อดที่เปลี่ยนกฎที่ City Advisor ใช้: {0}"
+    },
+    {
+      "key": "cityadvisor.config.ruleMods.tooltip",
+      "text": "คำแนะนำและตัวเลขอาจต่างจากเกม City Advisor ตรวจสูตรของตัวเองและซ่อนสิ่งที่ไม่ตรงกัน"
+    },
+    {
+      "key": "cityadvisor.config.keys",
+      "text": "แผง: {0} แผนที่: {1} เปลี่ยนได้ใน การตั้งค่า > การควบคุม"
+    },
+    {
+      "key": "cityadvisor.config.keyClash",
+      "text": "{0} ถูกใช้โดย {1} ด้วย การกดครั้งเดียวทำทั้งสองอย่าง เปลี่ยนอันใดอันหนึ่งใน การตั้งค่า > การควบคุม"
+    },
+    {
+      "key": "cityadvisor.otherMods.title",
+      "text": "อาคารจากม็อดอื่น ({0})"
+    },
+    {
+      "key": "cityadvisor.otherMods.note",
+      "text": "City Advisor ไม่รู้กฎของม็อดเหล่านี้ จึงไม่ให้คำแนะนำสำหรับม็อดเหล่านี้"
+    },
+    {
+      "key": "cityadvisor.otherMods.row",
+      "text": "{0} · คนงาน: {1} · ค่าใช้จ่าย: {2} ต่อเดือน"
+    },
+    {
       "key": "cityadvisor.rings.strength",
       "text": "ความเข้มวงแหวน: {0}%"
     },
@@ -1410,7 +1438,7 @@
     },
     {
       "key": "cityadvisor.problems.traffic",
-      "text": "เกมยังคงวัดการจราจรอยู่ คำแนะนำสำหรับสายรถบัสจะมาทีหลัง"
+      "text": "เกมยังคงวัดการจราจรอยู่ คำแนะนำสำหรับสายรถบัสจะมาทีหลัง ขณะหยุดเกม เกมจะไม่วัดการจราจร"
     },
     {
       "key": "cityadvisor.card.homesAtRisk",
@@ -2815,6 +2843,10 @@
     {
       "key": "cityadvisor.alert.jobs.fixTax",
       "text": "ธุรกิจไม่ต้องการที่ดินเพิ่ม ลดภาษีของ {5} (ตอนนี้ {6}%): ทุกแต้มที่ลดลงให้งานประมาณ {7} ตำแหน่ง และตอนนี้มีค่าใช้จ่ายประมาณ {8}/เดือนในรูปภาษี"
+    },
+    {
+      "key": "cityadvisor.alert.jobs.fixTaxOnly",
+      "text": "ธุรกิจไม่ต้องการที่ดินเพิ่ม ลดภาษีของ {5} (ตอนนี้ {6}%): ทุกแต้มที่ลดลงมีค่าใช้จ่ายประมาณ {8}/เดือนในรูปภาษี กฎการลงทุนเปลี่ยนไป จึงไม่แสดงจำนวนงาน"
     },
     {
       "key": "cityadvisor.alert.jobs.fixRoute",
@@ -4398,7 +4430,11 @@
     },
     {
       "key": "cityadvisor.home.formulaChanged",
-      "text": "เกมเปลี่ยนสูตร รายละเอียดจะถูกซ่อนจนกว่าม็อดจะอัปเดต"
+      "text": "เกมหรือม็อดอื่นเปลี่ยนสูตรนี้ รายละเอียดจะถูกซ่อนเพื่อไม่ให้แสดงตัวเลขผิด"
+    },
+    {
+      "key": "cityadvisor.home.formulaChangedBy",
+      "text": "สูตรนี้ไม่ใช่ของเกมหลัก ม็อดที่เปลี่ยนสูตร: {0} รายละเอียดยังคงถูกซ่อน"
     },
     {
       "key": "cityadvisor.settings.homeCard",
@@ -4747,6 +4783,10 @@
     {
       "key": "cityadvisor.coach.effect.fundingGain",
       "text": "ได้เงินประมาณ {0} ต่อเดือน การลงทุนของภาคนี้ลดลง {1}%"
+    },
+    {
+      "key": "cityadvisor.coach.effect.fundingUnknown",
+      "text": "ได้เงินประมาณ {0} ต่อเดือน เกมหรือม็อดอื่นเปลี่ยนกฎการลงทุน จึงไม่แสดงส่วนที่ลดลง"
     },
     {
       "key": "cityadvisor.finance.idleFund.gain",

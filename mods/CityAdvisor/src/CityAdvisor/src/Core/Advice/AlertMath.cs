@@ -29,11 +29,13 @@ namespace CityAdvisor.src.Core.Advising
 
         /// <summary>
         /// Jobs that a sector gives for each point of tax less: its target is (a0 LC + a1 MC + a2 UC) × 0.5 × investment, and the
-        /// investment falls 1/160 for each point over 2. Zero when the rate is 2 or less.
+        /// investment falls 1/160 for each point over 2. Zero when the rate is 2 or less, and when the game's investment at this rate
+        /// (<paramref name="gameInvestment"/>, null when not read) is not the one of that rule: the number would be wrong (design 2.3).
         /// </summary>
-        public static float JobsPerTaxPoint(int sector, float taxRate, float lc, float mc, float uc)
+        public static float JobsPerTaxPoint(int sector, float taxRate, float lc, float mc, float uc, float? gameInvestment = null)
         {
-            if (taxRate <= 2f || sector < 0 || sector >= Weights.Length)
+            if (taxRate <= 2f || sector < 0 || sector >= Weights.Length
+                || CityAdvisor.src.Core.City.FinanceMath.InvestmentMatches(gameInvestment, taxRate) == false)
             {
                 return 0f;
             }
