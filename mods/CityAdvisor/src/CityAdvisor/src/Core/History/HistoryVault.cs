@@ -8,7 +8,11 @@ namespace CityAdvisor.src.Core.History
     {
         bool Exists(string name);
 
-        byte[] Read(string name);
+        /// <summary>
+        /// Reads a file. <paramref name="wait"/>: true tries again after a short wait when the file is in use (the load); false reads
+        /// once and does not wait (a retry, R5: it runs in a frame of the game).
+        /// </summary>
+        byte[] Read(string name, bool wait);
 
         void Write(string name, byte[] data);
 
@@ -85,7 +89,7 @@ namespace CityAdvisor.src.Core.History
             history.Clear();
             try
             {
-                backup = folder.Exists(BackupName) ? folder.Read(BackupName) : null;
+                backup = folder.Exists(BackupName) ? folder.Read(BackupName, true) : null;
             }
             catch (Exception)
             {
@@ -95,10 +99,12 @@ namespace CityAdvisor.src.Core.History
             byte[] data;
             try
             {
-                if (!Find(folder, out data))
+                // R4: the load reads its own save only. autosave_previous may hold the file of another city.
+                if (!folder.Exists(FileName))
                 {
                     return new HistoryReport(HistoryOutcome.None);
                 }
+                data = folder.Read(FileName, true);
             }
             catch (Exception e)
             {
@@ -184,18 +190,21 @@ namespace CityAdvisor.src.Core.History
             return new HistoryReport(HistoryOutcome.Ok, data.Length);
         }
 
-        /// <summary>The file of a save: its own folder first, then the fallback. Throws when a check or a read fails.</summary>
+        /// <summary>
+        /// The file of a save that was in use at the load: its own folder first, then the fallback. Only <see cref="Retry"/> uses it,
+        /// so each read is one try without a wait (R5). Throws when a check or a read fails.
+        /// </summary>
         private static bool Find(IHistoryFolder folder, out byte[] data)
         {
             if (folder.Exists(FileName))
             {
-                data = folder.Read(FileName);
+                data = folder.Read(FileName, false);
                 return true;
             }
             IHistoryFolder fallback = folder.Fallback;
             if (fallback != null && fallback.Exists(FileName))
             {
-                data = fallback.Read(FileName);
+                data = fallback.Read(FileName, false);
                 return true;
             }
             data = null;

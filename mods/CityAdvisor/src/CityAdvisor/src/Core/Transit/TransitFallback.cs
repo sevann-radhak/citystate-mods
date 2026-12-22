@@ -19,15 +19,16 @@ namespace CityAdvisor.src.Core.Transit
         /// <summary>
         /// Joins the lines read now with the kept lines of the last analysis. <paramref name="read"/>: the complete lines read now.
         /// <paramref name="failedIds"/>: the lines whose read failed now. <paramref name="previous"/>: the lines of the last analysis.
-        /// <paramref name="unread"/> is true when any line failed now: the caller must not use the lines' routes as new.
+        /// <paramref name="sourceFailed"/>: the whole source failed now. <paramref name="unread"/> is true when a line or the source
+        /// failed now: the caller must not use the lines' routes as new, and must not close follow-ups from them (R1).
         /// </summary>
         public IReadOnlyList<TransitLine> Merge(IReadOnlyList<TransitLine> read, IReadOnlyCollection<int> failedIds,
-            IReadOnlyList<TransitLine> previous, out bool unread)
+            IReadOnlyList<TransitLine> previous, bool sourceFailed, out bool unread)
         {
             List<TransitLine> result = new(read ?? Array.Empty<TransitLine>());
             HashSet<int> readIds = new(result.Select(l => l.Id));
             HashSet<int> failed = new(failedIds ?? Array.Empty<int>());
-            unread = failed.Count > 0;
+            unread = sourceFailed || failed.Count > 0;
 
             foreach (int id in readIds)
             {

@@ -31,7 +31,7 @@ namespace CityAdvisor.Tests
 
             public string Text(string name = HistoryVault.FileName) => Files.TryGetValue(name, out byte[] b) ? Encoding.UTF8.GetString(b) : null;
             public bool Exists(string name) => Files.ContainsKey(name);
-            public byte[] Read(string name) => FailRead ? throw new IOException("in use") : Files[name];
+            public byte[] Read(string name, bool wait) => FailRead ? throw new IOException("in use") : Files[name];
 
             public void Write(string name, byte[] data)
             {

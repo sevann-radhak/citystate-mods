@@ -47,7 +47,11 @@ namespace CityAdvisor.src.Game
 
         public bool Exists(string name) => File.Exists(Path.Combine(folder, name));
 
-        public byte[] Read(string name)
+        /// <summary>
+        /// The file's bytes. <paramref name="wait"/>: the load tries ReadTries times with a short wait; a retry reads once (R5), so no
+        /// frame of the game waits here.
+        /// </summary>
+        public byte[] Read(string name, bool wait)
         {
             for (int i = 1; ; i++)
             {
@@ -55,7 +59,7 @@ namespace CityAdvisor.src.Game
                 {
                     return File.ReadAllBytes(Path.Combine(folder, name));
                 }
-                catch (IOException) when (i < ReadTries)
+                catch (IOException) when (wait && i < ReadTries)
                 {
                     Thread.Sleep(50);
                 }

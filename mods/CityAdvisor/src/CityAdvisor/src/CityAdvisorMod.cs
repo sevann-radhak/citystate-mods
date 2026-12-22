@@ -140,6 +140,8 @@ namespace CityAdvisor.src
         private readonly WelcomePanel welcome = new();   // The welcome tour (SPEC welcome-tour)
         private float cityReadyAt;                        // Time of OnCityReady: the tour waits WelcomeDelay after it
         private float startupWaited;                      // 1.7.0 A5: seconds the tour waited for another open window (see StartupMayOpen)
+        private bool startupClear;                        // R7: the gate has opened in this city: the window search stops
+        private bool canvasesLogged;                      // 1.7.0 A4 step 1: the canvases of this city are in the log
 
         // Transit and nature map layers (v8.2). One source per transit mode.
         private readonly IReadOnlyList<ITransitSource> transitSources = new ITransitSource[] { new BusTransitSource() };
@@ -614,6 +616,8 @@ namespace CityAdvisor.src
             cityReady = true;
             cityReadyAt = Time.realtimeSinceStartup;
             startupWaited = 0f;   // 1.7.0 A5: the wait for the startup window starts again in each city
+            startupClear = false;  // R7: searched again in this city
+            canvasesLogged = false;   // 1.7.0 A4 step 1: logged again in this city
             dirty = true;
             if (settings.newCityLoads < WhatsNew.ChipCityLoads)
             {
@@ -637,6 +641,9 @@ namespace CityAdvisor.src
             pulseChecked = false;
             toolPlan = false;
             scanNotice = null;
+            markersLayerFailing = false;   // R3: a layer notice of this city does not reach the next one
+            ringsLayerFailing = false;
+            layerNoticeShown = false;
             panel.Close();
             settingsPanel.Close();
             welcome.Close();   // Not marked as done: the tour comes back in the next city while it is not finished
@@ -720,7 +727,7 @@ namespace CityAdvisor.src
         public override void OnLoadData(string folder)
         {
             historyRetries = 0;
-            nextHistoryRetry = 0f;
+            nextHistoryRetry = Time.unscaledTime + HistoryRetryEvery;   // R5: the first retry comes 5 s after the load
             LogHistory("loaded", vault.Load(new HistoryFolder(folder), savedHistory));
         }
 
@@ -730,14 +737,51 @@ namespace CityAdvisor.src
         /// </summary>
         private bool StartupMayOpen()
         {
+            if (startupClear)
+            {
+                return true;   // R7: the gate opened once in this city: no more window search
+            }
             Transform[] own = { panel.WindowRect, settingsPanel.WindowRect, welcome.WindowRect };
             bool otherOpen = Game.GameBusy.OtherWindowOpen(own);
             if (CityAdvisor.src.Core.Robustness.StartupGate.MayOpen(otherOpen, startupWaited))
             {
+                startupClear = true;
                 return true;
             }
             startupWaited += Time.unscaledDeltaTime;
             return false;
+        }
+
+        /// <summary>
+        /// 1.7.0 A4 step 1 (diagnostics only): the name, layer and order of the three canvases that decide what covers what: the
+        /// game's alerts, the canvas of the mod's windows (its root canvas), and the mod's map overlay. Read them in the log.
+        /// </summary>
+        private void DiagCanvases()
+        {
+            try
+            {
+                Canvas alerts = MainInterface._?.alertCanvas;
+                Transform windowParent = SGModUIResources._?.parent;
+                Canvas windows = windowParent != null ? windowParent.GetComponentInParent<Canvas>() : null;
+                Canvas overlay = Resources.FindObjectsOfTypeAll<Canvas>().FirstOrDefault(c => c != null && c.name == "City Advisor Overlay");
+                Diag("Canvases: " + DescribeCanvas("alerts", alerts) + "; " + DescribeCanvas("windows", windows) + "; "
+                    + DescribeCanvas("mod overlay", overlay));
+            }
+            catch (Exception e)
+            {
+                Diag("Canvases not read: " + e.GetType().Name + ": " + e.Message);
+            }
+        }
+
+        private static string DescribeCanvas(string what, Canvas canvas)
+        {
+            if (canvas == null)
+            {
+                return what + "=none";
+            }
+            string root = canvas.rootCanvas != null ? canvas.rootCanvas.name : "-";
+            return what + "=" + canvas.name + " (layer " + canvas.sortingLayerName + " id " + canvas.sortingLayerID + ", order "
+                + canvas.sortingOrder + ", root " + root + ")";
         }
 
         /// <summary>1.7.0 A1: while the history file is in use, one try every 5 s, 24 at most. After that only the save tries.</summary>
@@ -791,6 +835,12 @@ namespace CityAdvisor.src
                 FlushSettings();
             }
             RetryHistory();
+            // 1.7.0 A4 step 1: the canvases are logged once per city, with diagnostics on, when the map has had time to build them.
+            if (cityReady && !canvasesLogged && settings != null && settings.diagnostics && Time.realtimeSinceStartup - cityReadyAt > 10f)
+            {
+                canvasesLogged = true;
+                DiagCanvases();
+            }
             button.Tick();
             panel.Tick();
             PollPendingPanel();
@@ -1201,7 +1251,7 @@ namespace CityAdvisor.src
             }
 
             // Just after a load the networks and the use still read 0: the sample of the month waits for the game's own warm-up.
-            bool newMonth = monthDue && city.Overview?.WarmingUp != true;
+            bool newMonth = monthDue && !vault.Reading && city.Overview?.WarmingUp != true;   // R6: the month waits for the history read
             if (newMonth)
             {
                 monthDue = false;
@@ -1990,9 +2040,12 @@ namespace CityAdvisor.src
             try
             {
                 rect.anchoredPosition = at.Value;
-                RectTransform root = rect.root as RectTransform;
+                // R8: the root canvas, as ServicePanel.ScreenRect does. Without one the window stays where it was placed.
+                Canvas canvas = rect.GetComponentInParent<Canvas>();
+                RectTransform root = canvas != null && canvas.rootCanvas != null ? canvas.rootCanvas.transform as RectTransform : null;
                 if (root == null)
                 {
+                    LogError("Window place not kept: no root canvas");
                     return;
                 }
                 Vector3[] window = new Vector3[4];
@@ -3562,12 +3615,27 @@ namespace CityAdvisor.src
                 overlay.ClearRings();
                 ringsLayerFailing = true;
             }
-            Redraw();   // 1.7.0 A3: the header shows the notice while the layer is hidden
-
             if (!layerNoticeShown)
             {
                 layerNoticeShown = true;
                 NotifySafe(formatter.Get(TextKeys.NoticeLayerFailed));
+            }
+            RedrawAfterLayer();   // 1.7.0 A3: the header shows the notice while the layer is hidden (last: R2)
+        }
+
+        /// <summary>
+        /// 1.7.0 A3/R2: the header is drawn after a layer changes. Redraw rebuilds the map as well, so an error there is only logged:
+        /// it must not stop the layer change or the player's notice.
+        /// </summary>
+        private void RedrawAfterLayer()
+        {
+            try
+            {
+                Redraw();
+            }
+            catch (Exception e)
+            {
+                LogError("Header not drawn after a layer change: " + e.Message);
             }
         }
 
@@ -3583,7 +3651,6 @@ namespace CityAdvisor.src
             {
                 ringsLayerFailing = false;
             }
-            Redraw();   // 1.7.0 A3: the header notice goes when no layer is hidden
             if (markersLayer)
             {
                 if (!uiHidden)
@@ -3595,6 +3662,7 @@ namespace CityAdvisor.src
             {
                 RedrawOverlay();
             }
+            RedrawAfterLayer();   // 1.7.0 A3: the header notice goes when no layer is hidden (last: R2)
         }
 
         /// <summary>Draws the rings for this frame. Called from the runner's LateUpdate.</summary>
@@ -4013,6 +4081,7 @@ namespace CityAdvisor.src
         {
             List<TransitLine> lines = new();
             List<int> failed = new();
+            bool sourceFailed = false;   // R1: the whole source failed (its lines are not read at all)
             foreach (ITransitSource source in transitSources)
             {
                 try
@@ -4026,11 +4095,12 @@ namespace CityAdvisor.src
                 }
                 catch (Exception e)
                 {
+                    sourceFailed = true;
                     failed.AddRange(transitLines.Where(l => l.Mode == source.Mode).Select(l => l.Id));
                     LogTransitError("Transit lines not read (" + source.Mode + "): " + e);
                 }
             }
-            IReadOnlyList<TransitLine> merged = transitFallback.Merge(lines, failed, transitLines, out bool unread);
+            IReadOnlyList<TransitLine> merged = transitFallback.Merge(lines, failed, transitLines, sourceFailed, out bool unread);
             transitUnreadNow = unread;
             return merged;
         }

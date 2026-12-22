@@ -20,6 +20,8 @@ namespace CityAdvisor.Tests
         {
             public readonly Dictionary<string, byte[]> Files = new();
             public bool FailRead;
+            public int WaitedReads;   // Reads asked to wait (R5)
+            public int Reads;
 
             public Folder With(string name, string text)
             {
@@ -29,7 +31,17 @@ namespace CityAdvisor.Tests
 
             public string Text(string name = HistoryVault.FileName) => Files.TryGetValue(name, out byte[] b) ? Encoding.UTF8.GetString(b) : null;
             public bool Exists(string name) => Files.ContainsKey(name);
-            public byte[] Read(string name) => FailRead ? throw new System.IO.IOException("in use") : Files[name];
+
+            public byte[] Read(string name, bool wait)
+            {
+                Reads++;
+                if (wait)
+                {
+                    WaitedReads++;
+                }
+                return FailRead ? throw new System.IO.IOException("in use") : Files[name];
+            }
+
             public void Write(string name, byte[] data) => Files[name] = data;
             public void Delete(string name) => Files.Remove(name);
             public IHistoryFolder Fallback { get; set; }
@@ -72,12 +84,16 @@ namespace CityAdvisor.Tests
         }
 
         [Fact]
-        public void TheLoadTakesTheFallbackWhenTheSaveHasNoFile()
+        public void TheLoadNeverTakesTheFallbackOfAnotherCity()
         {
+            // R4: autosave_previous may hold the file of another city. A load reads its own save only.
             Folder source = new();
             source.Fallback = new Folder().With(HistoryVault.FileName, Good());
             HistoryVault vault = new();
-            Assert.Equal(HistoryOutcome.Ok, vault.Load(source, New()).Outcome);
+            CityHistory h = New();
+            Assert.Equal(HistoryOutcome.None, vault.Load(source, h).Outcome);
+            Assert.False(vault.Reading);
+            Assert.False(vault.Locked);
         }
 
         [Fact]
@@ -113,6 +129,23 @@ namespace CityAdvisor.Tests
             Assert.Equal(HistoryOutcome.None, vault.Retry(h).Outcome);
             Assert.False(vault.Reading);
             Assert.False(vault.Locked);
+        }
+
+        [Fact]
+        public void ARetryNeverWaits()
+        {
+            // R5: the load may wait for a file in use; a retry is one read with no wait.
+            Folder source = new Folder().With(HistoryVault.FileName, Good());
+            source.FailRead = true;
+            HistoryVault vault = new();
+            CityHistory h = New();
+            _ = vault.Load(source, h);
+            Assert.True(source.WaitedReads > 0);
+
+            int waitedAtLoad = source.WaitedReads;
+            source.FailRead = false;
+            _ = vault.Retry(h);
+            Assert.Equal(waitedAtLoad, source.WaitedReads);
         }
 
         [Fact]
@@ -166,7 +199,7 @@ namespace CityAdvisor.Tests
         {
             TransitFallback fallback = new();
             List<TransitLine> previous = new() { Line(1), Line(2), Line(3) };
-            var result = fallback.Merge(new[] { Line(2), Line(3) }, new[] { 1 }, previous, out bool unread);
+            var result = fallback.Merge(new[] { Line(2), Line(3) }, new[] { 1 }, previous, false, out bool unread);
             Assert.True(unread);
             Assert.Equal(new[] { 1, 2, 3 }, Ids(result));
         }
@@ -176,7 +209,7 @@ namespace CityAdvisor.Tests
         {
             TransitFallback fallback = new();
             List<TransitLine> previous = new() { Line(1), Line(2) };
-            var result = fallback.Merge(Array.Empty<TransitLine>(), new[] { 1, 2 }, previous, out bool unread);
+            var result = fallback.Merge(Array.Empty<TransitLine>(), new[] { 1, 2 }, previous, true, out bool unread);
             Assert.True(unread);
             Assert.Equal(new[] { 1, 2 }, Ids(result));
         }
@@ -186,17 +219,41 @@ namespace CityAdvisor.Tests
         {
             TransitFallback fallback = new();
             IReadOnlyList<TransitLine> previous = new[] { Line(1), Line(2) };
-            IReadOnlyList<TransitLine> first = fallback.Merge(new[] { Line(2) }, new[] { 1 }, previous, out _);
+            IReadOnlyList<TransitLine> first = fallback.Merge(new[] { Line(2) }, new[] { 1 }, previous, false, out _);
             Assert.Equal(new[] { 1, 2 }, Ids(first));
 
-            IReadOnlyList<TransitLine> second = fallback.Merge(new[] { Line(2) }, new[] { 1 }, first, out _);
+            IReadOnlyList<TransitLine> second = fallback.Merge(new[] { Line(2) }, new[] { 1 }, first, false, out _);
             Assert.Equal(new[] { 1, 2 }, Ids(second));
 
-            IReadOnlyList<TransitLine> third = fallback.Merge(new[] { Line(2) }, new[] { 1 }, second, out _);
+            IReadOnlyList<TransitLine> third = fallback.Merge(new[] { Line(2) }, new[] { 1 }, second, false, out _);
             Assert.Equal(new[] { 2 }, Ids(third));
 
-            IReadOnlyList<TransitLine> fourth = fallback.Merge(new[] { Line(2) }, new[] { 1 }, third, out _);
+            IReadOnlyList<TransitLine> fourth = fallback.Merge(new[] { Line(2) }, new[] { 1 }, third, false, out _);
             Assert.Equal(new[] { 2 }, Ids(fourth));   // dropped: not kept again from the analysis before
+        }
+
+        [Fact]
+        public void AWholeSourceFailingFourTimesStaysUnread()
+        {
+            // R1: the follow-ups of the bus must not close while the source fails. Its lines are not read at all.
+            TransitFallback fallback = new();
+            IReadOnlyList<TransitLine> previous = new[] { Line(1), Line(2) };
+            for (int i = 0; i < 4; i++)
+            {
+                IReadOnlyList<TransitLine> result = fallback.Merge(Array.Empty<TransitLine>(), new[] { 1, 2 }, previous, true, out bool unread);
+                Assert.True(unread, "analysis " + (i + 1));
+                previous = result;
+            }
+        }
+
+        [Fact]
+        public void AWholeSourceFailingWithNoPreviousLinesIsUnread()
+        {
+            // R1: the first analysis of a city, when the source fails: nothing to keep, and still not a read.
+            TransitFallback fallback = new();
+            var result = fallback.Merge(Array.Empty<TransitLine>(), Array.Empty<int>(), Array.Empty<TransitLine>(), true, out bool unread);
+            Assert.True(unread);
+            Assert.Empty(result);
         }
 
         [Fact]
@@ -204,7 +261,7 @@ namespace CityAdvisor.Tests
         {
             TransitFallback fallback = new();
             List<TransitLine> previous = new() { Line(1), Line(2) };
-            var result = fallback.Merge(new[] { Line(2) }, Array.Empty<int>(), previous, out bool unread);
+            var result = fallback.Merge(new[] { Line(2) }, Array.Empty<int>(), previous, false, out bool unread);
             Assert.False(unread);
             Assert.Equal(new[] { 2 }, Ids(result));
         }
@@ -213,7 +270,7 @@ namespace CityAdvisor.Tests
         public void AScanWithoutFailuresIsNotUnread()
         {
             TransitFallback fallback = new();
-            var result = fallback.Merge(new[] { Line(1) }, Array.Empty<int>(), new[] { Line(1) }, out bool unread);
+            var result = fallback.Merge(new[] { Line(1) }, Array.Empty<int>(), new[] { Line(1) }, false, out bool unread);
             Assert.False(unread);
             Assert.Equal(new[] { 1 }, Ids(result));
         }
