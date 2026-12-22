@@ -241,6 +241,30 @@
       "text": "Zoek naar \"Laadt goed\": het spel heeft die opslag zonder fouten geopend. Druk op Bewaren bij een back-up die je nooit kwijt wilt."
     },
     {
+      "key": "sg_intro",
+      "text": "Elke opslag van je stad, ook de automatische, wordt hier gekopieerd. Gaat de stad kapot, druk dan op Herstellen en daarna op Laden. Je andere opslagen veranderen niet."
+    },
+    {
+      "key": "sg_tip_keep",
+      "text": "Deze back-up wordt nooit verwijderd om ruimte te maken."
+    },
+    {
+      "key": "sg_tip_restore",
+      "text": "Voegt deze back-up toe als nieuwe opslag. Er wordt niets vervangen."
+    },
+    {
+      "key": "sg_head_1",
+      "text": "Verlies nooit een stad"
+    },
+    {
+      "key": "sg_head_2",
+      "text": "Haal een stad terug"
+    },
+    {
+      "key": "sg_head_3",
+      "text": "Bewaar de goede"
+    },
+    {
       "key": "sg_next",
       "text": "Volgende"
     },

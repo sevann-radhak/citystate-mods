@@ -241,6 +241,30 @@
       "text": "Look for \"Loads OK\": the game opened that save without errors. Press Keep on a backup you never want to lose."
     },
     {
+      "key": "sg_intro",
+      "text": "Every save and autosave of your city is copied here. If the city breaks, press Restore, then Load. Your other saves do not change."
+    },
+    {
+      "key": "sg_tip_keep",
+      "text": "This backup is never deleted to free space."
+    },
+    {
+      "key": "sg_tip_restore",
+      "text": "Adds this backup to your saves as a new save. Nothing is replaced."
+    },
+    {
+      "key": "sg_head_1",
+      "text": "Never lose a city"
+    },
+    {
+      "key": "sg_head_2",
+      "text": "Get a city back"
+    },
+    {
+      "key": "sg_head_3",
+      "text": "Keep the good ones"
+    },
+    {
       "key": "sg_next",
       "text": "Next"
     },

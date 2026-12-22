@@ -241,6 +241,30 @@
       "text": "Szukaj oznaczenia „Wczytuje się dobrze”: gra otworzyła ten zapis bez błędów. Naciśnij „Zachowaj” przy kopii, której nigdy nie chcesz stracić."
     },
     {
+      "key": "sg_intro",
+      "text": "Każdy zapis i autozapis miasta jest tu kopiowany. Gdy miasto się zepsuje, naciśnij „Przywróć”, potem „Wczytywanie”. Inne zapisy się nie zmieniają."
+    },
+    {
+      "key": "sg_tip_keep",
+      "text": "Ta kopia nigdy nie jest usuwana, aby zwolnić miejsce."
+    },
+    {
+      "key": "sg_tip_restore",
+      "text": "Dodaje tę kopię jako nowy zapis. Nic nie jest zastępowane."
+    },
+    {
+      "key": "sg_head_1",
+      "text": "Nie trać miast"
+    },
+    {
+      "key": "sg_head_2",
+      "text": "Odzyskaj miasto"
+    },
+    {
+      "key": "sg_head_3",
+      "text": "Zachowaj dobre kopie"
+    },
+    {
       "key": "sg_next",
       "text": "Dalej"
     },

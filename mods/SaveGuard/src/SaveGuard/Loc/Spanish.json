@@ -241,6 +241,30 @@
       "text": "Busca \"Carga bien\": el juego abrió esa partida sin errores. Pulsa Conservar en una copia que nunca quieras perder."
     },
     {
+      "key": "sg_intro",
+      "text": "Cada guardado y autoguardado de tu ciudad se copia aquí. Si la ciudad se rompe, pulsa Restaurar y luego Cargar. Tus otras partidas no cambian."
+    },
+    {
+      "key": "sg_tip_keep",
+      "text": "Esta copia nunca se borra para liberar espacio."
+    },
+    {
+      "key": "sg_tip_restore",
+      "text": "Agrega esta copia a tus partidas como partida nueva. No se reemplaza nada."
+    },
+    {
+      "key": "sg_head_1",
+      "text": "Nunca pierdas una ciudad"
+    },
+    {
+      "key": "sg_head_2",
+      "text": "Recupera una ciudad"
+    },
+    {
+      "key": "sg_head_3",
+      "text": "Conserva las buenas"
+    },
+    {
       "key": "sg_next",
       "text": "Siguiente"
     },

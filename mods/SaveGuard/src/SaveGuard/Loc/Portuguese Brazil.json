@@ -241,6 +241,30 @@
       "text": "Procure \"Carrega bem\": o jogo abriu esse salvamento sem erros. Clique em Manter num backup que você nunca quer perder."
     },
     {
+      "key": "sg_intro",
+      "text": "Cada salvamento da sua cidade, manual ou automático, é copiado aqui. Se a cidade quebrar, clique em Restaurar e depois em Carregar. Seus outros salvamentos não mudam."
+    },
+    {
+      "key": "sg_tip_keep",
+      "text": "Este backup nunca é apagado para liberar espaço."
+    },
+    {
+      "key": "sg_tip_restore",
+      "text": "Adiciona este backup aos seus salvamentos como um novo. Nada é substituído."
+    },
+    {
+      "key": "sg_head_1",
+      "text": "Nunca perca uma cidade"
+    },
+    {
+      "key": "sg_head_2",
+      "text": "Recupere uma cidade"
+    },
+    {
+      "key": "sg_head_3",
+      "text": "Mantenha os bons"
+    },
+    {
       "key": "sg_next",
       "text": "Próximo"
     },

@@ -241,6 +241,30 @@
       "text": "Cerca «Si carica bene»: il gioco ha aperto quel salvataggio senza errori. Premi Mantieni su un backup che non vuoi mai perdere."
     },
     {
+      "key": "sg_intro",
+      "text": "Ogni salvataggio della tua città, anche automatico, viene copiato qui. Se la città si rompe, premi Ripristina e poi «Caricare». Gli altri salvataggi non cambiano."
+    },
+    {
+      "key": "sg_tip_keep",
+      "text": "Questo backup non viene mai eliminato per liberare spazio."
+    },
+    {
+      "key": "sg_tip_restore",
+      "text": "Aggiunge questo backup ai tuoi salvataggi come nuovo salvataggio. Non viene sostituito nulla."
+    },
+    {
+      "key": "sg_head_1",
+      "text": "Non perdere mai una città"
+    },
+    {
+      "key": "sg_head_2",
+      "text": "Recupera una città"
+    },
+    {
+      "key": "sg_head_3",
+      "text": "Mantieni i migliori"
+    },
+    {
       "key": "sg_next",
       "text": "Avanti"
     },

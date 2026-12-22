@@ -26,7 +26,12 @@ namespace SaveGuard.Game
 
         private BackupsWindow window;
         private GuideWindow guide;
+        private RectTransform options;
         private Button openButton;
+        private GameScreen screen;
+        private float screenFrom;
+        private int guideReturns;
+        private bool guideFirst;
 
         private string currentCity;
         private bool newCity;
@@ -52,6 +57,7 @@ namespace SaveGuard.Game
         private Action updateStep;
         private Action<string> updateFailed;
         private UnityAction toggleWindow;
+        private UnityAction closeAll;
 
         public static GuardRunner Current { get; private set; }
 
@@ -95,6 +101,7 @@ namespace SaveGuard.Game
             updateStep = UpdateStep;
             updateFailed = UpdateFailed;
             toggleWindow = () => Guard.Run(ToggleWindowStep, logError);
+            closeAll = () => Guard.Run(CloseAll, logError);
 
             Directory.CreateDirectory(owner.SettingsFolder);
             settings = SGModSettings.Load<GuardSettings>(owner);
@@ -142,6 +149,9 @@ namespace SaveGuard.Game
         {
             window = null;
             guide = null;
+            options = null;
+            guideFirst = false;
+            guideReturns = 0;
             openLoadList = false;
             pressCityAt = -1;
             restoredSave = null;
@@ -187,6 +197,8 @@ namespace SaveGuard.Game
             if (window != null) return;
             core.Rescan();
             window = new BackupsWindow(this, () => Guard.Run(WindowClosed, logError));
+            // After a crash the game still opens its own panels for a moment: the window must stay.
+            WatchScreen(notice == NoticeKind.None ? 0f : 2f);
         }
 
         public void CloseWindow()
@@ -196,10 +208,49 @@ namespace SaveGuard.Game
             else WindowClosed();
         }
 
-        public void OpenGuide()
+        public void OpenGuide() => OpenGuide(false);
+
+        // first: the guide opened by itself at the first use. The player's own guide never comes back.
+        private void OpenGuide(bool first)
         {
             if (guide != null) return;
-            guide = new GuideWindow(logError, () => Guard.Run(GuideClosed, logError));
+            guideFirst = first;
+            guide = new GuideWindow(logError, finished => Guard.Run(() => GuideClosed(finished), logError));
+            if (window == null && options == null) WatchScreen(0f);
+        }
+
+        public void OpenOptions()
+        {
+            if (options != null) SGModUIResources.CloseWindow(options.gameObject);
+            options = GameBridge.OpenOptions(mod);
+            if (window == null && guide == null) WatchScreen(0f);
+        }
+
+        private void WatchScreen(float after)
+        {
+            screen = GameBridge.Screen();
+            screenFrom = Time.unscaledTime + after;
+        }
+
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        private void CloseWhenPlayerMovesOn()
+        {
+            GameScreen now = GameBridge.Screen();
+            bool moved = Time.unscaledTime >= screenFrom && WindowRules.MovedOn(screen, now);
+            screen = now;
+            if (moved) CloseAll();
+        }
+
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        private void CloseAll()
+        {
+            CloseWindow();
+            if (options != null)
+            {
+                SGModUIResources.CloseWindow(options.gameObject);
+                options = null;
+            }
+            if (guide != null) guide.CloseByGame();
         }
 
         public void OpenLoadList() => OpenLoadList(null, null);
@@ -303,11 +354,12 @@ namespace SaveGuard.Game
                 guideWaiting = false;
                 settings.guideSeen = true;
                 SaveSettings();
-                OpenGuide();
+                OpenGuide(true);
             }
 
             // The game can change the scene while the window is open: its objects are gone, but the close action did not run.
             if (window != null && !window.Alive) window = null;
+            if (window != null || guide != null || options != null) CloseWhenPlayerMovesOn();
             if (window != null) window.Refresh();
 
             UpdateLoadList();
@@ -418,14 +470,28 @@ namespace SaveGuard.Game
             restoreError = null;
         }
 
+        // The guide of the first use comes back when the game closed it before the end: twice at most.
         [MethodImpl(MethodImplOptions.NoInlining)]
-        private void GuideClosed() => guide = null;
+        private void GuideClosed(bool finished)
+        {
+            guide = null;
+            if (guideFirst && !finished && guideReturns < 2)
+            {
+                guideReturns++;
+                guideWaiting = true;
+                guideQuiet = 0f;
+            }
+            guideFirst = false;
+        }
 
         [MethodImpl(MethodImplOptions.NoInlining)]
         private void MakeButtons()
         {
-            if (openButton == null)
+            bool newScene = openButton == null;
+            if (newScene)
                 Guard.Run(() => openButton = GameBridge.AddSaveTab(Texts.Get("sg_backups"), toggleWindow), logError);
+            if (newScene)
+                Guard.Run(() => GameBridge.OnTabPressed(closeAll), logError);
 
             if (openButton != null)
             {
@@ -433,7 +499,7 @@ namespace SaveGuard.Game
             }
             else
             {
-                openButton = Fit.Text(SGModUIResources._.CreateButton(GameBridge.LoadPanel(), Texts.Get("sg_backups"),
+                openButton = Fit.Label(SGModUIResources._.CreateButton(GameBridge.LoadPanel(), Texts.Get("sg_backups"),
                     0, 0, 420, 72, toggleWindow));
                 var rect = (RectTransform)openButton.transform;
                 rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(0.5f, 0.5f);

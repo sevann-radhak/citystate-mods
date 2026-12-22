@@ -46,6 +46,12 @@ namespace SaveGuard.Tests
             return result;
         }
 
+        // The title and the text of each card: the time of the guide counts both.
+        private static readonly string[] GuideKeys =
+        {
+            "sg_head_1", "sg_head_2", "sg_head_3", "sg_guide_1", "sg_guide_2", "sg_guide_3",
+        };
+
         private static List<string> PlaceholdersOf(string text) =>
             Placeholder.Matches(text).Select(m => m.Value).OrderBy(v => v, StringComparer.Ordinal).ToList();
 
@@ -109,6 +115,7 @@ namespace SaveGuard.Tests
                 var rules = new List<(string Key, string Button)>
                 {
                     ("sg_load_list", load), ("sg_msg_crash", load), ("sg_msg_restored", load), ("sg_guide_2", load),
+                    ("sg_intro", load), ("sg_intro", texts["sg_restore"]),
                     ("sg_guide_2", texts["sg_backups"]), ("sg_guide_2", texts["sg_restore"]),
                     ("sg_guide_3", texts["sg_mark_ok"]), ("sg_guide_3", texts["sg_keep"]),
                     ("sg_tip_ok", texts["sg_mark_ok"]),
@@ -124,7 +131,7 @@ namespace SaveGuard.Tests
         {
             foreach (var kv in LoadAll())
             {
-                var guide = new[] { "sg_guide_1", "sg_guide_2", "sg_guide_3" }.Select(k => kv.Value[k]).ToList();
+                var guide = GuideKeys.Select(k => kv.Value[k]).ToList();
                 int words = GuideRules.Words(guide);
                 double seconds = GuideRules.Seconds(words, 3);
                 Assert.True(seconds <= 30.0, kv.Key + ".json: the guide takes " + seconds + " s (" + words + " words, 3 clicks), the limit is 30 s");
@@ -139,7 +146,7 @@ namespace SaveGuard.Tests
             foreach (var kv in LoadAll())
             {
                 if (!perSecond.TryGetValue(kv.Key, out double speed)) continue;
-                int characters = new[] { "sg_guide_1", "sg_guide_2", "sg_guide_3" }.Sum(k => kv.Value[k].Length);
+                int characters = GuideKeys.Sum(k => kv.Value[k].Length);
                 double seconds = characters / speed + 3;
                 Assert.True(seconds <= 30.5, kv.Key + ".json: the guide takes " + seconds + " s (" + characters + " characters, 3 clicks), the limit is 30 s");
             }
@@ -150,7 +157,7 @@ namespace SaveGuard.Tests
         {
             foreach (var kv in LoadAll())
             {
-                var guide = new[] { "sg_guide_1", "sg_guide_2", "sg_guide_3" }.Select(k => kv.Value[k]).ToList();
+                var guide = GuideKeys.Select(k => kv.Value[k]).ToList();
                 int words = GuideRules.Words(guide);
                 Assert.True(words <= 100, kv.Key + ".json: the guide has " + words + " words, the limit is 100");
             }

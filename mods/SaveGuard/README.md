@@ -2,7 +2,7 @@
 
 Never lose a city again. Automatic backups of every city in Citystate Metropolis, kept for days, restored in two clicks.
 
-**Version:** 1.0.0 · **Languages:** 14 · **License:** MIT
+**Version:** 1.0.1 · **Languages:** 14 · **License:** MIT
 
 ## Why
 

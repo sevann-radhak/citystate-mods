@@ -34,7 +34,8 @@ namespace SaveGuard.UI
         {
             this.runner = runner;
             this.onClose = onClose;
-            root = SGModUIResources._.CreateWindow(Texts.Get("sg_title"), 1500, 1200, out RectTransform c, onClose);
+            root = SGModUIResources._.CreateWindow(Texts.Get("sg_title"), 1500, 1320, out RectTransform c, onClose);
+            Fit.Readable(root);
             content = c;
             Refresh();
         }
@@ -107,25 +108,31 @@ namespace SaveGuard.UI
                     names.Add(Texts.Plain(shown[i].CityName));
                     if (shown[i] == chosen) index = i;
                 }
-                kit.CreateDropdown(content, names, index, 0, 0, 560, v => Guard.Run(() => ChooseCity(v), runner.LogError));
-                Fit.Text(kit.CreateLabel(content, Texts.Get("sg_city_summary", chosen.Backups.Length,
-                    Texts.Size(view.TotalSize), Texts.Size(runner.Core.LimitBytes)), 584, 0, 820, 64, 26f,
+                TMP_Dropdown dropdown = kit.CreateDropdown(content, names, index, 0, 0, 560, v => Guard.Run(() => ChooseCity(v), runner.LogError));
+                Fit.MainText(dropdown.captionText);
+                Fit.SmallText(kit.CreateLabel(content, Texts.Get("sg_city_summary", chosen.Backups.Length,
+                    Texts.Size(view.TotalSize), Texts.Size(runner.Core.LimitBytes)), 584, 0, 820, 64, 28f,
                     TextAlignmentOptions.MidlineRight));
             }
 
+            RectTransform intro = kit.CreatePanel(content, 0, 80, 1404, 112);
+            Fit.MainText(kit.CreateLabel(intro, Texts.Get("sg_intro"), 24, 4, 1000, 104, 28f, TextAlignmentOptions.MidlineLeft, true));
+            Fit.Label(kit.CreateButton(intro, Texts.Get("sg_opt_guide"), 1048, 24, 332, 64,
+                () => Guard.Run(runner.OpenGuide, runner.LogError)));
+
             string message = BuildMessage(view, out bool crash);
-            float top = 80f;
+            float top = 208f;
             if (message != null)
             {
-                top = 224f;
-                RectTransform bar = kit.CreatePanel(content, 0, 80, 1404, 128);
-                Fit.MainText(kit.CreateLabel(bar, message, 24, 4, crash ? 956 : 1356, 120, 26f, TextAlignmentOptions.MidlineLeft, true));
+                top = 352f;
+                RectTransform bar = kit.CreatePanel(content, 0, 208, 1404, 128);
+                Fit.MainText(kit.CreateLabel(bar, message, 24, 4, crash ? 956 : 1356, 120, 28f, TextAlignmentOptions.MidlineLeft, true));
                 if (crash)
-                    Fit.Text(kit.CreateButton(bar, Texts.Get("sg_load_list"), 1000, 32, 380, 64,
+                    Fit.Label(kit.CreateButton(bar, Texts.Get("sg_load_list"), 1000, 32, 380, 64,
                         () => Guard.Run(runner.OpenLoadList, runner.LogError)));
             }
 
-            scroll = kit.CreateScrollList(content, 0, top, 1404, 1032 - top - 80, out RectTransform list);
+            scroll = kit.CreateScrollList(content, 0, top, 1404, 1152 - top - 80, out RectTransform list);
             if (chosen == null || chosen.Backups.Length == 0)
             {
                 if (!view.Passive && !view.Failed)
@@ -137,11 +144,11 @@ namespace SaveGuard.UI
                 foreach (BackupInfo b in chosen.Backups) AddBackupRow(list, b, view.Passive);
             }
 
-            saveButton = Fit.Text(kit.CreateButton(content, Texts.Get("sg_save_now"), 0, 968, 520, 64,
+            saveButton = Fit.Label(kit.CreateButton(content, Texts.Get("sg_save_now"), 0, 1088, 520, 64,
                 () => Guard.Run(GameBridge.Autosave, runner.LogError)));
-            Fit.Text(kit.CreateButton(content, Texts.Get("sg_open_folder"), 536, 968, 320, 64,
+            Fit.Label(kit.CreateButton(content, Texts.Get("sg_open_folder"), 536, 1088, 320, 64,
                 () => Guard.Run(OpenFolderStep, runner.LogError)));
-            Fit.Text(kit.CreateButton(content, Texts.Get("sg_options"), 1124, 968, 280, 64,
+            Fit.Label(kit.CreateButton(content, Texts.Get("sg_options"), 1124, 1088, 280, 64,
                 () => Guard.Run(OptionsStep, runner.LogError)));
         }
 
@@ -149,22 +156,26 @@ namespace SaveGuard.UI
         private void AddBackupRow(RectTransform list, BackupInfo b, bool passive)
         {
             SGModUIResources kit = SGModUIResources._;
-            RectTransform row = SGModUIResources.AddRow(list, 96f);
-            RectTransform panel = kit.CreatePanel(row, 0, 0, RowWidth, 96);
+            RectTransform row = SGModUIResources.AddRow(list, 108f);
+            RectTransform panel = kit.CreatePanel(row, 0, 0, RowWidth, 108);
 
             string name = b.AutoSave ? Texts.Get("sg_autosave") : Texts.Plain(b.SaveName);
-            Fit.MainText(kit.CreateLabel(panel, GameBridge.Date(b.SaveTicks) + "   " + name, 20, 8, RowWidth - 550, 40, 30f));
-            Fit.Text(kit.CreateLabel(panel, Details(b), 20, 50, RowWidth - 550, 36, 26f));
+            Fit.MainText(kit.CreateLabel(panel, GameBridge.Date(b.SaveTicks) + "   " + name, 20, 8, RowWidth - 550, 46, 32f));
+            // Several marks do not fit in one line: the text wraps before it gets too small.
+            Fit.SmallText(kit.CreateLabel(panel, Details(b), 20, 54, RowWidth - 550, 52, 28f, TextAlignmentOptions.MidlineLeft, true));
 
             bool kept = b.Keep || !b.HasData;
-            Button keep = Fit.Text(kit.CreateButton(panel, Texts.Get(kept ? "sg_kept" : "sg_keep"), RowWidth - 510, 16, 220, 64,
-                () => Guard.Run(() => runner.Core.SetKeep(b.Id, !b.Keep), runner.LogError)));
+            Button keep = kit.CreateButton(panel, Texts.Get(kept ? "sg_kept" : "sg_keep"), RowWidth - 510, 22, 220, 64,
+                () => Guard.Run(() => runner.Core.SetKeep(b.Id, !b.Keep), runner.LogError));
             kit.SetButtonColors(keep, kept);
+            Fit.Label(keep, kept);
             keep.interactable = b.HasData && !passive;
+            SGModUIResources.SetTooltip(keep, Texts.Get("sg_tip_keep"));
 
-            Button restore = Fit.Text(kit.CreateButton(panel, Texts.Get("sg_restore"), RowWidth - 270, 16, 250, 64,
+            Button restore = Fit.Label(kit.CreateButton(panel, Texts.Get("sg_restore"), RowWidth - 270, 22, 250, 64,
                 () => Guard.Run(() => runner.Restore(b.Id), runner.LogError)));
             restore.interactable = !runner.Restoring && !passive;
+            SGModUIResources.SetTooltip(restore, Texts.Get("sg_tip_restore"));
 
             SGModUIResources.SetTooltip(panel, Tooltip(b));
         }
@@ -237,7 +248,7 @@ namespace SaveGuard.UI
         }
 
         [MethodImpl(MethodImplOptions.NoInlining)]
-        private void OptionsStep() => GameBridge.OpenOptions(runner.Mod);
+        private void OptionsStep() => runner.OpenOptions();
 
         private string BuildMessage(GuardView view, out bool crash)
         {

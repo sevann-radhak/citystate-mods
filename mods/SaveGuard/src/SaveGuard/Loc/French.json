@@ -241,6 +241,30 @@
       "text": "Repérez « Se charge bien » : le jeu a ouvert cette sauvegarde sans erreur. Cliquez sur Garder pour une copie que vous ne voulez jamais perdre."
     },
     {
+      "key": "sg_intro",
+      "text": "Chaque sauvegarde de votre ville, manuelle ou auto, est copiée ici. Si la ville casse, cliquez sur Restaurer, puis sur Charger. Vos autres sauvegardes ne changent pas."
+    },
+    {
+      "key": "sg_tip_keep",
+      "text": "Cette copie n'est jamais supprimée pour libérer de l'espace."
+    },
+    {
+      "key": "sg_tip_restore",
+      "text": "Ajoute cette copie à vos sauvegardes, comme nouvelle sauvegarde. Rien n'est remplacé."
+    },
+    {
+      "key": "sg_head_1",
+      "text": "Ne perdez plus de ville"
+    },
+    {
+      "key": "sg_head_2",
+      "text": "Récupérer une ville"
+    },
+    {
+      "key": "sg_head_3",
+      "text": "Garder les bonnes"
+    },
+    {
       "key": "sg_next",
       "text": "Suivant"
     },

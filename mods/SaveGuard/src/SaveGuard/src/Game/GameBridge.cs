@@ -4,6 +4,7 @@ using System.Globalization;
 using System.IO;
 using System.Runtime.CompilerServices;
 using SaveGuard.Core;
+using SaveGuard.UI;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
@@ -129,10 +130,51 @@ namespace SaveGuard.Game
         public static void OpenFolder(string path) => SGModUI.OpenFolder(path);
 
         [MethodImpl(MethodImplOptions.NoInlining)]
-        public static void OpenOptions(SGCodeMod mod)
+        public static RectTransform OpenOptions(SGCodeMod mod)
         {
-            SGModUIResources._.CreateWindow(mod.Name + " - " + Loc._.Text("modoptions"), 1600, 1200, out RectTransform content);
+            RectTransform root = SGModUIResources._.CreateWindow(mod.Name + " - " + Loc._.Text("modoptions"), 1600, 1200, out RectTransform content);
             SGCodeMods.BuildSettings(mod.Mod, content);
+            Fit.Readable(root);
+            return root;
+        }
+
+        // What the player has open. Nothing is allocated: the struct is a copy of two values.
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        public static GameScreen Screen()
+        {
+            GamePanels panels = GamePanels.None;
+            string tool = null;
+            if (SavePanelOpen()) panels |= GamePanels.SaveLoad;
+            if (ModsWindowOpen()) panels |= GamePanels.Mods;
+
+            ToolManager tools = ToolManager._;
+            if (tools != null)
+            {
+                if (tools.optionsOpen) panels |= GamePanels.Menu;
+                if (tools.overlayOpen) panels |= GamePanels.Overlays;
+                tool = tools.openMainTool;
+            }
+
+            if (PlayerSettings._ != null && PlayerSettings._.settingsPanelOpened) panels |= GamePanels.Settings;
+
+            if (MainInterface._ != null)
+            {
+                if (MainInterface.IsCenterPanelOpen(MainInterface._.budgetPanel)) panels |= GamePanels.Budget;
+                if (MainInterface.IsCenterPanelOpen(MainInterface._.statsPanel)) panels |= GamePanels.Statistics;
+            }
+
+            if ((Census._ != null && Census._.isActiveAndEnabled) || (CensusAgent._ != null && CensusAgent._.isActiveAndEnabled))
+                panels |= GamePanels.Census;
+
+            return new GameScreen(panels, tool);
+        }
+
+        // Each tab of the game runs the action too, so a click on another tab closes the windows of the mod.
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        public static void OnTabPressed(UnityAction action)
+        {
+            if (DataUI._ == null) return;
+            foreach (ButtonSpriteGroup.GroupButton b in DataUI._.tabButtons.buttons) b.button.onClick.AddListener(action);
         }
 
         // Called in each frame until the player saw the message; true: it is on the screen. The game shows it in its tooltip, and

@@ -241,6 +241,30 @@
       "text": "\"Sorunsuz yükleniyor\" işaretini ara: oyun o kaydı hatasız açtı. Asla kaybetmek istemediğin yedekte Sakla düğmesine bas."
     },
     {
+      "key": "sg_intro",
+      "text": "Şehrinin her kaydı ve otomatik kaydı buraya kopyalanır. Şehir bozulursa Geri yükle, sonra Yükle düğmesine bas. Diğer kayıtların değişmez."
+    },
+    {
+      "key": "sg_tip_keep",
+      "text": "Bu yedek, yer açmak için asla silinmez."
+    },
+    {
+      "key": "sg_tip_restore",
+      "text": "Bu yedeği kayıtlarına yeni bir kayıt olarak ekler. Hiçbir şey değiştirilmez."
+    },
+    {
+      "key": "sg_head_1",
+      "text": "Şehrini asla kaybetme"
+    },
+    {
+      "key": "sg_head_2",
+      "text": "Şehrini geri getir"
+    },
+    {
+      "key": "sg_head_3",
+      "text": "İyileri sakla"
+    },
+    {
       "key": "sg_next",
       "text": "İleri"
     },

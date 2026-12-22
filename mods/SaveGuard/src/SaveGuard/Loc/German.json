@@ -241,6 +241,30 @@
       "text": "Achte auf „Lädt fehlerfrei“: Das Spiel hat diesen Spielstand ohne Fehler geöffnet. Drücke bei einem Backup, das du nie verlieren willst, auf Behalten."
     },
     {
+      "key": "sg_intro",
+      "text": "Jeder Spielstand deiner Stadt, auch der automatische, wird hier kopiert. Geht die Stadt kaputt, drücke auf Wiederherstellen und dann auf Laden. Deine anderen Spielstände bleiben gleich."
+    },
+    {
+      "key": "sg_tip_keep",
+      "text": "Dieses Backup wird nie gelöscht, um Platz zu schaffen."
+    },
+    {
+      "key": "sg_tip_restore",
+      "text": "Fügt dieses Backup als neuen Spielstand hinzu. Nichts wird ersetzt."
+    },
+    {
+      "key": "sg_head_1",
+      "text": "Nie wieder eine Stadt verlieren"
+    },
+    {
+      "key": "sg_head_2",
+      "text": "Eine Stadt zurückholen"
+    },
+    {
+      "key": "sg_head_3",
+      "text": "Die guten behalten"
+    },
+    {
       "key": "sg_next",
       "text": "Weiter"
     },
