@@ -31,7 +31,7 @@ Owner rule (2026-12-18). It applies to EVERY release, patch or deliverable that 
 
 ## Steps at release time
 
-1. List what changed since the last Steam release (git log of the release branch, DESIGN-vX.Y.Z.md in the private docs repo).
+1. List what changed since the last Steam release (git log of the release branch, and the design notes of the version).
 2. Update the Welcome tour (section 1). Keep it <= 30 s.
 3. Update the What's new table (section 2). Keep every gap <= 15 s.
 4. Write the texts in English, then the other 13 languages (UTF-8, LF, no BOM). Machine translations: tell the owner which ones to review.

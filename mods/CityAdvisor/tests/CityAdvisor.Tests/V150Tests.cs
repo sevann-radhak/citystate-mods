@@ -15,7 +15,7 @@ using Xunit;
 
 namespace CityAdvisor.Tests
 {
-    /// <summary>Release 1.5.0 (docs/DESIGN-v1.5.0.md): P1 middle-class goal, P2 tax plan, P3 slow lines, P4 map labels, P5 relief button.</summary>
+    /// <summary>Release 1.5.0 (design notes of 1.5.0): P1 middle-class goal, P2 tax plan, P3 slow lines, P4 map labels, P5 relief button.</summary>
     public class V150Tests
     {
         private static readonly ServiceNumbers Numbers = new()
