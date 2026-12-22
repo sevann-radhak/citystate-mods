@@ -1,13 +1,18 @@
+using CityAdvisor.src.Core.Domain;
 using System;
 using System.Collections.Generic;
 
 namespace CityAdvisor.src.Core.Outcomes
 {
     /// <summary>One alert icon of the game: its kind, the built lot it sits on (-1 when none was found within 30 m) and its position.</summary>
-    public sealed record AlertSpot(GameAlert Alert, int LotIndex, float X, float Y, float Z);
+    public sealed record AlertSpot(GameAlert Alert, int LotIndex, float X, float Y, float Z)
+    {
+        /// <summary>The kind of the lot (home, shop, office...). Building when no lot was found.</summary>
+        public PlaceKind Kind { get; init; }
+    }
 
     /// <summary>Jobs of one business sector: 0 to 5 = basic retail, offices, industry, advanced retail, offices, industry.</summary>
-    public sealed record SectorJobs(int Sector, float Demand, float TaxRate, int Jobs);
+    public sealed record SectorJobs(int Sector, float Demand, float TaxRate, int Jobs, float? GameInvestment = null);
 
     /// <summary>The labour market, read from the game: the unemployed, the free jobs in businesses and what the sectors ask for.</summary>
     public sealed record JobsSnapshot
@@ -62,5 +67,8 @@ namespace CityAdvisor.src.Core.Outcomes
         public int Jobs { get; init; }
 
         public int Workers { get; init; }
+
+        /// <summary>1.4.0 R9: months since the building was built (World.totalMonths - builtMonth). Null when not read.</summary>
+        public int? AgeMonths { get; init; }
     }
 }

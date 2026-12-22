@@ -13,6 +13,13 @@ namespace CityAdvisor.src.Core.Planning
         public static bool BuiltNear(IEnumerable<(int Lot, CoverageService Service, float X, float Z)> now, ISet<int> before,
             CoverageService service, float x, float z, float radius)
         {
+            return BuiltAt(now, before, service, x, z, radius).HasValue;
+        }
+
+        /// <summary>1.6.0 §3.2: where that new building is (the first one found), or null. Its follow-up needs its position, not the pin's.</summary>
+        public static (float X, float Z)? BuiltAt(IEnumerable<(int Lot, CoverageService Service, float X, float Z)> now, ISet<int> before,
+            CoverageService service, float x, float z, float radius)
+        {
             foreach ((int lot, CoverageService s, float lx, float lz) in now)
             {
                 if (s != service || before.Contains(lot))
@@ -24,10 +31,10 @@ namespace CityAdvisor.src.Core.Planning
                 float dz = lz - z;
                 if ((dx * dx) + (dz * dz) <= radius * radius)
                 {
-                    return true;
+                    return (lx, lz);
                 }
             }
-            return false;
+            return null;
         }
     }
 }

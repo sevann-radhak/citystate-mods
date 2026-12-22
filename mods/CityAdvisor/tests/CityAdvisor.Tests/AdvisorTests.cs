@@ -286,11 +286,18 @@ namespace CityAdvisor.Tests
         [InlineData(CoverageService.Hospital, 15000)]
         public void ASmallCityDoesNotNeedTheServiceYet(CoverageService service, int from)
         {
-            Advice before = Card(City(from - 1), Lots(5, 20f, -1, service: service));
+            // 1.3.2 F8: far from the mark: "not needed yet" (Info).
+            Advice before = Card(City(from / 2), Lots(5, 20f, -1, service: service));
             Assert.Equal(AdviceKeys.NotNeededTitle, before.TitleKey);
             Assert.Equal(Severity.Info, before.Severity);
             Assert.False(before.IsProblem);
             Assert.Null(before.Plan);
+
+            // 1.3.2 F8: just below the mark: "get ready" (Watch), not a problem yet.
+            Advice near = Card(City(from - 1), Lots(5, 20f, -1, service: service));
+            Assert.Equal(AdviceKeys.PrepareTitle, near.TitleKey);
+            Assert.Equal(Severity.Watch, near.Severity);
+            Assert.False(near.IsProblem);
 
             Assert.Equal(AdviceKeys.NoServiceTitle, Card(City(from), Lots(5, 20f, -1, service: service)).TitleKey);
         }

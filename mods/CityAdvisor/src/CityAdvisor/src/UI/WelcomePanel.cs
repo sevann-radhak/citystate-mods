@@ -60,6 +60,9 @@ namespace CityAdvisor.src.UI
 
         public bool IsOpen => window != null;
 
+        /// <summary>1.7.0 A5/A7: the window's transform, or null when it is closed.</summary>
+        public RectTransform WindowRect => window != null ? window.transform as RectTransform : null;
+
         /// <summary>The step (or card) shown now.</summary>
         public int Step => news != null ? newsIndex : tour.Step;
 
@@ -190,38 +193,34 @@ namespace CityAdvisor.src.UI
             float x = Margin;
             if (!isNews && !isLast)
             {
-                Image skip = ServicePanel.Box(content, x, buttonsTop, SkipWidth, ButtonHeight, Palette.ButtonBackground, Finish);
-                Button(skip, text(TextKeys.WelcomeSkip));
+                _ = ServicePanel.SecondaryButton(content, text(TextKeys.WelcomeSkip), x, buttonsTop, SkipWidth, ButtonHeight, 30, Finish);
                 x += SkipWidth + Gap;
             }
             else if (isNews && card.ButtonKeyFor(Palette.IsDark) != null)
             {
                 WhatsNewAction action = card.Action;
-                Image act = ServicePanel.Box(content, x, buttonsTop, SkipWidth, ButtonHeight, Palette.ButtonBackground, () =>
+                _ = ServicePanel.PrimaryButton(content, text(card.ButtonKeyFor(Palette.IsDark)), x, buttonsTop, SkipWidth, ButtonHeight, 30, () =>
                 {
                     if (onAction != null && onAction(action))
                     {
                         Finish();
                     }
                 });
-                Button(act, text(card.ButtonKeyFor(Palette.IsDark)));
                 x += SkipWidth + Gap;
             }
 
             if (!isFirst)
             {
-                Image back = ServicePanel.Box(content, x, buttonsTop, BackWidth, ButtonHeight, Palette.ButtonBackground, GoBack);
-                Button(back, text(TextKeys.WelcomeBack));
+                _ = ServicePanel.SecondaryButton(content, text(TextKeys.WelcomeBack), x, buttonsTop, BackWidth, ButtonHeight, 30, GoBack);
             }
 
             string nextKey = isLast ? (isNews ? TextKeys.WhatsNewClose : TextKeys.WelcomeDone) : TextKeys.WelcomeNext;
-            Image next = ServicePanel.Box(content, Margin + InnerWidth - NextWidth, buttonsTop, NextWidth, ButtonHeight, Palette.ActiveButton, GoNext);
-            Button(next, text(nextKey), Palette.InkOnActive);
+            _ = ServicePanel.PrimaryButton(content, text(nextKey), Margin + InnerWidth - NextWidth, buttonsTop, NextWidth, ButtonHeight, 30, GoNext);
 
             // Step counter, under the buttons, at the left.
             TMPro.TextMeshProUGUI counter = ServicePanel.Text(content, string.Format(text(TextKeys.WelcomeStep), step + 1, count),
-                Margin, counterTop, 200, (int)CounterHeight, 24, TMPro.TextAlignmentOptions.Right);
-            counter.color = Palette.InkMuted;
+                Margin, counterTop, 200, (int)CounterHeight, 26, TMPro.TextAlignmentOptions.Right);
+            counter.color = Palette.TextInk(Palette.InkMuted);
         }
 
         private void GoNext()
@@ -291,14 +290,6 @@ namespace CityAdvisor.src.UI
 
             window = null;
             onFinished?.Invoke();
-        }
-
-        /// <summary>A centred label on a button, shrunk and cut with an ellipsis so it never leaves the button.</summary>
-        private static void Button(Image bg, string label, Color? color = null)
-        {
-            TMPro.TextMeshProUGUI t = ServicePanel.Text((RectTransform)bg.transform, "<b>" + label + "</b>",
-                8, 0, (int)bg.rectTransform.sizeDelta.x - 16, (int)bg.rectTransform.sizeDelta.y, 30, TMPro.TextAlignmentOptions.Center);
-            t.color = color ?? Palette.Ink;
         }
     }
 }

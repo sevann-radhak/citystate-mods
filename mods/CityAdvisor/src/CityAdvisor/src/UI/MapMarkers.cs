@@ -1,6 +1,7 @@
 using CityAdvisor.src.Core.Analysis;
 using CityAdvisor.src.Core.Domain;
 using CityAdvisor.src.Core.Fleet;
+using CityAdvisor.src.Core.Layout;
 using CityAdvisor.src.Core.Localization;
 using System;
 using System.Collections.Generic;
@@ -30,12 +31,16 @@ namespace CityAdvisor.src.UI
             public TMPro.TextMeshProUGUI Name, ChipText;
             public BuildingSnapshot Building;
             public Color StatusColor;
+            public int LabelRank;   // 1.5.0 P4: 0 critical, 1 warning, 2 watch, 3 the rest (LabelLayout.Rank)
             public bool Pulsing;
             public TMPro.TextMeshProUGUI Level;
             public string TipText;
         }
 
         private readonly List<Marker> pool = new();
+
+        /// <summary>1.5.0 P4: the labels in view this frame, with their rank, depth and rectangle; placed by <see cref="PlaceLabels"/>.</summary>
+        private readonly List<(GameObject Label, int Rank, float Depth, LabelBox Box)> labelCandidates = new();
         private GameObject host;
         private RectTransform canvasRect;
 
@@ -43,6 +48,7 @@ namespace CityAdvisor.src.UI
         // game build tool is open and the rest of the mod is hidden.
         private GameObject planHost;
         private RectTransform planRect;
+        private GameObject cardHost;   // 1.7.0 A6: the home card's own canvas, at the windows' order
         private TMPro.TMP_FontAsset font;
         private Action<int> onClick;
         private Func<Category, Sprite> iconOf;
@@ -173,11 +179,120 @@ namespace CityAdvisor.src.UI
             }
         }
 
+        // ---------- 1.7.0 B6.1: public services in the way of the wider streets ----------
+
+        public const int MaxWayPins = 60;
+
+        private sealed class WayPin
+        {
+            public RectTransform Root;
+            public Image Disc, Icon;
+            public Vector3 At;
+        }
+        private readonly List<WayPin> wayPool = new();
+        private int wayCount;
+        private string wayKey;
+
+        /// <summary>
+        /// An orange ring with the icon of its category on each public service in the way of the focused streets. Category null: a
+        /// service with no category (a park), with the game's own picture. Null or empty clears them.
+        /// </summary>
+        public void SetWayPins(IReadOnlyList<(Vector3 At, Category? Category, int NativeType)> places)
+        {
+            if (host == null)
+            {
+                return;
+            }
+
+            int count = places == null ? 0 : Mathf.Min(places.Count, MaxWayPins);
+            var key = new System.Text.StringBuilder(count + ":");
+            for (int i = 0; i < count; i++)
+            {
+                _ = key.Append('|').Append(Mathf.RoundToInt(places[i].At.x)).Append(',').Append(Mathf.RoundToInt(places[i].At.z))
+                    .Append(',').Append(places[i].Category.HasValue ? (int)places[i].Category.Value : -1).Append(',').Append(places[i].NativeType);
+            }
+            if (key.ToString() == wayKey)
+            {
+                return;
+            }
+
+            wayKey = key.ToString();
+            wayCount = count;
+            for (int i = 0; i < count; i++)
+            {
+                if (i >= wayPool.Count)
+                {
+                    wayPool.Add(NewWayPin());
+                }
+
+                WayPin pin = wayPool[i];
+                pin.At = places[i].At;
+                Category? category = places[i].Category;
+                Sprite glyph = category.HasValue && iconOf != null ? iconOf(category.Value) : null;
+                Sprite native = glyph == null && nativeOf != null ? nativeOf(places[i].NativeType) : null;
+                pin.Disc.color = category.HasValue ? Palette.ForCategory(category.Value) : Palette.Grey;
+                pin.Icon.sprite = glyph != null ? glyph : native != null ? native : UiSprites.Disc;
+                pin.Icon.color = native != null ? Color.white : Palette.Dark;
+            }
+            for (int i = count; i < wayPool.Count; i++)
+            {
+                wayPool[i].Root.gameObject.SetActive(false);
+            }
+        }
+
+        private WayPin NewWayPin()
+        {
+            GameObject go = new("CA Way Pin", typeof(RectTransform));
+            go.transform.SetParent(canvasRect, false);   // Not first: over the rings of the streets
+            var pin = new WayPin { Root = (RectTransform)go.transform };
+            Center(pin.Root, 0f, 0f, 116f, 116f);
+            _ = Img(pin.Root, UiSprites.Disc, Palette.DarkOutline, 112f, 112f);
+            _ = Img(pin.Root, UiSprites.Disc, Palette.ChipWarning, 104f, 104f);   // The orange ring: a disc under the badge
+            pin.Disc = Img(pin.Root, UiSprites.Disc, Color.white, 80f, 80f);
+            pin.Icon = Img(pin.Root, UiSprites.Disc, Palette.Dark, IconSize, IconSize);
+            go.SetActive(false);
+            return pin;
+        }
+
+        private void ProjectWayPins(Camera cam, Rect rect, Rect? under)
+        {
+            for (int i = 0; i < wayCount; i++)
+            {
+                WayPin pin = wayPool[i];
+                Vector3 screen = cam.WorldToScreenPoint(pin.At);
+                Vector2 local = default;
+                bool visible = screen.z > 0f && ToCanvas(screen, out local) && InsideCanvas(local, rect)
+                    && !(under.HasValue && Covered(local, under.Value));
+                if (pin.Root.gameObject.activeSelf != visible)
+                {
+                    pin.Root.gameObject.SetActive(visible);
+                }
+                if (visible)
+                {
+                    pin.Root.anchoredPosition = local;
+                    float scale = Mathf.Lerp(1f, 0.7f, Mathf.InverseLerp(300f, 3000f, screen.z));
+                    pin.Root.localScale = new Vector3(scale, scale, 1f);
+                }
+            }
+        }
+
         /// <summary>Tooltip text of a marker (hover). Null = no tooltip.</summary>
         public Func<BuildingReport, string> TooltipOf { get; set; }
 
         /// <summary>The overlay canvas: the vehicle markers share it, under the building markers.</summary>
         internal RectTransform CanvasRect => canvasRect;
+
+        /// <summary>1.7.0 A6: the canvas of the home card. Same scale as the map, at the windows' order.</summary>
+        internal RectTransform CardRect => cardHost != null ? (RectTransform)cardHost.transform : null;
+
+        /// <summary>1.7.0 A6: a rectangle in screen pixels (origin at the bottom left) as a rectangle of the map canvas.</summary>
+        internal Rect ScreenToCanvas(Rect screen)
+        {
+            Rect c = canvasRect.rect;
+            float sx = c.width / Screen.width;
+            float sy = c.height / Screen.height;
+            return Rect.MinMaxRect(c.xMin + (screen.xMin * sx), c.yMin + (screen.yMin * sy), c.xMin + (screen.xMax * sx), c.yMin + (screen.yMax * sy));
+        }
 
         /// <summary>The font of the marker texts: the vehicle card uses it too.</summary>
         internal TMPro.TMP_FontAsset Font => font;
@@ -201,6 +316,7 @@ namespace CityAdvisor.src.UI
             canvasRect = (RectTransform)host.transform;
             planHost = NewCanvas("City Advisor Plan Pin", false);
             planRect = (RectTransform)planHost.transform;
+            cardHost = NewCanvas("City Advisor Card", true, atWindows: true);   // 1.7.0 A6; S1: a raycaster, so the card's buttons answer
             ApplyHidden();   // Made while the loading screen or the tour is up: starts hidden
             font = SGModUIResources._?.label.font;
             CreateSuggestion();
@@ -209,16 +325,39 @@ namespace CityAdvisor.src.UI
             CreateFocusLabel();
         }
 
-        private static GameObject NewCanvas(string name, bool raycaster)
+        /// <summary>1.7.0 A4: the canvas of the mod's windows (the game's "UI" canvas that holds them), or null.</summary>
+        private static Canvas WindowCanvas()
+        {
+            Transform parent = SGModUIResources._?.parent;
+            return parent != null ? parent.GetComponentInParent<Canvas>() : null;
+        }
+
+        /// <summary>
+        /// 1.7.0 A4 step 2: the map goes under the alerts and the windows (LayerOrder.MapOf). A canvas made with atWindows is placed at
+        /// the windows' own layer and order (the home card, A6).
+        /// </summary>
+        private static GameObject NewCanvas(string name, bool raycaster, bool atWindows = false)
         {
             GameObject go = raycaster
                 ? new GameObject(name, typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster))
                 : new GameObject(name, typeof(Canvas), typeof(CanvasScaler));
             Canvas canvas = go.GetComponent<Canvas>();
             canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-            // Same layer as the game's own building icons: every window of the game and of the mod draws above them.
             Canvas alert = MainInterface._?.alertCanvas;
-            if (alert != null)
+            Canvas windows = WindowCanvas();
+            if (atWindows && windows != null)
+            {
+                canvas.sortingLayerID = windows.sortingLayerID;
+                canvas.sortingOrder = windows.sortingOrder;
+            }
+            else if (windows != null)
+            {
+                (int layer, int order) = LayerOrder.MapOf(alert != null ? alert.sortingLayerID : windows.sortingLayerID,
+                    alert != null ? alert.sortingOrder : int.MaxValue, windows.sortingLayerID, windows.sortingOrder);
+                canvas.sortingLayerID = layer;
+                canvas.sortingOrder = order;
+            }
+            else if (alert != null)
             {
                 canvas.sortingLayerID = alert.sortingLayerID;
                 canvas.sortingOrder = alert.sortingOrder;
@@ -429,6 +568,7 @@ namespace CityAdvisor.src.UI
         {
             SetFocus(null, null);
             ClearStopPins();
+            SetWayPins(null);   // 1.7.0 B6.1
         }
 
         /// <summary>Number of focused homes now.</summary>
@@ -510,8 +650,14 @@ namespace CityAdvisor.src.UI
                 UnityEngine.Object.Destroy(planHost);
             }
 
+            if (cardHost != null)
+            {
+                UnityEngine.Object.Destroy(cardHost);
+            }
+
             host = null;
             planHost = null;
+            cardHost = null;
             requestedHidden = false;
             requestedPlanHidden = false;
             pool.Clear();
@@ -522,6 +668,9 @@ namespace CityAdvisor.src.UI
             stopPool.Clear();
             stopCount = 0;
             stopKey = null;
+            wayPool.Clear();
+            wayCount = 0;
+            wayKey = null;
         }
 
         /// <summary>
@@ -610,6 +759,11 @@ namespace CityAdvisor.src.UI
             {
                 planHost.SetActive(pinOn);
             }
+            // S4: the home card goes with the markers: a hidden map must not leave it on the screen.
+            if (cardHost != null && cardHost.activeSelf != markersOn)
+            {
+                cardHost.SetActive(markersOn);
+            }
         }
 
         private readonly Vector3[] panelCorners = new Vector3[4];   // Reused by every frame (P-03)
@@ -656,6 +810,7 @@ namespace CityAdvisor.src.UI
             // U-03: the canvases follow the game's UI scale (its scaler changes with the player's UI scale setting).
             GameCanvas.Follow(host.GetComponent<CanvasScaler>());
             GameCanvas.Follow(planHost != null ? planHost.GetComponent<CanvasScaler>() : null);
+            GameCanvas.Follow(cardHost != null ? cardHost.GetComponent<CanvasScaler>() : null);   // S3: the home card follows the UI scale too
             bool hostOn = host.activeInHierarchy;
             Rect rect = canvasRect.rect;
             Rect? under = hostOn ? PanelArea(panel) : null;
@@ -664,6 +819,7 @@ namespace CityAdvisor.src.UI
             {
                 ProjectFocus(cam, rect, under, phase);
                 ProjectStopPins(cam, rect, under);
+                ProjectWayPins(cam, rect, under);   // 1.7.0 B6.1
             }
 
             if (suggestOn && planHost != null && planHost.activeInHierarchy)
@@ -695,6 +851,7 @@ namespace CityAdvisor.src.UI
             bool mouseIn = ToCanvas(Input.mousePosition, out Vector2 mouse);
             Marker over = null;
             float overDistance = float.MaxValue;
+            labelCandidates.Clear();
             for (int i = 0; i < activeCount; i++)
             {
                 Marker m = pool[i];
@@ -741,10 +898,18 @@ namespace CityAdvisor.src.UI
                     }
                 }
 
-                bool labels = showLabels && screen.z < LabelMaxDistance;
-                if (m.Label.activeSelf != labels)
+                // 1.5.0 P4: the label is a candidate for a place (PlaceLabels decides); a label out of range or with the labels off is hidden.
+                if (showLabels && screen.z < LabelMaxDistance)
                 {
-                    m.Label.SetActive(labels);
+                    RectTransform labelRect = (RectTransform)m.Label.transform;
+                    Vector2 centre = local + (labelRect.anchoredPosition * scale);
+                    Vector2 size = labelRect.sizeDelta * scale;
+                    labelCandidates.Add((m.Label, m.LabelRank, screen.z,
+                        new LabelBox(centre.x - (size.x / 2f), centre.y - (size.y / 2f), size.x, size.y)));
+                }
+                else if (m.Label.activeSelf)
+                {
+                    m.Label.SetActive(false);
                 }
 
                 if (m.Pulsing)
@@ -754,7 +919,31 @@ namespace CityAdvisor.src.UI
                     m.Pulse.color = new Color(c.r, c.g, c.b, 1f - phase);
                 }
             }
+            PlaceLabels();
             UpdateBuildingTip(over, rect);
+        }
+
+        /// <summary>
+        /// 1.5.0 P4: the labels by priority (critical, warning, watch, the rest; then the nearest to the camera). A label whose
+        /// rectangle overlaps one already shown is hidden. The icons always stay (<see cref="LabelLayout"/>).
+        /// </summary>
+        private void PlaceLabels()
+        {
+            var items = new List<(int Rank, float Depth, LabelBox Box)>(labelCandidates.Count);
+            foreach (var candidate in labelCandidates)
+            {
+                items.Add((candidate.Rank, candidate.Depth, candidate.Box));
+            }
+
+            bool[] shown = LabelLayout.Place(items);
+            for (int i = 0; i < labelCandidates.Count; i++)
+            {
+                GameObject label = labelCandidates[i].Label;
+                if (label.activeSelf != shown[i])
+                {
+                    label.SetActive(shown[i]);
+                }
+            }
         }
 
         private void CreateSuggestion()
@@ -787,7 +976,9 @@ namespace CityAdvisor.src.UI
             BuildingSnapshot b = report.Snapshot;
             m.Building = b;
             m.StatusColor = StatusColorOf(report, FleetLevel);
+            m.LabelRank = LabelLayout.Rank(report.Diagnosis.Severity);
             m.Ring.color = m.StatusColor;
+
             // The game's own picture of the building when it has one (white, as drawn); else the category glyph (dark).
             // The game's category icon first (cross, cap, shield...). The building's own picture only when there is none.
             Sprite category = iconOf != null ? iconOf(b.Category) : null;

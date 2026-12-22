@@ -63,7 +63,7 @@ namespace CityAdvisor.src.Core.Localization
             return trend.IsRising && trend.MonthsToFull.HasValue
                 ? trend.MonthsToFull.Value == 0
                     ? text.Get(TextKeys.TrendRisingNow, percent)
-                    : text.Get(TextKeys.TrendRising, percent, trend.MonthsToFull.Value)
+                    : text.Get(MonthKeys.Of(TextKeys.TrendRising, trend.MonthsToFull.Value), percent, trend.MonthsToFull.Value)
                 : text.Get(TextKeys.TrendFalling, percent);
         }
 
@@ -73,9 +73,10 @@ namespace CityAdvisor.src.Core.Localization
             return text.Get(TextKeys.CostValue, monthly, perUser);
         }
 
-        public string Expensive()
+        /// <summary>The "expensive for its use" note. The money texts of 10 points less budget and of closing; null: without numbers.</summary>
+        public string Expensive(string tenPoints = null, string closing = null)
         {
-            return text.Get(TextKeys.InsightExpensive);
+            return tenPoints == null ? text.Get(TextKeys.InsightExpensive) : text.Get(TextKeys.InsightExpensiveSave, tenPoints, closing);
         }
 
         /// <summary>Workers and jobs of the header. Vacant jobs and extra workers appear only when there are some.</summary>
@@ -104,7 +105,7 @@ namespace CityAdvisor.src.Core.Localization
             return summary.FullNow > 0
                 ? text.Get(TextKeys.CardFullNow, summary.FullNow)
                 : summary.SoonestFullMonths.HasValue
-                    ? text.Get(TextKeys.CardFullIn, summary.SoonestFullMonths.Value)
+                    ? text.Get(MonthKeys.Of(TextKeys.CardFullIn, summary.SoonestFullMonths.Value), summary.SoonestFullMonths.Value)
                     : string.Empty;
         }
 

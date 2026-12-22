@@ -2,6 +2,7 @@ using CityAdvisor.src.Core.Outcomes;
 using CityAdvisor.src.Core.Robustness;
 using CityAdvisor.src.Game.Fleet;
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 
@@ -16,9 +17,15 @@ namespace CityAdvisor.src.Game
     {
         private const BindingFlags AnyField = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static;
 
-        /// <summary>The state of Alerts, Fleet and Menus. The other parts start on; the scans can turn them off.</summary>
-        public static ContractState Check(Action<string> log)
+        private static bool withNames;
+        private static string detail;   // What the check that runs now found missing
+
+        /// <summary>The state of Alerts, Fleet, Menus, Wealth and Classes. The other parts start on; the scans can turn them off.</summary>
+        /// <param name="log">One line for each check that fails.</param>
+        /// <param name="names">Diagnostics on: the line also names the missing members, or the error.</param>
+        public static ContractState Check(Action<string> log, bool names)
         {
+            withNames = names;
             bool alerts = Run("game alerts", log, AlertsMatch);
             bool fleet = Run("service vehicle fields", log, FleetStaffReader.AllFieldsPresent);
             bool menus = Run("data menu field", log, () => typeof(DataUI).GetField("dataPanelOpened", AnyField) != null);
@@ -26,7 +33,22 @@ namespace CityAdvisor.src.Game
             // Loc.modTexts has a fallback (the files of the mod): only a log line.
             _ = Run("Loc.modTexts", log, () => typeof(Loc).GetField("modTexts", AnyField) != null);
 
-            return new ContractState { Alerts = alerts, Fleet = fleet, Menus = menus };
+            bool wealth = Run("wealth fields", log, () => Has(GameMembers.Wealth)
+                && typeof(LotData).GetField("health", AnyField).FieldType == typeof(byte));
+            bool classes = Run("class demand fields", log, () => Has(GameMembers.Classes));
+            bool lotCheck = Run("lot check members", log, () => Has(GameMembers.LotCheck));
+            bool widening = Run("widening members", log, () => Has(GameMembers.Widening));   // 1.7.0 B5.7
+            bool growth = Run("growth members", log, () => Has(GameMembers.Growth));          // 1.7.0 C6
+
+            return new ContractState { Alerts = alerts, Fleet = fleet, Menus = menus, Wealth = wealth, Classes = classes, LotCheck = lotCheck, Widening = widening, Growth = growth };
+        }
+
+        /// <summary>True when the game has every member of the list; otherwise their names are kept for the log line.</summary>
+        private static bool Has(IReadOnlyList<GameMember> members)
+        {
+            IReadOnlyList<string> missing = GameMembers.Missing(members, name => typeof(Economy).Assembly.GetType(name));
+            detail = string.Join(", ", missing);
+            return missing.Count == 0;
         }
 
         /// <summary>The pulse reads the snapshot of the stats by position (69 values or more). Tested at the first scan that has it.</summary>
@@ -60,18 +82,20 @@ namespace CityAdvisor.src.Game
         private static bool Run(string name, Action<string> log, Func<bool> test)
         {
             bool ok;
+            detail = null;
             try
             {
                 ok = test();
             }
-            catch (Exception)
+            catch (Exception e)
             {
                 ok = false;
+                detail = e.GetType().Name + ": " + e.Message;
             }
 
             if (!ok)
             {
-                log?.Invoke("Game check failed: " + name);
+                log?.Invoke("Game check failed: " + name + (withNames && !string.IsNullOrEmpty(detail) ? ": " + detail : string.Empty));
             }
             return ok;
         }

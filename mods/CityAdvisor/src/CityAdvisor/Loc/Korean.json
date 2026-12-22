@@ -93,8 +93,48 @@
       "text": "지도에 이 집들만 표시합니다: 빨강 위험, 주황 경고, 노랑 주시. 다시 누르거나 {0}을(를) 누르거나 지도 막대의 X를 누르면 전체를 봅니다."
     },
     {
+      "key": "cityadvisor.action.showBuildings",
+      "text": "건물 보기 ({0})"
+    },
+    {
+      "key": "cityadvisor.action.goBuilding",
+      "text": "건물로 이동"
+    },
+    {
+      "key": "cityadvisor.action.showPlacesTooltip",
+      "text": "지도에 이 장소들만 표시합니다: 빨강 위험, 주황 경고, 노랑 주시. 다시 누르거나 {0} 또는 지도 막대의 X를 누르면 모두 보입니다."
+    },
+    {
       "key": "cityadvisor.map.affectedHome",
       "text": "영향받는 주택"
+    },
+    {
+      "key": "cityadvisor.map.affectedBuilding",
+      "text": "영향받은 건물"
+    },
+    {
+      "key": "cityadvisor.map.affectedShop",
+      "text": "영향받은 상점"
+    },
+    {
+      "key": "cityadvisor.map.affectedOffice",
+      "text": "영향받은 사무실"
+    },
+    {
+      "key": "cityadvisor.map.affectedIndustry",
+      "text": "영향받은 산업 시설"
+    },
+    {
+      "key": "cityadvisor.map.affectedStreet",
+      "text": "영향받은 도로"
+    },
+    {
+      "key": "cityadvisor.map.affectedStop",
+      "text": "영향받은 정류장"
+    },
+    {
+      "key": "cityadvisor.map.affectedJunction",
+      "text": "영향받은 교차로"
     },
     {
       "key": "cityadvisor.card.none",
@@ -377,6 +417,14 @@
       "text": "건물의 검사 창에서 예산을 올리세요."
     },
     {
+      "key": "cityadvisor.fix.lowBuildingBudgetCost",
+      "text": "건물의 검사 창에서 예산을 {0}%에서 100%로 올리세요. 비용이 월 약 {1} 늘어납니다. 서비스 품질도 같은 비율로 올라갑니다."
+    },
+    {
+      "key": "cityadvisor.fix.lowBuildingBudgetGroup",
+      "text": "각 건물({0})의 검사 창에서 예산을 100%로 올리세요. 비용이 모두 합쳐 월 약 {1} 늘어납니다. 서비스 품질도 같은 비율로 올라갑니다."
+    },
+    {
       "key": "cityadvisor.cause.lowBuildingBudget",
       "text": "건물 예산 {0}% (도시 재원 {1}%). 비용과 서비스 품질이 예산에 따라 떨어집니다."
     },
@@ -553,12 +601,20 @@
       "text": "{0}%/월 · 약 {1}개월 후 가득 참"
     },
     {
+      "key": "cityadvisor.trend.rising.one",
+      "text": "{0}%/월 · 약 {1}개월 후 가득 참"
+    },
+    {
       "key": "cityadvisor.trend.risingNow",
       "text": "{0}%/월 · 지금 가득 참"
     },
     {
       "key": "cityadvisor.insight.expensive",
       "text": "이용률에 비해 비쌉니다. 예산을 낮추거나 폐쇄하세요."
+    },
+    {
+      "key": "cityadvisor.insight.expensiveSave",
+      "text": "이용률에 비해 비쌉니다. 예산을 10포인트 낮추면 월 {0}, 폐쇄하면 월 {1}이(가) 절약됩니다."
     },
     {
       "key": "cityadvisor.cost.label",
@@ -570,6 +626,10 @@
     },
     {
       "key": "cityadvisor.card.fullIn",
+      "text": "약 {0}개월 후 첫 만원"
+    },
+    {
+      "key": "cityadvisor.card.fullIn.one",
       "text": "약 {0}개월 후 첫 만원"
     },
     {
@@ -633,6 +693,10 @@
       "text": "이 속도면 약 {0}개월 후 가득 찹니다."
     },
     {
+      "key": "cityadvisor.cause.fillingSoon.one",
+      "text": "이 속도면 약 {0}개월 후 가득 찹니다."
+    },
+    {
       "key": "cityadvisor.fix.fillingSoon",
       "text": "지금 확장을 계획하세요: 가득 차기 전에 인스펙터에서 확장을 쓰세요."
     },
@@ -667,6 +731,34 @@
     {
       "key": "cityadvisor.config.tooltip",
       "text": "옵션"
+    },
+    {
+      "key": "cityadvisor.config.ruleMods",
+      "text": "City Advisor가 쓰는 규칙을 바꾸는 모드: {0}"
+    },
+    {
+      "key": "cityadvisor.config.ruleMods.tooltip",
+      "text": "이 모드의 조언과 수치는 게임과 다를 수 있습니다. City Advisor는 자체 공식을 검사하고 맞지 않는 내용은 숨깁니다."
+    },
+    {
+      "key": "cityadvisor.config.keys",
+      "text": "패널: {0}. 지도: {1}. 설정 > 입력에서 바꿀 수 있습니다."
+    },
+    {
+      "key": "cityadvisor.config.keyClash",
+      "text": "{0}은(는) {1}에서도 사용합니다. 한 번 누르면 둘 다 실행됩니다. 설정 > 입력에서 하나를 바꾸세요."
+    },
+    {
+      "key": "cityadvisor.otherMods.title",
+      "text": "다른 모드의 건물 ({0})"
+    },
+    {
+      "key": "cityadvisor.otherMods.note",
+      "text": "City Advisor는 이들의 규칙을 알지 못하므로 조언을 하지 않습니다."
+    },
+    {
+      "key": "cityadvisor.otherMods.row",
+      "text": "{0} · 근로자: {1} · 비용: 월 {2}"
     },
     {
       "key": "cityadvisor.rings.strength",
@@ -710,7 +802,7 @@
     },
     {
       "key": "cityadvisor.plan.title",
-      "text": "제안: 핀 위치의 {0}"
+      "text": "제안: 핀 근처 빈 땅에 {0}"
     },
     {
       "key": "cityadvisor.plan.why",
@@ -789,6 +881,10 @@
       "text": "예산을 낮추거나 당분간 더 짓지 마세요: {0}."
     },
     {
+      "key": "cityadvisor.advice.oversupply.fixSave",
+      "text": "예산을 10포인트 낮추세요. 월 약 {4}이(가) 절약되고 서비스 품질도 같은 비율로 떨어집니다. 당분간 더 짓지 마세요: {0}."
+    },
+    {
       "key": "cityadvisor.advice.notNeeded.title",
       "text": "{0}: 아직 필요 없음"
     },
@@ -858,7 +954,7 @@
     },
     {
       "key": "cityadvisor.panel.staff",
-      "text": "근로자: {0} · 일자리: {1}"
+      "text": "서비스 근로자: {0} · 일자리: {1}"
     },
     {
       "key": "cityadvisor.detail.workersVacant",
@@ -866,7 +962,7 @@
     },
     {
       "key": "cityadvisor.panel.staffTooltip",
-      "text": "<b>근로자와 일자리</b>\n<b>부족:</b> 빈 일자리입니다. 건물이 더 적은 사람을 돌봅니다. 근처에 주택을 지으세요.\n<b>초과:</b> 정상입니다. 근로자는 가구 단위로 오기 때문에 더 많이 들어올 수 있습니다. 더 많은 사람을 돌보지만 임금도 듭니다.\n한 건물의 초과 근로자는 다른 건물의 일자리를 채우지 않습니다.\n전력, 수도, 폐기물에서는 초과 근로자가 있어도 달라지지 않습니다."
+      "text": "<b>근로자와 일자리</b>\n이 보기의 서비스 건물만 셉니다. 기업과 실업은 포함하지 않습니다.\n<b>부족:</b> 빈 일자리입니다. 건물이 더 적은 사람을 돌봅니다. 근처에 주택을 지으세요.\n<b>초과:</b> 정상입니다. 근로자는 가구 단위로 오기 때문에 더 많이 들어올 수 있습니다. 더 많은 사람을 돌보지만 임금도 듭니다.\n한 건물의 초과 근로자는 다른 건물의 일자리를 채우지 않습니다.\n전력, 수도, 폐기물에서는 초과 근로자가 있어도 달라지지 않습니다."
     },
     {
       "key": "cityadvisor.card.fullNow",
@@ -894,7 +990,7 @@
     },
     {
       "key": "cityadvisor.card.buses",
-      "text": "버스 {1}대 중 {0}대 운행 중"
+      "text": "버스 {0}/{1}대 운행"
     },
     {
       "key": "cityadvisor.panel.buses",
@@ -1050,11 +1146,23 @@
     },
     {
       "key": "cityadvisor.transit.noRiders.cause",
-      "text": "노선 {0}을 아무도 타지 않습니다 (정류장 {1})."
+      "text": "{2}개월 동안 {0}번 노선(정류장 {1}개)을 탄 사람이 없습니다."
     },
     {
       "key": "cityadvisor.transit.noRiders.fix",
-      "text": "정류장을 집과 일터 가까이 옮기거나 노선을 없애세요."
+      "text": "주민은 이사하거나 직장을 바꿀 때만 버스를 선택하므로 새 노선은 천천히 찹니다. 계속 비어 있으면 정류장을 주거지와 일자리 가까이 옮기거나 노선을 삭제하세요."
+    },
+    {
+      "key": "cityadvisor.transit.noRiders.readyCause",
+      "text": "{2}개월 동안 {0}번 노선(정류장 {1}개)을 탄 사람이 없습니다. 근로자 {3}명이 한 정류장 근처에 살고 다른 정류장 근처에서 일합니다."
+    },
+    {
+      "key": "cityadvisor.transit.noRiders.noneCause",
+      "text": "{0}번 노선의 한 정류장 근처에 살면서 다른 정류장 근처에서 일하는 근로자가 없어 아무도 탈 수 없습니다."
+    },
+    {
+      "key": "cityadvisor.transit.noRiders.noneFix",
+      "text": "승객에게는 같은 노선에서 집 400m 이내의 정류장과 직장 400m 이내의 다른 정류장이 필요합니다. 같은 사람들의 집 근처와 직장 근처에 정류장을 두거나, 노선을 그들의 일자리 지역까지 연장하세요."
     },
     {
       "key": "cityadvisor.busadvice.jam.title",
@@ -1097,6 +1205,10 @@
       "text": "승객에게는 집과 직장 모두에 정류장이 필요합니다."
     },
     {
+      "key": "cityadvisor.busadvice.depotFirst",
+      "text": "먼저 버스 차고지를 지으세요. 차고지가 없으면 버스가 다니지 않습니다."
+    },
+    {
       "key": "cityadvisor.busadvice.slow.title",
       "text": "{0}번 노선이 느림"
     },
@@ -1110,7 +1222,143 @@
     },
     {
       "key": "cityadvisor.busadvice.slow.fix",
-      "text": "노선을 원활한 도로나 버스 전용 차로가 있는 도로로 옮기세요. 노선이 빠를수록 대기가 줄어듭니다."
+      "text": "회랑의 도로에 버스 전용차로를 놓거나, 노선을 원활한 도로로 옮기세요."
+    },
+    {
+      "key": "cityadvisor.busadvice.corridor.title",
+      "text": "버스 전용차로 회랑 (도로: {0})"
+    },
+    {
+      "key": "cityadvisor.busadvice.corridor.cause",
+      "text": "이 도로 {0}곳에 버스 전용차로를 놓으면({1} m, 그중 {2}곳은 여러 노선이 함께 사용) 각 노선이 다음 수준으로 올라갑니다:\n{3}"
+    },
+    {
+      "key": "cityadvisor.busadvice.corridor.item",
+      "text": "노선 {0}: {1}%에서 {2}%로"
+    },
+    {
+      "key": "cityadvisor.busadvice.widen.services",
+      "text": "도로가 넓어지면 철거되는 공공 시설: {0}."
+    },
+    {
+      "key": "cityadvisor.busadvice.widen.more",
+      "text": "{0} 외 {1}곳"
+    },
+    {
+      "key": "cityadvisor.busadvice.widen.others",
+      "text": "도로가 넓어지면 철거되는 주택이나 상업 건물: {0}곳."
+    },
+    {
+      "key": "cityadvisor.busadvice.widen.none",
+      "text": "도로를 넓히는 데 걸리는 건물이 없습니다."
+    },
+    {
+      "key": "cityadvisor.busadvice.widen.sameWidth",
+      "text": "이 도로들은 넓어지지 않습니다. 걸리는 건물이 없습니다."
+    },
+    {
+      "key": "cityadvisor.busadvice.widen.unknown",
+      "text": "확인할 수 없었던 도로: {0}곳."
+    },
+    {
+      "key": "cityadvisor.busadvice.widen.tip",
+      "text": "먼저 시설을 옮기거나 다른 도로부터 시작하세요."
+    },
+    {
+      "key": "cityadvisor.busadvice.corridor.note",
+      "text": "버스 전용차로에서는 버스가 교통 체증에 갇히지 않습니다. 버스 전용차로가 있는 도로는 더 넓어서, 길가 건물을 철거해야 할 수도 있습니다."
+    },
+    {
+      "key": "cityadvisor.busadvice.corridor.noteShort",
+      "text": "버스 전용차로에서는 버스가 교통 체증에 갇히지 않습니다."
+    },
+    {
+      "key": "cityadvisor.busadvice.corridor.fix",
+      "text": "이 도로들을 버스 전용 차로가 있는 도로로 다시 지으세요 (도로 표시). 여러 노선이 함께 쓰는 도로부터 시작하세요."
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.title",
+      "text": "{0}번 노선은 버스 전용차로를 쓸 수 없습니다"
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.causeExit",
+      "text": "버스 전용차로가 있는 {1}m 구간에서 {0}번 노선은 일반 차로로 달리며 운행 한 번에 {2}초를 잃습니다.\n표시된 교차로에서 버스 전용차로가 노선의 다음 도로와 연결되지 않습니다."
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.causeEntry",
+      "text": "버스 전용차로가 있는 {1}m 구간에서 {0}번 노선은 일반 차로로 달리며 운행 한 번에 {2}초를 잃습니다.\n표시된 교차로에서 노선이 버스 전용차로로 들어갈 수 없습니다."
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.causeOldRoute",
+      "text": "버스 전용차로는 연결되어 있지만 {0}번 노선은 여전히 예전 경로를 따릅니다. 운행 한 번에 {2}초를 잃습니다."
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.fixExit",
+      "text": "1. \"{3}\"를 열고 표시된 교차로를 클릭하세요.\n2. 버스 전용차로를 클릭한 다음 주황색 도로의 차로를 클릭하세요.\n3. {0}번 노선의 정류장 하나를 조금 끌어 옮기세요. 게임이 경로를 무료로 다시 그립니다."
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.fixEntry",
+      "text": "1. \"{3}\"를 열고 표시된 교차로를 클릭하세요.\n2. 버스가 들어오는 차로를 클릭한 다음 버스 전용차로를 클릭하세요.\n3. {0}번 노선의 정류장 하나를 조금 끌어 옮기세요. 게임이 경로를 무료로 다시 그립니다."
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.fixOldRoute",
+      "text": "{0}번 노선의 정류장 하나를 조금 끌어 옮기세요. 게임이 경로를 무료로 다시 그립니다."
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.note",
+      "text": "나중에 이 도로 중 하나를 바꾸면 게임이 연결을 삭제합니다."
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.more",
+      "text": "이 문제가 있는 다른 교차로: {4}."
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.done",
+      "text": "완료: {0}번 노선이 이제 버스 전용차로를 씁니다."
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.leftTurn",
+      "text": "{0}번 노선은 이 도로 다음에 좌회전합니다. 게임은 그 회전에 버스 전용차로를 연결하지 않습니다.\n먼저 버스 전용차로를 만드세요. 그다음 \"{3}\"로 차로를 연결하세요."
+    },
+    {
+      "key": "cityadvisor.busadvice.frozen.title",
+      "text": "노선 {0}: 버스 차선의 이전 교통량"
+    },
+    {
+      "key": "cityadvisor.busadvice.frozen.cause",
+      "text": "노선 {0}은(는) 표시된 도로의 버스 차선을 이미 사용합니다.\n게임은 변경 전 교통량을 아직 계산합니다: 운행당 {1}초."
+    },
+    {
+      "key": "cityadvisor.busadvice.frozen.note",
+      "text": "게임 표시: {3}%. 이전 교통량을 뺀 값: {2}%."
+    },
+    {
+      "key": "cityadvisor.busadvice.frozen.fix",
+      "text": "도시를 저장한 뒤 다시 불러오세요. 그러면 게임이 모든 도로의 교통량을 다시 측정합니다."
+    },
+    {
+      "key": "cityadvisor.busadvice.slow.lossNoteNoLane",
+      "text": "버스 차선이 없는 가장 느린 도로({3}m, 자동차 차선 {4}개)가 노선 시간의 {5}%를 차지합니다.\n표시된 도로 합계: {6}%. 현재 버스 차선: {8}m 중 {7}m."
+    },
+    {
+      "key": "cityadvisor.busadvice.slow.fixHasLane",
+      "text": "표시된 도로에는 이미 버스 차선이 있습니다. 교통이 원활한 도로로 노선을 옮기세요."
+    },
+    {
+      "key": "cityadvisor.busadvice.detour.title",
+      "text": "노선 {0}: 정류장 {1}과 정류장 {2} 사이 우회"
+    },
+    {
+      "key": "cityadvisor.busadvice.detour.cause",
+      "text": "초록색으로 표시된 길이 {3}m 도로에 정류장을 추가하면 노선이 이 길로 가서 운행당 약 {4}초를 줄일 수 있습니다 ({5}%). 막히는 구간은 빨간색으로 표시됩니다."
+    },
+    {
+      "key": "cityadvisor.busadvice.detour.note",
+      "text": "게임의 버스는 두 정류장 사이에서 가장 빠른 길이 아니라 가장 짧은 길을 고릅니다. 새 정류장은 이 선택을 바꿉니다. 절약 시간은 현재 교통량에 따른 추정치입니다."
+    },
+    {
+      "key": "cityadvisor.busadvice.detour.fix",
+      "text": "초록색 도로에 정류장을 추가하거나 이 노선의 정류장을 그곳으로 옮기세요 (우회 표시). 며칠 뒤 노선을 다시 확인하세요."
     },
     {
       "key": "cityadvisor.busadvice.coverage.title",
@@ -1158,7 +1406,7 @@
     },
     {
       "key": "cityadvisor.busadvice.far.cause",
-      "text": "{1}개 구간이 {2} m보다 깁니다. 가장 나쁜 구간 근처: 주민 {3}명과 일자리 {4}개. 게임은 {5} m 이내의 정류장을 찾기 때문에 탈 수 없습니다."
+      "text": "{1}개 구간이 {2}m보다 깁니다. 가장 나쁜 구간 근처의 주민 {3}명과 일자리 {4}개는 {5}m 안에 정류장이 없어 탈 수 없습니다."
     },
     {
       "key": "cityadvisor.busadvice.far.fix",
@@ -1215,6 +1463,14 @@
     {
       "key": "cityadvisor.problems.watch",
       "text": "주의 관찰"
+    },
+    {
+      "key": "cityadvisor.problems.reading",
+      "text": "도시를 읽는 중입니다. 게임은 일시 정지되어 있지 않을 때 데이터를 계산합니다."
+    },
+    {
+      "key": "cityadvisor.problems.traffic",
+      "text": "게임이 아직 교통량을 측정하고 있습니다. 버스 노선에 대한 조언은 나중에 나옵니다. 일시 정지 중에는 게임이 교통량을 측정하지 않습니다."
     },
     {
       "key": "cityadvisor.card.homesAtRisk",
@@ -1295,6 +1551,14 @@
     {
       "key": "cityadvisor.health.fix.weakHospital",
       "text": "병원을 개선하세요: 직원, 예산 또는 자리. 가득 찬 병원은 진료가 줄어듭니다."
+    },
+    {
+      "key": "cityadvisor.health.fix.weakHospitalFund",
+      "text": "병원의 지원금과 예산을 100%로 올리세요. 비용이 월 약 {5} 늘고 이 주택들의 건강이 최대 +{6}점 오릅니다. 병원이 가득 찼다면 직원이나 자리를 늘리세요."
+    },
+    {
+      "key": "cityadvisor.health.fix.weakHospitalFund.one",
+      "text": "병원의 지원금과 예산을 100%로 올리세요. 비용이 월 약 {5} 늘고 이 주택들의 건강이 최대 +{6}점 오릅니다. 병원이 가득 찼다면 직원이나 자리를 늘리세요."
     },
     {
       "key": "cityadvisor.health.fix.longTrip",
@@ -1438,7 +1702,7 @@
     },
     {
       "key": "cityadvisor.layer.fleetAllView",
-      "text": "전체 보기"
+      "text": "전체"
     },
     {
       "key": "cityadvisor.fleet.bus",
@@ -1546,7 +1810,7 @@
     },
     {
       "key": "cityadvisor.advice.note.networkNeed",
-      "text": "용량을 약 {0}만큼 더 지으세요: 지금 도시가 쓰는 양보다 15% 많게."
+      "text": "네트워크에는 약 {0}%의 용량 추가가 필요합니다. 현재 도시가 사용하는 양보다 15% 많습니다."
     },
     {
       "key": "cityadvisor.advice.networksFirst.title",
@@ -1686,7 +1950,7 @@
     },
     {
       "key": "cityadvisor.panel.icons",
-      "text": "표시/숨기기 ({0})"
+      "text": "아이콘 ({0})"
     },
     {
       "key": "cityadvisor.panel.iconsTooltip",
@@ -1738,7 +2002,7 @@
     },
     {
       "key": "cityadvisor.welcome.s1.body",
-      "text": "도시를 읽고 무엇을 먼저 고칠지 원인, 해결책, 비용과 함께 알려 줍니다. 도시를 절대 바꾸지 않습니다."
+      "text": "무엇을 먼저 고칠지 원인, 해결책, 비용과 함께 알려 줍니다. 도시를 절대 바꾸지 않습니다."
     },
     {
       "key": "cityadvisor.welcome.s2.title",
@@ -1762,7 +2026,7 @@
     },
     {
       "key": "cityadvisor.welcome.s5.body",
-      "text": "{0} 키로 지도 표시를 봅니다. 톱니바퀴는 옵션과 이 투어를 엽니다."
+      "text": "주택, 사업장 또는 빈 필지를 클릭하면 필요한 것을 볼 수 있습니다. {0}을 누르면 지도 마커가 나옵니다. 톱니바퀴는 옵션과 이 안내를 엽니다."
     },
     {
       "key": "cityadvisor.config.showTour",
@@ -2045,6 +2309,26 @@
       "text": "현금이 플러스가 될 때까지 세금을 올리거나 비용을 줄이세요. 그다음 닫힌 건물을 다시 여세요."
     },
     {
+      "key": "cityadvisor.finance.bankrupt.fixTax",
+      "text": "모든 세금을 올리세요 (포인트: {1}). 수지는 월 약 {2}이(가) 되고 현금은 약 {3}개월 뒤 플러스가 됩니다. 그다음 닫힌 건물을 다시 여세요."
+    },
+    {
+      "key": "cityadvisor.finance.bankrupt.fixTax.one",
+      "text": "모든 세금을 올리세요 (포인트: {1}). 수지는 월 약 {2}이(가) 되고 현금은 약 {3}개월 뒤 플러스가 됩니다. 그다음 닫힌 건물을 다시 여세요."
+    },
+    {
+      "key": "cityadvisor.finance.bankrupt.fixTaxPart",
+      "text": "모든 세금을 올리세요 (포인트: {1}). 월 약 +{2}입니다. {4}개월 안에 현금이 플러스가 되도록 비용도 월 {3} 줄이세요. 그다음 닫힌 건물을 다시 여세요."
+    },
+    {
+      "key": "cityadvisor.finance.bankrupt.fixWait",
+      "text": "이 수지(월 {1})를 유지하고 지출하지 마세요. 현금은 약 {2}개월 뒤 플러스가 됩니다. 그다음 닫힌 건물을 다시 여세요."
+    },
+    {
+      "key": "cityadvisor.finance.bankrupt.fixWait.one",
+      "text": "이 수지(월 {1})를 유지하고 지출하지 마세요. 현금은 약 {2}개월 뒤 플러스가 됩니다. 그다음 닫힌 건물을 다시 여세요."
+    },
+    {
       "key": "cityadvisor.finance.negative.title",
       "text": "도시가 매달 {0}씩 잃고 있습니다"
     },
@@ -2071,6 +2355,14 @@
     {
       "key": "cityadvisor.finance.debt.fix",
       "text": "월간 수지가 플러스일 때 부채를 갚으세요. 부채가 늘면 인플레이션이 커집니다."
+    },
+    {
+      "key": "cityadvisor.finance.debt.fixRate",
+      "text": "예산 창에서 부채 상환을 {3}%에서 {4}%로 올리세요. 비용이 월 약 {5} 늘어납니다. 부채는 약 {6}개월 뒤 한도의 절반 아래로 내려갑니다."
+    },
+    {
+      "key": "cityadvisor.finance.debt.fixRate.one",
+      "text": "예산 창에서 부채 상환을 {3}%에서 {4}%로 올리세요. 비용이 월 약 {5} 늘어납니다. 부채는 약 {6}개월 뒤 한도의 절반 아래로 내려갑니다."
     },
     {
       "key": "cityadvisor.plan.price",
@@ -2169,6 +2461,10 @@
       "text": "돈이 약 {0}개월 뒤에 바닥납니다. 지금 대처하세요: (?)를 열어 할 일을 확인하세요."
     },
     {
+      "key": "cityadvisor.city.verdict.urgent.zero",
+      "text": "돈이 1개월 안에 바닥납니다. 지금 대처하세요: (?)를 열어 할 일을 확인하세요."
+    },
+    {
       "key": "cityadvisor.city.verdict.urgent.one",
       "text": "돈이 약 {0}개월 뒤에 바닥납니다. 지금 대처하세요: (?)를 열어 할 일을 확인하세요."
     },
@@ -2210,7 +2506,7 @@
     },
     {
       "key": "cityadvisor.help.city.flow",
-      "text": "<b>월 수지</b>\n한 달의 수입에서 비용을 뺀 값. 오래 마이너스이면 부채가 늘어납니다."
+      "text": "<b>월 수지</b>\n게임 바(괄호 안)와 같은 수치입니다: 한 달 전체의 수입에서 비용을 뺀 값(세금에서 서비스, 부채, 인플레이션을 뺌). 게임은 매달, 그리고 예산을 바꿀 때 갱신합니다. 건설비는 이 수지가 아니라 현금에서 빠집니다. 오래 마이너스이면 부채가 늘어납니다."
     },
     {
       "key": "cityadvisor.help.city.tax",
@@ -2350,7 +2646,11 @@
     },
     {
       "key": "cityadvisor.coach.tax.points",
-      "text": "한 달에 1포인트씩 낮추세요. 수지가 적자가 되지 않게 지금 {0}포인트 낮출 수 있습니다(포인트당 월 {1})."
+      "text": "수지가 적자가 되지 않게 지금 {0}포인트 낮출 수 있습니다(포인트당 월 {1})."
+    },
+    {
+      "key": "cityadvisor.coach.tax.points.one",
+      "text": "수지가 적자가 되지 않게 지금 {0}포인트 낮출 수 있습니다(포인트당 월 {1})."
     },
     {
       "key": "cityadvisor.coach.tax.sources",
@@ -2377,12 +2677,48 @@
       "text": "의료비가 부유함을 {0}포인트 깎습니다. 건강이 좋아지면 줄어듭니다."
     },
     {
+      "key": "cityadvisor.coach.class.health.one",
+      "text": "의료비가 부유함을 {0}포인트 깎습니다. 건강이 좋아지면 줄어듭니다."
+    },
+    {
       "key": "cityadvisor.coach.class.commute",
+      "text": "주민의 {0}%는 출근하는 데 400 게임 초 넘게 걸립니다 ({1}점 손실). 가까이에 일자리와 대중교통을 두세요."
+    },
+    {
+      "key": "cityadvisor.coach.class.commute.one",
       "text": "주민의 {0}%는 출근하는 데 400 게임 초 넘게 걸립니다 ({1}점 손실). 가까이에 일자리와 대중교통을 두세요."
     },
     {
       "key": "cityadvisor.coach.class.tax",
       "text": "세금으로 부유함이 {0}포인트 줄어듭니다. 게임은 주택세(60%)와 직장세(40%)를 합산합니다. 합하면 18%를 넘습니다."
+    },
+    {
+      "key": "cityadvisor.coach.class.tax.one",
+      "text": "세금으로 부유함이 {0}포인트 줄어듭니다. 게임은 주택세(60%)와 직장세(40%)를 합산합니다. 합하면 18%를 넘습니다."
+    },
+    {
+      "key": "cityadvisor.coach.class.housing",
+      "text": "주거비가 부를 {0}점 깎습니다. 주요 원인: {1}"
+    },
+    {
+      "key": "cityadvisor.coach.class.housing.one",
+      "text": "주거비가 부를 {0}점 깎습니다. 주요 원인: {1}"
+    },
+    {
+      "key": "cityadvisor.coach.class.housingLand",
+      "text": "땅값이 비쌈"
+    },
+    {
+      "key": "cityadvisor.coach.class.housingBuilding",
+      "text": "건물이 비쌈"
+    },
+    {
+      "key": "cityadvisor.coach.class.upperTax",
+      "text": "상류층 목표: 중간소득 세금을 낮추세요. 5%면 생산성 83~96이면 충분하고, 0%면 77~88이면 됩니다."
+    },
+    {
+      "key": "cityadvisor.coach.class.upperTaxCost",
+      "text": "상류층 목표: 중간소득 세금을 낮추세요 (현재 {0}%). 5%면 생산성 83~96이면 충분하고 지금 월 {1}이(가) 듭니다. 0%면 77~88이고 월 {2}입니다."
     },
     {
       "key": "cityadvisor.coach.edu.full",
@@ -2409,11 +2745,19 @@
       "text": "월 {1}%로는 부채가 약 {0}개월 뒤 GDP의 50%에 이릅니다. 이는 경제가 그대로이고 새로운 대출을 받지 않을 때 해당합니다."
     },
     {
+      "key": "cityadvisor.coach.debt.months.one",
+      "text": "월 {1}%로는 부채가 약 {0}개월 뒤 GDP의 50%에 이릅니다. 이는 경제가 그대로이고 새로운 대출을 받지 않을 때 해당합니다."
+    },
+    {
       "key": "cityadvisor.coach.debt.rate",
-      "text": "수지가 여유 있어 부채 상환율을 더 높일 수 있습니다."
+      "text": "현재 수지로 부채 상환을 {1}%까지 올릴 수 있습니다 (현재 {0}%). 비용이 월 약 {2} 늘어납니다."
     },
     {
       "key": "cityadvisor.coach.health.cause",
+      "text": "{0}: 건강 {1}포인트 손실."
+    },
+    {
+      "key": "cityadvisor.coach.health.cause.one",
       "text": "{0}: 건강 {1}포인트 손실."
     },
     {
@@ -2423,6 +2767,10 @@
     {
       "key": "cityadvisor.coach.jobs",
       "text": "실업률 {0}%. 기업들은 약 {1}개의 일자리를 늘릴 공간을 원합니다. 사무실, 상업 또는 산업 구역을 지정하세요."
+    },
+    {
+      "key": "cityadvisor.coach.settling",
+      "text": "도시를 방금 불러왔습니다. 게임이 아직 지도를 갱신하고 있습니다. 며칠 뒤에 계획이 다시 나타납니다."
     },
     {
       "key": "cityadvisor.coach.pop",
@@ -2527,6 +2875,10 @@
     {
       "key": "cityadvisor.alert.jobs.fixTax",
       "text": "기업이 더 이상 땅을 원하지 않습니다. {5} 세율을 낮추세요 (현재 {6}%). 1포인트 낮출 때마다 일자리 약 {7}개가 늘고 지금 세수는 월 약 {8} 줄어듭니다."
+    },
+    {
+      "key": "cityadvisor.alert.jobs.fixTaxOnly",
+      "text": "기업이 더 이상 땅을 원하지 않습니다. {5} 세율을 낮추세요 (현재 {6}%). 1포인트 낮출 때마다 지금 세수는 월 약 {8} 줄어듭니다. 투자 규칙이 바뀌어 일자리 수는 표시하지 않습니다."
     },
     {
       "key": "cityadvisor.alert.jobs.fixRoute",
@@ -2725,6 +3077,14 @@
       "text": "지도에서 빼기"
     },
     {
+      "key": "cityadvisor.focus.reading",
+      "text": "노선을 다시 읽는 중입니다."
+    },
+    {
+      "key": "cityadvisor.focus.gone",
+      "text": "이 조언은 더 이상 필요하지 않습니다."
+    },
+    {
       "key": "cityadvisor.mode.services.badge",
       "text": "공공 서비스 문제 {0}건"
     },
@@ -2761,12 +3121,20 @@
       "text": "현금과 자동 대출로 약 {0}개월 버팁니다."
     },
     {
+      "key": "cityadvisor.money.monthsAfter.zero",
+      "text": "현금과 자동 대출로 1개월도 못 버팁니다."
+    },
+    {
       "key": "cityadvisor.money.monthsAfter.one",
       "text": "현금과 자동 대출로 약 {0}개월 버팁니다."
     },
     {
       "key": "cityadvisor.money.first",
       "text": "돈이 먼저: 현금과 대출로 약 {0}개월 버팁니다. 돈이 드는 일은 미루고 무료 단계부터 하세요."
+    },
+    {
+      "key": "cityadvisor.money.first.zero",
+      "text": "돈이 먼저: 현금과 대출로 1개월도 못 버팁니다. 돈이 드는 일은 미루고 무료 단계부터 하세요."
     },
     {
       "key": "cityadvisor.money.first.one",
@@ -2921,6 +3289,10 @@
       "text": "그 수지로는 현금과 자동 대출로 약 {0}개월 버팁니다."
     },
     {
+      "key": "cityadvisor.coach.tax.months.zero",
+      "text": "그 수지로는 현금과 자동 대출로 1개월도 못 버팁니다."
+    },
+    {
       "key": "cityadvisor.coach.tax.months.one",
       "text": "그 수지로는 현금과 자동 대출로 약 {0}개월 버팁니다."
     },
@@ -2931,6 +3303,22 @@
     {
       "key": "cityadvisor.finance.negative.fixDebt",
       "text": "세금이 서비스를 충당합니다. 손실은 부채 상환 ({2})과 그 이자 ({3})입니다. 부채를 다 갚으면 끝나며, 예산에서 상환율을 낮추면 지금 도움이 됩니다."
+    },
+    {
+      "key": "cityadvisor.finance.negative.fixDebtRate",
+      "text": "예산 창에서 부채 상환을 {4}%에서 {5}%로 낮추세요. 수지는 월 약 {6}이(가) 됩니다. 그러면 부채가 절반이 되는 데 {8}개월이 아니라 약 {7}개월이 걸립니다."
+    },
+    {
+      "key": "cityadvisor.finance.negative.fixDebtStop",
+      "text": "예산 창에서 부채 상환을 {4}%에서 0%로 낮추세요. 수지는 월 약 {5}이(가) 됩니다. 0%에서는 부채가 줄지 않고 이자(월 {3})도 남습니다."
+    },
+    {
+      "key": "cityadvisor.finance.negative.fixTax",
+      "text": "모든 세금을 올리세요 (포인트: {4}). 수지는 월 약 {5}이(가) 됩니다. 또는 비용을 월 {0} 줄이세요. 각 서비스는 도시 탭에서 확인하세요. 세금이 높으면 재산과 일자리가 줄어듭니다."
+    },
+    {
+      "key": "cityadvisor.finance.negative.fixTaxPart",
+      "text": "모든 세금을 올리세요 (포인트: {4}). 월 약 +{5}입니다. 비용도 월 {6} 줄이세요. 각 서비스는 도시 탭에서 확인하세요. 세금이 높으면 재산과 일자리가 줄어듭니다."
     },
     {
       "key": "cityadvisor.city.verdict.parts",
@@ -3102,23 +3490,35 @@
     },
     {
       "key": "cityadvisor.coach.cost.props",
-      "text": "비용: 물건마다 작은 유지비 (예산 항목 공원)"
+      "text": "비용: 나무는 무료, 장식 구역은 작은 유지비 (예산 항목 공원)"
     },
     {
       "key": "cityadvisor.coach.do.cutWaste",
       "text": "과대로 표시된 건물의 예산을 낮추세요 (서비스에서 비용순 정렬)."
     },
     {
+      "key": "cityadvisor.coach.do.cutWasteTen",
+      "text": "과대로 표시된 건물의 예산을 10포인트 낮추세요 (서비스에서 비용순 정렬)."
+    },
+    {
       "key": "cityadvisor.coach.effect.cutWaste",
       "text": "지금 월 {0}이(가) 듭니다."
     },
     {
+      "key": "cityadvisor.coach.effect.cutWasteTen",
+      "text": "지금 월 {0}이(가) 듭니다. 이렇게 하면 월 약 {1}이(가) 절약됩니다. 서비스 품질도 같은 비율로 떨어집니다."
+    },
+    {
       "key": "cityadvisor.coach.do.debtRateDown",
-      "text": "예산 창에서 부채 상환율을 낮추세요."
+      "text": "예산 창에서 부채 상환을 {0}%에서 {1}%로 낮추세요."
     },
     {
       "key": "cityadvisor.coach.effect.debtRateDown",
-      "text": "지금 월 최대 {0}이(가) 남습니다. 부채는 더 천천히 줄어듭니다."
+      "text": "지금 월 약 {0}이(가) 남습니다. 부채가 절반이 되는 데 {2}개월이 아니라 약 {1}개월이 걸립니다."
+    },
+    {
+      "key": "cityadvisor.coach.effect.debtRateStop",
+      "text": "지금 월 약 {0}이(가) 남습니다. 0%에서는 부채가 줄지 않고 이자도 남습니다."
     },
     {
       "key": "cityadvisor.coach.do.taxTo",
@@ -3130,6 +3530,10 @@
     },
     {
       "key": "cityadvisor.coach.do.taxPoints",
+      "text": "주택 세금을 지금 {0}포인트 낮추고, 이후 매달 1포인트씩 낮추세요."
+    },
+    {
+      "key": "cityadvisor.coach.do.taxPoints.one",
       "text": "주택 세금을 지금 {0}포인트 낮추고, 이후 매달 1포인트씩 낮추세요."
     },
     {
@@ -3182,11 +3586,23 @@
     },
     {
       "key": "cityadvisor.coach.do.debtRateUp",
-      "text": "예산 창에서 부채 상환율을 높이세요."
+      "text": "예산 창에서 부채 상환을 {0}%에서 {1}%로 올리세요."
     },
     {
       "key": "cityadvisor.coach.effect.debtSooner",
-      "text": "부채가 목표에 더 빨리 도달합니다."
+      "text": "부채가 {1}개월이 아니라 약 {0}개월 뒤 목표에 도달합니다."
+    },
+    {
+      "key": "cityadvisor.coach.effect.debtSooner.one",
+      "text": "부채가 {1}개월이 아니라 약 {0}개월 뒤 목표에 도달합니다."
+    },
+    {
+      "key": "cityadvisor.coach.effect.debtSoonerZero",
+      "text": "부채가 약 {0}개월 뒤 목표에 도달합니다. 0%에서는 전혀 줄지 않습니다."
+    },
+    {
+      "key": "cityadvisor.coach.effect.debtSoonerZero.one",
+      "text": "부채가 약 {0}개월 뒤 목표에 도달합니다. 0%에서는 전혀 줄지 않습니다."
     },
     {
       "key": "cityadvisor.coach.do.hospital",
@@ -3209,8 +3625,20 @@
       "text": "최대 +{0} 건강 점수."
     },
     {
+      "key": "cityadvisor.coach.effect.health.one",
+      "text": "최대 +{0} 건강 점수."
+    },
+    {
       "key": "cityadvisor.coach.do.shops",
       "text": "집 근처에 상점을 구역으로 지정하세요."
+    },
+    {
+      "key": "cityadvisor.coach.do.homesNearShops",
+      "text": "기존 상점 옆에 새 주거지를 지정하세요. 기본 상점은 이미 너무 많습니다."
+    },
+    {
+      "key": "cityadvisor.coach.do.shopsAdvanced",
+      "text": "주거지 근처에 고급 상점을 지정하세요. 기본 상점은 이미 너무 많습니다."
     },
     {
       "key": "cityadvisor.coach.do.traffic",
@@ -3239,6 +3667,18 @@
     {
       "key": "cityadvisor.coach.effect.part",
       "text": "{0}은(는) 100점 중 {1}: 가장 약한 부분입니다."
+    },
+    {
+      "key": "cityadvisor.coach.effect.partJobs",
+      "text": "{0}은(는) 100점 중 {1}: 가장 약한 부분입니다. 1포인트 낮출 때마다 일자리가 약 {2}개 늘어납니다."
+    },
+    {
+      "key": "cityadvisor.coach.effect.partScore",
+      "text": "{0}은(는) 100점 중 {1}입니다."
+    },
+    {
+      "key": "cityadvisor.coach.effect.partScoreJobs",
+      "text": "{0}은(는) 100점 중 {1}입니다. 1점 낮을 때마다 일자리가 약 {2}개입니다."
     },
     {
       "key": "cityadvisor.panel.andMore",
@@ -3282,7 +3722,7 @@
     },
     {
       "key": "cityadvisor.welcome.s3.body",
-      "text": "문제 탭에서 '먼저' 카드가 비용 대비 가장 많이 해결합니다. 무료 단계가 먼저입니다."
+      "text": "문제 탭에서 '먼저' 카드가 비용 대비 가장 많이 해결합니다."
     },
     {
       "key": "cityadvisor.busadvice.coverage.causeTotal",
@@ -3354,11 +3794,15 @@
     },
     {
       "key": "cityadvisor.action.showHomesStops",
-      "text": "주택과 정류장 보기"
+      "text": "주택과 정류장"
     },
     {
       "key": "cityadvisor.coach.jobs.none",
       "text": "실업률 {0}%. 기업들은 지금 더 많은 공간을 원하지 않습니다. 기업 세금을 낮추거나 기다리세요. 주민이 늘면 기업도 늘어납니다."
+    },
+    {
+      "key": "cityadvisor.coach.jobs.noneTax",
+      "text": "실업률 {0}%. 기업들은 지금 더 많은 공간을 원하지 않습니다. {1}의 세금을 1포인트 낮추세요. 일자리가 약 {2}개 늘고 지금 세수는 월 {3} 줄어듭니다."
     },
     {
       "key": "cityadvisor.coach.pop.none",
@@ -3413,6 +3857,10 @@
       "text": "약 {1}개월 후 현금과 대출이 바닥납니다. 그러면 게임은 전기, 수도, 쓰레기를 뺀 모든 서비스를 닫습니다."
     },
     {
+      "key": "cityadvisor.consequence.finance.negative.one",
+      "text": "약 {1}개월 후 현금과 대출이 바닥납니다. 그러면 게임은 전기, 수도, 쓰레기를 뺀 모든 서비스를 닫습니다."
+    },
+    {
       "key": "cityadvisor.consequence.finance.debt",
       "text": "부채는 인플레이션과 이자를 높입니다. 한도({2})에 이르면 게임은 더 이상 빌려주지 않습니다. 현금이 없으면 파산입니다."
     },
@@ -3459,6 +3907,30 @@
     {
       "key": "cityadvisor.finance.idleDebt.fix",
       "text": "예산 창에서 \"{9}\"로 부채를 {0}만큼 상환하세요. 월간 잔액이 약 {7} 늘어납니다. 현금 {8}이 남습니다: 최소 3개월치 비용입니다."
+    },
+    {
+      "key": "cityadvisor.finance.idleDebt.fixTax",
+      "text": "예산 창에서 \"{9}\"로 부채를 {0}만큼 상환하세요. 월간 잔액이 약 {7} 늘어납니다. 현금 {8}이 남습니다: 최소 3개월치 비용입니다. 이 추가분으로 별 목표({12}% 이하, 포인트당 월 {11})를 향해 주거세를 {10}포인트 더 낮출 수 있습니다."
+    },
+    {
+      "key": "cityadvisor.finance.idleDebt.fixTax.one",
+      "text": "예산 창에서 \"{9}\"로 부채를 {0}만큼 상환하세요. 월간 잔액이 약 {7} 늘어납니다. 현금 {8}이 남습니다: 최소 3개월치 비용입니다. 이 추가분으로 별 목표({12}% 이하, 포인트당 월 {11})를 향해 주거세를 {10}포인트 더 낮출 수 있습니다."
+    },
+    {
+      "key": "cityadvisor.finance.idleTax.title",
+      "text": "여유 자금: 주거세를 낮추세요"
+    },
+    {
+      "key": "cityadvisor.finance.idleTax.cause",
+      "text": "현금 {0}이(가) 있어 3개월 비용보다 많고, 매달 {1}을(를) 벌고 있습니다. 주거세는 {2}%입니다. 다음 별은 {3}% 이하를 요구합니다."
+    },
+    {
+      "key": "cityadvisor.finance.idleTax.fix",
+      "text": "예산 창에서 주거세를 {4}포인트 낮추세요. 포인트당 월 약 {5}입니다. 수지는 흑자로 유지됩니다: 월 약 {6}."
+    },
+    {
+      "key": "cityadvisor.finance.idleTax.fix.one",
+      "text": "예산 창에서 주거세를 {4}포인트 낮추세요. 월 약 {5}입니다. 수지는 흑자로 유지됩니다: 월 약 {6}."
     },
     {
       "key": "cityadvisor.finance.idleFund.title",
@@ -3593,6 +4065,10 @@
       "text": "이 기업은 더 이상 구역을 지정하지 마세요. 주택을 지정하거나 세율을 낮추세요. 1포인트 내릴 때마다 기업이 더 많은 일자리를 원합니다."
     },
     {
+      "key": "cityadvisor.demand.abandon.fixJobsTax",
+      "text": "이 기업은 더 이상 구역을 지정하지 마세요. 주택을 지정하거나 {0}의 세금을 1포인트 낮추세요. 일자리가 약 {1}개 늘고 지금 세수는 월 {2} 줄어듭니다."
+    },
+    {
       "key": "cityadvisor.demand.surplus.title",
       "text": "더 이상 지정하지 마세요: {0}"
     },
@@ -3610,11 +4086,11 @@
     },
     {
       "key": "cityadvisor.whatsnew.v130.value.title",
-      "text": "가성비 좋은 것부터"
+      "text": "가성비 좋은 순서로"
     },
     {
       "key": "cityadvisor.whatsnew.v130.value.body",
-      "text": "각 문제는 켜기, 예산, 건설을 비교합니다: 비용 대비 가장 많이 해결하는 방법이 먼저입니다."
+      "text": "비용 대비 효과가 가장 큰 해결책이 먼저 나옵니다."
     },
     {
       "key": "cityadvisor.whatsnew.v130.money.title",
@@ -3623,6 +4099,118 @@
     {
       "key": "cityadvisor.whatsnew.v130.money.body",
       "text": "부채와 기금, 부족한 주민과 일자리, 아무것도 하지 않으면 어떻게 되는지 조언합니다."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v131.home.title",
+      "text": "주택이 오르지 않는 이유"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v131.home.body",
+      "text": "주택을 열어 다음 등급을 막는 원인을 확인하세요."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v131.risk.title",
+      "text": "비기 전에 경고"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v131.risk.body",
+      "text": "위험한 주택은 정확한 원인이 담긴 카드로 알려 줍니다."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v132.expand.title",
+      "text": "확장 또는 신축"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v132.expand.body",
+      "text": "가득 찬 건물: 확장 또는 신축을 실제 월 비용과 함께 표시."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v140.plans.title",
+      "text": "더 똑똑한 별 계획"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v140.plans.body",
+      "text": "일자리가 부족하면 계획이 먼저 일자리를 요청합니다. 여유 자금으로 세금을 낮춥니다."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v140.icon.title",
+      "text": "아이콘 고정"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v140.icon.body",
+      "text": "해상도를 바꿔도 버튼이 같은 모서리에 남습니다."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v141.bus.title",
+      "text": "더 나은 버스 조언"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v141.bus.body",
+      "text": "노선을 더 일찍 제안합니다. 새 노선에는 찰 시간을 줍니다."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v142.riders.title",
+      "text": "버스를 탈 수 있는 사람"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v142.riders.body",
+      "text": "노선은 탈 수 있는 사람을 압니다: 집 근처와 직장 근처에 정류장이 필요합니다."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v142.counts.title",
+      "text": "일치하는 숫자"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v142.counts.body",
+      "text": "각 서비스 타일은 목록의 카드 수를 셉니다."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v150.bus.title",
+      "text": "느린 노선"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v150.bus.body",
+      "text": "각 노선을 느리게 하는 도로를 봅니다."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v150.class.title",
+      "text": "중산층 계획"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v150.class.body",
+      "text": "도시가 향하는 방향을 봅니다. 아무도 내지 않는 세금부터 낮춥니다."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v160.result.title",
+      "text": "효과가 있었나요?"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v160.result.body",
+      "text": "조언을 따른 뒤 전후 수치를 확인하세요."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v160.lot.title",
+      "text": "아무것도 지어지지 않는 이유"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v160.lot.body",
+      "text": "주택이나 빈 부지를 클릭하면 부족한 것을 볼 수 있습니다."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v170.business.title",
+      "text": "사업장이 성장하지 않는 이유"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v170.business.body",
+      "text": "무엇이 막는지와 해야 할 일을 봅니다."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v170.bus.title",
+      "text": "넓히기 전에 확인"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v170.bus.body",
+      "text": "버스 전용차로 카드는 길을 막는 공공 서비스를 표시합니다."
     },
     {
       "key": "cityadvisor.finance.negative.causeNow",
@@ -3695,6 +4283,910 @@
     {
       "key": "cityadvisor.city.practices.check",
       "text": "<b>선택을 확인하세요.</b> 바꾼 뒤에는 이 탭으로 돌아오세요. 잔액이나 수요가 나빠지면 가능한 경우 변경을 되돌리세요."
+    },
+    {
+      "key": "cityadvisor.contract.wealth",
+      "text": "부의 구성"
+    },
+    {
+      "key": "cityadvisor.contract.classes",
+      "text": "계층 전망"
+    },
+    {
+      "key": "cityadvisor.home.title",
+      "text": "이 주택의 부"
+    },
+    {
+      "key": "cityadvisor.home.classLow",
+      "text": "저소득 주택"
+    },
+    {
+      "key": "cityadvisor.home.classMiddle",
+      "text": "중간소득 주택"
+    },
+    {
+      "key": "cityadvisor.home.classHigh",
+      "text": "고소득 주택"
+    },
+    {
+      "key": "cityadvisor.home.nameLow",
+      "text": "저소득"
+    },
+    {
+      "key": "cityadvisor.home.nameMiddle",
+      "text": "중간소득"
+    },
+    {
+      "key": "cityadvisor.home.nameHigh",
+      "text": "고소득"
+    },
+    {
+      "key": "cityadvisor.home.status.toMiddle",
+      "text": "중간소득으로 오르려면 {0}점이 더 필요합니다."
+    },
+    {
+      "key": "cityadvisor.home.status.toHigh",
+      "text": "고소득으로 오르려면 {0}점이 더 필요합니다."
+    },
+    {
+      "key": "cityadvisor.home.status.readyMiddle",
+      "text": "부가 중간소득에 충분합니다."
+    },
+    {
+      "key": "cityadvisor.home.status.readyHigh",
+      "text": "부가 고소득에 충분합니다."
+    },
+    {
+      "key": "cityadvisor.home.status.below",
+      "text": "계층 최저치보다 {0}점 낮습니다."
+    },
+    {
+      "key": "cityadvisor.home.status.above",
+      "text": "계층 최저치보다 {0}점 높습니다."
+    },
+    {
+      "key": "cityadvisor.home.status.zero",
+      "text": "행의 합계는 {0}입니다. 부는 0 아래로 내려가지 않습니다."
+    },
+    {
+      "key": "cityadvisor.home.status.tooltip",
+      "text": "부는 승급 조건 중 하나입니다. 상위 계층 수요, 구역에서 그 계층 허용, 맞는 토지도 필요합니다."
+    },
+    {
+      "key": "cityadvisor.home.chip.ready",
+      "text": "준비됨"
+    },
+    {
+      "key": "cityadvisor.home.chip.low",
+      "text": "너무 낮음"
+    },
+    {
+      "key": "cityadvisor.home.row.jobs",
+      "text": "일자리"
+    },
+    {
+      "key": "cityadvisor.home.row.health",
+      "text": "건강"
+    },
+    {
+      "key": "cityadvisor.home.row.housing",
+      "text": "주거"
+    },
+    {
+      "key": "cityadvisor.home.row.taxes",
+      "text": "세금"
+    },
+    {
+      "key": "cityadvisor.home.row.commute",
+      "text": "통근"
+    },
+    {
+      "key": "cityadvisor.home.row.canWin",
+      "text": "최대 +{0}"
+    },
+    {
+      "key": "cityadvisor.home.brake",
+      "text": "주요 걸림돌"
+    },
+    {
+      "key": "cityadvisor.home.cause.noWorkers",
+      "text": "이 주택에는 일할 나이의 사람이 없습니다. 일자리 행은 0입니다."
+    },
+    {
+      "key": "cityadvisor.home.fix.noWorkers",
+      "text": "다른 행을 올리세요: 주거와 세금."
+    },
+    {
+      "key": "cityadvisor.home.cause.unemployed",
+      "text": "근로자의 {0}%가 일자리가 없습니다. 각자 생산성 0으로 계산됩니다. 이로 인해 {1}점이 깎입니다."
+    },
+    {
+      "key": "cityadvisor.home.fix.unemployed",
+      "text": "이 주택 근처에 일자리 구역을 지정하고, 좋은 도로나 버스로 연결하세요."
+    },
+    {
+      "key": "cityadvisor.home.cause.weakJobs",
+      "text": "주민은 생산성 {0}/100인 곳에서 일합니다. 이로 인해 {1}점이 깎입니다."
+    },
+    {
+      "key": "cityadvisor.home.fix.weakJobs",
+      "text": "그 직장의 생산성을 올리세요: 교육, 삶의 질, 빈 자리 줄이기. 근처의 더 좋은 일자리도 도움이 됩니다."
+    },
+    {
+      "key": "cityadvisor.home.cause.health",
+      "text": "이 주택의 건강은 {0}/100입니다. 의료비로 {1}점이 깎입니다."
+    },
+    {
+      "key": "cityadvisor.home.fix.health",
+      "text": "근처에 좋은 병원을 두세요. 공원, 깨끗한 공기, 조용한 거리도 건강을 올립니다."
+    },
+    {
+      "key": "cityadvisor.home.cause.land",
+      "text": "이 계층에게 토지가 비쌉니다(토지 적정성 {0}/100). 이로 인해 {1}점이 깎입니다."
+    },
+    {
+      "key": "cityadvisor.home.fix.land",
+      "text": "이 계층은 더 싼 토지에 지정하거나, 여기서 상위 계층을 허용하세요. 비싼 토지는 고소득에 맞습니다."
+    },
+    {
+      "key": "cityadvisor.home.cause.floors",
+      "text": "건물은 {0}층입니다. 층마다 더 비싸집니다. 이로 인해 {1}점이 깎입니다."
+    },
+    {
+      "key": "cityadvisor.home.fix.floors",
+      "text": "이 계층의 구역 최대 높이를 낮추세요."
+    },
+    {
+      "key": "cityadvisor.home.cause.garage",
+      "text": "{0}층에 지상 주차가 적어 지하 주차장이 필요합니다. 이로 인해 {1}점이 깎입니다."
+    },
+    {
+      "key": "cityadvisor.home.fix.garage",
+      "text": "구역을 10층 미만으로 유지하거나 지상 주차를 더 남기세요."
+    },
+    {
+      "key": "cityadvisor.home.cause.shape",
+      "text": "건물 모양 때문에 비쌉니다. 이로 인해 약 {0}점이 깎입니다."
+    },
+    {
+      "key": "cityadvisor.home.fix.shape",
+      "text": "이 계층에게는 가는 날개와 안뜰보다 촘촘한 블록이 더 쌉니다."
+    },
+    {
+      "key": "cityadvisor.home.cause.livability",
+      "text": "거주성은 {0}/100입니다. 이로 인해 {1}점이 깎입니다."
+    },
+    {
+      "key": "cityadvisor.home.fix.livability",
+      "text": "부지에 날개와 안뜰, 나무와 장식을 주고, 크기에 비해 주민을 줄이세요."
+    },
+    {
+      "key": "cityadvisor.home.cause.housingOther",
+      "text": "주거는 가능한 {1}점 중 {0}점을 줍니다."
+    },
+    {
+      "key": "cityadvisor.home.cause.taxes",
+      "text": "세금으로 {0}점이 깎입니다."
+    },
+    {
+      "key": "cityadvisor.home.cause.taxesPlus",
+      "text": "세금이 {0}점을 줍니다. 0%라면 {1}점입니다."
+    },
+    {
+      "key": "cityadvisor.home.fix.taxes",
+      "text": "{0}의 세금을 낮추세요. 60%로 계산됩니다. 직장의 세금은 40%로 계산됩니다."
+    },
+    {
+      "key": "cityadvisor.home.cause.commute",
+      "text": "평균 통근 시간은 {0}초입니다. 400초를 넘으면 점수가 깎입니다: 여기서는 {1}."
+    },
+    {
+      "key": "cityadvisor.home.fix.commute",
+      "text": "버스 노선을 추가하거나, 이 주택 가까이에 일자리 구역을 지정하세요."
+    },
+    {
+      "key": "cityadvisor.home.cause.none",
+      "text": "0.5점 넘게 올릴 수 있는 행이 없습니다."
+    },
+    {
+      "key": "cityadvisor.home.seeClass",
+      "text": "계층 보기"
+    },
+    {
+      "key": "cityadvisor.home.formulaChanged",
+      "text": "게임 또는 다른 모드가 이 공식을 바꾸었습니다. 잘못된 수치를 보여 주지 않도록 내역은 숨겨 둡니다."
+    },
+    {
+      "key": "cityadvisor.home.formulaChangedBy",
+      "text": "이 공식은 기본 게임의 것이 아닙니다. 이를 바꾼 모드: {0}. 내역은 숨겨 둡니다."
+    },
+    {
+      "key": "cityadvisor.settings.homeCard",
+      "text": "주택 부 카드"
+    },
+    {
+      "key": "cityadvisor.class.state.stable",
+      "text": "안정"
+    },
+    {
+      "key": "cityadvisor.class.state.falling",
+      "text": "감소 중"
+    },
+    {
+      "key": "cityadvisor.class.state.downgrade",
+      "text": "강등 위험"
+    },
+    {
+      "key": "cityadvisor.class.state.abandon",
+      "text": "방치 위험"
+    },
+    {
+      "key": "cityadvisor.class.outlook",
+      "text": "전망"
+    },
+    {
+      "key": "cityadvisor.class.supported",
+      "text": "{0}명이 삽니다. 그들의 부가 지탱하는 인원은 {1}명입니다."
+    },
+    {
+      "key": "cityadvisor.class.toward",
+      "text": "오늘 수요: {0}. {1} 쪽으로, 하루 약 {2}씩 움직입니다."
+    },
+    {
+      "key": "cityadvisor.class.downIn",
+      "text": "약 {0} 후 주택이 계층을 내릴 수 있습니다."
+    },
+    {
+      "key": "cityadvisor.class.abandonIn",
+      "text": "약 {0} 후 주택이 방치될 수 있습니다."
+    },
+    {
+      "key": "cityadvisor.class.downNow",
+      "text": "이 계층의 주택은 이미 강등될 수 있습니다."
+    },
+    {
+      "key": "cityadvisor.class.abandonNow",
+      "text": "이 계층의 주택은 이미 방치될 수 있습니다."
+    },
+    {
+      "key": "cityadvisor.class.days",
+      "text": "{0}일"
+    },
+    {
+      "key": "cityadvisor.class.months",
+      "text": "{0}개월"
+    },
+    {
+      "key": "cityadvisor.class.justified",
+      "text": "이 주민 중 {0}%만 이 계층에 맞는 소득을 법니다."
+    },
+    {
+      "key": "cityadvisor.class.firstHeading",
+      "text": "먼저 떨어지는 주택"
+    },
+    {
+      "key": "cityadvisor.class.homeRow",
+      "text": "부 {0} · 주민 {1} · {2}"
+    },
+    {
+      "key": "cityadvisor.class.highNote",
+      "text": "고소득은 외부에서 오지 않습니다. 중간소득 주택이 부 71에 도달할 때만 늘어납니다."
+    },
+    {
+      "key": "cityadvisor.class.help",
+      "text": "<b>계층 전망</b>\n게임은 매일 계층의 수요를 그 주택들의 부가 지탱하는 쪽으로 움직입니다.\n수요가 한 주택 주민 수의 마이너스보다 낮으면 그 주택은 계층을 내릴 수 있습니다. 60 더 낮으면 방치될 수 있습니다.\n이주도 저소득과 중간소득을 더하며, 현재의 실업률과 삶의 질로 계산합니다. 추정치입니다."
+    },
+    {
+      "key": "cityadvisor.class.fix.low",
+      "text": "당분간 저소득을 더 지정하지 마세요. 실업률이 높으면 먼저 일자리 구역을 지정하세요."
+    },
+    {
+      "key": "cityadvisor.class.fix.middle",
+      "text": "이 주택들의 부를 올리거나(\"이동\"이 이유를 보여줍니다), 그 구역에서 저소득을 허용하세요."
+    },
+    {
+      "key": "cityadvisor.class.fix.high",
+      "text": "이 주택들의 부를 올리거나(\"이동\"이 이유를 보여줍니다), 그 구역에서 중간소득을 허용하세요."
+    },
+    {
+      "key": "cityadvisor.class.card.titleDown",
+      "text": "{0}: 주택이 계층을 내립니다"
+    },
+    {
+      "key": "cityadvisor.class.card.titleAbandon",
+      "text": "{0}: 방치 위험"
+    },
+    {
+      "key": "cityadvisor.class.card.cause",
+      "text": "이 주택들에 {0}명이 삽니다. 그들의 부가 지탱하는 인원은 {1}명입니다. 수요가 하루 약 {2}씩 떨어집니다."
+    },
+    {
+      "key": "cityadvisor.class.card.consequence",
+      "text": "약 {0} 후, 게임은 이 계층에서 가장 가난한 주택을 강등하거나 방치합니다."
+    },
+    {
+      "key": "cityadvisor.risk.flood.title",
+      "text": "곧 방치될 침수 주택: {0}"
+    },
+    {
+      "key": "cityadvisor.risk.flood.cause",
+      "text": "게임이 이 부지에서 물을 찾고 있습니다. 5번 확인 후 주택을 방치합니다. 최악은 5번 중 {0}번입니다."
+    },
+    {
+      "key": "cityadvisor.risk.flood.fix",
+      "text": "이 부지의 물을 없애거나 다른 용도로 지정하세요."
+    },
+    {
+      "key": "cityadvisor.risk.road.title",
+      "text": "곧 방치될 도로 없는 주택: {0}"
+    },
+    {
+      "key": "cityadvisor.risk.road.cause",
+      "text": "이 부지는 도로를 잃었습니다. 5번 확인 후 게임이 주택을 방치합니다. 최악은 5번 중 {0}번입니다."
+    },
+    {
+      "key": "cityadvisor.risk.road.fix",
+      "text": "이 부지를 다시 도로에 연결하세요."
+    },
+    {
+      "key": "cityadvisor.risk.route.title",
+      "text": "곧 방치될 직장 경로 없는 주택: {0}"
+    },
+    {
+      "key": "cityadvisor.risk.route.cause",
+      "text": "대부분의 주민이 직장으로 가는 경로를 찾지 못합니다. 긴 통근이 아니라 길이 없습니다. 최악은 5번 중 {0}번입니다."
+    },
+    {
+      "key": "cityadvisor.risk.route.fix",
+      "text": "이 거리를 일자리 지역에 연결하세요. 끊긴 도로와 막다른 길을 찾으세요."
+    },
+    {
+      "key": "cityadvisor.risk.land.title",
+      "text": "곧 방치될 지가가 너무 낮은 주택: {0}"
+    },
+    {
+      "key": "cityadvisor.risk.land.cause",
+      "text": "이 건물들은 지가가 지탱하는 것보다 층이 많습니다. 최악은 5번 중 {0}번입니다."
+    },
+    {
+      "key": "cityadvisor.risk.land.fix",
+      "text": "지가를 올리세요: 공원, 치안, 나무가 있는 보도. 또는 구역 높이를 낮추세요."
+    },
+    {
+      "key": "cityadvisor.risk.noDown.title",
+      "text": "강등할 수 없는 {1} 주택: {0}"
+    },
+    {
+      "key": "cityadvisor.risk.noDown.cause",
+      "text": "{0} 주택이 너무 많습니다. 이들은 강등할 수 없습니다: 구역이 {1}을(를) 허용하지 않습니다. 수요가 계속 떨어지면 방치됩니다."
+    },
+    {
+      "key": "cityadvisor.risk.noDown.causeLow",
+      "text": "저소득 주택이 너무 많습니다. 저소득은 더 내려갈 수 없습니다. 수요가 계속 떨어지면 가장 가난한 주택이 방치됩니다."
+    },
+    {
+      "key": "cityadvisor.risk.noDown.fix",
+      "text": "이 계층을 더 지정하지 마세요. 이 주택들의 부를 올리거나, 그 구역에서 하위 계층을 허용하세요."
+    },
+    {
+      "key": "cityadvisor.risk.down.title",
+      "text": "강등될 {1} 주택: {0}"
+    },
+    {
+      "key": "cityadvisor.risk.down.cause",
+      "text": "{0} 주택이 너무 많습니다. 토지가 맞으면 가장 가난한 주택이 {1}(으)로 내려갑니다."
+    },
+    {
+      "key": "cityadvisor.risk.down.fix",
+      "text": "지키려면 부를 올리세요. \"이동\"이 각 주택이 가난한 이유를 보여줍니다."
+    },
+    {
+      "key": "cityadvisor.risk.consequence",
+      "text": "게임이 이 주택들을 방치합니다. 주민은 도시를 떠납니다."
+    },
+    {
+      "key": "cityadvisor.risk.counter",
+      "text": "5번 중 {0}번 확인"
+    },
+    {
+      "key": "cityadvisor.risk.banner.soon",
+      "text": "곧 방치됨: {0}."
+    },
+    {
+      "key": "cityadvisor.risk.banner.down",
+      "text": "이 주택은 {0}(으)로 내려갑니다."
+    },
+    {
+      "key": "cityadvisor.risk.banner.noDown",
+      "text": "이 주택은 강등할 수 없습니다. 수요가 계속 떨어지면 방치됩니다."
+    },
+    {
+      "key": "cityadvisor.risk.short.flood",
+      "text": "침수"
+    },
+    {
+      "key": "cityadvisor.risk.short.road",
+      "text": "도로 없음"
+    },
+    {
+      "key": "cityadvisor.risk.short.route",
+      "text": "직장 경로 없음"
+    },
+    {
+      "key": "cityadvisor.risk.short.land",
+      "text": "지가가 너무 낮음"
+    },
+    {
+      "key": "cityadvisor.risk.short.demand",
+      "text": "수요 부족"
+    },
+    {
+      "key": "cityadvisor.alert.workers.causeHired",
+      "text": "이제 필요한 근로자가 모두 있습니다. 게임의 경고는 나중에 사라집니다."
+    },
+    {
+      "key": "cityadvisor.alert.workers.fixWait",
+      "text": "지금은 할 일이 없습니다. 며칠 기다리세요."
+    },
+    {
+      "key": "cityadvisor.alert.workers.fixNew",
+      "text": "새 건물입니다. 처음 3개월 동안 직원을 고용합니다. 기다린 다음 다시 확인하세요."
+    },
+    {
+      "key": "cityadvisor.alert.workers.fixRoute",
+      "text": "주택을 더 지정하지 마세요. {3}명이 일자리가 없습니다. 그들의 주택을 도로나 버스 노선으로 이 건물들과 연결하세요."
+    },
+    {
+      "key": "cityadvisor.cause.networkFull",
+      "text": "네트워크가 거의 가득 찼습니다. 100%를 넘으면 도시는 건설을 멈춥니다."
+    },
+    {
+      "key": "cityadvisor.fix.networkExpand",
+      "text": "{1}에서 확장 사용: {2}, 그다음 월 +{3}, 그 건물의 용량 {4}% 증가. 새 건물보다 저렴합니다."
+    },
+    {
+      "key": "cityadvisor.coach.do.elementary",
+      "text": "주택 근처에 초등학교를 지으세요 (서비스 계획 버튼에서 위치를 볼 수 있습니다)."
+    },
+    {
+      "key": "cityadvisor.coach.do.highSchool",
+      "text": "주택 근처에 고등학교를 지으세요."
+    },
+    {
+      "key": "cityadvisor.coach.effect.highSchool",
+      "text": "고등학교는 교육 수준의 30%입니다."
+    },
+    {
+      "key": "cityadvisor.coach.edu.highSchool",
+      "text": "이 도시에는 고등학교가 없습니다. 교육 수준의 30%입니다."
+    },
+    {
+      "key": "cityadvisor.coach.edu.elementary",
+      "text": "이 도시에는 아직 초등학교가 없습니다."
+    },
+    {
+      "key": "cityadvisor.advice.notNeeded.causeUniversity",
+      "text": "작은 도시에서는 대학에 가는 주민이 적고, 매달 비용도 많이 듭니다. 주민이 {1}명이 될 때까지 기다리세요. 현재 {2}명입니다."
+    },
+    {
+      "key": "cityadvisor.coach.do.firstHospital",
+      "text": "잔액으로 매달 감당할 수 있을 때 주택 근처에 병원을 지으세요."
+    },
+    {
+      "key": "cityadvisor.coach.health.noHospital",
+      "text": "이 도시에는 병원이 없습니다. 건강은 매우 낮은 상태로 머뭅니다."
+    },
+    {
+      "key": "cityadvisor.advice.prepare.title",
+      "text": "{0}: 준비하세요"
+    },
+    {
+      "key": "cityadvisor.advice.prepare.cause",
+      "text": "게임은 주민 {1}명부터 이것을 기대합니다. 현재 {2}명입니다."
+    },
+    {
+      "key": "cityadvisor.advice.prepare.fix",
+      "text": "돈을 모으고 주택 근처에 자리를 남겨 두세요. 주민 {1}명에 도달하기 전에 지으세요."
+    },
+    {
+      "key": "cityadvisor.advice.prepare.causeStar",
+      "text": "다음 별에는 건강 50이 필요합니다. 병원이 없으면 건강은 매우 낮게 유지됩니다."
+    },
+    {
+      "key": "cityadvisor.advice.prepare.fixStar",
+      "text": "돈을 모으고 주택 근처에 자리를 남겨 두세요. 매달 수지로 감당할 수 있을 때 지으세요."
+    },
+    {
+      "key": "cityadvisor.advice.fix.expandCheaper",
+      "text": "{3}에서 확장을 사용하세요. 새 자리 하나의 비용이 새 건물보다 적습니다."
+    },
+    {
+      "key": "cityadvisor.finance.negative.fixEmpty",
+      "text": "아직 세금을 내는 주민이 없습니다. 먼저 주택과 상업 시설을 지정하세요."
+    },
+    {
+      "key": "cityadvisor.coach.class.protectMiddle",
+      "text": "중간 소득 주택을 먼저 보호하세요: 버려질 위험이 있습니다."
+    },
+    {
+      "key": "cityadvisor.coach.class.heading",
+      "text": "도시의 방향: {0}%"
+    },
+    {
+      "key": "cityadvisor.coach.class.allSteps",
+      "text": "모든 단계를 하면 도시는 약 {0}%로 향합니다 (목표 {1}%)."
+    },
+    {
+      "key": "cityadvisor.coach.class.allStepsShort",
+      "text": "모든 단계를 하면 도시는 약 {0}%로 향합니다 (목표 {1}%). 아직 {2}포인트가 부족합니다."
+    },
+    {
+      "key": "cityadvisor.coach.effect.wealthGoal",
+      "text": "주택당 최대 +{0} 부: 목표 +{1}점."
+    },
+    {
+      "key": "cityadvisor.coach.effect.wealthGoal.one",
+      "text": "주택당 최대 +{0} 부: 목표 +{1}점."
+    },
+    {
+      "key": "cityadvisor.coach.effect.wealthGoalLess",
+      "text": "주택당 최대 +{0} 부: 목표 1점 미만."
+    },
+    {
+      "key": "cityadvisor.coach.do.taxClassFree",
+      "text": "{0}의 세금을 {1}%로 낮추세요. 아무도 내지 않으므로 비용이 들지 않습니다."
+    },
+    {
+      "key": "cityadvisor.coach.do.taxClassTo",
+      "text": "{0}의 세금을 {1}%로 낮추세요."
+    },
+    {
+      "key": "cityadvisor.coach.do.fundingTax",
+      "text": "{0}의 세금을 1포인트 올려 그 비용을 충당하세요."
+    },
+    {
+      "key": "cityadvisor.coach.effect.fundingGain",
+      "text": "한 달에 약 {0}을 가져옵니다. 이 산업의 투자는 {1}% 줄어듭니다."
+    },
+    {
+      "key": "cityadvisor.coach.effect.fundingUnknown",
+      "text": "한 달에 약 {0}을 가져옵니다. 게임이나 다른 모드가 투자 규칙을 바꿔서 투자 감소는 표시하지 않습니다."
+    },
+    {
+      "key": "cityadvisor.finance.idleFund.gain",
+      "text": "기금에 {0}이 있으면 한 달에 약 {1}을 법니다(연 {2}%). 준비금이 부채보다 많으면 인플레이션을 최대 1포인트 낮춥니다."
+    },
+    {
+      "key": "cityadvisor.busadvice.slow.lossNote",
+      "text": "가장 느린 도로({3} m, 차선 {4}개)가 노선 시간의 {5}%를 차지합니다. 표시한 도로 합계: {6}%. 현재 버스 전용차로: {7} / {8} m."
+    },
+    {
+      "key": "cityadvisor.action.showJunction",
+      "text": "교차로 보기"
+    },
+    {
+      "key": "cityadvisor.action.showLossStreets",
+      "text": "도로 보기 ({0})"
+    },
+    {
+      "key": "cityadvisor.action.showCorridorStreets",
+      "text": "도로 표시"
+    },
+    {
+      "key": "cityadvisor.action.showDetour",
+      "text": "우회 표시"
+    },
+    {
+      "key": "cityadvisor.result.title.better",
+      "text": "개선: {0}"
+    },
+    {
+      "key": "cityadvisor.result.title.same",
+      "text": "거의 변화 없음: {0}"
+    },
+    {
+      "key": "cityadvisor.result.title.worse",
+      "text": "확인하세요: {0}"
+    },
+    {
+      "key": "cityadvisor.result.line",
+      "text": "노선 {0}에 버스 전용차로가 늘어난 뒤, 속도가 {1}%에서 {2}%로 바뀌었습니다.\n100%는 도로가 비어 있을 때의 속도입니다."
+    },
+    {
+      "key": "cityadvisor.result.service",
+      "text": "{0}을(를) 건설한 뒤, 이 서비스의 이용률이 {1}%에서 {2}%로 바뀌었습니다."
+    },
+    {
+      "key": "cityadvisor.result.tax",
+      "text": "{0} 세율: {1}%에서 {2}%로.\n이 변경 이후 월간 잔액이 {3}에서 {4}로 바뀌었습니다."
+    },
+    {
+      "key": "cityadvisor.result.taxGoal",
+      "text": "별은 {0}% 이하를 요구합니다. 현재 {1}%입니다."
+    },
+    {
+      "key": "cityadvisor.result.mixed",
+      "text": "같은 기간에 다른 변화도 있었으므로, 이것이 당신의 변경 때문만은 아닙니다."
+    },
+    {
+      "key": "cityadvisor.result.next.line",
+      "text": "다음 단계: 지금 이 노선을 가장 많이 늦추는 도로를 확인하세요."
+    },
+    {
+      "key": "cityadvisor.result.next.jobs",
+      "text": "다음 단계: 일자리를 채우세요. {1}개 중 {0}명이 근무 중입니다."
+    },
+    {
+      "key": "cityadvisor.result.next.plan",
+      "text": "다음 단계: 이 서비스의 계획을 다시 여세요."
+    },
+    {
+      "key": "cityadvisor.result.next.tax",
+      "text": "다음 단계: 이 변경이 필요 없다면 {0}%로 되돌리세요."
+    },
+    {
+      "key": "cityadvisor.result.dismiss",
+      "text": "닫기"
+    },
+    {
+      "key": "cityadvisor.result.title.plan",
+      "text": "결과: {0}"
+    },
+    {
+      "key": "cityadvisor.lotCheck.title.empty",
+      "text": "여기에 아무것도 지어지지 않는 이유"
+    },
+    {
+      "key": "cityadvisor.lotCheck.title.up",
+      "text": "이 건물이 올라가지 않는 이유"
+    },
+    {
+      "key": "cityadvisor.lotCheck.title.grow",
+      "text": "이 건물이 성장하지 않는 이유"
+    },
+    {
+      "key": "cityadvisor.lotCheck.zoneFloors",
+      "text": "구역의 층수: 허용 {0}, 필요 {1}"
+    },
+    {
+      "key": "cityadvisor.lotCheck.maxHeight",
+      "text": "이 건물은 같은 종류의 최대 높이이거나 그에 가깝습니다. 더 성장하지 않습니다."
+    },
+    {
+      "key": "cityadvisor.business.productivity",
+      "text": "생산성: {0}/100"
+    },
+    {
+      "key": "cityadvisor.business.note",
+      "text": "생산성이 낮아도 성장은 멈추지 않습니다. 이 사업체에서 걷는 세금 수입이 줄어듭니다."
+    },
+    {
+      "key": "cityadvisor.business.brake",
+      "text": "주요 장애 요인: {0} (−{1}점)"
+    },
+    {
+      "key": "cityadvisor.business.gameCause",
+      "text": "게임 패널의 표시: {0} (−{1}점). 게임은 교육, 삶의 질, 세금만 비교합니다."
+    },
+    {
+      "key": "cityadvisor.business.noWorkers",
+      "text": "근로자가 없습니다. 주택에서 이곳까지의 경로를 확인하세요."
+    },
+    {
+      "key": "cityadvisor.business.jobs",
+      "text": "빈 일자리"
+    },
+    {
+      "key": "cityadvisor.business.fix.jobs",
+      "text": "근처에 주택을 지정하거나 출근 경로를 개선하세요."
+    },
+    {
+      "key": "cityadvisor.business.education",
+      "text": "근로자의 교육 수준"
+    },
+    {
+      "key": "cityadvisor.business.fix.education",
+      "text": "근로자의 집 근처에 학교 정원을 늘리세요."
+    },
+    {
+      "key": "cityadvisor.business.quality",
+      "text": "근로자의 삶의 질"
+    },
+    {
+      "key": "cityadvisor.business.fix.quality",
+      "text": "주택 근처의 공원, 치안, 보건을 개선하세요."
+    },
+    {
+      "key": "cityadvisor.business.taxes",
+      "text": "세금"
+    },
+    {
+      "key": "cityadvisor.business.fix.taxes",
+      "text": "예산이 허락하면 이 업종의 세금을 낮추세요."
+    },
+    {
+      "key": "cityadvisor.business.environment",
+      "text": "주변 환경"
+    },
+    {
+      "key": "cityadvisor.business.fix.environment",
+      "text": "근처에 공원과 나무를 추가하세요."
+    },
+    {
+      "key": "cityadvisor.business.rent",
+      "text": "임대료"
+    },
+    {
+      "key": "cityadvisor.business.security",
+      "text": "치안"
+    },
+    {
+      "key": "cityadvisor.business.fix.security",
+      "text": "여기에 경찰 순찰을 추가하세요."
+    },
+    {
+      "key": "cityadvisor.business.delivery",
+      "text": "긴 배송 시간"
+    },
+    {
+      "key": "cityadvisor.business.fix.delivery",
+      "text": "이곳까지 가는 도로를 개선하세요."
+    },
+    {
+      "key": "cityadvisor.business.utilities",
+      "text": "전기, 수도 또는 하수"
+    },
+    {
+      "key": "cityadvisor.business.fix.utilities",
+      "text": "용량을 추가하세요."
+    },
+    {
+      "key": "cityadvisor.lotCheck.access",
+      "text": "도로와 마른 땅"
+    },
+    {
+      "key": "cityadvisor.lotCheck.utilities",
+      "text": "도시의 전력과 물이 충분함"
+    },
+    {
+      "key": "cityadvisor.lotCheck.demand",
+      "text": "{0} 수요: 현재 {1}, 필요 {2}"
+    },
+    {
+      "key": "cityadvisor.lotCheck.landMin",
+      "text": "땅 가치: 현재 {0}, 필요 {1}"
+    },
+    {
+      "key": "cityadvisor.lotCheck.landFit",
+      "text": "100번 시도 중 약 {1}번 이 땅은 {0}에 맞음"
+    },
+    {
+      "key": "cityadvisor.lotCheck.wait",
+      "text": "마지막 공사 후 3개월: {0} 남음"
+    },
+    {
+      "key": "cityadvisor.lotCheck.wealth",
+      "text": "주택의 부: 현재 {0}, 필요 {1}"
+    },
+    {
+      "key": "cityadvisor.lotCheck.allowed",
+      "text": "이 구역에서 {0} 허용됨"
+    },
+    {
+      "key": "cityadvisor.lotCheck.half",
+      "text": "새 건물은 주민의 절반 이상을 유지함"
+    },
+    {
+      "key": "cityadvisor.lotCheck.ok",
+      "text": "모두 준비됐습니다. 게임은 한 번에 몇 개의 부지만 짓으니 기다리세요."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.utilities",
+      "text": "먼저 {0}을(를) 추가하세요. 그 전까지는 도시 전체에서 아무것도 지어지지 않습니다."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.demand",
+      "text": "지금은 {0} 구역을 더 지정하지 마세요. 수요가 오를 때까지 기다리세요."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.smaller",
+      "text": "이 부지는 수요에 비해 너무 큽니다. 더 작게 만들거나 최소 층수를 낮추세요."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.allow",
+      "text": "이 구역에서 {0}을(를) 허용하세요."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.wait",
+      "text": "할 일 없음: 기다리세요."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.floors",
+      "text": "구역의 최대 층수를 올리세요."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.road",
+      "text": "이 부지의 앞쪽에 도로를 연결하세요."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.flood",
+      "text": "이 부지는 물에 잠겨 있습니다. 더 높은 땅에 지정하거나 물이 빠질 때까지 기다리세요."
+    },
+    {
+      "key": "cityadvisor.lotCheck.waitOk",
+      "text": "마지막 공사 후 3개월"
+    },
+    {
+      "key": "cityadvisor.lotCheck.allowedAny",
+      "text": "이 구역에서 최소 한 개의 등급이 허용됨"
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.allowAny",
+      "text": "이 구역에서 최소 한 개의 등급을 허용하세요."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.demandWait",
+      "text": "{0}의 수요가 오를 때까지 기다리세요."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.land",
+      "text": "근처에 공원과 서비스를 늘려 땅 가치를 올리거나, 더 낮은 등급을 허용하세요."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.landHome",
+      "text": "근처에 공원과 서비스를 늘려 땅 가치를 올리세요."
+    },
+    {
+      "key": "cityadvisor.lotCheck.landZone",
+      "text": "구역이 허용하는 층수가 이 건물의 층수보다 적음"
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.landCheap",
+      "text": "이곳 땅은 {0}에 비해 너무 쌉니다. 가치를 올리거나 더 낮은 등급을 허용하세요."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.landDear",
+      "text": "이곳 땅은 {0}에 비해 너무 비쌉니다. 더 높은 등급을 허용하거나 최대 층수를 올리세요."
+    },
+    {
+      "key": "cityadvisor.contract.lotCheck",
+      "text": "아무것도 지어지지 않는 이유"
+    },
+    {
+      "key": "cityadvisor.zone.show",
+      "text": "위치 보기"
+    },
+    {
+      "key": "cityadvisor.zone.emptyFirst",
+      "text": "{1}용 빈 부지가 이미 {0}개 있습니다. 먼저 채우세요."
+    },
+    {
+      "key": "cityadvisor.zone.areas",
+      "text": "표시된 도로에는 {0}에 맞는 땅이 있고 근처에 일자리가 없는 사람이 {1}명 있습니다. 옆의 빈 땅을 찾으세요."
+    },
+    {
+      "key": "cityadvisor.zone.emptyCause",
+      "text": "{1}용 빈 부지가 이미 {0}개 있습니다. 대부분 이것을 기다립니다: {2}."
+    },
+    {
+      "key": "cityadvisor.zone.cause.access",
+      "text": "도로 또는 마른 땅"
+    },
+    {
+      "key": "cityadvisor.zone.cause.utilities",
+      "text": "도시의 전력 또는 물"
+    },
+    {
+      "key": "cityadvisor.zone.cause.demand",
+      "text": "더 많은 수요"
+    },
+    {
+      "key": "cityadvisor.zone.cause.land",
+      "text": "다른 가치의 땅"
+    },
+    {
+      "key": "cityadvisor.zone.cause.turn",
+      "text": "건설 차례"
     }
   ]
 }

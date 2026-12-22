@@ -18,7 +18,7 @@ namespace CityAdvisor.src.Core.Analysis
 
             var buildingGroups = reports
                 .Where(r => r.NeedsAttention || r.IsWatch)
-                .GroupBy(r => (r.Category, r.Diagnosis.Problem));
+                .GroupBy(r => (r.Category, r.Diagnosis.Problem, Kind: KindOf(r)));
 
             foreach (var group in buildingGroups)
             {
@@ -31,7 +31,8 @@ namespace CityAdvisor.src.Core.Analysis
                     members,
                     open.Sum(r => r.Snapshot.Users),
                     open.Sum(r => r.Snapshot.Capacity),
-                    networkLoad: 0f));
+                    networkLoad: 0f,
+                    group.Key.Kind));
             }
 
             groups.AddRange(NetworkGroups(reports, city));
@@ -45,6 +46,15 @@ namespace CityAdvisor.src.Core.Analysis
                 .OrderByDescending(g => g.Severity)
                 .ThenByDescending(g => g.Buildings.Count)
                 .ToList();
+        }
+
+        /// <summary>
+        /// 1.3.2: one card per school type. A full high school and a full elementary school were one card "2 of Education: full",
+        /// whose solution spoke only of the elementary school.
+        /// </summary>
+        private static string KindOf(BuildingReport r)
+        {
+            return r.Category != Category.Education ? string.Empty : r.Snapshot.Service?.ToString() ?? r.Snapshot.TypeName ?? string.Empty;
         }
 
         /// <summary>
@@ -114,7 +124,9 @@ namespace CityAdvisor.src.Core.Analysis
                     .ToList();
                 if (members.Count > 0)
                 {
-                    yield return new ProblemGroup(category, ProblemId.NetworkExpenses, Severity.Warning, members, 0f, use.Capacity, load);
+                    // 1.3.2: the only building of the network: there is nothing to do but grow, so it is not a warning.
+                    Severity level = reports.Count(r => r.Category == category && r.IsOpen) == 1 ? Severity.Watch : Severity.Warning;
+                    yield return new ProblemGroup(category, ProblemId.NetworkExpenses, level, members, 0f, use.Capacity, load);
                 }
             }
         }

@@ -25,7 +25,48 @@ namespace CityAdvisor.src.Core.Pipeline
             AddNeeds(ref h, input.LotNeeds);
             AddCity(ref h, input.City);
             AddServices(ref h, input.Services);
+            AddZone(ref h, input.City, input.BusAdvice?.Roads);
             return h.Value;
+        }
+
+        /// <summary>
+        /// 1.6.0 §4.9.8: what chooses the streets of "Ver dónde". The streets are chosen after this, on the analysis thread, so their
+        /// inputs are in the hash: the lots, the empty ones, the people without work and the roads.
+        /// </summary>
+        private static void AddZone(ref Fnv h, CityState city, IReadOnlyList<CityAdvisor.src.Core.Transit.RoadSnapshot> roads)
+        {
+            CityAdvisor.src.Core.Zoning.ZoneFacts zone = city?.Zone;
+            if (zone == null)
+            {
+                h.Add(-5);
+                return;
+            }
+
+            h.Add(zone.Sector);
+            h.Add(zone.EmptyLots);
+            foreach (CityAdvisor.src.Core.Zoning.ZoneCause cause in zone.Causes)
+            {
+                h.Add((int)cause);
+            }
+            h.Add(zone.Lots.Count);
+            for (int i = 0; i < zone.Lots.Count; i++)
+            {
+                CityAdvisor.src.Core.Zoning.ZoneLot lot = zone.Lots[i];
+                h.Add(unchecked((((int)lot.At.X * 73856093) ^ ((int)lot.At.Z * 19349663)) * 2) + (lot.Fits ? 1 : 0));
+            }
+            if (city.WealthHomes != null)
+            {
+                for (int i = 0; i < city.WealthHomes.Count; i++)
+                {
+                    h.Add(city.WealthHomes[i].Workers - city.WealthHomes[i].Employed);
+                }
+            }
+            h.Add(roads?.Count ?? 0);
+            for (int i = 0; roads != null && i < roads.Count; i++)
+            {
+                h.Add(roads[i].Index);
+                h.Add((roads[i].IsHighway ? 1 : 0) | (roads[i].IsPedestrian ? 2 : 0));
+            }
         }
 
         /// <summary>The fingerprint of one building: the panel uses it to see that the detail of a selected building did not change.</summary>
@@ -165,6 +206,24 @@ namespace CityAdvisor.src.Core.Pipeline
                 }
             }
 
+            // P1 to P3: the wealth of the homes and the game's abandon counters.
+            h.Add(city.WealthHomes?.Count ?? -1);
+            if (city.WealthHomes != null)
+            {
+                for (int i = 0; i < city.WealthHomes.Count; i++)
+                {
+                    CityAdvisor.src.Core.Outcomes.HomeWealthInput w = city.WealthHomes[i];
+                    h.Add(w.LotIndex);
+                    h.Add(w.GameWealth, 1);
+                    h.Add(w.Occupants);
+                    h.Add(w.FloodChecks);
+                    h.Add(w.RoadlessPasses);
+                    h.Add(w.NoRoutePasses);
+                    h.Add(w.LowLandValuePasses);
+                    h.Add(((int)w.Class << 2) | (w.InAbandonList ? 1 : 0) | (w.LowerClassAllowed ? 2 : 0));
+                }
+            }
+
             if (city.Crime != null)
             {
                 h.Add(city.Crime.Count);
@@ -191,6 +250,7 @@ namespace CityAdvisor.src.Core.Pipeline
                 {
                     h.Add((int)city.AlertSpots[i].Alert);
                     h.Add(city.AlertSpots[i].LotIndex);
+                    h.Add((int)city.AlertSpots[i].Kind);
                 }
             }
 
@@ -275,6 +335,15 @@ namespace CityAdvisor.src.Core.Pipeline
                 h.Add(f.DebtTrend12 ?? float.NaN, 100);
                 h.Add(f.Spending?.Count ?? 0);
                 h.Add(f.Taxes?.Count ?? 0);
+                if (f.Taxes != null)
+                {
+                    foreach (CityAdvisor.src.Core.City.TaxLine t in f.Taxes)
+                    {
+                        h.Add(t.Rate, 10);
+                        h.Add(t.Income, 1);
+                        h.Add(t.GameInvestment ?? -1f, 1000);   // Design 2.3: another investment rule changes the tax advice
+                    }
+                }
             }
 
             CityAdvisor.src.Core.City.MilestoneSnapshot m = overview.Milestones;
@@ -314,6 +383,20 @@ namespace CityAdvisor.src.Core.Pipeline
                 AddClass(ref h, e.High);
                 h.Add(e.Schools?.Count ?? 0);
                 h.Add(e.NoUniversityShare, 100);
+                h.Add(e.HasElementary);   // 1.3.2 F1
+                h.Add(e.HasHighSchool);
+            }
+
+            h.Add(overview.WarmingUp);
+            h.Add(overview.Settling);
+            CityAdvisor.src.Core.City.ClassPotentials cp = overview.Classes;
+            if (cp != null)
+            {
+                h.Add(cp.Informal, 0.1);
+                h.Add(cp.Low, 0.1);
+                h.Add(cp.Middle, 0.1);
+                h.Add(cp.High, 0.1);
+                h.Add(cp.Population, 0.1);
             }
 
             CityAdvisor.src.Core.City.DemandSnapshot dm = overview.Demand;
@@ -344,6 +427,9 @@ namespace CityAdvisor.src.Core.Pipeline
             h.Add(c.AvgWealth, 1);
             h.Add(c.ReadyToUpgrade);
             h.Add(c.AvgProductivity, 1);
+            h.Add(c.AvgPropertyRent ?? -1f, 1);
+            h.Add(c.AvgLandAffordable ?? -1f, 1);
+            h.Add(c.AvgBuildingAffordable ?? -1f, 1);
         }
 
         private static void AddServices(ref Fnv h, IReadOnlyDictionary<CoverageService, CityAdvisor.src.Core.Planning.ServiceNumbers> services)

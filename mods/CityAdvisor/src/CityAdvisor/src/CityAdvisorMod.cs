@@ -4,11 +4,15 @@ using CityAdvisor.src.Core.City;
 using CityAdvisor.src.Core.Coverage;
 using CityAdvisor.src.Core.Domain;
 using CityAdvisor.src.Core.Fleet;
+using CityAdvisor.src.Core.History;
 using CityAdvisor.src.Core.Localization;
 using CityAdvisor.src.Core.Pipeline;
 using CityAdvisor.src.Core.Robustness;
+using CityAdvisor.src.Core.Results;
 using CityAdvisor.src.Core.Rules;
+using CityAdvisor.src.Core.Settings;
 using CityAdvisor.src.Core.Transit;
+using CityAdvisor.src.Core.Zoning;
 using CityAdvisor.src.Game;
 using CityAdvisor.src.Game.Fleet;
 using CityAdvisor.src.Game.Transit;
@@ -21,41 +25,11 @@ using UnityEngine;
 
 // City Advisor for Citystate Metropolis: read-only advice about the city (public services for now).
 // Composition root: creates the parts and wires them. The rules live in Core, the game access in Game,
-// and the windows in UI. See docs/SPEC-v8-city-advisor-phase1.md.
+// and the windows in UI.
 namespace CityAdvisor.src
 {
     public class CityAdvisorMod : SGCodeMod, IPanelHost
     {
-        [Serializable]
-        public class Settings
-        {
-            public int schema;               // 0 = v1 file. 2 = v2. 3 = markers off by default. 4 = sub-type chips. 5 = map layers. 6 = vehicles. 7 = every fleet on.
-            public bool showMarkers;         // Off by default: the map starts clean.
-            public bool showLabels = true;
-            public float markerScale = 1f;   // 0.6 .. 1.6
-            public bool showRings;           // 400 m reference rings. Off by default.
-            public float ringOpacity;        // Ring strength (fill opacity), 0.02 .. 0.30. 0 = default 0.08.
-            public IconPlacement icon = new();   // Floating icon position and dock choice
-            public int sortKey;                  // Buildings tab sort (BuildingSort). 0 = usage.
-            public int filterKey;                // Buildings tab status filter (BuildingFilter). 0 = all.
-            public string language;              // The mod's language. Null = the game's language.
-            public int levelKey;                 // v3 education level filter. Migrated to subTypes once, then 0.
-            public List<int> subTypes = new();   // Chosen sub-types (ServiceKind) of the chosen category. Empty = all.
-            public bool keepFilter;              // The panel's filter also applies to F6 with the panel closed.
-            public List<int> keptCategories = new();   // That filter's categories (Category). Used only with keepFilter.
-            public List<TransitLayerSettings> transitLayers = new();   // v5: lines, stops and vehicles per transit mode
-            public bool showNatureSources = true;   // v5: green dots on trees, flowers, decorations and fences
-            public bool showLowNature = true;       // v5: homes with nature below 50 (gold) or 35 (red)
-            public float textScale;                 // Size of the panel texts, 0.8 .. 1.5. 0 = default 1 (files before this field).
-            public List<FleetLayerSettings> fleetLayers = new();   // v6: vehicles on the map, per fleet
-            public bool diagnostics;                // Developer log lines and self-checks. Off by default; set in settings.json.
-            public bool welcomeDone;                // The welcome tour was finished or skipped: it is not shown again on start.
-            public int theme;                       // 1.2.1: 0 = light, 1 = dark (UiTheme).
-            public string lastSeenVersion;          // 1.2.1: the last version whose "What's new" window the player saw. Null = never.
-            public List<string> seenNew = new();    // 1.2.1: ids of the NEW chips already clicked (WhatsNew.ChipIds).
-            public int newCityLoads;                // 1.2.1: city loads since the update; the NEW chips go away after three.
-        }
-
         private const int SettingsSchema = 7;
         private readonly SaveDebounce settingsSave = new();   // R-08: settings.json is written 0.5 s after the last change
 
@@ -72,9 +46,14 @@ namespace CityAdvisor.src
 
         public static CityAdvisorMod Instance;
 
-        public Settings settings;
+        public CityAdvisorSettings settings;
+        /// <summary>True when settings.json could not be read: the defaults are used, and the file is written again only after a setting changes.</summary>
+        private bool settingsDamaged;
+        /// <summary>The player changed something since the load (SaveSettings): a damaged file may be replaced, after a copy to .bak.</summary>
+        private bool settingsEdited;
         public SGModKey markersKey;   // Shows or hides the markers. Key names stay in English.
         public SGModKey windowKey;    // Opens or closes the panel
+        private IReadOnlyList<OtherModBuilding> otherModBuildings = Array.Empty<OtherModBuilding>();   // Design 2.4, from the last scan
 
         private readonly GameReader reader = new();
 
@@ -87,6 +66,18 @@ namespace CityAdvisor.src
         private ModButton button;
         private readonly UsageHistory history = new();
         private readonly CityTrendHistory cityTrends = new();
+
+        /// <summary>1.6.0 §3.2: the follow-ups of the changes ("before → after") and the cards the panel shows.</summary>
+        private readonly ResultTracker resultTracker = new();
+
+        /// <summary>1.6.0 §3.8: the four histories as one file, and what keeps that file safe between a load and the saves.</summary>
+        private readonly CityHistory savedHistory;
+        private readonly HistoryVault vault = new();
+        private const int HistoryRetryMax = 24;          // 1.7.0 A1: 24 tries, 5 s apart: 2 minutes
+        private const float HistoryRetryEvery = 5f;
+        private int historyRetries;
+        private float nextHistoryRetry;
+        private IReadOnlyList<ResultCard> resultCards = new ResultCard[0];
         private readonly FleetIdleTracker fleetIdle = new();   // Scans in a row with no bus of a depot in use
         private InsightTexts insight;
         private bool monthDue;     // A new month started: the next scan records one history sample
@@ -95,6 +86,7 @@ namespace CityAdvisor.src
         private AdviceTexts adviceTexts;
         private PlanTexts planTexts;
         private CityReport report = Empty();
+        private ZoneGuide zoneGuide;   // 1.6.0 §4.3: where to zone for jobs, from the last scan. Null when not known
         private readonly HashSet<Category> filter = new();   // Chosen categories. Empty = all.
         // What the bottom box shows (SPEC v8.5): one building or one problem card, never both.
         private readonly PanelSelection selection = new();
@@ -147,16 +139,29 @@ namespace CityAdvisor.src
         private readonly SettingsPanel settingsPanel = new();
         private readonly WelcomePanel welcome = new();   // The welcome tour (SPEC welcome-tour)
         private float cityReadyAt;                        // Time of OnCityReady: the tour waits WelcomeDelay after it
+        private float startupWaited;                      // 1.7.0 A5: seconds the tour waited for another open window (see StartupMayOpen)
+        private bool startupClear;                        // R7: the gate has opened in this city: the window search stops
+        private bool canvasesLogged;                      // 1.7.0 A4 step 1: the canvases of this city are in the log
+        private UnityEngine.UI.Button toolButton;         // 1.7.0 A4: the game's toolbar button of the mod (AddToolButton), when it was made
 
         // Transit and nature map layers (v8.2). One source per transit mode.
         private readonly IReadOnlyList<ITransitSource> transitSources = new ITransitSource[] { new BusTransitSource() };
         private readonly MapLayers layers = new();
         private IReadOnlyList<TransitLine> transitLines = new TransitLine[0];
+        private bool trafficSettling;   // 1.6.0 §1.9.3: the traffic is still measured (before the first 20 passes), with bus lines
         private IReadOnlyList<NatureSource> natureSources = new NatureSource[0];
         private bool transitShown;          // The transit layer is on the map now
         private bool natureShown;           // The nature layer is on the map now
         private bool healthShown;           // The homes at risk are on the map now
         private string focusId;             // The card whose homes have pulsing rings ("Go to the home" / "Show homes")
+
+        // 1.6.0 §1.4: a focus on a line card (streets, junction, detour) keeps its card while the line settles after an edit.
+        private Advice focusKept;                                   // The last card of the focus that is a line card (null when none)
+        private IReadOnlyList<CongestedRoad> focusKeptRoads = Array.Empty<CongestedRoad>();
+        private bool focusReading;                                  // The focus waits while its line settles ("Reading the line again")
+        private string focusNotice;                                 // The notice of a focus that closed: the line is done, or the advice is no longer needed
+        private double focusBusLaneStart;                           // The bus lane metres of the focused line when the focus started
+        private int focusLineNumber;                                // The number of the focused line, for the notice
         // Vehicles on the map (v8.4)
         private readonly FleetReader fleetReader = new();
         private readonly VehicleMarkers vehicleMarkers = new();
@@ -183,6 +188,18 @@ namespace CityAdvisor.src
         private readonly RoadReader roadReader = new();
         private readonly PipelineMemory memory = new();
         private ScanJob scanJob;                       // Made in OnLoad
+        private readonly LaneGraphReader laneGraphReader = new();   // 1.5.0 P5: the game's lane graph, copied now and then
+        private readonly CityAdvisor.src.Core.Transit.TransitFallback transitFallback = new();   // 1.7.0 A2
+        private readonly CityAdvisor.src.Core.Robustness.LogLimiter transitLog = new();          // 1.7.0 A2
+        private readonly CityAdvisor.src.Game.Transit.WideningReader wideningReader = new();     // 1.7.0 B5.5: the corridor's buildings in the way
+        private readonly System.Diagnostics.Stopwatch widenClock = new();
+        private int widenRoads, widenFrames;
+        private double widenMaxMs;
+        private bool widenBlockLogged;             // 1.7.0 B6 diagnostics: the pause of this read is logged once
+        private string widenLine = string.Empty;   // 1.7.0 B6: the line of the card and the pins of the last read that ended
+        private readonly List<(Vector3 At, Category? Category, int NativeType)> widenPins = new();
+        private bool widenDrawn;                   // False until the first result of this focus is drawn
+        private bool transitUnreadNow;                                                            // 1.7.0 A2: the last transit read had a failed line
         private System.Threading.Tasks.Task<AnalysisOutput> pending;   // The analysis on the worker; one at a time
         private PendingScan pendingScan;
         private bool forceFull;                        // The next analysis runs in full (a new month, a new language)
@@ -209,6 +226,7 @@ namespace CityAdvisor.src
         // IPanelHost
         CityReport IPanelHost.Report => report;
         IReadOnlyList<TransitLine> IPanelHost.TransitLines => transitLines;
+        bool IPanelHost.TrafficSettling => trafficSettling;
         int IPanelHost.HighlightLine => highlightLine;
 
         void IPanelHost.FocusLine(int lineId)
@@ -221,10 +239,16 @@ namespace CityAdvisor.src
             {
                 ClearVehicle();   // The camera goes to the line
                 highlightLine = lineId;
-                MapPoint? centre = transitLines.FirstOrDefault(l => l.Id == lineId)?.Centre;
-                if (centre.HasValue)
+                TransitLine line = transitLines.FirstOrDefault(l => l.Id == lineId);
+                IReadOnlyList<MapPoint> points = line?.Points;
+                if (points != null && points.Count > 1)
                 {
-                    GameServices.MoveTo(centre.Value.X, centre.Value.Y, centre.Value.Z);
+                    // 1.5.0: the whole line on screen, beside the panel.
+                    GameServices.Frame(points.Select(p => new Vector3(p.X, p.Y, p.Z)).ToList(), panel.ScreenRect());
+                }
+                else if (line?.Centre is MapPoint centre)
+                {
+                    GameServices.MoveTo(centre.X, centre.Y, centre.Z);
                 }
             }
             Redraw();
@@ -238,9 +262,35 @@ namespace CityAdvisor.src
 
         CityAdvisor.src.Core.Robustness.ContractState IPanelHost.Contract => contract;
 
-        string IPanelHost.Notice => ContractNotice() ?? scanNotice;
+        // 1.7.0 A3: a read failure shows before a layer failure.
+        string IPanelHost.Notice => ContractNotice() ?? scanNotice ?? LayerNotice();
 
         (string Markers, string Panel) IPanelHost.KeyLabels => (KeyLabel(markersKey), KeyLabel(windowKey));
+        IReadOnlyList<OtherModBuilding> IPanelHost.OtherModBuildings => otherModBuildings;
+
+        /// <summary>Design 2.5: one line per City Advisor key that another mod also uses. Empty when none does. A failure gives no lines.</summary>
+        private List<string> KeyClashTexts()
+        {
+            var lines = new List<string>();
+            try
+            {
+                var keys = SGModAPI.Keys
+                    .Select(k => (Owner: k.mod?.Mod?.Title ?? k.mod?.Name, Key: (int)k.key, Self: ReferenceEquals(k, markersKey) || ReferenceEquals(k, windowKey)))
+                    .ToList();
+                foreach (SGModKey mine in new[] { markersKey, windowKey })
+                {
+                    foreach (string owner in CityAdvisor.src.Core.Robustness.KeyClash.OwnersOf((int)mine.key, keys))
+                    {
+                        lines.Add(formatter.Get(TextKeys.ConfigKeyClash, KeyLabel(mine), owner));
+                    }
+                }
+            }
+            catch (Exception)
+            {
+                return new List<string>();
+            }
+            return lines;
+        }
 
         /// <summary>The short name of the key the player set for an action (the game's own binding).</summary>
         private static string KeyLabel(SGModKey key)
@@ -387,19 +437,30 @@ namespace CityAdvisor.src
             return GameServices.IconFor(category);
         }
 
+        public CityAdvisorMod()
+        {
+            savedHistory = new CityHistory(history, cityTrends, networkHistory, resultTracker.Follow);
+        }
+
         public override void OnLoad()
         {
             Instance = this;
             Log(Scrub("City Advisor " + typeof(CityAdvisorMod).Assembly.GetName().Version.ToString(3) + " loaded."));
-            settings = SGModSettings.Load<Settings>(this);
-            if (settings == null || settings.schema < 2)
+            settings = new CityAdvisorSettings();
+            SettingsStore.LoadResult loaded = SettingsStore.Load(SettingsFolder, settings);
+            settingsDamaged = loaded == SettingsStore.LoadResult.Damaged;
+            if (settingsDamaged)
+            {
+                LogWarning("settings.json cannot be read: the defaults are used. The file is written again only after a setting changes.");
+            }
+            if (settings.schema < 2)
             {
                 // R-08: an old file is replaced by the defaults (a missing file is not a reset). Say so in the log first.
-                if (settings != null && File.Exists(Path.Combine(SettingsFolder, "settings.json")))
+                if (loaded == SettingsStore.LoadResult.Loaded)
                 {
                     LogWarning("settings.json has schema " + settings.schema + " (older than 2): the settings are reset to the defaults.");
                 }
-                settings = new Settings();
+                settings = new CityAdvisorSettings();
             }
 
             GameServices.Diagnostics = settings.diagnostics;
@@ -448,9 +509,9 @@ namespace CityAdvisor.src
                 settings.schema = SettingsSchema;
                 changed = true;
             }
-            if (changed)
+            if (changed && !settingsDamaged)
             {
-                SGModSettings.Save(this, settings);
+                WriteSettings();
             }
 
             settings.markerScale = Mathf.Clamp(settings.markerScale, 0.6f, 1.6f);
@@ -492,9 +553,9 @@ namespace CityAdvisor.src
             Loc.OnLanguageChanged += ApplyLanguage;
 
             // Refresh when the city changes. The scan is throttled (see Tick).
-            SGModAPI.PassCompleted += () => dirty = true;
+            SGModAPI.PassCompleted += () => { dirty = true; CheckLotQueue(); };
             // A lot built or removed while the read runs over several frames: the job drops the removed ones and asks for a new scan.
-            scanJob = new ScanJob(reader, ReadTransit, roadReader.Read);
+            scanJob = new ScanJob(reader, ReadTransit, roadReader.Read, LanesFor, () => transitUnreadNow);
             SGModAPI.LotBuilt += _ => { scanJob.NoteLotBuilt(); dirty = true; };
             SGModAPI.LotRemoved += lot => { scanJob.NoteLotRemoved(LotIndexOf(lot)); dirty = true; };
             // Road edits can move a bus route: its cached shape is sampled again at the next scan, and the roads are read again.
@@ -535,6 +596,11 @@ namespace CityAdvisor.src
             vehicleMarkers.Create(map, OnVehicleClicked);
             follow.Clear();
             card.Create(map.CanvasRect, ToggleFollow, ClearVehicle, GoToDestination, ToggleRoute);
+            homeCard.Create(map.CardRect, CloseHomeCard, OpenCityClass);   // 1.7.0 A6: its own canvas, at the windows' order
+            homeCardLot = homeCardClosedLot = homeCardForcedLot = -1;
+            lotQueueContradictions = lotRuleContradictions = lotWorkContradictions = lotBrakeContradictions = 0;
+            ForgetLotList();
+            lotListFailed = false;
             overlay.Create();
             overlay.SetRingStrength(settings.ringOpacity);
             layers.Create();
@@ -548,7 +614,7 @@ namespace CityAdvisor.src
             // Our own floating icon first. The game's toolbar button is only the fallback.
             if (!button.Create(icon, tooltip))
             {
-                _ = SGModAPI.AddToolButton(icon, tooltip, TogglePanel);
+                toolButton = SGModAPI.AddToolButton(icon, tooltip, TogglePanel);   // 1.7.0 A4: kept, hidden while the game is busy
             }
         }
 
@@ -558,11 +624,14 @@ namespace CityAdvisor.src
             ResetPipeline();           // A result of the city before is dropped
             cityReady = true;
             cityReadyAt = Time.realtimeSinceStartup;
+            startupWaited = 0f;   // 1.7.0 A5: the wait for the startup window starts again in each city
+            startupClear = false;  // R7: searched again in this city
+            canvasesLogged = false;   // 1.7.0 A4 step 1: logged again in this city
             dirty = true;
             if (settings.newCityLoads < WhatsNew.ChipCityLoads)
             {
                 settings.newCityLoads++;   // The NEW chips go away after three loads
-                SaveSettings();
+                settingsSave.Request(Time.unscaledTime);   // Not a choice of the player: it does not replace a damaged file
             }
         }
 
@@ -575,9 +644,16 @@ namespace CityAdvisor.src
             contract = CityAdvisor.src.Core.Robustness.ContractState.Ok;
             expensesCheck = new CityAdvisor.src.Core.Robustness.SelfCheck();
             crimeCheck = new CityAdvisor.src.Core.Robustness.SelfCheck();
+            wealthCheck = new CityAdvisor.src.Core.Robustness.SelfCheck();
+            classCheck = new CityAdvisor.src.Core.Robustness.SelfCheck();
+            wealthRound = 0;
             pulseChecked = false;
             toolPlan = false;
             scanNotice = null;
+            toolButton = null;   // S2: the button of the city that closes is not used again
+            markersLayerFailing = false;   // R3: a layer notice of this city does not reach the next one
+            ringsLayerFailing = false;
+            layerNoticeShown = false;
             panel.Close();
             settingsPanel.Close();
             welcome.Close();   // Not marked as done: the tour comes back in the next city while it is not finished
@@ -586,6 +662,8 @@ namespace CityAdvisor.src
             button.Destroy();
             follow.Clear();
             card.Destroy();
+            GameServices.KeepTooltipAlive(map.CanvasRect);   // Before our objects with a tooltip go
+            homeCard.Destroy();
             vehicleMarkers.Destroy();
             map.Destroy();
             overlay.Destroy();
@@ -606,20 +684,24 @@ namespace CityAdvisor.src
             ResetPipeline();
             selection.Clear();
             RestoreFilter();
-            activePlan = null;
+            ClosePlan();   // The focus and its notice belong to the city that closes
+            trafficSettling = false;
             catchmentHidden = false;
             busy = false;
             uiHidden = false;
             // The next city starts clean: F6 before its first scan must not draw the old city (audit B-01).
             report = Empty();
+            zoneGuide = null;
             advice = new Advice[0];
             dirty = true;
             scanFailures = 0;
             scanPause = ScanPause;
             // The history is kept until the scene unloads: a save loaded before the scene is ready keeps it.
-            history.Clear();
-            cityTrends.Clear();
-            networkHistory.Clear();
+            savedHistory.Clear();
+            vault.Clear();
+            monthDue = false;
+            resultTracker.Clear();   // 1.6.0 §6 rule 4: a new city starts with no follow-ups
+            resultCards = new ResultCard[0];
             fleetIdle.Clear();
         }
 
@@ -627,15 +709,110 @@ namespace CityAdvisor.src
         public override void OnSave(string folder)
         {
             FlushSettings();
-            try { HistoryStore.Save(folder, history, cityTrends, networkHistory); }
-            catch (Exception e) { LogError("History not saved: " + e.Message); }
+            // It never throws: an exception here could cancel the save of the whole city (HistoryVault).
+            LogHistory("saved", vault.Save(new HistoryFolder(folder), savedHistory));
         }
 
-        /// <summary>Loads the usage history of the city. A damaged file is ignored.</summary>
+        /// <summary>One line for the log. A problem is always written; a good load or save only with the diagnostics on.</summary>
+        private void LogHistory(string what, HistoryReport done)
+        {
+            switch (done.Outcome)
+            {
+                case HistoryOutcome.Damaged:
+                    LogWarning("History damaged (" + done.Bytes + " bytes): the next save keeps it as " + HistoryVault.BackupName + " and starts a new one.");
+                    break;
+                case HistoryOutcome.Newer when what == "loaded":
+                    LogWarning("History is of a newer mod version (" + done.Bytes + " bytes): kept as it is, and no history is recorded in this session.");
+                    break;
+                case HistoryOutcome.Unreadable:
+                case HistoryOutcome.Failed:
+                    LogError("History not " + what + ": " + done.Error);
+                    break;
+            }
+            Diag("History " + what + ": " + done.Outcome + ", " + cityTrends.Samples.Count + " months, " + resultTracker.Follow.Items.Count
+                + " follow-ups, " + history.Count + " buildings, last month " + (savedHistory.LastMonth?.ToString() ?? "-") + ", " + done.Bytes + " bytes");
+        }
+
+        /// <summary>Loads the histories of the city.</summary>
         public override void OnLoadData(string folder)
         {
-            try { HistoryStore.Load(folder, history, cityTrends, networkHistory); }
-            catch (Exception e) { LogError("History not loaded: " + e.Message); }
+            historyRetries = 0;
+            nextHistoryRetry = Time.unscaledTime + HistoryRetryEvery;   // R5: the first retry comes 5 s after the load
+            LogHistory("loaded", vault.Load(new HistoryFolder(folder), savedHistory));
+        }
+
+        /// <summary>
+        /// 1.7.0 A5: the tour and the news wait while another window is open, 30 s at most. The wait is counted only in the frames
+        /// where the startup window would otherwise open (no game tool open).
+        /// </summary>
+        private bool StartupMayOpen()
+        {
+            if (startupClear)
+            {
+                return true;   // R7: the gate opened once in this city: no more window search
+            }
+            Transform[] own = { panel.WindowRect, settingsPanel.WindowRect, welcome.WindowRect };
+            bool otherOpen = Game.GameBusy.OtherWindowOpen(own);
+            if (CityAdvisor.src.Core.Robustness.StartupGate.MayOpen(otherOpen, startupWaited))
+            {
+                startupClear = true;
+                return true;
+            }
+            startupWaited += Time.unscaledDeltaTime;
+            return false;
+        }
+
+        /// <summary>
+        /// 1.7.0 A4 step 1 (diagnostics only): the name, layer and order of the three canvases that decide what covers what: the
+        /// game's alerts, the canvas of the mod's windows (its root canvas), and the mod's map overlay. Read them in the log.
+        /// </summary>
+        private void DiagCanvases()
+        {
+            try
+            {
+                Canvas alerts = MainInterface._?.alertCanvas;
+                Transform windowParent = SGModUIResources._?.parent;
+                Canvas windows = windowParent != null ? windowParent.GetComponentInParent<Canvas>() : null;
+                Canvas overlay = Resources.FindObjectsOfTypeAll<Canvas>().FirstOrDefault(c => c != null && c.name == "City Advisor Overlay");
+                Diag("Canvases: " + DescribeCanvas("alerts", alerts) + "; " + DescribeCanvas("windows", windows) + "; "
+                    + DescribeCanvas("mod overlay", overlay));
+                // S5: every active root canvas that is not world space, for the map of what covers what. One line per city.
+                IEnumerable<string> roots = Resources.FindObjectsOfTypeAll<Canvas>()
+                    .Where(c => c != null && c.isActiveAndEnabled && c.transform.parent == null && c.renderMode != RenderMode.WorldSpace)
+                    .Select(c => c.name + " (" + c.renderMode + ", layer " + c.sortingLayerName + ", order " + c.sortingOrder + ")");
+                Diag("Root canvases: " + string.Join("; ", roots));
+            }
+            catch (Exception e)
+            {
+                Diag("Canvases not read: " + e.GetType().Name + ": " + e.Message);
+            }
+        }
+
+        private static string DescribeCanvas(string what, Canvas canvas)
+        {
+            if (canvas == null)
+            {
+                return what + "=none";
+            }
+            string root = canvas.rootCanvas != null ? canvas.rootCanvas.name : "-";
+            return what + "=" + canvas.name + " (layer " + canvas.sortingLayerName + " id " + canvas.sortingLayerID + ", order "
+                + canvas.sortingOrder + ", root " + root + ")";
+        }
+
+        /// <summary>1.7.0 A1: while the history file is in use, one try every 5 s, 24 at most. After that only the save tries.</summary>
+        private void RetryHistory()
+        {
+            if (!vault.Reading || historyRetries >= HistoryRetryMax || Time.unscaledTime < nextHistoryRetry)
+            {
+                return;
+            }
+            historyRetries++;
+            nextHistoryRetry = Time.unscaledTime + HistoryRetryEvery;
+            HistoryReport done = vault.Retry(savedHistory);
+            if (done.Outcome != HistoryOutcome.Unreadable || historyRetries >= HistoryRetryMax)
+            {
+                LogHistory("loaded", done);
+            }
         }
 
         public override void OnSettingsUI(SGModSettingsUI ui)
@@ -663,9 +840,27 @@ namespace CityAdvisor.src
         /// <summary>Called every frame by the runner: keys, then the throttled scan.</summary>
         public void Tick()
         {
+            if (settings != null && settings.diagnostics)
+            {
+                GameServices.FrameCheck(Time.unscaledTime);
+            }
+
             if (settingsSave.IsDue(Time.unscaledTime))
             {
                 FlushSettings();
+            }
+            RetryHistory();
+            // 1.7.0 A4: the toolbar button hides while the game is busy, as the windows do.
+            if (toolButton != null && toolButton.gameObject.activeSelf == busy)
+            {
+                toolButton.gameObject.SetActive(!busy);
+            }
+            TickWidening();   // 1.7.0 B5.5: one step a frame while the corridor card is the focus
+            // 1.7.0 A4 step 1: the canvases are logged once per city, with diagnostics on, when the map has had time to build them.
+            if (cityReady && !canvasesLogged && settings != null && settings.diagnostics && Time.realtimeSinceStartup - cityReadyAt > 10f)
+            {
+                canvasesLogged = true;
+                DiagCanvases();
             }
             button.Tick();
             panel.Tick();
@@ -687,6 +882,7 @@ namespace CityAdvisor.src
             {
                 contractChecked = true;
                 RunContractChecks();
+                CheckGameFingerprint();
             }
 
             // A game tool or menu, or the game UI hidden by the player (key U): the mod hides too.
@@ -709,7 +905,7 @@ namespace CityAdvisor.src
             {
                 newsSession.Resume();   // The player closed the panel after Show: the news continue at the next card
             }
-            if (!welcome.IsOpen && !busy && Time.realtimeSinceStartup - cityReadyAt >= WelcomeDelay)
+            if (!welcome.IsOpen && !busy && Time.realtimeSinceStartup - cityReadyAt >= WelcomeDelay && StartupMayOpen())
             {
                 StartupWindow startup = newsSession.Decide(settings.welcomeDone, settings.lastSeenVersion, out IReadOnlyList<WhatsNewCard> startCards, out string markSeen);
                 if (startup == StartupWindow.Tour && welcomeInterrupts <= WhatsNew.MaxInterrupts)
@@ -810,6 +1006,7 @@ namespace CityAdvisor.src
             Guard(() => map.ClearFocus());
             Guard(() => vehicleMarkers.Clear());
             Guard(() => card.Hide());
+            Guard(() => homeCard.Hide());
             Guard(() => overlay.ClearCatchment());
             Guard(() => overlay.ClearGap());
             Guard(() => overlay.ClearRings());
@@ -908,10 +1105,144 @@ namespace CityAdvisor.src
             memory.Reset();
             redrawAfterApply = false;
             forceFull = true;
+            wideningReader.Cancel();   // 1.7.0 B5.5
+            widenDrawn = false;
             busResult = null;
             busLots = Array.Empty<LotPoint>();
             roadReader.Invalidate();
             fleetReader.Clear();
+        }
+
+        /// <summary>1.6.0 §3.2: the game's month now, or -1 before the world is ready.</summary>
+        private static int GameMonthNow()
+        {
+            return World._ != null ? World._.totalMonths : -1;
+        }
+
+        /// <summary>1.6.0 §3.2: users / places of the open buildings of a service, in %. NaN without places: no follow-up then.</summary>
+        private static double UsageOfService(IEnumerable<BuildingSnapshot> buildings, CoverageService service)
+        {
+            double users = 0.0, places = 0.0;
+            foreach (BuildingSnapshot b in buildings)
+            {
+                if (b.Service == service && b.IsOpen)
+                {
+                    users += b.Users;
+                    places += b.Capacity;
+                }
+            }
+            return places > 0.0 ? users / places * 100.0 : double.NaN;
+        }
+
+        /// <summary>1.6.0 §3.2: a line has a card that makes its bus lane a result: slow, or a missed lane (M1), or it uses a street of the corridor card.</summary>
+        private bool HasLineCard(int lineId)
+        {
+            string prefix = "transit|" + nameof(TransitMode.Bus) + "|" + lineId + "|";
+            return advice.Any(a => a.Id == prefix + "slow" || a.Id == prefix + "missedLane")
+                || (busResult?.CorridorLines.Contains(lineId) ?? false);
+        }
+
+        /// <summary>1.6.0 §3.2: the follow-ups of this scan (lines, taxes, services) and the cards that show now.</summary>
+        private void UpdateResults(ScanResult read)
+        {
+            try
+            {
+                ReadResults(read);
+            }
+            catch (Exception e)
+            {
+                // The result cards are an extra: their failure must not stop the scan.
+                resultCards = new ResultCard[0];
+                Diag("Results not updated: " + e.GetType().Name + ": " + e.Message);
+            }
+        }
+
+        private void ReadResults(ScanResult read)
+        {
+            // 1.7.0 A1: a history that is still unread is restored later, and that would replace the follow-ups opened now.
+            if (vault.Reading)
+            {
+                return;
+            }
+            int month = GameMonthNow();
+            if (month < 0)
+            {
+                resultCards = new ResultCard[0];
+                return;
+            }
+
+            CityAdvisor.src.Core.City.FinanceSnapshot finance = read.City?.Overview?.Finance;
+            // A line whose route was not read stays in the list with no speed (NaN): it is not a deleted line.
+            // 1.7.0 A2: with a failed line the lines are unread (null): no follow-up is closed or moved by them.
+            List<LineSample> lines = read.TransitUnread ? null : (read.TransitLines ?? Array.Empty<TransitLine>())
+                .Select(l => new LineSample(l.Id, l.Number, l.Stops?.Count ?? 0, l.Loss?.Meters ?? 0.0, l.Loss?.BusLaneMeters ?? 0.0,
+                    l.Loss != null && l.Loss.RealTime > 0.0 ? l.Loss.LiveSpeed * 100.0 : double.NaN, HasLineCard(l.Id)))
+                .ToList();
+
+            // The star's residential tax goal, met or not: a player who reached it followed the plan (rule 8).
+            double? goal = read.City?.Overview?.Milestones?.Goals?.FirstOrDefault(g => g.LabelKey == CityAdvisor.src.Core.City.FinanceMath.TaxGoalKey)?.Target;
+            List<TaxSample> taxes = new();
+            if (finance?.Taxes != null)
+            {
+                // The monthly balance is the cash flow (Budget.monthlyCashFlow). Budget.balance is the cash. Not confirmed yet after a load: NaN.
+                double balance = finance.Provisional ? double.NaN : finance.MonthlyCashFlow;
+                foreach (CityAdvisor.src.Core.City.TaxLine t in finance.Taxes)
+                {
+                    taxes.Add(new TaxSample(t.Class.ToString(), t.Rate, balance, finance.TaxRevenue, IsResidentialTax(t.Class.ToString()) ? goal : null));
+                }
+            }
+
+            // The buildings are only needed while a service is followed.
+            List<ServiceSite> sites = null;
+            if (read.Buildings != null && read.Buildings.Count > 0 && resultTracker.Follow.Items.Any(f => f.Kind == FollowUpKind.Service))
+            {
+                Dictionary<CoverageService, double> use = read.Buildings.Where(b => b.Service.HasValue).Select(b => b.Service.Value).Distinct()
+                    .ToDictionary(s => s, s => UsageOfService(read.Buildings, s));
+                sites = read.Buildings
+                    .Where(b => b.Service.HasValue)
+                    .Select(b => new ServiceSite(b.Service.Value.ToString(), b.X, b.Z, b.IsOpen, (int)b.Workers, (int)b.Jobs, use[b.Service.Value]))
+                    .ToList();
+            }
+            resultTracker.Tick(month, read.CongestionPasses, lines, taxes, sites);
+
+            var context = new ResultContext(NameOfResult, f => IsResidentialTax(f.Key) ? goal : null, finance?.TaxRevenue ?? 0.0);
+            resultCards = resultTracker.Cards(month, context).ToArray();
+        }
+
+        private static bool IsResidentialTax(string taxClass)
+        {
+            return taxClass == "LowIncome" || taxClass == "MiddleIncome" || taxClass == "HighIncome";
+        }
+
+        /// <summary>1.6.0 §3.4: the name a card shows: the line's number, the service's game name, or the tax class's text.</summary>
+        private string NameOfResult(FollowUp f)
+        {
+            switch (f.Kind)
+            {
+                case FollowUpKind.BusLane:
+                    return formatter.Get("cityadvisor.legend.line", resultTracker.LineNumberOf(f));
+                case FollowUpKind.Service:
+                    return FollowUpKeys.TryParseService(f.Key, out string service, out _, out _) && Enum.TryParse(service, out CoverageService s)
+                        ? GameServices.NameOf(s)
+                        : f.Key;
+                default:
+                    if (!Enum.TryParse(f.Key, out CityAdvisor.src.Core.City.TaxClass tax))
+                    {
+                        return f.Key;
+                    }
+                    string name = tax.ToString();
+                    return formatter.Get("cityadvisor.city.tax." + char.ToLowerInvariant(name[0]) + name.Substring(1));
+            }
+        }
+
+        /// <summary>1.6.0 §3.2: the result cards of the panel. A card closed by the player is not shown again.</summary>
+        IReadOnlyList<ResultCard> IPanelHost.Results => resultCards;
+
+        void IPanelHost.DismissResult(FollowUpKind kind, string key)
+        {
+            resultTracker.Dismiss(kind, key);
+            resultCards = resultCards.Where(c => !(c.Kind == kind && c.Key == key)).ToArray();
+            Redraw();
         }
 
         /// <summary>
@@ -925,32 +1256,37 @@ namespace CityAdvisor.src
             city.Contract = contract;
             lastPopulation = city.Population ?? 0;
             List<BuildingSnapshot> snapshots = read.Buildings;
-            if (toolPlan && toolService.HasValue && CityAdvisor.src.Core.Planning.PlanTracker.BuiltNear(
+            otherModBuildings = read.OtherBuildings ?? new List<OtherModBuilding>();
+            (float X, float Z)? built = toolPlan && toolService.HasValue
+                ? CityAdvisor.src.Core.Planning.PlanTracker.BuiltAt(
                     snapshots.Where(b => b.Service.HasValue).Select(b => (b.LotIndex, b.Service.Value, b.X, b.Z)),
-                    toolLotsBefore, toolService.Value, toolSite.X, toolSite.Z, PlanBuiltRadius))
+                    toolLotsBefore, toolService.Value, toolSite.X, toolSite.Z, PlanBuiltRadius)
+                : null;
+            if (built.HasValue)
             {
-                // The player built the service near the pin: the plan is done.
+                // The player built the service near the pin: the plan is done. 1.6.0 §3.2: its follow-up starts at the building (it can be
+                // up to PlanBuiltRadius from the pin). "Before" = the use now: the new building is not open yet, so it does not count.
+                _ = resultTracker.ServiceBuilt(toolService.Value.ToString(), built.Value.X, built.Value.Z, GameMonthNow(),
+                    UsageOfService(snapshots.Where(b => toolLotsBefore.Contains(b.LotIndex)), toolService.Value));
                 toolPlan = false;
                 ClosePlan();
                 map.SetPlanHidden(true);
             }
 
-            bool newMonth = monthDue;
-            if (monthDue)
+            // Just after a load the networks and the use still read 0: the sample of the month waits for the game's own warm-up.
+            bool newMonth = monthDue && !vault.Reading && city.Overview?.WarmingUp != true;   // R6: the month waits for the history read
+            if (newMonth)
             {
                 monthDue = false;
-                history.RecordMonth(snapshots);
-                networkHistory.RecordMonth(city);
-                // One sample of the city a month: the game keeps no history of residents or money.
-                CityAdvisor.src.Core.City.FinanceSnapshot money = city.Overview?.Finance;
-                if (city.Population.HasValue && money != null)
+                if (!vault.Locked)
                 {
-                    cityTrends.Record(new CitySample(city.Population.Value, money.TaxRevenue, money.ServiceCosts, money.MonthlyCashFlow, money.Balance));
+                    _ = savedHistory.RecordMonth(GameMonthNow(), snapshots, city);
                 }
             }
             city.NetworkMonths = networkHistory.MonthsToCritical();
             history.Fill(snapshots);
             fleetIdle.Fill(snapshots);
+            UpdateResults(read);
             if (read.RoadError != null)
             {
                 Diag("Roads not read: " + read.RoadError);
@@ -964,12 +1300,15 @@ namespace CityAdvisor.src
                 Services = read.Services,
                 TransitLines = read.TransitLines,
                 PreviousTransitCounts = memory.TransitCounts,
+                GameMonth = World._ != null ? World._.totalMonths : -1,
                 Trends = cityTrends.Of(city.PopulationChange30),
                 BusAdvice = new TransitAdviceInput
                 {
                     Roads = read.Roads,
                     Lines = read.TransitLines,
                     Lots = read.Points,
+                    Flows = read.Flows,
+                    LaneToolName = GameServices.GameText("laneeditor") ?? "Edit Lane Connections",   // 1.6.0: the game's name of the tool
                     ReachMeters = read.ReachMeters,
                     MaxWalkingMeters = read.MaxWalkingMeters,
                     CongestionPasses = read.CongestionPasses,
@@ -977,6 +1316,7 @@ namespace CityAdvisor.src
                     Population = city.Population ?? 0,
                     PopulationThreshold = CityAdvisor.src.Core.Planning.CityStage.BusAdviceFrom,
                     State = memory.BusState,
+                    Lanes = read.Lanes,   // 1.5.0 P5
                 },
                 Generation = memory.Generation,
                 Sequence = memory.NextSequence(),
@@ -1047,12 +1387,24 @@ namespace CityAdvisor.src
             ScanResult read = scan.Read;
             memory.Remember(output, scan.Fingerprint);
             report = output.Report;
-            advice = output.Advice;
+            zoneGuide = output.Zone;
+            advice = CardContract.Apply(output.Advice, contract);   // Without the cards of a formula that no longer matches
             busResult = output.BusResult;
+            foreach (CityAdvisor.src.Core.Transit.LineDetour d in busResult?.Detours ?? Array.Empty<CityAdvisor.src.Core.Transit.LineDetour>())
+            {
+                // 1.5.0 P5: one line per detour suggestion.
+                CityAdvisor.src.Core.Transit.DetourSuggestion s = d.Suggestion;
+                Diag("Detour: line " + d.LineNumber + " stops " + s.FromStop + " to " + s.ToStop + ", now " + s.CurrentSeconds.ToString("F0")
+                    + " s, fast way " + s.FastSeconds.ToString("F0") + " s, with a stop on road " + s.NewRoad + " (" + s.NewRoadMeters.ToString("F0")
+                    + " m) " + s.PredictedSeconds.ToString("F0") + " s, saves " + s.SavedSeconds.ToString("F0") + " s (" + (s.SavedShare * 100.0).ToString("F0")
+                    + "%); old roads " + string.Join("+", s.OldRoads) + ", new roads " + string.Join("+", s.NewRoads));
+            }
             busLots = read.Points;
+            StartWidening();   // 1.7.0 B5.5: the streets of the focused card may have changed with this scan
             map.FleetLevel = report.FleetLevel;   // A depot's marker colour follows the bus fleet of the city
             DiagExpenses(read.City);
             transitLines = read.TransitLines;
+            trafficSettling = read.CongestionPasses < TransitAdvisor.MinCongestionPasses && transitLines != null && transitLines.Count > 0;   // 1.6.0 §1.9.3
             stopPlaces = StopPlaces.Of(transitLines);
             reachCache.Clear();
             linesById = new Dictionary<int, TransitLine>();
@@ -1076,10 +1428,12 @@ namespace CityAdvisor.src
                 highlightLine = -1;
             }
             coachInputs = new CityAdvisor.src.Core.City.CoachInputs(report.Overview?.Finance, report.Overview?.Economy, report.Overview?.Pulse, report);
-            coachInputs = coachInputs with { Cards = advice };   // "Do this" takes its costs from the cards
+            coachInputs = coachInputs with { Cards = advice, Homes = read.City?.WealthHomes, WealthRules = contract.Wealth };   // "Do this" takes its costs from the cards; 1.5.0 P1: the homes' wealth
+
             if (settings.diagnostics)
             {
                 DiagCrime(read.City, output.AdvisorsMs);
+                DiagBusTrips(read);
             }
             if (activePlan != null && !toolPlan)
             {
@@ -1216,6 +1570,131 @@ namespace CityAdvisor.src
                 // set at load, at each month and by the budget panel; the bar of the game shows it only after a load or a spend).
                 + ", balance report " + (report.Overview?.Finance != null ? report.Overview.Finance.MonthlyCashFlow.ToString("0", inv) : "-")
                 + " game " + (Budget._ != null ? Budget._.monthlyCashFlow.ToString("0", inv) : "-"));
+        }
+
+        /// <summary>1.4.2 B6: the trips read and the workers each line can carry, once per scan (diagnostics only).</summary>
+        private void DiagBusTrips(ScanResult read)
+        {
+            if (read?.Flows == null)
+            {
+                Diag("Bus trips: not read");
+                return;
+            }
+            int workers = 0, byBus = 0;
+            foreach (CityAdvisor.src.Core.Transit.CommuteFlow f in read.Flows)
+            {
+                workers += f.Workers;
+                byBus += f.ByBus ? f.Workers : 0;
+            }
+            IReadOnlyDictionary<int, int> ready = CityAdvisor.src.Core.Transit.BusTrips.ByLine(read.TransitLines, read.Flows, read.ReachMeters);
+            Diag("Bus trips: households " + read.Flows.Count + ", workers " + workers + ", by bus " + byBus + ", can ride: "
+                + string.Join(", ", ready.Select(p => "line " + p.Key + " = " + p.Value)) + ", stale stop roads " + BusTransitSource.StaleStopRoads);
+            foreach (CityAdvisor.src.Core.Transit.TransitLine l in read.TransitLines ?? Array.Empty<CityAdvisor.src.Core.Transit.TransitLine>())
+            {
+                CityAdvisor.src.Core.Transit.LineTimeLoss t = l.Loss;
+                if (t == null)
+                {
+                    continue;
+                }
+                Diag("Line time: line " + l.Number + " game speed " + (l.Stats != null ? (l.Stats.Speed * 100f).ToString("F0") : "?") + "%, real " + t.RealTime.ToString("F0")
+                    + " s, free " + t.FreeTime.ToString("F0") + " s, route " + t.Meters.ToString("F0") + " m, bus lane " + t.BusLaneMeters.ToString("F0") + " m, old traffic " + t.FrozenLost.ToString("F0") + " s, live speed " + (t.LiveSpeed * 100.0).ToString("F0") + "%, top "
+                    + string.Join(" / ", t.Top.Select(r => "road " + r.Road + " lost " + r.Lost.ToString("F0") + " s")));
+                if (t.Missed.Count > 0)
+                {
+                    Diag("Missed bus lane: line " + l.Number + " " + string.Join(", ", t.Missed.Select(m => "road " + m.Road + " " + m.Meters.ToString("F0") + " m lost "
+                        + m.Lost.ToString("F0") + " s, next " + m.NextRoad + ", " + m.Reason)));
+                }
+                if (t.Top.Count > 0 && l.Route != null)
+                {
+                    // 1.5.0: the lanes of the worst street (slot:commute, 0 car, 1 walk, 2 bus) and the slots the line drives on it.
+                    int worst = t.Top[0].Road;
+                    TrafficNode[] all = TrafficManager.allNodes;
+                    List<string> slots = new();
+                    for (int slot = 0; slot < 20 && all != null; slot++)
+                    {
+                        int n = worst * 20 + slot;
+                        if (n < all.Length && all[n].exists)
+                        {
+                            slots.Add(slot + ":" + all[n].commute);
+                        }
+                    }
+                    CityAdvisor.src.Core.Transit.RoadSnapshot snap = (read.Roads ?? Array.Empty<CityAdvisor.src.Core.Transit.RoadSnapshot>()).FirstOrDefault(r => r.Index == worst);
+                    Diag("Road check: line " + l.Number + " road " + worst + " car lanes " + (snap?.CarLanes ?? -1) + " bus lane " + (snap?.HasBusLane ?? false)
+                        + ", nodes " + string.Join(" ", slots) + ", line drives slots " + string.Join(" ", l.Route.Where(n => n.Node / 20 == worst).Select(n => (n.Node % 20).ToString())));
+                    // The nodes just before and after each visit of the worst street, with the targets of the node before (lane links).
+                    int[] es = TrafficNetwork.edgeStart;
+                    int[] et = TrafficNetwork.edgeTarget;
+                    List<string> around = new();
+                    for (int k = 1; k + 1 < l.Route.Count && es != null && et != null; k++)
+                    {
+                        int here = l.Route[k].Node;
+                        int before = l.Route[k - 1].Node;
+                        if (here / 20 != worst || before / 20 == worst)
+                        {
+                            continue;
+                        }
+                        List<string> links = new();
+                        for (int j = es[before]; j < es[before + 1]; j++)
+                        {
+                            links.Add(et[j] / 20 + "." + et[j] % 20);
+                        }
+                        around.Add("from " + before / 20 + "." + before % 20 + " (commute " + all[before].commute + ") into " + worst + "." + here % 20 + ", from links " + string.Join(" ", links));
+                    }
+                    // The links of every lane end of the worst street, and the node the line takes after each visit.
+                    List<string> ends = new();
+                    for (int slot = 0; slot < 20 && es != null; slot++)
+                    {
+                        int n = worst * 20 + slot;
+                        if (n + 1 < es.Length && all != null && n < all.Length && all[n].exists && all[n].commute != 1)
+                        {
+                            List<string> links = new();
+                            for (int j = es[n]; j < es[n + 1]; j++)
+                            {
+                                links.Add(et[j] / 20 + "." + et[j] % 20);
+                            }
+                            ends.Add(slot + "->" + string.Join(",", links));
+                        }
+                    }
+                    List<string> after = new();
+                    for (int k = 0; k + 1 < l.Route.Count; k++)
+                    {
+                        if (l.Route[k].Node / 20 == worst && l.Route[k + 1].Node / 20 != worst)
+                        {
+                            after.Add(worst + "." + l.Route[k].Node % 20 + " to " + l.Route[k + 1].Node / 20 + "." + l.Route[k + 1].Node % 20);
+                        }
+                    }
+                    Diag("Road entry: line " + l.Number + " " + string.Join(" | ", around) + "; exits " + string.Join(" | ", after) + "; lane links " + string.Join(" ", ends)
+                        + "; stops on road " + (l.Route.Any(n => n.Stop && n.Node / 20 == worst)));
+                }
+            }
+            // 1.5.0 P4: the bus lane corridor plan of the same lines.
+            CityAdvisor.src.Core.Transit.BusCorridorPlan plan = CityAdvisor.src.Core.Transit.BusCorridorPlanner.Plan(
+                (read.TransitLines ?? Array.Empty<CityAdvisor.src.Core.Transit.TransitLine>())
+                    .Where(l => l.Loss != null).Select(l => new CityAdvisor.src.Core.Transit.CorridorLine(l.Number, l.Loss)).ToList(),
+                (read.Roads ?? Array.Empty<CityAdvisor.src.Core.Transit.RoadSnapshot>()).GroupBy(r => r.Index).ToDictionary(g => g.Key, g => (double)g.First().LengthMeters));
+            Diag("Bus corridor: " + plan.Roads.Count + " roads, " + plan.Meters.ToString("F0") + " m, shared " + plan.SharedRoads + ", roads "
+                + string.Join(", ", plan.Roads.Select(r => r.Road + " (" + r.Meters.ToString("F0") + " m, lines " + string.Join("+", r.Lines) + ")"))
+                + "; " + string.Join(", ", plan.Lines.Select(l => "line " + l.Number + " " + (l.Before * 100.0).ToString("F0") + "% -> " + (l.After * 100.0).ToString("F0") + "%")));
+            Diag("Detour check: lane graph " + (read.Lanes == null ? "none" : read.Lanes.NodeCount + " nodes") + ", route stops " + string.Join("/", (read.TransitLines ?? Array.Empty<CityAdvisor.src.Core.Transit.TransitLine>()).Select(l => l.Route?.Count(n => n.Stop) ?? -1)) + "; "
+                + string.Join("; ", CityAdvisor.src.Core.Transit.TransitAdvisor.DetourReports.OrderBy(p => p.Key).Select(p => "line " + p.Key + " " + p.Value)));
+            // 1.5.0: the car traffic of the whole city and of the bus lane streets, to compare before and after a change.
+            List<CityAdvisor.src.Core.Transit.RoadSnapshot> carRoads = (read.Roads ?? Array.Empty<CityAdvisor.src.Core.Transit.RoadSnapshot>())
+                .Where(r => r != null && !r.IsPedestrian && r.CarLanes > 0 && r.LengthMeters > 0f).GroupBy(r => r.Index).Select(g => g.First()).ToList();
+            if (carRoads.Count > 0)
+            {
+                static string Pct(double v) => (v * 100.0).ToString("F0") + "%";
+                double laneMeters = carRoads.Sum(r => (double)r.LengthMeters * r.CarLanes);
+                double cityFlow = carRoads.Sum(r => (double)r.Flow * r.LengthMeters * r.CarLanes) / laneMeters;
+                List<CityAdvisor.src.Core.Transit.RoadSnapshot> slowRoads = carRoads.Where(r => r.Flow < 0.5f).ToList();
+                List<CityAdvisor.src.Core.Transit.RoadSnapshot> busRoads = carRoads.Where(r => r.HasBusLane).ToList();
+                double busMeters = busRoads.Sum(r => (double)r.LengthMeters);
+                double busFlow = busMeters > 0 ? busRoads.Sum(r => (double)r.Flow * r.LengthMeters) / busMeters : 1.0;
+                Diag("Traffic: roads " + carRoads.Count + ", car speed " + Pct(cityFlow) + " (by lane metre), under 50%: " + slowRoads.Count + " roads "
+                    + slowRoads.Sum(r => r.LengthMeters).ToString("F0") + " m; bus lane roads " + busRoads.Count + " (" + busMeters.ToString("F0") + " m) car speed "
+                    + Pct(busFlow) + ": " + string.Join(" ", busRoads.OrderBy(r => r.Index).Select(r => r.Index + "=" + Pct(r.Flow)))
+                    + "; worst " + string.Join(", ", carRoads.OrderBy(r => r.Flow).ThenByDescending(r => r.LengthMeters).Take(6)
+                        .Select(r => r.Index + " " + Pct(r.Flow) + " " + r.LengthMeters.ToString("F0") + " m " + r.CarLanes + " lanes" + (r.HasBusLane ? " +bus" : ""))));
+            }
         }
 
         /// <summary>A developer log line: written only with "diagnostics": true in settings.json.</summary>
@@ -1537,16 +2016,20 @@ namespace CityAdvisor.src
                 int keepLot = selectedLot;
                 Advice keepPlan = activePlan;
                 bool wasVisible = panel.IsVisible;
+                Vector2? keepAt = AnchorOf(panel.WindowRect);   // 1.7.0 A7: the window keeps its place
                 panel.Close();
                 panel.Open(this, formatter.Get(TextKeys.PanelTitle));
                 panel.SetVisible(wasVisible);
+                PlaceBack(panel.WindowRect, keepAt);
                 selectedLot = keepLot;
                 activePlan = keepPlan;
             }
             if (settingsPanel.IsOpen)
             {
+                Vector2? keepAt = AnchorOf(settingsPanel.WindowRect);   // 1.7.0 A7
                 settingsPanel.Close();
                 ((IPanelHost)this).OpenSettings();
+                PlaceBack(settingsPanel.WindowRect, keepAt);
             }
             if (welcome.IsOpen)
             {
@@ -1562,6 +2045,44 @@ namespace CityAdvisor.src
                 {
                     OpenWelcome(step);
                 }
+            }
+        }
+
+        /// <summary>1.7.0 A7: the place of an open window, or null.</summary>
+        private static Vector2? AnchorOf(RectTransform rect) => rect != null ? rect.anchoredPosition : (Vector2?)null;
+
+        /// <summary>
+        /// 1.7.0 A7: puts a rebuilt window back where it was, then moves it inside the screen when it is out (a smaller
+        /// language or theme can change the size). Never throws.
+        /// </summary>
+        private void PlaceBack(RectTransform rect, Vector2? at)
+        {
+            if (rect == null || at == null)
+            {
+                return;
+            }
+            try
+            {
+                rect.anchoredPosition = at.Value;
+                // R8: the root canvas, as ServicePanel.ScreenRect does. Without one the window stays where it was placed.
+                Canvas canvas = rect.GetComponentInParent<Canvas>();
+                RectTransform root = canvas != null && canvas.rootCanvas != null ? canvas.rootCanvas.transform as RectTransform : null;
+                if (root == null)
+                {
+                    LogError("Window place not kept: no root canvas");
+                    return;
+                }
+                Vector3[] window = new Vector3[4];
+                Vector3[] screen = new Vector3[4];
+                rect.GetWorldCorners(window);   // 0: bottom left, 2: top right
+                root.GetWorldCorners(screen);
+                float dx = Mathf.Max(0f, screen[0].x - window[0].x) + Mathf.Min(0f, screen[2].x - window[2].x);
+                float dy = Mathf.Max(0f, screen[0].y - window[0].y) + Mathf.Min(0f, screen[2].y - window[2].y);
+                rect.position += new Vector3(dx, dy, 0f);
+            }
+            catch (Exception e)
+            {
+                LogError("Window place not kept: " + e.Message);
             }
         }
 
@@ -1704,6 +2225,8 @@ namespace CityAdvisor.src
             focusOnly = true;
             focusAll = false;
             focusId = chosen.Id;
+            StartFocusKeep(chosen);
+            StartWidening();   // 1.7.0 B5.5
             Redraw();
         }
 
@@ -1731,6 +2254,7 @@ namespace CityAdvisor.src
             focusOnly = true;
             focusAll = true;
             focusId = FocusAllId;
+            ClearFocusKeep();
             Redraw();
         }
 
@@ -1744,17 +2268,32 @@ namespace CityAdvisor.src
             focusOnly = false;
             focusAll = false;
             focusId = null;
+            ClearFocusKeep();
             map.ClearFocus();
             Redraw();
         }
 
+        ZoneGuide IPanelHost.Zone => contract.LotCheck ? zoneGuide : null;
+
+        /// <summary>The card with this id. The button of a goal plan (1.6.0 §4.3) has no card on the list: the guide makes it.</summary>
+        private Advice CardById(string id) => advice.FirstOrDefault(a => a.Id == id) ?? (id == ZoneGuide.CardId ? ((IPanelHost)this).Zone?.FocusCard() : null);
+
         string IPanelHost.FocusedCard => focusOnly && !focusAll ? focusId : null;
+
+        bool IPanelHost.FocusReading => focusOnly && !focusAll && focusReading;
+
+        string IPanelHost.FocusNotice => focusNotice;
 
         void IPanelHost.ExitFocus()
         {
             if (focusOnly)
             {
                 ExitFocus();
+            }
+            else if (focusNotice != null)
+            {
+                ClearFocusKeep();   // The notice of a closed focus goes away with its close button
+                Redraw();
             }
         }
 
@@ -1777,6 +2316,7 @@ namespace CityAdvisor.src
                 focusOnly = false;   // The proposal needs the map: the focus ends
                 focusAll = false;
                 focusId = null;
+                ClearFocusKeep();
                 map.ClearFocus();
             }
             activePlan = chosen;
@@ -1813,7 +2353,16 @@ namespace CityAdvisor.src
                     SetTheme = SetTheme,
                     ThemeChipVisible = () => WhatsNew.ChipShown(WhatsNew.ChipTheme, settings.seenNew, settings.newCityLoads),
                     DismissThemeChip = () => ((IPanelHost)this).DismissNewChip(WhatsNew.ChipTheme),
+                    RuleMods = () => contract.RuleMods,
+                    KeysLine = () => formatter.Get(TextKeys.ConfigKeys, KeyLabel(windowKey), KeyLabel(markersKey)),   // {0} panel, {1} map
+                    KeyClashLines = KeyClashTexts,
                 });
+        }
+
+        void IPanelHost.ToggleTheme()
+        {
+            ((IPanelHost)this).DismissNewChip(WhatsNew.ChipTheme);
+            SetTheme(Palette.IsDark ? (int)UiTheme.Light : (int)UiTheme.Dark);
         }
 
         /// <summary>The "Map layers" choices: per transit mode lines, stops and vehicles, then the two nature layers.</summary>
@@ -1828,6 +2377,7 @@ namespace CityAdvisor.src
             }
             list.Add(Toggle(TextKeys.LayerNatureSources, () => settings.showNatureSources, on => settings.showNatureSources = on));
             list.Add(Toggle(TextKeys.LayerLowNature, () => settings.showLowNature, on => settings.showLowNature = on));
+            list.Add(Toggle(WealthKeys.SettingsHomeCard, () => settings.homeCard, on => settings.homeCard = on));
 
             // Vehicles: one row per fleet with three choices. Grey when the position check failed.
             foreach (FleetKind kind in FleetKinds.All)
@@ -1863,7 +2413,7 @@ namespace CityAdvisor.src
         /// <summary>Restores every saved setting to its default: rings, language, icon place, filters, sort, markers.</summary>
         private void ResetAllSettings()
         {
-            var fresh = new Settings();
+            var fresh = new CityAdvisorSettings();
             settings.showMarkers = fresh.showMarkers;
             settings.showLabels = fresh.showLabels;
             settings.markerScale = fresh.markerScale;
@@ -1882,6 +2432,7 @@ namespace CityAdvisor.src
             }
             settings.showNatureSources = fresh.showNatureSources;
             settings.showLowNature = fresh.showLowNature;
+            settings.homeCard = fresh.homeCard;
             settings.fleetLayers = new List<FleetLayerSettings>();
             foreach (FleetKind kind in FleetKinds.All)
             {
@@ -1914,6 +2465,7 @@ namespace CityAdvisor.src
             vehicleMarkers.Project(cam, panel.WindowRect, settings.markerScale);
             fleetClock.Stop();
             ProjectVehicleCard(cam);
+            ProjectHomeCard();
             if (vehicleMarkers.ActiveCount > 0)
             {
                 Count(ref drawMs, ref drawMaxMs, ref drawCount);
@@ -2536,6 +3088,323 @@ namespace CityAdvisor.src
             }
         }
 
+        // ---- The wealth card of a home (P1) ----
+
+        private readonly HomeCard homeCard = new();
+        // 1.6.0 §4.9.6: three self-checks of the lot list, each with its own count of contradictions in a row (3 hide the list).
+        private int lotQueueContradictions;
+        private int lotRuleContradictions;
+        private int lotBrakeContradictions;   // 1.7.0 C3: the self-check of the productivity brake of a business
+        private int lotWorkContradictions;
+        private LotCheckResult lotPrevList;   // The list of the lot read last
+        private int lotPrevLot = -1;
+        private LotState lotPrevState;
+        private EstateType lotPrevEstate;
+        private bool lotListFailed;           // The failure is logged once per city
+
+        private int homeCardLot = -1;         // The home of the game's info panel
+        private int homeCardClosedLot = -1;   // The player closed the card of this home: it comes back with another home
+        private int homeCardForcedLot = -1;   // "Go" from a list: the card is shown with the option off too
+        private float homeCardForcedAt;
+        private float homeCardNextRead;
+        private bool homeCardRectLogged;
+        private const float HomeCardSeconds = 1f;
+
+        /// <summary>Every frame: the card stands beside the game's info panel while it shows a home. One home is read per second.</summary>
+        private void ProjectHomeCard()
+        {
+            bool inspector = GameBusy.InspectorOpen();
+            int lot = !MapSuppressed && inspector ? GameServices.CensusLotIndex() : -1;
+            if (lot < 0)
+            {
+                NoteHomeCard(-1, !inspector ? "the game's info panel is closed" : MapSuppressed ? "hidden with the map" : "no lot in the game's info panel");
+                homeCard.Hide();
+                homeCard.ResetPlace();
+                ForgetLotList();
+                homeCardLot = homeCardClosedLot = -1;
+                if (Time.unscaledTime - homeCardForcedAt > HomeCardSeconds)
+                {
+                    homeCardForcedLot = -1;   // Not at once: the game's panel may need a frame to open
+                }
+                return;
+            }
+
+            if (lot != homeCardLot)
+            {
+                homeCardLot = lot;
+                homeCardNextRead = 0f;
+            }
+            if (lot != homeCardClosedLot)
+            {
+                homeCardClosedLot = -1;
+            }
+            if (lot == homeCardClosedLot || (!settings.homeCard && lot != homeCardForcedLot))
+            {
+                homeCard.Hide();
+                NoteHomeCard(lot, lot == homeCardClosedLot ? "closed by the player" : "off in the settings");
+                homeCardNextRead = 0f;
+                ForgetLotList();
+                return;
+            }
+
+            if (Time.unscaledTime >= homeCardNextRead)
+            {
+                homeCardNextRead = Time.unscaledTime + HomeCardSeconds;
+                FillHomeCard(lot);
+                NoteHomeCard(lot, homeCard.IsShown ? "shown" : "no data for this lot");
+            }
+            if (!homeCard.IsShown)
+            {
+                return;
+            }
+
+            Rect? census = GameServices.CensusScreenRect();
+            if (!homeCardRectLogged && settings.diagnostics)
+            {
+                homeCardRectLogged = true;
+                Diag("Home card: census rect " + (census.HasValue ? census.Value.ToString() : "null"));
+            }
+            homeCard.Place(map, census, panel.ScreenRect());   // 1.7.0 A6: never over the game's panel
+        }
+
+        private string homeCardNote;
+
+        /// <summary>Diagnostics only, one line per change: what the home card does with the lot of the game's info panel, and why it is not shown.</summary>
+        private void NoteHomeCard(int lot, string state)
+        {
+            if (!settings.diagnostics)
+            {
+                return;
+            }
+            string note = (lot >= 0 ? "lot " + lot + ", " : string.Empty) + state;
+            if (note != homeCardNote)
+            {
+                homeCardNote = note;
+                Diag("Home card: " + note);
+            }
+        }
+
+        /// <summary>No lot is read now: its last list gets old, and a check against it would find false contradictions.</summary>
+        private void ForgetLotList()
+        {
+            lotPrevList = null;
+            lotPrevLot = -1;
+        }
+
+        private void FillHomeCard(int lot)
+        {
+            CityAdvisor.src.Core.Outcomes.HomeWealthInput h = HomeWealthReader.ReadOne(lot);
+            if (h == null)
+            {
+                ShowLotCard(lot);   // Not a home with residents: an empty lot shows its list, anything else hides the card
+                return;
+            }
+
+            CityAdvisor.src.Core.City.CityOverview overview = report.Overview;
+            float? demand = overview?.Demand?.Of(WealthText.TaxOf(h.Class))?.Demand;
+            CityAdvisor.src.Core.Outcomes.HomeRiskLine risk = demand.HasValue && !overview.WarmingUp
+                ? CityAdvisor.src.Core.Outcomes.HomeRisk.Of(h, demand.Value)
+                : null;
+            if (risk != null && risk.Cause == CityAdvisor.src.Core.Outcomes.RiskCause.LowLandValue && overview.Settling)
+            {
+                risk = null;   // Just after a load the land value is not real yet
+            }
+            bool seeClass = ((IPanelHost)this).Classes?.Any(c => c.Class == h.Class) ?? false;
+            CityAdvisor.src.Core.Outcomes.HomeCardModel model = CityAdvisor.src.Core.Outcomes.HomeCardBuilder.Build(h, risk, contract.Wealth, formatter, formatter.Culture, contract.WealthMods);
+            homeCard.Set(model with { LotList = ReadLotList(lot) }, formatter, seeClass);
+        }
+
+        /// <summary>An empty lot: the card has no wealth, only the list "why nothing is built here". Hidden when the lot has no list.</summary>
+        private void ShowLotCard(int lot)
+        {
+            LotListView list = ReadLotList(lot);
+            if (list == null)
+            {
+                homeCard.Hide();
+                return;
+            }
+            homeCard.Set(new CityAdvisor.src.Core.Outcomes.HomeCardModel { Key = "lot" + lot, Title = list.Title, LotList = list, Wealthless = true }, formatter, false);
+        }
+
+        /// <summary>
+        /// The list of the lot (1.6.0 §4.9.7): read here, on the main thread, for the lot the card shows. Also runs the rule and the work
+        /// checks of 4.9.6. Null: no list, the list is off, or the read failed (logged once per city).
+        /// </summary>
+        private LotListView ReadLotList(int lot)
+        {
+            LotUnit[] lots = LotManager.lots;
+            if (!contract.LotCheck || lots == null || lot < 0 || lot >= lots.Length || lots[lot] == null || lots[lot].data == null)
+            {
+                return null;
+            }
+
+            LotUnit lu = lots[lot];
+            System.Diagnostics.Stopwatch clock = settings.diagnostics ? System.Diagnostics.Stopwatch.StartNew() : null;
+            LotListView view;
+            try
+            {
+                LotCheckResult result = LotCheckReader.Read(lu, out bool? ruleAgrees, contract.Growth);
+
+                // Rule check: the count of the list against the game's CanLotUpgradeTo.
+                lotRuleContradictions = LotCheckGuard.Next(lotRuleContradictions, ruleAgrees);
+                if (LotCheckGuard.Hidden(lotRuleContradictions))
+                {
+                    HideLotList("rules", result, ref lotRuleContradictions);
+                    return null;
+                }
+
+                // Work check: the lot went into a work between two reads (one second apart).
+                LotState now = lu.data.state;
+                bool wasFree = lotPrevState == LotState.Vacant || lotPrevState == LotState.Built;
+                bool started = now == LotState.Constructing || now == LotState.Upgrading;
+                if (lotPrevLot == lot && wasFree && started)
+                {
+                    bool? agrees = LotCheckGuard.WorkAgrees(lotPrevList, lu.estate.ToString(),
+                        now == LotState.Upgrading && lu.estate > lotPrevEstate);   // The same state is used for a building that only grows (all.cs:10925)
+                    lotWorkContradictions = LotCheckGuard.Next(lotWorkContradictions, agrees);
+                    if (LotCheckGuard.Hidden(lotWorkContradictions))
+                    {
+                        HideLotList("work", lotPrevList, ref lotWorkContradictions);
+                        return null;
+                    }
+                }
+                lotPrevLot = lot;
+                lotPrevList = result;
+                lotPrevState = now;
+                lotPrevEstate = lu.estate;
+
+                view = LotCheckText.Build(result, formatter);
+                if (view != null && result.Growth && contract.Growth)
+                {
+                    // 1.7.0 C3: the productivity block. The self-check hides its brake after 3 disagreements in a row.
+                    CityAdvisor.src.Core.Outcomes.BusinessFacts facts = BusinessReader.Read(lu);
+                    if (facts != null)
+                    {
+                        // With no workers or no jobs the game does not update the workforce: that reading does not count.
+                        bool? agrees = facts.Workers >= 1 && facts.Jobs >= 1
+                            ? CityAdvisor.src.Core.Outcomes.BusinessProductivity.SelfCheckAgrees(facts) : (bool?)null;
+                        lotBrakeContradictions = LotCheckGuard.Next(lotBrakeContradictions, agrees);
+                        view.Productivity = CityAdvisor.src.Core.Outcomes.BusinessTexts.Block(facts, formatter, !LotCheckGuard.Hidden(lotBrakeContradictions));
+                    }
+                }
+            }
+            catch (Exception e)
+            {
+                ForgetLotList();
+                if (!lotListFailed)
+                {
+                    lotListFailed = true;
+                    LogWarning("Lot list: " + e.GetType().Name + ": " + e.Message);
+                }
+                return null;
+            }
+
+            if (clock != null)
+            {
+                clock.Stop();
+                Diag("Lot list: " + clock.Elapsed.TotalMilliseconds.ToString("0.00") + " ms (limit 2 ms)");
+            }
+            return view;
+        }
+
+        /// <summary>
+        /// Three contradictions in a row hide the list. A list of a business hides the growth lists only: the lists of the homes and of
+        /// the empty lots stay (1.7.0 C5). The count starts again for the lists that stay.
+        /// </summary>
+        private void HideLotList(string check, LotCheckResult list, ref int contradictions)
+        {
+            if (list != null && list.Growth)
+            {
+                contradictions = 0;
+                ForgetLotList();
+                TurnOff("growth list (" + check + ")", c => c with { Growth = false });
+                return;
+            }
+            TurnOff("lot check (" + check + ")", c => c with { LotCheck = false });
+        }
+
+        /// <summary>
+        /// The queue check (4.9.6): after a pass, the game's queue against the last list of the lot, when the lot is vacant or built.
+        /// Runs in the pass-completed event, which the game raises on the main thread.
+        /// </summary>
+        private void CheckLotQueue()
+        {
+            LotUnit[] lots = LotManager.lots;
+            if (!contract.LotCheck || lotPrevList == null || lots == null || lotPrevLot < 0 || lotPrevLot >= lots.Length || lots[lotPrevLot]?.data == null)
+            {
+                return;
+            }
+
+            LotUnit lu = lots[lotPrevLot];
+            if (lu.data.state != LotState.Vacant && lu.data.state != LotState.Built)
+            {
+                return;
+            }
+            if (lotPrevList.Growth && (!contract.Growth || lu.data.productivity < 0f))
+            {
+                return;   // The game does not queue a business with a productivity below 0, and the list has no line for it
+            }
+            try
+            {
+                bool? agrees = LotCheckGuard.QueueAgrees(lotPrevList, LotCheckReader.InQueue(lu));
+                lotQueueContradictions = LotCheckGuard.Next(lotQueueContradictions, agrees);
+                if (LotCheckGuard.Hidden(lotQueueContradictions))
+                {
+                    HideLotList("queue", lotPrevList, ref lotQueueContradictions);
+                }
+            }
+            catch (Exception e)
+            {
+                if (!lotListFailed)
+                {
+                    lotListFailed = true;
+                    LogWarning("Lot queue check: " + e.GetType().Name + ": " + e.Message);
+                }
+            }
+        }
+
+        private void CloseHomeCard()
+        {
+            homeCardClosedLot = homeCardLot;
+            homeCard.Hide();
+        }
+
+        IReadOnlyList<CityAdvisor.src.Core.City.ClassLine> IPanelHost.Classes => contract.Classes ? report?.Classes : null;
+
+        void IPanelHost.OpenHome(int lotIndex)
+        {
+            CityAdvisor.src.Core.Outcomes.HomeWealthInput h = HomeWealthReader.ReadOne(lotIndex);
+            if (h == null)
+            {
+                return;   // The home is gone since the last scan
+            }
+
+            ClosePlan();
+            ClearVehicle();
+            GameServices.GoTo(h.X, h.Y, h.Z, panel.ScreenRect());
+            GameServices.OpenInspector(lotIndex);
+            homeCardForcedLot = lotIndex;
+            homeCardForcedAt = Time.unscaledTime;
+            homeCardClosedLot = -1;
+            homeCardNextRead = 0f;
+            panel.SetVisible(false);   // Our panel steps aside, as with a click on a marker
+        }
+
+        /// <summary>"See its class" of the home card: the panel in City mode, with the outlook of the class open.</summary>
+        private void OpenCityClass(CityAdvisor.src.Core.Outcomes.HomeClass homeClass)
+        {
+            if (!cityReady)
+            {
+                return;
+            }
+            if (!panel.IsOpen)
+            {
+                panel.Open(this, formatter.Get(TextKeys.PanelTitle));
+            }
+            panel.SetVisible(true);
+            panel.OpenCityClass(homeClass);
+        }
+
         /// <summary>"Garbage truck · Landfill #1 · moving 32 km/h".</summary>
         private string VehicleTooltip(VehicleSnapshot v)
         {
@@ -2786,6 +3655,11 @@ namespace CityAdvisor.src
         }
 
         private bool layerNoticeShown;
+        private bool markersLayerFailing;   // 1.7.0 A3: the notice of the panel header while a layer is hidden after errors
+        private bool ringsLayerFailing;
+
+        /// <summary>1.7.0 A3: the header notice of a failed layer, or null when every layer works.</summary>
+        private string LayerNotice() => markersLayerFailing || ringsLayerFailing ? formatter.Get(TextKeys.NoticeLayerFailed) : null;
 
         /// <summary>A map layer failed 3 times in a row: hide it and tell the player once. The runner tries again every minute.</summary>
         internal void LayerFailed(bool markersLayer)
@@ -2793,16 +3667,34 @@ namespace CityAdvisor.src
             if (markersLayer)
             {
                 map.SetHidden(true);
+                markersLayerFailing = true;
             }
             else
             {
                 overlay.ClearRings();
+                ringsLayerFailing = true;
             }
-
             if (!layerNoticeShown)
             {
                 layerNoticeShown = true;
                 NotifySafe(formatter.Get(TextKeys.NoticeLayerFailed));
+            }
+            RedrawAfterLayer();   // 1.7.0 A3: the header shows the notice while the layer is hidden (last: R2)
+        }
+
+        /// <summary>
+        /// 1.7.0 A3/R2: the header is drawn after a layer changes. Redraw rebuilds the map as well, so an error there is only logged:
+        /// it must not stop the layer change or the player's notice.
+        /// </summary>
+        private void RedrawAfterLayer()
+        {
+            try
+            {
+                Redraw();
+            }
+            catch (Exception e)
+            {
+                LogError("Header not drawn after a layer change: " + e.Message);
             }
         }
 
@@ -2810,6 +3702,14 @@ namespace CityAdvisor.src
         internal void LayerRecovered(bool markersLayer)
         {
             layerNoticeShown = false;
+            if (markersLayer)
+            {
+                markersLayerFailing = false;
+            }
+            else
+            {
+                ringsLayerFailing = false;
+            }
             if (markersLayer)
             {
                 if (!uiHidden)
@@ -2821,6 +3721,7 @@ namespace CityAdvisor.src
             {
                 RedrawOverlay();
             }
+            RedrawAfterLayer();   // 1.7.0 A3: the header notice goes when no layer is hidden (last: R2)
         }
 
         /// <summary>Draws the rings for this frame. Called from the runner's LateUpdate.</summary>
@@ -2903,22 +3804,80 @@ namespace CityAdvisor.src
         private bool pulseChecked;
         private CityAdvisor.src.Core.Robustness.SelfCheck expensesCheck = new();
         private CityAdvisor.src.Core.Robustness.SelfCheck crimeCheck = new();
+        private CityAdvisor.src.Core.Robustness.SelfCheck wealthCheck = new();
+        private CityAdvisor.src.Core.Robustness.SelfCheck classCheck = new();
+        private int wealthRound;
+        private string lastWealthLine;
+        private string lastPotentialsLine;
+        private string lastHomeLine;
+        private string lastAbandonError;
+        private static string gameDllHash;   // Read once per game session
 
         /// <summary>Once per city load: the lists and fields the mod reads by name or position. Silent when all pass.</summary>
         private void RunContractChecks()
         {
             try
             {
-                CityAdvisor.src.Core.Robustness.ContractState found = GameContract.Check(LogWarning);
-                contract = contract with { Alerts = found.Alerts, Fleet = found.Fleet, Menus = found.Menus };
-                if (!found.Alerts || !found.Fleet || !found.Menus)
+                CityAdvisor.src.Core.Robustness.ContractState found = GameContract.Check(LogWarning, settings.diagnostics);
+                contract = contract.And(found);
+                if (found.OffKeys().Count > 0)
                 {
                     dirty = true;
                 }
+
+                // Design 2.2: which other mods patch the watched game methods. Read only; the names go to the settings line and the log.
+                PatchRead patches = PatchWatch.Read(s => UnityEngine.Debug.Log("City Advisor: " + s));
+                // P9 (design 2.2): a failed self-test hides the wealth breakdown, here or later at the scans (WealthCheck). The names of the
+                // patching mods go on the card. Missing game fields are a new game version, not a mod: then no name.
+                IReadOnlyList<string> wealthMods = CityAdvisor.src.Core.Robustness.PatchReport.ModsOf(
+                    patches.Hits.Where(h => found.Wealth && h.Guard == CityAdvisor.src.Core.Robustness.PatchGuard.Wealth));
+                contract = contract with
+                {
+                    Patches = patches.Hits,
+                    WealthMods = wealthMods,
+                    Wealth = contract.Wealth && patches.WealthPass != false,
+                    Investment = patches.InvestmentPass != false,
+                };
             }
             catch (Exception e)
             {
                 LogError("Game check not run: " + e.Message);
+            }
+        }
+
+        /// <summary>
+        /// P9: is the game DLL the one the wealth formulas were checked with? Once per game session. Only a log line: the
+        /// self-checks decide what is switched off, and the player sees nothing.
+        /// </summary>
+        private void CheckGameFingerprint()
+        {
+            if (gameDllHash != null)
+            {
+                return;
+            }
+
+            gameDllHash = string.Empty;   // Unknown until read; a failure is not tried again
+            try
+            {
+                string path = typeof(Economy).Assembly.Location;
+                if (string.IsNullOrEmpty(path) || !File.Exists(path))
+                {
+                    return;
+                }
+
+                using (System.Security.Cryptography.SHA256 sha = System.Security.Cryptography.SHA256.Create())
+                using (FileStream file = File.OpenRead(path))
+                {
+                    gameDllHash = BitConverter.ToString(sha.ComputeHash(file)).Replace("-", string.Empty).ToLowerInvariant();
+                }
+                if (CityAdvisor.src.Core.Robustness.GameFingerprint.IsVerified(gameDllHash) == false)
+                {
+                    LogWarning("Game DLL differs from the one the wealth formulas were checked with. The self-checks decide.");
+                }
+            }
+            catch (Exception e)
+            {
+                LogWarning("Game DLL not checked: " + e.Message);
             }
         }
 
@@ -2954,11 +3913,130 @@ namespace CityAdvisor.src
             {
                 TurnOff("crime steps (school quality gap " + gap.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture) + ")", c => c with { Crime = false });
             }
+
+            if (reader.ZoneReadError != null)
+            {
+                Diag("Zone places not read: " + reader.ZoneReadError);
+            }
+
+            // P9: without the wealth values there is nothing to show or to check.
+            if (city.WealthHomes == null && reader.WealthReadError != null && (contract.Wealth || contract.Classes))
+            {
+                TurnOff("wealth read: " + reader.WealthReadError, c => c with { Wealth = false, Classes = false });
+            }
+
+            bool counts = CityAdvisor.src.Core.Robustness.WealthCheck.Counts(city.Overview);
+
+            // P9: the mod's copy of the wealth formula must give the game's own number.
+            CityAdvisor.src.Core.Robustness.WealthCheckResult wealth = null;
+            if (contract.Wealth && city.WealthHomes != null)
+            {
+                wealth = CityAdvisor.src.Core.Robustness.WealthCheck.Compare(city.WealthHomes, wealthRound++);
+                if (counts && wealth.Pass.HasValue && wealthCheck.Add(wealth.Pass.Value) == CityAdvisor.src.Core.Robustness.SelfCheckResult.Failed)
+                {
+                    TurnOff("wealth breakdown (" + wealth.Off + " of " + wealth.Sampled + " homes off, max gap "
+                        + wealth.MaxGap.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture) + ")", c => c with { Wealth = false });
+                }
+            }
+
+            // P9: the game's class potentials must match the sum of the homes.
+            bool? classes = CityAdvisor.src.Core.Robustness.WealthCheck.PotentialsMatch(city.Overview?.Classes, city.WealthHomes);
+            if (counts && contract.Classes && classes.HasValue && classCheck.Add(classes.Value) == CityAdvisor.src.Core.Robustness.SelfCheckResult.Failed)
+            {
+                TurnOff("class outlook (potentials differ)", c => c with { Classes = false });
+            }
+
+            DiagWealth(city, wealth, classes);
+        }
+
+        /// <summary>
+        /// Developer lines (P9), each written only when it changes: the result of the wealth check, the potential of each class in the
+        /// game and in the mod (difference = mod - game), and the numbers of the home whose
+        /// panel is open in the game, to compare by hand.
+        /// </summary>
+        private void DiagWealth(CityState city, CityAdvisor.src.Core.Robustness.WealthCheckResult check, bool? potentials)
+        {
+            if (settings == null || !settings.diagnostics)
+            {
+                return;
+            }
+
+            System.Globalization.CultureInfo inv = System.Globalization.CultureInfo.InvariantCulture;
+            if (check != null)
+            {
+                string line = string.Format(inv, "Wealth check: sampled {0}, off {1}, max gap {2}; potentials {3}{4}", check.Sampled, check.Off,
+                    check.MaxGap.ToString("0.000", inv), potentials.HasValue ? (potentials.Value ? "true" : "false") : "-",
+                    CityAdvisor.src.Core.Robustness.WealthCheck.Counts(city.Overview) ? string.Empty : " (warm-up: not counted)");
+                if (line != lastWealthLine)
+                {
+                    lastWealthLine = line;
+                    Diag(line);
+                }
+            }
+
+            ClassPotentials game = city.Overview?.Classes;
+            ClassPotentials mod = CityAdvisor.src.Core.Robustness.WealthCheck.ModPotentials(game, city.WealthHomes);
+            if (mod != null)
+            {
+                string Part(string name, float g, float m) => string.Format(inv, "{0} game {1:0} ({2:0.00}%) mod {3:0} ({4:0.00}%) diff {5:+0;-0;0}",
+                    name, g, 100f * g / game.Total, m, mod.Total > 0f ? 100f * m / mod.Total : 0f, m - g);
+                string line = "Class potentials: " + string.Join("; ", Part("Informal", game.Informal, mod.Informal), Part("Low", game.Low, mod.Low),
+                    Part("Middle", game.Middle, mod.Middle), Part("High", game.High, mod.High));
+                if (line != lastPotentialsLine)
+                {
+                    lastPotentialsLine = line;
+                    Diag(line);
+                }
+            }
+
+            if (reader.AbandonReadError != null && reader.AbandonReadError != lastAbandonError)
+            {
+                lastAbandonError = reader.AbandonReadError;
+                Diag("Abandon counters not read: " + lastAbandonError);
+            }
+
+            string home = OpenHomeLine(inv);
+            if (home != null && home != lastHomeLine)
+            {
+                lastHomeLine = home;
+                Diag(home);
+            }
+        }
+
+        /// <summary>The wealth of the home in the game's building panel: the game's number, the mod's, the rows and the causes. Null without one.</summary>
+        private static string OpenHomeLine(System.Globalization.CultureInfo inv)
+        {
+            try
+            {
+                LotUnit open = Game.GameBusy.InspectorOpen() ? Census._.GetCurrentCensusLot() : null;
+                LotUnit[] lots = LotManager.lots;
+                CityAdvisor.src.Core.Outcomes.HomeWealthInput h = open == null || lots == null ? null : HomeWealthReader.ReadOne(Array.IndexOf(lots, open));
+                if (h == null)
+                {
+                    return null;
+                }
+
+                CityAdvisor.src.Core.Outcomes.WealthCauses c = CityAdvisor.src.Core.Outcomes.HomeWealth.Causes(h);
+                return "Wealth of home " + h.LotIndex.ToString(inv) + " (" + h.Class + "): game " + h.GameWealth.ToString("0.000", inv)
+                    + ", mod " + CityAdvisor.src.Core.Outcomes.HomeWealth.Wealth(h).ToString("0.000", inv) + "; "
+                    + string.Join(", ", CityAdvisor.src.Core.Outcomes.HomeWealth.Parts(h).Select(p => p.Row + " " + p.Points.ToString("0.00", inv)))
+                    + "; brake " + (CityAdvisor.src.Core.Outcomes.HomeWealth.MainBrake(h)?.ToString() ?? "-")
+                    + string.Format(inv, "; FloodChecks {0}, RoadlessPasses {1}, NoRoutePasses {2}, LowLandValuePasses {3}, abandon list {4}",
+                        h.FloodChecks, h.RoadlessPasses, h.NoRoutePasses, h.LowLandValuePasses, h.InAbandonList)
+                    + string.Format(inv, "; jobs {0} (unemployed {1:0.00}, weak {2:0.00}, employed {3} of {4})", c.Jobs, c.UnemployedPoints, c.WeakJobsPoints, h.Employed, h.Workers)
+                    + string.Format(inv, "; housing {0} (land {1:0.00}, floors {2:0.00}, garage {3:0.00}, shape {4:0.00}{5}, livability {6:0.00})", c.Housing,
+                        c.LandPoints, c.FloorsPoints, c.GaragePoints, c.ShapePoints, c.ShapeIsGuess ? "?" : string.Empty, c.LivabilityPoints);
+            }
+            catch (Exception e)
+            {
+                return "Wealth of home: " + e.GetType().Name + ": " + e.Message;
+            }
         }
 
         private void TurnOff(string name, Func<CityAdvisor.src.Core.Robustness.ContractState, CityAdvisor.src.Core.Robustness.ContractState> change)
         {
             contract = change(contract);
+            advice = CardContract.Apply(advice, contract);
             LogWarning("Game check failed: " + name);
             dirty = true;   // The next scan builds the cards without the part that is off
         }
@@ -3054,17 +4132,49 @@ namespace CityAdvisor.src
             return null;
         }
 
-        /// <summary>The lines of every transit mode. A source that fails gives no lines; the others still do.</summary>
+        /// <summary>
+        /// The lines of every transit mode. 1.7.0 A2: a line whose read failed keeps the line of the last analysis (TransitFallback), and
+        /// the scan is marked unread. A source that fails as a whole keeps its last lines the same way. The others are read as always.
+        /// </summary>
         private IReadOnlyList<TransitLine> ReadTransit()
         {
             List<TransitLine> lines = new();
+            List<int> failed = new();
+            bool sourceFailed = false;   // R1: the whole source failed (its lines are not read at all)
             foreach (ITransitSource source in transitSources)
             {
-                try { lines.AddRange(source.ReadLines()); }
-                catch (Exception e) { LogError("Transit lines not read (" + source.Mode + "): " + e.Message); }
+                try
+                {
+                    lines.AddRange(source.ReadLines());
+                    if (source is BusTransitSource bus && bus.FailedIds.Count > 0)
+                    {
+                        failed.AddRange(bus.FailedIds);
+                        LogTransitError("Transit line not read (" + source.Mode + "): " + (bus.FirstError ?? "unknown error"));
+                    }
+                }
+                catch (Exception e)
+                {
+                    sourceFailed = true;
+                    failed.AddRange(transitLines.Where(l => l.Mode == source.Mode).Select(l => l.Id));
+                    LogTransitError("Transit lines not read (" + source.Mode + "): " + e);
+                }
             }
-            return lines;
+            IReadOnlyList<TransitLine> merged = transitFallback.Merge(lines, failed, transitLines, sourceFailed, out bool unread);
+            transitUnreadNow = unread;
+            return merged;
         }
+
+        /// <summary>1.7.0 A2: a log line for a failed transit read, at most one per 60 s, with the number of lines not written.</summary>
+        private void LogTransitError(string text)
+        {
+            if (transitLog.Allow("transit", Time.unscaledTime, out int skipped))
+            {
+                LogError(text + (skipped > 0 ? " (" + skipped + " more not written)" : string.Empty));
+            }
+        }
+
+        /// <summary>1.7.0 A2: with an unread transit read, the lane graph of the last scan stays: the old lines are not read again.</summary>
+        private LaneGraph LanesFor(IReadOnlyList<TransitLine> lines) => transitUnreadNow ? laneGraphReader.Current : laneGraphReader.Next(lines);
 
         /// <summary>Closes the open proposal and takes the rings off the focused homes: both belong to the view they were opened in.</summary>
         private void ClosePlan()
@@ -3073,6 +4183,7 @@ namespace CityAdvisor.src
             focusId = null;
             focusOnly = false;
             focusAll = false;
+            ClearFocusKeep();
         }
 
         private void Select(int lotIndex, bool fly)
@@ -3129,16 +4240,30 @@ namespace CityAdvisor.src
         /// <summary>Asks for a save of settings.json. The file is written half a second after the last change (see FlushSettings).</summary>
         private void SaveSettings()
         {
+            settingsEdited = true;
             settingsSave.Request(Time.unscaledTime);
         }
 
         /// <summary>Writes settings.json now when a save is pending: on scene unload, game save and quit.</summary>
         private void FlushSettings()
         {
-            if (settingsSave.Take())
+            if (settingsSave.Take() && (!settingsDamaged || settingsEdited))
             {
-                try { SGModSettings.Save(this, settings); }
-                catch (Exception e) { LogError("Settings not saved: " + e.Message); }
+                WriteSettings();
+            }
+        }
+
+        /// <summary>Writes settings.json. A failure is one line in the log: the mod keeps running.</summary>
+        private void WriteSettings()
+        {
+            try
+            {
+                SettingsStore.Save(SettingsFolder, settings, settingsDamaged);
+                settingsDamaged = false;
+            }
+            catch (Exception e)
+            {
+                LogError("Settings not saved: " + e.Message);
             }
         }
 
@@ -3167,6 +4292,7 @@ namespace CityAdvisor.src
 
         private void Redraw(bool fromScan)
         {
+            ResolveFocus();   // Before the markers: a focus that closes here gives them back in this same redraw
             map.Rebuild(report.Buildings, texts, MarkersView(), settings.showMarkers && !focusOnly && !MapSuppressed, focusOnly || MapSuppressed ? -1 : selectedLot);
             RedrawOverlay();
             // The same number as the Problems tab without a filter: one card, one problem.
@@ -3260,6 +4386,9 @@ namespace CityAdvisor.src
             unchecked
             {
                 int hash = 17;
+                hash = (hash * 31) + (trafficSettling ? 1 : 0);                          // 1.6.0 §1.9.3: the notices of the list
+                hash = (hash * 31) + (WideningShown ? widenLine.GetHashCode() : 0);      // 1.7.0 B6.2
+                hash = (hash * 31) + (report.Overview?.WarmingUp == true ? 1 : 0);
                 IReadOnlyList<BuildingReport> buildings = report.Buildings;
                 for (int i = 0; i < buildings.Count; i++)
                 {
@@ -3283,6 +4412,12 @@ namespace CityAdvisor.src
                     hash = (hash * 31) + (cards[i].Id?.GetHashCode() ?? 0);
                     hash = (hash * 31) + (int)cards[i].Severity;
                 }
+                foreach (ResultCard card in resultCards)   // 1.6.0 §3.2: the "before → after" cards
+                {
+                    hash = (hash * 31) + (card.Key?.GetHashCode() ?? 0);
+                    hash = (hash * 31) + (int)card.Verdict;
+                    hash = (hash * 31) + card.Notes.Count;
+                }
                 hash = (hash * 31) + report.Health.Homes.Count;
                 hash = (hash * 31) + transitLines.Count;
                 return hash;
@@ -3301,6 +4436,7 @@ namespace CityAdvisor.src
         /// <summary>Service area, open plan (its lots and the plan's site) and rings, from the current report and filter.</summary>
         private void RedrawOverlay()
         {
+            ResolveFocus();   // 1.6.0 §1.4: the focus judges its card first (also when only the overlay is drawn); it may close with a notice
             if (MapSuppressed || inspectorOpen)
             {
                 overlay.ClearCatchment();
@@ -3343,8 +4479,9 @@ namespace CityAdvisor.src
                 natureShown = false;
                 healthShown = false;
                 // The line of a "Show the line" card stays on the map (alone, highlighted) while its card is the focus.
-                Advice focusedCard = focusId == null || focusAll ? null : advice.FirstOrDefault(a => a.Id == focusId);
-                TransitLine focusedLine = focusedCard != null && focusedCard.MapAction == CardMapAction.Line
+                // 1.6.0 §1.4: while the line settles, the focus draws the card it kept, and its line.
+                Advice focusedCard = focusId == null || focusAll ? null : (CardById(focusId) ?? (focusReading ? focusKept : null));
+                TransitLine focusedLine = focusedCard != null && IsLineCard(focusedCard)
                     ? transitLines.FirstOrDefault(l => l.Id == focusedCard.LineId)
                     : null;
                 List<TransitLine> proposedLines = focusedLine == null ? ProposalLines(focusedCard) : null;
@@ -3368,6 +4505,10 @@ namespace CityAdvisor.src
                 if (busResult != null && focusId == TransitAdvisor.JamCardId && busResult.CongestedRoads.Count > 0)
                 {
                     layers.ShowJams(busResult.CongestedRoads);
+                }
+                else if (focusId != null && FocusRoads(focusId) is IReadOnlyList<CongestedRoad> lossStreets && lossStreets.Count > 0)
+                {
+                    layers.ShowJams(lossStreets);   // 1.5.0 P3: the streets that lose the line's time, red for the worst
                 }
                 else
                 {
@@ -3432,10 +4573,13 @@ namespace CityAdvisor.src
             RedrawFocus(view);
 
             // Transit lines and stops, while the Transport card is chosen and the markers are on (F6).
-            transitShown = settings.showMarkers && view.Categories.Contains(Category.Transport) && transitLines.Count > 0;
+            // 1.5.0: a line chosen in the panel is drawn also with the markers off: one click shows it.
+            TransitLine chosenLine = highlightLine >= 0 ? transitLines.FirstOrDefault(l => l.Id == highlightLine) : null;
+            transitShown = view.Categories.Contains(Category.Transport) && transitLines.Count > 0 && (settings.showMarkers || chosenLine != null);
             if (transitShown)
             {
-                layers.ShowLines(transitLines, mode => TransitLayerSettings.For(settings.transitLayers, mode), highlightLine);
+                IReadOnlyList<TransitLine> drawnLines = settings.showMarkers ? transitLines : new[] { chosenLine };
+                layers.ShowLines(drawnLines, mode => TransitLayerSettings.For(settings.transitLayers, mode), highlightLine);
             }
             else
             {
@@ -3461,16 +4605,15 @@ namespace CityAdvisor.src
             // The 400 m rings follow the markers (F6): hidden when the markers are off.
             if (settings.showRings && settings.showMarkers)
             {
-                // 1.3.0: switched-off buildings get their ring too (where they would serve once switched on).
-                var shown = report.Buildings.Where(b => b.Snapshot.IsBuilt && !b.Snapshot.IsConstructing
-                    && b.Snapshot.Service.HasValue && view.PassesBuilding(b)).ToList();
+                // Switched-off buildings get their ring too, in grey (where they would serve once switched on).
+                var shown = report.Buildings.Where(b => RingRules.HasRing(b) && view.PassesBuilding(b)).ToList();
                 overlay.ShowRings(shown);
                 if (shown.Count != ringsLogged)
                 {
                     ringsLogged = shown.Count;
                     Diag("Rings: fill=" + settings.ringOpacity.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture)
                         + " edge=" + overlay.EdgeOpacity.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture)
-                        + " buildings=" + shown.Count);
+                        + " buildings=" + shown.Count + " grey=" + shown.Count(RingRules.IsGrey));
                 }
             }
             else
@@ -3481,12 +4624,256 @@ namespace CityAdvisor.src
         }
 
         /// <summary>
+        /// 1.6.0 §1.4: a focus on a line card judges its card on each scan. The card is on the list: the focus is live, and its
+        /// marks are kept. The card is gone while its line settles: the focus keeps the marks ("Reading the line again"). The card
+        /// is resolved: the focus closes with a notice, "Done" when the line got bus lane, else "no longer needed".
+        /// </summary>
+        private void ResolveFocus()
+        {
+            if (!focusOnly || focusAll || focusId == null || focusKept == null)
+            {
+                focusReading = false;
+                return;
+            }
+
+            Advice card = advice.FirstOrDefault(a => a.Id == focusId);
+            if (card != null)
+            {
+                focusKept = card;
+                focusKeptRoads = FocusRoads(focusId) ?? Array.Empty<CongestedRoad>();
+                if (focusReading)
+                {
+                    focusReading = false;
+                    panelStale = true;
+                }
+                return;
+            }
+
+            bool settling = busResult != null && busResult.SettlingLines.Contains(focusKept.LineId);
+            FocusState state = FocusWatch.Decide(false, settling, focusBusLaneStart, BusLaneMetresOf(focusKept.LineId));
+            if (state == FocusState.Done && focusKept.MapAction is not (CardMapAction.LossStreets or CardMapAction.Junction))
+            {
+                state = FocusState.Gone;   // A card about buses, riders or a detour never asked for the bus lane
+            }
+            if (state == FocusState.Reading)
+            {
+                if (!focusReading)
+                {
+                    focusReading = true;
+                    panelStale = true;
+                }
+                return;
+            }
+
+            focusNotice = state == FocusState.Done
+                ? formatter.Get(BusAdviceKeys.MissedDone, focusLineNumber)
+                : formatter.Get(TextKeys.FocusGone);
+            focusId = null;
+            focusOnly = false;
+            focusAll = false;
+            focusReading = false;
+            focusKept = null;
+            focusKeptRoads = Array.Empty<CongestedRoad>();
+            panelStale = true;
+        }
+
+        /// <summary>The cards that draw their bus line with the focus: the line cards (the line, streets, junction and detour).</summary>
+        private static bool IsLineCard(Advice card) => card != null
+            && card.MapAction is CardMapAction.Line or CardMapAction.LossStreets or CardMapAction.Junction or CardMapAction.Detour;
+
+        /// <summary>The streets a focus marks: the card's own from the last scan, or the ones kept while its line settles. Null when none.</summary>
+        private IReadOnlyList<CongestedRoad> FocusRoads(string id)
+        {
+            if (busResult != null && busResult.LossRoads.TryGetValue(id, out IReadOnlyList<CongestedRoad> own))
+            {
+                return own;
+            }
+
+            if (zoneGuide != null && CardById(id)?.MapAction == CardMapAction.ZoneStreets)
+            {
+                return zoneGuide.Roads;   // 1.6.0 §4.3: green, a good place to zone
+            }
+
+            return focusReading && focusKept != null && focusKept.Id == id ? focusKeptRoads : null;
+        }
+
+        /// <summary>Starts the focus of a card: the line's bus lane now is the start of the "Done" test; a notice of an earlier focus goes away.</summary>
+        private void StartFocusKeep(Advice card)
+        {
+            focusNotice = null;
+            focusReading = false;
+            focusKept = IsLineCard(card) ? card : null;
+            focusKeptRoads = FocusRoads(card.Id) ?? Array.Empty<CongestedRoad>();
+            focusLineNumber = transitLines.FirstOrDefault(l => l.Id == card.LineId)?.Number ?? 0;
+            focusBusLaneStart = BusLaneMetresOf(card.LineId);
+        }
+
+        /// <summary>1.7.0 B5.5: the corridor card's focus is the only one whose streets are read for the buildings in the way.</summary>
+        private bool WideningWanted => cityReady && contract.Widening && focusOnly && !focusAll && focusId == CityAdvisor.src.Core.Transit.TransitAdvisor.CorridorCardId;
+
+        /// <summary>1.7.0 B5.5: starts the read of the focused card's streets. No streets: the read stops.</summary>
+        private void StartWidening()
+        {
+            if (!WideningWanted)
+            {
+                return;
+            }
+
+            List<int> roads = FocusRoads(focusId)?.Select(r => r.RoadIndex).Distinct().ToList();
+            if (roads == null || roads.Count == 0)
+            {
+                Diag("Widening: no streets for focus " + focusId + " (roads 0): the read does not start");   // 1.7.0 B6 diagnostics
+                wideningReader.Cancel();
+                widenDrawn = false;
+                return;
+            }
+            Diag("Widening: start for focus " + focusId + ", roads " + roads.Count);
+            widenBlockLogged = false;
+
+            Dictionary<int, int> categories = report.Buildings
+                .GroupBy(b => b.Snapshot.LotIndex)
+                .ToDictionary(g => g.Key, g => (int)g.First().Snapshot.Category);
+            widenRoads = roads.Count;
+            widenFrames = 0;
+            widenMaxMs = 0;
+            wideningReader.Start(roads, id => categories.TryGetValue(id, out int c) ? c : -1);
+        }
+
+        /// <summary>1.7.0 B5.5: one step of the read a frame, while the corridor card is the focus. Its result is logged and drawn when it ends.</summary>
+        private void TickWidening()
+        {
+            if (!WideningWanted)
+            {
+                if (wideningReader.Running || wideningReader.Result != null)
+                {
+                    wideningReader.Cancel();
+                }
+                widenDrawn = false;
+                return;
+            }
+
+            if (busy || loadingNow)
+            {
+                if (wideningReader.Running && !widenBlockLogged)
+                {
+                    widenBlockLogged = true;   // once per read, not per frame
+                    Diag("Widening: paused, busy " + busy + ", loading " + loadingNow + " (focus " + focusId + ", roads " + widenRoads + ")");
+                }
+                return;
+            }
+            if (!wideningReader.Running)
+            {
+                return;
+            }
+
+            widenClock.Restart();
+            bool ended = wideningReader.Step();
+            widenFrames++;
+            widenMaxMs = Math.Max(widenMaxMs, widenClock.Elapsed.TotalMilliseconds);
+            if (ended)
+            {
+                LogWidening();
+                if (ReadWideningResult() || !widenDrawn)
+                {
+                    // T2: the first result of the focus answers the player's click: at once. A later one is a refresh after a scan:
+                    // it waits while the mouse is on the panel. The same result draws nothing.
+                    bool first = !widenDrawn;
+                    widenDrawn = true;
+                    Redraw(fromScan: !first);
+                }
+            }
+        }
+
+        /// <summary>
+        /// 1.7.0 B6: the line and the pins of the result, from the report and the lots. True when one of them changed. It runs when a
+        /// read ends and when the language changes; the card and the map only show what it left.
+        /// </summary>
+        private bool ReadWideningResult()
+        {
+            CityAdvisor.src.Core.Transit.WideningResult r = wideningReader.Result;
+            var names = new List<string>();
+            var pins = new List<(Vector3 At, Category? Category, int NativeType)>();
+            if (r != null)
+            {
+                foreach (CityAdvisor.src.Core.Transit.WideningBuilding s in r.Services)
+                {
+                    BuildingReport known = report.Buildings.FirstOrDefault(b => b.Snapshot.LotIndex == s.Id);
+                    LotUnit lot = GameServices.LotAt(s.Id);
+                    string type = known != null || lot == null ? null : GameReader.TypeNameOf(lot);
+                    names.Add(known != null ? texts.BuildingName(known) : string.IsNullOrEmpty(type) ? formatter.Get(TextKeys.BuildingParkFallback) : type);
+                    if (lot != null)
+                    {
+                        Vector3 at = lot.data.center;
+                        pins.Add((new Vector3(at.x, at.y + 8f, at.z), s.Category >= 0 ? (Category?)s.Category : null, (int)lot.serviceType));
+                    }
+                }
+            }
+
+            string line = CityAdvisor.src.Core.Transit.WideningText.Line(r, names, key => formatter.Get(key));
+            bool changed = line != widenLine || !pins.SequenceEqual(widenPins);
+            widenLine = line;
+            widenPins.Clear();
+            widenPins.AddRange(pins);
+            return changed;
+        }
+
+        /// <summary>1.7.0 B6: the corridor card is the focus and its streets were read at least once.</summary>
+        private bool WideningShown => WideningWanted && wideningReader.Result != null && widenDrawn;
+
+        string IPanelHost.WideningLine(string cardId)
+        {
+            return WideningShown && cardId == CityAdvisor.src.Core.Transit.TransitAdvisor.CorridorCardId ? widenLine : string.Empty;
+        }
+
+        string IPanelHost.WideningNote(string cardId)
+        {
+            return WideningShown && cardId == CityAdvisor.src.Core.Transit.TransitAdvisor.CorridorCardId
+                && CityAdvisor.src.Core.Transit.WideningText.ReplacesWarning(wideningReader.Result)
+                ? formatter.Get(CityAdvisor.src.Core.Transit.BusAdviceKeys.CorridorNoteShort)
+                : null;
+        }
+
+        /// <summary>1.7.0 B5.6: the first error goes to the log (LogLimiter); with diagnostics, one line per read.</summary>
+        private void LogWidening()
+        {
+            CityAdvisor.src.Core.Transit.WideningResult r = wideningReader.Result;
+            if (r == null)
+            {
+                return;
+            }
+
+            if (wideningReader.FirstError != null && transitLog.Allow("widening", Time.unscaledTime, out int skipped))
+            {
+                LogError("Widening: " + wideningReader.FirstError + (skipped > 0 ? " (" + skipped + " more not written)" : string.Empty));
+            }
+
+            if (settings != null && settings.diagnostics)
+            {
+                Diag("Widening: " + widenRoads + " roads, " + r.Services.Count + " services, " + r.Others + " others, "
+                    + wideningReader.EmptyLots + " empty lots, " + r.Unknown + " unknown, " + widenFrames + " frames, max "
+                    + widenMaxMs.ToString("F2") + " ms");
+            }
+        }
+
+        private void ClearFocusKeep()
+        {
+            focusKept = null;
+            focusKeptRoads = Array.Empty<CongestedRoad>();
+            focusReading = false;
+            focusNotice = null;
+        }
+
+        /// <summary>The bus lane metres of a line, from the last scan. Zero when the line is not there.</summary>
+        private double BusLaneMetresOf(int lineId) => transitLines.FirstOrDefault(l => l.Id == lineId)?.Loss?.BusLaneMeters ?? 0.0;
+
+        /// <summary>
         /// The pulsing rings on the homes of the focused card: red critical, orange warning, yellow watch, and the
-        /// label "Affected home" on a single one. They go when the markers go off (F6) or the card's category leaves the
+        /// label of its kind ("Affected home", "Affected shop"...) on a single one. They go when the markers go off (F6) or the card's category leaves the
         /// filter, and do not come back.
         /// </summary>
         private void RedrawFocus(ViewFilter view)
         {
+            map.SetWayPins(WideningShown ? widenPins : null);   // 1.7.0 B6.1: ClearFocus takes them away too
             if (focusAll)
             {
                 IReadOnlyList<Advice> cards = FocusPlaces.Cards(advice);
@@ -3505,7 +4892,7 @@ namespace CityAdvisor.src
             }
 
             map.ClearStopPins();
-            Advice focused = focusId == null || focusAll ? null : advice.FirstOrDefault(a => a.Id == focusId);
+            Advice focused = focusId == null || focusAll ? null : (CardById(focusId) ?? (focusReading ? focusKept : null));
             IReadOnlyList<MapTarget> shown = focused == null ? null : FocusPlaces.PlacesOf(focused);
             if (shown == null || shown.Count == 0)
             {
@@ -3540,7 +4927,8 @@ namespace CityAdvisor.src
                 Color colour = level == Severity.Critical ? Palette.MapRed : level == Severity.Warning ? Palette.ChipWarning : Palette.ChipWatch;
                 places.Add((new Vector3(p.X, p.Y + 8f, p.Z), colour));
             }
-            map.SetFocus(places, formatter.Get(TextKeys.MapAffectedHome));
+            // "Affected street" is not true for a good place to zone: no label.
+            map.SetFocus(places, focused.MapAction == CardMapAction.ZoneStreets ? null : formatter.Get(PlaceNames.MarkerKey(focused.KindOfPlace(0))));
         }
 
         /// <summary>The lines named by the stop proposals of the coverage card, to draw their routes with the pins. Null for any other card.</summary>
@@ -3736,6 +5124,11 @@ namespace CityAdvisor.src
             if (arrows.HasValue)
             {
                 insight.Arrows = arrows.Value;
+            }
+
+            if (wideningReader.Result != null)
+            {
+                _ = ReadWideningResult();   // 1.7.0 B6.2: the same result in the new language
             }
 
             // Diagnostic for the language bug: one line per apply, so the log shows which source was used.

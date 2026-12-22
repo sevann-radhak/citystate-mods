@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
+using CityAdvisor.src.Core.Localization;
 using Xunit;
 
 namespace CityAdvisor.Tests
@@ -19,6 +20,9 @@ namespace CityAdvisor.Tests
         /// <summary>The keys added or changed in 1.3.0 (Parts A, B and C2 and the moved land note), without the prefix.</summary>
         private static readonly string[] ChangedKeys =
         {
+            // 1.3.0: the singular texts ("1 point") and the note of the rings
+            "health.fix.weakHospitalFund.one", "coach.tax.points.one", "coach.class.health.one", "coach.class.commute.one", "coach.class.tax.one",
+            "coach.class.housing.one", "coach.health.cause.one", "coach.do.taxPoints.one", "coach.effect.health.one",
             // Part A (approved texts)
             "coach.class.tax", "coach.tax.cost", "coach.cost.taxes", "coach.cost.taxesPerPoint", "alert.jobs.fixTax",
             "coach.debt.months", "help.pulse.productivity",
@@ -43,12 +47,23 @@ namespace CityAdvisor.Tests
             "demand.joined", "demand.lines", "demand.abandon.title", "demand.abandon.fixHomes",
             "demand.abandon.fixJobs", "demand.surplus.title", "demand.surplus.fix", "demand.max.title",
             "demand.max.fix", "whatsnew.v130.money.title", "whatsnew.v130.money.body", "whatsnew.v130.value.title",
-            "whatsnew.v130.value.body",
+            "whatsnew.v130.value.body", "whatsnew.v160.result.title", "whatsnew.v160.result.body", "whatsnew.v160.lot.title", "whatsnew.v160.lot.body",
+            // The money advice: how much and its impact
+            "finance.bankrupt.fixTax", "finance.bankrupt.fixTaxPart", "finance.bankrupt.fixWait", "finance.negative.fixDebtRate",
+            "finance.negative.fixDebtStop", "finance.negative.fixTax", "finance.negative.fixTaxPart", "finance.debt.fixRate",
+            "demand.abandon.fixJobsTax", "insight.expensiveSave", "fix.lowBuildingBudgetCost", "fix.lowBuildingBudgetGroup",
+            "advice.oversupply.fixSave", "health.fix.weakHospitalFund", "coach.class.upperTaxCost", "coach.jobs.noneTax",
+            "coach.do.cutWasteTen", "coach.effect.cutWasteTen", "coach.effect.debtRateStop", "coach.effect.debtSoonerZero",
+            "coach.effect.partJobs", "coach.do.debtRateDown", "coach.do.debtRateUp", "coach.effect.debtRateDown",
+            "coach.effect.debtSooner", "coach.debt.rate",
         };
 
         /// <summary>1.3.0 C1, C5 and the audit fixes: the keys that the audit added or changed (also in <see cref="ChangedKeys"/>).</summary>
         private static readonly string[] AuditKeys =
         {
+            // 1.6.0 part 2 (design 2)
+            "home.formulaChanged", "home.formulaChangedBy", "config.ruleMods", "config.ruleMods.tooltip", "config.keys", "config.keyClash",
+            "otherMods.title", "otherMods.note", "otherMods.row", "coach.effect.fundingUnknown", "alert.jobs.fixTaxOnly",
             "finance.idleDebt.title", "finance.idleDebt.cause", "finance.idleDebt.consequence", "finance.idleDebt.fix",
             "finance.idleFund.title", "finance.idleFund.cause", "finance.idleFund.consequence", "finance.idleFund.fix",
             "finance.fundDebt.title", "finance.fundDebt.cause", "finance.fundDebt.fix",
@@ -71,7 +86,7 @@ namespace CityAdvisor.Tests
         /// <summary>T6: words and units that the game or the code uses, not the player.</summary>
         private static readonly string[] InternalWords = { " 400 s", "pasada", "update", "pass " };
 
-        private static IEnumerable<string> FullKeys() => ChangedKeys.Concat(AuditKeys).Distinct().Select(k => "cityadvisor." + k);
+        private static IEnumerable<string> FullKeys() => ChangedKeys.Concat(AuditKeys).Distinct().Select(k => "cityadvisor." + k).Concat(MonthKeys.Keys);
 
         [Fact]
         public void TheChangedKeysExistInEnglishAndSpanish()

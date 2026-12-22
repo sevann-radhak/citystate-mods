@@ -25,9 +25,12 @@ namespace CityAdvisor.src.Core.Rules
             }
 
             object[] args = { Rounding.Whole(b.BuildingBudget), Rounding.Whole(b.FundingPercent) };
-            return b.BuildingBudget < Thresholds.BuildingBudgetWarning
-                ? Diagnosis.Warning(ProblemId.LowBuildingBudget, args)
-                : Diagnosis.Watch(ProblemId.LowBuildingBudget, args);
+            Severity severity = b.BuildingBudget < Thresholds.BuildingBudgetWarning ? Severity.Warning : Severity.Watch;
+            return new Diagnosis(severity, ProblemId.LowBuildingBudget, args)
+            {
+                // The cost is in proportion to the budget (LotData.GetServiceCost). At 0 % the full cost is unknown.
+                BudgetMonthly = b.BuildingBudget > 0f ? b.MonthlyCost * (100f - b.BuildingBudget) / b.BuildingBudget : 0f,
+            };
         }
     }
 }

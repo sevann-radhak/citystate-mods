@@ -76,6 +76,7 @@ namespace CityAdvisor.src.Core.Advising
                 Homes = count,
                 Target = target,
                 Places = spots.Select(s => new MapTarget(s.X, s.Y, s.Z)).ToList(),
+                PlaceKinds = spots.Select(s => s.Alert == GameAlert.DeadEnd ? PlaceKind.Street : s.Kind).ToList(),
                 PlaceLevels = spots.Select(s => GameAlerts.SeverityOf(s.Alert)).ToList(),
             };
         }
@@ -112,14 +113,14 @@ namespace CityAdvisor.src.Core.Advising
             int jobless = jobs?.Jobless ?? 0;
             int free = jobs?.FreeBusinessJobs ?? 0;
             JobsFix fix = JobsFixOf(city, jobs, jobless, free);
-            return Base("alert|jobs", AlertKeys.JobsTitle, count, Impact.Social, counts, city, GameAlert.Unemployed, GameAlert.UnemployedWarning) with
+            return WithZone(city, fix, Base("alert|jobs", AlertKeys.JobsTitle, count, Impact.Social, counts, city, GameAlert.Unemployed, GameAlert.UnemployedWarning) with
             {
                 CauseKey = AlertKeys.JobsCause,
                 ConsequenceKey = TextKeys.ConsequenceAlertJobs,
                 FixKey = fix.Key,
                 NoteKey = SmallCityNote(city, jobs) ? AlertKeys.JobsNoteSmall : null,
                 Args = JobsArgs(count, jobs, jobless, free, fix),
-            };
+            });
         }
 
         /// <summary>
@@ -137,7 +138,7 @@ namespace CityAdvisor.src.Core.Advising
 
             bool stop = jobs.ShownRate >= GrowthStopRate;
             JobsFix fix = JobsFixOf(city, jobs, jobs.Jobless, jobs.FreeBusinessJobs);
-            return new Advice
+            return WithZone(city, fix, new Advice
             {
                 Id = "jobs|growth",
                 Domain = AdviceDomain.Services,
@@ -149,8 +150,15 @@ namespace CityAdvisor.src.Core.Advising
                 NoteKey = SmallCityNote(city, jobs) ? AlertKeys.JobsNoteSmall : null,
                 AnyCategory = true,
                 Impact = Impact.Social,
-                Args = JobsArgs((int)Math.Floor(jobs.ShownRate), jobs, jobs.Jobless, jobs.FreeBusinessJobs, fix),
-            };
+                // 1.3.2: the title and the cause show the same rate, the one the game shows ("10%" and "11%" on one card read as an error).
+                Args = JobsArgs((int)Math.Floor(jobs.ShownRate), jobs, jobs.Jobless, jobs.FreeBusinessJobs, fix, (int)Math.Floor(jobs.ShownRate)),
+            });
+        }
+
+        /// <summary>1.6.0 §4.3: a card that asks for a zone also says which empty lots exist and where the land fits ("Ver dónde").</summary>
+        private static Advice WithZone(CitySnapshot city, JobsFix fix, Advice card)
+        {
+            return fix.Key == AlertKeys.JobsFixZone && city.Zone != null ? city.Zone.ApplyTo(card) : card;
         }
 
         /// <summary>
@@ -158,12 +166,12 @@ namespace CityAdvisor.src.Core.Advising
         /// {4} the jobs needed, {5} to {8} the fix, {9} the free jobs per 100 jobless, {10} the shown rate and {11} the real rate
         /// (the note of a small city).
         /// </summary>
-        private static object[] JobsArgs(int first, JobsSnapshot jobs, int jobless, int free, JobsFix fix)
+        private static object[] JobsArgs(int first, JobsSnapshot jobs, int jobless, int free, JobsFix fix, int? causeRate = null)
         {
             int per100 = jobless > 0 ? Rounding.Whole(100f * free / jobless) : 0;
             return new object[]
             {
-                first, Rounding.Whole(jobs?.Rate ?? 0f), jobless, free, AlertMath.JobsNeeded(jobless, free), fix.ZoneOrTax,
+                first, causeRate ?? Rounding.Whole(jobs?.Rate ?? 0f), jobless, free, AlertMath.JobsNeeded(jobless, free), fix.ZoneOrTax,
                 Rounding.Whole(fix.TaxRate), fix.PerPoint, new MoneyArg((float)fix.TaxPerPoint), per100,
                 Rounding.Whole(jobs?.ShownRate ?? 0f), Rounding.Whole(jobs?.Rate ?? 0f),
             };
@@ -198,10 +206,10 @@ namespace CityAdvisor.src.Core.Advising
                 else
                 {
                     SectorJobs dearest = jobs.Sectors.OrderByDescending(s => s.TaxRate).First();
-                    fix = AlertKeys.JobsFixTax;
+                    fix = FinanceMath.InvestmentMatches(dearest.GameInvestment, dearest.TaxRate) == false ? AlertKeys.JobsFixTaxOnly : AlertKeys.JobsFixTax;
                     taxSector = new TextRef(AlertKeys.Sector(dearest.Sector));
                     taxRate = dearest.TaxRate;
-                    perPoint = Rounding.Whole(AlertMath.JobsPerTaxPoint(dearest.Sector, dearest.TaxRate, jobs.LC, jobs.MC, jobs.UC));
+                    perPoint = Rounding.Whole(AlertMath.JobsPerTaxPoint(dearest.Sector, dearest.TaxRate, jobs.LC, jobs.MC, jobs.UC, dearest.GameInvestment));
                     // What one point less costs in taxes each month.
                     taxPerPoint = FinanceMath.TaxPerPoint(city.State.Overview?.Finance, ClassOfSector(dearest.Sector));
                 }
@@ -227,6 +235,9 @@ namespace CityAdvisor.src.Core.Advising
 
         // ---------- Businesses without workers ----------
 
+        /// <summary>1.4.0 R9: a building younger than this (months) is still hiring (LotUtils: the game waits 3 months to develop a lot).</summary>
+        public const int NewBuildingMonths = 3;
+
         private static Advice Workers(CitySnapshot city, IReadOnlyList<int> counts)
         {
             int count = Count(counts, GameAlert.NoWorkforce, GameAlert.NoWorkforceWarning);
@@ -235,9 +246,53 @@ namespace CityAdvisor.src.Core.Advising
                 return null;
             }
 
-            int missing = LotsOf(city, GameAlert.NoWorkforce, GameAlert.NoWorkforceWarning).Sum(l => Math.Max(0, l.Jobs - l.Workers));
+            List<AlertLot> lots = LotsOf(city, GameAlert.NoWorkforce, GameAlert.NoWorkforceWarning).ToList();
+            int missing = lots.Sum(l => Math.Max(0, l.Jobs - l.Workers));
             int jobless = city.State.Jobs?.Jobless ?? 0;
-            return Base("alert|workers", AlertKeys.WorkersTitle, count, Impact.Economy, counts, city, GameAlert.NoWorkforce, GameAlert.NoWorkforceWarning) with
+            Advice advice = Base("alert|workers", AlertKeys.WorkersTitle, count, Impact.Economy, counts, city, GameAlert.NoWorkforce, GameAlert.NoWorkforceWarning);
+
+            // 1.3.2 F5: nothing is missing (the game's alert is late): wait, Watch level, no note. Only when the lots were read.
+            if (lots.Count > 0 && missing == 0)
+            {
+                return advice with
+                {
+                    Severity = Severity.Watch,
+                    CauseKey = AlertKeys.WorkersCauseHired,
+                    FixKey = AlertKeys.WorkersFixWait,
+                    NoteKey = null,
+                    ConsequenceKey = TextKeys.ConsequenceAlertWorkers,
+                    Args = new object[] { count, missing, city.State.Jobs?.ResidentialDemand ?? 0, jobless },
+                };
+            }
+
+            // 1.4.0 R9: every marked building is new: it still hires (the game develops a lot only from 3 months too). Watch, wait.
+            if (missing > 0 && lots.Count > 0 && lots.All(l => l.AgeMonths is int age && age >= 0 && age < NewBuildingMonths))
+            {
+                return advice with
+                {
+                    Severity = Severity.Watch,
+                    CauseKey = AlertKeys.WorkersCause,
+                    FixKey = AlertKeys.WorkersFixNew,
+                    NoteKey = null,
+                    ConsequenceKey = TextKeys.ConsequenceAlertWorkers,
+                    Args = new object[] { count, missing, city.State.Jobs?.ResidentialDemand ?? 0, jobless },
+                };
+            }
+
+            // 1.3.2 F5: the jobless cover the missing jobs: the fix is the route, not more homes. The text gives the number.
+            if (missing > 0 && jobless >= missing)
+            {
+                return advice with
+                {
+                    CauseKey = AlertKeys.WorkersCause,
+                    FixKey = AlertKeys.WorkersFixRoute,
+                    NoteKey = null,
+                    ConsequenceKey = TextKeys.ConsequenceAlertWorkers,
+                    Args = new object[] { count, missing, city.State.Jobs?.ResidentialDemand ?? 0, jobless },
+                };
+            }
+
+            return advice with
             {
                 CauseKey = AlertKeys.WorkersCause,
                 FixKey = AlertKeys.WorkersFix,
@@ -252,7 +307,7 @@ namespace CityAdvisor.src.Core.Advising
         private static Advice Land(CitySnapshot city, IReadOnlyList<int> counts)
         {
             int count = Count(counts, GameAlert.LandValue);
-            if (count <= 0)
+            if (count <= 0 || city.Report.Overview?.Settling == true)   // Just after a load the land value is not real yet
             {
                 return null;
             }

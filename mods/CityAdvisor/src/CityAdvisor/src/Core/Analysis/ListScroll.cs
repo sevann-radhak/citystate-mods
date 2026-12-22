@@ -42,5 +42,11 @@ namespace CityAdvisor.src.Core.Analysis
             float scale = textScale <= 0f ? 1f : textScale;
             return (float)Math.Round(48f * scale);
         }
+
+        /// <summary>The diameter for a badge inside a button: it stops where the gap to the top and bottom edges would be lost.</summary>
+        public static float DiameterInside(float textScale, float height, float gap)
+        {
+            return Math.Min(Diameter(textScale), height - (2f * gap));
+        }
     }
 }

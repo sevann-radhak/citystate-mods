@@ -25,6 +25,29 @@ namespace CityAdvisor.src.Core.Localization
             return Build("cause", problem);
         }
 
+        /// <summary>1.3.2 F3: the cause of a network below 100 % load: "almost full". Its own key, not a cause of the game's overload.</summary>
+        public const string NetworkFullCause = Prefix + "cause.networkFull";
+
+        /// <summary>
+        /// 1.3.2 F3: the cause line of a network problem. An overloaded network below 100 % load is "almost full", because the
+        /// city only stops building at 100 %. Waste uses the near-limit line there. At 100 % or more, the game's own line.
+        /// </summary>
+        public static string NetworkCause(ProblemId problem, Category category, float load)
+        {
+            if (problem != ProblemId.NetworkOverloaded || load >= 1f)
+            {
+                return Cause(problem);
+            }
+
+            return category == Category.Waste ? Cause(ProblemId.NetworkNearLimit) : NetworkFullCause;
+        }
+
+        /// <summary>1.3.2 F2: the fix of a full network when a building can expand more cheaply than a new one (Args: see FromGroup).</summary>
+        public const string NetworkExpand = Prefix + "fix.networkExpand";
+
+        /// <summary>Every key of this class that is not built from a problem, for the localization tests.</summary>
+        public static readonly string[] Keys = { NetworkFullCause, NetworkExpand };
+
         /// <summary>Fix line for a building problem. Over capacity has two variants; see TextKeys.</summary>
         public static string Fix(ProblemId problem)
         {

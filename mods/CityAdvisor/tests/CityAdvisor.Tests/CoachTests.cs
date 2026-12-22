@@ -55,7 +55,7 @@ namespace CityAdvisor.Tests
             Assert.Equal(CoachKeys.TaxCost, steps[0].Key);
             Assert.Equal(13333.33f, ((MoneyArg)steps[0].Args[0]).Value, 1);
             Assert.Equal(8000f - 13333.33f, ((MoneyArg)steps[0].Args[1]).Value, 1);
-            Assert.Equal(CoachKeys.TaxMonths, steps[1].Key);   // The cut turns the balance negative: how long the cash lasts
+            Assert.Equal(CoachKeys.TaxMonths + MonthKeys.ZeroSuffix, steps[1].Key);   // The cut turns the balance negative: how long the cash lasts
             Assert.Equal(CoachKeys.TaxPoints, steps[2].Key);
             Assert.Equal(2, steps[2].Args[0]);
             Assert.Contains(steps, s => s.Key == CoachKeys.TaxDebtPay);
@@ -97,7 +97,7 @@ namespace CityAdvisor.Tests
 
             Assert.Equal(CoachKeys.ClassReady, steps[0].Key);
             Assert.Equal(12, steps[0].Args[0]);
-            Assert.Equal(40, steps[0].Args[2]);
+            Assert.Equal(41, steps[0].Args[2]);
             Assert.Equal(new[] { CoachKeys.ClassProductivity, CoachKeys.ClassHealth, CoachKeys.ClassCommute }, steps.Skip(1).Select(s => s.Key));
         }
 
@@ -133,7 +133,8 @@ namespace CityAdvisor.Tests
 
             Assert.Equal(CoachKeys.EduFull, steps[0].Key);
             Assert.Single((IReadOnlyList<BuildingReport>)steps[0].Args[0]);
-            Assert.Contains(steps, s => s.Key == CoachKeys.EduUniversity && (int)s.Args[0] == 35);
+            // 1.3.2 F1: the 60 goal never asks for the university (the education stops at 80 without it).
+            Assert.DoesNotContain(steps, s => s.Key == CoachKeys.EduUniversity);
             Assert.Equal(CoachKeys.EduSlow, steps[^1].Key);
         }
 

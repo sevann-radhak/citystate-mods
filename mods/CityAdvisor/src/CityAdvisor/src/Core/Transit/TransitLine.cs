@@ -27,8 +27,18 @@ namespace CityAdvisor.src.Core.Transit
         /// <summary>The stops of the line.</summary>
         public IReadOnlyList<MapPoint> Stops { get; init; } = Array.Empty<MapPoint>();
 
+        /// <summary>1.4.2 B6: the game's road index of each stop, in the order of <see cref="Stops"/>. Empty when not read.</summary>
+        public IReadOnlyList<int> StopRoads { get; init; } = Array.Empty<int>();
+
         /// <summary>The game's numbers. Null when the game lists do not match.</summary>
         public TransitLineStats Stats { get; init; }
+
+        /// <summary>1.5.0 P3: the time of the route and the streets that lose the most of it (top 3). Null when the route was not read.</summary>
+        public LineTimeLoss Loss { get; init; }
+
+        /// <summary>1.5.0 P5: the route as nodes of the lane graph (node = road × 20 + slot), with the stop visits. Empty when not read.</summary>
+        public IReadOnlyList<RouteNode> Route { get; init; } = Array.Empty<RouteNode>();
+
 
         /// <summary>The middle of the route (the box centre), for the camera. Null without points.</summary>
         public MapPoint? Centre

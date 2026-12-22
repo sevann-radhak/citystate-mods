@@ -18,6 +18,15 @@ namespace CityAdvisor.src.UI
         /// <summary>The transit lines of the last scan, every mode.</summary>
         IReadOnlyList<TransitLine> TransitLines { get; }
 
+        /// <summary>1.6.0 §1.9.3: the last scan had bus lines and read the traffic before its first 20 passes. The list says so.</summary>
+        bool TrafficSettling { get; }
+
+        /// <summary>1.6.0 §3.2: the "before → after" cards that show now (a line, a service or a tax). Empty when none.</summary>
+        IReadOnlyList<CityAdvisor.src.Core.Results.ResultCard> Results { get; }
+
+        /// <summary>1.6.0 §3.2 rule 6: the player closed the card. A tax still waits for its 6-month reading.</summary>
+        void DismissResult(CityAdvisor.src.Core.Results.FollowUpKind kind, string key);
+
         /// <summary>The line drawn thicker on the map. -1 = none.</summary>
         int HighlightLine { get; }
 
@@ -39,17 +48,35 @@ namespace CityAdvisor.src.UI
         /// <summary>Number of homes drawn in the focus "all".</summary>
         int FocusAllCount { get; }
 
+        /// <summary>1.6.0 §1.4: the focus waits while its line settles after an edit ("Reading the line again"). False otherwise.</summary>
+        bool FocusReading { get; }
+
+        /// <summary>1.6.0 §1.4: the notice of a focus that closed (the line is done, or the advice is no longer needed). Null when none.</summary>
+        string FocusNotice { get; }
+
+        /// <summary>1.7.0 B6.2: what is in the way of the wider streets of this card. Empty when the card has no such line (or not yet).</summary>
+        string WideningLine(string cardId);
+
+        /// <summary>1.7.0 B6.3: the note of the card that goes with that line. Null: the card keeps its own note.</summary>
+        string WideningNote(string cardId);
+
         /// <summary>The homes of all the city alerts, one colour per alert; a second call goes back to the normal map.</summary>
         void FocusAllAlerts();
 
         /// <summary>What the goal plans of the City mode read, from the last scan. Null before the first scan.</summary>
         CityAdvisor.src.Core.City.CoachInputs CoachInputs { get; }
 
+        /// <summary>1.6.0 §4.3: where to zone for jobs, for the goal plans. Null when not known.</summary>
+        CityAdvisor.src.Core.Zoning.ZoneGuide Zone { get; }
+
         /// <summary>Which parts of the mod match the game (version check). A part that is off is not drawn.</summary>
         CityAdvisor.src.Core.Robustness.ContractState Contract { get; }
 
         /// <summary>The short names of the keys the player set: markers (F6 by default) and panel (F9 by default).</summary>
         (string Markers, string Panel) KeyLabels { get; }
+
+        /// <summary>Design 2.4: the service buildings of other mods, from the last scan. Listed only: no level, advice or network sum.</summary>
+        IReadOnlyList<OtherModBuilding> OtherModBuildings { get; }
 
         /// <summary>A notice for the panel header, e.g. the old mod folder. Null when there is none.</summary>
         string Notice { get; }
@@ -140,6 +167,12 @@ namespace CityAdvisor.src.UI
         /// <summary>Shows the places of a card on the map (its category filter) and moves the camera to them.</summary>
         void ShowPlaces(Advice advice);
 
+        /// <summary>The outlook of the three home classes (P2), or null. Null also when Contract.Classes is false.</summary>
+        IReadOnlyList<CityAdvisor.src.Core.City.ClassLine> Classes { get; }
+
+        /// <summary>Moves the camera to a home, opens the game's panel on it and shows the home card (also with the option off).</summary>
+        void OpenHome(int lotIndex);
+
         /// <summary>The fleet row of a building ("Vehicles: 5 (3 on the road, 2 parked)"); null when it has no vehicles.</summary>
         string FleetRow(int lotIndex);
 
@@ -160,6 +193,9 @@ namespace CityAdvisor.src.UI
 
         /// <summary>The gear of the panel: the options window (language, icon position, ring strength).</summary>
         void OpenSettings();
+
+        /// <summary>The moon or sun of the panel: the other theme, saved, as in the options window.</summary>
+        void ToggleTheme();
 
         /// <summary>Trend, cost and sort/filter texts.</summary>
         InsightTexts Insight { get; }

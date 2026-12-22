@@ -89,7 +89,7 @@ namespace CityAdvisor.src.Core.City
 
         /// <summary>
         /// Where a business class wants its jobs: (a LC + b MC + c UC) × 0.5 × investment, minus its own people, clamped to its
-        /// minimum and maximum. The investment is clamp01(1 − (tax − 2) / 160). Null for a home class or without the three income classes.
+        /// minimum and maximum. The investment is the game's own value (design 2.3); not read: clamp01(1 − (tax − 2) / 160). Null for a home class or without the three income classes.
         /// </summary>
         public static float? Destination(DemandSnapshot snapshot, DemandLine business)
         {
@@ -103,7 +103,9 @@ namespace CityAdvisor.src.Core.City
             }
 
             float[] w = AlertMath.Weights[sector];
-            float investment = Math.Max(0f, Math.Min(1f, 1f - ((business.TaxRate - 2f) / 160f)));
+            float investment = business.GameInvestment is float game && !float.IsNaN(game)
+                ? game
+                : Math.Max(0f, Math.Min(1f, 1f - ((business.TaxRate - 2f) / 160f)));
             float target = ((w[0] * low.Occupants) + (w[1] * middle.Occupants) + (w[2] * high.Occupants)) * 0.5f * investment - business.Occupants;
             return Math.Max(business.Min, Math.Min(business.Max, target));
         }

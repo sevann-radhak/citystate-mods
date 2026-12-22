@@ -74,8 +74,8 @@ namespace CityAdvisor.Tests
         }
 
         [Theory]
-        [InlineData("Spanish.json", "Trabajadores: 20 · Puestos: 25 · Faltan 7 · Sobran 2", "Faltan:", "Sobran:", "Coste mensual")]
-        [InlineData("English.json", "Workers: 20 · Jobs: 25 · 7 missing · 2 extra", "Missing:", "Extra:", "Monthly cost")]
+        [InlineData("Spanish.json", "Personal de servicios: 20 · Puestos: 25 · Faltan 7 · Sobran 2", "Faltan:", "Sobran:", "Coste mensual")]
+        [InlineData("English.json", "Service staff: 20 · Jobs: 25 · 7 missing · 2 extra", "Missing:", "Extra:", "Monthly cost")]
         public void TheHelpExplainsTheWordsOfTheLine(string file, string line, string missing, string extra, string cost)
         {
             Dictionary<string, string> loc = LocFiles.Load(file);

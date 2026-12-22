@@ -53,11 +53,11 @@ namespace CityAdvisor.Tests
         [Fact]
         public void From120TheNewsOf121ShowOnceEvenWhenTheFileHasNoVersion()
         {
-            // A 1.2.0 settings file: no lastSeenVersion. It counts from 1.0.0; the window keeps 15 s, so only the two 1.3.0 cards show.
+            // A 1.2.0 settings file: no lastSeenVersion. It counts from 1.0.0; the window keeps 15 s, so the three newest cards show: the two of 1.6.0 and the main one of 1.5.0.
             Player p = new() { WelcomeDone = true };
             IReadOnlyList<WhatsNewCard> cards = p.Start(out StartupWindow window);
             Assert.Equal(StartupWindow.News, window);
-            Assert.Equal(new[] { "1.3.0", "1.3.0" }, cards.Select(c => c.Version));
+            Assert.Equal(new[] { "1.7.0", "1.7.0", "1.6.0" }, cards.Select(c => c.Version));
             Assert.Equal(WhatsNew.CurrentVersion, p.LastSeen);
             Assert.Equal(1, p.Saves);
 
@@ -71,8 +71,8 @@ namespace CityAdvisor.Tests
         {
             Player p = new() { WelcomeDone = true, LastSeen = "1.0.0" };
             IReadOnlyList<WhatsNewCard> cards = p.Start(out _);
-            Assert.Equal(2, cards.Count);
-            Assert.All(cards, c => Assert.Equal("1.3.0", c.Version));
+            Assert.Equal(3, cards.Count);
+            Assert.Equal(new[] { "1.7.0", "1.7.0", "1.6.0" }, cards.Select(c => c.Version));
             p.Restart();
             Assert.Null(p.Start(out StartupWindow window));
             Assert.Equal(StartupWindow.None, window);
@@ -82,7 +82,7 @@ namespace CityAdvisor.Tests
         public void From120WithTheVersionSavedOnlyTheNewCardsShow()
         {
             Player p = new() { WelcomeDone = true, LastSeen = "1.2.0" };
-            Assert.Equal(new[] { "1.3.0", "1.3.0" }, p.Start(out _).Select(c => c.Version));
+            Assert.Equal(new[] { "1.7.0", "1.7.0", "1.6.0" }, p.Start(out _).Select(c => c.Version));
         }
 
         [Fact]
@@ -172,7 +172,7 @@ namespace CityAdvisor.Tests
         public void ADamagedVersionCountsAsMissing()
         {
             Player p = new() { WelcomeDone = true, LastSeen = "abc" };
-            Assert.Equal(2, p.Start(out _).Count);
+            Assert.Equal(3, p.Start(out _).Count);
         }
 
         [Fact]

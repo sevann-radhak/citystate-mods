@@ -5,4 +5,7 @@ namespace CityAdvisor.src.Core.Advising
     /// money text (for example "$1.2M") when they are built.
     /// </summary>
     public sealed record MoneyArg(float Value);
+
+    /// <summary>A number with one decimal, without a plus sign, in the arguments of an advice. The texts write it in the language of the mod.</summary>
+    public sealed record DecimalArg(float Value);
 }

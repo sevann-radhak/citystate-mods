@@ -76,7 +76,12 @@ namespace CityAdvisor.src.Core.Localization
                 return string.Empty;
             }
 
-            string cause = text.Get(diagnosis.CauseKey ?? ProblemKeys.Cause(diagnosis.Problem), diagnosis.Args.ToArray());
+            string key = diagnosis.CauseKey ?? ProblemKeys.Cause(diagnosis.Problem);
+            if (diagnosis.Args.Count > 0 && diagnosis.Args[0] is int months)
+            {
+                key = MonthKeys.Of(key, months);   // Only the text of a building that fills soon has a form for 1 month
+            }
+            string cause = text.Get(key, diagnosis.Args.ToArray());
             // A full depot: the buses that the other depots still have free (third number, set by the analyzer).
             if (diagnosis.Problem == ProblemId.DepotFull && diagnosis.Args.Count > 2 && diagnosis.Args[2] is int free && free > 0)
             {
@@ -97,6 +102,8 @@ namespace CityAdvisor.src.Core.Localization
             {
                 ProblemId.None or ProblemId.UnderConstruction or ProblemId.Upgrading or ProblemId.Vacant => string.Empty,
                 ProblemId.DepotFull => string.Empty,   // Not a problem: other depots give buses. The fleet card has the real fix.
+                ProblemId.LowBuildingBudget when diagnosis.BudgetMonthly > 0f =>
+                    text.Get(TextKeys.FixLowBuildingBudgetCost, diagnosis.Args[0], money(diagnosis.BudgetMonthly)),
                 ProblemId.NearlyFull => CapacityFix(diagnosis, ProblemKeys.Fix(ProblemId.NearlyFull), TextKeys.FixNearlyFullMax, early: true),
                 ProblemId.Full => CapacityFix(diagnosis, ProblemKeys.Fix(ProblemId.Full), TextKeys.FixFullMax),
                 ProblemId.OverCapacity => CapacityFix(diagnosis, TextKeys.FixOverCapacityExpand, TextKeys.FixOverCapacityMax),
@@ -115,6 +122,12 @@ namespace CityAdvisor.src.Core.Localization
             }
 
             string category = text.Get(ProblemKeys.CategoryName(group.Category));
+            string type = group.Kind.Length > 0 && group.Buildings.Count > 0 ? group.Buildings[0].Snapshot.TypeName : null;
+            if (!string.IsNullOrEmpty(type))
+            {
+                category = type;   // 1.3.2: one card per school type, named by the game's type ("Secondary"), not "Education"
+            }
+
             return group.IsNetwork
                 ? text.Get(ProblemKeys.Title(group.Problem), category, Rounding.Whole(group.NetworkLoad * 100f))
                 : text.Get(ProblemKeys.Title(group.Problem), group.Buildings.Count, category);
@@ -125,7 +138,7 @@ namespace CityAdvisor.src.Core.Localization
         {
             if (group.IsNetwork)
             {
-                return text.Get(ProblemKeys.Cause(group.Problem));
+                return text.Get(ProblemKeys.NetworkCause(group.Problem, group.Category, group.NetworkLoad));
             }
 
             if (group.Problem is ProblemId.BusFleetShort or ProblemId.BusFleetTight)
@@ -182,6 +195,11 @@ namespace CityAdvisor.src.Core.Localization
 
             if (!IsCapacityProblem(group.Problem))
             {
+                float budgets = group.Buildings.Sum(b => b.Diagnosis.BudgetMonthly);
+                if (group.Problem == ProblemId.LowBuildingBudget && group.Buildings.Count > 1 && budgets > 0f)
+                {
+                    return text.Get(TextKeys.FixLowBuildingBudgetGroup, group.Buildings.Count, money(budgets));
+                }
                 return Fix(group.Buildings[0].Diagnosis);
             }
 

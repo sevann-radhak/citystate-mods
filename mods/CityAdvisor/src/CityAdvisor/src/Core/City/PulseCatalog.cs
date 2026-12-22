@@ -5,6 +5,11 @@ namespace CityAdvisor.src.Core.City
     /// <summary>The indicators of the pulse and their parts, from the game's StatsUI.HeroContributors.</summary>
     public static class PulseCatalog
     {
+        /// <summary>1.3.2 F7: from this score on, a part is not "the weakest" and the card says nothing to improve.</summary>
+        public const float GoodEnough = 90f;
+
+        private const int UniversityPart = 5;
+
         public sealed record Part(int Variable, string Key);
 
         public sealed record Indicator(int Variable, string NameKey, IReadOnlyList<Part> Parts);
@@ -38,8 +43,8 @@ namespace CityAdvisor.src.Core.City
             }),
         };
 
-        /// <summary>The part with the lowest value. Parts outside the array are ignored. Null when none can be read.</summary>
-        public static (Part Part, float Value)? Weakest(IReadOnlyList<Part> parts, float[] values)
+        /// <summary>The part with the lowest value. Parts outside the array are ignored. Null when none can be read or when the lowest is at least <see cref="GoodEnough"/>.</summary>
+        public static (Part Part, float Value)? Weakest(IReadOnlyList<Part> parts, float[] values, int? population = null)
         {
             Part best = null;
             float bestValue = 0f;
@@ -54,6 +59,11 @@ namespace CityAdvisor.src.Core.City
                 {
                     continue;
                 }
+                if (part.Variable == UniversityPart
+                    && CityAdvisor.src.Core.Planning.CityStage.IsTooEarly(CityAdvisor.src.Core.Coverage.CoverageService.University, population))
+                {
+                    continue;   // 1.3.2: the services tab says "University: not needed yet"; the pulse must not ask for one
+                }
 
                 float v = values[part.Variable];
                 if (best == null || v < bestValue)
@@ -62,7 +72,11 @@ namespace CityAdvisor.src.Core.City
                     bestValue = v;
                 }
             }
-            return best == null ? null : ((Part, float)?)(best, bestValue);
+            if (best == null || bestValue >= GoodEnough)
+            {
+                return null;
+            }
+            return (best, bestValue);
         }
 
         /// <summary>

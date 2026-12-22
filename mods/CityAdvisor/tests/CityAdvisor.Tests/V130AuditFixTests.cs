@@ -77,6 +77,16 @@ namespace CityAdvisor.Tests
             return counts;
         }
 
+        [Fact]
+        public void TheGrowthCardShowsOneRate()
+        {
+            // 1.3.2 playtest: the title said "Unemployment 10%" and the cause "Unemployment 11%" (shown rate and real rate).
+            Advice card = JobCards(Counts(), Market(2200, 0, 10.4f, real: 11.2f)).Single(a => a.Id == "jobs|growth");
+
+            Assert.Equal(10, card.Args[0]);
+            Assert.Equal(10, card.Args[1]);
+        }
+
         private static JobsSnapshot Market(int jobless, int free, float shown, float? real = null)
         {
             return new JobsSnapshot

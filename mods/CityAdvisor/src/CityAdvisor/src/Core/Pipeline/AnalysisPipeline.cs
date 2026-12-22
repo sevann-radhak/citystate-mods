@@ -5,6 +5,7 @@ using CityAdvisor.src.Core.Transit;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.Linq;
 
 namespace CityAdvisor.src.Core.Pipeline
 {
@@ -30,14 +31,14 @@ namespace CityAdvisor.src.Core.Pipeline
                 report.Trends = input.Trends ?? CityAdvisor.src.Core.City.CityTrends.None;
                 double analysisMs = clock.Elapsed.TotalMilliseconds;
 
-                CitySnapshot snapshot = new(report, input.City, input.Services);
+                CitySnapshot snapshot = new(report, input.City, input.Services, CityAdvisor.src.Core.Zoning.ZoneGuide.Of(input.City, input.BusAdvice?.Roads));
                 List<Advice> baseCards = new();
                 foreach (IAdvisor advisor in Advisors)
                 {
                     baseCards.AddRange(advisor.Evaluate(snapshot));
                 }
 
-                return Finish(input, report, baseCards, analysisMs, clock, reused: false);
+                return Finish(input, report, baseCards, snapshot.Zone, analysisMs, clock, reused: false);
             }
             catch (Exception e)
             {
@@ -72,7 +73,7 @@ namespace CityAdvisor.src.Core.Pipeline
                     throw new ArgumentNullException(nameof(input));
                 }
 
-                return Finish(input, previous.Report, new List<Advice>(previous.BaseCards), 0d, clock, reused: true);
+                return Finish(input, previous.Report, new List<Advice>(previous.BaseCards), previous.Zone, 0d, clock, reused: true);
             }
             catch (Exception e)
             {
@@ -86,16 +87,20 @@ namespace CityAdvisor.src.Core.Pipeline
             }
         }
 
-        private static AnalysisOutput Finish(AnalysisInput input, CityReport report, List<Advice> baseCards, double analysisMs, Stopwatch clock, bool reused)
+        private static AnalysisOutput Finish(AnalysisInput input, CityReport report, List<Advice> baseCards, CityAdvisor.src.Core.Zoning.ZoneGuide zone,
+            double analysisMs, Stopwatch clock, bool reused)
         {
             List<Advice> cards = new(baseCards);
-            cards.AddRange(ServicesAdvisor.WithDepotsFirst(
-                TransitRules.Evaluate(input.TransitLines, input.PreviousTransitCounts, out Dictionary<int, int> counts), report));
+            bool depotsCard = report?.Problems?.Any(g => g.Problem is Domain.ProblemId.BusFleetShort or Domain.ProblemId.BusFleetTight) ?? false;
+            cards.AddRange(ServicesAdvisor.WithDepotsFirst(TransitRules.WithoutRepeatedShortage(
+                TransitRules.Evaluate(input.TransitLines, input.PreviousTransitCounts, out Dictionary<int, int> counts, input.GameMonth,
+                    BusTrips.ByLine(input.TransitLines, input.BusAdvice?.Flows, input.BusAdvice?.ReachMeters ?? TransitAdvisor.DefaultReachMeters)), depotsCard), report));
             TransitAdviceResult bus = null;
             if (input.BusAdvice != null)
             {
                 bus = TransitAdvisor.Evaluate(input.BusAdvice);
-                cards.AddRange(bus.Cards);
+                bool hasDepot = report?.Buildings?.Any(b => b.Snapshot.IsFleet) ?? false;
+                cards.AddRange(TransitAdvisor.WithDepotFirst(bus.Cards, hasDepot));
             }
 
             // Every card that spends gets its money check.
@@ -106,6 +111,7 @@ namespace CityAdvisor.src.Core.Pipeline
                 Report = report,
                 Advice = advice,
                 BaseCards = baseCards,
+                Zone = zone,
                 Reused = reused,
                 TransitCounts = counts,
                 BusResult = bus,
@@ -118,6 +124,7 @@ namespace CityAdvisor.src.Core.Pipeline
         }
 
         // The advisors keep no state: one set of them serves every run, on any thread.
-        private static readonly IAdvisor[] Advisors = { new ServicesAdvisor(), new AlertAdvisor(), new FinanceAdvisor(), new DemandAdvisor() };
+        private static readonly IAdvisor[] Advisors = { new ServicesAdvisor(), new AlertAdvisor(), new FinanceAdvisor(), new DemandAdvisor(),
+            new ClassOutlookAdvisor(), new HomeRiskAdvisor() };
     }
 }

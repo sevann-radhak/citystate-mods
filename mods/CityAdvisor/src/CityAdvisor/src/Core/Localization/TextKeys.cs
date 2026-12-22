@@ -22,6 +22,12 @@ namespace CityAdvisor.src.Core.Localization
         public const string TabBuildings = Prefix + "tab.buildings";
         public const string ProblemsNone = Prefix + "problems.none";
         public const string ProblemsWatch = Prefix + "problems.watch";
+
+        /// <summary>1.6.0 §1.9.3: the first row of the problems list while the game warms up (its data is not yet real).</summary>
+        public const string ProblemsReading = Prefix + "problems.reading";
+
+        /// <summary>1.6.0 §1.9.3: the row that says the game is still measuring the traffic (the bus-line advice waits for it).</summary>
+        public const string ProblemsTraffic = Prefix + "problems.traffic";
         public const string CardHomesAtRisk = Prefix + "card.homesAtRisk";
         public const string CardHomesAtRiskOne = CardHomesAtRisk + HealthKeys.OneSuffix;
         public const string CardGameAlerts = Prefix + "card.gameAlerts";
@@ -244,6 +250,10 @@ namespace CityAdvisor.src.Core.Localization
         public const string FocusExit = Prefix + "focus.exit";
         public const string FocusCardOff = Prefix + "focus.cardOff";
         public const string FocusBarAll = Prefix + "focus.barAll";
+        /// <summary>1.6.0 §1.4: the focus waits while its line settles after an edit. No placeholders.</summary>
+        public const string FocusReading = Prefix + "focus.reading";
+        /// <summary>1.6.0 §1.4: the focus closed because its card is no longer needed. No placeholders.</summary>
+        public const string FocusGone = Prefix + "focus.gone";
         public const string CityAlertsMapAll = Prefix + "city.alerts.mapAll";
         public const string ModeServicesBadge = Prefix + "mode.services.badge";
         public const string PanelHeaderHelp = Prefix + "panel.header.help";
@@ -278,9 +288,13 @@ namespace CityAdvisor.src.Core.Localization
         public const string TrendRising = Prefix + "trend.rising";
         public const string TrendRisingNow = Prefix + "trend.risingNow";
         public const string InsightExpensive = Prefix + "insight.expensive";
+        public const string InsightExpensiveSave = Prefix + "insight.expensiveSave";
+        public const string FixLowBuildingBudgetCost = Prefix + "fix.lowBuildingBudgetCost";
+        public const string FixLowBuildingBudgetGroup = Prefix + "fix.lowBuildingBudgetGroup";
         public const string CostLabel = Prefix + "cost.label";
         public const string CostValue = Prefix + "cost.value";
         public const string CardFullNow = Prefix + "card.fullNow";
+        public const string CauseFillingSoon = Prefix + "cause.fillingSoon";   // Also ProblemKeys.Cause(FillingSoon)
         public const string CardFullIn = Prefix + "card.fullIn";
         public const string PanelStaff = Prefix + "panel.staff";
         public const string PanelStaffVacant = Prefix + "panel.staffVacant";
@@ -314,17 +328,47 @@ namespace CityAdvisor.src.Core.Localization
         public const string ActionShowHomes = Prefix + "action.showHomes";
         public const string ActionGoHome = Prefix + "action.goHome";
         public const string ActionShowHomesTooltip = Prefix + "action.showHomesTooltip";
+        public const string ActionShowBuildings = Prefix + "action.showBuildings";
+        public const string ActionGoBuilding = Prefix + "action.goBuilding";
+        public const string ActionShowPlacesTooltip = Prefix + "action.showPlacesTooltip";
         public const string ActionShowLine = Prefix + "action.showLine";
         public const string ActionShowStreets = Prefix + "action.showStreets";
+
+        /// <summary>1.6.0 §1.4: the button of a bus lane card that marks its junction ("Show the junction"). No placeholders.</summary>
+        public const string ActionShowJunction = Prefix + "action.showJunction";
+
+        /// <summary>1.6.0 §1.4: the button of a slow line card that marks its streets ("Show streets (N)"). {0} the number of streets.</summary>
+        public const string ActionShowLossStreets = Prefix + "action.showLossStreets";
+
+        /// <summary>1.5.0 P4: the button of the bus lane corridor card that marks its streets ("Show the streets").</summary>
+        public const string ActionShowCorridorStreets = Prefix + "action.showCorridorStreets";
+
+        /// <summary>1.5.0 P5: marks the old part of a detour in red and the new part in green.</summary>
+        public const string ActionShowDetour = Prefix + "action.showDetour";
+
         public const string ActionGoStop = Prefix + "action.goStop";
         public const string ActionShowHomesStops = Prefix + "action.showHomesStops";
         public const string MapAffectedHome = Prefix + "map.affectedHome";
+        public const string MapAffectedBuilding = Prefix + "map.affectedBuilding";
+        public const string MapAffectedShop = Prefix + "map.affectedShop";
+        public const string MapAffectedOffice = Prefix + "map.affectedOffice";
+        public const string MapAffectedIndustry = Prefix + "map.affectedIndustry";
+        public const string MapAffectedStreet = Prefix + "map.affectedStreet";
+        public const string MapAffectedStop = Prefix + "map.affectedStop";
+        public const string MapAffectedJunction = Prefix + "map.affectedJunction";
         public const string ConfigResetIcon = Prefix + "config.resetIcon";
         public const string ConfigResetAll = Prefix + "config.resetAll";
         public const string ConfigResetConfirm = Prefix + "config.resetConfirm";
         public const string ConfigResetYes = Prefix + "config.resetYes";
         public const string ConfigResetNo = Prefix + "config.resetNo";
         public const string ConfigTooltip = Prefix + "config.tooltip";
+        public const string ConfigRuleMods = Prefix + "config.ruleMods";
+        public const string ConfigRuleModsTooltip = Prefix + "config.ruleMods.tooltip";
+        public const string ConfigKeys = Prefix + "config.keys";
+        public const string ConfigKeyClash = Prefix + "config.keyClash";
+        public const string OtherModsTitle = Prefix + "otherMods.title";
+        public const string OtherModsNote = Prefix + "otherMods.note";
+        public const string OtherModsRow = Prefix + "otherMods.row";
 
         // Welcome tour (SPEC welcome-tour): window texts and the eight steps
         public const string WelcomeTitle = Prefix + "welcome.title";
@@ -489,6 +533,7 @@ namespace CityAdvisor.src.Core.Localization
         public const string DemandAbandonFixHomes = Prefix + "demand.abandon.fixHomes";
         public const string DemandAbandonFixHigh = Prefix + "demand.abandon.fixHigh";
         public const string DemandAbandonFixJobs = Prefix + "demand.abandon.fixJobs";
+        public const string DemandAbandonFixJobsTax = Prefix + "demand.abandon.fixJobsTax";
         public const string DemandSurplusTitle = Prefix + "demand.surplus.title";
         public const string DemandSurplusFix = Prefix + "demand.surplus.fix";
         public const string DemandMaxTitle = Prefix + "demand.max.title";
@@ -502,24 +547,44 @@ namespace CityAdvisor.src.Core.Localization
         public const string FinanceBankruptTitle = Prefix + "finance.bankrupt.title";
         public const string FinanceBankruptCause = Prefix + "finance.bankrupt.cause";
         public const string FinanceBankruptFix = Prefix + "finance.bankrupt.fix";
+        public const string FinanceBankruptFixTax = Prefix + "finance.bankrupt.fixTax";
+        public const string FinanceBankruptFixTaxPart = Prefix + "finance.bankrupt.fixTaxPart";
+        public const string FinanceBankruptFixWait = Prefix + "finance.bankrupt.fixWait";
         public const string FinanceNegativeTitle = Prefix + "finance.negative.title";
         public const string FinanceNegativeCause = Prefix + "finance.negative.cause";
         public const string FinanceNegativeCauseNow = Prefix + "finance.negative.causeNow";
         public const string FinanceNegativeNote = Prefix + "finance.negative.note";
         public const string FinanceNegativeFixDebt = Prefix + "finance.negative.fixDebt";
+        public const string FinanceNegativeFixDebtRate = Prefix + "finance.negative.fixDebtRate";
+        public const string FinanceNegativeFixDebtStop = Prefix + "finance.negative.fixDebtStop";
+        public const string FinanceNegativeFixTax = Prefix + "finance.negative.fixTax";
+        public const string FinanceNegativeFixTaxPart = Prefix + "finance.negative.fixTaxPart";
         public const string CityVerdictParts = Prefix + "city.verdict.parts";
         public const string FinanceNegativeFix = Prefix + "finance.negative.fix";
+        /// <summary>1.3.2 F11: a negative balance in a city with no residents (population 0 read): no tax to raise.</summary>
+        public const string FinanceNegativeFixEmpty = Prefix + "finance.negative.fixEmpty";
         public const string FinanceDebtTitle = Prefix + "finance.debt.title";
         public const string FinanceDebtCause = Prefix + "finance.debt.cause";
         public const string FinanceDebtFix = Prefix + "finance.debt.fix";
+        public const string FinanceDebtFixRate = Prefix + "finance.debt.fixRate";
         public const string FinanceIdleDebtTitle = Prefix + "finance.idleDebt.title";
         public const string FinanceIdleDebtCause = Prefix + "finance.idleDebt.cause";
         public const string FinanceIdleDebtConsequence = Prefix + "finance.idleDebt.consequence";
         public const string FinanceIdleDebtFix = Prefix + "finance.idleDebt.fix";
+        public const string FinanceIdleDebtFixTax = Prefix + "finance.idleDebt.fixTax";
+        public const string FinanceIdleTaxTitle = Prefix + "finance.idleTax.title";
+        public const string FinanceIdleTaxCause = Prefix + "finance.idleTax.cause";
+        public const string FinanceIdleTaxFix = Prefix + "finance.idleTax.fix";
+        public const string FinanceIdleTaxFixOne = FinanceIdleTaxFix + HealthKeys.OneSuffix;
+        public const string FinanceIdleDebtFixTaxOne = FinanceIdleDebtFixTax + HealthKeys.OneSuffix;
         public const string FinanceIdleFundTitle = Prefix + "finance.idleFund.title";
         public const string FinanceIdleFundCause = Prefix + "finance.idleFund.cause";
         public const string FinanceIdleFundConsequence = Prefix + "finance.idleFund.consequence";
         public const string FinanceIdleFundFix = Prefix + "finance.idleFund.fix";
+
+        /// <summary>1.5.0 P2e: {0} the fund with the money moved in, {1} its gain a month, {2} the rate it earns (% a year, at most 2).</summary>
+        public const string FinanceIdleFundGain = Prefix + "finance.idleFund.gain";
+
         public const string FinanceFundDebtTitle = Prefix + "finance.fundDebt.title";
         public const string FinanceFundDebtCause = Prefix + "finance.fundDebt.cause";
         public const string FinanceFundDebtFix = Prefix + "finance.fundDebt.fix";
@@ -561,6 +626,8 @@ namespace CityAdvisor.src.Core.Localization
         public const string ContractExpenses = Prefix + "contract.expenses";
         public const string ContractCrime = Prefix + "contract.crime";
         public const string ContractMenus = Prefix + "contract.menus";
+        public const string ContractWealth = Prefix + "contract.wealth";
+        public const string ContractClasses = Prefix + "contract.classes";
         public const string CoachDoThis = Prefix + "coach.doThis";
         public const string CoachWhy = Prefix + "coach.why";
 
@@ -574,6 +641,34 @@ namespace CityAdvisor.src.Core.Localization
         public const string WhatsNewV130ValueBody = Prefix + "whatsnew.v130.value.body";
         public const string WhatsNewV130MoneyTitle = Prefix + "whatsnew.v130.money.title";
         public const string WhatsNewV130MoneyBody = Prefix + "whatsnew.v130.money.body";
+        public const string WhatsNewV131HomeTitle = Prefix + "whatsnew.v131.home.title";
+        public const string WhatsNewV131HomeBody = Prefix + "whatsnew.v131.home.body";
+        public const string WhatsNewV131RiskTitle = Prefix + "whatsnew.v131.risk.title";
+        public const string WhatsNewV131RiskBody = Prefix + "whatsnew.v131.risk.body";
+        public const string WhatsNewV132ExpandTitle = Prefix + "whatsnew.v132.expand.title";
+        public const string WhatsNewV132ExpandBody = Prefix + "whatsnew.v132.expand.body";
+        public const string WhatsNewV140PlansTitle = Prefix + "whatsnew.v140.plans.title";
+        public const string WhatsNewV140PlansBody = Prefix + "whatsnew.v140.plans.body";
+        public const string WhatsNewV140IconTitle = Prefix + "whatsnew.v140.icon.title";
+        public const string WhatsNewV140IconBody = Prefix + "whatsnew.v140.icon.body";
+        public const string WhatsNewV141BusTitle = Prefix + "whatsnew.v141.bus.title";
+        public const string WhatsNewV141BusBody = Prefix + "whatsnew.v141.bus.body";
+        public const string WhatsNewV142RidersTitle = Prefix + "whatsnew.v142.riders.title";
+        public const string WhatsNewV142RidersBody = Prefix + "whatsnew.v142.riders.body";
+        public const string WhatsNewV142CountsTitle = Prefix + "whatsnew.v142.counts.title";
+        public const string WhatsNewV142CountsBody = Prefix + "whatsnew.v142.counts.body";
+        public const string WhatsNewV150BusTitle = Prefix + "whatsnew.v150.bus.title";
+        public const string WhatsNewV150BusBody = Prefix + "whatsnew.v150.bus.body";
+        public const string WhatsNewV150ClassTitle = Prefix + "whatsnew.v150.class.title";
+        public const string WhatsNewV150ClassBody = Prefix + "whatsnew.v150.class.body";
+        public const string WhatsNewV160ResultTitle = Prefix + "whatsnew.v160.result.title";
+        public const string WhatsNewV160ResultBody = Prefix + "whatsnew.v160.result.body";
+        public const string WhatsNewV160LotTitle = Prefix + "whatsnew.v160.lot.title";
+        public const string WhatsNewV160LotBody = Prefix + "whatsnew.v160.lot.body";
+        public const string WhatsNewV170BusinessTitle = Prefix + "whatsnew.v170.business.title";
+        public const string WhatsNewV170BusinessBody = Prefix + "whatsnew.v170.business.body";
+        public const string WhatsNewV170BusTitle = Prefix + "whatsnew.v170.bus.title";
+        public const string WhatsNewV170BusBody = Prefix + "whatsnew.v170.bus.body";
         public const string ConfigTheme = Prefix + "config.theme";
         public const string ConfigThemeLight = Prefix + "config.themeLight";
         public const string ConfigThemeDark = Prefix + "config.themeDark";

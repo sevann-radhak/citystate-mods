@@ -37,7 +37,9 @@ namespace CityAdvisor.src.Game
                 }
 
                 int day = w.day;
-                return day >= 0 && day < w.populationByDay.Length ? w.population - w.populationByDay[day] : (int?)null;
+                return day >= 0 && day < w.populationByDay.Length
+                    ? CityAdvisor.src.Core.Planning.CityStage.ChangeFrom(w.population, w.populationByDay[day])
+                    : (int?)null;
             }
             catch (System.Exception)
             {
@@ -78,6 +80,15 @@ namespace CityAdvisor.src.Game
 
         /// <summary>Set when the last crime read stopped on an error: the message, for one diagnostics line. Null otherwise.</summary>
         public string CrimeReadError { get; private set; }
+
+        /// <summary>The error of the last read of the wealth values (CityState.WealthHomes is then null). Null when all went well.</summary>
+        public string WealthReadError { get; private set; }
+
+        /// <summary>1.6.0 §4.9.8: why "Ver dónde" was not read in the last scan. Null when it was.</summary>
+        public string ZoneReadError { get; private set; }
+
+        /// <summary>The error of the last read of the abandon counters (P3: they are then 0). Null when all went well.</summary>
+        public string AbandonReadError { get; private set; }
 
         /// <summary>Largest gap, in points, between the mod's school quality (<see cref="CrimeMath.SchoolQuality"/>) and the game's, in the last crime read. -1 when no school was compared.</summary>
         public float SchoolQualityGap { get; private set; } = -1f;
@@ -364,7 +375,8 @@ namespace CityAdvisor.src.Game
         }
 
         /// <summary>The numbers of the game's EXPAND button (Census.GetExpansion). Leaves the defaults on a read error.</summary>
-        private static (bool? CanExpand, float Capacity, float Price, bool CanAfford, int Level, int MaxLevel, bool WithLoan) ReadExpansion(LotUnit lu)
+        private static (bool? CanExpand, float Capacity, float Price, bool CanAfford, int Level, int MaxLevel, bool WithLoan,
+            float MonthlyAfter, float Factor, float CopyPrice) ReadExpansion(LotUnit lu)
         {
             try
             {
@@ -372,19 +384,71 @@ namespace CityAdvisor.src.Game
                 int max = EstateUtils.ServiceMaxFloors(lu.data.service);
                 bool can = lu.data.state == LotState.Built && next <= max;
                 double price = lu.ConstructionPrice(next) - lu.ConstructionPrice(lu.data.floorsReal);
-                float newCapacity = EstateUtils.Occupants(lu.estate, next, lu.data.service,
-                        LotBuilding.CountInhabitedBlocks(lu, lu.estate, next))
-                    * EstateUtils.ServiceCapacityPerWorker(lu.data.service) * lu.realtime.layoutYield;
+                var newOccupants = EstateUtils.Occupants(lu.estate, next, lu.data.service,
+                    LotBuilding.CountInhabitedBlocks(lu, lu.estate, next));
+                float newCapacity = newOccupants * EstateUtils.ServiceCapacityPerWorker(lu.data.service) * lu.realtime.layoutYield;
                 int level = EstateUtils.FloorsToStep(lu.estate, lu.data.floorsReal) + 1;
                 int maxLevel = EstateUtils.FloorsToStep(lu.estate, max) + 1;
                 bool afford = Budget._ == null || Budget._.CanAfford(price);
                 bool withLoan = Budget._ != null && afford && price > Budget._.balance;   // The cash is short: the game takes an automatic loan
-                return (can, newCapacity, (float)price, afford, level, maxLevel, withLoan);
+
+                // 1.3.2 F2: the numbers that compare "expand" with "build new": the monthly cost after EXPAND, the growth of the
+                // capacity and the price of a new building with the same floors.
+                float monthlyAfter = 0f;
+                float factor = 0f;
+                float copyPrice = 0f;
+                try
+                {
+                    // Utilities: the game ignores the staff it gets and counts the jobs of now, so the added jobs go on top.
+                    monthlyAfter = PowerWaterWaste.IsUtility(lu.estate)
+                        ? CityAdvisor.src.Core.Planning.NetworkChoice.MonthlyAfterExpand(lu.data.GetServiceCost(lu.data.jobs), lu.data.jobs, newOccupants,
+                            EstateUtils.ServiceCostPerWorker(lu.data.service), Budget._.WageIndex())
+                        : lu.data.GetServiceCost(newOccupants);
+                    factor = lu.data.jobs > 0 ? (float)newOccupants / lu.data.jobs : 0f;
+                    copyPrice = (float)lu.ConstructionPrice(lu.data.floorsReal);
+                }
+                catch (System.Exception)
+                {
+                    monthlyAfter = 0f;
+                    factor = 0f;
+                    copyPrice = 0f;
+                }
+                return (can, newCapacity, (float)price, afford, level, maxLevel, withLoan, monthlyAfter, factor, copyPrice);
             }
             catch (System.Exception)
             {
-                return (null, 0f, 0f, true, 0, 0, false);
+                return (null, 0f, 0f, true, 0, 0, false, 0f, 0f, 0f);
             }
+        }
+
+        /// <summary>
+        /// Design 2.4: a service building of another mod. The game gives its name, workers and monthly cost; the cost is null when the call fails.
+        /// </summary>
+        private static OtherModBuilding OtherBuildingOf(int index, LotUnit lu)
+        {
+            float? monthly;
+            try
+            {
+                // The game pays the jobs of a utility and the workers of the other services (LotData.GetServiceCost).
+                monthly = lu.data.GetServiceCost(PowerWaterWaste.IsUtility(lu.estate) ? lu.data.jobs : lu.data.workers);
+            }
+            catch (System.Exception)
+            {
+                monthly = null;
+            }
+
+            string name = null;
+            try
+            {
+                string key = EstateUtils.GetEstateLocKey(lu);   // Empty when the other mod gives its service no name
+                name = CityAdvisor.src.Core.Robustness.PatchReport.CleanName(string.IsNullOrEmpty(key) ? null : GameServices.GameText(key));
+            }
+            catch (System.Exception)
+            {
+                // No name: the row says "Building"
+            }
+
+            return new OtherModBuilding(index, name, lu.data.workers, monthly);
         }
 
         private BuildingSnapshot Snapshot(int index, LotUnit lu, Category category)
@@ -400,9 +464,12 @@ namespace CityAdvisor.src.Game
             int level = 0;
             int maxLevel = 0;
             bool expandWithLoan = false;
+            float expandMonthly = 0f;
+            float expandFactor = 0f;
+            float copyPrice = 0f;
             if (built && !fleet)
             {
-                (gameCanExpand, expandCapacity, expandPrice, canAffordExpand, level, maxLevel, expandWithLoan) = ReadExpansion(lu);
+                (gameCanExpand, expandCapacity, expandPrice, canAffordExpand, level, maxLevel, expandWithLoan, expandMonthly, expandFactor, copyPrice) = ReadExpansion(lu);
             }
 
             float blockCapacity = 0f;
@@ -432,6 +499,9 @@ namespace CityAdvisor.src.Game
                 ExpandPrice = expandPrice,
                 CanAffordExpand = canAffordExpand,
                 ExpandWithLoan = expandWithLoan,
+                ExpandMonthlyCost = expandMonthly,
+                ExpandFactor = expandFactor,
+                CopyPrice = copyPrice,
                 Level = level,
                 MaxLevel = maxLevel,
                 PeoplePerUnit = noPlaces ? 1f : PeoplePerUnitOf(lu),
@@ -487,7 +557,7 @@ namespace CityAdvisor.src.Game
         }
 
         /// <summary>The game's own name for the building. Empty when the game has none (the UI names parks).</summary>
-        private static string TypeNameOf(LotUnit lu)
+        internal static string TypeNameOf(LotUnit lu)
         {
             string key = EstateUtils.GetEstateLocKey(lu);
             if (string.IsNullOrEmpty(key))
@@ -513,7 +583,9 @@ namespace CityAdvisor.src.Game
                 ServiceType.Pump => (Category?)Category.Water,
                 ServiceType.Landfill or ServiceType.Recycling => (Category?)Category.Waste,
                 ServiceType.Depot => (Category?)Category.Transport,
-                _ => lu.estate switch
+                // Design 2.4 rule 3: only a base-game lot with no service type (None) falls back to its class.
+                // Park and the holes of the enum (other mods' services) have no category: see ServiceRules.
+                ServiceType.None => lu.estate switch
                 {
                     EstateType.EDU => (Category?)Category.Education,
                     EstateType.HOS => (Category?)Category.Health,
@@ -524,6 +596,7 @@ namespace CityAdvisor.src.Game
                     EstateType.TRA => (Category?)Category.Transport,
                     _ => null,
                 },
+                _ => null,
             };
         }
     }

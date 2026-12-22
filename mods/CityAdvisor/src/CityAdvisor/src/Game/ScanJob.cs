@@ -17,15 +17,27 @@ namespace CityAdvisor.src.Game
 
         public List<BuildingSnapshot> Buildings { get; init; }
 
+        /// <summary>Design 2.4: the service buildings of other mods. Listed, never scored.</summary>
+        public List<OtherModBuilding> OtherBuildings { get; init; }
+
         /// <summary>A new list for each scan, never changed after the hand-off (the planners index it once).</summary>
         public List<LotNeedSnapshot> LotNeeds { get; init; }
 
         /// <summary>Residents and jobs of the lots, for the bus coverage advice.</summary>
         public List<LotPoint> Points { get; init; }
 
+        /// <summary>1.4.2 B6: the trips to work of the households.</summary>
+        public List<CommuteFlow> Flows { get; init; }
+
         public IReadOnlyDictionary<CoverageService, ServiceNumbers> Services { get; init; }
 
         public IReadOnlyList<TransitLine> TransitLines { get; init; }
+
+        /// <summary>1.7.0 A2: a line's read failed: its lines are the kept ones of the last analysis. The host must not read them as new.</summary>
+        public bool TransitUnread { get; init; }
+
+        /// <summary>1.5.0 P5: the game's lane graph (a copy, see LaneGraphReader). Null when not read.</summary>
+        public LaneGraph Lanes { get; init; }
 
         public IReadOnlyList<RoadSnapshot> Roads { get; init; }
 
@@ -76,7 +88,10 @@ namespace CityAdvisor.src.Game
 
         private readonly GameReader reader;
         private readonly Func<IReadOnlyList<TransitLine>> readTransit;
+        private readonly Func<IReadOnlyList<TransitLine>, LaneGraph> readLanes;   // 1.5.0 P5: null when the graph is not read
+        private LaneGraph lanes;
         private readonly Func<IReadOnlyList<RoadSnapshot>> readRoads;
+        private readonly Func<bool> transitUnread;   // 1.7.0 A2: true when the last transit read had a failed line
         private readonly Stopwatch clock = new();
         private readonly HashSet<int> removed = new();
 
@@ -101,10 +116,13 @@ namespace CityAdvisor.src.Game
 
         private ScanResult result;
 
-        public ScanJob(GameReader reader, Func<IReadOnlyList<TransitLine>> readTransit, Func<IReadOnlyList<RoadSnapshot>> readRoads)
+        public ScanJob(GameReader reader, Func<IReadOnlyList<TransitLine>> readTransit, Func<IReadOnlyList<RoadSnapshot>> readRoads,
+            Func<IReadOnlyList<TransitLine>, LaneGraph> readLanes = null, Func<bool> transitUnread = null)
         {
             this.reader = reader;
             this.readTransit = readTransit;
+            this.transitUnread = transitUnread;
+            this.readLanes = readLanes;
             this.readRoads = readRoads;
         }
 
@@ -264,6 +282,7 @@ namespace CityAdvisor.src.Game
                     break;
                 case 3:
                     lines = readTransit();
+                    lanes = readLanes?.Invoke(lines);
                     break;
                 default:
                     ReadRoadData();
@@ -295,6 +314,7 @@ namespace CityAdvisor.src.Game
             if (removed.Count > 0)
             {
                 _ = sweep.Buildings.RemoveAll(b => removed.Contains(b.LotIndex));
+                _ = sweep.OtherBuildings.RemoveAll(b => removed.Contains(b.LotIndex));
                 _ = sweep.Needs.RemoveAll(n => removed.Contains(n.LotIndex));
                 _ = sweep.Homes.RemoveAll(h => removed.Contains(h.LotIndex));
                 _ = sweep.Nature.RemoveAll(n => removed.Contains(n.LotIndex));
@@ -310,10 +330,14 @@ namespace CityAdvisor.src.Game
             {
                 City = city,
                 Buildings = sweep.Buildings,
+                OtherBuildings = sweep.OtherBuildings,
                 LotNeeds = sweep.Needs,
                 Points = sweep.Points,
+                Flows = sweep.Flows,
                 Services = services,
                 TransitLines = lines ?? Array.Empty<TransitLine>(),
+                TransitUnread = transitUnread?.Invoke() ?? false,
+                Lanes = lanes,
                 Roads = roads ?? Array.Empty<RoadSnapshot>(),
                 CongestionPasses = passes,
                 ReachMeters = reach,

@@ -35,16 +35,25 @@ namespace CityAdvisor.src.UI
             public Action<int> SetTheme;
             public Func<bool> ThemeChipVisible;
             public Action DismissThemeChip;
+
+            /// <summary>Names of the other mods that patch a watched game method (design 2.2). Null or empty: no line.</summary>
+            public Func<IReadOnlyList<string>> RuleMods;
+
+            /// <summary>Design 2.5: the line with City Advisor's keys and where they are changed. Null: no line.</summary>
+            public Func<string> KeysLine;
+
+            /// <summary>Design 2.5: one line per City Advisor key that another mod also uses. Null or empty: none.</summary>
+            public Func<List<string>> KeyClashLines;
         }
 
         private const float Width = 760f;
-        private const float Margin = 0f;       // The rows are drawn inside the scroll list: x = 0 is its left edge
-        private const float InnerWidth = 590f; // Room for the scroll bar on the right
+        private const float Margin = 8f;       // The scroll list cuts what is at its edge: the borders of the buttons need room
+        private const float InnerWidth = 582f; // Room for the scroll bar on the right
         private const float Gap = 12f;
         private const float RowHeight = 60f;
 
         /// <summary>The language buttons are taller: a machine translation says so on a second line.</summary>
-        private const float LanguageHeight = 76f;
+        private const float LanguageHeight = 84f;
         private const float LanguagePitch = LanguageHeight + Gap;
         private const float RowPitch = RowHeight + Gap;
         private const float TitleAndFooter = 168f;   // Kit window: title bar above the content, margin below
@@ -70,6 +79,9 @@ namespace CityAdvisor.src.UI
         private Extras extras;
 
         public bool IsOpen => window != null;
+
+        /// <summary>1.7.0 A5/A7: the window's transform, or null when it is closed.</summary>
+        public RectTransform WindowRect => window != null ? window.transform as RectTransform : null;
 
         /// <summary>Closes the window when open, opens it when closed (the gear toggles it).</summary>
         public void Toggle(string title, IReadOnlyList<string> languages, string current,
@@ -174,6 +186,22 @@ namespace CityAdvisor.src.UI
             float resetAllTop = iconTop + RowPitch;
             float confirmTop = resetAllTop + RowPitch;  // Only when confirming
             float contentBottom = confirming ? confirmTop + RowHeight * 2f + Gap : resetAllTop + RowHeight;
+            // Bottom of the list: the keys line (2.5), one line per clash (2.5), then the names of the mods that change rules (2.2).
+            // Each text has room for two lines. They are read here: a rebuild (language, key) shows the new ones.
+            const float KeyLinePitch = 80f;
+            string keysLine = extras?.KeysLine?.Invoke();
+            List<string> clashLines = extras?.KeyClashLines?.Invoke();
+            IReadOnlyList<string> ruleMods = extras?.RuleMods?.Invoke();
+            bool showKeys = keysLine != null;
+            int clashCount = clashLines?.Count ?? 0;
+            bool showRuleMods = ruleMods != null && ruleMods.Count > 0;
+            float keysTop = contentBottom + 16f;
+            float clashTop = keysTop + (showKeys ? KeyLinePitch : 0f);
+            float ruleModsTop = clashTop + (clashCount * KeyLinePitch);
+            if (showKeys || clashCount > 0 || showRuleMods)
+            {
+                contentBottom = ruleModsTop + (showRuleMods ? 160f : 0f) + 8f;
+            }
             float contentHeight = contentBottom + 24f;
 
             // The window never grows past the game canvas (canvas height - 80): the title bar with the close X stays on
@@ -211,23 +239,22 @@ namespace CityAdvisor.src.UI
                 bool active = language == current;
                 float x = Margin + (i % 2) * (half + Gap);
                 float y = gridTop + (i / 2) * LanguagePitch;
-                Image bg = ServicePanel.Box(content, x, y, half, LanguageHeight,
-                    active ? Palette.ActiveButton : Palette.ButtonBackground, () =>
+                Image bg = ServicePanel.MakeButton(content, null, x, y, half, LanguageHeight, 28, () =>
                     {
                         Close();
                         onLanguage(language);
-                    });
+                    }, active);
                 bool machine = LanguageCatalog.IsMachineTranslated(language);
                 TMPro.TextMeshProUGUI name = machine
-                    ? ServicePanel.Text((RectTransform)bg.transform, "<b>" + label + "</b>", 8, 6, (int)half - 16, 40, 28, TMPro.TextAlignmentOptions.Center)
-                    : ServicePanel.Text((RectTransform)bg.transform, "<b>" + label + "</b>", 8, 0, (int)half - 16, (int)LanguageHeight, 28, TMPro.TextAlignmentOptions.Center);
+                    ? ServicePanel.Text((RectTransform)bg.transform, "<b>" + label + "</b>", 6, 3, (int)half - 16, 40, 28, TMPro.TextAlignmentOptions.Center)
+                    : ServicePanel.Text((RectTransform)bg.transform, "<b>" + label + "</b>", 6, 0, (int)half - 16, (int)LanguageHeight - 4, 28, TMPro.TextAlignmentOptions.Center);
                 name.color = active ? Palette.InkOnActive : Palette.Ink;
                 if (machine)
                 {
                     // Under the name, smaller: the translation was made by machine from the English text.
-                    TMPro.TextMeshProUGUI note = ServicePanel.Text((RectTransform)bg.transform, text(TextKeys.SettingsMachine), 8, 46, (int)half - 16, 26, 20,
+                    TMPro.TextMeshProUGUI note = ServicePanel.Text((RectTransform)bg.transform, text(TextKeys.SettingsMachine), 6, 42, (int)half - 16, 34, 26,
                         TMPro.TextAlignmentOptions.Center);
-                    note.color = active ? Palette.InkOnActive : Palette.InkMuted;
+                    note.color = active ? Palette.InkOnActive : Palette.Ink;
                 }
             }
 
@@ -236,36 +263,30 @@ namespace CityAdvisor.src.UI
             TMPro.TextMeshProUGUI value = ServicePanel.Text(content, ringText(), Margin, ringTop + 48f, (int)fullWidth, 40, 28);
             value.color = Palette.Ink;
             float stepWidth = 120f;
-            Image minus = ServicePanel.Box(content, Margin, ringButtonsTop, stepWidth, RowHeight, Palette.ButtonBackground, () =>
+            _ = ServicePanel.SecondaryButton(content, "-", Margin, ringButtonsTop, stepWidth, RowHeight, 30, () =>
             {
                 onRingStep(-1);
                 value.text = ringText();
             });
-            Button(minus, "-");
-            Image plus = ServicePanel.Box(content, Margin + stepWidth + Gap, ringButtonsTop, stepWidth, RowHeight, Palette.ButtonBackground, () =>
+            _ = ServicePanel.SecondaryButton(content, "+", Margin + stepWidth + Gap, ringButtonsTop, stepWidth, RowHeight, 30, () =>
             {
                 onRingStep(1);
                 value.text = ringText();
             });
-            Button(plus, "+");
             float resetLeft = (stepWidth + Gap) * 2f;
-            Image ringReset = ServicePanel.Box(content, Margin + resetLeft, ringButtonsTop, fullWidth - resetLeft, RowHeight, Palette.ButtonBackground, () =>
+            _ = ServicePanel.SecondaryButton(content, text(TextKeys.ConfigTextSizeReset), Margin + resetLeft, ringButtonsTop, fullWidth - resetLeft, RowHeight, 30, () =>
             {
                 onRingStep(0);
                 value.text = ringText();
             });
-            Button(ringReset, text(TextKeys.ConfigTextSizeReset));
 
             // Text size of the panels: the same steps, and a reset. The window is built again in the new size.
             ServicePanel.Text(content, "<b>" + text(TextKeys.ConfigTextSize) + "</b>", Margin, textTop, (int)fullWidth, 44, 32);
             ServicePanel.Text(content, textSizeText(), Margin, textTop + 48f, (int)fullWidth, 40, 28).color = Palette.Ink;
-            Image smaller = ServicePanel.Box(content, Margin, textButtonsTop, stepWidth, RowHeight, Palette.ButtonBackground, () => StepText(-1));
-            Button(smaller, "-");
-            Image larger = ServicePanel.Box(content, Margin + stepWidth + Gap, textButtonsTop, stepWidth, RowHeight, Palette.ButtonBackground, () => StepText(1));
-            Button(larger, "+");
-            Image textReset = ServicePanel.Box(content, Margin + resetLeft, textButtonsTop, fullWidth - resetLeft, RowHeight, Palette.ButtonBackground,
+            _ = ServicePanel.SecondaryButton(content, "-", Margin, textButtonsTop, stepWidth, RowHeight, 30, () => StepText(-1));
+            _ = ServicePanel.SecondaryButton(content, "+", Margin + stepWidth + Gap, textButtonsTop, stepWidth, RowHeight, 30, () => StepText(1));
+            _ = ServicePanel.SecondaryButton(content, text(TextKeys.ConfigTextSizeReset), Margin + resetLeft, textButtonsTop, fullWidth - resetLeft, RowHeight, 30,
                 () => StepText(0));
-            Button(textReset, text(TextKeys.ConfigTextSizeReset));
 
             // Theme: Light | Dark. The window is built again in the new theme by the host (its windows follow the theme).
             if (extras != null)
@@ -277,12 +298,8 @@ namespace CityAdvisor.src.UI
                     ServicePanel.NewChip(content, Margin + labelWidth + 16f, themeTop + 4f, text(TextKeys.NewChip));
                 }
                 int theme = extras.Theme();
-                Image light = ServicePanel.Box(content, Margin, themeButtonsTop, half, RowHeight,
-                    theme == 0 ? Palette.ActiveButton : Palette.ButtonBackground, () => ChooseTheme(0));
-                Button(light, text(TextKeys.ConfigThemeLight), theme == 0 ? Palette.InkOnActive : null);
-                Image dark = ServicePanel.Box(content, Margin + half + Gap, themeButtonsTop, half, RowHeight,
-                    theme == 1 ? Palette.ActiveButton : Palette.ButtonBackground, () => ChooseTheme(1));
-                Button(dark, text(TextKeys.ConfigThemeDark), theme == 1 ? Palette.InkOnActive : null);
+                _ = ServicePanel.MakeButton(content, text(TextKeys.ConfigThemeLight), Margin, themeButtonsTop, half, RowHeight, 30, () => ChooseTheme(0), theme == 0);
+                _ = ServicePanel.MakeButton(content, text(TextKeys.ConfigThemeDark), Margin + half + Gap, themeButtonsTop, half, RowHeight, 30, () => ChooseTheme(1), theme == 1);
             }
 
             // Map layers: each one on or off. The window stays open; only the clicked button changes.
@@ -302,40 +319,37 @@ namespace CityAdvisor.src.UI
             if (groups.Count > 0)
             {
                 ServicePanel.Text(content, "<b>" + text(TextKeys.ConfigFleets) + "</b>", Margin, fleetTop, (int)fullWidth, 44, 32);
-                const float nameWidth = 210f;
+                const float nameWidth = 170f;   // A long fleet name takes two lines, so the buttons have room
                 for (int g = 0; g < groups.Count; g++)
                 {
                     float y = fleetGrid + (g * RowPitch);
                     TMPro.TextMeshProUGUI name = ServicePanel.Text(content, "<b>" + groups[g].Key + "</b>", Margin, y, (int)nameWidth, (int)RowHeight, 27,
-                        TMPro.TextAlignmentOptions.Left);
+                        TMPro.TextAlignmentOptions.Left, wrap: true);
                     name.color = Palette.Ink;
                     List<LayerToggle> choices = groups[g].ToList();
                     float width = (fullWidth - nameWidth - (choices.Count * Gap)) / Mathf.Max(1, choices.Count);
                     for (int i = 0; i < choices.Count; i++)
                     {
-                        LayerButton(content, choices[i], Margin + nameWidth + Gap + (i * (width + Gap)), y, width, 24);
+                        LayerButton(content, choices[i], Margin + nameWidth + Gap + (i * (width + Gap)), y, width, 26);
                     }
                 }
             }
 
             // The welcome tour again: this window closes, the tour opens at its first step.
-            Image tour = ServicePanel.Box(content, Margin, tourTop, fullWidth, RowHeight, Palette.ButtonBackground, () =>
+            _ = ServicePanel.SecondaryButton(content, text(TextKeys.ConfigShowTour), Margin, tourTop, fullWidth, RowHeight, 30, () =>
             {
                 Close();
                 onShowTour();
             });
-            Button(tour, text(TextKeys.ConfigShowTour));
 
             // Icon place, then reset everything (with a confirmation line).
-            Image icon = ServicePanel.Box(content, Margin, iconTop, fullWidth, RowHeight, Palette.ButtonBackground, () => onReset());
-            Button(icon, text(TextKeys.ConfigResetIcon));
+            _ = ServicePanel.SecondaryButton(content, text(TextKeys.ConfigResetIcon), Margin, iconTop, fullWidth, RowHeight, 30, () => onReset());
 
-            Image all = ServicePanel.Box(content, Margin, resetAllTop, fullWidth, RowHeight, Palette.ButtonBackground, () =>
+            _ = ServicePanel.SecondaryButton(content, text(TextKeys.ConfigResetAll), Margin, resetAllTop, fullWidth, RowHeight, 30, () =>
             {
                 confirming = true;
                 Build();
             });
-            Button(all, text(TextKeys.ConfigResetAll));
 
             if (confirming)
             {
@@ -345,19 +359,43 @@ namespace CityAdvisor.src.UI
                 question.color = Palette.Ink;
 
                 float yesTop = confirmTop + RowHeight + Gap;
-                Image yes = ServicePanel.Box(content, Margin, yesTop, half, RowHeight, Palette.ActiveButton, () =>
+                _ = ServicePanel.PrimaryButton(content, text(TextKeys.ConfigResetYes), Margin, yesTop, half, RowHeight, 30, () =>
                 {
                     Close();
                     onResetAll();
                 });
-                Button(yes, text(TextKeys.ConfigResetYes), Palette.InkOnActive);
 
-                Image no = ServicePanel.Box(content, Margin + half + Gap, yesTop, half, RowHeight, Palette.ButtonBackground, () =>
+                _ = ServicePanel.SecondaryButton(content, text(TextKeys.ConfigResetNo), Margin + half + Gap, yesTop, half, RowHeight, 30, () =>
                 {
                     confirming = false;
                     Build();
                 });
-                Button(no, text(TextKeys.ConfigResetNo));
+            }
+
+            if (showKeys)
+            {
+                TMPro.TextMeshProUGUI keys = ServicePanel.Text(content, keysLine, Margin, keysTop, (int)fullWidth, 72, 26);
+                keys.enableWordWrapping = true;
+                keys.color = Palette.Ink;
+            }
+
+            for (int c = 0; c < clashCount; c++)
+            {
+                TMPro.TextMeshProUGUI clash = ServicePanel.Text(content, clashLines[c], Margin, clashTop + (c * KeyLinePitch), (int)fullWidth, 72, 26);
+                clash.enableWordWrapping = true;
+                clash.color = Palette.Ink;
+            }
+
+            if (showRuleMods)
+            {
+                // "Mods that change rules City Advisor uses: X." and the tooltip text as a second, smaller line.
+                TMPro.TextMeshProUGUI names = ServicePanel.Text(content, string.Format(text(TextKeys.ConfigRuleMods), string.Join(", ", ruleMods)),
+                    Margin, ruleModsTop, (int)fullWidth, 76, 28);
+                names.enableWordWrapping = true;
+                names.color = Palette.Ink;
+                TMPro.TextMeshProUGUI tip = ServicePanel.Text(content, text(TextKeys.ConfigRuleModsTooltip), Margin, ruleModsTop + 80f, (int)fullWidth, 78, 22);
+                tip.enableWordWrapping = true;
+                tip.color = Palette.Ink;
             }
 
             // Back to where the list was (a rebuild after a click must not jump to the top).
@@ -394,10 +432,10 @@ namespace CityAdvisor.src.UI
                 bool on = layer.Available && layer.IsOn();
                 bg.color = !layer.Available ? Palette.Track : on ? Palette.ActiveButton : Palette.ButtonBackground;
                 label.text = "<b>" + layer.Label + "</b>";
-                label.color = on ? Palette.InkOnActive : !layer.Available ? Palette.InkMuted : Palette.Ink;
+                label.color = on ? Palette.InkOnActive : !layer.Available ? Palette.TextInk(Palette.InkMuted) : Palette.Ink;
             }
 
-            bg = ServicePanel.Box(content, x, y, width, RowHeight, Palette.ButtonBackground, () =>
+            bg = ServicePanel.BorderedBox(content, x, y, width, RowHeight, Palette.ButtonBackground, Palette.Border, () =>
             {
                 if (layer.Available)
                 {
@@ -405,21 +443,13 @@ namespace CityAdvisor.src.UI
                     Paint();
                 }
             });
-            label = ServicePanel.Text((RectTransform)bg.transform, string.Empty, 8, 0, (int)width - 16, (int)RowHeight, size,
+            label = ServicePanel.Text((RectTransform)bg.transform, string.Empty, 6, 0, (int)width - 16, (int)RowHeight - 4, size,
                 TMPro.TextAlignmentOptions.Center);
             Paint();
             if (!layer.Available && !string.IsNullOrEmpty(layer.UnavailableTip))
             {
                 SGModUIResources.SetTooltip(bg, layer.UnavailableTip);
             }
-        }
-
-        /// <summary>A centred label that is shrunk, then cut with an ellipsis, so it never leaves its button.</summary>
-        private static void Button(Image bg, string label, Color? color = null)
-        {
-            TMPro.TextMeshProUGUI t = ServicePanel.Text((RectTransform)bg.transform, "<b>" + label + "</b>",
-                8, 0, (int)bg.rectTransform.sizeDelta.x - 16, (int)bg.rectTransform.sizeDelta.y, 30, TMPro.TextAlignmentOptions.Center);
-            t.color = color ?? Palette.Ink;
         }
     }
 }

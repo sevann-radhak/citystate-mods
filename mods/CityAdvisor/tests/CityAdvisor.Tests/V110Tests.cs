@@ -228,9 +228,13 @@ namespace CityAdvisor.Tests
             CityReport report = Analyze(Network(0.1f, 1000f), Plant());
             ProblemGroup group = report.Problems.Single(g => g.Problem == ProblemId.NetworkExpenses);
 
-            Assert.Equal(Severity.Warning, group.Severity);
+            // 1.3.2: the only building of the network: nothing to do but grow, so it is a Watch.
+            Assert.Equal(Severity.Watch, group.Severity);
             Assert.False(group.IsNetwork);
-            Assert.Equal(Severity.Warning, report.Categories[(int)Category.Energy].Level);
+            Assert.Equal(Severity.Watch, report.Categories[(int)Category.Energy].Level);
+
+            CityReport two = Analyze(Network(0.1f, 1000f), Plant(), Plant());
+            Assert.Equal(Severity.Warning, two.Problems.Single(g => g.Problem == ProblemId.NetworkExpenses).Severity);
         }
 
         [Fact]

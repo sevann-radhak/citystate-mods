@@ -1,6 +1,7 @@
 using CityAdvisor.src.Core.Transit;
 using System;
 using System.Collections.Generic;
+using Unity.Collections;
 using UnityEngine;
 
 namespace CityAdvisor.src.Game.Transit
@@ -24,6 +25,12 @@ namespace CityAdvisor.src.Game.Transit
         // The numbers of a line (users, vehicles) are read fresh at every scan: they are cheap.
         private readonly Dictionary<int, CachedLine> lineCache = new();
         private Dictionary<int, List<MapPoint>> stopCache;
+
+        /// <summary>1.4.2 B6: the road index of each cached stop, in the same order.</summary>
+        private Dictionary<int, List<int>> stopRoadCache;
+
+        /// <summary>Diagnostics: stops whose own road index is not the road that holds them, at the last stop read.</summary>
+        public static int StaleStopRoads { get; private set; }
         private int stopSignature;
 
         public void Invalidate()
@@ -38,9 +45,18 @@ namespace CityAdvisor.src.Game.Transit
             public List<MapPoint> Points;
         }
 
+        /// <summary>1.7.0 A2: the lines whose read failed at the last <see cref="ReadLines"/>. Their routes are not in its result.</summary>
+        public IReadOnlyList<int> FailedIds => failedIds;
+        private readonly List<int> failedIds = new();
+
+        /// <summary>1.7.0 A2: the first error of the last read, for the log. Null when no line failed.</summary>
+        public string FirstError { get; private set; }
+
         public IReadOnlyList<TransitLine> ReadLines()
         {
             List<TransitLine> result = new();
+            failedIds.Clear();
+            FirstError = null;
             TrafficManager tm = TrafficManager._;
             Vector2Int[][] paths = TrafficManager.allPaths;
             if (tm == null || tm.transitBusLines == null || paths == null)
@@ -79,19 +95,31 @@ namespace CityAdvisor.src.Game.Transit
                     continue;
                 }
 
-                Color colour = colours != null && colours.Length > 0 ? colours[TransitTool.GetLineColorIndex(id) % colours.Length] : Color.white;
-                result.Add(new TransitLine
+                // 1.7.0 A2: one line that fails is left out and listed in FailedIds; the other lines are still read.
+                try
                 {
-                    Id = id,
-                    Mode = TransitMode.Bus,
-                    Number = i + 1,
-                    R = colour.r,
-                    G = colour.g,
-                    B = colour.b,
-                    Points = CachedPoints(id, paths[id]),
-                    Stops = stops.TryGetValue(id, out List<MapPoint> s) ? s : new List<MapPoint>(),
-                    Stats = stats.TryGetValue(id, out TransitLineStats st) ? st : null,
-                });
+                    Color colour = colours != null && colours.Length > 0 ? colours[TransitTool.GetLineColorIndex(id) % colours.Length] : Color.white;
+                    result.Add(new TransitLine
+                    {
+                        Id = id,
+                        Mode = TransitMode.Bus,
+                        Number = i + 1,
+                        R = colour.r,
+                        G = colour.g,
+                        B = colour.b,
+                        Points = CachedPoints(id, paths[id]),
+                        Stops = stops.TryGetValue(id, out List<MapPoint> s) ? s : new List<MapPoint>(),
+                        StopRoads = stopRoadCache != null && stopRoadCache.TryGetValue(id, out List<int> sr) ? sr : new List<int>(),
+                        Stats = stats.TryGetValue(id, out TransitLineStats st) ? st : null,
+                        Loss = RouteLoss(paths[id]),
+                        Route = RouteNodes(paths[id], StopRoadsOf(id)),   // 1.5.0 P5
+                    });
+                }
+                catch (Exception e)
+                {
+                    failedIds.Add(id);
+                    FirstError ??= e.ToString();
+                }
             }
             if (lineCache.Count > ids.Count * 2 + 8)
             {
@@ -107,7 +135,425 @@ namespace CityAdvisor.src.Game.Transit
             return result;
         }
 
+        /// <summary>The roads that hold a stop of the line (the cache of the last stop read), or null.</summary>
+        private List<int> StopRoadsOf(int id) => stopRoadCache != null && stopRoadCache.TryGetValue(id, out List<int> roads) ? roads : null;
+
+        /// <summary>
+        /// 1.5.0 P5: the route as lane-graph nodes (node = road × 20 + slot, TrafficManager.GetAllNodesIndex). The game's bus stops on
+        /// a step of its path that stays on one road (start.x == destination.x) when that road holds transit stops
+        /// (TrafficManager agent update, commute 2: stopPercent). Both nodes of such a step are marked as a stop visit. Nodes that do
+        /// not exist are left out.
+        /// </summary>
+        private static IReadOnlyList<RouteNode> RouteNodes(Vector2Int[] path, IReadOnlyList<int> stopRoads)
+        {
+            List<RouteNode> result = new();
+            TrafficNode[] nodes = TrafficManager.allNodes;
+            SplineComputer[] allRoads = RoadManager.allRoads;
+            if (path == null || nodes == null || allRoads == null)
+            {
+                return result;
+            }
+
+            List<(int Index, int Road)> kept = new();
+            for (int k = 0; k < path.Length; k++)
+            {
+                int index = TrafficManager.GetAllNodesIndex(path[k].x, path[k].y);
+                if (index >= 0 && index < nodes.Length && nodes[index].exists)
+                {
+                    kept.Add((index, path[k].x));
+                }
+            }
+
+            bool[] stop = new bool[kept.Count];
+            for (int k = 1; k < kept.Count; k++)
+            {
+                int road = kept[k].Road;
+                if (road != kept[k - 1].Road || road < 0 || road >= allRoads.Length)
+                {
+                    continue;
+                }
+                SplineComputer spline = allRoads[road];
+                if (spline != null && spline.transitStops != null && spline.transitStops.Count > 0)
+                {
+                    stop[k - 1] = true;
+                    stop[k] = true;
+                }
+            }
+            for (int k = 0; k < kept.Count; k++)
+            {
+                result.Add(new RouteNode(kept[k].Index, stop[k]));
+            }
+            return result;
+        }
+
+        /// <summary>
+        /// 1.5.0 P3: the time each street of the route loses to traffic, as the game walks it (TrafficManager.GetPathTravelTime):
+        /// the consecutive nodes that exist, each edge with the speed limit of its road and the congestion of its second node. The
+        /// edges that are transit stops are left out: the game gives them a wait, not a drive. Null without the game's data.
+        /// </summary>
+        private static LineTimeLoss RouteLoss(Vector2Int[] path)
+        {
+            TrafficNode[] nodes = TrafficManager.allNodes;
+            float[] congestion = TrafficManager.allNodeCongestion;
+            if (path == null || nodes == null || congestion == null || TrafficNetwork.roadSpeedLimits == null)
+            {
+                return null;
+            }
+
+            List<RouteEdge> edges = new();
+            int previous = -1;
+            Vector2Int previousNode = default;
+            for (int k = 0; k < path.Length; k++)
+            {
+                int index = TrafficManager.GetAllNodesIndex(path[k].x, path[k].y);
+                if (index < 0 || index >= nodes.Length || !nodes[index].exists)
+                {
+                    continue;
+                }
+
+                if (previous >= 0)
+                {
+                    SplineComputer road = RoadManager.allRoads[previousNode.x];
+                    bool stop = nodes[previous].commute == 1 && road != null && road.transitStops != null && road.transitStops.Count > 0;
+                    if (!stop)
+                    {
+                        // 1.6.0 §1.9.2: the commute of the second node tells a frozen bus-lane edge apart from a live one.
+                        edges.Add(new RouteEdge(path[k].x, Utils.OctogonalDistance(nodes[previous].position, nodes[index].position),
+                            TrafficNetwork.roadSpeedLimits[path[k].x], congestion[index], nodes[previous].commute, nodes[index].commute));
+                    }
+                }
+                previous = index;
+                previousNode = path[k];
+            }
+            return LineTimeLosses.Of(edges) with
+            {
+                Missed = Safe(() => MissedLanes(path, nodes, congestion)),
+                LeftTurnRoads = Safe(() => LeftTurns(path, nodes)),
+            };
+        }
+
+        /// <summary>
+        /// 1.5.0: the passes along a street with a bus lane (a commute 2 node on the road) that end in a car-lane node: the game takes the
+        /// congestion of that end, so the pass is in traffic (also when the bus enters the bus lane and changes lane before the end).
+        /// The reason comes from the game's lane links (TrafficNetwork.edgeStart/edgeTarget): no bus-lane node at the exit end links
+        /// to the next street (Exit), or the node before does not link to a bus-lane node of the street (Entry).
+        /// </summary>
+        private static IReadOnlyList<MissedBusLane> MissedLanes(Vector2Int[] path, TrafficNode[] nodes, float[] congestion)
+        {
+            int[] es = TrafficNetwork.edgeStart;
+            int[] et = TrafficNetwork.edgeTarget;
+            float[] limits = TrafficNetwork.roadSpeedLimits;
+            if (es == null || et == null || limits == null)
+            {
+                return Array.Empty<MissedBusLane>();
+            }
+
+            bool Valid(int n) => n >= 0 && n < nodes.Length && n + 1 < es.Length && nodes[n].exists;
+            bool Links(int from, Func<int, bool> to)
+            {
+                for (int j = es[from]; j < es[from + 1] && j < et.Length; j++)
+                {
+                    if (to(et[j]))
+                    {
+                        return true;
+                    }
+                }
+                return false;
+            }
+            bool BusLaneNode(int n) => Valid(n) && nodes[n].commute == 2;
+
+            // 1.6.0 §1.9.6: the game's pathfinder costs, and the steps of a chain of lane nodes (null step: no link).
+            TrafficManager tm = TrafficManager._;
+            PassCosts costs = tm != null ? new PassCosts(tm.junctionSeconds, tm.junctionLightSeconds, tm.laneChangeSeconds) : PassCosts.Default;
+            float[] edgeLength = TrafficNetwork.edgeLength;
+
+            bool TryLink(int from, int to, out double meters)
+            {
+                meters = 0.0;
+                if (edgeLength == null || !Valid(from) || !Valid(to))
+                {
+                    return false;
+                }
+                for (int j = es[from]; j < es[from + 1] && j < et.Length && j < edgeLength.Length; j++)
+                {
+                    if (et[j] == to)
+                    {
+                        meters = edgeLength[j];
+                        return true;
+                    }
+                }
+                return false;
+            }
+
+            PassStep StepOf(int from, int to)
+            {
+                if (!TryLink(from, to, out double m))
+                {
+                    return null;
+                }
+                int road = to / 20;
+                if (road < 0 || road >= limits.Length)
+                {
+                    return null;
+                }
+                return BusLanePass.Step(m, limits[road], nodes[to].commute, CrossingOf(from), from, to);
+            }
+
+            List<int> Targets(int from, Func<int, bool> keep)
+            {
+                List<int> list = new();
+                if (!Valid(from))
+                {
+                    return list;
+                }
+                for (int j = es[from]; j < es[from + 1] && j < et.Length; j++)
+                {
+                    int t = et[j];
+                    if (Valid(t) && keep(t))
+                    {
+                        list.Add(t);
+                    }
+                }
+                return list;
+            }
+
+            List<int> SlotsOf(int r, int half)
+            {
+                List<int> list = new();
+                for (int s = half * 10; s < half * 10 + 10; s++)
+                {
+                    int n = r * 20 + s;
+                    if (BusLaneNode(n))
+                    {
+                        list.Add(n);
+                    }
+                }
+                return list;
+            }
+
+            List<int> Chain(params int[] parts)
+            {
+                List<int> c = new();
+                foreach (int p in parts)
+                {
+                    if (p >= 0)
+                    {
+                        c.Add(p);
+                    }
+                }
+                return c;
+            }
+
+            // §1.9.6 item 2: the current pass antes → a → b → sig → desp against the cheapest linked alternative antes → x → y → z → desp,
+            // x and y bus-lane nodes of the same street (at its entry and exit ends), z a node of the next street. −1: that end is missing.
+            bool OldRouteCheaper(int antes, int a, int b, int sig, int desp, int exitEnd, int entryEnd)
+            {
+                int road = a / 20;
+                int roadSig = sig >= 0 ? sig / 20 : -1;
+                // On a street with stops the game also counts the distance of the lane to the kerb. Only the lane of the route now, or a bus
+                // lane (next to the kerb), is surely not dearer there: another lane could give an "old route" that the game never takes.
+                bool stopAhead = HasStops(roadSig);
+                double current = BusLanePass.ChainSeconds(Chain(antes, a, b, sig, desp), StepOf, costs) ?? double.PositiveInfinity;
+                if (double.IsPositiveInfinity(current))
+                {
+                    return false;
+                }
+
+                double best = double.PositiveInfinity;
+                List<int> starts = antes >= 0
+                    ? Targets(antes, t => t / 20 == road && BusLaneNode(t) && (t % 20) / 10 == entryEnd)
+                    : SlotsOf(road, entryEnd);
+                foreach (int x in starts)
+                {
+                    foreach (int y in Targets(x, t => t / 20 == road && BusLaneNode(t) && (t % 20) / 10 == exitEnd))
+                    {
+                        List<int> ends = sig >= 0
+                            ? Targets(y, t => t / 20 == roadSig && (t % 20) / 10 == (sig % 20) / 10 && (t == sig || !stopAhead || BusLaneNode(t)))
+                            : new List<int> { -1 };
+                        foreach (int z in ends)
+                        {
+                            double alt = BusLanePass.ChainSeconds(Chain(antes, x, y, z, desp), StepOf, costs) ?? double.PositiveInfinity;
+                            best = Math.Min(best, alt);
+                        }
+                    }
+                }
+                return BusLanePass.IsOldRoute(current, best);
+            }
+
+            List<int> kept = new();
+            for (int k = 0; k < path.Length; k++)
+            {
+                int index = TrafficManager.GetAllNodesIndex(path[k].x, path[k].y);
+                if (Valid(index))
+                {
+                    kept.Add(index);
+                }
+            }
+
+            List<MissedBusLane> result = new();
+            for (int k = 1; k < kept.Count; k++)
+            {
+                int a = kept[k - 1], b = kept[k];
+                int road = a / 20;
+                if (b / 20 != road || nodes[b].commute != 0 || road >= limits.Length)
+                {
+                    continue;
+                }
+                bool hasLane = false;
+                for (int slot = 0; slot < 20 && !hasLane; slot++)
+                {
+                    hasLane = BusLaneNode(road * 20 + slot);
+                }
+                if (!hasLane)
+                {
+                    continue;
+                }
+
+                int sig = BusLanePass.NodeAt(kept, k + 1);
+                int nextRoad = sig >= 0 && sig / 20 != road ? sig / 20 : -1;
+                int antes = BusLanePass.NodeAt(kept, k - 2);
+                int desp = BusLanePass.NodeAt(kept, k + 2);
+                int exitEnd = (b % 20) / 10;
+                int entryEnd = (a % 20) / 10;
+                bool exitOk = nextRoad < 0;
+                for (int slot = exitEnd * 10; slot < exitEnd * 10 + 10 && !exitOk; slot++)
+                {
+                    int n = road * 20 + slot;
+                    exitOk = BusLaneNode(n) && Links(n, t => t / 20 == nextRoad);
+                }
+                bool entryOk = antes < 0 || antes / 20 == road || Links(antes, t => t / 20 == road && BusLaneNode(t) && (t % 20) / 10 == entryEnd);
+                // §1.9.6 item 2: the old route is asked only when both ends are linked (else Exit or Entry is the cause).
+                bool oldRoute = exitOk && entryOk && OldRouteCheaper(antes, a, b, sig, desp, exitEnd, entryEnd);
+                MissedLaneReason reason = BusLanePass.Classify(exitOk, entryOk, oldRoute);
+
+                double meters = Utils.OctogonalDistance(nodes[a].position, nodes[b].position);
+                double limit = limits[road];
+                // §1.9.6 item 4: the game's own time of the edge a → b, with the commute of a (it takes 4 off a bus lane).
+                RouteEdge edge = new(road, meters, limit, congestion[b], nodes[a].commute);
+                double lost = Math.Max(LineTimeLosses.EdgeTime(edge, congestion[b]) - LineTimeLosses.EdgeTime(edge, 1.0), 0.0);
+                MapPoint? junction = reason == MissedLaneReason.Exit ? JunctionAt(b) : reason == MissedLaneReason.Entry ? JunctionAt(a) : null;
+                result.Add(new MissedBusLane(road, meters, lost, nextRoad, reason, junction));
+            }
+            return result;
+        }
+
+        /// <summary>
+        /// 1.6.0 §1.9.6 item 5: the centre of the junction of a node (NodeRule.junction → RoadManager.allIntersections[j].center), or null.
+        /// </summary>
+        private static MapPoint? JunctionAt(int node)
+        {
+            NativeArray<NodeRule> rules = TrafficManager.nodeRules;
+            RoadIntersection[] inter = RoadManager.allIntersections;
+            if (!rules.IsCreated || node < 0 || node >= rules.Length || inter == null)
+            {
+                return null;
+            }
+            int j = rules[node].junction;
+            if (j < 0 || j >= inter.Length || inter[j] == null)
+            {
+                return null;
+            }
+            Vector3 c = inter[j].center;
+            return new MapPoint(c.x, c.y, c.z);
+        }
+
+        /// <summary>The crossing a node leaves from (NodeRule.crossingCost: 0 none, 1 junction, 2 junction with lights), 0 when unknown.</summary>
+        private static byte CrossingOf(int node)
+        {
+            NativeArray<NodeRule> rules = TrafficManager.nodeRules;
+            return rules.IsCreated && node >= 0 && node < rules.Length ? rules[node].crossingCost : (byte)0;
+        }
+
+        /// <summary>
+        /// 1.6.0 §1.9.6 item 8: the streets the line leaves to the left, into another street, at a junction of three or more streets with
+        /// a straight or right exit from another street. Headings: NodeRule.heading (the approach is the last node of the street).
+        /// </summary>
+        private static IReadOnlyList<int> LeftTurns(Vector2Int[] path, TrafficNode[] nodes)
+        {
+            List<int> result = new();
+            NativeArray<NodeRule> rules = TrafficManager.nodeRules;
+            RoadIntersection[] inter = RoadManager.allIntersections;
+            if (!rules.IsCreated || nodes == null || inter == null || path == null)
+            {
+                return result;
+            }
+
+            List<int> kept = new();
+            for (int k = 0; k < path.Length; k++)
+            {
+                int index = TrafficManager.GetAllNodesIndex(path[k].x, path[k].y);
+                if (index >= 0 && index < nodes.Length && nodes[index].exists && index < rules.Length)
+                {
+                    kept.Add(index);
+                }
+            }
+
+            for (int k = 1; k < kept.Count; k++)
+            {
+                int x = kept[k - 1], y = kept[k];
+                int road = x / 20;
+                if (y / 20 == road)
+                {
+                    continue;
+                }
+                NodeRule approach = rules[x];
+                if (BusLanePass.TurnOf(approach.heading, rules[y].heading) != 2)
+                {
+                    continue;
+                }
+                int j = approach.junction;
+                if (j < 0 || j >= inter.Length || inter[j] == null || approach.mergeOnly || inter[j].splinesBranch == null || inter[j].splinesBranch.Count <= 2)
+                {
+                    continue;
+                }
+                bool otherExit = false;
+                foreach (Vector2Int branch in inter[j].splinesBranch)
+                {
+                    // A branch is a street and its end at this junction (0: slots 0 to 9, else 10 to 19), as in ConnectTrafficNodesAtIntersection.
+                    if (branch.x == road || branch.x < 0 || branch.x >= RoadManager.allRoads.Length || RoadManager.allRoads[branch.x] == null)
+                    {
+                        continue;
+                    }
+                    int first = (branch.x * 20) + (branch.y == 0 ? 0 : 10);
+                    for (int n = first; n < first + 10 && !otherExit; n++)
+                    {
+                        if (n >= nodes.Length || n >= rules.Length || !nodes[n].exists || nodes[n].Arrives || (nodes[n].commute != 0 && nodes[n].commute != 2))
+                        {
+                            continue;
+                        }
+                        int turn = BusLanePass.TurnOf(approach.heading, rules[n].heading);
+                        otherExit = turn == 0 || turn == 1;
+                    }
+                    if (otherExit)
+                    {
+                        break;
+                    }
+                }
+                if (otherExit && !result.Contains(road))
+                {
+                    result.Add(road);
+                }
+            }
+            return result;
+        }
+
+        /// <summary>True when a street holds bus stops: the game then adds a cost to the lanes far from the kerb (TransitTool.AddStopLanes).</summary>
+        private static bool HasStops(int road)
+        {
+            SplineComputer[] all = RoadManager.allRoads;
+            SplineComputer spline = all != null && road >= 0 && road < all.Length ? all[road] : null;
+            return spline != null && spline.transitStops != null && spline.transitStops.Count > 0;
+        }
+
+        /// <summary>A part of the reading that must not take the line off the map when a member of the game changed: empty on any error.</summary>
+        private static IReadOnlyList<T> Safe<T>(Func<IReadOnlyList<T>> read)
+        {
+            try { return read(); }
+            catch (Exception) { return Array.Empty<T>(); }
+        }
+
         /// <summary>The route points of a line, sampled again only when its path changed.</summary>
+
         private List<MapPoint> CachedPoints(int id, Vector2Int[] path)
         {
             int signature = PathSignature(path);
@@ -140,7 +586,7 @@ namespace CityAdvisor.src.Game.Transit
             int signature = StopSignature();
             if (stopCache == null || signature != stopSignature)
             {
-                stopCache = ReadStops();
+                stopCache = ReadStops(out stopRoadCache);
                 stopSignature = signature;
             }
             return stopCache;
@@ -177,17 +623,20 @@ namespace CityAdvisor.src.Game.Transit
         }
 
         /// <summary>The stops of every line, by line id. A stop shared by lines is listed once per line.</summary>
-        private static Dictionary<int, List<MapPoint>> ReadStops()
+        private static Dictionary<int, List<MapPoint>> ReadStops(out Dictionary<int, List<int>> roadsOf)
         {
             Dictionary<int, List<MapPoint>> result = new();
+            roadsOf = new Dictionary<int, List<int>>();
+            int stale = 0;
             SplineComputer[] roads = RoadManager.allRoads;
             if (roads == null)
             {
                 return result;
             }
 
-            foreach (SplineComputer road in roads)
+            for (int r = 0; r < roads.Length; r++)
             {
+                SplineComputer road = roads[r];
                 if (road == null || road.transitStops == null || road.transitStops.Count == 0)
                 {
                     continue;
@@ -195,6 +644,12 @@ namespace CityAdvisor.src.Game.Transit
 
                 foreach (TransitStopData stop in road.transitStops)
                 {
+                    // 1.4.2 T3: only bus stops. A train or tram stop (other transitType) belongs to the source of its own mode.
+                    if (stop.transitType != (int)TransitMode.Bus)
+                    {
+                        continue;
+                    }
+
                     MapPoint? at = StopPosition(road, stop);
                     if (!at.HasValue)
                     {
@@ -205,10 +660,17 @@ namespace CityAdvisor.src.Game.Transit
                     {
                         list = new List<MapPoint>();
                         result[stop.allPathIndex] = list;
+                        roadsOf[stop.allPathIndex] = new List<int>();
                     }
                     list.Add(at.Value);
+                    roadsOf[stop.allPathIndex].Add(r);
+                    if (stop.roadIndex != r)
+                    {
+                        stale++;
+                    }
                 }
             }
+            StaleStopRoads = stale;
             return result;
         }
 

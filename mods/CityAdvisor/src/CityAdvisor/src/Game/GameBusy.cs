@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 namespace CityAdvisor.src.Game
@@ -68,7 +70,7 @@ namespace CityAdvisor.src.Game
             try
             {
                 ToolManager tools = ToolManager._;
-                if (tools == null || tools.openMainTool == null || tools.overlayOpen)
+                if (tools == null || tools.openMainTool == null || tools.overlayOpen || tools.optionsOpen)
                 {
                     return false;
                 }
@@ -182,7 +184,8 @@ namespace CityAdvisor.src.Game
             {
                 ToolManager tools = ToolManager._;
                 // bottomLeftOpen is not a menu: it reads True all the time (the bottom-left bar), so it is not used.
-                if (tools != null && (tools.openMainTool != null || tools.overlayOpen))
+                // 1.5.0: optionsOpen is the game's options column (button at the bottom right: settings, save, load, exit).
+                if (tools != null && (tools.openMainTool != null || tools.overlayOpen || tools.optionsOpen))
                 {
                     return true;
                 }
@@ -224,6 +227,41 @@ namespace CityAdvisor.src.Game
 
                 // The game draws its loading background while this counter runs (a new city, a load, the city closing).
                 return MainInterface.loadingTime >= 0f;
+            }
+            catch (Exception)
+            {
+                return false;
+            }
+        }
+
+        /// <summary>
+        /// 1.7.0 A5: an active window of the game or of another mod is open on the mod's UI parent. The mod's own windows
+        /// (<paramref name="own"/>) are compared by object and never count. The game's list of windows is private, so the
+        /// parent's children named "Window " are used. Never throws.
+        /// </summary>
+        public static bool OtherWindowOpen(IReadOnlyCollection<Transform> own)
+        {
+            try
+            {
+                Transform parent = SGModUIResources._?.parent;
+                if (parent == null)
+                {
+                    return false;
+                }
+                for (int i = 0; i < parent.childCount; i++)
+                {
+                    Transform child = parent.GetChild(i);
+                    if (!child.gameObject.activeInHierarchy || !child.name.StartsWith("Window ", StringComparison.Ordinal))
+                    {
+                        continue;
+                    }
+                    if (own != null && own.Any(o => o != null && o == child))
+                    {
+                        continue;
+                    }
+                    return true;
+                }
+                return false;
             }
             catch (Exception)
             {

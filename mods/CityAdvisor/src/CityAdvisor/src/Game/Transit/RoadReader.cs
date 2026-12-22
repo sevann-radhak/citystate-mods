@@ -18,6 +18,7 @@ namespace CityAdvisor.src.Game.Transit
 
         private List<RoadSnapshot> cache;
         private int cachedRoadCount = -1;
+        private int cachedLinks = int.MinValue;
 
         /// <summary>Forgets the static road facts. Call it on RoadNetworkChanged.</summary>
         public void Invalidate()
@@ -88,10 +89,14 @@ namespace CityAdvisor.src.Game.Transit
                 return Array.Empty<RoadSnapshot>();
             }
 
-            if (cache == null || cachedRoadCount != roads.Length)
+            // 1.5.0: a road rebuilt in place (a bus lane added) keeps its index and the array its length; the game's links version
+            // changes on every rebuild of the network, so the lanes are read again then.
+            int links = TrafficNetwork.linksVersion;
+            if (cache == null || cachedRoadCount != roads.Length || cachedLinks != links)
             {
                 cache = ReadStatic(roads);
                 cachedRoadCount = roads.Length;
+                cachedLinks = links;
             }
 
             float[] flows = TrafficNetwork.roadFlows;

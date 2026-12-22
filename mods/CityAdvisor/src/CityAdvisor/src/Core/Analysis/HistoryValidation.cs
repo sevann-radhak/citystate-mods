@@ -72,6 +72,19 @@ namespace CityAdvisor.src.Core.Analysis
             return clean.Count > 0 ? clean : null;
         }
 
+        /// <summary>
+        /// 1.6.0 §3.3: one saved follow-up. Its kind and state must be known, its key must be a short text, its month must not be
+        /// negative, and its values must be finite (the balance may be negative).
+        /// </summary>
+        public static bool IsValidFollowUp(int kind, string key, int startMonth, double before, double beforeAux, double after, int state, int readMonth)
+        {
+            return Enum.IsDefined(typeof(CityAdvisor.src.Core.Results.FollowUpKind), kind)
+                && Enum.IsDefined(typeof(CityAdvisor.src.Core.Results.FollowUpState), state)
+                && !string.IsNullOrEmpty(key) && key.Length <= 200
+                && startMonth >= 0 && readMonth >= 0
+                && IsFinite(before) && IsFinite(beforeAux) && IsFinite(after);
+        }
+
         private static bool IsCount(double value)
         {
             return IsFinite(value) && value >= 0.0 && value <= MaxValue;

@@ -1,6 +1,8 @@
 using CityAdvisor.src.Core.Analysis;
+using CityAdvisor.src.Core.Domain;
 using CityAdvisor.src.Core.Coverage;
 using CityAdvisor.src.Core.Rules;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -47,6 +49,9 @@ namespace CityAdvisor.src.Core.Planning
 
         /// <summary>Size and cost of the new building. Only for <see cref="ServiceAction.Build"/>.</summary>
         public BuildingAdvice Building { get; init; }
+
+        /// <summary>1.3.2 F9: an <see cref="ServiceAction.Expand"/> that costs no more per place than a new building. The text says so.</summary>
+        public bool CheaperThanNew { get; init; }
     }
 
     /// <summary>
@@ -55,9 +60,24 @@ namespace CityAdvisor.src.Core.Planning
     /// </summary>
     public static class ServicePlanner
     {
+        /// <summary>The highest growth share a new building is sized for: at most twice the users of now.</summary>
+        public const float MaxGrowthShare = 1f;
+
+        /// <summary>1.3.2: the share the population grows in 12 months at the pace of the last 30 days. 0 when unknown or falling.</summary>
+        public static float GrowthShare(int? population, int? change30)
+        {
+            if (!population.HasValue || population.Value <= 0 || !change30.HasValue || change30.Value <= 0)
+            {
+                return 0f;
+            }
+            return Math.Min(MaxGrowthShare, change30.Value * 12f / population.Value);
+        }
+
         /// <summary>Returns null when the verdict needs no places (Balanced or Oversupply).</summary>
+        /// <param name="growthShare">1.3.2: the share the users grow in the next 12 months (0.27 = +27 %). A new building for a shortage
+        /// gets these places too, so it is not full again in a few months.</param>
         public static ServiceDecision Decide(CapacityBalance balance, IReadOnlyList<LotNeedSnapshot> lots,
-            ServiceNumbers numbers, float totalServiceCost)
+            ServiceNumbers numbers, float totalServiceCost, float growthShare = 0f)
         {
             switch (balance.Verdict)
             {
@@ -66,7 +86,7 @@ namespace CityAdvisor.src.Core.Planning
                         ? new ServiceDecision { Action = ServiceAction.Restore }
                         : Build(balance, lots, numbers, totalServiceCost, balance.Demand, null);
                 case BalanceVerdict.Shortage:
-                    return ForShortage(balance, lots, numbers, totalServiceCost);
+                    return ForShortage(balance, lots, numbers, totalServiceCost, growthShare);
                 default:
                     return null;
             }
@@ -93,7 +113,7 @@ namespace CityAdvisor.src.Core.Planning
         }
 
         private static ServiceDecision ForShortage(CapacityBalance balance, IReadOnlyList<LotNeedSnapshot> lots,
-            ServiceNumbers numbers, float totalServiceCost)
+            ServiceNumbers numbers, float totalServiceCost, float growthShare)
         {
             // §3: workers are part of the capacity, so empty jobs are checked first.
             BuildingReport understaffed = null;
@@ -136,7 +156,7 @@ namespace CityAdvisor.src.Core.Planning
                 return new ServiceDecision { Action = ServiceAction.Improve, Target = overloaded, Understaffed = understaffed };
             }
 
-            return Build(balance, lots, numbers, totalServiceCost, balance.Users - balance.Capacity, understaffed);
+            return Build(balance, lots, numbers, totalServiceCost, balance.Users - balance.Capacity + (balance.Users * Math.Max(0f, growthShare)), understaffed);
         }
 
         private static ServiceDecision Build(CapacityBalance balance, IReadOnlyList<LotNeedSnapshot> lots,
@@ -155,12 +175,24 @@ namespace CityAdvisor.src.Core.Planning
                     {
                         // SPEC v8.5, 5: a small full building beside the new site is replaced, not kept beside it.
                         BuildingReport small = ReplaceTarget(balance, site, blocks * numbers.BlockCapacity);
+                        BuildingAdvice plan = BuildingAdvisor.Plan(needed, blocks, numbers, totalServiceCost);
+
+                        // 1.3.2 F9: a shortage with a full building that can take the places more cheaply than a new one: one decision, EXPAND.
+                        if (small == null && balance.Verdict == BalanceVerdict.Shortage)
+                        {
+                            BuildingReport cheaper = CheaperExpansion(balance, needed, blocks, numbers, plan);
+                            if (cheaper != null)
+                            {
+                                return new ServiceDecision { Action = ServiceAction.Expand, Target = cheaper, Understaffed = understaffed, CheaperThanNew = true };
+                            }
+                        }
+
                         return new ServiceDecision
                         {
                             Action = small != null ? ServiceAction.Replace : ServiceAction.Build,
                             Target = small,
                             Site = site,
-                            Building = BuildingAdvisor.Plan(needed, blocks, numbers, totalServiceCost),
+                            Building = plan,
                             Understaffed = understaffed,
                         };
                     }
@@ -181,6 +213,43 @@ namespace CityAdvisor.src.Core.Planning
                 Target = target,
                 Understaffed = understaffed,
             };
+        }
+
+        /// <summary>
+        /// 1.3.2 F9: the full building whose EXPAND gives the missing places (at least <paramref name="needed"/>) at the lowest cost
+        /// per place over 12 months, when that cost is no more than a new building's (its price and its monthly cost, per place).
+        /// Null otherwise. Only the costs of the game's numbers: no invented prices.
+        /// </summary>
+        public static BuildingReport CheaperExpansion(CapacityBalance balance, float needed, int blocks, ServiceNumbers numbers, BuildingAdvice plan)
+        {
+            double buildPerPlace = (blocks * (double)numbers.CostPerLot + 12.0 * plan.MonthlyCost) / (blocks * (double)numbers.BlockCapacity);
+            BuildingReport best = null;
+            double bestPerPlace = double.MaxValue;
+            foreach (BuildingReport b in Full(balance).Where(CanExpand))
+            {
+                BuildingSnapshot s = b.Snapshot;
+                if (s.ExpandPrice <= 0f || s.ExpandCapacity <= s.ExpectedCapacity)
+                {
+                    continue;
+                }
+                float added = s.ExpandCapacity - s.ExpectedCapacity;
+                if (added < needed)
+                {
+                    continue;   // does not cover what is missing
+                }
+
+                // The added monthly cost: the game's number when it is known (F2), else the cost grows with the capacity.
+                double monthlyAdded = s.ExpandMonthlyCost > 0f
+                    ? s.ExpandMonthlyCost - s.MonthlyCost
+                    : s.MonthlyCost * (double)added / s.ExpectedCapacity;
+                double perPlace = (s.ExpandPrice + 12.0 * monthlyAdded) / added;
+                if (perPlace < bestPerPlace)
+                {
+                    bestPerPlace = perPlace;
+                    best = b;
+                }
+            }
+            return best != null && bestPerPlace <= buildPerPlace ? best : null;
         }
 
         /// <summary>Distance in metres within which a full building counts as "beside" the new site.</summary>

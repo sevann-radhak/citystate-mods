@@ -17,8 +17,7 @@ namespace CityAdvisor.src.Core.Rules
                 ExpandPrice = b.ExpandPrice,
                 CanAffordExpand = b.CanAffordExpand,
                 ExpandWithLoan = b.ExpandWithLoan,
-                // The game's cost of a lot is staff x cost per worker x budget; it grows with the places, so the new part is proportional.
-                ExpandMonthly = b.ExpectedCapacity > 0f && b.ExpandCapacity > b.ExpectedCapacity ? b.MonthlyCost * (b.ExpandCapacity - b.ExpectedCapacity) / b.ExpectedCapacity : 0f,
+                ExpandMonthly = CityAdvisor.src.Core.Planning.NetworkChoice.AddedMonthly(b),
                 // LotData.GetServiceCost scales with budget / 100: from F to 100 it costs MonthlyCost x (100 - F) / F more.
                 FundingMonthly = b.FundingPercent > 0f && b.FundingPercent < 100f ? b.MonthlyCost * (100f - b.FundingPercent) / b.FundingPercent : 0f,
             };

@@ -16,7 +16,7 @@ namespace CityAdvisor.src.Core.City
     public sealed record SpendLine(SpendGroup Group, double Amount);
 
     /// <summary>Rate (percent) and monthly income of one tax class.</summary>
-    public sealed record TaxLine(TaxClass Class, float Rate, float Income);
+    public sealed record TaxLine(TaxClass Class, float Rate, float Income, float? GameInvestment = null);
 
     /// <summary>The finances of the city, read from the game's Budget once per scan. No game types.</summary>
     public sealed record FinanceSnapshot

@@ -18,6 +18,9 @@ namespace CityAdvisor.src.Core.Pipeline
         /// <summary>The cards of the advisors only (no transit, no bus advice, no money check). Kept so an unchanged city can be refreshed without running them again.</summary>
         public IReadOnlyList<Advice> BaseCards { get; init; } = Array.Empty<Advice>();
 
+        /// <summary>1.6.0 §4.3: where to zone for jobs, for the goal plans (the cards have it already). Null when not known.</summary>
+        public CityAdvisor.src.Core.Zoning.ZoneGuide Zone { get; init; }
+
         /// <summary>True when the report and the advisor cards are those of an earlier scan (<see cref="AnalysisPipeline.Refresh"/>).</summary>
         public bool Reused { get; init; }
 

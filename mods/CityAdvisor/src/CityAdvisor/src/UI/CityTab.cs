@@ -54,6 +54,9 @@ namespace CityAdvisor.src.UI
         /// <summary>The key under which the open plan of a goal is remembered by the panel.</summary>
         public static string GoalKey(MilestoneGoalView goal) => "goal:" + goal.LabelKey;
 
+        /// <summary>The key under which the open outlook of a home class is remembered by the panel.</summary>
+        public static string ClassKey(HomeClass homeClass) => "class:" + homeClass;
+
         private void Help(RectTransform parent, string id, string key, float x, float y, string body = null)
         {
             help?.Invoke(parent, id, key, body, x, y);
@@ -122,6 +125,7 @@ namespace CityAdvisor.src.UI
 
             ServicePanel.FocusBand(host, rows, width);
             Alerts(rows, width);
+            Results(rows, width);
             if (overview.Milestones != null && host.Contract.Pulse)
             {
                 if (host.Report.Population is int people && people > 0 && overview.GameStatsReady)
@@ -167,7 +171,8 @@ namespace CityAdvisor.src.UI
             if (money != null && FinanceView.Verdict(money) == FinanceVerdict.Urgent)
             {
                 // Money first: what costs money can wait while the cash lasts 6 months or less.
-                Line(rows, width, ServicePanel.Amber("<b>" + host.Text.Get(TextKeys.MoneyFirst, FinanceMath.MonthsOfCash(money) ?? 0) + "</b>"));
+                int left = FinanceMath.MonthsOfCash(money) ?? 0;
+                Line(rows, width, ServicePanel.Amber("<b>" + host.Text.Get(MonthKeys.Of(TextKeys.MoneyFirst, left), left) + "</b>"));
                 cards = ProblemSections.MoneyLast(cards).ToList();
             }
             if (cards.Count == 0)
@@ -220,12 +225,7 @@ namespace CityAdvisor.src.UI
 
         private static void AlertButton(RectTransform parent, string label, float x, float w, Action click, bool active)
         {
-            Image button = ServicePanel.Box(parent, x, 6f, w, 44f, active ? Palette.ActiveButton : Palette.ButtonBackground, click);
-            TMPro.TextMeshProUGUI text = ServicePanel.Text((RectTransform)button.transform, "<b>" + label + "</b>", 0, 0, (int)w, 44, 28, TMPro.TextAlignmentOptions.Center);
-            if (active)
-            {
-                text.color = Palette.InkOnActive;
-            }
+            _ = ServicePanel.MakeButton(parent, label, x, 6f, w, 44f, 28, click, active);
         }
 
         // ---- Next star ----
@@ -278,7 +278,13 @@ namespace CityAdvisor.src.UI
             List<string> effectLines = new();
             List<float> doHeights = new();
             List<float> effectHeights = new();
-            int stepSize = actions.Count > 0 ? 24 : 28;
+            int stepSize = actions.Count > 0 ? 27 : 28;
+            // 1.6.0 §4.3: a plan that asks for a zone of jobs also says which empty lots exist, and shows where the land fits.
+            CityAdvisor.src.Core.Zoning.ZoneGuide zone = open && plan.Any(s => s.Key == CoachKeys.Jobs) ? host.Zone : null;
+            Advice zoneFocus = zone?.FocusCard();
+            string zoneText = zone == null ? string.Empty : string.Join("\n", zone.Lines.Select(l => host.AdviceTexts.Text(l)));
+            float zoneTextHeight = zoneText.Length > 0 ? measure(zoneText, width - 72f, 28) : 0f;
+            const float zoneButton = 52f;
             if (open)
             {
                 for (int i = 0; i < actions.Count; i++)
@@ -288,7 +294,7 @@ namespace CityAdvisor.src.UI
                     doLines.Add(line);
                     effectLines.Add(effect);
                     doHeights.Add(measure(line, width - 96f, 28));
-                    effectHeights.Add(effect.Length > 0 ? measure(effect, width - 96f, 24) : 0f);
+                    effectHeights.Add(effect.Length > 0 ? measure(effect, width - 96f, 26) : 0f);
                 }
                 for (int i = 0; i < plan.Count; i++)
                 {
@@ -306,6 +312,7 @@ namespace CityAdvisor.src.UI
                     height += 14f;
                 }
                 height += stepHeights.Sum() + (steps.Count * 8f) + 8f;
+                height += (zoneText.Length > 0 ? zoneTextHeight + 8f : 0f) + (zoneFocus != null ? zoneButton : 0f);
             }
 
             RectTransform row = SGModUIResources.AddRow(rows, height + 8f);
@@ -329,8 +336,10 @@ namespace CityAdvisor.src.UI
                 now, MilestoneRules.Format(goal.Target, goal.Unit, host.Text.Culture));
             _ = ServicePanel.Text(card, numbers, 172, line2, 560, 44, 29);
 
-            const float barWidth = 300f;
-            Bar(card, width - 560f, line2 + 14f, barWidth, 14f, MilestoneRules.Progress(goal), goal.Met ? Palette.InkGreen : Palette.ChipWarning);
+            // The bar starts after the box of the numbers (172 + 560), so a large text size never reaches it.
+            const float barLeft = 172f + 560f + 16f;
+            float barWidth = width - 260f - barLeft;
+            Bar(card, barLeft, line2 + 14f, barWidth, 14f, MilestoneRules.Progress(goal), goal.Met ? Palette.InkGreen : Palette.ChipWarning);
 
             if (goal.Change3.HasValue)
             {
@@ -347,7 +356,7 @@ namespace CityAdvisor.src.UI
             {
                 // "Plan" and an arrow under the chip: down when closed, up when open.
                 TMPro.TextMeshProUGUI label = ServicePanel.Text(card, "<b>" + host.Text.Get(TextKeys.CityGoalPlan) + "</b>", 16, 62, 100, 38, 27);
-                label.color = Palette.InkBlue;   // A link: it reads on the card in both themes (4.5 : 1, ThemeColors)
+                label.color = Palette.TextInk(Palette.InkBlue);   // A link: it reads on the card in both themes (4.5 : 1, ThemeColors)
                 _ = ServicePanel.Box(card, 16f + Mathf.Min(WidthOf(label, "<b>" + host.Text.Get(TextKeys.CityGoalPlan) + "</b>"), 100f) + 6f, 68f, 22f, 22f,
                     Palette.InkBlue, null, open ? UiSprites.ArrowUp : UiSprites.ArrowDown);
             }
@@ -367,13 +376,13 @@ namespace CityAdvisor.src.UI
                         _ = Para(action, doLines[i], 16f, 6f, width - 96f, 28, doHeights[i]);
                         if (effectHeights[i] > 0f)
                         {
-                            _ = Para(action, effectLines[i], 16f, 6f + doHeights[i], width - 96f, 24, effectHeights[i]);
+                            _ = Para(action, effectLines[i], 16f, 6f + doHeights[i], width - 96f, 26, effectHeights[i]);
                         }
                         y += boxHeight + 4f;
                     }
                     if (steps.Count > 0)
                     {
-                        _ = ServicePanel.Text(card, why, 28, (int)y + 4, (int)width - 56, 34, 26);
+                        _ = ServicePanel.Text(card, why, 28, (int)y + 2, (int)width - 56, 36, 28);
                         y += whyHeading;
                     }
                 }
@@ -381,6 +390,17 @@ namespace CityAdvisor.src.UI
                 {
                     _ = Para(card, steps[i], 36f, y, width - 72f, stepSize, stepHeights[i]);
                     y += stepHeights[i] + 8f;
+                }
+                if (zoneText.Length > 0)
+                {
+                    _ = Para(card, zoneText, 36f, y, width - 72f, 28, zoneTextHeight);
+                    y += zoneTextHeight + 8f;
+                }
+                if (zoneFocus != null)
+                {
+                    bool onMap = host.FocusedCard == zoneFocus.Id;
+                    _ = ServicePanel.MakeButton(card, host.Text.Get(onMap ? TextKeys.FocusCardOff : CityAdvisor.src.Core.Zoning.LotCheckKeys.ZoneShow),
+                        36f, y, 320f, 44f, 28, () => host.ShowPlaces(zoneFocus), onMap);
                 }
             }
         }
@@ -499,15 +519,12 @@ namespace CityAdvisor.src.UI
                     sprite = UiSprites.ArrowUp;
                     break;
                 case FinanceVerdict.Deficit:
-                    sentence = host.Text.Get(TextKeys.CityVerdictDeficit, Money(-f.MonthlyCashFlow), months);
+                    sentence = host.Text.Get(MonthKeys.Of(TextKeys.CityVerdictDeficit, months), Money(-f.MonthlyCashFlow), months);
                     colour = Palette.ChipWarning;
                     sprite = UiSprites.ArrowDown;
                     break;
                 default:
-                    // Less than a month (or bankrupt): never "about 0 months" (G-13).
-                    sentence = months == 0
-                        ? host.Text.Get(TextKeys.ConsequenceFinanceNegativeNow)
-                        : host.Text.Get(TextKeys.CityVerdictUrgent, months);
+                    sentence = host.Text.Get(MonthKeys.Of(TextKeys.CityVerdictUrgent, months), months);
                     colour = Palette.InkRed;
                     sprite = UiSprites.ArrowDown;
                     break;
@@ -614,14 +631,136 @@ namespace CityAdvisor.src.UI
 
             RectTransform row = SGModUIResources.AddRow(rows, cardHeight + 6f);
             RectTransform card = (RectTransform)ServicePanel.Box(row, 0f, 0f, width, cardHeight, Palette.RowBackground).transform;
-            _ = ServicePanel.Box(card, 0f, 0f, 6f, cardHeight, state == DemandState.Balance ? Palette.Track : MoodColour(mood));
+            // With the outlook (P2) the chip has the colour of the row: the bar and the number are neutral.
+            ClassLine outlook = OutlookOf(line.Class);
+            _ = ServicePanel.Box(card, 0f, 0f, 6f, cardHeight, outlook != null || state == DemandState.Balance ? Palette.Track : MoodColour(mood));
             _ = ServicePanel.Text(card, host.Text.Get(DemandText.ClassKey(line.Class)), 24, 8, 460, 40, 29);
             int whole = Rounding.Whole(line.Demand);
             string value = whole > 0 ? "+" + whole.ToString("N0", host.Text.Culture)
                 : whole < 0 ? "\u2212" + (-whole).ToString("N0", host.Text.Culture) : "0";
-            _ = ServicePanel.Text(card, Colored("<b>" + value + "</b>", MoodInk(mood)), 500, 8, 110, 40, 31);
+            _ = ServicePanel.Text(card, Colored("<b>" + value + "</b>", outlook != null ? Palette.Ink : MoodInk(mood)), 500, 8, 110, 40, 31);
             DemandBar(card, 620f, 22f, 190f, 14f, line, MoodColour(mood));
             _ = Para(card, sentence, 24f, 52f, textWidth, 26, sentenceHeight);
+            if (outlook != null)
+            {
+                OutlookButton(rows, row, card, width, outlook);
+            }
+        }
+
+        // ---- The outlook of a home class (P2) ----
+
+        private ClassLine OutlookOf(TaxClass taxClass)
+        {
+            HomeClass? home = WealthText.HomeOf(taxClass);
+            return home.HasValue ? host.Classes?.FirstOrDefault(c => c.Class == home.Value) : null;
+        }
+
+        /// <summary>The state chip and the button of a class row, and under it the outlook when it is open.</summary>
+        private void OutlookButton(RectTransform rows, RectTransform row, RectTransform card, float width, ClassLine line)
+        {
+            const float buttonWidth = 170f;
+            string key = ClassKey(line.Class);
+            bool open = isOpen != null && isOpen(key);
+            if (ScrollToGoal != null && ScrollToGoal == key)
+            {
+                GoalRow = row;
+            }
+
+            float buttonX = width - 12f - buttonWidth;
+            _ = ServicePanel.MakeButton(card, host.Text.Get(open ? TextKeys.ActionHide : WealthKeys.ClassOutlook), buttonX, 5f, buttonWidth, 44f, 28,
+                () => toggle?.Invoke(key), open);
+
+            // The chip ends before the button. It grows with its word to the left, up to the end of the demand bar.
+            (Severity level, string word) = line.State switch
+            {
+                ClassState.AbandonRisk => (Severity.Critical, WealthKeys.ClassStateAbandon),
+                ClassState.DowngradeRisk => (Severity.Warning, WealthKeys.ClassStateDowngrade),
+                ClassState.Falling => (Severity.Watch, WealthKeys.ClassStateFalling),
+                _ => (Severity.Ok, WealthKeys.ClassStateStable),
+            };
+            Image chip = ServicePanel.Box(card, 840f, 7f, 200f, 40f, Palette.ChipOf(level));
+            chip.preserveAspect = false;
+            string label = "<b>" + host.Text.Get(word) + "</b>";
+            TMPro.TextMeshProUGUI chipText = ServicePanel.Text((RectTransform)chip.transform, label, 4, 0, 192, 40, 26, TMPro.TextAlignmentOptions.Center);
+            chipText.color = Palette.ChipInkOf(level);
+            float right = buttonX - 12f;
+            float chipWidth = Mathf.Clamp(WidthOf(chipText, label) + 32f, 200f, Mathf.Max(200f, right - 822f));
+            chip.rectTransform.sizeDelta = new Vector2(chipWidth, 40f);
+            chip.rectTransform.anchoredPosition = new Vector2(Mathf.Min(840f, right - chipWidth), -7f);
+            chipText.rectTransform.sizeDelta = new Vector2(chipWidth - 8f, 40f);
+
+            if (open)
+            {
+                OutlookBlock(rows, width, line);
+            }
+        }
+
+        private void OutlookBlock(RectTransform rows, float width, ClassLine line)
+        {
+            const float pad = 24f;
+            const int size = 30;
+            float textWidth = width - (2f * pad) - 60f;   // Room for the (?)
+            List<string> lines = OutlookLines(line);
+            List<float> heights = lines.Select(l => measure(l, textWidth, size)).ToList();
+            float height = (2f * 16f) + heights.Sum() + ((lines.Count - 1) * 8f);
+            RectTransform row = SGModUIResources.AddRow(rows, height + 8f);
+            RectTransform box = (RectTransform)ServicePanel.BorderedBox(row, 0f, 0f, width, height, Palette.ListBackground, Palette.Border).transform;
+            float y = 16f;
+            for (int i = 0; i < lines.Count; i++)
+            {
+                _ = Para(box, lines[i], pad, y, textWidth, size, heights[i]);
+                y += heights[i] + 8f;
+            }
+            Help(box, "class." + line.Class, WealthKeys.ClassHelp, width - HelpX, 14f);
+
+            if (line.State == ClassState.Stable || line.FirstToFall == null || line.FirstToFall.Count == 0)
+            {
+                return;
+            }
+
+            RectTransform heading = SGModUIResources.AddRow(rows, 48f);
+            _ = ServicePanel.Text(heading, "<b>" + host.Text.Get(WealthKeys.ClassFirstHeading) + "</b>", 40, 8, (int)width - 60, 38, 28);
+            foreach (HomeWealthInput home in line.FirstToFall.Take(5))
+            {
+                ServicePanel.HomeListRow(host, rows, width, home, null);
+            }
+
+            string fix = "<b>" + host.Text.Get(TextKeys.DetailSolution) + "</b> " + host.Text.Get(WealthText.FixKey(line.Class));
+            float fixHeight = measure(fix, width - 40f - pad, size);
+            RectTransform fixRow = SGModUIResources.AddRow(rows, fixHeight + 16f);
+            _ = Para(fixRow, fix, 40f, 4f, width - 40f - pad, size, fixHeight);
+        }
+
+        /// <summary>What the wealth of the class supports, where its demand goes, and when its homes fall.</summary>
+        private List<string> OutlookLines(ClassLine line)
+        {
+            System.Globalization.CultureInfo culture = host.Text.Culture;
+            var lines = new List<string>
+            {
+                host.Text.Get(WealthKeys.ClassSupported, line.Population, Rounding.Whole(line.Supported)),
+                host.Text.Get(WealthKeys.ClassToward, WealthText.SignedWhole(line.Demand, culture), WealthText.SignedWhole(line.Destination, culture),
+                    WealthText.Step(line.DailyStep, culture)),
+            };
+            if (line.State == ClassState.DowngradeRisk && line.DaysToDowngrade is float down)
+            {
+                lines.Add(When(down, WealthKeys.ClassDownNow, WealthKeys.ClassDownIn));
+            }
+            if (line.State == ClassState.AbandonRisk && line.DaysToAbandon is float abandon)
+            {
+                lines.Add(When(abandon, WealthKeys.ClassAbandonNow, WealthKeys.ClassAbandonIn));
+            }
+            if (line.Class != HomeClass.Low && line.JustifiedShare < 0.995f)
+            {
+                lines.Add(host.Text.Get(WealthKeys.ClassJustified, Rounding.Whole(line.JustifiedShare * 100f)));
+            }
+            if (line.Class == HomeClass.High)
+            {
+                lines.Add(host.Text.Get(WealthKeys.ClassHighNote));
+            }
+            return lines;
+
+            string When(float days, string now, string later) =>
+                days <= 0f ? host.Text.Get(now) : host.Text.Get(later, DemandText.Resolve(host.Text, WealthText.Duration(days)));
         }
 
         /// <summary>The bar of a class: the track from its minimum to its maximum, the fill from zero to its demand, and a mark at zero.</summary>
@@ -814,6 +953,45 @@ namespace CityAdvisor.src.UI
             {
                 _ = ServicePanel.Text(card, ServicePanel.Muted(note), 580, 44, (int)width - 604, 34, 26);
             }
+        }
+
+        /// <summary>1.6.0 §3.2 and §3.4: the "before → after" cards. Each one: title, body, notes and the next step, and a button to close it.</summary>
+        private void Results(RectTransform rows, float width)
+        {
+            IReadOnlyList<CityAdvisor.src.Core.Results.ResultCard> cards = host.Results;
+            if (cards == null)
+            {
+                return;
+            }
+
+            foreach (CityAdvisor.src.Core.Results.ResultCard card in cards)
+            {
+                var parts = new List<string> { "<b>" + ResultText(card.Title) + "</b>", ResultText(card.Body) };
+                foreach (TextRef note in card.Notes)
+                {
+                    parts.Add(ServicePanel.Muted(ResultText(note)));
+                }
+                if (card.Next != null)
+                {
+                    parts.Add(ResultText(card.Next));
+                }
+                string text = string.Join("\n", parts);
+                float height = measure(text, width - 48f, 28);
+                RectTransform row = SGModUIResources.AddRow(rows, height + 12f);
+                _ = Para(row, text, 24f, 4f, width - 48f, 28, height);
+
+                RectTransform buttons = SGModUIResources.AddRow(rows, 40f);
+                CityAdvisor.src.Core.Results.ResultCard chosen = card;
+                AlertButton(buttons, host.Text.Get(CityAdvisor.src.Core.Results.ResultKeys.Dismiss), 24f, 140f, () => host.DismissResult(chosen.Kind, chosen.Key), false);
+            }
+        }
+
+        /// <summary>1.6.0 §3.4: a card text in the game's language. Tax balances are shown as money.</summary>
+        private string ResultText(TextRef text)
+        {
+            object[] args = text.Args.Select((a, i) =>
+                text.Key == CityAdvisor.src.Core.Results.ResultKeys.Tax && (i == 3 || i == 4) ? (object)Money(Convert.ToDouble(a)) : a).ToArray();
+            return host.Text.Get(text.Key, args);
         }
 
         private void Line(RectTransform rows, float width, string text)

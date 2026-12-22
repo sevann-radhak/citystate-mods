@@ -40,17 +40,59 @@ namespace CityAdvisor.Tests
         [InlineData("1.0.0")]
         [InlineData(null)]
         [InlineData("")]
-        public void EveryOlderPlayerSeesTheTwoCardsOf130(string lastSeen)
+        public void EveryOlderPlayerSeesTheThreeNewestCards(string lastSeen)
         {
-            Assert.Equal(new[] { TextKeys.WhatsNewV130ValueTitle, TextKeys.WhatsNewV130MoneyTitle }, WhatsNew.CardsFor(lastSeen).Select(c => c.TitleKey));
+            Assert.Equal(new[] { TextKeys.WhatsNewV170BusinessTitle, TextKeys.WhatsNewV170BusTitle, TextKeys.WhatsNewV160ResultTitle }, WhatsNew.CardsFor(lastSeen).Select(c => c.TitleKey));
+        }
+
+        [Fact]
+        public void A130PlayerSeesTheCardsOf160AndTheMainOneOf150()
+        {
+            Assert.Equal(new[] { TextKeys.WhatsNewV170BusinessTitle, TextKeys.WhatsNewV170BusTitle, TextKeys.WhatsNewV160ResultTitle }, WhatsNew.CardsFor("1.3.0").Select(c => c.TitleKey));
+        }
+
+        [Fact]
+        public void A131PlayerSeesTheCardsOf160AndTheMainOneOf150()
+        {
+            Assert.Equal(new[] { TextKeys.WhatsNewV170BusinessTitle, TextKeys.WhatsNewV170BusTitle, TextKeys.WhatsNewV160ResultTitle }, WhatsNew.CardsFor("1.3.1").Select(c => c.TitleKey));
         }
 
         [Theory]
-        [InlineData("1.3.0")]
+        [InlineData("1.7.0")]
         [InlineData("2.0")]
         public void APlayerWhoSawThisVersionSeesNothing(string lastSeen)
         {
             Assert.Empty(WhatsNew.CardsFor(lastSeen));
+        }
+
+        [Fact]
+        public void A132PlayerSeesTheCardsOf160AndTheMainOneOf150()
+        {
+            Assert.Equal(new[] { TextKeys.WhatsNewV170BusinessTitle, TextKeys.WhatsNewV170BusTitle, TextKeys.WhatsNewV160ResultTitle }, WhatsNew.CardsFor("1.3.2").Select(c => c.TitleKey));
+        }
+
+        [Fact]
+        public void A141PlayerSeesTheCardsOf160AndTheMainOneOf150()
+        {
+            Assert.Equal(new[] { TextKeys.WhatsNewV170BusinessTitle, TextKeys.WhatsNewV170BusTitle, TextKeys.WhatsNewV160ResultTitle }, WhatsNew.CardsFor("1.4.1").Select(c => c.TitleKey));
+        }
+
+        [Fact]
+        public void A142PlayerSeesTheCardsOf160AndTheMainOneOf150()
+        {
+            Assert.Equal(new[] { TextKeys.WhatsNewV170BusinessTitle, TextKeys.WhatsNewV170BusTitle, TextKeys.WhatsNewV160ResultTitle }, WhatsNew.CardsFor("1.4.2").Select(c => c.TitleKey));
+        }
+
+        [Fact]
+        public void A150PlayerSeesOnlyTheTwoCardsOf160()
+        {
+            Assert.Equal(new[] { TextKeys.WhatsNewV170BusinessTitle, TextKeys.WhatsNewV170BusTitle, TextKeys.WhatsNewV160ResultTitle }, WhatsNew.CardsFor("1.5.0").Select(c => c.TitleKey));
+        }
+
+        [Fact]
+        public void A140PlayerSeesTheCardsOf160AndTheMainOneOf150()
+        {
+            Assert.Equal(new[] { TextKeys.WhatsNewV170BusinessTitle, TextKeys.WhatsNewV170BusTitle, TextKeys.WhatsNewV160ResultTitle }, WhatsNew.CardsFor("1.4.0").Select(c => c.TitleKey));
         }
 
         [Fact]
@@ -82,9 +124,9 @@ namespace CityAdvisor.Tests
                 Card("1.2.0", "a"), Card("1.2.1", "b"), Card("1.3.0", "c"),
             };
 
-            Assert.Equal(2, WhatsNew.MaxCards);
+            Assert.Equal(3, WhatsNew.MaxCards);
             List<string> shown = WhatsNew.CardsFor(table, "1.1.0", "1.3.0").Select(c => c.TitleKey).ToList();
-            Assert.Equal(new[] { "t.c", "t.b" }, shown);
+            Assert.Equal(new[] { "t.c", "t.b", "t.a" }, shown);
         }
 
         [Fact]
@@ -231,6 +273,13 @@ namespace CityAdvisor.Tests
         }
 
         [Theory]
+        [InlineData("1.5.0")]
+        [InlineData("1.4.2")]
+        [InlineData("1.4.1")]
+        [InlineData("1.3.2")]
+        [InlineData("1.4.0")]
+        [InlineData("1.3.1")]
+        [InlineData("1.3.0")]
         [InlineData("1.2.1")]
         [InlineData("1.2.0")]
         [InlineData("1.1.0")]
@@ -244,6 +293,36 @@ namespace CityAdvisor.Tests
             var texts = new List<string> { english[TextKeys.WhatsNewTitle] };
             texts.AddRange(cards.SelectMany(c => new[] { english[c.TitleKey], english[c.BodyKey] }));
             Assert.True(Seconds(texts, cards.Count) <= 15.0, lastSeen + ": " + Seconds(texts, cards.Count) + " s");
+        }
+
+        /// <summary>
+        /// 1.7.0 release rule in every language: the three news cards a player from 1.2.1 to 1.5.0 reads take at most 15 s,
+        /// and the welcome tour at most 30 s. Same rule as the English tests (words / 4 + one click per card or step). Japanese,
+        /// Simplified Chinese and Thai write without spaces, so this rule counts them very low: their numbers need a check by hand.
+        /// </summary>
+        [Fact]
+        public void EveryLanguageFitsTheTimeLimits()
+        {
+            foreach (string file in LocFiles.AllFiles())
+            {
+                Dictionary<string, string> t = LocFiles.Load(file);
+                var news = new List<string>
+                {
+                    t[TextKeys.WhatsNewTitle],
+                    t[TextKeys.WhatsNewV170BusinessTitle], t[TextKeys.WhatsNewV170BusinessBody],
+                    t[TextKeys.WhatsNewV170BusTitle], t[TextKeys.WhatsNewV170BusBody],
+                    t[TextKeys.WhatsNewV160ResultTitle], t[TextKeys.WhatsNewV160ResultBody],
+                };
+                Assert.True(Seconds(news, 3) <= 15.0, file + " news: " + Seconds(news, 3) + " s");
+
+                var tour = new List<string>();
+                for (int i = 1; i <= WelcomeTour.StepCount; i++)
+                {
+                    tour.Add(t["cityadvisor.welcome.s" + i + ".title"]);
+                    tour.Add(t["cityadvisor.welcome.s" + i + ".body"]);
+                }
+                Assert.True(Seconds(tour, WelcomeTour.StepCount) <= 30.0, file + " tour: " + Seconds(tour, WelcomeTour.StepCount) + " s");
+            }
         }
 
         [Fact]

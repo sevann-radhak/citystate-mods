@@ -4,6 +4,7 @@ using System.Linq;
 using System.Reflection;
 using CityAdvisor.src.Core.Domain;
 using CityAdvisor.src.Core.Outcomes;
+using CityAdvisor.src.Core.Robustness;
 using Xunit;
 using Xunit.Abstractions;
 
@@ -47,6 +48,21 @@ namespace CityAdvisor.ContractTests
             Type type = Need(typeName);
             string[] missing = members.Where(m => !GameAssembly.HasMember(type, m)).ToArray();
             Assert.True(missing.Length == 0, typeName + " has no: " + string.Join(", ", missing));
+        }
+
+        /// <summary>The same list and the same search as the check of the mod at a city load.</summary>
+        private static void NeedAll(IReadOnlyList<GameMember> members)
+        {
+            IReadOnlyList<string> missing = GameMembers.Missing(members, GameAssembly.TypeOf);
+            Assert.True(missing.Count == 0, "The game does not have: " + string.Join(", ", missing));
+        }
+
+        /// <summary>1.6.0 §4.9.10: the mistake of the first play-test. LotUnit.estate is a property; as a field it must fail, with its name.</summary>
+        [Fact]
+        public void AMemberOfAnotherKindIsMissing()
+        {
+            WithGame(_ => Assert.Equal("LotUnit.estate (Field expected, Property found)",
+                Assert.Single(GameMembers.Missing(new[] { new GameMember("LotUnit", MemberKind.Field, "estate") }, GameAssembly.TypeOf))));
         }
 
         // ---------- enums the mod copies or reads by name ----------
@@ -145,7 +161,7 @@ namespace CityAdvisor.ContractTests
                 NeedMembers("Budget", "_", "GetGlobalFunding", "balance", "monthlyCashFlow", "WageIndex", "IsBankrupt", "CanAfford", "repayAmount", "investAmount", "withdrawAmount");
                 NeedMembers("EstateUtils", "serviceTypeData", "NextFloors", "ServiceMaxFloors", "FloorsToStep", "Occupants", "ServiceCapacityPerWorker",
                     "ServiceWorkersPerBlock", "ServiceCostPerWorker", "ServiceCostLot", "GetEstateLocKey", "GetEstateColor");
-                NeedMembers("PowerWaterWaste", "PeoplePerUnit", "power_Capacity", "power_Consumption", "water_Capacity", "water_Consumption",
+                NeedMembers("PowerWaterWaste", "IsUtility", "PeoplePerUnit", "power_Capacity", "power_Consumption", "water_Capacity", "water_Consumption",
                     "waste_Capacity", "waste_Consumption", "trashPileCount");
                 NeedMembers("World", "_", "estateManager", "population", "economy");
                 NeedMembers("Economy", "unemployment");   // the shown unemployment (1.3.0, C5)
@@ -153,6 +169,42 @@ namespace CityAdvisor.ContractTests
                 NeedMembers("EstateManager", "Get");
                 NeedMembers("Census", "_", "ShowLotData");
                 NeedMembers("Loc", "_", "OnLanguageChanged", "GetIndexForKey");
+            });
+        }
+
+        /// <summary>P1, P2: what HomeWealthReader and ReadClasses read, and the game rules the mod copies.</summary>
+        [Fact]
+        public void TheWealthAndClassMembersExist()
+        {
+            WithGame(_ =>
+            {
+                NeedMembers("LotRealtime", "productivity", "tax", "propertyRent", "homeValue", "healthcareCost", "commuteSeconds", "wealth",
+                    "landValue", "landAffordable", "buildingAffordable", "buildingScore", "livability");
+                NeedMembers("LotData", "health", "floorsReal", "households", "residents", "booleans", "Occupants", "center");
+                NeedMembers("LotHousehold", "workLotIndex", "members", "GetWorkingMembers");
+                NeedMembers("LotUnit", "RequireUndergroundParking", "floodChecks", "roadlessPasses", "lostRoadAccess", "noRoutePasses", "lowLandValuePasses");
+                NeedAll(GameMembers.Wealth);
+                NeedAll(GameMembers.Classes);
+                NeedMembers("World", "cityWarmingUp", "godLoopPasses");
+                NeedMembers("Economy", "potentialINF", "potentialLC", "potentialMC", "potentialUC", "toAbandon",
+                    "DemandTooLowForThisLot", "CanConvertDown", "GetLotWealthPotential", "GetWealthClassShares");
+                NeedMembers("Estate", "demand", "population");
+
+                Type data = Need("LotData");
+                Assert.Equal(typeof(byte), GameAssembly.FieldOf(data, "health")?.FieldType);
+                Assert.Equal(typeof(byte), GameAssembly.FieldOf(data, "floorsReal")?.FieldType);
+                Type realtime = Need("LotRealtime");
+                foreach (string name in new[] { "wealth", "healthcareCost", "productivity", "tax" })
+                {
+                    Assert.Equal(typeof(float), GameAssembly.FieldOf(realtime, name)?.FieldType);
+                }
+
+                Type economy = Need("Economy");
+                FieldInfo potential = GameAssembly.FieldOf(economy, "potentialMC");
+                Assert.True(potential.IsStatic, "Economy.potentialMC is static");
+                Assert.Equal(typeof(float), potential.FieldType);
+                MethodInfo lotPotential = economy.GetMethods(GameAssembly.Any).Single(m => m.Name == "GetLotWealthPotential");
+                Assert.Equal(new[] { data, typeof(float) }, lotPotential.GetParameters().Select(p => p.ParameterType));
             });
         }
 
@@ -201,6 +253,117 @@ namespace CityAdvisor.ContractTests
                 Assert.True(field != null, "TrafficManager." + name);
                 Assert.True(field.FieldType == typeof(int) || field.FieldType == typeof(float), "TrafficManager." + name + " is an int or a float");
             });
+        }
+
+        [Fact]
+        public void TheBusLaneLinkAndTurnMembersExist()
+        {
+            WithGame(_ =>
+            {
+                // 1.6.0 (DESIGN-v1.6.0 §1.9.5): the lane links, the junction of a node, the turn rule and the pathfinder costs of the bus advice.
+                NeedMembers("TrafficManager", "_", "TurnRank", "nodeRules", "allNodes", "allNodeCongestion", "junctionSeconds", "junctionLightSeconds", "laneChangeSeconds");
+                NeedMembers("NodeRule", "junction", "heading", "commute", "crossingCost", "mergeOnly");
+                NeedMembers("RoadIntersection", "laneEdits", "center", "splinesBranch");
+                NeedMembers("RoadManager", "allIntersections", "allRoads");
+                NeedMembers("SplineComputer", "transitStops");
+                NeedMembers("TrafficNode", "Arrives", "exists", "commute", "position");
+                NeedMembers("TrafficNetwork", "edgeStart", "edgeTarget", "edgeLength", "roadSpeedLimits");
+            });
+        }
+
+        // ---------- design 2.2: the methods the patch watch reads (Game/PatchWatch.cs) ----------
+
+        [Fact]
+        public void PatchWatchMethodsExistInTheGame()
+        {
+            WithGame(_ =>
+            {
+                NeedMembers("Economy", "GetWealthClassShares", "GetEstateWealthRange", "MoveDemandBetweenClasses", "SectorInvestment", "DemandTooLowForThisLot",
+                    "CanConvertDown", "DevelopLot", "FloorsToBuild", "RequiredDemand", "GetLandValueBracketGap",
+                    "GetLandValueSupportedFloors", "LandValueIsTooLow", "GetLotWealthPotential");
+                NeedMembers("LotUtils", "GetIncomeData", "UpdateRealtimeStats", "UpdateResidentialProductivity", "GetServiceScore");
+                NeedMembers("LotManager", "ManageServiceSubscriptions", "GetServiceUsage");
+                NeedMembers("LotUnit", "GetServiceCapacity", "GetServiceExpectedCapacity");
+                NeedMembers("LotData", "GetServiceCost");
+                NeedMembers("MainInterface", "FindLotAlert");
+                NeedMembers("Budget", "WageIndex", "GetGlobalFunding");
+                NeedMembers("TransitTool", "BuildTransitPath");
+                NeedMembers("TrafficNetwork", "UpdateCongestionData");
+                NeedMembers("World", "GodLoop");
+                NeedMembers("SGCodeMods", "Entries", "ModOf", "ModOfHarmony");
+                NeedMembers("SGModAPI", "Keys");
+                NeedMembers("SGModKey", "key", "mod");
+                NeedMembers("SGCodeModEntry", "mod");
+                NeedMembers("SGMod", "Title");
+                NeedMembers("PowerWaterWaste", "IsUtility");
+                NeedMembers("EstateUtils", "GetEstateLocKey");
+                NeedMembers("SGCodeMod", "Mod", "Name");
+            });
+        }
+
+        [Fact]
+        public void PatchWatchTrafficMethodsExistInTheGame()
+        {
+            WithGame(_ =>
+            {
+                // Each of these is looked up on TrafficManager, TrafficNetwork or RoadManager (Game/PatchWatch.cs).
+                string[] methods = { "GetPathTravelTime", "CountBusRiders", "ConnectTrafficNodesAtIntersection" };
+                string[] homes = { "TrafficManager", "TrafficNetwork", "RoadManager" };
+                foreach (string method in methods)
+                {
+                    bool found = homes.Any(h => GameAssembly.TypeOf(h) != null && GameAssembly.HasMember(GameAssembly.TypeOf(h), method));
+                    Assert.True(found, "No watched traffic type has the method '" + method + "'");
+                }
+            });
+        }
+
+        // ---------- design 4.1 and 4.5 (1.6.0 part 4A): why a lot is not built, and the self-check ----------
+
+        [Fact]
+        public void LotCheckMembersExistInTheGame()
+        {
+            WithGame(_ =>
+            {
+                // The mod's own list and search (GameMembers): a property where the mod asks for a field fails here as in the game.
+                NeedAll(GameMembers.LotCheck);
+                NeedMembers("Economy", "CanLotUpgradeTo");   // Optional in the mod: without it, one self-check less
+            });
+        }
+
+        /// <summary>1.7.0 C6: what the growth list of a business reads (the game's own functions).</summary>
+        [Fact]
+        public void GrowthMembersExistInTheGame()
+        {
+            WithGame(_ => NeedAll(GameMembers.Growth));
+        }
+
+        /// <summary>1.7.0 B5.7: what the mod reads to find the buildings in the way of a wider street.</summary>
+        [Fact]
+        public void WideningMembersExistInTheGame()
+        {
+            WithGame(_ => NeedAll(GameMembers.Widening));
+        }
+
+        /// <summary>Design 4.9 (P3): the numbers of the build rules that the list takes as they are.</summary>
+        [Fact]
+        public void TheNumbersOfTheBuildRulesAreTheOnesOfTheList()
+        {
+            WithGame(_ =>
+            {
+                Type economy = Need("Economy");
+                Assert.Equal(2, Convert.ToInt32(GameAssembly.FieldOf(economy, "LandValueBracketRoll").GetRawConstantValue()));   // The rolls go from -2 to 2
+                Assert.Equal(30f, Convert.ToSingle(GameAssembly.FieldOf(economy, "ConstructionDemandMargin").GetRawConstantValue()));
+
+                // CanLotUpgradeTo, GodLoop and DevelopLot leave these arguments out.
+                Assert.Equal(10f, DefaultOf(economy, "LandValueIsTooLow", "grace"));
+                Assert.Equal(1f, DefaultOf(Need("PowerWaterWaste"), "HasEnoughCapacity", "grace"));
+            });
+        }
+
+        private static float DefaultOf(Type type, string method, string parameter)
+        {
+            ParameterInfo found = type.GetMethods(GameAssembly.Any).Single(m => m.Name == method).GetParameters().Single(p => p.Name == parameter);
+            return Convert.ToSingle(found.RawDefaultValue);
         }
 
         // ---------- indices and positions ----------

@@ -52,6 +52,25 @@ namespace CityAdvisor.Tests
             Assert.True(ThemeColors.Contrast(theme, ColorRole.Ink, ColorRole.ButtonBackground) >= 4.5);
         }
 
+        [Theory]
+        [InlineData(UiTheme.Light)]
+        [InlineData(UiTheme.Dark)]
+        public void TheBorderStandsOutOnEverySurface(UiTheme theme)
+        {
+            // WCAG 1.4.11: 3 : 1 for the limit of a control.
+            string failures = string.Empty;
+            foreach (ColorRole surface in new[] { ColorRole.Sheet, ColorRole.ListBackground, ColorRole.RowBackground, ColorRole.ButtonBackground })
+            {
+                double ratio = ThemeColors.Contrast(theme, ColorRole.Border, surface);
+                if (ratio < 3.0)
+                {
+                    failures += theme + " Border on " + surface + " = " + ratio.ToString("0.00") + "; ";
+                }
+            }
+
+            Assert.Equal(string.Empty, failures);
+        }
+
         [Fact]
         public void LightValuesAreTheOnesOfRelease120()
         {
@@ -163,6 +182,24 @@ namespace CityAdvisor.Tests
                     string tint = ThemeColors.CategoryCardTint(theme, ThemeColors.FallbackHex(category), true);
                     Assert.True(ThemeColors.Contrast(ThemeColors.Hex(theme, ColorRole.InkMuted), tint) >= 4.5);
                 }
+            }
+        }
+
+        [Fact]
+        public void TaggedTextShowsTheColourOfTheTableInTheDarkTheme()
+        {
+            // The game darkens a tag colour one time (sRGB to linear): what is left must be the colour of the table, so the 4.5 : 1 above is real.
+            foreach (ColorRole ink in new[] { ColorRole.InkMuted, ColorRole.InkRed, ColorRole.InkAmber, ColorRole.InkGreen, ColorRole.InkBlue })
+            {
+                string wanted = ThemeColors.Hex(UiTheme.Dark, ink);
+                string tag = ThemeColors.TagHex(UiTheme.Dark, wanted);
+                for (int i = 1; i < 7; i += 2)
+                {
+                    double c = System.Convert.ToInt32(tag.Substring(i, 2), 16) / 255.0;
+                    double drawn = 255.0 * (c <= 0.04045 ? c / 12.92 : System.Math.Pow((c + 0.055) / 1.055, 2.4));
+                    Assert.InRange(drawn, System.Convert.ToInt32(wanted.Substring(i, 2), 16) - 2, System.Convert.ToInt32(wanted.Substring(i, 2), 16) + 2);
+                }
+                Assert.Equal(ThemeColors.Hex(UiTheme.Light, ink), ThemeColors.TagHex(UiTheme.Light, ThemeColors.Hex(UiTheme.Light, ink)));
             }
         }
 

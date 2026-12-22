@@ -27,11 +27,79 @@ namespace CityAdvisor.src.Core.Transit
         // Note shared by cards where a rider needs a stop at home and at work. No placeholders.
         public const string BothEnds = P + "bothEnds";
 
+        /// <summary>1.4.1 B5: first step of the coverage card when the city has no bus depot.</summary>
+        public const string DepotFirst = P + "depotFirst";
+
         // A2 slow line. {0} line, {1} speed in % of free speed, {2} speed in % of the worst street (note only)
         public const string SlowTitle = P + "slow.title";
         public const string SlowCause = P + "slow.cause";
         public const string SlowNote = P + "slow.note";
+
+        /// <summary>1.5.0 P3: {3} the street's length (m), {4} its car lanes, {5} the share of the line's time it loses (%).</summary>
+        public const string SlowLossNote = P + "slow.lossNote";
         public const string SlowFix = P + "slow.fix";
+
+        // 1.6.0 §1.9.4. The slow card's note and fix when the marked streets have no bus lane, or already have one (the lanes are the problem).
+        public const string SlowLossNoteNoLane = P + "slow.lossNoteNoLane";
+        public const string SlowFixHasLane = P + "slow.fixHasLane";
+
+        // 1.6.0 §1.9.2 rule 1: a line with old traffic on bus-lane edges. {0} line, {1} seconds of old traffic, {2} live speed %, {3} game speed %.
+        public const string FrozenTitle = P + "frozen.title";
+        public const string FrozenCause = P + "frozen.cause";
+        public const string FrozenNote = P + "frozen.note";
+        public const string FrozenFix = P + "frozen.fix";
+
+        // 1.5.0 P4 bus lane corridor (Transport, after the slow lines). {0} streets, {1} metres, {2} streets shared by several lines, {3} the lines (numbered steps)
+        public const string CorridorTitle = P + "corridor.title";
+        public const string CorridorCause = P + "corridor.cause";
+
+        // One line of the list. {0} line, {1} speed now in %, {2} speed with the bus lanes in %
+        public const string CorridorItem = P + "corridor.item";
+
+        // The note of the card. No placeholders
+        public const string CorridorNote = P + "corridor.note";
+        public const string CorridorNoteShort = P + "corridor.noteShort";   // 1.7.0 B6.3: when the card says what is in the way
+
+        // 1.7.0 B3: the line under the card's fix when a bus-lane street would widen. {0} services (3 at most), {1} more, {2} others
+        public const string WidenServices = P + "widen.services";
+        public const string WidenMore = P + "widen.more";
+        public const string WidenOthers = P + "widen.others";
+        public const string WidenNone = P + "widen.none";
+        public const string WidenSameWidth = P + "widen.sameWidth";
+        public const string WidenUnknown = P + "widen.unknown";
+        public const string WidenTip = P + "widen.tip";
+
+        // The fix of the card. No placeholders
+        public const string CorridorFix = P + "corridor.fix";
+
+        // 1.5.0: a line drives in the car lanes of a street with a bus lane. {0} line, {1} metres, {2} seconds lost per trip
+        public const string MissedTitle = P + "missedLane.title";
+        public const string MissedCauseExit = P + "missedLane.causeExit";
+        public const string MissedCauseEntry = P + "missedLane.causeEntry";
+
+        /// <summary>1.6.0: the links allow the bus lane, but the game's route is still the old one. {0} line, {2} seconds lost per trip.</summary>
+        public const string MissedCauseOldRoute = P + "missedLane.causeOldRoute";
+        public const string MissedFixExit = P + "missedLane.fixExit";
+        public const string MissedFixEntry = P + "missedLane.fixEntry";
+        public const string MissedFixOldRoute = P + "missedLane.fixOldRoute";
+
+        /// <summary>1.6.0: the links made by hand are kept only until a street changes. No placeholders.</summary>
+        public const string MissedNote = P + "missedLane.note";
+
+        /// <summary>1.6.0: other junctions with this problem. {4} their number.</summary>
+        public const string MissedMore = P + "missedLane.more";
+
+        /// <summary>1.6.0 §1.9.6 item 8: a street the line turns left out of. {0} line, {3} the game's lane tool.</summary>
+        public const string MissedLeftTurn = P + "missedLane.leftTurn";
+
+        /// <summary>1.6.0 §1.4: the focus closes because the line now uses the bus lane. {0} line.</summary>
+        public const string MissedDone = P + "missedLane.done";
+
+        /// <summary>1.5.0 P5: the detour card of a slow line (one per line): title, cause, note and fix.</summary>
+        public const string DetourTitle = P + "detour.title";
+        public const string DetourCause = P + "detour.cause";
+        public const string DetourNote = P + "detour.note";
+        public const string DetourFix = P + "detour.fix";
 
         // A3 homes with no stop. {0} reach m, {1} residents here, {2} jobs here, {3} share of all residents in %, {4} all residents with no stop
         public const string CoverageTitle = P + "coverage.title";
@@ -91,8 +159,15 @@ namespace CityAdvisor.src.Core.Transit
         public static IEnumerable<string> Keys => new[]
         {
             JamTitle, JamCause, JamFix, JamItemOneWay, JamItemTwoWay, JamItemLine,
-            RidersTitle, RidersCause, RidersFix, BothEnds,
-            SlowTitle, SlowCause, SlowNote, SlowFix,
+            RidersTitle, RidersCause, RidersFix, BothEnds, DepotFirst,
+            SlowTitle, SlowCause, SlowNote, SlowLossNote, SlowFix, SlowLossNoteNoLane, SlowFixHasLane,
+            FrozenTitle, FrozenCause, FrozenNote, FrozenFix,
+            CorridorTitle, CorridorCause, CorridorItem, CorridorNote, CorridorNoteShort, CorridorFix,
+            WidenServices, WidenMore, WidenOthers, WidenNone, WidenSameWidth, WidenUnknown, WidenTip,
+            MissedTitle, MissedCauseExit, MissedCauseEntry, MissedCauseOldRoute, MissedFixExit, MissedFixEntry, MissedFixOldRoute,
+            MissedNote, MissedMore, MissedLeftTurn, MissedDone,
+            DetourTitle, DetourCause, DetourNote, DetourFix,
+
             CoverageTitle, CoverageCause, CoverageCauseTotal, CoverageCauseNoJobs, CoverageCauseTotalNoJobs, CoverageStops, PlanAdd, PlanAddMany, PlanExtend, PlanExtendMany, PlanNew, PlanNewMany, PlanNewNoJobs, PlanLineJobs, PlanLineFewJobs,
             CoverageFix, CoverageFixNoStops,
             EmptyStopTitle, EmptyStopCause, EmptyStopFix,

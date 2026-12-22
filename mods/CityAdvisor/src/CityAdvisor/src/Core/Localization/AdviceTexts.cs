@@ -37,22 +37,34 @@ namespace CityAdvisor.src.Core.Localization
 
         public string Title(Advice advice)
         {
-            return advice.Group != null ? problems.Title(advice.Group) : Get(advice.TitleKey, advice);
+            if (advice.Group != null)
+            {
+                return problems.Title(advice.Group);
+            }
+
+            string title = Get(advice.TitleKey, advice);
+            // English: "{1} homes that will move down…" starts with the name of the class, which is written for the middle of a sentence.
+            return title.Length > 0 && advice.Id != null && advice.Id.StartsWith(HomeRiskAdvisor.IdPrefix, StringComparison.Ordinal)
+                ? char.ToUpper(title[0], text.Culture) + title.Substring(1)
+                : title;
         }
 
         public string Cause(Advice advice)
         {
-            return advice.Group != null ? problems.Cause(advice.Group) : Get(advice.CauseKey, advice);
+            return advice.Group != null ? problems.Cause(advice.Group) : Get(advice.CauseKey, advice.CauseArgs ?? advice.Args);
         }
 
         public string Fix(Advice advice)
         {
             // A relief plan replaces the group's generic fix with the new building to build.
-            string fix = advice.Group != null && advice.Plan?.Relief == null ? problems.Fix(advice.Group) : Get(advice.FixKey, advice);
+            // 1.3.2 F2: the expansion of a network has its own text, with the building and the numbers of the card.
+            bool expand = advice.FixKey == ProblemKeys.NetworkExpand;
+            string fix = advice.Group != null && advice.Plan?.Relief == null && !expand ? problems.Fix(advice.Group) : Get(advice.FixKey, advice);
             // Buildings of the service that are off: switch them on first, build after.
             if (advice.FixFirst != null && advice.FixFirst.Count > 0)
             {
-                fix = string.Join("\n", advice.FixFirst.Select(Name)) + "\n" + fix;
+                string first = string.Join("\n", advice.FixFirst.Select(Name));
+                fix = fix.Length == 0 ? first : first + "\n" + fix;   // 1.6.0 §4.3: a card may have only these lines
             }
             return advice.FixAfter == null || advice.FixAfter.Count == 0 ? fix : fix + "\n" + string.Join("\n", advice.FixAfter.Select(Name));
         }
@@ -66,7 +78,7 @@ namespace CityAdvisor.src.Core.Localization
         /// <summary>The "If you do nothing" line: what the problem puts at stake. Empty when the card has none.</summary>
         public string Consequence(Advice advice)
         {
-            return advice.ConsequenceKey == null ? string.Empty : Get(advice.ConsequenceKey, advice);
+            return advice.ConsequenceKey == null ? string.Empty : Get(advice.ConsequenceKey, advice.ConsequenceArgs ?? advice.Args);
         }
 
         /// <summary>
@@ -105,10 +117,7 @@ namespace CityAdvisor.src.Core.Localization
                 : text.Get(TextKeys.MoneyMonthly, money((float)(s.Monthly + (pay?.LoanMonthly ?? 0.0))), money((float)s.FlowNow), money((float)s.FlowAfter)));
             if (s.MonthsAfter.HasValue)
             {
-                // Less than a month: never "about 0 months" (G-13).
-                parts.Add(s.MonthsAfter.Value == 0
-                    ? text.Get(TextKeys.FinanceNegativeCauseNow)
-                    : text.Get(TextKeys.MoneyMonthsAfter, s.MonthsAfter.Value));
+                parts.Add(text.Get(MonthKeys.Of(TextKeys.MoneyMonthsAfter, s.MonthsAfter.Value), s.MonthsAfter.Value));
             }
             return string.Join(" ", parts);
         }
@@ -162,7 +171,17 @@ namespace CityAdvisor.src.Core.Localization
 
         private string Get(string key, Advice advice)
         {
-            return text.Get(key, advice.Args.Select(Name).ToArray());
+            return Get(key, advice.Args);
+        }
+
+        private string Get(string key, IReadOnlyList<object> args)
+        {
+            // 1.5.0: a card may have no fix line (the corridor card): no key, no text. The game's Loc throws on a null key.
+            if (string.IsNullOrEmpty(key))
+            {
+                return string.Empty;
+            }
+            return text.Get(key, (args ?? System.Array.Empty<object>()).Select(Name).ToArray());
         }
 
         private object Name(object arg)
@@ -171,6 +190,7 @@ namespace CityAdvisor.src.Core.Localization
             {
                 CoverageService service => ServiceName(service),
                 MoneyArg amount => money(amount.Value),
+                DecimalArg number => WealthText.Points(number.Value, text.Culture),
                 GameTextRef game => gameText != null ? gameText(game.Key) : game.Key,
                 TextRef reference => text.Get(reference.Key, (reference.Args ?? new object[0]).Select(Name).ToArray()),
                 NumberedSteps steps => string.Concat(steps.Lines.Select((l, i) => (i + 1) + ". " + Name(l.Text) + (l.End != null ? Name(l.End) : string.Empty) + "\n")),

@@ -1,4 +1,5 @@
 using CityAdvisor.src.Core.Analysis;
+using CityAdvisor.src.Core.Settings;
 using System;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -6,16 +7,6 @@ using UnityEngine.UI;
 
 namespace CityAdvisor.src.UI
 {
-    /// <summary>Where the icon lives. Saved in Settings. X and Y are 0..1 of the floating area.</summary>
-    [Serializable]
-    public sealed class IconPlacement
-    {
-        public bool dock = true;     // Dock into the game's bottom-right bar when it can
-        public bool hasPosition;     // False: use the default position until the player moves the icon
-        public float x = 1f;         // Default: right edge, middle height (used until the player moves the icon)
-        public float y = 0.45f;
-    }
-
     /// <summary>
     /// The mod's own button. It floats over the map, can be dragged like a bubble, snaps just above the
     /// game's bottom bar (magnet) and can dock into that bar. Docking is checked every 2 s; a failed check
@@ -44,6 +35,7 @@ namespace CityAdvisor.src.UI
         private bool dragMoved;
         private float nextCheck;
         private int screenW, screenH;
+        private float lastAreaW, lastAreaH;
 
         public ModButton(IconPlacement placement, Action toggle, Action<string> warn, Action save)
         {
@@ -69,6 +61,7 @@ namespace CityAdvisor.src.UI
             placement.x = 1f;
             placement.y = 0.45f;
             placement.hasPosition = false;
+            placement.anchored = false;
             Float();
             save?.Invoke();
         }
@@ -195,10 +188,16 @@ namespace CityAdvisor.src.UI
                 return;
             }
 
-            if (Screen.width != screenW || Screen.height != screenH)
+            // The canvas is laid out again some frames after a resolution or UI scale change: watch the area's own size,
+            // not only the screen's, or the icon is placed with the old size and lands in the middle of the screen.
+            float areaW = floatArea != null ? floatArea.rect.width : 0f;
+            float areaH = floatArea != null ? floatArea.rect.height : 0f;
+            if (Screen.width != screenW || Screen.height != screenH || !Mathf.Approximately(areaW, lastAreaW) || !Mathf.Approximately(areaH, lastAreaH))
             {
                 screenW = Screen.width;
                 screenH = Screen.height;
+                lastAreaW = areaW;
+                lastAreaH = areaH;
                 if (!IsDocked)
                 {
                     Float();
@@ -314,11 +313,36 @@ namespace CityAdvisor.src.UI
             rect.sizeDelta = new Vector2(Size, Size);
             float w = floatArea.rect.width;
             float h = floatArea.rect.height;
-            Vector2 p = placement.hasPosition
-                ? new Vector2(placement.x * w, placement.y * h)
-                : new Vector2(w - (Size * 0.5f) - EdgeMargin, h * 0.45f);
-            rect.anchoredPosition = Clamp(p);
+            IconAnchor anchor = CurrentAnchor(w, h);
+            (float px, float py) = anchor.Place(w, h, Size, EdgeMargin);
+            rect.anchoredPosition = new Vector2(px, py);
             IsDocked = false;
+        }
+
+        /// <summary>The saved anchor; a place saved before 1.4.0 is converted once and saved; none: the default.</summary>
+        private IconAnchor CurrentAnchor(float w, float h)
+        {
+            if (!placement.hasPosition)
+            {
+                return IconAnchor.Default(h);
+            }
+
+            if (!placement.anchored && w > 1f && h > 1f)
+            {
+                Store(IconAnchor.FromFractions(placement.x, placement.y, w, h));
+                save?.Invoke();
+            }
+
+            return new IconAnchor(placement.right, placement.top, placement.dx, placement.dy);
+        }
+
+        private void Store(IconAnchor anchor)
+        {
+            placement.anchored = true;
+            placement.right = anchor.Right;
+            placement.top = anchor.Top;
+            placement.dx = anchor.Dx;
+            placement.dy = anchor.Dy;
         }
 
         private void Dock(bool byDrop)
@@ -420,6 +444,7 @@ namespace CityAdvisor.src.UI
             placement.hasPosition = true;
             placement.x = Mathf.Clamp01(rect.anchoredPosition.x / w);
             placement.y = Mathf.Clamp01(rect.anchoredPosition.y / h);
+            Store(IconAnchor.From(rect.anchoredPosition.x, rect.anchoredPosition.y, w, h));
             save?.Invoke();
         }
     }

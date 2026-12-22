@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Reflection;
 using CityAdvisor.src.Core.Coverage;
 using CityAdvisor.src.Core.Domain;
@@ -119,6 +120,100 @@ namespace CityAdvisor.src.Game
             Metropolis_Camera._?.MoveCameraTo(position + FreeAreaOffset(position.y, panel), keepZoom: true);
         }
 
+        private static Vector3[] framePoints;
+        private static float frameCheckAt;
+
+        /// <summary>Diagnostics: 2 s after Frame, logs the screen box of the framed points (pixels, origin bottom left).</summary>
+        public static void FrameCheck(float now)
+        {
+            Camera cam = Metropolis_Camera.cam;
+            if (framePoints == null || now < frameCheckAt || cam == null)
+            {
+                return;
+            }
+
+            float minX = float.MaxValue, maxX = float.MinValue, minY = float.MaxValue, maxY = float.MinValue;
+            foreach (Vector3 c in framePoints)
+            {
+                Vector3 s = cam.WorldToScreenPoint(c);
+                minX = Mathf.Min(minX, s.x);
+                maxX = Mathf.Max(maxX, s.x);
+                minY = Mathf.Min(minY, s.y);
+                maxY = Mathf.Max(maxY, s.y);
+            }
+
+            UnityEngine.Debug.Log($"[Code Mod: City Advisor] Frame check: points on screen x {minX:0}..{maxX:0}, y {minY:0}..{maxY:0}, screen {Screen.width}x{Screen.height}, "
+                + "camera distance " + (Metropolis_Camera._ != null ? Metropolis_Camera._.CurrentDistance.ToString("0") : "?"));
+            framePoints = null;
+        }
+
+        /// <summary>
+        /// 1.5.0: frames a set of map points (a whole bus line): the camera zooms out or in so all points fit the free map beside
+        /// the panel, with a margin, and puts them in the middle of that free area. The extent is measured along the camera's own
+        /// screen axes on the ground (the camera is turned), so the frame is tight. Uses the game's MoveCameraTo(position,
+        /// keepZoom: false, distance); the game eases the zoom.
+        /// </summary>
+        public static void Frame(IReadOnlyList<Vector3> points, Rect? panel)
+        {
+            Metropolis_Camera camera = Metropolis_Camera._;
+            Camera cam = Metropolis_Camera.cam;
+            if (camera == null || cam == null || points == null || points.Count == 0)
+            {
+                return;
+            }
+
+            Vector3 side = cam.transform.right;
+            side.y = 0f;
+            side = side.sqrMagnitude > 1e-6f ? side.normalized : Vector3.right;
+            Vector3 ahead = new(-side.z, 0f, side.x);   // On the ground, 90 degrees from the screen's right: the screen's up
+            float minU = float.MaxValue, maxU = float.MinValue, minV = float.MaxValue, maxV = float.MinValue, y = 0f;
+            foreach (Vector3 p in points)
+            {
+                float u = Vector3.Dot(p, side);
+                float v = Vector3.Dot(p, ahead);
+                minU = Mathf.Min(minU, u);
+                maxU = Mathf.Max(maxU, u);
+                minV = Mathf.Min(minV, v);
+                maxV = Mathf.Max(maxV, v);
+                y += p.y;
+            }
+
+            y /= points.Count;
+            framePoints = points.ToArray();
+            frameCheckAt = Time.unscaledTime + 2f;
+
+            float width = Mathf.Max(maxU - minU, 50f);
+            float depth = Mathf.Max(maxV - minV, 50f);
+            float freeShare = 1f;
+            if (panel.HasValue)
+            {
+                Rect r = panel.Value;
+                float free = Mathf.Max(Mathf.Max(0f, r.xMin), Mathf.Max(0f, Screen.width - r.xMax));
+                if (free >= 200f)
+                {
+                    freeShare = Mathf.Clamp(free / Mathf.Max(Screen.width, 1f), 0.2f, 1f);
+                }
+            }
+
+            float tanV = Mathf.Tan(cam.fieldOfView * 0.5f * Mathf.Deg2Rad);
+            float tanH = tanV * cam.aspect;
+            const float Margin = 1.15f;   // A thin border around the line
+            float byWidth = (width / 2f) / (tanH * freeShare);
+            float byDepth = (depth / 2f) / tanV;
+            float distance = Mathf.Clamp(Mathf.Max(byWidth, byDepth) * Margin, 150f, camera.maxZoomDistance);
+
+            // First the camera looks at the centre with the new zoom. The game eases the zoom, so the camera still stands at
+            // its current distance: the offset to the free map area is measured there (ground rays) and scaled to the new
+            // distance (on flat ground the offset grows with the distance). Then the camera looks at the moved point.
+            Vector3 centre = side * ((minU + maxU) / 2f) + ahead * ((minV + maxV) / 2f);
+            centre.y = y;
+            camera.MoveCameraTo(centre, keepZoom: false, distance: distance);
+            float now = Mathf.Max(camera.CurrentDistance, 1f);
+            Vector3 offset = FreeAreaOffset(y, panel) * (distance / now);
+            camera.MoveCameraTo(centre + offset, keepZoom: true);
+            UnityEngine.Debug.Log($"[Code Mod: City Advisor] Frame: area {width:0}x{depth:0} m on screen axes, free {freeShare:0.00}, distance {distance:0} (now {now:0}), offset {offset.magnitude:0} m");
+        }
+
         /// <summary>
         /// The camera puts its target in the screen centre. With our panel open the centre is often under it, and a
         /// marker under the panel is hidden. This offset (on the ground) puts the target in the centre of the free map
@@ -170,6 +265,123 @@ namespace CityAdvisor.src.Game
                 Census._.ShowLotData(lot);
             }
         }
+
+        /// <summary>Opens the game's info panel of a lot by index (homes too). Nothing when the lot is not found.</summary>
+        public static void OpenInspector(int lotIndex)
+        {
+            LotUnit lot = LotAt(lotIndex);
+            if (Census._ != null && lot != null)
+            {
+                Census._.ShowLotData(lot);
+            }
+        }
+
+        private static LotUnit censusLot;   // The last lot of the info panel and its index: the array is searched once per lot
+        private static int censusIndex = -1;
+
+        /// <summary>The lot index of the building in the game's info panel, or -1.</summary>
+        public static int CensusLotIndex()
+        {
+            try
+            {
+                LotUnit open = Census._ != null ? Census._.GetCurrentCensusLot() : null;
+                LotUnit[] lots = LotManager.lots;
+                if (open == null || lots == null)
+                {
+                    return -1;
+                }
+                if (!ReferenceEquals(open, censusLot) || censusIndex < 0 || censusIndex >= lots.Length || !ReferenceEquals(lots[censusIndex], open))
+                {
+                    censusLot = open;
+                    censusIndex = Array.IndexOf(lots, open);
+                }
+                return censusIndex;
+            }
+            catch (Exception)
+            {
+                return -1;
+            }
+        }
+
+        private static FieldInfo censusPanel;
+        private static readonly Vector3[] censusCorners = new Vector3[4];
+
+        /// <summary>The screen rectangle (pixels, origin bottom left) of the game's info panel, or null when unknown.</summary>
+        public static Rect? CensusScreenRect()
+        {
+            try
+            {
+                if (Census._ == null)
+                {
+                    return null;
+                }
+
+                // The game's own reference to its panel; without it, the object of the Census.
+                censusPanel ??= typeof(Census).GetField("panelRectTransform", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance);
+                RectTransform rect = censusPanel?.GetValue(Census._) as RectTransform;
+                if (rect == null)
+                {
+                    rect = Census._.transform as RectTransform;
+                }
+                if (rect == null)
+                {
+                    return null;
+                }
+
+                Canvas root = rect.GetComponentInParent<Canvas>()?.rootCanvas;
+                Camera cam = root != null && root.renderMode != RenderMode.ScreenSpaceOverlay ? root.worldCamera : null;
+                rect.GetWorldCorners(censusCorners);
+                Vector2 min = RectTransformUtility.WorldToScreenPoint(cam, censusCorners[0]);
+                Vector2 max = RectTransformUtility.WorldToScreenPoint(cam, censusCorners[2]);
+                float width = max.x - min.x;
+                return width < 1f || width > Screen.width * 0.6f ? (Rect?)null : Rect.MinMaxRect(min.x, min.y, max.x, max.y);   // Wider: a container, not the panel
+            }
+            catch (Exception)
+            {
+                return null;
+            }
+        }
+
+        /// <summary>
+        /// For the end of a city. When an object with a tooltip is disabled, the game hides its tooltip (ToolTipTrigger.OnDisable) with no check,
+        /// and at the end of the scene the CanvasGroup of the tooltip can be gone already: a NullReferenceException in the log. Unity writes it
+        /// there itself, so a try/catch around our Destroy does not stop it. A tooltip without its group gets one on our canvas, which goes with it.
+        /// </summary>
+        public static void KeepTooltipAlive(RectTransform host)
+        {
+            try
+            {
+                GiveTooltipAGroup(host);
+            }
+            catch (Exception)
+            {
+                // Another version of the game: the line in the log at the exit does no harm
+            }
+        }
+
+        private static void GiveTooltipAGroup(RectTransform host)
+        {
+            ToolTip tip = ToolTip._;
+            if (host == null || ReferenceEquals(tip, null))   // A destroyed tooltip still answers: the game calls it too
+            {
+                return;
+            }
+
+            tooltipGroup ??= typeof(ToolTip).GetField("canvasGroup", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance);
+            if (tooltipGroup == null || (tooltipGroup.GetValue(tip) as CanvasGroup) != null)
+            {
+                return;
+            }
+
+            CanvasGroup group = host.GetComponent<CanvasGroup>();
+            if (group == null)
+            {
+                group = host.gameObject.AddComponent<CanvasGroup>();
+            }
+            tooltipGroup.SetValue(tip, group);
+        }
+
+        private static FieldInfo tooltipGroup;
 
         /// <summary>Moves the game camera to a point in the world, keeping the zoom.</summary>
         public static void MoveTo(float x, float y, float z)

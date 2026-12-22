@@ -233,6 +233,11 @@ namespace CityAdvisor.Tests
             Assert.True(BadgeLabel.Diameter(1.4f) > BadgeLabel.Diameter(1f));
             Assert.True(BadgeLabel.Diameter(0.7f) < BadgeLabel.Diameter(1f));
             Assert.Equal(48f, BadgeLabel.Diameter(0f));
+
+            // Inside a tab of 52 with a gap of 6 the disc never passes 40, also with the largest text.
+            Assert.Equal(40f, BadgeLabel.DiameterInside(1.5f, 52f, 6f));
+            Assert.Equal(40f, BadgeLabel.DiameterInside(1f, 52f, 6f));
+            Assert.True(BadgeLabel.DiameterInside(0.8f, 52f, 6f) < 40f);
         }
     }
 }

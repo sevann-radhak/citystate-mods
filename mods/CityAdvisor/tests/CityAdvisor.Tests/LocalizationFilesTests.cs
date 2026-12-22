@@ -17,6 +17,7 @@ namespace CityAdvisor.Tests
         private static HashSet<string> UsedKeys()
         {
             var keys = new HashSet<string>();
+            keys.UnionWith(WealthKeys.Keys);
 
             foreach (FieldInfo field in typeof(TextKeys).GetFields(BindingFlags.Public | BindingFlags.Static))
             {
@@ -60,9 +61,13 @@ namespace CityAdvisor.Tests
             keys.UnionWith(HealthKeys.Keys);
             keys.UnionWith(CrimeKeys.Keys);
             keys.UnionWith(CoachKeys.Keys);
+            keys.UnionWith(MonthKeys.Keys);
             keys.UnionWith(AlertKeys.Keys);
+            keys.UnionWith(ProblemKeys.Keys);   // 1.3.2 F3: cityadvisor.cause.networkFull
             keys.UnionWith(CityAdvisor.src.Core.Transit.TransitAdvisor.Keys);
-            keys.UnionWith(TextFormatter.MonthKeys.Select(k => k + TextFormatter.OneSuffix));   // 1.3.0 singular "1 month"
+            keys.UnionWith(CityAdvisor.src.Core.Results.ResultAdvisor.Keys);   // 1.6.0 §3.4: result cards
+            keys.UnionWith(CityAdvisor.src.Core.Zoning.LotCheckKeys.Keys);     // 1.6.0 §4: lot list and "Ver dónde"
+            keys.UnionWith(CityAdvisor.src.Core.Outcomes.BusinessKeys.All);    // 1.7.0 C4: productivity line of a business
             return keys;
         }
 

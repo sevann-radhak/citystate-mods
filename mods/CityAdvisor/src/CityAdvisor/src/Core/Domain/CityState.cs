@@ -54,6 +54,9 @@ namespace CityAdvisor.src.Core.Domain
         /// <summary>The health values of the homes with residents (SPEC v8.3). Empty when not read.</summary>
         public IReadOnlyList<HomeHealthInput> Homes { get; init; } = Array.Empty<HomeHealthInput>();
 
+        /// <summary>Wealth values of the homes with residents (P1, P2, P9). Null on a read error.</summary>
+        public IReadOnlyList<HomeWealthInput> WealthHomes { get; init; }
+
         /// <summary>Nature near the homes. Empty when not read.</summary>
         public NatureSummary Nature { get; init; } = NatureSummary.Empty;
 
@@ -75,6 +78,9 @@ namespace CityAdvisor.src.Core.Domain
 
         /// <summary>The labour market. Null when not read.</summary>
         public JobsSnapshot Jobs { get; init; }
+
+        /// <summary>1.6.0 §4.9.8: what "Ver dónde" needs about the lots, for the sector with the most demand. Null when not read.</summary>
+        public CityAdvisor.src.Core.Zoning.ZoneFacts Zone { get; init; }
 
         /// <summary>The numbers of the lots with a land value, parking or workers alert.</summary>
         public IReadOnlyList<AlertLot> AlertLots { get; init; } = Array.Empty<AlertLot>();

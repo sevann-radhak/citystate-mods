@@ -1,6 +1,7 @@
 using CityAdvisor.src.Core.City;
 using CityAdvisor.src.Core.Domain;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 namespace CityAdvisor.src.Game
@@ -27,11 +28,65 @@ namespace CityAdvisor.src.Game
                 Pulse = ReadPulse(),
                 Economy = ReadEconomy(),
                 Demand = ReadDemand(),
+                Classes = ReadClasses(),
+                WarmingUp = ReadWarmingUp(),
+                Settling = ReadSettling(),
             };
         }
 
-        private const float MiddleWealth = 40f;   // Wealth from which a low-income home moves up (LotUtils.GetEstateWealthRange)
-        private const float UpperWealth = 70f;    // The same for a middle-income home
+        /// <summary>World.cityWarmingUp (P3). False on any error.</summary>
+        private static bool ReadWarmingUp()
+        {
+            try
+            {
+                return WarmingUpNow();
+            }
+            catch (System.Exception)
+            {
+                return false;
+            }
+        }
+
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
+        private static bool WarmingUpNow() => World._ != null && World.cityWarmingUp;
+
+        /// <summary>World.godLoopPasses, the passes since the load (1.3.2). False on any error.</summary>
+        private static bool ReadSettling()
+        {
+            try
+            {
+                return SettlingNow();
+            }
+            catch (System.Exception)
+            {
+                return false;
+            }
+        }
+
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
+        private static bool SettlingNow() => World._ != null && World.godLoopPasses < CityOverview.SettledPasses;
+
+        /// <summary>The game's class potentials (Economy.potentialINF to UC, written at the end of each pass) and the population. Null on any error.</summary>
+        private static ClassPotentials ReadClasses()
+        {
+            try
+            {
+                if (World._ == null)
+                {
+                    return null;
+                }
+                return new ClassPotentials(World._.population, Economy.potentialINF, Economy.potentialLC, Economy.potentialMC, Economy.potentialUC);
+            }
+            catch (System.Exception)
+            {
+                return null;
+            }
+        }
+
+        // Wealth from which a home moves up, in whole points: the game's potential is 1 from 41.0 (low) and 71.0 (middle).
+        // At 40.6 or 70.6 the game still says no, so the mod must not say yes.
+        private const int MiddleWealth = 41;
+        private const int UpperWealth = 71;
 
         /// <summary>
         /// The numbers of the goal plans: the wealth of the three income classes and what takes it down, the schools, the
@@ -77,12 +132,15 @@ namespace CityAdvisor.src.Game
                         s.Productivity += lu.realtime.productivity * residents;
                         s.Health += lu.realtime.healthcareCost * residents;
                         s.Tax += lu.realtime.tax * residents;
+                        s.PropertyRent += lu.realtime.propertyRent * residents;
+                        s.LandAffordable += lu.realtime.landAffordable * residents;
+                        s.BuildingAffordable += lu.realtime.buildingAffordable * residents;
                         if (lu.realtime.commuteSeconds > 400f)
                         {
                             s.CommuteOver += residents;
                         }
                         s.Penalty += Mathf.Clamp01((lu.realtime.commuteSeconds - 400f) / 1600f) * 30f * residents;
-                        if (c < 2 && lu.realtime.wealth > (c == 0 ? MiddleWealth : UpperWealth))
+                        if (c < 2 && (int)lu.realtime.wealth >= (c == 0 ? MiddleWealth : UpperWealth))
                         {
                             s.Ready++;
                         }
@@ -115,6 +173,8 @@ namespace CityAdvisor.src.Game
                     sums[2].Of(estates.Get(classes[2]).taxRate), schools, snapshot != null && snapshot.Length > 42 ? snapshot[42] : 0f, residential, jobs)
                 {
                     NoUniversityShare = residentsTotal > 0.0 ? (float)(noUniversity / residentsTotal * 100.0) : 0f,
+                    HasElementary = schools.Any(s => s.Kind == ServiceKind.Elementary),
+                    HasHighSchool = schools.Any(s => s.Kind == ServiceKind.HighSchool),
                 };
             }
             catch (System.Exception)
@@ -131,7 +191,7 @@ namespace CityAdvisor.src.Game
         /// <summary>Sums of one income class, weighted by residents.</summary>
         private sealed class ClassSums
         {
-            public double Residents, Wealth, Productivity, Health, CommuteOver, Penalty, Tax;
+            public double Residents, Wealth, Productivity, Health, CommuteOver, Penalty, Tax, PropertyRent, LandAffordable, BuildingAffordable;
             public int Lots, Ready;
 
             public ClassStats Of(float taxRate)
@@ -142,7 +202,12 @@ namespace CityAdvisor.src.Game
                 // keeps falling. Without residents: the score of the class rate alone.
                 float taxScore = Residents > 0.0 ? (float)(Tax / r) : Mathf.Clamp(100f * (1f - (taxRate / 45f)), 0f, 100f);
                 return new ClassStats((int)Residents, Lots, (float)(Wealth / r), Ready, (float)(Productivity / r), (float)(Health / r),
-                    (float)(CommuteOver / r * 100.0), taxScore, (float)(Penalty / r));
+                    (float)(CommuteOver / r * 100.0), taxScore, (float)(Penalty / r))
+                {
+                    AvgPropertyRent = (float)(PropertyRent / r),
+                    AvgLandAffordable = (float)(LandAffordable / r),
+                    AvgBuildingAffordable = (float)(BuildingAffordable / r),
+                };
             }
         }
 
@@ -177,7 +242,7 @@ namespace CityAdvisor.src.Game
                 {
                     Estate estate = estates.Get(type);
                     lines.Add(new DemandLine(taxClass, estate.demand, estate.maxDemand, estate.minDemand, estate.demandForecast,
-                        estate.population, estate.taxRate));
+                        estate.population, estate.taxRate, IsBusinessSector(type) ? InvestmentOf(type) : null));
                 }
                 return new DemandSnapshot(lines);
             }
@@ -267,10 +332,34 @@ namespace CityAdvisor.src.Game
             foreach ((TaxClass taxClass, EstateType type) in classes)
             {
                 Estate estate = estates.Get(type);
-                result.Add(new TaxLine(taxClass, estate.taxRate, estate.taxIncome));
+                result.Add(new TaxLine(taxClass, estate.taxRate, estate.taxIncome, IsBusinessSector(type) ? InvestmentOf(type) : null));
             }
             return result;
         }
+
+        /// <summary>Design 2.3: the business sectors, the only ones with the investment rule. Economy.SectorInvestment works for these.</summary>
+        private static bool IsBusinessSector(EstateType type)
+        {
+            return type == EstateType.BR || type == EstateType.AR || type == EstateType.BO
+                || type == EstateType.AO || type == EstateType.BI || type == EstateType.AI;
+        }
+
+        /// <summary>The game's investment of a sector (Economy.SectorInvestment, 0 to 1). Null when the call fails: the copy is then the reserve.</summary>
+        internal static float? InvestmentOf(EstateType type)
+        {
+            try
+            {
+                return ReadInvestment(type);
+            }
+            catch (System.Exception)
+            {
+                return null;
+            }
+        }
+
+        /// <summary>Its own method: a missing game method throws here, inside the try of the caller.</summary>
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
+        private static float ReadInvestment(EstateType type) => Economy.SectorInvestment(type);
 
         private static MilestoneSnapshot ReadMilestones()
         {
@@ -313,6 +402,11 @@ namespace CityAdvisor.src.Game
             {
                 value = goal.value();
                 met = goal.Met();
+                if (MilestoneRules.DebtNotReady(goal.label, value.Value, Budget._ != null ? Budget._.debtTotal : 0.0))
+                {
+                    value = null;
+                    met = false;
+                }
             }
             catch (System.Exception)
             {
@@ -424,7 +518,7 @@ namespace CityAdvisor.src.Game
                         change = null;
                     }
 
-                    (PulseCatalog.Part Part, float Value)? weakest = PulseCatalog.Weakest(indicator.Parts, snapshot);
+                    (PulseCatalog.Part Part, float Value)? weakest = PulseCatalog.Weakest(indicator.Parts, snapshot, World._ != null ? World._.population : (int?)null);
                     indicators.Add(new PulseIndicator
                     {
                         Variable = indicator.Variable,

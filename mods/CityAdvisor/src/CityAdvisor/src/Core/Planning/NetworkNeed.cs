@@ -27,5 +27,21 @@ namespace CityAdvisor.src.Core.Planning
             float needed = (consumption * Thresholds.NetworkBuildMargin) - capacity;
             return needed > 0f ? needed : (float?)null;
         }
+
+        /// <summary>
+        /// 1.3.2 F3: the same need in percent of the capacity, as the game's own numbers show it (the inspector shows the
+        /// capacity as a share of the use, not in the mod's units). Rounded up. Null with no need or no capacity.
+        /// </summary>
+        public static int? NeededPercent(float consumption, float capacity)
+        {
+            float? needed = Needed(consumption, capacity);
+            if (!needed.HasValue || capacity <= 0f)
+            {
+                return null;
+            }
+
+            // The small margin keeps an exact whole percent from rounding up one more point by float error.
+            return (int)Math.Ceiling(needed.Value / capacity * 100d - 1e-6);
+        }
     }
 }

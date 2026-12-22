@@ -2,7 +2,87 @@
 
 A read-only advisor for Citystate Metropolis. It shows public services, explains problems, and proposes where to build next. It never changes the city.
 
-**Version:** 1.3.0 · **Languages:** 14 · **Tests:** 1137 (+18 local contract tests) · **License:** MIT
+**Version:** 1.7.0 · **Languages:** 14 · **Tests:** 1881 (+27 local contract tests) · **License:** MIT
+
+## Changes in 1.7.0
+
+- **Why a business stops growing.** Click a shop, an office or an industry: a list shows the floors, land value and demand it needs, with the first missing step and what to do. The card also shows its productivity, the main brake and the points it costs.
+- **Check before you widen.** The bus lane card marks the public services and the homes or businesses in the way of a wider street. An orange ring marks each service on the map.
+- **Fixes.** Your history, the bus advice cards, the map markers, the lot card and the panel place now behave as designed.
+- **Tutorials.** Welcome tour: under 30 s, now with "home, business or empty lot". What's new: two 1.7.0 cards; a player from 1.5.0 or older also sees "Did it work?", within 15 s.
+
+## Changes in 1.6.0
+
+- **Bus lane advice.** A bus lane on the next street does not fix a left turn. The game lets only the left lanes turn there. The card gives the real cause and the steps: change the lane links, then check the line.
+- **Old traffic card on a bus lane.** The card names the lane that slows the bus.
+- **"Reading the city…".** The panel says this after a load, until the scan ends.
+- **New buttons.** "View the junction" and "View streets (N)" show the place on the map.
+- **Compatibility shield (M2).** The panel names the other mod that changes a game rule. It warns when two mods use the same key. Buildings from other mods have their own list.
+- **Measured result (M3).** After you follow advice, the panel shows the number before and after.
+- **Why nothing is built (M4).** Click an empty lot or a home: a card beside the game's info panel lists what is missing. "View where" shows the place.
+- **Service staff.** The staff line of the panel says "Service staff": it counts the service buildings in view, not the businesses.
+- **Fixes.** The history, the lists of map layers and the icon place are now saved. In 1.5.0 they were not.
+- **Tutorials (release rule).** Welcome tour: 29.5 s (limit 30 s), with a new line about the click on a home or an empty lot. What's new has two 1.6.0 cards: about 10 s from 1.5.0 and about 13.5 s from any older version (three cards, limit 15 s).
+
+## Changes in 1.5.0
+
+- **Slow lines.** The card of a slow bus line names the streets that slow it and marks them on the map.
+- **Bus lanes.** The mod says where a bus lane helps, and when a line cannot use its bus lane.
+- **Middle class plan.** The star plan shows where the city is heading, with the steps and their cost.
+- **Tax plan.** The plan cuts the taxes that nobody pays first.
+- **Map.** Labels no longer cover each other. A click on a line shows the whole line.
+
+## Changes in 1.4.2
+
+- **Who can take the bus.** Riders need a stop near home and a stop near work: the bus advice checks both.
+- **Counts that match.** Each service tile counts the cards in its list.
+
+## Changes in 1.4.1
+
+From a bus playtest in "Test Advisor" (14,353 residents, one depot and one line for 12 game months).
+
+- **Lines are proposed sooner (B1).** A new line needs jobs at least 400 m away, not 800 m. In the game about half the people drive at 800 m (walk chance = (3 - distance / drive time) / 2, with 2 to 8 minutes of parking).
+- **New lines get time (B2).** The "no riders" card waits 6 game months. People choose the bus only when they move in or change jobs, so a new line fills slowly.
+- **Stop gaps count only people with no stop (B3).** People that a stop of any line already serves are not counted.
+- **One bus shortage card (B4).** With the depots card and only one short line, the line card is not repeated.
+- **Depot first (B5).** With no bus depot, the coverage card starts with "build a bus depot first".
+- **Text.** The housing card title "Main brake" is now "Main blocker" (player report), and "obstacle" in 7 languages that read it as a car brake.
+- **Tutorials (release rule).** Welcome tour unchanged (about 29 s). What's new has one 1.4.1 card: about 4 s from 1.4.0 and about 14.75 s from any older version (three cards, limit 15 s).
+
+## Changes in 1.4.0
+
+From a third playtest toward star 3 (11,000 to 14,700 residents).
+
+- **Floating icon stays put.** The icon is anchored to the nearest edge with a fixed distance, so it keeps its place when the resolution changes. The default place is the same (right edge). Old saved positions convert once.
+- **Jobs first.** With unemployment of 8 % or more and businesses that want room, the residents plan asks for offices, shops or industry first, not more homes.
+- **New buildings.** A building younger than 3 months with missing workers gets a Watch card ("it hires its workers in its first 3 months"), not a critical one.
+- **Spare cash and the tax goal in one model.** With debt, the card says how many points of residential tax the monthly gain pays. Without debt and with the tax goal open, the card lowers the tax before it proposes the fund.
+- **After a load.** The mod waits until the game updates every lot (11 passes): the Nature tile shows "…" and the star plan says the maps are still updating.
+- **Clearer texts.** The tax plan text no longer says "1 point per month"; the monthly balance help says it is the same figure as the game's bar; the site pin says "near the pin (on a free spot)"; trees are free and decoration areas have an upkeep.
+- **Tutorials (release rule).** The welcome tour is unchanged (about 29 s, limit 30 s). What's new has two 1.4.0 cards: about 9 s from 1.3.2 and about 14 s from any older version (three cards, limit 15 s).
+
+## Changes in 1.3.2
+
+From a full playtest of a new city up to star 2 (11,000 residents).
+
+- **One card per full building.** A full building gets one card with the best fix. When EXPAND is cheaper per place, the card of the building stays, with places, price, monthly cost and the View and Go buttons. When a new building is better, the card with the build plan stays.
+- **Real cost of EXPAND.** Services and networks (water, power) give the extra places and the extra monthly cost of the game. Measured in game: water +₼896 said, +₼895 real; schools, hospital and police within 2-9 % (the game pays extra workers for a short time after an expansion).
+- **Warnings before the problem.** Services warn when a building is nearly full, with the months left. After an expansion the forecast uses the new places at once.
+- **One card per school type.** Elementary, high school and university are told apart. The university waits until about 15,000 residents.
+- **Unemployment.** The watch card shows one rate, the one the game shows, from 10 % (before the game's alert at 12 %).
+- **Energy.** A plant at its top level is not told to expand: the card says to build another plant.
+- **Clearer texts and fixes.** 26 fixes in all (F1-F11 from the first playtest, N1-N15 from the second), each with a test.
+- **Tutorials (release rule).** The welcome tour is unchanged (about 29 s, limit 30 s). What's new has one 1.3.2 card: about 6 s from 1.3.1 and at most about 15 s from any older version (three cards).
+
+## Changes in 1.3.1
+
+- **Home wealth card.** Open a home to see its wealth, how many points it needs to move up a class, and which row holds it back most: jobs, health, housing, taxes or commute. Each row says what to do.
+- **Class outlook.** The City tab shows where the demand of each class is going, what the wealth of its residents supports, and about when homes can move down a class or be abandoned.
+- **Homes at risk.** A card warns before the game abandons homes or moves them down a class, with the exact cause: flood, no road, no route to jobs, land value too low or low demand.
+- **Calmer panel.** Neutral category cards with a thin colour strip, two button styles, visible borders, and bigger small text.
+- **Theme button.** The moon or sun button next to the gear switches between Light and Dark.
+- **Safe after game updates.** If the game changes its wealth formula, the breakdown stays hidden until a new version of the mod.
+- **Tutorials (release rule).** The welcome tour reads in about 29 s (limit 30 s). The What's new window reads in about 11 s from 1.3.0 (two cards) and about 15 s from any older version (three cards; limit 15 s).
 
 ## Changes in 1.3.0
 
@@ -16,7 +96,7 @@ A read-only advisor for Citystate Metropolis. It shows public services, explains
 - **Clearer texts.** Help texts of money, quality of life and productivity give the game's real numbers. EXPAND advice for a building that is nearly full says that it cannot be undone. Replacing a building: build the new one first.
 - **Detail box.** A selected problem card gets a taller box when the window has room; the solution always has priority and nothing is drawn under the buttons.
 - **Tutorials (release rule).** The welcome tour has 5 steps and reads in about 28 s (limit 30 s). The What's new window has two 1.3.0 cards and reads in about 14 s (limit 15 s) for any version a player comes from; older cards went out. A unit test checks both limits.
-- Details: [`docs/DESIGN-v1.3.0.md`](../../docs/DESIGN-v1.3.0.md).
+-
 
 ## Changes in 1.2.1
 
@@ -35,9 +115,9 @@ A read-only advisor for Citystate Metropolis. It shows public services, explains
 - **Why a building was abandoned.** One cause and one fix for each state (power, water, road access, transport, low demand, low land value, flood). A building under construction or expanding is never "Abandoned".
 - **Safer saved history.** `history.json` ignores damaged values (not a number, negative, or too long), tells one lot from another by index and position, and now also saves the utility network history, so the "critical soon" forecast works at once after loading. Old files still load.
 - **Settings save once.** `settings.json` is written 0.5 s after the last change (and on city unload, game save and quit). An old settings file (schema below 2) is reset with a warning in the log.
-- **Clearer Spanish.** One glossary for the Spanish texts (`docs/GLOSARIO.md`), checked by a test; fix lines that gave no action now say what to do.
+- **Clearer Spanish.** One glossary for the Spanish texts, checked by a test; fix lines that gave no action now say what to do.
 - **Tests and CI.** GitHub Actions runs the unit tests on every push and pull request to `main` and `release/**`. A local contract test checks the game's fields, enums and indices against the installed game.
-- Details: [`docs/DESIGN-v1.2.1.md`](../../docs/DESIGN-v1.2.1.md).
+-
 
 ## Features
 
@@ -65,7 +145,7 @@ A read-only advisor for Citystate Metropolis. It shows public services, explains
 | Game alerts | The game's alerts have real cards at the game's level: unemployment (jobs needed, sectors that ask for land, or the tax cut that gives jobs), businesses without workers, low land value (weakest part and fix), parking, no access or route, flood. The homes are marked on the map |
 | Plan | Proposed site for a new building, with cost and cash flow. The site ring closes with another selection, filter, tab, map icon or F6 off. It stays while a game build tool is open |
 | Options | Gear of the panel: language, ring strength, text size (- / + / reset), map layers, icon place, reset all |
-| Welcome tour | Shown once at the first city: 8 short steps, Next / Back / Skip. Open it again from the gear |
+| Welcome tour | Shown once at the first city: 5 short steps, Next / Back / Skip. Open it again from the gear |
 | Languages | Follows the game language. English and Spanish are hand-written; others are automatic and say so on their language button in the options |
 
 ## Controls

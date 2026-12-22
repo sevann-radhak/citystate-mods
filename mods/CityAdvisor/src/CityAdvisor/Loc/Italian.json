@@ -93,8 +93,48 @@
       "text": "Mostra sulla mappa solo queste case: rosso critico, arancione avviso, giallo da tenere d'occhio. Clicca di nuovo, premi {0} o la X della barra della mappa per vedere tutto."
     },
     {
+      "key": "cityadvisor.action.showBuildings",
+      "text": "Edifici ({0})"
+    },
+    {
+      "key": "cityadvisor.action.goBuilding",
+      "text": "Vai all'edificio"
+    },
+    {
+      "key": "cityadvisor.action.showPlacesTooltip",
+      "text": "Mostra sulla mappa solo questi luoghi: rosso critico, arancione avviso, giallo da osservare. Premi di nuovo, {0} o la X della barra della mappa per vedere tutto."
+    },
+    {
       "key": "cityadvisor.map.affectedHome",
       "text": "Casa colpita"
+    },
+    {
+      "key": "cityadvisor.map.affectedBuilding",
+      "text": "Edificio colpito"
+    },
+    {
+      "key": "cityadvisor.map.affectedShop",
+      "text": "Negozio colpito"
+    },
+    {
+      "key": "cityadvisor.map.affectedOffice",
+      "text": "Ufficio colpito"
+    },
+    {
+      "key": "cityadvisor.map.affectedIndustry",
+      "text": "Industria colpita"
+    },
+    {
+      "key": "cityadvisor.map.affectedStreet",
+      "text": "Strada colpita"
+    },
+    {
+      "key": "cityadvisor.map.affectedStop",
+      "text": "Fermata colpita"
+    },
+    {
+      "key": "cityadvisor.map.affectedJunction",
+      "text": "Incrocio colpito"
     },
     {
       "key": "cityadvisor.card.none",
@@ -377,6 +417,14 @@
       "text": "Aumenta il budget dell'edificio nel suo ispettore."
     },
     {
+      "key": "cityadvisor.fix.lowBuildingBudgetCost",
+      "text": "Aumenta il budget dell'edificio dal {0}% al 100% nel suo ispettore: circa {1}/mese in più. La qualità del servizio sale nella stessa proporzione."
+    },
+    {
+      "key": "cityadvisor.fix.lowBuildingBudgetGroup",
+      "text": "Aumenta il budget al 100% nell'ispettore di ogni edificio ({0}): circa {1}/mese in più in totale. La qualità del servizio sale nella stessa proporzione."
+    },
+    {
       "key": "cityadvisor.cause.lowBuildingBudget",
       "text": "Budget dell'edificio {0}% (finanziamento della città {1}%). Costo e qualità del servizio calano con esso."
     },
@@ -510,7 +558,7 @@
     },
     {
       "key": "cityadvisor.rings.toggle",
-      "text": "Cerchi da 400 m"
+      "text": "Cerchi 400 m"
     },
     {
       "key": "cityadvisor.rings.tooltip",
@@ -553,12 +601,20 @@
       "text": "{0}%/mese · piena tra circa {1} mesi"
     },
     {
+      "key": "cityadvisor.trend.rising.one",
+      "text": "{0}%/mese · piena tra circa {1} mese"
+    },
+    {
       "key": "cityadvisor.trend.risingNow",
       "text": "{0}%/mese · piena ora"
     },
     {
       "key": "cityadvisor.insight.expensive",
       "text": "Costoso per l'uso: valuta di ridurre il budget o chiuderlo."
+    },
+    {
+      "key": "cityadvisor.insight.expensiveSave",
+      "text": "Costoso per l'uso: 10 punti di budget in meno fanno risparmiare {0}/mese; chiuderlo fa risparmiare {1}/mese."
     },
     {
       "key": "cityadvisor.cost.label",
@@ -571,6 +627,10 @@
     {
       "key": "cityadvisor.card.fullIn",
       "text": "il primo pieno in circa {0} mesi"
+    },
+    {
+      "key": "cityadvisor.card.fullIn.one",
+      "text": "il primo pieno in circa {0} mese"
     },
     {
       "key": "cityadvisor.panel.monthlyCost",
@@ -633,6 +693,10 @@
       "text": "Pieno in circa {0} mesi a questo ritmo."
     },
     {
+      "key": "cityadvisor.cause.fillingSoon.one",
+      "text": "Pieno in circa {0} mese a questo ritmo."
+    },
+    {
       "key": "cityadvisor.fix.fillingSoon",
       "text": "Pianifica subito un ampliamento: usa AMPLIA nell'ispettore prima che sia pieno."
     },
@@ -667,6 +731,34 @@
     {
       "key": "cityadvisor.config.tooltip",
       "text": "Opzioni"
+    },
+    {
+      "key": "cityadvisor.config.ruleMods",
+      "text": "Mod che cambiano regole usate da City Advisor: {0}."
+    },
+    {
+      "key": "cityadvisor.config.ruleMods.tooltip",
+      "text": "I loro consigli e numeri possono differire da quelli del gioco. City Advisor controlla le proprie formule e nasconde ciò che non corrisponde."
+    },
+    {
+      "key": "cityadvisor.config.keys",
+      "text": "Pannello: {0}. Mappa: {1}. Cambiali in Impostazioni > Comandi."
+    },
+    {
+      "key": "cityadvisor.config.keyClash",
+      "text": "{0} è usato anche da {1}. Una pressione fa entrambe le cose. Cambiane una in Impostazioni > Comandi."
+    },
+    {
+      "key": "cityadvisor.otherMods.title",
+      "text": "Edifici di altri mod ({0})"
+    },
+    {
+      "key": "cityadvisor.otherMods.note",
+      "text": "City Advisor non conosce le loro regole, quindi non dà consigli su di essi."
+    },
+    {
+      "key": "cityadvisor.otherMods.row",
+      "text": "{0} · Lavoratori: {1} · Costo: {2} al mese"
     },
     {
       "key": "cityadvisor.rings.strength",
@@ -710,7 +802,7 @@
     },
     {
       "key": "cityadvisor.plan.title",
-      "text": "Proposta: {0} nel punto"
+      "text": "Proposta: {0} vicino al punto (in uno spazio libero)"
     },
     {
       "key": "cityadvisor.plan.why",
@@ -789,6 +881,10 @@
       "text": "Riduci il suo budget, o per ora non costruirne altri: {0}."
     },
     {
+      "key": "cityadvisor.advice.oversupply.fixSave",
+      "text": "Riduci il suo budget di 10 punti: fa risparmiare circa {4}/mese e la qualità del servizio scende nella stessa proporzione. Per ora non costruirne altri: {0}."
+    },
+    {
       "key": "cityadvisor.advice.notNeeded.title",
       "text": "{0}: non serve ancora"
     },
@@ -858,7 +954,7 @@
     },
     {
       "key": "cityadvisor.panel.staff",
-      "text": "Lavoratori: {0} · Posti: {1}"
+      "text": "Personale dei servizi: {0} · Posti: {1}"
     },
     {
       "key": "cityadvisor.detail.workersVacant",
@@ -866,7 +962,7 @@
     },
     {
       "key": "cityadvisor.panel.staffTooltip",
-      "text": "<b>Lavoratori e posti</b>\n<b>Mancanti:</b> posti vuoti. L'edificio serve meno persone. Costruisci abitazioni vicino.\n<b>In più:</b> è normale. I lavoratori arrivano per famiglie, e a volte ne entra uno di troppo. Servono più persone, ma vengono anche pagati.\nI lavoratori in più di un edificio non coprono i posti di un altro.\nPer energia, acqua e rifiuti, i lavoratori in più non cambiano nulla."
+      "text": "<b>Lavoratori e posti</b>\nSolo gli edifici di servizio di questa vista. Aziende e disoccupazione non contano qui.\n<b>Mancanti:</b> posti vuoti. L'edificio serve meno persone. Costruisci abitazioni vicino.\n<b>In più:</b> è normale. I lavoratori arrivano per famiglie, e a volte ne entra uno di troppo. Servono più persone, ma vengono anche pagati.\nI lavoratori in più di un edificio non coprono i posti di un altro.\nPer energia, acqua e rifiuti, i lavoratori in più non cambiano nulla."
     },
     {
       "key": "cityadvisor.card.fullNow",
@@ -894,7 +990,7 @@
     },
     {
       "key": "cityadvisor.card.buses",
-      "text": "{0} bus su {1} in servizio"
+      "text": "Bus: {0} su {1}"
     },
     {
       "key": "cityadvisor.panel.buses",
@@ -1014,7 +1110,7 @@
     },
     {
       "key": "cityadvisor.layer.lowNature",
-      "text": "Case con poca natura"
+      "text": "Poca natura"
     },
     {
       "key": "cityadvisor.status.depotFull",
@@ -1050,11 +1146,23 @@
     },
     {
       "key": "cityadvisor.transit.noRiders.cause",
-      "text": "Nessuno usa la linea {0} ({1} fermate)."
+      "text": "Nessuno ha usato la linea {0} ({1} fermate) in {2} mesi."
     },
     {
       "key": "cityadvisor.transit.noRiders.fix",
-      "text": "Sposta le fermate vicino a case e lavori, o elimina la linea."
+      "text": "Gli abitanti scelgono il bus solo quando traslocano o cambiano lavoro, quindi una linea nuova si riempie piano. Se resta vuota, sposta le fermate vicino a case e lavori, o elimina la linea."
+    },
+    {
+      "key": "cityadvisor.transit.noRiders.readyCause",
+      "text": "Nessuno ha usato la linea {0} ({1} fermate) in {2} mesi. {3} lavoratori vivono vicino a una sua fermata e lavorano vicino a un'altra."
+    },
+    {
+      "key": "cityadvisor.transit.noRiders.noneCause",
+      "text": "Nessun lavoratore vive vicino a una fermata della linea {0} e lavora vicino a un'altra, quindi nessuno può usarla."
+    },
+    {
+      "key": "cityadvisor.transit.noRiders.noneFix",
+      "text": "Chi prende il bus ha bisogno di una fermata entro 400 m da casa e di un'altra entro 400 m dal lavoro, sulla stessa linea. Metti fermate vicino alle case e vicino ai lavori delle stesse persone, o porta la linea fino alla loro zona di lavoro."
     },
     {
       "key": "cityadvisor.busadvice.jam.title",
@@ -1097,6 +1205,10 @@
       "text": "Un passeggero ha bisogno di una fermata a casa e di una al lavoro."
     },
     {
+      "key": "cityadvisor.busadvice.depotFirst",
+      "text": "Costruisci prima un deposito di autobus: senza deposito non circola nessun autobus."
+    },
+    {
       "key": "cityadvisor.busadvice.slow.title",
       "text": "La linea {0} è lenta"
     },
@@ -1110,7 +1222,143 @@
     },
     {
       "key": "cityadvisor.busadvice.slow.fix",
-      "text": "Sposta la linea su strade libere o con corsia bus. Una linea più veloce significa meno attesa."
+      "text": "Metti corsie bus sulle strade del corridoio, oppure sposta la linea su strade con traffico libero."
+    },
+    {
+      "key": "cityadvisor.busadvice.corridor.title",
+      "text": "Corridoio corsie bus (strade: {0})"
+    },
+    {
+      "key": "cityadvisor.busadvice.corridor.cause",
+      "text": "Corsie bus su queste {0} strade ({1} m, {2} condivise da più linee) porterebbero ogni linea a:\n{3}"
+    },
+    {
+      "key": "cityadvisor.busadvice.corridor.item",
+      "text": "Linea {0}: da {1}% a {2}%"
+    },
+    {
+      "key": "cityadvisor.busadvice.widen.services",
+      "text": "Servizi pubblici demoliti per allargare le vie: {0}."
+    },
+    {
+      "key": "cityadvisor.busadvice.widen.more",
+      "text": "{0} e altri {1}"
+    },
+    {
+      "key": "cityadvisor.busadvice.widen.others",
+      "text": "Abitazioni o attività demolite per allargare le vie: {0}."
+    },
+    {
+      "key": "cityadvisor.busadvice.widen.none",
+      "text": "Nessun edificio ostacola l'allargamento delle vie."
+    },
+    {
+      "key": "cityadvisor.busadvice.widen.sameWidth",
+      "text": "Queste vie non si allargano: nessun edificio è d'ostacolo."
+    },
+    {
+      "key": "cityadvisor.busadvice.widen.unknown",
+      "text": "Vie che non è stato possibile verificare: {0}."
+    },
+    {
+      "key": "cityadvisor.busadvice.widen.tip",
+      "text": "Sposta prima il servizio, o inizia con un'altra via."
+    },
+    {
+      "key": "cityadvisor.busadvice.corridor.note",
+      "text": "Su una corsia bus i bus non restano mai nel traffico. Una strada con corsia bus è più larga: gli edifici accanto potrebbero dover essere abbattuti."
+    },
+    {
+      "key": "cityadvisor.busadvice.corridor.noteShort",
+      "text": "Su una corsia bus i bus non restano mai nel traffico."
+    },
+    {
+      "key": "cityadvisor.busadvice.corridor.fix",
+      "text": "Ricostruisci queste strade con una corsia bus (Mostra le strade). Inizia dalle strade che più linee condividono."
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.title",
+      "text": "La linea {0} non può usare la corsia bus"
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.causeExit",
+      "text": "Su {1} m con corsia bus, la linea {0} va sulle corsie delle auto e perde {2} s per corsa.\nAll'incrocio segnato, la corsia bus non si collega alla strada successiva della linea."
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.causeEntry",
+      "text": "Su {1} m con corsia bus, la linea {0} va sulle corsie delle auto e perde {2} s per corsa.\nAll'incrocio segnato, la linea non può entrare nella corsia bus."
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.causeOldRoute",
+      "text": "La corsia bus è collegata, ma la linea {0} segue ancora il suo percorso vecchio. Perde {2} s per corsa."
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.fixExit",
+      "text": "1. Apri \"{3}\" e clicca sull'incrocio segnato.\n2. Clicca sulla corsia bus, poi su una corsia della strada arancione.\n3. Sposta un po' una fermata della linea {0}. Il gioco ricalcola il percorso, gratis."
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.fixEntry",
+      "text": "1. Apri \"{3}\" e clicca sull'incrocio segnato.\n2. Clicca sulla corsia da cui arriva il bus, poi sulla corsia bus.\n3. Sposta un po' una fermata della linea {0}. Il gioco ricalcola il percorso, gratis."
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.fixOldRoute",
+      "text": "Sposta un po' una fermata della linea {0}. Il gioco ricalcola il percorso, gratis."
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.note",
+      "text": "Se in seguito cambi una di queste strade, il gioco cancella il collegamento."
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.more",
+      "text": "Altri incroci con questo problema: {4}."
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.done",
+      "text": "Fatto: la linea {0} ora usa la corsia bus."
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.leftTurn",
+      "text": "La linea {0} gira a sinistra dopo questa strada. Il gioco non collega la corsia bus a quella svolta.\nCostruisci prima la corsia bus. Poi collega le corsie con \"{3}\"."
+    },
+    {
+      "key": "cityadvisor.busadvice.frozen.title",
+      "text": "Linea {0}: traffico vecchio su una corsia bus"
+    },
+    {
+      "key": "cityadvisor.busadvice.frozen.cause",
+      "text": "La linea {0} usa già la corsia bus delle vie segnate.\nIl gioco conta ancora il traffico di prima della modifica: {1} s per corsa."
+    },
+    {
+      "key": "cityadvisor.busadvice.frozen.note",
+      "text": "Il gioco mostra il {3}%. Senza il traffico vecchio: {2}%."
+    },
+    {
+      "key": "cityadvisor.busadvice.frozen.fix",
+      "text": "Salva la città e caricala di nuovo. Il gioco misura di nuovo il traffico di tutte le strade."
+    },
+    {
+      "key": "cityadvisor.busadvice.slow.lossNoteNoLane",
+      "text": "La via senza corsia bus che rallenta di più ({3} m, {4} corsie auto) prende il {5}% del tempo della linea.\nLe vie segnate insieme: {6}%. Corsia bus ora: {7} di {8} m."
+    },
+    {
+      "key": "cityadvisor.busadvice.slow.fixHasLane",
+      "text": "Le vie segnate hanno già una corsia bus. Porta la linea su vie con traffico libero."
+    },
+    {
+      "key": "cityadvisor.busadvice.detour.title",
+      "text": "Linea {0}: una deviazione tra la fermata {1} e la fermata {2}"
+    },
+    {
+      "key": "cityadvisor.busadvice.detour.cause",
+      "text": "Aggiungi una fermata nella strada di {3} m segnata in verde: la linea prenderebbe questa via e risparmierebbe circa {4} s a corsa ({5}% di questo tratto). Il tratto congestionato è segnato in rosso."
+    },
+    {
+      "key": "cityadvisor.busadvice.detour.note",
+      "text": "L'autobus del gioco prende la strada più corta tra due fermate, non la più veloce. Una nuova fermata cambia questa scelta; il risparmio è una stima con il traffico attuale."
+    },
+    {
+      "key": "cityadvisor.busadvice.detour.fix",
+      "text": "Aggiungi una fermata sulla strada verde, o sposta lì una fermata di questa linea (Mostra la deviazione). Ricontrolla la linea dopo alcuni giorni."
     },
     {
       "key": "cityadvisor.busadvice.coverage.title",
@@ -1158,7 +1406,7 @@
     },
     {
       "key": "cityadvisor.busadvice.far.cause",
-      "text": "{1} tratti superano {2} m. Vicino al peggiore: {3} residenti e {4} lavori. Il gioco cerca una fermata entro {5} m, quindi non possono viaggiare."
+      "text": "{1} tratti superano {2} m. Vicino al tratto peggiore, {3} residenti e {4} posti di lavoro non hanno una fermata entro {5} m, quindi non possono viaggiare."
     },
     {
       "key": "cityadvisor.busadvice.far.fix",
@@ -1215,6 +1463,14 @@
     {
       "key": "cityadvisor.problems.watch",
       "text": "Da tenere d'occhio"
+    },
+    {
+      "key": "cityadvisor.problems.reading",
+      "text": "Lettura della città. Il gioco calcola i suoi dati quando non è in pausa."
+    },
+    {
+      "key": "cityadvisor.problems.traffic",
+      "text": "Il gioco sta ancora misurando il traffico. I consigli per le linee bus arrivano più tardi. In pausa, il gioco non misura il traffico."
     },
     {
       "key": "cityadvisor.card.homesAtRisk",
@@ -1295,6 +1551,14 @@
     {
       "key": "cityadvisor.health.fix.weakHospital",
       "text": "Migliora l'ospedale: personale, budget o più posti. Un ospedale pieno cura meno."
+    },
+    {
+      "key": "cityadvisor.health.fix.weakHospitalFund",
+      "text": "Porta al 100% il finanziamento e il budget degli ospedali: circa {5}/mese in più e fino a +{6} punti salute per queste case. Se un ospedale è pieno, aggiungi personale o posti."
+    },
+    {
+      "key": "cityadvisor.health.fix.weakHospitalFund.one",
+      "text": "Porta al 100% il finanziamento e il budget degli ospedali: circa {5}/mese in più e fino a +{6} punto salute per queste case. Se un ospedale è pieno, aggiungi personale o posti."
     },
     {
       "key": "cityadvisor.health.fix.longTrip",
@@ -1434,11 +1698,11 @@
     },
     {
       "key": "cityadvisor.layer.fleetParked",
-      "text": "Parcheggiati"
+      "text": "Fermi"
     },
     {
       "key": "cityadvisor.layer.fleetAllView",
-      "text": "Vista totale"
+      "text": "Totale"
     },
     {
       "key": "cityadvisor.fleet.bus",
@@ -1546,7 +1810,7 @@
     },
     {
       "key": "cityadvisor.advice.note.networkNeed",
-      "text": "Costruisci circa {0} di capacità in più: il 15% oltre quanto usa ora la città."
+      "text": "La rete ha bisogno di circa il {0}% di capacità in più: il 15% in più di quanto la città consuma ora."
     },
     {
       "key": "cityadvisor.advice.networksFirst.title",
@@ -1686,7 +1950,7 @@
     },
     {
       "key": "cityadvisor.panel.icons",
-      "text": "Mostra/Nascondi ({0})"
+      "text": "Icone ({0})"
     },
     {
       "key": "cityadvisor.panel.iconsTooltip",
@@ -1738,7 +2002,7 @@
     },
     {
       "key": "cityadvisor.welcome.s1.body",
-      "text": "Legge la tua città e ti dice cosa sistemare prima: la causa, la soluzione e il costo. Non cambia mai la tua città."
+      "text": "Ti dice cosa sistemare prima: la causa, la soluzione e il costo. Non cambia mai la tua città."
     },
     {
       "key": "cityadvisor.welcome.s2.title",
@@ -1762,7 +2026,7 @@
     },
     {
       "key": "cityadvisor.welcome.s5.body",
-      "text": "Premi {0} per i segnalini sulla mappa. L'ingranaggio apre le opzioni e questo tour."
+      "text": "Clicca su una casa, un'attività o un lotto vuoto: vedi cosa serve. Premi {0} per i marcatori. L'ingranaggio apre le opzioni e questo tour."
     },
     {
       "key": "cityadvisor.config.showTour",
@@ -2045,6 +2309,26 @@
       "text": "Alza le tasse o riduci i costi finché la cassa non è positiva. Poi riapri gli edifici chiusi."
     },
     {
+      "key": "cityadvisor.finance.bankrupt.fixTax",
+      "text": "Alza tutte le tasse (punti: {1}): il bilancio passa a circa {2}/mese e la cassa è positiva in circa {3} mesi. Poi riapri gli edifici chiusi."
+    },
+    {
+      "key": "cityadvisor.finance.bankrupt.fixTax.one",
+      "text": "Alza tutte le tasse (punti: {1}): il bilancio passa a circa {2}/mese e la cassa è positiva in circa {3} mese. Poi riapri gli edifici chiusi."
+    },
+    {
+      "key": "cityadvisor.finance.bankrupt.fixTaxPart",
+      "text": "Alza tutte le tasse (punti: {1}): circa +{2}/mese. Riduci anche i costi di {3}/mese, per avere la cassa positiva in {4} mesi. Poi riapri gli edifici chiusi."
+    },
+    {
+      "key": "cityadvisor.finance.bankrupt.fixWait",
+      "text": "Mantieni questo bilancio ({1}/mese) e non spendere: la cassa è positiva in circa {2} mesi. Poi riapri gli edifici chiusi."
+    },
+    {
+      "key": "cityadvisor.finance.bankrupt.fixWait.one",
+      "text": "Mantieni questo bilancio ({1}/mese) e non spendere: la cassa è positiva in circa {2} mese. Poi riapri gli edifici chiusi."
+    },
+    {
       "key": "cityadvisor.finance.negative.title",
       "text": "La città perde {0} al mese"
     },
@@ -2071,6 +2355,14 @@
     {
       "key": "cityadvisor.finance.debt.fix",
       "text": "Ripaga il debito quando il bilancio mensile è positivo. Più debito significa più inflazione."
+    },
+    {
+      "key": "cityadvisor.finance.debt.fixRate",
+      "text": "Nella finestra Bilancio, alza il pagamento del debito dal {3}% al {4}%: costa circa {5}/mese in più. Il debito scende sotto la metà del suo limite in circa {6} mesi."
+    },
+    {
+      "key": "cityadvisor.finance.debt.fixRate.one",
+      "text": "Nella finestra Bilancio, alza il pagamento del debito dal {3}% al {4}%: costa circa {5}/mese in più. Il debito scende sotto la metà del suo limite in circa {6} mese."
     },
     {
       "key": "cityadvisor.plan.price",
@@ -2169,6 +2461,10 @@
       "text": "I soldi finiscono tra circa {0} mesi. Agisci ora: apri il (?) per vedere cosa fare."
     },
     {
+      "key": "cityadvisor.city.verdict.urgent.zero",
+      "text": "I soldi finiscono tra meno di 1 mese. Agisci ora: apri il (?) per vedere cosa fare."
+    },
+    {
       "key": "cityadvisor.city.verdict.urgent.one",
       "text": "I soldi finiscono tra circa {0} mese. Agisci ora: apri il (?) per vedere cosa fare."
     },
@@ -2210,7 +2506,7 @@
     },
     {
       "key": "cityadvisor.help.city.flow",
-      "text": "<b>Saldo mensile</b>\nEntrate meno uscite di un mese. Negativo a lungo significa più debito."
+      "text": "<b>Saldo mensile</b>\nLa stessa cifra della barra del gioco (tra parentesi): entrate meno uscite di un mese intero (tasse meno servizi, debito e inflazione). Il gioco la aggiorna ogni mese e quando cambi il bilancio. I lavori si pagano con la cassa, non con questo saldo. Negativo a lungo significa più debito."
     },
     {
       "key": "cityadvisor.help.city.tax",
@@ -2350,7 +2646,11 @@
     },
     {
       "key": "cityadvisor.coach.tax.points",
-      "text": "Abbassa di 1 punto al mese. Ora puoi abbassare di {0} punti senza bilancio negativo ({1}/mese per punto)."
+      "text": "Ora puoi abbassare di {0} punti senza bilancio negativo ({1}/mese per punto)."
+    },
+    {
+      "key": "cityadvisor.coach.tax.points.one",
+      "text": "Ora puoi abbassare di {0} punto senza bilancio negativo ({1}/mese per punto)."
     },
     {
       "key": "cityadvisor.coach.tax.sources",
@@ -2377,12 +2677,48 @@
       "text": "Le spese sanitarie tolgono {0} punti di ricchezza. Una salute migliore le riduce."
     },
     {
+      "key": "cityadvisor.coach.class.health.one",
+      "text": "Le spese sanitarie tolgono {0} punto di ricchezza. Una salute migliore le riduce."
+    },
+    {
       "key": "cityadvisor.coach.class.commute",
       "text": "Il {0}% dei residenti impiega più di 400 secondi di gioco per andare al lavoro ({1} punti persi). Metti lavoro e trasporti vicino a loro."
     },
     {
+      "key": "cityadvisor.coach.class.commute.one",
+      "text": "Il {0}% dei residenti impiega più di 400 secondi di gioco per andare al lavoro ({1} punto perso). Metti lavoro e trasporti vicino a loro."
+    },
+    {
       "key": "cityadvisor.coach.class.tax",
       "text": "Le tasse tolgono {0} punti di ricchezza. Il gioco conta la tassa della casa (60%) e quella del luogo di lavoro (40%). Insieme superano il 18%."
+    },
+    {
+      "key": "cityadvisor.coach.class.tax.one",
+      "text": "Le tasse tolgono {0} punto di ricchezza. Il gioco conta la tassa della casa (60%) e quella del luogo di lavoro (40%). Insieme superano il 18%."
+    },
+    {
+      "key": "cityadvisor.coach.class.housing",
+      "text": "L'abitazione toglie {0} punti di ricchezza. Causa principale: {1}."
+    },
+    {
+      "key": "cityadvisor.coach.class.housing.one",
+      "text": "L'abitazione toglie {0} punto di ricchezza. Causa principale: {1}."
+    },
+    {
+      "key": "cityadvisor.coach.class.housingLand",
+      "text": "terreno caro"
+    },
+    {
+      "key": "cityadvisor.coach.class.housingBuilding",
+      "text": "un edificio caro"
+    },
+    {
+      "key": "cityadvisor.coach.class.upperTax",
+      "text": "Per la classe alta: abbassa la tassa sui redditi medi. Con il 5%, basta una produttività da 83 a 96. Con lo 0%, da 77 a 88."
+    },
+    {
+      "key": "cityadvisor.coach.class.upperTaxCost",
+      "text": "Per la classe alta: abbassa la tassa sui redditi medi (ora {0}%). Con il 5%, basta una produttività da 83 a 96: costa {1}/mese ora. Con lo 0%, da 77 a 88: {2}/mese."
     },
     {
       "key": "cityadvisor.coach.edu.full",
@@ -2409,12 +2745,20 @@
       "text": "All'{1}% al mese, il debito arriva al 50% del PIL in circa {0} mesi. Vale se l'economia resta com'è e non fai nuovi prestiti."
     },
     {
+      "key": "cityadvisor.coach.debt.months.one",
+      "text": "All'{1}% al mese, il debito arriva al 50% del PIL in circa {0} mese. Vale se l'economia resta com'è e non fai nuovi prestiti."
+    },
+    {
       "key": "cityadvisor.coach.debt.rate",
-      "text": "Il tuo bilancio permette un tasso di rimborso del debito più alto."
+      "text": "Il tuo bilancio permette un pagamento del debito del {1}% (ora {0}%): circa {2}/mese in più."
     },
     {
       "key": "cityadvisor.coach.health.cause",
       "text": "{0}: {1} punti di salute persi."
+    },
+    {
+      "key": "cityadvisor.coach.health.cause.one",
+      "text": "{0}: {1} punto di salute perso."
     },
     {
       "key": "cityadvisor.coach.part",
@@ -2423,6 +2767,10 @@
     {
       "key": "cityadvisor.coach.jobs",
       "text": "Disoccupazione {0}%. Le aziende vogliono spazio per circa {1} posti di lavoro in più. Zona uffici, negozi o industria."
+    },
+    {
+      "key": "cityadvisor.coach.settling",
+      "text": "La città è appena stata caricata: il gioco sta ancora aggiornando le mappe. Il piano torna tra pochi giorni."
     },
     {
       "key": "cityadvisor.coach.pop",
@@ -2527,6 +2875,10 @@
     {
       "key": "cityadvisor.alert.jobs.fixTax",
       "text": "Le aziende non vogliono altro terreno. Abbassa la tassa di {5} (ora {6}%): ogni punto in meno dà circa {7} posti di lavoro e costa ora circa {8}/mese di tasse."
+    },
+    {
+      "key": "cityadvisor.alert.jobs.fixTaxOnly",
+      "text": "Le aziende non vogliono altro terreno. Abbassa la tassa di {5} (ora {6}%): ogni punto in meno costa ora circa {8}/mese di tasse. La regola degli investimenti è cambiata: i posti di lavoro non vengono mostrati."
     },
     {
       "key": "cityadvisor.alert.jobs.fixRoute",
@@ -2725,6 +3077,14 @@
       "text": "Togli dalla mappa"
     },
     {
+      "key": "cityadvisor.focus.reading",
+      "text": "Rilettura della linea."
+    },
+    {
+      "key": "cityadvisor.focus.gone",
+      "text": "Questo consiglio non serve più."
+    },
+    {
       "key": "cityadvisor.mode.services.badge",
       "text": "{0} problemi dei servizi pubblici"
     },
@@ -2761,12 +3121,20 @@
       "text": "La cassa e il prestito automatico durano circa {0} mesi."
     },
     {
+      "key": "cityadvisor.money.monthsAfter.zero",
+      "text": "La cassa e il prestito automatico durano meno di 1 mese."
+    },
+    {
       "key": "cityadvisor.money.monthsAfter.one",
       "text": "La cassa e il prestito automatico durano circa {0} mese."
     },
     {
       "key": "cityadvisor.money.first",
       "text": "Prima i soldi: la cassa e il prestito durano circa {0} mesi. Ciò che costa può aspettare: inizia dai passi gratuiti."
+    },
+    {
+      "key": "cityadvisor.money.first.zero",
+      "text": "Prima i soldi: la cassa e il prestito durano meno di 1 mese. Ciò che costa può aspettare: inizia dai passi gratuiti."
     },
     {
       "key": "cityadvisor.money.first.one",
@@ -2921,6 +3289,10 @@
       "text": "Con quel bilancio, la cassa e il prestito automatico durano circa {0} mesi."
     },
     {
+      "key": "cityadvisor.coach.tax.months.zero",
+      "text": "Con quel bilancio, la cassa e il prestito automatico durano meno di 1 mese."
+    },
+    {
       "key": "cityadvisor.coach.tax.months.one",
       "text": "Con quel bilancio, la cassa e il prestito automatico durano circa {0} mese."
     },
@@ -2931,6 +3303,22 @@
     {
       "key": "cityadvisor.finance.negative.fixDebt",
       "text": "Le tasse pagano i servizi. La perdita è il pagamento del debito ({2}) e i suoi interessi ({3}). Finisce quando il debito è pagato; un tasso di pagamento più basso nel budget aiuta ora."
+    },
+    {
+      "key": "cityadvisor.finance.negative.fixDebtRate",
+      "text": "Nella finestra Bilancio, abbassa il pagamento del debito dal {4}% al {5}%: il bilancio passa a circa {6}/mese. Il debito si dimezza allora in circa {7} mesi, non in {8}."
+    },
+    {
+      "key": "cityadvisor.finance.negative.fixDebtStop",
+      "text": "Nella finestra Bilancio, abbassa il pagamento del debito dal {4}% allo 0%: il bilancio passa a circa {5}/mese. Allo 0% il debito non scende e i suoi interessi ({3}/mese) restano."
+    },
+    {
+      "key": "cityadvisor.finance.negative.fixTax",
+      "text": "Alza tutte le tasse (punti: {4}): il bilancio passa a circa {5}/mese. Oppure riduci i costi di {0}/mese: guarda ogni servizio nella scheda Città. Più tasse riducono la ricchezza e i posti di lavoro."
+    },
+    {
+      "key": "cityadvisor.finance.negative.fixTaxPart",
+      "text": "Alza tutte le tasse (punti: {4}): circa +{5}/mese. Riduci anche i costi di {6}/mese: guarda ogni servizio nella scheda Città. Più tasse riducono la ricchezza e i posti di lavoro."
     },
     {
       "key": "cityadvisor.city.verdict.parts",
@@ -3102,23 +3490,35 @@
     },
     {
       "key": "cityadvisor.coach.cost.props",
-      "text": "Costo: una piccola manutenzione per oggetto (voce di bilancio Parchi)"
+      "text": "Costo: gli alberi sono gratis; le aree decorative hanno una piccola manutenzione (voce di bilancio Parchi)"
     },
     {
       "key": "cityadvisor.coach.do.cutWaste",
       "text": "Abbassa il budget degli edifici segnati Sovradimensionato (Servizi, ordina per Costo)."
     },
     {
+      "key": "cityadvisor.coach.do.cutWasteTen",
+      "text": "Abbassa di 10 punti il budget degli edifici segnati Sovradimensionato (Servizi, ordina per Costo)."
+    },
+    {
       "key": "cityadvisor.coach.effect.cutWaste",
       "text": "Ora costano {0}/mese."
     },
     {
+      "key": "cityadvisor.coach.effect.cutWasteTen",
+      "text": "Ora costano {0}/mese: così risparmi circa {1}/mese. La qualità del servizio scende nella stessa proporzione."
+    },
+    {
       "key": "cityadvisor.coach.do.debtRateDown",
-      "text": "Nella finestra Bilancio, abbassa il tasso di rimborso del debito."
+      "text": "Nella finestra Bilancio, abbassa il pagamento del debito dal {0}% al {1}%."
     },
     {
       "key": "cityadvisor.coach.effect.debtRateDown",
-      "text": "Fino a {0}/mese liberi ora. Il debito scende più lentamente."
+      "text": "Circa {0}/mese liberi ora. Il debito si dimezza in circa {1} mesi, non in {2}."
+    },
+    {
+      "key": "cityadvisor.coach.effect.debtRateStop",
+      "text": "Circa {0}/mese liberi ora. Allo 0% il debito non scende e i suoi interessi restano."
     },
     {
       "key": "cityadvisor.coach.do.taxTo",
@@ -3131,6 +3531,10 @@
     {
       "key": "cityadvisor.coach.do.taxPoints",
       "text": "Abbassa ora le tasse sulle case di {0} punti, poi di 1 punto al mese."
+    },
+    {
+      "key": "cityadvisor.coach.do.taxPoints.one",
+      "text": "Abbassa ora le tasse sulle case di {0} punto, poi di 1 punto al mese."
     },
     {
       "key": "cityadvisor.coach.effect.wealthPerPoint",
@@ -3182,11 +3586,23 @@
     },
     {
       "key": "cityadvisor.coach.do.debtRateUp",
-      "text": "Nella finestra Bilancio, alza il tasso di rimborso del debito."
+      "text": "Nella finestra Bilancio, alza il pagamento del debito dal {0}% al {1}%."
     },
     {
       "key": "cityadvisor.coach.effect.debtSooner",
-      "text": "Il debito raggiunge l'obiettivo prima."
+      "text": "Il debito raggiunge l'obiettivo in circa {0} mesi, non in {1}."
+    },
+    {
+      "key": "cityadvisor.coach.effect.debtSooner.one",
+      "text": "Il debito raggiunge l'obiettivo in circa {0} mese, non in {1}."
+    },
+    {
+      "key": "cityadvisor.coach.effect.debtSoonerZero",
+      "text": "Il debito raggiunge l'obiettivo in circa {0} mesi. Allo 0% non scende mai."
+    },
+    {
+      "key": "cityadvisor.coach.effect.debtSoonerZero.one",
+      "text": "Il debito raggiunge l'obiettivo in circa {0} mese. Allo 0% non scende mai."
     },
     {
       "key": "cityadvisor.coach.do.hospital",
@@ -3209,8 +3625,20 @@
       "text": "Fino a +{0} punti salute."
     },
     {
+      "key": "cityadvisor.coach.effect.health.one",
+      "text": "Fino a +{0} punto salute."
+    },
+    {
       "key": "cityadvisor.coach.do.shops",
       "text": "Zona negozi vicino alle case."
+    },
+    {
+      "key": "cityadvisor.coach.do.homesNearShops",
+      "text": "Crea nuove zone residenziali vicino ai negozi che hai: i negozi base sono già troppi."
+    },
+    {
+      "key": "cityadvisor.coach.do.shopsAdvanced",
+      "text": "Crea zone per negozi avanzati vicino alle case: i negozi base sono già troppi."
     },
     {
       "key": "cityadvisor.coach.do.traffic",
@@ -3239,6 +3667,18 @@
     {
       "key": "cityadvisor.coach.effect.part",
       "text": "{0} è a {1} su 100: la parte più debole."
+    },
+    {
+      "key": "cityadvisor.coach.effect.partJobs",
+      "text": "{0} è a {1} su 100: la parte più debole. Ogni punto in meno dà circa {2} posti di lavoro."
+    },
+    {
+      "key": "cityadvisor.coach.effect.partScore",
+      "text": "{0} è a {1} su 100."
+    },
+    {
+      "key": "cityadvisor.coach.effect.partScoreJobs",
+      "text": "{0} è a {1} su 100. Ogni punto in meno dà circa {2} posti di lavoro."
     },
     {
       "key": "cityadvisor.panel.andMore",
@@ -3282,7 +3722,7 @@
     },
     {
       "key": "cityadvisor.welcome.s3.body",
-      "text": "In Problemi, la scheda «Prima» risolve di più per il tuo denaro. I passi gratuiti vengono prima."
+      "text": "In Problemi, la scheda «Prima» risolve di più per il tuo denaro."
     },
     {
       "key": "cityadvisor.busadvice.coverage.causeTotal",
@@ -3346,7 +3786,7 @@
     },
     {
       "key": "cityadvisor.action.showStreets",
-      "text": "Mostra le strade ({0})"
+      "text": "Strade ({0})"
     },
     {
       "key": "cityadvisor.action.goStop",
@@ -3354,11 +3794,15 @@
     },
     {
       "key": "cityadvisor.action.showHomesStops",
-      "text": "Mostra case e fermate"
+      "text": "Case e fermate"
     },
     {
       "key": "cityadvisor.coach.jobs.none",
       "text": "Disoccupazione {0}%. Le aziende ora non vogliono più spazio. Abbassa una tassa sulle aziende, o aspetta: più residenti portano più aziende."
+    },
+    {
+      "key": "cityadvisor.coach.jobs.noneTax",
+      "text": "Disoccupazione {0}%. Le aziende ora non vogliono più spazio. Abbassa la tassa di {1} di 1 punto: circa {2} posti di lavoro in più, per {3}/mese di tasse in meno ora."
     },
     {
       "key": "cityadvisor.coach.pop.none",
@@ -3413,6 +3857,10 @@
       "text": "Tra circa {1} mesi cassa e prestito finiscono. Poi il gioco chiude tutti i servizi tranne energia, acqua e rifiuti."
     },
     {
+      "key": "cityadvisor.consequence.finance.negative.one",
+      "text": "Tra circa {1} mese cassa e prestito finiscono. Poi il gioco chiude tutti i servizi tranne energia, acqua e rifiuti."
+    },
+    {
       "key": "cityadvisor.consequence.finance.debt",
       "text": "Il debito fa salire inflazione e interessi. Al limite ({2}) il gioco non presta più: senza cassa, è bancarotta."
     },
@@ -3459,6 +3907,30 @@
     {
       "key": "cityadvisor.finance.idleDebt.fix",
       "text": "Nella finestra Bilancio, restituisci {0} di debito con \"{9}\". Il tuo bilancio mensile sale di circa {7}. Ti restano {8} in cassa: almeno 3 mesi di costi."
+    },
+    {
+      "key": "cityadvisor.finance.idleDebt.fixTax",
+      "text": "Nella finestra Bilancio, restituisci {0} di debito con \"{9}\". Il tuo bilancio mensile sale di circa {7}. Ti restano {8} in cassa: almeno 3 mesi di costi. Con questo extra puoi abbassare le tasse residenziali di altri {10} punti verso l'obiettivo della stella ({12}% o meno, {11}/mese per punto)."
+    },
+    {
+      "key": "cityadvisor.finance.idleDebt.fixTax.one",
+      "text": "Nella finestra Bilancio, restituisci {0} di debito con \"{9}\". Il tuo bilancio mensile sale di circa {7}. Ti restano {8} in cassa: almeno 3 mesi di costi. Con questo extra puoi abbassare le tasse residenziali di {10} punto in più verso l'obiettivo della stella ({12}% o meno, {11}/mese per punto)."
+    },
+    {
+      "key": "cityadvisor.finance.idleTax.title",
+      "text": "Contanti in eccesso: abbassa le tasse residenziali"
+    },
+    {
+      "key": "cityadvisor.finance.idleTax.cause",
+      "text": "Hai {0} in cassa, più di 3 mesi di costi, e guadagni {1} al mese. La tassa residenziale è al {2}%. La prossima stella chiede {3}% o meno."
+    },
+    {
+      "key": "cityadvisor.finance.idleTax.fix",
+      "text": "Nella finestra Bilancio, abbassa le tasse residenziali di {4} punti. Ogni punto costa circa {5} al mese. Il bilancio resta positivo: circa {6} al mese."
+    },
+    {
+      "key": "cityadvisor.finance.idleTax.fix.one",
+      "text": "Nella finestra Bilancio, abbassa le tasse residenziali di {4} punto. Costa circa {5} al mese. Il bilancio resta positivo: circa {6} al mese."
     },
     {
       "key": "cityadvisor.finance.idleFund.title",
@@ -3593,6 +4065,10 @@
       "text": "Non zonizzare più queste aziende. Zonizza case, o abbassa la loro tassa: con ogni punto in meno le aziende vogliono più posti di lavoro."
     },
     {
+      "key": "cityadvisor.demand.abandon.fixJobsTax",
+      "text": "Non zonizzare più queste aziende. Zonizza case, o abbassa la tassa di {0} di 1 punto: circa {1} posti di lavoro in più, per {2}/mese di tasse in meno ora."
+    },
+    {
       "key": "cityadvisor.demand.surplus.title",
       "text": "Non zonizzare più: {0}"
     },
@@ -3610,11 +4086,11 @@
     },
     {
       "key": "cityadvisor.whatsnew.v130.value.title",
-      "text": "Il miglior valore prima"
+      "text": "Prima il miglior valore"
     },
     {
       "key": "cityadvisor.whatsnew.v130.value.body",
-      "text": "Ogni problema confronta accendere, finanziare e costruire: la soluzione che risolve di più per il tuo denaro viene prima."
+      "text": "La soluzione che risolve di più per i tuoi soldi viene prima."
     },
     {
       "key": "cityadvisor.whatsnew.v130.money.title",
@@ -3623,6 +4099,118 @@
     {
       "key": "cityadvisor.whatsnew.v130.money.body",
       "text": "Consigli su debito e fondo, residenti e lavori mancanti, e cosa succede se non fai nulla."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v131.home.title",
+      "text": "Perché un'abitazione non sale"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v131.home.body",
+      "text": "Apri un'abitazione e vedi cosa frena la classe successiva."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v131.risk.title",
+      "text": "Avviso prima dello svuotamento"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v131.risk.body",
+      "text": "Le abitazioni a rischio ricevono una scheda, con la causa esatta."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v132.expand.title",
+      "text": "Ampliare o costruire"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v132.expand.body",
+      "text": "Edifici pieni: ampliare o costruire, con il vero costo mensile."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v140.plans.title",
+      "text": "Piani stella più furbi"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v140.plans.body",
+      "text": "I piani chiedono prima lavoro se manca. I contanti in eccesso abbassano le tasse."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v140.icon.title",
+      "text": "L'icona resta ferma"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v140.icon.body",
+      "text": "Il pulsante mantiene il suo angolo quando cambi risoluzione."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v141.bus.title",
+      "text": "Consigli bus migliori"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v141.bus.body",
+      "text": "Le linee arrivano prima. Quelle nuove hanno tempo per riempirsi."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v142.riders.title",
+      "text": "Chi può prendere il bus"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v142.riders.body",
+      "text": "Le linee sanno chi può salire: una fermata vicino a casa e una vicino al lavoro."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v142.counts.title",
+      "text": "Numeri che coincidono"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v142.counts.body",
+      "text": "Ogni riquadro di servizio conta le schede della sua lista."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v150.bus.title",
+      "text": "Linee lente"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v150.bus.body",
+      "text": "Vedi le strade che rallentano ogni linea."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v150.class.title",
+      "text": "Piano per il ceto medio"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v150.class.body",
+      "text": "Vedi dove va la città. Abbassa prima le tasse che nessuno paga."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v160.result.title",
+      "text": "Ha funzionato?"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v160.result.body",
+      "text": "Segui un consiglio e guarda il numero prima e dopo."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v160.lot.title",
+      "text": "Perché non si costruisce nulla"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v160.lot.body",
+      "text": "Fai clic su una casa o un lotto vuoto: vedi cosa manca."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v170.business.title",
+      "text": "Perché le attività non crescono"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v170.business.body",
+      "text": "Vedi cosa frena un negozio, ufficio o industria, e cosa fare."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v170.bus.title",
+      "text": "Controlla prima di allargare"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v170.bus.body",
+      "text": "La scheda della corsia bus segna i servizi pubblici di ostacolo."
     },
     {
       "key": "cityadvisor.finance.negative.causeNow",
@@ -3695,6 +4283,910 @@
     {
       "key": "cityadvisor.city.practices.check",
       "text": "<b>Controlla la tua scelta.</b> Dopo un cambiamento, torna a questa scheda. Se il bilancio o la domanda peggiorano, annulla il cambiamento se puoi."
+    },
+    {
+      "key": "cityadvisor.contract.wealth",
+      "text": "dettaglio della ricchezza"
+    },
+    {
+      "key": "cityadvisor.contract.classes",
+      "text": "previsione delle classi"
+    },
+    {
+      "key": "cityadvisor.home.title",
+      "text": "Ricchezza di questa abitazione"
+    },
+    {
+      "key": "cityadvisor.home.classLow",
+      "text": "Abitazione a basso reddito"
+    },
+    {
+      "key": "cityadvisor.home.classMiddle",
+      "text": "Abitazione a reddito medio"
+    },
+    {
+      "key": "cityadvisor.home.classHigh",
+      "text": "Abitazione ad alto reddito"
+    },
+    {
+      "key": "cityadvisor.home.nameLow",
+      "text": "basso reddito"
+    },
+    {
+      "key": "cityadvisor.home.nameMiddle",
+      "text": "reddito medio"
+    },
+    {
+      "key": "cityadvisor.home.nameHigh",
+      "text": "alto reddito"
+    },
+    {
+      "key": "cityadvisor.home.status.toMiddle",
+      "text": "Mancano {0} punti per salire a reddito medio."
+    },
+    {
+      "key": "cityadvisor.home.status.toHigh",
+      "text": "Mancano {0} punti per salire ad alto reddito."
+    },
+    {
+      "key": "cityadvisor.home.status.readyMiddle",
+      "text": "La ricchezza basta per il reddito medio."
+    },
+    {
+      "key": "cityadvisor.home.status.readyHigh",
+      "text": "La ricchezza basta per l'alto reddito."
+    },
+    {
+      "key": "cityadvisor.home.status.below",
+      "text": "{0} punti sotto il minimo della sua classe."
+    },
+    {
+      "key": "cityadvisor.home.status.above",
+      "text": "{0} punti sopra il minimo della sua classe."
+    },
+    {
+      "key": "cityadvisor.home.status.zero",
+      "text": "Le righe sommano {0}. La ricchezza non scende sotto 0."
+    },
+    {
+      "key": "cityadvisor.home.status.tooltip",
+      "text": "La ricchezza è una condizione per salire. Il gioco chiede anche domanda per la classe superiore, quella classe permessa nella zona e un terreno adatto."
+    },
+    {
+      "key": "cityadvisor.home.chip.ready",
+      "text": "Pronta"
+    },
+    {
+      "key": "cityadvisor.home.chip.low",
+      "text": "Troppo bassa"
+    },
+    {
+      "key": "cityadvisor.home.row.jobs",
+      "text": "Lavoro"
+    },
+    {
+      "key": "cityadvisor.home.row.health",
+      "text": "Salute"
+    },
+    {
+      "key": "cityadvisor.home.row.housing",
+      "text": "Abitazione"
+    },
+    {
+      "key": "cityadvisor.home.row.taxes",
+      "text": "Tasse"
+    },
+    {
+      "key": "cityadvisor.home.row.commute",
+      "text": "Tragitto"
+    },
+    {
+      "key": "cityadvisor.home.row.canWin",
+      "text": "fino a +{0}"
+    },
+    {
+      "key": "cityadvisor.home.brake",
+      "text": "Freno principale"
+    },
+    {
+      "key": "cityadvisor.home.cause.noWorkers",
+      "text": "Nessuno in questa abitazione è in età lavorativa. La riga lavoro conta 0."
+    },
+    {
+      "key": "cityadvisor.home.fix.noWorkers",
+      "text": "Alza le altre righe: abitazione e tasse."
+    },
+    {
+      "key": "cityadvisor.home.cause.unemployed",
+      "text": "Il {0}% dei lavoratori non ha un posto. Ognuno conta come produttività 0. Questo toglie {1} punti."
+    },
+    {
+      "key": "cityadvisor.home.fix.unemployed",
+      "text": "Crea zone di lavoro vicino a questa abitazione, con una buona strada o un bus."
+    },
+    {
+      "key": "cityadvisor.home.cause.weakJobs",
+      "text": "I residenti lavorano dove la produttività è {0} su 100. Questo toglie {1} punti."
+    },
+    {
+      "key": "cityadvisor.home.fix.weakJobs",
+      "text": "Alza la produttività di quei luoghi di lavoro: istruzione, qualità della vita e meno posti vacanti. Anche lavori migliori vicini aiutano."
+    },
+    {
+      "key": "cityadvisor.home.cause.health",
+      "text": "La salute di questa abitazione è {0} su 100. I costi sanitari tolgono {1} punti."
+    },
+    {
+      "key": "cityadvisor.home.fix.health",
+      "text": "Metti un buon ospedale vicino. Parchi, aria pulita e strade tranquille alzano anche la salute."
+    },
+    {
+      "key": "cityadvisor.home.cause.land",
+      "text": "Il terreno è caro per questa classe (accessibilità del terreno {0} su 100). Questo toglie {1} punti."
+    },
+    {
+      "key": "cityadvisor.home.fix.land",
+      "text": "Crea zone di questa classe su terreno più economico, o permetti qui una classe superiore. Il terreno caro conviene all'alto reddito."
+    },
+    {
+      "key": "cityadvisor.home.cause.floors",
+      "text": "L'edificio ha {0} piani. Ogni piano lo rende più caro. Questo toglie {1} punti."
+    },
+    {
+      "key": "cityadvisor.home.fix.floors",
+      "text": "Abbassa l'altezza massima della zona per questa classe."
+    },
+    {
+      "key": "cityadvisor.home.cause.garage",
+      "text": "Con {0} piani e poco parcheggio in superficie, l'edificio richiede un garage sotterraneo. Questo toglie {1} punti."
+    },
+    {
+      "key": "cityadvisor.home.fix.garage",
+      "text": "Tieni la zona sotto i 10 piani, o lascia più parcheggio in superficie."
+    },
+    {
+      "key": "cityadvisor.home.cause.shape",
+      "text": "La forma dell'edificio lo rende caro. Questo toglie circa {0} punti."
+    },
+    {
+      "key": "cityadvisor.home.fix.shape",
+      "text": "Per questa classe, un blocco compatto costa meno di ali sottili e cortili."
+    },
+    {
+      "key": "cityadvisor.home.cause.livability",
+      "text": "L'abitabilità è {0} su 100. Questo toglie {1} punti."
+    },
+    {
+      "key": "cityadvisor.home.fix.livability",
+      "text": "Dai al lotto ali e cortili, alberi e decorazioni, e meno residenti per la sua dimensione."
+    },
+    {
+      "key": "cityadvisor.home.cause.housingOther",
+      "text": "L'abitazione dà {0} di {1} punti possibili."
+    },
+    {
+      "key": "cityadvisor.home.cause.taxes",
+      "text": "Le tasse tolgono {0} punti."
+    },
+    {
+      "key": "cityadvisor.home.cause.taxesPlus",
+      "text": "Le tasse danno {0} punti. Con lo 0% darebbero {1}."
+    },
+    {
+      "key": "cityadvisor.home.fix.taxes",
+      "text": "Abbassa la tassa della classe: {0}. Conta il 60%. La tassa dei luoghi di lavoro conta il 40%."
+    },
+    {
+      "key": "cityadvisor.home.cause.commute",
+      "text": "Il tragitto medio è di {0} secondi. Oltre 400 secondi toglie punti: qui {1}."
+    },
+    {
+      "key": "cityadvisor.home.fix.commute",
+      "text": "Aggiungi linee di bus, o crea zone di lavoro più vicine a questa abitazione."
+    },
+    {
+      "key": "cityadvisor.home.cause.none",
+      "text": "Nessuna riga può guadagnare più di mezzo punto."
+    },
+    {
+      "key": "cityadvisor.home.seeClass",
+      "text": "Vedi la sua classe"
+    },
+    {
+      "key": "cityadvisor.home.formulaChanged",
+      "text": "Il gioco o un altro mod ha cambiato questa formula. Il dettaglio resta nascosto, così non mostra mai cifre sbagliate."
+    },
+    {
+      "key": "cityadvisor.home.formulaChangedBy",
+      "text": "Questa formula non è quella del gioco base. Mod che la cambiano: {0}. Il dettaglio resta nascosto."
+    },
+    {
+      "key": "cityadvisor.settings.homeCard",
+      "text": "Scheda ricchezza"
+    },
+    {
+      "key": "cityadvisor.class.state.stable",
+      "text": "Stabile"
+    },
+    {
+      "key": "cityadvisor.class.state.falling",
+      "text": "In calo"
+    },
+    {
+      "key": "cityadvisor.class.state.downgrade",
+      "text": "Rischio di calo"
+    },
+    {
+      "key": "cityadvisor.class.state.abandon",
+      "text": "Rischio di abbandono"
+    },
+    {
+      "key": "cityadvisor.class.outlook",
+      "text": "Previsione"
+    },
+    {
+      "key": "cityadvisor.class.supported",
+      "text": "Ci vivono {0}. La loro ricchezza ne sostiene {1}."
+    },
+    {
+      "key": "cityadvisor.class.toward",
+      "text": "Domanda oggi: {0}. Va verso {1}, circa {2} al giorno."
+    },
+    {
+      "key": "cityadvisor.class.downIn",
+      "text": "Le abitazioni possono scendere di classe in circa {0}."
+    },
+    {
+      "key": "cityadvisor.class.abandonIn",
+      "text": "Le abitazioni possono essere abbandonate in circa {0}."
+    },
+    {
+      "key": "cityadvisor.class.downNow",
+      "text": "Le abitazioni di questa classe possono già scendere."
+    },
+    {
+      "key": "cityadvisor.class.abandonNow",
+      "text": "Le abitazioni di questa classe possono già essere abbandonate."
+    },
+    {
+      "key": "cityadvisor.class.days",
+      "text": "{0} giorni"
+    },
+    {
+      "key": "cityadvisor.class.months",
+      "text": "{0} mesi"
+    },
+    {
+      "key": "cityadvisor.class.justified",
+      "text": "Solo il {0}% di questi residenti guadagna abbastanza per questa classe."
+    },
+    {
+      "key": "cityadvisor.class.firstHeading",
+      "text": "Le prime a cadere"
+    },
+    {
+      "key": "cityadvisor.class.homeRow",
+      "text": "Ricchezza {0} · {1} residenti · {2}"
+    },
+    {
+      "key": "cityadvisor.class.highNote",
+      "text": "L'alto reddito non arriva da fuori. Cresce solo quando abitazioni a reddito medio arrivano a ricchezza 71."
+    },
+    {
+      "key": "cityadvisor.class.help",
+      "text": "<b>Previsione di classe</b>\nOgni giorno il gioco porta la domanda di una classe verso ciò che sostiene la ricchezza delle sue abitazioni.\nQuando la domanda scende sotto meno i residenti di un'abitazione, quell'abitazione può scendere di classe. 60 più in basso, può essere abbandonata.\nAnche la migrazione aggiunge basso e medio reddito, con la disoccupazione e la qualità della vita di oggi. È contata, ma è una stima."
+    },
+    {
+      "key": "cityadvisor.class.fix.low",
+      "text": "Per ora non creare altre zone a basso reddito. Se la disoccupazione è alta, crea prima zone di lavoro."
+    },
+    {
+      "key": "cityadvisor.class.fix.middle",
+      "text": "Alza la ricchezza di queste abitazioni («Vai» mostra perché), o permetti il basso reddito nelle loro zone."
+    },
+    {
+      "key": "cityadvisor.class.fix.high",
+      "text": "Alza la ricchezza di queste abitazioni («Vai» mostra perché), o permetti il reddito medio nelle loro zone."
+    },
+    {
+      "key": "cityadvisor.class.card.titleDown",
+      "text": "{0}: abitazioni scenderanno di classe"
+    },
+    {
+      "key": "cityadvisor.class.card.titleAbandon",
+      "text": "{0}: rischio di abbandono"
+    },
+    {
+      "key": "cityadvisor.class.card.cause",
+      "text": "In queste abitazioni vivono {0}. La loro ricchezza ne sostiene {1}. La domanda scende di circa {2} al giorno."
+    },
+    {
+      "key": "cityadvisor.class.card.consequence",
+      "text": "Tra circa {0}, il gioco declassa o abbandona le abitazioni più povere di questa classe."
+    },
+    {
+      "key": "cityadvisor.risk.flood.title",
+      "text": "Abitazioni allagate in procinto di abbandono: {0}"
+    },
+    {
+      "key": "cityadvisor.risk.flood.cause",
+      "text": "Il gioco trova acqua su questi lotti. Dopo 5 controlli abbandona l'abitazione. La peggiore è a {0} su 5."
+    },
+    {
+      "key": "cityadvisor.risk.flood.fix",
+      "text": "Togli l'acqua da questi lotti, o destinali a un altro uso."
+    },
+    {
+      "key": "cityadvisor.risk.road.title",
+      "text": "Abitazioni senza strada in procinto di abbandono: {0}"
+    },
+    {
+      "key": "cityadvisor.risk.road.cause",
+      "text": "Questi lotti hanno perso la strada. Dopo 5 controlli il gioco abbandona l'abitazione. La peggiore è a {0} su 5."
+    },
+    {
+      "key": "cityadvisor.risk.road.fix",
+      "text": "Ricollega questi lotti a una strada."
+    },
+    {
+      "key": "cityadvisor.risk.route.title",
+      "text": "Abitazioni senza percorso verso il lavoro in procinto di abbandono: {0}"
+    },
+    {
+      "key": "cityadvisor.risk.route.cause",
+      "text": "La maggior parte dei residenti non trova un percorso verso il lavoro. Non è un tragitto lungo: non c'è strada. La peggiore è a {0} su 5."
+    },
+    {
+      "key": "cityadvisor.risk.route.fix",
+      "text": "Collega queste strade alle zone di lavoro. Cerca strade interrotte e vicoli ciechi."
+    },
+    {
+      "key": "cityadvisor.risk.land.title",
+      "text": "Abitazioni con valore del terreno troppo basso in procinto di abbandono: {0}"
+    },
+    {
+      "key": "cityadvisor.risk.land.cause",
+      "text": "Questi edifici hanno più piani di quanti ne sostenga il valore del terreno. La peggiore è a {0} su 5."
+    },
+    {
+      "key": "cityadvisor.risk.land.fix",
+      "text": "Alza il valore del terreno: parchi, sicurezza e marciapiedi alberati. Oppure abbassa l'altezza della zona."
+    },
+    {
+      "key": "cityadvisor.risk.noDown.title",
+      "text": "Abitazioni di {1} che non possono scendere di classe: {0}"
+    },
+    {
+      "key": "cityadvisor.risk.noDown.cause",
+      "text": "Ci sono troppe abitazioni di {0}. Queste non possono scendere: la loro zona non permette {1}. Se la domanda continua a scendere, vengono abbandonate."
+    },
+    {
+      "key": "cityadvisor.risk.noDown.causeLow",
+      "text": "Ci sono troppe abitazioni a basso reddito. Il basso reddito non può scendere. Se la domanda continua a scendere, le più povere vengono abbandonate."
+    },
+    {
+      "key": "cityadvisor.risk.noDown.fix",
+      "text": "Non creare altre zone di questa classe. Alza la ricchezza di queste abitazioni, o permetti la classe inferiore nelle loro zone."
+    },
+    {
+      "key": "cityadvisor.risk.down.title",
+      "text": "Abitazioni di {1} che scenderanno di classe: {0}"
+    },
+    {
+      "key": "cityadvisor.risk.down.cause",
+      "text": "Ci sono troppe abitazioni di {0}. Le più povere scendono a {1}, se il terreno è adatto."
+    },
+    {
+      "key": "cityadvisor.risk.down.fix",
+      "text": "Per tenerle, alza la loro ricchezza. «Vai» mostra perché ognuna è povera."
+    },
+    {
+      "key": "cityadvisor.risk.consequence",
+      "text": "Il gioco abbandona queste abitazioni. I loro residenti lasciano la città."
+    },
+    {
+      "key": "cityadvisor.risk.counter",
+      "text": "{0} controlli su 5"
+    },
+    {
+      "key": "cityadvisor.risk.banner.soon",
+      "text": "In procinto di abbandono: {0}."
+    },
+    {
+      "key": "cityadvisor.risk.banner.down",
+      "text": "Questa abitazione scenderà a {0}."
+    },
+    {
+      "key": "cityadvisor.risk.banner.noDown",
+      "text": "Questa abitazione non può scendere di classe. Se la domanda continua a scendere, viene abbandonata."
+    },
+    {
+      "key": "cityadvisor.risk.short.flood",
+      "text": "allagamento"
+    },
+    {
+      "key": "cityadvisor.risk.short.road",
+      "text": "senza strada"
+    },
+    {
+      "key": "cityadvisor.risk.short.route",
+      "text": "nessun percorso verso il lavoro"
+    },
+    {
+      "key": "cityadvisor.risk.short.land",
+      "text": "valore del terreno troppo basso"
+    },
+    {
+      "key": "cityadvisor.risk.short.demand",
+      "text": "domanda bassa"
+    },
+    {
+      "key": "cityadvisor.alert.workers.causeHired",
+      "text": "Ora hanno tutti i loro lavoratori. L'avviso del gioco scompare più tardi."
+    },
+    {
+      "key": "cityadvisor.alert.workers.fixWait",
+      "text": "Per ora non c'è nulla da fare. Aspetta qualche giorno."
+    },
+    {
+      "key": "cityadvisor.alert.workers.fixNew",
+      "text": "Edificio nuovo: assume i suoi lavoratori nei primi 3 mesi. Aspetta, poi controlla di nuovo."
+    },
+    {
+      "key": "cityadvisor.alert.workers.fixRoute",
+      "text": "Non zonizzare altre abitazioni: {3} persone non hanno lavoro. Collega le loro abitazioni a questi edifici con una strada o una linea di bus."
+    },
+    {
+      "key": "cityadvisor.cause.networkFull",
+      "text": "La rete è quasi piena. Oltre il 100% la città smette di costruire."
+    },
+    {
+      "key": "cityadvisor.fix.networkExpand",
+      "text": "Usa AMPLIA su {1}: {2}, poi +{3} al mese, per il {4}% di capacità in più in quell'edificio. Costa meno di uno nuovo."
+    },
+    {
+      "key": "cityadvisor.coach.do.elementary",
+      "text": "Costruisci una scuola elementare vicino alle abitazioni (il pulsante Piano dei servizi mostra dove)."
+    },
+    {
+      "key": "cityadvisor.coach.do.highSchool",
+      "text": "Costruisci una scuola superiore vicino alle abitazioni."
+    },
+    {
+      "key": "cityadvisor.coach.effect.highSchool",
+      "text": "La scuola superiore vale il 30% del livello di istruzione."
+    },
+    {
+      "key": "cityadvisor.coach.edu.highSchool",
+      "text": "La città non ha una scuola superiore: vale il 30% del livello di istruzione."
+    },
+    {
+      "key": "cityadvisor.coach.edu.elementary",
+      "text": "La città non ha ancora una scuola elementare."
+    },
+    {
+      "key": "cityadvisor.advice.notNeeded.causeUniversity",
+      "text": "In una città piccola pochi residenti vanno all'università, e costa molto ogni mese. Aspetta {1} residenti. Ne hai {2}."
+    },
+    {
+      "key": "cityadvisor.coach.do.firstHospital",
+      "text": "Costruisci un ospedale vicino alle abitazioni quando il saldo può pagarlo ogni mese."
+    },
+    {
+      "key": "cityadvisor.coach.health.noHospital",
+      "text": "La città non ha un ospedale: la salute resta molto bassa."
+    },
+    {
+      "key": "cityadvisor.advice.prepare.title",
+      "text": "{0}: preparati"
+    },
+    {
+      "key": "cityadvisor.advice.prepare.cause",
+      "text": "Il gioco se lo aspetta da {1} abitanti. Ne hai {2}."
+    },
+    {
+      "key": "cityadvisor.advice.prepare.fix",
+      "text": "Risparmia e riserva un posto vicino alle abitazioni. Costruiscilo prima di arrivare a {1} abitanti."
+    },
+    {
+      "key": "cityadvisor.advice.prepare.causeStar",
+      "text": "La prossima stella richiede salute 50. Senza ospedale la salute resta molto bassa."
+    },
+    {
+      "key": "cityadvisor.advice.prepare.fixStar",
+      "text": "Risparmia e tieni un posto vicino alle case. Costruiscilo quando il bilancio può pagarlo ogni mese."
+    },
+    {
+      "key": "cityadvisor.advice.fix.expandCheaper",
+      "text": "Usa AMPLIA su {3}. Ogni nuovo posto costa meno che in un edificio nuovo."
+    },
+    {
+      "key": "cityadvisor.finance.negative.fixEmpty",
+      "text": "Non ci sono ancora residenti che pagano tasse. Prima zonizza abitazioni e attività."
+    },
+    {
+      "key": "cityadvisor.coach.class.protectMiddle",
+      "text": "Proteggi per primi gli alloggi a reddito medio: rischiano l'abbandono."
+    },
+    {
+      "key": "cityadvisor.coach.class.heading",
+      "text": "Dove va la città: {0}%"
+    },
+    {
+      "key": "cityadvisor.coach.class.allSteps",
+      "text": "Con tutti i passi, la città va verso circa il {0}% (obiettivo {1}%)."
+    },
+    {
+      "key": "cityadvisor.coach.class.allStepsShort",
+      "text": "Con tutti i passi, la città va verso circa il {0}% (obiettivo {1}%). Mancano ancora {2} punti."
+    },
+    {
+      "key": "cityadvisor.coach.effect.wealthGoal",
+      "text": "Fino a +{0} di ricchezza per alloggio: +{1} punti dell'obiettivo."
+    },
+    {
+      "key": "cityadvisor.coach.effect.wealthGoal.one",
+      "text": "Fino a +{0} di ricchezza per alloggio: +{1} punto dell'obiettivo."
+    },
+    {
+      "key": "cityadvisor.coach.effect.wealthGoalLess",
+      "text": "Fino a +{0} di ricchezza per alloggio: meno di 1 punto dell'obiettivo."
+    },
+    {
+      "key": "cityadvisor.coach.do.taxClassFree",
+      "text": "Abbassa la tassa di {0} al {1}%. Nessuno la paga: non costa nulla."
+    },
+    {
+      "key": "cityadvisor.coach.do.taxClassTo",
+      "text": "Abbassa la tassa di {0} al {1}%."
+    },
+    {
+      "key": "cityadvisor.coach.do.fundingTax",
+      "text": "Alza di 1 punto la tassa di {0} per coprire la spesa."
+    },
+    {
+      "key": "cityadvisor.coach.effect.fundingGain",
+      "text": "Rende circa {0} al mese. Il suo investimento scende di {1}%."
+    },
+    {
+      "key": "cityadvisor.coach.effect.fundingUnknown",
+      "text": "Rende circa {0} al mese. Il gioco o un altro mod ha cambiato la regola degli investimenti: questa perdita non viene mostrata."
+    },
+    {
+      "key": "cityadvisor.finance.idleFund.gain",
+      "text": "Con {0} nel fondo rende circa {1} al mese ({2}% l'anno). Con più riserve che debiti, abbassa l'inflazione fino a 1 punto."
+    },
+    {
+      "key": "cityadvisor.busadvice.slow.lossNote",
+      "text": "La strada più lenta ({3} m, {4} corsie) prende il {5}% del tempo della linea. Le strade segnate insieme: {6}%. Corsia bus ora: {7} di {8} m."
+    },
+    {
+      "key": "cityadvisor.action.showJunction",
+      "text": "Mostra l'incrocio"
+    },
+    {
+      "key": "cityadvisor.action.showLossStreets",
+      "text": "Mostra le strade ({0})"
+    },
+    {
+      "key": "cityadvisor.action.showCorridorStreets",
+      "text": "Mostra le strade"
+    },
+    {
+      "key": "cityadvisor.action.showDetour",
+      "text": "Mostra la deviazione"
+    },
+    {
+      "key": "cityadvisor.result.title.better",
+      "text": "Meglio: {0}"
+    },
+    {
+      "key": "cityadvisor.result.title.same",
+      "text": "Quasi nessun cambiamento: {0}"
+    },
+    {
+      "key": "cityadvisor.result.title.worse",
+      "text": "Controlla questo: {0}"
+    },
+    {
+      "key": "cityadvisor.result.line",
+      "text": "Da quando la linea {0} ha più corsia bus, la sua velocità è passata dal {1}% al {2}%.\nIl 100% è la velocità con le strade vuote."
+    },
+    {
+      "key": "cityadvisor.result.service",
+      "text": "Da quando hai costruito {0}, l'uso di questo servizio è passato dal {1}% al {2}%."
+    },
+    {
+      "key": "cityadvisor.result.tax",
+      "text": "Tassa di {0}: dal {1}% al {2}%.\nDa quel cambiamento, il saldo mensile è passato da {3} a {4}."
+    },
+    {
+      "key": "cityadvisor.result.taxGoal",
+      "text": "La stella chiede {0}% o meno. Sei al {1}%."
+    },
+    {
+      "key": "cityadvisor.result.mixed",
+      "text": "In quegli stessi mesi sono cambiate altre cose, quindi non dipende solo dal tuo cambiamento."
+    },
+    {
+      "key": "cityadvisor.result.next.line",
+      "text": "Prossimo passo: guarda la strada che rallenta di più la linea adesso."
+    },
+    {
+      "key": "cityadvisor.result.next.jobs",
+      "text": "Prossimo passo: riempi i suoi posti. Ha {0} lavoratori su {1}."
+    },
+    {
+      "key": "cityadvisor.result.next.plan",
+      "text": "Prossimo passo: apri di nuovo il piano di questo servizio."
+    },
+    {
+      "key": "cityadvisor.result.next.tax",
+      "text": "Prossimo passo: se non ti serve questo cambiamento, torna al {0}%."
+    },
+    {
+      "key": "cityadvisor.result.dismiss",
+      "text": "Chiudi"
+    },
+    {
+      "key": "cityadvisor.result.title.plan",
+      "text": "Risultato: {0}"
+    },
+    {
+      "key": "cityadvisor.lotCheck.title.empty",
+      "text": "Perché qui non si costruisce nulla"
+    },
+    {
+      "key": "cityadvisor.lotCheck.title.up",
+      "text": "Perché questo edificio non sale"
+    },
+    {
+      "key": "cityadvisor.lotCheck.title.grow",
+      "text": "Perché questo edificio non cresce"
+    },
+    {
+      "key": "cityadvisor.lotCheck.zoneFloors",
+      "text": "Piani della zona: {0} consentiti, {1} necessari"
+    },
+    {
+      "key": "cityadvisor.lotCheck.maxHeight",
+      "text": "Questo edificio è all'altezza massima del suo tipo, o quasi. Non cresce più."
+    },
+    {
+      "key": "cityadvisor.business.productivity",
+      "text": "Produttività: {0} su 100"
+    },
+    {
+      "key": "cityadvisor.business.note",
+      "text": "Una produttività bassa non frena la crescita. Riduce le entrate fiscali di questa attività."
+    },
+    {
+      "key": "cityadvisor.business.brake",
+      "text": "Ostacolo principale: {0} (−{1} punti)"
+    },
+    {
+      "key": "cityadvisor.business.gameCause",
+      "text": "Il pannello del gioco indica: {0} (−{1} punti). Confronta solo istruzione, qualità della vita e tasse."
+    },
+    {
+      "key": "cityadvisor.business.noWorkers",
+      "text": "Nessun lavoratore. Controlla il percorso dalle abitazioni a questo luogo."
+    },
+    {
+      "key": "cityadvisor.business.jobs",
+      "text": "posti di lavoro vuoti"
+    },
+    {
+      "key": "cityadvisor.business.fix.jobs",
+      "text": "Zonizza abitazioni vicine o migliora il percorso al lavoro."
+    },
+    {
+      "key": "cityadvisor.business.education",
+      "text": "istruzione dei lavoratori"
+    },
+    {
+      "key": "cityadvisor.business.fix.education",
+      "text": "Aggiungi posti scolastici vicino alle loro abitazioni."
+    },
+    {
+      "key": "cityadvisor.business.quality",
+      "text": "qualità della vita dei lavoratori"
+    },
+    {
+      "key": "cityadvisor.business.fix.quality",
+      "text": "Migliora parchi, sicurezza e salute vicino alle loro abitazioni."
+    },
+    {
+      "key": "cityadvisor.business.taxes",
+      "text": "tasse"
+    },
+    {
+      "key": "cityadvisor.business.fix.taxes",
+      "text": "Abbassa la tassa di questo settore se il bilancio lo consente."
+    },
+    {
+      "key": "cityadvisor.business.environment",
+      "text": "dintorni"
+    },
+    {
+      "key": "cityadvisor.business.fix.environment",
+      "text": "Aggiungi parchi e alberi nelle vicinanze."
+    },
+    {
+      "key": "cityadvisor.business.rent",
+      "text": "affitto"
+    },
+    {
+      "key": "cityadvisor.business.security",
+      "text": "sicurezza"
+    },
+    {
+      "key": "cityadvisor.business.fix.security",
+      "text": "Aggiungi copertura di polizia qui."
+    },
+    {
+      "key": "cityadvisor.business.delivery",
+      "text": "consegne lunghe"
+    },
+    {
+      "key": "cityadvisor.business.fix.delivery",
+      "text": "Migliora le strade fino a questo luogo."
+    },
+    {
+      "key": "cityadvisor.business.utilities",
+      "text": "elettricità, acqua o fognature"
+    },
+    {
+      "key": "cityadvisor.business.fix.utilities",
+      "text": "Aggiungi capacità."
+    },
+    {
+      "key": "cityadvisor.lotCheck.access",
+      "text": "Strada e terreno asciutto"
+    },
+    {
+      "key": "cityadvisor.lotCheck.utilities",
+      "text": "Energia e acqua sufficienti in città"
+    },
+    {
+      "key": "cityadvisor.lotCheck.demand",
+      "text": "Domanda di {0}: {1} ora, {2} necessari"
+    },
+    {
+      "key": "cityadvisor.lotCheck.landMin",
+      "text": "Valore del suolo: {0} ora, {1} necessario"
+    },
+    {
+      "key": "cityadvisor.lotCheck.landFit",
+      "text": "Il suolo va bene per {0} in circa {1} tentativi su 100"
+    },
+    {
+      "key": "cityadvisor.lotCheck.wait",
+      "text": "3 mesi dall'ultimo lavoro: mancano {0}"
+    },
+    {
+      "key": "cityadvisor.lotCheck.wealth",
+      "text": "Ricchezza delle case: {0} ora, {1} necessaria"
+    },
+    {
+      "key": "cityadvisor.lotCheck.allowed",
+      "text": "{0} consentito in questa zona"
+    },
+    {
+      "key": "cityadvisor.lotCheck.half",
+      "text": "Il nuovo edificio mantiene almeno metà dei residenti"
+    },
+    {
+      "key": "cityadvisor.lotCheck.ok",
+      "text": "Tutto è pronto. Il gioco costruisce pochi lotti alla volta: aspetta."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.utilities",
+      "text": "Aggiungi prima {0}. Fino ad allora non si costruisce nulla in tutta la città."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.demand",
+      "text": "Non zonizzare altre {0} ora. Aspetta che la domanda salga."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.smaller",
+      "text": "Questo lotto è troppo grande per la domanda. Rendilo più piccolo o abbassa i piani minimi."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.allow",
+      "text": "Consenti {0} in questa zona."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.wait",
+      "text": "Niente da fare: aspetta."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.floors",
+      "text": "Aumenta i piani massimi della zona."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.road",
+      "text": "Collega una strada al fronte di questo lotto."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.flood",
+      "text": "L'acqua copre questo lotto. Zonizza su terreno più alto, o aspetta che l'acqua scenda."
+    },
+    {
+      "key": "cityadvisor.lotCheck.waitOk",
+      "text": "3 mesi dall'ultimo lavoro"
+    },
+    {
+      "key": "cityadvisor.lotCheck.allowedAny",
+      "text": "Almeno una classe consentita in questa zona"
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.allowAny",
+      "text": "Consenti almeno una classe in questa zona."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.demandWait",
+      "text": "Aspetta che la domanda di {0} salga."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.land",
+      "text": "Aumenta il valore del suolo con parchi e servizi vicini, o consenti una classe più bassa."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.landHome",
+      "text": "Aumenta il valore del suolo con parchi e servizi vicini."
+    },
+    {
+      "key": "cityadvisor.lotCheck.landZone",
+      "text": "La zona consente meno piani di quanti ne abbia questo edificio"
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.landCheap",
+      "text": "Il suolo qui è troppo economico per {0}. Aumenta il suo valore, o consenti una classe più bassa."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.landDear",
+      "text": "Il suolo qui è troppo caro per {0}. Consenti una classe più alta, o aumenta i piani massimi."
+    },
+    {
+      "key": "cityadvisor.contract.lotCheck",
+      "text": "perché non si costruisce nulla"
+    },
+    {
+      "key": "cityadvisor.zone.show",
+      "text": "Mostra dove"
+    },
+    {
+      "key": "cityadvisor.zone.emptyFirst",
+      "text": "Hai già {0} lotti vuoti per {1}. Riempili prima."
+    },
+    {
+      "key": "cityadvisor.zone.areas",
+      "text": "Le strade segnate hanno suolo adatto a {0} e {1} persone senza lavoro vicine. Cerca terreno libero accanto."
+    },
+    {
+      "key": "cityadvisor.zone.emptyCause",
+      "text": "Hai già {0} lotti vuoti per {1}. La maggior parte aspetta questo: {2}."
+    },
+    {
+      "key": "cityadvisor.zone.cause.access",
+      "text": "una strada o terreno asciutto"
+    },
+    {
+      "key": "cityadvisor.zone.cause.utilities",
+      "text": "energia o acqua in città"
+    },
+    {
+      "key": "cityadvisor.zone.cause.demand",
+      "text": "più domanda"
+    },
+    {
+      "key": "cityadvisor.zone.cause.land",
+      "text": "suolo di altro valore"
+    },
+    {
+      "key": "cityadvisor.zone.cause.turn",
+      "text": "il loro turno di essere costruiti"
     }
   ]
 }
