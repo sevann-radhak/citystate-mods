@@ -45,9 +45,18 @@ namespace CityAdvisor.src.Game.Transit
             public List<MapPoint> Points;
         }
 
+        /// <summary>1.7.0 A2: the lines whose read failed at the last <see cref="ReadLines"/>. Their routes are not in its result.</summary>
+        public IReadOnlyList<int> FailedIds => failedIds;
+        private readonly List<int> failedIds = new();
+
+        /// <summary>1.7.0 A2: the first error of the last read, for the log. Null when no line failed.</summary>
+        public string FirstError { get; private set; }
+
         public IReadOnlyList<TransitLine> ReadLines()
         {
             List<TransitLine> result = new();
+            failedIds.Clear();
+            FirstError = null;
             TrafficManager tm = TrafficManager._;
             Vector2Int[][] paths = TrafficManager.allPaths;
             if (tm == null || tm.transitBusLines == null || paths == null)
@@ -86,22 +95,31 @@ namespace CityAdvisor.src.Game.Transit
                     continue;
                 }
 
-                Color colour = colours != null && colours.Length > 0 ? colours[TransitTool.GetLineColorIndex(id) % colours.Length] : Color.white;
-                result.Add(new TransitLine
+                // 1.7.0 A2: one line that fails is left out and listed in FailedIds; the other lines are still read.
+                try
                 {
-                    Id = id,
-                    Mode = TransitMode.Bus,
-                    Number = i + 1,
-                    R = colour.r,
-                    G = colour.g,
-                    B = colour.b,
-                    Points = CachedPoints(id, paths[id]),
-                    Stops = stops.TryGetValue(id, out List<MapPoint> s) ? s : new List<MapPoint>(),
-                    StopRoads = stopRoadCache != null && stopRoadCache.TryGetValue(id, out List<int> sr) ? sr : new List<int>(),
-                    Stats = stats.TryGetValue(id, out TransitLineStats st) ? st : null,
-                    Loss = RouteLoss(paths[id]),
-                    Route = RouteNodes(paths[id], StopRoadsOf(id)),   // 1.5.0 P5
-                });
+                    Color colour = colours != null && colours.Length > 0 ? colours[TransitTool.GetLineColorIndex(id) % colours.Length] : Color.white;
+                    result.Add(new TransitLine
+                    {
+                        Id = id,
+                        Mode = TransitMode.Bus,
+                        Number = i + 1,
+                        R = colour.r,
+                        G = colour.g,
+                        B = colour.b,
+                        Points = CachedPoints(id, paths[id]),
+                        Stops = stops.TryGetValue(id, out List<MapPoint> s) ? s : new List<MapPoint>(),
+                        StopRoads = stopRoadCache != null && stopRoadCache.TryGetValue(id, out List<int> sr) ? sr : new List<int>(),
+                        Stats = stats.TryGetValue(id, out TransitLineStats st) ? st : null,
+                        Loss = RouteLoss(paths[id]),
+                        Route = RouteNodes(paths[id], StopRoadsOf(id)),   // 1.5.0 P5
+                    });
+                }
+                catch (Exception e)
+                {
+                    failedIds.Add(id);
+                    FirstError ??= e.ToString();
+                }
             }
             if (lineCache.Count > ids.Count * 2 + 8)
             {

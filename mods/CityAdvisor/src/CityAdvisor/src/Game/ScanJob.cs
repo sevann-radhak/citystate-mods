@@ -33,6 +33,9 @@ namespace CityAdvisor.src.Game
 
         public IReadOnlyList<TransitLine> TransitLines { get; init; }
 
+        /// <summary>1.7.0 A2: a line's read failed: its lines are the kept ones of the last analysis. The host must not read them as new.</summary>
+        public bool TransitUnread { get; init; }
+
         /// <summary>1.5.0 P5: the game's lane graph (a copy, see LaneGraphReader). Null when not read.</summary>
         public LaneGraph Lanes { get; init; }
 
@@ -88,6 +91,7 @@ namespace CityAdvisor.src.Game
         private readonly Func<IReadOnlyList<TransitLine>, LaneGraph> readLanes;   // 1.5.0 P5: null when the graph is not read
         private LaneGraph lanes;
         private readonly Func<IReadOnlyList<RoadSnapshot>> readRoads;
+        private readonly Func<bool> transitUnread;   // 1.7.0 A2: true when the last transit read had a failed line
         private readonly Stopwatch clock = new();
         private readonly HashSet<int> removed = new();
 
@@ -113,10 +117,11 @@ namespace CityAdvisor.src.Game
         private ScanResult result;
 
         public ScanJob(GameReader reader, Func<IReadOnlyList<TransitLine>> readTransit, Func<IReadOnlyList<RoadSnapshot>> readRoads,
-            Func<IReadOnlyList<TransitLine>, LaneGraph> readLanes = null)
+            Func<IReadOnlyList<TransitLine>, LaneGraph> readLanes = null, Func<bool> transitUnread = null)
         {
             this.reader = reader;
             this.readTransit = readTransit;
+            this.transitUnread = transitUnread;
             this.readLanes = readLanes;
             this.readRoads = readRoads;
         }
@@ -331,6 +336,7 @@ namespace CityAdvisor.src.Game
                 Flows = sweep.Flows,
                 Services = services,
                 TransitLines = lines ?? Array.Empty<TransitLine>(),
+                TransitUnread = transitUnread?.Invoke() ?? false,
                 Lanes = lanes,
                 Roads = roads ?? Array.Empty<RoadSnapshot>(),
                 CongestionPasses = passes,

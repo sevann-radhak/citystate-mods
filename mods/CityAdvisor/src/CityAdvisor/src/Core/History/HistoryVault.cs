@@ -13,6 +13,12 @@ namespace CityAdvisor.src.Core.History
         void Write(string name, byte[] data);
 
         void Delete(string name);
+
+        /// <summary>
+        /// 1.7.0 A1: where the file of this save was kept before the game rotated the saves (autosave_previous). Null when there is none.
+        /// It is read only after the folder itself does not have the file.
+        /// </summary>
+        IHistoryFolder Fallback { get; }
     }
 
     public enum HistoryOutcome
@@ -61,6 +67,9 @@ namespace CityAdvisor.src.Core.History
         /// <summary>True when the mod must not record the history: the file belongs to a newer version, or it was not read.</summary>
         public bool Locked => newer != null || unread != null;
 
+        /// <summary>True while the file of the load is still unread (in use). <see cref="Retry"/> tries again.</summary>
+        public bool Reading => unread != null;
+
         /// <summary>The city closed.</summary>
         public void Clear()
         {
@@ -86,46 +95,58 @@ namespace CityAdvisor.src.Core.History
             byte[] data;
             try
             {
-                if (!folder.Exists(FileName))
+                if (!Find(folder, out data))
                 {
                     return new HistoryReport(HistoryOutcome.None);
                 }
-                data = folder.Read(FileName);
             }
             catch (Exception e)
             {
                 unread = folder;
                 return new HistoryReport(HistoryOutcome.Unreadable, 0, e.Message);
             }
+            return Use(data, history);
+        }
 
-            HistoryFile file = Parse(data);
-            if (data.Length == 0)
+        /// <summary>
+        /// 1.7.0 A1: one more try for a file that was in use at the load. One read per call, no wait. When both places answer and
+        /// neither has the file, the history starts new. Never throws.
+        /// </summary>
+        public HistoryReport Retry(CityHistory history)
+        {
+            if (unread == null)
             {
                 return new HistoryReport(HistoryOutcome.None);
             }
-            if (file == null)
-            {
-                backup = data;
-                backupIsNew = true;
-                return new HistoryReport(HistoryOutcome.Damaged, data.Length);
-            }
-            if (file.version > HistoryFile.CurrentVersion)
-            {
-                newer = data;
-                return new HistoryReport(HistoryOutcome.Newer, data.Length);
-            }
 
-            history.Restore(file);
-            good = data;
-            return new HistoryReport(HistoryOutcome.Ok, data.Length);
+            IHistoryFolder source = unread;
+            byte[] data;
+            try
+            {
+                if (!Find(source, out data))
+                {
+                    unread = null;
+                    return new HistoryReport(HistoryOutcome.None, 0, "no file in the save: a new history starts");
+                }
+            }
+            catch (Exception e)
+            {
+                return new HistoryReport(HistoryOutcome.Unreadable, 0, e.Message);
+            }
+            unread = null;
+            return Use(data, history);
         }
 
         /// <summary>Writes the history in the folder of a new save. Never throws.</summary>
         public HistoryReport Save(IHistoryFolder folder, CityHistory history)
         {
-            if (unread != null && !ReadAgain())
+            if (unread != null)
             {
-                return new HistoryReport(HistoryOutcome.Unreadable, 0, "the file is still in use");
+                _ = Retry(history);   // 1.7.0 A1: a file that reads now is kept as it is, not as a newer one
+                if (unread != null)
+                {
+                    return new HistoryReport(HistoryOutcome.Unreadable, 0, "the file is still in use");
+                }
             }
 
             if (backup != null)
@@ -163,25 +184,47 @@ namespace CityAdvisor.src.Core.History
             return new HistoryReport(HistoryOutcome.Ok, data.Length);
         }
 
-        /// <summary>
-        /// A second try for a file that was in use at the load. When it reads now, the session keeps it as it is: its months and the ones of
-        /// this session cannot be joined. When the file is gone (the game replaced that save), there is nothing left to protect.
-        /// </summary>
-        private bool ReadAgain()
+        /// <summary>The file of a save: its own folder first, then the fallback. Throws when a check or a read fails.</summary>
+        private static bool Find(IHistoryFolder folder, out byte[] data)
         {
-            try
+            if (folder.Exists(FileName))
             {
-                if (unread.Exists(FileName))
-                {
-                    newer = unread.Read(FileName);
-                }
-                unread = null;
+                data = folder.Read(FileName);
                 return true;
             }
-            catch (Exception)
+            IHistoryFolder fallback = folder.Fallback;
+            if (fallback != null && fallback.Exists(FileName))
             {
-                return false;
+                data = fallback.Read(FileName);
+                return true;
             }
+            data = null;
+            return false;
+        }
+
+        /// <summary>Takes the text of a history file: restores it, or keeps it as damaged or as a newer version.</summary>
+        private HistoryReport Use(byte[] data, CityHistory history)
+        {
+            HistoryFile file = Parse(data);
+            if (data.Length == 0)
+            {
+                return new HistoryReport(HistoryOutcome.None);
+            }
+            if (file == null)
+            {
+                backup = data;
+                backupIsNew = true;
+                return new HistoryReport(HistoryOutcome.Damaged, data.Length);
+            }
+            if (file.version > HistoryFile.CurrentVersion)
+            {
+                newer = data;
+                return new HistoryReport(HistoryOutcome.Newer, data.Length);
+            }
+
+            history.Restore(file);
+            good = data;
+            return new HistoryReport(HistoryOutcome.Ok, data.Length);
         }
 
         private static HistoryReport WriteBack(IHistoryFolder folder, byte[] data, string error)

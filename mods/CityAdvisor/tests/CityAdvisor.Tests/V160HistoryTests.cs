@@ -44,6 +44,8 @@ namespace CityAdvisor.Tests
             }
 
             public void Delete(string name) => Files.Remove(name);
+
+            public IHistoryFolder Fallback { get; set; }
         }
 
         private static CityHistory New() => new(new UsageHistory(), new CityTrendHistory(), new NetworkHistory(), new FollowUpTracker());

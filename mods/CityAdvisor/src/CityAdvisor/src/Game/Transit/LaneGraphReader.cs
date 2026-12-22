@@ -20,6 +20,9 @@ namespace CityAdvisor.src.Game.Transit
         private LaneGraph graph;
         private int scansSinceCopy;
 
+        /// <summary>1.7.0 A2: the graph of the last copy, as it is (no new copy).</summary>
+        public LaneGraph Current => graph;
+
         /// <summary>The graph for this scan, or null when no line is slow. Called on the main thread by the scan job.</summary>
         public LaneGraph Next(IReadOnlyList<TransitLine> lines)
         {

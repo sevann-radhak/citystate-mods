@@ -73,6 +73,10 @@ namespace CityAdvisor.src
         /// <summary>1.6.0 §3.8: the four histories as one file, and what keeps that file safe between a load and the saves.</summary>
         private readonly CityHistory savedHistory;
         private readonly HistoryVault vault = new();
+        private const int HistoryRetryMax = 24;          // 1.7.0 A1: 24 tries, 5 s apart: 2 minutes
+        private const float HistoryRetryEvery = 5f;
+        private int historyRetries;
+        private float nextHistoryRetry;
         private IReadOnlyList<ResultCard> resultCards = new ResultCard[0];
         private readonly FleetIdleTracker fleetIdle = new();   // Scans in a row with no bus of a depot in use
         private InsightTexts insight;
@@ -135,6 +139,7 @@ namespace CityAdvisor.src
         private readonly SettingsPanel settingsPanel = new();
         private readonly WelcomePanel welcome = new();   // The welcome tour (SPEC welcome-tour)
         private float cityReadyAt;                        // Time of OnCityReady: the tour waits WelcomeDelay after it
+        private float startupWaited;                      // 1.7.0 A5: seconds the tour waited for another open window (see StartupMayOpen)
 
         // Transit and nature map layers (v8.2). One source per transit mode.
         private readonly IReadOnlyList<ITransitSource> transitSources = new ITransitSource[] { new BusTransitSource() };
@@ -181,6 +186,9 @@ namespace CityAdvisor.src
         private readonly PipelineMemory memory = new();
         private ScanJob scanJob;                       // Made in OnLoad
         private readonly LaneGraphReader laneGraphReader = new();   // 1.5.0 P5: the game's lane graph, copied now and then
+        private readonly CityAdvisor.src.Core.Transit.TransitFallback transitFallback = new();   // 1.7.0 A2
+        private readonly CityAdvisor.src.Core.Robustness.LogLimiter transitLog = new();          // 1.7.0 A2
+        private bool transitUnreadNow;                                                            // 1.7.0 A2: the last transit read had a failed line
         private System.Threading.Tasks.Task<AnalysisOutput> pending;   // The analysis on the worker; one at a time
         private PendingScan pendingScan;
         private bool forceFull;                        // The next analysis runs in full (a new month, a new language)
@@ -243,7 +251,8 @@ namespace CityAdvisor.src
 
         CityAdvisor.src.Core.Robustness.ContractState IPanelHost.Contract => contract;
 
-        string IPanelHost.Notice => ContractNotice() ?? scanNotice;
+        // 1.7.0 A3: a read failure shows before a layer failure.
+        string IPanelHost.Notice => ContractNotice() ?? scanNotice ?? LayerNotice();
 
         (string Markers, string Panel) IPanelHost.KeyLabels => (KeyLabel(markersKey), KeyLabel(windowKey));
         IReadOnlyList<OtherModBuilding> IPanelHost.OtherModBuildings => otherModBuildings;
@@ -535,7 +544,7 @@ namespace CityAdvisor.src
             // Refresh when the city changes. The scan is throttled (see Tick).
             SGModAPI.PassCompleted += () => { dirty = true; CheckLotQueue(); };
             // A lot built or removed while the read runs over several frames: the job drops the removed ones and asks for a new scan.
-            scanJob = new ScanJob(reader, ReadTransit, roadReader.Read, laneGraphReader.Next);
+            scanJob = new ScanJob(reader, ReadTransit, roadReader.Read, LanesFor, () => transitUnreadNow);
             SGModAPI.LotBuilt += _ => { scanJob.NoteLotBuilt(); dirty = true; };
             SGModAPI.LotRemoved += lot => { scanJob.NoteLotRemoved(LotIndexOf(lot)); dirty = true; };
             // Road edits can move a bus route: its cached shape is sampled again at the next scan, and the roads are read again.
@@ -604,6 +613,7 @@ namespace CityAdvisor.src
             ResetPipeline();           // A result of the city before is dropped
             cityReady = true;
             cityReadyAt = Time.realtimeSinceStartup;
+            startupWaited = 0f;   // 1.7.0 A5: the wait for the startup window starts again in each city
             dirty = true;
             if (settings.newCityLoads < WhatsNew.ChipCityLoads)
             {
@@ -709,7 +719,41 @@ namespace CityAdvisor.src
         /// <summary>Loads the histories of the city.</summary>
         public override void OnLoadData(string folder)
         {
+            historyRetries = 0;
+            nextHistoryRetry = 0f;
             LogHistory("loaded", vault.Load(new HistoryFolder(folder), savedHistory));
+        }
+
+        /// <summary>
+        /// 1.7.0 A5: the tour and the news wait while another window is open, 30 s at most. The wait is counted only in the frames
+        /// where the startup window would otherwise open (no game tool open).
+        /// </summary>
+        private bool StartupMayOpen()
+        {
+            Transform[] own = { panel.WindowRect, settingsPanel.WindowRect, welcome.WindowRect };
+            bool otherOpen = Game.GameBusy.OtherWindowOpen(own);
+            if (CityAdvisor.src.Core.Robustness.StartupGate.MayOpen(otherOpen, startupWaited))
+            {
+                return true;
+            }
+            startupWaited += Time.unscaledDeltaTime;
+            return false;
+        }
+
+        /// <summary>1.7.0 A1: while the history file is in use, one try every 5 s, 24 at most. After that only the save tries.</summary>
+        private void RetryHistory()
+        {
+            if (!vault.Reading || historyRetries >= HistoryRetryMax || Time.unscaledTime < nextHistoryRetry)
+            {
+                return;
+            }
+            historyRetries++;
+            nextHistoryRetry = Time.unscaledTime + HistoryRetryEvery;
+            HistoryReport done = vault.Retry(savedHistory);
+            if (done.Outcome != HistoryOutcome.Unreadable || historyRetries >= HistoryRetryMax)
+            {
+                LogHistory("loaded", done);
+            }
         }
 
         public override void OnSettingsUI(SGModSettingsUI ui)
@@ -746,6 +790,7 @@ namespace CityAdvisor.src
             {
                 FlushSettings();
             }
+            RetryHistory();
             button.Tick();
             panel.Tick();
             PollPendingPanel();
@@ -789,7 +834,7 @@ namespace CityAdvisor.src
             {
                 newsSession.Resume();   // The player closed the panel after Show: the news continue at the next card
             }
-            if (!welcome.IsOpen && !busy && Time.realtimeSinceStartup - cityReadyAt >= WelcomeDelay)
+            if (!welcome.IsOpen && !busy && Time.realtimeSinceStartup - cityReadyAt >= WelcomeDelay && StartupMayOpen())
             {
                 StartupWindow startup = newsSession.Decide(settings.welcomeDone, settings.lastSeenVersion, out IReadOnlyList<WhatsNewCard> startCards, out string markSeen);
                 if (startup == StartupWindow.Tour && welcomeInterrupts <= WhatsNew.MaxInterrupts)
@@ -1041,6 +1086,11 @@ namespace CityAdvisor.src
 
         private void ReadResults(ScanResult read)
         {
+            // 1.7.0 A1: a history that is still unread is restored later, and that would replace the follow-ups opened now.
+            if (vault.Reading)
+            {
+                return;
+            }
             int month = GameMonthNow();
             if (month < 0)
             {
@@ -1050,7 +1100,8 @@ namespace CityAdvisor.src
 
             CityAdvisor.src.Core.City.FinanceSnapshot finance = read.City?.Overview?.Finance;
             // A line whose route was not read stays in the list with no speed (NaN): it is not a deleted line.
-            List<LineSample> lines = (read.TransitLines ?? Array.Empty<TransitLine>())
+            // 1.7.0 A2: with a failed line the lines are unread (null): no follow-up is closed or moved by them.
+            List<LineSample> lines = read.TransitUnread ? null : (read.TransitLines ?? Array.Empty<TransitLine>())
                 .Select(l => new LineSample(l.Id, l.Number, l.Stops?.Count ?? 0, l.Loss?.Meters ?? 0.0, l.Loss?.BusLaneMeters ?? 0.0,
                     l.Loss != null && l.Loss.RealTime > 0.0 ? l.Loss.LiveSpeed * 100.0 : double.NaN, HasLineCard(l.Id)))
                 .ToList();
@@ -3453,6 +3504,11 @@ namespace CityAdvisor.src
         }
 
         private bool layerNoticeShown;
+        private bool markersLayerFailing;   // 1.7.0 A3: the notice of the panel header while a layer is hidden after errors
+        private bool ringsLayerFailing;
+
+        /// <summary>1.7.0 A3: the header notice of a failed layer, or null when every layer works.</summary>
+        private string LayerNotice() => markersLayerFailing || ringsLayerFailing ? formatter.Get(TextKeys.NoticeLayerFailed) : null;
 
         /// <summary>A map layer failed 3 times in a row: hide it and tell the player once. The runner tries again every minute.</summary>
         internal void LayerFailed(bool markersLayer)
@@ -3460,11 +3516,14 @@ namespace CityAdvisor.src
             if (markersLayer)
             {
                 map.SetHidden(true);
+                markersLayerFailing = true;
             }
             else
             {
                 overlay.ClearRings();
+                ringsLayerFailing = true;
             }
+            Redraw();   // 1.7.0 A3: the header shows the notice while the layer is hidden
 
             if (!layerNoticeShown)
             {
@@ -3477,6 +3536,15 @@ namespace CityAdvisor.src
         internal void LayerRecovered(bool markersLayer)
         {
             layerNoticeShown = false;
+            if (markersLayer)
+            {
+                markersLayerFailing = false;
+            }
+            else
+            {
+                ringsLayerFailing = false;
+            }
+            Redraw();   // 1.7.0 A3: the header notice goes when no layer is hidden
             if (markersLayer)
             {
                 if (!uiHidden)
@@ -3898,17 +3966,47 @@ namespace CityAdvisor.src
             return null;
         }
 
-        /// <summary>The lines of every transit mode. A source that fails gives no lines; the others still do.</summary>
+        /// <summary>
+        /// The lines of every transit mode. 1.7.0 A2: a line whose read failed keeps the line of the last analysis (TransitFallback), and
+        /// the scan is marked unread. A source that fails as a whole keeps its last lines the same way. The others are read as always.
+        /// </summary>
         private IReadOnlyList<TransitLine> ReadTransit()
         {
             List<TransitLine> lines = new();
+            List<int> failed = new();
             foreach (ITransitSource source in transitSources)
             {
-                try { lines.AddRange(source.ReadLines()); }
-                catch (Exception e) { LogError("Transit lines not read (" + source.Mode + "): " + e.Message); }
+                try
+                {
+                    lines.AddRange(source.ReadLines());
+                    if (source is BusTransitSource bus && bus.FailedIds.Count > 0)
+                    {
+                        failed.AddRange(bus.FailedIds);
+                        LogTransitError("Transit line not read (" + source.Mode + "): " + (bus.FirstError ?? "unknown error"));
+                    }
+                }
+                catch (Exception e)
+                {
+                    failed.AddRange(transitLines.Where(l => l.Mode == source.Mode).Select(l => l.Id));
+                    LogTransitError("Transit lines not read (" + source.Mode + "): " + e);
+                }
             }
-            return lines;
+            IReadOnlyList<TransitLine> merged = transitFallback.Merge(lines, failed, transitLines, out bool unread);
+            transitUnreadNow = unread;
+            return merged;
         }
+
+        /// <summary>1.7.0 A2: a log line for a failed transit read, at most one per 60 s, with the number of lines not written.</summary>
+        private void LogTransitError(string text)
+        {
+            if (transitLog.Allow("transit", Time.unscaledTime, out int skipped))
+            {
+                LogError(text + (skipped > 0 ? " (" + skipped + " more not written)" : string.Empty));
+            }
+        }
+
+        /// <summary>1.7.0 A2: with an unread transit read, the lane graph of the last scan stays: the old lines are not read again.</summary>
+        private LaneGraph LanesFor(IReadOnlyList<TransitLine> lines) => transitUnreadNow ? laneGraphReader.Current : laneGraphReader.Next(lines);
 
         /// <summary>Closes the open proposal and takes the rings off the focused homes: both belong to the view they were opened in.</summary>
         private void ClosePlan()

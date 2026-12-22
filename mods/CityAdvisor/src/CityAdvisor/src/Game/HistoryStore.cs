@@ -18,6 +18,33 @@ namespace CityAdvisor.src.Game
             this.folder = folder;
         }
 
+        /// <summary>
+        /// 1.7.0 A1: the folder of the save is &lt;save&gt;/core/mods/&lt;id&gt;. Before a new save the game moves the autosave folder to
+        /// autosave_previous, so the file of an autosave that was in use can be there. Only an autosave folder has one. Never throws.
+        /// </summary>
+        public IHistoryFolder Fallback
+        {
+            get
+            {
+                try
+                {
+                    DirectoryInfo id = new DirectoryInfo(folder);
+                    DirectoryInfo core = id.Parent?.Parent;
+                    DirectoryInfo save = core?.Parent;
+                    if (core?.Name != "core" || save?.Name != "autosave" || save.Parent == null)
+                    {
+                        return null;
+                    }
+                    string tail = Path.GetRelativePath(save.FullName, id.FullName);
+                    return new HistoryFolder(Path.Combine(save.Parent.FullName, "autosave_previous", tail));
+                }
+                catch (Exception)
+                {
+                    return null;
+                }
+            }
+        }
+
         public bool Exists(string name) => File.Exists(Path.Combine(folder, name));
 
         public byte[] Read(string name)
