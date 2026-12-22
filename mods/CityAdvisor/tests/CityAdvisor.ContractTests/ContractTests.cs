@@ -299,6 +299,49 @@ namespace CityAdvisor.ContractTests
             });
         }
 
+        // ---------- design 4.1 and 4.5 (1.6.0 part 4A): why a lot is not built, and the self-check ----------
+
+        [Fact]
+        public void LotCheckMembersExistInTheGame()
+        {
+            WithGame(_ =>
+            {
+                // Public methods of 4.1, with the signatures read from Assembly-CSharp.dll (EA 1.2).
+                NeedMembers("Economy", "DevelopLot", "FloorsToBuild", "RequiredDemand", "GetLandValueBracketGap", "GetLandValueSupportedFloors",
+                    "LandValueIsTooLow", "GetLotWealthPotential", "CanLotUpgradeTo", "toDevelop", "ConstructionDemandMargin", "LandValueBracketRoll");
+                NeedMembers("EstateUtils", "GetAllowedEstates", "GetEstateAbove", "ZoningFloors");
+                NeedMembers("PowerWaterWaste", "HasEnoughCapacity", "power_Consumption", "power_Capacity", "water_Consumption", "water_Capacity");
+                NeedMembers("World", "totalMonths", "cityWarmingUp");
+                NeedMembers("Estate", "demand", "maxDemand");
+                NeedMembers("LotManager", "estateData");
+                NeedMembers("LotUnit", "lostRoadAccess", "floodChecks", "estate");
+                NeedMembers("LotData", "builtMonth", "zoningMaxFloors", "floorsReal", "state", "booleans", "Occupants");
+                NeedMembers("EstateData", "minLandValue");
+            });
+        }
+
+        /// <summary>Design 4.9 (P3): the numbers of the build rules that the list takes as they are.</summary>
+        [Fact]
+        public void TheNumbersOfTheBuildRulesAreTheOnesOfTheList()
+        {
+            WithGame(_ =>
+            {
+                Type economy = Need("Economy");
+                Assert.Equal(2, Convert.ToInt32(GameAssembly.FieldOf(economy, "LandValueBracketRoll").GetRawConstantValue()));   // The rolls go from -2 to 2
+                Assert.Equal(30f, Convert.ToSingle(GameAssembly.FieldOf(economy, "ConstructionDemandMargin").GetRawConstantValue()));
+
+                // CanLotUpgradeTo, GodLoop and DevelopLot leave these arguments out.
+                Assert.Equal(10f, DefaultOf(economy, "LandValueIsTooLow", "grace"));
+                Assert.Equal(1f, DefaultOf(Need("PowerWaterWaste"), "HasEnoughCapacity", "grace"));
+            });
+        }
+
+        private static float DefaultOf(Type type, string method, string parameter)
+        {
+            ParameterInfo found = type.GetMethods(GameAssembly.Any).Single(m => m.Name == method).GetParameters().Single(p => p.Name == parameter);
+            return Convert.ToSingle(found.RawDefaultValue);
+        }
+
         // ---------- indices and positions ----------
 
         [Fact]

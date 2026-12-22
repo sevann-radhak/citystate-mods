@@ -4867,6 +4867,166 @@
     {
       "key": "cityadvisor.result.title.plan",
       "text": "Wynik: {0}"
+    },
+    {
+      "key": "cityadvisor.lotCheck.title.empty",
+      "text": "Dlaczego tu nic nie powstaje"
+    },
+    {
+      "key": "cityadvisor.lotCheck.title.up",
+      "text": "Dlaczego ten budynek nie awansuje"
+    },
+    {
+      "key": "cityadvisor.lotCheck.access",
+      "text": "Droga i suchy grunt"
+    },
+    {
+      "key": "cityadvisor.lotCheck.utilities",
+      "text": "Dość prądu i wody w mieście"
+    },
+    {
+      "key": "cityadvisor.lotCheck.demand",
+      "text": "Popyt na {0}: {1} teraz, potrzeba {2}"
+    },
+    {
+      "key": "cityadvisor.lotCheck.landMin",
+      "text": "Wartość gruntu: {0} teraz, potrzeba {1}"
+    },
+    {
+      "key": "cityadvisor.lotCheck.landFit",
+      "text": "Grunt pasuje do {0} w około {1} na 100 prób"
+    },
+    {
+      "key": "cityadvisor.lotCheck.wait",
+      "text": "3 miesiące od ostatniej pracy: zostało {0}"
+    },
+    {
+      "key": "cityadvisor.lotCheck.wealth",
+      "text": "Zamożność domów: {0} teraz, potrzeba {1}"
+    },
+    {
+      "key": "cityadvisor.lotCheck.allowed",
+      "text": "{0} dozwolone w tej strefie"
+    },
+    {
+      "key": "cityadvisor.lotCheck.half",
+      "text": "Nowy budynek zatrzyma co najmniej połowę mieszkańców"
+    },
+    {
+      "key": "cityadvisor.lotCheck.ok",
+      "text": "Wszystko gotowe. Gra buduje kilka działek naraz: poczekaj."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.utilities",
+      "text": "Najpierw dodaj {0}. Do tego czasu w całym mieście nic nie powstaje."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.demand",
+      "text": "Na razie nie wyznaczaj więcej stref: {0}. Poczekaj, aż popyt wzrośnie."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.smaller",
+      "text": "Ta działka jest za duża na popyt. Zmniejsz ją albo obniż minimalną liczbę pięter."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.allow",
+      "text": "Zezwól na {0} w tej strefie."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.wait",
+      "text": "Nic nie rób: czekaj."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.floors",
+      "text": "Zwiększ maksymalną liczbę pięter strefy."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.road",
+      "text": "Połącz drogę z frontem tej działki."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.flood",
+      "text": "Woda zalewa tę działkę. Wyznacz strefę na wyżej położonym terenie albo poczekaj, aż woda opadnie."
+    },
+    {
+      "key": "cityadvisor.lotCheck.waitOk",
+      "text": "3 miesiące od ostatniej pracy"
+    },
+    {
+      "key": "cityadvisor.lotCheck.allowedAny",
+      "text": "Co najmniej jedna klasa dozwolona w tej strefie"
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.allowAny",
+      "text": "Zezwól na co najmniej jedną klasę w tej strefie."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.demandWait",
+      "text": "Poczekaj, aż popyt na {0} wzrośnie."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.land",
+      "text": "Podnieś wartość gruntu parkami i usługami w pobliżu albo zezwól na niższą klasę."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.landHome",
+      "text": "Podnieś wartość gruntu parkami i usługami w pobliżu."
+    },
+    {
+      "key": "cityadvisor.lotCheck.landZone",
+      "text": "Strefa dopuszcza mniej pięter, niż ma ten budynek"
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.landCheap",
+      "text": "Grunt tutaj jest za tani dla: {0}. Podnieś jego wartość albo zezwól na niższą klasę."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.landDear",
+      "text": "Grunt tutaj jest za drogi dla: {0}. Zezwól na wyższą klasę albo zwiększ maksymalną liczbę pięter."
+    },
+    {
+      "key": "cityadvisor.lotCheck.noteBusiness",
+      "text": "Dla sklepów, biur i przemysłu ta lista dotyczy tylko pustych działek."
+    },
+    {
+      "key": "cityadvisor.contract.lotCheck",
+      "text": "dlaczego nic nie powstaje"
+    },
+    {
+      "key": "cityadvisor.zone.show",
+      "text": "Pokaż gdzie"
+    },
+    {
+      "key": "cityadvisor.zone.emptyFirst",
+      "text": "Masz już {0} pustych działek dla: {1}. Najpierw je zapełnij."
+    },
+    {
+      "key": "cityadvisor.zone.areas",
+      "text": "Zaznaczone ulice mają grunt pasujący do: {0}, a w pobliżu {1} osób bez pracy. Szukaj wolnego terenu obok nich."
+    },
+    {
+      "key": "cityadvisor.zone.emptyCause",
+      "text": "Masz już {0} pustych działek dla: {1}. Większość czeka na to: {2}."
+    },
+    {
+      "key": "cityadvisor.zone.cause.access",
+      "text": "droga lub suchy grunt"
+    },
+    {
+      "key": "cityadvisor.zone.cause.utilities",
+      "text": "prąd lub woda w mieście"
+    },
+    {
+      "key": "cityadvisor.zone.cause.demand",
+      "text": "większy popyt"
+    },
+    {
+      "key": "cityadvisor.zone.cause.land",
+      "text": "grunt o innej wartości"
+    },
+    {
+      "key": "cityadvisor.zone.cause.turn",
+      "text": "ich kolej na budowę"
     }
   ]
 }

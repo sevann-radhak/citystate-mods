@@ -4867,6 +4867,166 @@
     {
       "key": "cityadvisor.result.title.plan",
       "text": "结果：{0}"
+    },
+    {
+      "key": "cityadvisor.lotCheck.title.empty",
+      "text": "这里为何不建造"
+    },
+    {
+      "key": "cityadvisor.lotCheck.title.up",
+      "text": "这栋建筑为何不升级"
+    },
+    {
+      "key": "cityadvisor.lotCheck.access",
+      "text": "街道和干燥的土地"
+    },
+    {
+      "key": "cityadvisor.lotCheck.utilities",
+      "text": "城市的电力和水量充足"
+    },
+    {
+      "key": "cityadvisor.lotCheck.demand",
+      "text": "{0}的需求：现在{1}，需要{2}"
+    },
+    {
+      "key": "cityadvisor.lotCheck.landMin",
+      "text": "地价：现在{0}，需要{1}"
+    },
+    {
+      "key": "cityadvisor.lotCheck.landFit",
+      "text": "这块地在100次尝试中约有{1}次适合{0}"
+    },
+    {
+      "key": "cityadvisor.lotCheck.wait",
+      "text": "距上次施工已过3个月：还需{0}"
+    },
+    {
+      "key": "cityadvisor.lotCheck.wealth",
+      "text": "住宅财富：现在{0}，需要{1}"
+    },
+    {
+      "key": "cityadvisor.lotCheck.allowed",
+      "text": "此分区允许{0}"
+    },
+    {
+      "key": "cityadvisor.lotCheck.half",
+      "text": "新建筑至少能留住一半居民"
+    },
+    {
+      "key": "cityadvisor.lotCheck.ok",
+      "text": "一切就绪。游戏每次只建造少量地块：请等待。"
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.utilities",
+      "text": "请先添加{0}。在此之前，全城都不会建造任何建筑。"
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.demand",
+      "text": "暂时不要再划定{0}分区。等待其需求上升。"
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.smaller",
+      "text": "此地块对需求来说太大。请缩小它，或降低其最低层数。"
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.allow",
+      "text": "在此分区允许{0}。"
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.wait",
+      "text": "无需操作：等待即可。"
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.floors",
+      "text": "提高该分区的最大层数。"
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.road",
+      "text": "将一条街道连接到此地块的前方。"
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.flood",
+      "text": "此地块被水淹没。请在更高的地面划定分区，或等待水退去。"
+    },
+    {
+      "key": "cityadvisor.lotCheck.waitOk",
+      "text": "距上次施工已满3个月"
+    },
+    {
+      "key": "cityadvisor.lotCheck.allowedAny",
+      "text": "此分区至少允许一个等级"
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.allowAny",
+      "text": "在此分区至少允许一个等级。"
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.demandWait",
+      "text": "等待{0}的需求上升。"
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.land",
+      "text": "通过附近的公园和服务设施提高地价，或允许更低的等级。"
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.landHome",
+      "text": "通过附近的公园和服务设施提高地价。"
+    },
+    {
+      "key": "cityadvisor.lotCheck.landZone",
+      "text": "分区允许的层数少于此建筑的层数"
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.landCheap",
+      "text": "这里的土地对{0}来说太便宜。请提高其价值，或允许更低的等级。"
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.landDear",
+      "text": "这里的土地对{0}来说太贵。请允许更高的等级，或提高最大层数。"
+    },
+    {
+      "key": "cityadvisor.lotCheck.noteBusiness",
+      "text": "对于商店、办公室和工业，此列表仅适用于空地块。"
+    },
+    {
+      "key": "cityadvisor.contract.lotCheck",
+      "text": "为何不建造"
+    },
+    {
+      "key": "cityadvisor.zone.show",
+      "text": "显示位置"
+    },
+    {
+      "key": "cityadvisor.zone.emptyFirst",
+      "text": "你已经有{0}块给{1}的空地。请先把它们建满。"
+    },
+    {
+      "key": "cityadvisor.zone.areas",
+      "text": "标记的街道上有适合{0}的土地，附近还有{1}名失业者。请在旁边寻找空地。"
+    },
+    {
+      "key": "cityadvisor.zone.emptyCause",
+      "text": "你已经有{0}块给{1}的空地。其中大多数在等待：{2}。"
+    },
+    {
+      "key": "cityadvisor.zone.cause.access",
+      "text": "街道或干燥的土地"
+    },
+    {
+      "key": "cityadvisor.zone.cause.utilities",
+      "text": "城市的电力或水"
+    },
+    {
+      "key": "cityadvisor.zone.cause.demand",
+      "text": "更多需求"
+    },
+    {
+      "key": "cityadvisor.zone.cause.land",
+      "text": "价值不同的土地"
+    },
+    {
+      "key": "cityadvisor.zone.cause.turn",
+      "text": "轮到它们建造"
     }
   ]
 }

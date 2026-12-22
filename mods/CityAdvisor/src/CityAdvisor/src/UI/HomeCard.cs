@@ -1,7 +1,9 @@
 using CityAdvisor.src.Core.Domain;
 using CityAdvisor.src.Core.Localization;
 using CityAdvisor.src.Core.Outcomes;
+using CityAdvisor.src.Core.Zoning;
 using System;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -79,7 +81,7 @@ namespace CityAdvisor.src.UI
                 return;
             }
 
-            string key = model.Key + "|" + seeClass + "|" + ServicePanel.TextScale.ToString("0.00") + (int)Palette.Theme;
+            string key = model.Key + "|" + ListKey(model.LotList) + "|" + seeClass + "|" + ServicePanel.TextScale.ToString("0.00") + (int)Palette.Theme;
             if (key != shownKey)
             {
                 Build(model, text, seeClass);
@@ -165,12 +167,17 @@ namespace CityAdvisor.src.UI
             {
                 y += Wrapped(model.HiddenText, Pad, y, Inner, 30, Palette.Ink);
             }
+            else if (model.Wealthless)
+            {
+                y = LotBlock(model, text, y);   // An empty lot: no wealth, only its list
+            }
             else
             {
                 y = Head(model, y);
                 y = State(model, text, y);
                 y = Rows(model, text, y);
                 y = Brake(model, text, y);
+                y = LotBlock(model, text, y);
                 if (seeClass)
                 {
                     y += BlockGap;
@@ -301,6 +308,49 @@ namespace CityAdvisor.src.UI
                 y += Wrapped("<b>" + text.Get(TextKeys.DetailSolution) + "</b> " + model.Fix, Pad, y, Inner, 30, Palette.Ink) + BlockGap;
             }
             return y;
+        }
+
+        /// <summary>The list of the lot (1.6.0 §4): one line per fact with its mark, the action of the first line not met, and the note.</summary>
+        private float LotBlock(HomeCardModel model, TextFormatter text, float y)
+        {
+            LotListView list = model.LotList;
+            if (list == null)
+            {
+                return y;
+            }
+            if (!model.Wealthless)
+            {
+                y += BlockGap;
+                y += Wrapped("<b>" + list.Title + "</b>", Pad, y, Inner, 33, Palette.Ink) + BlockGap;
+            }
+            foreach (LotListLine line in list.Lines)
+            {
+                Color mark = line.Gray ? Palette.InkMuted : Palette.ChipOf(line.Met ? Severity.Ok : Severity.Warning);
+                Color ink = line.Gray ? Palette.TextInk(Palette.InkMuted) : Palette.Ink;
+                _ = ServicePanel.Box(root, Pad + 4f, y + 10f, 20f, 20f, mark, null, UiSprites.Disc);
+                y += Wrapped(line.Text, Pad + 40f, y, Inner - 40f, 28, ink) + 6f;
+            }
+            if (list.Advice != null)
+            {
+                y += BlockGap;
+                y += Wrapped("<b>" + text.Get(TextKeys.DetailSolution) + "</b> " + list.Advice, Pad, y, Inner, 30, Palette.Ink) + BlockGap;
+            }
+            if (list.Note != null)
+            {
+                y += Wrapped(list.Note, Pad, y, Inner, 26, Palette.TextInk(Palette.InkMuted)) + BlockGap;
+            }
+            return y;
+        }
+
+        /// <summary>What the list shows, for the rebuild check: a change of a line or of the action builds the card again.</summary>
+        private static string ListKey(LotListView list)
+        {
+            if (list == null)
+            {
+                return string.Empty;
+            }
+            return list.Title + "\n" + string.Join("\n", list.Lines.Select(l => (l.Met ? "1" : "0") + (l.Gray ? "g" : "") + l.Text))
+                + "\n" + list.Advice + "\n" + list.Note;
         }
 
         /// <summary>A filled chip with its word. Returns its width (at most <paramref name="max"/>).</summary>

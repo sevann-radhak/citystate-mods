@@ -38,8 +38,9 @@ namespace CityAdvisor.src.Game
             ("money", PatchGuard.None, new[] { typeof(Budget) }, new[] { "WageIndex", "GetGlobalFunding" }),
             ("buses", PatchGuard.None, new[] { typeof(TransitTool) }, new[] { "BuildTransitPath" }),
             ("buses", PatchGuard.None, new[] { typeof(TrafficManager), typeof(TrafficNetwork), typeof(RoadManager) }, new[] { "GetPathTravelTime", "CountBusRiders", "UpdateCongestionData", "ConnectTrafficNodesAtIntersection" }),
-            ("build", PatchGuard.NotUsed, new[] { typeof(Economy) }, new[] { "DevelopLot", "FloorsToBuild", "RequiredDemand", "GetLandValueBracketGap", "GetLandValueSupportedFloors", "LandValueIsTooLow" }),
-            ("build", PatchGuard.NotUsed, new[] { typeof(World) }, new[] { "GodLoop" }),
+            // 1.6.0 §4.9.6: the mod uses these now (the lot list and its self-checks), so a patch of them is listed.
+            ("build", PatchGuard.None, new[] { typeof(Economy) }, new[] { "DevelopLot", "FloorsToBuild", "RequiredDemand", "GetLandValueBracketGap", "GetLandValueSupportedFloors", "LandValueIsTooLow", "CanLotUpgradeTo", "LotValueFits" }),
+            ("build", PatchGuard.None, new[] { typeof(World) }, new[] { "GodLoop" }),
         };
 
         /// <summary>

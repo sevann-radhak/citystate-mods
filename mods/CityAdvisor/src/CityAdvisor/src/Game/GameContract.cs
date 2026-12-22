@@ -28,8 +28,28 @@ namespace CityAdvisor.src.Game
 
             bool wealth = Run("wealth fields", log, WealthMembersExist);
             bool classes = Run("class demand fields", log, ClassMembersExist);
+            bool lotCheck = Run("lot check members", log, LotCheckMembersExist);
 
-            return new ContractState { Alerts = alerts, Fleet = fleet, Menus = menus, Wealth = wealth, Classes = classes };
+            return new ContractState { Alerts = alerts, Fleet = fleet, Menus = menus, Wealth = wealth, Classes = classes, LotCheck = lotCheck };
+        }
+
+        /// <summary>What the lot list reads (design 4.1, 4.9). CanLotUpgradeTo is private and optional: LotCheckReader calls it by reflection.</summary>
+        private static bool LotCheckMembersExist()
+        {
+            return HasMethods(typeof(Economy), "DevelopLot", "FloorsToBuild", "RequiredDemand", "GetLandValueBracketGap", "GetLandValueSupportedFloors",
+                    "LandValueIsTooLow", "GetLotWealthPotential")
+                && HasFields(typeof(Economy), "toDevelop", "ConstructionDemandMargin", "LandValueBracketRoll")
+                && HasMethods(typeof(EstateUtils), "GetAllowedEstates", "GetEstateAbove", "ZoningFloors")
+                && HasMethods(typeof(PowerWaterWaste), "HasEnoughCapacity")
+                && HasFields(typeof(PowerWaterWaste), "power_Consumption", "power_Capacity", "water_Consumption", "water_Capacity")
+                && HasFields(typeof(World), "totalMonths")
+                && typeof(World).GetProperty("cityWarmingUp", AnyField) != null
+                && HasFields(typeof(Estate), "demand", "maxDemand")
+                && HasFields(typeof(LotManager), "estateData")
+                && HasFields(typeof(LotUnit), "lostRoadAccess", "floodChecks", "estate")
+                && HasFields(typeof(LotData), "builtMonth", "zoningMaxFloors", "floorsReal", "state", "booleans")
+                && HasMethods(typeof(LotData), "Occupants")
+                && HasFields(typeof(EstateData), "minLandValue");
         }
 
         /// <summary>What HomeWealthReader reads (P1).</summary>

@@ -84,6 +84,9 @@ namespace CityAdvisor.src.Game
         /// <summary>The error of the last read of the wealth values (CityState.WealthHomes is then null). Null when all went well.</summary>
         public string WealthReadError { get; private set; }
 
+        /// <summary>1.6.0 §4.9.8: why "Ver dónde" was not read in the last scan. Null when it was.</summary>
+        public string ZoneReadError { get; private set; }
+
         /// <summary>The error of the last read of the abandon counters (P3: they are then 0). Null when all went well.</summary>
         public string AbandonReadError { get; private set; }
 

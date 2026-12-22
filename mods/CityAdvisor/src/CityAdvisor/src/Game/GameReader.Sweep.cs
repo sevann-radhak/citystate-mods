@@ -60,6 +60,13 @@ namespace CityAdvisor.src.Game
         public int ResidentialLots;
         public bool HasFire;
 
+        /// <summary>1.6.0 §4.9.8: "Ver dónde". The sector (index in Sectors) with the most demand when the sweep began; -1: not read.</summary>
+        internal int ZoneSector = -1;
+        internal List<CityAdvisor.src.Core.Zoning.ZoneLot> ZoneLots;
+        internal List<CityAdvisor.src.Core.Zoning.ZoneCause> ZoneCauses;
+        internal int ZoneEmpty;
+        internal string ZoneError;
+
         // Jobs.
         internal readonly int[] SectorJobs = new int[6];
         internal int FreeJobs, Low, Middle, Upper;
@@ -126,6 +133,11 @@ namespace CityAdvisor.src.Game
             ToAbandon = HomeWealthReader.AbandonSet();
             ResidentialLots = 0;
             HasFire = false;
+            ZoneSector = -1;
+            ZoneLots = new List<CityAdvisor.src.Core.Zoning.ZoneLot>();
+            ZoneCauses = new List<CityAdvisor.src.Core.Zoning.ZoneCause>();
+            ZoneEmpty = 0;
+            ZoneError = null;
             System.Array.Clear(SectorJobs, 0, SectorJobs.Length);
             FreeJobs = Low = Middle = Upper = 0;
             JobsError = null;
@@ -187,12 +199,67 @@ namespace CityAdvisor.src.Game
                 alertSpots = s.Spots;
                 ReadAlertList(s);
                 s.Population = World._ != null ? World._.population : 0f;
+                try
+                {
+                    s.ZoneSector = TopSector();
+                }
+                catch (System.Exception e)
+                {
+                    s.ZoneError = e.GetType().Name + ": " + e.Message;
+                }
             }
             if ((parts & SweepParts.Buildings) != 0)
             {
                 peoplePerUnit.Clear();
             }
             return s;
+        }
+
+        /// <summary>The sector with the most demand (1 or more, as DevelopLot asks). -1: none, or the game warms up (its values are not real yet).</summary>
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
+        private static int TopSector()
+        {
+            World world = World._;
+            if (world == null || world.estateManager == null || world.economy == null || World.cityWarmingUp)
+            {
+                return -1;
+            }
+            int best = -1;
+            float most = 1f;
+            for (int k = 0; k < Sectors.Length; k++)
+            {
+                float demand = world.estateManager.Get(Sectors[k]).demand;
+                if (demand >= most && (best < 0 || demand > most))
+                {
+                    best = k;
+                    most = demand;
+                }
+            }
+            return best;
+        }
+
+        /// <summary>
+        /// 1.6.0 §4.9.8: one lot for "Ver dónde": whether its land fits the sector, and, when it is vacant and allows the sector, what keeps
+        /// it empty (the first 20). Runs inside the sweep, with its time budget.
+        /// </summary>
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
+        private static void AddZoneLot(LotSweep s, LotUnit lu, LotData data)
+        {
+            EstateType sector = Sectors[s.ZoneSector];
+            s.ZoneLots.Add(new CityAdvisor.src.Core.Zoning.ZoneLot
+            {
+                At = new CityAdvisor.src.Core.Zoning.ZonePoint(data.center.x, data.center.z),
+                Fits = LotCheckReader.LandFits(lu, sector),
+            });
+            if (data.state != LotState.Vacant || System.Array.IndexOf(EstateUtils.GetAllowedEstates(lu.rci, data.booleans), sector) < 0)
+            {
+                return;
+            }
+            s.ZoneEmpty++;
+            if (s.ZoneCauses.Count < CityAdvisor.src.Core.Zoning.ZoneFacts.MaxCauses)
+            {
+                s.ZoneCauses.Add(LotCheckReader.CauseOf(lu, sector));
+            }
         }
 
         /// <summary>
@@ -388,6 +455,18 @@ namespace CityAdvisor.src.Game
             if (rci == RCI.R)
             {
                 s.ResidentialLots++;
+            }
+
+            if (s.ZoneSector >= 0 && s.ZoneError == null && rci != RCI.S && state != LotState.Provisional)
+            {
+                try
+                {
+                    AddZoneLot(s, lu, data);
+                }
+                catch (System.Exception e)
+                {
+                    s.ZoneError = e.GetType().Name + ": " + e.Message;   // No "Ver dónde": the cards stay as before
+                }
             }
 
             if (built && lu.serviceType == ServiceType.Fire)
@@ -806,6 +885,7 @@ namespace CityAdvisor.src.Game
             TrafficManager traffic = TrafficManager._;
             WealthReadError = s.WealthError;
             AbandonReadError = s.AbandonError;
+            ZoneReadError = s.ZoneError;
             return new CityState
             {
                 IsBankrupt = Budget._ != null && Budget._.IsBankrupt(),
@@ -828,6 +908,10 @@ namespace CityAdvisor.src.Game
                 CrimeClasses = s.CrimeClasses,
                 AlertSpots = s.Spots,
                 Jobs = s.Jobs,
+                Zone = s.ZoneSector < 0 || s.ZoneError != null ? null : new CityAdvisor.src.Core.Zoning.ZoneFacts
+                {
+                    Sector = s.ZoneSector, Lots = s.ZoneLots, EmptyLots = s.ZoneEmpty, Causes = s.ZoneCauses,
+                },
                 AlertLots = s.AlertLots,
                 Overview = overview,
                 Parks = s.Parks,

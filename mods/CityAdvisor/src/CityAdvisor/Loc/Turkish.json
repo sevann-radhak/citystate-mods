@@ -4867,6 +4867,166 @@
     {
       "key": "cityadvisor.result.title.plan",
       "text": "Sonuç: {0}"
+    },
+    {
+      "key": "cityadvisor.lotCheck.title.empty",
+      "text": "Burada neden hiçbir şey inşa edilmiyor"
+    },
+    {
+      "key": "cityadvisor.lotCheck.title.up",
+      "text": "Bu bina neden yükselmiyor"
+    },
+    {
+      "key": "cityadvisor.lotCheck.access",
+      "text": "Yol ve kuru arazi"
+    },
+    {
+      "key": "cityadvisor.lotCheck.utilities",
+      "text": "Şehirde yeterli elektrik ve su"
+    },
+    {
+      "key": "cityadvisor.lotCheck.demand",
+      "text": "{0} talebi: şu an {1}, gereken {2}"
+    },
+    {
+      "key": "cityadvisor.lotCheck.landMin",
+      "text": "Arazi değeri: şu an {0}, gereken {1}"
+    },
+    {
+      "key": "cityadvisor.lotCheck.landFit",
+      "text": "Arazi, 100 denemeden yaklaşık {1} tanesinde {0} için uygun"
+    },
+    {
+      "key": "cityadvisor.lotCheck.wait",
+      "text": "Son işten bu yana 3 ay: {0} kaldı"
+    },
+    {
+      "key": "cityadvisor.lotCheck.wealth",
+      "text": "Evlerin zenginliği: şu an {0}, gereken {1}"
+    },
+    {
+      "key": "cityadvisor.lotCheck.allowed",
+      "text": "Bu bölgede {0} izinli"
+    },
+    {
+      "key": "cityadvisor.lotCheck.half",
+      "text": "Yeni bina sakinlerin en az yarısını tutar"
+    },
+    {
+      "key": "cityadvisor.lotCheck.ok",
+      "text": "Her şey hazır. Oyun her seferinde birkaç parseli inşa eder: bekle."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.utilities",
+      "text": "Önce {0} ekle. O zamana kadar şehrin tamamında hiçbir şey inşa edilmez."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.demand",
+      "text": "Şimdilik daha fazla {0} bölgesi belirleme. Talep yükselene kadar bekle."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.smaller",
+      "text": "Bu parsel talep için fazla büyük. Küçültün veya minimum kat sayısını düşürün."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.allow",
+      "text": "Bu bölgede {0} izni ver."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.wait",
+      "text": "Yapılacak bir şey yok: bekle."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.floors",
+      "text": "Bölgenin en yüksek kat sayısını artırın."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.road",
+      "text": "Bu parselin önüne bir yol bağlayın."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.flood",
+      "text": "Bu parseli su kaplıyor. Daha yüksek bir yere bölge belirleyin veya suyun çekmesini bekleyin."
+    },
+    {
+      "key": "cityadvisor.lotCheck.waitOk",
+      "text": "Son işten bu yana 3 ay"
+    },
+    {
+      "key": "cityadvisor.lotCheck.allowedAny",
+      "text": "Bu bölgede en az bir sınıf izinli"
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.allowAny",
+      "text": "Bu bölgede en az bir sınıfa izin ver."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.demandWait",
+      "text": "{0} talebinin yükselmesini bekle."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.land",
+      "text": "Yakındaki parklar ve hizmetlerle arazi değerini yükselt veya daha düşük bir sınıfa izin ver."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.landHome",
+      "text": "Yakındaki parklar ve hizmetlerle arazi değerini yükselt."
+    },
+    {
+      "key": "cityadvisor.lotCheck.landZone",
+      "text": "Bölge bu binanın sahip olduğundan daha az kata izin veriyor"
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.landCheap",
+      "text": "Buradaki arazi {0} için çok ucuz. Değerini artır veya daha düşük bir sınıfa izin ver."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.landDear",
+      "text": "Buradaki arazi {0} için çok pahalı. Daha yüksek bir sınıfa izin ver veya en yüksek kat sayısını artır."
+    },
+    {
+      "key": "cityadvisor.lotCheck.noteBusiness",
+      "text": "Dükkânlar, ofisler ve sanayi için bu liste yalnızca boş parselleri kapsar."
+    },
+    {
+      "key": "cityadvisor.contract.lotCheck",
+      "text": "neden hiçbir şey inşa edilmiyor"
+    },
+    {
+      "key": "cityadvisor.zone.show",
+      "text": "Nerede olduğunu göster"
+    },
+    {
+      "key": "cityadvisor.zone.emptyFirst",
+      "text": "Zaten {1} için {0} boş parselin var. Önce onları doldur."
+    },
+    {
+      "key": "cityadvisor.zone.areas",
+      "text": "İşaretli sokaklarda {0} için uygun arazi ve yakında {1} işsiz kişi var. Yanlarında boş arazi ara."
+    },
+    {
+      "key": "cityadvisor.zone.emptyCause",
+      "text": "Zaten {1} için {0} boş parselin var. Çoğu şunu bekliyor: {2}."
+    },
+    {
+      "key": "cityadvisor.zone.cause.access",
+      "text": "bir yol veya kuru arazi"
+    },
+    {
+      "key": "cityadvisor.zone.cause.utilities",
+      "text": "şehirdeki elektrik veya su"
+    },
+    {
+      "key": "cityadvisor.zone.cause.demand",
+      "text": "daha fazla talep"
+    },
+    {
+      "key": "cityadvisor.zone.cause.land",
+      "text": "farklı değerde arazi"
+    },
+    {
+      "key": "cityadvisor.zone.cause.turn",
+      "text": "inşa edilme sıraları"
     }
   ]
 }

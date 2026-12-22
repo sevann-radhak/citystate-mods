@@ -14,6 +14,9 @@ namespace CityAdvisor.src.Core.Robustness
         public bool Wealth { get; init; } = true;
         public bool Classes { get; init; } = true;
 
+        /// <summary>The game's build rules match the list "why nothing is built" (design 4.9.6). False: the list is hidden.</summary>
+        public bool LotCheck { get; init; } = true;
+
         /// <summary>The investment rule of the taxes is the one of the base game (design 2.3). False: the tax advice shows no jobs or investment.</summary>
         public bool Investment { get; init; } = true;
 
@@ -40,6 +43,7 @@ namespace CityAdvisor.src.Core.Robustness
             if (!Menus) { keys.Add("cityadvisor.contract.menus"); }
             if (!Wealth) { keys.Add("cityadvisor.contract.wealth"); }
             if (!Classes) { keys.Add("cityadvisor.contract.classes"); }
+            if (!LotCheck) { keys.Add("cityadvisor.contract.lotCheck"); }
             return keys;
         }
     }

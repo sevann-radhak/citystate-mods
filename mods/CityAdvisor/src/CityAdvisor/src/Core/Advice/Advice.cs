@@ -47,6 +47,9 @@ namespace CityAdvisor.src.Core.Advising
         /// <summary>1.5.0 P4: marks the streets of the bus lane corridor card ("Show the streets").</summary>
         CorridorStreets,
 
+        /// <summary>1.6.0 §4.3: marks the streets where a new zone of jobs has land that fits and people without work near ("Ver dónde").</summary>
+        ZoneStreets,
+
         /// <summary>1.5.0 P5: marks the part of a detour in red (the old way) and in green (the new way) ("Show the detour").</summary>
         Detour,
 

@@ -49,6 +49,12 @@ namespace CityAdvisor.src.Core.Outcomes
         /// <summary>The text after "Solution:". Null when there is none.</summary>
         public string Fix { get; init; }
 
+        /// <summary>The list "why nothing is built" / "why this does not move up" of the lot (1.6.0 §4). Null: no list.</summary>
+        public CityAdvisor.src.Core.Zoning.LotListView LotList { get; init; }
+
+        /// <summary>An empty lot: no wealth, no brake. The card shows only the title and the list.</summary>
+        public bool Wealthless { get; init; }
+
         /// <summary>The game's formula changed: only the title and <see cref="HiddenText"/> are shown.</summary>
         public bool Hidden { get; init; }
         public string HiddenText { get; init; }

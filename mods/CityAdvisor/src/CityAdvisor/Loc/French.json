@@ -4867,6 +4867,166 @@
     {
       "key": "cityadvisor.result.title.plan",
       "text": "Résultat : {0}"
+    },
+    {
+      "key": "cityadvisor.lotCheck.title.empty",
+      "text": "Pourquoi rien n'est construit ici"
+    },
+    {
+      "key": "cityadvisor.lotCheck.title.up",
+      "text": "Pourquoi ce bâtiment ne monte pas"
+    },
+    {
+      "key": "cityadvisor.lotCheck.access",
+      "text": "Rue et terrain sec"
+    },
+    {
+      "key": "cityadvisor.lotCheck.utilities",
+      "text": "Assez d'électricité et d'eau dans la ville"
+    },
+    {
+      "key": "cityadvisor.lotCheck.demand",
+      "text": "Demande de {0} : {1} maintenant, {2} nécessaire"
+    },
+    {
+      "key": "cityadvisor.lotCheck.landMin",
+      "text": "Valeur du terrain : {0} maintenant, {1} nécessaire"
+    },
+    {
+      "key": "cityadvisor.lotCheck.landFit",
+      "text": "Le terrain convient à {0} dans environ {1} essais sur 100"
+    },
+    {
+      "key": "cityadvisor.lotCheck.wait",
+      "text": "3 mois depuis les derniers travaux : {0} restants"
+    },
+    {
+      "key": "cityadvisor.lotCheck.wealth",
+      "text": "Richesse des logements : {0} maintenant, {1} nécessaire"
+    },
+    {
+      "key": "cityadvisor.lotCheck.allowed",
+      "text": "{0} autorisé dans cette zone"
+    },
+    {
+      "key": "cityadvisor.lotCheck.half",
+      "text": "Le nouveau bâtiment garde au moins la moitié des habitants"
+    },
+    {
+      "key": "cityadvisor.lotCheck.ok",
+      "text": "Tout est prêt. Le jeu construit quelques lots à la fois : attendez."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.utilities",
+      "text": "Ajoutez d'abord {0}. D'ici là, rien n'est construit dans toute la ville."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.demand",
+      "text": "Ne zonez plus de {0} pour l'instant. Attendez que la demande monte."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.smaller",
+      "text": "Ce lot est trop grand pour la demande. Rendez-le plus petit ou baissez ses étages minimum."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.allow",
+      "text": "Autorisez {0} dans cette zone."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.wait",
+      "text": "Rien à faire : attendez."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.floors",
+      "text": "Augmentez le nombre maximal d'étages de la zone."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.road",
+      "text": "Reliez une rue à l'avant de ce lot."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.flood",
+      "text": "L'eau recouvre ce lot. Zonez sur un terrain plus haut, ou attendez que l'eau baisse."
+    },
+    {
+      "key": "cityadvisor.lotCheck.waitOk",
+      "text": "3 mois depuis les derniers travaux"
+    },
+    {
+      "key": "cityadvisor.lotCheck.allowedAny",
+      "text": "Au moins une classe autorisée dans cette zone"
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.allowAny",
+      "text": "Autorisez au moins une classe dans cette zone."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.demandWait",
+      "text": "Attendez que la demande de {0} monte."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.land",
+      "text": "Augmentez la valeur du terrain avec des parcs et des services à proximité, ou autorisez une classe plus basse."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.landHome",
+      "text": "Augmentez la valeur du terrain avec des parcs et des services à proximité."
+    },
+    {
+      "key": "cityadvisor.lotCheck.landZone",
+      "text": "La zone autorise moins d'étages que ce bâtiment n'en a"
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.landCheap",
+      "text": "Le terrain ici est trop bon marché pour {0}. Augmentez sa valeur, ou autorisez une classe plus basse."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.landDear",
+      "text": "Le terrain ici est trop cher pour {0}. Autorisez une classe plus haute, ou augmentez les étages maximum."
+    },
+    {
+      "key": "cityadvisor.lotCheck.noteBusiness",
+      "text": "Pour les commerces, bureaux et industries, cette liste ne couvre que les lots vides."
+    },
+    {
+      "key": "cityadvisor.contract.lotCheck",
+      "text": "pourquoi rien n'est construit"
+    },
+    {
+      "key": "cityadvisor.zone.show",
+      "text": "Voir où"
+    },
+    {
+      "key": "cityadvisor.zone.emptyFirst",
+      "text": "Vous avez déjà {0} lots vides pour {1}. Remplissez-les d'abord."
+    },
+    {
+      "key": "cityadvisor.zone.areas",
+      "text": "Les rues marquées ont un terrain adapté à {0} et {1} personnes sans emploi à proximité. Cherchez un terrain libre à côté."
+    },
+    {
+      "key": "cityadvisor.zone.emptyCause",
+      "text": "Vous avez déjà {0} lots vides pour {1}. La plupart attendent ceci : {2}."
+    },
+    {
+      "key": "cityadvisor.zone.cause.access",
+      "text": "une rue ou un terrain sec"
+    },
+    {
+      "key": "cityadvisor.zone.cause.utilities",
+      "text": "électricité ou eau dans la ville"
+    },
+    {
+      "key": "cityadvisor.zone.cause.demand",
+      "text": "plus de demande"
+    },
+    {
+      "key": "cityadvisor.zone.cause.land",
+      "text": "un terrain d'une autre valeur"
+    },
+    {
+      "key": "cityadvisor.zone.cause.turn",
+      "text": "leur tour d'être construits"
     }
   ]
 }

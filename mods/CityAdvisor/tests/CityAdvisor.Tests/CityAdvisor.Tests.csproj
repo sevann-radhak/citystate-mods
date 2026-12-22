@@ -14,6 +14,8 @@
   <ItemGroup>
     <!-- The core is compiled from the mod's sources: one code base, no copy. -->
     <Compile Include="..\..\src\CityAdvisor\src\Core\**\*.cs" Link="Core\%(RecursiveDir)%(Filename)%(Extension)" />
+    <!-- Reads and writes settings.json. It uses files only: no game and no Unity. -->
+    <Compile Include="..\..\src\CityAdvisor\src\Game\SettingsStore.cs" Link="Game\SettingsStore.cs" />
   </ItemGroup>
 
   <ItemGroup>

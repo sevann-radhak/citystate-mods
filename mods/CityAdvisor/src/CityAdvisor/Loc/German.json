@@ -4867,6 +4867,166 @@
     {
       "key": "cityadvisor.result.title.plan",
       "text": "Ergebnis: {0}"
+    },
+    {
+      "key": "cityadvisor.lotCheck.title.empty",
+      "text": "Warum hier nichts gebaut wird"
+    },
+    {
+      "key": "cityadvisor.lotCheck.title.up",
+      "text": "Warum dieses Gebäude nicht aufsteigt"
+    },
+    {
+      "key": "cityadvisor.lotCheck.access",
+      "text": "Straße und trockener Boden"
+    },
+    {
+      "key": "cityadvisor.lotCheck.utilities",
+      "text": "Genug Strom und Wasser in der Stadt"
+    },
+    {
+      "key": "cityadvisor.lotCheck.demand",
+      "text": "Nachfrage nach {0}: {1} jetzt, {2} nötig"
+    },
+    {
+      "key": "cityadvisor.lotCheck.landMin",
+      "text": "Grundstückswert: {0} jetzt, {1} nötig"
+    },
+    {
+      "key": "cityadvisor.lotCheck.landFit",
+      "text": "Das Grundstück passt zu {0} bei etwa {1} von 100 Versuchen"
+    },
+    {
+      "key": "cityadvisor.lotCheck.wait",
+      "text": "3 Monate seit der letzten Arbeit: noch {0}"
+    },
+    {
+      "key": "cityadvisor.lotCheck.wealth",
+      "text": "Wohlstand der Wohnungen: {0} jetzt, {1} nötig"
+    },
+    {
+      "key": "cityadvisor.lotCheck.allowed",
+      "text": "{0} in dieser Zone erlaubt"
+    },
+    {
+      "key": "cityadvisor.lotCheck.half",
+      "text": "Das neue Gebäude behält mindestens die Hälfte der Bewohner"
+    },
+    {
+      "key": "cityadvisor.lotCheck.ok",
+      "text": "Alles ist bereit. Das Spiel baut jedes Mal ein paar Grundstücke: warte."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.utilities",
+      "text": "Füge zuerst {0} hinzu. Bis dahin wird in der ganzen Stadt nichts gebaut."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.demand",
+      "text": "Weise jetzt keine weiteren {0} aus. Warte, bis die Nachfrage steigt."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.smaller",
+      "text": "Dieses Grundstück ist zu groß für die Nachfrage. Verkleinere es oder senke die Mindeststockwerke."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.allow",
+      "text": "Erlaube {0} in dieser Zone."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.wait",
+      "text": "Nichts zu tun: warte."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.floors",
+      "text": "Erhöhe die maximalen Stockwerke der Zone."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.road",
+      "text": "Verbinde eine Straße mit der Vorderseite dieses Grundstücks."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.flood",
+      "text": "Wasser bedeckt dieses Grundstück. Weise höher gelegenes Land aus oder warte, bis das Wasser sinkt."
+    },
+    {
+      "key": "cityadvisor.lotCheck.waitOk",
+      "text": "3 Monate seit der letzten Arbeit"
+    },
+    {
+      "key": "cityadvisor.lotCheck.allowedAny",
+      "text": "Mindestens eine Klasse in dieser Zone erlaubt"
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.allowAny",
+      "text": "Erlaube mindestens eine Klasse in dieser Zone."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.demandWait",
+      "text": "Warte, bis die Nachfrage nach {0} steigt."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.land",
+      "text": "Erhöhe den Grundstückswert mit Parks und Diensten in der Nähe, oder erlaube eine niedrigere Klasse."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.landHome",
+      "text": "Erhöhe den Grundstückswert mit Parks und Diensten in der Nähe."
+    },
+    {
+      "key": "cityadvisor.lotCheck.landZone",
+      "text": "Die Zone erlaubt weniger Stockwerke, als dieses Gebäude hat"
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.landCheap",
+      "text": "Das Land hier ist zu billig für {0}. Erhöhe seinen Wert oder erlaube eine niedrigere Klasse."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.landDear",
+      "text": "Das Land hier ist zu teuer für {0}. Erlaube eine höhere Klasse oder erhöhe die maximalen Stockwerke."
+    },
+    {
+      "key": "cityadvisor.lotCheck.noteBusiness",
+      "text": "Bei Läden, Büros und Industrie gilt diese Liste nur für leere Grundstücke."
+    },
+    {
+      "key": "cityadvisor.contract.lotCheck",
+      "text": "warum nichts gebaut wird"
+    },
+    {
+      "key": "cityadvisor.zone.show",
+      "text": "Zeigen, wo"
+    },
+    {
+      "key": "cityadvisor.zone.emptyFirst",
+      "text": "Du hast bereits {0} leere Grundstücke für {1}. Fülle sie zuerst."
+    },
+    {
+      "key": "cityadvisor.zone.areas",
+      "text": "Die markierten Straßen haben Land, das zu {0} passt, und {1} Menschen ohne Arbeit in der Nähe. Suche freies Land daneben."
+    },
+    {
+      "key": "cityadvisor.zone.emptyCause",
+      "text": "Du hast bereits {0} leere Grundstücke für {1}. Die meisten warten darauf: {2}."
+    },
+    {
+      "key": "cityadvisor.zone.cause.access",
+      "text": "eine Straße oder trockenes Land"
+    },
+    {
+      "key": "cityadvisor.zone.cause.utilities",
+      "text": "Strom oder Wasser in der Stadt"
+    },
+    {
+      "key": "cityadvisor.zone.cause.demand",
+      "text": "mehr Nachfrage"
+    },
+    {
+      "key": "cityadvisor.zone.cause.land",
+      "text": "Land mit anderem Wert"
+    },
+    {
+      "key": "cityadvisor.zone.cause.turn",
+      "text": "die Reihe, gebaut zu werden"
     }
   ]
 }

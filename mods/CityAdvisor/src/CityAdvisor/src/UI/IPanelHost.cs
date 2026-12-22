@@ -60,6 +60,9 @@ namespace CityAdvisor.src.UI
         /// <summary>What the goal plans of the City mode read, from the last scan. Null before the first scan.</summary>
         CityAdvisor.src.Core.City.CoachInputs CoachInputs { get; }
 
+        /// <summary>1.6.0 §4.3: where to zone for jobs, for the goal plans. Null when not known.</summary>
+        CityAdvisor.src.Core.Zoning.ZoneGuide Zone { get; }
+
         /// <summary>Which parts of the mod match the game (version check). A part that is off is not drawn.</summary>
         CityAdvisor.src.Core.Robustness.ContractState Contract { get; }
 

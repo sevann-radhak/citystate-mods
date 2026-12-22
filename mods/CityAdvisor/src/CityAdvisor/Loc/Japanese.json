@@ -4867,6 +4867,166 @@
     {
       "key": "cityadvisor.result.title.plan",
       "text": "結果：{0}"
+    },
+    {
+      "key": "cityadvisor.lotCheck.title.empty",
+      "text": "ここに建たない理由"
+    },
+    {
+      "key": "cityadvisor.lotCheck.title.up",
+      "text": "この建物が上の階層に上がらない理由"
+    },
+    {
+      "key": "cityadvisor.lotCheck.access",
+      "text": "道路と乾いた土地"
+    },
+    {
+      "key": "cityadvisor.lotCheck.utilities",
+      "text": "市内の電力と水が十分"
+    },
+    {
+      "key": "cityadvisor.lotCheck.demand",
+      "text": "{0}の需要: 現在{1}、必要{2}"
+    },
+    {
+      "key": "cityadvisor.lotCheck.landMin",
+      "text": "地価: 現在{0}、必要{1}"
+    },
+    {
+      "key": "cityadvisor.lotCheck.landFit",
+      "text": "100回の試行のうち約{1}回、この土地は{0}に合う"
+    },
+    {
+      "key": "cityadvisor.lotCheck.wait",
+      "text": "前回の工事から3か月: あと{0}"
+    },
+    {
+      "key": "cityadvisor.lotCheck.wealth",
+      "text": "住宅の富: 現在{0}、必要{1}"
+    },
+    {
+      "key": "cityadvisor.lotCheck.allowed",
+      "text": "このゾーンで{0}が許可されている"
+    },
+    {
+      "key": "cityadvisor.lotCheck.half",
+      "text": "新しい建物は住人の少なくとも半分を保つ"
+    },
+    {
+      "key": "cityadvisor.lotCheck.ok",
+      "text": "準備は整っています。ゲームは毎回少数の区画を建てるので、待ってください。"
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.utilities",
+      "text": "先に{0}を追加してください。それまで街全体で何も建ちません。"
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.demand",
+      "text": "今は{0}のゾーニングを増やさないでください。需要が上がるまで待ちます。"
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.smaller",
+      "text": "この区画は需要に対して大きすぎます。小さくするか、最低階数を下げてください。"
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.allow",
+      "text": "このゾーンで{0}を許可してください。"
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.wait",
+      "text": "何もせず待ってください。"
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.floors",
+      "text": "ゾーンの最大階数を上げてください。"
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.road",
+      "text": "この区画の正面に道路をつないでください。"
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.flood",
+      "text": "この区画は水に覆われています。高い場所にゾーニングするか、水が引くまで待ってください。"
+    },
+    {
+      "key": "cityadvisor.lotCheck.waitOk",
+      "text": "前回の工事から3か月"
+    },
+    {
+      "key": "cityadvisor.lotCheck.allowedAny",
+      "text": "このゾーンで少なくとも1つのクラスが許可されている"
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.allowAny",
+      "text": "このゾーンで少なくとも1つのクラスを許可してください。"
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.demandWait",
+      "text": "{0}の需要が上がるまで待ってください。"
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.land",
+      "text": "近くの公園やサービスで地価を上げるか、より低いクラスを許可してください。"
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.landHome",
+      "text": "近くの公園やサービスで地価を上げてください。"
+    },
+    {
+      "key": "cityadvisor.lotCheck.landZone",
+      "text": "ゾーンの階数上限がこの建物の階数より少ない"
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.landCheap",
+      "text": "ここの土地は{0}には安すぎます。地価を上げるか、より低いクラスを許可してください。"
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.landDear",
+      "text": "ここの土地は{0}には高すぎます。より高いクラスを許可するか、最大階数を上げてください。"
+    },
+    {
+      "key": "cityadvisor.lotCheck.noteBusiness",
+      "text": "店舗、オフィス、工業では、このリストは空き区画のみが対象です。"
+    },
+    {
+      "key": "cityadvisor.contract.lotCheck",
+      "text": "建たない理由"
+    },
+    {
+      "key": "cityadvisor.zone.show",
+      "text": "場所を表示"
+    },
+    {
+      "key": "cityadvisor.zone.emptyFirst",
+      "text": "{1}向けの空き区画が既に{0}あります。まずそれを埋めてください。"
+    },
+    {
+      "key": "cityadvisor.zone.areas",
+      "text": "印の付いた道路には{0}に合う土地があり、近くに仕事のない人が{1}人います。横の空き地を探してください。"
+    },
+    {
+      "key": "cityadvisor.zone.emptyCause",
+      "text": "{1}向けの空き区画が既に{0}あります。その多くは次を待っています: {2}。"
+    },
+    {
+      "key": "cityadvisor.zone.cause.access",
+      "text": "道路または乾いた土地"
+    },
+    {
+      "key": "cityadvisor.zone.cause.utilities",
+      "text": "市内の電力または水"
+    },
+    {
+      "key": "cityadvisor.zone.cause.demand",
+      "text": "需要の増加"
+    },
+    {
+      "key": "cityadvisor.zone.cause.land",
+      "text": "別の価値の土地"
+    },
+    {
+      "key": "cityadvisor.zone.cause.turn",
+      "text": "建設の順番待ち"
     }
   ]
 }

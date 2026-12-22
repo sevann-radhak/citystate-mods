@@ -63,7 +63,8 @@ namespace CityAdvisor.src.Core.Localization
             // Buildings of the service that are off: switch them on first, build after.
             if (advice.FixFirst != null && advice.FixFirst.Count > 0)
             {
-                fix = string.Join("\n", advice.FixFirst.Select(Name)) + "\n" + fix;
+                string first = string.Join("\n", advice.FixFirst.Select(Name));
+                fix = fix.Length == 0 ? first : first + "\n" + fix;   // 1.6.0 §4.3: a card may have only these lines
             }
             return advice.FixAfter == null || advice.FixAfter.Count == 0 ? fix : fix + "\n" + string.Join("\n", advice.FixAfter.Select(Name));
         }

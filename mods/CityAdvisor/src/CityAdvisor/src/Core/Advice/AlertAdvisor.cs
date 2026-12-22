@@ -113,14 +113,14 @@ namespace CityAdvisor.src.Core.Advising
             int jobless = jobs?.Jobless ?? 0;
             int free = jobs?.FreeBusinessJobs ?? 0;
             JobsFix fix = JobsFixOf(city, jobs, jobless, free);
-            return Base("alert|jobs", AlertKeys.JobsTitle, count, Impact.Social, counts, city, GameAlert.Unemployed, GameAlert.UnemployedWarning) with
+            return WithZone(city, fix, Base("alert|jobs", AlertKeys.JobsTitle, count, Impact.Social, counts, city, GameAlert.Unemployed, GameAlert.UnemployedWarning) with
             {
                 CauseKey = AlertKeys.JobsCause,
                 ConsequenceKey = TextKeys.ConsequenceAlertJobs,
                 FixKey = fix.Key,
                 NoteKey = SmallCityNote(city, jobs) ? AlertKeys.JobsNoteSmall : null,
                 Args = JobsArgs(count, jobs, jobless, free, fix),
-            };
+            });
         }
 
         /// <summary>
@@ -138,7 +138,7 @@ namespace CityAdvisor.src.Core.Advising
 
             bool stop = jobs.ShownRate >= GrowthStopRate;
             JobsFix fix = JobsFixOf(city, jobs, jobs.Jobless, jobs.FreeBusinessJobs);
-            return new Advice
+            return WithZone(city, fix, new Advice
             {
                 Id = "jobs|growth",
                 Domain = AdviceDomain.Services,
@@ -152,7 +152,13 @@ namespace CityAdvisor.src.Core.Advising
                 Impact = Impact.Social,
                 // 1.3.2: the title and the cause show the same rate, the one the game shows ("10%" and "11%" on one card read as an error).
                 Args = JobsArgs((int)Math.Floor(jobs.ShownRate), jobs, jobs.Jobless, jobs.FreeBusinessJobs, fix, (int)Math.Floor(jobs.ShownRate)),
-            };
+            });
+        }
+
+        /// <summary>1.6.0 §4.3: a card that asks for a zone also says which empty lots exist and where the land fits ("Ver dónde").</summary>
+        private static Advice WithZone(CitySnapshot city, JobsFix fix, Advice card)
+        {
+            return fix.Key == AlertKeys.JobsFixZone && city.Zone != null ? city.Zone.ApplyTo(card) : card;
         }
 
         /// <summary>

@@ -1,0 +1,157 @@
+using System.Collections.Generic;
+using CityAdvisor.src.Core.Domain;
+using CityAdvisor.src.Core.Localization;
+
+namespace CityAdvisor.src.Core.Zoning
+{
+    /// <summary>One line of the list, as the card shows it.</summary>
+    public sealed class LotListLine
+    {
+        public string Text;
+        public bool Met;
+        public bool Gray;           // After the first line not met: shown without an action
+    }
+
+    /// <summary>The whole list of a lot, as the card shows it. Advice is the action of the first line not met, or the "ready" text.</summary>
+    public sealed class LotListView
+    {
+        public string Title;
+        public IReadOnlyList<LotListLine> Lines;
+        public string Advice;       // Null: the first line not met has no action of its own (the brake of the card)
+        public string Note;         // Null: no note
+    }
+
+    /// <summary>Turns a <see cref="LotCheckResult"/> into the lines and the action of the card (design 4.2, 4.4, 4.9.4, 4.9.5). Pure.</summary>
+    public static class LotCheckText
+    {
+        /// <summary>Null when the lot has no list. business: the lot is a shop, office or industry lot (the note of the empty lots).</summary>
+        public static LotListView Build(LotCheckResult result, TextFormatter text, bool business = false)
+        {
+            if (result == null || !result.HasList)
+            {
+                return null;
+            }
+
+            List<LotListLine> lines = new();
+            int first = result.FirstFailing;
+            string advice = null;
+            for (int i = 0; i < result.Rows.Count; i++)
+            {
+                LotCheckRow row = result.Rows[i];
+                lines.Add(new LotListLine { Text = LineText(row, result.Empty, text), Met = row.Met, Gray = first >= 0 && i > first });
+                if (i == first)
+                {
+                    advice = ActionText(row, result.Empty, text);
+                }
+            }
+
+            return new LotListView
+            {
+                Title = text.Get(result.Empty ? LotCheckKeys.TitleEmpty : LotCheckKeys.TitleUp),
+                Lines = lines,
+                Advice = first < 0 ? text.Get(LotCheckKeys.Ok) : advice,
+                Note = result.Empty && business ? text.Get(LotCheckKeys.NoteBusiness) : null,
+            };
+        }
+
+        /// <summary>The name of a class in the texts; the code itself when the game's name is unknown.</summary>
+        public static string ClassName(string estate, TextFormatter text)
+        {
+            string key = LotCheckKeys.ClassName(estate);
+            return key == null ? estate ?? string.Empty : text.Get(key);
+        }
+
+        /// <summary>The text of the line, with the numbers it shows.</summary>
+        public static string LineText(LotCheckRow row, bool empty, TextFormatter text)
+        {
+            switch (row.Step)
+            {
+                case LotCheckStep.Access:
+                    return text.Get(LotCheckKeys.Access);
+                case LotCheckStep.Utilities:
+                    return text.Get(LotCheckKeys.Utilities);
+                case LotCheckStep.Wait:
+                    return row.Met ? text.Get(LotCheckKeys.WaitOk) : text.Get(LotCheckKeys.Wait, (int)(row.Needed - row.Now));
+                case LotCheckStep.Wealth:
+                    return text.Get(LotCheckKeys.Wealth, Rounding.Whole((float)row.Now), Rounding.Whole((float)row.Needed));
+                case LotCheckStep.ClassAllowed:
+                    return empty ? text.Get(LotCheckKeys.AllowedAny) : text.Get(LotCheckKeys.Allowed, ClassName(row.Estate, text));
+                case LotCheckStep.Demand:
+                    return text.Get(LotCheckKeys.Demand, ClassName(row.Estate, text), Rounding.Whole((float)row.Now), Rounding.Whole((float)row.Needed));
+                case LotCheckStep.LandMin:
+                    return row.ZoneTooLow
+                        ? text.Get(LotCheckKeys.LandZone)
+                        : text.Get(LotCheckKeys.LandMin, Rounding.Whole((float)row.Now), Rounding.Whole((float)row.Needed));
+                case LotCheckStep.LandFit:
+                    return text.Get(LotCheckKeys.LandFit, ClassName(row.Estate, text), row.Fit);
+                case LotCheckStep.HalfKept:
+                    return text.Get(LotCheckKeys.Half);
+                default:
+                    return string.Empty;
+            }
+        }
+
+        /// <summary>The action of the first line not met. Null when it has none of its own.</summary>
+        public static string ActionText(LotCheckRow row, bool empty, TextFormatter text)
+        {
+            switch (row.Step)
+            {
+                case LotCheckStep.Access:
+                    return text.Get((row.Missing & LotMissing.Road) != 0 ? LotCheckKeys.FixRoad : LotCheckKeys.FixFlood);
+                case LotCheckStep.Utilities:
+                    return text.Get(LotCheckKeys.FixUtilities, UtilityNames(row.Missing, text));
+                case LotCheckStep.Wait:
+                    return text.Get(LotCheckKeys.FixWait);
+                case LotCheckStep.Wealth:
+                    return null;   // The brake of the card says it
+                case LotCheckStep.ClassAllowed:
+                    return empty ? text.Get(LotCheckKeys.FixAllowAny) : text.Get(LotCheckKeys.FixAllow, ClassName(row.Estate, text));
+                case LotCheckStep.Demand:
+                    if (row.TooLarge)
+                    {
+                        return text.Get(LotCheckKeys.FixSmaller);
+                    }
+                    return text.Get(empty ? LotCheckKeys.FixDemand : LotCheckKeys.FixDemandWait, ClassName(row.Estate, text));
+                case LotCheckStep.LandMin:
+                    if (row.ZoneTooLow)
+                    {
+                        return text.Get(LotCheckKeys.FixFloors);
+                    }
+                    return text.Get(empty ? LotCheckKeys.FixLand : LotCheckKeys.FixLandHome);
+                case LotCheckStep.LandFit:
+                    if (empty)
+                    {
+                        return text.Get(row.FitSide > 0 ? LotCheckKeys.FixLandDear : LotCheckKeys.FixLandCheap, ClassName(row.Estate, text));
+                    }
+                    return row.FitSide > 0
+                        ? text.Get(LotCheckKeys.FixLandDear, ClassName(row.Estate, text))
+                        : text.Get(LotCheckKeys.FixLandHome);
+                case LotCheckStep.HalfKept:
+                    switch (row.HalfLimit)
+                    {
+                        case HalfLimit.Demand: return text.Get(LotCheckKeys.FixDemandWait, ClassName(row.Estate, text));
+                        case HalfLimit.Zone: return text.Get(LotCheckKeys.FixFloors);
+                        case HalfLimit.Land: return text.Get(LotCheckKeys.FixLandHome);
+                        default: return null;
+                    }
+                default:
+                    return null;
+            }
+        }
+
+        /// <summary>"Energy", "water" or both, in the words of the card's categories.</summary>
+        public static string UtilityNames(LotMissing missing, TextFormatter text)
+        {
+            List<string> names = new();
+            if ((missing & LotMissing.Power) != 0)
+            {
+                names.Add(text.Get(LotCheckKeys.Energy));
+            }
+            if ((missing & LotMissing.Water) != 0)
+            {
+                names.Add(text.Get(LotCheckKeys.Water));
+            }
+            return string.Join(", ", names);
+        }
+    }
+}

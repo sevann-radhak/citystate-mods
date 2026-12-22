@@ -4863,6 +4863,166 @@
     {
       "key": "cityadvisor.result.title.plan",
       "text": "Result: {0}"
+    },
+    {
+      "key": "cityadvisor.lotCheck.title.empty",
+      "text": "Why nothing is built here"
+    },
+    {
+      "key": "cityadvisor.lotCheck.title.up",
+      "text": "Why this building does not move up"
+    },
+    {
+      "key": "cityadvisor.lotCheck.access",
+      "text": "Street and dry land"
+    },
+    {
+      "key": "cityadvisor.lotCheck.utilities",
+      "text": "Enough power and water in the city"
+    },
+    {
+      "key": "cityadvisor.lotCheck.demand",
+      "text": "Demand of {0}: {1} now, {2} needed"
+    },
+    {
+      "key": "cityadvisor.lotCheck.landMin",
+      "text": "Land value: {0} now, {1} needed"
+    },
+    {
+      "key": "cityadvisor.lotCheck.landFit",
+      "text": "The land fits {0} in about {1} of 100 tries"
+    },
+    {
+      "key": "cityadvisor.lotCheck.wait",
+      "text": "3 months since the last work: {0} left"
+    },
+    {
+      "key": "cityadvisor.lotCheck.wealth",
+      "text": "Wealth of the homes: {0} now, {1} needed"
+    },
+    {
+      "key": "cityadvisor.lotCheck.allowed",
+      "text": "{0} allowed in this zone"
+    },
+    {
+      "key": "cityadvisor.lotCheck.half",
+      "text": "The new building keeps at least half of the residents"
+    },
+    {
+      "key": "cityadvisor.lotCheck.ok",
+      "text": "Everything is ready. The game builds a few lots each time: wait."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.utilities",
+      "text": "Add {0} first. Until then, nothing is built in the whole city."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.demand",
+      "text": "Do not zone more {0} now. Wait until its demand goes up."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.smaller",
+      "text": "This lot is too big for the demand. Make it smaller, or lower its minimum floors."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.allow",
+      "text": "Allow {0} in this zone."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.wait",
+      "text": "Nothing to do: wait."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.floors",
+      "text": "Raise the maximum floors of the zone."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.road",
+      "text": "Connect a street to the front of this lot."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.flood",
+      "text": "Water covers this lot. Zone on higher ground, or wait until the water goes down."
+    },
+    {
+      "key": "cityadvisor.lotCheck.waitOk",
+      "text": "3 months since the last work"
+    },
+    {
+      "key": "cityadvisor.lotCheck.allowedAny",
+      "text": "At least one class allowed in this zone"
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.allowAny",
+      "text": "Allow at least one class in this zone."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.demandWait",
+      "text": "Wait until the demand of {0} goes up."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.land",
+      "text": "Raise the land value with parks and services nearby, or allow a lower class."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.landHome",
+      "text": "Raise the land value with parks and services nearby."
+    },
+    {
+      "key": "cityadvisor.lotCheck.landZone",
+      "text": "The zone allows fewer floors than this building has"
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.landCheap",
+      "text": "The land here is too cheap for {0}. Raise its value, or allow a lower class."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.landDear",
+      "text": "The land here is too expensive for {0}. Allow a higher class, or raise the maximum floors."
+    },
+    {
+      "key": "cityadvisor.lotCheck.noteBusiness",
+      "text": "For shops, offices and industry, this list covers empty lots only."
+    },
+    {
+      "key": "cityadvisor.contract.lotCheck",
+      "text": "why nothing is built"
+    },
+    {
+      "key": "cityadvisor.zone.show",
+      "text": "Show where"
+    },
+    {
+      "key": "cityadvisor.zone.emptyFirst",
+      "text": "You already have {0} empty lots for {1}. Fill them first."
+    },
+    {
+      "key": "cityadvisor.zone.areas",
+      "text": "The marked streets have land that fits {0}, and {1} people without a job near. Look for free land beside them."
+    },
+    {
+      "key": "cityadvisor.zone.emptyCause",
+      "text": "You already have {0} empty lots for {1}. Most of them wait for this: {2}."
+    },
+    {
+      "key": "cityadvisor.zone.cause.access",
+      "text": "a street or dry land"
+    },
+    {
+      "key": "cityadvisor.zone.cause.utilities",
+      "text": "power or water in the city"
+    },
+    {
+      "key": "cityadvisor.zone.cause.demand",
+      "text": "more demand"
+    },
+    {
+      "key": "cityadvisor.zone.cause.land",
+      "text": "land of another value"
+    },
+    {
+      "key": "cityadvisor.zone.cause.turn",
+      "text": "their turn to be built"
     }
   ]
 }

@@ -31,14 +31,14 @@ namespace CityAdvisor.src.Core.Pipeline
                 report.Trends = input.Trends ?? CityAdvisor.src.Core.City.CityTrends.None;
                 double analysisMs = clock.Elapsed.TotalMilliseconds;
 
-                CitySnapshot snapshot = new(report, input.City, input.Services);
+                CitySnapshot snapshot = new(report, input.City, input.Services, CityAdvisor.src.Core.Zoning.ZoneGuide.Of(input.City, input.BusAdvice?.Roads));
                 List<Advice> baseCards = new();
                 foreach (IAdvisor advisor in Advisors)
                 {
                     baseCards.AddRange(advisor.Evaluate(snapshot));
                 }
 
-                return Finish(input, report, baseCards, analysisMs, clock, reused: false);
+                return Finish(input, report, baseCards, snapshot.Zone, analysisMs, clock, reused: false);
             }
             catch (Exception e)
             {
@@ -73,7 +73,7 @@ namespace CityAdvisor.src.Core.Pipeline
                     throw new ArgumentNullException(nameof(input));
                 }
 
-                return Finish(input, previous.Report, new List<Advice>(previous.BaseCards), 0d, clock, reused: true);
+                return Finish(input, previous.Report, new List<Advice>(previous.BaseCards), previous.Zone, 0d, clock, reused: true);
             }
             catch (Exception e)
             {
@@ -87,7 +87,8 @@ namespace CityAdvisor.src.Core.Pipeline
             }
         }
 
-        private static AnalysisOutput Finish(AnalysisInput input, CityReport report, List<Advice> baseCards, double analysisMs, Stopwatch clock, bool reused)
+        private static AnalysisOutput Finish(AnalysisInput input, CityReport report, List<Advice> baseCards, CityAdvisor.src.Core.Zoning.ZoneGuide zone,
+            double analysisMs, Stopwatch clock, bool reused)
         {
             List<Advice> cards = new(baseCards);
             bool depotsCard = report?.Problems?.Any(g => g.Problem is Domain.ProblemId.BusFleetShort or Domain.ProblemId.BusFleetTight) ?? false;
@@ -110,6 +111,7 @@ namespace CityAdvisor.src.Core.Pipeline
                 Report = report,
                 Advice = advice,
                 BaseCards = baseCards,
+                Zone = zone,
                 Reused = reused,
                 TransitCounts = counts,
                 BusResult = bus,

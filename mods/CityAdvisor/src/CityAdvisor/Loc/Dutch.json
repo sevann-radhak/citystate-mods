@@ -4867,6 +4867,166 @@
     {
       "key": "cityadvisor.result.title.plan",
       "text": "Resultaat: {0}"
+    },
+    {
+      "key": "cityadvisor.lotCheck.title.empty",
+      "text": "Waarom hier niets wordt gebouwd"
+    },
+    {
+      "key": "cityadvisor.lotCheck.title.up",
+      "text": "Waarom dit gebouw niet omhoog gaat"
+    },
+    {
+      "key": "cityadvisor.lotCheck.access",
+      "text": "Straat en droge grond"
+    },
+    {
+      "key": "cityadvisor.lotCheck.utilities",
+      "text": "Genoeg stroom en water in de stad"
+    },
+    {
+      "key": "cityadvisor.lotCheck.demand",
+      "text": "Vraag naar {0}: {1} nu, {2} nodig"
+    },
+    {
+      "key": "cityadvisor.lotCheck.landMin",
+      "text": "Grondwaarde: {0} nu, {1} nodig"
+    },
+    {
+      "key": "cityadvisor.lotCheck.landFit",
+      "text": "Het terrein past bij {0} in ongeveer {1} van de 100 pogingen"
+    },
+    {
+      "key": "cityadvisor.lotCheck.wait",
+      "text": "3 maanden sinds het laatste werk: nog {0}"
+    },
+    {
+      "key": "cityadvisor.lotCheck.wealth",
+      "text": "Welvaart van de woningen: {0} nu, {1} nodig"
+    },
+    {
+      "key": "cityadvisor.lotCheck.allowed",
+      "text": "{0} toegestaan in deze zone"
+    },
+    {
+      "key": "cityadvisor.lotCheck.half",
+      "text": "Het nieuwe gebouw houdt minstens de helft van de bewoners"
+    },
+    {
+      "key": "cityadvisor.lotCheck.ok",
+      "text": "Alles is klaar. Het spel bouwt elke keer een paar percelen: wacht."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.utilities",
+      "text": "Voeg eerst {0} toe. Tot die tijd wordt er in de hele stad niets gebouwd."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.demand",
+      "text": "Zoneer nu geen extra {0}. Wacht tot de vraag stijgt."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.smaller",
+      "text": "Dit perceel is te groot voor de vraag. Maak het kleiner, of verlaag de minimale verdiepingen."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.allow",
+      "text": "Sta {0} toe in deze zone."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.wait",
+      "text": "Niets te doen: wacht."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.floors",
+      "text": "Verhoog het maximale aantal verdiepingen van de zone."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.road",
+      "text": "Verbind een straat met de voorkant van dit perceel."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.flood",
+      "text": "Water bedekt dit perceel. Zoneer op hoger terrein, of wacht tot het water zakt."
+    },
+    {
+      "key": "cityadvisor.lotCheck.waitOk",
+      "text": "3 maanden sinds het laatste werk"
+    },
+    {
+      "key": "cityadvisor.lotCheck.allowedAny",
+      "text": "Ten minste één klasse toegestaan in deze zone"
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.allowAny",
+      "text": "Sta minstens één klasse toe in deze zone."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.demandWait",
+      "text": "Wacht tot de vraag naar {0} stijgt."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.land",
+      "text": "Verhoog de grondwaarde met parken en voorzieningen in de buurt, of sta een lagere klasse toe."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.landHome",
+      "text": "Verhoog de grondwaarde met parken en voorzieningen in de buurt."
+    },
+    {
+      "key": "cityadvisor.lotCheck.landZone",
+      "text": "De zone staat minder verdiepingen toe dan dit gebouw heeft"
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.landCheap",
+      "text": "De grond hier is te goedkoop voor {0}. Verhoog de waarde, of sta een lagere klasse toe."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.landDear",
+      "text": "De grond hier is te duur voor {0}. Sta een hogere klasse toe, of verhoog de maximale verdiepingen."
+    },
+    {
+      "key": "cityadvisor.lotCheck.noteBusiness",
+      "text": "Voor winkels, kantoren en industrie geldt deze lijst alleen voor lege percelen."
+    },
+    {
+      "key": "cityadvisor.contract.lotCheck",
+      "text": "waarom niets wordt gebouwd"
+    },
+    {
+      "key": "cityadvisor.zone.show",
+      "text": "Toon waar"
+    },
+    {
+      "key": "cityadvisor.zone.emptyFirst",
+      "text": "Je hebt al {0} lege percelen voor {1}. Vul die eerst."
+    },
+    {
+      "key": "cityadvisor.zone.areas",
+      "text": "De gemarkeerde straten hebben grond die past bij {0}, met {1} mensen zonder baan in de buurt. Zoek vrij terrein ernaast."
+    },
+    {
+      "key": "cityadvisor.zone.emptyCause",
+      "text": "Je hebt al {0} lege percelen voor {1}. De meeste wachten hierop: {2}."
+    },
+    {
+      "key": "cityadvisor.zone.cause.access",
+      "text": "een straat of droge grond"
+    },
+    {
+      "key": "cityadvisor.zone.cause.utilities",
+      "text": "stroom of water in de stad"
+    },
+    {
+      "key": "cityadvisor.zone.cause.demand",
+      "text": "meer vraag"
+    },
+    {
+      "key": "cityadvisor.zone.cause.land",
+      "text": "grond met een andere waarde"
+    },
+    {
+      "key": "cityadvisor.zone.cause.turn",
+      "text": "hun beurt om gebouwd te worden"
     }
   ]
 }

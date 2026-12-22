@@ -66,6 +66,7 @@ namespace CityAdvisor.Tests
             keys.UnionWith(ProblemKeys.Keys);   // 1.3.2 F3: cityadvisor.cause.networkFull
             keys.UnionWith(CityAdvisor.src.Core.Transit.TransitAdvisor.Keys);
             keys.UnionWith(CityAdvisor.src.Core.Results.ResultAdvisor.Keys);   // 1.6.0 §3.4: result cards
+            keys.UnionWith(CityAdvisor.src.Core.Zoning.LotCheckKeys.Keys);     // 1.6.0 §4: lot list and "Ver dónde"
             return keys;
         }
 

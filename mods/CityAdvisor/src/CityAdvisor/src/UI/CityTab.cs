@@ -279,6 +279,12 @@ namespace CityAdvisor.src.UI
             List<float> doHeights = new();
             List<float> effectHeights = new();
             int stepSize = actions.Count > 0 ? 27 : 28;
+            // 1.6.0 §4.3: a plan that asks for a zone of jobs also says which empty lots exist, and shows where the land fits.
+            CityAdvisor.src.Core.Zoning.ZoneGuide zone = open && plan.Any(s => s.Key == CoachKeys.Jobs) ? host.Zone : null;
+            Advice zoneFocus = zone?.FocusCard();
+            string zoneText = zone == null ? string.Empty : string.Join("\n", zone.Lines.Select(l => host.AdviceTexts.Text(l)));
+            float zoneTextHeight = zoneText.Length > 0 ? measure(zoneText, width - 72f, 28) : 0f;
+            const float zoneButton = 52f;
             if (open)
             {
                 for (int i = 0; i < actions.Count; i++)
@@ -306,6 +312,7 @@ namespace CityAdvisor.src.UI
                     height += 14f;
                 }
                 height += stepHeights.Sum() + (steps.Count * 8f) + 8f;
+                height += (zoneText.Length > 0 ? zoneTextHeight + 8f : 0f) + (zoneFocus != null ? zoneButton : 0f);
             }
 
             RectTransform row = SGModUIResources.AddRow(rows, height + 8f);
@@ -383,6 +390,17 @@ namespace CityAdvisor.src.UI
                 {
                     _ = Para(card, steps[i], 36f, y, width - 72f, stepSize, stepHeights[i]);
                     y += stepHeights[i] + 8f;
+                }
+                if (zoneText.Length > 0)
+                {
+                    _ = Para(card, zoneText, 36f, y, width - 72f, 28, zoneTextHeight);
+                    y += zoneTextHeight + 8f;
+                }
+                if (zoneFocus != null)
+                {
+                    bool onMap = host.FocusedCard == zoneFocus.Id;
+                    _ = ServicePanel.MakeButton(card, host.Text.Get(onMap ? TextKeys.FocusCardOff : CityAdvisor.src.Core.Zoning.LotCheckKeys.ZoneShow),
+                        36f, y, 320f, 44f, 28, () => host.ShowPlaces(zoneFocus), onMap);
                 }
             }
         }

@@ -4867,6 +4867,166 @@
     {
       "key": "cityadvisor.result.title.plan",
       "text": "Результат: {0}"
+    },
+    {
+      "key": "cityadvisor.lotCheck.title.empty",
+      "text": "Почему здесь ничего не строится"
+    },
+    {
+      "key": "cityadvisor.lotCheck.title.up",
+      "text": "Почему это здание не повышается"
+    },
+    {
+      "key": "cityadvisor.lotCheck.access",
+      "text": "Улица и сухая земля"
+    },
+    {
+      "key": "cityadvisor.lotCheck.utilities",
+      "text": "Достаточно электричества и воды в городе"
+    },
+    {
+      "key": "cityadvisor.lotCheck.demand",
+      "text": "Спрос на {0}: {1} сейчас, нужно {2}"
+    },
+    {
+      "key": "cityadvisor.lotCheck.landMin",
+      "text": "Стоимость земли: {0} сейчас, нужно {1}"
+    },
+    {
+      "key": "cityadvisor.lotCheck.landFit",
+      "text": "Земля подходит для {0} примерно в {1} из 100 попыток"
+    },
+    {
+      "key": "cityadvisor.lotCheck.wait",
+      "text": "3 месяца с последней стройки: осталось {0}"
+    },
+    {
+      "key": "cityadvisor.lotCheck.wealth",
+      "text": "Богатство домов: {0} сейчас, нужно {1}"
+    },
+    {
+      "key": "cityadvisor.lotCheck.allowed",
+      "text": "{0} разрешено в этой зоне"
+    },
+    {
+      "key": "cityadvisor.lotCheck.half",
+      "text": "Новое здание сохранит не менее половины жителей"
+    },
+    {
+      "key": "cityadvisor.lotCheck.ok",
+      "text": "Всё готово. Игра строит несколько участков за раз: подождите."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.utilities",
+      "text": "Сначала добавьте {0}. До этого в городе ничего не строится."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.demand",
+      "text": "Сейчас не зонируйте больше под {0}. Подождите, пока спрос вырастет."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.smaller",
+      "text": "Этот участок слишком велик для спроса. Уменьшите его или снизьте минимум этажей."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.allow",
+      "text": "Разрешите {0} в этой зоне."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.wait",
+      "text": "Ничего не делайте: подождите."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.floors",
+      "text": "Увеличьте максимальное число этажей зоны."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.road",
+      "text": "Проведите улицу к фасаду этого участка."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.flood",
+      "text": "Этот участок затоплен. Зонируйте более высокое место или подождите, пока вода спадёт."
+    },
+    {
+      "key": "cityadvisor.lotCheck.waitOk",
+      "text": "3 месяца с последней стройки"
+    },
+    {
+      "key": "cityadvisor.lotCheck.allowedAny",
+      "text": "Хотя бы один класс разрешён в этой зоне"
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.allowAny",
+      "text": "Разрешите хотя бы один класс в этой зоне."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.demandWait",
+      "text": "Подождите, пока спрос на {0} вырастет."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.land",
+      "text": "Повысьте стоимость земли парками и службами рядом или разрешите более низкий класс."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.landHome",
+      "text": "Повысьте стоимость земли парками и службами рядом."
+    },
+    {
+      "key": "cityadvisor.lotCheck.landZone",
+      "text": "Зона разрешает меньше этажей, чем есть у этого здания"
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.landCheap",
+      "text": "Земля здесь слишком дешёвая для {0}. Повысьте её стоимость или разрешите более низкий класс."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.landDear",
+      "text": "Земля здесь слишком дорогая для {0}. Разрешите более высокий класс или увеличьте максимум этажей."
+    },
+    {
+      "key": "cityadvisor.lotCheck.noteBusiness",
+      "text": "Для магазинов, офисов и промышленности этот список относится только к пустым участкам."
+    },
+    {
+      "key": "cityadvisor.contract.lotCheck",
+      "text": "почему ничего не строится"
+    },
+    {
+      "key": "cityadvisor.zone.show",
+      "text": "Показать где"
+    },
+    {
+      "key": "cityadvisor.zone.emptyFirst",
+      "text": "У вас уже есть {0} пустых участков для {1}. Сначала застройте их."
+    },
+    {
+      "key": "cityadvisor.zone.areas",
+      "text": "На отмеченных улицах есть земля, подходящая для {0}, и {1} человек без работы рядом. Ищите свободную землю рядом."
+    },
+    {
+      "key": "cityadvisor.zone.emptyCause",
+      "text": "У вас уже есть {0} пустых участков для {1}. Большинство ждёт этого: {2}."
+    },
+    {
+      "key": "cityadvisor.zone.cause.access",
+      "text": "улица или сухая земля"
+    },
+    {
+      "key": "cityadvisor.zone.cause.utilities",
+      "text": "электричество или вода в городе"
+    },
+    {
+      "key": "cityadvisor.zone.cause.demand",
+      "text": "больше спроса"
+    },
+    {
+      "key": "cityadvisor.zone.cause.land",
+      "text": "земля другой стоимости"
+    },
+    {
+      "key": "cityadvisor.zone.cause.turn",
+      "text": "их очередь на строительство"
     }
   ]
 }

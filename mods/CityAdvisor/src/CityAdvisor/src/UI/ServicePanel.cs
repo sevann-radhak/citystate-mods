@@ -1093,7 +1093,8 @@ namespace CityAdvisor.src.UI
             }
             else
             {
-                Advice card = host.Advice.FirstOrDefault(a => a.Id == id);
+                Advice card = host.Advice.FirstOrDefault(a => a.Id == id)
+                    ?? (id == CityAdvisor.src.Core.Zoning.ZoneGuide.CardId ? host.Zone?.FocusCard() : null);
                 title = host.Text.Get(TextKeys.FocusBar, card != null ? host.AdviceTexts.FocusItem(card) : string.Empty);
                 for (int i = 0; card != null && i < alerts.Count; i++)
                 {
@@ -1561,6 +1562,7 @@ namespace CityAdvisor.src.UI
                     CardMapAction.Junction => host.Text.Get(TextKeys.ActionShowJunction),
                     CardMapAction.LossStreets => host.Text.Get(TextKeys.ActionShowLossStreets, advice.Places.Count),
                     CardMapAction.CorridorStreets => host.Text.Get(TextKeys.ActionShowCorridorStreets),
+                    CardMapAction.ZoneStreets => host.Text.Get(CityAdvisor.src.Core.Zoning.LotCheckKeys.ZoneShow),
                     CardMapAction.Detour => host.Text.Get(TextKeys.ActionShowDetour),
 
                     CardMapAction.Stop => host.Text.Get(TextKeys.ActionGoStop),

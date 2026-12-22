@@ -4867,6 +4867,166 @@
     {
       "key": "cityadvisor.result.title.plan",
       "text": "ผลลัพธ์: {0}"
+    },
+    {
+      "key": "cityadvisor.lotCheck.title.empty",
+      "text": "ทำไมตรงนี้ยังไม่มีการสร้าง"
+    },
+    {
+      "key": "cityadvisor.lotCheck.title.up",
+      "text": "ทำไมอาคารนี้ยังไม่ขยับขึ้นระดับ"
+    },
+    {
+      "key": "cityadvisor.lotCheck.access",
+      "text": "ถนนและพื้นดินที่แห้ง"
+    },
+    {
+      "key": "cityadvisor.lotCheck.utilities",
+      "text": "ไฟฟ้าและน้ำเพียงพอในเมือง"
+    },
+    {
+      "key": "cityadvisor.lotCheck.demand",
+      "text": "ความต้องการ {0}: ตอนนี้ {1} ต้องการ {2}"
+    },
+    {
+      "key": "cityadvisor.lotCheck.landMin",
+      "text": "มูลค่าที่ดิน: ตอนนี้ {0} ต้องการ {1}"
+    },
+    {
+      "key": "cityadvisor.lotCheck.landFit",
+      "text": "ที่ดินเหมาะกับ {0} ประมาณ {1} จาก 100 ครั้ง"
+    },
+    {
+      "key": "cityadvisor.lotCheck.wait",
+      "text": "3 เดือนนับจากงานครั้งล่าสุด: เหลืออีก {0}"
+    },
+    {
+      "key": "cityadvisor.lotCheck.wealth",
+      "text": "ความมั่งคั่งของบ้าน: ตอนนี้ {0} ต้องการ {1}"
+    },
+    {
+      "key": "cityadvisor.lotCheck.allowed",
+      "text": "{0} ได้รับอนุญาตในโซนนี้"
+    },
+    {
+      "key": "cityadvisor.lotCheck.half",
+      "text": "อาคารใหม่จะรักษาผู้อยู่อาศัยอย่างน้อยครึ่งหนึ่ง"
+    },
+    {
+      "key": "cityadvisor.lotCheck.ok",
+      "text": "ทุกอย่างพร้อมแล้ว เกมสร้างแปลงที่ละไม่กี่แปลง: รอก่อน"
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.utilities",
+      "text": "เพิ่ม {0} ก่อน จนกว่าจะเพิ่ม ทั้งเมืองจะไม่มีการสร้างอะไรเลย"
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.demand",
+      "text": "อย่าเพิ่มโซน {0} ตอนนี้ รอจนความต้องการเพิ่มขึ้น"
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.smaller",
+      "text": "แปลงนี้ใหญ่เกินไปสำหรับความต้องการ ลดขนาดหรือลดจำนวนชั้นขั้นต่ำ"
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.allow",
+      "text": "อนุญาต {0} ในโซนนี้"
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.wait",
+      "text": "ไม่ต้องทำอะไร: รอ"
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.floors",
+      "text": "เพิ่มจำนวนชั้นสูงสุดของโซน"
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.road",
+      "text": "เชื่อมถนนเข้ากับด้านหน้าของแปลงนี้"
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.flood",
+      "text": "น้ำท่วมแปลงนี้ กำหนดโซนบนพื้นที่สูงกว่า หรือรอให้น้ำลด"
+    },
+    {
+      "key": "cityadvisor.lotCheck.waitOk",
+      "text": "3 เดือนนับจากงานครั้งล่าสุด"
+    },
+    {
+      "key": "cityadvisor.lotCheck.allowedAny",
+      "text": "อย่างน้อยหนึ่งประเภทได้รับอนุญาตในโซนนี้"
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.allowAny",
+      "text": "อนุญาตอย่างน้อยหนึ่งประเภทในโซนนี้"
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.demandWait",
+      "text": "รอจนความต้องการของ {0} เพิ่มขึ้น"
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.land",
+      "text": "เพิ่มมูลค่าที่ดินด้วยสวนและบริการใกล้เคียง หรืออนุญาตประเภทที่ต่ำกว่า"
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.landHome",
+      "text": "เพิ่มมูลค่าที่ดินด้วยสวนและบริการใกล้เคียง"
+    },
+    {
+      "key": "cityadvisor.lotCheck.landZone",
+      "text": "โซนอนุญาตจำนวนชั้นน้อยกว่าที่อาคารนี้มี"
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.landCheap",
+      "text": "ที่ดินตรงนี้ถูกเกินไปสำหรับ {0} เพิ่มมูลค่า หรืออนุญาตประเภทที่ต่ำกว่า"
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.landDear",
+      "text": "ที่ดินตรงนี้แพงเกินไปสำหรับ {0} อนุญาตประเภทที่สูงกว่า หรือเพิ่มจำนวนชั้นสูงสุด"
+    },
+    {
+      "key": "cityadvisor.lotCheck.noteBusiness",
+      "text": "สำหรับร้านค้า สำนักงาน และอุตสาหกรรม รายการนี้ครอบคลุมเฉพาะแปลงว่างเท่านั้น"
+    },
+    {
+      "key": "cityadvisor.contract.lotCheck",
+      "text": "ทำไมยังไม่มีการสร้าง"
+    },
+    {
+      "key": "cityadvisor.zone.show",
+      "text": "แสดงตำแหน่ง"
+    },
+    {
+      "key": "cityadvisor.zone.emptyFirst",
+      "text": "คุณมีแปลงว่าง {0} แปลงสำหรับ {1} อยู่แล้ว เติมให้เต็มก่อน"
+    },
+    {
+      "key": "cityadvisor.zone.areas",
+      "text": "ถนนที่ทำเครื่องหมายมีที่ดินที่เหมาะกับ {0} และมีคนไม่มีงาน {1} คนอยู่ใกล้ ลองหาที่ว่างข้าง ๆ"
+    },
+    {
+      "key": "cityadvisor.zone.emptyCause",
+      "text": "คุณมีแปลงว่าง {0} แปลงสำหรับ {1} อยู่แล้ว ส่วนใหญ่รอสิ่งนี้: {2}"
+    },
+    {
+      "key": "cityadvisor.zone.cause.access",
+      "text": "ถนนหรือพื้นดินที่แห้ง"
+    },
+    {
+      "key": "cityadvisor.zone.cause.utilities",
+      "text": "ไฟฟ้าหรือน้ำในเมือง"
+    },
+    {
+      "key": "cityadvisor.zone.cause.demand",
+      "text": "ความต้องการที่มากขึ้น"
+    },
+    {
+      "key": "cityadvisor.zone.cause.land",
+      "text": "ที่ดินที่มีมูลค่าต่างออกไป"
+    },
+    {
+      "key": "cityadvisor.zone.cause.turn",
+      "text": "ถึงคิวการสร้าง"
     }
   ]
 }

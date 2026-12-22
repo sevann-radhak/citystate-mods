@@ -4863,6 +4863,166 @@
     {
       "key": "cityadvisor.result.title.plan",
       "text": "Resultado: {0}"
+    },
+    {
+      "key": "cityadvisor.lotCheck.title.empty",
+      "text": "Por qué no se construye aquí"
+    },
+    {
+      "key": "cityadvisor.lotCheck.title.up",
+      "text": "Por qué este edificio no sube"
+    },
+    {
+      "key": "cityadvisor.lotCheck.access",
+      "text": "Calle y suelo seco"
+    },
+    {
+      "key": "cityadvisor.lotCheck.utilities",
+      "text": "Luz y agua suficientes en la ciudad"
+    },
+    {
+      "key": "cityadvisor.lotCheck.demand",
+      "text": "Demanda de {0}: {1} ahora, {2} necesaria"
+    },
+    {
+      "key": "cityadvisor.lotCheck.landMin",
+      "text": "Valor del suelo: {0} ahora, {1} necesario"
+    },
+    {
+      "key": "cityadvisor.lotCheck.landFit",
+      "text": "El suelo encaja con {0} en unos {1} de cada 100 intentos"
+    },
+    {
+      "key": "cityadvisor.lotCheck.wait",
+      "text": "3 meses desde la última obra: faltan {0}"
+    },
+    {
+      "key": "cityadvisor.lotCheck.wealth",
+      "text": "Riqueza de las viviendas: {0} ahora, {1} necesaria"
+    },
+    {
+      "key": "cityadvisor.lotCheck.allowed",
+      "text": "{0}: clase permitida en esta zona"
+    },
+    {
+      "key": "cityadvisor.lotCheck.half",
+      "text": "El edificio nuevo guarda al menos la mitad de los residentes"
+    },
+    {
+      "key": "cityadvisor.lotCheck.ok",
+      "text": "Todo está listo. El juego construye pocos lotes cada vez: espera."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.utilities",
+      "text": "Añade {0} primero. Hasta entonces no se construye nada en toda la ciudad."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.demand",
+      "text": "No zonifiques más {0} ahora. Espera a que suba su demanda."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.smaller",
+      "text": "Esta parcela es grande para la demanda. Hazla más pequeña o baja sus plantas mínimas."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.allow",
+      "text": "Permite {0} en esta zona."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.wait",
+      "text": "No hagas nada: espera."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.floors",
+      "text": "Sube las plantas máximas de la zona."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.road",
+      "text": "Conecta una calle al frente de esta parcela."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.flood",
+      "text": "El agua cubre esta parcela. Zonifica en terreno más alto, o espera a que baje el agua."
+    },
+    {
+      "key": "cityadvisor.lotCheck.waitOk",
+      "text": "3 meses desde la última obra"
+    },
+    {
+      "key": "cityadvisor.lotCheck.allowedAny",
+      "text": "Al menos una clase permitida en esta zona"
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.allowAny",
+      "text": "Permite al menos una clase en esta zona."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.demandWait",
+      "text": "Espera a que suba la demanda de {0}."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.land",
+      "text": "Sube el valor del suelo con parques y servicios cerca, o permite una clase más baja."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.landHome",
+      "text": "Sube el valor del suelo con parques y servicios cerca."
+    },
+    {
+      "key": "cityadvisor.lotCheck.landZone",
+      "text": "La zona permite menos plantas de las que tiene este edificio"
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.landCheap",
+      "text": "El suelo aquí es muy barato para {0}. Sube su valor, o permite una clase más baja."
+    },
+    {
+      "key": "cityadvisor.lotCheck.fix.landDear",
+      "text": "El suelo aquí es muy caro para {0}. Permite una clase más alta, o sube las plantas máximas."
+    },
+    {
+      "key": "cityadvisor.lotCheck.noteBusiness",
+      "text": "En comercio, oficinas e industria, esta lista cubre solo parcelas vacías."
+    },
+    {
+      "key": "cityadvisor.contract.lotCheck",
+      "text": "por qué no se construye"
+    },
+    {
+      "key": "cityadvisor.zone.show",
+      "text": "Ver dónde"
+    },
+    {
+      "key": "cityadvisor.zone.emptyFirst",
+      "text": "Ya tienes {0} parcelas vacías para {1}. Llénalas primero."
+    },
+    {
+      "key": "cityadvisor.zone.areas",
+      "text": "Las calles marcadas tienen suelo para {0} y hay {1} personas sin trabajo cerca. Busca terreno libre al lado."
+    },
+    {
+      "key": "cityadvisor.zone.emptyCause",
+      "text": "Ya tienes {0} parcelas vacías para {1}. La mayoría espera esto: {2}."
+    },
+    {
+      "key": "cityadvisor.zone.cause.access",
+      "text": "una calle o suelo seco"
+    },
+    {
+      "key": "cityadvisor.zone.cause.utilities",
+      "text": "luz o agua en la ciudad"
+    },
+    {
+      "key": "cityadvisor.zone.cause.demand",
+      "text": "más demanda"
+    },
+    {
+      "key": "cityadvisor.zone.cause.land",
+      "text": "un suelo de otro valor"
+    },
+    {
+      "key": "cityadvisor.zone.cause.turn",
+      "text": "su turno de obra"
     }
   ]
 }

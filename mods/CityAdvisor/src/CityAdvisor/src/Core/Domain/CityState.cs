@@ -79,6 +79,9 @@ namespace CityAdvisor.src.Core.Domain
         /// <summary>The labour market. Null when not read.</summary>
         public JobsSnapshot Jobs { get; init; }
 
+        /// <summary>1.6.0 §4.9.8: what "Ver dónde" needs about the lots, for the sector with the most demand. Null when not read.</summary>
+        public CityAdvisor.src.Core.Zoning.ZoneFacts Zone { get; init; }
+
         /// <summary>The numbers of the lots with a land value, parking or workers alert.</summary>
         public IReadOnlyList<AlertLot> AlertLots { get; init; } = Array.Empty<AlertLot>();
 

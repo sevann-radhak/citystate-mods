@@ -25,7 +25,48 @@ namespace CityAdvisor.src.Core.Pipeline
             AddNeeds(ref h, input.LotNeeds);
             AddCity(ref h, input.City);
             AddServices(ref h, input.Services);
+            AddZone(ref h, input.City, input.BusAdvice?.Roads);
             return h.Value;
+        }
+
+        /// <summary>
+        /// 1.6.0 §4.9.8: what chooses the streets of "Ver dónde". The streets are chosen after this, on the analysis thread, so their
+        /// inputs are in the hash: the lots, the empty ones, the people without work and the roads.
+        /// </summary>
+        private static void AddZone(ref Fnv h, CityState city, IReadOnlyList<CityAdvisor.src.Core.Transit.RoadSnapshot> roads)
+        {
+            CityAdvisor.src.Core.Zoning.ZoneFacts zone = city?.Zone;
+            if (zone == null)
+            {
+                h.Add(-5);
+                return;
+            }
+
+            h.Add(zone.Sector);
+            h.Add(zone.EmptyLots);
+            foreach (CityAdvisor.src.Core.Zoning.ZoneCause cause in zone.Causes)
+            {
+                h.Add((int)cause);
+            }
+            h.Add(zone.Lots.Count);
+            for (int i = 0; i < zone.Lots.Count; i++)
+            {
+                CityAdvisor.src.Core.Zoning.ZoneLot lot = zone.Lots[i];
+                h.Add(unchecked((((int)lot.At.X * 73856093) ^ ((int)lot.At.Z * 19349663)) * 2) + (lot.Fits ? 1 : 0));
+            }
+            if (city.WealthHomes != null)
+            {
+                for (int i = 0; i < city.WealthHomes.Count; i++)
+                {
+                    h.Add(city.WealthHomes[i].Workers - city.WealthHomes[i].Employed);
+                }
+            }
+            h.Add(roads?.Count ?? 0);
+            for (int i = 0; roads != null && i < roads.Count; i++)
+            {
+                h.Add(roads[i].Index);
+                h.Add((roads[i].IsHighway ? 1 : 0) | (roads[i].IsPedestrian ? 2 : 0));
+            }
         }
 
         /// <summary>The fingerprint of one building: the panel uses it to see that the detail of a selected building did not change.</summary>

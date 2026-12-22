@@ -29,6 +29,7 @@ namespace CityAdvisor.src.Core.Advising
             return id switch
             {
                 "outcomes|health" => new TextRef(TextKeys.FocusNameHealth),
+                CityAdvisor.src.Core.Zoning.ZoneGuide.CardId => new TextRef(TextKeys.FocusNameJobs),
                 "alert|jobs" => new TextRef(TextKeys.FocusNameJobs),
                 "alert|workers" => new TextRef(TextKeys.FocusNameWorkers),
                 "alert|land" => new TextRef(TextKeys.FocusNameLand),
