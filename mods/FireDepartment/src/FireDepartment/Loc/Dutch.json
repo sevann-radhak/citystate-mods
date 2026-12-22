@@ -1,0 +1,204 @@
+{
+  "entries": [
+    {
+      "key": "fd_key_map",
+      "text": "Brandveiligheidskaart"
+    },
+    {
+      "key": "fd_map_tooltip",
+      "text": "Brandveiligheidskaart"
+    },
+    {
+      "key": "fd_map_title",
+      "text": "Brandveiligheid"
+    },
+    {
+      "key": "fd_msg_start",
+      "text": "Brand! De brandweer is onderweg."
+    },
+    {
+      "key": "fd_msg_far",
+      "text": "Brand! De brandweer komt te laat: de kazerne is te ver weg of te druk bezet."
+    },
+    {
+      "key": "fd_msg_no_station",
+      "text": "Brand! Er is geen brandweerkazerne."
+    },
+    {
+      "key": "fd_msg_closed",
+      "text": "Brand! De brandweerkazerne is gesloten."
+    },
+    {
+      "key": "fd_msg_no_road",
+      "text": "Brand! De brandweer kan er niet komen: er is geen weg."
+    },
+    {
+      "key": "fd_msg_saved",
+      "text": "De brand is geblust. Het gebouw is gered."
+    },
+    {
+      "key": "fd_msg_lost",
+      "text": "Een gebouw is afgebrand. Het perceel blijft 6 maanden leeg."
+    },
+    {
+      "key": "fd_msg_damaged",
+      "text": "De brand is geblust. Het gebouw is beschadigd, maar staat nog."
+    },
+    {
+      "key": "fd_panel_help",
+      "text": "Zie welke gebouwen je brandweer kan redden. Bouw een kazerne bij de rode en gele gebouwen."
+    },
+    {
+      "key": "fd_panel_safe",
+      "text": "Veilige gebouwen: {0}%"
+    },
+    {
+      "key": "fd_panel_safe_counting",
+      "text": "Veilige gebouwen: tellen..."
+    },
+    {
+      "key": "fd_panel_stations",
+      "text": "Brandweerkazernes: open {0}, gesloten {1}"
+    },
+    {
+      "key": "fd_panel_year",
+      "text": "Laatste 12 maanden: branden {0}, gered {1}, verloren {2}"
+    },
+    {
+      "key": "fd_panel_off",
+      "text": "Branden staan uit in de opties van deze mod"
+    },
+    {
+      "key": "fd_panel_small",
+      "text": "Branden vanaf {0} privégebouwen (nu {1})"
+    },
+    {
+      "key": "fd_panel_grace",
+      "text": "Maanden tot de eerste brand: {0}"
+    },
+    {
+      "key": "fd_panel_events",
+      "text": "Laatste branden"
+    },
+    {
+      "key": "fd_kind_home",
+      "text": "Woning"
+    },
+    {
+      "key": "fd_kind_shop",
+      "text": "Winkel"
+    },
+    {
+      "key": "fd_kind_office",
+      "text": "Kantoor"
+    },
+    {
+      "key": "fd_kind_factory",
+      "text": "Fabriek"
+    },
+    {
+      "key": "fd_event_saved",
+      "text": "{0}: gered"
+    },
+    {
+      "key": "fd_event_lost",
+      "text": "{0}: afgebrand ({1})"
+    },
+    {
+      "key": "fd_event_damaged",
+      "text": "{0}: beschadigd ({1})"
+    },
+    {
+      "key": "fd_reason_far",
+      "text": "kazerne te ver weg of te druk"
+    },
+    {
+      "key": "fd_reason_no_station",
+      "text": "geen brandweerkazerne"
+    },
+    {
+      "key": "fd_reason_closed",
+      "text": "kazerne gesloten"
+    },
+    {
+      "key": "fd_reason_no_road",
+      "text": "geen weg"
+    },
+    {
+      "key": "fd_legend_safe",
+      "text": "Veilig: de brandweer is op tijd"
+    },
+    {
+      "key": "fd_legend_uncertain",
+      "text": "Onzeker: de brandweer is misschien te laat"
+    },
+    {
+      "key": "fd_legend_lost",
+      "text": "Verloren: de brandweer komt niet op tijd"
+    },
+    {
+      "key": "fd_opt_fires",
+      "text": "Branden"
+    },
+    {
+      "key": "fd_opt_fires_off",
+      "text": "Geen"
+    },
+    {
+      "key": "fd_opt_fires_low",
+      "text": "Weinig"
+    },
+    {
+      "key": "fd_opt_fires_normal",
+      "text": "Normaal"
+    },
+    {
+      "key": "fd_opt_fires_high",
+      "text": "Veel"
+    },
+    {
+      "key": "fd_opt_burn",
+      "text": "Gebouwen kunnen afbranden"
+    },
+    {
+      "key": "fd_opt_messages",
+      "text": "Berichten"
+    },
+    {
+      "key": "fd_opt_messages_all",
+      "text": "Alle"
+    },
+    {
+      "key": "fd_opt_messages_losses",
+      "text": "Alleen verliezen"
+    },
+    {
+      "key": "fd_opt_messages_none",
+      "text": "Geen"
+    },
+    {
+      "key": "fd_opt_guide",
+      "text": "Uitleg tonen"
+    },
+    {
+      "key": "fd_guide_1",
+      "text": "Gebouwen kunnen nu in brand vliegen. Komt de brandweer te laat, dan brandt het gebouw af."
+    },
+    {
+      "key": "fd_guide_2",
+      "text": "Bouw een Brandweerkazerne: menu Openbare voorzieningen, naast het Politiebureau. De eerste branden komen na 6 maanden, of kort nadat je eerste kazerne opent."
+    },
+    {
+      "key": "fd_guide_3",
+      "text": "De vlamknop opent de brandveiligheidskaart. Groen: veilig. Geel: onzeker. Rood: verloren. Je kunt branden aanpassen of uitzetten in de opties van deze mod."
+    },
+    {
+      "key": "fd_guide_next",
+      "text": "Volgende"
+    },
+    {
+      "key": "fd_guide_close",
+      "text": "Sluiten"
+    }
+  ]
+}

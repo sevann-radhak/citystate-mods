@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Local contract test: checks that what Fire Department reads from the game still exists, with the same form, in the installed game version.
+       It loads Assembly-CSharp.dll by path (it does not reference it), and when the DLL is not there every test passes with a message.
+       It does not link the Core folder of the mod. It is NOT part of the CI (the game files are not on GitHub).
+       Run:  dotnet test -c Release
+       Another Steam library:  dotnet test -c Release -p:GameDir="D:\SteamLibrary\steamapps\common\Citystate Metropolis"
+       It also checks the built DLL of the mod (build the mod first), or another one:  -p:ModDll="...\FireDepartment.dll" -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <LangVersion>9.0</LangVersion>
+    <GameDir Condition="'$(GameDir)' == ''">C:\Program Files (x86)\Steam\steamapps\common\Citystate Metropolis</GameDir>
+    <ManagedDir Condition="'$(ManagedDir)' == ''">$(GameDir)\Citystate Metropolis_Data\Managed</ManagedDir>
+    <ModDll Condition="'$(ModDll)' == ''">$(MSBuildProjectDirectory)\..\..\src\FireDepartment\bin\$(Configuration)\netstandard2.1\FireDepartment.dll</ModDll>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+      <_Parameter1>ManagedDir</_Parameter1>
+      <_Parameter2>$(ManagedDir)</_Parameter2>
+    </AssemblyAttribute>
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+      <_Parameter1>ModDll</_Parameter1>
+      <_Parameter2>$(ModDll)</_Parameter2>
+    </AssemblyAttribute>
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
+    <PackageReference Include="xunit" Version="2.9.2" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,36 @@
+using FireDepartment.Core;
+using FireDepartment.Game;
+
+namespace FireDepartment.UI
+{
+    /// <summary>The options of the mod. A change is saved at once.</summary>
+    internal static class OptionsPage
+    {
+        internal static void Build(SGModSettingsUI ui, SGCodeMod mod)
+        {
+            Settings settings = Settings.Current;
+            ui.AddDropdown(Texts.Get("fd_opt_fires"),
+                new[] { Texts.Get("fd_opt_fires_off"), Texts.Get("fd_opt_fires_low"), Texts.Get("fd_opt_fires_normal"), Texts.Get("fd_opt_fires_high") },
+                (int)settings.fires,
+                choice =>
+                {
+                    settings.fires = (FireFrequency)choice;
+                    Settings.Save();
+                });
+            ui.AddToggle(Texts.Get("fd_opt_burn"), settings.buildingsBurnDown, on =>
+            {
+                settings.buildingsBurnDown = on;
+                Settings.Save();
+            });
+            ui.AddDropdown(Texts.Get("fd_opt_messages"),
+                new[] { Texts.Get("fd_opt_messages_all"), Texts.Get("fd_opt_messages_losses"), Texts.Get("fd_opt_messages_none") },
+                (int)settings.messages,
+                choice =>
+                {
+                    settings.messages = (MessageMode)choice;
+                    Settings.Save();
+                });
+            ui.AddButton(Texts.Get("fd_opt_guide"), () => ModLog.Try("Guide", () => GuideWindow.Open(mod)));
+        }
+    }
+}

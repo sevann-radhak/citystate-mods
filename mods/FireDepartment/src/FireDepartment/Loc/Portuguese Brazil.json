@@ -1,0 +1,204 @@
+{
+  "entries": [
+    {
+      "key": "fd_key_map",
+      "text": "Mapa de segurança contra incêndios"
+    },
+    {
+      "key": "fd_map_tooltip",
+      "text": "Mapa de segurança contra incêndios"
+    },
+    {
+      "key": "fd_map_title",
+      "text": "Segurança contra incêndios"
+    },
+    {
+      "key": "fd_msg_start",
+      "text": "Incêndio! Os bombeiros estão a caminho."
+    },
+    {
+      "key": "fd_msg_far",
+      "text": "Incêndio! Os bombeiros vão chegar tarde: o quartel está longe ou ocupado demais."
+    },
+    {
+      "key": "fd_msg_no_station",
+      "text": "Incêndio! Não há quartel de bombeiros."
+    },
+    {
+      "key": "fd_msg_closed",
+      "text": "Incêndio! O quartel de bombeiros está fechado."
+    },
+    {
+      "key": "fd_msg_no_road",
+      "text": "Incêndio! Os bombeiros não conseguem chegar: não há via."
+    },
+    {
+      "key": "fd_msg_saved",
+      "text": "O fogo foi apagado. O edifício está a salvo."
+    },
+    {
+      "key": "fd_msg_lost",
+      "text": "Um edifício queimou. O lote fica vazio por 6 meses."
+    },
+    {
+      "key": "fd_msg_damaged",
+      "text": "O fogo foi apagado. O edifício foi danificado, mas continua de pé."
+    },
+    {
+      "key": "fd_panel_help",
+      "text": "Veja quais edifícios os bombeiros conseguem salvar. Construa um quartel perto dos vermelhos e amarelos."
+    },
+    {
+      "key": "fd_panel_safe",
+      "text": "Edifícios seguros: {0}%"
+    },
+    {
+      "key": "fd_panel_safe_counting",
+      "text": "Edifícios seguros: contando..."
+    },
+    {
+      "key": "fd_panel_stations",
+      "text": "Quartéis de bombeiros: abertos {0}, fechados {1}"
+    },
+    {
+      "key": "fd_panel_year",
+      "text": "Últimos 12 meses: incêndios {0}, salvos {1}, perdidos {2}"
+    },
+    {
+      "key": "fd_panel_off",
+      "text": "Incêndios desligados nas opções deste mod"
+    },
+    {
+      "key": "fd_panel_small",
+      "text": "Incêndios a partir de {0} edifícios privados (agora {1})"
+    },
+    {
+      "key": "fd_panel_grace",
+      "text": "Meses até o primeiro incêndio: {0}"
+    },
+    {
+      "key": "fd_panel_events",
+      "text": "Últimos incêndios"
+    },
+    {
+      "key": "fd_kind_home",
+      "text": "Residência"
+    },
+    {
+      "key": "fd_kind_shop",
+      "text": "Loja"
+    },
+    {
+      "key": "fd_kind_office",
+      "text": "Escritório"
+    },
+    {
+      "key": "fd_kind_factory",
+      "text": "Fábrica"
+    },
+    {
+      "key": "fd_event_saved",
+      "text": "{0}: sem perigo"
+    },
+    {
+      "key": "fd_event_lost",
+      "text": "{0}: destruição ({1})"
+    },
+    {
+      "key": "fd_event_damaged",
+      "text": "{0}: com danos ({1})"
+    },
+    {
+      "key": "fd_reason_far",
+      "text": "quartel longe ou ocupado demais"
+    },
+    {
+      "key": "fd_reason_no_station",
+      "text": "sem quartel de bombeiros"
+    },
+    {
+      "key": "fd_reason_closed",
+      "text": "quartel fechado"
+    },
+    {
+      "key": "fd_reason_no_road",
+      "text": "sem via"
+    },
+    {
+      "key": "fd_legend_safe",
+      "text": "Seguro: os bombeiros chegam a tempo"
+    },
+    {
+      "key": "fd_legend_uncertain",
+      "text": "Incerto: os bombeiros podem chegar tarde"
+    },
+    {
+      "key": "fd_legend_lost",
+      "text": "Perdido: os bombeiros não chegam a tempo"
+    },
+    {
+      "key": "fd_opt_fires",
+      "text": "Incêndios"
+    },
+    {
+      "key": "fd_opt_fires_off",
+      "text": "Nenhum"
+    },
+    {
+      "key": "fd_opt_fires_low",
+      "text": "Poucos"
+    },
+    {
+      "key": "fd_opt_fires_normal",
+      "text": "Normal"
+    },
+    {
+      "key": "fd_opt_fires_high",
+      "text": "Muitos"
+    },
+    {
+      "key": "fd_opt_burn",
+      "text": "Edifícios podem ser destruídos pelo fogo"
+    },
+    {
+      "key": "fd_opt_messages",
+      "text": "Mensagens"
+    },
+    {
+      "key": "fd_opt_messages_all",
+      "text": "Todas"
+    },
+    {
+      "key": "fd_opt_messages_losses",
+      "text": "Só perdas"
+    },
+    {
+      "key": "fd_opt_messages_none",
+      "text": "Nenhuma"
+    },
+    {
+      "key": "fd_opt_guide",
+      "text": "Mostrar o guia"
+    },
+    {
+      "key": "fd_guide_1",
+      "text": "Agora os edifícios podem pegar fogo. Se os bombeiros chegarem tarde, o edifício queima."
+    },
+    {
+      "key": "fd_guide_2",
+      "text": "Construa um Quartel de bombeiros: menu Serviços públicos, ao lado da Delegacia de polícia. Os primeiros incêndios vêm após 6 meses, ou logo depois que seu primeiro quartel abrir."
+    },
+    {
+      "key": "fd_guide_3",
+      "text": "O botão da chama abre o mapa de segurança contra incêndios. Verde: seguro. Amarelo: incerto. Vermelho: perdido. Você pode mudar ou desligar os incêndios nas opções deste mod."
+    },
+    {
+      "key": "fd_guide_next",
+      "text": "Próximo"
+    },
+    {
+      "key": "fd_guide_close",
+      "text": "Fechar"
+    }
+  ]
+}

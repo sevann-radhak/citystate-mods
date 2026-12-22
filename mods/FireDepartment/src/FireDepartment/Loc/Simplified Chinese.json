@@ -1,0 +1,204 @@
+{
+  "entries": [
+    {
+      "key": "fd_key_map",
+      "text": "消防安全地图"
+    },
+    {
+      "key": "fd_map_tooltip",
+      "text": "消防安全地图"
+    },
+    {
+      "key": "fd_map_title",
+      "text": "消防安全"
+    },
+    {
+      "key": "fd_msg_start",
+      "text": "起火了！消防员正在赶往现场。"
+    },
+    {
+      "key": "fd_msg_far",
+      "text": "起火了！消防员会来不及：消防站太远或太忙。"
+    },
+    {
+      "key": "fd_msg_no_station",
+      "text": "起火了！城里没有消防站。"
+    },
+    {
+      "key": "fd_msg_closed",
+      "text": "起火了！消防站已关闭。"
+    },
+    {
+      "key": "fd_msg_no_road",
+      "text": "起火了！消防员无法到达：没有道路。"
+    },
+    {
+      "key": "fd_msg_saved",
+      "text": "火已扑灭，建筑保住了。"
+    },
+    {
+      "key": "fd_msg_lost",
+      "text": "一栋建筑被烧毁。该地块将空置 6 个月。"
+    },
+    {
+      "key": "fd_msg_damaged",
+      "text": "火已扑灭。建筑受损，但没有倒塌。"
+    },
+    {
+      "key": "fd_panel_help",
+      "text": "查看消防员能救下哪些建筑。请在红色和黄色建筑附近建造消防站。"
+    },
+    {
+      "key": "fd_panel_safe",
+      "text": "安全建筑：{0}%"
+    },
+    {
+      "key": "fd_panel_safe_counting",
+      "text": "安全建筑：统计中……"
+    },
+    {
+      "key": "fd_panel_stations",
+      "text": "消防站：运营 {0}，关闭 {1}"
+    },
+    {
+      "key": "fd_panel_year",
+      "text": "近 12 个月：火灾 {0}，保住 {1}，烧毁 {2}"
+    },
+    {
+      "key": "fd_panel_off",
+      "text": "火灾已在本模组的选项中关闭"
+    },
+    {
+      "key": "fd_panel_small",
+      "text": "私人建筑达到 {0} 栋后才有火灾（现有 {1}）"
+    },
+    {
+      "key": "fd_panel_grace",
+      "text": "距离第一次火灾：{0} 个月"
+    },
+    {
+      "key": "fd_panel_events",
+      "text": "最近的火灾"
+    },
+    {
+      "key": "fd_kind_home",
+      "text": "住宅"
+    },
+    {
+      "key": "fd_kind_shop",
+      "text": "商店"
+    },
+    {
+      "key": "fd_kind_office",
+      "text": "办公楼"
+    },
+    {
+      "key": "fd_kind_factory",
+      "text": "工厂"
+    },
+    {
+      "key": "fd_event_saved",
+      "text": "{0}：已保住"
+    },
+    {
+      "key": "fd_event_lost",
+      "text": "{0}：被烧毁（{1}）"
+    },
+    {
+      "key": "fd_event_damaged",
+      "text": "{0}：受损（{1}）"
+    },
+    {
+      "key": "fd_reason_far",
+      "text": "消防站太远或太忙"
+    },
+    {
+      "key": "fd_reason_no_station",
+      "text": "没有消防站"
+    },
+    {
+      "key": "fd_reason_closed",
+      "text": "消防站已关闭"
+    },
+    {
+      "key": "fd_reason_no_road",
+      "text": "没有道路"
+    },
+    {
+      "key": "fd_legend_safe",
+      "text": "安全：消防员能及时赶到"
+    },
+    {
+      "key": "fd_legend_uncertain",
+      "text": "有风险：消防员可能来不及"
+    },
+    {
+      "key": "fd_legend_lost",
+      "text": "无法挽救：消防员无法及时赶到"
+    },
+    {
+      "key": "fd_opt_fires",
+      "text": "火灾"
+    },
+    {
+      "key": "fd_opt_fires_off",
+      "text": "无"
+    },
+    {
+      "key": "fd_opt_fires_low",
+      "text": "较少"
+    },
+    {
+      "key": "fd_opt_fires_normal",
+      "text": "正常"
+    },
+    {
+      "key": "fd_opt_fires_high",
+      "text": "较多"
+    },
+    {
+      "key": "fd_opt_burn",
+      "text": "建筑可能被烧毁"
+    },
+    {
+      "key": "fd_opt_messages",
+      "text": "消息"
+    },
+    {
+      "key": "fd_opt_messages_all",
+      "text": "全部"
+    },
+    {
+      "key": "fd_opt_messages_losses",
+      "text": "仅损失"
+    },
+    {
+      "key": "fd_opt_messages_none",
+      "text": "不显示"
+    },
+    {
+      "key": "fd_opt_guide",
+      "text": "显示指南"
+    },
+    {
+      "key": "fd_guide_1",
+      "text": "现在建筑可能会起火。如果消防员来得太迟，建筑就会被烧毁。"
+    },
+    {
+      "key": "fd_guide_2",
+      "text": "请建造消防站：打开“公共服务”菜单，它就在警察局旁边。首批火灾会在 6 个月后出现，或在第一座消防站启用后不久出现。"
+    },
+    {
+      "key": "fd_guide_3",
+      "text": "点击火焰按钮打开消防安全地图。绿色：安全。黄色：有风险。红色：无法挽救。可在本模组的选项中调整或关闭火灾。"
+    },
+    {
+      "key": "fd_guide_next",
+      "text": "下一步"
+    },
+    {
+      "key": "fd_guide_close",
+      "text": "关闭"
+    }
+  ]
+}

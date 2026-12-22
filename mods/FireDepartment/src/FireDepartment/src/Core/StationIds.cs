@@ -1,0 +1,91 @@
+using System.Globalization;
+
+namespace FireDepartment.Core
+{
+    /// <summary>
+    /// Service and estate values of the lots, and the style IDs of our fire stations.
+    /// A fire station is a police lot in the game's data: Hide turns it into a police lot while the
+    /// fire station is not in use, Restore turns it back.
+    /// </summary>
+    public static class StationIds
+    {
+        /// <summary>Our mod ID: the style IDs of the mod start with it.</summary>
+        public const string ModId = "fc531809ebd042f5a881af1f8d3bb7b8";
+
+        /// <summary>Prefix of all style IDs of the mod.</summary>
+        public const string Prefix = ModId + "/";
+
+        /// <summary>Police service (game value).</summary>
+        public const byte PoliceService = 8;
+
+        /// <summary>Fire service (game value).</summary>
+        public const byte FireService = 9;
+
+        /// <summary>Police estate (game value).</summary>
+        public const byte PoliceEstate = 11;
+
+        /// <summary>Fire estate (game value).</summary>
+        public const byte FireEstate = 12;
+
+        // Index used for a style ID that is not ours.
+        private const int DefaultStyleIndex = 0;
+
+        private const string StylePart = "fire-";
+
+        /// <summary>Style ID of our station with an index. A negative index counts as 0.</summary>
+        public static string StyleId(int index)
+        {
+            int i = index < 0 ? DefaultStyleIndex : index;
+            return Prefix + StylePart + i.ToString(CultureInfo.InvariantCulture);
+        }
+
+        /// <summary>True when the style ID starts with our prefix (ordinal). Null is not ours.</summary>
+        public static bool IsOurs(string styleId)
+        {
+            return styleId != null && styleId.StartsWith(Prefix, System.StringComparison.Ordinal);
+        }
+
+        /// <summary>True for a fire lot: service 9 or estate 12.</summary>
+        public static bool IsFireLot(byte service, byte estate)
+        {
+            return service == FireService || estate == FireEstate;
+        }
+
+        /// <summary>Makes a fire lot a police lot for the game. Returns true when something changed.</summary>
+        public static bool Hide(ref byte service, ref byte estate, ref string styleId)
+        {
+            if (!IsFireLot(service, estate)) return false;
+
+            bool changed = service != PoliceService || estate != PoliceEstate;
+            service = PoliceService;
+            estate = PoliceEstate;
+
+            if (!IsOurs(styleId))
+            {
+                styleId = StyleId(DefaultStyleIndex);
+                changed = true;
+            }
+            return changed;
+        }
+
+        /// <summary>
+        /// Makes a hidden station a fire lot again. Only for a police lot with our style ID.
+        /// official: the style ID is cleared. Returns true when something changed.
+        /// </summary>
+        public static bool Restore(ref byte service, ref byte estate, ref string styleId, bool official)
+        {
+            if (service != PoliceService || !IsOurs(styleId)) return false;
+
+            bool changed = service != FireService || estate != FireEstate;
+            service = FireService;
+            estate = FireEstate;
+
+            if (official && styleId != string.Empty)
+            {
+                styleId = string.Empty;
+                changed = true;
+            }
+            return changed;
+        }
+    }
+}

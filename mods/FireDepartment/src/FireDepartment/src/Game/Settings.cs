@@ -1,0 +1,31 @@
+using System;
+using FireDepartment.Core;
+
+namespace FireDepartment.Game
+{
+    /// <summary>Which lines of the fire messages the player wants.</summary>
+    public enum MessageMode { All = 0, LossesOnly = 1, None = 2 }
+
+    /// <summary>Options of the player, the same for all cities.</summary>
+    [Serializable]
+    public sealed class Settings
+    {
+        public FireFrequency fires = FireFrequency.Normal;
+        public bool buildingsBurnDown = true;
+        public MessageMode messages = MessageMode.All;
+        public bool guideSeen;
+
+        private static SGCodeMod mod;
+
+        internal static Settings Current { get; private set; } = new Settings();
+
+        internal static void Load(SGCodeMod owner)
+        {
+            mod = owner;
+            Current = SGModSettings.Load<Settings>(mod);
+        }
+
+        /// <summary>The game does not protect the clicks of a player, so an error here is only written to the log.</summary>
+        internal static void Save() => ModLog.Try("Options", () => SGModSettings.Save(mod, Current));
+    }
+}

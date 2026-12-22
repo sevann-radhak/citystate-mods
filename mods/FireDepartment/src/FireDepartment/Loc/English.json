@@ -1,0 +1,204 @@
+{
+  "entries": [
+    {
+      "key": "fd_key_map",
+      "text": "Fire safety map"
+    },
+    {
+      "key": "fd_map_tooltip",
+      "text": "Fire safety map"
+    },
+    {
+      "key": "fd_map_title",
+      "text": "Fire safety"
+    },
+    {
+      "key": "fd_msg_start",
+      "text": "Fire! The crew is on its way."
+    },
+    {
+      "key": "fd_msg_far",
+      "text": "Fire! The crew will be too late: the station is too far or too busy."
+    },
+    {
+      "key": "fd_msg_no_station",
+      "text": "Fire! There is no fire station."
+    },
+    {
+      "key": "fd_msg_closed",
+      "text": "Fire! The fire station is closed."
+    },
+    {
+      "key": "fd_msg_no_road",
+      "text": "Fire! The crew cannot get there: there is no road."
+    },
+    {
+      "key": "fd_msg_saved",
+      "text": "The fire is out. The building is safe."
+    },
+    {
+      "key": "fd_msg_lost",
+      "text": "A building burned down. The lot stays empty for 6 months."
+    },
+    {
+      "key": "fd_msg_damaged",
+      "text": "The fire is out. The building is damaged, but it still stands."
+    },
+    {
+      "key": "fd_panel_help",
+      "text": "See which buildings your crew can save. Build a station near the red and yellow ones."
+    },
+    {
+      "key": "fd_panel_safe",
+      "text": "Safe buildings: {0} %"
+    },
+    {
+      "key": "fd_panel_safe_counting",
+      "text": "Safe buildings: counting..."
+    },
+    {
+      "key": "fd_panel_stations",
+      "text": "Fire stations: {0} open, {1} closed"
+    },
+    {
+      "key": "fd_panel_year",
+      "text": "Last 12 months: fires {0}, saved {1}, lost {2}"
+    },
+    {
+      "key": "fd_panel_off",
+      "text": "Fires are off in the options of this mod"
+    },
+    {
+      "key": "fd_panel_small",
+      "text": "Fires start at {0} private buildings (now {1})"
+    },
+    {
+      "key": "fd_panel_grace",
+      "text": "Months until the first fire: {0}"
+    },
+    {
+      "key": "fd_panel_events",
+      "text": "Last fires"
+    },
+    {
+      "key": "fd_kind_home",
+      "text": "Home"
+    },
+    {
+      "key": "fd_kind_shop",
+      "text": "Shop"
+    },
+    {
+      "key": "fd_kind_office",
+      "text": "Office"
+    },
+    {
+      "key": "fd_kind_factory",
+      "text": "Factory"
+    },
+    {
+      "key": "fd_event_saved",
+      "text": "{0} saved"
+    },
+    {
+      "key": "fd_event_lost",
+      "text": "{0} lost: {1}"
+    },
+    {
+      "key": "fd_event_damaged",
+      "text": "{0} damaged: {1}"
+    },
+    {
+      "key": "fd_reason_far",
+      "text": "station too far or too busy"
+    },
+    {
+      "key": "fd_reason_no_station",
+      "text": "no fire station"
+    },
+    {
+      "key": "fd_reason_closed",
+      "text": "station closed"
+    },
+    {
+      "key": "fd_reason_no_road",
+      "text": "no road"
+    },
+    {
+      "key": "fd_legend_safe",
+      "text": "Safe: the crew arrives in time"
+    },
+    {
+      "key": "fd_legend_uncertain",
+      "text": "Uncertain: the crew may be too late"
+    },
+    {
+      "key": "fd_legend_lost",
+      "text": "Lost: no crew arrives in time"
+    },
+    {
+      "key": "fd_opt_fires",
+      "text": "Fires"
+    },
+    {
+      "key": "fd_opt_fires_off",
+      "text": "Off"
+    },
+    {
+      "key": "fd_opt_fires_low",
+      "text": "Low"
+    },
+    {
+      "key": "fd_opt_fires_normal",
+      "text": "Normal"
+    },
+    {
+      "key": "fd_opt_fires_high",
+      "text": "High"
+    },
+    {
+      "key": "fd_opt_burn",
+      "text": "Buildings can burn down"
+    },
+    {
+      "key": "fd_opt_messages",
+      "text": "Messages"
+    },
+    {
+      "key": "fd_opt_messages_all",
+      "text": "All"
+    },
+    {
+      "key": "fd_opt_messages_losses",
+      "text": "Only losses"
+    },
+    {
+      "key": "fd_opt_messages_none",
+      "text": "None"
+    },
+    {
+      "key": "fd_opt_guide",
+      "text": "Show the guide"
+    },
+    {
+      "key": "fd_guide_1",
+      "text": "Buildings can catch fire now. If the crew comes too late, the building burns down."
+    },
+    {
+      "key": "fd_guide_2",
+      "text": "Build a Fire Station: Services menu, next to the Police Station. The first fires come after 6 months, or soon after your first station opens."
+    },
+    {
+      "key": "fd_guide_3",
+      "text": "The flame button opens the Fire safety map. Green: safe. Yellow: uncertain. Red: lost. You can change or turn off fires in the options of this mod."
+    },
+    {
+      "key": "fd_guide_next",
+      "text": "Next"
+    },
+    {
+      "key": "fd_guide_close",
+      "text": "Close"
+    }
+  ]
+}

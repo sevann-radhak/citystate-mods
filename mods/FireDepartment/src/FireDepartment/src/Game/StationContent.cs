@@ -1,0 +1,171 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Reflection;
+using FireDepartment.Core;
+using UnityEngine;
+using UnityEngine.UI;
+using Object = UnityEngine.Object;
+
+namespace FireDepartment.Game
+{
+    /// <summary>
+    /// The game has a fire service without buildings. This class adds what is missing: building styles, presets of the lot
+    /// designer, a button in the Services menu and values of the estate. Each part is a copy from the police station.
+    /// </summary>
+    internal static class StationContent
+    {
+        /// <summary>
+        /// Buildings that one worker protects. The game has 500: one worker is then enough for a small city, so staff, budget
+        /// and the size of the station have no effect.
+        /// </summary>
+        private const float BuildingsPerWorker = 30f;
+
+        private const float BadgeSize = 46f; // the button is 104 wide
+        private const string ServicesMenu = "SubRight/Services/";
+        private const string NameKey = "firsta"; // text of the game: "Fire Station"
+
+        // They live for the whole session, because the next city uses them again.
+        private static readonly List<Set> Styles = new List<Set>();
+        private static Sprite badge; // of the menu button
+
+        /// <summary>True when the fire stations come from the game or from another mod. This mod then adds no content.</summary>
+        internal static bool Official { get; private set; }
+
+        /// <summary>True when the game can build and load fire stations in this scene.</summary>
+        internal static bool Ready { get; private set; }
+
+        /// <summary>True when the styles of the fire stations come from this mod.</summary>
+        internal static bool StylesAreOurs => Array.Exists(Family.lod0Sets, set => StationIds.IsOurs(set.contentID));
+
+        /// <summary>Icon of the station on the maps of the game.</summary>
+        internal static Sprite Icon { get; private set; }
+
+        private static BuildingSets Family => FamilyOf(ServiceType.Fire, Assets._.allBuildingSets);
+
+        private static BuildingSets FamilyOf(ServiceType service, BuildingSets[] families) => Array.Find(families, f => f != null && f.service == service);
+
+        // ---------- styles ----------
+
+        /// <summary>Adds the building styles. The game reads the list of families one time for each scene.</summary>
+        internal static void AddFamily(Assets assets)
+        {
+            BuildingSets[] families = assets.allBuildingSets;
+            if (!Patches.SavesProtected || FamilyOf(ServiceType.Fire, families) != null) return;
+
+            BuildingSets police = FamilyOf(ServiceType.Police, families)
+                ?? throw new InvalidOperationException("the game has no style of a police station to copy");
+            CopyStyles(Array.FindAll(police.lod0Sets, set => string.IsNullOrEmpty(set.contentID))); // no styles of other mods
+
+            Array.Resize(ref families, families.Length + 1);
+            families[families.Length - 1] = new BuildingSets
+            {
+                estate = EstateType.FIR,
+                service = ServiceType.Fire,
+                height = police.height,
+                lod0Sets = Styles.ToArray(),
+                lod1Sets = police.lod1Sets, // same order as the styles
+                weathering = police.weathering,
+            };
+            assets.allBuildingSets = families;
+        }
+
+        private static void CopyStyles(Set[] source)
+        {
+            if (Styles.Count == source.Length && !Styles.Exists(style => style == null)) return;
+            Styles.Clear();
+            for (int i = 0; i < source.Length; i++)
+            {
+                Set copy = Object.Instantiate(source[i]);
+                copy.contentID = StationIds.StyleId(i);
+                copy.hideFlags = HideFlags.DontUnloadUnusedAsset;
+                Styles.Add(copy);
+            }
+        }
+
+        // ---------- menu and values ----------
+
+        /// <summary>The scene is ready and no city is loaded.</summary>
+        internal static void SceneReady(string modFolder)
+        {
+            Ready = false;
+            Official = false;
+            if (Family == null) return;
+            Official = !StylesAreOurs;
+            if (Official)
+            {
+                Ready = true;
+                return;
+            }
+
+            CompleteEstate();
+            Ready = true;
+            if (Icon == null) Icon = SGModAPI.LoadSprite(Path.Combine(modFolder, "Images", "station.png"));
+            for (int i = 0; i < Styles.Count; i++) Styles[i].name = Loc._.Text(NameKey) + " " + (i + 1);
+            if (badge == null) badge = SGModAPI.LoadSprite(Path.Combine(modFolder, "Images", "badge.png"));
+            AddPresets();
+            if (MenuButton(ServiceType.Fire) == null) AddButton(); // last: without a preset the lot designer uses the preset of another service
+        }
+
+        /// <summary>A city is loaded: its save has its own list of estates.</summary>
+        internal static void CityReady()
+        {
+            if (Ready) World._.estateManager.Get(EstateType.FIR).rci = RCI.S;
+        }
+
+        // Empty values come from the police.
+        private static void CompleteEstate()
+        {
+            EstateData police = LotManager._.estateData[(int)EstateType.POL];
+            EstateData fire = LotManager._.estateData[(int)EstateType.FIR];
+            foreach (FieldInfo field in typeof(EstateData).GetFields(BindingFlags.Public | BindingFlags.Instance))
+            {
+                object empty = field.FieldType.IsValueType ? Activator.CreateInstance(field.FieldType) : null;
+                if (Equals(field.GetValue(fire), empty)) field.SetValue(fire, field.GetValue(police));
+            }
+            fire.Type = EstateType.FIR;
+            fire.rci = RCI.S;
+            EstateUtils.serviceTypeData[(int)ServiceType.Fire].capacityPerWorker = BuildingsPerWorker;
+
+            PropsLibrary signs = PropsLibrary._;
+            if (signs.Fire == null) signs.Fire = signs.Police; // the game cannot build a station without a sign
+        }
+
+        private static void AddPresets()
+        {
+            List<LotDesignerPreset> presets = Object.FindObjectOfType<LotDesigner>(true).servicePresets;
+            string fire = ServiceType.Fire.ToString(), police = ServiceType.Police.ToString();
+            if (presets.Exists(preset => preset.presetName == fire)) return;
+            foreach (LotDesignerPreset preset in presets.FindAll(preset => preset.presetName == police))
+            {
+                LotDesignerPreset copy = Object.Instantiate(preset);
+                copy.name = copy.presetName = fire;
+                presets.Add(copy);
+            }
+        }
+
+        private static void AddButton()
+        {
+            Transform police = MenuButton(ServiceType.Police);
+            Transform button = Object.Instantiate(police, police.parent);
+            button.name = ServiceType.Fire.ToString(); // the lot designer reads the service from the name
+            button.SetSiblingIndex(police.GetSiblingIndex() + 1);
+            foreach (SelectorFrame frame in button.GetComponentsInChildren<SelectorFrame>(true)) Object.Destroy(frame.gameObject);
+            button.GetComponent<ToolTipTrigger>().locKey = NameKey;
+
+            // The menu has no layout: the buttons at the right of the police make room.
+            float step = MenuButton(ServiceType.HighSchool).localPosition.x - MenuButton(ServiceType.Elementary).localPosition.x;
+            float left = police.localPosition.x;
+            foreach (Button other in police.parent.GetComponentsInChildren<Button>(true))
+            {
+                if (other.transform.localPosition.x > left || other.transform == button) other.transform.localPosition += Vector3.right * step;
+            }
+
+            // The buttons show buildings, and this building is the one of the police.
+            float width = ((RectTransform)button).rect.width;
+            SGModUIResources._.CreateImage(button, badge, width - BadgeSize, 0f, BadgeSize, BadgeSize);
+        }
+
+        private static Transform MenuButton(ServiceType service) => Tutorial._.transform.Find(ServicesMenu + service);
+    }
+}

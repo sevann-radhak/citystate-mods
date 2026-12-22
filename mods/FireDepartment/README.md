@@ -1,0 +1,98 @@
+# Fire Department
+
+Fires and fire stations for Citystate Metropolis. A building burns, and your nearest station must reach it in time.
+
+**Version:** 1.0.0 · **Languages:** 14 · **License:** MIT
+
+## Why
+
+The game has police, schools and hospitals, but no fire stations. This mod adds the missing service, and a reason to plan it.
+
+## What it does
+
+- **Fire stations.** Services menu, next to the Police Station. A real public service with a lot, staff, costs, budget and capacity. It uses the building styles of the police station.
+- **Fires.** Homes, shops, offices and factories can burn, with flames, smoke and light on the walls in the evening. More buildings, more fires. Factories burn most often.
+- **The crew must arrive in time.** The distance, the traffic, the staff and budget of the station and the height of the building decide.
+- **A lost building burns down.** The lot stays empty for 6 months. Then the game builds there again.
+- **Fire safety map.** The flame button at the bottom of the screen. Each building is green (safe), yellow (uncertain) or red (lost), before a fire starts. The panel shows your stations, the fires of the last 12 months and the last fires with the reason of each loss. It hides by itself while you use a tool or a window of the game, and the colors stay.
+- **Clear messages.** Each fire has an icon above the building and a message that says if the crew will be in time, and why not. A click moves the camera there.
+- **Your difficulty.** Fires: Off, Low, Normal or High. You can also keep every building: a fire then only damages it.
+
+## How to start
+
+1. Fires begin in a city with 100 private buildings or more.
+2. You have time: the first fire comes 6 months after you install the mod, or one month after your first station opens.
+3. No fires yet? The panel of the Fire safety map says why: too few buildings, the months until the first fire, or fires are off.
+4. Build a station. It opens when it has staff, so your city needs free workers.
+5. Open the Fire safety map and look for red and yellow buildings. A second station, more budget or less traffic makes them green.
+
+There is no default key. You can set one for the map in the key settings of the game.
+
+## Numbers
+
+Average fires in one month of the game:
+
+| Private buildings | Low | Normal | High |
+|---|---|---|---|
+| 500 | 0.06 | 0.14 | 0.35 |
+| 2,500 | 0.13 | 0.32 | 0.79 |
+| 10,000 | 0.25 | 0.63 | 1.58 |
+
+Distance that one station with full staff and budget protects, calculated with the rules of the mod:
+
+| Floors of the building | Free roads | Heavy traffic |
+|---|---|---|
+| 2 | 1,570 m | 350 m |
+| 10 | 2,000 m | 560 m |
+| 30 | 2,590 m | 850 m |
+
+One worker serves 30 buildings. A station with too much work is slow.
+
+How many stations? This is the share of fires that take the building in a real city with 59,000 people and 1,084 private buildings, calculated for each building with the traffic of that city:
+
+| Stations | At the best places | At random places |
+|---|---|---|
+| 0 | 100 % | 100 % |
+| 1 | 14 to 22 % | 45 % |
+| 2 | 6 to 11 % | 21 to 24 % |
+| 4 | 0 % | 10 % |
+
+## What it does not do
+
+- There are no fire trucks on the roads yet. The mod calculates the drive with the roads and the traffic of your city. Trucks are the plan for the next version.
+- A fire does not spread to the next building.
+- Public services, utilities and parks do not burn.
+
+## Your city is safe
+
+- A save never contains a fire station. The mod saves each station as a police station with a mark, and changes it back when you load the city.
+- Without the mod the city opens as always, and your fire stations are police stations. Install the mod again, and they are fire stations again.
+- When a game update changes the parts that protect the save, the mod adds no stations until it has an update.
+- When the game gets its own fire stations, the mod uses them and adds none.
+- An error in the mod never stops a save or a load of the game.
+
+It works with City Advisor and Save Guard, and without them.
+
+## Build and test
+
+```
+dotnet build src/FireDepartment -c Release -p:Deploy=true
+dotnet test tests/FireDepartment.Tests
+dotnet test tests/FireDepartment.ContractTests
+```
+
+- The build needs the game installed. Another Steam library: add `-p:GameDir="D:\SteamLibrary\steamapps\common\Citystate Metropolis"`.
+- `FireDepartment.Tests` covers the rules and the texts. It needs no game.
+- `FireDepartment.ContractTests` checks that every game member that the built mod uses exists in the installed game. Run it after each game update.
+- `tools/icons.py` makes the icons.
+
+## Layout
+
+```
+src/FireDepartment/
+├── src/Core/     Rules, schedule, history. No Unity, no game types.
+├── src/Game/     Stations, saves, fires, smoke and light. The code that calls the game.
+├── src/UI/       Map, panel, messages, guide, options.
+├── Images/       Icons and the pictures of the guide
+└── Loc/          14 languages
+```

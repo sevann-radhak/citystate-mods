@@ -1,0 +1,204 @@
+{
+  "entries": [
+    {
+      "key": "fd_key_map",
+      "text": "防火マップ"
+    },
+    {
+      "key": "fd_map_tooltip",
+      "text": "防火マップ"
+    },
+    {
+      "key": "fd_map_title",
+      "text": "防火"
+    },
+    {
+      "key": "fd_msg_start",
+      "text": "火事です！消防隊が向かっています。"
+    },
+    {
+      "key": "fd_msg_far",
+      "text": "火事です！消防隊は間に合いません。消防署が遠すぎるか、手一杯です。"
+    },
+    {
+      "key": "fd_msg_no_station",
+      "text": "火事です！消防署がありません。"
+    },
+    {
+      "key": "fd_msg_closed",
+      "text": "火事です！消防署は閉鎖中です。"
+    },
+    {
+      "key": "fd_msg_no_road",
+      "text": "火事です！道路がないため、消防隊が行けません。"
+    },
+    {
+      "key": "fd_msg_saved",
+      "text": "火は消えました。建物は無事です。"
+    },
+    {
+      "key": "fd_msg_lost",
+      "text": "建物が焼失しました。区画は6か月間、空き地になります。"
+    },
+    {
+      "key": "fd_msg_damaged",
+      "text": "火は消えました。建物は損傷しましたが、残っています。"
+    },
+    {
+      "key": "fd_panel_help",
+      "text": "消防隊が救える建物がわかります。赤と黄の建物の近くに消防署を建てましょう。"
+    },
+    {
+      "key": "fd_panel_safe",
+      "text": "安全な建物：{0}%"
+    },
+    {
+      "key": "fd_panel_safe_counting",
+      "text": "安全な建物：集計中..."
+    },
+    {
+      "key": "fd_panel_stations",
+      "text": "消防署：稼働 {0}、閉鎖 {1}"
+    },
+    {
+      "key": "fd_panel_year",
+      "text": "過去12か月：火災 {0}、無事 {1}、焼失 {2}"
+    },
+    {
+      "key": "fd_panel_off",
+      "text": "火災はこのMODのオプションでオフです"
+    },
+    {
+      "key": "fd_panel_small",
+      "text": "火災は民間の建物{0}棟から（現在{1}棟）"
+    },
+    {
+      "key": "fd_panel_grace",
+      "text": "最初の火災まで：{0}か月"
+    },
+    {
+      "key": "fd_panel_events",
+      "text": "最近の火災"
+    },
+    {
+      "key": "fd_kind_home",
+      "text": "住宅"
+    },
+    {
+      "key": "fd_kind_shop",
+      "text": "商店"
+    },
+    {
+      "key": "fd_kind_office",
+      "text": "オフィス"
+    },
+    {
+      "key": "fd_kind_factory",
+      "text": "工場"
+    },
+    {
+      "key": "fd_event_saved",
+      "text": "{0}：無事"
+    },
+    {
+      "key": "fd_event_lost",
+      "text": "{0}：焼失（{1}）"
+    },
+    {
+      "key": "fd_event_damaged",
+      "text": "{0}：損傷（{1}）"
+    },
+    {
+      "key": "fd_reason_far",
+      "text": "消防署が遠すぎるか、手一杯"
+    },
+    {
+      "key": "fd_reason_no_station",
+      "text": "消防署がない"
+    },
+    {
+      "key": "fd_reason_closed",
+      "text": "消防署が閉鎖中"
+    },
+    {
+      "key": "fd_reason_no_road",
+      "text": "道路がない"
+    },
+    {
+      "key": "fd_legend_safe",
+      "text": "安全：消防隊が間に合います"
+    },
+    {
+      "key": "fd_legend_uncertain",
+      "text": "危うい：間に合わない可能性があります"
+    },
+    {
+      "key": "fd_legend_lost",
+      "text": "救えない：消防隊が間に合いません"
+    },
+    {
+      "key": "fd_opt_fires",
+      "text": "火災"
+    },
+    {
+      "key": "fd_opt_fires_off",
+      "text": "なし"
+    },
+    {
+      "key": "fd_opt_fires_low",
+      "text": "少ない"
+    },
+    {
+      "key": "fd_opt_fires_normal",
+      "text": "普通"
+    },
+    {
+      "key": "fd_opt_fires_high",
+      "text": "多い"
+    },
+    {
+      "key": "fd_opt_burn",
+      "text": "建物が焼失することがある"
+    },
+    {
+      "key": "fd_opt_messages",
+      "text": "メッセージ"
+    },
+    {
+      "key": "fd_opt_messages_all",
+      "text": "すべて"
+    },
+    {
+      "key": "fd_opt_messages_losses",
+      "text": "被害のみ"
+    },
+    {
+      "key": "fd_opt_messages_none",
+      "text": "なし"
+    },
+    {
+      "key": "fd_opt_guide",
+      "text": "ガイドを表示"
+    },
+    {
+      "key": "fd_guide_1",
+      "text": "建物で火事が起きるようになりました。消防隊が遅れると、建物は焼失します。"
+    },
+    {
+      "key": "fd_guide_2",
+      "text": "消防署を建てましょう。「公共サービス」メニューの警察署の隣にあります。最初の火災は6か月後か、最初の消防署ができて間もなく起こります。"
+    },
+    {
+      "key": "fd_guide_3",
+      "text": "炎のボタンで防火マップを開けます。緑：安全。黄：危うい。赤：救えない。火災はこのMODのオプションで変更やオフができます。"
+    },
+    {
+      "key": "fd_guide_next",
+      "text": "次へ"
+    },
+    {
+      "key": "fd_guide_close",
+      "text": "閉じる"
+    }
+  ]
+}

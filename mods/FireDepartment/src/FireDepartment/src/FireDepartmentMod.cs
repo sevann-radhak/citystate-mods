@@ -1,0 +1,41 @@
+using FireDepartment.Game;
+using FireDepartment.UI;
+
+namespace FireDepartment
+{
+    /// <summary>Entry point. The game calls these methods and catches their errors. It keeps the old data of the city when OnSave fails.</summary>
+    public sealed class FireDepartmentMod : SGCodeMod
+    {
+        public override void OnLoad()
+        {
+            ModLog.Begin(this);
+            ModLog.Try("Settings", () => Settings.Load(this));
+            Patches.Apply(Harmony);
+            ModLog.Try("Events", () =>
+            {
+                SGModAPI.DayPassed += () => FireRunner.Current?.Day();
+                SGModAPI.MonthStarted += () => FireRunner.Current?.MonthStarted();
+                SGModAPI.LotRemoved += lot => FireRunner.Current?.LotRemoved(lot);
+            });
+        }
+
+        public override void OnSceneReady()
+        {
+            ModLog.Try("Stations", () => StationContent.SceneReady(Folder));
+            ModLog.Try("Fires", FireRunner.Create);
+            ModLog.Try("Screen parts", () => FireUi.Create(this));
+        }
+
+        public override void OnLoadData(string folder) => FireRunner.Current?.Load(folder);
+
+        public override void OnCityReady(bool loadedFromSave)
+        {
+            ModLog.Try("Stations", StationContent.CityReady);
+            FireRunner.Current?.CityReady();
+        }
+
+        public override void OnSave(string folder) => FireRunner.Current?.Save(folder);
+
+        public override void OnSettingsUI(SGModSettingsUI ui) => OptionsPage.Build(ui, this);
+    }
+}

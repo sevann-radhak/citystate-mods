@@ -1,0 +1,204 @@
+{
+  "entries": [
+    {
+      "key": "fd_key_map",
+      "text": "Mapa bezpieczeństwa pożarowego"
+    },
+    {
+      "key": "fd_map_tooltip",
+      "text": "Mapa bezpieczeństwa pożarowego"
+    },
+    {
+      "key": "fd_map_title",
+      "text": "Bezpieczeństwo pożarowe"
+    },
+    {
+      "key": "fd_msg_start",
+      "text": "Pożar! Strażacy są już w drodze."
+    },
+    {
+      "key": "fd_msg_far",
+      "text": "Pożar! Strażacy nie zdążą: remiza jest za daleko lub zbyt zajęta."
+    },
+    {
+      "key": "fd_msg_no_station",
+      "text": "Pożar! Nie ma remizy strażackiej."
+    },
+    {
+      "key": "fd_msg_closed",
+      "text": "Pożar! Remiza strażacka jest zamknięta."
+    },
+    {
+      "key": "fd_msg_no_road",
+      "text": "Pożar! Strażacy nie mogą dojechać: nie ma drogi."
+    },
+    {
+      "key": "fd_msg_saved",
+      "text": "Pożar ugaszony. Budynek ocalał."
+    },
+    {
+      "key": "fd_msg_lost",
+      "text": "Budynek spłonął. Działka będzie pusta przez 6 miesięcy."
+    },
+    {
+      "key": "fd_msg_damaged",
+      "text": "Pożar ugaszony. Budynek jest uszkodzony, ale nadal stoi."
+    },
+    {
+      "key": "fd_panel_help",
+      "text": "Zobacz, które budynki uratują strażacy. Zbuduj remizę blisko czerwonych i żółtych."
+    },
+    {
+      "key": "fd_panel_safe",
+      "text": "Bezpieczne budynki: {0}%"
+    },
+    {
+      "key": "fd_panel_safe_counting",
+      "text": "Bezpieczne budynki: liczenie..."
+    },
+    {
+      "key": "fd_panel_stations",
+      "text": "Remizy strażackie: otwarte {0}, zamknięte {1}"
+    },
+    {
+      "key": "fd_panel_year",
+      "text": "Ostatnie 12 mies.: pożary {0}, ocalone {1}, stracone {2}"
+    },
+    {
+      "key": "fd_panel_off",
+      "text": "Pożary są wyłączone w opcjach tego moda"
+    },
+    {
+      "key": "fd_panel_small",
+      "text": "Pożary od {0} budynków prywatnych (teraz {1})"
+    },
+    {
+      "key": "fd_panel_grace",
+      "text": "Miesiące do pierwszego pożaru: {0}"
+    },
+    {
+      "key": "fd_panel_events",
+      "text": "Ostatnie pożary"
+    },
+    {
+      "key": "fd_kind_home",
+      "text": "Dom"
+    },
+    {
+      "key": "fd_kind_shop",
+      "text": "Sklep"
+    },
+    {
+      "key": "fd_kind_office",
+      "text": "Biuro"
+    },
+    {
+      "key": "fd_kind_factory",
+      "text": "Fabryka"
+    },
+    {
+      "key": "fd_event_saved",
+      "text": "{0}: udało się uratować"
+    },
+    {
+      "key": "fd_event_lost",
+      "text": "{0}: zniszczenie ({1})"
+    },
+    {
+      "key": "fd_event_damaged",
+      "text": "{0}: są uszkodzenia ({1})"
+    },
+    {
+      "key": "fd_reason_far",
+      "text": "remiza za daleko lub zajęta"
+    },
+    {
+      "key": "fd_reason_no_station",
+      "text": "brak remizy strażackiej"
+    },
+    {
+      "key": "fd_reason_closed",
+      "text": "remiza zamknięta"
+    },
+    {
+      "key": "fd_reason_no_road",
+      "text": "brak drogi"
+    },
+    {
+      "key": "fd_legend_safe",
+      "text": "Bezpieczny: strażacy zdążą na czas"
+    },
+    {
+      "key": "fd_legend_uncertain",
+      "text": "Niepewny: strażacy mogą nie zdążyć"
+    },
+    {
+      "key": "fd_legend_lost",
+      "text": "Stracony: strażacy nie zdążą na czas"
+    },
+    {
+      "key": "fd_opt_fires",
+      "text": "Pożary"
+    },
+    {
+      "key": "fd_opt_fires_off",
+      "text": "Brak"
+    },
+    {
+      "key": "fd_opt_fires_low",
+      "text": "Mało"
+    },
+    {
+      "key": "fd_opt_fires_normal",
+      "text": "Normalnie"
+    },
+    {
+      "key": "fd_opt_fires_high",
+      "text": "Dużo"
+    },
+    {
+      "key": "fd_opt_burn",
+      "text": "Budynki mogą spłonąć doszczętnie"
+    },
+    {
+      "key": "fd_opt_messages",
+      "text": "Komunikaty"
+    },
+    {
+      "key": "fd_opt_messages_all",
+      "text": "Wszystkie"
+    },
+    {
+      "key": "fd_opt_messages_losses",
+      "text": "Tylko straty"
+    },
+    {
+      "key": "fd_opt_messages_none",
+      "text": "Żadne"
+    },
+    {
+      "key": "fd_opt_guide",
+      "text": "Pokaż poradnik"
+    },
+    {
+      "key": "fd_guide_1",
+      "text": "Budynki mogą się teraz zapalić. Jeśli strażacy się spóźnią, budynek spłonie."
+    },
+    {
+      "key": "fd_guide_2",
+      "text": "Zbuduj budynek „Remiza strażacka”: menu „Obiekty usług publicznych”, obok budynku „Komisariat policji”. Pierwsze pożary po 6 miesiącach lub wkrótce po otwarciu pierwszej remizy."
+    },
+    {
+      "key": "fd_guide_3",
+      "text": "Przycisk z płomieniem otwiera mapę bezpieczeństwa pożarowego. Zielony: bezpieczny. Żółty: niepewny. Czerwony: stracony. Pożary zmienisz lub wyłączysz w opcjach tego moda."
+    },
+    {
+      "key": "fd_guide_next",
+      "text": "Dalej"
+    },
+    {
+      "key": "fd_guide_close",
+      "text": "Zamknij"
+    }
+  ]
+}

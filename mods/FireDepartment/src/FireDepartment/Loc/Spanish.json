@@ -1,0 +1,204 @@
+{
+  "entries": [
+    {
+      "key": "fd_key_map",
+      "text": "Mapa de seguridad contra incendios"
+    },
+    {
+      "key": "fd_map_tooltip",
+      "text": "Mapa de seguridad contra incendios"
+    },
+    {
+      "key": "fd_map_title",
+      "text": "Seguridad contra incendios"
+    },
+    {
+      "key": "fd_msg_start",
+      "text": "¡Incendio! Los bomberos van en camino."
+    },
+    {
+      "key": "fd_msg_far",
+      "text": "¡Incendio! Los bomberos llegarán tarde: el parque está muy lejos o muy ocupado."
+    },
+    {
+      "key": "fd_msg_no_station",
+      "text": "¡Incendio! No hay parque de bomberos."
+    },
+    {
+      "key": "fd_msg_closed",
+      "text": "¡Incendio! El parque de bomberos está cerrado."
+    },
+    {
+      "key": "fd_msg_no_road",
+      "text": "¡Incendio! Los bomberos no pueden llegar: no hay carretera."
+    },
+    {
+      "key": "fd_msg_saved",
+      "text": "Incendio apagado. El edificio está a salvo."
+    },
+    {
+      "key": "fd_msg_lost",
+      "text": "Un edificio se quemó. La parcela queda vacía 6 meses."
+    },
+    {
+      "key": "fd_msg_damaged",
+      "text": "Incendio apagado. El edificio tiene daños, pero sigue en pie."
+    },
+    {
+      "key": "fd_panel_help",
+      "text": "Mira qué edificios pueden salvar tus bomberos. Construye un parque cerca de los rojos y amarillos."
+    },
+    {
+      "key": "fd_panel_safe",
+      "text": "Edificios seguros: {0} %"
+    },
+    {
+      "key": "fd_panel_safe_counting",
+      "text": "Edificios seguros: contando..."
+    },
+    {
+      "key": "fd_panel_stations",
+      "text": "Parques de bomberos: abiertos {0}, cerrados {1}"
+    },
+    {
+      "key": "fd_panel_year",
+      "text": "Últimos 12 meses: incendios {0}, salvados {1}, perdidos {2}"
+    },
+    {
+      "key": "fd_panel_off",
+      "text": "Incendios desactivados en las opciones de este mod"
+    },
+    {
+      "key": "fd_panel_small",
+      "text": "Incendios desde {0} edificios privados (hay {1})"
+    },
+    {
+      "key": "fd_panel_grace",
+      "text": "Meses hasta el primer incendio: {0}"
+    },
+    {
+      "key": "fd_panel_events",
+      "text": "Últimos incendios"
+    },
+    {
+      "key": "fd_kind_home",
+      "text": "Vivienda"
+    },
+    {
+      "key": "fd_kind_shop",
+      "text": "Comercio"
+    },
+    {
+      "key": "fd_kind_office",
+      "text": "Oficina"
+    },
+    {
+      "key": "fd_kind_factory",
+      "text": "Fábrica"
+    },
+    {
+      "key": "fd_event_saved",
+      "text": "{0}: a salvo"
+    },
+    {
+      "key": "fd_event_lost",
+      "text": "{0}: se quemó ({1})"
+    },
+    {
+      "key": "fd_event_damaged",
+      "text": "{0}: con daños ({1})"
+    },
+    {
+      "key": "fd_reason_far",
+      "text": "parque muy lejos o muy ocupado"
+    },
+    {
+      "key": "fd_reason_no_station",
+      "text": "sin parque de bomberos"
+    },
+    {
+      "key": "fd_reason_closed",
+      "text": "parque cerrado"
+    },
+    {
+      "key": "fd_reason_no_road",
+      "text": "sin carretera"
+    },
+    {
+      "key": "fd_legend_safe",
+      "text": "Seguro: los bomberos llegan a tiempo"
+    },
+    {
+      "key": "fd_legend_uncertain",
+      "text": "Dudoso: los bomberos pueden llegar tarde"
+    },
+    {
+      "key": "fd_legend_lost",
+      "text": "Perdido: los bomberos no llegan a tiempo"
+    },
+    {
+      "key": "fd_opt_fires",
+      "text": "Incendios"
+    },
+    {
+      "key": "fd_opt_fires_off",
+      "text": "Desactivados"
+    },
+    {
+      "key": "fd_opt_fires_low",
+      "text": "Pocos"
+    },
+    {
+      "key": "fd_opt_fires_normal",
+      "text": "Normal"
+    },
+    {
+      "key": "fd_opt_fires_high",
+      "text": "Muchos"
+    },
+    {
+      "key": "fd_opt_burn",
+      "text": "Los edificios pueden quemarse del todo"
+    },
+    {
+      "key": "fd_opt_messages",
+      "text": "Mensajes"
+    },
+    {
+      "key": "fd_opt_messages_all",
+      "text": "Todos"
+    },
+    {
+      "key": "fd_opt_messages_losses",
+      "text": "Solo pérdidas"
+    },
+    {
+      "key": "fd_opt_messages_none",
+      "text": "Ninguno"
+    },
+    {
+      "key": "fd_opt_guide",
+      "text": "Ver la guía"
+    },
+    {
+      "key": "fd_guide_1",
+      "text": "Ahora los edificios pueden incendiarse. Si los bomberos llegan tarde, el edificio se quema."
+    },
+    {
+      "key": "fd_guide_2",
+      "text": "Construye un Parque de bomberos: menú Servicios públicos, junto a la Comisaría de policía. Los primeros incendios llegan después de 6 meses, o poco después de abrir tu primer parque."
+    },
+    {
+      "key": "fd_guide_3",
+      "text": "El botón de la llama abre el mapa de seguridad contra incendios. Verde: seguro. Amarillo: dudoso. Rojo: perdido. Puedes cambiar o quitar los incendios en las opciones de este mod."
+    },
+    {
+      "key": "fd_guide_next",
+      "text": "Siguiente"
+    },
+    {
+      "key": "fd_guide_close",
+      "text": "Cerrar"
+    }
+  ]
+}

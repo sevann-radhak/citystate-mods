@@ -1,0 +1,454 @@
+using System;
+using Xunit;
+using Xunit.Abstractions;
+
+namespace FireDepartment.ContractTests
+{
+    /// <summary>
+    /// Task 2 of Fire Department: every game class member that the mod uses (by name, by reflection or by a Harmony patch) is checked
+    /// against the installed game (Assembly-CSharp.dll, loaded by path). Existence, static or instance, public or not, parameter types,
+    /// return type or field type, and enum numbers. Each failure says which feature of the mod stops and which member differs.
+    /// The mod's own copies of game enums are not linked here: the numbers are written in the tests.
+    /// </summary>
+    public class ContractTests
+    {
+        private const string Void = "System.Void";
+        private const string Int = "System.Int32";
+        private const string Single = "System.Single";
+        private const string Byte = "System.Byte";
+        private const string Bool = "System.Boolean";
+        private const string Str = "System.String";
+        private const string Vector3 = "UnityEngine.Vector3";
+        private const string Color = "UnityEngine.Color";
+        private const string Vector4 = "UnityEngine.Vector4";
+        private const string Iterator = "System.Collections.IEnumerator";
+
+        private readonly ITestOutputHelper output;
+
+        public ContractTests(ITestOutputHelper output)
+        {
+            this.output = output;
+        }
+
+        /// <summary>Runs the checks when the game is there; otherwise passes with a message.</summary>
+        private void WithGame(string feature, Action<MemberCheck> checks)
+        {
+            if (GameAssembly.Get() == null)
+            {
+                output.WriteLine(GameAssembly.SkipMessage());
+                return;
+            }
+            var check = new MemberCheck(feature);
+            checks(check);
+            check.Verify();
+        }
+
+        // ---------- Save protection (P1, P2) ----------
+
+        [Fact]
+        public void SaveProtection_PackLotsAndAllLotsDataExist()
+        {
+            WithGame("Save protection (P1, P2): the city is saved", c =>
+            {
+                c.Method("DataConverter", "PackLots", isStatic: true, isPublic: true, returnType: "AllLotsData");
+                c.Field("AllLotsData", "lotData", "LotData[]", isStatic: false, isPublic: true);
+            });
+        }
+
+        [Fact]
+        public void SaveProtection_RebuildLotsAndDataManagerExist()
+        {
+            WithGame("Save protection (P1, P2): the city is loaded and the operation check", c =>
+            {
+                c.Method("DataManager", "RebuildLots", isStatic: false, isPublic: true, returnType: Iterator, "LotData[]");
+                c.Field("DataManager", "_", "DataManager", isStatic: true, isPublic: true);
+                c.Property("DataManager", "operationActive", Bool, isStatic: false, isPublic: true);
+            });
+        }
+
+        [Fact]
+        public void SaveProtection_LotDataIsAClassWithTheFieldsTheSaveUses()
+        {
+            WithGame("Save protection (P1, P2): the lots in the save file", c =>
+            {
+                c.IsClass("LotData");
+                c.Field("LotData", "service", Byte, isStatic: false, isPublic: true);
+                c.Field("LotData", "estate", Byte, isStatic: false, isPublic: true);
+                c.Field("LotData", "buildingSetID", Str, isStatic: false, isPublic: true);
+                c.Field("LotData", "serviceFleet", "LotHousehold[]", isStatic: false, isPublic: true);
+                c.Field("LotData", "state", "LotState", isStatic: false, isPublic: true);
+                c.Field("LotData", "lotIndex", Int, isStatic: false, isPublic: true);
+            });
+        }
+
+        [Fact]
+        public void SaveProtection_ServiceAndEstateAndRciNumbers()
+        {
+            WithGame("Save protection (P1, P2): service, estate and RCI numbers in the save file", c =>
+            {
+                c.EnumValue("ServiceType", "Police", 8);
+                c.EnumValue("ServiceType", "Fire", 9);
+                c.EnumValue("EstateType", "POL", 11);
+                c.EnumValue("EstateType", "FIR", 12);
+                c.EnumValue("RCI", "S", 4);
+            });
+        }
+
+        // ---------- Building family (P3, P4) ----------
+
+        [Fact]
+        public void BuildingFamily_VanillaIdsAndCatalogExist()
+        {
+            WithGame("Building family (P3, P4): the fire station buildings get their own IDs", c =>
+            {
+                c.Method("SGModManager", "BuildVanillaIDs", isStatic: true, isPublic: false, returnType: Void, "SGModScene");
+                c.Field("SGModScene", "assets", "Assets", isStatic: false, isPublic: true);
+                c.Method("VPIGCatalog", "Build", isStatic: true, isPublic: true, returnType: "VPIGCatalog", "Assets");
+            });
+        }
+
+        [Fact]
+        public void BuildingFamily_AssetsAndBuildingSetsExist()
+        {
+            WithGame("Building family (P3, P4): the building sets of the game", c =>
+            {
+                c.Field("Assets", "_", "Assets", isStatic: true, isPublic: true);
+                c.Field("Assets", "allBuildingSets", "BuildingSets[]", isStatic: false, isPublic: true);
+                c.Field("BuildingSets", "estate", "EstateType", isStatic: false, isPublic: true);
+                c.Field("BuildingSets", "service", "ServiceType", isStatic: false, isPublic: true);
+                c.Field("BuildingSets", "height", "BuildingHeight", isStatic: false, isPublic: true);
+                c.Field("BuildingSets", "lod0Sets", "Set[]", isStatic: false, isPublic: true);
+                c.Field("BuildingSets", "lod1Sets", "Set[]", isStatic: false, isPublic: true);
+                c.Field("BuildingSets", "weathering", Single, isStatic: false, isPublic: true);
+                c.Field("Set", "contentID", Str, isStatic: false, isPublic: true);
+                c.BaseType("Set", "UnityEngine.ScriptableObject");
+            });
+        }
+
+        // ---------- Menu ----------
+
+        [Fact]
+        public void Menu_LotDesignerPresetsAndTutorialExist()
+        {
+            WithGame("Menu: the service presets of the lot designer", c =>
+            {
+                c.Field("LotDesigner", "_", "LotDesigner", isStatic: true, isPublic: true);
+                c.Field("LotDesigner", "servicePresets", "System.Collections.Generic.List<LotDesignerPreset>", isStatic: false, isPublic: true);
+                c.Method("LotDesigner", "ApplyServicePreset", isStatic: false, isPublic: true, returnType: Void, "UnityEngine.GameObject");
+                c.Field("LotDesignerPreset", "presetName", Str, isStatic: false, isPublic: true);
+                c.Field("Tutorial", "_", "Tutorial", isStatic: true, isPublic: true);
+            });
+        }
+
+        // ---------- Station data ----------
+
+        [Fact]
+        public void StationData_LotManagerEstateDataExist()
+        {
+            WithGame("Station data: the estate settings the station numbers are read from", c =>
+            {
+                c.Field("LotManager", "_", "LotManager", isStatic: true, isPublic: true);
+                c.Field("LotManager", "estateData", "EstateData[]", isStatic: false, isPublic: true);
+                c.Field("EstateData", "Type", "EstateType", isStatic: false, isPublic: true);
+                c.Field("EstateData", "rci", "RCI", isStatic: false, isPublic: true);
+                c.Field("EstateData", "wealth", Byte, isStatic: false, isPublic: true);
+                c.Field("EstateData", "residentsPerBlock", Int, isStatic: false, isPublic: true);
+                c.Field("EstateData", "maxFloorRealAllowed", Int, isStatic: false, isPublic: true);
+                c.Field("EstateData", "blockConstructionTime", Single, isStatic: false, isPublic: true);
+                c.Field("EstateData", "highRiseMinFloorReal", Byte, isStatic: false, isPublic: true);
+                c.Field("EstateData", "powerPerOccupant", Single, isStatic: false, isPublic: true);
+                c.Field("EstateData", "waterPerOccupant", Single, isStatic: false, isPublic: true);
+                c.Field("EstateData", "wastePerOccupant", Single, isStatic: false, isPublic: true);
+                c.Field("EstateData", "houseUtilityFactor", Single, isStatic: false, isPublic: true);
+                c.Field("EstateData", "minLandValue", Single, isStatic: false, isPublic: true);
+                c.Field("EstateData", "minLandValueBracket", Int, isStatic: false, isPublic: true);
+                c.Field("EstateData", "maxLandValueBracket", Int, isStatic: false, isPublic: true);
+                c.Field("EstateData", "landValueEffectAtOneFloor", Single, isStatic: false, isPublic: true);
+                c.Field("EstateData", "landValueEffectAtMaxFloor", Single, isStatic: false, isPublic: true);
+                c.Field("EstateData", "pollutionEffect", Single, isStatic: false, isPublic: true);
+                c.Field("EstateData", "pollutionSensitivity", Single, isStatic: false, isPublic: true);
+                c.Field("EstateData", "noiseEffect", Single, isStatic: false, isPublic: true);
+                c.Field("EstateData", "securityResilience", Single, isStatic: false, isPublic: true);
+                c.Field("EstateData", "sizeBonusStartJobs", Int, isStatic: false, isPublic: true);
+                c.Field("EstateData", "sizeBonusFullJobs", Int, isStatic: false, isPublic: true);
+                c.Field("EstateData", "sizeBonusMax", Single, isStatic: false, isPublic: true);
+                c.Field("EstateData", "color", Color, isStatic: false, isPublic: true);
+            });
+        }
+
+        [Fact]
+        public void StationData_ServiceTypeDataAndRciLookupExist()
+        {
+            WithGame("Station data: capacity per worker and the RCI of an estate", c =>
+            {
+                c.Field("EstateUtils", "serviceTypeData", "ServiceTypeData[]", isStatic: true, isPublic: true);
+                c.Field("ServiceTypeData", "capacityPerWorker", Single, isStatic: false, isPublic: true);
+                c.Method("EstateUtils", "GetRCI", isStatic: true, isPublic: true, returnType: "RCI", "EstateType");
+            });
+        }
+
+        [Fact]
+        public void StationData_WorldEstatesAndFireAndPoliceBrandsExist()
+        {
+            WithGame("Station data: the estates of the world and the fire and police prefabs", c =>
+            {
+                c.Field("World", "_", "World", isStatic: true, isPublic: true);
+                c.Field("World", "estateManager", "EstateManager", isStatic: false, isPublic: true);
+                c.Field("EstateManager", "estates", "Estate[]", isStatic: false, isPublic: true);
+                c.Field("Estate", "rci", "RCI", isStatic: false, isPublic: true);
+                c.Field("PropsLibrary", "_", "PropsLibrary", isStatic: true, isPublic: true);
+                c.Field("PropsLibrary", "Fire", "BrandSet", isStatic: false, isPublic: true);
+                c.Field("PropsLibrary", "Police", "BrandSet", isStatic: false, isPublic: true);
+            });
+        }
+
+        // ---------- Icons (P5) ----------
+
+        [Fact]
+        public void Icons_ServiceIconAndAlertImagesExist()
+        {
+            WithGame("Icons (P5): the service icon of a lot on the map and the alert images", c =>
+            {
+                // Real form: private, instance. Harmony patches it by name.
+                c.Method("MainInterface", "ServiceIcon", isStatic: false, isPublic: false, returnType: "UnityEngine.Sprite", "EstateType");
+                c.Field("MainInterface", "alertIconPrefab", "UnityEngine.UI.Image", isStatic: false, isPublic: true);
+                c.Field("MainInterface", "alertCanvas", "UnityEngine.Canvas", isStatic: false, isPublic: true);
+            });
+        }
+
+        // ---------- Map (P6) ----------
+
+        [Fact]
+        public void Map_BuildingBarsAndOverlaysExist()
+        {
+            WithGame("Map (P6): the building bars of the overlays on the map", c =>
+            {
+                c.Method("Overlays", "GetBuildingBar", isStatic: true, isPublic: true, returnType: Bool, "LotUnit", "Indicator", "System.Single&", "System.Int32&");
+                // Private: the mod calls it by reflection to open the fire safety map.
+                c.Method("Overlays", "DisplayBuildingBars", isStatic: false, isPublic: false, returnType: Void, "Indicator", Str);
+                c.Method("Overlays", "TurnOffAllOverlays", isStatic: false, isPublic: true, returnType: Void);
+                c.Method("Overlays", "RefreshBuildingBars", isStatic: false, isPublic: true, returnType: Void);
+                c.Field("Overlays", "overlayType", "Indicator", isStatic: false, isPublic: true);
+            });
+        }
+
+        // ---------- Windows: the panel and the guide give way to the game ----------
+
+        [Fact]
+        public void Windows_OpenToolsMenusAndWindowsExist()
+        {
+            WithGame("Windows: the map panel and the guide hide when the player opens something in the game", c =>
+            {
+                c.Field("ToolManager", "openMainTool", Str, isStatic: false, isPublic: true);
+                c.Field("ToolManager", "optionsOpen", Bool, isStatic: false, isPublic: true);
+                c.Field("ToolManager", "overlayOpen", Bool, isStatic: false, isPublic: true);
+                c.Field("PlayerSettings", "settingsPanelOpened", Bool, isStatic: false, isPublic: true);
+                c.Property("SGModUI", "IsOpen", Bool, isStatic: true, isPublic: true);
+                c.Method("MainInterface", "IsCenterPanelOpen", isStatic: true, isPublic: true, returnType: Bool, "UnityEngine.GameObject");
+                c.Field("MainInterface", "budgetPanel", "UnityEngine.GameObject", isStatic: false, isPublic: true);
+                c.Field("MainInterface", "statsPanel", "UnityEngine.GameObject", isStatic: false, isPublic: true);
+                c.Field("Census", "_", "Census", isStatic: true, isPublic: true);
+                c.Field("CensusAgent", "_", "CensusAgent", isStatic: true, isPublic: true);
+            });
+        }
+
+        // ---------- Smoke: our own buffers for the smoke shader of the game ----------
+
+        [Fact]
+        public void Smoke_ShaderNamesAndBuffersAreTheSame()
+        {
+            WithGame("Smoke and flames of the fires", c =>
+            {
+                c.Field("Smoke", "_", "Smoke", isStatic: true, isPublic: true);
+                c.Field("Smoke", "material", "UnityEngine.Material", isStatic: false, isPublic: true);
+                c.Field("Smoke", "windSpeed", Single, isStatic: false, isPublic: true);
+                c.Field("Smoke", "cycleSeconds", Single, isStatic: false, isPublic: true);
+                c.Field("Smoke", "lodDistance", Single, isStatic: false, isPublic: true);
+                // Private: the mod reads the shader names by reflection.
+                foreach (string id in new[] { "OutletsId", "PlumesId", "TimeId", "WindId", "CycleId" })
+                {
+                    c.Field("Smoke", id, Int, isStatic: true, isPublic: false);
+                }
+                c.Constant("Smoke", "PUFFS", 64);
+                c.Constant("Smoke", "OutletStride", 32);
+                c.Constant("Smoke", "PlumeStride", 68);
+                c.FieldsInOrder("Smoke+Outlet", "position", "since", "before", "after", "plume", "seed");
+                c.FieldsInOrder("Smoke+PlumeGPU", "color", "opacity", "startSize", "endSize", "riseSpeed", "riseSeconds", "buoyancy", "lifetime",
+                    "fadeStart", "puffs", "outletPuffs", "outletSeconds", "meander", "flipbookRate", "maxDistance");
+                c.Field("VPIGFloraManager", "windDirection", Single, isStatic: false, isPublic: true);
+            });
+        }
+
+        // ---------- Wall colour (P8) ----------
+
+        [Fact]
+        public void WallColour_ResolveColorAndUpdateExist()
+        {
+            WithGame("Wall colour (P8): dark walls while a building burns", c =>
+            {
+                c.Method("VPIGBuildingRecordBuilder", "ResolveColor", isStatic: true, isPublic: true, returnType: "VPIGColorGPU", "LotUnit");
+                c.Field("VPIGColorGPU", "wall", Vector4, isStatic: false, isPublic: true);
+                c.Field("VPIGColorGPU", "accent", Vector4, isStatic: false, isPublic: true);
+                c.Method("VPIGBuildingManager", "UpdateLotColor", isStatic: true, isPublic: true, returnType: Void, "LotUnit");
+            });
+        }
+
+        // ---------- Empty lots (P9) ----------
+
+        [Fact]
+        public void EmptyLots_DevelopLotAndQueueExist()
+        {
+            WithGame("Empty lots (P9): the development of empty lots", c =>
+            {
+                c.Method("Economy", "DevelopLot", isStatic: false, isPublic: true, returnType: Iterator);
+                c.Field("Economy", "toDevelop", "System.Collections.Generic.List<System.ValueTuple<LotUnit, System.Int32>>", isStatic: true, isPublic: true);
+            });
+        }
+
+        // ---------- Fires ----------
+
+        [Fact]
+        public void Fires_LotsAndLotUnitMembersExist()
+        {
+            WithGame("Fires: the lots of the city, their service quality and their capacity", c =>
+            {
+                c.Field("LotManager", "lots", "LotUnit[]", isStatic: true, isPublic: true);
+                c.Field("LotManager", "nextAvailableIndex", Int, isStatic: false, isPublic: true);
+                c.Field("LotUnit", "data", "LotData", isStatic: false, isPublic: true);
+                c.Field("LotUnit", "realtime", "LotRealtime", isStatic: false, isPublic: true);
+                c.Field("LotRealtime", "serviceQuality", Single, isStatic: false, isPublic: true);
+                // Real form: get-only properties computed from data, not fields.
+                c.Property("LotUnit", "rci", "RCI", isStatic: false, isPublic: true);
+                c.Property("LotUnit", "estate", "EstateType", isStatic: false, isPublic: true);
+                c.Property("LotUnit", "serviceType", "ServiceType", isStatic: false, isPublic: true);
+                c.Method("LotUnit", "GetServiceCapacity", isStatic: false, isPublic: true, returnType: Single);
+            });
+        }
+
+        [Fact]
+        public void Fires_LotDataFieldsExist()
+        {
+            WithGame("Fires: the lot data of a burning building (residents, jobs, floors, roads, build month)", c =>
+            {
+                c.Field("LotData", "serviceSubTo", "System.Int32[]", isStatic: false, isPublic: true);
+                c.Field("LotData", "builtMonth", Int, isStatic: false, isPublic: true);
+                c.Field("LotData", "floorsReal", Byte, isStatic: false, isPublic: true);
+                c.Field("LotData", "center", Vector3, isStatic: false, isPublic: true);
+                c.Field("LotData", "accessAllRoadsIndex", Int, isStatic: false, isPublic: true);
+                c.Field("LotData", "residents", Int, isStatic: false, isPublic: true);
+                c.Field("LotData", "workers", Int, isStatic: false, isPublic: true);
+                c.Field("LotData", "jobs", Int, isStatic: false, isPublic: true);
+            });
+        }
+
+        [Fact]
+        public void Fires_TrafficNetworkAndWorldExist()
+        {
+            WithGame("Fires: the drive time to the station and the game clock", c =>
+            {
+                // The instance is read from the static field TrafficNetwork._ (not from the lot).
+                c.Field("TrafficNetwork", "_", "TrafficNetwork", isStatic: true, isPublic: true);
+                c.Method("TrafficNetwork", "EstimateDriveSeconds", isStatic: false, isPublic: true, returnType: Single, "LotData", "LotData");
+                c.Property("World", "cityWarmingUp", Bool, isStatic: true, isPublic: true);
+                c.Field("World", "totalMonths", Int, isStatic: false, isPublic: true);
+                c.Field("World", "day", Int, isStatic: false, isPublic: true);
+            });
+        }
+
+        // ---------- Building lost ----------
+
+        [Fact]
+        public void BuildingLost_DemolishBoundsAndLotRemovalExist()
+        {
+            WithGame("Building lost: the building is removed after the fire", c =>
+            {
+                c.Method("VPIGBuildingManager", "DemolishLot", isStatic: true, isPublic: true, returnType: Single, "LotUnit");
+                c.Method("VPIGBuildingManager", "TryGetBuildingBounds", isStatic: true, isPublic: true, returnType: Bool, "LotUnit", "UnityEngine.Bounds&");
+                // A coroutine (IEnumerator). The mod runs its steps inside its own coroutine.
+                c.Method("LotManager", "DestroyLot", isStatic: false, isPublic: true, returnType: Iterator, "LotUnit", Bool);
+                c.Method("LotUnit", "ClearLandUseDecals", isStatic: false, isPublic: true, returnType: Void);
+                c.Field("LotUnit", "lineRenderer", "UnityEngine.LineRenderer", isStatic: false, isPublic: true);
+                c.Field("TerrainMaskMap", "_", "TerrainMaskMap", isStatic: true, isPublic: true);
+                c.Method("TerrainMaskMap", "WriteLotState", isStatic: false, isPublic: true, returnType: Void, "LotUnit");
+                c.Field("LotManager", "building", "LotBuilding", isStatic: true, isPublic: true);
+                c.Method("LotBuilding", "BuildLotFence", isStatic: false, isPublic: true, returnType: Void, "LotUnit", Bool);
+            });
+        }
+
+        [Fact]
+        public void BuildingLost_LotStateNumbersAreTheSame()
+        {
+            WithGame("Building lost: the lot states the mod writes (Provisional, Vacant, Built)", c =>
+            {
+                c.EnumValue("LotState", "Provisional", 0);
+                c.EnumValue("LotState", "Vacant", 1);
+                c.EnumValue("LotState", "Built", 4);
+            });
+        }
+
+        // ---------- Camera and mod events ----------
+
+        [Fact]
+        public void CameraAndInstance_MetropolisCameraExists()
+        {
+            WithGame("Camera: the camera moves to a burning lot", c =>
+            {
+                c.Field("Metropolis_Camera", "_", "Metropolis_Camera", isStatic: true, isPublic: true);
+                c.Field("Metropolis_Camera", "cam", "UnityEngine.Camera", isStatic: true, isPublic: true);
+                c.Method("Metropolis_Camera", "MoveCameraTo", isStatic: false, isPublic: true, returnType: Void, Vector3, Bool, Single);
+            });
+        }
+
+        [Fact]
+        public void ModApi_EventsExist()
+        {
+            WithGame("Mod API: the day, month and lot events that the fire system listens to", c =>
+            {
+                c.Event("SGModAPI", "DayPassed", "System.Action", isStatic: true);
+                c.Event("SGModAPI", "MonthStarted", "System.Action", isStatic: true);
+                c.Event("SGModAPI", "LotBuilt", "System.Action<LotUnit>", isStatic: true);
+                c.Event("SGModAPI", "LotRemoved", "System.Action<LotUnit>", isStatic: true);
+            });
+        }
+
+        [Fact]
+        public void ModApi_ToolButtonAndKeyMethodsExist()
+        {
+            WithGame("Mod API: the fire tool button and the key of the fire tool", c =>
+            {
+                // Real form: static methods, not events.
+                c.Method("SGModAPI", "AddToolButton", isStatic: true, isPublic: true, returnType: "UnityEngine.UI.Button",
+                    "UnityEngine.Sprite", Str, "UnityEngine.Events.UnityAction");
+                c.Method("SGModAPI", "RegisterKey", isStatic: true, isPublic: true, returnType: "SGModKey",
+                    "SGCodeMod", Str, Str, "UnityEngine.KeyCode");
+            });
+        }
+
+        // ---------- One overload per patched method (Harmony finds it by name) ----------
+
+        [Theory]
+        [InlineData("DataConverter", "PackLots")]
+        [InlineData("DataManager", "RebuildLots")]
+        [InlineData("SGModManager", "BuildVanillaIDs")]
+        [InlineData("VPIGCatalog", "Build")]
+        [InlineData("MainInterface", "ServiceIcon")]
+        [InlineData("Overlays", "GetBuildingBar")]
+        [InlineData("VPIGBuildingRecordBuilder", "ResolveColor")]
+        [InlineData("Economy", "DevelopLot")]
+        public void PatchedMethod_HasExactlyOneOverloadWithThatName(string typeName, string methodName)
+        {
+            WithGame("Patches P1 to P9: the patched method is found by name", c =>
+            {
+                c.ExactlyOneOverload(typeName, methodName);
+            });
+        }
+
+        [Fact]
+        public void WhenTheGameIsMissingTheTestsSayWhy()
+        {
+            // Always passes: it only writes the state to the output.
+            output.WriteLine(GameAssembly.Get() == null ? GameAssembly.SkipMessage() : "Game assembly loaded from " + GameAssembly.ManagedDir);
+            Assert.NotNull(GameAssembly.ManagedDir);
+        }
+    }
+}

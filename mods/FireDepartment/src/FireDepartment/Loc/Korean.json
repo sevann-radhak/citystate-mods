@@ -1,0 +1,204 @@
+{
+  "entries": [
+    {
+      "key": "fd_key_map",
+      "text": "화재 안전 지도"
+    },
+    {
+      "key": "fd_map_tooltip",
+      "text": "화재 안전 지도"
+    },
+    {
+      "key": "fd_map_title",
+      "text": "화재 안전"
+    },
+    {
+      "key": "fd_msg_start",
+      "text": "화재 발생! 소방대가 출동 중입니다."
+    },
+    {
+      "key": "fd_msg_far",
+      "text": "화재 발생! 소방대가 제때 도착할 수 없습니다. 소방서가 너무 멀거나 바쁩니다."
+    },
+    {
+      "key": "fd_msg_no_station",
+      "text": "화재 발생! 소방서가 없습니다."
+    },
+    {
+      "key": "fd_msg_closed",
+      "text": "화재 발생! 소방서가 문을 닫았습니다."
+    },
+    {
+      "key": "fd_msg_no_road",
+      "text": "화재 발생! 도로가 없어 소방대가 갈 수 없습니다."
+    },
+    {
+      "key": "fd_msg_saved",
+      "text": "불을 껐습니다. 건물은 안전합니다."
+    },
+    {
+      "key": "fd_msg_lost",
+      "text": "건물이 불에 타 사라졌습니다. 필지는 6개월 동안 비어 있습니다."
+    },
+    {
+      "key": "fd_msg_damaged",
+      "text": "불을 껐습니다. 건물이 파손됐지만 무너지지는 않았습니다."
+    },
+    {
+      "key": "fd_panel_help",
+      "text": "소방대가 구할 수 있는 건물을 보여 줍니다. 빨강과 노랑 건물 가까이에 소방서를 지으세요."
+    },
+    {
+      "key": "fd_panel_safe",
+      "text": "안전한 건물: {0}%"
+    },
+    {
+      "key": "fd_panel_safe_counting",
+      "text": "안전한 건물: 집계 중..."
+    },
+    {
+      "key": "fd_panel_stations",
+      "text": "소방서: 운영 {0}, 폐쇄 {1}"
+    },
+    {
+      "key": "fd_panel_year",
+      "text": "최근 12개월: 화재 {0}, 구조 {1}, 소실 {2}"
+    },
+    {
+      "key": "fd_panel_off",
+      "text": "화재가 이 모드의 옵션에서 꺼져 있습니다"
+    },
+    {
+      "key": "fd_panel_small",
+      "text": "화재는 민간 건물 {0}채부터 (현재 {1}채)"
+    },
+    {
+      "key": "fd_panel_grace",
+      "text": "첫 화재까지: {0}개월"
+    },
+    {
+      "key": "fd_panel_events",
+      "text": "최근 화재"
+    },
+    {
+      "key": "fd_kind_home",
+      "text": "주택"
+    },
+    {
+      "key": "fd_kind_shop",
+      "text": "상점"
+    },
+    {
+      "key": "fd_kind_office",
+      "text": "사무실"
+    },
+    {
+      "key": "fd_kind_factory",
+      "text": "공장"
+    },
+    {
+      "key": "fd_event_saved",
+      "text": "{0}: 구조 성공"
+    },
+    {
+      "key": "fd_event_lost",
+      "text": "{0}: 소실 ({1})"
+    },
+    {
+      "key": "fd_event_damaged",
+      "text": "{0}: 파손 ({1})"
+    },
+    {
+      "key": "fd_reason_far",
+      "text": "소방서가 너무 멀거나 바쁨"
+    },
+    {
+      "key": "fd_reason_no_station",
+      "text": "소방서가 없음"
+    },
+    {
+      "key": "fd_reason_closed",
+      "text": "소방서가 문을 닫음"
+    },
+    {
+      "key": "fd_reason_no_road",
+      "text": "도로가 없음"
+    },
+    {
+      "key": "fd_legend_safe",
+      "text": "안전: 소방대가 제때 도착합니다"
+    },
+    {
+      "key": "fd_legend_uncertain",
+      "text": "불확실: 소방대가 늦을 수 있습니다"
+    },
+    {
+      "key": "fd_legend_lost",
+      "text": "구조 불가: 소방대가 제때 올 수 없습니다"
+    },
+    {
+      "key": "fd_opt_fires",
+      "text": "화재"
+    },
+    {
+      "key": "fd_opt_fires_off",
+      "text": "없음"
+    },
+    {
+      "key": "fd_opt_fires_low",
+      "text": "적음"
+    },
+    {
+      "key": "fd_opt_fires_normal",
+      "text": "보통"
+    },
+    {
+      "key": "fd_opt_fires_high",
+      "text": "많음"
+    },
+    {
+      "key": "fd_opt_burn",
+      "text": "건물이 불에 타 사라질 수 있음"
+    },
+    {
+      "key": "fd_opt_messages",
+      "text": "메시지"
+    },
+    {
+      "key": "fd_opt_messages_all",
+      "text": "모두"
+    },
+    {
+      "key": "fd_opt_messages_losses",
+      "text": "손실만"
+    },
+    {
+      "key": "fd_opt_messages_none",
+      "text": "없음"
+    },
+    {
+      "key": "fd_opt_guide",
+      "text": "안내 보기"
+    },
+    {
+      "key": "fd_guide_1",
+      "text": "이제 건물에 불이 날 수 있습니다. 소방대가 늦으면 건물이 타 버립니다."
+    },
+    {
+      "key": "fd_guide_2",
+      "text": "소방서를 지으세요. 공공 서비스 메뉴의 경찰서 옆에 있습니다. 첫 화재는 6개월 뒤, 또는 첫 소방서가 문을 연 직후에 발생합니다."
+    },
+    {
+      "key": "fd_guide_3",
+      "text": "불꽃 버튼을 누르면 화재 안전 지도가 열립니다. 초록: 안전. 노랑: 불확실. 빨강: 구조 불가. 화재는 이 모드의 옵션에서 바꾸거나 끌 수 있습니다."
+    },
+    {
+      "key": "fd_guide_next",
+      "text": "다음"
+    },
+    {
+      "key": "fd_guide_close",
+      "text": "닫기"
+    }
+  ]
+}

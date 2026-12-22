@@ -1,0 +1,204 @@
+{
+  "entries": [
+    {
+      "key": "fd_key_map",
+      "text": "Carte de sécurité incendie"
+    },
+    {
+      "key": "fd_map_tooltip",
+      "text": "Carte de sécurité incendie"
+    },
+    {
+      "key": "fd_map_title",
+      "text": "Sécurité incendie"
+    },
+    {
+      "key": "fd_msg_start",
+      "text": "Incendie ! Les pompiers sont en route."
+    },
+    {
+      "key": "fd_msg_far",
+      "text": "Incendie ! Les pompiers arriveront trop tard : caserne trop loin ou trop occupée."
+    },
+    {
+      "key": "fd_msg_no_station",
+      "text": "Incendie ! Il n'y a pas de caserne de pompiers."
+    },
+    {
+      "key": "fd_msg_closed",
+      "text": "Incendie ! La caserne de pompiers est fermée."
+    },
+    {
+      "key": "fd_msg_no_road",
+      "text": "Incendie ! Les pompiers ne peuvent pas venir : il n'y a pas de route."
+    },
+    {
+      "key": "fd_msg_saved",
+      "text": "Le feu est éteint. Le bâtiment est sauvé."
+    },
+    {
+      "key": "fd_msg_lost",
+      "text": "Un bâtiment a brûlé. La parcelle reste vide pendant 6 mois."
+    },
+    {
+      "key": "fd_msg_damaged",
+      "text": "Le feu est éteint. Le bâtiment est endommagé, mais il tient debout."
+    },
+    {
+      "key": "fd_panel_help",
+      "text": "Voyez quels bâtiments vos pompiers peuvent sauver. Construisez une caserne près des rouges et des jaunes."
+    },
+    {
+      "key": "fd_panel_safe",
+      "text": "Bâtiments protégés : {0} %"
+    },
+    {
+      "key": "fd_panel_safe_counting",
+      "text": "Bâtiments protégés : calcul en cours..."
+    },
+    {
+      "key": "fd_panel_stations",
+      "text": "Casernes de pompiers : ouvertes {0}, fermées {1}"
+    },
+    {
+      "key": "fd_panel_year",
+      "text": "12 derniers mois : incendies {0}, sauvés {1}, perdus {2}"
+    },
+    {
+      "key": "fd_panel_off",
+      "text": "Incendies désactivés dans les options du mod"
+    },
+    {
+      "key": "fd_panel_small",
+      "text": "Incendies dès {0} bâtiments privés (actuellement {1})"
+    },
+    {
+      "key": "fd_panel_grace",
+      "text": "Mois avant le premier incendie : {0}"
+    },
+    {
+      "key": "fd_panel_events",
+      "text": "Derniers incendies"
+    },
+    {
+      "key": "fd_kind_home",
+      "text": "Logement"
+    },
+    {
+      "key": "fd_kind_shop",
+      "text": "Commerce"
+    },
+    {
+      "key": "fd_kind_office",
+      "text": "Bureau"
+    },
+    {
+      "key": "fd_kind_factory",
+      "text": "Usine"
+    },
+    {
+      "key": "fd_event_saved",
+      "text": "{0} : hors de danger"
+    },
+    {
+      "key": "fd_event_lost",
+      "text": "{0} en cendres ({1})"
+    },
+    {
+      "key": "fd_event_damaged",
+      "text": "{0} : dégâts ({1})"
+    },
+    {
+      "key": "fd_reason_far",
+      "text": "caserne trop loin ou surchargée"
+    },
+    {
+      "key": "fd_reason_no_station",
+      "text": "pas de caserne de pompiers"
+    },
+    {
+      "key": "fd_reason_closed",
+      "text": "caserne fermée"
+    },
+    {
+      "key": "fd_reason_no_road",
+      "text": "pas de route"
+    },
+    {
+      "key": "fd_legend_safe",
+      "text": "Protégé : les pompiers arrivent à temps"
+    },
+    {
+      "key": "fd_legend_uncertain",
+      "text": "Incertain : les pompiers peuvent tarder"
+    },
+    {
+      "key": "fd_legend_lost",
+      "text": "Perdu : les pompiers n'arrivent pas à temps"
+    },
+    {
+      "key": "fd_opt_fires",
+      "text": "Incendies"
+    },
+    {
+      "key": "fd_opt_fires_off",
+      "text": "Aucun"
+    },
+    {
+      "key": "fd_opt_fires_low",
+      "text": "Peu"
+    },
+    {
+      "key": "fd_opt_fires_normal",
+      "text": "Normal"
+    },
+    {
+      "key": "fd_opt_fires_high",
+      "text": "Beaucoup"
+    },
+    {
+      "key": "fd_opt_burn",
+      "text": "Les bâtiments peuvent être détruits"
+    },
+    {
+      "key": "fd_opt_messages",
+      "text": "Messages"
+    },
+    {
+      "key": "fd_opt_messages_all",
+      "text": "Tous"
+    },
+    {
+      "key": "fd_opt_messages_losses",
+      "text": "Pertes seulement"
+    },
+    {
+      "key": "fd_opt_messages_none",
+      "text": "Aucun"
+    },
+    {
+      "key": "fd_opt_guide",
+      "text": "Voir le guide"
+    },
+    {
+      "key": "fd_guide_1",
+      "text": "Les bâtiments peuvent maintenant prendre feu. Si les pompiers arrivent trop tard, le bâtiment brûle."
+    },
+    {
+      "key": "fd_guide_2",
+      "text": "Construisez une Caserne de pompiers : menu Services publics, à côté du Commissariat de police. Premiers incendies après 6 mois, ou peu après l'ouverture de votre première caserne."
+    },
+    {
+      "key": "fd_guide_3",
+      "text": "Le bouton flamme ouvre la carte de sécurité incendie. Vert : protégé. Jaune : incertain. Rouge : perdu. Les options du mod permettent de régler ou couper les incendies."
+    },
+    {
+      "key": "fd_guide_next",
+      "text": "Suivant"
+    },
+    {
+      "key": "fd_guide_close",
+      "text": "Fermer"
+    }
+  ]
+}

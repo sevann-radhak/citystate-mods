@@ -1,0 +1,204 @@
+{
+  "entries": [
+    {
+      "key": "fd_key_map",
+      "text": "แผนที<voffset=0.3em>่</voffset>​ป้องกัน​อัคคี​ภัย"
+    },
+    {
+      "key": "fd_map_tooltip",
+      "text": "แผนที<voffset=0.3em>่</voffset>​ป้องกัน​อัคคี​ภัย"
+    },
+    {
+      "key": "fd_map_title",
+      "text": "การ​ป้องกัน​อัคคี​ภัย"
+    },
+    {
+      "key": "fd_msg_start",
+      "text": "ไฟ​ไหม้! นัก​ดับ​เพลิง​กำลัง​ไป"
+    },
+    {
+      "key": "fd_msg_far",
+      "text": "ไฟ​ไหม้! นัก​ดับ​เพลิง​จะ​ไป​ไม่​ทัน: สถานี​ไกล​หรือ​งาน​ล้น​เกิน​ไป"
+    },
+    {
+      "key": "fd_msg_no_station",
+      "text": "ไฟ​ไหม้! ไม่​มี​สถานี​ดับ​เพลิง"
+    },
+    {
+      "key": "fd_msg_closed",
+      "text": "ไฟ​ไหม้! สถานี​ดับ​เพลิง​ปิด​อยู่"
+    },
+    {
+      "key": "fd_msg_no_road",
+      "text": "ไฟ​ไหม้! นัก​ดับ​เพลิง​ไป​ไม่​ได้: ไม่​มี​ถนน"
+    },
+    {
+      "key": "fd_msg_saved",
+      "text": "ดับ​ไฟ​แล้ว อาคาร​ปลอดภัย"
+    },
+    {
+      "key": "fd_msg_lost",
+      "text": "อาคาร​ถูก​ไฟ​ไหม้​จน​พัง ที<voffset=0.3em>่</voffset>ดิน​จะ​ว่าง​อยู่ 6 เดือน"
+    },
+    {
+      "key": "fd_msg_damaged",
+      "text": "ดับ​ไฟ​แล้ว อาคาร​เสียหาย แต่​ยัง​ตั<voffset=0.3em>้</voffset>ง​อยู่"
+    },
+    {
+      "key": "fd_panel_help",
+      "text": "ดู​ว่า​นัก​ดับ​เพลิง​ช่วย​อาคาร​ไหน​ได้ สร้าง​สถานี​ใกล้​อาคาร​สี​แดง​และ​เหลือง"
+    },
+    {
+      "key": "fd_panel_safe",
+      "text": "อาคาร​ที<voffset=0.3em>่</voffset>​ปลอดภัย: {0}%"
+    },
+    {
+      "key": "fd_panel_safe_counting",
+      "text": "อาคาร​ที<voffset=0.3em>่</voffset>​ปลอดภัย: กำลัง​นับ..."
+    },
+    {
+      "key": "fd_panel_stations",
+      "text": "สถานี​ดับ​เพลิง: เปิด {0}, ปิด {1}"
+    },
+    {
+      "key": "fd_panel_year",
+      "text": "12 เดือน​ล่าสุด: ไฟ​ไหม้ {0}, รอด {1}, เสีย {2}"
+    },
+    {
+      "key": "fd_panel_off",
+      "text": "ไฟ​ไหม้​ปิด​อยู่​ใน​ตัว​เลือก​ม็อด"
+    },
+    {
+      "key": "fd_panel_small",
+      "text": "ต้อง​มี​อาคาร​เอกชน {0} หลัง​จึง​มี​ไฟ​ไหม้ (มี {1})"
+    },
+    {
+      "key": "fd_panel_grace",
+      "text": "ไฟ​แรก​มา​ใน​อีก {0} เดือน"
+    },
+    {
+      "key": "fd_panel_events",
+      "text": "ไฟ​ไหม้​ล่าสุด"
+    },
+    {
+      "key": "fd_kind_home",
+      "text": "บ้าน"
+    },
+    {
+      "key": "fd_kind_shop",
+      "text": "ร้าน​ค้า"
+    },
+    {
+      "key": "fd_kind_office",
+      "text": "สำนัก​งาน"
+    },
+    {
+      "key": "fd_kind_factory",
+      "text": "โรง​งาน"
+    },
+    {
+      "key": "fd_event_saved",
+      "text": "{0}: รอด​แล้ว"
+    },
+    {
+      "key": "fd_event_lost",
+      "text": "{0}: ไหม้​หมด ({1})"
+    },
+    {
+      "key": "fd_event_damaged",
+      "text": "{0}: เสียหาย ({1})"
+    },
+    {
+      "key": "fd_reason_far",
+      "text": "สถานี​ไกล​หรือ​งาน​ล้น​เกิน​ไป"
+    },
+    {
+      "key": "fd_reason_no_station",
+      "text": "ไม่​มี​สถานี​ดับ​เพลิง"
+    },
+    {
+      "key": "fd_reason_closed",
+      "text": "สถานี​ปิด​อยู่"
+    },
+    {
+      "key": "fd_reason_no_road",
+      "text": "ไม่​มี​ถนน"
+    },
+    {
+      "key": "fd_legend_safe",
+      "text": "ปลอดภัย: นัก​ดับ​เพลิง​ไป​ทัน​เวลา"
+    },
+    {
+      "key": "fd_legend_uncertain",
+      "text": "ไม่​แน่นอน: นัก​ดับ​เพลิง​อาจ​ไป​ไม่​ทัน"
+    },
+    {
+      "key": "fd_legend_lost",
+      "text": "ไม่​รอด: นัก​ดับ​เพลิง​ไป​ไม่​ทัน​เวลา"
+    },
+    {
+      "key": "fd_opt_fires",
+      "text": "ไฟ​ไหม้"
+    },
+    {
+      "key": "fd_opt_fires_off",
+      "text": "ไม่​มี"
+    },
+    {
+      "key": "fd_opt_fires_low",
+      "text": "น้อย"
+    },
+    {
+      "key": "fd_opt_fires_normal",
+      "text": "ปกติ"
+    },
+    {
+      "key": "fd_opt_fires_high",
+      "text": "มาก"
+    },
+    {
+      "key": "fd_opt_burn",
+      "text": "อาคาร​ไฟ​ไหม้​จน​พัง​ได้"
+    },
+    {
+      "key": "fd_opt_messages",
+      "text": "ข้อ​ความ"
+    },
+    {
+      "key": "fd_opt_messages_all",
+      "text": "ทั<voffset=0.3em>้</voffset>งหมด"
+    },
+    {
+      "key": "fd_opt_messages_losses",
+      "text": "เฉพาะ​ความ​เสียหาย"
+    },
+    {
+      "key": "fd_opt_messages_none",
+      "text": "ไม่​แสดง"
+    },
+    {
+      "key": "fd_opt_guide",
+      "text": "แสดง​คำ​แนะนำ"
+    },
+    {
+      "key": "fd_guide_1",
+      "text": "อาคาร​ไฟ​ไหม้​ได้​แล้ว ถ้า​ดับ​เพลิง​ไป​ช้า อาคาร​จะ​พัง"
+    },
+    {
+      "key": "fd_guide_2",
+      "text": "สร้าง​สถานี​ดับ​เพลิง: เมนู​บริการ​สาธารณะ ข้าง​สถานี​ตำรวจ ไฟ​แรก​มา​หลัง 6 เดือน หรือ​ไม่​นาน​หลัง​มี​สถานี"
+    },
+    {
+      "key": "fd_guide_3",
+      "text": "ปุ่ม​เปลว​ไฟ​เปิด​แผนที<voffset=0.3em>่</voffset>​ป้องกัน​อัคคี​ภัย เขียว: ปลอดภัย เหลือง: ไม่​แน่นอน แดง: ไม่​รอด ปรับ​หรือ​ปิด​ไฟ​ใน​ตัว​เลือก​ม็อด"
+    },
+    {
+      "key": "fd_guide_next",
+      "text": "ถัด​ไป"
+    },
+    {
+      "key": "fd_guide_close",
+      "text": "ปิด"
+    }
+  ]
+}

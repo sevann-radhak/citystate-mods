@@ -1,0 +1,204 @@
+{
+  "entries": [
+    {
+      "key": "fd_key_map",
+      "text": "Mappa della sicurezza antincendio"
+    },
+    {
+      "key": "fd_map_tooltip",
+      "text": "Mappa della sicurezza antincendio"
+    },
+    {
+      "key": "fd_map_title",
+      "text": "Sicurezza antincendio"
+    },
+    {
+      "key": "fd_msg_start",
+      "text": "Incendio! I pompieri stanno arrivando."
+    },
+    {
+      "key": "fd_msg_far",
+      "text": "Incendio! I pompieri faranno tardi: la caserma è troppo lontana o impegnata."
+    },
+    {
+      "key": "fd_msg_no_station",
+      "text": "Incendio! Non c'è una caserma dei vigili del fuoco."
+    },
+    {
+      "key": "fd_msg_closed",
+      "text": "Incendio! La caserma dei vigili del fuoco è chiusa."
+    },
+    {
+      "key": "fd_msg_no_road",
+      "text": "Incendio! I pompieri non possono arrivare: non c'è una strada."
+    },
+    {
+      "key": "fd_msg_saved",
+      "text": "Il fuoco è spento. L'edificio è salvo."
+    },
+    {
+      "key": "fd_msg_lost",
+      "text": "Un edificio è bruciato. Il lotto resta vuoto per 6 mesi."
+    },
+    {
+      "key": "fd_msg_damaged",
+      "text": "Il fuoco è spento. L'edificio è danneggiato, ma è ancora in piedi."
+    },
+    {
+      "key": "fd_panel_help",
+      "text": "Guarda quali edifici possono salvare i pompieri. Costruisci una caserma vicino a quelli rossi e gialli."
+    },
+    {
+      "key": "fd_panel_safe",
+      "text": "Edifici sicuri: {0}%"
+    },
+    {
+      "key": "fd_panel_safe_counting",
+      "text": "Edifici sicuri: conteggio..."
+    },
+    {
+      "key": "fd_panel_stations",
+      "text": "Caserme dei pompieri: aperte {0}, chiuse {1}"
+    },
+    {
+      "key": "fd_panel_year",
+      "text": "Ultimi 12 mesi: incendi {0}, salvati {1}, persi {2}"
+    },
+    {
+      "key": "fd_panel_off",
+      "text": "Incendi disattivati nelle opzioni della mod"
+    },
+    {
+      "key": "fd_panel_small",
+      "text": "Incendi da {0} edifici privati in su (ora {1})"
+    },
+    {
+      "key": "fd_panel_grace",
+      "text": "Mesi al primo incendio: {0}"
+    },
+    {
+      "key": "fd_panel_events",
+      "text": "Ultimi incendi"
+    },
+    {
+      "key": "fd_kind_home",
+      "text": "Abitazione"
+    },
+    {
+      "key": "fd_kind_shop",
+      "text": "Negozio"
+    },
+    {
+      "key": "fd_kind_office",
+      "text": "Ufficio"
+    },
+    {
+      "key": "fd_kind_factory",
+      "text": "Fabbrica"
+    },
+    {
+      "key": "fd_event_saved",
+      "text": "{0}: in salvo"
+    },
+    {
+      "key": "fd_event_lost",
+      "text": "{0} in cenere ({1})"
+    },
+    {
+      "key": "fd_event_damaged",
+      "text": "{0}: con danni ({1})"
+    },
+    {
+      "key": "fd_reason_far",
+      "text": "caserma lontana o impegnata"
+    },
+    {
+      "key": "fd_reason_no_station",
+      "text": "nessuna caserma dei pompieri"
+    },
+    {
+      "key": "fd_reason_closed",
+      "text": "caserma chiusa"
+    },
+    {
+      "key": "fd_reason_no_road",
+      "text": "nessuna strada"
+    },
+    {
+      "key": "fd_legend_safe",
+      "text": "Sicuro: i pompieri arrivano in tempo"
+    },
+    {
+      "key": "fd_legend_uncertain",
+      "text": "Incerto: i pompieri potrebbero fare tardi"
+    },
+    {
+      "key": "fd_legend_lost",
+      "text": "Perso: i pompieri non arrivano in tempo"
+    },
+    {
+      "key": "fd_opt_fires",
+      "text": "Incendi"
+    },
+    {
+      "key": "fd_opt_fires_off",
+      "text": "Nessuno"
+    },
+    {
+      "key": "fd_opt_fires_low",
+      "text": "Pochi"
+    },
+    {
+      "key": "fd_opt_fires_normal",
+      "text": "Normale"
+    },
+    {
+      "key": "fd_opt_fires_high",
+      "text": "Molti"
+    },
+    {
+      "key": "fd_opt_burn",
+      "text": "Gli edifici possono andare distrutti"
+    },
+    {
+      "key": "fd_opt_messages",
+      "text": "Messaggi"
+    },
+    {
+      "key": "fd_opt_messages_all",
+      "text": "Tutti"
+    },
+    {
+      "key": "fd_opt_messages_losses",
+      "text": "Solo perdite"
+    },
+    {
+      "key": "fd_opt_messages_none",
+      "text": "Nessuno"
+    },
+    {
+      "key": "fd_opt_guide",
+      "text": "Mostra la guida"
+    },
+    {
+      "key": "fd_guide_1",
+      "text": "Ora gli edifici possono prendere fuoco. Se i pompieri arrivano tardi, l'edificio brucia."
+    },
+    {
+      "key": "fd_guide_2",
+      "text": "Costruisci una Caserma dei vigili del fuoco: menu Servizi pubblici, accanto alla Stazione di polizia. Primi incendi dopo 6 mesi, o poco dopo l'apertura della prima caserma."
+    },
+    {
+      "key": "fd_guide_3",
+      "text": "Il pulsante con la fiamma apre la mappa della sicurezza antincendio. Verde: sicuro. Giallo: incerto. Rosso: perso. Puoi regolare o disattivare gli incendi nelle opzioni della mod."
+    },
+    {
+      "key": "fd_guide_next",
+      "text": "Avanti"
+    },
+    {
+      "key": "fd_guide_close",
+      "text": "Chiudi"
+    }
+  ]
+}

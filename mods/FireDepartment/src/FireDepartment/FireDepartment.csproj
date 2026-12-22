@@ -1,0 +1,74 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Fire Department code mod. Build on Windows:  dotnet build -c Release -p:Deploy=true
+       Other Steam library:  add -p:GameDir="D:\SteamLibrary\steamapps\common\Citystate Metropolis" -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <AssemblyName>FireDepartment</AssemblyName>
+    <!-- Keep in step with "version" in mod.json and the READMEs. -->
+    <Version>1.0.0</Version>
+    <RootNamespace>FireDepartment</RootNamespace>
+    <Nullable>disable</Nullable>
+    <GameDir Condition="'$(GameDir)' == ''">C:\Program Files (x86)\Steam\steamapps\common\Citystate Metropolis</GameDir>
+    <ManagedDir Condition="'$(ManagedDir)' == ''">$(GameDir)\Citystate Metropolis_Data\Managed</ManagedDir>
+    <ModFolder>$(USERPROFILE)\AppData\LocalLow\Andy Sztark\Citystate Metropolis\Mods\Fire Department</ModFolder>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <!-- The mod is compiled against the base libraries that ship with the game, not against the SDK's netstandard:
+         an API that the game's runtime does not have is then a build error here. -->
+    <DisableImplicitFrameworkReferences>true</DisableImplicitFrameworkReferences>
+    <NoStdLib>true</NoStdLib>
+    <!-- Some game assemblies name an older version of System.IO.Compression than the one in the folder. Nothing is copied, so it is harmless. -->
+    <NoWarn>$(NoWarn);MSB3277</NoWarn>
+  </PropertyGroup>
+
+  <!-- Only src/ is compiled. The test project links src/Core directly. -->
+  <ItemGroup>
+    <Compile Include="src/**/*.cs" />
+  </ItemGroup>
+
+  <!-- Game, Unity and base assemblies: referenced only, never copied next to the mod -->
+  <ItemGroup>
+    <Reference Include="$(ManagedDir)/*.dll">
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <Target Name="CheckGameDir" BeforeTargets="ResolveAssemblyReferences" Condition="!Exists('$(ManagedDir)/Assembly-CSharp.dll')">
+    <Error Text="Game assemblies not found in $(ManagedDir). Pass -p:GameDir=&quot;...\Citystate Metropolis&quot;." />
+  </Target>
+
+  <!-- The installed mod.json has the number of the Workshop item after the first Publish. A mod.json without that number
+       must not replace it: the next Publish would make a second item. -->
+  <Target Name="CheckWorkshopId" BeforeTargets="Deploy"
+          Condition="'$(Deploy)' == 'true' And '$(DeployModJson)' == 'true' And Exists('$(ModFolder)\mod.json')">
+    <PropertyGroup>
+      <WorkshopIdPattern>"workshopId"\s*:\s*"([0-9]+)"</WorkshopIdPattern>
+      <InstalledModJson>$([System.IO.File]::ReadAllText('$(ModFolder)\mod.json'))</InstalledModJson>
+      <SourceModJson>$([System.IO.File]::ReadAllText('$(MSBuildProjectDirectory)\mod.json'))</SourceModJson>
+      <InstalledWorkshopId>$([System.Text.RegularExpressions.Regex]::Match($(InstalledModJson), $(WorkshopIdPattern)).Groups[1].Value)</InstalledWorkshopId>
+      <SourceWorkshopId>$([System.Text.RegularExpressions.Regex]::Match($(SourceModJson), $(WorkshopIdPattern)).Groups[1].Value)</SourceWorkshopId>
+    </PropertyGroup>
+    <Error Condition="'$(InstalledWorkshopId)' != '' And '$(InstalledWorkshopId)' != '$(SourceWorkshopId)'"
+           Text="The installed mod.json has Workshop item $(InstalledWorkshopId), the mod.json of the source has &quot;$(SourceWorkshopId)&quot;. Copy workshopId and title from $(ModFolder)\mod.json to the source first." />
+  </Target>
+
+  <!-- Deploy: DLL, icon, preview, the Loc folder and the Images folder go to the game's Mods folder. -->
+  <Target Name="Deploy" AfterTargets="Build" Condition="'$(Deploy)' == 'true'">
+    <ItemGroup>
+      <LocFiles Include="Loc\*.json" />
+      <ImageFiles Include="Images\*.png;Images\*.jpg" />
+    </ItemGroup>
+    <MakeDir Directories="$(ModFolder);$(ModFolder)\Loc;$(ModFolder)\Images" />
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(ModFolder)" />
+    <Copy SourceFiles="icon.png" DestinationFolder="$(ModFolder)" Condition="Exists('icon.png')" />
+    <Copy SourceFiles="preview.png" DestinationFolder="$(ModFolder)" Condition="Exists('preview.png')" />
+    <!-- mod.json: copied when the mod folder has none, or with -p:DeployModJson=true. The game writes workshopId
+         into the installed copy at the first Publish: copy it back here before deploying mod.json again. -->
+    <Copy SourceFiles="mod.json" DestinationFolder="$(ModFolder)" Condition="!Exists('$(ModFolder)\mod.json') Or '$(DeployModJson)' == 'true'" />
+    <Copy SourceFiles="@(LocFiles)" DestinationFolder="$(ModFolder)\Loc" />
+    <Copy SourceFiles="@(ImageFiles)" DestinationFolder="$(ModFolder)\Images" />
+    <Message Importance="High" Text="Deployed to $(ModFolder): code mods load at the next launch." />
+  </Target>
+</Project>

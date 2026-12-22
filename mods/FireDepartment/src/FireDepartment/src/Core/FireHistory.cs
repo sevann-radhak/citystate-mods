@@ -1,0 +1,200 @@
+using System.Collections.Generic;
+
+namespace FireDepartment.Core
+{
+    /// <summary>Fire counts of one year (12 months) or of one month.</summary>
+    public readonly struct YearNumbers
+    {
+        /// <summary>Create the numbers.</summary>
+        public YearNumbers(int fires, int saved, int lost)
+        {
+            Fires = fires;
+            Saved = saved;
+            Lost = lost;
+        }
+
+        /// <summary>Fires that ended.</summary>
+        public int Fires { get; }
+
+        /// <summary>Fires where the building was saved.</summary>
+        public int Saved { get; }
+
+        /// <summary>Fires where the building was lost.</summary>
+        public int Lost { get; }
+    }
+
+    /// <summary>Result of a fire, as shown to the player. Damaged: no crew came in time, but the option keeps the building.</summary>
+    public enum FireOutcome { Saved, Lost, Damaged }
+
+    /// <summary>One line of the event list. Get-only.</summary>
+    public readonly struct FireEvent
+    {
+        /// <summary>Create the event.</summary>
+        public FireEvent(int month, FireOutcome outcome, NoCover reason, float x, float z, BuildingKind kind)
+        {
+            Month = month;
+            Outcome = outcome;
+            Reason = reason;
+            X = x;
+            Z = z;
+            Kind = kind;
+        }
+
+        /// <summary>Month of the event.</summary>
+        public int Month { get; }
+
+        /// <summary>Saved, lost or damaged.</summary>
+        public FireOutcome Outcome { get; }
+
+        /// <summary>Why (None when covered).</summary>
+        public NoCover Reason { get; }
+
+        /// <summary>Position, x.</summary>
+        public float X { get; }
+
+        /// <summary>Position, z.</summary>
+        public float Z { get; }
+
+        /// <summary>Kind of building.</summary>
+        public BuildingKind Kind { get; }
+    }
+
+    /// <summary>Monthly numbers, last events, immunity of lots after a fire, and held (empty) lots.</summary>
+    public sealed class FireHistory
+    {
+        /// <summary>Months kept for the yearly numbers.</summary>
+        public const int WindowMonths = 12;
+
+        /// <summary>Most events kept.</summary>
+        public const int MaxEvents = 5;
+
+        /// <summary>A lot with a fire gets no new fire for this many months.</summary>
+        public const int ImmuneMonths = 24;
+
+        /// <summary>A lost lot stays empty for this many months.</summary>
+        public const int EmptyMonths = 6;
+
+        private readonly Dictionary<int, YearNumbers> _months = new Dictionary<int, YearNumbers>();
+        private readonly List<FireEvent> _events = new List<FireEvent>();
+        private readonly Dictionary<int, int> _fireMonth = new Dictionary<int, int>(); // lot -> month of the fire
+        private readonly Dictionary<int, int> _lossMonth = new Dictionary<int, int>(); // lot -> month of the loss
+
+        /// <summary>Newest first, at most 5.</summary>
+        public IReadOnlyList<FireEvent> Events => _events;
+
+        /// <summary>Count a fire that ended in this month. A fire that still burns does not count: its result has no month yet.</summary>
+        public void Count(int month, FireOutcome outcome)
+        {
+            Add(month, 1, outcome == FireOutcome.Saved ? 1 : 0, outcome == FireOutcome.Lost ? 1 : 0);
+        }
+
+        /// <summary>Sum of the months month-11 to month.</summary>
+        public YearNumbers Last12Months(int month)
+        {
+            int fires = 0, saved = 0, lost = 0;
+            foreach (var pair in _months)
+            {
+                if (pair.Key < month - (WindowMonths - 1) || pair.Key > month) continue;
+                fires += pair.Value.Fires;
+                saved += pair.Value.Saved;
+                lost += pair.Value.Lost;
+            }
+            return new YearNumbers(fires, saved, lost);
+        }
+
+        /// <summary>Add an event. The newest is first; only 5 are kept.</summary>
+        public void AddEvent(FireEvent e)
+        {
+            _events.Insert(0, e);
+            if (_events.Count > MaxEvents) _events.RemoveAt(_events.Count - 1);
+        }
+
+        /// <summary>Remember the month of a fire at a lot (no new fire for 24 months).</summary>
+        public void RememberFire(int lot, int month) { _fireMonth[lot] = month; }
+
+        /// <summary>True while month is before the fire month + 24. False before the stored month.</summary>
+        public bool IsImmune(int lot, int month)
+        {
+            return InWindow(_fireMonth, lot, month, ImmuneMonths);
+        }
+
+        /// <summary>Remember that a lot is empty since this month (6 months).</summary>
+        public void HoldLot(int lot, int month) { _lossMonth[lot] = month; }
+
+        /// <summary>True while month is before the loss month + 6. False before the stored month.</summary>
+        public bool IsHeld(int lot, int month)
+        {
+            return InWindow(_lossMonth, lot, month, EmptyMonths);
+        }
+
+        /// <summary>True when any lot is held in this month.</summary>
+        public bool HasHeldLots(int month)
+        {
+            foreach (var lot in _lossMonth.Keys)
+            {
+                if (IsHeld(lot, month)) return true;
+            }
+            return false;
+        }
+
+        /// <summary>Remove a lot from both lists.</summary>
+        public void Forget(int lot)
+        {
+            _fireMonth.Remove(lot);
+            _lossMonth.Remove(lot);
+        }
+
+        /// <summary>Remove the entries that have no effect from this month on.</summary>
+        public void Prune(int month)
+        {
+            PruneList(_fireMonth, month, ImmuneMonths);
+            PruneList(_lossMonth, month, EmptyMonths);
+        }
+
+        // Used when a saved city is read (FireState).
+        internal IEnumerable<KeyValuePair<int, YearNumbers>> Months => _months;
+        internal IEnumerable<KeyValuePair<int, int>> FireMonths => _fireMonth;
+        internal IEnumerable<KeyValuePair<int, int>> LossMonths => _lossMonth;
+
+        internal void SetMonth(int month, YearNumbers numbers) { _months[month] = numbers; }
+
+        internal void SetEvents(IList<FireEvent> events)
+        {
+            _events.Clear();
+            for (int i = 0; i < events.Count && i < MaxEvents; i++) _events.Add(events[i]);
+        }
+
+        private void Add(int month, int fires, int saved, int lost)
+        {
+            YearNumbers n;
+            _months.TryGetValue(month, out n);
+            _months[month] = new YearNumbers(n.Fires + fires, n.Saved + saved, n.Lost + lost);
+
+            // Delete months that are no longer in the window.
+            var old = new List<int>();
+            foreach (int key in _months.Keys)
+            {
+                if (key < month - (WindowMonths - 1)) old.Add(key);
+            }
+            foreach (int key in old) _months.Remove(key);
+        }
+
+        private static bool InWindow(Dictionary<int, int> stored, int lot, int month, int months)
+        {
+            int start;
+            if (!stored.TryGetValue(lot, out start)) return false;
+            if (month < start) return false; // an older city than the stored month
+            return month < start + months;
+        }
+
+        private static void PruneList(Dictionary<int, int> stored, int month, int months)
+        {
+            var done = new List<int>();
+            foreach (var pair in stored)
+            {
+                if (month >= pair.Value + months) done.Add(pair.Key);
+            }
+            foreach (int lot in done) stored.Remove(lot);
+        }
+    }
+}

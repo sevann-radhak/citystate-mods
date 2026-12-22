@@ -1,0 +1,204 @@
+{
+  "entries": [
+    {
+      "key": "fd_key_map",
+      "text": "Yangın güvenliği haritası"
+    },
+    {
+      "key": "fd_map_tooltip",
+      "text": "Yangın güvenliği haritası"
+    },
+    {
+      "key": "fd_map_title",
+      "text": "Yangın güvenliği"
+    },
+    {
+      "key": "fd_msg_start",
+      "text": "Yangın! İtfaiye yolda."
+    },
+    {
+      "key": "fd_msg_far",
+      "text": "Yangın! İtfaiye geç kalacak: istasyon çok uzak veya çok meşgul."
+    },
+    {
+      "key": "fd_msg_no_station",
+      "text": "Yangın! İtfaiye istasyonu yok."
+    },
+    {
+      "key": "fd_msg_closed",
+      "text": "Yangın! İtfaiye istasyonu kapalı."
+    },
+    {
+      "key": "fd_msg_no_road",
+      "text": "Yangın! İtfaiye ulaşamıyor: yol yok."
+    },
+    {
+      "key": "fd_msg_saved",
+      "text": "Yangın söndürüldü. Bina kurtuldu."
+    },
+    {
+      "key": "fd_msg_lost",
+      "text": "Bir bina yanıp yıkıldı. Arsa 6 ay boş kalacak."
+    },
+    {
+      "key": "fd_msg_damaged",
+      "text": "Yangın söndürüldü. Bina hasar gördü ama hâlâ ayakta."
+    },
+    {
+      "key": "fd_panel_help",
+      "text": "İtfaiyenin hangi binaları kurtarabileceğini görün. Kırmızı ve sarı binaların yakınına istasyon kurun."
+    },
+    {
+      "key": "fd_panel_safe",
+      "text": "Güvenli binalar: %{0}"
+    },
+    {
+      "key": "fd_panel_safe_counting",
+      "text": "Güvenli binalar: sayılıyor..."
+    },
+    {
+      "key": "fd_panel_stations",
+      "text": "İtfaiye istasyonları: açık {0}, kapalı {1}"
+    },
+    {
+      "key": "fd_panel_year",
+      "text": "Son 12 ay: yangın {0}, kurtarılan {1}, kaybedilen {2}"
+    },
+    {
+      "key": "fd_panel_off",
+      "text": "Yangınlar bu modun seçeneklerinde kapalı"
+    },
+    {
+      "key": "fd_panel_small",
+      "text": "Yangınlar {0} özel binadan sonra başlar (şimdi {1})"
+    },
+    {
+      "key": "fd_panel_grace",
+      "text": "İlk yangına kalan ay: {0}"
+    },
+    {
+      "key": "fd_panel_events",
+      "text": "Son yangınlar"
+    },
+    {
+      "key": "fd_kind_home",
+      "text": "Ev"
+    },
+    {
+      "key": "fd_kind_shop",
+      "text": "Mağaza"
+    },
+    {
+      "key": "fd_kind_office",
+      "text": "Ofis"
+    },
+    {
+      "key": "fd_kind_factory",
+      "text": "Fabrika"
+    },
+    {
+      "key": "fd_event_saved",
+      "text": "{0}: kurtarıldı"
+    },
+    {
+      "key": "fd_event_lost",
+      "text": "{0}: yanıp yıkıldı ({1})"
+    },
+    {
+      "key": "fd_event_damaged",
+      "text": "{0}: hasar gördü ({1})"
+    },
+    {
+      "key": "fd_reason_far",
+      "text": "istasyon çok uzak veya çok meşgul"
+    },
+    {
+      "key": "fd_reason_no_station",
+      "text": "itfaiye istasyonu yok"
+    },
+    {
+      "key": "fd_reason_closed",
+      "text": "istasyon kapalı"
+    },
+    {
+      "key": "fd_reason_no_road",
+      "text": "yol yok"
+    },
+    {
+      "key": "fd_legend_safe",
+      "text": "Güvenli: itfaiye zamanında yetişir"
+    },
+    {
+      "key": "fd_legend_uncertain",
+      "text": "Belirsiz: itfaiye geç kalabilir"
+    },
+    {
+      "key": "fd_legend_lost",
+      "text": "Kurtarılamaz: itfaiye zamanında yetişemez"
+    },
+    {
+      "key": "fd_opt_fires",
+      "text": "Yangınlar"
+    },
+    {
+      "key": "fd_opt_fires_off",
+      "text": "Yok"
+    },
+    {
+      "key": "fd_opt_fires_low",
+      "text": "Az"
+    },
+    {
+      "key": "fd_opt_fires_normal",
+      "text": "Normal"
+    },
+    {
+      "key": "fd_opt_fires_high",
+      "text": "Çok"
+    },
+    {
+      "key": "fd_opt_burn",
+      "text": "Binalar yanıp yıkılabilir"
+    },
+    {
+      "key": "fd_opt_messages",
+      "text": "Mesajlar"
+    },
+    {
+      "key": "fd_opt_messages_all",
+      "text": "Tümü"
+    },
+    {
+      "key": "fd_opt_messages_losses",
+      "text": "Yalnız kayıplar"
+    },
+    {
+      "key": "fd_opt_messages_none",
+      "text": "Hiçbiri"
+    },
+    {
+      "key": "fd_opt_guide",
+      "text": "Rehberi göster"
+    },
+    {
+      "key": "fd_guide_1",
+      "text": "Artık binalarda yangın çıkabilir. İtfaiye geç kalırsa bina yanıp yıkılır."
+    },
+    {
+      "key": "fd_guide_2",
+      "text": "Bir İtfaiye İstasyonu kurun: Kamu Hizmetleri menüsünde, Polis Karakolu'nun yanında. İlk yangınlar 6 ay sonra veya ilk istasyonunuz açıldıktan kısa süre sonra çıkar."
+    },
+    {
+      "key": "fd_guide_3",
+      "text": "Alev düğmesi yangın güvenliği haritasını açar. Yeşil: güvenli. Sarı: belirsiz. Kırmızı: kurtarılamaz. Yangınları bu modun seçeneklerinden değiştirebilir veya kapatabilirsiniz."
+    },
+    {
+      "key": "fd_guide_next",
+      "text": "İleri"
+    },
+    {
+      "key": "fd_guide_close",
+      "text": "Kapat"
+    }
+  ]
+}

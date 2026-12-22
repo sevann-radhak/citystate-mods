@@ -1,0 +1,204 @@
+{
+  "entries": [
+    {
+      "key": "fd_key_map",
+      "text": "Brandschutzkarte"
+    },
+    {
+      "key": "fd_map_tooltip",
+      "text": "Brandschutzkarte"
+    },
+    {
+      "key": "fd_map_title",
+      "text": "Brandschutz"
+    },
+    {
+      "key": "fd_msg_start",
+      "text": "Feuer! Die Feuerwehr ist unterwegs."
+    },
+    {
+      "key": "fd_msg_far",
+      "text": "Feuer! Die Feuerwehr kommt zu spät: Die Wache ist zu weit weg oder überlastet."
+    },
+    {
+      "key": "fd_msg_no_station",
+      "text": "Feuer! Es gibt keine Feuerwache."
+    },
+    {
+      "key": "fd_msg_closed",
+      "text": "Feuer! Die Feuerwache ist geschlossen."
+    },
+    {
+      "key": "fd_msg_no_road",
+      "text": "Feuer! Die Feuerwehr kommt nicht durch: Es gibt keine Straße."
+    },
+    {
+      "key": "fd_msg_saved",
+      "text": "Das Feuer ist gelöscht. Das Gebäude ist gerettet."
+    },
+    {
+      "key": "fd_msg_lost",
+      "text": "Ein Gebäude ist abgebrannt. Das Grundstück bleibt 6 Monate leer."
+    },
+    {
+      "key": "fd_msg_damaged",
+      "text": "Das Feuer ist gelöscht. Das Gebäude ist beschädigt, steht aber noch."
+    },
+    {
+      "key": "fd_panel_help",
+      "text": "Sieh, welche Gebäude deine Feuerwehr retten kann. Baue eine Wache in der Nähe der roten und gelben."
+    },
+    {
+      "key": "fd_panel_safe",
+      "text": "Sichere Gebäude: {0} %"
+    },
+    {
+      "key": "fd_panel_safe_counting",
+      "text": "Sichere Gebäude: wird gezählt..."
+    },
+    {
+      "key": "fd_panel_stations",
+      "text": "Feuerwachen: geöffnet {0}, geschlossen {1}"
+    },
+    {
+      "key": "fd_panel_year",
+      "text": "Letzte 12 Monate: Brände {0}, gerettet {1}, verloren {2}"
+    },
+    {
+      "key": "fd_panel_off",
+      "text": "Brände sind in den Optionen ausgeschaltet"
+    },
+    {
+      "key": "fd_panel_small",
+      "text": "Brände ab {0} privaten Gebäuden (jetzt {1})"
+    },
+    {
+      "key": "fd_panel_grace",
+      "text": "Monate bis zum ersten Brand: {0}"
+    },
+    {
+      "key": "fd_panel_events",
+      "text": "Letzte Brände"
+    },
+    {
+      "key": "fd_kind_home",
+      "text": "Wohnhaus"
+    },
+    {
+      "key": "fd_kind_shop",
+      "text": "Geschäft"
+    },
+    {
+      "key": "fd_kind_office",
+      "text": "Büro"
+    },
+    {
+      "key": "fd_kind_factory",
+      "text": "Fabrik"
+    },
+    {
+      "key": "fd_event_saved",
+      "text": "{0}: gerettet"
+    },
+    {
+      "key": "fd_event_lost",
+      "text": "{0}: abgebrannt ({1})"
+    },
+    {
+      "key": "fd_event_damaged",
+      "text": "{0}: beschädigt ({1})"
+    },
+    {
+      "key": "fd_reason_far",
+      "text": "Wache zu weit oder überlastet"
+    },
+    {
+      "key": "fd_reason_no_station",
+      "text": "keine Feuerwache"
+    },
+    {
+      "key": "fd_reason_closed",
+      "text": "Wache geschlossen"
+    },
+    {
+      "key": "fd_reason_no_road",
+      "text": "keine Straße"
+    },
+    {
+      "key": "fd_legend_safe",
+      "text": "Sicher: Die Feuerwehr kommt rechtzeitig"
+    },
+    {
+      "key": "fd_legend_uncertain",
+      "text": "Unsicher: Die Feuerwehr kommt evtl. zu spät"
+    },
+    {
+      "key": "fd_legend_lost",
+      "text": "Verloren: Keine Feuerwehr kommt rechtzeitig"
+    },
+    {
+      "key": "fd_opt_fires",
+      "text": "Brände"
+    },
+    {
+      "key": "fd_opt_fires_off",
+      "text": "Keine"
+    },
+    {
+      "key": "fd_opt_fires_low",
+      "text": "Wenige"
+    },
+    {
+      "key": "fd_opt_fires_normal",
+      "text": "Normal"
+    },
+    {
+      "key": "fd_opt_fires_high",
+      "text": "Viele"
+    },
+    {
+      "key": "fd_opt_burn",
+      "text": "Gebäude können abbrennen"
+    },
+    {
+      "key": "fd_opt_messages",
+      "text": "Meldungen"
+    },
+    {
+      "key": "fd_opt_messages_all",
+      "text": "Alle"
+    },
+    {
+      "key": "fd_opt_messages_losses",
+      "text": "Nur Verluste"
+    },
+    {
+      "key": "fd_opt_messages_none",
+      "text": "Keine"
+    },
+    {
+      "key": "fd_opt_guide",
+      "text": "Anleitung zeigen"
+    },
+    {
+      "key": "fd_guide_1",
+      "text": "Gebäude können jetzt Feuer fangen. Kommt die Feuerwehr zu spät, brennt das Gebäude ab."
+    },
+    {
+      "key": "fd_guide_2",
+      "text": "Baue eine Feuerwache: Menü „Öffentliche Einrichtungen“, neben der Polizeiwache. Die ersten Brände kommen nach 6 Monaten oder kurz nach Eröffnung deiner ersten Wache."
+    },
+    {
+      "key": "fd_guide_3",
+      "text": "Der Flammen-Button öffnet die Brandschutzkarte. Grün: sicher. Gelb: unsicher. Rot: verloren. In den Optionen dieses Mods kannst du Brände anpassen oder ausschalten."
+    },
+    {
+      "key": "fd_guide_next",
+      "text": "Weiter"
+    },
+    {
+      "key": "fd_guide_close",
+      "text": "Schließen"
+    }
+  ]
+}
