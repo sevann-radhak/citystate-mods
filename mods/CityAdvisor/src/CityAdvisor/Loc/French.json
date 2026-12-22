@@ -133,6 +133,10 @@
       "text": "Arrêt touché"
     },
     {
+      "key": "cityadvisor.map.affectedJunction",
+      "text": "Carrefour touché"
+    },
+    {
       "key": "cityadvisor.card.none",
       "text": "Aucun"
     },
@@ -1210,27 +1214,75 @@
     },
     {
       "key": "cityadvisor.busadvice.corridor.fix",
-      "text": "Reconstruisez ces rues avec une voie de bus (Show the streets). Commencez par les rues que partagent plusieurs lignes."
+      "text": "Reconstruisez ces rues avec une voie de bus (Voir les rues). Commencez par les rues que partagent plusieurs lignes."
     },
     {
       "key": "cityadvisor.busadvice.missedLane.title",
-      "text": "La ligne {0} ne peut pas utiliser la voie de bus"
+      "text": "La ligne {0} ne peut pas utiliser la voie bus"
     },
     {
       "key": "cityadvisor.busadvice.missedLane.causeExit",
-      "text": "Sur {1} m de rues avec voie de bus, la ligne {0} roule sur les voies des voitures et perd {2} s par trajet. Au bout de la rue, elle tourne vers une rue où la voie de bus ne mène pas (orange)."
+      "text": "Sur {1} m avec voie bus, la ligne {0} roule sur les voies de voitures. Elle perd {2} s par trajet.\nAu carrefour marqué, la voie bus ne se connecte pas à la rue suivante de la ligne."
     },
     {
       "key": "cityadvisor.busadvice.missedLane.causeEntry",
-      "text": "Sur {1} m de rues avec voie de bus, la ligne {0} roule sur les voies des voitures et perd {2} s par trajet. Elle vient d'une rue dont les voies ne mènent pas à la voie de bus."
+      "text": "Sur {1} m avec voie bus, la ligne {0} roule sur les voies de voitures. Elle perd {2} s par trajet.\nAu carrefour marqué, la ligne ne peut pas entrer dans la voie bus."
     },
     {
-      "key": "cityadvisor.busadvice.missedLane.causeOther",
-      "text": "Sur {1} m de rues avec voie de bus, la ligne {0} roule sur les voies des voitures et perd {2} s par trajet."
+      "key": "cityadvisor.busadvice.missedLane.causeOldRoute",
+      "text": "La voie bus est connectée, mais la ligne {0} suit toujours son ancien itinéraire. Elle perd {2} s par trajet."
     },
     {
-      "key": "cityadvisor.busadvice.missedLane.fix",
-      "text": "Déplacez un arrêt pour que la ligne aille tout droit là où mène la voie de bus, ou donnez aussi une voie de bus à la rue suivante (orange)."
+      "key": "cityadvisor.busadvice.missedLane.fixExit",
+      "text": "1. Ouvrez « {3} » et cliquez sur le carrefour marqué.\n2. Cliquez sur la voie bus, puis sur une voie de la rue orange.\n3. Déplacez légèrement un arrêt de la ligne {0}. Le jeu retrace l'itinéraire, gratuitement."
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.fixEntry",
+      "text": "1. Ouvrez « {3} » et cliquez sur le carrefour marqué.\n2. Cliquez sur la voie par laquelle arrive le bus, puis sur la voie bus.\n3. Déplacez légèrement un arrêt de la ligne {0}. Le jeu retrace l'itinéraire, gratuitement."
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.fixOldRoute",
+      "text": "Déplacez légèrement un arrêt de la ligne {0}. Le jeu retrace l'itinéraire, gratuitement."
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.note",
+      "text": "Si vous modifiez plus tard une de ces rues, le jeu supprime la connexion."
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.more",
+      "text": "Autres carrefours avec ce problème : {4}."
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.done",
+      "text": "Fait : la ligne {0} utilise maintenant la voie de bus."
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.leftTurn",
+      "text": "La ligne {0} tourne à gauche après cette rue. Le jeu ne relie pas la voie bus à ce virage.\nAménagez d'abord la voie bus. Ensuite, reliez les voies avec « {3} »."
+    },
+    {
+      "key": "cityadvisor.busadvice.frozen.title",
+      "text": "Ligne {0} : ancien trafic sur une voie bus"
+    },
+    {
+      "key": "cityadvisor.busadvice.frozen.cause",
+      "text": "La ligne {0} utilise déjà la voie bus des rues marquées.\nLe jeu compte encore le trafic d'avant le changement : {1} s par trajet."
+    },
+    {
+      "key": "cityadvisor.busadvice.frozen.note",
+      "text": "Le jeu affiche {3}%. Sans l'ancien trafic : {2}%."
+    },
+    {
+      "key": "cityadvisor.busadvice.frozen.fix",
+      "text": "Sauvegardez la ville puis chargez-la de nouveau. Le jeu mesure alors à nouveau le trafic de toutes les rues."
+    },
+    {
+      "key": "cityadvisor.busadvice.slow.lossNoteNoLane",
+      "text": "La rue sans voie bus qui ralentit le plus ({3} m, {4} voies voiture) prend {5}% du temps de la ligne.\nLes rues marquées ensemble : {6}%. Voie bus maintenant : {7} sur {8} m."
+    },
+    {
+      "key": "cityadvisor.busadvice.slow.fixHasLane",
+      "text": "Les rues marquées ont déjà une voie bus. Faites passer la ligne par des rues à circulation fluide."
     },
     {
       "key": "cityadvisor.busadvice.detour.title",
@@ -1351,6 +1403,14 @@
     {
       "key": "cityadvisor.problems.watch",
       "text": "À surveiller"
+    },
+    {
+      "key": "cityadvisor.problems.reading",
+      "text": "Lecture de la ville. Le jeu calcule ses données quand il n'est pas en pause."
+    },
+    {
+      "key": "cityadvisor.problems.traffic",
+      "text": "Le jeu mesure encore le trafic. Les conseils pour les lignes de bus arrivent plus tard."
     },
     {
       "key": "cityadvisor.card.homesAtRisk",
@@ -2951,6 +3011,14 @@
     {
       "key": "cityadvisor.focus.cardOff",
       "text": "Ôter de la carte"
+    },
+    {
+      "key": "cityadvisor.focus.reading",
+      "text": "Relecture de la ligne."
+    },
+    {
+      "key": "cityadvisor.focus.gone",
+      "text": "Ce conseil n'est plus nécessaire."
     },
     {
       "key": "cityadvisor.mode.services.badge",
@@ -4689,8 +4757,12 @@
       "text": "La rue la plus lente ({3} m, {4} voies) prend {5}% du temps de la ligne. Les rues marquées ensemble : {6}%. Voie bus maintenant : {7} sur {8} m."
     },
     {
-      "key": "cityadvisor.action.showLossStreet",
-      "text": "Voir la rue"
+      "key": "cityadvisor.action.showJunction",
+      "text": "Voir le carrefour"
+    },
+    {
+      "key": "cityadvisor.action.showLossStreets",
+      "text": "Voir les rues ({0})"
     },
     {
       "key": "cityadvisor.action.showCorridorStreets",

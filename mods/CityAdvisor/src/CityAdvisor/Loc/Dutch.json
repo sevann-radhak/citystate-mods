@@ -133,6 +133,10 @@
       "text": "Getroffen halte"
     },
     {
+      "key": "cityadvisor.map.affectedJunction",
+      "text": "Getroffen kruispunt"
+    },
+    {
       "key": "cityadvisor.card.none",
       "text": "Geen"
     },
@@ -1210,27 +1214,75 @@
     },
     {
       "key": "cityadvisor.busadvice.corridor.fix",
-      "text": "Bouw deze straten opnieuw met een busbaan (Show the streets). Begin met de straten die meerdere lijnen delen."
+      "text": "Bouw deze straten opnieuw met een busbaan (Toon de straten). Begin met de straten die meerdere lijnen delen."
     },
     {
       "key": "cityadvisor.busadvice.missedLane.title",
-      "text": "Lijn {0} kan de busbaan niet gebruiken"
+      "text": "Lijn {0} kan de buslaan niet gebruiken"
     },
     {
       "key": "cityadvisor.busadvice.missedLane.causeExit",
-      "text": "Op {1} m straten met een busbaan rijdt lijn {0} op de autostroken en verliest {2} s per rit. Aan het eind van de straat slaat hij af naar een straat waar de busbaan niet heen leidt (oranje)."
+      "text": "Op {1} m met buslaan rijdt lijn {0} op de autobanen en verliest {2} s per rit.\nOp het gemarkeerde kruispunt sluit de buslaan niet aan op de volgende straat van de lijn."
     },
     {
       "key": "cityadvisor.busadvice.missedLane.causeEntry",
-      "text": "Op {1} m straten met een busbaan rijdt lijn {0} op de autostroken en verliest {2} s per rit. Hij komt uit een straat waarvan de stroken niet naar de busbaan leiden."
+      "text": "Op {1} m met buslaan rijdt lijn {0} op de autobanen en verliest {2} s per rit.\nOp het gemarkeerde kruispunt kan de lijn de buslaan niet op."
     },
     {
-      "key": "cityadvisor.busadvice.missedLane.causeOther",
-      "text": "Op {1} m straten met een busbaan rijdt lijn {0} op de autostroken en verliest {2} s per rit."
+      "key": "cityadvisor.busadvice.missedLane.causeOldRoute",
+      "text": "De buslaan is aangesloten, maar lijn {0} volgt nog de oude route. Ze verliest {2} s per rit."
     },
     {
-      "key": "cityadvisor.busadvice.missedLane.fix",
-      "text": "Verplaats een halte zodat de lijn rechtdoor gaat waar de busbaan heen leidt, of geef ook de volgende straat (oranje) een busbaan."
+      "key": "cityadvisor.busadvice.missedLane.fixExit",
+      "text": "1. Open \"{3}\" en klik op het gemarkeerde kruispunt.\n2. Klik op de buslaan en daarna op een rijstrook van de oranje straat.\n3. Sleep een halte van lijn {0} een beetje. Het spel tekent de route opnieuw, gratis."
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.fixEntry",
+      "text": "1. Open \"{3}\" en klik op het gemarkeerde kruispunt.\n2. Klik op de rijstrook waarop de bus aankomt en daarna op de buslaan.\n3. Sleep een halte van lijn {0} een beetje. Het spel tekent de route opnieuw, gratis."
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.fixOldRoute",
+      "text": "Sleep een halte van lijn {0} een beetje. Het spel tekent de route opnieuw, gratis."
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.note",
+      "text": "Als je later een van deze straten verandert, verwijdert het spel de verbinding."
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.more",
+      "text": "Andere kruispunten met dit probleem: {4}."
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.done",
+      "text": "Klaar: lijn {0} gebruikt nu de busbaan."
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.leftTurn",
+      "text": "Lijn {0} slaat na deze straat linksaf. Het spel verbindt de buslaan niet met die afslag.\nLeg eerst de buslaan aan. Verbind daarna de rijstroken met \"{3}\"."
+    },
+    {
+      "key": "cityadvisor.busadvice.frozen.title",
+      "text": "Lijn {0}: oud verkeer op een busbaan"
+    },
+    {
+      "key": "cityadvisor.busadvice.frozen.cause",
+      "text": "Lijn {0} gebruikt al de busbaan van de gemarkeerde straten.\nHet spel telt nog het verkeer van vóór de wijziging: {1} s per rit."
+    },
+    {
+      "key": "cityadvisor.busadvice.frozen.note",
+      "text": "Het spel toont {3}%. Zonder het oude verkeer: {2}%."
+    },
+    {
+      "key": "cityadvisor.busadvice.frozen.fix",
+      "text": "Sla de stad op en laad hem opnieuw. Het spel meet dan het verkeer van alle straten opnieuw."
+    },
+    {
+      "key": "cityadvisor.busadvice.slow.lossNoteNoLane",
+      "text": "De traagste straat zonder busbaan ({3} m, {4} autorijstroken) neemt {5}% van de tijd van de lijn.\nDe gemarkeerde straten samen: {6}%. Busbaan nu: {7} van {8} m."
+    },
+    {
+      "key": "cityadvisor.busadvice.slow.fixHasLane",
+      "text": "De gemarkeerde straten hebben al een busbaan. Leid de lijn via straten met vrij verkeer."
     },
     {
       "key": "cityadvisor.busadvice.detour.title",
@@ -1351,6 +1403,14 @@
     {
       "key": "cityadvisor.problems.watch",
       "text": "In de gaten houden"
+    },
+    {
+      "key": "cityadvisor.problems.reading",
+      "text": "De stad wordt gelezen. Het spel berekent zijn gegevens als het niet gepauzeerd is."
+    },
+    {
+      "key": "cityadvisor.problems.traffic",
+      "text": "Het spel meet het verkeer nog. Het advies voor buslijnen komt later."
     },
     {
       "key": "cityadvisor.card.homesAtRisk",
@@ -2951,6 +3011,14 @@
     {
       "key": "cityadvisor.focus.cardOff",
       "text": "Van kaart halen"
+    },
+    {
+      "key": "cityadvisor.focus.reading",
+      "text": "De lijn wordt opnieuw ingelezen."
+    },
+    {
+      "key": "cityadvisor.focus.gone",
+      "text": "Dit advies is niet meer nodig."
     },
     {
       "key": "cityadvisor.mode.services.badge",
@@ -4689,8 +4757,12 @@
       "text": "De langzaamste straat ({3} m, {4} rijstroken) neemt {5}% van de tijd van de lijn. De gemarkeerde straten samen: {6}%. Busbaan nu: {7} van {8} m."
     },
     {
-      "key": "cityadvisor.action.showLossStreet",
-      "text": "Toon de straat"
+      "key": "cityadvisor.action.showJunction",
+      "text": "Toon het kruispunt"
+    },
+    {
+      "key": "cityadvisor.action.showLossStreets",
+      "text": "Toon straten ({0})"
     },
     {
       "key": "cityadvisor.action.showCorridorStreets",

@@ -50,6 +50,8 @@ namespace CityAdvisor.src.Core.Advising
         /// <summary>1.5.0 P5: marks the part of a detour in red (the old way) and in green (the new way) ("Show the detour").</summary>
         Detour,
 
+        /// <summary>1.6.0 §1.4: the junction a bus lane card acts on: camera to it, a ring on it, its streets red and orange ("Show the junction").</summary>
+        Junction,
 
         /// <summary>Shows the bus line of the card and moves the camera to it ("Show the line").</summary>
         Line,

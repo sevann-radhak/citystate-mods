@@ -39,6 +39,16 @@ namespace CityAdvisor.src.Core.Transit
         public const string SlowLossNote = P + "slow.lossNote";
         public const string SlowFix = P + "slow.fix";
 
+        // 1.6.0 §1.9.4. The slow card's note and fix when the marked streets have no bus lane, or already have one (the lanes are the problem).
+        public const string SlowLossNoteNoLane = P + "slow.lossNoteNoLane";
+        public const string SlowFixHasLane = P + "slow.fixHasLane";
+
+        // 1.6.0 §1.9.2 rule 1: a line with old traffic on bus-lane edges. {0} line, {1} seconds of old traffic, {2} live speed %, {3} game speed %.
+        public const string FrozenTitle = P + "frozen.title";
+        public const string FrozenCause = P + "frozen.cause";
+        public const string FrozenNote = P + "frozen.note";
+        public const string FrozenFix = P + "frozen.fix";
+
         // 1.5.0 P4 bus lane corridor (Transport, after the slow lines). {0} streets, {1} metres, {2} streets shared by several lines, {3} the lines (numbered steps)
         public const string CorridorTitle = P + "corridor.title";
         public const string CorridorCause = P + "corridor.cause";
@@ -56,8 +66,24 @@ namespace CityAdvisor.src.Core.Transit
         public const string MissedTitle = P + "missedLane.title";
         public const string MissedCauseExit = P + "missedLane.causeExit";
         public const string MissedCauseEntry = P + "missedLane.causeEntry";
-        public const string MissedCauseOther = P + "missedLane.causeOther";
-        public const string MissedFix = P + "missedLane.fix";
+
+        /// <summary>1.6.0: the links allow the bus lane, but the game's route is still the old one. {0} line, {2} seconds lost per trip.</summary>
+        public const string MissedCauseOldRoute = P + "missedLane.causeOldRoute";
+        public const string MissedFixExit = P + "missedLane.fixExit";
+        public const string MissedFixEntry = P + "missedLane.fixEntry";
+        public const string MissedFixOldRoute = P + "missedLane.fixOldRoute";
+
+        /// <summary>1.6.0: the links made by hand are kept only until a street changes. No placeholders.</summary>
+        public const string MissedNote = P + "missedLane.note";
+
+        /// <summary>1.6.0: other junctions with this problem. {4} their number.</summary>
+        public const string MissedMore = P + "missedLane.more";
+
+        /// <summary>1.6.0 §1.9.6 item 8: a street the line turns left out of. {0} line, {3} the game's lane tool.</summary>
+        public const string MissedLeftTurn = P + "missedLane.leftTurn";
+
+        /// <summary>1.6.0 §1.4: the focus closes because the line now uses the bus lane. {0} line.</summary>
+        public const string MissedDone = P + "missedLane.done";
 
         /// <summary>1.5.0 P5: the detour card of a slow line (one per line): title, cause, note and fix.</summary>
         public const string DetourTitle = P + "detour.title";
@@ -124,9 +150,11 @@ namespace CityAdvisor.src.Core.Transit
         {
             JamTitle, JamCause, JamFix, JamItemOneWay, JamItemTwoWay, JamItemLine,
             RidersTitle, RidersCause, RidersFix, BothEnds, DepotFirst,
-            SlowTitle, SlowCause, SlowNote, SlowLossNote, SlowFix,
+            SlowTitle, SlowCause, SlowNote, SlowLossNote, SlowFix, SlowLossNoteNoLane, SlowFixHasLane,
+            FrozenTitle, FrozenCause, FrozenNote, FrozenFix,
             CorridorTitle, CorridorCause, CorridorItem, CorridorNote, CorridorFix,
-            MissedTitle, MissedCauseExit, MissedCauseEntry, MissedCauseOther, MissedFix,
+            MissedTitle, MissedCauseExit, MissedCauseEntry, MissedCauseOldRoute, MissedFixExit, MissedFixEntry, MissedFixOldRoute,
+            MissedNote, MissedMore, MissedLeftTurn, MissedDone,
             DetourTitle, DetourCause, DetourNote, DetourFix,
 
             CoverageTitle, CoverageCause, CoverageCauseTotal, CoverageCauseNoJobs, CoverageCauseTotalNoJobs, CoverageStops, PlanAdd, PlanAddMany, PlanExtend, PlanExtendMany, PlanNew, PlanNewMany, PlanNewNoJobs, PlanLineJobs, PlanLineFewJobs,

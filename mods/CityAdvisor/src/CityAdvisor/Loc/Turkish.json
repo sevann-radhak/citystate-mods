@@ -133,6 +133,10 @@
       "text": "Etkilenen durak"
     },
     {
+      "key": "cityadvisor.map.affectedJunction",
+      "text": "Etkilenen kavşak"
+    },
+    {
       "key": "cityadvisor.card.none",
       "text": "Yok"
     },
@@ -1210,27 +1214,75 @@
     },
     {
       "key": "cityadvisor.busadvice.corridor.fix",
-      "text": "Bu sokakları otobüs şeritli yol olarak yeniden yapın (Show the streets). Birden çok hattın paylaştığı sokaklarla başlayın."
+      "text": "Bu sokakları otobüs şeritli yol olarak yeniden yapın (Sokakları göster). Birden çok hattın paylaştığı sokaklarla başlayın."
     },
     {
       "key": "cityadvisor.busadvice.missedLane.title",
-      "text": "{0}. hat otobüs şeridini kullanamıyor"
+      "text": "{0} numaralı hat otobüs şeridini kullanamıyor"
     },
     {
       "key": "cityadvisor.busadvice.missedLane.causeExit",
-      "text": "Otobüs şeritli {1} m sokakta {0}. hat araç şeritlerinden gidiyor ve sefer başına {2} sn kaybediyor. Sokağın sonunda otobüs şeridinin götürmediği bir sokağa dönüyor (turuncu)."
+      "text": "Otobüs şeridi olan {1} m yolda {0} numaralı hat araba şeritlerinde gidiyor ve yolculuk başına {2} sn kaybediyor.\nİşaretli kavşakta otobüs şeridi hattın bir sonraki caddesine bağlanmıyor."
     },
     {
       "key": "cityadvisor.busadvice.missedLane.causeEntry",
-      "text": "Otobüs şeritli {1} m sokakta {0}. hat araç şeritlerinden gidiyor ve sefer başına {2} sn kaybediyor. Şeritleri otobüs şeridine çıkmayan bir sokaktan geliyor."
+      "text": "Otobüs şeridi olan {1} m yolda {0} numaralı hat araba şeritlerinde gidiyor ve yolculuk başına {2} sn kaybediyor.\nİşaretli kavşakta hat otobüs şeridine giremiyor."
     },
     {
-      "key": "cityadvisor.busadvice.missedLane.causeOther",
-      "text": "Otobüs şeritli {1} m sokakta {0}. hat araç şeritlerinden gidiyor ve sefer başına {2} sn kaybediyor."
+      "key": "cityadvisor.busadvice.missedLane.causeOldRoute",
+      "text": "Otobüs şeridi bağlı, ama {0} numaralı hat hâlâ eski güzergâhını izliyor. Yolculuk başına {2} sn kaybediyor."
     },
     {
-      "key": "cityadvisor.busadvice.missedLane.fix",
-      "text": "Hattın otobüs şeridinin götürdüğü yerde düz gitmesi için bir durağı taşıyın veya sonraki sokağa (turuncu) da otobüs şeridi yapın."
+      "key": "cityadvisor.busadvice.missedLane.fixExit",
+      "text": "1. \"{3}\" aracını açın ve işaretli kavşağa tıklayın.\n2. Otobüs şeridine, sonra turuncu caddenin bir şeridine tıklayın.\n3. {0} numaralı hattın bir durağını biraz sürükleyin. Oyun güzergâhı ücretsiz yeniden çizer."
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.fixEntry",
+      "text": "1. \"{3}\" aracını açın ve işaretli kavşağa tıklayın.\n2. Otobüsün geldiği şeride, sonra otobüs şeridine tıklayın.\n3. {0} numaralı hattın bir durağını biraz sürükleyin. Oyun güzergâhı ücretsiz yeniden çizer."
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.fixOldRoute",
+      "text": "{0} numaralı hattın bir durağını biraz sürükleyin. Oyun güzergâhı ücretsiz yeniden çizer."
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.note",
+      "text": "Bu caddelerden birini daha sonra değiştirirseniz oyun bağlantıyı siler."
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.more",
+      "text": "Bu sorunu olan diğer kavşaklar: {4}."
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.done",
+      "text": "Tamam: {0} numaralı hat artık otobüs şeridini kullanıyor."
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.leftTurn",
+      "text": "{0} numaralı hat bu caddeden sonra sola dönüyor. Oyun otobüs şeridini bu dönüşe bağlamıyor.\nÖnce otobüs şeridini yapın. Sonra şeritleri \"{3}\" ile bağlayın."
+    },
+    {
+      "key": "cityadvisor.busadvice.frozen.title",
+      "text": "Hat {0}: otobüs şeridinde eski trafik"
+    },
+    {
+      "key": "cityadvisor.busadvice.frozen.cause",
+      "text": "{0} hattı, işaretli caddelerin otobüs şeridini zaten kullanıyor.\nOyun hâlâ değişiklikten önceki trafiği sayıyor: yolculuk başına {1} sn."
+    },
+    {
+      "key": "cityadvisor.busadvice.frozen.note",
+      "text": "Oyun %{3} gösteriyor. Eski trafik olmadan: %{2}."
+    },
+    {
+      "key": "cityadvisor.busadvice.frozen.fix",
+      "text": "Şehri kaydedin ve yeniden yükleyin. Oyun böylece tüm caddelerdeki trafiği yeniden ölçer."
+    },
+    {
+      "key": "cityadvisor.busadvice.slow.lossNoteNoLane",
+      "text": "Otobüs şeridi olmayan en yavaş cadde ({3} m, {4} araba şeridi) hattın süresinin %{5}'ini alıyor.\nİşaretli caddeler birlikte: %{6}. Şu an otobüs şeridi: {8} m'nin {7} m'si."
+    },
+    {
+      "key": "cityadvisor.busadvice.slow.fixHasLane",
+      "text": "İşaretli caddelerde zaten otobüs şeridi var. Hattı trafiğin akıcı olduğu caddelerden geçirin."
     },
     {
       "key": "cityadvisor.busadvice.detour.title",
@@ -1351,6 +1403,14 @@
     {
       "key": "cityadvisor.problems.watch",
       "text": "İzlenecekler"
+    },
+    {
+      "key": "cityadvisor.problems.reading",
+      "text": "Şehir okunuyor. Oyun verilerini duraklatılmadığında hesaplar."
+    },
+    {
+      "key": "cityadvisor.problems.traffic",
+      "text": "Oyun hâlâ trafiği ölçüyor. Otobüs hatları için öneriler daha sonra gelecek."
     },
     {
       "key": "cityadvisor.card.homesAtRisk",
@@ -2951,6 +3011,14 @@
     {
       "key": "cityadvisor.focus.cardOff",
       "text": "Haritadan kaldır"
+    },
+    {
+      "key": "cityadvisor.focus.reading",
+      "text": "Hat yeniden okunuyor."
+    },
+    {
+      "key": "cityadvisor.focus.gone",
+      "text": "Bu öneriye artık gerek yok."
     },
     {
       "key": "cityadvisor.mode.services.badge",
@@ -4689,8 +4757,12 @@
       "text": "En yavaş sokak ({3} m, {4} şerit) hattın süresinin %{5} kadarını alıyor. İşaretli sokaklar birlikte: %{6}. Şu an otobüs şeridi: {7} / {8} m."
     },
     {
-      "key": "cityadvisor.action.showLossStreet",
-      "text": "Sokağı göster"
+      "key": "cityadvisor.action.showJunction",
+      "text": "Kavşağı göster"
+    },
+    {
+      "key": "cityadvisor.action.showLossStreets",
+      "text": "Sokakları göster ({0})"
     },
     {
       "key": "cityadvisor.action.showCorridorStreets",

@@ -387,14 +387,14 @@ namespace CityAdvisor.Tests
             };
             var input = new TransitAdviceInput
             {
-                Roads = new[] { Street(3, 200f, 2), Street(1, 100f, 1) }, Lines = new[] { line }, CongestionPasses = 0,
+                Roads = new[] { Street(3, 200f, 2), Street(1, 100f, 1) }, Lines = new[] { line }, CongestionPasses = 20,
             };
             TransitAdviceResult first = TransitAdvisor.Evaluate(input);
             TransitAdviceResult r = TransitAdvisor.Evaluate(input with { State = first.State });
 
             Advice card = r.Cards.Single(c => c.Id.EndsWith("|slow", StringComparison.Ordinal));
 
-            Assert.Equal(BusAdviceKeys.SlowLossNote, card.NoteKey);
+            Assert.Equal(BusAdviceKeys.SlowLossNoteNoLane, card.NoteKey);   // 1.6.0 §1.9.2 rule 3: the marked street has no bus lane
             Assert.Equal(CardMapAction.LossStreets, card.MapAction);
             Assert.Equal(2, card.Places.Count);
             Assert.Equal(Severity.Warning, card.PlaceLevels[0]);

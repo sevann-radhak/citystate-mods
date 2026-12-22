@@ -237,6 +237,22 @@ namespace CityAdvisor.ContractTests
             });
         }
 
+        [Fact]
+        public void TheBusLaneLinkAndTurnMembersExist()
+        {
+            WithGame(_ =>
+            {
+                // 1.6.0 (DESIGN-v1.6.0 §1.9.5): the lane links, the junction of a node, the turn rule and the pathfinder costs of the bus advice.
+                NeedMembers("TrafficManager", "_", "TurnRank", "nodeRules", "allNodes", "allNodeCongestion", "junctionSeconds", "junctionLightSeconds", "laneChangeSeconds");
+                NeedMembers("NodeRule", "junction", "heading", "commute", "crossingCost", "mergeOnly");
+                NeedMembers("RoadIntersection", "laneEdits", "center", "splinesBranch");
+                NeedMembers("RoadManager", "allIntersections", "allRoads");
+                NeedMembers("SplineComputer", "transitStops");
+                NeedMembers("TrafficNode", "Arrives", "exists", "commute", "position");
+                NeedMembers("TrafficNetwork", "edgeStart", "edgeTarget", "edgeLength", "roadSpeedLimits");
+            });
+        }
+
         // ---------- indices and positions ----------
 
         [Fact]

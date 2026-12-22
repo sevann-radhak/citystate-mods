@@ -133,6 +133,10 @@
       "text": "ป้ายที่ได้รับผลกระทบ"
     },
     {
+      "key": "cityadvisor.map.affectedJunction",
+      "text": "ทางแยกที่ได้รับผลกระทบ"
+    },
+    {
       "key": "cityadvisor.card.none",
       "text": "ไม่มี"
     },
@@ -1210,27 +1214,75 @@
     },
     {
       "key": "cityadvisor.busadvice.corridor.fix",
-      "text": "สร้างถนนเหล่านี้ใหม่ให้มีช่องทางรถเมล์ (Show the streets) เริ่มจากถนนที่หลายสายใช้ร่วมกัน"
+      "text": "สร้างถนนเหล่านี้ใหม่ให้มีช่องทางรถเมล์ (แสดงถนนเหล่านี้) เริ่มจากถนนที่หลายสายใช้ร่วมกัน"
     },
     {
       "key": "cityadvisor.busadvice.missedLane.title",
-      "text": "สาย {0} ใช้ช่องทางรถเมล์ไม่ได้"
+      "text": "สาย {0} ใช้เลนรถเมล์ไม่ได้"
     },
     {
       "key": "cityadvisor.busadvice.missedLane.causeExit",
-      "text": "บนถนนที่มีช่องทางรถเมล์ {1} ม. สาย {0} วิ่งในช่องทางรถยนต์และเสียเวลา {2} วินาทีต่อเที่ยว ที่ปลายถนนจะเลี้ยวเข้าถนนที่ช่องทางรถเมล์ไปไม่ถึง (สีส้ม)"
+      "text": "ที่ระยะ {1} ม. ของถนนที่มีเลนรถเมล์ สาย {0} วิ่งในเลนรถยนต์และเสียเวลา {2} วินาทีต่อเที่ยว\nที่แยกที่ทำเครื่องหมายไว้ เลนรถเมล์ไม่เชื่อมกับถนนถัดไปของสาย"
     },
     {
       "key": "cityadvisor.busadvice.missedLane.causeEntry",
-      "text": "บนถนนที่มีช่องทางรถเมล์ {1} ม. สาย {0} วิ่งในช่องทางรถยนต์และเสียเวลา {2} วินาทีต่อเที่ยว โดยมาจากถนนที่ช่องทางไม่ต่อเข้าช่องทางรถเมล์"
+      "text": "ที่ระยะ {1} ม. ของถนนที่มีเลนรถเมล์ สาย {0} วิ่งในเลนรถยนต์และเสียเวลา {2} วินาทีต่อเที่ยว\nที่แยกที่ทำเครื่องหมายไว้ สายนี้เข้าเลนรถเมล์ไม่ได้"
     },
     {
-      "key": "cityadvisor.busadvice.missedLane.causeOther",
-      "text": "บนถนนที่มีช่องทางรถเมล์ {1} ม. สาย {0} วิ่งในช่องทางรถยนต์และเสียเวลา {2} วินาทีต่อเที่ยว"
+      "key": "cityadvisor.busadvice.missedLane.causeOldRoute",
+      "text": "เลนรถเมล์เชื่อมต่อแล้ว แต่สาย {0} ยังวิ่งตามเส้นทางเดิม เสียเวลา {2} วินาทีต่อเที่ยว"
     },
     {
-      "key": "cityadvisor.busadvice.missedLane.fix",
-      "text": "ย้ายป้ายหนึ่งป้ายให้สายวิ่งตรงไปทางที่ช่องทางรถเมล์ต่อไป หรือทำช่องทางรถเมล์ที่ถนนถัดไป (สีส้ม) ด้วย"
+      "key": "cityadvisor.busadvice.missedLane.fixExit",
+      "text": "1. เปิด \"{3}\" แล้วคลิกที่แยกที่ทำเครื่องหมายไว้\n2. คลิกเลนรถเมล์ แล้วคลิกเลนของถนนสีส้ม\n3. ลากป้ายจอดของสาย {0} ไปเล็กน้อย เกมจะวางเส้นทางใหม่ให้ฟรี"
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.fixEntry",
+      "text": "1. เปิด \"{3}\" แล้วคลิกที่แยกที่ทำเครื่องหมายไว้\n2. คลิกเลนที่รถเมล์วิ่งเข้ามา แล้วคลิกเลนรถเมล์\n3. ลากป้ายจอดของสาย {0} ไปเล็กน้อย เกมจะวางเส้นทางใหม่ให้ฟรี"
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.fixOldRoute",
+      "text": "ลากป้ายจอดของสาย {0} ไปเล็กน้อย เกมจะวางเส้นทางใหม่ให้ฟรี"
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.note",
+      "text": "ถ้าภายหลังคุณเปลี่ยนถนนเหล่านี้เส้นใดเส้นหนึ่ง เกมจะลบการเชื่อมต่อ"
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.more",
+      "text": "แยกอื่นที่มีปัญหาเดียวกัน: {4}"
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.done",
+      "text": "เสร็จแล้ว: สาย {0} ใช้เลนรถบัสแล้ว"
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.leftTurn",
+      "text": "สาย {0} เลี้ยวซ้ายหลังถนนนี้ เกมไม่ได้เชื่อมเลนรถเมล์กับการเลี้ยวนั้น\nให้สร้างเลนรถเมล์ก่อน จากนั้นเชื่อมเลนด้วย \"{3}\""
+    },
+    {
+      "key": "cityadvisor.busadvice.frozen.title",
+      "text": "สาย {0}: การจราจรเก่าบนเลนรถบัส"
+    },
+    {
+      "key": "cityadvisor.busadvice.frozen.cause",
+      "text": "สาย {0} ใช้เลนรถบัสของถนนที่ทำเครื่องหมายไว้แล้ว\nเกมยังนับการจราจรจากก่อนการเปลี่ยนแปลง: {1} วินาทีต่อเที่ยว"
+    },
+    {
+      "key": "cityadvisor.busadvice.frozen.note",
+      "text": "เกมแสดง {3}% เมื่อไม่นับการจราจรเก่า: {2}%"
+    },
+    {
+      "key": "cityadvisor.busadvice.frozen.fix",
+      "text": "บันทึกเมืองแล้วโหลดใหม่ จากนั้นเกมจะวัดการจราจรของถนนทุกสายใหม่"
+    },
+    {
+      "key": "cityadvisor.busadvice.slow.lossNoteNoLane",
+      "text": "ถนนที่ไม่มีเลนรถบัสและทำให้ช้าที่สุด ({3} ม. มี {4} เลนรถยนต์) ใช้เวลา {5}% ของสาย\nถนนที่ทำเครื่องหมายรวมกัน: {6}% เลนรถบัสตอนนี้: {7} จาก {8} ม."
+    },
+    {
+      "key": "cityadvisor.busadvice.slow.fixHasLane",
+      "text": "ถนนที่ทำเครื่องหมายมีเลนรถบัสอยู่แล้ว ย้ายสายไปวิ่งบนถนนที่การจราจรคล่องตัว"
     },
     {
       "key": "cityadvisor.busadvice.detour.title",
@@ -1351,6 +1403,14 @@
     {
       "key": "cityadvisor.problems.watch",
       "text": "เฝ้าดู"
+    },
+    {
+      "key": "cityadvisor.problems.reading",
+      "text": "กำลังอ่านเมือง เกมคำนวณข้อมูลเมื่อไม่ได้หยุดชั่วคราว"
+    },
+    {
+      "key": "cityadvisor.problems.traffic",
+      "text": "เกมยังคงวัดการจราจรอยู่ คำแนะนำสำหรับสายรถบัสจะมาทีหลัง"
     },
     {
       "key": "cityadvisor.card.homesAtRisk",
@@ -2951,6 +3011,14 @@
     {
       "key": "cityadvisor.focus.cardOff",
       "text": "เอาออกจากแผนที่"
+    },
+    {
+      "key": "cityadvisor.focus.reading",
+      "text": "กำลังอ่านสายอีกครั้ง"
+    },
+    {
+      "key": "cityadvisor.focus.gone",
+      "text": "คำแนะนำนี้ไม่จำเป็นแล้ว"
     },
     {
       "key": "cityadvisor.mode.services.badge",
@@ -4689,8 +4757,12 @@
       "text": "ถนนที่ช้าที่สุด ({3} ม., {4} ช่องจราจร) ใช้เวลา {5}% ของสาย ถนนที่ทำเครื่องหมายรวมกัน: {6}% เลนรถบัสตอนนี้: {7} จาก {8} ม."
     },
     {
-      "key": "cityadvisor.action.showLossStreet",
-      "text": "แสดงถนน"
+      "key": "cityadvisor.action.showJunction",
+      "text": "แสดงทางแยก"
+    },
+    {
+      "key": "cityadvisor.action.showLossStreets",
+      "text": "แสดงถนน ({0})"
     },
     {
       "key": "cityadvisor.action.showCorridorStreets",

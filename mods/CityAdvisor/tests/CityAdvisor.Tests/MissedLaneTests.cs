@@ -27,13 +27,13 @@ namespace CityAdvisor.Tests
         [Fact]
         public void ATurnTheBusLaneDoesNotLeadToGivesAWarningWithTheStreetAndTheTurn()
         {
-            var input = new TransitAdviceInput { Roads = Roads, Lines = new[] { Line(new MissedBusLane(163, 347.0, 330.0, 243, MissedLaneReason.Exit)) } };
+            var input = new TransitAdviceInput { Roads = Roads, CongestionPasses = 20, Lines = new[] { Line(new MissedBusLane(163, 347.0, 330.0, 243, MissedLaneReason.Exit)) } };
 
             TransitAdviceResult r = TransitAdvisor.Evaluate(input);
 
             Advice card = r.Cards.Single(c => c.TitleKey == BusAdviceKeys.MissedTitle);
             Assert.Equal(BusAdviceKeys.MissedCauseExit, card.CauseKey);
-            Assert.Equal(BusAdviceKeys.MissedFix, card.FixKey);
+            Assert.Equal(BusAdviceKeys.MissedFixExit, card.FixKey);
             Assert.Equal(Severity.Warning, card.Severity);
             Assert.Equal(CardMapAction.LossStreets, card.MapAction);
             var marks = r.LossRoads[card.Id];
@@ -42,9 +42,29 @@ namespace CityAdvisor.Tests
         }
 
         [Fact]
+        public void AnOldRouteCardOnlyDragsAStopAndHasNoNote()
+        {
+            var input = new TransitAdviceInput { Roads = Roads, CongestionPasses = 20, Lines = new[] { Line(new MissedBusLane(163, 347.0, 330.0, 243, MissedLaneReason.OldRoute)) } };
+
+            Advice card = TransitAdvisor.Evaluate(input).Cards.Single(c => c.TitleKey == BusAdviceKeys.MissedTitle);
+
+            Assert.Equal(BusAdviceKeys.MissedCauseOldRoute, card.CauseKey);
+            Assert.Equal(BusAdviceKeys.MissedFixOldRoute, card.FixKey);
+            Assert.Null(card.NoteKey);
+        }
+
+        [Fact]
+        public void AnOtherPassGivesNoCardAndItsSecondsDoNotCount()
+        {
+            var input = new TransitAdviceInput { Roads = Roads, CongestionPasses = 20, Lines = new[] { Line(new MissedBusLane(163, 347.0, 330.0, 243, MissedLaneReason.Other)) } };
+
+            Assert.DoesNotContain(TransitAdvisor.Evaluate(input).Cards, c => c.TitleKey == BusAdviceKeys.MissedTitle);
+        }
+
+        [Fact]
         public void ASmallLossGivesNoCard()
         {
-            var input = new TransitAdviceInput { Roads = Roads, Lines = new[] { Line(new MissedBusLane(163, 347.0, 10.0, 243, MissedLaneReason.Exit)) } };
+            var input = new TransitAdviceInput { Roads = Roads, CongestionPasses = 20, Lines = new[] { Line(new MissedBusLane(163, 347.0, 10.0, 243, MissedLaneReason.Exit)) } };
 
             Assert.DoesNotContain(TransitAdvisor.Evaluate(input).Cards, c => c.TitleKey == BusAdviceKeys.MissedTitle);
         }
@@ -52,7 +72,7 @@ namespace CityAdvisor.Tests
         [Fact]
         public void TheCorridorNeverProposesAStreetThatHasABusLane()
         {
-            var input = new TransitAdviceInput { Roads = Roads, Lines = new[] { Line() } };
+            var input = new TransitAdviceInput { Roads = Roads, CongestionPasses = 20, Lines = new[] { Line() } };
 
             Advice corridor = TransitAdvisor.Evaluate(input).Cards.FirstOrDefault(c => c.Id == TransitAdvisor.CorridorCardId);
 

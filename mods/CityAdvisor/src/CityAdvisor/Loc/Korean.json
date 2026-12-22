@@ -133,6 +133,10 @@
       "text": "영향받은 정류장"
     },
     {
+      "key": "cityadvisor.map.affectedJunction",
+      "text": "영향받은 교차로"
+    },
+    {
       "key": "cityadvisor.card.none",
       "text": "없음"
     },
@@ -1210,27 +1214,75 @@
     },
     {
       "key": "cityadvisor.busadvice.corridor.fix",
-      "text": "이 도로들을 버스 전용 차로가 있는 도로로 다시 지으세요 (Show the streets). 여러 노선이 함께 쓰는 도로부터 시작하세요."
+      "text": "이 도로들을 버스 전용 차로가 있는 도로로 다시 지으세요 (도로 표시). 여러 노선이 함께 쓰는 도로부터 시작하세요."
     },
     {
       "key": "cityadvisor.busadvice.missedLane.title",
-      "text": "{0}번 노선은 버스 전용 차로를 쓸 수 없습니다"
+      "text": "{0}번 노선은 버스 전용차로를 쓸 수 없습니다"
     },
     {
       "key": "cityadvisor.busadvice.missedLane.causeExit",
-      "text": "버스 전용 차로가 있는 도로 {1} m에서 {0}번 노선은 일반 차로로 달리며 운행마다 {2}초를 잃습니다. 도로 끝에서 버스 전용 차로가 이어지지 않는 도로(주황)로 돕니다."
+      "text": "버스 전용차로가 있는 {1}m 구간에서 {0}번 노선은 일반 차로로 달리며 운행 한 번에 {2}초를 잃습니다.\n표시된 교차로에서 버스 전용차로가 노선의 다음 도로와 연결되지 않습니다."
     },
     {
       "key": "cityadvisor.busadvice.missedLane.causeEntry",
-      "text": "버스 전용 차로가 있는 도로 {1} m에서 {0}번 노선은 일반 차로로 달리며 운행마다 {2}초를 잃습니다. 차로가 버스 전용 차로로 이어지지 않는 도로에서 들어옵니다."
+      "text": "버스 전용차로가 있는 {1}m 구간에서 {0}번 노선은 일반 차로로 달리며 운행 한 번에 {2}초를 잃습니다.\n표시된 교차로에서 노선이 버스 전용차로로 들어갈 수 없습니다."
     },
     {
-      "key": "cityadvisor.busadvice.missedLane.causeOther",
-      "text": "버스 전용 차로가 있는 도로 {1} m에서 {0}번 노선은 일반 차로로 달리며 운행마다 {2}초를 잃습니다."
+      "key": "cityadvisor.busadvice.missedLane.causeOldRoute",
+      "text": "버스 전용차로는 연결되어 있지만 {0}번 노선은 여전히 예전 경로를 따릅니다. 운행 한 번에 {2}초를 잃습니다."
     },
     {
-      "key": "cityadvisor.busadvice.missedLane.fix",
-      "text": "버스 전용 차로가 이어지는 방향으로 직진하도록 정류장을 옮기거나, 다음 도로(주황)에도 버스 전용 차로를 만드세요."
+      "key": "cityadvisor.busadvice.missedLane.fixExit",
+      "text": "1. \"{3}\"를 열고 표시된 교차로를 클릭하세요.\n2. 버스 전용차로를 클릭한 다음 주황색 도로의 차로를 클릭하세요.\n3. {0}번 노선의 정류장 하나를 조금 끌어 옮기세요. 게임이 경로를 무료로 다시 그립니다."
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.fixEntry",
+      "text": "1. \"{3}\"를 열고 표시된 교차로를 클릭하세요.\n2. 버스가 들어오는 차로를 클릭한 다음 버스 전용차로를 클릭하세요.\n3. {0}번 노선의 정류장 하나를 조금 끌어 옮기세요. 게임이 경로를 무료로 다시 그립니다."
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.fixOldRoute",
+      "text": "{0}번 노선의 정류장 하나를 조금 끌어 옮기세요. 게임이 경로를 무료로 다시 그립니다."
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.note",
+      "text": "나중에 이 도로 중 하나를 바꾸면 게임이 연결을 삭제합니다."
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.more",
+      "text": "이 문제가 있는 다른 교차로: {4}."
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.done",
+      "text": "완료: {0}번 노선이 이제 버스 전용차로를 씁니다."
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.leftTurn",
+      "text": "{0}번 노선은 이 도로 다음에 좌회전합니다. 게임은 그 회전에 버스 전용차로를 연결하지 않습니다.\n먼저 버스 전용차로를 만드세요. 그다음 \"{3}\"로 차로를 연결하세요."
+    },
+    {
+      "key": "cityadvisor.busadvice.frozen.title",
+      "text": "노선 {0}: 버스 차선의 이전 교통량"
+    },
+    {
+      "key": "cityadvisor.busadvice.frozen.cause",
+      "text": "노선 {0}은(는) 표시된 도로의 버스 차선을 이미 사용합니다.\n게임은 변경 전 교통량을 아직 계산합니다: 운행당 {1}초."
+    },
+    {
+      "key": "cityadvisor.busadvice.frozen.note",
+      "text": "게임 표시: {3}%. 이전 교통량을 뺀 값: {2}%."
+    },
+    {
+      "key": "cityadvisor.busadvice.frozen.fix",
+      "text": "도시를 저장한 뒤 다시 불러오세요. 그러면 게임이 모든 도로의 교통량을 다시 측정합니다."
+    },
+    {
+      "key": "cityadvisor.busadvice.slow.lossNoteNoLane",
+      "text": "버스 차선이 없는 가장 느린 도로({3}m, 자동차 차선 {4}개)가 노선 시간의 {5}%를 차지합니다.\n표시된 도로 합계: {6}%. 현재 버스 차선: {8}m 중 {7}m."
+    },
+    {
+      "key": "cityadvisor.busadvice.slow.fixHasLane",
+      "text": "표시된 도로에는 이미 버스 차선이 있습니다. 교통이 원활한 도로로 노선을 옮기세요."
     },
     {
       "key": "cityadvisor.busadvice.detour.title",
@@ -1351,6 +1403,14 @@
     {
       "key": "cityadvisor.problems.watch",
       "text": "주의 관찰"
+    },
+    {
+      "key": "cityadvisor.problems.reading",
+      "text": "도시를 읽는 중입니다. 게임은 일시 정지되어 있지 않을 때 데이터를 계산합니다."
+    },
+    {
+      "key": "cityadvisor.problems.traffic",
+      "text": "게임이 아직 교통량을 측정하고 있습니다. 버스 노선에 대한 조언은 나중에 나옵니다."
     },
     {
       "key": "cityadvisor.card.homesAtRisk",
@@ -2951,6 +3011,14 @@
     {
       "key": "cityadvisor.focus.cardOff",
       "text": "지도에서 빼기"
+    },
+    {
+      "key": "cityadvisor.focus.reading",
+      "text": "노선을 다시 읽는 중입니다."
+    },
+    {
+      "key": "cityadvisor.focus.gone",
+      "text": "이 조언은 더 이상 필요하지 않습니다."
     },
     {
       "key": "cityadvisor.mode.services.badge",
@@ -4689,8 +4757,12 @@
       "text": "가장 느린 도로({3} m, 차선 {4}개)가 노선 시간의 {5}%를 차지합니다. 표시한 도로 합계: {6}%. 현재 버스 전용차로: {7} / {8} m."
     },
     {
-      "key": "cityadvisor.action.showLossStreet",
-      "text": "도로 보기"
+      "key": "cityadvisor.action.showJunction",
+      "text": "교차로 보기"
+    },
+    {
+      "key": "cityadvisor.action.showLossStreets",
+      "text": "도로 보기 ({0})"
     },
     {
       "key": "cityadvisor.action.showCorridorStreets",

@@ -133,6 +133,10 @@
       "text": "Dotknięty przystanek"
     },
     {
+      "key": "cityadvisor.map.affectedJunction",
+      "text": "Dotknięte skrzyżowanie"
+    },
+    {
       "key": "cityadvisor.card.none",
       "text": "Brak"
     },
@@ -1210,27 +1214,75 @@
     },
     {
       "key": "cityadvisor.busadvice.corridor.fix",
-      "text": "Przebuduj te ulice na drogi z buspasem (Show the streets). Zacznij od ulic, którymi jeździ kilka linii."
+      "text": "Przebuduj te ulice na drogi z buspasem (Pokaż ulice). Zacznij od ulic, którymi jeździ kilka linii."
     },
     {
       "key": "cityadvisor.busadvice.missedLane.title",
-      "text": "Linia {0} nie może użyć buspasa"
+      "text": "Linia {0} nie może używać pasa autobusowego"
     },
     {
       "key": "cityadvisor.busadvice.missedLane.causeExit",
-      "text": "Na {1} m ulic z buspasem linia {0} jedzie pasami dla aut i traci {2} s na kurs. Na końcu ulicy skręca w ulicę, do której buspas nie prowadzi (pomarańczowa)."
+      "text": "Na {1} m ulic z pasem autobusowym linia {0} jedzie pasami dla samochodów i traci {2} s na przejazd.\nNa zaznaczonym skrzyżowaniu pas autobusowy nie łączy się z następną ulicą linii."
     },
     {
       "key": "cityadvisor.busadvice.missedLane.causeEntry",
-      "text": "Na {1} m ulic z buspasem linia {0} jedzie pasami dla aut i traci {2} s na kurs. Wjeżdża z ulicy, której pasy nie prowadzą na buspas."
+      "text": "Na {1} m ulic z pasem autobusowym linia {0} jedzie pasami dla samochodów i traci {2} s na przejazd.\nNa zaznaczonym skrzyżowaniu linia nie może wjechać na pas autobusowy."
     },
     {
-      "key": "cityadvisor.busadvice.missedLane.causeOther",
-      "text": "Na {1} m ulic z buspasem linia {0} jedzie pasami dla aut i traci {2} s na kurs."
+      "key": "cityadvisor.busadvice.missedLane.causeOldRoute",
+      "text": "Pas autobusowy jest połączony, ale linia {0} nadal jedzie starą trasą. Traci {2} s na przejazd."
     },
     {
-      "key": "cityadvisor.busadvice.missedLane.fix",
-      "text": "Przenieś przystanek, aby linia jechała prosto tam, dokąd prowadzi buspas, albo daj buspas także następnej ulicy (pomarańczowej)."
+      "key": "cityadvisor.busadvice.missedLane.fixExit",
+      "text": "1. Otwórz „{3}” i kliknij zaznaczone skrzyżowanie.\n2. Kliknij pas autobusowy, potem pas na pomarańczowej ulicy.\n3. Lekko przesuń jeden przystanek linii {0}. Gra ponownie wyznaczy trasę, za darmo."
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.fixEntry",
+      "text": "1. Otwórz „{3}” i kliknij zaznaczone skrzyżowanie.\n2. Kliknij pas, na który wjeżdża autobus, potem pas autobusowy.\n3. Lekko przesuń jeden przystanek linii {0}. Gra ponownie wyznaczy trasę, za darmo."
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.fixOldRoute",
+      "text": "Lekko przesuń jeden przystanek linii {0}. Gra ponownie wyznaczy trasę, za darmo."
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.note",
+      "text": "Jeśli później zmienisz którąś z tych ulic, gra usunie połączenie."
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.more",
+      "text": "Inne skrzyżowania z tym problemem: {4}."
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.done",
+      "text": "Gotowe: linia {0} jedzie teraz buspasem."
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.leftTurn",
+      "text": "Linia {0} skręca w lewo po tej ulicy. Gra nie łączy pasa autobusowego z tym skrętem.\nNajpierw zbuduj pas autobusowy. Potem połącz pasy przez „{3}”."
+    },
+    {
+      "key": "cityadvisor.busadvice.frozen.title",
+      "text": "Linia {0}: stary ruch na pasie autobusowym"
+    },
+    {
+      "key": "cityadvisor.busadvice.frozen.cause",
+      "text": "Linia {0} już korzysta z pasa autobusowego zaznaczonych ulic.\nGra nadal liczy ruch sprzed zmiany: {1} s na przejazd."
+    },
+    {
+      "key": "cityadvisor.busadvice.frozen.note",
+      "text": "Gra pokazuje {3}%. Bez starego ruchu: {2}%."
+    },
+    {
+      "key": "cityadvisor.busadvice.frozen.fix",
+      "text": "Zapisz miasto i wczytaj je ponownie. Gra wtedy ponownie zmierzy ruch na wszystkich ulicach."
+    },
+    {
+      "key": "cityadvisor.busadvice.slow.lossNoteNoLane",
+      "text": "Najwolniejsza ulica bez pasa autobusowego ({3} m, {4} pasów dla aut) zabiera {5}% czasu linii.\nZaznaczone ulice razem: {6}%. Pas autobusowy teraz: {7} z {8} m."
+    },
+    {
+      "key": "cityadvisor.busadvice.slow.fixHasLane",
+      "text": "Zaznaczone ulice mają już pas autobusowy. Poprowadź linię ulicami o swobodnym ruchu."
     },
     {
       "key": "cityadvisor.busadvice.detour.title",
@@ -1351,6 +1403,14 @@
     {
       "key": "cityadvisor.problems.watch",
       "text": "Do obserwacji"
+    },
+    {
+      "key": "cityadvisor.problems.reading",
+      "text": "Odczytywanie miasta. Gra oblicza swoje dane, gdy nie jest zapauzowana."
+    },
+    {
+      "key": "cityadvisor.problems.traffic",
+      "text": "Gra nadal mierzy ruch. Porady dla linii autobusowych pojawią się później."
     },
     {
       "key": "cityadvisor.card.homesAtRisk",
@@ -2951,6 +3011,14 @@
     {
       "key": "cityadvisor.focus.cardOff",
       "text": "Zdejmij z mapy"
+    },
+    {
+      "key": "cityadvisor.focus.reading",
+      "text": "Ponownie odczytuję linię."
+    },
+    {
+      "key": "cityadvisor.focus.gone",
+      "text": "Ta wskazówka nie jest już potrzebna."
     },
     {
       "key": "cityadvisor.mode.services.badge",
@@ -4689,8 +4757,12 @@
       "text": "Najwolniejsza ulica ({3} m, {4} pasy) zabiera {5}% czasu linii. Zaznaczone ulice razem: {6}%. Buspas teraz: {7} z {8} m."
     },
     {
-      "key": "cityadvisor.action.showLossStreet",
-      "text": "Pokaż ulicę"
+      "key": "cityadvisor.action.showJunction",
+      "text": "Pokaż skrzyżowanie"
+    },
+    {
+      "key": "cityadvisor.action.showLossStreets",
+      "text": "Pokaż ulice ({0})"
     },
     {
       "key": "cityadvisor.action.showCorridorStreets",

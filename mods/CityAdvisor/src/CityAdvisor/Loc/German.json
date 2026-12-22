@@ -133,6 +133,10 @@
       "text": "Betroffene Haltestelle"
     },
     {
+      "key": "cityadvisor.map.affectedJunction",
+      "text": "Betroffene Kreuzung"
+    },
+    {
       "key": "cityadvisor.card.none",
       "text": "Keine"
     },
@@ -1210,7 +1214,7 @@
     },
     {
       "key": "cityadvisor.busadvice.corridor.fix",
-      "text": "Baue diese Straßen als Straßen mit Busspur neu (Show the streets). Beginne mit den Straßen, die mehrere Linien teilen."
+      "text": "Baue diese Straßen als Straßen mit Busspur neu (Straßen zeigen). Beginne mit den Straßen, die mehrere Linien teilen."
     },
     {
       "key": "cityadvisor.busadvice.missedLane.title",
@@ -1218,19 +1222,67 @@
     },
     {
       "key": "cityadvisor.busadvice.missedLane.causeExit",
-      "text": "Auf {1} m Straßen mit Busspur fährt Linie {0} auf den Autospuren und verliert {2} s pro Fahrt. Am Ende der Straße biegt sie in eine Straße ab, zu der die Busspur nicht führt (orange)."
+      "text": "Auf {1} m Straße mit Busspur fährt Linie {0} auf den Autospuren und verliert {2} s pro Fahrt.\nAn der markierten Kreuzung führt die Busspur nicht zur nächsten Straße der Linie."
     },
     {
       "key": "cityadvisor.busadvice.missedLane.causeEntry",
-      "text": "Auf {1} m Straßen mit Busspur fährt Linie {0} auf den Autospuren und verliert {2} s pro Fahrt. Sie kommt aus einer Straße, deren Spuren nicht in die Busspur führen."
+      "text": "Auf {1} m Straße mit Busspur fährt Linie {0} auf den Autospuren und verliert {2} s pro Fahrt.\nAn der markierten Kreuzung kann die Linie nicht in die Busspur einfahren."
     },
     {
-      "key": "cityadvisor.busadvice.missedLane.causeOther",
-      "text": "Auf {1} m Straßen mit Busspur fährt Linie {0} auf den Autospuren und verliert {2} s pro Fahrt."
+      "key": "cityadvisor.busadvice.missedLane.causeOldRoute",
+      "text": "Die Busspur ist angebunden, aber Linie {0} folgt weiter ihrer alten Route. Sie verliert {2} s pro Fahrt."
     },
     {
-      "key": "cityadvisor.busadvice.missedLane.fix",
-      "text": "Verlege eine Haltestelle, damit die Linie geradeaus fährt, wohin die Busspur führt, oder gib auch der nächsten Straße (orange) eine Busspur."
+      "key": "cityadvisor.busadvice.missedLane.fixExit",
+      "text": "1. Öffne \"{3}\" und klicke auf die markierte Kreuzung.\n2. Klicke auf die Busspur und dann auf eine Spur der orangen Straße.\n3. Verschiebe eine Haltestelle von Linie {0} ein wenig. Das Spiel zeichnet die Route neu, kostenlos."
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.fixEntry",
+      "text": "1. Öffne \"{3}\" und klicke auf die markierte Kreuzung.\n2. Klicke auf die Spur, auf der der Bus ankommt, und dann auf die Busspur.\n3. Verschiebe eine Haltestelle von Linie {0} ein wenig. Das Spiel zeichnet die Route neu, kostenlos."
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.fixOldRoute",
+      "text": "Verschiebe eine Haltestelle von Linie {0} ein wenig. Das Spiel zeichnet die Route neu, kostenlos."
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.note",
+      "text": "Wenn du später eine dieser Straßen änderst, löscht das Spiel die Verbindung."
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.more",
+      "text": "Weitere Kreuzungen mit diesem Problem: {4}."
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.done",
+      "text": "Erledigt: Linie {0} nutzt jetzt die Busspur."
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.leftTurn",
+      "text": "Linie {0} biegt nach dieser Straße links ab. Das Spiel verbindet die Busspur nicht mit dieser Abbiegung.\nBaue zuerst die Busspur. Verbinde dann die Spuren mit \"{3}\"."
+    },
+    {
+      "key": "cityadvisor.busadvice.frozen.title",
+      "text": "Linie {0}: altes Verkehrsaufkommen auf einer Busspur"
+    },
+    {
+      "key": "cityadvisor.busadvice.frozen.cause",
+      "text": "Linie {0} nutzt bereits die Busspur der markierten Straßen.\nDas Spiel rechnet noch mit dem Verkehr von vor der Änderung: {1} s pro Fahrt."
+    },
+    {
+      "key": "cityadvisor.busadvice.frozen.note",
+      "text": "Das Spiel zeigt {3}%. Ohne den alten Verkehr: {2}%."
+    },
+    {
+      "key": "cityadvisor.busadvice.frozen.fix",
+      "text": "Speichere die Stadt und lade sie neu. Das Spiel misst dann den Verkehr aller Straßen neu."
+    },
+    {
+      "key": "cityadvisor.busadvice.slow.lossNoteNoLane",
+      "text": "Die langsamste Straße ohne Busspur ({3} m, {4} Autospuren) nimmt {5}% der Linienzeit ein.\nDie markierten Straßen zusammen: {6}%. Busspur jetzt: {7} von {8} m."
+    },
+    {
+      "key": "cityadvisor.busadvice.slow.fixHasLane",
+      "text": "Die markierten Straßen haben schon eine Busspur. Führe die Linie über Straßen mit freiem Verkehr."
     },
     {
       "key": "cityadvisor.busadvice.detour.title",
@@ -1351,6 +1403,14 @@
     {
       "key": "cityadvisor.problems.watch",
       "text": "Beobachten"
+    },
+    {
+      "key": "cityadvisor.problems.reading",
+      "text": "Die Stadt wird gelesen. Das Spiel berechnet seine Daten, wenn es nicht pausiert ist."
+    },
+    {
+      "key": "cityadvisor.problems.traffic",
+      "text": "Das Spiel misst den Verkehr noch. Die Tipps für Buslinien kommen später."
     },
     {
       "key": "cityadvisor.card.homesAtRisk",
@@ -2951,6 +3011,14 @@
     {
       "key": "cityadvisor.focus.cardOff",
       "text": "Ausblenden"
+    },
+    {
+      "key": "cityadvisor.focus.reading",
+      "text": "Linie wird erneut gelesen."
+    },
+    {
+      "key": "cityadvisor.focus.gone",
+      "text": "Dieser Hinweis ist nicht mehr nötig."
     },
     {
       "key": "cityadvisor.mode.services.badge",
@@ -4689,8 +4757,12 @@
       "text": "Die langsamste Straße ({3} m, {4} Fahrspuren) kostet {5}% der Zeit der Linie. Die markierten Straßen zusammen: {6}%. Busspur jetzt: {7} von {8} m."
     },
     {
-      "key": "cityadvisor.action.showLossStreet",
-      "text": "Straße zeigen"
+      "key": "cityadvisor.action.showJunction",
+      "text": "Kreuzung zeigen"
+    },
+    {
+      "key": "cityadvisor.action.showLossStreets",
+      "text": "Straßen zeigen ({0})"
     },
     {
       "key": "cityadvisor.action.showCorridorStreets",

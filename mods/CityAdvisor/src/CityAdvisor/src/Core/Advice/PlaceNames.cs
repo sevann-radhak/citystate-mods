@@ -18,6 +18,7 @@ namespace CityAdvisor.src.Core.Advising
                 PlaceKind.Industry => TextKeys.MapAffectedIndustry,
                 PlaceKind.Street => TextKeys.MapAffectedStreet,
                 PlaceKind.Stop => TextKeys.MapAffectedStop,
+                PlaceKind.Junction => TextKeys.MapAffectedJunction,
                 _ => TextKeys.MapAffectedBuilding,
             };
         }

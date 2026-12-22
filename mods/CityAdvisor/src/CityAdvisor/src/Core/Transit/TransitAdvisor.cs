@@ -153,7 +153,8 @@ namespace CityAdvisor.src.Core.Transit
                 congested = JamCard(jams, lines, cards);
             }
 
-            // A2
+            // A2. 1.6.0 §1.9.2 rule 8: the cards that judge the game's measured traffic wait for MinCongestionPasses. The frozen card does not.
+            bool measured = input.CongestionPasses >= MinCongestionPasses;
             foreach (TransitLine line in lines)
             {
                 if (line.Stats == null || !settled.Contains(line.Id))
@@ -161,14 +162,22 @@ namespace CityAdvisor.src.Core.Transit
                     continue;
                 }
                 RidersCard(line, stopCost, cards);
-                SlowCard(line, jams, cards, roads, lossRoads);
-                MissedLaneCard(line, roads, cards, lossRoads);   // 1.5.0: a bus lane the line cannot use
+                FrozenCard(line, roads, cards, lossRoads);   // 1.6.0 §1.9.2 rule 1
+                if (!measured)
+                {
+                    continue;
+                }
+                SlowCard(line, jams, cards, roads, lossRoads, input.LaneToolName);
+                MissedLaneCard(line, roads, cards, lossRoads, input.LaneToolName);   // 1.5.0: a bus lane the line cannot use
                 if (input.Lanes != null && line.Stats.Speed > 0f && line.Stats.Speed < LineSpeedWarning)
                 {
                     DetourCard(line, input.Lanes, roads, cards, lossRoads, detours);   // 1.5.0 P5
                 }
             }
-            CorridorCard(lines, settled, roads, cards, lossRoads);   // 1.5.0 P4: after the slow lines
+            if (measured)
+            {
+                CorridorCard(lines, settled, roads, cards, lossRoads, input.LaneToolName);   // 1.5.0 P4: after the slow lines
+            }
 
             // A3
             List<int> uncovered = new();
@@ -206,6 +215,7 @@ namespace CityAdvisor.src.Core.Transit
                 UncoveredJobs = uncoveredJobs,
                 SuggestedStops = suggested,
                 StopPlan = stopPlan,
+                SettlingLines = lines.Where(l => !settled.Contains(l.Id)).Select(l => l.Id).ToList(),   // 1.6.0 §1.4
             };
         }
 
@@ -391,20 +401,22 @@ namespace CityAdvisor.src.Core.Transit
         /// Without the route, the worst jam on the route is named as before.
         /// </summary>
         private static void SlowCard(TransitLine line, List<Jam> jams, List<Advice> cards, IReadOnlyList<RoadSnapshot> roads,
-            Dictionary<string, List<CongestedRoad>> lossRoads)
+            Dictionary<string, List<CongestedRoad>> lossRoads, string laneTool)
         {
             TransitLineStats s = line.Stats;
             if (s.Speed <= 0f)
             {
                 return;   // No reading
             }
-            Severity? level = s.Speed < LineSpeedWarning ? Severity.Warning : s.Speed < LineSpeedInfo ? Severity.Info : null;
+            // 1.6.0 §1.9.2 rule 2: the level comes from the live speed (no old traffic on frozen edges). The text keeps the game's %.
+            double speed = line.Loss != null && line.Loss.RealTime > 0.0 ? line.Loss.LiveSpeed : s.Speed;
+            Severity? level = speed < LineSpeedWarning ? Severity.Warning : speed < LineSpeedInfo ? Severity.Info : null;
             if (level == null)
             {
                 return;
             }
 
-            if (SlowLossCard(line, level.Value, roads, cards, lossRoads))
+            if (SlowLossCard(line, level.Value, roads, cards, lossRoads, laneTool))
             {
                 return;
             }
@@ -421,40 +433,109 @@ namespace CityAdvisor.src.Core.Transit
             cards.Add(card);
         }
 
+        /// <summary>Streets named by a slow-line card (1.6.0 §1.9.2 rule 3: at most 3).</summary>
+        private const int MaxLossStreets = 3;
+
+        /// <summary>Streets named by a frozen card.</summary>
+        private const int MaxFrozenStreets = 3;
+
         /// <summary>
-        /// 1.5.0 P3: the slow-line card with its streets. Args: {0} line, {1} speed %, {2} worst jam % (0: none), {3} the street's length (m),
-        /// {4} its car lanes, {5} the share of the line's time it loses (%). False when the route gives no street that can be drawn.
+        /// 1.6.0 §1.9.2 rule 1: the old traffic of a line on bus-lane edges the game does not measure again. The line loses at least
+        /// <see cref="MissedLaneMinSeconds"/> per trip (a warning from <see cref="MissedLaneWarningSeconds"/>). Shows the streets in orange.
+        /// Args: {0} line, {1} seconds of old traffic, {2} live speed %, {3} the game's speed %.
         /// </summary>
-        private static bool SlowLossCard(TransitLine line, Severity level, IReadOnlyList<RoadSnapshot> roads, List<Advice> cards,
-            Dictionary<string, List<CongestedRoad>> lossRoads)
+        private static void FrozenCard(TransitLine line, IReadOnlyList<RoadSnapshot> roads, List<Advice> cards, Dictionary<string, List<CongestedRoad>> lossRoads)
         {
-            List<(RoadSnapshot Road, RoadLoss Loss)> streets = new();
-            foreach (RoadLoss loss in line.Loss?.Top ?? (IReadOnlyList<RoadLoss>)Array.Empty<RoadLoss>())
+            LineTimeLoss loss = line.Loss;
+            if (loss == null || loss.RealTime <= 0.0 || loss.FrozenLost < MissedLaneMinSeconds)
             {
-                RoadSnapshot road = roads?.FirstOrDefault(r => r.Index == loss.Road);
-                if (road != null && loss.ShareOfTime > 0.0)
+                return;
+            }
+
+            Severity level = loss.FrozenLost >= MissedLaneWarningSeconds ? Severity.Warning : Severity.Info;
+            float gameSpeed = line.Stats != null ? line.Stats.Speed * 100f : (float)(loss.FreeTime / loss.RealTime * 100.0);
+            object[] args = { line.Number, Rounding.Whole((float)loss.FrozenLost), Rounding.Whole((float)(loss.LiveSpeed * 100.0)), Rounding.Whole(gameSpeed) };
+            Advice card = LineCard(line, "frozen", level, BusAdviceKeys.FrozenTitle, BusAdviceKeys.FrozenCause, BusAdviceKeys.FrozenFix, args, BusAdviceKeys.FrozenNote);
+
+            List<CongestedRoad> marks = new();
+            foreach (RouteRoad route in loss.Roads.Where(r => r.FrozenLost > 0.0).OrderByDescending(r => r.FrozenLost).ThenBy(r => r.Road).Take(MaxFrozenStreets))
+            {
+                RoadSnapshot road = roads?.FirstOrDefault(r => r.Index == route.Road);
+                if (road != null)
                 {
-                    streets.Add((road, loss));
+                    marks.Add(new CongestedRoad(road.Index, new[] { road.Start, road.Mid, road.End }, Severity.Info, (float)route.FrozenLost, line.Number));
                 }
             }
-            if (streets.Count == 0)
+            if (marks.Count > 0)
+            {
+                card = card with
+                {
+                    Target = new MapTarget(marks[0].Points[1].X, marks[0].Points[1].Y, marks[0].Points[1].Z),
+                    Places = marks.Select(m => new MapTarget(m.Points[1].X, m.Points[1].Y, m.Points[1].Z)).ToList(),
+                    PlaceKinds = marks.Select(_ => PlaceKind.Street).ToList(),
+                    PlaceLevels = marks.Select(m => m.Severity).ToList(),
+                    MapAction = CardMapAction.LossStreets,
+                };
+                lossRoads[card.Id] = marks;
+            }
+            cards.Add(card);
+        }
+
+        /// <summary>
+        /// 1.5.0 P3: the slow-line card with its streets. Args: {0} line, {1} speed %, {2} worst jam % (0: none), {3} the street's length (m),
+        /// {4} its car lanes, {5} the share of the line's time it loses (%). False when no street loses time: the jam card is used then.
+        /// 1.6.0 §1.9.2 rules 3 to 5: only the live time counts (not the frozen part). The streets without a bus lane come first (fix:
+        /// build one). When only streets with a bus lane lose, they are named with <see cref="BusAdviceKeys.SlowFixHasLane"/>. When only
+        /// streets whose missed bus lane the M1 card explains lose, no card: true with nothing added.
+        /// </summary>
+        private static bool SlowLossCard(TransitLine line, Severity level, IReadOnlyList<RoadSnapshot> roads, List<Advice> cards,
+            Dictionary<string, List<CongestedRoad>> lossRoads, string laneTool)
+        {
+            if (line.Loss == null)
+            {
+                return false;   // No route: the jam card, as before
+            }
+            List<(RoadSnapshot Road, RouteRoad Route)> losing = line.Loss.Roads
+                .Where(r => r.LiveLost > 0.0)
+                .OrderByDescending(r => r.LiveLost).ThenBy(r => r.Road)
+                .Select(r => (Road: roads?.FirstOrDefault(x => x.Index == r.Road), Route: r))
+                .Where(p => p.Road != null)
+                .ToList();
+            if (losing.Count == 0)
             {
                 return false;
             }
 
-            RoadSnapshot first = streets[0].Road;
-            Advice card = LineCard(line, "slow", level, BusAdviceKeys.SlowTitle, BusAdviceKeys.SlowCause, BusAdviceKeys.SlowFix,
-                new object[] { line.Number, Rounding.Whole(line.Stats.Speed * 100f), 0, Rounding.Whole(first.LengthMeters), first.CarLanes,
-                    Rounding.Whole((float)(streets[0].Loss.ShareOfTime * 100.0)), Rounding.Whole((float)(streets.Sum(x => x.Loss.ShareOfTime) * 100.0)),
-                    Rounding.Whole((float)line.Loss.BusLaneMeters), Rounding.Whole((float)line.Loss.Meters) },
-
-                BusAdviceKeys.SlowLossNote);
-            List<CongestedRoad> marks = new();
-            for (int i = 0; i < streets.Count; i++)
+            // Rule 5: only the streets the M1 card really explains. A pass with no action ("Other"), or too short for a card, does not hide the line.
+            List<MissedBusLane> acted = ActedMisses(line);
+            HashSet<int> missed = new(acted.Sum(m => m.Lost) >= MissedLaneMinSeconds ? acted.Select(m => m.Road) : Array.Empty<int>());
+            List<(RoadSnapshot Road, RouteRoad Route)> bare = losing.Where(p => !p.Road.HasBusLane).Take(MaxLossStreets).ToList();
+            List<(RoadSnapshot Road, RouteRoad Route)> covered = bare.Count > 0
+                ? bare
+                : losing.Where(p => !missed.Contains(p.Road.Index)).Take(MaxLossStreets).ToList();
+            if (covered.Count == 0)
             {
-                (RoadSnapshot road, RoadLoss loss) = streets[i];
+                return true;   // Rule 5: the M1 card explains these streets
+            }
+            bool bareStreets = bare.Count > 0;
+
+            double[] shares = covered.Select(p => p.Route.LiveLost / line.Loss.RealTime).ToArray();
+            RoadSnapshot first = covered[0].Road;
+            object[] args =
+            {
+                line.Number, Rounding.Whole(line.Stats.Speed * 100f), 0, Rounding.Whole(first.LengthMeters), first.CarLanes,
+                Rounding.Whole((float)(shares[0] * 100.0)), Rounding.Whole((float)(shares.Sum() * 100.0)),
+                Rounding.Whole((float)line.Loss.BusLaneMeters), Rounding.Whole((float)line.Loss.Meters),
+            };
+            Advice card = bareStreets
+                ? LineCard(line, "slow", level, BusAdviceKeys.SlowTitle, BusAdviceKeys.SlowCause, BusAdviceKeys.SlowFix, args, BusAdviceKeys.SlowLossNoteNoLane)
+                : LineCard(line, "slow", level, BusAdviceKeys.SlowTitle, BusAdviceKeys.SlowCause, BusAdviceKeys.SlowFixHasLane, args, BusAdviceKeys.SlowLossNote);
+            List<CongestedRoad> marks = new();
+            for (int i = 0; i < covered.Count; i++)
+            {
+                RoadSnapshot road = covered[i].Road;
                 Severity mark = i == 0 ? Severity.Warning : Severity.Info;   // The worst street in red, the others in orange
-                marks.Add(new CongestedRoad(road.Index, new[] { road.Start, road.Mid, road.End }, mark, (float)loss.ShareOfTime, line.Number));
+                marks.Add(new CongestedRoad(road.Index, new[] { road.Start, road.Mid, road.End }, mark, (float)shares[i], line.Number));
             }
             card = card with
             {
@@ -464,6 +545,10 @@ namespace CityAdvisor.src.Core.Transit
                 PlaceLevels = marks.Select(m => m.Severity).ToList(),
                 MapAction = CardMapAction.LossStreets,
             };
+            if (bareStreets && covered.Any(p => line.Loss.LeftTurnRoads.Contains(p.Road.Index)))
+            {
+                card = card with { FixAfter = LeftTurnAfter(line, laneTool) };   // 1.6.0 §1.9.6 item 8: the lanes after the bus lane
+            }
             cards.Add(card);
             lossRoads[card.Id] = marks;
             return true;
@@ -532,78 +617,110 @@ namespace CityAdvisor.src.Core.Transit
             detours.Add(new LineDetour(line.Number, s));
         }
 
-        /// <summary>
-        /// 1.5.0 P4: the bus lane corridor. Shown when a settled line is slow (below <see cref="LineSpeedWarning"/>) and the plan raises
-        /// some line by at least 10 points. Its streets are marked (the button, and <paramref name="lossRoads"/>).
-        /// Args: {0} streets, {1} metres, {2} streets shared by several lines, {3} the lines (numbered steps).
-        /// </summary>
+        /// <summary>1.6.0 §1.9.6 item 8: the note "turns left after this street, build the bus lane first", for a street that the line turns left out of.</summary>
+        private static IReadOnlyList<TextRef> LeftTurnAfter(TransitLine line, string laneTool) =>
+            new[] { new TextRef(BusAdviceKeys.MissedLeftTurn, line.Number, 0, 0, laneTool) };
+
+        /// <summary>1.6.0 §1.9.6 item 8: the left-turn note of the corridor, from the first settled line that turns left out of a planned street.</summary>
+        private static IReadOnlyList<TextRef> CorridorLeftTurn(IReadOnlyList<TransitLine> lines, HashSet<int> settled, BusCorridorPlan plan, string laneTool)
+        {
+            TransitLine turning = lines.FirstOrDefault(l => settled.Contains(l.Id) && l.Loss != null
+                && l.Loss.LeftTurnRoads.Any(r => plan.Roads.Any(p => p.Road == r)));
+            return turning == null ? null : LeftTurnAfter(turning, laneTool);
+        }
+
         /// <summary>Seconds a line must lose per trip on streets whose bus lane it cannot use before the card shows.</summary>
         public const double MissedLaneMinSeconds = 30.0;
 
         /// <summary>The same, for a warning (red) instead of information.</summary>
         public const double MissedLaneWarningSeconds = 120.0;
 
+        /// <summary>1.6.0 §1.9.6 item 6: the missed bus lanes with an action. An "Other" pass has no card, and its seconds do not count.</summary>
+        private static List<MissedBusLane> ActedMisses(TransitLine line) =>
+            (line.Loss?.Missed ?? Array.Empty<MissedBusLane>()).Where(m => m.Reason != MissedLaneReason.Other).ToList();
+
         /// <summary>
         /// 1.5.0: the line drives in the car lanes of streets that already have a bus lane. The street is marked red and the street
         /// the line turns into orange. Args: {0} line, {1} metres, {2} seconds lost per trip.
         /// </summary>
         private static void MissedLaneCard(TransitLine line, IReadOnlyList<RoadSnapshot> roads, List<Advice> cards,
-            Dictionary<string, List<CongestedRoad>> lossRoads)
+            Dictionary<string, List<CongestedRoad>> lossRoads, string laneTool)
         {
-            IReadOnlyList<MissedBusLane> missed = line.Loss?.Missed ?? Array.Empty<MissedBusLane>();
-            double lost = missed.Sum(m => m.Lost);
-            if (missed.Count == 0 || lost < MissedLaneMinSeconds)
+            List<MissedBusLane> acted = ActedMisses(line);
+            double lost = acted.Sum(m => m.Lost);
+            if (acted.Count == 0 || lost < MissedLaneMinSeconds)
             {
                 return;
             }
 
-            MissedBusLane worst = missed.OrderByDescending(m => m.Lost).First();
+            // The card treats the junction that loses the most; the other junctions are counted.
+            MissedBusLane worst = acted.OrderByDescending(m => m.Lost).First();
+            // A line passes the same junction more than once (there and back): each junction, or street without one, counts once.
+            int others = acted.Select(m => m.Junction.HasValue ? (-1, m.Junction.Value.X, m.Junction.Value.Z) : (m.Road, 0f, 0f)).Distinct().Count() - 1;
             string cause = worst.Reason switch
             {
                 MissedLaneReason.Exit => BusAdviceKeys.MissedCauseExit,
                 MissedLaneReason.Entry => BusAdviceKeys.MissedCauseEntry,
-                _ => BusAdviceKeys.MissedCauseOther,
+                _ => BusAdviceKeys.MissedCauseOldRoute,
+            };
+            string fix = worst.Reason switch
+            {
+                MissedLaneReason.Exit => BusAdviceKeys.MissedFixExit,
+                MissedLaneReason.Entry => BusAdviceKeys.MissedFixEntry,
+                _ => BusAdviceKeys.MissedFixOldRoute,
             };
             Severity level = lost >= MissedLaneWarningSeconds ? Severity.Warning : Severity.Info;
-            Advice card = LineCard(line, "missedLane", level, BusAdviceKeys.MissedTitle, cause, BusAdviceKeys.MissedFix,
-                new object[] { line.Number, Rounding.Whole((float)missed.Sum(m => m.Meters)), Rounding.Whole((float)lost) });
-
-            List<CongestedRoad> marks = new();
-            foreach (MissedBusLane m in missed.Where(m => m.Lost > 0.0).OrderByDescending(m => m.Lost))
+            // Args: {0} line, {1} metres of the street, {2} seconds lost per trip, {3} the game's lane tool, {4} other junctions.
+            object[] args = { line.Number, Rounding.Whole((float)worst.Meters), Rounding.Whole((float)worst.Lost), laneTool, others };
+            Advice card = LineCard(line, "missedLane", level, BusAdviceKeys.MissedTitle, cause, fix, args,
+                worst.Reason == MissedLaneReason.OldRoute ? null : BusAdviceKeys.MissedNote);
+            if (others > 0)
             {
-                RoadSnapshot r = roads?.FirstOrDefault(x => x.Index == m.Road);
-                if (r != null && marks.All(x => x.RoadIndex != r.Index))
-                {
-                    marks.Add(new CongestedRoad(r.Index, new[] { r.Start, r.Mid, r.End }, Severity.Warning, (float)m.Lost, line.Number));
-                }
-                RoadSnapshot next = m.Reason == MissedLaneReason.Exit ? roads?.FirstOrDefault(x => x.Index == m.NextRoad) : null;
-                if (next != null && marks.All(x => x.RoadIndex != next.Index))
-                {
-                    marks.Add(new CongestedRoad(next.Index, new[] { next.Start, next.Mid, next.End }, Severity.Info, 0f, line.Number));
-                }
+                card = card with { FixAfter = new[] { new TextRef(BusAdviceKeys.MissedMore, args) } };
+            }
+
+            // Only the street of the worst junction is marked (red); the street the line turns into is orange on an Exit.
+            List<CongestedRoad> marks = new();
+            RoadSnapshot r = roads?.FirstOrDefault(x => x.Index == worst.Road);
+            if (r != null)
+            {
+                marks.Add(new CongestedRoad(r.Index, new[] { r.Start, r.Mid, r.End }, Severity.Warning, (float)worst.Lost, line.Number));
+            }
+            RoadSnapshot next = worst.Reason == MissedLaneReason.Exit ? roads?.FirstOrDefault(x => x.Index == worst.NextRoad) : null;
+            if (next != null && marks.All(x => x.RoadIndex != next.Index))
+            {
+                marks.Add(new CongestedRoad(next.Index, new[] { next.Start, next.Mid, next.End }, Severity.Info, 0f, line.Number));
             }
             if (marks.Count > 0)
             {
+                // 1.6.0 §1.4: an Exit or Entry card acts on its junction: the camera goes there and a ring marks it. The streets stay marked.
+                bool atJunction = worst.Junction.HasValue && (worst.Reason == MissedLaneReason.Exit || worst.Reason == MissedLaneReason.Entry);
+                MapTarget junctionAt = atJunction ? new MapTarget(worst.Junction.Value.X, worst.Junction.Value.Y, worst.Junction.Value.Z) : default;
                 card = card with
                 {
-                    Target = new MapTarget(marks[0].Points[1].X, marks[0].Points[1].Y, marks[0].Points[1].Z),   // 1.5.0: the camera goes to the worst street
-                Places = marks.Select(m => new MapTarget(m.Points[1].X, m.Points[1].Y, m.Points[1].Z)).ToList(),
-                    PlaceKinds = marks.Select(_ => PlaceKind.Street).ToList(),
-                    PlaceLevels = marks.Select(m => m.Severity).ToList(),
-                    MapAction = CardMapAction.LossStreets,
+                    Target = atJunction ? junctionAt : new MapTarget(marks[0].Points[1].X, marks[0].Points[1].Y, marks[0].Points[1].Z),   // 1.5.0: the camera goes to the worst street
+                    Places = atJunction ? new List<MapTarget> { junctionAt } : marks.Select(m => new MapTarget(m.Points[1].X, m.Points[1].Y, m.Points[1].Z)).ToList(),
+                    PlaceKinds = atJunction ? new List<PlaceKind> { PlaceKind.Junction } : marks.Select(_ => PlaceKind.Street).ToList(),
+                    PlaceLevels = atJunction ? new List<Severity> { Severity.Warning } : marks.Select(m => m.Severity).ToList(),
+                    MapAction = atJunction ? CardMapAction.Junction : CardMapAction.LossStreets,
                 };
                 lossRoads[card.Id] = marks;
             }
             cards.Add(card);
         }
 
+        /// <summary>
+        /// 1.5.0 P4: the bus lane corridor. Shown when a settled line is slow (below <see cref="LineSpeedWarning"/>) and the plan raises
+        /// some line by at least 10 points. Its streets are marked (the button, and <paramref name="lossRoads"/>).
+        /// Args: {0} streets, {1} metres, {2} streets shared by several lines, {3} the lines (numbered steps).
+        /// </summary>
         private static void CorridorCard(IReadOnlyList<TransitLine> lines, HashSet<int> settled, IReadOnlyList<RoadSnapshot> roads,
-            List<Advice> cards, Dictionary<string, List<CongestedRoad>> lossRoads)
+            List<Advice> cards, Dictionary<string, List<CongestedRoad>> lossRoads, string laneTool)
         {
             // 1.5.0: a street that has a bus lane already is never proposed again (a line that cannot use it has its own card).
             HashSet<int> withLane = new((roads ?? Array.Empty<RoadSnapshot>()).Where(r => r.HasBusLane).Select(r => r.Index));
             List<CorridorLine> routed = lines.Where(l => settled.Contains(l.Id) && l.Loss != null && l.Loss.RealTime > 0.0)
-                .Select(l => new CorridorLine(l.Number, l.Loss with { Roads = l.Loss.Roads.Where(r => !withLane.Contains(r.Road)).ToList() }))
+                .Select(l => new CorridorLine(l.Number, l.Loss with { RealTime = l.Loss.LiveRealTime, Roads = l.Loss.Roads.Where(r => !withLane.Contains(r.Road)).ToList() }))   // 1.6.0 §1.9.2 rule 6
                 .ToList();
             if (routed.Count == 0)
             {
@@ -660,6 +777,7 @@ namespace CityAdvisor.src.Core.Transit
                 PlaceKinds = places.Select(_ => PlaceKind.Street).ToList(),
                 PlaceLevels = places.Select(_ => Severity.Info).ToList(),
                 MapAction = CardMapAction.CorridorStreets,
+                FixAfter = CorridorLeftTurn(lines, settled, plan, laneTool),   // 1.6.0 §1.9.6 item 8
                 Homes = 0,
             };
             cards.Add(card);

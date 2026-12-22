@@ -22,6 +22,7 @@ namespace CityAdvisor.Tests
         [InlineData(PlaceKind.Industry, TextKeys.MapAffectedIndustry)]
         [InlineData(PlaceKind.Street, TextKeys.MapAffectedStreet)]
         [InlineData(PlaceKind.Stop, TextKeys.MapAffectedStop)]
+        [InlineData(PlaceKind.Junction, TextKeys.MapAffectedJunction)]
         [InlineData(PlaceKind.Building, TextKeys.MapAffectedBuilding)]
         public void TheMarkerNamesTheKindOfThePlace(PlaceKind kind, string key)
         {

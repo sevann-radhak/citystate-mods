@@ -133,6 +133,10 @@
       "text": "影響を受けた停留所"
     },
     {
+      "key": "cityadvisor.map.affectedJunction",
+      "text": "影響を受けた交差点"
+    },
+    {
       "key": "cityadvisor.card.none",
       "text": "なし"
     },
@@ -1210,27 +1214,75 @@
     },
     {
       "key": "cityadvisor.busadvice.corridor.fix",
-      "text": "これらの道路をバスレーン付きの道路に作り直してください (Show the streets)。複数の路線が通る道路から始めましょう。"
+      "text": "これらの道路をバスレーン付きの道路に作り直してください (これらの道路を表示)。複数の路線が通る道路から始めましょう。"
     },
     {
       "key": "cityadvisor.busadvice.missedLane.title",
-      "text": "{0}号線はバスレーンを使えません"
+      "text": "路線{0}はバス専用レーンを使えません"
     },
     {
       "key": "cityadvisor.busadvice.missedLane.causeExit",
-      "text": "バスレーンのある道路 {1} m で、{0}号線は車線を走り、1回の運行で {2} 秒失います。道路の終わりで、バスレーンがつながっていない道路（オレンジ）へ曲がります。"
+      "text": "バス専用レーンのある{1}mで、路線{0}は車線を走り、1回の運行につき{2}秒を失います。\n印の交差点では、バス専用レーンが路線の次の道路につながっていません。"
     },
     {
       "key": "cityadvisor.busadvice.missedLane.causeEntry",
-      "text": "バスレーンのある道路 {1} m で、{0}号線は車線を走り、1回の運行で {2} 秒失います。車線がバスレーンにつながっていない道路から入ってきます。"
+      "text": "バス専用レーンのある{1}mで、路線{0}は車線を走り、1回の運行につき{2}秒を失います。\n印の交差点では、路線がバス専用レーンに入れません。"
     },
     {
-      "key": "cityadvisor.busadvice.missedLane.causeOther",
-      "text": "バスレーンのある道路 {1} m で、{0}号線は車線を走り、1回の運行で {2} 秒失います。"
+      "key": "cityadvisor.busadvice.missedLane.causeOldRoute",
+      "text": "バス専用レーンはつながっていますが、路線{0}はまだ古いルートを走っています。1回の運行につき{2}秒を失います。"
     },
     {
-      "key": "cityadvisor.busadvice.missedLane.fix",
-      "text": "バスレーンがつながる方向へ直進するように停留所を移すか、次の道路（オレンジ）にもバスレーンを付けてください。"
+      "key": "cityadvisor.busadvice.missedLane.fixExit",
+      "text": "1. 「{3}」を開き、印の交差点をクリックします。\n2. バス専用レーンをクリックし、次にオレンジの道路の車線をクリックします。\n3. 路線{0}の停留所を少しドラッグします。ゲームがルートを無料で引き直します。"
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.fixEntry",
+      "text": "1. 「{3}」を開き、印の交差点をクリックします。\n2. バスが進入する車線をクリックし、次にバス専用レーンをクリックします。\n3. 路線{0}の停留所を少しドラッグします。ゲームがルートを無料で引き直します。"
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.fixOldRoute",
+      "text": "路線{0}の停留所を少しドラッグします。ゲームがルートを無料で引き直します。"
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.note",
+      "text": "後でこれらの道路のどれかを変更すると、ゲームはその接続を削除します。"
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.more",
+      "text": "この問題のある他の交差点: {4}。"
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.done",
+      "text": "完了：路線{0}はバスレーンを使うようになりました。"
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.leftTurn",
+      "text": "路線{0}はこの道路の後で左折します。ゲームはその曲がり角にバス専用レーンをつなぎません。\n先にバス専用レーンを作ってください。そのあと「{3}」で車線をつないでください。"
+    },
+    {
+      "key": "cityadvisor.busadvice.frozen.title",
+      "text": "路線{0}: バス専用レーンの古い交通量"
+    },
+    {
+      "key": "cityadvisor.busadvice.frozen.cause",
+      "text": "路線{0}は、印の付いた道路のバス専用レーンをすでに使っています。\nゲームは変更前の交通量をまだ数えています: 1便あたり{1}秒。"
+    },
+    {
+      "key": "cityadvisor.busadvice.frozen.note",
+      "text": "ゲームの表示は{3}%。古い交通量を除くと{2}%。"
+    },
+    {
+      "key": "cityadvisor.busadvice.frozen.fix",
+      "text": "都市を保存して、もう一度読み込んでください。その後、ゲームはすべての道路の交通量を計り直します。"
+    },
+    {
+      "key": "cityadvisor.busadvice.slow.lossNoteNoLane",
+      "text": "バス専用レーンのない道路で最も遅いもの（{3}m、車線{4}）が路線の時間の{5}%を占めています。\n印の道路の合計: {6}%。現在のバス専用レーン: {8}m中{7}m。"
+    },
+    {
+      "key": "cityadvisor.busadvice.slow.fixHasLane",
+      "text": "印の道路にはすでにバス専用レーンがあります。交通の流れがよい道路を通るように路線を変えてください。"
     },
     {
       "key": "cityadvisor.busadvice.detour.title",
@@ -1351,6 +1403,14 @@
     {
       "key": "cityadvisor.problems.watch",
       "text": "要注意"
+    },
+    {
+      "key": "cityadvisor.problems.reading",
+      "text": "都市を読み取り中です。ゲームは一時停止していないときにデータを計算します。"
+    },
+    {
+      "key": "cityadvisor.problems.traffic",
+      "text": "ゲームはまだ交通量を計測しています。バス路線へのアドバイスは後で表示されます。"
     },
     {
       "key": "cityadvisor.card.homesAtRisk",
@@ -2951,6 +3011,14 @@
     {
       "key": "cityadvisor.focus.cardOff",
       "text": "マップから外す"
+    },
+    {
+      "key": "cityadvisor.focus.reading",
+      "text": "路線を再度読み取っています。"
+    },
+    {
+      "key": "cityadvisor.focus.gone",
+      "text": "この助言はもう必要ありません。"
     },
     {
       "key": "cityadvisor.mode.services.badge",
@@ -4689,8 +4757,12 @@
       "text": "最も遅い道路 ({3} m、車線 {4} 本) が路線の時間の {5}% を占めます。マークした道路の合計: {6}%。現在のバス専用レーン: {7} / {8} m。"
     },
     {
-      "key": "cityadvisor.action.showLossStreet",
-      "text": "道路を表示"
+      "key": "cityadvisor.action.showJunction",
+      "text": "交差点を表示"
+    },
+    {
+      "key": "cityadvisor.action.showLossStreets",
+      "text": "道路を表示（{0}）"
     },
     {
       "key": "cityadvisor.action.showCorridorStreets",

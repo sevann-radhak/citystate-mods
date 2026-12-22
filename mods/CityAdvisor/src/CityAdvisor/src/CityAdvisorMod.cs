@@ -153,11 +153,20 @@ namespace CityAdvisor.src
         private readonly IReadOnlyList<ITransitSource> transitSources = new ITransitSource[] { new BusTransitSource() };
         private readonly MapLayers layers = new();
         private IReadOnlyList<TransitLine> transitLines = new TransitLine[0];
+        private bool trafficSettling;   // 1.6.0 §1.9.3: the traffic is still measured (before the first 20 passes), with bus lines
         private IReadOnlyList<NatureSource> natureSources = new NatureSource[0];
         private bool transitShown;          // The transit layer is on the map now
         private bool natureShown;           // The nature layer is on the map now
         private bool healthShown;           // The homes at risk are on the map now
         private string focusId;             // The card whose homes have pulsing rings ("Go to the home" / "Show homes")
+
+        // 1.6.0 §1.4: a focus on a line card (streets, junction, detour) keeps its card while the line settles after an edit.
+        private Advice focusKept;                                   // The last card of the focus that is a line card (null when none)
+        private IReadOnlyList<CongestedRoad> focusKeptRoads = Array.Empty<CongestedRoad>();
+        private bool focusReading;                                  // The focus waits while its line settles ("Reading the line again")
+        private string focusNotice;                                 // The notice of a focus that closed: the line is done, or the advice is no longer needed
+        private double focusBusLaneStart;                           // The bus lane metres of the focused line when the focus started
+        private int focusLineNumber;                                // The number of the focused line, for the notice
         // Vehicles on the map (v8.4)
         private readonly FleetReader fleetReader = new();
         private readonly VehicleMarkers vehicleMarkers = new();
@@ -211,6 +220,7 @@ namespace CityAdvisor.src
         // IPanelHost
         CityReport IPanelHost.Report => report;
         IReadOnlyList<TransitLine> IPanelHost.TransitLines => transitLines;
+        bool IPanelHost.TrafficSettling => trafficSettling;
         int IPanelHost.HighlightLine => highlightLine;
 
         void IPanelHost.FocusLine(int lineId)
@@ -621,7 +631,8 @@ namespace CityAdvisor.src
             ResetPipeline();
             selection.Clear();
             RestoreFilter();
-            activePlan = null;
+            ClosePlan();   // The focus and its notice belong to the city that closes
+            trafficSettling = false;
             catchmentHidden = false;
             busy = false;
             uiHidden = false;
@@ -994,6 +1005,7 @@ namespace CityAdvisor.src
                     Lines = read.TransitLines,
                     Lots = read.Points,
                     Flows = read.Flows,
+                    LaneToolName = GameServices.GameText("laneeditor") ?? "Edit Lane Connections",   // 1.6.0: the game's name of the tool
                     ReachMeters = read.ReachMeters,
                     MaxWalkingMeters = read.MaxWalkingMeters,
                     CongestionPasses = read.CongestionPasses,
@@ -1087,6 +1099,7 @@ namespace CityAdvisor.src
             map.FleetLevel = report.FleetLevel;   // A depot's marker colour follows the bus fleet of the city
             DiagExpenses(read.City);
             transitLines = read.TransitLines;
+            trafficSettling = read.CongestionPasses < TransitAdvisor.MinCongestionPasses && transitLines != null && transitLines.Count > 0;   // 1.6.0 §1.9.3
             stopPlaces = StopPlaces.Of(transitLines);
             reachCache.Clear();
             linesById = new Dictionary<int, TransitLine>();
@@ -1279,7 +1292,7 @@ namespace CityAdvisor.src
                     continue;
                 }
                 Diag("Line time: line " + l.Number + " game speed " + (l.Stats != null ? (l.Stats.Speed * 100f).ToString("F0") : "?") + "%, real " + t.RealTime.ToString("F0")
-                    + " s, free " + t.FreeTime.ToString("F0") + " s, route " + t.Meters.ToString("F0") + " m, bus lane " + t.BusLaneMeters.ToString("F0") + " m, top "
+                    + " s, free " + t.FreeTime.ToString("F0") + " s, route " + t.Meters.ToString("F0") + " m, bus lane " + t.BusLaneMeters.ToString("F0") + " m, old traffic " + t.FrozenLost.ToString("F0") + " s, live speed " + (t.LiveSpeed * 100.0).ToString("F0") + "%, top "
                     + string.Join(" / ", t.Top.Select(r => "road " + r.Road + " lost " + r.Lost.ToString("F0") + " s")));
                 if (t.Missed.Count > 0)
                 {
@@ -1865,6 +1878,7 @@ namespace CityAdvisor.src
             focusOnly = true;
             focusAll = false;
             focusId = chosen.Id;
+            StartFocusKeep(chosen);
             Redraw();
         }
 
@@ -1892,6 +1906,7 @@ namespace CityAdvisor.src
             focusOnly = true;
             focusAll = true;
             focusId = FocusAllId;
+            ClearFocusKeep();
             Redraw();
         }
 
@@ -1905,17 +1920,27 @@ namespace CityAdvisor.src
             focusOnly = false;
             focusAll = false;
             focusId = null;
+            ClearFocusKeep();
             map.ClearFocus();
             Redraw();
         }
 
         string IPanelHost.FocusedCard => focusOnly && !focusAll ? focusId : null;
 
+        bool IPanelHost.FocusReading => focusOnly && !focusAll && focusReading;
+
+        string IPanelHost.FocusNotice => focusNotice;
+
         void IPanelHost.ExitFocus()
         {
             if (focusOnly)
             {
                 ExitFocus();
+            }
+            else if (focusNotice != null)
+            {
+                ClearFocusKeep();   // The notice of a closed focus goes away with its close button
+                Redraw();
             }
         }
 
@@ -1938,6 +1963,7 @@ namespace CityAdvisor.src
                 focusOnly = false;   // The proposal needs the map: the focus ends
                 focusAll = false;
                 focusId = null;
+                ClearFocusKeep();
                 map.ClearFocus();
             }
             activePlan = chosen;
@@ -3524,6 +3550,7 @@ namespace CityAdvisor.src
             focusId = null;
             focusOnly = false;
             focusAll = false;
+            ClearFocusKeep();
         }
 
         private void Select(int lotIndex, bool fly)
@@ -3618,6 +3645,7 @@ namespace CityAdvisor.src
 
         private void Redraw(bool fromScan)
         {
+            ResolveFocus();   // Before the markers: a focus that closes here gives them back in this same redraw
             map.Rebuild(report.Buildings, texts, MarkersView(), settings.showMarkers && !focusOnly && !MapSuppressed, focusOnly || MapSuppressed ? -1 : selectedLot);
             RedrawOverlay();
             // The same number as the Problems tab without a filter: one card, one problem.
@@ -3711,6 +3739,8 @@ namespace CityAdvisor.src
             unchecked
             {
                 int hash = 17;
+                hash = (hash * 31) + (trafficSettling ? 1 : 0);                          // 1.6.0 §1.9.3: the notices of the list
+                hash = (hash * 31) + (report.Overview?.WarmingUp == true ? 1 : 0);
                 IReadOnlyList<BuildingReport> buildings = report.Buildings;
                 for (int i = 0; i < buildings.Count; i++)
                 {
@@ -3752,6 +3782,7 @@ namespace CityAdvisor.src
         /// <summary>Service area, open plan (its lots and the plan's site) and rings, from the current report and filter.</summary>
         private void RedrawOverlay()
         {
+            ResolveFocus();   // 1.6.0 §1.4: the focus judges its card first (also when only the overlay is drawn); it may close with a notice
             if (MapSuppressed || inspectorOpen)
             {
                 overlay.ClearCatchment();
@@ -3794,8 +3825,9 @@ namespace CityAdvisor.src
                 natureShown = false;
                 healthShown = false;
                 // The line of a "Show the line" card stays on the map (alone, highlighted) while its card is the focus.
-                Advice focusedCard = focusId == null || focusAll ? null : advice.FirstOrDefault(a => a.Id == focusId);
-                TransitLine focusedLine = focusedCard != null && focusedCard.MapAction == CardMapAction.Line
+                // 1.6.0 §1.4: while the line settles, the focus draws the card it kept, and its line.
+                Advice focusedCard = focusId == null || focusAll ? null : (advice.FirstOrDefault(a => a.Id == focusId) ?? (focusReading ? focusKept : null));
+                TransitLine focusedLine = focusedCard != null && IsLineCard(focusedCard)
                     ? transitLines.FirstOrDefault(l => l.Id == focusedCard.LineId)
                     : null;
                 List<TransitLine> proposedLines = focusedLine == null ? ProposalLines(focusedCard) : null;
@@ -3820,11 +3852,10 @@ namespace CityAdvisor.src
                 {
                     layers.ShowJams(busResult.CongestedRoads);
                 }
-                else if (busResult != null && focusId != null && busResult.LossRoads.TryGetValue(focusId, out IReadOnlyList<CongestedRoad> lossStreets) && lossStreets.Count > 0)
+                else if (focusId != null && FocusRoads(focusId) is IReadOnlyList<CongestedRoad> lossStreets && lossStreets.Count > 0)
                 {
                     layers.ShowJams(lossStreets);   // 1.5.0 P3: the streets that lose the line's time, red for the worst
                 }
-
                 else
                 {
                     layers.ClearJams();
@@ -3939,6 +3970,97 @@ namespace CityAdvisor.src
         }
 
         /// <summary>
+        /// 1.6.0 §1.4: a focus on a line card judges its card on each scan. The card is on the list: the focus is live, and its
+        /// marks are kept. The card is gone while its line settles: the focus keeps the marks ("Reading the line again"). The card
+        /// is resolved: the focus closes with a notice, "Done" when the line got bus lane, else "no longer needed".
+        /// </summary>
+        private void ResolveFocus()
+        {
+            if (!focusOnly || focusAll || focusId == null || focusKept == null)
+            {
+                focusReading = false;
+                return;
+            }
+
+            Advice card = advice.FirstOrDefault(a => a.Id == focusId);
+            if (card != null)
+            {
+                focusKept = card;
+                focusKeptRoads = FocusRoads(focusId) ?? Array.Empty<CongestedRoad>();
+                if (focusReading)
+                {
+                    focusReading = false;
+                    panelStale = true;
+                }
+                return;
+            }
+
+            bool settling = busResult != null && busResult.SettlingLines.Contains(focusKept.LineId);
+            FocusState state = FocusWatch.Decide(false, settling, focusBusLaneStart, BusLaneMetresOf(focusKept.LineId));
+            if (state == FocusState.Done && focusKept.MapAction is not (CardMapAction.LossStreets or CardMapAction.Junction))
+            {
+                state = FocusState.Gone;   // A card about buses, riders or a detour never asked for the bus lane
+            }
+            if (state == FocusState.Reading)
+            {
+                if (!focusReading)
+                {
+                    focusReading = true;
+                    panelStale = true;
+                }
+                return;
+            }
+
+            focusNotice = state == FocusState.Done
+                ? formatter.Get(BusAdviceKeys.MissedDone, focusLineNumber)
+                : formatter.Get(TextKeys.FocusGone);
+            focusId = null;
+            focusOnly = false;
+            focusAll = false;
+            focusReading = false;
+            focusKept = null;
+            focusKeptRoads = Array.Empty<CongestedRoad>();
+            panelStale = true;
+        }
+
+        /// <summary>The cards that draw their bus line with the focus: the line cards (the line, streets, junction and detour).</summary>
+        private static bool IsLineCard(Advice card) => card != null
+            && card.MapAction is CardMapAction.Line or CardMapAction.LossStreets or CardMapAction.Junction or CardMapAction.Detour;
+
+        /// <summary>The streets a focus marks: the card's own from the last scan, or the ones kept while its line settles. Null when none.</summary>
+        private IReadOnlyList<CongestedRoad> FocusRoads(string id)
+        {
+            if (busResult != null && busResult.LossRoads.TryGetValue(id, out IReadOnlyList<CongestedRoad> own))
+            {
+                return own;
+            }
+
+            return focusReading && focusKept != null && focusKept.Id == id ? focusKeptRoads : null;
+        }
+
+        /// <summary>Starts the focus of a card: the line's bus lane now is the start of the "Done" test; a notice of an earlier focus goes away.</summary>
+        private void StartFocusKeep(Advice card)
+        {
+            focusNotice = null;
+            focusReading = false;
+            focusKept = IsLineCard(card) ? card : null;
+            focusKeptRoads = FocusRoads(card.Id) ?? Array.Empty<CongestedRoad>();
+            focusLineNumber = transitLines.FirstOrDefault(l => l.Id == card.LineId)?.Number ?? 0;
+            focusBusLaneStart = BusLaneMetresOf(card.LineId);
+        }
+
+        private void ClearFocusKeep()
+        {
+            focusKept = null;
+            focusKeptRoads = Array.Empty<CongestedRoad>();
+            focusReading = false;
+            focusNotice = null;
+        }
+
+        /// <summary>The bus lane metres of a line, from the last scan. Zero when the line is not there.</summary>
+        private double BusLaneMetresOf(int lineId) => transitLines.FirstOrDefault(l => l.Id == lineId)?.Loss?.BusLaneMeters ?? 0.0;
+
+        /// <summary>
         /// The pulsing rings on the homes of the focused card: red critical, orange warning, yellow watch, and the
         /// label of its kind ("Affected home", "Affected shop"...) on a single one. They go when the markers go off (F6) or the card's category leaves the
         /// filter, and do not come back.
@@ -3963,7 +4085,7 @@ namespace CityAdvisor.src
             }
 
             map.ClearStopPins();
-            Advice focused = focusId == null || focusAll ? null : advice.FirstOrDefault(a => a.Id == focusId);
+            Advice focused = focusId == null || focusAll ? null : (advice.FirstOrDefault(a => a.Id == focusId) ?? (focusReading ? focusKept : null));
             IReadOnlyList<MapTarget> shown = focused == null ? null : FocusPlaces.PlacesOf(focused);
             if (shown == null || shown.Count == 0)
             {

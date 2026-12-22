@@ -22,6 +22,12 @@ namespace CityAdvisor.src.Core.Localization
         public const string TabBuildings = Prefix + "tab.buildings";
         public const string ProblemsNone = Prefix + "problems.none";
         public const string ProblemsWatch = Prefix + "problems.watch";
+
+        /// <summary>1.6.0 §1.9.3: the first row of the problems list while the game warms up (its data is not yet real).</summary>
+        public const string ProblemsReading = Prefix + "problems.reading";
+
+        /// <summary>1.6.0 §1.9.3: the row that says the game is still measuring the traffic (the bus-line advice waits for it).</summary>
+        public const string ProblemsTraffic = Prefix + "problems.traffic";
         public const string CardHomesAtRisk = Prefix + "card.homesAtRisk";
         public const string CardHomesAtRiskOne = CardHomesAtRisk + HealthKeys.OneSuffix;
         public const string CardGameAlerts = Prefix + "card.gameAlerts";
@@ -244,6 +250,10 @@ namespace CityAdvisor.src.Core.Localization
         public const string FocusExit = Prefix + "focus.exit";
         public const string FocusCardOff = Prefix + "focus.cardOff";
         public const string FocusBarAll = Prefix + "focus.barAll";
+        /// <summary>1.6.0 §1.4: the focus waits while its line settles after an edit. No placeholders.</summary>
+        public const string FocusReading = Prefix + "focus.reading";
+        /// <summary>1.6.0 §1.4: the focus closed because its card is no longer needed. No placeholders.</summary>
+        public const string FocusGone = Prefix + "focus.gone";
         public const string CityAlertsMapAll = Prefix + "city.alerts.mapAll";
         public const string ModeServicesBadge = Prefix + "mode.services.badge";
         public const string PanelHeaderHelp = Prefix + "panel.header.help";
@@ -324,8 +334,11 @@ namespace CityAdvisor.src.Core.Localization
         public const string ActionShowLine = Prefix + "action.showLine";
         public const string ActionShowStreets = Prefix + "action.showStreets";
 
-        /// <summary>1.5.0 P3: the button of a slow line card that marks its streets ("Show the street").</summary>
-        public const string ActionShowLossStreet = Prefix + "action.showLossStreet";
+        /// <summary>1.6.0 §1.4: the button of a bus lane card that marks its junction ("Show the junction"). No placeholders.</summary>
+        public const string ActionShowJunction = Prefix + "action.showJunction";
+
+        /// <summary>1.6.0 §1.4: the button of a slow line card that marks its streets ("Show streets (N)"). {0} the number of streets.</summary>
+        public const string ActionShowLossStreets = Prefix + "action.showLossStreets";
 
         /// <summary>1.5.0 P4: the button of the bus lane corridor card that marks its streets ("Show the streets").</summary>
         public const string ActionShowCorridorStreets = Prefix + "action.showCorridorStreets";
@@ -342,6 +355,7 @@ namespace CityAdvisor.src.Core.Localization
         public const string MapAffectedIndustry = Prefix + "map.affectedIndustry";
         public const string MapAffectedStreet = Prefix + "map.affectedStreet";
         public const string MapAffectedStop = Prefix + "map.affectedStop";
+        public const string MapAffectedJunction = Prefix + "map.affectedJunction";
         public const string ConfigResetIcon = Prefix + "config.resetIcon";
         public const string ConfigResetAll = Prefix + "config.resetAll";
         public const string ConfigResetConfirm = Prefix + "config.resetConfirm";

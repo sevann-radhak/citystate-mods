@@ -150,7 +150,7 @@ namespace CityAdvisor.Tests
 
         private static TransitAdviceResult EvaluateTwice(IReadOnlyList<RoadSnapshot> roads, TransitLine line)
         {
-            var input = new TransitAdviceInput { Roads = roads, Lines = new[] { line }, CongestionPasses = 0 };
+            var input = new TransitAdviceInput { Roads = roads, Lines = new[] { line }, CongestionPasses = 20 };
             TransitAdviceResult first = TransitAdvisor.Evaluate(input);
             return TransitAdvisor.Evaluate(input with { State = first.State });
         }
@@ -192,7 +192,7 @@ namespace CityAdvisor.Tests
             TransitAdviceResult r = EvaluateTwice(new[] { Street(3, 200f, 2), Street(1, 100f, 1) }, line);
 
             Advice slow = r.Cards.Single(c => c.Id.EndsWith("|slow", StringComparison.Ordinal));
-            Assert.Equal(BusAdviceKeys.SlowLossNote, slow.NoteKey);
+            Assert.Equal(BusAdviceKeys.SlowLossNoteNoLane, slow.NoteKey);   // 1.6.0 §1.9.2 rule 3: the worst street has no bus lane
             Assert.Equal(100, (int)slow.Args[7]);   // Bus lane now: 100 of 300 m
             Assert.Equal(300, (int)slow.Args[8]);
         }

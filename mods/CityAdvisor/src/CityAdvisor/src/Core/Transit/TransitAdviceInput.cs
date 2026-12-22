@@ -41,6 +41,9 @@ namespace CityAdvisor.src.Core.Transit
 
         /// <summary>1.5.0 P5: the game's lane graph (a copy). Null when not read: no detour card.</summary>
         public LaneGraph Lanes { get; init; }
+
+        /// <summary>1.6.0: the name of the game's lane editor tool, in the game's language ("Edit Lane Connections" by default). Plain text for the cards.</summary>
+        public string LaneToolName { get; init; } = "Edit Lane Connections";
     }
 
     /// <summary>The memory of one line between scans: a key of its shape and the scans since the key changed.</summary>
@@ -106,5 +109,11 @@ namespace CityAdvisor.src.Core.Transit
 
         /// <summary>Jobs with no stop in reach (all the city).</summary>
         public int UncoveredJobs { get; init; }
+
+        /// <summary>
+        /// 1.6.0 §1.4: the lines whose route changed in the last scans and are not settled yet. Their cards wait, and a focus on one
+        /// of them keeps its marks ("Reading the line again"). Empty when none.
+        /// </summary>
+        public IReadOnlyCollection<int> SettlingLines { get; init; } = Array.Empty<int>();
     }
 }

@@ -129,6 +129,10 @@
       "text": "Affected stop"
     },
     {
+      "key": "cityadvisor.map.affectedJunction",
+      "text": "Affected junction"
+    },
+    {
       "key": "cityadvisor.card.none",
       "text": "None"
     },
@@ -1214,19 +1218,67 @@
     },
     {
       "key": "cityadvisor.busadvice.missedLane.causeExit",
-      "text": "On {1} m of streets with a bus lane, line {0} drives in the car lanes and loses {2} s per trip. At the end of the street it turns into a street the bus lane does not lead to (orange)."
+      "text": "On {1} m with a bus lane, line {0} uses the car lanes. It loses {2} s per trip.\nAt the marked junction, the bus lane does not connect to the next street of the line."
     },
     {
       "key": "cityadvisor.busadvice.missedLane.causeEntry",
-      "text": "On {1} m of streets with a bus lane, line {0} drives in the car lanes and loses {2} s per trip. It comes from a street whose lanes do not lead into the bus lane."
+      "text": "On {1} m with a bus lane, line {0} uses the car lanes. It loses {2} s per trip.\nAt the marked junction, the line cannot enter the bus lane."
     },
     {
-      "key": "cityadvisor.busadvice.missedLane.causeOther",
-      "text": "On {1} m of streets with a bus lane, line {0} drives in the car lanes and loses {2} s per trip."
+      "key": "cityadvisor.busadvice.missedLane.causeOldRoute",
+      "text": "The bus lane is connected, but line {0} still follows its old route. It loses {2} s per trip."
     },
     {
-      "key": "cityadvisor.busadvice.missedLane.fix",
-      "text": "Move a stop so the line goes straight on where the bus lane leads, or give the next street (orange) a bus lane too."
+      "key": "cityadvisor.busadvice.missedLane.fixExit",
+      "text": "1. Open \"{3}\" and click the marked junction.\n2. Click the bus lane, then a lane of the orange street.\n3. Drag one stop of line {0} a little. The game traces the route again, free."
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.fixEntry",
+      "text": "1. Open \"{3}\" and click the marked junction.\n2. Click the lane the bus arrives on, then the bus lane.\n3. Drag one stop of line {0} a little. The game traces the route again, free."
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.fixOldRoute",
+      "text": "Drag one stop of line {0} a little. The game traces the route again, free."
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.note",
+      "text": "If you change one of these streets later, the game deletes the connection."
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.more",
+      "text": "Other junctions with this problem: {4}."
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.done",
+      "text": "Done: line {0} now uses the bus lane."
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.leftTurn",
+      "text": "Line {0} turns left after this street. The game does not connect the bus lane to that turn.\nBuild the bus lane first. Then connect the lanes with \"{3}\"."
+    },
+    {
+      "key": "cityadvisor.busadvice.frozen.title",
+      "text": "Line {0}: old traffic on a bus lane"
+    },
+    {
+      "key": "cityadvisor.busadvice.frozen.cause",
+      "text": "Line {0} already uses the bus lane of the marked streets.\nThe game still counts the traffic from before the change: {1} s per trip."
+    },
+    {
+      "key": "cityadvisor.busadvice.frozen.note",
+      "text": "The game shows {3}%. Without the old traffic: {2}%."
+    },
+    {
+      "key": "cityadvisor.busadvice.frozen.fix",
+      "text": "Save the city and load it again. The game then measures the traffic of all streets again."
+    },
+    {
+      "key": "cityadvisor.busadvice.slow.lossNoteNoLane",
+      "text": "The slowest street without a bus lane ({3} m, {4} car lanes) takes {5}% of the line's time.\nThe marked streets together: {6}%. Bus lane now: {7} of {8} m."
+    },
+    {
+      "key": "cityadvisor.busadvice.slow.fixHasLane",
+      "text": "The marked streets already have a bus lane. Move the line to streets with free traffic."
     },
     {
       "key": "cityadvisor.busadvice.detour.title",
@@ -1347,6 +1399,14 @@
     {
       "key": "cityadvisor.problems.watch",
       "text": "To watch"
+    },
+    {
+      "key": "cityadvisor.problems.reading",
+      "text": "Reading the city. The game calculates its data when it is not paused."
+    },
+    {
+      "key": "cityadvisor.problems.traffic",
+      "text": "The game is still measuring the traffic. The advice for bus lines comes later."
     },
     {
       "key": "cityadvisor.card.homesAtRisk",
@@ -2947,6 +3007,14 @@
     {
       "key": "cityadvisor.focus.cardOff",
       "text": "Hide on map"
+    },
+    {
+      "key": "cityadvisor.focus.reading",
+      "text": "Reading the line again."
+    },
+    {
+      "key": "cityadvisor.focus.gone",
+      "text": "This advice is no longer needed."
     },
     {
       "key": "cityadvisor.mode.services.badge",
@@ -4685,8 +4753,12 @@
       "text": "The slowest street ({3} m, {4} car lanes) takes {5}% of the line's time. The marked streets together: {6}%. Bus lane now: {7} of {8} m."
     },
     {
-      "key": "cityadvisor.action.showLossStreet",
-      "text": "Show the street"
+      "key": "cityadvisor.action.showJunction",
+      "text": "Show the junction"
+    },
+    {
+      "key": "cityadvisor.action.showLossStreets",
+      "text": "Show streets ({0})"
     },
     {
       "key": "cityadvisor.action.showCorridorStreets",

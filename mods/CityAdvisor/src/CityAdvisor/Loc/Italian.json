@@ -133,6 +133,10 @@
       "text": "Fermata colpita"
     },
     {
+      "key": "cityadvisor.map.affectedJunction",
+      "text": "Incrocio colpito"
+    },
+    {
       "key": "cityadvisor.card.none",
       "text": "Nessuno"
     },
@@ -1210,7 +1214,7 @@
     },
     {
       "key": "cityadvisor.busadvice.corridor.fix",
-      "text": "Ricostruisci queste strade con una corsia bus (Show the streets). Inizia dalle strade che più linee condividono."
+      "text": "Ricostruisci queste strade con una corsia bus (Mostra le strade). Inizia dalle strade che più linee condividono."
     },
     {
       "key": "cityadvisor.busadvice.missedLane.title",
@@ -1218,19 +1222,67 @@
     },
     {
       "key": "cityadvisor.busadvice.missedLane.causeExit",
-      "text": "Su {1} m di strade con corsia bus, la linea {0} va nelle corsie delle auto e perde {2} s per viaggio. In fondo alla strada gira verso una strada dove la corsia bus non porta (arancione)."
+      "text": "Su {1} m con corsia bus, la linea {0} va sulle corsie delle auto e perde {2} s per corsa.\nAll'incrocio segnato, la corsia bus non si collega alla strada successiva della linea."
     },
     {
       "key": "cityadvisor.busadvice.missedLane.causeEntry",
-      "text": "Su {1} m di strade con corsia bus, la linea {0} va nelle corsie delle auto e perde {2} s per viaggio. Arriva da una strada le cui corsie non portano alla corsia bus."
+      "text": "Su {1} m con corsia bus, la linea {0} va sulle corsie delle auto e perde {2} s per corsa.\nAll'incrocio segnato, la linea non può entrare nella corsia bus."
     },
     {
-      "key": "cityadvisor.busadvice.missedLane.causeOther",
-      "text": "Su {1} m di strade con corsia bus, la linea {0} va nelle corsie delle auto e perde {2} s per viaggio."
+      "key": "cityadvisor.busadvice.missedLane.causeOldRoute",
+      "text": "La corsia bus è collegata, ma la linea {0} segue ancora il suo percorso vecchio. Perde {2} s per corsa."
     },
     {
-      "key": "cityadvisor.busadvice.missedLane.fix",
-      "text": "Sposta una fermata perché la linea vada dritta dove porta la corsia bus, o dai una corsia bus anche alla strada seguente (arancione)."
+      "key": "cityadvisor.busadvice.missedLane.fixExit",
+      "text": "1. Apri \"{3}\" e clicca sull'incrocio segnato.\n2. Clicca sulla corsia bus, poi su una corsia della strada arancione.\n3. Sposta un po' una fermata della linea {0}. Il gioco ricalcola il percorso, gratis."
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.fixEntry",
+      "text": "1. Apri \"{3}\" e clicca sull'incrocio segnato.\n2. Clicca sulla corsia da cui arriva il bus, poi sulla corsia bus.\n3. Sposta un po' una fermata della linea {0}. Il gioco ricalcola il percorso, gratis."
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.fixOldRoute",
+      "text": "Sposta un po' una fermata della linea {0}. Il gioco ricalcola il percorso, gratis."
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.note",
+      "text": "Se in seguito cambi una di queste strade, il gioco cancella il collegamento."
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.more",
+      "text": "Altri incroci con questo problema: {4}."
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.done",
+      "text": "Fatto: la linea {0} ora usa la corsia bus."
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.leftTurn",
+      "text": "La linea {0} gira a sinistra dopo questa strada. Il gioco non collega la corsia bus a quella svolta.\nCostruisci prima la corsia bus. Poi collega le corsie con \"{3}\"."
+    },
+    {
+      "key": "cityadvisor.busadvice.frozen.title",
+      "text": "Linea {0}: traffico vecchio su una corsia bus"
+    },
+    {
+      "key": "cityadvisor.busadvice.frozen.cause",
+      "text": "La linea {0} usa già la corsia bus delle vie segnate.\nIl gioco conta ancora il traffico di prima della modifica: {1} s per corsa."
+    },
+    {
+      "key": "cityadvisor.busadvice.frozen.note",
+      "text": "Il gioco mostra il {3}%. Senza il traffico vecchio: {2}%."
+    },
+    {
+      "key": "cityadvisor.busadvice.frozen.fix",
+      "text": "Salva la città e caricala di nuovo. Il gioco misura di nuovo il traffico di tutte le strade."
+    },
+    {
+      "key": "cityadvisor.busadvice.slow.lossNoteNoLane",
+      "text": "La via senza corsia bus che rallenta di più ({3} m, {4} corsie auto) prende il {5}% del tempo della linea.\nLe vie segnate insieme: {6}%. Corsia bus ora: {7} di {8} m."
+    },
+    {
+      "key": "cityadvisor.busadvice.slow.fixHasLane",
+      "text": "Le vie segnate hanno già una corsia bus. Porta la linea su vie con traffico libero."
     },
     {
       "key": "cityadvisor.busadvice.detour.title",
@@ -1351,6 +1403,14 @@
     {
       "key": "cityadvisor.problems.watch",
       "text": "Da tenere d'occhio"
+    },
+    {
+      "key": "cityadvisor.problems.reading",
+      "text": "Lettura della città. Il gioco calcola i suoi dati quando non è in pausa."
+    },
+    {
+      "key": "cityadvisor.problems.traffic",
+      "text": "Il gioco sta ancora misurando il traffico. I consigli per le linee bus arrivano più tardi."
     },
     {
       "key": "cityadvisor.card.homesAtRisk",
@@ -2951,6 +3011,14 @@
     {
       "key": "cityadvisor.focus.cardOff",
       "text": "Togli dalla mappa"
+    },
+    {
+      "key": "cityadvisor.focus.reading",
+      "text": "Rilettura della linea."
+    },
+    {
+      "key": "cityadvisor.focus.gone",
+      "text": "Questo consiglio non serve più."
     },
     {
       "key": "cityadvisor.mode.services.badge",
@@ -4689,8 +4757,12 @@
       "text": "La strada più lenta ({3} m, {4} corsie) prende il {5}% del tempo della linea. Le strade segnate insieme: {6}%. Corsia bus ora: {7} di {8} m."
     },
     {
-      "key": "cityadvisor.action.showLossStreet",
-      "text": "Mostra la strada"
+      "key": "cityadvisor.action.showJunction",
+      "text": "Mostra l'incrocio"
+    },
+    {
+      "key": "cityadvisor.action.showLossStreets",
+      "text": "Mostra le strade ({0})"
     },
     {
       "key": "cityadvisor.action.showCorridorStreets",

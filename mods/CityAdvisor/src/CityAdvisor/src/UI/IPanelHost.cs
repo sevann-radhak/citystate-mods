@@ -18,6 +18,9 @@ namespace CityAdvisor.src.UI
         /// <summary>The transit lines of the last scan, every mode.</summary>
         IReadOnlyList<TransitLine> TransitLines { get; }
 
+        /// <summary>1.6.0 §1.9.3: the last scan had bus lines and read the traffic before its first 20 passes. The list says so.</summary>
+        bool TrafficSettling { get; }
+
         /// <summary>The line drawn thicker on the map. -1 = none.</summary>
         int HighlightLine { get; }
 
@@ -38,6 +41,12 @@ namespace CityAdvisor.src.UI
 
         /// <summary>Number of homes drawn in the focus "all".</summary>
         int FocusAllCount { get; }
+
+        /// <summary>1.6.0 §1.4: the focus waits while its line settles after an edit ("Reading the line again"). False otherwise.</summary>
+        bool FocusReading { get; }
+
+        /// <summary>1.6.0 §1.4: the notice of a focus that closed (the line is done, or the advice is no longer needed). Null when none.</summary>
+        string FocusNotice { get; }
 
         /// <summary>The homes of all the city alerts, one colour per alert; a second call goes back to the normal map.</summary>
         void FocusAllAlerts();

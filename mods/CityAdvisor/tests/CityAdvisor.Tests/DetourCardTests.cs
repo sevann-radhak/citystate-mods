@@ -51,7 +51,7 @@ namespace CityAdvisor.Tests
         [Fact]
         public void ASlowLineGetsTheDetourCardWithItsKeysAndMarks()
         {
-            var input = new TransitAdviceInput { Roads = Roads, Lines = new[] { SlowLineOnTheCrossroads() }, Lanes = Crossroads(), CongestionPasses = 0 };
+            var input = new TransitAdviceInput { Roads = Roads, Lines = new[] { SlowLineOnTheCrossroads() }, Lanes = Crossroads(), CongestionPasses = 20 };
 
             TransitAdviceResult r = TransitAdvisor.Evaluate(input);
 
@@ -75,7 +75,7 @@ namespace CityAdvisor.Tests
         [Fact]
         public void NoLaneGraphNoDetourCard()
         {
-            var input = new TransitAdviceInput { Roads = Roads, Lines = new[] { SlowLineOnTheCrossroads() }, CongestionPasses = 0 };
+            var input = new TransitAdviceInput { Roads = Roads, Lines = new[] { SlowLineOnTheCrossroads() }, CongestionPasses = 20 };
 
             TransitAdviceResult r = TransitAdvisor.Evaluate(input);
 

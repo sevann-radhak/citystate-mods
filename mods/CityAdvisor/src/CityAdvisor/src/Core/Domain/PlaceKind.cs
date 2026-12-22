@@ -11,5 +11,8 @@ namespace CityAdvisor.src.Core.Domain
         Industry,
         Street,
         Stop,
+
+        /// <summary>1.6.0: a junction of streets (the bus lane card acts on it).</summary>
+        Junction,
     }
 }

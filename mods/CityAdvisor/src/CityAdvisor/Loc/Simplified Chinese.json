@@ -133,6 +133,10 @@
       "text": "受影响的车站"
     },
     {
+      "key": "cityadvisor.map.affectedJunction",
+      "text": "受影响的路口"
+    },
+    {
       "key": "cityadvisor.card.none",
       "text": "无"
     },
@@ -1210,27 +1214,75 @@
     },
     {
       "key": "cityadvisor.busadvice.corridor.fix",
-      "text": "将这些道路改建为带公交专用道的道路（Show the streets）。先从多条线路共用的道路开始。"
+      "text": "将这些道路改建为带公交专用道的道路（显示这些街道）。先从多条线路共用的道路开始。"
     },
     {
       "key": "cityadvisor.busadvice.missedLane.title",
-      "text": "{0} 号线无法使用公交专用道"
+      "text": "线路{0}无法使用公交车道"
     },
     {
       "key": "cityadvisor.busadvice.missedLane.causeExit",
-      "text": "在 {1} 米有公交专用道的道路上，{0} 号线走的是汽车车道，每趟损失 {2} 秒。在道路尽头，它转入公交专用道不通往的道路（橙色）。"
+      "text": "在有公交车道的{1}米路段，线路{0}行驶在小汽车车道上，每次行程损失{2}秒。\n在标记的路口，公交车道没有连接到线路的下一条街道。"
     },
     {
       "key": "cityadvisor.busadvice.missedLane.causeEntry",
-      "text": "在 {1} 米有公交专用道的道路上，{0} 号线走的是汽车车道，每趟损失 {2} 秒。它来自一条车道不通往公交专用道的道路。"
+      "text": "在有公交车道的{1}米路段，线路{0}行驶在小汽车车道上，每次行程损失{2}秒。\n在标记的路口，线路无法进入公交车道。"
     },
     {
-      "key": "cityadvisor.busadvice.missedLane.causeOther",
-      "text": "在 {1} 米有公交专用道的道路上，{0} 号线走的是汽车车道，每趟损失 {2} 秒。"
+      "key": "cityadvisor.busadvice.missedLane.causeOldRoute",
+      "text": "公交车道已经连接，但线路{0}仍走旧路线。每次行程损失{2}秒。"
     },
     {
-      "key": "cityadvisor.busadvice.missedLane.fix",
-      "text": "移动一个站点，让线路沿公交专用道通往的方向直行，或者也给下一条道路（橙色）加上公交专用道。"
+      "key": "cityadvisor.busadvice.missedLane.fixExit",
+      "text": "1. 打开“{3}”，点击标记的路口。\n2. 点击公交车道，再点击橙色街道的一条车道。\n3. 轻轻拖动线路{0}的一个站点。游戏会免费重新规划路线。"
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.fixEntry",
+      "text": "1. 打开“{3}”，点击标记的路口。\n2. 点击公交车到达的车道，再点击公交车道。\n3. 轻轻拖动线路{0}的一个站点。游戏会免费重新规划路线。"
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.fixOldRoute",
+      "text": "轻轻拖动线路{0}的一个站点。游戏会免费重新规划路线。"
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.note",
+      "text": "如果以后更改其中某条街道，游戏会删除该连接。"
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.more",
+      "text": "其他有此问题的路口：{4}。"
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.done",
+      "text": "完成：线路{0}现在使用公交车道。"
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.leftTurn",
+      "text": "线路{0}在这条街道之后左转。游戏不会把公交车道连接到这个转弯。\n请先建公交车道，然后用“{3}”连接车道。"
+    },
+    {
+      "key": "cityadvisor.busadvice.frozen.title",
+      "text": "线路{0}：公交专用道上的旧车流"
+    },
+    {
+      "key": "cityadvisor.busadvice.frozen.cause",
+      "text": "线路{0}已经在标记的街道上使用公交专用道。\n游戏仍在计算改动前的车流：每次行程 {1} 秒。"
+    },
+    {
+      "key": "cityadvisor.busadvice.frozen.note",
+      "text": "游戏显示 {3}%。去掉旧车流后为 {2}%。"
+    },
+    {
+      "key": "cityadvisor.busadvice.frozen.fix",
+      "text": "保存城市并重新载入。之后游戏会重新测量所有街道的车流。"
+    },
+    {
+      "key": "cityadvisor.busadvice.slow.lossNoteNoLane",
+      "text": "没有公交专用道的最拖慢的街道（{3} 米，{4} 条车道）占该线路时间的 {5}%。\n标记街道合计：{6}%。当前公交专用道：{8} 米中的 {7} 米。"
+    },
+    {
+      "key": "cityadvisor.busadvice.slow.fixHasLane",
+      "text": "标记的街道已经有公交专用道。请把线路改走交通顺畅的街道。"
     },
     {
       "key": "cityadvisor.busadvice.detour.title",
@@ -1351,6 +1403,14 @@
     {
       "key": "cityadvisor.problems.watch",
       "text": "需关注"
+    },
+    {
+      "key": "cityadvisor.problems.reading",
+      "text": "正在读取城市。游戏在未暂停时计算其数据。"
+    },
+    {
+      "key": "cityadvisor.problems.traffic",
+      "text": "游戏仍在测量车流。公交线路的建议稍后出现。"
     },
     {
       "key": "cityadvisor.card.homesAtRisk",
@@ -2951,6 +3011,14 @@
     {
       "key": "cityadvisor.focus.cardOff",
       "text": "从地图移除"
+    },
+    {
+      "key": "cityadvisor.focus.reading",
+      "text": "正在重新读取线路。"
+    },
+    {
+      "key": "cityadvisor.focus.gone",
+      "text": "此建议已不再需要。"
     },
     {
       "key": "cityadvisor.mode.services.badge",
@@ -4689,8 +4757,12 @@
       "text": "最慢的道路（{3} 米，{4} 条车道）占线路时间的 {5}%。标出的道路合计：{6}%。公交专用道现有 {7} 米，共 {8} 米。"
     },
     {
-      "key": "cityadvisor.action.showLossStreet",
-      "text": "显示该街道"
+      "key": "cityadvisor.action.showJunction",
+      "text": "显示路口"
+    },
+    {
+      "key": "cityadvisor.action.showLossStreets",
+      "text": "显示街道（{0}）"
     },
     {
       "key": "cityadvisor.action.showCorridorStreets",

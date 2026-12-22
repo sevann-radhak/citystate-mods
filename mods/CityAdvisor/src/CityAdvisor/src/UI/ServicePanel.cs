@@ -685,6 +685,8 @@ namespace CityAdvisor.src.UI
             t.Add(tabTop, 1);
             t.Add(hasSelection);
             t.Add(host.Notice);
+            t.Add(report.Overview?.WarmingUp ?? false);   // 1.6.0 §1.9.3: the header and the list show the warming up and the traffic notice
+            t.Add(host.TrafficSettling);
             t.Add(Header(report, view));
             ViewTotals totals = ViewTotals.Of(buildings);
             t.Add(totals.Cost, 1);
@@ -740,6 +742,8 @@ namespace CityAdvisor.src.UI
 
             // List
             Fnv l = Fnv.Start();
+            l.Add(report.Overview?.WarmingUp ?? false);   // 1.6.0 §1.9.3
+            l.Add(host.TrafficSettling);
             l.Add((int)Palette.Theme);
             l.Add(TextScale, 100);
             l.Add(tab);
@@ -751,6 +755,8 @@ namespace CityAdvisor.src.UI
             l.Add(host.FocusedCard);
             l.Add(host.FocusIsAll);
             l.Add(host.FocusAllCount);
+            l.Add(host.FocusReading);   // 1.6.0 §1.4
+            l.Add(host.FocusNotice);
             l.Add(host.ActivePlan?.Id);
             int open = 0;
             foreach (string key in expanded)
@@ -1064,7 +1070,7 @@ namespace CityAdvisor.src.UI
         {
             string id = host.FocusedCard;
             bool all = host.FocusIsAll;
-            if (id == null && !all)
+            if (id == null && !all && host.FocusNotice == null)
             {
                 return;
             }
@@ -1075,6 +1081,14 @@ namespace CityAdvisor.src.UI
             if (all)
             {
                 title = host.Text.Get(TextKeys.FocusBarAll, host.FocusAllCount);
+            }
+            else if (id == null)
+            {
+                title = host.FocusNotice;   // 1.6.0 §1.4: the focus closed; its notice stays until the close button
+            }
+            else if (host.FocusReading)
+            {
+                title = host.Text.Get(TextKeys.FocusReading);   // 1.6.0 §1.4: the marks stay while the line settles
             }
             else
             {
@@ -1418,6 +1432,12 @@ namespace CityAdvisor.src.UI
                 return "<b>" + host.Text.Get(TextKeys.PanelNoServices) + "</b>";
             }
 
+            // 1.6.0 §1.9.3: while the game warms up, the header says it is reading, not the counts (which would be the empty city's).
+            if (report.Overview?.WarmingUp == true)
+            {
+                return "<b>" + host.Text.Get(TextKeys.CityReading) + "</b>";
+            }
+
             // The cards of the Problems tab, not the buildings: a game alert (unemployment) counts too.
             (int total, int critical, int warning, int watch) = ProblemCounts.Of(host.Advice, view);
             const string space = "   ";
@@ -1448,7 +1468,19 @@ namespace CityAdvisor.src.UI
                 services = ProblemSections.MoneyLast(services);
             }
             Advice first = ProblemSections.First(city, services);   // Never a card that cannot be paid
-            if (city.Count == 0 && services.Count == 0)
+            // 1.6.0 §1.9.3: while the game warms up, or still measures the traffic, the list says so. "No problems" never hides that.
+            ProblemsNoticeRows notice = ProblemsNotice.Of(host.Report.Overview?.WarmingUp ?? false, host.TrafficSettling, city.Count + services.Count);
+            if (notice.Reading)
+            {
+                RectTransform row = SGModUIResources.AddRow(listRows, 56);
+                _ = Text(row, Muted(host.Text.Get(TextKeys.ProblemsReading)), 20, 12, (int)RowWidth - 40, 50, 30);
+            }
+            if (notice.Traffic)
+            {
+                RectTransform row = SGModUIResources.AddRow(listRows, 56);
+                _ = Text(row, Muted(host.Text.Get(TextKeys.ProblemsTraffic)), 20, 12, (int)RowWidth - 40, 50, 30);
+            }
+            if (notice.NoProblems)
             {
                 RectTransform row = SGModUIResources.AddRow(listRows, 80);
                 _ = Text(row, Green(host.Text.Get(TextKeys.ProblemsNone)), 20, 16, (int)RowWidth - 40, 50, 35);
@@ -1525,7 +1557,8 @@ namespace CityAdvisor.src.UI
                 {
                     CardMapAction.Line => host.Text.Get(TextKeys.ActionShowLine),
                     CardMapAction.Streets => host.Text.Get(TextKeys.ActionShowStreets, advice.Places.Count),
-                    CardMapAction.LossStreets => host.Text.Get(TextKeys.ActionShowLossStreet),
+                    CardMapAction.Junction => host.Text.Get(TextKeys.ActionShowJunction),
+                    CardMapAction.LossStreets => host.Text.Get(TextKeys.ActionShowLossStreets, advice.Places.Count),
                     CardMapAction.CorridorStreets => host.Text.Get(TextKeys.ActionShowCorridorStreets),
                     CardMapAction.Detour => host.Text.Get(TextKeys.ActionShowDetour),
 
@@ -1955,7 +1988,9 @@ namespace CityAdvisor.src.UI
             CityAdvisor.src.Core.City.PulseSnapshot pulse = host.Report?.Overview?.Pulse;
             float commuteLeft = helpX + HelpSize + 24f;
             float commuteRight = anyChosen ? RowWidth - 320f : RowWidth - 10f;
-            if (pulse != null && pulse.CarShare.HasValue && pulse.BusShare.HasValue && pulse.WalkShare.HasValue && commuteRight - commuteLeft > 300f)
+            // 1.6.0 §1.9.3: the commute shares are 0 % while the game warms up: the line is left out.
+            if (pulse != null && pulse.CarShare.HasValue && pulse.BusShare.HasValue && pulse.WalkShare.HasValue && commuteRight - commuteLeft > 300f
+                && host.Report?.Overview?.WarmingUp != true)
             {
                 _ = Text(head, Muted(host.Text.Get(TextKeys.LegendCommute, Rounding.Whole(pulse.CarShare.Value),
                     Rounding.Whole(pulse.BusShare.Value), Rounding.Whole(pulse.WalkShare.Value))), (int)commuteLeft, 12, (int)(commuteRight - commuteLeft), 40, 27);
@@ -1981,10 +2016,12 @@ namespace CityAdvisor.src.UI
                 _ = Box(r, 18f, 20f, 24f, 24f, colour, null, UiSprites.Disc);
                 _ = Text(r, "<b>" + host.Text.Get(TextKeys.LegendLine, line.Number) + "</b>", 58, 10, 190, 44, 31);
                 TransitLineStats st = line.Stats;
+                // 1.6.0 §1.9.3: while the game warms up, the riders and the cost per rider are "…"; buses, stops and km are real.
+                bool warmingUp = host.Report?.Overview?.WarmingUp == true;
                 string numbers = st == null
                     ? Muted(host.Text.Get(TextKeys.LegendNoStats))
-                    : host.Text.Get(TextKeys.LegendNumbers, st.Users, st.Assigned, st.Optimal, st.Stops,
-                        (st.LengthMeters / 1000f).ToString("0.0", host.Text.Culture), host.Money(st.CostPerCommuter));
+                    : host.Text.Get(TextKeys.LegendNumbers, warmingUp ? "…" : st.Users, st.Assigned, st.Optimal, st.Stops,
+                        (st.LengthMeters / 1000f).ToString("0.0", host.Text.Culture), warmingUp ? "…" : host.Money(st.CostPerCommuter));
                 if (st != null && st.MissingBuses > 0)
                 {
                     numbers = Amber(numbers);
@@ -2540,9 +2577,13 @@ namespace CityAdvisor.src.UI
             else
             {
                 int percent = Rounding.Whole(c.Usage * 100f);
-                _ = Text(r, "<b>" + host.Text.Get(c.Category.IsUtility() ? TextKeys.CardNetwork : TextKeys.CardUsage, percent) + "</b>",
+                // 1.6.0 §1.9.3: a utility shows "…" and no status chip while the game warms up (its network share is not real yet).
+                bool reading = c.Category.IsUtility() && host.Report?.Overview?.WarmingUp == true;
+                _ = Text(r, reading ? "<b>…</b>" : "<b>" + host.Text.Get(c.Category.IsUtility() ? TextKeys.CardNetwork : TextKeys.CardUsage, percent) + "</b>",
                     18, 96, 180, 34, 28);
 
+                if (!reading)
+                {
                 // Status chip (SPEC v8.3): the worst level and its count. Red critical, amber warning, blue watch, green "OK".
                 // 1.4.2 T1: the count is the cards of the Problems list, so the chips add up to the "Services" badge.
                 (Severity level, int chipCount) = ProblemCounts.Chip(host.Advice, c.Category);
@@ -2551,6 +2592,7 @@ namespace CityAdvisor.src.UI
                 TMPro.TextMeshProUGUI badgeText = Text((RectTransform)badge.transform, "<b>" + chipText + "</b>", 0, 0, 92, 32, 26,
                     TMPro.TextAlignmentOptions.Center);
                 badgeText.color = Palette.ChipInkOf(level);
+                }
 
                 // Transport: only the buses in use here. The need of the lines is on its own line below the cards.
                 // Health: the homes at risk first. Any card: the game's own alerts when it has some.
@@ -2571,7 +2613,7 @@ namespace CityAdvisor.src.UI
                 }
             }
             _ = Box(r, 18f, 166f, 275f, 6f, Palette.Track);
-            if (c.Count > 0)
+            if (c.Count > 0 && !(c.Category.IsUtility() && host.Report?.Overview?.WarmingUp == true))   // 1.6.0 §1.9.3: no bar while a utility reads
             {
                 _ = Box(r, 18f, 166f, 275f * Mathf.Clamp01(c.Usage), 6f, Palette.UsageBar(UsageScale.LevelOf(c.Usage, true, c.Category)));
             }

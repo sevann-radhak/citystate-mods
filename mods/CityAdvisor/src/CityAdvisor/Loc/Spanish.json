@@ -129,6 +129,10 @@
       "text": "Parada afectada"
     },
     {
+      "key": "cityadvisor.map.affectedJunction",
+      "text": "Cruce afectado"
+    },
+    {
       "key": "cityadvisor.card.none",
       "text": "Ninguno"
     },
@@ -1206,7 +1210,7 @@
     },
     {
       "key": "cityadvisor.busadvice.corridor.fix",
-      "text": "Reconstruye estas calles como vías con carril bus (Show the streets). Empieza por las que comparten varias líneas."
+      "text": "Reconstruye estas calles como vías con carril bus (Ver las calles). Empieza por las que comparten varias líneas."
     },
     {
       "key": "cityadvisor.busadvice.missedLane.title",
@@ -1214,19 +1218,67 @@
     },
     {
       "key": "cityadvisor.busadvice.missedLane.causeExit",
-      "text": "En {1} m de calles con carril bus, la línea {0} va por los carriles de autos y pierde {2} s por viaje. Al final de la calle gira hacia una calle a la que el carril bus no lleva (naranja)."
+      "text": "En {1} m con carril bus, la línea {0} va por los carriles de coche. Pierde {2} s por viaje.\nEn el cruce marcado, el carril bus no conecta con la calle siguiente de la línea."
     },
     {
       "key": "cityadvisor.busadvice.missedLane.causeEntry",
-      "text": "En {1} m de calles con carril bus, la línea {0} va por los carriles de autos y pierde {2} s por viaje. Llega desde una calle cuyos carriles no llevan al carril bus."
+      "text": "En {1} m con carril bus, la línea {0} va por los carriles de coche. Pierde {2} s por viaje.\nEn el cruce marcado, la línea no puede entrar en el carril bus."
     },
     {
-      "key": "cityadvisor.busadvice.missedLane.causeOther",
-      "text": "En {1} m de calles con carril bus, la línea {0} va por los carriles de autos y pierde {2} s por viaje."
+      "key": "cityadvisor.busadvice.missedLane.causeOldRoute",
+      "text": "El carril bus ya conecta, pero la línea {0} sigue su ruta vieja. Pierde {2} s por viaje."
     },
     {
-      "key": "cityadvisor.busadvice.missedLane.fix",
-      "text": "Mueve una parada para que la línea siga recto donde lleva el carril bus, o pon carril bus también en la calle siguiente (naranja)."
+      "key": "cityadvisor.busadvice.missedLane.fixExit",
+      "text": "1. Abre \"{3}\" y haz clic en el cruce marcado.\n2. Haz clic en el carril bus y después en un carril de la calle naranja.\n3. Arrastra un poco una parada de la línea {0}. El juego vuelve a trazar la ruta, gratis."
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.fixEntry",
+      "text": "1. Abre \"{3}\" y haz clic en el cruce marcado.\n2. Haz clic en el carril por el que llega el bus y después en el carril bus.\n3. Arrastra un poco una parada de la línea {0}. El juego vuelve a trazar la ruta, gratis."
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.fixOldRoute",
+      "text": "Arrastra un poco una parada de la línea {0}. El juego vuelve a trazar la ruta, gratis."
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.note",
+      "text": "Si después cambias una de estas calles, el juego borra la conexión."
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.more",
+      "text": "Otros cruces con este problema: {4}."
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.done",
+      "text": "Hecho: la línea {0} ya usa el carril bus."
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.leftTurn",
+      "text": "La línea {0} gira a la izquierda tras esta calle. El juego no conecta el carril bus con ese giro.\nPon primero el carril bus. Después une los carriles con \"{3}\"."
+    },
+    {
+      "key": "cityadvisor.busadvice.frozen.title",
+      "text": "Línea {0}: tráfico viejo en un carril bus"
+    },
+    {
+      "key": "cityadvisor.busadvice.frozen.cause",
+      "text": "La línea {0} ya usa el carril bus de las calles marcadas.\nEl juego aún cuenta el tráfico de antes del cambio: {1} s por viaje."
+    },
+    {
+      "key": "cityadvisor.busadvice.frozen.note",
+      "text": "El juego muestra {3}%. Sin el tráfico viejo: {2}%."
+    },
+    {
+      "key": "cityadvisor.busadvice.frozen.fix",
+      "text": "Guarda la ciudad y cárgala otra vez. El juego vuelve a medir el tráfico de todas las calles."
+    },
+    {
+      "key": "cityadvisor.busadvice.slow.lossNoteNoLane",
+      "text": "La calle sin carril bus que más frena ({3} m, {4} carriles de coche) se lleva el {5}% del tiempo de la línea.\nLas calles marcadas juntas: {6}%. Carril bus ahora: {7} de {8} m."
+    },
+    {
+      "key": "cityadvisor.busadvice.slow.fixHasLane",
+      "text": "Las calles marcadas ya tienen carril bus. Lleva la línea por calles con tráfico libre."
     },
     {
       "key": "cityadvisor.busadvice.detour.title",
@@ -1347,6 +1399,14 @@
     {
       "key": "cityadvisor.problems.watch",
       "text": "Para vigilar"
+    },
+    {
+      "key": "cityadvisor.problems.reading",
+      "text": "Leyendo la ciudad. El juego calcula sus datos cuando no está en pausa."
+    },
+    {
+      "key": "cityadvisor.problems.traffic",
+      "text": "El juego aún mide el tráfico. Los consejos para las líneas de bus salen después."
     },
     {
       "key": "cityadvisor.card.homesAtRisk",
@@ -2947,6 +3007,14 @@
     {
       "key": "cityadvisor.focus.cardOff",
       "text": "Quitar del mapa"
+    },
+    {
+      "key": "cityadvisor.focus.reading",
+      "text": "Leyendo la línea otra vez."
+    },
+    {
+      "key": "cityadvisor.focus.gone",
+      "text": "Este consejo ya no hace falta."
     },
     {
       "key": "cityadvisor.mode.services.badge",
@@ -4685,8 +4753,12 @@
       "text": "La calle más lenta ({3} m, {4} carriles de coche) se lleva el {5}% del tiempo de la línea. Las calles marcadas juntas: {6}%. Carril bus ahora: {7} de {8} m."
     },
     {
-      "key": "cityadvisor.action.showLossStreet",
-      "text": "Ver la calle"
+      "key": "cityadvisor.action.showJunction",
+      "text": "Ver el cruce"
+    },
+    {
+      "key": "cityadvisor.action.showLossStreets",
+      "text": "Ver calles ({0})"
     },
     {
       "key": "cityadvisor.action.showCorridorStreets",

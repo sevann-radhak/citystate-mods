@@ -133,6 +133,10 @@
       "text": "Parada afetada"
     },
     {
+      "key": "cityadvisor.map.affectedJunction",
+      "text": "Cruzamento afetado"
+    },
+    {
       "key": "cityadvisor.card.none",
       "text": "Nenhum"
     },
@@ -1210,27 +1214,75 @@
     },
     {
       "key": "cityadvisor.busadvice.corridor.fix",
-      "text": "Reconstrua estas ruas como vias com faixa de ônibus (Show the streets). Comece pelas ruas que várias linhas compartilham."
+      "text": "Reconstrua estas ruas como vias com faixa de ônibus (Mostrar as ruas). Comece pelas ruas que várias linhas compartilham."
     },
     {
       "key": "cityadvisor.busadvice.missedLane.title",
-      "text": "A linha {0} não consegue usar a faixa de ônibus"
+      "text": "A linha {0} não pode usar a faixa de ônibus"
     },
     {
       "key": "cityadvisor.busadvice.missedLane.causeExit",
-      "text": "Em {1} m de ruas com faixa de ônibus, a linha {0} anda nas faixas dos carros e perde {2} s por viagem. No fim da rua, ela vira para uma rua aonde a faixa de ônibus não leva (laranja)."
+      "text": "Em {1} m com faixa de ônibus, a linha {0} anda nas faixas de carros e perde {2} s por viagem.\nNo cruzamento marcado, a faixa de ônibus não se liga à próxima rua da linha."
     },
     {
       "key": "cityadvisor.busadvice.missedLane.causeEntry",
-      "text": "Em {1} m de ruas com faixa de ônibus, a linha {0} anda nas faixas dos carros e perde {2} s por viagem. Ela vem de uma rua cujas faixas não levam à faixa de ônibus."
+      "text": "Em {1} m com faixa de ônibus, a linha {0} anda nas faixas de carros e perde {2} s por viagem.\nNo cruzamento marcado, a linha não consegue entrar na faixa de ônibus."
     },
     {
-      "key": "cityadvisor.busadvice.missedLane.causeOther",
-      "text": "Em {1} m de ruas com faixa de ônibus, a linha {0} anda nas faixas dos carros e perde {2} s por viagem."
+      "key": "cityadvisor.busadvice.missedLane.causeOldRoute",
+      "text": "A faixa de ônibus está ligada, mas a linha {0} ainda segue o trajeto antigo. Perde {2} s por viagem."
     },
     {
-      "key": "cityadvisor.busadvice.missedLane.fix",
-      "text": "Mova uma parada para a linha seguir reto aonde a faixa de ônibus leva, ou dê faixa de ônibus também à rua seguinte (laranja)."
+      "key": "cityadvisor.busadvice.missedLane.fixExit",
+      "text": "1. Abra \"{3}\" e clique no cruzamento marcado.\n2. Clique na faixa de ônibus e depois em uma faixa da rua laranja.\n3. Arraste um pouco uma parada da linha {0}. O jogo refaz o trajeto, de graça."
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.fixEntry",
+      "text": "1. Abra \"{3}\" e clique no cruzamento marcado.\n2. Clique na faixa por onde o ônibus chega e depois na faixa de ônibus.\n3. Arraste um pouco uma parada da linha {0}. O jogo refaz o trajeto, de graça."
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.fixOldRoute",
+      "text": "Arraste um pouco uma parada da linha {0}. O jogo refaz o trajeto, de graça."
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.note",
+      "text": "Se você mudar depois uma dessas ruas, o jogo apaga a conexão."
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.more",
+      "text": "Outros cruzamentos com este problema: {4}."
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.done",
+      "text": "Feito: a linha {0} agora usa a faixa de ônibus."
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.leftTurn",
+      "text": "A linha {0} vira à esquerda depois desta rua. O jogo não liga a faixa de ônibus a essa curva.\nFaça primeiro a faixa de ônibus. Depois una as faixas com \"{3}\"."
+    },
+    {
+      "key": "cityadvisor.busadvice.frozen.title",
+      "text": "Linha {0}: tráfego antigo em uma faixa de ônibus"
+    },
+    {
+      "key": "cityadvisor.busadvice.frozen.cause",
+      "text": "A linha {0} já usa a faixa de ônibus das ruas marcadas.\nO jogo ainda conta o tráfego de antes da mudança: {1} s por viagem."
+    },
+    {
+      "key": "cityadvisor.busadvice.frozen.note",
+      "text": "O jogo mostra {3}%. Sem o tráfego antigo: {2}%."
+    },
+    {
+      "key": "cityadvisor.busadvice.frozen.fix",
+      "text": "Salve a cidade e carregue-a de novo. O jogo então mede o tráfego de todas as ruas outra vez."
+    },
+    {
+      "key": "cityadvisor.busadvice.slow.lossNoteNoLane",
+      "text": "A rua mais lenta sem faixa de ônibus ({3} m, {4} faixas de carros) leva {5}% do tempo da linha.\nAs ruas marcadas juntas: {6}%. Faixa de ônibus agora: {7} de {8} m."
+    },
+    {
+      "key": "cityadvisor.busadvice.slow.fixHasLane",
+      "text": "As ruas marcadas já têm faixa de ônibus. Leve a linha por ruas com trânsito livre."
     },
     {
       "key": "cityadvisor.busadvice.detour.title",
@@ -1351,6 +1403,14 @@
     {
       "key": "cityadvisor.problems.watch",
       "text": "Para observar"
+    },
+    {
+      "key": "cityadvisor.problems.reading",
+      "text": "Lendo a cidade. O jogo calcula os seus dados quando não está em pausa."
+    },
+    {
+      "key": "cityadvisor.problems.traffic",
+      "text": "O jogo ainda mede o tráfego. As dicas para as linhas de ônibus virão depois."
     },
     {
       "key": "cityadvisor.card.homesAtRisk",
@@ -2951,6 +3011,14 @@
     {
       "key": "cityadvisor.focus.cardOff",
       "text": "Tirar do mapa"
+    },
+    {
+      "key": "cityadvisor.focus.reading",
+      "text": "Lendo a linha de novo."
+    },
+    {
+      "key": "cityadvisor.focus.gone",
+      "text": "Esta dica não é mais necessária."
     },
     {
       "key": "cityadvisor.mode.services.badge",
@@ -4689,8 +4757,12 @@
       "text": "A rua mais lenta ({3} m, {4} faixas) leva {5}% do tempo da linha. As ruas marcadas juntas: {6}%. Faixa de ônibus agora: {7} de {8} m."
     },
     {
-      "key": "cityadvisor.action.showLossStreet",
-      "text": "Mostrar a rua"
+      "key": "cityadvisor.action.showJunction",
+      "text": "Mostrar o cruzamento"
+    },
+    {
+      "key": "cityadvisor.action.showLossStreets",
+      "text": "Mostrar as ruas ({0})"
     },
     {
       "key": "cityadvisor.action.showCorridorStreets",

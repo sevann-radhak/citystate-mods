@@ -88,7 +88,7 @@ namespace CityAdvisor.src.Game.Transit
                     NodeRule rule = rules[n];
                     commute[n] = rule.commute;
                     crossing[n] = rule.crossingCost;
-                    cong[n] = congestion[n];
+                    cong[n] = rule.commute == 2 ? 1f : congestion[n];   // 1.6.0 §1.9.2 rule 7: the game never measures a bus lane again
                 }
 
                 double[] speed = new double[limits.Length];

@@ -10,13 +10,14 @@ namespace CityAdvisor.src.Core.Transit
     /// </summary>
     public readonly struct RouteEdge
     {
-        public RouteEdge(int road, double distance, double speedLimit, double congestion, byte commute)
+        public RouteEdge(int road, double distance, double speedLimit, double congestion, byte commute, byte targetCommute = 0)
         {
             Road = road;
             Distance = distance;
             SpeedLimit = speedLimit;
             Congestion = congestion;
             Commute = commute;
+            TargetCommute = targetCommute;
         }
 
         /// <summary>The road of the second node.</summary>
@@ -31,6 +32,9 @@ namespace CityAdvisor.src.Core.Transit
 
         /// <summary>The commute class of the first node.</summary>
         public byte Commute { get; }
+
+        /// <summary>1.6.0 §1.9.2: the commute class of the second node. A bus lane (2) whose congestion is below 1 is frozen: the game does not measure it again.</summary>
+        public byte TargetCommute { get; }
     }
 
 
@@ -44,7 +48,14 @@ namespace CityAdvisor.src.Core.Transit
     /// 1.5.0 P4: one street of a route, all its edges together: its metres, the real and the free seconds, the lost seconds (real − free,
     /// only the edges that lose), the metres on bus lanes, and <see cref="BusLaneTime"/>: the seconds the street would take as a bus lane.
     /// </summary>
-    public sealed record RouteRoad(int Road, double Meters, double RealTime, double FreeTime, double Lost, double BusLaneMeters, double BusLaneTime);
+    public sealed record RouteRoad(int Road, double Meters, double RealTime, double FreeTime, double Lost, double BusLaneMeters, double BusLaneTime)
+    {
+        /// <summary>1.6.0 §1.9.2: the part of <see cref="Lost"/> that is old traffic on frozen bus-lane edges (see <see cref="LineTimeLoss.FrozenLost"/>).</summary>
+        public double FrozenLost { get; init; }
+
+        /// <summary>1.6.0: the time lost to traffic that the game still measures (<see cref="Lost"/> without the frozen part).</summary>
+        public double LiveLost => Lost - FrozenLost;
+    }
 
     /// <summary>Why a line drives in the car lanes of a street that has a bus lane.</summary>
     public enum MissedLaneReason
@@ -55,7 +66,10 @@ namespace CityAdvisor.src.Core.Transit
         /// <summary>The line comes from a street whose lanes do not lead into the bus lane.</summary>
         Entry,
 
-        /// <summary>The bus lane leads in and out, but the game's bus-line route still takes the car lane.</summary>
+        /// <summary>1.6.0: the links allow the bus lane and the route is connected, but the game's route is still the old one (a cheaper linked alternative exists).</summary>
+        OldRoute,
+
+        /// <summary>The bus lane leads in and out, but the game's bus-line route still takes the car lane, with no cheaper linked route.</summary>
         Other,
     }
 
@@ -63,7 +77,8 @@ namespace CityAdvisor.src.Core.Transit
     /// 1.5.0: one pass of a line along a street that has a bus lane, driven in a car lane: the street, its metres, the seconds lost
     /// to traffic on that pass, the street the line takes next (−1 when none) and why the bus lane is not used.
     /// </summary>
-    public sealed record MissedBusLane(int Road, double Meters, double Lost, int NextRoad, MissedLaneReason Reason);
+    /// <remarks>1.6.0: <see cref="Junction"/> is the centre of the junction to act on (the exit end for Exit, the entry end for Entry); null otherwise.</remarks>
+    public sealed record MissedBusLane(int Road, double Meters, double Lost, int NextRoad, MissedLaneReason Reason, MapPoint? Junction = null);
 
     /// <summary>The time of a line: the real time, the time with empty streets, and the streets that lose the most (top 3).</summary>
     public sealed record LineTimeLoss(double RealTime, double FreeTime, IReadOnlyList<RoadLoss> Top)
@@ -80,6 +95,21 @@ namespace CityAdvisor.src.Core.Transit
         /// <summary>1.5.0: the passes along streets with a bus lane that the line drives in a car lane.</summary>
         public IReadOnlyList<MissedBusLane> Missed { get; init; } = Array.Empty<MissedBusLane>();
 
+        /// <summary>1.6.0 §1.9.6 item 8: the streets the line leaves to the left, into another street, at a junction of three or more streets.</summary>
+        public IReadOnlyList<int> LeftTurnRoads { get; init; } = Array.Empty<int>();
+
+        /// <summary>
+        /// 1.6.0 §1.9.2: the seconds lost on frozen edges (bus lane nodes with congestion below 1, the game never measures them again
+        /// after the lane changed). Old traffic, not a live jam.
+        /// </summary>
+        public double FrozenLost { get; init; }
+
+        /// <summary>1.6.0 §1.9.2: the real time without the frozen part (the time the game would show with live traffic).</summary>
+        public double LiveRealTime => RealTime - FrozenLost;
+
+        /// <summary>1.6.0 §1.9.2: the line speed without the frozen part (1 = free). 0 when there is no time.</summary>
+        public double LiveSpeed => LiveRealTime > 0.0 ? FreeTime / LiveRealTime : 0.0;
+
         /// <summary>No route, or nothing lost.</summary>
         public static LineTimeLoss None { get; } = new(0.0, 0.0, Array.Empty<RoadLoss>());
     }
@@ -95,7 +125,7 @@ namespace CityAdvisor.src.Core.Transit
         /// <summary>The sums of one street while its edges are added.</summary>
         private sealed class RoadSum
         {
-            public double Meters, Real, Free, Lost, BusLaneMeters, BusLaneTime;
+            public double Meters, Real, Free, Lost, BusLaneMeters, BusLaneTime, Frozen;
         }
 
         /// <summary>Streets in the card.</summary>
@@ -119,7 +149,7 @@ namespace CityAdvisor.src.Core.Transit
                 return LineTimeLoss.None;
             }
 
-            double real = 0.0, free = 0.0, meters = 0.0, busLane = 0.0;
+            double real = 0.0, free = 0.0, meters = 0.0, busLane = 0.0, frozen = 0.0;
             Dictionary<int, RoadSum> roads = new();
             foreach (RouteEdge e in edges)
             {
@@ -127,6 +157,9 @@ namespace CityAdvisor.src.Core.Transit
                 busLane += e.Commute == 2 ? e.Distance : 0.0;
                 double r = EdgeTime(e, e.Congestion);
                 double f = EdgeTime(e, 1.0);
+                // 1.6.0 §1.9.2: a frozen edge is a bus-lane node the game does not measure again (its congestion stays below 1).
+                double fr = e.TargetCommute == 2 && e.Congestion < 1.0 && r > f ? r - f : 0.0;
+                frozen += fr;
                 real += r;
                 free += f;
                 if (!roads.TryGetValue(e.Road, out RoadSum sum))
@@ -138,13 +171,14 @@ namespace CityAdvisor.src.Core.Transit
                 sum.Real += r;
                 sum.Free += f;
                 sum.Lost += r > f ? r - f : 0.0;
+                sum.Frozen += fr;
                 sum.BusLaneMeters += e.Commute == 2 ? e.Distance : 0.0;
                 sum.BusLaneTime += e.Distance / Math.Max(e.SpeedLimit - 4.0, 1.0);
             }
 
             List<RouteRoad> all = roads
                 .OrderBy(p => p.Key)
-                .Select(p => new RouteRoad(p.Key, p.Value.Meters, p.Value.Real, p.Value.Free, p.Value.Lost, p.Value.BusLaneMeters, p.Value.BusLaneTime))
+                .Select(p => new RouteRoad(p.Key, p.Value.Meters, p.Value.Real, p.Value.Free, p.Value.Lost, p.Value.BusLaneMeters, p.Value.BusLaneTime) { FrozenLost = p.Value.Frozen })
                 .ToList();
             double totalLost = all.Sum(r => r.Lost);
             List<RoadLoss> top = all
@@ -154,7 +188,7 @@ namespace CityAdvisor.src.Core.Transit
                 .Take(TopRoads)
                 .Select(r => new RoadLoss(r.Road, r.Lost, totalLost > 0.0 ? r.Lost / totalLost : 0.0, real > 0.0 ? r.Lost / real : 0.0))
                 .ToList();
-            return new LineTimeLoss(real, free, top) { Meters = meters, BusLaneMeters = busLane, Roads = all };
+            return new LineTimeLoss(real, free, top) { Meters = meters, BusLaneMeters = busLane, Roads = all, FrozenLost = frozen };
         }
     }
 }
