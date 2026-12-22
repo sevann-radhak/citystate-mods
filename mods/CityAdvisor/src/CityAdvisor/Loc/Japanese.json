@@ -2026,7 +2026,7 @@
     },
     {
       "key": "cityadvisor.welcome.s5.body",
-      "text": "住宅か空き区画をクリックすると、必要なものがわかります。{0} で地図のマーカーを表示。歯車でオプションとこのツアーを開きます。"
+      "text": "住宅、事業所、空き地をクリック: 必要なものがわかります。{0} でマップのマーカー。歯車でオプションとこのツアーを開きます。"
     },
     {
       "key": "cityadvisor.config.showTour",
@@ -4197,6 +4197,22 @@
       "text": "住宅か空き区画をクリックすると、足りないものがわかります。"
     },
     {
+      "key": "cityadvisor.whatsnew.v170.business.title",
+      "text": "事業が成長しない理由"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v170.business.body",
+      "text": "店舗、オフィス、工場をクリックすると、何が妨げているかと対策がわかります。"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v170.bus.title",
+      "text": "広げる前に確認"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v170.bus.body",
+      "text": "バス専用レーンのカードは、邪魔になっている公共サービスを示します。"
+    },
+    {
       "key": "cityadvisor.finance.negative.causeNow",
       "text": "自動ローンを含めても、資金は1か月分に満たません。"
     },
@@ -4947,6 +4963,10 @@
     {
       "key": "cityadvisor.business.brake",
       "text": "主な阻害要因: {0}（−{1} 点）"
+    },
+    {
+      "key": "cityadvisor.business.gameCause",
+      "text": "ゲームのパネルの表示: {0}（−{1} 点）。ゲームは教育、生活の質、税金だけを比べます。"
     },
     {
       "key": "cityadvisor.business.noWorkers",

@@ -10,6 +10,7 @@ namespace CityAdvisor.src.Core.Outcomes
         public const string Productivity = Prefix + "productivity";     // "Productivity: {0} of 100"
         public const string Note = Prefix + "note";                     // It does not stop growth
         public const string Brake = Prefix + "brake";                   // "Main blocker: {0} (−{1} points)"
+        public const string GameCause = Prefix + "gameCause";           // The game's panel names another cause: "{0} (−{1} points)"
         public const string NoWorkers = Prefix + "noWorkers";
         public const string Jobs = Prefix + "jobs";
         public const string FixJobs = Prefix + "fix.jobs";
@@ -32,7 +33,7 @@ namespace CityAdvisor.src.Core.Outcomes
         /// <summary>Every key of the productivity line (the Loc files must have them; LocalizationFilesTests checks it).</summary>
         public static readonly string[] All =
         {
-            Productivity, Note, Brake, NoWorkers, Jobs, FixJobs, Education, FixEducation, Quality, FixQuality, Taxes, FixTaxes,
+            Productivity, Note, Brake, GameCause, NoWorkers, Jobs, FixJobs, Education, FixEducation, Quality, FixQuality, Taxes, FixTaxes,
             Environment, FixEnvironment, Rent, Security, FixSecurity, Delivery, FixDelivery, Utilities, FixUtilities,
         };
     }
@@ -62,6 +63,12 @@ namespace CityAdvisor.src.Core.Outcomes
                     if (fix != null)
                     {
                         lines.Add(text.Get(fix));
+                    }
+                    BusinessLoss? game = BusinessProductivity.OtherGameCause(facts);
+                    if (game != null)
+                    {
+                        lines.Add(text.Get(BusinessKeys.GameCause, text.Get(NameKey(game.Value.Brake)),
+                            (int)System.Math.Round(game.Value.Points, System.MidpointRounding.AwayFromZero)));
                     }
                 }
             }

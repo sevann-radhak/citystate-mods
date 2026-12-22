@@ -2022,7 +2022,7 @@
     },
     {
       "key": "cityadvisor.welcome.s5.body",
-      "text": "Click a home or an empty lot: see what it needs. Press {0} for the map markers. The gear opens the options and this tour."
+      "text": "Click a home, a business or an empty lot: see what it needs. Press {0} for the map markers. The gear opens the options and this tour."
     },
     {
       "key": "cityadvisor.config.showTour",
@@ -4193,6 +4193,22 @@
       "text": "Click a home or an empty lot: see what is missing."
     },
     {
+      "key": "cityadvisor.whatsnew.v170.business.title",
+      "text": "Why businesses stop growing"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v170.business.body",
+      "text": "See what stops a shop, office or industry, and what to do."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v170.bus.title",
+      "text": "Check before you widen"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v170.bus.body",
+      "text": "The bus lane card marks public services in the way."
+    },
+    {
       "key": "cityadvisor.finance.negative.causeNow",
       "text": "Cash for less than a month, with the automatic loan."
     },
@@ -4943,6 +4959,10 @@
     {
       "key": "cityadvisor.business.brake",
       "text": "Main blocker: {0} (−{1} points)"
+    },
+    {
+      "key": "cityadvisor.business.gameCause",
+      "text": "The game's panel names {0} (−{1} points): it only compares education, quality of life and taxes."
     },
     {
       "key": "cityadvisor.business.noWorkers",

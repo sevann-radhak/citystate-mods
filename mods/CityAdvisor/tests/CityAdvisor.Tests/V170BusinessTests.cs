@@ -115,6 +115,53 @@ namespace CityAdvisor.Tests
             Assert.Equal("Low productivity does not stop growth. It lowers the tax income from this business.", lines[3]);
         }
 
+        /// <summary>The shop of the game test: the surroundings take more than the education, and the game's panel names the education.</summary>
+        private static BusinessFacts Shop()
+        {
+            BusinessFacts f = Base();
+            f.Productivity = 66;
+            f.Education = 67;     // 0.2695 × 33 = 8.9
+            f.Quality = 80;
+            f.Tax = 80;
+            f.Environment = 40;   // 0.2 × 60 = 12
+            f.Security = 80;
+            f.Rent = 80;
+            f.GameHindrance = 0;
+            return f;
+        }
+
+        [Fact]
+        public void TheCauseOfTheGamesPanelIsSaidWhenItIsAnotherOne()
+        {
+            string[] lines = BusinessTexts.Block(Shop(), English(), showBrake: true).Split('\n');
+            Assert.Equal("Main blocker: surroundings (−12 points)", lines[1]);
+            Assert.Equal("The game's panel names education of the workers (−9 points): it only compares education, quality of life and taxes.", lines[3]);
+        }
+
+        [Fact]
+        public void TheCauseOfTheGamesPanelIsNotSaidTwice()
+        {
+            BusinessFacts same = Base();
+            same.Productivity = 60;
+            same.GameHindrance = 0;
+            Assert.Null(BusinessProductivity.OtherGameCause(same));   // Both say education
+            BusinessFacts good = Shop();
+            good.Productivity = 80;
+            Assert.Null(BusinessProductivity.OtherGameCause(good));   // From 80 the game names no cause
+            BusinessFacts unknown = Shop();
+            unknown.GameHindrance = 7;
+            Assert.Null(BusinessProductivity.OtherGameCause(unknown));
+            BusinessFacts empty = Shop();
+            empty.Workers = 0;
+            Assert.Null(BusinessProductivity.OtherGameCause(empty));
+        }
+
+        [Fact]
+        public void TheGamesCauseIsHiddenWithTheBrake()
+        {
+            Assert.Equal(2, BusinessTexts.Block(Shop(), English(), showBrake: false).Split('\n').Length);
+        }
+
         [Fact]
         public void HidingTheBrakeLeavesTheNumberAndTheNote()
         {

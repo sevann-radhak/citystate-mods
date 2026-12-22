@@ -2026,7 +2026,7 @@
     },
     {
       "key": "cityadvisor.welcome.s5.body",
-      "text": "点击住宅或空地，查看它需要什么。按 {0} 显示地图标记。齿轮可打开选项和本教程。"
+      "text": "点击住宅、商业建筑或空地：查看它需要什么。按 {0} 显示地图标记。齿轮打开选项和本教程。"
     },
     {
       "key": "cityadvisor.config.showTour",
@@ -4197,6 +4197,22 @@
       "text": "点击住宅或空地，查看缺少什么。"
     },
     {
+      "key": "cityadvisor.whatsnew.v170.business.title",
+      "text": "为什么商业不增长"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v170.business.body",
+      "text": "点击商店、办公室或工业建筑：查看是什么阻碍了它以及该怎么做。"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v170.bus.title",
+      "text": "拓宽前先检查"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v170.bus.body",
+      "text": "公交专用道卡片会标出挡在路上的公共服务设施。"
+    },
+    {
       "key": "cityadvisor.finance.negative.causeNow",
       "text": "算上自动贷款，资金也不足一个月。"
     },
@@ -4947,6 +4963,10 @@
     {
       "key": "cityadvisor.business.brake",
       "text": "主要障碍：{0}（−{1} 点）"
+    },
+    {
+      "key": "cityadvisor.business.gameCause",
+      "text": "游戏面板显示：{0}（−{1} 点）。游戏只比较教育、生活质量和税率。"
     },
     {
       "key": "cityadvisor.business.noWorkers",

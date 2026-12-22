@@ -2022,7 +2022,7 @@
     },
     {
       "key": "cityadvisor.welcome.s5.body",
-      "text": "Haz clic en una vivienda o una parcela vacía: ves qué necesita. Pulsa {0} para los marcadores del mapa. El engranaje abre las opciones y este tour."
+      "text": "Haz clic en una vivienda, un negocio o una parcela vacía: ves qué necesita. Pulsa {0} para los marcadores del mapa. El engranaje abre las opciones y este tour."
     },
     {
       "key": "cityadvisor.config.showTour",
@@ -4193,6 +4193,22 @@
       "text": "Haz clic en una vivienda o una parcela vacía: ves qué falta."
     },
     {
+      "key": "cityadvisor.whatsnew.v170.business.title",
+      "text": "Por qué un negocio no crece"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v170.business.body",
+      "text": "Haz clic en un comercio, una oficina o una industria: ves qué lo frena y qué hacer."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v170.bus.title",
+      "text": "Mira antes de ensanchar"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v170.bus.body",
+      "text": "La tarjeta de carril bus marca los servicios públicos en el camino."
+    },
+    {
       "key": "cityadvisor.finance.negative.causeNow",
       "text": "Caja para menos de un mes, con el préstamo automático."
     },
@@ -4943,6 +4959,10 @@
     {
       "key": "cityadvisor.business.brake",
       "text": "Obstáculo principal: {0} (−{1} puntos)"
+    },
+    {
+      "key": "cityadvisor.business.gameCause",
+      "text": "El panel del juego nombra {0} (−{1} puntos): solo compara educación, calidad de vida e impuestos."
     },
     {
       "key": "cityadvisor.business.noWorkers",

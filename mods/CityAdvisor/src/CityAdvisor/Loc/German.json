@@ -2026,7 +2026,7 @@
     },
     {
       "key": "cityadvisor.welcome.s5.body",
-      "text": "Klicke auf ein Wohnhaus oder ein leeres Grundstück: Sieh, was es braucht. Drücke {0} für die Kartenmarker. Das Zahnrad öffnet die Optionen und diese Tour."
+      "text": "Klick auf eine Wohnung, einen Betrieb oder ein leeres Grundstück: Du siehst, was es braucht. Drück {0} für die Kartenmarkierungen. Das Zahnrad öffnet die Optionen und diese Tour."
     },
     {
       "key": "cityadvisor.config.showTour",
@@ -4197,6 +4197,22 @@
       "text": "Klicke auf ein Wohnhaus oder ein leeres Grundstück: Sieh, was fehlt."
     },
     {
+      "key": "cityadvisor.whatsnew.v170.business.title",
+      "text": "Warum ein Betrieb nicht wächst"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v170.business.body",
+      "text": "Klick auf ein Geschäft, ein Büro oder eine Industrie: Du siehst, was ihn bremst und was zu tun ist."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v170.bus.title",
+      "text": "Vor dem Verbreitern prüfen"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v170.bus.body",
+      "text": "Die Karte der Busspur markiert die öffentlichen Dienste, die im Weg stehen."
+    },
+    {
       "key": "cityadvisor.finance.negative.causeNow",
       "text": "Kasse für weniger als einen Monat, mit dem automatischen Kredit."
     },
@@ -4947,6 +4963,10 @@
     {
       "key": "cityadvisor.business.brake",
       "text": "Haupthemmnis: {0} (−{1} Punkte)"
+    },
+    {
+      "key": "cityadvisor.business.gameCause",
+      "text": "Das Spiel nennt: {0} (−{1} Punkte). Es vergleicht nur Bildung, Lebensqualität und Steuern."
     },
     {
       "key": "cityadvisor.business.noWorkers",

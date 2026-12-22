@@ -2026,7 +2026,7 @@
     },
     {
       "key": "cityadvisor.welcome.s5.body",
-      "text": "คลิกบ้านหรือแปลงว่างเพื่อดูว่าต้องการอะไร กด {0} เพื่อดูเครื่องหมายบนแผนที่ ปุ่มเฟืองเปิดตัวเลือกและทัวร์นี้"
+      "text": "คลิกบ้าน ธุรกิจ หรือแปลงว่าง เพื่อดูว่าต้องการอะไร กด {0} สำหรับเครื่องหมายบนแผนที่ ฟันเฟืองเปิดตัวเลือกและคู่มือนี้"
     },
     {
       "key": "cityadvisor.config.showTour",
@@ -4197,6 +4197,22 @@
       "text": "คลิกบ้านหรือแปลงว่างเพื่อดูว่าขาดอะไร"
     },
     {
+      "key": "cityadvisor.whatsnew.v170.business.title",
+      "text": "ทำไมธุรกิจจึงไม่เติบโต"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v170.business.body",
+      "text": "คลิกร้านค้า สำนักงาน หรือโรงงาน เพื่อดูสิ่งที่ฉุดรั้งและสิ่งที่ควรทำ"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v170.bus.title",
+      "text": "ตรวจก่อนขยายถนน"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v170.bus.body",
+      "text": "การ์ดช่องทางรถเมล์จะทำเครื่องหมายบริการสาธารณะที่ขวางทางอยู่"
+    },
+    {
       "key": "cityadvisor.finance.negative.causeNow",
       "text": "เงินสดไม่ถึงหนึ่งเดือน รวมเงินกู้อัตโนมัติ"
     },
@@ -4947,6 +4963,10 @@
     {
       "key": "cityadvisor.business.brake",
       "text": "อุปสรรคหลัก: {0} (−{1} คะแนน)"
+    },
+    {
+      "key": "cityadvisor.business.gameCause",
+      "text": "แผงของเกมระบุ: {0} (−{1} คะแนน) เกมเปรียบเทียบเฉพาะการศึกษา คุณภาพชีวิต และภาษี"
     },
     {
       "key": "cityadvisor.business.noWorkers",

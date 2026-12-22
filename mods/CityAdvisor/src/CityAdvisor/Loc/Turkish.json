@@ -2026,7 +2026,7 @@
     },
     {
       "key": "cityadvisor.welcome.s5.body",
-      "text": "Bir konuta veya boş parsele tıklayın: neye ihtiyacı olduğunu görün. Harita işaretleri için {0} tuşuna basın. Dişli, seçenekleri ve bu turu açar."
+      "text": "Bir eve, işletmeye veya boş parsele tıklayın: neye ihtiyacı olduğunu görün. Harita işaretçileri için {0} tuşuna basın. Dişli seçenekleri ve bu turu açar."
     },
     {
       "key": "cityadvisor.config.showTour",
@@ -4197,6 +4197,22 @@
       "text": "Bir konuta veya boş parsele tıklayın: neyin eksik olduğunu görün."
     },
     {
+      "key": "cityadvisor.whatsnew.v170.business.title",
+      "text": "Bir işletme neden büyümüyor"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v170.business.body",
+      "text": "Bir dükkâna, ofise veya fabrikaya tıklayın: neyin engellediğini ve ne yapmanız gerektiğini görün."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v170.bus.title",
+      "text": "Genişletmeden önce kontrol edin"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v170.bus.body",
+      "text": "Otobüs şeridi kartı yolda duran kamu hizmetlerini işaretler."
+    },
+    {
       "key": "cityadvisor.finance.negative.causeNow",
       "text": "Otomatik krediyle birlikte bile bir aydan kısa süreye yetecek kasa."
     },
@@ -4947,6 +4963,10 @@
     {
       "key": "cityadvisor.business.brake",
       "text": "Ana engel: {0} (−{1} puan)"
+    },
+    {
+      "key": "cityadvisor.business.gameCause",
+      "text": "Oyunun paneli şunu gösterir: {0} (−{1} puan). Yalnızca eğitimi, yaşam kalitesini ve vergileri karşılaştırır."
     },
     {
       "key": "cityadvisor.business.noWorkers",

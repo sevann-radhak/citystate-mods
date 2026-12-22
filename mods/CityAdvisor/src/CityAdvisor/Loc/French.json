@@ -2026,7 +2026,7 @@
     },
     {
       "key": "cityadvisor.welcome.s5.body",
-      "text": "Cliquez sur un logement ou un lot vide : voyez ce qu'il lui faut. Appuyez sur {0} pour les marqueurs de la carte. L'engrenage ouvre les options et cette visite."
+      "text": "Cliquez sur un logement, un commerce ou une parcelle vide : voyez ce qu'il lui faut. Appuyez sur {0} pour les marqueurs de la carte. L'engrenage ouvre les options et ce tutoriel."
     },
     {
       "key": "cityadvisor.config.showTour",
@@ -4197,6 +4197,22 @@
       "text": "Cliquez sur un logement ou un lot vide : voyez ce qui manque."
     },
     {
+      "key": "cityadvisor.whatsnew.v170.business.title",
+      "text": "Pourquoi un commerce ne grandit pas"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v170.business.body",
+      "text": "Cliquez sur un commerce, un bureau ou une industrie : voyez ce qui le freine et quoi faire."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v170.bus.title",
+      "text": "Vérifiez avant d'élargir"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v170.bus.body",
+      "text": "La carte de la voie bus signale les services publics sur le chemin."
+    },
+    {
       "key": "cityadvisor.finance.negative.causeNow",
       "text": "Caisse pour moins d'un mois, avec le prêt automatique."
     },
@@ -4947,6 +4963,10 @@
     {
       "key": "cityadvisor.business.brake",
       "text": "Principal frein : {0} (−{1} points)"
+    },
+    {
+      "key": "cityadvisor.business.gameCause",
+      "text": "Le panneau du jeu indique : {0} (−{1} points). Il compare seulement les études, la qualité de vie et les impôts."
     },
     {
       "key": "cityadvisor.business.noWorkers",

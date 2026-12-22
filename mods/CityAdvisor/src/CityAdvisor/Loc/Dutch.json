@@ -2026,7 +2026,7 @@
     },
     {
       "key": "cityadvisor.welcome.s5.body",
-      "text": "Klik op een woning of een leeg perceel: zie wat er nodig is. Druk op {0} voor de kaartmarkeringen. Het tandwiel opent de opties en deze rondleiding."
+      "text": "Klik op een woning, een zaak of een lege kavel: zie wat er nodig is. Druk op {0} voor de kaartmarkeringen. Het tandwiel opent de opties en deze tour."
     },
     {
       "key": "cityadvisor.config.showTour",
@@ -4197,6 +4197,22 @@
       "text": "Klik op een woning of een leeg perceel: zie wat er ontbreekt."
     },
     {
+      "key": "cityadvisor.whatsnew.v170.business.title",
+      "text": "Waarom een zaak niet groeit"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v170.business.body",
+      "text": "Klik op een winkel, kantoor of industrie: zie wat het tegenhoudt en wat je moet doen."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v170.bus.title",
+      "text": "Kijk voor je verbreedt"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v170.bus.body",
+      "text": "De kaart van de busbaan markeert de openbare voorzieningen die in de weg staan."
+    },
+    {
       "key": "cityadvisor.finance.negative.causeNow",
       "text": "Kas voor minder dan een maand, met de automatische lening."
     },
@@ -4947,6 +4963,10 @@
     {
       "key": "cityadvisor.business.brake",
       "text": "Belangrijkste rem: {0} (−{1} punten)"
+    },
+    {
+      "key": "cityadvisor.business.gameCause",
+      "text": "Het paneel van het spel noemt: {0} (−{1} punten). Het vergelijkt alleen opleiding, levenskwaliteit en belastingen."
     },
     {
       "key": "cityadvisor.business.noWorkers",

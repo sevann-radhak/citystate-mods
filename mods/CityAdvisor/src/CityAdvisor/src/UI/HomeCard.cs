@@ -356,7 +356,7 @@ namespace CityAdvisor.src.UI
             }
             foreach (LotListLine line in list.Lines)
             {
-                Color mark = line.Gray ? Palette.InkMuted : Palette.ChipOf(line.Met ? Severity.Ok : Severity.Warning);
+                Color mark = line.Unknown ? Palette.InkMuted : Palette.ChipOf(line.Met ? Severity.Ok : Severity.Warning);
                 Color ink = line.Gray ? Palette.TextInk(Palette.InkMuted) : Palette.Ink;
                 _ = ServicePanel.Box(root, Pad + 4f, y + 10f, 20f, 20f, mark, null, UiSprites.Disc);
                 y += Wrapped(line.Text, Pad + 40f, y, Inner - 40f, 28, ink) + 6f;
@@ -386,7 +386,7 @@ namespace CityAdvisor.src.UI
             {
                 return string.Empty;
             }
-            return list.Title + "\n" + string.Join("\n", list.Lines.Select(l => (l.Met ? "1" : "0") + (l.Gray ? "g" : "") + l.Text))
+            return list.Title + "\n" + string.Join("\n", list.Lines.Select(l => (l.Met ? "1" : "0") + (l.Gray ? "g" : "") + (l.Unknown ? "u" : "") + l.Text))
                 + "\n" + list.Productivity + "\n" + list.Advice + "\n" + list.Note;
         }
 

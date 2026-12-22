@@ -9,7 +9,8 @@ namespace CityAdvisor.src.Core.Zoning
     {
         public string Text;
         public bool Met;
-        public bool Gray;           // After the first line not met: shown without an action
+        public bool Gray;           // After the first line not met: its text is muted and it has no action. Its mark still says if it is met
+        public bool Unknown;        // A gray line whose answer depends on the lines before it: a gray mark
     }
 
     /// <summary>The whole list of a lot, as the card shows it. Advice is the action of the first line not met, or the "ready" text.</summary>
@@ -44,7 +45,8 @@ namespace CityAdvisor.src.Core.Zoning
             for (int i = 0; i < result.Rows.Count; i++)
             {
                 LotCheckRow row = result.Rows[i];
-                lines.Add(new LotListLine { Text = LineText(row, result.Empty, text), Met = row.Met, Gray = first >= 0 && i > first });
+                lines.Add(new LotListLine { Text = LineText(row, result.Empty, text), Met = row.Met, Gray = first >= 0 && i > first,
+                    Unknown = first >= 0 && i > first && row.Step == LotCheckStep.HalfKept });
                 if (i == first)
                 {
                     advice = ActionText(row, result.Empty, text);

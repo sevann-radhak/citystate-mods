@@ -2026,7 +2026,7 @@
     },
     {
       "key": "cityadvisor.welcome.s5.body",
-      "text": "Fai clic su una casa o un lotto vuoto: vedi di cosa ha bisogno. Premi {0} per i segnalini sulla mappa. L'ingranaggio apre le opzioni e questo tour."
+      "text": "Clicca su una casa, un'attività o un lotto vuoto: vedi di cosa ha bisogno. Premi {0} per i marcatori della mappa. L'ingranaggio apre le opzioni e questo tour."
     },
     {
       "key": "cityadvisor.config.showTour",
@@ -4197,6 +4197,22 @@
       "text": "Fai clic su una casa o un lotto vuoto: vedi cosa manca."
     },
     {
+      "key": "cityadvisor.whatsnew.v170.business.title",
+      "text": "Perché un'attività non cresce"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v170.business.body",
+      "text": "Clicca su un negozio, un ufficio o un'industria: vedi cosa la frena e cosa fare."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v170.bus.title",
+      "text": "Controlla prima di allargare"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v170.bus.body",
+      "text": "La scheda della corsia bus segna i servizi pubblici che sono in mezzo."
+    },
+    {
       "key": "cityadvisor.finance.negative.causeNow",
       "text": "Cassa per meno di un mese, con il prestito automatico."
     },
@@ -4947,6 +4963,10 @@
     {
       "key": "cityadvisor.business.brake",
       "text": "Ostacolo principale: {0} (−{1} punti)"
+    },
+    {
+      "key": "cityadvisor.business.gameCause",
+      "text": "Il pannello del gioco indica: {0} (−{1} punti). Confronta solo istruzione, qualità della vita e tasse."
     },
     {
       "key": "cityadvisor.business.noWorkers",

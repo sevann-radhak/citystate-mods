@@ -42,23 +42,23 @@ namespace CityAdvisor.Tests
         [InlineData("")]
         public void EveryOlderPlayerSeesTheThreeNewestCards(string lastSeen)
         {
-            Assert.Equal(new[] { TextKeys.WhatsNewV160ResultTitle, TextKeys.WhatsNewV160LotTitle, TextKeys.WhatsNewV150BusTitle }, WhatsNew.CardsFor(lastSeen).Select(c => c.TitleKey));
+            Assert.Equal(new[] { TextKeys.WhatsNewV170BusinessTitle, TextKeys.WhatsNewV170BusTitle, TextKeys.WhatsNewV160ResultTitle }, WhatsNew.CardsFor(lastSeen).Select(c => c.TitleKey));
         }
 
         [Fact]
         public void A130PlayerSeesTheCardsOf160AndTheMainOneOf150()
         {
-            Assert.Equal(new[] { TextKeys.WhatsNewV160ResultTitle, TextKeys.WhatsNewV160LotTitle, TextKeys.WhatsNewV150BusTitle }, WhatsNew.CardsFor("1.3.0").Select(c => c.TitleKey));
+            Assert.Equal(new[] { TextKeys.WhatsNewV170BusinessTitle, TextKeys.WhatsNewV170BusTitle, TextKeys.WhatsNewV160ResultTitle }, WhatsNew.CardsFor("1.3.0").Select(c => c.TitleKey));
         }
 
         [Fact]
         public void A131PlayerSeesTheCardsOf160AndTheMainOneOf150()
         {
-            Assert.Equal(new[] { TextKeys.WhatsNewV160ResultTitle, TextKeys.WhatsNewV160LotTitle, TextKeys.WhatsNewV150BusTitle }, WhatsNew.CardsFor("1.3.1").Select(c => c.TitleKey));
+            Assert.Equal(new[] { TextKeys.WhatsNewV170BusinessTitle, TextKeys.WhatsNewV170BusTitle, TextKeys.WhatsNewV160ResultTitle }, WhatsNew.CardsFor("1.3.1").Select(c => c.TitleKey));
         }
 
         [Theory]
-        [InlineData("1.6.0")]
+        [InlineData("1.7.0")]
         [InlineData("2.0")]
         public void APlayerWhoSawThisVersionSeesNothing(string lastSeen)
         {
@@ -68,31 +68,31 @@ namespace CityAdvisor.Tests
         [Fact]
         public void A132PlayerSeesTheCardsOf160AndTheMainOneOf150()
         {
-            Assert.Equal(new[] { TextKeys.WhatsNewV160ResultTitle, TextKeys.WhatsNewV160LotTitle, TextKeys.WhatsNewV150BusTitle }, WhatsNew.CardsFor("1.3.2").Select(c => c.TitleKey));
+            Assert.Equal(new[] { TextKeys.WhatsNewV170BusinessTitle, TextKeys.WhatsNewV170BusTitle, TextKeys.WhatsNewV160ResultTitle }, WhatsNew.CardsFor("1.3.2").Select(c => c.TitleKey));
         }
 
         [Fact]
         public void A141PlayerSeesTheCardsOf160AndTheMainOneOf150()
         {
-            Assert.Equal(new[] { TextKeys.WhatsNewV160ResultTitle, TextKeys.WhatsNewV160LotTitle, TextKeys.WhatsNewV150BusTitle }, WhatsNew.CardsFor("1.4.1").Select(c => c.TitleKey));
+            Assert.Equal(new[] { TextKeys.WhatsNewV170BusinessTitle, TextKeys.WhatsNewV170BusTitle, TextKeys.WhatsNewV160ResultTitle }, WhatsNew.CardsFor("1.4.1").Select(c => c.TitleKey));
         }
 
         [Fact]
         public void A142PlayerSeesTheCardsOf160AndTheMainOneOf150()
         {
-            Assert.Equal(new[] { TextKeys.WhatsNewV160ResultTitle, TextKeys.WhatsNewV160LotTitle, TextKeys.WhatsNewV150BusTitle }, WhatsNew.CardsFor("1.4.2").Select(c => c.TitleKey));
+            Assert.Equal(new[] { TextKeys.WhatsNewV170BusinessTitle, TextKeys.WhatsNewV170BusTitle, TextKeys.WhatsNewV160ResultTitle }, WhatsNew.CardsFor("1.4.2").Select(c => c.TitleKey));
         }
 
         [Fact]
         public void A150PlayerSeesOnlyTheTwoCardsOf160()
         {
-            Assert.Equal(new[] { TextKeys.WhatsNewV160ResultTitle, TextKeys.WhatsNewV160LotTitle }, WhatsNew.CardsFor("1.5.0").Select(c => c.TitleKey));
+            Assert.Equal(new[] { TextKeys.WhatsNewV170BusinessTitle, TextKeys.WhatsNewV170BusTitle, TextKeys.WhatsNewV160ResultTitle }, WhatsNew.CardsFor("1.5.0").Select(c => c.TitleKey));
         }
 
         [Fact]
         public void A140PlayerSeesTheCardsOf160AndTheMainOneOf150()
         {
-            Assert.Equal(new[] { TextKeys.WhatsNewV160ResultTitle, TextKeys.WhatsNewV160LotTitle, TextKeys.WhatsNewV150BusTitle }, WhatsNew.CardsFor("1.4.0").Select(c => c.TitleKey));
+            Assert.Equal(new[] { TextKeys.WhatsNewV170BusinessTitle, TextKeys.WhatsNewV170BusTitle, TextKeys.WhatsNewV160ResultTitle }, WhatsNew.CardsFor("1.4.0").Select(c => c.TitleKey));
         }
 
         [Fact]

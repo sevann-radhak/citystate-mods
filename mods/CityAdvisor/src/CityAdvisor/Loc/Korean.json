@@ -2026,7 +2026,7 @@
     },
     {
       "key": "cityadvisor.welcome.s5.body",
-      "text": "주택이나 빈 부지를 클릭하면 필요한 것을 볼 수 있습니다. {0} 키로 지도 표시를 봅니다. 톱니바퀴는 옵션과 이 투어를 엽니다."
+      "text": "주택, 사업장 또는 빈 필지를 클릭하면 필요한 것을 볼 수 있습니다. {0}을 누르면 지도 마커가 나옵니다. 톱니바퀴는 옵션과 이 안내를 엽니다."
     },
     {
       "key": "cityadvisor.config.showTour",
@@ -4197,6 +4197,22 @@
       "text": "주택이나 빈 부지를 클릭하면 부족한 것을 볼 수 있습니다."
     },
     {
+      "key": "cityadvisor.whatsnew.v170.business.title",
+      "text": "사업장이 성장하지 않는 이유"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v170.business.body",
+      "text": "상점, 사무실, 공장을 클릭하면 무엇이 막는지와 해야 할 일을 볼 수 있습니다."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v170.bus.title",
+      "text": "넓히기 전에 확인"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v170.bus.body",
+      "text": "버스 전용차로 카드는 길을 막는 공공 서비스를 표시합니다."
+    },
+    {
       "key": "cityadvisor.finance.negative.causeNow",
       "text": "자동 대출을 포함해도 현금이 한 달치가 안 됩니다."
     },
@@ -4947,6 +4963,10 @@
     {
       "key": "cityadvisor.business.brake",
       "text": "주요 장애 요인: {0} (−{1}점)"
+    },
+    {
+      "key": "cityadvisor.business.gameCause",
+      "text": "게임 패널의 표시: {0} (−{1}점). 게임은 교육, 삶의 질, 세금만 비교합니다."
     },
     {
       "key": "cityadvisor.business.noWorkers",

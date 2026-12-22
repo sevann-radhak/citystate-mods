@@ -37,6 +37,7 @@ namespace CityAdvisor.src.Core.Outcomes
         public double Security;          // realtime.security
         public double DeliverySeconds;   // realtime.deliverySeconds
         public double Workforce;         // realtime.workforce: M × T as the game computes it
+        public int GameHindrance = -1;   // realtime.productivityHindrance: the cause the game's panel names (0 education, 1 quality of life, 2 taxes)
     }
 
     /// <summary>One brake and the points it takes from the productivity.</summary>
@@ -132,6 +133,42 @@ namespace CityAdvisor.src.Core.Outcomes
                 }
             }
             return best != null && best.Value.Points >= MinMainPoints ? best : (BusinessLoss?)null;
+        }
+
+        /// <summary>The game's panel names a cause below this productivity (WealthProgress); from it up, it says that all is well.</summary>
+        public const double GameCauseBelow = 80.0;
+
+        /// <summary>
+        /// The cause the game's own panel names, with its points, when it is not the main brake. The game compares three causes only
+        /// (education, quality of life and taxes), so the card says why the two are not the same. Null: the game names none, or the same.
+        /// </summary>
+        public static BusinessLoss? OtherGameCause(BusinessFacts f)
+        {
+            if (f == null) { throw new ArgumentNullException(nameof(f)); }
+            if (f.Workers < 1 || f.Jobs < 1 || f.Productivity * f.UtilityMultiplier >= GameCauseBelow)
+            {
+                return null;
+            }
+            BusinessBrake named = f.GameHindrance switch
+            {
+                0 => BusinessBrake.Education,
+                1 => BusinessBrake.Quality,
+                2 => BusinessBrake.Taxes,
+                _ => BusinessBrake.None,
+            };
+            BusinessLoss? main = MainBrake(f);
+            if (named == BusinessBrake.None || main == null || main.Value.Brake == named)
+            {
+                return null;
+            }
+            foreach (BusinessLoss loss in Losses(f))
+            {
+                if (loss.Brake == named)
+                {
+                    return loss;
+                }
+            }
+            return null;
         }
 
         /// <summary>

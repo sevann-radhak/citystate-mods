@@ -35,6 +35,7 @@ namespace CityAdvisor.src.Game
                 Security = r.security,
                 DeliverySeconds = r.deliverySeconds,
                 Workforce = r.workforce,
+                GameHindrance = r.productivityHindrance,
             };
         }
     }

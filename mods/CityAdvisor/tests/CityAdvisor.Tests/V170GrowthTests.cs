@@ -119,6 +119,15 @@ namespace CityAdvisor.Tests
         }
 
         [Fact]
+        public void LinesAfterTheFirstNotMetKeepTheirMark()
+        {
+            LotListView view = LotCheckText.Build(LotCheck.ForGrowth(Facts(zoneMax: 2, target: 3, demandOk: false)), English());
+            LotListLine land = view.Lines[4], demand = view.Lines[5];
+            Assert.True(land.Gray && land.Met && !land.Unknown);
+            Assert.True(demand.Gray && !demand.Met && !demand.Unknown);
+        }
+
+        [Fact]
         public void ALineNotMetNeverShowsTheNumberItNeeds()
         {
             Assert.Equal(39, LotCheck.ShownNow(39.6, 40.0, met: false));

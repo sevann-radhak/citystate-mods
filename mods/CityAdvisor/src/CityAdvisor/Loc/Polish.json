@@ -2026,7 +2026,7 @@
     },
     {
       "key": "cityadvisor.welcome.s5.body",
-      "text": "Kliknij dom lub pustą działkę: zobacz, czego potrzeba. Naciśnij {0}, aby zobaczyć znaczniki na mapie. Zębatka otwiera opcje i ten samouczek."
+      "text": "Kliknij dom, firmę lub pustą działkę: zobaczysz, czego potrzebuje. Naciśnij {0}, aby pokazać znaczniki na mapie. Zębatka otwiera opcje i ten samouczek."
     },
     {
       "key": "cityadvisor.config.showTour",
@@ -4197,6 +4197,22 @@
       "text": "Kliknij dom lub pustą działkę: zobacz, czego brakuje."
     },
     {
+      "key": "cityadvisor.whatsnew.v170.business.title",
+      "text": "Dlaczego firma nie rośnie"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v170.business.body",
+      "text": "Kliknij sklep, biuro lub przemysł: zobaczysz, co go hamuje i co zrobić."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v170.bus.title",
+      "text": "Sprawdź przed poszerzeniem"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v170.bus.body",
+      "text": "Karta buspasa zaznacza usługi publiczne, które stoją na drodze."
+    },
+    {
       "key": "cityadvisor.finance.negative.causeNow",
       "text": "Gotówki na mniej niż miesiąc, wliczając automatyczną pożyczkę."
     },
@@ -4947,6 +4963,10 @@
     {
       "key": "cityadvisor.business.brake",
       "text": "Główna przeszkoda: {0} (−{1} pkt)"
+    },
+    {
+      "key": "cityadvisor.business.gameCause",
+      "text": "Panel gry podaje: {0} (−{1} pkt). Porównuje tylko wykształcenie, jakość życia i podatki."
     },
     {
       "key": "cityadvisor.business.noWorkers",

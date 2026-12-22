@@ -74,7 +74,7 @@ namespace CityAdvisor.src.Core.Robustness
             Methods("LotData", "Occupants"),
             // 1.7.0 C3: the productivity line reads the game's own numbers (Game/BusinessReader)
             Fields("LotRealtime", "workforceEducation", "workforceWageAffordability", "workforceQoL", "cost", "tax", "environment",
-                "propertyRent", "security", "deliverySeconds", "utilityMultiplier", "laborSupply", "workforce"),
+                "propertyRent", "security", "deliverySeconds", "utilityMultiplier", "laborSupply", "workforce", "productivityHindrance"),
             Fields("LotData", "workers", "jobs", "productivity"));
 
         /// <summary>What WideningReader reads (1.7.0 B5.7). Read only: the game's box query and the street's own fields.</summary>
