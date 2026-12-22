@@ -1,6 +1,7 @@
 using CityAdvisor.src.Core.Analysis;
 using CityAdvisor.src.Core.Domain;
 using CityAdvisor.src.Core.Fleet;
+using CityAdvisor.src.Core.Layout;
 using CityAdvisor.src.Core.Localization;
 using System;
 using System.Collections.Generic;
@@ -47,6 +48,7 @@ namespace CityAdvisor.src.UI
         // game build tool is open and the rest of the mod is hidden.
         private GameObject planHost;
         private RectTransform planRect;
+        private GameObject cardHost;   // 1.7.0 A6: the home card's own canvas, at the windows' order
         private TMPro.TMP_FontAsset font;
         private Action<int> onClick;
         private Func<Category, Sprite> iconOf;
@@ -183,6 +185,18 @@ namespace CityAdvisor.src.UI
         /// <summary>The overlay canvas: the vehicle markers share it, under the building markers.</summary>
         internal RectTransform CanvasRect => canvasRect;
 
+        /// <summary>1.7.0 A6: the canvas of the home card. Same scale as the map, at the windows' order.</summary>
+        internal RectTransform CardRect => cardHost != null ? (RectTransform)cardHost.transform : null;
+
+        /// <summary>1.7.0 A6: a rectangle in screen pixels (origin at the bottom left) as a rectangle of the map canvas.</summary>
+        internal Rect ScreenToCanvas(Rect screen)
+        {
+            Rect c = canvasRect.rect;
+            float sx = c.width / Screen.width;
+            float sy = c.height / Screen.height;
+            return Rect.MinMaxRect(c.xMin + (screen.xMin * sx), c.yMin + (screen.yMin * sy), c.xMin + (screen.xMax * sx), c.yMin + (screen.yMax * sy));
+        }
+
         /// <summary>The font of the marker texts: the vehicle card uses it too.</summary>
         internal TMPro.TMP_FontAsset Font => font;
 
@@ -205,6 +219,7 @@ namespace CityAdvisor.src.UI
             canvasRect = (RectTransform)host.transform;
             planHost = NewCanvas("City Advisor Plan Pin", false);
             planRect = (RectTransform)planHost.transform;
+            cardHost = NewCanvas("City Advisor Card", false, atWindows: true);   // 1.7.0 A6
             ApplyHidden();   // Made while the loading screen or the tour is up: starts hidden
             font = SGModUIResources._?.label.font;
             CreateSuggestion();
@@ -213,16 +228,39 @@ namespace CityAdvisor.src.UI
             CreateFocusLabel();
         }
 
-        private static GameObject NewCanvas(string name, bool raycaster)
+        /// <summary>1.7.0 A4: the canvas of the mod's windows (the game's "UI" canvas that holds them), or null.</summary>
+        private static Canvas WindowCanvas()
+        {
+            Transform parent = SGModUIResources._?.parent;
+            return parent != null ? parent.GetComponentInParent<Canvas>() : null;
+        }
+
+        /// <summary>
+        /// 1.7.0 A4 step 2: the map goes under the alerts and the windows (LayerOrder.MapOf). A canvas made with atWindows is placed at
+        /// the windows' own layer and order (the home card, A6).
+        /// </summary>
+        private static GameObject NewCanvas(string name, bool raycaster, bool atWindows = false)
         {
             GameObject go = raycaster
                 ? new GameObject(name, typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster))
                 : new GameObject(name, typeof(Canvas), typeof(CanvasScaler));
             Canvas canvas = go.GetComponent<Canvas>();
             canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-            // Same layer as the game's own building icons: every window of the game and of the mod draws above them.
             Canvas alert = MainInterface._?.alertCanvas;
-            if (alert != null)
+            Canvas windows = WindowCanvas();
+            if (atWindows && windows != null)
+            {
+                canvas.sortingLayerID = windows.sortingLayerID;
+                canvas.sortingOrder = windows.sortingOrder;
+            }
+            else if (windows != null)
+            {
+                (int layer, int order) = LayerOrder.MapOf(alert != null ? alert.sortingLayerID : windows.sortingLayerID,
+                    alert != null ? alert.sortingOrder : int.MaxValue, windows.sortingLayerID, windows.sortingOrder);
+                canvas.sortingLayerID = layer;
+                canvas.sortingOrder = order;
+            }
+            else if (alert != null)
             {
                 canvas.sortingLayerID = alert.sortingLayerID;
                 canvas.sortingOrder = alert.sortingOrder;
@@ -514,8 +552,14 @@ namespace CityAdvisor.src.UI
                 UnityEngine.Object.Destroy(planHost);
             }
 
+            if (cardHost != null)
+            {
+                UnityEngine.Object.Destroy(cardHost);
+            }
+
             host = null;
             planHost = null;
+            cardHost = null;
             requestedHidden = false;
             requestedPlanHidden = false;
             pool.Clear();

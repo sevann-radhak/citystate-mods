@@ -1,8 +1,10 @@
 using CityAdvisor.src.Core.Domain;
+using CityAdvisor.src.Core.Layout;
 using CityAdvisor.src.Core.Localization;
 using CityAdvisor.src.Core.Outcomes;
 using CityAdvisor.src.Core.Zoning;
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
@@ -107,11 +109,15 @@ namespace CityAdvisor.src.UI
             dragged = false;
         }
 
+        private static Box BoxOf(Rect r) => new(r.xMin, r.yMin, r.xMax, r.yMax);
+
         /// <summary>
-        /// Beside the game's panel (its rectangle in screen pixels), tops aligned: on its right, or on its left, or at the right edge of the
-        /// screen. Without a rectangle: at the right edge, centred. A card the player dragged stays. Always inside the screen.
+        /// Beside the game's census (tops aligned): on its right, or on its left, or at the right edge of the screen. Without a census:
+        /// at the right edge, centred. A card the player dragged stays. Always inside the screen.
+        /// 1.7.0 A6: the card never covers the game's panel (<paramref name="panelScreen"/>, screen pixels, null when closed): the first
+        /// spot that is clear of it, else the spot that covers least (CardSlot). The card is on its own canvas (MapMarkers.CardRect).
         /// </summary>
-        public void Place(MapMarkers map, Rect? census)
+        public void Place(MapMarkers map, Rect? census, Rect? panelScreen)
         {
             if (!IsShown)
             {
@@ -124,16 +130,35 @@ namespace CityAdvisor.src.UI
             if (!dragged)
             {
                 float edge = rect.xMax - EdgeMargin - half;
-                at = new Vector2(edge, height / 2f);
+                float minX = rect.xMin + EdgeMargin + half;
+                // Preference order: right of the census, left of it, then the right edge.
+                List<Vector2> spots = new();
+                float y = height / 2f;
                 if (census.HasValue && map.ToCanvas(new Vector3(census.Value.xMin, census.Value.yMax, 0f), out Vector2 left)
                     && map.ToCanvas(new Vector3(census.Value.xMax, census.Value.yMax, 0f), out Vector2 right))
                 {
                     float gap = CensusGap + ((right.x - left.x) * CensusOverhang);
                     float onRight = right.x + gap + half;
                     float onLeft = left.x - gap - half;
-                    at.x = onRight <= edge ? onRight : onLeft >= rect.xMin + EdgeMargin + half ? onLeft : edge;
-                    at.y = right.y;
+                    y = right.y;
+                    if (onRight <= edge)
+                    {
+                        spots.Add(new Vector2(onRight, y));
+                    }
+                    if (onLeft >= minX)
+                    {
+                        spots.Add(new Vector2(onLeft, y));
+                    }
                 }
+                spots.Add(new Vector2(edge, y));
+
+                List<Box> boxes = new();
+                foreach (Vector2 spot in spots)
+                {
+                    boxes.Add(new Box(spot.x - half, spot.y - height, spot.x + half, spot.y));
+                }
+                Box? obstacle = panelScreen.HasValue ? BoxOf(map.ScreenToCanvas(panelScreen.Value)) : (Box?)null;
+                at = spots[Math.Max(0, CardSlot.Choose(boxes, obstacle))];
             }
 
             const float margin = 20f;

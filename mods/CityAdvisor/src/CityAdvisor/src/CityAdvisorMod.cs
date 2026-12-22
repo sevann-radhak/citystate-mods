@@ -142,6 +142,7 @@ namespace CityAdvisor.src
         private float startupWaited;                      // 1.7.0 A5: seconds the tour waited for another open window (see StartupMayOpen)
         private bool startupClear;                        // R7: the gate has opened in this city: the window search stops
         private bool canvasesLogged;                      // 1.7.0 A4 step 1: the canvases of this city are in the log
+        private object toolButton;                        // 1.7.0 A4: the game's toolbar button of the mod (AddToolButton), when it was made
 
         // Transit and nature map layers (v8.2). One source per transit mode.
         private readonly IReadOnlyList<ITransitSource> transitSources = new ITransitSource[] { new BusTransitSource() };
@@ -587,7 +588,7 @@ namespace CityAdvisor.src
             vehicleMarkers.Create(map, OnVehicleClicked);
             follow.Clear();
             card.Create(map.CanvasRect, ToggleFollow, ClearVehicle, GoToDestination, ToggleRoute);
-            homeCard.Create(map.CanvasRect, CloseHomeCard, OpenCityClass);
+            homeCard.Create(map.CardRect, CloseHomeCard, OpenCityClass);   // 1.7.0 A6: its own canvas, at the windows' order
             homeCardLot = homeCardClosedLot = homeCardForcedLot = -1;
             lotQueueContradictions = lotRuleContradictions = lotWorkContradictions = 0;
             ForgetLotList();
@@ -605,7 +606,7 @@ namespace CityAdvisor.src
             // Our own floating icon first. The game's toolbar button is only the fallback.
             if (!button.Create(icon, tooltip))
             {
-                _ = SGModAPI.AddToolButton(icon, tooltip, TogglePanel);
+                toolButton = SGModAPI.AddToolButton(icon, tooltip, TogglePanel);   // 1.7.0 A4: kept, hidden while the game is busy
             }
         }
 
@@ -835,6 +836,11 @@ namespace CityAdvisor.src
                 FlushSettings();
             }
             RetryHistory();
+            // 1.7.0 A4: the toolbar button hides while the game is busy, as the windows do.
+            if (toolButton is GameObject toolGo && toolGo.activeSelf == busy)
+            {
+                toolGo.SetActive(!busy);
+            }
             // 1.7.0 A4 step 1: the canvases are logged once per city, with diagnostics on, when the map has had time to build them.
             if (cityReady && !canvasesLogged && settings != null && settings.diagnostics && Time.realtimeSinceStartup - cityReadyAt > 10f)
             {
@@ -3138,7 +3144,7 @@ namespace CityAdvisor.src
                 homeCardRectLogged = true;
                 Diag("Home card: census rect " + (census.HasValue ? census.Value.ToString() : "null"));
             }
-            homeCard.Place(map, census);
+            homeCard.Place(map, census, panel.ScreenRect());   // 1.7.0 A6: never over the game's panel
         }
 
         private string homeCardNote;
