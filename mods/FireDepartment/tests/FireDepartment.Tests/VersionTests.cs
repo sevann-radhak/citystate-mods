@@ -36,6 +36,7 @@ namespace FireDepartment.Tests
         [InlineData("1.0.9", "fd_new_120_first")]
         [InlineData("1.1.0", "fd_new_120")]
         [InlineData("1.1.5", "fd_new_120")]
+        [InlineData("1.2.0", "fd_new_121")]
         public void What_s_new_shows_the_first_card_to_players_older_than_1_1_0(string seen, string key)
         {
             Assert.Equal(key, GuideRules.NewsText(seen));

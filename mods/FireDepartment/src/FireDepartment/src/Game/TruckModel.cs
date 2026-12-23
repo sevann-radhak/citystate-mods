@@ -117,11 +117,11 @@ namespace FireDepartment.Game
             var model = new TruckModel(Number(json, "wheelRadius"), Number(json, "wheelbase"), (Number(json, "minZ") + Number(json, "maxZ")) / 2f)
             {
                 wheelAt = Points(json, "wheels"),
-                body = ReadMesh(folder, "body.obj"),
-                wheel = ReadMesh(folder, "wheel.obj"),
-                leftLight = ReadMesh(folder, "flash_left.obj"),
-                rightLight = ReadMesh(folder, "flash_right.obj"),
-                lamps = ReadMesh(folder, "lamps.obj"),
+                body = ReadMesh(folder, "body.txt"),
+                wheel = ReadMesh(folder, "wheel.txt"),
+                leftLight = ReadMesh(folder, "flash_left.txt"),
+                rightLight = ReadMesh(folder, "flash_right.txt"),
+                lamps = ReadMesh(folder, "lamps.txt"),
             };
             model.MakeMaterials(folder);
             return model;
@@ -180,6 +180,7 @@ namespace FireDepartment.Game
             return texture;
         }
 
+        // The files have the form of OBJ and the name .txt: the game leaves out .obj files when it publishes a mod.
         // Mesh of an OBJ file: one vertex for each corner, the normals and texture coordinates of the file.
         private static Mesh ReadMesh(string folder, string file)
         {

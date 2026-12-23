@@ -197,6 +197,10 @@
       "text": "What's new"
     },
     {
+      "key": "fd_new_121",
+      "text": "Fixed: the fire trucks were invisible in the Steam version. Now you see them on the roads, with lights and siren. Sorry about that!"
+    },
+    {
       "key": "fd_new_120",
       "text": "New: emergency response! Cars make way for your fire trucks. Fires can be small, large or extreme, and large ones need more trucks. If nobody arrives in time, a fire can spread. The new difficulty Dynamic adapts to your city. You find all of it in the options of this mod."
     },

@@ -2,7 +2,7 @@
 
 Fires and fire stations for Citystate Metropolis. A building burns, and your nearest station must reach it in time.
 
-**Version:** 1.2.0 · **Languages:** 14 · **License:** MIT
+**Version:** 1.2.1 · **Languages:** 14 · **License:** MIT
 
 ## Why
 
