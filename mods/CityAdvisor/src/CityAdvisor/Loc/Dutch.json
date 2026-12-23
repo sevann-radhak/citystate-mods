@@ -5299,6 +5299,94 @@
     {
       "key": "cityadvisor.whatsnew.v171.fire.body",
       "text": "Met Fire Department staan brandweerkazernes apart van politie."
+    },
+    {
+      "key": "cityadvisor.fleet.fire",
+      "text": "Brandweerwagen"
+    },
+    {
+      "key": "cityadvisor.fleet.group.fire",
+      "text": "Brandweerwagens"
+    },
+    {
+      "key": "cityadvisor.fleet.onScene",
+      "text": "bij de brand"
+    },
+    {
+      "key": "cityadvisor.fleet.returning",
+      "text": "terug naar de kazerne"
+    },
+    {
+      "key": "cityadvisor.card.chipOnScene",
+      "text": "Bij de brand"
+    },
+    {
+      "key": "cityadvisor.card.toFire",
+      "text": "Onderweg naar een brand"
+    },
+    {
+      "key": "cityadvisor.fleet.endReturned",
+      "text": "Terug in de kazerne: volgen gestopt"
+    },
+    {
+      "key": "cityadvisor.detail.fleetOut",
+      "text": "Voertuigen: {0} in totaal, {1} op pad"
+    },
+    {
+      "key": "cityadvisor.detail.fleetOutOnly",
+      "text": "Voertuigen op pad: {0}"
+    },
+    {
+      "key": "cityadvisor.detail.areaFireNote",
+      "text": "City Advisor telt gebouwen en hun afstand. Een brandmod kan de reistijd van zijn wagens tellen, dus zijn kaart kan anders zijn."
+    },
+    {
+      "key": "cityadvisor.lotEvent.title",
+      "text": "Brand op dit perceel"
+    },
+    {
+      "key": "cityadvisor.lotEvent.burning",
+      "text": "Dit gebouw staat in brand."
+    },
+    {
+      "key": "cityadvisor.lotEvent.damaged",
+      "text": "Beschadigd door brand. Herstel klaar over ongeveer {0} maanden."
+    },
+    {
+      "key": "cityadvisor.lotEvent.damaged.one",
+      "text": "Beschadigd door brand. Herstel klaar over ongeveer {0} maand."
+    },
+    {
+      "key": "cityadvisor.lotEvent.damaged.zero",
+      "text": "Beschadigd door brand. Het herstel is bezig."
+    },
+    {
+      "key": "cityadvisor.lotEvent.held",
+      "text": "Leeg door een brand. Bouwen kan weer over ongeveer {0} maanden."
+    },
+    {
+      "key": "cityadvisor.lotEvent.held.one",
+      "text": "Leeg door een brand. Bouwen kan weer over ongeveer {0} maand."
+    },
+    {
+      "key": "cityadvisor.lotEvent.held.zero",
+      "text": "Leeg door een brand. Bouwen kan binnenkort weer."
+    },
+    {
+      "key": "cityadvisor.lotEvent.heldFix",
+      "text": "Wacht. Verander de zone niet: het perceel komt vanzelf vrij."
+    },
+    {
+      "key": "cityadvisor.lotEvent.landValue",
+      "text": "Grondwaarde verloren door branden: {0} punten."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v180.trucks.title",
+      "text": "Brandweerwagens"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v180.trucks.body",
+      "text": "Met Fire Department volg je elke wagen en zijn route."
     }
   ]
 }

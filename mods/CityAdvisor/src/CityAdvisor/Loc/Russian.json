@@ -5299,6 +5299,94 @@
     {
       "key": "cityadvisor.whatsnew.v171.fire.body",
       "text": "С Fire Department пожарные части показаны отдельно от полиции."
+    },
+    {
+      "key": "cityadvisor.fleet.fire",
+      "text": "Пожарная машина"
+    },
+    {
+      "key": "cityadvisor.fleet.group.fire",
+      "text": "Пожарные машины"
+    },
+    {
+      "key": "cityadvisor.fleet.onScene",
+      "text": "на пожаре"
+    },
+    {
+      "key": "cityadvisor.fleet.returning",
+      "text": "возвращается в часть"
+    },
+    {
+      "key": "cityadvisor.card.chipOnScene",
+      "text": "На пожаре"
+    },
+    {
+      "key": "cityadvisor.card.toFire",
+      "text": "Едет на пожар"
+    },
+    {
+      "key": "cityadvisor.fleet.endReturned",
+      "text": "Вернулась в часть: слежение остановлено"
+    },
+    {
+      "key": "cityadvisor.detail.fleetOut",
+      "text": "Транспорт: всего {0}, на выезде {1}"
+    },
+    {
+      "key": "cityadvisor.detail.fleetOutOnly",
+      "text": "Транспорт на выезде: {0}"
+    },
+    {
+      "key": "cityadvisor.detail.areaFireNote",
+      "text": "City Advisor считает здания и расстояние до них. Мод пожаров может считать время в пути своих машин, поэтому его карта может отличаться."
+    },
+    {
+      "key": "cityadvisor.lotEvent.title",
+      "text": "Пожар на этом участке"
+    },
+    {
+      "key": "cityadvisor.lotEvent.burning",
+      "text": "Это здание горит."
+    },
+    {
+      "key": "cityadvisor.lotEvent.damaged",
+      "text": "Повреждено пожаром. Ремонт закончится примерно через {0} мес."
+    },
+    {
+      "key": "cityadvisor.lotEvent.damaged.one",
+      "text": "Повреждено пожаром. Ремонт закончится примерно через {0} мес."
+    },
+    {
+      "key": "cityadvisor.lotEvent.damaged.zero",
+      "text": "Повреждено пожаром. Идёт ремонт."
+    },
+    {
+      "key": "cityadvisor.lotEvent.held",
+      "text": "Пусто из-за пожара. Строить можно примерно через {0} мес."
+    },
+    {
+      "key": "cityadvisor.lotEvent.held.one",
+      "text": "Пусто из-за пожара. Строить можно примерно через {0} мес."
+    },
+    {
+      "key": "cityadvisor.lotEvent.held.zero",
+      "text": "Пусто из-за пожара. Скоро можно будет строить."
+    },
+    {
+      "key": "cityadvisor.lotEvent.heldFix",
+      "text": "Подождите. Не меняйте зону: участок освободится сам."
+    },
+    {
+      "key": "cityadvisor.lotEvent.landValue",
+      "text": "Потеря стоимости земли из-за пожаров: {0} п."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v180.trucks.title",
+      "text": "Пожарные машины"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v180.trucks.body",
+      "text": "С Fire Department следите за каждой машиной и её маршрутом."
     }
   ]
 }

@@ -354,6 +354,19 @@ namespace CityAdvisor.src.UI
                 y += BlockGap;
                 y += Wrapped("<b>" + list.Title + "</b>", Pad, y, Inner, 33, Palette.Ink) + BlockGap;
             }
+            // 1.8.0: what happened on the lot (a fire of another mod) first, with a warning mark.
+            if (list.Event != null)
+            {
+                foreach (string ev in list.Event)
+                {
+                    _ = ServicePanel.Box(root, Pad + 4f, y + 10f, 20f, 20f, Palette.ChipOf(Severity.Warning), null, UiSprites.Disc);
+                    y += Wrapped(ev, Pad + 40f, y, Inner - 40f, 28, Palette.Ink) + 6f;
+                }
+                if (list.Lines.Count > 0)
+                {
+                    y += BlockGap;
+                }
+            }
             foreach (LotListLine line in list.Lines)
             {
                 Color mark = line.Unknown ? Palette.InkMuted : Palette.ChipOf(line.Met ? Severity.Ok : Severity.Warning);
@@ -387,7 +400,8 @@ namespace CityAdvisor.src.UI
                 return string.Empty;
             }
             return list.Title + "\n" + string.Join("\n", list.Lines.Select(l => (l.Met ? "1" : "0") + (l.Gray ? "g" : "") + (l.Unknown ? "u" : "") + l.Text))
-                + "\n" + list.Productivity + "\n" + list.Advice + "\n" + list.Note;
+                + "\n" + list.Productivity + "\n" + list.Advice + "\n" + list.Note
+                + "\n" + (list.Event == null ? string.Empty : string.Join("\n", list.Event));
         }
 
         /// <summary>A filled chip with its word. Returns its width (at most <paramref name="max"/>).</summary>

@@ -5299,6 +5299,94 @@
     {
       "key": "cityadvisor.whatsnew.v171.fire.body",
       "text": "Fire Departmentがあると消防署を警察と分けて表示します。"
+    },
+    {
+      "key": "cityadvisor.fleet.fire",
+      "text": "消防車"
+    },
+    {
+      "key": "cityadvisor.fleet.group.fire",
+      "text": "消防車"
+    },
+    {
+      "key": "cityadvisor.fleet.onScene",
+      "text": "火災現場"
+    },
+    {
+      "key": "cityadvisor.fleet.returning",
+      "text": "消防署へ戻り中"
+    },
+    {
+      "key": "cityadvisor.card.chipOnScene",
+      "text": "火災現場"
+    },
+    {
+      "key": "cityadvisor.card.toFire",
+      "text": "火災現場へ向かっています"
+    },
+    {
+      "key": "cityadvisor.fleet.endReturned",
+      "text": "消防署に戻りました：追従を停止しました"
+    },
+    {
+      "key": "cityadvisor.detail.fleetOut",
+      "text": "車両: 合計{0}、出動中{1}"
+    },
+    {
+      "key": "cityadvisor.detail.fleetOutOnly",
+      "text": "出動中の車両: {0}"
+    },
+    {
+      "key": "cityadvisor.detail.areaFireNote",
+      "text": "City Advisorは建物の数と距離を数えます。火災のMODは消防車の移動時間を数えることがあるため、そのマップは異なる場合があります。"
+    },
+    {
+      "key": "cityadvisor.lotEvent.title",
+      "text": "この区画の火災"
+    },
+    {
+      "key": "cityadvisor.lotEvent.burning",
+      "text": "この建物は燃えています。"
+    },
+    {
+      "key": "cityadvisor.lotEvent.damaged",
+      "text": "火災で損傷しました。修理は約{0}か月で終わります。"
+    },
+    {
+      "key": "cityadvisor.lotEvent.damaged.one",
+      "text": "火災で損傷しました。修理は約{0}か月で終わります。"
+    },
+    {
+      "key": "cityadvisor.lotEvent.damaged.zero",
+      "text": "火災で損傷しました。修理中です。"
+    },
+    {
+      "key": "cityadvisor.lotEvent.held",
+      "text": "火災のため空き地です。約{0}か月後に建設できます。"
+    },
+    {
+      "key": "cityadvisor.lotEvent.held.one",
+      "text": "火災のため空き地です。約{0}か月後に建設できます。"
+    },
+    {
+      "key": "cityadvisor.lotEvent.held.zero",
+      "text": "火災のため空き地です。まもなく建設できます。"
+    },
+    {
+      "key": "cityadvisor.lotEvent.heldFix",
+      "text": "お待ちください。ゾーンは変えないでください。区画は自動的に空きます。"
+    },
+    {
+      "key": "cityadvisor.lotEvent.landValue",
+      "text": "火災で失われた地価: {0}ポイント。"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v180.trucks.title",
+      "text": "消防車"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v180.trucks.body",
+      "text": "Fire Departmentがあると、各消防車とルートを追えます。"
     }
   ]
 }

@@ -5299,6 +5299,94 @@
     {
       "key": "cityadvisor.whatsnew.v171.fire.body",
       "text": "有 Fire Department 时，消防站与警察分开显示。"
+    },
+    {
+      "key": "cityadvisor.fleet.fire",
+      "text": "消防车"
+    },
+    {
+      "key": "cityadvisor.fleet.group.fire",
+      "text": "消防车"
+    },
+    {
+      "key": "cityadvisor.fleet.onScene",
+      "text": "在火灾现场"
+    },
+    {
+      "key": "cityadvisor.fleet.returning",
+      "text": "正在返回消防站"
+    },
+    {
+      "key": "cityadvisor.card.chipOnScene",
+      "text": "在火灾现场"
+    },
+    {
+      "key": "cityadvisor.card.toFire",
+      "text": "正前往火灾现场"
+    },
+    {
+      "key": "cityadvisor.fleet.endReturned",
+      "text": "已返回消防站：跟随已停止"
+    },
+    {
+      "key": "cityadvisor.detail.fleetOut",
+      "text": "车辆：共 {0}，外出 {1}"
+    },
+    {
+      "key": "cityadvisor.detail.fleetOutOnly",
+      "text": "外出车辆：{0}"
+    },
+    {
+      "key": "cityadvisor.detail.areaFireNote",
+      "text": "City Advisor 统计建筑及其距离。火灾模组可能统计消防车的行驶时间，因此它的地图可能不同。"
+    },
+    {
+      "key": "cityadvisor.lotEvent.title",
+      "text": "此地块的火灾"
+    },
+    {
+      "key": "cityadvisor.lotEvent.burning",
+      "text": "这栋建筑正在燃烧。"
+    },
+    {
+      "key": "cityadvisor.lotEvent.damaged",
+      "text": "因火灾受损。约 {0} 个月后修复完成。"
+    },
+    {
+      "key": "cityadvisor.lotEvent.damaged.one",
+      "text": "因火灾受损。约 {0} 个月后修复完成。"
+    },
+    {
+      "key": "cityadvisor.lotEvent.damaged.zero",
+      "text": "因火灾受损。正在修复。"
+    },
+    {
+      "key": "cityadvisor.lotEvent.held",
+      "text": "因火灾空置。约 {0} 个月后可以建造。"
+    },
+    {
+      "key": "cityadvisor.lotEvent.held.one",
+      "text": "因火灾空置。约 {0} 个月后可以建造。"
+    },
+    {
+      "key": "cityadvisor.lotEvent.held.zero",
+      "text": "因火灾空置。很快可以建造。"
+    },
+    {
+      "key": "cityadvisor.lotEvent.heldFix",
+      "text": "请等待。不要更改分区：地块会自动释放。"
+    },
+    {
+      "key": "cityadvisor.lotEvent.landValue",
+      "text": "因火灾损失的地价：{0} 点。"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v180.trucks.title",
+      "text": "消防车"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v180.trucks.body",
+      "text": "有 Fire Department 时，可跟随每辆消防车及其路线。"
     }
   ]
 }

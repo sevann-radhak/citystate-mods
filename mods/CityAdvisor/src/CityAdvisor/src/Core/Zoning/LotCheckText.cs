@@ -21,6 +21,7 @@ namespace CityAdvisor.src.Core.Zoning
         public string Advice;       // Null: the first line not met has no action of its own (the brake of the card)
         public string Note;         // Null: no note
         public string Productivity; // 1.7.0 C3: a built business: the productivity block under the list. Null: none
+        public IReadOnlyList<string> Event; // 1.8.0: what happened on the lot (another mod's fire). Null: none
     }
 
     /// <summary>Turns a <see cref="LotCheckResult"/> into the lines and the action of the card (design 4.2, 4.4, 4.9.4, 4.9.5). Pure.</summary>

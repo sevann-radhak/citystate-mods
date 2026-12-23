@@ -15,6 +15,8 @@ namespace CityAdvisor.src.Core.Fleet
         Stopped,
         AtStop,
         Parked,
+        // 1.8.0: a fire truck at the fire
+        OnScene,
     }
 
     /// <summary>What the card is given. Only game data; a missing value is null and its row is left out.</summary>
@@ -85,6 +87,7 @@ namespace CityAdvisor.src.Core.Fleet
                 case VehicleState.Moving: return ChipKind.OnRoad;
                 case VehicleState.Waiting: return ChipKind.Stopped;
                 case VehicleState.AtStop: return ChipKind.AtStop;
+                case VehicleState.OnScene: return ChipKind.OnScene;
                 default: return ChipKind.Parked;
             }
         }
@@ -103,7 +106,8 @@ namespace CityAdvisor.src.Core.Fleet
                 ChipKind = ChipOf(v.State),
                 HasDestination = input.DestinationMeters.HasValue,
             };
-            model.ShowsRouteButtons = model.HasDestination && !(v.Kind == FleetKind.Bus && input.LineNumber > 0);
+            model.ShowsRouteButtons = model.HasDestination && !(v.Kind == FleetKind.Bus && input.LineNumber > 0)
+                && v.State != VehicleState.OnScene;
             model.Chip = text.Get(ChipKey(model.ChipKind));
 
             if (v.Kind == FleetKind.Bus)
@@ -113,6 +117,13 @@ namespace CityAdvisor.src.Core.Fleet
             else if (!string.IsNullOrEmpty(input.OwnerName))
             {
                 model.rows.Add(new CardRow(text.Get(TextKeys.CardOwner), input.OwnerName));
+            }
+
+            // 1.8.0: a fire truck on the road says where it goes, or that it is going back.
+            if (v.Kind == FleetKind.Fire && v.OnRoad && v.State != VehicleState.OnScene)
+            {
+                model.rows.Add(new CardRow(text.Get(TextKeys.CardStatus),
+                    text.Get(v.Outside?.Returning == true ? TextKeys.FleetReturning : TextKeys.CardToFire)));
             }
 
             if (v.Kind == FleetKind.Garbage && v.OnRoad)
@@ -188,6 +199,7 @@ namespace CityAdvisor.src.Core.Fleet
                 case ChipKind.OnRoad: return TextKeys.ChipOnRoad;
                 case ChipKind.Stopped: return TextKeys.ChipStopped;
                 case ChipKind.AtStop: return TextKeys.ChipAtStop;
+                case ChipKind.OnScene: return TextKeys.ChipOnScene;
                 default: return TextKeys.ChipParked;
             }
         }

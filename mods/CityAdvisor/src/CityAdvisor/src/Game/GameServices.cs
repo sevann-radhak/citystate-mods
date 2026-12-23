@@ -113,6 +113,37 @@ namespace CityAdvisor.src.Game
             GoTo(building.X, building.Y, building.Z, panel);
         }
 
+        /// <summary>1.8.0: the ground under the middle of the screen (the camera's target). Null when there is no ground.</summary>
+        public static Vector3? GroundAtCentre(float fallbackY)
+        {
+            Camera cam = Metropolis_Camera.cam;
+            if (cam == null)
+            {
+                return null;
+            }
+
+            Ray ray = cam.ScreenPointToRay(new Vector3(Screen.width / 2f, Screen.height / 2f));
+            if (Physics.Raycast(ray, out RaycastHit hit, 100000f))
+            {
+                return hit.point;
+            }
+
+            Plane ground = new(Vector3.up, new Vector3(0f, fallbackY, 0f));
+            return ground.Raycast(ray, out float distance) ? ray.GetPoint(distance) : (Vector3?)null;
+        }
+
+        /// <summary>1.8.0: true when the pointer is over a game or other-mod button, not over City Advisor's own UI (own(point)).</summary>
+        public static bool OverForeignButton(Vector2 mouse, Func<Vector2, bool> own)
+        {
+            UnityEngine.EventSystems.EventSystem events = UnityEngine.EventSystems.EventSystem.current;
+            if (events == null || !events.IsPointerOverGameObject())
+            {
+                return false;
+            }
+
+            return own == null || !own(mouse);
+        }
+
         /// <summary>Moves the game camera to a point (e.g. a home), in the free map area beside the panel.</summary>
         public static void GoTo(float x, float y, float z, Rect? panel)
         {

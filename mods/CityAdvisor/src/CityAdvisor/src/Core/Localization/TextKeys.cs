@@ -181,6 +181,26 @@ namespace CityAdvisor.src.Core.Localization
         public const string FleetEndParked = Prefix + "fleet.endParked";
         public const string FleetEndGone = Prefix + "fleet.endGone";
 
+        // 1.8.0: fire trucks of another mod, burned lots, what's new
+        public const string FleetFire = Prefix + "fleet.fire";
+        public const string FleetGroupFire = Prefix + "fleet.group.fire";
+        public const string FleetOnScene = Prefix + "fleet.onScene";
+        public const string FleetReturning = Prefix + "fleet.returning";
+        public const string FleetEndReturned = Prefix + "fleet.endReturned";
+        public const string ChipOnScene = Prefix + "card.chipOnScene";
+        public const string CardToFire = Prefix + "card.toFire";
+        public const string DetailFleetOut = Prefix + "detail.fleetOut";
+        public const string DetailFleetOutOnly = Prefix + "detail.fleetOutOnly";
+        public const string DetailAreaFireNote = Prefix + "detail.areaFireNote";
+        public const string LotEventTitle = Prefix + "lotEvent.title";
+        public const string LotEventBurning = Prefix + "lotEvent.burning";
+        public const string LotEventDamaged = Prefix + "lotEvent.damaged";
+        public const string LotEventHeld = Prefix + "lotEvent.held";
+        public const string LotEventHeldFix = Prefix + "lotEvent.heldFix";
+        public const string LotEventLandValue = Prefix + "lotEvent.landValue";
+        public const string WhatsNewV180TrucksTitle = Prefix + "whatsnew.v180.trucks.title";
+        public const string WhatsNewV180TrucksBody = Prefix + "whatsnew.v180.trucks.body";
+
         // Vehicle card (SPEC v8.5, 1c): state chips, row labels and values, buttons
         public const string ChipOnRoad = Prefix + "card.chipOnRoad";
         public const string ChipStopped = Prefix + "card.chipStopped";

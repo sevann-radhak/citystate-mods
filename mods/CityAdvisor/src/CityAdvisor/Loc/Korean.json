@@ -5299,6 +5299,94 @@
     {
       "key": "cityadvisor.whatsnew.v171.fire.body",
       "text": "Fire Department가 있으면 소방서를 경찰과 따로 보여 줍니다."
+    },
+    {
+      "key": "cityadvisor.fleet.fire",
+      "text": "소방차"
+    },
+    {
+      "key": "cityadvisor.fleet.group.fire",
+      "text": "소방차"
+    },
+    {
+      "key": "cityadvisor.fleet.onScene",
+      "text": "화재 현장"
+    },
+    {
+      "key": "cityadvisor.fleet.returning",
+      "text": "소방서로 복귀 중"
+    },
+    {
+      "key": "cityadvisor.card.chipOnScene",
+      "text": "화재 현장"
+    },
+    {
+      "key": "cityadvisor.card.toFire",
+      "text": "화재 현장으로 가는 중"
+    },
+    {
+      "key": "cityadvisor.fleet.endReturned",
+      "text": "소방서로 복귀함: 따라가기 중지됨"
+    },
+    {
+      "key": "cityadvisor.detail.fleetOut",
+      "text": "차량: 총 {0}, 출동 {1}"
+    },
+    {
+      "key": "cityadvisor.detail.fleetOutOnly",
+      "text": "출동 차량: {0}"
+    },
+    {
+      "key": "cityadvisor.detail.areaFireNote",
+      "text": "City Advisor는 건물 수와 거리를 셉니다. 화재 모드는 소방차의 이동 시간을 셀 수 있으므로 그 지도는 다를 수 있습니다."
+    },
+    {
+      "key": "cityadvisor.lotEvent.title",
+      "text": "이 필지의 화재"
+    },
+    {
+      "key": "cityadvisor.lotEvent.burning",
+      "text": "이 건물에 불이 났습니다."
+    },
+    {
+      "key": "cityadvisor.lotEvent.damaged",
+      "text": "화재로 손상되었습니다. 약 {0}개월 후 수리가 끝납니다."
+    },
+    {
+      "key": "cityadvisor.lotEvent.damaged.one",
+      "text": "화재로 손상되었습니다. 약 {0}개월 후 수리가 끝납니다."
+    },
+    {
+      "key": "cityadvisor.lotEvent.damaged.zero",
+      "text": "화재로 손상되었습니다. 수리 중입니다."
+    },
+    {
+      "key": "cityadvisor.lotEvent.held",
+      "text": "화재로 비어 있습니다. 약 {0}개월 후 건설할 수 있습니다."
+    },
+    {
+      "key": "cityadvisor.lotEvent.held.one",
+      "text": "화재로 비어 있습니다. 약 {0}개월 후 건설할 수 있습니다."
+    },
+    {
+      "key": "cityadvisor.lotEvent.held.zero",
+      "text": "화재로 비어 있습니다. 곧 건설할 수 있습니다."
+    },
+    {
+      "key": "cityadvisor.lotEvent.heldFix",
+      "text": "기다리세요. 구역을 바꾸지 마세요. 필지는 저절로 풀립니다."
+    },
+    {
+      "key": "cityadvisor.lotEvent.landValue",
+      "text": "화재로 잃은 토지 가치: {0}포인트."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v180.trucks.title",
+      "text": "소방차"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v180.trucks.body",
+      "text": "Fire Department가 있으면 각 소방차와 경로를 따라갈 수 있습니다."
     }
   ]
 }

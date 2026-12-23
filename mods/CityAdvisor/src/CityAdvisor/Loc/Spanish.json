@@ -5295,6 +5295,94 @@
     {
       "key": "cityadvisor.whatsnew.v171.fire.body",
       "text": "Con Fire Department, los bomberos se ven aparte de la policía."
+    },
+    {
+      "key": "cityadvisor.fleet.fire",
+      "text": "Camión de bomberos"
+    },
+    {
+      "key": "cityadvisor.fleet.group.fire",
+      "text": "Camiones de bomberos"
+    },
+    {
+      "key": "cityadvisor.fleet.onScene",
+      "text": "en el incendio"
+    },
+    {
+      "key": "cityadvisor.fleet.returning",
+      "text": "volviendo a la estación"
+    },
+    {
+      "key": "cityadvisor.card.chipOnScene",
+      "text": "En el incendio"
+    },
+    {
+      "key": "cityadvisor.card.toFire",
+      "text": "En camino a un incendio"
+    },
+    {
+      "key": "cityadvisor.fleet.endReturned",
+      "text": "De vuelta en la estación: seguimiento detenido"
+    },
+    {
+      "key": "cityadvisor.detail.fleetOut",
+      "text": "Vehículos: {0} en total, {1} en la calle"
+    },
+    {
+      "key": "cityadvisor.detail.fleetOutOnly",
+      "text": "Vehículos en la calle: {0}"
+    },
+    {
+      "key": "cityadvisor.detail.areaFireNote",
+      "text": "City Advisor cuenta edificios y su distancia. Un mod de incendios puede contar el tiempo de viaje de sus camiones, así que su mapa puede ser distinto."
+    },
+    {
+      "key": "cityadvisor.lotEvent.title",
+      "text": "Incendio en esta parcela"
+    },
+    {
+      "key": "cityadvisor.lotEvent.burning",
+      "text": "Este edificio está en llamas."
+    },
+    {
+      "key": "cityadvisor.lotEvent.damaged",
+      "text": "Dañado por un incendio. La reparación termina en unos {0} meses."
+    },
+    {
+      "key": "cityadvisor.lotEvent.damaged.one",
+      "text": "Dañado por un incendio. La reparación termina en alrededor de {0} mes."
+    },
+    {
+      "key": "cityadvisor.lotEvent.damaged.zero",
+      "text": "Dañado por un incendio. La reparación está en curso."
+    },
+    {
+      "key": "cityadvisor.lotEvent.held",
+      "text": "Vacía por un incendio. Se podrá construir en unos {0} meses."
+    },
+    {
+      "key": "cityadvisor.lotEvent.held.one",
+      "text": "Vacía por un incendio. Se podrá construir en alrededor de {0} mes."
+    },
+    {
+      "key": "cityadvisor.lotEvent.held.zero",
+      "text": "Vacía por un incendio. Se podrá construir pronto."
+    },
+    {
+      "key": "cityadvisor.lotEvent.heldFix",
+      "text": "Espera. No cambies la zona: la parcela queda libre sola."
+    },
+    {
+      "key": "cityadvisor.lotEvent.landValue",
+      "text": "Valor del suelo perdido por incendios: {0} puntos."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v180.trucks.title",
+      "text": "Camiones de bomberos"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v180.trucks.body",
+      "text": "Con Fire Department, sigue cada camión y su ruta."
     }
   ]
 }

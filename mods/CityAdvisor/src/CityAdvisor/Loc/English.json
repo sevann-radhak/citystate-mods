@@ -5295,6 +5295,94 @@
     {
       "key": "cityadvisor.whatsnew.v171.fire.body",
       "text": "With Fire Department, fire stations show apart from police."
+    },
+    {
+      "key": "cityadvisor.fleet.fire",
+      "text": "Fire truck"
+    },
+    {
+      "key": "cityadvisor.fleet.group.fire",
+      "text": "Fire trucks"
+    },
+    {
+      "key": "cityadvisor.fleet.onScene",
+      "text": "at the fire"
+    },
+    {
+      "key": "cityadvisor.fleet.returning",
+      "text": "returning to the station"
+    },
+    {
+      "key": "cityadvisor.card.chipOnScene",
+      "text": "At the fire"
+    },
+    {
+      "key": "cityadvisor.card.toFire",
+      "text": "Going to a fire"
+    },
+    {
+      "key": "cityadvisor.fleet.endReturned",
+      "text": "Back at the station: follow stopped"
+    },
+    {
+      "key": "cityadvisor.detail.fleetOut",
+      "text": "Vehicles: {0} in total, {1} out"
+    },
+    {
+      "key": "cityadvisor.detail.fleetOutOnly",
+      "text": "Vehicles out: {0}"
+    },
+    {
+      "key": "cityadvisor.detail.areaFireNote",
+      "text": "City Advisor counts buildings and their distance. A fire mod can count the travel time of its trucks, so its map can be different."
+    },
+    {
+      "key": "cityadvisor.lotEvent.title",
+      "text": "Fire on this lot"
+    },
+    {
+      "key": "cityadvisor.lotEvent.burning",
+      "text": "This building is on fire."
+    },
+    {
+      "key": "cityadvisor.lotEvent.damaged",
+      "text": "Damaged by fire. Repairs end in about {0} months."
+    },
+    {
+      "key": "cityadvisor.lotEvent.damaged.one",
+      "text": "Damaged by fire. Repairs end in about {0} month."
+    },
+    {
+      "key": "cityadvisor.lotEvent.damaged.zero",
+      "text": "Damaged by fire. Repairs are in progress."
+    },
+    {
+      "key": "cityadvisor.lotEvent.held",
+      "text": "Empty because of a fire. New buildings are possible in about {0} months."
+    },
+    {
+      "key": "cityadvisor.lotEvent.held.one",
+      "text": "Empty because of a fire. New buildings are possible in about {0} month."
+    },
+    {
+      "key": "cityadvisor.lotEvent.held.zero",
+      "text": "Empty because of a fire. New buildings are possible soon."
+    },
+    {
+      "key": "cityadvisor.lotEvent.heldFix",
+      "text": "Wait. Do not change the zone: the lot becomes free by itself."
+    },
+    {
+      "key": "cityadvisor.lotEvent.landValue",
+      "text": "Land value lost because of fires: {0} points."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v180.trucks.title",
+      "text": "Fire trucks"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v180.trucks.body",
+      "text": "With Fire Department, follow each truck and its route."
     }
   ]
 }

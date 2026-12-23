@@ -102,6 +102,12 @@ namespace CityAdvisor.src.UI
             Build(model, icon, lineColour, note, followText, canFollow, following, destinationText, routeText, routeShown);
         }
 
+        /// <summary>1.8.0: true when the screen point (pixels) is on the card. A click there is City Advisor's own.</summary>
+        public bool ContainsScreenPoint(Vector2 point)
+        {
+            return root != null && root.gameObject.activeInHierarchy && RectTransformUtility.RectangleContainsScreenPoint(root, point, null);
+        }
+
         public void Hide()
         {
             hasWorld = false;
@@ -299,6 +305,7 @@ namespace CityAdvisor.src.UI
                 case ChipKind.OnRoad: return Palette.ChipOk;
                 case ChipKind.Stopped: return Palette.ChipWarning;
                 case ChipKind.AtStop: return Palette.InkBlue;
+                case ChipKind.OnScene: return Palette.FireRed;   // 1.8.0
                 default: return Palette.Track;
             }
         }

@@ -5299,6 +5299,94 @@
     {
       "key": "cityadvisor.whatsnew.v171.fire.body",
       "text": "Fire Department ile itfaiyeler polisten ayrı gösterilir."
+    },
+    {
+      "key": "cityadvisor.fleet.fire",
+      "text": "İtfaiye aracı"
+    },
+    {
+      "key": "cityadvisor.fleet.group.fire",
+      "text": "İtfaiye araçları"
+    },
+    {
+      "key": "cityadvisor.fleet.onScene",
+      "text": "yangın yerinde"
+    },
+    {
+      "key": "cityadvisor.fleet.returning",
+      "text": "istasyona dönüyor"
+    },
+    {
+      "key": "cityadvisor.card.chipOnScene",
+      "text": "Yangın yerinde"
+    },
+    {
+      "key": "cityadvisor.card.toFire",
+      "text": "Yangına gidiyor"
+    },
+    {
+      "key": "cityadvisor.fleet.endReturned",
+      "text": "İstasyona döndü: takip durdu"
+    },
+    {
+      "key": "cityadvisor.detail.fleetOut",
+      "text": "Araçlar: toplam {0}, dışarıda {1}"
+    },
+    {
+      "key": "cityadvisor.detail.fleetOutOnly",
+      "text": "Dışarıdaki araçlar: {0}"
+    },
+    {
+      "key": "cityadvisor.detail.areaFireNote",
+      "text": "City Advisor binaları ve uzaklıklarını sayar. Bir yangın modu araçlarının yol süresini sayabilir, bu yüzden haritası farklı olabilir."
+    },
+    {
+      "key": "cityadvisor.lotEvent.title",
+      "text": "Bu parselde yangın"
+    },
+    {
+      "key": "cityadvisor.lotEvent.burning",
+      "text": "Bu bina yanıyor."
+    },
+    {
+      "key": "cityadvisor.lotEvent.damaged",
+      "text": "Yangında hasar gördü. Onarım yaklaşık {0} ayda biter."
+    },
+    {
+      "key": "cityadvisor.lotEvent.damaged.one",
+      "text": "Yangında hasar gördü. Onarım yaklaşık {0} ayda biter."
+    },
+    {
+      "key": "cityadvisor.lotEvent.damaged.zero",
+      "text": "Yangında hasar gördü. Onarım sürüyor."
+    },
+    {
+      "key": "cityadvisor.lotEvent.held",
+      "text": "Yangın nedeniyle boş. Yaklaşık {0} ay sonra inşaat yapılabilir."
+    },
+    {
+      "key": "cityadvisor.lotEvent.held.one",
+      "text": "Yangın nedeniyle boş. Yaklaşık {0} ay sonra inşaat yapılabilir."
+    },
+    {
+      "key": "cityadvisor.lotEvent.held.zero",
+      "text": "Yangın nedeniyle boş. Yakında inşaat yapılabilir."
+    },
+    {
+      "key": "cityadvisor.lotEvent.heldFix",
+      "text": "Bekle. Bölgeyi değiştirme: parsel kendiliğinden boşalır."
+    },
+    {
+      "key": "cityadvisor.lotEvent.landValue",
+      "text": "Yangınlar nedeniyle kaybedilen arazi değeri: {0} puan."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v180.trucks.title",
+      "text": "İtfaiye araçları"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v180.trucks.body",
+      "text": "Fire Department ile her aracı ve rotasını takip et."
     }
   ]
 }

@@ -5299,6 +5299,94 @@
     {
       "key": "cityadvisor.whatsnew.v171.fire.body",
       "text": "Avec Fire Department, les casernes sont à part de la police."
+    },
+    {
+      "key": "cityadvisor.fleet.fire",
+      "text": "Camion de pompiers"
+    },
+    {
+      "key": "cityadvisor.fleet.group.fire",
+      "text": "Camions de pompiers"
+    },
+    {
+      "key": "cityadvisor.fleet.onScene",
+      "text": "sur l’incendie"
+    },
+    {
+      "key": "cityadvisor.fleet.returning",
+      "text": "retour à la caserne"
+    },
+    {
+      "key": "cityadvisor.card.chipOnScene",
+      "text": "Sur l’incendie"
+    },
+    {
+      "key": "cityadvisor.card.toFire",
+      "text": "En route vers un incendie"
+    },
+    {
+      "key": "cityadvisor.fleet.endReturned",
+      "text": "De retour à la caserne : suivi arrêté"
+    },
+    {
+      "key": "cityadvisor.detail.fleetOut",
+      "text": "Véhicules : {0} au total, {1} sortis"
+    },
+    {
+      "key": "cityadvisor.detail.fleetOutOnly",
+      "text": "Véhicules sortis : {0}"
+    },
+    {
+      "key": "cityadvisor.detail.areaFireNote",
+      "text": "City Advisor compte les bâtiments et leur distance. Un mod d’incendies peut compter le temps de trajet de ses camions : sa carte peut donc être différente."
+    },
+    {
+      "key": "cityadvisor.lotEvent.title",
+      "text": "Incendie sur cette parcelle"
+    },
+    {
+      "key": "cityadvisor.lotEvent.burning",
+      "text": "Ce bâtiment est en feu."
+    },
+    {
+      "key": "cityadvisor.lotEvent.damaged",
+      "text": "Endommagé par un incendie. Fin des réparations dans environ {0} mois."
+    },
+    {
+      "key": "cityadvisor.lotEvent.damaged.one",
+      "text": "Endommagé par un incendie. Fin des réparations dans environ {0} mois."
+    },
+    {
+      "key": "cityadvisor.lotEvent.damaged.zero",
+      "text": "Endommagé par un incendie. Réparations en cours."
+    },
+    {
+      "key": "cityadvisor.lotEvent.held",
+      "text": "Vide à cause d’un incendie. Construction possible dans environ {0} mois."
+    },
+    {
+      "key": "cityadvisor.lotEvent.held.one",
+      "text": "Vide à cause d’un incendie. Construction possible dans environ {0} mois."
+    },
+    {
+      "key": "cityadvisor.lotEvent.held.zero",
+      "text": "Vide à cause d’un incendie. Construction bientôt possible."
+    },
+    {
+      "key": "cityadvisor.lotEvent.heldFix",
+      "text": "Attendez. Ne changez pas la zone : la parcelle se libère toute seule."
+    },
+    {
+      "key": "cityadvisor.lotEvent.landValue",
+      "text": "Valeur du terrain perdue à cause des incendies : {0} points."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v180.trucks.title",
+      "text": "Camions de pompiers"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v180.trucks.body",
+      "text": "Avec Fire Department, suivez chaque camion et son trajet."
     }
   ]
 }

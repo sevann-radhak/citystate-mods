@@ -2009,6 +2009,7 @@ namespace CityAdvisor.src.UI
                 case ChipKind.OnRoad: return Palette.ChipOk;
                 case ChipKind.Stopped: return Palette.ChipWarning;
                 case ChipKind.AtStop: return Palette.InkBlue;
+                case ChipKind.OnScene: return Palette.FireRed;   // 1.8.0
                 default: return Palette.Track;
             }
         }
@@ -2248,6 +2249,12 @@ namespace CityAdvisor.src.UI
                     float w = Mathf.Min(usersLabel.preferredWidth, 250f);
                     Help(box, "overfull", TextKeys.HelpOverFull, 30f + w + 10f, 70f, 30f, w + 10f + HelpSize);
                 }
+                else if (fire)
+                {
+                    // 1.8.0: a fire station's area is the other mod's travel-time area: the (?) says why the maps can differ.
+                    float w = Mathf.Min(usersLabel.preferredWidth, 250f);
+                    Help(box, "fireArea", TextKeys.DetailAreaFireNote, 30f + w + 10f, 70f, 30f, w + 10f + HelpSize);
+                }
                 string workers = s.Jobs > 0f
                     ? host.Text.Get(TextKeys.ValueWorkers, Rounding.Whole(s.Workers), Rounding.Whole(s.Jobs))
                     : "—";
@@ -2292,7 +2299,12 @@ namespace CityAdvisor.src.UI
                     // Information only: the game adds a distance cost beyond 400 m, but the lot keeps its service.
                     Image hover = Box(box, 30f, 146f, Width - 60f, 66f, Color.clear);
                     hover.raycastTarget = true;
-                    SGModUIResources.SetTooltip(hover, host.Text.Get(TextKeys.DetailBeyondTooltip));
+                    string tip = host.Text.Get(TextKeys.DetailBeyondTooltip);
+                    if (fire)
+                    {
+                        tip += "\n" + host.Text.Get(TextKeys.DetailAreaFireNote);   // 1.8.0
+                    }
+                    SGModUIResources.SetTooltip(hover, tip);
                 }
             }
 

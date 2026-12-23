@@ -47,10 +47,22 @@ namespace CityAdvisor.src.Core.Fleet
                 }
                 else
                 {
+                    // 1.8.0: another mod's truck: "returning" on the way back, nothing at the fire.
                     float? meters = destinationMetersOf?.Invoke(v);
-                    info = meters.HasValue
+                    if (v.State == VehicleState.OnScene)
+                    {
+                        info = string.Empty;
+                    }
+                    else if (v.Outside?.Returning == true)
+                    {
+                        info = text.Get(TextKeys.FleetReturning);
+                    }
+                    else
+                    {
+                        info = meters.HasValue
                         ? text.Get(TextKeys.FleetListDestination, 10 * (int)Math.Round(Math.Max(0f, meters.Value) / 10f))
                         : string.Empty;
+                    }
                 }
 
                 int kmh = FleetTexts.Kmh(v.Speed);
@@ -90,6 +102,7 @@ namespace CityAdvisor.src.Core.Fleet
                 case ChipKind.OnRoad: return TextKeys.ChipOnRoad;
                 case ChipKind.Stopped: return TextKeys.ChipStopped;
                 case ChipKind.AtStop: return TextKeys.ChipAtStop;
+                case ChipKind.OnScene: return TextKeys.ChipOnScene;
                 default: return TextKeys.ChipParked;
             }
         }

@@ -5299,6 +5299,94 @@
     {
       "key": "cityadvisor.whatsnew.v171.fire.body",
       "text": "Mit Fire Department stehen Feuerwachen getrennt von der Polizei."
+    },
+    {
+      "key": "cityadvisor.fleet.fire",
+      "text": "Löschfahrzeug"
+    },
+    {
+      "key": "cityadvisor.fleet.group.fire",
+      "text": "Löschfahrzeuge"
+    },
+    {
+      "key": "cityadvisor.fleet.onScene",
+      "text": "am Brandort"
+    },
+    {
+      "key": "cityadvisor.fleet.returning",
+      "text": "auf dem Rückweg zur Wache"
+    },
+    {
+      "key": "cityadvisor.card.chipOnScene",
+      "text": "Am Brandort"
+    },
+    {
+      "key": "cityadvisor.card.toFire",
+      "text": "Auf dem Weg zu einem Brand"
+    },
+    {
+      "key": "cityadvisor.fleet.endReturned",
+      "text": "Zurück an der Wache: Folgen beendet"
+    },
+    {
+      "key": "cityadvisor.detail.fleetOut",
+      "text": "Fahrzeuge: {0} insgesamt, {1} im Einsatz"
+    },
+    {
+      "key": "cityadvisor.detail.fleetOutOnly",
+      "text": "Fahrzeuge im Einsatz: {0}"
+    },
+    {
+      "key": "cityadvisor.detail.areaFireNote",
+      "text": "City Advisor zählt Gebäude und ihre Entfernung. Ein Brand-Mod kann die Fahrzeit seiner Fahrzeuge zählen, daher kann seine Karte anders aussehen."
+    },
+    {
+      "key": "cityadvisor.lotEvent.title",
+      "text": "Brand auf diesem Grundstück"
+    },
+    {
+      "key": "cityadvisor.lotEvent.burning",
+      "text": "Dieses Gebäude brennt."
+    },
+    {
+      "key": "cityadvisor.lotEvent.damaged",
+      "text": "Durch Brand beschädigt. Reparatur endet in etwa {0} Monaten."
+    },
+    {
+      "key": "cityadvisor.lotEvent.damaged.one",
+      "text": "Durch Brand beschädigt. Reparatur endet in etwa {0} Monat."
+    },
+    {
+      "key": "cityadvisor.lotEvent.damaged.zero",
+      "text": "Durch Brand beschädigt. Die Reparatur läuft."
+    },
+    {
+      "key": "cityadvisor.lotEvent.held",
+      "text": "Leer wegen eines Brandes. Neubau möglich in etwa {0} Monaten."
+    },
+    {
+      "key": "cityadvisor.lotEvent.held.one",
+      "text": "Leer wegen eines Brandes. Neubau möglich in etwa {0} Monat."
+    },
+    {
+      "key": "cityadvisor.lotEvent.held.zero",
+      "text": "Leer wegen eines Brandes. Neubau bald möglich."
+    },
+    {
+      "key": "cityadvisor.lotEvent.heldFix",
+      "text": "Warte. Ändere die Zone nicht: Das Grundstück wird von selbst frei."
+    },
+    {
+      "key": "cityadvisor.lotEvent.landValue",
+      "text": "Durch Brände verlorener Bodenwert: {0} Punkte."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v180.trucks.title",
+      "text": "Löschfahrzeuge"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v180.trucks.body",
+      "text": "Mit Fire Department folgst du jedem Fahrzeug und seiner Route."
     }
   ]
 }
