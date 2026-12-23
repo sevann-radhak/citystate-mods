@@ -47,6 +47,12 @@ namespace FireDepartment.Game
         /// <summary>The road at the station gets free this many seconds before a truck leaves.</summary>
         internal const double StartSeconds = 4.0;
 
+        /// <summary>The same for a fire near the station: the whole short way gets free, and a queue needs time to drive off.</summary>
+        internal const double NearStartSeconds = 15.0;
+
+        /// <summary>A way to a fire up to this many metres is a short one.</summary>
+        internal const double NearMetres = 200.0;
+
         // A car that wants to come out of a lot sees a truck this far in time and metres.
         private const double SeenSeconds = 3.0;
         private const double SeenMetres = 3.0;

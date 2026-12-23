@@ -21,7 +21,7 @@ namespace FireDepartment.UI
 
         private static readonly string[] GuideTexts = { "fd_guide_1", "fd_guide_2", "fd_guide_3" };
         private static readonly string[] GuidePictures = { "guide1.jpg", "guide2.jpg", "guide3.jpg" };
-        private static readonly string[] NewPictures = { "new120.jpg" }; // optional: the window works without it
+        private static readonly string[] NewPictures = { "new130.jpg" }; // optional: the window works without it
 
         private const float PictureWidth = 1120f;
         private const float PictureHeight = 630f;

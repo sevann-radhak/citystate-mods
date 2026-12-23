@@ -197,12 +197,16 @@
       "text": "Novità"
     },
     {
-      "key": "fd_new_120",
-      "text": "Novità: interventi di emergenza! Le auto lasciano strada alle tue autopompe. Gli incendi possono essere piccoli, grandi o estremi, e quelli grandi richiedono più autopompe. Se nessuno arriva in tempo, il fuoco può propagarsi. La nuova difficoltà Dinamica si adatta alla tua città. Tutto si trova nelle opzioni della mod."
+      "key": "fd_new_130",
+      "text": "Novità: l'incendio che si vede! Le autopompe lanciano acqua. Se arrivano tardi, l'edificio è salvo ma danneggiato, e la riparazione dura mesi. Un'autopompa che rientra può occuparsi di un nuovo incendio vicino."
     },
     {
-      "key": "fd_new_120_first",
-      "text": "Novità: autopompe! Raggiungono l'incendio con luci e sirena, e le auto lasciano strada. Gli incendi grandi richiedono più autopompe. Se nessuno arriva in tempo, il fuoco può propagarsi. La nuova difficoltà Dinamica si adatta alla tua città. Tutto si trova nelle opzioni della mod."
+      "key": "fd_new_130_older",
+      "text": "Novità: le auto lasciano strada alle tue autopompe, che lanciano acqua. Gli incendi grandi richiedono più autopompe e possono propagarsi. Se arrivano tardi, l'edificio resta danneggiato. La difficoltà Dinamica si adatta alla tua città: vedi le opzioni della mod."
+    },
+    {
+      "key": "fd_new_130_first",
+      "text": "Novità: le autopompe! Vanno all'incendio, le auto lasciano strada e lanciano acqua. Gli incendi grandi richiedono più autopompe e possono propagarsi. Se arrivano tardi, l'edificio resta danneggiato. La difficoltà Dinamica si adatta alla tua città: vedi le opzioni."
     },
     {
       "key": "fd_guide_2",
@@ -242,7 +246,7 @@
     },
     {
       "key": "fd_opt_value",
-      "text": "Gli incendi riducono il valore del terreno"
+      "text": "Gli incendi e la mancanza di copertura riducono il valore del terreno"
     },
     {
       "key": "fd_opt_give_way",

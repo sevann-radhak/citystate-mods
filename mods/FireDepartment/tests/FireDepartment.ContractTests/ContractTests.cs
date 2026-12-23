@@ -287,6 +287,7 @@ namespace FireDepartment.ContractTests
             WithGame("Wall colour (P8): dark walls while a building burns", c =>
             {
                 c.Method("VPIGBuildingRecordBuilder", "ResolveColor", isStatic: true, isPublic: true, returnType: "VPIGColorGPU", "LotUnit");
+                c.Method("VPIGBuildingRecordBuilder", "ResolveWeathering", isStatic: true, isPublic: true, returnType: "System.Single", "LotUnit");
                 c.Field("VPIGColorGPU", "wall", Vector4, isStatic: false, isPublic: true);
                 c.Field("VPIGColorGPU", "accent", Vector4, isStatic: false, isPublic: true);
                 c.Method("VPIGBuildingManager", "UpdateLotColor", isStatic: true, isPublic: true, returnType: Void, "LotUnit");
@@ -499,6 +500,7 @@ namespace FireDepartment.ContractTests
         [InlineData("MainInterface", "ServiceIcon")]
         [InlineData("Overlays", "GetBuildingBar")]
         [InlineData("VPIGBuildingRecordBuilder", "ResolveColor")]
+        [InlineData("VPIGBuildingRecordBuilder", "ResolveWeathering")]
         [InlineData("Economy", "DevelopLot")]
         public void PatchedMethod_HasExactlyOneOverloadWithThatName(string typeName, string methodName)
         {

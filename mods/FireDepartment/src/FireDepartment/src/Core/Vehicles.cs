@@ -59,6 +59,9 @@ namespace FireDepartment.Core
         /// <summary>All vehicle types, in the order of the list.</summary>
         public static readonly IReadOnlyList<VehicleType> All = new[] { Engine, Ladder };
 
+        /// <summary>True for a ladder truck, false for an engine.</summary>
+        public static bool IsLadder(VehicleType type) => type == Ladder;
+
         /// <summary>Vehicles for one fire, in the order of the list. A type appears once for each vehicle.</summary>
         public static IReadOnlyList<VehicleType> For(FireCall call)
         {

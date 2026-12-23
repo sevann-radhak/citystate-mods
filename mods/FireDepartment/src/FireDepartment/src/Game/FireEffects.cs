@@ -15,12 +15,15 @@ namespace FireDepartment.Game
         private const int MaxOutlets = 24;
         private const int SmallOutlets = 4; // one of them is open: a small fire has a low intensity
         private const float DarkestWall = 0.75f;
+        private const float SideMetres = 6f; // walls that are this much farther than the nearest one get water too
+        private const float WaterHeight = 32f;
 
         private readonly LotUnit lot;
         private readonly FireSmoke smoke; // null: this version of the game has no smoke for us
         private readonly Bounds building;
         private readonly List<(Vector3 Place, FireSmoke.Plume Plume)> places = new List<(Vector3, FireSmoke.Plume)>();
         private readonly Stack<FireSmoke.Outlet> open = new Stack<FireSmoke.Outlet>();
+        private readonly List<Vector3> walls = new List<Vector3>();
         private int shown; // places that burn now
         private FireGlow glow;
 
@@ -29,9 +32,9 @@ namespace FireDepartment.Game
             this.lot = lot;
             this.smoke = smoke;
             if (!VPIGBuildingManager.TryGetBuildingBounds(lot, out building)) return;
-            FindRoofAndWalls(lot.data.grid, out List<Vector3> roof, out List<Vector3> walls);
+            FindRoofAndWalls(lot.data.grid, out List<Vector3> roof);
             if (roof.Count == 0) return;
-            if (walls.Count == 0) walls = roof;
+            if (walls.Count == 0) walls.AddRange(roof);
 
             var random = new System.Random(lot.data.lotIndex); // the same places after a load
             float ground = lot.data.height, height = building.max.y - ground;
@@ -68,6 +71,34 @@ namespace FireDepartment.Game
             VPIGBuildingManager.UpdateLotColor(lot);
         }
 
+        /// <summary>A place on a wall for the water of a truck: on the side of the truck, as high as its water comes. Two trucks get different places.</summary>
+        internal bool TryGetTarget(Vector3 truck, int number, out Vector3 target)
+        {
+            target = default;
+            if (walls.Count == 0) return false;
+            float nearest = float.PositiveInfinity;
+            foreach (Vector3 wall in walls) nearest = Mathf.Min(nearest, Flat(wall, truck));
+            int count = 0;
+            foreach (Vector3 wall in walls)
+            {
+                if (Flat(wall, truck) <= nearest + SideMetres) count++;
+            }
+            // Every second place first, then the ones between: two trucks share a place only when there are more trucks than places.
+            int turn = number % count, firstHalf = (count + 1) / 2;
+            int chosen = turn < firstHalf ? turn * 2 : (turn - firstHalf) * 2 + 1;
+            foreach (Vector3 wall in walls)
+            {
+                if (Flat(wall, truck) > nearest + SideMetres || chosen-- > 0) continue;
+                target = wall;
+                break;
+            }
+            float ground = lot.data.height, height = building.max.y - ground;
+            target.y = ground + Mathf.Min(height * (0.65f + 0.2f * (number % 2)), WaterHeight);
+            return true;
+        }
+
+        private static float Flat(Vector3 a, Vector3 b) => Mathf.Sqrt((a.x - b.x) * (a.x - b.x) + (a.z - b.z) * (a.z - b.z));
+
         private void Light(float intensity)
         {
             if (glow == null) glow = FireGlow.Create(smoke.transform, building, lot.data.height);
@@ -76,10 +107,9 @@ namespace FireDepartment.Game
         }
 
         // The highest tiles of the building, and the middle of each side between such a tile and a free tile.
-        private static void FindRoofAndWalls(LotTile[,] tiles, out List<Vector3> roof, out List<Vector3> walls)
+        private void FindRoofAndWalls(LotTile[,] tiles, out List<Vector3> roof)
         {
             roof = new List<Vector3>();
-            walls = new List<Vector3>();
             int top = 0;
             foreach (LotTile tile in tiles)
             {

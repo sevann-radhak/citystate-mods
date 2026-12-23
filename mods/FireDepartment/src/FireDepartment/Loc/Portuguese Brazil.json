@@ -197,12 +197,16 @@
       "text": "Novidades"
     },
     {
-      "key": "fd_new_120",
-      "text": "Novidade: resposta de emergência! Os carros dão passagem para seus caminhões de bombeiros. Os incêndios podem ser pequenos, grandes ou extremos, e os grandes precisam de mais caminhões. Se ninguém chegar a tempo, o fogo pode se espalhar. A nova dificuldade Dinâmica se adapta à sua cidade. Tudo está nas opções deste mod."
+      "key": "fd_new_130",
+      "text": "Novidade: o incêndio que você vê! Os caminhões lançam água. Se chegam tarde, o edifício é salvo, mas fica danificado, e o reparo leva meses. Um caminhão que volta para casa pode atender um novo incêndio próximo."
     },
     {
-      "key": "fd_new_120_first",
-      "text": "Novidade: caminhões de bombeiros! Eles vão até o incêndio com luzes e sirene, e os carros dão passagem. Incêndios grandes precisam de mais caminhões. Se ninguém chegar a tempo, o fogo pode se espalhar. A nova dificuldade Dinâmica se adapta à sua cidade. Tudo está nas opções deste mod."
+      "key": "fd_new_130_older",
+      "text": "Novidade: os carros dão passagem para seus caminhões, e os caminhões lançam água. Incêndios grandes precisam de mais caminhões e podem se espalhar. Se chegam tarde, o edifício fica danificado. A dificuldade Dinâmica se adapta à sua cidade: veja as opções do mod."
+    },
+    {
+      "key": "fd_new_130_first",
+      "text": "Novidade: caminhões de bombeiros! Eles vão ao incêndio, os carros dão passagem e eles lançam água. Incêndios grandes precisam de mais caminhões e podem se espalhar. Se chegam tarde, o edifício fica danificado. A dificuldade Dinâmica se adapta à sua cidade: veja as opções."
     },
     {
       "key": "fd_guide_2",
@@ -242,7 +246,7 @@
     },
     {
       "key": "fd_opt_value",
-      "text": "Incêndios reduzem o valor do terreno"
+      "text": "Incêndios e falta de cobertura reduzem o valor do terreno"
     },
     {
       "key": "fd_opt_give_way",

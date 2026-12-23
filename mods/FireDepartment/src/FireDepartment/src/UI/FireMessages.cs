@@ -45,7 +45,7 @@ namespace FireDepartment.UI
         {
             if (Settings.Current.messages == MessageMode.None) return;
             if (Settings.Current.messages == MessageMode.LossesOnly && outcome == FireOutcome.Saved) return;
-            board.End(fire, EndKey(outcome), Time.unscaledTime);
+            board.End(fire, EndKey(fire, outcome), Time.unscaledTime);
         }
 
         /// <summary>Each frame.</summary>
@@ -56,11 +56,11 @@ namespace FireDepartment.UI
             Bind();
         }
 
-        private static string EndKey(FireOutcome outcome)
+        private static string EndKey(ActiveFire fire, FireOutcome outcome)
         {
             switch (outcome)
             {
-                case FireOutcome.Saved: return "fd_msg_saved";
+                case FireOutcome.Saved: return fire.Damage < Damage.Light ? "fd_msg_saved" : "fd_msg_damaged";
                 case FireOutcome.Damaged: return "fd_msg_damaged";
                 default: return "fd_msg_lost";
             }

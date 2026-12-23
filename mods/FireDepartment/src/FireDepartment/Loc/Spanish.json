@@ -197,12 +197,16 @@
       "text": "Novedades"
     },
     {
-      "key": "fd_new_120",
-      "text": "Novedad: ¡respuesta de emergencia! Los autos ceden el paso a tus camiones de bomberos. Hay incendios pequeños, grandes y extremos, y los grandes necesitan más camiones. Si nadie llega a tiempo, el fuego puede extenderse. La nueva dificultad Dinámica se adapta a tu ciudad. Todo está en las opciones de este mod."
+      "key": "fd_new_130",
+      "text": "Novedad: ¡el incendio que se ve! Los camiones lanzan agua. Si llegan tarde, salvan el edificio, pero queda dañado y su reparación tarda meses. Un camión que vuelve a su estación puede atender un incendio cercano."
     },
     {
-      "key": "fd_new_120_first",
-      "text": "Novedad: ¡camiones de bomberos! Van al incendio con luces y sirena, y los autos ceden el paso. Los incendios grandes necesitan más camiones. Si nadie llega a tiempo, el fuego puede extenderse. La nueva dificultad Dinámica se adapta a tu ciudad. Todo está en las opciones de este mod."
+      "key": "fd_new_130_older",
+      "text": "Novedad: los autos ceden el paso a tus camiones, y los camiones lanzan agua. Los incendios grandes necesitan más camiones y pueden extenderse. Si llegan tarde, el edificio queda dañado. La dificultad Dinámica se adapta a tu ciudad: mira las opciones del mod."
+    },
+    {
+      "key": "fd_new_130_first",
+      "text": "Novedad: ¡camiones de bomberos! Van al incendio, los autos ceden el paso y lanzan agua. Los incendios grandes necesitan más camiones y pueden extenderse. Si llegan tarde, el edificio queda dañado. La dificultad Dinámica se adapta a tu ciudad: mira las opciones del mod."
     },
     {
       "key": "fd_guide_2",
@@ -242,7 +246,7 @@
     },
     {
       "key": "fd_opt_value",
-      "text": "Los incendios bajan el valor del terreno"
+      "text": "Los incendios y la falta de cobertura bajan el valor del terreno"
     },
     {
       "key": "fd_opt_give_way",

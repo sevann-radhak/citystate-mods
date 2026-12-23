@@ -14,6 +14,9 @@ namespace FireDepartment.Game
     {
         private const string FileName = "fires.json";
 
+        // How dark the walls of a building with full damage stay after the fire.
+        private const float DamagedWall = 0.6f;
+
         // Time for the survey of the city in one frame.
         private const double SurveyMilliseconds = 0.5;
         private const double FastSurveyMilliseconds = 4.0;
@@ -25,6 +28,7 @@ namespace FireDepartment.Game
         private float[] scores = Array.Empty<float>(); // by lot index, from the last visit of the survey
         private readonly Dictionary<int, float> valueLosses = new Dictionary<int, float>(); // from fires, by lot index, for this month
         private FireSmoke smoke;
+        private Trucks trucks;
         private IDice dice;
         private Func<int, double> visitLot;
         private double surveyTime = SurveyMilliseconds;
@@ -47,7 +51,7 @@ namespace FireDepartment.Game
             Current.enabled = false; // until the city is ready
             Current.visitLot = Current.VisitLot;
             Current.smoke = FireSmoke.Create(Current.gameObject);
-            Current.gameObject.AddComponent<Trucks>();
+            Current.trucks = Current.gameObject.AddComponent<Trucks>();
         }
 
         private void OnDestroy()
@@ -74,6 +78,7 @@ namespace FireDepartment.Game
         {
             dice = new SeededDice(Environment.TickCount);
             State.Schedule.Begin(City.Month);
+            ShowDamages(State.Damages.Lots.ToArray()); // the game made the buildings before it read our data
             survey.Restore(State.Buildings);
             enabled = true;
             if (Settings.Current.trucks) StartCoroutine(TruckModel.LoadAll());
@@ -102,6 +107,12 @@ namespace FireDepartment.Game
             State.History.Prune(month);
             State.Scars.Prune(month);
             valueLosses.Clear();
+            if (State.Damages.Lots.Count > 0)
+            {
+                DamagedLot[] repaired = State.Damages.Lots.ToArray();
+                State.Damages.Prune(month);
+                ShowDamages(repaired);
+            }
             if (dice != null) State.Pressure.Month(State.History.Last12Months(month).Lost, dice);
         }
 
@@ -123,15 +134,17 @@ namespace FireDepartment.Game
             if (!valueLosses.TryGetValue(index, out float scars))
             {
                 scars = State.Scars.Places.Count == 0 ? 0f : (float)State.Scars.PointsAt(lot.data.center.x, lot.data.center.z, City.Month);
+                scars += (float)(ValueLoss.Damaged * State.Damages.ShareOf(index, lot.data.builtMonth, City.Month));
                 valueLosses[index] = scars;
             }
-            // Only a city with a station knows what good cover is.
-            bool badCover = State.Schedule.StationSeen && FireRules.LevelOf(ScoreOf(lot)) == Safety.Lost;
+            // Only a city with a station knows what good cover is. Without fires it does not matter.
+            bool badCover = Settings.Current.fires != FireFrequency.Off && State.Schedule.StationSeen && FireRules.LevelOf(ScoreOf(lot)) == Safety.Lost;
             return Mathf.Min(scars + (badCover ? (float)ValueLoss.NoCover : 0f), (float)ValueLoss.Most);
         }
 
         internal void LotRemoved(LotUnit lot)
         {
+            State.Damages.Forget(lot.data.lotIndex);
             if (lot != BurnDown.Current) State.History.Forget(lot.data.lotIndex);
         }
 
@@ -170,7 +183,7 @@ namespace FireDepartment.Game
             double limitFactor = FireSchedule.LimitFactor(dice);
             FireForecast forecast = City.Forecast(lot, out int station, limitFactor);
             Dispatch dispatch = Dispatch.Plan(level, lot.data.floorsReal, City.Offer(City.Lot(station), forecast),
-                () => City.OtherStations(lot, station, limitFactor), State.Fleet, State.Clock);
+                () => City.OtherStations(lot, station, limitFactor), State.Fleet, State.Clock, CrewsNear(lot, forecast));
             forecast = dispatch.Forecast;
             if (dispatch.Crews.Count > 0) station = dispatch.Crews[0].Station;
             ActiveFire fire = new ActiveFire(index, center.x, center.z, lot.data.builtMonth, station, forecast).With(level, chain, dispatch.Crews, dispatch.AllBusy);
@@ -184,14 +197,50 @@ namespace FireDepartment.Game
             return true;
         }
 
+        // Crews that drive home now and can be at this building in a short time.
+        private IReadOnlyList<NearOffer> CrewsNear(LotUnit lot, FireForecast forecast)
+        {
+            IReadOnlyList<NearOffer> near = null;
+            if (forecast.NoCover == NoCover.None) ModLog.Try("Near crews", () => near = trucks.Near(lot));
+            return near;
+        }
+
         internal bool IsBurning(int index) => FireIn(index) != null;
 
         /// <summary>How dark the walls of a building are: 0 = no fire.</summary>
         internal float SootOf(LotUnit lot)
         {
-            if (effects.Count == 0) return 0f;
+            float soot = DamagedWall * DamageOf(lot);
+            if (effects.Count == 0) return soot;
             ActiveFire fire = FireIn(lot.data.lotIndex);
-            return fire != null && effects.TryGetValue(fire, out FireEffects shown) ? shown.Soot : 0f;
+            return fire != null && effects.TryGetValue(fire, out FireEffects shown) ? Mathf.Max(soot, shown.Soot) : soot;
+        }
+
+        /// <summary>How strong the damage of a building looks now, 0 to 1: it grows in a fire, and falls each month of the repair.</summary>
+        internal float DamageOf(LotUnit lot)
+        {
+            if (State.Active.Count == 0 && State.Damages.Lots.Count == 0) return 0f;
+            int index = lot.data.lotIndex;
+            double damage = State.Damages.ShareOf(index, lot.data.builtMonth, City.Month);
+            ActiveFire fire = FireIn(index);
+            return (float)Damage.Look(fire == null ? damage : Math.Max(damage, fire.Damage));
+        }
+
+        // The building gets its colours again, with the damage of now.
+        private static void ShowDamages(DamagedLot[] lots) => ModLog.Try("Damaged buildings", () =>
+        {
+            foreach (DamagedLot damaged in lots)
+            {
+                LotUnit lot = City.Lot(damaged.Lot);
+                if (City.IsSameBuilding(lot, damaged.BuiltMonth)) VPIGBuildingManager.UpdateLotColor(lot);
+            }
+        });
+
+        /// <summary>A place on the burning building for the water of a truck. False: the fire is out.</summary>
+        internal bool TryGetTarget(ActiveFire fire, Vector3 truck, int number, out Vector3 target)
+        {
+            target = default;
+            return effects.TryGetValue(fire, out FireEffects shown) && shown.TryGetTarget(truck, number, out target);
         }
 
         private ActiveFire FireIn(int index)
@@ -322,8 +371,14 @@ namespace FireDepartment.Game
 
         private void End(ActiveFire fire, LotUnit lot, FireOutcome outcome)
         {
-            Remove(fire);
             int month = City.Month;
+            if (outcome != FireOutcome.Lost)
+            {
+                double damage = outcome == FireOutcome.Damaged ? Math.Max(fire.Damage, Damage.LeastWithoutLoss) : fire.Damage;
+                State.Damages.Add(new DamagedLot(fire.LotIndex, fire.BuiltMonth, month, damage));
+                valueLosses.Clear();
+            }
+            Remove(fire);
             State.History.Count(month, outcome);
             if (outcome != FireOutcome.Saved)
             {
