@@ -2,7 +2,7 @@
 
 Fires and fire stations for Citystate Metropolis. A building burns, and your nearest station must reach it in time.
 
-**Version:** 1.0.0 · **Languages:** 14 · **License:** MIT
+**Version:** 1.1.0 · **Languages:** 14 · **License:** MIT
 
 ## Why
 
@@ -15,8 +15,9 @@ The game has police, schools and hospitals, but no fire stations. This mod adds 
 - **The crew must arrive in time.** The distance, the traffic, the staff and budget of the station and the height of the building decide.
 - **A lost building burns down.** The lot stays empty for 6 months. Then the game builds there again.
 - **Fire safety map.** The flame in the maps menu of the game, at the bottom left. Each building is green (safe), yellow (uncertain) or red (lost), before a fire starts. The panel shows your stations, the fires of the last 12 months and the last fires with the reason of each loss. It hides by itself while you use a tool or a window of the game, and the colors stay.
+- **Fire trucks.** The fire trucks of your station drive to the fire with flashing red and white lights and a siren, stay until the fire is out and go home. A ladder truck comes to buildings of 7 floors or more. The road and the traffic decide the time, as for the crew.
 - **Clear messages.** Each fire has an icon above the building and a message that says if the crew will be in time, and why not. The message stays until the fire ends. A click moves the camera there.
-- **Your difficulty.** Fires: Off, Low, Normal or High. You can also keep every building: a fire then only damages it.
+- **Your difficulty.** Fires: Off, Low, Normal or High. You can also keep every building: a fire then only damages it. Fire trucks on the roads, and their siren: on or off.
 
 ## How to start
 
@@ -59,7 +60,7 @@ How many stations? This is the share of fires that take the building in a real c
 
 ## What it does not do
 
-- There are no fire trucks on the roads yet. The mod calculates the drive with the roads and the traffic of your city. Fire trucks and other fire vehicles are the plan for the next version.
+- The fire trucks do not wait in the traffic. They arrive at the calculated time, so they can pass through cars that stand in a line.
 - A fire does not spread to the next building.
 - Public services, utilities and parks do not burn.
 
@@ -71,7 +72,7 @@ How many stations? This is the share of fires that take the building in a real c
 - When the game gets its own fire stations, the mod uses them and adds none.
 - An error in the mod never stops a save or a load of the game.
 
-It works with City Advisor and Save Guard, and without them.
+It works by itself and with other mods. Tested together with City Advisor and Save Guard (both optional).
 
 ## Build and test
 
@@ -94,5 +95,6 @@ src/FireDepartment/
 ├── src/Game/     Stations, saves, fires, smoke and light. The code that calls the game.
 ├── src/UI/       Map, panel, messages, guide, options.
 ├── Images/       Icons and the pictures of the guide
+├── Vehicles/     Models of the fire trucks (engine, ladder)
 └── Loc/          14 languages
 ```

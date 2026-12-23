@@ -182,7 +182,23 @@
     },
     {
       "key": "fd_guide_1",
-      "text": "Gebouwen kunnen nu in brand vliegen. Komt de brandweer te laat, dan brandt het gebouw af."
+      "text": "Gebouwen kunnen nu in brand vliegen. Je brandweerwagens rijden naar de brand. Komen ze te laat, dan brandt het gebouw af."
+    },
+    {
+      "key": "fd_opt_trucks",
+      "text": "Brandweerwagens op de wegen"
+    },
+    {
+      "key": "fd_opt_siren",
+      "text": "Sirene"
+    },
+    {
+      "key": "fd_new_title",
+      "text": "Wat is er nieuw"
+    },
+    {
+      "key": "fd_new_110",
+      "text": "Nieuw: brandweerwagens! Ze vertrekken van je kazerne, rijden met zwaailicht en sirene naar de brand en gaan naar huis als die uit is. Bij gebouwen van 7 verdiepingen of hoger helpt een ladderwagen."
     },
     {
       "key": "fd_guide_2",

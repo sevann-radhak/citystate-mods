@@ -182,7 +182,23 @@
     },
     {
       "key": "fd_guide_1",
-      "text": "Ahora los edificios pueden incendiarse. Si los bomberos llegan tarde, el edificio se quema."
+      "text": "Ahora los edificios pueden incendiarse. Tus camiones de bomberos van al incendio. Si llegan tarde, el edificio se quema."
+    },
+    {
+      "key": "fd_opt_trucks",
+      "text": "Camiones de bomberos en las calles"
+    },
+    {
+      "key": "fd_opt_siren",
+      "text": "Sirena"
+    },
+    {
+      "key": "fd_new_title",
+      "text": "Novedades"
+    },
+    {
+      "key": "fd_new_110",
+      "text": "Novedad: ¡camiones de bomberos! Salen de tu parque, llegan al incendio con luces y sirena y vuelven cuando se apaga. En edificios de 7 plantas o más ayuda un camión con escalera."
     },
     {
       "key": "fd_guide_2",

@@ -14,10 +14,18 @@ namespace FireDepartment.Game
         public bool buildingsBurnDown = true;
         public MessageMode messages = MessageMode.All;
         public bool guideSeen;
+        public bool trucks = true;
+        public bool siren = true;
+
+        // The version of the last "What's new" card the player has seen. Empty: the version 1.0.0.
+        public string seenVersion = "";
 
         private static SGCodeMod mod;
 
         internal static Settings Current { get; private set; } = new Settings();
+
+        /// <summary>The folder of the mod, with the Vehicles and Images folders. Empty before the mod is loaded.</summary>
+        internal static string Folder => mod?.Folder ?? "";
 
         internal static void Load(SGCodeMod owner)
         {

@@ -182,7 +182,23 @@
     },
     {
       "key": "fd_guide_1",
-      "text": "Gebäude können jetzt Feuer fangen. Kommt die Feuerwehr zu spät, brennt das Gebäude ab."
+      "text": "Gebäude können jetzt Feuer fangen. Deine Feuerwehrwagen fahren zum Brand. Kommen sie zu spät, brennt das Gebäude ab."
+    },
+    {
+      "key": "fd_opt_trucks",
+      "text": "Feuerwehrwagen auf den Straßen"
+    },
+    {
+      "key": "fd_opt_siren",
+      "text": "Sirene"
+    },
+    {
+      "key": "fd_new_title",
+      "text": "Neuigkeiten"
+    },
+    {
+      "key": "fd_new_110",
+      "text": "Neu: Feuerwehrwagen! Sie fahren von deiner Wache mit Blinklicht und Sirene zum Brand und fahren heim, wenn er gelöscht ist. Bei Gebäuden mit 7 Etagen oder mehr hilft ein Leiterwagen."
     },
     {
       "key": "fd_guide_2",

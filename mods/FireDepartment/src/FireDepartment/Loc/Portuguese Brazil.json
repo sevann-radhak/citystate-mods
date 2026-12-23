@@ -182,7 +182,23 @@
     },
     {
       "key": "fd_guide_1",
-      "text": "Agora os edifícios podem pegar fogo. Se os bombeiros chegarem tarde, o edifício queima."
+      "text": "Agora os edifícios podem pegar fogo. Seus caminhões de bombeiros vão até o incêndio. Se chegarem tarde, o edifício queima."
+    },
+    {
+      "key": "fd_opt_trucks",
+      "text": "Caminhões de bombeiros nas ruas"
+    },
+    {
+      "key": "fd_opt_siren",
+      "text": "Sirene"
+    },
+    {
+      "key": "fd_new_title",
+      "text": "Novidades"
+    },
+    {
+      "key": "fd_new_110",
+      "text": "Novidade: caminhões de bombeiros! Eles saem do seu quartel, vão até o incêndio com luzes e sirene e voltam para casa quando o fogo acaba. Em edifícios de 7 andares ou mais, um caminhão-escada também ajuda."
     },
     {
       "key": "fd_guide_2",

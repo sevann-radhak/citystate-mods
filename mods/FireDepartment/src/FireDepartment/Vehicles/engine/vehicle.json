@@ -1,0 +1,105 @@
+{
+  "name": "engine",
+  "space": "Unity mesh space: metres, +X right, +Y up, +Z forward, origin on the ground at the rear axle (rear pair: its middle)",
+  "winding": "clockwise seen from outside",
+  "length": 7.995,
+  "width": 2.5,
+  "widthWithMirrors": 3.0,
+  "height": 3.087,
+  "minZ": -2.143,
+  "maxZ": 5.853,
+  "wheelRadius": 0.53,
+  "wheelWidth": 0.32,
+  "wheels": [
+    [
+      -1.07,
+      0.53,
+      4.028
+    ],
+    [
+      1.07,
+      0.53,
+      4.028
+    ],
+    [
+      -1.07,
+      0.53,
+      0.0
+    ],
+    [
+      1.07,
+      0.53,
+      0.0
+    ],
+    [
+      -0.72,
+      0.53,
+      0.0
+    ],
+    [
+      0.72,
+      0.53,
+      0.0
+    ]
+  ],
+  "wheelbase": 4.028,
+  "warningLights": [
+    {
+      "position": [
+        -0.53,
+        2.844,
+        5.0
+      ],
+      "size": [
+        0.66,
+        0.16,
+        0.33
+      ]
+    },
+    {
+      "position": [
+        0.53,
+        2.844,
+        5.0
+      ],
+      "size": [
+        0.66,
+        0.16,
+        0.33
+      ]
+    }
+  ],
+  "frontLamps": [
+    {
+      "position": [
+        -0.82,
+        1.138,
+        5.675
+      ],
+      "size": [
+        0.41,
+        0.16,
+        0.06
+      ]
+    },
+    {
+      "position": [
+        0.82,
+        1.138,
+        5.675
+      ],
+      "size": [
+        0.41,
+        0.16,
+        0.06
+      ]
+    }
+  ],
+  "triangles": {
+    "body": 2806,
+    "wheel": 188,
+    "flash_left": 10,
+    "flash_right": 10,
+    "lamps": 90
+  }
+}

@@ -182,7 +182,23 @@
     },
     {
       "key": "fd_guide_1",
-      "text": "Les bâtiments peuvent maintenant prendre feu. Si les pompiers arrivent trop tard, le bâtiment brûle."
+      "text": "Les bâtiments peuvent maintenant prendre feu. Vos camions de pompiers roulent vers l'incendie. S'ils arrivent trop tard, le bâtiment brûle."
+    },
+    {
+      "key": "fd_opt_trucks",
+      "text": "Camions de pompiers sur les routes"
+    },
+    {
+      "key": "fd_opt_siren",
+      "text": "Sirène"
+    },
+    {
+      "key": "fd_new_title",
+      "text": "Nouveautés"
+    },
+    {
+      "key": "fd_new_110",
+      "text": "Nouveau : des camions de pompiers ! Ils quittent votre caserne, roulent vers l'incendie avec les gyrophares et la sirène, et rentrent quand il est éteint. Un camion-échelle aide pour les bâtiments de 7 étages ou plus."
     },
     {
       "key": "fd_guide_2",

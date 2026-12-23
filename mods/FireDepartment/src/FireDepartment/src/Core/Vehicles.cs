@@ -1,0 +1,73 @@
+using System;
+using System.Collections.Generic;
+
+namespace FireDepartment.Core
+{
+    /// <summary>What a fire is like, for the choice of vehicles.</summary>
+    public readonly struct FireCall
+    {
+        public FireCall(BuildingKind kind, int floors, int activeFires, int stationLot)
+        {
+            Kind = kind;
+            Floors = floors;
+            ActiveFires = activeFires;
+            StationLot = stationLot;
+        }
+
+        public BuildingKind Kind { get; }
+        public int Floors { get; }
+        public int ActiveFires { get; }
+        public int StationLot { get; }
+    }
+
+    /// <summary>A kind of vehicle: model folder, length in metres, siren, and how many come to one fire.</summary>
+    public sealed class VehicleType
+    {
+        public VehicleType(string id, double length, bool hasSiren, Func<FireCall, int> count)
+        {
+            Id = id;
+            Length = length;
+            HasSiren = hasSiren;
+            Count = count;
+        }
+
+        /// <summary>Folder of the model. Never changes.</summary>
+        public string Id { get; }
+
+        /// <summary>Length in metres.</summary>
+        public double Length { get; }
+
+        /// <summary>True when the vehicle has a siren.</summary>
+        public bool HasSiren { get; }
+
+        /// <summary>Vehicles of this type for one fire.</summary>
+        public Func<FireCall, int> Count { get; }
+    }
+
+    /// <summary>The only list of vehicles. No other file names a vehicle.</summary>
+    public static class Vehicles
+    {
+        // A ladder truck comes to buildings of this many floors or more.
+        private const int LadderMinFloors = 7;
+
+        private static readonly VehicleType Engine = new VehicleType("engine", 8.0, true, call => 1);
+
+        private static readonly VehicleType Ladder = new VehicleType("ladder", 8.3, true,
+            call => call.Floors >= LadderMinFloors ? 1 : 0);
+
+        /// <summary>All vehicle types, in the order of the list.</summary>
+        public static readonly IReadOnlyList<VehicleType> All = new[] { Engine, Ladder };
+
+        /// <summary>Vehicles for one fire, in the order of the list. A type appears once for each vehicle.</summary>
+        public static IReadOnlyList<VehicleType> For(FireCall call)
+        {
+            var result = new List<VehicleType>();
+            foreach (VehicleType type in All)
+            {
+                int count = type.Count(call);
+                for (int i = 0; i < count; i++) result.Add(type);
+            }
+            return result;
+        }
+    }
+}

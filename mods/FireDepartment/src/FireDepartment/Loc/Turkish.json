@@ -182,7 +182,23 @@
     },
     {
       "key": "fd_guide_1",
-      "text": "Artık binalarda yangın çıkabilir. İtfaiye geç kalırsa bina yanıp yıkılır."
+      "text": "Artık binalarda yangın çıkabilir. İtfaiye araçları yangına gider. Geç kalırlarsa bina yanıp yıkılır."
+    },
+    {
+      "key": "fd_opt_trucks",
+      "text": "Yollarda itfaiye araçları"
+    },
+    {
+      "key": "fd_opt_siren",
+      "text": "Siren"
+    },
+    {
+      "key": "fd_new_title",
+      "text": "Yenilikler"
+    },
+    {
+      "key": "fd_new_110",
+      "text": "Yeni: itfaiye araçları! İtfaiye istasyonunuzdan çıkar, ışıkları ve sirenleriyle yangına gider ve yangın söndüğünde geri döner. 7 kat ve üzeri binalarda bir merdivenli itfaiye aracı da yardım eder."
     },
     {
       "key": "fd_guide_2",

@@ -63,8 +63,9 @@ namespace FireDepartment.UI
             try
             {
                 GuideWindow.Tick();
-                guideWait = GuideWindow.CanOpen ? guideWait + Mathf.Min(Time.unscaledDeltaTime, LongestFrame) : 0f;
-                if (guideWait >= GuideDelay) GuideWindow.Open(mod);
+                GuideWindow.Kind? due = GuideWindow.Due;
+                guideWait = due != null && GuideWindow.CanOpen ? guideWait + Mathf.Min(Time.unscaledDeltaTime, LongestFrame) : 0f;
+                if (guideWait >= GuideDelay && due != null) GuideWindow.Open(mod, due.Value);
             }
             catch (Exception ex)
             {

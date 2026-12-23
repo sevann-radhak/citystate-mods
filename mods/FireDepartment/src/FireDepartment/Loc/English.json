@@ -182,7 +182,23 @@
     },
     {
       "key": "fd_guide_1",
-      "text": "Buildings can catch fire now. If the crew comes too late, the building burns down."
+      "text": "Buildings can catch fire now. Your fire trucks drive to the fire. If they come too late, the building burns down."
+    },
+    {
+      "key": "fd_opt_trucks",
+      "text": "Fire trucks on the roads"
+    },
+    {
+      "key": "fd_opt_siren",
+      "text": "Siren"
+    },
+    {
+      "key": "fd_new_title",
+      "text": "What's new"
+    },
+    {
+      "key": "fd_new_110",
+      "text": "New: fire trucks! They leave your station, drive to the fire with lights and siren, and go home when it is out. A ladder truck helps at buildings of 7 floors or more."
     },
     {
       "key": "fd_guide_2",

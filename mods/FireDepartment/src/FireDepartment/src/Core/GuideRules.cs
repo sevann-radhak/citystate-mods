@@ -8,7 +8,19 @@ namespace FireDepartment.Core
     public static class GuideRules
     {
         public const double MaxSeconds = 30.0;
+        public const double MaxNewsSeconds = 15.0;
         public const int MostReturns = 2;
+
+        /// <summary>Version of the mod. Keep in step with the csproj, mod.json and the READMEs.</summary>
+        public const string CurrentVersion = "1.1.0";
+
+        /// <summary>True when a seen version is older than <paramref name="version"/>. Empty or not a version: 1.0.0, the first one.</summary>
+        public static bool IsOlder(string seen, string version)
+        {
+            return Parse(seen) < Parse(version);
+        }
+
+        private static Version Parse(string text) => Version.TryParse(text, out Version parsed) ? parsed : new Version(1, 0, 0);
 
         /// <summary>Letters that a player reads in the time of one word, for languages without spaces.</summary>
         private const double LettersPerWord = 2.5;

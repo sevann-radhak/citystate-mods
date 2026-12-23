@@ -182,7 +182,23 @@
     },
     {
       "key": "fd_guide_1",
-      "text": "Budynki mogą się teraz zapalić. Jeśli strażacy się spóźnią, budynek spłonie."
+      "text": "Budynki mogą się teraz zapalić. Twoje wozy strażackie jadą do pożaru. Jeśli się spóźnią, budynek spłonie."
+    },
+    {
+      "key": "fd_opt_trucks",
+      "text": "Wozy strażackie na drogach"
+    },
+    {
+      "key": "fd_opt_siren",
+      "text": "Syrena"
+    },
+    {
+      "key": "fd_new_title",
+      "text": "Co nowego"
+    },
+    {
+      "key": "fd_new_110",
+      "text": "Nowość: wozy strażackie! Wyjeżdżają z remizy, jadą do pożaru ze światłami i syreną, a po ugaszeniu wracają. Przy budynkach o 7 piętrach lub więcej pomaga też wóz z drabiną."
     },
     {
       "key": "fd_guide_2",

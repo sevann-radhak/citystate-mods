@@ -22,6 +22,16 @@ namespace FireDepartment.UI
                 settings.buildingsBurnDown = on;
                 Settings.Save();
             });
+            ui.AddToggle(Texts.Get("fd_opt_trucks"), settings.trucks, on =>
+            {
+                settings.trucks = on;
+                Settings.Save();
+            });
+            ui.AddToggle(Texts.Get("fd_opt_siren"), settings.siren, on =>
+            {
+                settings.siren = on;
+                Settings.Save();
+            });
             ui.AddDropdown(Texts.Get("fd_opt_messages"),
                 new[] { Texts.Get("fd_opt_messages_all"), Texts.Get("fd_opt_messages_losses"), Texts.Get("fd_opt_messages_none") },
                 (int)settings.messages,
@@ -30,7 +40,7 @@ namespace FireDepartment.UI
                     settings.messages = (MessageMode)choice;
                     Settings.Save();
                 });
-            ui.AddButton(Texts.Get("fd_opt_guide"), () => ModLog.Try("Guide", () => GuideWindow.Open(mod)));
+            ui.AddButton(Texts.Get("fd_opt_guide"), () => ModLog.Try("Guide", () => GuideWindow.Open(mod, GuideWindow.Kind.Guide)));
         }
     }
 }

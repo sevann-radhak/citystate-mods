@@ -45,6 +45,7 @@ namespace FireDepartment.Game
             Current.enabled = false; // until the city is ready
             Current.visitLot = Current.VisitLot;
             Current.smoke = FireSmoke.Create(Current.gameObject);
+            Current.gameObject.AddComponent<Trucks>();
         }
 
         private void OnDestroy()

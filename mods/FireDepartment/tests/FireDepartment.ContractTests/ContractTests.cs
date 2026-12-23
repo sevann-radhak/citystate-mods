@@ -439,6 +439,56 @@ namespace FireDepartment.ContractTests
             });
         }
 
+        // ---------- Fire trucks: routes of the traffic network, lots, roads ----------
+
+        [Fact]
+        public void FireTrucks_RouteMembersOfTheTrafficNetworkExist()
+        {
+            WithGame("Fire trucks: the route along the roads, the curves of the lanes and their speeds", c =>
+            {
+                c.Method("TrafficNetwork", "PathfindLots", isStatic: false, isPublic: true, returnType: "UnityEngine.Vector2Int[]",
+                    "LotData", "LotData", "System.Byte", "System.Nullable<System.Boolean>", Bool);
+                c.Method("TrafficNetwork", "GetConnectionDistance", isStatic: false, isPublic: true, returnType: Single,
+                    "UnityEngine.Vector2Int", "System.Boolean&", "UnityEngine.Vector2Int");
+                c.Method("TrafficNetwork", "GetBezierToOtherEnd", isStatic: false, isPublic: true, returnType: "BezierPath",
+                    "UnityEngine.Vector2Int", "UnityEngine.Vector2Int");
+                c.Method("TrafficNetwork", "LanePercent", isStatic: true, isPublic: true, returnType: Single, "UnityEngine.Vector2Int", Single);
+                c.Field("TrafficNetwork", "roadDrivingSpeeds", "System.Single[]", isStatic: true, isPublic: true);
+                c.Field("BezierPath", "p0", "Unity.Mathematics.float3", isStatic: false, isPublic: true);
+                c.Field("BezierPath", "p1", "Unity.Mathematics.float3", isStatic: false, isPublic: true);
+                c.Field("BezierPath", "p2", "Unity.Mathematics.float3", isStatic: false, isPublic: true);
+                c.Field("BezierPath", "p3", "Unity.Mathematics.float3", isStatic: false, isPublic: true);
+                c.Field("LotData", "accessSplinePercent", Single, isStatic: false, isPublic: true);
+                c.Field("LotUnit", "lostRoadAccess", Bool, isStatic: false, isPublic: true);
+                c.Field("RoadManager", "_", "RoadManager", isStatic: true, isPublic: true);
+                c.Method("RoadManager", "GetRoad", isStatic: false, isPublic: true, returnType: "SplineComputer", Int);
+            });
+        }
+
+        [Fact]
+        public void FireTrucks_TrafficManagerSirenVehicleTypesAndServiceVehiclesExist()
+        {
+            WithGame("Fire trucks: the siren of the game, the vehicle types of the traffic and the vehicle that a lot of a service gets", c =>
+            {
+                c.Field("TrafficManager", "_", "TrafficManager", isStatic: true, isPublic: true);
+                c.Field("TrafficManager", "siren", "UnityEngine.AudioSource", isStatic: false, isPublic: true);
+                c.Field("TrafficManager", "agentTypes", "TrafficAgentType[]", isStatic: false, isPublic: true);
+                c.Field("TrafficAgentType", "carPrefab", "UnityEngine.GameObject", isStatic: false, isPublic: true);
+                c.Method("TrafficManager", "ServiceVehicleAgentType", isStatic: true, isPublic: true, returnType: "System.Byte", "LotUnit");
+                // Fire is a service estate. ServiceVehicleAgentType has a case for EDU, HOS, POL and WAS only: for FIR it gives 255 (no vehicle).
+                c.EnumValue("EstateType", "FIR", 12);
+            });
+        }
+
+        [Fact]
+        public void FireTrucks_CameraForTheDistanceOfTheTrucks_Exists()
+        {
+            WithGame("Fire trucks: the camera of the city, from which the trucks far away are not shown", c =>
+            {
+                c.Field("Metropolis_Camera", "cam", "UnityEngine.Camera", isStatic: true, isPublic: true);
+            });
+        }
+
         // ---------- One overload per patched method (Harmony finds it by name) ----------
 
         [Theory]

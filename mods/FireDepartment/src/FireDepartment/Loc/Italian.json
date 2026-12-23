@@ -182,7 +182,23 @@
     },
     {
       "key": "fd_guide_1",
-      "text": "Ora gli edifici possono prendere fuoco. Se i pompieri arrivano tardi, l'edificio brucia."
+      "text": "Ora gli edifici possono prendere fuoco. Le tue autopompe raggiungono l'incendio. Se arrivano tardi, l'edificio brucia."
+    },
+    {
+      "key": "fd_opt_trucks",
+      "text": "Autopompe sulle strade"
+    },
+    {
+      "key": "fd_opt_siren",
+      "text": "Sirena"
+    },
+    {
+      "key": "fd_new_title",
+      "text": "Novità"
+    },
+    {
+      "key": "fd_new_110",
+      "text": "Novità: autopompe! Partono dalla tua caserma, raggiungono l'incendio con luci e sirena e tornano quando è spento. Per gli edifici di 7 piani o più interviene anche un'autoscala."
     },
     {
       "key": "fd_guide_2",

@@ -10,59 +10,94 @@ using Object = UnityEngine.Object;
 namespace FireDepartment.UI
 {
     /// <summary>
-    /// The welcome guide: three cards with a picture, 30 s at most (GuideRules). It opens by itself in the first city, and later from
-    /// the options. It closes when the player does something else in the game, and can then come back.
+    /// The welcome guide (three cards with a picture, 30 s at most) and the "What's new" card of the current version (15 s at most).
+    /// Both are this window with other cards. A card opens by itself when it is due, and later from the options (the guide only).
+    /// It closes when the player does something else in the game, and can then come back.
     /// </summary>
     internal sealed class GuideWindow
     {
-        private const int Cards = 3;
+        /// <summary>Which cards the window shows.</summary>
+        internal enum Kind { Guide = 0, WhatsNew = 1 }
+
+        private static readonly string[] GuideTexts = { "fd_guide_1", "fd_guide_2", "fd_guide_3" };
+        private static readonly string[] GuidePictures = { "guide1.jpg", "guide2.jpg", "guide3.jpg" };
+        private static readonly string[] NewTexts = { "fd_new_110" };
+        private static readonly string[] NewPictures = { "new110.jpg" }; // optional: the window works without it
 
         private const float PictureWidth = 1120f;
         private const float PictureHeight = 630f;
-        private const float TextTop = PictureHeight + 24f;
+        private const float PictureGap = 24f;
         private const float TextHeight = 220f;
-        private const float ButtonTop = TextTop + TextHeight + 16f;
+        private const float ButtonGap = 16f;
         private const float ButtonWidth = 320f;
         private const float ButtonHeight = 72f;
         private const float FrameWidth = 96f; // of a window of the game, both sides
         private const float FrameHeight = 168f;
 
         private static GuideWindow current;
-        private static int firstCard, returns; // of a guide that gave way
 
+        // Of a window that gave way, by kind: the card to start with, and how often it came back.
+        private static readonly int[] FirstCard = new int[2];
+        private static readonly int[] Returns = new int[2];
+
+        private readonly Kind kind;
+        private readonly string[] texts;
         private readonly RectTransform window;
         private readonly GameScreen openedWith = GameScreen.Now();
-        private readonly Sprite[] pictures = new Sprite[Cards];
+        private readonly Sprite[] pictures;
         private readonly Image picture;
         private readonly TextMeshProUGUI text, counter, next;
-        private int card = firstCard;
+        private int card;
         private bool gaveWay;
 
-        private GuideWindow(SGCodeMod mod)
+        private GuideWindow(SGCodeMod mod, Kind kind)
         {
-            for (int i = 0; i < Cards; i++) pictures[i] = SGModAPI.LoadSprite(Path.Combine(mod.Folder, "Images", "guide" + (i + 1) + ".jpg"));
+            this.kind = kind;
+            texts = kind == Kind.Guide ? GuideTexts : NewTexts;
+            string[] files = kind == Kind.Guide ? GuidePictures : NewPictures;
+            card = FirstCard[(int)kind];
+            pictures = new Sprite[texts.Length];
+            for (int i = 0; i < texts.Length; i++) pictures[i] = SGModAPI.LoadSprite(Path.Combine(mod.Folder, "Images", files[i]));
+
+            // Without a picture, the text starts at the top of the window.
+            float pictureHeight = pictures[0] != null ? PictureHeight : 0f;
+            float textTop = pictureHeight > 0f ? pictureHeight + PictureGap : 0f;
+            float buttonTop = textTop + TextHeight + ButtonGap;
+
             SGModUIResources kit = SGModUIResources._;
-            window = kit.CreateWindow(mod.Name, PictureWidth + FrameWidth, ButtonTop + ButtonHeight + FrameHeight, out RectTransform content,
+            string title = kind == Kind.Guide ? mod.Name : Texts.Get("fd_new_title");
+            window = kit.CreateWindow(title, PictureWidth + FrameWidth, buttonTop + ButtonHeight + FrameHeight, out RectTransform content,
                 () => ModLog.Try("Guide", OnClosed));
             Texts.FitTitle(window);
-            picture = kit.CreateImage(content, pictures[0], 0f, 0f, PictureWidth, PictureHeight);
-            text = kit.CreateLabel(content, "", 0f, TextTop, PictureWidth, TextHeight, 44f, TextAlignmentOptions.TopLeft, true);
+            picture = pictureHeight > 0f ? kit.CreateImage(content, pictures[0], 0f, 0f, PictureWidth, PictureHeight) : null;
+            text = kit.CreateLabel(content, "", 0f, textTop, PictureWidth, TextHeight, 44f, TextAlignmentOptions.TopLeft, true);
             Texts.Fit(text);
-            counter = kit.CreateLabel(content, "", 0f, ButtonTop, 200f, ButtonHeight, 32f);
+            counter = kit.CreateLabel(content, "", 0f, buttonTop, 200f, ButtonHeight, 32f);
             Texts.Fit(counter, soft: true);
-            Button button = kit.CreateButton(content, "", PictureWidth - ButtonWidth, ButtonTop, ButtonWidth, ButtonHeight, () => ModLog.Try("Guide", Next));
+            Button button = kit.CreateButton(content, "", PictureWidth - ButtonWidth, buttonTop, ButtonWidth, ButtonHeight, () => ModLog.Try("Guide", Next));
             next = button.GetComponentInChildren<TextMeshProUGUI>(true);
             Texts.Fit(button);
             Show();
         }
 
-        /// <summary>True when the player did not finish the guide, and nothing of the game and no window of a mod is open.</summary>
-        internal static bool CanOpen => !Settings.Current.guideSeen && MainInterface.loadingTime < 0f && DataUI._.cityApproved
+        /// <summary>The card that is due now, if any: the welcome guide first, then the "What's new" card of a new version.</summary>
+        internal static Kind? Due
+        {
+            get
+            {
+                Settings settings = Settings.Current;
+                if (!settings.guideSeen) return Kind.Guide;
+                return GuideRules.IsOlder(settings.seenVersion, GuideRules.CurrentVersion) ? Kind.WhatsNew : (Kind?)null;
+            }
+        }
+
+        /// <summary>True when a due card may open now: the city is on screen, and no window of the game or of a mod is open.</summary>
+        internal static bool CanOpen => MainInterface.loadingTime < 0f && DataUI._.cityApproved
             && GameScreen.Now().Equals(GameScreen.City) && !AnyModWindow();
 
-        internal static void Open(SGCodeMod mod)
+        internal static void Open(SGCodeMod mod, Kind kind)
         {
-            if (!IsOpen) current = new GuideWindow(mod);
+            if (!IsOpen) current = new GuideWindow(mod, kind);
         }
 
         /// <summary>Each frame.</summary>
@@ -92,16 +127,16 @@ namespace FireDepartment.UI
 
         private void Show()
         {
-            picture.sprite = pictures[card];
-            text.text = Texts.Get("fd_guide_" + (card + 1));
-            counter.text = card + 1 + "/" + Cards;
-            next.text = Texts.Get(card == Cards - 1 ? "fd_guide_close" : "fd_guide_next");
+            if (picture != null) picture.sprite = pictures[card];
+            text.text = Texts.Get(texts[card]);
+            counter.text = card + 1 + "/" + texts.Length;
+            next.text = Texts.Get(card == texts.Length - 1 ? "fd_guide_close" : "fd_guide_next");
         }
 
         private void Next()
         {
             card++;
-            if (card < Cards) Show();
+            if (card < texts.Length) Show();
             else Close();
         }
 
@@ -110,15 +145,18 @@ namespace FireDepartment.UI
         private void OnClosed()
         {
             current = null;
-            bool comesBack = gaveWay && !Settings.Current.guideSeen && GuideRules.ComesBack(card, Cards, returns);
-            firstCard = comesBack ? card : 0;
+            int index = (int)kind;
+            bool comesBack = gaveWay && GuideRules.ComesBack(card, texts.Length, Returns[index]);
+            FirstCard[index] = comesBack ? card : 0;
             if (comesBack)
             {
-                returns++;
+                Returns[index]++;
             }
             else
             {
-                Settings.Current.guideSeen = true;
+                // The welcome guide and the "What's new" card both count the version as seen: a new player never sees the card.
+                if (kind == Kind.Guide) Settings.Current.guideSeen = true;
+                Settings.Current.seenVersion = GuideRules.CurrentVersion;
                 Settings.Save();
             }
             foreach (Sprite shown in pictures)
