@@ -885,6 +885,14 @@
       "text": "予算を 10 ポイント下げてください。月に約 {4} の節約になり、サービスの品質も同じ割合で下がります。当面は{0}を増やさないでください。"
     },
     {
+      "key": "cityadvisor.advice.oversupply.fix.fire",
+      "text": "建物を置く余地があります。建物の近くに置いたのなら残してください。そうでなければ、当面は消防署を増やさないでください。"
+    },
+    {
+      "key": "cityadvisor.advice.oversupply.fixSave.fire",
+      "text": "建物の近くに置いたのなら残してください。そうでなければ予算を10ポイント下げてください。月に約{4}節約でき、サービス品質も同じ割合で下がります。"
+    },
+    {
       "key": "cityadvisor.advice.notNeeded.title",
       "text": "{0}: まだ不要です"
     },
@@ -2065,6 +2073,10 @@
       "text": "序盤は普通のことです。街が成長すれば埋まります。満員になるまで、この種類の建物はこれ以上建てないでください。収支がマイナスなら、予算を下げると節約できます(予算カード)。"
     },
     {
+      "key": "cityadvisor.fix.expenses.fire",
+      "text": "建物を置く余地があります。建物の近くに置いたのなら残してください。そうでなければ、当面は消防署を増やさないでください。"
+    },
+    {
       "key": "cityadvisor.status.networkExpenses",
       "text": "過大"
     },
@@ -2971,6 +2983,10 @@
     {
       "key": "cityadvisor.alert.land.note",
       "text": "地価が上がらないと、ゲームは建物を放棄します。"
+    },
+    {
+      "key": "cityadvisor.alert.land.otherMod",
+      "text": "このMODは地価を下げることもあります：{5}。"
     },
     {
       "key": "cityadvisor.alert.parking.title",
@@ -4653,6 +4669,10 @@
       "text": "地価を上げてください: 公園、治安、木のある歩道。またはゾーンの高さを下げてください。"
     },
     {
+      "key": "cityadvisor.risk.land.otherMod",
+      "text": "このMODは地価を下げることもあります：{2}。"
+    },
+    {
       "key": "cityadvisor.risk.noDown.title",
       "text": "降格できない{1}住宅: {0}"
     },
@@ -5079,6 +5099,14 @@
     {
       "key": "cityadvisor.lotCheck.ok",
       "text": "準備は整っています。ゲームは毎回少数の区画を建てるので、待ってください。"
+    },
+    {
+      "key": "cityadvisor.lotCheck.held",
+      "text": "準備はできていますが、ゲームの工事リストにこの区画がありません。MODが一定期間この区画を空けておくことがあります：{0}。"
+    },
+    {
+      "key": "cityadvisor.lotCheck.held.unnamed",
+      "text": "準備はできていますが、ゲームの工事リストにこの区画がありません。MODが一定期間この区画を空けておくことがあります。"
     },
     {
       "key": "cityadvisor.lotCheck.fix.utilities",

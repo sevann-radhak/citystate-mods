@@ -885,6 +885,14 @@
       "text": "예산을 10포인트 낮추세요. 월 약 {4}이(가) 절약되고 서비스 품질도 같은 비율로 떨어집니다. 당분간 더 짓지 마세요: {0}."
     },
     {
+      "key": "cityadvisor.advice.oversupply.fix.fire",
+      "text": "건물을 더 둘 자리가 있습니다. 건물 가까이에 두려고 지었다면 그대로 두세요. 아니라면 당분간 소방서를 더 짓지 마세요."
+    },
+    {
+      "key": "cityadvisor.advice.oversupply.fixSave.fire",
+      "text": "건물 가까이에 두려고 지었다면 그대로 두세요. 아니라면 예산을 10포인트 낮추세요: 한 달에 약 {4} 절약되고, 서비스 품질도 같은 비율로 떨어집니다."
+    },
+    {
       "key": "cityadvisor.advice.notNeeded.title",
       "text": "{0}: 아직 필요 없음"
     },
@@ -2065,6 +2073,10 @@
       "text": "초반에는 정상입니다. 도시가 자라면 채워집니다. 가득 찰 때까지 이 종류의 건물을 더 짓지 마세요. 수지가 마이너스이면 예산을 낮춰 돈을 아낄 수 있습니다(예산 카드)."
     },
     {
+      "key": "cityadvisor.fix.expenses.fire",
+      "text": "건물을 더 둘 자리가 있습니다. 건물 가까이에 두려고 지었다면 그대로 두세요. 아니라면 당분간 소방서를 더 짓지 마세요."
+    },
+    {
       "key": "cityadvisor.status.networkExpenses",
       "text": "과대"
     },
@@ -2971,6 +2983,10 @@
     {
       "key": "cityadvisor.alert.land.note",
       "text": "땅값이 오르지 않으면 게임이 건물을 버립니다."
+    },
+    {
+      "key": "cityadvisor.alert.land.otherMod",
+      "text": "이 모드는 땅값도 낮출 수 있습니다: {5}."
     },
     {
       "key": "cityadvisor.alert.parking.title",
@@ -4653,6 +4669,10 @@
       "text": "지가를 올리세요: 공원, 치안, 나무가 있는 보도. 또는 구역 높이를 낮추세요."
     },
     {
+      "key": "cityadvisor.risk.land.otherMod",
+      "text": "이 모드는 땅값도 낮출 수 있습니다: {2}."
+    },
+    {
       "key": "cityadvisor.risk.noDown.title",
       "text": "강등할 수 없는 {1} 주택: {0}"
     },
@@ -5079,6 +5099,14 @@
     {
       "key": "cityadvisor.lotCheck.ok",
       "text": "모두 준비됐습니다. 게임은 한 번에 몇 개의 부지만 짓으니 기다리세요."
+    },
+    {
+      "key": "cityadvisor.lotCheck.held",
+      "text": "모든 조건은 충족되었지만, 게임의 건설 목록에 이 필지가 없습니다. 모드가 일정 시간 이 필지를 비워 둘 수 있습니다: {0}."
+    },
+    {
+      "key": "cityadvisor.lotCheck.held.unnamed",
+      "text": "모든 조건은 충족되었지만, 게임의 건설 목록에 이 필지가 없습니다. 모드가 일정 시간 이 필지를 비워 둘 수 있습니다."
     },
     {
       "key": "cityadvisor.lotCheck.fix.utilities",

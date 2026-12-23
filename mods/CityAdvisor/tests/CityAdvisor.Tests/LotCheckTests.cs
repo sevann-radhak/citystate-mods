@@ -267,5 +267,21 @@ namespace CityAdvisor.Tests
             Assert.Null(LotCheckGuard.QueueAgrees(Upgrade(higher: Class("MC", land: false)), false));
             Assert.Null(LotCheckGuard.QueueAgrees(Upgrade(hasHigher: false), true));
         }
+
+        [Fact]
+        public void AnotherModThatKeepsTheLotOutOfTheQueueGivesNoAnswerNotAContradiction()
+        {
+            // 1.7.2: with otherModBuilds, a lot that should be in the queue but is not gives no answer. The other cases do not change.
+            Assert.Null(LotCheckGuard.QueueAgrees(Empty(Class("LC")), false, otherModBuilds: true));
+            Assert.False(LotCheckGuard.QueueAgrees(Empty(Class("LC")), false, otherModBuilds: false));
+            Assert.Null(LotCheckGuard.QueueAgrees(Upgrade(higher: Class("MC")), false, otherModBuilds: true));
+            Assert.Null(LotCheckGuard.QueueAgrees(Empty(Class("LC", demand: false)), false, otherModBuilds: true));
+            Assert.False(LotCheckGuard.QueueAgrees(Empty(Class("LC", demand: false)), false, otherModBuilds: false));
+
+            // In the queue but should not be: unchanged, with or without the other mod.
+            Assert.False(LotCheckGuard.QueueAgrees(Empty(LotMissing.Road, Class("LC")), true, otherModBuilds: true));
+            Assert.False(LotCheckGuard.QueueAgrees(Empty(LotMissing.Road, Class("LC")), true, otherModBuilds: false));
+            Assert.True(LotCheckGuard.QueueAgrees(Empty(Class("LC", demand: false)), true, otherModBuilds: true));
+        }
     }
 }

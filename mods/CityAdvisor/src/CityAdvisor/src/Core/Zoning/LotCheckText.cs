@@ -26,8 +26,22 @@ namespace CityAdvisor.src.Core.Zoning
     /// <summary>Turns a <see cref="LotCheckResult"/> into the lines and the action of the card (design 4.2, 4.4, 4.9.4, 4.9.5). Pure.</summary>
     public static class LotCheckText
     {
+        /// <summary>1.7.2: passes in a row that the lot was missing from the game's queue, before the text says a mod may hold it.</summary>
+        public const int HeldPasses = 2;
+
         /// <summary>Null when the lot has no list. The note is only the one of a business at its tallest height (1.7.0 C4).</summary>
         public static LotListView Build(LotCheckResult result, TextFormatter text)
+        {
+            return Build(result, text, 0, null);
+        }
+
+        /// <summary>
+        /// 1.7.2: as <see cref="Build(LotCheckResult, TextFormatter)"/>. When every line is met but the lot was missing from the game's queue
+        /// for <see cref="HeldPasses"/> passes in a row, the advice names the mods that may hold it (none named: the unnamed text).
+        /// </summary>
+        /// <param name="missedPasses">Passes in a row that the lot was missing from the queue (0 when it is not known).</param>
+        /// <param name="mods">The names of the mods that patch the game's queue. Empty when none is named.</param>
+        public static LotListView Build(LotCheckResult result, TextFormatter text, int missedPasses, IReadOnlyList<string> mods)
         {
             if (result != null && result.MaxHeight)
             {
@@ -57,9 +71,21 @@ namespace CityAdvisor.src.Core.Zoning
             {
                 Title = text.Get(result.Empty ? LotCheckKeys.TitleEmpty : result.Growth ? LotCheckKeys.TitleGrow : LotCheckKeys.TitleUp),
                 Lines = lines,
-                Advice = first < 0 ? text.Get(LotCheckKeys.Ok) : advice,
+                Advice = first < 0 ? ReadyText(missedPasses, mods, text) : advice,
                 Note = null,
             };
+        }
+
+        /// <summary>The text of a list with every line met: "ready", or (1.7.2) the lot held out of the queue by a mod.</summary>
+        private static string ReadyText(int missedPasses, IReadOnlyList<string> mods, TextFormatter text)
+        {
+            if (missedPasses < HeldPasses)
+            {
+                return text.Get(LotCheckKeys.Ok);
+            }
+            return mods != null && mods.Count > 0
+                ? text.Get(LotCheckKeys.Held, string.Join(", ", mods))
+                : text.Get(LotCheckKeys.HeldUnnamed);
         }
 
         /// <summary>The name of a class in the texts; the code itself when the game's name is unknown.</summary>

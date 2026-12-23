@@ -885,6 +885,14 @@
       "text": "Riduci il suo budget di 10 punti: fa risparmiare circa {4}/mese e la qualità del servizio scende nella stessa proporzione. Per ora non costruirne altri: {0}."
     },
     {
+      "key": "cityadvisor.advice.oversupply.fix.fire",
+      "text": "C'è spazio per altri edifici. Se l'hai messa vicino a loro, tienila. Se no, per ora non costruire altre stazioni."
+    },
+    {
+      "key": "cityadvisor.advice.oversupply.fixSave.fire",
+      "text": "Se l'hai messa vicino agli edifici, tienila. Se no, abbassa il suo budget di 10 punti: fa risparmiare circa {4}/mese e la qualità del servizio scende nella stessa proporzione."
+    },
+    {
       "key": "cityadvisor.advice.notNeeded.title",
       "text": "{0}: non serve ancora"
     },
@@ -2065,6 +2073,10 @@
       "text": "Normale all'inizio: la città crescerà fino a riempirlo. Non costruire altri edifici di questo tipo finché non si riempie. Con saldo negativo, un budget più basso fa risparmiare (scheda del budget)."
     },
     {
+      "key": "cityadvisor.fix.expenses.fire",
+      "text": "C'è spazio per altri edifici. Se l'hai messa vicino a loro, tienila. Se no, per ora non costruire altre stazioni."
+    },
+    {
       "key": "cityadvisor.status.networkExpenses",
       "text": "Sovradimensionato"
     },
@@ -2971,6 +2983,10 @@
     {
       "key": "cityadvisor.alert.land.note",
       "text": "Se il valore non sale, il gioco abbandona l'edificio."
+    },
+    {
+      "key": "cityadvisor.alert.land.otherMod",
+      "text": "Questo mod può anche abbassare il valore del terreno: {5}."
     },
     {
       "key": "cityadvisor.alert.parking.title",
@@ -4653,6 +4669,10 @@
       "text": "Alza il valore del terreno: parchi, sicurezza e marciapiedi alberati. Oppure abbassa l'altezza della zona."
     },
     {
+      "key": "cityadvisor.risk.land.otherMod",
+      "text": "Questo mod può anche abbassare il valore del terreno: {2}."
+    },
+    {
       "key": "cityadvisor.risk.noDown.title",
       "text": "Abitazioni di {1} che non possono scendere di classe: {0}"
     },
@@ -5079,6 +5099,14 @@
     {
       "key": "cityadvisor.lotCheck.ok",
       "text": "Tutto è pronto. Il gioco costruisce pochi lotti alla volta: aspetta."
+    },
+    {
+      "key": "cityadvisor.lotCheck.held",
+      "text": "Tutto è pronto, ma il gioco non ha questo lotto nella sua lista dei lavori. Un mod può tenerlo vuoto per un po': {0}."
+    },
+    {
+      "key": "cityadvisor.lotCheck.held.unnamed",
+      "text": "Tutto è pronto, ma il gioco non ha questo lotto nella sua lista dei lavori. Un mod può tenerlo vuoto per un po'."
     },
     {
       "key": "cityadvisor.lotCheck.fix.utilities",

@@ -885,6 +885,14 @@
       "text": "Bütçesini 10 puan düşür: ayda yaklaşık {4} tasarruf sağlar ve hizmet kalitesi aynı oranda düşer. Şimdilik daha fazla yapma: {0}."
     },
     {
+      "key": "cityadvisor.advice.oversupply.fix.fire",
+      "text": "Daha fazla bina için yer var. Onu bunların yakınına koyduysan kalsın. Değilse, şimdilik daha fazla itfaiye istasyonu yapma."
+    },
+    {
+      "key": "cityadvisor.advice.oversupply.fixSave.fire",
+      "text": "Binaların yakınına koyduysan kalsın. Değilse bütçesini 10 puan düşür: ayda yaklaşık {4} tasarruf sağlar ve hizmet kalitesi aynı oranda düşer."
+    },
+    {
       "key": "cityadvisor.advice.notNeeded.title",
       "text": "{0}: henüz gerekli değil"
     },
@@ -2065,6 +2073,10 @@
       "text": "Başlangıçta normaldir: şehir büyüdükçe dolacak. Dolana kadar bu türden daha fazla bina yapma. Bakiye negatifse, daha düşük bütçe para kazandırır (bütçe kartı)."
     },
     {
+      "key": "cityadvisor.fix.expenses.fire",
+      "text": "Daha fazla bina için yer var. Onu bunların yakınına koyduysan kalsın. Değilse, şimdilik daha fazla itfaiye istasyonu yapma."
+    },
+    {
       "key": "cityadvisor.status.networkExpenses",
       "text": "Fazla büyük"
     },
@@ -2971,6 +2983,10 @@
     {
       "key": "cityadvisor.alert.land.note",
       "text": "Değer yükselmezse oyun binayı terk eder."
+    },
+    {
+      "key": "cityadvisor.alert.land.otherMod",
+      "text": "Bu mod arazi değerini de düşürebilir: {5}."
     },
     {
       "key": "cityadvisor.alert.parking.title",
@@ -4653,6 +4669,10 @@
       "text": "Arazi değerini artırın: parklar, güvenlik ve ağaçlı kaldırımlar. Ya da bölgenin yüksekliğini düşürün."
     },
     {
+      "key": "cityadvisor.risk.land.otherMod",
+      "text": "Bu mod arazi değerini de düşürebilir: {2}."
+    },
+    {
       "key": "cityadvisor.risk.noDown.title",
       "text": "Sınıf düşemeyen '{1}' konutları: {0}"
     },
@@ -5079,6 +5099,14 @@
     {
       "key": "cityadvisor.lotCheck.ok",
       "text": "Her şey hazır. Oyun her seferinde birkaç parseli inşa eder: bekle."
+    },
+    {
+      "key": "cityadvisor.lotCheck.held",
+      "text": "Her şey hazır, ama oyunun yapım listesinde bu parsel yok. Bir mod bu parseli bir süre boş tutabilir: {0}."
+    },
+    {
+      "key": "cityadvisor.lotCheck.held.unnamed",
+      "text": "Her şey hazır, ama oyunun yapım listesinde bu parsel yok. Bir mod bu parseli bir süre boş tutabilir."
     },
     {
       "key": "cityadvisor.lotCheck.fix.utilities",

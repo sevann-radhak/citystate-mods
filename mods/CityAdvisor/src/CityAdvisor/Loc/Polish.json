@@ -885,6 +885,14 @@
       "text": "Zmniejsz jego budżet o 10 punktów: oszczędza to około {4}/mies., a jakość usługi spada w tej samej proporcji. Na razie nie buduj więcej: {0}."
     },
     {
+      "key": "cityadvisor.advice.oversupply.fix.fire",
+      "text": "Jest miejsce na więcej budynków. Jeśli postawiłeś ją blisko nich, zostaw. Jeśli nie, na razie nie buduj więcej remiz."
+    },
+    {
+      "key": "cityadvisor.advice.oversupply.fixSave.fire",
+      "text": "Jeśli postawiłeś ją blisko budynków, zostaw. Jeśli nie, obniż jej budżet o 10 punktów: oszczędza około {4}/mies., a jakość usługi spada w tej samej proporcji."
+    },
+    {
       "key": "cityadvisor.advice.notNeeded.title",
       "text": "{0}: jeszcze niepotrzebne"
     },
@@ -2065,6 +2073,10 @@
       "text": "Na początku to normalne: miasto dorośnie do tego budynku. Nie buduj więcej takich budynków, dopóki się nie zapełni. Przy ujemnym bilansie niższy budżet oszczędza pieniądze (karta budżetu)."
     },
     {
+      "key": "cityadvisor.fix.expenses.fire",
+      "text": "Jest miejsce na więcej budynków. Jeśli postawiłeś ją blisko nich, zostaw. Jeśli nie, na razie nie buduj więcej remiz."
+    },
+    {
       "key": "cityadvisor.status.networkExpenses",
       "text": "Za duży"
     },
@@ -2971,6 +2983,10 @@
     {
       "key": "cityadvisor.alert.land.note",
       "text": "Jeśli wartość nie wzrośnie, gra porzuca budynek."
+    },
+    {
+      "key": "cityadvisor.alert.land.otherMod",
+      "text": "Ten mod może też obniżyć wartość gruntu: {5}."
     },
     {
       "key": "cityadvisor.alert.parking.title",
@@ -4653,6 +4669,10 @@
       "text": "Podnieś wartość terenu: parki, bezpieczeństwo i chodniki z drzewami. Albo obniż wysokość strefy."
     },
     {
+      "key": "cityadvisor.risk.land.otherMod",
+      "text": "Ten mod może też obniżyć wartość gruntu: {2}."
+    },
+    {
       "key": "cityadvisor.risk.noDown.title",
       "text": "Domy klasy „{1}”, które nie mogą spaść o klasę: {0}"
     },
@@ -5079,6 +5099,14 @@
     {
       "key": "cityadvisor.lotCheck.ok",
       "text": "Wszystko gotowe. Gra buduje kilka działek naraz: poczekaj."
+    },
+    {
+      "key": "cityadvisor.lotCheck.held",
+      "text": "Wszystko gotowe, ale gra nie ma tej działki na liście budowy. Mod może ją przez chwilę trzymać pustą: {0}."
+    },
+    {
+      "key": "cityadvisor.lotCheck.held.unnamed",
+      "text": "Wszystko gotowe, ale gra nie ma tej działki na liście budowy. Mod może ją przez chwilę trzymać pustą."
     },
     {
       "key": "cityadvisor.lotCheck.fix.utilities",

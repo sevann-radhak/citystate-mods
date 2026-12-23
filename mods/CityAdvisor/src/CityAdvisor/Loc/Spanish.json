@@ -881,6 +881,14 @@
       "text": "Baja 10 puntos su presupuesto: ahorra unos {4}/mes y su calidad de servicio baja en la misma proporción. No construyas más {0} por ahora."
     },
     {
+      "key": "cityadvisor.advice.oversupply.fix.fire",
+      "text": "Tiene plazas para más edificios. Si la pusiste para estar cerca de ellos, déjala. Si no, no construyas más estaciones por ahora."
+    },
+    {
+      "key": "cityadvisor.advice.oversupply.fixSave.fire",
+      "text": "Si la pusiste para estar cerca de los edificios, déjala. Si no, baja 10 puntos su presupuesto: ahorra unos {4}/mes y su calidad de servicio baja en la misma proporción."
+    },
+    {
       "key": "cityadvisor.advice.notNeeded.title",
       "text": "{0}: aún no hace falta"
     },
@@ -2061,6 +2069,10 @@
       "text": "Normal al inicio: la ciudad crecerá hasta llenarlo. No construyas más de este tipo hasta que se llene. Con balance negativo, un presupuesto más bajo ahorra dinero (tarjeta de presupuesto)."
     },
     {
+      "key": "cityadvisor.fix.expenses.fire",
+      "text": "Tiene plazas para más edificios. Si la pusiste para estar cerca de ellos, déjala. Si no, no construyas más estaciones por ahora."
+    },
+    {
       "key": "cityadvisor.status.networkExpenses",
       "text": "Sobredimensionado"
     },
@@ -2967,6 +2979,10 @@
     {
       "key": "cityadvisor.alert.land.note",
       "text": "Si el valor no sube, el juego abandona el edificio."
+    },
+    {
+      "key": "cityadvisor.alert.land.otherMod",
+      "text": "Este mod también puede bajar el valor del suelo: {5}."
     },
     {
       "key": "cityadvisor.alert.parking.title",
@@ -4649,6 +4665,10 @@
       "text": "Sube el valor del terreno: parques, seguridad y aceras con árboles. O baja la altura de la zona."
     },
     {
+      "key": "cityadvisor.risk.land.otherMod",
+      "text": "Este mod también puede bajar el valor del suelo: {2}."
+    },
+    {
       "key": "cityadvisor.risk.noDown.title",
       "text": "Viviendas de {1} que no pueden bajar de clase: {0}"
     },
@@ -5075,6 +5095,14 @@
     {
       "key": "cityadvisor.lotCheck.ok",
       "text": "Todo está listo. El juego construye pocos lotes cada vez: espera."
+    },
+    {
+      "key": "cityadvisor.lotCheck.held",
+      "text": "Todo está listo, pero el juego no tiene esta parcela en su lista de obras. Un mod puede dejarla vacía un tiempo: {0}."
+    },
+    {
+      "key": "cityadvisor.lotCheck.held.unnamed",
+      "text": "Todo está listo, pero el juego no tiene esta parcela en su lista de obras. Un mod puede dejarla vacía un tiempo."
     },
     {
       "key": "cityadvisor.lotCheck.fix.utilities",

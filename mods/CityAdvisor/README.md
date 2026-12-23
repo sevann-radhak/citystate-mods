@@ -2,7 +2,13 @@
 
 A read-only advisor for Citystate Metropolis. It shows public services, explains problems, and proposes where to build next. It never changes the city.
 
-**Version:** 1.7.1 · **Languages:** 14 · **Tests:** 1897 (+27 local contract tests) · **License:** MIT
+**Version:** 1.7.2 · **Languages:** 14 · **Tests:** 1901 (+27 local contract tests) · **License:** MIT
+
+## Changes in 1.7.2
+
+- **Fire Department 1.2.** A burned lot stays empty for a while. The game does not queue it in the usual way. When every step of the list is met and another mod keeps the lot out of the queue, the card says so and names the mod, instead of saying the list is wrong.
+- **Land value.** When another mod also lowers the land value, the land cards add a note with its name. No name known, no note.
+- **Fire stations.** No budget card for a fire station: a lower budget lowers its service quality, so the card would be wrong. The fire texts for expenses and oversupply now say what to do for a station.
 
 ## Changes in 1.7.1
 

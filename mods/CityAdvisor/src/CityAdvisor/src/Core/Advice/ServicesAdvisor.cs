@@ -1110,6 +1110,10 @@ namespace CityAdvisor.src.Core.Advising
                 {
                     continue;
                 }
+                if (g.Key == CoverageService.Fire)
+                {
+                    continue;   // 1.7.2: a fire station is placed near the buildings it serves; a lower budget lowers its quality, not a saving
+                }
                 List<BuildingReport> list = g.ToList();
                 float saving = list.Sum(b => b.Snapshot.MonthlyCost * (b.Snapshot.BuildingBudget - LowerBudgetTo) / b.Snapshot.BuildingBudget);
                 if (saving < 1f)

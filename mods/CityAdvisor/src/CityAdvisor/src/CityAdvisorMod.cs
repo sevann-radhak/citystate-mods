@@ -604,6 +604,7 @@ namespace CityAdvisor.src
             homeCard.Create(map.CardRect, CloseHomeCard, OpenCityClass);   // 1.7.0 A6: its own canvas, at the windows' order
             homeCardLot = homeCardClosedLot = homeCardForcedLot = -1;
             lotQueueContradictions = lotRuleContradictions = lotWorkContradictions = lotBrakeContradictions = 0;
+            lotHeldLot = -1;
             ForgetLotList();
             lotListFailed = false;
             overlay.Create();
@@ -3112,6 +3113,9 @@ namespace CityAdvisor.src
         private int lotWorkContradictions;
         private LotCheckResult lotPrevList;   // The list of the lot read last
         private int lotPrevLot = -1;
+        // 1.7.2: a lot that another mod keeps out of the game's queue. The passes in a row it was missing from the queue (CheckLotQueue).
+        private int lotHeldLot = -1;
+        private int lotHeldPasses;
         private LotState lotPrevState;
         private EstateType lotPrevEstate;
         private bool lotListFailed;           // The failure is logged once per city
@@ -3203,6 +3207,7 @@ namespace CityAdvisor.src
         {
             lotPrevList = null;
             lotPrevLot = -1;
+            lotHeldPasses = 0;
         }
 
         private void FillHomeCard(int lot)
@@ -3287,7 +3292,10 @@ namespace CityAdvisor.src
                 lotPrevState = now;
                 lotPrevEstate = lu.estate;
 
-                view = LotCheckText.Build(result, formatter);
+                // 1.7.2: the passes this lot was missing from the game's queue, and the mods that keep it out (none named: the unnamed text).
+                int missed = lot == lotHeldLot ? lotHeldPasses : 0;
+                view = LotCheckText.Build(result, formatter, missed,
+                    CityAdvisor.src.Core.Robustness.PatchReport.NamesOn(contract.Patches, "Economy.DevelopLot"));
                 if (view != null && result.Growth && contract.Growth)
                 {
                     // 1.7.0 C3: the productivity block. The self-check hides its brake after 3 disagreements in a row.
@@ -3360,7 +3368,18 @@ namespace CityAdvisor.src
             }
             try
             {
-                bool? agrees = LotCheckGuard.QueueAgrees(lotPrevList, LotCheckReader.InQueue(lu));
+                // 1.7.2: another mod may keep the lot out of the queue for a time. The passes in a row it is missing are counted here,
+                // and reset when the lot changes or the lot enters the queue.
+                bool inQueue = LotCheckReader.InQueue(lu);
+                bool otherModBuilds = CityAdvisor.src.Core.Robustness.PatchReport.ModsOn(contract.Patches, "Economy.DevelopLot");
+                if (lotHeldLot != lotPrevLot)
+                {
+                    lotHeldLot = lotPrevLot;
+                    lotHeldPasses = 0;
+                }
+                lotHeldPasses = inQueue || !otherModBuilds ? 0 : lotHeldPasses + 1;
+
+                bool? agrees = LotCheckGuard.QueueAgrees(lotPrevList, inQueue, otherModBuilds);
                 lotQueueContradictions = LotCheckGuard.Next(lotQueueContradictions, agrees);
                 if (LotCheckGuard.Hidden(lotQueueContradictions))
                 {

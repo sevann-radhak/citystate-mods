@@ -147,7 +147,7 @@ namespace CityAdvisor.Tests
             Assert.Equal(TextKeys.CostValue, FireKeys.Of(TextKeys.CostValue, false));
             Assert.Equal(TextKeys.CostValue + ".fire", FireKeys.Of(TextKeys.CostValue, true));
             Assert.Equal(AdviceKeys.FixBuild, FireKeys.Of(AdviceKeys.FixBuild, true));   // No number of users: one form
-            Assert.Equal(19, FireKeys.Keys.Count());
+            Assert.Equal(22, FireKeys.Keys.Count());   // 1.7.2: + fix.expenses, oversupply.fix, oversupply.fixSave
         }
 
         [Fact]

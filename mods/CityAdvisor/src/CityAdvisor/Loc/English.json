@@ -881,6 +881,14 @@
       "text": "Lower its budget by 10 points: it saves about {4}/month, and its service quality falls in the same proportion. Do not build more {0} for now."
     },
     {
+      "key": "cityadvisor.advice.oversupply.fix.fire",
+      "text": "Keep it if you built it near the buildings it serves. If not, build no more stations for now. It has room for more buildings."
+    },
+    {
+      "key": "cityadvisor.advice.oversupply.fixSave.fire",
+      "text": "If you built it to be near the buildings, keep it. If not, lower its budget by 10 points: it saves about {4}/month and its service quality goes down by the same share."
+    },
+    {
       "key": "cityadvisor.advice.notNeeded.title",
       "text": "{0}: not needed yet"
     },
@@ -2061,6 +2069,10 @@
       "text": "Normal at the start: the city grows into it. Do not build more of this type until it fills up. With a negative balance, a lower budget saves money (budget card)."
     },
     {
+      "key": "cityadvisor.fix.expenses.fire",
+      "text": "Keep it if you built it near the buildings it serves. If not, build no more stations for now. It has room for more buildings."
+    },
+    {
       "key": "cityadvisor.status.networkExpenses",
       "text": "Oversized"
     },
@@ -2967,6 +2979,10 @@
     {
       "key": "cityadvisor.alert.land.note",
       "text": "If the value does not rise, the game abandons the building."
+    },
+    {
+      "key": "cityadvisor.alert.land.otherMod",
+      "text": "This mod can also lower the land value: {5}."
     },
     {
       "key": "cityadvisor.alert.parking.title",
@@ -4649,6 +4665,10 @@
       "text": "Raise the land value: parks, safety and sidewalks with trees. Or lower the height of the zone."
     },
     {
+      "key": "cityadvisor.risk.land.otherMod",
+      "text": "This mod can also lower the land value: {2}."
+    },
+    {
       "key": "cityadvisor.risk.noDown.title",
       "text": "{1} homes that cannot move down a class: {0}"
     },
@@ -5075,6 +5095,14 @@
     {
       "key": "cityadvisor.lotCheck.ok",
       "text": "Everything is ready. The game builds a few lots each time: wait."
+    },
+    {
+      "key": "cityadvisor.lotCheck.held",
+      "text": "Everything is ready, but the game does not have this lot in its building list. A mod may keep it empty for a time: {0}."
+    },
+    {
+      "key": "cityadvisor.lotCheck.held.unnamed",
+      "text": "Everything is ready, but the game does not have this lot in its building list. A mod may keep it empty for a time."
     },
     {
       "key": "cityadvisor.lotCheck.fix.utilities",

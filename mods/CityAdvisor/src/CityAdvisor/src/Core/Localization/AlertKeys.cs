@@ -42,6 +42,7 @@ namespace CityAdvisor.src.Core.Localization
         public const string LandFixAir = Prefix + "land.fixAir";
         public const string LandFixRoad = Prefix + "land.fixRoad";
         public const string LandNote = Prefix + "land.note";
+        public const string LandOtherMod = Prefix + "land.otherMod";   // 1.7.2: another mod also lowers the land value: {5} the mods
 
         public const string ParkingTitle = Prefix + "parking.title";
         public const string ParkingCause = Prefix + "parking.cause";
@@ -80,7 +81,7 @@ namespace CityAdvisor.src.Core.Localization
                     JobsCause, JobsFixZone, JobsFixTax, JobsFixTaxOnly, JobsFixRoute, JobsSector, JobsGrowthTitle, JobsStopTitle, JobsNoteSmall,
                     JobsGrowthFixZone, JobsGrowthFixRoute,
                     WorkersCause, WorkersFix, WorkersJobless, WorkersCauseHired, WorkersFixWait, WorkersFixRoute, WorkersFixNew,
-                    LandCause, LandFixSecurity, LandFixAir, LandFixRoad, LandNote, ParkingCause, ParkingFix, AccessCause, AccessFix,
+                    LandCause, LandFixSecurity, LandFixAir, LandFixRoad, LandNote, LandOtherMod, ParkingCause, ParkingFix, AccessCause, AccessFix,
                     FloodCause, FloodFix, PartSecurity, PartAir, PartRoad,
                 };
                 foreach (string title in Titles)

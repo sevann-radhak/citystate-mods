@@ -113,6 +113,40 @@ namespace CityAdvisor.src.Core.Robustness
                 || (h.Guard == PatchGuard.Wealth && !wealthOk) || (h.Guard == PatchGuard.Investment && !investmentOk)));
         }
 
+        /// <summary>
+        /// 1.7.2: whether another mod patches a game method. A coroutine (for example Economy.DevelopLot) is patched on its
+        /// MoveNext, whose declaring class is "&lt;Name&gt;d__N", so that name counts too.
+        /// </summary>
+        /// <param name="method">"Class.Method", as <see cref="PatchHit.Method"/> is written.</param>
+        public static bool ModsOn(IEnumerable<PatchHit> hits, string method)
+        {
+            return (hits ?? Enumerable.Empty<PatchHit>()).Any(h => SameMethod(h.Method, method));
+        }
+
+        /// <summary>1.7.2: the clean names of the mods that patch a game method (see <see cref="ModsOn"/>). Empty when none is named.</summary>
+        public static IReadOnlyList<string> NamesOn(IEnumerable<PatchHit> hits, string method)
+        {
+            return Names((hits ?? Enumerable.Empty<PatchHit>())
+                .Where(h => SameMethod(h.Method, method))
+                .SelectMany(h => h.Mods ?? Array.Empty<string>()));
+        }
+
+        private static bool SameMethod(string hit, string method)
+        {
+            if (string.IsNullOrEmpty(hit) || string.IsNullOrEmpty(method))
+            {
+                return false;
+            }
+
+            if (hit == method)
+            {
+                return true;
+            }
+
+            int dot = method.LastIndexOf('.');
+            return dot >= 0 && hit.StartsWith("<" + method.Substring(dot + 1) + ">", StringComparison.Ordinal);
+        }
+
         /// <summary>The names of all mods of these hits, once each.</summary>
         public static IReadOnlyList<string> ModsOf(IEnumerable<PatchHit> hits)
         {

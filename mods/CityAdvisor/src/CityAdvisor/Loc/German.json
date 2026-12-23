@@ -885,6 +885,14 @@
       "text": "Senke sein Budget um 10 Punkte: Das spart etwa {4}/Monat und seine Dienstqualität sinkt im gleichen Verhältnis. Baue vorerst nicht mehr davon: {0}."
     },
     {
+      "key": "cityadvisor.advice.oversupply.fix.fire",
+      "text": "Sie hat Platz für mehr Gebäude. Wenn du sie nahe bei ihnen gebaut hast, behalte sie. Wenn nicht, baue vorerst keine weiteren Feuerwachen."
+    },
+    {
+      "key": "cityadvisor.advice.oversupply.fixSave.fire",
+      "text": "Wenn du sie nahe bei den Gebäuden gebaut hast, behalte sie. Wenn nicht, senke ihr Budget um 10 Punkte: das spart etwa {4} im Monat, und ihre Dienstqualität sinkt im gleichen Verhältnis."
+    },
+    {
       "key": "cityadvisor.advice.notNeeded.title",
       "text": "{0}: noch nicht nötig"
     },
@@ -2065,6 +2073,10 @@
       "text": "Am Anfang normal: die Stadt wächst hinein. Baue nicht mehr von dieser Art, bis es voll ist. Bei negativem Saldo spart ein niedrigeres Budget Geld (Budgetkarte)."
     },
     {
+      "key": "cityadvisor.fix.expenses.fire",
+      "text": "Sie hat Platz für mehr Gebäude. Wenn du sie nahe bei ihnen gebaut hast, behalte sie. Wenn nicht, baue vorerst keine weiteren Feuerwachen."
+    },
+    {
       "key": "cityadvisor.status.networkExpenses",
       "text": "Zu groß"
     },
@@ -2971,6 +2983,10 @@
     {
       "key": "cityadvisor.alert.land.note",
       "text": "Steigt der Wert nicht, gibt das Spiel das Gebäude auf."
+    },
+    {
+      "key": "cityadvisor.alert.land.otherMod",
+      "text": "Dieser Mod kann den Grundstückswert auch senken: {5}."
     },
     {
       "key": "cityadvisor.alert.parking.title",
@@ -4653,6 +4669,10 @@
       "text": "Heben Sie den Bodenwert: Parks, Sicherheit und Gehwege mit Bäumen. Oder senken Sie die Höhe der Zone."
     },
     {
+      "key": "cityadvisor.risk.land.otherMod",
+      "text": "Dieser Mod kann den Grundstückswert auch senken: {2}."
+    },
+    {
       "key": "cityadvisor.risk.noDown.title",
       "text": "Wohnungen ({1}), die nicht absteigen können: {0}"
     },
@@ -5079,6 +5099,14 @@
     {
       "key": "cityadvisor.lotCheck.ok",
       "text": "Alles ist bereit. Das Spiel baut jedes Mal ein paar Grundstücke: warte."
+    },
+    {
+      "key": "cityadvisor.lotCheck.held",
+      "text": "Alles ist bereit, aber das Spiel hat dieses Grundstück nicht in seiner Bauliste. Ein Mod kann es eine Zeit lang leer halten: {0}."
+    },
+    {
+      "key": "cityadvisor.lotCheck.held.unnamed",
+      "text": "Alles ist bereit, aber das Spiel hat dieses Grundstück nicht in seiner Bauliste. Ein Mod kann es eine Zeit lang leer halten."
     },
     {
       "key": "cityadvisor.lotCheck.fix.utilities",

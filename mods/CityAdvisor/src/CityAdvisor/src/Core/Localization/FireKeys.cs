@@ -1,3 +1,4 @@
+using CityAdvisor.src.Core.Domain;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -32,6 +33,9 @@ namespace CityAdvisor.src.Core.Localization
             CoverageKeys.PlanWhy,
             CoverageKeys.PlanWhyFull,
             CoverageKeys.PlanBuild,
+            ProblemKeys.Fix(ProblemId.Expenses),   // 1.7.2: "cityadvisor.fix.expenses": the fire station's words for a budget
+            AdviceKeys.OversupplyFix,              // 1.7.2
+            AdviceKeys.OversupplyFixSave,          // 1.7.2
         };
 
         /// <summary>The key to use: the fire form when the text is about a fire station and has one; else the key itself (null stays null).</summary>

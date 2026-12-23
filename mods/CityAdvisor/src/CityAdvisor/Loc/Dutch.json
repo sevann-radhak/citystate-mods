@@ -885,6 +885,14 @@
       "text": "Verlaag het budget met 10 punten: dat bespaart ongeveer {4}/maand en de kwaliteit van de dienst daalt in dezelfde verhouding. Bouw voorlopig niet meer van: {0}."
     },
     {
+      "key": "cityadvisor.advice.oversupply.fix.fire",
+      "text": "Er is ruimte voor meer gebouwen. Als je hem dichtbij die gebouwen zette, houd hem. Zo niet, bouw voorlopig geen stations meer."
+    },
+    {
+      "key": "cityadvisor.advice.oversupply.fixSave.fire",
+      "text": "Als je hem dichtbij de gebouwen zette, houd hem. Zo niet, verlaag het budget met 10 punten: dat bespaart ongeveer {4}/maand en de dienstkwaliteit daalt in dezelfde verhouding."
+    },
+    {
       "key": "cityadvisor.advice.notNeeded.title",
       "text": "{0}: nog niet nodig"
     },
@@ -2065,6 +2073,10 @@
       "text": "Normaal in het begin: de stad groeit erin. Bouw er niet meer van dit type tot het vol zit. Met een negatief saldo bespaart een lager budget geld (budgetkaart)."
     },
     {
+      "key": "cityadvisor.fix.expenses.fire",
+      "text": "Er is ruimte voor meer gebouwen. Als je hem dichtbij die gebouwen zette, houd hem. Zo niet, bouw voorlopig geen stations meer."
+    },
+    {
       "key": "cityadvisor.status.networkExpenses",
       "text": "Te groot"
     },
@@ -2971,6 +2983,10 @@
     {
       "key": "cityadvisor.alert.land.note",
       "text": "Als de waarde niet stijgt, laat het spel het gebouw verlaten."
+    },
+    {
+      "key": "cityadvisor.alert.land.otherMod",
+      "text": "Deze mod kan de grondwaarde ook verlagen: {5}."
     },
     {
       "key": "cityadvisor.alert.parking.title",
@@ -4653,6 +4669,10 @@
       "text": "Verhoog de grondwaarde: parken, veiligheid en stoepen met bomen. Of verlaag de hoogte van de zone."
     },
     {
+      "key": "cityadvisor.risk.land.otherMod",
+      "text": "Deze mod kan de grondwaarde ook verlagen: {2}."
+    },
+    {
       "key": "cityadvisor.risk.noDown.title",
       "text": "Woningen met {1} die geen klasse kunnen dalen: {0}"
     },
@@ -5079,6 +5099,14 @@
     {
       "key": "cityadvisor.lotCheck.ok",
       "text": "Alles is klaar. Het spel bouwt elke keer een paar percelen: wacht."
+    },
+    {
+      "key": "cityadvisor.lotCheck.held",
+      "text": "Alles is klaar, maar het spel heeft dit perceel niet in zijn bouwlijst. Een mod kan het een tijd leeg houden: {0}."
+    },
+    {
+      "key": "cityadvisor.lotCheck.held.unnamed",
+      "text": "Alles is klaar, maar het spel heeft dit perceel niet in zijn bouwlijst. Een mod kan het een tijd leeg houden."
     },
     {
       "key": "cityadvisor.lotCheck.fix.utilities",

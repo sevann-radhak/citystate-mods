@@ -317,12 +317,21 @@ namespace CityAdvisor.src.Core.Advising
             float value = part == LandPart.Security ? worst?.Security ?? 0f : part == LandPart.Air ? worst?.Air ?? 0f : worst?.Road ?? 0f;
             string partKey = part == LandPart.Security ? AlertKeys.PartSecurity : part == LandPart.Air ? AlertKeys.PartAir : AlertKeys.PartRoad;
             string fix = part == LandPart.Security ? AlertKeys.LandFixSecurity : part == LandPart.Air ? AlertKeys.LandFixAir : AlertKeys.LandFixRoad;
+            // 1.7.2: another mod that lowers the land value (UpdateRealtimeStats) is named in a note. No name known: no note.
+            IReadOnlyList<string> otherMods = CityAdvisor.src.Core.Robustness.PatchReport.NamesOn(city.State?.Contract?.Patches,
+                "LotUtils.UpdateRealtimeStats");
+            var args = new List<object> { count, Rounding.Whole(worst?.LandValue ?? 0f), Rounding.Whole(worst?.Needed ?? 0f), new TextRef(partKey), Rounding.Whole(value) };
+            if (otherMods.Count > 0)
+            {
+                args.Add(string.Join(", ", otherMods));   // {5}
+            }
             return Base("alert|land", AlertKeys.LandTitle, count, Impact.Economy, counts, city, GameAlert.LandValue) with
             {
                 CauseKey = AlertKeys.LandCause,
                 FixKey = fix,
                 ConsequenceKey = AlertKeys.LandNote,
-                Args = new object[] { count, Rounding.Whole(worst?.LandValue ?? 0f), Rounding.Whole(worst?.Needed ?? 0f), new TextRef(partKey), Rounding.Whole(value) },
+                NoteKey = otherMods.Count > 0 ? AlertKeys.LandOtherMod : null,
+                Args = args.ToArray(),
             };
         }
 
