@@ -13,8 +13,23 @@ namespace CityAdvisor.src.Core.Analysis
         /// <summary>Median monthly cost of the open, non-utility buildings of a category. 0 when there are none.</summary>
         public static float MedianCost(IEnumerable<BuildingReport> buildings, Category category)
         {
-            List<float> costs = buildings
-                .Where(b => b.Category == category && b.IsOpen && !category.IsUtility() && b.Snapshot.MonthlyCost > 0f)
+            return MedianCost(buildings.Where(b => b.Category == category));
+        }
+
+        /// <summary>
+        /// 1.7.1: the median for one building: its category, but a fire station is compared only with fire stations, and a police
+        /// station never with a fire station (the game gives them different costs).
+        /// </summary>
+        public static float MedianCostFor(IEnumerable<BuildingReport> buildings, BuildingReport building)
+        {
+            bool fire = ServiceKinds.IsFire(building.Snapshot);
+            return MedianCost(buildings.Where(b => b.Category == building.Category && ServiceKinds.IsFire(b.Snapshot) == fire));
+        }
+
+        private static float MedianCost(IEnumerable<BuildingReport> same)
+        {
+            List<float> costs = same
+                .Where(b => b.IsOpen && !b.Category.IsUtility() && b.Snapshot.MonthlyCost > 0f)
                 .Select(b => b.Snapshot.MonthlyCost)
                 .OrderBy(c => c)
                 .ToList();

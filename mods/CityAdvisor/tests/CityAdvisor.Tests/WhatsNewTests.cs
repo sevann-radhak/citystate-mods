@@ -57,8 +57,28 @@ namespace CityAdvisor.Tests
             Assert.Equal(new[] { TextKeys.WhatsNewV170BusinessTitle, TextKeys.WhatsNewV170BusTitle, TextKeys.WhatsNewV160ResultTitle }, WhatsNew.CardsFor("1.3.1").Select(c => c.TitleKey));
         }
 
+        [Fact]
+        public void A170PlayerSeesOnlyTheFireCard()
+        {
+            Assert.Equal(new[] { TextKeys.WhatsNewV171FireTitle }, WhatsNew.CardsFor("1.7.0").Select(c => c.TitleKey));
+        }
+
+        [Fact]
+        public void A160PlayerSeesTheTwoCardsOf170AndThenTheFireCard()
+        {
+            Assert.Equal(new[] { TextKeys.WhatsNewV170BusinessTitle, TextKeys.WhatsNewV170BusTitle, TextKeys.WhatsNewV171FireTitle }, WhatsNew.CardsFor("1.6.0").Select(c => c.TitleKey));
+        }
+
+        [Fact]
+        public void AMinorCardNeverTakesThePlaceOfAMainOne()
+        {
+            WhatsNewCard[] table = { Card("1.3.1", "small") with { Minor = true }, Card("1.3.0", "c"), Card("1.2.1", "b"), Card("1.2.0", "a") };
+            Assert.Equal(new[] { "t.c", "t.b", "t.a" }, WhatsNew.CardsFor(table, "1.1.0", "1.3.1").Select(c => c.TitleKey));
+            Assert.Equal(new[] { "t.c", "t.small" }, WhatsNew.CardsFor(table, "1.2.1", "1.3.1").Select(c => c.TitleKey));
+        }
+
         [Theory]
-        [InlineData("1.7.0")]
+        [InlineData("1.7.1")]
         [InlineData("2.0")]
         public void APlayerWhoSawThisVersionSeesNothing(string lastSeen)
         {
@@ -273,6 +293,8 @@ namespace CityAdvisor.Tests
         }
 
         [Theory]
+        [InlineData("1.7.0")]
+        [InlineData("1.6.0")]
         [InlineData("1.5.0")]
         [InlineData("1.4.2")]
         [InlineData("1.4.1")]
@@ -314,6 +336,16 @@ namespace CityAdvisor.Tests
                     t[TextKeys.WhatsNewV160ResultTitle], t[TextKeys.WhatsNewV160ResultBody],
                 };
                 Assert.True(Seconds(news, 3) <= 15.0, file + " news: " + Seconds(news, 3) + " s");
+
+                // 1.7.1: a player from 1.6.0 reads the two cards of 1.7.0 and the fire card.
+                var from160 = new List<string>
+                {
+                    t[TextKeys.WhatsNewTitle],
+                    t[TextKeys.WhatsNewV170BusinessTitle], t[TextKeys.WhatsNewV170BusinessBody],
+                    t[TextKeys.WhatsNewV170BusTitle], t[TextKeys.WhatsNewV170BusBody],
+                    t[TextKeys.WhatsNewV171FireTitle], t[TextKeys.WhatsNewV171FireBody],
+                };
+                Assert.True(Seconds(from160, 3) <= 15.0, file + " news from 1.6.0: " + Seconds(from160, 3) + " s");
 
                 var tour = new List<string>();
                 for (int i = 1; i <= WelcomeTour.StepCount; i++)

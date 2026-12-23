@@ -5187,6 +5187,90 @@
     {
       "key": "cityadvisor.zone.cause.turn",
       "text": "ถึงคิวการสร้าง"
+    },
+    {
+      "key": "cityadvisor.cause.overCapacity.fire",
+      "text": "อาคาร {0} หลังสำหรับ {1} ที่ ({2}%)"
+    },
+    {
+      "key": "cityadvisor.cause.full.fire",
+      "text": "อาคาร {0} หลังสำหรับ {1} ที่ ({2}%)"
+    },
+    {
+      "key": "cityadvisor.cause.fewWorkers.fire",
+      "text": "งานถูกเติมแล้ว {0} จาก {1} ตำแหน่ง ถ้างานเต็มทั้งหมด: {2} ที่สำหรับอาคาร {3} หลัง"
+    },
+    {
+      "key": "cityadvisor.cause.expenses.fire",
+      "text": "อาคาร {0} หลังสำหรับ {1} ที่เมื่อมีพนักงานครบ เกมระบุว่าเป็นเงินที่สูญเปล่า"
+    },
+    {
+      "key": "cityadvisor.cause.expensesStaff.fire",
+      "text": "ใหญ่เกินไปสำหรับอาคาร {0} หลัง (มี {1} ที่เมื่อมีคนงานครบ) และงานถูกเติมเพียง {2} จาก {3} ตำแหน่ง"
+    },
+    {
+      "key": "cityadvisor.problem.groupFullest.fire",
+      "text": "รวม: อาคาร {0} หลังสำหรับ {1} ที่ ({2}%) เต็มที่สุด: {3} ที่ {4}%"
+    },
+    {
+      "key": "cityadvisor.detail.users.fire",
+      "text": "อาคารที่ดูแล"
+    },
+    {
+      "key": "cityadvisor.cost.value.fire",
+      "text": "{0}/เดือน · {1} ต่ออาคาร"
+    },
+    {
+      "key": "cityadvisor.consequence.fewWorkers.fire",
+      "text": "ดูแลอาคารได้น้อยลง จำนวนที่รับได้ขึ้นอยู่กับตำแหน่งงานที่มีคนทำแล้ว"
+    },
+    {
+      "key": "cityadvisor.consequence.full.fire",
+      "text": "คุณภาพบริการดับเพลิงจะลดลงสำหรับอาคารที่ดูแล เมื่อใช้งานถึง 200% คุณภาพจะเป็น 0"
+    },
+    {
+      "key": "cityadvisor.advice.shortage.title.fire",
+      "text": "{0}: อาคารมากกว่าจำนวนที่"
+    },
+    {
+      "key": "cityadvisor.advice.shortage.cause.fire",
+      "text": "อาคาร {1} หลังสำหรับ {2} ที่ในเมือง"
+    },
+    {
+      "key": "cityadvisor.advice.noService.cause.fire",
+      "text": "{1} แปลงไม่มีอาคารประเภทนี้ที่เปิดอยู่"
+    },
+    {
+      "key": "cityadvisor.advice.oversupply.title.fire",
+      "text": "{0}: {1} ใหญ่เกินความต้องการของพื้นที่มาก ({2}/{3})"
+    },
+    {
+      "key": "cityadvisor.advice.oversupply.cause.fire",
+      "text": "อาคาร {2} หลังสำหรับ {3} ที่เมื่อมีพนักงานครบ"
+    },
+    {
+      "key": "cityadvisor.advice.note.relief.fire",
+      "text": "จะรับอาคารประมาณ {3} หลังจาก {4} ({5}% → {6}%) ครอบคลุม {7} แปลงที่ไกลเกิน 400 ม. ระยะเฉลี่ย {8} → {9} ม."
+    },
+    {
+      "key": "cityadvisor.plan.why.fire",
+      "text": "เหตุผล: ครอบคลุม {0} จาก {1} แปลงที่ไม่มี{2}ภายใน 400 ม. ({3}% ของอาคาร)"
+    },
+    {
+      "key": "cityadvisor.plan.whyFull.fire",
+      "text": "เหตุผล: อยู่ภายใน 400 ม. จาก {0} ใน {1} แปลงที่ไม่มีที่ใน{2} ({3}% ของอาคาร)"
+    },
+    {
+      "key": "cityadvisor.plan.build.fire",
+      "text": "สร้าง: รองรับอาคารอย่างน้อย {0} หลัง (ประมาณ {1} แรงงาน {2} บล็อก)"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v171.fire.title",
+      "text": "ม็อดสถานีดับเพลิง"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v171.fire.body",
+      "text": "เมื่อมี Fire Department สถานีดับเพลิงแสดงแยกจากตำรวจ"
     }
   ]
 }

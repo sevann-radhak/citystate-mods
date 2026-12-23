@@ -50,6 +50,7 @@ namespace CityAdvisor.src.UI
 
         private const float CardWidth = 311f;
         private const float RowWidth = Width - 56f;   // Space for the scroll bar
+        private const float BuildingsSide = 24f;      // 1.7.1: left margin of the Buildings tab (its rows and chips), so they do not touch the edge
         private const float MinTextScale = 0.7f;      // Long translations shrink down to this, then cut
         private const float HelpSize = 34f;           // The (?) sign
         private const float HelpWidth = 900f;         // The card with the explanation
@@ -723,6 +724,8 @@ namespace CityAdvisor.src.UI
                 t.Add((int)chipLevel);
                 t.Add(chipCount);
                 t.Add(c.Usage, 100);
+                t.Add(c.FireCount);
+                t.Add(c.FireUsage, 100);
                 t.Add(c.Cost, 1);
                 t.Add(c.HomesAtRisk);
                 t.Add(c.AtRisk);
@@ -1871,15 +1874,15 @@ namespace CityAdvisor.src.UI
 
             const int limit = 40;   // A large city draws a page of rows, like the buildings
             RectTransform title = SGModUIResources.AddRow(listRows, 56);
-            _ = Text(title, "<b>" + host.Text.Get(TextKeys.OtherModsTitle, others.Count) + "</b>", 20, 6, (int)RowWidth - 40, 46, 30);
+            _ = Text(title, "<b>" + host.Text.Get(TextKeys.OtherModsTitle, others.Count) + "</b>", (int)BuildingsSide, 6, (int)RowWidth - (int)BuildingsSide - 40, 46, 30);
             RectTransform note = SGModUIResources.AddRow(listRows, 56);
-            _ = Text(note, Muted(host.Text.Get(TextKeys.OtherModsNote)), 20, 4, (int)RowWidth - 40, 48, 26);
+            _ = Text(note, Muted(host.Text.Get(TextKeys.OtherModsNote)), (int)BuildingsSide, 4, (int)RowWidth - (int)BuildingsSide - 40, 48, 26);
             foreach (OtherModBuilding b in others.Take(limit))
             {
                 RectTransform row = SGModUIResources.AddRow(listRows, 52);
                 object monthly = b.MonthlyCost.HasValue ? new MoneyArg(b.MonthlyCost.Value) : (object)"\u2014";
                 _ = Text(row, host.Text.Get(TextKeys.OtherModsRow, b.TypeName ?? host.Text.Get("cityadvisor.card.building"), b.Workers, monthly),
-                    20, 6, (int)RowWidth - 40, 44, 26);
+                    (int)BuildingsSide, 6, (int)RowWidth - (int)BuildingsSide - 40, 44, 26);
             }
         }
 
@@ -1892,16 +1895,17 @@ namespace CityAdvisor.src.UI
 
             // Two chip rows at the top of the list: sort, then status. The choice is saved.
             RectTransform controls = SGModUIResources.AddRow(listRows, 150f);
-            RectTransform bar = (RectTransform)Box(controls, 0f, 0f, RowWidth, 150f, Color.clear).transform;
-            _ = Text(bar, host.Insight.SortLabel, 0, 14, 170, 44, 31);
-            _ = Text(bar, host.Insight.FilterLabel, 0, 86, 170, 44, 31);
+            RectTransform bar = (RectTransform)Box(controls, BuildingsSide, 0f, RowWidth - BuildingsSide, 150f, Color.clear).transform;
+            // 1.7.1: the labels and chips start at the same left margin as the rows below, not against the edge of the panel.
+            _ = Text(bar, host.Insight.SortLabel, 0, 14, 150, 44, 31);
+            _ = Text(bar, host.Insight.FilterLabel, 0, 86, 150, 44, 31);
             for (int i = 0; i < 4; i++)
             {
                 BuildingSort sort = (BuildingSort)i;
-                _ = MakeButton(bar, host.Insight.SortName(sort), 176f + (i * 270f), 8f, 262f, 56f, 30,
+                _ = MakeButton(bar, host.Insight.SortName(sort), 176f + (i * 262f), 8f, 254f, 56f, 30,
                     () => { scrollToTop = true; host.SetSort(sort); }, host.Sort == sort);
                 BuildingFilter status = (BuildingFilter)i;
-                _ = MakeButton(bar, host.Insight.FilterName(status), 176f + (i * 270f), 80f, 262f, 56f, 30,
+                _ = MakeButton(bar, host.Insight.FilterName(status), 176f + (i * 262f), 80f, 254f, 56f, 30,
                     () => { scrollToTop = true; host.SetStatusFilter(status); }, host.StatusFilter == status);
             }
 
@@ -1928,7 +1932,7 @@ namespace CityAdvisor.src.UI
             {
                 RectTransform more = SGModUIResources.AddRow(listRows, 70f);
                 _ = MakeButton(more, host.Text.Get(TextKeys.PanelShowMore, Math.Min(hidden, BuildingPage), hidden),
-                    (RowWidth - 600f) / 2f, 6f, 600f, 56f, 30, () => { buildingLimit = limit + BuildingPage; Refresh(); }, false);
+                    (RowWidth + BuildingsSide - 600f) / 2f, 6f, 600f, 56f, 30, () => { buildingLimit = limit + BuildingPage; Refresh(); }, false);
             }
         }
 
@@ -2082,7 +2086,9 @@ namespace CityAdvisor.src.UI
             {
                 selectedRow = row;
             }
-            RectTransform r = BarRow(row, 0f, RowWidth, height - 6f, selected ? Palette.SelectedRow : Palette.RowBackground, null,
+            // The Buildings tab (full) keeps a left margin; the problem sub-rows keep the full width.
+            float left = full ? BuildingsSide : 0f;
+            RectTransform r = BarRow(row, left, RowWidth - left, height - 6f, selected ? Palette.SelectedRow : Palette.RowBackground, null,
                 () => host.Select(b.Snapshot.LotIndex, false));
             // An open depot takes the level of the city's bus fleet, not its own usage (7 of 7 buses out is fine).
             Color statusColor = Palette.UsageBar(b.Snapshot.IsFleet && b.IsOpen
@@ -2090,10 +2096,10 @@ namespace CityAdvisor.src.UI
                 : b.IsOpen ? b.Level : UsageLevel.Closed);
             float middle = (height - 6f) / 2f;
             // The game's category icon first; the building's own picture only when the category has none.
-            Sprite category = host.IconFor(b.Category);
+            Sprite category = host.IconFor(b.Category, b.Snapshot.Kind);
             if (category != null)
             {
-                _ = Box(r, 10f, middle - 19f, 38f, 38f, Palette.IconTint(b.Category), null, category);
+                _ = Box(r, 10f, middle - 19f, 38f, 38f, Palette.IconTint(b.Category, b.Snapshot.Kind), null, category);
             }
             else
             {
@@ -2115,11 +2121,11 @@ namespace CityAdvisor.src.UI
             _ = Text(r, chip.TrimEnd(), 760, middle - 23f, 110, 46, 33);
             if (full)
             {
-                _ = Text(r, Tag(b, texts), 880, middle - 20f, 220, 40, 29);
+                _ = Text(r, Tag(b, texts), 880, middle - 20f, 200, 40, 29);
             }
 
             // "Go" flies the camera there, in both the building list and the problem sub-rows.
-            _ = MakeButton(r, host.Text.Get(TextKeys.ActionGo), RowWidth - 130f, middle - 26f, 110f, 52f, 31,
+            _ = MakeButton(r, host.Text.Get(TextKeys.ActionGo), RowWidth - left - 130f, middle - 26f, 110f, 52f, 31,
                 () => host.Select(b.Snapshot.LotIndex, true), false);
         }
 
@@ -2216,6 +2222,7 @@ namespace CityAdvisor.src.UI
 
             // Four lines, 250 high: name, status and "Go" (y 10); the numbers (y 70); one muted line (y 150); the fix (y 188).
             BuildingSnapshot s = b.Snapshot;
+            bool fire = ServiceKinds.IsFire(s);   // 1.7.1: its users are buildings
             Detail1Header(box, b, texts);
 
             if (s.IsFleet)
@@ -2233,7 +2240,7 @@ namespace CityAdvisor.src.UI
                 // The game's own words for the users of a school and of a hospital (its inspector).
                 string usersKey = s.Category == Category.Education ? TextKeys.DetailStudents
                     : s.Category == Category.Health ? TextKeys.DetailResidentsServed
-                    : TextKeys.DetailUsers;
+                    : FireKeys.Of(TextKeys.DetailUsers, fire);
                 TMPro.TextMeshProUGUI usersLabel = Metric(box, 30f, 300, 70f, host.Text.Get(usersKey), usersValue, compact: true);
                 if (!s.Category.IsUtility() && b.Usage >= 1f)
                 {
@@ -2253,7 +2260,7 @@ namespace CityAdvisor.src.UI
             }
             bool utility = s.Category.IsUtility();
             string cost = s.MonthlyCost > 0f
-                ? host.Insight.Cost(host.Money(s.MonthlyCost), utility || s.Users <= 0f ? "—" : host.Money(CostInsight.PerUser(s)))
+                ? host.Insight.Cost(host.Money(s.MonthlyCost), utility || s.Users <= 0f ? "—" : host.Money(CostInsight.PerUser(s)), fire)
                 : "—";
             float costX = s.IsFleet ? 340f : 640f;
             _ = Metric(box, costX, s.IsFleet ? 280 : 380, 70f, host.Text.Get(TextKeys.CostLabel), cost, compact: true);
@@ -2269,7 +2276,7 @@ namespace CityAdvisor.src.UI
                 line = line.Length > 0 ? budgetLine + " · " + line : budgetLine;
             }
             float tenPoints = CostInsight.TenPointSaving(s);
-            string note = CostInsight.IsExpensiveForUse(b, CostInsight.MedianCost(report.Buildings, b.Category))
+            string note = CostInsight.IsExpensiveForUse(b, CostInsight.MedianCostFor(report.Buildings, b))
                 ? Amber(tenPoints > 0f ? host.Insight.Expensive(host.Money(tenPoints), host.Money(s.MonthlyCost)) : host.Insight.Expensive())
                 : null;
             if (line.Length > 0 || note != null)
@@ -2621,8 +2628,15 @@ namespace CityAdvisor.src.UI
                 int percent = Rounding.Whole(c.Usage * 100f);
                 // 1.6.0 §1.9.3: a utility shows "…" and no status chip while the game warms up (its network share is not real yet).
                 bool reading = c.Category.IsUtility() && host.Report?.Overview?.WarmingUp == true;
-                _ = Text(r, reading ? "<b>…</b>" : "<b>" + host.Text.Get(c.Category.IsUtility() ? TextKeys.CardNetwork : TextKeys.CardUsage, percent) + "</b>",
-                    18, 96, 180, 34, 28);
+                if (c.FireCount > 0)
+                {
+                    FireShares(r, c);   // 1.7.1: the police and the fire stations, each with its own share
+                }
+                else
+                {
+                    _ = Text(r, reading ? "<b>…</b>" : "<b>" + host.Text.Get(c.Category.IsUtility() ? TextKeys.CardNetwork : TextKeys.CardUsage, percent) + "</b>",
+                        18, 96, 180, 34, 28);
+                }
 
                 if (!reading)
                 {
@@ -2654,10 +2668,43 @@ namespace CityAdvisor.src.UI
                     }
                 }
             }
+            if (c.FireCount > 0)
+            {
+                return;   // 1.7.1: FireShares drew the bars
+            }
             _ = Box(r, 18f, 166f, 275f, 6f, Palette.Track);
             if (c.Count > 0 && !(c.Category.IsUtility() && host.Report?.Overview?.WarmingUp == true))   // 1.6.0 §1.9.3: no bar while a utility reads
             {
                 _ = Box(r, 18f, 166f, 275f * Mathf.Clamp01(c.Usage), 6f, Palette.UsageBar(UsageScale.LevelOf(c.Usage, true, c.Category)));
+            }
+        }
+
+        /// <summary>
+        /// 1.7.1: the Security card of a city with fire stations. Line 3: the shield with the share of the police (and prisons), then the
+        /// flame with the share of the fire stations. The bar at the foot is cut in two in the same order. Only fire stations: the flame alone.
+        /// </summary>
+        private void FireShares(RectTransform r, CategorySummary c)
+        {
+            bool both = c.Count > c.FireCount;
+            float barWidth = both ? 132f : 275f;
+            float x = 18f;
+            if (both)
+            {
+                Share(ServiceKind.Police, c.Usage, 18f);
+                x = 108f;
+            }
+            Share(ServiceKind.Fire, c.FireUsage, both ? 161f : 18f);
+
+            void Share(ServiceKind kind, float usage, float barX)
+            {
+                Sprite icon = host.IconFor(c.Category, kind);
+                if (icon != null)
+                {
+                    _ = Box(r, x, 103f, 20f, 20f, Palette.IconTint(c.Category, kind), null, icon);
+                }
+                _ = Text(r, "<b>" + Rounding.Whole(usage * 100f) + "%</b>", x + 22f, 97, both ? 68 : 150, 34, 26);   // "167%" fits before the chip at 200
+                _ = Box(r, barX, 166f, barWidth, 6f, Palette.Track);
+                _ = Box(r, barX, 166f, barWidth * Mathf.Clamp01(usage), 6f, Palette.UsageBar(UsageScale.LevelOf(usage, true, c.Category)));
             }
         }
 

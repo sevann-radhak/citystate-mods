@@ -50,10 +50,15 @@ namespace CityAdvisor.src.Core.Analysis
 
         /// <summary>
         /// 1.3.2: one card per school type. A full high school and a full elementary school were one card "2 of Education: full",
-        /// whose solution spoke only of the elementary school.
+        /// whose solution spoke only of the elementary school. 1.7.1: the fire stations have their own card too; the police and the
+        /// prisons keep the card (and the id) they had.
         /// </summary>
         private static string KindOf(BuildingReport r)
         {
+            if (ServiceKinds.IsFire(r.Snapshot))
+            {
+                return ProblemGroup.FireKind;
+            }
             return r.Category != Category.Education ? string.Empty : r.Snapshot.Service?.ToString() ?? r.Snapshot.TypeName ?? string.Empty;
         }
 

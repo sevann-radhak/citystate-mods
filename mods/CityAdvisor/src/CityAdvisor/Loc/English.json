@@ -5183,6 +5183,90 @@
     {
       "key": "cityadvisor.zone.cause.turn",
       "text": "their turn to be built"
+    },
+    {
+      "key": "cityadvisor.cause.overCapacity.fire",
+      "text": "{0} buildings for {1} places ({2}%)."
+    },
+    {
+      "key": "cityadvisor.cause.full.fire",
+      "text": "{0} buildings for {1} places ({2}%)."
+    },
+    {
+      "key": "cityadvisor.cause.fewWorkers.fire",
+      "text": "{0} of {1} jobs filled. With all jobs filled: {2} places for {3} buildings."
+    },
+    {
+      "key": "cityadvisor.cause.expenses.fire",
+      "text": "{0} buildings for {1} places with all its workers. The game marks this as wasted money."
+    },
+    {
+      "key": "cityadvisor.cause.expensesStaff.fire",
+      "text": "Large for its {0} buildings ({1} places with all its workers), and only {2} of {3} jobs are filled."
+    },
+    {
+      "key": "cityadvisor.problem.groupFullest.fire",
+      "text": "Total: {0} buildings for {1} places ({2}%). Most full: {3} at {4}%."
+    },
+    {
+      "key": "cityadvisor.detail.users.fire",
+      "text": "Buildings served"
+    },
+    {
+      "key": "cityadvisor.cost.value.fire",
+      "text": "{0}/month · {1} per building"
+    },
+    {
+      "key": "cityadvisor.consequence.fewWorkers.fire",
+      "text": "It serves fewer buildings: its places depend on the jobs that are filled."
+    },
+    {
+      "key": "cityadvisor.consequence.full.fire",
+      "text": "The quality of the fire service goes down for the buildings it serves. At 200% use it is 0."
+    },
+    {
+      "key": "cityadvisor.advice.shortage.title.fire",
+      "text": "{0}: more buildings than places"
+    },
+    {
+      "key": "cityadvisor.advice.shortage.cause.fire",
+      "text": "{1} buildings for {2} places in the city."
+    },
+    {
+      "key": "cityadvisor.advice.noService.cause.fire",
+      "text": "{1} lots have no open building of this type."
+    },
+    {
+      "key": "cityadvisor.advice.oversupply.title.fire",
+      "text": "{0}: {1} is much larger than its area needs ({2}/{3})"
+    },
+    {
+      "key": "cityadvisor.advice.oversupply.cause.fire",
+      "text": "{2} buildings for {3} places with all its workers."
+    },
+    {
+      "key": "cityadvisor.advice.note.relief.fire",
+      "text": "It takes about {3} buildings from {4} ({5}% → {6}%). It covers {7} lots beyond 400 m. Average distance {8} → {9} m."
+    },
+    {
+      "key": "cityadvisor.plan.why.fire",
+      "text": "Why here: it covers {0} of {1} lots without {2} within 400 m ({3}% of the buildings)."
+    },
+    {
+      "key": "cityadvisor.plan.whyFull.fire",
+      "text": "Why here: it is within 400 m of {0} of the {1} lots without places in {2} ({3}% of the buildings)."
+    },
+    {
+      "key": "cityadvisor.plan.build.fire",
+      "text": "Build: capacity of at least {0} buildings (about {1} workers, {2} blocks)."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v171.fire.title",
+      "text": "Fire station mods"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v171.fire.body",
+      "text": "With Fire Department, fire stations show apart from police."
     }
   ]
 }

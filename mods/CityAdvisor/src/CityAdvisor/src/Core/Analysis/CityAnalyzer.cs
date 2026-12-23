@@ -158,7 +158,18 @@ namespace CityAdvisor.src.Core.Analysis
             {
                 CategorySummary s = summaries[(int)b.Category];
                 s.Count++;
-                if (b.IsOpen && !b.Category.IsUtility())
+                bool fire = ServiceKinds.IsFire(b.Snapshot);
+                if (fire)
+                {
+                    // 1.7.1: fire stations serve buildings and the police serves people: one sum of both means nothing.
+                    s.FireCount++;
+                    if (b.IsOpen)
+                    {
+                        s.FireUsers += b.Snapshot.Users;
+                        s.FireCapacity += b.Snapshot.Capacity;
+                    }
+                }
+                else if (b.IsOpen && !b.Category.IsUtility())
                 {
                     s.Users += b.Snapshot.Users;
                     s.Capacity += b.Snapshot.Capacity;

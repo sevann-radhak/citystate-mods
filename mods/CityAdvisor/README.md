@@ -2,7 +2,17 @@
 
 A read-only advisor for Citystate Metropolis. It shows public services, explains problems, and proposes where to build next. It never changes the city.
 
-**Version:** 1.7.0 · **Languages:** 14 · **Tests:** 1882 (+27 local contract tests) · **License:** MIT
+**Version:** 1.7.1 · **Languages:** 14 · **Tests:** 1897 (+27 local contract tests) · **License:** MIT
+
+## Changes in 1.7.1
+
+- **Fire stations are not police.** If a mod adds fire stations, City Advisor knows them by the game's own service type. It does not look for any mod. Without fire stations, nothing changes.
+  - The Security card shows two shares: the shield for the police, the flame for the fire stations.
+  - Fire stations have their own icon and colour in the list, on the map and on the plan pin.
+  - Their problems have their own card. It counts buildings, not users, and says nothing about crime.
+  - Their cost is compared only with other fire stations.
+- **Fixes.** A full fire station no longer hides the low security alert. The cost of a higher police budget now includes the fire stations, because the game has one budget for both.
+- **Tutorials.** What's new: one 1.7.1 card. A player from 1.6.0 also sees the two 1.7.0 cards, within 15 s. The welcome tour does not change.
 
 ## Changes in 1.7.0
 

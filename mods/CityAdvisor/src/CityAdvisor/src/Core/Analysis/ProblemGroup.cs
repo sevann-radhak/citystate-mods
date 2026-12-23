@@ -39,8 +39,14 @@ namespace CityAdvisor.src.Core.Analysis
         /// <summary>Network load, for network groups only.</summary>
         public float NetworkLoad { get; }
 
-        /// <summary>The building type when one category holds several services (education: elementary, high school, university). Empty otherwise.</summary>
+        /// <summary>The building type when one category holds several services (education: elementary, high school, university; security: "Fire" for the fire stations, empty for the police). Empty otherwise.</summary>
         public string Kind { get; }
+
+        /// <summary>1.7.1: the <see cref="Kind"/> of a group of fire stations.</summary>
+        public const string FireKind = nameof(ServiceKind.Fire);
+
+        /// <summary>1.7.1: a group of fire stations: it has its own card, its own words and nothing about crime.</summary>
+        public bool IsFire => Kind == FireKind;
 
         public bool IsNetwork =>
             Problem is ProblemId.NetworkOverloaded or ProblemId.NetworkNearLimit or ProblemId.NetworkWatch;

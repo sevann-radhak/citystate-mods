@@ -77,7 +77,26 @@ namespace CityAdvisor.src.Core.Advising
                 result[i] = WithSwitchOn(result[i], city);
             }
             result.AddRange(BudgetLowerAdvice(city, result));
+            for (int i = 0; i < result.Count; i++)
+            {
+                result[i] = InFireWords(result[i]);   // Last: the steps above compare the keys
+            }
             return result;
+        }
+
+        /// <summary>1.7.1: a card about fire stations: it says nothing about crime, and a crime card or alert never counts it.</summary>
+        public static bool IsFireCard(Advice card) => card != null && (card.Service == CoverageService.Fire || card.Group?.IsFire == true);
+
+        /// <summary>1.7.1: the card with the words of a fire station (buildings, not users). Other cards are unchanged.</summary>
+        private static Advice InFireWords(Advice card)
+        {
+            return !IsFireCard(card) ? card : card with
+            {
+                TitleKey = FireKeys.Of(card.TitleKey, true),
+                CauseKey = FireKeys.Of(card.CauseKey, true),
+                FixKey = FireKeys.Of(card.FixKey, true),
+                NoteKey = FireKeys.Of(card.NoteKey, true),
+            };
         }
 
         /// <summary>
@@ -1038,8 +1057,9 @@ namespace CityAdvisor.src.Core.Advising
         /// The added monthly cost to raise the city funding of a service to 100 % (the budget panel): the open buildings of the
         /// service, cost x (100 - F) / F each. The funding is one value for the group, read per building (Budget.GetGlobalFunding).
         /// </summary>
+        /// <remarks>1.7.1: the game has one funding for "Police &amp; Fire", so to raise it also costs more in the fire stations.</remarks>
         public static float FundingRaise(CitySnapshot city, CoverageService service) =>
-            city.Report.Buildings.Where(b => b.Snapshot.Service == service && b.IsOpen && !b.Snapshot.IsFleet
+            city.Report.Buildings.Where(b => (b.Snapshot.Service == service || (service == CoverageService.Police && ServiceKinds.IsFire(b.Snapshot))) && b.IsOpen && !b.Snapshot.IsFleet
                     && b.Snapshot.FundingPercent > 0f && b.Snapshot.FundingPercent < 100f)
                 .Sum(b => b.Snapshot.MonthlyCost * (100f - b.Snapshot.FundingPercent) / b.Snapshot.FundingPercent);
 
@@ -1188,7 +1208,7 @@ namespace CityAdvisor.src.Core.Advising
             {
                 Category? category = GameAlerts.CategoryOf(alert);
                 int count = GameAlerts.Count(counts, alert);
-                if (!category.HasValue || count <= 0 || cards.Any(a => a.Category == category.Value && a.IsProblem))
+                if (!category.HasValue || count <= 0 || cards.Any(a => a.Category == category.Value && a.IsProblem && !IsFireCard(a)))   // 1.7.1: a fire card does not explain low security
                 {
                     continue;
                 }
@@ -1331,6 +1351,10 @@ namespace CityAdvisor.src.Core.Advising
             if (service == CoverageService.University)
             {
                 return Severity.Warning;
+            }
+            if (service == CoverageService.Fire)
+            {
+                return Severity.Warning;   // 1.7.1: the game gives no alert and no penalty for lacking it
             }
             if (service != CoverageService.Police)
             {
@@ -1566,7 +1590,7 @@ namespace CityAdvisor.src.Core.Advising
             return new Advice
             {
                 NoteKey = needed.HasValue ? AdviceKeys.NoteNetworkNeed : null,
-                ConsequenceKey = ProblemKeys.Consequence(group.Problem, group.Category),
+                ConsequenceKey = ProblemKeys.Consequence(group),
                 Args = args,
                 Target = expand == null ? null : new MapTarget(expand.Snapshot.X, expand.Snapshot.Y, expand.Snapshot.Z),
                 Id = "buildings|" + group.Key,
@@ -1576,7 +1600,7 @@ namespace CityAdvisor.src.Core.Advising
                 CauseKey = group.IsNetwork ? ProblemKeys.NetworkCause(group.Problem, group.Category, group.NetworkLoad) : ProblemKeys.Cause(group.Problem),
                 FixKey = expand != null ? ProblemKeys.NetworkExpand : group.IsNetwork ? ProblemKeys.NetworkFix(group.Category) : ProblemKeys.Fix(group.Problem),
                 Category = group.Category,
-                Impact = ImpactRules.Of(group.Problem, group.Category),
+                Impact = group.IsFire ? ImpactRules.OfFire(group.Problem) : ImpactRules.Of(group.Problem, group.Category),
                 // A network serves every home. Other buildings: the homes that use one of them.
                 Homes = group.IsNetwork ? HomesIn(lots) : HomesOfGroup(lots, group.Category, buildings),
                 Group = group,
@@ -1614,7 +1638,7 @@ namespace CityAdvisor.src.Core.Advising
                 Id = "services|" + service + "|" + name,
                 Domain = AdviceDomain.Services,
                 Severity = severity,
-                Impact = ImpactRules.Of(service.Category()),
+                Impact = ImpactRules.Of(service),
                 Category = service.Category(),
                 Service = service,
             };

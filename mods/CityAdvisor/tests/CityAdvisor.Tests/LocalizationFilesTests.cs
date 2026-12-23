@@ -61,6 +61,7 @@ namespace CityAdvisor.Tests
             keys.UnionWith(HealthKeys.Keys);
             keys.UnionWith(CrimeKeys.Keys);
             keys.UnionWith(CoachKeys.Keys);
+            keys.UnionWith(FireKeys.Keys);      // 1.7.1: the texts of a fire station
             keys.UnionWith(MonthKeys.Keys);
             keys.UnionWith(AlertKeys.Keys);
             keys.UnionWith(ProblemKeys.Keys);   // 1.3.2 F3: cityadvisor.cause.networkFull

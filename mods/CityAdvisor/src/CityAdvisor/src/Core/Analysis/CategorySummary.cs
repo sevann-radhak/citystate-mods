@@ -15,11 +15,23 @@ namespace CityAdvisor.src.Core.Analysis
         /// <summary>All buildings of the category, open or closed.</summary>
         public int Count { get; set; }
 
-        /// <summary>Users of open buildings (not used for utilities).</summary>
+        /// <summary>Users of open buildings (not used for utilities; without the fire stations, see <see cref="FireUsers"/>).</summary>
         public float Users { get; set; }
 
-        /// <summary>Capacity of open buildings (not used for utilities).</summary>
+        /// <summary>Capacity of open buildings (not used for utilities; without the fire stations, see <see cref="FireCapacity"/>).</summary>
         public float Capacity { get; set; }
+
+        /// <summary>1.7.1: the fire stations of the Security card, open or closed. They are in <see cref="Count"/> too.</summary>
+        public int FireCount { get; set; }
+
+        /// <summary>1.7.1: buildings served by the open fire stations. Not in <see cref="Users"/>: these are buildings, not people.</summary>
+        public float FireUsers { get; set; }
+
+        /// <summary>1.7.1: capacity of the open fire stations. Not in <see cref="Capacity"/>.</summary>
+        public float FireCapacity { get; set; }
+
+        /// <summary>1.7.1: usage of the fire stations. Zero without an open one.</summary>
+        public float FireUsage => FireCapacity > 0f ? FireUsers / FireCapacity : 0f;
 
         /// <summary>Network load for utilities. Zero for other categories.</summary>
         public float NetworkLoad { get; set; }

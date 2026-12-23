@@ -68,9 +68,10 @@ namespace CityAdvisor.src.Core.Localization
         }
 
         /// <summary>Cost line; the caller formats the money values with the game's money format.</summary>
-        public string Cost(string monthly, string perUser)
+        /// <param name="fire">1.7.1: a fire station: "per building", not "per user".</param>
+        public string Cost(string monthly, string perUser, bool fire = false)
         {
-            return text.Get(TextKeys.CostValue, monthly, perUser);
+            return text.Get(FireKeys.Of(TextKeys.CostValue, fire), monthly, perUser);
         }
 
         /// <summary>The "expensive for its use" note. The money texts of 10 points less budget and of closing; null: without numbers.</summary>

@@ -51,7 +51,7 @@ namespace CityAdvisor.src.UI
         private GameObject cardHost;   // 1.7.0 A6: the home card's own canvas, at the windows' order
         private TMPro.TMP_FontAsset font;
         private Action<int> onClick;
-        private Func<Category, Sprite> iconOf;
+        private Func<Category, ServiceKind, Sprite> iconOf;
         private Func<int, Sprite> nativeOf;
         private int activeCount;
         private int selectedLot = -1;
@@ -228,11 +228,13 @@ namespace CityAdvisor.src.UI
                 WayPin pin = wayPool[i];
                 pin.At = places[i].At;
                 Category? category = places[i].Category;
-                Sprite glyph = category.HasValue && iconOf != null ? iconOf(category.Value) : null;
+                ServiceKind kind = CityAdvisor.src.Game.ServiceTypes.KindOf((ServiceType)places[i].NativeType) == ServiceKind.Fire
+                    ? ServiceKind.Fire : ServiceKind.None;   // 1.7.1: only a fire station has its own look here
+                Sprite glyph = category.HasValue && iconOf != null ? iconOf(category.Value, kind) : null;
                 Sprite native = glyph == null && nativeOf != null ? nativeOf(places[i].NativeType) : null;
-                pin.Disc.color = category.HasValue ? Palette.ForCategory(category.Value) : Palette.Grey;
+                pin.Disc.color = category.HasValue ? Palette.ForBuilding(category.Value, kind) : Palette.Grey;
                 pin.Icon.sprite = glyph != null ? glyph : native != null ? native : UiSprites.Disc;
-                pin.Icon.color = native != null ? Color.white : Palette.Dark;
+                pin.Icon.color = native != null ? Color.white : Palette.GlyphOn(kind);
             }
             for (int i = count; i < wayPool.Count; i++)
             {
@@ -307,7 +309,7 @@ namespace CityAdvisor.src.UI
         }
 
         /// <summary>Builds the overlay canvas. Clicks report the lot index of the building.</summary>
-        public void Create(Action<int> clickHandler, Func<Category, Sprite> iconLookup, Func<int, Sprite> nativeLookup)
+        public void Create(Action<int> clickHandler, Func<Category, ServiceKind, Sprite> iconLookup, Func<int, Sprite> nativeLookup)
         {
             onClick = clickHandler;
             iconOf = iconLookup;
@@ -981,11 +983,11 @@ namespace CityAdvisor.src.UI
 
             // The game's own picture of the building when it has one (white, as drawn); else the category glyph (dark).
             // The game's category icon first (cross, cap, shield...). The building's own picture only when there is none.
-            Sprite category = iconOf != null ? iconOf(b.Category) : null;
+            Sprite category = iconOf != null ? iconOf(b.Category, b.Kind) : null;
             if (category != null)
             {
                 m.Icon.sprite = category;
-                m.Icon.color = Palette.Dark;
+                m.Icon.color = Palette.GlyphOn(b.Kind);
             }
             else
             {

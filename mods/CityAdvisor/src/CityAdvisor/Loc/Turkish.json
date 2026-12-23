@@ -5187,6 +5187,90 @@
     {
       "key": "cityadvisor.zone.cause.turn",
       "text": "inşa edilme sıraları"
+    },
+    {
+      "key": "cityadvisor.cause.overCapacity.fire",
+      "text": "{1} yer için {0} bina (%{2})."
+    },
+    {
+      "key": "cityadvisor.cause.full.fire",
+      "text": "{1} yer için {0} bina (%{2})."
+    },
+    {
+      "key": "cityadvisor.cause.fewWorkers.fire",
+      "text": "{1} işten {0} tanesi dolu. Tüm işler dolunca: {3} bina için {2} yer."
+    },
+    {
+      "key": "cityadvisor.cause.expenses.fire",
+      "text": "Tüm çalışanlarıyla {1} yer için {0} bina var. Oyun bunu boşa harcanan para olarak işaretler."
+    },
+    {
+      "key": "cityadvisor.cause.expensesStaff.fire",
+      "text": "{0} bina için büyük (tüm çalışanlarla {1} yer) ve {3} işten yalnızca {2} tanesi dolu."
+    },
+    {
+      "key": "cityadvisor.problem.groupFullest.fire",
+      "text": "Toplam: {1} yer için {0} bina (%{2}). En dolu: {3}, %{4}."
+    },
+    {
+      "key": "cityadvisor.detail.users.fire",
+      "text": "Hizmet verilen bina"
+    },
+    {
+      "key": "cityadvisor.cost.value.fire",
+      "text": "{0}/ay · bina başına {1}"
+    },
+    {
+      "key": "cityadvisor.consequence.fewWorkers.fire",
+      "text": "Daha az binaya hizmet verir: yer sayısı dolu olan işlere bağlıdır."
+    },
+    {
+      "key": "cityadvisor.consequence.full.fire",
+      "text": "Hizmet verdiği binalar için itfaiye kalitesi düşer. %200 kullanımda kalite 0 olur."
+    },
+    {
+      "key": "cityadvisor.advice.shortage.title.fire",
+      "text": "{0}: bina sayısı yerden fazla"
+    },
+    {
+      "key": "cityadvisor.advice.shortage.cause.fire",
+      "text": "Şehirde {2} yer için {1} bina var."
+    },
+    {
+      "key": "cityadvisor.advice.noService.cause.fire",
+      "text": "{1} parselin bu türde açık bir binası yok."
+    },
+    {
+      "key": "cityadvisor.advice.oversupply.title.fire",
+      "text": "{0}: {1}, bölgesinin ihtiyacından çok büyük ({2}/{3})"
+    },
+    {
+      "key": "cityadvisor.advice.oversupply.cause.fire",
+      "text": "Tüm işçilerle {3} yer için {2} bina var."
+    },
+    {
+      "key": "cityadvisor.advice.note.relief.fire",
+      "text": "{4} binasından yaklaşık {3} binayı devralır ({5}% → {6}%). 400 m ötedeki {7} parseli kapsar. Ortalama mesafe {8} → {9} m."
+    },
+    {
+      "key": "cityadvisor.plan.why.fire",
+      "text": "Neden burası: 400 m içinde {2} olmayan {1} parselden {0} tanesine hizmet eder (binaların %{3}'i)."
+    },
+    {
+      "key": "cityadvisor.plan.whyFull.fire",
+      "text": "Neden burası: {2} için yeri olmayan {1} parselden {0} tanesine en fazla 400 m (binaların %{3}'i)."
+    },
+    {
+      "key": "cityadvisor.plan.build.fire",
+      "text": "İnşa et: en az {0} binalık kapasite (yaklaşık {1} işçi, {2} blok)."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v171.fire.title",
+      "text": "İtfaiye modları"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v171.fire.body",
+      "text": "Fire Department ile itfaiyeler polisten ayrı gösterilir."
     }
   ]
 }

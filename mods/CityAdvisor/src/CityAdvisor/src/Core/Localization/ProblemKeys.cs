@@ -1,3 +1,4 @@
+using CityAdvisor.src.Core.Analysis;
 using CityAdvisor.src.Core.Domain;
 
 namespace CityAdvisor.src.Core.Localization
@@ -100,6 +101,14 @@ namespace CityAdvisor.src.Core.Localization
                 default:
                     return null;
             }
+        }
+
+        /// <summary>1.7.1: the consequence of a problem group. A full fire station has its own line: nothing about crime.</summary>
+        public static string Consequence(ProblemGroup group)
+        {
+            return !group.IsFire ? Consequence(group.Problem, group.Category)
+                : group.Problem is ProblemId.Full or ProblemId.OverCapacity ? FireKeys.Of(TextKeys.ConsequenceFull, true)
+                : FireKeys.Of(Consequence(group.Problem, group.Category), true);
         }
 
         /// <summary>Key of a category name, e.g. cityadvisor.category.education.</summary>

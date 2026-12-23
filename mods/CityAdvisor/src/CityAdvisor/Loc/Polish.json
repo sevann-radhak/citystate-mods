@@ -5187,6 +5187,90 @@
     {
       "key": "cityadvisor.zone.cause.turn",
       "text": "ich kolej na budowę"
+    },
+    {
+      "key": "cityadvisor.cause.overCapacity.fire",
+      "text": "Budynki: {0} na {1} miejsc ({2}%)."
+    },
+    {
+      "key": "cityadvisor.cause.full.fire",
+      "text": "Budynki: {0} na {1} miejsc ({2}%)."
+    },
+    {
+      "key": "cityadvisor.cause.fewWorkers.fire",
+      "text": "Zajętych miejsc pracy: {0} z {1}. Przy wszystkich zajętych: {2} miejsc, budynki: {3}."
+    },
+    {
+      "key": "cityadvisor.cause.expenses.fire",
+      "text": "Budynki: {0} na {1} miejsc przy pełnej obsadzie. Gra oznacza to jako zmarnowane pieniądze."
+    },
+    {
+      "key": "cityadvisor.cause.expensesStaff.fire",
+      "text": "Za duży na tyle budynków: {0} ({1} miejsc przy wszystkich pracownikach), a zajętych jest tylko {2} z {3} miejsc pracy."
+    },
+    {
+      "key": "cityadvisor.problem.groupFullest.fire",
+      "text": "Razem budynki: {0} na {1} miejsc ({2}%). Najbardziej pełny: {3} ({4}%)."
+    },
+    {
+      "key": "cityadvisor.detail.users.fire",
+      "text": "Obsługiwane budynki"
+    },
+    {
+      "key": "cityadvisor.cost.value.fire",
+      "text": "{0}/mies. · {1} na budynek"
+    },
+    {
+      "key": "cityadvisor.consequence.fewWorkers.fire",
+      "text": "Obsługuje mniej budynków: jego miejsca zależą od obsadzonych etatów."
+    },
+    {
+      "key": "cityadvisor.consequence.full.fire",
+      "text": "Jakość służby pożarnej spada dla obsługiwanych budynków. Przy 200% wykorzystania wynosi 0."
+    },
+    {
+      "key": "cityadvisor.advice.shortage.title.fire",
+      "text": "{0}: więcej budynków niż miejsc"
+    },
+    {
+      "key": "cityadvisor.advice.shortage.cause.fire",
+      "text": "Budynki w mieście: {1} na {2} miejsc."
+    },
+    {
+      "key": "cityadvisor.advice.noService.cause.fire",
+      "text": "{1} działek nie ma otwartego budynku tego typu."
+    },
+    {
+      "key": "cityadvisor.advice.oversupply.title.fire",
+      "text": "{0}: {1} jest o wiele większy, niż potrzebuje okolica ({2}/{3})"
+    },
+    {
+      "key": "cityadvisor.advice.oversupply.cause.fire",
+      "text": "Budynki: {2} na {3} miejsc przy pełnej obsadzie."
+    },
+    {
+      "key": "cityadvisor.advice.note.relief.fire",
+      "text": "Przejmie około {3} budynków od: {4} ({5}% → {6}%). Obejmuje {7} działek dalej niż 400 m. Średnia odległość {8} → {9} m."
+    },
+    {
+      "key": "cityadvisor.plan.why.fire",
+      "text": "Dlaczego tutaj: obejmuje {0} z {1} działek bez „{2}” w promieniu 400 m ({3}% budynków)."
+    },
+    {
+      "key": "cityadvisor.plan.whyFull.fire",
+      "text": "Dlaczego tutaj: do 400 m od {0} z {1} działek bez miejsca w „{2}” ({3}% budynków)."
+    },
+    {
+      "key": "cityadvisor.plan.build.fire",
+      "text": "Zbuduj: pojemność co najmniej {0} budynków (ok. {1} pracowników, {2} bloków)."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v171.fire.title",
+      "text": "Mody remiz"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v171.fire.body",
+      "text": "Z Fire Department remizy są osobno od policji."
     }
   ]
 }

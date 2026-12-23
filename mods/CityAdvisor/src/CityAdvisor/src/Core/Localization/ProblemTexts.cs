@@ -68,15 +68,21 @@ namespace CityAdvisor.src.Core.Localization
             return text.Get(ProblemKeys.Status(diagnosis.Problem));
         }
 
+        /// <summary>1.7.1: cause line of a building, in the words of its service (a fire station serves buildings).</summary>
+        public string Cause(BuildingReport report)
+        {
+            return Cause(report.Diagnosis, ServiceKinds.IsFire(report.Snapshot));
+        }
+
         /// <summary>Cause line of a building. Empty when there is no problem.</summary>
-        public string Cause(Diagnosis diagnosis)
+        public string Cause(Diagnosis diagnosis, bool fire = false)
         {
             if (diagnosis.Problem == ProblemId.None)
             {
                 return string.Empty;
             }
 
-            string key = diagnosis.CauseKey ?? ProblemKeys.Cause(diagnosis.Problem);
+            string key = FireKeys.Of(diagnosis.CauseKey ?? ProblemKeys.Cause(diagnosis.Problem), fire);
             if (diagnosis.Args.Count > 0 && diagnosis.Args[0] is int months)
             {
                 key = MonthKeys.Of(key, months);   // Only the text of a building that fills soon has a form for 1 month
@@ -159,7 +165,7 @@ namespace CityAdvisor.src.Core.Localization
                 // Several buildings: the total, and the fullest one (the numbers the game shows in its inspector).
                 float ppu = group.Buildings[0].Snapshot.PeoplePerUnit;
                 BuildingReport fullest = group.Buildings.OrderByDescending(b => b.Usage).First();
-                return text.Get(TextKeys.ProblemGroupFullest,
+                return text.Get(FireKeys.Of(TextKeys.ProblemGroupFullest, group.IsFire),
                     Rounding.Whole(group.TotalUsers * ppu),
                     Rounding.Whole(group.TotalCapacity * ppu),
                     Rounding.Whole(group.TotalUsers / group.TotalCapacity * 100f),
@@ -170,13 +176,13 @@ namespace CityAdvisor.src.Core.Localization
             if (group.Problem == ProblemId.OverCapacity && group.TotalCapacity > 0f)
             {
                 float ppu = group.Buildings.Count > 0 ? group.Buildings[0].Snapshot.PeoplePerUnit : 1f;
-                return text.Get(ProblemKeys.Cause(group.Problem),
+                return text.Get(FireKeys.Of(ProblemKeys.Cause(group.Problem), group.IsFire),
                     Rounding.Whole(group.TotalUsers * ppu),
                     Rounding.Whole(group.TotalCapacity * ppu),
                     Rounding.Whole(group.TotalUsers / group.TotalCapacity * 100f));
             }
 
-            string first = Cause(group.Buildings[0].Diagnosis);
+            string first = Cause(group.Buildings[0]);
             int count = group.Buildings.Count;
             return count > 1 ? first + " " + text.Get(TextKeys.ProblemAffects, count) : first;
         }

@@ -5187,6 +5187,90 @@
     {
       "key": "cityadvisor.zone.cause.turn",
       "text": "leur tour d'être construits"
+    },
+    {
+      "key": "cityadvisor.cause.overCapacity.fire",
+      "text": "{0} bâtiments pour {1} places ({2}%)."
+    },
+    {
+      "key": "cityadvisor.cause.full.fire",
+      "text": "{0} bâtiments pour {1} places ({2}%)."
+    },
+    {
+      "key": "cityadvisor.cause.fewWorkers.fire",
+      "text": "{0} emplois pourvus sur {1}. Avec tous les emplois pourvus : {2} places pour {3} bâtiments."
+    },
+    {
+      "key": "cityadvisor.cause.expenses.fire",
+      "text": "{0} bâtiments pour {1} places avec tous ses employés. Le jeu le signale comme de l'argent gaspillé."
+    },
+    {
+      "key": "cityadvisor.cause.expensesStaff.fire",
+      "text": "Grande pour ses {0} bâtiments ({1} places avec tous ses travailleurs), et seulement {2} emplois sur {3} sont pourvus."
+    },
+    {
+      "key": "cityadvisor.problem.groupFullest.fire",
+      "text": "Total : {0} bâtiments pour {1} places ({2}%). La plus pleine : {3} à {4}%."
+    },
+    {
+      "key": "cityadvisor.detail.users.fire",
+      "text": "Bâtiments desservis"
+    },
+    {
+      "key": "cityadvisor.cost.value.fire",
+      "text": "{0}/mois · {1} par bâtiment"
+    },
+    {
+      "key": "cityadvisor.consequence.fewWorkers.fire",
+      "text": "Elle dessert moins de bâtiments : ses places dépendent des emplois pourvus."
+    },
+    {
+      "key": "cityadvisor.consequence.full.fire",
+      "text": "La qualité du service des pompiers baisse pour les bâtiments desservis. À 200% d'utilisation, elle est de 0."
+    },
+    {
+      "key": "cityadvisor.advice.shortage.title.fire",
+      "text": "{0} : plus de bâtiments que de places"
+    },
+    {
+      "key": "cityadvisor.advice.shortage.cause.fire",
+      "text": "{1} bâtiments pour {2} places dans la ville."
+    },
+    {
+      "key": "cityadvisor.advice.noService.cause.fire",
+      "text": "{1} lots n'ont aucun bâtiment ouvert de ce type."
+    },
+    {
+      "key": "cityadvisor.advice.oversupply.title.fire",
+      "text": "{0} : {1} est bien trop grand pour les besoins de sa zone ({2}/{3})"
+    },
+    {
+      "key": "cityadvisor.advice.oversupply.cause.fire",
+      "text": "{2} bâtiments pour {3} places avec tous ses travailleurs."
+    },
+    {
+      "key": "cityadvisor.advice.note.relief.fire",
+      "text": "Il prend environ {3} bâtiments à {4} ({5}% → {6}%). Il couvre {7} lots à plus de 400 m. Distance moyenne {8} → {9} m."
+    },
+    {
+      "key": "cityadvisor.plan.why.fire",
+      "text": "Pourquoi ici : couvre {0} lots sur {1} sans {2} à moins de 400 m ({3}% des bâtiments)."
+    },
+    {
+      "key": "cityadvisor.plan.whyFull.fire",
+      "text": "Pourquoi ici : à moins de 400 m de {0} des {1} lots sans place dans {2} ({3}% des bâtiments)."
+    },
+    {
+      "key": "cityadvisor.plan.build.fire",
+      "text": "Construire : capacité d'au moins {0} bâtiments (environ {1} travailleurs, {2} blocs)."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v171.fire.title",
+      "text": "Mods de casernes"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v171.fire.body",
+      "text": "Avec Fire Department, les casernes sont à part de la police."
     }
   ]
 }

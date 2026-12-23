@@ -5187,6 +5187,90 @@
     {
       "key": "cityadvisor.zone.cause.turn",
       "text": "建設の順番待ち"
+    },
+    {
+      "key": "cityadvisor.cause.overCapacity.fire",
+      "text": "{1} 棟分に対して {0} 棟を担当中 ({2}%)。"
+    },
+    {
+      "key": "cityadvisor.cause.full.fire",
+      "text": "{1} 棟分に対して {0} 棟を担当中 ({2}%)。"
+    },
+    {
+      "key": "cityadvisor.cause.fewWorkers.fire",
+      "text": "{1} 人分の仕事のうち {0} 人分が埋まっています。全部埋まった場合: {3} 棟に対して {2} 棟分。"
+    },
+    {
+      "key": "cityadvisor.cause.expenses.fire",
+      "text": "全従業員がいる場合の {1} 棟分に対して担当は {0} 棟です。ゲームはこれを無駄な支出として表示します。"
+    },
+    {
+      "key": "cityadvisor.cause.expensesStaff.fire",
+      "text": "担当 {0} 棟には大きすぎます (全員が働けば {1} 棟分)。仕事は {3} 人分のうち {2} 人分しか埋まっていません。"
+    },
+    {
+      "key": "cityadvisor.problem.groupFullest.fire",
+      "text": "合計: {1} 棟分に対して {0} 棟 ({2}%)。最も満員: {3} ({4}%)。"
+    },
+    {
+      "key": "cityadvisor.detail.users.fire",
+      "text": "担当する建物"
+    },
+    {
+      "key": "cityadvisor.cost.value.fire",
+      "text": "{0}/月 · 建物1棟あたり{1}"
+    },
+    {
+      "key": "cityadvisor.consequence.fewWorkers.fire",
+      "text": "担当できる建物が減ります。対応数は埋まっている仕事の数に左右されます。"
+    },
+    {
+      "key": "cityadvisor.consequence.full.fire",
+      "text": "担当する建物への消防サービスの質が下がります。利用率200%で質は0になります。"
+    },
+    {
+      "key": "cityadvisor.advice.shortage.title.fire",
+      "text": "{0}: 対応できる数より建物が多い"
+    },
+    {
+      "key": "cityadvisor.advice.shortage.cause.fire",
+      "text": "市全体で {2} 棟分に対して建物は {1} 棟です。"
+    },
+    {
+      "key": "cityadvisor.advice.noService.cause.fire",
+      "text": "{1} 区画に、この種類の稼働中の建物がありません。"
+    },
+    {
+      "key": "cityadvisor.advice.oversupply.title.fire",
+      "text": "{0}: {1} は担当地域に対して大きすぎます（{2}/{3}）"
+    },
+    {
+      "key": "cityadvisor.advice.oversupply.cause.fire",
+      "text": "全員が働く場合の {3} 棟分に対して担当は {2} 棟です。"
+    },
+    {
+      "key": "cityadvisor.advice.note.relief.fire",
+      "text": "{4}から約{3}棟を引き受けます（{5}% → {6}%）。400mより遠い{7}区画をカバー。平均距離 {8} → {9}m。"
+    },
+    {
+      "key": "cityadvisor.plan.why.fire",
+      "text": "理由: 400m以内に{2}がない{1}区画のうち{0}区画をカバー（建物の{3}%）。"
+    },
+    {
+      "key": "cityadvisor.plan.whyFull.fire",
+      "text": "理由: {2}に空きがない {1} 区画のうち {0} 区画が 400 m 以内です（建物の{3}%）。"
+    },
+    {
+      "key": "cityadvisor.plan.build.fire",
+      "text": "建設: {0} 棟以上に対応（作業員 約{1}人、ブロック {2}）。"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v171.fire.title",
+      "text": "消防署のMod"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v171.fire.body",
+      "text": "Fire Departmentがあると消防署を警察と分けて表示します。"
     }
   ]
 }

@@ -122,6 +122,9 @@ namespace CityAdvisor.src.UI
         /// <summary>The game icon of a category. Can be null.</summary>
         Sprite IconFor(Category category);
 
+        /// <summary>1.7.1: the icon of one building: a fire station has its own.</summary>
+        Sprite IconFor(Category category, ServiceKind kind);
+
         /// <summary>The game's own picture of a building type (by its native service type id). Null when not found.</summary>
         Sprite BuildingIcon(int nativeType);
 

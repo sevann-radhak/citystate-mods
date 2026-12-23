@@ -5187,6 +5187,90 @@
     {
       "key": "cityadvisor.zone.cause.turn",
       "text": "die Reihe, gebaut zu werden"
+    },
+    {
+      "key": "cityadvisor.cause.overCapacity.fire",
+      "text": "{0} Gebäude für {1} Plätze ({2}%)."
+    },
+    {
+      "key": "cityadvisor.cause.full.fire",
+      "text": "{0} Gebäude für {1} Plätze ({2}%)."
+    },
+    {
+      "key": "cityadvisor.cause.fewWorkers.fire",
+      "text": "{0} von {1} Stellen besetzt. Mit allen Stellen besetzt: {2} Plätze für {3} Gebäude."
+    },
+    {
+      "key": "cityadvisor.cause.expenses.fire",
+      "text": "{0} Gebäude für {1} Plätze mit allen Mitarbeitern. Das Spiel markiert das als verschwendetes Geld."
+    },
+    {
+      "key": "cityadvisor.cause.expensesStaff.fire",
+      "text": "Groß für ihre {0} Gebäude ({1} Plätze mit allen Arbeitskräften), und nur {2} von {3} Stellen sind besetzt."
+    },
+    {
+      "key": "cityadvisor.problem.groupFullest.fire",
+      "text": "Gesamt: {0} Gebäude für {1} Plätze ({2}%). Am vollsten: {3} mit {4}%."
+    },
+    {
+      "key": "cityadvisor.detail.users.fire",
+      "text": "Versorgte Gebäude"
+    },
+    {
+      "key": "cityadvisor.cost.value.fire",
+      "text": "{0}/Monat · {1} pro Gebäude"
+    },
+    {
+      "key": "cityadvisor.consequence.fewWorkers.fire",
+      "text": "Sie versorgt weniger Gebäude: Ihre Plätze hängen von den besetzten Stellen ab."
+    },
+    {
+      "key": "cityadvisor.consequence.full.fire",
+      "text": "Die Qualität der Feuerwehr sinkt für die versorgten Gebäude. Bei 200% Auslastung ist sie 0."
+    },
+    {
+      "key": "cityadvisor.advice.shortage.title.fire",
+      "text": "{0}: mehr Gebäude als Plätze"
+    },
+    {
+      "key": "cityadvisor.advice.shortage.cause.fire",
+      "text": "{1} Gebäude für {2} Plätze in der Stadt."
+    },
+    {
+      "key": "cityadvisor.advice.noService.cause.fire",
+      "text": "{1} Grundstücke haben kein offenes Gebäude dieses Typs."
+    },
+    {
+      "key": "cityadvisor.advice.oversupply.title.fire",
+      "text": "{0}: {1} ist viel größer, als die Umgebung braucht ({2}/{3})"
+    },
+    {
+      "key": "cityadvisor.advice.oversupply.cause.fire",
+      "text": "{2} Gebäude für {3} Plätze mit allen Arbeitern."
+    },
+    {
+      "key": "cityadvisor.advice.note.relief.fire",
+      "text": "Es übernimmt etwa {3} Gebäude von {4} ({5}% → {6}%). Es deckt {7} Grundstücke über 400 m ab. Mittlere Entfernung {8} → {9} m."
+    },
+    {
+      "key": "cityadvisor.plan.why.fire",
+      "text": "Warum hier: deckt {0} von {1} Grundstücken ohne {2} im Umkreis von 400 m ab ({3}% der Gebäude)."
+    },
+    {
+      "key": "cityadvisor.plan.whyFull.fire",
+      "text": "Warum hier: höchstens 400 m von {0} der {1} Grundstücke ohne Platz in {2} ({3}% der Gebäude)."
+    },
+    {
+      "key": "cityadvisor.plan.build.fire",
+      "text": "Bauen: Kapazität von mindestens {0} Gebäuden (etwa {1} Arbeiter, {2} Blöcke)."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v171.fire.title",
+      "text": "Feuerwehr-Mods"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v171.fire.body",
+      "text": "Mit Fire Department stehen Feuerwachen getrennt von der Polizei."
     }
   ]
 }

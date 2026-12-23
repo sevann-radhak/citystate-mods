@@ -437,6 +437,11 @@ namespace CityAdvisor.src
             return GameServices.IconFor(category);
         }
 
+        Sprite IPanelHost.IconFor(Category category, ServiceKind kind)
+        {
+            return GameServices.IconFor(category, kind);
+        }
+
         public CityAdvisorMod()
         {
             savedHistory = new CityHistory(history, cityTrends, networkHistory, resultTracker.Follow);
@@ -914,14 +919,22 @@ namespace CityAdvisor.src
                 }
                 else if (startup == StartupWindow.News)
                 {
-                    if (markSeen != null)
+                    OpenNews(startCards, welcomeResume);
+                    // 1.7.1 fix: the version is stored only when the window is really on screen. OpenNews does nothing when the game's UI
+                    // kit is not ready or another window of the mod is open; the mark used to be stored anyway, and the news never came back.
+                    if (newsSession.TakeMark(welcome.IsOpen) != null)
                     {
-                        settings.lastSeenVersion = markSeen;
+                        settings.lastSeenVersion = WhatsNew.CurrentVersion;
                         settings.newCityLoads = 0;   // The NEW chips count three city loads from here
                         SaveSettings();
                         FlushSettings();             // Now, not half a second later: the player may close the game right away
+                        UnityEngine.Debug.Log("City Advisor: What's new " + WhatsNew.CurrentVersion + " shown; version stored as seen.");
                     }
-                    OpenNews(startCards, welcomeResume);
+                    else if (!newsLogPending)
+                    {
+                        newsLogPending = true;
+                        UnityEngine.Debug.Log("City Advisor: What's new " + WhatsNew.CurrentVersion + " not shown yet (game UI not ready or another window of the mod open); version not stored.");
+                    }
                 }
             }
 
@@ -1836,6 +1849,7 @@ namespace CityAdvisor.src
         private int welcomeResume;
         private int welcomeInterrupts;
         private readonly NewsSession newsSession = new();   // The "What's new" window of this session: marked when shown, reopened after a game tool
+        private bool newsLogPending;                        // 1.7.1: the "not shown yet" line of the log is written once per run
 
         /// <summary>
         /// A game tool or menu opened: hide the panel, markers and drawings. The open proposal is closed, except when only a
@@ -4446,7 +4460,7 @@ namespace CityAdvisor.src
                 {
                     // A game build tool is open: the pin and the preview ring of the plan stay (they follow GameBusy.ToolOnly).
                     Vector3 pin = new(toolSite.X, toolSite.Y, toolSite.Z);
-                    map.SetSuggestion(true, pin, planTexts.BuildHere(toolService.Value), activePlan != null ? Palette.ForCategory(activePlan.Category) : Palette.MapGold);
+                    map.SetSuggestion(true, pin, planTexts.BuildHere(toolService.Value), activePlan != null ? Palette.ForPlan(activePlan.Category, activePlan.Service) : Palette.MapGold);
                     overlay.ShowPlanPreview(true, pin);
                 }
                 else
@@ -4538,7 +4552,7 @@ namespace CityAdvisor.src
                 SitePlan plan = activePlan.Plan.Site;
                 Vector3 site = new(plan.X, plan.Y, plan.Z);
                 overlay.ShowGap(activePlan.Plan);
-                map.SetSuggestion(true, site, planTexts.BuildHere(activePlan.Service.Value), Palette.ForCategory(activePlan.Category));
+                map.SetSuggestion(true, site, planTexts.BuildHere(activePlan.Service.Value), Palette.ForPlan(activePlan.Category, activePlan.Service));
                 overlay.ShowPlanPreview(true, site);
             }
             else
@@ -5053,7 +5067,7 @@ namespace CityAdvisor.src
 
             string status = fleet != null ? texts.Title(fleet) : texts.Status(d);
             // "Switched off" needs no cause: "Switched off: Switched off in the inspector." said it twice. The fix names the button.
-            string cause = fleet != null ? texts.Cause(fleet) : d.Problem == ProblemId.SwitchedOff ? string.Empty : texts.Cause(d);
+            string cause = fleet != null ? texts.Cause(fleet) : d.Problem == ProblemId.SwitchedOff ? string.Empty : texts.Cause(b);
             string what = string.IsNullOrEmpty(cause) ? status : status + ": " + cause;
             string fix = fleet != null ? texts.Fix(fleet) : texts.Fix(d);
             return string.IsNullOrEmpty(fix)

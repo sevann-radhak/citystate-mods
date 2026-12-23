@@ -1,3 +1,4 @@
+using CityAdvisor.src.Core.Coverage;
 using CityAdvisor.src.Core.Domain;
 using CityAdvisor.src.Core.Localization;
 using System;
@@ -17,7 +18,9 @@ namespace CityAdvisor.src.Core.Advising
 
             if (a.Group?.Problem is ProblemId.Expenses or ProblemId.NetworkExpenses)
             {
-                return new TextRef(TextKeys.FocusNameExpenses, categoryName(a.Group.Category));
+                return a.Group.IsFire   // 1.7.1: the game's name of the service, not "Security"
+                    ? new TextRef(TextKeys.FocusNameExpenses, CoverageService.Fire)
+                    : new TextRef(TextKeys.FocusNameExpenses, categoryName(a.Group.Category));
             }
 
             string id = a.Id ?? string.Empty;

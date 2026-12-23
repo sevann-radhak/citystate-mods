@@ -548,7 +548,8 @@ namespace CityAdvisor.src.Core.City
                         UtilityAction(list, input, Category.Waste, effect);
                         break;
                     case "sec":
-                        Add(list, new TextRef(CoachKeys.DoCrimeCard), effect, CostOf(input.Cards, Category.Security));
+                        Add(list, new TextRef(CoachKeys.DoCrimeCard), effect,
+                            CostOf(input.Cards?.Where(a => !ServicesAdvisor.IsFireCard(a)).ToList(), Category.Security));   // 1.7.1: a fire station lowers no crime
                         break;
                     case "labsup":
                     case "wrkp":

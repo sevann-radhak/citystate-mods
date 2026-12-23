@@ -5187,6 +5187,90 @@
     {
       "key": "cityadvisor.zone.cause.turn",
       "text": "их очередь на строительство"
+    },
+    {
+      "key": "cityadvisor.cause.overCapacity.fire",
+      "text": "Зданий: {0} на {1} мест ({2}%)."
+    },
+    {
+      "key": "cityadvisor.cause.full.fire",
+      "text": "Зданий: {0} на {1} мест ({2}%)."
+    },
+    {
+      "key": "cityadvisor.cause.fewWorkers.fire",
+      "text": "Занято рабочих мест: {0} из {1}. Если заняты все: {2} мест, зданий: {3}."
+    },
+    {
+      "key": "cityadvisor.cause.expenses.fire",
+      "text": "Зданий: {0} на {1} мест при полном штате. Игра отмечает это как потраченные впустую деньги."
+    },
+    {
+      "key": "cityadvisor.cause.expensesStaff.fire",
+      "text": "Велико для такого числа зданий: {0} ({1} мест при всех работниках), а занято только {2} из {3} рабочих мест."
+    },
+    {
+      "key": "cityadvisor.problem.groupFullest.fire",
+      "text": "Всего зданий: {0} на {1} мест ({2}%). Самое заполненное: {3} ({4}%)."
+    },
+    {
+      "key": "cityadvisor.detail.users.fire",
+      "text": "Обслуживает зданий"
+    },
+    {
+      "key": "cityadvisor.cost.value.fire",
+      "text": "{0}/мес. · {1} на здание"
+    },
+    {
+      "key": "cityadvisor.consequence.fewWorkers.fire",
+      "text": "Обслуживает меньше зданий: места зависят от занятых рабочих мест."
+    },
+    {
+      "key": "cityadvisor.consequence.full.fire",
+      "text": "Качество пожарной службы падает для обслуживаемых зданий. При загрузке 200% оно равно 0."
+    },
+    {
+      "key": "cityadvisor.advice.shortage.title.fire",
+      "text": "{0}: зданий больше, чем мест"
+    },
+    {
+      "key": "cityadvisor.advice.shortage.cause.fire",
+      "text": "Зданий в городе: {1} на {2} мест."
+    },
+    {
+      "key": "cityadvisor.advice.noService.cause.fire",
+      "text": "Участков без открытого здания этого типа: {1}."
+    },
+    {
+      "key": "cityadvisor.advice.oversupply.title.fire",
+      "text": "{0}: {1} намного больше, чем нужно району ({2}/{3})"
+    },
+    {
+      "key": "cityadvisor.advice.oversupply.cause.fire",
+      "text": "Зданий: {2} на {3} мест при полном штате."
+    },
+    {
+      "key": "cityadvisor.advice.note.relief.fire",
+      "text": "Оно заберёт около {3} зданий у: {4} ({5}% → {6}%). Покрывает {7} участков дальше 400 м. Среднее расстояние {8} → {9} м."
+    },
+    {
+      "key": "cityadvisor.plan.why.fire",
+      "text": "Почему здесь: покрывает {0} из {1} участков без «{2}» в радиусе 400 м ({3}% зданий)."
+    },
+    {
+      "key": "cityadvisor.plan.whyFull.fire",
+      "text": "Почему здесь: в 400 м от {0} из {1} участков без места в «{2}» ({3}% зданий)."
+    },
+    {
+      "key": "cityadvisor.plan.build.fire",
+      "text": "Построить: вместимость не менее {0} зданий (около {1} работников, {2} блоков)."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v171.fire.title",
+      "text": "Моды пожарных частей"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v171.fire.body",
+      "text": "С Fire Department пожарные части показаны отдельно от полиции."
     }
   ]
 }

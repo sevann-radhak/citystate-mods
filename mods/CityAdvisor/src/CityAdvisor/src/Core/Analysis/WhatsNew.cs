@@ -21,6 +21,9 @@ namespace CityAdvisor.src.Core.Analysis
     /// <summary>One card of the "What's new" window: the version that brought it, its two text keys and its button.</summary>
     public sealed record WhatsNewCard(string Version, string TitleKey, string BodyKey, WhatsNewAction Action)
     {
+        /// <summary>1.7.1: a small change: it comes after the main cards of the other versions, so it never takes the place of one of them.</summary>
+        public bool Minor { get; init; }
+
         /// <summary>The label key of the button, or null when the card has none.</summary>
         public string ButtonKey => Action switch
         {
@@ -55,7 +58,7 @@ namespace CityAdvisor.src.Core.Analysis
     public static class WhatsNew
     {
         /// <summary>The mod's version. A test keeps it equal to the one in mod.json.</summary>
-        public const string CurrentVersion = "1.7.0";
+        public const string CurrentVersion = "1.7.1";
 
         /// <summary>
         /// The window shows at most this many cards, the newest first. Release rule: 15 seconds to read for any gap (see TutorialTime).
@@ -95,6 +98,7 @@ namespace CityAdvisor.src.Core.Analysis
         /// <summary>The cards of every version, in the order they are shown inside one version.</summary>
         public static readonly IReadOnlyList<WhatsNewCard> Table = new[]
         {
+            new WhatsNewCard("1.7.1", TextKeys.WhatsNewV171FireTitle, TextKeys.WhatsNewV171FireBody, WhatsNewAction.None) { Minor = true },
             new WhatsNewCard("1.7.0", TextKeys.WhatsNewV170BusinessTitle, TextKeys.WhatsNewV170BusinessBody, WhatsNewAction.None),
             new WhatsNewCard("1.7.0", TextKeys.WhatsNewV170BusTitle, TextKeys.WhatsNewV170BusBody, WhatsNewAction.None),
             new WhatsNewCard("1.6.0", TextKeys.WhatsNewV160ResultTitle, TextKeys.WhatsNewV160ResultBody, WhatsNewAction.None),
@@ -114,7 +118,7 @@ namespace CityAdvisor.src.Core.Analysis
 
         /// <summary>
         /// The cards to show to a player who last saw <paramref name="lastSeenVersion"/>: those of versions after it, up to
-        /// <paramref name="currentVersion"/>, the newest version first (and the table order inside a version), at most <see cref="MaxCards"/>.
+        /// <paramref name="currentVersion"/>, the newest version first (and the table order inside a version), the minor cards last, at most <see cref="MaxCards"/>.
         /// A missing or unreadable last version counts as 0.0 (a player who updated from a version before this window existed).
         /// </summary>
         public static IReadOnlyList<WhatsNewCard> CardsFor(string lastSeenVersion, string currentVersion = CurrentVersion)
@@ -130,7 +134,8 @@ namespace CityAdvisor.src.Core.Analysis
             return table
                 .Select((card, index) => (card, index, version: Parse(card.Version) ?? new Version(0, 0)))
                 .Where(x => x.version > last && x.version <= current)
-                .OrderByDescending(x => x.version)
+                .OrderBy(x => x.card.Minor)
+                .ThenByDescending(x => x.version)
                 .ThenBy(x => x.index)
                 .Take(MaxCards)
                 .Select(x => x.card)

@@ -5187,6 +5187,90 @@
     {
       "key": "cityadvisor.zone.cause.turn",
       "text": "건설 차례"
+    },
+    {
+      "key": "cityadvisor.cause.overCapacity.fire",
+      "text": "건물 {1}채 정원에 {0}채 담당 ({2}%)."
+    },
+    {
+      "key": "cityadvisor.cause.full.fire",
+      "text": "건물 {1}채 정원에 {0}채 담당 ({2}%)."
+    },
+    {
+      "key": "cityadvisor.cause.fewWorkers.fire",
+      "text": "일자리 {1}개 중 {0}개가 찼습니다. 모두 채우면: 건물 {3}채에 정원 {2}채."
+    },
+    {
+      "key": "cityadvisor.cause.expenses.fire",
+      "text": "모든 직원이 있을 때 정원 {1}채에 건물 {0}채만 담당합니다. 게임은 이를 낭비되는 돈으로 표시합니다."
+    },
+    {
+      "key": "cityadvisor.cause.expensesStaff.fire",
+      "text": "담당 건물 {0}채에 비해 큽니다 (일꾼이 모두 있으면 정원 {1}채). 일자리는 {3}개 중 {2}개만 찼습니다."
+    },
+    {
+      "key": "cityadvisor.problem.groupFullest.fire",
+      "text": "합계: 정원 {1}채에 건물 {0}채 ({2}%). 가장 가득 찬 곳: {3} ({4}%)."
+    },
+    {
+      "key": "cityadvisor.detail.users.fire",
+      "text": "담당 건물"
+    },
+    {
+      "key": "cityadvisor.cost.value.fire",
+      "text": "{0}/월 · 건물당 {1}"
+    },
+    {
+      "key": "cityadvisor.consequence.fewWorkers.fire",
+      "text": "더 적은 건물을 담당합니다. 정원은 채워진 일자리 수에 달려 있습니다."
+    },
+    {
+      "key": "cityadvisor.consequence.full.fire",
+      "text": "담당 건물의 소방 서비스 품질이 떨어집니다. 이용률 200%에서는 품질이 0입니다."
+    },
+    {
+      "key": "cityadvisor.advice.shortage.title.fire",
+      "text": "{0}: 정원보다 건물이 많음"
+    },
+    {
+      "key": "cityadvisor.advice.shortage.cause.fire",
+      "text": "도시 전체 정원 {2}채에 건물이 {1}채입니다."
+    },
+    {
+      "key": "cityadvisor.advice.noService.cause.fire",
+      "text": "{1}개 구역에 운영 중인 이 종류의 건물이 없습니다."
+    },
+    {
+      "key": "cityadvisor.advice.oversupply.title.fire",
+      "text": "{0}: {1} 건물이 담당 지역에 비해 너무 큽니다 ({2}/{3})"
+    },
+    {
+      "key": "cityadvisor.advice.oversupply.cause.fire",
+      "text": "직원이 모두 있을 때 정원 {3}채에 건물이 {2}채입니다."
+    },
+    {
+      "key": "cityadvisor.advice.note.relief.fire",
+      "text": "{4}에서 건물 약 {3}채를 넘겨받습니다({5}% → {6}%). 400m 밖의 {7}개 구역을 커버합니다. 평균 거리 {8} → {9}m."
+    },
+    {
+      "key": "cityadvisor.plan.why.fire",
+      "text": "선정 이유: 400m 안에 {2}이(가) 없는 {1}개 구역 중 {0}개를 커버 (건물의 {3}%)."
+    },
+    {
+      "key": "cityadvisor.plan.whyFull.fire",
+      "text": "선정 이유: {2}에 자리가 없는 {1}개 구역 중 {0}개가 400 m 안에 있습니다 (건물의 {3}%)."
+    },
+    {
+      "key": "cityadvisor.plan.build.fire",
+      "text": "건설: 최소 건물 {0}채 담당 (작업자 약 {1}명, 블록 {2}개)."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v171.fire.title",
+      "text": "소방서 모드"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v171.fire.body",
+      "text": "Fire Department가 있으면 소방서를 경찰과 따로 보여 줍니다."
     }
   ]
 }

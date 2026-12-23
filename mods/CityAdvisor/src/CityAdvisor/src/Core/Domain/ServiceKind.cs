@@ -54,6 +54,9 @@ namespace CityAdvisor.src.Core.Domain
             }
         }
 
+        /// <summary>1.7.1: a fire station. Only the game's service type decides: it does not matter which mod adds the station.</summary>
+        public static bool IsFire(BuildingSnapshot b) => b != null && (b.Kind == ServiceKind.Fire || b.Service == CoverageService.Fire);
+
         /// <summary>The kind of a coverage service: its chip. None for services without a chip.</summary>
         public static ServiceKind KindOf(CoverageService? service)
         {

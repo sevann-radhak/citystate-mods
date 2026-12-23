@@ -185,11 +185,34 @@ namespace CityAdvisor.src.UI
                 case ServiceKind.HighSchool: return Hex("#1E5BD8");   // Secondary: strong blue
                 case ServiceKind.University: return Hex("#7B3FD0");   // Higher: violet
                 case ServiceKind.Police: return Hex("#8E7CF0");
+                case ServiceKind.Fire: return FireRed;                // 1.7.1
                 case ServiceKind.Prison: return Hex("#5A4A8C");
                 case ServiceKind.Landfill: return Hex("#A07850");
                 case ServiceKind.Recycling: return Hex("#4CAF7A");
                 default: return ForCategory(category);
             }
+        }
+
+        /// <summary>1.7.1: fire stations. Darker than the red of the status rings; the icon on it is white.</summary>
+        public static readonly Color FireRed = Hex("#CD3420");
+
+        /// <summary>1.7.1: colour of the icon on the badge of a building: white on the dark red of a fire station, dark on the others.</summary>
+        public static Color GlyphOn(ServiceKind kind)
+        {
+            return kind == ServiceKind.Fire ? Color.white : Dark;
+        }
+
+        /// <summary>1.7.1: colour of the pin of a planned building: a fire station has its own, the others keep the one of their category.</summary>
+        public static Color ForPlan(Category category, CityAdvisor.src.Core.Coverage.CoverageService? service)
+        {
+            return service == CityAdvisor.src.Core.Coverage.CoverageService.Fire ? FireRed : ForCategory(category);
+        }
+
+        /// <summary>1.7.1: <see cref="IconTint(Category)"/> for one building: the red of a fire station.</summary>
+        public static Color IconTint(Category category, ServiceKind kind)
+        {
+            return kind != ServiceKind.Fire ? IconTint(category)
+                : IsDark ? Color.Lerp(FireRed, Color.white, 0.4f) : FireRed;
         }
 
         /// <summary>Near-neutral card background of a category. The active card has a little more of its colour.</summary>

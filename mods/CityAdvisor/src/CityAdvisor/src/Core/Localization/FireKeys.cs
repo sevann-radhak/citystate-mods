@@ -1,0 +1,43 @@
+using System.Collections.Generic;
+using System.Linq;
+
+namespace CityAdvisor.src.Core.Localization
+{
+    /// <summary>
+    /// 1.7.1: a fire station serves buildings (1 for each home or business building), not people. The texts that count users have a
+    /// second form for it: the same key with ".fire". The arguments are the same.
+    /// </summary>
+    public static class FireKeys
+    {
+        private const string Suffix = ".fire";
+
+        private static readonly HashSet<string> WithFire = new()
+        {
+            "cityadvisor.cause.overCapacity",
+            "cityadvisor.cause.full",
+            "cityadvisor.cause.fewWorkers",
+            "cityadvisor.cause.expenses",
+            TextKeys.CauseExpensesStaff,
+            TextKeys.ProblemGroupFullest,
+            TextKeys.DetailUsers,
+            TextKeys.CostValue,
+            TextKeys.ConsequenceFewWorkers,
+            TextKeys.ConsequenceFull,
+            AdviceKeys.ShortageTitle,
+            AdviceKeys.ShortageCause,
+            AdviceKeys.NoServiceCause,
+            AdviceKeys.OversupplyTitle,
+            AdviceKeys.OversupplyCause,
+            AdviceKeys.NoteRelief,
+            CoverageKeys.PlanWhy,
+            CoverageKeys.PlanWhyFull,
+            CoverageKeys.PlanBuild,
+        };
+
+        /// <summary>The key to use: the fire form when the text is about a fire station and has one; else the key itself (null stays null).</summary>
+        public static string Of(string key, bool fire) => fire && key != null && WithFire.Contains(key) ? key + Suffix : key;
+
+        /// <summary>Every key that this class adds, for the localization tests.</summary>
+        public static IEnumerable<string> Keys => WithFire.Select(k => k + Suffix);
+    }
+}

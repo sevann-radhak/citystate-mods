@@ -5187,6 +5187,90 @@
     {
       "key": "cityadvisor.zone.cause.turn",
       "text": "a vez deles de serem construídos"
+    },
+    {
+      "key": "cityadvisor.cause.overCapacity.fire",
+      "text": "{0} edifícios para {1} vagas ({2}%)."
+    },
+    {
+      "key": "cityadvisor.cause.full.fire",
+      "text": "{0} edifícios para {1} vagas ({2}%)."
+    },
+    {
+      "key": "cityadvisor.cause.fewWorkers.fire",
+      "text": "{0} de {1} vagas preenchidas. Com todas as vagas preenchidas: {2} lugares para {3} edifícios."
+    },
+    {
+      "key": "cityadvisor.cause.expenses.fire",
+      "text": "{0} edifícios para {1} vagas com todos os seus trabalhadores. O jogo marca isso como dinheiro desperdiçado."
+    },
+    {
+      "key": "cityadvisor.cause.expensesStaff.fire",
+      "text": "Grande para seus {0} edifícios ({1} lugares com todos os trabalhadores), e só {2} de {3} vagas estão preenchidas."
+    },
+    {
+      "key": "cityadvisor.problem.groupFullest.fire",
+      "text": "Total: {0} edifícios para {1} vagas ({2}%). O mais cheio: {3} com {4}%."
+    },
+    {
+      "key": "cityadvisor.detail.users.fire",
+      "text": "Edifícios atendidos"
+    },
+    {
+      "key": "cityadvisor.cost.value.fire",
+      "text": "{0}/mês · {1} por edifício"
+    },
+    {
+      "key": "cityadvisor.consequence.fewWorkers.fire",
+      "text": "Atende menos edifícios: as vagas dele dependem dos empregos preenchidos."
+    },
+    {
+      "key": "cityadvisor.consequence.full.fire",
+      "text": "A qualidade do serviço dos bombeiros cai para os edifícios atendidos. Com 200% de uso, ela é 0."
+    },
+    {
+      "key": "cityadvisor.advice.shortage.title.fire",
+      "text": "{0}: mais edifícios que vagas"
+    },
+    {
+      "key": "cityadvisor.advice.shortage.cause.fire",
+      "text": "{1} edifícios para {2} vagas na cidade."
+    },
+    {
+      "key": "cityadvisor.advice.noService.cause.fire",
+      "text": "{1} lotes não têm um edifício aberto deste tipo."
+    },
+    {
+      "key": "cityadvisor.advice.oversupply.title.fire",
+      "text": "{0}: {1} é muito maior do que sua área precisa ({2}/{3})"
+    },
+    {
+      "key": "cityadvisor.advice.oversupply.cause.fire",
+      "text": "{2} edifícios para {3} vagas com todos os trabalhadores."
+    },
+    {
+      "key": "cityadvisor.advice.note.relief.fire",
+      "text": "Ele tira cerca de {3} edifícios de {4} ({5}% → {6}%). Cobre {7} lotes a mais de 400 m. Distância média {8} → {9} m."
+    },
+    {
+      "key": "cityadvisor.plan.why.fire",
+      "text": "Por que aqui: cobre {0} de {1} lotes sem {2} a até 400 m ({3}% dos edifícios)."
+    },
+    {
+      "key": "cityadvisor.plan.whyFull.fire",
+      "text": "Por que aqui: fica a até 400 m de {0} dos {1} lotes sem vaga em {2} ({3}% dos edifícios)."
+    },
+    {
+      "key": "cityadvisor.plan.build.fire",
+      "text": "Construir: capacidade de pelo menos {0} edifícios (cerca de {1} trabalhadores, {2} quadras)."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v171.fire.title",
+      "text": "Mods de bombeiros"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v171.fire.body",
+      "text": "Com Fire Department, quartéis aparecem separados da polícia."
     }
   ]
 }

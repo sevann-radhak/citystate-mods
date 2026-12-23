@@ -186,14 +186,14 @@ namespace CityAdvisor.Tests
             Assert.True(none.Plan.ForUnserved);
 
             Advice shortage = Card(City(), Lots(10, 20f, 1, 200f, service), Building(1, 200f, 100f, service: service));
-            Assert.Equal(AdviceKeys.ShortageTitle, shortage.TitleKey);
+            Assert.Equal(FireKeys.Of(AdviceKeys.ShortageTitle, service == CoverageService.Fire), shortage.TitleKey);
             Assert.Equal(AdviceKeys.FixBuild, shortage.FixKey);
             Assert.Equal(100, shortage.Plan.Building.People);   // users - capacity
             Assert.Equal(2, shortage.Plan.Building.Blocks);
             Assert.False(shortage.Plan.ForUnserved);
 
             Advice oversupply = Card(City(), Lots(1, 10f, 1, service: service), Building(1, 10f, 1000f, service: service));
-            Assert.Equal(AdviceKeys.OversupplyTitle, oversupply.TitleKey);
+            Assert.Equal(FireKeys.Of(AdviceKeys.OversupplyTitle, service == CoverageService.Fire), oversupply.TitleKey);
             Assert.Equal(Severity.Warning, oversupply.Severity);
             Assert.Null(oversupply.Plan);
         }

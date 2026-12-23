@@ -5187,6 +5187,90 @@
     {
       "key": "cityadvisor.zone.cause.turn",
       "text": "hun beurt om gebouwd te worden"
+    },
+    {
+      "key": "cityadvisor.cause.overCapacity.fire",
+      "text": "{0} gebouwen voor {1} plaatsen ({2}%)."
+    },
+    {
+      "key": "cityadvisor.cause.full.fire",
+      "text": "{0} gebouwen voor {1} plaatsen ({2}%)."
+    },
+    {
+      "key": "cityadvisor.cause.fewWorkers.fire",
+      "text": "{0} van {1} banen vervuld. Met alle banen vervuld: {2} plaatsen voor {3} gebouwen."
+    },
+    {
+      "key": "cityadvisor.cause.expenses.fire",
+      "text": "{0} gebouwen voor {1} plaatsen met al zijn werknemers. Het spel markeert dit als verspild geld."
+    },
+    {
+      "key": "cityadvisor.cause.expensesStaff.fire",
+      "text": "Groot voor zijn {0} gebouwen ({1} plaatsen met al zijn werknemers), en slechts {2} van {3} banen zijn vervuld."
+    },
+    {
+      "key": "cityadvisor.problem.groupFullest.fire",
+      "text": "Totaal: {0} gebouwen voor {1} plaatsen ({2}%). Het volst: {3} met {4}%."
+    },
+    {
+      "key": "cityadvisor.detail.users.fire",
+      "text": "Bediende gebouwen"
+    },
+    {
+      "key": "cityadvisor.cost.value.fire",
+      "text": "{0}/maand · {1} per gebouw"
+    },
+    {
+      "key": "cityadvisor.consequence.fewWorkers.fire",
+      "text": "Er worden minder gebouwen bediend: de plaatsen hangen af van de banen die bezet zijn."
+    },
+    {
+      "key": "cityadvisor.consequence.full.fire",
+      "text": "De kwaliteit van de brandweer daalt voor de bediende gebouwen. Bij 200% gebruik is die 0."
+    },
+    {
+      "key": "cityadvisor.advice.shortage.title.fire",
+      "text": "{0}: meer gebouwen dan plaatsen"
+    },
+    {
+      "key": "cityadvisor.advice.shortage.cause.fire",
+      "text": "{1} gebouwen voor {2} plaatsen in de stad."
+    },
+    {
+      "key": "cityadvisor.advice.noService.cause.fire",
+      "text": "{1} percelen hebben geen open gebouw van dit type."
+    },
+    {
+      "key": "cityadvisor.advice.oversupply.title.fire",
+      "text": "{0}: {1} is veel groter dan de omgeving nodig heeft ({2}/{3})"
+    },
+    {
+      "key": "cityadvisor.advice.oversupply.cause.fire",
+      "text": "{2} gebouwen voor {3} plaatsen met alle werknemers."
+    },
+    {
+      "key": "cityadvisor.advice.note.relief.fire",
+      "text": "Het neemt ongeveer {3} gebouwen over van {4} ({5}% → {6}%). Het dekt {7} percelen op meer dan 400 m. Gemiddelde afstand {8} → {9} m."
+    },
+    {
+      "key": "cityadvisor.plan.why.fire",
+      "text": "Waarom hier: dekt {0} van {1} percelen zonder {2} binnen 400 m ({3}% van de gebouwen)."
+    },
+    {
+      "key": "cityadvisor.plan.whyFull.fire",
+      "text": "Waarom hier: binnen 400 m van {0} van de {1} percelen zonder plaats in {2} ({3}% van de gebouwen)."
+    },
+    {
+      "key": "cityadvisor.plan.build.fire",
+      "text": "Bouwen: capaciteit van minstens {0} gebouwen (ongeveer {1} werknemers, {2} blokken)."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v171.fire.title",
+      "text": "Brandweermods"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v171.fire.body",
+      "text": "Met Fire Department staan brandweerkazernes apart van politie."
     }
   ]
 }

@@ -1,3 +1,4 @@
+using CityAdvisor.src.Core.Coverage;
 using CityAdvisor.src.Core.Domain;
 
 namespace CityAdvisor.src.Core.Analysis
@@ -14,7 +15,7 @@ namespace CityAdvisor.src.Core.Analysis
         /// <summary>Social stability: education and health of the homes (GAME-MECHANICS §5).</summary>
         Social = 30,
 
-        /// <summary>Danger: crime, fire, flood, a building that nobody can reach, one building of a utility.</summary>
+        /// <summary>Danger: crime, flood, a building that nobody can reach, one building of a utility.</summary>
         Danger = 40,
 
         /// <summary>The whole city at once: power, water or waste network, and bankruptcy, which closes every service.</summary>
@@ -37,6 +38,24 @@ namespace CityAdvisor.src.Core.Analysis
                 ProblemId.Expenses or ProblemId.NetworkExpenses => Impact.Economy,
                 _ => Of(category),
             };
+        }
+
+        /// <summary>
+        /// 1.7.1: weight of a fire station problem. The game does nothing with the fire service (no crime, no land value), so it comes
+        /// after the police. Flood, no road and bankruptcy weigh the same as for every building.
+        /// </summary>
+        public static Impact OfFire(ProblemId problem)
+        {
+            Impact impact = Of(problem, Category.Security);
+            return problem is ProblemId.Flooded or ProblemId.NoRoad or ProblemId.FloodRisk or ProblemId.NoRoadRisk || impact != Impact.Danger
+                ? impact
+                : Impact.Social;
+        }
+
+        /// <summary>1.7.1: weight of a service that is missing, full or not working. As its category, but fire is not danger (see <see cref="OfFire"/>).</summary>
+        public static Impact Of(CoverageService service)
+        {
+            return service == CoverageService.Fire ? Impact.Social : Of(service.Category());
         }
 
         /// <summary>Weight of a service that is missing, full or not working.</summary>

@@ -41,6 +41,7 @@ namespace CityAdvisor.src.Core.Localization
         public IReadOnlyList<string> Lines(CoverageService service, AdvicePlan plan)
         {
             string name = ServiceName(service);
+            bool fire = service == CoverageService.Fire;   // 1.7.1: buildings, not people
             SitePlan site = plan.Site;
             BuildingAdvice building = plan.Building;
             var lines = new List<string>
@@ -48,7 +49,7 @@ namespace CityAdvisor.src.Core.Localization
                 text.Get(CoverageKeys.PlanTitle, name),
                 plan.Relief != null
                     ? text.Get(CoverageKeys.PlanRelief, Rounding.Whole(plan.Relief.NewUsage * 100f))
-                    : text.Get(plan.ForUnserved ? CoverageKeys.PlanWhy : CoverageKeys.PlanWhyFull,
+                    : text.Get(FireKeys.Of(plan.ForUnserved ? CoverageKeys.PlanWhy : CoverageKeys.PlanWhyFull, fire),
                         site.CoveredLots, site.TotalGapLots, name, Rounding.Whole(site.CoveredShare * 100f)),
             };
 
@@ -58,7 +59,7 @@ namespace CityAdvisor.src.Core.Localization
                 lines.Add(text.Get(CoverageKeys.PlanDistance, Rounding.Whole(site.AvgDistanceBefore), Rounding.Whole(site.AvgDistanceAfter), name));
             }
 
-            lines.Add(text.Get(CoverageKeys.PlanBuild, building.People, building.Workers, building.Blocks));
+            lines.Add(text.Get(FireKeys.Of(CoverageKeys.PlanBuild, fire), building.People, building.Workers, building.Blocks));
             lines.Add(text.Get(CoverageKeys.PlanCost, money(building.MonthlyCost), Rounding.Whole(building.ShareOfServiceSpend * 100f)));
             if (plan.CashFlow.HasValue)
             {

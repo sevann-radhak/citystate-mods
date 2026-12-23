@@ -666,15 +666,15 @@ namespace CityAdvisor.src.Game
         /// <summary>Folder of the mod's Icons (set by the mod at start). The solid category icons are read from it.</summary>
         public static string IconsFolder;
 
-        private static readonly Dictionary<Category, Sprite> solidIcons = new();
+        private static readonly Dictionary<string, Sprite> solidIcons = new();
 
         /// <summary>
         /// A solid category icon from the mod's Icons folder (PNG, same loader as icon.png). Loaded once and cached.
         /// Returns null when the file is missing; the reason is logged once.
         /// </summary>
-        private static Sprite SolidIcon(Category category, string file)
+        private static Sprite SolidIcon(string file)
         {
-            if (solidIcons.TryGetValue(category, out Sprite cached))
+            if (solidIcons.TryGetValue(file, out Sprite cached))
             {
                 return cached;
             }
@@ -693,9 +693,9 @@ namespace CityAdvisor.src.Game
             // Only file names in the log (never the player's folders), and only with the developer log on.
             if (Diagnostics)
             {
-                Debug.Log("City Advisor: icon " + category + " source = " + (result != null ? Path.GetFileName(path) : "missing (" + file + ")"));
+                Debug.Log("City Advisor: icon source = " + (result != null ? Path.GetFileName(path) : "missing (" + file + ")"));
             }
-            solidIcons[category] = result;
+            solidIcons[file] = result;
             return result;
         }
 
@@ -711,6 +711,13 @@ namespace CityAdvisor.src.Game
             }
         }
 
+        /// <summary>1.7.1: the icon of one building: a flame for a fire station (the shield is the police), else the icon of its category.</summary>
+        public static Sprite IconFor(Category category, ServiceKind kind)
+        {
+            Sprite own = kind == ServiceKind.Fire ? SolidIcon("fire.png") : null;
+            return own != null ? own : IconFor(category);   // Without the file: the icon of the category, as before 1.7.1
+        }
+
         public static Sprite IconFor(Category category)
         {
             MainInterface ui = MainInterface._;
@@ -721,9 +728,9 @@ namespace CityAdvisor.src.Game
             }
             return category switch
             {
-                Category.Education => SolidIcon(Category.Education, "education.png"),
-                Category.Health => SolidIcon(Category.Health, "health.png"),
-                Category.Security => SolidIcon(Category.Security, "security.png"),
+                Category.Education => SolidIcon("education.png"),
+                Category.Health => SolidIcon("health.png"),
+                Category.Security => SolidIcon("security.png"),
                 Category.Energy => ui?.powerIcon,
                 Category.Water => ui?.waterIcon,
                 Category.Waste => ui?.wasteIcon,

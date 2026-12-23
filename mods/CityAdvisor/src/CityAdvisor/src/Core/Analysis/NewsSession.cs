@@ -14,6 +14,7 @@ namespace CityAdvisor.src.Core.Analysis
         private IReadOnlyList<WhatsNewCard> cards;
         private int interrupts;
         private bool paused;
+        private string pendingMark;   // 1.7.1: the version to store once the window is really on screen (see TakeMark)
 
         /// <summary>True while the cards of this session were shown and not finished.</summary>
         public bool Active => cards != null;
@@ -53,8 +54,26 @@ namespace CityAdvisor.src.Core.Analysis
                 cards = WhatsNew.CardsFor(WhatsNew.EffectiveLastSeen(welcomeDone, lastSeenVersion), currentVersion);
                 shown = cards;
                 markSeen = currentVersion;
+                pendingMark = currentVersion;
             }
             return window;
+        }
+
+        /// <summary>
+        /// 1.7.1: the version to store as seen. Only when the window is really on screen (<paramref name="shown"/>): the host opens it
+        /// and asks again. Null before that, and once after. A window that did not open (the game's UI kit not ready, another window
+        /// of the mod open) stays unmarked, so the news come back at the next city and after a restart.
+        /// </summary>
+        public string TakeMark(bool shown)
+        {
+            if (!shown || pendingMark == null)
+            {
+                return null;
+            }
+
+            string mark = pendingMark;
+            pendingMark = null;
+            return mark;
         }
 
         /// <summary>A game tool closed the window.</summary>

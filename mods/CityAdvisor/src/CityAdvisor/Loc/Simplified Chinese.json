@@ -5187,6 +5187,90 @@
     {
       "key": "cityadvisor.zone.cause.turn",
       "text": "轮到它们建造"
+    },
+    {
+      "key": "cityadvisor.cause.overCapacity.fire",
+      "text": "{1} 个名额需服务 {0} 栋建筑（{2}%）。"
+    },
+    {
+      "key": "cityadvisor.cause.full.fire",
+      "text": "{1} 个名额需服务 {0} 栋建筑（{2}%）。"
+    },
+    {
+      "key": "cityadvisor.cause.fewWorkers.fire",
+      "text": "{1} 个岗位已有 {0} 个被填补。岗位全部填满时：{3} 栋建筑对应 {2} 个名额。"
+    },
+    {
+      "key": "cityadvisor.cause.expenses.fire",
+      "text": "在员工全部到岗时有 {1} 个名额，只有 {0} 栋建筑。游戏将其标记为浪费资金。"
+    },
+    {
+      "key": "cityadvisor.cause.expensesStaff.fire",
+      "text": "对 {0} 栋建筑来说偏大（工人齐全时有 {1} 个名额），而且 {3} 个岗位只填了 {2} 个。"
+    },
+    {
+      "key": "cityadvisor.problem.groupFullest.fire",
+      "text": "合计：{1} 个名额需服务 {0} 栋建筑（{2}%）。最满的：{3}（{4}%）。"
+    },
+    {
+      "key": "cityadvisor.detail.users.fire",
+      "text": "服务的建筑"
+    },
+    {
+      "key": "cityadvisor.cost.value.fire",
+      "text": "{0}/月 · 每栋建筑{1}"
+    },
+    {
+      "key": "cityadvisor.consequence.fewWorkers.fire",
+      "text": "服务的建筑减少：其名额取决于已招满的岗位。"
+    },
+    {
+      "key": "cityadvisor.consequence.full.fire",
+      "text": "所服务建筑的消防质量下降。使用率达到200%时，质量为0。"
+    },
+    {
+      "key": "cityadvisor.advice.shortage.title.fire",
+      "text": "{0}：建筑多于名额"
+    },
+    {
+      "key": "cityadvisor.advice.shortage.cause.fire",
+      "text": "全市 {2} 个名额，{1} 栋建筑。"
+    },
+    {
+      "key": "cityadvisor.advice.noService.cause.fire",
+      "text": "{1} 个地块没有此类型的开放建筑。"
+    },
+    {
+      "key": "cityadvisor.advice.oversupply.title.fire",
+      "text": "{0}：{1} 远大于其区域所需（{2}/{3}）"
+    },
+    {
+      "key": "cityadvisor.advice.oversupply.cause.fire",
+      "text": "满员工时有 {3} 个名额，只有 {2} 栋建筑。"
+    },
+    {
+      "key": "cityadvisor.advice.note.relief.fire",
+      "text": "它将从 {4} 接走约 {3} 栋建筑（{5}% → {6}%）。覆盖 400 米外的 {7} 个地块。平均距离 {8} → {9} 米。"
+    },
+    {
+      "key": "cityadvisor.plan.why.fire",
+      "text": "选址理由：在 400 米内为 {0}/{1} 个缺少{2}的地块提供服务（{3}%的建筑）。"
+    },
+    {
+      "key": "cityadvisor.plan.whyFull.fire",
+      "text": "选址理由：{1} 个在{2}没有名额的地块中，有 {0} 个在 400 米内（{3}%的建筑）。"
+    },
+    {
+      "key": "cityadvisor.plan.build.fire",
+      "text": "建造：容量至少 {0} 栋建筑（约 {1} 名工人，{2} 个街区）。"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v171.fire.title",
+      "text": "消防站模组"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v171.fire.body",
+      "text": "有 Fire Department 时，消防站与警察分开显示。"
     }
   ]
 }
