@@ -59,7 +59,7 @@ How many stations? This is the share of fires that take the building in a real c
 
 ## What it does not do
 
-- There are no fire trucks on the roads yet. The mod calculates the drive with the roads and the traffic of your city. Trucks are the plan for the next version.
+- There are no fire trucks on the roads yet. The mod calculates the drive with the roads and the traffic of your city. Fire trucks and other fire vehicles are the plan for the next version.
 - A fire does not spread to the next building.
 - Public services, utilities and parks do not burn.
 
