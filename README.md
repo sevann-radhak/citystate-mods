@@ -8,7 +8,7 @@ Mods for **Citystate Metropolis** (Early Access). One folder per mod, under `mod
 |---|---|---|---|
 | [City Advisor](mods/CityAdvisor/README.md) | 1.7.0 | On Steam Workshop | Finds public service buildings, explains problems, shows why homes and businesses do not grow, and advises where to build. Read-only. |
 | [Save Guard](mods/SaveGuard/README.md) | 1.0.1 | On Steam Workshop | Automatic backups of every city, kept for days, restored in two clicks. |
-| [Fire Department](mods/FireDepartment/README.md) | 1.0.0 | Ready for Workshop | Fires, fire stations and a map that shows the danger before a fire. |
+| [Fire Department](mods/FireDepartment/README.md) | 1.0.0 | On Steam Workshop | Fires, fire stations and a map that shows the danger before a fire. |
 
 ## Layout
 
