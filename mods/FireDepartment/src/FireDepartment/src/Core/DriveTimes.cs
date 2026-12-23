@@ -97,6 +97,13 @@ namespace FireDepartment.Core
             return times[i] + (times[i + 1] - times[i]) * t;
         }
 
+        /// <summary>Speed in metres per second at a distance on the path.</summary>
+        public double SpeedAt(double distance)
+        {
+            int i = Segment(distances, Math.Clamp(distance - startOffset, 0.0, cutPath.Length));
+            return (distances[i + 1] - distances[i]) / (times[i + 1] - times[i]);
+        }
+
         // Seconds from the start of the path to each point.
         private static double[] Times(RoadPath path, double[] weight)
         {

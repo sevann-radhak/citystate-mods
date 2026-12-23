@@ -26,6 +26,7 @@ namespace FireDepartment.UI
         /// <summary>The scene is ready. The object belongs to the scene, so the next city makes a new one.</summary>
         internal static void Create(SGCodeMod mod)
         {
+            if (FireRunner.Current == null) return; // its error is in the log
             Sprites.Load(mod.Folder);
             var ui = new GameObject("Fire Department UI").AddComponent<FireUi>();
             ui.mod = mod;

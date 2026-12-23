@@ -197,8 +197,12 @@
       "text": "Wat is er nieuw"
     },
     {
-      "key": "fd_new_110",
-      "text": "Nieuw: brandweerwagens! Ze vertrekken van je kazerne, rijden met zwaailicht en sirene naar de brand en gaan naar huis als die uit is. Bij gebouwen van 7 verdiepingen of hoger helpt een ladderwagen."
+      "key": "fd_new_120",
+      "text": "Nieuw: noodhulp! Auto's maken plaats voor je brandweerwagens. Branden kunnen klein, groot of extreem zijn, en grote branden hebben meer wagens nodig. Als niemand op tijd komt, kan een brand zich verspreiden. De nieuwe moeilijkheidsgraad Dynamisch past zich aan je stad aan. Alles staat in de opties van deze mod."
+    },
+    {
+      "key": "fd_new_120_first",
+      "text": "Nieuw: brandweerwagens! Ze rijden met zwaailicht en sirene naar de brand, en auto's maken plaats. Grote branden hebben meer wagens nodig. Als niemand op tijd komt, kan een brand zich verspreiden. De nieuwe moeilijkheidsgraad Dynamisch past zich aan je stad aan. Alles staat in de opties van deze mod."
     },
     {
       "key": "fd_guide_2",
@@ -215,6 +219,38 @@
     {
       "key": "fd_guide_close",
       "text": "Sluiten"
+    },
+    {
+      "key": "fd_msg_busy",
+      "text": "Brand! Alle brandweerwagens zijn bezig bij andere branden."
+    },
+    {
+      "key": "fd_msg_spread",
+      "text": "De brand is overgeslagen naar het gebouw ernaast! De brandweer is onderweg."
+    },
+    {
+      "key": "fd_msg_large",
+      "text": "Grote brand! Meerdere brandweerwagens zijn onderweg."
+    },
+    {
+      "key": "fd_opt_fires_dynamic",
+      "text": "Dynamisch"
+    },
+    {
+      "key": "fd_opt_spread",
+      "text": "Brand kan overslaan"
+    },
+    {
+      "key": "fd_opt_value",
+      "text": "Branden verlagen de grondwaarde"
+    },
+    {
+      "key": "fd_opt_give_way",
+      "text": "Auto's maken ruimte voor de brandweer"
+    },
+    {
+      "key": "fd_panel_units",
+      "text": "Brandweerwagens onderweg: {0}. Kleine branden geblust door bewoners: {1}"
     }
   ]
 }

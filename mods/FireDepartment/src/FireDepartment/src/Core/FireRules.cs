@@ -3,7 +3,7 @@ using System;
 namespace FireDepartment.Core
 {
     /// <summary>How often fires start in the city (player option).</summary>
-    public enum FireFrequency { Off = 0, Low = 1, Normal = 2, High = 3 }
+    public enum FireFrequency { Off = 0, Low = 1, Normal = 2, High = 3, Dynamic = 4 }
 
     /// <summary>Kind of private building that can burn.</summary>
     public enum BuildingKind { Home, Shop, Office, Factory }
@@ -113,7 +113,8 @@ namespace FireDepartment.Core
             switch (f)
             {
                 case FireFrequency.Low: rate = RateLow; break;
-                case FireFrequency.Normal: rate = RateNormal; break;
+                case FireFrequency.Normal:
+                case FireFrequency.Dynamic: rate = RateNormal; break; // Dynamic: times the pressure of the month
                 case FireFrequency.High: rate = RateHigh; break;
                 default: return 0.0; // Off, or an unknown value
             }

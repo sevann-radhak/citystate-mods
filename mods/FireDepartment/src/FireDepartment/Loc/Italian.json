@@ -197,8 +197,12 @@
       "text": "Novità"
     },
     {
-      "key": "fd_new_110",
-      "text": "Novità: autopompe! Partono dalla tua caserma, raggiungono l'incendio con luci e sirena e tornano quando è spento. Per gli edifici di 7 piani o più interviene anche un'autoscala."
+      "key": "fd_new_120",
+      "text": "Novità: interventi di emergenza! Le auto lasciano strada alle tue autopompe. Gli incendi possono essere piccoli, grandi o estremi, e quelli grandi richiedono più autopompe. Se nessuno arriva in tempo, il fuoco può propagarsi. La nuova difficoltà Dinamica si adatta alla tua città. Tutto si trova nelle opzioni della mod."
+    },
+    {
+      "key": "fd_new_120_first",
+      "text": "Novità: autopompe! Raggiungono l'incendio con luci e sirena, e le auto lasciano strada. Gli incendi grandi richiedono più autopompe. Se nessuno arriva in tempo, il fuoco può propagarsi. La nuova difficoltà Dinamica si adatta alla tua città. Tutto si trova nelle opzioni della mod."
     },
     {
       "key": "fd_guide_2",
@@ -215,6 +219,38 @@
     {
       "key": "fd_guide_close",
       "text": "Chiudi"
+    },
+    {
+      "key": "fd_msg_busy",
+      "text": "Incendio! Tutti i mezzi sono impegnati in altri incendi."
+    },
+    {
+      "key": "fd_msg_spread",
+      "text": "Il fuoco ha raggiunto l'edificio vicino! I pompieri stanno arrivando."
+    },
+    {
+      "key": "fd_msg_large",
+      "text": "Grande incendio! Più mezzi stanno arrivando."
+    },
+    {
+      "key": "fd_opt_fires_dynamic",
+      "text": "Dinamica"
+    },
+    {
+      "key": "fd_opt_spread",
+      "text": "Il fuoco può propagarsi"
+    },
+    {
+      "key": "fd_opt_value",
+      "text": "Gli incendi riducono il valore del terreno"
+    },
+    {
+      "key": "fd_opt_give_way",
+      "text": "Le auto danno strada ai pompieri"
+    },
+    {
+      "key": "fd_panel_units",
+      "text": "Mezzi fuori: {0}. Piccoli incendi spenti dalla gente: {1}"
     }
   ]
 }

@@ -197,8 +197,12 @@
       "text": "Neuigkeiten"
     },
     {
-      "key": "fd_new_110",
-      "text": "Neu: Feuerwehrwagen! Sie fahren von deiner Wache mit Blinklicht und Sirene zum Brand und fahren heim, wenn er gelöscht ist. Bei Gebäuden mit 7 Etagen oder mehr hilft ein Leiterwagen."
+      "key": "fd_new_120",
+      "text": "Neu: Notfalleinsätze! Autos machen deinen Feuerwehrwagen Platz. Brände können klein, groß oder extrem sein, und große brauchen mehr Wagen. Kommt niemand rechtzeitig, kann sich ein Brand ausbreiten. Die neue Schwierigkeit Dynamisch passt sich an deine Stadt an. Alles findest du in den Optionen dieses Mods."
+    },
+    {
+      "key": "fd_new_120_first",
+      "text": "Neu: Feuerwehrwagen! Sie fahren mit Blinklicht und Sirene zum Brand, und Autos machen Platz. Große Brände brauchen mehr Wagen. Kommt niemand rechtzeitig, kann sich ein Brand ausbreiten. Die neue Schwierigkeit Dynamisch passt sich an deine Stadt an. Alles findest du in den Optionen dieses Mods."
     },
     {
       "key": "fd_guide_2",
@@ -215,6 +219,38 @@
     {
       "key": "fd_guide_close",
       "text": "Schließen"
+    },
+    {
+      "key": "fd_msg_busy",
+      "text": "Feuer! Alle Löschfahrzeuge sind bei anderen Bränden."
+    },
+    {
+      "key": "fd_msg_spread",
+      "text": "Das Feuer hat das Nachbargebäude erreicht! Die Feuerwehr ist unterwegs."
+    },
+    {
+      "key": "fd_msg_large",
+      "text": "Großbrand! Mehrere Löschfahrzeuge sind unterwegs."
+    },
+    {
+      "key": "fd_opt_fires_dynamic",
+      "text": "Dynamisch"
+    },
+    {
+      "key": "fd_opt_spread",
+      "text": "Feuer kann sich ausbreiten"
+    },
+    {
+      "key": "fd_opt_value",
+      "text": "Brände senken den Grundstückswert"
+    },
+    {
+      "key": "fd_opt_give_way",
+      "text": "Autos machen der Feuerwehr Platz"
+    },
+    {
+      "key": "fd_panel_units",
+      "text": "Fahrzeuge im Einsatz: {0}. Kleine Brände, von Bewohnern gelöscht: {1}"
     }
   ]
 }

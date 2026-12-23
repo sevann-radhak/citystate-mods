@@ -197,8 +197,12 @@
       "text": "Co nowego"
     },
     {
-      "key": "fd_new_110",
-      "text": "Nowość: wozy strażackie! Wyjeżdżają z remizy, jadą do pożaru ze światłami i syreną, a po ugaszeniu wracają. Przy budynkach o 7 piętrach lub więcej pomaga też wóz z drabiną."
+      "key": "fd_new_120",
+      "text": "Nowość: akcje ratunkowe! Samochody ustępują pierwszeństwa Twoim wozom strażackim. Pożary mogą być małe, duże lub ekstremalne, a duże potrzebują więcej wozów. Jeśli nikt nie przyjedzie na czas, pożar może się rozprzestrzenić. Nowy poziom trudności: Dynamiczna dostosowuje się do Twojego miasta. Wszystko znajdziesz w opcjach tego moda."
+    },
+    {
+      "key": "fd_new_120_first",
+      "text": "Nowość: wozy strażackie! Jadą do pożaru ze światłami i syreną, a samochody ustępują drogi. Duże pożary potrzebują więcej wozów. Jeśli nikt nie przyjedzie na czas, pożar może się rozprzestrzenić. Nowy poziom trudności: Dynamiczna dostosowuje się do Twojego miasta. Wszystko znajdziesz w opcjach tego moda."
     },
     {
       "key": "fd_guide_2",
@@ -215,6 +219,38 @@
     {
       "key": "fd_guide_close",
       "text": "Zamknij"
+    },
+    {
+      "key": "fd_msg_busy",
+      "text": "Pożar! Wszystkie wozy są zajęte przy innych pożarach."
+    },
+    {
+      "key": "fd_msg_spread",
+      "text": "Ogień przeniósł się na sąsiedni budynek! Straż jest w drodze."
+    },
+    {
+      "key": "fd_msg_large",
+      "text": "Duży pożar! Kilka wozów jest w drodze."
+    },
+    {
+      "key": "fd_opt_fires_dynamic",
+      "text": "Dynamiczna"
+    },
+    {
+      "key": "fd_opt_spread",
+      "text": "Ogień może się rozprzestrzeniać"
+    },
+    {
+      "key": "fd_opt_value",
+      "text": "Pożary obniżają wartość gruntu"
+    },
+    {
+      "key": "fd_opt_give_way",
+      "text": "Samochody ustępują drogi straży pożarnej"
+    },
+    {
+      "key": "fd_panel_units",
+      "text": "Wozy w akcji: {0}. Małe pożary ugaszone przez ludzi: {1}"
     }
   ]
 }

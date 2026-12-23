@@ -77,11 +77,14 @@ namespace FireDepartment.Tests
             Trip trip = Make(0, 33, Engine, Engine);
             trip.SetWayThere(Route(300));
 
-            trip.Advance(2, true);
+            trip.Advance(2, true); // the crew gets ready
+            Assert.Equal(VehiclePhase.Waiting, trip.Vehicle(0).Phase);
+            Near.Assert(2.0, trip.SecondsToLeave(0), 1e-9);
+            trip.Advance(4, true);
             Assert.Equal(VehiclePhase.Driving, trip.Vehicle(0).Phase);
             Assert.Equal(VehiclePhase.Waiting, trip.Vehicle(1).Phase);
 
-            trip.Advance(33.5, true); // clock 35.5: vehicle 1 has driven 32.5 s
+            trip.Advance(29.5, true); // clock 35.5
             Assert.Equal(VehiclePhase.OnSite, trip.Vehicle(0).Phase);
             Assert.Equal(VehiclePhase.Driving, trip.Vehicle(1).Phase);
 
@@ -189,8 +192,8 @@ namespace FireDepartment.Tests
             trip.Advance(-5, true);
             trip.Advance(double.PositiveInfinity, true);
             Assert.Equal(0.0, trip.Elapsed);
-            // At 0 s the first vehicle has just started.
-            Assert.Equal(VehiclePhase.Driving, trip.Vehicle(0).Phase);
+            // At 0 s the crew gets ready.
+            Assert.Equal(VehiclePhase.Waiting, trip.Vehicle(0).Phase);
         }
 
         [Fact]

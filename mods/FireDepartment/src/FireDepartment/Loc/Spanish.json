@@ -197,8 +197,12 @@
       "text": "Novedades"
     },
     {
-      "key": "fd_new_110",
-      "text": "Novedad: ¡camiones de bomberos! Salen de tu parque, llegan al incendio con luces y sirena y vuelven cuando se apaga. En edificios de 7 plantas o más ayuda un camión con escalera."
+      "key": "fd_new_120",
+      "text": "Novedad: ¡respuesta de emergencia! Los autos ceden el paso a tus camiones de bomberos. Hay incendios pequeños, grandes y extremos, y los grandes necesitan más camiones. Si nadie llega a tiempo, el fuego puede extenderse. La nueva dificultad Dinámica se adapta a tu ciudad. Todo está en las opciones de este mod."
+    },
+    {
+      "key": "fd_new_120_first",
+      "text": "Novedad: ¡camiones de bomberos! Van al incendio con luces y sirena, y los autos ceden el paso. Los incendios grandes necesitan más camiones. Si nadie llega a tiempo, el fuego puede extenderse. La nueva dificultad Dinámica se adapta a tu ciudad. Todo está en las opciones de este mod."
     },
     {
       "key": "fd_guide_2",
@@ -215,6 +219,38 @@
     {
       "key": "fd_guide_close",
       "text": "Cerrar"
+    },
+    {
+      "key": "fd_msg_busy",
+      "text": "¡Incendio! Todos los camiones están ocupados en otros incendios."
+    },
+    {
+      "key": "fd_msg_spread",
+      "text": "¡El fuego llegó al edificio de al lado! Los bomberos van en camino."
+    },
+    {
+      "key": "fd_msg_large",
+      "text": "¡Incendio grande! Varios camiones van en camino."
+    },
+    {
+      "key": "fd_opt_fires_dynamic",
+      "text": "Dinámica"
+    },
+    {
+      "key": "fd_opt_spread",
+      "text": "El fuego puede extenderse"
+    },
+    {
+      "key": "fd_opt_value",
+      "text": "Los incendios bajan el valor del terreno"
+    },
+    {
+      "key": "fd_opt_give_way",
+      "text": "Los autos ceden el paso a los bomberos"
+    },
+    {
+      "key": "fd_panel_units",
+      "text": "Camiones fuera: {0}. Incendios pequeños apagados por la gente: {1}"
     }
   ]
 }

@@ -6,18 +6,22 @@ namespace FireDepartment.Core
     /// <summary>What a fire is like, for the choice of vehicles.</summary>
     public readonly struct FireCall
     {
-        public FireCall(BuildingKind kind, int floors, int activeFires, int stationLot)
+        public FireCall(BuildingKind kind, int floors, int engines, int ladders)
         {
             Kind = kind;
             Floors = floors;
-            ActiveFires = activeFires;
-            StationLot = stationLot;
+            Engines = engines;
+            Ladders = ladders;
         }
 
         public BuildingKind Kind { get; }
         public int Floors { get; }
-        public int ActiveFires { get; }
-        public int StationLot { get; }
+
+        /// <summary>Engines that the station sends.</summary>
+        public int Engines { get; }
+
+        /// <summary>Ladder trucks that the station sends.</summary>
+        public int Ladders { get; }
     }
 
     /// <summary>A kind of vehicle: model folder, length in metres, siren, and how many come to one fire.</summary>
@@ -47,13 +51,10 @@ namespace FireDepartment.Core
     /// <summary>The only list of vehicles. No other file names a vehicle.</summary>
     public static class Vehicles
     {
-        // A ladder truck comes to buildings of this many floors or more.
-        private const int LadderMinFloors = 7;
-
-        private static readonly VehicleType Engine = new VehicleType("engine", 8.0, true, call => 1);
+        private static readonly VehicleType Engine = new VehicleType("engine", 8.0, true, call => call.Engines);
 
         private static readonly VehicleType Ladder = new VehicleType("ladder", 8.3, true,
-            call => call.Floors >= LadderMinFloors ? 1 : 0);
+            call => call.Ladders);
 
         /// <summary>All vehicle types, in the order of the list.</summary>
         public static readonly IReadOnlyList<VehicleType> All = new[] { Engine, Ladder };

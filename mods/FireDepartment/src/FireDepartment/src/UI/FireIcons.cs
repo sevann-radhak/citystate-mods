@@ -27,6 +27,7 @@ namespace FireDepartment.UI
             int frame = Time.frameCount;
             for (int i = 0; i < fires.Count; i++)
             {
+                if (fires[i].Level == FireLevel.Small) continue; // smoke is enough
                 Icon icon = IconOf(fires[i]);
                 icon.Frame = frame;
                 Place(icon, camera);

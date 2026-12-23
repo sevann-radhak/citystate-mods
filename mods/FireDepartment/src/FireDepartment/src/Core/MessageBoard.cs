@@ -50,7 +50,7 @@ namespace FireDepartment.Core
         public const int MaxLines = 3;
 
         private readonly List<BoardLine> lines = new List<BoardLine>(); // oldest first
-        private Message waiting;
+        private readonly List<Message> waiting = new List<Message>(); // results first, then the oldest
         private double lastNewAt = double.NegativeInfinity;
 
         /// <summary>The shown lines, oldest first.</summary>
@@ -61,13 +61,13 @@ namespace FireDepartment.Core
         {
             var message = new Message(fire, key, true);
             if (Ready(now)) Show(message, now);
-            else waiting = message;
+            else waiting.Add(message);
         }
 
         /// <summary>A fire has ended with a result.</summary>
         public void End(ActiveFire fire, string key, double now)
         {
-            if (waiting != null && waiting.Started && waiting.Fire == fire) waiting = null;
+            waiting.RemoveAll(m => m.Started && m.Fire == fire);
 
             BoardLine line = LineOf(fire);
             if (line != null)
@@ -78,7 +78,7 @@ namespace FireDepartment.Core
 
             var message = new Message(fire, key, false);
             if (Ready(now)) Show(message, now);
-            else waiting = message;
+            else waiting.Insert(Results(), message);
         }
 
         /// <summary>Each frame. Removes lines that are done and shows a waiting message when it can.</summary>
@@ -93,15 +93,21 @@ namespace FireDepartment.Core
                 if (remove) lines.RemoveAt(i);
             }
 
-            if (waiting == null) return;
-            if (waiting.Started && !active.Contains(waiting.Fire))
+            for (int i = waiting.Count - 1; i >= 0; i--)
             {
-                waiting = null;
-                return;
+                if (waiting[i].Started && !active.Contains(waiting[i].Fire)) waiting.RemoveAt(i);
             }
-            if (!Ready(now)) return;
-            Show(waiting, now);
-            waiting = null;
+            if (waiting.Count == 0 || !Ready(now)) return;
+            Message next = waiting[0];
+            waiting.RemoveAt(0);
+            Show(next, now);
+        }
+
+        private int Results()
+        {
+            int count = 0;
+            while (count < waiting.Count && !waiting[count].Started) count++;
+            return count;
         }
 
         /// <summary>The player has clicked the line. Its fire is not affected.</summary>
@@ -110,11 +116,11 @@ namespace FireDepartment.Core
             lines.Remove(line);
         }
 
-        /// <summary>Removes all lines and the waiting message.</summary>
+        /// <summary>Removes all lines and the waiting messages.</summary>
         public void Clear()
         {
             lines.Clear();
-            waiting = null;
+            waiting.Clear();
             lastNewAt = double.NegativeInfinity;
         }
 

@@ -2,7 +2,7 @@
 
 Fires and fire stations for Citystate Metropolis. A building burns, and your nearest station must reach it in time.
 
-**Version:** 1.1.0 · **Languages:** 14 · **License:** MIT
+**Version:** 1.2.0 · **Languages:** 14 · **License:** MIT
 
 ## Why
 
@@ -11,13 +11,15 @@ The game has police, schools and hospitals, but no fire stations. This mod adds 
 ## What it does
 
 - **Fire stations.** Services menu, next to the Police Station. A real public service with a lot, staff, costs, budget and capacity. It uses the building styles of the police station.
-- **Fires.** Homes, shops, offices and factories can burn, with flames, smoke and light on the walls in the evening. More buildings, more fires. Factories burn most often.
+- **Fires.** Homes, shops, offices and factories can burn, with flames, smoke and light on the walls in the evening. More buildings, more fires. A factory burns more often than a shop, and a shop more often than a home. Trash and a low education raise the risk.
 - **The crew must arrive in time.** The distance, the traffic, the staff and budget of the station and the height of the building decide.
 - **A lost building burns down.** The lot stays empty for 6 months. Then the game builds there again.
+- **Small to extreme fires.** People put out almost half of the fires before anybody calls. A large fire needs two engines and often a ladder truck, an extreme one needs three engines and help from a second station. With too few trucks the work takes longer.
+- **Fires can spread.** Only when nobody arrives in time, only to a building that is very near, and not more than three buildings in a row.
 - **Fire safety map.** The flame in the maps menu of the game, at the bottom left. Each building is green (safe), yellow (uncertain) or red (lost), before a fire starts. The panel shows your stations, the fires of the last 12 months and the last fires with the reason of each loss. It hides by itself while you use a tool or a window of the game, and the colors stay.
-- **Fire trucks.** The fire trucks of your station drive to the fire with flashing red and white lights and a siren, stay until the fire is out and go home. A ladder truck comes to buildings of 7 floors or more. The road and the traffic decide the time, as for the crew.
+- **Fire trucks.** The fire trucks of your station drive to the fire with flashing red and white lights and a siren, stay until the fire is out and go home. A ladder truck comes to buildings of 7 floors or more. Cars go to the side, wait at the next junction and drive around the trucks at a fire. On the way home the trucks drive like the other cars.
 - **Clear messages.** Each fire has an icon above the building and a message that says if the crew will be in time, and why not. The message stays until the fire ends. A click moves the camera there.
-- **Your difficulty.** Fires: Off, Low, Normal or High. You can also keep every building: a fire then only damages it. Fire trucks on the roads, and their siren: on or off.
+- **Your difficulty.** Fires: Off, Low, Normal, High or Dynamic. Dynamic gives a good city more work and a city with losses a pause. You can also keep every building: a fire then only damages it. On or off, each one: spreading fires, lower land value after a fire, fire trucks on the roads, their siren, cars that make way.
 
 ## How to start
 
@@ -31,7 +33,7 @@ There is no default key. You can set one for the map in the key settings of the 
 
 ## Numbers
 
-Average fires in one month of the game:
+Average serious fires in one month of the game. Small fires that need no crew come on top. Dynamic is between half and two times Normal.
 
 | Private buildings | Low | Normal | High |
 |---|---|---|---|
@@ -39,7 +41,7 @@ Average fires in one month of the game:
 | 2,500 | 0.13 | 0.32 | 0.79 |
 | 10,000 | 0.25 | 0.63 | 1.58 |
 
-Distance that one station with full staff and budget protects, calculated with the rules of the mod:
+Up to about this distance one station with full staff and budget saves a building in most cases, calculated with the rules of the mod. Each fire is a little faster or slower, so the map shows the last part as yellow:
 
 | Floors of the building | Free roads | Heavy traffic |
 |---|---|---|
@@ -60,8 +62,8 @@ How many stations? This is the share of fires that take the building in a real c
 
 ## What it does not do
 
-- The fire trucks do not wait in the traffic. They arrive at the calculated time, so they can pass through cars that stand in a line.
-- A fire does not spread to the next building.
+- The fire trucks arrive at the calculated time. In a very full street a truck can still touch a car that has no place to go.
+- A truck on its way home does not take a new alert.
 - Public services, utilities and parks do not burn.
 
 ## Your city is safe

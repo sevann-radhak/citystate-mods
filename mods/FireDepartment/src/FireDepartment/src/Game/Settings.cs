@@ -10,12 +10,15 @@ namespace FireDepartment.Game
     [Serializable]
     public sealed class Settings
     {
-        public FireFrequency fires = FireFrequency.Normal;
+        public FireFrequency fires = FireFrequency.Dynamic; // a player with a settings file keeps the value of the file
         public bool buildingsBurnDown = true;
         public MessageMode messages = MessageMode.All;
         public bool guideSeen;
         public bool trucks = true;
         public bool siren = true;
+        public bool giveWay = true;
+        public bool spread = true;
+        public bool landValue = true;
 
         // The version of the last "What's new" card the player has seen. Empty: the version 1.0.0.
         public string seenVersion = "";

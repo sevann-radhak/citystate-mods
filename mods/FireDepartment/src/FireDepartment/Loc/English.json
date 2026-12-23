@@ -197,8 +197,12 @@
       "text": "What's new"
     },
     {
-      "key": "fd_new_110",
-      "text": "New: fire trucks! They leave your station, drive to the fire with lights and siren, and go home when it is out. A ladder truck helps at buildings of 7 floors or more."
+      "key": "fd_new_120",
+      "text": "New: emergency response! Cars make way for your fire trucks. Fires can be small, large or extreme, and large ones need more trucks. If nobody arrives in time, a fire can spread. The new difficulty Dynamic adapts to your city. You find all of it in the options of this mod."
+    },
+    {
+      "key": "fd_new_120_first",
+      "text": "New: fire trucks! They drive to the fire with lights and siren, and cars make way. Large fires need more trucks. If nobody arrives in time, a fire can spread. The new difficulty Dynamic adapts to your city. You find all of it in the options of this mod."
     },
     {
       "key": "fd_guide_2",
@@ -215,6 +219,38 @@
     {
       "key": "fd_guide_close",
       "text": "Close"
+    },
+    {
+      "key": "fd_msg_busy",
+      "text": "Fire! All fire trucks are busy at other fires."
+    },
+    {
+      "key": "fd_msg_spread",
+      "text": "The fire has spread to the next building! The crew is on its way."
+    },
+    {
+      "key": "fd_msg_large",
+      "text": "Large fire! Several fire trucks are on their way."
+    },
+    {
+      "key": "fd_opt_fires_dynamic",
+      "text": "Dynamic"
+    },
+    {
+      "key": "fd_opt_spread",
+      "text": "Fires can spread"
+    },
+    {
+      "key": "fd_opt_value",
+      "text": "Fires lower the land value"
+    },
+    {
+      "key": "fd_opt_give_way",
+      "text": "Cars make way for fire trucks"
+    },
+    {
+      "key": "fd_panel_units",
+      "text": "Fire trucks out: {0}. Small fires put out by the people: {1}"
     }
   ]
 }

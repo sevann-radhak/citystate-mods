@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Globalization;
 using System.IO;
+using System.Linq;
 using FireDepartment.Core;
 using UnityEngine;
 
@@ -22,6 +23,7 @@ namespace FireDepartment.Game
         private readonly HashSet<ActiveFire> burningDown = new HashSet<ActiveFire>();
         private readonly Dictionary<ActiveFire, FireEffects> effects = new Dictionary<ActiveFire, FireEffects>();
         private float[] scores = Array.Empty<float>(); // by lot index, from the last visit of the survey
+        private readonly Dictionary<int, float> valueLosses = new Dictionary<int, float>(); // from fires, by lot index, for this month
         private FireSmoke smoke;
         private IDice dice;
         private Func<int, double> visitLot;
@@ -74,21 +76,59 @@ namespace FireDepartment.Game
             State.Schedule.Begin(City.Month);
             survey.Restore(State.Buildings);
             enabled = true;
+            if (Settings.Current.trucks) StartCoroutine(TruckModel.LoadAll());
         }
 
         internal void Day()
         {
             if (!enabled) return;
             int month = City.Month;
-            if (!State.Schedule.StationSeen && City.HasOpenStation) State.Schedule.StationOpened(month);
+            if (!State.Schedule.StationSeen && City.HasOpenStation) State.Schedule.StationOpened(month, City.Day);
             survey.VisitPart(City.LotCount);
-            if (State.Schedule.ShouldStart(month, Settings.Current.fires, State.Buildings, State.Active.Count, dice))
+            FireFrequency frequency = Settings.Current.fires;
+            bool isFirst = !State.Schedule.FirstFireDone; // the player sees the crew work in the first fire
+            double factor = FireLevels.StartsPerSerious * (frequency == FireFrequency.Dynamic ? State.Pressure.Value : 1.0);
+            if (State.Active.Count < FireState.MaxSavedFires && State.Schedule.ShouldStart(month, frequency, State.Buildings, SeriousFires(), dice, City.Day, factor))
             {
-                Ignite(LotPicker.Pick(City.LotCount, WeightOf, dice));
+                int index = LotPicker.Pick(City.LotCount, WeightOf, dice);
+                LotUnit lot = City.Lot(index);
+                if (lot != null) Ignite(index, isFirst ? FireLevel.Moderate : FireLevels.Draw(City.KindOf(lot), lot.data.floorsReal, dice));
             }
         }
 
-        internal void MonthStarted() => State.History.Prune(City.Month);
+        internal void MonthStarted()
+        {
+            int month = City.Month;
+            State.History.Prune(month);
+            State.Scars.Prune(month);
+            valueLosses.Clear();
+            if (dice != null) State.Pressure.Month(State.History.Last12Months(month).Lost, dice);
+        }
+
+        private int SeriousFires()
+        {
+            int count = 0;
+            foreach (ActiveFire fire in State.Active)
+            {
+                if (fire.Level != FireLevel.Small) count++;
+            }
+            return count;
+        }
+
+        /// <summary>Points that the land of this lot is worth less now: a loss near it, or no crew that comes in time.</summary>
+        internal float ValueLossOf(LotUnit lot)
+        {
+            if (!Settings.Current.landValue || !enabled) return 0f;
+            int index = lot.data.lotIndex;
+            if (!valueLosses.TryGetValue(index, out float scars))
+            {
+                scars = State.Scars.Places.Count == 0 ? 0f : (float)State.Scars.PointsAt(lot.data.center.x, lot.data.center.z, City.Month);
+                valueLosses[index] = scars;
+            }
+            // Only a city with a station knows what good cover is.
+            bool badCover = State.Schedule.StationSeen && FireRules.LevelOf(ScoreOf(lot)) == Safety.Lost;
+            return Mathf.Min(scars + (badCover ? (float)ValueLoss.NoCover : 0f), (float)ValueLoss.Most);
+        }
 
         internal void LotRemoved(LotUnit lot)
         {
@@ -109,23 +149,37 @@ namespace FireDepartment.Game
         {
             LotUnit lot = City.Lot(index);
             bool canBurn = City.CanBurn(lot) && City.IsOccupied(lot) && !State.History.IsImmune(index, City.Month);
-            return canBurn ? FireRules.Weight(City.KindOf(lot)) : 0.0;
+            return canBurn ? City.RiskOf(lot) : 0.0;
         }
 
         /// <summary>Starts a fire. False when the lot has no private building or burns already.</summary>
-        internal bool Ignite(int index)
+        internal bool Ignite(int index) => Ignite(index, FireLevel.Moderate);
+
+        internal bool Ignite(int index, FireLevel level, int chain = 1)
         {
             LotUnit lot = City.Lot(index);
             if (!City.CanBurn(lot) || IsBurning(index)) return false;
 
-            FireForecast forecast = City.Forecast(lot, out int station, FireSchedule.LimitFactor(dice));
             Vector3 center = lot.data.center;
-            var fire = new ActiveFire(index, center.x, center.z, lot.data.builtMonth, station, forecast);
+            if (level == FireLevel.Small)
+            {
+                State.Active.Add(ActiveFire.Small(index, center.x, center.z, lot.data.builtMonth, FireLevels.SmallSeconds(dice)));
+                return true;
+            }
+
+            double limitFactor = FireSchedule.LimitFactor(dice);
+            FireForecast forecast = City.Forecast(lot, out int station, limitFactor);
+            Dispatch dispatch = Dispatch.Plan(level, lot.data.floorsReal, City.Offer(City.Lot(station), forecast),
+                () => City.OtherStations(lot, station, limitFactor), State.Fleet, State.Clock);
+            forecast = dispatch.Forecast;
+            if (dispatch.Crews.Count > 0) station = dispatch.Crews[0].Station;
+            ActiveFire fire = new ActiveFire(index, center.x, center.z, lot.data.builtMonth, station, forecast).With(level, chain, dispatch.Crews, dispatch.AllBusy);
             State.Active.Add(fire);
             State.History.RememberFire(index, City.Month);
             ModLog.Info(string.Format(CultureInfo.InvariantCulture,
-                "Fire in lot {0} ({1}, {2} floors), station {3}: arrival {4:0} s, control {5:0} s, limit {6:0} s, cover {7}, saved {8}",
-                index, City.KindOf(lot), lot.data.floorsReal, station, forecast.Arrival, forecast.Control, forecast.Limit, forecast.NoCover, forecast.Saved));
+                "Fire in lot {0} ({1}, {2} floors, {9}, {10} units), station {3}: arrival {4:0} s, control {5:0} s, limit {6:0} s, cover {7}, saved {8}",
+                index, City.KindOf(lot), lot.data.floorsReal, station, forecast.Arrival, forecast.Control, forecast.Limit, forecast.NoCover, forecast.Saved,
+                level, dispatch.Crews.Sum(c => c.Engines + c.Ladders)));
             Started?.Invoke(fire);
             return true;
         }
@@ -152,6 +206,8 @@ namespace FireDepartment.Game
         private void Update()
         {
             float seconds = Time.deltaTime; // game time: 0 in a pause
+            State.Clock += seconds;
+            State.Fleet.Prune(State.Clock);
             for (int i = State.Active.Count - 1; i >= 0; i--)
             {
                 ActiveFire fire = State.Active[i];
@@ -191,8 +247,17 @@ namespace FireDepartment.Game
 
             FirePhase phase = fire.Advance(seconds);
             Show(fire, lot);
+            if (!fire.SpreadChecked && phase == FirePhase.Burning && !fire.WillBeSaved && fire.Elapsed >= Spread.CheckShare * fire.Limit)
+            {
+                fire.SpreadChecked = true;
+                SpreadFrom(fire, lot);
+            }
             switch (phase)
             {
+                case FirePhase.Saved when fire.Level == FireLevel.Small:
+                    Remove(fire);
+                    State.History.CountPutOut(City.Month);
+                    break;
                 case FirePhase.Saved:
                     End(fire, lot, FireOutcome.Saved);
                     break;
@@ -201,9 +266,25 @@ namespace FireDepartment.Game
                     break;
                 case FirePhase.Lost:
                     burningDown.Add(fire);
+                    SpreadFrom(fire, lot);
                     StartCoroutine(BurnDown.Run(lot, fire.BuiltMonth, burned => BurnedDown(fire, lot, burned)));
                     break;
             }
+        }
+
+        // Nobody came in time: the fire can jump to the building beside it.
+        private void SpreadFrom(ActiveFire fire, LotUnit lot)
+        {
+            if (!Settings.Current.spread || State.Active.Count >= FireState.MaxSavedFires || SeriousFires() >= FireRules.MaxActive(State.Buildings)) return;
+            ModLog.Try("Spread of a fire", () =>
+            {
+                List<Spread.Neighbour> near = City.Neighbours(lot);
+                near.RemoveAll(n => IsBurning(n.Lot));
+                int next = Spread.Pick(near, City.KindOf(lot), fire.Chain, dice);
+                if (next < 0) return;
+                LotUnit other = City.Lot(next);
+                Ignite(next, FireLevels.DrawSerious(City.KindOf(other), other.data.floorsReal, dice.Next()), fire.Chain + 1);
+            });
         }
 
         private void BurnedDown(ActiveFire fire, LotUnit lot, bool burned)
@@ -230,7 +311,7 @@ namespace FireDepartment.Game
         {
             try
             {
-                if (!effects.TryGetValue(fire, out FireEffects shown)) effects[fire] = shown = new FireEffects(lot, smoke);
+                if (!effects.TryGetValue(fire, out FireEffects shown)) effects[fire] = shown = new FireEffects(lot, smoke, fire.Level);
                 shown.Show(fire.Intensity);
             }
             catch (Exception ex)
@@ -244,6 +325,11 @@ namespace FireDepartment.Game
             Remove(fire);
             int month = City.Month;
             State.History.Count(month, outcome);
+            if (outcome != FireOutcome.Saved)
+            {
+                State.Scars.Add(new Scar(fire.X, fire.Z, month));
+                valueLosses.Clear();
+            }
             State.History.AddEvent(new FireEvent(month, outcome, fire.NoCover, fire.X, fire.Z, City.KindOf(lot)));
             ModLog.Info("Fire in lot " + fire.LotIndex + ": " + outcome);
             Ended?.Invoke(fire, outcome);

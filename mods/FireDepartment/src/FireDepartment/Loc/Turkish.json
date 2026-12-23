@@ -197,8 +197,12 @@
       "text": "Yenilikler"
     },
     {
-      "key": "fd_new_110",
-      "text": "Yeni: itfaiye araçları! İtfaiye istasyonunuzdan çıkar, ışıkları ve sirenleriyle yangına gider ve yangın söndüğünde geri döner. 7 kat ve üzeri binalarda bir merdivenli itfaiye aracı da yardım eder."
+      "key": "fd_new_120",
+      "text": "Yeni: acil müdahale! Arabalar itfaiye araçlarınıza yol verir. Yangınlar küçük, büyük veya çok büyük olabilir; büyük olanlar daha fazla araç ister. Zamanında kimse gelmezse yangın yayılabilir. Yeni zorluk Dinamik şehrinize uyum sağlar. Hepsi bu modun seçeneklerinde."
+    },
+    {
+      "key": "fd_new_120_first",
+      "text": "Yeni: itfaiye araçları! Işıkları ve sirenleriyle yangına giderler, arabalar yol verir. Büyük yangınlar daha fazla araç ister. Zamanında kimse gelmezse yangın yayılabilir. Yeni zorluk Dinamik şehrinize uyum sağlar. Hepsi bu modun seçeneklerinde."
     },
     {
       "key": "fd_guide_2",
@@ -215,6 +219,38 @@
     {
       "key": "fd_guide_close",
       "text": "Kapat"
+    },
+    {
+      "key": "fd_msg_busy",
+      "text": "Yangın! Tüm itfaiye araçları başka yangınlarda."
+    },
+    {
+      "key": "fd_msg_spread",
+      "text": "Yangın yandaki binaya sıçradı! Ekip yolda."
+    },
+    {
+      "key": "fd_msg_large",
+      "text": "Büyük yangın! Birkaç itfaiye aracı yolda."
+    },
+    {
+      "key": "fd_opt_fires_dynamic",
+      "text": "Dinamik"
+    },
+    {
+      "key": "fd_opt_spread",
+      "text": "Yangın yayılabilir"
+    },
+    {
+      "key": "fd_opt_value",
+      "text": "Yangınlar arazi değerini düşürür"
+    },
+    {
+      "key": "fd_opt_give_way",
+      "text": "Arabalar itfaiyeye yol verir"
+    },
+    {
+      "key": "fd_panel_units",
+      "text": "Görevdeki araçlar: {0}. Halkın söndürdüğü küçük yangınlar: {1}"
     }
   ]
 }

@@ -96,7 +96,7 @@ namespace FireDepartment.Tests
         }
 
         [Fact]
-        public void Waiting_message_is_replaced_by_the_newer_one()
+        public void Waiting_messages_show_one_after_the_other()
         {
             var board = new MessageBoard();
             ActiveFire first = Fire();
@@ -104,11 +104,30 @@ namespace FireDepartment.Tests
             ActiveFire third = Fire();
             board.Start(first, "start", 0.0);
             board.Start(second, "start", 1.0); // waits
-            board.Start(third, "start", 2.0); // replaces the one that waits
+            board.Start(third, "start", 2.0); // waits too
 
             board.Tick(5.0, Active(first, second, third));
             Assert.Equal(2, board.Lines.Count);
-            Assert.Same(third, board.Lines[1].Fire);
+            Assert.Same(second, board.Lines[1].Fire);
+            board.Tick(10.0, Active(first, second, third));
+            Assert.Same(third, board.Lines[2].Fire);
+        }
+
+        [Fact]
+        public void A_waiting_result_comes_before_a_waiting_start()
+        {
+            var board = new MessageBoard();
+            ActiveFire first = Fire();
+            ActiveFire second = Fire();
+            ActiveFire lost = Fire();
+            board.Start(first, "start", 0.0);
+            board.Start(second, "start", 1.0);
+            board.End(lost, "lost", 2.0);
+
+            board.Tick(5.0, Active(first, second));
+            Assert.Equal("lost", board.Lines[1].Key);
+            board.Tick(10.0, Active(first, second));
+            Assert.Same(second, board.Lines[2].Fire);
         }
 
         [Fact]

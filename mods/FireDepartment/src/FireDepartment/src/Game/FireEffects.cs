@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using FireDepartment.Core;
 using UnityEngine;
 
 namespace FireDepartment.Game
@@ -12,6 +13,7 @@ namespace FireDepartment.Game
     {
         private const int MinOutlets = 9;
         private const int MaxOutlets = 24;
+        private const int SmallOutlets = 4; // one of them is open: a small fire has a low intensity
         private const float DarkestWall = 0.75f;
 
         private readonly LotUnit lot;
@@ -22,7 +24,7 @@ namespace FireDepartment.Game
         private int shown; // places that burn now
         private FireGlow glow;
 
-        internal FireEffects(LotUnit lot, FireSmoke smoke)
+        internal FireEffects(LotUnit lot, FireSmoke smoke, FireLevel level)
         {
             this.lot = lot;
             this.smoke = smoke;
@@ -34,9 +36,12 @@ namespace FireDepartment.Game
             var random = new System.Random(lot.data.lotIndex); // the same places after a load
             float ground = lot.data.height, height = building.max.y - ground;
             int count = Mathf.Clamp(6 + roof.Count, MinOutlets, MaxOutlets);
+            bool small = level == FireLevel.Small;
+            if (small) count = SmallOutlets;
+            else if (level > FireLevel.Moderate) count = Mathf.RoundToInt(count * (level == FireLevel.Large ? 1.25f : 1.5f));
             for (int i = 0; i < count; i++)
             {
-                bool isSmoke = i % 3 == 0;
+                bool isSmoke = small || i % 3 == 0; // a small fire has no flames outside
                 bool onRoof = isSmoke || i % 3 == 1;
                 List<Vector3> from = onRoof ? roof : walls;
                 Vector3 place = from[random.Next(from.Count)];
@@ -46,7 +51,7 @@ namespace FireDepartment.Game
         }
 
         /// <summary>How dark the walls are: 0 = normal.</summary>
-        internal float Soot => places.Count == 0 ? 0f : DarkestWall * shown / places.Count;
+        internal float Soot => places.Count <= SmallOutlets ? 0f : DarkestWall * shown / places.Count;
 
         /// <summary>Opens or closes outlets for an intensity from 0 to 1. The smoke of a closed outlet fades.</summary>
         internal void Show(double intensity)
@@ -58,7 +63,7 @@ namespace FireDepartment.Game
             {
                 while (open.Count < wanted) open.Push(smoke.Open(places[open.Count].Place, places[open.Count].Plume));
                 while (open.Count > wanted) smoke.Close(open.Pop());
-                Light((float)shown / places.Count);
+                if (places.Count > SmallOutlets) Light((float)shown / places.Count);
             }
             VPIGBuildingManager.UpdateLotColor(lot);
         }
@@ -102,6 +107,6 @@ namespace FireDepartment.Game
             if (next.exists && !IsBuilding(next)) walls.Add((tile + next.position) / 2f);
         }
 
-        private static bool IsBuilding(LotTile tile) => tile.exists && tile.type == (byte)TileType.Building;
+        private static bool IsBuilding(LotTile tile) => City.IsBuilding(tile);
     }
 }

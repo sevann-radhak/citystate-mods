@@ -9,12 +9,13 @@ namespace FireDepartment.Core
     /// <summary>One vehicle of a trip: phase, the path it is on, and the metres on that path.</summary>
     public readonly struct VehicleState
     {
-        internal VehicleState(VehicleType type, VehiclePhase phase, RoadPath path, double distance)
+        internal VehicleState(VehicleType type, VehiclePhase phase, RoadPath path, double distance, double routeStart)
         {
             Type = type;
             Phase = phase;
             Path = path;
             Distance = distance;
+            RouteStart = routeStart;
         }
 
         public VehicleType Type { get; }
@@ -25,6 +26,9 @@ namespace FireDepartment.Core
 
         /// <summary>Metres on <see cref="Path"/>.</summary>
         public double Distance { get; }
+
+        /// <summary>Metres on <see cref="Path"/> where the route begins: a way home starts with the way from the place at the fire. It can be negative.</summary>
+        public double RouteStart { get; }
     }
 
     /// <summary>
@@ -37,13 +41,18 @@ namespace FireDepartment.Core
         private const double DelaySeconds = 3.0;
 
         // Space between two vehicles: half of both lengths plus this many metres.
-        private const double RowSpaceMetres = 2.0;
+        private const double RowSpaceMetres = TruckRow.Space;
 
         // A vehicle on site leaves this long after the later of: fire out, its own arrival.
         private const double StaySeconds = 5.0;
 
         // Straight metres before the curve to the way home: the front axle is ahead of the middle, so the truck does not snap into the curve.
         private const double LeadInMetres = 3.0;
+
+        // A drive to a near fire has at least this mean speed (m/s), plus some seconds to start and stop. Before it the crew gets ready.
+        private const double LeastMeanSpeed = 8.0;
+        private const double StartAndStop = 4.0;
+        private const double GetReady = 4.0;
 
         // Shortest drive to the fire.
         private const double MinArrivalSeconds = 1.0;
@@ -52,6 +61,7 @@ namespace FireDepartment.Core
         {
             public VehicleType Type;
             public double Gap;                      // metres to the vehicle before (0 for the first)
+            public double Extra;                    // more metres on the way there: no vehicle stands in a junction
             public bool Removed;                    // gone for good: no route, left out, no way home, home done
             public double PlaceThere;               // metres on the way there; kept once it stops
             public double ArrivedAt = double.NaN;   // clock when it stopped on site; NaN before
@@ -59,6 +69,10 @@ namespace FireDepartment.Core
             public RoadPath HomePath;               // the way home of this vehicle
             public DriveTimes HomeTimes;
             public double HomePlace;                // metres on HomePath
+            public double HomeSpeed;                // metres per second on HomePath
+            public double HomeStart;                // metres on HomePath where the route home begins
+            public double Ahead = double.PositiveInfinity; // free metres before it, on the way home
+            public double AheadSpeed;
             public VehiclePhase Phase;
             public RoadPath Path;
             public double Distance;
@@ -78,6 +92,7 @@ namespace FireDepartment.Core
 
         private RoadPath there;
         private DriveTimes thereTimes;
+        private double ready;       // seconds before the first vehicle leaves
         private bool thereSet;
 
         private RoadPath home;
@@ -85,9 +100,15 @@ namespace FireDepartment.Core
         private bool homeSet;
         private bool homeFailed;
 
-        /// <summary>Trip for vehicles at the clock <paramref name="elapsed"/>, arriving at <paramref name="arrival"/>.</summary>
-        public Trip(IReadOnlyList<VehicleType> vehicles, double elapsed, double arrival)
+        private double rowStart;
+
+        /// <summary>
+        /// Trip for vehicles at the clock <paramref name="elapsed"/>, arriving at <paramref name="arrival"/>. The first vehicle stops
+        /// <paramref name="rowStart"/> metres before the end of the route: the place of an earlier crew.
+        /// </summary>
+        public Trip(IReadOnlyList<VehicleType> vehicles, double elapsed, double arrival, double rowStart = 0.0)
         {
+            this.rowStart = rowStart;
             if (vehicles == null) throw new ArgumentNullException(nameof(vehicles));
 
             clock = Clean(elapsed);
@@ -136,6 +157,29 @@ namespace FireDepartment.Core
             }
         }
 
+        /// <summary>Metres on the way to the fire where the middle of a vehicle stops.</summary>
+        public double StopOf(int index)
+        {
+            if (there == null) return 0.0;
+            double stop = there.Length - rowStart;
+            for (int k = 1; k <= index; k++) stop -= slots[k].Gap + slots[k].Extra;
+            return stop;
+        }
+
+        /// <summary>Metres from the end of the route to the middle of the last vehicle of the row.</summary>
+        public double RowLength
+        {
+            get
+            {
+                double length = rowStart;
+                foreach (Slot slot in slots) length += slot.Gap + slot.Extra;
+                return length;
+            }
+        }
+
+        /// <summary>Seconds until a vehicle leaves its station; infinity without a route.</summary>
+        public double SecondsToLeave(int index) => thereSet ? ready + Delay(index) - clock : double.PositiveInfinity;
+
         /// <summary>Delay of vehicle <paramref name="index"/> in seconds.</summary>
         public static double Delay(int index) => index * DelaySeconds;
 
@@ -143,7 +187,17 @@ namespace FireDepartment.Core
         public VehicleState Vehicle(int index)
         {
             Slot slot = slots[index];
-            return new VehicleState(slot.Type, slot.Phase, slot.Path, slot.Distance);
+            return new VehicleState(slot.Type, slot.Phase, slot.Path, slot.Distance, slot.Phase == VehiclePhase.Returning ? slot.HomeStart : 0.0);
+        }
+
+        /// <summary>
+        /// What is before a vehicle on its way home: free metres and the speed of the car there (0: it stands, or a red light). Infinity: nothing.
+        /// It holds until the next call. The way to the fire does not wait: its time is the time of the fire.
+        /// </summary>
+        public void SetAhead(int index, double metres, double speed)
+        {
+            slots[index].Ahead = metres;
+            slots[index].AheadSpeed = speed;
         }
 
         /// <summary>Adds game seconds. Bad seconds (NaN, infinite, negative) count as 0.</summary>
@@ -155,9 +209,16 @@ namespace FireDepartment.Core
             Update(step);
         }
 
-        /// <summary>Route to the fire. Null: no route, all vehicles are gone.</summary>
-        public void SetWayThere(RoadPath path)
+        /// <summary>
+        /// Route to the fire. Null: no route, all vehicles are gone. <paramref name="stops"/>: the places of <see cref="TruckRow"/>; null: a plain row.
+        /// </summary>
+        public void SetWayThere(RoadPath path, IReadOnlyList<double> stops = null)
         {
+            if (path != null && stops != null)
+            {
+                rowStart = path.Length - stops[0];
+                for (int k = 1; k < slots.Length; k++) slots[k].Extra = Math.Max(0.0, stops[k - 1] - stops[k] - slots[k].Gap);
+            }
             if (path == null)
             {
                 foreach (Slot slot in slots) slot.Removed = true;
@@ -166,16 +227,23 @@ namespace FireDepartment.Core
                 return;
             }
 
+            if (rowStart > 0.0 && path.Length <= rowStart + 1.0)
+            {
+                SetWayThere(null); // no road left behind the first crew
+                return;
+            }
             there = path;
-            thereTimes = DriveTimes.Exact(path, arrival);
+            double drive = Math.Min(Math.Max(arrival - GetReady, 0.8 * arrival), (path.Length - rowStart) / LeastMeanSpeed + StartAndStop);
+            ready = arrival - drive;
+            thereTimes = DriveTimes.Exact(rowStart > 0.0 ? Until(path, path.Length - rowStart) : path, drive);
             thereSet = true;
 
             // The row: vehicle 0 stops at the end, each next one a gap behind. Vehicles without a place are left out.
-            double stop = path.Length;
+            double stop = path.Length - rowStart;
             bool fits = true;
             for (int k = 0; k < slots.Length; k++)
             {
-                if (k > 0) stop -= slots[k].Gap;
+                if (k > 0) stop -= slots[k].Gap + slots[k].Extra;
                 if (stop < 0) fits = false;
                 if (!fits) slots[k].Removed = true;
             }
@@ -202,13 +270,21 @@ namespace FireDepartment.Core
             Update(0.0);
         }
 
+        // The path up to a distance.
+        private static RoadPath Until(RoadPath path, double distance)
+        {
+            var points = new List<RoadPoint>();
+            for (int i = 0; i < path.Count && path.DistanceOf(i) < distance - 0.5; i++) points.Add(path.PointOf(i));
+            points.Add(path.At(distance));
+            return new RoadPath(points);
+        }
+
         private static double Clean(double seconds)
         {
             return double.IsNaN(seconds) || double.IsInfinity(seconds) || seconds < 0.0 ? 0.0 : seconds;
         }
 
-        // Phases of all vehicles at the current clock, in row order. step: seconds of the Advance that
-        // caused this update; a vehicle on the way home moves at most DriveTimes.MaxSpeed x step.
+        // Phases of all vehicles at the current clock, in row order. step: seconds of the Advance that caused this update.
         private void Update(double step)
         {
             for (int k = 0; k < slots.Length; k++)
@@ -243,7 +319,7 @@ namespace FireDepartment.Core
 
         private void PlaceOnWayThere(int k, Slot slot, Slot prev)
         {
-            double own = clock - Delay(k);
+            double own = clock - ready - Delay(k);
             if (own < 0.0)
             {
                 slot.Show(VehiclePhase.Waiting, there, 0.0);
@@ -251,7 +327,7 @@ namespace FireDepartment.Core
             }
 
             // Keep the gap to the vehicle before, also when that one has left or is gone.
-            double limit = prev == null ? double.PositiveInfinity : prev.PlaceThere - slot.Gap;
+            double limit = prev == null ? double.PositiveInfinity : prev.PlaceThere - slot.Gap - slot.Extra;
             double place = Math.Min(thereTimes.PlaceAt(own), limit);
             if (place < 0.0)
             {
@@ -302,7 +378,9 @@ namespace FireDepartment.Core
             if (joined == null) joined = RoadPath.Join(at, direction, LeadInMetres, home, out reach, out curveLength);
             slot.HomePath = joined;
             slot.HomeTimes = DriveTimes.Free(joined, JoinSpeeds(joined, home, homeSpeeds, reach, curveLength));
+            slot.HomeStart = curveLength - reach;
             slot.HomePlace = 0.0;
+            slot.HomeSpeed = 0.0;
         }
 
         private void PlaceOnWayHome(Slot slot, Slot prev, double step)
@@ -314,18 +392,19 @@ namespace FireDepartment.Core
                 return;
             }
 
-            // Same gap rule as on the way there, counted in metres to the end of the route.
-            // No limit once the vehicle before is gone.
-            double own = slot.HomeTimes.PlaceAt(drive);
-            double limit = double.PositiveInfinity;
+            // It drives like the other cars: behind the vehicle before it, behind a car, and up to a red light.
+            double ahead = slot.Ahead, aheadSpeed = slot.AheadSpeed;
             if (prev != null && !prev.Removed)
             {
-                limit = slot.HomePath.Length - ((prev.HomePath.Length - prev.HomePlace) + slot.Gap);
+                // In metres to the end of the route: both ways home end there.
+                double gap = slot.HomePath.Length - slot.HomePlace - (prev.HomePath.Length - prev.HomePlace) - slot.Gap + RowSpaceMetres;
+                if (gap < ahead)
+                {
+                    ahead = Math.Max(0.0, gap);
+                    aheadSpeed = prev.HomeSpeed;
+                }
             }
-
-            // Never faster than the top speed of a drive, per step.
-            double fastest = slot.HomePlace + DriveTimes.MaxSpeed * step;
-            slot.HomePlace = Math.Max(0.0, Math.Min(Math.Min(own, limit), fastest));
+            Following.Drive(ref slot.HomePlace, ref slot.HomeSpeed, slot.HomeTimes.SpeedAt, ahead, aheadSpeed, Math.Min(step, drive));
 
             if (slot.HomePlace >= slot.HomePath.Length)
             {

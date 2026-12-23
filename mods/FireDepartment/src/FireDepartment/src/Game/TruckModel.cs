@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -55,6 +56,16 @@ namespace FireDepartment.Game
             ModLog.Try("Vehicle " + type.Id, () => model = Load(Path.Combine(Settings.Folder, "Vehicles", type.Id)));
             Models[type.Id] = model;
             return model;
+        }
+
+        /// <summary>Reads all models after a city is loaded, one in a frame. So the first fire has no pause for its trucks.</summary>
+        internal static IEnumerator LoadAll()
+        {
+            foreach (VehicleType type in Vehicles.All)
+            {
+                yield return null;
+                Get(type);
+            }
         }
 
         /// <summary>Lights of all trucks: the left light shows the red row and the right one the white row, or the other way round.</summary>

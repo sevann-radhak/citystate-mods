@@ -11,6 +11,8 @@ namespace FireDepartment.Game
         private const int FireService = (int)ServiceType.Fire;
         private const int SwitchedOn = 6; // index in LotData.booleans
         private const float LowestQuality = 1f; // percent. 0 means a closed station
+        private const int MuchTrash = 3; // piles in front of the building
+        private const float FarthestNeighbour = 120f; // metres between the middles of two lots
 
         internal static int Month => World._.totalMonths;
 
@@ -71,7 +73,27 @@ namespace FireDepartment.Game
             LotUnit station = Lot(lot.data.serviceSubTo[FireService]);
             if (station == null || station.serviceType != ServiceType.Fire || !IsOpen(station)) station = NearestOpenStation(lot);
             stationLot = station == null ? -1 : station.data.lotIndex;
+            return ForecastFrom(station, lot, limitFactor);
+        }
 
+        /// <summary>The station of a fire as an offer for the choice of the crews.</summary>
+        internal static StationOffer Offer(LotUnit station, FireForecast forecast)
+            => station == null ? new StationOffer(-1, 0.0, forecast) : new StationOffer(station.data.lotIndex, Quality(station), forecast);
+
+        /// <summary>All other open stations, for a fire that needs more than its own station has.</summary>
+        internal static List<StationOffer> OtherStations(LotUnit lot, int own, double limitFactor)
+        {
+            var offers = new List<StationOffer>();
+            foreach (LotUnit station in Stations)
+            {
+                if (station.data.lotIndex == own || !IsOpen(station)) continue;
+                offers.Add(Offer(station, ForecastFrom(station, lot, limitFactor)));
+            }
+            return offers;
+        }
+
+        private static FireForecast ForecastFrom(LotUnit station, LotUnit lot, double limitFactor)
+        {
             NoCover noCover = NoCover.None;
             if (station == null) noCover = Stations.Count > 0 ? NoCover.StationClosed : NoCover.NoStation;
             else if (!HasRoad(lot) || !HasRoad(station)) noCover = NoCover.NoRoad;
@@ -80,9 +102,52 @@ namespace FireDepartment.Game
             Vector3 way = station.data.center - lot.data.center;
             way.y = 0f;
             float drive = TrafficNetwork._.EstimateDriveSeconds(station.data, lot.data);
-            float quality = Mathf.Max(LowestQuality, LotUtils.GetServiceScore(station)); // the game says 0 for a station with twice the work
-            return FireRules.Forecast(way.magnitude, drive, lot.data.floorsReal, quality, NoCover.None, limitFactor);
+            return FireRules.Forecast(way.magnitude, drive, lot.data.floorsReal, Quality(station), NoCover.None, limitFactor);
         }
+
+        // The game says 0 for a station with twice the work.
+        private static float Quality(LotUnit station) => Mathf.Max(LowestQuality, LotUtils.GetServiceScore(station));
+
+        /// <summary>How easily a building starts to burn.</summary>
+        internal static double RiskOf(LotUnit lot)
+        {
+            double heavy = lot.estate == EstateType.BI ? 1.0 : 0.0; // basic industry, not advanced
+            return Risk.Weight(KindOf(lot), heavy, lot.data.education, lot.data.trashPileCount >= MuchTrash);
+        }
+
+        /// <summary>Buildings that touch this one or almost touch it.</summary>
+        internal static List<Spread.Neighbour> Neighbours(LotUnit lot)
+        {
+            var near = new List<Spread.Neighbour>();
+            for (int i = 0; i < LotCount; i++)
+            {
+                LotUnit other = Lot(i);
+                if (other == null || other == lot || !CanBurn(other)) continue;
+                if ((other.data.center - lot.data.center).sqrMagnitude > FarthestNeighbour * FarthestNeighbour) continue;
+                double gap = Gap(lot, other);
+                if (gap <= Spread.MaxGap) near.Add(new Spread.Neighbour(i, gap));
+            }
+            return near;
+        }
+
+        // Metres of free ground between the nearest tiles of two buildings.
+        private static double Gap(LotUnit a, LotUnit b)
+        {
+            float nearest = float.MaxValue;
+            foreach (LotTile tile in a.data.grid)
+            {
+                if (!IsBuilding(tile)) continue;
+                foreach (LotTile other in b.data.grid)
+                {
+                    if (!IsBuilding(other)) continue;
+                    float dx = tile.position.x - other.position.x, dz = tile.position.z - other.position.z;
+                    nearest = Mathf.Min(nearest, dx * dx + dz * dz);
+                }
+            }
+            return nearest == float.MaxValue ? double.MaxValue : Math.Max(0.0, Math.Sqrt(nearest) - LotManager._.cellSize);
+        }
+
+        internal static bool IsBuilding(LotTile tile) => tile.exists && tile.type == (byte)TileType.Building;
 
         private static LotUnit NearestOpenStation(LotUnit lot)
         {

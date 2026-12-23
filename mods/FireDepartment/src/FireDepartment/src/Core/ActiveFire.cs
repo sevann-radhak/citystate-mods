@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 
 namespace FireDepartment.Core
 {
@@ -14,6 +15,9 @@ namespace FireDepartment.Core
 
         // Smoke after the crew arrives (saved fire): falls to 0.1 at arrival + control.
         private const double SmokeEndValue = 0.1;
+
+        // Smoke of a small fire.
+        private const double SmallSmoke = 0.25;
 
         /// <summary>Index of the burning lot.</summary>
         public int LotIndex { get; private set; }
@@ -50,6 +54,40 @@ namespace FireDepartment.Core
 
         /// <summary>Current phase.</summary>
         public FirePhase Phase { get; private set; }
+
+        /// <summary>Size of the fire. A small one is put out by the people in the building.</summary>
+        public FireLevel Level { get; private set; } = FireLevel.Moderate;
+
+        /// <summary>Buildings of its chain up to this one: 1 = it did not come from another building.</summary>
+        public int Chain { get; private set; } = 1;
+
+        /// <summary>The crews that go to the fire. The first one gives the arrival.</summary>
+        public IReadOnlyList<Crew> Crews { get; private set; } = Array.Empty<Crew>();
+
+        /// <summary>The building is lost only because all units are busy at other fires.</summary>
+        public bool AllBusy { get; private set; }
+
+        /// <summary>True after the check for a jump to a neighbour while the building burns.</summary>
+        public bool SpreadChecked { get; set; }
+
+        /// <summary>A fire that needs no crew: it ends after some seconds.</summary>
+        public static ActiveFire Small(int lotIndex, float x, float z, int builtMonth, double seconds)
+        {
+            return new ActiveFire(lotIndex, x, z, builtMonth, -1, 0.0, seconds, 2.0 * seconds, true, NoCover.None, 0.0, FirePhase.Burning)
+            {
+                Level = FireLevel.Small,
+            };
+        }
+
+        internal ActiveFire With(FireLevel level, int chain, IReadOnlyList<Crew> crews, bool allBusy, bool spreadChecked = false)
+        {
+            Level = level;
+            Chain = chain;
+            Crews = crews;
+            AllBusy = allBusy;
+            SpreadChecked = spreadChecked;
+            return this;
+        }
 
         /// <summary>New fire at a lot, with its forecast. Starts in phase Burning at time 0.</summary>
         public ActiveFire(int lotIndex, float x, float z, int builtMonth, int stationLot, FireForecast forecast)
@@ -88,7 +126,7 @@ namespace FireDepartment.Core
             if (WillBeSaved)
             {
                 if (Elapsed >= Arrival + Control) Raise(FirePhase.Saved);
-                else if (Elapsed >= Arrival) Raise(FirePhase.CrewArrived);
+                else if (Elapsed >= Arrival && Level != FireLevel.Small) Raise(FirePhase.CrewArrived);
             }
             else
             {
@@ -105,6 +143,7 @@ namespace FireDepartment.Core
             {
                 if (Phase == FirePhase.Saved) return 0.0;
                 if (Phase == FirePhase.Lost) return 1.0;
+                if (Level == FireLevel.Small) return SmallSmoke;
 
                 double growing = Ramp(Elapsed);
                 if (!WillBeSaved || Elapsed < Arrival) return growing;

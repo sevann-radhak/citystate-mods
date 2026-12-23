@@ -6,8 +6,9 @@ namespace FireDepartment.Core
     public readonly struct YearNumbers
     {
         /// <summary>Create the numbers.</summary>
-        public YearNumbers(int fires, int saved, int lost)
+        public YearNumbers(int fires, int saved, int lost, int putOut = 0)
         {
+            PutOut = putOut;
             Fires = fires;
             Saved = saved;
             Lost = lost;
@@ -21,6 +22,9 @@ namespace FireDepartment.Core
 
         /// <summary>Fires where the building was lost.</summary>
         public int Lost { get; }
+
+        /// <summary>Small fires that the people put out. They are not part of the other numbers.</summary>
+        public int PutOut { get; }
     }
 
     /// <summary>Result of a fire, as shown to the player. Damaged: no crew came in time, but the option keeps the building.</summary>
@@ -88,18 +92,22 @@ namespace FireDepartment.Core
             Add(month, 1, outcome == FireOutcome.Saved ? 1 : 0, outcome == FireOutcome.Lost ? 1 : 0);
         }
 
+        /// <summary>Count a small fire that the people put out in this month.</summary>
+        public void CountPutOut(int month) => Add(month, 0, 0, 0, 1);
+
         /// <summary>Sum of the months month-11 to month.</summary>
         public YearNumbers Last12Months(int month)
         {
-            int fires = 0, saved = 0, lost = 0;
+            int fires = 0, saved = 0, lost = 0, putOut = 0;
             foreach (var pair in _months)
             {
                 if (pair.Key < month - (WindowMonths - 1) || pair.Key > month) continue;
                 fires += pair.Value.Fires;
                 saved += pair.Value.Saved;
                 lost += pair.Value.Lost;
+                putOut += pair.Value.PutOut;
             }
-            return new YearNumbers(fires, saved, lost);
+            return new YearNumbers(fires, saved, lost, putOut);
         }
 
         /// <summary>Add an event. The newest is first; only 5 are kept.</summary>
@@ -164,11 +172,11 @@ namespace FireDepartment.Core
             for (int i = 0; i < events.Count && i < MaxEvents; i++) _events.Add(events[i]);
         }
 
-        private void Add(int month, int fires, int saved, int lost)
+        private void Add(int month, int fires, int saved, int lost, int putOut = 0)
         {
             YearNumbers n;
             _months.TryGetValue(month, out n);
-            _months[month] = new YearNumbers(n.Fires + fires, n.Saved + saved, n.Lost + lost);
+            _months[month] = new YearNumbers(n.Fires + fires, n.Saved + saved, n.Lost + lost, n.PutOut + putOut);
 
             // Delete months that are no longer in the window.
             var old = new List<int>();

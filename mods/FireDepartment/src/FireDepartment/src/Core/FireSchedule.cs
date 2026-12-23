@@ -15,6 +15,8 @@ namespace FireDepartment.Core
         /// <summary>Days per month for the daily draw.</summary>
         public const int DaysPerMonth = 30;
 
+        private const int FirstDay = 1;
+
         // Start month value meaning "the mod has not started in this city yet".
         private const int NotBegun = -1;
 
@@ -27,6 +29,9 @@ namespace FireDepartment.Core
 
         /// <summary>First month in which fires may start.</summary>
         public int GraceEndMonth { get; private set; }
+
+        /// <summary>First day of that month on which fires may start.</summary>
+        public int GraceEndDay { get; private set; } = FirstDay;
 
         /// <summary>True after the first fire of the city.</summary>
         public bool FirstFireDone { get; private set; }
@@ -43,26 +48,30 @@ namespace FireDepartment.Core
         }
 
         /// <summary>A station opened: the grace period may end sooner. Only the first call has an effect.</summary>
-        public void StationOpened(int month)
+        public void StationOpened(int month, int day = FirstDay)
         {
             if (StationSeen) return;
             Begin(month); // no effect when the grace period runs already
             StationSeen = true;
-            GraceEndMonth = System.Math.Min(GraceEndMonth, month + GraceAfterStationMonths);
+            int end = month + GraceAfterStationMonths; // on the same day, so the player has a full month
+            if (end >= GraceEndMonth) return;
+            GraceEndMonth = end;
+            GraceEndDay = day;
         }
 
-        /// <summary>The reason that keeps the city without new fires in this month.</summary>
-        public NoFires Blocker(int month, FireFrequency f, int buildings)
+        /// <summary>The reason that keeps the city without new fires on this day. Without a day: at the end of the month.</summary>
+        public NoFires Blocker(int month, FireFrequency f, int buildings, int day = DaysPerMonth)
         {
             if (f == FireFrequency.Off) return NoFires.Off;
             if (buildings < FireRules.MinBuildings) return NoFires.SmallCity;
-            return StartMonth == NotBegun || month < GraceEndMonth ? NoFires.Grace : NoFires.None;
+            bool grace = StartMonth == NotBegun || month < GraceEndMonth || (month == GraceEndMonth && day < GraceEndDay);
+            return grace ? NoFires.Grace : NoFires.None;
         }
 
-        /// <summary>Called one time per day: true when a new fire starts today.</summary>
-        public bool ShouldStart(int month, FireFrequency f, int buildings, int activeFires, IDice dice)
+        /// <summary>Called one time per day: true when a new fire starts today. The factor changes the rate, not the first fire.</summary>
+        public bool ShouldStart(int month, FireFrequency f, int buildings, int activeFires, IDice dice, int day = DaysPerMonth, double factor = 1.0)
         {
-            if (Blocker(month, f, buildings) != NoFires.None) return false;
+            if (Blocker(month, f, buildings, day) != NoFires.None) return false;
             if (activeFires >= FireRules.MaxActive(buildings)) return false;
 
             if (!FirstFireDone)
@@ -71,7 +80,7 @@ namespace FireDepartment.Core
                 return true;
             }
 
-            double chancePerDay = FireRules.ExpectedPerMonth(f, buildings) / DaysPerMonth;
+            double chancePerDay = FireRules.ExpectedPerMonth(f, buildings) * factor / DaysPerMonth;
             return dice.Next() < chancePerDay;
         }
 
@@ -82,10 +91,11 @@ namespace FireDepartment.Core
         }
 
         // Used when a saved city is read (FireState).
-        internal void Load(int startMonth, int graceEndMonth, bool firstFireDone, bool stationSeen)
+        internal void Load(int startMonth, int graceEndMonth, bool firstFireDone, bool stationSeen, int graceEndDay = FirstDay)
         {
             StartMonth = startMonth;
             GraceEndMonth = graceEndMonth;
+            GraceEndDay = graceEndDay;
             FirstFireDone = firstFireDone;
             StationSeen = stationSeen;
         }

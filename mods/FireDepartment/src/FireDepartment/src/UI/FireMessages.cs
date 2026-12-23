@@ -37,6 +37,7 @@ namespace FireDepartment.UI
         {
             if (Settings.Current.messages == MessageMode.None) return;
             if (Settings.Current.messages == MessageMode.LossesOnly && fire.WillBeSaved) return;
+            if (fire.Level == FireLevel.Small) return;
             board.Start(fire, StartKey(fire), Time.unscaledTime);
         }
 
@@ -67,7 +68,12 @@ namespace FireDepartment.UI
 
         private static string StartKey(ActiveFire fire)
         {
-            if (fire.WillBeSaved) return "fd_msg_start";
+            if (fire.AllBusy) return "fd_msg_busy";
+            if (fire.WillBeSaved)
+            {
+                if (fire.Chain > 1) return "fd_msg_spread";
+                return fire.Level >= FireLevel.Large ? "fd_msg_large" : "fd_msg_start";
+            }
             switch (fire.NoCover)
             {
                 case NoCover.NoStation: return "fd_msg_no_station";

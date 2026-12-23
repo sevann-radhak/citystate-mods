@@ -7,6 +7,16 @@ namespace FireDepartment.Tests
 {
     public class FireScheduleTests
     {
+        [Fact]
+        public void Grace_after_the_first_station_is_a_full_month()
+        {
+            var s = new FireSchedule();
+            s.Begin(0);
+            s.StationOpened(2, 28);
+            Assert.Equal(NoFires.Grace, s.Blocker(3, FireFrequency.Normal, 500, 27));
+            Assert.Equal(NoFires.None, s.Blocker(3, FireFrequency.Normal, 500, 28));
+        }
+
         private const int SimulationMonths = 10000;
         private const int SimulationSeed = 20260101;
         private const int SimulationSeedWithLimit = 20260202;

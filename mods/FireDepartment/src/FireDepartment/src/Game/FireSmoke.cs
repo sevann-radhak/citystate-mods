@@ -134,7 +134,7 @@ namespace FireDepartment.Game
             try
             {
                 float now = Time.time; // game time: the smoke stops in a pause
-                if (outlets.RemoveAll(o => !o.IsOpen && now > o.Since + Plumes[(int)o.Plume].lifetime * LongestLife) > 0) changed = true;
+                RemoveOld(now);
                 if (outlets.Count == 0) return;
                 if (changed) SendOutlets();
                 SendPlumes(1f + (FlamesAtDusk - 1f) * Daylight.Dusk);
@@ -144,6 +144,17 @@ namespace FireDepartment.Game
             {
                 ModLog.Error("Smoke and flames", ex);
                 enabled = false; // one error, not one for each frame
+            }
+        }
+
+        private void RemoveOld(float now)
+        {
+            for (int i = outlets.Count - 1; i >= 0; i--)
+            {
+                Outlet outlet = outlets[i];
+                if (outlet.IsOpen || now <= outlet.Since + Plumes[(int)outlet.Plume].lifetime * LongestLife) continue;
+                outlets.RemoveAt(i);
+                changed = true;
             }
         }
 

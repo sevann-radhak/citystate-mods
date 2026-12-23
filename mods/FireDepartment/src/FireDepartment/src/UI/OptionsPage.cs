@@ -10,7 +10,7 @@ namespace FireDepartment.UI
         {
             Settings settings = Settings.Current;
             ui.AddDropdown(Texts.Get("fd_opt_fires"),
-                new[] { Texts.Get("fd_opt_fires_off"), Texts.Get("fd_opt_fires_low"), Texts.Get("fd_opt_fires_normal"), Texts.Get("fd_opt_fires_high") },
+                new[] { Texts.Get("fd_opt_fires_off"), Texts.Get("fd_opt_fires_low"), Texts.Get("fd_opt_fires_normal"), Texts.Get("fd_opt_fires_high"), Texts.Get("fd_opt_fires_dynamic") },
                 (int)settings.fires,
                 choice =>
                 {
@@ -22,9 +22,24 @@ namespace FireDepartment.UI
                 settings.buildingsBurnDown = on;
                 Settings.Save();
             });
+            ui.AddToggle(Texts.Get("fd_opt_spread"), settings.spread, on =>
+            {
+                settings.spread = on;
+                Settings.Save();
+            });
+            ui.AddToggle(Texts.Get("fd_opt_value"), settings.landValue, on =>
+            {
+                settings.landValue = on;
+                Settings.Save();
+            });
             ui.AddToggle(Texts.Get("fd_opt_trucks"), settings.trucks, on =>
             {
                 settings.trucks = on;
+                Settings.Save();
+            });
+            ui.AddToggle(Texts.Get("fd_opt_give_way"), settings.giveWay, on =>
+            {
+                settings.giveWay = on;
                 Settings.Save();
             });
             ui.AddToggle(Texts.Get("fd_opt_siren"), settings.siren, on =>

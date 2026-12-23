@@ -25,11 +25,11 @@ namespace FireDepartment.UI
         private const int Events = FireHistory.MaxEvents;
         private const float Gap = 20f;
         // The help, three lines, the title of the events, the events, the three lines of the legend, three gaps.
-        private const float ContentHeight = HelpHeight + 7 * RowHeight + Events * EventRowHeight + 3 * Gap;
+        private const float ContentHeight = HelpHeight + 8 * RowHeight + Events * EventRowHeight + 3 * Gap;
 
         private readonly Action onClosed;
         private readonly RectTransform window;
-        private readonly TextMeshProUGUI safe, stations, year;
+        private readonly TextMeshProUGUI safe, stations, year, units;
         private readonly Button[] eventButtons = new Button[Events];
         private readonly float[] eventX = new float[Events];
         private readonly float[] eventZ = new float[Events];
@@ -49,6 +49,7 @@ namespace FireDepartment.UI
             safe = Line(kit, content, ref top, 40f);
             stations = Line(kit, content, ref top, 32f);
             year = Line(kit, content, ref top, 32f);
+            units = Line(kit, content, ref top, 32f);
             top += Gap;
             Line(kit, content, ref top, 32f).text = "<b>" + Texts.Get("fd_panel_events") + "</b>";
             for (int i = 0; i < Events; i++)
@@ -89,6 +90,7 @@ namespace FireDepartment.UI
             YearNumbers numbers = runner.State.History.Last12Months(City.Month);
             string noFires = numbers.Fires == 0 && survey.HasResult ? NoFiresText(runner.State) : null;
             year.text = noFires ?? Texts.Get("fd_panel_year", numbers.Fires, numbers.Saved, numbers.Lost);
+            units.text = Texts.Get("fd_panel_units", runner.State.Fleet.Busy.Count, numbers.PutOut);
 
             var events = runner.State.History.Events;
             for (int i = 0; i < Events; i++)
@@ -104,11 +106,11 @@ namespace FireDepartment.UI
         // A player with a new city sees why nothing burns. Null when a fire can start on any day.
         private static string NoFiresText(FireState state)
         {
-            switch (state.Schedule.Blocker(City.Month, Settings.Current.fires, state.Buildings))
+            switch (state.Schedule.Blocker(City.Month, Settings.Current.fires, state.Buildings, City.Day))
             {
                 case NoFires.Off: return Texts.Get("fd_panel_off");
                 case NoFires.SmallCity: return Texts.Get("fd_panel_small", FireRules.MinBuildings, state.Buildings);
-                case NoFires.Grace: return Texts.Get("fd_panel_grace", state.Schedule.GraceEndMonth - City.Month);
+                case NoFires.Grace: return Texts.Get("fd_panel_grace", Math.Max(1, state.Schedule.GraceEndMonth - City.Month));
                 default: return null;
             }
         }

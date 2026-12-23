@@ -9,7 +9,7 @@ namespace FireDepartment.Tests
     {
         private static FireCall Call(int floors)
         {
-            return new FireCall(BuildingKind.Home, floors, 1, -1);
+            return new FireCall(BuildingKind.Home, floors, FireLevels.Engines(FireLevel.Moderate), FireLevels.Ladders(FireLevel.Moderate, floors));
         }
 
         [Fact]

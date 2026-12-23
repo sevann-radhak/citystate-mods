@@ -21,8 +21,7 @@ namespace FireDepartment.UI
 
         private static readonly string[] GuideTexts = { "fd_guide_1", "fd_guide_2", "fd_guide_3" };
         private static readonly string[] GuidePictures = { "guide1.jpg", "guide2.jpg", "guide3.jpg" };
-        private static readonly string[] NewTexts = { "fd_new_110" };
-        private static readonly string[] NewPictures = { "new110.jpg" }; // optional: the window works without it
+        private static readonly string[] NewPictures = { "new120.jpg" }; // optional: the window works without it
 
         private const float PictureWidth = 1120f;
         private const float PictureHeight = 630f;
@@ -53,7 +52,8 @@ namespace FireDepartment.UI
         private GuideWindow(SGCodeMod mod, Kind kind)
         {
             this.kind = kind;
-            texts = kind == Kind.Guide ? GuideTexts : NewTexts;
+            // The "What's new" text depends on the seen version, which is saved only when the card is read.
+            texts = kind == Kind.Guide ? GuideTexts : new[] { GuideRules.NewsText(Settings.Current.seenVersion) };
             string[] files = kind == Kind.Guide ? GuidePictures : NewPictures;
             card = FirstCard[(int)kind];
             pictures = new Sprite[texts.Length];

@@ -52,15 +52,24 @@ namespace FireDepartment.Core
         /// Path through the curves, in order. <paramref name="speeds"/> has one speed for each point of the path: the speed of the
         /// curve that the point is on. A point that the path leaves out (closer than 0.2 m to the last kept point) is left out of the speeds too.
         /// </summary>
-        public static RoadPath Build(IReadOnlyList<Curve> curves, out double[] speeds)
+        public static RoadPath Build(IReadOnlyList<Curve> curves, out double[] speeds) => Build(curves, null, out speeds, out _, out _);
+
+        /// <summary>
+        /// Path through the curves, moved to the side. <paramref name="sides"/> has one value for each curve: metres to the right, NaN between
+        /// the curves before and after it. Null: not moved. <paramref name="starts"/> is the distance on the path where each curve starts,
+        /// <paramref name="shifts"/> the metres that each point of the path went to the right. <paramref name="row"/>: see <see cref="Corridor.Profile"/>.
+        /// </summary>
+        public static RoadPath Build(IReadOnlyList<Curve> curves, IReadOnlyList<double> sides, out double[] speeds, out double[] starts,
+            out double[] shifts, double row = 0.0)
         {
             if (curves == null) throw new ArgumentNullException(nameof(curves));
 
             var raw = new List<RoadPoint>();
-            var rawSpeed = new List<double>();
+            var rawCurve = new List<int>();
             var changes = new List<(int From, int To, RoadPoint Shift)>();
-            foreach (Curve c in curves)
+            for (int n = 0; n < curves.Count; n++)
             {
+                Curve c = curves[n];
                 int steps = Math.Max(1, (int)Math.Ceiling(c.Length * (c.End - c.Start) / SampleMetres));
                 for (int k = 0; k <= steps; k++)
                 {
@@ -73,7 +82,7 @@ namespace FireDepartment.Core
                         changes.Add((raw.Count - 1, raw.Count, p - last));
                     }
                     raw.Add(p);
-                    rawSpeed.Add(c.Speed);
+                    rawCurve.Add(n);
                 }
             }
 
@@ -86,7 +95,7 @@ namespace FireDepartment.Core
 
             // The same rule as RoadPath: a point closer than the minimum step to the last kept point is left out.
             var result = new List<RoadPoint>(raw.Count);
-            var resultSpeed = new List<double>(raw.Count);
+            var resultCurve = new List<int>(raw.Count);
             for (int i = 0; i < raw.Count; i++)
             {
                 RoadPoint p = raw[i];
@@ -100,10 +109,56 @@ namespace FireDepartment.Core
                 }
                 if (result.Count > 0 && result[result.Count - 1].DistanceTo(p) < RoadPath.MinStep) continue;
                 result.Add(p);
-                resultSpeed.Add(rawSpeed[i]);
+                resultCurve.Add(rawCurve[i]);
             }
-            speeds = resultSpeed.ToArray();
-            return new RoadPath(result);
+            shifts = sides != null ? MoveAside(ref result, ref resultCurve, sides, row) : new double[result.Count];
+
+            speeds = new double[result.Count];
+            for (int i = 0; i < speeds.Length; i++) speeds[i] = curves[resultCurve[i]].Speed;
+
+            // A curve starts at the last point of the curve before it.
+            var path = new RoadPath(result);
+            starts = new double[curves.Count];
+            int point = 0;
+            for (int n = 0; n < starts.Length; n++)
+            {
+                while (point + 1 < path.Count && resultCurve[point + 1] < n) point++;
+                starts[n] = n == 0 ? 0.0 : path.DistanceOf(point);
+            }
+            return path;
+        }
+
+        // Each point goes to its side of the path. A point that comes too near to the one before it is left out.
+        private static double[] MoveAside(ref List<RoadPoint> points, ref List<int> curveOf, IReadOnlyList<double> sides, double row)
+        {
+            var path = new RoadPath(points);
+            int count = path.Count;
+            var distances = new double[count];
+            var targets = new double[count];
+            for (int i = 0; i < count; i++)
+            {
+                distances[i] = path.DistanceOf(i);
+                targets[i] = sides[curveOf[i]];
+            }
+
+            double[] side = Corridor.Profile(distances, targets, row);
+            var moved = new List<RoadPoint>(count);
+            var movedCurve = new List<int>(count);
+            var shifts = new List<double>(count);
+            for (int i = 0; i < count; i++)
+            {
+                RoadPoint way = path.PointOf(Math.Min(i + 1, count - 1)) - path.PointOf(Math.Max(i - 1, 0));
+                double length = Math.Sqrt(way.X * way.X + way.Z * way.Z);
+                RoadPoint p = path.PointOf(i);
+                if (length > 0.0) p = p + new RoadPoint(way.Z / length, 0.0, -way.X / length) * side[i];
+                if (moved.Count > 0 && moved[moved.Count - 1].DistanceTo(p) < RoadPath.MinStep) continue;
+                moved.Add(p);
+                movedCurve.Add(curveOf[i]);
+                shifts.Add(side[i]);
+            }
+            points = moved;
+            curveOf = movedCurve;
+            return shifts.ToArray();
         }
 
         // Smooth step from 0 to 1.

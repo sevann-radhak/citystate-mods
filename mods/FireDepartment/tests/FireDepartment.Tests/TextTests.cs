@@ -55,8 +55,11 @@ namespace FireDepartment.Tests
         [MemberData(nameof(AllLanguages))]
         public void What_s_new_takes_15_seconds_at_most(string language)
         {
-            double seconds = GuideRules.Seconds(new[] { Languages[language]["fd_new_110"] });
-            Assert.True(seconds <= GuideRules.MaxNewsSeconds, $"{language}: {seconds:0.0} s");
+            foreach (string key in new[] { "fd_new_120", "fd_new_120_first" })
+            {
+                double seconds = GuideRules.Seconds(new[] { Languages[language][key] });
+                Assert.True(seconds <= GuideRules.MaxNewsSeconds, $"{language} {key}: {seconds:0.0} s");
+            }
         }
 
         [Fact]

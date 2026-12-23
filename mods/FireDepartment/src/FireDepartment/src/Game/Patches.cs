@@ -32,6 +32,9 @@ namespace FireDepartment.Game
             Add(harmony, typeof(MainInterface), "ServiceIcon", new[] { typeof(EstateType) }, postfix: nameof(AfterServiceIcon));
             MapReady = Add(harmony, typeof(Overlays), nameof(Overlays.GetBuildingBar),
                 new[] { typeof(LotUnit), typeof(Indicator), typeof(float).MakeByRefType(), typeof(int).MakeByRefType() }, prefix: nameof(BeforeGetBuildingBar));
+            Add(harmony, typeof(LotUtils), nameof(LotUtils.UpdateRealtimeStats), new[] { typeof(LotUnit), typeof(Color) }, prefix: nameof(BeforeUpdateRealtimeStats));
+            Add(harmony, typeof(TrafficManager), nameof(TrafficManager.IsLaneClear),
+                new[] { typeof(Vector2Int), typeof(Vector2Int), typeof(float), typeof(float), typeof(float), typeof(int), typeof(bool).MakeByRefType() }, postfix: nameof(AfterIsLaneClear));
             Add(harmony, typeof(Economy), nameof(Economy.DevelopLot), prefix: nameof(BeforeDevelopLot));
             Add(harmony, typeof(VPIGBuildingRecordBuilder), nameof(VPIGBuildingRecordBuilder.ResolveColor), new[] { typeof(LotUnit) }, postfix: nameof(AfterResolveColor));
         }
@@ -103,6 +106,38 @@ namespace FireDepartment.Game
         private static void BeforeDevelopLot()
         {
             ModLog.Try("Burned lots", () => FireRunner.Current?.KeepFree(Economy.toDevelop));
+        }
+
+        // ---------- land value after a fire ----------
+
+        // Red of the sample is the land value, 1 = 100 points. The game computes rents from it, so the change is before that.
+        // A car that comes out of a lot waits for a fire truck, as for each other car.
+        private static void AfterIsLaneClear(Vector2Int __1, float __2, float __3, ref bool __result)
+        {
+            if (!__result || Traffic.Current == null) return;
+            try
+            {
+                if (Traffic.Current.IsTaken(__1, __2, __3)) __result = false;
+            }
+            catch (Exception ex)
+            {
+                ModLog.Error("Cars that leave a lot", ex);
+            }
+        }
+
+        private static void BeforeUpdateRealtimeStats(LotUnit __0, ref Color __1)
+        {
+            FireRunner fires = FireRunner.Current;
+            if (fires == null) return;
+            try
+            {
+                float points = fires.ValueLossOf(__0);
+                if (points > 0f) __1.r = Mathf.Max(0f, __1.r - points / 100f);
+            }
+            catch (Exception ex)
+            {
+                ModLog.Error("Land value", ex);
+            }
         }
 
         // ---------- dark walls of a burning building ----------

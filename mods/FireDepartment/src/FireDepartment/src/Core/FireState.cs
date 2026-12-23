@@ -20,6 +20,9 @@ namespace FireDepartment.Core
         private const int MaxNoCover = 3;     // NoCover: None .. NoRoad
         private const int MaxKind = 3;        // BuildingKind: Home .. Factory
         private const int MaxPhase = 3;       // FirePhase: Burning .. Lost
+        private const int MaxLevel = 3;       // FireLevel: Small .. Extreme
+        private const int MaxCrews = 2;
+        private const int MaxUnits = 3;       // of one kind in one crew
 
         private const string ProblemBroken = "broken text";
         private const string ProblemFormat = "newer format";
@@ -37,6 +40,18 @@ namespace FireDepartment.Core
         /// <summary>Fires that are burning now.</summary>
         public List<ActiveFire> Active { get; } = new List<ActiveFire>();
 
+        /// <summary>Units that are out.</summary>
+        public Fleet Fleet { get; } = new Fleet();
+
+        /// <summary>How hard the city is tested now, for the dynamic frequency.</summary>
+        public Pressure Pressure { get; } = new Pressure();
+
+        /// <summary>Places of the last losses.</summary>
+        public Scars Scars { get; } = new Scars();
+
+        /// <summary>Game seconds since the mod started in this city. The clock of the units.</summary>
+        public double Clock { get; set; }
+
         /// <summary>Writes the state as JSON text. month and day are the date of the city.</summary>
         public string ToJson(int month, int day)
         {
@@ -45,11 +60,28 @@ namespace FireDepartment.Core
             root["month"] = month;
             root["day"] = day;
             root["buildings"] = Buildings;
+            root["clock"] = Clock;
+            root["pressure"] = Pressure.Value;
+
+            var busy = new List<object>();
+            foreach (BusyUnit unit in Fleet.Busy)
+            {
+                if (unit.Until > Clock) busy.Add(new Dictionary<string, object> { { "station", unit.Station }, { "ladder", unit.Ladder }, { "until", unit.Until } });
+            }
+            root["busy"] = busy;
+
+            var scars = new List<object>();
+            foreach (Scar scar in Scars.Places)
+            {
+                scars.Add(new Dictionary<string, object> { { "x", scar.X }, { "z", scar.Z }, { "month", scar.Month } });
+            }
+            root["scars"] = scars;
 
             root["schedule"] = new Dictionary<string, object>
             {
                 { "startMonth", Schedule.StartMonth },
                 { "graceEndMonth", Schedule.GraceEndMonth },
+                { "graceEndDay", Schedule.GraceEndDay },
                 { "firstFireDone", Schedule.FirstFireDone },
                 { "stationSeen", Schedule.StationSeen },
             };
@@ -63,6 +95,7 @@ namespace FireDepartment.Core
                     { "fires", pair.Value.Fires },
                     { "saved", pair.Value.Saved },
                     { "lost", pair.Value.Lost },
+                    { "putOut", pair.Value.PutOut },
                 });
             }
 
@@ -103,8 +136,25 @@ namespace FireDepartment.Core
             var active = new List<object>();
             foreach (ActiveFire a in Active)
             {
+                var crews = new List<object>();
+                foreach (Crew crew in a.Crews)
+                {
+                    crews.Add(new Dictionary<string, object>
+                    {
+                        { "station", crew.Station },
+                        { "engines", crew.Engines },
+                        { "ladders", crew.Ladders },
+                        { "departure", crew.Departure },
+                        { "arrival", crew.Arrival },
+                    });
+                }
                 active.Add(new Dictionary<string, object>
                 {
+                    { "level", (int)a.Level },
+                    { "chain", a.Chain },
+                    { "crews", crews },
+                    { "allBusy", a.AllBusy },
+                    { "spreadChecked", a.SpreadChecked },
                     { "lot", a.LotIndex },
                     { "x", a.X },
                     { "z", a.Z },
@@ -190,15 +240,33 @@ namespace FireDepartment.Core
                 IntOr(schedule, "startMonth", NotBegunMonth),
                 IntOr(schedule, "graceEndMonth", 0),
                 BoolOr(schedule, "firstFireDone", false),
-                BoolOr(schedule, "stationSeen", false));
+                BoolOr(schedule, "stationSeen", false),
+                Clamp(IntOr(schedule, "graceEndDay", 1), 1, FireSchedule.DaysPerMonth));
 
             ReadHistory(Dict(dict, "history"), state.History);
+            state.Clock = Math.Max(0.0, NumOr(dict, "clock", 0.0));
+            state.Pressure.Load(NumOr(dict, "pressure", 1.0));
+            foreach (object item in ListOf(dict, "scars"))
+            {
+                var s = item as Dictionary<string, object>;
+                int scarMonth;
+                if (s != null && TryInt(s, "month", out scarMonth)) state.Scars.Add(new Scar(FloatOr(s, "x"), FloatOr(s, "z"), scarMonth));
+            }
 
             if (!sameDate)
             {
                 problem = ProblemDate;
                 return state;
             }
+
+            var units = new List<BusyUnit>();
+            foreach (object item in ListOf(dict, "busy"))
+            {
+                var u = item as Dictionary<string, object>;
+                int station = IntOr(u, "station", NoLot);
+                if (station >= 0) units.Add(new BusyUnit(station, BoolOr(u, "ladder", false), NumOr(u, "until", 0.0)));
+            }
+            state.Fleet.Restore(units);
 
             int count = 0;
             foreach (object item in ListOf(dict, "active"))
@@ -224,10 +292,36 @@ namespace FireDepartment.Core
                     BoolOr(a, "willBeSaved", false),
                     (NoCover)Clamp(IntOr(a, "noCover", 0), 0, MaxNoCover),
                     NumOr(a, "elapsed", 0.0),
-                    (FirePhase)Clamp(IntOr(a, "phase", 0), 0, MaxPhase)));
+                    (FirePhase)Clamp(IntOr(a, "phase", 0), 0, MaxPhase)).With(
+                    (FireLevel)Clamp(IntOr(a, "level", (int)FireLevel.Moderate), 0, MaxLevel),
+                    Clamp(IntOr(a, "chain", 1), 1, Spread.MaxChain),
+                    ReadCrews(a),
+                    BoolOr(a, "allBusy", false),
+                    BoolOr(a, "spreadChecked", false)));
                 count++;
             }
             return state;
+        }
+
+        // A file of version 1.1.0 has no crews: one engine is on its way from the station of the fire.
+        private static List<Crew> ReadCrews(Dictionary<string, object> fire)
+        {
+            var crews = new List<Crew>();
+            if (!fire.ContainsKey("crews"))
+            {
+                int station = IntOr(fire, "station", NoLot);
+                if (station >= 0 && IntOr(fire, "noCover", 0) == 0) crews.Add(new Crew(station, 1, 0, 0.0, NumOr(fire, "arrival", 0.0)));
+                return crews;
+            }
+            foreach (object item in ListOf(fire, "crews"))
+            {
+                var c = item as Dictionary<string, object>;
+                int station = IntOr(c, "station", NoLot);
+                if (station < 0 || crews.Count == MaxCrews) continue;
+                crews.Add(new Crew(station, Clamp(IntOr(c, "engines", 1), 0, MaxUnits), Clamp(IntOr(c, "ladders", 0), 0, MaxUnits),
+                    NumOr(c, "departure", 0.0), NumOr(c, "arrival", 0.0)));
+            }
+            return crews;
         }
 
         private static void ReadHistory(Dictionary<string, object> history, FireHistory target)
@@ -237,7 +331,7 @@ namespace FireDepartment.Core
                 var m = item as Dictionary<string, object>;
                 int month;
                 if (m == null || !TryInt(m, "month", out month)) continue;
-                target.SetMonth(month, new YearNumbers(IntOr(m, "fires", 0), IntOr(m, "saved", 0), IntOr(m, "lost", 0)));
+                target.SetMonth(month, new YearNumbers(IntOr(m, "fires", 0), IntOr(m, "saved", 0), IntOr(m, "lost", 0), IntOr(m, "putOut", 0)));
             }
 
             var events = new List<FireEvent>();
