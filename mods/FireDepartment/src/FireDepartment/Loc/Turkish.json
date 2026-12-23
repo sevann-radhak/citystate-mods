@@ -190,7 +190,7 @@
     },
     {
       "key": "fd_guide_3",
-      "text": "Alev düğmesi yangın güvenliği haritasını açar. Yeşil: güvenli. Sarı: belirsiz. Kırmızı: kurtarılamaz. Yangınları bu modun seçeneklerinden değiştirebilir veya kapatabilirsiniz."
+      "text": "Harita menüsündeki alev (sol altta) yangın güvenliği haritasını açar. Yeşil: güvenli. Sarı: belirsiz. Kırmızı: kurtarılamaz. Yangınları bu modun seçeneklerinden değiştirebilir veya kapatabilirsiniz."
     },
     {
       "key": "fd_guide_next",

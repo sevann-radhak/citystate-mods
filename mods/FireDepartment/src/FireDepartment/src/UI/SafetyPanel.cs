@@ -17,7 +17,7 @@ namespace FireDepartment.UI
         // Sizes are canvas units of the game (reference 3840 x 2160). The window leaves 48 at the sides and 120 above.
         private const float WindowWidth = 820f;
         private const float ContentWidth = WindowWidth - 96f;
-        private const float EdgeMargin = 60f;
+        private const float EdgeMargin = 140f; // at the right of the maps menu of the game
         private const float HelpHeight = 88f; // two lines
         private const float RowHeight = 56f;
         private const float EventRowHeight = 60f;

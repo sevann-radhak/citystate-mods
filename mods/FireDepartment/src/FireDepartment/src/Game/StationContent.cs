@@ -27,7 +27,7 @@ namespace FireDepartment.Game
 
         // They live for the whole session, because the next city uses them again.
         private static readonly List<Set> Styles = new List<Set>();
-        private static Sprite badge; // of the menu button
+        private static Sprite badge, hover; // of the menu button
 
         /// <summary>True when the fire stations come from the game or from another mod. This mod then adds no content.</summary>
         internal static bool Official { get; private set; }
@@ -103,6 +103,7 @@ namespace FireDepartment.Game
             if (Icon == null) Icon = SGModAPI.LoadSprite(Path.Combine(modFolder, "Images", "station.png"));
             for (int i = 0; i < Styles.Count; i++) Styles[i].name = Loc._.Text(NameKey) + " " + (i + 1);
             if (badge == null) badge = SGModAPI.LoadSprite(Path.Combine(modFolder, "Images", "badge.png"));
+            if (hover == null) hover = SGModAPI.LoadSprite(Path.Combine(modFolder, "Images", "fire.png"));
             AddPresets();
             if (MenuButton(ServiceType.Fire) == null) AddButton(); // last: without a preset the lot designer uses the preset of another service
         }
@@ -152,6 +153,10 @@ namespace FireDepartment.Game
             button.SetSiblingIndex(police.GetSiblingIndex() + 1);
             foreach (SelectorFrame frame in button.GetComponentsInChildren<SelectorFrame>(true)) Object.Destroy(frame.gameObject);
             button.GetComponent<ToolTipTrigger>().locKey = NameKey;
+
+            // The symbol that the game shows under the mouse: the copy has the shield of the police.
+            HoverIcon symbol = button.GetComponentInChildren<HoverIcon>(true);
+            if (symbol != null && symbol.icon is Image image) image.sprite = hover;
 
             // The menu has no layout: the buttons at the right of the police make room.
             float step = MenuButton(ServiceType.HighSchool).localPosition.x - MenuButton(ServiceType.Elementary).localPosition.x;

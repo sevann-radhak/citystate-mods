@@ -9,6 +9,8 @@ namespace FireDepartment.Game
     /// </summary>
     internal readonly struct GameScreen : IEquatable<GameScreen>
     {
+        private const int MapsMenu = 1 << 1;
+
         private readonly string tool; // null: none
         private readonly int windows; // one bit for each menu or window
 
@@ -35,6 +37,13 @@ namespace FireDepartment.Game
             }
         }
 
+        /// <summary>The same, but the maps menu does not count: the button of the fire safety map is in it.</summary>
+        internal static GameScreen NowWithoutMaps()
+        {
+            GameScreen now = Now();
+            return new GameScreen(now.tool, now.windows & ~MapsMenu);
+        }
+
         public bool Equals(GameScreen other) => tool == other.tool && windows == other.windows;
 
         public override bool Equals(object other) => other is GameScreen screen && Equals(screen);
@@ -48,7 +57,7 @@ namespace FireDepartment.Game
             ToolManager tools = ToolManager._;
             MainInterface main = MainInterface._;
             int windows = Bit(0, tools.optionsOpen)
-                | Bit(1, tools.overlayOpen)
+                | (tools.overlayOpen ? MapsMenu : 0)
                 | Bit(2, PlayerSettings._ != null && PlayerSettings._.settingsPanelOpened)
                 | Bit(3, SGModUI.IsOpen)
                 | Bit(4, MainInterface.IsCenterPanelOpen(main.budgetPanel))

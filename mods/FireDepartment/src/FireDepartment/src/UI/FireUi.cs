@@ -1,4 +1,5 @@
 using System;
+using FireDepartment.Core;
 using FireDepartment.Game;
 using UnityEngine;
 
@@ -20,6 +21,7 @@ namespace FireDepartment.UI
         private FireMessages messages;
         private SafetyMap map;
         private float guideWait;
+        private bool savedFiresShown;
 
         /// <summary>The scene is ready. The object belongs to the scene, so the next city makes a new one.</summary>
         internal static void Create(SGCodeMod mod)
@@ -41,7 +43,8 @@ namespace FireDepartment.UI
             try
             {
                 canvas.Follow();
-                messages.Tick();
+                if (!savedFiresShown && runner.enabled) ShowSavedFires();
+                messages.Tick(runner.State.Active);
             }
             catch (Exception ex)
             {
@@ -67,6 +70,13 @@ namespace FireDepartment.UI
             {
                 ModLog.Error("Guide", ex);
             }
+        }
+
+        // The city was saved while buildings burned: their messages come back.
+        private void ShowSavedFires()
+        {
+            savedFiresShown = true;
+            foreach (ActiveFire fire in runner.State.Active) messages.OnStarted(fire);
         }
 
         // After the camera has moved.

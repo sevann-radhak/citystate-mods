@@ -6,15 +6,14 @@ using UnityEngine;
 namespace FireDepartment.UI
 {
     /// <summary>
-    /// The fire safety map: the building bars of the game with our own indicator value, and the panel beside them. A tool
-    /// button and a key open and close it. A map of the game replaces it.
+    /// The fire safety map: the building bars of the game with our own indicator value, and the panel beside them. A button in
+    /// the maps menu of the game and a key open and close it. A map of the game replaces it.
     /// </summary>
     internal sealed class SafetyMap
     {
         /// <summary>A value that the game does not use. Patches.BeforeGetBuildingBar gives it its own bars.</summary>
         internal const Indicator MapIndicator = (Indicator)9120;
 
-        private const string ButtonId = "Fire safety"; // no button of the game has this id: the game then selects none
         private const float RefreshSeconds = 1f;
         private const float SurveyPauseSeconds = 5f; // while the map is open, it visits the whole city again and again
 
@@ -31,7 +30,7 @@ namespace FireDepartment.UI
         private SafetyMap(SGCodeMod mod)
         {
             key = SGModAPI.RegisterKey(mod, "map", Texts.Get("fd_key_map"), KeyCode.None);
-            SGModAPI.AddToolButton(Sprites.Map, Texts.Get("fd_map_tooltip"), () => ModLog.Try("Fire safety map", Toggle));
+            MapButton.Add(Texts.Get("fd_map_tooltip"), () => ModLog.Try("Fire safety map", Toggle));
         }
 
         /// <summary>Null when the game offers no way to draw the map.</summary>
@@ -93,7 +92,7 @@ namespace FireDepartment.UI
         // The coloured buildings stay, as in a map of the game: the player sees where a new station helps.
         private void GiveWay()
         {
-            GameScreen now = GameScreen.Now();
+            GameScreen now = GameScreen.NowWithoutMaps();
             if (!now.Equals(openedWith)) openedWith = GameScreen.City;
             panel.Visible = now.Equals(openedWith);
         }
@@ -115,9 +114,9 @@ namespace FireDepartment.UI
         {
             FireRunner runner = FireRunner.Current;
             StartSurvey(runner, fast: true);
-            DisplayBuildingBars.Invoke(Overlays._, new object[] { MapIndicator, ButtonId });
+            DisplayBuildingBars.Invoke(Overlays._, new object[] { MapIndicator, MapButton.Id });
             panel = new SafetyPanel(OnPanelClosed);
-            openedWith = GameScreen.Now(); // the player can open the map with a tool in the hand, and wants to see the panel
+            openedWith = GameScreen.NowWithoutMaps(); // the player can open the map with a tool in the hand, and wants to see the panel
             Refresh(runner);
             GuideWindow.GiveWay();
         }

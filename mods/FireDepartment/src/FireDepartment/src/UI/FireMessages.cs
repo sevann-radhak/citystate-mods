@@ -8,15 +8,11 @@ using UnityEngine.UI;
 namespace FireDepartment.UI
 {
     /// <summary>
-    /// Lines below the top bar. Each stays 6 s, at most 3 at once, a new one every 5 s at the earliest. A fire that comes sooner
-    /// waits, and a newer one replaces it. A click moves the camera to the fire and closes the line.
+    /// Lines below the top bar. The rules (how long a line stays, when a new one may show, how many at once) are in
+    /// MessageBoard. This class sets the texts and the look, and a click moves the camera to the fire and closes the line.
     /// </summary>
     internal sealed class FireMessages
     {
-        private const float LineSeconds = 6f;
-        private const float NewLineSeconds = 5f;
-        private const int MaxLines = 3;
-
         // Sizes are canvas units of the game (reference 3840 x 2160).
         private const float TopBarHeight = 200f;
         private const float LineHeight = 84f;
@@ -29,45 +25,34 @@ namespace FireDepartment.UI
 
         private static readonly Color BackColor = new Color(0.08f, 0.09f, 0.11f, 0.92f);
 
-        private readonly OverlayCanvas canvas;
-        private readonly Line[] lines = new Line[MaxLines];
-        private readonly List<Line> shown = new List<Line>(); // oldest first
-        private Message waiting;
-        private float nextLineAt;
+        private readonly MessageBoard board = new MessageBoard();
+        private readonly Line[] lines = new Line[MessageBoard.MaxLines];
 
         internal FireMessages(OverlayCanvas canvas)
         {
-            this.canvas = canvas;
-            for (int i = 0; i < lines.Length; i++) lines[i] = NewLine();
+            for (int i = 0; i < lines.Length; i++) lines[i] = NewLine(canvas, i);
         }
 
         internal void OnStarted(ActiveFire fire)
         {
             if (Settings.Current.messages == MessageMode.None) return;
             if (Settings.Current.messages == MessageMode.LossesOnly && fire.WillBeSaved) return;
-            Enqueue(new Message(Texts.Get(StartKey(fire)), fire));
+            board.Start(fire, StartKey(fire), Time.unscaledTime);
         }
 
         internal void OnEnded(ActiveFire fire, FireOutcome outcome)
         {
             if (Settings.Current.messages == MessageMode.None) return;
             if (Settings.Current.messages == MessageMode.LossesOnly && outcome == FireOutcome.Saved) return;
-            Enqueue(new Message(Texts.Get(EndKey(outcome)), fire));
+            board.End(fire, EndKey(outcome), Time.unscaledTime);
         }
 
         /// <summary>Each frame.</summary>
-        internal void Tick()
+        internal void Tick(ICollection<ActiveFire> active)
         {
-            float now = Time.unscaledTime;
-            for (int i = shown.Count - 1; i >= 0; i--)
-            {
-                if (shown[i].Until <= now) Close(shown[i]);
-            }
-            if (waiting != null && Ready(now))
-            {
-                Show(waiting, now);
-                waiting = null;
-            }
+            if (Settings.Current.messages == MessageMode.None) board.Clear();
+            board.Tick(Time.unscaledTime, active);
+            Bind();
         }
 
         private static string EndKey(FireOutcome outcome)
@@ -92,55 +77,34 @@ namespace FireDepartment.UI
             }
         }
 
-        private bool Ready(float now) => now >= nextLineAt && shown.Count < MaxLines;
-
-        private void Enqueue(Message message)
+        // Line i shows board line i. Only a line whose board line or key changed is set again.
+        private void Bind()
         {
-            if (Ready(Time.unscaledTime)) Show(message, Time.unscaledTime);
-            else waiting = message;
-        }
-
-        private void Show(Message message, float now)
-        {
-            Line line = FreeLine();
-            line.Message = message;
-            line.Until = now + LineSeconds;
-            line.Text.text = message.Text;
-            float width = Mathf.Min(line.Text.GetPreferredValues(message.Text).x, LongestText);
-            line.Text.rectTransform.sizeDelta = new Vector2(width, LineHeight);
-            line.Root.sizeDelta = new Vector2(TextStart + width + TextEnd, LineHeight);
-            line.Root.gameObject.SetActive(true);
-            shown.Add(line);
-            nextLineAt = now + NewLineSeconds;
-            Arrange();
-        }
-
-        // Ready() has checked that there is one.
-        private Line FreeLine()
-        {
-            foreach (Line line in lines)
+            IReadOnlyList<BoardLine> visible = board.Lines;
+            for (int i = 0; i < lines.Length; i++)
             {
-                if (!shown.Contains(line)) return line;
-            }
-            return null;
-        }
+                Line line = lines[i];
+                BoardLine bound = i < visible.Count ? visible[i] : null;
+                string key = bound?.Key;
+                if (line.Bound == bound && line.Key == key) continue;
 
-        private void Close(Line line)
-        {
-            shown.Remove(line);
-            line.Root.gameObject.SetActive(false);
-            Arrange();
-        }
+                line.Bound = bound;
+                line.Key = key;
+                if (bound == null)
+                {
+                    line.Root.gameObject.SetActive(false);
+                    continue;
+                }
 
-        private void Arrange()
-        {
-            for (int i = 0; i < shown.Count; i++)
-            {
-                shown[i].Root.anchoredPosition = new Vector2(0f, -(TopBarHeight + i * (LineHeight + LineGap)));
+                line.Text.text = Texts.Get(key);
+                float width = Mathf.Min(line.Text.GetPreferredValues(line.Text.text).x, LongestText);
+                line.Text.rectTransform.sizeDelta = new Vector2(width, LineHeight);
+                line.Root.sizeDelta = new Vector2(TextStart + width + TextEnd, LineHeight);
+                line.Root.gameObject.SetActive(true);
             }
         }
 
-        private Line NewLine()
+        private Line NewLine(OverlayCanvas canvas, int slot)
         {
             SGModUIResources kit = SGModUIResources._;
             var host = new GameObject("Fire message", typeof(RectTransform), typeof(Image), typeof(Button));
@@ -149,6 +113,7 @@ namespace FireDepartment.UI
             var root = (RectTransform)host.transform;
             root.anchorMin = root.anchorMax = new Vector2(0.5f, 1f);
             root.pivot = new Vector2(0.5f, 1f);
+            root.anchoredPosition = new Vector2(0f, -(TopBarHeight + slot * (LineHeight + LineGap)));
 
             Image panel = kit.subPanel.GetComponent<Image>();
             Image back = host.GetComponent<Image>();
@@ -168,24 +133,13 @@ namespace FireDepartment.UI
 
         private void Click(Line line)
         {
-            CameraJump.To(line.Message.X, line.Message.Z);
-            Close(line);
-        }
-
-        private sealed class Message
-        {
-            internal Message(string text, ActiveFire fire)
-            {
-                Text = text;
-                X = fire.X;
-                Z = fire.Z;
-            }
-
-            internal string Text { get; }
-
-            internal float X { get; }
-
-            internal float Z { get; }
+            BoardLine bound = line.Bound;
+            if (bound == null) return;
+            CameraJump.To(bound.Fire.X, bound.Fire.Z);
+            board.Close(bound);
+            line.Bound = null;
+            line.Key = null;
+            line.Root.gameObject.SetActive(false);
         }
 
         private sealed class Line
@@ -200,9 +154,9 @@ namespace FireDepartment.UI
 
             internal TextMeshProUGUI Text { get; }
 
-            internal Message Message { get; set; }
+            internal BoardLine Bound { get; set; }
 
-            internal float Until { get; set; }
+            internal string Key { get; set; }
         }
     }
 }

@@ -14,8 +14,8 @@ The game has police, schools and hospitals, but no fire stations. This mod adds 
 - **Fires.** Homes, shops, offices and factories can burn, with flames, smoke and light on the walls in the evening. More buildings, more fires. Factories burn most often.
 - **The crew must arrive in time.** The distance, the traffic, the staff and budget of the station and the height of the building decide.
 - **A lost building burns down.** The lot stays empty for 6 months. Then the game builds there again.
-- **Fire safety map.** The flame button at the bottom of the screen. Each building is green (safe), yellow (uncertain) or red (lost), before a fire starts. The panel shows your stations, the fires of the last 12 months and the last fires with the reason of each loss. It hides by itself while you use a tool or a window of the game, and the colors stay.
-- **Clear messages.** Each fire has an icon above the building and a message that says if the crew will be in time, and why not. A click moves the camera there.
+- **Fire safety map.** The flame in the maps menu of the game, at the bottom left. Each building is green (safe), yellow (uncertain) or red (lost), before a fire starts. The panel shows your stations, the fires of the last 12 months and the last fires with the reason of each loss. It hides by itself while you use a tool or a window of the game, and the colors stay.
+- **Clear messages.** Each fire has an icon above the building and a message that says if the crew will be in time, and why not. The message stays until the fire ends. A click moves the camera there.
 - **Your difficulty.** Fires: Off, Low, Normal or High. You can also keep every building: a fire then only damages it.
 
 ## How to start

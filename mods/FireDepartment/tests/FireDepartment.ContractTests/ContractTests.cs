@@ -424,6 +424,21 @@ namespace FireDepartment.ContractTests
             });
         }
 
+        [Fact]
+        public void MapsMenu_ItsButtonsExist()
+        {
+            WithGame("Maps menu: the button of the fire safety map", c =>
+            {
+                c.Field("Overlays", "overlaySpriteGroup", "ButtonSpriteGroup", isStatic: false, isPublic: true);
+                c.Field("ButtonSpriteGroup", "buttons", "ButtonSpriteGroup+GroupButton[]", isStatic: false, isPublic: true);
+                c.Field("ButtonSpriteGroup+GroupButton", "buttonID", Str, isStatic: false, isPublic: true);
+                c.Field("ButtonSpriteGroup+GroupButton", "button", "UnityEngine.UI.Button", isStatic: false, isPublic: true);
+                c.Field("ButtonSpriteGroup+GroupButton", "activeSprite", "UnityEngine.Sprite", isStatic: false, isPublic: true);
+                c.Field("ButtonSpriteGroup+GroupButton", "inactiveSprite", "UnityEngine.Sprite", isStatic: false, isPublic: true);
+                c.Field("HoverIcon", "icon", "UnityEngine.UI.Graphic", isStatic: false, isPublic: true);
+            });
+        }
+
         // ---------- One overload per patched method (Harmony finds it by name) ----------
 
         [Theory]
