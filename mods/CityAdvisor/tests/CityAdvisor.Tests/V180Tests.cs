@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using CityAdvisor.src.Core.Advising;
+using CityAdvisor.src.Core.Domain;
 using CityAdvisor.src.Core.Fleet;
 using CityAdvisor.src.Core.Localization;
 using CityAdvisor.src.Core.Outcomes;
@@ -95,20 +96,21 @@ namespace CityAdvisor.Tests
         [Fact]
         public void ANewDestinationKeepsTheSameAgentIndexAndTwoModsNeverShareOne()
         {
-            int first = 0;
+            int fire = 5;
             OutsideFleet f = Fleet(
-                ("a", s => List(Truck(1, s, destination: 5))),
+                ("a", s => List(Truck(1, s, destination: fire))),
                 ("b", s => List(Truck(1, s, destination: 6))));
             var reads = f.Read(new[] { 3 }, FleetKind.Fire);
             Assert.Equal(2, reads.Count);
-            first = reads[0].AgentIndex;
+            int first = reads[0].AgentIndex;
             Assert.NotEqual(reads[0].AgentIndex, reads[1].AgentIndex);
             Assert.Equal(OutsideFleet.FirstIndex, Math.Min(reads[0].AgentIndex, reads[1].AgentIndex));
 
             // The same truck takes another fire: same number.
-            OutsideFleet g = Fleet(("a", s => List(Truck(1, s, destination: 9))));
-            Assert.Equal(first, g.Read(new[] { 3 }, FleetKind.Fire)[0].AgentIndex);
-            Assert.Equal(first, g.Read(new[] { 3 }, FleetKind.Fire)[0].AgentIndex);
+            fire = 9;
+            VehicleSnapshot again = f.Read(new[] { 3 }, FleetKind.Fire)[0];
+            Assert.Equal(first, again.AgentIndex);
+            Assert.Equal(9, again.Outside.Destination);
         }
 
         [Fact]
@@ -193,6 +195,63 @@ namespace CityAdvisor.Tests
             var f = new OutsideFleet(name => name == OutsideFleet.TotalSlot ? totals : null);
             Assert.Equal(4, f.TotalOf(3));
             Assert.True(f.HasTotals);
+        }
+
+        [Fact]
+        public void BigNumbersAreNotMixedUpAndANumberOutOfRangeSkipsOnlyItsTruck()
+        {
+            var tooBig = Truck(1, 3); tooBig["id"] = 2147483648d;
+            var asLong = Truck(1, 3); asLong["id"] = 2000000001L;
+            OutsideFleet f = Fleet(("m", s => List(tooBig, Truck(16777216, s), Truck(16777217, s), Truck(int.MaxValue, s), asLong)));
+            Assert.Equal(new[] { 16777216, 16777217, int.MaxValue, 2000000001 }, f.Read(new[] { 3 }, FleetKind.Fire).Select(v => v.Outside.Id));
+        }
+
+        [Fact]
+        public void MoreThan24TrucksAreAllRead()
+        {
+            OutsideFleet f = Fleet(("m", s => List(Enumerable.Range(1, 40).Select(i => Truck(i, s)).ToArray())));
+            Assert.Equal(40, f.Read(new[] { 3 }, FleetKind.Fire).Count);
+        }
+
+        [Fact]
+        public void TheDefaultSlotIsTheOneOfTheAppDomain()
+        {
+            var d = new Dictionary<string, Func<int, IList<IDictionary<string, object>>>> { ["m"] = s => List(Truck(1, s)) };
+            AppDomain.CurrentDomain.SetData(OutsideFleet.FleetSlot, d);
+            try
+            {
+                Assert.Single(new OutsideFleet().Read(new[] { 3 }, FleetKind.Fire));
+            }
+            finally
+            {
+                AppDomain.CurrentDomain.SetData(OutsideFleet.FleetSlot, null);
+            }
+        }
+
+        [Fact]
+        public void ATruckThatTakesAnotherFireOnTheWayBackIsStillFollowed()
+        {
+            string state = "returning";
+            int destination = 3;
+            OutsideFleet f = Fleet(("m", s => List(Truck(1, s, state, 10f, destination))));
+            var follow = new VehicleFollow();
+            follow.Click(f.Read(new[] { 3 }, FleetKind.Fire)[0]);
+            follow.ToggleFollow();
+            state = "driving";
+            destination = 9;
+            follow.Update(f.Read(new[] { 3 }, FleetKind.Fire));
+            Assert.True(follow.Following);
+            Assert.Equal(9, follow.Last.Outside.Destination);
+            Assert.False(follow.Last.Outside.Returning);
+        }
+
+        [Fact]
+        public void TheRowOfAStationNeverSaysFewerTrucksThanAreOut()
+        {
+            var texts = new FleetTexts(English());
+            Assert.Equal("Vehicles: 6 in total, 2 out", texts.OutsideRow(6, 2, true));
+            Assert.Equal("Vehicles: 2 in total, 2 out", texts.OutsideRow(0, 2, true));
+            Assert.Equal("Vehicles out: 2", texts.OutsideRow(0, 2, false));
         }
 
         // ---------- follow that ends at the station ----------
@@ -314,6 +373,29 @@ namespace CityAdvisor.Tests
         }
 
         [Fact]
+        public void ALotThatOnlyLosesValueDoesNotSayThereIsAFireOnIt()
+        {
+            TextFormatter text = English();
+            LotEvent e = Lots(("a", s => Lot("", 0, 3f, "No crew arrives in time."))).Of(1);
+            LotListView view = LotEventText.Into(null, e, text);
+            Assert.Equal(text.Get(TextKeys.LotEventLandValue, 3), view.Title);
+            Assert.Equal(new[] { "No crew arrives in time." }, view.Event);
+            Assert.NotEqual(text.Get(TextKeys.LotEventTitle), view.Title);
+            Assert.Null(LotEventText.Into(null, new LotEvent(LotEventKind.Other, 0, 0f, ""), text));
+        }
+
+        [Fact]
+        public void AHeldLotReplacesTheAdviceOf172AndKeepsTheList()
+        {
+            TextFormatter text = English();
+            var list = new LotListView { Title = "t", Lines = new List<LotListLine> { new() { Text = "a", Met = true } }, Advice = "old" };
+            LotListView view = LotEventText.Into(list, new LotEvent(LotEventKind.Held, 4, 0f, ""), text);
+            Assert.Equal("t", view.Title);
+            Assert.Single(view.Lines);
+            Assert.Equal(text.Get(TextKeys.LotEventHeldFix), view.Advice);
+        }
+
+        [Fact]
         public void AFailingModIsIgnoredAfterThreeFailuresUntilReset()
         {
             int calls = 0;
@@ -376,6 +458,57 @@ namespace CityAdvisor.Tests
             TransitAdviceResult back = Scan(0.95f, 100, slow.State);
             TransitAdviceResult again = Scan(0.5f, 200, back.State);
             Assert.False(LineCard(again));   // the 3 minutes start again at 200 s
+        }
+
+        [Theory]
+        [InlineData(105.0, false)]   // 95 s: a fire
+        [InlineData(189.0, false)]
+        [InlineData(190.0, true)]
+        public void TheHoldIsExactly180Seconds(double at, bool card)
+        {
+            TransitAdviceResult slow = Scan(0.5f, 10, Scan(0.9f, 0, TransitAdviceState.Empty).State);
+            Assert.Equal(card, LineCard(Scan(0.5f, at, slow.State)));
+        }
+
+        [Fact]
+        public void ALineAlreadySlowAtTheFirstReadShowsAtOnceAndABetterSpeedTakesItsCardAway()
+        {
+            TransitAdviceResult first = Scan(0.5f, 1000, TransitAdviceState.Empty);
+            Assert.True(LineCard(first));
+            Assert.False(LineCard(Scan(0.9f, 1010, first.State)));
+        }
+
+        [Fact]
+        public void APauseAddsNoTime()
+        {
+            TransitAdviceResult r = Scan(0.5f, 10, Scan(0.9f, 0, TransitAdviceState.Empty).State);
+            for (int i = 0; i < 50; i++)
+            {
+                r = Scan(0.5f, 10, r.State);
+            }
+            Assert.False(LineCard(r));
+        }
+
+        [Fact]
+        public void ALineThatMovesAroundTheLimitKeepsItsTime()
+        {
+            TransitAdviceResult r = Scan(0.9f, 0, TransitAdviceState.Empty);
+            r = Scan(0.78f, 10, r.State);
+            r = Scan(0.82f, 100, r.State);   // Above the limit, below the margin: no card now, the time goes on
+            Assert.False(LineCard(r));
+            r = Scan(0.78f, 200, r.State);
+            Assert.Equal(Severity.Info, r.Cards.Single(c => c.Id == "transit|Bus|5|slow").Severity);
+        }
+
+        [Fact]
+        public void ALineSlowForLongThatGetsVerySlowStaysAtInfoUntilTheNewLevelHolds()
+        {
+            TransitAdviceResult r = Scan(0.9f, 0, TransitAdviceState.Empty);
+            r = Scan(0.7f, 10, r.State);
+            r = Scan(0.5f, 200, r.State);
+            Assert.Equal(Severity.Info, r.Cards.Single(c => c.Id == "transit|Bus|5|slow").Severity);
+            r = Scan(0.5f, 380, r.State);
+            Assert.Equal(Severity.Warning, r.Cards.Single(c => c.Id == "transit|Bus|5|slow").Severity);
         }
 
         [Fact]

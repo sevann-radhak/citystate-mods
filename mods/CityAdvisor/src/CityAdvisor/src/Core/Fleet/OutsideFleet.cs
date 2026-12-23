@@ -1,7 +1,6 @@
 using CityAdvisor.src.Core.Transit;
 using System;
 using System.Collections.Generic;
-using System.Globalization;
 
 namespace CityAdvisor.src.Core.Fleet
 {
@@ -296,12 +295,23 @@ namespace CityAdvisor.src.Core.Fleet
         private static bool TryInt(object o, out int value)
         {
             value = 0;
-            if (!TryFloat(o, out float f) || f != Math.Floor(f) || f > int.MaxValue || f < int.MinValue)
+            // Never through a float: above 16,777,216 a float mixes up neighbour numbers.
+            double d;
+            switch (o)
+            {
+                case int i: value = i; return true;
+                case long l: d = l; break;
+                case float f: d = f; break;
+                case double db: d = db; break;
+                default: return false;
+            }
+
+            if (double.IsNaN(d) || d != Math.Floor(d) || d > int.MaxValue || d < int.MinValue)
             {
                 return false;
             }
 
-            value = Convert.ToInt32(f, CultureInfo.InvariantCulture);
+            value = (int)d;
             return true;
         }
     }

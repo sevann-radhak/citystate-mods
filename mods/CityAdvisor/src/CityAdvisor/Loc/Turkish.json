@@ -5378,7 +5378,7 @@
     },
     {
       "key": "cityadvisor.lotEvent.landValue",
-      "text": "Yangınlar nedeniyle kaybedilen arazi değeri: {0} puan."
+      "text": "Yangınlar veya zayıf itfaiye kapsaması nedeniyle kaybedilen arazi değeri: {0} puan."
     },
     {
       "key": "cityadvisor.whatsnew.v180.trucks.title",

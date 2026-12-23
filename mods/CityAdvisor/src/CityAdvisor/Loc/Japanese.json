@@ -5378,7 +5378,7 @@
     },
     {
       "key": "cityadvisor.lotEvent.landValue",
-      "text": "火災で失われた地価: {0}ポイント。"
+      "text": "火災または消防の不足で失われた地価: {0}ポイント。"
     },
     {
       "key": "cityadvisor.whatsnew.v180.trucks.title",

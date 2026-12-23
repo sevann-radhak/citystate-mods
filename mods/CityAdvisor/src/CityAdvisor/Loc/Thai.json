@@ -5378,7 +5378,7 @@
     },
     {
       "key": "cityadvisor.lotEvent.landValue",
-      "text": "มูลค่าที่ดินที่เสียไปเพราะไฟไหม้: {0} จุด"
+      "text": "มูลค่าที่ดินที่เสียไปเพราะไฟไหม้หรือการดับเพลิงไม่ทั่วถึง: {0} จุด"
     },
     {
       "key": "cityadvisor.whatsnew.v180.trucks.title",

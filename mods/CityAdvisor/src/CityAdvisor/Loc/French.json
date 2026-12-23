@@ -5378,7 +5378,7 @@
     },
     {
       "key": "cityadvisor.lotEvent.landValue",
-      "text": "Valeur du terrain perdue à cause des incendies : {0} points."
+      "text": "Valeur du terrain perdue à cause d’incendies ou d’une mauvaise couverture des pompiers : {0} points."
     },
     {
       "key": "cityadvisor.whatsnew.v180.trucks.title",

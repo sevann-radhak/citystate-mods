@@ -49,8 +49,8 @@ namespace CityAdvisor.src.Core.Transit
         public string LaneToolName { get; init; } = "Edit Lane Connections";
     }
 
-    /// <summary>The memory of one line between scans: a key of its shape and the scans since the key changed.</summary>
     /// <summary>
+    /// The memory of one line between scans: a key of its shape and the scans since the key changed.
     /// 1.8.0: SlowSince / VerySlowSince are the game times when the line became slow (below the info / warning speed);
     /// NaN when it is not slow. -infinity: slow before the first read after a load. SpeedRead: the speed was read once.
     /// </summary>

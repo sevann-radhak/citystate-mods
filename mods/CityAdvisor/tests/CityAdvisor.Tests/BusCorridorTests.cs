@@ -163,6 +163,24 @@ namespace CityAdvisor.Tests
         };
 
         [Fact]
+        public void TheCorridorWaitsUntilTheLineIsSlowForLong()
+        {
+            TransitLine slowLine = SlowLine(0.2f, new RouteEdge(3, 200.0, 25.0, 0.2, 0), new RouteEdge(1, 100.0, 50.0, 0.5, 0));
+            TransitLine fineLine = SlowLine(0.95f, new RouteEdge(3, 200.0, 5.0, 1.0, 0), new RouteEdge(1, 100.0, 25.0, 1.0, 0));
+            TransitAdviceResult At(double seconds, TransitLine line, TransitAdviceState state) => TransitAdvisor.Evaluate(new TransitAdviceInput
+            {
+                Roads = new[] { Street(3, 200f, 2), Street(1, 100f, 1) }, Lines = new[] { line }, CongestionPasses = 20,
+                GameSeconds = seconds, State = state,
+            });
+            bool Shown(TransitAdviceResult r) => r.Cards.Any(c => c.Id == TransitAdvisor.CorridorCardId);
+
+            TransitAdviceResult slow = At(10, slowLine, At(0, fineLine, null).State);
+            Assert.False(Shown(slow));
+            Assert.False(Shown(At(189, slowLine, slow.State)));
+            Assert.True(Shown(At(190, slowLine, slow.State)));
+        }
+
+        [Fact]
         public void ASlowLineGetsTheCorridorCardWithItsStreetMarked()
         {
             TransitLine line = SlowLine(0.2f, new RouteEdge(3, 200.0, 25.0, 0.2, 0), new RouteEdge(1, 100.0, 50.0, 0.5, 0));

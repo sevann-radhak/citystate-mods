@@ -5378,7 +5378,7 @@
     },
     {
       "key": "cityadvisor.lotEvent.landValue",
-      "text": "Durch Brände verlorener Bodenwert: {0} Punkte."
+      "text": "Durch Brände oder schlechten Brandschutz verlorener Bodenwert: {0} Punkte."
     },
     {
       "key": "cityadvisor.whatsnew.v180.trucks.title",

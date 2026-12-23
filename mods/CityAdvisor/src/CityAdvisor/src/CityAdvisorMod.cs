@@ -1137,6 +1137,7 @@ namespace CityAdvisor.src
             vehicles = new List<VehicleSnapshot>();
             lastOutside = -100f;
             outsideParkedSeen = false;
+            destinationKey = null;   // A lot number means another lot in the next city
             scanJob?.Abort();
             memory.Reset();
             redrawAfterApply = false;
@@ -2433,6 +2434,14 @@ namespace CityAdvisor.src
                     list.Add(FleetToggle(group, TextKeys.LayerFleetParked, () => f.showParked, on => f.showParked = on));
                 }
                 list.Add(FleetToggle(group, TextKeys.LayerFleetAllView, () => f.inAllView, on => f.inAllView = on));
+                if (kind == FleetKind.Fire)
+                {
+                    // Another mod's trucks do not wait for the position check of the game's vehicles.
+                    foreach (SettingsPanel.LayerToggle toggle in list.Where(x => x.Group == group))
+                    {
+                        toggle.Available = true;
+                    }
+                }
             }
             return list;
         }
@@ -2592,6 +2601,7 @@ namespace CityAdvisor.src
                 fleetSummary = FleetSummary.Empty;
                 if (outsideVehicles.Count == 0)
                 {
+                    vehicles = new List<VehicleSnapshot>();
                     vehicleMarkers.Clear();   // 1.8.0: with other mods' trucks on the map, the next read draws them
                 }
                 return;
@@ -2625,6 +2635,7 @@ namespace CityAdvisor.src
             catch (Exception e)
             {
                 OnFleetReadError(e);
+                return;   // As before 1.8.0: one failed read does not end a follow
             }
             ShowVehicles(cam);
         }
@@ -2694,32 +2705,28 @@ namespace CityAdvisor.src
             }
 
             lastOutside = Time.unscaledTime;
-            IReadOnlyCollection<FleetKind> shown = ShownFleets();
-            if (!shown.Contains(FleetKind.Fire))
-            {
-                outsideVehicles = new List<VehicleSnapshot>();
-                ShowVehicles(cam);
-                return;
-            }
-
+            // The stations of the map only with their fleet shown. The selected station and the followed truck are always read:
+            // without them the panel would say "0 out" and the follow would end when the filter changes.
+            bool shown = ShownFleets().Contains(FleetKind.Fire);
             ViewFilter view = MarkersView();
             fleetLots.Clear();
             IReadOnlyList<BuildingReport> buildings = report.Buildings;
             for (int i = 0; i < buildings.Count; i++)
             {
                 BuildingReport b = buildings[i];
-                if (b.Snapshot.IsBuilt && ServiceKinds.IsFire(b.Snapshot) && (view.Categories.Count == 0 || view.PassesBuilding(b)))
+                if (b.Snapshot.IsBuilt && ServiceKinds.IsFire(b.Snapshot)
+                    && (b.Snapshot.LotIndex == selectedLot || (shown && (view.Categories.Count == 0 || view.PassesBuilding(b)))))
                 {
                     _ = fleetLots.Add(b.Snapshot.LotIndex);
                 }
             }
-            if (selectedLot >= 0)
-            {
-                _ = fleetLots.Add(selectedLot);
-            }
             if (follow.HasVehicle && follow.Last.IsOutside)
             {
                 _ = fleetLots.Add(follow.OwnerLot);
+            }
+            if (fleetLots.Count == 0 && outsideVehicles.Count == 0)
+            {
+                return;   // Nothing to read and nothing to take off the map
             }
 
             try
@@ -2737,7 +2744,6 @@ namespace CityAdvisor.src
 
         private void OnFleetReadError(Exception e)
         {
-            gameVehicles = new List<VehicleSnapshot>();
             vehicleMarkers.Clear();
             if (vehicleLog.Allow("vehicles", Time.unscaledTime, out int skipped))
             {
@@ -2976,11 +2982,6 @@ namespace CityAdvisor.src
             layers.ClearRoute();
         }
 
-        /// <summary>
-        /// "Go to destination": the camera goes to the end of the vehicle's route, and the ring "Destination" (the same
-        /// double ring as "Affected home") marks the building there (SPEC v8.8, 2). Without a building found, the ring is
-        /// on the end of the route. A follow stops first.
-        /// </summary>
         /// <summary>1.8.0: where a vehicle drives now: the game's route end, or another mod's destination lot. Null off the road.</summary>
         private static MapPoint? EndOf(VehicleSnapshot v)
         {
@@ -3003,6 +3004,11 @@ namespace CityAdvisor.src
             return v.IsOutside ? -1000 - v.Outside.Destination : v.PathIndex;
         }
 
+        /// <summary>
+        /// "Go to destination": the camera goes to the end of the vehicle's route, and the ring "Destination" (the same
+        /// double ring as "Affected home") marks the building there (SPEC v8.8, 2). Without a building found, the ring is
+        /// on the end of the route. A follow stops first.
+        /// </summary>
         private void GoToDestination()
         {
             if (!follow.HasVehicle)

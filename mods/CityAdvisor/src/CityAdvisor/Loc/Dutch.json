@@ -5378,7 +5378,7 @@
     },
     {
       "key": "cityadvisor.lotEvent.landValue",
-      "text": "Grondwaarde verloren door branden: {0} punten."
+      "text": "Grondwaarde verloren door branden of slechte brandweerdekking: {0} punten."
     },
     {
       "key": "cityadvisor.whatsnew.v180.trucks.title",

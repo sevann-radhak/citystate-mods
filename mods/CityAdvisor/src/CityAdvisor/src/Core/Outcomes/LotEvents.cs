@@ -12,7 +12,7 @@ namespace CityAdvisor.src.Core.Outcomes
 
     /// <summary>
     /// One lot's event. Months: how long until it ends (repair, or free land). LandValue: points of land value the
-    /// lot lost (0 to 100). Text: the mod's own sentence, used only for <see cref="LotEventKind.Other"/>.
+    /// lot lost (0 to 100). Text: the mod's own sentence, used only for <see cref="LotEventKind.Other"/> and for a lot that only loses value.
     /// </summary>
     public sealed record LotEvent(LotEventKind Kind, int Months, float LandValue, string Text);
 
@@ -81,10 +81,16 @@ namespace CityAdvisor.src.Core.Outcomes
                     continue;
                 }
 
-                landValue += Math.Max(0f, Math.Min(100f, FloatOf(d, "landValue")));
+                float lost = Math.Max(0f, Math.Min(100f, FloatOf(d, "landValue")));
+                landValue += lost;
                 LotEventKind kind = KindOf(StringOf(d, "state"));
                 if (kind == LotEventKind.None)
                 {
+                    // Only a loss of value: the mod's sentence says why (a fire nearby, no fire cover...).
+                    if (best == LotEventKind.None && lost > 0f && string.IsNullOrEmpty(bestText))
+                    {
+                        bestText = StringOf(d, "text");
+                    }
                     continue;
                 }
 
@@ -265,6 +271,10 @@ namespace CityAdvisor.src.Core.Outcomes
             {
                 lines.Add(text.Get(TextKeys.LotEventLandValue, Rounding.Whole(e.LandValue)));
             }
+            if (e.Kind == LotEventKind.None && !string.IsNullOrEmpty(e.Text))
+            {
+                lines.Add(e.Text);
+            }
 
             return lines;
         }
@@ -281,13 +291,25 @@ namespace CityAdvisor.src.Core.Outcomes
             }
 
             IReadOnlyList<string> lines = Lines(e, text);
+            if (lines.Count == 0)
+            {
+                return list;
+            }
             if (list == null)
             {
+                // "Fire on this lot" only when it is so: a lot that only loses value (or has an unknown state) has its first line as title.
+                bool fire = e.Kind is LotEventKind.Burning or LotEventKind.Damaged or LotEventKind.Held;
                 list = new LotListView
                 {
-                    Title = text.Get(TextKeys.LotEventTitle),
+                    Title = fire ? text.Get(TextKeys.LotEventTitle) : lines[0],
                     Lines = new List<LotListLine>(),
                 };
+                if (!fire)
+                {
+                    List<string> rest = new(lines);
+                    rest.RemoveAt(0);
+                    lines = rest;
+                }
             }
 
             list.Event = lines.Count == 0 ? null : lines;

@@ -5374,7 +5374,7 @@
     },
     {
       "key": "cityadvisor.lotEvent.landValue",
-      "text": "Valor del suelo perdido por incendios: {0} puntos."
+      "text": "Valor del suelo perdido por incendios o mala cobertura de bomberos: {0} puntos."
     },
     {
       "key": "cityadvisor.whatsnew.v180.trucks.title",

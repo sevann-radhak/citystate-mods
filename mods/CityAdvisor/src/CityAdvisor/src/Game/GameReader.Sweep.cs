@@ -184,13 +184,13 @@ namespace CityAdvisor.src.Game
             }
         }
 
+        /// <summary>1.8.0: true for a lot another mod keeps empty after a fire. Null: nothing asked (no mod publishes it).</summary>
+        public System.Func<int, bool> HeldLots { get; set; }
+
         /// <summary>
         /// Starts a sweep over the lots: captures the array (the sweep walks this one, also if the game replaces it), clears the
         /// counters and reads the alert list of the game once. <paramref name="reuse"/> gives back its scratch memory.
         /// </summary>
-        /// <summary>1.8.0: true for a lot another mod keeps empty after a fire. Null: nothing asked (no mod publishes it).</summary>
-        public System.Func<int, bool> HeldLots { get; set; }
-
         public LotSweep BeginSweep(SweepParts parts, LotSweep reuse = null)
         {
             LotSweep s = reuse ?? new LotSweep();

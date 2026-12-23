@@ -5378,7 +5378,7 @@
     },
     {
       "key": "cityadvisor.lotEvent.landValue",
-      "text": "Потеря стоимости земли из-за пожаров: {0} п."
+      "text": "Потеря стоимости земли из-за пожаров или слабого пожарного покрытия: {0} п."
     },
     {
       "key": "cityadvisor.whatsnew.v180.trucks.title",

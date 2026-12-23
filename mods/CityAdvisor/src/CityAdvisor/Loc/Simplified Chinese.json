@@ -5378,7 +5378,7 @@
     },
     {
       "key": "cityadvisor.lotEvent.landValue",
-      "text": "因火灾损失的地价：{0} 点。"
+      "text": "因火灾或消防覆盖不足损失的地价：{0} 点。"
     },
     {
       "key": "cityadvisor.whatsnew.v180.trucks.title",

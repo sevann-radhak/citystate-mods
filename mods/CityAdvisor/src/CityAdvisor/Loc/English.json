@@ -5374,7 +5374,7 @@
     },
     {
       "key": "cityadvisor.lotEvent.landValue",
-      "text": "Land value lost because of fires: {0} points."
+      "text": "Land value lost to fires or poor fire cover: {0} points."
     },
     {
       "key": "cityadvisor.whatsnew.v180.trucks.title",

@@ -5378,7 +5378,7 @@
     },
     {
       "key": "cityadvisor.lotEvent.landValue",
-      "text": "Wartość gruntu utracona przez pożary: {0} pkt."
+      "text": "Wartość gruntu utracona przez pożary lub słaby zasięg straży: {0} pkt."
     },
     {
       "key": "cityadvisor.whatsnew.v180.trucks.title",

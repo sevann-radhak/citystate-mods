@@ -5378,7 +5378,7 @@
     },
     {
       "key": "cityadvisor.lotEvent.landValue",
-      "text": "화재로 잃은 토지 가치: {0}포인트."
+      "text": "화재 또는 부족한 소방 범위로 잃은 토지 가치: {0}포인트."
     },
     {
       "key": "cityadvisor.whatsnew.v180.trucks.title",
