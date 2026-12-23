@@ -197,16 +197,16 @@
       "text": "Wat is er nieuw"
     },
     {
-      "key": "fd_new_121",
-      "text": "Opgelost: de brandweerwagens waren onzichtbaar in de Steam-versie. Nu zie je ze op de wegen, met zwaailicht en sirene. Sorry!"
+      "key": "fd_new_130",
+      "text": "Nieuw: de brand die je ziet! Brandweerwagens spuiten water. Komen ze laat, dan is het gebouw gered maar beschadigd, en de reparatie duurt maanden. Een wagen op weg naar huis kan een nieuwe brand dichtbij overnemen."
     },
     {
-      "key": "fd_new_120",
-      "text": "Nieuw: noodhulp! Auto's maken plaats voor je brandweerwagens. Branden kunnen klein, groot of extreem zijn, en grote branden hebben meer wagens nodig. Als niemand op tijd komt, kan een brand zich verspreiden. De nieuwe moeilijkheidsgraad Dynamisch past zich aan je stad aan. Alles staat in de opties van deze mod."
+      "key": "fd_new_130_older",
+      "text": "Nieuw: auto's maken plaats voor je brandweerwagens, en de wagens spuiten water. Grote branden hebben meer wagens nodig en kunnen zich verspreiden. Komen ze laat, dan blijft het gebouw beschadigd. Moeilijkheid Dynamisch past zich aan je stad aan: zie de opties."
     },
     {
-      "key": "fd_new_120_first",
-      "text": "Nieuw: brandweerwagens! Ze rijden met zwaailicht en sirene naar de brand, en auto's maken plaats. Grote branden hebben meer wagens nodig. Als niemand op tijd komt, kan een brand zich verspreiden. De nieuwe moeilijkheidsgraad Dynamisch past zich aan je stad aan. Alles staat in de opties van deze mod."
+      "key": "fd_new_130_first",
+      "text": "Nieuw: brandweerwagens! Ze rijden naar de brand, auto's maken plaats en ze spuiten water. Grote branden hebben meer wagens nodig en kunnen zich verspreiden. Komen ze laat, dan blijft het gebouw beschadigd. Moeilijkheid Dynamisch past zich aan je stad aan: zie de opties."
     },
     {
       "key": "fd_guide_2",
@@ -246,7 +246,7 @@
     },
     {
       "key": "fd_opt_value",
-      "text": "Branden verlagen de grondwaarde"
+      "text": "Branden en ontbrekende dekking verlagen de grondwaarde"
     },
     {
       "key": "fd_opt_give_way",

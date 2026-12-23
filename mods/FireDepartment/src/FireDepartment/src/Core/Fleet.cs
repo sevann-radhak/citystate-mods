@@ -57,6 +57,31 @@ namespace FireDepartment.Core
             _busy.Add(new BusyUnit(station, ladder, until));
         }
 
+        /// <summary>
+        /// Keeps <paramref name="count"/> units of a station that are busy now out until a later time: the ones that are home soonest.
+        /// Missing units are sent.
+        /// </summary>
+        public void Extend(int station, bool ladder, int count, double until, double now)
+        {
+            if (count <= 0) return;
+
+            var busy = new List<int>();
+            for (int i = 0; i < _busy.Count; i++)
+            {
+                BusyUnit unit = _busy[i];
+                if (unit.Station == station && unit.Ladder == ladder && unit.Until > now) busy.Add(i);
+            }
+            busy.Sort((a, b) => _busy[a].Until.CompareTo(_busy[b].Until));
+
+            int extended = Math.Min(count, busy.Count);
+            for (int j = 0; j < extended; j++)
+            {
+                int i = busy[j];
+                _busy[i] = new BusyUnit(station, ladder, Math.Max(_busy[i].Until, until));
+            }
+            for (int k = extended; k < count; k++) Send(station, ladder, until);
+        }
+
         /// <summary>Units of a station that can go now: total minus busy, never below 0.</summary>
         public int Free(int station, bool ladder, double quality, double now)
         {

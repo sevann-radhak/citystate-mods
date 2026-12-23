@@ -197,16 +197,16 @@
       "text": "Co nowego"
     },
     {
-      "key": "fd_new_121",
-      "text": "Naprawiono: wozy strażackie były niewidoczne w wersji ze Steam. Teraz widać je na drogach, ze światłami i syreną. Przepraszamy!"
+      "key": "fd_new_130",
+      "text": "Nowość: pożar, który widać! Wozy strażackie leją wodę. Gdy przyjadą późno, budynek ocaleje, ale będzie uszkodzony, a naprawa potrwa miesiące. Wóz wracający do remizy może zająć się nowym pożarem w pobliżu."
     },
     {
-      "key": "fd_new_120",
-      "text": "Nowość: akcje ratunkowe! Samochody ustępują pierwszeństwa Twoim wozom strażackim. Pożary mogą być małe, duże lub ekstremalne, a duże potrzebują więcej wozów. Jeśli nikt nie przyjedzie na czas, pożar może się rozprzestrzenić. Nowy poziom trudności: Dynamiczna dostosowuje się do Twojego miasta. Wszystko znajdziesz w opcjach tego moda."
+      "key": "fd_new_130_older",
+      "text": "Nowość: samochody ustępują miejsca Twoim wozom, a wozy leją wodę. Duże pożary potrzebują więcej wozów i mogą się rozprzestrzenić. Gdy wóz przyjedzie późno, budynek będzie uszkodzony. Trudność Dynamiczna dostosowuje się do miasta: zobacz opcje moda."
     },
     {
-      "key": "fd_new_120_first",
-      "text": "Nowość: wozy strażackie! Jadą do pożaru ze światłami i syreną, a samochody ustępują drogi. Duże pożary potrzebują więcej wozów. Jeśli nikt nie przyjedzie na czas, pożar może się rozprzestrzenić. Nowy poziom trudności: Dynamiczna dostosowuje się do Twojego miasta. Wszystko znajdziesz w opcjach tego moda."
+      "key": "fd_new_130_first",
+      "text": "Nowość: wozy strażackie! Jadą do pożaru, samochody ustępują miejsca, a wozy leją wodę. Duże pożary potrzebują więcej wozów i mogą się rozprzestrzenić. Gdy wóz przyjedzie późno, budynek będzie uszkodzony. Trudność Dynamiczna dostosowuje się do miasta: zobacz opcje."
     },
     {
       "key": "fd_guide_2",
@@ -246,7 +246,7 @@
     },
     {
       "key": "fd_opt_value",
-      "text": "Pożary obniżają wartość gruntu"
+      "text": "Pożary i brak ochrony obniżają wartość gruntu"
     },
     {
       "key": "fd_opt_give_way",

@@ -19,6 +19,9 @@ namespace FireDepartment.Game
         /// <summary>True when each save and each load pass through <see cref="StationSaves"/>. Without it there are no fire stations.</summary>
         internal static bool SavesProtected { get; private set; }
 
+        // Weathering of a building with full damage. The dirtiest building of the game has about 1.
+        internal static float DamageWeathering = 2.5f;
+
         /// <summary>True when the game takes our own value for the fire safety map. Without it there is no map.</summary>
         internal static bool MapReady { get; private set; }
 
@@ -37,6 +40,7 @@ namespace FireDepartment.Game
                 new[] { typeof(Vector2Int), typeof(Vector2Int), typeof(float), typeof(float), typeof(float), typeof(int), typeof(bool).MakeByRefType() }, postfix: nameof(AfterIsLaneClear));
             Add(harmony, typeof(Economy), nameof(Economy.DevelopLot), prefix: nameof(BeforeDevelopLot));
             Add(harmony, typeof(VPIGBuildingRecordBuilder), nameof(VPIGBuildingRecordBuilder.ResolveColor), new[] { typeof(LotUnit) }, postfix: nameof(AfterResolveColor));
+            Add(harmony, typeof(VPIGBuildingRecordBuilder), nameof(VPIGBuildingRecordBuilder.ResolveWeathering), new[] { typeof(LotUnit) }, postfix: nameof(AfterResolveWeathering));
         }
 
         private static bool Add(Harmony harmony, Type type, string name, Type[] parameters = null, string prefix = null, string postfix = null)
@@ -154,6 +158,12 @@ namespace FireDepartment.Game
             {
                 ModLog.Error("Dark walls", ex);
             }
+        }
+
+        // The dirt, the soot marks and the cracks of the game for old buildings: a damaged building has them too.
+        private static void AfterResolveWeathering(LotUnit __0, ref float __result)
+        {
+            if (FireRunner.Current != null) __result += DamageWeathering * FireRunner.Current.DamageOf(__0);
         }
 
         // A method of its own: the error of a missing game field is then an error in the call, which the caller catches.

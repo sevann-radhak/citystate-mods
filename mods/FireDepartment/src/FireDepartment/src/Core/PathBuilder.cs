@@ -58,9 +58,10 @@ namespace FireDepartment.Core
         /// Path through the curves, moved to the side. <paramref name="sides"/> has one value for each curve: metres to the right, NaN between
         /// the curves before and after it. Null: not moved. <paramref name="starts"/> is the distance on the path where each curve starts,
         /// <paramref name="shifts"/> the metres that each point of the path went to the right. <paramref name="row"/>: see <see cref="Corridor.Profile"/>.
+        /// <paramref name="from"/>: the path starts at this place, beside its first lane, and goes to its own way over some metres.
         /// </summary>
         public static RoadPath Build(IReadOnlyList<Curve> curves, IReadOnlyList<double> sides, out double[] speeds, out double[] starts,
-            out double[] shifts, double row = 0.0)
+            out double[] shifts, double row = 0.0, RoadPoint? from = null)
         {
             if (curves == null) throw new ArgumentNullException(nameof(curves));
 
@@ -113,6 +114,8 @@ namespace FireDepartment.Core
             }
             shifts = sides != null ? MoveAside(ref result, ref resultCurve, sides, row) : new double[result.Count];
 
+            if (from.HasValue) StartFrom(result, from.Value);
+
             speeds = new double[result.Count];
             for (int i = 0; i < speeds.Length; i++) speeds[i] = curves[resultCurve[i]].Speed;
 
@@ -126,6 +129,20 @@ namespace FireDepartment.Core
                 starts[n] = n == 0 ? 0.0 : path.DistanceOf(point);
             }
             return path;
+        }
+
+        // Moves the start of the path to a place. The other points follow less and less, over the metres of a lane change.
+        private static void StartFrom(List<RoadPoint> points, RoadPoint from)
+        {
+            RoadPoint shift = from - points[0];
+            RoadPoint before = points[0];
+            double distance = 0.0;
+            for (int i = 0; i < points.Count && distance < RampMetres; i++)
+            {
+                distance += before.DistanceTo(points[i]);
+                before = points[i];
+                points[i] = points[i] + shift * (1.0 - Smooth(Math.Min(1.0, distance / RampMetres)));
+            }
         }
 
         // Each point goes to its side of the path. A point that comes too near to the one before it is left out.

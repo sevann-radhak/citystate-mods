@@ -57,6 +57,12 @@ namespace FireDepartment.Core
         // Shortest drive to the fire.
         private const double MinArrivalSeconds = 1.0;
 
+        // Road mode: least space between two vehicles is half of both lengths plus this, used only when the way is too short for the row.
+        private const double EmergencySpace = 0.5;
+
+        // Road mode: a drive shorter than this metres is no drive: the vehicle stands.
+        private const double MinRoadMetres = 0.5;
+
         private sealed class Slot
         {
             public VehicleType Type;
@@ -76,6 +82,9 @@ namespace FireDepartment.Core
             public VehiclePhase Phase;
             public RoadPath Path;
             public double Distance;
+            public double RoadStart;                // road mode: metres on the way there where the vehicle is at the start
+            public double RoadStop;                 // road mode: metres on the way there where the vehicle stops
+            public double RoadRow;                  // road mode: metres to the stop of the vehicle before
 
             public void Show(VehiclePhase phase, RoadPath path, double distance)
             {
@@ -101,6 +110,8 @@ namespace FireDepartment.Core
         private bool homeFailed;
 
         private double rowStart;
+        private bool onRoad;                                     // the vehicles are on the road already: see StartOnRoad
+        private double roadArrived = double.NaN;                 // clock when all vehicles stopped on site in road mode; NaN before
 
         /// <summary>
         /// Trip for vehicles at the clock <paramref name="elapsed"/>, arriving at <paramref name="arrival"/>. The first vehicle stops
@@ -161,6 +172,7 @@ namespace FireDepartment.Core
         public double StopOf(int index)
         {
             if (there == null) return 0.0;
+            if (onRoad) return slots[index].RoadStop;
             double stop = there.Length - rowStart;
             for (int k = 1; k <= index; k++) stop -= slots[k].Gap + slots[k].Extra;
             return stop;
@@ -171,6 +183,7 @@ namespace FireDepartment.Core
         {
             get
             {
+                if (onRoad && there != null && slots.Length > 0) return there.Length - slots[slots.Length - 1].RoadStop;
                 double length = rowStart;
                 foreach (Slot slot in slots) length += slot.Gap + slot.Extra;
                 return length;
@@ -178,7 +191,14 @@ namespace FireDepartment.Core
         }
 
         /// <summary>Seconds until a vehicle leaves its station; infinity without a route.</summary>
-        public double SecondsToLeave(int index) => thereSet ? ready + Delay(index) - clock : double.PositiveInfinity;
+        public double SecondsToLeave(int index)
+        {
+            if (!thereSet) return double.PositiveInfinity;
+
+            // Road mode: the vehicles are on the road already, none waits to leave.
+            if (onRoad) return 0.0 - clock;
+            return ready + Delay(index) - clock;
+        }
 
         /// <summary>Delay of vehicle <paramref name="index"/> in seconds.</summary>
         public static double Delay(int index) => index * DelaySeconds;
@@ -227,6 +247,12 @@ namespace FireDepartment.Core
                 return;
             }
 
+            if (onRoad)
+            {
+                SetWayThereOnRoad(path);
+                return;
+            }
+
             if (rowStart > 0.0 && path.Length <= rowStart + 1.0)
             {
                 SetWayThere(null); // no road left behind the first crew
@@ -270,6 +296,120 @@ namespace FireDepartment.Core
             Update(0.0);
         }
 
+        /// <summary>
+        /// The vehicles are on the road already: <paramref name="places"/> are the metres on the way there where the middle of each vehicle is
+        /// now, the first vehicle the furthest. Call it before <see cref="SetWayThere"/>. Then there is no ready time, no delay between the
+        /// vehicles on the way there and no waiting once the way is set.
+        /// </summary>
+        public void StartOnRoad(IReadOnlyList<double> places)
+        {
+            if (places == null) throw new ArgumentNullException(nameof(places));
+            if (places.Count != slots.Length) throw new ArgumentException("One place for each vehicle.", nameof(places));
+            if (thereSet || there != null) throw new InvalidOperationException("Call StartOnRoad before SetWayThere.");
+
+            double before = double.PositiveInfinity;
+            for (int k = 0; k < slots.Length; k++)
+            {
+                // No vehicle is ahead of the one before it.
+                double place = Math.Min(Clean(places[k]), before);
+                slots[k].RoadStart = place;
+                slots[k].PlaceThere = place;
+                before = place;
+            }
+            onRoad = true;
+        }
+
+        /// <summary>The vehicle leaves this trip now without a way home: it is given to another trip.</summary>
+        public void Release(int index)
+        {
+            slots[index].Removed = true;
+            Update(0.0);
+        }
+
+        // Road mode: the way there from the places of the vehicles. Vehicle 0 drives in the exact arrival time; the others stop in the row.
+        private void SetWayThereOnRoad(RoadPath path)
+        {
+            there = path;
+            thereSet = true;
+            if (slots.Length == 0) return;
+
+            // Vehicle 0 stops rowStart metres before the end. A way that is too short: it stops where it is.
+            double from = slots[0].RoadStart;
+            double stopFront = Math.Max(path.Length - rowStart, from);
+            double length = stopFront - from;
+            thereTimes = length >= MinRoadMetres ? DriveTimes.Exact(Until(RoadPath.Cut(path, from), length), arrival) : null;
+            slots[0].RoadStop = stopFront;
+
+            double stopPrev = stopFront;
+            for (int k = 1; k < slots.Length; k++)
+            {
+                Slot slot = slots[k];
+                Slot prev = slots[k - 1];
+                double stop = stopPrev - (slot.Gap + slot.Extra);
+                if (stop < slot.RoadStart)
+                {
+                    // Too short for the row: the vehicle stands where it is. When even the least space does not fit there,
+                    // it keeps the distance it started with.
+                    stop = slot.RoadStart;
+                    double least = (prev.Type.Length + slot.Type.Length) / 2.0 + EmergencySpace;
+                    if (stopPrev - stop < least) stop = stopPrev - (prev.RoadStart - slot.RoadStart);
+                }
+                slot.RoadStop = stop;
+                slot.RoadRow = stopPrev - stop;
+                stopPrev = stop;
+            }
+            Update(0.0);
+        }
+
+        // Road mode: where vehicle 0 is now, in metres on the way there.
+        private double FrontPlace()
+        {
+            Slot front = slots[0];
+            if (clock >= arrival) return front.RoadStop;
+
+            // A drive too short for a timed path goes on at a steady speed.
+            if (thereTimes == null) return front.RoadStart + (front.RoadStop - front.RoadStart) * (clock / arrival);
+
+            // The drive of the part starts at the place of the vehicle; the start offset of the drive is taken away again.
+            double place = front.RoadStart + thereTimes.PlaceAt(clock) - thereTimes.StartDistance;
+            return Math.Clamp(place, front.RoadStart, front.RoadStop);
+        }
+
+        // Road mode: the place of every vehicle, also the removed ones, so that the others keep their gaps. Vehicle k keeps a gap to the
+        // one before that goes from its start gap to its row gap, in proportion to the way vehicle 0 has driven. No vehicle drives back.
+        private void PlaceAlongRoad()
+        {
+            if (double.IsNaN(roadArrived) && clock >= arrival) roadArrived = clock;
+            bool done = !double.IsNaN(roadArrived);
+
+            double front = FrontPlace();
+            double length = slots[0].RoadStop - slots[0].RoadStart;
+            double progress = length > 0.0 ? Math.Clamp((front - slots[0].RoadStart) / length, 0.0, 1.0) : 1.0;
+
+            for (int k = 0; k < slots.Length; k++)
+            {
+                Slot slot = slots[k];
+                double target;
+                if (done) target = slot.RoadStop;
+                else if (k == 0) target = front;
+                else
+                {
+                    Slot prev = slots[k - 1];
+                    double startGap = prev.RoadStart - slot.RoadStart;
+                    double gap = startGap + (slot.RoadRow - startGap) * progress;
+                    target = Math.Min(prev.PlaceThere - gap, slot.RoadStop);
+                }
+                slot.PlaceThere = Math.Max(slot.PlaceThere, target);
+            }
+        }
+
+        // Road mode: a vehicle that has arrived stays on site; before that it drives.
+        private void ShowOnRoad(Slot slot)
+        {
+            if (double.IsNaN(slot.ArrivedAt) && !double.IsNaN(roadArrived)) slot.ArrivedAt = roadArrived;
+            slot.Show(double.IsNaN(slot.ArrivedAt) ? VehiclePhase.Driving : VehiclePhase.OnSite, there, slot.PlaceThere);
+        }
+
         // The path up to a distance.
         private static RoadPath Until(RoadPath path, double distance)
         {
@@ -287,6 +427,8 @@ namespace FireDepartment.Core
         // Phases of all vehicles at the current clock, in row order. step: seconds of the Advance that caused this update.
         private void Update(double step)
         {
+            if (onRoad && thereSet && slots.Length > 0) PlaceAlongRoad();
+
             for (int k = 0; k < slots.Length; k++)
             {
                 Slot slot = slots[k];
@@ -303,7 +445,8 @@ namespace FireDepartment.Core
                     continue;
                 }
 
-                if (double.IsNaN(slot.ArrivedAt)) PlaceOnWayThere(k, slot, prev);
+                if (onRoad) ShowOnRoad(slot);
+                else if (double.IsNaN(slot.ArrivedAt)) PlaceOnWayThere(k, slot, prev);
                 else slot.Show(VehiclePhase.OnSite, there, slot.PlaceThere);
 
                 if (!double.IsNaN(slot.ArrivedAt) && double.IsNaN(slot.LeaveAt)) PlanLeave(slot, prev);

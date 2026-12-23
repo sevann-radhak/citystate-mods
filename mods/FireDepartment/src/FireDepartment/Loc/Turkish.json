@@ -197,16 +197,16 @@
       "text": "Yenilikler"
     },
     {
-      "key": "fd_new_121",
-      "text": "Düzeltildi: itfaiye araçları Steam sürümünde görünmüyordu. Artık yollarda ışık ve sirenle görünüyorlar. Özür dileriz!"
+      "key": "fd_new_130",
+      "text": "Yeni: görülen yangın! İtfaiye araçları su sıkar. Geç gelirlerse bina kurtulur ama hasarlı kalır ve onarım aylar sürer. İstasyona dönen bir araç yakındaki yeni bir yangına gidebilir."
     },
     {
-      "key": "fd_new_120",
-      "text": "Yeni: acil müdahale! Arabalar itfaiye araçlarınıza yol verir. Yangınlar küçük, büyük veya çok büyük olabilir; büyük olanlar daha fazla araç ister. Zamanında kimse gelmezse yangın yayılabilir. Yeni zorluk Dinamik şehrinize uyum sağlar. Hepsi bu modun seçeneklerinde."
+      "key": "fd_new_130_older",
+      "text": "Yeni: arabalar itfaiye araçlarınıza yol verir ve araçlar su sıkar. Büyük yangınlar daha fazla araç ister ve yayılabilir. Geç gelirlerse bina hasarlı kalır. Dinamik zorluk şehrinize uyum sağlar: modun seçeneklerine bakın."
     },
     {
-      "key": "fd_new_120_first",
-      "text": "Yeni: itfaiye araçları! Işıkları ve sirenleriyle yangına giderler, arabalar yol verir. Büyük yangınlar daha fazla araç ister. Zamanında kimse gelmezse yangın yayılabilir. Yeni zorluk Dinamik şehrinize uyum sağlar. Hepsi bu modun seçeneklerinde."
+      "key": "fd_new_130_first",
+      "text": "Yeni: itfaiye araçları! Yangına giderler, arabalar yol verir ve su sıkarlar. Büyük yangınlar daha fazla araç ister ve yayılabilir. Geç gelirlerse bina hasarlı kalır. Dinamik zorluk şehrinize uyum sağlar: modun seçeneklerine bakın."
     },
     {
       "key": "fd_guide_2",
@@ -246,7 +246,7 @@
     },
     {
       "key": "fd_opt_value",
-      "text": "Yangınlar arazi değerini düşürür"
+      "text": "Yangınlar ve eksik koruma arazi değerini düşürür"
     },
     {
       "key": "fd_opt_give_way",

@@ -136,6 +136,19 @@ namespace FireDepartment.Core
             return Phase;
         }
 
+        /// <summary>Damage of the building, 0 to 1. A small fire does none. It stops growing when the crew arrives.</summary>
+        public double Damage
+        {
+            get
+            {
+                if (Level == FireLevel.Small) return 0.0;
+
+                // Saved fire: the free burning ends at arrival. Otherwise it burns until the limit.
+                double burned = WillBeSaved ? Math.Min(Elapsed, Arrival) : Math.Min(Elapsed, Limit);
+                return global::FireDepartment.Core.Damage.Of(burned, Limit);
+            }
+        }
+
         /// <summary>Smoke, 0 to 1. Saved: 0. Lost: 1.</summary>
         public double Intensity
         {

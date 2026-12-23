@@ -197,16 +197,16 @@
       "text": "Nouveautés"
     },
     {
-      "key": "fd_new_121",
-      "text": "Corrigé : les camions de pompiers étaient invisibles dans la version Steam. Ils roulent maintenant sur les routes, avec gyrophares et sirène. Désolé !"
+      "key": "fd_new_130",
+      "text": "Nouveau : l'incendie se voit ! Les camions projettent de l'eau. S'ils arrivent tard, le bâtiment est sauvé mais endommagé, et sa réparation dure des mois. Un camion qui rentre peut prendre un nouvel incendie proche."
     },
     {
-      "key": "fd_new_120",
-      "text": "Nouveau : intervention d'urgence ! Les voitures cèdent le passage à vos camions de pompiers. Les incendies sont petits, grands ou extrêmes, et les grands ont besoin de plus de camions. Si personne n'arrive à temps, le feu peut se propager. La difficulté Dynamique suit votre ville. Tout est dans les options de ce mod."
+      "key": "fd_new_130_older",
+      "text": "Nouveau : les voitures cèdent le passage à vos camions, qui projettent de l'eau. Les grands incendies demandent plus de camions et peuvent se propager. Un camion en retard sauve un bâtiment endommagé. La difficulté Dynamique suit votre ville : voyez les options du mod."
     },
     {
-      "key": "fd_new_120_first",
-      "text": "Nouveau : camions de pompiers ! Ils roulent vers l'incendie avec gyrophares et sirène, et les voitures cèdent le passage. Les grands incendies ont besoin de plus de camions. Si personne n'arrive à temps, le feu peut se propager. La difficulté Dynamique suit votre ville. Tout est dans les options de ce mod."
+      "key": "fd_new_130_first",
+      "text": "Nouveau : des camions de pompiers ! Les voitures cèdent le passage, et ils projettent de l'eau. Les grands incendies demandent plus de camions et peuvent se propager. Un camion en retard sauve un bâtiment endommagé. La difficulté Dynamique suit votre ville : voyez les options."
     },
     {
       "key": "fd_guide_2",
@@ -246,7 +246,7 @@
     },
     {
       "key": "fd_opt_value",
-      "text": "Les incendies font baisser la valeur du terrain"
+      "text": "Les incendies et le manque de couverture font baisser la valeur du terrain"
     },
     {
       "key": "fd_opt_give_way",

@@ -21,14 +21,14 @@ namespace FireDepartment.Game
         private const int VehicleMaterialType = 21;
 
         // The lights texture has a red row and a white row. The texture offset in V chooses the row.
-        private const float RedRow = 0f;
-        private const float WhiteRow = 0.5f;
+        private const float FirstRow = 0f;
+        private const float SecondRow = 0.5f;
 
         // Every model of the launch, by vehicle type id. A null value: the folder is wrong, the error is in the log.
         private static readonly Dictionary<string, TruckModel> Models = new Dictionary<string, TruckModel>();
 
         private Mesh body, wheel, leftLight, rightLight, lamps;
-        private Material bodyMaterial, leftMaterial, rightMaterial, lampMaterial;
+        private Material bodyMaterial, firstMaterial, secondMaterial, lampMaterial;
         private Vector3[] wheelAt;
 
         private TruckModel(float wheelRadius, float wheelbase, float centre)
@@ -46,6 +46,18 @@ namespace FireDepartment.Game
 
         /// <summary>Middle of the model from the rear axle, in metres: the pivot is at the rear axle.</summary>
         internal float Centre { get; }
+
+        /// <summary>
+        /// Colour of the first light on the street. From the optional entry lightColors of vehicle.json; red when it is missing.
+        /// A vehicle with other lights brings its own lights.png and lightColors.
+        /// </summary>
+        internal Color FirstColor { get; private set; }
+
+        /// <summary>Colour of the second light on the street, white when the entry is missing. See <see cref="FirstColor"/>.</summary>
+        internal Color SecondColor { get; private set; }
+
+        /// <summary>The colour that a lit beam shows on the street.</summary>
+        internal Color ColourOf(Beam beam) => beam == Beam.Second ? SecondColor : FirstColor;
 
         /// <summary>The model of this type. Null: the model is missing or wrong (one line in the log).</summary>
         internal static TruckModel Get(VehicleType type)
@@ -68,16 +80,8 @@ namespace FireDepartment.Game
             }
         }
 
-        /// <summary>Lights of all trucks: the left light shows the red row and the right one the white row, or the other way round.</summary>
-        internal static void Flash(bool leftIsRed)
-        {
-            foreach (TruckModel model in Models.Values)
-            {
-                if (model == null) continue;
-                SetRow(model.leftMaterial, leftIsRed ? RedRow : WhiteRow);
-                SetRow(model.rightMaterial, leftIsRed ? WhiteRow : RedRow);
-            }
-        }
+        /// <summary>The material of a lit beam: the red row or the white row, shared by all trucks of this model.</summary>
+        internal Material MaterialOf(Beam beam) => beam == Beam.Second ? secondMaterial : firstMaterial;
 
         /// <summary>A new truck of this model, switched off. Its objects have no colliders and are not part of any save.</summary>
         internal TruckObject Make(string name)
@@ -92,8 +96,10 @@ namespace FireDepartment.Game
             {
                 wheels[i] = Part(transform, "wheel " + i, wheel, bodyMaterial, wheelAt[i], true).transform;
             }
-            GameObject left = Part(transform, "light left", leftLight, leftMaterial, Vector3.zero, false);
-            GameObject right = Part(transform, "light right", rightLight, rightMaterial, Vector3.zero, false);
+            MeshRenderer left = Part(transform, "light left", leftLight, firstMaterial, Vector3.zero, false).GetComponent<MeshRenderer>();
+            MeshRenderer right = Part(transform, "light right", rightLight, firstMaterial, Vector3.zero, false).GetComponent<MeshRenderer>();
+            left.enabled = false; // the lights start off
+            right.enabled = false;
             Part(transform, "lamps", lamps, lampMaterial, Vector3.zero, false);
 
             return new TruckObject(this, root, wheels, left, right);
@@ -114,8 +120,11 @@ namespace FireDepartment.Game
         private static TruckModel Load(string folder)
         {
             var json = (Dictionary<string, object>)Json.Parse(File.ReadAllText(Path.Combine(folder, "vehicle.json")));
+            LightColors.Read(json.TryGetValue("lightColors", out object colours) ? colours : null, out double[] first, out double[] second);
             var model = new TruckModel(Number(json, "wheelRadius"), Number(json, "wheelbase"), (Number(json, "minZ") + Number(json, "maxZ")) / 2f)
             {
+                FirstColor = ToColour(first),
+                SecondColor = ToColour(second),
                 wheelAt = Points(json, "wheels"),
                 body = ReadMesh(folder, "body.txt"),
                 wheel = ReadMesh(folder, "wheel.txt"),
@@ -137,14 +146,16 @@ namespace FireDepartment.Game
             bodyMaterial.SetTexture("_ColorMask", Texture2D.blackTexture);
             bodyMaterial.SetTexture("_Emissive", Texture2D.blackTexture);
 
-            // The lights are not lit by any light: an unlit material that glows. Left and right have one material each for all
-            // trucks of the type; the lamps have a third one, always on.
+            // The lights are not lit by any light: an unlit material that glows. The red row and the white row have one material each
+            // for all trucks of the type; the lamps have a third one, always on.
             Texture2D lights = Picture(Path.Combine(folder, "lights.png"), false);
             Shader unlit = FindShader("HDRP/Unlit") ?? throw new InvalidOperationException("The shader HDRP/Unlit is not in the game.");
-            leftMaterial = Light("Fire truck light left", unlit, lights);
-            rightMaterial = Light("Fire truck light right", unlit, lights);
+            firstMaterial = Light("Fire truck light first", unlit, lights);
+            secondMaterial = Light("Fire truck light second", unlit, lights);
             lampMaterial = Light("Fire truck lamps", unlit, lights);
-            SetRow(lampMaterial, RedRow);
+            SetRow(firstMaterial, FirstRow);
+            SetRow(secondMaterial, SecondRow);
+            SetRow(lampMaterial, FirstRow);
         }
 
         private static Material Light(string name, Shader shader, Texture texture)
@@ -165,7 +176,7 @@ namespace FireDepartment.Game
             material.SetTextureOffset("_EmissiveColorMap", new Vector2(0f, row));
         }
 
-        private static Shader FindShader(string name) =>
+        internal static Shader FindShader(string name) =>
             Shader.Find(name) ?? Resources.FindObjectsOfTypeAll<Shader>().FirstOrDefault(s => s.name == name);
 
         private static Texture2D Picture(string file, bool linear)
@@ -207,6 +218,8 @@ namespace FireDepartment.Game
 
         private static float Number(Dictionary<string, object> json, string name) => (float)(double)json[name];
 
+        private static Color ToColour(double[] rgb) => new Color((float)rgb[0], (float)rgb[1], (float)rgb[2]);
+
         private static Vector3[] Points(Dictionary<string, object> json, string name) =>
             ((List<object>)json[name]).Select(entry =>
             {
@@ -221,24 +234,38 @@ namespace FireDepartment.Game
         // A jump of more than this many metres is a new place, not a drive: the wheels do not turn.
         private const double MaxRollMetres = 5.0;
 
+        // Trucks made in one run, for their light phases.
+        private static long lightCounter;
+
         private readonly TruckModel model;
         private readonly Transform[] wheels;
-        private readonly GameObject left, right;
+        private readonly MeshRenderer leftRenderer, rightRenderer;
+        private Beam leftBeam, rightBeam; // the beams on the renderers now: both off at the start
         private RoadPath route;
         private double distance;
         private float roll;
 
-        internal TruckObject(TruckModel model, GameObject root, Transform[] wheels, GameObject left, GameObject right)
+        internal TruckObject(TruckModel model, GameObject root, Transform[] wheels, MeshRenderer left, MeshRenderer right)
         {
             this.model = model;
             this.wheels = wheels;
-            this.left = left;
-            this.right = right;
+            leftRenderer = left;
+            rightRenderer = right;
             Root = root;
+            LightPhase = (lightCounter++ * 0.618 * 3.0) % 3.0; // trucks do not flash together
         }
 
         /// <summary>The root object. Its children have no colliders, and it is destroyed with the city.</summary>
         internal GameObject Root { get; }
+
+        /// <summary>Seconds that shift the flash cycle of this truck, between 0 and 3.</summary>
+        internal double LightPhase { get; }
+
+        /// <summary>Where the light on the street comes from, in the root's space: so high above the cab that the roof is not all white.</summary>
+        internal Vector3 LightAt => new Vector3(0f, 5f, model.Wheelbase);
+
+        /// <summary>Where the water leaves the truck: on the roof, behind the cab.</summary>
+        internal Vector3 Nozzle => Root.transform.TransformPoint(0f, 3.3f, model.Wheelbase * 0.4f);
 
         /// <summary>Siren of this truck; null when it has none or it is not made yet.</summary>
         internal AudioSource Siren { get; set; }
@@ -253,11 +280,28 @@ namespace FireDepartment.Game
             }
         }
 
-        /// <summary>The flash shells: on while the truck drives or stands at the fire, off on the way home.</summary>
-        internal void Flash(bool on)
+        /// <summary>Shows the beams of the two lights. Only a change touches the renderers.</summary>
+        internal void Light(Beam left, Beam right)
         {
-            left.SetActive(on);
-            right.SetActive(on);
+            if (left != leftBeam)
+            {
+                leftBeam = left;
+                Show(leftRenderer, left);
+            }
+            if (right != rightBeam)
+            {
+                rightBeam = right;
+                Show(rightRenderer, right);
+            }
+        }
+
+        /// <summary>The colour of a lit beam of this truck's model.</summary>
+        internal Color ColourOf(Beam beam) => model.ColourOf(beam);
+
+        private void Show(MeshRenderer renderer, Beam beam)
+        {
+            renderer.enabled = beam != Beam.Off;
+            if (beam != Beam.Off) renderer.sharedMaterial = model.MaterialOf(beam);
         }
 
         /// <summary>

@@ -23,14 +23,16 @@ namespace FireDepartment.Game
         private const float SirenMetres = 750f;
         private const int SirenCount = 2;
 
-        // Flash: a change this many times in a second, in game time.
-        private const float FlashPerSecond = 2f;
-
         // ServiceVehicleAgentType of a station that the game gives no vehicle: the fire trucks come from the mod.
         private const byte NoVehicle = byte.MaxValue;
 
         // Metres of road for one truck in the row at a fire.
         private const double RowPlace = 11.0;
+
+        // A crew on its way home that takes a new fire: seconds to turn around, mean speed (metres per second), and how many crews are asked.
+        private const double TurnSeconds = 5.0;
+        private const double NearSpeed = 14.0;
+        private const int NearCrews = 3;
 
         private sealed class Run
         {
@@ -44,15 +46,32 @@ namespace FireDepartment.Game
             public RoadTruck[] OnRoad;
             public Route There, Home;
             public bool HomeQueued;
+            public RouteLeg FromLeg; // road where the trucks took this fire on their way home; null: they came from the station
+            public double FromMetres;
+            public RoadPoint FromPlace;
+        }
+
+        // The front trucks of a crew on its way home, all on one road.
+        private struct Front
+        {
+            public Run Run;
+            public int First, Count;
+            public RouteLeg Leg;
+            public double[] Places; // on the way home
         }
 
         private readonly List<Run> runs = new List<Run>();
         private readonly HashSet<Crew> decided = new HashSet<Crew>(); // crews that got a trip, or none
         private readonly Queue<(Run Run, bool Home)> routes = new Queue<(Run, bool)>();
         private readonly List<(TruckObject Truck, float Metres)> nearest = new List<(TruckObject, float)>();
+        private readonly List<(Vector3 At, float Metres, Beam Lit, Color Colour)> glowing = new List<(Vector3, float, Beam, Color)>(); // trucks with lights on
         private readonly List<RoadTruck> onRoad = new List<RoadTruck>();
+        private readonly Dictionary<int, Run> offers = new Dictionary<int, Run>(); // crews of the last question for a new fire
+        private readonly WaterJets water = new WaterJets();
         private Traffic traffic;
         private Action updateTraffic;
+        private TruckGlow glow;
+        private double lightClock; // real seconds of the lights: it stands still in pause
 
         /// <summary>The trucks and the cars of the game.</summary>
         internal Traffic Traffic => traffic;
@@ -63,6 +82,7 @@ namespace FireDepartment.Game
             Traffic.Current = traffic;
             updateTraffic = traffic.Update;
             SGModAPI.TrafficUpdated += UpdateTraffic;
+            ModLog.Try("Truck lights", () => glow = TruckGlow.Create(transform));
         }
 
         private void UpdateTraffic() => ModLog.Try("Traffic", updateTraffic);
@@ -70,6 +90,8 @@ namespace FireDepartment.Game
         /// <summary>Each frame, after the fires.</summary>
         private void Update()
         {
+            if (Time.deltaTime > 0f) lightClock += Time.unscaledDeltaTime;
+
             List<ActiveFire> fires = FireRunner.Current?.State.Active;
             if (fires == null || !Settings.Current.trucks)
             {
@@ -78,7 +100,12 @@ namespace FireDepartment.Game
             }
 
             if (fires.Count > 0 || decided.Count > 0) Decide(fires);
-            if (runs.Count == 0) return;
+            if (runs.Count == 0)
+            {
+                water.Clear();
+                ClearGlow();
+                return;
+            }
 
             float seconds = Time.deltaTime;
             for (int i = runs.Count - 1; i >= 0; i--)
@@ -103,10 +130,9 @@ namespace FireDepartment.Game
 
             SearchRoute();
 
-            bool leftIsRed = ((int)(Time.time * FlashPerSecond) & 1) == 0;
-            ModLog.Try("Fire truck lights", () => TruckModel.Flash(leftIsRed));
             Vector3 eye = Metropolis_Camera.cam != null ? Metropolis_Camera.cam.transform.position : Vector3.positiveInfinity;
             nearest.Clear();
+            glowing.Clear();
             for (int i = runs.Count - 1; i >= 0; i--)
             {
                 Run run = runs[i];
@@ -120,7 +146,9 @@ namespace FireDepartment.Game
                     Remove(run);
                 }
             }
+            ModLog.Try("Truck lights", ShowGlow);
             ModLog.Try("Fire truck sirens", Sirens);
+            water.Draw();
         }
 
         private void OnDestroy()
@@ -145,7 +173,125 @@ namespace FireDepartment.Game
             }
         }
 
-        private void TryStart(ActiveFire fire, Crew crew, double rowStart) => ModLog.Try("Fire trucks", () => StartTrip(fire, crew, rowStart));
+        private void TryStart(ActiveFire fire, Crew crew, double rowStart) => ModLog.Try("Fire trucks", () =>
+        {
+            if (crew.Near < 0 || !TakeFire(fire, crew, rowStart)) StartTrip(fire, crew, rowStart);
+        });
+
+        // ---------- a new fire near a crew that drives home ----------
+
+        /// <summary>The crews that drive home now, with the seconds that they need to a new fire. The nearest ones only: each one needs a route.</summary>
+        internal IReadOnlyList<NearOffer> Near(LotUnit lot)
+        {
+            offers.Clear();
+            if (!Settings.Current.trucks || runs.Count == 0) return null;
+
+            Vector3 centre = lot.data.center;
+            var fronts = new List<(Front Front, double Metres)>();
+            foreach (Run run in runs)
+            {
+                if (!TryFront(run, out Front front)) continue;
+                RoadPoint at = run.Home.Path.At(front.Places[0]);
+                double x = at.X - centre.x, z = at.Z - centre.z;
+                fronts.Add((front, Math.Sqrt(x * x + z * z)));
+            }
+            fronts.Sort((a, b) => a.Metres.CompareTo(b.Metres));
+
+            var result = new List<NearOffer>();
+            for (int i = 0; i < fronts.Count && i < NearCrews; i++)
+            {
+                Front front = fronts[i].Front;
+                int last = front.Count - 1, ladders = 0;
+                Route route = RouteFinder.FindFrom(front.Leg, front.Places[last], front.Run.Home.Path.At(front.Places[last]), lot, false, 0.0);
+                if (route == null) continue;
+                for (int k = 0; k < front.Count; k++)
+                {
+                    if (Vehicles.IsLadder(front.Run.Trip.Vehicle(front.First + k).Type)) ladders++;
+                }
+                double metres = Math.Max(0.0, route.Path.Length - (front.Places[0] - front.Places[last]));
+                offers[i] = front.Run;
+                result.Add(new NearOffer(i, front.Run.StationLot, front.Count - ladders, ladders, TurnSeconds + metres / NearSpeed));
+            }
+            return result;
+        }
+
+        // The first trucks of a crew, when they are on their way home on one road.
+        private static bool TryFront(Run run, out Front front)
+        {
+            front = default;
+            if (run.Home == null) return false;
+            int first = 0;
+            while (first < run.Trip.Count && run.Trip.Vehicle(first).Phase == VehiclePhase.Gone) first++;
+
+            var places = new List<double>();
+            RouteLeg leg = null;
+            for (int k = first; k < run.Trip.Count; k++)
+            {
+                VehicleState state = run.Trip.Vehicle(k);
+                if (state.Phase != VehiclePhase.Returning) break;
+                double place = state.Distance - state.RouteStart; // negative: still in the curve to the way home
+                if (leg == null) leg = run.Home.Legs.Find(l => l.OnRoad && place > l.From && place < l.To);
+                if (leg == null || place <= leg.From || place >= leg.To) break;
+                places.Add(place);
+            }
+            if (places.Count == 0) return false;
+            front = new Front { Run = run, First = first, Count = places.Count, Leg = leg, Places = places.ToArray() };
+            return true;
+        }
+
+        // The trucks leave their old trip and drive to the new fire from the place where they are. False: they cannot.
+        private bool TakeFire(ActiveFire fire, Crew crew, double rowStart)
+        {
+            if (!offers.TryGetValue(crew.Near, out Run old) || !runs.Contains(old) || !TryFront(old, out Front front)) return false;
+            LotUnit lot = City.Lot(fire.LotIndex);
+            if (lot == null) return false;
+
+            int count = Math.Min(front.Count, crew.Engines + crew.Ladders);
+            double rear = front.Places[count - 1];
+            var types = new List<VehicleType>();
+            var places = new List<double>();
+            for (int k = 0; k < count; k++)
+            {
+                types.Add(old.Trip.Vehicle(front.First + k).Type);
+                places.Add(front.Places[k] - rear);
+            }
+            double drive = crew.Arrival - fire.Elapsed;
+            var run = new Run
+            {
+                Fire = fire,
+                StationLot = old.StationLot,
+                StationBuilt = old.StationBuilt,
+                FireLot = fire.LotIndex,
+                Trip = new Trip(types, 0.0, drive, rowStart),
+                Arrival = drive,
+                RowStart = rowStart,
+                Trucks = new TruckObject[count],
+                OnRoad = new RoadTruck[count],
+                FromLeg = front.Leg,
+                FromMetres = rear,
+                FromPlace = old.Home.Path.At(rear),
+            };
+            for (int k = 0; k < count; k++) run.OnRoad[k] = new RoadTruck { Length = types[k].Length };
+
+            double[] stops = FindWayThere(run, null, lot);
+            if (run.There == null) return false;
+            run.Trip.StartOnRoad(places);
+            run.Trip.SetWayThere(run.There.Path, stops);
+
+            for (int k = 0; k < count; k++)
+            {
+                int from = front.First + k;
+                run.Trucks[k] = old.Trucks[from];
+                old.Trucks[from] = null;
+                onRoad.Remove(old.OnRoad[from]);
+                old.OnRoad[from] = new RoadTruck { Length = types[k].Length }; // hidden
+                onRoad.Add(run.OnRoad[k]);
+                old.Trip.Release(from);
+            }
+            runs.Add(run);
+            ModLog.Info("Fire trucks: " + count + " on their way home take the fire in lot " + fire.LotIndex);
+            return true;
+        }
 
         // A new trip for a fire with a station and no cover of the game: its vehicles, its place in the row and its route.
         private void StartTrip(ActiveFire fire, Crew crew, double rowStart)
@@ -202,7 +348,9 @@ namespace FireDepartment.Game
             double[] stops = null;
             for (int pass = 0; pass < 2; pass++)
             {
-                run.There = RouteFinder.Find(station, lot, null, Settings.Current.giveWay, row);
+                run.There = run.FromLeg != null
+                    ? RouteFinder.FindFrom(run.FromLeg, run.FromMetres, run.FromPlace, lot, Settings.Current.giveWay, row)
+                    : RouteFinder.Find(station, lot, null, Settings.Current.giveWay, row);
                 if (run.There == null) return null;
 
                 double start = run.RowStart;
@@ -283,19 +431,51 @@ namespace FireDepartment.Game
                 truck.Place(state.Path, state.Distance);
                 float metres = Vector3.Distance(eye, truck.Root.transform.position);
                 truck.Visible = metres <= ViewMetres;
-                truck.Flash(state.Phase == VehiclePhase.Driving || state.Phase == VehiclePhase.OnSite);
+                if (truck.Visible) Light(truck, state.Phase, metres);
                 if (state.Phase == VehiclePhase.Driving && run.Trip.Vehicle(k).Type.HasSiren && metres <= SirenMetres)
                 {
                     nearest.Add((truck, metres));
+                }
+                if (state.Phase == VehiclePhase.OnSite && truck.Visible
+                    && FireRunner.Current.TryGetTarget(run.Fire, truck.Root.transform.position, k + (int)(run.RowStart / RowPlace), out Vector3 target))
+                {
+                    water.Want(truck, target, metres);
                 }
             }
 
             if (run.Trip.IsOver) Remove(run);
         }
 
+        // The beams of a visible truck: its own flash cycle on the road and at the fire, both off in the other phases.
+        private void Light(TruckObject truck, VehiclePhase phase, float metres)
+        {
+            if (phase != VehiclePhase.Driving && phase != VehiclePhase.OnSite)
+            {
+                truck.Light(Beam.Off, Beam.Off);
+                return;
+            }
+
+            LightBar.At(lightClock + truck.LightPhase, phase == VehiclePhase.OnSite, out Beam left, out Beam right);
+            truck.Light(left, right);
+            Beam lit = left != Beam.Off ? left : right;
+            glowing.Add((truck.Root.transform.TransformPoint(truck.LightAt), metres, lit, truck.ColourOf(lit)));
+        }
+
+        // The glow of the nearest trucks with lights on. Sorted by distance: the glow takes the first ones.
+        private void ShowGlow()
+        {
+            glowing.Sort((a, b) => a.Metres.CompareTo(b.Metres));
+            glow?.Show(glowing);
+        }
+
+        private void ClearGlow() => ModLog.Try("Truck lights", () => glow?.Clear());
+
         // True when truck k and the one behind it have only the normal space between them.
         private static bool Together(Run run, int k) =>
             run.Trip.StopOf(k) - run.Trip.StopOf(k + 1) < (run.OnRoad[k].Length + run.OnRoad[k + 1].Length) / 2.0 + TruckRow.Space + 1.0;
+
+        private static double ClearSeconds(Run run) =>
+            run.There.Path.Length <= Traffic.NearMetres ? Traffic.NearStartSeconds : Traffic.StartSeconds;
 
         // The place of a truck in the traffic of the game, on the route that it follows now.
         private static void PutInTraffic(Run run, int index, VehicleState state)
@@ -304,7 +484,7 @@ namespace FireDepartment.Game
             TruckRole role = TruckRole.Hidden;
             if (Settings.Current.giveWay && state.Path != null)
             {
-                if (state.Phase == VehiclePhase.Waiting && run.Trip.SecondsToLeave(index) < Traffic.StartSeconds) role = TruckRole.Emergency;
+                if (state.Phase == VehiclePhase.Waiting && run.Trip.SecondsToLeave(index) < ClearSeconds(run)) role = TruckRole.Emergency;
                 else if (state.Phase == VehiclePhase.Driving) role = TruckRole.Emergency;
                 else if (state.Phase == VehiclePhase.OnSite) role = TruckRole.Standing;
                 else if (state.Phase == VehiclePhase.Returning) role = TruckRole.Normal;
@@ -434,10 +614,14 @@ namespace FireDepartment.Game
             {
                 foreach (TruckObject truck in run.Trucks) truck?.Destroy();
             }
+            water.Clear();
+            ClearGlow();
             runs.Clear();
+            offers.Clear();
             routes.Clear();
             decided.Clear();
             nearest.Clear();
+            glowing.Clear();
             onRoad.Clear();
         }
     }

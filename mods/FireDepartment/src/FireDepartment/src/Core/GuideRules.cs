@@ -12,7 +12,7 @@ namespace FireDepartment.Core
         public const int MostReturns = 2;
 
         /// <summary>Version of the mod. Keep in step with the csproj, mod.json and the READMEs.</summary>
-        public const string CurrentVersion = "1.2.1";
+        public const string CurrentVersion = "1.3.0";
 
         /// <summary>True when a seen version is older than <paramref name="version"/>. Empty or not a version: 1.0.0, the first one.</summary>
         public static bool IsOlder(string seen, string version)
@@ -22,9 +22,9 @@ namespace FireDepartment.Core
 
         private static Version Parse(string text) => Version.TryParse(text, out Version parsed) ? parsed : new Version(1, 0, 0);
 
-        /// <summary>The text key of the "What's new" card for a seen version: the card for the players of 1.2.0, for those of 1.1.0, or the card for the first version of the mod.</summary>
+        /// <summary>The text key of the "What's new" card for a seen version: one card for the players of 1.2.0, one for those of 1.1.0, and one for the first version of the mod.</summary>
         public static string NewsText(string seen) => 
-            IsOlder(seen, "1.1.0") ? "fd_new_120_first" : IsOlder(seen, "1.2.0") ? "fd_new_120" : "fd_new_121";
+            IsOlder(seen, "1.1.0") ? "fd_new_130_first" : IsOlder(seen, "1.2.0") ? "fd_new_130_older" : "fd_new_130";
 
         /// <summary>Letters that a player reads in the time of one word, for languages without spaces.</summary>
         private const double LettersPerWord = 2.5;

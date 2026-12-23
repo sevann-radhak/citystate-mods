@@ -197,16 +197,16 @@
       "text": "Neuigkeiten"
     },
     {
-      "key": "fd_new_121",
-      "text": "Behoben: Die Feuerwehrwagen waren in der Steam-Version unsichtbar. Jetzt siehst du sie auf den Straßen, mit Warnlicht und Sirene. Entschuldigung!"
+      "key": "fd_new_130",
+      "text": "Neu: Brände, die man sieht! Feuerwehrwagen spritzen Wasser. Kommen sie spät, ist das Gebäude gerettet, aber beschädigt, und die Reparatur dauert Monate. Ein Wagen auf dem Heimweg kann einen nahen neuen Brand übernehmen."
     },
     {
-      "key": "fd_new_120",
-      "text": "Neu: Notfalleinsätze! Autos machen deinen Feuerwehrwagen Platz. Brände können klein, groß oder extrem sein, und große brauchen mehr Wagen. Kommt niemand rechtzeitig, kann sich ein Brand ausbreiten. Die neue Schwierigkeit Dynamisch passt sich an deine Stadt an. Alles findest du in den Optionen dieses Mods."
+      "key": "fd_new_130_older",
+      "text": "Neu: Autos machen deinen Feuerwehrwagen Platz, und die Wagen spritzen Wasser. Große Brände brauchen mehr Wagen und können sich ausbreiten. Kommen sie spät, bleibt das Gebäude beschädigt. Die Schwierigkeit Dynamisch passt sich deiner Stadt an: siehe Optionen des Mods."
     },
     {
-      "key": "fd_new_120_first",
-      "text": "Neu: Feuerwehrwagen! Sie fahren mit Blinklicht und Sirene zum Brand, und Autos machen Platz. Große Brände brauchen mehr Wagen. Kommt niemand rechtzeitig, kann sich ein Brand ausbreiten. Die neue Schwierigkeit Dynamisch passt sich an deine Stadt an. Alles findest du in den Optionen dieses Mods."
+      "key": "fd_new_130_first",
+      "text": "Neu: Feuerwehrwagen! Sie fahren zum Brand, Autos machen Platz, und sie spritzen Wasser. Große Brände brauchen mehr Wagen und können sich ausbreiten. Kommen sie spät, bleibt das Gebäude beschädigt. Die Schwierigkeit Dynamisch passt sich deiner Stadt an: siehe Optionen."
     },
     {
       "key": "fd_guide_2",
@@ -246,7 +246,7 @@
     },
     {
       "key": "fd_opt_value",
-      "text": "Brände senken den Grundstückswert"
+      "text": "Brände und fehlender Schutz senken den Grundstückswert"
     },
     {
       "key": "fd_opt_give_way",

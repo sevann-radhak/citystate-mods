@@ -197,16 +197,16 @@
       "text": "What's new"
     },
     {
-      "key": "fd_new_121",
-      "text": "Fixed: the fire trucks were invisible in the Steam version. Now you see them on the roads, with lights and siren. Sorry about that!"
+      "key": "fd_new_130",
+      "text": "New: the fire you can see! Fire trucks spray water. A crew that comes late saves the building, but it stays damaged and needs months of repair. A truck on its way home can take a new fire near it."
     },
     {
-      "key": "fd_new_120",
-      "text": "New: emergency response! Cars make way for your fire trucks. Fires can be small, large or extreme, and large ones need more trucks. If nobody arrives in time, a fire can spread. The new difficulty Dynamic adapts to your city. You find all of it in the options of this mod."
+      "key": "fd_new_130_older",
+      "text": "New: cars make way for your fire trucks, and the trucks spray water. Large fires need more trucks and can spread. A crew that comes late saves a damaged building. Difficulty Dynamic adapts to your city: see the options of this mod."
     },
     {
-      "key": "fd_new_120_first",
-      "text": "New: fire trucks! They drive to the fire with lights and siren, and cars make way. Large fires need more trucks. If nobody arrives in time, a fire can spread. The new difficulty Dynamic adapts to your city. You find all of it in the options of this mod."
+      "key": "fd_new_130_first",
+      "text": "New: fire trucks! They drive to the fire, cars make way, and they spray water. Large fires need more trucks and can spread. A crew that comes late saves a damaged building. Difficulty Dynamic adapts to your city: see the options of this mod."
     },
     {
       "key": "fd_guide_2",
@@ -246,7 +246,7 @@
     },
     {
       "key": "fd_opt_value",
-      "text": "Fires lower the land value"
+      "text": "Fires and missing cover lower the land value"
     },
     {
       "key": "fd_opt_give_way",

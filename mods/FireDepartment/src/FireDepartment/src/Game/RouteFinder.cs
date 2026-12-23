@@ -26,9 +26,28 @@ namespace FireDepartment.Game
         /// <param name="corridor">True: the way between the lanes, for a truck that the cars let pass. False: the way in the lane.</param>
         internal static Route Find(LotUnit from, LotUnit to, bool? startLeft, bool corridor, double row = 0.0)
         {
-            if (!HasRoad(from) || !HasRoad(to)) return null;
+            return HasRoad(from) && HasRoad(to) ? Find(from.data, to.data, startLeft, corridor, row, null) : null;
+        }
 
-            Vector2Int[] nodes = TrafficNetwork._.PathfindLots(from.data, to.data, Commute, startLeft, true);
+        /// <summary>Route from a place on a road leg, for a truck that drives there now. Null: there is no way.</summary>
+        /// <param name="metres">Place of the truck on the path of the leg.</param>
+        internal static Route FindFrom(RouteLeg leg, double metres, RoadPoint place, LotUnit to, bool corridor, double row)
+        {
+            if (!HasRoad(to)) return null;
+            // The game looks only for a road and a place on it. This lot is in no list of the game.
+            float share = Mathf.Clamp01((float)leg.ShareAt(metres));
+            var here = new LotData
+            {
+                accessAllRoadsIndex = leg.Start.x,
+                accessSplinePercent = TrafficNetwork.LanePercent(leg.Start, share), // the same step in both directions
+                center = new Vector3((float)place.X, (float)place.Y, (float)place.Z),
+            };
+            return Find(here, to.data, leg.Start.y % LanesOfRoad >= FirstLeftLane, corridor, row, place);
+        }
+
+        private static Route Find(LotData from, LotData to, bool? startLeft, bool corridor, double row, RoadPoint? place)
+        {
+            Vector2Int[] nodes = TrafficNetwork._.PathfindLots(from, to, Commute, startLeft, true);
             if (nodes == null || nodes.Length < 2) return null;
 
             var curves = new List<Curve>(nodes.Length - 1);
@@ -50,8 +69,8 @@ namespace FireDepartment.Game
                 double speed = double.IsNaN(known) ? UnknownSpeed : Math.Max(MinSpeed, known);
 
                 // The first curve starts at the access of the first lot, the last one ends at the access of the second lot.
-                float start = i == 0 ? TrafficNetwork.LanePercent(a, from.data.accessSplinePercent) : 0f;
-                float end = i == nodes.Length - 2 ? TrafficNetwork.LanePercent(a, to.data.accessSplinePercent) : 1f;
+                float start = i == 0 ? TrafficNetwork.LanePercent(a, from.accessSplinePercent) : 0f;
+                float end = i == nodes.Length - 2 ? TrafficNetwork.LanePercent(a, to.accessSplinePercent) : 1f;
                 curves.Add(new Curve(Point(bezier.p0), Point(bezier.p1), Point(bezier.p2), Point(bezier.p3), length, start, end, speed));
 
                 var leg = new RouteLeg { Start = a, End = b, OnRoad = onRoad, First = start, Last = end };
@@ -62,7 +81,7 @@ namespace FireDepartment.Game
             if (curves.Count == 0) return null;
             if (curves.Count == 1 && curves[0].End <= curves[0].Start) return null;
 
-            RoadPath path = PathBuilder.Build(curves, corridor ? sides : null, out double[] speeds, out double[] starts, out double[] shifts, row);
+            RoadPath path = PathBuilder.Build(curves, corridor ? sides : null, out double[] speeds, out double[] starts, out double[] shifts, row, place);
             for (int i = 0; i < legs.Count; i++)
             {
                 legs[i].From = starts[i];

@@ -18,6 +18,9 @@ namespace FireDepartment.Core
         /// <summary>Points for a loss with no crew cover.</summary>
         public const double NoCover = 3;
 
+        /// <summary>Most points for a damaged building on its lot, multiplied by its damage now.</summary>
+        public const double Damaged = 6;
+
         /// <summary>Most points that one month can show.</summary>
         public const double Most = 12;
 

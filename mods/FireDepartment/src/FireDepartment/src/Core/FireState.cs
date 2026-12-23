@@ -49,6 +49,9 @@ namespace FireDepartment.Core
         /// <summary>Places of the last losses.</summary>
         public Scars Scars { get; } = new Scars();
 
+        /// <summary>Buildings damaged by the last fires, repaired over some months.</summary>
+        public Damages Damages { get; } = new Damages();
+
         /// <summary>Game seconds since the mod started in this city. The clock of the units.</summary>
         public double Clock { get; set; }
 
@@ -76,6 +79,13 @@ namespace FireDepartment.Core
                 scars.Add(new Dictionary<string, object> { { "x", scar.X }, { "z", scar.Z }, { "month", scar.Month } });
             }
             root["scars"] = scars;
+
+            var damages = new List<object>();
+            foreach (DamagedLot d in Damages.Lots)
+            {
+                damages.Add(new Dictionary<string, object> { { "lot", d.Lot }, { "built", d.BuiltMonth }, { "month", d.Month }, { "share", d.Share } });
+            }
+            root["damages"] = damages;
 
             root["schedule"] = new Dictionary<string, object>
             {
@@ -251,6 +261,17 @@ namespace FireDepartment.Core
                 var s = item as Dictionary<string, object>;
                 int scarMonth;
                 if (s != null && TryInt(s, "month", out scarMonth)) state.Scars.Add(new Scar(FloatOr(s, "x"), FloatOr(s, "z"), scarMonth));
+            }
+
+            // Kept also for another date, like the scars. A file of 1.2.0 has no list.
+            foreach (object item in ListOf(dict, "damages"))
+            {
+                var d = item as Dictionary<string, object>;
+                int lot = IntOr(d, "lot", NoLot);
+                int damageMonth;
+                if (d == null || lot < 0 || !TryInt(d, "month", out damageMonth)) continue;
+                double share = Math.Min(1.0, Math.Max(0.0, NumOr(d, "share", 0.0)));
+                state.Damages.Add(new DamagedLot(lot, IntOr(d, "built", 0), damageMonth, share));
             }
 
             if (!sameDate)
