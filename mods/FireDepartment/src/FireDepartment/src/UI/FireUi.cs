@@ -14,14 +14,18 @@ namespace FireDepartment.UI
         // Seconds. City Advisor opens its start window after 3 s, on top of all other windows. A long frame after the load is no wait.
         private const float GuideDelay = 4f, LongestFrame = 0.1f;
 
+        // A notice of the mod, in the order of the rules: the note on another source of fire stations, then the vote.
+        private enum Notice { None, OtherSource, Vote }
+
         private SGCodeMod mod;
         private FireRunner runner;
         private OverlayCanvas canvas;
         private FireIcons icons;
         private FireMessages messages;
         private SafetyMap map;
-        private float guideWait;
+        private float guideWait, noticeWait;
         private bool savedFiresShown;
+        private bool voteDue; // a real fire was saved: the vote is asked when the window can open
 
         /// <summary>The scene is ready. The object belongs to the scene, so the next city makes a new one.</summary>
         internal static void Create(SGCodeMod mod)
@@ -36,6 +40,12 @@ namespace FireDepartment.UI
             ui.messages = new FireMessages(ui.canvas);
             ui.runner.Started += fire => ModLog.Try("Fire messages", () => ui.messages.OnStarted(fire));
             ui.runner.Ended += (fire, outcome) => ModLog.Try("Fire messages", () => ui.messages.OnEnded(fire, outcome));
+            ui.runner.Ended += (fire, outcome) => ModLog.Try("Vote", () =>
+            {
+                Settings settings = Settings.Current;
+                if (VoteRules.Asks(settings.voteAsked, GuideWindow.ShownThisSession, fire.Drill, fire.Level, outcome == FireOutcome.Saved,
+                    settings.messages == MessageMode.All)) ui.voteDue = true;
+            });
             ui.map = SafetyMap.Create(mod);
         }
 
@@ -72,6 +82,38 @@ namespace FireDepartment.UI
             {
                 ModLog.Error("Guide", ex);
             }
+
+            try
+            {
+                NoticeWindow.Tick();
+                Notice due = NextNotice();
+                noticeWait = due != Notice.None && GuideWindow.CanOpen ? noticeWait + Mathf.Min(Time.unscaledDeltaTime, LongestFrame) : 0f;
+                if (noticeWait >= GuideDelay && due != Notice.None) Open(due);
+            }
+            catch (Exception ex)
+            {
+                ModLog.Error("Notice", ex);
+            }
+        }
+
+        // The notice that may open now. None while a guide or "What's new" card is due: the notice comes after it.
+        private Notice NextNotice()
+        {
+            if (GuideWindow.Due != null || NoticeWindow.IsOpen) return Notice.None;
+            if (StationContent.Official && !NoticeWindow.OtherSourceShown) return Notice.OtherSource;
+            bool vote = voteDue && !Settings.Current.voteAsked && !GuideWindow.ShownThisSession;
+            return vote ? Notice.Vote : Notice.None;
+        }
+
+        private void Open(Notice notice)
+        {
+            if (notice == Notice.OtherSource)
+            {
+                NoticeWindow.OpenOtherSource();
+                return;
+            }
+            voteDue = false;
+            NoticeWindow.OpenVote();
         }
 
         // The city was saved while buildings burned: their messages come back.

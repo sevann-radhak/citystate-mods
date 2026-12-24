@@ -49,6 +49,9 @@ namespace FireDepartment.Core
         /// <summary>True when the forecast says the building is saved.</summary>
         public bool WillBeSaved { get; private set; }
 
+        /// <summary>A practice fire: no damage, not counted, not saved.</summary>
+        public bool Drill { get; private set; }
+
         /// <summary>Why there is no crew, None when a station covers the fire.</summary>
         public NoCover NoCover { get; private set; }
 
@@ -86,6 +89,13 @@ namespace FireDepartment.Core
             Crews = crews;
             AllBusy = allBusy;
             SpreadChecked = spreadChecked;
+            return this;
+        }
+
+        /// <summary>Makes this fire a practice fire. Returns the fire.</summary>
+        internal ActiveFire AsDrill()
+        {
+            Drill = true;
             return this;
         }
 
@@ -136,12 +146,12 @@ namespace FireDepartment.Core
             return Phase;
         }
 
-        /// <summary>Damage of the building, 0 to 1. A small fire does none. It stops growing when the crew arrives.</summary>
+        /// <summary>Damage of the building, 0 to 1. A small fire and a drill do none. It stops growing when the crew arrives.</summary>
         public double Damage
         {
             get
             {
-                if (Level == FireLevel.Small) return 0.0;
+                if (Drill || Level == FireLevel.Small) return 0.0;
 
                 // Saved fire: the free burning ends at arrival. Otherwise it burns until the limit.
                 double burned = WillBeSaved ? Math.Min(Elapsed, Arrival) : Math.Min(Elapsed, Limit);

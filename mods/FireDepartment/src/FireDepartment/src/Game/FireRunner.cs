@@ -5,6 +5,7 @@ using System.Globalization;
 using System.IO;
 using System.Linq;
 using FireDepartment.Core;
+using FireDepartment.UI;
 using UnityEngine;
 
 namespace FireDepartment.Game
@@ -44,6 +45,9 @@ namespace FireDepartment.Game
 
         /// <summary>Safe buildings of the last complete survey.</summary>
         internal Survey Survey => survey;
+
+        /// <summary>The fire trucks: their vehicles for other mods.</summary>
+        internal Trucks Trucks => trucks;
 
         internal static void Create()
         {
@@ -93,7 +97,8 @@ namespace FireDepartment.Game
             FireFrequency frequency = Settings.Current.fires;
             bool isFirst = !State.Schedule.FirstFireDone; // the player sees the crew work in the first fire
             double factor = FireLevels.StartsPerSerious * (frequency == FireFrequency.Dynamic ? State.Pressure.Value : 1.0);
-            if (State.Active.Count < FireState.MaxSavedFires && State.Schedule.ShouldStart(month, frequency, State.Buildings, SeriousFires(), dice, City.Day, factor))
+            // While a drill runs, no new fire starts: ShouldStart is not asked, so the first fire of the city is kept.
+            if (!DrillRuns && State.Active.Count < FireState.MaxSavedFires && State.Schedule.ShouldStart(month, frequency, State.Buildings, SeriousFires(), dice, City.Day, factor))
             {
                 int index = LotPicker.Pick(City.LotCount, WeightOf, dice);
                 LotUnit lot = City.Lot(index);
@@ -142,6 +147,42 @@ namespace FireDepartment.Game
             return Mathf.Min(scars + (badCover ? (float)ValueLoss.NoCover : 0f), (float)ValueLoss.Most);
         }
 
+        /// <summary>What the fire does to a lot now, for other mods: burning, damaged or held, and the land value. Empty when nothing.</summary>
+        internal IDictionary<string, object> ReportOf(int lotIndex)
+        {
+            LotUnit lot = City.Lot(lotIndex);
+            if (!enabled || lot == null) return new Dictionary<string, object>();
+
+            int month = City.Month;
+            float landValue = ValueLossOf(lot);
+            string state = "";
+            int months = 0;
+            string text = "";
+            ActiveFire burning = FireIn(lotIndex);
+            if (burning != null)
+            {
+                state = "burning";
+                text = Texts.Get(burning.Drill ? "fd_lot_drill" : "fd_lot_burning");
+            }
+            else if (State.Damages.ShareOf(lotIndex, lot.data.builtMonth, month) > 0.0)
+            {
+                state = "damaged";
+                months = State.Damages.MonthsLeft(lotIndex, lot.data.builtMonth, month);
+                text = Texts.Get("fd_lot_damaged", months);
+            }
+            else if (State.History.IsHeld(lotIndex, month) && lot.data.state == LotState.Vacant)
+            {
+                state = "held";
+                months = State.History.MonthsHeld(lotIndex, month);
+                text = Texts.Get("fd_lot_held", months);
+            }
+            else if (landValue > 0f)
+            {
+                text = Texts.Get("fd_lot_value");
+            }
+            return SharedLists.LotReport(state, months, landValue, text);
+        }
+
         internal void LotRemoved(LotUnit lot)
         {
             State.Damages.Forget(lot.data.lotIndex);
@@ -173,28 +214,90 @@ namespace FireDepartment.Game
             LotUnit lot = City.Lot(index);
             if (!City.CanBurn(lot) || IsBurning(index)) return false;
 
-            Vector3 center = lot.data.center;
             if (level == FireLevel.Small)
             {
+                Vector3 center = lot.data.center;
                 State.Active.Add(ActiveFire.Small(index, center.x, center.z, lot.data.builtMonth, FireLevels.SmallSeconds(dice)));
                 return true;
             }
 
+            StartFire(index, lot, level, chain, drill: false);
+            return true;
+        }
+
+        /// <summary>
+        /// Starts a fire drill at a random building: the crew is sent as to a real fire, but nothing is damaged. A building
+        /// with a station that is far enough is preferred; the second try takes any building that the crew can reach.
+        /// <paramref name="drill"/> is the fire when the drill started.
+        /// </summary>
+        internal DrillStart StartDrill(out ActiveFire drill)
+        {
+            drill = null;
+            if (!enabled) return DrillStart.NoBuilding;
+            if (DrillRuns) return DrillStart.Running;
+            if (SeriousFires() > 0) return DrillStart.RealFire;
+            if (!City.HasOpenStation) return DrillStart.NoStation;
+
+            int index = LotPicker.Pick(City.LotCount, lotIndex => DrillWeightOf(lotIndex, far: true), dice);
+            if (index < 0) index = LotPicker.Pick(City.LotCount, lotIndex => DrillWeightOf(lotIndex, far: false), dice);
+            if (index < 0) return DrillStart.NoBuilding;
+
+            drill = StartFire(index, City.Lot(index), FireLevel.Large, 1, drill: true);
+            return DrillStart.Started;
+        }
+
+        /// <summary>True while a fire drill burns.</summary>
+        internal bool DrillRuns
+        {
+            get
+            {
+                foreach (ActiveFire fire in State.Active)
+                {
+                    if (fire.Drill) return true;
+                }
+                return false;
+            }
+        }
+
+        // A drill needs a building that can burn and is occupied, with a crew in reach. The far test: a safe forecast and a station
+        // at least Drills.MinDrive metres away.
+        private double DrillWeightOf(int index, bool far)
+        {
+            LotUnit lot = City.Lot(index);
+            if (!City.CanBurn(lot) || !City.IsOccupied(lot) || IsBurning(index)) return 0.0;
+
+            FireForecast forecast = City.Forecast(lot, out int station);
+            if (forecast.NoCover != NoCover.None) return 0.0;
+            if (!far) return 1.0;
+            if (FireRules.LevelOf(forecast.Score) != Safety.Safe) return 0.0;
+
+            Vector3 way = City.Lot(station).data.center - lot.data.center;
+            way.y = 0f;
+            return way.magnitude >= Drills.MinDrive ? 1.0 : 0.0;
+        }
+
+        // The one place where a fire starts: the crews are sent and the fire is added. A drill is not remembered in the history.
+        private ActiveFire StartFire(int index, LotUnit lot, FireLevel level, int chain, bool drill)
+        {
             double limitFactor = FireSchedule.LimitFactor(dice);
             FireForecast forecast = City.Forecast(lot, out int station, limitFactor);
             Dispatch dispatch = Dispatch.Plan(level, lot.data.floorsReal, City.Offer(City.Lot(station), forecast),
                 () => City.OtherStations(lot, station, limitFactor), State.Fleet, State.Clock, CrewsNear(lot, forecast));
             forecast = dispatch.Forecast;
             if (dispatch.Crews.Count > 0) station = dispatch.Crews[0].Station;
+            if (drill) forecast = Drills.Forecast(forecast);
+
+            Vector3 center = lot.data.center;
             ActiveFire fire = new ActiveFire(index, center.x, center.z, lot.data.builtMonth, station, forecast).With(level, chain, dispatch.Crews, dispatch.AllBusy);
+            if (drill) fire.AsDrill();
             State.Active.Add(fire);
-            State.History.RememberFire(index, City.Month);
+            if (!drill) State.History.RememberFire(index, City.Month);
             ModLog.Info(string.Format(CultureInfo.InvariantCulture,
-                "Fire in lot {0} ({1}, {2} floors, {9}, {10} units), station {3}: arrival {4:0} s, control {5:0} s, limit {6:0} s, cover {7}, saved {8}",
+                "Fire in lot {0} ({1}, {2} floors, {9}, {10} units), station {3}: arrival {4:0} s, control {5:0} s, limit {6:0} s, cover {7}, saved {8}{11}",
                 index, City.KindOf(lot), lot.data.floorsReal, station, forecast.Arrival, forecast.Control, forecast.Limit, forecast.NoCover, forecast.Saved,
-                level, dispatch.Crews.Sum(c => c.Engines + c.Ladders)));
+                level, dispatch.Crews.Sum(c => c.Engines + c.Ladders), drill ? ", drill" : ""));
             Started?.Invoke(fire);
-            return true;
+            return fire;
         }
 
         // Crews that drive home now and can be at this building in a short time.
@@ -213,7 +316,8 @@ namespace FireDepartment.Game
             float soot = DamagedWall * DamageOf(lot);
             if (effects.Count == 0) return soot;
             ActiveFire fire = FireIn(lot.data.lotIndex);
-            return fire != null && effects.TryGetValue(fire, out FireEffects shown) ? Mathf.Max(soot, shown.Soot) : soot;
+            if (fire == null || fire.Drill) return soot; // a drill makes no smoke on the walls
+            return effects.TryGetValue(fire, out FireEffects shown) ? Mathf.Max(soot, shown.Soot) : soot;
         }
 
         /// <summary>How strong the damage of a building looks now, 0 to 1: it grows in a fire, and falls each month of the repair.</summary>
@@ -287,8 +391,8 @@ namespace FireDepartment.Game
         {
             if (burningDown.Contains(fire)) return;
             LotUnit lot = City.Lot(fire.LotIndex);
-            // The player turned fires off, or the building changed.
-            if (Settings.Current.fires == FireFrequency.Off || !City.IsSameBuilding(lot, fire.BuiltMonth))
+            // The player turned fires off, or the building changed. A drill ends only by its own rules: the option does not stop it.
+            if ((!fire.Drill && Settings.Current.fires == FireFrequency.Off) || !City.IsSameBuilding(lot, fire.BuiltMonth))
             {
                 Remove(fire);
                 return;
@@ -371,6 +475,15 @@ namespace FireDepartment.Game
 
         private void End(ActiveFire fire, LotUnit lot, FireOutcome outcome)
         {
+            if (fire.Drill)
+            {
+                // A drill: no damage, no count, no scar, no event, no land value. Only the messages and the other mods hear of it.
+                Remove(fire);
+                ModLog.Info("Fire drill in lot " + fire.LotIndex + ": " + outcome);
+                Ended?.Invoke(fire, outcome);
+                return;
+            }
+
             int month = City.Month;
             if (outcome != FireOutcome.Lost)
             {

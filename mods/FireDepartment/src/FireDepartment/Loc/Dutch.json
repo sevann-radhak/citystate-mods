@@ -5,6 +5,22 @@
       "text": "Brandveiligheidskaart"
     },
     {
+      "key": "fd_lot_burning",
+      "text": "Dit gebouw staat in brand."
+    },
+    {
+      "key": "fd_lot_damaged",
+      "text": "Brandschade. Maanden tot het herstel klaar is: {0}."
+    },
+    {
+      "key": "fd_lot_held",
+      "text": "Het gebouw is afgebrand. Maanden tot er een nieuw gebouw kan komen: {0}."
+    },
+    {
+      "key": "fd_lot_value",
+      "text": "De grondwaarde is lager: een brand in de buurt, of geen brandweer op tijd."
+    },
+    {
       "key": "fd_map_tooltip",
       "text": "Brandveiligheidskaart"
     },
@@ -194,23 +210,27 @@
     },
     {
       "key": "fd_new_title",
-      "text": "Wat is er nieuw"
+      "text": "Wat is er nieuw in Fire Department"
     },
     {
-      "key": "fd_new_130",
-      "text": "Nieuw: de brand die je ziet! Brandweerwagens spuiten water. Komen ze laat, dan is het gebouw gered maar beschadigd, en de reparatie duurt maanden. Een wagen op weg naar huis kan een nieuwe brand dichtbij overnemen."
+      "key": "fd_new_132",
+      "text": "Nieuw: brandoefeningen! Open de kaart Brandveiligheid en start een oefening: je wagens rijden, spuiten water, en er wordt niets beschadigd. Vuur en de lichten van de wagens schijnen nu de hele nacht."
     },
     {
-      "key": "fd_new_130_older",
-      "text": "Nieuw: auto's maken plaats voor je brandweerwagens, en de wagens spuiten water. Grote branden hebben meer wagens nodig en kunnen zich verspreiden. Komen ze laat, dan blijft het gebouw beschadigd. Moeilijkheid Dynamisch past zich aan je stad aan: zie de opties."
+      "key": "fd_new_132_130",
+      "text": "Nieuw: brandoefeningen! Start er één op de kaart Brandveiligheid: er wordt niets beschadigd. Wagens spuiten water. Een brandweer die te laat komt, redt het gebouw, maar het blijft maandenlang beschadigd. Vuur en de lichten van de wagens schijnen nu de hele nacht."
     },
     {
-      "key": "fd_new_130_first",
-      "text": "Nieuw: brandweerwagens! Ze rijden naar de brand, auto's maken plaats en ze spuiten water. Grote branden hebben meer wagens nodig en kunnen zich verspreiden. Komen ze laat, dan blijft het gebouw beschadigd. Moeilijkheid Dynamisch past zich aan je stad aan: zie de opties."
+      "key": "fd_new_132_older",
+      "text": "Nieuw: brandoefeningen! Start er één op de kaart Brandveiligheid: er wordt niets beschadigd. Auto's maken plaats, grote branden kunnen zich verspreiden. Moeilijkheid Dynamisch past zich aan je stad aan. Vuur en de lichten van de wagens schijnen nu de hele nacht."
+    },
+    {
+      "key": "fd_new_132_first",
+      "text": "Nieuw: brandoefeningen! Start er één op de kaart Brandveiligheid: er wordt niets beschadigd. Brandweerwagens rijden naar de brand, auto's maken plaats en ze spuiten water. Grote branden kunnen zich verspreiden. Moeilijkheid Dynamisch past zich aan je stad aan."
     },
     {
       "key": "fd_guide_2",
-      "text": "Bouw een Brandweerkazerne: menu Openbare voorzieningen, naast het Politiebureau. De eerste branden komen na 6 maanden, of kort nadat je eerste kazerne opent."
+      "text": "Bouw een Brandweerkazerne: menu Openbare voorzieningen, naast het Politiebureau. De eerste branden komen na 6 maanden, of kort nadat je eerste kazerne opent. Geen tijd te wachten? Start een brandoefening op de kaart Brandveiligheid."
     },
     {
       "key": "fd_guide_3",
@@ -255,6 +275,74 @@
     {
       "key": "fd_panel_units",
       "text": "Brandweerwagens onderweg: {0}. Kleine branden geblust door bewoners: {1}"
+    },
+    {
+      "key": "fd_vehicle_engine",
+      "text": "Brandweerwagen"
+    },
+    {
+      "key": "fd_vehicle_ladder",
+      "text": "Ladderwagen"
+    },
+    {
+      "key": "fd_drill_button",
+      "text": "Start een brandoefening"
+    },
+    {
+      "key": "fd_drill_running",
+      "text": "Brandoefening bezig"
+    },
+    {
+      "key": "fd_drill_start",
+      "text": "Brandoefening! De brandweer is onderweg."
+    },
+    {
+      "key": "fd_drill_end",
+      "text": "De oefening is voorbij. De brandweer was er na {0} s. Geen schade."
+    },
+    {
+      "key": "fd_drill_no_station",
+      "text": "Geen oefening: open eerst een brandweerkazerne."
+    },
+    {
+      "key": "fd_drill_no_building",
+      "text": "Geen oefening: geen brandweer kan een gebouw bereiken."
+    },
+    {
+      "key": "fd_drill_real_fire",
+      "text": "Nu geen oefening: er is een echte brand."
+    },
+    {
+      "key": "fd_lot_drill",
+      "text": "Dit is een brandoefening."
+    },
+    {
+      "key": "fd_other_title",
+      "text": "Andere brandweerkazernes"
+    },
+    {
+      "key": "fd_other_text",
+      "text": "Een andere bron voegt brandweerkazernes toe. Deze mod werkt ermee, maar beschermt ze niet in je spel. Maak een kopie van je stad voordat je die bron verwijdert."
+    },
+    {
+      "key": "fd_other_line",
+      "text": "De brandweerkazernes komen uit een andere bron: deze mod beschermt ze niet in je spel."
+    },
+    {
+      "key": "fd_vote_title",
+      "text": "Je brandweer heeft een gebouw gered!"
+    },
+    {
+      "key": "fd_vote_text",
+      "text": "Als je Fire Department leuk vindt, helpt een stem op Steam andere spelers het te vinden. Dit bericht komt maar één keer."
+    },
+    {
+      "key": "fd_vote_open",
+      "text": "Open de Steam-pagina"
+    },
+    {
+      "key": "fd_vote_no",
+      "text": "Nee, bedankt"
     }
   ]
 }

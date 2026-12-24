@@ -2,7 +2,7 @@
 
 Fires and fire stations for Citystate Metropolis. A building burns, and your nearest station must reach it in time.
 
-**Version:** 1.3.0 · **Languages:** 14 · **License:** MIT
+**Version:** 1.3.2 · **Languages:** 14 · **License:** MIT
 
 ## Why
 
@@ -11,13 +11,14 @@ The game has police, schools and hospitals, but no fire stations. This mod adds 
 ## What it does
 
 - **Fire stations.** Services menu, next to the Police Station. A real public service with a lot, staff, costs, budget and capacity. It uses the building styles of the police station.
-- **Fires.** Homes, shops, offices and factories can burn, with flames, smoke and light on the walls in the evening. More buildings, more fires. A factory burns more often than a shop, and a shop more often than a home. Trash and a low education raise the risk.
+- **Fires.** Homes, shops, offices and factories can burn, with flames, smoke and light on the walls in the evening and at night. More buildings, more fires. A factory burns more often than a shop, and a shop more often than a home. Trash and a low education raise the risk.
 - **The crew must arrive in time.** The distance, the traffic, the staff and budget of the station and the height of the building decide.
 - **A lost building burns down.** The lot stays empty for 6 months. Then the game builds there again.
 - **Damaged buildings.** A crew that comes late saves the building, but it stays dark and dirty and the land value is lower. The repair takes up to 9 months.
 - **Small to extreme fires.** People put out almost half of the fires before anybody calls. A large fire needs two engines and often a ladder truck, an extreme one needs three engines and help from a second station. With too few trucks the work takes longer.
 - **Fires can spread.** Only when nobody arrives in time, only to a building that is very near, and not more than three buildings in a row.
-- **Fire safety map.** The flame in the maps menu of the game, at the bottom left. Each building is green (safe), yellow (uncertain) or red (lost), before a fire starts. The panel shows your stations, the fires of the last 12 months and the last fires with the reason of each loss. It hides by itself while you use a tool or a window of the game, and the colors stay.
+- **Fire safety map.** The flame at the top of the maps menu of the game, at the left. Each building is green (safe), yellow (uncertain) or red (lost), before a fire starts. The panel shows your stations, the fires of the last 12 months and the last fires with the reason of each loss. It hides by itself while you use a tool or a window of the game, and the colors stay.
+- **Fire drill.** The button is in the panel of the Fire safety map. Your trucks drive to a building and spray water. Nothing is damaged, and the numbers of your city do not change.
 - **Fire trucks.** The fire trucks of your station drive to the fire with flashing red and white lights, each truck in its own rhythm, and a siren, spray water until the fire is out and go home. On the way home they take a new fire near them when they are faster than the station. A ladder truck comes to buildings of 7 floors or more. Cars go to the side, wait at the next junction and drive around the trucks at a fire. On the way home the trucks drive like the other cars.
 - **Clear messages.** Each fire has an icon above the building and a message that says if the crew will be in time, and why not. The message stays until the fire ends. A click moves the camera there.
 - **Your difficulty.** Fires: Off, Low, Normal, High or Dynamic. Dynamic gives a good city more work and a city with losses a pause. You can also keep every building: a fire then only damages it. On or off, each one: spreading fires, lower land value after a fire and where no crew can come in time, fire trucks on the roads, their siren, cars that make way.
@@ -28,7 +29,8 @@ The game has police, schools and hospitals, but no fire stations. This mod adds 
 2. You have time: the first fire comes 6 months after you install the mod, or one month after your first station opens.
 3. No fires yet? The panel of the Fire safety map says why: too few buildings, the months until the first fire, or fires are off.
 4. Build a station. It opens when it has staff, so your city needs free workers.
-5. Open the Fire safety map and look for red and yellow buildings. A second station, more budget or less traffic makes them green.
+5. Start a fire drill in the panel of the Fire safety map to see your crew at work.
+6. Open the Fire safety map and look for red and yellow buildings. A second station, more budget or less traffic makes them green.
 
 There is no default key. You can set one for the map in the key settings of the game.
 
@@ -73,6 +75,7 @@ How many stations? This is the share of fires that take the building in a real c
 - When a game update changes the parts that protect the save, the mod adds no stations until it has an update.
 - When the game gets its own fire stations, the mod uses them and adds none.
 - An error in the mod never stops a save or a load of the game.
+- When the fire stations come from another mod, this mod works with them but does not protect them in your save. A message tells you.
 
 It works by itself and with other mods. Tested together with City Advisor and Save Guard (both optional).
 

@@ -18,6 +18,9 @@ namespace FireDepartment.ContractTests
     /// </summary>
     public class BuiltModTests
     {
+        // A member of a generic method of the mod has an open type: any type closes it.
+        private static readonly Type[] AnyType = { typeof(Delegate) };
+
         private readonly ITestOutputHelper output;
 
         public BuiltModTests(ITestOutputHelper output)
@@ -47,7 +50,7 @@ namespace FireDepartment.ContractTests
                     count++;
                     try
                     {
-                        mod.ResolveMember(MetadataTokens.GetToken(handle));
+                        mod.ResolveMember(MetadataTokens.GetToken(handle), null, AnyType);
                     }
                     catch (Exception)
                     {

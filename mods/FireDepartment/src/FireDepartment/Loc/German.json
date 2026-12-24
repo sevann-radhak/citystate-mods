@@ -5,6 +5,22 @@
       "text": "Brandschutzkarte"
     },
     {
+      "key": "fd_lot_burning",
+      "text": "Dieses Gebäude brennt."
+    },
+    {
+      "key": "fd_lot_damaged",
+      "text": "Brandschaden. Monate bis zum Ende der Reparatur: {0}."
+    },
+    {
+      "key": "fd_lot_held",
+      "text": "Das Gebäude ist abgebrannt. Monate, bis ein neues Gebäude kommen kann: {0}."
+    },
+    {
+      "key": "fd_lot_value",
+      "text": "Der Grundstückswert ist niedriger: ein Brand in der Nähe, oder keine Feuerwehr rechtzeitig."
+    },
+    {
       "key": "fd_map_tooltip",
       "text": "Brandschutzkarte"
     },
@@ -194,23 +210,27 @@
     },
     {
       "key": "fd_new_title",
-      "text": "Neuigkeiten"
+      "text": "Neu in Fire Department"
     },
     {
-      "key": "fd_new_130",
-      "text": "Neu: Brände, die man sieht! Feuerwehrwagen spritzen Wasser. Kommen sie spät, ist das Gebäude gerettet, aber beschädigt, und die Reparatur dauert Monate. Ein Wagen auf dem Heimweg kann einen nahen neuen Brand übernehmen."
+      "key": "fd_new_132",
+      "text": "Neu: Brandübungen! Öffne die Karte Brandschutz und starte eine Übung: deine Wagen fahren los, spritzen Wasser, und nichts wird beschädigt. Feuer und Wagenlichter leuchten jetzt die ganze Nacht."
     },
     {
-      "key": "fd_new_130_older",
-      "text": "Neu: Autos machen deinen Feuerwehrwagen Platz, und die Wagen spritzen Wasser. Große Brände brauchen mehr Wagen und können sich ausbreiten. Kommen sie spät, bleibt das Gebäude beschädigt. Die Schwierigkeit Dynamisch passt sich deiner Stadt an: siehe Optionen des Mods."
+      "key": "fd_new_132_130",
+      "text": "Neu: Brandübungen! Starte eine auf der Karte Brandschutz: nichts wird beschädigt. Wagen spritzen Wasser. Eine Feuerwehr, die zu spät kommt, rettet das Gebäude, aber es bleibt monatelang beschädigt. Feuer und Wagenlichter leuchten jetzt die ganze Nacht."
     },
     {
-      "key": "fd_new_130_first",
-      "text": "Neu: Feuerwehrwagen! Sie fahren zum Brand, Autos machen Platz, und sie spritzen Wasser. Große Brände brauchen mehr Wagen und können sich ausbreiten. Kommen sie spät, bleibt das Gebäude beschädigt. Die Schwierigkeit Dynamisch passt sich deiner Stadt an: siehe Optionen."
+      "key": "fd_new_132_older",
+      "text": "Neu: Brandübungen! Starte eine auf der Karte Brandschutz: nichts wird beschädigt. Autos machen Platz, große Brände können sich ausbreiten. Die Schwierigkeit Dynamisch passt sich deiner Stadt an. Feuer und Wagenlichter leuchten jetzt die ganze Nacht."
+    },
+    {
+      "key": "fd_new_132_first",
+      "text": "Neu: Brandübungen! Starte eine auf der Karte Brandschutz: nichts wird beschädigt. Feuerwehrwagen fahren zum Brand, Autos machen Platz, und sie spritzen Wasser. Große Brände können sich ausbreiten. Die Schwierigkeit Dynamisch passt sich deiner Stadt an."
     },
     {
       "key": "fd_guide_2",
-      "text": "Baue eine Feuerwache: Menü „Öffentliche Einrichtungen“, neben der Polizeiwache. Die ersten Brände kommen nach 6 Monaten oder kurz nach Eröffnung deiner ersten Wache."
+      "text": "Baue eine Feuerwache: Menü „Öffentliche Einrichtungen“, neben der Polizeiwache. Die ersten Brände kommen nach 6 Monaten oder kurz nach Eröffnung deiner ersten Wache. Keine Zeit zu warten? Starte eine Brandübung auf der Karte Brandschutz."
     },
     {
       "key": "fd_guide_3",
@@ -255,6 +275,74 @@
     {
       "key": "fd_panel_units",
       "text": "Fahrzeuge im Einsatz: {0}. Kleine Brände, von Bewohnern gelöscht: {1}"
+    },
+    {
+      "key": "fd_vehicle_engine",
+      "text": "Löschfahrzeug"
+    },
+    {
+      "key": "fd_vehicle_ladder",
+      "text": "Drehleiter"
+    },
+    {
+      "key": "fd_drill_button",
+      "text": "Brandübung starten"
+    },
+    {
+      "key": "fd_drill_running",
+      "text": "Brandübung läuft"
+    },
+    {
+      "key": "fd_drill_start",
+      "text": "Brandübung! Die Feuerwehr ist unterwegs."
+    },
+    {
+      "key": "fd_drill_end",
+      "text": "Die Übung ist vorbei. Die Feuerwehr war nach {0} s da. Kein Schaden."
+    },
+    {
+      "key": "fd_drill_no_station",
+      "text": "Keine Übung: Eröffne zuerst eine Feuerwache."
+    },
+    {
+      "key": "fd_drill_no_building",
+      "text": "Keine Übung: Keine Feuerwehr erreicht ein Gebäude."
+    },
+    {
+      "key": "fd_drill_real_fire",
+      "text": "Jetzt keine Übung: Es brennt wirklich."
+    },
+    {
+      "key": "fd_lot_drill",
+      "text": "Das ist eine Brandübung."
+    },
+    {
+      "key": "fd_other_title",
+      "text": "Andere Feuerwachen"
+    },
+    {
+      "key": "fd_other_text",
+      "text": "Eine andere Quelle fügt Feuerwachen hinzu. Diese Mod arbeitet mit ihnen, schützt sie aber nicht in deinem Spielstand. Bevor du diese Quelle entfernst, sichere eine Kopie deiner Stadt."
+    },
+    {
+      "key": "fd_other_line",
+      "text": "Die Feuerwachen stammen aus einer anderen Quelle: Diese Mod schützt sie nicht in deinem Spielstand."
+    },
+    {
+      "key": "fd_vote_title",
+      "text": "Deine Feuerwehr hat ein Gebäude gerettet!"
+    },
+    {
+      "key": "fd_vote_text",
+      "text": "Wenn dir Fire Department gefällt, hilft eine Bewertung auf Steam anderen Spielern, es zu finden. Diese Meldung kommt nur einmal."
+    },
+    {
+      "key": "fd_vote_open",
+      "text": "Steam-Seite öffnen"
+    },
+    {
+      "key": "fd_vote_no",
+      "text": "Nein, danke"
     }
   ]
 }

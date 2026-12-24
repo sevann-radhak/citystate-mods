@@ -23,6 +23,9 @@ namespace FireDepartment.Game
         // The version of the last "What's new" card the player has seen. Empty: the version 1.0.0.
         public string seenVersion = "";
 
+        // The player was asked for a vote on Steam (once, by a click or a close).
+        public bool voteAsked;
+
         private static SGCodeMod mod;
 
         internal static Settings Current { get; private set; } = new Settings();

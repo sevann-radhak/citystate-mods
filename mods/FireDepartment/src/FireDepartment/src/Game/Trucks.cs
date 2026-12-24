@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using FireDepartment.Core;
+using FireDepartment.UI;
 using UnityEngine;
 
 namespace FireDepartment.Game
@@ -32,6 +33,7 @@ namespace FireDepartment.Game
         // A crew on its way home that takes a new fire: seconds to turn around, mean speed (metres per second), and how many crews are asked.
         private const double TurnSeconds = 5.0;
         private const double NearSpeed = 14.0;
+        private const double MostSpeed = 100.0; // metres per second: no truck drives so fast
         private const int NearCrews = 3;
 
         private sealed class Run
@@ -39,6 +41,7 @@ namespace FireDepartment.Game
             public ActiveFire Fire;
             public int StationLot, StationBuilt; // a lot number can get a new building while the trucks are out
             public int FireLot;
+            public int[] Ids; // one for each vehicle: the same from its departure to its return
             public Trip Trip;
             public double Arrival; // seconds of the drive to the fire
             public double RowStart; // metres at the end of the way for the trucks of earlier crews
@@ -72,6 +75,7 @@ namespace FireDepartment.Game
         private Action updateTraffic;
         private TruckGlow glow;
         private double lightClock; // real seconds of the lights: it stands still in pause
+        private static int nextId; // the last id of a vehicle, for all trips of the mod
 
         /// <summary>The trucks and the cars of the game.</summary>
         internal Traffic Traffic => traffic;
@@ -178,6 +182,88 @@ namespace FireDepartment.Game
             if (crew.Near < 0 || !TakeFire(fire, crew, rowStart)) StartTrip(fire, crew, rowStart);
         });
 
+        // ---------- the vehicles for other mods ----------
+
+        /// <summary>The trucks of a station that are on their way: place, heading, speed and destination. Empty when the trucks are off.</summary>
+        internal List<IDictionary<string, object>> FleetOf(int stationLot)
+        {
+            var list = new List<IDictionary<string, object>>();
+            if (!Settings.Current.trucks) return list;
+
+            foreach (Run run in runs)
+            {
+                if (!StationStands(run, stationLot)) continue;
+                for (int k = 0; k < run.Trip.Count; k++)
+                {
+                    VehicleState state = run.Trip.Vehicle(k);
+                    if (!Listed(state)) continue;
+
+                    RoadPoint at = state.Path.At(state.Distance);
+                    RoadPoint direction = state.Path.At(state.Distance + 2.0) - state.Path.At(state.Distance - 2.0);
+                    double speed = state.Phase == VehiclePhase.OnSite ? 0.0 : run.OnRoad[k].Speed;
+                    int destination = state.Phase == VehiclePhase.Returning ? stationLot : run.FireLot;
+                    list.Add(SharedLists.Vehicle(run.Ids[k], stationLot, state.Type.Id, Texts.Get("fd_vehicle_" + state.Type.Id),
+                        SharedLists.StateOf(state.Phase), (float)at.X, (float)at.Y, (float)at.Z,
+                        SharedLists.Heading(direction.X, direction.Z), (float)speed, destination));
+                }
+            }
+            return list;
+        }
+
+        /// <summary>The rest of the way of a truck that drives to its fire, or on its way home. Empty when it stands at the fire, or is unknown.</summary>
+        internal float[] RouteOf(int stationLot, int id)
+        {
+            if (!Settings.Current.trucks) return Array.Empty<float>();
+
+            foreach (Run run in runs)
+            {
+                if (!StationStands(run, stationLot)) continue;
+                for (int k = 0; k < run.Trip.Count; k++)
+                {
+                    if (run.Ids[k] != id) continue;
+
+                    VehicleState state = run.Trip.Vehicle(k);
+                    if (!Listed(state)) return Array.Empty<float>();
+                    if (state.Phase == VehiclePhase.Driving)
+                    {
+                        // A trip from the station stops each truck at its place. A trip from the road: the end of the way.
+                        double stop = run.FromLeg == null ? run.Trip.StopOf(k) : double.PositiveInfinity;
+                        return SharedLists.Rest(state.Path, state.Distance, stop);
+                    }
+                    return state.Phase == VehiclePhase.Returning ? SharedLists.Rest(state.Path, state.Distance) : Array.Empty<float>();
+                }
+            }
+            return Array.Empty<float>();
+        }
+
+        /// <summary>How many vehicles <see cref="FleetOf"/> gives for this station, without making them.</summary>
+        internal int OutOf(int stationLot)
+        {
+            if (!Settings.Current.trucks) return 0;
+
+            int count = 0;
+            foreach (Run run in runs)
+            {
+                if (!StationStands(run, stationLot)) continue;
+                for (int k = 0; k < run.Trip.Count; k++)
+                {
+                    if (Listed(run.Trip.Vehicle(k))) count++;
+                }
+            }
+            return count;
+        }
+
+        // The station of a trip is still the same building: its trucks are listed.
+        private static bool StationStands(Run run, int stationLot)
+        {
+            if (run.StationLot != stationLot) return false;
+            LotUnit station = City.Lot(stationLot);
+            return station != null && station.serviceType == ServiceType.Fire && station.data.builtMonth == run.StationBuilt;
+        }
+
+        // A vehicle in the list has a state of the contract and a path.
+        private static bool Listed(VehicleState state) => SharedLists.StateOf(state.Phase) != null && state.Path != null;
+
         // ---------- a new fire near a crew that drives home ----------
 
         /// <summary>The crews that drive home now, with the seconds that they need to a new fire. The nearest ones only: each one needs a route.</summary>
@@ -262,6 +348,7 @@ namespace FireDepartment.Game
                 StationLot = old.StationLot,
                 StationBuilt = old.StationBuilt,
                 FireLot = fire.LotIndex,
+                Ids = new int[count],
                 Trip = new Trip(types, 0.0, drive, rowStart),
                 Arrival = drive,
                 RowStart = rowStart,
@@ -281,6 +368,7 @@ namespace FireDepartment.Game
             for (int k = 0; k < count; k++)
             {
                 int from = front.First + k;
+                run.Ids[k] = old.Ids[from];
                 run.Trucks[k] = old.Trucks[from];
                 old.Trucks[from] = null;
                 onRoad.Remove(old.OnRoad[from]);
@@ -316,6 +404,7 @@ namespace FireDepartment.Game
                 StationLot = crew.Station,
                 StationBuilt = station.data.builtMonth,
                 FireLot = fire.LotIndex,
+                Ids = new int[chosen.Count],
                 Trip = new Trip(chosen, fire.Elapsed - crew.Departure, crew.Arrival - crew.Departure, rowStart),
                 Arrival = crew.Arrival - crew.Departure,
                 RowStart = rowStart,
@@ -324,6 +413,7 @@ namespace FireDepartment.Game
             };
             for (int k = 0; k < chosen.Count; k++)
             {
+                run.Ids[k] = ++nextId;
                 run.OnRoad[k] = new RoadTruck { Length = chosen[k].Length };
                 onRoad.Add(run.OnRoad[k]);
                 TruckModel model = TruckModel.Get(chosen[k]);
@@ -496,6 +586,7 @@ namespace FireDepartment.Game
             if (seconds > 0f)
             {
                 road.Speed = role == road.Role && route == road.Route ? Math.Abs(place - road.Place) / seconds : 0.0;
+                if (road.Speed > MostSpeed) road.Speed = 0.0; // put there by the load of a city, not driven
                 road.Standing = role == TruckRole.Standing ? road.Standing + seconds : 0.0;
             }
             if (role != TruckRole.Normal) road.Ahead = double.PositiveInfinity;

@@ -11,6 +11,7 @@ namespace FireDepartment
             ModLog.Begin(this);
             ModLog.Try("Settings", () => Settings.Load(this));
             Patches.Apply(Harmony);
+            ModLog.Try("Lists for other mods", Offers.Begin);
             ModLog.Try("Events", () =>
             {
                 SGModAPI.DayPassed += () => FireRunner.Current?.Day();
