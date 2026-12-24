@@ -49,6 +49,7 @@ namespace CityAdvisor.src.UI
         private GameObject planHost;
         private RectTransform planRect;
         private GameObject cardHost;   // 1.7.0 A6: the home card's own canvas, at the windows' order
+        private GameObject vehicleCardHost;   // 1.8.1: the vehicle card's own canvas, over the alerts and the windows
         private TMPro.TMP_FontAsset font;
         private Action<int> onClick;
         private Func<Category, ServiceKind, Sprite> iconOf;
@@ -287,6 +288,9 @@ namespace CityAdvisor.src.UI
         /// <summary>1.7.0 A6: the canvas of the home card. Same scale as the map, at the windows' order.</summary>
         internal RectTransform CardRect => cardHost != null ? (RectTransform)cardHost.transform : null;
 
+        /// <summary>1.8.1: the canvas of the vehicle card. Same scale as the map, over the alerts and the windows.</summary>
+        internal RectTransform VehicleCardRect => vehicleCardHost != null ? (RectTransform)vehicleCardHost.transform : null;
+
         /// <summary>1.7.0 A6: a rectangle in screen pixels (origin at the bottom left) as a rectangle of the map canvas.</summary>
         internal Rect ScreenToCanvas(Rect screen)
         {
@@ -319,6 +323,8 @@ namespace CityAdvisor.src.UI
             planHost = NewCanvas("City Advisor Plan Pin", false);
             planRect = (RectTransform)planHost.transform;
             cardHost = NewCanvas("City Advisor Card", true, atWindows: true);   // 1.7.0 A6; S1: a raycaster, so the card's buttons answer
+            vehicleCardHost = NewCanvas("City Advisor Vehicle Card", true);
+            PutOnTop(vehicleCardHost.GetComponent<Canvas>());
             ApplyHidden();   // Made while the loading screen or the tour is up: starts hidden
             font = SGModUIResources._?.label.font;
             CreateSuggestion();
@@ -374,6 +380,22 @@ namespace CityAdvisor.src.UI
             scaler.matchWidthOrHeight = 0.5f;
             GameCanvas.Follow(scaler);
             return go;
+        }
+
+        /// <summary>1.8.1: over the alerts and the windows (LayerOrder.CardsOf). Another mod draws its icons at the order of the alerts.</summary>
+        private static void PutOnTop(Canvas canvas)
+        {
+            Canvas alert = MainInterface._?.alertCanvas;
+            Canvas windows = WindowCanvas();
+            Canvas low = windows != null ? windows : alert;
+            if (low == null)
+            {
+                return;   // The game's UI is not ready: the order of NewCanvas stays
+            }
+            Canvas other = alert != null ? alert : low;
+            (int layer, int order) = LayerOrder.CardsOf(other.sortingLayerID, other.sortingOrder, low.sortingLayerID, low.sortingOrder);
+            canvas.sortingLayerID = layer;
+            canvas.sortingOrder = order;
         }
 
         // The building hover card: a short text on what the building has (state, cause, fix). The mod draws it itself:
@@ -657,9 +679,15 @@ namespace CityAdvisor.src.UI
                 UnityEngine.Object.Destroy(cardHost);
             }
 
+            if (vehicleCardHost != null)
+            {
+                UnityEngine.Object.Destroy(vehicleCardHost);
+            }
+
             host = null;
             planHost = null;
             cardHost = null;
+            vehicleCardHost = null;
             requestedHidden = false;
             requestedPlanHidden = false;
             pool.Clear();
@@ -766,6 +794,10 @@ namespace CityAdvisor.src.UI
             {
                 cardHost.SetActive(markersOn);
             }
+            if (vehicleCardHost != null && vehicleCardHost.activeSelf != markersOn)
+            {
+                vehicleCardHost.SetActive(markersOn);   // 1.8.1: the vehicle card goes with the markers, as before
+            }
         }
 
         private readonly Vector3[] panelCorners = new Vector3[4];   // Reused by every frame (P-03)
@@ -813,6 +845,7 @@ namespace CityAdvisor.src.UI
             GameCanvas.Follow(host.GetComponent<CanvasScaler>());
             GameCanvas.Follow(planHost != null ? planHost.GetComponent<CanvasScaler>() : null);
             GameCanvas.Follow(cardHost != null ? cardHost.GetComponent<CanvasScaler>() : null);   // S3: the home card follows the UI scale too
+            GameCanvas.Follow(vehicleCardHost != null ? vehicleCardHost.GetComponent<CanvasScaler>() : null);
             bool hostOn = host.activeInHierarchy;
             Rect rect = canvasRect.rect;
             Rect? under = hostOn ? PanelArea(panel) : null;

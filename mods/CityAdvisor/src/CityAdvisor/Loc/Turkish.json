@@ -5399,6 +5399,22 @@
     {
       "key": "cityadvisor.whatsnew.v180.trucks.body",
       "text": "Fire Department ile her aracı ve rotasını takip et."
+    },
+    {
+      "key": "cityadvisor.lotEvent.valueTitle",
+      "text": "Kaybedilen arazi değeri"
+    },
+    {
+      "key": "cityadvisor.keyNotice.title",
+      "text": "İki mod aynı tuşu kullanıyor"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v181.keys.title",
+      "text": "Ortak tuş uyarısı"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v181.keys.body",
+      "text": "City Advisor, başka bir mod onun tuşunu kullanırsa sizi uyarır."
     }
   ]
 }

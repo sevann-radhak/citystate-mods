@@ -58,17 +58,17 @@ namespace CityAdvisor.Tests
         }
 
         [Fact]
-        public void A170PlayerSeesTheTruckCardAndTheFireCard()
+        public void A170PlayerSeesTheTruckKeyAndFireCards()
         {
-            Assert.Equal(new[] { TextKeys.WhatsNewV180TrucksTitle, TextKeys.WhatsNewV171FireTitle }, WhatsNew.CardsFor("1.7.0").Select(c => c.TitleKey));
+            Assert.Equal(new[] { TextKeys.WhatsNewV180TrucksTitle, TextKeys.WhatsNewV181KeysTitle, TextKeys.WhatsNewV171FireTitle }, WhatsNew.CardsFor("1.7.0").Select(c => c.TitleKey));
         }
 
         [Theory]
         [InlineData("1.7.1")]
         [InlineData("1.7.2")]
-        public void A171And172PlayersSeeOnlyTheTruckCard(string lastSeen)
+        public void A171And172PlayersSeeTheTruckAndKeyCards(string lastSeen)
         {
-            Assert.Equal(new[] { TextKeys.WhatsNewV180TrucksTitle }, WhatsNew.CardsFor(lastSeen).Select(c => c.TitleKey));
+            Assert.Equal(new[] { TextKeys.WhatsNewV180TrucksTitle, TextKeys.WhatsNewV181KeysTitle }, WhatsNew.CardsFor(lastSeen).Select(c => c.TitleKey));
         }
 
         [Fact]
@@ -86,8 +86,14 @@ namespace CityAdvisor.Tests
             Assert.Equal(new[] { "t.c", "t.small" }, WhatsNew.CardsFor(table, "1.2.1", "1.3.1").Select(c => c.TitleKey));
         }
 
+        [Fact]
+        public void A180PlayerSeesOnlyTheKeyCard()
+        {
+            Assert.Equal(new[] { TextKeys.WhatsNewV181KeysTitle }, WhatsNew.CardsFor("1.8.0").Select(c => c.TitleKey));
+        }
+
         [Theory]
-        [InlineData("1.8.0")]
+        [InlineData("1.8.1")]
         [InlineData("2.0")]
         public void APlayerWhoSawThisVersionSeesNothing(string lastSeen)
         {
@@ -311,6 +317,7 @@ namespace CityAdvisor.Tests
         [InlineData("1.4.0")]
         [InlineData("1.3.1")]
         [InlineData("1.3.0")]
+        [InlineData("1.8.0")]
         [InlineData("1.7.2")]
         [InlineData("1.7.1")]
         [InlineData("1.2.1")]
@@ -339,24 +346,14 @@ namespace CityAdvisor.Tests
             foreach (string file in LocFiles.AllFiles())
             {
                 Dictionary<string, string> t = LocFiles.Load(file);
-                // 1.8.0: a player from 1.6.0 or older reads the truck card and the two cards of 1.7.0.
-                var news = new List<string>
+                // 1.8.1: the cards of each older version, as the window shows them.
+                foreach (string lastSeen in new[] { "1.0.0", "1.6.0", "1.7.0", "1.7.1", "1.7.2", "1.8.0" })
                 {
-                    t[TextKeys.WhatsNewTitle],
-                    t[TextKeys.WhatsNewV180TrucksTitle], t[TextKeys.WhatsNewV180TrucksBody],
-                    t[TextKeys.WhatsNewV170BusinessTitle], t[TextKeys.WhatsNewV170BusinessBody],
-                    t[TextKeys.WhatsNewV170BusTitle], t[TextKeys.WhatsNewV170BusBody],
-                };
-                Assert.True(Seconds(news, 3) <= 15.0, file + " news: " + Seconds(news, 3) + " s");
-
-                // 1.8.0: a player from 1.7.0 reads the truck card and the fire card.
-                var from170 = new List<string>
-                {
-                    t[TextKeys.WhatsNewTitle],
-                    t[TextKeys.WhatsNewV180TrucksTitle], t[TextKeys.WhatsNewV180TrucksBody],
-                    t[TextKeys.WhatsNewV171FireTitle], t[TextKeys.WhatsNewV171FireBody],
-                };
-                Assert.True(Seconds(from170, 2) <= 15.0, file + " news from 1.7.0: " + Seconds(from170, 2) + " s");
+                    IReadOnlyList<WhatsNewCard> cards = WhatsNew.CardsFor(lastSeen);
+                    var news = new List<string> { t[TextKeys.WhatsNewTitle] };
+                    news.AddRange(cards.SelectMany(c => new[] { t[c.TitleKey], t[c.BodyKey] }));
+                    Assert.True(Seconds(news, cards.Count) <= 15.0, file + " news from " + lastSeen + ": " + Seconds(news, cards.Count) + " s");
+                }
 
                 var tour = new List<string>();
                 for (int i = 1; i <= WelcomeTour.StepCount; i++)

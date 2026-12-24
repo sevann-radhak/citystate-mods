@@ -5395,6 +5395,22 @@
     {
       "key": "cityadvisor.whatsnew.v180.trucks.body",
       "text": "Con Fire Department, sigue cada camión y su ruta."
+    },
+    {
+      "key": "cityadvisor.lotEvent.valueTitle",
+      "text": "Valor del suelo perdido"
+    },
+    {
+      "key": "cityadvisor.keyNotice.title",
+      "text": "Dos mods usan la misma tecla"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v181.keys.title",
+      "text": "Aviso de tecla repetida"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v181.keys.body",
+      "text": "City Advisor te avisa si otro mod usa su tecla."
     }
   ]
 }

@@ -5399,6 +5399,22 @@
     {
       "key": "cityadvisor.whatsnew.v180.trucks.body",
       "text": "Fire Department가 있으면 각 소방차와 경로를 따라갈 수 있습니다."
+    },
+    {
+      "key": "cityadvisor.lotEvent.valueTitle",
+      "text": "잃은 토지 가치"
+    },
+    {
+      "key": "cityadvisor.keyNotice.title",
+      "text": "두 모드가 같은 키를 사용함"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v181.keys.title",
+      "text": "키 중복 경고"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v181.keys.body",
+      "text": "다른 모드가 같은 키를 쓰면 City Advisor가 알려 줍니다."
     }
   ]
 }

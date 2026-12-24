@@ -619,8 +619,8 @@ namespace CityAdvisor.Tests
             TextFormatter text = English();
             LotEvent e = Lots(("a", s => Lot("", 0, 3f, "No crew arrives in time."))).Of(1);
             LotListView view = LotEventText.Into(null, e, text);
-            Assert.Equal(text.Get(TextKeys.LotEventLandValue, 3), view.Title);
-            Assert.Equal(new[] { "No crew arrives in time." }, view.Event);
+            Assert.Equal(text.Get(TextKeys.LotEventValueTitle), view.Title);   // 1.8.1: a short title, and one line only
+            Assert.Equal(new[] { text.Get(TextKeys.LotEventLandValue, 3) }, view.Event);
             Assert.NotEqual(text.Get(TextKeys.LotEventTitle), view.Title);
             Assert.Null(LotEventText.Into(null, new LotEvent(LotEventKind.Other, 0, 0f, ""), text));
         }

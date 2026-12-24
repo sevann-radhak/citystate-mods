@@ -198,6 +198,9 @@ namespace CityAdvisor.src.Core.Localization
         public const string LotEventHeld = Prefix + "lotEvent.held";
         public const string LotEventHeldFix = Prefix + "lotEvent.heldFix";
         public const string LotEventLandValue = Prefix + "lotEvent.landValue";
+        public const string LotEventValueTitle = Prefix + "lotEvent.valueTitle";   // 1.8.1
+        public const string WhatsNewV181KeysTitle = Prefix + "whatsnew.v181.keys.title";   // 1.8.1
+        public const string WhatsNewV181KeysBody = Prefix + "whatsnew.v181.keys.body";
         public const string WhatsNewV180TrucksTitle = Prefix + "whatsnew.v180.trucks.title";
         public const string WhatsNewV180TrucksBody = Prefix + "whatsnew.v180.trucks.body";
 
@@ -386,6 +389,7 @@ namespace CityAdvisor.src.Core.Localization
         public const string ConfigRuleModsTooltip = Prefix + "config.ruleMods.tooltip";
         public const string ConfigKeys = Prefix + "config.keys";
         public const string ConfigKeyClash = Prefix + "config.keyClash";
+        public const string KeyNoticeTitle = Prefix + "keyNotice.title";   // 1.8.1
         public const string OtherModsTitle = Prefix + "otherMods.title";
         public const string OtherModsNote = Prefix + "otherMods.note";
         public const string OtherModsRow = Prefix + "otherMods.row";
