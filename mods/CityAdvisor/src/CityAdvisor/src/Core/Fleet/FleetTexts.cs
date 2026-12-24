@@ -25,8 +25,16 @@ namespace CityAdvisor.src.Core.Fleet
                 case FleetKind.SchoolBus: return text.Get(TextKeys.FleetSchoolBus);
                 case FleetKind.Ambulance: return text.Get(TextKeys.FleetAmbulance);
                 case FleetKind.Garbage: return text.Get(TextKeys.FleetGarbage);
+                case FleetKind.Fire: return text.Get(TextKeys.FleetFire);
                 default: return text.Get(TextKeys.FleetPolice);
             }
+        }
+
+        /// <summary>1.8.0: the name the other mod gives its vehicle; the vehicle name when it gives none.</summary>
+        public string Name(VehicleSnapshot v)
+        {
+            string own = v.Outside?.Name;
+            return string.IsNullOrEmpty(own) ? Name(v.Kind) : own;
         }
 
         /// <summary>The fleet in the options: "Garbage trucks", "Buses".</summary>
@@ -38,13 +46,24 @@ namespace CityAdvisor.src.Core.Fleet
                 case FleetKind.SchoolBus: return text.Get(TextKeys.FleetGroupSchoolBus);
                 case FleetKind.Ambulance: return text.Get(TextKeys.FleetGroupAmbulance);
                 case FleetKind.Garbage: return text.Get(TextKeys.FleetGroupGarbage);
+                case FleetKind.Fire: return text.Get(TextKeys.FleetGroupFire);
                 default: return text.Get(TextKeys.FleetGroupPolice);
             }
         }
 
-        /// <summary>"moving 32 km/h", "at a stop", "waiting", "parked".</summary>
+        /// <summary>"moving 32 km/h", "at a stop", "waiting", "parked". 1.8.0: "at the fire", "returning".</summary>
         public string State(VehicleSnapshot v)
         {
+            if (v.State == VehicleState.OnScene)
+            {
+                return text.Get(TextKeys.FleetOnScene);
+            }
+
+            if (v.Outside?.Returning == true)
+            {
+                return text.Get(TextKeys.FleetReturning);
+            }
+
             switch (v.State)
             {
                 case VehicleState.Moving: return text.Get(TextKeys.FleetMoving, Kmh(v.Speed));
@@ -63,20 +82,25 @@ namespace CityAdvisor.src.Core.Fleet
             string middle = v.Kind == FleetKind.Bus && lineNumber > 0
                 ? text.Get(TextKeys.FleetLine, lineNumber)
                 : ownerName ?? string.Empty;
-            return text.Get(TextKeys.FleetTooltip, Name(v.Kind), middle, State(v));
+            return text.Get(TextKeys.FleetTooltip, Name(v), middle, State(v));
         }
 
         /// <summary>The card title: "Bus · Line 2" for a bus on a line, else the vehicle name ("Garbage truck").</summary>
         public string CardTitle(VehicleSnapshot v, int lineNumber)
         {
             return v.Kind == FleetKind.Bus && lineNumber > 0
-                ? text.Get(TextKeys.FleetCardTitle, Name(v.Kind), text.Get(TextKeys.FleetLine, lineNumber))
-                : Name(v.Kind);
+                ? text.Get(TextKeys.FleetCardTitle, Name(v), text.Get(TextKeys.FleetLine, lineNumber))
+                : Name(v);
         }
 
         /// <summary>The card state: "on the road · 32 km/h", "at a stop · 0 km/h", "waiting · 0 km/h", "parked".</summary>
         public string CardState(VehicleSnapshot v)
         {
+            if (v.State == VehicleState.OnScene)
+            {
+                return text.Get(TextKeys.FleetOnScene);
+            }
+
             switch (v.State)
             {
                 case VehicleState.Moving: return text.Get(TextKeys.FleetCardState, text.Get(TextKeys.FleetOnRoad), Kmh(v.Speed));
@@ -93,8 +117,17 @@ namespace CityAdvisor.src.Core.Fleet
             {
                 case FollowEnd.Parked: return text.Get(TextKeys.FleetEndParked);
                 case FollowEnd.Gone: return text.Get(TextKeys.FleetEndGone);
+                case FollowEnd.Returned: return text.Get(TextKeys.FleetEndReturned);
                 default: return null;
             }
+        }
+
+        /// <summary>1.8.0: the fleet row of a station with trucks of another mod: "Vehicles: 6 in total, 2 out".</summary>
+        public string OutsideRow(int total, int onRoad, bool hasTotal)
+        {
+            return hasTotal
+                ? text.Get(TextKeys.DetailFleetOut, Math.Max(total, onRoad), onRoad)
+                : text.Get(TextKeys.DetailFleetOutOnly, onRoad);
         }
 
         /// <summary>The card button: "Follow" or "Stop following".</summary>

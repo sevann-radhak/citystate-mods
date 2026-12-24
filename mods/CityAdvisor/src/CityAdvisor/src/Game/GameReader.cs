@@ -145,6 +145,19 @@ namespace CityAdvisor.src.Game
             return building != null && building.data != null && building.serviceType == type ? building : null;
         }
 
+        /// <summary>The private school that gives a home this service (game build of 2026-12-24). Null when it is not one.</summary>
+        private static LotUnit PrivateSchoolOf(LotUnit[] lots, int index, ServiceType type)
+        {
+            if (index < 0 || index >= lots.Length)
+            {
+                return null;
+            }
+
+            LotUnit building = lots[index];
+            return building != null && building.data != null
+                && CityAdvisor.src.Core.Domain.ServiceRules.IsPrivateSchoolFor((int)building.serviceType, (int)type) ? building : null;
+        }
+
         private static float UsageOf(LotUnit service)
         {
             if (service == null)
@@ -185,7 +198,9 @@ namespace CityAdvisor.src.Game
             LotUnit school = ServiceLotOf(lots, index, type);
             if (school == null)
             {
-                return new SchoolLink(-1, 0f, 0f, 0f);
+                // A private school teaches the home as a public one does, but the city has no budget or places to give it: base 0, no plan.
+                LotUnit other = PrivateSchoolOf(lots, index, type);
+                return other != null ? new SchoolLink(index, other.realtime.serviceQuality, UsageOf(other), commute) : new SchoolLink(-1, 0f, 0f, 0f);
             }
 
             float quality = school.realtime.serviceQuality;
@@ -303,7 +318,7 @@ namespace CityAdvisor.src.Game
         }
 
 
-        /// <summary>The need of one lot for one service type. Null when the lot has no demand for it.</summary>
+        /// <summary>The need of one lot for one public service type. Null when the lot has no demand for it, or a private school serves it.</summary>
         private static ServiceNeed NeedOf(LotUnit[] lots, LotUnit lu, ServiceType type)
         {
             float users = LotManager.GetServiceUsage(lu.data, type);
@@ -311,6 +326,11 @@ namespace CityAdvisor.src.Game
             if (users <= 0f || !service.HasValue)
             {
                 return null;
+            }
+
+            if (PrivateSchoolOf(lots, SubOf(lu.data.serviceSubTo, type), type) != null)
+            {
+                return null;   // Its pupils are not in the public schools, and it is not a home without a school
             }
 
             int assigned = AssignedLot(lots, lu, type);

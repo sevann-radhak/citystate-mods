@@ -153,5 +153,24 @@ namespace CityAdvisor.Tests
         {
             Assert.Empty(CityAdvisor.src.Core.Robustness.ContractState.Ok.RuleMods);
         }
+
+        [Fact]
+        public void ModsOnFindsAMethodAndTheMoveNextOfACoroutine()
+        {
+            // 1.7.2: a coroutine such as Economy.DevelopLot is patched on its MoveNext, whose class is "<DevelopLot>d__N".
+            var hits = new[]
+            {
+                new PatchHit("wealth", "LotUtils.UpdateRealtimeStats", new[] { "Fire Department" }),
+                new PatchHit("build", "<DevelopLot>d__5.MoveNext", new string[0]),
+            };
+
+            Assert.True(PatchReport.ModsOn(hits, "Economy.DevelopLot"));
+            Assert.True(PatchReport.ModsOn(hits, "LotUtils.UpdateRealtimeStats"));
+            Assert.False(PatchReport.ModsOn(hits, "Economy.FloorsToBuild"));
+            Assert.False(PatchReport.ModsOn(null, "Economy.DevelopLot"));
+
+            Assert.Equal(new[] { "Fire Department" }, PatchReport.NamesOn(hits, "LotUtils.UpdateRealtimeStats").ToArray());
+            Assert.Empty(PatchReport.NamesOn(hits, "Economy.DevelopLot"));   // Patched, but no name known
+        }
     }
 }

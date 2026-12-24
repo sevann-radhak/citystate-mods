@@ -254,6 +254,30 @@ namespace CityAdvisor.Tests
         }
 
         [Fact]
+        public void AReadyListSaysHeldOnlyAfterTwoPassesMissedFromTheQueueOfAModOnly()
+        {
+            // 1.7.2: every line met. One pass missed: the usual text. Two in a row with another mod: the held text, with its name or without.
+            TextFormatter f = English();
+            LotCheckResult result = LotCheck.ForEmptyLot(new EmptyLotFacts { Missing = LotMissing.None, Classes = new[] { Class("LC") } });
+
+            Assert.Equal(f.Get(LotCheckKeys.Ok), LotCheckText.Build(result, f, 1, new[] { "Fire Department" }).Advice);
+            Assert.Equal(f.Get(LotCheckKeys.Held, "Fire Department"), LotCheckText.Build(result, f, 2, new[] { "Fire Department" }).Advice);
+            Assert.Contains("Fire Department", LotCheckText.Build(result, f, 3, new[] { "Fire Department" }).Advice);
+            Assert.Equal(f.Get(LotCheckKeys.HeldUnnamed), LotCheckText.Build(result, f, 2, new string[0]).Advice);
+            Assert.Equal(f.Get(LotCheckKeys.Ok), LotCheckText.Build(result, f).Advice);   // The old overload: no change
+        }
+
+        [Fact]
+        public void AListThatIsNotReadyNeverSaysHeld()
+        {
+            TextFormatter f = English();
+            LotCheckResult result = LotCheck.ForEmptyLot(new EmptyLotFacts { Missing = LotMissing.Road, Classes = new[] { Class("LC") } });
+
+            LotListView view = LotCheckText.Build(result, f, 5, new[] { "Fire Department" });
+            Assert.NotEqual(f.Get(LotCheckKeys.Held, "Fire Department"), view.Advice);
+        }
+
+        [Fact]
         public void ClassNamesAreTheGameNamesOrTheCode()
         {
             TextFormatter f = English();

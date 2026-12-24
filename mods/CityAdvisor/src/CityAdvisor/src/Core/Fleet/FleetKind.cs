@@ -14,6 +14,8 @@ namespace CityAdvisor.src.Core.Fleet
         Ambulance,
         Garbage,
         Police,
+        // 1.8.0: fire trucks published by another mod (Fire Department). Kept last: the setting stores the number.
+        Fire,
     }
 
     /// <summary>Helpers for <see cref="FleetKind"/>. Pure logic.</summary>
@@ -29,7 +31,7 @@ namespace CityAdvisor.src.Core.Fleet
         /// <summary>Every fleet, in the order of the options.</summary>
         public static readonly IReadOnlyList<FleetKind> All = new[]
         {
-            FleetKind.Bus, FleetKind.Garbage, FleetKind.Ambulance, FleetKind.Police, FleetKind.SchoolBus,
+            FleetKind.Bus, FleetKind.Garbage, FleetKind.Ambulance, FleetKind.Police, FleetKind.Fire, FleetKind.SchoolBus,
         };
 
         /// <summary>The fleet of a game agent type. Null for every other agent (cars, walkers, unknown types).</summary>
@@ -55,8 +57,21 @@ namespace CityAdvisor.src.Core.Fleet
                 case FleetKind.SchoolBus: return Category.Education;
                 case FleetKind.Ambulance: return Category.Health;
                 case FleetKind.Garbage: return Category.Waste;
+                case FleetKind.Fire: return Category.Security;
                 default: return Category.Security;
             }
+        }
+
+        /// <summary>1.8.0: every fleet a category filter shows. Security: police and fire trucks.</summary>
+        public static IReadOnlyList<FleetKind> AllForCategory(Category category)
+        {
+            if (category == Category.Security)
+            {
+                return new[] { FleetKind.Police, FleetKind.Fire };
+            }
+
+            FleetKind? kind = ForCategory(category);
+            return kind.HasValue ? new[] { kind.Value } : new FleetKind[0];
         }
 
         /// <summary>The fleet a category filter shows. Null for categories without vehicles.</summary>

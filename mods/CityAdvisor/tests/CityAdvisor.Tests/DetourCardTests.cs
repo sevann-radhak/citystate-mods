@@ -49,6 +49,22 @@ namespace CityAdvisor.Tests
         private static readonly RoadSnapshot[] Roads = { Street(1, 100f), Street(2, 500f), Street(3, 100f), Street(4, 700f) };
 
         [Fact]
+        public void TheDetourCardWaitsWithTheSlowCardUntilTheLineIsSlowForLong()
+        {
+            TransitAdviceResult At(double seconds, float speed, TransitAdviceState state) => TransitAdvisor.Evaluate(new TransitAdviceInput
+            {
+                Roads = Roads, Lanes = Crossroads(), CongestionPasses = 20, GameSeconds = seconds, State = state,
+                Lines = new[] { SlowLineOnTheCrossroads() with { Stats = SlowLineOnTheCrossroads().Stats with { Speed = speed } } },
+            });
+            bool Shown(TransitAdviceResult r) => r.Cards.Any(c => c.TitleKey == BusAdviceKeys.DetourTitle);
+
+            TransitAdviceResult slow = At(10, 0.2f, At(0, 0.9f, null).State);
+            Assert.False(Shown(slow));
+            Assert.False(Shown(At(189, 0.2f, slow.State)));
+            Assert.True(Shown(At(190, 0.2f, slow.State)));
+        }
+
+        [Fact]
         public void ASlowLineGetsTheDetourCardWithItsKeysAndMarks()
         {
             var input = new TransitAdviceInput { Roads = Roads, Lines = new[] { SlowLineOnTheCrossroads() }, Lanes = Crossroads(), CongestionPasses = 20 };

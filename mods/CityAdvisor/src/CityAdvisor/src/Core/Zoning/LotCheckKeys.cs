@@ -27,6 +27,8 @@ namespace CityAdvisor.src.Core.Zoning
         public const string Half = Prefix + "half";
         public const string LandZone = Prefix + "landZone";
         public const string Ok = Prefix + "ok";
+        public const string Held = Prefix + "held";                 // 1.7.2: all met, but a mod keeps the lot out of the queue: {0} the mods
+        public const string HeldUnnamed = Prefix + "held.unnamed";  // 1.7.2: the same, when no mod name is known
 
         public const string FixUtilities = Prefix + "fix.utilities";
         public const string FixDemand = Prefix + "fix.demand";
@@ -61,7 +63,7 @@ namespace CityAdvisor.src.Core.Zoning
         public static readonly string[] Keys =
         {
             TitleEmpty, TitleUp, TitleGrow, ZoneFloors, MaxHeight, Access, Utilities, Demand, LandMin, LandFit, Wait, WaitOk, Wealth, Allowed, AllowedAny, Half, LandZone,
-            Ok, FixUtilities, FixDemand, FixDemandWait, FixSmaller, FixAllow, FixAllowAny, FixWait, FixFloors, FixRoad,
+            Ok, Held, HeldUnnamed, FixUtilities, FixDemand, FixDemandWait, FixSmaller, FixAllow, FixAllowAny, FixWait, FixFloors, FixRoad,
             FixFlood, FixLand, FixLandHome, FixLandCheap, FixLandDear, Energy, Water, Contract, ZoneShow, ZoneEmptyFirst, ZoneAreas,
             ZoneEmptyCause, CauseAccess, CauseUtilities, CauseDemand, CauseLand, CauseTurn,
         };

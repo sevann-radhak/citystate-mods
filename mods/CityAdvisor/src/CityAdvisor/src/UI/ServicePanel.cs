@@ -830,7 +830,7 @@ namespace CityAdvisor.src.UI
             if (selected != null)
             {
                 d.Add((long)ScanFingerprint.OfBuilding(selected.Snapshot));
-                d.Add(texts.Status(selected.Diagnosis));
+                d.Add(texts.Status(selected));
                 d.Add(selected.Usage, 1000);
                 d.Add(Tag(selected, texts));
                 d.Add(host.CatchmentOf(selected)?.Count ?? -1);
@@ -2009,6 +2009,7 @@ namespace CityAdvisor.src.UI
                 case ChipKind.OnRoad: return Palette.ChipOk;
                 case ChipKind.Stopped: return Palette.ChipWarning;
                 case ChipKind.AtStop: return Palette.InkBlue;
+                case ChipKind.OnScene: return Palette.FireRed;   // 1.8.0
                 default: return Palette.Track;
             }
         }
@@ -2067,7 +2068,7 @@ namespace CityAdvisor.src.UI
                 string numbers = st == null
                     ? Muted(host.Text.Get(TextKeys.LegendNoStats))
                     : host.Text.Get(TextKeys.LegendNumbers, warmingUp ? "…" : st.Users, st.Assigned, st.Optimal, st.Stops,
-                        (st.LengthMeters / 1000f).ToString("0.0", host.Text.Culture), warmingUp ? "…" : host.Money(st.CostPerCommuter));
+                        (st.LengthMeters / 1000f).ToString("0.0", host.Text.Culture), warmingUp ? "…" : st.Users > 0 ? host.Money(st.CostPerCommuter) : "–");
                 if (st != null && st.MissingBuses > 0)
                 {
                     numbers = Amber(numbers);
@@ -2248,6 +2249,12 @@ namespace CityAdvisor.src.UI
                     float w = Mathf.Min(usersLabel.preferredWidth, 250f);
                     Help(box, "overfull", TextKeys.HelpOverFull, 30f + w + 10f, 70f, 30f, w + 10f + HelpSize);
                 }
+                else if (fire)
+                {
+                    // 1.8.0: a fire station's area is the other mod's travel-time area: the (?) says why the maps can differ.
+                    float w = Mathf.Min(usersLabel.preferredWidth, 250f);
+                    Help(box, "fireArea", TextKeys.DetailAreaFireNote, 30f + w + 10f, 70f, 30f, w + 10f + HelpSize);
+                }
                 string workers = s.Jobs > 0f
                     ? host.Text.Get(TextKeys.ValueWorkers, Rounding.Whole(s.Workers), Rounding.Whole(s.Jobs))
                     : "—";
@@ -2292,12 +2299,17 @@ namespace CityAdvisor.src.UI
                     // Information only: the game adds a distance cost beyond 400 m, but the lot keeps its service.
                     Image hover = Box(box, 30f, 146f, Width - 60f, 66f, Color.clear);
                     hover.raycastTarget = true;
-                    SGModUIResources.SetTooltip(hover, host.Text.Get(TextKeys.DetailBeyondTooltip));
+                    string tip = host.Text.Get(TextKeys.DetailBeyondTooltip);
+                    if (fire)
+                    {
+                        tip += "\n" + host.Text.Get(TextKeys.DetailAreaFireNote);   // 1.8.0
+                    }
+                    SGModUIResources.SetTooltip(hover, tip);
                 }
             }
 
             // Line 4: the fix, only when there is one. The cause is in the status and in the numbers above.
-            string fix = texts.Fix(b.Diagnosis);
+            string fix = texts.Fix(b);
             Advice shared = NetworkProblemOf(b) ?? FleetProblemOf(b);
             if (shared != null)
             {
@@ -2325,7 +2337,7 @@ namespace CityAdvisor.src.UI
             Severity severity = shared != null ? shared.Severity : ShownSeverity(b);
             string word = shared != null ? host.AdviceTexts.Title(shared)
                 : b.Diagnosis.Severity == Severity.Ok ? host.Text.Get(TextKeys.CardOk)
-                : texts.Status(b.Diagnosis);
+                : texts.Status(b);
             Color chipColour = severity == Severity.Info ? Palette.InkBlue : Palette.ChipOf(severity);
             Image chip = Box(box, x, 14f, 100f, 44f, chipColour);
             TMPro.TextMeshProUGUI chipText = Text((RectTransform)chip.transform, "<b>" + word + "</b>", 0, 0, 100, 44, 28, TMPro.TextAlignmentOptions.Center);
@@ -2756,7 +2768,7 @@ namespace CityAdvisor.src.UI
             Advice network = NetworkProblemOf(b) ?? FleetProblemOf(b);
             return network != null
                 ? Colored(host.AdviceTexts.Title(network), Palette.ForSeverity(network.Severity))
-                : Colored(texts.Status(b.Diagnosis), Palette.ForSeverity(ShownSeverity(b)));
+                : Colored(texts.Status(b), Palette.ForSeverity(ShownSeverity(b)));
         }
 
         /// <summary>The severity a status is drawn with. A full depot is fine: it is not blue information.</summary>

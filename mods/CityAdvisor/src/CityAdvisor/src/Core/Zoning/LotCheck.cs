@@ -418,7 +418,9 @@ namespace CityAdvisor.src.Core.Zoning
         /// Compares the list with the game's own queue (Economy.toDevelop) right after a pass. It watches the copied 3 months, the road
         /// and the flood. Only for a lot that is vacant or built: the game does not queue one with a work in progress.
         /// </summary>
-        public static bool? QueueAgrees(LotCheckResult list, bool inQueue)
+        /// <param name="otherModBuilds">1.7.2: another mod patches Economy.DevelopLot and may keep a lot out of the queue for a time. A lot
+        /// that should be in the queue but is not then gives no answer (null), not a contradiction. The other cases do not change.</param>
+        public static bool? QueueAgrees(LotCheckResult list, bool inQueue, bool otherModBuilds = false)
         {
             if (list == null || !list.HasList)
             {
@@ -434,7 +436,7 @@ namespace CityAdvisor.src.Core.Zoning
                     return access && list.Met(LotCheckStep.Wait) != false && list.Met(LotCheckStep.ZoneFloors) != false && list.Met(LotCheckStep.LandMin) != false;
                 }
                 bool growable = list.Met(LotCheckStep.Wait) == true && list.Met(LotCheckStep.ZoneFloors) == true && list.Met(LotCheckStep.LandMin) == true;
-                return access && growable ? false : (bool?)null;
+                return access && growable && !otherModBuilds ? false : (bool?)null;
             }
             if (inQueue)
             {
@@ -442,7 +444,7 @@ namespace CityAdvisor.src.Core.Zoning
             }
             bool shouldBeIn = access && (list.Empty
                 || (list.Met(LotCheckStep.Wait) == true && list.Met(LotCheckStep.Wealth) == true && list.Met(LotCheckStep.LandMin) == true));
-            return shouldBeIn ? false : (bool?)null;
+            return shouldBeIn && !otherModBuilds ? false : (bool?)null;
         }
 
         /// <summary>

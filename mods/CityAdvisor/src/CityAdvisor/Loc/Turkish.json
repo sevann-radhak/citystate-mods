@@ -885,6 +885,26 @@
       "text": "Bütçesini 10 puan düşür: ayda yaklaşık {4} tasarruf sağlar ve hizmet kalitesi aynı oranda düşer. Şimdilik daha fazla yapma: {0}."
     },
     {
+      "key": "cityadvisor.advice.oversupply.fix.fire",
+      "text": "Daha fazla bina için yer var. Onu bunların yakınına koyduysan kalsın. Değilse, şimdilik daha fazla itfaiye istasyonu yapma."
+    },
+    {
+      "key": "cityadvisor.problem.expenses.title.fire",
+      "text": "{0} / {1}: çok boş yer"
+    },
+    {
+      "key": "cityadvisor.status.expenses.fire",
+      "text": "Boş yer var"
+    },
+    {
+      "key": "cityadvisor.consequence.expenses.fire",
+      "text": "Az binaya hizmet etse de her ay aynı parayı tutar."
+    },
+    {
+      "key": "cityadvisor.focus.name.expenses.fire",
+      "text": "çok boş yer: {0}"
+    },
+    {
       "key": "cityadvisor.advice.notNeeded.title",
       "text": "{0}: henüz gerekli değil"
     },
@@ -2065,6 +2085,10 @@
       "text": "Başlangıçta normaldir: şehir büyüdükçe dolacak. Dolana kadar bu türden daha fazla bina yapma. Bakiye negatifse, daha düşük bütçe para kazandırır (bütçe kartı)."
     },
     {
+      "key": "cityadvisor.fix.expenses.fire",
+      "text": "Daha fazla bina için yer var. Onu bunların yakınına koyduysan kalsın. Değilse, şimdilik daha fazla itfaiye istasyonu yapma."
+    },
+    {
       "key": "cityadvisor.status.networkExpenses",
       "text": "Fazla büyük"
     },
@@ -2971,6 +2995,10 @@
     {
       "key": "cityadvisor.alert.land.note",
       "text": "Değer yükselmezse oyun binayı terk eder."
+    },
+    {
+      "key": "cityadvisor.alert.land.otherMod",
+      "text": "Bu mod arazi değerini de düşürebilir: {5}."
     },
     {
       "key": "cityadvisor.alert.parking.title",
@@ -4653,6 +4681,10 @@
       "text": "Arazi değerini artırın: parklar, güvenlik ve ağaçlı kaldırımlar. Ya da bölgenin yüksekliğini düşürün."
     },
     {
+      "key": "cityadvisor.risk.land.otherMod",
+      "text": "Bu mod arazi değerini de düşürebilir: {2}."
+    },
+    {
       "key": "cityadvisor.risk.noDown.title",
       "text": "Sınıf düşemeyen '{1}' konutları: {0}"
     },
@@ -5081,6 +5113,14 @@
       "text": "Her şey hazır. Oyun her seferinde birkaç parseli inşa eder: bekle."
     },
     {
+      "key": "cityadvisor.lotCheck.held",
+      "text": "Her şey hazır, ama oyunun yapım listesinde bu parsel yok. Bir mod bu parseli bir süre boş tutabilir: {0}."
+    },
+    {
+      "key": "cityadvisor.lotCheck.held.unnamed",
+      "text": "Her şey hazır, ama oyunun yapım listesinde bu parsel yok. Bir mod bu parseli bir süre boş tutabilir."
+    },
+    {
       "key": "cityadvisor.lotCheck.fix.utilities",
       "text": "Önce {0} ekle. O zamana kadar şehrin tamamında hiçbir şey inşa edilmez."
     },
@@ -5271,6 +5311,94 @@
     {
       "key": "cityadvisor.whatsnew.v171.fire.body",
       "text": "Fire Department ile itfaiyeler polisten ayrı gösterilir."
+    },
+    {
+      "key": "cityadvisor.fleet.fire",
+      "text": "İtfaiye aracı"
+    },
+    {
+      "key": "cityadvisor.fleet.group.fire",
+      "text": "İtfaiye araçları"
+    },
+    {
+      "key": "cityadvisor.fleet.onScene",
+      "text": "yangın yerinde"
+    },
+    {
+      "key": "cityadvisor.fleet.returning",
+      "text": "istasyona dönüyor"
+    },
+    {
+      "key": "cityadvisor.card.chipOnScene",
+      "text": "Yangın yerinde"
+    },
+    {
+      "key": "cityadvisor.card.toFire",
+      "text": "Yangına gidiyor"
+    },
+    {
+      "key": "cityadvisor.fleet.endReturned",
+      "text": "İstasyona döndü: takip durdu"
+    },
+    {
+      "key": "cityadvisor.detail.fleetOut",
+      "text": "Araçlar: toplam {0}, dışarıda {1}"
+    },
+    {
+      "key": "cityadvisor.detail.fleetOutOnly",
+      "text": "Dışarıdaki araçlar: {0}"
+    },
+    {
+      "key": "cityadvisor.detail.areaFireNote",
+      "text": "City Advisor binaları ve uzaklıklarını sayar. Bir yangın modu araçlarının yol süresini sayabilir, bu yüzden haritası farklı olabilir."
+    },
+    {
+      "key": "cityadvisor.lotEvent.title",
+      "text": "Bu parselde yangın"
+    },
+    {
+      "key": "cityadvisor.lotEvent.burning",
+      "text": "Bu bina yanıyor."
+    },
+    {
+      "key": "cityadvisor.lotEvent.damaged",
+      "text": "Yangında hasar gördü. Onarım yaklaşık {0} ayda biter."
+    },
+    {
+      "key": "cityadvisor.lotEvent.damaged.one",
+      "text": "Yangında hasar gördü. Onarım yaklaşık {0} ayda biter."
+    },
+    {
+      "key": "cityadvisor.lotEvent.damaged.zero",
+      "text": "Yangında hasar gördü. Onarım sürüyor."
+    },
+    {
+      "key": "cityadvisor.lotEvent.held",
+      "text": "Yangın nedeniyle boş. Yaklaşık {0} ay sonra inşaat yapılabilir."
+    },
+    {
+      "key": "cityadvisor.lotEvent.held.one",
+      "text": "Yangın nedeniyle boş. Yaklaşık {0} ay sonra inşaat yapılabilir."
+    },
+    {
+      "key": "cityadvisor.lotEvent.held.zero",
+      "text": "Yangın nedeniyle boş. Yakında inşaat yapılabilir."
+    },
+    {
+      "key": "cityadvisor.lotEvent.heldFix",
+      "text": "Bekle. Bölgeyi değiştirme: parsel kendiliğinden boşalır."
+    },
+    {
+      "key": "cityadvisor.lotEvent.landValue",
+      "text": "Yangınlar veya zayıf itfaiye kapsaması nedeniyle kaybedilen arazi değeri: {0} puan."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v180.trucks.title",
+      "text": "İtfaiye araçları"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v180.trucks.body",
+      "text": "Fire Department ile her aracı ve rotasını takip et."
     }
   ]
 }

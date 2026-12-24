@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 
 namespace CityAdvisor.src.Core.Fleet
@@ -8,6 +9,8 @@ namespace CityAdvisor.src.Core.Fleet
         None,
         Parked,
         Gone,
+        // 1.8.0: another mod's vehicle went back to its station.
+        Returned,
     }
 
     /// <summary>
@@ -34,7 +37,10 @@ namespace CityAdvisor.src.Core.Fleet
         public VehicleSnapshot Last { get; private set; }
 
         /// <summary>True when the vehicle can be followed now: it is on the road and still on the map.</summary>
-        public bool CanFollow => HasVehicle && Ended != FollowEnd.Gone && Last.OnRoad;
+        public bool CanFollow => HasVehicle && !IsGone && Last.OnRoad;
+
+        /// <summary>1.8.0: the vehicle is no longer on the map (gone, or back in its station).</summary>
+        public bool IsGone => Ended is FollowEnd.Gone or FollowEnd.Returned;
 
         /// <summary>
         /// A click on a vehicle. A new vehicle is chosen, without follow. A click on the chosen vehicle clears the
@@ -91,9 +97,14 @@ namespace CityAdvisor.src.Core.Fleet
         /// A new read of the vehicles. A parked vehicle stops the follow, a vehicle that is not in the read is gone
         /// (the follow stops too). A parked vehicle that drives again clears its "parked" note.
         /// </summary>
-        public void Update(IEnumerable<VehicleSnapshot> read)
+        /// <param name="read">Every vehicle of this read.</param>
+        /// <param name="hasTrucks">
+        /// True when the lot is still a station with trucks. A returning truck of a station that was demolished, closed or lost its trucks
+        /// is not back there: it is gone. Null: not checked.
+        /// </param>
+        public void Update(IEnumerable<VehicleSnapshot> read, Func<int, bool> hasTrucks = null)
         {
-            if (!HasVehicle || Ended == FollowEnd.Gone)
+            if (!HasVehicle || IsGone)
             {
                 return;
             }
@@ -120,7 +131,8 @@ namespace CityAdvisor.src.Core.Fleet
             }
 
             Following = false;
-            Ended = FollowEnd.Gone;
+            // 1.8.0: a vehicle that was returning to its station is back there, not lost.
+            Ended = Last.Outside?.Returning == true && (hasTrucks == null || hasTrucks(OwnerLot)) ? FollowEnd.Returned : FollowEnd.Gone;
         }
 
         /// <summary>True when the snapshot is the chosen vehicle.</summary>

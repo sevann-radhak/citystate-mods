@@ -66,6 +66,12 @@ namespace CityAdvisor.src.Core.Transit
         /// <summary>Line speed (1 = free) below this: Info.</summary>
         public const float LineSpeedInfo = 0.8f;
 
+        /// <summary>1.8.0: a line must be slow this many seconds of game time before its card shows.</summary>
+        public const double SlowHoldSeconds = 180.0;
+
+        /// <summary>1.8.0: the speed must rise this far above the limit before the slow time restarts.</summary>
+        public const double SlowClearMargin = 0.05;
+
         /// <summary>1.5.0 P4: the bus lane corridor card needs a plan that raises some line by at least this (share of free speed, 0.10 = 10 points).</summary>
         public const double CorridorMinRaise = 0.10;
 
@@ -141,7 +147,9 @@ namespace CityAdvisor.src.Core.Transit
             List<LineDetour> detours = new();                              // 1.5.0 P5: the detours found, for the log
 
             // Line change state first: A2 and A4 wait for settled lines.
-            Dictionary<int, LineMemory> lineState = UpdateLines(lines, previous);
+            Dictionary<int, LineMemory> lineState = UpdateLines(lines, previous, input);
+            double gameNow = input.GameSeconds;
+            HashSet<int> waiting = WaitingLines(lines, lineState, gameNow);   // 1.8.0: slow, but not yet for long enough
             HashSet<int> settled = new(lineState.Where(p => p.Value.ScansSinceChange >= StableScans).Select(p => p.Key));
 
             // A1
@@ -167,9 +175,9 @@ namespace CityAdvisor.src.Core.Transit
                 {
                     continue;
                 }
-                SlowCard(line, jams, cards, roads, lossRoads, input.LaneToolName);
+                SlowCard(line, jams, cards, roads, lossRoads, input.LaneToolName, MemoryOf(lineState, line.Id), gameNow);
                 MissedLaneCard(line, roads, cards, lossRoads, input.LaneToolName);   // 1.5.0: a bus lane the line cannot use
-                if (input.Lanes != null && line.Stats.Speed > 0f && line.Stats.Speed < LineSpeedWarning)
+                if (input.Lanes != null && line.Stats.Speed > 0f && line.Stats.Speed < LineSpeedWarning && !waiting.Contains(line.Number))
                 {
                     DetourCard(line, input.Lanes, roads, cards, lossRoads, detours);   // 1.5.0 P5
                 }
@@ -177,7 +185,7 @@ namespace CityAdvisor.src.Core.Transit
             IReadOnlyList<int> corridorLines = Array.Empty<int>();
             if (measured)
             {
-                corridorLines = CorridorCard(lines, settled, roads, cards, lossRoads, input.LaneToolName);   // 1.5.0 P4: after the slow lines
+                corridorLines = CorridorCard(lines, settled, roads, cards, lossRoads, input.LaneToolName, waiting);   // 1.5.0 P4: after the slow lines
             }
 
             // A3
@@ -258,23 +266,90 @@ namespace CityAdvisor.src.Core.Transit
 
         // ================= state =================
 
-        private static Dictionary<int, LineMemory> UpdateLines(IReadOnlyList<TransitLine> lines, TransitAdviceState previous)
+        private static Dictionary<int, LineMemory> UpdateLines(IReadOnlyList<TransitLine> lines, TransitAdviceState previous, TransitAdviceInput input)
         {
             Dictionary<int, LineMemory> next = new();
+            bool timed = input.CongestionPasses >= MinCongestionPasses && !double.IsNaN(input.GameSeconds);
             foreach (TransitLine line in lines)
             {
                 string key = line.ShapeKey + ":" + (line.Stats != null ? Rounding.Whole(line.Stats.LengthMeters) + ":" + line.Stats.Stops : "-");
                 if (previous.Lines.TryGetValue(line.Id, out LineMemory old))
                 {
-                    next[line.Id] = old.Key == key ? new LineMemory(key, Math.Min(old.ScansSinceChange + 1, 1000)) : new LineMemory(key, 0);
+                    next[line.Id] = old.Key == key
+                        ? new LineMemory(key, Math.Min(old.ScansSinceChange + 1, 1000), old.SpeedRead, old.SlowSince, old.VerySlowSince)
+                        : new LineMemory(key, 0);
                 }
                 else
                 {
                     // At the first scan the lines are old (a loaded city). Later, a line that appears is new.
                     next[line.Id] = new LineMemory(key, previous.Started ? 0 : StableScans);
                 }
+
+                // 1.8.0: the slow time of the line, in game seconds.
+                double speed = SpeedOf(line);
+                if (timed && speed > 0.0)
+                {
+                    LineMemory m = next[line.Id];
+                    next[line.Id] = m with
+                    {
+                        SpeedRead = true,
+                        SlowSince = Since(m.SlowSince, m.SpeedRead, speed, LineSpeedInfo, input.GameSeconds),
+                        VerySlowSince = Since(m.VerySlowSince, m.SpeedRead, speed, LineSpeedWarning, input.GameSeconds),
+                    };
+                }
             }
             return next;
+        }
+
+        /// <summary>1.8.0: the speed of a line the card judges (live when the route was read). 0 when there is no reading.</summary>
+        private static double SpeedOf(TransitLine line)
+        {
+            if (line.Stats == null || line.Stats.Speed <= 0f)
+            {
+                return 0.0;
+            }
+
+            return line.Loss != null && line.Loss.RealTime > 0.0 ? line.Loss.LiveSpeed : line.Stats.Speed;
+        }
+
+        /// <summary>
+        /// 1.8.0: the game time when the line became slow. It stays while the speed is low, and clears only 5 points above
+        /// the limit. A first read that is already slow counts as slow since before the load.
+        /// </summary>
+        private static double Since(double old, bool read, double speed, double limit, double now)
+        {
+            if (speed < limit)
+            {
+                return !double.IsNaN(old) ? old : read ? now : double.NegativeInfinity;
+            }
+
+            return speed >= limit + SlowClearMargin ? double.NaN : old;
+        }
+
+        /// <summary>1.8.0: true when the line has been slow for <see cref="SlowHoldSeconds"/>. Always true with no game clock.</summary>
+        private static bool Held(double since, double now)
+        {
+            return double.IsNaN(now) || (!double.IsNaN(since) && now - since >= SlowHoldSeconds);
+        }
+
+        private static LineMemory MemoryOf(Dictionary<int, LineMemory> state, int lineId)
+        {
+            return state.TryGetValue(lineId, out LineMemory m) ? m : new LineMemory(string.Empty, 0);
+        }
+
+        /// <summary>1.8.0: the line numbers that are slow, but not yet for long enough: no card, no detour, no corridor yet.</summary>
+        private static HashSet<int> WaitingLines(IReadOnlyList<TransitLine> lines, Dictionary<int, LineMemory> state, double now)
+        {
+            HashSet<int> waiting = new();
+            foreach (TransitLine line in lines)
+            {
+                double speed = SpeedOf(line);
+                if (speed > 0.0 && speed < LineSpeedWarning && !Held(MemoryOf(state, line.Id).VerySlowSince, now))
+                {
+                    _ = waiting.Add(line.Number);
+                }
+            }
+            return waiting;
         }
 
         private static Dictionary<int, float> UpdateFlow(IReadOnlyList<RoadSnapshot> roads, TransitAdviceState previous, int passes)
@@ -403,7 +478,7 @@ namespace CityAdvisor.src.Core.Transit
         /// Without the route, the worst jam on the route is named as before.
         /// </summary>
         private static void SlowCard(TransitLine line, List<Jam> jams, List<Advice> cards, IReadOnlyList<RoadSnapshot> roads,
-            Dictionary<string, List<CongestedRoad>> lossRoads, string laneTool)
+            Dictionary<string, List<CongestedRoad>> lossRoads, string laneTool, LineMemory memory, double now)
         {
             TransitLineStats s = line.Stats;
             if (s.Speed <= 0f)
@@ -412,7 +487,10 @@ namespace CityAdvisor.src.Core.Transit
             }
             // 1.6.0 §1.9.2 rule 2: the level comes from the live speed (no old traffic on frozen edges). The text keeps the game's %.
             double speed = line.Loss != null && line.Loss.RealTime > 0.0 ? line.Loss.LiveSpeed : s.Speed;
-            Severity? level = speed < LineSpeedWarning ? Severity.Warning : speed < LineSpeedInfo ? Severity.Info : null;
+            // 1.8.0: a short slow spell (a fire, a crossing) makes no card: the line must stay slow for SlowHoldSeconds.
+            Severity? level = speed < LineSpeedWarning && Held(memory.VerySlowSince, now) ? Severity.Warning
+                : speed < LineSpeedInfo && Held(memory.SlowSince, now) ? Severity.Info
+                : null;
             if (level == null)
             {
                 return;
@@ -717,7 +795,7 @@ namespace CityAdvisor.src.Core.Transit
         /// Args: {0} streets, {1} metres, {2} streets shared by several lines, {3} the lines (numbered steps).
         /// </summary>
         private static IReadOnlyList<int> CorridorCard(IReadOnlyList<TransitLine> lines, HashSet<int> settled, IReadOnlyList<RoadSnapshot> roads,
-            List<Advice> cards, Dictionary<string, List<CongestedRoad>> lossRoads, string laneTool)
+            List<Advice> cards, Dictionary<string, List<CongestedRoad>> lossRoads, string laneTool, HashSet<int> waiting)
         {
             // 1.5.0: a street that has a bus lane already is never proposed again (a line that cannot use it has its own card).
             HashSet<int> withLane = new((roads ?? Array.Empty<RoadSnapshot>()).Where(r => r.HasBusLane).Select(r => r.Index));
@@ -735,7 +813,7 @@ namespace CityAdvisor.src.Core.Transit
                 lengths.TryAdd(road.Index, road.LengthMeters);
             }
             BusCorridorPlan plan = BusCorridorPlanner.Plan(routed, lengths);
-            bool slow = plan.Lines.Any(l => l.Before < LineSpeedWarning);
+            bool slow = plan.Lines.Any(l => l.Before < LineSpeedWarning && !waiting.Contains(l.Number));   // 1.8.0: waiting lines do not count yet
             bool raised = plan.Lines.Any(l => l.After - l.Before >= CorridorMinRaise - 1e-9);
             if (plan.Roads.Count == 0 || !slow || !raised)
             {

@@ -4,6 +4,7 @@ using CityAdvisor.src.Core.Analysis;
 using CityAdvisor.src.Core.Domain;
 using CityAdvisor.src.Core.Localization;
 using CityAdvisor.src.Core.Outcomes;
+using CityAdvisor.src.Core.Robustness;
 
 namespace CityAdvisor.src.Core.Advising
 {
@@ -28,7 +29,9 @@ namespace CityAdvisor.src.Core.Advising
             Counted(cards, risks, RiskCause.Flood, "flood", WealthKeys.RiskFloodTitle, WealthKeys.RiskFloodCause, WealthKeys.RiskFloodFix);
             Counted(cards, risks, RiskCause.NoRoad, "road", WealthKeys.RiskRoadTitle, WealthKeys.RiskRoadCause, WealthKeys.RiskRoadFix);
             Counted(cards, risks, RiskCause.NoRoute, "route", WealthKeys.RiskRouteTitle, WealthKeys.RiskRouteCause, WealthKeys.RiskRouteFix);
-            Counted(cards, risks, RiskCause.LowLandValue, "land", WealthKeys.RiskLandTitle, WealthKeys.RiskLandCause, WealthKeys.RiskLandFix);
+            // 1.7.2: another mod that lowers the land value is named in a note of the land card. No name known: no note.
+            IReadOnlyList<string> landMods = PatchReport.NamesOn(city.State?.Contract?.Patches, "LotUtils.UpdateRealtimeStats");
+            Counted(cards, risks, RiskCause.LowLandValue, "land", WealthKeys.RiskLandTitle, WealthKeys.RiskLandCause, WealthKeys.RiskLandFix, landMods);
 
             foreach (HomeClass c in new[] { HomeClass.Low, HomeClass.Middle, HomeClass.High })
             {
@@ -51,14 +54,26 @@ namespace CityAdvisor.src.Core.Advising
         }
 
         /// <summary>The card of a cause that the game counts: abandoned at 5. The cause names the highest counter.</summary>
+        /// <param name="otherMods">1.7.2: the names of other mods that lower this value, for a note ({2}). Empty: no note.</param>
         private static void Counted(List<Advice> cards, IReadOnlyList<HomeRiskLine> risks, RiskCause cause, string name, string title, string causeKey,
-            string fix)
+            string fix, IReadOnlyList<string> otherMods = null)
         {
             List<HomeRiskLine> lines = risks.Where(r => r.Cause == cause).ToList();
             if (lines.Count > 0)
             {
-                cards.Add(Card(name, Severity.Critical, lines, true, title, causeKey, fix, WealthKeys.RiskConsequence,
-                    new object[] { lines.Max(r => r.Counter) }));
+                bool named = otherMods != null && otherMods.Count > 0;
+                Advice card = Card(name, Severity.Critical, lines, true, title, causeKey, fix, WealthKeys.RiskConsequence,
+                    new object[] { lines.Max(r => r.Counter) });
+                if (named)
+                {
+                    // Args: {0} the count, {1} the class, {2} the mods. The note reads the same Args.
+                    card = card with
+                    {
+                        Args = new object[] { lines.Count, card.Args[1], string.Join(", ", otherMods) },
+                        NoteKey = WealthKeys.RiskLandOtherMod,
+                    };
+                }
+                cards.Add(card);
             }
         }
 

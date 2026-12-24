@@ -36,10 +36,13 @@ namespace CityAdvisor.src.Core.Fleet
 
             foreach (Category category in filter)
             {
-                FleetKind? kind = FleetKinds.ForCategory(category);
-                if (kind.HasValue && settingsOf(kind.Value).showVehicles)
+                // 1.8.0: Security also shows fire trucks when their option is on.
+                foreach (FleetKind kind in FleetKinds.AllForCategory(category))
                 {
-                    _ = result.Add(kind.Value);
+                    if (settingsOf(kind).showVehicles)
+                    {
+                        _ = result.Add(kind);
+                    }
                 }
             }
             return result;

@@ -885,6 +885,26 @@
       "text": "Senke sein Budget um 10 Punkte: Das spart etwa {4}/Monat und seine Dienstqualität sinkt im gleichen Verhältnis. Baue vorerst nicht mehr davon: {0}."
     },
     {
+      "key": "cityadvisor.advice.oversupply.fix.fire",
+      "text": "Sie hat Platz für mehr Gebäude. Wenn du sie nahe bei ihnen gebaut hast, behalte sie. Wenn nicht, baue vorerst keine weiteren Feuerwachen."
+    },
+    {
+      "key": "cityadvisor.problem.expenses.title.fire",
+      "text": "{0} von {1}: viele freie Plätze"
+    },
+    {
+      "key": "cityadvisor.status.expenses.fire",
+      "text": "Freie Plätze"
+    },
+    {
+      "key": "cityadvisor.consequence.expenses.fire",
+      "text": "Sie kostet jeden Monat gleich viel, auch bei wenigen Gebäuden."
+    },
+    {
+      "key": "cityadvisor.focus.name.expenses.fire",
+      "text": "viele freie Plätze: {0}"
+    },
+    {
       "key": "cityadvisor.advice.notNeeded.title",
       "text": "{0}: noch nicht nötig"
     },
@@ -2065,6 +2085,10 @@
       "text": "Am Anfang normal: die Stadt wächst hinein. Baue nicht mehr von dieser Art, bis es voll ist. Bei negativem Saldo spart ein niedrigeres Budget Geld (Budgetkarte)."
     },
     {
+      "key": "cityadvisor.fix.expenses.fire",
+      "text": "Sie hat Platz für mehr Gebäude. Wenn du sie nahe bei ihnen gebaut hast, behalte sie. Wenn nicht, baue vorerst keine weiteren Feuerwachen."
+    },
+    {
       "key": "cityadvisor.status.networkExpenses",
       "text": "Zu groß"
     },
@@ -2971,6 +2995,10 @@
     {
       "key": "cityadvisor.alert.land.note",
       "text": "Steigt der Wert nicht, gibt das Spiel das Gebäude auf."
+    },
+    {
+      "key": "cityadvisor.alert.land.otherMod",
+      "text": "Dieser Mod kann den Grundstückswert auch senken: {5}."
     },
     {
       "key": "cityadvisor.alert.parking.title",
@@ -4653,6 +4681,10 @@
       "text": "Heben Sie den Bodenwert: Parks, Sicherheit und Gehwege mit Bäumen. Oder senken Sie die Höhe der Zone."
     },
     {
+      "key": "cityadvisor.risk.land.otherMod",
+      "text": "Dieser Mod kann den Grundstückswert auch senken: {2}."
+    },
+    {
       "key": "cityadvisor.risk.noDown.title",
       "text": "Wohnungen ({1}), die nicht absteigen können: {0}"
     },
@@ -5081,6 +5113,14 @@
       "text": "Alles ist bereit. Das Spiel baut jedes Mal ein paar Grundstücke: warte."
     },
     {
+      "key": "cityadvisor.lotCheck.held",
+      "text": "Alles ist bereit, aber das Spiel hat dieses Grundstück nicht in seiner Bauliste. Ein Mod kann es eine Zeit lang leer halten: {0}."
+    },
+    {
+      "key": "cityadvisor.lotCheck.held.unnamed",
+      "text": "Alles ist bereit, aber das Spiel hat dieses Grundstück nicht in seiner Bauliste. Ein Mod kann es eine Zeit lang leer halten."
+    },
+    {
       "key": "cityadvisor.lotCheck.fix.utilities",
       "text": "Füge zuerst {0} hinzu. Bis dahin wird in der ganzen Stadt nichts gebaut."
     },
@@ -5271,6 +5311,94 @@
     {
       "key": "cityadvisor.whatsnew.v171.fire.body",
       "text": "Mit Fire Department stehen Feuerwachen getrennt von der Polizei."
+    },
+    {
+      "key": "cityadvisor.fleet.fire",
+      "text": "Löschfahrzeug"
+    },
+    {
+      "key": "cityadvisor.fleet.group.fire",
+      "text": "Löschfahrzeuge"
+    },
+    {
+      "key": "cityadvisor.fleet.onScene",
+      "text": "am Brandort"
+    },
+    {
+      "key": "cityadvisor.fleet.returning",
+      "text": "auf dem Rückweg zur Wache"
+    },
+    {
+      "key": "cityadvisor.card.chipOnScene",
+      "text": "Am Brandort"
+    },
+    {
+      "key": "cityadvisor.card.toFire",
+      "text": "Auf dem Weg zu einem Brand"
+    },
+    {
+      "key": "cityadvisor.fleet.endReturned",
+      "text": "Zurück an der Wache: Folgen beendet"
+    },
+    {
+      "key": "cityadvisor.detail.fleetOut",
+      "text": "Fahrzeuge: {0} insgesamt, {1} im Einsatz"
+    },
+    {
+      "key": "cityadvisor.detail.fleetOutOnly",
+      "text": "Fahrzeuge im Einsatz: {0}"
+    },
+    {
+      "key": "cityadvisor.detail.areaFireNote",
+      "text": "City Advisor zählt Gebäude und ihre Entfernung. Ein Brand-Mod kann die Fahrzeit seiner Fahrzeuge zählen, daher kann seine Karte anders aussehen."
+    },
+    {
+      "key": "cityadvisor.lotEvent.title",
+      "text": "Brand auf diesem Grundstück"
+    },
+    {
+      "key": "cityadvisor.lotEvent.burning",
+      "text": "Dieses Gebäude brennt."
+    },
+    {
+      "key": "cityadvisor.lotEvent.damaged",
+      "text": "Durch Brand beschädigt. Reparatur endet in etwa {0} Monaten."
+    },
+    {
+      "key": "cityadvisor.lotEvent.damaged.one",
+      "text": "Durch Brand beschädigt. Reparatur endet in etwa {0} Monat."
+    },
+    {
+      "key": "cityadvisor.lotEvent.damaged.zero",
+      "text": "Durch Brand beschädigt. Die Reparatur läuft."
+    },
+    {
+      "key": "cityadvisor.lotEvent.held",
+      "text": "Leer wegen eines Brandes. Neubau möglich in etwa {0} Monaten."
+    },
+    {
+      "key": "cityadvisor.lotEvent.held.one",
+      "text": "Leer wegen eines Brandes. Neubau möglich in etwa {0} Monat."
+    },
+    {
+      "key": "cityadvisor.lotEvent.held.zero",
+      "text": "Leer wegen eines Brandes. Neubau bald möglich."
+    },
+    {
+      "key": "cityadvisor.lotEvent.heldFix",
+      "text": "Warte. Ändere die Zone nicht: Das Grundstück wird von selbst frei."
+    },
+    {
+      "key": "cityadvisor.lotEvent.landValue",
+      "text": "Durch Brände oder schlechten Brandschutz verlorener Bodenwert: {0} Punkte."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v180.trucks.title",
+      "text": "Löschfahrzeuge"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v180.trucks.body",
+      "text": "Mit Fire Department folgst du jedem Fahrzeug und seiner Route."
     }
   ]
 }

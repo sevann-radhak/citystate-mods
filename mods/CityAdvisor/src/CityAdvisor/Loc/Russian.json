@@ -885,6 +885,26 @@
       "text": "Снизьте его бюджет на 10 пунктов: это экономит около {4}/мес., а качество службы падает в той же пропорции. Пока не стройте больше: {0}."
     },
     {
+      "key": "cityadvisor.advice.oversupply.fix.fire",
+      "text": "Есть место для большего числа зданий. Если вы поставили её рядом с ними, оставьте. Если нет, пока не строите новые станции."
+    },
+    {
+      "key": "cityadvisor.problem.expenses.title.fire",
+      "text": "{0} из {1}: много свободных мест"
+    },
+    {
+      "key": "cityadvisor.status.expenses.fire",
+      "text": "Есть места"
+    },
+    {
+      "key": "cityadvisor.consequence.expenses.fire",
+      "text": "Она стоит столько же каждый месяц, даже если обслуживает мало зданий."
+    },
+    {
+      "key": "cityadvisor.focus.name.expenses.fire",
+      "text": "много свободных мест: {0}"
+    },
+    {
       "key": "cityadvisor.advice.notNeeded.title",
       "text": "{0}: пока не нужно"
     },
@@ -2065,6 +2085,10 @@
       "text": "В начале это нормально: город дорастёт до него. Не стройте больше таких зданий, пока оно не заполнится. При отрицательном балансе меньший бюджет экономит деньги (карточка бюджета)."
     },
     {
+      "key": "cityadvisor.fix.expenses.fire",
+      "text": "Есть место для большего числа зданий. Если вы поставили её рядом с ними, оставьте. Если нет, пока не строите новые станции."
+    },
+    {
       "key": "cityadvisor.status.networkExpenses",
       "text": "Слишком большой"
     },
@@ -2971,6 +2995,10 @@
     {
       "key": "cityadvisor.alert.land.note",
       "text": "Если стоимость не вырастет, игра бросит здание."
+    },
+    {
+      "key": "cityadvisor.alert.land.otherMod",
+      "text": "Этот мод также может снизить стоимость земли: {5}."
     },
     {
       "key": "cityadvisor.alert.parking.title",
@@ -4653,6 +4681,10 @@
       "text": "Поднимите стоимость земли: парки, безопасность и тротуары с деревьями. Или снизьте высоту зоны."
     },
     {
+      "key": "cityadvisor.risk.land.otherMod",
+      "text": "Этот мод также может снизить стоимость земли: {2}."
+    },
+    {
       "key": "cityadvisor.risk.noDown.title",
       "text": "Дома класса «{1}», которые не могут понизиться: {0}"
     },
@@ -5081,6 +5113,14 @@
       "text": "Всё готово. Игра строит несколько участков за раз: подождите."
     },
     {
+      "key": "cityadvisor.lotCheck.held",
+      "text": "Всё готово, но в списке строительства игры нет этого участка. Мод может держать его пустым какое-то время: {0}."
+    },
+    {
+      "key": "cityadvisor.lotCheck.held.unnamed",
+      "text": "Всё готово, но в списке строительства игры нет этого участка. Мод может держать его пустым какое-то время."
+    },
+    {
       "key": "cityadvisor.lotCheck.fix.utilities",
       "text": "Сначала добавьте {0}. До этого в городе ничего не строится."
     },
@@ -5271,6 +5311,94 @@
     {
       "key": "cityadvisor.whatsnew.v171.fire.body",
       "text": "С Fire Department пожарные части показаны отдельно от полиции."
+    },
+    {
+      "key": "cityadvisor.fleet.fire",
+      "text": "Пожарная машина"
+    },
+    {
+      "key": "cityadvisor.fleet.group.fire",
+      "text": "Пожарные машины"
+    },
+    {
+      "key": "cityadvisor.fleet.onScene",
+      "text": "на пожаре"
+    },
+    {
+      "key": "cityadvisor.fleet.returning",
+      "text": "возвращается в часть"
+    },
+    {
+      "key": "cityadvisor.card.chipOnScene",
+      "text": "На пожаре"
+    },
+    {
+      "key": "cityadvisor.card.toFire",
+      "text": "Едет на пожар"
+    },
+    {
+      "key": "cityadvisor.fleet.endReturned",
+      "text": "Вернулась в часть: слежение остановлено"
+    },
+    {
+      "key": "cityadvisor.detail.fleetOut",
+      "text": "Транспорт: всего {0}, на выезде {1}"
+    },
+    {
+      "key": "cityadvisor.detail.fleetOutOnly",
+      "text": "Транспорт на выезде: {0}"
+    },
+    {
+      "key": "cityadvisor.detail.areaFireNote",
+      "text": "City Advisor считает здания и расстояние до них. Мод пожаров может считать время в пути своих машин, поэтому его карта может отличаться."
+    },
+    {
+      "key": "cityadvisor.lotEvent.title",
+      "text": "Пожар на этом участке"
+    },
+    {
+      "key": "cityadvisor.lotEvent.burning",
+      "text": "Это здание горит."
+    },
+    {
+      "key": "cityadvisor.lotEvent.damaged",
+      "text": "Повреждено пожаром. Ремонт закончится примерно через {0} мес."
+    },
+    {
+      "key": "cityadvisor.lotEvent.damaged.one",
+      "text": "Повреждено пожаром. Ремонт закончится примерно через {0} мес."
+    },
+    {
+      "key": "cityadvisor.lotEvent.damaged.zero",
+      "text": "Повреждено пожаром. Идёт ремонт."
+    },
+    {
+      "key": "cityadvisor.lotEvent.held",
+      "text": "Пусто из-за пожара. Строить можно примерно через {0} мес."
+    },
+    {
+      "key": "cityadvisor.lotEvent.held.one",
+      "text": "Пусто из-за пожара. Строить можно примерно через {0} мес."
+    },
+    {
+      "key": "cityadvisor.lotEvent.held.zero",
+      "text": "Пусто из-за пожара. Скоро можно будет строить."
+    },
+    {
+      "key": "cityadvisor.lotEvent.heldFix",
+      "text": "Подождите. Не меняйте зону: участок освободится сам."
+    },
+    {
+      "key": "cityadvisor.lotEvent.landValue",
+      "text": "Потеря стоимости земли из-за пожаров или слабого пожарного покрытия: {0} п."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v180.trucks.title",
+      "text": "Пожарные машины"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v180.trucks.body",
+      "text": "С Fire Department следите за каждой машиной и её маршрутом."
     }
   ]
 }

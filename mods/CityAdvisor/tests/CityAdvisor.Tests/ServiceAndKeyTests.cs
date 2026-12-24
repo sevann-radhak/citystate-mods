@@ -22,8 +22,6 @@ namespace CityAdvisor.Tests
         }
 
         [Theory]
-        [InlineData(4)]
-        [InlineData(5)]
         [InlineData(7)]
         [InlineData(17)]
         [InlineData(63)]
@@ -31,6 +29,20 @@ namespace CityAdvisor.Tests
         {
             Assert.False(ServiceRules.IsKnown(type));
             Assert.True(ServiceRules.IsOtherMod(type));
+        }
+
+        /// <summary>1.8.0: 4 and 5 are the private schools of the game build of 2026-12-24.</summary>
+        [Theory]
+        [InlineData(4, 1, 2)]
+        [InlineData(5, 2, 1)]
+        public void PrivateSchoolsAreNotOtherModsAndServeTheirOwnLevel(int type, int level, int other)
+        {
+            Assert.True(ServiceRules.IsPrivateSchool(type));
+            Assert.False(ServiceRules.IsOtherMod(type));
+            Assert.False(ServiceRules.IsKnown(type));
+            Assert.True(ServiceRules.IsPrivateSchoolFor(type, level));
+            Assert.False(ServiceRules.IsPrivateSchoolFor(type, other));
+            Assert.False(ServiceRules.IsPrivateSchoolFor(level, level));
         }
 
         [Fact]

@@ -113,11 +113,54 @@ namespace CityAdvisor.src.Game
             GoTo(building.X, building.Y, building.Z, panel);
         }
 
-        /// <summary>Moves the game camera to a point (e.g. a home), in the free map area beside the panel.</summary>
-        public static void GoTo(float x, float y, float z, Rect? panel)
+        /// <summary>1.8.0: the ground under the middle of the screen (the camera's target). Null when there is no ground.</summary>
+        public static Vector3? GroundAtCentre(float groundY)
+        {
+            Camera cam = Metropolis_Camera.cam;
+            if (cam == null)
+            {
+                return null;
+            }
+
+            Ray ray = cam.ScreenPointToRay(new Vector3(Screen.width / 2f, Screen.height / 2f));
+            // A plane, not a physics ray: a ray jumps between roofs and ground, and that is not a move of the camera.
+            Plane ground = new(Vector3.up, new Vector3(0f, groundY, 0f));
+            return ground.Raycast(ray, out float distance) ? ray.GetPoint(distance) : (Vector3?)null;
+        }
+
+        private static readonly List<UnityEngine.EventSystems.RaycastResult> uiHits = new();   // Reused
+
+        /// <summary>1.8.0: true when the pointer is over a game or other-mod button, not over City Advisor's own UI (own(point)).</summary>
+        public static bool OverForeignButton(Vector2 mouse, Func<Vector2, bool> own)
+        {
+            UnityEngine.EventSystems.EventSystem events = UnityEngine.EventSystems.EventSystem.current;
+            if (events == null || !events.IsPointerOverGameObject())
+            {
+                return false;
+            }
+
+            if (own != null && own(mouse))
+            {
+                return false;
+            }
+
+            // Only the element on top, and only a button: a panel or a text of the game does not move the camera.
+            uiHits.Clear();
+            events.RaycastAll(new UnityEngine.EventSystems.PointerEventData(events) { position = mouse }, uiHits);
+            return uiHits.Count > 0 && uiHits[0].gameObject != null
+                && uiHits[0].gameObject.GetComponentInParent<UnityEngine.UI.Selectable>() != null;
+        }
+
+        /// <summary>
+        /// Moves the game camera to a point (e.g. a home), in the free map area beside the panel. Returns the target of the camera:
+        /// the point that goes to the middle of the screen.
+        /// </summary>
+        public static Vector3 GoTo(float x, float y, float z, Rect? panel)
         {
             Vector3 position = new(x, y, z);
-            Metropolis_Camera._?.MoveCameraTo(position + FreeAreaOffset(position.y, panel), keepZoom: true);
+            Vector3 target = position + FreeAreaOffset(position.y, panel);
+            Metropolis_Camera._?.MoveCameraTo(target, keepZoom: true);
+            return target;
         }
 
         private static Vector3[] framePoints;

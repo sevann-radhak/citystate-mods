@@ -57,10 +57,13 @@ namespace CityAdvisor.src.Core.Analysis
             return b.Category.IsUtility() || b.IsFleet || b.BuildingBudget <= 10f ? 0f : b.MonthlyCost * 10f / b.BuildingBudget;
         }
 
-        /// <summary>Little used and costing more than the median of its category.</summary>
+        /// <summary>
+        /// Little used and costing more than the median of its category. 1.8.0: never a fire station: it is placed near the buildings
+        /// it serves, and the hint says to lower its budget or to close it.
+        /// </summary>
         public static bool IsExpensiveForUse(BuildingReport report, float median)
         {
-            return report.IsOpen && !report.Category.IsUtility() && median > 0f
+            return report.IsOpen && !report.Category.IsUtility() && !ServiceKinds.IsFire(report.Snapshot) && median > 0f
                 && report.Usage < LowUsage && report.Snapshot.MonthlyCost > median;
         }
     }

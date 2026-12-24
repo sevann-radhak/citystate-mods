@@ -12,6 +12,7 @@ namespace CityAdvisor.src.Core.Localization
         private static readonly string[] WithZero =
         {
             TextKeys.CityVerdictUrgent, TextKeys.MoneyFirst, TextKeys.MoneyMonthsAfter, CoachKeys.TaxMonths,
+            TextKeys.LotEventDamaged, TextKeys.LotEventHeld, // 1.8.0
         };
 
         private static readonly string[] WithOne = WithZero.Concat(new[]

@@ -885,6 +885,26 @@
       "text": "Riduci il suo budget di 10 punti: fa risparmiare circa {4}/mese e la qualità del servizio scende nella stessa proporzione. Per ora non costruirne altri: {0}."
     },
     {
+      "key": "cityadvisor.advice.oversupply.fix.fire",
+      "text": "C'è spazio per altri edifici. Se l'hai messa vicino a loro, tienila. Se no, per ora non costruire altre stazioni."
+    },
+    {
+      "key": "cityadvisor.problem.expenses.title.fire",
+      "text": "{0} di {1}: molti posti liberi"
+    },
+    {
+      "key": "cityadvisor.status.expenses.fire",
+      "text": "Posti liberi"
+    },
+    {
+      "key": "cityadvisor.consequence.expenses.fire",
+      "text": "Costa lo stesso ogni mese anche se serve pochi edifici."
+    },
+    {
+      "key": "cityadvisor.focus.name.expenses.fire",
+      "text": "molti posti liberi: {0}"
+    },
+    {
       "key": "cityadvisor.advice.notNeeded.title",
       "text": "{0}: non serve ancora"
     },
@@ -2065,6 +2085,10 @@
       "text": "Normale all'inizio: la città crescerà fino a riempirlo. Non costruire altri edifici di questo tipo finché non si riempie. Con saldo negativo, un budget più basso fa risparmiare (scheda del budget)."
     },
     {
+      "key": "cityadvisor.fix.expenses.fire",
+      "text": "C'è spazio per altri edifici. Se l'hai messa vicino a loro, tienila. Se no, per ora non costruire altre stazioni."
+    },
+    {
       "key": "cityadvisor.status.networkExpenses",
       "text": "Sovradimensionato"
     },
@@ -2971,6 +2995,10 @@
     {
       "key": "cityadvisor.alert.land.note",
       "text": "Se il valore non sale, il gioco abbandona l'edificio."
+    },
+    {
+      "key": "cityadvisor.alert.land.otherMod",
+      "text": "Questo mod può anche abbassare il valore del terreno: {5}."
     },
     {
       "key": "cityadvisor.alert.parking.title",
@@ -4653,6 +4681,10 @@
       "text": "Alza il valore del terreno: parchi, sicurezza e marciapiedi alberati. Oppure abbassa l'altezza della zona."
     },
     {
+      "key": "cityadvisor.risk.land.otherMod",
+      "text": "Questo mod può anche abbassare il valore del terreno: {2}."
+    },
+    {
       "key": "cityadvisor.risk.noDown.title",
       "text": "Abitazioni di {1} che non possono scendere di classe: {0}"
     },
@@ -5081,6 +5113,14 @@
       "text": "Tutto è pronto. Il gioco costruisce pochi lotti alla volta: aspetta."
     },
     {
+      "key": "cityadvisor.lotCheck.held",
+      "text": "Tutto è pronto, ma il gioco non ha questo lotto nella sua lista dei lavori. Un mod può tenerlo vuoto per un po': {0}."
+    },
+    {
+      "key": "cityadvisor.lotCheck.held.unnamed",
+      "text": "Tutto è pronto, ma il gioco non ha questo lotto nella sua lista dei lavori. Un mod può tenerlo vuoto per un po'."
+    },
+    {
       "key": "cityadvisor.lotCheck.fix.utilities",
       "text": "Aggiungi prima {0}. Fino ad allora non si costruisce nulla in tutta la città."
     },
@@ -5271,6 +5311,94 @@
     {
       "key": "cityadvisor.whatsnew.v171.fire.body",
       "text": "Con Fire Department, le caserme sono separate dalla polizia."
+    },
+    {
+      "key": "cityadvisor.fleet.fire",
+      "text": "Camion dei pompieri"
+    },
+    {
+      "key": "cityadvisor.fleet.group.fire",
+      "text": "Camion dei pompieri"
+    },
+    {
+      "key": "cityadvisor.fleet.onScene",
+      "text": "all’incendio"
+    },
+    {
+      "key": "cityadvisor.fleet.returning",
+      "text": "rientro in caserma"
+    },
+    {
+      "key": "cityadvisor.card.chipOnScene",
+      "text": "All’incendio"
+    },
+    {
+      "key": "cityadvisor.card.toFire",
+      "text": "In viaggio verso un incendio"
+    },
+    {
+      "key": "cityadvisor.fleet.endReturned",
+      "text": "Tornato in caserma: inseguimento interrotto"
+    },
+    {
+      "key": "cityadvisor.detail.fleetOut",
+      "text": "Veicoli: {0} in totale, {1} fuori"
+    },
+    {
+      "key": "cityadvisor.detail.fleetOutOnly",
+      "text": "Veicoli fuori: {0}"
+    },
+    {
+      "key": "cityadvisor.detail.areaFireNote",
+      "text": "City Advisor conta gli edifici e la loro distanza. Un mod di incendi può contare il tempo di viaggio dei suoi camion, quindi la sua mappa può essere diversa."
+    },
+    {
+      "key": "cityadvisor.lotEvent.title",
+      "text": "Incendio in questo lotto"
+    },
+    {
+      "key": "cityadvisor.lotEvent.burning",
+      "text": "Questo edificio è in fiamme."
+    },
+    {
+      "key": "cityadvisor.lotEvent.damaged",
+      "text": "Danneggiato da un incendio. Riparazione finita in circa {0} mesi."
+    },
+    {
+      "key": "cityadvisor.lotEvent.damaged.one",
+      "text": "Danneggiato da un incendio. Riparazione finita in circa {0} mese."
+    },
+    {
+      "key": "cityadvisor.lotEvent.damaged.zero",
+      "text": "Danneggiato da un incendio. Riparazione in corso."
+    },
+    {
+      "key": "cityadvisor.lotEvent.held",
+      "text": "Vuoto per un incendio. Si potrà costruire in circa {0} mesi."
+    },
+    {
+      "key": "cityadvisor.lotEvent.held.one",
+      "text": "Vuoto per un incendio. Si potrà costruire in circa {0} mese."
+    },
+    {
+      "key": "cityadvisor.lotEvent.held.zero",
+      "text": "Vuoto per un incendio. Si potrà costruire presto."
+    },
+    {
+      "key": "cityadvisor.lotEvent.heldFix",
+      "text": "Aspetta. Non cambiare la zona: il lotto si libera da solo."
+    },
+    {
+      "key": "cityadvisor.lotEvent.landValue",
+      "text": "Valore del terreno perso per incendi o scarsa copertura dei pompieri: {0} punti."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v180.trucks.title",
+      "text": "Camion dei pompieri"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v180.trucks.body",
+      "text": "Con Fire Department, segui ogni camion e il percorso."
     }
   ]
 }

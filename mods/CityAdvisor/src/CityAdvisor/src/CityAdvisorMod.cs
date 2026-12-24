@@ -4,6 +4,7 @@ using CityAdvisor.src.Core.City;
 using CityAdvisor.src.Core.Coverage;
 using CityAdvisor.src.Core.Domain;
 using CityAdvisor.src.Core.Fleet;
+using CityAdvisor.src.Core.Outcomes;
 using CityAdvisor.src.Core.History;
 using CityAdvisor.src.Core.Localization;
 using CityAdvisor.src.Core.Pipeline;
@@ -56,6 +57,9 @@ namespace CityAdvisor.src
         private IReadOnlyList<OtherModBuilding> otherModBuildings = Array.Empty<OtherModBuilding>();   // Design 2.4, from the last scan
 
         private readonly GameReader reader = new();
+
+        // 1.8.0: what other mods publish about lots (a fire). Made when the mod starts; logs go to the game's log.
+        private LotEvents lotEvents = new();
 
         // The panel shows the cards of every advisor (AnalysisPipeline). A new domain (traffic, taxes, zoning) is one more entry.
         private readonly NetworkHistory networkHistory = new();   // Monthly network loads, for the "critical soon" forecast
@@ -169,7 +173,13 @@ namespace CityAdvisor.src
         private readonly VehicleCard card = new();
         private FleetTexts fleetTexts;
         private FleetSummary fleetSummary = FleetSummary.Empty;
-        private List<VehicleSnapshot> vehicles = new();
+        private List<VehicleSnapshot> vehicles = new();            // 1.8.0: the game's vehicles and the other mods' vehicles, drawn and followed
+        private List<VehicleSnapshot> gameVehicles = new();        // 1.8.0: the game's own vehicles (the checks and the log use these)
+        private List<VehicleSnapshot> outsideVehicles = new();     // 1.8.0: vehicles of another mod (fire trucks), read by ReadOutside
+        private OutsideFleet outsideFleet = new();                  // 1.8.0: set when the mod starts (it logs through LogWarning)
+        private readonly FollowRelease followRelease = new();       // 1.8.0: a click on another button stops the camera follow
+        private float lastOutside = -100f;
+        private bool outsideParkedSeen;   // 1.8.0: a parked truck of another mod was read in this city (shows the "parked" option)
         private Dictionary<int, TransitLine> linesById = new();
         private readonly PositionCheckGate positionCheck = new();   // Vehicle position check: failed = markers hidden, retried every 30 s
         private float lastVehicles = -100f;
@@ -544,6 +554,9 @@ namespace CityAdvisor.src
             markersKey = SGModAPI.RegisterKey(this, "markers", "City Advisor: markers", KeyCode.F6);
             windowKey = SGModAPI.RegisterKey(this, "window", "City Advisor: panel", KeyCode.F9);
 
+            lotEvents = new LotEvents(null, LogWarning);   // 1.8.0
+            outsideFleet = new OutsideFleet(null, LogWarning);
+            reader.HeldLots = lot => lotEvents.IsHeld(lot);   // 1.8.0: burned lots are not free land
             formatter = new TextFormatter(new GameTextSource(), key => LogWarning("Missing text key: " + key));
             texts = new ProblemTexts(formatter, GameServices.Money);
             adviceTexts = new AdviceTexts(formatter, texts, GameServices.NameOf, GameServices.Money, k => GameServices.GameText(k) ?? k);
@@ -604,6 +617,7 @@ namespace CityAdvisor.src
             homeCard.Create(map.CardRect, CloseHomeCard, OpenCityClass);   // 1.7.0 A6: its own canvas, at the windows' order
             homeCardLot = homeCardClosedLot = homeCardForcedLot = -1;
             lotQueueContradictions = lotRuleContradictions = lotWorkContradictions = lotBrakeContradictions = 0;
+            lotHeldLot = -1;
             ForgetLotList();
             lotListFailed = false;
             overlay.Create();
@@ -1114,6 +1128,16 @@ namespace CityAdvisor.src
         /// <summary>A new city or the end of one: nothing in flight survives, and the next scan runs in full.</summary>
         private void ResetPipeline()
         {
+            ClearVehicle();   // 1.8.0: a new city or an unload: the card, the follow and the lists of vehicles start empty
+            outsideFleet.Reset();
+            lotEvents.Reset();
+            followRelease.Clear();
+            gameVehicles = new List<VehicleSnapshot>();
+            outsideVehicles = new List<VehicleSnapshot>();
+            vehicles = new List<VehicleSnapshot>();
+            lastOutside = -100f;
+            outsideParkedSeen = false;
+            destinationKey = null;   // A lot number means another lot in the next city
             scanJob?.Abort();
             memory.Reset();
             redrawAfterApply = false;
@@ -1325,6 +1349,7 @@ namespace CityAdvisor.src
                     ReachMeters = read.ReachMeters,
                     MaxWalkingMeters = read.MaxWalkingMeters,
                     CongestionPasses = read.CongestionPasses,
+                    GameSeconds = Time.time,   // 1.8.0: the slow-line hold counts game time (pauses stop it)
                     WageIndex = read.WageIndex,
                     Population = city.Population ?? 0,
                     PopulationThreshold = CityAdvisor.src.Core.Planning.CityStage.BusAdviceFrom,
@@ -2396,11 +2421,27 @@ namespace CityAdvisor.src
             // Vehicles: one row per fleet with three choices. Grey when the position check failed.
             foreach (FleetKind kind in FleetKinds.All)
             {
+                // 1.8.0: the fire trucks row only when another mod publishes trucks; "parked" only once one was read parked here.
+                if (kind == FleetKind.Fire && !outsideFleet.Published)
+                {
+                    continue;
+                }
                 FleetLayerSettings f = FleetLayerSettings.For(settings.fleetLayers, kind);
                 string group = fleetTexts.Group(kind);
                 list.Add(FleetToggle(group, TextKeys.LayerFleetShow, () => f.showVehicles, on => f.showVehicles = on));
-                list.Add(FleetToggle(group, TextKeys.LayerFleetParked, () => f.showParked, on => f.showParked = on));
+                if (kind != FleetKind.Fire || outsideParkedSeen)
+                {
+                    list.Add(FleetToggle(group, TextKeys.LayerFleetParked, () => f.showParked, on => f.showParked = on));
+                }
                 list.Add(FleetToggle(group, TextKeys.LayerFleetAllView, () => f.inAllView, on => f.inAllView = on));
+                if (kind == FleetKind.Fire)
+                {
+                    // Another mod's trucks do not wait for the position check of the game's vehicles.
+                    foreach (SettingsPanel.LayerToggle toggle in list.Where(x => x.Group == group))
+                    {
+                        toggle.Available = true;
+                    }
+                }
             }
             return list;
         }
@@ -2475,6 +2516,7 @@ namespace CityAdvisor.src
             }
             map.Project(settings.showLabels, settings.markerScale, cam, panel.WindowRect);
             ReadFleets(cam);
+            ReadOutside(cam);   // 1.8.0
             fleetClock.Restart();
             vehicleMarkers.Project(cam, panel.WindowRect, settings.markerScale);
             fleetClock.Stop();
@@ -2549,15 +2591,19 @@ namespace CityAdvisor.src
             {
                 _ = fleetLots.Add(selectedLot);
             }
-            if (follow.HasVehicle)
+            if (follow.HasVehicle && !follow.Last.IsOutside)
             {
-                _ = fleetLots.Add(follow.OwnerLot);   // The chosen vehicle is read while its card is open
+                _ = fleetLots.Add(follow.OwnerLot);   // The chosen vehicle is read while its card is open (1.8.0: not another mod's)
             }
             if (fleetLots.Count == 0)
             {
-                vehicles = new List<VehicleSnapshot>();
+                gameVehicles = new List<VehicleSnapshot>();
                 fleetSummary = FleetSummary.Empty;
-                vehicleMarkers.Clear();
+                if (outsideVehicles.Count == 0)
+                {
+                    vehicles = new List<VehicleSnapshot>();
+                    vehicleMarkers.Clear();   // 1.8.0: with other mods' trucks on the map, the next read draws them
+                }
                 return;
             }
 
@@ -2571,30 +2617,50 @@ namespace CityAdvisor.src
             }
         }
 
-        /// <summary>The copy of the agents is ready (made at TrafficUpdated): the vehicles, the checks and the markers of this frame.</summary>
+        /// <summary>The copy of the agents is ready (made at TrafficUpdated): the game's vehicles, then the checks and the markers of this frame.</summary>
         private void BuildVehicles(Camera cam)
         {
             fleetReader.MarkBuilt();
-            IReadOnlyCollection<FleetKind> shown = ShownFleets();
             try
             {
                 fleetClock.Restart();
                 busLineIds.Clear();
                 busLineIds.AddRange(linesById.Keys);
-                vehicles = fleetReader.Build(busLineIds);
+                gameVehicles = fleetReader.Build(busLineIds);
                 fleetClock.Stop();
                 Count(ref readMs, ref readMaxMs, ref readCount);
-                fleetSummary = FleetSummary.Of(vehicles);
                 LogBuses();
                 CheckPositions();
-                follow.Update(vehicles);
+            }
+            catch (Exception e)
+            {
+                OnFleetReadError(e);
+                return;   // As before 1.8.0: one failed read does not end a follow
+            }
+            ShowVehicles(cam);
+        }
+
+        /// <summary>
+        /// 1.8.0: the vehicles on the map: the game's and the other mods' (<see cref="outsideVehicles"/>). Also the follow, the card,
+        /// the summary, the fleet row of the detail and the markers. Called after every read of either kind.
+        /// </summary>
+        private void ShowVehicles(Camera cam)
+        {
+            vehicles.Clear();
+            vehicles.AddRange(gameVehicles);
+            vehicles.AddRange(outsideVehicles);
+            IReadOnlyCollection<FleetKind> shown = ShownFleets();
+            try
+            {
+                fleetSummary = FleetSummary.Of(gameVehicles);   // the game's counts, as before 1.8.0
+                follow.Update(vehicles, StationHasTrucks);
                 RefreshCard();
 
                 int highlight = vehicleMarkers.HighlightLot;
                 Func<FleetKind, FleetLayerSettings> settingsOf = kind => FleetLayerSettings.For(settings.fleetLayers, kind);
-                IEnumerable<VehicleSnapshot> drawn = positionCheck.ShowMarkers
-                    ? vehicles.Where(v => FleetLayers.Draws(v, shown, settingsOf) || follow.Is(v) || (v.OwnerLot == highlight && v.OnRoad && settings.showMarkers && !MapSuppressed && !focusOnly))
-                    : Enumerable.Empty<VehicleSnapshot>();
+                // The game's vehicles follow the position check; another mod's vehicles always show with their fleet on.
+                IEnumerable<VehicleSnapshot> drawn = vehicles.Where(v => (v.IsOutside || positionCheck.ShowMarkers)
+                    && (FleetLayers.Draws(v, shown, settingsOf) || follow.Is(v) || (v.OwnerLot == highlight && v.OnRoad && settings.showMarkers && !MapSuppressed && !focusOnly)));
                 Vector3 camAt = cam != null ? cam.transform.position : Vector3.zero;
                 vehicleMarkers.Set(VehicleOrder.Pick(drawn, camAt.x, camAt.z), LookOf);
                 LogFrameTime();
@@ -2620,6 +2686,71 @@ namespace CityAdvisor.src
                     panel.Refresh();
                 }
             }
+        }
+
+        /// <summary>
+        /// 1.8.0: every VehicleSeconds, the fire trucks of another mod in the stations on the map (the built fire stations that pass the
+        /// filter, the selected one, and the one of the followed truck). Does nothing while no mod publishes trucks.
+        /// </summary>
+        private void ReadOutside(Camera cam)
+        {
+            if (!cityReady || (!outsideFleet.Published && outsideVehicles.Count == 0))
+            {
+                return;
+            }
+
+            if (Time.unscaledTime - lastOutside < VehicleSeconds)
+            {
+                return;
+            }
+
+            lastOutside = Time.unscaledTime;
+            // The stations of the map only with their fleet shown. The selected station and the followed truck are always read:
+            // without them the panel would say "0 out" and the follow would end when the filter changes.
+            bool shown = ShownFleets().Contains(FleetKind.Fire);
+            ViewFilter view = MarkersView();
+            fleetLots.Clear();
+            IReadOnlyList<BuildingReport> buildings = report.Buildings;
+            for (int i = 0; i < buildings.Count; i++)
+            {
+                BuildingReport b = buildings[i];
+                if (b.Snapshot.IsBuilt && ServiceKinds.IsFire(b.Snapshot)
+                    && (b.Snapshot.LotIndex == selectedLot || (shown && (view.Categories.Count == 0 || view.PassesBuilding(b)))))
+                {
+                    _ = fleetLots.Add(b.Snapshot.LotIndex);
+                }
+            }
+            if (follow.HasVehicle && follow.Last.IsOutside)
+            {
+                _ = fleetLots.Add(follow.OwnerLot);
+            }
+            if (fleetLots.Count == 0 && outsideVehicles.Count == 0)
+            {
+                return;   // Nothing to read and nothing to take off the map
+            }
+
+            try
+            {
+                outsideVehicles = new List<VehicleSnapshot>(outsideFleet.Read(fleetLots, FleetKind.Fire));
+            }
+            catch (Exception e)
+            {
+                outsideVehicles = new List<VehicleSnapshot>();
+                LogWarning("Outside vehicles not read: " + e.Message);
+            }
+            outsideParkedSeen |= outsideVehicles.Any(v => !v.OnRoad);
+            ShowVehicles(cam);
+        }
+
+        /// <summary>
+        /// 1.8.0: the lot is a built fire station now, and the other mod gives it trucks. Read from the game, not from the last report:
+        /// a demolished station can still be in it.
+        /// </summary>
+        private bool StationHasTrucks(int lotIndex)
+        {
+            LotUnit lot = GameServices.LotAt(lotIndex);
+            return lot?.data != null && lot.data.state != LotState.Vacant && lot.serviceType == ServiceType.Fire
+                && (!outsideFleet.HasTotals || outsideFleet.TotalOf(lotIndex) > 0);
         }
 
         private void OnFleetReadError(Exception e)
@@ -2650,7 +2781,7 @@ namespace CityAdvisor.src
                 return;
             }
 
-            List<VehicleSnapshot> buses = vehicles.Where(v => v.Kind == FleetKind.Bus && v.OnRoad).Take(12).ToList();
+            List<VehicleSnapshot> buses = gameVehicles.Where(v => v.Kind == FleetKind.Bus && v.OnRoad).Take(12).ToList();
             if (buses.Count == 0 || Time.unscaledTime - busesLoggedAt < 30f)
             {
                 return;
@@ -2691,7 +2822,7 @@ namespace CityAdvisor.src
                 return;
             }
 
-            int samples = VehiclePositionCheck.Samples(vehicles);
+            int samples = VehiclePositionCheck.Samples(gameVehicles);
             if (!VehiclePositionCheck.Ready(samples))
             {
                 _ = positionCheck.Take(null, now);   // Not decided: retried at the next read (or the next retry time)
@@ -2700,7 +2831,7 @@ namespace CityAdvisor.src
 
             System.Diagnostics.Stopwatch clock = System.Diagnostics.Stopwatch.StartNew();
             List<RoadShape> roads = FleetReader.ReadRoads();
-            float? median = VehiclePositionCheck.MedianOffRoad(vehicles, roads);
+            float? median = VehiclePositionCheck.MedianOffRoad(gameVehicles, roads);
             clock.Stop();
             System.Globalization.CultureInfo inv = System.Globalization.CultureInfo.InvariantCulture;
             string retry = " Retry in " + VehiclePositionCheck.RetrySeconds.ToString("0", inv) + " s.";
@@ -2720,7 +2851,7 @@ namespace CityAdvisor.src
             }
 
             bool passes = positionCheck.State == PositionCheckState.Passed;
-            VehicleSnapshot first = vehicles.First(VehiclePositionCheck.Counts);
+            VehicleSnapshot first = gameVehicles.First(VehiclePositionCheck.Counts);
             float firstOff = VehiclePositionCheck.OffRoad(new MapPoint(first.X, first.Y, first.Z), roads);
             string result = passes
                 ? (before == PositionCheckState.Failed ? "passed on retry, markers shown again" : "passed")
@@ -2728,7 +2859,7 @@ namespace CityAdvisor.src
             Diag("Vehicle position check: " + result
                 + " median=" + median.Value.ToString("0.0", inv) + " m beyond the road edge (limit "
                 + VehiclePositionCheck.MaxMedianMeters.ToString("0", inv) + " m)"
-                + " vehicles=" + vehicles.Count + " samples=" + samples + " skipped=" + fleetReader.Skipped + " roads=" + roads.Count
+                + " vehicles=" + gameVehicles.Count + " samples=" + samples + " skipped=" + fleetReader.Skipped + " roads=" + roads.Count
                 + " time=" + clock.Elapsed.TotalMilliseconds.ToString("0.0", inv) + " ms"
                 + " example: agent " + first.AgentIndex + " " + first.Kind + " lot " + first.OwnerLot
                 + " at (" + first.X.ToString("0", inv) + ", " + first.Y.ToString("0", inv) + ", " + first.Z.ToString("0", inv) + ")"
@@ -2774,6 +2905,11 @@ namespace CityAdvisor.src
         /// <summary>Category colour with a white ring; a bus on a line has the ring in the line colour.</summary>
         private VehicleMarkers.Look LookOf(VehicleSnapshot v)
         {
+            // 1.8.0: a fire truck of another mod: the fire icon on red, as the fire service has it.
+            if (v.Kind == FleetKind.Fire)
+            {
+                return new VehicleMarkers.Look(Palette.FireRed, Color.white, GameServices.IconFor(Category.Security, ServiceKind.Fire));
+            }
             Category category = FleetKinds.CategoryOf(v.Kind);
             Color ring = Color.white;
             if (v.Kind == FleetKind.Bus && v.LineIndex >= 0 && linesById.TryGetValue(v.LineIndex, out TransitLine line))
@@ -2812,7 +2948,9 @@ namespace CityAdvisor.src
         private void ToggleFollow()
         {
             follow.ToggleFollow();
+            followRelease.Clear();
             lastVehicles = -100f;   // Read at once: the follow starts from the current place
+            lastOutside = -100f;
             RefreshCard();
         }
 
@@ -2825,6 +2963,7 @@ namespace CityAdvisor.src
             }
 
             follow.Clear();
+            followRelease.Clear();
             card.Hide();
             routeShown = false;
             ClearRoute();
@@ -2854,6 +2993,28 @@ namespace CityAdvisor.src
             layers.ClearRoute();
         }
 
+        /// <summary>1.8.0: where a vehicle drives now: the game's route end, or another mod's destination lot. Null off the road.</summary>
+        private static MapPoint? EndOf(VehicleSnapshot v)
+        {
+            if (!v.OnRoad)
+            {
+                return null;
+            }
+
+            if (v.IsOutside)
+            {
+                return v.Outside.Destination >= 0 ? FleetReader.LotCentre(v.Outside.Destination) : null;
+            }
+
+            return FleetReader.DestinationOf(v.PathIndex);
+        }
+
+        /// <summary>1.8.0: the route a vehicle's destination belongs to: the game's path index, or -1000 minus the destination lot.</summary>
+        private static int RouteIdOf(VehicleSnapshot v)
+        {
+            return v.IsOutside ? -1000 - v.Outside.Destination : v.PathIndex;
+        }
+
         /// <summary>
         /// "Go to destination": the camera goes to the end of the vehicle's route, and the ring "Destination" (the same
         /// double ring as "Affected home") marks the building there (SPEC v8.8, 2). Without a building found, the ring is
@@ -2867,7 +3028,7 @@ namespace CityAdvisor.src
             }
 
             VehicleSnapshot v = follow.Last;
-            MapPoint? end = v.OnRoad ? FleetReader.DestinationOf(v.PathIndex) : null;
+            MapPoint? end = EndOf(v);
             if (!end.HasValue)
             {
                 return;
@@ -2880,7 +3041,7 @@ namespace CityAdvisor.src
             UpdateDestination(v);
             MapPoint at = (destinationLot >= 0 ? FleetReader.LotCentre(destinationLot) : null) ?? end.Value;
             destinationFocus = new Vector3(at.X, at.Y + 8f, at.Z);
-            destinationFocusPath = v.PathIndex;
+            destinationFocusPath = RouteIdOf(v);
             if (focusId == null)
             {
                 ShowDestinationFocus();
@@ -2906,6 +3067,21 @@ namespace CityAdvisor.src
         /// </summary>
         private void UpdateDestination(VehicleSnapshot v)
         {
+            if (v.IsOutside)
+            {
+                // 1.8.0: another mod's truck: its destination lot is given, the route is not read.
+                string outKey = "out:" + v.Outside.Destination;
+                if (outKey == destinationKey)
+                {
+                    return;
+                }
+
+                destinationKey = outKey;
+                destinationLot = v.Outside.Destination;
+                destinationName = destinationLot >= 0 ? NameOfLot(destinationLot) : null;
+                return;
+            }
+
             Vector2Int[][] paths = TrafficManager.allPaths;
             int length = paths != null && v.PathIndex >= 0 && v.PathIndex < paths.Length && paths[v.PathIndex] != null ? paths[v.PathIndex].Length : 0;
             string key = v.PathIndex + ":" + length;
@@ -2922,15 +3098,20 @@ namespace CityAdvisor.src
                 return;
             }
 
-            BuildingReport building = report.Buildings.FirstOrDefault(b => b.Snapshot.LotIndex == destinationLot);
+            destinationName = NameOfLot(destinationLot);
+        }
+
+        /// <summary>The name of a lot: its building's name, else the game's name of the lot type.</summary>
+        private string NameOfLot(int lot)
+        {
+            BuildingReport building = report.Buildings.FirstOrDefault(b => b.Snapshot.LotIndex == lot);
             if (building != null)
             {
-                destinationName = texts.BuildingName(building);
-                return;
+                return texts.BuildingName(building);
             }
 
-            string typeKey = FleetReader.LotTypeKey(destinationLot);
-            destinationName = !string.IsNullOrEmpty(typeKey) && new GameTextSource().TryGet(typeKey, out string type)
+            string typeKey = FleetReader.LotTypeKey(lot);
+            return !string.IsNullOrEmpty(typeKey) && new GameTextSource().TryGet(typeKey, out string type)
                 ? type
                 : formatter.Get(TextKeys.CardBuilding);
         }
@@ -2955,7 +3136,9 @@ namespace CityAdvisor.src
         /// </summary>
         private void ShowVehicleRoute(VehicleSnapshot v)
         {
-            if (!routeShown || v.PathIndex < 0 || !v.OnRoad || follow.Ended == FollowEnd.Gone)
+            // 1.8.0: another mod's truck has no path index; at the fire its route is cleared.
+            bool outside = v.IsOutside;
+            if (!routeShown || (!outside && v.PathIndex < 0) || !v.OnRoad || v.State == VehicleState.OnScene || follow.IsGone)
             {
                 if (routeShownKey != null)
                 {
@@ -2965,14 +3148,24 @@ namespace CityAdvisor.src
             }
 
             MapPoint at = new(v.X, v.Y, v.Z);
-            string key = v.PathIndex + ":" + v.Step + ":" + v.Kind;
+            string key = outside ? v.AgentIndex + ":" + v.Outside.Destination : v.PathIndex + ":" + v.Step + ":" + v.Kind;
             bool moved = !routeFrom.HasValue || routeFrom.Value.GroundDistance(at) > RouteRedrawMeters;
             if ((key == routeShownKey && !moved) || Time.unscaledTime < routeRetryAt)
             {
                 return;
             }
 
-            List<MapPoint> points = FleetReader.RouteOf(v.PathIndex, v.Step, at, out string how);
+            List<MapPoint> points;
+            string how;
+            if (outside)
+            {
+                points = outsideFleet.RouteOf(v).ToList();
+                how = "other mod";
+            }
+            else
+            {
+                points = FleetReader.RouteOf(v.PathIndex, v.Step, at, out how);
+            }
             string routeId = v.AgentIndex + ":" + v.PathIndex;
             if (routeId != routeLoggedKey)
             {
@@ -3027,22 +3220,23 @@ namespace CityAdvisor.src
             VehicleSnapshot v = follow.Last;
             BuildingReport owner = report.Buildings.FirstOrDefault(b => b.Snapshot.LotIndex == v.OwnerLot);
             TransitLine line = v.LineIndex >= 0 && linesById.TryGetValue(v.LineIndex, out TransitLine l) ? l : null;
-            bool gone = follow.Ended == FollowEnd.Gone;
+            bool gone = follow.IsGone;
             // A parked vehicle keeps an old path index: it has no destination now.
-            MapPoint? end = gone || !v.OnRoad ? null : FleetReader.DestinationOf(v.PathIndex);
+            MapPoint? end = gone ? null : EndOf(v);
             float? distance = end.HasValue ? new MapPoint(v.X, v.Y, v.Z).GroundDistance(end.Value) : (float?)null;
             bool onLine = v.Kind == FleetKind.Bus && line != null;
             if (end.HasValue && !onLine)
             {
                 UpdateDestination(v);
             }
-            if (destinationFocus.HasValue && (!end.HasValue || v.PathIndex != destinationFocusPath))
+            if (destinationFocus.HasValue && (!end.HasValue || RouteIdOf(v) != destinationFocusPath))
             {
                 ClearDestinationFocus();   // The vehicle has another route now: the old ring would point to the wrong place
             }
             VehicleCardInput input = new()
             {
                 Vehicle = v,
+                Ended = follow.Ended,
                 OwnerName = owner != null ? texts.BuildingName(owner) : string.Empty,
                 LineNumber = line?.Number ?? 0,
                 LineStats = line?.Stats,
@@ -3054,7 +3248,8 @@ namespace CityAdvisor.src
             };
             VehicleCardModel model = VehicleCardModel.Of(input, fleetTexts, formatter);
             Color? lineColour = line != null ? new Color(line.R, line.G, line.B, 1f) : (Color?)null;
-            card.Set(model, GameServices.IconFor(FleetKinds.CategoryOf(v.Kind)), lineColour, fleetTexts.CardNote(follow.Ended),
+            Sprite cardIcon = v.Kind == FleetKind.Fire ? GameServices.IconFor(Category.Security, ServiceKind.Fire) : GameServices.IconFor(FleetKinds.CategoryOf(v.Kind));
+            card.Set(model, cardIcon, lineColour, fleetTexts.CardNote(follow.Ended),
                 fleetTexts.FollowButton(follow.Following), follow.CanFollow, follow.Following,
                 formatter.Get(TextKeys.CardGoDestination), formatter.Get(routeShown ? TextKeys.CardHideRoute : TextKeys.CardShowRoute), routeShown);
             ShowVehicleRoute(v);
@@ -3089,7 +3284,7 @@ namespace CityAdvisor.src
             {
                 world = at;
             }
-            else if (follow.Ended != FollowEnd.Gone)
+            else if (!follow.IsGone)
             {
                 VehicleSnapshot last = follow.Last;
                 world = new Vector3(last.X, last.Y + VehicleMarkers.Lift, last.Z);
@@ -3098,7 +3293,30 @@ namespace CityAdvisor.src
             card.Project(map, cam, world);
             if (follow.Following && world.HasValue)
             {
-                GameServices.GoTo(world.Value.x, world.Value.y - VehicleMarkers.Lift, world.Value.z, panel.ScreenRect());
+                // 1.8.0: a click on another button stops the follow after the wait, when the camera was moved far by others.
+                Vector3? ground = GameServices.GroundAtCentre(world.Value.y - VehicleMarkers.Lift);   // The height of the camera target below
+                if (ground.HasValue)
+                {
+                    // The button is looked for at the press. A press and release in one frame: its code has run and it may be
+                    // hidden, so any click outside City Advisor starts the wait. Without a far camera move the follow goes on.
+                    Vector2 mouse = Input.mousePosition;
+                    bool own = panel.ContainsScreenPoint(mouse) || card.ContainsScreenPoint(mouse);
+                    bool held = Input.GetMouseButton(0) && !Input.GetMouseButtonUp(0);
+                    bool pressed = Input.GetMouseButtonDown(0) && !own && (!held || GameServices.OverForeignButton(mouse, null));
+                    followRelease.Frame(Time.unscaledTime, pressed, held, ground.Value.x, ground.Value.z);
+                }
+
+                if (ground.HasValue && followRelease.ShouldStop(Time.unscaledTime, ground.Value.x, ground.Value.z))
+                {
+                    ToggleFollow();   // Stops the follow: another code moved the camera
+                    return;
+                }
+
+                if (!followRelease.HoldsCamera)
+                {
+                    Vector3 target = GameServices.GoTo(world.Value.x, world.Value.y - VehicleMarkers.Lift, world.Value.z, panel.ScreenRect());
+                    followRelease.Aimed(target.x, target.z);
+                }
             }
         }
 
@@ -3112,6 +3330,9 @@ namespace CityAdvisor.src
         private int lotWorkContradictions;
         private LotCheckResult lotPrevList;   // The list of the lot read last
         private int lotPrevLot = -1;
+        // 1.7.2: a lot that another mod keeps out of the game's queue. The passes in a row it was missing from the queue (CheckLotQueue).
+        private int lotHeldLot = -1;
+        private int lotHeldPasses;
         private LotState lotPrevState;
         private EstateType lotPrevEstate;
         private bool lotListFailed;           // The failure is logged once per city
@@ -3203,6 +3424,7 @@ namespace CityAdvisor.src
         {
             lotPrevList = null;
             lotPrevLot = -1;
+            lotHeldPasses = 0;
         }
 
         private void FillHomeCard(int lot)
@@ -3225,13 +3447,19 @@ namespace CityAdvisor.src
             }
             bool seeClass = ((IPanelHost)this).Classes?.Any(c => c.Class == h.Class) ?? false;
             CityAdvisor.src.Core.Outcomes.HomeCardModel model = CityAdvisor.src.Core.Outcomes.HomeCardBuilder.Build(h, risk, contract.Wealth, formatter, formatter.Culture, contract.WealthMods);
-            homeCard.Set(model with { LotList = ReadLotList(lot) }, formatter, seeClass);
+            homeCard.Set(model with { LotList = WithEvent(lot, ReadLotList(lot)) }, formatter, seeClass);
+        }
+
+        /// <summary>1.8.0: the lot's event from another mod (burning, damaged, held empty) put into its list. Null: nothing to show.</summary>
+        private LotListView WithEvent(int lot, LotListView list)
+        {
+            return LotEventText.Into(list, lotEvents.Of(lot), formatter);
         }
 
         /// <summary>An empty lot: the card has no wealth, only the list "why nothing is built here". Hidden when the lot has no list.</summary>
         private void ShowLotCard(int lot)
         {
-            LotListView list = ReadLotList(lot);
+            LotListView list = WithEvent(lot, ReadLotList(lot));
             if (list == null)
             {
                 homeCard.Hide();
@@ -3287,7 +3515,10 @@ namespace CityAdvisor.src
                 lotPrevState = now;
                 lotPrevEstate = lu.estate;
 
-                view = LotCheckText.Build(result, formatter);
+                // 1.7.2: the passes this lot was missing from the game's queue, and the mods that keep it out (none named: the unnamed text).
+                int missed = lot == lotHeldLot ? lotHeldPasses : 0;
+                view = LotCheckText.Build(result, formatter, missed,
+                    CityAdvisor.src.Core.Robustness.PatchReport.NamesOn(contract.Patches, "Economy.DevelopLot"));
                 if (view != null && result.Growth && contract.Growth)
                 {
                     // 1.7.0 C3: the productivity block. The self-check hides its brake after 3 disagreements in a row.
@@ -3360,7 +3591,18 @@ namespace CityAdvisor.src
             }
             try
             {
-                bool? agrees = LotCheckGuard.QueueAgrees(lotPrevList, LotCheckReader.InQueue(lu));
+                // 1.7.2: another mod may keep the lot out of the queue for a time. The passes in a row it is missing are counted here,
+                // and reset when the lot changes or the lot enters the queue.
+                bool inQueue = LotCheckReader.InQueue(lu);
+                bool otherModBuilds = CityAdvisor.src.Core.Robustness.PatchReport.ModsOn(contract.Patches, "Economy.DevelopLot");
+                if (lotHeldLot != lotPrevLot)
+                {
+                    lotHeldLot = lotPrevLot;
+                    lotHeldPasses = 0;
+                }
+                lotHeldPasses = inQueue || !otherModBuilds ? 0 : lotHeldPasses + 1;
+
+                bool? agrees = LotCheckGuard.QueueAgrees(lotPrevList, inQueue, otherModBuilds);
                 lotQueueContradictions = LotCheckGuard.Next(lotQueueContradictions, agrees);
                 if (LotCheckGuard.Hidden(lotQueueContradictions))
                 {
@@ -3430,6 +3672,19 @@ namespace CityAdvisor.src
         string IPanelHost.FleetRow(int lotIndex)
         {
             BuildingReport b = report.Buildings.FirstOrDefault(r => r.Snapshot.LotIndex == lotIndex);
+            if (b != null && ServiceKinds.IsFire(b.Snapshot))
+            {
+                // 1.8.0: a fire station: the trucks of another mod, total and out. No staff, no game count.
+                int total = outsideFleet.TotalOf(lotIndex);
+                int onRoad = outsideVehicles.Count(v => v.OwnerLot == lotIndex && v.OnRoad);
+                if (!outsideFleet.Published || (total == 0 && onRoad == 0))
+                {
+                    return null;
+                }
+
+                return fleetTexts.OutsideRow(total, onRoad, outsideFleet.HasTotals);
+            }
+
             FleetCount? count = fleetSummary.OfLot(lotIndex);
             VehicleSnapshot sample = vehicles.FirstOrDefault(v => v.OwnerLot == lotIndex && v.Exists);
             if (b == null || !count.HasValue || count.Value.Total == 0 || !sample.Exists)
@@ -3458,14 +3713,17 @@ namespace CityAdvisor.src
             List<VehicleSnapshot> own = vehicles.Where(v => v.OwnerLot == lotIndex && v.Exists).ToList();
             if (own.Count == 0)
             {
-                return null;
+                // 1.8.0: a fire station with a row but no truck out: an empty list ("Ninguno en vía ahora"), not none.
+                BuildingReport station = report.Buildings.FirstOrDefault(r => r.Snapshot.LotIndex == lotIndex);
+                bool fireRow = station != null && ServiceKinds.IsFire(station.Snapshot) && ((IPanelHost)this).FleetRow(lotIndex) != null;
+                return fireRow ? new List<FleetListRow>() : null;
             }
 
             return FleetList.Of(own,
                 v => v.LineIndex >= 0 && linesById.TryGetValue(v.LineIndex, out TransitLine l) ? l.Number : 0,
                 v =>
                 {
-                    MapPoint? end = v.OnRoad ? FleetReader.DestinationOf(v.PathIndex) : null;
+                    MapPoint? end = EndOf(v);
                     return end.HasValue ? new MapPoint(v.X, v.Y, v.Z).GroundDistance(end.Value) : (float?)null;
                 },
                 formatter);
@@ -3489,6 +3747,7 @@ namespace CityAdvisor.src
             }
             GameServices.GoTo(v.X, v.Y, v.Z, panel.ScreenRect());
             lastVehicles = -100f;   // Read at once, so the icon comes with the camera
+            lastOutside = -100f;
             Redraw();
         }
 
@@ -5053,7 +5312,7 @@ namespace CityAdvisor.src
                     Severity.Critical => formatter.Get(TextKeys.MarkerLevelCritical),
                     Severity.Warning => formatter.Get(TextKeys.MarkerLevelWarning),
                     Severity.Watch => formatter.Get(TextKeys.MarkerLevelWatch),
-                    Severity.Info => texts.Status(d),
+                    Severity.Info => texts.Status(b),
                     _ => formatter.Get(TextKeys.MarkerLevelOk),
                 };
                 head += level + "</b></color> · " + texts.Chip(b);
@@ -5065,11 +5324,11 @@ namespace CityAdvisor.src
                 return head;
             }
 
-            string status = fleet != null ? texts.Title(fleet) : texts.Status(d);
+            string status = fleet != null ? texts.Title(fleet) : texts.Status(b);
             // "Switched off" needs no cause: "Switched off: Switched off in the inspector." said it twice. The fix names the button.
             string cause = fleet != null ? texts.Cause(fleet) : d.Problem == ProblemId.SwitchedOff ? string.Empty : texts.Cause(b);
             string what = string.IsNullOrEmpty(cause) ? status : status + ": " + cause;
-            string fix = fleet != null ? texts.Fix(fleet) : texts.Fix(d);
+            string fix = fleet != null ? texts.Fix(fleet) : texts.Fix(b);
             return string.IsNullOrEmpty(fix)
                 ? head + "\n" + what
                 : head + "\n" + what + "\n<color=#9FC9C3>" + formatter.Get(TextKeys.DetailSolution) + "</color> " + fix;

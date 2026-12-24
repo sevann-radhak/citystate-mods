@@ -173,8 +173,17 @@ namespace CityAdvisor.Tests
             Assert.Equal(new[] { FleetKind.Garbage }, FleetLayers.Shown(new[] { Category.Waste }, Defaults));
             Assert.Equal(new[] { FleetKind.Ambulance }, FleetLayers.Shown(new[] { Category.Health }, Defaults));
             Assert.Equal(new[] { FleetKind.SchoolBus }, FleetLayers.Shown(new[] { Category.Education }, Defaults));
-            Assert.Equal(new[] { FleetKind.Police }, FleetLayers.Shown(new[] { Category.Security }, Defaults));
+            // 1.8.0: the security filter shows police and fire trucks.
+            Assert.Equal(new[] { FleetKind.Police, FleetKind.Fire }, FleetLayers.Shown(new[] { Category.Security }, Defaults));
             Assert.Empty(FleetLayers.Shown(new[] { Category.Energy }, Defaults));
+        }
+
+        [Fact]
+        public void FleetNumbersStayFixed()
+        {
+            // The setting stores the number: a new fleet goes last.
+            Assert.Equal(4, (int)FleetKind.Police);
+            Assert.Equal(5, (int)FleetKind.Fire);
         }
 
         [Fact]

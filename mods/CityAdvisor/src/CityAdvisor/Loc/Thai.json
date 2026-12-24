@@ -885,6 +885,26 @@
       "text": "ลดงบประมาณลง 10 จุด: ประหยัดประมาณ {4}/เดือน และคุณภาพบริการลดลงในสัดส่วนเดียวกัน อย่าเพิ่งสร้าง{0}เพิ่มในตอนนี้"
     },
     {
+      "key": "cityadvisor.advice.oversupply.fix.fire",
+      "text": "ยังมีที่ว่างสำหรับอาคารเพิ่ม ถ้าคุณสร้างไว้ใกล้อาคารเหล่านั้น ให้คงไว้ ถ้าไม่ใช่ ตอนนี้อย่าสร้างสถานีดับเพลิงเพิ่ม"
+    },
+    {
+      "key": "cityadvisor.problem.expenses.title.fire",
+      "text": "{0} จาก {1}: ที่ว่างมาก"
+    },
+    {
+      "key": "cityadvisor.status.expenses.fire",
+      "text": "มีที่ว่าง"
+    },
+    {
+      "key": "cityadvisor.consequence.expenses.fire",
+      "text": "ค่าใช้จ่ายต่อเดือนเท่าเดิม แม้ดูแลอาคารไม่กี่หลัง"
+    },
+    {
+      "key": "cityadvisor.focus.name.expenses.fire",
+      "text": "ที่ว่างมาก: {0}"
+    },
+    {
       "key": "cityadvisor.advice.notNeeded.title",
       "text": "{0}: ยังไม่จำเป็น"
     },
@@ -2065,6 +2085,10 @@
       "text": "ช่วงเริ่มต้นเป็นเรื่องปกติ: เมืองจะเติบโตมาเติมเต็ม อย่าสร้างอาคารประเภทนี้เพิ่มจนกว่าจะเต็ม เมื่อดุลติดลบ การลดงบประมาณช่วยประหยัดเงิน (การ์ดงบประมาณ)"
     },
     {
+      "key": "cityadvisor.fix.expenses.fire",
+      "text": "ยังมีที่ว่างสำหรับอาคารเพิ่ม ถ้าคุณสร้างไว้ใกล้อาคารเหล่านั้น ให้คงไว้ ถ้าไม่ใช่ ตอนนี้อย่าสร้างสถานีดับเพลิงเพิ่ม"
+    },
+    {
       "key": "cityadvisor.status.networkExpenses",
       "text": "ใหญ่เกิน"
     },
@@ -2971,6 +2995,10 @@
     {
       "key": "cityadvisor.alert.land.note",
       "text": "ถ้าค่าที่ดินไม่ขึ้น เกมจะทิ้งอาคาร"
+    },
+    {
+      "key": "cityadvisor.alert.land.otherMod",
+      "text": "มอดนี้ยังอาจลดมูลค่าที่ดินได้ด้วย: {5}"
     },
     {
       "key": "cityadvisor.alert.parking.title",
@@ -4653,6 +4681,10 @@
       "text": "เพิ่มมูลค่าที่ดิน: สวนสาธารณะ ความปลอดภัย และทางเท้าที่มีต้นไม้ หรือลดความสูงของโซน"
     },
     {
+      "key": "cityadvisor.risk.land.otherMod",
+      "text": "มอดนี้ยังอาจลดมูลค่าที่ดินได้ด้วย: {2}"
+    },
+    {
       "key": "cityadvisor.risk.noDown.title",
       "text": "บ้าน{1}ที่ลดชั้นไม่ได้: {0}"
     },
@@ -5081,6 +5113,14 @@
       "text": "ทุกอย่างพร้อมแล้ว เกมสร้างแปลงที่ละไม่กี่แปลง: รอก่อน"
     },
     {
+      "key": "cityadvisor.lotCheck.held",
+      "text": "พร้อมแล้ว แต่เกมไม่มีแปลงนี้ในรายการก่อสร้าง มอดอาจทำให้แปลงนี้ว่างไว้ชั่วคราว: {0}"
+    },
+    {
+      "key": "cityadvisor.lotCheck.held.unnamed",
+      "text": "พร้อมแล้ว แต่เกมไม่มีแปลงนี้ในรายการก่อสร้าง มอดอาจทำให้แปลงนี้ว่างไว้ชั่วคราว"
+    },
+    {
       "key": "cityadvisor.lotCheck.fix.utilities",
       "text": "เพิ่ม {0} ก่อน จนกว่าจะเพิ่ม ทั้งเมืองจะไม่มีการสร้างอะไรเลย"
     },
@@ -5271,6 +5311,94 @@
     {
       "key": "cityadvisor.whatsnew.v171.fire.body",
       "text": "เมื่อมี Fire Department สถานีดับเพลิงแสดงแยกจากตำรวจ"
+    },
+    {
+      "key": "cityadvisor.fleet.fire",
+      "text": "รถดับเพลิง"
+    },
+    {
+      "key": "cityadvisor.fleet.group.fire",
+      "text": "รถดับเพลิง"
+    },
+    {
+      "key": "cityadvisor.fleet.onScene",
+      "text": "ที่จุดเกิดไฟไหม้"
+    },
+    {
+      "key": "cityadvisor.fleet.returning",
+      "text": "กำลังกลับสถานี"
+    },
+    {
+      "key": "cityadvisor.card.chipOnScene",
+      "text": "ที่จุดเกิดไฟไหม้"
+    },
+    {
+      "key": "cityadvisor.card.toFire",
+      "text": "กำลังไปที่ไฟไหม้"
+    },
+    {
+      "key": "cityadvisor.fleet.endReturned",
+      "text": "กลับถึงสถานีแล้ว: หยุดติดตาม"
+    },
+    {
+      "key": "cityadvisor.detail.fleetOut",
+      "text": "ยานพาหนะ: ทั้งหมด {0} ออกปฏิบัติงาน {1}"
+    },
+    {
+      "key": "cityadvisor.detail.fleetOutOnly",
+      "text": "ยานพาหนะที่ออกปฏิบัติงาน: {0}"
+    },
+    {
+      "key": "cityadvisor.detail.areaFireNote",
+      "text": "City Advisor นับอาคารและระยะทาง ม็อดไฟไหม้อาจนับเวลาเดินทางของรถ แผนที่ของม็อดจึงอาจต่างกัน"
+    },
+    {
+      "key": "cityadvisor.lotEvent.title",
+      "text": "ไฟไหม้ในแปลงนี้"
+    },
+    {
+      "key": "cityadvisor.lotEvent.burning",
+      "text": "อาคารนี้กำลังไฟไหม้"
+    },
+    {
+      "key": "cityadvisor.lotEvent.damaged",
+      "text": "เสียหายจากไฟไหม้ ซ่อมเสร็จในประมาณ {0} เดือน"
+    },
+    {
+      "key": "cityadvisor.lotEvent.damaged.one",
+      "text": "เสียหายจากไฟไหม้ ซ่อมเสร็จในประมาณ {0} เดือน"
+    },
+    {
+      "key": "cityadvisor.lotEvent.damaged.zero",
+      "text": "เสียหายจากไฟไหม้ กำลังซ่อม"
+    },
+    {
+      "key": "cityadvisor.lotEvent.held",
+      "text": "ว่างเพราะไฟไหม้ สร้างได้ในประมาณ {0} เดือน"
+    },
+    {
+      "key": "cityadvisor.lotEvent.held.one",
+      "text": "ว่างเพราะไฟไหม้ สร้างได้ในประมาณ {0} เดือน"
+    },
+    {
+      "key": "cityadvisor.lotEvent.held.zero",
+      "text": "ว่างเพราะไฟไหม้ สร้างได้เร็ว ๆ นี้"
+    },
+    {
+      "key": "cityadvisor.lotEvent.heldFix",
+      "text": "โปรดรอ อย่าเปลี่ยนโซน แปลงจะว่างเอง"
+    },
+    {
+      "key": "cityadvisor.lotEvent.landValue",
+      "text": "มูลค่าที่ดินที่เสียไปเพราะไฟไหม้หรือการดับเพลิงไม่ทั่วถึง: {0} จุด"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v180.trucks.title",
+      "text": "รถดับเพลิง"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v180.trucks.body",
+      "text": "เมื่อมี Fire Department ติดตามรถทุกคันและเส้นทางได้"
     }
   ]
 }

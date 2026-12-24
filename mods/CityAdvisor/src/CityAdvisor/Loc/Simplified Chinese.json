@@ -885,6 +885,26 @@
       "text": "把它的预算降低 10 个点：每月约节省 {4}，服务质量按相同比例下降。暂时不要再建{0}。"
     },
     {
+      "key": "cityadvisor.advice.oversupply.fix.fire",
+      "text": "还有空间容纳更多建筑。如果你是为了靠近它们而建的，请保留。否则，暂时不要再建消防站。"
+    },
+    {
+      "key": "cityadvisor.problem.expenses.title.fire",
+      "text": "{1}：{0} 个空余名额多"
+    },
+    {
+      "key": "cityadvisor.status.expenses.fire",
+      "text": "有空位"
+    },
+    {
+      "key": "cityadvisor.consequence.expenses.fire",
+      "text": "即使服务的建筑很少，每月费用也一样。"
+    },
+    {
+      "key": "cityadvisor.focus.name.expenses.fire",
+      "text": "空余名额多：{0}"
+    },
+    {
       "key": "cityadvisor.advice.notNeeded.title",
       "text": "{0}：暂时不需要"
     },
@@ -2065,6 +2085,10 @@
       "text": "初期属于正常现象：城市会逐渐增长来填满它。在它住满之前，不要再建这种类型的建筑。收支为负时，降低预算可以省钱（预算卡片）。"
     },
     {
+      "key": "cityadvisor.fix.expenses.fire",
+      "text": "还有空间容纳更多建筑。如果你是为了靠近它们而建的，请保留。否则，暂时不要再建消防站。"
+    },
+    {
       "key": "cityadvisor.status.networkExpenses",
       "text": "过大"
     },
@@ -2971,6 +2995,10 @@
     {
       "key": "cityadvisor.alert.land.note",
       "text": "如果地价不上涨，游戏会废弃该建筑。"
+    },
+    {
+      "key": "cityadvisor.alert.land.otherMod",
+      "text": "此模组也可能降低地价：{5}。"
     },
     {
       "key": "cityadvisor.alert.parking.title",
@@ -4653,6 +4681,10 @@
       "text": "提高地价：公园、治安和有树的人行道。或降低分区高度。"
     },
     {
+      "key": "cityadvisor.risk.land.otherMod",
+      "text": "此模组也可能降低地价：{2}。"
+    },
+    {
       "key": "cityadvisor.risk.noDown.title",
       "text": "无法降级的{1}住宅：{0}"
     },
@@ -5081,6 +5113,14 @@
       "text": "一切就绪。游戏每次只建造少量地块：请等待。"
     },
     {
+      "key": "cityadvisor.lotCheck.held",
+      "text": "一切就绪，但游戏的建造列表里没有这块地。某个模组可能会让它暂时空着：{0}。"
+    },
+    {
+      "key": "cityadvisor.lotCheck.held.unnamed",
+      "text": "一切就绪，但游戏的建造列表里没有这块地。某个模组可能会让它暂时空着。"
+    },
+    {
       "key": "cityadvisor.lotCheck.fix.utilities",
       "text": "请先添加{0}。在此之前，全城都不会建造任何建筑。"
     },
@@ -5271,6 +5311,94 @@
     {
       "key": "cityadvisor.whatsnew.v171.fire.body",
       "text": "有 Fire Department 时，消防站与警察分开显示。"
+    },
+    {
+      "key": "cityadvisor.fleet.fire",
+      "text": "消防车"
+    },
+    {
+      "key": "cityadvisor.fleet.group.fire",
+      "text": "消防车"
+    },
+    {
+      "key": "cityadvisor.fleet.onScene",
+      "text": "在火灾现场"
+    },
+    {
+      "key": "cityadvisor.fleet.returning",
+      "text": "正在返回消防站"
+    },
+    {
+      "key": "cityadvisor.card.chipOnScene",
+      "text": "在火灾现场"
+    },
+    {
+      "key": "cityadvisor.card.toFire",
+      "text": "正前往火灾现场"
+    },
+    {
+      "key": "cityadvisor.fleet.endReturned",
+      "text": "已返回消防站：跟随已停止"
+    },
+    {
+      "key": "cityadvisor.detail.fleetOut",
+      "text": "车辆：共 {0}，外出 {1}"
+    },
+    {
+      "key": "cityadvisor.detail.fleetOutOnly",
+      "text": "外出车辆：{0}"
+    },
+    {
+      "key": "cityadvisor.detail.areaFireNote",
+      "text": "City Advisor 统计建筑及其距离。火灾模组可能统计消防车的行驶时间，因此它的地图可能不同。"
+    },
+    {
+      "key": "cityadvisor.lotEvent.title",
+      "text": "此地块的火灾"
+    },
+    {
+      "key": "cityadvisor.lotEvent.burning",
+      "text": "这栋建筑正在燃烧。"
+    },
+    {
+      "key": "cityadvisor.lotEvent.damaged",
+      "text": "因火灾受损。约 {0} 个月后修复完成。"
+    },
+    {
+      "key": "cityadvisor.lotEvent.damaged.one",
+      "text": "因火灾受损。约 {0} 个月后修复完成。"
+    },
+    {
+      "key": "cityadvisor.lotEvent.damaged.zero",
+      "text": "因火灾受损。正在修复。"
+    },
+    {
+      "key": "cityadvisor.lotEvent.held",
+      "text": "因火灾空置。约 {0} 个月后可以建造。"
+    },
+    {
+      "key": "cityadvisor.lotEvent.held.one",
+      "text": "因火灾空置。约 {0} 个月后可以建造。"
+    },
+    {
+      "key": "cityadvisor.lotEvent.held.zero",
+      "text": "因火灾空置。很快可以建造。"
+    },
+    {
+      "key": "cityadvisor.lotEvent.heldFix",
+      "text": "请等待。不要更改分区：地块会自动释放。"
+    },
+    {
+      "key": "cityadvisor.lotEvent.landValue",
+      "text": "因火灾或消防覆盖不足损失的地价：{0} 点。"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v180.trucks.title",
+      "text": "消防车"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v180.trucks.body",
+      "text": "有 Fire Department 时，可跟随每辆消防车及其路线。"
     }
   ]
 }

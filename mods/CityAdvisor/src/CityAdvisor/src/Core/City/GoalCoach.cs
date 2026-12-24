@@ -241,7 +241,7 @@ namespace CityAdvisor.src.Core.City
             return steps;
         }
 
-        /// <summary>Monthly cost of the buildings the game marks "Expenses": money that goes to buildings much larger than their users.</summary>
+        /// <summary>Monthly cost of the buildings the game marks "Expenses": money that goes to buildings much larger than their users. 1.8.0: without the fire stations, whose budget is not a saving.</summary>
         private static float OversizedCost(CityReport report)
         {
             if (report == null)
@@ -253,7 +253,7 @@ namespace CityAdvisor.src.Core.City
                 .Where(g => g.Problem == ProblemId.NetworkExpenses)
                 .SelectMany(g => g.Buildings);
             return report.Buildings
-                .Where(b => b.Diagnosis.Problem == ProblemId.Expenses)
+                .Where(IsOversizedToCut)
                 .Concat(network)
                 .GroupBy(b => b.Snapshot.LotIndex)
                 .Sum(g => g.First().Snapshot.MonthlyCost);
@@ -263,8 +263,10 @@ namespace CityAdvisor.src.Core.City
         private static float OversizedSaving(CityReport report)
         {
             return report == null ? 0f
-                : report.Buildings.Where(b => b.Diagnosis.Problem == ProblemId.Expenses).Sum(b => CostInsight.TenPointSaving(b.Snapshot));
+                : report.Buildings.Where(IsOversizedToCut).Sum(b => CostInsight.TenPointSaving(b.Snapshot));
         }
+
+        private static bool IsOversizedToCut(BuildingReport b) => b.Diagnosis.Problem == ProblemId.Expenses && !ServiceKinds.IsFire(b.Snapshot);
 
         // ---- Middle and high income classes ----
 

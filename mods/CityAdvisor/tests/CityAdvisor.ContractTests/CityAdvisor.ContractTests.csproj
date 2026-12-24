@@ -29,6 +29,10 @@
       <_Parameter1>ManagedDir</_Parameter1>
       <_Parameter2>$(ManagedDir)</_Parameter2>
     </AssemblyAttribute>
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+      <_Parameter1>ModDll</_Parameter1>
+      <_Parameter2>$(MSBuildProjectDirectory)/../../src/CityAdvisor/bin/Release/netstandard2.1/CityAdvisor.dll</_Parameter2>
+    </AssemblyAttribute>
   </ItemGroup>
 
   <ItemGroup>

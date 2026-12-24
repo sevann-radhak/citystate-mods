@@ -18,6 +18,8 @@ namespace CityAdvisor.src.Core.Fleet
                 case FleetKind.Police: return 12;
                 case FleetKind.Garbage: return 8;
                 case FleetKind.SchoolBus: return 20;
+                // 1.8.0: fire trucks come from another mod; the game has no limit for them.
+                case FleetKind.Fire: return 0;
                 default: return null;
             }
         }

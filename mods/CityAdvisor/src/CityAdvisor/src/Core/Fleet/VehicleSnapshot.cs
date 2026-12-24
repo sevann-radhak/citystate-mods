@@ -7,15 +7,25 @@ namespace CityAdvisor.src.Core.Fleet
         AtStop,
         Waiting,
         Parked,
+        // 1.8.0: at the fire (another mod's vehicle). Kept last.
+        OnScene,
     }
+
+    /// <summary>1.8.0: what another mod publishes of its own vehicle.</summary>
+    public sealed record OutsideVehicle(string ModId, int Id, string Name, int Destination, bool Returning);
 
     /// <summary>One vehicle of a fleet, copied from the game. No game types.</summary>
     public readonly struct VehicleSnapshot
     {
+        // The index plus one: an empty snapshot (default, FirstOrDefault without a match) has index -1 and does not exist.
+        private readonly int slot;
+
         public VehicleSnapshot(int agentIndex, FleetKind kind, int ownerLot, float x, float y, float z, float headingDeg,
-            VehicleState state, float speed, int lineIndex = -1, int pathIndex = -1, int step = 0)
+            VehicleState state, float speed, int lineIndex = -1, int pathIndex = -1, int step = 0,
+            OutsideVehicle outside = null)
         {
-            AgentIndex = agentIndex;
+            Outside = outside;
+            slot = agentIndex + 1;
             Kind = kind;
             OwnerLot = ownerLot;
             X = x;
@@ -30,7 +40,7 @@ namespace CityAdvisor.src.Core.Fleet
         }
 
         /// <summary>Index in TrafficManager.allAgents. Below 0: the slot has no vehicle yet.</summary>
-        public int AgentIndex { get; }
+        public int AgentIndex => slot - 1;
 
         public FleetKind Kind { get; }
 
@@ -66,8 +76,14 @@ namespace CityAdvisor.src.Core.Fleet
         /// </summary>
         public int Step { get; }
 
+        /// <summary>1.8.0: the other mod's data of this vehicle; null for the game's own vehicles.</summary>
+        public OutsideVehicle Outside { get; }
+
         /// <summary>True when the slot has a vehicle.</summary>
         public bool Exists => AgentIndex >= 0;
+
+        /// <summary>1.8.0: a vehicle of another mod.</summary>
+        public bool IsOutside => Outside != null;
 
         public bool OnRoad => State != VehicleState.Parked;
     }

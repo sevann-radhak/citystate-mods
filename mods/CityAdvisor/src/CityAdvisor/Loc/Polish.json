@@ -885,6 +885,26 @@
       "text": "Zmniejsz jego budżet o 10 punktów: oszczędza to około {4}/mies., a jakość usługi spada w tej samej proporcji. Na razie nie buduj więcej: {0}."
     },
     {
+      "key": "cityadvisor.advice.oversupply.fix.fire",
+      "text": "Jest miejsce na więcej budynków. Jeśli postawiłeś ją blisko nich, zostaw. Jeśli nie, na razie nie buduj więcej remiz."
+    },
+    {
+      "key": "cityadvisor.problem.expenses.title.fire",
+      "text": "{0} z {1}: dużo wolnych miejsc"
+    },
+    {
+      "key": "cityadvisor.status.expenses.fire",
+      "text": "Wolne miejsca"
+    },
+    {
+      "key": "cityadvisor.consequence.expenses.fire",
+      "text": "Kosztuje co miesiąc tyle samo, nawet gdy obsługuje mało budynków."
+    },
+    {
+      "key": "cityadvisor.focus.name.expenses.fire",
+      "text": "dużo wolnych miejsc: {0}"
+    },
+    {
       "key": "cityadvisor.advice.notNeeded.title",
       "text": "{0}: jeszcze niepotrzebne"
     },
@@ -2065,6 +2085,10 @@
       "text": "Na początku to normalne: miasto dorośnie do tego budynku. Nie buduj więcej takich budynków, dopóki się nie zapełni. Przy ujemnym bilansie niższy budżet oszczędza pieniądze (karta budżetu)."
     },
     {
+      "key": "cityadvisor.fix.expenses.fire",
+      "text": "Jest miejsce na więcej budynków. Jeśli postawiłeś ją blisko nich, zostaw. Jeśli nie, na razie nie buduj więcej remiz."
+    },
+    {
       "key": "cityadvisor.status.networkExpenses",
       "text": "Za duży"
     },
@@ -2971,6 +2995,10 @@
     {
       "key": "cityadvisor.alert.land.note",
       "text": "Jeśli wartość nie wzrośnie, gra porzuca budynek."
+    },
+    {
+      "key": "cityadvisor.alert.land.otherMod",
+      "text": "Ten mod może też obniżyć wartość gruntu: {5}."
     },
     {
       "key": "cityadvisor.alert.parking.title",
@@ -4653,6 +4681,10 @@
       "text": "Podnieś wartość terenu: parki, bezpieczeństwo i chodniki z drzewami. Albo obniż wysokość strefy."
     },
     {
+      "key": "cityadvisor.risk.land.otherMod",
+      "text": "Ten mod może też obniżyć wartość gruntu: {2}."
+    },
+    {
       "key": "cityadvisor.risk.noDown.title",
       "text": "Domy klasy „{1}”, które nie mogą spaść o klasę: {0}"
     },
@@ -5081,6 +5113,14 @@
       "text": "Wszystko gotowe. Gra buduje kilka działek naraz: poczekaj."
     },
     {
+      "key": "cityadvisor.lotCheck.held",
+      "text": "Wszystko gotowe, ale gra nie ma tej działki na liście budowy. Mod może ją przez chwilę trzymać pustą: {0}."
+    },
+    {
+      "key": "cityadvisor.lotCheck.held.unnamed",
+      "text": "Wszystko gotowe, ale gra nie ma tej działki na liście budowy. Mod może ją przez chwilę trzymać pustą."
+    },
+    {
       "key": "cityadvisor.lotCheck.fix.utilities",
       "text": "Najpierw dodaj {0}. Do tego czasu w całym mieście nic nie powstaje."
     },
@@ -5271,6 +5311,94 @@
     {
       "key": "cityadvisor.whatsnew.v171.fire.body",
       "text": "Z Fire Department remizy są osobno od policji."
+    },
+    {
+      "key": "cityadvisor.fleet.fire",
+      "text": "Wóz strażacki"
+    },
+    {
+      "key": "cityadvisor.fleet.group.fire",
+      "text": "Wozy strażackie"
+    },
+    {
+      "key": "cityadvisor.fleet.onScene",
+      "text": "przy pożarze"
+    },
+    {
+      "key": "cityadvisor.fleet.returning",
+      "text": "wraca do remizy"
+    },
+    {
+      "key": "cityadvisor.card.chipOnScene",
+      "text": "Przy pożarze"
+    },
+    {
+      "key": "cityadvisor.card.toFire",
+      "text": "Jedzie do pożaru"
+    },
+    {
+      "key": "cityadvisor.fleet.endReturned",
+      "text": "Wrócił do remizy: śledzenie zatrzymane"
+    },
+    {
+      "key": "cityadvisor.detail.fleetOut",
+      "text": "Pojazdy: {0} łącznie, {1} w terenie"
+    },
+    {
+      "key": "cityadvisor.detail.fleetOutOnly",
+      "text": "Pojazdy w terenie: {0}"
+    },
+    {
+      "key": "cityadvisor.detail.areaFireNote",
+      "text": "City Advisor liczy budynki i ich odległość. Mod pożarów może liczyć czas dojazdu swoich wozów, więc jego mapa może być inna."
+    },
+    {
+      "key": "cityadvisor.lotEvent.title",
+      "text": "Pożar na tej działce"
+    },
+    {
+      "key": "cityadvisor.lotEvent.burning",
+      "text": "Ten budynek się pali."
+    },
+    {
+      "key": "cityadvisor.lotEvent.damaged",
+      "text": "Uszkodzony przez pożar. Koniec naprawy za około {0} mies."
+    },
+    {
+      "key": "cityadvisor.lotEvent.damaged.one",
+      "text": "Uszkodzony przez pożar. Koniec naprawy za około {0} mies."
+    },
+    {
+      "key": "cityadvisor.lotEvent.damaged.zero",
+      "text": "Uszkodzony przez pożar. Trwa naprawa."
+    },
+    {
+      "key": "cityadvisor.lotEvent.held",
+      "text": "Pusta z powodu pożaru. Budowa możliwa za około {0} mies."
+    },
+    {
+      "key": "cityadvisor.lotEvent.held.one",
+      "text": "Pusta z powodu pożaru. Budowa możliwa za około {0} mies."
+    },
+    {
+      "key": "cityadvisor.lotEvent.held.zero",
+      "text": "Pusta z powodu pożaru. Budowa możliwa wkrótce."
+    },
+    {
+      "key": "cityadvisor.lotEvent.heldFix",
+      "text": "Poczekaj. Nie zmieniaj strefy: działka zwolni się sama."
+    },
+    {
+      "key": "cityadvisor.lotEvent.landValue",
+      "text": "Wartość gruntu utracona przez pożary lub słaby zasięg straży: {0} pkt."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v180.trucks.title",
+      "text": "Wozy strażackie"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v180.trucks.body",
+      "text": "Z Fire Department śledzisz każdy wóz i jego trasę."
     }
   ]
 }

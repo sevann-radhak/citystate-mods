@@ -37,6 +37,7 @@ namespace CityAdvisor.src.Game
     public sealed class LotSweep
     {
         internal LotUnit[] Lots;
+        internal System.Func<int, bool> HeldLots;   // 1.8.0: lots another mod keeps empty (not free land)
         internal int Count;
         internal int Cursor;
         internal SweepParts Parts;
@@ -183,6 +184,9 @@ namespace CityAdvisor.src.Game
             }
         }
 
+        /// <summary>1.8.0: true for a lot another mod keeps empty after a fire. Null: nothing asked (no mod publishes it).</summary>
+        public System.Func<int, bool> HeldLots { get; set; }
+
         /// <summary>
         /// Starts a sweep over the lots: captures the array (the sweep walks this one, also if the game replaces it), clears the
         /// counters and reads the alert list of the game once. <paramref name="reuse"/> gives back its scratch memory.
@@ -191,6 +195,7 @@ namespace CityAdvisor.src.Game
         {
             LotSweep s = reuse ?? new LotSweep();
             s.Reset(parts, LotManager.lots);
+            s.HeldLots = HeldLots;
             if ((parts & SweepParts.City) != 0)
             {
                 CrimeReadError = null;
@@ -243,7 +248,7 @@ namespace CityAdvisor.src.Game
         /// it empty (the first 20). Runs inside the sweep, with its time budget.
         /// </summary>
         [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
-        private static void AddZoneLot(LotSweep s, LotUnit lu, LotData data)
+        private static void AddZoneLot(LotSweep s, LotUnit lu, LotData data, int lot)
         {
             EstateType sector = Sectors[s.ZoneSector];
             s.ZoneLots.Add(new CityAdvisor.src.Core.Zoning.ZoneLot
@@ -252,6 +257,11 @@ namespace CityAdvisor.src.Game
                 Fits = LotCheckReader.LandFits(lu, sector),
             });
             if (data.state != LotState.Vacant || System.Array.IndexOf(EstateUtils.GetAllowedEstates(lu.rci, data.booleans), sector) < 0)
+            {
+                return;
+            }
+            // 1.8.0: a lot another mod keeps empty after a fire is not free land.
+            if (s.HeldLots != null && s.HeldLots(lot))
             {
                 return;
             }
@@ -461,7 +471,7 @@ namespace CityAdvisor.src.Game
             {
                 try
                 {
-                    AddZoneLot(s, lu, data);
+                    AddZoneLot(s, lu, data, i);
                 }
                 catch (System.Exception e)
                 {

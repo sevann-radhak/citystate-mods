@@ -93,6 +93,7 @@ namespace CityAdvisor.src.Core.Localization
         public const string RiskLandTitle = "cityadvisor.risk.land.title";
         public const string RiskLandCause = "cityadvisor.risk.land.cause";
         public const string RiskLandFix = "cityadvisor.risk.land.fix";
+        public const string RiskLandOtherMod = "cityadvisor.risk.land.otherMod";   // 1.7.2: another mod also lowers the land value: {2} the mods
         public const string RiskNoDownTitle = "cityadvisor.risk.noDown.title";
         public const string RiskNoDownCause = "cityadvisor.risk.noDown.cause";
         public const string RiskNoDownCauseLow = "cityadvisor.risk.noDown.causeLow";
@@ -204,6 +205,7 @@ namespace CityAdvisor.src.Core.Localization
             RiskLandTitle,
             RiskLandCause,
             RiskLandFix,
+            RiskLandOtherMod,
             RiskNoDownTitle,
             RiskNoDownCause,
             RiskNoDownCauseLow,

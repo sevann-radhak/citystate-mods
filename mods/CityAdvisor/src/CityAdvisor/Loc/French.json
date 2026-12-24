@@ -885,6 +885,26 @@
       "text": "Baissez son budget de 10 points : cela économise environ {4}/mois et sa qualité de service baisse dans la même proportion. Ne construisez plus ce type pour l'instant : {0}."
     },
     {
+      "key": "cityadvisor.advice.oversupply.fix.fire",
+      "text": "Elle a de la place pour plus de bâtiments. Si vous l'avez placée près d'eux, gardez-la. Sinon, ne construisez plus de casernes pour l'instant."
+    },
+    {
+      "key": "cityadvisor.problem.expenses.title.fire",
+      "text": "{0} sur {1} : beaucoup de places libres"
+    },
+    {
+      "key": "cityadvisor.status.expenses.fire",
+      "text": "Places libres"
+    },
+    {
+      "key": "cityadvisor.consequence.expenses.fire",
+      "text": "Elle coûte autant chaque mois, même avec peu de bâtiments à servir."
+    },
+    {
+      "key": "cityadvisor.focus.name.expenses.fire",
+      "text": "beaucoup de places libres : {0}"
+    },
+    {
       "key": "cityadvisor.advice.notNeeded.title",
       "text": "{0} : pas encore nécessaire"
     },
@@ -2065,6 +2085,10 @@
       "text": "Normal au début : la ville va grandir pour le remplir. Ne construisez pas d'autres bâtiments de ce type avant qu'il soit plein. Avec un solde négatif, un budget plus bas fait économiser (carte du budget)."
     },
     {
+      "key": "cityadvisor.fix.expenses.fire",
+      "text": "Elle a de la place pour plus de bâtiments. Si vous l'avez placée près d'eux, gardez-la. Sinon, ne construisez plus de casernes pour l'instant."
+    },
+    {
       "key": "cityadvisor.status.networkExpenses",
       "text": "Surdimensionné"
     },
@@ -2971,6 +2995,10 @@
     {
       "key": "cityadvisor.alert.land.note",
       "text": "Si la valeur ne monte pas, le jeu abandonne le bâtiment."
+    },
+    {
+      "key": "cityadvisor.alert.land.otherMod",
+      "text": "Ce mod peut aussi faire baisser la valeur du terrain : {5}."
     },
     {
       "key": "cityadvisor.alert.parking.title",
@@ -4653,6 +4681,10 @@
       "text": "Augmentez la valeur foncière : parcs, sécurité et trottoirs arborés. Ou baissez la hauteur de la zone."
     },
     {
+      "key": "cityadvisor.risk.land.otherMod",
+      "text": "Ce mod peut aussi faire baisser la valeur du terrain : {2}."
+    },
+    {
       "key": "cityadvisor.risk.noDown.title",
       "text": "Logements à {1} qui ne peuvent pas descendre de classe : {0}"
     },
@@ -5081,6 +5113,14 @@
       "text": "Tout est prêt. Le jeu construit quelques lots à la fois : attendez."
     },
     {
+      "key": "cityadvisor.lotCheck.held",
+      "text": "Tout est prêt, mais le jeu n'a pas cette parcelle dans sa liste de chantiers. Un mod peut la laisser vide un temps : {0}."
+    },
+    {
+      "key": "cityadvisor.lotCheck.held.unnamed",
+      "text": "Tout est prêt, mais le jeu n'a pas cette parcelle dans sa liste de chantiers. Un mod peut la laisser vide un temps."
+    },
+    {
       "key": "cityadvisor.lotCheck.fix.utilities",
       "text": "Ajoutez d'abord {0}. D'ici là, rien n'est construit dans toute la ville."
     },
@@ -5271,6 +5311,94 @@
     {
       "key": "cityadvisor.whatsnew.v171.fire.body",
       "text": "Avec Fire Department, les casernes sont à part de la police."
+    },
+    {
+      "key": "cityadvisor.fleet.fire",
+      "text": "Camion de pompiers"
+    },
+    {
+      "key": "cityadvisor.fleet.group.fire",
+      "text": "Camions de pompiers"
+    },
+    {
+      "key": "cityadvisor.fleet.onScene",
+      "text": "sur l’incendie"
+    },
+    {
+      "key": "cityadvisor.fleet.returning",
+      "text": "retour à la caserne"
+    },
+    {
+      "key": "cityadvisor.card.chipOnScene",
+      "text": "Sur l’incendie"
+    },
+    {
+      "key": "cityadvisor.card.toFire",
+      "text": "En route vers un incendie"
+    },
+    {
+      "key": "cityadvisor.fleet.endReturned",
+      "text": "De retour à la caserne : suivi arrêté"
+    },
+    {
+      "key": "cityadvisor.detail.fleetOut",
+      "text": "Véhicules : {0} au total, {1} sortis"
+    },
+    {
+      "key": "cityadvisor.detail.fleetOutOnly",
+      "text": "Véhicules sortis : {0}"
+    },
+    {
+      "key": "cityadvisor.detail.areaFireNote",
+      "text": "City Advisor compte les bâtiments et leur distance. Un mod d’incendies peut compter le temps de trajet de ses camions : sa carte peut donc être différente."
+    },
+    {
+      "key": "cityadvisor.lotEvent.title",
+      "text": "Incendie sur cette parcelle"
+    },
+    {
+      "key": "cityadvisor.lotEvent.burning",
+      "text": "Ce bâtiment est en feu."
+    },
+    {
+      "key": "cityadvisor.lotEvent.damaged",
+      "text": "Endommagé par un incendie. Fin des réparations dans environ {0} mois."
+    },
+    {
+      "key": "cityadvisor.lotEvent.damaged.one",
+      "text": "Endommagé par un incendie. Fin des réparations dans environ {0} mois."
+    },
+    {
+      "key": "cityadvisor.lotEvent.damaged.zero",
+      "text": "Endommagé par un incendie. Réparations en cours."
+    },
+    {
+      "key": "cityadvisor.lotEvent.held",
+      "text": "Vide à cause d’un incendie. Construction possible dans environ {0} mois."
+    },
+    {
+      "key": "cityadvisor.lotEvent.held.one",
+      "text": "Vide à cause d’un incendie. Construction possible dans environ {0} mois."
+    },
+    {
+      "key": "cityadvisor.lotEvent.held.zero",
+      "text": "Vide à cause d’un incendie. Construction bientôt possible."
+    },
+    {
+      "key": "cityadvisor.lotEvent.heldFix",
+      "text": "Attendez. Ne changez pas la zone : la parcelle se libère toute seule."
+    },
+    {
+      "key": "cityadvisor.lotEvent.landValue",
+      "text": "Valeur du terrain perdue à cause d’incendies ou d’une mauvaise couverture des pompiers : {0} points."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v180.trucks.title",
+      "text": "Camions de pompiers"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v180.trucks.body",
+      "text": "Avec Fire Department, suivez chaque camion et son trajet."
     }
   ]
 }

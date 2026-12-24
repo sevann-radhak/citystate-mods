@@ -30,6 +30,9 @@ namespace CityAdvisor.src.Core.Transit
         /// <summary>Budget.WageIndex(): a stop costs 40 times this each month.</summary>
         public float WageIndex { get; init; } = 1f;
 
+        /// <summary>1.8.0: the game's clock (Time.time), for "slow for N seconds". NaN: the time rule is off, as before 1.8.0.</summary>
+        public double GameSeconds { get; init; } = double.NaN;
+
         /// <summary>The population of the city, for the stage gate of the coverage card.</summary>
         public int Population { get; init; }
 
@@ -46,8 +49,13 @@ namespace CityAdvisor.src.Core.Transit
         public string LaneToolName { get; init; } = "Edit Lane Connections";
     }
 
-    /// <summary>The memory of one line between scans: a key of its shape and the scans since the key changed.</summary>
-    public sealed record LineMemory(string Key, int ScansSinceChange);
+    /// <summary>
+    /// The memory of one line between scans: a key of its shape and the scans since the key changed.
+    /// 1.8.0: SlowSince / VerySlowSince are the game times when the line became slow (below the info / warning speed);
+    /// NaN when it is not slow. -infinity: slow before the first read after a load. SpeedRead: the speed was read once.
+    /// </summary>
+    public sealed record LineMemory(string Key, int ScansSinceChange,
+        bool SpeedRead = false, double SlowSince = double.NaN, double VerySlowSince = double.NaN);
 
     /// <summary>What the advisor keeps between scans. Immutable: the advisor returns a new one.</summary>
     public sealed class TransitAdviceState

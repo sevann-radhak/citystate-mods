@@ -881,6 +881,26 @@
       "text": "Lower its budget by 10 points: it saves about {4}/month, and its service quality falls in the same proportion. Do not build more {0} for now."
     },
     {
+      "key": "cityadvisor.advice.oversupply.fix.fire",
+      "text": "Keep it if you built it near the buildings it serves. If not, build no more stations for now. It has room for more buildings."
+    },
+    {
+      "key": "cityadvisor.problem.expenses.title.fire",
+      "text": "{0} of {1}: many free places"
+    },
+    {
+      "key": "cityadvisor.status.expenses.fire",
+      "text": "Free places"
+    },
+    {
+      "key": "cityadvisor.consequence.expenses.fire",
+      "text": "It costs the same each month with few buildings to serve."
+    },
+    {
+      "key": "cityadvisor.focus.name.expenses.fire",
+      "text": "many free places: {0}"
+    },
+    {
       "key": "cityadvisor.advice.notNeeded.title",
       "text": "{0}: not needed yet"
     },
@@ -2061,6 +2081,10 @@
       "text": "Normal at the start: the city grows into it. Do not build more of this type until it fills up. With a negative balance, a lower budget saves money (budget card)."
     },
     {
+      "key": "cityadvisor.fix.expenses.fire",
+      "text": "Keep it if you built it near the buildings it serves. If not, build no more stations for now. It has room for more buildings."
+    },
+    {
       "key": "cityadvisor.status.networkExpenses",
       "text": "Oversized"
     },
@@ -2967,6 +2991,10 @@
     {
       "key": "cityadvisor.alert.land.note",
       "text": "If the value does not rise, the game abandons the building."
+    },
+    {
+      "key": "cityadvisor.alert.land.otherMod",
+      "text": "This mod can also lower the land value: {5}."
     },
     {
       "key": "cityadvisor.alert.parking.title",
@@ -4649,6 +4677,10 @@
       "text": "Raise the land value: parks, safety and sidewalks with trees. Or lower the height of the zone."
     },
     {
+      "key": "cityadvisor.risk.land.otherMod",
+      "text": "This mod can also lower the land value: {2}."
+    },
+    {
       "key": "cityadvisor.risk.noDown.title",
       "text": "{1} homes that cannot move down a class: {0}"
     },
@@ -5077,6 +5109,14 @@
       "text": "Everything is ready. The game builds a few lots each time: wait."
     },
     {
+      "key": "cityadvisor.lotCheck.held",
+      "text": "Everything is ready, but the game does not have this lot in its building list. A mod may keep it empty for a time: {0}."
+    },
+    {
+      "key": "cityadvisor.lotCheck.held.unnamed",
+      "text": "Everything is ready, but the game does not have this lot in its building list. A mod may keep it empty for a time."
+    },
+    {
       "key": "cityadvisor.lotCheck.fix.utilities",
       "text": "Add {0} first. Until then, nothing is built in the whole city."
     },
@@ -5267,6 +5307,94 @@
     {
       "key": "cityadvisor.whatsnew.v171.fire.body",
       "text": "With Fire Department, fire stations show apart from police."
+    },
+    {
+      "key": "cityadvisor.fleet.fire",
+      "text": "Fire truck"
+    },
+    {
+      "key": "cityadvisor.fleet.group.fire",
+      "text": "Fire trucks"
+    },
+    {
+      "key": "cityadvisor.fleet.onScene",
+      "text": "at the fire"
+    },
+    {
+      "key": "cityadvisor.fleet.returning",
+      "text": "returning to the station"
+    },
+    {
+      "key": "cityadvisor.card.chipOnScene",
+      "text": "At the fire"
+    },
+    {
+      "key": "cityadvisor.card.toFire",
+      "text": "Going to a fire"
+    },
+    {
+      "key": "cityadvisor.fleet.endReturned",
+      "text": "Back at the station: follow stopped"
+    },
+    {
+      "key": "cityadvisor.detail.fleetOut",
+      "text": "Vehicles: {0} in total, {1} out"
+    },
+    {
+      "key": "cityadvisor.detail.fleetOutOnly",
+      "text": "Vehicles out: {0}"
+    },
+    {
+      "key": "cityadvisor.detail.areaFireNote",
+      "text": "City Advisor counts buildings and their distance. A fire mod can count the travel time of its trucks, so its map can be different."
+    },
+    {
+      "key": "cityadvisor.lotEvent.title",
+      "text": "Fire on this lot"
+    },
+    {
+      "key": "cityadvisor.lotEvent.burning",
+      "text": "This building is on fire."
+    },
+    {
+      "key": "cityadvisor.lotEvent.damaged",
+      "text": "Damaged by fire. Repairs end in about {0} months."
+    },
+    {
+      "key": "cityadvisor.lotEvent.damaged.one",
+      "text": "Damaged by fire. Repairs end in about {0} month."
+    },
+    {
+      "key": "cityadvisor.lotEvent.damaged.zero",
+      "text": "Damaged by fire. Repairs are in progress."
+    },
+    {
+      "key": "cityadvisor.lotEvent.held",
+      "text": "Empty because of a fire. New buildings are possible in about {0} months."
+    },
+    {
+      "key": "cityadvisor.lotEvent.held.one",
+      "text": "Empty because of a fire. New buildings are possible in about {0} month."
+    },
+    {
+      "key": "cityadvisor.lotEvent.held.zero",
+      "text": "Empty because of a fire. New buildings are possible soon."
+    },
+    {
+      "key": "cityadvisor.lotEvent.heldFix",
+      "text": "Wait. Do not change the zone: the lot becomes free by itself."
+    },
+    {
+      "key": "cityadvisor.lotEvent.landValue",
+      "text": "Land value lost to fires or poor fire cover: {0} points."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v180.trucks.title",
+      "text": "Fire trucks"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v180.trucks.body",
+      "text": "With Fire Department, follow each truck and its route."
     }
   ]
 }
