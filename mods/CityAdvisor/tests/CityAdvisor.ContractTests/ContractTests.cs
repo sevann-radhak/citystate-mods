@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Reflection;
 using CityAdvisor.src.Core.Domain;
@@ -268,6 +269,43 @@ namespace CityAdvisor.ContractTests
                 NeedMembers("SplineComputer", "transitStops");
                 NeedMembers("TrafficNode", "Arrives", "exists", "commute", "position");
                 NeedMembers("TrafficNetwork", "edgeStart", "edgeTarget", "edgeLength", "roadSpeedLimits");
+            });
+        }
+
+        /// <summary>1.8.0: what BusTransitSource reads of a line. "costPerCommuter" left the game on 2026-12-24: both builds have "totalCost" and "users".</summary>
+        [Fact]
+        public void TheBusLineNumbersExist()
+        {
+            WithGame(_ =>
+            {
+                NeedMembers("TransitLineData", "allPathIndex", "users", "assignedVehicles", "optimalVehicles", "stopCount", "pathLengthMeters",
+                    "averageSpeed", "totalCost");
+                NeedMembers("TrafficManager", "transitBusLines", "transitBusLineData", "allPaths", "agentTypes", "busStopWalkingReach");
+                Assert.Equal(typeof(float), GameAssembly.FieldOf(Need("TransitLineData"), "totalCost").FieldType);
+                Assert.Equal(typeof(int), GameAssembly.FieldOf(Need("TransitLineData"), "users").FieldType);
+            });
+        }
+
+        /// <summary>
+        /// 1.8.0: every game member that the built mod names is in the installed game, with the same signature. Build the mod in Release
+        /// first. The variable CITYADVISOR_DLL checks another file, for example the published one.
+        /// </summary>
+        [Fact]
+        public void EveryGameMemberOfTheBuiltModExists()
+        {
+            WithGame(_ =>
+            {
+                string dll = GameAssembly.ModDll;
+                if (!File.Exists(dll))
+                {
+                    output.WriteLine("Skipped: no CityAdvisor.dll in '" + dll + "'. Build the mod in Release first.");
+                    return;
+                }
+
+                (int count, IReadOnlyList<string> missing) = ModReferences.Check(dll, Path.Combine(GameAssembly.ManagedDir, "Assembly-CSharp.dll"));
+                output.WriteLine(count + " game members checked in " + dll);
+                Assert.True(count > 100, "Only " + count + " game members found in " + dll);
+                Assert.True(missing.Count == 0, "The game does not have: " + string.Join("; ", missing));
             });
         }
 

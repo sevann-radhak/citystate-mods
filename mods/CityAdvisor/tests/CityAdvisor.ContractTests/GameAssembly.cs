@@ -24,6 +24,17 @@ namespace CityAdvisor.ContractTests
             }
         }
 
+        /// <summary>The built mod: CITYADVISOR_DLL, or the Release build of this repository.</summary>
+        public static string ModDll
+        {
+            get
+            {
+                string other = Environment.GetEnvironmentVariable("CITYADVISOR_DLL");
+                return !string.IsNullOrEmpty(other) ? other : typeof(GameAssembly).Assembly.GetCustomAttributes<AssemblyMetadataAttribute>()
+                    .FirstOrDefault(a => a.Key == "ModDll")?.Value ?? string.Empty;
+            }
+        }
+
         /// <summary>The game's assembly, or null when the DLL is not there (the tests then pass with a message).</summary>
         public static Assembly Get()
         {

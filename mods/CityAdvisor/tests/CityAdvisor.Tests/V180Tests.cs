@@ -329,6 +329,23 @@ namespace CityAdvisor.Tests
             Assert.Single(back.Rows);
         }
 
+        /// <summary>A row of the vehicle list whose vehicle just left the city: no camera move to the map centre, no empty card.</summary>
+        [Fact]
+        public void ASnapshotThatWasNotFoundDoesNotExist()
+        {
+            VehicleSnapshot none = new[] { FireTruck(true) }.FirstOrDefault(v => v.AgentIndex == 7 && v.Exists);
+            Assert.False(none.Exists);
+            Assert.Equal(-1, none.AgentIndex);
+            var follow = new VehicleFollow();
+            Assert.False(follow.Click(none));
+            Assert.False(follow.HasVehicle);
+
+            var first = new VehicleSnapshot(0, FleetKind.Bus, 3, 1f, 0f, 1f, 0f, VehicleState.Moving, 10f);
+            Assert.True(first.Exists);   // The game's first vehicle has index 0
+            Assert.Equal(0, first.AgentIndex);
+            Assert.True(follow.Click(first));
+        }
+
         // ---------- click release ----------
 
         [Fact]
@@ -744,6 +761,16 @@ namespace CityAdvisor.Tests
                 Roads = new[] { Road() }, Lines = new[] { SlowLine(0.5f) }, CongestionPasses = 20,
             });
             Assert.True(LineCard(r));
+        }
+
+        /// <summary>The game build of 2026-12-24 has no cost per rider any more: the mod divides the monthly cost of the line.</summary>
+        [Theory]
+        [InlineData(1000f, 40, 25f)]
+        [InlineData(1000f, 0, 0f)]   // No riders: no such number
+        [InlineData(0f, 40, 0f)]
+        public void TheCostPerRiderIsTheCostOfTheLineBetweenItsRiders(float total, int users, float expected)
+        {
+            Assert.Equal(expected, new TransitLineStats { TotalCost = total, Users = users }.CostPerCommuter, 3);
         }
     }
 }

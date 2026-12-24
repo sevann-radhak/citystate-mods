@@ -193,7 +193,7 @@ namespace CityAdvisor.Tests
         [InlineData(4, 1, null)]                // fewer than 5 buses: no card
         public void RidersPerBusThresholds(int buses, int users, Severity? expected)
         {
-            TransitLineStats stats = new() { LineId = 1, Users = users, Assigned = buses, Optimal = buses, Stops = 3, LengthMeters = 2000f, Speed = 1f, CostPerCommuter = 12f };
+            TransitLineStats stats = new() { LineId = 1, Users = users, Assigned = buses, Optimal = buses, Stops = 3, LengthMeters = 2000f, Speed = 1f, TotalCost = 12f * users };
             Advice card = Find(Settled(Input(lines: new[] { Line(1, 2, 2000f, new float[] { 0f, 2000f }, stats) })), "|riders");
             if (expected == null) { Assert.Null(card); return; }
             Assert.Equal(expected, card.Severity);
@@ -473,7 +473,7 @@ namespace CityAdvisor.Tests
         [Fact]
         public void EveryCardIsTransportWithUniqueIdAndKnownKeys()
         {
-            TransitLineStats stats = new() { LineId = 1, Users = 10, Assigned = 10, Optimal = 10, Stops = 4, LengthMeters = 3000f, Speed = 0.5f, CostPerCommuter = 5f };
+            TransitLineStats stats = new() { LineId = 1, Users = 10, Assigned = 10, Optimal = 10, Stops = 4, LengthMeters = 3000f, Speed = 0.5f, TotalCost = 50f };
             TransitLine line = Line(1, 1, 3000f, new float[] { 0f, 100f, 2900f, 3000f }, stats);
             List<LotPoint> lots = Homes(5000f, 5000f, 1, 500);
             lots.Add(new LotPoint(1500f, 0f, 200, 200));

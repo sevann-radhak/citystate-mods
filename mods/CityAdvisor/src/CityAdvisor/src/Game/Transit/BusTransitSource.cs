@@ -79,7 +79,7 @@ namespace CityAdvisor.src.Game.Transit
                         Stops = d.stopCount,
                         LengthMeters = d.pathLengthMeters,
                         Speed = d.averageSpeed,
-                        CostPerCommuter = d.costPerCommuter,
+                        TotalCost = d.totalCost,
                     });
                 }
             }

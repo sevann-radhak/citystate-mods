@@ -2068,7 +2068,7 @@ namespace CityAdvisor.src.UI
                 string numbers = st == null
                     ? Muted(host.Text.Get(TextKeys.LegendNoStats))
                     : host.Text.Get(TextKeys.LegendNumbers, warmingUp ? "…" : st.Users, st.Assigned, st.Optimal, st.Stops,
-                        (st.LengthMeters / 1000f).ToString("0.0", host.Text.Culture), warmingUp ? "…" : host.Money(st.CostPerCommuter));
+                        (st.LengthMeters / 1000f).ToString("0.0", host.Text.Culture), warmingUp ? "…" : st.Users > 0 ? host.Money(st.CostPerCommuter) : "–");
                 if (st != null && st.MissingBuses > 0)
                 {
                     numbers = Amber(numbers);

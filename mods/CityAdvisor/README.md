@@ -2,7 +2,7 @@
 
 A read-only advisor for Citystate Metropolis. It shows public services, explains problems, and proposes where to build next. It never changes the city.
 
-**Version:** 1.8.0 · **Languages:** 14 · **Tests:** 1970 (+27 local contract tests) · **License:** MIT
+**Version:** 1.8.0 · **Languages:** 14 · **Tests:** 1974 (+29 local contract tests) · **License:** MIT
 
 ## Changes in 1.8.0
 

@@ -489,7 +489,8 @@ namespace CityAdvisor.src.UI
                 string name = line.Group == SpendGroup.Parks
                     ? host.Text.Get(TextKeys.CitySpendParks)
                     : host.Text.Get(ProblemKeys.CategoryName(category));
-                float share = f.ServiceCosts > 0 ? (float)(line.Amount / f.ServiceCosts) : 0f;
+                // The tickets of the buses can make the transport cost negative (game build of 2026-12-24): no share then.
+                float share = f.ServiceCosts > 0 && line.Amount > 0 ? (float)(line.Amount / f.ServiceCosts) : 0f;
                 PairText(rows, width, name, Money(line.Amount), null, share, Palette.ForCategory(category));
             }
 
