@@ -6,7 +6,7 @@ A read-only advisor for Citystate Metropolis. It shows public services, explains
 
 ## Changes in 1.8.0
 
-City Advisor reads the fire trucks and the burned lots that another mod publishes, such as Fire Department 1.3.1. It does not look for any mod by name. Without such a mod, these parts stay off.
+City Advisor reads the fire trucks and the burned lots that another mod publishes, such as Fire Department 1.3.2. It does not look for any mod by name. Without such a mod, these parts stay off.
 
 - **Fire trucks.** The Security filter and the map show each truck: state, destination and route. You can follow a truck, also when it takes another fire on the way back.
 - **Trucks per station.** The station says how many trucks it has and how many are out.
