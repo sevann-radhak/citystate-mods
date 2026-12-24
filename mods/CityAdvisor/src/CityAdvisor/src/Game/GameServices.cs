@@ -151,11 +151,16 @@ namespace CityAdvisor.src.Game
                 && uiHits[0].gameObject.GetComponentInParent<UnityEngine.UI.Selectable>() != null;
         }
 
-        /// <summary>Moves the game camera to a point (e.g. a home), in the free map area beside the panel.</summary>
-        public static void GoTo(float x, float y, float z, Rect? panel)
+        /// <summary>
+        /// Moves the game camera to a point (e.g. a home), in the free map area beside the panel. Returns the target of the camera:
+        /// the point that goes to the middle of the screen.
+        /// </summary>
+        public static Vector3 GoTo(float x, float y, float z, Rect? panel)
         {
             Vector3 position = new(x, y, z);
-            Metropolis_Camera._?.MoveCameraTo(position + FreeAreaOffset(position.y, panel), keepZoom: true);
+            Vector3 target = position + FreeAreaOffset(position.y, panel);
+            Metropolis_Camera._?.MoveCameraTo(target, keepZoom: true);
+            return target;
         }
 
         private static Vector3[] framePoints;

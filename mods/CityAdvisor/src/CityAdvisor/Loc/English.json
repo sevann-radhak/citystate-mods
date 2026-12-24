@@ -885,8 +885,20 @@
       "text": "Keep it if you built it near the buildings it serves. If not, build no more stations for now. It has room for more buildings."
     },
     {
-      "key": "cityadvisor.advice.oversupply.fixSave.fire",
-      "text": "If you built it to be near the buildings, keep it. If not, lower its budget by 10 points: it saves about {4}/month and its service quality goes down by the same share."
+      "key": "cityadvisor.problem.expenses.title.fire",
+      "text": "{0} of {1}: many free places"
+    },
+    {
+      "key": "cityadvisor.status.expenses.fire",
+      "text": "Free places"
+    },
+    {
+      "key": "cityadvisor.consequence.expenses.fire",
+      "text": "It costs the same each month with few buildings to serve."
+    },
+    {
+      "key": "cityadvisor.focus.name.expenses.fire",
+      "text": "many free places: {0}"
     },
     {
       "key": "cityadvisor.advice.notNeeded.title",

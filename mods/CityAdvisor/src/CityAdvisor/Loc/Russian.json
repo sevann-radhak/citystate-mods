@@ -889,8 +889,20 @@
       "text": "Есть место для большего числа зданий. Если вы поставили её рядом с ними, оставьте. Если нет, пока не строите новые станции."
     },
     {
-      "key": "cityadvisor.advice.oversupply.fixSave.fire",
-      "text": "Если вы поставили её рядом со зданиями, оставьте. Если нет, снизьте её бюджет на 10 пунктов: это экономит около {4} в месяц, а качество обслуживания падает в той же пропорции."
+      "key": "cityadvisor.problem.expenses.title.fire",
+      "text": "{0} из {1}: много свободных мест"
+    },
+    {
+      "key": "cityadvisor.status.expenses.fire",
+      "text": "Есть места"
+    },
+    {
+      "key": "cityadvisor.consequence.expenses.fire",
+      "text": "Она стоит столько же каждый месяц, даже если обслуживает мало зданий."
+    },
+    {
+      "key": "cityadvisor.focus.name.expenses.fire",
+      "text": "много свободных мест: {0}"
     },
     {
       "key": "cityadvisor.advice.notNeeded.title",

@@ -96,6 +96,7 @@ namespace CityAdvisor.src.Core.Advising
                 CauseKey = FireKeys.Of(card.CauseKey, true),
                 FixKey = FireKeys.Of(card.FixKey, true),
                 NoteKey = FireKeys.Of(card.NoteKey, true),
+                ConsequenceKey = FireKeys.Of(card.ConsequenceKey, true),   // 1.8.0
             };
         }
 
@@ -1439,7 +1440,8 @@ namespace CityAdvisor.src.Core.Advising
         private static Advice Oversupply(CapacityBalance balance, IReadOnlyList<LotNeedSnapshot> lots)
         {
             BuildingSnapshot b = balance.Oversized.Snapshot;
-            float saving = CostInsight.TenPointSaving(b);
+            // 1.8.0: a fire station gets no "lower its budget": it is placed near the buildings it serves.
+            float saving = ServiceKinds.IsFire(b) ? 0f : CostInsight.TenPointSaving(b);
             var args = new List<object> { balance.Service, balance.Oversized, Rounding.Whole(b.Users), Rounding.Whole(b.ExpectedCapacity) };
             if (saving > 0f)
             {

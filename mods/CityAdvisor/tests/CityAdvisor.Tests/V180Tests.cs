@@ -2,10 +2,15 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using CityAdvisor.src.Core.Advising;
+using CityAdvisor.src.Core.Analysis;
+using CityAdvisor.src.Core.City;
+using CityAdvisor.src.Core.Coverage;
 using CityAdvisor.src.Core.Domain;
 using CityAdvisor.src.Core.Fleet;
 using CityAdvisor.src.Core.Localization;
 using CityAdvisor.src.Core.Outcomes;
+using CityAdvisor.src.Core.Planning;
+using CityAdvisor.src.Core.Rules;
 using CityAdvisor.src.Core.Transit;
 using CityAdvisor.src.Core.Zoning;
 using Xunit;
@@ -277,6 +282,53 @@ namespace CityAdvisor.Tests
             Assert.Equal(FollowEnd.Gone, follow2.Ended);
         }
 
+        private static VehicleSnapshot FireTruck(bool returning, VehicleState state = VehicleState.Moving) =>
+            new(1_000_000_000, FleetKind.Fire, 3, 1f, 0f, 1f, 0f, state, 10f, outside: new OutsideVehicle("m", 1, "Engine", 3, returning));
+
+        /// <summary>Test 3.8: the station of a followed truck is demolished: the truck is not "back at the station".</summary>
+        [Theory]
+        [InlineData(true, true, FollowEnd.Returned)]
+        [InlineData(true, false, FollowEnd.Gone)]
+        [InlineData(false, true, FollowEnd.Gone)]
+        [InlineData(false, false, FollowEnd.Gone)]
+        public void ATruckIsBackOnlyWhenItsStationStillHasTrucks(bool returning, bool station, FollowEnd expected)
+        {
+            var follow = new VehicleFollow();
+            follow.Click(FireTruck(returning));
+            follow.ToggleFollow();
+            follow.Update(new[] { FireTruck(returning) }, _ => false);   // Still in the read: the station is not asked
+            Assert.True(follow.Following);
+
+            int asked = -1;
+            follow.Update(Array.Empty<VehicleSnapshot>(), lot => { asked = lot; return station; });
+            Assert.Equal(expected, follow.Ended);
+            Assert.False(follow.Following);
+            Assert.Equal(returning ? 3 : -1, asked);
+        }
+
+        [Fact]
+        public void TheCardOfATruckThatIsGoneShowsNoOldStateSpeedOrDestination()
+        {
+            TextFormatter text = English();
+            var names = new FleetTexts(text);
+            VehicleCardModel Card(FollowEnd ended) => VehicleCardModel.Of(
+                new VehicleCardInput { Vehicle = FireTruck(true), OwnerName = "Station #1", DestinationMeters = 100f, Ended = ended }, names, text);
+
+            VehicleCardModel now = Card(FollowEnd.None);
+            Assert.Equal(4, now.Rows.Count);   // Station, status, speed, destination
+            Assert.True(now.ShowsRouteButtons);
+
+            VehicleCardModel gone = Card(FollowEnd.Gone);
+            Assert.Equal(string.Empty, gone.Chip);
+            Assert.Equal("Station #1", Assert.Single(gone.Rows).Value);
+            Assert.False(gone.ShowsRouteButtons);
+
+            VehicleCardModel back = Card(FollowEnd.Returned);
+            Assert.Equal(ChipKind.Parked, back.ChipKind);
+            Assert.NotEqual(string.Empty, back.Chip);
+            Assert.Single(back.Rows);
+        }
+
         // ---------- click release ----------
 
         [Fact]
@@ -308,6 +360,178 @@ namespace CityAdvisor.Tests
             Assert.True(r.Waiting);
             Assert.False(r.ShouldStop(1.9f, 0f, 0f));   // 1.1 s after the second click: the wait ends
             Assert.False(r.Waiting);
+        }
+
+        /// <summary>The frames of a click, as the mod gives them: the mouse goes down, stays down and goes up.</summary>
+        [Fact]
+        public void AButtonThatHidesAfterItsClickStopsTheFollow()
+        {
+            var r = new FollowRelease();
+            r.Frame(0f, false, false, 0f, 0f);
+            Assert.False(r.HoldsCamera);
+
+            r.Frame(0.1f, true, true, 1f, 0f);      // Down on the message
+            Assert.True(r.HoldsCamera);
+            Assert.False(r.ShouldStop(0.1f, 1f, 0f));
+
+            r.Frame(0.2f, false, false, 500f, 0f);  // Up: its code moved the camera and hid the message in this frame
+            Assert.True(r.HoldsCamera);
+            Assert.True(r.ShouldStop(0.2f, 500f, 0f));
+            Assert.False(r.HoldsCamera);
+        }
+
+        [Fact]
+        public void APressAndReleaseInOneFrameStopsTheFollowToo()
+        {
+            var r = new FollowRelease();
+            r.Frame(0f, false, false, 0f, 0f);
+            r.Frame(0.1f, true, false, 500f, 0f);
+            Assert.True(r.ShouldStop(0.1f, 500f, 0f));
+        }
+
+        [Fact]
+        public void ACameraThatGlidesToTheFireStopsTheFollow()
+        {
+            var r = new FollowRelease();
+            r.Frame(0f, true, true, 0f, 0f);
+            r.Frame(0.1f, false, false, 5f, 0f);
+            Assert.False(r.ShouldStop(0.1f, 5f, 0f));
+            r.Frame(0.3f, false, false, 14f, 0f);
+            Assert.False(r.ShouldStop(0.3f, 14f, 0f));
+            Assert.True(r.HoldsCamera);
+            r.Frame(0.5f, false, false, 60f, 0f);
+            Assert.True(r.ShouldStop(0.5f, 60f, 0f));
+        }
+
+        /// <summary>Measured in the game: a fire icon 43 m from the followed bus, that stays on the map after the click.</summary>
+        [Theory]
+        [InlineData(64f)]   // The camera move measured without a follow
+        [InlineData(43f)]   // From the bus in the middle of the screen
+        [InlineData(20f)]   // The panel is open: the middle of the screen is between the bus and the fire
+        public void AFireNearTheFollowedBusStopsTheFollow(float move)
+        {
+            var r = new FollowRelease();
+            r.Frame(0f, false, false, 0f, 0f);
+            r.Aimed(0.5f, 0f);
+            r.Frame(0.1f, true, true, 0.5f, 0f);
+            Assert.False(r.ShouldStop(0.1f, 0.5f, 0f));
+            r.Frame(0.2f, false, false, move, 0f);   // The start is the frame before the release, not the point after the jump
+            Assert.True(r.ShouldStop(0.2f, move, 0f));
+        }
+
+        [Fact]
+        public void TheCameraOnItsWayToTheVehicleIsNotAMoveOfOtherCode()
+        {
+            var r = new FollowRelease();
+            r.Frame(0f, false, false, 0f, 0f);
+            r.Aimed(60f, 0f);                        // The follow starts, or the game runs fast: the camera is behind
+            r.Frame(0.1f, true, true, 10f, 0f);
+            r.Frame(0.2f, false, false, 30f, 0f);
+            Assert.False(r.ShouldStop(0.2f, 30f, 0f));
+            Assert.False(r.ShouldStop(0.4f, 60f, 0f));
+            Assert.True(r.ShouldStop(0.5f, 60f, 20f));
+        }
+
+        [Fact]
+        public void AButtonThatDoesNotMoveTheCameraKeepsTheFollowAfterOneSecond()
+        {
+            var r = new FollowRelease();
+            r.Frame(0f, true, true, 0f, 0f);
+            r.Frame(5f, false, true, 0f, 0f);       // Held for long: the camera waits
+            Assert.True(r.HoldsCamera);
+            r.Frame(5.1f, false, false, 0f, 0f);
+            Assert.False(r.ShouldStop(5.1f, 0f, 0f));
+            r.Frame(6.2f, false, false, 0f, 0f);
+            Assert.False(r.ShouldStop(6.2f, 0f, 0f));
+            Assert.False(r.HoldsCamera);
+        }
+
+        [Fact]
+        public void WithoutAPressOnAButtonNothingIsHeldAndClearForgetsThePress()
+        {
+            var r = new FollowRelease();
+            r.Frame(0f, false, true, 0f, 0f);
+            r.Frame(0.1f, false, false, 500f, 0f);
+            Assert.False(r.HoldsCamera);
+            Assert.False(r.ShouldStop(0.1f, 500f, 0f));
+
+            r.Frame(0.2f, true, true, 500f, 0f);
+            r.Clear();
+            r.Frame(0.3f, false, false, 0f, 0f);
+            Assert.False(r.HoldsCamera);
+        }
+
+        // ---------- fire stations with few buildings (test 1.5) ----------
+
+        private static BuildingReport Service(int lot, ServiceKind kind, float users, float cost, bool subscribers = true)
+        {
+            var b = new BuildingSnapshot
+            {
+                LotIndex = lot, Category = Category.Security, Kind = kind, Service = kind == ServiceKind.Fire ? CoverageService.Fire : CoverageService.Police,
+                TypeName = kind.ToString(), IsBuilt = true, IsOpen = true, Users = users, Capacity = 420f, ExpectedCapacity = 420f, HasSubscribers = subscribers,
+                Workers = 14f, Jobs = 14f, FundingPercent = 100f, BuildingBudget = 100f, Floors = 1, MaxFloors = 1, MonthlyCost = cost,
+            };
+            return new CityAnalyzer(DiagnosisEngine.Default).Analyze(new[] { b }, new CityState()).Buildings.Single();
+        }
+
+        [Fact]
+        public void AFireStationIsNeverExpensiveForItsUse()
+        {
+            Assert.False(CostInsight.IsExpensiveForUse(Service(1, ServiceKind.Fire, 10f, 1212f), 500f));
+            Assert.True(CostInsight.IsExpensiveForUse(Service(1, ServiceKind.Police, 10f, 1212f), 500f));
+        }
+
+        [Fact]
+        public void AFireStationWithFewBuildingsKeepsTheAlertButHasItsOwnWords()
+        {
+            TextFormatter text = English();
+            var texts = new ProblemTexts(text);
+            foreach (ServiceKind kind in new[] { ServiceKind.Fire, ServiceKind.Police })
+            {
+                bool fire = kind == ServiceKind.Fire;
+                CityReport report = new CityAnalyzer(DiagnosisEngine.Default).Analyze(new[] { Service(1, kind, 10f, 1212f).Snapshot }, new CityState());
+                BuildingReport b = report.Buildings.Single();
+                ProblemGroup group = Assert.Single(report.Problems);
+                Assert.Equal(ProblemId.Expenses, b.Diagnosis.Problem);   // Still counted: the mod compares its count with the game's
+                Assert.Equal(!fire, texts.Title(group).Contains("wasted money"));
+                Assert.Equal(!fire, texts.Fix(group).Contains("budget"));
+                Assert.Equal(!fire, texts.Fix(b).Contains("budget"));
+                Assert.Equal(!fire, texts.Status(b) == "Oversized");
+                Assert.Equal(TextKeys.ConsequenceExpenses + (fire ? ".fire" : string.Empty), ProblemKeys.Consequence(group));
+            }
+        }
+
+        [Fact]
+        public void TheCardOfALargeFireStationDoesNotAskForALowerBudget()
+        {
+            foreach (ServiceKind kind in new[] { ServiceKind.Fire, ServiceKind.Police })
+            {
+                bool fire = kind == ServiceKind.Fire;
+                BuildingSnapshot b = Service(1, kind, 10f, 1212f, subscribers: false).Snapshot;   // No game alert: the balance card shows
+                var state = new CityState { Population = 100000, HasFireBuildings = fire };
+                var numbers = new Dictionary<CoverageService, ServiceNumbers>
+                {
+                    [b.Service.Value] = new ServiceNumbers { CapacityPerWorker = 30f, WorkersPerBlock = 1f, CostPerWorker = 2f, CostPerLot = 100f },
+                };
+                CityReport report = new CityAnalyzer(DiagnosisEngine.Default).Analyze(new[] { b }, state);
+                Advice card = Assert.Single(new ServicesAdvisor().Evaluate(new CitySnapshot(report, state, numbers)), a => a.Id.Contains("oversupply"));
+                Assert.Equal(fire ? AdviceKeys.OversupplyFix + ".fire" : AdviceKeys.OversupplyFixSave, card.FixKey);
+            }
+        }
+
+        [Fact]
+        public void TheTaxPlanDoesNotCountFireStationsAsMoneyToFind()
+        {
+            var finance = new FinanceSnapshot { MonthlyCashFlow = 1000, Balance = 50000, ModeledGdp = 2000000, Taxes = new[] { new TaxLine(TaxClass.LowIncome, 15f, 30000f) } };
+            var goal = new MilestoneGoalView { LabelKey = "ms_taxes10", Target = 10f, AtMost = true, Value = 15f, Unit = "%" };
+            foreach (ServiceKind kind in new[] { ServiceKind.Fire, ServiceKind.Police })
+            {
+                bool police = kind == ServiceKind.Police;
+                CityReport report = new CityAnalyzer(DiagnosisEngine.Default).Analyze(new[] { Service(1, kind, 10f, 1212f).Snapshot }, new CityState());
+                var input = new CoachInputs(finance, null, null, report);
+                Assert.Equal(police, GoalCoach.Plan(goal, input).Any(s => s.Key == CoachKeys.TaxSources));
+                Assert.Equal(police, GoalCoach.Actions(goal, input).Any(a => a.Do.Key == CoachKeys.DoCutWasteTen));
+            }
         }
 
         // ---------- lot events ----------

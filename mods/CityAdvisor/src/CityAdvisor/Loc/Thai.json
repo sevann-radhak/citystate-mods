@@ -889,8 +889,20 @@
       "text": "ยังมีที่ว่างสำหรับอาคารเพิ่ม ถ้าคุณสร้างไว้ใกล้อาคารเหล่านั้น ให้คงไว้ ถ้าไม่ใช่ ตอนนี้อย่าสร้างสถานีดับเพลิงเพิ่ม"
     },
     {
-      "key": "cityadvisor.advice.oversupply.fixSave.fire",
-      "text": "ถ้าคุณสร้างไว้ใกล้อาคาร ให้คงไว้ ถ้าไม่ใช่ ให้ลดงบประมาณลง 10 จุด: ประหยัดได้ประมาณ {4}/เดือน และคุณภาพการบริการจะลดลงในสัดส่วนเดียวกัน"
+      "key": "cityadvisor.problem.expenses.title.fire",
+      "text": "{0} จาก {1}: ที่ว่างมาก"
+    },
+    {
+      "key": "cityadvisor.status.expenses.fire",
+      "text": "มีที่ว่าง"
+    },
+    {
+      "key": "cityadvisor.consequence.expenses.fire",
+      "text": "ค่าใช้จ่ายต่อเดือนเท่าเดิม แม้ดูแลอาคารไม่กี่หลัง"
+    },
+    {
+      "key": "cityadvisor.focus.name.expenses.fire",
+      "text": "ที่ว่างมาก: {0}"
     },
     {
       "key": "cityadvisor.advice.notNeeded.title",

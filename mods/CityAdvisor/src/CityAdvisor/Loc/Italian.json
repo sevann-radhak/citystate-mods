@@ -889,8 +889,20 @@
       "text": "C'è spazio per altri edifici. Se l'hai messa vicino a loro, tienila. Se no, per ora non costruire altre stazioni."
     },
     {
-      "key": "cityadvisor.advice.oversupply.fixSave.fire",
-      "text": "Se l'hai messa vicino agli edifici, tienila. Se no, abbassa il suo budget di 10 punti: fa risparmiare circa {4}/mese e la qualità del servizio scende nella stessa proporzione."
+      "key": "cityadvisor.problem.expenses.title.fire",
+      "text": "{0} di {1}: molti posti liberi"
+    },
+    {
+      "key": "cityadvisor.status.expenses.fire",
+      "text": "Posti liberi"
+    },
+    {
+      "key": "cityadvisor.consequence.expenses.fire",
+      "text": "Costa lo stesso ogni mese anche se serve pochi edifici."
+    },
+    {
+      "key": "cityadvisor.focus.name.expenses.fire",
+      "text": "molti posti liberi: {0}"
     },
     {
       "key": "cityadvisor.advice.notNeeded.title",

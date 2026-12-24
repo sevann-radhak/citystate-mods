@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 
 namespace CityAdvisor.src.Core.Fleet
@@ -96,7 +97,12 @@ namespace CityAdvisor.src.Core.Fleet
         /// A new read of the vehicles. A parked vehicle stops the follow, a vehicle that is not in the read is gone
         /// (the follow stops too). A parked vehicle that drives again clears its "parked" note.
         /// </summary>
-        public void Update(IEnumerable<VehicleSnapshot> read)
+        /// <param name="read">Every vehicle of this read.</param>
+        /// <param name="hasTrucks">
+        /// True when the lot is still a station with trucks. A returning truck of a station that was demolished, closed or lost its trucks
+        /// is not back there: it is gone. Null: not checked.
+        /// </param>
+        public void Update(IEnumerable<VehicleSnapshot> read, Func<int, bool> hasTrucks = null)
         {
             if (!HasVehicle || IsGone)
             {
@@ -126,7 +132,7 @@ namespace CityAdvisor.src.Core.Fleet
 
             Following = false;
             // 1.8.0: a vehicle that was returning to its station is back there, not lost.
-            Ended = Last.Outside?.Returning == true ? FollowEnd.Returned : FollowEnd.Gone;
+            Ended = Last.Outside?.Returning == true && (hasTrucks == null || hasTrucks(OwnerLot)) ? FollowEnd.Returned : FollowEnd.Gone;
         }
 
         /// <summary>True when the snapshot is the chosen vehicle.</summary>

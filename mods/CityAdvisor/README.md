@@ -2,9 +2,24 @@
 
 A read-only advisor for Citystate Metropolis. It shows public services, explains problems, and proposes where to build next. It never changes the city.
 
-**Version:** 1.7.2 · **Languages:** 14 · **Tests:** 1901 (+27 local contract tests) · **License:** MIT
+**Version:** 1.8.0 · **Languages:** 14 · **Tests:** 1970 (+27 local contract tests) · **License:** MIT
+
+## Changes in 1.8.0
+
+City Advisor reads the fire trucks and the burned lots that another mod publishes, such as Fire Department 1.3.1. It does not look for any mod by name. Without such a mod, these parts stay off.
+
+- **Fire trucks.** The Security filter and the map show each truck: state, destination and route. You can follow a truck, also when it takes another fire on the way back.
+- **Trucks per station.** The station says how many trucks it has and how many are out.
+- **Burned and damaged lots.** The lot card says if the building burns, is under repair or left an empty lot, with the months left and the land value lost. An empty lot after a fire does not count as free land.
+- **Slow lines.** A line must be slow for 3 minutes of game time before its card shows, so a short fire makes no card. A line that is already slow when the city loads shows at once.
+- **Camera.** While you follow a vehicle, a click on a fire icon or on another button that moves the camera ends the follow.
+- **Fire stations with few buildings.** The card says "many free places", not "wasted money". No text asks you to lower the budget of a fire station or to close it.
+- **Coverage.** A fire station explains why the map of a fire mod can be different: City Advisor counts buildings and distance.
+- **Tutorials.** What's new: one 1.8.0 card, at most 15 s from any older version. The welcome tour does not change.
 
 ## Changes in 1.7.2
+
+Released together with 1.8.0.
 
 - **Fire Department 1.2.** A burned lot stays empty for a while. The game does not queue it in the usual way. When every step of the list is met and another mod keeps the lot out of the queue, the card says so and names the mod, instead of saying the list is wrong.
 - **Land value.** When another mod also lowers the land value, the land cards add a note with its name. No name known, no note.
@@ -148,11 +163,11 @@ From a full playtest of a new city up to star 2 (11,000 residents).
 |---|---|
 | Map | One marker per service building, service area lines, 400 m reference rings |
 | Map layers | Transport filter: bus lines in the game colours, stops and moving buses. Nature filter: nature sources, park buildings (the game's Park lots) and homes with low nature (orange: low, yellow: fair; larger when the camera is far). Each layer can be turned off in the options |
-| Vehicles | A small icon on each vehicle of the filter's fleet: buses (Transport), garbage trucks (Waste), ambulances (Health), police (Security), school buses (Education). It follows the vehicle. Hover: type, building or line, state. Every fleet is on in its filter by default; parked vehicles and the view of all: options. The detail shows "Vehicles: 5 (3 on the road, 2 parked)" and "Show vehicles" |
+| Vehicles | A small icon on each vehicle of the filter's fleet: buses (Transport), garbage trucks (Waste), ambulances (Health), police and the fire trucks of another mod (Security), school buses (Education). It follows the vehicle. Hover: type, building or line, state. Every fleet is on in its filter by default; parked vehicles and the view of all: options. The detail shows "Vehicles: 5 (3 on the road, 2 parked)" and "Show vehicles" |
 | Vehicle card | Click a vehicle icon: state, speed, owner, bus line (or "Going back to the depot" for a bus without a line) and destination ("Landfill #2 · 620 m away"). "Go to destination" moves the camera and puts a "Destination" ring on the building. "Show route" draws the route still ahead of the vehicle. "Follow" keeps the camera on it. A bus on its line has no destination or route buttons: the line is on the map |
 | Vehicle list | Buildings tab: under the selected depot or service building, "Vehicles on the road (N)" with state, speed and line or distance. "Hide" / "View" closes and opens it. Click a row to open the vehicle card |
 | City tab | Next star goals with the game's advice, finances (cash, debt, loan room, costs, taxes), demand of each class, city pulse, good practices |
-| Why it does not grow | Click an empty lot, a home, a shop, an office or an industry: a card lists what is ready, what is missing and what to do. For a business it also shows the productivity and its main brake |
+| Why it does not grow | Click an empty lot, a home, a shop, an office or an industry: a card lists what is ready, what is missing and what to do. With a fire mod, it also says if the lot burns, is damaged or is empty after a fire. For a business it also shows the productivity and its main brake |
 | Bus lane advice | Says where a bus lane helps and why a line cannot use it. Before you widen a street, it marks the public services and the homes or businesses in the way |
 | Did it work? | After you follow advice on a bus line, a tax or a service, a card shows the number before and after |
 | Goal plans | Click a goal that is not met: a short plan with the numbers of your city now (taxes, income classes, schools, debt, pulse). The first goal not met starts open |

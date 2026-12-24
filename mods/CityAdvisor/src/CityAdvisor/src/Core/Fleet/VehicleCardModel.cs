@@ -24,6 +24,9 @@ namespace CityAdvisor.src.Core.Fleet
     {
         public VehicleSnapshot Vehicle { get; init; }
 
+        /// <summary>1.8.0: why the follow stopped by itself. A vehicle that is gone or back shows no old state, speed or destination.</summary>
+        public FollowEnd Ended { get; init; }
+
         /// <summary>Name of the building that owns the vehicle. Empty when unknown.</summary>
         public string OwnerName { get; init; }
 
@@ -57,6 +60,7 @@ namespace CityAdvisor.src.Core.Fleet
     {
         public string Title { get; private set; }
 
+        /// <summary>The state. Empty when the vehicle is gone: its state is not known.</summary>
         public string Chip { get; private set; }
 
         public ChipKind ChipKind { get; private set; }
@@ -100,19 +104,20 @@ namespace CityAdvisor.src.Core.Fleet
             }
 
             VehicleSnapshot v = input.Vehicle;
+            bool gone = input.Ended is FollowEnd.Gone or FollowEnd.Returned;
             var model = new VehicleCardModel
             {
                 Title = names.CardTitle(v, input.LineNumber),
-                ChipKind = ChipOf(v.State),
-                HasDestination = input.DestinationMeters.HasValue,
+                ChipKind = gone ? ChipKind.Parked : ChipOf(v.State),
+                HasDestination = !gone && input.DestinationMeters.HasValue,
             };
             model.ShowsRouteButtons = model.HasDestination && !(v.Kind == FleetKind.Bus && input.LineNumber > 0)
                 && v.State != VehicleState.OnScene;
-            model.Chip = text.Get(ChipKey(model.ChipKind));
+            model.Chip = input.Ended == FollowEnd.Gone ? string.Empty : text.Get(ChipKey(model.ChipKind));
 
             if (v.Kind == FleetKind.Bus)
             {
-                model.AddBus(input, text);
+                model.AddBus(input, gone, text);
             }
             else if (!string.IsNullOrEmpty(input.OwnerName))
             {
@@ -120,20 +125,23 @@ namespace CityAdvisor.src.Core.Fleet
             }
 
             // 1.8.0: a fire truck on the road says where it goes, or that it is going back.
-            if (v.Kind == FleetKind.Fire && v.OnRoad && v.State != VehicleState.OnScene)
+            if (!gone && v.Kind == FleetKind.Fire && v.OnRoad && v.State != VehicleState.OnScene)
             {
                 model.rows.Add(new CardRow(text.Get(TextKeys.CardStatus),
                     text.Get(v.Outside?.Returning == true ? TextKeys.FleetReturning : TextKeys.CardToFire)));
             }
 
-            if (v.Kind == FleetKind.Garbage && v.OnRoad)
+            if (!gone && v.Kind == FleetKind.Garbage && v.OnRoad)
             {
                 string duty = string.IsNullOrEmpty(input.OnDutyText) ? text.Get(TextKeys.CardOnDuty) : input.OnDutyText;
                 model.rows.Add(new CardRow(text.Get(TextKeys.CardStatus), duty));
             }
 
-            model.rows.Add(new CardRow(text.Get(TextKeys.CardSpeed), text.Get(TextKeys.CardKmh, FleetTexts.Kmh(v.OnRoad ? v.Speed : 0f))));
-            if (input.DestinationMeters.HasValue)
+            if (!gone)
+            {
+                model.rows.Add(new CardRow(text.Get(TextKeys.CardSpeed), text.Get(TextKeys.CardKmh, FleetTexts.Kmh(v.OnRoad ? v.Speed : 0f))));
+            }
+            if (model.HasDestination)
             {
                 string distance = text.Get(TextKeys.CardDistance, 10 * (int)Math.Round(Math.Max(0f, input.DestinationMeters.Value) / 10f));
                 model.rows.Add(new CardRow(text.Get(TextKeys.CardDestination),
@@ -159,11 +167,11 @@ namespace CityAdvisor.src.Core.Fleet
         /// A bus: its line, the riders of the line, the average per bus, the bus bar and the line speed. The game does
         /// not count riders per bus, so the card gives the line's numbers. A bus on no line is going back to its depot.
         /// </summary>
-        private void AddBus(VehicleCardInput input, TextFormatter text)
+        private void AddBus(VehicleCardInput input, bool gone, TextFormatter text)
         {
             if (input.LineNumber <= 0)
             {
-                if (input.Vehicle.OnRoad)
+                if (!gone && input.Vehicle.OnRoad)
                 {
                     rows.Add(new CardRow(text.Get(TextKeys.CardLine), text.Get(TextKeys.CardReturning)));
                 }

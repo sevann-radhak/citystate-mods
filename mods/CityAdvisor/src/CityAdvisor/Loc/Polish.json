@@ -889,8 +889,20 @@
       "text": "Jest miejsce na więcej budynków. Jeśli postawiłeś ją blisko nich, zostaw. Jeśli nie, na razie nie buduj więcej remiz."
     },
     {
-      "key": "cityadvisor.advice.oversupply.fixSave.fire",
-      "text": "Jeśli postawiłeś ją blisko budynków, zostaw. Jeśli nie, obniż jej budżet o 10 punktów: oszczędza około {4}/mies., a jakość usługi spada w tej samej proporcji."
+      "key": "cityadvisor.problem.expenses.title.fire",
+      "text": "{0} z {1}: dużo wolnych miejsc"
+    },
+    {
+      "key": "cityadvisor.status.expenses.fire",
+      "text": "Wolne miejsca"
+    },
+    {
+      "key": "cityadvisor.consequence.expenses.fire",
+      "text": "Kosztuje co miesiąc tyle samo, nawet gdy obsługuje mało budynków."
+    },
+    {
+      "key": "cityadvisor.focus.name.expenses.fire",
+      "text": "dużo wolnych miejsc: {0}"
     },
     {
       "key": "cityadvisor.advice.notNeeded.title",

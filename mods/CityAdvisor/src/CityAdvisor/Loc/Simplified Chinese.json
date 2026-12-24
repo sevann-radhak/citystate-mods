@@ -889,8 +889,20 @@
       "text": "还有空间容纳更多建筑。如果你是为了靠近它们而建的，请保留。否则，暂时不要再建消防站。"
     },
     {
-      "key": "cityadvisor.advice.oversupply.fixSave.fire",
-      "text": "如果你是为了靠近建筑而建的，请保留。否则把它的预算降低 10 个点：每月约节省 {4}，服务质量同比下降。"
+      "key": "cityadvisor.problem.expenses.title.fire",
+      "text": "{1}：{0} 个空余名额多"
+    },
+    {
+      "key": "cityadvisor.status.expenses.fire",
+      "text": "有空位"
+    },
+    {
+      "key": "cityadvisor.consequence.expenses.fire",
+      "text": "即使服务的建筑很少，每月费用也一样。"
+    },
+    {
+      "key": "cityadvisor.focus.name.expenses.fire",
+      "text": "空余名额多：{0}"
     },
     {
       "key": "cityadvisor.advice.notNeeded.title",

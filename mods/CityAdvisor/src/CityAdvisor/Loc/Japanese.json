@@ -889,8 +889,20 @@
       "text": "建物を置く余地があります。建物の近くに置いたのなら残してください。そうでなければ、当面は消防署を増やさないでください。"
     },
     {
-      "key": "cityadvisor.advice.oversupply.fixSave.fire",
-      "text": "建物の近くに置いたのなら残してください。そうでなければ予算を10ポイント下げてください。月に約{4}節約でき、サービス品質も同じ割合で下がります。"
+      "key": "cityadvisor.problem.expenses.title.fire",
+      "text": "{0}/{1}: 空きが多い"
+    },
+    {
+      "key": "cityadvisor.status.expenses.fire",
+      "text": "空きあり"
+    },
+    {
+      "key": "cityadvisor.consequence.expenses.fire",
+      "text": "担当する建物が少なくても、毎月の費用は同じです。"
+    },
+    {
+      "key": "cityadvisor.focus.name.expenses.fire",
+      "text": "空きが多い: {0}"
     },
     {
       "key": "cityadvisor.advice.notNeeded.title",

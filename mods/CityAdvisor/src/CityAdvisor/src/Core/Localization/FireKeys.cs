@@ -35,7 +35,10 @@ namespace CityAdvisor.src.Core.Localization
             CoverageKeys.PlanBuild,
             ProblemKeys.Fix(ProblemId.Expenses),   // 1.7.2: "cityadvisor.fix.expenses": the fire station's words for a budget
             AdviceKeys.OversupplyFix,              // 1.7.2
-            AdviceKeys.OversupplyFixSave,          // 1.7.2
+            ProblemKeys.Title(ProblemId.Expenses),    // 1.8.0: neutral words, not "wasted money"
+            ProblemKeys.Status(ProblemId.Expenses),   // 1.8.0: not "Oversized": the tax plan lowers the budget of those
+            TextKeys.ConsequenceExpenses,             // 1.8.0
+            TextKeys.FocusNameExpenses,               // 1.8.0
         };
 
         /// <summary>The key to use: the fire form when the text is about a fire station and has one; else the key itself (null stays null).</summary>

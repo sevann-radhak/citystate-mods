@@ -68,6 +68,12 @@ namespace CityAdvisor.src.Core.Localization
             return text.Get(ProblemKeys.Status(diagnosis.Problem));
         }
 
+        /// <summary>1.8.0: status label of a building, in the words of its service.</summary>
+        public string Status(BuildingReport report)
+        {
+            return text.Get(FireKeys.Of(ProblemKeys.Status(report.Diagnosis.Problem), ServiceKinds.IsFire(report.Snapshot)));
+        }
+
         /// <summary>1.7.1: cause line of a building, in the words of its service (a fire station serves buildings).</summary>
         public string Cause(BuildingReport report)
         {
@@ -96,8 +102,14 @@ namespace CityAdvisor.src.Core.Localization
             return cause;
         }
 
+        /// <summary>1.8.0: fix line of a building, in the words of its service: a fire station gets no "lower its budget".</summary>
+        public string Fix(BuildingReport report)
+        {
+            return Fix(report.Diagnosis, ServiceKinds.IsFire(report.Snapshot));
+        }
+
         /// <summary>Fix line of a building. Empty when no action is needed.</summary>
-        public string Fix(Diagnosis diagnosis)
+        public string Fix(Diagnosis diagnosis, bool fire = false)
         {
             if (diagnosis.FixKey != null)
             {
@@ -115,7 +127,7 @@ namespace CityAdvisor.src.Core.Localization
                 ProblemId.OverCapacity => CapacityFix(diagnosis, TextKeys.FixOverCapacityExpand, TextKeys.FixOverCapacityMax),
                 ProblemId.FillingSoon when diagnosis.Severity == Severity.Warning =>
                     CapacityFix(diagnosis, ProblemKeys.Fix(ProblemId.FillingSoon), TextKeys.FixFillingSoonMax, early: true),
-                _ => text.Get(ProblemKeys.Fix(diagnosis.Problem)),
+                _ => text.Get(FireKeys.Of(ProblemKeys.Fix(diagnosis.Problem), fire)),
             };
         }
 
@@ -136,7 +148,7 @@ namespace CityAdvisor.src.Core.Localization
 
             return group.IsNetwork
                 ? text.Get(ProblemKeys.Title(group.Problem), category, Rounding.Whole(group.NetworkLoad * 100f))
-                : text.Get(ProblemKeys.Title(group.Problem), group.Buildings.Count, category);
+                : text.Get(FireKeys.Of(ProblemKeys.Title(group.Problem), group.IsFire), group.Buildings.Count, category);
         }
 
         /// <summary>Cause line of a problem card. Sums the group for over capacity and networks.</summary>
@@ -206,7 +218,7 @@ namespace CityAdvisor.src.Core.Localization
                 {
                     return text.Get(TextKeys.FixLowBuildingBudgetGroup, group.Buildings.Count, money(budgets));
                 }
-                return Fix(group.Buildings[0].Diagnosis);
+                return Fix(group.Buildings[0]);
             }
 
             // The fix of a building that can still expand, and a note when some of the group are at maximum size.

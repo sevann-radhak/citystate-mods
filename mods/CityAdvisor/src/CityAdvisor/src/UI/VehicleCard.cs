@@ -205,17 +205,20 @@ namespace CityAdvisor.src.UI
 
             float y = TitleHeight + 14f;
 
-            // State chip
-            Color chipColour = ChipColour(model.ChipKind);
-            TMPro.TextMeshProUGUI chipText = ServicePanel.Text(root, "<b>" + model.Chip + "</b>", 0f, 0f, (int)(Width - (2f * Pad)), 40, 26);
-            float chipWidth = Mathf.Min(Width - (2f * Pad), chipText.preferredWidth + 32f);
-            UnityEngine.Object.Destroy(chipText.gameObject);
-            Image chip = ServicePanel.Box(root, Pad, y, chipWidth, 40f, chipColour);
-            chip.preserveAspect = false;
-            TMPro.TextMeshProUGUI chipLabel = ServicePanel.Text(chip.transform, "<b>" + model.Chip + "</b>", 0f, 0f, (int)chipWidth, 40, 26,
-                TMPro.TextAlignmentOptions.Center);
-            chipLabel.color = Palette.InkOn(chipColour);
-            y += 54f;
+            // State chip. None when the vehicle is gone: its state is not known.
+            if (!string.IsNullOrEmpty(model.Chip))
+            {
+                Color chipColour = ChipColour(model.ChipKind);
+                TMPro.TextMeshProUGUI chipText = ServicePanel.Text(root, "<b>" + model.Chip + "</b>", 0f, 0f, (int)(Width - (2f * Pad)), 40, 26);
+                float chipWidth = Mathf.Min(Width - (2f * Pad), chipText.preferredWidth + 32f);
+                UnityEngine.Object.Destroy(chipText.gameObject);
+                Image chip = ServicePanel.Box(root, Pad, y, chipWidth, 40f, chipColour);
+                chip.preserveAspect = false;
+                TMPro.TextMeshProUGUI chipLabel = ServicePanel.Text(chip.transform, "<b>" + model.Chip + "</b>", 0f, 0f, (int)chipWidth, 40, 26,
+                    TMPro.TextAlignmentOptions.Center);
+                chipLabel.color = Palette.InkOn(chipColour);
+                y += 54f;
+            }
 
             // Rows: grey label over the value. The value wraps.
             float textWidth = Width - (2f * Pad);

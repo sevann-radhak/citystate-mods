@@ -19,7 +19,7 @@ namespace CityAdvisor.src.Core.Advising
             if (a.Group?.Problem is ProblemId.Expenses or ProblemId.NetworkExpenses)
             {
                 return a.Group.IsFire   // 1.7.1: the game's name of the service, not "Security"
-                    ? new TextRef(TextKeys.FocusNameExpenses, CoverageService.Fire)
+                    ? new TextRef(FireKeys.Of(TextKeys.FocusNameExpenses, true), CoverageService.Fire)
                     : new TextRef(TextKeys.FocusNameExpenses, categoryName(a.Group.Category));
             }
 

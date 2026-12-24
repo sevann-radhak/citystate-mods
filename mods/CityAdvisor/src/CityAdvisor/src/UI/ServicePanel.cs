@@ -830,7 +830,7 @@ namespace CityAdvisor.src.UI
             if (selected != null)
             {
                 d.Add((long)ScanFingerprint.OfBuilding(selected.Snapshot));
-                d.Add(texts.Status(selected.Diagnosis));
+                d.Add(texts.Status(selected));
                 d.Add(selected.Usage, 1000);
                 d.Add(Tag(selected, texts));
                 d.Add(host.CatchmentOf(selected)?.Count ?? -1);
@@ -2309,7 +2309,7 @@ namespace CityAdvisor.src.UI
             }
 
             // Line 4: the fix, only when there is one. The cause is in the status and in the numbers above.
-            string fix = texts.Fix(b.Diagnosis);
+            string fix = texts.Fix(b);
             Advice shared = NetworkProblemOf(b) ?? FleetProblemOf(b);
             if (shared != null)
             {
@@ -2337,7 +2337,7 @@ namespace CityAdvisor.src.UI
             Severity severity = shared != null ? shared.Severity : ShownSeverity(b);
             string word = shared != null ? host.AdviceTexts.Title(shared)
                 : b.Diagnosis.Severity == Severity.Ok ? host.Text.Get(TextKeys.CardOk)
-                : texts.Status(b.Diagnosis);
+                : texts.Status(b);
             Color chipColour = severity == Severity.Info ? Palette.InkBlue : Palette.ChipOf(severity);
             Image chip = Box(box, x, 14f, 100f, 44f, chipColour);
             TMPro.TextMeshProUGUI chipText = Text((RectTransform)chip.transform, "<b>" + word + "</b>", 0, 0, 100, 44, 28, TMPro.TextAlignmentOptions.Center);
@@ -2768,7 +2768,7 @@ namespace CityAdvisor.src.UI
             Advice network = NetworkProblemOf(b) ?? FleetProblemOf(b);
             return network != null
                 ? Colored(host.AdviceTexts.Title(network), Palette.ForSeverity(network.Severity))
-                : Colored(texts.Status(b.Diagnosis), Palette.ForSeverity(ShownSeverity(b)));
+                : Colored(texts.Status(b), Palette.ForSeverity(ShownSeverity(b)));
         }
 
         /// <summary>The severity a status is drawn with. A full depot is fine: it is not blue information.</summary>

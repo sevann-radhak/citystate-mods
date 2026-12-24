@@ -2653,7 +2653,7 @@ namespace CityAdvisor.src
             try
             {
                 fleetSummary = FleetSummary.Of(gameVehicles);   // the game's counts, as before 1.8.0
-                follow.Update(vehicles);
+                follow.Update(vehicles, StationHasTrucks);
                 RefreshCard();
 
                 int highlight = vehicleMarkers.HighlightLot;
@@ -2740,6 +2740,17 @@ namespace CityAdvisor.src
             }
             outsideParkedSeen |= outsideVehicles.Any(v => !v.OnRoad);
             ShowVehicles(cam);
+        }
+
+        /// <summary>
+        /// 1.8.0: the lot is a built fire station now, and the other mod gives it trucks. Read from the game, not from the last report:
+        /// a demolished station can still be in it.
+        /// </summary>
+        private bool StationHasTrucks(int lotIndex)
+        {
+            LotUnit lot = GameServices.LotAt(lotIndex);
+            return lot?.data != null && lot.data.state != LotState.Vacant && lot.serviceType == ServiceType.Fire
+                && (!outsideFleet.HasTotals || outsideFleet.TotalOf(lotIndex) > 0);
         }
 
         private void OnFleetReadError(Exception e)
@@ -3225,6 +3236,7 @@ namespace CityAdvisor.src
             VehicleCardInput input = new()
             {
                 Vehicle = v,
+                Ended = follow.Ended,
                 OwnerName = owner != null ? texts.BuildingName(owner) : string.Empty,
                 LineNumber = line?.Number ?? 0,
                 LineStats = line?.Stats,
@@ -3282,11 +3294,16 @@ namespace CityAdvisor.src
             if (follow.Following && world.HasValue)
             {
                 // 1.8.0: a click on another button stops the follow after the wait, when the camera was moved far by others.
-                Vector3? ground = GameServices.GroundAtCentre(world.Value.y);
-                Vector2 mouse = Input.mousePosition;
-                if (ground.HasValue && Input.GetMouseButtonUp(0) && GameServices.OverForeignButton(mouse, p => panel.ContainsScreenPoint(p) || card.ContainsScreenPoint(p)))
+                Vector3? ground = GameServices.GroundAtCentre(world.Value.y - VehicleMarkers.Lift);   // The height of the camera target below
+                if (ground.HasValue)
                 {
-                    followRelease.Clicked(Time.unscaledTime, ground.Value.x, ground.Value.z);
+                    // The button is looked for at the press. A press and release in one frame: its code has run and it may be
+                    // hidden, so any click outside City Advisor starts the wait. Without a far camera move the follow goes on.
+                    Vector2 mouse = Input.mousePosition;
+                    bool own = panel.ContainsScreenPoint(mouse) || card.ContainsScreenPoint(mouse);
+                    bool held = Input.GetMouseButton(0) && !Input.GetMouseButtonUp(0);
+                    bool pressed = Input.GetMouseButtonDown(0) && !own && (!held || GameServices.OverForeignButton(mouse, null));
+                    followRelease.Frame(Time.unscaledTime, pressed, held, ground.Value.x, ground.Value.z);
                 }
 
                 if (ground.HasValue && followRelease.ShouldStop(Time.unscaledTime, ground.Value.x, ground.Value.z))
@@ -3295,9 +3312,10 @@ namespace CityAdvisor.src
                     return;
                 }
 
-                if (!followRelease.Waiting)
+                if (!followRelease.HoldsCamera)
                 {
-                    GameServices.GoTo(world.Value.x, world.Value.y - VehicleMarkers.Lift, world.Value.z, panel.ScreenRect());
+                    Vector3 target = GameServices.GoTo(world.Value.x, world.Value.y - VehicleMarkers.Lift, world.Value.z, panel.ScreenRect());
+                    followRelease.Aimed(target.x, target.z);
                 }
             }
         }
@@ -5294,7 +5312,7 @@ namespace CityAdvisor.src
                     Severity.Critical => formatter.Get(TextKeys.MarkerLevelCritical),
                     Severity.Warning => formatter.Get(TextKeys.MarkerLevelWarning),
                     Severity.Watch => formatter.Get(TextKeys.MarkerLevelWatch),
-                    Severity.Info => texts.Status(d),
+                    Severity.Info => texts.Status(b),
                     _ => formatter.Get(TextKeys.MarkerLevelOk),
                 };
                 head += level + "</b></color> · " + texts.Chip(b);
@@ -5306,11 +5324,11 @@ namespace CityAdvisor.src
                 return head;
             }
 
-            string status = fleet != null ? texts.Title(fleet) : texts.Status(d);
+            string status = fleet != null ? texts.Title(fleet) : texts.Status(b);
             // "Switched off" needs no cause: "Switched off: Switched off in the inspector." said it twice. The fix names the button.
             string cause = fleet != null ? texts.Cause(fleet) : d.Problem == ProblemId.SwitchedOff ? string.Empty : texts.Cause(b);
             string what = string.IsNullOrEmpty(cause) ? status : status + ": " + cause;
-            string fix = fleet != null ? texts.Fix(fleet) : texts.Fix(d);
+            string fix = fleet != null ? texts.Fix(fleet) : texts.Fix(b);
             return string.IsNullOrEmpty(fix)
                 ? head + "\n" + what
                 : head + "\n" + what + "\n<color=#9FC9C3>" + formatter.Get(TextKeys.DetailSolution) + "</color> " + fix;

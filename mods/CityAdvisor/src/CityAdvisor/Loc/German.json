@@ -889,8 +889,20 @@
       "text": "Sie hat Platz für mehr Gebäude. Wenn du sie nahe bei ihnen gebaut hast, behalte sie. Wenn nicht, baue vorerst keine weiteren Feuerwachen."
     },
     {
-      "key": "cityadvisor.advice.oversupply.fixSave.fire",
-      "text": "Wenn du sie nahe bei den Gebäuden gebaut hast, behalte sie. Wenn nicht, senke ihr Budget um 10 Punkte: das spart etwa {4} im Monat, und ihre Dienstqualität sinkt im gleichen Verhältnis."
+      "key": "cityadvisor.problem.expenses.title.fire",
+      "text": "{0} von {1}: viele freie Plätze"
+    },
+    {
+      "key": "cityadvisor.status.expenses.fire",
+      "text": "Freie Plätze"
+    },
+    {
+      "key": "cityadvisor.consequence.expenses.fire",
+      "text": "Sie kostet jeden Monat gleich viel, auch bei wenigen Gebäuden."
+    },
+    {
+      "key": "cityadvisor.focus.name.expenses.fire",
+      "text": "viele freie Plätze: {0}"
     },
     {
       "key": "cityadvisor.advice.notNeeded.title",
