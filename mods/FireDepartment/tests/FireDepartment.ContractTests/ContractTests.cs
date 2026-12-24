@@ -252,6 +252,15 @@ namespace FireDepartment.ContractTests
             });
         }
 
+        [Fact]
+        public void Vote_OpenItemPageOfTheWorkshopExists()
+        {
+            WithGame("Vote request: the Steam page of the mod opens on a click", c =>
+            {
+                c.Method("SGWorkshop", "OpenItemPage", isStatic: true, isPublic: true, returnType: Void, "System.UInt64");
+            });
+        }
+
         // ---------- Smoke: our own buffers for the smoke shader of the game ----------
 
         [Fact]
@@ -276,6 +285,17 @@ namespace FireDepartment.ContractTests
                 c.FieldsInOrder("Smoke+PlumeGPU", "color", "opacity", "startSize", "endSize", "riseSpeed", "riseSeconds", "buoyancy", "lifetime",
                     "fadeStart", "puffs", "outletPuffs", "outletSeconds", "meander", "flipbookRate", "maxDistance");
                 c.Field("VPIGFloraManager", "windDirection", Single, isStatic: false, isPublic: true);
+            });
+        }
+
+        [Fact]
+        public void Daylight_HourAndStartOfTheNightExist()
+        {
+            WithGame("Light of the day: flames, truck lights and water at dusk and at night", c =>
+            {
+                c.Field("Sun", "_", "Sun", isStatic: true, isPublic: true);
+                c.Field("Sun", "hour", Single, isStatic: false, isPublic: true);
+                c.Field("Sun", "maxHour", Single, isStatic: false, isPublic: true);
             });
         }
 

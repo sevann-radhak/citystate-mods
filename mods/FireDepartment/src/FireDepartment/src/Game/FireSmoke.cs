@@ -21,7 +21,10 @@ namespace FireDepartment.Game
         private const int IndicesPerPuff = 6;
         private const float LongestLife = 1.1f; // of the lifetime of a plume, as in the game
         private const float LongAgo = -1e9f;
-        private const float FlamesAtDusk = 5f; // the shader makes everything darker with the sun, but a flame has its own light
+        private const float DarkestSky = 0.1f;
+
+        /// <summary>The own light of a flame, in the unit of the light of the sky: the sky gives about 1700 by day and 1 at night.</summary>
+        internal static float OwnLight = 23f;
 
         private static readonly Bounds Everywhere = new Bounds(Vector3.zero, Vector3.one * 100000f);
 
@@ -69,7 +72,7 @@ namespace FireDepartment.Game
         private readonly MaterialPropertyBlock properties = new MaterialPropertyBlock();
         private int outletsId, plumesId, timeId, windId, cycleId;
         private GraphicsBuffer outletBuffer, plumeBuffer, indices;
-        private float shine; // of the flames, as the graphics card has it now
+        private Vector3 shine; // of the flames, as the graphics card has it now
         private bool changed;
 
         /// <summary>Null when the smoke of the game has another form in this version. Fires then have no smoke.</summary>
@@ -137,7 +140,7 @@ namespace FireDepartment.Game
                 RemoveOld(now);
                 if (outlets.Count == 0) return;
                 if (changed) SendOutlets();
-                SendPlumes(1f + (FlamesAtDusk - 1f) * Daylight.Dusk);
+                SendPlumes(Shine());
                 Draw(now);
             }
             catch (Exception ex)
@@ -158,12 +161,21 @@ namespace FireDepartment.Game
             }
         }
 
-        private void SendPlumes(float newShine)
+        // The shader takes only the light of the sun and the sky, but a flame has its own light: the darker the sky, the stronger the colour.
+        private static Vector3 Shine()
         {
-            if (Mathf.Abs(newShine - shine) < 0.02f) return;
+            SphericalHarmonicsL2 sky = RenderSettings.ambientProbe;
+            return new Vector3(Shine(sky[0, 0]), Shine(sky[1, 0]), Shine(sky[2, 0]));
+        }
+
+        private static float Shine(float skyLight) => 1f + OwnLight / Mathf.Max(skyLight, DarkestSky);
+
+        private void SendPlumes(Vector3 newShine)
+        {
+            if ((newShine - shine).sqrMagnitude < 0.0004f * newShine.sqrMagnitude) return; // less than 2 percent
             shine = newShine;
             var data = (PlumeGpu[])Plumes.Clone();
-            data[(int)Plume.Flames].color *= shine;
+            data[(int)Plume.Flames].color.Scale(shine);
             plumeBuffer.SetData(data);
         }
 

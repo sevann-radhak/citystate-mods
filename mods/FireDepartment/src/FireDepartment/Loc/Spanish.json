@@ -5,6 +5,22 @@
       "text": "Mapa de seguridad contra incendios"
     },
     {
+      "key": "fd_lot_burning",
+      "text": "Este edificio está en llamas."
+    },
+    {
+      "key": "fd_lot_damaged",
+      "text": "Daños por el incendio. Meses hasta que termine la reparación: {0}."
+    },
+    {
+      "key": "fd_lot_held",
+      "text": "El edificio se quemó. Meses hasta que pueda venir un edificio nuevo: {0}."
+    },
+    {
+      "key": "fd_lot_value",
+      "text": "El valor del terreno es menor: un incendio cerca, o bomberos que no llegan a tiempo."
+    },
+    {
       "key": "fd_map_tooltip",
       "text": "Mapa de seguridad contra incendios"
     },
@@ -194,23 +210,27 @@
     },
     {
       "key": "fd_new_title",
-      "text": "Novedades"
+      "text": "Novedades de Fire Department"
     },
     {
-      "key": "fd_new_130",
-      "text": "Novedad: ¡el incendio que se ve! Los camiones lanzan agua. Si llegan tarde, salvan el edificio, pero queda dañado y su reparación tarda meses. Un camión que vuelve a su estación puede atender un incendio cercano."
+      "key": "fd_new_132",
+      "text": "Novedad: ¡simulacros de incendio! Abre el mapa Seguridad contra incendios e inicia un simulacro: tus camiones salen, lanzan agua y nada resulta dañado. El fuego y las luces de los camiones ahora brillan toda la noche."
     },
     {
-      "key": "fd_new_130_older",
-      "text": "Novedad: los autos ceden el paso a tus camiones, y los camiones lanzan agua. Los incendios grandes necesitan más camiones y pueden extenderse. Si llegan tarde, el edificio queda dañado. La dificultad Dinámica se adapta a tu ciudad: mira las opciones del mod."
+      "key": "fd_new_132_130",
+      "text": "Novedad: ¡simulacros de incendio! Inicia uno en el mapa Seguridad contra incendios: nada resulta dañado. Los camiones lanzan agua. Un equipo que llega tarde salva el edificio, pero queda dañado durante meses. El fuego y las luces de los camiones ahora brillan toda la noche."
     },
     {
-      "key": "fd_new_130_first",
-      "text": "Novedad: ¡camiones de bomberos! Van al incendio, los autos ceden el paso y lanzan agua. Los incendios grandes necesitan más camiones y pueden extenderse. Si llegan tarde, el edificio queda dañado. La dificultad Dinámica se adapta a tu ciudad: mira las opciones del mod."
+      "key": "fd_new_132_older",
+      "text": "Novedad: ¡simulacros de incendio! Inicia uno en el mapa Seguridad contra incendios: nada resulta dañado. Los autos ceden el paso, los incendios grandes pueden extenderse. La dificultad Dinámica se adapta a tu ciudad. El fuego y las luces de los camiones ahora brillan toda la noche."
+    },
+    {
+      "key": "fd_new_132_first",
+      "text": "Novedad: ¡simulacros de incendio! Inicia uno en el mapa Seguridad contra incendios: nada resulta dañado. Los camiones de bomberos van al incendio, los autos ceden el paso y lanzan agua. Los incendios grandes pueden extenderse. La dificultad Dinámica se adapta a tu ciudad."
     },
     {
       "key": "fd_guide_2",
-      "text": "Construye un Parque de bomberos: menú Servicios públicos, junto a la Comisaría de policía. Los primeros incendios llegan después de 6 meses, o poco después de abrir tu primer parque."
+      "text": "Construye un Parque de bomberos: menú Servicios públicos, junto a la Comisaría de policía. Los primeros incendios llegan después de 6 meses, o poco después de abrir tu primer parque. ¿No quieres esperar? Inicia un simulacro de incendio en el mapa Seguridad contra incendios."
     },
     {
       "key": "fd_guide_3",
@@ -255,6 +275,74 @@
     {
       "key": "fd_panel_units",
       "text": "Camiones fuera: {0}. Incendios pequeños apagados por la gente: {1}"
+    },
+    {
+      "key": "fd_vehicle_engine",
+      "text": "Camión de bomberos"
+    },
+    {
+      "key": "fd_vehicle_ladder",
+      "text": "Camión escalera"
+    },
+    {
+      "key": "fd_drill_button",
+      "text": "Iniciar un simulacro de incendio"
+    },
+    {
+      "key": "fd_drill_running",
+      "text": "Simulacro de incendio en curso"
+    },
+    {
+      "key": "fd_drill_start",
+      "text": "¡Simulacro de incendio! Los bomberos van en camino."
+    },
+    {
+      "key": "fd_drill_end",
+      "text": "El simulacro terminó. Los bomberos llegaron en {0} s. Sin daños."
+    },
+    {
+      "key": "fd_drill_no_station",
+      "text": "Sin simulacro: abre primero un parque de bomberos."
+    },
+    {
+      "key": "fd_drill_no_building",
+      "text": "Sin simulacro: ningún bombero llega a un edificio."
+    },
+    {
+      "key": "fd_drill_real_fire",
+      "text": "Ahora no hay simulacro: hay un incendio real."
+    },
+    {
+      "key": "fd_lot_drill",
+      "text": "Esto es un simulacro de incendio."
+    },
+    {
+      "key": "fd_other_title",
+      "text": "Otros parques de bomberos"
+    },
+    {
+      "key": "fd_other_text",
+      "text": "Otra fuente añade parques de bomberos. Este mod funciona con ellos, pero no los protege en tu partida guardada. Antes de quitar esa fuente, guarda una copia de tu ciudad."
+    },
+    {
+      "key": "fd_other_line",
+      "text": "Los parques vienen de otra fuente: este mod no los protege en tu partida guardada."
+    },
+    {
+      "key": "fd_vote_title",
+      "text": "¡Tu equipo salvó un edificio!"
+    },
+    {
+      "key": "fd_vote_text",
+      "text": "Si te gusta Fire Department, un voto en Steam ayuda a otros jugadores a encontrarlo. Este mensaje aparece solo una vez."
+    },
+    {
+      "key": "fd_vote_open",
+      "text": "Abrir la página de Steam"
+    },
+    {
+      "key": "fd_vote_no",
+      "text": "No, gracias"
     }
   ]
 }

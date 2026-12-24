@@ -24,32 +24,47 @@ namespace FireDepartment.UI
         private const float SwatchSize = 32f;
         private const int Events = FireHistory.MaxEvents;
         private const float Gap = 20f;
-        // The help, three lines, the title of the events, the events, the three lines of the legend, three gaps.
-        private const float ContentHeight = HelpHeight + 8 * RowHeight + Events * EventRowHeight + 3 * Gap;
+        private const float DrillHeight = 64f;
+        private const float AnswerSeconds = 6f; // the answer of the drill button stays this long (real time)
+        // The help, the drill button, nine rows of texts with its answer, the events, three gaps. Without the line of another source.
+        private const float ContentHeight = HelpHeight + DrillHeight + 9 * RowHeight + Events * EventRowHeight + 3 * Gap;
 
         private readonly Action onClosed;
         private readonly RectTransform window;
-        private readonly TextMeshProUGUI safe, stations, year, units;
+        private readonly TextMeshProUGUI safe, stations, year, units, answer;
+        private readonly Button drillButton;
         private readonly Button[] eventButtons = new Button[Events];
         private readonly float[] eventX = new float[Events];
         private readonly float[] eventZ = new float[Events];
+        private float answerEnds = float.NegativeInfinity; // real time
 
         internal SafetyPanel(Action onClosed)
         {
             this.onClosed = onClosed;
+            bool otherSource = StationContent.Official; // the same for the whole scene
             SGModUIResources kit = SGModUIResources._;
-            window = kit.CreateWindow(Texts.Get("fd_map_title"), WindowWidth, ContentHeight + 168f, out RectTransform content, onClosed);
+            window = kit.CreateWindow(Texts.Get("fd_map_title"), WindowWidth, ContentHeight + (otherSource ? HelpHeight : 0f) + 168f, out RectTransform content, onClosed);
             Texts.FitTitle(window);
             window.anchorMin = window.anchorMax = new Vector2(0f, 0.5f);
             window.pivot = new Vector2(0f, 0.5f);
             window.anchoredPosition = new Vector2(EdgeMargin, 0f);
 
             Texts.Fit(kit.CreateLabel(content, Texts.Get("fd_panel_help"), 0f, 0f, ContentWidth, HelpHeight, 30f, TextAlignmentOptions.TopLeft, true), soft: true);
-            float top = HelpHeight + Gap;
+            float top = HelpHeight;
+            if (otherSource)
+            {
+                Texts.Fit(kit.CreateLabel(content, Texts.Get("fd_other_line"), 0f, top, ContentWidth, HelpHeight, 30f, TextAlignmentOptions.TopLeft, true), soft: true);
+                top += HelpHeight;
+            }
+            top += Gap;
             safe = Line(kit, content, ref top, 40f);
             stations = Line(kit, content, ref top, 32f);
             year = Line(kit, content, ref top, 32f);
             units = Line(kit, content, ref top, 32f);
+            drillButton = kit.CreateButton(content, Texts.Get("fd_drill_button"), 0f, top, ContentWidth, DrillHeight, Drill, 32f);
+            Texts.Fit(drillButton);
+            top += DrillHeight;
+            answer = Line(kit, content, ref top, 30f);
             top += Gap;
             Line(kit, content, ref top, 32f).text = "<b>" + Texts.Get("fd_panel_events") + "</b>";
             for (int i = 0; i < Events; i++)
@@ -87,6 +102,9 @@ namespace FireDepartment.UI
             int open = City.Stations.Count(City.IsOpen), all = City.Stations.Count(station => station != null);
             stations.text = World.godLoopFirstRun ? "" : Texts.Get("fd_panel_stations", open, all - open);
 
+            ShowDrillState(runner);
+            if (Time.unscaledTime >= answerEnds) answer.text = "";
+
             YearNumbers numbers = runner.State.History.Last12Months(City.Month);
             string noFires = numbers.Fires == 0 && survey.HasResult ? NoFiresText(runner.State) : null;
             year.text = noFires ?? Texts.Get("fd_panel_year", numbers.Fires, numbers.Saved, numbers.Lost);
@@ -100,6 +118,44 @@ namespace FireDepartment.UI
                 eventX[i] = events[i].X;
                 eventZ[i] = events[i].Z;
                 eventButtons[i].GetComponentInChildren<TextMeshProUGUI>(true).text = EventText(events[i]);
+            }
+        }
+
+        // The button of the drill: its text says that a drill runs.
+        private void ShowDrillState(FireRunner runner)
+        {
+            drillButton.GetComponentInChildren<TextMeshProUGUI>(true).text = Texts.Get(runner.DrillRuns ? "fd_drill_running" : "fd_drill_button");
+        }
+
+        // A click starts a drill, closes the map, so the player sees the city, and moves the camera to the building. The answer says why there is none.
+        private void Drill()
+        {
+            ModLog.Try("Fire drill", () =>
+            {
+                FireRunner runner = FireRunner.Current;
+                if (runner == null) return;
+
+                DrillStart result = runner.StartDrill(out ActiveFire drill);
+                if (result == DrillStart.Running) return;
+                if (result == DrillStart.Started)
+                {
+                    Close();
+                    CameraJump.To(drill.X, drill.Z);
+                    return;
+                }
+
+                answer.text = Texts.Get(DrillAnswerKey(result));
+                answerEnds = Time.unscaledTime + AnswerSeconds;
+            });
+        }
+
+        private static string DrillAnswerKey(DrillStart result)
+        {
+            switch (result)
+            {
+                case DrillStart.NoStation: return "fd_drill_no_station";
+                case DrillStart.RealFire: return "fd_drill_real_fire";
+                default: return "fd_drill_no_building";
             }
         }
 

@@ -5,6 +5,22 @@
       "text": "Yangın güvenliği haritası"
     },
     {
+      "key": "fd_lot_burning",
+      "text": "Bu bina yanıyor."
+    },
+    {
+      "key": "fd_lot_damaged",
+      "text": "Yangın hasarı. Onarımın bitmesine kalan ay: {0}."
+    },
+    {
+      "key": "fd_lot_held",
+      "text": "Bina yandı. Yeni bina yapılabilmesine kalan ay: {0}."
+    },
+    {
+      "key": "fd_lot_value",
+      "text": "Arsa değeri düştü: yakında bir yangın var ya da itfaiye zamanında gelemedi."
+    },
+    {
       "key": "fd_map_tooltip",
       "text": "Yangın güvenliği haritası"
     },
@@ -194,23 +210,27 @@
     },
     {
       "key": "fd_new_title",
-      "text": "Yenilikler"
+      "text": "Fire Department yenilikleri"
     },
     {
-      "key": "fd_new_130",
-      "text": "Yeni: görülen yangın! İtfaiye araçları su sıkar. Geç gelirlerse bina kurtulur ama hasarlı kalır ve onarım aylar sürer. İstasyona dönen bir araç yakındaki yeni bir yangına gidebilir."
+      "key": "fd_new_132",
+      "text": "Yeni: yangın tatbikatları! Yangın güvenliği haritasını açıp bir tatbikat başlatın: araçlarınız yola çıkar, su sıkar ve hiçbir şey hasar görmez. Alevler ve araç ışıkları artık bütün gece parlıyor."
     },
     {
-      "key": "fd_new_130_older",
-      "text": "Yeni: arabalar itfaiye araçlarınıza yol verir ve araçlar su sıkar. Büyük yangınlar daha fazla araç ister ve yayılabilir. Geç gelirlerse bina hasarlı kalır. Dinamik zorluk şehrinize uyum sağlar: modun seçeneklerine bakın."
+      "key": "fd_new_132_130",
+      "text": "Yeni: yangın tatbikatları! Yangın güvenliği haritasında bir tatbikat başlatın: hiçbir şey hasar görmez. Araçlar su sıkar. Geç gelen ekip binayı kurtarır, ama bina aylarca hasarlı kalır. Alevler ve araç ışıkları artık bütün gece parlıyor."
     },
     {
-      "key": "fd_new_130_first",
-      "text": "Yeni: itfaiye araçları! Yangına giderler, arabalar yol verir ve su sıkarlar. Büyük yangınlar daha fazla araç ister ve yayılabilir. Geç gelirlerse bina hasarlı kalır. Dinamik zorluk şehrinize uyum sağlar: modun seçeneklerine bakın."
+      "key": "fd_new_132_older",
+      "text": "Yeni: yangın tatbikatları! Yangın güvenliği haritasında bir tatbikat başlatın: hiçbir şey hasar görmez. Arabalar yol verir, büyük yangınlar yayılabilir. Dinamik zorluk şehrinize uyum sağlar. Alevler ve araç ışıkları artık bütün gece parlıyor."
+    },
+    {
+      "key": "fd_new_132_first",
+      "text": "Yeni: yangın tatbikatları! Yangın güvenliği haritasında bir tatbikat başlatın: hiçbir şey hasar görmez. İtfaiye araçları yangına gider, arabalar yol verir ve su sıkarlar. Büyük yangınlar yayılabilir. Dinamik zorluk şehrinize uyum sağlar."
     },
     {
       "key": "fd_guide_2",
-      "text": "Bir İtfaiye İstasyonu kurun: Kamu Hizmetleri menüsünde, Polis Karakolu'nun yanında. İlk yangınlar 6 ay sonra veya ilk istasyonunuz açıldıktan kısa süre sonra çıkar."
+      "text": "Bir İtfaiye İstasyonu kurun: Kamu Hizmetleri menüsünde, Polis Karakolu'nun yanında. İlk yangınlar 6 ay sonra veya ilk istasyonunuz açıldıktan kısa süre sonra çıkar. Beklemek istemiyor musunuz? Yangın güvenliği haritasında bir yangın tatbikatı başlatın."
     },
     {
       "key": "fd_guide_3",
@@ -255,6 +275,74 @@
     {
       "key": "fd_panel_units",
       "text": "Görevdeki araçlar: {0}. Halkın söndürdüğü küçük yangınlar: {1}"
+    },
+    {
+      "key": "fd_vehicle_engine",
+      "text": "İtfaiye aracı"
+    },
+    {
+      "key": "fd_vehicle_ladder",
+      "text": "Merdivenli itfaiye aracı"
+    },
+    {
+      "key": "fd_drill_button",
+      "text": "Yangın tatbikatı başlat"
+    },
+    {
+      "key": "fd_drill_running",
+      "text": "Yangın tatbikatı sürüyor"
+    },
+    {
+      "key": "fd_drill_start",
+      "text": "Yangın tatbikatı! İtfaiye yolda."
+    },
+    {
+      "key": "fd_drill_end",
+      "text": "Tatbikat bitti. İtfaiye {0} sn içinde geldi. Hasar yok."
+    },
+    {
+      "key": "fd_drill_no_station",
+      "text": "Tatbikat yok: önce bir itfaiye istasyonu açın."
+    },
+    {
+      "key": "fd_drill_no_building",
+      "text": "Tatbikat yok: hiçbir itfaiye bir binaya ulaşamıyor."
+    },
+    {
+      "key": "fd_drill_real_fire",
+      "text": "Şu an tatbikat yok: gerçek bir yangın var."
+    },
+    {
+      "key": "fd_lot_drill",
+      "text": "Bu bir yangın tatbikatı."
+    },
+    {
+      "key": "fd_other_title",
+      "text": "Diğer itfaiye istasyonları"
+    },
+    {
+      "key": "fd_other_text",
+      "text": "Başka bir kaynak itfaiye istasyonları ekliyor. Bu mod onlarla çalışır, ama kayıt dosyanızda onları korumaz. O kaynağı kaldırmadan önce şehrinizin bir kopyasını saklayın."
+    },
+    {
+      "key": "fd_other_line",
+      "text": "İtfaiye istasyonları başka bir kaynaktan geliyor: bu mod onları kayıt dosyanızda korumaz."
+    },
+    {
+      "key": "fd_vote_title",
+      "text": "Ekibiniz bir binayı kurtardı!"
+    },
+    {
+      "key": "fd_vote_text",
+      "text": "Fire Department'ı beğendiyseniz, Steam'de oy vermek diğer oyuncuların bulmasına yardımcı olur. Bu mesaj yalnızca bir kez çıkar."
+    },
+    {
+      "key": "fd_vote_open",
+      "text": "Steam sayfasını aç"
+    },
+    {
+      "key": "fd_vote_no",
+      "text": "Hayır, teşekkürler"
     }
   ]
 }

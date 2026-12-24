@@ -146,6 +146,8 @@ namespace FireDepartment.Core
             var active = new List<object>();
             foreach (ActiveFire a in Active)
             {
+                if (a.Drill) continue; // a fire drill is not saved
+
                 var crews = new List<object>();
                 foreach (Crew crew in a.Crews)
                 {

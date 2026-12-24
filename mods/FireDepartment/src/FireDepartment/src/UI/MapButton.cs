@@ -7,7 +7,10 @@ using Object = UnityEngine.Object;
 
 namespace FireDepartment.UI
 {
-    /// <summary>The button of the fire safety map: the last one in the maps menu of the game, below its own maps.</summary>
+    /// <summary>
+    /// The button of the fire safety map: the first one in the maps menu of the game, above its own maps.
+    /// Below them, the panel at the bottom left hides it when it is open.
+    /// </summary>
     internal static class MapButton
     {
         /// <summary>Overlays selects the button of the open map by this name.</summary>
@@ -27,30 +30,32 @@ namespace FireDepartment.UI
             }
         }
 
-        // A copy of the lowest button, one step below it. The menu has no layout.
+        // A copy of the lowest button, which has no dial at its side, one step above the highest one. The menu has no layout.
         private static void AddToMenu(string tooltip, UnityAction onClick)
         {
             ButtonSpriteGroup menu = Overlays._.overlaySpriteGroup;
-            Transform last = null, above = null;
+            Transform first = null, below = null, last = null;
             foreach (ButtonSpriteGroup.GroupButton map in menu.buttons)
             {
                 Transform place = map.button.transform;
-                if (last == null || place.localPosition.y < last.localPosition.y)
+                if (last == null || place.localPosition.y < last.localPosition.y) last = place;
+                if (first == null || place.localPosition.y > first.localPosition.y)
                 {
-                    above = last;
-                    last = place;
+                    below = first;
+                    first = place;
                 }
-                else if (above == null || place.localPosition.y < above.localPosition.y)
+                else if (below == null || place.localPosition.y > below.localPosition.y)
                 {
-                    above = place;
+                    below = place;
                 }
             }
 
+            Vector3 step = first.localPosition - below.localPosition;
             Transform copy = Object.Instantiate(last, last.parent);
             try
             {
                 copy.name = Id;
-                copy.localPosition = last.localPosition + (last.localPosition - above.localPosition);
+                copy.localPosition = first.localPosition + step;
                 foreach (SelectorFrame frame in copy.GetComponentsInChildren<SelectorFrame>(true)) Object.Destroy(frame.gameObject);
 
                 var button = copy.GetComponent<Button>();
@@ -64,12 +69,26 @@ namespace FireDepartment.UI
                 menu.buttons.CopyTo(buttons, 0);
                 buttons[menu.buttons.Length] = entry;
                 menu.buttons = buttons;
+                ModLog.Try("Background of the maps menu", () => MakeRoom((RectTransform)first.parent, step.y));
             }
             catch
             {
                 Object.Destroy(copy.gameObject);
                 throw;
             }
+        }
+
+        // The background of the menu grows at the top. The buttons stay in their places.
+        private static void MakeRoom(RectTransform menu, float height)
+        {
+            var places = new Vector3[menu.childCount];
+            for (int i = 0; i < places.Length; i++) places[i] = menu.GetChild(i).localPosition;
+            Vector3 origin = menu.localPosition;
+            float bottom = menu.rect.yMin;
+            menu.sizeDelta += Vector2.up * height;
+            Vector3 shift = Vector3.up * (bottom - menu.rect.yMin); // zero when the menu hangs from its bottom
+            menu.localPosition = origin + shift;
+            for (int i = 0; i < places.Length; i++) menu.GetChild(i).localPosition = places[i] - shift;
         }
     }
 }

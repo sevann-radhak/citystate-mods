@@ -65,6 +65,14 @@ namespace FireDepartment.Game
         internal static bool IsOpen(LotUnit station) => station != null && station.data.booleans[SwitchedOn] && station.GetServiceCapacity() > 0f
             && station.data.budget > 0 && Budget._.GetGlobalFunding(EstateType.FIR) > 0;
 
+        /// <summary>Engines and ladders that a station can send now, from its quality. 0 for no open fire station.</summary>
+        internal static int UnitsOf(LotUnit station)
+        {
+            if (station == null || station.serviceType != ServiceType.Fire || !IsOpen(station)) return 0;
+            float quality = Quality(station);
+            return Fleet.Engines(quality) + Fleet.Ladders(quality);
+        }
+
         /// <summary>What happens in a fire in this building now, and the lot of its station (-1: none).</summary>
         internal static FireForecast Forecast(LotUnit lot, out int stationLot, double limitFactor = 1.0)
         {

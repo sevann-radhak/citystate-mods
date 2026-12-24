@@ -111,5 +111,25 @@ namespace FireDepartment.Tests
             damages.Forget(99); // nothing there: no error
             Assert.Single(damages.Lots);
         }
+
+        [Fact]
+        public void Months_left_count_down_to_the_repair_and_are_0_after()
+        {
+            var damages = new Damages();
+            damages.Add(new DamagedLot(1, 10, 0, 0.5)); // 1 + ceil(8 x 0.5) = 5 months
+            Assert.Equal(5, damages.MonthsLeft(1, 10, 0));
+            Assert.Equal(4, damages.MonthsLeft(1, 10, 1));
+            Assert.Equal(0, damages.MonthsLeft(1, 10, 5));
+        }
+
+        [Fact]
+        public void Months_left_are_0_without_an_entry_or_for_another_built_month()
+        {
+            var damages = new Damages();
+            Assert.Equal(0, damages.MonthsLeft(1, 10, 0));
+
+            damages.Add(new DamagedLot(1, 10, 0, 0.5));
+            Assert.Equal(0, damages.MonthsLeft(1, 12, 0));
+        }
     }
 }

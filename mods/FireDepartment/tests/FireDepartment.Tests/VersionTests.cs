@@ -31,16 +31,31 @@ namespace FireDepartment.Tests
         }
 
         [Theory]
-        [InlineData("", "fd_new_130_first")] // the first version, 1.0.0
-        [InlineData("1.0.0", "fd_new_130_first")]
-        [InlineData("1.0.9", "fd_new_130_first")]
-        [InlineData("1.1.0", "fd_new_130_older")]
-        [InlineData("1.1.5", "fd_new_130_older")]
-        [InlineData("1.2.0", "fd_new_130")]
-        [InlineData("1.2.1", "fd_new_130")]
-        public void What_s_new_shows_the_first_card_to_players_older_than_1_1_0(string seen, string key)
+        [InlineData("", "fd_new_132_first")] // the first version, 1.0.0
+        [InlineData("1.0.0", "fd_new_132_first")]
+        [InlineData("1.0.9", "fd_new_132_first")]
+        [InlineData("1.1.0", "fd_new_132_older")]
+        [InlineData("1.1.5", "fd_new_132_older")]
+        [InlineData("1.2.0", "fd_new_132_130")]
+        [InlineData("1.2.1", "fd_new_132_130")]
+        [InlineData("1.3.0", "fd_new_132")]
+        [InlineData("1.3.1", "fd_new_132")]
+        [InlineData("1.3.2", "fd_new_132")]
+        public void What_s_new_shows_the_card_of_the_seen_version(string seen, string key)
         {
             Assert.Equal(key, GuideRules.NewsText(seen));
+        }
+
+        [Theory]
+        [InlineData("1.0.0", true)]
+        [InlineData("1.1.0", true)]
+        [InlineData("1.2.1", true)]
+        [InlineData("1.3.0", true)]
+        [InlineData("1.3.1", true)]
+        [InlineData("1.3.2", false)]
+        public void A_seen_version_below_1_3_2_gets_the_news_card_of_1_3_2(string seen, bool card)
+        {
+            Assert.Equal(card, GuideRules.IsOlder(seen, GuideRules.NewsVersion));
         }
 
         private static string FindModFolder()
@@ -51,6 +66,23 @@ namespace FireDepartment.Tests
                 if (Directory.Exists(Path.Combine(mod, "Loc"))) return mod;
             }
             throw new DirectoryNotFoundException("The Loc folder is not above " + System.AppContext.BaseDirectory);
+        }
+
+        [Theory]
+        [InlineData("1.3.2", false)] // saw the card of 1.3.2
+        [InlineData("1.2.1", true)]
+        [InlineData("1.3.1", true)]
+        public void A_player_who_saw_1_3_2_does_not_get_the_news_card_again(string seen, bool card)
+        {
+            Assert.Equal(card, GuideRules.IsOlder(seen, GuideRules.NewsVersion));
+        }
+
+        [Fact]
+        public void The_news_version_is_1_3_2_and_the_guide_window_uses_it()
+        {
+            Assert.Equal("1.3.2", GuideRules.NewsVersion);
+            string window = File.ReadAllText(Path.Combine(FindModFolder(), "src", "UI", "GuideWindow.cs"));
+            Assert.Contains("GuideRules.IsOlder(settings.seenVersion, GuideRules.NewsVersion)", window);
         }
     }
 }

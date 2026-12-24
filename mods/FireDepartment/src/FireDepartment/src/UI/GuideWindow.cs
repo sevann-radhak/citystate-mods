@@ -87,7 +87,7 @@ namespace FireDepartment.UI
             {
                 Settings settings = Settings.Current;
                 if (!settings.guideSeen) return Kind.Guide;
-                return GuideRules.IsOlder(settings.seenVersion, GuideRules.CurrentVersion) ? Kind.WhatsNew : (Kind?)null;
+                return GuideRules.IsOlder(settings.seenVersion, GuideRules.NewsVersion) ? Kind.WhatsNew : (Kind?)null;
             }
         }
 
@@ -95,9 +95,14 @@ namespace FireDepartment.UI
         internal static bool CanOpen => MainInterface.loadingTime < 0f && DataUI._.cityApproved
             && GameScreen.Now().Equals(GameScreen.City) && !AnyModWindow();
 
+        /// <summary>A guide or "What's new" card was opened in this session of the game.</summary>
+        internal static bool ShownThisSession { get; private set; }
+
         internal static void Open(SGCodeMod mod, Kind kind)
         {
-            if (!IsOpen) current = new GuideWindow(mod, kind);
+            if (IsOpen) return;
+            current = new GuideWindow(mod, kind);
+            ShownThisSession = true;
         }
 
         /// <summary>Each frame.</summary>

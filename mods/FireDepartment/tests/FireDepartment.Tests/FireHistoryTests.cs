@@ -114,5 +114,19 @@ namespace FireDepartment.Tests
             Assert.False(h.IsImmune(1, 10));
             Assert.True(h.IsImmune(1, 50));
         }
+
+        [Fact]
+        public void Months_held_count_down_from_6_and_are_0_outside_the_hold()
+        {
+            var h = new FireHistory();
+            Assert.Equal(0, h.MonthsHeld(3, 10));
+
+            h.HoldLot(3, 10);
+            Assert.Equal(0, h.MonthsHeld(3, 9));  // before the loss
+            Assert.Equal(6, h.MonthsHeld(3, 10));
+            Assert.Equal(5, h.MonthsHeld(3, 11));
+            Assert.Equal(1, h.MonthsHeld(3, 15));
+            Assert.Equal(0, h.MonthsHeld(3, 16));
+        }
     }
 }

@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using FireDepartment.Core;
 using FireDepartment.Game;
@@ -36,7 +37,7 @@ namespace FireDepartment.UI
         internal void OnStarted(ActiveFire fire)
         {
             if (Settings.Current.messages == MessageMode.None) return;
-            if (Settings.Current.messages == MessageMode.LossesOnly && fire.WillBeSaved) return;
+            if (Settings.Current.messages == MessageMode.LossesOnly && fire.WillBeSaved && !fire.Drill) return;
             if (fire.Level == FireLevel.Small) return;
             board.Start(fire, StartKey(fire), Time.unscaledTime);
         }
@@ -44,7 +45,8 @@ namespace FireDepartment.UI
         internal void OnEnded(ActiveFire fire, FireOutcome outcome)
         {
             if (Settings.Current.messages == MessageMode.None) return;
-            if (Settings.Current.messages == MessageMode.LossesOnly && outcome == FireOutcome.Saved) return;
+            // The player asked for the drill, so its two messages come with "Only losses" too.
+            if (Settings.Current.messages == MessageMode.LossesOnly && outcome == FireOutcome.Saved && !fire.Drill) return;
             board.End(fire, EndKey(fire, outcome), Time.unscaledTime);
         }
 
@@ -58,6 +60,7 @@ namespace FireDepartment.UI
 
         private static string EndKey(ActiveFire fire, FireOutcome outcome)
         {
+            if (fire.Drill) return "fd_drill_end";
             switch (outcome)
             {
                 case FireOutcome.Saved: return fire.Damage < Damage.Light ? "fd_msg_saved" : "fd_msg_damaged";
@@ -68,6 +71,7 @@ namespace FireDepartment.UI
 
         private static string StartKey(ActiveFire fire)
         {
+            if (fire.Drill) return "fd_drill_start";
             if (fire.AllBusy) return "fd_msg_busy";
             if (fire.WillBeSaved)
             {
@@ -102,7 +106,8 @@ namespace FireDepartment.UI
                     continue;
                 }
 
-                line.Text.text = Texts.Get(key);
+                // The end of a drill tells the time of the crew: its number comes from the fire, the board keeps only the key.
+                line.Text.text = key == "fd_drill_end" ? Texts.Get(key, Math.Round(bound.Fire.Arrival)) : Texts.Get(key);
                 float width = Mathf.Min(line.Text.GetPreferredValues(line.Text.text).x, LongestText);
                 line.Text.rectTransform.sizeDelta = new Vector2(width, LineHeight);
                 line.Root.sizeDelta = new Vector2(TextStart + width + TextEnd, LineHeight);

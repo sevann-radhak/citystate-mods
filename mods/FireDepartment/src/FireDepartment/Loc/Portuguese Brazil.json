@@ -5,6 +5,22 @@
       "text": "Mapa de segurança contra incêndios"
     },
     {
+      "key": "fd_lot_burning",
+      "text": "Este prédio está em chamas."
+    },
+    {
+      "key": "fd_lot_damaged",
+      "text": "Danos do incêndio. Meses até o fim do reparo: {0}."
+    },
+    {
+      "key": "fd_lot_held",
+      "text": "O prédio queimou. Meses até poder ser construído um novo: {0}."
+    },
+    {
+      "key": "fd_lot_value",
+      "text": "O valor do terreno está menor: um incêndio por perto, ou bombeiros que não chegaram a tempo."
+    },
+    {
       "key": "fd_map_tooltip",
       "text": "Mapa de segurança contra incêndios"
     },
@@ -194,23 +210,27 @@
     },
     {
       "key": "fd_new_title",
-      "text": "Novidades"
+      "text": "Novidades do Fire Department"
     },
     {
-      "key": "fd_new_130",
-      "text": "Novidade: o incêndio que você vê! Os caminhões lançam água. Se chegam tarde, o edifício é salvo, mas fica danificado, e o reparo leva meses. Um caminhão que volta para casa pode atender um novo incêndio próximo."
+      "key": "fd_new_132",
+      "text": "Novidade: exercícios de incêndio! Abra o mapa Segurança contra incêndios e inicie um exercício: os caminhões saem, jogam água, e nada é danificado. O fogo e as luzes dos caminhões agora brilham a noite toda."
     },
     {
-      "key": "fd_new_130_older",
-      "text": "Novidade: os carros dão passagem para seus caminhões, e os caminhões lançam água. Incêndios grandes precisam de mais caminhões e podem se espalhar. Se chegam tarde, o edifício fica danificado. A dificuldade Dinâmica se adapta à sua cidade: veja as opções do mod."
+      "key": "fd_new_132_130",
+      "text": "Novidade: exercícios de incêndio! Inicie um no mapa Segurança contra incêndios: nada é danificado. Os caminhões jogam água. Uma equipe que chega atrasada salva o edifício, mas ele fica danificado por meses. O fogo e as luzes dos caminhões agora brilham a noite toda."
     },
     {
-      "key": "fd_new_130_first",
-      "text": "Novidade: caminhões de bombeiros! Eles vão ao incêndio, os carros dão passagem e eles lançam água. Incêndios grandes precisam de mais caminhões e podem se espalhar. Se chegam tarde, o edifício fica danificado. A dificuldade Dinâmica se adapta à sua cidade: veja as opções."
+      "key": "fd_new_132_older",
+      "text": "Novidade: exercícios de incêndio! Inicie um no mapa Segurança contra incêndios: nada é danificado. Os carros dão passagem, incêndios grandes podem se espalhar. A dificuldade Dinâmica se adapta à sua cidade. O fogo e as luzes dos caminhões agora brilham a noite toda."
+    },
+    {
+      "key": "fd_new_132_first",
+      "text": "Novidade: exercícios de incêndio! Inicie um no mapa Segurança contra incêndios: nada é danificado. Os caminhões vão ao incêndio, os carros dão passagem e eles jogam água. Incêndios grandes podem se espalhar. A dificuldade Dinâmica se adapta à sua cidade."
     },
     {
       "key": "fd_guide_2",
-      "text": "Construa um Quartel de bombeiros: menu Serviços públicos, ao lado da Delegacia de polícia. Os primeiros incêndios vêm após 6 meses, ou logo depois que seu primeiro quartel abrir."
+      "text": "Construa um Quartel de bombeiros: menu Serviços públicos, ao lado da Delegacia de polícia. Os primeiros incêndios vêm após 6 meses, ou logo depois que seu primeiro quartel abrir. Não quer esperar? Inicie um exercício de incêndio no mapa Segurança contra incêndios."
     },
     {
       "key": "fd_guide_3",
@@ -255,6 +275,74 @@
     {
       "key": "fd_panel_units",
       "text": "Caminhões na rua: {0}. Pequenos incêndios apagados pelas pessoas: {1}"
+    },
+    {
+      "key": "fd_vehicle_engine",
+      "text": "Caminhão de bombeiros"
+    },
+    {
+      "key": "fd_vehicle_ladder",
+      "text": "Caminhão com escada"
+    },
+    {
+      "key": "fd_drill_button",
+      "text": "Iniciar um exercício de incêndio"
+    },
+    {
+      "key": "fd_drill_running",
+      "text": "Exercício de incêndio em andamento"
+    },
+    {
+      "key": "fd_drill_start",
+      "text": "Exercício de incêndio! Os bombeiros estão a caminho."
+    },
+    {
+      "key": "fd_drill_end",
+      "text": "O exercício terminou. Os bombeiros chegaram em {0} s. Sem danos."
+    },
+    {
+      "key": "fd_drill_no_station",
+      "text": "Sem exercício: abra primeiro um quartel de bombeiros."
+    },
+    {
+      "key": "fd_drill_no_building",
+      "text": "Sem exercício: nenhum bombeiro alcança um edifício."
+    },
+    {
+      "key": "fd_drill_real_fire",
+      "text": "Agora não há exercício: há um incêndio real."
+    },
+    {
+      "key": "fd_lot_drill",
+      "text": "Este é um exercício de incêndio."
+    },
+    {
+      "key": "fd_other_title",
+      "text": "Outros quartéis de bombeiros"
+    },
+    {
+      "key": "fd_other_text",
+      "text": "Outra fonte adiciona quartéis de bombeiros. Este mod funciona com eles, mas não os protege no seu jogo salvo. Antes de remover essa fonte, guarde uma cópia da sua cidade."
+    },
+    {
+      "key": "fd_other_line",
+      "text": "Os quartéis vêm de outra fonte: este mod não os protege no seu jogo salvo."
+    },
+    {
+      "key": "fd_vote_title",
+      "text": "Sua equipe salvou um edifício!"
+    },
+    {
+      "key": "fd_vote_text",
+      "text": "Se você gosta do Fire Department, uma avaliação na Steam ajuda outros jogadores a encontrá-lo. Esta mensagem aparece só uma vez."
+    },
+    {
+      "key": "fd_vote_open",
+      "text": "Abrir a página na Steam"
+    },
+    {
+      "key": "fd_vote_no",
+      "text": "Não, obrigado"
     }
   ]
 }

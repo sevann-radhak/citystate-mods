@@ -5,6 +5,22 @@
       "text": "Mappa della sicurezza antincendio"
     },
     {
+      "key": "fd_lot_burning",
+      "text": "Questo edificio è in fiamme."
+    },
+    {
+      "key": "fd_lot_damaged",
+      "text": "Danni da incendio. Mesi fino alla fine della riparazione: {0}."
+    },
+    {
+      "key": "fd_lot_held",
+      "text": "L'edificio è bruciato. Mesi prima che possa arrivare un nuovo edificio: {0}."
+    },
+    {
+      "key": "fd_lot_value",
+      "text": "Il valore del terreno è più basso: un incendio qui vicino, o nessun pompiere in tempo."
+    },
+    {
       "key": "fd_map_tooltip",
       "text": "Mappa della sicurezza antincendio"
     },
@@ -194,23 +210,27 @@
     },
     {
       "key": "fd_new_title",
-      "text": "Novità"
+      "text": "Novità di Fire Department"
     },
     {
-      "key": "fd_new_130",
-      "text": "Novità: l'incendio che si vede! Le autopompe lanciano acqua. Se arrivano tardi, l'edificio è salvo ma danneggiato, e la riparazione dura mesi. Un'autopompa che rientra può occuparsi di un nuovo incendio vicino."
+      "key": "fd_new_132",
+      "text": "Novità: esercitazioni antincendio! Apri la mappa Sicurezza antincendio e avvia un'esercitazione: le autopompe partono, lanciano acqua e non si danneggia nulla. Il fuoco e le luci delle autopompe ora brillano tutta la notte."
     },
     {
-      "key": "fd_new_130_older",
-      "text": "Novità: le auto lasciano strada alle tue autopompe, che lanciano acqua. Gli incendi grandi richiedono più autopompe e possono propagarsi. Se arrivano tardi, l'edificio resta danneggiato. La difficoltà Dinamica si adatta alla tua città: vedi le opzioni della mod."
+      "key": "fd_new_132_130",
+      "text": "Novità: esercitazioni antincendio! Avviane una nella mappa Sicurezza antincendio: non si danneggia nulla. Le autopompe lanciano acqua. Una squadra in ritardo salva l'edificio, ma resta danneggiato per mesi. Il fuoco e le luci delle autopompe ora brillano tutta la notte."
     },
     {
-      "key": "fd_new_130_first",
-      "text": "Novità: le autopompe! Vanno all'incendio, le auto lasciano strada e lanciano acqua. Gli incendi grandi richiedono più autopompe e possono propagarsi. Se arrivano tardi, l'edificio resta danneggiato. La difficoltà Dinamica si adatta alla tua città: vedi le opzioni."
+      "key": "fd_new_132_older",
+      "text": "Novità: esercitazioni antincendio! Avviane una nella mappa Sicurezza antincendio: non si danneggia nulla. Le auto lasciano strada, i grandi incendi possono propagarsi. La difficoltà Dinamica si adatta alla tua città. Il fuoco e le luci delle autopompe ora brillano tutta la notte."
+    },
+    {
+      "key": "fd_new_132_first",
+      "text": "Novità: esercitazioni antincendio! Avviane una nella mappa Sicurezza antincendio: non si danneggia nulla. Le autopompe vanno all'incendio, le auto lasciano strada e lanciano acqua. I grandi incendi possono propagarsi. La difficoltà Dinamica si adatta alla tua città."
     },
     {
       "key": "fd_guide_2",
-      "text": "Costruisci una Caserma dei vigili del fuoco: menu Servizi pubblici, accanto alla Stazione di polizia. Primi incendi dopo 6 mesi, o poco dopo l'apertura della prima caserma."
+      "text": "Costruisci una Caserma dei vigili del fuoco: menu Servizi pubblici, accanto alla Stazione di polizia. Primi incendi dopo 6 mesi, o poco dopo l'apertura della prima caserma. Non vuoi aspettare? Avvia un'esercitazione sulla mappa Sicurezza antincendio."
     },
     {
       "key": "fd_guide_3",
@@ -255,6 +275,74 @@
     {
       "key": "fd_panel_units",
       "text": "Mezzi fuori: {0}. Piccoli incendi spenti dalla gente: {1}"
+    },
+    {
+      "key": "fd_vehicle_engine",
+      "text": "Autopompa"
+    },
+    {
+      "key": "fd_vehicle_ladder",
+      "text": "Autoscala"
+    },
+    {
+      "key": "fd_drill_button",
+      "text": "Avvia un'esercitazione antincendio"
+    },
+    {
+      "key": "fd_drill_running",
+      "text": "Esercitazione in corso"
+    },
+    {
+      "key": "fd_drill_start",
+      "text": "Esercitazione! I pompieri stanno arrivando."
+    },
+    {
+      "key": "fd_drill_end",
+      "text": "L'esercitazione è finita. I pompieri sono arrivati in {0} s. Nessun danno."
+    },
+    {
+      "key": "fd_drill_no_station",
+      "text": "Nessuna esercitazione: apri prima una caserma dei pompieri."
+    },
+    {
+      "key": "fd_drill_no_building",
+      "text": "Nessuna esercitazione: nessun pompiere può raggiungere un edificio."
+    },
+    {
+      "key": "fd_drill_real_fire",
+      "text": "Ora nessuna esercitazione: c'è un incendio vero."
+    },
+    {
+      "key": "fd_lot_drill",
+      "text": "Questa è un'esercitazione antincendio."
+    },
+    {
+      "key": "fd_other_title",
+      "text": "Altre caserme dei pompieri"
+    },
+    {
+      "key": "fd_other_text",
+      "text": "Un'altra fonte aggiunge caserme dei pompieri. Questa mod funziona con esse, ma non le protegge nel tuo salvataggio. Prima di rimuovere quella fonte, conserva una copia della tua città."
+    },
+    {
+      "key": "fd_other_line",
+      "text": "Le caserme vengono da un'altra fonte: questa mod non le protegge nel tuo salvataggio."
+    },
+    {
+      "key": "fd_vote_title",
+      "text": "La tua squadra ha salvato un edificio!"
+    },
+    {
+      "key": "fd_vote_text",
+      "text": "Se ti piace Fire Department, un voto su Steam aiuta altri giocatori a trovarlo. Questo messaggio compare una sola volta."
+    },
+    {
+      "key": "fd_vote_open",
+      "text": "Apri la pagina Steam"
+    },
+    {
+      "key": "fd_vote_no",
+      "text": "No, grazie"
     }
   ]
 }

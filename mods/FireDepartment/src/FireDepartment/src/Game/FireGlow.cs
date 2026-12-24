@@ -1,5 +1,6 @@
 using System;
 using System.Runtime.CompilerServices;
+using FireDepartment.Core;
 using UnityEngine;
 using UnityEngine.Rendering.HighDefinition;
 
@@ -12,6 +13,7 @@ namespace FireDepartment.Game
         private const float HeightShare = 0.7f; // of the building
         private const float LumenPerRangeSquared = 120f;
         private const float FlickerSpeed = 5f;
+        private const float AtNight = 0.4f; // share of the light: the camera takes more light at night
 
         private static readonly Vector3[] Sides = { Vector3.forward, Vector3.back, Vector3.left, Vector3.right };
         private static readonly Color FireColor = new Color(1f, 0.45f, 0.12f);
@@ -61,7 +63,7 @@ namespace FireDepartment.Game
 
         private void Flicker()
         {
-            float strength = Intensity * Daylight.Dusk;
+            float strength = Intensity * Daylight.Dusk * Mathf.Lerp(1f, AtNight, Daylight.Night);
             bool shine = strength > 0.01f;
             if (shine != shining)
             {
@@ -76,16 +78,21 @@ namespace FireDepartment.Game
         }
     }
 
-    /// <summary>The evening of the game: the sun goes down from 16:00 and stops at the end of dusk (Sun.maxHour, 17:09).</summary>
+    /// <summary>The light of the day now, see <see cref="Darkness"/>.</summary>
     internal static class Daylight
     {
-        private const float DuskBegins = 16f;
-
-        /// <summary>0 by day, 1 at the darkest moment.</summary>
+        /// <summary>0 by day, 1 at night.</summary>
         internal static float Dusk
         {
             [MethodImpl(MethodImplOptions.NoInlining)] // an error of a missing game field stays in the try of the caller
-            get => Mathf.InverseLerp(DuskBegins, Sun._.maxHour, Sun._.hour);
+            get => (float)Darkness.Dusk(Sun._.hour, Sun._.maxHour);
+        }
+
+        /// <summary>0 by day and at dusk, 1 when the last light of the sun is gone.</summary>
+        internal static float Night
+        {
+            [MethodImpl(MethodImplOptions.NoInlining)]
+            get => (float)Darkness.Night(Sun._.hour, Sun._.maxHour);
         }
     }
 }

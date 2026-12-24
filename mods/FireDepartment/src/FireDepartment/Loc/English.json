@@ -5,6 +5,22 @@
       "text": "Fire safety map"
     },
     {
+      "key": "fd_lot_burning",
+      "text": "This building is on fire."
+    },
+    {
+      "key": "fd_lot_damaged",
+      "text": "Fire damage. Months until the repair ends: {0}."
+    },
+    {
+      "key": "fd_lot_held",
+      "text": "The building burned down. Months until a new building can come: {0}."
+    },
+    {
+      "key": "fd_lot_value",
+      "text": "The land value is lower: a fire near here, or no fire crew in time."
+    },
+    {
       "key": "fd_map_tooltip",
       "text": "Fire safety map"
     },
@@ -194,23 +210,27 @@
     },
     {
       "key": "fd_new_title",
-      "text": "What's new"
+      "text": "What's new in Fire Department"
     },
     {
-      "key": "fd_new_130",
-      "text": "New: the fire you can see! Fire trucks spray water. A crew that comes late saves the building, but it stays damaged and needs months of repair. A truck on its way home can take a new fire near it."
+      "key": "fd_new_132",
+      "text": "New: fire drills! Open the Fire safety map and start a drill: your trucks drive, spray water, and nothing is damaged. Fires and truck lights now shine all night."
     },
     {
-      "key": "fd_new_130_older",
-      "text": "New: cars make way for your fire trucks, and the trucks spray water. Large fires need more trucks and can spread. A crew that comes late saves a damaged building. Difficulty Dynamic adapts to your city: see the options of this mod."
+      "key": "fd_new_132_130",
+      "text": "New: fire drills! Start one in the Fire safety map: nothing is damaged. Trucks spray water. A crew that comes late saves the building, but it stays damaged for months. Fires and truck lights now shine all night."
     },
     {
-      "key": "fd_new_130_first",
-      "text": "New: fire trucks! They drive to the fire, cars make way, and they spray water. Large fires need more trucks and can spread. A crew that comes late saves a damaged building. Difficulty Dynamic adapts to your city: see the options of this mod."
+      "key": "fd_new_132_older",
+      "text": "New: fire drills! Start one in the Fire safety map: nothing is damaged. Cars make way, large fires can spread. Difficulty Dynamic adapts to your city. Fires and truck lights now shine all night."
+    },
+    {
+      "key": "fd_new_132_first",
+      "text": "New: fire drills! Start one in the Fire safety map: nothing is damaged. Fire trucks drive to the fire, cars make way, and they spray water. Large fires can spread. Difficulty Dynamic adapts to your city."
     },
     {
       "key": "fd_guide_2",
-      "text": "Build a Fire Station: Services menu, next to the Police Station. The first fires come after 6 months, or soon after your first station opens."
+      "text": "Build a Fire Station: Services menu, next to the Police Station. The first fires come after 6 months, or soon after your first station opens. No time to wait? Start a fire drill in the Fire safety map."
     },
     {
       "key": "fd_guide_3",
@@ -255,6 +275,74 @@
     {
       "key": "fd_panel_units",
       "text": "Fire trucks out: {0}. Small fires put out by the people: {1}"
+    },
+    {
+      "key": "fd_vehicle_engine",
+      "text": "Fire engine"
+    },
+    {
+      "key": "fd_vehicle_ladder",
+      "text": "Ladder truck"
+    },
+    {
+      "key": "fd_drill_button",
+      "text": "Start a fire drill"
+    },
+    {
+      "key": "fd_drill_running",
+      "text": "Fire drill in progress"
+    },
+    {
+      "key": "fd_drill_start",
+      "text": "Fire drill! The crew is on its way."
+    },
+    {
+      "key": "fd_drill_end",
+      "text": "The drill is over. The crew arrived in {0} s. No damage."
+    },
+    {
+      "key": "fd_drill_no_station",
+      "text": "No drill: open a fire station first."
+    },
+    {
+      "key": "fd_drill_no_building",
+      "text": "No drill: no crew can reach a building."
+    },
+    {
+      "key": "fd_drill_real_fire",
+      "text": "No drill now: there is a real fire."
+    },
+    {
+      "key": "fd_lot_drill",
+      "text": "This is a fire drill."
+    },
+    {
+      "key": "fd_other_title",
+      "text": "Other fire stations"
+    },
+    {
+      "key": "fd_other_text",
+      "text": "Another source adds fire stations. This mod works with them, but it does not protect them in your save. Before you remove that source, keep a copy of your city."
+    },
+    {
+      "key": "fd_other_line",
+      "text": "The fire stations come from another source: this mod does not protect them in your save."
+    },
+    {
+      "key": "fd_vote_title",
+      "text": "Your crew saved a building!"
+    },
+    {
+      "key": "fd_vote_text",
+      "text": "If you like Fire Department, a vote on Steam helps other players find it. This message comes only once."
+    },
+    {
+      "key": "fd_vote_open",
+      "text": "Open the Steam page"
+    },
+    {
+      "key": "fd_vote_no",
+      "text": "No, thanks"
     }
   ]
 }

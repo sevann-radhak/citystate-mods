@@ -143,5 +143,13 @@ namespace FireDepartment.Core
             if (!entries.TryGetValue(lot, out e) || e.BuiltMonth != builtMonth) return 0.0;
             return Damage.Now(e.Share, month - e.Month);
         }
+
+        /// <summary>Months until the damage of a building is 0. 0 when <see cref="ShareOf"/> is 0.</summary>
+        public int MonthsLeft(int lot, int builtMonth, int month)
+        {
+            if (ShareOf(lot, builtMonth, month) <= 0.0) return 0;
+            DamagedLot e = entries[lot];
+            return Math.Max(0, Damage.RepairMonths(e.Share) - (month - e.Month));
+        }
     }
 }

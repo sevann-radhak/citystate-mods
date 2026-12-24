@@ -5,6 +5,22 @@
       "text": "Carte de sécurité incendie"
     },
     {
+      "key": "fd_lot_burning",
+      "text": "Ce bâtiment est en feu."
+    },
+    {
+      "key": "fd_lot_damaged",
+      "text": "Dégâts d'incendie. Mois jusqu'à la fin des réparations : {0}."
+    },
+    {
+      "key": "fd_lot_held",
+      "text": "Le bâtiment a brûlé. Mois avant qu'un nouveau bâtiment puisse venir : {0}."
+    },
+    {
+      "key": "fd_lot_value",
+      "text": "La valeur du terrain est plus basse : un incendie tout près, ou pas de pompiers à temps."
+    },
+    {
       "key": "fd_map_tooltip",
       "text": "Carte de sécurité incendie"
     },
@@ -194,23 +210,27 @@
     },
     {
       "key": "fd_new_title",
-      "text": "Nouveautés"
+      "text": "Nouveautés de Fire Department"
     },
     {
-      "key": "fd_new_130",
-      "text": "Nouveau : l'incendie se voit ! Les camions projettent de l'eau. S'ils arrivent tard, le bâtiment est sauvé mais endommagé, et sa réparation dure des mois. Un camion qui rentre peut prendre un nouvel incendie proche."
+      "key": "fd_new_132",
+      "text": "Nouveau : exercices incendie ! Ouvrez la carte Sécurité incendie et lancez un exercice : vos camions roulent, projettent de l'eau, et rien n'est endommagé. Les flammes et les feux des camions brillent maintenant toute la nuit."
     },
     {
-      "key": "fd_new_130_older",
-      "text": "Nouveau : les voitures cèdent le passage à vos camions, qui projettent de l'eau. Les grands incendies demandent plus de camions et peuvent se propager. Un camion en retard sauve un bâtiment endommagé. La difficulté Dynamique suit votre ville : voyez les options du mod."
+      "key": "fd_new_132_130",
+      "text": "Nouveau : exercices incendie ! Lancez-en un sur la carte Sécurité incendie : rien n'est endommagé. Les camions projettent de l'eau. Un camion en retard sauve le bâtiment, mais il reste endommagé pendant des mois. Les flammes et les feux des camions brillent maintenant toute la nuit."
     },
     {
-      "key": "fd_new_130_first",
-      "text": "Nouveau : des camions de pompiers ! Les voitures cèdent le passage, et ils projettent de l'eau. Les grands incendies demandent plus de camions et peuvent se propager. Un camion en retard sauve un bâtiment endommagé. La difficulté Dynamique suit votre ville : voyez les options."
+      "key": "fd_new_132_older",
+      "text": "Nouveau : exercices incendie ! Lancez-en un sur la carte Sécurité incendie : rien n'est endommagé. Les voitures cèdent le passage, les grands incendies peuvent se propager. La difficulté Dynamique suit votre ville. Les flammes et les feux des camions brillent maintenant toute la nuit."
+    },
+    {
+      "key": "fd_new_132_first",
+      "text": "Nouveau : exercices incendie ! Lancez-en un sur la carte Sécurité incendie : rien n'est endommagé. Les camions de pompiers roulent vers l'incendie, les voitures cèdent le passage, et ils projettent de l'eau. Les grands incendies peuvent se propager. La difficulté Dynamique suit votre ville."
     },
     {
       "key": "fd_guide_2",
-      "text": "Construisez une Caserne de pompiers : menu Services publics, à côté du Commissariat de police. Premiers incendies après 6 mois, ou peu après l'ouverture de votre première caserne."
+      "text": "Construisez une Caserne de pompiers : menu Services publics, à côté du Commissariat de police. Premiers incendies après 6 mois, ou peu après l'ouverture de votre première caserne. Pas le temps d'attendre ? Lancez un exercice incendie sur la carte Sécurité incendie."
     },
     {
       "key": "fd_guide_3",
@@ -255,6 +275,74 @@
     {
       "key": "fd_panel_units",
       "text": "Camions sortis : {0}. Petits feux éteints par les habitants : {1}"
+    },
+    {
+      "key": "fd_vehicle_engine",
+      "text": "Camion de pompiers"
+    },
+    {
+      "key": "fd_vehicle_ladder",
+      "text": "Camion-échelle"
+    },
+    {
+      "key": "fd_drill_button",
+      "text": "Lancer un exercice incendie"
+    },
+    {
+      "key": "fd_drill_running",
+      "text": "Exercice incendie en cours"
+    },
+    {
+      "key": "fd_drill_start",
+      "text": "Exercice incendie ! Les pompiers sont en route."
+    },
+    {
+      "key": "fd_drill_end",
+      "text": "L'exercice est terminé. Les pompiers sont arrivés en {0} s. Aucun dégât."
+    },
+    {
+      "key": "fd_drill_no_station",
+      "text": "Pas d'exercice : ouvrez d'abord une caserne de pompiers."
+    },
+    {
+      "key": "fd_drill_no_building",
+      "text": "Pas d'exercice : aucun pompier ne peut atteindre un bâtiment."
+    },
+    {
+      "key": "fd_drill_real_fire",
+      "text": "Pas d'exercice maintenant : il y a un vrai incendie."
+    },
+    {
+      "key": "fd_lot_drill",
+      "text": "Ceci est un exercice incendie."
+    },
+    {
+      "key": "fd_other_title",
+      "text": "Autres casernes de pompiers"
+    },
+    {
+      "key": "fd_other_text",
+      "text": "Une autre source ajoute des casernes de pompiers. Ce mod fonctionne avec elles, mais ne les protège pas dans votre sauvegarde. Avant de retirer cette source, gardez une copie de votre ville."
+    },
+    {
+      "key": "fd_other_line",
+      "text": "Les casernes viennent d'une autre source : ce mod ne les protège pas dans votre sauvegarde."
+    },
+    {
+      "key": "fd_vote_title",
+      "text": "Vos pompiers ont sauvé un bâtiment !"
+    },
+    {
+      "key": "fd_vote_text",
+      "text": "Si vous aimez Fire Department, un vote sur Steam aide d'autres joueurs à le trouver. Ce message n'apparaît qu'une fois."
+    },
+    {
+      "key": "fd_vote_open",
+      "text": "Ouvrir la page Steam"
+    },
+    {
+      "key": "fd_vote_no",
+      "text": "Non, merci"
     }
   ]
 }

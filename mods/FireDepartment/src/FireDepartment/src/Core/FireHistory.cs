@@ -135,6 +135,12 @@ namespace FireDepartment.Core
             return InWindow(_lossMonth, lot, month, EmptyMonths);
         }
 
+        /// <summary>Months until a new building can come on a held lot. 0 when the lot is not held.</summary>
+        public int MonthsHeld(int lot, int month)
+        {
+            return IsHeld(lot, month) ? _lossMonth[lot] + EmptyMonths - month : 0;
+        }
+
         /// <summary>True when any lot is held in this month.</summary>
         public bool HasHeldLots(int month)
         {

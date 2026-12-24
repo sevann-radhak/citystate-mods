@@ -5,6 +5,22 @@
       "text": "Mapa bezpieczeństwa pożarowego"
     },
     {
+      "key": "fd_lot_burning",
+      "text": "Ten budynek płonie."
+    },
+    {
+      "key": "fd_lot_damaged",
+      "text": "Zniszczenia po pożarze. Miesiące do końca remontu: {0}."
+    },
+    {
+      "key": "fd_lot_held",
+      "text": "Budynek spłonął. Miesiące do odbudowy: {0}."
+    },
+    {
+      "key": "fd_lot_value",
+      "text": "Wartość gruntu jest niższa: pożar w pobliżu albo straż nie zdążyła."
+    },
+    {
       "key": "fd_map_tooltip",
       "text": "Mapa bezpieczeństwa pożarowego"
     },
@@ -194,23 +210,27 @@
     },
     {
       "key": "fd_new_title",
-      "text": "Co nowego"
+      "text": "Co nowego w Fire Department"
     },
     {
-      "key": "fd_new_130",
-      "text": "Nowość: pożar, który widać! Wozy strażackie leją wodę. Gdy przyjadą późno, budynek ocaleje, ale będzie uszkodzony, a naprawa potrwa miesiące. Wóz wracający do remizy może zająć się nowym pożarem w pobliżu."
+      "key": "fd_new_132",
+      "text": "Nowość: ćwiczenia pożarowe! Otwórz mapę Bezpieczeństwo pożarowe i rozpocznij ćwiczenie: wozy jadą, leją wodę i nic nie ulega zniszczeniu. Ogień i światła wozów świecą teraz całą noc."
     },
     {
-      "key": "fd_new_130_older",
-      "text": "Nowość: samochody ustępują miejsca Twoim wozom, a wozy leją wodę. Duże pożary potrzebują więcej wozów i mogą się rozprzestrzenić. Gdy wóz przyjedzie późno, budynek będzie uszkodzony. Trudność Dynamiczna dostosowuje się do miasta: zobacz opcje moda."
+      "key": "fd_new_132_130",
+      "text": "Nowość: ćwiczenia pożarowe! Uruchom je na mapie Bezpieczeństwo pożarowe: nic nie ulega zniszczeniu. Wozy leją wodę. Strażacy, którzy przyjadą za późno, uratują budynek, ale będzie uszkodzony przez miesiące. Ogień i światła wozów świecą teraz całą noc."
     },
     {
-      "key": "fd_new_130_first",
-      "text": "Nowość: wozy strażackie! Jadą do pożaru, samochody ustępują miejsca, a wozy leją wodę. Duże pożary potrzebują więcej wozów i mogą się rozprzestrzenić. Gdy wóz przyjedzie późno, budynek będzie uszkodzony. Trudność Dynamiczna dostosowuje się do miasta: zobacz opcje."
+      "key": "fd_new_132_older",
+      "text": "Nowość: ćwiczenia pożarowe! Uruchom je na mapie Bezpieczeństwo pożarowe: nic nie ulega zniszczeniu. Samochody ustępują miejsca, duże pożary mogą się rozprzestrzeniać. Trudność Dynamiczna dostosowuje się do miasta. Ogień i światła wozów świecą teraz całą noc."
+    },
+    {
+      "key": "fd_new_132_first",
+      "text": "Nowość: ćwiczenia pożarowe! Uruchom je na mapie Bezpieczeństwo pożarowe: nic nie ulega zniszczeniu. Wozy jadą do pożaru, samochody ustępują miejsca i leją wodę. Duże pożary mogą się rozprzestrzeniać. Trudność Dynamiczna dostosowuje się do miasta."
     },
     {
       "key": "fd_guide_2",
-      "text": "Zbuduj budynek „Remiza strażacka”: menu „Obiekty usług publicznych”, obok budynku „Komisariat policji”. Pierwsze pożary po 6 miesiącach lub wkrótce po otwarciu pierwszej remizy."
+      "text": "Zbuduj budynek „Remiza strażacka”: menu „Obiekty usług publicznych”, obok budynku „Komisariat policji”. Pierwsze pożary po 6 miesiącach lub wkrótce po otwarciu pierwszej remizy. Nie chcesz czekać? Uruchom ćwiczenie pożarowe na mapie Bezpieczeństwo pożarowe."
     },
     {
       "key": "fd_guide_3",
@@ -255,6 +275,74 @@
     {
       "key": "fd_panel_units",
       "text": "Wozy w akcji: {0}. Małe pożary ugaszone przez ludzi: {1}"
+    },
+    {
+      "key": "fd_vehicle_engine",
+      "text": "Wóz strażacki"
+    },
+    {
+      "key": "fd_vehicle_ladder",
+      "text": "Wóz drabiniasty"
+    },
+    {
+      "key": "fd_drill_button",
+      "text": "Rozpocznij ćwiczenia pożarowe"
+    },
+    {
+      "key": "fd_drill_running",
+      "text": "Trwa ćwiczenie pożarowe"
+    },
+    {
+      "key": "fd_drill_start",
+      "text": "Ćwiczenie pożarowe! Strażacy są już w drodze."
+    },
+    {
+      "key": "fd_drill_end",
+      "text": "Ćwiczenie się skończyło. Strażacy przyjechali w {0} s. Bez szkód."
+    },
+    {
+      "key": "fd_drill_no_station",
+      "text": "Brak ćwiczenia: najpierw otwórz remizę strażacką."
+    },
+    {
+      "key": "fd_drill_no_building",
+      "text": "Brak ćwiczenia: żadna straż nie dojedzie do budynku."
+    },
+    {
+      "key": "fd_drill_real_fire",
+      "text": "Teraz bez ćwiczenia: trwa prawdziwy pożar."
+    },
+    {
+      "key": "fd_lot_drill",
+      "text": "To jest ćwiczenie pożarowe."
+    },
+    {
+      "key": "fd_other_title",
+      "text": "Inne remizy strażackie"
+    },
+    {
+      "key": "fd_other_text",
+      "text": "Inne źródło dodaje remizy strażackie. Ten mod z nimi działa, ale nie chroni ich w twoim zapisie. Zanim usuniesz to źródło, zachowaj kopię swojego miasta."
+    },
+    {
+      "key": "fd_other_line",
+      "text": "Remizy pochodzą z innego źródła: ten mod nie chroni ich w twoim zapisie."
+    },
+    {
+      "key": "fd_vote_title",
+      "text": "Twoi strażacy uratowali budynek!"
+    },
+    {
+      "key": "fd_vote_text",
+      "text": "Jeśli podoba ci się Fire Department, głos na Steamie pomaga innym graczom go znaleźć. Ta wiadomość pojawi się tylko raz."
+    },
+    {
+      "key": "fd_vote_open",
+      "text": "Otwórz stronę na Steamie"
+    },
+    {
+      "key": "fd_vote_no",
+      "text": "Nie, dziękuję"
     }
   ]
 }
