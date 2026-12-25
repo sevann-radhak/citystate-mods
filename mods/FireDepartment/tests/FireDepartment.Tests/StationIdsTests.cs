@@ -67,6 +67,28 @@ namespace FireDepartment.Tests
         }
 
         [Fact]
+        public void The_brick_station_keeps_its_id_in_the_save()
+        {
+            Assert.Equal("fc531809ebd042f5a881af1f8d3bb7b8/fire-brick", StationIds.BrickStyle);
+            byte service = 9, estate = 12;
+            string style = StationIds.BrickStyle;
+
+            Assert.True(StationIds.Hide(ref service, ref estate, ref style));
+            Assert.False(StationIds.IsFireLot(service, estate)); // the save has a police station
+            Assert.Equal(StationIds.BrickStyle, style);
+
+            Assert.True(StationIds.Restore(ref service, ref estate, ref style, official: false));
+            Assert.True(StationIds.IsFireLot(service, estate));
+            Assert.Equal(StationIds.BrickStyle, style);
+        }
+
+        [Fact]
+        public void The_brick_id_is_never_the_id_of_a_numbered_style()
+        {
+            for (int i = 0; i < 256; i++) Assert.NotEqual(StationIds.BrickStyle, StationIds.StyleId(i));
+        }
+
+        [Fact]
         public void Restore_official_clears_the_style_id()
         {
             byte service = 8, estate = 11;

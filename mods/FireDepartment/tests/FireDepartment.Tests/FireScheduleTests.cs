@@ -8,13 +8,13 @@ namespace FireDepartment.Tests
     public class FireScheduleTests
     {
         [Fact]
-        public void Grace_after_the_first_station_is_a_full_month()
+        public void Grace_after_the_first_station_is_three_full_months()
         {
             var s = new FireSchedule();
             s.Begin(0);
             s.StationOpened(2, 28);
-            Assert.Equal(NoFires.Grace, s.Blocker(3, FireFrequency.Normal, 500, 27));
-            Assert.Equal(NoFires.None, s.Blocker(3, FireFrequency.Normal, 500, 28));
+            Assert.Equal(NoFires.Grace, s.Blocker(5, FireFrequency.Normal, 500, 27));
+            Assert.Equal(NoFires.None, s.Blocker(5, FireFrequency.Normal, 500, 28));
         }
 
         private const int SimulationMonths = 10000;
@@ -43,29 +43,29 @@ namespace FireDepartment.Tests
         }
 
         [Fact]
-        public void Grace_without_station_is_6_months()
+        public void Grace_without_station_is_12_months()
         {
             var s = new FireSchedule();
             s.Begin(0);
             var dice = new FixedDice(0.0);
-            for (int month = 0; month < 6; month++)
+            for (int month = 0; month < 12; month++)
             {
                 Assert.False(s.ShouldStart(month, FireFrequency.High, 5000, 0, dice));
             }
             Assert.Equal(0, dice.Calls);
-            Assert.True(s.ShouldStart(6, FireFrequency.High, 5000, 0, dice));
+            Assert.True(s.ShouldStart(12, FireFrequency.High, 5000, 0, dice));
         }
 
         [Fact]
-        public void Grace_with_station_is_1_month_after_the_station()
+        public void Grace_with_station_is_3_months_after_the_station()
         {
             var s = new FireSchedule();
             s.Begin(0);
             s.StationOpened(2);
-            Assert.Equal(3, s.GraceEndMonth);
+            Assert.Equal(5, s.GraceEndMonth);
             var dice = new FixedDice(0.0);
-            Assert.False(s.ShouldStart(2, FireFrequency.Normal, 500, 0, dice));
-            Assert.True(s.ShouldStart(3, FireFrequency.Normal, 500, 0, dice));
+            Assert.False(s.ShouldStart(4, FireFrequency.Normal, 500, 0, dice));
+            Assert.True(s.ShouldStart(5, FireFrequency.Normal, 500, 0, dice));
         }
 
         [Fact]
@@ -76,9 +76,9 @@ namespace FireDepartment.Tests
             s.Begin(2);
             Assert.Equal(NoFires.Off, s.Blocker(2, FireFrequency.Off, 50));
             Assert.Equal(NoFires.SmallCity, s.Blocker(2, FireFrequency.Normal, 99));
-            Assert.Equal(NoFires.Grace, s.Blocker(7, FireFrequency.Normal, 100));
-            Assert.Equal(NoFires.None, s.Blocker(8, FireFrequency.Normal, 100));
-            Assert.Equal(NoFires.SmallCity, s.Blocker(8, FireFrequency.Low, 99));
+            Assert.Equal(NoFires.Grace, s.Blocker(13, FireFrequency.Normal, 100));
+            Assert.Equal(NoFires.None, s.Blocker(14, FireFrequency.Normal, 100));
+            Assert.Equal(NoFires.SmallCity, s.Blocker(14, FireFrequency.Low, 99));
         }
 
         [Fact]
@@ -86,8 +86,8 @@ namespace FireDepartment.Tests
         {
             var s = new FireSchedule();
             s.Begin(0);
-            s.StationOpened(10);
-            Assert.Equal(6, s.GraceEndMonth);
+            s.StationOpened(20);
+            Assert.Equal(12, s.GraceEndMonth);
         }
 
         [Fact]
@@ -97,7 +97,7 @@ namespace FireDepartment.Tests
             s.Begin(0);
             s.StationOpened(2);
             s.StationOpened(0);
-            Assert.Equal(3, s.GraceEndMonth);
+            Assert.Equal(5, s.GraceEndMonth);
             Assert.True(s.StationSeen);
         }
 
@@ -107,9 +107,9 @@ namespace FireDepartment.Tests
             var s = new FireSchedule();
             s.StationOpened(4);
             Assert.Equal(4, s.StartMonth);
-            Assert.Equal(5, s.GraceEndMonth);
+            Assert.Equal(7, s.GraceEndMonth);
             s.Begin(20);
-            Assert.Equal(5, s.GraceEndMonth);
+            Assert.Equal(7, s.GraceEndMonth);
         }
 
         [Fact]
@@ -118,7 +118,7 @@ namespace FireDepartment.Tests
             var s = new FireSchedule();
             s.Begin(0);
             var dice = new FixedDice(0.999);
-            Assert.True(s.ShouldStart(6, FireFrequency.Normal, 100, 0, dice));
+            Assert.True(s.ShouldStart(12, FireFrequency.Normal, 100, 0, dice));
             Assert.True(s.FirstFireDone);
             Assert.Equal(0, dice.Calls);
         }
@@ -142,9 +142,9 @@ namespace FireDepartment.Tests
             var s = new FireSchedule();
             s.Begin(0);
             var dice = new FixedDice(0.0);
-            Assert.False(s.ShouldStart(10, FireFrequency.Normal, 99, 0, dice));
+            Assert.False(s.ShouldStart(20, FireFrequency.Normal, 99, 0, dice));
             Assert.False(s.FirstFireDone);
-            Assert.True(s.ShouldStart(10, FireFrequency.Normal, 100, 0, dice));
+            Assert.True(s.ShouldStart(20, FireFrequency.Normal, 100, 0, dice));
         }
 
         [Fact]
@@ -153,11 +153,11 @@ namespace FireDepartment.Tests
             var s = new FireSchedule();
             s.Begin(0);
             var dice = new FixedDice(0.0);
-            Assert.True(s.ShouldStart(6, FireFrequency.High, 500, 0, dice)); // first fire, forced
+            Assert.True(s.ShouldStart(12, FireFrequency.High, 500, 0, dice)); // first fire, forced
             // 500 buildings: at most 2 at the same time.
-            Assert.False(s.ShouldStart(6, FireFrequency.High, 500, 2, dice));
+            Assert.False(s.ShouldStart(12, FireFrequency.High, 500, 2, dice));
             Assert.Equal(0, dice.Calls); // the limit is checked before the draw
-            Assert.True(s.ShouldStart(6, FireFrequency.High, 500, 1, dice));
+            Assert.True(s.ShouldStart(12, FireFrequency.High, 500, 1, dice));
         }
 
         [Fact]
@@ -165,8 +165,8 @@ namespace FireDepartment.Tests
         {
             var s = new FireSchedule();
             s.Begin(0);
-            Assert.True(s.ShouldStart(6, FireFrequency.Normal, 2500, 0, new FixedDice(0.0))); // first fire
-            Assert.False(s.ShouldStart(7, FireFrequency.Normal, 2500, 0, new FixedDice(0.999)));
+            Assert.True(s.ShouldStart(12, FireFrequency.Normal, 2500, 0, new FixedDice(0.0))); // first fire
+            Assert.False(s.ShouldStart(13, FireFrequency.Normal, 2500, 0, new FixedDice(0.999)));
         }
 
         [Fact]

@@ -52,6 +52,7 @@ namespace FireDepartment.Game
             public RouteLeg FromLeg; // road where the trucks took this fire on their way home; null: they came from the station
             public double FromMetres;
             public RoadPoint FromPlace;
+            public StationFleet.Parked[] Garages; // the parked truck that each vehicle was; null: it had no garage
         }
 
         // The front trucks of a crew on its way home, all on one road.
@@ -71,6 +72,8 @@ namespace FireDepartment.Game
         private readonly List<RoadTruck> onRoad = new List<RoadTruck>();
         private readonly Dictionary<int, Run> offers = new Dictionary<int, Run>(); // crews of the last question for a new fire
         private readonly WaterJets water = new WaterJets();
+        private StationFleet fleet;
+        private Action updateFleet;
         private Traffic traffic;
         private Action updateTraffic;
         private TruckGlow glow;
@@ -82,6 +85,8 @@ namespace FireDepartment.Game
 
         private void Awake()
         {
+            fleet = new StationFleet(() => ++nextId, OnTheWay, NotYetLeft);
+            updateFleet = fleet.Update;
             traffic = new Traffic(onRoad);
             Traffic.Current = traffic;
             updateTraffic = traffic.Update;
@@ -100,10 +105,13 @@ namespace FireDepartment.Game
             if (fires == null || !Settings.Current.trucks)
             {
                 RemoveAll();
+                ModLog.Try("Station trucks", updateFleet);
                 return;
             }
 
             if (fires.Count > 0 || decided.Count > 0) Decide(fires);
+            // After the calls of this frame: a truck that leaves now must still be in its garage.
+            ModLog.Try("Station trucks", updateFleet);
             if (runs.Count == 0)
             {
                 water.Clear();
@@ -119,6 +127,13 @@ namespace FireDepartment.Game
                 {
                     for (int k = 0; k < run.OnRoad.Length; k++) run.Trip.SetAhead(k, run.OnRoad[k].Ahead, run.OnRoad[k].AheadSpeed);
                     run.Trip.Advance(seconds, fires.Contains(run.Fire));
+                    for (int k = 0; k < run.Garages.Length; k++)
+                    {
+                        // A truck that is home stands in its garage again, also when the others are still out.
+                        if (run.Garages[k] == null || run.Trip.Vehicle(k).Phase != VehiclePhase.Gone) continue;
+                        fleet.Return(run.Garages[k]);
+                        run.Garages[k] = null;
+                    }
                     if (!run.HomeQueued && run.Trip.NeedsWayHome)
                     {
                         run.HomeQueued = true;
@@ -160,6 +175,7 @@ namespace FireDepartment.Game
             SGModAPI.TrafficUpdated -= UpdateTraffic;
             Traffic.Current = null;
             RemoveAll();
+            fleet.Forget();
         }
 
         // Each crew gets its trip one time, when it leaves its station.
@@ -198,14 +214,21 @@ namespace FireDepartment.Game
                     VehicleState state = run.Trip.Vehicle(k);
                     if (!Listed(state)) continue;
 
+                    bool waits = state.Phase == VehiclePhase.Ready;
                     RoadPoint at = state.Path.At(state.Distance);
                     RoadPoint direction = state.Path.At(state.Distance + 2.0) - state.Path.At(state.Distance - 2.0);
-                    double speed = state.Phase == VehiclePhase.OnSite ? 0.0 : run.OnRoad[k].Speed;
-                    int destination = state.Phase == VehiclePhase.Returning ? stationLot : run.FireLot;
+                    double speed = state.Phase == VehiclePhase.OnSite || waits ? 0.0 : run.OnRoad[k].Speed;
+                    int destination = waits ? -1 : state.Phase == VehiclePhase.Returning ? stationLot : run.FireLot;
                     list.Add(SharedLists.Vehicle(run.Ids[k], stationLot, state.Type.Id, Texts.Get("fd_vehicle_" + state.Type.Id),
                         SharedLists.StateOf(state.Phase), (float)at.X, (float)at.Y, (float)at.Z,
                         SharedLists.Heading(direction.X, direction.Z), (float)speed, destination));
                 }
+            }
+            foreach (StationFleet.Parked truck in fleet.Of(stationLot))
+            {
+                list.Add(SharedLists.Vehicle(truck.Id, stationLot, truck.Type.Id, Texts.Get("fd_vehicle_" + truck.Type.Id),
+                    SharedLists.StateOf(VehiclePhase.Ready), (float)truck.Place.X, (float)truck.Place.Y, (float)truck.Place.Z,
+                    SharedLists.Heading(truck.Direction.X, truck.Direction.Z), 0f, -1));
             }
             return list;
         }
@@ -223,11 +246,11 @@ namespace FireDepartment.Game
                     if (run.Ids[k] != id) continue;
 
                     VehicleState state = run.Trip.Vehicle(k);
-                    if (!Listed(state)) return Array.Empty<float>();
+                    if (!Listed(state)) continue; // an older run: the same truck can be out again in a newer one
                     if (state.Phase == VehiclePhase.Driving)
                     {
                         // A trip from the station stops each truck at its place. A trip from the road: the end of the way.
-                        double stop = run.FromLeg == null ? run.Trip.StopOf(k) : double.PositiveInfinity;
+                        double stop = run.FromLeg == null ? run.Trip.StopOf(k) + state.RouteStart : double.PositiveInfinity;
                         return SharedLists.Rest(state.Path, state.Distance, stop);
                     }
                     return state.Phase == VehiclePhase.Returning ? SharedLists.Rest(state.Path, state.Distance) : Array.Empty<float>();
@@ -247,7 +270,41 @@ namespace FireDepartment.Game
                 if (!StationStands(run, stationLot)) continue;
                 for (int k = 0; k < run.Trip.Count; k++)
                 {
-                    if (Listed(run.Trip.Vehicle(k))) count++;
+                    VehicleState state = run.Trip.Vehicle(k);
+                    if (Listed(state) && state.Phase != VehiclePhase.Ready) count++;
+                }
+            }
+            return count;
+        }
+
+        // Vehicles of one kind of a station that are not home yet: those still in their garage count too.
+        private int OnTheWay(int stationLot, bool ladder)
+        {
+            int count = 0;
+            foreach (Run run in runs)
+            {
+                if (run.StationLot != stationLot) continue;
+                for (int k = 0; k < run.Trip.Count; k++)
+                {
+                    VehicleState state = run.Trip.Vehicle(k);
+                    if (state.Phase != VehiclePhase.Gone && Vehicles.IsLadder(state.Type) == ladder) count++;
+                }
+            }
+            return count;
+        }
+
+        // Vehicles of one kind of crews of a station that are called but have not left: they are busy, and still in their garages.
+        private int NotYetLeft(int stationLot, bool ladder)
+        {
+            List<ActiveFire> fires = FireRunner.Current?.State.Active;
+            if (fires == null) return 0;
+
+            int count = 0;
+            foreach (ActiveFire fire in fires)
+            {
+                foreach (Crew crew in fire.Crews)
+                {
+                    if (crew.Station == stationLot && crew.Near < 0 && !decided.Contains(crew)) count += ladder ? crew.Ladders : crew.Engines;
                 }
             }
             return count;
@@ -353,6 +410,7 @@ namespace FireDepartment.Game
                 Arrival = drive,
                 RowStart = rowStart,
                 Trucks = new TruckObject[count],
+                Garages = new StationFleet.Parked[count],
                 OnRoad = new RoadTruck[count],
                 FromLeg = front.Leg,
                 FromMetres = rear,
@@ -370,7 +428,9 @@ namespace FireDepartment.Game
                 int from = front.First + k;
                 run.Ids[k] = old.Ids[from];
                 run.Trucks[k] = old.Trucks[from];
+                run.Garages[k] = old.Garages[from];
                 old.Trucks[from] = null;
+                old.Garages[from] = null;
                 onRoad.Remove(old.OnRoad[from]);
                 old.OnRoad[from] = new RoadTruck { Length = types[k].Length }; // hidden
                 onRoad.Add(run.OnRoad[k]);
@@ -409,13 +469,24 @@ namespace FireDepartment.Game
                 Arrival = crew.Arrival - crew.Departure,
                 RowStart = rowStart,
                 Trucks = new TruckObject[chosen.Count],
+                Garages = new StationFleet.Parked[chosen.Count],
                 OnRoad = new RoadTruck[chosen.Count],
             };
             for (int k = 0; k < chosen.Count; k++)
             {
-                run.Ids[k] = ++nextId;
                 run.OnRoad[k] = new RoadTruck { Length = chosen[k].Length };
                 onRoad.Add(run.OnRoad[k]);
+                StationFleet.Parked parked = fleet.Take(crew.Station, chosen[k]);
+                if (parked != null)
+                {
+                    // The same truck drives out of its garage.
+                    run.Garages[k] = parked;
+                    run.Ids[k] = parked.Id;
+                    run.Trucks[k] = parked.Truck;
+                    run.Trip.SetGarage(k, parked.Place, parked.Direction);
+                    continue;
+                }
+                run.Ids[k] = ++nextId;
                 TruckModel model = TruckModel.Get(chosen[k]);
                 if (model != null) run.Trucks[k] = model.Make("Fire truck " + fire.LotIndex + " " + (k + 1) + " " + chosen[k].Id);
             }
@@ -512,6 +583,9 @@ namespace FireDepartment.Game
                 TruckObject truck = run.Trucks[k];
                 if (truck == null) continue;
 
+                // In its garage, before the route is known: it stays where it stands.
+                if (state.Phase == VehiclePhase.Ready && state.Path == null) continue;
+
                 if (state.Path == null || state.Phase == VehiclePhase.Waiting || state.Phase == VehiclePhase.Gone)
                 {
                     truck.Visible = false;
@@ -539,7 +613,7 @@ namespace FireDepartment.Game
         // The beams of a visible truck: its own flash cycle on the road and at the fire, both off in the other phases.
         private void Light(TruckObject truck, VehiclePhase phase, float metres)
         {
-            if (phase != VehiclePhase.Driving && phase != VehiclePhase.OnSite)
+            if (phase != VehiclePhase.Ready && phase != VehiclePhase.Driving && phase != VehiclePhase.OnSite)
             {
                 truck.Light(Beam.Off, Beam.Off);
                 return;
@@ -567,6 +641,9 @@ namespace FireDepartment.Game
         private static double ClearSeconds(Run run) =>
             run.There.Path.Length <= Traffic.NearMetres ? Traffic.NearStartSeconds : Traffic.StartSeconds;
 
+        // Not on the road yet: it waits for its turn, or its crew gets ready in the garage.
+        private static bool StillHome(VehicleState state) => state.Phase == VehiclePhase.Waiting || state.Phase == VehiclePhase.Ready;
+
         // The place of a truck in the traffic of the game, on the route that it follows now.
         private static void PutInTraffic(Run run, int index, VehicleState state)
         {
@@ -574,7 +651,7 @@ namespace FireDepartment.Game
             TruckRole role = TruckRole.Hidden;
             if (Settings.Current.giveWay && state.Path != null)
             {
-                if (state.Phase == VehiclePhase.Waiting && run.Trip.SecondsToLeave(index) < ClearSeconds(run)) role = TruckRole.Emergency;
+                if (StillHome(state) && run.Trip.SecondsToLeave(index) < ClearSeconds(run)) role = TruckRole.Emergency;
                 else if (state.Phase == VehiclePhase.Driving) role = TruckRole.Emergency;
                 else if (state.Phase == VehiclePhase.OnSite) role = TruckRole.Standing;
                 else if (state.Phase == VehiclePhase.Returning) role = TruckRole.Normal;
@@ -582,6 +659,7 @@ namespace FireDepartment.Game
 
             Route route = role == TruckRole.Normal ? run.Home : run.There;
             double place = state.Distance - state.RouteStart;
+            if (state.Phase == VehiclePhase.Ready) place = Math.Max(0.0, place);
             float seconds = Time.deltaTime;
             if (seconds > 0f)
             {
@@ -600,7 +678,7 @@ namespace FireDepartment.Game
                 road.RowRear = run.Trip.StopOf(last) - run.OnRoad[last].Length / 2.0;
                 road.SecondsLeft = run.Arrival + Trip.Delay(index) - run.Trip.Elapsed;
             }
-            road.Leaving = state.Phase == VehiclePhase.Waiting;
+            road.Leaving = StillHome(state);
             road.Role = role;
             road.Route = route;
             road.Place = place;
@@ -694,6 +772,7 @@ namespace FireDepartment.Game
         private void Remove(Run run)
         {
             foreach (TruckObject truck in run.Trucks) truck?.Destroy();
+            foreach (StationFleet.Parked garage in run.Garages) fleet.Return(garage);
             foreach (RoadTruck truck in run.OnRoad) onRoad.Remove(truck);
             runs.Remove(run);
         }
@@ -707,6 +786,7 @@ namespace FireDepartment.Game
             }
             water.Clear();
             ClearGlow();
+            fleet.Clear();
             runs.Clear();
             offers.Clear();
             routes.Clear();

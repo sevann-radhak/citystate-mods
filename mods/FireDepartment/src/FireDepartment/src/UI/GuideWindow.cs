@@ -10,7 +10,7 @@ using Object = UnityEngine.Object;
 namespace FireDepartment.UI
 {
     /// <summary>
-    /// The welcome guide (three cards with a picture, 30 s at most) and the "What's new" card of the current version (15 s at most).
+    /// The welcome guide (four cards with a picture, 30 s at most) and the "What's new" card of the current version (15 s at most).
     /// Both are this window with other cards. A card opens by itself when it is due, and later from the options (the guide only).
     /// It closes when the player does something else in the game, and can then come back.
     /// </summary>
@@ -19,9 +19,9 @@ namespace FireDepartment.UI
         /// <summary>Which cards the window shows.</summary>
         internal enum Kind { Guide = 0, WhatsNew = 1 }
 
-        private static readonly string[] GuideTexts = { "fd_guide_1", "fd_guide_2", "fd_guide_3" };
-        private static readonly string[] GuidePictures = { "guide1.jpg", "guide2.jpg", "guide3.jpg" };
-        private static readonly string[] NewPictures = { "new130.jpg" }; // optional: the window works without it
+        private static readonly string[] GuideTexts = { "fd_guide_1", "fd_guide_2", "fd_guide_3", "fd_guide_4" };
+        private static readonly string[] GuidePictures = { "guide1.jpg", "guide2.jpg", "guide4.jpg", "guide3.jpg" };
+        private static readonly string[] NewPictures = { "new140.jpg" }; // optional: the window works without it
 
         private const float PictureWidth = 1120f;
         private const float PictureHeight = 630f;
@@ -132,7 +132,11 @@ namespace FireDepartment.UI
 
         private void Show()
         {
-            if (picture != null) picture.sprite = pictures[card];
+            if (picture != null)
+            {
+                picture.sprite = pictures[card];
+                picture.enabled = pictures[card] != null; // a file is missing
+            }
             text.text = Texts.Get(texts[card]);
             counter.text = card + 1 + "/" + texts.Length;
             next.text = Texts.Get(card == texts.Length - 1 ? "fd_guide_close" : "fd_guide_next");

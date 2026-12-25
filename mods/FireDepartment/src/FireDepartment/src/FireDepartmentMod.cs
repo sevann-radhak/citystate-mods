@@ -22,6 +22,7 @@ namespace FireDepartment
 
         public override void OnSceneReady()
         {
+            StationSaves.NotRestored = 0; // of an earlier city
             ModLog.Try("Stations", () => StationContent.SceneReady(Folder));
             ModLog.Try("Fires", FireRunner.Create);
             ModLog.Try("Screen parts", () => FireUi.Create(this));
@@ -32,6 +33,7 @@ namespace FireDepartment
         public override void OnCityReady(bool loadedFromSave)
         {
             ModLog.Try("Stations", StationContent.CityReady);
+            ModLog.Try("Stations of the save", StationSaves.CountIfNotPatched);
             FireRunner.Current?.CityReady();
         }
 

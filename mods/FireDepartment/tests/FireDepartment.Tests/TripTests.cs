@@ -269,6 +269,7 @@ namespace FireDepartment.Tests
             switch (phase)
             {
                 case VehiclePhase.Waiting: return 0;
+                case VehiclePhase.Ready: return 0;
                 case VehiclePhase.Driving: return 1;
                 case VehiclePhase.OnSite: return 2;
                 case VehiclePhase.Returning: return 3;

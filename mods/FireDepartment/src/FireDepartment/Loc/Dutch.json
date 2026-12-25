@@ -209,32 +209,48 @@
       "text": "Sirene"
     },
     {
+      "key": "fd_opt_station",
+      "text": "Eigen gebouw voor nieuwe kazernes"
+    },
+    {
+      "key": "fd_opt_parked",
+      "text": "Wagens bij de kazerne"
+    },
+    {
       "key": "fd_new_title",
       "text": "Wat is er nieuw in Fire Department"
     },
     {
-      "key": "fd_new_132",
-      "text": "Nieuw: brandoefeningen! Open de kaart Brandveiligheid en start een oefening: je wagens rijden, spuiten water, en er wordt niets beschadigd. Vuur en de lichten van de wagens schijnen nu de hele nacht."
+      "key": "fd_new_140",
+      "text": "Nieuw: je eigen brandweerkazerne van rode baksteen! Vrije wagens wachten in de open garages en rukken uit bij brand. Bouw een nieuwe kazerne om haar te zien."
     },
     {
-      "key": "fd_new_132_130",
-      "text": "Nieuw: brandoefeningen! Start er één op de kaart Brandveiligheid: er wordt niets beschadigd. Wagens spuiten water. Een brandweer die te laat komt, redt het gebouw, maar het blijft maandenlang beschadigd. Vuur en de lichten van de wagens schijnen nu de hele nacht."
+      "key": "fd_new_140_130",
+      "text": "Nieuw: een kazerne van rode baksteen met wagens in de garages. Bouw een nieuwe om haar te zien. Ook: brandoefeningen op de kaart Brandveiligheid, en branden lichten de hele nacht op."
     },
     {
-      "key": "fd_new_132_older",
-      "text": "Nieuw: brandoefeningen! Start er één op de kaart Brandveiligheid: er wordt niets beschadigd. Auto's maken plaats, grote branden kunnen zich verspreiden. Moeilijkheid Dynamisch past zich aan je stad aan. Vuur en de lichten van de wagens schijnen nu de hele nacht."
+      "key": "fd_new_140_120",
+      "text": "Nieuw: een kazerne van rode baksteen met wagens in de garages. Bouw een nieuwe om haar te zien. Ook: brandoefeningen en water uit je wagens."
     },
     {
-      "key": "fd_new_132_first",
-      "text": "Nieuw: brandoefeningen! Start er één op de kaart Brandveiligheid: er wordt niets beschadigd. Brandweerwagens rijden naar de brand, auto's maken plaats en ze spuiten water. Grote branden kunnen zich verspreiden. Moeilijkheid Dynamisch past zich aan je stad aan."
+      "key": "fd_new_140_older",
+      "text": "Nieuw: een kazerne van rode baksteen met wagens in de garages. Bouw een nieuwe om haar te zien. Ook: brandoefeningen, auto's die ruimte maken en water uit je wagens."
+    },
+    {
+      "key": "fd_new_140_first",
+      "text": "Nieuw: brandweerwagens! Ze wachten in de garages van je nieuwe kazerne van rode baksteen, rijden door het verkeer en spuiten water. Probeer een brandoefening op de kaart Brandveiligheid."
     },
     {
       "key": "fd_guide_2",
-      "text": "Bouw een Brandweerkazerne: menu Openbare voorzieningen, naast het Politiebureau. De eerste branden komen na 6 maanden, of kort nadat je eerste kazerne opent. Geen tijd te wachten? Start een brandoefening op de kaart Brandveiligheid."
+      "text": "Bouw een Brandweerkazerne: menu Openbare voorzieningen, naast het Politiebureau. De eerste branden komen na 12 maanden, of 3 maanden nadat je eerste kazerne opent."
     },
     {
       "key": "fd_guide_3",
-      "text": "De vlam in het kaartenmenu (linksonder) opent de brandveiligheidskaart. Groen: veilig. Geel: onzeker. Rood: verloren. Je kunt branden aanpassen of uitzetten in de opties van deze mod."
+      "text": "Een wagen in een open garage is vrij. Een lege garage: die wagen is uitgerukt."
+    },
+    {
+      "key": "fd_guide_4",
+      "text": "De vlam in het kaartenmenu (linksonder) opent de brandveiligheidskaart: groen is veilig, rood is verloren. Start daar een brandoefening. Branden pas je aan in de mod-opties."
     },
     {
       "key": "fd_guide_next",
@@ -327,6 +343,18 @@
     {
       "key": "fd_other_line",
       "text": "De brandweerkazernes komen uit een andere bron: deze mod beschermt ze niet in je spel."
+    },
+    {
+      "key": "fd_lost_title",
+      "text": "Brandweerkazernes niet hersteld"
+    },
+    {
+      "key": "fd_lost_text_one",
+      "text": "1 brandweerkazerne blijft in deze stad een politiebureau. Fire Department kon niet starten. Start het spel opnieuw. Gebeurt het weer, open dan de console (F7), druk op Copy en plaats de tekst op Steam."
+    },
+    {
+      "key": "fd_lost_text",
+      "text": "{0} brandweerkazernes blijven in deze stad politiebureaus. Fire Department kon niet starten. Start het spel opnieuw. Gebeurt het weer, open dan de console (F7), druk op Copy en plaats de tekst op Steam."
     },
     {
       "key": "fd_vote_title",

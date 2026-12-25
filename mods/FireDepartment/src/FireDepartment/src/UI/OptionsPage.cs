@@ -47,6 +47,16 @@ namespace FireDepartment.UI
                 settings.siren = on;
                 Settings.Save();
             });
+            ui.AddToggle(Texts.Get("fd_opt_station"), settings.brickStation, on =>
+            {
+                settings.brickStation = on;
+                Settings.Save();
+            });
+            ui.AddToggle(Texts.Get("fd_opt_parked"), settings.parkedTrucks, on =>
+            {
+                settings.parkedTrucks = on;
+                Settings.Save();
+            });
             ui.AddDropdown(Texts.Get("fd_opt_messages"),
                 new[] { Texts.Get("fd_opt_messages_all"), Texts.Get("fd_opt_messages_losses"), Texts.Get("fd_opt_messages_none") },
                 (int)settings.messages,

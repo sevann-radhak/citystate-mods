@@ -3,8 +3,11 @@ using System.Collections.Generic;
 
 namespace FireDepartment.Core
 {
-    /// <summary>Where a vehicle of a trip is now.</summary>
-    public enum VehiclePhase { Waiting, Driving, OnSite, Returning, Gone }
+    /// <summary>
+    /// Where a vehicle of a trip is now. Ready: the vehicle stands in its garage and the crew gets ready.
+    /// A vehicle without a garage waits.
+    /// </summary>
+    public enum VehiclePhase { Waiting, Ready, Driving, OnSite, Returning, Gone }
 
     /// <summary>One vehicle of a trip: phase, the path it is on, and the metres on that path.</summary>
     public readonly struct VehicleState
@@ -54,6 +57,10 @@ namespace FireDepartment.Core
         private const double StartAndStop = 4.0;
         private const double GetReady = 4.0;
 
+        // Way out of a garage: straight metres first, so that the rear leaves the door; and no curve tighter than this radius (metres).
+        private const double LeadOut = 4.0;
+        private const double LeastRadius = 5.5;
+
         // Shortest drive to the fire.
         private const double MinArrivalSeconds = 1.0;
 
@@ -85,6 +92,14 @@ namespace FireDepartment.Core
             public double RoadStart;                // road mode: metres on the way there where the vehicle is at the start
             public double RoadStop;                 // road mode: metres on the way there where the vehicle stops
             public double RoadRow;                  // road mode: metres to the stop of the vehicle before
+            public bool HasPlace;                   // SetGarage was called: the vehicle has a place in a garage
+            public RoadPoint GaragePlace;           // middle of the parked vehicle
+            public RoadPoint GarageDirection;       // out of the garage
+            public bool Garaged;                    // the way out of the garage is used
+            public RoadPath Way;                    // the way there of this vehicle: the garage way, or the shared way
+            public DriveTimes Times;                // times on Way
+            public double Shift;                    // metres on Way where the route begins; it can be negative
+            public double Start;                    // place on the route where a garaged vehicle starts: minus Shift
 
             public void Show(VehiclePhase phase, RoadPath path, double distance)
             {
@@ -207,7 +222,14 @@ namespace FireDepartment.Core
         public VehicleState Vehicle(int index)
         {
             Slot slot = slots[index];
-            return new VehicleState(slot.Type, slot.Phase, slot.Path, slot.Distance, slot.Phase == VehiclePhase.Returning ? slot.HomeStart : 0.0);
+            return new VehicleState(slot.Type, slot.Phase, slot.Path, slot.Distance, RouteStartOf(slot));
+        }
+
+        // Metres on the way where the route begins: on the way home, the start of the way home; on the way there, the shift of the garage way.
+        private static double RouteStartOf(Slot slot)
+        {
+            if (slot.Phase == VehiclePhase.Returning) return slot.HomeStart;
+            return slot.Garaged && slot.Phase != VehiclePhase.Gone ? slot.Shift : 0.0;
         }
 
         /// <summary>
@@ -228,6 +250,26 @@ namespace FireDepartment.Core
             if (!burning && double.IsNaN(fireEnd)) fireEnd = clock;
             Update(step);
         }
+
+        /// <summary>
+        /// Puts vehicle <paramref name="index"/> in a garage before the way there is set: <paramref name="place"/> is the middle of the parked
+        /// vehicle, <paramref name="direction"/> the way out of the garage. The vehicle is <see cref="VehiclePhase.Ready"/> from now on.
+        /// </summary>
+        public void SetGarage(int index, RoadPoint place, RoadPoint direction)
+        {
+            if (onRoad) throw new InvalidOperationException("Garages are not used in road mode.");
+            if (thereSet || there != null) throw new InvalidOperationException("Call SetGarage before SetWayThere.");
+            if (!(direction.Norm > 0)) throw new ArgumentException("The direction must not be zero.", nameof(direction));
+
+            Slot slot = slots[index];
+            slot.HasPlace = true;
+            slot.GaragePlace = place;
+            slot.GarageDirection = direction;
+            Update(0.0);
+        }
+
+        /// <summary>True when vehicle <paramref name="index"/> drives out of its garage: its own way, see <see cref="SetWayThere"/>.</summary>
+        public bool HasGarageWay(int index) => slots[index].Garaged;
 
         /// <summary>
         /// Route to the fire. Null: no route, all vehicles are gone. <paramref name="stops"/>: the places of <see cref="TruckRow"/>; null: a plain row.
@@ -259,10 +301,6 @@ namespace FireDepartment.Core
                 return;
             }
             there = path;
-            double drive = Math.Min(Math.Max(arrival - GetReady, 0.8 * arrival), (path.Length - rowStart) / LeastMeanSpeed + StartAndStop);
-            ready = arrival - drive;
-            thereTimes = DriveTimes.Exact(rowStart > 0.0 ? Until(path, path.Length - rowStart) : path, drive);
-            thereSet = true;
 
             // The row: vehicle 0 stops at the end, each next one a gap behind. Vehicles without a place are left out.
             double stop = path.Length - rowStart;
@@ -272,6 +310,60 @@ namespace FireDepartment.Core
                 if (k > 0) stop -= slots[k].Gap + slots[k].Extra;
                 if (stop < 0) fits = false;
                 if (!fits) slots[k].Removed = true;
+            }
+
+            // A vehicle with a place in a garage gets its own way out, when that way is clear.
+            for (int k = 0; k < slots.Length; k++)
+            {
+                Slot slot = slots[k];
+                slot.Garaged = false;
+                slot.Way = path;
+                slot.Shift = 0.0;
+                slot.Start = 0.0;
+                if (slot.Removed || !slot.HasPlace) continue;
+
+                RoadPath way = RoadPath.Join(slot.GaragePlace, slot.GarageDirection, LeadOut, path, out double reach, out double curve);
+
+                // The end of the curve must be before the stop of the vehicle less its length, and the curve must not be too tight.
+                if (reach > StopOf(k) - slot.Type.Length) continue;
+                if (SmallestRadius(way, curve) < LeastRadius) continue;
+
+                slot.Way = way;
+                slot.Shift = curve - reach;
+                slot.Garaged = true;
+            }
+
+            // The drive is the same for all vehicles; the longest way out of a garage makes it longer.
+            double longest = 0.0;
+            foreach (Slot slot in slots)
+            {
+                if (slot.Garaged) longest = Math.Max(longest, slot.Shift);
+            }
+            double drive = Math.Min(Math.Max(arrival - GetReady, 0.8 * arrival), (path.Length - rowStart + longest) / LeastMeanSpeed + StartAndStop);
+            ready = arrival - drive;
+            thereTimes = DriveTimes.Exact(rowStart > 0.0 ? Until(path, path.Length - rowStart) : path, drive);
+            thereSet = true;
+
+            foreach (Slot slot in slots)
+            {
+                if (!slot.Garaged)
+                {
+                    slot.Times = thereTimes;
+                    continue;
+                }
+
+                // A way that would have to start on the road is not used: the vehicle drives on the shared way.
+                slot.Times = DriveTimes.Exact(Until(slot.Way, path.Length - rowStart + slot.Shift), drive);
+                if (slot.Times.StartDistance > 0.0)
+                {
+                    slot.Garaged = false;
+                    slot.Way = path;
+                    slot.Shift = 0.0;
+                    slot.Times = thereTimes;
+                    continue;
+                }
+                slot.Start = -slot.Shift;
+                slot.PlaceThere = slot.Start;
             }
             Update(0.0);
         }
@@ -306,6 +398,10 @@ namespace FireDepartment.Core
             if (places == null) throw new ArgumentNullException(nameof(places));
             if (places.Count != slots.Length) throw new ArgumentException("One place for each vehicle.", nameof(places));
             if (thereSet || there != null) throw new InvalidOperationException("Call StartOnRoad before SetWayThere.");
+            foreach (Slot slot in slots)
+            {
+                if (slot.HasPlace) throw new InvalidOperationException("Call StartOnRoad before SetGarage.");
+            }
 
             double before = double.PositiveInfinity;
             for (int k = 0; k < slots.Length; k++)
@@ -330,6 +426,7 @@ namespace FireDepartment.Core
         private void SetWayThereOnRoad(RoadPath path)
         {
             there = path;
+            foreach (Slot slot in slots) slot.Way = path;
             thereSet = true;
             if (slots.Length == 0) return;
 
@@ -419,6 +516,20 @@ namespace FireDepartment.Core
             return new RoadPath(points);
         }
 
+        // Metres on the way of a vehicle for a place on the route: a garaged vehicle adds the shift of its way.
+        private static double DistanceOnWay(Slot slot, double place) => slot.Garaged ? place + slot.Shift : place;
+
+        // Smallest radius in metres of a way, at the points before a distance on it.
+        private static double SmallestRadius(RoadPath way, double distance)
+        {
+            double smallest = double.PositiveInfinity;
+            for (int i = 0; i < way.Count && way.DistanceOf(i) < distance; i++)
+            {
+                smallest = Math.Min(smallest, way.Radius(i));
+            }
+            return smallest;
+        }
+
         private static double Clean(double seconds)
         {
             return double.IsNaN(seconds) || double.IsInfinity(seconds) || seconds < 0.0 ? 0.0 : seconds;
@@ -441,13 +552,13 @@ namespace FireDepartment.Core
                 }
                 if (!thereSet)
                 {
-                    slot.Show(VehiclePhase.Waiting, null, 0.0);
+                    slot.Show(slot.HasPlace ? VehiclePhase.Ready : VehiclePhase.Waiting, null, 0.0);
                     continue;
                 }
 
                 if (onRoad) ShowOnRoad(slot);
                 else if (double.IsNaN(slot.ArrivedAt)) PlaceOnWayThere(k, slot, prev);
-                else slot.Show(VehiclePhase.OnSite, there, slot.PlaceThere);
+                else slot.Show(VehiclePhase.OnSite, slot.Way, DistanceOnWay(slot, slot.PlaceThere));
 
                 if (!double.IsNaN(slot.ArrivedAt) && double.IsNaN(slot.LeaveAt)) PlanLeave(slot, prev);
 
@@ -465,29 +576,40 @@ namespace FireDepartment.Core
             double own = clock - ready - Delay(k);
             if (own < 0.0)
             {
-                slot.Show(VehiclePhase.Waiting, there, 0.0);
+                slot.Show(slot.Garaged ? VehiclePhase.Ready : VehiclePhase.Waiting, slot.Way, 0.0);
                 return;
             }
 
             // Keep the gap to the vehicle before, also when that one has left or is gone.
             double limit = prev == null ? double.PositiveInfinity : prev.PlaceThere - slot.Gap - slot.Extra;
-            double place = Math.Min(thereTimes.PlaceAt(own), limit);
-            if (place < 0.0)
+            double place = Math.Min(slot.Times.PlaceAt(own) - slot.Shift, limit);
+            if (slot.Garaged)
+            {
+                // Out of the garage: never before the start of its way, and never back.
+                place = Math.Max(place, Math.Max(slot.Start, slot.PlaceThere));
+                slot.PlaceThere = place;
+                if (place <= slot.Start)
+                {
+                    slot.Show(VehiclePhase.Ready, slot.Way, 0.0);
+                    return;
+                }
+            }
+            else if (place < 0.0)
             {
                 slot.PlaceThere = 0.0;
-                slot.Show(VehiclePhase.Waiting, there, 0.0);
+                slot.Show(VehiclePhase.Waiting, slot.Way, 0.0);
                 return;
             }
 
             slot.PlaceThere = place;
-            if (own >= thereTimes.Total)
+            if (own >= slot.Times.Total)
             {
                 slot.ArrivedAt = clock;
-                slot.Show(VehiclePhase.OnSite, there, place);
+                slot.Show(VehiclePhase.OnSite, slot.Way, DistanceOnWay(slot, place));
             }
             else
             {
-                slot.Show(VehiclePhase.Driving, there, place);
+                slot.Show(VehiclePhase.Driving, slot.Way, DistanceOnWay(slot, place));
             }
         }
 
@@ -531,7 +653,7 @@ namespace FireDepartment.Core
             double drive = clock - slot.LeaveAt;
             if (drive < 0.0)
             {
-                slot.Show(VehiclePhase.OnSite, there, slot.PlaceThere);
+                slot.Show(VehiclePhase.OnSite, slot.Way, DistanceOnWay(slot, slot.PlaceThere));
                 return;
             }
 

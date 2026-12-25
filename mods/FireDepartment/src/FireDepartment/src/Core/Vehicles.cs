@@ -51,9 +51,9 @@ namespace FireDepartment.Core
     /// <summary>The only list of vehicles. No other file names a vehicle.</summary>
     public static class Vehicles
     {
-        private static readonly VehicleType Engine = new VehicleType("engine", 8.0, true, call => call.Engines);
+        internal static readonly VehicleType Engine = new VehicleType("engine", 8.0, true, call => call.Engines);
 
-        private static readonly VehicleType Ladder = new VehicleType("ladder", 8.3, true,
+        internal static readonly VehicleType Ladder = new VehicleType("ladder", 8.3, true,
             call => call.Ladders);
 
         /// <summary>All vehicle types, in the order of the list.</summary>

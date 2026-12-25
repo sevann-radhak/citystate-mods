@@ -19,6 +19,8 @@ namespace FireDepartment.Game
         public bool giveWay = true;
         public bool spread = true;
         public bool landValue = true;
+        public bool brickStation = true; // new stations get our own building
+        public bool parkedTrucks = true; // free trucks stand in the garages of that building
 
         // The version of the last "What's new" card the player has seen. Empty: the version 1.0.0.
         public string seenVersion = "";

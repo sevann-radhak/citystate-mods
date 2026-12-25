@@ -209,32 +209,48 @@
       "text": "Siren"
     },
     {
+      "key": "fd_opt_station",
+      "text": "Own station building for new stations"
+    },
+    {
+      "key": "fd_opt_parked",
+      "text": "Trucks at the station"
+    },
+    {
       "key": "fd_new_title",
       "text": "What's new in Fire Department"
     },
     {
-      "key": "fd_new_132",
-      "text": "New: fire drills! Open the Fire safety map and start a drill: your trucks drive, spray water, and nothing is damaged. Fires and truck lights now shine all night."
+      "key": "fd_new_140",
+      "text": "New: your own red brick fire station! Free trucks wait in the open garages and drive out when a fire starts. Build a new station to see it."
     },
     {
-      "key": "fd_new_132_130",
-      "text": "New: fire drills! Start one in the Fire safety map: nothing is damaged. Trucks spray water. A crew that comes late saves the building, but it stays damaged for months. Fires and truck lights now shine all night."
+      "key": "fd_new_140_130",
+      "text": "New: a red brick fire station with trucks in its garages. Build a new one to see it. Also: fire drills in the Fire safety map, and fires shine all night."
     },
     {
-      "key": "fd_new_132_older",
-      "text": "New: fire drills! Start one in the Fire safety map: nothing is damaged. Cars make way, large fires can spread. Difficulty Dynamic adapts to your city. Fires and truck lights now shine all night."
+      "key": "fd_new_140_120",
+      "text": "New: a red brick fire station with trucks in its garages. Build a new one to see it. Also: fire drills and water from your trucks."
     },
     {
-      "key": "fd_new_132_first",
-      "text": "New: fire drills! Start one in the Fire safety map: nothing is damaged. Fire trucks drive to the fire, cars make way, and they spray water. Large fires can spread. Difficulty Dynamic adapts to your city."
+      "key": "fd_new_140_older",
+      "text": "New: a red brick fire station with trucks in its garages. Build a new one to see it. Also: fire drills, cars that make way and water from your trucks."
+    },
+    {
+      "key": "fd_new_140_first",
+      "text": "New: fire trucks! They wait in the garages of your new red brick station, drive through traffic and spray water. Try a fire drill in the Fire safety map."
     },
     {
       "key": "fd_guide_2",
-      "text": "Build a Fire Station: Services menu, next to the Police Station. The first fires come after 6 months, or soon after your first station opens. No time to wait? Start a fire drill in the Fire safety map."
+      "text": "Build a Fire Station: Services menu, next to the Police Station. The first fires come after 12 months, or 3 months after your first station opens."
     },
     {
       "key": "fd_guide_3",
-      "text": "The flame in the maps menu (bottom left) opens the Fire safety map. Green: safe. Yellow: uncertain. Red: lost. You can change or turn off fires in the options of this mod."
+      "text": "A truck in an open garage is free. An empty garage means that this truck is out."
+    },
+    {
+      "key": "fd_guide_4",
+      "text": "The flame in the maps menu (bottom left) opens the Fire safety map: green is safe, red is lost. Start a fire drill there. Fires can be changed in the mod options."
     },
     {
       "key": "fd_guide_next",
@@ -327,6 +343,18 @@
     {
       "key": "fd_other_line",
       "text": "The fire stations come from another source: this mod does not protect them in your save."
+    },
+    {
+      "key": "fd_lost_title",
+      "text": "Fire stations not restored"
+    },
+    {
+      "key": "fd_lost_text_one",
+      "text": "1 fire station still shows as a police station in this city. Fire Department could not start. Restart the game. If it happens again, open the console (F7), press Copy and post the text on Steam."
+    },
+    {
+      "key": "fd_lost_text",
+      "text": "{0} fire stations still show as police stations in this city. Fire Department could not start. Restart the game. If it happens again, open the console (F7), press Copy and post the text on Steam."
     },
     {
       "key": "fd_vote_title",

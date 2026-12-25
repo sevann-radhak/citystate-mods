@@ -73,6 +73,19 @@ namespace FireDepartment.Game
             return Fleet.Engines(quality) + Fleet.Ladders(quality);
         }
 
+        /// <summary>Quality of a station in percent, as the choice of the crews reads it.</summary>
+        internal static float QualityOf(LotUnit station) => Quality(station);
+
+        /// <summary>Units of a station that stand at home: not busy, and not among the <paramref name="outside"/> trucks that are still on their way.
+        /// The <paramref name="waiting"/> units of crews that have not left yet are busy, but still at home.</summary>
+        internal static int FreeUnits(int station, bool ladder, float quality, int outside, int waiting)
+        {
+            FireState state = FireRunner.Current?.State;
+            if (state == null) return 0;
+            int total = ladder ? Fleet.Ladders(quality) : Fleet.Engines(quality);
+            return Math.Min(state.Fleet.Free(station, ladder, quality, state.Clock) + waiting, total - outside);
+        }
+
         /// <summary>What happens in a fire in this building now, and the lot of its station (-1: none).</summary>
         internal static FireForecast Forecast(LotUnit lot, out int stationLot, double limitFactor = 1.0)
         {

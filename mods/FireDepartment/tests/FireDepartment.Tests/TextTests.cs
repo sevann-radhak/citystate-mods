@@ -11,7 +11,7 @@ namespace FireDepartment.Tests
 {
     public class TextTests
     {
-        private const int GuideCards = 3;
+        private const int GuideCards = 4;
 
         private static readonly string ModFolder = FindModFolder();
         private static readonly Dictionary<string, Dictionary<string, string>> Languages = LoadLanguages();
@@ -55,7 +55,7 @@ namespace FireDepartment.Tests
         [MemberData(nameof(AllLanguages))]
         public void What_s_new_takes_15_seconds_at_most(string language)
         {
-            foreach (string key in new[] { "fd_new_132", "fd_new_132_130", "fd_new_132_older", "fd_new_132_first" })
+            foreach (string key in new[] { "fd_new_140", "fd_new_140_130", "fd_new_140_older", "fd_new_140_120", "fd_new_140_first" })
             {
                 double seconds = GuideRules.Seconds(new[] { Languages[language][key] });
                 Assert.True(seconds <= GuideRules.MaxNewsSeconds, $"{language} {key}: {seconds:0.0} s");
@@ -88,7 +88,8 @@ namespace FireDepartment.Tests
         [InlineData(0, 0, true)]
         [InlineData(1, 1, true)]
         [InlineData(1, 2, false)] // it came back two times
-        [InlineData(2, 0, false)] // the last card
+        [InlineData(2, 0, true)]
+        [InlineData(3, 0, false)] // the last card
         public void A_guide_that_the_player_did_not_read_comes_back_two_times_at_most(int card, int returns, bool comesBack)
         {
             Assert.Equal(comesBack, GuideRules.ComesBack(card, GuideCards, returns));

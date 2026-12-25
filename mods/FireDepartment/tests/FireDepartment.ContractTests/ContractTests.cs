@@ -125,6 +125,111 @@ namespace FireDepartment.ContractTests
             });
         }
 
+        // ---------- Own station building ----------
+
+        [Fact]
+        public void OwnBuilding_PickStylesExists()
+        {
+            WithGame("Own station building: the style of a new station", c =>
+            {
+                c.Method("LotBuilding", "PickStyles", isStatic: false, isPublic: true, returnType: Void, "LotUnit", "UnityEngine.Vector2Int");
+                c.Field("LotData", "set", "System.Byte[]", isStatic: false, isPublic: true);
+                c.Method("SGModBuilding", "GetID", isStatic: true, isPublic: true, returnType: Str, "BuildingSets", Int);
+            });
+        }
+
+        [Fact]
+        public void OwnBuilding_GetSubSetExists()
+        {
+            WithGame("Own station building: the garages", c =>
+            {
+                c.Method("LotBuilding", "GetSubSet", isStatic: false, isPublic: true, returnType: Byte, "LotUnit", Int, "BlockData");
+                c.Field("LotTile", "shape", "System.Byte[]", isStatic: false, isPublic: true);
+                c.Field("LotTile", "rotation", "System.Byte[]", isStatic: false, isPublic: true);
+                c.Field("LotTile", "buildingEntrance", Bool, isStatic: false, isPublic: true);
+                c.Method("LotUnit", "RequireUndergroundParking", isStatic: false, isPublic: true, returnType: Bool);
+                foreach ((string name, int value) in new[] { ("U", 0), ("L", 1), ("H", 2), ("I", 3), ("O", 4) }) c.EnumValue("Shape", name, value);
+                foreach ((string name, int value) in new[] { ("Building", 0), ("ParkingSlot", 1), ("ParkingAccess", 2), ("WalkingAccess", 3), ("Prop", 4), ("Tree", 5), ("Free", 6) })
+                {
+                    c.EnumValue("TileType", name, value);
+                }
+            });
+        }
+
+        [Fact]
+        public void OwnBuilding_BuildParkingFenceExists()
+        {
+            WithGame("Own station building: the open way before the garages", c =>
+            {
+                c.Method("LotBuilding", "BuildParkingFence", isStatic: false, isPublic: true, returnType: Void, "LotUnit");
+                c.Field("LotUnit", "propAtlas", "System.Collections.Generic.List<UnityEngine.GameObject>", isStatic: false, isPublic: true);
+                c.Method("Assets", "GetParkingFence", isStatic: false, isPublic: true, returnType: "Set", "EstateType", "UnityEngine.Vector2Int");
+            });
+        }
+
+        [Fact]
+        public void OwnBuilding_RowsOfASetAreTheSame()
+        {
+            WithGame("Own station building: the rows of a set", c =>
+            {
+                c.Constant("Set", "SubSetCount", 8);
+                c.Field("Set", "material", "UnityEngine.Material", isStatic: false, isPublic: true);
+                c.Method("Set", "SetSubSetArray", isStatic: false, isPublic: true, returnType: Void, Int, "UnityEngine.GameObject[]");
+                c.Method("SGModBuildingCategory", "NeutralMask", isStatic: true, isPublic: true, returnType: "UnityEngine.Texture2D");
+                c.Field("Assets", "lod1Atlas", "UnityEngine.Material", isStatic: false, isPublic: true);
+            });
+        }
+
+        // ---------- Own station building: the way before the garages (1.4) ----------
+
+        [Fact]
+        public void OwnBuilding_CarParkPlanAndTheTilesOfTheLotExist()
+        {
+            WithGame("Own station building: the way before the garages in the car park", c =>
+            {
+                c.Method("LotParking", "ReadParkingTiles", isStatic: false, isPublic: true, returnType: Void, "LotUnit", "Unity.Collections.NativeArray<System.Byte>", Int);
+                c.Method("LotParking", "DesignSurfaceParking", isStatic: false, isPublic: true, returnType: Void, "LotUnit");
+                c.Method("LotParking", "UpdateBitwise", isStatic: false, isPublic: false, returnType: Void, "LotUnit");
+                c.Field("LotUnit", "data", "LotData", isStatic: false, isPublic: true);
+                c.Field("LotData", "grid", "LotTile[]", isStatic: false, isPublic: true);
+                c.Field("LotData", "xSize", Int, isStatic: false, isPublic: true);
+                c.Field("LotData", "zSize", Int, isStatic: false, isPublic: true);
+                c.Field("LotData", "entranceX", "System.ValueTuple<System.Byte, System.Byte>", isStatic: false, isPublic: true);
+                c.Field("LotData", "moveX", Vector3, isStatic: false, isPublic: true);
+                c.Field("LotData", "moveZ", Vector3, isStatic: false, isPublic: true);
+                c.Field("LotTile", "exists", Bool, isStatic: false, isPublic: true);
+                c.Field("LotTile", "userSet", Bool, isStatic: false, isPublic: true);
+                c.Field("LotTile", "type", Byte, isStatic: false, isPublic: true);
+                c.Field("LotTile", "position", Vector3, isStatic: false, isPublic: true);
+                c.Method("LotUnit", "CanPave", isStatic: false, isPublic: true, returnType: Bool, "LotTile", Bool);
+                c.Method("LotUnit", "SetTileType", isStatic: false, isPublic: true, returnType: Void, "LotTile", "TileType", Bool, Bool, Byte);
+                c.Method("LotUnit", "RequireUndergroundParking", isStatic: false, isPublic: true, returnType: Bool);
+            });
+        }
+
+        [Fact]
+        public void OwnBuilding_PropRegisterAndTheRoadBesideTheLotExist()
+        {
+            WithGame("Own station building: no prop where a garage needs the way", c =>
+            {
+                c.Method("VPIGPropManager", "Register", isStatic: true, isPublic: true, returnType: Void, "System.Object", "UnityEngine.GameObject", "UnityEngine.Matrix4x4", Int);
+                c.Field("LotData", "accessAllRoadsIndex", Int, isStatic: false, isPublic: true);
+                c.Field("LotManager", "_", "LotManager", isStatic: true, isPublic: true);
+                c.Field("LotManager", "cellSize", Single, isStatic: false, isPublic: true);
+                c.Field("RoadManager", "_", "RoadManager", isStatic: true, isPublic: true);
+                c.Method("RoadManager", "GetRoad", isStatic: false, isPublic: true, returnType: "SplineComputer", Int);
+                c.Field("SplineComputer", "roadData", "RoadData", isStatic: false, isPublic: true);
+                c.Method("SplineComputer", "Project", isStatic: false, isPublic: true, returnType: "Dreamteck.Splines.SplineSample", Vector3, "System.Double", "System.Double");
+                c.Field("Dreamteck.Splines.SplineSample", "position", Vector3, isStatic: false, isPublic: true);
+
+                c.Field("SplineComputer", "allRoadsIndex", Int, isStatic: false, isPublic: true);
+                c.Method("SplineComputer", "UpdateStreetLights", isStatic: false, isPublic: true, returnType: Void);
+                c.Method("SplineComputer", "RecordTreePositions", isStatic: false, isPublic: true, returnType: Void);
+                c.Field("LotUnit", "draft", "LotUnit", isStatic: false, isPublic: true);
+                c.Field("LotUnit", "original", "LotUnit", isStatic: false, isPublic: true);
+            });
+        }
+
         // ---------- Menu ----------
 
         [Fact]
@@ -522,6 +627,9 @@ namespace FireDepartment.ContractTests
         [InlineData("VPIGBuildingRecordBuilder", "ResolveColor")]
         [InlineData("VPIGBuildingRecordBuilder", "ResolveWeathering")]
         [InlineData("Economy", "DevelopLot")]
+        [InlineData("LotParking", "ReadParkingTiles")]
+        [InlineData("LotParking", "DesignSurfaceParking")]
+        [InlineData("VPIGPropManager", "Register")]
         public void PatchedMethod_HasExactlyOneOverloadWithThatName(string typeName, string methodName)
         {
             WithGame("Patches P1 to P9: the patched method is found by name", c =>

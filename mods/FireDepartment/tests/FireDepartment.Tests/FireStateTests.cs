@@ -23,7 +23,7 @@ namespace FireDepartment.Tests
             var state = new FireState();
             state.Buildings = 1234;
             state.Schedule.Begin(3);
-            state.Schedule.StationOpened(4); // grace ends at month 5
+            state.Schedule.StationOpened(4); // grace ends at month 7
             state.History.Count(5, FireOutcome.Saved);
             state.History.Count(5, FireOutcome.Lost);
             state.History.AddEvent(new FireEvent(5, FireOutcome.Lost, NoCover.NoRoad, 1.5f, -2.25f, BuildingKind.Factory));
@@ -67,7 +67,7 @@ namespace FireDepartment.Tests
 
             Assert.Equal(1234, back.Buildings);
             Assert.Equal(3, back.Schedule.StartMonth);
-            Assert.Equal(5, back.Schedule.GraceEndMonth);
+            Assert.Equal(7, back.Schedule.GraceEndMonth);
             Assert.False(back.Schedule.FirstFireDone);
             Assert.True(back.Schedule.StationSeen);
 

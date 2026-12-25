@@ -209,32 +209,48 @@
       "text": "Syrena"
     },
     {
+      "key": "fd_opt_station",
+      "text": "Własny budynek dla nowych remiz"
+    },
+    {
+      "key": "fd_opt_parked",
+      "text": "Wozy przy remizie"
+    },
+    {
       "key": "fd_new_title",
       "text": "Co nowego w Fire Department"
     },
     {
-      "key": "fd_new_132",
-      "text": "Nowość: ćwiczenia pożarowe! Otwórz mapę Bezpieczeństwo pożarowe i rozpocznij ćwiczenie: wozy jadą, leją wodę i nic nie ulega zniszczeniu. Ogień i światła wozów świecą teraz całą noc."
+      "key": "fd_new_140",
+      "text": "Nowość: własna remiza z czerwonej cegły! Wolne wozy czekają w otwartych garażach i wyjeżdżają do pożaru. Zbuduj nową remizę, aby ją zobaczyć."
     },
     {
-      "key": "fd_new_132_130",
-      "text": "Nowość: ćwiczenia pożarowe! Uruchom je na mapie Bezpieczeństwo pożarowe: nic nie ulega zniszczeniu. Wozy leją wodę. Strażacy, którzy przyjadą za późno, uratują budynek, ale będzie uszkodzony przez miesiące. Ogień i światła wozów świecą teraz całą noc."
+      "key": "fd_new_140_130",
+      "text": "Nowość: remiza z czerwonej cegły z wozami w garażach. Zbuduj nową, aby ją zobaczyć. Także: ćwiczenia na mapie Bezpieczeństwo pożarowe, a pożary świecą całą noc."
     },
     {
-      "key": "fd_new_132_older",
-      "text": "Nowość: ćwiczenia pożarowe! Uruchom je na mapie Bezpieczeństwo pożarowe: nic nie ulega zniszczeniu. Samochody ustępują miejsca, duże pożary mogą się rozprzestrzeniać. Trudność Dynamiczna dostosowuje się do miasta. Ogień i światła wozów świecą teraz całą noc."
+      "key": "fd_new_140_120",
+      "text": "Nowość: remiza z czerwonej cegły z wozami w garażach. Zbuduj nową, aby ją zobaczyć. Także: ćwiczenia pożarowe i woda z twoich wozów."
     },
     {
-      "key": "fd_new_132_first",
-      "text": "Nowość: ćwiczenia pożarowe! Uruchom je na mapie Bezpieczeństwo pożarowe: nic nie ulega zniszczeniu. Wozy jadą do pożaru, samochody ustępują miejsca i leją wodę. Duże pożary mogą się rozprzestrzeniać. Trudność Dynamiczna dostosowuje się do miasta."
+      "key": "fd_new_140_older",
+      "text": "Nowość: remiza z czerwonej cegły z wozami w garażach. Zbuduj nową, aby ją zobaczyć. Także: ćwiczenia pożarowe, auta ustępujące drogi i woda z twoich wozów."
+    },
+    {
+      "key": "fd_new_140_first",
+      "text": "Nowość: wozy strażackie! Czekają w garażach twojej nowej remizy z czerwonej cegły, jadą przez ruch uliczny i leją wodę. Wypróbuj ćwiczenie na mapie Bezpieczeństwo pożarowe."
     },
     {
       "key": "fd_guide_2",
-      "text": "Zbuduj budynek „Remiza strażacka”: menu „Obiekty usług publicznych”, obok budynku „Komisariat policji”. Pierwsze pożary po 6 miesiącach lub wkrótce po otwarciu pierwszej remizy. Nie chcesz czekać? Uruchom ćwiczenie pożarowe na mapie Bezpieczeństwo pożarowe."
+      "text": "Zbuduj budynek „Remiza strażacka”: menu „Obiekty usług publicznych”, obok budynku „Komisariat policji”. Pierwsze pożary po 12 miesiącach lub 3 miesiące po otwarciu pierwszej remizy."
     },
     {
       "key": "fd_guide_3",
-      "text": "Płomień w menu map (na dole po lewej) otwiera mapę bezpieczeństwa pożarowego. Zielony: bezpieczny. Żółty: niepewny. Czerwony: stracony. Pożary zmienisz lub wyłączysz w opcjach tego moda."
+      "text": "Wóz w otwartym garażu jest wolny. Pusty garaż: ten wóz wyjechał."
+    },
+    {
+      "key": "fd_guide_4",
+      "text": "Płomień w menu map (na dole po lewej) otwiera mapę bezpieczeństwa pożarowego: zielony to bezpieczny, czerwony to stracony. Uruchom tam ćwiczenie. Pożary zmienisz w opcjach moda."
     },
     {
       "key": "fd_guide_next",
@@ -327,6 +343,18 @@
     {
       "key": "fd_other_line",
       "text": "Remizy pochodzą z innego źródła: ten mod nie chroni ich w twoim zapisie."
+    },
+    {
+      "key": "fd_lost_title",
+      "text": "Nie przywrócono remiz strażackich"
+    },
+    {
+      "key": "fd_lost_text_one",
+      "text": "1 remiza strażacka pozostaje w tym mieście komisariatem policji. Fire Department nie mógł się uruchomić. Uruchom grę ponownie. Jeśli to się powtórzy, otwórz konsolę (F7), naciśnij Copy i opublikuj tekst na Steam."
+    },
+    {
+      "key": "fd_lost_text",
+      "text": "Liczba remiz strażackich, które w tym mieście pozostają komisariatami policji: {0}. Fire Department nie mógł się uruchomić. Uruchom grę ponownie. Jeśli to się powtórzy, otwórz konsolę (F7), naciśnij Copy i opublikuj tekst na Steam."
     },
     {
       "key": "fd_vote_title",

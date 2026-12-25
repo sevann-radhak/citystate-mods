@@ -126,11 +126,11 @@ namespace FireDepartment.Game
                 FirstColor = ToColour(first),
                 SecondColor = ToColour(second),
                 wheelAt = Points(json, "wheels"),
-                body = ReadMesh(folder, "body.txt"),
-                wheel = ReadMesh(folder, "wheel.txt"),
-                leftLight = ReadMesh(folder, "flash_left.txt"),
-                rightLight = ReadMesh(folder, "flash_right.txt"),
-                lamps = ReadMesh(folder, "lamps.txt"),
+                body = ModelFiles.ReadMesh(folder, "body.txt"),
+                wheel = ModelFiles.ReadMesh(folder, "wheel.txt"),
+                leftLight = ModelFiles.ReadMesh(folder, "flash_left.txt"),
+                rightLight = ModelFiles.ReadMesh(folder, "flash_right.txt"),
+                lamps = ModelFiles.ReadMesh(folder, "lamps.txt"),
             };
             model.MakeMaterials(folder);
             return model;
@@ -140,15 +140,15 @@ namespace FireDepartment.Game
         {
             UnityEngine.Material source = TrafficManager._.agentTypes[VehicleMaterialType].carPrefab.GetComponentInChildren<MeshRenderer>(true).sharedMaterial;
             bodyMaterial = new Material(source) { name = "Fire truck body" };
-            bodyMaterial.SetTexture("_Albedo", Picture(Path.Combine(folder, "albedo.png"), false));
-            bodyMaterial.SetTexture("_M_AO_C_S", Picture(Path.Combine(folder, "mask.png"), true));
+            bodyMaterial.SetTexture("_Albedo", ModelFiles.Picture(Path.Combine(folder, "albedo.png"), false));
+            bodyMaterial.SetTexture("_M_AO_C_S", ModelFiles.Picture(Path.Combine(folder, "mask.png"), true));
             bodyMaterial.SetTexture("_Normal", null); // as the game's own material
             bodyMaterial.SetTexture("_ColorMask", Texture2D.blackTexture);
             bodyMaterial.SetTexture("_Emissive", Texture2D.blackTexture);
 
             // The lights are not lit by any light: an unlit material that glows. The red row and the white row have one material each
             // for all trucks of the type; the lamps have a third one, always on.
-            Texture2D lights = Picture(Path.Combine(folder, "lights.png"), false);
+            Texture2D lights = ModelFiles.Picture(Path.Combine(folder, "lights.png"), false);
             Shader unlit = FindShader("HDRP/Unlit") ?? throw new InvalidOperationException("The shader HDRP/Unlit is not in the game.");
             firstMaterial = Light("Fire truck light first", unlit, lights);
             secondMaterial = Light("Fire truck light second", unlit, lights);
@@ -178,43 +178,6 @@ namespace FireDepartment.Game
 
         internal static Shader FindShader(string name) =>
             Shader.Find(name) ?? Resources.FindObjectsOfTypeAll<Shader>().FirstOrDefault(s => s.name == name);
-
-        private static Texture2D Picture(string file, bool linear)
-        {
-            var texture = new Texture2D(2, 2, TextureFormat.RGBA32, true, linear);
-            if (!ImageConversion.LoadImage(texture, File.ReadAllBytes(file))) throw new InvalidDataException("Not a picture: " + file);
-            texture.wrapMode = TextureWrapMode.Clamp;
-            texture.filterMode = FilterMode.Trilinear;
-            texture.anisoLevel = 8;
-            texture.Compress(true);     // a quarter of the graphics memory
-            texture.Apply(false, true); // no second copy in the main memory
-            return texture;
-        }
-
-        // The files have the form of OBJ and the name .txt: the game leaves out .obj files when it publishes a mod.
-        // Mesh of an OBJ file: one vertex for each corner, the normals and texture coordinates of the file.
-        private static Mesh ReadMesh(string folder, string file)
-        {
-            ObjMesh obj = ObjReader.Read(File.ReadAllText(Path.Combine(folder, file)));
-            var vertices = new Vector3[obj.Positions.Length / 3];
-            var normals = new Vector3[vertices.Length];
-            var uv = new Vector2[vertices.Length];
-            for (int i = 0; i < vertices.Length; i++)
-            {
-                vertices[i] = new Vector3(obj.Positions[3 * i], obj.Positions[3 * i + 1], obj.Positions[3 * i + 2]);
-                normals[i] = new Vector3(obj.Normals[3 * i], obj.Normals[3 * i + 1], obj.Normals[3 * i + 2]);
-                uv[i] = new Vector2(obj.TexCoords[2 * i], obj.TexCoords[2 * i + 1]);
-            }
-
-            var mesh = new Mesh { name = Path.GetFileNameWithoutExtension(file), indexFormat = IndexFormat.UInt32 };
-            mesh.vertices = vertices;
-            mesh.normals = normals;
-            mesh.uv = uv;
-            mesh.triangles = obj.Triangles;
-            mesh.RecalculateBounds();
-            mesh.RecalculateTangents();
-            return mesh;
-        }
 
         private static float Number(Dictionary<string, object> json, string name) => (float)(double)json[name];
 

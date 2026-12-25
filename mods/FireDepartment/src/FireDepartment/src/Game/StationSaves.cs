@@ -54,10 +54,21 @@ namespace FireDepartment.Game
 
         private static void Hide(LotData lot) => StationIds.Hide(ref lot.service, ref lot.estate, ref lot.buildingSetID);
 
+        /// <summary>Hidden stations of the last loaded city that stay police stations, because this mod is not ready. 0: none.</summary>
+        internal static int NotRestored { get; set; }
+
+        private static bool loadSeen; // the patch of the load ran in this session
+
         /// <summary>Changes the hidden stations of a save back, before the game builds the lots.</summary>
         internal static void Restore(LotData[] lots)
         {
-            if (!StationContent.Ready) return;
+            loadSeen = true;
+            NotRestored = 0;
+            if (!StationContent.Ready)
+            {
+                Report(Array.FindAll(lots, lot => lot != null && IsHidden(lot.service, lot.buildingSetID)).Length);
+                return;
+            }
             bool clearStyle = !StationContent.StylesAreOurs;
             int count = 0;
             foreach (LotData lot in lots)
@@ -65,6 +76,32 @@ namespace FireDepartment.Game
                 if (lot != null && Restore(lot, clearStyle)) count++;
             }
             if (count > 0) ModLog.Info("Fire stations in this city: " + count);
+        }
+
+        /// <summary>
+        /// The city is loaded and <see cref="Restore(LotData[])"/> never ran, because an update of the game took its patch
+        /// away: counts the stations that are still hidden in the city.
+        /// </summary>
+        internal static void CountIfNotPatched()
+        {
+            if (loadSeen || LotManager._ == null) return;
+            int count = 0;
+            for (int i = 0; i < City.LotCount; i++)
+            {
+                LotUnit unit = City.Lot(i);
+                if (unit?.data != null && IsHidden(unit.data.service, unit.data.buildingSetID)) count++;
+            }
+            Report(count);
+        }
+
+        private static bool IsHidden(byte service, string styleId) => service == StationIds.PoliceService && StationIds.IsOurs(styleId);
+
+        private static void Report(int count)
+        {
+            NotRestored = count;
+            if (count == 0) return;
+            ModLog.Warning("Fire stations of this save that stay police stations: " + count
+                + ". The fire stations of this mod are not ready. Look for an error of Fire Department above this line.");
         }
 
         private static bool Restore(LotData lot, bool clearStyle)

@@ -209,32 +209,48 @@
       "text": "Sirene"
     },
     {
+      "key": "fd_opt_station",
+      "text": "Prédio próprio para novos quartéis"
+    },
+    {
+      "key": "fd_opt_parked",
+      "text": "Caminhões no quartel"
+    },
+    {
       "key": "fd_new_title",
       "text": "Novidades do Fire Department"
     },
     {
-      "key": "fd_new_132",
-      "text": "Novidade: exercícios de incêndio! Abra o mapa Segurança contra incêndios e inicie um exercício: os caminhões saem, jogam água, e nada é danificado. O fogo e as luzes dos caminhões agora brilham a noite toda."
+      "key": "fd_new_140",
+      "text": "Novidade: seu próprio quartel de tijolos vermelhos! Caminhões livres esperam nas garagens abertas e saem quando começa um incêndio. Construa um quartel novo para vê-lo."
     },
     {
-      "key": "fd_new_132_130",
-      "text": "Novidade: exercícios de incêndio! Inicie um no mapa Segurança contra incêndios: nada é danificado. Os caminhões jogam água. Uma equipe que chega atrasada salva o edifício, mas ele fica danificado por meses. O fogo e as luzes dos caminhões agora brilham a noite toda."
+      "key": "fd_new_140_130",
+      "text": "Novidade: um quartel de tijolos vermelhos com caminhões nas garagens. Construa um novo para vê-lo. Também: exercícios no mapa de segurança contra incêndios, e o fogo brilha a noite toda."
     },
     {
-      "key": "fd_new_132_older",
-      "text": "Novidade: exercícios de incêndio! Inicie um no mapa Segurança contra incêndios: nada é danificado. Os carros dão passagem, incêndios grandes podem se espalhar. A dificuldade Dinâmica se adapta à sua cidade. O fogo e as luzes dos caminhões agora brilham a noite toda."
+      "key": "fd_new_140_120",
+      "text": "Novidade: um quartel de tijolos vermelhos com caminhões nas garagens. Construa um novo para vê-lo. Também: exercícios de incêndio e água dos seus caminhões."
     },
     {
-      "key": "fd_new_132_first",
-      "text": "Novidade: exercícios de incêndio! Inicie um no mapa Segurança contra incêndios: nada é danificado. Os caminhões vão ao incêndio, os carros dão passagem e eles jogam água. Incêndios grandes podem se espalhar. A dificuldade Dinâmica se adapta à sua cidade."
+      "key": "fd_new_140_older",
+      "text": "Novidade: um quartel de tijolos vermelhos com caminhões nas garagens. Construa um novo para vê-lo. Também: exercícios de incêndio, carros que dão passagem e água dos seus caminhões."
+    },
+    {
+      "key": "fd_new_140_first",
+      "text": "Novidade: caminhões de bombeiros! Eles esperam nas garagens do seu novo quartel de tijolos vermelhos, atravessam o trânsito e jogam água. Teste um exercício no mapa de segurança contra incêndios."
     },
     {
       "key": "fd_guide_2",
-      "text": "Construa um Quartel de bombeiros: menu Serviços públicos, ao lado da Delegacia de polícia. Os primeiros incêndios vêm após 6 meses, ou logo depois que seu primeiro quartel abrir. Não quer esperar? Inicie um exercício de incêndio no mapa Segurança contra incêndios."
+      "text": "Construa um Quartel de bombeiros: menu Serviços públicos, ao lado da Delegacia de polícia. Primeiros incêndios: após 12 meses, ou 3 meses após abrir seu primeiro quartel."
     },
     {
       "key": "fd_guide_3",
-      "text": "A chama no menu de mapas (embaixo, à esquerda) abre o mapa de segurança contra incêndios. Verde: seguro. Amarelo: incerto. Vermelho: perdido. Você pode mudar ou desligar os incêndios nas opções deste mod."
+      "text": "Caminhão em garagem aberta está livre. Garagem vazia: ele saiu."
+    },
+    {
+      "key": "fd_guide_4",
+      "text": "A chama no menu de mapas (embaixo, à esquerda) abre o mapa de segurança contra incêndios: verde seguro, vermelho perdido. Faça um exercício lá. Ajuste os incêndios nas opções do mod."
     },
     {
       "key": "fd_guide_next",
@@ -327,6 +343,18 @@
     {
       "key": "fd_other_line",
       "text": "Os quartéis vêm de outra fonte: este mod não os protege no seu jogo salvo."
+    },
+    {
+      "key": "fd_lost_title",
+      "text": "Quartéis de bombeiros não restaurados"
+    },
+    {
+      "key": "fd_lost_text_one",
+      "text": "1 quartel de bombeiros continua como delegacia de polícia nesta cidade. O Fire Department não conseguiu iniciar. Reinicie o jogo. Se acontecer de novo, abra o console (F7), pressione Copy e publique o texto no Steam."
+    },
+    {
+      "key": "fd_lost_text",
+      "text": "{0} quartéis de bombeiros continuam como delegacias de polícia nesta cidade. O Fire Department não conseguiu iniciar. Reinicie o jogo. Se acontecer de novo, abra o console (F7), pressione Copy e publique o texto no Steam."
     },
     {
       "key": "fd_vote_title",

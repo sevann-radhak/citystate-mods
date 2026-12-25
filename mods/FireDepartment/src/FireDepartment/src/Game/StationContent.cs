@@ -27,7 +27,8 @@ namespace FireDepartment.Game
 
         // They live for the whole session, because the next city uses them again.
         private static readonly List<Set> Styles = new List<Set>();
-        private static Sprite badge, hover; // of the menu button
+        private static Sprite badge, hover, picture; // of the menu button
+        private const float PictureInset = 6f; // the frame of the button stays to be seen
 
         /// <summary>True when the fire stations come from the game or from another mod. This mod then adds no content.</summary>
         internal static bool Official { get; private set; }
@@ -37,6 +38,9 @@ namespace FireDepartment.Game
 
         /// <summary>True when the styles of the fire stations come from this mod.</summary>
         internal static bool StylesAreOurs => Array.Exists(Family.lod0Sets, set => StationIds.IsOurs(set.contentID));
+
+        /// <summary>Place of our own brick building in the list of styles, -1 when it cannot be used.</summary>
+        internal static int BrickIndex { get; private set; } = -1;
 
         /// <summary>Icon of the station on the maps of the game.</summary>
         internal static Sprite Icon { get; private set; }
@@ -57,14 +61,27 @@ namespace FireDepartment.Game
                 ?? throw new InvalidOperationException("the game has no style of a police station to copy");
             CopyStyles(Array.FindAll(police.lod0Sets, set => string.IsNullOrEmpty(set.contentID))); // no styles of other mods
 
+            // The brick building is the last style: the others keep their places.
+            var near = new List<Set>(Styles);
+            Set[] far = police.lod1Sets; // same order as the styles
+            BrickIndex = -1;
+            if (Patches.OwnBuildingReady && StationBlocks.Load(Styles[0]))
+            {
+                BrickIndex = near.Count;
+                near.Add(StationBlocks.Near);
+                far = new Set[near.Count];
+                if (police.lod1Sets != null) Array.Copy(police.lod1Sets, far, Math.Min(police.lod1Sets.Length, BrickIndex));
+                if (assets.lod1Atlas != null) far[BrickIndex] = StationBlocks.Far; // the game stops at a far set without this material
+            }
+
             Array.Resize(ref families, families.Length + 1);
             families[families.Length - 1] = new BuildingSets
             {
                 estate = EstateType.FIR,
                 service = ServiceType.Fire,
                 height = police.height,
-                lod0Sets = Styles.ToArray(),
-                lod1Sets = police.lod1Sets, // same order as the styles
+                lod0Sets = near.ToArray(),
+                lod1Sets = far,
                 weathering = police.weathering,
             };
             assets.allBuildingSets = families;
@@ -81,6 +98,18 @@ namespace FireDepartment.Game
                 copy.hideFlags = HideFlags.DontUnloadUnusedAsset;
                 Styles.Add(copy);
             }
+        }
+
+        /// <summary>
+        /// The style of a new station: our own building, or the first police copy when the player or an error turned it off.
+        /// The game takes one at random. A station that is there keeps its style: the game chooses only for new buildings.
+        /// </summary>
+        internal static void PickStyle(LotData lot)
+        {
+            if (!StationIds.IsFireLot(lot.service, lot.estate) || !StylesAreOurs) return;
+            int style = BrickIndex >= 0 && Settings.Current.brickStation ? BrickIndex : 0;
+            lot.set[0] = (byte)style;
+            lot.buildingSetID = SGModBuilding.GetID(Family, style);
         }
 
         // ---------- menu and values ----------
@@ -102,8 +131,10 @@ namespace FireDepartment.Game
             Ready = true;
             if (Icon == null) Icon = SGModAPI.LoadSprite(Path.Combine(modFolder, "Images", "station.png"));
             for (int i = 0; i < Styles.Count; i++) Styles[i].name = Loc._.Text(NameKey) + " " + (i + 1);
+            if (BrickIndex >= 0) StationBlocks.Near.name = Loc._.Text(NameKey) + " " + (BrickIndex + 1);
             if (badge == null) badge = SGModAPI.LoadSprite(Path.Combine(modFolder, "Images", "badge.png"));
             if (hover == null) hover = SGModAPI.LoadSprite(Path.Combine(modFolder, "Images", "fire.png"));
+            if (picture == null) picture = SGModAPI.LoadSprite(Path.Combine(modFolder, "Images", "button.png"));
             AddPresets();
             if (MenuButton(ServiceType.Fire) == null) AddButton(); // last: without a preset the lot designer uses the preset of another service
         }
@@ -166,8 +197,17 @@ namespace FireDepartment.Game
                 if (other.transform.localPosition.x > left || other.transform == button) other.transform.localPosition += Vector3.right * step;
             }
 
-            // The buttons show buildings, and this building is the one of the police.
-            float width = ((RectTransform)button).rect.width;
+            // The buttons show buildings: ours covers the one of the police. The badge stays, also when the picture is missing.
+            Rect size = ((RectTransform)button).rect;
+            float width = size.width;
+            if (picture != null)
+            {
+                Image own = SGModUIResources._.CreateImage(button, picture, PictureInset, PictureInset, width - 2f * PictureInset, size.height - 2f * PictureInset);
+                // Below the symbol that the game shows under the mouse.
+                Transform over = symbol == null || symbol.icon == null ? null : symbol.icon.transform;
+                while (over != null && over.parent != button) over = over.parent;
+                if (over != null) own.transform.SetSiblingIndex(over.GetSiblingIndex());
+            }
             SGModUIResources._.CreateImage(button, badge, width - BadgeSize, 0f, BadgeSize, BadgeSize);
         }
 

@@ -15,6 +15,9 @@ namespace FireDepartment.Core
         /// <summary>Prefix of all style IDs of the mod.</summary>
         public const string Prefix = ModId + "/";
 
+        /// <summary>Style ID of our own brick building. Older versions of the mod do not know it and show the first style.</summary>
+        public const string BrickStyle = Prefix + "fire-brick";
+
         /// <summary>Police service (game value).</summary>
         public const byte PoliceService = 8;
 

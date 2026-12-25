@@ -16,6 +16,7 @@ namespace FireDepartment.Tests
         [Theory]
         [InlineData("Vehicles")]
         [InlineData("Images")]
+        [InlineData("Station")]
         [InlineData("Loc")]
         public void The_game_publishes_every_file_of_the_folder(string folder)
         {
@@ -35,7 +36,7 @@ namespace FireDepartment.Tests
             }
         }
 
-        private static string ModFolder()
+        internal static string ModFolder()
         {
             for (var folder = new DirectoryInfo(System.AppContext.BaseDirectory); folder != null; folder = folder.Parent)
             {

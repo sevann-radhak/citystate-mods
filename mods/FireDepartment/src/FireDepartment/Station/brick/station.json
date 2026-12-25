@@ -1,0 +1,167 @@
+{
+ "space": "Unity: metres, origin in the middle of the cell at the floor, +Y up",
+ "winding": "clockwise seen from outside",
+ "cell": 6.0,
+ "blockHeight": 6.0,
+ "shapes": "ULHIO",
+ "openSides": {
+  "U": [
+   "+X",
+   "+Z",
+   "-Z"
+  ],
+  "L": [
+   "+X",
+   "+Z"
+  ],
+  "H": [
+   "+X",
+   "-X"
+  ],
+  "I": [
+   "+X"
+  ],
+  "O": []
+ },
+ "rows": {
+  "0": "ground",
+  "1": "upper",
+  "2": "entrance",
+  "3": "roof",
+  "4": "garage",
+  "5": "garage, street side +Z"
+ },
+ "garage": {
+  "width": 4.4,
+  "height": 4.4,
+  "freeHeight": 3.78,
+  "depth": 5.6,
+  "freeDepth": 5.3999999999999995,
+  "floor": 0.02,
+  "lampHeight": 5.08,
+  "side": {
+   "s4_U": "+X",
+   "s4_L": "+X",
+   "s4_H": "-X",
+   "s4_I": "+X",
+   "s5_L": "+Z",
+   "s5_U": "+Z"
+  }
+ },
+ "anchors": {
+  "s2_U": [
+   {
+    "type": "BrandSign",
+    "space": 4,
+    "position": [
+     3.01,
+     3.55,
+     0.0
+    ],
+    "rotationY": 0
+   }
+  ],
+  "s2_L": [
+   {
+    "type": "BrandSign",
+    "space": 4,
+    "position": [
+     3.01,
+     3.55,
+     0.0
+    ],
+    "rotationY": 0
+   }
+  ],
+  "s2_H": [
+   {
+    "type": "BrandSign",
+    "space": 4,
+    "position": [
+     -3.01,
+     3.55,
+     0.0
+    ],
+    "rotationY": 180
+   }
+  ],
+  "s2_I": [
+   {
+    "type": "BrandSign",
+    "space": 4,
+    "position": [
+     3.01,
+     3.55,
+     0.0
+    ],
+    "rotationY": 0
+   }
+  ],
+  "s3_I": [
+   {
+    "type": "Roof",
+    "space": 2,
+    "position": [
+     -0.4,
+     0.255,
+     0.0
+    ],
+    "rotationY": 0
+   }
+  ]
+ },
+ "triangles": {
+  "s0_U": 102,
+  "s0_U_LOD1": 6,
+  "s1_U": 102,
+  "s1_U_LOD1": 6,
+  "s2_U": 84,
+  "s2_U_LOD1": 6,
+  "s4_U": 152,
+  "s4_U_LOD1": 6,
+  "s3_U": 96,
+  "s3_U_LOD1": 20,
+  "s0_L": 68,
+  "s0_L_LOD1": 4,
+  "s1_L": 68,
+  "s1_L_LOD1": 4,
+  "s2_L": 50,
+  "s2_L_LOD1": 4,
+  "s4_L": 118,
+  "s4_L_LOD1": 4,
+  "s3_L": 68,
+  "s3_L_LOD1": 14,
+  "s0_H": 68,
+  "s0_H_LOD1": 4,
+  "s1_H": 68,
+  "s1_H_LOD1": 4,
+  "s2_H": 50,
+  "s2_H_LOD1": 4,
+  "s4_H": 118,
+  "s4_H_LOD1": 4,
+  "s3_H": 56,
+  "s3_H_LOD1": 14,
+  "s0_I": 34,
+  "s0_I_LOD1": 2,
+  "s1_I": 34,
+  "s1_I_LOD1": 2,
+  "s2_I": 16,
+  "s2_I_LOD1": 2,
+  "s4_I": 84,
+  "s4_I_LOD1": 2,
+  "s3_I": 24,
+  "s3_I_LOD1": 8,
+  "s0_O": 2,
+  "s0_O_LOD1": 2,
+  "s1_O": 2,
+  "s1_O_LOD1": 2,
+  "s2_O": 2,
+  "s2_O_LOD1": 2,
+  "s3_O": 52,
+  "s3_O_LOD1": 2,
+  "s5_L": 118,
+  "s5_L_LOD1": 4,
+  "s5_U": 152,
+  "s5_U_LOD1": 6
+ }
+}

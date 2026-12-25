@@ -209,32 +209,48 @@
       "text": "Sirena"
     },
     {
+      "key": "fd_opt_station",
+      "text": "Edificio proprio per le nuove caserme"
+    },
+    {
+      "key": "fd_opt_parked",
+      "text": "Autopompe in caserma"
+    },
+    {
       "key": "fd_new_title",
       "text": "Novità di Fire Department"
     },
     {
-      "key": "fd_new_132",
-      "text": "Novità: esercitazioni antincendio! Apri la mappa Sicurezza antincendio e avvia un'esercitazione: le autopompe partono, lanciano acqua e non si danneggia nulla. Il fuoco e le luci delle autopompe ora brillano tutta la notte."
+      "key": "fd_new_140",
+      "text": "Novità: la tua caserma in mattoni rossi! Le autopompe libere aspettano nei garage aperti ed escono quando scoppia un incendio. Costruisci una nuova caserma per vederla."
     },
     {
-      "key": "fd_new_132_130",
-      "text": "Novità: esercitazioni antincendio! Avviane una nella mappa Sicurezza antincendio: non si danneggia nulla. Le autopompe lanciano acqua. Una squadra in ritardo salva l'edificio, ma resta danneggiato per mesi. Il fuoco e le luci delle autopompe ora brillano tutta la notte."
+      "key": "fd_new_140_130",
+      "text": "Novità: una caserma in mattoni rossi con le autopompe nei garage. Costruiscine una nuova per vederla. Inoltre: esercitazioni sulla mappa Sicurezza antincendio e incendi luminosi tutta la notte."
     },
     {
-      "key": "fd_new_132_older",
-      "text": "Novità: esercitazioni antincendio! Avviane una nella mappa Sicurezza antincendio: non si danneggia nulla. Le auto lasciano strada, i grandi incendi possono propagarsi. La difficoltà Dinamica si adatta alla tua città. Il fuoco e le luci delle autopompe ora brillano tutta la notte."
+      "key": "fd_new_140_120",
+      "text": "Novità: una caserma in mattoni rossi con le autopompe nei garage. Costruiscine una nuova per vederla. Inoltre: esercitazioni antincendio e acqua dalle tue autopompe."
     },
     {
-      "key": "fd_new_132_first",
-      "text": "Novità: esercitazioni antincendio! Avviane una nella mappa Sicurezza antincendio: non si danneggia nulla. Le autopompe vanno all'incendio, le auto lasciano strada e lanciano acqua. I grandi incendi possono propagarsi. La difficoltà Dinamica si adatta alla tua città."
+      "key": "fd_new_140_older",
+      "text": "Novità: una caserma in mattoni rossi con le autopompe nei garage. Costruiscine una nuova per vederla. Inoltre: esercitazioni, auto che danno strada e acqua dalle tue autopompe."
+    },
+    {
+      "key": "fd_new_140_first",
+      "text": "Novità: le autopompe! Aspettano nei garage della tua nuova caserma in mattoni rossi, attraversano il traffico e spruzzano acqua. Prova un'esercitazione sulla mappa Sicurezza antincendio."
     },
     {
       "key": "fd_guide_2",
-      "text": "Costruisci una Caserma dei vigili del fuoco: menu Servizi pubblici, accanto alla Stazione di polizia. Primi incendi dopo 6 mesi, o poco dopo l'apertura della prima caserma. Non vuoi aspettare? Avvia un'esercitazione sulla mappa Sicurezza antincendio."
+      "text": "Costruisci una Caserma dei vigili del fuoco: menu Servizi pubblici, accanto alla Stazione di polizia. Primi incendi dopo 12 mesi, o 3 mesi dopo l'apertura della prima caserma."
     },
     {
       "key": "fd_guide_3",
-      "text": "La fiamma nel menu delle mappe (in basso a sinistra) apre la mappa della sicurezza antincendio. Verde: sicuro. Giallo: incerto. Rosso: perso. Puoi regolare o disattivare gli incendi nelle opzioni della mod."
+      "text": "Un'autopompa in un garage aperto è libera. Garage vuoto: quell'autopompa è fuori."
+    },
+    {
+      "key": "fd_guide_4",
+      "text": "La fiamma nel menu delle mappe (in basso a sinistra) apre la mappa della sicurezza antincendio: verde sicuro, rosso perso. Avvia lì un'esercitazione. Gli incendi si regolano nelle opzioni della mod."
     },
     {
       "key": "fd_guide_next",
@@ -327,6 +343,18 @@
     {
       "key": "fd_other_line",
       "text": "Le caserme vengono da un'altra fonte: questa mod non le protegge nel tuo salvataggio."
+    },
+    {
+      "key": "fd_lost_title",
+      "text": "Caserme dei vigili del fuoco non ripristinate"
+    },
+    {
+      "key": "fd_lost_text_one",
+      "text": "1 caserma dei vigili del fuoco resta in questa città una stazione di polizia. Fire Department non si è avviata. Riavvia il gioco. Se succede di nuovo, apri la console (F7), premi Copy e pubblica il testo su Steam."
+    },
+    {
+      "key": "fd_lost_text",
+      "text": "{0} caserme dei vigili del fuoco restano in questa città stazioni di polizia. Fire Department non si è avviata. Riavvia il gioco. Se succede di nuovo, apri la console (F7), premi Copy e pubblica il testo su Steam."
     },
     {
       "key": "fd_vote_title",

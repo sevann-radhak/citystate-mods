@@ -209,32 +209,48 @@
       "text": "Siren"
     },
     {
+      "key": "fd_opt_station",
+      "text": "Yeni istasyonlara özel bina"
+    },
+    {
+      "key": "fd_opt_parked",
+      "text": "İstasyonda bekleyen araçlar"
+    },
+    {
       "key": "fd_new_title",
       "text": "Fire Department yenilikleri"
     },
     {
-      "key": "fd_new_132",
-      "text": "Yeni: yangın tatbikatları! Yangın güvenliği haritasını açıp bir tatbikat başlatın: araçlarınız yola çıkar, su sıkar ve hiçbir şey hasar görmez. Alevler ve araç ışıkları artık bütün gece parlıyor."
+      "key": "fd_new_140",
+      "text": "Yeni: kırmızı tuğlalı kendi itfaiye istasyonunuz! Boştaki araçlar açık garajlarda bekler ve yangın çıkınca yola koyulur. Görmek için yeni bir istasyon kurun."
     },
     {
-      "key": "fd_new_132_130",
-      "text": "Yeni: yangın tatbikatları! Yangın güvenliği haritasında bir tatbikat başlatın: hiçbir şey hasar görmez. Araçlar su sıkar. Geç gelen ekip binayı kurtarır, ama bina aylarca hasarlı kalır. Alevler ve araç ışıkları artık bütün gece parlıyor."
+      "key": "fd_new_140_130",
+      "text": "Yeni: garajlarında araçlar olan kırmızı tuğlalı itfaiye istasyonu. Görmek için yenisini kurun. Ayrıca: yangın güvenliği haritasında tatbikatlar ve gece boyu parlayan yangınlar."
     },
     {
-      "key": "fd_new_132_older",
-      "text": "Yeni: yangın tatbikatları! Yangın güvenliği haritasında bir tatbikat başlatın: hiçbir şey hasar görmez. Arabalar yol verir, büyük yangınlar yayılabilir. Dinamik zorluk şehrinize uyum sağlar. Alevler ve araç ışıkları artık bütün gece parlıyor."
+      "key": "fd_new_140_120",
+      "text": "Yeni: garajlarında araçlar olan kırmızı tuğlalı itfaiye istasyonu. Görmek için yenisini kurun. Ayrıca: yangın tatbikatları ve araçlarınızdan su."
     },
     {
-      "key": "fd_new_132_first",
-      "text": "Yeni: yangın tatbikatları! Yangın güvenliği haritasında bir tatbikat başlatın: hiçbir şey hasar görmez. İtfaiye araçları yangına gider, arabalar yol verir ve su sıkarlar. Büyük yangınlar yayılabilir. Dinamik zorluk şehrinize uyum sağlar."
+      "key": "fd_new_140_older",
+      "text": "Yeni: garajlarında araçlar olan kırmızı tuğlalı itfaiye istasyonu. Görmek için yenisini kurun. Ayrıca: yangın tatbikatları, yol veren arabalar ve araçlarınızdan su."
+    },
+    {
+      "key": "fd_new_140_first",
+      "text": "Yeni: itfaiye araçları! Yeni kırmızı tuğlalı istasyonunuzun garajlarında bekler, trafikte ilerler ve su sıkar. Yangın güvenliği haritasında bir tatbikat deneyin."
     },
     {
       "key": "fd_guide_2",
-      "text": "Bir İtfaiye İstasyonu kurun: Kamu Hizmetleri menüsünde, Polis Karakolu'nun yanında. İlk yangınlar 6 ay sonra veya ilk istasyonunuz açıldıktan kısa süre sonra çıkar. Beklemek istemiyor musunuz? Yangın güvenliği haritasında bir yangın tatbikatı başlatın."
+      "text": "Bir İtfaiye İstasyonu kurun: Kamu Hizmetleri menüsünde, Polis Karakolu'nun yanında. İlk yangınlar 12 ay sonra veya ilk istasyonunuz açıldıktan 3 ay sonra çıkar."
     },
     {
       "key": "fd_guide_3",
-      "text": "Harita menüsündeki alev (sol altta) yangın güvenliği haritasını açar. Yeşil: güvenli. Sarı: belirsiz. Kırmızı: kurtarılamaz. Yangınları bu modun seçeneklerinden değiştirebilir veya kapatabilirsiniz."
+      "text": "Açık garajdaki araç boştadır. Boş garaj: o araç görevdedir."
+    },
+    {
+      "key": "fd_guide_4",
+      "text": "Harita menüsündeki alev (sol altta) yangın güvenliği haritasını açar: yeşil güvenli, kırmızı kurtarılamaz. Orada tatbikat başlatın. Yangınları mod seçeneklerinden değiştirebilirsiniz."
     },
     {
       "key": "fd_guide_next",
@@ -327,6 +343,18 @@
     {
       "key": "fd_other_line",
       "text": "İtfaiye istasyonları başka bir kaynaktan geliyor: bu mod onları kayıt dosyanızda korumaz."
+    },
+    {
+      "key": "fd_lost_title",
+      "text": "İtfaiye istasyonları geri yüklenemedi"
+    },
+    {
+      "key": "fd_lost_text_one",
+      "text": "Bu şehirde polis karakolu olarak kalan 1 itfaiye istasyonu var. Fire Department başlatılamadı. Oyunu yeniden başlatın. Tekrar olursa konsolu (F7) açın, Copy düğmesine basın ve metni Steam'de paylaşın."
+    },
+    {
+      "key": "fd_lost_text",
+      "text": "Bu şehirde polis karakolu olarak kalan {0} itfaiye istasyonu var. Fire Department başlatılamadı. Oyunu yeniden başlatın. Tekrar olursa konsolu (F7) açın, Copy düğmesine basın ve metni Steam'de paylaşın."
     },
     {
       "key": "fd_vote_title",

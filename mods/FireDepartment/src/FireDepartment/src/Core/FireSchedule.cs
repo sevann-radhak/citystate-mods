@@ -7,10 +7,10 @@ namespace FireDepartment.Core
     public sealed class FireSchedule
     {
         /// <summary>Months after the first start of the mod before the first fire.</summary>
-        public const int GraceMonths = 6;
+        public const int GraceMonths = 12;
 
         /// <summary>Months after the first station opens before the first fire (if earlier).</summary>
-        public const int GraceAfterStationMonths = 1;
+        public const int GraceAfterStationMonths = 3;
 
         /// <summary>Days per month for the daily draw.</summary>
         public const int DaysPerMonth = 30;
@@ -53,7 +53,7 @@ namespace FireDepartment.Core
             if (StationSeen) return;
             Begin(month); // no effect when the grace period runs already
             StationSeen = true;
-            int end = month + GraceAfterStationMonths; // on the same day, so the player has a full month
+            int end = month + GraceAfterStationMonths; // on the same day, so the player has full months
             if (end >= GraceEndMonth) return;
             GraceEndMonth = end;
             GraceEndDay = day;

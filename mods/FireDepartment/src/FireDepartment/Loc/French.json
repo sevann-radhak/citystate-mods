@@ -209,32 +209,48 @@
       "text": "Sirène"
     },
     {
+      "key": "fd_opt_station",
+      "text": "Bâtiment du mod pour les nouvelles casernes"
+    },
+    {
+      "key": "fd_opt_parked",
+      "text": "Camions à la caserne"
+    },
+    {
       "key": "fd_new_title",
       "text": "Nouveautés de Fire Department"
     },
     {
-      "key": "fd_new_132",
-      "text": "Nouveau : exercices incendie ! Ouvrez la carte Sécurité incendie et lancez un exercice : vos camions roulent, projettent de l'eau, et rien n'est endommagé. Les flammes et les feux des camions brillent maintenant toute la nuit."
+      "key": "fd_new_140",
+      "text": "Nouveau : votre propre caserne en brique rouge ! Les camions libres attendent dans les garages ouverts et sortent quand un feu démarre. Construisez une nouvelle caserne pour la voir."
     },
     {
-      "key": "fd_new_132_130",
-      "text": "Nouveau : exercices incendie ! Lancez-en un sur la carte Sécurité incendie : rien n'est endommagé. Les camions projettent de l'eau. Un camion en retard sauve le bâtiment, mais il reste endommagé pendant des mois. Les flammes et les feux des camions brillent maintenant toute la nuit."
+      "key": "fd_new_140_130",
+      "text": "Nouveau : une caserne en brique rouge, camions dans ses garages. Construisez-en une nouvelle pour la voir. Aussi : exercices sur la carte Sécurité incendie et feux visibles toute la nuit."
     },
     {
-      "key": "fd_new_132_older",
-      "text": "Nouveau : exercices incendie ! Lancez-en un sur la carte Sécurité incendie : rien n'est endommagé. Les voitures cèdent le passage, les grands incendies peuvent se propager. La difficulté Dynamique suit votre ville. Les flammes et les feux des camions brillent maintenant toute la nuit."
+      "key": "fd_new_140_120",
+      "text": "Nouveau : une caserne en brique rouge, camions dans ses garages. Construisez-en une nouvelle pour la voir. Aussi : exercices incendie et vos camions lancent de l'eau."
     },
     {
-      "key": "fd_new_132_first",
-      "text": "Nouveau : exercices incendie ! Lancez-en un sur la carte Sécurité incendie : rien n'est endommagé. Les camions de pompiers roulent vers l'incendie, les voitures cèdent le passage, et ils projettent de l'eau. Les grands incendies peuvent se propager. La difficulté Dynamique suit votre ville."
+      "key": "fd_new_140_older",
+      "text": "Nouveau : une caserne en brique rouge, camions dans ses garages. Construisez-en une nouvelle pour la voir. Aussi : exercices incendie, voitures qui laissent passer et camions qui lancent de l'eau."
+    },
+    {
+      "key": "fd_new_140_first",
+      "text": "Nouveau : des camions de pompiers ! Ils attendent dans les garages de votre nouvelle caserne en brique rouge, traversent le trafic et lancent de l'eau. Essayez un exercice sur la carte Sécurité incendie."
     },
     {
       "key": "fd_guide_2",
-      "text": "Construisez une Caserne de pompiers : menu Services publics, à côté du Commissariat de police. Premiers incendies après 6 mois, ou peu après l'ouverture de votre première caserne. Pas le temps d'attendre ? Lancez un exercice incendie sur la carte Sécurité incendie."
+      "text": "Construisez une Caserne de pompiers : menu Services publics, près du Commissariat de police. Premiers incendies après 12 mois, ou 3 mois après votre première caserne."
     },
     {
       "key": "fd_guide_3",
-      "text": "La flamme du menu des cartes (en bas à gauche) ouvre la carte de sécurité incendie. Vert : protégé. Jaune : incertain. Rouge : perdu. Les options du mod permettent de régler ou couper les incendies."
+      "text": "Camion dans un garage ouvert : libre. Garage vide : camion parti."
+    },
+    {
+      "key": "fd_guide_4",
+      "text": "La flamme du menu des cartes (en bas à gauche) ouvre la carte de sécurité incendie : vert protégé, rouge perdu. Lancez-y un exercice. Incendies réglables dans les options du mod."
     },
     {
       "key": "fd_guide_next",
@@ -327,6 +343,18 @@
     {
       "key": "fd_other_line",
       "text": "Les casernes viennent d'une autre source : ce mod ne les protège pas dans votre sauvegarde."
+    },
+    {
+      "key": "fd_lost_title",
+      "text": "Casernes de pompiers non rétablies"
+    },
+    {
+      "key": "fd_lost_text_one",
+      "text": "1 caserne de pompiers reste un commissariat de police dans cette ville. Fire Department n'a pas pu démarrer. Redémarrez le jeu. Si cela se reproduit, ouvrez la console (F7), appuyez sur Copy et publiez le texte sur Steam."
+    },
+    {
+      "key": "fd_lost_text",
+      "text": "{0} casernes de pompiers restent des commissariats de police dans cette ville. Fire Department n'a pas pu démarrer. Redémarrez le jeu. Si cela se reproduit, ouvrez la console (F7), appuyez sur Copy et publiez le texte sur Steam."
     },
     {
       "key": "fd_vote_title",

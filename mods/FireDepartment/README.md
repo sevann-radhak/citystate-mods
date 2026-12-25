@@ -2,7 +2,7 @@
 
 Fires and fire stations for Citystate Metropolis. A building burns, and your nearest station must reach it in time.
 
-**Version:** 1.3.2 · **Languages:** 14 · **License:** MIT
+**Version:** 1.4.0 · **Languages:** 14 · **License:** MIT
 
 ## Why
 
@@ -10,7 +10,7 @@ The game has police, schools and hospitals, but no fire stations. This mod adds 
 
 ## What it does
 
-- **Fire stations.** Services menu, next to the Police Station. A real public service with a lot, staff, costs, budget and capacity. It uses the building styles of the police station.
+- **Fire stations.** Services menu, next to the Police Station. A real public service with a lot, staff, costs, budget and capacity. It has its own red brick building with open garages. Free trucks wait in the garages and drive out when a fire starts. Both can be switched off in the options of the mod. Stations built before 1.4 keep their look.
 - **Fires.** Homes, shops, offices and factories can burn, with flames, smoke and light on the walls in the evening and at night. More buildings, more fires. A factory burns more often than a shop, and a shop more often than a home. Trash and a low education raise the risk.
 - **The crew must arrive in time.** The distance, the traffic, the staff and budget of the station and the height of the building decide.
 - **A lost building burns down.** The lot stays empty for 6 months. Then the game builds there again.
@@ -26,7 +26,7 @@ The game has police, schools and hospitals, but no fire stations. This mod adds 
 ## How to start
 
 1. Fires begin in a city with 100 private buildings or more.
-2. You have time: the first fire comes 6 months after you install the mod, or one month after your first station opens.
+2. You have time: the first fire comes 12 months after you install the mod, or 3 months after your first station opens.
 3. No fires yet? The panel of the Fire safety map says why: too few buildings, the months until the first fire, or fires are off.
 4. Build a station. It opens when it has staff, so your city needs free workers.
 5. Start a fire drill in the panel of the Fire safety map to see your crew at work.

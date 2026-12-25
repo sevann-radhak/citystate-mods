@@ -209,32 +209,48 @@
       "text": "Sirena"
     },
     {
+      "key": "fd_opt_station",
+      "text": "Edificio propio para los parques nuevos"
+    },
+    {
+      "key": "fd_opt_parked",
+      "text": "Camiones en el parque"
+    },
+    {
       "key": "fd_new_title",
       "text": "Novedades de Fire Department"
     },
     {
-      "key": "fd_new_132",
-      "text": "Novedad: ¡simulacros de incendio! Abre el mapa Seguridad contra incendios e inicia un simulacro: tus camiones salen, lanzan agua y nada resulta dañado. El fuego y las luces de los camiones ahora brillan toda la noche."
+      "key": "fd_new_140",
+      "text": "Novedad: ¡tu propio parque de bomberos de ladrillo rojo! Los camiones libres esperan en los garajes abiertos y salen cuando hay un incendio. Construye un parque nuevo para verlo."
     },
     {
-      "key": "fd_new_132_130",
-      "text": "Novedad: ¡simulacros de incendio! Inicia uno en el mapa Seguridad contra incendios: nada resulta dañado. Los camiones lanzan agua. Un equipo que llega tarde salva el edificio, pero queda dañado durante meses. El fuego y las luces de los camiones ahora brillan toda la noche."
+      "key": "fd_new_140_130",
+      "text": "Novedad: un parque de bomberos de ladrillo rojo con camiones en sus garajes. Construye uno nuevo para verlo. Además: simulacros en el mapa de seguridad contra incendios, e incendios que brillan toda la noche."
     },
     {
-      "key": "fd_new_132_older",
-      "text": "Novedad: ¡simulacros de incendio! Inicia uno en el mapa Seguridad contra incendios: nada resulta dañado. Los autos ceden el paso, los incendios grandes pueden extenderse. La dificultad Dinámica se adapta a tu ciudad. El fuego y las luces de los camiones ahora brillan toda la noche."
+      "key": "fd_new_140_120",
+      "text": "Novedad: un parque de bomberos de ladrillo rojo con camiones en sus garajes. Construye uno nuevo para verlo. Además: simulacros de incendio y agua desde tus camiones."
     },
     {
-      "key": "fd_new_132_first",
-      "text": "Novedad: ¡simulacros de incendio! Inicia uno en el mapa Seguridad contra incendios: nada resulta dañado. Los camiones de bomberos van al incendio, los autos ceden el paso y lanzan agua. Los incendios grandes pueden extenderse. La dificultad Dinámica se adapta a tu ciudad."
+      "key": "fd_new_140_older",
+      "text": "Novedad: un parque de bomberos de ladrillo rojo con camiones en sus garajes. Construye uno nuevo para verlo. Además: simulacros, autos que ceden el paso y agua desde tus camiones."
+    },
+    {
+      "key": "fd_new_140_first",
+      "text": "Novedad: ¡camiones de bomberos! Esperan en los garajes de tu nuevo parque de ladrillo rojo, cruzan el tráfico y lanzan agua. Prueba un simulacro en el mapa de seguridad contra incendios."
     },
     {
       "key": "fd_guide_2",
-      "text": "Construye un Parque de bomberos: menú Servicios públicos, junto a la Comisaría de policía. Los primeros incendios llegan después de 6 meses, o poco después de abrir tu primer parque. ¿No quieres esperar? Inicia un simulacro de incendio en el mapa Seguridad contra incendios."
+      "text": "Construye un Parque de bomberos: menú Servicios públicos, junto a la Comisaría de policía. Primeros incendios: tras 12 meses, o 3 meses después de abrir tu primer parque."
     },
     {
       "key": "fd_guide_3",
-      "text": "La llama del menú de mapas (abajo a la izquierda) abre el mapa de seguridad contra incendios. Verde: seguro. Amarillo: dudoso. Rojo: perdido. Puedes cambiar o quitar los incendios en las opciones de este mod."
+      "text": "Un camión en un garaje abierto está libre. Un garaje vacío: ese camión ha salido."
+    },
+    {
+      "key": "fd_guide_4",
+      "text": "La llama del menú de mapas (abajo izquierda) abre el mapa de seguridad contra incendios: verde, seguro; rojo, perdido. Haz allí un simulacro. Los incendios se cambian en las opciones del mod."
     },
     {
       "key": "fd_guide_next",
@@ -327,6 +343,18 @@
     {
       "key": "fd_other_line",
       "text": "Los parques vienen de otra fuente: este mod no los protege en tu partida guardada."
+    },
+    {
+      "key": "fd_lost_title",
+      "text": "Parques de bomberos no restaurados"
+    },
+    {
+      "key": "fd_lost_text_one",
+      "text": "1 parque de bomberos sigue como comisaría de policía en esta ciudad. Fire Department no pudo iniciarse. Reinicia el juego. Si vuelve a pasar, abre la consola (F7), pulsa Copy y publica el texto en Steam."
+    },
+    {
+      "key": "fd_lost_text",
+      "text": "{0} parques de bomberos siguen como comisarías de policía en esta ciudad. Fire Department no pudo iniciarse. Reinicia el juego. Si vuelve a pasar, abre la consola (F7), pulsa Copy y publica el texto en Steam."
     },
     {
       "key": "fd_vote_title",

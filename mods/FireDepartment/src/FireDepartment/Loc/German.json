@@ -209,32 +209,48 @@
       "text": "Sirene"
     },
     {
+      "key": "fd_opt_station",
+      "text": "Eigenes Gebäude für neue Feuerwachen"
+    },
+    {
+      "key": "fd_opt_parked",
+      "text": "Wagen an der Wache"
+    },
+    {
       "key": "fd_new_title",
       "text": "Neu in Fire Department"
     },
     {
-      "key": "fd_new_132",
-      "text": "Neu: Brandübungen! Öffne die Karte Brandschutz und starte eine Übung: deine Wagen fahren los, spritzen Wasser, und nichts wird beschädigt. Feuer und Wagenlichter leuchten jetzt die ganze Nacht."
+      "key": "fd_new_140",
+      "text": "Neu: deine eigene Feuerwache aus rotem Backstein! Freie Wagen warten in den offenen Garagen und rücken aus, wenn es brennt. Baue eine neue Wache, um sie zu sehen."
     },
     {
-      "key": "fd_new_132_130",
-      "text": "Neu: Brandübungen! Starte eine auf der Karte Brandschutz: nichts wird beschädigt. Wagen spritzen Wasser. Eine Feuerwehr, die zu spät kommt, rettet das Gebäude, aber es bleibt monatelang beschädigt. Feuer und Wagenlichter leuchten jetzt die ganze Nacht."
+      "key": "fd_new_140_130",
+      "text": "Neu: eine Feuerwache aus rotem Backstein mit Wagen in den Garagen. Baue eine neue, um sie zu sehen. Außerdem: Brandübungen auf der Brandschutzkarte, und Brände leuchten die ganze Nacht."
     },
     {
-      "key": "fd_new_132_older",
-      "text": "Neu: Brandübungen! Starte eine auf der Karte Brandschutz: nichts wird beschädigt. Autos machen Platz, große Brände können sich ausbreiten. Die Schwierigkeit Dynamisch passt sich deiner Stadt an. Feuer und Wagenlichter leuchten jetzt die ganze Nacht."
+      "key": "fd_new_140_120",
+      "text": "Neu: eine Feuerwache aus rotem Backstein mit Wagen in den Garagen. Baue eine neue, um sie zu sehen. Außerdem: Brandübungen und Wasser aus deinen Wagen."
     },
     {
-      "key": "fd_new_132_first",
-      "text": "Neu: Brandübungen! Starte eine auf der Karte Brandschutz: nichts wird beschädigt. Feuerwehrwagen fahren zum Brand, Autos machen Platz, und sie spritzen Wasser. Große Brände können sich ausbreiten. Die Schwierigkeit Dynamisch passt sich deiner Stadt an."
+      "key": "fd_new_140_older",
+      "text": "Neu: eine Feuerwache aus rotem Backstein mit Wagen in den Garagen. Baue eine neue, um sie zu sehen. Außerdem: Brandübungen, Autos, die Platz machen, und Wasser aus deinen Wagen."
+    },
+    {
+      "key": "fd_new_140_first",
+      "text": "Neu: Feuerwehrwagen! Sie warten in den Garagen deiner neuen Wache aus rotem Backstein, fahren durch den Verkehr und spritzen Wasser. Teste eine Brandübung auf der Brandschutzkarte."
     },
     {
       "key": "fd_guide_2",
-      "text": "Baue eine Feuerwache: Menü „Öffentliche Einrichtungen“, neben der Polizeiwache. Die ersten Brände kommen nach 6 Monaten oder kurz nach Eröffnung deiner ersten Wache. Keine Zeit zu warten? Starte eine Brandübung auf der Karte Brandschutz."
+      "text": "Baue eine Feuerwache: Menü „Öffentliche Einrichtungen“, neben der Polizeiwache. Die ersten Brände kommen nach 12 Monaten oder 3 Monate nach Eröffnung deiner ersten Wache."
     },
     {
       "key": "fd_guide_3",
-      "text": "Die Flamme im Kartenmenü (unten links) öffnet die Brandschutzkarte. Grün: sicher. Gelb: unsicher. Rot: verloren. In den Optionen dieses Mods kannst du Brände anpassen oder ausschalten."
+      "text": "Ein Wagen in einer offenen Garage ist frei. Eine leere Garage: Dieser Wagen ist unterwegs."
+    },
+    {
+      "key": "fd_guide_4",
+      "text": "Die Flamme im Kartenmenü (unten links) öffnet die Brandschutzkarte: Grün ist sicher, Rot ist verloren. Starte dort eine Brandübung. Brände kannst du in den Mod-Optionen ändern."
     },
     {
       "key": "fd_guide_next",
@@ -327,6 +343,18 @@
     {
       "key": "fd_other_line",
       "text": "Die Feuerwachen stammen aus einer anderen Quelle: Diese Mod schützt sie nicht in deinem Spielstand."
+    },
+    {
+      "key": "fd_lost_title",
+      "text": "Feuerwachen nicht wiederhergestellt"
+    },
+    {
+      "key": "fd_lost_text_one",
+      "text": "1 Feuerwache bleibt in dieser Stadt eine Polizeiwache. Fire Department konnte nicht starten. Starte das Spiel neu. Passiert es wieder, öffne die Konsole (F7), drücke Copy und poste den Text auf Steam."
+    },
+    {
+      "key": "fd_lost_text",
+      "text": "{0} Feuerwachen bleiben in dieser Stadt Polizeiwachen. Fire Department konnte nicht starten. Starte das Spiel neu. Passiert es wieder, öffne die Konsole (F7), drücke Copy und poste den Text auf Steam."
     },
     {
       "key": "fd_vote_title",

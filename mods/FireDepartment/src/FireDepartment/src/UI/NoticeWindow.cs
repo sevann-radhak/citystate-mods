@@ -64,6 +64,13 @@ namespace FireDepartment.UI
             current = new NoticeWindow(Texts.Get("fd_other_title"), Texts.Get("fd_other_text"), Texts.Get("fd_guide_close"), null, null, null);
         }
 
+        /// <summary>Stations of the save stay police stations, because the mod could not start them.</summary>
+        internal static void OpenLostStations(int count)
+        {
+            if (IsOpen) return;
+            current = new NoticeWindow(Texts.Get("fd_lost_title"), count == 1 ? Texts.Get("fd_lost_text_one") : Texts.Get("fd_lost_text", count), Texts.Get("fd_guide_close"), null, null, null);
+        }
+
         /// <summary>The request for a vote on Steam. It is asked only once: opening the window sets the setting.</summary>
         internal static void OpenVote()
         {

@@ -60,6 +60,7 @@ namespace FireDepartment.Core
                 case VehiclePhase.Driving: return "driving";
                 case VehiclePhase.OnSite: return "onsite";
                 case VehiclePhase.Returning: return "returning";
+                case VehiclePhase.Ready: return "station";
                 default: return null;
             }
         }

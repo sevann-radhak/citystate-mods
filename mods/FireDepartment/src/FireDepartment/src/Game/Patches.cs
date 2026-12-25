@@ -4,6 +4,7 @@ using System.Reflection;
 using System.Runtime.CompilerServices;
 using FireDepartment.UI;
 using HarmonyLib;
+using Unity.Collections;
 using UnityEngine;
 
 namespace FireDepartment.Game
@@ -25,6 +26,9 @@ namespace FireDepartment.Game
         /// <summary>True when the game takes our own value for the fire safety map. Without it there is no map.</summary>
         internal static bool MapReady { get; private set; }
 
+        /// <summary>True when the game takes our style, our garages and our gaps in the fence. Without one of them our own building is off.</summary>
+        internal static bool OwnBuildingReady { get; private set; }
+
         internal static void Apply(Harmony harmony)
         {
             bool hidden = Add(harmony, typeof(DataConverter), nameof(DataConverter.PackLots), postfix: nameof(AfterPackLots));
@@ -41,6 +45,18 @@ namespace FireDepartment.Game
             Add(harmony, typeof(Economy), nameof(Economy.DevelopLot), prefix: nameof(BeforeDevelopLot));
             Add(harmony, typeof(VPIGBuildingRecordBuilder), nameof(VPIGBuildingRecordBuilder.ResolveColor), new[] { typeof(LotUnit) }, postfix: nameof(AfterResolveColor));
             Add(harmony, typeof(VPIGBuildingRecordBuilder), nameof(VPIGBuildingRecordBuilder.ResolveWeathering), new[] { typeof(LotUnit) }, postfix: nameof(AfterResolveWeathering));
+
+            bool style = Add(harmony, typeof(LotBuilding), nameof(LotBuilding.PickStyles), new[] { typeof(LotUnit), typeof(Vector2Int) }, postfix: nameof(AfterPickStyles));
+            bool garages = Add(harmony, typeof(LotBuilding), nameof(LotBuilding.GetSubSet), new[] { typeof(LotUnit), typeof(int), typeof(BlockData) }, postfix: nameof(AfterGetSubSet));
+            bool fence = Add(harmony, typeof(LotBuilding), nameof(LotBuilding.BuildParkingFence), new[] { typeof(LotUnit) },
+                prefix: nameof(BeforeBuildParkingFence), postfix: nameof(AfterBuildParkingFence));
+            bool carPark = Add(harmony, typeof(LotParking), nameof(LotParking.ReadParkingTiles), new[] { typeof(LotUnit), typeof(NativeArray<byte>), typeof(int) },
+                postfix: nameof(AfterReadParkingTiles));
+            bool parking = Add(harmony, typeof(LotParking), nameof(LotParking.DesignSurfaceParking), new[] { typeof(LotUnit) },
+                postfix: nameof(AfterDesignSurfaceParking));
+            bool props = Add(harmony, typeof(VPIGPropManager), nameof(VPIGPropManager.Register), new[] { typeof(object), typeof(GameObject), typeof(Matrix4x4), typeof(int) },
+                prefix: nameof(BeforeRegisterProp));
+            OwnBuildingReady = style && garages && fence && carPark && parking && props;
         }
 
         private static bool Add(Harmony harmony, Type type, string name, Type[] parameters = null, string prefix = null, string postfix = null)
@@ -79,6 +95,62 @@ namespace FireDepartment.Game
         private static void BeforeCatalogBuild(Assets __0)
         {
             ModLog.Try("Station style", () => StationContent.AddFamily(__0));
+        }
+
+        // ---------- our own station building: style, garages and the fence before them ----------
+
+        private static void AfterPickStyles(LotUnit __0)
+        {
+            ModLog.Try("Style of a new station", () => StationContent.PickStyle(__0.data));
+        }
+
+        // The game asks this for each block of each building: only the ground floor of our own building goes on.
+        private static void AfterGetSubSet(LotUnit __0, int __1, BlockData __2, ref byte __result)
+        {
+            if (__1 != 0 || !StationFront.IsBrick(__0)) return;
+            try
+            {
+                __result = StationFront.RowOf(__0, __2, __result);
+            }
+            catch (Exception ex)
+            {
+                ModLog.Error("Garages of a station", ex);
+            }
+        }
+
+        private static void BeforeBuildParkingFence(LotUnit __0, out int __state) => __state = __0.propAtlas.Count;
+
+        private static void AfterBuildParkingFence(LotUnit __0, int __state)
+        {
+            if (StationFront.IsBrick(__0)) ModLog.Try("Fence before the garages", () => StationFront.OpenFence(__0, __state));
+        }
+
+        // The way of the trucks before the garages: the car park is planned around it, then the tiles are walk.
+        private static void AfterReadParkingTiles(LotUnit __0, NativeArray<byte> __1, int __2)
+        {
+            ModLog.Try("Way before the garages (car park)", () => StationFront.KeepWayFreeOfCarPark(__0, __1, __2));
+        }
+
+        private static void AfterDesignSurfaceParking(LotParking __instance, LotUnit __0)
+        {
+            ModLog.Try("Way before the garages (walk)", () => StationFront.KeepWayFreeOfParking(__instance, __0));
+        }
+
+        // Lamps, planters and cabinets of the lot are not placed where a garage needs the way, and no lamp of the street before it.
+        // Only the drawing changes: the game places the props again from the lot and the road. Other owners pass.
+        private static bool BeforeRegisterProp(object __0, Matrix4x4 __2)
+        {
+            if (!(__0 is LotUnit) && !(__0 is SplineComputer)) return true;
+            try
+            {
+                Vector3 at = __2.MultiplyPoint3x4(Vector3.zero);
+                return __0 is LotUnit lot ? !StationFront.BlocksAnyGarage(lot, at) : !StationFront.HidesRoadLamp((SplineComputer)__0, at);
+            }
+            catch (Exception ex)
+            {
+                ModLog.Error("Props before the garages", ex);
+                return true;
+            }
         }
 
         // ---------- icon of the station on the map ----------
