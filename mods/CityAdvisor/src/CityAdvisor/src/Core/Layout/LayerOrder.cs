@@ -19,5 +19,14 @@ namespace CityAdvisor.src.Core.Layout
             }
             return (windowLayer, windowOrder - 1);
         }
+
+        /// <summary>
+        /// 1.8.1: the layer and order of the canvas of the cards: over the windows and over the alerts. Another mod can draw its icons
+        /// at the order of the alerts. With the same order as them, which one is on top is not certain.
+        /// </summary>
+        public static (int Layer, int Order) CardsOf(int alertLayer, int alertOrder, int windowLayer, int windowOrder)
+        {
+            return (windowLayer, (alertLayer == windowLayer ? Math.Max(alertOrder, windowOrder) : windowOrder) + 1);
+        }
     }
 }

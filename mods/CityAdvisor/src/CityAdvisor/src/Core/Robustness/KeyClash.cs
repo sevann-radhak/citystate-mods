@@ -16,7 +16,7 @@ namespace CityAdvisor.src.Core.Robustness
         /// </summary>
         public static IReadOnlyList<string> OwnersOf(int ours, IEnumerable<(string Owner, int Key, bool Self)> keys)
         {
-            if (keys == null)
+            if (keys == null || ours == 0)   // 1.8.1: 0 is KeyCode.None: a key that is not set is shared with nobody
             {
                 return Array.Empty<string>();
             }

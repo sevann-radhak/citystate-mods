@@ -239,7 +239,10 @@ namespace CityAdvisor.src.Core.Outcomes
     /// <summary>1.8.0: the lot card lines of a lot event. Pure logic.</summary>
     public static class LotEventText
     {
-        /// <summary>The lines of the event: the state, then the land value when it is 0.5 or more.</summary>
+        /// <summary>
+        /// The lines of the event: the state, then the land value when it is 0.5 or more. 1.8.1: a lot that only loses value has one
+        /// line, City Advisor's. The other mod's sentence said the same again, in the game's language.
+        /// </summary>
         public static IReadOnlyList<string> Lines(LotEvent e, TextFormatter text)
         {
             var lines = new List<string>();
@@ -271,11 +274,6 @@ namespace CityAdvisor.src.Core.Outcomes
             {
                 lines.Add(text.Get(TextKeys.LotEventLandValue, Rounding.Whole(e.LandValue)));
             }
-            if (e.Kind == LotEventKind.None && !string.IsNullOrEmpty(e.Text))
-            {
-                lines.Add(e.Text);
-            }
-
             return lines;
         }
 
@@ -297,14 +295,15 @@ namespace CityAdvisor.src.Core.Outcomes
             }
             if (list == null)
             {
-                // "Fire on this lot" only when it is so: a lot that only loses value (or has an unknown state) has its first line as title.
+                // "Fire on this lot" only when it is so. 1.8.1: a lot that only loses value has a short title. An unknown state has its first line as title.
                 bool fire = e.Kind is LotEventKind.Burning or LotEventKind.Damaged or LotEventKind.Held;
+                bool valueOnly = e.Kind == LotEventKind.None;
                 list = new LotListView
                 {
-                    Title = fire ? text.Get(TextKeys.LotEventTitle) : lines[0],
+                    Title = fire ? text.Get(TextKeys.LotEventTitle) : valueOnly ? text.Get(TextKeys.LotEventValueTitle) : lines[0],
                     Lines = new List<LotListLine>(),
                 };
-                if (!fire)
+                if (!fire && !valueOnly)
                 {
                     List<string> rest = new(lines);
                     rest.RemoveAt(0);

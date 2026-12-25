@@ -5399,6 +5399,22 @@
     {
       "key": "cityadvisor.whatsnew.v180.trucks.body",
       "text": "เมื่อมี Fire Department ติดตามรถทุกคันและเส้นทางได้"
+    },
+    {
+      "key": "cityadvisor.lotEvent.valueTitle",
+      "text": "มูลค่าที่ดินที่เสียไป"
+    },
+    {
+      "key": "cityadvisor.keyNotice.title",
+      "text": "ม็อดสองตัวใช้ปุ่มเดียวกัน"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v181.keys.title",
+      "text": "คำเตือนปุ่มซ้ำ"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v181.keys.body",
+      "text": "City Advisor จะแจ้งเมื่อม็อดอื่นใช้ปุ่มเดียวกัน"
     }
   ]
 }

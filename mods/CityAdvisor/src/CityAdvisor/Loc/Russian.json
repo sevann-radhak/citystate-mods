@@ -5399,6 +5399,22 @@
     {
       "key": "cityadvisor.whatsnew.v180.trucks.body",
       "text": "С Fire Department следите за каждой машиной и её маршрутом."
+    },
+    {
+      "key": "cityadvisor.lotEvent.valueTitle",
+      "text": "Потеря стоимости земли"
+    },
+    {
+      "key": "cityadvisor.keyNotice.title",
+      "text": "Два мода используют одну клавишу"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v181.keys.title",
+      "text": "Предупреждение об общей клавише"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v181.keys.body",
+      "text": "City Advisor сообщит, если другой мод использует его клавишу."
     }
   ]
 }

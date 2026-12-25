@@ -35,6 +35,7 @@ namespace CityAdvisor.src.Core.Settings
         public bool welcomeDone;                // The welcome tour was finished or skipped: it is not shown again on start.
         public int theme;                       // 1.2.1: 0 = light, 1 = dark (UiTheme).
         public string lastSeenVersion;          // 1.2.1: the last version whose "What's new" window the player saw. Null = never.
+        public string keyNoticeSeen;            // 1.8.1: the shared keys of the last notice the player closed (KeyNotice.Signature).
         public List<string> seenNew = new();    // 1.2.1: ids of the NEW chips already clicked (WhatsNew.ChipIds).
         public bool homeCard = true;            // 1.3.1: wealth card beside the game's panel of a home (P1)
         public int newCityLoads;                // 1.2.1: city loads since the update; the NEW chips go away after three.

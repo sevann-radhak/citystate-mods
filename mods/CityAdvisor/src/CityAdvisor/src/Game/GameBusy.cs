@@ -235,6 +235,44 @@ namespace CityAdvisor.src.Game
         }
 
         /// <summary>
+        /// 1.8.1: the rectangles, in screen pixels, of every open window on the mod's UI parent: City Advisor's, the game's and other
+        /// mods'. A hidden window does not count. A failure gives no rectangles. Never throws.
+        /// </summary>
+        public static List<Rect> OpenWindowRects()
+        {
+            var rects = new List<Rect>();
+            try
+            {
+                Transform parent = SGModUIResources._?.parent;
+                if (parent == null)
+                {
+                    return rects;
+                }
+                Canvas canvas = parent.GetComponentInParent<Canvas>();
+                Canvas root = canvas != null ? canvas.rootCanvas : null;
+                Camera cam = root != null && root.renderMode != RenderMode.ScreenSpaceOverlay ? root.worldCamera : null;
+                var corners = new Vector3[4];
+                for (int i = 0; i < parent.childCount; i++)
+                {
+                    if (!(parent.GetChild(i) is RectTransform child) || !child.gameObject.activeInHierarchy
+                        || !child.name.StartsWith("Window ", StringComparison.Ordinal))
+                    {
+                        continue;
+                    }
+                    child.GetWorldCorners(corners);
+                    Vector2 low = RectTransformUtility.WorldToScreenPoint(cam, corners[0]);
+                    Vector2 high = RectTransformUtility.WorldToScreenPoint(cam, corners[2]);
+                    rects.Add(Rect.MinMaxRect(low.x, low.y, high.x, high.y));
+                }
+            }
+            catch (Exception)
+            {
+                rects.Clear();
+            }
+            return rects;
+        }
+
+        /// <summary>
         /// 1.7.0 A5: an active window of the game or of another mod is open on the mod's UI parent. The mod's own windows
         /// (<paramref name="own"/>) are compared by object and never count. The game's list of windows is private, so the
         /// parent's children named "Window " are used. Never throws.

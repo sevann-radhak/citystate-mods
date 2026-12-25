@@ -5399,6 +5399,22 @@
     {
       "key": "cityadvisor.whatsnew.v180.trucks.body",
       "text": "Fire Departmentがあると、各消防車とルートを追えます。"
+    },
+    {
+      "key": "cityadvisor.lotEvent.valueTitle",
+      "text": "失われた地価"
+    },
+    {
+      "key": "cityadvisor.keyNotice.title",
+      "text": "2つのMODが同じキーを使用"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v181.keys.title",
+      "text": "キー重複の警告"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v181.keys.body",
+      "text": "ほかのMODが同じキーを使うと、City Advisor が知らせます。"
     }
   ]
 }

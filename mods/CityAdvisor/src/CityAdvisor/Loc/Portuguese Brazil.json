@@ -5399,6 +5399,22 @@
     {
       "key": "cityadvisor.whatsnew.v180.trucks.body",
       "text": "Com Fire Department, siga cada caminhão e sua rota."
+    },
+    {
+      "key": "cityadvisor.lotEvent.valueTitle",
+      "text": "Valor do terreno perdido"
+    },
+    {
+      "key": "cityadvisor.keyNotice.title",
+      "text": "Dois mods usam a mesma tecla"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v181.keys.title",
+      "text": "Aviso de tecla repetida"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v181.keys.body",
+      "text": "O City Advisor avisa se outro mod usa a tecla dele."
     }
   ]
 }

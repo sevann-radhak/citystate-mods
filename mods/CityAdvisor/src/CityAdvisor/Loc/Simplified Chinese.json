@@ -5399,6 +5399,22 @@
     {
       "key": "cityadvisor.whatsnew.v180.trucks.body",
       "text": "有 Fire Department 时，可跟随每辆消防车及其路线。"
+    },
+    {
+      "key": "cityadvisor.lotEvent.valueTitle",
+      "text": "损失的地价"
+    },
+    {
+      "key": "cityadvisor.keyNotice.title",
+      "text": "两个模组使用同一个按键"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v181.keys.title",
+      "text": "按键冲突提醒"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v181.keys.body",
+      "text": "其他模组使用相同按键时，City Advisor 会提醒你。"
     }
   ]
 }

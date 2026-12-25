@@ -1,5 +1,7 @@
 using CityAdvisor.src.Core.Fleet;
+using CityAdvisor.src.Core.Layout;
 using System;
+using System.Collections.Generic;
 using System.Text;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -8,7 +10,7 @@ using UnityEngine.UI;
 namespace CityAdvisor.src.UI
 {
     /// <summary>
-    /// The card of the chosen vehicle (SPEC v8.5, 1c), on the canvas of the map markers. The same window kit and
+    /// The card of the chosen vehicle (SPEC v8.5, 1c), on its own canvas (1.8.1). The same window kit and
     /// colours as the panel: a teal title bar with the vehicle icon, its title ("Bus · Line 2") and a close button;
     /// a state chip; rows with a small grey label over the value; the bus bar of the line; the buttons "Go to
     /// destination", "Show route" and "Follow". The texts wrap. It opens beside the vehicle and stays inside the
@@ -121,8 +123,9 @@ namespace CityAdvisor.src.UI
         /// <summary>
         /// Puts the card beside the vehicle for this frame. Without a place (the vehicle is gone) the card stays at the
         /// last one. A card the player dragged stays where it is. The card is kept inside the canvas.
+        /// 1.8.1: it stands above the game's bottom bar and beside the open windows (canvas units).
         /// </summary>
-        public void Project(MapMarkers map, Camera cam, Vector3? world)
+        public void Project(MapMarkers map, Camera cam, Vector3? world, IReadOnlyList<Box> windows)
         {
             if (root == null || cam == null)
             {
@@ -145,26 +148,20 @@ namespace CityAdvisor.src.UI
             }
 
             Rect rect = map.CanvasRect.rect;
-            Vector2 local = root.anchoredPosition;
-            if (!dragged)
+            var area = new Box(rect.xMin, rect.yMin, rect.xMax, rect.yMax);
+            (float X, float Y) place;
+            if (dragged)
+            {
+                place = VehicleCardPlace.Inside(area, root.anchoredPosition.x, root.anchoredPosition.y, Width, height);
+            }
+            else
             {
                 Vector3 screen = cam.WorldToScreenPoint(lastWorld);
-                if (screen.z <= 0f || !map.ToCanvas(screen, out local))
-                {
-                    local = new Vector2(0f, rect.yMin + (height / 2f) + 40f);   // Behind the camera: bottom centre
-                }
-                else
-                {
-                    // Beside the vehicle: on its right, or on its left near the right edge.
-                    float right = local.x + Gap + (Width / 2f);
-                    local.x = right + (Width / 2f) < rect.xMax - 20f ? right : local.x - Gap - (Width / 2f);
-                }
+                place = screen.z > 0f && map.ToCanvas(screen, out Vector2 local)
+                    ? VehicleCardPlace.Beside(area, windows, local.x, local.y, Width, height, Gap)
+                    : VehicleCardPlace.Inside(area, 0f, rect.yMin, Width, height);   // Behind the camera: bottom centre
             }
-
-            const float margin = 20f;
-            local.x = Mathf.Clamp(local.x, rect.xMin + (Width / 2f) + margin, rect.xMax - (Width / 2f) - margin);
-            local.y = Mathf.Clamp(local.y, rect.yMin + (height / 2f) + margin, rect.yMax - (height / 2f) - margin);
-            root.anchoredPosition = local;
+            root.anchoredPosition = new Vector2(place.X, place.Y);
             root.SetAsLastSibling();
         }
 

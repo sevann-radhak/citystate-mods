@@ -5399,6 +5399,22 @@
     {
       "key": "cityadvisor.whatsnew.v180.trucks.body",
       "text": "Mit Fire Department folgst du jedem Fahrzeug und seiner Route."
+    },
+    {
+      "key": "cityadvisor.lotEvent.valueTitle",
+      "text": "Verlorener Bodenwert"
+    },
+    {
+      "key": "cityadvisor.keyNotice.title",
+      "text": "Zwei Mods nutzen dieselbe Taste"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v181.keys.title",
+      "text": "Warnung: gleiche Taste"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v181.keys.body",
+      "text": "City Advisor meldet, wenn eine andere Mod seine Taste nutzt."
     }
   ]
 }

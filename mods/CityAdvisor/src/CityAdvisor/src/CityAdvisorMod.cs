@@ -6,6 +6,7 @@ using CityAdvisor.src.Core.Domain;
 using CityAdvisor.src.Core.Fleet;
 using CityAdvisor.src.Core.Outcomes;
 using CityAdvisor.src.Core.History;
+using CityAdvisor.src.Core.Layout;
 using CityAdvisor.src.Core.Localization;
 using CityAdvisor.src.Core.Pipeline;
 using CityAdvisor.src.Core.Robustness;
@@ -278,12 +279,12 @@ namespace CityAdvisor.src
         (string Markers, string Panel) IPanelHost.KeyLabels => (KeyLabel(markersKey), KeyLabel(windowKey));
         IReadOnlyList<OtherModBuilding> IPanelHost.OtherModBuildings => otherModBuildings;
 
-        /// <summary>Design 2.5: one line per City Advisor key that another mod also uses. Empty when none does. A failure gives no lines.</summary>
-        private List<string> KeyClashTexts()
+        /// <summary>1.8.1: the keys of City Advisor that another mod also uses. Null when the game's list cannot be read.</summary>
+        private List<(SGModKey Key, string Owner)> KeyClashes()
         {
-            var lines = new List<string>();
             try
             {
+                var clashes = new List<(SGModKey Key, string Owner)>();
                 var keys = SGModAPI.Keys
                     .Select(k => (Owner: k.mod?.Mod?.Title ?? k.mod?.Name, Key: (int)k.key, Self: ReferenceEquals(k, markersKey) || ReferenceEquals(k, windowKey)))
                     .ToList();
@@ -291,15 +292,23 @@ namespace CityAdvisor.src
                 {
                     foreach (string owner in CityAdvisor.src.Core.Robustness.KeyClash.OwnersOf((int)mine.key, keys))
                     {
-                        lines.Add(formatter.Get(TextKeys.ConfigKeyClash, KeyLabel(mine), owner));
+                        clashes.Add((mine, owner));
                     }
                 }
+                return clashes;
             }
             catch (Exception)
             {
-                return new List<string>();
+                return null;
             }
-            return lines;
+        }
+
+        /// <summary>Design 2.5: one line per City Advisor key that another mod also uses. Empty when none does. A failure gives no lines.</summary>
+        private List<string> KeyClashTexts()
+        {
+            return (KeyClashes() ?? new List<(SGModKey Key, string Owner)>())
+                .Select(c => formatter.Get(TextKeys.ConfigKeyClash, KeyLabel(c.Key), c.Owner))
+                .ToList();
         }
 
         /// <summary>The short name of the key the player set for an action (the game's own binding).</summary>
@@ -613,7 +622,7 @@ namespace CityAdvisor.src
             map.TooltipOf = BuildingTooltip;
             vehicleMarkers.Create(map, OnVehicleClicked);
             follow.Clear();
-            card.Create(map.CanvasRect, ToggleFollow, ClearVehicle, GoToDestination, ToggleRoute);
+            card.Create(map.VehicleCardRect, ToggleFollow, ClearVehicle, GoToDestination, ToggleRoute);   // 1.8.1: its own canvas
             homeCard.Create(map.CardRect, CloseHomeCard, OpenCityClass);   // 1.7.0 A6: its own canvas, at the windows' order
             homeCardLot = homeCardClosedLot = homeCardForcedLot = -1;
             lotQueueContradictions = lotRuleContradictions = lotWorkContradictions = lotBrakeContradictions = 0;
@@ -640,6 +649,7 @@ namespace CityAdvisor.src
         public override void OnCityReady(bool loadedFromSave)
         {
             contractChecked = false;   // The game check runs at the first Tick of this city
+            keyNoticeChecked = false;   // 1.8.1
             ResetPipeline();           // A result of the city before is dropped
             cityReady = true;
             cityReadyAt = Time.realtimeSinceStartup;
@@ -676,6 +686,7 @@ namespace CityAdvisor.src
             panel.Close();
             settingsPanel.Close();
             welcome.Close();   // Not marked as done: the tour comes back in the next city while it is not finished
+            keyNoticeOpen = false;   // 1.8.1
             newsSession.Reset();   // The news were marked when they were shown: they do not come back in the next city
             welcomeResume = 0;
             button.Destroy();
@@ -949,6 +960,10 @@ namespace CityAdvisor.src
                         newsLogPending = true;
                         UnityEngine.Debug.Log("City Advisor: What's new " + WhatsNew.CurrentVersion + " not shown yet (game UI not ready or another window of the mod open); version not stored.");
                     }
+                }
+                else if (startup == StartupWindow.None && !keyNoticeChecked && !newsSession.Paused && !panel.IsOpen)
+                {
+                    TryKeyNotice();   // 1.8.1: after the tour and the news
                 }
             }
 
@@ -1875,6 +1890,11 @@ namespace CityAdvisor.src
         private int welcomeInterrupts;
         private readonly NewsSession newsSession = new();   // The "What's new" window of this session: marked when shown, reopened after a game tool
         private bool newsLogPending;                        // 1.7.1: the "not shown yet" line of the log is written once per run
+        private const int KeyNoticeLines = 2;               // 1.8.1: more shared keys are in the mod's options
+        private bool keyNoticeOpen;                         // The welcome window shows the key notice now
+        private bool keyNoticeChecked;                      // Looked at once per city; again after a game tool closed it
+        private int keyNoticeInterrupts;
+        private string keyNoticeSignature;
 
         /// <summary>
         /// A game tool or menu opened: hide the panel, markers and drawings. The open proposal is closed, except when only a
@@ -1900,14 +1920,23 @@ namespace CityAdvisor.src
             panel.SetVisible(false);
             if (welcome.IsOpen)
             {
-                welcomeResume = welcome.Step;
-                if (welcome.IsNews)
+                if (keyNoticeOpen)
                 {
-                    newsSession.Interrupted();
+                    keyNoticeOpen = false;
+                    keyNoticeInterrupts++;
+                    keyNoticeChecked = false;   // 1.8.1: it comes back when the tool closes
                 }
                 else
                 {
-                    welcomeInterrupts++;
+                    welcomeResume = welcome.Step;
+                    if (welcome.IsNews)
+                    {
+                        newsSession.Interrupted();
+                    }
+                    else
+                    {
+                        welcomeInterrupts++;
+                    }
                 }
                 welcome.Close();   // Not marked as done: the trigger opens it again at the same step
             }
@@ -1964,6 +1993,55 @@ namespace CityAdvisor.src
             welcomeResume = 0;
             welcomeInterrupts = 0;
             newsSession.Finished();
+        }
+
+        /// <summary>1.8.1: opens the notice of a key that another mod also uses. Once per set of shared keys (see KeyNotice).</summary>
+        private void TryKeyNotice()
+        {
+            List<(SGModKey Key, string Owner)> clashes = KeyClashes();
+            if (clashes == null)
+            {
+                keyNoticeChecked = true;
+                return;
+            }
+
+            string signature = KeyNotice.Signature(clashes.Select(c => (KeyLabel(c.Key), c.Owner)));
+            if (signature == null && !string.IsNullOrEmpty(settings.keyNoticeSeen))
+            {
+                settings.keyNoticeSeen = null;   // No key is shared now: if it comes back, the player sees it again
+                settingsSave.Request(Time.unscaledTime);
+            }
+            if (!KeyNotice.ShouldShow(signature, settings.keyNoticeSeen, keyNoticeInterrupts))
+            {
+                keyNoticeChecked = true;
+                return;
+            }
+
+            keyNoticeSignature = signature;
+            OpenKeyNotice();
+            if (keyNoticeOpen)
+            {
+                keyNoticeChecked = true;   // Not open (the game's UI is not ready): tried again at the next frame
+                UnityEngine.Debug.Log("City Advisor: shared key notice shown: " + signature);
+            }
+        }
+
+        private void OpenKeyNotice()
+        {
+            string body = string.Join("\n", KeyClashTexts().Take(KeyNoticeLines));
+            var cards = new[] { new WhatsNewCard(WhatsNew.CurrentVersion, TextKeys.KeyNoticeTitle, TextKeys.ConfigKeyClash, WhatsNewAction.None) };
+            welcome.OpenNews(key => key == TextKeys.ConfigKeyClash ? body : formatter.Get(key), formatter.Get(TextKeys.PanelTitle), cards,
+                FinishKeyNotice, null, 0);
+            keyNoticeOpen = welcome.IsOpen;
+        }
+
+        /// <summary>The player closed the notice (Close or the X): this set of shared keys is not shown again.</summary>
+        private void FinishKeyNotice()
+        {
+            keyNoticeOpen = false;
+            settings.keyNoticeSeen = keyNoticeSignature;
+            SaveSettings();
+            FlushSettings();
         }
 
         /// <summary>A button of a news card. Returns true when the window must close.</summary>
@@ -2076,7 +2154,11 @@ namespace CityAdvisor.src
                 int step = welcome.Step;
                 bool news = welcome.IsNews;
                 welcome.Close();
-                if (news)
+                if (keyNoticeOpen)
+                {
+                    OpenKeyNotice();   // 1.8.1
+                }
+                else if (news)
                 {
                     OpenNews(newsCards, step);
                 }
@@ -3267,6 +3349,22 @@ namespace CityAdvisor.src
             }
         }
 
+        private const float CardWindowsEvery = 0.25f;
+        private IReadOnlyList<Box> cardWindows = Array.Empty<Box>();
+        private float nextCardWindows;
+
+        /// <summary>1.8.1: the open windows in canvas units, read four times per second while the vehicle card is open.</summary>
+        private IReadOnlyList<Box> CardWindows()
+        {
+            if (Time.unscaledTime >= nextCardWindows)
+            {
+                nextCardWindows = Time.unscaledTime + CardWindowsEvery;
+                cardWindows = GameBusy.OpenWindowRects().Select(map.ScreenToCanvas)
+                    .Select(r => new Box(r.xMin, r.yMin, r.xMax, r.yMax)).ToList();
+            }
+            return cardWindows;
+        }
+
         /// <summary>
         /// Every frame: the card stands above the chosen vehicle, and while it is followed the camera keeps the
         /// vehicle in the free map area (beside the panel). A gone vehicle leaves the card where it was.
@@ -3290,7 +3388,7 @@ namespace CityAdvisor.src
                 world = new Vector3(last.X, last.Y + VehicleMarkers.Lift, last.Z);
             }
 
-            card.Project(map, cam, world);
+            card.Project(map, cam, world, CardWindows());
             if (follow.Following && world.HasValue)
             {
                 // 1.8.0: a click on another button stops the follow after the wait, when the camera was moved far by others.

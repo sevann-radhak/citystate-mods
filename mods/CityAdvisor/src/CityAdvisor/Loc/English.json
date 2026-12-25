@@ -5395,6 +5395,22 @@
     {
       "key": "cityadvisor.whatsnew.v180.trucks.body",
       "text": "With Fire Department, follow each truck and its route."
+    },
+    {
+      "key": "cityadvisor.lotEvent.valueTitle",
+      "text": "Land value lost"
+    },
+    {
+      "key": "cityadvisor.keyNotice.title",
+      "text": "Two mods use the same key"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v181.keys.title",
+      "text": "Shared key warning"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v181.keys.body",
+      "text": "City Advisor tells you when another mod uses its key."
     }
   ]
 }

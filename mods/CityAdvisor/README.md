@@ -2,7 +2,15 @@
 
 A read-only advisor for Citystate Metropolis. It shows public services, explains problems, and proposes where to build next. It never changes the city.
 
-**Version:** 1.8.0 · **Languages:** 14 · **Tests:** 1974 (+29 local contract tests) · **License:** MIT
+**Version:** 1.8.1 · **Languages:** 14 · **Tests:** 1989 (+29 local contract tests) · **License:** MIT
+
+## Changes in 1.8.1
+
+- **Shared key warning.** If another mod uses the same key as City Advisor, a window tells you when the city opens. It shows once for each set of shared keys. City Advisor only sees the keys that a mod registers in the game.
+- **Vehicle card.** It stays above the game's bottom bar and beside the open windows. Map icons of other mods no longer cover it.
+- **Land value.** A lot that only loses value shows one line, in City Advisor's language.
+- **Fix.** A key that is not set no longer counts as a shared key.
+- **Tutorials.** What's new: one short 1.8.1 card, at most 15 s from any older version. The welcome tour does not change.
 
 ## Changes in 1.8.0
 

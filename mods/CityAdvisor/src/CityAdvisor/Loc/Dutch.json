@@ -5399,6 +5399,22 @@
     {
       "key": "cityadvisor.whatsnew.v180.trucks.body",
       "text": "Met Fire Department volg je elke wagen en zijn route."
+    },
+    {
+      "key": "cityadvisor.lotEvent.valueTitle",
+      "text": "Verloren grondwaarde"
+    },
+    {
+      "key": "cityadvisor.keyNotice.title",
+      "text": "Twee mods gebruiken dezelfde toets"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v181.keys.title",
+      "text": "Waarschuwing: gedeelde toets"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v181.keys.body",
+      "text": "City Advisor meldt het als een andere mod zijn toets gebruikt."
     }
   ]
 }

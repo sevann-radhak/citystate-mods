@@ -5399,6 +5399,22 @@
     {
       "key": "cityadvisor.whatsnew.v180.trucks.body",
       "text": "Con Fire Department, segui ogni camion e il percorso."
+    },
+    {
+      "key": "cityadvisor.lotEvent.valueTitle",
+      "text": "Valore del terreno perso"
+    },
+    {
+      "key": "cityadvisor.keyNotice.title",
+      "text": "Due mod usano lo stesso tasto"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v181.keys.title",
+      "text": "Avviso tasto condiviso"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v181.keys.body",
+      "text": "City Advisor ti avvisa se un'altra mod usa il suo tasto."
     }
   ]
 }

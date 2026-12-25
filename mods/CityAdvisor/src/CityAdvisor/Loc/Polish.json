@@ -5399,6 +5399,22 @@
     {
       "key": "cityadvisor.whatsnew.v180.trucks.body",
       "text": "Z Fire Department śledzisz każdy wóz i jego trasę."
+    },
+    {
+      "key": "cityadvisor.lotEvent.valueTitle",
+      "text": "Utracona wartość gruntu"
+    },
+    {
+      "key": "cityadvisor.keyNotice.title",
+      "text": "Dwa mody używają tego samego klawisza"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v181.keys.title",
+      "text": "Ostrzeżenie o wspólnym klawiszu"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v181.keys.body",
+      "text": "City Advisor informuje, gdy inny mod używa jego klawisza."
     }
   ]
 }
