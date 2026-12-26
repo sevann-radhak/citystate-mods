@@ -21,6 +21,9 @@ namespace CityChallenges
         /// <summary>The save read by OnLoadData. Taken by the city ready step. Null when there is no save for this mod.</summary>
         private static LoadResult loaded;
 
+        /// <summary>The paths file read by OnLoadData. Taken by the city ready step. Null when there is no save for this mod.</summary>
+        private static RewardsState loadedRewards;
+
         /// <summary>The options of the mod. Loaded once, with the mod.</summary>
         internal static ModSettings Settings { get; private set; }
 
@@ -52,7 +55,9 @@ namespace CityChallenges
         {
             // Can come before OnSceneReady, so it only keeps the result.
             ModLog.Try("Saved city", () => loaded = ChallengeRunner.ReadSave(folder));
-            ModLog.Try("Saved city folder", () => PreviousSave.Remember(folder, loaded != null && !loaded.CanCount));
+            ModLog.Try("Saved paths", () => loadedRewards = ChallengeRunner.ReadRewards(folder));
+            ModLog.Try("Saved city folder", () => PreviousSave.Remember(folder, loaded != null && !loaded.CanCount,
+                loadedRewards != null && loadedRewards.NotOpened));
         }
 
         public override void OnCityReady(bool loadedFromSave)
@@ -62,7 +67,7 @@ namespace CityChallenges
             ModLog.Try("Challenge runner start", () =>
             {
                 LoadResult result = TakeLoaded();
-                ChallengeRunner.Current?.CityReady(Catalog, result);
+                ChallengeRunner.Current?.CityReady(Catalog, result, TakeLoadedRewards());
             });
         }
 
@@ -75,6 +80,7 @@ namespace CityChallenges
         {
             cityReady = false;
             loaded = null;
+            loadedRewards = null;
             ModLog.Try("Saved city folder", PreviousSave.Forget);
             ModLog.Try("Drop city", ChallengeRunner.Drop);
             CityReader.ForgetCity();
@@ -86,12 +92,13 @@ namespace CityChallenges
             ModLog.Try("Language texts", ModTexts.Reload);
             ModLog.Try("Language panel", FollowPanel.Refresh);
             ModLog.Try("Language window", ChallengeWindow.Refresh);
+            ModLog.Try("Language paths", PathWindow.Refresh);
         }
 
         /// <summary>Escape: closes the guide or the window, whichever is open. Returns true only when one was closed.</summary>
         private static bool CloseOwnWindow()
         {
-            return ChallengeWindow.CloseIfOpen() || WelcomeGuide.CloseIfOpen() || WhatsNew.CloseIfOpen();
+            return PathWindow.CloseIfOpen() || ChallengeWindow.CloseIfOpen() || WelcomeGuide.CloseIfOpen() || WhatsNew.CloseIfOpen();
         }
 
         public override void OnSettingsUI(SGModSettingsUI ui)
@@ -115,6 +122,14 @@ namespace CityChallenges
         {
             LoadResult result = loaded ?? CityLoad.Read(null, null);
             loaded = null;
+            return result;
+        }
+
+        /// <summary>The paths of the city: the file read at load, or a new state for a city without a file. Taken once per city.</summary>
+        private static RewardsState TakeLoadedRewards()
+        {
+            RewardsState result = loadedRewards ?? new RewardsState();
+            loadedRewards = null;
             return result;
         }
 

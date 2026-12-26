@@ -26,6 +26,11 @@ namespace CityChallenges.UI
                 settings.yearlyFireworks = on;
                 OptionsFile.Save();
             });
+            ui.AddToggle(ModTexts.Get(TextKeys.OptionBenefits), settings.benefits, on =>
+            {
+                settings.benefits = on;
+                OptionsFile.Save();
+            });
             ui.AddToggle(ModTexts.Get(TextKeys.OptionPrize), settings.prize, on =>
             {
                 settings.prize = on;

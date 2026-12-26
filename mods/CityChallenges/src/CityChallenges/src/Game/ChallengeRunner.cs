@@ -22,6 +22,8 @@ namespace CityChallenges.Game
         private bool mayWrite;
         private CityRun run;
         private ChallengeCatalog catalog;
+        /// <summary>The path state of the city (city-rewards.json). Null before the city is ready and after it unloads.</summary>
+        private RewardsState rewards;
         /// <summary>A display-only read of the city, taken when the window or the panel needs a sample before the first month change. Never given to the engine.</summary>
         private MonthReading displayRead;
 
@@ -41,6 +43,12 @@ namespace CityChallenges.Game
         internal CityRun Run
         {
             get { return run; }
+        }
+
+        /// <summary>The path state of the current city. Null when there is no city.</summary>
+        internal RewardsState PathState
+        {
+            get { return rewards; }
         }
 
         /// <summary>
@@ -87,6 +95,7 @@ namespace CityChallenges.Game
             FollowPanel.Forget();
             WelcomeGuide.Forget();
             WhatsNew.Forget();
+            PathWindow.Forget();
             if (Current != null) Current.Unload();
             Current = null;
         }
@@ -109,13 +118,38 @@ namespace CityChallenges.Game
             }
         }
 
+        /// <summary>
+        /// Reads the paths file of a city. Never throws: a file that cannot be opened gives a state that is not usable
+        /// and is not written. A file that cannot be read or is newer is kept as it is.
+        /// </summary>
+        internal static RewardsState ReadRewards(string folder)
+        {
+            try
+            {
+                string path = Path.Combine(folder, RewardsSave.FileName);
+                if (!File.Exists(path)) return new RewardsState();
+
+                RewardsState state;
+                string error;
+                if (RewardsSave.TryRead(File.ReadAllText(path), out state, out error)) return state;
+                ModLog.Warning("City Challenges: the paths file could not be read (" + error + "). No path benefits in this city; the file is kept.");
+                return state;
+            }
+            catch (Exception error)
+            {
+                ModLog.Warning("City Challenges: the paths file could not be opened (" + error.GetType().Name + "). No path benefits in this city; nothing is written.");
+                return new RewardsState { NotOpened = true };
+            }
+        }
+
         /// <summary>The city is ready: build the run from the save that was read (or a new city).</summary>
-        internal void CityReady(ChallengeCatalog pack, LoadResult loaded)
+        internal void CityReady(ChallengeCatalog pack, LoadResult loaded, RewardsState pathState)
         {
             state = loaded.State;
             mayWrite = loaded.CanCount;
             run = null;
             catalog = pack;
+            rewards = pathState ?? new RewardsState();
             displayRead = null;
             lastRead = null;
             warmupRefreshDue = true;
@@ -140,10 +174,58 @@ namespace CityChallenges.Game
             FollowPanel.Refresh();
         }
 
-        /// <summary>One month change: the live check, and the history first when it is not checked yet.</summary>
+        /// <summary>One month change: the paths (after the medals, so the medal level is up to date), then the live medal check.</summary>
         internal void MonthStarted()
         {
             displayRead = null;
+            CountMedals();
+            ModLog.Try("Paths month", PayPaths);
+        }
+
+        /// <summary>
+        /// The path step of one month (P2, P5 to P8, P11, P12): the notices, the payment and the festival demand.
+        /// The game values are read only when a path is chosen and the benefits are on. Each part has its own try.
+        /// </summary>
+        private void PayPaths()
+        {
+            if (rewards == null || !rewards.Usable) return;
+
+            ModSettings settings = CityChallengesMod.Settings ?? new ModSettings();
+            PathReading reading = rewards.Path != null && settings.benefits ? PathGame.ReadMonth() : null;
+            PathsStep step = PathsMonth.Run(rewards, reading, LevelNow(), settings.benefits, settings.showNotices);
+
+            foreach (Notice notice in step.Notices)
+            {
+                Notice shown = notice;
+                ModLog.Try("Path notice", () => notices.Add(NoticeText.Of(shown)));
+            }
+
+            if (reading != null) ModLog.Try("Path log", () => LogPaths(reading, step));
+            if (step.PaymentTotal > 0) PathGame.Pay(step.PaymentTotal);
+            if (step.FestivalDemand != null)
+            {
+                for (int i = 0; i < step.FestivalDemand.Length; i++) PathGame.AddDemand(i, step.FestivalDemand[i]);
+            }
+            ChallengeWindow.Refresh();
+            PathWindow.Refresh();
+        }
+
+        /// <summary>One line for each month with a path: the game values and what the mod pays. Used to check the amounts.</summary>
+        private void LogPaths(PathReading reading, PathsStep step)
+        {
+            var culture = System.Globalization.CultureInfo.InvariantCulture;
+            string festival = step.FestivalDemand == null ? "none"
+                : string.Join("/", step.FestivalDemand.Select(part => part.ToString("0", culture)));
+            string room = string.Join("/", reading.Classes.Select(c => (c.MaxDemand - c.Demand).ToString("0", culture)));
+            ModLog.Info(string.Format(culture,
+                "City Challenges paths: month {0}, path {1}, base {2:0}, paid {3:0}, interest {4:0} of {5:0}, tax income {6:0}, festival {7}, room {8}.",
+                reading.TotalMonths, rewards.Path, PathsMonth.BaseOf(rewards.Path, reading), step.PathPaid,
+                step.InterestPaid, reading.DebtInterest, reading.TotalTaxRevenue, festival, room));
+        }
+
+        /// <summary>The medal part of one month: the live check, and the history first when it is not checked yet.</summary>
+        private void CountMedals()
+        {
             if (run == null || run.State.Unreadable != null) return;
 
             MonthReading live = CityReader.ReadMonth(run.LowriseHasGold);
@@ -171,9 +253,49 @@ namespace CityChallenges.Game
         }
 
         /// <summary>
-        /// Writes the medal file into the new save folder. Works also when there is no runner or no state.
-        /// When the medals cannot be written, the previous medal file is copied into the new folder.
-        /// Never throws. Writes one log line when something went wrong.
+        /// The player confirmed a path. Checked again here (level, change rule, the game month). True when it was chosen.
+        /// The city keeps the path from now on; the file is written at the next save.
+        /// </summary>
+        internal bool ChoosePath(string path)
+        {
+            if (rewards == null || !rewards.Usable) return false;
+
+            int total = PathGame.TotalMonths();
+            if (total < 0) return false;
+            rewards.HighestLevel = PathsRules.EffectiveLevel(rewards, LevelNow());
+
+            int monthsLeft;
+            if (PathsRules.Check(rewards, rewards.HighestLevel, total, path, out monthsLeft) != ChoiceBlock.None) return false;
+
+            PathsRules.Choose(rewards, path, total);
+            ModSettings settings = CityChallengesMod.Settings ?? new ModSettings();
+            if (settings.showNotices)
+            {
+                string name = path;
+                ModLog.Try("Path chosen notice", () => notices.Add(ModTexts.Get(TextKeys.NoticePathChosen, ModTexts.Get(TextKeys.PathName(name)))));
+            }
+            ChallengeWindow.Refresh();
+            PathWindow.Refresh();
+            return true;
+        }
+
+        /// <summary>The path that fits the city now: the most medal points in its challenges. Null for none or a tie.</summary>
+        internal string FitPath()
+        {
+            if (run == null) return null;
+            return PathsRules.BestFit(id => PathsRules.PointsOf(run.State, id));
+        }
+
+        /// <summary>The mayor level from the medals now. -1 when there are no levels or no city.</summary>
+        internal int MedalLevel()
+        {
+            return LevelNow();
+        }
+
+        /// <summary>
+        /// Writes the medal file and the paths file into the new save folder. Works also when there is no runner or no state.
+        /// When a file cannot be written, the previous file is copied into the new folder.
+        /// Never throws. Writes one log line for each file that had a problem.
         /// </summary>
         /// <param name="folder">The folder of the new save for this mod.</param>
         /// <param name="modId">The mod id, the name of the mod's folder in the save.</param>
@@ -181,14 +303,50 @@ namespace CityChallenges.Game
         {
             string noText;
             string text = TextForSave(out noText);
+            SaveOne(folder, modId, CitySave.FileName, text, noText, "medal");
 
+            string noRewards;
+            string rewardsText = RewardsTextForSave(out noRewards);
+            SaveOne(folder, modId, RewardsSave.FileName, rewardsText, noRewards, "paths");
+        }
+
+        /// <summary>Writes one file of the save, with its previous copy, and logs one line when something went wrong.</summary>
+        private static void SaveOne(string folder, string modId, string fileName, string text, string noText, string label)
+        {
             string previousProblem;
-            string previous = PreviousSave.FindFile(modId, out previousProblem);
-
-            string loadedFile = PreviousSave.LoadedFileAfterFailedLoad();
-            SaveResult result = SaveWriter.Save(folder, text, previous, loadedFile, File.WriteAllText);
-            string line = DescribeSaveProblem(noText, result, previousProblem);
+            string previous = PreviousSave.FindFile(modId, fileName, out previousProblem);
+            string loadedFile = PreviousSave.LoadedFileAfterFailedLoad(fileName);
+            SaveResult result = SaveWriter.Save(folder, text, previous, loadedFile, fileName, File.WriteAllText);
+            string line = DescribeSaveProblem(noText, result, previousProblem, label);
             if (line != null) ModLog.Warning(line);
+        }
+
+        /// <summary>The text of the paths file, or null when there is none to write. The reason is set when it is null.</summary>
+        private static string RewardsTextForSave(out string reason)
+        {
+            reason = null;
+            try
+            {
+                ChallengeRunner runner = Current;
+                if (runner == null)
+                {
+                    reason = "the mod has no city to save";
+                    return null;
+                }
+                if (runner.rewards == null)
+                {
+                    reason = "the city has no path state";
+                    return null;
+                }
+                string text = RewardsSave.Write(runner.rewards);
+                if (text == null) reason = "the paths of this city may not be written by the mod";
+                return text;
+            }
+            catch (Exception error)
+            {
+                reason = "the paths could not be prepared (" + error.GetType().Name + ")";
+                return null;
+            }
         }
 
         /// <summary>The text of the medal file, or null when there is none to write. The reason is set when it is null.</summary>
@@ -220,33 +378,33 @@ namespace CityChallenges.Game
         }
 
         /// <summary>The one log line for a save that had a problem, or null when the save went well.</summary>
-        private static string DescribeSaveProblem(string noText, SaveResult result, string previousProblem)
+        private static string DescribeSaveProblem(string noText, SaveResult result, string previousProblem, string label)
         {
             if (result.Outcome == SaveOutcome.Written && noText == null) return null;
 
             var parts = new List<string>();
             if (noText != null) parts.Add(noText);
-            if (result.WriteError != null) parts.Add("the medal file could not be written (" + result.WriteError + ")");
-            if (result.PartialError != null) parts.Add("a partial medal file could not be removed (" + result.PartialError + ")");
+            if (result.WriteError != null) parts.Add("the " + label + " file could not be written (" + result.WriteError + ")");
+            if (result.PartialError != null) parts.Add("a partial " + label + " file could not be removed (" + result.PartialError + ")");
             if (previousProblem != null) parts.Add(previousProblem);
 
             string outcome;
             switch (result.Outcome)
             {
                 case SaveOutcome.KeptPrevious:
-                    outcome = "the previous medal file was kept";
+                    outcome = "the previous " + label + " file was kept";
                     break;
                 case SaveOutcome.NoPreviousFile:
-                    outcome = "there is no previous medal file, so the new save has none";
+                    outcome = "there is no previous " + label + " file, so the new save has none";
                     break;
                 case SaveOutcome.CopyFailed:
-                    outcome = "the previous medal file could not be copied (" + result.CopyError + "), so the new save has none";
+                    outcome = "the previous " + label + " file could not be copied (" + result.CopyError + "), so the new save has none";
                     break;
                 case SaveOutcome.Unexpected:
-                    outcome = "the new save has no medal file";
+                    outcome = "the new save has no " + label + " file";
                     break;
                 default:
-                    outcome = "the medal file was written";
+                    outcome = "the " + label + " file was written";
                     break;
             }
             return "City Challenges: " + string.Join("; ", parts) + "; " + outcome + ".";
@@ -348,6 +506,7 @@ namespace CityChallenges.Game
             state = null;
             mayWrite = false;
             catalog = null;
+            rewards = null;
             displayRead = null;
             lastRead = null;
             warmupRefreshDue = false;

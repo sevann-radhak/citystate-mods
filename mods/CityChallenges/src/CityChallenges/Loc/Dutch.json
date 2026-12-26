@@ -402,7 +402,7 @@
     },
     {
       "key": "cc_guide.2",
-      "text": "Medailles verhogen je burgemeestersniveau. Er zijn acht niveaus, elk met een titel. Vanaf niveau 2 heeft je stad elk jaar vuurwerk."
+      "text": "Medailles verhogen je burgemeesterniveau, van 1 tot 8. Op niveau 3 kies je een pad voor een klein voordeel elke maand."
     },
     {
       "key": "cc_guide.3",
@@ -506,11 +506,135 @@
     },
     {
       "key": "cc_whatsnew.title",
-      "text": "Wat is er nieuw in City Challenges"
+      "text": "Wat is er nieuw in City Challenges {0}"
     },
     {
       "key": "cc_whatsnew.1",
-      "text": "Je medailles geven je nu een burgemeestersniveau, van 1 tot 8, elk met een titel. Het medaillevenster toont je niveau en het volgende. Vanaf niveau 2 heeft je stad elk jaar vuurwerk."
+      "text": "Nieuw: stadspaden. Op burgemeesterniveau 3 kies je er een voor een klein voordeel elke maand. Er verandert niets tot je kiest. Medailles geven ook burgemeesterniveaus."
+    },
+    {
+      "key": "cc_path.locked",
+      "text": "Paden openen op burgemeesterniveau 3."
+    },
+    {
+      "key": "cc_path.none",
+      "text": "Kies een pad voor je stad."
+    },
+    {
+      "key": "cc_path.current",
+      "text": "Pad: {0}. Vorige maand: +{1}"
+    },
+    {
+      "key": "cc_path.open",
+      "text": "Paden"
+    },
+    {
+      "key": "cc_path.title",
+      "text": "Stadspaden"
+    },
+    {
+      "key": "cc_path.industry.name",
+      "text": "Industrie"
+    },
+    {
+      "key": "cc_path.commerce.name",
+      "text": "Handel"
+    },
+    {
+      "key": "cc_path.middle.name",
+      "text": "Middenklasse"
+    },
+    {
+      "key": "cc_path.education.name",
+      "text": "Onderwijs"
+    },
+    {
+      "key": "cc_path.traffic.name",
+      "text": "Verkeer"
+    },
+    {
+      "key": "cc_path.industry.effect",
+      "text": "{0} % extra industriebelasting elke maand"
+    },
+    {
+      "key": "cc_path.commerce.effect",
+      "text": "{0} % extra belasting op winkels en kantoren elke maand"
+    },
+    {
+      "key": "cc_path.middle.effect",
+      "text": "{0} % extra belasting voor de middenklasse elke maand"
+    },
+    {
+      "key": "cc_path.education.effect",
+      "text": "{0} % van de schoolkosten terug elke maand"
+    },
+    {
+      "key": "cc_path.traffic.effect",
+      "text": "{0} % van de vervoerskosten per maand terug, zonder wegen"
+    },
+    {
+      "key": "cc_path.fits",
+      "text": "Past bij je stad"
+    },
+    {
+      "key": "cc_path.active",
+      "text": "Actief"
+    },
+    {
+      "key": "cc_path.choose",
+      "text": "Kiezen"
+    },
+    {
+      "key": "cc_path.confirm",
+      "text": "Bevestigen"
+    },
+    {
+      "key": "cc_path.interest",
+      "text": "Ook: {0} % van je schuldrente komt terug."
+    },
+    {
+      "key": "cc_path.festival",
+      "text": "Ook: eens per jaar brengt een festival nieuwe inwoners."
+    },
+    {
+      "key": "cc_path.changeRule",
+      "text": "Je kunt je pad eens in de 5 jaar veranderen."
+    },
+    {
+      "key": "cc_path.changeIn",
+      "text": "Je kunt veranderen over {0} maanden."
+    },
+    {
+      "key": "cc_path.limit",
+      "text": "Alle geldvoordelen samen: hooguit 3 % van je belastinginkomsten."
+    },
+    {
+      "key": "cc_path.off",
+      "text": "Stadsvoordelen staan uit in de opties."
+    },
+    {
+      "key": "cc_path.unreadable",
+      "text": "Het padenbestand kon niet worden gelezen. Geen voordelen in deze stad."
+    },
+    {
+      "key": "cc_path.lastInterest",
+      "text": "Rente terug vorige maand: +{0}"
+    },
+    {
+      "key": "cc_notice.choosePath",
+      "text": "Burgemeesterniveau 3: je kunt een pad kiezen. Open het medaillevenster."
+    },
+    {
+      "key": "cc_notice.pathChosen",
+      "text": "Je stad volgt het pad: {0}."
+    },
+    {
+      "key": "cc_notice.festival",
+      "text": "Jaar {0}: het stadsfestival brengt nieuwe inwoners"
+    },
+    {
+      "key": "cc_option.benefits",
+      "text": "Stadsvoordelen (volgens je pad)"
     }
   ]
 }

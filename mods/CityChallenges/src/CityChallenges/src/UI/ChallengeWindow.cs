@@ -22,7 +22,11 @@ namespace CityChallenges.UI
         private const float ColumnWidth = 420f;
         private const float ListX = 440f;
         private const float ListWidth = 964f;
-        private const float ListTop = 186f;
+        private const float ListTop = 232f;
+        private const float PathTop = 178f;
+        private const float PathWidth = 1100f;
+        private const float PathButtonX = 1160f;
+        private const float PathButtonWidth = 244f;
         private const float LevelTop = 60f;
         private const float BarTop = 106f;
         private const float BarHeight = 20f;
@@ -133,7 +137,7 @@ namespace CityChallenges.UI
             if (view.Chapters.All(c => c.Id != chosen))
                 chosen = view.Chapters.Count > 0 ? view.Chapters[0].Id : null;
 
-            BuildHeader(view, run.State);
+            BuildHeader(view, run.State, runner.PathState, runner.MedalLevel());
             BuildChapters(view);
             BuildCards(view, run.State, sample != null && sample.WithHelp);
 
@@ -148,7 +152,7 @@ namespace CityChallenges.UI
             MakeLaterChaptersGrey();
         }
 
-        private static void BuildHeader(WindowView view, CityState state)
+        private static void BuildHeader(WindowView view, CityState state, RewardsState rewards, int medalLevel)
         {
             SGModUIResources kit = SGModUIResources._;
             Fit.MainText(kit.CreateLabel(body, view.Header, 0f, 0f, 700f, 56f, 40f));
@@ -171,6 +175,15 @@ namespace CityChallenges.UI
             // A note takes the place of the next reward line.
             string below = note ?? (level != null ? level.NextLine : null);
             if (below != null) Fit.SmallText(kit.CreateLabel(body, below, 0f, NextTop, BodyWidth, 40f, 26f));
+
+            // The path line: under the level line, with the "Paths" button when the paths can be used.
+            PathLine path = PathsView.Line(rewards, medalLevel, ModTexts.Table);
+            if (!string.IsNullOrEmpty(path.Text)) Fit.SmallText(kit.CreateLabel(body, path.Text, 0f, PathTop, PathWidth, 40f, 26f));
+            if (path.ShowButton)
+            {
+                Fit.Label(kit.CreateButton(body, ModTexts.Get(TextKeys.PathOpen), PathButtonX, PathTop, PathButtonWidth, 40f,
+                    () => ModLog.Try("Paths window", PathWindow.Toggle), 26f));
+            }
         }
 
         private static void BuildLevel(SGModUIResources kit, LevelView level)

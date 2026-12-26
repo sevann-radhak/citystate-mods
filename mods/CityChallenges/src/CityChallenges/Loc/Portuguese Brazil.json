@@ -402,7 +402,7 @@
     },
     {
       "key": "cc_guide.2",
-      "text": "As medalhas aumentam seu nível de prefeito. São oito níveis, cada um com um título. A partir do nível 2, sua cidade tem fogos de artifício todo ano."
+      "text": "As medalhas sobem seu nível de prefeito, de 1 a 8. No nível 3, escolha um caminho para um pequeno benefício todo mês."
     },
     {
       "key": "cc_guide.3",
@@ -506,11 +506,135 @@
     },
     {
       "key": "cc_whatsnew.title",
-      "text": "Novidades do City Challenges"
+      "text": "Novidades do City Challenges {0}"
     },
     {
       "key": "cc_whatsnew.1",
-      "text": "Suas medalhas agora dão um nível de prefeito, de 1 a 8, com um título. A janela mostra seu nível e o próximo. A partir do nível 2, sua cidade tem fogos de artifício todo ano."
+      "text": "Novidade: caminhos da cidade. No nível de prefeito 3, escolha um para um pequeno benefício todo mês. Nada muda até você escolher. As medalhas também dão níveis de prefeito."
+    },
+    {
+      "key": "cc_path.locked",
+      "text": "Os caminhos abrem no nível 3 de prefeito."
+    },
+    {
+      "key": "cc_path.none",
+      "text": "Escolha um caminho para sua cidade."
+    },
+    {
+      "key": "cc_path.current",
+      "text": "Caminho: {0}. Mês passado: +{1}"
+    },
+    {
+      "key": "cc_path.open",
+      "text": "Caminhos"
+    },
+    {
+      "key": "cc_path.title",
+      "text": "Caminhos da cidade"
+    },
+    {
+      "key": "cc_path.industry.name",
+      "text": "Indústria"
+    },
+    {
+      "key": "cc_path.commerce.name",
+      "text": "Comércio"
+    },
+    {
+      "key": "cc_path.middle.name",
+      "text": "Classe média"
+    },
+    {
+      "key": "cc_path.education.name",
+      "text": "Educação"
+    },
+    {
+      "key": "cc_path.traffic.name",
+      "text": "Trânsito"
+    },
+    {
+      "key": "cc_path.industry.effect",
+      "text": "{0} % a mais de imposto industrial todo mês"
+    },
+    {
+      "key": "cc_path.commerce.effect",
+      "text": "{0} % a mais de imposto de lojas e escritórios todo mês"
+    },
+    {
+      "key": "cc_path.middle.effect",
+      "text": "{0} % a mais de imposto da classe média todo mês"
+    },
+    {
+      "key": "cc_path.education.effect",
+      "text": "{0} % dos custos das escolas devolvidos todo mês"
+    },
+    {
+      "key": "cc_path.traffic.effect",
+      "text": "{0} % dos custos de transporte de volta por mês, sem ruas"
+    },
+    {
+      "key": "cc_path.fits",
+      "text": "Combina com sua cidade"
+    },
+    {
+      "key": "cc_path.active",
+      "text": "Ativo"
+    },
+    {
+      "key": "cc_path.choose",
+      "text": "Escolher"
+    },
+    {
+      "key": "cc_path.confirm",
+      "text": "Confirmar"
+    },
+    {
+      "key": "cc_path.interest",
+      "text": "Também: {0} % dos juros da sua dívida voltam para você."
+    },
+    {
+      "key": "cc_path.festival",
+      "text": "Também: uma vez por ano, uma festa traz novos moradores."
+    },
+    {
+      "key": "cc_path.changeRule",
+      "text": "Você pode mudar de caminho uma vez a cada 5 anos."
+    },
+    {
+      "key": "cc_path.changeIn",
+      "text": "Você poderá mudar em {0} meses."
+    },
+    {
+      "key": "cc_path.limit",
+      "text": "Todos os benefícios em dinheiro: no máximo 3 % dos seus impostos."
+    },
+    {
+      "key": "cc_path.off",
+      "text": "Os benefícios da cidade estão desligados nas opções."
+    },
+    {
+      "key": "cc_path.unreadable",
+      "text": "Não foi possível ler o arquivo de caminhos. Sem benefícios nesta cidade."
+    },
+    {
+      "key": "cc_path.lastInterest",
+      "text": "Juros devolvidos no mês passado: +{0}"
+    },
+    {
+      "key": "cc_notice.choosePath",
+      "text": "Nível de prefeito 3: você pode escolher um caminho. Abra a janela de medalhas."
+    },
+    {
+      "key": "cc_notice.pathChosen",
+      "text": "Sua cidade segue o caminho: {0}."
+    },
+    {
+      "key": "cc_notice.festival",
+      "text": "Ano {0}: a festa da cidade traz novos moradores"
+    },
+    {
+      "key": "cc_option.benefits",
+      "text": "Benefícios da cidade (conforme seu caminho)"
     }
   ]
 }

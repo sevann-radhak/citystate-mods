@@ -285,7 +285,8 @@ namespace CityChallenges.Tests
         // 11. What's new.
         [Theory]
         [InlineData(true, "", true)]
-        [InlineData(true, "1.1", false)]
+        [InlineData(true, "1.1", true)]
+        [InlineData(true, "1.2", false)]
         [InlineData(false, "", false)]
         public void Whats_new_is_for_players_of_an_older_version(bool guideSeen, string seen, bool due)
         {
@@ -299,7 +300,7 @@ namespace CityChallenges.Tests
             int words = English().Get(TextKeys.WhatsNew1).Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries).Length;
 
             Assert.True(words <= 37, "What's new has " + words + " words.");
-            Assert.Equal(ModInfo.WhatsNewTitle, English().Get(TextKeys.WhatsNewTitle));
+            Assert.Equal(ModInfo.WhatsNewTitle, English().Get(TextKeys.WhatsNewTitle, ModInfo.Version));
         }
 
         // 13. Titles.

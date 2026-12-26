@@ -74,13 +74,23 @@ namespace CityChallenges.Logic
         public static SaveResult Save(string folder, string textOrNull, string previousFileOrNull, string loadedFileOrNull,
             Action<string, string> writeFile)
         {
+            return Save(folder, textOrNull, previousFileOrNull, loadedFileOrNull, CitySave.FileName, writeFile);
+        }
+
+        /// <summary>
+        /// The same, for any file of the save: the medal file or the paths file. The name is the file's name in the folder.
+        /// </summary>
+        /// <param name="fileName">The file name in the save folder, for example city-rewards.json.</param>
+        public static SaveResult Save(string folder, string textOrNull, string previousFileOrNull, string loadedFileOrNull,
+            string fileName, Action<string, string> writeFile)
+        {
             string path = null;
             string writeError = null;
             string copyError = null;
             string partialError = null;
             try
             {
-                path = Path.Combine(folder, CitySave.FileName);
+                path = Path.Combine(folder, fileName);
 
                 if (textOrNull != null)
                 {

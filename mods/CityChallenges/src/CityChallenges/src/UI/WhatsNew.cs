@@ -76,7 +76,7 @@ namespace CityChallenges.UI
         private static void Open()
         {
             SGModUIResources kit = SGModUIResources._;
-            window = kit.CreateWindow(ModTexts.Get(TextKeys.WhatsNewTitle), ContentWidth + FrameWidth, ContentHeight + FrameHeight,
+            window = kit.CreateWindow(ModTexts.Get(TextKeys.WhatsNewTitle, ModInfo.Version), ContentWidth + FrameWidth, ContentHeight + FrameHeight,
                 out RectTransform content, OnClosed);
 
             Fit.MainText(kit.CreateLabel(content, ModTexts.Get(TextKeys.WhatsNew1), 0f, 0f, ContentWidth, TextHeight, 44f,

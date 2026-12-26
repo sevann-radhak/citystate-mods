@@ -402,7 +402,7 @@
     },
     {
       "key": "cc_guide.2",
-      "text": "Le medaglie aumentano il tuo livello da sindaco. Ci sono otto livelli, ognuno con un titolo. Dal livello 2, la tua città ha i fuochi d'artificio ogni anno."
+      "text": "Le medaglie aumentano il tuo livello di sindaco, da 1 a 8. Al livello 3 scegli un percorso per un piccolo vantaggio ogni mese."
     },
     {
       "key": "cc_guide.3",
@@ -506,11 +506,135 @@
     },
     {
       "key": "cc_whatsnew.title",
-      "text": "Novità di City Challenges"
+      "text": "Novità di City Challenges {0}"
     },
     {
       "key": "cc_whatsnew.1",
-      "text": "Le tue medaglie ora ti danno un livello da sindaco, da 1 a 8, con un titolo. La finestra mostra il tuo livello e il prossimo. Dal livello 2, la tua città ha fuochi d'artificio ogni anno."
+      "text": "Novità: percorsi della città. Al livello di sindaco 3 sceglierne uno dà un piccolo vantaggio ogni mese. Non cambia nulla finché non scegli. Le medaglie danno anche livelli di sindaco."
+    },
+    {
+      "key": "cc_path.locked",
+      "text": "I percorsi si aprono al livello di sindaco 3."
+    },
+    {
+      "key": "cc_path.none",
+      "text": "Scegli un percorso per la tua città."
+    },
+    {
+      "key": "cc_path.current",
+      "text": "Percorso: {0}. Mese scorso: +{1}"
+    },
+    {
+      "key": "cc_path.open",
+      "text": "Percorsi"
+    },
+    {
+      "key": "cc_path.title",
+      "text": "Percorsi della città"
+    },
+    {
+      "key": "cc_path.industry.name",
+      "text": "Industria"
+    },
+    {
+      "key": "cc_path.commerce.name",
+      "text": "Commercio"
+    },
+    {
+      "key": "cc_path.middle.name",
+      "text": "Ceto medio"
+    },
+    {
+      "key": "cc_path.education.name",
+      "text": "Istruzione"
+    },
+    {
+      "key": "cc_path.traffic.name",
+      "text": "Traffico"
+    },
+    {
+      "key": "cc_path.industry.effect",
+      "text": "{0} % in più di tassa industriale ogni mese"
+    },
+    {
+      "key": "cc_path.commerce.effect",
+      "text": "{0} % in più di tassa su negozi e uffici ogni mese"
+    },
+    {
+      "key": "cc_path.middle.effect",
+      "text": "{0} % in più di tassa sul ceto medio ogni mese"
+    },
+    {
+      "key": "cc_path.education.effect",
+      "text": "{0} % dei costi scolastici restituiti ogni mese"
+    },
+    {
+      "key": "cc_path.traffic.effect",
+      "text": "{0} % dei costi di trasporto restituiti al mese, strade escluse"
+    },
+    {
+      "key": "cc_path.fits",
+      "text": "Si adatta alla tua città"
+    },
+    {
+      "key": "cc_path.active",
+      "text": "Attivo"
+    },
+    {
+      "key": "cc_path.choose",
+      "text": "Scegli"
+    },
+    {
+      "key": "cc_path.confirm",
+      "text": "Conferma"
+    },
+    {
+      "key": "cc_path.interest",
+      "text": "Inoltre: il {0} % degli interessi sul debito ti viene restituito."
+    },
+    {
+      "key": "cc_path.festival",
+      "text": "Inoltre: una volta all'anno, una festa porta nuovi abitanti."
+    },
+    {
+      "key": "cc_path.changeRule",
+      "text": "Puoi cambiare percorso una volta ogni 5 anni."
+    },
+    {
+      "key": "cc_path.changeIn",
+      "text": "Potrai cambiare tra {0} mesi."
+    },
+    {
+      "key": "cc_path.limit",
+      "text": "Tutti i vantaggi in denaro: al massimo il 3 % delle tue entrate fiscali."
+    },
+    {
+      "key": "cc_path.off",
+      "text": "I vantaggi della città sono disattivati nelle opzioni."
+    },
+    {
+      "key": "cc_path.unreadable",
+      "text": "Non è stato possibile leggere il file dei percorsi. Nessun vantaggio in questa città."
+    },
+    {
+      "key": "cc_path.lastInterest",
+      "text": "Interessi restituiti il mese scorso: +{0}"
+    },
+    {
+      "key": "cc_notice.choosePath",
+      "text": "Livello di sindaco 3: puoi scegliere un percorso. Apri la finestra delle medaglie."
+    },
+    {
+      "key": "cc_notice.pathChosen",
+      "text": "La tua città segue il percorso: {0}."
+    },
+    {
+      "key": "cc_notice.festival",
+      "text": "Anno {0}: la festa della città porta nuovi abitanti"
+    },
+    {
+      "key": "cc_option.benefits",
+      "text": "Vantaggi della città (secondo il tuo percorso)"
     }
   ]
 }

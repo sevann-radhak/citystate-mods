@@ -402,7 +402,7 @@
     },
     {
       "key": "cc_guide.2",
-      "text": "Les médailles augmentent votre niveau de maire. Il y a huit niveaux, chacun avec un titre. Dès le niveau 2, votre ville a un feu d'artifice chaque année."
+      "text": "Les médailles font monter votre niveau de maire, de 1 à 8. Au niveau 3, choisissez un parcours pour un petit avantage chaque mois."
     },
     {
       "key": "cc_guide.3",
@@ -506,11 +506,135 @@
     },
     {
       "key": "cc_whatsnew.title",
-      "text": "Nouveautés de City Challenges"
+      "text": "Nouveautés de City Challenges {0}"
     },
     {
       "key": "cc_whatsnew.1",
-      "text": "Vos médailles vous donnent maintenant un niveau de maire, de 1 à 8, avec un titre. La fenêtre montre votre niveau et le suivant. Dès le niveau 2, votre ville a un feu d'artifice chaque année."
+      "text": "Nouveau : les parcours de ville. Au niveau de maire 3, en choisir un donne un petit avantage chaque mois. Rien ne change tant que vous ne choisissez pas. Les médailles donnent aussi des niveaux de maire."
+    },
+    {
+      "key": "cc_path.locked",
+      "text": "Les parcours s'ouvrent au niveau de maire 3."
+    },
+    {
+      "key": "cc_path.none",
+      "text": "Choisissez un parcours pour votre ville."
+    },
+    {
+      "key": "cc_path.current",
+      "text": "Parcours : {0}. Le mois dernier : +{1}"
+    },
+    {
+      "key": "cc_path.open",
+      "text": "Parcours"
+    },
+    {
+      "key": "cc_path.title",
+      "text": "Parcours de la ville"
+    },
+    {
+      "key": "cc_path.industry.name",
+      "text": "Industrie"
+    },
+    {
+      "key": "cc_path.commerce.name",
+      "text": "Commerce"
+    },
+    {
+      "key": "cc_path.middle.name",
+      "text": "Classe moyenne"
+    },
+    {
+      "key": "cc_path.education.name",
+      "text": "Éducation"
+    },
+    {
+      "key": "cc_path.traffic.name",
+      "text": "Transports"
+    },
+    {
+      "key": "cc_path.industry.effect",
+      "text": "{0} % de taxe industrielle en plus chaque mois"
+    },
+    {
+      "key": "cc_path.commerce.effect",
+      "text": "{0} % de taxe en plus sur les commerces et bureaux chaque mois"
+    },
+    {
+      "key": "cc_path.middle.effect",
+      "text": "{0} % de taxe en plus sur la classe moyenne chaque mois"
+    },
+    {
+      "key": "cc_path.education.effect",
+      "text": "{0} % des coûts scolaires remboursés chaque mois"
+    },
+    {
+      "key": "cc_path.traffic.effect",
+      "text": "{0} % des coûts de transport rendus par mois, hors routes"
+    },
+    {
+      "key": "cc_path.fits",
+      "text": "Correspond à votre ville"
+    },
+    {
+      "key": "cc_path.active",
+      "text": "Actif"
+    },
+    {
+      "key": "cc_path.choose",
+      "text": "Choisir"
+    },
+    {
+      "key": "cc_path.confirm",
+      "text": "Confirmer"
+    },
+    {
+      "key": "cc_path.interest",
+      "text": "En plus : {0} % de vos intérêts de dette vous sont rendus."
+    },
+    {
+      "key": "cc_path.festival",
+      "text": "En plus : une fois par an, une fête attire de nouveaux habitants."
+    },
+    {
+      "key": "cc_path.changeRule",
+      "text": "Vous pouvez changer de parcours une fois tous les 5 ans."
+    },
+    {
+      "key": "cc_path.changeIn",
+      "text": "Vous pourrez changer dans {0} mois."
+    },
+    {
+      "key": "cc_path.limit",
+      "text": "Tous les avantages en argent : 3 % de vos impôts au maximum."
+    },
+    {
+      "key": "cc_path.off",
+      "text": "Les avantages de la ville sont désactivés dans les options."
+    },
+    {
+      "key": "cc_path.unreadable",
+      "text": "Le fichier des parcours n'a pas pu être lu. Pas d'avantages dans cette ville."
+    },
+    {
+      "key": "cc_path.lastInterest",
+      "text": "Intérêts rendus le mois dernier : +{0}"
+    },
+    {
+      "key": "cc_notice.choosePath",
+      "text": "Niveau de maire 3 : vous pouvez choisir un parcours. Ouvrez la fenêtre des médailles."
+    },
+    {
+      "key": "cc_notice.pathChosen",
+      "text": "Votre ville suit le parcours : {0}."
+    },
+    {
+      "key": "cc_notice.festival",
+      "text": "Année {0} : la fête de la ville apporte de nouveaux habitants"
+    },
+    {
+      "key": "cc_option.benefits",
+      "text": "Avantages de la ville (selon votre parcours)"
     }
   ]
 }
