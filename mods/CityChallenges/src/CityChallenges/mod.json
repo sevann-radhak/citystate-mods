@@ -4,7 +4,8 @@
     "description": "[b]Set goals for your city and win medals.[/b] City Challenges adds bronze, silver and gold medals for goals such as population, jobs, health and education.\r\n\r\n[b]Contains code.[/b] It runs on your computer like any program: install it only if you trust its author. Code mods are not made or checked by the developer of Citystate Metropolis.\r\n\r\n[h2]Medals[/h2]\r\n[list]\r\n[*]Six chapters and twenty-four challenges.\r\n[*]Each challenge has a bronze, a silver and a gold medal. Some medals must be held for a number of months.\r\n[*]Follow up to three challenges, and they stay on screen.\r\n[*]Your city can have medals from its history: they are counted when you open the city.\r\n[/list]\r\n[b]You cannot lose a challenge.[/b] A late medal is simply a smaller one.\r\n\r\n[h2]Your city is safe[/h2]\r\n[list]\r\n[*]The mod only reads your city and adds the medals. It does not change your buildings, roads or money. The only exception is the cash prize, which is off by default. A city that used cheats gets no cash prize.\r\n[*]You can remove the mod at any time. Your city still opens.\r\n[*]No default key. You can set one for the window in the key settings of the game.\r\n[/list]\r\n[h2]Coming next[/h2]\r\n[list]\r\n[*][b]In development:[/b] mayor levels. Your medals give your city points, and points give you a level from 1 to 8, each with its own title. Your city celebrates every year with fireworks.\r\n[/list]\r\n[b]What would you like to see after that? Tell me in the comments.[/b]",
     "author": "Sevann Radhak",
     "version": "1.0.0",
-    "visibility": "private",
+    "workshopId": "3863325003",
+    "visibility": "public",
     "dependencies": [],
     "visibilityChanged": false
 }
