@@ -46,7 +46,7 @@ Add a row for each new mod. Work only in the mod of the release: do not change t
 
 ## Steps at release time
 
-1. List what changed in this mod since its last Steam release (git log of the paths of the mod since its last tag `<Mod>-v<version>`, and the design notes of the version).
+1. List what changed in this mod since its last Steam release (git log of the paths of the mod since its last tag `<Mod>-v<version>`).
 2. Update the Welcome guide (section 1). Keep it <= 30 s.
 3. Update the "What's new" window (section 2). Keep every gap <= 15 s.
 4. Write the texts in English, then the other 13 languages (UTF-8, no BOM, the line endings the file already has). Machine translations: tell the owner which ones to review.
