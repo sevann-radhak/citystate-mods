@@ -1198,6 +1198,7 @@ namespace CityAdvisor.src
             roadReader.Invalidate();
             fleetReader.Clear();
             homeNow.Clear();   // 2.2.0
+            homeHold.Release();   // 2.2.0 C1
         }
 
         /// <summary>1.6.0 §3.2: the game's month now, or -1 before the world is ready.</summary>
@@ -1630,6 +1631,11 @@ namespace CityAdvisor.src
         /// then clears the selection (its area and rings go with it). False when there was nothing to clear.</summary>
         private bool ClearOneStep()
         {
+            if (homeHold.Active)
+            {
+                homeHold.Release();   // 2.2.0 C1: Esc or a right click closes the held card first
+                return true;
+            }
             if (busy || (activePlan == null && !follow.HasVehicle && selection.IsEmpty))
             {
                 return false;
@@ -3506,6 +3512,7 @@ namespace CityAdvisor.src
         private bool homeCardRectLogged;
         private readonly StoryCursor storyCursor = new();   // 2.2.0: the household the story shows, moved by the arrows
         private readonly HomeNowReader homeNow = new();     // 2.2.0: the "Now" line, copied at TrafficUpdated
+        private readonly HomeCardHold homeHold = new();     // 2.2.0: the card stays on its home after "See workplace" or "See school"
         private bool homeCardForcedStory;                    // 2.2.0: the view of a home opened with "Go": it starts in Wealth
         private int homeStoryCount;                          // 2.2.0: households in the list of the shown home, for the arrows
         private const float HomeCardSeconds = 1f;
@@ -3514,12 +3521,20 @@ namespace CityAdvisor.src
         private void ProjectHomeCard()
         {
             bool inspector = GameBusy.InspectorOpen();
-            int lot = !MapSuppressed && inspector ? GameServices.CensusLotIndex() : -1;
+            bool wasHeld = homeHold.Active;
+            int held = homeHold.Resolve(inspector ? GameServices.CensusLotIndex() : -1, Time.unscaledTime);   // 2.2.0 C1: the held home
+            int lot = MapSuppressed ? -1 : held;
+            if (wasHeld && !homeHold.Active)
+            {
+                homeCard.ResetPlace();   // The next card opens beside the game's panel again, not over it
+                storyCursor.Reset();     // 2.2.0 C2
+            }
             if (lot < 0)
             {
                 NoteHomeCard(-1, !inspector ? "the game's info panel is closed" : MapSuppressed ? "hidden with the map" : "no lot in the game's info panel");
                 homeCard.Hide();
                 homeCard.ResetPlace();
+                storyCursor.Reset();     // 2.2.0 C2: the next opening starts on the household of the game's list
                 ForgetLotList();
                 homeCardLot = homeCardClosedLot = -1;
                 if (Time.unscaledTime - homeCardForcedAt > HomeCardSeconds)
@@ -3587,6 +3602,10 @@ namespace CityAdvisor.src
                 homeCardRectLogged = true;
                 Diag("Home card: census rect " + (census.HasValue ? census.Value.ToString() : "null"));
             }
+            if (homeHold.Active)
+            {
+                homeCard.KeepPlace();   // 2.2.0 C1: the game's panel is closed; the card keeps the place the player gave it
+            }
             homeCard.Place(map, census, panel.ScreenRect());   // 1.7.0 A6: never over the game's panel
         }
 
@@ -3620,6 +3639,12 @@ namespace CityAdvisor.src
             CityAdvisor.src.Core.Outcomes.HomeWealthInput h = HomeWealthReader.ReadOne(lot);
             if (h == null)
             {
+                if (homeHold.Active)
+                {
+                    homeHold.Release();   // 2.2.0 C1: the held home is gone or is not a home: the card closes, the list of another lot is not shown
+                    homeCard.Hide();
+                    return;
+                }
                 ShowLotCard(lot);   // Not a home with residents: an empty lot shows its list, anything else hides the card
                 return;
             }
@@ -3817,6 +3842,12 @@ namespace CityAdvisor.src
         /// <summary>1.9.0 A: the "–" of the card. The card folds to its button and the choice is saved until the player opens it.</summary>
         private void FoldHomeCard()
         {
+            if (homeHold.Active)
+            {
+                homeHold.Release();   // 2.2.0 C1: with no panel beside it, "–" only closes the card; the fold is not saved
+                homeCardNextRead = 0f;
+                return;
+            }
             settings.homeCardFolded = true;
             homeCardForcedLot = -1;   // A "Go" home ends with the first fold
             homeCardNextRead = 0f;
@@ -3834,6 +3865,7 @@ namespace CityAdvisor.src
         /// <summary>1.9.0 A: "See its class" of the card: the card of this home steps aside. It comes back with another home.</summary>
         private void HideHomeCard()
         {
+            homeHold.Release();   // 2.2.0 C1
             homeCardClosedLot = homeCardLot;
             homeCard.Hide();
         }
@@ -3890,7 +3922,7 @@ namespace CityAdvisor.src
             }
             settings.homeCardStory = open;
             SaveSettings();
-            homeCardNextRead = 0f;   // The card redraws at the next frame; no list or wealth is read again
+            homeCardNextRead = 0f;   // The card redraws at the next frame
         }
 
         /// <summary>2.2.0: an arrow of the story: the previous or the next household of the building.</summary>
@@ -3908,6 +3940,7 @@ namespace CityAdvisor.src
             {
                 return;
             }
+            homeHold.Start(homeCardLot, Time.unscaledTime);   // 2.2.0 C1: the game closes its panel when the home goes behind the camera
             ClearVehicle();   // A followed vehicle would take the camera back
             GameServices.GoTo(at.Value.X, at.Value.Y, at.Value.Z, panel.ScreenRect());
         }
@@ -3926,6 +3959,7 @@ namespace CityAdvisor.src
             ClearVehicle();
             GameServices.GoTo(h.X, h.Y, h.Z, panel.ScreenRect());
             GameServices.OpenInspector(lotIndex);
+            homeHold.Release();   // 2.2.0 C1
             homeCardForcedLot = lotIndex;
             homeCardForcedStory = false;   // 2.2.0: "Go" opens the Wealth view, whatever the saved choice
             homeCardForcedAt = Time.unscaledTime;

@@ -155,6 +155,9 @@ namespace CityAdvisor.src.UI
             }
         }
 
+        /// <summary>2.2.0 C1: the card keeps the place the player gave it, with no game panel beside it.</summary>
+        public void KeepPlace() => dragged = true;
+
         /// <summary>The game's panel closed: the next card opens beside it again.</summary>
         public void ResetPlace()
         {
@@ -353,7 +356,7 @@ namespace CityAdvisor.src.UI
             float at = Pad;
             foreach ((string label, int lot) in go)
             {
-                float w = Math.Min(Wide(label, 28) + 48f, Inner);
+                float w = Math.Min(Wide("<b>" + label + "</b>", 28) + 48f, Inner);   // the label is drawn in bold: measure it bold
                 if (at > Pad && at + w > Pad + Inner)
                 {
                     at = Pad;

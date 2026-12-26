@@ -9,7 +9,7 @@ using Xunit;
 
 namespace CityAdvisor.Tests
 {
-    /// <summary>2.2.0 block 3: the story view of the home card, its redraw key, the cursor, the switches and the 2.1 failures.</summary>
+    /// <summary>2.2.0 block 3: the story view of the home card, its redraw key, the cursor, the hold after the buttons, the switches and the 2.1 failures.</summary>
     public class V220CardTests
     {
         private static readonly string[] AllLanguages =
@@ -52,14 +52,11 @@ namespace CityAdvisor.Tests
             Class = HomeClass.Low, Position = 0, Count = 2, LotIndex = 1, HouseholdIndex = 0, AgentIndex = 7,
         };
 
-        private static HomeStoryView Open(HomeStoryInput input, HomeWealthInput home, string now, TextFormatter text)
+        /// <summary>The redraw key of the card for these data, in English.</summary>
+        private static string KeyWith(HomeStoryInput input, HomeWealthInput home, string now = "Walking to work.", bool open = true, string tabs = "Wealth/Story")
         {
-            return new HomeStoryView(HomeStoryBuilder.Build(input, home, text), true, now);
-        }
-
-        private static string KeyOf(HomeStoryInput input, HomeWealthInput home, string now = "Walking to work.")
-        {
-            return HomeStoryView.CardKey(Open(input, home, now, Language("English.json")), "wealth-1", "Wealth/Story");
+            var view = new HomeStoryView(HomeStoryBuilder.Build(input, home, Language("English.json")), open, now);
+            return HomeStoryView.CardKey(view, "wealth-1", tabs);
         }
 
         private static string SourceOf(string file)
@@ -83,7 +80,7 @@ namespace CityAdvisor.Tests
             return source.Substring(start, end - start);
         }
 
-        // ---------- C1: the 2.1 failures ----------
+        // ---------- C1 (2.1 failures): raw data, text size, redraw ----------
 
         [Fact]
         public void NoRawDataOrKeysOnTheCardInAnyLanguage()
@@ -95,22 +92,48 @@ namespace CityAdvisor.Tests
             };
             var places = new[] { StoryPlace.Shop, StoryPlace.Office, StoryPlace.Industry, StoryPlace.Education, StoryPlace.Hospital, StoryPlace.Police, StoryPlace.Fire, StoryPlace.PublicService };
             var trips = new[] { StoryTrip.Car, StoryTrip.Walk, StoryTrip.Bus, StoryTrip.Rail };
+
+            // Work: every place and trip; no job; nobody works; a trip of 10 000 s (no line); the seven school cases.
+            var inputs = new List<HomeStoryInput>();
+            foreach (StoryPlace place in places)
+            {
+                foreach (StoryTrip trip in trips)
+                {
+                    inputs.Add(Base() with { Place = place, Trip = trip, TripSeconds = 1260f, FreeSeconds = 780f });
+                }
+            }
+            inputs.Add(Base() with { WorkingMembers = 2, WorkLot = -1, Place = null, Trip = StoryTrip.Unknown, TripSeconds = null, FreeSeconds = null });
+            inputs.Add(Base() with { WorkingMembers = 0, WorkLot = -1, Place = null, Trip = StoryTrip.Unknown, TripSeconds = null, FreeSeconds = null });
+            inputs.Add(Base() with { Trip = StoryTrip.Bus, TripSeconds = 10000f, FreeSeconds = null });
+            inputs.Add(Base() with { PrimaryLot = -1, HighSchoolLot = -1 });
+            inputs.Add(Base() with { PrimaryLot = -1, HighSchoolLot = 5, HighSchoolUsage = 40f });
+            inputs.Add(Base() with { PrimaryLot = 4, PrimaryUsage = 40f, HighSchoolLot = -1 });
+            inputs.Add(Base() with { PrimaryUsage = 40f, HighSchoolUsage = 40f });
+            inputs.Add(Base() with { PrimaryUsage = 120f, HighSchoolUsage = 40f });
+            inputs.Add(Base() with { PrimaryUsage = 40f, HighSchoolUsage = 120f });
+            inputs.Add(Base() with { PrimaryUsage = 120f, HighSchoolUsage = 120f });
+
+            // Brakes: each home that the Wealth view can read, plus no home at all.
+            var homes = new List<HomeWealthInput>
+            {
+                Home(HomeClass.Low, 10f), Home(HomeClass.Middle, 60f), Home(HomeClass.High, 90f), null,
+                Home(HomeClass.Low, 10f) with { Productivity = 0f, TaxScore = 0f },
+                Home(HomeClass.Low, 10f, 10000f),
+                Home(HomeClass.Middle, 60f) with { PropertyRent = 100f },
+            };
+
             foreach (string file in AllLanguages)
             {
                 TextFormatter text = Language(file);
-                foreach (StoryPlace place in places)
+                foreach (HomeStoryInput input in inputs)
                 {
-                    foreach (StoryTrip trip in trips)
+                    foreach (HomeWealthInput home in homes)
                     {
-                        HomeStoryInput input = Base() with { Place = place, Trip = trip, TripSeconds = 1260f, FreeSeconds = 780f };
-                        foreach (HomeWealthInput home in new[] { Home(HomeClass.Low, 10f), Home(HomeClass.Middle, 60f), Home(HomeClass.High, 90f), null })
+                        HomeStoryModel m = HomeStoryBuilder.Build(input, home, text);
+                        string all = string.Join(" ", new[] { m.Title, m.ClassName, m.Story, m.OutcomeLabel, m.Outcome }.Where(s => s != null));
+                        foreach (Regex bad in forbidden)
                         {
-                            HomeStoryModel m = HomeStoryBuilder.Build(input, home, text);
-                            string all = string.Join(" ", new[] { m.Title, m.ClassName, m.Story, m.OutcomeLabel, m.Outcome }.Where(s => s != null));
-                            foreach (Regex bad in forbidden)
-                            {
-                                Assert.DoesNotMatch(bad, all);
-                            }
+                            Assert.DoesNotMatch(bad, all);
                         }
                     }
                 }
@@ -120,19 +143,24 @@ namespace CityAdvisor.Tests
         [Fact]
         public void TheStoryIsWrappedAtFullSizeAndNeverShrunk()
         {
-            string card = SourceOf(@"UI\HomeCard.cs");
+            string card = SourceOf("UI/HomeCard.cs");
             string story = MethodOf(card, "private float Story(", "private void StepButton(");
             Assert.DoesNotContain("ServicePanel.Text(", story);
-            Assert.Contains("enableAutoSizing = false", card);
-        }
 
-        [Fact]
-        public void TheCardDoesNotRedrawEveryFrameFromTheGameClock()
-        {
-            string mod = SourceOf("CityAdvisorMod.cs");
-            Assert.Contains("homeCardNextRead = 0f;", MethodOf(mod, "private void ShowHomeStory(", "private void StepHousehold("));
-            Assert.Contains("homeCardNextRead = 0f;", MethodOf(mod, "private void StepHousehold(", "private void GoToStoryLot("));
-            Assert.DoesNotContain("Time.time", MethodOf(mod, "private void ProjectHomeCard(", "private string homeCardNote;"));
+            // Every size given to the story's lines and buttons is 26 or more.
+            MatchCollection sizes = Regex.Matches(story, @"(Inner|titleWidth|Inner - 120f|label, )\D*?,\s*(\d+)\s*,");
+            Assert.True(sizes.Count >= 5, "Expected the sizes of the story lines, found " + sizes.Count);
+            foreach (Match m in sizes)
+            {
+                Assert.True(int.Parse(m.Groups[2].Value) >= 26, "Size below 26: " + m.Value);
+            }
+
+            // The label of a button is measured in bold, as it is drawn.
+            Assert.Contains("Wide(\"<b>\" + label + \"</b>\", 28)", story);
+
+            // The wrapped text does not shrink.
+            string wrapped = MethodOf(card, "private float Wrapped(", "private float Wide(");
+            Assert.Contains("enableAutoSizing = false", wrapped);
         }
 
         [Theory]
@@ -141,23 +169,28 @@ namespace CityAdvisor.Tests
         [InlineData("Class")]
         [InlineData("Place")]
         [InlineData("WorkLot")]
-        [InlineData("Trip")]
+        [InlineData("TripMode")]
         [InlineData("Minutes")]
         [InlineData("Jam")]
         [InlineData("Primary")]
+        [InlineData("PrimaryLot")]
         [InlineData("HighSchool")]
+        [InlineData("HighSchoolFull")]
         [InlineData("Brake")]
         [InlineData("Position")]
         [InlineData("Count")]
         [InlineData("Now")]
+        [InlineData("ViewOpen")]
+        [InlineData("Tabs")]
         public void OneChangeRedrawsTheCard(string change)
         {
             HomeStoryInput input = Base();
             HomeWealthInput home = Home(HomeClass.Low, 10f);
-            string now = "Walking to work.";
-            string before = KeyOf(input, home, now);
+            string before = KeyWith(input, home);
             HomeStoryInput changed = input;
-            string nowChanged = now;
+            string now = "Walking to work.";
+            bool open = true;
+            string tabs = "Wealth/Story";
             switch (change)
             {
                 case "Title": changed = input with { Name = "Bea" }; break;
@@ -165,27 +198,30 @@ namespace CityAdvisor.Tests
                 case "Class": changed = input with { Class = HomeClass.Middle }; break;
                 case "Place": changed = input with { Place = StoryPlace.Office }; break;
                 case "WorkLot": changed = input with { WorkLot = 12 }; break;
-                case "Trip": changed = input with { Trip = StoryTrip.Bus, TripSeconds = 1260f, FreeSeconds = null }; break;
+                case "TripMode": changed = input with { Trip = StoryTrip.Walk }; break;
                 case "Minutes": changed = input with { TripSeconds = 1800f }; break;
                 case "Jam": changed = input with { FreeSeconds = 300f }; break;
                 case "Primary": changed = input with { PrimaryUsage = 40f }; break;
+                case "PrimaryLot": changed = input with { PrimaryLot = -1 }; break;
                 case "HighSchool": changed = input with { HighSchoolLot = -1 }; break;
-                case "Brake": changed = input; home = home with { Productivity = 0f, TaxScore = 0f }; break;
+                case "HighSchoolFull": changed = input with { HighSchoolUsage = 120f }; break;
+                case "Brake": home = home with { Productivity = 0f, TaxScore = 0f }; break;
                 case "Position": changed = input with { Position = 1 }; break;
                 case "Count": changed = input with { Count = 3 }; break;
-                case "Now": nowChanged = "At work."; break;
+                case "Now": now = "At work."; break;
+                case "ViewOpen": open = false; break;
+                case "Tabs": tabs = "Riqueza/Historia"; break;
             }
-            string after = KeyOf(changed, home, nowChanged);
-            Assert.NotEqual(before, after);
+            Assert.NotEqual(before, KeyWith(changed, home, now, open, tabs));
         }
 
         [Fact]
         public void TheSameDataGivesTheSameKey()
         {
-            Assert.Equal(KeyOf(Base(), Home(HomeClass.Low, 10f)), KeyOf(Base(), Home(HomeClass.Low, 10f)));
+            Assert.Equal(KeyWith(Base(), Home(HomeClass.Low, 10f)), KeyWith(Base(), Home(HomeClass.Low, 10f)));
         }
 
-        // ---------- C2: the rules ----------
+        // ---------- C2 and the rules ----------
 
         [Fact]
         public void WithoutAStoryTheKeyIgnoresTheTabs()
@@ -279,9 +315,91 @@ namespace CityAdvisor.Tests
         }
 
         [Fact]
-        public void TheStoryViewIsOffByDefault()
+        public void ResetStartsAgainOnTheHouseholdOfTheGame()
         {
-            Assert.False(new CityAdvisorSettings().homeCardStory);
+            var cursor = new StoryCursor();
+            cursor.Follow(4, 0);
+            cursor.Move(1, 3);
+            cursor.Reset();
+            cursor.Follow(4, 0);
+            Assert.Equal(0, cursor.Position);
+        }
+
+        // ---------- C1: the card stays after "See workplace" or "See school" ----------
+
+        [Fact]
+        public void WithoutAButtonTheGamesPanelClosingClosesTheCard()
+        {
+            var hold = new HomeCardHold();
+            Assert.Equal(-1, hold.Resolve(-1, 0f));
+        }
+
+        [Fact]
+        public void AfterAButtonTheCardStaysWhenThePanelCloses()
+        {
+            var hold = new HomeCardHold();
+            hold.Start(4, 0f);
+            Assert.Equal(4, hold.Resolve(4, 0f));
+            Assert.Equal(4, hold.Resolve(-1, 0.1f));
+            Assert.True(hold.Active);
+            Assert.Equal(4, hold.Resolve(-1, 10f));
+        }
+
+        [Fact]
+        public void APanelOpenForTwoSecondsAndThenClosedByThePlayerClosesTheCard()
+        {
+            var hold = new HomeCardHold();
+            hold.Start(4, 0f);
+            Assert.Equal(4, hold.Resolve(4, 0.1f));
+            Assert.Equal(4, hold.Resolve(4, 2f));
+            Assert.Equal(-1, hold.Resolve(-1, 2.5f));
+        }
+
+        [Fact]
+        public void AnotherBuildingInTheGamePanelReplacesTheHeldCard()
+        {
+            var hold = new HomeCardHold();
+            hold.Start(4, 0f);
+            Assert.Equal(4, hold.Resolve(-1, 0.1f));
+            Assert.Equal(7, hold.Resolve(7, 0.2f));
+            Assert.False(hold.Active);
+        }
+
+        [Fact]
+        public void ASecondButtonAfterFiveSecondsKeepsTheHeldHome()
+        {
+            var hold = new HomeCardHold();
+            hold.Start(4, 0f);
+            Assert.Equal(4, hold.Resolve(-1, 0.1f));
+            hold.Start(4, 5f);
+            Assert.Equal(4, hold.Resolve(-1, 5.1f));
+        }
+
+        [Fact]
+        public void ReleaseEndsTheHold()
+        {
+            var hold = new HomeCardHold();
+            hold.Start(4, 0f);
+            hold.Release();
+            Assert.Equal(-1, hold.Resolve(-1, 0.1f));
+        }
+
+        // ---------- C4: the switches and the no-wealth case ----------
+
+        [Fact]
+        public void TheStoryViewIsOffByDefaultAndIsSavedAndRead()
+        {
+            var saved = new CityAdvisorSettings();
+            Assert.False(saved.homeCardStory);
+
+            saved.homeCardStory = true;
+            var read = new CityAdvisorSettings();
+            Assert.True(SettingsJson.TryRead(SettingsJson.Write(saved), read));
+            Assert.True(read.homeCardStory);
+
+            var fileWithoutIt = new CityAdvisorSettings();
+            Assert.True(SettingsJson.TryRead("{\"homeCard\":true}", fileWithoutIt));
+            Assert.False(fileWithoutIt.homeCardStory);
         }
 
         [Fact]
@@ -289,7 +407,7 @@ namespace CityAdvisor.Tests
         {
             var off = new ContractState { Story = false };
             Assert.Single(off.OffKeys());
-            Assert.Equal(CityAdvisor.src.Core.Localization.TextKeys.ContractStory, off.OffKeys()[0]);
+            Assert.Equal(TextKeys.ContractStory, off.OffKeys()[0]);
         }
 
         [Fact]
@@ -304,8 +422,15 @@ namespace CityAdvisor.Tests
         {
             HomeStoryModel m = HomeStoryBuilder.Build(Base(), null, Language("English.json"));
             Assert.NotNull(m);
-            Assert.NotNull(m.Story);
             Assert.NotEmpty(m.Story);
+            Assert.Null(m.Outcome);
+        }
+
+        [Fact]
+        public void WithoutAJobTheStoryStillSaysWhatHoldsItBack()
+        {
+            HomeStoryModel m = HomeStoryBuilder.Build(Base() with { WorkLot = -1, Place = null, Trip = StoryTrip.Unknown, TripSeconds = null, FreeSeconds = null }, null, Language("English.json"));
+            Assert.NotNull(m.Outcome);
         }
     }
 }

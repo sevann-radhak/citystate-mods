@@ -47,6 +47,23 @@ namespace CityAdvisor.ContractTests
         }
 
         [Fact]
+        public void TheAgentsAreANativeArrayOfTrafficAgent()
+        {
+            if (GameAssembly.Get() == null)
+            {
+                output.WriteLine(GameAssembly.SkipMessage());
+                return;
+            }
+
+            // 2.2.0 block 3: the "Now" line copies one agent from TrafficManager.allAgents at TrafficUpdated.
+            FieldInfo field = GameAssembly.TypeOf("TrafficManager")?.GetField("allAgents", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Instance);
+            Assert.NotNull(field);
+            Assert.True(field.FieldType.IsGenericType, "allAgents is not generic: " + field.FieldType.FullName);
+            Assert.Equal("NativeArray`1", field.FieldType.GetGenericTypeDefinition().Name);
+            Assert.Equal("TrafficAgent", field.FieldType.GetGenericArguments()[0].Name);
+        }
+
+        [Fact]
         public void TheNamesUsedAsText()
         {
             if (GameAssembly.Get() == null)

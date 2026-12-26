@@ -59,5 +59,65 @@ namespace CityAdvisor.src.Core.Outcomes
         {
             Position = position;
         }
+
+        /// <summary>The card opens again on the household the game's list shows: the next Follow starts from nothing.</summary>
+        public void Reset()
+        {
+            lot = -1;
+            gamePosition = -1;
+            Position = 0;
+        }
+    }
+
+    /// <summary>
+    /// Keeps the card after "See workplace" or "See school": the game closes its panel when the home goes behind the camera.
+    /// The card then stays on its home, until the player closes it.
+    /// </summary>
+    public sealed class HomeCardHold
+    {
+        /// <summary>The game closes its panel at the next frame. Later, the player closed it.</summary>
+        private const float Window = 1f;
+        private int lot = -1;
+        private float startedAt;
+
+        /// <summary>True while the card stands without the game's panel.</summary>
+        public bool Active { get; private set; }
+
+        public void Start(int lotIndex, float now)
+        {
+            lot = lotIndex;
+            startedAt = now;
+            // Active stays: with the panel already closed, a second button must not lose the card
+        }
+
+        public void Release()
+        {
+            lot = -1;
+            Active = false;
+        }
+
+        /// <summary>The lot of the card: the one of the game's panel, or the held home when the panel closed because of the button. -1: none.</summary>
+        public int Resolve(int gameLot, float now)
+        {
+            if (gameLot >= 0)
+            {
+                if (Active || gameLot != lot || now - startedAt > Window)
+                {
+                    Release();
+                }
+                return gameLot;
+            }
+            if (lot < 0)
+            {
+                return -1;
+            }
+            if (!Active && now - startedAt > Window)
+            {
+                Release();
+                return -1;
+            }
+            Active = true;
+            return lot;
+        }
     }
 }

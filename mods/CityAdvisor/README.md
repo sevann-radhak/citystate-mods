@@ -2,7 +2,7 @@
 
 A read-only advisor for Citystate Metropolis. It shows public services, explains problems, and proposes where to build next. It never changes the city.
 
-**Version:** 2.2.0 · **Languages:** 14 · **Tests:** 2319 (+32 local contract tests) · **License:** MIT
+**Version:** 2.2.0 · **Languages:** 14 · **Tests:** 2330 (+33 local contract tests) · **License:** MIT
 
 ## Changes in 2.2.0
 
@@ -221,6 +221,7 @@ From a full playtest of a new city up to star 2 (11,000 residents).
 | Vehicle list | Buildings tab: under the selected depot or service building, "Vehicles on the road (N)" with state, speed and line or distance. "Hide" / "View" closes and opens it. Click a row to open the vehicle card |
 | City tab | Next star goals with the game's advice, finances (cash, debt, loan room, costs, taxes), demand of each class, city pulse, good practices |
 | Why it does not grow | Click an empty lot, a home, a shop, an office or an industry: a card lists what is ready, what is missing and what to do. With a fire mod, it also says if the lot burns, is damaged or is empty after a fire. For a business it also shows the productivity and its main brake |
+| The story of a household | Click a home and open "Story": where the household works, its trip and the minutes in traffic, the schools of its building, what holds it back and what it does now. Arrows go to the other households; two buttons take the camera to the workplace and to the school |
 | Bus line money | Each bus line shows its tickets, its cost and its balance. A free line shows its cost and what its riders of now would pay with tickets |
 | Bus lane advice | Says where a bus lane helps and why a line cannot use it. Before you widen a street, it marks the public services and the homes or businesses in the way |
 | Did it work? | After you follow advice on a bus line, a tax or a service, or make a bus line free, a card shows the number before and after |
