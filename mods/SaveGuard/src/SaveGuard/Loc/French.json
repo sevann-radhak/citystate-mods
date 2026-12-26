@@ -17,10 +17,6 @@
       "text": "Save Guard. Aucune copie pour l'instant"
     },
     {
-      "key": "sg_city_summary",
-      "text": "Copies de cette ville : {0} · Toutes les villes : {1} sur {2}"
-    },
-    {
       "key": "sg_autosave",
       "text": "Sauvegarde auto"
     },
@@ -201,16 +197,12 @@
       "text": "et {0} de plus"
     },
     {
-      "key": "sg_opt_status",
-      "text": "Copies : {0} · Espace disque : {1}"
-    },
-    {
       "key": "sg_opt_enabled",
       "text": "Faire des copies"
     },
     {
       "key": "sg_opt_limit",
-      "text": "Limite disque (Go)"
+      "text": "Limite disque pour toutes les villes (Go)"
     },
     {
       "key": "sg_opt_safe",
@@ -246,7 +238,7 @@
     },
     {
       "key": "sg_tip_keep",
-      "text": "Cette copie n'est jamais supprimée pour libérer de l'espace."
+      "text": "Cette copie n'est jamais supprimée."
     },
     {
       "key": "sg_tip_restore",
@@ -271,6 +263,54 @@
     {
       "key": "sg_close",
       "text": "Fermer"
+    },
+    {
+      "key": "sg_summary",
+      "text": "Copies de cette ville : {0} ({1})"
+    },
+    {
+      "key": "sg_disk",
+      "text": "Espace disque de toutes les villes : {0} sur {1}"
+    },
+    {
+      "key": "sg_disk_max",
+      "text": "Maximum par ville : {0}"
+    },
+    {
+      "key": "sg_disk_rule",
+      "text": "À la limite du disque, les anciennes copies sont supprimées en premier. Les copies gardées restent. Les copies partagent des fichiers : l'Explorateur Windows affiche une taille plus grande."
+    },
+    {
+      "key": "sg_disk_change",
+      "text": "Modifier les limites"
+    },
+    {
+      "key": "sg_opt_used",
+      "text": "Copies : {0} · Espace disque : {1} sur {2}"
+    },
+    {
+      "key": "sg_opt_max_on",
+      "text": "Limiter le nombre de copies"
+    },
+    {
+      "key": "sg_opt_max",
+      "text": "Nombre maximal de copies par ville"
+    },
+    {
+      "key": "sg_opt_max_note",
+      "text": "Appliqué à la prochaine copie de chaque ville. Les copies gardées ne sont jamais supprimées et ne comptent pas."
+    },
+    {
+      "key": "sg_new_title",
+      "text": "Nouveautés de Save Guard"
+    },
+    {
+      "key": "sg_new_head",
+      "text": "Vos limites, bien visibles"
+    },
+    {
+      "key": "sg_new_1",
+      "text": "La fenêtre des copies montre l'espace réel et la limite. Nouvelle option : un maximum de copies par ville, désactivé tant que vous ne l'activez pas."
     }
   ]
 }

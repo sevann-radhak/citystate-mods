@@ -8,6 +8,12 @@ namespace SaveGuard.Core
     {
         public const int StandardGb = 5, SmallestGb = 2, LargestGb = 50;
 
+        // The optional maximum number of backups of each city.
+        public const int StandardCount = 10, SmallestCount = 3, LargestCount = 50;
+
+        public static int Count(int value) =>
+            value == 0 ? StandardCount : Math.Max(SmallestCount, Math.Min(LargestCount, value));
+
         public static bool Unreadable(int limitGb, bool fileExists) => limitGb == 0 && fileExists;
 
         public static int Limit(int limitGb, bool fileExists)

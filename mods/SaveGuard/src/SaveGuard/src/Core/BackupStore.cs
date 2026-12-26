@@ -13,16 +13,18 @@ namespace SaveGuard.Core
         private readonly SharedState _state;
         private readonly Worker _worker;
         private readonly Func<long> _limit;
+        private readonly Func<int> _maxPerCity;
         private readonly Action<string> _log;
         private readonly Dictionary<string, int> _failures = new Dictionary<string, int>();
         private bool _limitWarned;
 
-        public BackupStore(CoreOptions options, SharedState state, Worker worker, Func<long> limit, string root, string staging)
+        public BackupStore(CoreOptions options, SharedState state, Worker worker, Func<long> limit, Func<int> maxPerCity, string root, string staging)
         {
             _options = options;
             _state = state;
             _worker = worker;
             _limit = limit;
+            _maxPerCity = maxPerCity;
             _log = options.Log;
             Root = root;
             Staging = staging;
@@ -330,7 +332,7 @@ namespace SaveGuard.Core
             {
                 copies = _state.Backups.Where(b => Layout.SameCity(b.City, city)).Select(b => b.Clone()).ToList();
             }
-            foreach (var victim in Thinning.ToDelete(copies, _options.ToLocal))
+            foreach (var victim in Thinning.ToDelete(copies, _options.ToLocal, _maxPerCity()))
             {
                 DeleteBackup(victim);
             }

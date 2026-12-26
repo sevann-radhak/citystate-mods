@@ -17,10 +17,6 @@
       "text": "Save Guard. Brak kopii"
     },
     {
-      "key": "sg_city_summary",
-      "text": "Kopie tego miasta: {0} · Wszystkie miasta: {1} z {2}"
-    },
-    {
       "key": "sg_autosave",
       "text": "Autozapis"
     },
@@ -201,16 +197,12 @@
       "text": "i {0} więcej"
     },
     {
-      "key": "sg_opt_status",
-      "text": "Kopie: {0} · Miejsce na dysku: {1}"
-    },
-    {
       "key": "sg_opt_enabled",
       "text": "Twórz kopie"
     },
     {
       "key": "sg_opt_limit",
-      "text": "Limit dysku (GB)"
+      "text": "Limit dysku dla wszystkich miast (GB)"
     },
     {
       "key": "sg_opt_safe",
@@ -246,7 +238,7 @@
     },
     {
       "key": "sg_tip_keep",
-      "text": "Ta kopia nigdy nie jest usuwana, aby zwolnić miejsce."
+      "text": "Ta kopia nigdy nie jest usuwana."
     },
     {
       "key": "sg_tip_restore",
@@ -271,6 +263,54 @@
     {
       "key": "sg_close",
       "text": "Zamknij"
+    },
+    {
+      "key": "sg_summary",
+      "text": "Kopie tego miasta: {0} ({1})"
+    },
+    {
+      "key": "sg_disk",
+      "text": "Miejsce na dysku wszystkich miast: {0} z {1}"
+    },
+    {
+      "key": "sg_disk_max",
+      "text": "Maksimum na miasto: {0}"
+    },
+    {
+      "key": "sg_disk_rule",
+      "text": "Przy limicie dysku najpierw usuwane są stare kopie. Zachowane zostają. Kopie współdzielą pliki, więc Eksplorator Windows pokazuje większy rozmiar."
+    },
+    {
+      "key": "sg_disk_change",
+      "text": "Zmień limity"
+    },
+    {
+      "key": "sg_opt_used",
+      "text": "Kopie: {0} · Miejsce na dysku: {1} z {2}"
+    },
+    {
+      "key": "sg_opt_max_on",
+      "text": "Ogranicz liczbę kopii"
+    },
+    {
+      "key": "sg_opt_max",
+      "text": "Maksymalna liczba kopii na miasto"
+    },
+    {
+      "key": "sg_opt_max_note",
+      "text": "Działa od następnej kopii każdego miasta. Zachowane kopie nigdy nie są usuwane i nie są liczone."
+    },
+    {
+      "key": "sg_new_title",
+      "text": "Nowości w Save Guard"
+    },
+    {
+      "key": "sg_new_head",
+      "text": "Twoje limity jak na dłoni"
+    },
+    {
+      "key": "sg_new_1",
+      "text": "Okno kopii pokazuje teraz prawdziwe zajęte miejsce i limit. Nowa opcja: maksymalna liczba kopii na miasto. Jest wyłączona, dopóki jej nie włączysz."
     }
   ]
 }

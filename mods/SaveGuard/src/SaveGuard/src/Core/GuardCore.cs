@@ -32,6 +32,7 @@ namespace SaveGuard.Core
 
         public volatile bool Enabled, Paused;
         public long LimitBytes;
+        public volatile int MaxPerCity;   // 0: no maximum
 
         public GuardCore(CoreOptions options)
         {
@@ -59,7 +60,7 @@ namespace SaveGuard.Core
             LimitBytes = DefaultLimitBytes;
 
             _worker = new Worker(_state.Lock, () => Paused, _log);
-            _store = new BackupStore(_options, _state, _worker, () => Interlocked.Read(ref LimitBytes), _root, _staging);
+            _store = new BackupStore(_options, _state, _worker, () => Interlocked.Read(ref LimitBytes), () => MaxPerCity, _root, _staging);
             _jobs = new JobRunner(_store, _worker);
             _restore = new RestoreRunner(_store, _options, _saves);
             _snapshots = new Snapshotter(_options, _root, _staging);

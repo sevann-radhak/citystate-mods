@@ -32,11 +32,16 @@ namespace SaveGuard.Game
             int backups = 0;
             foreach (CityView city in view.Cities) backups += city.Backups.Length;
 
-            ui.AddText(Texts.Get("sg_opt_status", backups, Texts.Size(view.TotalSize)));
+            ui.AddText(Texts.Get("sg_opt_used", backups, Texts.Size(view.TotalSize), Texts.Size(runner.Core.LimitBytes)));
             ui.AddToggle(Texts.Get("sg_opt_enabled"), runner.Settings.enabled,
                 v => Guard.Run(() => runner.SetEnabled(v), LogError));
             ui.AddSlider(Texts.Get("sg_opt_limit"), 2, 50, runner.Settings.limitGb,
                 v => Guard.Run(() => runner.SetLimitGb((int)System.Math.Round(v)), LogError), true);
+            ui.AddToggle(Texts.Get("sg_opt_max_on"), runner.Settings.maxOn,
+                v => Guard.Run(() => runner.SetMaxOn(v), LogError));
+            ui.AddSlider(Texts.Get("sg_opt_max"), LimitRules.SmallestCount, LimitRules.LargestCount, runner.Settings.maxBackups,
+                v => Guard.Run(() => runner.SetMaxBackups((int)System.Math.Round(v)), LogError), true);
+            ui.AddText(Texts.Get("sg_opt_max_note"));
             ui.AddToggle(Texts.Get("sg_opt_safe"), runner.Settings.safeStart,
                 v => Guard.Run(() => runner.SetSafeStart(v), LogError));
             ui.AddButton(Texts.Get("sg_opt_open"), () => Guard.Run(runner.OpenWindow, LogError));

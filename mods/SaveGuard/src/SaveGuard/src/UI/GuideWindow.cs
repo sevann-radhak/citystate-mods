@@ -9,7 +9,8 @@ namespace SaveGuard.UI
 {
     public sealed class GuideWindow
     {
-        private const int Cards = 3;
+        private readonly string[] heads;
+        private readonly string[] bodies;
 
         private readonly RectTransform root;
         private readonly Action<bool> onClose;
@@ -20,11 +21,14 @@ namespace SaveGuard.UI
         private int page;
         private bool closed;
 
-        public GuideWindow(Action<string> logError, Action<bool> onClose)
+        // news: the "What's new" window of this version, else the welcome guide.
+        public GuideWindow(bool news, Action<string> logError, Action<bool> onClose)
         {
+            heads = news ? GuideRules.NewsHeads : GuideRules.GuideHeads;
+            bodies = news ? GuideRules.NewsBodies : GuideRules.GuideBodies;
             this.onClose = onClose;
             SGModUIResources kit = SGModUIResources._;
-            root = kit.CreateWindow(Texts.Get("sg_title"), 1000, 600, out RectTransform content, () => Finish(true));
+            root = kit.CreateWindow(Texts.Get(news ? "sg_new_title" : "sg_title"), 1000, 600, out RectTransform content, () => Finish(true));
             Fit.Readable(root);
             heading = kit.CreateLabel(content, "", 0, 0, 904, 60, 40f, TextAlignmentOptions.MidlineLeft, true);
             text = kit.CreateLabel(content, "", 0, 76, 904, 250, 34f, TextAlignmentOptions.TopLeft, true);
@@ -53,17 +57,17 @@ namespace SaveGuard.UI
 
         private void Show()
         {
-            heading.text = SGModUIResources.Gold + Texts.Get("sg_head_" + (page + 1)) + "</color>";
-            text.text = Texts.Get("sg_guide_" + (page + 1));
-            counter.text = (page + 1) + "/" + Cards;
+            heading.text = SGModUIResources.Gold + Texts.Get(heads[page]) + "</color>";
+            text.text = Texts.Get(bodies[page]);
+            counter.text = (page + 1) + "/" + bodies.Length;
             next.GetComponentInChildren<TextMeshProUGUI>(true).text =
-                Texts.Get(page == Cards - 1 ? "sg_close" : "sg_next");
+                Texts.Get(page == bodies.Length - 1 ? "sg_close" : "sg_next");
         }
 
         [MethodImpl(MethodImplOptions.NoInlining)]
         private void NextStep()
         {
-            if (page == Cards - 1)
+            if (page == bodies.Length - 1)
             {
                 SGModUIResources.CloseWindow(root.gameObject, () => Finish(true));
                 return;

@@ -17,10 +17,6 @@
       "text": "Save Guard. Nog geen back-up"
     },
     {
-      "key": "sg_city_summary",
-      "text": "Back-ups van deze stad: {0} · Alle steden: {1} van {2}"
-    },
-    {
       "key": "sg_autosave",
       "text": "Automatische opslag"
     },
@@ -201,16 +197,12 @@
       "text": "en {0} meer"
     },
     {
-      "key": "sg_opt_status",
-      "text": "Back-ups: {0} · Schijfruimte: {1}"
-    },
-    {
       "key": "sg_opt_enabled",
       "text": "Back-ups maken"
     },
     {
       "key": "sg_opt_limit",
-      "text": "Schijflimiet (GB)"
+      "text": "Schijflimiet voor alle steden (GB)"
     },
     {
       "key": "sg_opt_safe",
@@ -246,7 +238,7 @@
     },
     {
       "key": "sg_tip_keep",
-      "text": "Deze back-up wordt nooit verwijderd om ruimte te maken."
+      "text": "Deze back-up wordt nooit verwijderd."
     },
     {
       "key": "sg_tip_restore",
@@ -271,6 +263,54 @@
     {
       "key": "sg_close",
       "text": "Sluiten"
+    },
+    {
+      "key": "sg_summary",
+      "text": "Back-ups van deze stad: {0} ({1})"
+    },
+    {
+      "key": "sg_disk",
+      "text": "Schijfruimte van alle steden: {0} van {1}"
+    },
+    {
+      "key": "sg_disk_max",
+      "text": "Maximum per stad: {0}"
+    },
+    {
+      "key": "sg_disk_rule",
+      "text": "Bij de schijflimiet worden oude back-ups eerst verwijderd. Bewaarde blijven staan. Back-ups delen bestanden, dus Windows Verkenner toont een grotere omvang."
+    },
+    {
+      "key": "sg_disk_change",
+      "text": "Limieten wijzigen"
+    },
+    {
+      "key": "sg_opt_used",
+      "text": "Back-ups: {0} · Schijfruimte: {1} van {2}"
+    },
+    {
+      "key": "sg_opt_max_on",
+      "text": "Het aantal back-ups beperken"
+    },
+    {
+      "key": "sg_opt_max",
+      "text": "Maximum aantal back-ups per stad"
+    },
+    {
+      "key": "sg_opt_max_note",
+      "text": "Geldt vanaf de volgende back-up van elke stad. Bewaarde back-ups worden nooit verwijderd en tellen niet mee."
+    },
+    {
+      "key": "sg_new_title",
+      "text": "Nieuw in Save Guard"
+    },
+    {
+      "key": "sg_new_head",
+      "text": "Je limieten in beeld"
+    },
+    {
+      "key": "sg_new_1",
+      "text": "Het back-upvenster toont nu de echte schijfruimte en de limiet. Nieuwe optie: een maximum aantal back-ups per stad. Die staat uit tot je hem aanzet."
     }
   ]
 }

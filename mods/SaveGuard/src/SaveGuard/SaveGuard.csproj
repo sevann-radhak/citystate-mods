@@ -6,7 +6,7 @@
     <LangVersion>9.0</LangVersion>
     <AssemblyName>SaveGuard</AssemblyName>
     <!-- Keep in step with "version" in mod.json and the READMEs. -->
-    <Version>1.0.1</Version>
+    <Version>1.1.0</Version>
     <RootNamespace>SaveGuard</RootNamespace>
     <Nullable>disable</Nullable>
     <GameDir Condition="'$(GameDir)' == ''">C:\Program Files (x86)\Steam\steamapps\common\Citystate Metropolis</GameDir>

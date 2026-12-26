@@ -17,10 +17,6 @@
       "text": "Save Guard。暂无备份"
     },
     {
-      "key": "sg_city_summary",
-      "text": "本城市备份：{0} · 所有城市：{1}/{2}"
-    },
-    {
       "key": "sg_autosave",
       "text": "自动存档"
     },
@@ -201,16 +197,12 @@
       "text": "另外 {0} 个"
     },
     {
-      "key": "sg_opt_status",
-      "text": "备份：{0} · 磁盘空间：{1}"
-    },
-    {
       "key": "sg_opt_enabled",
       "text": "创建备份"
     },
     {
       "key": "sg_opt_limit",
-      "text": "磁盘上限（GB）"
+      "text": "所有城市的磁盘上限（GB）"
     },
     {
       "key": "sg_opt_safe",
@@ -246,7 +238,7 @@
     },
     {
       "key": "sg_tip_keep",
-      "text": "此备份不会因释放空间而被删除。"
+      "text": "此备份永远不会被删除。"
     },
     {
       "key": "sg_tip_restore",
@@ -271,6 +263,54 @@
     {
       "key": "sg_close",
       "text": "关闭"
+    },
+    {
+      "key": "sg_summary",
+      "text": "本城市备份：{0}（{1}）"
+    },
+    {
+      "key": "sg_disk",
+      "text": "所有城市占用的磁盘空间：{0}/{1}"
+    },
+    {
+      "key": "sg_disk_max",
+      "text": "每个城市上限：{0}"
+    },
+    {
+      "key": "sg_disk_rule",
+      "text": "达到磁盘上限时，先删除旧备份。已保留的备份不会删除。备份之间共享文件，因此 Windows 资源管理器显示的大小会更大。"
+    },
+    {
+      "key": "sg_disk_change",
+      "text": "更改上限"
+    },
+    {
+      "key": "sg_opt_used",
+      "text": "备份：{0} · 磁盘空间：{1}/{2}"
+    },
+    {
+      "key": "sg_opt_max_on",
+      "text": "限制备份数量"
+    },
+    {
+      "key": "sg_opt_max",
+      "text": "每个城市的备份数量上限"
+    },
+    {
+      "key": "sg_opt_max_note",
+      "text": "从每个城市的下一次备份起生效。已保留的备份永远不会删除，也不计入数量。"
+    },
+    {
+      "key": "sg_new_title",
+      "text": "Save Guard 更新内容"
+    },
+    {
+      "key": "sg_new_head",
+      "text": "上限一目了然"
+    },
+    {
+      "key": "sg_new_1",
+      "text": "备份窗口现在显示实际占用空间和磁盘上限。新选项：每个城市的备份数量上限，默认关闭，由你开启。"
     }
   ]
 }

@@ -17,10 +17,6 @@
       "text": "Save Guard. No backup yet"
     },
     {
-      "key": "sg_city_summary",
-      "text": "Backups of this city: {0} · All cities: {1} of {2}"
-    },
-    {
       "key": "sg_autosave",
       "text": "Autosave"
     },
@@ -201,16 +197,12 @@
       "text": "and {0} more"
     },
     {
-      "key": "sg_opt_status",
-      "text": "Backups: {0} · Disk space: {1}"
-    },
-    {
       "key": "sg_opt_enabled",
       "text": "Make backups"
     },
     {
       "key": "sg_opt_limit",
-      "text": "Disk limit (GB)"
+      "text": "Disk limit for all cities (GB)"
     },
     {
       "key": "sg_opt_safe",
@@ -246,7 +238,7 @@
     },
     {
       "key": "sg_tip_keep",
-      "text": "This backup is never deleted to free space."
+      "text": "This backup is never deleted."
     },
     {
       "key": "sg_tip_restore",
@@ -271,6 +263,54 @@
     {
       "key": "sg_close",
       "text": "Close"
+    },
+    {
+      "key": "sg_summary",
+      "text": "Backups of this city: {0} ({1})"
+    },
+    {
+      "key": "sg_disk",
+      "text": "Disk space of all cities: {0} of {1}"
+    },
+    {
+      "key": "sg_disk_max",
+      "text": "Maximum per city: {0}"
+    },
+    {
+      "key": "sg_disk_rule",
+      "text": "At the disk limit, old backups are deleted first. Kept backups stay. Backups share files, so Windows Explorer shows a bigger size."
+    },
+    {
+      "key": "sg_disk_change",
+      "text": "Change limits"
+    },
+    {
+      "key": "sg_opt_used",
+      "text": "Backups: {0} · Disk space: {1} of {2}"
+    },
+    {
+      "key": "sg_opt_max_on",
+      "text": "Limit the number of backups"
+    },
+    {
+      "key": "sg_opt_max",
+      "text": "Maximum backups per city"
+    },
+    {
+      "key": "sg_opt_max_note",
+      "text": "Used at the next backup of each city. Kept backups are never deleted and do not count."
+    },
+    {
+      "key": "sg_new_title",
+      "text": "What's new in Save Guard"
+    },
+    {
+      "key": "sg_new_head",
+      "text": "Your limits, in plain view"
+    },
+    {
+      "key": "sg_new_1",
+      "text": "The Backups window now shows the real disk space and the limit. New option: a maximum number of backups per city. It is off until you turn it on."
     }
   ]
 }

@@ -17,10 +17,6 @@
       "text": "Save Guard. Aún no hay copias"
     },
     {
-      "key": "sg_city_summary",
-      "text": "Copias de esta ciudad: {0} · Todas las ciudades: {1} de {2}"
-    },
-    {
       "key": "sg_autosave",
       "text": "Autoguardado"
     },
@@ -201,16 +197,12 @@
       "text": "y {0} más"
     },
     {
-      "key": "sg_opt_status",
-      "text": "Copias: {0} · Espacio en disco: {1}"
-    },
-    {
       "key": "sg_opt_enabled",
       "text": "Hacer copias"
     },
     {
       "key": "sg_opt_limit",
-      "text": "Límite de disco (GB)"
+      "text": "Límite de disco para todas las ciudades (GB)"
     },
     {
       "key": "sg_opt_safe",
@@ -246,7 +238,7 @@
     },
     {
       "key": "sg_tip_keep",
-      "text": "Esta copia nunca se borra para liberar espacio."
+      "text": "Esta copia nunca se borra."
     },
     {
       "key": "sg_tip_restore",
@@ -271,6 +263,54 @@
     {
       "key": "sg_close",
       "text": "Cerrar"
+    },
+    {
+      "key": "sg_summary",
+      "text": "Copias de esta ciudad: {0} ({1})"
+    },
+    {
+      "key": "sg_disk",
+      "text": "Espacio en disco de todas las ciudades: {0} de {1}"
+    },
+    {
+      "key": "sg_disk_max",
+      "text": "Máximo por ciudad: {0}"
+    },
+    {
+      "key": "sg_disk_rule",
+      "text": "Al llegar al límite de disco, las copias antiguas se borran primero. Las conservadas se quedan. Las copias comparten archivos; el Explorador de Windows muestra un tamaño mayor."
+    },
+    {
+      "key": "sg_disk_change",
+      "text": "Cambiar límites"
+    },
+    {
+      "key": "sg_opt_used",
+      "text": "Copias: {0} · Espacio en disco: {1} de {2}"
+    },
+    {
+      "key": "sg_opt_max_on",
+      "text": "Limitar el número de copias"
+    },
+    {
+      "key": "sg_opt_max",
+      "text": "Máximo de copias por ciudad"
+    },
+    {
+      "key": "sg_opt_max_note",
+      "text": "Se aplica en la siguiente copia de cada ciudad. Las copias conservadas nunca se borran y no cuentan."
+    },
+    {
+      "key": "sg_new_title",
+      "text": "Novedades de Save Guard"
+    },
+    {
+      "key": "sg_new_head",
+      "text": "Tus límites, a la vista"
+    },
+    {
+      "key": "sg_new_1",
+      "text": "La ventana de copias muestra ahora el espacio real y el límite. Nueva opción: un máximo de copias por ciudad. Está apagada hasta que la actives."
     }
   ]
 }

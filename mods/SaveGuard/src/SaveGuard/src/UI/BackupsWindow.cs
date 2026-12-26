@@ -28,6 +28,7 @@ namespace SaveGuard.UI
         private CityView[] lastCities;
         private int lastSignature;
         private long lastLimit = -1;
+        private int lastMax = -1;
         private OpeningSave lastSave;
 
         public BackupsWindow(GuardRunner runner, Action onClose)
@@ -53,6 +54,7 @@ namespace SaveGuard.UI
             int signature = Signature(view);
             long limit = runner.Core.LimitBytes;
             if (dirty || !ReferenceEquals(view.Cities, lastCities) || signature != lastSignature || limit != lastLimit
+                || runner.MaxPerCity != lastMax
                 || !ReferenceEquals(runner.NoticeSave, lastSave))
             {
                 float position = scroll != null ? scroll.verticalNormalizedPosition : 1f;
@@ -62,6 +64,7 @@ namespace SaveGuard.UI
                 lastCities = view.Cities;
                 lastSignature = signature;
                 lastLimit = limit;
+                lastMax = runner.MaxPerCity;
                 lastSave = runner.NoticeSave;
                 dirty = false;
             }
@@ -110,9 +113,8 @@ namespace SaveGuard.UI
                 }
                 TMP_Dropdown dropdown = kit.CreateDropdown(content, names, index, 0, 0, 560, v => Guard.Run(() => ChooseCity(v), runner.LogError));
                 Fit.MainText(dropdown.captionText);
-                Fit.SmallText(kit.CreateLabel(content, Texts.Get("sg_city_summary", chosen.Backups.Length,
-                    Texts.Size(view.TotalSize), Texts.Size(runner.Core.LimitBytes)), 584, 0, 820, 64, 28f,
-                    TextAlignmentOptions.MidlineRight));
+                Fit.SmallText(kit.CreateLabel(content, Texts.Get("sg_summary", chosen.Backups.Length,
+                    Texts.Size(chosen.RealSize)), 584, 0, 820, 64, 28f, TextAlignmentOptions.MidlineRight));
             }
 
             RectTransform intro = kit.CreatePanel(content, 0, 80, 1404, 112);
@@ -120,12 +122,14 @@ namespace SaveGuard.UI
             Fit.Label(kit.CreateButton(intro, Texts.Get("sg_opt_guide"), 1048, 24, 332, 64,
                 () => Guard.Run(runner.OpenGuide, runner.LogError)));
 
+            AddLimits(view);
+
             string message = BuildMessage(view, out bool crash);
-            float top = 208f;
+            float top = 336f;
             if (message != null)
             {
-                top = 352f;
-                RectTransform bar = kit.CreatePanel(content, 0, 208, 1404, 128);
+                top = 480f;
+                RectTransform bar = kit.CreatePanel(content, 0, 336, 1404, 128);
                 Fit.MainText(kit.CreateLabel(bar, message, 24, 4, crash ? 956 : 1356, 120, 28f, TextAlignmentOptions.MidlineLeft, true));
                 if (crash)
                     Fit.Label(kit.CreateButton(bar, Texts.Get("sg_load_list"), 1000, 32, 380, 64,
@@ -149,6 +153,21 @@ namespace SaveGuard.UI
             Fit.Label(kit.CreateButton(content, Texts.Get("sg_open_folder"), 536, 1088, 320, 64,
                 () => Guard.Run(OpenFolderStep, runner.LogError)));
             Fit.Label(kit.CreateButton(content, Texts.Get("sg_options"), 1124, 1088, 280, 64,
+                () => Guard.Run(OptionsStep, runner.LogError)));
+        }
+
+        // The space that the backups use, the limits, and what goes first.
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        private void AddLimits(GuardView view)
+        {
+            SGModUIResources kit = SGModUIResources._;
+            RectTransform panel = kit.CreatePanel(content, 0, 208, 1404, 112);
+            string used = Texts.Get("sg_disk", Texts.Size(view.TotalSize), Texts.Size(runner.Core.LimitBytes));
+            if (runner.MaxPerCity > 0) used += " \u00B7 " + Texts.Get("sg_disk_max", runner.MaxPerCity);
+            Fit.MainText(kit.CreateLabel(panel, used, 24, 6, 1000, 48, 32f));
+            Fit.SmallText(kit.CreateLabel(panel, Texts.Get("sg_disk_rule"), 24, 54, 1000, 54, 26f,
+                TextAlignmentOptions.MidlineLeft, true));
+            Fit.Label(kit.CreateButton(panel, Texts.Get("sg_disk_change"), 1048, 24, 332, 64,
                 () => Guard.Run(OptionsStep, runner.LogError)));
         }
 

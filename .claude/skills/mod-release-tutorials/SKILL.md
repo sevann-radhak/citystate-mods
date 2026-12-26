@@ -32,7 +32,7 @@ Paths start at `mods/<Mod>/src/<Mod>/`. Texts are in the 14 `Loc/*.json` of each
 |---|---|---|---|
 | City Advisor | `src/Core/Analysis/WelcomeTour.cs`, `src/UI/WelcomePanel.cs`, texts `cityadvisor.welcome.*` | `src/Core/Analysis/WhatsNew.cs` (`Table`, `CurrentVersion`, `ChipIds`, `BaselineVersion`), `NewsSession.cs`, texts `cityadvisor.whatsNew.*` | `welcomeDone`, `lastSeenVersion` |
 | Fire Department | `src/Core/GuideRules.cs`, `src/UI/GuideWindow.cs`, texts `fd_guide_*` | same files (`CurrentVersion`, `NewsVersion`, `NewsText`), texts `fd_new_*` | `guideSeen`, `seenVersion` |
-| Save Guard | `src/Core/GuideRules.cs`, `src/UI/GuideWindow.cs`, texts `sg_guide_*` | none yet: add it in the next release | `guideSeen`, `seenVersion` |
+| Save Guard | `src/Core/GuideRules.cs`, `src/UI/GuideWindow.cs`, texts `sg_guide_*` | same files (`CurrentVersion`, `NewsVersion`, `NewsHeads`, `NewsBodies`), texts `sg_new_*` | `guideSeen`, `seenVersion` |
 | City Challenges | `src/Logic/GuideCards.cs`, `src/UI/WelcomeGuide.cs`, texts `cc_guide.*` | `src/Logic/WhatsNewRule.cs` (`CardVersion`), `src/UI/WhatsNew.cs`, texts `cc_whatsnew.*` | `guideSeen`, `seenVersion` |
 
 Add a row for each new mod. Work only in the mod of the release: do not change the other mods.
@@ -49,7 +49,7 @@ Add a row for each new mod. Work only in the mod of the release: do not change t
 1. List what changed in this mod since its last Steam release (git log of the paths of the mod since its last tag `<Mod>-v<version>`).
 2. Update the Welcome guide (section 1). Keep it <= 30 s.
 3. Update the "What's new" window (section 2). Keep every gap <= 15 s.
-4. Write the texts in English, then the other 13 languages (UTF-8, no BOM, the line endings the file already has). Machine translations: tell the owner which ones to review.
+4. Write the texts in English and Spanish (the two originals), then the other 12 languages (UTF-8, no BOM, the line endings the file already has). In texts for players say: English and Spanish are the originals, the others are machine translated. Tell the owner which machine translations to review.
 5. Run `dotnet test -c Release` for the mod (unit + contract). The time-limit test must pass.
 6. Deploy locally with the game closed and test with the settings.json of the mod: guide not seen (Welcome guide), and an old last seen version ("What's new").
-7. Report to the owner: mod, guide time, "What's new" time for the oldest gap, the cards, the files, and what was not tested in the game. Give git commands with branch and tag `<Mod>-v<version>`; the owner commits and pushes.
+7. Report to the owner: mod, guide time, "What's new" time for the oldest gap, the cards, the files, and what was not tested in the game. Give git commands with branch and tag `<Mod>-v<version>`; the owner commits and pushes. When a change comes from a proposal or comment of players, the change note thanks them briefly by name; check the name and the request in a source first.
