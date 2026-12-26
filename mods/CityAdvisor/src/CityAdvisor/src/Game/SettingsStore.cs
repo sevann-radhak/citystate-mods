@@ -24,6 +24,18 @@ namespace CityAdvisor.src.Game
             Damaged,
         }
 
+        /// <summary>2.0.0: the theme of a new player, and of "Reset all": dark (UiTheme.Dark).</summary>
+        public const int NewPlayerTheme = 1;
+
+        /// <summary>
+        /// 2.0.0: the theme to start with. No file: a new player, so dark. With a file (also a damaged one) the theme of the settings
+        /// stays, so an update never changes the look of a player who had light.
+        /// </summary>
+        public static int StartTheme(LoadResult loaded, int theme)
+        {
+            return loaded == LoadResult.Missing ? NewPlayerTheme : Math.Max(0, Math.Min(1, theme));
+        }
+
         /// <summary>Fills <paramref name="target"/> from the file of the folder. It never throws.</summary>
         public static LoadResult Load(string folder, CityAdvisorSettings target)
         {

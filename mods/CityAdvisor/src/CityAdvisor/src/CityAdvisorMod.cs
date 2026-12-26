@@ -492,6 +492,7 @@ namespace CityAdvisor.src
                 }
                 settings = new CityAdvisorSettings();
             }
+            settings.theme = SettingsStore.StartTheme(loaded, settings.theme);   // 2.0.0: dark for a new player only
 
             GameServices.Diagnostics = settings.diagnostics;
             bool changed = false;
@@ -561,7 +562,6 @@ namespace CityAdvisor.src
             }
             settings.language = LanguageCatalog.PickedOrNull(settings.language);
             settings.seenNew ??= new List<string>();
-            settings.theme = Mathf.Clamp(settings.theme, 0, 1);
             Palette.SetTheme((UiTheme)settings.theme);   // Before any window exists: nothing to rebuild yet
             Palette.ThemeChanged += OnThemeChanged;
             settings.icon ??= new IconPlacement();
@@ -1541,6 +1541,12 @@ namespace CityAdvisor.src
             scanFailures = 0;
             scanPause = ScanPause;
             scanNotice = null;   // A good scan clears the notice
+            if (namesPending)
+            {
+                // The numbers of this scan can be the same as before: without this the panel kept the old names for 30 s, or until the pause ended.
+                namesPending = false;
+                panelForced = true;
+            }
             redrawAfterApply = true;
         }
 
@@ -2581,6 +2587,7 @@ namespace CityAdvisor.src
             var fresh = new CityAdvisorSettings();
             settings.showMarkers = fresh.showMarkers;
             settings.showLabels = fresh.showLabels;
+            settings.simpleMarkers = fresh.simpleMarkers;   // 2.0.0
             settings.markerScale = fresh.markerScale;
             settings.showRings = fresh.showRings;
             settings.ringOpacity = DefaultRingStrength;
@@ -2607,8 +2614,8 @@ namespace CityAdvisor.src
             }
             highlightLine = -1;
             settings.language = null;
-            settings.theme = (int)UiTheme.Light;
-            Palette.SetTheme(UiTheme.Light);   // Rebuilds the open windows when it was dark
+            settings.theme = SettingsStore.NewPlayerTheme;
+            Palette.SetTheme((UiTheme)settings.theme);   // Rebuilds the open windows when it was light
             filter.Clear();
             button?.ResetPosition();
             overlay.SetRingStrength(settings.ringOpacity);
@@ -2626,6 +2633,7 @@ namespace CityAdvisor.src
             {
                 return;   // The loading screen is up: nothing is placed
             }
+            map.SimpleMarkers = settings.simpleMarkers;   // 2.0.0: cheap when unchanged
             map.Project(settings.showLabels, settings.markerScale, cam, panel.WindowRect);
             ReadFleets(cam);
             ReadOutside(cam);   // 1.8.0
@@ -3020,7 +3028,7 @@ namespace CityAdvisor.src
             // 1.8.0: a fire truck of another mod: the fire icon on red, as the fire service has it.
             if (v.Kind == FleetKind.Fire)
             {
-                return new VehicleMarkers.Look(Palette.FireRed, Color.white, GameServices.IconFor(Category.Security, ServiceKind.Fire));
+                return new VehicleMarkers.Look(Palette.FireRed, Color.white, GameServices.VehicleIcon(v.Kind));
             }
             Category category = FleetKinds.CategoryOf(v.Kind);
             Color ring = Color.white;
@@ -3028,7 +3036,8 @@ namespace CityAdvisor.src
             {
                 ring = new Color(line.R, line.G, line.B, 1f);
             }
-            return new VehicleMarkers.Look(Palette.ForCategory(category), ring, GameServices.IconFor(category));
+            // 2.0.0: the ambulance has its own icon; the other vehicles, the icon of their category.
+            return new VehicleMarkers.Look(Palette.ForCategory(category), ring, GameServices.VehicleIcon(v.Kind));
         }
 
         /// <summary>
@@ -3360,7 +3369,7 @@ namespace CityAdvisor.src
             };
             VehicleCardModel model = VehicleCardModel.Of(input, fleetTexts, formatter);
             Color? lineColour = line != null ? new Color(line.R, line.G, line.B, 1f) : (Color?)null;
-            Sprite cardIcon = v.Kind == FleetKind.Fire ? GameServices.IconFor(Category.Security, ServiceKind.Fire) : GameServices.IconFor(FleetKinds.CategoryOf(v.Kind));
+            Sprite cardIcon = GameServices.VehicleIcon(v.Kind);
             card.Set(model, cardIcon, lineColour, fleetTexts.CardNote(follow.Ended),
                 fleetTexts.FollowButton(follow.Following), follow.CanFollow, follow.Following,
                 formatter.Get(TextKeys.CardGoDestination), formatter.Get(routeShown ? TextKeys.CardHideRoute : TextKeys.CardShowRoute), routeShown);
@@ -4791,6 +4800,7 @@ namespace CityAdvisor.src
 
         private bool panelPending;        // A newer result waits for the mouse to leave the panel (or for PanelPendingMax seconds)
         private bool panelForced;         // The deferred refresh is due: it redraws the panel even with the mouse on it
+        private bool namesPending;        // The language changed: the next result has the building names in the new one, and the panel shows it at once
         private float panelPendingSince;
         private const float PanelPendingMax = 6f;
 
@@ -5605,6 +5615,7 @@ namespace CityAdvisor.src
                     // A read in flight has names in the old language: it is dropped, and the next analysis runs in full.
                     scanJob.Abort();
                     memory.Invalidate();
+                    namesPending = true;
                     forceFull = true;
                     dirty = true;
                     lastScan = float.NegativeInfinity;

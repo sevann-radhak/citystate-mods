@@ -31,10 +31,9 @@ namespace CityAdvisor.Tests
         }
 
         [Fact]
-        public void CardAndPanelBusTextsAreClear()
+        public void PanelBusTextsAreClear()
         {
             TextFormatter text = English();
-            Assert.Equal("9 of 15 buses in use", text.Get(TextKeys.CardBuses, 9, 15));
             Assert.Equal("Buses in use: 9 of 15 · Lines need: 9", text.Get(TextKeys.PanelBuses, 9, 15, 9));
             Assert.Equal("Free buses", text.Get(TextKeys.DetailBusesFree));
             Assert.Equal("Buses missing", text.Get(TextKeys.DetailBusesMissing));
@@ -43,7 +42,7 @@ namespace CityAdvisor.Tests
         [Fact]
         public void NewBusKeysAreInEveryLanguage()
         {
-            string[] keys = { TextKeys.CardBuses, TextKeys.PanelBuses, TextKeys.DetailBusesFree, TextKeys.DetailBusesMissing,
+            string[] keys = { TextKeys.PanelBuses, TextKeys.DetailBusesFree, TextKeys.DetailBusesMissing,
                 TextKeys.DetailBusesCity, TextKeys.DetailBusesCityFree };
             foreach (string file in LocFiles.AllFiles())
             {

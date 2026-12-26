@@ -17,14 +17,6 @@
       "text": "{0} marcadores · {1} painel · Clique num prédio para selecioná-lo"
     },
     {
-      "key": "cityadvisor.panel.showingAll",
-      "text": "Mostrando: todos os serviços"
-    },
-    {
-      "key": "cityadvisor.panel.showing",
-      "text": "Mostrando: {0}"
-    },
-    {
       "key": "cityadvisor.panel.clearFilter",
       "text": "Remover filtro"
     },
@@ -769,10 +761,6 @@
       "text": "Intensidade dos anéis"
     },
     {
-      "key": "cityadvisor.panel.showingSub",
-      "text": "Mostrando: {0} · {1}"
-    },
-    {
       "key": "cityadvisor.marker.tooltip",
       "text": "{0} · {1}% · {2}. {3}"
     },
@@ -1007,10 +995,6 @@
     {
       "key": "cityadvisor.value.busesInUse",
       "text": "{0} / {1} em uso"
-    },
-    {
-      "key": "cityadvisor.card.buses",
-      "text": "Ônibus: {0} de {1}"
     },
     {
       "key": "cityadvisor.panel.buses",
@@ -1969,10 +1953,6 @@
       "text": "e mais {0}"
     },
     {
-      "key": "cityadvisor.panel.icons",
-      "text": "Ícones ({0})"
-    },
-    {
       "key": "cityadvisor.panel.iconsTooltip",
       "text": "Mostrar ou ocultar os ícones do mapa ({0})"
     },
@@ -2457,24 +2437,12 @@
       "text": "Clique: mostrar esta linha e seus pontos e levar a câmera até ela. Clique de novo: mostrar todas as linhas."
     },
     {
-      "key": "cityadvisor.city.head.population",
-      "text": "{0} moradores"
-    },
-    {
       "key": "cityadvisor.city.head.stars",
       "text": "{0} de 5"
     },
     {
-      "key": "cityadvisor.city.head.cash",
-      "text": "Caixa {0}"
-    },
-    {
       "key": "cityadvisor.city.head.flow",
       "text": "Saldo {0}/mês"
-    },
-    {
-      "key": "cityadvisor.city.head.debt",
-      "text": "Dívida {0}% do PIB"
     },
     {
       "key": "cityadvisor.city.verdict.surplus",
@@ -3754,11 +3722,11 @@
     },
     {
       "key": "cityadvisor.welcome.s3.title",
-      "text": "Comece pelo «Primeiro»"
+      "text": "Faça isto primeiro"
     },
     {
       "key": "cityadvisor.welcome.s3.body",
-      "text": "Em Problemas, o cartão «Primeiro» resolve mais pelo seu dinheiro."
+      "text": "O problema do topo resolve mais pelo seu dinheiro. Clique nele."
     },
     {
       "key": "cityadvisor.busadvice.coverage.causeTotal",
@@ -5451,6 +5419,70 @@
     {
       "key": "cityadvisor.whatsnew.v190.f1.body",
       "text": "Com menu aberto, U também oculta o City Advisor."
+    },
+    {
+      "key": "cityadvisor.panel.doFirst",
+      "text": "Faça isto primeiro"
+    },
+    {
+      "key": "cityadvisor.panel.servicesCost",
+      "text": "Serviços: {0} por mês"
+    },
+    {
+      "key": "cityadvisor.panel.backToProblems",
+      "text": "Problemas ({0})"
+    },
+    {
+      "key": "cityadvisor.city.goal.showWhy",
+      "text": "Ver as causas"
+    },
+    {
+      "key": "cityadvisor.city.goal.hideWhy",
+      "text": "Ocultar as causas"
+    },
+    {
+      "key": "cityadvisor.city.head.residentsLabel",
+      "text": "moradores"
+    },
+    {
+      "key": "cityadvisor.city.head.cashLabel",
+      "text": "em caixa"
+    },
+    {
+      "key": "cityadvisor.city.head.debtLabel",
+      "text": "dívida sobre o PIB"
+    },
+    {
+      "key": "cityadvisor.config.sectionLook",
+      "text": "Aparência"
+    },
+    {
+      "key": "cityadvisor.config.sectionMap",
+      "text": "Mapa"
+    },
+    {
+      "key": "cityadvisor.config.fleetsVisible",
+      "text": "{0} de {1} visíveis"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v200.look.title",
+      "text": "Novo visual"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v200.look.body",
+      "text": "Cobre e vidro, escuro ou claro. Experimente aqui."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v200.icons.title",
+      "text": "Novos ícones de edifícios"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v200.icons.body",
+      "text": "No mapa, o arco mostra o uso."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v200.first.body",
+      "text": "O problema principal fica no topo. Clique para detalhes."
     }
   ]
 }

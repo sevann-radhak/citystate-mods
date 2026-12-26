@@ -22,7 +22,9 @@ namespace CityAdvisor.src.UI
         public const float Width = 560f;
 
         private const float Pad = 20f;
-        private const float TitleHeight = 68f;
+        private const float HeadHeight = 156f;   // The disc of 116 with its margins: the title bar that drags the card
+        private const float DiscSize = 116f;
+        private const float CloseSize = 56f;
         private const float ButtonHeight = 54f;
         private const float Gap = 60f;   // Canvas units between the vehicle and the card
         private const int LabelSize = 26;  // 13 px
@@ -87,7 +89,7 @@ namespace CityAdvisor.src.UI
             }
 
             StringBuilder key = new StringBuilder()
-                .Append(model.Title).Append('|').Append(model.Chip).Append('|').Append(model.BarLabel).Append('|')
+                .Append(model.Title).Append('|').Append(model.Chip).Append('|').Append(model.Speed).Append('|').Append(model.BarLabel).Append('|')
                 .Append(model.BarFill?.ToString("0.00") ?? "-").Append('|').Append(note).Append('|').Append(followText)
                 .Append(canFollow).Append(following).Append(routeShown).Append(model.ShowsRouteButtons).Append(lineColour.HasValue)
                 .Append(ServicePanel.TextScale.ToString("0.00")).Append((int)Palette.Theme);   // A new theme builds the card again
@@ -179,54 +181,59 @@ namespace CityAdvisor.src.UI
                 UnityEngine.Object.Destroy(root.GetChild(i).gameObject);
             }
 
-            Image back = ServicePanel.Box(root, 0f, 0f, Width, height, Palette.Sheet);
-            back.raycastTarget = true;   // Clicks on the card do not reach the map
-            back.preserveAspect = false;
-
-            // Title bar: icon, title, close. It is the handle to drag the card.
-            Image bar = ServicePanel.Box(root, 0f, 0f, Width, TitleHeight, Palette.Header);
+            // Head: the icon in a disc of the state's colour, the title, the state. The bar is transparent: it is the handle to drag the card.
+            Image bar = ServicePanel.Box(root, 0f, 0f, Width, HeadHeight, Color.clear);
             bar.preserveAspect = false;
             bar.raycastTarget = true;
             CardDrag drag = bar.gameObject.AddComponent<CardDrag>();
             drag.Target = root;
             drag.Moved = () => dragged = true;
-            if (icon != null)
-            {
-                Image iconImage = ServicePanel.Box(bar.transform, 14f, 12f, 44f, 44f, Palette.HeaderInk, null, icon);
-                iconImage.raycastTarget = false;
-            }
-            TMPro.TextMeshProUGUI title = ServicePanel.Text(bar.transform, "<b>" + model.Title + "</b>", 70f, 12f, (int)(Width - 140f), 46, 30);
-            title.color = Palette.HeaderInk;
+            Color state = StateInk(model.ChipKind);
+            _ = Ui.IconDisc(bar.transform, Pad, 20f, DiscSize, state, icon, Palette.Ink);
+            float titleX = Pad + DiscSize + 20f;
+            float titleWidth = Width - Pad - CloseSize - 12f - titleX;
+            TMPro.TextMeshProUGUI title = ServicePanel.Text(bar.transform, "<b>" + model.Title + "</b>", titleX, 24f, (int)titleWidth, 48, 34);
             title.raycastTarget = false;
-            _ = ServicePanel.PrimaryButton(bar.transform, "X", Width - 58f, 10f, 48f, 48f, 28, () => onClose?.Invoke());
 
-            float y = TitleHeight + 14f;
-
-            // State chip. None when the vehicle is gone: its state is not known.
+            // State and speed on one line. None when the vehicle is gone: its state is not known.
             if (!string.IsNullOrEmpty(model.Chip))
             {
-                Color chipColour = ChipColour(model.ChipKind);
-                TMPro.TextMeshProUGUI chipText = ServicePanel.Text(root, "<b>" + model.Chip + "</b>", 0f, 0f, (int)(Width - (2f * Pad)), 40, 26);
-                float chipWidth = Mathf.Min(Width - (2f * Pad), chipText.preferredWidth + 32f);
-                UnityEngine.Object.Destroy(chipText.gameObject);
-                Image chip = ServicePanel.Box(root, Pad, y, chipWidth, 40f, chipColour);
-                chip.preserveAspect = false;
-                TMPro.TextMeshProUGUI chipLabel = ServicePanel.Text(chip.transform, "<b>" + model.Chip + "</b>", 0f, 0f, (int)chipWidth, 40, 26,
-                    TMPro.TextAlignmentOptions.Center);
-                chipLabel.color = Palette.InkOn(chipColour);
-                y += 54f;
+                string stateLine = model.Speed == null ? model.Chip : model.Chip + "  \u00B7  " + model.Speed;
+                TMPro.TextMeshProUGUI chip = ServicePanel.Text(bar.transform, "<b>" + stateLine + "</b>", titleX, 78f, (int)titleWidth, 40, 28);
+                chip.color = Palette.TextInk(state);
+                chip.raycastTarget = false;
             }
+            _ = Ui.RoundButton(bar.transform, Width - Pad - CloseSize, 20f, CloseSize, UiSprites.Close, () => onClose?.Invoke(), null);
 
-            // Rows: grey label over the value. The value wraps.
+            float y = HeadHeight + 4f;
+
+            // Rows: the name on the left and the value beside it. A value too long for its column goes under the name, as before.
             float textWidth = Width - (2f * Pad);
+            float nameColumn = textWidth * 0.4f;
+            float valueColumn = textWidth - nameColumn - 12f;
             for (int i = 0; i < model.Rows.Count; i++)
             {
                 CardRow row = model.Rows[i];
+                bool dot = i == 0 && lineColour.HasValue;
+                float dotWidth = dot ? 30f : 0f;
+                if (Wide(row.Value, ValueSize) + dotWidth <= valueColumn - 4f)
+                {
+                    TMPro.TextMeshProUGUI name = ServicePanel.Text(root, row.Label, Pad, y + 6f, (int)nameColumn, (int)LabelHeight, LabelSize);
+                    name.color = Palette.TextInk(Palette.InkMuted);
+                    float x = Pad + nameColumn + 12f;
+                    if (dot)
+                    {
+                        _ = ServicePanel.Box(root, x, y + 15f, 22f, 22f, lineColour.Value, null, UiSprites.Disc);
+                    }
+                    _ = ServicePanel.Text(root, row.Value, x + dotWidth, y + 4f, (int)(valueColumn - dotWidth), (int)ValueHeight, ValueSize);
+                    y += ValueHeight + 10f;
+                    continue;
+                }
+
                 TMPro.TextMeshProUGUI label = ServicePanel.Text(root, row.Label, Pad, y, (int)textWidth, (int)LabelHeight, LabelSize);
                 label.color = Palette.TextInk(Palette.InkMuted);
                 y += LabelHeight;
 
-                bool dot = i == 0 && lineColour.HasValue;
                 float valueX = dot ? Pad + 30f : Pad;
                 if (dot)
                 {
@@ -247,13 +254,11 @@ namespace CityAdvisor.src.UI
                 TMPro.TextMeshProUGUI barLabel = ServicePanel.Text(root, model.BarLabel, Pad, y, (int)textWidth, (int)LabelHeight, LabelSize);
                 barLabel.color = Palette.TextInk(Palette.InkMuted);
                 y += LabelHeight + 2f;
-                Image track = ServicePanel.Box(root, Pad, y, textWidth, 16f, Palette.Track);
-                track.preserveAspect = false;
+                _ = ServicePanel.RoundedBox(root, Pad, y, textWidth, 16f, Palette.Track, 8f);
                 float fill = Mathf.Clamp01(model.BarFill.Value);
                 if (fill > 0f)
                 {
-                    Image filled = ServicePanel.Box(root, Pad, y, textWidth * fill, 16f, lineColour ?? Palette.ActiveButton);
-                    filled.preserveAspect = false;
+                    _ = ServicePanel.RoundedBox(root, Pad, y, Mathf.Max(16f, textWidth * fill), 16f, lineColour ?? Palette.ActiveButton, 8f);
                 }
                 y += 28f;
             }
@@ -265,21 +270,40 @@ namespace CityAdvisor.src.UI
                 y += 44f;
             }
 
-            // Buttons: "Go to destination" and "Show route" share a row; "Follow" has its own.
+            // Buttons: "Follow" first, in copper; then "Show route" and "Go to destination" in the same line when all three fit.
             y += 6f;
+            bool follows = canFollow || following;
             if (model.ShowsRouteButtons)
             {
-                float half = (textWidth - 12f) / 2f;
-                _ = Button(destinationText, Pad, y, half, false, true, () => onDestination?.Invoke());
-                _ = Button(routeText, Pad + half + 12f, y, half, routeShown, true, () => onRoute?.Invoke());
-                y += ButtonHeight + 12f;
+                const float gap = 12f;
+                float third = (textWidth - (2f * gap)) / 3f;
+                if (Wide(BoldOf(followText), 26) + 24f <= third && Wide(BoldOf(routeText), 26) + 24f <= third
+                    && Wide(BoldOf(destinationText), 26) + 24f <= third)
+                {
+                    _ = Button(followText, Pad, y, third, !following, follows, () => onFollow?.Invoke());
+                    _ = Button(routeText, Pad + third + gap, y, third, routeShown, true, () => onRoute?.Invoke());
+                    _ = Button(destinationText, Pad + (2f * (third + gap)), y, third, false, true, () => onDestination?.Invoke());
+                    y += ButtonHeight + Pad;
+                }
+                else
+                {
+                    _ = Button(followText, Pad, y, textWidth, !following, follows, () => onFollow?.Invoke());
+                    y += ButtonHeight + gap;
+                    float half = (textWidth - gap) / 2f;
+                    _ = Button(routeText, Pad, y, half, routeShown, true, () => onRoute?.Invoke());
+                    _ = Button(destinationText, Pad + half + gap, y, half, false, true, () => onDestination?.Invoke());
+                    y += ButtonHeight + Pad;
+                }
             }
-            _ = Button(followText, Pad, y, textWidth, following, canFollow || following, () => onFollow?.Invoke());
-            y += ButtonHeight + Pad;
+            else
+            {
+                _ = Button(followText, Pad, y, textWidth, !following, follows, () => onFollow?.Invoke());
+                y += ButtonHeight + Pad;
+            }
 
             height = y;
             root.sizeDelta = new Vector2(Width, height);
-            back.rectTransform.sizeDelta = new Vector2(Width, height);
+            _ = Ui.Glass(root, Width, height);   // The glass is the back; it takes the clicks, so they do not reach the map
         }
 
         private Image Button(string label, float x, float y, float w, bool active, bool enabled, Action click)
@@ -298,16 +322,30 @@ namespace CityAdvisor.src.UI
             return bg;
         }
 
-        private static Color ChipColour(ChipKind kind)
+        /// <summary>The colour of the state: the ring of the disc and the text of the state. From Palette, so both themes read it.</summary>
+        private static Color StateInk(ChipKind kind)
         {
             switch (kind)
             {
-                case ChipKind.OnRoad: return Palette.ChipOk;
-                case ChipKind.Stopped: return Palette.ChipWarning;
+                case ChipKind.OnRoad: return Palette.InkGreen;
+                case ChipKind.Stopped: return Palette.InkAmber;
                 case ChipKind.AtStop: return Palette.InkBlue;
-                case ChipKind.OnScene: return Palette.FireRed;   // 1.8.0
-                default: return Palette.Track;
+                case ChipKind.OnScene: return Palette.InkRed;   // 1.8.0
+                default: return Palette.InkMuted;
             }
+        }
+
+        private static string BoldOf(string s) => "<b>" + s + "</b>";
+
+        /// <summary>The width of a text in one line at its size. The probe label is removed.</summary>
+        private float Wide(string s, int size)
+        {
+            TMPro.TextMeshProUGUI probe = ServicePanel.Text(root, string.Empty, 0f, 0f, 10000, 40, size);
+            probe.enableAutoSizing = false;
+            probe.fontSize = ServicePanel.Scaled(size);
+            float width = Mathf.Ceil(probe.GetPreferredValues(s, 10000f, 0f).x);
+            UnityEngine.Object.Destroy(probe.gameObject);
+            return width;
         }
 
         /// <summary>Moves the card with the mouse while the title bar is dragged.</summary>

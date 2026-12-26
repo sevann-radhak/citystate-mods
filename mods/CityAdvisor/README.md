@@ -2,7 +2,22 @@
 
 A read-only advisor for Citystate Metropolis. It shows public services, explains problems, and proposes where to build next. It never changes the city.
 
-**Version:** 1.9.0 · **Languages:** 14 · **Tests:** 2008 (+29 local contract tests) · **License:** MIT
+**Version:** 2.0.0 · **Languages:** 14 · **Tests:** 2102 (+29 local contract tests) · **License:** MIT
+
+## Changes in 2.0.0
+
+The mod has a new look. The advice and the calculations do not change.
+
+- **New look.** All the windows have the copper and glass style of the game, in dark and in light. A new player starts in dark. If you already use City Advisor, your theme does not change: pick the other one in the gear or with the moon or sun button. "Reset all" now goes back to dark.
+- **Building icons.** Each type of building has its own icon and colour on the map and in the panel. The arc around the icon shows how full the building is, and its colour shows the state.
+- **Do this first.** The most important problem is at the top of the panel, with its cause and its buttons. The other problems are in a short list below. Click one to see the details.
+- **City tab.** The alerts, the next star and the finances have a new order. The arc shows how near the next star is.
+- **Home, business and vehicle cards.** The home card shows its wealth with an arc and each part with a bar. A part without data has no bar.
+- **Options.** One row for each option, with switches. Click the number of the text size or of the ring strength to set it back to its default.
+- **Simple map icons.** For a slow computer: set `"simpleMarkers": true` in `settings.json`. The icons then have a full ring without the arc, and fewer names.
+- **Fix.** After you change the language, the names of the buildings change at once, also when the game is paused.
+- **Fix.** The long lines of a plan, such as the payment with a loan, continue on a second line. Before, their letters were very small.
+- **Tutorials.** What's new: three 2.0.0 cards, at most 15 s from any older version. The welcome tour has a new step, "Do this first", and stays within 30 s.
 
 ## Changes in 1.9.0
 
@@ -177,7 +192,7 @@ From a full playtest of a new city up to star 2 (11,000 residents).
 
 | Area | What it does |
 |---|---|
-| Map | One marker per service building, service area lines, 400 m reference rings |
+| Map | One marker per service building with its icon and an arc for its use, service area lines, 400 m reference rings |
 | Map layers | Transport filter: bus lines in the game colours, stops and moving buses. Nature filter: nature sources, park buildings (the game's Park lots) and homes with low nature (orange: low, yellow: fair; larger when the camera is far). Each layer can be turned off in the options |
 | Vehicles | A small icon on each vehicle of the filter's fleet: buses (Transport), garbage trucks (Waste), ambulances (Health), police and the fire trucks of another mod (Security), school buses (Education). It follows the vehicle. Hover: type, building or line, state. Every fleet is on in its filter by default; parked vehicles and the view of all: options. The detail shows "Vehicles: 5 (3 on the road, 2 parked)" and "Show vehicles" |
 | Vehicle card | Click a vehicle icon: state, speed, owner, bus line (or "Going back to the depot" for a bus without a line) and destination ("Landfill #2 · 620 m away"). "Go to destination" moves the camera and puts a "Destination" ring on the building. "Show route" draws the route still ahead of the vehicle. "Follow" keeps the camera on it. A bus on its line has no destination or route buttons: the line is on the map |
@@ -196,12 +211,12 @@ From a full playtest of a new city up to star 2 (11,000 residents).
 | Money check on every suggestion | Every card with a building says its price, how it is paid (cash, automatic loan, not possible) and how the monthly balance changes; the same for EXPAND, budget raises and tax cuts |
 | Trends of residents and money | Residents of the last 30 days next to the population; arrows on tax income, service costs and the monthly balance (the mod saves one sample a month in the city history) |
 | All city alerts on the map | One button shows the homes of every city alert, one colour per alert, with a legend; the way back restores the map exactly |
-| Panel | Summary, 8 categories, problems with fixes, balance advice, building list and detail |
+| Panel | Summary, 8 categories, the problem to do first, the other problems with fixes, balance advice, building list and detail |
 | Levels | Four levels on each card: OK (green), Watch (yellow, not a problem yet), Warning (orange), Critical (red). Networks: watch from 80 % or critical within 6 months, warning from 90 %, critical from 96 %. Buildings: watch from 80 % or full within 6 months, warning from 95 % ("nearly full"), from 100 % ("full") or within 3 months, critical from 120 % ("saturated"). A service building or a network much larger than its use gets a "wasted money" warning (the game's Expenses alert). Buses: 85 / 95 / above 105 % |
 | Health of homes | Homes at risk of the game's "poor healthcare" alert, with the game limit, the main causes in points and a fix. Health filter shows them on the map. "Show homes" (or "Go to the home" for one) chooses the filter, moves the camera and puts a pulsing ring on each home (red critical, orange warning, yellow watch; "Affected home" label on a single one) |
 | Game alerts | The game's alerts have real cards at the game's level: unemployment (jobs needed, sectors that ask for land, or the tax cut that gives jobs), businesses without workers, low land value (weakest part and fix), parking, no access or route, flood. The homes are marked on the map |
 | Plan | Proposed site for a new building, with cost and cash flow. The site ring closes with another selection, filter, tab, map icon or F6 off. It stays while a game build tool is open |
-| Options | Gear of the panel: language, ring strength, text size (- / + / reset), map layers, icon place, reset all |
+| Options | Gear of the panel: language, dark or light theme, text size and ring strength (− / +, a click on the number resets it), map layers, vehicles, icon place, reset all |
 | Welcome tour | Shown once at the first city: 5 short steps, Next / Back / Skip. Open it again from the gear |
 | Languages | Follows the game language. English and Spanish are hand-written; others are automatic and say so on their language button in the options |
 

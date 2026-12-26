@@ -23,6 +23,18 @@ namespace CityAdvisor.src.Core.Analysis
         {
             return Math.Min(Math.Max(0f, rowTop), MaxOffset(contentHeight, viewportHeight));
         }
+
+        /// <summary>
+        /// The offset that keeps a row at its place on the screen when the rows above it changed (the legend of the map went away).
+        /// At the two ends of the list the row moves as far as the list allows.
+        /// </summary>
+        /// <param name="offset">The offset before the change.</param>
+        /// <param name="topBefore">Distance from the top of the content to the top of the row, before the change.</param>
+        /// <param name="topAfter">The same distance after the change.</param>
+        public static float OffsetToKeepRow(float offset, float topBefore, float topAfter, float contentHeight, float viewportHeight)
+        {
+            return OffsetForRow(offset + topAfter - topBefore, contentHeight, viewportHeight);
+        }
     }
 
     /// <summary>The count on a red badge of a tab or the floating icon (1.2.1, round 4).</summary>

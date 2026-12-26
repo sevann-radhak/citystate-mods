@@ -67,6 +67,9 @@ namespace CityAdvisor.src.Core.Fleet
 
         public IReadOnlyList<CardRow> Rows => rows;
 
+        /// <summary>The speed, in the text of the game's unit ("42 km/h"). Shown on the state line. Null when the vehicle is gone.</summary>
+        public string Speed { get; private set; }
+
         /// <summary>Buses on a line: the bus bar (assigned / optimal, 0 to 1). Null for other vehicles.</summary>
         public float? BarFill { get; private set; }
 
@@ -139,7 +142,7 @@ namespace CityAdvisor.src.Core.Fleet
 
             if (!gone)
             {
-                model.rows.Add(new CardRow(text.Get(TextKeys.CardSpeed), text.Get(TextKeys.CardKmh, FleetTexts.Kmh(v.OnRoad ? v.Speed : 0f))));
+                model.Speed = text.Get(TextKeys.CardKmh, FleetTexts.Kmh(v.OnRoad ? v.Speed : 0f));
             }
             if (model.HasDestination)
             {

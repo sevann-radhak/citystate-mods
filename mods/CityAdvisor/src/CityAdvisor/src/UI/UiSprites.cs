@@ -1,4 +1,6 @@
 using System;
+using CityAdvisor.src.Core.Domain;
+using CityAdvisor.src.Core.Drawing;
 using UnityEngine;
 
 namespace CityAdvisor.src.UI
@@ -81,45 +83,109 @@ namespace CityAdvisor.src.UI
 
         private static Sprite rounded;
 
-        /// <summary>The corner radius of <see cref="Rounded"/> in pixels, and its nine-slice margin.</summary>
-        public const float RoundedRadius = 8f;
-        public const float RoundedSlice = 10f;
+        /// <summary>The corner radius of <see cref="Rounded"/> in pixels: also its nine-slice margin.</summary>
+        public const float RoundedRadius = 32f;
 
-        /// <summary>A rounded rectangle for nine-slice drawing: buttons, cards and rows.</summary>
+        /// <summary>
+        /// A rounded rectangle for nine-slice drawing: windows, buttons, cards and rows. 2.0.0: a radius of 32 px (it was 8), so a button of
+        /// 80 units is a clean pill; with mipmaps, so a small corner is clean too.
+        /// </summary>
         public static Sprite Rounded
         {
             get
             {
                 if (rounded == null)
                 {
-                    const int size = 32;
-                    const float half = size / 2f;
-                    Texture2D tex = new(size, size, TextureFormat.RGBA32, false)
-                    {
-                        wrapMode = TextureWrapMode.Clamp,
-                        filterMode = FilterMode.Bilinear
-                    };
-                    Color32[] px = new Color32[size * size];
-                    for (int py = 0; py < size; py++)
-                    {
-                        for (int px0 = 0; px0 < size; px0++)
-                        {
-                            // Signed distance to the rounded rectangle, in pixels. The straight sides are fully opaque up to the edge.
-                            float dx = Mathf.Abs(px0 + 0.5f - half) - (half - RoundedRadius);
-                            float dy = Mathf.Abs(py + 0.5f - half) - (half - RoundedRadius);
-                            float ox = Mathf.Max(dx, 0f), oy = Mathf.Max(dy, 0f);
-                            float d = Mathf.Sqrt((ox * ox) + (oy * oy)) + Mathf.Min(Mathf.Max(dx, dy), 0f) - RoundedRadius;
-                            px[(py * size) + px0] = new Color32(255, 255, 255, (byte)(Mathf.Clamp01(0.5f - d) * 255f));
-                        }
-                    }
-                    tex.SetPixels32(px);
-                    tex.Apply();
+                    const int size = 72;
+                    const double half = size / 2.0;
+                    Texture2D tex = Paint(size, size, (x, y) => Shapes.RoundedBox(x + 0.5 - half, y + 0.5 - half, half, half, RoundedRadius), true, TextureWrapMode.Clamp);
                     rounded = Sprite.Create(tex, new Rect(0, 0, size, size), new Vector2(0.5f, 0.5f), 100f, 0, SpriteMeshType.FullRect,
-                        new Vector4(RoundedSlice, RoundedSlice, RoundedSlice, RoundedSlice));
+                        new Vector4(RoundedRadius, RoundedRadius, RoundedRadius, RoundedRadius));
                 }
 
                 return rounded;
             }
+        }
+
+        // ---------- Gauges (2.0.0): one texture of 1024 px with all the parts, so the canvas can draw them together ----------
+
+        private static Texture2D atlas;
+        private static readonly Sprite[] cells = new Sprite[Shapes.Columns * Shapes.Columns];
+
+        /// <summary>The disc of a gauge. White: give it a colour.</summary>
+        public static Sprite GaugeDisc => Cell(Shapes.DiscCell);
+
+        /// <summary>The empty line of a gauge: 270 degrees. White.</summary>
+        public static Sprite GaugeTrack => Cell(Shapes.TrackCell);
+
+        /// <summary>A whole ring at the edge of the disc. White.</summary>
+        public static Sprite GaugeRing => Cell(Shapes.FullRingCell);
+
+        /// <summary>The line of a use from 0 to 1, in steps of 2 %. White.</summary>
+        public static Sprite GaugeArc(float share) => Cell(Shapes.ArcCell(share));
+
+        /// <summary>A map marker: the dark disc with its empty line, in one image. It has its own colours: draw it with Color.white.</summary>
+        public static Sprite MarkerBase => Cell(Shapes.MarkerCell);
+
+        private static Sprite Cell(int index)
+        {
+            if (atlas == null)
+            {
+                Color32 disc32 = Palette.Hex(KindColours.DarkDisc), track32 = Palette.Hex(KindColours.DarkTrack);
+                Color32 white = new(255, 255, 255, 255);
+                const int size = Shapes.Columns * Shapes.Cell;
+                atlas = Paint(size, size, Shapes.Atlas, true, TextureWrapMode.Clamp, (x, y) =>
+                {
+                    double line = Shapes.MarkerTrackShare(x, y);
+                    return line < 0.0 ? white : Color32.Lerp(disc32, track32, (float)line);
+                });
+                Array.Clear(cells, 0, cells.Length);
+            }
+            if (cells[index] == null)
+            {
+                Rect rect = new((index % Shapes.Columns) * Shapes.Cell, (index / Shapes.Columns) * Shapes.Cell, Shapes.Cell, Shapes.Cell);
+                cells[index] = Sprite.Create(atlas, rect, new Vector2(0.5f, 0.5f), 100f, 0, SpriteMeshType.FullRect);
+            }
+            return cells[index];
+        }
+
+        private static Sprite frieze;
+
+        /// <summary>The size of the tile of <see cref="Frieze"/> in pixels.</summary>
+        public const int FriezeTileWidth = 56, FriezeTileHeight = 26;
+
+        /// <summary>The border motif of the game: a tile that repeats. Draw it with Image.Type.Tiled.</summary>
+        public static Sprite Frieze
+        {
+            get
+            {
+                if (frieze == null)
+                {
+                    Texture2D tex = Paint(FriezeTileWidth, FriezeTileHeight, Shapes.Frieze, false, TextureWrapMode.Repeat);
+                    frieze = Sprite.Create(tex, new Rect(0, 0, FriezeTileWidth, FriezeTileHeight), new Vector2(0.5f, 0.5f), 100f, 0, SpriteMeshType.FullRect);
+                }
+
+                return frieze;
+            }
+        }
+
+        /// <summary>A texture from the alpha of each pixel (row 0 is the bottom). White, or with the colour of each pixel.</summary>
+        private static Texture2D Paint(int w, int h, Func<int, int, double> alpha, bool mips, TextureWrapMode wrap, Func<int, int, Color32> colour = null)
+        {
+            Texture2D tex = new(w, h, TextureFormat.RGBA32, mips) { wrapMode = wrap, filterMode = mips ? FilterMode.Trilinear : FilterMode.Bilinear };
+            Color32[] px = new Color32[w * h];
+            for (int y = 0; y < h; y++)
+            {
+                for (int x = 0; x < w; x++)
+                {
+                    Color32 c = colour != null ? colour(x, y) : new Color32(255, 255, 255, 255);
+                    c.a = (byte)Math.Round(alpha(x, y) * 255.0);
+                    px[(y * w) + x] = c;
+                }
+            }
+            tex.SetPixels32(px);
+            tex.Apply(mips, true);
+            return tex;
         }
 
         private static Sprite moon, sun;
@@ -225,30 +291,9 @@ namespace CityAdvisor.src.UI
             return Mathf.Sqrt((ex * ex) + (ey * ey));
         }
 
-        private static Sprite cross, shield, cap;
-
-        /// <summary>Health: a white cross.</summary>
-        public static Sprite Cross
-        {
-            get
-            {
-                if (cross == null)
-                {
-                    cross = Make(64, (x, y) =>
-                    {
-                        float horizontal = Mathf.Max(Mathf.Abs(x) - 0.26f, Mathf.Abs(y) - 0.8f);
-                        float vertical = Mathf.Max(Mathf.Abs(y) - 0.26f, Mathf.Abs(x) - 0.8f);
-                        return Mathf.Clamp01(0.5f - (Mathf.Min(horizontal, vertical) * 40f));
-                    });
-                }
-
-                return cross;
-            }
-        }
-
         private static Sprite close;
 
-        /// <summary>A white X: the cross turned 45 degrees.</summary>
+        /// <summary>A white X: a cross turned 45 degrees.</summary>
         public static Sprite Close
         {
             get
@@ -267,54 +312,6 @@ namespace CityAdvisor.src.UI
 
                 return close;
             }
-        }
-
-        /// <summary>Security: a white shield.</summary>
-        public static Sprite Shield
-        {
-            get
-            {
-                if (shield == null)
-                {
-                    shield = Make(64, (x, y) =>
-                    {
-                        const float top = -0.8f, tip = 0.9f;
-                        float halfWidth = y < 0.1f ? 0.62f : 0.62f * (tip - y) / (tip - 0.1f);
-                        float d = Mathf.Max(Mathf.Abs(x) - halfWidth, Mathf.Max(top - y, y - tip));
-                        return Mathf.Clamp01(0.5f - (d * 40f));
-                    });
-                }
-
-                return shield;
-            }
-        }
-
-        /// <summary>Education: a white graduation cap (board, body and tassel).</summary>
-        public static Sprite Cap
-        {
-            get
-            {
-                if (cap == null)
-                {
-                    cap = Make(64, (x, y) =>
-                    {
-                        // Signed distances, negative inside. The board is a flat diamond above the cap body.
-                        float yb = y + 0.25f;
-                        float board = (Mathf.Abs(x) / 0.85f + Mathf.Abs(yb) / 0.27f - 1f) * 0.2f;
-                        float body = Box(x, y, 0f, 0.22f, 0.36f, 0.22f);
-                        float tassel = Mathf.Min(Box(x, y, 0.72f, -0.02f, 0.03f, 0.3f), Box(x, y, 0.72f, 0.3f, 0.07f, 0.07f));
-                        return Mathf.Clamp01(0.5f - Mathf.Min(board, Mathf.Min(body, tassel)) * 40f);
-                    });
-                }
-
-                return cap;
-            }
-        }
-
-        /// <summary>Signed distance to an axis-aligned box (negative inside).</summary>
-        private static float Box(float x, float y, float cx, float cy, float hx, float hy)
-        {
-            return Mathf.Max(Mathf.Abs(x - cx) - hx, Mathf.Abs(y - cy) - hy);
         }
 
         /// <summary>Like <see cref="Make"/> but each pixel is the average of 4 x 4 samples: small icons stay sharp when shown at their size.</summary>

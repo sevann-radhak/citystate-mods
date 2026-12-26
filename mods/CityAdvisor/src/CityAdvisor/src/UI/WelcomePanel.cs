@@ -1,15 +1,18 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using CityAdvisor.src.Core.Analysis;
+using CityAdvisor.src.Core.Domain;
 using CityAdvisor.src.Core.Localization;
+using CityAdvisor.src.Game;
 using UnityEngine;
 using UnityEngine.UI;
 
 namespace CityAdvisor.src.UI
 {
     /// <summary>
-    /// The welcome tour: a small centred window with eight steps (Next, Back, Skip). It is built like the options
+    /// The welcome tour: a small centred window with five steps (Next, Back, Skip). It is built like the options
     /// window: the whole window is rebuilt on each step, and its height follows the content.
     /// The same window shows "What's new" (<see cref="OpenNews"/>): one card per step, with its own button (Show, Try) and
     /// no Skip. Finish, Skip and the close cross (X) call onFinished; Close() does not (the window is then shown again later).
@@ -22,13 +25,22 @@ namespace CityAdvisor.src.UI
         private const float Gap = 12f;
         private const float TitleAndFooter = 168f;   // Kit window: title bar above the content, margin below
 
-        private const float IconSize = 128f;
-        private const float TitleHeight = 96f;       // Two lines of the bold title
+        private const float PictureWidth = 564f;     // The picture zone of a step (2.0.0 mock-up: 564 x 340)
+        private const float PictureHeight = 340f;
+        private const float PictureTop = 24f;
+        private const float PictureGauge = 164f;     // The sample gauges in the picture zone
+        private const float PictureGaugeGap = 24f;
+        private const float IconSize = 220f;         // The mod's icon, on the first step
+        private const float IconDiscSize = 300f;
+        private const float TitleHeight = 112f;      // Two lines of the bold title (44)
         private const float BodyHeight = 264f;       // Six lines of the body (the longest steps need five)
+        private const float NewsBodyHeight = 190f;   // The news are shorter: four lines with the largest text
         private const float DotSize = 14f;
+        private const float DotPill = 40f;           // The current step is a copper pill, the others are dots
         private const float DotGap = 10f;
         private const float ButtonHeight = 60f;
         private const float CounterHeight = 32f;
+        private const float CounterWidth = 240f;
         // One row of buttons with a gap between each: Skip (or the card button) + Back + Next fill the inner width exactly
         // (220 + 12 + 180 + 12 + 288 = 712), so Back never runs under Next.
         private const float SkipWidth = 220f;
@@ -46,6 +58,54 @@ namespace CityAdvisor.src.UI
             TextKeys.WelcomeStep1Body, TextKeys.WelcomeStep2Body, TextKeys.WelcomeStep3Body, TextKeys.WelcomeStep4Body,
             TextKeys.WelcomeStep5Body,
         };
+
+        /// <summary>One sample gauge of the picture zone: a building (or service), its use from 0 to 1, and its name when it has one.</summary>
+        private readonly struct Sample
+        {
+            public Sample(Category category, ServiceKind kind, float share, string nameKey)
+            {
+                Category = category;
+                Kind = kind;
+                Share = share;
+                NameKey = nameKey;
+            }
+
+            public Category Category { get; }
+            public ServiceKind Kind { get; }
+            public float Share { get; }
+            public string NameKey { get; }
+        }
+
+        /// <summary>The sample sets: three gauges each. A step (or a card) shows one set, in turn. Sample values only, not city data.</summary>
+        private static readonly Sample[][] SampleSets =
+        {
+            new[]
+            {
+                new Sample(Category.Education, ServiceKind.Elementary, 0.72f, TextKeys.KindElementary),
+                new Sample(Category.Education, ServiceKind.HighSchool, 0.98f, TextKeys.KindHighSchool),
+                new Sample(Category.Education, ServiceKind.University, 0.43f, TextKeys.KindUniversity),
+            },
+            new[]
+            {
+                new Sample(Category.Health, ServiceKind.None, 0.77f, null),
+                new Sample(Category.Security, ServiceKind.Police, 0.83f, null),
+                new Sample(Category.Security, ServiceKind.Fire, 0.43f, null),
+            },
+            new[]
+            {
+                new Sample(Category.Water, ServiceKind.None, 0.60f, null),
+                new Sample(Category.Energy, ServiceKind.None, 0.50f, null),
+                new Sample(Category.Waste, ServiceKind.Recycling, 0.90f, null),
+            },
+            new[]
+            {
+                new Sample(Category.Transport, ServiceKind.None, 0.80f, null),
+                new Sample(Category.Transport, ServiceKind.None, 0.50f, null),
+                new Sample(Category.Nature, ServiceKind.None, 0.30f, null),
+            },
+        };
+
+        private readonly Dictionary<string, Sprite> sampleIcons = new();
 
         private readonly WelcomeTour tour = new();
         private IReadOnlyList<WhatsNewCard> news;          // Not null: the window shows these cards, not the tour
@@ -150,13 +210,12 @@ namespace CityAdvisor.src.UI
             bool showIcon = !isNews && isFirst && icon != null;
 
             // Vertical layout, computed from the content so nothing overlaps or leaves the window.
-            float pictureTop = 24f;
-            float titleTop = showIcon ? pictureTop + IconSize + 12f : 24f;
+            float titleTop = PictureTop + PictureHeight + 20f;
             float bodyTop = titleTop + TitleHeight + 8f;
-            float dotsTop = bodyTop + BodyHeight + 12f;
+            float bodyHeight = isNews ? NewsBodyHeight : BodyHeight;
+            float dotsTop = bodyTop + bodyHeight + 12f;
             float buttonsTop = dotsTop + DotSize + 24f;
-            float counterTop = buttonsTop + ButtonHeight + 10f;
-            float contentHeight = counterTop + CounterHeight + 24f;
+            float contentHeight = buttonsTop + ButtonHeight + 24f;
 
             GameObject shown = null;
             RectTransform w = kit.CreateWindow(isNews ? newsTitle : text(TextKeys.WelcomeTitle), Width, contentHeight + TitleAndFooter, out RectTransform content,
@@ -164,29 +223,47 @@ namespace CityAdvisor.src.UI
             shown = w.gameObject;
             window = shown;
             ServicePanel.StyleTitle(w);
-            _ = ServicePanel.Box(content, -48f, -12f, Width, contentHeight + 24f, Palette.Sheet);
             w.anchorMin = new Vector2(0.5f, 0.5f);
             w.anchorMax = new Vector2(0.5f, 0.5f);
             w.pivot = new Vector2(0.5f, 0.5f);
             w.anchoredPosition = Vector2.zero;
 
+            // The picture zone: the mod's icon on the first step, then three sample gauges with their icons.
+            float zoneLeft = Margin + ((InnerWidth - PictureWidth) / 2f);
+            _ = ServicePanel.RoundedBox(content, zoneLeft, PictureTop, PictureWidth, PictureHeight, Palette.ListBackground, ServicePanel.CornerRadius);
             if (showIcon)
             {
-                _ = ServicePanel.Box(content, Margin + ((InnerWidth - IconSize) / 2f), pictureTop, IconSize, IconSize, Color.white, null, icon);
+                // A white disc behind the mod's icon: its dark blue does not read on the dark theme.
+                _ = ServicePanel.Box(content, zoneLeft + ((PictureWidth - IconDiscSize) / 2f), PictureTop + ((PictureHeight - IconDiscSize) / 2f),
+                    IconDiscSize, IconDiscSize, Color.white, null, UiSprites.GaugeDisc);
+                _ = ServicePanel.Box(content, zoneLeft + ((PictureWidth - IconSize) / 2f), PictureTop + ((PictureHeight - IconSize) / 2f),
+                    IconSize, IconSize, Color.white, null, icon);
+            }
+            else if (isNews || !isFirst)
+            {
+                DrawSamples(content, zoneLeft, step);
             }
 
-            ServicePanel.Text(content, "<b>" + text(titleKey) + "</b>", Margin, titleTop, (int)InnerWidth, (int)TitleHeight, 36,
-                TMPro.TextAlignmentOptions.Center, wrap: true);
-            ServicePanel.Text(content, text(bodyKey), Margin, bodyTop, (int)InnerWidth, (int)BodyHeight, 28,
+            ServicePanel.Text(content, "<b>" + text(titleKey) + "</b>", Margin, titleTop, (int)InnerWidth, (int)TitleHeight, 44,
+                TMPro.TextAlignmentOptions.BottomLeft, wrap: true);
+            ServicePanel.Text(content, text(bodyKey), Margin, bodyTop, (int)InnerWidth, (int)bodyHeight, 30,
                 TMPro.TextAlignmentOptions.TopLeft, wrap: true);
 
-            // One dot per step, centred: the current step is dark.
-            float dotsWidth = (count * DotSize) + ((count - 1) * DotGap);
-            float dotLeft = Margin + ((InnerWidth - dotsWidth) / 2f);
+            // Progress, at the left: the current step is a copper pill, the others are dots.
+            float dotX = Margin;
             for (int i = 0; i < count; i++)
             {
-                _ = ServicePanel.Box(content, dotLeft + (i * (DotSize + DotGap)), dotsTop, DotSize, DotSize,
-                    i == step ? Palette.ActiveButton : Palette.Track);
+                if (i == step)
+                {
+                    Image pill = ServicePanel.RoundedBox(content, dotX, dotsTop, DotPill, DotSize, Color.white, DotSize / 2f);
+                    Ui.Shade(pill, Palette.AccentTop, Palette.AccentBottom);
+                    dotX += DotPill + DotGap;
+                }
+                else
+                {
+                    _ = ServicePanel.RoundedBox(content, dotX, dotsTop, DotSize, DotSize, Palette.Track, DotSize / 2f);
+                    dotX += DotSize + DotGap;
+                }
             }
 
             // Buttons: Skip (the tour) or the card button (the news) and Back on the left, Next (or Start playing, Close) on the right.
@@ -217,10 +294,56 @@ namespace CityAdvisor.src.UI
             string nextKey = isLast ? (isNews ? TextKeys.WhatsNewClose : TextKeys.WelcomeDone) : TextKeys.WelcomeNext;
             _ = ServicePanel.PrimaryButton(content, text(nextKey), Margin + InnerWidth - NextWidth, buttonsTop, NextWidth, ButtonHeight, 30, GoNext);
 
-            // Step counter, under the buttons, at the left.
+            // Step counter, on the line of the dots, at the right.
             TMPro.TextMeshProUGUI counter = ServicePanel.Text(content, string.Format(text(TextKeys.WelcomeStep), step + 1, count),
-                Margin, counterTop, 200, (int)CounterHeight, 26, TMPro.TextAlignmentOptions.Right);
+                Margin + InnerWidth - CounterWidth, dotsTop + ((DotSize - CounterHeight) / 2f), (int)CounterWidth, (int)CounterHeight, 26,
+                TMPro.TextAlignmentOptions.MidlineRight);
             counter.color = Palette.TextInk(Palette.InkMuted);
+        }
+
+        /// <summary>Three gauges of a sample set with their icons, centred in the picture zone. Step 0 (no news) has none.</summary>
+        private void DrawSamples(RectTransform content, float zoneLeft, int step)
+        {
+            int set = (news != null ? step : step - 1) % SampleSets.Length;
+            Sample[] samples = SampleSets[set];
+            float rowWidth = (samples.Length * PictureGauge) + ((samples.Length - 1) * PictureGaugeGap);
+            float x = zoneLeft + ((PictureWidth - rowWidth) / 2f);
+            // Centred in the zone, with the names under the gauges when the set has them.
+            const float nameHeight = 48f;
+            bool named = samples.Any(s => s.NameKey != null);
+            float top = PictureTop + ((PictureHeight - PictureGauge - (named ? nameHeight : 0f)) / 2f);
+            for (int i = 0; i < samples.Length; i++)
+            {
+                Sample sample = samples[i];
+                Color state = ServicePanel.UsageInk(sample.Share, sample.Category);
+                _ = Ui.Gauge(content, x, top, PictureGauge, sample.Share, state, SampleIcon(sample.Category, sample.Kind),
+                    Palette.IconOnDisc(sample.Category, sample.Kind));
+                if (sample.NameKey != null)
+                {
+                    TMPro.TextMeshProUGUI name = ServicePanel.Text(content, "<b>" + text(sample.NameKey) + "</b>", x - 10f, top + PictureGauge + 8f,
+                        (int)PictureGauge + 20, 40, 28, TMPro.TextAlignmentOptions.Center);
+                    name.color = Palette.Ink;
+                }
+                x += PictureGauge + PictureGaugeGap;
+            }
+        }
+
+        /// <summary>The solid icon of a sample, from the mod's Icons folder, with mipmaps. Loaded once; null when the file is missing.</summary>
+        private Sprite SampleIcon(Category category, ServiceKind kind)
+        {
+            string folder = GameServices.IconsFolder;
+            if (string.IsNullOrEmpty(folder))
+            {
+                return null;
+            }
+
+            string file = Path.Combine(folder, IconNames.For(category, kind));
+            if (!sampleIcons.TryGetValue(file, out Sprite sprite))
+            {
+                sprite = File.Exists(file) ? GameServices.LoadSmoothSprite(file) : null;   // Mipmaps: see GameServices
+                sampleIcons[file] = sprite;
+            }
+            return sprite;
         }
 
         private void GoNext()

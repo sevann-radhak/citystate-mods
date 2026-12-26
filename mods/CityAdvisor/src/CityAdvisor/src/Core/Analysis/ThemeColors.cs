@@ -32,8 +32,23 @@ namespace CityAdvisor.src.Core.Analysis
         InkWatch,
         HeaderBody,
 
-        /// <summary>The line around every button, card and row (3 : 1 on the surfaces, WCAG 1.4.11). Keep it last: the tables go by position.</summary>
+        /// <summary>The line around every button, card and row (3 : 1 on the surfaces, WCAG 1.4.11).</summary>
         Border,
+
+        // 2.0.0 "copper and glass". Add new roles at the end: the tables go by position.
+        /// <summary>The gradient of a window, from top to bottom. Opaque.</summary>
+        GlassTop,
+        GlassBottom,
+
+        /// <summary>The copper gradient of an active or main button. Its text is <see cref="InkOnActive"/>.</summary>
+        AccentTop,
+        AccentBottom,
+
+        /// <summary>Section titles, links and fine lines.</summary>
+        Accent,
+
+        /// <summary>White text on a dark red or green fill (chips, count badges).</summary>
+        InkOnChip,
     }
 
     /// <summary>Hex values of every panel colour per theme (pure data, no Unity) and the WCAG contrast ratio.</summary>
@@ -42,16 +57,16 @@ namespace CityAdvisor.src.Core.Analysis
         // Order of ColorRole.
         private static readonly string[] LightHex =
         {
-            "#E6EFEA", "#D5E3DD", "#F7FAF7", "#CDE7E1", "#BFDAD3", "#23686A", "#B9CBC5", "#2E6F6A", "#F3ECD9",
-            "#16343A", "#FFFFFF", "#3E5653", "#A8231B", "#7A4A00", "#1B6135", "#1C568F", "#7A6200", "#2B2B2B",
-            "#5F7A72",
+            "#F4F8F6", "#E6F0EB", "#FFFFFF", "#F8EBDA", "#FFFFFF", "#E0A566", "#C9D8D2", "#F8FBFA", "#14363A",
+            "#14363A", "#182425", "#3F5957", "#A8231B", "#8A4A08", "#1B6135", "#1C568F", "#715A00", "#14363A",
+            "#6B857F", "#F8FBFA", "#DBE9E3", "#F2C48D", "#C98D50", "#8F4E14", "#FFFFFF",
         };
 
         private static readonly string[] DarkHex =
         {
-            "#1E2526", "#151B1C", "#263031", "#2F4A48", "#33403F", "#25736F", "#3A4746", "#173E3B", "#F3ECD9",
-            "#E6EEEC", "#FFFFFF", "#A9BAB7", "#FF9A90", "#FFC067", "#7ED49A", "#8CC4FF", "#F2D36B", "#E6EEEC",
-            "#7C9C98",
+            "#223B3A", "#182B2E", "#162A2C", "#3B473F", "#16282A", "#E0A566", "#0C1A1C", "#14262B", "#F1E8D2",
+            "#F1E8D2", "#182425", "#B4C6BF", "#FFA093", "#F7AE6B", "#8FDDB0", "#A3CDF7", "#EBCB62", "#F1E8D2",
+            "#809B94", "#14262B", "#2E4F44", "#F2C48D", "#B97F45", "#EDB981", "#FFFFFF",
         };
 
         /// <summary>The mod's own colour of a category, used when the game's one is grey or missing. Palette.ForCategory falls back to it.</summary>
@@ -81,65 +96,6 @@ namespace CityAdvisor.src.Core.Analysis
         public static string InkFor(string fillHex)
         {
             return Contrast(DarkInk, fillHex) >= Contrast(LightInk, fillHex) ? DarkInk : LightInk;
-        }
-
-        private static readonly ColorRole[] CardInks =
-        {
-            ColorRole.Ink, ColorRole.InkMuted, ColorRole.InkRed, ColorRole.InkAmber, ColorRole.InkGreen, ColorRole.InkBlue, ColorRole.InkWatch,
-        };
-
-        /// <summary>
-        /// The ink of the small second lines of a category card: the money at the top right, "full now", "homes at risk", the nature note,
-        /// "N of 78 buses in use". They are 25 to 30 px, regular weight and drawn on a tinted card, where the panel's muted ink (4.5 : 1)
-        /// looked faint in the dark theme (player test 3). The card ink is far stronger: at least <see cref="CardMutedMinContrast"/> : 1 on every card.
-        /// Opaque, no alpha: the code draws exactly this hex.
-        /// </summary>
-        public static string CardMutedHex(UiTheme theme)
-        {
-            return theme == UiTheme.Dark ? "#D3DFDC" : "#2A4541";
-        }
-
-        /// <summary>The contrast the card ink must have on a card (WCAG AAA for normal text).</summary>
-        public const double CardMutedMinContrast = 7.0;
-
-        /// <summary>The share of the category colour in the background of a card, and of a chosen card.</summary>
-        public const double CardMix = 0.06;
-        public const double ActiveCardMix = 0.14;
-
-        /// <summary>
-        /// Background of a category card: the surface (white in the light theme, the row background in the dark one) mixed with the
-        /// colour of the category. The mix is very low (6 %, 14 % for a chosen card): the cards look neutral and only the strip and the icon
-        /// carry the colour. It is cut further when needed, so every ink of the panel still has a contrast of 4.5 or more on it and the card ink of the second lines 7 or more, so a bright category colour never makes the text of the card unreadable.
-        /// </summary>
-        public static string CategoryCardTint(UiTheme theme, string categoryHex, bool active)
-        {
-            string surface = theme == UiTheme.Dark ? Hex(theme, ColorRole.RowBackground) : "#FFFFFF";
-            double mix = active ? ActiveCardMix : CardMix;
-            string tint = Mix(surface, categoryHex, mix);
-            while (mix > 0.0 && !CardInksRead(theme, tint))
-            {
-                mix = Math.Max(0.0, mix - 0.02);
-                tint = Mix(surface, categoryHex, mix);
-            }
-            return tint;
-        }
-
-        /// <summary>True when every ink of the panel reads (4.5 : 1) on the colour.</summary>
-        public static bool CardInksRead(UiTheme theme, string surfaceHex)
-        {
-            if (Contrast(CardMutedHex(theme), surfaceHex) < CardMutedMinContrast)
-            {
-                return false;
-            }
-
-            foreach (ColorRole ink in CardInks)
-            {
-                if (Contrast(Hex(theme, ink), surfaceHex) < 4.5)
-                {
-                    return false;
-                }
-            }
-            return true;
         }
 
         /// <summary>Linear mix of two "#RRGGBB" colours in the colour space of the screen (like Unity's Color.Lerp): 0 is a, 1 is b.</summary>

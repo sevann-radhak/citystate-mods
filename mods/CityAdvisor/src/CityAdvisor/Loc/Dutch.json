@@ -17,14 +17,6 @@
       "text": "{0} markeringen · {1} paneel · Klik op een gebouw om het te selecteren"
     },
     {
-      "key": "cityadvisor.panel.showingAll",
-      "text": "Toont: alle diensten"
-    },
-    {
-      "key": "cityadvisor.panel.showing",
-      "text": "Toont: {0}"
-    },
-    {
       "key": "cityadvisor.panel.clearFilter",
       "text": "Filter wissen"
     },
@@ -769,10 +761,6 @@
       "text": "Sterkte ringen"
     },
     {
-      "key": "cityadvisor.panel.showingSub",
-      "text": "Toont: {0} · {1}"
-    },
-    {
       "key": "cityadvisor.marker.tooltip",
       "text": "{0} · {1}% · {2}. {3}"
     },
@@ -1007,10 +995,6 @@
     {
       "key": "cityadvisor.value.busesInUse",
       "text": "{0} / {1} in gebruik"
-    },
-    {
-      "key": "cityadvisor.card.buses",
-      "text": "Bussen: {0} van {1}"
     },
     {
       "key": "cityadvisor.panel.buses",
@@ -1969,10 +1953,6 @@
       "text": "en {0} meer"
     },
     {
-      "key": "cityadvisor.panel.icons",
-      "text": "Iconen ({0})"
-    },
-    {
       "key": "cityadvisor.panel.iconsTooltip",
       "text": "Kaartpictogrammen tonen of verbergen ({0})"
     },
@@ -2457,24 +2437,12 @@
       "text": "Klik: toon deze lijn en haar haltes en verplaats de camera erheen. Klik opnieuw: toon alle lijnen."
     },
     {
-      "key": "cityadvisor.city.head.population",
-      "text": "{0} inwoners"
-    },
-    {
       "key": "cityadvisor.city.head.stars",
       "text": "{0} van 5"
     },
     {
-      "key": "cityadvisor.city.head.cash",
-      "text": "Kas {0}"
-    },
-    {
       "key": "cityadvisor.city.head.flow",
       "text": "Saldo {0}/maand"
-    },
-    {
-      "key": "cityadvisor.city.head.debt",
-      "text": "Schuld {0}% van het bbp"
     },
     {
       "key": "cityadvisor.city.verdict.surplus",
@@ -3754,11 +3722,11 @@
     },
     {
       "key": "cityadvisor.welcome.s3.title",
-      "text": "Begin met 'Eerst'"
+      "text": "Doe dit eerst"
     },
     {
       "key": "cityadvisor.welcome.s3.body",
-      "text": "In Problemen lost de kaart 'Eerst' het meest op voor je geld."
+      "text": "Het bovenste probleem lost het meest op voor je geld. Klik erop."
     },
     {
       "key": "cityadvisor.busadvice.coverage.causeTotal",
@@ -5451,6 +5419,70 @@
     {
       "key": "cityadvisor.whatsnew.v190.f1.body",
       "text": "Met open menu verbergt U ook City Advisor."
+    },
+    {
+      "key": "cityadvisor.panel.doFirst",
+      "text": "Doe dit eerst"
+    },
+    {
+      "key": "cityadvisor.panel.servicesCost",
+      "text": "Diensten: {0} per maand"
+    },
+    {
+      "key": "cityadvisor.panel.backToProblems",
+      "text": "Problemen ({0})"
+    },
+    {
+      "key": "cityadvisor.city.goal.showWhy",
+      "text": "Toon de oorzaken"
+    },
+    {
+      "key": "cityadvisor.city.goal.hideWhy",
+      "text": "Verberg de oorzaken"
+    },
+    {
+      "key": "cityadvisor.city.head.residentsLabel",
+      "text": "inwoners"
+    },
+    {
+      "key": "cityadvisor.city.head.cashLabel",
+      "text": "in kas"
+    },
+    {
+      "key": "cityadvisor.city.head.debtLabel",
+      "text": "schuld t.o.v. bbp"
+    },
+    {
+      "key": "cityadvisor.config.sectionLook",
+      "text": "Uiterlijk"
+    },
+    {
+      "key": "cityadvisor.config.sectionMap",
+      "text": "Kaart"
+    },
+    {
+      "key": "cityadvisor.config.fleetsVisible",
+      "text": "{0} van {1} zichtbaar"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v200.look.title",
+      "text": "Nieuw uiterlijk"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v200.look.body",
+      "text": "Koper en glas, donker of licht. Probeer het hier."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v200.icons.title",
+      "text": "Nieuwe gebouwpictogrammen"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v200.icons.body",
+      "text": "Op de kaart toont de boog het gebruik."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v200.first.body",
+      "text": "Het belangrijkste probleem staat bovenaan. Klik voor details."
     }
   ]
 }

@@ -12,8 +12,6 @@ namespace CityAdvisor.src.Core.Localization
         public const string PanelTitle = Prefix + "panel.title";
         public const string PanelSummary = Prefix + "panel.summary";
         public const string PanelFooter = Prefix + "panel.footer";
-        public const string PanelShowingAll = Prefix + "panel.showingAll";
-        public const string PanelShowing = Prefix + "panel.showing";
         public const string PanelClearFilter = Prefix + "panel.clearFilter";
         public const string PanelShowMore = Prefix + "panel.showMore";
         public const string PanelKeepFilter = Prefix + "panel.keepFilter";
@@ -102,7 +100,6 @@ namespace CityAdvisor.src.Core.Localization
         // Service areas and rings
         public const string RingsStrength = Prefix + "rings.strength";
         public const string SettingsRingStrength = Prefix + "settings.ringStrength";
-        public const string ShowingSub = Prefix + "panel.showingSub";
         public const string ChipCount = Prefix + "chip.count";
         public const string KindElementary = Prefix + "kind.elementary";
         public const string KindHighSchool = Prefix + "kind.highSchool";
@@ -124,7 +121,6 @@ namespace CityAdvisor.src.Core.Localization
         // Bus depots and nature
         public const string DetailBuses = Prefix + "detail.buses";
         public const string ValueBusesInUse = Prefix + "value.busesInUse";
-        public const string CardBuses = Prefix + "card.buses";
         public const string PanelBuses = Prefix + "panel.buses";
         public const string DetailBusesFree = Prefix + "detail.busesFree";
         public const string DetailBusesCity = Prefix + "detail.busesCity";
@@ -201,6 +197,11 @@ namespace CityAdvisor.src.Core.Localization
         public const string LotEventValueTitle = Prefix + "lotEvent.valueTitle";   // 1.8.1
         public const string WhatsNewV181KeysTitle = Prefix + "whatsnew.v181.keys.title";   // 1.8.1
         public const string WhatsNewV181KeysBody = Prefix + "whatsnew.v181.keys.body";
+        public const string WhatsNewV200LookTitle = Prefix + "whatsnew.v200.look.title";   // 2.0.0
+        public const string WhatsNewV200LookBody = Prefix + "whatsnew.v200.look.body";
+        public const string WhatsNewV200IconsTitle = Prefix + "whatsnew.v200.icons.title";
+        public const string WhatsNewV200IconsBody = Prefix + "whatsnew.v200.icons.body";
+        public const string WhatsNewV200FirstBody = Prefix + "whatsnew.v200.first.body";   // Its title is PanelDoFirst
         public const string WhatsNewV190FoldTitle = Prefix + "whatsnew.v190.fold.title";   // 1.9.0 A (main card)
         public const string WhatsNewV190FoldBody = Prefix + "whatsnew.v190.fold.body";
         public const string WhatsNewV190ToolbarTitle = Prefix + "whatsnew.v190.toolbar.title";   // 1.9.0 C
@@ -245,7 +246,6 @@ namespace CityAdvisor.src.Core.Localization
         public const string FleetListMore = Prefix + "fleetList.more";
 
         // Panel (SPEC v8.5, 2 and 5)
-        public const string PanelIcons = Prefix + "panel.icons";
         public const string PanelIconsTooltip = Prefix + "panel.iconsTooltip";
         public const string PanelHeaderProblems = Prefix + "panel.header.problems";
         public const string FocusBar = Prefix + "focus.bar";
@@ -440,7 +440,6 @@ namespace CityAdvisor.src.Core.Localization
         public const string LegendCommute = Prefix + "legend.commute";
         public const string LegendShowAll = Prefix + "legend.showAll";
         public const string LegendRowTooltip = Prefix + "legend.rowTooltip";
-        public const string CityHeadPopulation = Prefix + "city.head.population";
         public const string CityReading = Prefix + "city.reading";
         public const string BudgetLowerTitle = Prefix + "budget.lower.title";
         public const string BudgetLowerCause = Prefix + "budget.lower.cause";
@@ -449,9 +448,7 @@ namespace CityAdvisor.src.Core.Localization
         public const string HealthFixSwitchOnFirst = Prefix + "health.fix.switchOnFirst";
         public const string HealthFixSwitchOnThenBuild = Prefix + "health.fix.switchOnThenBuild";
         public const string CityHeadStars = Prefix + "city.head.stars";
-        public const string CityHeadCash = Prefix + "city.head.cash";
         public const string CityHeadFlow = Prefix + "city.head.flow";
-        public const string CityHeadDebt = Prefix + "city.head.debt";
         public const string CityVerdictSurplus = Prefix + "city.verdict.surplus";
         public const string CityVerdictDeficit = Prefix + "city.verdict.deficit";
         public const string CityVerdictUrgent = Prefix + "city.verdict.urgent";
@@ -707,5 +704,18 @@ namespace CityAdvisor.src.Core.Localization
         public const string ConfigThemeLight = Prefix + "config.themeLight";
         public const string ConfigThemeDark = Prefix + "config.themeDark";
         public const string NewChip = Prefix + "new.chip";
+
+        // Release 2.0.0: the new look
+        public const string PanelDoFirst = Prefix + "panel.doFirst";
+        public const string PanelServicesCost = Prefix + "panel.servicesCost";
+        public const string PanelBackToProblems = Prefix + "panel.backToProblems";
+        public const string CityGoalShowWhy = Prefix + "city.goal.showWhy";
+        public const string CityGoalHideWhy = Prefix + "city.goal.hideWhy";
+        public const string CityHeadResidentsLabel = Prefix + "city.head.residentsLabel";
+        public const string CityHeadCashLabel = Prefix + "city.head.cashLabel";
+        public const string CityHeadDebtLabel = Prefix + "city.head.debtLabel";
+        public const string ConfigSectionLook = Prefix + "config.sectionLook";
+        public const string ConfigSectionMap = Prefix + "config.sectionMap";
+        public const string ConfigFleetsVisible = Prefix + "config.fleetsVisible";
     }
 }

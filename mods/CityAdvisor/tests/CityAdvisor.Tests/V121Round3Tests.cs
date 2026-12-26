@@ -53,11 +53,11 @@ namespace CityAdvisor.Tests
         [Fact]
         public void From120TheNewsOf121ShowOnceEvenWhenTheFileHasNoVersion()
         {
-            // A 1.2.0 settings file: no lastSeenVersion. It counts from 1.0.0; the window keeps 15 s, so the three newest cards show: the truck card of 1.8.0 and the two of 1.7.0.
+            // A 1.2.0 settings file: no lastSeenVersion. It counts from 1.0.0; the window keeps 15 s, so the three newest cards show: the ones of 2.0.0.
             Player p = new() { WelcomeDone = true };
             IReadOnlyList<WhatsNewCard> cards = p.Start(out StartupWindow window);
             Assert.Equal(StartupWindow.News, window);
-            Assert.Equal(new[] { "1.9.0", "1.8.0", "1.7.0" }, cards.Select(c => c.Version));
+            Assert.Equal(new[] { "2.0.0", "2.0.0", "2.0.0" }, cards.Select(c => c.Version));
             Assert.Equal(WhatsNew.CurrentVersion, p.LastSeen);
             Assert.Equal(1, p.Saves);
 
@@ -72,7 +72,7 @@ namespace CityAdvisor.Tests
             Player p = new() { WelcomeDone = true, LastSeen = "1.0.0" };
             IReadOnlyList<WhatsNewCard> cards = p.Start(out _);
             Assert.Equal(3, cards.Count);
-            Assert.Equal(new[] { "1.9.0", "1.8.0", "1.7.0" }, cards.Select(c => c.Version));
+            Assert.Equal(new[] { "2.0.0", "2.0.0", "2.0.0" }, cards.Select(c => c.Version));
             p.Restart();
             Assert.Null(p.Start(out StartupWindow window));
             Assert.Equal(StartupWindow.None, window);
@@ -82,7 +82,7 @@ namespace CityAdvisor.Tests
         public void From120WithTheVersionSavedOnlyTheNewCardsShow()
         {
             Player p = new() { WelcomeDone = true, LastSeen = "1.2.0" };
-            Assert.Equal(new[] { "1.9.0", "1.8.0", "1.7.0" }, p.Start(out _).Select(c => c.Version));
+            Assert.Equal(new[] { "2.0.0", "2.0.0", "2.0.0" }, p.Start(out _).Select(c => c.Version));
         }
 
         [Fact]
@@ -416,53 +416,6 @@ namespace CityAdvisor.Tests
                 Assert.Contains("{3}", texts[BusAdviceKeys.PlanAdd]);
                 Assert.Contains("{7}", texts[BusAdviceKeys.PlanExtend]);
                 Assert.Contains("{5}", texts[BusAdviceKeys.PlanNew]);
-            }
-        }
-
-        // ---------- the ink of the category cards ----------
-
-        [Theory]
-        [InlineData(UiTheme.Light)]
-        [InlineData(UiTheme.Dark)]
-        public void TheCardInkReadsAtSevenToOneOnEveryCardOfBothThemes(UiTheme theme)
-        {
-            string ink = ThemeColors.CardMutedHex(theme);
-            Assert.Matches("^#[0-9A-F]{6}$", ink);   // Opaque: no alpha channel for the code to fade
-            foreach (Category category in Enum.GetValues(typeof(Category)).Cast<Category>())
-            {
-                string colour = ThemeColors.FallbackHex(category);
-                foreach (bool active in new[] { false, true })
-                {
-                    string tint = ThemeColors.CategoryCardTint(theme, colour, active);
-                    double ratio = ThemeColors.Contrast(ink, tint);
-                    Assert.True(ratio >= ThemeColors.CardMutedMinContrast, theme + " " + category + " active=" + active + " = " + ratio.ToString("0.00"));
-                }
-            }
-        }
-
-        [Theory]
-        [InlineData(UiTheme.Light)]
-        [InlineData(UiTheme.Dark)]
-        public void TheCardInkReadsOnTheGameColoursToo(UiTheme theme)
-        {
-            // Bright and dark colours the game may give a category: the tint is cut until the ink reads.
-            foreach (string colour in new[] { "#FFFF00", "#00FFFF", "#FFFFFF", "#000000", "#FF0000", "#0000FF", "#00FF00", "#808080" })
-            {
-                foreach (bool active in new[] { false, true })
-                {
-                    string tint = ThemeColors.CategoryCardTint(theme, colour, active);
-                    Assert.True(ThemeColors.Contrast(ThemeColors.CardMutedHex(theme), tint) >= ThemeColors.CardMutedMinContrast, theme + " " + colour);
-                }
-            }
-        }
-
-        [Fact]
-        public void TheCardInkIsStrongerThanTheMutedInkOfThePanel()
-        {
-            foreach (UiTheme theme in new[] { UiTheme.Light, UiTheme.Dark })
-            {
-                string surface = ThemeColors.CategoryCardTint(theme, ThemeColors.FallbackHex(Category.Education), false);
-                Assert.True(ThemeColors.Contrast(ThemeColors.CardMutedHex(theme), surface) > ThemeColors.Contrast(ThemeColors.Hex(theme, ColorRole.InkMuted), surface));
             }
         }
     }

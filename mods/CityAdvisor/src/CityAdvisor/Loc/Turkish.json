@@ -17,14 +17,6 @@
       "text": "{0} işaret · {1} panel · Seçmek için bir binaya tıklayın"
     },
     {
-      "key": "cityadvisor.panel.showingAll",
-      "text": "Gösterilen: tüm hizmetler"
-    },
-    {
-      "key": "cityadvisor.panel.showing",
-      "text": "Gösterilen: {0}"
-    },
-    {
       "key": "cityadvisor.panel.clearFilter",
       "text": "Filtreyi sil"
     },
@@ -769,10 +761,6 @@
       "text": "Halka gücü"
     },
     {
-      "key": "cityadvisor.panel.showingSub",
-      "text": "Gösterilen: {0} · {1}"
-    },
-    {
       "key": "cityadvisor.marker.tooltip",
       "text": "{0} · %{1} · {2}. {3}"
     },
@@ -1007,10 +995,6 @@
     {
       "key": "cityadvisor.value.busesInUse",
       "text": "{0} / {1} kullanımda"
-    },
-    {
-      "key": "cityadvisor.card.buses",
-      "text": "Otobüs: {0}/{1}"
     },
     {
       "key": "cityadvisor.panel.buses",
@@ -1969,10 +1953,6 @@
       "text": "ve {0} tane daha"
     },
     {
-      "key": "cityadvisor.panel.icons",
-      "text": "Simgeler ({0})"
-    },
-    {
       "key": "cityadvisor.panel.iconsTooltip",
       "text": "Harita simgelerini göster veya gizle ({0})"
     },
@@ -2457,24 +2437,12 @@
       "text": "Tıkla: bu hattı ve duraklarını göster, kamerayı oraya götür. Tekrar tıkla: tüm hatları göster."
     },
     {
-      "key": "cityadvisor.city.head.population",
-      "text": "{0} sakin"
-    },
-    {
       "key": "cityadvisor.city.head.stars",
       "text": "5 üzerinden {0}"
     },
     {
-      "key": "cityadvisor.city.head.cash",
-      "text": "Kasa {0}"
-    },
-    {
       "key": "cityadvisor.city.head.flow",
       "text": "Bakiye {0}/ay"
-    },
-    {
-      "key": "cityadvisor.city.head.debt",
-      "text": "Borç GSYH'nin %{0}'i"
     },
     {
       "key": "cityadvisor.city.verdict.surplus",
@@ -3754,11 +3722,11 @@
     },
     {
       "key": "cityadvisor.welcome.s3.title",
-      "text": "«Önce» ile başlayın"
+      "text": "Önce bunu yap"
     },
     {
       "key": "cityadvisor.welcome.s3.body",
-      "text": "Sorunlar'da «Önce» kartı paranıza göre en çok sorunu çözer."
+      "text": "En üstteki sorun paranıza göre en çok fayda sağlar. Ayrıntılar için tıklayın."
     },
     {
       "key": "cityadvisor.busadvice.coverage.causeTotal",
@@ -5451,6 +5419,70 @@
     {
       "key": "cityadvisor.whatsnew.v190.f1.body",
       "text": "Menü açıkken U tuşu City Advisor'ı da gizler."
+    },
+    {
+      "key": "cityadvisor.panel.doFirst",
+      "text": "Önce bunu yap"
+    },
+    {
+      "key": "cityadvisor.panel.servicesCost",
+      "text": "Hizmetler: ayda {0}"
+    },
+    {
+      "key": "cityadvisor.panel.backToProblems",
+      "text": "Sorunlar ({0})"
+    },
+    {
+      "key": "cityadvisor.city.goal.showWhy",
+      "text": "Nedenleri göster"
+    },
+    {
+      "key": "cityadvisor.city.goal.hideWhy",
+      "text": "Nedenleri gizle"
+    },
+    {
+      "key": "cityadvisor.city.head.residentsLabel",
+      "text": "sakin"
+    },
+    {
+      "key": "cityadvisor.city.head.cashLabel",
+      "text": "kasada"
+    },
+    {
+      "key": "cityadvisor.city.head.debtLabel",
+      "text": "borç / GSYH"
+    },
+    {
+      "key": "cityadvisor.config.sectionLook",
+      "text": "Görünüm"
+    },
+    {
+      "key": "cityadvisor.config.sectionMap",
+      "text": "Harita"
+    },
+    {
+      "key": "cityadvisor.config.fleetsVisible",
+      "text": "{0} / {1} görünür"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v200.look.title",
+      "text": "Yeni görünüm"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v200.look.body",
+      "text": "Bakır ve cam, koyu veya açık. Buradan deneyin."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v200.icons.title",
+      "text": "Yeni bina simgeleri"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v200.icons.body",
+      "text": "Haritada yay, binanın doluluğunu gösterir."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v200.first.body",
+      "text": "Ana sorun en üstte. Ayrıntılar için tıklayın."
     }
   ]
 }

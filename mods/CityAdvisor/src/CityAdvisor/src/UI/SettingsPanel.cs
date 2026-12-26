@@ -9,8 +9,10 @@ using UnityEngine.UI;
 namespace CityAdvisor.src.UI
 {
     /// <summary>
-    /// Options window opened from the gear of the panel: the language of the mod (or the game's own),
-    /// the ring strength, the map layers, the icon place and a reset of everything. Choices are applied at once.
+    /// Options window opened from the gear of the panel (2.0.0 look): three sections, Look (language, theme, text size),
+    /// Map (ring strength and one switch per layer) and Vehicles (one row per fleet, open on demand). Then the footer.
+    /// Each option row is 118 high: the name on the left, the control on the right. The language list and the fleet list
+    /// are closed by default; the window keeps them open or closed when it is built again.
     /// The window height follows its content, so every button stays inside the window. The gear toggles it.
     /// </summary>
     public sealed class SettingsPanel
@@ -46,20 +48,41 @@ namespace CityAdvisor.src.UI
             public Func<List<string>> KeyClashLines;
         }
 
+        /// <summary>One piece of the list: its height, and how it is drawn at its top. A null Place only takes room.</summary>
+        private sealed class Block
+        {
+            public float Height;
+            public Action<RectTransform, float> Place;
+        }
+
         private const float Width = 760f;
         private const float Margin = 8f;       // The scroll list cuts what is at its edge: the borders of the buttons need room
-        private const float InnerWidth = 582f; // Room for the scroll bar on the right
+        private const float InnerWidth = 628f; // The list is 696 wide: room for the scroll bar on the right
+        private const float ListWidth = 696f;
         private const float Gap = 12f;
-        private const float RowHeight = 60f;
+        private const float RowHeight = 60f;   // A control: a button, a step button, a fleet choice
+        private const float OptionRow = 118f;  // One option: the name on the left, the control on the right, a line below
+        private const float SectionHeight = Ui.SectionTitleHeight + 8f;
+        private const float SectionGap = 24f;  // Space above a section title, under the line of the last row
+        private const float ControlWidth = 280f;
+        private const float ControlLeft = Margin + InnerWidth - ControlWidth;
+        private const float LabelWidth = InnerWidth - ControlWidth - Gap;
+        private const float ArrowSize = 22f;
+        private const float ListTop = 8f;      // Space above an open list, under its option row
 
         /// <summary>The language buttons are taller: a machine translation says so on a second line.</summary>
         private const float LanguageHeight = 84f;
         private const float LanguagePitch = LanguageHeight + Gap;
         private const float RowPitch = RowHeight + Gap;
+        private const float FleetNameWidth = 170f;
         private const float TitleAndFooter = 168f;   // Kit window: title bar above the content, margin below
+        private const float KeyLinePitch = 80f;
+        private const float RuleModsHeight = 160f;
 
         private GameObject window;
         private bool confirming;
+        private bool languageOpen;   // The language list is open (closed by default)
+        private bool fleetsOpen;     // The fleet list is open (closed by default)
         private float savedScroll;   // The list keeps its place when the window is built again (text size, theme, layers)
 
         // The arguments of the last Open, so the window can be rebuilt (confirmation row) in place.
@@ -131,6 +154,8 @@ namespace CityAdvisor.src.UI
             this.onShowTour = onShowTour;
             this.extras = extras;
             confirming = false;
+            languageOpen = false;
+            fleetsOpen = false;
             savedScroll = 0f;
             Build();
         }
@@ -160,49 +185,8 @@ namespace CityAdvisor.src.UI
             }
 
             SGModUIResources kit = SGModUIResources._;
-            int count = languages.Count;
-            int rows = (count + 2) / 2;                 // Languages in two columns, plus "follow the game"
-
-            // Vertical layout, computed from the rows so nothing overlaps or leaves the window.
-            float languageTitle = 24f;
-            float gridTop = languageTitle + 52f;
-            float gridBottom = gridTop + rows * LanguagePitch - Gap;
-            float ringTop = gridBottom + 28f;           // Label, value, then the two step buttons
-            float ringButtonsTop = ringTop + 96f;
-            float textTop = ringButtonsTop + RowPitch + 16f;   // Text size: label, value, then -, + and reset
-            float textButtonsTop = textTop + 96f;
-            float themeTop = textButtonsTop + RowPitch + 16f;     // Theme: title (with its NEW chip), then Light | Dark
-            float themeButtonsTop = themeTop + 52f;
-            float layersTop = extras != null ? themeButtonsTop + RowPitch + 16f : textButtonsTop + RowPitch + 16f;   // "Map layers": title, then the choices in two columns
-            List<LayerToggle> plain = layers.Where(l => l.Group == null).ToList();
-            List<IGrouping<string, LayerToggle>> groups = layers.Where(l => l.Group != null).GroupBy(l => l.Group).ToList();
-            int layerRows = (plain.Count + 1) / 2;
-            float layersGrid = layersTop + 52f;
-            float fleetTop = layersGrid + (layerRows * RowPitch) + 16f;   // "Vehicles on the map": title, then one row per fleet
-            float fleetGrid = fleetTop + 52f;
-            float layersBottom = groups.Count > 0 ? fleetGrid + (groups.Count * RowPitch) + 16f : fleetTop;
-            float tourTop = layers.Count > 0 ? layersBottom : layersTop;   // "Show the welcome tour again"
-            float iconTop = tourTop + RowPitch;   // "Reset icon position", under the tour button
-            float resetAllTop = iconTop + RowPitch;
-            float confirmTop = resetAllTop + RowPitch;  // Only when confirming
-            float contentBottom = confirming ? confirmTop + RowHeight * 2f + Gap : resetAllTop + RowHeight;
-            // Bottom of the list: the keys line (2.5), one line per clash (2.5), then the names of the mods that change rules (2.2).
-            // Each text has room for two lines. They are read here: a rebuild (language, key) shows the new ones.
-            const float KeyLinePitch = 80f;
-            string keysLine = extras?.KeysLine?.Invoke();
-            List<string> clashLines = extras?.KeyClashLines?.Invoke();
-            IReadOnlyList<string> ruleMods = extras?.RuleMods?.Invoke();
-            bool showKeys = keysLine != null;
-            int clashCount = clashLines?.Count ?? 0;
-            bool showRuleMods = ruleMods != null && ruleMods.Count > 0;
-            float keysTop = contentBottom + 16f;
-            float clashTop = keysTop + (showKeys ? KeyLinePitch : 0f);
-            float ruleModsTop = clashTop + (clashCount * KeyLinePitch);
-            if (showKeys || clashCount > 0 || showRuleMods)
-            {
-                contentBottom = ruleModsTop + (showRuleMods ? 160f : 0f) + 8f;
-            }
-            float contentHeight = contentBottom + 24f;
+            List<Block> blocks = Blocks();
+            float contentHeight = blocks.Sum(b => b.Height) + 24f;
 
             // The window never grows past the game canvas (canvas height - 80): the title bar with the close X stays on
             // screen, and the rows scroll when they do not fit.
@@ -212,34 +196,230 @@ namespace CityAdvisor.src.UI
             RectTransform w = kit.CreateWindow(title, Width, windowHeight, out RectTransform shell, () => window = null);
             window = w.gameObject;
             ServicePanel.StyleTitle(w);
-            _ = ServicePanel.Box(shell, -48f, -12f, Width, areaHeight + 24f, Palette.Sheet);
-            ScrollRect scroll = kit.CreateScrollList(shell, 0f, 0f, Width - 96f, areaHeight, out RectTransform listRows);
-            Image scrollBackground = scroll.GetComponent<Image>();
-            if (scrollBackground != null)
-            {
-                scrollBackground.sprite = null;
-                scrollBackground.color = Palette.Sheet;
-            }
+            ScrollRect scroll = kit.CreateScrollList(shell, 0f, 0f, ListWidth, areaHeight, out RectTransform listRows);
+            Ui.ClearList(scroll);
             RectTransform content = SGModUIResources.AddRow(listRows, contentHeight);
             w.anchorMin = new Vector2(1f, 0.5f);
             w.anchorMax = new Vector2(1f, 0.5f);
             w.pivot = new Vector2(1f, 0.5f);
             w.anchoredPosition = new Vector2(-60f, 0f);
 
-            float fullWidth = InnerWidth;
-            float half = (fullWidth - Gap) / 2f;
+            float y = 0f;
+            foreach (Block block in blocks)
+            {
+                block.Place?.Invoke(content, y);
+                y += block.Height;
+            }
 
-            ServicePanel.Text(content, "<b>" + text(TextKeys.ConfigLanguage) + "</b>", Margin, languageTitle, (int)fullWidth, 44, 32);
+            // Back to where the list was (a rebuild after a click must not jump to the top).
+            float maxScroll = Mathf.Max(0f, contentHeight - areaHeight + 16f);
+            scroll.content.anchoredPosition = new Vector2(0f, Mathf.Min(savedScroll, maxScroll));
+        }
 
-            // The game's languages in two columns, then "same as the game" as the last choice.
+        /// <summary>The whole list, top to bottom. The heights are set here, so the window is sized before anything is drawn.</summary>
+        private List<Block> Blocks()
+        {
+            List<Block> blocks = new();
+            void Add(float height, Action<RectTransform, float> place = null) => blocks.Add(new Block { Height = height, Place = place });
+
+            // Look: language, theme, text size.
+            Add(16f);
+            Add(SectionHeight, (c, y) => Ui.SectionTitle(c, text(TextKeys.ConfigSectionLook), Margin, y, InnerWidth));
+            Add(OptionRow, LanguageRow);
+            if (languageOpen)
+            {
+                int rows = (languages.Count + 2) / 2;   // The languages in two columns, plus "follow the game"
+                Add(ListTop + (rows * LanguagePitch), LanguageList);
+            }
+            if (extras != null)
+            {
+                Add(OptionRow, ThemeRow);
+            }
+            Add(OptionRow, TextSizeRow);
+
+            // Map: the ring strength, then one switch per layer.
+            Add(SectionGap);
+            Add(SectionHeight, (c, y) => Ui.SectionTitle(c, text(TextKeys.ConfigSectionMap), Margin, y, InnerWidth));
+            Add(OptionRow, RingRow);
+            foreach (LayerToggle layer in layers.Where(l => l.Group == null))
+            {
+                LayerToggle plain = layer;
+                Add(OptionRow, (c, y) => LayerRow(c, plain, y));
+            }
+
+            // Vehicles: one row with the count shown; the fleets open below it.
+            List<IGrouping<string, LayerToggle>> groups = layers.Where(l => l.Group != null).GroupBy(l => l.Group).ToList();
+            if (groups.Count > 0)
+            {
+                // The first choice of a fleet is "show": a fleet counts as shown when that choice is on.
+                int shown = groups.Count(g => g.First().IsOn());
+                Add(SectionGap);
+                Add(SectionHeight, (c, y) => Ui.SectionTitle(c, text(TextKeys.ConfigFleets), Margin, y, InnerWidth));
+                Add(OptionRow, (c, y) => FleetsRow(c, y, shown, groups.Count));
+                if (fleetsOpen)
+                {
+                    Add(ListTop + (groups.Count * RowPitch), (c, y) => FleetList(c, y, groups));
+                }
+            }
+
+            // Footer: the tour, the icon place, reset everything (with a confirmation line).
+            Add(16f);
+            Add(RowHeight + Gap, (c, y) => _ = ServicePanel.SecondaryButton(c, text(TextKeys.ConfigShowTour), Margin, y, InnerWidth, RowHeight, 30, () =>
+            {
+                Close();
+                onShowTour();
+            }));
+            // One button per row: the names are long in some languages.
+            Add(RowHeight + Gap, (c, y) => _ = ServicePanel.SecondaryButton(c, text(TextKeys.ConfigResetIcon), Margin, y, InnerWidth, RowHeight, 30, () => onReset()));
+            Add(RowHeight + Gap, (c, y) => _ = ServicePanel.SecondaryButton(c, text(TextKeys.ConfigResetAll), Margin, y, InnerWidth, RowHeight, 30, () =>
+            {
+                confirming = true;
+                Build();
+            }));
+            if (confirming)
+            {
+                Add(RowHeight + Gap, (c, y) =>
+                {
+                    TMPro.TextMeshProUGUI question = ServicePanel.Text(c, "<b>" + text(TextKeys.ConfigResetConfirm) + "</b>",
+                        Margin, y, (int)InnerWidth, (int)RowHeight, 28);
+                    question.enableWordWrapping = true;
+                    question.color = Palette.Ink;
+                });
+                Add(RowHeight + Gap, (c, y) =>
+                {
+                    float half = (InnerWidth - Gap) / 2f;
+                    _ = ServicePanel.PrimaryButton(c, text(TextKeys.ConfigResetYes), Margin, y, half, RowHeight, 30, () =>
+                    {
+                        Close();
+                        onResetAll();
+                    });
+                    _ = ServicePanel.SecondaryButton(c, text(TextKeys.ConfigResetNo), Margin + half + Gap, y, half, RowHeight, 30, () =>
+                    {
+                        confirming = false;
+                        Build();
+                    });
+                });
+            }
+
+            // Bottom of the list: the keys line (2.5), one line per clash (2.5), then the names of the mods that change rules (2.2).
+            // Each text has room for two lines. They are read here: a rebuild (language, key) shows the new ones.
+            string keysLine = extras?.KeysLine?.Invoke();
+            List<string> clashLines = extras?.KeyClashLines?.Invoke();
+            IReadOnlyList<string> ruleMods = extras?.RuleMods?.Invoke();
+            if (keysLine != null || (clashLines != null && clashLines.Count > 0) || (ruleMods != null && ruleMods.Count > 0))
+            {
+                Add(16f);
+            }
+            if (keysLine != null)
+            {
+                Add(KeyLinePitch, (c, y) => KeyText(c, keysLine, y));
+            }
+            foreach (string clash in clashLines ?? new List<string>())
+            {
+                string line = clash;
+                Add(KeyLinePitch, (c, y) => KeyText(c, line, y));
+            }
+            if (ruleMods != null && ruleMods.Count > 0)
+            {
+                string names = string.Join(", ", ruleMods);
+                Add(RuleModsHeight, (c, y) =>
+                {
+                    // "Mods that change rules City Advisor uses: X." and the tooltip text as a second, smaller line.
+                    TMPro.TextMeshProUGUI rules = ServicePanel.Text(c, string.Format(text(TextKeys.ConfigRuleMods), names),
+                        Margin, y, (int)InnerWidth, 76, 28);
+                    rules.enableWordWrapping = true;
+                    rules.color = Palette.Ink;
+                    TMPro.TextMeshProUGUI tip = ServicePanel.Text(c, text(TextKeys.ConfigRuleModsTooltip), Margin, y + 80f, (int)InnerWidth, 78, 22);
+                    tip.enableWordWrapping = true;
+                    tip.color = Palette.Ink;
+                });
+            }
+            Add(8f);
+            return blocks;
+        }
+
+        private static void KeyText(RectTransform c, string line, float y)
+        {
+            TMPro.TextMeshProUGUI label = ServicePanel.Text(c, line, Margin, y, (int)InnerWidth, 72, 26);
+            label.enableWordWrapping = true;
+            label.color = Palette.Ink;
+        }
+
+        // ---------- Option rows ----------
+
+        /// <summary>The top of a control in an option row: centred on the row.</summary>
+        private static float ControlTop(float y) => y + ((OptionRow - RowHeight) / 2f);
+
+        /// <summary>The name of an option, on the left, centred on the row.</summary>
+        private static TMPro.TextMeshProUGUI RowLabel(RectTransform c, string s, float y)
+        {
+            TMPro.TextMeshProUGUI label = ServicePanel.Text(c, s, Margin, ControlTop(y), (int)LabelWidth, (int)RowHeight, 30,
+                TMPro.TextAlignmentOptions.MidlineLeft);
+            label.color = Palette.Ink;
+            return label;
+        }
+
+        /// <summary>The line under an option row.</summary>
+        private static void RowDivider(RectTransform c, float y)
+        {
+            _ = Ui.Divider(c, Margin, y + OptionRow - 2f, InnerWidth);
+        }
+
+        /// <summary>
+        /// A number: its name at the left, then "-", its value and "+". A click on the value takes the default back (its tooltip says so).
+        /// <paramref name="shown"/> has the name and the value in one text ("Text size: 100%"); without a colon it stays whole, at the left.
+        /// </summary>
+        private void StepRow(RectTransform c, float y, string shown, Action<int> step)
+        {
+            int colon = shown.LastIndexOfAny(new[] { ':', '\uFF1A' });
+            _ = RowLabel(c, colon > 0 ? shown.Substring(0, colon).TrimEnd() : shown, y);
+            string value = colon > 0 ? shown.Substring(colon + 1).Trim() : text(TextKeys.ConfigTextSizeReset);
+
+            float top = ControlTop(y);
+            _ = ServicePanel.SecondaryButton(c, "\u2212", ControlLeft, top, RowHeight, RowHeight, 30, () => step(-1));
+            _ = ServicePanel.SecondaryButton(c, "+", ControlLeft + ControlWidth - RowHeight, top, RowHeight, RowHeight, 30, () => step(1));
+            const float valueWidth = ControlWidth - (2f * RowHeight);
+            Image reset = ServicePanel.Box(c, ControlLeft + RowHeight, top, valueWidth, RowHeight, Color.clear, () => step(0));
+            SGModUIResources.SetTooltip(reset, text(TextKeys.ConfigTextSizeReset));
+            TMPro.TextMeshProUGUI label = ServicePanel.Text(reset.transform, "<b>" + value + "</b>", 4f, 0f, (int)valueWidth - 8, (int)RowHeight, 30,
+                TMPro.TextAlignmentOptions.Center);
+            label.color = Palette.Ink;
+            RowDivider(c, y);
+        }
+
+        private void LanguageRow(RectTransform c, float y)
+        {
+            _ = RowLabel(c, text(TextKeys.ConfigLanguage), y);
+            string shown = current ?? text(TextKeys.ConfigFollowGame);
+            Image button = ServicePanel.SecondaryButton(c, null, ControlLeft, ControlTop(y), ControlWidth, RowHeight, 28, () =>
+            {
+                languageOpen = !languageOpen;
+                Build();
+            });
+            // The name ends before the arrow.
+            TMPro.TextMeshProUGUI name = ServicePanel.Text(button.transform, "<b>" + shown + "</b>", 18f, 0f, (int)(ControlWidth - ArrowSize - 48f),
+                (int)(RowHeight - (2f * ServicePanel.BorderWidth)), 28, TMPro.TextAlignmentOptions.MidlineLeft);
+            name.color = Palette.Ink;
+            // The arrow shows whether the list is open. It is not a click of its own: the button takes it.
+            _ = ServicePanel.Box(button.transform, ControlWidth - (2f * ServicePanel.BorderWidth) - ArrowSize - 14f,
+                (RowHeight - (2f * ServicePanel.BorderWidth) - ArrowSize) / 2f, ArrowSize, ArrowSize, Palette.Accent, null,
+                languageOpen ? UiSprites.ArrowUp : UiSprites.ArrowDown);
+            RowDivider(c, y);
+        }
+
+        /// <summary>The languages in two columns, then "same as the game" as the last choice.</summary>
+        private void LanguageList(RectTransform c, float y)
+        {
+            int count = languages.Count;
+            float half = (InnerWidth - Gap) / 2f;
             for (int i = 0; i <= count; i++)
             {
                 string language = i < count ? languages[i] : null;
                 string label = language ?? text(TextKeys.ConfigFollowGame);
                 bool active = language == current;
                 float x = Margin + (i % 2) * (half + Gap);
-                float y = gridTop + (i / 2) * LanguagePitch;
-                Image bg = ServicePanel.MakeButton(content, null, x, y, half, LanguageHeight, 28, () =>
+                float top = y + ListTop + ((i / 2) * LanguagePitch);
+                Image bg = ServicePanel.MakeButton(c, null, x, top, half, LanguageHeight, 28, () =>
                     {
                         Close();
                         onLanguage(language);
@@ -257,150 +437,80 @@ namespace CityAdvisor.src.UI
                     note.color = active ? Palette.InkOnActive : Palette.Ink;
                 }
             }
+        }
 
-            // Ring strength: label, value, and two step buttons.
-            ServicePanel.Text(content, "<b>" + text(TextKeys.SettingsRingStrength) + "</b>", Margin, ringTop, (int)fullWidth, 44, 32);
-            TMPro.TextMeshProUGUI value = ServicePanel.Text(content, ringText(), Margin, ringTop + 48f, (int)fullWidth, 40, 28);
-            value.color = Palette.Ink;
-            float stepWidth = 120f;
-            _ = ServicePanel.SecondaryButton(content, "-", Margin, ringButtonsTop, stepWidth, RowHeight, 30, () =>
+        private void ThemeRow(RectTransform c, float y)
+        {
+            TMPro.TextMeshProUGUI label = RowLabel(c, text(TextKeys.ConfigTheme), y);
+            if (extras.ThemeChipVisible != null && extras.ThemeChipVisible())
             {
-                onRingStep(-1);
-                value.text = ringText();
-            });
-            _ = ServicePanel.SecondaryButton(content, "+", Margin + stepWidth + Gap, ringButtonsTop, stepWidth, RowHeight, 30, () =>
-            {
-                onRingStep(1);
-                value.text = ringText();
-            });
-            float resetLeft = (stepWidth + Gap) * 2f;
-            _ = ServicePanel.SecondaryButton(content, text(TextKeys.ConfigTextSizeReset), Margin + resetLeft, ringButtonsTop, fullWidth - resetLeft, RowHeight, 30, () =>
-            {
-                onRingStep(0);
-                value.text = ringText();
-            });
-
-            // Text size of the panels: the same steps, and a reset. The window is built again in the new size.
-            ServicePanel.Text(content, "<b>" + text(TextKeys.ConfigTextSize) + "</b>", Margin, textTop, (int)fullWidth, 44, 32);
-            ServicePanel.Text(content, textSizeText(), Margin, textTop + 48f, (int)fullWidth, 40, 28).color = Palette.Ink;
-            _ = ServicePanel.SecondaryButton(content, "-", Margin, textButtonsTop, stepWidth, RowHeight, 30, () => StepText(-1));
-            _ = ServicePanel.SecondaryButton(content, "+", Margin + stepWidth + Gap, textButtonsTop, stepWidth, RowHeight, 30, () => StepText(1));
-            _ = ServicePanel.SecondaryButton(content, text(TextKeys.ConfigTextSizeReset), Margin + resetLeft, textButtonsTop, fullWidth - resetLeft, RowHeight, 30,
-                () => StepText(0));
-
-            // Theme: Light | Dark. The window is built again in the new theme by the host (its windows follow the theme).
-            if (extras != null)
-            {
-                TMPro.TextMeshProUGUI themeLabel = ServicePanel.Text(content, "<b>" + text(TextKeys.ConfigTheme) + "</b>", Margin, themeTop, (int)fullWidth - 130, 44, 32);
-                if (extras.ThemeChipVisible != null && extras.ThemeChipVisible())
-                {
-                    float labelWidth = Mathf.Min(themeLabel.preferredWidth, fullWidth - 260f);
-                    ServicePanel.NewChip(content, Margin + labelWidth + 16f, themeTop + 4f, text(TextKeys.NewChip));
-                }
-                int theme = extras.Theme();
-                _ = ServicePanel.MakeButton(content, text(TextKeys.ConfigThemeLight), Margin, themeButtonsTop, half, RowHeight, 30, () => ChooseTheme(0), theme == 0);
-                _ = ServicePanel.MakeButton(content, text(TextKeys.ConfigThemeDark), Margin + half + Gap, themeButtonsTop, half, RowHeight, 30, () => ChooseTheme(1), theme == 1);
+                float labelWidth = Mathf.Min(label.preferredWidth, LabelWidth - 60f);
+                ServicePanel.NewChip(c, Margin + labelWidth + 16f, ControlTop(y) + 4f, text(TextKeys.NewChip));
             }
 
-            // Map layers: each one on or off. The window stays open; only the clicked button changes.
-            if (layers.Count > 0)
+            // Dark first, then light, as in the 2.0.0 mock-up. The first click on the row also takes the NEW chip away.
+            int theme = extras.Theme();
+            float half = (ControlWidth - Gap) / 2f;
+            _ = ServicePanel.MakeButton(c, text(TextKeys.ConfigThemeDark), ControlLeft, ControlTop(y), half, RowHeight, 28, () => ChooseTheme(1), theme == 1);
+            _ = ServicePanel.MakeButton(c, text(TextKeys.ConfigThemeLight), ControlLeft + half + Gap, ControlTop(y), half, RowHeight, 28, () => ChooseTheme(0),
+                theme == 0);
+            RowDivider(c, y);
+        }
+
+        private void TextSizeRow(RectTransform c, float y) => StepRow(c, y, textSizeText(), StepText);
+
+        private void RingRow(RectTransform c, float y) => StepRow(c, y, ringText(), StepRing);
+
+        /// <summary>One layer: its name, and a switch. Grey (with its tooltip) when the layer is not available.</summary>
+        private void LayerRow(RectTransform c, LayerToggle layer, float y)
+        {
+            TMPro.TextMeshProUGUI label = RowLabel(c, layer.Label, y);
+            if (!layer.Available)
             {
-                ServicePanel.Text(content, "<b>" + text(TextKeys.ConfigMapLayers) + "</b>", Margin, layersTop, (int)fullWidth, 44, 32);
-                for (int i = 0; i < plain.Count; i++)
-                {
-                    LayerToggle layer = plain[i];
-                    float x = Margin + (i % 2) * (half + Gap);
-                    float y = layersGrid + (i / 2) * RowPitch;
-                    LayerButton(content, layer, x, y, half);
-                }
+                label.color = Palette.TextInk(Palette.InkMuted);
             }
-
-            // Vehicles: per fleet its name, then show, parked and in the view of all.
-            if (groups.Count > 0)
-            {
-                ServicePanel.Text(content, "<b>" + text(TextKeys.ConfigFleets) + "</b>", Margin, fleetTop, (int)fullWidth, 44, 32);
-                const float nameWidth = 170f;   // A long fleet name takes two lines, so the buttons have room
-                for (int g = 0; g < groups.Count; g++)
+            Image track = Ui.Switch(c, ControlLeft + ControlWidth - Ui.SwitchWidth, y + ((OptionRow - Ui.SwitchHeight) / 2f),
+                layer.Available && layer.IsOn(), layer.Available, () =>
                 {
-                    float y = fleetGrid + (g * RowPitch);
-                    TMPro.TextMeshProUGUI name = ServicePanel.Text(content, "<b>" + groups[g].Key + "</b>", Margin, y, (int)nameWidth, (int)RowHeight, 27,
-                        TMPro.TextAlignmentOptions.Left, wrap: true);
-                    name.color = Palette.Ink;
-                    List<LayerToggle> choices = groups[g].ToList();
-                    float width = (fullWidth - nameWidth - (choices.Count * Gap)) / Mathf.Max(1, choices.Count);
-                    for (int i = 0; i < choices.Count; i++)
-                    {
-                        LayerButton(content, choices[i], Margin + nameWidth + Gap + (i * (width + Gap)), y, width, 26);
-                    }
-                }
-            }
-
-            // The welcome tour again: this window closes, the tour opens at its first step.
-            _ = ServicePanel.SecondaryButton(content, text(TextKeys.ConfigShowTour), Margin, tourTop, fullWidth, RowHeight, 30, () =>
-            {
-                Close();
-                onShowTour();
-            });
-
-            // Icon place, then reset everything (with a confirmation line).
-            _ = ServicePanel.SecondaryButton(content, text(TextKeys.ConfigResetIcon), Margin, iconTop, fullWidth, RowHeight, 30, () => onReset());
-
-            _ = ServicePanel.SecondaryButton(content, text(TextKeys.ConfigResetAll), Margin, resetAllTop, fullWidth, RowHeight, 30, () =>
-            {
-                confirming = true;
-                Build();
-            });
-
-            if (confirming)
-            {
-                TMPro.TextMeshProUGUI question = ServicePanel.Text(content, "<b>" + text(TextKeys.ConfigResetConfirm) + "</b>",
-                    Margin, confirmTop, (int)fullWidth, (int)RowHeight, 28);
-                question.enableWordWrapping = true;
-                question.color = Palette.Ink;
-
-                float yesTop = confirmTop + RowHeight + Gap;
-                _ = ServicePanel.PrimaryButton(content, text(TextKeys.ConfigResetYes), Margin, yesTop, half, RowHeight, 30, () =>
-                {
-                    Close();
-                    onResetAll();
+                    layer.Set(!layer.IsOn());
+                    Build();   // The switch is drawn again by the new window
                 });
+            if (!layer.Available && !string.IsNullOrEmpty(layer.UnavailableTip))
+            {
+                SGModUIResources.SetTooltip(track, layer.UnavailableTip);
+            }
+            RowDivider(c, y);
+        }
 
-                _ = ServicePanel.SecondaryButton(content, text(TextKeys.ConfigResetNo), Margin + half + Gap, yesTop, half, RowHeight, 30, () =>
+        /// <summary>The count of fleets shown, with the arrow that opens the list of fleets.</summary>
+        private void FleetsRow(RectTransform c, float y, int shown, int total)
+        {
+            _ = RowLabel(c, string.Format(text(TextKeys.ConfigFleetsVisible), shown, total), y);
+            _ = Ui.RoundButton(c, ControlLeft + ControlWidth - RowHeight, ControlTop(y), RowHeight, fleetsOpen ? UiSprites.ArrowUp : UiSprites.ArrowDown,
+                () =>
                 {
-                    confirming = false;
+                    fleetsOpen = !fleetsOpen;
                     Build();
-                });
-            }
+                }, null);
+            RowDivider(c, y);
+        }
 
-            if (showKeys)
+        /// <summary>Per fleet its name, then show, parked and in the view of all.</summary>
+        private void FleetList(RectTransform c, float y, List<IGrouping<string, LayerToggle>> groups)
+        {
+            for (int g = 0; g < groups.Count; g++)
             {
-                TMPro.TextMeshProUGUI keys = ServicePanel.Text(content, keysLine, Margin, keysTop, (int)fullWidth, 72, 26);
-                keys.enableWordWrapping = true;
-                keys.color = Palette.Ink;
+                float top = y + ListTop + (g * RowPitch);
+                TMPro.TextMeshProUGUI name = ServicePanel.Text(c, "<b>" + groups[g].Key + "</b>", Margin, top, (int)FleetNameWidth, (int)RowHeight, 27,
+                    TMPro.TextAlignmentOptions.Left, wrap: true);
+                name.color = Palette.Ink;
+                List<LayerToggle> choices = groups[g].ToList();
+                float width = (InnerWidth - FleetNameWidth - (choices.Count * Gap)) / Mathf.Max(1, choices.Count);
+                for (int i = 0; i < choices.Count; i++)
+                {
+                    LayerButton(c, choices[i], Margin + FleetNameWidth + Gap + (i * (width + Gap)), top, width, 26);
+                }
             }
-
-            for (int c = 0; c < clashCount; c++)
-            {
-                TMPro.TextMeshProUGUI clash = ServicePanel.Text(content, clashLines[c], Margin, clashTop + (c * KeyLinePitch), (int)fullWidth, 72, 26);
-                clash.enableWordWrapping = true;
-                clash.color = Palette.Ink;
-            }
-
-            if (showRuleMods)
-            {
-                // "Mods that change rules City Advisor uses: X." and the tooltip text as a second, smaller line.
-                TMPro.TextMeshProUGUI names = ServicePanel.Text(content, string.Format(text(TextKeys.ConfigRuleMods), string.Join(", ", ruleMods)),
-                    Margin, ruleModsTop, (int)fullWidth, 76, 28);
-                names.enableWordWrapping = true;
-                names.color = Palette.Ink;
-                TMPro.TextMeshProUGUI tip = ServicePanel.Text(content, text(TextKeys.ConfigRuleModsTooltip), Margin, ruleModsTop + 80f, (int)fullWidth, 78, 22);
-                tip.enableWordWrapping = true;
-                tip.color = Palette.Ink;
-            }
-
-            // Back to where the list was (a rebuild after a click must not jump to the top).
-            float maxScroll = Mathf.Max(0f, contentHeight - areaHeight + 16f);
-            scroll.content.anchoredPosition = new Vector2(0f, Mathf.Min(savedScroll, maxScroll));
         }
 
         /// <summary>A click on Light or Dark. The first click on the row also takes the NEW chip away. The host rebuilds this window.</summary>
@@ -422,7 +532,13 @@ namespace CityAdvisor.src.UI
             Build();
         }
 
-        /// <summary>One layer choice: dark when on, light when off, grey when not available.</summary>
+        private void StepRing(int direction)
+        {
+            onRingStep(direction);
+            Build();
+        }
+
+        /// <summary>One fleet choice: dark when on, light when off, grey when not available.</summary>
         private static void LayerButton(RectTransform content, LayerToggle layer, float x, float y, float width, int size = 28)
         {
             Image bg = null;

@@ -58,7 +58,7 @@ namespace CityAdvisor.src.Core.Analysis
     public static class WhatsNew
     {
         /// <summary>The mod's version. A test keeps it equal to the one in mod.json.</summary>
-        public const string CurrentVersion = "1.9.0";   // 1.7.2 has no card: its fixes are in the Steam note
+        public const string CurrentVersion = "2.0.0";   // 1.7.2 has no card: its fixes are in the Steam note
 
         /// <summary>
         /// The window shows at most this many cards, the newest first. Release rule: 15 seconds to read for any gap (see TutorialTime).
@@ -98,6 +98,9 @@ namespace CityAdvisor.src.Core.Analysis
         /// <summary>The cards of every version, in the order they are shown inside one version.</summary>
         public static readonly IReadOnlyList<WhatsNewCard> Table = new[]
         {
+            new WhatsNewCard("2.0.0", TextKeys.WhatsNewV200LookTitle, TextKeys.WhatsNewV200LookBody, WhatsNewAction.TryDarkTheme),
+            new WhatsNewCard("2.0.0", TextKeys.WhatsNewV200IconsTitle, TextKeys.WhatsNewV200IconsBody, WhatsNewAction.None),
+            new WhatsNewCard("2.0.0", TextKeys.PanelDoFirst, TextKeys.WhatsNewV200FirstBody, WhatsNewAction.None),
             new WhatsNewCard("1.9.0", TextKeys.WhatsNewV190FoldTitle, TextKeys.WhatsNewV190FoldBody, WhatsNewAction.None),
             new WhatsNewCard("1.9.0", TextKeys.WhatsNewV190ToolbarTitle, TextKeys.WhatsNewV190ToolbarBody, WhatsNewAction.None) { Minor = true },
             new WhatsNewCard("1.9.0", TextKeys.WhatsNewV190F1Title, TextKeys.WhatsNewV190F1Body, WhatsNewAction.None) { Minor = true },

@@ -17,14 +17,6 @@
       "text": "{0} 标记 · {1} 面板 · 点击建筑即可选中"
     },
     {
-      "key": "cityadvisor.panel.showingAll",
-      "text": "显示：全部服务"
-    },
-    {
-      "key": "cityadvisor.panel.showing",
-      "text": "显示：{0}"
-    },
-    {
       "key": "cityadvisor.panel.clearFilter",
       "text": "清除筛选"
     },
@@ -769,10 +761,6 @@
       "text": "环形强度"
     },
     {
-      "key": "cityadvisor.panel.showingSub",
-      "text": "显示：{0} · {1}"
-    },
-    {
       "key": "cityadvisor.marker.tooltip",
       "text": "{0} · {1}% · {2}。{3}"
     },
@@ -1007,10 +995,6 @@
     {
       "key": "cityadvisor.value.busesInUse",
       "text": "{0} / {1} 运营中"
-    },
-    {
-      "key": "cityadvisor.card.buses",
-      "text": "公交 {0}/{1} 辆在用"
     },
     {
       "key": "cityadvisor.panel.buses",
@@ -1969,10 +1953,6 @@
       "text": "还有 {0} 辆"
     },
     {
-      "key": "cityadvisor.panel.icons",
-      "text": "图标（{0}）"
-    },
-    {
       "key": "cityadvisor.panel.iconsTooltip",
       "text": "显示或隐藏地图图标（{0}）"
     },
@@ -2457,24 +2437,12 @@
       "text": "点击:显示这条线路及其站点,并将镜头移过去。再次点击:显示所有线路。"
     },
     {
-      "key": "cityadvisor.city.head.population",
-      "text": "{0} 名居民"
-    },
-    {
       "key": "cityadvisor.city.head.stars",
       "text": "{0} / 5"
     },
     {
-      "key": "cityadvisor.city.head.cash",
-      "text": "现金 {0}"
-    },
-    {
       "key": "cityadvisor.city.head.flow",
       "text": "收支 {0}/月"
-    },
-    {
-      "key": "cityadvisor.city.head.debt",
-      "text": "债务占 GDP {0}%"
     },
     {
       "key": "cityadvisor.city.verdict.surplus",
@@ -3754,11 +3722,11 @@
     },
     {
       "key": "cityadvisor.welcome.s3.title",
-      "text": "从“优先”开始"
+      "text": "请先做这件事"
     },
     {
       "key": "cityadvisor.welcome.s3.body",
-      "text": "在“问题”中，标有“优先”的卡片花同样的钱解决最多。"
+      "text": "最上面的问题花同样的钱解决最多。点击查看详情。"
     },
     {
       "key": "cityadvisor.busadvice.coverage.causeTotal",
@@ -5451,6 +5419,70 @@
     {
       "key": "cityadvisor.whatsnew.v190.f1.body",
       "text": "菜单打开时，U 键现在也会隐藏 City Advisor。"
+    },
+    {
+      "key": "cityadvisor.panel.doFirst",
+      "text": "请先做这件事"
+    },
+    {
+      "key": "cityadvisor.panel.servicesCost",
+      "text": "服务：每月 {0}"
+    },
+    {
+      "key": "cityadvisor.panel.backToProblems",
+      "text": "问题（{0}）"
+    },
+    {
+      "key": "cityadvisor.city.goal.showWhy",
+      "text": "显示原因"
+    },
+    {
+      "key": "cityadvisor.city.goal.hideWhy",
+      "text": "隐藏原因"
+    },
+    {
+      "key": "cityadvisor.city.head.residentsLabel",
+      "text": "居民"
+    },
+    {
+      "key": "cityadvisor.city.head.cashLabel",
+      "text": "现金"
+    },
+    {
+      "key": "cityadvisor.city.head.debtLabel",
+      "text": "债务占 GDP"
+    },
+    {
+      "key": "cityadvisor.config.sectionLook",
+      "text": "外观"
+    },
+    {
+      "key": "cityadvisor.config.sectionMap",
+      "text": "地图"
+    },
+    {
+      "key": "cityadvisor.config.fleetsVisible",
+      "text": "显示 {0} / {1}"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v200.look.title",
+      "text": "全新外观"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v200.look.body",
+      "text": "铜与玻璃风格，深色或浅色。在此试用。"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v200.icons.title",
+      "text": "新的建筑图标"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v200.icons.body",
+      "text": "地图上的弧线显示建筑的使用率。"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v200.first.body",
+      "text": "最重要的问题在最上面。点击查看详情。"
     }
   ]
 }

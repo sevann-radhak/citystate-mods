@@ -42,41 +42,7 @@ namespace CityAdvisor.Tests
         [InlineData("")]
         public void EveryOlderPlayerSeesTheThreeNewestCards(string lastSeen)
         {
-            Assert.Equal(new[] { TextKeys.WhatsNewV190FoldTitle, TextKeys.WhatsNewV180TrucksTitle, TextKeys.WhatsNewV170BusinessTitle }, WhatsNew.CardsFor(lastSeen).Select(c => c.TitleKey));
-        }
-
-        [Fact]
-        public void A130PlayerSeesTheTruckCardAndTheTwoCardsOf170()
-        {
-            Assert.Equal(new[] { TextKeys.WhatsNewV190FoldTitle, TextKeys.WhatsNewV180TrucksTitle, TextKeys.WhatsNewV170BusinessTitle }, WhatsNew.CardsFor("1.3.0").Select(c => c.TitleKey));
-        }
-
-        [Fact]
-        public void A131PlayerSeesTheTruckCardAndTheTwoCardsOf170()
-        {
-            Assert.Equal(new[] { TextKeys.WhatsNewV190FoldTitle, TextKeys.WhatsNewV180TrucksTitle, TextKeys.WhatsNewV170BusinessTitle }, WhatsNew.CardsFor("1.3.1").Select(c => c.TitleKey));
-        }
-
-        [Fact]
-        public void A170PlayerSeesTheFoldTrucksAndToolbarCards()
-        {
-            // 1.9.0: the 1.8.1 keys card and the 1.7.1 fire card are minor, so the 1.9.0 minor card takes the third slot.
-            Assert.Equal(new[] { TextKeys.WhatsNewV190FoldTitle, TextKeys.WhatsNewV180TrucksTitle, TextKeys.WhatsNewV190ToolbarTitle }, WhatsNew.CardsFor("1.7.0").Select(c => c.TitleKey));
-        }
-
-        [Theory]
-        [InlineData("1.7.1")]
-        [InlineData("1.7.2")]
-        public void A171And172PlayersSeeTheTruckAndKeyCards(string lastSeen)
-        {
-            Assert.Equal(new[] { TextKeys.WhatsNewV190FoldTitle, TextKeys.WhatsNewV180TrucksTitle, TextKeys.WhatsNewV190ToolbarTitle }, WhatsNew.CardsFor(lastSeen).Select(c => c.TitleKey));
-        }
-
-        [Fact]
-        public void A160PlayerSeesTheTruckCardAndTheTwoCardsOf170()
-        {
-            // 1.8.0: the fire card (minor) comes after the main cards, so the three slots go to the main ones.
-            Assert.Equal(new[] { TextKeys.WhatsNewV190FoldTitle, TextKeys.WhatsNewV180TrucksTitle, TextKeys.WhatsNewV170BusinessTitle }, WhatsNew.CardsFor("1.6.0").Select(c => c.TitleKey));
+            Assert.Equal(new[] { TextKeys.WhatsNewV200LookTitle, TextKeys.WhatsNewV200IconsTitle, TextKeys.PanelDoFirst }, WhatsNew.CardsFor(lastSeen).Select(c => c.TitleKey));
         }
 
         [Fact]
@@ -87,57 +53,12 @@ namespace CityAdvisor.Tests
             Assert.Equal(new[] { "t.c", "t.small" }, WhatsNew.CardsFor(table, "1.2.1", "1.3.1").Select(c => c.TitleKey));
         }
 
-        [Fact]
-        public void A180PlayerSeesTheThreeCardsOf190()
-        {
-            // The 1.8.1 keys card is minor and drops out for a player from 1.8.0: the three 1.9.0 cards take the slots.
-            Assert.Equal(new[] { TextKeys.WhatsNewV190FoldTitle, TextKeys.WhatsNewV190ToolbarTitle, TextKeys.WhatsNewV190F1Title }, WhatsNew.CardsFor("1.8.0").Select(c => c.TitleKey));
-        }
-
         [Theory]
-        [InlineData("1.9.0")]
-        [InlineData("2.0")]
+        [InlineData("2.0.0")]
+        [InlineData("2.1")]
         public void APlayerWhoSawThisVersionSeesNothing(string lastSeen)
         {
             Assert.Empty(WhatsNew.CardsFor(lastSeen));
-        }
-
-        [Fact]
-        public void A132PlayerSeesTheTruckCardAndTheTwoCardsOf170()
-        {
-            Assert.Equal(new[] { TextKeys.WhatsNewV190FoldTitle, TextKeys.WhatsNewV180TrucksTitle, TextKeys.WhatsNewV170BusinessTitle }, WhatsNew.CardsFor("1.3.2").Select(c => c.TitleKey));
-        }
-
-        [Fact]
-        public void A141PlayerSeesTheTruckCardAndTheTwoCardsOf170()
-        {
-            Assert.Equal(new[] { TextKeys.WhatsNewV190FoldTitle, TextKeys.WhatsNewV180TrucksTitle, TextKeys.WhatsNewV170BusinessTitle }, WhatsNew.CardsFor("1.4.1").Select(c => c.TitleKey));
-        }
-
-        [Fact]
-        public void A142PlayerSeesTheTruckCardAndTheTwoCardsOf170()
-        {
-            Assert.Equal(new[] { TextKeys.WhatsNewV190FoldTitle, TextKeys.WhatsNewV180TrucksTitle, TextKeys.WhatsNewV170BusinessTitle }, WhatsNew.CardsFor("1.4.2").Select(c => c.TitleKey));
-        }
-
-        [Fact]
-        public void A150PlayerSeesTheTruckCardAndTheTwoCardsOf170()
-        {
-            Assert.Equal(new[] { TextKeys.WhatsNewV190FoldTitle, TextKeys.WhatsNewV180TrucksTitle, TextKeys.WhatsNewV170BusinessTitle }, WhatsNew.CardsFor("1.5.0").Select(c => c.TitleKey));
-        }
-
-        [Fact]
-        public void A140PlayerSeesTheTruckCardAndTheTwoCardsOf170()
-        {
-            Assert.Equal(new[] { TextKeys.WhatsNewV190FoldTitle, TextKeys.WhatsNewV180TrucksTitle, TextKeys.WhatsNewV170BusinessTitle }, WhatsNew.CardsFor("1.4.0").Select(c => c.TitleKey));
-        }
-
-        [Fact]
-        public void TheCardsOfThisVersionHaveNoButton()
-        {
-            IReadOnlyList<WhatsNewCard> cards = WhatsNew.CardsFor("1.2.0");
-            Assert.All(cards, c => Assert.Equal(WhatsNewAction.None, c.Action));
-            Assert.All(cards, c => Assert.Null(c.ButtonKey));
         }
 
         [Fact]
@@ -280,14 +201,15 @@ namespace CityAdvisor.Tests
         public void TheTourTalksAboutFirstTheCityTabTheMarkersAndTheGear()
         {
             Dictionary<string, string> english = LocFiles.Load("English.json");
-            Assert.Contains(english[TextKeys.CardFirst], english[TextKeys.WelcomeStep3Body]);
+            Assert.Equal(english[TextKeys.PanelDoFirst], english[TextKeys.WelcomeStep3Title]);
+            Assert.Contains("on top", english[TextKeys.WelcomeStep3Body]);
             Assert.Contains("City", english[TextKeys.WelcomeStep4Title]);
             Assert.Contains("alerts", english[TextKeys.WelcomeStep4Body]);
             Assert.Contains("{0}", english[TextKeys.WelcomeStep5Body]);
             Assert.Contains("gear", english[TextKeys.WelcomeStep5Body]);
         }
 
-        // ---------- Release rule (skill city-advisor-release-tutorials): tour <= 30 s, What's new <= 15 s for any gap ----------
+        // ---------- Release rule (skill mod-release-tutorials): tour <= 30 s, What's new <= 15 s for any gap ----------
 
         /// <summary>4 words a second, plus 1 s for each click (one per step or card).</summary>
         private static double Seconds(IEnumerable<string> texts, int clicks)
@@ -319,6 +241,8 @@ namespace CityAdvisor.Tests
         [InlineData("1.4.0")]
         [InlineData("1.3.1")]
         [InlineData("1.3.0")]
+        [InlineData("1.9.0")]
+        [InlineData("1.8.1")]
         [InlineData("1.8.0")]
         [InlineData("1.7.2")]
         [InlineData("1.7.1")]
@@ -349,7 +273,7 @@ namespace CityAdvisor.Tests
             {
                 Dictionary<string, string> t = LocFiles.Load(file);
                 // 1.8.1: the cards of each older version, as the window shows them.
-                foreach (string lastSeen in new[] { "1.0.0", "1.6.0", "1.7.0", "1.7.1", "1.7.2", "1.8.0" })
+                foreach (string lastSeen in new[] { "1.0.0", "1.6.0", "1.7.0", "1.7.1", "1.7.2", "1.8.0", "1.9.0" })
                 {
                     IReadOnlyList<WhatsNewCard> cards = WhatsNew.CardsFor(lastSeen);
                     var news = new List<string> { t[TextKeys.WhatsNewTitle] };

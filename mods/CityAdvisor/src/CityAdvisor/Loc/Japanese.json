@@ -17,14 +17,6 @@
       "text": "{0} マーカー · {1} パネル · 建物をクリックして選択"
     },
     {
-      "key": "cityadvisor.panel.showingAll",
-      "text": "表示: すべてのサービス"
-    },
-    {
-      "key": "cityadvisor.panel.showing",
-      "text": "表示: {0}"
-    },
-    {
       "key": "cityadvisor.panel.clearFilter",
       "text": "絞り込み解除"
     },
@@ -769,10 +761,6 @@
       "text": "リングの強さ"
     },
     {
-      "key": "cityadvisor.panel.showingSub",
-      "text": "表示: {0} · {1}"
-    },
-    {
       "key": "cityadvisor.marker.tooltip",
       "text": "{0} · {1}% · {2}。{3}"
     },
@@ -1007,10 +995,6 @@
     {
       "key": "cityadvisor.value.busesInUse",
       "text": "{0} / {1} 運行中"
-    },
-    {
-      "key": "cityadvisor.card.buses",
-      "text": "バス {0}/{1} 台"
     },
     {
       "key": "cityadvisor.panel.buses",
@@ -1969,10 +1953,6 @@
       "text": "他 {0} 台"
     },
     {
-      "key": "cityadvisor.panel.icons",
-      "text": "アイコン ({0})"
-    },
-    {
       "key": "cityadvisor.panel.iconsTooltip",
       "text": "マップのアイコンを表示または非表示 ({0})"
     },
@@ -2457,24 +2437,12 @@
       "text": "クリック: この路線と停留所を表示し、カメラを移動します。もう一度クリックするとすべての路線を表示します。"
     },
     {
-      "key": "cityadvisor.city.head.population",
-      "text": "住民 {0} 人"
-    },
-    {
       "key": "cityadvisor.city.head.stars",
       "text": "5 つ星のうち {0}"
     },
     {
-      "key": "cityadvisor.city.head.cash",
-      "text": "現金 {0}"
-    },
-    {
       "key": "cityadvisor.city.head.flow",
       "text": "収支 {0}/月"
-    },
-    {
-      "key": "cityadvisor.city.head.debt",
-      "text": "債務 GDP の {0}%"
     },
     {
       "key": "cityadvisor.city.verdict.surplus",
@@ -3754,11 +3722,11 @@
     },
     {
       "key": "cityadvisor.welcome.s3.title",
-      "text": "「最初」から始める"
+      "text": "まずこれを行う"
     },
     {
       "key": "cityadvisor.welcome.s3.body",
-      "text": "「問題」では「最初」のカードが費用あたり最も多く解決します。"
+      "text": "一番上の問題は費用あたりの効果が最大です。クリックで詳細を表示。"
     },
     {
       "key": "cityadvisor.busadvice.coverage.causeTotal",
@@ -5451,6 +5419,70 @@
     {
       "key": "cityadvisor.whatsnew.v190.f1.body",
       "text": "メニューを開いている時も、Uキーで City Advisor を隠せます。"
+    },
+    {
+      "key": "cityadvisor.panel.doFirst",
+      "text": "まずこれを行う"
+    },
+    {
+      "key": "cityadvisor.panel.servicesCost",
+      "text": "サービス: 月 {0}"
+    },
+    {
+      "key": "cityadvisor.panel.backToProblems",
+      "text": "問題 ({0})"
+    },
+    {
+      "key": "cityadvisor.city.goal.showWhy",
+      "text": "原因を表示"
+    },
+    {
+      "key": "cityadvisor.city.goal.hideWhy",
+      "text": "原因を隠す"
+    },
+    {
+      "key": "cityadvisor.city.head.residentsLabel",
+      "text": "住民"
+    },
+    {
+      "key": "cityadvisor.city.head.cashLabel",
+      "text": "現金"
+    },
+    {
+      "key": "cityadvisor.city.head.debtLabel",
+      "text": "債務の対 GDP 比"
+    },
+    {
+      "key": "cityadvisor.config.sectionLook",
+      "text": "外観"
+    },
+    {
+      "key": "cityadvisor.config.sectionMap",
+      "text": "マップ"
+    },
+    {
+      "key": "cityadvisor.config.fleetsVisible",
+      "text": "{1} 件中 {0} 件を表示"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v200.look.title",
+      "text": "新しいデザイン"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v200.look.body",
+      "text": "銅とガラスの見た目。ダークとライト。ここで試せます。"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v200.icons.title",
+      "text": "新しい建物アイコン"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v200.icons.body",
+      "text": "マップの円弧は建物の使用率です。"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v200.first.body",
+      "text": "最も重要な問題が一番上です。クリックで詳細を表示。"
     }
   ]
 }

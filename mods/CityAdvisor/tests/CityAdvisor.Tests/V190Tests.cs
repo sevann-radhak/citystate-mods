@@ -36,8 +36,7 @@ namespace CityAdvisor.Tests
         [Fact]
         public void TheNewCardsShowForAPlayerOf180()
         {
-            Assert.Equal("1.9.0", WhatsNew.CurrentVersion);
-            Assert.Equal(3, WhatsNew.CardsFor("1.8.0").Count(c => c.Version == "1.9.0"));
+            Assert.Equal(3, WhatsNew.CardsFor(WhatsNew.Table, "1.8.0", "1.9.0").Count(c => c.Version == "1.9.0"));
         }
 
         [Theory]

@@ -17,14 +17,6 @@
       "text": "{0} маркеры · {1} панель · Нажмите на здание, чтобы выбрать его"
     },
     {
-      "key": "cityadvisor.panel.showingAll",
-      "text": "Показано: все службы"
-    },
-    {
-      "key": "cityadvisor.panel.showing",
-      "text": "Показано: {0}"
-    },
-    {
       "key": "cityadvisor.panel.clearFilter",
       "text": "Снять фильтр"
     },
@@ -769,10 +761,6 @@
       "text": "Сила колец"
     },
     {
-      "key": "cityadvisor.panel.showingSub",
-      "text": "Показано: {0} · {1}"
-    },
-    {
       "key": "cityadvisor.marker.tooltip",
       "text": "{0} · {1}% · {2}. {3}"
     },
@@ -1007,10 +995,6 @@
     {
       "key": "cityadvisor.value.busesInUse",
       "text": "{0} / {1} в работе"
-    },
-    {
-      "key": "cityadvisor.card.buses",
-      "text": "Автобусы: {0} из {1}"
     },
     {
       "key": "cityadvisor.panel.buses",
@@ -1969,10 +1953,6 @@
       "text": "и ещё {0}"
     },
     {
-      "key": "cityadvisor.panel.icons",
-      "text": "Значки ({0})"
-    },
-    {
       "key": "cityadvisor.panel.iconsTooltip",
       "text": "Показать или скрыть значки на карте ({0})"
     },
@@ -2457,24 +2437,12 @@
       "text": "Щелчок: показать эту линию и её остановки и переместить камеру к ней. Ещё щелчок: показать все линии."
     },
     {
-      "key": "cityadvisor.city.head.population",
-      "text": "{0} жителей"
-    },
-    {
       "key": "cityadvisor.city.head.stars",
       "text": "{0} из 5"
     },
     {
-      "key": "cityadvisor.city.head.cash",
-      "text": "Касса {0}"
-    },
-    {
       "key": "cityadvisor.city.head.flow",
       "text": "Баланс {0}/мес."
-    },
-    {
-      "key": "cityadvisor.city.head.debt",
-      "text": "Долг {0}% ВВП"
     },
     {
       "key": "cityadvisor.city.verdict.surplus",
@@ -3754,11 +3722,11 @@
     },
     {
       "key": "cityadvisor.welcome.s3.title",
-      "text": "Начните с «Сначала»"
+      "text": "Сделайте это сначала"
     },
     {
       "key": "cityadvisor.welcome.s3.body",
-      "text": "В «Проблемах» карточка «Сначала» решает больше всего за ваши деньги."
+      "text": "Верхняя проблема решает больше всего за ваши деньги. Нажмите на неё."
     },
     {
       "key": "cityadvisor.busadvice.coverage.causeTotal",
@@ -5451,6 +5419,70 @@
     {
       "key": "cityadvisor.whatsnew.v190.f1.body",
       "text": "При открытом меню U скрывает и City Advisor."
+    },
+    {
+      "key": "cityadvisor.panel.doFirst",
+      "text": "Сделайте это сначала"
+    },
+    {
+      "key": "cityadvisor.panel.servicesCost",
+      "text": "Службы: {0} в месяц"
+    },
+    {
+      "key": "cityadvisor.panel.backToProblems",
+      "text": "Проблемы ({0})"
+    },
+    {
+      "key": "cityadvisor.city.goal.showWhy",
+      "text": "Показать причины"
+    },
+    {
+      "key": "cityadvisor.city.goal.hideWhy",
+      "text": "Скрыть причины"
+    },
+    {
+      "key": "cityadvisor.city.head.residentsLabel",
+      "text": "жители"
+    },
+    {
+      "key": "cityadvisor.city.head.cashLabel",
+      "text": "в кассе"
+    },
+    {
+      "key": "cityadvisor.city.head.debtLabel",
+      "text": "долг к ВВП"
+    },
+    {
+      "key": "cityadvisor.config.sectionLook",
+      "text": "Вид"
+    },
+    {
+      "key": "cityadvisor.config.sectionMap",
+      "text": "Карта"
+    },
+    {
+      "key": "cityadvisor.config.fleetsVisible",
+      "text": "Показано: {0} из {1}"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v200.look.title",
+      "text": "Новый вид"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v200.look.body",
+      "text": "Медь и стекло, тёмная или светлая тема. Попробуйте здесь."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v200.icons.title",
+      "text": "Новые значки зданий"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v200.icons.body",
+      "text": "На карте дуга показывает загрузку здания."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v200.first.body",
+      "text": "Главная проблема вверху. Нажмите, чтобы узнать больше."
     }
   ]
 }
