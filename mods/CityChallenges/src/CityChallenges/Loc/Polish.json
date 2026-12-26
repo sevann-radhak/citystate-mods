@@ -398,11 +398,11 @@
     },
     {
       "key": "cc_guide.1",
-      "text": "Witaj w City Challenges. Kliknij przycisk medalu na pasku modów. Są sześć rozdziałów i dwadzieścia cztery wyzwania, z medalami brązowymi, srebrnymi i złotymi."
+      "text": "Witaj w City Challenges. Kliknij przycisk medalu na pasku modów. Dwadzieścia cztery wyzwania dają medale brązowe, srebrne i złote."
     },
     {
       "key": "cc_guide.2",
-      "text": "Wyzwania wyścigowe wymagają osiągnięcia celu, im szybciej, tym lepiej. Wyzwania poziomów wymagają osiągnięcia trudniejszego poziomu."
+      "text": "Medale podnoszą twój poziom burmistrza. Jest osiem poziomów, każdy z tytułem. Od poziomu 2 w twoim mieście co roku są fajerwerki."
     },
     {
       "key": "cc_guide.3",
@@ -415,6 +415,102 @@
     {
       "key": "cc_guide.close",
       "text": "Zamknij"
+    },
+    {
+      "key": "cc_level.newcomer.title",
+      "text": "Nowicjusz"
+    },
+    {
+      "key": "cc_level.councillor.title",
+      "text": "Radny"
+    },
+    {
+      "key": "cc_level.mayor.title",
+      "text": "Burmistrz"
+    },
+    {
+      "key": "cc_level.builder.title",
+      "text": "Budowniczy miast"
+    },
+    {
+      "key": "cc_level.grandmayor.title",
+      "text": "Wielki burmistrz"
+    },
+    {
+      "key": "cc_level.senator.title",
+      "text": "Senator"
+    },
+    {
+      "key": "cc_level.visionary.title",
+      "text": "Wizjoner"
+    },
+    {
+      "key": "cc_level.legend.title",
+      "text": "Legenda"
+    },
+    {
+      "key": "cc_level.none",
+      "text": "Brak poziomu burmistrza"
+    },
+    {
+      "key": "cc_level.line",
+      "text": "Poziom {0} z {1}: {2}"
+    },
+    {
+      "key": "cc_level.lineWithHelp",
+      "text": "Poziom {0} z {1}: {2} (z pomocą)"
+    },
+    {
+      "key": "cc_level.points",
+      "text": "Punkty: {0} z {1}"
+    },
+    {
+      "key": "cc_level.pointsTop",
+      "text": "Punkty: {0}"
+    },
+    {
+      "key": "cc_level.start",
+      "text": "Zdobądź medal, aby zacząć. Brąz daje 1 punkt, srebro 2, złoto 3."
+    },
+    {
+      "key": "cc_level.nextTitle",
+      "text": "Następny: {0}. Nowy tytuł."
+    },
+    {
+      "key": "cc_level.nextFirstFireworks",
+      "text": "Następny: {0}. Nowy tytuł i coroczny pokaz fajerwerków."
+    },
+    {
+      "key": "cc_level.nextFireworks",
+      "text": "Następny: {0}. Nowy tytuł i większy coroczny pokaz fajerwerków."
+    },
+    {
+      "key": "cc_level.top",
+      "text": "To już najwyższy poziom. Nowe poziomy pojawią się w kolejnych aktualizacjach."
+    },
+    {
+      "key": "cc_notice.levelUp",
+      "text": "Nowy poziom burmistrza {0}: {1}"
+    },
+    {
+      "key": "cc_notice.historyLevel",
+      "text": "Medale z historii twojego miasta: {0}. Poziom burmistrza {1}: {2}"
+    },
+    {
+      "key": "cc_notice.yearly",
+      "text": "Rok {0}: twoje miasto świętuje pokazem fajerwerków"
+    },
+    {
+      "key": "cc_option.yearly",
+      "text": "Coroczne fajerwerki"
+    },
+    {
+      "key": "cc_whatsnew.title",
+      "text": "Co nowego w City Challenges"
+    },
+    {
+      "key": "cc_whatsnew.1",
+      "text": "Medale dają ci teraz poziom burmistrza, od 1 do 8, każdy z tytułem. Okno medali pokazuje twój poziom i następny. Od poziomu 2 w twoim mieście co roku są fajerwerki."
     }
   ]
 }

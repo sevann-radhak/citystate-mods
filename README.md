@@ -9,7 +9,7 @@ Mods for **Citystate Metropolis** (Early Access). One folder per mod, under `mod
 | [City Advisor](mods/CityAdvisor/README.md) | 2.0.0 | [On Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3856881019) | Finds public service buildings, explains problems, shows why homes and businesses do not grow, follows service vehicles, and advises where to build. Read-only. |
 | [Save Guard](mods/SaveGuard/README.md) | 1.0.1 | [On Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3861356199) | Automatic backups of every city, kept for days, restored in two clicks. |
 | [Fire Department](mods/FireDepartment/README.md) | 1.4.0 | [On Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3861396708) | Fires that grow and spread, fire stations, fire trucks in the traffic, fire drills and a map that shows the danger before a fire. |
-| [City Challenges](mods/CityChallenges/README.md) | 1.0.0 | [On Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3863325003) | Medals for your city: 24 challenges with bronze, silver and gold, for every city size. |
+| [City Challenges](mods/CityChallenges/README.md) | 1.1.0 | [On Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3863325003) | Medals for your city: 24 challenges with bronze, silver and gold, for every city size. |
 
 ## Layout
 

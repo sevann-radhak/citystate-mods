@@ -398,11 +398,11 @@
     },
     {
       "key": "cc_guide.1",
-      "text": "City Challenges에 오신 것을 환영합니다. 모드 막대의 메달 버튼을 클릭하세요. 6개의 챕터와 24개의 도전 과제가 있으며, 동메달, 은메달, 금메달이 있습니다."
+      "text": "City Challenges에 오신 것을 환영합니다. 모드 막대의 메달 버튼을 클릭하세요. 24개의 도전 과제에서 동메달, 은메달, 금메달을 얻을 수 있습니다."
     },
     {
       "key": "cc_guide.2",
-      "text": "경쟁 도전은 목표에 도달하라고 요구하며, 빠를수록 좋습니다. 레벨 도전은 더 어려운 단계에 도달하라고 요구합니다."
+      "text": "메달을 얻으면 시장 레벨이 올라갑니다. 레벨은 8개이며 각각 칭호가 있습니다. 레벨 2부터는 도시에서 매년 불꽃놀이가 열립니다."
     },
     {
       "key": "cc_guide.3",
@@ -415,6 +415,102 @@
     {
       "key": "cc_guide.close",
       "text": "닫기"
+    },
+    {
+      "key": "cc_level.newcomer.title",
+      "text": "신참"
+    },
+    {
+      "key": "cc_level.councillor.title",
+      "text": "시의원"
+    },
+    {
+      "key": "cc_level.mayor.title",
+      "text": "시장"
+    },
+    {
+      "key": "cc_level.builder.title",
+      "text": "도시 건설자"
+    },
+    {
+      "key": "cc_level.grandmayor.title",
+      "text": "대시장"
+    },
+    {
+      "key": "cc_level.senator.title",
+      "text": "상원의원"
+    },
+    {
+      "key": "cc_level.visionary.title",
+      "text": "선구자"
+    },
+    {
+      "key": "cc_level.legend.title",
+      "text": "전설"
+    },
+    {
+      "key": "cc_level.none",
+      "text": "아직 시장 레벨이 없습니다"
+    },
+    {
+      "key": "cc_level.line",
+      "text": "레벨 {0}/{1}: {2}"
+    },
+    {
+      "key": "cc_level.lineWithHelp",
+      "text": "레벨 {0}/{1}: {2} (도움 있음)"
+    },
+    {
+      "key": "cc_level.points",
+      "text": "{0}/{1}점"
+    },
+    {
+      "key": "cc_level.pointsTop",
+      "text": "{0}점"
+    },
+    {
+      "key": "cc_level.start",
+      "text": "메달을 획득하면 시작됩니다. 동메달은 1점, 은메달은 2점, 금메달은 3점입니다."
+    },
+    {
+      "key": "cc_level.nextTitle",
+      "text": "다음: {0}. 새 칭호."
+    },
+    {
+      "key": "cc_level.nextFirstFireworks",
+      "text": "다음: {0}. 새 칭호와 매년 열리는 불꽃놀이."
+    },
+    {
+      "key": "cc_level.nextFireworks",
+      "text": "다음: {0}. 새 칭호와 더 큰 연례 불꽃놀이."
+    },
+    {
+      "key": "cc_level.top",
+      "text": "최고 레벨에 도달했습니다. 새 레벨은 이후 업데이트에서 추가됩니다."
+    },
+    {
+      "key": "cc_notice.levelUp",
+      "text": "새 시장 레벨 {0}: {1}"
+    },
+    {
+      "key": "cc_notice.historyLevel",
+      "text": "도시 기록에서 얻은 메달 {0}개. 시장 레벨 {1}: {2}"
+    },
+    {
+      "key": "cc_notice.yearly",
+      "text": "{0}년차: 도시가 불꽃놀이로 축하합니다"
+    },
+    {
+      "key": "cc_option.yearly",
+      "text": "연례 불꽃놀이"
+    },
+    {
+      "key": "cc_whatsnew.title",
+      "text": "City Challenges 새로운 소식"
+    },
+    {
+      "key": "cc_whatsnew.1",
+      "text": "이제 메달을 얻으면 1부터 8까지의 시장 레벨을 받으며, 각 레벨에는 칭호가 있습니다. 메달 창에 현재 레벨과 다음 레벨이 표시됩니다. 레벨 2부터는 도시에서 매년 불꽃놀이가 열립니다."
     }
   ]
 }

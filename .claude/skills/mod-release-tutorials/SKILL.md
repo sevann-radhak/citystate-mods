@@ -33,7 +33,7 @@ Paths start at `mods/<Mod>/src/<Mod>/`. Texts are in the 14 `Loc/*.json` of each
 | City Advisor | `src/Core/Analysis/WelcomeTour.cs`, `src/UI/WelcomePanel.cs`, texts `cityadvisor.welcome.*` | `src/Core/Analysis/WhatsNew.cs` (`Table`, `CurrentVersion`, `ChipIds`, `BaselineVersion`), `NewsSession.cs`, texts `cityadvisor.whatsNew.*` | `welcomeDone`, `lastSeenVersion` |
 | Fire Department | `src/Core/GuideRules.cs`, `src/UI/GuideWindow.cs`, texts `fd_guide_*` | same files (`CurrentVersion`, `NewsVersion`, `NewsText`), texts `fd_new_*` | `guideSeen`, `seenVersion` |
 | Save Guard | `src/Core/GuideRules.cs`, `src/UI/GuideWindow.cs`, texts `sg_guide_*` | none yet: add it in the next release | `guideSeen`, `seenVersion` |
-| City Challenges | `src/Logic/GuideCards.cs`, `src/UI/WelcomeGuide.cs`, texts `cc_guide.*` | none yet: add it in the next release | `guideSeen`, `seenVersion` |
+| City Challenges | `src/Logic/GuideCards.cs`, `src/UI/WelcomeGuide.cs`, texts `cc_guide.*` | `src/Logic/WhatsNewRule.cs` (`CardVersion`), `src/UI/WhatsNew.cs`, texts `cc_whatsnew.*` | `guideSeen`, `seenVersion` |
 
 Add a row for each new mod. Work only in the mod of the release: do not change the other mods.
 

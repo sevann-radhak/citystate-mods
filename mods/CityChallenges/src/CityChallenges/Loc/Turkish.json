@@ -398,11 +398,11 @@
     },
     {
       "key": "cc_guide.1",
-      "text": "City Challenges'a hoş geldiniz. Mod çubuğundaki madalya düğmesine tıklayın. Altı bölüm ve yirmi dört meydan okuma var; bronz, gümüş ve altın madalyalar var."
+      "text": "City Challenges'a hoş geldiniz. Mod çubuğundaki madalya düğmesine tıklayın. Yirmi dört meydan okuma bronz, gümüş ve altın madalya verir."
     },
     {
       "key": "cc_guide.2",
-      "text": "Yarış meydan okumaları bir hedefe ulaşmanızı ister; ne kadar erken, o kadar iyi. Seviye meydan okumaları daha zor bir seviyeye ulaşmanızı ister."
+      "text": "Madalyalar başkanlık seviyenizi yükseltir. Her birinin bir unvanı olan sekiz seviye var. 2. seviyeden itibaren şehrinizde her yıl havai fişek gösterisi olur."
     },
     {
       "key": "cc_guide.3",
@@ -415,6 +415,102 @@
     {
       "key": "cc_guide.close",
       "text": "Kapat"
+    },
+    {
+      "key": "cc_level.newcomer.title",
+      "text": "Yeni Gelen"
+    },
+    {
+      "key": "cc_level.councillor.title",
+      "text": "Meclis Üyesi"
+    },
+    {
+      "key": "cc_level.mayor.title",
+      "text": "Belediye Başkanı"
+    },
+    {
+      "key": "cc_level.builder.title",
+      "text": "Şehir Kurucusu"
+    },
+    {
+      "key": "cc_level.grandmayor.title",
+      "text": "Büyük Başkan"
+    },
+    {
+      "key": "cc_level.senator.title",
+      "text": "Senatör"
+    },
+    {
+      "key": "cc_level.visionary.title",
+      "text": "Vizyoner"
+    },
+    {
+      "key": "cc_level.legend.title",
+      "text": "Efsane"
+    },
+    {
+      "key": "cc_level.none",
+      "text": "Henüz başkanlık seviyesi yok"
+    },
+    {
+      "key": "cc_level.line",
+      "text": "Seviye {0}/{1}: {2}"
+    },
+    {
+      "key": "cc_level.lineWithHelp",
+      "text": "Seviye {0}/{1}: {2} (yardımla)"
+    },
+    {
+      "key": "cc_level.points",
+      "text": "{0}/{1} puan"
+    },
+    {
+      "key": "cc_level.pointsTop",
+      "text": "{0} puan"
+    },
+    {
+      "key": "cc_level.start",
+      "text": "Başlamak için bir madalya kazanın. Bronz 1, gümüş 2, altın 3 puan verir."
+    },
+    {
+      "key": "cc_level.nextTitle",
+      "text": "Sıradaki: {0}. Yeni unvan."
+    },
+    {
+      "key": "cc_level.nextFirstFireworks",
+      "text": "Sıradaki: {0}. Yeni unvan ve her yıl havai fişek gösterisi."
+    },
+    {
+      "key": "cc_level.nextFireworks",
+      "text": "Sıradaki: {0}. Yeni unvan ve daha büyük yıllık havai fişek gösterisi."
+    },
+    {
+      "key": "cc_level.top",
+      "text": "En üst seviyeye ulaştınız. Yeni seviyeler sonraki güncellemelerle gelecek."
+    },
+    {
+      "key": "cc_notice.levelUp",
+      "text": "Yeni başkanlık seviyesi {0}: {1}"
+    },
+    {
+      "key": "cc_notice.historyLevel",
+      "text": "Şehrinizin geçmişinden {0} madalya. Başkanlık seviyesi {1}: {2}"
+    },
+    {
+      "key": "cc_notice.yearly",
+      "text": "{0}. yıl: şehriniz havai fişeklerle kutluyor"
+    },
+    {
+      "key": "cc_option.yearly",
+      "text": "Yıllık havai fişek gösterisi"
+    },
+    {
+      "key": "cc_whatsnew.title",
+      "text": "City Challenges yenilikleri"
+    },
+    {
+      "key": "cc_whatsnew.1",
+      "text": "Madalyalarınız artık size 1'den 8'e kadar bir başkanlık seviyesi veriyor; her birinin bir unvanı var. Madalya penceresi seviyenizi ve bir sonrakini gösterir. 2. seviyeden itibaren şehrinizde her yıl havai fişek gösterisi olur."
     }
   ]
 }

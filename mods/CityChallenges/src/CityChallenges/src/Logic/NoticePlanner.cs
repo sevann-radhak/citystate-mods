@@ -11,13 +11,16 @@ namespace CityChallenges.Logic
         MedalWithHelp,
         ChapterGold,
         History,
-        Prize
+        Prize,
+        LevelUp,
+        HistoryLevel,
+        Yearly
     }
 
     /// <summary>One text to show. The game fills the text from its keys with these values.</summary>
     public sealed class Notice
     {
-        public Notice(NoticeKind kind, string challengeId, string chapterId, MedalLevel level, int count, double amount)
+        public Notice(NoticeKind kind, string challengeId, string chapterId, MedalLevel level, int count, double amount, int number2 = 0)
         {
             Kind = kind;
             ChallengeId = challengeId;
@@ -25,6 +28,7 @@ namespace CityChallenges.Logic
             Level = level;
             Count = count;
             Amount = amount;
+            Number2 = number2;
         }
 
         public NoticeKind Kind { get; private set; }
@@ -38,11 +42,17 @@ namespace CityChallenges.Logic
         /// <summary>Set for Medal and MedalWithHelp.</summary>
         public MedalLevel Level { get; private set; }
 
-        /// <summary>Set for History: the number of medals held in the first check (distinct challenges).</summary>
+        /// <summary>
+        /// History and HistoryLevel: the number of medals held in the first check (distinct challenges).
+        /// LevelUp: the level number. Yearly: the city year.
+        /// </summary>
         public int Count { get; private set; }
 
         /// <summary>Set for Prize: the total paid in this month.</summary>
         public double Amount { get; private set; }
+
+        /// <summary>Set for HistoryLevel: the level number.</summary>
+        public int Number2 { get; private set; }
     }
 
     /// <summary>What the game does for one month: the notices in order, one fireworks size and the prize paid.</summary>
@@ -57,7 +67,7 @@ namespace CityChallenges.Logic
 
         public IReadOnlyList<Notice> Notices { get; private set; }
 
-        /// <summary>0 for no fireworks, otherwise 2 or 5. At most one fireworks call per month.</summary>
+        /// <summary>0 for no fireworks, otherwise 1 to 5. At most one fireworks call per month.</summary>
         public int FireworksStars { get; private set; }
 
         /// <summary>The cash to pay now. 0 when the prize is off, or no live medal without help was won.</summary>

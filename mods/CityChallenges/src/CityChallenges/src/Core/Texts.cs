@@ -70,6 +70,23 @@ namespace CityChallenges.Core
         public const string GuideNext = "guide.next";
         public const string GuideClose = "guide.close";
 
+        public const string LevelNone = "level.none";
+        public const string LevelLine = "level.line";
+        public const string LevelLineWithHelp = "level.lineWithHelp";
+        public const string LevelPoints = "level.points";
+        public const string LevelPointsTop = "level.pointsTop";
+        public const string LevelStart = "level.start";
+        public const string LevelNextTitle = "level.nextTitle";
+        public const string LevelNextFirstFireworks = "level.nextFirstFireworks";
+        public const string LevelNextFireworks = "level.nextFireworks";
+        public const string LevelTop = "level.top";
+        public const string NoticeLevelUp = "notice.levelUp";
+        public const string NoticeHistoryLevel = "notice.historyLevel";
+        public const string NoticeYearly = "notice.yearly";
+        public const string OptionYearly = "option.yearly";
+        public const string WhatsNewTitle = "whatsnew.title";
+        public const string WhatsNew1 = "whatsnew.1";
+
         /// <summary>Every fixed key. A test checks that the English file has each one.</summary>
         public static readonly string[] Fixed =
         {
@@ -79,12 +96,16 @@ namespace CityChallenges.Core
             NoticeMedalWithHelp, NoticeChapterGold, NoticeHistory, NoticePrize, ChapterClosed, OptionPanel,
             OptionNotices, OptionPrize,
             WindowNow, WindowWaiting, WindowUnreadable, NoticeFileNotOpened, TierAnyYear, TierBefore, TierMonths, LaterSafe, LaterRails,
-            LaterGateway, LaterVisitors, KeyWindow, OptionGuide, Guide1, Guide2, Guide3, GuideNext, GuideClose
+            LaterGateway, LaterVisitors, KeyWindow, OptionGuide, Guide1, Guide2, Guide3, GuideNext, GuideClose,
+            LevelNone, LevelLine, LevelLineWithHelp, LevelPoints, LevelPointsTop, LevelStart, LevelNextTitle,
+            LevelNextFirstFireworks, LevelNextFireworks, LevelTop, NoticeLevelUp, NoticeHistoryLevel, NoticeYearly,
+            OptionYearly, WhatsNewTitle, WhatsNew1
         };
 
         public static string ChallengeName(string id) { return "challenge." + id + ".name"; }
         public static string ChallengeDescription(string id) { return "challenge." + id + ".description"; }
         public static string ChapterName(string id) { return "chapter." + id + ".name"; }
+        public static string LevelTitle(string id) { return "level." + id + ".title"; }
     }
 
     /// <summary>

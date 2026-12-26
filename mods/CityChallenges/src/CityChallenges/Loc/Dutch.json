@@ -398,11 +398,11 @@
     },
     {
       "key": "cc_guide.1",
-      "text": "Welkom bij City Challenges. Klik op de medailleknop in de modbalk. Er zijn zes hoofdstukken en vierentwintig uitdagingen, met brons-, zilver- en goudmedailles."
+      "text": "Welkom bij City Challenges. Klik op de medailleknop in de modbalk. Vierentwintig uitdagingen geven brons-, zilver- en goudmedailles."
     },
     {
       "key": "cc_guide.2",
-      "text": "Race-uitdagingen vragen je een doel te bereiken, en hoe eerder, hoe beter. Niveau-uitdagingen vragen je een moeilijker niveau te bereiken."
+      "text": "Medailles verhogen je burgemeestersniveau. Er zijn acht niveaus, elk met een titel. Vanaf niveau 2 heeft je stad elk jaar vuurwerk."
     },
     {
       "key": "cc_guide.3",
@@ -415,6 +415,102 @@
     {
       "key": "cc_guide.close",
       "text": "Sluiten"
+    },
+    {
+      "key": "cc_level.newcomer.title",
+      "text": "Nieuwkomer"
+    },
+    {
+      "key": "cc_level.councillor.title",
+      "text": "Raadslid"
+    },
+    {
+      "key": "cc_level.mayor.title",
+      "text": "Burgemeester"
+    },
+    {
+      "key": "cc_level.builder.title",
+      "text": "Stadsbouwer"
+    },
+    {
+      "key": "cc_level.grandmayor.title",
+      "text": "Grote burgemeester"
+    },
+    {
+      "key": "cc_level.senator.title",
+      "text": "Senator"
+    },
+    {
+      "key": "cc_level.visionary.title",
+      "text": "Visionair"
+    },
+    {
+      "key": "cc_level.legend.title",
+      "text": "Legende"
+    },
+    {
+      "key": "cc_level.none",
+      "text": "Nog geen burgemeestersniveau"
+    },
+    {
+      "key": "cc_level.line",
+      "text": "Niveau {0} van {1}: {2}"
+    },
+    {
+      "key": "cc_level.lineWithHelp",
+      "text": "Niveau {0} van {1}: {2} (met hulp)"
+    },
+    {
+      "key": "cc_level.points",
+      "text": "{0} van {1} punten"
+    },
+    {
+      "key": "cc_level.pointsTop",
+      "text": "{0} punten"
+    },
+    {
+      "key": "cc_level.start",
+      "text": "Win een medaille om te beginnen. Brons geeft 1 punt, zilver 2, goud 3."
+    },
+    {
+      "key": "cc_level.nextTitle",
+      "text": "Hierna: {0}. Nieuwe titel."
+    },
+    {
+      "key": "cc_level.nextFirstFireworks",
+      "text": "Hierna: {0}. Nieuwe titel en elk jaar vuurwerk."
+    },
+    {
+      "key": "cc_level.nextFireworks",
+      "text": "Hierna: {0}. Nieuwe titel en groter jaarlijks vuurwerk."
+    },
+    {
+      "key": "cc_level.top",
+      "text": "Je hebt het hoogste niveau bereikt. Nieuwe niveaus komen in latere updates."
+    },
+    {
+      "key": "cc_notice.levelUp",
+      "text": "Nieuw burgemeestersniveau {0}: {1}"
+    },
+    {
+      "key": "cc_notice.historyLevel",
+      "text": "{0} medailles uit de geschiedenis van je stad. Burgemeestersniveau {1}: {2}"
+    },
+    {
+      "key": "cc_notice.yearly",
+      "text": "Jaar {0}: je stad viert feest met vuurwerk"
+    },
+    {
+      "key": "cc_option.yearly",
+      "text": "Jaarlijks vuurwerk"
+    },
+    {
+      "key": "cc_whatsnew.title",
+      "text": "Wat is er nieuw in City Challenges"
+    },
+    {
+      "key": "cc_whatsnew.1",
+      "text": "Je medailles geven je nu een burgemeestersniveau, van 1 tot 8, elk met een titel. Het medaillevenster toont je niveau en het volgende. Vanaf niveau 2 heeft je stad elk jaar vuurwerk."
     }
   ]
 }

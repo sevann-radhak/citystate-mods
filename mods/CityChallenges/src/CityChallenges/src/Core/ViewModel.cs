@@ -78,6 +78,18 @@ namespace CityChallenges.Core
         public List<ChallengeRow> Challenges { get; set; }
     }
 
+    /// <summary>The mayor level part of the window.</summary>
+    public sealed class LevelView
+    {
+        public string Title { get; set; }
+        public string Progress { get; set; }
+
+        /// <summary>0 to 1: how far the city is from the level now to the next one.</summary>
+        public float Fraction { get; set; }
+
+        public string NextLine { get; set; }
+    }
+
     /// <summary>
     /// Builds what the window and the follow panel show, from the engine queries.
     /// No Unity types: the game side only draws the rows.
@@ -124,6 +136,44 @@ namespace CityChallenges.Core
                 Chapters = chapters,
                 Challenges = rows
             };
+        }
+
+        public static LevelView BuildLevel(LevelTable table, LevelStatus status, TextTable texts)
+        {
+            if (table == null) throw new ArgumentNullException("table");
+            if (status == null) throw new ArgumentNullException("status");
+            if (texts == null) throw new ArgumentNullException("texts");
+
+            LevelDefinition now = status.Level > 0 ? table.Get(status.Level) : null;
+            LevelDefinition next = status.Next;
+
+            var view = new LevelView();
+            view.Title = now == null
+                ? texts.Get(TextKeys.LevelNone)
+                : texts.Get(status.WithHelp ? TextKeys.LevelLineWithHelp : TextKeys.LevelLine,
+                    now.Number, table.Top.Number, texts.Get(TextKeys.LevelTitle(now.Id)));
+
+            if (next == null)
+            {
+                view.Progress = texts.Get(TextKeys.LevelPointsTop, status.Points);
+                view.Fraction = 1f;
+                view.NextLine = texts.Get(TextKeys.LevelTop);
+                return view;
+            }
+
+            int from = now == null ? 0 : now.Points;
+            view.Progress = texts.Get(TextKeys.LevelPoints, status.Points, status.PointsForNext);
+            view.Fraction = Math.Max(0f, Math.Min(1f, (status.Points - from) / (float)(next.Points - from)));
+            view.NextLine = now == null
+                ? texts.Get(TextKeys.LevelStart)
+                : texts.Get(NextLineKey(now, next), texts.Get(TextKeys.LevelTitle(next.Id)));
+            return view;
+        }
+
+        private static string NextLineKey(LevelDefinition now, LevelDefinition next)
+        {
+            if (next.YearlyStars <= now.YearlyStars) return TextKeys.LevelNextTitle;
+            return now.YearlyStars == 0 ? TextKeys.LevelNextFirstFireworks : TextKeys.LevelNextFireworks;
         }
 
         private static ChallengeRow BuildRow(ChallengeDefinition def, ChallengeEngine engine, CityState state,
