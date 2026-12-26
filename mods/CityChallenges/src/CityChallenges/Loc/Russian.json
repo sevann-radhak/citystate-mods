@@ -1,0 +1,420 @@
+{
+  "entries": [
+    {
+      "key": "cc_mod.name",
+      "text": "City Challenges"
+    },
+    {
+      "key": "cc_window.header",
+      "text": "Год {0}"
+    },
+    {
+      "key": "cc_window.medals",
+      "text": "Золото {0}   Серебро {1}   Бронза {2}"
+    },
+    {
+      "key": "cc_medal.gold",
+      "text": "Золото"
+    },
+    {
+      "key": "cc_medal.silver",
+      "text": "Серебро"
+    },
+    {
+      "key": "cc_medal.bronze",
+      "text": "Бронза"
+    },
+    {
+      "key": "cc_medal.withHelp",
+      "text": "с помощью"
+    },
+    {
+      "key": "cc_medal.wonIn",
+      "text": "получена в году {0}"
+    },
+    {
+      "key": "cc_tier.won",
+      "text": "получено"
+    },
+    {
+      "key": "cc_tier.inProgress",
+      "text": "в процессе"
+    },
+    {
+      "key": "cc_tier.yearPassed",
+      "text": "год прошёл"
+    },
+    {
+      "key": "cc_progress.months",
+      "text": "{0} из {1} месяцев"
+    },
+    {
+      "key": "cc_status.noData",
+      "text": "Пока нет данных по этому городу"
+    },
+    {
+      "key": "cc_status.gold",
+      "text": "Всё выполнено"
+    },
+    {
+      "key": "cc_status.yearPassed",
+      "text": "Уже не успеть по годам"
+    },
+    {
+      "key": "cc_status.inProgress",
+      "text": "В процессе"
+    },
+    {
+      "key": "cc_status.medalYearPassed",
+      "text": "{0}: высшие медали уже не успеть по годам."
+    },
+    {
+      "key": "cc_status.needsPopulation",
+      "text": "Нужно жителей: не менее {0}"
+    },
+    {
+      "key": "cc_follow.add",
+      "text": "Следить"
+    },
+    {
+      "key": "cc_follow.remove",
+      "text": "Перестать следить"
+    },
+    {
+      "key": "cc_panel.title",
+      "text": "Отслеживается"
+    },
+    {
+      "key": "cc_chapter.count",
+      "text": "{0}/{1}"
+    },
+    {
+      "key": "cc_chapters.later",
+      "text": "Следующие главы выйдут вместе с официальными обновлениями игры."
+    },
+    {
+      "key": "cc_notice.medal",
+      "text": "{0}: медаль ({1})"
+    },
+    {
+      "key": "cc_notice.medalWithHelp",
+      "text": "{0}: медаль ({1}), с помощью"
+    },
+    {
+      "key": "cc_notice.chapterGold",
+      "text": "{0}: всё золото!"
+    },
+    {
+      "key": "cc_notice.history",
+      "text": "{0} медалей из истории твоего города"
+    },
+    {
+      "key": "cc_notice.prize",
+      "text": "Денежная премия: {0}"
+    },
+    {
+      "key": "cc_chapter.closed",
+      "text": "Звёзды не выдаются городу с читами, поэтому эта глава закрыта."
+    },
+    {
+      "key": "cc_option.panel",
+      "text": "Показывать панель отслеживания"
+    },
+    {
+      "key": "cc_option.notices",
+      "text": "Показывать уведомления о медалях"
+    },
+    {
+      "key": "cc_option.prize",
+      "text": "Денежная премия за медали (по умолчанию выключена)"
+    },
+    {
+      "key": "cc_chapter.first-years.name",
+      "text": "Первые годы"
+    },
+    {
+      "key": "cc_chapter.race-to-stars.name",
+      "text": "Гонка за звёздами"
+    },
+    {
+      "key": "cc_chapter.good-life.name",
+      "text": "Хорошая жизнь"
+    },
+    {
+      "key": "cc_chapter.green-and-moving.name",
+      "text": "Зелёное и подвижное"
+    },
+    {
+      "key": "cc_chapter.world-stage.name",
+      "text": "Мировая арена"
+    },
+    {
+      "key": "cc_chapter.small-is-beautiful.name",
+      "text": "Маленькое прекрасно"
+    },
+    {
+      "key": "cc_challenge.settlers.name",
+      "text": "Поселенцы"
+    },
+    {
+      "key": "cc_challenge.settlers.description",
+      "text": "Достигни 1 000 жителей."
+    },
+    {
+      "key": "cc_challenge.star1.name",
+      "text": "Первая звезда"
+    },
+    {
+      "key": "cc_challenge.star1.description",
+      "text": "Получи первую звезду."
+    },
+    {
+      "key": "cc_challenge.surplus.name",
+      "text": "В плюсе"
+    },
+    {
+      "key": "cc_challenge.surplus.description",
+      "text": "Держи доходы выше расходов 12 месяцев."
+    },
+    {
+      "key": "cc_challenge.debtfree.name",
+      "text": "Без долгов"
+    },
+    {
+      "key": "cc_challenge.debtfree.description",
+      "text": "Долгов нет."
+    },
+    {
+      "key": "cc_challenge.star2.name",
+      "text": "Вторая звезда"
+    },
+    {
+      "key": "cc_challenge.star2.description",
+      "text": "Получи две звезды."
+    },
+    {
+      "key": "cc_challenge.star3.name",
+      "text": "Третья звезда"
+    },
+    {
+      "key": "cc_challenge.star3.description",
+      "text": "Получи три звезды."
+    },
+    {
+      "key": "cc_challenge.star4.name",
+      "text": "Четвёртая звезда"
+    },
+    {
+      "key": "cc_challenge.star4.description",
+      "text": "Получи четыре звезды."
+    },
+    {
+      "key": "cc_challenge.star5.name",
+      "text": "Пятая звезда"
+    },
+    {
+      "key": "cc_challenge.star5.description",
+      "text": "Получи пять звёзд."
+    },
+    {
+      "key": "cc_challenge.health.name",
+      "text": "Здоровый город"
+    },
+    {
+      "key": "cc_challenge.health.description",
+      "text": "Здоровье 75 и выше 12 месяцев."
+    },
+    {
+      "key": "cc_challenge.education.name",
+      "text": "Образованный город"
+    },
+    {
+      "key": "cc_challenge.education.description",
+      "text": "Образование 70 и выше 12 месяцев."
+    },
+    {
+      "key": "cc_challenge.jobs.name",
+      "text": "Работа для всех"
+    },
+    {
+      "key": "cc_challenge.jobs.description",
+      "text": "Безработица 5 % или меньше 12, 36 и 60 месяцев."
+    },
+    {
+      "key": "cc_challenge.qol.name",
+      "text": "Качество жизни"
+    },
+    {
+      "key": "cc_challenge.qol.description",
+      "text": "Качество жизни 75, 80 или 85 и выше."
+    },
+    {
+      "key": "cc_challenge.air.name",
+      "text": "Чистый воздух"
+    },
+    {
+      "key": "cc_challenge.air.description",
+      "text": "Чистый воздух 85, 90 или 95 и выше."
+    },
+    {
+      "key": "cc_challenge.park.name",
+      "text": "Один большой парк"
+    },
+    {
+      "key": "cc_challenge.park.description",
+      "text": "Оценка парка 60, 75 или 90 и выше."
+    },
+    {
+      "key": "cc_challenge.cars.name",
+      "text": "Оставь машину"
+    },
+    {
+      "key": "cc_challenge.cars.description",
+      "text": "Работники, которые ездят на работу на машине: 50 %, 40 % или 25 % и меньше."
+    },
+    {
+      "key": "cc_challenge.traffic.name",
+      "text": "Дороги без пробок"
+    },
+    {
+      "key": "cc_challenge.traffic.description",
+      "text": "Поток транспорта 50, 65 или 80 и выше."
+    },
+    {
+      "key": "cc_challenge.income.name",
+      "text": "Богаче стран"
+    },
+    {
+      "key": "cc_challenge.income.description",
+      "text": "Доход на жителя на 75, 40 или 10 месте в мире."
+    },
+    {
+      "key": "cc_challenge.hdi.name",
+      "text": "Лучше стран"
+    },
+    {
+      "key": "cc_challenge.hdi.description",
+      "text": "Человеческое развитие на 75, 40 или 10 месте в мире."
+    },
+    {
+      "key": "cc_challenge.middle.name",
+      "text": "Город среднего класса"
+    },
+    {
+      "key": "cc_challenge.middle.description",
+      "text": "40 % среднего и высшего класса 12 месяцев."
+    },
+    {
+      "key": "cc_challenge.treasury.name",
+      "text": "Казна города"
+    },
+    {
+      "key": "cc_challenge.treasury.description",
+      "text": "Суверенный фонд 1 000 000."
+    },
+    {
+      "key": "cc_challenge.smalllife.name",
+      "text": "Маленький город, большая жизнь"
+    },
+    {
+      "key": "cc_challenge.smalllife.description",
+      "text": "Качество жизни 75, 80 или 85 при 3 000 - 15 000 жителей."
+    },
+    {
+      "key": "cc_challenge.smallrich.name",
+      "text": "Богатый городок"
+    },
+    {
+      "key": "cc_challenge.smallrich.description",
+      "text": "Доход на жителя 12 000, 18 000 или 30 000 при 3 000 - 15 000 жителей."
+    },
+    {
+      "key": "cc_challenge.lowrise.name",
+      "text": "Город низкой застройки"
+    },
+    {
+      "key": "cc_challenge.lowrise.description",
+      "text": "10 000, 25 000 или 50 000 жителей, без зданий выше 6 этажей."
+    },
+    {
+      "key": "cc_challenge.taxes.name",
+      "text": "Низкие налоги"
+    },
+    {
+      "key": "cc_challenge.taxes.description",
+      "text": "Самый высокий налог на жильё 12 %, 10 % или 8 % при профиците."
+    },
+    {
+      "key": "cc_window.now",
+      "text": "Сейчас {0}"
+    },
+    {
+      "key": "cc_window.waiting",
+      "text": "Медали проверяются в следующем месяце."
+    },
+    {
+      "key": "cc_window.unreadable",
+      "text": "Не удалось прочитать сохранение этого мода. В этом городе медали не засчитываются."
+    },
+    {
+      "key": "cc_notice.fileNotOpened",
+      "text": "Не удалось открыть файл медалей. Медали не засчитываются, пока вы не загрузите город снова."
+    },
+    {
+      "key": "cc_tier.anyYear",
+      "text": "любой год"
+    },
+    {
+      "key": "cc_tier.before",
+      "text": "до {0} года"
+    },
+    {
+      "key": "cc_tier.months",
+      "text": "в течение {0} мес."
+    },
+    {
+      "key": "cc_later.safe",
+      "text": "Безопасный город"
+    },
+    {
+      "key": "cc_later.rails",
+      "text": "На рельсах"
+    },
+    {
+      "key": "cc_later.gateway",
+      "text": "Врата"
+    },
+    {
+      "key": "cc_later.visitors",
+      "text": "Город посетителей"
+    },
+    {
+      "key": "cc_key.window",
+      "text": "Окно City Challenges"
+    },
+    {
+      "key": "cc_option.guide",
+      "text": "Показать вводное руководство"
+    },
+    {
+      "key": "cc_guide.1",
+      "text": "Добро пожаловать в City Challenges. Нажмите кнопку медали на панели модов. Здесь шесть глав и двадцать четыре испытания, с бронзовыми, серебряными и золотыми медалями."
+    },
+    {
+      "key": "cc_guide.2",
+      "text": "Гоночные испытания требуют достичь цели, и чем раньше, тем лучше. Испытания уровней требуют достичь более сложного уровня."
+    },
+    {
+      "key": "cc_guide.3",
+      "text": "Можно отслеживать до трёх испытаний, и они остаются на экране. Испытание нельзя проиграть. Поздняя медаль просто меньше."
+    },
+    {
+      "key": "cc_guide.next",
+      "text": "Далее"
+    },
+    {
+      "key": "cc_guide.close",
+      "text": "Закрыть"
+    }
+  ]
+}

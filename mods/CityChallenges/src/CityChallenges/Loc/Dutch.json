@@ -1,0 +1,420 @@
+{
+  "entries": [
+    {
+      "key": "cc_mod.name",
+      "text": "City Challenges"
+    },
+    {
+      "key": "cc_window.header",
+      "text": "Jaar {0}"
+    },
+    {
+      "key": "cc_window.medals",
+      "text": "Goud {0}   Zilver {1}   Brons {2}"
+    },
+    {
+      "key": "cc_medal.gold",
+      "text": "Goud"
+    },
+    {
+      "key": "cc_medal.silver",
+      "text": "Zilver"
+    },
+    {
+      "key": "cc_medal.bronze",
+      "text": "Brons"
+    },
+    {
+      "key": "cc_medal.withHelp",
+      "text": "met hulp"
+    },
+    {
+      "key": "cc_medal.wonIn",
+      "text": "behaald in jaar {0}"
+    },
+    {
+      "key": "cc_tier.won",
+      "text": "behaald"
+    },
+    {
+      "key": "cc_tier.inProgress",
+      "text": "bezig"
+    },
+    {
+      "key": "cc_tier.yearPassed",
+      "text": "jaar voorbij"
+    },
+    {
+      "key": "cc_progress.months",
+      "text": "{0} van {1} maanden"
+    },
+    {
+      "key": "cc_status.noData",
+      "text": "Nog geen gegevens voor deze stad"
+    },
+    {
+      "key": "cc_status.gold",
+      "text": "Alles behaald"
+    },
+    {
+      "key": "cc_status.yearPassed",
+      "text": "Niet meer op tijd te halen"
+    },
+    {
+      "key": "cc_status.inProgress",
+      "text": "Bezig"
+    },
+    {
+      "key": "cc_status.medalYearPassed",
+      "text": "{0}-medaille. Hogere medailles zijn niet meer op tijd te halen."
+    },
+    {
+      "key": "cc_status.needsPopulation",
+      "text": "Vereist {0} inwoners of meer"
+    },
+    {
+      "key": "cc_follow.add",
+      "text": "Volgen"
+    },
+    {
+      "key": "cc_follow.remove",
+      "text": "Niet meer volgen"
+    },
+    {
+      "key": "cc_panel.title",
+      "text": "Gevolgd"
+    },
+    {
+      "key": "cc_chapter.count",
+      "text": "{0}/{1}"
+    },
+    {
+      "key": "cc_chapters.later",
+      "text": "Latere hoofdstukken komen met de officiële updates van het spel."
+    },
+    {
+      "key": "cc_notice.medal",
+      "text": "{0}: {1}-medaille"
+    },
+    {
+      "key": "cc_notice.medalWithHelp",
+      "text": "{0}: {1}-medaille (met hulp)"
+    },
+    {
+      "key": "cc_notice.chapterGold",
+      "text": "{0}: alles goud!"
+    },
+    {
+      "key": "cc_notice.history",
+      "text": "{0} medailles uit de geschiedenis van je stad"
+    },
+    {
+      "key": "cc_notice.prize",
+      "text": "Geldprijs: {0}"
+    },
+    {
+      "key": "cc_chapter.closed",
+      "text": "Sterren krijgt een stad die vals heeft gespeeld niet, dus dit hoofdstuk is gesloten."
+    },
+    {
+      "key": "cc_option.panel",
+      "text": "Volgpaneel tonen"
+    },
+    {
+      "key": "cc_option.notices",
+      "text": "Medailleberichten tonen"
+    },
+    {
+      "key": "cc_option.prize",
+      "text": "Geldprijs voor medailles (standaard uit)"
+    },
+    {
+      "key": "cc_chapter.first-years.name",
+      "text": "Eerste jaren"
+    },
+    {
+      "key": "cc_chapter.race-to-stars.name",
+      "text": "Race naar de sterren"
+    },
+    {
+      "key": "cc_chapter.good-life.name",
+      "text": "Goed leven"
+    },
+    {
+      "key": "cc_chapter.green-and-moving.name",
+      "text": "Groen en in beweging"
+    },
+    {
+      "key": "cc_chapter.world-stage.name",
+      "text": "Wereldtoneel"
+    },
+    {
+      "key": "cc_chapter.small-is-beautiful.name",
+      "text": "Klein is mooi"
+    },
+    {
+      "key": "cc_challenge.settlers.name",
+      "text": "Vestigers"
+    },
+    {
+      "key": "cc_challenge.settlers.description",
+      "text": "Bereik 1.000 inwoners."
+    },
+    {
+      "key": "cc_challenge.star1.name",
+      "text": "Eerste ster"
+    },
+    {
+      "key": "cc_challenge.star1.description",
+      "text": "Behaal je eerste ster."
+    },
+    {
+      "key": "cc_challenge.surplus.name",
+      "text": "In het zwart"
+    },
+    {
+      "key": "cc_challenge.surplus.description",
+      "text": "Hou de inkomsten 12 maanden hoger dan de uitgaven."
+    },
+    {
+      "key": "cc_challenge.debtfree.name",
+      "text": "Schuldenvrij"
+    },
+    {
+      "key": "cc_challenge.debtfree.description",
+      "text": "Heb geen schuld."
+    },
+    {
+      "key": "cc_challenge.star2.name",
+      "text": "Tweede ster"
+    },
+    {
+      "key": "cc_challenge.star2.description",
+      "text": "Behaal twee sterren."
+    },
+    {
+      "key": "cc_challenge.star3.name",
+      "text": "Derde ster"
+    },
+    {
+      "key": "cc_challenge.star3.description",
+      "text": "Behaal drie sterren."
+    },
+    {
+      "key": "cc_challenge.star4.name",
+      "text": "Vierde ster"
+    },
+    {
+      "key": "cc_challenge.star4.description",
+      "text": "Behaal vier sterren."
+    },
+    {
+      "key": "cc_challenge.star5.name",
+      "text": "Vijfde ster"
+    },
+    {
+      "key": "cc_challenge.star5.description",
+      "text": "Behaal vijf sterren."
+    },
+    {
+      "key": "cc_challenge.health.name",
+      "text": "Gezonde stad"
+    },
+    {
+      "key": "cc_challenge.health.description",
+      "text": "Gezondheid van 75 of meer gedurende 12 maanden."
+    },
+    {
+      "key": "cc_challenge.education.name",
+      "text": "Opgeleide stad"
+    },
+    {
+      "key": "cc_challenge.education.description",
+      "text": "Onderwijs van 70 of meer gedurende 12 maanden."
+    },
+    {
+      "key": "cc_challenge.jobs.name",
+      "text": "Werk voor iedereen"
+    },
+    {
+      "key": "cc_challenge.jobs.description",
+      "text": "Werkloosheid van 5 % of minder gedurende 12, 36 en 60 maanden."
+    },
+    {
+      "key": "cc_challenge.qol.name",
+      "text": "Kwaliteit van leven"
+    },
+    {
+      "key": "cc_challenge.qol.description",
+      "text": "Kwaliteit van leven van 75, 80 of 85 of meer."
+    },
+    {
+      "key": "cc_challenge.air.name",
+      "text": "Schone lucht"
+    },
+    {
+      "key": "cc_challenge.air.description",
+      "text": "Schone lucht van 85, 90 of 95 of meer."
+    },
+    {
+      "key": "cc_challenge.park.name",
+      "text": "Een groot park"
+    },
+    {
+      "key": "cc_challenge.park.description",
+      "text": "Een parkscore van 60, 75 of 90 of meer."
+    },
+    {
+      "key": "cc_challenge.cars.name",
+      "text": "Laat de auto staan"
+    },
+    {
+      "key": "cc_challenge.cars.description",
+      "text": "Werkenden die met de auto naar het werk rijden: 50 %, 40 % of 25 % of minder."
+    },
+    {
+      "key": "cc_challenge.traffic.name",
+      "text": "Vlotte straten"
+    },
+    {
+      "key": "cc_challenge.traffic.description",
+      "text": "Verkeersdoorstroming van 50, 65 of 80 of meer."
+    },
+    {
+      "key": "cc_challenge.income.name",
+      "text": "Rijker dan landen"
+    },
+    {
+      "key": "cc_challenge.income.description",
+      "text": "Inkomen per inwoner op plaats 75, 40 of 10 in de wereld."
+    },
+    {
+      "key": "cc_challenge.hdi.name",
+      "text": "Beter dan landen"
+    },
+    {
+      "key": "cc_challenge.hdi.description",
+      "text": "Menselijke ontwikkeling op plaats 75, 40 of 10 in de wereld."
+    },
+    {
+      "key": "cc_challenge.middle.name",
+      "text": "Middenklassestad"
+    },
+    {
+      "key": "cc_challenge.middle.description",
+      "text": "40 % middenklasse en hogere klasse gedurende 12 maanden."
+    },
+    {
+      "key": "cc_challenge.treasury.name",
+      "text": "Stadskas"
+    },
+    {
+      "key": "cc_challenge.treasury.description",
+      "text": "Een staatsfonds van 1.000.000."
+    },
+    {
+      "key": "cc_challenge.smalllife.name",
+      "text": "Klein stadje, groot leven"
+    },
+    {
+      "key": "cc_challenge.smalllife.description",
+      "text": "Kwaliteit van leven van 75, 80 of 85 met 3.000 tot 15.000 inwoners."
+    },
+    {
+      "key": "cc_challenge.smallrich.name",
+      "text": "Rijk klein stadje"
+    },
+    {
+      "key": "cc_challenge.smallrich.description",
+      "text": "Inkomen per inwoner van 12.000, 18.000 of 30.000 met 3.000 tot 15.000 inwoners."
+    },
+    {
+      "key": "cc_challenge.lowrise.name",
+      "text": "Stad met lage bebouwing"
+    },
+    {
+      "key": "cc_challenge.lowrise.description",
+      "text": "10.000, 25.000 of 50.000 inwoners, zonder gebouw boven 6 verdiepingen."
+    },
+    {
+      "key": "cc_challenge.taxes.name",
+      "text": "Lichte belastingen"
+    },
+    {
+      "key": "cc_challenge.taxes.description",
+      "text": "Hoogste woningbelasting van 12 %, 10 % of 8 % met een overschot."
+    },
+    {
+      "key": "cc_window.now",
+      "text": "Nu {0}"
+    },
+    {
+      "key": "cc_window.waiting",
+      "text": "Medailles worden bij de volgende maand gecontroleerd."
+    },
+    {
+      "key": "cc_window.unreadable",
+      "text": "Het opgeslagen bestand van deze mod kon niet worden gelezen. In deze stad worden geen medailles geteld."
+    },
+    {
+      "key": "cc_notice.fileNotOpened",
+      "text": "Het medaillebestand kon niet worden geopend. Er worden geen medailles geteld tot je de stad opnieuw laadt."
+    },
+    {
+      "key": "cc_tier.anyYear",
+      "text": "elk jaar"
+    },
+    {
+      "key": "cc_tier.before",
+      "text": "vóór jaar {0}"
+    },
+    {
+      "key": "cc_tier.months",
+      "text": "{0} maanden lang"
+    },
+    {
+      "key": "cc_later.safe",
+      "text": "Veilige stad"
+    },
+    {
+      "key": "cc_later.rails",
+      "text": "Op rails"
+    },
+    {
+      "key": "cc_later.gateway",
+      "text": "Toegangspoort"
+    },
+    {
+      "key": "cc_later.visitors",
+      "text": "Stad van bezoekers"
+    },
+    {
+      "key": "cc_key.window",
+      "text": "Venster City Challenges"
+    },
+    {
+      "key": "cc_option.guide",
+      "text": "Toon de welkomstgids"
+    },
+    {
+      "key": "cc_guide.1",
+      "text": "Welkom bij City Challenges. Klik op de medailleknop in de modbalk. Er zijn zes hoofdstukken en vierentwintig uitdagingen, met brons-, zilver- en goudmedailles."
+    },
+    {
+      "key": "cc_guide.2",
+      "text": "Race-uitdagingen vragen je een doel te bereiken, en hoe eerder, hoe beter. Niveau-uitdagingen vragen je een moeilijker niveau te bereiken."
+    },
+    {
+      "key": "cc_guide.3",
+      "text": "Volg maximaal drie uitdagingen, dan blijven ze op het scherm. Je kunt een uitdaging niet verliezen. Een late medaille is gewoon een kleinere."
+    },
+    {
+      "key": "cc_guide.next",
+      "text": "Volgende"
+    },
+    {
+      "key": "cc_guide.close",
+      "text": "Sluiten"
+    }
+  ]
+}

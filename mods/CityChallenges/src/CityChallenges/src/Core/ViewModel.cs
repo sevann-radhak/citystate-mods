@@ -1,0 +1,234 @@
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.Linq;
+
+namespace CityChallenges.Core
+{
+    public enum TierStatus
+    {
+        Won,
+        InProgress,
+        YearPassed
+    }
+
+    /// <summary>One medal level of one challenge, as the window shows it.</summary>
+    public sealed class TierRow
+    {
+        public MedalLevel Level { get; set; }
+        public TierStatus Status { get; set; }
+        public double Goal { get; set; }
+        public int Hold { get; set; }
+        public int? BeforeYear { get; set; }
+        public int Counter { get; set; }
+        public int MonthsLeft { get; set; }
+    }
+
+    /// <summary>One row of the window and of the follow panel.</summary>
+    public sealed class ChallengeRow
+    {
+        public string Id { get; set; }
+        public string ChapterId { get; set; }
+        public string Title { get; set; }
+        public string Description { get; set; }
+
+        /// <summary>Best medal the city holds; None when no medal yet.</summary>
+        public MedalLevel Medal { get; set; }
+
+        /// <summary>Text such as "Gold", or empty when no medal.</summary>
+        public string MedalName { get; set; }
+
+        /// <summary>Text such as "won in year 5 (with help)", or empty when no medal.</summary>
+        public string MedalNote { get; set; }
+
+        public bool Hidden { get; set; }
+
+        /// <summary>The live metric value now; null when there is none.</summary>
+        public double? Value { get; set; }
+
+        /// <summary>Bronze, silver, gold, in this order.</summary>
+        public TierRow[] Tiers { get; set; }
+
+        /// <summary>Lowest tier still in progress; null when none is.</summary>
+        public MedalLevel? NextLevel { get; set; }
+
+        /// <summary>For the next tier: "7 of 12 months". Empty when there is no next tier, or when the city is too small (see StatusText).</summary>
+        public string ProgressText { get; set; }
+
+        /// <summary>Short status: no data, all done, out of reach by year, in progress, or the residents the challenge needs.</summary>
+        public string StatusText { get; set; }
+    }
+
+    public sealed class ChapterRow
+    {
+        public string Id { get; set; }
+        public string Title { get; set; }
+        public int Earned { get; set; }
+        public int Total { get; set; }
+
+        /// <summary>"2/4".</summary>
+        public string CountText { get; set; }
+    }
+
+    public sealed class WindowView
+    {
+        public string Header { get; set; }
+        public string MedalCounts { get; set; }
+        public List<ChapterRow> Chapters { get; set; }
+        public List<ChallengeRow> Challenges { get; set; }
+    }
+
+    /// <summary>
+    /// Builds what the window and the follow panel show, from the engine queries.
+    /// No Unity types: the game side only draws the rows.
+    /// </summary>
+    public static class ViewBuilder
+    {
+        public static WindowView Build(ChallengeCatalog catalog, ChallengeEngine engine, CityState state,
+            CitySample current, TextTable texts)
+        {
+            if (catalog == null) throw new ArgumentNullException("catalog");
+            if (engine == null) throw new ArgumentNullException("engine");
+            if (state == null) throw new ArgumentNullException("state");
+            if (texts == null) throw new ArgumentNullException("texts");
+
+            int now = current != null ? current.TotalMonths : Math.Max(0, state.LastMonth);
+
+            var rows = new List<ChallengeRow>();
+            foreach (ChallengeDefinition def in catalog.Challenges)
+                rows.Add(BuildRow(def, engine, state, current, now, texts));
+
+            var chapters = new List<ChapterRow>();
+            foreach (string chapterId in catalog.Challenges.Select(c => c.Chapter).Distinct())
+            {
+                List<ChallengeRow> inChapter = rows.Where(r => r.ChapterId == chapterId).ToList();
+                int earned = inChapter.Count(r => r.Medal != MedalLevel.None);
+                chapters.Add(new ChapterRow
+                {
+                    Id = chapterId,
+                    Title = texts.Get(TextKeys.ChapterName(chapterId)),
+                    Earned = earned,
+                    Total = inChapter.Count,
+                    CountText = texts.Get(TextKeys.ChapterCount, earned, inChapter.Count)
+                });
+            }
+
+            int gold = rows.Count(r => r.Medal == MedalLevel.Gold);
+            int silver = rows.Count(r => r.Medal == MedalLevel.Silver);
+            int bronze = rows.Count(r => r.Medal == MedalLevel.Bronze);
+
+            return new WindowView
+            {
+                Header = texts.Get(TextKeys.WindowHeader, now / 12),
+                MedalCounts = texts.Get(TextKeys.WindowMedals, gold, silver, bronze),
+                Chapters = chapters,
+                Challenges = rows
+            };
+        }
+
+        private static ChallengeRow BuildRow(ChallengeDefinition def, ChallengeEngine engine, CityState state,
+            CitySample current, int now, TextTable texts)
+        {
+            MedalRecord record;
+            bool hasMedal = state.Medals.TryGetValue(def.Id, out record) && record.Level != MedalLevel.None;
+            MedalLevel medal = hasMedal ? record.Level : MedalLevel.None;
+
+            var row = new ChallengeRow
+            {
+                Id = def.Id,
+                ChapterId = def.Chapter,
+                Title = texts.Get(TextKeys.ChallengeName(def.Id)),
+                Description = texts.Get(TextKeys.ChallengeDescription(def.Id)),
+                Medal = medal,
+                MedalName = hasMedal ? MedalName(medal, texts) : string.Empty,
+                MedalNote = hasMedal ? MedalNote(record, texts) : string.Empty,
+                Hidden = engine.IsHidden(def.Id),
+                Value = ValueOf(def, current),
+                ProgressText = string.Empty,
+                Tiers = new TierRow[3]
+            };
+
+            for (int i = 0; i < 3; i++)
+            {
+                MedalLevel level = (MedalLevel)(i + 1);
+                Tier tier = def.TierFor(level);
+                ChallengeProgress progress = engine.Progress(def.Id, level);
+
+                var tierRow = new TierRow
+                {
+                    Level = level,
+                    Goal = tier.Goal,
+                    Hold = tier.Hold,
+                    BeforeYear = tier.BeforeYear,
+                    Counter = progress.Counter,
+                    MonthsLeft = progress.MonthsLeft
+                };
+
+                if (medal >= level) tierRow.Status = TierStatus.Won;
+                else if (engine.IsOutOfReach(def.Id, level, now)) tierRow.Status = TierStatus.YearPassed;
+                else tierRow.Status = TierStatus.InProgress;
+
+                row.Tiers[i] = tierRow;
+            }
+
+            TierRow next = row.Tiers.FirstOrDefault(t => t.Status == TierStatus.InProgress);
+            bool needsPopulation = !row.Hidden && next != null && NeedsPopulation(def, current, next);
+            if (next != null)
+            {
+                row.NextLevel = next.Level;
+                // A one-month hold has no progress to show. A city too small for the challenge shows the residents instead.
+                if (next.Hold > 1 && !needsPopulation) row.ProgressText = texts.Get(TextKeys.ProgressMonths, Math.Min(next.Counter, next.Hold), next.Hold);
+            }
+
+            row.StatusText = StatusOf(row, medal, needsPopulation, def.MinPopulation, texts);
+            return row;
+        }
+
+        private static string StatusOf(ChallengeRow row, MedalLevel medal, bool needsPopulation, int minPopulation, TextTable texts)
+        {
+            if (row.Hidden) return texts.Get(TextKeys.StatusNoData);
+            if (medal == MedalLevel.Gold) return texts.Get(TextKeys.StatusGold);
+            if (!row.NextLevel.HasValue)
+            {
+                // A medal is held but the higher ones are out of reach by year.
+                if (medal == MedalLevel.None) return texts.Get(TextKeys.StatusYearPassed);
+                return texts.Get(TextKeys.StatusMedalYearPassed, MedalName(medal, texts));
+            }
+            if (needsPopulation) return texts.Get(TextKeys.StatusNeedsPopulation, minPopulation.ToString("N0", CultureInfo.CurrentCulture));
+            return texts.Get(TextKeys.StatusInProgress);
+        }
+
+        /// <summary>
+        /// True when the goal of the next tier is already met, but the city has fewer residents than the challenge needs.
+        /// The row then shows the residents needed instead of the months of the hold.
+        /// </summary>
+        private static bool NeedsPopulation(ChallengeDefinition def, CitySample current, TierRow next)
+        {
+            return current != null && current.Population < def.MinPopulation && next.Counter >= next.Hold;
+        }
+
+        private static double? ValueOf(ChallengeDefinition def, CitySample current)
+        {
+            double value;
+            if (current == null || !current.Values.TryGetValue(def.Metric, out value) || double.IsNaN(value)) return null;
+            return value;
+        }
+
+        private static string MedalName(MedalLevel level, TextTable texts)
+        {
+            switch (level)
+            {
+                case MedalLevel.Gold: return texts.Get(TextKeys.MedalGold);
+                case MedalLevel.Silver: return texts.Get(TextKeys.MedalSilver);
+                default: return texts.Get(TextKeys.MedalBronze);
+            }
+        }
+
+        private static string MedalNote(MedalRecord record, TextTable texts)
+        {
+            string note = texts.Get(TextKeys.MedalWonIn, record.Month / 12);
+            if (record.WithHelp) note += " " + texts.Get(TextKeys.MedalWithHelp);
+            return note;
+        }
+    }
+}

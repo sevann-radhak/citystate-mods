@@ -1,0 +1,420 @@
+{
+  "entries": [
+    {
+      "key": "cc_mod.name",
+      "text": "City Challenges"
+    },
+    {
+      "key": "cc_window.header",
+      "text": "{0}. yıl"
+    },
+    {
+      "key": "cc_window.medals",
+      "text": "Altın {0}   Gümüş {1}   Bronz {2}"
+    },
+    {
+      "key": "cc_medal.gold",
+      "text": "Altın"
+    },
+    {
+      "key": "cc_medal.silver",
+      "text": "Gümüş"
+    },
+    {
+      "key": "cc_medal.bronze",
+      "text": "Bronz"
+    },
+    {
+      "key": "cc_medal.withHelp",
+      "text": "yardımla"
+    },
+    {
+      "key": "cc_medal.wonIn",
+      "text": "{0}. yılda kazanıldı"
+    },
+    {
+      "key": "cc_tier.won",
+      "text": "kazanıldı"
+    },
+    {
+      "key": "cc_tier.inProgress",
+      "text": "devam ediyor"
+    },
+    {
+      "key": "cc_tier.yearPassed",
+      "text": "yıl geçti"
+    },
+    {
+      "key": "cc_progress.months",
+      "text": "{0} / {1} ay"
+    },
+    {
+      "key": "cc_status.noData",
+      "text": "Bu şehir için henüz veri yok"
+    },
+    {
+      "key": "cc_status.gold",
+      "text": "Hepsi tamamlandı"
+    },
+    {
+      "key": "cc_status.yearPassed",
+      "text": "Yıl bakımından artık ulaşılamaz"
+    },
+    {
+      "key": "cc_status.inProgress",
+      "text": "Devam ediyor"
+    },
+    {
+      "key": "cc_status.medalYearPassed",
+      "text": "{0} madalyası. Daha yüksek madalyalar yıl bakımından artık ulaşılamaz."
+    },
+    {
+      "key": "cc_status.needsPopulation",
+      "text": "En az {0} sakin gerekir"
+    },
+    {
+      "key": "cc_follow.add",
+      "text": "Takip et"
+    },
+    {
+      "key": "cc_follow.remove",
+      "text": "Takibi bırak"
+    },
+    {
+      "key": "cc_panel.title",
+      "text": "Takip edilenler"
+    },
+    {
+      "key": "cc_chapter.count",
+      "text": "{0}/{1}"
+    },
+    {
+      "key": "cc_chapters.later",
+      "text": "Sonraki bölümler resmi oyun güncellemeleriyle gelecek."
+    },
+    {
+      "key": "cc_notice.medal",
+      "text": "{0}: {1} madalyası"
+    },
+    {
+      "key": "cc_notice.medalWithHelp",
+      "text": "{0}: {1} madalyası (yardımla)"
+    },
+    {
+      "key": "cc_notice.chapterGold",
+      "text": "{0}: hepsi altın!"
+    },
+    {
+      "key": "cc_notice.history",
+      "text": "Şehrinin geçmişinden {0} madalya"
+    },
+    {
+      "key": "cc_notice.prize",
+      "text": "Nakit ödül: {0}"
+    },
+    {
+      "key": "cc_chapter.closed",
+      "text": "Hile yapan şehre yıldız verilmez, bu yüzden bu bölüm kilitli."
+    },
+    {
+      "key": "cc_option.panel",
+      "text": "Takip panelini göster"
+    },
+    {
+      "key": "cc_option.notices",
+      "text": "Madalya bildirimlerini göster"
+    },
+    {
+      "key": "cc_option.prize",
+      "text": "Madalyalar için nakit ödül (varsayılan: kapalı)"
+    },
+    {
+      "key": "cc_chapter.first-years.name",
+      "text": "İlk yıllar"
+    },
+    {
+      "key": "cc_chapter.race-to-stars.name",
+      "text": "Yıldızlara yarış"
+    },
+    {
+      "key": "cc_chapter.good-life.name",
+      "text": "İyi yaşam"
+    },
+    {
+      "key": "cc_chapter.green-and-moving.name",
+      "text": "Yeşil ve hareketli"
+    },
+    {
+      "key": "cc_chapter.world-stage.name",
+      "text": "Dünya sahnesi"
+    },
+    {
+      "key": "cc_chapter.small-is-beautiful.name",
+      "text": "Küçük güzeldir"
+    },
+    {
+      "key": "cc_challenge.settlers.name",
+      "text": "Yerleşimciler"
+    },
+    {
+      "key": "cc_challenge.settlers.description",
+      "text": "1.000 sakine ulaş."
+    },
+    {
+      "key": "cc_challenge.star1.name",
+      "text": "İlk yıldız"
+    },
+    {
+      "key": "cc_challenge.star1.description",
+      "text": "İlk yıldızını kazan."
+    },
+    {
+      "key": "cc_challenge.surplus.name",
+      "text": "Kârda"
+    },
+    {
+      "key": "cc_challenge.surplus.description",
+      "text": "Gelirleri 12 ay boyunca giderlerin üstünde tut."
+    },
+    {
+      "key": "cc_challenge.debtfree.name",
+      "text": "Borçsuz"
+    },
+    {
+      "key": "cc_challenge.debtfree.description",
+      "text": "Hiç borcun olmasın."
+    },
+    {
+      "key": "cc_challenge.star2.name",
+      "text": "İkinci yıldız"
+    },
+    {
+      "key": "cc_challenge.star2.description",
+      "text": "İki yıldız kazan."
+    },
+    {
+      "key": "cc_challenge.star3.name",
+      "text": "Üçüncü yıldız"
+    },
+    {
+      "key": "cc_challenge.star3.description",
+      "text": "Üç yıldız kazan."
+    },
+    {
+      "key": "cc_challenge.star4.name",
+      "text": "Dördüncü yıldız"
+    },
+    {
+      "key": "cc_challenge.star4.description",
+      "text": "Dört yıldız kazan."
+    },
+    {
+      "key": "cc_challenge.star5.name",
+      "text": "Beşinci yıldız"
+    },
+    {
+      "key": "cc_challenge.star5.description",
+      "text": "Beş yıldız kazan."
+    },
+    {
+      "key": "cc_challenge.health.name",
+      "text": "Sağlıklı şehir"
+    },
+    {
+      "key": "cc_challenge.health.description",
+      "text": "12 ay boyunca 75 veya üzeri sağlık."
+    },
+    {
+      "key": "cc_challenge.education.name",
+      "text": "Eğitimli şehir"
+    },
+    {
+      "key": "cc_challenge.education.description",
+      "text": "12 ay boyunca 70 veya üzeri eğitim."
+    },
+    {
+      "key": "cc_challenge.jobs.name",
+      "text": "Herkese iş"
+    },
+    {
+      "key": "cc_challenge.jobs.description",
+      "text": "12, 36 ve 60 ay boyunca işsizlik oranı %5 veya daha az."
+    },
+    {
+      "key": "cc_challenge.qol.name",
+      "text": "Yaşam kalitesi"
+    },
+    {
+      "key": "cc_challenge.qol.description",
+      "text": "Yaşam kalitesi 75, 80 veya 85 ve üzeri."
+    },
+    {
+      "key": "cc_challenge.air.name",
+      "text": "Temiz hava"
+    },
+    {
+      "key": "cc_challenge.air.description",
+      "text": "Hava kalitesi 85, 90 veya 95 ve üzeri."
+    },
+    {
+      "key": "cc_challenge.park.name",
+      "text": "Harika bir park"
+    },
+    {
+      "key": "cc_challenge.park.description",
+      "text": "Park puanı 60, 75 veya 90 ve üzeri."
+    },
+    {
+      "key": "cc_challenge.cars.name",
+      "text": "Arabayı bırak"
+    },
+    {
+      "key": "cc_challenge.cars.description",
+      "text": "İşe arabayla giden çalışanlar: %50, %40 veya %25 ve daha az."
+    },
+    {
+      "key": "cc_challenge.traffic.name",
+      "text": "Akan yollar"
+    },
+    {
+      "key": "cc_challenge.traffic.description",
+      "text": "Trafik akışı 50, 65 veya 80 ve üzeri."
+    },
+    {
+      "key": "cc_challenge.income.name",
+      "text": "Ülkelerden zengin"
+    },
+    {
+      "key": "cc_challenge.income.description",
+      "text": "Kişi başı gelir dünyada 75., 40. veya 10. sırada."
+    },
+    {
+      "key": "cc_challenge.hdi.name",
+      "text": "Ülkelerden iyi"
+    },
+    {
+      "key": "cc_challenge.hdi.description",
+      "text": "İnsani gelişme dünyada 75., 40. veya 10. sırada."
+    },
+    {
+      "key": "cc_challenge.middle.name",
+      "text": "Orta sınıf şehri"
+    },
+    {
+      "key": "cc_challenge.middle.description",
+      "text": "12 ay boyunca orta ve üst sınıf %40."
+    },
+    {
+      "key": "cc_challenge.treasury.name",
+      "text": "Şehir hazinesi"
+    },
+    {
+      "key": "cc_challenge.treasury.description",
+      "text": "1.000.000 tutarında varlık fonu."
+    },
+    {
+      "key": "cc_challenge.smalllife.name",
+      "text": "Küçük kasaba, büyük hayat"
+    },
+    {
+      "key": "cc_challenge.smalllife.description",
+      "text": "3.000 ila 15.000 sakinle yaşam kalitesi 75, 80 veya 85."
+    },
+    {
+      "key": "cc_challenge.smallrich.name",
+      "text": "Zengin küçük kasaba"
+    },
+    {
+      "key": "cc_challenge.smallrich.description",
+      "text": "3.000 ila 15.000 sakinle kişi başı gelir 12.000, 18.000 veya 30.000."
+    },
+    {
+      "key": "cc_challenge.lowrise.name",
+      "text": "Alçak yapılı şehir"
+    },
+    {
+      "key": "cc_challenge.lowrise.description",
+      "text": "10.000, 25.000 veya 50.000 sakin; 6 kattan yüksek bina yok."
+    },
+    {
+      "key": "cc_challenge.taxes.name",
+      "text": "Hafif vergiler"
+    },
+    {
+      "key": "cc_challenge.taxes.description",
+      "text": "En yüksek konut vergisi %12, %10 veya %8 ve fazlayla."
+    },
+    {
+      "key": "cc_window.now",
+      "text": "Şu an {0}"
+    },
+    {
+      "key": "cc_window.waiting",
+      "text": "Madalyalar bir sonraki ayda kontrol edilir."
+    },
+    {
+      "key": "cc_window.unreadable",
+      "text": "Bu modun kaydı okunamadı. Bu şehirde hiçbir madalya sayılmıyor."
+    },
+    {
+      "key": "cc_notice.fileNotOpened",
+      "text": "Madalya dosyası açılamadı. Şehri yeniden yükleyene kadar hiçbir madalya sayılmaz."
+    },
+    {
+      "key": "cc_tier.anyYear",
+      "text": "herhangi bir yıl"
+    },
+    {
+      "key": "cc_tier.before",
+      "text": "{0}. yıldan önce"
+    },
+    {
+      "key": "cc_tier.months",
+      "text": "{0} ay boyunca"
+    },
+    {
+      "key": "cc_later.safe",
+      "text": "Güvenli şehir"
+    },
+    {
+      "key": "cc_later.rails",
+      "text": "Raylarda"
+    },
+    {
+      "key": "cc_later.gateway",
+      "text": "Geçit"
+    },
+    {
+      "key": "cc_later.visitors",
+      "text": "Ziyaretçiler şehri"
+    },
+    {
+      "key": "cc_key.window",
+      "text": "City Challenges penceresi"
+    },
+    {
+      "key": "cc_option.guide",
+      "text": "Karşılama rehberini göster"
+    },
+    {
+      "key": "cc_guide.1",
+      "text": "City Challenges'a hoş geldiniz. Mod çubuğundaki madalya düğmesine tıklayın. Altı bölüm ve yirmi dört meydan okuma var; bronz, gümüş ve altın madalyalar var."
+    },
+    {
+      "key": "cc_guide.2",
+      "text": "Yarış meydan okumaları bir hedefe ulaşmanızı ister; ne kadar erken, o kadar iyi. Seviye meydan okumaları daha zor bir seviyeye ulaşmanızı ister."
+    },
+    {
+      "key": "cc_guide.3",
+      "text": "En fazla üç meydan okumayı takip edebilirsiniz; ekranda kalırlar. Bir meydan okumayı kaybedemezsiniz. Geç gelen bir madalya sadece daha küçük olur."
+    },
+    {
+      "key": "cc_guide.next",
+      "text": "İleri"
+    },
+    {
+      "key": "cc_guide.close",
+      "text": "Kapat"
+    }
+  ]
+}

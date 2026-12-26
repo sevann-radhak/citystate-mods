@@ -1,0 +1,420 @@
+{
+  "entries": [
+    {
+      "key": "cc_mod.name",
+      "text": "City Challenges"
+    },
+    {
+      "key": "cc_window.header",
+      "text": "{0}년차"
+    },
+    {
+      "key": "cc_window.medals",
+      "text": "금 {0}   은 {1}   동 {2}"
+    },
+    {
+      "key": "cc_medal.gold",
+      "text": "금메달"
+    },
+    {
+      "key": "cc_medal.silver",
+      "text": "은메달"
+    },
+    {
+      "key": "cc_medal.bronze",
+      "text": "동메달"
+    },
+    {
+      "key": "cc_medal.withHelp",
+      "text": "(도움 있음)"
+    },
+    {
+      "key": "cc_medal.wonIn",
+      "text": "{0}년차에 획득"
+    },
+    {
+      "key": "cc_tier.won",
+      "text": "획득"
+    },
+    {
+      "key": "cc_tier.inProgress",
+      "text": "진행 중"
+    },
+    {
+      "key": "cc_tier.yearPassed",
+      "text": "연도 지남"
+    },
+    {
+      "key": "cc_progress.months",
+      "text": "{0}/{1}개월"
+    },
+    {
+      "key": "cc_status.noData",
+      "text": "이 도시의 데이터가 아직 없습니다"
+    },
+    {
+      "key": "cc_status.gold",
+      "text": "모두 완료"
+    },
+    {
+      "key": "cc_status.yearPassed",
+      "text": "기간 내에 달성할 수 없음"
+    },
+    {
+      "key": "cc_status.inProgress",
+      "text": "진행 중"
+    },
+    {
+      "key": "cc_status.medalYearPassed",
+      "text": "{0}. 더 높은 메달은 기간 내에 달성할 수 없습니다."
+    },
+    {
+      "key": "cc_status.needsPopulation",
+      "text": "주민 {0}명 이상 필요"
+    },
+    {
+      "key": "cc_follow.add",
+      "text": "추적"
+    },
+    {
+      "key": "cc_follow.remove",
+      "text": "추적 해제"
+    },
+    {
+      "key": "cc_panel.title",
+      "text": "추적 중"
+    },
+    {
+      "key": "cc_chapter.count",
+      "text": "{0}/{1}"
+    },
+    {
+      "key": "cc_chapters.later",
+      "text": "다음 챕터는 공식 게임 업데이트와 함께 나옵니다."
+    },
+    {
+      "key": "cc_notice.medal",
+      "text": "{0}: {1}"
+    },
+    {
+      "key": "cc_notice.medalWithHelp",
+      "text": "{0}: {1} (도움 있음)"
+    },
+    {
+      "key": "cc_notice.chapterGold",
+      "text": "{0}: 모두 금메달!"
+    },
+    {
+      "key": "cc_notice.history",
+      "text": "도시 기록에서 메달 {0}개를 얻었습니다"
+    },
+    {
+      "key": "cc_notice.prize",
+      "text": "현금 보상: {0}"
+    },
+    {
+      "key": "cc_chapter.closed",
+      "text": "치트를 사용한 도시에는 별이 주어지지 않으므로 이 챕터는 잠겨 있습니다."
+    },
+    {
+      "key": "cc_option.panel",
+      "text": "추적 패널 보기"
+    },
+    {
+      "key": "cc_option.notices",
+      "text": "메달 알림 보기"
+    },
+    {
+      "key": "cc_option.prize",
+      "text": "메달 현금 보상 (기본값: 끔)"
+    },
+    {
+      "key": "cc_chapter.first-years.name",
+      "text": "첫 해들"
+    },
+    {
+      "key": "cc_chapter.race-to-stars.name",
+      "text": "별을 향한 경쟁"
+    },
+    {
+      "key": "cc_chapter.good-life.name",
+      "text": "좋은 삶"
+    },
+    {
+      "key": "cc_chapter.green-and-moving.name",
+      "text": "녹색과 활기"
+    },
+    {
+      "key": "cc_chapter.world-stage.name",
+      "text": "세계 무대"
+    },
+    {
+      "key": "cc_chapter.small-is-beautiful.name",
+      "text": "작은 것이 아름답다"
+    },
+    {
+      "key": "cc_challenge.settlers.name",
+      "text": "개척자"
+    },
+    {
+      "key": "cc_challenge.settlers.description",
+      "text": "주민 1,000명에 도달하기."
+    },
+    {
+      "key": "cc_challenge.star1.name",
+      "text": "첫 번째 별"
+    },
+    {
+      "key": "cc_challenge.star1.description",
+      "text": "첫 번째 별을 얻기."
+    },
+    {
+      "key": "cc_challenge.surplus.name",
+      "text": "흑자"
+    },
+    {
+      "key": "cc_challenge.surplus.description",
+      "text": "수입을 지출보다 12개월 동안 높게 유지하기."
+    },
+    {
+      "key": "cc_challenge.debtfree.name",
+      "text": "무채무"
+    },
+    {
+      "key": "cc_challenge.debtfree.description",
+      "text": "빚이 없게 하기."
+    },
+    {
+      "key": "cc_challenge.star2.name",
+      "text": "두 번째 별"
+    },
+    {
+      "key": "cc_challenge.star2.description",
+      "text": "별 2개를 얻기."
+    },
+    {
+      "key": "cc_challenge.star3.name",
+      "text": "세 번째 별"
+    },
+    {
+      "key": "cc_challenge.star3.description",
+      "text": "별 3개를 얻기."
+    },
+    {
+      "key": "cc_challenge.star4.name",
+      "text": "네 번째 별"
+    },
+    {
+      "key": "cc_challenge.star4.description",
+      "text": "별 4개를 얻기."
+    },
+    {
+      "key": "cc_challenge.star5.name",
+      "text": "다섯 번째 별"
+    },
+    {
+      "key": "cc_challenge.star5.description",
+      "text": "별 5개를 얻기."
+    },
+    {
+      "key": "cc_challenge.health.name",
+      "text": "건강한 도시"
+    },
+    {
+      "key": "cc_challenge.health.description",
+      "text": "건강 75 이상을 12개월 동안 유지하기."
+    },
+    {
+      "key": "cc_challenge.education.name",
+      "text": "교육받은 도시"
+    },
+    {
+      "key": "cc_challenge.education.description",
+      "text": "교육 70 이상을 12개월 동안 유지하기."
+    },
+    {
+      "key": "cc_challenge.jobs.name",
+      "text": "모두를 위한 일자리"
+    },
+    {
+      "key": "cc_challenge.jobs.description",
+      "text": "실업률 5% 이하를 12, 36, 60개월 동안 유지하기."
+    },
+    {
+      "key": "cc_challenge.qol.name",
+      "text": "삶의 질"
+    },
+    {
+      "key": "cc_challenge.qol.description",
+      "text": "삶의 질 75, 80, 85 이상."
+    },
+    {
+      "key": "cc_challenge.air.name",
+      "text": "맑은 공기"
+    },
+    {
+      "key": "cc_challenge.air.description",
+      "text": "공기 질 85, 90, 95 이상."
+    },
+    {
+      "key": "cc_challenge.park.name",
+      "text": "멋진 공원 하나"
+    },
+    {
+      "key": "cc_challenge.park.description",
+      "text": "공원 점수 60, 75, 90 이상."
+    },
+    {
+      "key": "cc_challenge.cars.name",
+      "text": "자동차 놓기"
+    },
+    {
+      "key": "cc_challenge.cars.description",
+      "text": "자동차로 출근하는 근로자 비율 50%, 40%, 25% 이하."
+    },
+    {
+      "key": "cc_challenge.traffic.name",
+      "text": "잘 흐르는 도로"
+    },
+    {
+      "key": "cc_challenge.traffic.description",
+      "text": "교통 흐름 50, 65, 80 이상."
+    },
+    {
+      "key": "cc_challenge.income.name",
+      "text": "나라보다 부유하게"
+    },
+    {
+      "key": "cc_challenge.income.description",
+      "text": "주민 1인당 소득이 세계 75위, 40위, 10위 이내."
+    },
+    {
+      "key": "cc_challenge.hdi.name",
+      "text": "나라보다 나은 도시"
+    },
+    {
+      "key": "cc_challenge.hdi.description",
+      "text": "인간 개발 지수가 세계 75위, 40위, 10위 이내."
+    },
+    {
+      "key": "cc_challenge.middle.name",
+      "text": "중산층 도시"
+    },
+    {
+      "key": "cc_challenge.middle.description",
+      "text": "중산층 및 상류층 40%를 12개월 동안 유지하기."
+    },
+    {
+      "key": "cc_challenge.treasury.name",
+      "text": "도시 금고"
+    },
+    {
+      "key": "cc_challenge.treasury.description",
+      "text": "국부 펀드 1,000,000."
+    },
+    {
+      "key": "cc_challenge.smalllife.name",
+      "text": "작은 마을, 큰 삶"
+    },
+    {
+      "key": "cc_challenge.smalllife.description",
+      "text": "주민 3,000~15,000명일 때 삶의 질 75, 80, 85."
+    },
+    {
+      "key": "cc_challenge.smallrich.name",
+      "text": "부유한 작은 마을"
+    },
+    {
+      "key": "cc_challenge.smallrich.description",
+      "text": "주민 3,000~15,000명일 때 1인당 소득 12,000, 18,000, 30,000."
+    },
+    {
+      "key": "cc_challenge.lowrise.name",
+      "text": "저층 도시"
+    },
+    {
+      "key": "cc_challenge.lowrise.description",
+      "text": "주민 10,000, 25,000, 50,000명, 6층을 넘는 건물 없음."
+    },
+    {
+      "key": "cc_challenge.taxes.name",
+      "text": "가벼운 세금"
+    },
+    {
+      "key": "cc_challenge.taxes.description",
+      "text": "주거 세율 최고 12%, 10%, 8%이며 흑자 상태."
+    },
+    {
+      "key": "cc_window.now",
+      "text": "현재 {0}"
+    },
+    {
+      "key": "cc_window.waiting",
+      "text": "메달은 다음 달에 확인됩니다."
+    },
+    {
+      "key": "cc_window.unreadable",
+      "text": "이 모드의 저장 데이터를 읽을 수 없습니다. 이 도시에서는 메달이 집계되지 않습니다."
+    },
+    {
+      "key": "cc_notice.fileNotOpened",
+      "text": "메달 파일을 열 수 없습니다. 도시를 다시 불러오기 전까지 메달이 집계되지 않습니다."
+    },
+    {
+      "key": "cc_tier.anyYear",
+      "text": "아무 해나"
+    },
+    {
+      "key": "cc_tier.before",
+      "text": "{0}년차 이전"
+    },
+    {
+      "key": "cc_tier.months",
+      "text": "{0}개월 동안"
+    },
+    {
+      "key": "cc_later.safe",
+      "text": "안전한 도시"
+    },
+    {
+      "key": "cc_later.rails",
+      "text": "궤도 위"
+    },
+    {
+      "key": "cc_later.gateway",
+      "text": "관문"
+    },
+    {
+      "key": "cc_later.visitors",
+      "text": "방문객의 도시"
+    },
+    {
+      "key": "cc_key.window",
+      "text": "City Challenges 창"
+    },
+    {
+      "key": "cc_option.guide",
+      "text": "시작 가이드 보기"
+    },
+    {
+      "key": "cc_guide.1",
+      "text": "City Challenges에 오신 것을 환영합니다. 모드 막대의 메달 버튼을 클릭하세요. 6개의 챕터와 24개의 도전 과제가 있으며, 동메달, 은메달, 금메달이 있습니다."
+    },
+    {
+      "key": "cc_guide.2",
+      "text": "경쟁 도전은 목표에 도달하라고 요구하며, 빠를수록 좋습니다. 레벨 도전은 더 어려운 단계에 도달하라고 요구합니다."
+    },
+    {
+      "key": "cc_guide.3",
+      "text": "도전 과제를 최대 3개까지 추적할 수 있으며, 화면에 계속 표시됩니다. 도전에서 질 수는 없습니다. 늦게 받은 메달은 그저 더 작은 메달일 뿐입니다."
+    },
+    {
+      "key": "cc_guide.next",
+      "text": "다음"
+    },
+    {
+      "key": "cc_guide.close",
+      "text": "닫기"
+    }
+  ]
+}

@@ -1,0 +1,420 @@
+{
+  "entries": [
+    {
+      "key": "cc_mod.name",
+      "text": "City Challenges"
+    },
+    {
+      "key": "cc_window.header",
+      "text": "{0}年目"
+    },
+    {
+      "key": "cc_window.medals",
+      "text": "金 {0}   銀 {1}   銅 {2}"
+    },
+    {
+      "key": "cc_medal.gold",
+      "text": "金メダル"
+    },
+    {
+      "key": "cc_medal.silver",
+      "text": "銀メダル"
+    },
+    {
+      "key": "cc_medal.bronze",
+      "text": "銅メダル"
+    },
+    {
+      "key": "cc_medal.withHelp",
+      "text": "（補助あり）"
+    },
+    {
+      "key": "cc_medal.wonIn",
+      "text": "{0}年目に獲得"
+    },
+    {
+      "key": "cc_tier.won",
+      "text": "獲得済み"
+    },
+    {
+      "key": "cc_tier.inProgress",
+      "text": "進行中"
+    },
+    {
+      "key": "cc_tier.yearPassed",
+      "text": "年数超過"
+    },
+    {
+      "key": "cc_progress.months",
+      "text": "{1}か月中{0}か月"
+    },
+    {
+      "key": "cc_status.noData",
+      "text": "この都市のデータはまだありません"
+    },
+    {
+      "key": "cc_status.gold",
+      "text": "すべて達成"
+    },
+    {
+      "key": "cc_status.yearPassed",
+      "text": "期限内には達成できません"
+    },
+    {
+      "key": "cc_status.inProgress",
+      "text": "進行中"
+    },
+    {
+      "key": "cc_status.medalYearPassed",
+      "text": "{0}。上位のメダルは期限内には達成できません。"
+    },
+    {
+      "key": "cc_status.needsPopulation",
+      "text": "住民{0}人以上が必要"
+    },
+    {
+      "key": "cc_follow.add",
+      "text": "追跡"
+    },
+    {
+      "key": "cc_follow.remove",
+      "text": "追跡をやめる"
+    },
+    {
+      "key": "cc_panel.title",
+      "text": "追跡中"
+    },
+    {
+      "key": "cc_chapter.count",
+      "text": "{0}/{1}"
+    },
+    {
+      "key": "cc_chapters.later",
+      "text": "次の章は公式のゲームアップデートと一緒に追加されます。"
+    },
+    {
+      "key": "cc_notice.medal",
+      "text": "{0}：{1}"
+    },
+    {
+      "key": "cc_notice.medalWithHelp",
+      "text": "{0}：{1}（補助あり）"
+    },
+    {
+      "key": "cc_notice.chapterGold",
+      "text": "{0}：すべて金メダル！"
+    },
+    {
+      "key": "cc_notice.history",
+      "text": "都市の履歴から{0}個のメダル"
+    },
+    {
+      "key": "cc_notice.prize",
+      "text": "現金ボーナス：{0}"
+    },
+    {
+      "key": "cc_chapter.closed",
+      "text": "チートを使った都市には星が与えられないため、この章は閉じています。"
+    },
+    {
+      "key": "cc_option.panel",
+      "text": "追跡パネルを表示"
+    },
+    {
+      "key": "cc_option.notices",
+      "text": "メダルの通知を表示"
+    },
+    {
+      "key": "cc_option.prize",
+      "text": "メダルの現金ボーナス（初期設定はオフ）"
+    },
+    {
+      "key": "cc_chapter.first-years.name",
+      "text": "初期の年"
+    },
+    {
+      "key": "cc_chapter.race-to-stars.name",
+      "text": "星へのレース"
+    },
+    {
+      "key": "cc_chapter.good-life.name",
+      "text": "良い暮らし"
+    },
+    {
+      "key": "cc_chapter.green-and-moving.name",
+      "text": "緑と活気"
+    },
+    {
+      "key": "cc_chapter.world-stage.name",
+      "text": "世界の舞台"
+    },
+    {
+      "key": "cc_chapter.small-is-beautiful.name",
+      "text": "小さくても美しい"
+    },
+    {
+      "key": "cc_challenge.settlers.name",
+      "text": "入植者"
+    },
+    {
+      "key": "cc_challenge.settlers.description",
+      "text": "住民1,000人に到達する。"
+    },
+    {
+      "key": "cc_challenge.star1.name",
+      "text": "最初の星"
+    },
+    {
+      "key": "cc_challenge.star1.description",
+      "text": "最初の星を獲得する。"
+    },
+    {
+      "key": "cc_challenge.surplus.name",
+      "text": "黒字"
+    },
+    {
+      "key": "cc_challenge.surplus.description",
+      "text": "収入を支出より多い状態を12か月続ける。"
+    },
+    {
+      "key": "cc_challenge.debtfree.name",
+      "text": "借金ゼロ"
+    },
+    {
+      "key": "cc_challenge.debtfree.description",
+      "text": "借金をゼロにする。"
+    },
+    {
+      "key": "cc_challenge.star2.name",
+      "text": "2つ目の星"
+    },
+    {
+      "key": "cc_challenge.star2.description",
+      "text": "星を2つ獲得する。"
+    },
+    {
+      "key": "cc_challenge.star3.name",
+      "text": "3つ目の星"
+    },
+    {
+      "key": "cc_challenge.star3.description",
+      "text": "星を3つ獲得する。"
+    },
+    {
+      "key": "cc_challenge.star4.name",
+      "text": "4つ目の星"
+    },
+    {
+      "key": "cc_challenge.star4.description",
+      "text": "星を4つ獲得する。"
+    },
+    {
+      "key": "cc_challenge.star5.name",
+      "text": "5つ目の星"
+    },
+    {
+      "key": "cc_challenge.star5.description",
+      "text": "星を5つ獲得する。"
+    },
+    {
+      "key": "cc_challenge.health.name",
+      "text": "健康な都市"
+    },
+    {
+      "key": "cc_challenge.health.description",
+      "text": "健康度75以上を12か月続ける。"
+    },
+    {
+      "key": "cc_challenge.education.name",
+      "text": "教育の行き届いた都市"
+    },
+    {
+      "key": "cc_challenge.education.description",
+      "text": "教育度70以上を12か月続ける。"
+    },
+    {
+      "key": "cc_challenge.jobs.name",
+      "text": "全員に仕事を"
+    },
+    {
+      "key": "cc_challenge.jobs.description",
+      "text": "失業率5％以下を12、36、60か月続ける。"
+    },
+    {
+      "key": "cc_challenge.qol.name",
+      "text": "生活の質"
+    },
+    {
+      "key": "cc_challenge.qol.description",
+      "text": "生活の質が75、80、85以上。"
+    },
+    {
+      "key": "cc_challenge.air.name",
+      "text": "きれいな空気"
+    },
+    {
+      "key": "cc_challenge.air.description",
+      "text": "空気の質が85、90、95以上。"
+    },
+    {
+      "key": "cc_challenge.park.name",
+      "text": "素晴らしい公園"
+    },
+    {
+      "key": "cc_challenge.park.description",
+      "text": "公園の評価が60、75、90以上。"
+    },
+    {
+      "key": "cc_challenge.cars.name",
+      "text": "車を手放す"
+    },
+    {
+      "key": "cc_challenge.cars.description",
+      "text": "車で通勤する労働者の割合が50％、40％、25％以下。"
+    },
+    {
+      "key": "cc_challenge.traffic.name",
+      "text": "流れる道路"
+    },
+    {
+      "key": "cc_challenge.traffic.description",
+      "text": "交通の流れが50、65、80以上。"
+    },
+    {
+      "key": "cc_challenge.income.name",
+      "text": "国より豊か"
+    },
+    {
+      "key": "cc_challenge.income.description",
+      "text": "一人あたりの収入が世界で75位、40位、10位以内。"
+    },
+    {
+      "key": "cc_challenge.hdi.name",
+      "text": "国より優れた都市"
+    },
+    {
+      "key": "cc_challenge.hdi.description",
+      "text": "人間開発指数が世界で75位、40位、10位以内。"
+    },
+    {
+      "key": "cc_challenge.middle.name",
+      "text": "中間層の都市"
+    },
+    {
+      "key": "cc_challenge.middle.description",
+      "text": "中間層と上流層が40％を12か月続ける。"
+    },
+    {
+      "key": "cc_challenge.treasury.name",
+      "text": "都市の金庫"
+    },
+    {
+      "key": "cc_challenge.treasury.description",
+      "text": "政府ファンド1,000,000。"
+    },
+    {
+      "key": "cc_challenge.smalllife.name",
+      "text": "小さな町の大きな暮らし"
+    },
+    {
+      "key": "cc_challenge.smalllife.description",
+      "text": "住民3,000～15,000人で生活の質が75、80、85。"
+    },
+    {
+      "key": "cc_challenge.smallrich.name",
+      "text": "豊かな小さな町"
+    },
+    {
+      "key": "cc_challenge.smallrich.description",
+      "text": "住民3,000～15,000人で一人あたりの収入が12,000、18,000、30,000。"
+    },
+    {
+      "key": "cc_challenge.lowrise.name",
+      "text": "低層の都市"
+    },
+    {
+      "key": "cc_challenge.lowrise.description",
+      "text": "住民10,000、25,000、50,000人で、6階建てを超える建物がない。"
+    },
+    {
+      "key": "cc_challenge.taxes.name",
+      "text": "軽い税金"
+    },
+    {
+      "key": "cc_challenge.taxes.description",
+      "text": "住宅税の最高税率が12％、10％、8％で、黒字である。"
+    },
+    {
+      "key": "cc_window.now",
+      "text": "現在 {0}"
+    },
+    {
+      "key": "cc_window.waiting",
+      "text": "メダルは次の月に確認されます。"
+    },
+    {
+      "key": "cc_window.unreadable",
+      "text": "このMODのセーブデータを読み込めませんでした。この都市ではメダルは集計されません。"
+    },
+    {
+      "key": "cc_notice.fileNotOpened",
+      "text": "メダルのファイルを開けませんでした。都市をもう一度読み込むまで、メダルは集計されません。"
+    },
+    {
+      "key": "cc_tier.anyYear",
+      "text": "いつでも"
+    },
+    {
+      "key": "cc_tier.before",
+      "text": "{0}年より前"
+    },
+    {
+      "key": "cc_tier.months",
+      "text": "{0}か月間"
+    },
+    {
+      "key": "cc_later.safe",
+      "text": "安全な都市"
+    },
+    {
+      "key": "cc_later.rails",
+      "text": "レール上"
+    },
+    {
+      "key": "cc_later.gateway",
+      "text": "ゲートウェイ"
+    },
+    {
+      "key": "cc_later.visitors",
+      "text": "訪問者の都市"
+    },
+    {
+      "key": "cc_key.window",
+      "text": "City Challengesのウィンドウ"
+    },
+    {
+      "key": "cc_option.guide",
+      "text": "ようこそガイドを表示"
+    },
+    {
+      "key": "cc_guide.1",
+      "text": "City Challengesへようこそ。MODバーのメダルボタンをクリックしてください。6つの章と24の挑戦があり、ブロンズ、シルバー、ゴールドのメダルがあります。"
+    },
+    {
+      "key": "cc_guide.2",
+      "text": "レース型の挑戦は目標到達を求めます。早いほど良いです。レベル型の挑戦はより高いレベルへの到達を求めます。"
+    },
+    {
+      "key": "cc_guide.3",
+      "text": "挑戦は最大3つまで追跡でき、画面に残ります。挑戦に負けることはありません。遅れて取ったメダルは、単に小さいメダルになります。"
+    },
+    {
+      "key": "cc_guide.next",
+      "text": "次へ"
+    },
+    {
+      "key": "cc_guide.close",
+      "text": "閉じる"
+    }
+  ]
+}

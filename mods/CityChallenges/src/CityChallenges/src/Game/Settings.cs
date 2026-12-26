@@ -1,0 +1,33 @@
+using System;
+
+namespace CityChallenges.Game
+{
+    /// <summary>
+    /// The options of the mod, kept with SGModSettings. Plain fields only: JsonUtility cannot write lists of mod classes.
+    /// The field names are the file's keys: do not rename them.
+    /// </summary>
+    [Serializable]
+    public sealed class ModSettings
+    {
+        /// <summary>The follow panel is shown.</summary>
+        public bool showPanel = true;
+
+        /// <summary>Medal notices are shown. Fireworks and the cash prize are not affected.</summary>
+        public bool showNotices = true;
+
+        /// <summary>Pay a cash prize for live medals. Off by default.</summary>
+        public bool prize = false;
+
+        /// <summary>Follow panel place (top left corner, screen units), saved after a drag. Below 0: not placed yet.</summary>
+        public float panelX = -1f;
+
+        /// <summary>Follow panel place (top left corner, screen units), saved after a drag. Below 0: not placed yet.</summary>
+        public float panelY = -1f;
+
+        /// <summary>The welcome guide was shown once.</summary>
+        public bool guideSeen = false;
+
+        /// <summary>Version of the mod that last showed the guide.</summary>
+        public string seenVersion = "";
+    }
+}

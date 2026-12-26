@@ -1,0 +1,420 @@
+{
+  "entries": [
+    {
+      "key": "cc_mod.name",
+      "text": "City Challenges"
+    },
+    {
+      "key": "cc_window.header",
+      "text": "Year {0}"
+    },
+    {
+      "key": "cc_window.medals",
+      "text": "Gold {0}   Silver {1}   Bronze {2}"
+    },
+    {
+      "key": "cc_medal.gold",
+      "text": "Gold"
+    },
+    {
+      "key": "cc_medal.silver",
+      "text": "Silver"
+    },
+    {
+      "key": "cc_medal.bronze",
+      "text": "Bronze"
+    },
+    {
+      "key": "cc_medal.withHelp",
+      "text": "with help"
+    },
+    {
+      "key": "cc_medal.wonIn",
+      "text": "won in year {0}"
+    },
+    {
+      "key": "cc_tier.won",
+      "text": "won"
+    },
+    {
+      "key": "cc_tier.inProgress",
+      "text": "in progress"
+    },
+    {
+      "key": "cc_tier.yearPassed",
+      "text": "year passed"
+    },
+    {
+      "key": "cc_progress.months",
+      "text": "{0} of {1} months"
+    },
+    {
+      "key": "cc_status.noData",
+      "text": "No data for this city yet"
+    },
+    {
+      "key": "cc_status.gold",
+      "text": "All done"
+    },
+    {
+      "key": "cc_status.yearPassed",
+      "text": "Out of reach by year"
+    },
+    {
+      "key": "cc_status.inProgress",
+      "text": "In progress"
+    },
+    {
+      "key": "cc_status.medalYearPassed",
+      "text": "{0} medal. Higher medals are out of reach by year."
+    },
+    {
+      "key": "cc_status.needsPopulation",
+      "text": "Needs {0} residents or more"
+    },
+    {
+      "key": "cc_follow.add",
+      "text": "Follow"
+    },
+    {
+      "key": "cc_follow.remove",
+      "text": "Unfollow"
+    },
+    {
+      "key": "cc_panel.title",
+      "text": "Following"
+    },
+    {
+      "key": "cc_chapter.count",
+      "text": "{0}/{1}"
+    },
+    {
+      "key": "cc_chapters.later",
+      "text": "Later chapters come with the official game updates."
+    },
+    {
+      "key": "cc_notice.medal",
+      "text": "{0}: {1} medal"
+    },
+    {
+      "key": "cc_notice.medalWithHelp",
+      "text": "{0}: {1} medal (with help)"
+    },
+    {
+      "key": "cc_notice.chapterGold",
+      "text": "{0}: all gold!"
+    },
+    {
+      "key": "cc_notice.history",
+      "text": "{0} medals from your city's history"
+    },
+    {
+      "key": "cc_notice.prize",
+      "text": "Cash prize: {0}"
+    },
+    {
+      "key": "cc_chapter.closed",
+      "text": "Stars are not given to a cheated city, so this chapter is closed."
+    },
+    {
+      "key": "cc_option.panel",
+      "text": "Show the follow panel"
+    },
+    {
+      "key": "cc_option.notices",
+      "text": "Show medal notices"
+    },
+    {
+      "key": "cc_option.prize",
+      "text": "Give a cash prize for medals (off by default)"
+    },
+    {
+      "key": "cc_chapter.first-years.name",
+      "text": "First years"
+    },
+    {
+      "key": "cc_chapter.race-to-stars.name",
+      "text": "Race to the stars"
+    },
+    {
+      "key": "cc_chapter.good-life.name",
+      "text": "Good life"
+    },
+    {
+      "key": "cc_chapter.green-and-moving.name",
+      "text": "Green and moving"
+    },
+    {
+      "key": "cc_chapter.world-stage.name",
+      "text": "World stage"
+    },
+    {
+      "key": "cc_chapter.small-is-beautiful.name",
+      "text": "Small is beautiful"
+    },
+    {
+      "key": "cc_challenge.settlers.name",
+      "text": "Settlers"
+    },
+    {
+      "key": "cc_challenge.settlers.description",
+      "text": "Reach 1,000 residents."
+    },
+    {
+      "key": "cc_challenge.star1.name",
+      "text": "First star"
+    },
+    {
+      "key": "cc_challenge.star1.description",
+      "text": "Win your first star."
+    },
+    {
+      "key": "cc_challenge.surplus.name",
+      "text": "In the black"
+    },
+    {
+      "key": "cc_challenge.surplus.description",
+      "text": "Keep income above expenses for 12 months."
+    },
+    {
+      "key": "cc_challenge.debtfree.name",
+      "text": "Debt free"
+    },
+    {
+      "key": "cc_challenge.debtfree.description",
+      "text": "Have no debt."
+    },
+    {
+      "key": "cc_challenge.star2.name",
+      "text": "Second star"
+    },
+    {
+      "key": "cc_challenge.star2.description",
+      "text": "Win two stars."
+    },
+    {
+      "key": "cc_challenge.star3.name",
+      "text": "Third star"
+    },
+    {
+      "key": "cc_challenge.star3.description",
+      "text": "Win three stars."
+    },
+    {
+      "key": "cc_challenge.star4.name",
+      "text": "Fourth star"
+    },
+    {
+      "key": "cc_challenge.star4.description",
+      "text": "Win four stars."
+    },
+    {
+      "key": "cc_challenge.star5.name",
+      "text": "Fifth star"
+    },
+    {
+      "key": "cc_challenge.star5.description",
+      "text": "Win five stars."
+    },
+    {
+      "key": "cc_challenge.health.name",
+      "text": "Healthy city"
+    },
+    {
+      "key": "cc_challenge.health.description",
+      "text": "Health of 75 or more for 12 months."
+    },
+    {
+      "key": "cc_challenge.education.name",
+      "text": "Educated city"
+    },
+    {
+      "key": "cc_challenge.education.description",
+      "text": "Education of 70 or more for 12 months."
+    },
+    {
+      "key": "cc_challenge.jobs.name",
+      "text": "Work for everyone"
+    },
+    {
+      "key": "cc_challenge.jobs.description",
+      "text": "Unemployment of 5 % or less for 12, 36 and 60 months."
+    },
+    {
+      "key": "cc_challenge.qol.name",
+      "text": "Quality of life"
+    },
+    {
+      "key": "cc_challenge.qol.description",
+      "text": "Quality of life of 75, 80 or 85 or more."
+    },
+    {
+      "key": "cc_challenge.air.name",
+      "text": "Clean air"
+    },
+    {
+      "key": "cc_challenge.air.description",
+      "text": "Clean air of 85, 90 or 95 or more."
+    },
+    {
+      "key": "cc_challenge.park.name",
+      "text": "One great park"
+    },
+    {
+      "key": "cc_challenge.park.description",
+      "text": "A park score of 60, 75 or 90 or more."
+    },
+    {
+      "key": "cc_challenge.cars.name",
+      "text": "Leave the car"
+    },
+    {
+      "key": "cc_challenge.cars.description",
+      "text": "Workers who drive to work: 50 %, 40 % or 25 % or less."
+    },
+    {
+      "key": "cc_challenge.traffic.name",
+      "text": "Streets that flow"
+    },
+    {
+      "key": "cc_challenge.traffic.description",
+      "text": "Traffic flow of 50, 65 or 80 or more."
+    },
+    {
+      "key": "cc_challenge.income.name",
+      "text": "Richer than countries"
+    },
+    {
+      "key": "cc_challenge.income.description",
+      "text": "Income per resident ranked 75th, 40th or 10th in the world."
+    },
+    {
+      "key": "cc_challenge.hdi.name",
+      "text": "Better than countries"
+    },
+    {
+      "key": "cc_challenge.hdi.description",
+      "text": "Human development ranked 75th, 40th or 10th in the world."
+    },
+    {
+      "key": "cc_challenge.middle.name",
+      "text": "Middle-class city"
+    },
+    {
+      "key": "cc_challenge.middle.description",
+      "text": "40 % middle and upper class for 12 months."
+    },
+    {
+      "key": "cc_challenge.treasury.name",
+      "text": "City treasury"
+    },
+    {
+      "key": "cc_challenge.treasury.description",
+      "text": "A sovereign fund of 1,000,000."
+    },
+    {
+      "key": "cc_challenge.smalllife.name",
+      "text": "Small town, big life"
+    },
+    {
+      "key": "cc_challenge.smalllife.description",
+      "text": "Quality of life of 75, 80 or 85 with 3,000 to 15,000 residents."
+    },
+    {
+      "key": "cc_challenge.smallrich.name",
+      "text": "Rich small town"
+    },
+    {
+      "key": "cc_challenge.smallrich.description",
+      "text": "Income per resident of 12,000, 18,000 or 30,000 with 3,000 to 15,000 residents."
+    },
+    {
+      "key": "cc_challenge.lowrise.name",
+      "text": "Low-rise city"
+    },
+    {
+      "key": "cc_challenge.lowrise.description",
+      "text": "10,000, 25,000 or 50,000 residents, with no building above 6 floors."
+    },
+    {
+      "key": "cc_challenge.taxes.name",
+      "text": "Light taxes"
+    },
+    {
+      "key": "cc_challenge.taxes.description",
+      "text": "Highest residential tax of 12 %, 10 % or 8 % with a surplus."
+    },
+    {
+      "key": "cc_window.now",
+      "text": "Now {0}"
+    },
+    {
+      "key": "cc_window.waiting",
+      "text": "Medals are checked at the next month."
+    },
+    {
+      "key": "cc_window.unreadable",
+      "text": "The save of this mod could not be read. No medals are counted in this city."
+    },
+    {
+      "key": "cc_notice.fileNotOpened",
+      "text": "The medal file could not be opened. No medals are counted until you load the city again."
+    },
+    {
+      "key": "cc_tier.anyYear",
+      "text": "any year"
+    },
+    {
+      "key": "cc_tier.before",
+      "text": "before year {0}"
+    },
+    {
+      "key": "cc_tier.months",
+      "text": "for {0} months"
+    },
+    {
+      "key": "cc_later.safe",
+      "text": "Safe city"
+    },
+    {
+      "key": "cc_later.rails",
+      "text": "On rails"
+    },
+    {
+      "key": "cc_later.gateway",
+      "text": "Gateway"
+    },
+    {
+      "key": "cc_later.visitors",
+      "text": "City of visitors"
+    },
+    {
+      "key": "cc_key.window",
+      "text": "City Challenges window"
+    },
+    {
+      "key": "cc_option.guide",
+      "text": "Show the welcome guide"
+    },
+    {
+      "key": "cc_guide.1",
+      "text": "Welcome to City Challenges. Click the medal button in the mods bar. There are six chapters and twenty-four challenges, with bronze, silver and gold medals."
+    },
+    {
+      "key": "cc_guide.2",
+      "text": "Race challenges ask you to reach a goal, and the sooner, the better. Level challenges ask you to reach a harder level."
+    },
+    {
+      "key": "cc_guide.3",
+      "text": "Follow up to three challenges, and they stay on screen. You cannot lose a challenge. A late medal is simply a smaller one."
+    },
+    {
+      "key": "cc_guide.next",
+      "text": "Next"
+    },
+    {
+      "key": "cc_guide.close",
+      "text": "Close"
+    }
+  ]
+}

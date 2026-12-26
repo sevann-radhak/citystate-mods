@@ -1,0 +1,420 @@
+{
+  "entries": [
+    {
+      "key": "cc_mod.name",
+      "text": "City Challenges"
+    },
+    {
+      "key": "cc_window.header",
+      "text": "第 {0} 年"
+    },
+    {
+      "key": "cc_window.medals",
+      "text": "金牌 {0}   银牌 {1}   铜牌 {2}"
+    },
+    {
+      "key": "cc_medal.gold",
+      "text": "金牌"
+    },
+    {
+      "key": "cc_medal.silver",
+      "text": "银牌"
+    },
+    {
+      "key": "cc_medal.bronze",
+      "text": "铜牌"
+    },
+    {
+      "key": "cc_medal.withHelp",
+      "text": "（辅助）"
+    },
+    {
+      "key": "cc_medal.wonIn",
+      "text": "第 {0} 年获得"
+    },
+    {
+      "key": "cc_tier.won",
+      "text": "已获得"
+    },
+    {
+      "key": "cc_tier.inProgress",
+      "text": "进行中"
+    },
+    {
+      "key": "cc_tier.yearPassed",
+      "text": "年份已过"
+    },
+    {
+      "key": "cc_progress.months",
+      "text": "{0} / {1} 个月"
+    },
+    {
+      "key": "cc_status.noData",
+      "text": "这座城市暂无数据"
+    },
+    {
+      "key": "cc_status.gold",
+      "text": "全部完成"
+    },
+    {
+      "key": "cc_status.yearPassed",
+      "text": "已超过年限，无法获得"
+    },
+    {
+      "key": "cc_status.inProgress",
+      "text": "进行中"
+    },
+    {
+      "key": "cc_status.medalYearPassed",
+      "text": "{0}。更高等级的奖牌已超过年限，无法获得。"
+    },
+    {
+      "key": "cc_status.needsPopulation",
+      "text": "需要 {0} 名或更多居民"
+    },
+    {
+      "key": "cc_follow.add",
+      "text": "关注"
+    },
+    {
+      "key": "cc_follow.remove",
+      "text": "取消关注"
+    },
+    {
+      "key": "cc_panel.title",
+      "text": "关注中"
+    },
+    {
+      "key": "cc_chapter.count",
+      "text": "{0}/{1}"
+    },
+    {
+      "key": "cc_chapters.later",
+      "text": "后续章节将随官方游戏更新推出。"
+    },
+    {
+      "key": "cc_notice.medal",
+      "text": "{0}：{1}"
+    },
+    {
+      "key": "cc_notice.medalWithHelp",
+      "text": "{0}：{1}（辅助）"
+    },
+    {
+      "key": "cc_notice.chapterGold",
+      "text": "{0}：全部金牌！"
+    },
+    {
+      "key": "cc_notice.history",
+      "text": "你的城市历史中获得 {0} 枚奖牌"
+    },
+    {
+      "key": "cc_notice.prize",
+      "text": "现金奖励：{0}"
+    },
+    {
+      "key": "cc_chapter.closed",
+      "text": "使用作弊的城市不会获得星级，因此本章节已关闭。"
+    },
+    {
+      "key": "cc_option.panel",
+      "text": "显示关注面板"
+    },
+    {
+      "key": "cc_option.notices",
+      "text": "显示奖牌通知"
+    },
+    {
+      "key": "cc_option.prize",
+      "text": "奖牌现金奖励（默认关闭）"
+    },
+    {
+      "key": "cc_chapter.first-years.name",
+      "text": "初始年代"
+    },
+    {
+      "key": "cc_chapter.race-to-stars.name",
+      "text": "争夺星级"
+    },
+    {
+      "key": "cc_chapter.good-life.name",
+      "text": "美好生活"
+    },
+    {
+      "key": "cc_chapter.green-and-moving.name",
+      "text": "绿色与流动"
+    },
+    {
+      "key": "cc_chapter.world-stage.name",
+      "text": "世界舞台"
+    },
+    {
+      "key": "cc_chapter.small-is-beautiful.name",
+      "text": "小而美"
+    },
+    {
+      "key": "cc_challenge.settlers.name",
+      "text": "定居者"
+    },
+    {
+      "key": "cc_challenge.settlers.description",
+      "text": "达到 1,000 名居民。"
+    },
+    {
+      "key": "cc_challenge.star1.name",
+      "text": "第一颗星"
+    },
+    {
+      "key": "cc_challenge.star1.description",
+      "text": "获得你的第一颗星。"
+    },
+    {
+      "key": "cc_challenge.surplus.name",
+      "text": "收支盈余"
+    },
+    {
+      "key": "cc_challenge.surplus.description",
+      "text": "连续 12 个月收入高于支出。"
+    },
+    {
+      "key": "cc_challenge.debtfree.name",
+      "text": "无债一身轻"
+    },
+    {
+      "key": "cc_challenge.debtfree.description",
+      "text": "没有任何债务。"
+    },
+    {
+      "key": "cc_challenge.star2.name",
+      "text": "第二颗星"
+    },
+    {
+      "key": "cc_challenge.star2.description",
+      "text": "获得两颗星。"
+    },
+    {
+      "key": "cc_challenge.star3.name",
+      "text": "第三颗星"
+    },
+    {
+      "key": "cc_challenge.star3.description",
+      "text": "获得三颗星。"
+    },
+    {
+      "key": "cc_challenge.star4.name",
+      "text": "第四颗星"
+    },
+    {
+      "key": "cc_challenge.star4.description",
+      "text": "获得四颗星。"
+    },
+    {
+      "key": "cc_challenge.star5.name",
+      "text": "第五颗星"
+    },
+    {
+      "key": "cc_challenge.star5.description",
+      "text": "获得五颗星。"
+    },
+    {
+      "key": "cc_challenge.health.name",
+      "text": "健康之城"
+    },
+    {
+      "key": "cc_challenge.health.description",
+      "text": "健康度达到 75 或以上，持续 12 个月。"
+    },
+    {
+      "key": "cc_challenge.education.name",
+      "text": "教育之城"
+    },
+    {
+      "key": "cc_challenge.education.description",
+      "text": "教育度达到 70 或以上，持续 12 个月。"
+    },
+    {
+      "key": "cc_challenge.jobs.name",
+      "text": "人人有工作"
+    },
+    {
+      "key": "cc_challenge.jobs.description",
+      "text": "失业率 5 % 或以下，持续 12、36 和 60 个月。"
+    },
+    {
+      "key": "cc_challenge.qol.name",
+      "text": "生活质量"
+    },
+    {
+      "key": "cc_challenge.qol.description",
+      "text": "生活质量达到 75、80 或 85 或以上。"
+    },
+    {
+      "key": "cc_challenge.air.name",
+      "text": "清新空气"
+    },
+    {
+      "key": "cc_challenge.air.description",
+      "text": "空气质量达到 85、90 或 95 或以上。"
+    },
+    {
+      "key": "cc_challenge.park.name",
+      "text": "一座大公园"
+    },
+    {
+      "key": "cc_challenge.park.description",
+      "text": "公园评分达到 60、75 或 90 或以上。"
+    },
+    {
+      "key": "cc_challenge.cars.name",
+      "text": "告别汽车"
+    },
+    {
+      "key": "cc_challenge.cars.description",
+      "text": "开车上班的劳动者比例为 50 %、40 % 或 25 % 或以下。"
+    },
+    {
+      "key": "cc_challenge.traffic.name",
+      "text": "道路畅通"
+    },
+    {
+      "key": "cc_challenge.traffic.description",
+      "text": "交通流量达到 50、65 或 80 或以上。"
+    },
+    {
+      "key": "cc_challenge.income.name",
+      "text": "比国家更富有"
+    },
+    {
+      "key": "cc_challenge.income.description",
+      "text": "人均收入在世界排名第 75、40 或 10 位。"
+    },
+    {
+      "key": "cc_challenge.hdi.name",
+      "text": "比国家更优秀"
+    },
+    {
+      "key": "cc_challenge.hdi.description",
+      "text": "人类发展指数在世界排名第 75、40 或 10 位。"
+    },
+    {
+      "key": "cc_challenge.middle.name",
+      "text": "中产之城"
+    },
+    {
+      "key": "cc_challenge.middle.description",
+      "text": "中产及以上阶层占 40 %，持续 12 个月。"
+    },
+    {
+      "key": "cc_challenge.treasury.name",
+      "text": "城市金库"
+    },
+    {
+      "key": "cc_challenge.treasury.description",
+      "text": "主权基金达到 1,000,000。"
+    },
+    {
+      "key": "cc_challenge.smalllife.name",
+      "text": "小镇大生活"
+    },
+    {
+      "key": "cc_challenge.smalllife.description",
+      "text": "居民 3,000 至 15,000 人时，生活质量达到 75、80 或 85。"
+    },
+    {
+      "key": "cc_challenge.smallrich.name",
+      "text": "富裕小镇"
+    },
+    {
+      "key": "cc_challenge.smallrich.description",
+      "text": "居民 3,000 至 15,000 人时，人均收入达到 12,000、18,000 或 30,000。"
+    },
+    {
+      "key": "cc_challenge.lowrise.name",
+      "text": "低层之城"
+    },
+    {
+      "key": "cc_challenge.lowrise.description",
+      "text": "居民达到 10,000、25,000 或 50,000 人，且没有超过 6 层的建筑。"
+    },
+    {
+      "key": "cc_challenge.taxes.name",
+      "text": "轻税之城"
+    },
+    {
+      "key": "cc_challenge.taxes.description",
+      "text": "住宅税率最高为 12 %、10 % 或 8 %，且有盈余。"
+    },
+    {
+      "key": "cc_window.now",
+      "text": "当前 {0}"
+    },
+    {
+      "key": "cc_window.waiting",
+      "text": "奖章将在下个月检查。"
+    },
+    {
+      "key": "cc_window.unreadable",
+      "text": "无法读取此模组的存档数据。此城市不会计入任何奖章。"
+    },
+    {
+      "key": "cc_notice.fileNotOpened",
+      "text": "无法打开奖章文件。在重新载入城市之前，不会计入任何奖章。"
+    },
+    {
+      "key": "cc_tier.anyYear",
+      "text": "任意年份"
+    },
+    {
+      "key": "cc_tier.before",
+      "text": "第{0}年之前"
+    },
+    {
+      "key": "cc_tier.months",
+      "text": "持续{0}个月"
+    },
+    {
+      "key": "cc_later.safe",
+      "text": "安全城市"
+    },
+    {
+      "key": "cc_later.rails",
+      "text": "轨道上"
+    },
+    {
+      "key": "cc_later.gateway",
+      "text": "门户"
+    },
+    {
+      "key": "cc_later.visitors",
+      "text": "游客之城"
+    },
+    {
+      "key": "cc_key.window",
+      "text": "City Challenges窗口"
+    },
+    {
+      "key": "cc_option.guide",
+      "text": "显示欢迎指南"
+    },
+    {
+      "key": "cc_guide.1",
+      "text": "欢迎来到City Challenges。点击模组栏中的奖章按钮。共有六个章节和二十四项挑战，可获得铜、银、金奖章。"
+    },
+    {
+      "key": "cc_guide.2",
+      "text": "竞速挑战要求你达成目标，越早越好。等级挑战要求你达到更高的等级。"
+    },
+    {
+      "key": "cc_guide.3",
+      "text": "最多可关注三项挑战，它们会保留在屏幕上。挑战无法失败。奖章来得晚，只是会小一些。"
+    },
+    {
+      "key": "cc_guide.next",
+      "text": "下一步"
+    },
+    {
+      "key": "cc_guide.close",
+      "text": "关闭"
+    }
+  ]
+}

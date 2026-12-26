@@ -1,0 +1,420 @@
+{
+  "entries": [
+    {
+      "key": "cc_mod.name",
+      "text": "City Challenges"
+    },
+    {
+      "key": "cc_window.header",
+      "text": "ปีที่ {0}"
+    },
+    {
+      "key": "cc_window.medals",
+      "text": "ทอง {0}   เงิน {1}   ทองแดง {2}"
+    },
+    {
+      "key": "cc_medal.gold",
+      "text": "เหรียญทอง"
+    },
+    {
+      "key": "cc_medal.silver",
+      "text": "เหรียญเงิน"
+    },
+    {
+      "key": "cc_medal.bronze",
+      "text": "เหรียญทองแดง"
+    },
+    {
+      "key": "cc_medal.withHelp",
+      "text": "(มีตัวช่วย)"
+    },
+    {
+      "key": "cc_medal.wonIn",
+      "text": "ได้ในปีที่ {0}"
+    },
+    {
+      "key": "cc_tier.won",
+      "text": "ได้แล้ว"
+    },
+    {
+      "key": "cc_tier.inProgress",
+      "text": "กำลังทำ"
+    },
+    {
+      "key": "cc_tier.yearPassed",
+      "text": "หมดเวลาตามปี"
+    },
+    {
+      "key": "cc_progress.months",
+      "text": "{0} จาก {1} เดือน"
+    },
+    {
+      "key": "cc_status.noData",
+      "text": "ยังไม่มีข้อมูลของเมืองนี้"
+    },
+    {
+      "key": "cc_status.gold",
+      "text": "ทำครบแล้ว"
+    },
+    {
+      "key": "cc_status.yearPassed",
+      "text": "ไม่ทันตามปีแล้ว"
+    },
+    {
+      "key": "cc_status.inProgress",
+      "text": "กำลังทำ"
+    },
+    {
+      "key": "cc_status.medalYearPassed",
+      "text": "{0} แล้ว เหรียญที่สูงกว่าไม่ทันตามปีแล้ว"
+    },
+    {
+      "key": "cc_status.needsPopulation",
+      "text": "ต้องมีผู้อยู่อาศัยอย่างน้อย {0} คน"
+    },
+    {
+      "key": "cc_follow.add",
+      "text": "ติดตาม"
+    },
+    {
+      "key": "cc_follow.remove",
+      "text": "เลิกติดตาม"
+    },
+    {
+      "key": "cc_panel.title",
+      "text": "กำลังติดตาม"
+    },
+    {
+      "key": "cc_chapter.count",
+      "text": "{0}/{1}"
+    },
+    {
+      "key": "cc_chapters.later",
+      "text": "บทต่อไปจะมาพร้อมการอัปเดตเกมอย่างเป็นทางการ"
+    },
+    {
+      "key": "cc_notice.medal",
+      "text": "{0}: {1}"
+    },
+    {
+      "key": "cc_notice.medalWithHelp",
+      "text": "{0}: {1} (มีตัวช่วย)"
+    },
+    {
+      "key": "cc_notice.chapterGold",
+      "text": "{0}: ได้เหรียญทองทั้งหมด!"
+    },
+    {
+      "key": "cc_notice.history",
+      "text": "{0} เหรียญจากประวัติของเมือง"
+    },
+    {
+      "key": "cc_notice.prize",
+      "text": "เงินรางวัล: {0}"
+    },
+    {
+      "key": "cc_chapter.closed",
+      "text": "เมืองที่โกงจะไม่ได้ดาว จึงปิดบทนี้ไว้"
+    },
+    {
+      "key": "cc_option.panel",
+      "text": "แสดงแผงติดตาม"
+    },
+    {
+      "key": "cc_option.notices",
+      "text": "แสดงการแจ้งเตือนเหรียญ"
+    },
+    {
+      "key": "cc_option.prize",
+      "text": "เงินรางวัลสำหรับเหรียญ (ปิดไว้เป็นค่าเริ่มต้น)"
+    },
+    {
+      "key": "cc_chapter.first-years.name",
+      "text": "ปีแรก"
+    },
+    {
+      "key": "cc_chapter.race-to-stars.name",
+      "text": "แข่งขันเพื่อดาว"
+    },
+    {
+      "key": "cc_chapter.good-life.name",
+      "text": "ชีวิตที่ดี"
+    },
+    {
+      "key": "cc_chapter.green-and-moving.name",
+      "text": "สีเขียวและการเคลื่อนไหว"
+    },
+    {
+      "key": "cc_chapter.world-stage.name",
+      "text": "เวทีโลก"
+    },
+    {
+      "key": "cc_chapter.small-is-beautiful.name",
+      "text": "เล็กแต่งดงาม"
+    },
+    {
+      "key": "cc_challenge.settlers.name",
+      "text": "ผู้ตั้งถิ่นฐาน"
+    },
+    {
+      "key": "cc_challenge.settlers.description",
+      "text": "มีผู้อยู่อาศัยถึง 1,000 คน"
+    },
+    {
+      "key": "cc_challenge.star1.name",
+      "text": "ดวงดาวแรก"
+    },
+    {
+      "key": "cc_challenge.star1.description",
+      "text": "ได้ดาวดวงแรก"
+    },
+    {
+      "key": "cc_challenge.surplus.name",
+      "text": "มีกำไร"
+    },
+    {
+      "key": "cc_challenge.surplus.description",
+      "text": "รายรับมากกว่ารายจ่ายต่อเนื่อง 12 เดือน"
+    },
+    {
+      "key": "cc_challenge.debtfree.name",
+      "text": "ไม่มีหนี้"
+    },
+    {
+      "key": "cc_challenge.debtfree.description",
+      "text": "ไม่มีหนี้สิน"
+    },
+    {
+      "key": "cc_challenge.star2.name",
+      "text": "ดวงดาวที่สอง"
+    },
+    {
+      "key": "cc_challenge.star2.description",
+      "text": "ได้ดาว 2 ดวง"
+    },
+    {
+      "key": "cc_challenge.star3.name",
+      "text": "ดวงดาวที่สาม"
+    },
+    {
+      "key": "cc_challenge.star3.description",
+      "text": "ได้ดาว 3 ดวง"
+    },
+    {
+      "key": "cc_challenge.star4.name",
+      "text": "ดวงดาวที่สี่"
+    },
+    {
+      "key": "cc_challenge.star4.description",
+      "text": "ได้ดาว 4 ดวง"
+    },
+    {
+      "key": "cc_challenge.star5.name",
+      "text": "ดวงดาวที่ห้า"
+    },
+    {
+      "key": "cc_challenge.star5.description",
+      "text": "ได้ดาว 5 ดวง"
+    },
+    {
+      "key": "cc_challenge.health.name",
+      "text": "เมืองที่แข็งแรง"
+    },
+    {
+      "key": "cc_challenge.health.description",
+      "text": "สุขภาพ 75 ขึ้นไปต่อเนื่อง 12 เดือน"
+    },
+    {
+      "key": "cc_challenge.education.name",
+      "text": "เมืองที่มีการศึกษา"
+    },
+    {
+      "key": "cc_challenge.education.description",
+      "text": "การศึกษา 70 ขึ้นไปต่อเนื่อง 12 เดือน"
+    },
+    {
+      "key": "cc_challenge.jobs.name",
+      "text": "มีงานให้ทุกคน"
+    },
+    {
+      "key": "cc_challenge.jobs.description",
+      "text": "อัตราว่างงาน 5 % หรือต่ำกว่า ต่อเนื่อง 12, 36 และ 60 เดือน"
+    },
+    {
+      "key": "cc_challenge.qol.name",
+      "text": "คุณภาพชีวิต"
+    },
+    {
+      "key": "cc_challenge.qol.description",
+      "text": "คุณภาพชีวิต 75, 80 หรือ 85 ขึ้นไป"
+    },
+    {
+      "key": "cc_challenge.air.name",
+      "text": "อากาศสะอาด"
+    },
+    {
+      "key": "cc_challenge.air.description",
+      "text": "คุณภาพอากาศ 85, 90 หรือ 95 ขึ้นไป"
+    },
+    {
+      "key": "cc_challenge.park.name",
+      "text": "สวนสาธารณะที่ดี"
+    },
+    {
+      "key": "cc_challenge.park.description",
+      "text": "คะแนนสวนสาธารณะ 60, 75 หรือ 90 ขึ้นไป"
+    },
+    {
+      "key": "cc_challenge.cars.name",
+      "text": "ทิ้งรถไว้"
+    },
+    {
+      "key": "cc_challenge.cars.description",
+      "text": "คนทำงานที่ขับรถไปทำงาน 50 %, 40 % หรือ 25 % หรือต่ำกว่า"
+    },
+    {
+      "key": "cc_challenge.traffic.name",
+      "text": "ถนนที่คล่องตัว"
+    },
+    {
+      "key": "cc_challenge.traffic.description",
+      "text": "การไหลของการจราจร 50, 65 หรือ 80 ขึ้นไป"
+    },
+    {
+      "key": "cc_challenge.income.name",
+      "text": "รวยกว่าประเทศ"
+    },
+    {
+      "key": "cc_challenge.income.description",
+      "text": "รายได้ต่อคนอยู่อันดับ 75, 40 หรือ 10 ของโลก"
+    },
+    {
+      "key": "cc_challenge.hdi.name",
+      "text": "ดีกว่าประเทศ"
+    },
+    {
+      "key": "cc_challenge.hdi.description",
+      "text": "การพัฒนามนุษย์อยู่อันดับ 75, 40 หรือ 10 ของโลก"
+    },
+    {
+      "key": "cc_challenge.middle.name",
+      "text": "เมืองชนชั้นกลาง"
+    },
+    {
+      "key": "cc_challenge.middle.description",
+      "text": "ชนชั้นกลางและสูง 40 % ต่อเนื่อง 12 เดือน"
+    },
+    {
+      "key": "cc_challenge.treasury.name",
+      "text": "คลังของเมือง"
+    },
+    {
+      "key": "cc_challenge.treasury.description",
+      "text": "กองทุนความมั่งคั่งแห่งชาติ 1,000,000"
+    },
+    {
+      "key": "cc_challenge.smalllife.name",
+      "text": "เมืองเล็กชีวิตใหญ่"
+    },
+    {
+      "key": "cc_challenge.smalllife.description",
+      "text": "คุณภาพชีวิต 75, 80 หรือ 85 เมื่อมีผู้อยู่อาศัย 3,000 ถึง 15,000 คน"
+    },
+    {
+      "key": "cc_challenge.smallrich.name",
+      "text": "เมืองเล็กที่ร่ำรวย"
+    },
+    {
+      "key": "cc_challenge.smallrich.description",
+      "text": "รายได้ต่อคน 12,000, 18,000 หรือ 30,000 เมื่อมีผู้อยู่อาศัย 3,000 ถึง 15,000 คน"
+    },
+    {
+      "key": "cc_challenge.lowrise.name",
+      "text": "เมืองอาคารเตี้ย"
+    },
+    {
+      "key": "cc_challenge.lowrise.description",
+      "text": "ผู้อยู่อาศัย 10,000, 25,000 หรือ 50,000 คน และไม่มีอาคารสูงกว่า 6 ชั้น"
+    },
+    {
+      "key": "cc_challenge.taxes.name",
+      "text": "ภาษีเบา"
+    },
+    {
+      "key": "cc_challenge.taxes.description",
+      "text": "ภาษีที่อยู่อาศัยสูงสุด 12 %, 10 % หรือ 8 % และมีกำไร"
+    },
+    {
+      "key": "cc_window.now",
+      "text": "ตอนนี้ {0}"
+    },
+    {
+      "key": "cc_window.waiting",
+      "text": "เหรียญจะถูกตรวจในเดือนถัดไป"
+    },
+    {
+      "key": "cc_window.unreadable",
+      "text": "อ่านข้อมูลที่บันทึกของมอดนี้ไม่ได้ เมืองนี้จะไม่นับเหรียญใดๆ"
+    },
+    {
+      "key": "cc_notice.fileNotOpened",
+      "text": "เปิดไฟล์เหรียญไม่ได้ จะไม่นับเหรียญจนกว่าคุณจะโหลดเมืองอีกครั้ง"
+    },
+    {
+      "key": "cc_tier.anyYear",
+      "text": "ปีใดก็ได้"
+    },
+    {
+      "key": "cc_tier.before",
+      "text": "ก่อนปีที่ {0}"
+    },
+    {
+      "key": "cc_tier.months",
+      "text": "เป็นเวลา {0} เดือน"
+    },
+    {
+      "key": "cc_later.safe",
+      "text": "เมืองปลอดภัย"
+    },
+    {
+      "key": "cc_later.rails",
+      "text": "บนราง"
+    },
+    {
+      "key": "cc_later.gateway",
+      "text": "ประตูสู่"
+    },
+    {
+      "key": "cc_later.visitors",
+      "text": "เมืองของผู้มาเยือน"
+    },
+    {
+      "key": "cc_key.window",
+      "text": "หน้าต่าง City Challenges"
+    },
+    {
+      "key": "cc_option.guide",
+      "text": "แสดงคู่มือต้อนรับ"
+    },
+    {
+      "key": "cc_guide.1",
+      "text": "ยินดีต้อนรับสู่ City Challenges คลิกปุ่มเหรียญในแถบมอด มีหกบทและยี่สิบสี่ความท้าทาย พร้อมเหรียญทองแดง เงิน และทอง"
+    },
+    {
+      "key": "cc_guide.2",
+      "text": "ความท้าทายแบบแข่งขันให้คุณไปถึงเป้าหมาย ยิ่งเร็วยิ่งดี ความท้าทายแบบระดับให้คุณไปถึงระดับที่ยากขึ้น"
+    },
+    {
+      "key": "cc_guide.3",
+      "text": "ติดตามความท้าทายได้สูงสุดสามรายการ และจะแสดงบนหน้าจอ คุณแพ้ความท้าทายไม่ได้ เหรียญที่ได้ช้าก็แค่เล็กลง"
+    },
+    {
+      "key": "cc_guide.next",
+      "text": "ถัดไป"
+    },
+    {
+      "key": "cc_guide.close",
+      "text": "ปิด"
+    }
+  ]
+}

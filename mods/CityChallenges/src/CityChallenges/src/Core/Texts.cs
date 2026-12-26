@@ -1,0 +1,156 @@
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+
+namespace CityChallenges.Core
+{
+    /// <summary>The mod name. One constant: window, notices, and the "What's new" tutorial title use it.</summary>
+    public static class ModInfo
+    {
+        public const string Name = "City Challenges";
+
+        /// <summary>Title of the update tutorial. Always carries the mod name.</summary>
+        public static string WhatsNewTitle
+        {
+            get { return "What's new in " + Name; }
+        }
+    }
+
+    /// <summary>Keys of the text file (Loc/English.json). Challenge and chapter keys are built per id.</summary>
+    public static class TextKeys
+    {
+        public const string ModName = "mod.name";
+        public const string WindowHeader = "window.header";
+        public const string WindowMedals = "window.medals";
+        public const string MedalGold = "medal.gold";
+        public const string MedalSilver = "medal.silver";
+        public const string MedalBronze = "medal.bronze";
+        public const string MedalWithHelp = "medal.withHelp";
+        public const string MedalWonIn = "medal.wonIn";
+        public const string TierWon = "tier.won";
+        public const string TierInProgress = "tier.inProgress";
+        public const string TierYearPassed = "tier.yearPassed";
+        public const string ProgressMonths = "progress.months";
+        public const string StatusNoData = "status.noData";
+        public const string StatusGold = "status.gold";
+        public const string StatusYearPassed = "status.yearPassed";
+        public const string StatusInProgress = "status.inProgress";
+        public const string StatusMedalYearPassed = "status.medalYearPassed";
+        public const string StatusNeedsPopulation = "status.needsPopulation";
+        public const string FollowAdd = "follow.add";
+        public const string FollowRemove = "follow.remove";
+        public const string PanelTitle = "panel.title";
+        public const string ChapterCount = "chapter.count";
+        public const string ChaptersLater = "chapters.later";
+        public const string NoticeMedal = "notice.medal";
+        public const string NoticeMedalWithHelp = "notice.medalWithHelp";
+        public const string NoticeChapterGold = "notice.chapterGold";
+        public const string NoticeHistory = "notice.history";
+        public const string NoticePrize = "notice.prize";
+        public const string ChapterClosed = "chapter.closed";
+        public const string OptionPanel = "option.panel";
+        public const string OptionNotices = "option.notices";
+        public const string OptionPrize = "option.prize";
+        public const string WindowNow = "window.now";
+        public const string WindowWaiting = "window.waiting";
+        public const string WindowUnreadable = "window.unreadable";
+        public const string NoticeFileNotOpened = "notice.fileNotOpened";
+        public const string TierAnyYear = "tier.anyYear";
+        public const string TierBefore = "tier.before";
+        public const string TierMonths = "tier.months";
+        public const string LaterSafe = "later.safe";
+        public const string LaterRails = "later.rails";
+        public const string LaterGateway = "later.gateway";
+        public const string LaterVisitors = "later.visitors";
+        public const string KeyWindow = "key.window";
+        public const string OptionGuide = "option.guide";
+        public const string Guide1 = "guide.1";
+        public const string Guide2 = "guide.2";
+        public const string Guide3 = "guide.3";
+        public const string GuideNext = "guide.next";
+        public const string GuideClose = "guide.close";
+
+        /// <summary>Every fixed key. A test checks that the English file has each one.</summary>
+        public static readonly string[] Fixed =
+        {
+            ModName, WindowHeader, WindowMedals, MedalGold, MedalSilver, MedalBronze, MedalWithHelp, MedalWonIn,
+            TierWon, TierInProgress, TierYearPassed, ProgressMonths, StatusNoData, StatusGold, StatusYearPassed,
+            StatusInProgress, StatusMedalYearPassed, StatusNeedsPopulation, FollowAdd, FollowRemove, PanelTitle, ChapterCount, ChaptersLater, NoticeMedal,
+            NoticeMedalWithHelp, NoticeChapterGold, NoticeHistory, NoticePrize, ChapterClosed, OptionPanel,
+            OptionNotices, OptionPrize,
+            WindowNow, WindowWaiting, WindowUnreadable, NoticeFileNotOpened, TierAnyYear, TierBefore, TierMonths, LaterSafe, LaterRails,
+            LaterGateway, LaterVisitors, KeyWindow, OptionGuide, Guide1, Guide2, Guide3, GuideNext, GuideClose
+        };
+
+        public static string ChallengeName(string id) { return "challenge." + id + ".name"; }
+        public static string ChallengeDescription(string id) { return "challenge." + id + ".description"; }
+        public static string ChapterName(string id) { return "chapter." + id + ".name"; }
+    }
+
+    /// <summary>
+    /// Text by key, with {0}, {1} ... placeholders. A missing key gives "[key]" so the gap is visible.
+    /// </summary>
+    public sealed class TextTable
+    {
+        private readonly Dictionary<string, string> _values;
+
+        public TextTable(IDictionary<string, string> values)
+        {
+            if (values == null) throw new ArgumentNullException("values");
+            _values = new Dictionary<string, string>(values);
+        }
+
+        /// <summary>Prefix of every key in a language file. Core keys have no prefix: Parse removes it.</summary>
+        public const string KeyPrefix = "cc_";
+
+        /// <summary>
+        /// Reads a language file in the Fire Department form: {"entries":[{"key":"cc_...","text":"..."}]}.
+        /// The prefix is removed from each key. Throws FormatException on bad content, a key without the
+        /// prefix, a missing text, or a key given twice.
+        /// </summary>
+        public static TextTable Parse(string json)
+        {
+            var root = Json.Parse(json) as Dictionary<string, object>;
+            if (root == null) throw new FormatException("Texts must be one JSON object.");
+
+            var list = root.ContainsKey("entries") ? root["entries"] as List<object> : null;
+            if (list == null) throw new FormatException("Texts must have an 'entries' array.");
+
+            var values = new Dictionary<string, string>();
+            foreach (object item in list)
+            {
+                var entry = item as Dictionary<string, object>;
+                if (entry == null) throw new FormatException("Each entry must be an object.");
+
+                var key = entry.ContainsKey("key") ? entry["key"] as string : null;
+                var text = entry.ContainsKey("text") ? entry["text"] as string : null;
+                if (string.IsNullOrEmpty(key)) throw new FormatException("Entry has no key.");
+                if (!key.StartsWith(KeyPrefix, StringComparison.Ordinal) || key.Length == KeyPrefix.Length)
+                    throw new FormatException("Key '" + key + "' has no '" + KeyPrefix + "' prefix.");
+                string bare = key.Substring(KeyPrefix.Length);
+                if (text == null) throw new FormatException("Text '" + key + "' is not a string.");
+                if (values.ContainsKey(bare)) throw new FormatException("Key '" + key + "' is given twice.");
+                values[bare] = text;
+            }
+            return new TextTable(values);
+        }
+
+        public IEnumerable<string> Keys
+        {
+            get { return _values.Keys; }
+        }
+
+        public bool Has(string key)
+        {
+            return _values.ContainsKey(key);
+        }
+
+        public string Get(string key, params object[] args)
+        {
+            string template;
+            if (!_values.TryGetValue(key, out template)) return "[" + key + "]";
+            if (args == null || args.Length == 0) return template;
+            return string.Format(CultureInfo.InvariantCulture, template, args);
+        }
+    }
+}

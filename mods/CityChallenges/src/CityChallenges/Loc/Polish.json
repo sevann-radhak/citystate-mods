@@ -1,0 +1,420 @@
+{
+  "entries": [
+    {
+      "key": "cc_mod.name",
+      "text": "City Challenges"
+    },
+    {
+      "key": "cc_window.header",
+      "text": "Rok {0}"
+    },
+    {
+      "key": "cc_window.medals",
+      "text": "Złoto {0}   Srebro {1}   Brąz {2}"
+    },
+    {
+      "key": "cc_medal.gold",
+      "text": "Złoto"
+    },
+    {
+      "key": "cc_medal.silver",
+      "text": "Srebro"
+    },
+    {
+      "key": "cc_medal.bronze",
+      "text": "Brąz"
+    },
+    {
+      "key": "cc_medal.withHelp",
+      "text": "z pomocą"
+    },
+    {
+      "key": "cc_medal.wonIn",
+      "text": "zdobyty w roku {0}"
+    },
+    {
+      "key": "cc_tier.won",
+      "text": "zdobyte"
+    },
+    {
+      "key": "cc_tier.inProgress",
+      "text": "w toku"
+    },
+    {
+      "key": "cc_tier.yearPassed",
+      "text": "rok minął"
+    },
+    {
+      "key": "cc_progress.months",
+      "text": "{0} z {1} miesięcy"
+    },
+    {
+      "key": "cc_status.noData",
+      "text": "Brak danych dla tego miasta"
+    },
+    {
+      "key": "cc_status.gold",
+      "text": "Wszystko zdobyte"
+    },
+    {
+      "key": "cc_status.yearPassed",
+      "text": "Nie da się już zdobyć na czas"
+    },
+    {
+      "key": "cc_status.inProgress",
+      "text": "W toku"
+    },
+    {
+      "key": "cc_status.medalYearPassed",
+      "text": "{0}. Wyższych medali nie da się już zdobyć na czas."
+    },
+    {
+      "key": "cc_status.needsPopulation",
+      "text": "Wymaga co najmniej {0} mieszkańców"
+    },
+    {
+      "key": "cc_follow.add",
+      "text": "Śledź"
+    },
+    {
+      "key": "cc_follow.remove",
+      "text": "Przestań śledzić"
+    },
+    {
+      "key": "cc_panel.title",
+      "text": "Śledzone"
+    },
+    {
+      "key": "cc_chapter.count",
+      "text": "{0}/{1}"
+    },
+    {
+      "key": "cc_chapters.later",
+      "text": "Kolejne rozdziały pojawią się wraz z oficjalnymi aktualizacjami gry."
+    },
+    {
+      "key": "cc_notice.medal",
+      "text": "{0}: medal {1}"
+    },
+    {
+      "key": "cc_notice.medalWithHelp",
+      "text": "{0}: medal {1} (z pomocą)"
+    },
+    {
+      "key": "cc_notice.chapterGold",
+      "text": "{0}: same złoto!"
+    },
+    {
+      "key": "cc_notice.history",
+      "text": "{0} medali z historii twojego miasta"
+    },
+    {
+      "key": "cc_notice.prize",
+      "text": "Nagroda pieniężna: {0}"
+    },
+    {
+      "key": "cc_chapter.closed",
+      "text": "Gwiazdek nie dostaje miasto, które oszukiwało, dlatego ten rozdział jest zamknięty."
+    },
+    {
+      "key": "cc_option.panel",
+      "text": "Pokaż panel śledzenia"
+    },
+    {
+      "key": "cc_option.notices",
+      "text": "Pokaż powiadomienia o medalach"
+    },
+    {
+      "key": "cc_option.prize",
+      "text": "Nagroda pieniężna za medale (domyślnie wyłączona)"
+    },
+    {
+      "key": "cc_chapter.first-years.name",
+      "text": "Pierwsze lata"
+    },
+    {
+      "key": "cc_chapter.race-to-stars.name",
+      "text": "Wyścig do gwiazd"
+    },
+    {
+      "key": "cc_chapter.good-life.name",
+      "text": "Dobre życie"
+    },
+    {
+      "key": "cc_chapter.green-and-moving.name",
+      "text": "Zielone i w ruchu"
+    },
+    {
+      "key": "cc_chapter.world-stage.name",
+      "text": "Scena świata"
+    },
+    {
+      "key": "cc_chapter.small-is-beautiful.name",
+      "text": "Małe jest piękne"
+    },
+    {
+      "key": "cc_challenge.settlers.name",
+      "text": "Osadnicy"
+    },
+    {
+      "key": "cc_challenge.settlers.description",
+      "text": "Osiągnij 1 000 mieszkańców."
+    },
+    {
+      "key": "cc_challenge.star1.name",
+      "text": "Pierwsza gwiazdka"
+    },
+    {
+      "key": "cc_challenge.star1.description",
+      "text": "Zdobądź pierwszą gwiazdkę."
+    },
+    {
+      "key": "cc_challenge.surplus.name",
+      "text": "Na plusie"
+    },
+    {
+      "key": "cc_challenge.surplus.description",
+      "text": "Utrzymaj dochody powyżej wydatków przez 12 miesięcy."
+    },
+    {
+      "key": "cc_challenge.debtfree.name",
+      "text": "Bez długów"
+    },
+    {
+      "key": "cc_challenge.debtfree.description",
+      "text": "Nie miej długów."
+    },
+    {
+      "key": "cc_challenge.star2.name",
+      "text": "Druga gwiazdka"
+    },
+    {
+      "key": "cc_challenge.star2.description",
+      "text": "Zdobądź dwie gwiazdki."
+    },
+    {
+      "key": "cc_challenge.star3.name",
+      "text": "Trzecia gwiazdka"
+    },
+    {
+      "key": "cc_challenge.star3.description",
+      "text": "Zdobądź trzy gwiazdki."
+    },
+    {
+      "key": "cc_challenge.star4.name",
+      "text": "Czwarta gwiazdka"
+    },
+    {
+      "key": "cc_challenge.star4.description",
+      "text": "Zdobądź cztery gwiazdki."
+    },
+    {
+      "key": "cc_challenge.star5.name",
+      "text": "Piąta gwiazdka"
+    },
+    {
+      "key": "cc_challenge.star5.description",
+      "text": "Zdobądź pięć gwiazdek."
+    },
+    {
+      "key": "cc_challenge.health.name",
+      "text": "Zdrowe miasto"
+    },
+    {
+      "key": "cc_challenge.health.description",
+      "text": "Zdrowie na poziomie 75 lub wyżej przez 12 miesięcy."
+    },
+    {
+      "key": "cc_challenge.education.name",
+      "text": "Wykształcone miasto"
+    },
+    {
+      "key": "cc_challenge.education.description",
+      "text": "Edukacja na poziomie 70 lub wyżej przez 12 miesięcy."
+    },
+    {
+      "key": "cc_challenge.jobs.name",
+      "text": "Praca dla wszystkich"
+    },
+    {
+      "key": "cc_challenge.jobs.description",
+      "text": "Bezrobocie 5 % lub mniej przez 12, 36 i 60 miesięcy."
+    },
+    {
+      "key": "cc_challenge.qol.name",
+      "text": "Jakość życia"
+    },
+    {
+      "key": "cc_challenge.qol.description",
+      "text": "Jakość życia 75, 80 lub 85 albo wyżej."
+    },
+    {
+      "key": "cc_challenge.air.name",
+      "text": "Czyste powietrze"
+    },
+    {
+      "key": "cc_challenge.air.description",
+      "text": "Czyste powietrze 85, 90 lub 95 albo wyżej."
+    },
+    {
+      "key": "cc_challenge.park.name",
+      "text": "Jeden wielki park"
+    },
+    {
+      "key": "cc_challenge.park.description",
+      "text": "Wynik parku 60, 75 lub 90 albo wyżej."
+    },
+    {
+      "key": "cc_challenge.cars.name",
+      "text": "Zostaw samochód"
+    },
+    {
+      "key": "cc_challenge.cars.description",
+      "text": "Pracownicy dojeżdżający do pracy samochodem: 50 %, 40 % lub 25 % albo mniej."
+    },
+    {
+      "key": "cc_challenge.traffic.name",
+      "text": "Płynne ulice"
+    },
+    {
+      "key": "cc_challenge.traffic.description",
+      "text": "Przepływ ruchu 50, 65 lub 80 albo wyżej."
+    },
+    {
+      "key": "cc_challenge.income.name",
+      "text": "Bogatsze od państw"
+    },
+    {
+      "key": "cc_challenge.income.description",
+      "text": "Dochód na mieszkańca na miejscu 75, 40 lub 10 na świecie."
+    },
+    {
+      "key": "cc_challenge.hdi.name",
+      "text": "Lepsze od państw"
+    },
+    {
+      "key": "cc_challenge.hdi.description",
+      "text": "Rozwój społeczny na miejscu 75, 40 lub 10 na świecie."
+    },
+    {
+      "key": "cc_challenge.middle.name",
+      "text": "Miasto klasy średniej"
+    },
+    {
+      "key": "cc_challenge.middle.description",
+      "text": "40 % klasy średniej i wyższej przez 12 miesięcy."
+    },
+    {
+      "key": "cc_challenge.treasury.name",
+      "text": "Skarbiec miasta"
+    },
+    {
+      "key": "cc_challenge.treasury.description",
+      "text": "Fundusz rezerwowy w wysokości 1 000 000."
+    },
+    {
+      "key": "cc_challenge.smalllife.name",
+      "text": "Małe miasteczko, duże życie"
+    },
+    {
+      "key": "cc_challenge.smalllife.description",
+      "text": "Jakość życia 75, 80 lub 85 przy 3 000 do 15 000 mieszkańców."
+    },
+    {
+      "key": "cc_challenge.smallrich.name",
+      "text": "Bogate miasteczko"
+    },
+    {
+      "key": "cc_challenge.smallrich.description",
+      "text": "Dochód na mieszkańca 12 000, 18 000 lub 30 000 przy 3 000 do 15 000 mieszkańców."
+    },
+    {
+      "key": "cc_challenge.lowrise.name",
+      "text": "Miasto niskiej zabudowy"
+    },
+    {
+      "key": "cc_challenge.lowrise.description",
+      "text": "10 000, 25 000 lub 50 000 mieszkańców, bez budynków wyższych niż 6 pięter."
+    },
+    {
+      "key": "cc_challenge.taxes.name",
+      "text": "Niskie podatki"
+    },
+    {
+      "key": "cc_challenge.taxes.description",
+      "text": "Najwyższy podatek od nieruchomości mieszkalnych 12 %, 10 % lub 8 % przy nadwyżce."
+    },
+    {
+      "key": "cc_window.now",
+      "text": "Teraz {0}"
+    },
+    {
+      "key": "cc_window.waiting",
+      "text": "Medale są sprawdzane w następnym miesiącu."
+    },
+    {
+      "key": "cc_window.unreadable",
+      "text": "Nie udało się odczytać zapisu tego modu. W tym mieście nie są liczone żadne medale."
+    },
+    {
+      "key": "cc_notice.fileNotOpened",
+      "text": "Nie udało się otworzyć pliku z medalami. Medale nie są liczone, dopóki nie wczytasz miasta ponownie."
+    },
+    {
+      "key": "cc_tier.anyYear",
+      "text": "dowolny rok"
+    },
+    {
+      "key": "cc_tier.before",
+      "text": "przed rokiem {0}"
+    },
+    {
+      "key": "cc_tier.months",
+      "text": "przez {0} miesięcy"
+    },
+    {
+      "key": "cc_later.safe",
+      "text": "Bezpieczne miasto"
+    },
+    {
+      "key": "cc_later.rails",
+      "text": "Na torach"
+    },
+    {
+      "key": "cc_later.gateway",
+      "text": "Brama"
+    },
+    {
+      "key": "cc_later.visitors",
+      "text": "Miasto odwiedzających"
+    },
+    {
+      "key": "cc_key.window",
+      "text": "Okno City Challenges"
+    },
+    {
+      "key": "cc_option.guide",
+      "text": "Pokaż przewodnik powitalny"
+    },
+    {
+      "key": "cc_guide.1",
+      "text": "Witaj w City Challenges. Kliknij przycisk medalu na pasku modów. Są sześć rozdziałów i dwadzieścia cztery wyzwania, z medalami brązowymi, srebrnymi i złotymi."
+    },
+    {
+      "key": "cc_guide.2",
+      "text": "Wyzwania wyścigowe wymagają osiągnięcia celu, im szybciej, tym lepiej. Wyzwania poziomów wymagają osiągnięcia trudniejszego poziomu."
+    },
+    {
+      "key": "cc_guide.3",
+      "text": "Możesz śledzić do trzech wyzwań, a pozostają one na ekranie. Wyzwania nie da się przegrać. Późny medal jest po prostu mniejszy."
+    },
+    {
+      "key": "cc_guide.next",
+      "text": "Dalej"
+    },
+    {
+      "key": "cc_guide.close",
+      "text": "Zamknij"
+    }
+  ]
+}
