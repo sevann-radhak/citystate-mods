@@ -2,7 +2,15 @@
 
 A read-only advisor for Citystate Metropolis. It shows public services, explains problems, and proposes where to build next. It never changes the city.
 
-**Version:** 1.8.1 · **Languages:** 14 · **Tests:** 1989 (+29 local contract tests) · **License:** MIT
+**Version:** 1.9.0 · **Languages:** 14 · **Tests:** 2008 (+29 local contract tests) · **License:** MIT
+
+## Changes in 1.9.0
+
+- **Folding home card.** The "–" on the title folds the home card to a small button with the icon. Open it again with that button. "See its class" hides only that building.
+- **Toolbar button.** City Advisor is on the game's toolbar all the time, next to the floating icon.
+- **Key U fix.** U hides City Advisor also when a menu is already open.
+- **Land tax row.** The city's finance table shows "Land tax": the game's money per lot tile (0.50 by default) and the monthly income.
+- **Tutorials.** What's new: three 1.9.0 cards (fold, toolbar, key U), at most 15 s from any older version. The welcome tour does not change.
 
 ## Changes in 1.8.1
 

@@ -2277,8 +2277,16 @@
       "text": "{0}%: {1} pro Monat"
     },
     {
+      "key": "cityadvisor.city.tax.landRate",
+      "text": "{0} pro Grundstücksfeld"
+    },
+    {
       "key": "cityadvisor.city.tax.nobody",
       "text": "Diese Steuer zahlt gerade niemand."
+    },
+    {
+      "key": "cityadvisor.city.tax.land",
+      "text": "Grundsteuer"
     },
     {
       "key": "cityadvisor.city.tax.lowIncome",
@@ -4521,6 +4529,10 @@
       "text": "Ihre Klasse zeigen"
     },
     {
+      "key": "cityadvisor.home.unfold",
+      "text": "Vermögen des Gebäudes zeigen"
+    },
+    {
       "key": "cityadvisor.home.formulaChanged",
       "text": "Das Spiel oder ein anderer Mod hat diese Formel geändert. Die Aufschlüsselung bleibt verborgen, damit nie falsche Zahlen erscheinen."
     },
@@ -5415,6 +5427,30 @@
     {
       "key": "cityadvisor.whatsnew.v181.keys.body",
       "text": "City Advisor meldet, wenn eine andere Mod seine Taste nutzt."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v190.fold.title",
+      "text": "Einklappbare Karte"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v190.fold.body",
+      "text": "Gebäudekarte zu einem Knopf einklappen und wieder öffnen."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v190.toolbar.title",
+      "text": "Werkzeugleisten-Knopf"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v190.toolbar.body",
+      "text": "City Advisor ist auch in der Werkzeugleiste."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v190.f1.title",
+      "text": "Taste U korrigiert"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v190.f1.body",
+      "text": "Bei offenem Menü blendet U auch City Advisor aus."
     }
   ]
 }

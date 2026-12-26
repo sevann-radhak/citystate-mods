@@ -2277,8 +2277,16 @@
       "text": "{0}% : {1} par mois"
     },
     {
+      "key": "cityadvisor.city.tax.landRate",
+      "text": "{0} par case de lot"
+    },
+    {
       "key": "cityadvisor.city.tax.nobody",
       "text": "Personne ne paie cet impôt pour le moment."
+    },
+    {
+      "key": "cityadvisor.city.tax.land",
+      "text": "Impôt foncier"
     },
     {
       "key": "cityadvisor.city.tax.lowIncome",
@@ -4521,6 +4529,10 @@
       "text": "Voir sa classe"
     },
     {
+      "key": "cityadvisor.home.unfold",
+      "text": "Voir la richesse du bâtiment"
+    },
+    {
       "key": "cityadvisor.home.formulaChanged",
       "text": "Le jeu ou un autre mod a modifié cette formule. Le détail reste masqué pour ne jamais afficher de chiffres faux."
     },
@@ -5415,6 +5427,30 @@
     {
       "key": "cityadvisor.whatsnew.v181.keys.body",
       "text": "City Advisor vous avertit si un autre mod utilise sa touche."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v190.fold.title",
+      "text": "Carte pliable"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v190.fold.body",
+      "text": "Plie la carte d'un bâtiment en bouton."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v190.toolbar.title",
+      "text": "Bouton de la barre"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v190.toolbar.body",
+      "text": "Aussi dans la barre d'outils du jeu."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v190.f1.title",
+      "text": "Touche U corrigée"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v190.f1.body",
+      "text": "Avec un menu ouvert, U cache aussi City Advisor."
     }
   ]
 }

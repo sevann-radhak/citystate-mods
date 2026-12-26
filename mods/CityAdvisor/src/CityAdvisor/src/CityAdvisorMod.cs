@@ -127,6 +127,7 @@ namespace CityAdvisor.src
 
         private bool cityReady;
         private bool busy;        // Another game tool or menu is open
+        private bool uiOff;       // 1.9.0 D: the game's UI was hidden (key U) at the last tick
         private bool focusAll;   // The focus shows the homes of all the city alerts
         private int focusAllCount;
         private const string FocusAllId = "focus|all";
@@ -427,6 +428,11 @@ namespace CityAdvisor.src
             return GameServices.Money(value);
         }
 
+        string IPanelHost.MoneyCents(float value)
+        {
+            return GameServices.MoneyCents(value);
+        }
+
         string IPanelHost.GameText(string key)
         {
             return GameServices.GameText(key) ?? key;
@@ -610,6 +616,7 @@ namespace CityAdvisor.src
             catchmentHidden = false;
             busy = false;
             uiHidden = false;
+            uiOff = false;
             monthDue = false;
             CityAdvisor.src.Game.CityOverviewReader.BalanceConfirmed = false;   // 1.3.0: provisional until the first new month
             // Trend arrows: Unicode when the game font has the glyphs (fallbacks included), plain signs otherwise.
@@ -623,7 +630,7 @@ namespace CityAdvisor.src
             vehicleMarkers.Create(map, OnVehicleClicked);
             follow.Clear();
             card.Create(map.VehicleCardRect, ToggleFollow, ClearVehicle, GoToDestination, ToggleRoute);   // 1.8.1: its own canvas
-            homeCard.Create(map.CardRect, CloseHomeCard, OpenCityClass);   // 1.7.0 A6: its own canvas, at the windows' order
+            homeCard.Create(map.CardRect, FoldHomeCard, HideHomeCard, OpenCityClass, UnfoldHomeCard);   // 1.7.0 A6: its own canvas, at the windows' order (1.9.0 A: fold, unfold)
             homeCardLot = homeCardClosedLot = homeCardForcedLot = -1;
             lotQueueContradictions = lotRuleContradictions = lotWorkContradictions = lotBrakeContradictions = 0;
             lotHeldLot = -1;
@@ -638,12 +645,11 @@ namespace CityAdvisor.src
             _ = host.AddComponent<CityAdvisorRunner>();
             string iconPath = Path.Combine(Folder, "icon.png");
             Sprite icon = File.Exists(iconPath) ? SGModAPI.LoadSprite(iconPath) : null;
+            modIcon = icon;   // 1.9.0 A: the folded home card shows it
             string tooltip = formatter.Get(TextKeys.ToolbarTooltip);
-            // Our own floating icon first. The game's toolbar button is only the fallback.
-            if (!button.Create(icon, tooltip))
-            {
-                toolButton = SGModAPI.AddToolButton(icon, tooltip, TogglePanel);   // 1.7.0 A4: kept, hidden while the game is busy
-            }
+            // Our own floating icon, and (1.9.0 C) the game's toolbar button too, always: it hides with the game's windows (Tick).
+            _ = button.Create(icon, tooltip);
+            toolButton = SGModAPI.AddToolButton(icon, tooltip, TogglePanel);   // 1.7.0 A4: hidden while the game is busy
         }
 
         public override void OnCityReady(bool loadedFromSave)
@@ -719,6 +725,7 @@ namespace CityAdvisor.src
             catchmentHidden = false;
             busy = false;
             uiHidden = false;
+            uiOff = false;
             // The next city starts clean: F6 before its first scan must not draw the old city (audit B-01).
             report = Empty();
             zoneGuide = null;
@@ -884,6 +891,19 @@ namespace CityAdvisor.src
             if (toolButton != null && toolButton.gameObject.activeSelf == busy)
             {
                 toolButton.gameObject.SetActive(!busy);
+                if (!busy)
+                {
+                    // The game's ShowModButtons turns the mod's button off when no tool button is active, which is the case after a tool switch
+                    // made while busy. Calling it again shows the button (PC2 test of 1.9.0: the button stayed hidden until the bar was reopened).
+                    try
+                    {
+                        ToolManager._.ShowModButtons();
+                    }
+                    catch (System.Exception)
+                    {
+                        // No tool manager in this city: the button stays as the game set it.
+                    }
+                }
             }
             TickWidening();   // 1.7.0 B5.5: one step a frame while the corridor card is the focus
             // 1.7.0 A4 step 1: the canvases are logged once per city, with diagnostics on, when the map has had time to build them.
@@ -916,12 +936,20 @@ namespace CityAdvisor.src
             }
 
             // A game tool or menu, or the game UI hidden by the player (key U): the mod hides too.
-            bool nowBusy = Game.GameBusy.IsBusy() || Game.GameBusy.GameUiHidden();
+            bool gameUiOff = Game.GameBusy.GameUiHidden();
+            bool nowBusy = Game.GameBusy.IsBusy() || gameUiOff;
+            // 1.9.0 D: U pressed while a menu is already open: busy does not change, so the mod hides here too.
+            bool uiJustOff = gameUiOff && !uiOff;
+            uiOff = gameUiOff;
             if (nowBusy != busy)
             {
                 busy = nowBusy;
                 // A game build tool alone keeps the plan pin on the map; any menu, loading or confirmation hides it too.
                 if (busy) { HideForTool(Game.GameBusy.ToolOnly() && activePlan?.Plan?.Site != null); } else { ShowAfterTool(); }
+            }
+            else if (uiJustOff)
+            {
+                HideForTool(false);
             }
             if (busy && toolPlan)
             {
@@ -2570,6 +2598,8 @@ namespace CityAdvisor.src
             settings.showNatureSources = fresh.showNatureSources;
             settings.showLowNature = fresh.showLowNature;
             settings.homeCard = fresh.homeCard;
+            settings.homeCardFolded = fresh.homeCardFolded;   // 1.9.0 A: the card opens again
+            homeCardNextRead = 0f;
             settings.fleetLayers = new List<FleetLayerSettings>();
             foreach (FleetKind kind in FleetKinds.All)
             {
@@ -3439,6 +3469,8 @@ namespace CityAdvisor.src
         private int homeCardClosedLot = -1;   // The player closed the card of this home: it comes back with another home
         private int homeCardForcedLot = -1;   // "Go" from a list: the card is shown with the option off too
         private float homeCardForcedAt;
+        private bool homeCardFoldable;        // 1.9.0 A: the folded home has a card (read once a second, no lot list)
+        private Sprite modIcon;               // 1.9.0 A: the mod's icon, for the folded button
         private float homeCardNextRead;
         private bool homeCardRectLogged;
         private const float HomeCardSeconds = 1f;
@@ -3471,7 +3503,9 @@ namespace CityAdvisor.src
             {
                 homeCardClosedLot = -1;
             }
-            if (lot == homeCardClosedLot || (!settings.homeCard && lot != homeCardForcedLot))
+            // 1.9.0 A: hidden (this home, or the option off), folded to its button, or open. "Go" from a list is open, even folded.
+            HomeCardState state = HomeCardDecision.Decide(true, lot == homeCardClosedLot, lot == homeCardForcedLot, settings.homeCard, settings.homeCardFolded);
+            if (state == HomeCardState.Hidden)
             {
                 homeCard.Hide();
                 NoteHomeCard(lot, lot == homeCardClosedLot ? "closed by the player" : "off in the settings");
@@ -3480,7 +3514,24 @@ namespace CityAdvisor.src
                 return;
             }
 
-            if (Time.unscaledTime >= homeCardNextRead)
+            if (state == HomeCardState.Folded)
+            {
+                // Folded: the card is not read and no list is read; only whether the home has a card, once a second.
+                ForgetLotList();
+                if (Time.unscaledTime >= homeCardNextRead)
+                {
+                    homeCardNextRead = Time.unscaledTime + HomeCardSeconds;
+                    homeCardFoldable = HomeWealthReader.ReadOne(lot) != null;
+                    NoteHomeCard(lot, homeCardFoldable ? "folded" : "no data for this lot");
+                }
+                if (!homeCardFoldable)
+                {
+                    homeCard.Hide();   // Nothing to show: no button
+                    return;
+                }
+                homeCard.SetFolded(modIcon, formatter.Get(WealthKeys.HomeUnfold));
+            }
+            else if (Time.unscaledTime >= homeCardNextRead)
             {
                 homeCardNextRead = Time.unscaledTime + HomeCardSeconds;
                 FillHomeCard(lot);
@@ -3717,7 +3768,25 @@ namespace CityAdvisor.src
             }
         }
 
-        private void CloseHomeCard()
+        /// <summary>1.9.0 A: the "–" of the card. The card folds to its button and the choice is saved until the player opens it.</summary>
+        private void FoldHomeCard()
+        {
+            settings.homeCardFolded = true;
+            homeCardForcedLot = -1;   // A "Go" home ends with the first fold
+            homeCardNextRead = 0f;
+            SaveSettings();
+        }
+
+        /// <summary>1.9.0 A: the folded button. The card opens again and the choice is saved.</summary>
+        private void UnfoldHomeCard()
+        {
+            settings.homeCardFolded = false;
+            homeCardNextRead = 0f;
+            SaveSettings();
+        }
+
+        /// <summary>1.9.0 A: "See its class" of the card: the card of this home steps aside. It comes back with another home.</summary>
+        private void HideHomeCard()
         {
             homeCardClosedLot = homeCardLot;
             homeCard.Hide();

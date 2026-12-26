@@ -2277,8 +2277,16 @@
       "text": "{0}%: {1} miesięcznie"
     },
     {
+      "key": "cityadvisor.city.tax.landRate",
+      "text": "{0} za pole działki"
+    },
+    {
       "key": "cityadvisor.city.tax.nobody",
       "text": "Nikt teraz nie płaci tego podatku."
+    },
+    {
+      "key": "cityadvisor.city.tax.land",
+      "text": "Podatek od gruntu"
     },
     {
       "key": "cityadvisor.city.tax.lowIncome",
@@ -4521,6 +4529,10 @@
       "text": "Pokaż jego klasę"
     },
     {
+      "key": "cityadvisor.home.unfold",
+      "text": "Pokaż zamożność budynku"
+    },
+    {
       "key": "cityadvisor.home.formulaChanged",
       "text": "Gra lub inny mod zmienił ten wzór. Szczegóły są ukryte, żeby nigdy nie pokazywać błędnych liczb."
     },
@@ -5415,6 +5427,30 @@
     {
       "key": "cityadvisor.whatsnew.v181.keys.body",
       "text": "City Advisor informuje, gdy inny mod używa jego klawisza."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v190.fold.title",
+      "text": "Składana karta"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v190.fold.body",
+      "text": "Zwiń kartę budynku do przycisku i otwórz ponownie."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v190.toolbar.title",
+      "text": "Przycisk na pasku"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v190.toolbar.body",
+      "text": "City Advisor jest też na pasku gry."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v190.f1.title",
+      "text": "Klawisz U poprawiony"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v190.f1.body",
+      "text": "Przy otwartym menu U ukrywa też City Advisor."
     }
   ]
 }

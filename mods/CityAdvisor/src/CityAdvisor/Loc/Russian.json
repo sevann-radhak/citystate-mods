@@ -2277,8 +2277,16 @@
       "text": "{0}%: {1} в месяц"
     },
     {
+      "key": "cityadvisor.city.tax.landRate",
+      "text": "{0} за клетку участка"
+    },
+    {
       "key": "cityadvisor.city.tax.nobody",
       "text": "Сейчас этот налог никто не платит."
+    },
+    {
+      "key": "cityadvisor.city.tax.land",
+      "text": "Налог на землю"
     },
     {
       "key": "cityadvisor.city.tax.lowIncome",
@@ -4521,6 +4529,10 @@
       "text": "Показать его класс"
     },
     {
+      "key": "cityadvisor.home.unfold",
+      "text": "Показать достаток здания"
+    },
+    {
       "key": "cityadvisor.home.formulaChanged",
       "text": "Игра или другой мод изменили эту формулу. Разбивка скрыта, чтобы не показывать неверные цифры."
     },
@@ -5415,6 +5427,30 @@
     {
       "key": "cityadvisor.whatsnew.v181.keys.body",
       "text": "City Advisor сообщит, если другой мод использует его клавишу."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v190.fold.title",
+      "text": "Сворачиваемая карта"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v190.fold.body",
+      "text": "Сверните карту здания в кнопку и откройте снова."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v190.toolbar.title",
+      "text": "Кнопка на панели"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v190.toolbar.body",
+      "text": "City Advisor есть и на панели игры."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v190.f1.title",
+      "text": "Клавиша U исправлена"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v190.f1.body",
+      "text": "При открытом меню U скрывает и City Advisor."
     }
   ]
 }

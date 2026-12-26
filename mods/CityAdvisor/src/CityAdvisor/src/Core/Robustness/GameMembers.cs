@@ -61,6 +61,10 @@ namespace CityAdvisor.src.Core.Robustness
             Fields("Estate", "demand", "population"),
             Properties("World", "cityWarmingUp"));
 
+        /// <summary>What the city tab reads for the land tax row (1.9.0 B). Optional: a build without them shows no row.</summary>
+        public static readonly IReadOnlyList<GameMember> LandTax = Of(
+            Fields("Budget", "landTax", "landTaxIncome"));
+
         /// <summary>What the growth list of a business reads (1.7.0 C6). Read only: the game's own functions, no copies.</summary>
         public static readonly IReadOnlyList<GameMember> Growth = Of(
             Methods("Economy", "GetLotDensityPotential", "LandValueIsTooLow", "GetLandValueSupportedFloors", "LandValueNeeded"),

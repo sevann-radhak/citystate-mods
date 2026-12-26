@@ -2277,8 +2277,16 @@
       "text": "{0}%: {1} ต่อเดือน"
     },
     {
+      "key": "cityadvisor.city.tax.landRate",
+      "text": "ต่อช่องแปลง {0}"
+    },
+    {
       "key": "cityadvisor.city.tax.nobody",
       "text": "ตอนนี้ไม่มีใครจ่ายภาษีนี้"
+    },
+    {
+      "key": "cityadvisor.city.tax.land",
+      "text": "ภาษีที่ดิน"
     },
     {
       "key": "cityadvisor.city.tax.lowIncome",
@@ -4521,6 +4529,10 @@
       "text": "ดูชนชั้นของบ้าน"
     },
     {
+      "key": "cityadvisor.home.unfold",
+      "text": "ดูความมั่งคั่งของอาคาร"
+    },
+    {
       "key": "cityadvisor.home.formulaChanged",
       "text": "เกมหรือม็อดอื่นเปลี่ยนสูตรนี้ รายละเอียดจะถูกซ่อนเพื่อไม่ให้แสดงตัวเลขผิด"
     },
@@ -5415,6 +5427,30 @@
     {
       "key": "cityadvisor.whatsnew.v181.keys.body",
       "text": "City Advisor จะแจ้งเมื่อม็อดอื่นใช้ปุ่มเดียวกัน"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v190.fold.title",
+      "text": "การ์ดพับได้"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v190.fold.body",
+      "text": "พับการ์ดของอาคารเป็นปุ่ม และเปิดใหม่ได้"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v190.toolbar.title",
+      "text": "ปุ่มบนแถบเครื่องมือ"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v190.toolbar.body",
+      "text": "City Advisor อยู่บนแถบเครื่องมือของเกมด้วย"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v190.f1.title",
+      "text": "แก้ปุ่ม U"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v190.f1.body",
+      "text": "เมื่อเปิดเมนูอยู่ ปุ่ม U จะซ่อน City Advisor ด้วย"
     }
   ]
 }

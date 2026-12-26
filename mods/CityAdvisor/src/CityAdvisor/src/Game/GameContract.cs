@@ -39,6 +39,7 @@ namespace CityAdvisor.src.Game
             bool lotCheck = Run("lot check members", log, () => Has(GameMembers.LotCheck));
             bool widening = Run("widening members", log, () => Has(GameMembers.Widening));   // 1.7.0 B5.7
             bool growth = Run("growth members", log, () => Has(GameMembers.Growth));          // 1.7.0 C6
+            _ = Run("land tax fields", log, () => Has(GameMembers.LandTax));                  // 1.9.0 B: optional, only a log line
 
             return new ContractState { Alerts = alerts, Fleet = fleet, Menus = menus, Wealth = wealth, Classes = classes, LotCheck = lotCheck, Widening = widening, Growth = growth };
         }

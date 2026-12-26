@@ -2277,8 +2277,16 @@
       "text": "{0}%: 월 {1}"
     },
     {
+      "key": "cityadvisor.city.tax.landRate",
+      "text": "구획 칸당 {0}"
+    },
+    {
       "key": "cityadvisor.city.tax.nobody",
       "text": "지금은 이 세금을 내는 사람이 없습니다."
+    },
+    {
+      "key": "cityadvisor.city.tax.land",
+      "text": "토지세"
     },
     {
       "key": "cityadvisor.city.tax.lowIncome",
@@ -4521,6 +4529,10 @@
       "text": "계층 보기"
     },
     {
+      "key": "cityadvisor.home.unfold",
+      "text": "건물의 부 보기"
+    },
+    {
       "key": "cityadvisor.home.formulaChanged",
       "text": "게임 또는 다른 모드가 이 공식을 바꾸었습니다. 잘못된 수치를 보여 주지 않도록 내역은 숨겨 둡니다."
     },
@@ -5415,6 +5427,30 @@
     {
       "key": "cityadvisor.whatsnew.v181.keys.body",
       "text": "다른 모드가 같은 키를 쓰면 City Advisor가 알려 줍니다."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v190.fold.title",
+      "text": "접을 수 있는 카드"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v190.fold.body",
+      "text": "건물 카드를 버튼으로 접고 다시 열 수 있습니다."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v190.toolbar.title",
+      "text": "도구 모음 버튼"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v190.toolbar.body",
+      "text": "City Advisor는 게임의 도구 모음에도 있습니다."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v190.f1.title",
+      "text": "U 키 수정"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v190.f1.body",
+      "text": "메뉴가 열려 있을 때도 U 키로 City Advisor를 숨깁니다."
     }
   ]
 }

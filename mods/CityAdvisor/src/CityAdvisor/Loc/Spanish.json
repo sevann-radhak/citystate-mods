@@ -2273,8 +2273,16 @@
       "text": "{0}%: {1} al mes"
     },
     {
+      "key": "cityadvisor.city.tax.landRate",
+      "text": "{0} por casilla de lote"
+    },
+    {
       "key": "cityadvisor.city.tax.nobody",
       "text": "Nadie paga este impuesto ahora."
+    },
+    {
+      "key": "cityadvisor.city.tax.land",
+      "text": "Impuesto al suelo"
     },
     {
       "key": "cityadvisor.city.tax.lowIncome",
@@ -4517,6 +4525,10 @@
       "text": "Ver su clase"
     },
     {
+      "key": "cityadvisor.home.unfold",
+      "text": "Ver riqueza del edificio"
+    },
+    {
       "key": "cityadvisor.home.formulaChanged",
       "text": "El juego u otro mod cambió esta fórmula. El desglose queda oculto para no mostrar cifras falsas."
     },
@@ -5411,6 +5423,30 @@
     {
       "key": "cityadvisor.whatsnew.v181.keys.body",
       "text": "City Advisor te avisa si otro mod usa su tecla."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v190.fold.title",
+      "text": "Tarjeta plegable"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v190.fold.body",
+      "text": "Pliega la tarjeta de una vivienda; ábrela de nuevo."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v190.toolbar.title",
+      "text": "Botón de la barra"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v190.toolbar.body",
+      "text": "También hay botón en la barra del juego."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v190.f1.title",
+      "text": "Tecla U corregida"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v190.f1.body",
+      "text": "Con menús abiertos, U también oculta City Advisor."
     }
   ]
 }

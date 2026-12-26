@@ -2277,8 +2277,16 @@
       "text": "{0}%: {1} per maand"
     },
     {
+      "key": "cityadvisor.city.tax.landRate",
+      "text": "{0} per kavelvak"
+    },
+    {
       "key": "cityadvisor.city.tax.nobody",
       "text": "Niemand betaalt deze belasting nu."
+    },
+    {
+      "key": "cityadvisor.city.tax.land",
+      "text": "Grondbelasting"
     },
     {
       "key": "cityadvisor.city.tax.lowIncome",
@@ -4521,6 +4529,10 @@
       "text": "Bekijk haar klasse"
     },
     {
+      "key": "cityadvisor.home.unfold",
+      "text": "Toon de rijkdom van het gebouw"
+    },
+    {
       "key": "cityadvisor.home.formulaChanged",
       "text": "Het spel of een andere mod heeft deze formule veranderd. De uitsplitsing blijft verborgen, zodat er nooit foute cijfers worden getoond."
     },
@@ -5415,6 +5427,30 @@
     {
       "key": "cityadvisor.whatsnew.v181.keys.body",
       "text": "City Advisor meldt het als een andere mod zijn toets gebruikt."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v190.fold.title",
+      "text": "Inklapbare kaart"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v190.fold.body",
+      "text": "Klap de kaart in tot knop, open haar weer."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v190.toolbar.title",
+      "text": "Knop in werkbalk"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v190.toolbar.body",
+      "text": "City Advisor staat ook op de werkbalk."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v190.f1.title",
+      "text": "Toets U verholpen"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v190.f1.body",
+      "text": "Met open menu verbergt U ook City Advisor."
     }
   ]
 }

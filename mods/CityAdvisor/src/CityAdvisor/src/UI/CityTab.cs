@@ -502,6 +502,14 @@ namespace CityAdvisor.src.UI
                 PairText(rows, width, host.Text.Get(TaxKey(tax.Class)), value, nobody ? host.Text.Get(TextKeys.CityTaxNobody) : null,
                     FinanceView.TaxShare(f, tax), Palette.ActiveButton);
             }
+            // 1.9.0 B: the land tax, after the nine classes. Its share is of all the taxes shown. No advice in 1.9.0.
+            if (f.LandTax != null)
+            {
+                double all = f.Taxes.Sum(t => (double)t.Income) + Math.Max(0.0, f.LandTax.Income);
+                float landShare = all > 0.0 && f.LandTax.Income > 0.0 ? (float)(f.LandTax.Income / all) : 0f;
+                string landRate = host.Text.Get(TextKeys.CityTaxLandRate, host.MoneyCents(f.LandTax.Rate));   // Under the income: both in one line do not fit
+                PairText(rows, width, host.Text.Get(TextKeys.CityTaxLand), Money(f.LandTax.Income), landRate, landShare, Palette.ActiveButton);
+            }
         }
 
         /// <summary>The first card of the finances: a sentence on whether the city earns or loses money, then how much the taxes cover.</summary>

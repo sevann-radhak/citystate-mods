@@ -32,16 +32,29 @@ namespace CityAdvisor.src.UI
         private const float EdgeMargin = 48f;   // 24 px
         private static readonly int[] Marks = { 41, 71 };
 
+        /// <summary>1.9.0 A: the folded card is a square button with the mod's icon.</summary>
+        public const float FoldSize = 56f;
+
         private RectTransform root;
-        private Action onClose;
+        private Action onFold;
+        private Action onHide;
+        private Action onUnfold;
         private Action<HomeClass> onSeeClass;
         private bool dragged;
+        private bool folded;
         private string shownKey;
         private float height = 400f;
 
         public bool IsShown => root != null && root.gameObject.activeSelf;
 
-        public void Create(RectTransform canvas, Action closeClicked, Action<HomeClass> seeClassClicked)
+        /// <summary>True while the card is the folded button (<see cref="SetFolded"/>), not the full card.</summary>
+        public bool IsFolded => IsShown && folded;
+
+        /// <param name="foldClicked">The "–" of the title bar: the card folds to its button.</param>
+        /// <param name="hideClicked">The button "See its class": the card hides for this home only.</param>
+        /// <param name="seeClassClicked">The button "See its class": opens the outlook of the class.</param>
+        /// <param name="unfoldClicked">The folded button: the card opens again.</param>
+        public void Create(RectTransform canvas, Action foldClicked, Action hideClicked, Action<HomeClass> seeClassClicked, Action unfoldClicked)
         {
             Destroy();
             if (canvas == null)
@@ -49,8 +62,10 @@ namespace CityAdvisor.src.UI
                 return;
             }
 
-            onClose = closeClicked;
+            onFold = foldClicked;
+            onHide = hideClicked;
             onSeeClass = seeClassClicked;
+            onUnfold = unfoldClicked;
             GameObject go = new("CA Home Card", typeof(RectTransform));
             go.transform.SetParent(canvas, false);
             root = (RectTransform)go.transform;
@@ -83,10 +98,34 @@ namespace CityAdvisor.src.UI
                 return;
             }
 
+            folded = false;
             string key = model.Key + "|" + ListKey(model.LotList) + "|" + seeClass + "|" + ServicePanel.TextScale.ToString("0.00") + (int)Palette.Theme;
             if (key != shownKey)
             {
                 Build(model, text, seeClass);
+                shownKey = key;
+            }
+            if (!root.gameObject.activeSelf)
+            {
+                root.gameObject.SetActive(true);
+            }
+        }
+
+        /// <summary>1.9.0 A: the folded card: only its button, beside the game's panel. Built again only when the icon or the scale changes.</summary>
+        /// <param name="icon">The mod's icon.</param>
+        /// <param name="tooltip">The floating help of the button ("Ver riqueza del edificio").</param>
+        public void SetFolded(Sprite icon, string tooltip)
+        {
+            if (root == null)
+            {
+                return;
+            }
+
+            folded = true;
+            string key = "folded|" + (icon != null ? icon.GetInstanceID() : 0) + "|" + ServicePanel.TextScale.ToString("0.00") + (int)Palette.Theme;
+            if (key != shownKey)
+            {
+                BuildFolded(icon, tooltip);
                 shownKey = key;
             }
             if (!root.gameObject.activeSelf)
@@ -125,7 +164,10 @@ namespace CityAdvisor.src.UI
             }
 
             Rect rect = map.CanvasRect.rect;
-            const float half = Width / 2f;
+            // 1.9.0 A: the folded button has its own size; the card keeps its place rules.
+            float cardWidth = folded ? FoldSize : Width;
+            float cardHeight = folded ? FoldSize : height;
+            float half = cardWidth / 2f;
             Vector2 at = root.anchoredPosition;
             if (!dragged)
             {
@@ -133,7 +175,7 @@ namespace CityAdvisor.src.UI
                 float minX = rect.xMin + EdgeMargin + half;
                 // Preference order: right of the census, left of it, then the right edge.
                 List<Vector2> spots = new();
-                float y = height / 2f;
+                float y = cardHeight / 2f;
                 if (census.HasValue && map.ToCanvas(new Vector3(census.Value.xMin, census.Value.yMax, 0f), out Vector2 left)
                     && map.ToCanvas(new Vector3(census.Value.xMax, census.Value.yMax, 0f), out Vector2 right))
                 {
@@ -159,9 +201,9 @@ namespace CityAdvisor.src.UI
                 List<Box> boxes = new();
                 foreach (Vector2 spot in spots)
                 {
-                    (float fx, float fy) = CardSlot.FitInside(spot.x, spot.y, half, height, screen, fitMargin);
+                    (float fx, float fy) = CardSlot.FitInside(spot.x, spot.y, half, cardHeight, screen, fitMargin);
                     fitted.Add(new Vector2(fx, fy));
-                    boxes.Add(new Box(fx - half, fy - height, fx + half, fy));
+                    boxes.Add(new Box(fx - half, fy - cardHeight, fx + half, fy));
                 }
                 Box? obstacle = panelScreen.HasValue ? BoxOf(map.ScreenToCanvas(panelScreen.Value)) : (Box?)null;
                 at = fitted[Math.Max(0, CardSlot.Choose(boxes, obstacle))];
@@ -169,7 +211,7 @@ namespace CityAdvisor.src.UI
 
             const float margin = 20f;
             at.x = Mathf.Clamp(at.x, rect.xMin + half + margin, rect.xMax - half - margin);
-            at.y = Mathf.Min(Mathf.Max(at.y, rect.yMin + height + margin), rect.yMax - margin);   // The title bar is always on the screen
+            at.y = Mathf.Min(Mathf.Max(at.y, rect.yMin + cardHeight + margin), rect.yMax - margin);   // The title bar is always on the screen
             root.anchoredPosition = at;
             root.SetAsLastSibling();
         }
@@ -191,7 +233,7 @@ namespace CityAdvisor.src.UI
             TMPro.TextMeshProUGUI title = ServicePanel.Text(bar.transform, "<b>" + model.Title + "</b>", Pad, 12f, (int)(Width - Pad - 80f), 46, 30);
             title.color = Palette.HeaderInk;
             title.raycastTarget = false;
-            _ = ServicePanel.SecondaryButton(bar.transform, "X", Width - 58f, 10f, 48f, 48f, 28, () => onClose?.Invoke());
+            _ = ServicePanel.SecondaryButton(bar.transform, "–", Width - 58f, 10f, 48f, 48f, 28, () => onFold?.Invoke());   // 1.9.0 A: folds, not hides
 
             float y = TitleHeight + 14f;
             if (model.Hidden)
@@ -215,7 +257,7 @@ namespace CityAdvisor.src.UI
                     HomeClass home = model.Class;
                     _ = ServicePanel.SecondaryButton(root, text.Get(WealthKeys.HomeSeeClass), Pad, y, 320f, 52f, 28, () =>
                     {
-                        onClose?.Invoke();   // Like the X: the card does not cover the panel that opens
+                        onHide?.Invoke();   // The card of this home steps aside: the panel that opens is not covered
                         onSeeClass?.Invoke(home);
                     });
                     y += 52f;
@@ -227,6 +269,25 @@ namespace CityAdvisor.src.UI
             Image sheet = ServicePanel.BorderedBox(root, 0f, 0f, Width, height, Palette.Sheet, Palette.Border);
             sheet.raycastTarget = true;   // Clicks on the card do not reach the map
             sheet.transform.parent.SetAsFirstSibling();
+        }
+
+        /// <summary>1.9.0 A: the folded card: a square button with the mod's icon. A click opens the card again.</summary>
+        private void BuildFolded(Sprite icon, string tooltip)
+        {
+            for (int i = root.childCount - 1; i >= 0; i--)
+            {
+                UnityEngine.Object.Destroy(root.GetChild(i).gameObject);
+            }
+            root.sizeDelta = new Vector2(FoldSize, FoldSize);
+            height = FoldSize;
+            Image button = ServicePanel.BorderedBox(root, 0f, 0f, FoldSize, FoldSize, Palette.Header, Palette.Border, () => onUnfold?.Invoke());
+            button.raycastTarget = true;
+            SGModUIResources.SetTooltip(button, tooltip);
+            if (icon != null)
+            {
+                Image glyph = ServicePanel.Box(root, 8f, 8f, FoldSize - 16f, FoldSize - 16f, Color.white, null, icon);
+                glyph.raycastTarget = false;
+            }
         }
 
         /// <summary>The class and the wealth, then the bar from 0 to 100 with its two marks.</summary>
