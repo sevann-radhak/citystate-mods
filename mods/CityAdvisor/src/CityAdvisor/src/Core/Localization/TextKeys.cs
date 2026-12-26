@@ -135,6 +135,10 @@ namespace CityAdvisor.src.Core.Localization
         public const string LegendLine = Prefix + "legend.line";
         public const string LegendNumbers = Prefix + "legend.numbers";
         public const string LegendNoStats = Prefix + "legend.noStats";
+        public const string LegendMoney = Prefix + "legend.money";
+        public const string LegendMoneyNeed = Prefix + "legend.moneyNeed";
+        public const string LegendMoneyFree = Prefix + "legend.moneyFree";
+        public const string LegendMoneyTotal = Prefix + "legend.moneyTotal";
 
         // Map layers in the options window (v8.2)
         public const string ConfigMapLayers = Prefix + "config.mapLayers";
@@ -197,6 +201,12 @@ namespace CityAdvisor.src.Core.Localization
         public const string LotEventValueTitle = Prefix + "lotEvent.valueTitle";   // 1.8.1
         public const string WhatsNewV181KeysTitle = Prefix + "whatsnew.v181.keys.title";   // 1.8.1
         public const string WhatsNewV181KeysBody = Prefix + "whatsnew.v181.keys.body";
+        public const string WhatsNewV210BusTitle = Prefix + "whatsnew.v210.bus.title";   // 2.1.0
+        public const string WhatsNewV210BusBody = Prefix + "whatsnew.v210.bus.body";
+        public const string WhatsNewV210ChartsTitle = Prefix + "whatsnew.v210.charts.title";
+        public const string WhatsNewV210ChartsBody = Prefix + "whatsnew.v210.charts.body";
+        public const string WhatsNewV210PrivateTitle = Prefix + "whatsnew.v210.private.title";
+        public const string WhatsNewV210PrivateBody = Prefix + "whatsnew.v210.private.body";
         public const string WhatsNewV200LookTitle = Prefix + "whatsnew.v200.look.title";   // 2.0.0
         public const string WhatsNewV200LookBody = Prefix + "whatsnew.v200.look.body";
         public const string WhatsNewV200IconsTitle = Prefix + "whatsnew.v200.icons.title";
@@ -228,6 +238,8 @@ namespace CityAdvisor.src.Core.Localization
         public const string CardPerBusValue = Prefix + "card.perBusValue";
         public const string CardBusesOnLine = Prefix + "card.busesOnLine";
         public const string CardLineSpeed = Prefix + "card.lineSpeed";
+        public const string CardLineBalance = Prefix + "card.lineBalance";
+        public const string CardLineFree = Prefix + "card.lineFree";
         public const string CardPercent = Prefix + "card.percent";
         public const string CardDestination = Prefix + "card.destination";
         public const string CardDistance = Prefix + "card.distance";
@@ -399,6 +411,29 @@ namespace CityAdvisor.src.Core.Localization
         public const string OtherModsTitle = Prefix + "otherMods.title";
         public const string OtherModsNote = Prefix + "otherMods.note";
         public const string OtherModsRow = Prefix + "otherMods.row";
+
+        /// <summary>2.1.0: the private schools list.</summary>
+        public const string PrivateTitle = Prefix + "private.title";
+        public const string PrivateNote = Prefix + "private.note";
+        public const string PrivateRow = Prefix + "private.row";
+        public const string PrivateWaiting = Prefix + "private.waiting";
+        public const string PrivateWaitingOther = Prefix + "private.waitingOther";
+        public const string PrivateMode0 = Prefix + "private.mode0";
+        public const string PrivateMode1 = Prefix + "private.mode1";
+        public const string PrivateMode2 = Prefix + "private.mode2";
+        public const string PrivateRelief = Prefix + "private.relief";
+
+        /// <summary>2.1.0: the 12-month charts of the City tab.</summary>
+        public const string ChartTitle = Prefix + "chart.title";
+        public const string ChartResidents = Prefix + "chart.residents";
+        public const string ChartFlow = Prefix + "chart.flow";
+        public const string ChartTaxes = Prefix + "chart.taxes";
+        public const string ChartCosts = Prefix + "chart.costs";
+        public const string ChartQol = Prefix + "chart.qol";
+        public const string ChartAgo = Prefix + "chart.ago";
+        public const string ChartNow = Prefix + "chart.now";
+        public const string ChartWait = Prefix + "chart.wait";
+        public const string HelpCharts = Prefix + "help.charts";
 
         // Welcome tour (SPEC welcome-tour): window texts and the eight steps
         public const string WelcomeTitle = Prefix + "welcome.title";

@@ -20,6 +20,9 @@ namespace CityAdvisor.src.Game
         /// <summary>Design 2.4: the service buildings of other mods. Listed, never scored.</summary>
         public List<OtherModBuilding> OtherBuildings { get; init; }
 
+        /// <summary>2.1.0: the private schools of the base game. Listed, never scored.</summary>
+        public List<CityAdvisor.src.Core.Domain.PrivateSchool> PrivateSchools { get; init; }
+
         /// <summary>A new list for each scan, never changed after the hand-off (the planners index it once).</summary>
         public List<LotNeedSnapshot> LotNeeds { get; init; }
 
@@ -315,6 +318,7 @@ namespace CityAdvisor.src.Game
             {
                 _ = sweep.Buildings.RemoveAll(b => removed.Contains(b.LotIndex));
                 _ = sweep.OtherBuildings.RemoveAll(b => removed.Contains(b.LotIndex));
+                _ = sweep.PrivateSchools.RemoveAll(b => removed.Contains(b.LotIndex));
                 _ = sweep.Needs.RemoveAll(n => removed.Contains(n.LotIndex));
                 _ = sweep.Homes.RemoveAll(h => removed.Contains(h.LotIndex));
                 _ = sweep.Nature.RemoveAll(n => removed.Contains(n.LotIndex));
@@ -331,6 +335,7 @@ namespace CityAdvisor.src.Game
                 City = city,
                 Buildings = sweep.Buildings,
                 OtherBuildings = sweep.OtherBuildings,
+                PrivateSchools = sweep.PrivateSchools,
                 LotNeeds = sweep.Needs,
                 Points = sweep.Points,
                 Flows = sweep.Flows,

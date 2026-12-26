@@ -30,6 +30,23 @@ namespace CityAdvisor.src.Core.Transit
         /// </summary>
         public float CostPerCommuter => Users > 0 ? TotalCost / Users : 0f;
 
+        /// <summary>The line has free tickets (TransitLineData.freeTickets).</summary>
+        public bool FreeTickets { get; init; }
+
+        /// <summary>What the tickets bring in a month (TransitLineData.Tickets). 0 when they are free.</summary>
+        public float Tickets { get; init; }
+
+        /// <summary>One monthly ticket: Budget.WageIndex(). Each rider pays one a month.</summary>
+        public float TicketPrice { get; init; } = 1f;
+
+        public float Balance => Tickets - TotalCost;
+
+        /// <summary>What the riders of now would pay with tickets on.</summary>
+        public float TicketsIfPaid => Users * TicketPrice;
+
+        /// <summary>More riders needed to cover the cost, as the game's tooltip counts them. 0 when covered.</summary>
+        public int RidersMissing => TicketPrice > 0f ? Math.Max(0, (int)Math.Ceiling(TotalCost / TicketPrice) - Users) : 0;
+
         /// <summary>Buses the line still needs to reach the game's optimal number. Zero when it has enough.</summary>
         public int MissingBuses => Math.Max(0, Optimal - Assigned);
 

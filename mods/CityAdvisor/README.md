@@ -2,7 +2,20 @@
 
 A read-only advisor for Citystate Metropolis. It shows public services, explains problems, and proposes where to build next. It never changes the city.
 
-**Version:** 2.0.0 · **Languages:** 14 · **Tests:** 2102 (+29 local contract tests) · **License:** MIT
+**Version:** 2.1.0 · **Languages:** 14 · **Tests:** 2175 (+29 local contract tests) · **License:** MIT
+
+## Changes in 2.1.0
+
+- **Bus money.** Each bus line shows its tickets, its cost and its balance. When you make a line free in the game, a card in the City tab shows its riders and its balance before and after, at 3 and at 12 months.
+- **Private schools.** Education shows the private schools with their pupils and free places, and the share of pupils who choose them. When a public school is full, its card also says how many of its pupils a private school could take. It is information, never the first step.
+- **12-month charts.** The City tab has charts of the last 12 months: residents, money, taxes, costs and quality of life.
+- **Tutorials.** What's new: three 2.1.0 cards, at most 15 s from any older version. The welcome tour names the charts in its City tab step and stays within 30 s.
+
+## Coming next
+
+- **The story of a household.** Click a home and see where its people work, how they travel, their school and what holds them back.
+
+Plans can change. Tell me in the Steam comments what you want to see next!
 
 ## Changes in 2.0.0
 
@@ -199,16 +212,19 @@ From a full playtest of a new city up to star 2 (11,000 residents).
 | Vehicle list | Buildings tab: under the selected depot or service building, "Vehicles on the road (N)" with state, speed and line or distance. "Hide" / "View" closes and opens it. Click a row to open the vehicle card |
 | City tab | Next star goals with the game's advice, finances (cash, debt, loan room, costs, taxes), demand of each class, city pulse, good practices |
 | Why it does not grow | Click an empty lot, a home, a shop, an office or an industry: a card lists what is ready, what is missing and what to do. With a fire mod, it also says if the lot burns, is damaged or is empty after a fire. For a business it also shows the productivity and its main brake |
+| Bus line money | Each bus line shows its tickets, its cost and its balance. A free line shows its cost and what its riders of now would pay with tickets |
 | Bus lane advice | Says where a bus lane helps and why a line cannot use it. Before you widen a street, it marks the public services and the homes or businesses in the way |
-| Did it work? | After you follow advice on a bus line, a tax or a service, a card shows the number before and after |
+| Did it work? | After you follow advice on a bus line, a tax or a service, or make a bus line free, a card shows the number before and after |
 | Goal plans | Click a goal that is not met: a short plan with the numbers of your city now (taxes, income classes, schools, debt, pulse). The first goal not met starts open |
 | Staff first | A building with few workers is a staff problem: the card says to fill the jobs first and never offers EXPAND while it would end up as wasted money |
 | The plan pin stays while you build | When you open a game build tool from a plan, the pin and ring stay on the map; the panel and markers hide. Menus, loading and confirmation screens hide the pin too, and the plan closes when you build the service near it |
 | Wasted money on the all-alerts map | The "All on the map" button also marks the buildings the game flags as wasted money, with a legend row |
 | Game version check | At each city load the mod checks the game's lists it reads. If a game update changes them, only the affected part switches off and the panel says which; a normal city shows nothing |
 | Crime causes per area | Buildings with low security are grouped by area. Each area has a short card: the main cause, up to three numbered steps with how much crime each takes away (about). A step that needs a new school or police station has a Plan button. Replaces the generic security alert card |
+| Private schools | Education shows the private schools with their pupils and free places, and the share of pupils who choose them |
 | Relief plan for full buildings | A full building at its maximum size gets a Plan: a new building near its homes, with the users that move, the usage before and after, and the lots it covers |
 | Money check on every suggestion | Every card with a building says its price, how it is paid (cash, automatic loan, not possible) and how the monthly balance changes; the same for EXPAND, budget raises and tax cuts |
+| 12-month charts | City tab: residents, money, taxes, costs and quality of life over the last 12 months (the mod saves one sample a month in the city history) |
 | Trends of residents and money | Residents of the last 30 days next to the population; arrows on tax income, service costs and the monthly balance (the mod saves one sample a month in the city history) |
 | All city alerts on the map | One button shows the homes of every city alert, one colour per alert, with a legend; the way back restores the map exactly |
 | Panel | Summary, 8 categories, the problem to do first, the other problems with fixes, balance advice, building list and detail |

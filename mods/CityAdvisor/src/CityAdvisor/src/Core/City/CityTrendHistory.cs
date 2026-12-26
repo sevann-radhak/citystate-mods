@@ -5,7 +5,11 @@ using System.Linq;
 namespace CityAdvisor.src.Core.City
 {
     /// <summary>One monthly sample of the city: residents and the monthly money.</summary>
-    public sealed record CitySample(int Population, double TaxRevenue, double ServiceCosts, double CashFlow, double Balance);
+    public sealed record CitySample(int Population, double TaxRevenue, double ServiceCosts, double CashFlow, double Balance)
+    {
+        /// <summary>2.1.0: the game month of the sample. Null for a sample saved before 2.1.0 (its month is worked out from the next one).</summary>
+        public int? Month { get; init; }
+    }
 
     /// <summary>What changed over the last months. Null fields: not enough samples.</summary>
     public sealed record CityTrends(int Span, double? TaxChangePercent, double? CostChangePercent, double? FlowChange, int? PopulationChange12, int? PopulationChange30)

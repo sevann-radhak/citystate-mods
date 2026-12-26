@@ -12,13 +12,13 @@ namespace CityAdvisor.Tests
     {
         public static IEnumerable<object[]> OlderVersions() =>
             WhatsNew.Table.Select(c => c.Version).Concat(new[] { "1.0.0", "1.1.0", "1.2.0", "1.2.1", "1.7.2" })
-                .Where(v => v != WhatsNew.CurrentVersion).Distinct().Select(v => new object[] { v });
+                .Where(v => v != WhatsNew.CurrentVersion && v != "2.0.0").Distinct().Select(v => new object[] { v });
 
         [Theory]
         [MemberData(nameof(OlderVersions))]
         public void EveryOlderPlayerReadsTheThreeCardsOf200InAtMost15Seconds(string lastSeen)
         {
-            IReadOnlyList<WhatsNewCard> cards = WhatsNew.CardsFor(lastSeen);
+            IReadOnlyList<WhatsNewCard> cards = WhatsNew.CardsFor(lastSeen, "2.0.0");
             Assert.Equal(new[] { "2.0.0", "2.0.0", "2.0.0" }, cards.Select(c => c.Version));
             foreach (string file in LocFiles.AllFiles())
             {
@@ -35,7 +35,7 @@ namespace CityAdvisor.Tests
         public void TheLookCardTriesTheOtherTheme()
         {
             // An older player keeps his light theme: the button of the card shows the dark one, and takes it back.
-            WhatsNewCard look = WhatsNew.CardsFor("1.9.0")[0];
+            WhatsNewCard look = WhatsNew.CardsFor("1.9.0", "2.0.0")[0];
             Assert.Equal(TextKeys.WhatsNewTry, look.ButtonKeyFor(false));
             Assert.Equal(TextKeys.ConfigThemeLight, look.ButtonKeyFor(true));
         }

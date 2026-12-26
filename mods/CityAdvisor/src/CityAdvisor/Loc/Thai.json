@@ -178,7 +178,7 @@
     },
     {
       "key": "cityadvisor.notice.scanFailed",
-      "text": "City Advisor: อ่านข้อมูลเมืองไม่ได้ ม็อดจะลองใหม่ต่อไป ดูคอนโซลม็อด (F7)"
+      "text": "City Advisor: อ่านข้อมูลเมืองไม่ได้ ม็อดจะลองใหม่ต่อไป ดูคอนโซลเกม (F7)"
     },
     {
       "key": "cityadvisor.building.name",
@@ -753,6 +753,82 @@
       "text": "{0} · คนงาน: {1} · ค่าใช้จ่าย: {2} ต่อเดือน"
     },
     {
+      "key": "cityadvisor.private.title",
+      "text": "โรงเรียนเอกชน ({0})"
+    },
+    {
+      "key": "cityadvisor.private.note",
+      "text": "สอนนักเรียน {0} คน คิดเป็น {1}% ของนักเรียนประถมและมัธยม เมืองได้รับ {2} และจ่าย {3} ต่อเดือน"
+    },
+    {
+      "key": "cityadvisor.private.row",
+      "text": "{0} · นักเรียน {1}/{2} คน · {3} · คุณภาพ {4} · {5} ต่อเดือน"
+    },
+    {
+      "key": "cityadvisor.private.waiting",
+      "text": "{0} · ยังไม่ได้สร้าง: ต้องมีนักเรียนใกล้เคียงเพิ่มอีก {1} คน"
+    },
+    {
+      "key": "cityadvisor.private.waitingOther",
+      "text": "{0} · ยังไม่ได้สร้าง"
+    },
+    {
+      "key": "cityadvisor.private.mode0",
+      "text": "มีภาษี"
+    },
+    {
+      "key": "cityadvisor.private.mode1",
+      "text": "ยกเว้นภาษี"
+    },
+    {
+      "key": "cityadvisor.private.mode2",
+      "text": "มีคูปอง"
+    },
+    {
+      "key": "cityadvisor.private.relief",
+      "text": "อีกทางหนึ่งคือกำหนดพื้นที่ให้โรงเรียนเอกชน นักเรียนเหล่านี้สูงสุด {0} คนมาจากบ้านที่เลือกโรงเรียนเอกชนภายใน 1 กม. คุณจ่ายเฉพาะค่าที่ดิน โรงเรียนรัฐจะมีนักเรียนจากบ้านรายได้สูงน้อยลง คุณภาพจึงอาจลดลง"
+    },
+    {
+      "key": "cityadvisor.chart.title",
+      "text": "12 เดือนที่ผ่านมา"
+    },
+    {
+      "key": "cityadvisor.chart.residents",
+      "text": "ประชากร"
+    },
+    {
+      "key": "cityadvisor.chart.flow",
+      "text": "ดุลรายเดือน"
+    },
+    {
+      "key": "cityadvisor.chart.taxes",
+      "text": "ภาษี"
+    },
+    {
+      "key": "cityadvisor.chart.costs",
+      "text": "ค่าใช้จ่าย"
+    },
+    {
+      "key": "cityadvisor.chart.qol",
+      "text": "คุณภาพชีวิต"
+    },
+    {
+      "key": "cityadvisor.chart.ago",
+      "text": "12 เดือนที่แล้ว"
+    },
+    {
+      "key": "cityadvisor.chart.now",
+      "text": "ตอนนี้"
+    },
+    {
+      "key": "cityadvisor.chart.wait",
+      "text": "บันทึกเดือนละหนึ่งจุด เส้นจะเริ่มในเดือนหน้า"
+    },
+    {
+      "key": "cityadvisor.help.charts",
+      "text": "City Advisor บันทึกประชากรและเงินเดือนละครั้งขณะที่เปิดอยู่ หากปิดไปเกิน 2 เดือน กราฟเหล่านี้จะเริ่มใหม่ คุณภาพชีวิตมาจากประวัติของเกมเอง"
+    },
+    {
       "key": "cityadvisor.rings.strength",
       "text": "ความเข้มวงแหวน: {0}%"
     },
@@ -1091,6 +1167,22 @@
     {
       "key": "cityadvisor.legend.noStats",
       "text": "ไม่มีตัวเลขจากเกม"
+    },
+    {
+      "key": "cityadvisor.legend.money",
+      "text": "ตั๋ว {0} · ต้นทุน {1} · ดุล {2} ต่อเดือน"
+    },
+    {
+      "key": "cityadvisor.legend.moneyNeed",
+      "text": "ต้องมีผู้โดยสารเพิ่มอีก {0} คนเพื่อครอบคลุมต้นทุน"
+    },
+    {
+      "key": "cityadvisor.legend.moneyFree",
+      "text": "ตั๋วฟรี · ต้นทุน {0} ต่อเดือน · หากมีตั๋ว ผู้โดยสารวันนี้จะจ่าย {1}"
+    },
+    {
+      "key": "cityadvisor.legend.moneyTotal",
+      "text": "ทุกสาย: ตั๋ว {0} · ต้นทุน {1} · ดุล {2} ต่อเดือน"
     },
     {
       "key": "cityadvisor.config.mapLayers",
@@ -1897,6 +1989,14 @@
       "text": "ความเร็วของสาย"
     },
     {
+      "key": "cityadvisor.card.lineBalance",
+      "text": "ดุลของสาย"
+    },
+    {
+      "key": "cityadvisor.card.lineFree",
+      "text": "ฟรี · {0} ต่อเดือน"
+    },
+    {
       "key": "cityadvisor.card.percent",
       "text": "{0}%"
     },
@@ -2018,7 +2118,7 @@
     },
     {
       "key": "cityadvisor.welcome.s4.body",
-      "text": "ดาวดวงถัดไปพร้อมแผน เงินของคุณ และการแจ้งเตือนของเมือง"
+      "text": "ดาวดวงต่อไป เงินในกราฟ และการแจ้งเตือนของเมือง"
     },
     {
       "key": "cityadvisor.welcome.s5.title",
@@ -2494,7 +2594,7 @@
     },
     {
       "key": "cityadvisor.help.legend",
-      "text": "<b>สายรถเมล์</b>\nผู้โดยสาร: คนที่นั่งรถเมล์สายนี้ไปทำงาน รถเมล์: ที่ใช้งานอยู่ / จำนวนที่เกมต้องการสำหรับสาย ถ้ารถน้อยลง คนจะรอนานขึ้นและขึ้นรถน้อยลง รถเมล์ออกจากอู่\nเลื่อนเมาส์ไปที่ป้ายบนแผนที่: คุณจะเห็นสายของป้ายนั้นและจำนวนคนที่อยู่อาศัยและทำงานภายในระยะเดิน (ขีดจำกัดของเกม)\nเกมไม่นับคนที่รออยู่ที่แต่ละป้าย"
+      "text": "<b>สายรถเมล์</b>\nผู้โดยสาร: คนที่นั่งรถเมล์สายนี้ไปทำงาน รถเมล์: ที่ใช้งานอยู่ / จำนวนที่เกมต้องการสำหรับสาย ถ้ารถน้อยลง คนจะรอนานขึ้นและขึ้นรถน้อยลง รถเมล์ออกจากอู่\nเลื่อนเมาส์ไปที่ป้ายบนแผนที่: คุณจะเห็นสายของป้ายนั้นและจำนวนคนที่อยู่อาศัยและทำงานภายในระยะเดิน (ขีดจำกัดของเกม)\nเกมไม่นับคนที่รออยู่ที่แต่ละป้าย\nผู้โดยสารแต่ละคนจ่ายตั๋ว 1 ใบต่อเดือน เมื่อเป็นตั๋วฟรี เมืองจะจ่ายค่าใช้จ่ายทั้งสาย และรถบัสจะรู้สึกเร็วขึ้น 2 นาทีสำหรับคนที่เลือกวิธีเดินทางเอง ผู้คนเลือกเมื่อย้ายที่อยู่หรือเปลี่ยนงาน ผลจึงใช้เวลาเป็นเดือน"
     },
     {
       "key": "cityadvisor.help.city.verdict",
@@ -4925,6 +5025,30 @@
       "text": "ขั้นต่อไป: ดูถนนที่ทำให้สายนี้ช้าที่สุดตอนนี้"
     },
     {
+      "key": "cityadvisor.result.free",
+      "text": "ตั้งแต่สาย {0} เป็นตั๋วฟรี จำนวนผู้โดยสารเปลี่ยนจาก {1} เป็น {2}\nดุลของสายเปลี่ยนจาก {3} เป็น {4} ต่อเดือน"
+    },
+    {
+      "key": "cityadvisor.result.title.freeMore",
+      "text": "ผู้โดยสารเพิ่มขึ้น: {0}"
+    },
+    {
+      "key": "cityadvisor.result.title.freeMoreCost",
+      "text": "ผู้โดยสารเพิ่มขึ้น ดุลลดลง: {0}"
+    },
+    {
+      "key": "cityadvisor.result.title.freeSame",
+      "text": "ผู้โดยสารเกือบเท่าเดิม: {0}"
+    },
+    {
+      "key": "cityadvisor.result.title.freeFewer",
+      "text": "ผู้โดยสารลดลง: {0}"
+    },
+    {
+      "key": "cityadvisor.result.next.free",
+      "text": "หากมีตั๋ว ผู้โดยสารวันนี้จะจ่ายประมาณ {0} ต่อเดือน"
+    },
+    {
       "key": "cityadvisor.result.next.jobs",
       "text": "ขั้นต่อไป: เติมตำแหน่งงาน ตอนนี้มีพนักงาน {0} จาก {1} คน"
     },
@@ -5483,6 +5607,30 @@
     {
       "key": "cityadvisor.whatsnew.v200.first.body",
       "text": "ปัญหาหลักอยู่บนสุด คลิกเพื่อดูรายละเอียด"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v210.bus.title",
+      "text": "เงินของสายรถบัส"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v210.bus.body",
+      "text": "แต่ละสายแสดงค่าตั๋ว ค่าใช้จ่าย และดุล"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v210.charts.title",
+      "text": "กราฟ 12 เดือน"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v210.charts.body",
+      "text": "แท็บเมือง: ประชากร เงิน และคุณภาพชีวิต"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v210.private.title",
+      "text": "โรงเรียนเอกชน"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v210.private.body",
+      "text": "ดูจำนวนนักเรียนและที่นั่งว่าง"
     }
   ]
 }

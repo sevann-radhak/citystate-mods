@@ -178,7 +178,7 @@
     },
     {
       "key": "cityadvisor.notice.scanFailed",
-      "text": "City Advisor：无法读取城市。模组会继续尝试。请查看模组控制台 (F7)。"
+      "text": "City Advisor：无法读取城市。模组会继续尝试。请查看游戏控制台 (F7)。"
     },
     {
       "key": "cityadvisor.building.name",
@@ -753,6 +753,82 @@
       "text": "{0} · 工人：{1} · 费用：每月 {2}"
     },
     {
+      "key": "cityadvisor.private.title",
+      "text": "私立学校（{0}）"
+    },
+    {
+      "key": "cityadvisor.private.note",
+      "text": "它们教育 {0} 名学生，占中小学学生的 {1}%。城市每月收取 {2}，支付 {3}。"
+    },
+    {
+      "key": "cityadvisor.private.row",
+      "text": "{0} · 学生 {1}/{2} 名 · {3} · 质量 {4} · 每月 {5}"
+    },
+    {
+      "key": "cityadvisor.private.waiting",
+      "text": "{0} · 尚未建成：附近还需 {1} 名学生"
+    },
+    {
+      "key": "cityadvisor.private.waitingOther",
+      "text": "{0} · 尚未建成"
+    },
+    {
+      "key": "cityadvisor.private.mode0",
+      "text": "征税"
+    },
+    {
+      "key": "cityadvisor.private.mode1",
+      "text": "免税"
+    },
+    {
+      "key": "cityadvisor.private.mode2",
+      "text": "教育券"
+    },
+    {
+      "key": "cityadvisor.private.relief",
+      "text": "也可以划定私立学校的区域。其中最多 {0} 名学生来自在 1 公里内选择私立学校的住宅。你只需支付土地费用。公立学校中高收入家庭的学生会减少，因此质量可能下降。"
+    },
+    {
+      "key": "cityadvisor.chart.title",
+      "text": "近12个月"
+    },
+    {
+      "key": "cityadvisor.chart.residents",
+      "text": "居民"
+    },
+    {
+      "key": "cityadvisor.chart.flow",
+      "text": "每月收支"
+    },
+    {
+      "key": "cityadvisor.chart.taxes",
+      "text": "税收"
+    },
+    {
+      "key": "cityadvisor.chart.costs",
+      "text": "支出"
+    },
+    {
+      "key": "cityadvisor.chart.qol",
+      "text": "生活质量"
+    },
+    {
+      "key": "cityadvisor.chart.ago",
+      "text": "12个月前"
+    },
+    {
+      "key": "cityadvisor.chart.now",
+      "text": "现在"
+    },
+    {
+      "key": "cityadvisor.chart.wait",
+      "text": "每月记录一个点，折线从下个月开始。"
+    },
+    {
+      "key": "cityadvisor.help.charts",
+      "text": "City Advisor 在开启期间每月保存一次居民和资金。关闭超过 2 个月后，这些图表会重新开始。生活质量来自游戏自身的历史记录。"
+    },
+    {
       "key": "cityadvisor.rings.strength",
       "text": "环形强度：{0}%"
     },
@@ -1091,6 +1167,22 @@
     {
       "key": "cityadvisor.legend.noStats",
       "text": "没有游戏数据"
+    },
+    {
+      "key": "cityadvisor.legend.money",
+      "text": "车票 {0} · 成本 {1} · 收支 {2} / 月"
+    },
+    {
+      "key": "cityadvisor.legend.moneyNeed",
+      "text": "还需 {0} 名乘客才能覆盖成本"
+    },
+    {
+      "key": "cityadvisor.legend.moneyFree",
+      "text": "免费乘车 · 每月成本 {0} · 若收票，今天的乘客每月会付 {1}"
+    },
+    {
+      "key": "cityadvisor.legend.moneyTotal",
+      "text": "所有线路：车票 {0} · 成本 {1} · 收支 {2} / 月"
     },
     {
       "key": "cityadvisor.config.mapLayers",
@@ -1897,6 +1989,14 @@
       "text": "线路速度"
     },
     {
+      "key": "cityadvisor.card.lineBalance",
+      "text": "线路收支"
+    },
+    {
+      "key": "cityadvisor.card.lineFree",
+      "text": "免费 · 每月 {0}"
+    },
+    {
       "key": "cityadvisor.card.percent",
       "text": "{0}%"
     },
@@ -2018,7 +2118,7 @@
     },
     {
       "key": "cityadvisor.welcome.s4.body",
-      "text": "下一颗星的计划、你的资金和城市警报。"
+      "text": "你的下一颗星、12个月图表中的资金，以及城市警报。"
     },
     {
       "key": "cityadvisor.welcome.s5.title",
@@ -2494,7 +2594,7 @@
     },
     {
       "key": "cityadvisor.help.legend",
-      "text": "<b>公交线路</b>\n乘客:乘这条线路的公交上班的人。公交:在用数量 / 游戏为该线路想要的数量。公交少了,等待更久,乘车的人也更少。公交从车库出发。\n把鼠标移到地图上的站点:可以看到它的线路,以及步行范围内(游戏的上限)有多少人居住和工作。\n游戏不统计每个站点上等车的人数。"
+      "text": "<b>公交线路</b>\n乘客:乘这条线路的公交上班的人。公交:在用数量 / 游戏为该线路想要的数量。公交少了,等待更久,乘车的人也更少。公交从车库出发。\n把鼠标移到地图上的站点:可以看到它的线路,以及步行范围内(游戏的上限)有多少人居住和工作。\n游戏不统计每个站点上等车的人数。\n每位乘客每月付一张车票。免费乘车时，城市承担整条线路的费用；对自己选择出行方式的人来说，公交感觉快了2分钟。人们在搬家或换工作时才做选择，所以效果需要几个月。"
     },
     {
       "key": "cityadvisor.help.city.verdict",
@@ -4925,6 +5025,30 @@
       "text": "下一步：查看现在最拖慢该线路的街道。"
     },
     {
+      "key": "cityadvisor.result.free",
+      "text": "线路 {0} 免费后，乘客从 {1} 人变为 {2} 人。\n线路收支每月从 {3} 变为 {4}。"
+    },
+    {
+      "key": "cityadvisor.result.title.freeMore",
+      "text": "乘客增加：{0}"
+    },
+    {
+      "key": "cityadvisor.result.title.freeMoreCost",
+      "text": "乘客增加，收支下降：{0}"
+    },
+    {
+      "key": "cityadvisor.result.title.freeSame",
+      "text": "乘客几乎不变：{0}"
+    },
+    {
+      "key": "cityadvisor.result.title.freeFewer",
+      "text": "乘客减少：{0}"
+    },
+    {
+      "key": "cityadvisor.result.next.free",
+      "text": "若收票，今天的乘客每月约付 {0}。"
+    },
+    {
       "key": "cityadvisor.result.next.jobs",
       "text": "下一步：补满它的岗位。目前有{0}名工作人员，共{1}个岗位。"
     },
@@ -5483,6 +5607,30 @@
     {
       "key": "cityadvisor.whatsnew.v200.first.body",
       "text": "最重要的问题在最上面。点击查看详情。"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v210.bus.title",
+      "text": "公交线路的资金"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v210.bus.body",
+      "text": "每条线路显示车票、成本和收支。"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v210.charts.title",
+      "text": "12个月图表"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v210.charts.body",
+      "text": "城市标签页：居民、资金和生活质量。"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v210.private.title",
+      "text": "私立学校"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v210.private.body",
+      "text": "查看其学生和空余名额。"
     }
   ]
 }

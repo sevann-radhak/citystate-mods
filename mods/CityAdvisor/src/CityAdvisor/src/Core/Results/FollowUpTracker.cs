@@ -49,6 +49,31 @@ namespace CityAdvisor.src.Core.Results
         /// <summary>Safety bound: a tax follow-up whose 6-month reading never came is removed this many months after its start.</summary>
         public const int TaxGiveUpMonths = TaxFinalReadingMonths + CardMonths;
 
+        /// <summary>2.1.0: a free-ticket line: the first reading after 3 months, the final one after 12 (riders take months to move).</summary>
+        public const int FreeTicketsFirstMonths = 3;
+        public const int FreeTicketsFinalMonths = 12;
+        public const int FreeTicketsGiveUpMonths = FreeTicketsFinalMonths + CardMonths;
+
+        /// <summary>True when the kind has a final reading after the first one (tax and free tickets).</summary>
+        public static bool HasFinal(FollowUpKind kind) => kind == FollowUpKind.Tax || kind == FollowUpKind.FreeTickets;
+
+        /// <summary>Months from the change to the first reading. 0: as soon as the game allows (bus lane).</summary>
+        public static int FirstMonths(FollowUpKind kind)
+        {
+            switch (kind)
+            {
+                case FollowUpKind.Tax: return TaxFirstReadingMonths;
+                case FollowUpKind.FreeTickets: return FreeTicketsFirstMonths;
+                default: return 0;
+            }
+        }
+
+        /// <summary>Months from the change to the final reading. Only for kinds with <see cref="HasFinal"/>.</summary>
+        public static int FinalMonths(FollowUpKind kind) => kind == FollowUpKind.FreeTickets ? FreeTicketsFinalMonths : TaxFinalReadingMonths;
+
+        /// <summary>Months from the change when a follow-up still waiting for its final reading is removed.</summary>
+        public static int GiveUpMonths(FollowUpKind kind) => kind == FollowUpKind.FreeTickets ? FreeTicketsGiveUpMonths : TaxGiveUpMonths;
+
         private readonly List<FollowUp> items = new();
 
         public IReadOnlyList<FollowUp> Items => items;
@@ -129,16 +154,12 @@ namespace CityAdvisor.src.Core.Results
 
             if (f.State == FollowUpState.Waiting)
             {
-                if (kind != FollowUpKind.Tax)
-                {
-                    return ReadingStep.First;
-                }
-                return month - f.StartMonth >= TaxFirstReadingMonths ? ReadingStep.First : ReadingStep.None;
+                return month - f.StartMonth >= FirstMonths(kind) ? ReadingStep.First : ReadingStep.None;
             }
 
-            if (kind == FollowUpKind.Tax && f.State == FollowUpState.Measured)
+            if (HasFinal(kind) && f.State == FollowUpState.Measured)
             {
-                return month - f.StartMonth >= TaxFinalReadingMonths ? ReadingStep.Final : ReadingStep.None;
+                return month - f.StartMonth >= FinalMonths(kind) ? ReadingStep.Final : ReadingStep.None;
             }
 
             return ReadingStep.None;
@@ -195,9 +216,9 @@ namespace CityAdvisor.src.Core.Results
                     return month - f.StartMonth >= WaitMonths;
                 }
 
-                if (f.Kind == FollowUpKind.Tax && f.State == FollowUpState.Measured)
+                if (HasFinal(f.Kind) && f.State == FollowUpState.Measured)
                 {
-                    return month - f.StartMonth >= TaxGiveUpMonths;
+                    return month - f.StartMonth >= GiveUpMonths(f.Kind);
                 }
 
                 return !CardShown(f, month);

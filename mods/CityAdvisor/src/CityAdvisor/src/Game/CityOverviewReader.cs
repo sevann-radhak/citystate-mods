@@ -508,6 +508,24 @@ namespace CityAdvisor.src.Game
             }
         }
 
+        /// <summary>2.1.0: the quality of life of the last 13 months, oldest first. Empty when the game has no such history.</summary>
+        private static IReadOnlyList<float> QualityOfLife(CityStatsHistory history, int n)
+        {
+            try
+            {
+                var values = new List<float>();
+                for (int month = System.Math.Max(0, n - 13); month < n; month++)
+                {
+                    values.Add(history.GetValue(14, month));
+                }
+                return values;
+            }
+            catch (System.Exception)
+            {
+                return System.Array.Empty<float>();
+            }
+        }
+
         private static PulseSnapshot ReadPulse()
         {
             try
@@ -557,6 +575,7 @@ namespace CityAdvisor.src.Game
                     BusShare = snapshot[67],
                     WalkShare = snapshot[68],
                     Indicators = indicators,
+                    QualityOfLife12 = QualityOfLife(history, n),
                 };
             }
             catch (System.Exception)

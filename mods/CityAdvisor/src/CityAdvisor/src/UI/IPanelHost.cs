@@ -48,6 +48,9 @@ namespace CityAdvisor.src.UI
         /// <summary>Number of homes drawn in the focus "all".</summary>
         int FocusAllCount { get; }
 
+        /// <summary>2.1.0: the place in Palette.AlertColours of a card in the focus "all". The same on the map, in the legend and in the list.</summary>
+        int AlertColour(string cardId);
+
         /// <summary>1.6.0 §1.4: the focus waits while its line settles after an edit ("Reading the line again"). False otherwise.</summary>
         bool FocusReading { get; }
 
@@ -77,6 +80,15 @@ namespace CityAdvisor.src.UI
 
         /// <summary>Design 2.4: the service buildings of other mods, from the last scan. Listed only: no level, advice or network sum.</summary>
         IReadOnlyList<OtherModBuilding> OtherModBuildings { get; }
+
+        /// <summary>2.1.0: the private schools of the base game, from the last scan. Listed only: no level, advice or network sum.</summary>
+        IReadOnlyList<CityAdvisor.src.Core.Domain.PrivateSchool> PrivateSchools { get; }
+
+        /// <summary>2.1.0: the city's monthly samples (residents and money), oldest first. Charts of the City tab.</summary>
+        IReadOnlyList<CityAdvisor.src.Core.City.CitySample> CitySamples { get; }
+
+        /// <summary>2.1.0: the game month of the newest sample; null when none.</summary>
+        int? CitySamplesMonth { get; }
 
         /// <summary>A notice for the panel header, e.g. the old mod folder. Null when there is none.</summary>
         string Notice { get; }

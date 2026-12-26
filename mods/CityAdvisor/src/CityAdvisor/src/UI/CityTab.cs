@@ -143,6 +143,7 @@ namespace CityAdvisor.src.UI
             {
                 Finance(rows, width, overview.Finance);
             }
+            Charts(rows, width, overview.Pulse);   // 2.1.0: the last 12 months, after the money
             if (overview.Demand != null)
             {
                 Demand(rows, width, overview.Demand);
@@ -185,7 +186,7 @@ namespace CityAdvisor.src.UI
             {
                 string key = "alert:" + card.Id;
                 bool open = isOpen != null && isOpen(key);
-                int colour = host.FocusIsAll ? IndexOf(onMap, card) : -1;
+                int colour = host.FocusIsAll && IndexOf(onMap, card) >= 0 ? host.AlertColour(card.Id) : -1;
 
                 // One row of 100: the dot of its level, the map colour when it is on the map, the title and the buttons.
                 float titleX = colour >= 0 ? 76f : 44f;
@@ -194,7 +195,7 @@ namespace CityAdvisor.src.UI
                 _ = ServicePanel.Box(box, 8f, 38f, 24f, 24f, Palette.ForSeverity(card.Severity), null, UiSprites.Disc);
                 if (colour >= 0)
                 {
-                    _ = ServicePanel.Box(box, 42f, 39f, 22f, 22f, Palette.AlertColours[colour % Palette.AlertColours.Length], null, UiSprites.Disc);
+                    _ = ServicePanel.Box(box, 42f, 39f, 22f, 22f, Palette.AlertColours[colour], null, UiSprites.Disc);
                 }
                 _ = ServicePanel.Text(box, "<b>" + host.AdviceTexts.Title(card) + "</b>", titleX, 30f, (int)(width - titleX - buttonsWidth), 40, 32);
                 float x = width - 140f - 12f;
@@ -456,6 +457,87 @@ namespace CityAdvisor.src.UI
         }
 
         // ---- Finances ----
+
+        /// <summary>
+        /// 2.1.0: four charts of the last 12 months and now, two in a row: residents, the monthly balance, taxes and costs, and the
+        /// quality of life. Each chart needs two points; until then it says so.
+        /// </summary>
+        private void Charts(RectTransform rows, float width, PulseSnapshot pulse)
+        {
+            IReadOnlyList<CitySample> samples = host.CitySamples ?? Array.Empty<CitySample>();
+            int? lastMonth = host.CitySamplesMonth;
+            double?[] residents = CityCharts.Series(samples, lastMonth, s => s.Population);
+            double?[] flow = CityCharts.Series(samples, lastMonth, s => s.CashFlow);
+            double?[] taxes = CityCharts.Series(samples, lastMonth, s => s.TaxRevenue);
+            double?[] costs = CityCharts.Series(samples, lastMonth, s => s.ServiceCosts);
+
+            // The quality of life of the game: the last 13 months, aligned to the right (the newest is the last point).
+            double?[] quality = new double?[CityCharts.Points];
+            IReadOnlyList<float> months = pulse?.QualityOfLife12 ?? Array.Empty<float>();
+            int take = Math.Min(months.Count, CityCharts.Points);
+            for (int i = 0; i < take; i++)
+            {
+                quality[CityCharts.Points - take + i] = months[months.Count - take + i];
+            }
+
+            Heading(rows, width, host.Text.Get(TextKeys.ChartTitle), helpId: "city.charts", helpKey: TextKeys.HelpCharts);
+
+            Func<double, string> count = v => Math.Round(v).ToString("N0", host.Text.Culture);
+            Func<double, string> money = v => Money(v);
+            Func<double, string> plain = v => Math.Round(v).ToString("0", host.Text.Culture);
+            string wait = host.Text.Get(TextKeys.ChartWait);
+            string ago = host.Text.Get(TextKeys.ChartAgo);
+            string now = host.Text.Get(TextKeys.ChartNow);
+
+            (double Min, double Max) residentScale = CityCharts.Range(residents);
+            (double Min, double Max) flowScale = CityCharts.Range(flow, new double?[] { 0.0 });
+            (double Min, double Max) moneyScale = CityCharts.Range(taxes, costs);
+
+            (double Min, double Max) residentLabels = CityCharts.Extremes(residents) ?? residentScale;
+            (double Min, double Max) flowLabels = CityCharts.Extremes(flow, new double?[] { 0.0 }) ?? flowScale;
+            (double Min, double Max) moneyLabels = CityCharts.Extremes(taxes, costs) ?? moneyScale;
+            string NowOf(double?[] series, Func<double, string> format) => Last(series) is double v ? format(v) : string.Empty;   // No data: no "0"
+
+            ChartData[] charts =
+            {
+                new ChartData
+                {
+                    Title = host.Text.Get(TextKeys.ChartResidents), Now = NowOf(residents, count), Series = new[] { residents }, Colours = new[] { Palette.Accent },
+                    Min = residentScale.Min, Max = residentScale.Max, LabelMin = residentLabels.Min, LabelMax = residentLabels.Max, Format = count, Wait = wait, Ago = ago, NowLabel = now,
+                },
+                new ChartData
+                {
+                    Title = host.Text.Get(TextKeys.ChartFlow), Now = NowOf(flow, money), Series = new[] { flow }, Colours = new[] { Palette.InkGreen }, Bars = true,
+                    Min = flowScale.Min, Max = flowScale.Max, LabelMin = flowLabels.Min, LabelMax = flowLabels.Max, Format = money, Wait = wait, Ago = ago, NowLabel = now,
+                },
+                new ChartData
+                {
+                    Title = ServicePanel.Colored(host.Text.Get(TextKeys.ChartTaxes), Palette.InkGreen) + " · " + ServicePanel.Colored(host.Text.Get(TextKeys.ChartCosts), Palette.InkBlue),
+                    Now = Last(taxes).HasValue ? NowOf(taxes, money) + " · " + NowOf(costs, money) : string.Empty, Series = new[] { taxes, costs },
+                    Colours = new[] { Palette.InkGreen, Palette.InkBlue }, Min = moneyScale.Min, Max = moneyScale.Max, LabelMin = moneyLabels.Min, LabelMax = moneyLabels.Max, Format = money, Wait = wait, Ago = ago, NowLabel = now,
+                },
+                new ChartData
+                {
+                    Title = host.Text.Get(TextKeys.ChartQol), Now = NowOf(quality, plain), Series = new[] { quality }, Colours = new[] { Palette.Accent },
+                    Min = 0.0, Max = 100.0, LabelMin = 0.0, LabelMax = 100.0, Format = plain, Wait = wait, Ago = ago, NowLabel = now,
+                },
+            };
+
+            const float gap = 24f;
+            const float chartH = 220f;
+            float chartW = Math.Min(600f, (width - 48f - gap) / 2f);
+            for (int i = 0; i < charts.Length; i += 2)
+            {
+                RectTransform row = SGModUIResources.AddRow(rows, chartH + gap);
+                LineChart.Draw(row, 24f, 0f, chartW, chartH, charts[i]);
+                if (i + 1 < charts.Length)
+                {
+                    LineChart.Draw(row, 24f + chartW + gap, 0f, chartW, chartH, charts[i + 1]);
+                }
+            }
+        }
+
+        private static double? Last(double?[] series) => series.Length > 0 ? series[series.Length - 1] : null;
 
         private void Finance(RectTransform rows, float width, FinanceSnapshot f)
         {
@@ -1063,9 +1145,14 @@ namespace CityAdvisor.src.UI
         private string ResultText(TextRef text)
         {
             object[] args = text.Args.Select((a, i) =>
-                text.Key == CityAdvisor.src.Core.Results.ResultKeys.Tax && (i == 3 || i == 4) ? (object)Money(Convert.ToDouble(a)) : a).ToArray();
+                IsMoney(text.Key, i) ? (object)Money(Convert.ToDouble(a)) : a).ToArray();
             return host.Text.Get(text.Key, args);
         }
+
+        /// <summary>The numbers of a result card that are money: the balances of the tax and free-ticket cards, and the tickets of the next step.</summary>
+        private static bool IsMoney(string key, int index) =>
+            ((key == CityAdvisor.src.Core.Results.ResultKeys.Tax || key == CityAdvisor.src.Core.Results.ResultKeys.Free) && (index == 3 || index == 4))
+            || (key == CityAdvisor.src.Core.Results.ResultKeys.NextFree && index == 0);
 
         private void Line(RectTransform rows, float width, string text)
         {

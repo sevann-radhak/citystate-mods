@@ -15,6 +15,12 @@ namespace CityAdvisor.src.Core.Results
         // 1.6.0 decision 5: title of a tax whose balance fell because the player followed the star's tax plan. {0} the class
         public const string TitlePlan = P + "title.plan";
 
+        // 2.1.0: titles of a free-ticket line: its verdict is about the riders only, so the title says riders, not "better". {0} the line
+        public const string TitleFreeMore = P + "title.freeMore";
+        public const string TitleFreeMoreCost = P + "title.freeMoreCost";   // More riders and a lower balance
+        public const string TitleFreeSame = P + "title.freeSame";
+        public const string TitleFreeFewer = P + "title.freeFewer";
+
         // Body of a line. {0} line number, {1} speed before in %, {2} speed now in %
         public const string Line = P + "line";
 
@@ -33,6 +39,12 @@ namespace CityAdvisor.src.Core.Results
         // Next step of a line. No placeholders
         public const string NextLine = P + "next.line";
 
+        /// <summary>2.1.0: the body of a free-ticket line: riders and balance before and after.</summary>
+        public const string Free = P + "free";
+
+        /// <summary>2.1.0: the next step of a free-ticket line that did not improve: what the tickets would bring.</summary>
+        public const string NextFree = P + "next.free";
+
         // Next step of a service with no workers. {0} workers, {1} jobs
         public const string NextJobs = P + "next.jobs";
 
@@ -48,6 +60,7 @@ namespace CityAdvisor.src.Core.Results
         public static IEnumerable<string> Keys => new[]
         {
             TitleBetter, TitleSame, TitleWorse, TitlePlan, Line, Service, Tax, TaxGoal, Mixed, NextLine, NextJobs, NextPlan, NextTax, Dismiss,
+            Free, NextFree, TitleFreeMore, TitleFreeMoreCost, TitleFreeSame, TitleFreeFewer,
         };
     }
 }

@@ -180,6 +180,9 @@ namespace CityAdvisor.src.UI
             Hex("#2F80ED"), Hex("#9B51E0"), Hex("#00A99D"), Hex("#E84393"), Hex("#F2994A"), Hex("#C9A227"),
         };
 
+        /// <summary>2.1.0: the ring of a place when one card is in focus: red critical, orange warning, yellow watch. The disc of the focus band uses it too.</summary>
+        public static Color FocusRing(Severity level) => level == Severity.Critical ? MapRed : level == Severity.Warning ? ChipWarning : ChipWatch;
+
         /// <summary>Red and gold of the game's status colours on the map. The fixed colours are the fallback.</summary>
         public static Color MapRed => ColorManager._ != null ? ColorManager._.lightRedSG : Red;
         public static Color MapGold => ColorManager._ != null ? ColorManager._.lightGoldSG : Gold;

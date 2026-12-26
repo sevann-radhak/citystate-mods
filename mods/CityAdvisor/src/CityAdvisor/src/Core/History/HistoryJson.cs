@@ -51,6 +51,10 @@ namespace CityAdvisor.src.Core.History
                 b.Append(",\"costs\":"); Number(b, c.costs);
                 b.Append(",\"flow\":"); Number(b, c.flow);
                 b.Append(",\"balance\":"); Number(b, c.balance);
+                if (c.month.HasValue)
+                {
+                    b.Append(",\"month\":"); Int(b, c.month.Value);
+                }
                 b.Append('}');
             });
             b.Append(",\"followUps\":");
@@ -188,7 +192,12 @@ namespace CityAdvisor.src.Core.History
                 if (TryInt(c, "population", out int population) && TryNumber(c, "tax", out double tax) && TryNumber(c, "costs", out double costs)
                     && TryNumber(c, "flow", out double flow) && TryNumber(c, "balance", out double balance))
                 {
-                    file.city.Add(new CityHistorySample { population = population, tax = tax, costs = costs, flow = flow, balance = balance });
+                    var sample = new CityHistorySample { population = population, tax = tax, costs = costs, flow = flow, balance = balance };
+                    if (TryInt(c, "month", out int sampleMonth))
+                    {
+                        sample.month = sampleMonth;
+                    }
+                    file.city.Add(sample);
                 }
             }
             foreach (Dictionary<string, object> f in Objects(o, "followUps"))

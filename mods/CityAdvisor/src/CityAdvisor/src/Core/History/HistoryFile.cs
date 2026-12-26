@@ -48,6 +48,9 @@ namespace CityAdvisor.src.Core.History
 
     public sealed class CityHistorySample
     {
+        /// <summary>2.1.0: the game month of the sample. Null in a file from before 2.1.0; the file version does not change.</summary>
+        public int? month;
+
         public int population;
         public double tax;
         public double costs;

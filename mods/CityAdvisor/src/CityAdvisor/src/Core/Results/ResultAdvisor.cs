@@ -25,7 +25,14 @@ namespace CityAdvisor.src.Core.Results
     /// is the monthly tax revenue. <see cref="StarTaxGoal"/> is the star's tax goal in % when there is one. <see cref="CurrentRate"/>
     /// is the class's tax rate now. <see cref="Mixed"/> is true when other big changes fell in the same months (§3.2 rule 4).
     /// </summary>
-    public sealed record ResultInputs(string Name, int Number, int Workers, int Jobs, double Income, double? StarTaxGoal, double CurrentRate, bool Mixed);
+    public sealed record ResultInputs(string Name, int Number, int Workers, int Jobs, double Income, double? StarTaxGoal, double CurrentRate, bool Mixed)
+    {
+        /// <summary>2.1.0: free tickets only: the line's balance now (tickets minus cost, a month).</summary>
+        public double LineBalance { get; init; }
+
+        /// <summary>2.1.0: free tickets only: what the riders of now would pay with tickets on, a month.</summary>
+        public double TicketsIfPaid { get; init; }
+    }
 
     /// <summary>
     /// One result card: the title, the body and up to two notes, with the next step when there was no improvement. The texts are keys
@@ -47,6 +54,11 @@ namespace CityAdvisor.src.Core.Results
 
         public const double IncomeShare = 0.01;
 
+        /// <summary>2.1.0: free tickets: an improvement or a fall is 10 % of the riders before, and at least 10 riders.</summary>
+        public const double FreeTicketsShare = 0.10;
+
+        public const double FreeTicketsMinRiders = 10.0;
+
         /// <summary>From this use a service is full (<see cref="Rules.Thresholds.NearlyFull"/>).</summary>
         public const double FullServicePercent = Rules.Thresholds.NearlyFull * 100.0;
 
@@ -58,6 +70,13 @@ namespace CityAdvisor.src.Core.Results
             {
                 double threshold = Math.Max(MoneyMargin, IncomeShare * Math.Max(input.Income, 0.0));
                 return delta >= threshold ? ResultVerdict.Better : delta <= -threshold ? ResultVerdict.Worse : ResultVerdict.Same;
+            }
+
+            // 2.1.0: free tickets: riders are people; a change of 10 % of the riders (at least 10) is a real change.
+            if (f.Kind == FollowUpKind.FreeTickets)
+            {
+                double riders = Math.Max(FreeTicketsMinRiders, FreeTicketsShare * Math.Max(f.Before, 0.0));
+                return delta >= riders ? ResultVerdict.Better : delta <= -riders ? ResultVerdict.Worse : ResultVerdict.Same;
             }
 
             // A service that was full (the mod's own "nearly full" mark) gets better when its use goes down: there are places again.
@@ -85,7 +104,9 @@ namespace CityAdvisor.src.Core.Results
             bool places = f.Kind == FollowUpKind.Service && f.Before < FullServicePercent && verdict == ResultVerdict.Worse;
             bool neutral = plan || places;
             ResultLevel level = verdict == ResultVerdict.Worse && !neutral ? ResultLevel.Watch : ResultLevel.Info;
-            TextRef title = new(neutral ? ResultKeys.TitlePlan : TitleKey(verdict), input.Name);
+            TextRef title = new(neutral ? ResultKeys.TitlePlan
+                : f.Kind == FollowUpKind.FreeTickets ? FreeTitleKey(verdict, Money(input.LineBalance) < Money(f.BeforeAux))
+                : TitleKey(verdict), input.Name);
             TextRef body;
             switch (f.Kind)
             {
@@ -94,6 +115,9 @@ namespace CityAdvisor.src.Core.Results
                     break;
                 case FollowUpKind.Service:
                     body = new TextRef(ResultKeys.Service, input.Name, Pct(f.Before), Pct(f.After));
+                    break;
+                case FollowUpKind.FreeTickets:
+                    body = new TextRef(ResultKeys.Free, (long)input.Number, Pct(f.Before), Pct(f.After), Money(f.BeforeAux), Money(input.LineBalance));
                     break;
                 default:
                     body = new TextRef(ResultKeys.Tax, input.Name, Pct(f.BeforeAux), Pct(input.CurrentRate), Money(f.Before), Money(f.After));
@@ -135,6 +159,9 @@ namespace CityAdvisor.src.Core.Results
             {
                 case FollowUpKind.BusLane:
                     return new TextRef(ResultKeys.NextLine);
+                case FollowUpKind.FreeTickets:
+                    // 0 riders: the game is still counting after a load, or the line is empty. "Would pay about 0" helps nobody.
+                    return input.TicketsIfPaid > 0.0 ? new TextRef(ResultKeys.NextFree, Money(input.TicketsIfPaid)) : null;
                 case FollowUpKind.Service:
                     return input.Workers <= 0
                         ? new TextRef(ResultKeys.NextJobs, (long)input.Workers, (long)input.Jobs)
@@ -144,6 +171,17 @@ namespace CityAdvisor.src.Core.Results
                     return verdict == ResultVerdict.Worse && !FollowedStarPlan(f, input, verdict)
                         ? new TextRef(ResultKeys.NextTax, Pct(f.BeforeAux))
                         : null;
+            }
+        }
+
+        /// <summary>2.1.0: the title of a free-ticket line says what was measured: the riders, and that the balance is lower when it is.</summary>
+        private static string FreeTitleKey(ResultVerdict verdict, bool lowerBalance)
+        {
+            switch (verdict)
+            {
+                case ResultVerdict.Better: return lowerBalance ? ResultKeys.TitleFreeMoreCost : ResultKeys.TitleFreeMore;
+                case ResultVerdict.Worse: return ResultKeys.TitleFreeFewer;
+                default: return ResultKeys.TitleFreeSame;
             }
         }
 

@@ -29,6 +29,9 @@ namespace CityAdvisor.src.Core.Coverage
 
         public IReadOnlyList<ServiceNeed> Needs { get; }
 
+        /// <summary>2.1.0: a home that chooses a private school (LotManager.ChoosesPrivateSchool). False for businesses.</summary>
+        public bool ChoosesPrivate { get; init; }
+
         /// <summary>The need for one service, or null when the lot does not use it.</summary>
         public ServiceNeed NeedFor(CoverageService service)
         {

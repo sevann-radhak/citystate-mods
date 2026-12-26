@@ -178,7 +178,7 @@
     },
     {
       "key": "cityadvisor.notice.scanFailed",
-      "text": "City Advisor: şehir okunamadı. Mod denemeye devam ediyor. Mod konsoluna bakın (F7)."
+      "text": "City Advisor: şehir okunamadı. Mod denemeye devam ediyor. Oyun konsoluna bakın (F7)."
     },
     {
       "key": "cityadvisor.building.name",
@@ -753,6 +753,82 @@
       "text": "{0} · Çalışan: {1} · Gider: ayda {2}"
     },
     {
+      "key": "cityadvisor.private.title",
+      "text": "Özel okullar ({0})"
+    },
+    {
+      "key": "cityadvisor.private.note",
+      "text": "{0} öğrenciye eğitim veriyorlar, ilkokul ve ortaokuldaki tüm öğrencilerin %{1}'i. Şehir ayda {2} alır ve {3} öder."
+    },
+    {
+      "key": "cityadvisor.private.row",
+      "text": "{0} · {1}/{2} öğrenci · {3} · kalite {4} · ayda {5}"
+    },
+    {
+      "key": "cityadvisor.private.waiting",
+      "text": "{0} · henüz inşa edilmedi: yakında {1} öğrenci daha gerekli"
+    },
+    {
+      "key": "cityadvisor.private.waitingOther",
+      "text": "{0} · henüz inşa edilmedi"
+    },
+    {
+      "key": "cityadvisor.private.mode0",
+      "text": "vergili"
+    },
+    {
+      "key": "cityadvisor.private.mode1",
+      "text": "vergisiz"
+    },
+    {
+      "key": "cityadvisor.private.mode2",
+      "text": "kuponlu"
+    },
+    {
+      "key": "cityadvisor.private.relief",
+      "text": "Özel okul için bölge de ayırabilirsin. Bu öğrencilerden en fazla {0} tanesi 1 km içindeki özel okulu seçen evlerden gelir. Yalnızca arsayı ödersin. Devlet okulunun varlıklı evlerden öğrencisi azalır, bu yüzden kalitesi düşebilir."
+    },
+    {
+      "key": "cityadvisor.chart.title",
+      "text": "Son 12 ay"
+    },
+    {
+      "key": "cityadvisor.chart.residents",
+      "text": "Nüfus"
+    },
+    {
+      "key": "cityadvisor.chart.flow",
+      "text": "Aylık bakiye"
+    },
+    {
+      "key": "cityadvisor.chart.taxes",
+      "text": "Vergiler"
+    },
+    {
+      "key": "cityadvisor.chart.costs",
+      "text": "Giderler"
+    },
+    {
+      "key": "cityadvisor.chart.qol",
+      "text": "Yaşam kalitesi"
+    },
+    {
+      "key": "cityadvisor.chart.ago",
+      "text": "12 ay önce"
+    },
+    {
+      "key": "cityadvisor.chart.now",
+      "text": "şimdi"
+    },
+    {
+      "key": "cityadvisor.chart.wait",
+      "text": "Her ay bir nokta. Çizgi gelecek ay başlar."
+    },
+    {
+      "key": "cityadvisor.help.charts",
+      "text": "City Advisor, açıkken her ay bir kez nüfusu ve parayı kaydeder. 2 aydan uzun süre kapalı kalırsa bu grafikler yeniden başlar. Yaşam kalitesi oyunun kendi geçmişinden gelir."
+    },
+    {
       "key": "cityadvisor.rings.strength",
       "text": "Halka gücü: {0}%"
     },
@@ -1091,6 +1167,22 @@
     {
       "key": "cityadvisor.legend.noStats",
       "text": "Oyundan veri yok"
+    },
+    {
+      "key": "cityadvisor.legend.money",
+      "text": "Bilet {0} · maliyet {1} · aylık bakiye {2}"
+    },
+    {
+      "key": "cityadvisor.legend.moneyNeed",
+      "text": "maliyeti karşılamak için {0} yolcu daha gerekli"
+    },
+    {
+      "key": "cityadvisor.legend.moneyFree",
+      "text": "Ücretsiz yolculuk · aylık maliyet {0} · biletle bugünkü yolcular {1} öder"
+    },
+    {
+      "key": "cityadvisor.legend.moneyTotal",
+      "text": "Tüm hatlar: bilet {0} · maliyet {1} · aylık bakiye {2}"
     },
     {
       "key": "cityadvisor.config.mapLayers",
@@ -1897,6 +1989,14 @@
       "text": "Hat hızı"
     },
     {
+      "key": "cityadvisor.card.lineBalance",
+      "text": "Hat bakiyesi"
+    },
+    {
+      "key": "cityadvisor.card.lineFree",
+      "text": "Ücretsiz · aylık {0}"
+    },
+    {
       "key": "cityadvisor.card.percent",
       "text": "{0}%"
     },
@@ -2018,7 +2118,7 @@
     },
     {
       "key": "cityadvisor.welcome.s4.body",
-      "text": "Bir planla sonraki yıldızınız, paranız ve şehir uyarıları."
+      "text": "Bir sonraki yıldızın, 12 aylık grafiklerle paran ve şehir uyarıların."
     },
     {
       "key": "cityadvisor.welcome.s5.title",
@@ -2494,7 +2594,7 @@
     },
     {
       "key": "cityadvisor.help.legend",
-      "text": "<b>Otobüs hatları</b>\nYolcular: bu hatta otobüsle işe giden kişiler. Otobüsler: kullanımda / oyunun hat için istediği. Otobüs azaldıkça bekleme uzar ve daha az kişi otobüse biner. Otobüsler garajlardan çıkar.\nHaritada bir durağın üzerine gel: hatlarını ve yürüme mesafesinde kaç kişinin yaşadığını ve çalıştığını görürsün (oyunun sınırı).\nOyun her durakta bekleyenleri saymaz."
+      "text": "<b>Otobüs hatları</b>\nYolcular: bu hatta otobüsle işe giden kişiler. Otobüsler: kullanımda / oyunun hat için istediği. Otobüs azaldıkça bekleme uzar ve daha az kişi otobüse biner. Otobüsler garajlardan çıkar.\nHaritada bir durağın üzerine gel: hatlarını ve yürüme mesafesinde kaç kişinin yaşadığını ve çalıştığını görürsün (oyunun sınırı).\nOyun her durakta bekleyenleri saymaz.\nHer yolcu ayda bir bilet öder. Ücretsiz biletlerle şehir hattın tamamını öder ve yolculuğunu kendisi seçen insanlara otobüs 2 dakika daha hızlı gelir. İnsanlar taşındıklarında ya da iş değiştirdiklerinde seçer, bu yüzden etkisi aylar sürer."
     },
     {
       "key": "cityadvisor.help.city.verdict",
@@ -4925,6 +5025,30 @@
       "text": "Sonraki adım: şu an hattı en çok yavaşlatan sokağa bakın."
     },
     {
+      "key": "cityadvisor.result.free",
+      "text": "Hat {0} ücretsiz olduğundan beri yolcu sayısı {1} iken {2} oldu.\nHattın aylık bakiyesi {3} iken {4} oldu."
+    },
+    {
+      "key": "cityadvisor.result.title.freeMore",
+      "text": "Daha çok yolcu: {0}"
+    },
+    {
+      "key": "cityadvisor.result.title.freeMoreCost",
+      "text": "Daha çok yolcu, daha düşük bakiye: {0}"
+    },
+    {
+      "key": "cityadvisor.result.title.freeSame",
+      "text": "Yolcu sayısı neredeyse aynı: {0}"
+    },
+    {
+      "key": "cityadvisor.result.title.freeFewer",
+      "text": "Daha az yolcu: {0}"
+    },
+    {
+      "key": "cityadvisor.result.next.free",
+      "text": "Biletle bugünkü yolcular aylık yaklaşık {0} öder."
+    },
+    {
       "key": "cityadvisor.result.next.jobs",
       "text": "Sonraki adım: iş yerlerini doldurun. {1} çalışandan {0} tanesi var."
     },
@@ -5483,6 +5607,30 @@
     {
       "key": "cityadvisor.whatsnew.v200.first.body",
       "text": "Ana sorun en üstte. Ayrıntılar için tıklayın."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v210.bus.title",
+      "text": "Otobüs hatlarının parası"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v210.bus.body",
+      "text": "Her hat biletlerini, maliyetini ve bakiyesini gösterir."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v210.charts.title",
+      "text": "12 aylık grafikler"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v210.charts.body",
+      "text": "Şehir sekmesi: nüfus, para ve yaşam kalitesi."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v210.private.title",
+      "text": "Özel okullar"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v210.private.body",
+      "text": "Öğrencilerini ve boş yerlerini gör."
     }
   ]
 }

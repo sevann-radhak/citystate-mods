@@ -140,6 +140,7 @@ namespace CityAdvisor.Tests
             Assert.Equal("90", rows["Line riders"]);
             Assert.Equal("≈ 30 per bus (line average)", rows["Riders per bus"]);
             Assert.Equal("60%", rows["Line speed"]);
+            Assert.True(rows.ContainsKey("Line balance"));
             Assert.Equal("410 m away", rows["Destination"]);
             Assert.Equal(0.75f, card.BarFill.Value, 3);
             Assert.Equal("Buses on the line 3/4", card.BarLabel);

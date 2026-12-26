@@ -178,7 +178,7 @@
     },
     {
       "key": "cityadvisor.notice.scanFailed",
-      "text": "City Advisor: de stad kon niet worden gelezen. De mod blijft het proberen. Zie de modconsole (F7)."
+      "text": "City Advisor: de stad kon niet worden gelezen. De mod blijft het proberen. Zie de spelconsole (F7)."
     },
     {
       "key": "cityadvisor.building.name",
@@ -753,6 +753,82 @@
       "text": "{0} · Arbeiders: {1} · Kosten: {2} per maand"
     },
     {
+      "key": "cityadvisor.private.title",
+      "text": "Privéscholen ({0})"
+    },
+    {
+      "key": "cityadvisor.private.note",
+      "text": "Ze onderwijzen {0} leerlingen, {1}% van alle leerlingen in basis- en middelbaar onderwijs. De stad ontvangt {2} en betaalt {3} per maand."
+    },
+    {
+      "key": "cityadvisor.private.row",
+      "text": "{0} · {1}/{2} leerlingen · {3} · kwaliteit {4} · {5} per maand"
+    },
+    {
+      "key": "cityadvisor.private.waiting",
+      "text": "{0} · nog niet gebouwd: {1} extra leerlingen nodig in de buurt"
+    },
+    {
+      "key": "cityadvisor.private.waitingOther",
+      "text": "{0} · nog niet gebouwd"
+    },
+    {
+      "key": "cityadvisor.private.mode0",
+      "text": "met belasting"
+    },
+    {
+      "key": "cityadvisor.private.mode1",
+      "text": "belastingvrij"
+    },
+    {
+      "key": "cityadvisor.private.mode2",
+      "text": "met vouchers"
+    },
+    {
+      "key": "cityadvisor.private.relief",
+      "text": "Ook mogelijk: een privéschool zoneren. Tot {0} van deze leerlingen komen uit woningen die er binnen 1 km een kiezen. Je betaalt alleen de grond. De openbare school heeft dan minder leerlingen uit rijkere huishoudens, dus de kwaliteit kan dalen."
+    },
+    {
+      "key": "cityadvisor.chart.title",
+      "text": "Laatste 12 maanden"
+    },
+    {
+      "key": "cityadvisor.chart.residents",
+      "text": "Inwoners"
+    },
+    {
+      "key": "cityadvisor.chart.flow",
+      "text": "Maandsaldo"
+    },
+    {
+      "key": "cityadvisor.chart.taxes",
+      "text": "Belastingen"
+    },
+    {
+      "key": "cityadvisor.chart.costs",
+      "text": "Kosten"
+    },
+    {
+      "key": "cityadvisor.chart.qol",
+      "text": "Leefkwaliteit"
+    },
+    {
+      "key": "cityadvisor.chart.ago",
+      "text": "12 maanden geleden"
+    },
+    {
+      "key": "cityadvisor.chart.now",
+      "text": "nu"
+    },
+    {
+      "key": "cityadvisor.chart.wait",
+      "text": "Eén punt per maand. De lijn begint volgende maand."
+    },
+    {
+      "key": "cityadvisor.help.charts",
+      "text": "City Advisor slaat inwoners en geld één keer per maand op, zolang het aan staat. Na meer dan 2 maanden zonder beginnen deze grafieken opnieuw. De leefkwaliteit komt uit de eigen geschiedenis van het spel."
+    },
+    {
       "key": "cityadvisor.rings.strength",
       "text": "Sterkte ringen: {0}%"
     },
@@ -1091,6 +1167,22 @@
     {
       "key": "cityadvisor.legend.noStats",
       "text": "Geen cijfers van het spel"
+    },
+    {
+      "key": "cityadvisor.legend.money",
+      "text": "Kaartjes {0} · kosten {1} · saldo {2} per maand"
+    },
+    {
+      "key": "cityadvisor.legend.moneyNeed",
+      "text": "{0} reizigers meer nodig om de kosten te dekken"
+    },
+    {
+      "key": "cityadvisor.legend.moneyFree",
+      "text": "Gratis reizen · kosten {0} per maand · met kaartjes zouden de huidige reizigers {1} betalen"
+    },
+    {
+      "key": "cityadvisor.legend.moneyTotal",
+      "text": "Alle lijnen: kaartjes {0} · kosten {1} · saldo {2} per maand"
     },
     {
       "key": "cityadvisor.config.mapLayers",
@@ -1897,6 +1989,14 @@
       "text": "Snelheid van de lijn"
     },
     {
+      "key": "cityadvisor.card.lineBalance",
+      "text": "Saldo van de lijn"
+    },
+    {
+      "key": "cityadvisor.card.lineFree",
+      "text": "Gratis · {0} per maand"
+    },
+    {
       "key": "cityadvisor.card.percent",
       "text": "{0}%"
     },
@@ -2018,7 +2118,7 @@
     },
     {
       "key": "cityadvisor.welcome.s4.body",
-      "text": "Je volgende ster met een plan, je geld en de stadsmeldingen."
+      "text": "Je volgende ster, je geld in grafieken en de stadsmeldingen."
     },
     {
       "key": "cityadvisor.welcome.s5.title",
@@ -2494,7 +2594,7 @@
     },
     {
       "key": "cityadvisor.help.legend",
-      "text": "<b>Buslijnen</b>\nReizigers: mensen die met de bus naar werk gaan op deze lijn. Bussen: in gebruik / wat het spel voor de lijn wil. Met minder bussen wacht men langer en nemen minder mensen de bus. De bussen komen uit de depots.\nBeweeg de muis over een halte op de kaart: je ziet haar lijnen en hoeveel mensen er op loopafstand wonen en werken (de limiet van het spel).\nHet spel telt de mensen die bij een halte wachten niet."
+      "text": "<b>Buslijnen</b>\nReizigers: mensen die met de bus naar werk gaan op deze lijn. Bussen: in gebruik / wat het spel voor de lijn wil. Met minder bussen wacht men langer en nemen minder mensen de bus. De bussen komen uit de depots.\nBeweeg de muis over een halte op de kaart: je ziet haar lijnen en hoeveel mensen er op loopafstand wonen en werken (de limiet van het spel).\nHet spel telt de mensen die bij een halte wachten niet.\nElke reiziger betaalt per maand één kaartje. Met gratis kaartjes betaalt de stad de hele lijn, en de bus voelt 2 minuten sneller voor mensen die zelf hun vervoer kiezen. Ze kiezen wanneer ze verhuizen of van baan veranderen, dus het effect duurt maanden."
     },
     {
       "key": "cityadvisor.help.city.verdict",
@@ -4925,6 +5025,30 @@
       "text": "Volgende stap: kijk naar de straat die de lijn nu het meest vertraagt."
     },
     {
+      "key": "cityadvisor.result.free",
+      "text": "Sinds lijn {0} gratis is, ging het aantal reizigers van {1} naar {2}.\nHet saldo van de lijn ging van {3} naar {4} per maand."
+    },
+    {
+      "key": "cityadvisor.result.title.freeMore",
+      "text": "Meer reizigers: {0}"
+    },
+    {
+      "key": "cityadvisor.result.title.freeMoreCost",
+      "text": "Meer reizigers, lager saldo: {0}"
+    },
+    {
+      "key": "cityadvisor.result.title.freeSame",
+      "text": "Bijna evenveel reizigers: {0}"
+    },
+    {
+      "key": "cityadvisor.result.title.freeFewer",
+      "text": "Minder reizigers: {0}"
+    },
+    {
+      "key": "cityadvisor.result.next.free",
+      "text": "Met kaartjes zouden de huidige reizigers ongeveer {0} per maand betalen."
+    },
+    {
       "key": "cityadvisor.result.next.jobs",
       "text": "Volgende stap: vul de banen. Er zijn {0} van {1} werknemers."
     },
@@ -5483,6 +5607,30 @@
     {
       "key": "cityadvisor.whatsnew.v200.first.body",
       "text": "Het belangrijkste probleem staat bovenaan. Klik voor details."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v210.bus.title",
+      "text": "Geld van de buslijnen"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v210.bus.body",
+      "text": "Elke lijn toont zijn kaartjes, kosten en saldo."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v210.charts.title",
+      "text": "Grafieken van 12 maanden"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v210.charts.body",
+      "text": "Tabblad Stad: inwoners, geld en leefkwaliteit."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v210.private.title",
+      "text": "Privéscholen"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v210.private.body",
+      "text": "Bekijk hun leerlingen en vrije plaatsen."
     }
   ]
 }
