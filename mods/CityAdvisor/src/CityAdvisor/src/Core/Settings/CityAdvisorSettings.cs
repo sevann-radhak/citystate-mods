@@ -38,6 +38,7 @@ namespace CityAdvisor.src.Core.Settings
         public string keyNoticeSeen;            // 1.8.1: the shared keys of the last notice the player closed (KeyNotice.Signature).
         public List<string> seenNew = new();    // 1.2.1: ids of the NEW chips already clicked (WhatsNew.ChipIds).
         public bool homeCard = true;            // 1.3.1: wealth card beside the game's panel of a home (P1)
+        public bool homeCardFolded;             // 1.9.0 A: the card is folded to its button ("–"). Opened again: false.
         public int newCityLoads;                // 1.2.1: city loads since the update; the NEW chips go away after three.
     }
 }

@@ -212,6 +212,9 @@ namespace CityAdvisor.src.UI
         /// <summary>The game's money text of a value.</summary>
         string Money(float value);
 
+        /// <summary>The game's money text with cents, e.g. "₼0.50", the format of a rate per lot tile.</summary>
+        string MoneyCents(float value);
+
         /// <summary>A text of the game by its key (its own language). The key itself when the game has none.</summary>
         string GameText(string key);
 

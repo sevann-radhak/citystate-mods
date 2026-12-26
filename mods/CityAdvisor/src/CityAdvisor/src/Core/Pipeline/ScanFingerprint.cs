@@ -344,6 +344,8 @@ namespace CityAdvisor.src.Core.Pipeline
                         h.Add(t.GameInvestment ?? -1f, 1000);   // Design 2.3: another investment rule changes the tax advice
                     }
                 }
+                h.Add(f.LandTax?.Rate ?? -1f, 10);      // 1.9.0 B: the land tax row
+                h.Add(f.LandTax?.Income ?? -1.0, 1);
             }
 
             CityAdvisor.src.Core.City.MilestoneSnapshot m = overview.Milestones;

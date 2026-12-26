@@ -289,6 +289,7 @@ namespace CityAdvisor.src.Game
                     IsBankrupt = budget.IsBankrupt(),
                     Spending = ReadSpending(budget, estates),
                     Taxes = ReadTaxes(estates),
+                    LandTax = ReadLandTax(budget),
                 };
             }
             catch (System.Exception)
@@ -336,6 +337,24 @@ namespace CityAdvisor.src.Game
             }
             return result;
         }
+
+        /// <summary>1.9.0 B: the land tax. A build without the fields gives null: the row does not show. Never throws.</summary>
+        internal static LandTaxLine ReadLandTax(Budget budget)
+        {
+            try
+            {
+                return ReadLandTaxFields(budget);
+            }
+            catch (System.Exception)
+            {
+                return null;
+            }
+        }
+
+        /// <summary>Its own method: a missing game field throws here, inside the try of the caller.</summary>
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
+        // Budget.landTax is money per lot tile (the game shows it with SG.MetroCents). GetLandTax charges it times the tiles of the lot.
+        private static LandTaxLine ReadLandTaxFields(Budget budget) => new LandTaxLine(budget.landTax, budget.landTaxIncome);
 
         /// <summary>Design 2.3: the business sectors, the only ones with the investment rule. Economy.SectorInvestment works for these.</summary>
         private static bool IsBusinessSector(EstateType type)

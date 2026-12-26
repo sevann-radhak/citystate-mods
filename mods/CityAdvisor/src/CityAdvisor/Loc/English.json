@@ -2273,8 +2273,16 @@
       "text": "{0}%: {1} a month"
     },
     {
+      "key": "cityadvisor.city.tax.landRate",
+      "text": "{0} per lot tile"
+    },
+    {
       "key": "cityadvisor.city.tax.nobody",
       "text": "Nobody pays this tax now."
+    },
+    {
+      "key": "cityadvisor.city.tax.land",
+      "text": "Land tax"
     },
     {
       "key": "cityadvisor.city.tax.lowIncome",
@@ -4517,6 +4525,10 @@
       "text": "See its class"
     },
     {
+      "key": "cityadvisor.home.unfold",
+      "text": "Show the building's wealth"
+    },
+    {
       "key": "cityadvisor.home.formulaChanged",
       "text": "The game or another mod changed this formula. The breakdown stays hidden, so it never shows wrong numbers."
     },
@@ -5411,6 +5423,30 @@
     {
       "key": "cityadvisor.whatsnew.v181.keys.body",
       "text": "City Advisor tells you when another mod uses its key."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v190.fold.title",
+      "text": "Folding home card"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v190.fold.body",
+      "text": "Fold a home card to a button, open it again."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v190.toolbar.title",
+      "text": "Toolbar button"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v190.toolbar.body",
+      "text": "City Advisor is on the game's toolbar too."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v190.f1.title",
+      "text": "Key U fix"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v190.f1.body",
+      "text": "U also hides City Advisor, even with menus open."
     }
   ]
 }

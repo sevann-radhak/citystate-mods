@@ -201,6 +201,12 @@ namespace CityAdvisor.src.Core.Localization
         public const string LotEventValueTitle = Prefix + "lotEvent.valueTitle";   // 1.8.1
         public const string WhatsNewV181KeysTitle = Prefix + "whatsnew.v181.keys.title";   // 1.8.1
         public const string WhatsNewV181KeysBody = Prefix + "whatsnew.v181.keys.body";
+        public const string WhatsNewV190FoldTitle = Prefix + "whatsnew.v190.fold.title";   // 1.9.0 A (main card)
+        public const string WhatsNewV190FoldBody = Prefix + "whatsnew.v190.fold.body";
+        public const string WhatsNewV190ToolbarTitle = Prefix + "whatsnew.v190.toolbar.title";   // 1.9.0 C
+        public const string WhatsNewV190ToolbarBody = Prefix + "whatsnew.v190.toolbar.body";
+        public const string WhatsNewV190F1Title = Prefix + "whatsnew.v190.f1.title";   // 1.9.0 D
+        public const string WhatsNewV190F1Body = Prefix + "whatsnew.v190.f1.body";
         public const string WhatsNewV180TrucksTitle = Prefix + "whatsnew.v180.trucks.title";
         public const string WhatsNewV180TrucksBody = Prefix + "whatsnew.v180.trucks.body";
 
@@ -519,6 +525,8 @@ namespace CityAdvisor.src.Core.Localization
         public const string CityTaxTitle = Prefix + "city.finance.taxes";
         public const string CityTaxValue = Prefix + "city.tax.value";
         public const string CityTaxNobody = Prefix + "city.tax.nobody";
+        public const string CityTaxLand = Prefix + "city.tax.land";   // 1.9.0 B
+        public const string CityTaxLandRate = Prefix + "city.tax.landRate";   // 1.9.0 B: money per lot tile
         public const string CityTaxLowIncome = Prefix + "city.tax.lowIncome";
         public const string CityTaxMiddleIncome = Prefix + "city.tax.middleIncome";
         public const string CityTaxHighIncome = Prefix + "city.tax.highIncome";

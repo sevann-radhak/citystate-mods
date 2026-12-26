@@ -577,6 +577,24 @@ namespace CityAdvisor.src.Game
             }
         }
 
+        /// <summary>The game's money text with cents, e.g. "₼0.50". Falls back to two decimals when the game has none.</summary>
+        public static string MoneyCents(float value)
+        {
+            try
+            {
+                string text = SG.MetroCents(value);
+                if (!string.IsNullOrEmpty(text))
+                {
+                    return text;
+                }
+            }
+            catch (System.Exception)
+            {
+                // Fall through to the plain number.
+            }
+            return value.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture);
+        }
+
         /// <summary>The game's money text, e.g. "₼1,200". Falls back to a plain number when the game has none.</summary>
         public static string Money(float value)
         {

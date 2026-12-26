@@ -2277,8 +2277,16 @@
       "text": "{0}%: {1} por mês"
     },
     {
+      "key": "cityadvisor.city.tax.landRate",
+      "text": "{0} por casa do lote"
+    },
+    {
       "key": "cityadvisor.city.tax.nobody",
       "text": "Ninguém paga este imposto agora."
+    },
+    {
+      "key": "cityadvisor.city.tax.land",
+      "text": "Imposto territorial"
     },
     {
       "key": "cityadvisor.city.tax.lowIncome",
@@ -4521,6 +4529,10 @@
       "text": "Ver sua classe"
     },
     {
+      "key": "cityadvisor.home.unfold",
+      "text": "Ver a riqueza do edifício"
+    },
+    {
       "key": "cityadvisor.home.formulaChanged",
       "text": "O jogo ou outro mod alterou esta fórmula. O detalhamento fica oculto para nunca mostrar números errados."
     },
@@ -5415,6 +5427,30 @@
     {
       "key": "cityadvisor.whatsnew.v181.keys.body",
       "text": "O City Advisor avisa se outro mod usa a tecla dele."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v190.fold.title",
+      "text": "Cartão dobrável"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v190.fold.body",
+      "text": "Dobre o cartão do edifício num botão e reabra-o."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v190.toolbar.title",
+      "text": "Botão na barra"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v190.toolbar.body",
+      "text": "City Advisor também está na barra do jogo."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v190.f1.title",
+      "text": "Tecla U corrigida"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v190.f1.body",
+      "text": "Com menu aberto, U também oculta o City Advisor."
     }
   ]
 }

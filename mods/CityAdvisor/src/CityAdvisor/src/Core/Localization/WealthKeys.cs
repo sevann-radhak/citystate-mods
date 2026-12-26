@@ -53,6 +53,7 @@ namespace CityAdvisor.src.Core.Localization
         public const string HomeFixCommute = "cityadvisor.home.fix.commute";
         public const string HomeCauseNone = "cityadvisor.home.cause.none";
         public const string HomeSeeClass = "cityadvisor.home.seeClass";
+        public const string HomeUnfold = "cityadvisor.home.unfold";
         public const string HomeFormulaChanged = "cityadvisor.home.formulaChanged";
         public const string HomeFormulaChangedBy = "cityadvisor.home.formulaChangedBy";
         public const string SettingsHomeCard = "cityadvisor.settings.homeCard";
@@ -165,6 +166,7 @@ namespace CityAdvisor.src.Core.Localization
             HomeFixCommute,
             HomeCauseNone,
             HomeSeeClass,
+            HomeUnfold,
             HomeFormulaChanged,
             HomeFormulaChangedBy,
             SettingsHomeCard,

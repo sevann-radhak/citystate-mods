@@ -2277,8 +2277,16 @@
       "text": "{0}%：每月 {1}"
     },
     {
+      "key": "cityadvisor.city.tax.landRate",
+      "text": "每个地块格 {0}"
+    },
+    {
       "key": "cityadvisor.city.tax.nobody",
       "text": "目前没有人缴纳这项税。"
+    },
+    {
+      "key": "cityadvisor.city.tax.land",
+      "text": "土地税"
     },
     {
       "key": "cityadvisor.city.tax.lowIncome",
@@ -4521,6 +4529,10 @@
       "text": "查看其阶层"
     },
     {
+      "key": "cityadvisor.home.unfold",
+      "text": "查看建筑的财富"
+    },
+    {
       "key": "cityadvisor.home.formulaChanged",
       "text": "游戏或其他模组更改了此公式。明细保持隐藏，以免显示错误数字。"
     },
@@ -5415,6 +5427,30 @@
     {
       "key": "cityadvisor.whatsnew.v181.keys.body",
       "text": "其他模组使用相同按键时，City Advisor 会提醒你。"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v190.fold.title",
+      "text": "可折叠卡片"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v190.fold.body",
+      "text": "可将建筑卡片折叠为按钮，并可再次打开。"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v190.toolbar.title",
+      "text": "工具栏按钮"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v190.toolbar.body",
+      "text": "City Advisor 也在游戏的工具栏上。"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v190.f1.title",
+      "text": "U 键已修复"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v190.f1.body",
+      "text": "菜单打开时，U 键现在也会隐藏 City Advisor。"
     }
   ]
 }

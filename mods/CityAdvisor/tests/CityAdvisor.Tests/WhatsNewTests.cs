@@ -42,25 +42,26 @@ namespace CityAdvisor.Tests
         [InlineData("")]
         public void EveryOlderPlayerSeesTheThreeNewestCards(string lastSeen)
         {
-            Assert.Equal(new[] { TextKeys.WhatsNewV180TrucksTitle, TextKeys.WhatsNewV170BusinessTitle, TextKeys.WhatsNewV170BusTitle }, WhatsNew.CardsFor(lastSeen).Select(c => c.TitleKey));
+            Assert.Equal(new[] { TextKeys.WhatsNewV190FoldTitle, TextKeys.WhatsNewV180TrucksTitle, TextKeys.WhatsNewV170BusinessTitle }, WhatsNew.CardsFor(lastSeen).Select(c => c.TitleKey));
         }
 
         [Fact]
         public void A130PlayerSeesTheTruckCardAndTheTwoCardsOf170()
         {
-            Assert.Equal(new[] { TextKeys.WhatsNewV180TrucksTitle, TextKeys.WhatsNewV170BusinessTitle, TextKeys.WhatsNewV170BusTitle }, WhatsNew.CardsFor("1.3.0").Select(c => c.TitleKey));
+            Assert.Equal(new[] { TextKeys.WhatsNewV190FoldTitle, TextKeys.WhatsNewV180TrucksTitle, TextKeys.WhatsNewV170BusinessTitle }, WhatsNew.CardsFor("1.3.0").Select(c => c.TitleKey));
         }
 
         [Fact]
         public void A131PlayerSeesTheTruckCardAndTheTwoCardsOf170()
         {
-            Assert.Equal(new[] { TextKeys.WhatsNewV180TrucksTitle, TextKeys.WhatsNewV170BusinessTitle, TextKeys.WhatsNewV170BusTitle }, WhatsNew.CardsFor("1.3.1").Select(c => c.TitleKey));
+            Assert.Equal(new[] { TextKeys.WhatsNewV190FoldTitle, TextKeys.WhatsNewV180TrucksTitle, TextKeys.WhatsNewV170BusinessTitle }, WhatsNew.CardsFor("1.3.1").Select(c => c.TitleKey));
         }
 
         [Fact]
-        public void A170PlayerSeesTheTruckKeyAndFireCards()
+        public void A170PlayerSeesTheFoldTrucksAndToolbarCards()
         {
-            Assert.Equal(new[] { TextKeys.WhatsNewV180TrucksTitle, TextKeys.WhatsNewV181KeysTitle, TextKeys.WhatsNewV171FireTitle }, WhatsNew.CardsFor("1.7.0").Select(c => c.TitleKey));
+            // 1.9.0: the 1.8.1 keys card and the 1.7.1 fire card are minor, so the 1.9.0 minor card takes the third slot.
+            Assert.Equal(new[] { TextKeys.WhatsNewV190FoldTitle, TextKeys.WhatsNewV180TrucksTitle, TextKeys.WhatsNewV190ToolbarTitle }, WhatsNew.CardsFor("1.7.0").Select(c => c.TitleKey));
         }
 
         [Theory]
@@ -68,14 +69,14 @@ namespace CityAdvisor.Tests
         [InlineData("1.7.2")]
         public void A171And172PlayersSeeTheTruckAndKeyCards(string lastSeen)
         {
-            Assert.Equal(new[] { TextKeys.WhatsNewV180TrucksTitle, TextKeys.WhatsNewV181KeysTitle }, WhatsNew.CardsFor(lastSeen).Select(c => c.TitleKey));
+            Assert.Equal(new[] { TextKeys.WhatsNewV190FoldTitle, TextKeys.WhatsNewV180TrucksTitle, TextKeys.WhatsNewV190ToolbarTitle }, WhatsNew.CardsFor(lastSeen).Select(c => c.TitleKey));
         }
 
         [Fact]
         public void A160PlayerSeesTheTruckCardAndTheTwoCardsOf170()
         {
             // 1.8.0: the fire card (minor) comes after the main cards, so the three slots go to the main ones.
-            Assert.Equal(new[] { TextKeys.WhatsNewV180TrucksTitle, TextKeys.WhatsNewV170BusinessTitle, TextKeys.WhatsNewV170BusTitle }, WhatsNew.CardsFor("1.6.0").Select(c => c.TitleKey));
+            Assert.Equal(new[] { TextKeys.WhatsNewV190FoldTitle, TextKeys.WhatsNewV180TrucksTitle, TextKeys.WhatsNewV170BusinessTitle }, WhatsNew.CardsFor("1.6.0").Select(c => c.TitleKey));
         }
 
         [Fact]
@@ -87,13 +88,14 @@ namespace CityAdvisor.Tests
         }
 
         [Fact]
-        public void A180PlayerSeesOnlyTheKeyCard()
+        public void A180PlayerSeesTheThreeCardsOf190()
         {
-            Assert.Equal(new[] { TextKeys.WhatsNewV181KeysTitle }, WhatsNew.CardsFor("1.8.0").Select(c => c.TitleKey));
+            // The 1.8.1 keys card is minor and drops out for a player from 1.8.0: the three 1.9.0 cards take the slots.
+            Assert.Equal(new[] { TextKeys.WhatsNewV190FoldTitle, TextKeys.WhatsNewV190ToolbarTitle, TextKeys.WhatsNewV190F1Title }, WhatsNew.CardsFor("1.8.0").Select(c => c.TitleKey));
         }
 
         [Theory]
-        [InlineData("1.8.1")]
+        [InlineData("1.9.0")]
         [InlineData("2.0")]
         public void APlayerWhoSawThisVersionSeesNothing(string lastSeen)
         {
@@ -103,31 +105,31 @@ namespace CityAdvisor.Tests
         [Fact]
         public void A132PlayerSeesTheTruckCardAndTheTwoCardsOf170()
         {
-            Assert.Equal(new[] { TextKeys.WhatsNewV180TrucksTitle, TextKeys.WhatsNewV170BusinessTitle, TextKeys.WhatsNewV170BusTitle }, WhatsNew.CardsFor("1.3.2").Select(c => c.TitleKey));
+            Assert.Equal(new[] { TextKeys.WhatsNewV190FoldTitle, TextKeys.WhatsNewV180TrucksTitle, TextKeys.WhatsNewV170BusinessTitle }, WhatsNew.CardsFor("1.3.2").Select(c => c.TitleKey));
         }
 
         [Fact]
         public void A141PlayerSeesTheTruckCardAndTheTwoCardsOf170()
         {
-            Assert.Equal(new[] { TextKeys.WhatsNewV180TrucksTitle, TextKeys.WhatsNewV170BusinessTitle, TextKeys.WhatsNewV170BusTitle }, WhatsNew.CardsFor("1.4.1").Select(c => c.TitleKey));
+            Assert.Equal(new[] { TextKeys.WhatsNewV190FoldTitle, TextKeys.WhatsNewV180TrucksTitle, TextKeys.WhatsNewV170BusinessTitle }, WhatsNew.CardsFor("1.4.1").Select(c => c.TitleKey));
         }
 
         [Fact]
         public void A142PlayerSeesTheTruckCardAndTheTwoCardsOf170()
         {
-            Assert.Equal(new[] { TextKeys.WhatsNewV180TrucksTitle, TextKeys.WhatsNewV170BusinessTitle, TextKeys.WhatsNewV170BusTitle }, WhatsNew.CardsFor("1.4.2").Select(c => c.TitleKey));
+            Assert.Equal(new[] { TextKeys.WhatsNewV190FoldTitle, TextKeys.WhatsNewV180TrucksTitle, TextKeys.WhatsNewV170BusinessTitle }, WhatsNew.CardsFor("1.4.2").Select(c => c.TitleKey));
         }
 
         [Fact]
         public void A150PlayerSeesTheTruckCardAndTheTwoCardsOf170()
         {
-            Assert.Equal(new[] { TextKeys.WhatsNewV180TrucksTitle, TextKeys.WhatsNewV170BusinessTitle, TextKeys.WhatsNewV170BusTitle }, WhatsNew.CardsFor("1.5.0").Select(c => c.TitleKey));
+            Assert.Equal(new[] { TextKeys.WhatsNewV190FoldTitle, TextKeys.WhatsNewV180TrucksTitle, TextKeys.WhatsNewV170BusinessTitle }, WhatsNew.CardsFor("1.5.0").Select(c => c.TitleKey));
         }
 
         [Fact]
         public void A140PlayerSeesTheTruckCardAndTheTwoCardsOf170()
         {
-            Assert.Equal(new[] { TextKeys.WhatsNewV180TrucksTitle, TextKeys.WhatsNewV170BusinessTitle, TextKeys.WhatsNewV170BusTitle }, WhatsNew.CardsFor("1.4.0").Select(c => c.TitleKey));
+            Assert.Equal(new[] { TextKeys.WhatsNewV190FoldTitle, TextKeys.WhatsNewV180TrucksTitle, TextKeys.WhatsNewV170BusinessTitle }, WhatsNew.CardsFor("1.4.0").Select(c => c.TitleKey));
         }
 
         [Fact]
