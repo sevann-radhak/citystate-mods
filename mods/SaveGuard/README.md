@@ -2,7 +2,7 @@
 
 Never lose a city again. Automatic backups of every city in Citystate Metropolis, kept for days, restored in two clicks.
 
-**Version:** 1.0.1 · **Languages:** 14 · **License:** MIT
+**Version:** 1.1.0 · **Languages:** 14 · **License:** MIT
 
 ## Why
 
@@ -13,6 +13,7 @@ The game keeps two autosaves for each city. When something inside the city is br
 - **Copies the city after every save and autosave.** You do nothing. The copy is made in the background.
 - **Copies a save that it does not know yet when you open it**, so your old cities are safe from the first day.
 - **Keeps a useful history.** The last backups, one for each hour you played, and one for each day you played. Old ones go away by themselves. You set the disk limit (5 GB by default).
+- **Fewer copies, if you want.** An optional maximum number of backups for each city, off by default (3 to 50). It is used at the next backup of the city. Backups that you keep never go and do not count. The disk limit (for all cities) still applies.
 - **Restores in two clicks.** Press Restore, then Load. The backup comes back as a new save. Nothing is replaced and nothing is deleted.
 - **Marks what matters.** "Loads OK" when the game opened that save without errors. "Before the game update" and "Before mod changes" on the last backup from before. These backups stay longer.
 - **Names the suspects.** When a city does not load, the window opens and tells you which mods changed since that save.

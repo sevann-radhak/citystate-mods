@@ -31,16 +31,18 @@ namespace FireDepartment.Tests
         }
 
         [Theory]
-        [InlineData("", "fd_new_140_first")] // the first version, 1.0.0
-        [InlineData("1.0.0", "fd_new_140_first")]
-        [InlineData("1.0.9", "fd_new_140_first")]
-        [InlineData("1.1.0", "fd_new_140_older")]
-        [InlineData("1.2.0", "fd_new_140_120")]
-        [InlineData("1.2.1", "fd_new_140_120")]
-        [InlineData("1.3.0", "fd_new_140_130")]
-        [InlineData("1.3.1", "fd_new_140_130")]
-        [InlineData("1.3.2", "fd_new_140")]
-        [InlineData("1.4.0", "fd_new_140")]
+        [InlineData("", "fd_new_150_first")] // the first version, 1.0.0
+        [InlineData("1.0.0", "fd_new_150_first")]
+        [InlineData("1.0.9", "fd_new_150_first")]
+        [InlineData("1.1.0", "fd_new_150_older")]
+        [InlineData("1.2.0", "fd_new_150_older")]
+        [InlineData("1.2.1", "fd_new_150_older")]
+        [InlineData("1.3.0", "fd_new_150_130")]
+        [InlineData("1.3.1", "fd_new_150_130")]
+        [InlineData("1.3.2", "fd_new_150_130")]
+        [InlineData("1.4.0", "fd_new_150")]
+        [InlineData("1.4.2", "fd_new_150")]
+        [InlineData("1.5.0", "fd_new_150")]
         public void What_s_new_shows_the_card_of_the_seen_version(string seen, string key)
         {
             Assert.Equal(key, GuideRules.NewsText(seen));
@@ -50,8 +52,9 @@ namespace FireDepartment.Tests
         [InlineData("1.0.0", true)]
         [InlineData("1.2.1", true)]
         [InlineData("1.3.2", true)]
-        [InlineData("1.4.0", false)]
-        public void A_seen_version_below_1_4_0_gets_the_news_card_of_1_4_0(string seen, bool card)
+        [InlineData("1.4.0", true)]
+        [InlineData("1.5.0", false)]
+        public void A_seen_version_below_1_5_0_gets_the_news_card_of_1_5_0(string seen, bool card)
         {
             Assert.Equal(card, GuideRules.IsOlder(seen, GuideRules.NewsVersion));
         }
@@ -67,9 +70,9 @@ namespace FireDepartment.Tests
         }
 
         [Fact]
-        public void The_news_version_is_1_4_0_and_the_guide_window_uses_it()
+        public void The_news_version_is_1_5_0_and_the_guide_window_uses_it()
         {
-            Assert.Equal("1.4.0", GuideRules.NewsVersion);
+            Assert.Equal("1.5.0", GuideRules.NewsVersion);
             string window = File.ReadAllText(Path.Combine(FindModFolder(), "src", "UI", "GuideWindow.cs"));
             Assert.Contains("GuideRules.IsOlder(settings.seenVersion, GuideRules.NewsVersion)", window);
         }

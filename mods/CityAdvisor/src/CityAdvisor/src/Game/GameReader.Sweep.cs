@@ -48,6 +48,7 @@ namespace CityAdvisor.src.Game
         public List<ParkSnapshot> Parks;
         public List<BuildingSnapshot> Buildings;
         public List<OtherModBuilding> OtherBuildings;   // Design 2.4: service buildings of other mods (no level, no advice)
+        public List<CityAdvisor.src.Core.Domain.PrivateSchool> PrivateSchools;   // 2.1.0: private schools (listed, never scored)
         public List<LotNeedSnapshot> Needs;
         public List<LotPoint> Points;
 
@@ -123,6 +124,7 @@ namespace CityAdvisor.src.Game
             Parks = new List<ParkSnapshot>();
             Buildings = new List<BuildingSnapshot>();
             OtherBuildings = new List<OtherModBuilding>();
+            PrivateSchools = new List<CityAdvisor.src.Core.Domain.PrivateSchool>();
             Needs = new List<LotNeedSnapshot>();
             Points = new List<LotPoint>();
             Flows = new List<CommuteFlow>();
@@ -371,6 +373,14 @@ namespace CityAdvisor.src.Game
                 {
                     s.Buildings.Add(Snapshot(i, lu, category.Value));
                 }
+                else if (CityAdvisor.src.Core.Domain.ServiceRules.IsPrivateSchool((int)lu.serviceType))
+                {
+                    CityAdvisor.src.Core.Domain.PrivateSchool school = PrivateSchoolOfLot(i, lu);
+                    if (school != null)
+                    {
+                        s.PrivateSchools.Add(school);
+                    }
+                }
                 else if (CityAdvisor.src.Core.Domain.ServiceRules.IsOtherMod((int)lu.serviceType))
                 {
                     s.OtherBuildings.Add(OtherBuildingOf(i, lu));
@@ -398,7 +408,10 @@ namespace CityAdvisor.src.Game
                     {
                         ServiceNeed[] needs = new ServiceNeed[n];
                         System.Array.Copy(s.NeedScratch, needs, n);
-                        s.Needs.Add(new LotNeedSnapshot(i, residential, data.center.x, data.center.y, data.center.z, needs));
+                        s.Needs.Add(new LotNeedSnapshot(i, residential, data.center.x, data.center.y, data.center.z, needs)
+                        {
+                            ChoosesPrivate = residential && ChoosesPrivateOf(lu),
+                        });
                     }
                 }
             }

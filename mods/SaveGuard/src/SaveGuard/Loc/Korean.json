@@ -17,10 +17,6 @@
       "text": "Save Guard. 아직 백업이 없습니다"
     },
     {
-      "key": "sg_city_summary",
-      "text": "이 도시의 백업: {0} · 전체 도시: {1} / {2}"
-    },
-    {
       "key": "sg_autosave",
       "text": "자동 저장"
     },
@@ -201,16 +197,12 @@
       "text": "외 {0}개"
     },
     {
-      "key": "sg_opt_status",
-      "text": "백업: {0} · 디스크 공간: {1}"
-    },
-    {
       "key": "sg_opt_enabled",
       "text": "백업 만들기"
     },
     {
       "key": "sg_opt_limit",
-      "text": "디스크 한도(GB)"
+      "text": "전체 도시의 디스크 한도(GB)"
     },
     {
       "key": "sg_opt_safe",
@@ -246,7 +238,7 @@
     },
     {
       "key": "sg_tip_keep",
-      "text": "이 백업은 공간 확보를 위해 삭제되지 않습니다."
+      "text": "이 백업은 삭제되지 않습니다."
     },
     {
       "key": "sg_tip_restore",
@@ -271,6 +263,54 @@
     {
       "key": "sg_close",
       "text": "닫기"
+    },
+    {
+      "key": "sg_summary",
+      "text": "이 도시의 백업: {0} ({1})"
+    },
+    {
+      "key": "sg_disk",
+      "text": "전체 도시의 디스크 사용량: {0} / {1}"
+    },
+    {
+      "key": "sg_disk_max",
+      "text": "도시당 최대: {0}"
+    },
+    {
+      "key": "sg_disk_rule",
+      "text": "디스크 한도에 도달하면 오래된 백업부터 삭제됩니다. 보관한 백업은 남습니다. 백업은 파일을 공유하므로 Windows 탐색기에는 더 크게 표시됩니다."
+    },
+    {
+      "key": "sg_disk_change",
+      "text": "한도 변경"
+    },
+    {
+      "key": "sg_opt_used",
+      "text": "백업: {0} · 디스크 공간: {1} / {2}"
+    },
+    {
+      "key": "sg_opt_max_on",
+      "text": "백업 개수 제한"
+    },
+    {
+      "key": "sg_opt_max",
+      "text": "도시당 최대 백업 수"
+    },
+    {
+      "key": "sg_opt_max_note",
+      "text": "각 도시의 다음 백업부터 적용됩니다. 보관한 백업은 삭제되지 않으며 개수에 포함되지 않습니다."
+    },
+    {
+      "key": "sg_new_title",
+      "text": "Save Guard의 새로운 기능"
+    },
+    {
+      "key": "sg_new_head",
+      "text": "한눈에 보는 한도"
+    },
+    {
+      "key": "sg_new_1",
+      "text": "백업 창에 실제 사용량과 한도가 표시됩니다. 새 옵션: 도시당 최대 백업 수. 직접 켜기 전에는 꺼져 있습니다."
     }
   ]
 }

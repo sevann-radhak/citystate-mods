@@ -17,10 +17,6 @@
       "text": "Save Guard. Ainda não há backup"
     },
     {
-      "key": "sg_city_summary",
-      "text": "Backups desta cidade: {0} · Todas as cidades: {1} de {2}"
-    },
-    {
       "key": "sg_autosave",
       "text": "Salvamento automático"
     },
@@ -201,16 +197,12 @@
       "text": "e mais {0}"
     },
     {
-      "key": "sg_opt_status",
-      "text": "Backups: {0} · Espaço em disco: {1}"
-    },
-    {
       "key": "sg_opt_enabled",
       "text": "Fazer backups"
     },
     {
       "key": "sg_opt_limit",
-      "text": "Limite de disco (GB)"
+      "text": "Limite de disco para todas as cidades (GB)"
     },
     {
       "key": "sg_opt_safe",
@@ -246,7 +238,7 @@
     },
     {
       "key": "sg_tip_keep",
-      "text": "Este backup nunca é apagado para liberar espaço."
+      "text": "Este backup nunca é apagado."
     },
     {
       "key": "sg_tip_restore",
@@ -271,6 +263,54 @@
     {
       "key": "sg_close",
       "text": "Fechar"
+    },
+    {
+      "key": "sg_summary",
+      "text": "Backups desta cidade: {0} ({1})"
+    },
+    {
+      "key": "sg_disk",
+      "text": "Espaço em disco de todas as cidades: {0} de {1}"
+    },
+    {
+      "key": "sg_disk_max",
+      "text": "Máximo por cidade: {0}"
+    },
+    {
+      "key": "sg_disk_rule",
+      "text": "No limite de disco, os backups antigos são apagados primeiro. Os mantidos ficam. Os backups compartilham arquivos, por isso o Explorador do Windows mostra um tamanho maior."
+    },
+    {
+      "key": "sg_disk_change",
+      "text": "Alterar limites"
+    },
+    {
+      "key": "sg_opt_used",
+      "text": "Backups: {0} · Espaço em disco: {1} de {2}"
+    },
+    {
+      "key": "sg_opt_max_on",
+      "text": "Limitar o número de backups"
+    },
+    {
+      "key": "sg_opt_max",
+      "text": "Máximo de backups por cidade"
+    },
+    {
+      "key": "sg_opt_max_note",
+      "text": "Vale a partir do próximo backup de cada cidade. Backups mantidos nunca são apagados e não contam."
+    },
+    {
+      "key": "sg_new_title",
+      "text": "Novidades do Save Guard"
+    },
+    {
+      "key": "sg_new_head",
+      "text": "Seus limites, à vista"
+    },
+    {
+      "key": "sg_new_1",
+      "text": "A janela de backups agora mostra o espaço real e o limite. Nova opção: um máximo de backups por cidade. Fica desligada até você ativar."
     }
   ]
 }

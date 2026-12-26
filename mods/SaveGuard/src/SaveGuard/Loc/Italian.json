@@ -17,10 +17,6 @@
       "text": "Save Guard. Ancora nessun backup"
     },
     {
-      "key": "sg_city_summary",
-      "text": "Backup di questa città: {0} · Tutte le città: {1} di {2}"
-    },
-    {
       "key": "sg_autosave",
       "text": "Salvataggio automatico"
     },
@@ -201,16 +197,12 @@
       "text": "altri: {0}"
     },
     {
-      "key": "sg_opt_status",
-      "text": "Backup: {0} · Spazio su disco: {1}"
-    },
-    {
       "key": "sg_opt_enabled",
       "text": "Crea backup"
     },
     {
       "key": "sg_opt_limit",
-      "text": "Limite disco (GB)"
+      "text": "Limite disco per tutte le città (GB)"
     },
     {
       "key": "sg_opt_safe",
@@ -246,7 +238,7 @@
     },
     {
       "key": "sg_tip_keep",
-      "text": "Questo backup non viene mai eliminato per liberare spazio."
+      "text": "Questo backup non viene mai eliminato."
     },
     {
       "key": "sg_tip_restore",
@@ -271,6 +263,54 @@
     {
       "key": "sg_close",
       "text": "Chiudi"
+    },
+    {
+      "key": "sg_summary",
+      "text": "Backup di questa città: {0} ({1})"
+    },
+    {
+      "key": "sg_disk",
+      "text": "Spazio su disco di tutte le città: {0} di {1}"
+    },
+    {
+      "key": "sg_disk_max",
+      "text": "Massimo per città: {0}"
+    },
+    {
+      "key": "sg_disk_rule",
+      "text": "Al limite del disco vengono eliminati prima i backup vecchi. Quelli mantenuti restano. I backup condividono i file, quindi Esplora file mostra una dimensione maggiore."
+    },
+    {
+      "key": "sg_disk_change",
+      "text": "Cambia limiti"
+    },
+    {
+      "key": "sg_opt_used",
+      "text": "Backup: {0} · Spazio su disco: {1} di {2}"
+    },
+    {
+      "key": "sg_opt_max_on",
+      "text": "Limita il numero di backup"
+    },
+    {
+      "key": "sg_opt_max",
+      "text": "Numero massimo di backup per città"
+    },
+    {
+      "key": "sg_opt_max_note",
+      "text": "Si applica al prossimo backup di ogni città. I backup mantenuti non vengono mai eliminati e non contano."
+    },
+    {
+      "key": "sg_new_title",
+      "text": "Novità di Save Guard"
+    },
+    {
+      "key": "sg_new_head",
+      "text": "I tuoi limiti, in chiaro"
+    },
+    {
+      "key": "sg_new_1",
+      "text": "La finestra dei backup mostra lo spazio reale e il limite. Nuova opzione: un numero massimo di backup per città, disattivata finché non la attivi."
     }
   ]
 }

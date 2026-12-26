@@ -241,7 +241,7 @@ namespace CityAdvisor.src.UI
             }
             else if (isNews || !isFirst)
             {
-                DrawSamples(content, zoneLeft, step);
+                DrawSamples(content, zoneLeft, step, card);
             }
 
             ServicePanel.Text(content, "<b>" + text(titleKey) + "</b>", Margin, titleTop, (int)InnerWidth, (int)TitleHeight, 44,
@@ -302,9 +302,10 @@ namespace CityAdvisor.src.UI
         }
 
         /// <summary>Three gauges of a sample set with their icons, centred in the picture zone. Step 0 (no news) has none.</summary>
-        private void DrawSamples(RectTransform content, float zoneLeft, int step)
+        private void DrawSamples(RectTransform content, float zoneLeft, int step, WhatsNewCard card)
         {
-            int set = (news != null ? step : step - 1) % SampleSets.Length;
+            // A card shows the set of its subject (bus, school, fire); a card with no subject, and the tour, turn by step.
+            int set = SetOf(card?.Theme ?? WhatsNewTheme.None, news != null ? step : step - 1);
             Sample[] samples = SampleSets[set];
             float rowWidth = (samples.Length * PictureGauge) + ((samples.Length - 1) * PictureGaugeGap);
             float x = zoneLeft + ((PictureWidth - rowWidth) / 2f);
@@ -325,6 +326,18 @@ namespace CityAdvisor.src.UI
                     name.color = Palette.Ink;
                 }
                 x += PictureGauge + PictureGaugeGap;
+            }
+        }
+
+        /// <summary>The index in <see cref="SampleSets"/> of a theme; None turns by step.</summary>
+        private static int SetOf(WhatsNewTheme theme, int step)
+        {
+            switch (theme)
+            {
+                case WhatsNewTheme.Education: return 0;
+                case WhatsNewTheme.Safety: return 1;
+                case WhatsNewTheme.Transport: return 3;
+                default: return step % SampleSets.Length;
             }
         }
 

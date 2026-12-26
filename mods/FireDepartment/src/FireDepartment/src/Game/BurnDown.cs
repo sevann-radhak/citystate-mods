@@ -23,6 +23,12 @@ namespace FireDepartment.Game
                 yield break;
             }
 
+            if (City.IsPublicService(lot))
+            {
+                done(false); // a public building is damaged, never removed
+                yield break;
+            }
+
             ModLog.Try("Collapse", () => VPIGBuildingManager.DemolishLot(lot)); // when the camera sees it
             IEnumerator steps = LotManager._.DestroyLot(lot, keepForRedesign: true);
             while (Step(lot, steps)) yield return steps.Current;

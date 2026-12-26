@@ -23,11 +23,24 @@ namespace FireDepartment.UI
         private const float TextStart = 100f;
         private const float TextEnd = 44f;
         private const float LongestText = 1800f;
+        private const float StripeWidth = 12f;
+
+        // A new line flashes two pulses within its first seconds, then stays still.
+        private const float FlashSeconds = 3f;
+        private const float PulsesPerFlash = 2f;
 
         private static readonly Color BackColor = new Color(0.08f, 0.09f, 0.11f, 0.92f);
+        private static readonly Color FlashBackColor = new Color(0.22f, 0.24f, 0.28f, 0.92f);
+        private static readonly Color RedColor = new Color(0.90f, 0.22f, 0.20f, 1f);
+        private static readonly Color AmberColor = new Color(1f, 0.70f, 0.12f, 1f);
+        private static readonly Color GreenColor = new Color(0.22f, 0.80f, 0.32f, 1f);
 
         private readonly MessageBoard board = new MessageBoard();
         private readonly Line[] lines = new Line[MessageBoard.MaxLines];
+
+        // The lines that are shown, with the time they were first shown. A line that is only rebound or changes to
+        // its result keeps its entry, so it does not flash again.
+        private readonly List<Shown> shown = new List<Shown>(MessageBoard.MaxLines);
 
         internal FireMessages(OverlayCanvas canvas)
         {
@@ -56,6 +69,15 @@ namespace FireDepartment.UI
             if (Settings.Current.messages == MessageMode.None) board.Clear();
             board.Tick(Time.unscaledTime, active);
             Bind();
+            try
+            {
+                Animate();
+            }
+            catch (Exception ex)
+            {
+                ModLog.Error("Fire message look", ex);
+                ResetLook();
+            }
         }
 
         private static string EndKey(ActiveFire fire, FireOutcome outcome)
@@ -132,14 +154,119 @@ namespace FireDepartment.UI
             back.type = panel.type;
             back.color = BackColor;
 
+            // A plain colour bar at the left edge: an image without a sprite is a solid colour.
+            var stripeHost = new GameObject("Fire message stripe", typeof(RectTransform), typeof(Image));
+            stripeHost.transform.SetParent(root, false);
+            var stripeRect = (RectTransform)stripeHost.transform;
+            stripeRect.anchorMin = stripeRect.anchorMax = stripeRect.pivot = new Vector2(0f, 0f);
+            stripeRect.anchoredPosition = Vector2.zero;
+            stripeRect.sizeDelta = new Vector2(StripeWidth, LineHeight);
+            Image stripe = stripeHost.GetComponent<Image>();
+            stripe.raycastTarget = false; // a click on the bar still reaches the line's button
+
             kit.CreateImage(root, Sprites.Fire, 28f, (LineHeight - IconSize) / 2f, IconSize, IconSize);
             TextMeshProUGUI text = kit.CreateLabel(root, "", TextStart, 0f, LongestText, LineHeight, TextSize);
             text.color = Color.white;
 
-            var line = new Line(root, text);
+            var line = new Line(root, text, back, stripe);
             host.GetComponent<Button>().onClick.AddListener(() => Click(line));
             host.SetActive(false);
             return line;
+        }
+
+        // Each frame, after Bind: colour bar and flash of every shown line.
+        private void Animate()
+        {
+            double now = Time.unscaledTime;
+            for (int i = shown.Count - 1; i >= 0; i--)
+            {
+                if (!IsVisible(shown[i].Line)) shown.RemoveAt(i);
+            }
+
+            for (int i = 0; i < lines.Length; i++)
+            {
+                Line line = lines[i];
+                BoardLine bound = line.Bound;
+                if (bound == null) continue;
+
+                int index = IndexOfShown(bound);
+                if (index < 0)
+                {
+                    shown.Add(new Shown(bound, bound.Since));
+                    index = shown.Count - 1;
+                }
+
+                double age = now - shown[index].ShownAt;
+                float pulse = age >= 0 && age < FlashSeconds ? Pulse((float)age) : 0f;
+                line.Back.color = Color.Lerp(BackColor, FlashBackColor, pulse);
+
+                bool known = TryStripeColor(bound, out Color color);
+                if (line.Stripe.gameObject.activeSelf != known) line.Stripe.gameObject.SetActive(known);
+                if (known) line.Stripe.color = Color.Lerp(color, Color.white, pulse * 0.6f);
+            }
+        }
+
+        private void ResetLook()
+        {
+            for (int i = 0; i < lines.Length; i++)
+            {
+                lines[i].Back.color = BackColor;
+                lines[i].Stripe.gameObject.SetActive(false);
+            }
+        }
+
+        // Red: a fire that burns, or a damaged or lost result. Amber: a drill. Green: a saved fire.
+        // Any other key has no colour, so its bar stays hidden.
+        private static bool TryStripeColor(BoardLine bound, out Color color)
+        {
+            string key = bound.Key;
+            if (key == "fd_drill_start" || key == "fd_drill_end")
+            {
+                color = AmberColor;
+                return true;
+            }
+            if (bound.Started)
+            {
+                color = RedColor;
+                return true;
+            }
+            if (key == "fd_msg_saved")
+            {
+                color = GreenColor;
+                return true;
+            }
+            if (key == "fd_msg_damaged" || key == "fd_msg_lost")
+            {
+                color = RedColor;
+                return true;
+            }
+            color = Color.clear;
+            return false;
+        }
+
+        // 0 at the start, a peak at each quarter of the flash time, 0 at the end: two pulses.
+        private static float Pulse(float age)
+        {
+            return 0.5f - 0.5f * Mathf.Cos(2f * Mathf.PI * PulsesPerFlash * age / FlashSeconds);
+        }
+
+        private bool IsVisible(BoardLine line)
+        {
+            IReadOnlyList<BoardLine> visible = board.Lines;
+            for (int i = 0; i < visible.Count; i++)
+            {
+                if (visible[i] == line) return true;
+            }
+            return false;
+        }
+
+        private int IndexOfShown(BoardLine line)
+        {
+            for (int i = 0; i < shown.Count; i++)
+            {
+                if (shown[i].Line == line) return i;
+            }
+            return -1;
         }
 
         private void Click(Line line)
@@ -153,17 +280,36 @@ namespace FireDepartment.UI
             line.Root.gameObject.SetActive(false);
         }
 
+        private struct Shown
+        {
+            internal Shown(BoardLine line, double shownAt)
+            {
+                Line = line;
+                ShownAt = shownAt;
+            }
+
+            internal BoardLine Line { get; }
+
+            internal double ShownAt { get; }
+        }
+
         private sealed class Line
         {
-            internal Line(RectTransform root, TextMeshProUGUI text)
+            internal Line(RectTransform root, TextMeshProUGUI text, Image back, Image stripe)
             {
                 Root = root;
                 Text = text;
+                Back = back;
+                Stripe = stripe;
             }
 
             internal RectTransform Root { get; }
 
             internal TextMeshProUGUI Text { get; }
+
+            internal Image Back { get; }
+
+            internal Image Stripe { get; }
 
             internal BoardLine Bound { get; set; }
 

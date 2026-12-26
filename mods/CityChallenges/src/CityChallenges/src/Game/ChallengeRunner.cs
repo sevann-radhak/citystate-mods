@@ -86,6 +86,7 @@ namespace CityChallenges.Game
             ChallengeWindow.Forget();
             FollowPanel.Forget();
             WelcomeGuide.Forget();
+            WhatsNew.Forget();
             if (Current != null) Current.Unload();
             Current = null;
         }
@@ -149,6 +150,7 @@ namespace CityChallenges.Game
             if (live == null) return;
 
             List<string> chaptersBefore = ChaptersAllGold();
+            int levelBefore = LevelNow();
             MonthOutcome outcome = run.Month(live.Sample, () => HistoryReader.Read(live.Sample.TotalMonths, live.Sample.WithHelp));
             if (!outcome.Ran)
             {
@@ -163,7 +165,7 @@ namespace CityChallenges.Game
                 ModLog.Info("City Challenges: history checked, " + NoticePlanner.DistinctMedalCount(outcome.Awards) + " medal(s) in the first check.");
             foreach (MedalAward award in outcome.Awards) LogAward(award);
 
-            Celebrate(outcome, chaptersBefore);
+            Celebrate(outcome, chaptersBefore, levelBefore, live.Sample.TotalMonths);
             ChallengeWindow.Refresh();
             FollowPanel.Refresh();
         }
@@ -258,6 +260,7 @@ namespace CityChallenges.Game
             if (windowKey != null && windowKey.Down) ChallengeWindow.Toggle();
             FollowPanel.Tick();
             WelcomeGuide.Tick(Time.unscaledTime);
+            WhatsNew.Tick(Time.unscaledTime);
             if (warmupRefreshDue) ModLog.Try("Warm-up refresh", AfterWarmup);
         }
 
@@ -288,7 +291,7 @@ namespace CityChallenges.Game
         /// Notices, fireworks and the prize of one month. Each step has its own try: a missing game member
         /// in one step does not stop the others.
         /// </summary>
-        private void Celebrate(MonthOutcome outcome, List<string> chaptersBefore)
+        private void Celebrate(MonthOutcome outcome, List<string> chaptersBefore, int levelBefore, int totalMonths)
         {
             ModSettings settings = CityChallengesMod.Settings ?? new ModSettings();
 
@@ -297,6 +300,13 @@ namespace CityChallenges.Game
 
             NoticePlan plan = NoticePlanner.Plan(catalog, outcome.Awards, outcome.FirstCheck, chaptersBefore,
                 ChaptersAllGold(), settings.showNotices, settings.prize, loan);
+
+            int levelAfter = LevelNow();
+            if (levelBefore >= 0 && levelAfter >= 0)
+            {
+                ModLog.Try("Level plan", () => plan = LevelPlanner.Plan(plan, CityChallengesMod.Levels, levelBefore, levelAfter,
+                    outcome.FirstCheck, totalMonths, settings.showNotices, settings.yearlyFireworks));
+            }
 
             bool paid = plan.PrizeTotal <= 0 || ModLog.Try("Prize", () => Rewards.Pay(plan.PrizeTotal));
             foreach (Notice notice in plan.Notices)
@@ -308,6 +318,16 @@ namespace CityChallenges.Game
 
             if (plan.FireworksStars > 0)
                 ModLog.Try("Fireworks", () => Rewards.Fireworks(plan.FireworksStars));
+        }
+
+        /// <summary>The mayor level of the city now. -1 when there are no levels or it could not be read.</summary>
+        private int LevelNow()
+        {
+            int level = -1;
+            LevelTable table = CityChallengesMod.Levels;
+            if (table == null || catalog == null || run == null) return level;
+            ModLog.Try("Level", () => level = Levels.StatusOf(table, catalog, run.State).Level);
+            return level;
         }
 
         /// <summary>The chapters that are all gold now.</summary>

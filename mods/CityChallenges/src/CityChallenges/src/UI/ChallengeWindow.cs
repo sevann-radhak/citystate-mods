@@ -22,7 +22,11 @@ namespace CityChallenges.UI
         private const float ColumnWidth = 420f;
         private const float ListX = 440f;
         private const float ListWidth = 964f;
-        private const float ListTop = 130f;
+        private const float ListTop = 186f;
+        private const float LevelTop = 60f;
+        private const float BarTop = 106f;
+        private const float BarHeight = 20f;
+        private const float NextTop = 134f;
         private const float CardHeight = 440f;
         private const float CardGap = 12f;
         private const float TileWidth = 304f;
@@ -153,7 +157,29 @@ namespace CityChallenges.UI
             string note = null;
             if (state.Unreadable != null) note = ModTexts.Get(TextKeys.WindowUnreadable);
             else if (!state.HistoryChecked) note = ModTexts.Get(TextKeys.WindowWaiting);
-            if (note != null) Fit.SmallText(kit.CreateLabel(body, note, 0f, 60f, BodyWidth, 44f, 28f));
+
+            // An unreadable save shows only the note. Without a level table there is no level part.
+            LevelTable table = CityChallengesMod.Levels;
+            LevelView level = null;
+            if (table != null && state.Unreadable == null)
+            {
+                LevelStatus status = Levels.StatusOf(table, CityChallengesMod.Catalog, state);
+                level = ViewBuilder.BuildLevel(table, status, ModTexts.Table);
+                BuildLevel(kit, level);
+            }
+
+            // A note takes the place of the next reward line.
+            string below = note ?? (level != null ? level.NextLine : null);
+            if (below != null) Fit.SmallText(kit.CreateLabel(body, below, 0f, NextTop, BodyWidth, 40f, 26f));
+        }
+
+        private static void BuildLevel(SGModUIResources kit, LevelView level)
+        {
+            Fit.MainText(kit.CreateLabel(body, level.Title, 0f, LevelTop, 900f, 40f, 32f));
+            Fit.SmallText(kit.CreateLabel(body, level.Progress, 900f, LevelTop, 504f, 40f, 28f, TextAlignmentOptions.MidlineRight));
+
+            SetColor(kit.CreatePanel(body, 0f, BarTop, BodyWidth, BarHeight), Bar);
+            if (level.Fraction > 0f) SetColor(kit.CreatePanel(body, 0f, BarTop, BodyWidth * level.Fraction, BarHeight), BarFill);
         }
 
         private static void BuildChapters(WindowView view)

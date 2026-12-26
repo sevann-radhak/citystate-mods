@@ -398,15 +398,15 @@
     },
     {
       "key": "cc_guide.1",
-      "text": "欢迎来到City Challenges。点击模组栏中的奖章按钮。共有六个章节和二十四项挑战，可获得铜、银、金奖章。"
+      "text": "欢迎来到City Challenges。点击模组栏中的奖牌按钮。二十四项挑战可获得铜牌、银牌和金牌。"
     },
     {
       "key": "cc_guide.2",
-      "text": "竞速挑战要求你达成目标，越早越好。等级挑战要求你达到更高的等级。"
+      "text": "奖牌会提升你的市长等级。共有八个等级，每级都有一个头衔。从 2 级起，你的城市每年都会燃放烟花。"
     },
     {
       "key": "cc_guide.3",
-      "text": "最多可关注三项挑战，它们会保留在屏幕上。挑战无法失败。奖章来得晚，只是会小一些。"
+      "text": "最多可关注三项挑战，它们会保留在屏幕上。挑战无法失败。奖牌来得晚，只是会小一些。"
     },
     {
       "key": "cc_guide.next",
@@ -415,6 +415,102 @@
     {
       "key": "cc_guide.close",
       "text": "关闭"
+    },
+    {
+      "key": "cc_level.newcomer.title",
+      "text": "新手"
+    },
+    {
+      "key": "cc_level.councillor.title",
+      "text": "议员"
+    },
+    {
+      "key": "cc_level.mayor.title",
+      "text": "市长"
+    },
+    {
+      "key": "cc_level.builder.title",
+      "text": "城市建设者"
+    },
+    {
+      "key": "cc_level.grandmayor.title",
+      "text": "大市长"
+    },
+    {
+      "key": "cc_level.senator.title",
+      "text": "参议员"
+    },
+    {
+      "key": "cc_level.visionary.title",
+      "text": "远见者"
+    },
+    {
+      "key": "cc_level.legend.title",
+      "text": "传奇"
+    },
+    {
+      "key": "cc_level.none",
+      "text": "尚无市长等级"
+    },
+    {
+      "key": "cc_level.line",
+      "text": "等级 {0}/{1}：{2}"
+    },
+    {
+      "key": "cc_level.lineWithHelp",
+      "text": "等级 {0}/{1}：{2}（辅助）"
+    },
+    {
+      "key": "cc_level.points",
+      "text": "{0}/{1} 分"
+    },
+    {
+      "key": "cc_level.pointsTop",
+      "text": "{0} 分"
+    },
+    {
+      "key": "cc_level.start",
+      "text": "获得一枚奖牌即可开始。铜牌 1 分，银牌 2 分，金牌 3 分。"
+    },
+    {
+      "key": "cc_level.nextTitle",
+      "text": "下一级：{0}。新头衔。"
+    },
+    {
+      "key": "cc_level.nextFirstFireworks",
+      "text": "下一级：{0}。新头衔和每年的烟花。"
+    },
+    {
+      "key": "cc_level.nextFireworks",
+      "text": "下一级：{0}。新头衔和更盛大的年度烟花。"
+    },
+    {
+      "key": "cc_level.top",
+      "text": "你已达到最高等级。新等级将在后续更新中推出。"
+    },
+    {
+      "key": "cc_notice.levelUp",
+      "text": "新的市长等级 {0}：{1}"
+    },
+    {
+      "key": "cc_notice.historyLevel",
+      "text": "你的城市历史中获得 {0} 枚奖牌。市长等级 {1}：{2}"
+    },
+    {
+      "key": "cc_notice.yearly",
+      "text": "第 {0} 年：你的城市燃放烟花庆祝"
+    },
+    {
+      "key": "cc_option.yearly",
+      "text": "年度烟花"
+    },
+    {
+      "key": "cc_whatsnew.title",
+      "text": "City Challenges 新内容"
+    },
+    {
+      "key": "cc_whatsnew.1",
+      "text": "现在，奖牌会给你 1 到 8 级的市长等级，每级都有一个头衔。奖牌窗口会显示你的当前等级和下一级。从 2 级起，你的城市每年都会燃放烟花。"
     }
   ]
 }

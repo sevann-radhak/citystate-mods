@@ -150,7 +150,7 @@
     },
     {
       "key": "fd_legend_lost",
-      "text": "Verloren: Keine Feuerwehr kommt rechtzeitig"
+      "text": "Gefährdet: Keine Feuerwehr kommt rechtzeitig"
     },
     {
       "key": "fd_opt_fires",
@@ -221,24 +221,128 @@
       "text": "Neu in Fire Department"
     },
     {
-      "key": "fd_new_140",
-      "text": "Neu: deine eigene Feuerwache aus rotem Backstein! Freie Wagen warten in den offenen Garagen und rücken aus, wenn es brennt. Baue eine neue Wache, um sie zu sehen."
+      "key": "fd_card_hint",
+      "text": "Klicke auf ein Gebäude, um zu sehen, warum es diese Farbe hat."
     },
     {
-      "key": "fd_new_140_130",
-      "text": "Neu: eine Feuerwache aus rotem Backstein mit Wagen in den Garagen. Baue eine neue, um sie zu sehen. Außerdem: Brandübungen auf der Brandschutzkarte, und Brände leuchten die ganze Nacht."
+      "key": "fd_card_safe",
+      "text": "Sicher"
     },
     {
-      "key": "fd_new_140_120",
-      "text": "Neu: eine Feuerwache aus rotem Backstein mit Wagen in den Garagen. Baue eine neue, um sie zu sehen. Außerdem: Brandübungen und Wasser aus deinen Wagen."
+      "key": "fd_card_uncertain",
+      "text": "Unsicher"
     },
     {
-      "key": "fd_new_140_older",
-      "text": "Neu: eine Feuerwache aus rotem Backstein mit Wagen in den Garagen. Baue eine neue, um sie zu sehen. Außerdem: Brandübungen, Autos, die Platz machen, und Wasser aus deinen Wagen."
+      "key": "fd_card_lost",
+      "text": "Gefährdet"
     },
     {
-      "key": "fd_new_140_first",
-      "text": "Neu: Feuerwehrwagen! Sie warten in den Garagen deiner neuen Wache aus rotem Backstein, fahren durch den Verkehr und spritzen Wasser. Teste eine Brandübung auf der Brandschutzkarte."
+      "key": "fd_card_lost_public",
+      "text": "Zu spät: starke Schäden"
+    },
+    {
+      "key": "fd_card_times",
+      "text": "Feuerwehr: {0} s bis zur Ankunft, {1} s bis zum Löschen. Dir bleiben {2} s."
+    },
+    {
+      "key": "fd_why_no_station",
+      "text": "Es gibt keine Feuerwache."
+    },
+    {
+      "key": "fd_fix_no_station",
+      "text": "Baue eine im Menü Öffentliche Einrichtungen."
+    },
+    {
+      "key": "fd_why_closed",
+      "text": "Die Feuerwache ist geschlossen."
+    },
+    {
+      "key": "fd_fix_closed",
+      "text": "Prüfe Personal, Budget und Schalter."
+    },
+    {
+      "key": "fd_why_no_road",
+      "text": "Keine Straße verbindet dieses Gebäude mit einer Wache."
+    },
+    {
+      "key": "fd_fix_no_road",
+      "text": "Verbinde beide mit dem Straßennetz."
+    },
+    {
+      "key": "fd_why_safe",
+      "text": "Die Feuerwehr kommt mit {0} s Reserve an."
+    },
+    {
+      "key": "fd_why_slow",
+      "text": "Die Wache arbeitet langsam: wenig Personal, kleines Budget oder zu viel Arbeit."
+    },
+    {
+      "key": "fd_fix_slow",
+      "text": "Erhöhe Personal oder Budget, oder baue eine Wache dazu."
+    },
+    {
+      "key": "fd_why_far",
+      "text": "Die Wache ist zu weit weg, oder der Verkehr ist dicht."
+    },
+    {
+      "key": "fd_fix_far",
+      "text": "Baue eine Wache näher dran."
+    },
+    {
+      "key": "fd_why_close_call",
+      "text": "Es bleibt wenig Zeit: Entfernung, Wache und Höhe addieren sich."
+    },
+    {
+      "key": "fd_fix_close_call",
+      "text": "Eine nähere Wache spart Zeit."
+    },
+    {
+      "key": "fd_why_tall",
+      "text": "Ein hohes Gebäude: Die Feuerwehr braucht mehr Zeit."
+    },
+    {
+      "key": "fd_risk_factory",
+      "text": "Höheres Brandrisiko: Fabrik."
+    },
+    {
+      "key": "fd_risk_trash",
+      "text": "Höheres Brandrisiko: Müll vor dem Gebäude."
+    },
+    {
+      "key": "fd_risk_education",
+      "text": "Höheres Brandrisiko: geringe Bildung."
+    },
+    {
+      "key": "fd_drill_here",
+      "text": "Brandübung hier"
+    },
+    {
+      "key": "fd_drill_here_no_crew",
+      "text": "Keine Übung hier: Keine Feuerwehr erreicht dieses Gebäude."
+    },
+    {
+      "key": "fd_opt_public",
+      "text": "Öffentliche Gebäude können brennen"
+    },
+    {
+      "key": "fd_kind_public",
+      "text": "Öffentliches Gebäude"
+    },
+    {
+      "key": "fd_new_150",
+      "text": "Neu: Klicke auf der Brandschutzkarte auf ein Gebäude, um zu sehen, warum es diese Farbe hat, und starte dort eine Übung. Schulen, Krankenhäuser und Polizeiwachen können jetzt Feuer fangen. Sie brennen nie ganz ab."
+    },
+    {
+      "key": "fd_new_150_130",
+      "text": "Neu: Klicke auf der Brandschutzkarte auf ein Gebäude, um zu sehen, warum es diese Farbe hat. Öffentliche Gebäude können brennen, aber nie abbrennen. Außerdem neu: eine Feuerwache aus Backstein mit Wagen in den Garagen."
+    },
+    {
+      "key": "fd_new_150_older",
+      "text": "Neu: Klicke auf ein Gebäude, um zu sehen, warum es diese Farbe hat. Öffentliche Gebäude können brennen, aber nie abbrennen. Auch: eine Backsteinwache mit Garagen, Brandübungen und Wasser aus deinen Wagen."
+    },
+    {
+      "key": "fd_new_150_first",
+      "text": "Neu: Feuerwehrwagen von deiner eigenen Backsteinwache! Klicke auf der Brandschutzkarte auf ein Gebäude, um zu sehen, warum es diese Farbe hat. Öffentliche Gebäude können auch brennen, stürzen aber nie ein."
     },
     {
       "key": "fd_guide_2",
@@ -250,7 +354,7 @@
     },
     {
       "key": "fd_guide_4",
-      "text": "Die Flamme im Kartenmenü (unten links) öffnet die Brandschutzkarte: Grün ist sicher, Rot ist verloren. Starte dort eine Brandübung. Brände kannst du in den Mod-Optionen ändern."
+      "text": "Die Flamme im Kartenmenü öffnet die Brandschutzkarte. Grün: sicher. Gelb: unsicher. Rot: gefährdet. Klicke auf ein Gebäude, um zu sehen warum, und übe dort. Brände kannst du in den Optionen ändern."
     },
     {
       "key": "fd_guide_next",
@@ -345,6 +449,30 @@
       "text": "Die Feuerwachen stammen aus einer anderen Quelle: Diese Mod schützt sie nicht in deinem Spielstand."
     },
     {
+      "key": "fd_guard_title",
+      "text": "Feuerwachen des Spiels"
+    },
+    {
+      "key": "fd_guard_text",
+      "text": "Das Spiel hat jetzt eigene Feuerwachen. Damit es keine doppelten Brände gibt, pausiert Fire Department seine zufälligen Brände. Karte, Gründe und Brandübungen funktionieren weiter."
+    },
+    {
+      "key": "fd_guard_keep",
+      "text": "Pausiert lassen"
+    },
+    {
+      "key": "fd_guard_use",
+      "text": "Auch die Brände der Mod"
+    },
+    {
+      "key": "fd_guard_option",
+      "text": "Brände der Mod auch mit den Feuerwachen des Spiels"
+    },
+    {
+      "key": "fd_guard_panel",
+      "text": "Das Spiel hat eigene Feuerwachen: Die zufälligen Brände dieser Mod sind pausiert. Du kannst das in den Optionen ändern."
+    },
+    {
       "key": "fd_lost_title",
       "text": "Feuerwachen nicht wiederhergestellt"
     },
@@ -371,6 +499,26 @@
     {
       "key": "fd_vote_no",
       "text": "Nein, danke"
+    },
+    {
+      "key": "fd_nocard_empty",
+      "text": "Hier steht noch kein Gebäude."
+    },
+    {
+      "key": "fd_nocard_unfinished",
+      "text": "Dieses Gebäude ist nicht fertig: Es kann nicht brennen."
+    },
+    {
+      "key": "fd_nocard_abandoned",
+      "text": "Dieses Gebäude ist verlassen: Es kann nicht brennen."
+    },
+    {
+      "key": "fd_nocard_service",
+      "text": "Diese Art von Dienst oder Park fängt nie Feuer."
+    },
+    {
+      "key": "fd_nocard_public_off",
+      "text": "Öffentliche Gebäude können nicht brennen: Die Option ist aus."
     }
   ]
 }

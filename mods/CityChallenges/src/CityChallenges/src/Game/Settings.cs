@@ -15,6 +15,9 @@ namespace CityChallenges.Game
         /// <summary>Medal notices are shown. Fireworks and the cash prize are not affected.</summary>
         public bool showNotices = true;
 
+        /// <summary>Fireworks at each new city year, from mayor level 2. On by default.</summary>
+        public bool yearlyFireworks = true;
+
         /// <summary>Pay a cash prize for live medals. Off by default.</summary>
         public bool prize = false;
 
@@ -27,7 +30,7 @@ namespace CityChallenges.Game
         /// <summary>The welcome guide was shown once.</summary>
         public bool guideSeen = false;
 
-        /// <summary>Version of the mod that last showed the guide.</summary>
+        /// <summary>The "What's new" card that the player has seen (WhatsNewRule.CardVersion). Empty after 1.0.</summary>
         public string seenVersion = "";
     }
 }

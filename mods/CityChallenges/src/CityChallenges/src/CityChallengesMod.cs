@@ -15,6 +15,9 @@ namespace CityChallenges
         /// <summary>The challenge pack read at load. Null when the pack could not be read.</summary>
         internal static CityChallenges.Core.ChallengeCatalog Catalog { get; private set; }
 
+        /// <summary>The mayor levels read at load. Null when levels.json could not be read: then there are no levels.</summary>
+        internal static CityChallenges.Core.LevelTable Levels { get; private set; }
+
         /// <summary>The save read by OnLoadData. Taken by the city ready step. Null when there is no save for this mod.</summary>
         private static LoadResult loaded;
 
@@ -32,6 +35,7 @@ namespace CityChallenges
             OptionsFile.Begin(this);
             ModLog.Try("Texts", () => ModTexts.Load(Folder));
             ModLog.Try("Challenge pack", LoadPack);
+            ModLog.Try("Levels", LoadLevels);
             // Subscribed once: the game keeps the mod for the whole run.
             ModLog.Try("Month check subscription", () => SGModAPI.MonthStarted += OnMonthStarted);
             ModLog.Try("Language subscription", () => Loc.OnLanguageChanged += OnLanguageChanged);
@@ -87,7 +91,7 @@ namespace CityChallenges
         /// <summary>Escape: closes the guide or the window, whichever is open. Returns true only when one was closed.</summary>
         private static bool CloseOwnWindow()
         {
-            return ChallengeWindow.CloseIfOpen() || WelcomeGuide.CloseIfOpen();
+            return ChallengeWindow.CloseIfOpen() || WelcomeGuide.CloseIfOpen() || WhatsNew.CloseIfOpen();
         }
 
         public override void OnSettingsUI(SGModSettingsUI ui)
@@ -112,6 +116,21 @@ namespace CityChallenges
             LoadResult result = loaded ?? CityLoad.Read(null, null);
             loaded = null;
             return result;
+        }
+
+        /// <summary>A missing or bad file gives one warning; medals work without levels.</summary>
+        private void LoadLevels()
+        {
+            try
+            {
+                string path = Path.Combine(Folder, "Challenges", "levels.json");
+                Levels = CityChallenges.Core.LevelTable.Parse(File.ReadAllText(path));
+            }
+            catch (System.Exception error)
+            {
+                Levels = null;
+                ModLog.Warning("City Challenges: levels.json could not be read (" + error.Message + "). Mayor levels are off.");
+            }
         }
 
         private void LoadPack()

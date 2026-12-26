@@ -32,6 +32,8 @@ namespace SaveGuard.Game
         private float screenFrom;
         private int guideReturns;
         private bool guideFirst;
+        private bool guideIsNews;
+        private bool newsWaiting;   // the window that waits is "What's new", not the welcome guide
 
         private string currentCity;
         private bool newCity;
@@ -112,13 +114,10 @@ namespace SaveGuard.Game
             {
                 // Nothing is saved until the player changes an option: the file can be good at the next start.
                 settings.guideSeen = true;
+                settings.seenVersion = GuideRules.CurrentVersion;
                 owner.LogWarning("The options could not be read. Disk limit for this session: " + settings.limitGb + " GB.");
             }
-            else if (settings.seenVersion != owner.Mod.manifest.version)
-            {
-                settings.seenVersion = owner.Mod.manifest.version;
-                SGModSettings.Save(owner, settings);
-            }
+            settings.maxBackups = LimitRules.Count(settings.maxBackups);
 
             string root = Path.GetFullPath(Application.persistentDataPath);
             backupsFolder = Path.Combine(root, "CityBackups");
@@ -131,6 +130,7 @@ namespace SaveGuard.Game
             });
             core.Enabled = settings.enabled;
             core.LimitBytes = settings.limitGb * Gb;
+            core.MaxPerCity = MaxPerCity;
 
             OpeningSave crash = core.Start();
             if (crash != null && settings.safeStart)
@@ -151,6 +151,7 @@ namespace SaveGuard.Game
             guide = null;
             options = null;
             guideFirst = false;
+            guideIsNews = false;
             guideReturns = 0;
             openLoadList = false;
             pressCityAt = -1;
@@ -188,7 +189,8 @@ namespace SaveGuard.Game
         {
             newCity = !loadedFromSave;
             notice = NoticeKind.None;
-            guideWaiting = !settings.guideSeen;
+            newsWaiting = NewsDue;
+            guideWaiting = !settings.guideSeen || newsWaiting;
             guideQuiet = 0f;
         }
 
@@ -210,12 +212,15 @@ namespace SaveGuard.Game
 
         public void OpenGuide() => OpenGuide(false);
 
+        private bool NewsDue => GuideRules.NewsDue(settings.guideSeen, settings.seenVersion);
+
         // first: the guide opened by itself at the first use. The player's own guide never comes back.
-        private void OpenGuide(bool first)
+        private void OpenGuide(bool first, bool news = false)
         {
             if (guide != null) return;
             guideFirst = first;
-            guide = new GuideWindow(logError, finished => Guard.Run(() => GuideClosed(finished), logError));
+            guideIsNews = news;
+            guide = new GuideWindow(news, logError, finished => Guard.Run(() => GuideClosed(finished), logError));
             if (window == null && options == null) WatchScreen(0f);
         }
 
@@ -289,6 +294,23 @@ namespace SaveGuard.Game
             MarkSettings();
         }
 
+        // 0: no maximum.
+        public int MaxPerCity => settings.maxOn ? settings.maxBackups : 0;
+
+        public void SetMaxOn(bool value)
+        {
+            settings.maxOn = value;
+            core.MaxPerCity = MaxPerCity;
+            MarkSettings();
+        }
+
+        public void SetMaxBackups(int value)
+        {
+            settings.maxBackups = LimitRules.Count(value);
+            core.MaxPerCity = MaxPerCity;
+            MarkSettings();
+        }
+
         public void SetSafeStart(bool value)
         {
             settings.safeStart = value;
@@ -349,12 +371,17 @@ namespace SaveGuard.Game
                 openWhenVisible = false;
                 OpenWindow();
             }
-            else if (guideWaiting && window == null && GuideTime())
+            else if (guideWaiting && window == null && guide == null && GuideTime())
             {
                 guideWaiting = false;
-                settings.guideSeen = true;
-                SaveSettings();
-                OpenGuide(true);
+                if (!newsWaiting)
+                {
+                    // A new player gets the guide only, also when the game closes before the end of it.
+                    if (!settings.guideSeen) settings.seenVersion = GuideRules.CurrentVersion;
+                    settings.guideSeen = true;
+                    SaveSettings();
+                }
+                OpenGuide(true, newsWaiting);
             }
 
             // The game can change the scene while the window is open: its objects are gone, but the close action did not run.
@@ -470,7 +497,7 @@ namespace SaveGuard.Game
             restoreError = null;
         }
 
-        // The guide of the first use comes back when the game closed it before the end: twice at most.
+        // The guide of the first use and the "What's new" window come back when the game closed it before the end: twice at most.
         [MethodImpl(MethodImplOptions.NoInlining)]
         private void GuideClosed(bool finished)
         {
@@ -479,9 +506,16 @@ namespace SaveGuard.Game
             {
                 guideReturns++;
                 guideWaiting = true;
+                newsWaiting = guideIsNews;
                 guideQuiet = 0f;
             }
+            else if (guideIsNews)
+            {
+                settings.seenVersion = GuideRules.CurrentVersion;
+                SaveSettings();
+            }
             guideFirst = false;
+            guideIsNews = false;
         }
 
         [MethodImpl(MethodImplOptions.NoInlining)]

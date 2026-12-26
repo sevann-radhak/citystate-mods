@@ -36,6 +36,12 @@ namespace CityAdvisor.src.Core.Fleet
         /// <summary>Buses: the game's numbers of that line. Null when the game gives none.</summary>
         public TransitLineStats LineStats { get; init; }
 
+        /// <summary>1.6.0 §1.9.3: the game is warming up. The line's money is not shown yet (the riders are still 0).</summary>
+        public bool WarmingUp { get; init; }
+
+        /// <summary>Formats an amount of money (the game's own format). Null: the plain number.</summary>
+        public Func<float, string> Money { get; init; }
+
         /// <summary>Ground distance to the end of the route, in metres (shown to 10 m). Null when the route is unknown.</summary>
         public float? DestinationMeters { get; init; }
 
@@ -199,8 +205,19 @@ namespace CityAdvisor.src.Core.Fleet
                 rows.Add(new CardRow(text.Get(TextKeys.CardPerBus), text.Get(TextKeys.CardPerBusValue, perBus.Value)));
             }
             rows.Add(new CardRow(text.Get(TextKeys.CardLineSpeed), text.Get(TextKeys.CardPercent, BusLineNumbers.SpeedPercent(s.Speed))));
+            if (!input.WarmingUp)
+            {
+                rows.Add(new CardRow(text.Get(TextKeys.CardLineBalance), LineBalanceText(s, input, text)));
+            }
             BarFill = BusLineNumbers.BarFill(s.Assigned, s.Optimal);
             BarLabel = text.Get(TextKeys.CardBusesOnLine, Math.Max(0, s.Assigned), Math.Max(0, s.Optimal));
+        }
+
+        /// <summary>The balance of the line, or the free-ticket text with its monthly cost.</summary>
+        private static string LineBalanceText(TransitLineStats s, VehicleCardInput input, TextFormatter text)
+        {
+            Func<float, string> money = input.Money ?? (v => v.ToString("0", text.Culture));
+            return s.FreeTickets ? text.Get(TextKeys.CardLineFree, money(s.TotalCost)) : money(s.Balance);
         }
 
         private static string ChipKey(ChipKind kind)

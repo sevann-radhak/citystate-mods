@@ -122,7 +122,8 @@ namespace CityAdvisor.Tests
         {
             string text = HistoryJson.Write(Played().ToFile());
             Assert.StartsWith("{\"version\":5,\"lastMonth\":12,\"lots\":[{\"lot\":7,\"category\":0,\"hasPosition\":true,\"x\":10,\"z\":-21,\"samples\":[{\"users\":310.25,\"capacity\":600.5}", text);
-            Assert.Contains("\"city\":[{\"population\":10000,\"tax\":1234.56,\"costs\":1000.1,\"flow\":10.1,\"balance\":-5500000}", text);
+            // 2.1.0 adds "month" after "balance" (old readers ignore it); the old names and values stay as they were.
+            Assert.Contains("\"city\":[{\"population\":10000,\"tax\":1234.56,\"costs\":1000.1,\"flow\":10.1,\"balance\":-5500000,\"month\":10}", text);
             Assert.Contains("\"starGoal\":10}", text);
         }
 

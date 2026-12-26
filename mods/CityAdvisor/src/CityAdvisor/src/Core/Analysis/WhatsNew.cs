@@ -18,11 +18,23 @@ namespace CityAdvisor.src.Core.Analysis
         TryDarkTheme,
     }
 
+    /// <summary>The sample gauges a card shows: its subject, not its place in the window.</summary>
+    public enum WhatsNewTheme
+    {
+        None,
+        Education,
+        Safety,
+        Transport,
+    }
+
     /// <summary>One card of the "What's new" window: the version that brought it, its two text keys and its button.</summary>
     public sealed record WhatsNewCard(string Version, string TitleKey, string BodyKey, WhatsNewAction Action)
     {
         /// <summary>1.7.1: a small change: it comes after the main cards of the other versions, so it never takes the place of one of them.</summary>
         public bool Minor { get; init; }
+
+        /// <summary>The sample gauges in the picture of the card (Novedades window). None: the picture turns by step.</summary>
+        public WhatsNewTheme Theme { get; init; } = WhatsNewTheme.None;
 
         /// <summary>The label key of the button, or null when the card has none.</summary>
         public string ButtonKey => Action switch
@@ -58,7 +70,7 @@ namespace CityAdvisor.src.Core.Analysis
     public static class WhatsNew
     {
         /// <summary>The mod's version. A test keeps it equal to the one in mod.json.</summary>
-        public const string CurrentVersion = "2.0.0";   // 1.7.2 has no card: its fixes are in the Steam note
+        public const string CurrentVersion = "2.1.0";   // 1.7.2 has no card: its fixes are in the Steam note
 
         /// <summary>
         /// The window shows at most this many cards, the newest first. Release rule: 15 seconds to read for any gap (see TutorialTime).
@@ -98,6 +110,9 @@ namespace CityAdvisor.src.Core.Analysis
         /// <summary>The cards of every version, in the order they are shown inside one version.</summary>
         public static readonly IReadOnlyList<WhatsNewCard> Table = new[]
         {
+            new WhatsNewCard("2.1.0", TextKeys.WhatsNewV210BusTitle, TextKeys.WhatsNewV210BusBody, WhatsNewAction.ShowBusAdvice) { Theme = WhatsNewTheme.Transport },
+            new WhatsNewCard("2.1.0", TextKeys.WhatsNewV210ChartsTitle, TextKeys.WhatsNewV210ChartsBody, WhatsNewAction.None),
+            new WhatsNewCard("2.1.0", TextKeys.WhatsNewV210PrivateTitle, TextKeys.WhatsNewV210PrivateBody, WhatsNewAction.None) { Theme = WhatsNewTheme.Education },
             new WhatsNewCard("2.0.0", TextKeys.WhatsNewV200LookTitle, TextKeys.WhatsNewV200LookBody, WhatsNewAction.TryDarkTheme),
             new WhatsNewCard("2.0.0", TextKeys.WhatsNewV200IconsTitle, TextKeys.WhatsNewV200IconsBody, WhatsNewAction.None),
             new WhatsNewCard("2.0.0", TextKeys.PanelDoFirst, TextKeys.WhatsNewV200FirstBody, WhatsNewAction.None),
@@ -105,17 +120,17 @@ namespace CityAdvisor.src.Core.Analysis
             new WhatsNewCard("1.9.0", TextKeys.WhatsNewV190ToolbarTitle, TextKeys.WhatsNewV190ToolbarBody, WhatsNewAction.None) { Minor = true },
             new WhatsNewCard("1.9.0", TextKeys.WhatsNewV190F1Title, TextKeys.WhatsNewV190F1Body, WhatsNewAction.None) { Minor = true },
             new WhatsNewCard("1.8.1", TextKeys.WhatsNewV181KeysTitle, TextKeys.WhatsNewV181KeysBody, WhatsNewAction.None) { Minor = true },
-            new WhatsNewCard("1.8.0", TextKeys.WhatsNewV180TrucksTitle, TextKeys.WhatsNewV180TrucksBody, WhatsNewAction.None),
-            new WhatsNewCard("1.7.1", TextKeys.WhatsNewV171FireTitle, TextKeys.WhatsNewV171FireBody, WhatsNewAction.None) { Minor = true },
+            new WhatsNewCard("1.8.0", TextKeys.WhatsNewV180TrucksTitle, TextKeys.WhatsNewV180TrucksBody, WhatsNewAction.None) { Theme = WhatsNewTheme.Safety },
+            new WhatsNewCard("1.7.1", TextKeys.WhatsNewV171FireTitle, TextKeys.WhatsNewV171FireBody, WhatsNewAction.None) { Minor = true, Theme = WhatsNewTheme.Safety },
             new WhatsNewCard("1.7.0", TextKeys.WhatsNewV170BusinessTitle, TextKeys.WhatsNewV170BusinessBody, WhatsNewAction.None),
-            new WhatsNewCard("1.7.0", TextKeys.WhatsNewV170BusTitle, TextKeys.WhatsNewV170BusBody, WhatsNewAction.None),
+            new WhatsNewCard("1.7.0", TextKeys.WhatsNewV170BusTitle, TextKeys.WhatsNewV170BusBody, WhatsNewAction.None) { Theme = WhatsNewTheme.Transport },
             new WhatsNewCard("1.6.0", TextKeys.WhatsNewV160ResultTitle, TextKeys.WhatsNewV160ResultBody, WhatsNewAction.None),
             new WhatsNewCard("1.6.0", TextKeys.WhatsNewV160LotTitle, TextKeys.WhatsNewV160LotBody, WhatsNewAction.None),
-            new WhatsNewCard("1.5.0", TextKeys.WhatsNewV150BusTitle, TextKeys.WhatsNewV150BusBody, WhatsNewAction.None),
+            new WhatsNewCard("1.5.0", TextKeys.WhatsNewV150BusTitle, TextKeys.WhatsNewV150BusBody, WhatsNewAction.None) { Theme = WhatsNewTheme.Transport },
             new WhatsNewCard("1.5.0", TextKeys.WhatsNewV150ClassTitle, TextKeys.WhatsNewV150ClassBody, WhatsNewAction.None),
-            new WhatsNewCard("1.4.2", TextKeys.WhatsNewV142RidersTitle, TextKeys.WhatsNewV142RidersBody, WhatsNewAction.None),
+            new WhatsNewCard("1.4.2", TextKeys.WhatsNewV142RidersTitle, TextKeys.WhatsNewV142RidersBody, WhatsNewAction.None) { Theme = WhatsNewTheme.Transport },
             new WhatsNewCard("1.4.2", TextKeys.WhatsNewV142CountsTitle, TextKeys.WhatsNewV142CountsBody, WhatsNewAction.None),
-            new WhatsNewCard("1.4.1", TextKeys.WhatsNewV141BusTitle, TextKeys.WhatsNewV141BusBody, WhatsNewAction.None),
+            new WhatsNewCard("1.4.1", TextKeys.WhatsNewV141BusTitle, TextKeys.WhatsNewV141BusBody, WhatsNewAction.None) { Theme = WhatsNewTheme.Transport },
             new WhatsNewCard("1.4.0", TextKeys.WhatsNewV140PlansTitle, TextKeys.WhatsNewV140PlansBody, WhatsNewAction.None),
             new WhatsNewCard("1.4.0", TextKeys.WhatsNewV140IconTitle, TextKeys.WhatsNewV140IconBody, WhatsNewAction.None),
             new WhatsNewCard("1.3.2", TextKeys.WhatsNewV132ExpandTitle, TextKeys.WhatsNewV132ExpandBody, WhatsNewAction.None),

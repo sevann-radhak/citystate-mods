@@ -178,7 +178,7 @@
     },
     {
       "key": "cityadvisor.notice.scanFailed",
-      "text": "City Advisor: 都市を読み取れませんでした。再試行を続けます。Modコンソール (F7) を確認してください。"
+      "text": "City Advisor: 都市を読み取れませんでした。再試行を続けます。ゲームコンソール (F7) を確認してください。"
     },
     {
       "key": "cityadvisor.building.name",
@@ -753,6 +753,82 @@
       "text": "{0} · 従業員: {1} · 費用: 月 {2}"
     },
     {
+      "key": "cityadvisor.private.title",
+      "text": "私立学校 ({0})"
+    },
+    {
+      "key": "cityadvisor.private.note",
+      "text": "小学校と中学校の全生徒のうち {1}% にあたる {0} 人を教えています。市は月 {2} を受け取り、{3} を支払います。"
+    },
+    {
+      "key": "cityadvisor.private.row",
+      "text": "{0} · 生徒 {1}/{2} 人 · {3} · 品質 {4} · 月 {5}"
+    },
+    {
+      "key": "cityadvisor.private.waiting",
+      "text": "{0} · まだ建設されていません: 近くに生徒があと {1} 人必要"
+    },
+    {
+      "key": "cityadvisor.private.waitingOther",
+      "text": "{0} · まだ建設されていません"
+    },
+    {
+      "key": "cityadvisor.private.mode0",
+      "text": "課税あり"
+    },
+    {
+      "key": "cityadvisor.private.mode1",
+      "text": "非課税"
+    },
+    {
+      "key": "cityadvisor.private.mode2",
+      "text": "バウチャー"
+    },
+    {
+      "key": "cityadvisor.private.relief",
+      "text": "私立学校を区域指定することもできます。このうち最大 {0} 人は、1 km 以内の私立を選ぶ住宅の生徒です。費用は土地だけです。公立学校は裕福な家庭の生徒が減るため、質が下がることがあります。"
+    },
+    {
+      "key": "cityadvisor.chart.title",
+      "text": "過去12か月"
+    },
+    {
+      "key": "cityadvisor.chart.residents",
+      "text": "住民"
+    },
+    {
+      "key": "cityadvisor.chart.flow",
+      "text": "月次収支"
+    },
+    {
+      "key": "cityadvisor.chart.taxes",
+      "text": "税収"
+    },
+    {
+      "key": "cityadvisor.chart.costs",
+      "text": "支出"
+    },
+    {
+      "key": "cityadvisor.chart.qol",
+      "text": "生活の質"
+    },
+    {
+      "key": "cityadvisor.chart.ago",
+      "text": "12か月前"
+    },
+    {
+      "key": "cityadvisor.chart.now",
+      "text": "現在"
+    },
+    {
+      "key": "cityadvisor.chart.wait",
+      "text": "毎月1点ずつ記録します。線は来月から描かれます。"
+    },
+    {
+      "key": "cityadvisor.help.charts",
+      "text": "City Advisorは、有効な間は毎月1回、住民とお金を保存します。2か月を超えて無効だった後は、これらのグラフは最初からやり直します。生活の質はゲーム自身の履歴から取得します。"
+    },
+    {
       "key": "cityadvisor.rings.strength",
       "text": "リングの強さ: {0}%"
     },
@@ -1091,6 +1167,22 @@
     {
       "key": "cityadvisor.legend.noStats",
       "text": "ゲームの数値なし"
+    },
+    {
+      "key": "cityadvisor.legend.money",
+      "text": "乗車券 {0} · コスト {1} · 収支 {2} / 月"
+    },
+    {
+      "key": "cityadvisor.legend.moneyNeed",
+      "text": "コストを賄うにはあと {0} 人の利用者が必要"
+    },
+    {
+      "key": "cityadvisor.legend.moneyFree",
+      "text": "無料乗車 · 月のコスト {0} · 乗車券があれば、今日の利用者は {1} 払う"
+    },
+    {
+      "key": "cityadvisor.legend.moneyTotal",
+      "text": "全路線: 乗車券 {0} · コスト {1} · 収支 {2} / 月"
     },
     {
       "key": "cityadvisor.config.mapLayers",
@@ -1897,6 +1989,14 @@
       "text": "路線の速度"
     },
     {
+      "key": "cityadvisor.card.lineBalance",
+      "text": "路線の収支"
+    },
+    {
+      "key": "cityadvisor.card.lineFree",
+      "text": "無料 · 月 {0}"
+    },
+    {
       "key": "cityadvisor.card.percent",
       "text": "{0}%"
     },
@@ -2018,7 +2118,7 @@
     },
     {
       "key": "cityadvisor.welcome.s4.body",
-      "text": "次の星への計画、お金、都市のアラート。"
+      "text": "次の星、12か月のグラフで見るお金、そして都市のアラート。"
     },
     {
       "key": "cityadvisor.welcome.s5.title",
@@ -2494,7 +2594,7 @@
     },
     {
       "key": "cityadvisor.help.legend",
-      "text": "<b>バス路線</b>\n利用者: この路線のバスで通勤する人。バス: 稼働中 / ゲームが路線に求める台数。バスが少ないと待ち時間が延び、利用者が減ります。バスは車庫から出ます。\nマップ上の停留所にマウスを置くと、その路線と、徒歩圏(ゲームの上限)に住む人と働く人の数が見られます。\nゲームは各停留所で待っている人の数は数えません。"
+      "text": "<b>バス路線</b>\n利用者: この路線のバスで通勤する人。バス: 稼働中 / ゲームが路線に求める台数。バスが少ないと待ち時間が延び、利用者が減ります。バスは車庫から出ます。\nマップ上の停留所にマウスを置くと、その路線と、徒歩圏(ゲームの上限)に住む人と働く人の数が見られます。\nゲームは各停留所で待っている人の数は数えません。\n利用者は毎月1枚の乗車券を払います。無料乗車では、市が路線全体を払い、移動手段を自分で選ぶ人にはバスが2分速く感じられます。人々は引っ越しや転職のときに選ぶので、効果が出るまで数か月かかります。"
     },
     {
       "key": "cityadvisor.help.city.verdict",
@@ -5101,6 +5201,30 @@
       "text": "次の手順：今この路線を最も遅くしている道路を確認してください。"
     },
     {
+      "key": "cityadvisor.result.free",
+      "text": "路線 {0} が無料になってから、利用者は {1} 人から {2} 人に変わりました。\n路線の収支は月 {3} から {4} に変わりました。"
+    },
+    {
+      "key": "cityadvisor.result.title.freeMore",
+      "text": "利用者が増加：{0}"
+    },
+    {
+      "key": "cityadvisor.result.title.freeMoreCost",
+      "text": "利用者は増加、収支は低下：{0}"
+    },
+    {
+      "key": "cityadvisor.result.title.freeSame",
+      "text": "利用者はほぼ同じ：{0}"
+    },
+    {
+      "key": "cityadvisor.result.title.freeFewer",
+      "text": "利用者が減少：{0}"
+    },
+    {
+      "key": "cityadvisor.result.next.free",
+      "text": "乗車券があれば、今日の利用者は月に約 {0} 払うことになります。"
+    },
+    {
       "key": "cityadvisor.result.next.jobs",
       "text": "次の手順：その職員を補充してください。{1}人中{0}人が勤務しています。"
     },
@@ -5659,6 +5783,30 @@
     {
       "key": "cityadvisor.whatsnew.v200.first.body",
       "text": "最も重要な問題が一番上です。クリックで詳細を表示。"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v210.bus.title",
+      "text": "バス路線の収支"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v210.bus.body",
+      "text": "各路線の乗車券、費用、収支を表示します。"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v210.charts.title",
+      "text": "12か月のグラフ"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v210.charts.body",
+      "text": "「都市」タブ：住民、お金、生活の質。"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v210.private.title",
+      "text": "私立学校"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v210.private.body",
+      "text": "生徒数と空き枠を確認できます。"
     }
   ]
 }

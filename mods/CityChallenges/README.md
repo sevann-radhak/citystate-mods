@@ -2,21 +2,23 @@
 
 Set goals for your city and win medals. Bronze, silver and gold medals for goals such as population, jobs, health and education, in six chapters with 24 challenges.
 
-**Version:** 1.0.0 · Made for game build 27639566 (Update 2.0)
+**Version:** 1.1.0 · Made for game build 27639566 (Update 2.0)
 
 ## What it does
 
 - **Medals for goals.** Each challenge has a bronze, a silver and a gold medal. Some medals must be held for a number of months.
+- **Mayor levels.** Medals give points: bronze 1, silver 2, gold 3. Eight levels, from Newcomer to Legend. From level 2, your city has fireworks every year.
 - **Follow your goals.** Follow up to three challenges. They stay on screen in a small panel, with the value now and your progress. You can drag the panel to another place.
 - **History counts.** When you open an older city, its medals from the past are counted once, in one notice.
 - **You cannot lose a challenge.** A late medal is simply a smaller one.
-- **Options.** Show or hide the panel, show or hide the medal notices, turn on the cash prize (off by default), and show the welcome guide again. A city that used cheats gets no cash prize.
+- **Options.** Show or hide the panel, show or hide the medal notices, turn the yearly fireworks on or off, turn on the cash prize (off by default), and show the welcome guide again. A city that used cheats gets no cash prize.
 
 ## How to open it
 
 - The medal button in the mods bar opens the window.
 - There is no default key. You can set one for the window in the key settings of the game.
 - The welcome guide opens once, a few seconds after a city is on screen. You can open it again from the options.
+- Players who come from 1.0 see one "What's new" card instead.
 
 ## What it does not do
 

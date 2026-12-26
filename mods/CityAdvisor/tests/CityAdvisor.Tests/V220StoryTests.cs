@@ -120,13 +120,13 @@ namespace CityAdvisor.Tests
         // ---------- Minutes ----------
 
         [Theory]
-        [InlineData(null, 0)]
-        [InlineData(float.NaN, 0)]
-        [InlineData(0f, 0)]
-        [InlineData(-5f, 0)]
-        [InlineData(7201f, 0)]
-        [InlineData(10000f, 0)]
-        public void MinutesAreNullWhenTheTimeCannotBeRead(float? seconds, int unused)
+        [InlineData(null)]
+        [InlineData(float.NaN)]
+        [InlineData(0f)]
+        [InlineData(-5f)]
+        [InlineData(7201f)]
+        [InlineData(10000f)]
+        public void MinutesAreNullWhenTheTimeCannotBeRead(float? seconds)
         {
             Assert.Null(HomeStory.Minutes(seconds));
         }

@@ -69,7 +69,10 @@ namespace CityAdvisor.src.Core.History
             FinanceSnapshot money = city.Overview?.Finance;
             if (city.Population.HasValue && money != null)
             {
-                Trends.Record(new CitySample(city.Population.Value, money.TaxRevenue, money.ServiceCosts, money.MonthlyCashFlow, money.Balance));
+                Trends.Record(new CitySample(city.Population.Value, money.TaxRevenue, money.ServiceCosts, money.MonthlyCashFlow, money.Balance)
+                {
+                    Month = month >= 0 ? month : (int?)null,
+                });
             }
             return true;
         }
@@ -101,7 +104,7 @@ namespace CityAdvisor.src.Core.History
             }
             file.city.AddRange(Trends.Samples
                 .Where(s => HistoryValidation.IsValidCity(s.Population, s.TaxRevenue, s.ServiceCosts, s.CashFlow, s.Balance))
-                .Select(s => new CityHistorySample { population = s.Population, tax = s.TaxRevenue, costs = s.ServiceCosts, flow = s.CashFlow, balance = s.Balance }));
+                .Select(s => new CityHistorySample { population = s.Population, tax = s.TaxRevenue, costs = s.ServiceCosts, flow = s.CashFlow, balance = s.Balance, month = s.Month }));
             file.followUps.AddRange(FollowUps.Items
                 .Select(f => new HistoryFollowUp
                 {
@@ -127,7 +130,7 @@ namespace CityAdvisor.src.Core.History
             }
             Trends.Restore(file.city
                 .Where(c => HistoryValidation.IsValidCity(c.population, c.tax, c.costs, c.flow, c.balance))
-                .Select(c => new CitySample(c.population, c.tax, c.costs, c.flow, c.balance)));
+                .Select(c => new CitySample(c.population, c.tax, c.costs, c.flow, c.balance) { Month = c.month }));
             FollowUps.Restore(file.version, file.followUps.Where(IsValid)
                 .Select(f => new FollowUp((FollowUpKind)f.kind, f.key, f.startMonth, f.before, f.beforeAux, f.after, (FollowUpState)f.state)
                 {

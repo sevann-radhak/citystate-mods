@@ -398,11 +398,11 @@
     },
     {
       "key": "cc_guide.1",
-      "text": "City Challengesへようこそ。MODバーのメダルボタンをクリックしてください。6つの章と24の挑戦があり、ブロンズ、シルバー、ゴールドのメダルがあります。"
+      "text": "City Challengesへようこそ。MODバーのメダルボタンをクリックしてください。24の挑戦で、銅、銀、金のメダルを獲得できます。"
     },
     {
       "key": "cc_guide.2",
-      "text": "レース型の挑戦は目標到達を求めます。早いほど良いです。レベル型の挑戦はより高いレベルへの到達を求めます。"
+      "text": "メダルで市長レベルが上がります。レベルは8つあり、それぞれに称号があります。レベル2からは、毎年都市に花火が上がります。"
     },
     {
       "key": "cc_guide.3",
@@ -415,6 +415,102 @@
     {
       "key": "cc_guide.close",
       "text": "閉じる"
+    },
+    {
+      "key": "cc_level.newcomer.title",
+      "text": "新人"
+    },
+    {
+      "key": "cc_level.councillor.title",
+      "text": "市議会議員"
+    },
+    {
+      "key": "cc_level.mayor.title",
+      "text": "市長"
+    },
+    {
+      "key": "cc_level.builder.title",
+      "text": "都市建設者"
+    },
+    {
+      "key": "cc_level.grandmayor.title",
+      "text": "大市長"
+    },
+    {
+      "key": "cc_level.senator.title",
+      "text": "上院議員"
+    },
+    {
+      "key": "cc_level.visionary.title",
+      "text": "先見者"
+    },
+    {
+      "key": "cc_level.legend.title",
+      "text": "伝説"
+    },
+    {
+      "key": "cc_level.none",
+      "text": "市長レベルはまだありません"
+    },
+    {
+      "key": "cc_level.line",
+      "text": "レベル {0}/{1}：{2}"
+    },
+    {
+      "key": "cc_level.lineWithHelp",
+      "text": "レベル {0}/{1}：{2}（補助あり）"
+    },
+    {
+      "key": "cc_level.points",
+      "text": "{0}/{1} ポイント"
+    },
+    {
+      "key": "cc_level.pointsTop",
+      "text": "{0} ポイント"
+    },
+    {
+      "key": "cc_level.start",
+      "text": "メダルを獲得すると始まります。銅は1、銀は2、金は3ポイントです。"
+    },
+    {
+      "key": "cc_level.nextTitle",
+      "text": "次：{0}。新しい称号。"
+    },
+    {
+      "key": "cc_level.nextFirstFireworks",
+      "text": "次：{0}。新しい称号と毎年の花火。"
+    },
+    {
+      "key": "cc_level.nextFireworks",
+      "text": "次：{0}。新しい称号と、さらに大きな毎年の花火。"
+    },
+    {
+      "key": "cc_level.top",
+      "text": "最高レベルに到達しました。新しいレベルは今後のアップデートで追加されます。"
+    },
+    {
+      "key": "cc_notice.levelUp",
+      "text": "新しい市長レベル {0}：{1}"
+    },
+    {
+      "key": "cc_notice.historyLevel",
+      "text": "都市の履歴から{0}個のメダル。市長レベル {1}：{2}"
+    },
+    {
+      "key": "cc_notice.yearly",
+      "text": "{0}年目：都市が花火でお祝いしています"
+    },
+    {
+      "key": "cc_option.yearly",
+      "text": "毎年の花火"
+    },
+    {
+      "key": "cc_whatsnew.title",
+      "text": "City Challenges の新着情報"
+    },
+    {
+      "key": "cc_whatsnew.1",
+      "text": "メダルで市長レベルが付くようになりました。レベルは1から8まであり、それぞれに称号があります。メダルのウィンドウに今のレベルと次のレベルが表示されます。レベル2からは、毎年都市に花火が上がります。"
     }
   ]
 }

@@ -398,11 +398,11 @@
     },
     {
       "key": "cc_guide.1",
-      "text": "Willkommen bei City Challenges. Klicke auf die Medaillen-Schaltfläche in der Mod-Leiste. Es gibt sechs Kapitel und vierundzwanzig Herausforderungen, mit Bronze-, Silber- und Goldmedaillen."
+      "text": "Willkommen bei City Challenges. Klicke auf die Medaillen-Schaltfläche in der Mod-Leiste. Vierundzwanzig Herausforderungen geben Bronze-, Silber- und Goldmedaillen."
     },
     {
       "key": "cc_guide.2",
-      "text": "Rennen-Herausforderungen verlangen, dass du ein Ziel erreichst, und je früher, desto besser. Stufen-Herausforderungen verlangen, dass du eine schwierigere Stufe erreichst."
+      "text": "Medaillen erhöhen deine Bürgermeisterstufe. Es gibt acht Stufen, jede mit einem Titel. Ab Stufe 2 hat deine Stadt jedes Jahr ein Feuerwerk."
     },
     {
       "key": "cc_guide.3",
@@ -415,6 +415,102 @@
     {
       "key": "cc_guide.close",
       "text": "Schließen"
+    },
+    {
+      "key": "cc_level.newcomer.title",
+      "text": "Neuling"
+    },
+    {
+      "key": "cc_level.councillor.title",
+      "text": "Stadtrat"
+    },
+    {
+      "key": "cc_level.mayor.title",
+      "text": "Bürgermeister"
+    },
+    {
+      "key": "cc_level.builder.title",
+      "text": "Städtebauer"
+    },
+    {
+      "key": "cc_level.grandmayor.title",
+      "text": "Oberbürgermeister"
+    },
+    {
+      "key": "cc_level.senator.title",
+      "text": "Senator"
+    },
+    {
+      "key": "cc_level.visionary.title",
+      "text": "Visionär"
+    },
+    {
+      "key": "cc_level.legend.title",
+      "text": "Legende"
+    },
+    {
+      "key": "cc_level.none",
+      "text": "Noch keine Bürgermeisterstufe"
+    },
+    {
+      "key": "cc_level.line",
+      "text": "Stufe {0} von {1}: {2}"
+    },
+    {
+      "key": "cc_level.lineWithHelp",
+      "text": "Stufe {0} von {1}: {2} (mit Hilfe)"
+    },
+    {
+      "key": "cc_level.points",
+      "text": "{0} von {1} Punkten"
+    },
+    {
+      "key": "cc_level.pointsTop",
+      "text": "{0} Punkte"
+    },
+    {
+      "key": "cc_level.start",
+      "text": "Gewinne eine Medaille, um anzufangen. Bronze gibt 1 Punkt, Silber 2, Gold 3."
+    },
+    {
+      "key": "cc_level.nextTitle",
+      "text": "Als Nächstes: {0}. Neuer Titel."
+    },
+    {
+      "key": "cc_level.nextFirstFireworks",
+      "text": "Als Nächstes: {0}. Neuer Titel und jedes Jahr ein Feuerwerk."
+    },
+    {
+      "key": "cc_level.nextFireworks",
+      "text": "Als Nächstes: {0}. Neuer Titel und ein größeres Jahresfeuerwerk."
+    },
+    {
+      "key": "cc_level.top",
+      "text": "Du hast die höchste Stufe erreicht. Neue Stufen kommen mit späteren Updates."
+    },
+    {
+      "key": "cc_notice.levelUp",
+      "text": "Neue Bürgermeisterstufe {0}: {1}"
+    },
+    {
+      "key": "cc_notice.historyLevel",
+      "text": "{0} Medaillen aus der Geschichte deiner Stadt. Bürgermeisterstufe {1}: {2}"
+    },
+    {
+      "key": "cc_notice.yearly",
+      "text": "Jahr {0}: Deine Stadt feiert mit einem Feuerwerk"
+    },
+    {
+      "key": "cc_option.yearly",
+      "text": "Jährliches Feuerwerk"
+    },
+    {
+      "key": "cc_whatsnew.title",
+      "text": "Neu in City Challenges"
+    },
+    {
+      "key": "cc_whatsnew.1",
+      "text": "Deine Medaillen geben dir jetzt eine Bürgermeisterstufe von 1 bis 8, jede mit einem Titel. Das Medaillenfenster zeigt deine Stufe und die nächste. Ab Stufe 2 hat deine Stadt jedes Jahr ein Feuerwerk."
     }
   ]
 }

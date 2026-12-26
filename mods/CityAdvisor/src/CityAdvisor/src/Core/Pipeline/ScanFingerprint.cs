@@ -128,6 +128,7 @@ namespace CityAdvisor.src.Core.Pipeline
             {
                 LotNeedSnapshot lot = lots[i];
                 h.Add(lot.LotIndex);
+                h.Add(lot.ChoosesPrivate);   // 2.1.0: the private school line of a full school depends on it
                 IReadOnlyList<ServiceNeed> needs = lot.Needs;
                 for (int k = 0; k < needs.Count; k++)
                 {
@@ -373,6 +374,10 @@ namespace CityAdvisor.src.Core.Pipeline
                 h.Add(p.ProductivityChange12 ?? float.NaN, 10);
                 h.Add(p.CarShare ?? float.NaN, 10);
                 h.Add(p.BusShare ?? float.NaN, 10);
+                foreach (float quality in p.QualityOfLife12)
+                {
+                    h.Add(quality, 10);   // 2.1.0: the quality of life of the charts
+                }
                 h.Add(p.WalkShare ?? float.NaN, 10);
                 h.Add(p.Indicators?.Count ?? 0);
             }

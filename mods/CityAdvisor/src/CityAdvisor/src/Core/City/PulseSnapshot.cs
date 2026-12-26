@@ -44,5 +44,8 @@ namespace CityAdvisor.src.Core.City
         public float? WalkShare { get; init; }
 
         public IReadOnlyList<PulseIndicator> Indicators { get; init; } = Array.Empty<PulseIndicator>();
+
+        /// <summary>2.1.0: the quality of life of the last 13 months (game variable 14), oldest first. Empty without history.</summary>
+        public IReadOnlyList<float> QualityOfLife12 { get; init; } = Array.Empty<float>();
     }
 }

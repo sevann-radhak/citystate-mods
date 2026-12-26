@@ -441,6 +441,64 @@ namespace CityAdvisor.src.Game
             }
         }
 
+        /// <summary>2.1.0: true when the home chooses a private school. False when the game does not say (read only, never written).</summary>
+        private static bool ChoosesPrivateOf(LotUnit lu)
+        {
+            try
+            {
+                return LotManager.ChoosesPrivateSchool(lu);
+            }
+            catch (System.Exception)
+            {
+                return false;
+            }
+        }
+
+        /// <summary>
+        /// 2.1.0: a private school of the base game (elementary or high school). Null when a value cannot be read or the mode is not one
+        /// of the three: the row does not show. Monthly: taxed = private school tax + land tax; tax-exempt = 0; vouchers = the cost of the workers.
+        /// </summary>
+        private static CityAdvisor.src.Core.Domain.PrivateSchool PrivateSchoolOfLot(int index, LotUnit lu)
+        {
+            try
+            {
+                int modeValue = (int)lu.data.privateSchoolMode;
+                if (modeValue < 0 || modeValue > 2)
+                {
+                    return null;
+                }
+
+                var mode = (CityAdvisor.src.Core.Domain.PrivateSchoolMode)modeValue;
+                bool built = lu.data.state is LotState.Built or LotState.Upgrading;   // In construction: "not built yet"
+                float monthly = mode switch
+                {
+                    CityAdvisor.src.Core.Domain.PrivateSchoolMode.Taxed => (float)LotUtils.PrivateSchoolTax(lu) + (float)LotUtils.GetLandTax(lu),
+                    CityAdvisor.src.Core.Domain.PrivateSchoolMode.TaxExempt => 0f,
+                    _ => -(float)lu.data.GetServiceCost(lu.data.workers),
+                };
+
+                // Not built yet: how many pupils the game still needs nearby (the same rule the game uses to grow the school).
+                int missing = 0;
+                if (lu.data.IsEmpty())
+                {
+                    World._.economy.PrivateSchoolGrows(lu, out _, out float waiting, out float seats);
+                    missing = System.Math.Max(0, (int)System.Math.Ceiling(seats - 30f - waiting));
+                }
+
+                // The game names the school by its estate; empty when there is no name.
+                string key = EstateUtils.GetEstateLocKey(lu);
+                string name = CityAdvisor.src.Core.Robustness.PatchReport.CleanName(string.IsNullOrEmpty(key) ? null : GameServices.GameText(key));
+                var kind = (int)lu.serviceType == 4 ? ServiceKind.Elementary : ServiceKind.HighSchool;
+
+                return new CityAdvisor.src.Core.Domain.PrivateSchool(index, kind, name, built, lu.data.residents, (float)lu.GetServiceCapacity(),
+                    mode, lu.realtime.serviceQuality, monthly, missing, lu.data.center.x, lu.data.center.y, lu.data.center.z);
+            }
+            catch (System.Exception)
+            {
+                return null;
+            }
+        }
+
         /// <summary>
         /// Design 2.4: a service building of another mod. The game gives its name, workers and monthly cost; the cost is null when the call fails.
         /// </summary>

@@ -499,6 +499,7 @@ namespace CityAdvisor.src.UI
                     else
                     {
                         FillBuildings(buildings, texts);
+                        FillPrivateSchools(host.PrivateSchools, report.Buildings);   // All the buildings: the status filter must not change the share
                         FillOtherMods(host.OtherModBuildings, texts);
                     }
                 }
@@ -795,12 +796,34 @@ namespace CityAdvisor.src.UI
                             l.Add(st.LengthMeters, 0.1);
                             l.Add(st.CostPerCommuter, 1);
                             l.Add(st.MissingBuses);
+                            l.Add(st.TotalCost, 1);
+                            l.Add(st.Tickets, 1);
+                            l.Add(st.TicketPrice, 1000);
+                            l.Add(st.FreeTickets);
                         }
                     }
                     CityAdvisor.src.Core.City.PulseSnapshot pulse = report.Overview?.Pulse;
                     l.Add(pulse?.CarShare ?? -1f, 1);
                     l.Add(pulse?.BusShare ?? -1f, 1);
                     l.Add(pulse?.WalkShare ?? -1f, 1);
+                }
+                if (host.Filter.Contains(Category.Education) && host.PrivateSchools != null)
+                {
+                    // 2.1.0: the private schools: their rows change with the pupils, the places, the mode, the quality and the money.
+                    l.Add(host.PrivateSchools.Count);
+                    foreach (PrivateSchool s in host.PrivateSchools)
+                    {
+                        l.Add(s.LotIndex);
+                        l.Add((int)s.Kind);
+                        l.Add(s.Name ?? string.Empty);
+                        l.Add(s.Built);
+                        l.Add(s.Pupils, 1);
+                        l.Add(s.Places, 1);
+                        l.Add((int)s.Mode);
+                        l.Add(s.Quality, 1);
+                        l.Add(s.Monthly, 1);
+                        l.Add(s.PupilsMissing);
+                    }
                 }
                 List<BuildingReport> ordered = BuildingOrder.Apply(buildings, null, host.Sort, BuildingFilter.All).ToList();
                 int selectedAt = ordered.FindIndex(b => b.Snapshot.LotIndex == host.SelectedLot);
@@ -1090,7 +1113,7 @@ namespace CityAdvisor.src.UI
 
             IReadOnlyList<Advice> alerts = FocusPlaces.Cards(host.Advice);
             string title;
-            int discColour = -1;
+            Color disc = Palette.ChipWatch;
             if (all)
             {
                 title = host.Text.Get(TextKeys.FocusBarAll, host.FocusAllCount);
@@ -1108,12 +1131,10 @@ namespace CityAdvisor.src.UI
                 Advice card = host.Advice.FirstOrDefault(a => a.Id == id)
                     ?? (id == CityAdvisor.src.Core.Zoning.ZoneGuide.CardId ? host.Zone?.FocusCard() : null);
                 title = host.Text.Get(TextKeys.FocusBar, card != null ? host.AdviceTexts.FocusItem(card) : string.Empty);
-                for (int i = 0; card != null && i < alerts.Count; i++)
+                if (card != null)
                 {
-                    if (alerts[i].Id == card.Id)
-                    {
-                        discColour = i;
-                    }
+                    // 2.1.0: the colour of its rings on the map now (its first place), not its colour in "All on the map".
+                    disc = card.Id == CityAdvisor.src.Core.Transit.TransitAdvisor.CoverageCardId ? Palette.ChipWarning : Palette.FocusRing(card.PlaceLevel(0));
                 }
             }
 
@@ -1123,7 +1144,6 @@ namespace CityAdvisor.src.UI
             float textX = 16f;
             if (!all)
             {
-                Color disc = discColour >= 0 ? Palette.AlertColours[discColour % Palette.AlertColours.Length] : Palette.ChipWatch;
                 _ = Box(band, 16f, 22f, 20f, 20f, disc, null, UiSprites.Disc);
                 textX = 44f;
             }
@@ -1144,7 +1164,7 @@ namespace CityAdvisor.src.UI
                 Advice chosen = alerts[i];
                 RectTransform legend = SGModUIResources.AddRow(rows, 48f);
                 RectTransform back = BarRow(legend, 0f, width, 44f, Palette.RowBackground, null, () => host.ShowPlaces(chosen));
-                _ = Box(back, 16f, 11f, 22f, 22f, Palette.AlertColours[i % Palette.AlertColours.Length], null, UiSprites.Disc);
+                _ = Box(back, 16f, 11f, 22f, 22f, Palette.AlertColours[host.AlertColour(chosen.Id)], null, UiSprites.Disc);
                 _ = Text(back, host.AdviceTexts.FocusItem(chosen), 52, 6, (int)width - 72, 34, 27);
             }
             if (alerts.Count > maxRows)
@@ -2140,6 +2160,61 @@ namespace CityAdvisor.src.UI
         // ---------- Buildings list ----------
 
         /// <summary>
+        /// 2.1.0: the private schools of the base game, with the Education filter only. Read rows: no click, no "Go" button. The share is
+        /// private pupils over private plus public primary and high school users.
+        /// </summary>
+        private void FillPrivateSchools(IReadOnlyList<PrivateSchool> schools, IReadOnlyList<BuildingReport> buildings)
+        {
+            if (schools == null || !host.Filter.Contains(Category.Education))
+            {
+                return;
+            }
+
+            List<PrivateSchool> list = schools.Where(s => s.Kind == ServiceKind.Elementary || s.Kind == ServiceKind.HighSchool)
+                .OrderByDescending(s => s.Pupils).ToList();
+            if (list.Count == 0)
+            {
+                return;
+            }
+
+            const int limit = 40;   // A large city draws a page of rows, like the buildings
+            double privatePupils = list.Where(s => s.Built).Sum(s => (double)s.Pupils);
+            double publicPupils = (buildings ?? Array.Empty<BuildingReport>())
+                .Where(b => b.Snapshot.Kind == ServiceKind.Elementary || b.Snapshot.Kind == ServiceKind.HighSchool)
+                .Sum(b => (double)b.Snapshot.Users);
+            int share = PrivateSchool.SharePercent(privatePupils, publicPupils);
+            double collects = list.Where(s => s.Monthly > 0f).Sum(s => (double)s.Monthly);
+            double pays = list.Where(s => s.Monthly < 0f).Sum(s => -(double)s.Monthly);
+
+            RectTransform title = SGModUIResources.AddRow(listRows, 56);
+            _ = Text(title, "<b>" + host.Text.Get(TextKeys.PrivateTitle, list.Count) + "</b>", (int)BuildingsSide, 6, (int)RowWidth - (int)BuildingsSide - 40, 46, 30);
+            RectTransform note = SGModUIResources.AddRow(listRows, 56);
+            _ = Text(note, Muted(host.Text.Get(TextKeys.PrivateNote, Rounding.Whole((float)privatePupils), share,
+                host.Money((float)collects), host.Money((float)pays))), (int)BuildingsSide, 4, (int)RowWidth - (int)BuildingsSide - 40, 48, 26);
+            foreach (PrivateSchool s in list.Take(limit))
+            {
+                RectTransform row = SGModUIResources.AddRow(listRows, 52);
+                string kind = host.Text.Get(s.Kind == ServiceKind.Elementary ? TextKeys.KindElementary : TextKeys.KindHighSchool);
+                string name = string.IsNullOrEmpty(s.Name) ? kind : s.Name;
+                string text;
+                if (!s.Built)
+                {
+                    text = s.PupilsMissing > 0
+                        ? host.Text.Get(TextKeys.PrivateWaiting, name, s.PupilsMissing)
+                        : host.Text.Get(TextKeys.PrivateWaitingOther, name);
+                }
+                else
+                {
+                    string mode = host.Text.Get(s.Mode == PrivateSchoolMode.Taxed ? TextKeys.PrivateMode0
+                        : s.Mode == PrivateSchoolMode.TaxExempt ? TextKeys.PrivateMode1 : TextKeys.PrivateMode2);
+                    text = host.Text.Get(TextKeys.PrivateRow, name, Rounding.Whole(s.Pupils), Rounding.Whole(s.Places), mode,
+                        Rounding.Whole(s.Quality), host.Money(s.Monthly));
+                }
+                _ = Text(row, text, (int)BuildingsSide, 6, (int)RowWidth - (int)BuildingsSide - 40, 44, 26);
+            }
+        }
+
+        /// <summary>
         /// Design 2.4: the service buildings of other mods, after the buildings. Name, workers and monthly cost, when the game gives them.
         /// No level, no advice, and they are not in the network sums.
         /// </summary>
@@ -2158,7 +2233,7 @@ namespace CityAdvisor.src.UI
             foreach (OtherModBuilding b in others.Take(limit))
             {
                 RectTransform row = SGModUIResources.AddRow(listRows, 52);
-                object monthly = b.MonthlyCost.HasValue ? new MoneyArg(b.MonthlyCost.Value) : (object)"\u2014";
+                object monthly = b.MonthlyCost.HasValue ? host.Money(b.MonthlyCost.Value) : (object)"\u2014";
                 _ = Text(row, host.Text.Get(TextKeys.OtherModsRow, b.TypeName ?? host.Text.Get("cityadvisor.card.building"), b.Workers, monthly),
                     (int)BuildingsSide, 6, (int)RowWidth - (int)BuildingsSide - 40, 44, 26);
             }
@@ -2328,11 +2403,11 @@ namespace CityAdvisor.src.UI
 
             foreach (TransitLine line in lines)
             {
-                RectTransform row = SGModUIResources.AddRow(listRows, 70f);
+                RectTransform row = SGModUIResources.AddRow(listRows, 106f);
                 bool chosen = host.HighlightLine == line.Id;
                 int id = line.Id;
                 Color colour = new(line.R, line.G, line.B, 1f);
-                RectTransform r = BarRow(row, 0f, RowWidth, 64f, chosen ? Palette.SelectedRow : Palette.RowBackground, chosen ? colour : null, () => host.FocusLine(id));
+                RectTransform r = BarRow(row, 0f, RowWidth, 100f, chosen ? Palette.SelectedRow : Palette.RowBackground, chosen ? colour : null, () => host.FocusLine(id));
                 if (chosen)
                 {
                     _ = Box(r, RowWidth - 44f, 18f, 28f, 28f, Palette.ActiveButton, null, UiSprites.Check);
@@ -2352,8 +2427,47 @@ namespace CityAdvisor.src.UI
                     numbers = Amber(numbers);
                 }
                 _ = Text(r, numbers, 250, 12, (int)RowWidth - (chosen ? 310 : 270), 42, 28);
+                if (st != null && !warmingUp)
+                {
+                    _ = Text(r, LineMoney(st), 250, 54, (int)RowWidth - (chosen ? 310 : 270), 40, 26);
+                }
                 SGModUIResources.SetTooltip(r.parent, host.Text.Get(TextKeys.LegendRowTooltip));
             }
+
+            // 1.6.0 style: with 2 lines or more, one row with the totals of the lines that have numbers.
+            if (lines.Count >= 2 && host.Report?.Overview?.WarmingUp != true)
+            {
+                List<TransitLineStats> withStats = lines.Where(l => l.Stats != null).Select(l => l.Stats).ToList();
+                if (withStats.Count >= 2)
+                {
+                    float tickets = withStats.Sum(s => s.Tickets);
+                    float cost = withStats.Sum(s => s.TotalCost);
+                    RectTransform total = SGModUIResources.AddRow(listRows, 52f);
+                    _ = Text(total, host.Text.Get(TextKeys.LegendMoneyTotal, host.Money(tickets), host.Money(cost),
+                        Balance(tickets - cost)), 10, 8, (int)RowWidth - 20, 40, 27);
+                }
+            }
+        }
+
+        /// <summary>The money line of one bus line: tickets, cost and balance, or the free-ticket text.</summary>
+        private string LineMoney(TransitLineStats st)
+        {
+            if (st.FreeTickets)
+            {
+                return host.Text.Get(TextKeys.LegendMoneyFree, host.Money(st.TotalCost), host.Money(st.TicketsIfPaid));
+            }
+            string text = host.Text.Get(TextKeys.LegendMoney, host.Money(st.Tickets), host.Money(st.TotalCost), Balance(st.Balance));
+            if (st.RidersMissing > 0)
+            {
+                text += " · " + host.Text.Get(TextKeys.LegendMoneyNeed, st.RidersMissing);
+            }
+            return text;
+        }
+
+        /// <summary>A balance in green when it is 0 or more, in red when it is negative.</summary>
+        private string Balance(float value)
+        {
+            return Colored(host.Money(value), value >= 0f ? Palette.InkGreen : Palette.InkRed);
         }
 
         /// <summary>One building: name, usage bar, value and status. Click selects it.</summary>
@@ -3072,7 +3186,14 @@ namespace CityAdvisor.src.UI
         /// </summary>
         private string Tag(BuildingReport b, ProblemTexts texts)
         {
-            Advice network = NetworkProblemOf(b) ?? FleetProblemOf(b);
+            Advice fleet = FleetProblemOf(b);
+            if (fleet != null)
+            {
+                // 2.1.0: the short status ("Few free buses"). The title of the card did not fit in the column: tiny and cut.
+                return Colored(host.Text.Get(ProblemKeys.Status(fleet.Group.Problem)), Palette.ForSeverity(fleet.Severity));
+            }
+
+            Advice network = NetworkProblemOf(b);
             return network != null
                 ? Colored(host.AdviceTexts.Title(network), Palette.ForSeverity(network.Severity))
                 : Colored(texts.Status(b), Palette.ForSeverity(ShownSeverity(b)));

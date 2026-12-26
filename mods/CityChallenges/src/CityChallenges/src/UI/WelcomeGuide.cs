@@ -51,6 +51,8 @@ namespace CityChallenges.UI
 
                 Timing.Reset();
                 settings.guideSeen = true;
+                // A new player never sees "What's new".
+                settings.seenVersion = WhatsNewRule.CardVersion;
                 OptionsFile.Save();
                 Open();
             }

@@ -150,7 +150,7 @@
     },
     {
       "key": "fd_legend_lost",
-      "text": "Perdido: os bombeiros não chegam a tempo"
+      "text": "Em risco: os bombeiros não chegam a tempo"
     },
     {
       "key": "fd_opt_fires",
@@ -221,24 +221,128 @@
       "text": "Novidades do Fire Department"
     },
     {
-      "key": "fd_new_140",
-      "text": "Novidade: seu próprio quartel de tijolos vermelhos! Caminhões livres esperam nas garagens abertas e saem quando começa um incêndio. Construa um quartel novo para vê-lo."
+      "key": "fd_card_hint",
+      "text": "Clique em um edifício para ver por que ele tem essa cor."
     },
     {
-      "key": "fd_new_140_130",
-      "text": "Novidade: um quartel de tijolos vermelhos com caminhões nas garagens. Construa um novo para vê-lo. Também: exercícios no mapa de segurança contra incêndios, e o fogo brilha a noite toda."
+      "key": "fd_card_safe",
+      "text": "Seguro"
     },
     {
-      "key": "fd_new_140_120",
-      "text": "Novidade: um quartel de tijolos vermelhos com caminhões nas garagens. Construa um novo para vê-lo. Também: exercícios de incêndio e água dos seus caminhões."
+      "key": "fd_card_uncertain",
+      "text": "Incerto"
     },
     {
-      "key": "fd_new_140_older",
-      "text": "Novidade: um quartel de tijolos vermelhos com caminhões nas garagens. Construa um novo para vê-lo. Também: exercícios de incêndio, carros que dão passagem e água dos seus caminhões."
+      "key": "fd_card_lost",
+      "text": "Em risco"
     },
     {
-      "key": "fd_new_140_first",
-      "text": "Novidade: caminhões de bombeiros! Eles esperam nas garagens do seu novo quartel de tijolos vermelhos, atravessam o trânsito e jogam água. Teste um exercício no mapa de segurança contra incêndios."
+      "key": "fd_card_lost_public",
+      "text": "Equipe atrasada: danos graves"
+    },
+    {
+      "key": "fd_card_times",
+      "text": "Bombeiros: {0} s para chegar, {1} s para apagar. Tempo que você tem: {2} s."
+    },
+    {
+      "key": "fd_why_no_station",
+      "text": "Não há quartel de bombeiros."
+    },
+    {
+      "key": "fd_fix_no_station",
+      "text": "Construa um no menu Serviços públicos."
+    },
+    {
+      "key": "fd_why_closed",
+      "text": "O quartel de bombeiros está fechado."
+    },
+    {
+      "key": "fd_fix_closed",
+      "text": "Verifique a equipe, o orçamento e o interruptor."
+    },
+    {
+      "key": "fd_why_no_road",
+      "text": "Nenhuma via liga este edifício a um quartel."
+    },
+    {
+      "key": "fd_fix_no_road",
+      "text": "Conecte os dois à rede viária."
+    },
+    {
+      "key": "fd_why_safe",
+      "text": "Os bombeiros chegam com {0} s de folga."
+    },
+    {
+      "key": "fd_why_slow",
+      "text": "O quartel trabalha devagar: pouca equipe, orçamento baixo ou trabalho demais."
+    },
+    {
+      "key": "fd_fix_slow",
+      "text": "Aumente a equipe ou o orçamento, ou adicione um quartel."
+    },
+    {
+      "key": "fd_why_far",
+      "text": "O quartel fica longe demais, ou o trânsito está intenso."
+    },
+    {
+      "key": "fd_fix_far",
+      "text": "Construa um quartel mais perto."
+    },
+    {
+      "key": "fd_why_close_call",
+      "text": "Há pouca folga: distância, quartel e altura se somam."
+    },
+    {
+      "key": "fd_fix_close_call",
+      "text": "Um quartel mais próximo ganha tempo."
+    },
+    {
+      "key": "fd_why_tall",
+      "text": "Um edifício alto: os bombeiros precisam de mais tempo."
+    },
+    {
+      "key": "fd_risk_factory",
+      "text": "Maior risco de incêndio: fábrica."
+    },
+    {
+      "key": "fd_risk_trash",
+      "text": "Maior risco de incêndio: lixo em frente ao edifício."
+    },
+    {
+      "key": "fd_risk_education",
+      "text": "Maior risco de incêndio: baixa escolaridade."
+    },
+    {
+      "key": "fd_drill_here",
+      "text": "Exercício de incêndio aqui"
+    },
+    {
+      "key": "fd_drill_here_no_crew",
+      "text": "Sem exercício aqui: nenhum bombeiro alcança este edifício."
+    },
+    {
+      "key": "fd_opt_public",
+      "text": "Edifícios públicos podem queimar"
+    },
+    {
+      "key": "fd_kind_public",
+      "text": "Edifício público"
+    },
+    {
+      "key": "fd_new_150",
+      "text": "Novidade: clique em um edifício no mapa Segurança contra incêndios para ver por que ele tem essa cor, e inicie um exercício ali. Escolas, hospitais e delegacias agora podem pegar fogo. Eles nunca são destruídos."
+    },
+    {
+      "key": "fd_new_150_130",
+      "text": "Novidade: clique em um edifício no mapa Segurança contra incêndios para ver por que ele tem essa cor. Edifícios públicos podem pegar fogo, mas nunca são destruídos. Também novo: um quartel de tijolos com caminhões nas garagens."
+    },
+    {
+      "key": "fd_new_150_older",
+      "text": "Novidade: clique em um edifício para ver por que ele tem essa cor. Edifícios públicos podem pegar fogo, mas nunca são destruídos. Também: um quartel de tijolos com garagens, exercícios de incêndio e água dos seus caminhões."
+    },
+    {
+      "key": "fd_new_150_first",
+      "text": "Novidade: caminhões de bombeiros do seu próprio quartel de tijolos! Clique em um edifício no mapa Segurança contra incêndios para ver por que ele tem essa cor. Edifícios públicos também podem queimar, mas nunca desabam."
     },
     {
       "key": "fd_guide_2",
@@ -250,7 +354,7 @@
     },
     {
       "key": "fd_guide_4",
-      "text": "A chama no menu de mapas (embaixo, à esquerda) abre o mapa de segurança contra incêndios: verde seguro, vermelho perdido. Faça um exercício lá. Ajuste os incêndios nas opções do mod."
+      "text": "A chama no menu de mapas abre o mapa Segurança contra incêndios. Verde: seguro. Amarelo: incerto. Vermelho: em risco. Clique em um edifício para ver o motivo e inicie um exercício ali. Os incêndios podem ser ajustados nas opções."
     },
     {
       "key": "fd_guide_next",
@@ -345,6 +449,30 @@
       "text": "Os quartéis vêm de outra fonte: este mod não os protege no seu jogo salvo."
     },
     {
+      "key": "fd_guard_title",
+      "text": "Quartéis de bombeiros do jogo"
+    },
+    {
+      "key": "fd_guard_text",
+      "text": "O jogo agora tem seus próprios quartéis de bombeiros. Para evitar incêndios em dobro, o Fire Department pausou os incêndios aleatórios dele. O mapa, os motivos e os exercícios de incêndio continuam funcionando."
+    },
+    {
+      "key": "fd_guard_keep",
+      "text": "Manter pausado"
+    },
+    {
+      "key": "fd_guard_use",
+      "text": "Usar também os do mod"
+    },
+    {
+      "key": "fd_guard_option",
+      "text": "Usar os incêndios do mod com os quartéis do jogo"
+    },
+    {
+      "key": "fd_guard_panel",
+      "text": "O jogo tem seus próprios quartéis de bombeiros: os incêndios aleatórios deste mod estão pausados. Você pode mudar isso nas opções."
+    },
+    {
       "key": "fd_lost_title",
       "text": "Quartéis de bombeiros não restaurados"
     },
@@ -371,6 +499,26 @@
     {
       "key": "fd_vote_no",
       "text": "Não, obrigado"
+    },
+    {
+      "key": "fd_nocard_empty",
+      "text": "Ainda não há nenhum edifício aqui."
+    },
+    {
+      "key": "fd_nocard_unfinished",
+      "text": "Este edifício não está pronto: não pode pegar fogo."
+    },
+    {
+      "key": "fd_nocard_abandoned",
+      "text": "Este edifício está abandonado: não pode pegar fogo."
+    },
+    {
+      "key": "fd_nocard_service",
+      "text": "Este tipo de serviço ou parque nunca pega fogo."
+    },
+    {
+      "key": "fd_nocard_public_off",
+      "text": "Os edifícios públicos não podem pegar fogo: a opção está desativada."
     }
   ]
 }

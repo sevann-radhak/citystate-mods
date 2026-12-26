@@ -34,7 +34,7 @@
     },
     {
       "key": "fd_msg_far",
-      "text": "¡Incendio! Los bomberos llegarán tarde: el parque está muy lejos o muy ocupado."
+      "text": "¡Incendio! Los bomberos llegarán tarde: el parque de bomberos está muy lejos o muy ocupado."
     },
     {
       "key": "fd_msg_no_station",
@@ -62,7 +62,7 @@
     },
     {
       "key": "fd_panel_help",
-      "text": "Mira qué edificios pueden salvar tus bomberos. Construye un parque cerca de los rojos y amarillos."
+      "text": "Mira qué edificios pueden salvar tus bomberos. Construye un parque de bomberos cerca de los rojos y amarillos."
     },
     {
       "key": "fd_panel_safe",
@@ -126,7 +126,7 @@
     },
     {
       "key": "fd_reason_far",
-      "text": "parque muy lejos o muy ocupado"
+      "text": "parque de bomberos muy lejos o muy ocupado"
     },
     {
       "key": "fd_reason_no_station",
@@ -134,7 +134,7 @@
     },
     {
       "key": "fd_reason_closed",
-      "text": "parque cerrado"
+      "text": "parque de bomberos cerrado"
     },
     {
       "key": "fd_reason_no_road",
@@ -150,7 +150,7 @@
     },
     {
       "key": "fd_legend_lost",
-      "text": "Perdido: los bomberos no llegan a tiempo"
+      "text": "En riesgo: los bomberos no llegan a tiempo"
     },
     {
       "key": "fd_opt_fires",
@@ -210,39 +210,143 @@
     },
     {
       "key": "fd_opt_station",
-      "text": "Edificio propio para los parques nuevos"
+      "text": "Edificio propio para los parques de bomberos nuevos"
     },
     {
       "key": "fd_opt_parked",
-      "text": "Camiones en el parque"
+      "text": "Camiones en el parque de bomberos"
     },
     {
       "key": "fd_new_title",
       "text": "Novedades de Fire Department"
     },
     {
-      "key": "fd_new_140",
-      "text": "Novedad: ¡tu propio parque de bomberos de ladrillo rojo! Los camiones libres esperan en los garajes abiertos y salen cuando hay un incendio. Construye un parque nuevo para verlo."
+      "key": "fd_card_hint",
+      "text": "Haz clic en un edificio para ver por qué tiene ese color."
     },
     {
-      "key": "fd_new_140_130",
-      "text": "Novedad: un parque de bomberos de ladrillo rojo con camiones en sus garajes. Construye uno nuevo para verlo. Además: simulacros en el mapa de seguridad contra incendios, e incendios que brillan toda la noche."
+      "key": "fd_card_safe",
+      "text": "Seguro"
     },
     {
-      "key": "fd_new_140_120",
-      "text": "Novedad: un parque de bomberos de ladrillo rojo con camiones en sus garajes. Construye uno nuevo para verlo. Además: simulacros de incendio y agua desde tus camiones."
+      "key": "fd_card_uncertain",
+      "text": "Dudoso"
     },
     {
-      "key": "fd_new_140_older",
-      "text": "Novedad: un parque de bomberos de ladrillo rojo con camiones en sus garajes. Construye uno nuevo para verlo. Además: simulacros, autos que ceden el paso y agua desde tus camiones."
+      "key": "fd_card_lost",
+      "text": "En riesgo"
     },
     {
-      "key": "fd_new_140_first",
-      "text": "Novedad: ¡camiones de bomberos! Esperan en los garajes de tu nuevo parque de ladrillo rojo, cruzan el tráfico y lanzan agua. Prueba un simulacro en el mapa de seguridad contra incendios."
+      "key": "fd_card_lost_public",
+      "text": "Dotación tardía: daños graves"
+    },
+    {
+      "key": "fd_card_times",
+      "text": "Dotación: {0} s para llegar, {1} s para apagarlo. Tiempo que tienes: {2} s."
+    },
+    {
+      "key": "fd_why_no_station",
+      "text": "No hay parque de bomberos."
+    },
+    {
+      "key": "fd_fix_no_station",
+      "text": "Construye uno en el menú Servicios públicos."
+    },
+    {
+      "key": "fd_why_closed",
+      "text": "El parque de bomberos está cerrado."
+    },
+    {
+      "key": "fd_fix_closed",
+      "text": "Revisa su personal, su presupuesto y su interruptor."
+    },
+    {
+      "key": "fd_why_no_road",
+      "text": "Ninguna calle conecta este edificio con un parque de bomberos."
+    },
+    {
+      "key": "fd_fix_no_road",
+      "text": "Conecta ambos a la red de calles."
+    },
+    {
+      "key": "fd_why_safe",
+      "text": "La dotación llega con {0} s de margen."
+    },
+    {
+      "key": "fd_why_slow",
+      "text": "El parque de bomberos trabaja lento: poco personal, presupuesto bajo o demasiado trabajo."
+    },
+    {
+      "key": "fd_fix_slow",
+      "text": "Sube el personal o el presupuesto, o añade un parque de bomberos."
+    },
+    {
+      "key": "fd_why_far",
+      "text": "El parque de bomberos está demasiado lejos o hay mucho tráfico."
+    },
+    {
+      "key": "fd_fix_far",
+      "text": "Construye un parque de bomberos más cerca."
+    },
+    {
+      "key": "fd_why_close_call",
+      "text": "Queda poco margen: distancia, parque de bomberos y altura se suman."
+    },
+    {
+      "key": "fd_fix_close_call",
+      "text": "Un parque de bomberos más cercano gana tiempo."
+    },
+    {
+      "key": "fd_why_tall",
+      "text": "Un edificio alto: la dotación necesita más tiempo."
+    },
+    {
+      "key": "fd_risk_factory",
+      "text": "Mayor riesgo de incendio: fábrica."
+    },
+    {
+      "key": "fd_risk_trash",
+      "text": "Mayor riesgo de incendio: basura frente al edificio."
+    },
+    {
+      "key": "fd_risk_education",
+      "text": "Mayor riesgo de incendio: poca educación."
+    },
+    {
+      "key": "fd_drill_here",
+      "text": "Simulacro de incendio aquí"
+    },
+    {
+      "key": "fd_drill_here_no_crew",
+      "text": "No hay simulacro aquí: ningún bombero llega a este edificio."
+    },
+    {
+      "key": "fd_opt_public",
+      "text": "Los edificios públicos pueden arder"
+    },
+    {
+      "key": "fd_kind_public",
+      "text": "Edificio público"
+    },
+    {
+      "key": "fd_new_150",
+      "text": "Novedad: haz clic en un edificio del mapa Seguridad contra incendios para ver por qué tiene ese color, y empieza ahí un simulacro. Escuelas, hospitales y comisarías ahora pueden incendiarse. Nunca se queman del todo."
+    },
+    {
+      "key": "fd_new_150_130",
+      "text": "Novedad: haz clic en un edificio del mapa Seguridad contra incendios para ver por qué tiene ese color. Los edificios públicos pueden incendiarse, pero nunca se queman del todo. También nuevo: un parque de bomberos de ladrillo con camiones en sus garajes."
+    },
+    {
+      "key": "fd_new_150_older",
+      "text": "Novedad: haz clic en un edificio para ver por qué tiene ese color. Los edificios públicos pueden incendiarse, pero nunca se queman del todo. También: un parque de bomberos de ladrillo con garajes, simulacros y agua de tus camiones."
+    },
+    {
+      "key": "fd_new_150_first",
+      "text": "Novedad: camiones de bomberos desde tu propio parque de bomberos de ladrillo. Haz clic en un edificio del mapa Seguridad contra incendios para ver por qué tiene ese color. Los edificios públicos también pueden arder, pero nunca se derrumban."
     },
     {
       "key": "fd_guide_2",
-      "text": "Construye un Parque de bomberos: menú Servicios públicos, junto a la Comisaría de policía. Primeros incendios: tras 12 meses, o 3 meses después de abrir tu primer parque."
+      "text": "Construye un Parque de bomberos: menú Servicios públicos, junto a la Comisaría de policía. Primeros incendios: tras 12 meses, o 3 meses después de abrir tu primer parque de bomberos."
     },
     {
       "key": "fd_guide_3",
@@ -250,7 +354,7 @@
     },
     {
       "key": "fd_guide_4",
-      "text": "La llama del menú de mapas (abajo izquierda) abre el mapa de seguridad contra incendios: verde, seguro; rojo, perdido. Haz allí un simulacro. Los incendios se cambian en las opciones del mod."
+      "text": "La llama del menú de mapas abre el mapa Seguridad contra incendios. Verde: seguro. Amarillo: dudoso. Rojo: en riesgo. Haz clic en un edificio para ver por qué y haz allí un simulacro. Los incendios se ajustan en las opciones."
     },
     {
       "key": "fd_guide_next",
@@ -342,7 +446,31 @@
     },
     {
       "key": "fd_other_line",
-      "text": "Los parques vienen de otra fuente: este mod no los protege en tu partida guardada."
+      "text": "Los parques de bomberos vienen de otra fuente: este mod no los protege en tu partida guardada."
+    },
+    {
+      "key": "fd_guard_title",
+      "text": "Parques de bomberos del juego"
+    },
+    {
+      "key": "fd_guard_text",
+      "text": "El juego ya tiene sus propios parques de bomberos. Para evitar incendios dobles, Fire Department ha pausado sus incendios aleatorios. El mapa, los motivos y los simulacros siguen funcionando."
+    },
+    {
+      "key": "fd_guard_keep",
+      "text": "Mantener en pausa"
+    },
+    {
+      "key": "fd_guard_use",
+      "text": "Usar también los del mod"
+    },
+    {
+      "key": "fd_guard_option",
+      "text": "Usar los incendios del mod con los parques de bomberos del juego"
+    },
+    {
+      "key": "fd_guard_panel",
+      "text": "El juego tiene sus propios parques de bomberos: los incendios aleatorios de este mod están en pausa. Puedes cambiarlo en las opciones."
     },
     {
       "key": "fd_lost_title",
@@ -371,6 +499,26 @@
     {
       "key": "fd_vote_no",
       "text": "No, gracias"
+    },
+    {
+      "key": "fd_nocard_empty",
+      "text": "Aquí todavía no hay ningún edificio."
+    },
+    {
+      "key": "fd_nocard_unfinished",
+      "text": "Este edificio no está terminado: no puede arder."
+    },
+    {
+      "key": "fd_nocard_abandoned",
+      "text": "Este edificio está abandonado: no puede arder."
+    },
+    {
+      "key": "fd_nocard_service",
+      "text": "Este tipo de servicio o parque nunca se incendia."
+    },
+    {
+      "key": "fd_nocard_public_off",
+      "text": "Los edificios públicos no pueden arder: la opción está desactivada."
     }
   ]
 }

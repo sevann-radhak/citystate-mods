@@ -398,11 +398,11 @@
     },
     {
       "key": "cc_guide.1",
-      "text": "Bienvenue dans City Challenges. Cliquez sur le bouton médaille dans la barre des mods. Il y a six chapitres et vingt-quatre défis, avec des médailles de bronze, d'argent et d'or."
+      "text": "Bienvenue dans City Challenges. Cliquez sur le bouton médaille dans la barre des mods. Vingt-quatre défis donnent des médailles de bronze, d'argent et d'or."
     },
     {
       "key": "cc_guide.2",
-      "text": "Les défis de course demandent d'atteindre un objectif, et plus tôt c'est atteint, mieux c'est. Les défis de niveau demandent d'atteindre un niveau plus difficile."
+      "text": "Les médailles augmentent votre niveau de maire. Il y a huit niveaux, chacun avec un titre. Dès le niveau 2, votre ville a un feu d'artifice chaque année."
     },
     {
       "key": "cc_guide.3",
@@ -415,6 +415,102 @@
     {
       "key": "cc_guide.close",
       "text": "Fermer"
+    },
+    {
+      "key": "cc_level.newcomer.title",
+      "text": "Nouveau venu"
+    },
+    {
+      "key": "cc_level.councillor.title",
+      "text": "Conseiller"
+    },
+    {
+      "key": "cc_level.mayor.title",
+      "text": "Maire"
+    },
+    {
+      "key": "cc_level.builder.title",
+      "text": "Bâtisseur"
+    },
+    {
+      "key": "cc_level.grandmayor.title",
+      "text": "Grand maire"
+    },
+    {
+      "key": "cc_level.senator.title",
+      "text": "Sénateur"
+    },
+    {
+      "key": "cc_level.visionary.title",
+      "text": "Visionnaire"
+    },
+    {
+      "key": "cc_level.legend.title",
+      "text": "Légende"
+    },
+    {
+      "key": "cc_level.none",
+      "text": "Pas encore de niveau de maire"
+    },
+    {
+      "key": "cc_level.line",
+      "text": "Niveau {0} sur {1} : {2}"
+    },
+    {
+      "key": "cc_level.lineWithHelp",
+      "text": "Niveau {0} sur {1} : {2} (avec aide)"
+    },
+    {
+      "key": "cc_level.points",
+      "text": "{0} points sur {1}"
+    },
+    {
+      "key": "cc_level.pointsTop",
+      "text": "{0} points"
+    },
+    {
+      "key": "cc_level.start",
+      "text": "Gagnez une médaille pour commencer. Le bronze donne 1 point, l'argent 2, l'or 3."
+    },
+    {
+      "key": "cc_level.nextTitle",
+      "text": "Ensuite : {0}. Nouveau titre."
+    },
+    {
+      "key": "cc_level.nextFirstFireworks",
+      "text": "Ensuite : {0}. Nouveau titre et feu d'artifice chaque année."
+    },
+    {
+      "key": "cc_level.nextFireworks",
+      "text": "Ensuite : {0}. Nouveau titre et feu d'artifice annuel plus grand."
+    },
+    {
+      "key": "cc_level.top",
+      "text": "Vous avez atteint le niveau maximal. De nouveaux niveaux arriveront avec les prochaines mises à jour."
+    },
+    {
+      "key": "cc_notice.levelUp",
+      "text": "Nouveau niveau de maire {0} : {1}"
+    },
+    {
+      "key": "cc_notice.historyLevel",
+      "text": "{0} médailles de l'historique de votre ville. Niveau de maire {1} : {2}"
+    },
+    {
+      "key": "cc_notice.yearly",
+      "text": "Année {0} : votre ville fait la fête avec un feu d'artifice"
+    },
+    {
+      "key": "cc_option.yearly",
+      "text": "Feu d'artifice annuel"
+    },
+    {
+      "key": "cc_whatsnew.title",
+      "text": "Nouveautés de City Challenges"
+    },
+    {
+      "key": "cc_whatsnew.1",
+      "text": "Vos médailles vous donnent maintenant un niveau de maire, de 1 à 8, avec un titre. La fenêtre montre votre niveau et le suivant. Dès le niveau 2, votre ville a un feu d'artifice chaque année."
     }
   ]
 }

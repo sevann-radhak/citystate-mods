@@ -21,9 +21,22 @@ namespace CityChallenges.Game
                     return ModTexts.Get(TextKeys.NoticeHistory, notice.Count.ToString(CultureInfo.CurrentCulture));
                 case NoticeKind.Prize:
                     return ModTexts.Get(TextKeys.NoticePrize, notice.Amount.ToString("N0", CultureInfo.CurrentCulture));
+                case NoticeKind.LevelUp:
+                    return ModTexts.Get(TextKeys.NoticeLevelUp, notice.Count, LevelTitle(notice.Count));
+                case NoticeKind.HistoryLevel:
+                    return ModTexts.Get(TextKeys.NoticeHistoryLevel, notice.Count.ToString(CultureInfo.CurrentCulture),
+                        notice.Number2, LevelTitle(notice.Number2));
+                case NoticeKind.Yearly:
+                    return ModTexts.Get(TextKeys.NoticeYearly, notice.Count);
                 default:
                     return string.Empty;
             }
+        }
+
+        /// <summary>The title of a mayor level. Level notices exist only when the level table was read.</summary>
+        private static string LevelTitle(int number)
+        {
+            return ModTexts.Get(TextKeys.LevelTitle(CityChallengesMod.Levels.Get(number).Id));
         }
 
         /// <summary>The name of a medal level: Bronze, Silver or Gold.</summary>

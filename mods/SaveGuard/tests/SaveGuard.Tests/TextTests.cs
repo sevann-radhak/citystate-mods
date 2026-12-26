@@ -52,6 +52,57 @@ namespace SaveGuard.Tests
             "sg_head_1", "sg_head_2", "sg_head_3", "sg_guide_1", "sg_guide_2", "sg_guide_3",
         };
 
+        [Fact]
+        public void Whats_new_takes_at_most_15_seconds_in_every_language()
+        {
+            var keys = GuideRules.NewsHeads.Concat(GuideRules.NewsBodies).ToArray();
+            var perSecond = new Dictionary<string, double> { { "Simplified Chinese", 7 }, { "Japanese", 7 }, { "Thai", 15 } };
+            foreach (var kv in LoadAll())
+            {
+                var texts = keys.Select(k => kv.Value[k]).ToList();
+                double seconds = GuideRules.Seconds(GuideRules.Words(texts), GuideRules.NewsBodies.Length);
+                // A language without spaces counts characters, but not while its file still has the English text.
+                if (perSecond.TryGetValue(kv.Key, out double speed) && texts.Any(t => t.Any(c => c > '\u0e00')))
+                    seconds = texts.Sum(t => t.Length) / speed + GuideRules.NewsBodies.Length;
+                Assert.True(seconds <= 15.0, kv.Key + ".json: What's new takes " + seconds + " s, the limit is 15 s");
+            }
+        }
+
+        [Fact]
+        public void The_title_of_Whats_new_has_the_name_of_the_mod()
+        {
+            foreach (var kv in LoadAll())
+                Assert.Contains("Save Guard", kv.Value["sg_new_title"]);
+        }
+
+        [Fact]
+        public void The_guide_cards_are_the_ones_that_the_tests_count()
+        {
+            Assert.Equal(GuideKeys, GuideRules.GuideHeads.Concat(GuideRules.GuideBodies).ToArray());
+        }
+
+        [Theory]
+        [InlineData(false, "", false)]        // a new player gets the guide
+        [InlineData(false, "1.0.1", false)]
+        [InlineData(true, "", true)]
+        [InlineData(true, "1.0.0", true)]
+        [InlineData(true, "1.0.1", true)]
+        [InlineData(true, "not a version", true)]
+        [InlineData(true, "1.1.0", false)]
+        [InlineData(true, "2.0.0", false)]
+        public void Whats_new_is_only_for_a_player_of_an_older_version(bool guideSeen, string seen, bool due)
+        {
+            Assert.Equal(due, GuideRules.NewsDue(guideSeen, seen));
+        }
+
+        [Fact]
+        public void The_version_in_mod_json_is_the_version_of_the_code()
+        {
+            string file = Path.Combine(Path.GetDirectoryName(LocFolder()), "mod.json");
+            using (var doc = JsonDocument.Parse(File.ReadAllText(file)))
+                Assert.Equal(GuideRules.CurrentVersion, doc.RootElement.GetProperty("version").GetString());
+        }
+
         private static List<string> PlaceholdersOf(string text) =>
             Placeholder.Matches(text).Select(m => m.Value).OrderBy(v => v, StringComparer.Ordinal).ToList();
 

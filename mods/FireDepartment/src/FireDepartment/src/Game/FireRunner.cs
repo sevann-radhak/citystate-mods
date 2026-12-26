@@ -81,6 +81,8 @@ namespace FireDepartment.Game
         internal void CityReady()
         {
             dice = new SeededDice(Environment.TickCount);
+            // Here and not in Load: a city without our file has stations to remember too.
+            State.MergeBrickStations(StationSaves.TakeBrickStations());
             State.Schedule.Begin(City.Month);
             ShowDamages(State.Damages.Lots.ToArray()); // the game made the buildings before it read our data
             survey.Restore(State.Buildings);
@@ -98,7 +100,8 @@ namespace FireDepartment.Game
             bool isFirst = !State.Schedule.FirstFireDone; // the player sees the crew work in the first fire
             double factor = FireLevels.StartsPerSerious * (frequency == FireFrequency.Dynamic ? State.Pressure.Value : 1.0);
             // While a drill runs, no new fire starts: ShouldStart is not asked, so the first fire of the city is kept.
-            if (!DrillRuns && State.Active.Count < FireState.MaxSavedFires && State.Schedule.ShouldStart(month, frequency, State.Buildings, SeriousFires(), dice, City.Day, factor))
+            // The game has its own fire stations and the player does not use ours: no random fire, and the schedule is not asked either.
+            if (!DrillRuns && State.Active.Count < FireState.MaxSavedFires && !FireGuard.FiresPaused && State.Schedule.ShouldStart(month, frequency, State.Buildings, SeriousFires(), dice, City.Day, factor))
             {
                 int index = LotPicker.Pick(City.LotCount, WeightOf, dice);
                 LotUnit lot = City.Lot(index);
@@ -142,8 +145,9 @@ namespace FireDepartment.Game
                 scars += (float)(ValueLoss.Damaged * State.Damages.ShareOf(index, lot.data.builtMonth, City.Month));
                 valueLosses[index] = scars;
             }
-            // Only a city with a station knows what good cover is. Without fires it does not matter.
-            bool badCover = Settings.Current.fires != FireFrequency.Off && State.Schedule.StationSeen && FireRules.LevelOf(ScoreOf(lot)) == Safety.Lost;
+            // Only a city with a station knows what good cover is. Without fires it does not matter, and neither when the mod's fires are paused.
+            bool badCover = City.IsPrivate(lot) && Settings.Current.fires != FireFrequency.Off && State.Schedule.StationSeen && !FireGuard.FiresPaused
+                && FireRules.LevelOf(ScoreOf(lot)) == Safety.Lost;
             return Mathf.Min(scars + (badCover ? (float)ValueLoss.NoCover : 0f), (float)ValueLoss.Most);
         }
 
@@ -233,10 +237,7 @@ namespace FireDepartment.Game
         internal DrillStart StartDrill(out ActiveFire drill)
         {
             drill = null;
-            if (!enabled) return DrillStart.NoBuilding;
-            if (DrillRuns) return DrillStart.Running;
-            if (SeriousFires() > 0) return DrillStart.RealFire;
-            if (!City.HasOpenStation) return DrillStart.NoStation;
+            if (DrillRefusal() is DrillStart refusal) return refusal;
 
             int index = LotPicker.Pick(City.LotCount, lotIndex => DrillWeightOf(lotIndex, far: true), dice);
             if (index < 0) index = LotPicker.Pick(City.LotCount, lotIndex => DrillWeightOf(lotIndex, far: false), dice);
@@ -244,6 +245,33 @@ namespace FireDepartment.Game
 
             drill = StartFire(index, City.Lot(index), FireLevel.Large, 1, drill: true);
             return DrillStart.Started;
+        }
+
+        /// <summary>
+        /// Starts a fire drill at the building that the player chose on the fire safety map. The same checks as the random drill;
+        /// the building must be able to burn and not burn already, and a crew must be able to reach it.
+        /// </summary>
+        internal DrillStart StartDrill(int index, out ActiveFire drill)
+        {
+            drill = null;
+            if (DrillRefusal() is DrillStart refusal) return refusal;
+
+            LotUnit lot = City.Lot(index);
+            if (!City.CanBurn(lot) || IsBurning(index)) return DrillStart.NoBuilding;
+            if (City.Forecast(lot, out _).NoCover != NoCover.None) return DrillStart.NoBuilding;
+
+            drill = StartFire(index, lot, FireLevel.Large, 1, drill: true);
+            return DrillStart.Started;
+        }
+
+        // The reason why no drill can start now, or null when one can.
+        private DrillStart? DrillRefusal()
+        {
+            if (!enabled) return DrillStart.NoBuilding;
+            if (DrillRuns) return DrillStart.Running;
+            if (SeriousFires() > 0) return DrillStart.RealFire;
+            if (!City.HasOpenStation) return DrillStart.NoStation;
+            return null;
         }
 
         /// <summary>True while a fire drill burns.</summary>
@@ -391,6 +419,13 @@ namespace FireDepartment.Game
         {
             if (burningDown.Contains(fire)) return;
             LotUnit lot = City.Lot(fire.LotIndex);
+            // The player does not want public buildings to burn.
+            if (!fire.Drill && !Settings.Current.publicBuildings && !City.IsPrivate(lot))
+            {
+                Remove(fire);
+                return;
+            }
+
             // The player turned fires off, or the building changed. A drill ends only by its own rules: the option does not stop it.
             if ((!fire.Drill && Settings.Current.fires == FireFrequency.Off) || !City.IsSameBuilding(lot, fire.BuiltMonth))
             {
@@ -414,7 +449,7 @@ namespace FireDepartment.Game
                 case FirePhase.Saved:
                     End(fire, lot, FireOutcome.Saved);
                     break;
-                case FirePhase.Lost when !Settings.Current.buildingsBurnDown:
+                case FirePhase.Lost when !Settings.Current.buildingsBurnDown || !PublicBuildings.CanBeLost(City.KindOf(lot)):
                     End(fire, lot, FireOutcome.Damaged);
                     break;
                 case FirePhase.Lost:
@@ -484,6 +519,7 @@ namespace FireDepartment.Game
                 return;
             }
 
+            outcome = PublicBuildings.Outcome(City.KindOf(lot), outcome);
             int month = City.Month;
             if (outcome != FireOutcome.Lost)
             {
@@ -532,7 +568,7 @@ namespace FireDepartment.Game
             LotUnit lot = City.Lot(index);
             float score = City.CanBurn(lot) ? (float)City.Forecast(lot, out _).Score : float.NaN;
             Remember(index, score);
-            return score;
+            return City.IsPrivate(lot) ? score : float.NaN; // a public building is not counted in the safe share
         }
 
         private void Remember(int index, float score)

@@ -14,6 +14,9 @@ namespace CityAdvisor.src.Core.Results
 
         /// <summary>A tax rate of one class: the monthly balance, in money.</summary>
         Tax = 2,
+
+        /// <summary>2.1.0: a line that became free (no tickets): its riders, in number of people.</summary>
+        FreeTickets = 3,
     }
 
     /// <summary>

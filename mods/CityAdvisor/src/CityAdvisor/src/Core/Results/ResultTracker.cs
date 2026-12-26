@@ -8,7 +8,20 @@ namespace CityAdvisor.src.Core.Results
     /// One line of the scan: its game id and number, its stops, length, bus-lane metres, live speed (%), and whether a slow, corridor
     /// or M1 card of it is on. A live speed of NaN means "the line exists but its route was not read": nothing is measured or closed.
     /// </summary>
-    public sealed record LineSample(int Id, int Number, int Stops, double LengthMeters, double BusLaneMeters, double LiveSpeedPercent, bool HasCard);
+    public sealed record LineSample(int Id, int Number, int Stops, double LengthMeters, double BusLaneMeters, double LiveSpeedPercent, bool HasCard)
+    {
+        /// <summary>2.1.0: the riders of the line now. -1 when unknown (no numbers, or the game is warming up).</summary>
+        public int Riders { get; init; } = -1;
+
+        /// <summary>2.1.0: the line has free tickets.</summary>
+        public bool Free { get; init; }
+
+        /// <summary>2.1.0: the line's balance a month (tickets minus cost). NaN when unknown.</summary>
+        public double Balance { get; init; } = double.NaN;
+
+        /// <summary>2.1.0: what the riders now would pay with tickets on, a month.</summary>
+        public double TicketsIfPaid { get; init; }
+    }
 
     /// <summary>
     /// One tax class of the scan: its name, its rate (%), the monthly balance (the cash flow, not the cash; NaN while the game has not
@@ -67,6 +80,8 @@ namespace CityAdvisor.src.Core.Results
         private readonly Dictionary<string, double> taxRate = new();
         private readonly Dictionary<string, double> taxBalance = new();   // The balance of the last scan: the "before" of a new rate
         private readonly Dictionary<string, int> openSince = new();       // The month a new service building was first seen open with workers
+        private readonly Dictionary<int, LineSample> ticketLast = new();  // 2.1.0: the last scan of each line, for the free-ticket follow-ups
+        private readonly Dictionary<int, string> ticketKey = new();       // 2.1.0: the free-ticket follow-up key of a line
         private IReadOnlyList<ServiceSite> sites = Array.Empty<ServiceSite>();
 
         public FollowUpTracker Follow { get; } = new();
@@ -87,6 +102,8 @@ namespace CityAdvisor.src.Core.Results
             taxRate.Clear();
             taxBalance.Clear();
             openSince.Clear();
+            ticketLast.Clear();
+            ticketKey.Clear();
             sites = Array.Empty<ServiceSite>();
         }
 
@@ -106,6 +123,7 @@ namespace CityAdvisor.src.Core.Results
             if (lines != null)
             {
                 TickLines(month, passes, lines);
+                TickTickets(month, lines);
             }
             TickTaxes(month, taxes ?? Array.Empty<TaxSample>());
             if (serviceSites != null)
@@ -163,6 +181,103 @@ namespace CityAdvisor.src.Core.Results
                     lineKey.Remove(id);
                     after.Remove(id);
                     passesAtBirth.Remove(id);
+                }
+            }
+        }
+
+        /// <summary>
+        /// 2.1.0: free tickets. A line that turns free starts a follow-up with its riders and balance of the scan before; a line that
+        /// turns paid closes it. Readings: the riders of the line (-1 means no reading). A line that is gone or changed closes.
+        /// A line whose route was not read in this scan (length 0) waits: nothing opens, closes or is measured.
+        /// </summary>
+        public void TickTickets(int month, IReadOnlyList<LineSample> lines)
+        {
+            BindTickets(lines);
+
+            // A line that is gone, or whose stops or length changed, closes its follow-up without a card.
+            foreach (int id in ticketLast.Keys.ToList())
+            {
+                LineSample now = lines.FirstOrDefault(l => l.Id == id);
+                if (now == null)
+                {
+                    CloseTicket(id);
+                    ticketLast.Remove(id);
+                }
+            }
+
+            foreach (LineSample line in lines)
+            {
+                if (!RouteRead(line))
+                {
+                    continue;   // Its last sample stays: a change to free is seen in the next scan
+                }
+
+                int id = line.Id;
+                string key = FollowUpKeys.Line(id, line.Stops, line.LengthMeters);
+                if (ticketKey.TryGetValue(id, out string oldKey) && !FollowUpKeys.LineMatches(oldKey, id, line.Stops, line.LengthMeters))
+                {
+                    CloseTicket(id);
+                }
+
+                ticketLast.TryGetValue(id, out LineSample previous);
+                if (line.Free)
+                {
+                    // From paid to free: the "before" is the scan before, so there must be one with riders.
+                    if (!ticketKey.ContainsKey(id) && previous != null && !previous.Free && previous.Riders >= 0
+                        && Follow.Open(FollowUpKind.FreeTickets, key, month, previous.Riders, previous.Balance))
+                    {
+                        ticketKey[id] = key;
+                    }
+
+                    if (ticketKey.TryGetValue(id, out string current) && line.Riders >= 0)
+                    {
+                        switch (Follow.DueReading(FollowUpKind.FreeTickets, current, month))
+                        {
+                            case ReadingStep.First:
+                                Follow.Measure(FollowUpKind.FreeTickets, current, line.Riders, final: false, month: month);
+                                break;
+                            case ReadingStep.Final:
+                                Follow.Measure(FollowUpKind.FreeTickets, current, line.Riders, final: true, month: month);
+                                break;
+                        }
+                    }
+                }
+                else
+                {
+                    CloseTicket(id);   // From free to paid: the follow-up ends without a card
+                }
+                ticketLast[id] = line;
+            }
+        }
+
+        /// <summary>False when the route of the line was not read in this scan: its length is 0, so its key cannot be compared.</summary>
+        private static bool RouteRead(LineSample line) => line.LengthMeters > 0.0;
+
+        private void CloseTicket(int id)
+        {
+            if (ticketKey.TryGetValue(id, out string key))
+            {
+                Follow.Close(FollowUpKind.FreeTickets, key);
+                ticketKey.Remove(id);
+            }
+        }
+
+        /// <summary>
+        /// 2.1.0: a free-ticket follow-up from a saved city has only its key: it gets its line back here (as BindLoaded does). A key with
+        /// no line in the city closes, but only when every route was read.
+        /// </summary>
+        private void BindTickets(IReadOnlyList<LineSample> lines)
+        {
+            foreach (FollowUp f in Follow.Items.Where(f => f.Kind == FollowUpKind.FreeTickets && !ticketKey.ContainsValue(f.Key)).ToList())
+            {
+                LineSample line = lines.FirstOrDefault(l => RouteRead(l) && FollowUpKeys.LineMatches(f.Key, l.Id, l.Stops, l.LengthMeters));
+                if (line != null)
+                {
+                    ticketKey[line.Id] = f.Key;
+                }
+                else if (lines.All(RouteRead))
+                {
+                    Follow.Close(FollowUpKind.FreeTickets, f.Key);
                 }
             }
         }
@@ -361,9 +476,13 @@ namespace CityAdvisor.src.Core.Results
                 int until = Math.Max(f.StartMonth + MixedMonths - 1, f.ReadMonth);
                 bool mixed = Follow.Items.Any(o => !(o.Kind == f.Kind && o.Key == f.Key) && o.StartMonth > f.StartMonth - MixedMonths && o.StartMonth <= until);
                 ServiceSite site = f.Kind == FollowUpKind.Service ? SiteOf(f) : null;
-                int number = f.Kind == FollowUpKind.BusLane ? LineNumberOf(f) : 0;
+                int number = f.Kind == FollowUpKind.BusLane || f.Kind == FollowUpKind.FreeTickets ? LineNumberOf(f) : 0;
                 var inputs = new ResultInputs(context.NameOf(f), number, site?.Workers ?? 0, site?.Jobs ?? 0, context.Income,
-                    f.Kind == FollowUpKind.Tax ? context.StarGoalOf(f) ?? f.StarGoal : null, CurrentRate(f), mixed);
+                    f.Kind == FollowUpKind.Tax ? context.StarGoalOf(f) ?? f.StarGoal : null, CurrentRate(f), mixed)
+                {
+                    LineBalance = f.Kind == FollowUpKind.FreeTickets && LineOf(f) is LineSample now ? now.Balance : 0.0,
+                    TicketsIfPaid = f.Kind == FollowUpKind.FreeTickets && LineOf(f) is LineSample paid ? paid.TicketsIfPaid : 0.0,
+                };
                 ResultCard card = ResultAdvisor.Evaluate(f, inputs);
                 if (card != null)
                 {
@@ -376,6 +495,11 @@ namespace CityAdvisor.src.Core.Results
         /// <summary>The line number of a bus-lane follow-up, or 0 when the line is not in the last scan.</summary>
         public int LineNumberOf(FollowUp f)
         {
+            if (f.Kind == FollowUpKind.FreeTickets)
+            {
+                return LineOf(f)?.Number ?? 0;
+            }
+
             foreach (KeyValuePair<int, string> pair in lineKey)
             {
                 if (pair.Value == f.Key && lineNumber.TryGetValue(pair.Key, out int number))
@@ -384,6 +508,19 @@ namespace CityAdvisor.src.Core.Results
                 }
             }
             return 0;
+        }
+
+        /// <summary>2.1.0: the last scan of the line that a free-ticket follow-up is on, or null.</summary>
+        private LineSample LineOf(FollowUp f)
+        {
+            foreach (KeyValuePair<int, string> pair in ticketKey)
+            {
+                if (pair.Value == f.Key && ticketLast.TryGetValue(pair.Key, out LineSample line))
+                {
+                    return line;
+                }
+            }
+            return null;
         }
 
         private double CurrentRate(FollowUp f)

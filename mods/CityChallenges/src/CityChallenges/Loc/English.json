@@ -398,11 +398,11 @@
     },
     {
       "key": "cc_guide.1",
-      "text": "Welcome to City Challenges. Click the medal button in the mods bar. There are six chapters and twenty-four challenges, with bronze, silver and gold medals."
+      "text": "Welcome to City Challenges. Click the medal button in the mods bar. Twenty-four challenges give bronze, silver and gold medals."
     },
     {
       "key": "cc_guide.2",
-      "text": "Race challenges ask you to reach a goal, and the sooner, the better. Level challenges ask you to reach a harder level."
+      "text": "Medals raise your mayor level. There are eight levels, each with a title. From level 2, your city has fireworks every year."
     },
     {
       "key": "cc_guide.3",
@@ -415,6 +415,102 @@
     {
       "key": "cc_guide.close",
       "text": "Close"
+    },
+    {
+      "key": "cc_level.newcomer.title",
+      "text": "Newcomer"
+    },
+    {
+      "key": "cc_level.councillor.title",
+      "text": "Councillor"
+    },
+    {
+      "key": "cc_level.mayor.title",
+      "text": "Mayor"
+    },
+    {
+      "key": "cc_level.builder.title",
+      "text": "City Builder"
+    },
+    {
+      "key": "cc_level.grandmayor.title",
+      "text": "Grand Mayor"
+    },
+    {
+      "key": "cc_level.senator.title",
+      "text": "Senator"
+    },
+    {
+      "key": "cc_level.visionary.title",
+      "text": "Visionary"
+    },
+    {
+      "key": "cc_level.legend.title",
+      "text": "Legend"
+    },
+    {
+      "key": "cc_level.none",
+      "text": "No mayor level yet"
+    },
+    {
+      "key": "cc_level.line",
+      "text": "Level {0} of {1}: {2}"
+    },
+    {
+      "key": "cc_level.lineWithHelp",
+      "text": "Level {0} of {1}: {2} (with help)"
+    },
+    {
+      "key": "cc_level.points",
+      "text": "{0} of {1} points"
+    },
+    {
+      "key": "cc_level.pointsTop",
+      "text": "{0} points"
+    },
+    {
+      "key": "cc_level.start",
+      "text": "Win a medal to start. Bronze gives 1 point, silver 2, gold 3."
+    },
+    {
+      "key": "cc_level.nextTitle",
+      "text": "Next: {0}. New title."
+    },
+    {
+      "key": "cc_level.nextFirstFireworks",
+      "text": "Next: {0}. New title and yearly fireworks."
+    },
+    {
+      "key": "cc_level.nextFireworks",
+      "text": "Next: {0}. New title and bigger yearly fireworks."
+    },
+    {
+      "key": "cc_level.top",
+      "text": "You reached the top level. New levels come in later updates."
+    },
+    {
+      "key": "cc_notice.levelUp",
+      "text": "New mayor level {0}: {1}"
+    },
+    {
+      "key": "cc_notice.historyLevel",
+      "text": "{0} medals from your city's history. Mayor level {1}: {2}"
+    },
+    {
+      "key": "cc_notice.yearly",
+      "text": "Year {0}: your city celebrates with fireworks"
+    },
+    {
+      "key": "cc_option.yearly",
+      "text": "Yearly fireworks"
+    },
+    {
+      "key": "cc_whatsnew.title",
+      "text": "What's new in City Challenges"
+    },
+    {
+      "key": "cc_whatsnew.1",
+      "text": "Your medals now give you a mayor level, from 1 to 8, each with a title. The medal window shows your level and the next one. From level 2, your city has fireworks every year."
     }
   ]
 }

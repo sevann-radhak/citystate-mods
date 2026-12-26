@@ -76,6 +76,10 @@ namespace CityAdvisor.src.Core.Advising
             {
                 result[i] = WithSwitchOn(result[i], city);
             }
+            for (int i = 0; i < result.Count; i++)
+            {
+                result[i] = WithPrivateSchool(result[i], city);   // 2.1.0: a last line only; the order and the first steps do not change
+            }
             result.AddRange(BudgetLowerAdvice(city, result));
             for (int i = 0; i < result.Count; i++)
             {
@@ -194,6 +198,43 @@ namespace CityAdvisor.src.Core.Advising
                 oneByOne.AddRange(card.FixFirst);
             }
             return WithNegative(card with { FixFirst = oneByOne, FirstMonthly = top.Monthly }, city, top.Monthly);
+        }
+
+        /// <summary>
+        /// 2.1.0: a full public primary or high school: the private schools that homes choose near it, as a last step ("also possible").
+        /// It needs the middle and high income homes of the city (2000 for primary, 3000 for high school, as the game does) and at least
+        /// 30 pupils within reach. It never changes the first steps or the order.
+        /// </summary>
+        public static Advice WithPrivateSchool(Advice card, CitySnapshot city)
+        {
+            if (card?.Group == null || city?.Report?.LotNeeds == null || city.Report.Buildings == null
+                || card.Group.Problem is not (ProblemId.Full or ProblemId.NearlyFull or ProblemId.OverCapacity))
+            {
+                return card;
+            }
+
+            int occupants = (city.Report.Overview?.Demand?.Of(TaxClass.MiddleIncome)?.Occupants ?? 0)
+                + (city.Report.Overview?.Demand?.Of(TaxClass.HighIncome)?.Occupants ?? 0);
+            int best = 0;
+            foreach (CoverageService service in new[] { CoverageService.Elementary, CoverageService.HighSchool })
+            {
+                int needed = service == CoverageService.Elementary ? 2000 : 3000;
+                if (occupants < needed)
+                {
+                    continue;
+                }
+
+                HashSet<int> fullLots = card.Group.Buildings.Where(b => b.Snapshot.Service == service).Select(b => b.Snapshot.LotIndex).ToHashSet();
+                best = Math.Max(best, PrivateRelief.PupilsWithinReach(city.Report.LotNeeds, service, fullLots));
+            }
+            if (best < 30)
+            {
+                return card;
+            }
+
+            List<TextRef> after = card.FixAfter?.ToList() ?? new List<TextRef>();
+            after.Add(new TextRef(TextKeys.PrivateRelief, best));
+            return card with { FixAfter = after };
         }
 
         /// <summary>1.3.0: the monthly balance is already negative: the other buildings wait until it is positive again.</summary>

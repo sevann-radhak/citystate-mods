@@ -1,0 +1,14 @@
+{
+  "format": "city-levels",
+  "version": 1,
+  "levels": [
+    { "id": "newcomer",   "points": 1,  "yearlyStars": 0 },
+    { "id": "councillor", "points": 3,  "yearlyStars": 1 },
+    { "id": "mayor",      "points": 6,  "yearlyStars": 1 },
+    { "id": "builder",    "points": 10, "yearlyStars": 1 },
+    { "id": "grandmayor", "points": 14, "yearlyStars": 2 },
+    { "id": "senator",    "points": 19, "yearlyStars": 2 },
+    { "id": "visionary",  "points": 24, "yearlyStars": 2 },
+    { "id": "legend",     "points": 30, "yearlyStars": 3 }
+  ]
+}

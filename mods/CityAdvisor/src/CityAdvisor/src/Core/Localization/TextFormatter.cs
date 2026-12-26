@@ -67,6 +67,7 @@ namespace CityAdvisor.src.Core.Localization
             return value switch
             {
                 int number => number.ToString("N0", Culture),
+                long number => number.ToString("N0", Culture),
                 null => string.Empty,
                 _ => value,
             };

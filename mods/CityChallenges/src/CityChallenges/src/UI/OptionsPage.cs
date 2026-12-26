@@ -21,6 +21,11 @@ namespace CityChallenges.UI
                 settings.showNotices = on;
                 OptionsFile.Save();
             });
+            ui.AddToggle(ModTexts.Get(TextKeys.OptionYearly), settings.yearlyFireworks, on =>
+            {
+                settings.yearlyFireworks = on;
+                OptionsFile.Save();
+            });
             ui.AddToggle(ModTexts.Get(TextKeys.OptionPrize), settings.prize, on =>
             {
                 settings.prize = on;

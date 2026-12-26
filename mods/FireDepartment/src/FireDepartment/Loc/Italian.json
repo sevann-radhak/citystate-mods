@@ -150,7 +150,7 @@
     },
     {
       "key": "fd_legend_lost",
-      "text": "Perso: i pompieri non arrivano in tempo"
+      "text": "A rischio: i pompieri non arrivano in tempo"
     },
     {
       "key": "fd_opt_fires",
@@ -221,24 +221,128 @@
       "text": "Novità di Fire Department"
     },
     {
-      "key": "fd_new_140",
-      "text": "Novità: la tua caserma in mattoni rossi! Le autopompe libere aspettano nei garage aperti ed escono quando scoppia un incendio. Costruisci una nuova caserma per vederla."
+      "key": "fd_card_hint",
+      "text": "Clicca su un edificio per vedere perché ha quel colore."
     },
     {
-      "key": "fd_new_140_130",
-      "text": "Novità: una caserma in mattoni rossi con le autopompe nei garage. Costruiscine una nuova per vederla. Inoltre: esercitazioni sulla mappa Sicurezza antincendio e incendi luminosi tutta la notte."
+      "key": "fd_card_safe",
+      "text": "Sicuro"
     },
     {
-      "key": "fd_new_140_120",
-      "text": "Novità: una caserma in mattoni rossi con le autopompe nei garage. Costruiscine una nuova per vederla. Inoltre: esercitazioni antincendio e acqua dalle tue autopompe."
+      "key": "fd_card_uncertain",
+      "text": "Incerto"
     },
     {
-      "key": "fd_new_140_older",
-      "text": "Novità: una caserma in mattoni rossi con le autopompe nei garage. Costruiscine una nuova per vederla. Inoltre: esercitazioni, auto che danno strada e acqua dalle tue autopompe."
+      "key": "fd_card_lost",
+      "text": "A rischio"
     },
     {
-      "key": "fd_new_140_first",
-      "text": "Novità: le autopompe! Aspettano nei garage della tua nuova caserma in mattoni rossi, attraversano il traffico e spruzzano acqua. Prova un'esercitazione sulla mappa Sicurezza antincendio."
+      "key": "fd_card_lost_public",
+      "text": "Squadra in ritardo: danni gravi"
+    },
+    {
+      "key": "fd_card_times",
+      "text": "Squadra: {0} s per arrivare, {1} s per spegnere. Tempo che hai: {2} s."
+    },
+    {
+      "key": "fd_why_no_station",
+      "text": "Non c'è una caserma dei vigili del fuoco."
+    },
+    {
+      "key": "fd_fix_no_station",
+      "text": "Costruiscine una nel menu Servizi pubblici."
+    },
+    {
+      "key": "fd_why_closed",
+      "text": "La caserma dei vigili del fuoco è chiusa."
+    },
+    {
+      "key": "fd_fix_closed",
+      "text": "Controlla personale, budget e interruttore."
+    },
+    {
+      "key": "fd_why_no_road",
+      "text": "Nessuna strada collega questo edificio a una caserma."
+    },
+    {
+      "key": "fd_fix_no_road",
+      "text": "Collega entrambi alla rete stradale."
+    },
+    {
+      "key": "fd_why_safe",
+      "text": "La squadra arriva con {0} s di margine."
+    },
+    {
+      "key": "fd_why_slow",
+      "text": "La caserma lavora lentamente: pochi addetti, budget basso o troppo lavoro."
+    },
+    {
+      "key": "fd_fix_slow",
+      "text": "Aumenta personale o budget, oppure aggiungi una caserma."
+    },
+    {
+      "key": "fd_why_far",
+      "text": "La caserma è troppo lontana, o il traffico è intenso."
+    },
+    {
+      "key": "fd_fix_far",
+      "text": "Costruisci una caserma più vicina."
+    },
+    {
+      "key": "fd_why_close_call",
+      "text": "C'è poco margine: distanza, caserma e altezza si sommano."
+    },
+    {
+      "key": "fd_fix_close_call",
+      "text": "Una caserma più vicina fa guadagnare tempo."
+    },
+    {
+      "key": "fd_why_tall",
+      "text": "Edificio alto: la squadra ha bisogno di più tempo."
+    },
+    {
+      "key": "fd_risk_factory",
+      "text": "Rischio d'incendio più alto: fabbrica."
+    },
+    {
+      "key": "fd_risk_trash",
+      "text": "Rischio d'incendio più alto: rifiuti davanti all'edificio."
+    },
+    {
+      "key": "fd_risk_education",
+      "text": "Rischio d'incendio più alto: istruzione bassa."
+    },
+    {
+      "key": "fd_drill_here",
+      "text": "Esercitazione antincendio qui"
+    },
+    {
+      "key": "fd_drill_here_no_crew",
+      "text": "Nessuna esercitazione qui: nessuna squadra può raggiungere questo edificio."
+    },
+    {
+      "key": "fd_opt_public",
+      "text": "Gli edifici pubblici possono bruciare"
+    },
+    {
+      "key": "fd_kind_public",
+      "text": "Edificio pubblico"
+    },
+    {
+      "key": "fd_new_150",
+      "text": "Novità: clicca su un edificio nella mappa Sicurezza antincendio per vedere perché ha quel colore, e avvia lì un'esercitazione. Scuole, ospedali e stazioni di polizia ora possono prendere fuoco. Non vengono mai distrutti."
+    },
+    {
+      "key": "fd_new_150_130",
+      "text": "Novità: clicca su un edificio nella mappa Sicurezza antincendio per vedere perché ha quel colore. Gli edifici pubblici possono prendere fuoco, ma non crollano mai. Anche novità: una caserma in mattoni con autopompe nei garage."
+    },
+    {
+      "key": "fd_new_150_older",
+      "text": "Novità: clicca su un edificio per vedere perché ha quel colore. Gli edifici pubblici possono prendere fuoco, ma non crollano mai. Anche: una caserma in mattoni con garage, esercitazioni e acqua dalle tue autopompe."
+    },
+    {
+      "key": "fd_new_150_first",
+      "text": "Novità: autopompe dalla tua caserma in mattoni! Clicca su un edificio nella mappa Sicurezza antincendio per vedere perché ha quel colore. Anche gli edifici pubblici possono bruciare, ma non crollano mai."
     },
     {
       "key": "fd_guide_2",
@@ -250,7 +354,7 @@
     },
     {
       "key": "fd_guide_4",
-      "text": "La fiamma nel menu delle mappe (in basso a sinistra) apre la mappa della sicurezza antincendio: verde sicuro, rosso perso. Avvia lì un'esercitazione. Gli incendi si regolano nelle opzioni della mod."
+      "text": "La fiamma nel menu delle mappe apre la mappa Sicurezza antincendio. Verde: sicuro. Giallo: incerto. Rosso: a rischio. Clicca su un edificio per capire perché, e avvia lì un'esercitazione. Gli incendi si regolano nelle opzioni."
     },
     {
       "key": "fd_guide_next",
@@ -345,6 +449,30 @@
       "text": "Le caserme vengono da un'altra fonte: questa mod non le protegge nel tuo salvataggio."
     },
     {
+      "key": "fd_guard_title",
+      "text": "Caserme dei pompieri del gioco"
+    },
+    {
+      "key": "fd_guard_text",
+      "text": "Ora il gioco ha le sue caserme dei pompieri. Per evitare incendi doppi, Fire Department ha messo in pausa i suoi incendi casuali. Mappa, motivi ed esercitazioni antincendio funzionano ancora."
+    },
+    {
+      "key": "fd_guard_keep",
+      "text": "Lascia in pausa"
+    },
+    {
+      "key": "fd_guard_use",
+      "text": "Usa anche quelli della mod"
+    },
+    {
+      "key": "fd_guard_option",
+      "text": "Usa gli incendi della mod con le caserme del gioco"
+    },
+    {
+      "key": "fd_guard_panel",
+      "text": "Il gioco ha le sue caserme dei pompieri: gli incendi casuali di questa mod sono in pausa. Puoi cambiarlo nelle opzioni."
+    },
+    {
       "key": "fd_lost_title",
       "text": "Caserme dei vigili del fuoco non ripristinate"
     },
@@ -371,6 +499,26 @@
     {
       "key": "fd_vote_no",
       "text": "No, grazie"
+    },
+    {
+      "key": "fd_nocard_empty",
+      "text": "Qui non c'è ancora nessun edificio."
+    },
+    {
+      "key": "fd_nocard_unfinished",
+      "text": "Questo edificio non è finito: non può bruciare."
+    },
+    {
+      "key": "fd_nocard_abandoned",
+      "text": "Questo edificio è abbandonato: non può bruciare."
+    },
+    {
+      "key": "fd_nocard_service",
+      "text": "Questo tipo di servizio o parco non prende mai fuoco."
+    },
+    {
+      "key": "fd_nocard_public_off",
+      "text": "Gli edifici pubblici non possono bruciare: l'opzione è disattivata."
     }
   ]
 }

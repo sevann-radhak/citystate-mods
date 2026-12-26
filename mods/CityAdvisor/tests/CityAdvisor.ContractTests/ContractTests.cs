@@ -132,8 +132,11 @@ namespace CityAdvisor.ContractTests
                     "GetServiceCapacity", "GetServiceExpectedCapacity", "GetServiceUtilization", "ConstructionPrice");
                 NeedMembers("LotData", "center", "state", "residents", "service", "jobs", "workers", "floorsReal", "serviceSubTo", "households",
                     "budget", "booleans", "serviceFleet", "estate", "xSize", "zSize", "failedPathfinds", "education", "accessSplinePercent",
-                    "accessAllRoadsIndex", "GetServiceCost");
+                    "accessAllRoadsIndex", "GetServiceCost", "privateSchoolMode");
                 NeedMembers("LotManager", "lots", "_", "propAreaData", "GetServiceUsage");
+                NeedMembers("LotManager", "ChoosesPrivateSchool");
+                NeedMembers("LotUtils", "PrivateSchoolTax", "GetLandTax");
+                NeedMembers("Economy", "PrivateSchoolGrows");
                 NeedMembers("LotBuilding", "CountInhabitedBlocks");
             });
         }
@@ -279,7 +282,7 @@ namespace CityAdvisor.ContractTests
             WithGame(_ =>
             {
                 NeedMembers("TransitLineData", "allPathIndex", "users", "assignedVehicles", "optimalVehicles", "stopCount", "pathLengthMeters",
-                    "averageSpeed", "totalCost");
+                    "averageSpeed", "totalCost", "freeTickets", "Tickets");
                 NeedMembers("TrafficManager", "transitBusLines", "transitBusLineData", "allPaths", "agentTypes", "busStopWalkingReach");
                 Assert.Equal(typeof(float), GameAssembly.FieldOf(Need("TransitLineData"), "totalCost").FieldType);
                 Assert.Equal(typeof(int), GameAssembly.FieldOf(Need("TransitLineData"), "users").FieldType);

@@ -66,6 +66,7 @@ namespace CityAdvisor.src.Game.Transit
 
             List<int> ids = new(tm.transitBusLines);
             List<TransitLineStats> raw = new();
+            float ticketPrice = RoadReader.WageIndex;
             if (tm.transitBusLineData != null)
             {
                 foreach (TransitLineData d in tm.transitBusLineData)
@@ -80,6 +81,9 @@ namespace CityAdvisor.src.Game.Transit
                         LengthMeters = d.pathLengthMeters,
                         Speed = d.averageSpeed,
                         TotalCost = d.totalCost,
+                        FreeTickets = d.freeTickets,
+                        Tickets = d.Tickets,
+                        TicketPrice = ticketPrice,
                     });
                 }
             }

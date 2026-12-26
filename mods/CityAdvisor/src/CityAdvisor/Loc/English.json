@@ -174,7 +174,7 @@
     },
     {
       "key": "cityadvisor.notice.scanFailed",
-      "text": "City Advisor: the city could not be read. The mod keeps trying. See the mod console (F7)."
+      "text": "City Advisor: the city could not be read. The mod keeps trying. See the game console (F7)."
     },
     {
       "key": "cityadvisor.building.name",
@@ -749,6 +749,82 @@
       "text": "{0} · Workers: {1} · Cost: {2} a month"
     },
     {
+      "key": "cityadvisor.private.title",
+      "text": "Private schools ({0})"
+    },
+    {
+      "key": "cityadvisor.private.note",
+      "text": "They teach {0} pupils, {1}% of all in primary and secondary school. The city gets {2} and pays {3} a month."
+    },
+    {
+      "key": "cityadvisor.private.row",
+      "text": "{0} · {1}/{2} pupils · {3} · quality {4} · {5} a month"
+    },
+    {
+      "key": "cityadvisor.private.waiting",
+      "text": "{0} · not built yet: {1} more pupils needed nearby"
+    },
+    {
+      "key": "cityadvisor.private.waitingOther",
+      "text": "{0} · not built yet"
+    },
+    {
+      "key": "cityadvisor.private.mode0",
+      "text": "taxed"
+    },
+    {
+      "key": "cityadvisor.private.mode1",
+      "text": "tax-exempt"
+    },
+    {
+      "key": "cityadvisor.private.mode2",
+      "text": "vouchers"
+    },
+    {
+      "key": "cityadvisor.private.relief",
+      "text": "Also possible: zone a private school. Up to {0} of these pupils come from homes that choose one within 1 km. You pay only the land. The public school then has fewer pupils from richer homes, so its quality can go down."
+    },
+    {
+      "key": "cityadvisor.chart.title",
+      "text": "Last 12 months"
+    },
+    {
+      "key": "cityadvisor.chart.residents",
+      "text": "Residents"
+    },
+    {
+      "key": "cityadvisor.chart.flow",
+      "text": "Monthly balance"
+    },
+    {
+      "key": "cityadvisor.chart.taxes",
+      "text": "Taxes"
+    },
+    {
+      "key": "cityadvisor.chart.costs",
+      "text": "Costs"
+    },
+    {
+      "key": "cityadvisor.chart.qol",
+      "text": "Quality of life"
+    },
+    {
+      "key": "cityadvisor.chart.ago",
+      "text": "12 months ago"
+    },
+    {
+      "key": "cityadvisor.chart.now",
+      "text": "now"
+    },
+    {
+      "key": "cityadvisor.chart.wait",
+      "text": "One point each month. The line starts next month."
+    },
+    {
+      "key": "cityadvisor.help.charts",
+      "text": "City Advisor saves residents and money once a month, while it is on. After more than 2 months without it, these charts start again. Quality of life comes from the game's own history."
+    },
+    {
       "key": "cityadvisor.rings.strength",
       "text": "Ring strength: {0}%"
     },
@@ -1087,6 +1163,22 @@
     {
       "key": "cityadvisor.legend.noStats",
       "text": "No numbers from the game"
+    },
+    {
+      "key": "cityadvisor.legend.money",
+      "text": "Tickets {0} · cost {1} · balance {2} a month"
+    },
+    {
+      "key": "cityadvisor.legend.moneyNeed",
+      "text": "{0} more riders to cover the cost"
+    },
+    {
+      "key": "cityadvisor.legend.moneyFree",
+      "text": "Free tickets · cost {0} a month · with tickets, today's riders would pay {1}"
+    },
+    {
+      "key": "cityadvisor.legend.moneyTotal",
+      "text": "All lines: tickets {0} · cost {1} · balance {2} a month"
     },
     {
       "key": "cityadvisor.config.mapLayers",
@@ -1893,6 +1985,14 @@
       "text": "Line speed"
     },
     {
+      "key": "cityadvisor.card.lineBalance",
+      "text": "Line balance"
+    },
+    {
+      "key": "cityadvisor.card.lineFree",
+      "text": "Free · {0} a month"
+    },
+    {
       "key": "cityadvisor.card.percent",
       "text": "{0}%"
     },
@@ -2014,7 +2114,7 @@
     },
     {
       "key": "cityadvisor.welcome.s4.body",
-      "text": "Your next star with a plan, your money and the city alerts."
+      "text": "Your next star, your money with 12-month charts, and city alerts."
     },
     {
       "key": "cityadvisor.welcome.s5.title",
@@ -2490,7 +2590,7 @@
     },
     {
       "key": "cityadvisor.help.legend",
-      "text": "<b>Bus lines</b>\nRiders: people who go to work by bus on the line. Buses: in use / what the game wants for the line. With fewer buses, people wait longer and fewer take the bus. Buses come from the depots.\nMove the mouse over a stop on the map: you see its lines and how many people live and work within walking reach (the game's limit).\nThe game does not count the people who wait at each stop."
+      "text": "<b>Bus lines</b>\nRiders: people who go to work by bus on the line. Buses: in use / what the game wants for the line. With fewer buses, people wait longer and fewer take the bus. Buses come from the depots.\nMove the mouse over a stop on the map: you see its lines and how many people live and work within walking reach (the game's limit).\nThe game does not count the people who wait at each stop.\nEach rider pays one ticket a month. With free tickets the city pays the whole line, and the bus feels 2 minutes faster to people who choose how to travel. They choose when they move in or change jobs, so the effect takes months."
     },
     {
       "key": "cityadvisor.help.city.verdict",
@@ -5097,6 +5197,30 @@
       "text": "Next: look at the street that slows the line most now."
     },
     {
+      "key": "cityadvisor.result.free",
+      "text": "Since line {0} is free, its riders went from {1} to {2}.\nThe line's balance went from {3} to {4} a month."
+    },
+    {
+      "key": "cityadvisor.result.title.freeMore",
+      "text": "More riders: {0}"
+    },
+    {
+      "key": "cityadvisor.result.title.freeMoreCost",
+      "text": "More riders, lower balance: {0}"
+    },
+    {
+      "key": "cityadvisor.result.title.freeSame",
+      "text": "About the same riders: {0}"
+    },
+    {
+      "key": "cityadvisor.result.title.freeFewer",
+      "text": "Fewer riders: {0}"
+    },
+    {
+      "key": "cityadvisor.result.next.free",
+      "text": "With tickets on, today's riders would pay about {0} a month."
+    },
+    {
       "key": "cityadvisor.result.next.jobs",
       "text": "Next: fill its jobs. It has {0} of {1} workers."
     },
@@ -5655,6 +5779,30 @@
     {
       "key": "cityadvisor.whatsnew.v200.first.body",
       "text": "The main problem is on top. Click it for details."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v210.bus.title",
+      "text": "Bus money"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v210.bus.body",
+      "text": "Each line shows its tickets, cost and balance."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v210.charts.title",
+      "text": "12-month charts"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v210.charts.body",
+      "text": "City tab: residents, money and quality of life."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v210.private.title",
+      "text": "Private schools"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v210.private.body",
+      "text": "See their pupils and free places."
     }
   ]
 }

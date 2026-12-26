@@ -6,7 +6,7 @@
     <LangVersion>9.0</LangVersion>
     <AssemblyName>FireDepartment</AssemblyName>
     <!-- Keep in step with "version" in mod.json and the READMEs. -->
-    <Version>1.4.0</Version>
+    <Version>1.5.0</Version>
     <RootNamespace>FireDepartment</RootNamespace>
     <Nullable>disable</Nullable>
     <GameDir Condition="'$(GameDir)' == ''">C:\Program Files (x86)\Steam\steamapps\common\Citystate Metropolis</GameDir>

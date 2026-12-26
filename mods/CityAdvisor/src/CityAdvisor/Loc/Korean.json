@@ -178,7 +178,7 @@
     },
     {
       "key": "cityadvisor.notice.scanFailed",
-      "text": "City Advisor: 도시를 읽을 수 없습니다. 모드가 계속 다시 시도합니다. 모드 콘솔(F7)을 확인하세요."
+      "text": "City Advisor: 도시를 읽을 수 없습니다. 모드가 계속 다시 시도합니다. 게임 콘솔(F7)을 확인하세요."
     },
     {
       "key": "cityadvisor.building.name",
@@ -753,6 +753,82 @@
       "text": "{0} · 근로자: {1} · 비용: 월 {2}"
     },
     {
+      "key": "cityadvisor.private.title",
+      "text": "사립학교 ({0})"
+    },
+    {
+      "key": "cityadvisor.private.note",
+      "text": "초등·중등 학생의 {1}%인 {0}명을 가르칩니다. 도시는 월 {2}을 받고 {3}을 지급합니다."
+    },
+    {
+      "key": "cityadvisor.private.row",
+      "text": "{0} · 학생 {1}/{2}명 · {3} · 품질 {4} · 월 {5}"
+    },
+    {
+      "key": "cityadvisor.private.waiting",
+      "text": "{0} · 아직 건설되지 않음: 근처에 학생 {1}명 더 필요"
+    },
+    {
+      "key": "cityadvisor.private.waitingOther",
+      "text": "{0} · 아직 건설되지 않음"
+    },
+    {
+      "key": "cityadvisor.private.mode0",
+      "text": "과세"
+    },
+    {
+      "key": "cityadvisor.private.mode1",
+      "text": "면세"
+    },
+    {
+      "key": "cityadvisor.private.mode2",
+      "text": "바우처"
+    },
+    {
+      "key": "cityadvisor.private.relief",
+      "text": "사립학교를 구역으로 지정할 수도 있습니다. 이 학생들 중 최대 {0}명은 1km 안에서 사립을 고르는 주택의 학생입니다. 토지 비용만 냅니다. 공립 학교는 부유한 가정 학생이 줄어 품질이 떨어질 수 있습니다."
+    },
+    {
+      "key": "cityadvisor.chart.title",
+      "text": "지난 12개월"
+    },
+    {
+      "key": "cityadvisor.chart.residents",
+      "text": "주민"
+    },
+    {
+      "key": "cityadvisor.chart.flow",
+      "text": "월간 수지"
+    },
+    {
+      "key": "cityadvisor.chart.taxes",
+      "text": "세금"
+    },
+    {
+      "key": "cityadvisor.chart.costs",
+      "text": "비용"
+    },
+    {
+      "key": "cityadvisor.chart.qol",
+      "text": "삶의 질"
+    },
+    {
+      "key": "cityadvisor.chart.ago",
+      "text": "12개월 전"
+    },
+    {
+      "key": "cityadvisor.chart.now",
+      "text": "지금"
+    },
+    {
+      "key": "cityadvisor.chart.wait",
+      "text": "매달 한 점씩 기록합니다. 선은 다음 달부터 그려집니다."
+    },
+    {
+      "key": "cityadvisor.help.charts",
+      "text": "City Advisor는 켜져 있는 동안 매달 한 번 주민과 돈을 저장합니다. 2개월 넘게 꺼져 있었다면 이 그래프들은 다시 시작합니다. 삶의 질은 게임 자체의 기록에서 나옵니다."
+    },
+    {
       "key": "cityadvisor.rings.strength",
       "text": "링 강도: {0}%"
     },
@@ -1091,6 +1167,22 @@
     {
       "key": "cityadvisor.legend.noStats",
       "text": "게임 수치 없음"
+    },
+    {
+      "key": "cityadvisor.legend.money",
+      "text": "승차권 {0} · 비용 {1} · 수지 {2} / 월"
+    },
+    {
+      "key": "cityadvisor.legend.moneyNeed",
+      "text": "비용을 메우려면 {0}명 더 필요"
+    },
+    {
+      "key": "cityadvisor.legend.moneyFree",
+      "text": "무료 승차 · 월 비용 {0} · 승차권이 있다면 오늘의 승객은 월 {1}을 냄"
+    },
+    {
+      "key": "cityadvisor.legend.moneyTotal",
+      "text": "전체 노선: 승차권 {0} · 비용 {1} · 수지 {2} / 월"
     },
     {
       "key": "cityadvisor.config.mapLayers",
@@ -1897,6 +1989,14 @@
       "text": "노선 속도"
     },
     {
+      "key": "cityadvisor.card.lineBalance",
+      "text": "노선 수지"
+    },
+    {
+      "key": "cityadvisor.card.lineFree",
+      "text": "무료 · 월 {0}"
+    },
+    {
       "key": "cityadvisor.card.percent",
       "text": "{0}%"
     },
@@ -2018,7 +2118,7 @@
     },
     {
       "key": "cityadvisor.welcome.s4.body",
-      "text": "계획이 있는 다음 별, 돈, 도시 알림."
+      "text": "다음 별, 12개월 차트로 보는 돈, 그리고 도시 경보."
     },
     {
       "key": "cityadvisor.welcome.s5.title",
@@ -2494,7 +2594,7 @@
     },
     {
       "key": "cityadvisor.help.legend",
-      "text": "<b>버스 노선</b>\n승객: 이 노선의 버스로 출근하는 사람. 버스: 운행 중 / 게임이 노선에 원하는 수. 버스가 적으면 더 오래 기다리고 타는 사람이 줄어듭니다. 버스는 차고지에서 나옵니다.\n지도에서 정류장 위에 마우스를 올리면 그 노선과 도보 거리(게임의 한도) 안에 살고 일하는 사람 수가 보입니다.\n게임은 각 정류장에서 기다리는 사람은 세지 않습니다."
+      "text": "<b>버스 노선</b>\n승객: 이 노선의 버스로 출근하는 사람. 버스: 운행 중 / 게임이 노선에 원하는 수. 버스가 적으면 더 오래 기다리고 타는 사람이 줄어듭니다. 버스는 차고지에서 나옵니다.\n지도에서 정류장 위에 마우스를 올리면 그 노선과 도보 거리(게임의 한도) 안에 살고 일하는 사람 수가 보입니다.\n게임은 각 정류장에서 기다리는 사람은 세지 않습니다.\n승객은 매달 승차권 한 장을 냅니다. 무료 승차에서는 도시가 노선 전체 비용을 내며, 이동 방법을 스스로 고르는 사람들에게는 버스가 2분 더 빠르게 느껴집니다. 사람들은 이사하거나 직장을 바꿀 때 선택하므로 효과는 몇 달이 걸립니다."
     },
     {
       "key": "cityadvisor.help.city.verdict",
@@ -5101,6 +5201,30 @@
       "text": "다음 단계: 지금 이 노선을 가장 많이 늦추는 도로를 확인하세요."
     },
     {
+      "key": "cityadvisor.result.free",
+      "text": "노선 {0}이(가) 무료가 된 뒤 승객 수는 {1}명에서 {2}명으로 바뀌었습니다.\n노선 수지는 월 {3}에서 {4}(으)로 바뀌었습니다."
+    },
+    {
+      "key": "cityadvisor.result.title.freeMore",
+      "text": "승객 증가: {0}"
+    },
+    {
+      "key": "cityadvisor.result.title.freeMoreCost",
+      "text": "승객 증가, 수지 감소: {0}"
+    },
+    {
+      "key": "cityadvisor.result.title.freeSame",
+      "text": "승객 수 거의 같음: {0}"
+    },
+    {
+      "key": "cityadvisor.result.title.freeFewer",
+      "text": "승객 감소: {0}"
+    },
+    {
+      "key": "cityadvisor.result.next.free",
+      "text": "승차권이 있다면 오늘의 승객은 월 약 {0}을 낼 것입니다."
+    },
+    {
       "key": "cityadvisor.result.next.jobs",
       "text": "다음 단계: 일자리를 채우세요. {1}개 중 {0}명이 근무 중입니다."
     },
@@ -5659,6 +5783,30 @@
     {
       "key": "cityadvisor.whatsnew.v200.first.body",
       "text": "가장 중요한 문제가 맨 위에 있습니다. 클릭하면 자세히 보입니다."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v210.bus.title",
+      "text": "버스 노선의 돈"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v210.bus.body",
+      "text": "각 노선의 승차권, 비용, 수지를 보여 줍니다."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v210.charts.title",
+      "text": "12개월 차트"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v210.charts.body",
+      "text": "도시 탭: 주민, 돈, 삶의 질."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v210.private.title",
+      "text": "사립학교"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v210.private.body",
+      "text": "학생 수와 빈자리를 확인하세요."
     }
   ]
 }

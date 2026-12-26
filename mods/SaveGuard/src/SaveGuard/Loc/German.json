@@ -17,10 +17,6 @@
       "text": "Save Guard. Noch kein Backup"
     },
     {
-      "key": "sg_city_summary",
-      "text": "Backups dieser Stadt: {0} · Alle Städte: {1} von {2}"
-    },
-    {
       "key": "sg_autosave",
       "text": "Automatischer Spielstand"
     },
@@ -201,16 +197,12 @@
       "text": "und {0} weitere"
     },
     {
-      "key": "sg_opt_status",
-      "text": "Backups: {0} · Speicherplatz: {1}"
-    },
-    {
       "key": "sg_opt_enabled",
       "text": "Backups erstellen"
     },
     {
       "key": "sg_opt_limit",
-      "text": "Speicherlimit (GB)"
+      "text": "Speicherlimit für alle Städte (GB)"
     },
     {
       "key": "sg_opt_safe",
@@ -246,7 +238,7 @@
     },
     {
       "key": "sg_tip_keep",
-      "text": "Dieses Backup wird nie gelöscht, um Platz zu schaffen."
+      "text": "Dieses Backup wird nie gelöscht."
     },
     {
       "key": "sg_tip_restore",
@@ -271,6 +263,54 @@
     {
       "key": "sg_close",
       "text": "Schließen"
+    },
+    {
+      "key": "sg_summary",
+      "text": "Backups dieser Stadt: {0} ({1})"
+    },
+    {
+      "key": "sg_disk",
+      "text": "Speicherplatz aller Städte: {0} von {1}"
+    },
+    {
+      "key": "sg_disk_max",
+      "text": "Maximum pro Stadt: {0}"
+    },
+    {
+      "key": "sg_disk_rule",
+      "text": "Am Speicherlimit werden alte Backups zuerst gelöscht. Geschützte bleiben. Backups teilen sich Dateien, daher zeigt der Windows-Explorer mehr an."
+    },
+    {
+      "key": "sg_disk_change",
+      "text": "Limits ändern"
+    },
+    {
+      "key": "sg_opt_used",
+      "text": "Backups: {0} · Speicherplatz: {1} von {2}"
+    },
+    {
+      "key": "sg_opt_max_on",
+      "text": "Anzahl der Backups begrenzen"
+    },
+    {
+      "key": "sg_opt_max",
+      "text": "Höchstzahl Backups pro Stadt"
+    },
+    {
+      "key": "sg_opt_max_note",
+      "text": "Gilt ab dem nächsten Backup jeder Stadt. Geschützte Backups werden nie gelöscht und zählen nicht mit."
+    },
+    {
+      "key": "sg_new_title",
+      "text": "Neu in Save Guard"
+    },
+    {
+      "key": "sg_new_head",
+      "text": "Deine Limits im Blick"
+    },
+    {
+      "key": "sg_new_1",
+      "text": "Das Backup-Fenster zeigt jetzt den echten Speicherplatz und das Limit. Neue Option: eine Höchstzahl pro Stadt. Sie ist aus, bis du sie einschaltest."
     }
   ]
 }

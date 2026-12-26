@@ -4,6 +4,22 @@ using System.Globalization;
 
 namespace FireDepartment.Core
 {
+    /// <summary>A building that was a fire station of this mod: its lot and the month it was built.</summary>
+    public readonly struct BrickStation
+    {
+        public BrickStation(int lot, int builtMonth)
+        {
+            Lot = lot;
+            BuiltMonth = builtMonth;
+        }
+
+        /// <summary>Index of the lot.</summary>
+        public int Lot { get; }
+
+        /// <summary>Month in which the building was built.</summary>
+        public int BuiltMonth { get; }
+    }
+
     /// <summary>All saved data of the fire department in one city: buildings, schedule, history, active fires.</summary>
     public sealed class FireState
     {
@@ -18,7 +34,7 @@ namespace FireDepartment.Core
         private const int NoLot = -1;
         private const int MaxOutcome = 2;     // FireOutcome: Saved, Lost, Damaged
         private const int MaxNoCover = 3;     // NoCover: None .. NoRoad
-        private const int MaxKind = 3;        // BuildingKind: Home .. Factory
+        private const int MaxKind = 4;        // BuildingKind: Home .. Factory, Public
         private const int MaxPhase = 3;       // FirePhase: Burning .. Lost
         private const int MaxLevel = 3;       // FireLevel: Small .. Extreme
         private const int MaxCrews = 2;
@@ -52,8 +68,30 @@ namespace FireDepartment.Core
         /// <summary>Buildings damaged by the last fires, repaired over some months.</summary>
         public Damages Damages { get; } = new Damages();
 
+        /// <summary>Buildings that were fire stations of this mod in the city, with the month they were built. No duplicates.</summary>
+        public List<BrickStation> BrickStations { get; } = new List<BrickStation>();
+
         /// <summary>Game seconds since the mod started in this city. The clock of the units.</summary>
         public double Clock { get; set; }
+
+        /// <summary>
+        /// Adds the records that are not in the list yet. The records that are there stay, in their order: the older record of a
+        /// building comes first.
+        /// </summary>
+        public void MergeBrickStations(IEnumerable<BrickStation> records)
+        {
+            foreach (BrickStation record in records) AddBrickStation(record);
+        }
+
+        private void AddBrickStation(BrickStation record)
+        {
+            if (record.Lot < 0) return;
+            foreach (BrickStation known in BrickStations)
+            {
+                if (known.Lot == record.Lot && known.BuiltMonth == record.BuiltMonth) return;
+            }
+            BrickStations.Add(record);
+        }
 
         /// <summary>Writes the state as JSON text. month and day are the date of the city.</summary>
         public string ToJson(int month, int day)
@@ -86,6 +124,17 @@ namespace FireDepartment.Core
                 damages.Add(new Dictionary<string, object> { { "lot", d.Lot }, { "built", d.BuiltMonth }, { "month", d.Month }, { "share", d.Share } });
             }
             root["damages"] = damages;
+
+            // Written only when there is one: a file without the list is read as before.
+            if (BrickStations.Count > 0)
+            {
+                var bricks = new List<object>();
+                foreach (BrickStation brick in BrickStations)
+                {
+                    bricks.Add(new Dictionary<string, object> { { "lot", brick.Lot }, { "built", brick.BuiltMonth } });
+                }
+                root["brickStations"] = bricks;
+            }
 
             root["schedule"] = new Dictionary<string, object>
             {
@@ -276,6 +325,15 @@ namespace FireDepartment.Core
                 state.Damages.Add(new DamagedLot(lot, IntOr(d, "built", 0), damageMonth, share));
             }
 
+            // A city, not a date: kept for another date too. A broken entry is skipped.
+            foreach (object item in ListOf(dict, "brickStations"))
+            {
+                var b = item as Dictionary<string, object>;
+                int lot = IntOr(b, "lot", NoLot);
+                int built;
+                if (b != null && lot >= 0 && TryInt(b, "built", out built) && built >= 0) state.AddBrickStation(new BrickStation(lot, built));
+            }
+
             if (!sameDate)
             {
                 problem = ProblemDate;
@@ -362,13 +420,14 @@ namespace FireDepartment.Core
             {
                 var e = item as Dictionary<string, object>;
                 if (e == null) continue;
+                var kind = (BuildingKind)Clamp(IntOr(e, "kind", 0), 0, MaxKind);
                 events.Add(new FireEvent(
                     IntOr(e, "month", 0),
-                    (FireOutcome)Clamp(IntOr(e, "outcome", 0), 0, MaxOutcome),
+                    PublicBuildings.Outcome(kind, (FireOutcome)Clamp(IntOr(e, "outcome", 0), 0, MaxOutcome)),
                     (NoCover)Clamp(IntOr(e, "reason", 0), 0, MaxNoCover),
                     FloatOr(e, "x"),
                     FloatOr(e, "z"),
-                    (BuildingKind)Clamp(IntOr(e, "kind", 0), 0, MaxKind)));
+                    kind));
             }
             target.SetEvents(events);
 

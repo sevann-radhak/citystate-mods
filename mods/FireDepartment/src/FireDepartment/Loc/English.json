@@ -150,7 +150,7 @@
     },
     {
       "key": "fd_legend_lost",
-      "text": "Lost: no crew arrives in time"
+      "text": "At risk: no crew arrives in time"
     },
     {
       "key": "fd_opt_fires",
@@ -221,24 +221,128 @@
       "text": "What's new in Fire Department"
     },
     {
-      "key": "fd_new_140",
-      "text": "New: your own red brick fire station! Free trucks wait in the open garages and drive out when a fire starts. Build a new station to see it."
+      "key": "fd_card_hint",
+      "text": "Click a building to see why it has its colour."
     },
     {
-      "key": "fd_new_140_130",
-      "text": "New: a red brick fire station with trucks in its garages. Build a new one to see it. Also: fire drills in the Fire safety map, and fires shine all night."
+      "key": "fd_card_safe",
+      "text": "Safe"
     },
     {
-      "key": "fd_new_140_120",
-      "text": "New: a red brick fire station with trucks in its garages. Build a new one to see it. Also: fire drills and water from your trucks."
+      "key": "fd_card_uncertain",
+      "text": "Uncertain"
     },
     {
-      "key": "fd_new_140_older",
-      "text": "New: a red brick fire station with trucks in its garages. Build a new one to see it. Also: fire drills, cars that make way and water from your trucks."
+      "key": "fd_card_lost",
+      "text": "At risk"
     },
     {
-      "key": "fd_new_140_first",
-      "text": "New: fire trucks! They wait in the garages of your new red brick station, drive through traffic and spray water. Try a fire drill in the Fire safety map."
+      "key": "fd_card_lost_public",
+      "text": "Late crew: heavy damage"
+    },
+    {
+      "key": "fd_card_times",
+      "text": "Crew: {0} s to arrive, {1} s to put it out. Time you have: {2} s."
+    },
+    {
+      "key": "fd_why_no_station",
+      "text": "There is no fire station."
+    },
+    {
+      "key": "fd_fix_no_station",
+      "text": "Build one in the Services menu."
+    },
+    {
+      "key": "fd_why_closed",
+      "text": "The fire station is closed."
+    },
+    {
+      "key": "fd_fix_closed",
+      "text": "Check its staff, its budget and its switch."
+    },
+    {
+      "key": "fd_why_no_road",
+      "text": "No road connects this building and a station."
+    },
+    {
+      "key": "fd_fix_no_road",
+      "text": "Connect both to the road network."
+    },
+    {
+      "key": "fd_why_safe",
+      "text": "The crew arrives with {0} s to spare."
+    },
+    {
+      "key": "fd_why_slow",
+      "text": "The station works slowly: few staff, a low budget or too much work."
+    },
+    {
+      "key": "fd_fix_slow",
+      "text": "Raise staff or budget, or add a station."
+    },
+    {
+      "key": "fd_why_far",
+      "text": "The station is too far, or the traffic is heavy."
+    },
+    {
+      "key": "fd_fix_far",
+      "text": "Build a station nearer."
+    },
+    {
+      "key": "fd_why_close_call",
+      "text": "There is little time to spare: distance, station and height add up."
+    },
+    {
+      "key": "fd_fix_close_call",
+      "text": "A nearer station gains time."
+    },
+    {
+      "key": "fd_why_tall",
+      "text": "A tall building: the crew needs more time."
+    },
+    {
+      "key": "fd_risk_factory",
+      "text": "Higher risk of fire: factory."
+    },
+    {
+      "key": "fd_risk_trash",
+      "text": "Higher risk of fire: trash in front of the building."
+    },
+    {
+      "key": "fd_risk_education",
+      "text": "Higher risk of fire: low education."
+    },
+    {
+      "key": "fd_drill_here",
+      "text": "Fire drill here"
+    },
+    {
+      "key": "fd_drill_here_no_crew",
+      "text": "No drill here: no crew can reach this building."
+    },
+    {
+      "key": "fd_opt_public",
+      "text": "Public buildings can burn"
+    },
+    {
+      "key": "fd_kind_public",
+      "text": "Public building"
+    },
+    {
+      "key": "fd_new_150",
+      "text": "New: click a building on the Fire safety map to see why it has its colour, and start a drill there. Schools, hospitals and police stations can now catch fire. They never burn down."
+    },
+    {
+      "key": "fd_new_150_130",
+      "text": "New: click a building on the Fire safety map to see why it has its colour. Public buildings can catch fire, but never burn down. Also new: a brick fire station with trucks in its garages."
+    },
+    {
+      "key": "fd_new_150_older",
+      "text": "New: click a building to see why it has its colour. Public buildings can catch fire, but never burn down. Also: a brick station with garages, fire drills and water from your trucks."
+    },
+    {
+      "key": "fd_new_150_first",
+      "text": "New: fire trucks from your own brick station! Click a building on the Fire safety map to see why it has its colour. Public buildings can burn too, but they never collapse."
     },
     {
       "key": "fd_guide_2",
@@ -250,7 +354,7 @@
     },
     {
       "key": "fd_guide_4",
-      "text": "The flame in the maps menu (bottom left) opens the Fire safety map: green is safe, red is lost. Start a fire drill there. Fires can be changed in the mod options."
+      "text": "The flame in the maps menu opens the Fire safety map. Green: safe. Yellow: uncertain. Red: at risk. Click a building to see why, and drill there. Fires can be changed in the options."
     },
     {
       "key": "fd_guide_next",
@@ -345,6 +449,30 @@
       "text": "The fire stations come from another source: this mod does not protect them in your save."
     },
     {
+      "key": "fd_guard_title",
+      "text": "Fire stations of the game"
+    },
+    {
+      "key": "fd_guard_text",
+      "text": "The game has its own fire stations now. To avoid double fires, Fire Department has paused its random fires. Map, reasons and fire drills keep working."
+    },
+    {
+      "key": "fd_guard_keep",
+      "text": "Keep paused"
+    },
+    {
+      "key": "fd_guard_use",
+      "text": "Use the mod's fires too"
+    },
+    {
+      "key": "fd_guard_option",
+      "text": "Use the mod's fires with the game's fire stations"
+    },
+    {
+      "key": "fd_guard_panel",
+      "text": "The game has its own fire stations: the random fires of this mod are paused. You can change this in the options."
+    },
+    {
       "key": "fd_lost_title",
       "text": "Fire stations not restored"
     },
@@ -371,6 +499,26 @@
     {
       "key": "fd_vote_no",
       "text": "No, thanks"
+    },
+    {
+      "key": "fd_nocard_empty",
+      "text": "There is no building here yet."
+    },
+    {
+      "key": "fd_nocard_unfinished",
+      "text": "This building is not finished: it cannot burn."
+    },
+    {
+      "key": "fd_nocard_abandoned",
+      "text": "This building is abandoned: it cannot burn."
+    },
+    {
+      "key": "fd_nocard_service",
+      "text": "This kind of service or park never catches fire."
+    },
+    {
+      "key": "fd_nocard_public_off",
+      "text": "Public buildings cannot burn: the option is off."
     }
   ]
 }

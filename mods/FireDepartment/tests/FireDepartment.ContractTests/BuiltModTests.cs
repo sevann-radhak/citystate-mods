@@ -63,6 +63,22 @@ namespace FireDepartment.ContractTests
             Assert.True(missing.Count == 0, missing.Count + " of " + count + " are not in the installed game: " + string.Join(", ", missing));
         }
 
+        // The card of the fire safety map must show the building of the game's panel. A click that the mod reads on its own can miss
+        // one that the game takes: the player then sees the panel of the game and no card.
+        [Fact]
+        public void TheSafetyMapFollowsTheBuildingPanelOfTheGame()
+        {
+            string dll = typeof(BuiltModTests).Assembly.GetCustomAttributes<AssemblyMetadataAttribute>().First(a => a.Key == "ModDll").Value;
+            Assert.True(File.Exists(dll), "Build the mod first: " + dll);
+
+            using (var file = new PEReader(File.OpenRead(dll)))
+            {
+                MetadataReader reader = file.GetMetadataReader();
+                var used = reader.MemberReferences.Select(h => NameOf(reader, h)).ToList();
+                Assert.Contains("Census.GetCurrentCensusLot", used);
+            }
+        }
+
         private static string NameOf(MetadataReader reader, EntityHandle handle)
         {
             if (handle.Kind == HandleKind.TypeReference) return reader.GetString(reader.GetTypeReference((TypeReferenceHandle)handle).Name);

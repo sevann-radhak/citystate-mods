@@ -56,6 +56,7 @@ namespace CityAdvisor.src
         public SGModKey markersKey;   // Shows or hides the markers. Key names stay in English.
         public SGModKey windowKey;    // Opens or closes the panel
         private IReadOnlyList<OtherModBuilding> otherModBuildings = Array.Empty<OtherModBuilding>();   // Design 2.4, from the last scan
+        private IReadOnlyList<CityAdvisor.src.Core.Domain.PrivateSchool> privateSchools = Array.Empty<CityAdvisor.src.Core.Domain.PrivateSchool>();   // 2.1.0
 
         private readonly GameReader reader = new();
 
@@ -130,6 +131,7 @@ namespace CityAdvisor.src
         private bool uiOff;       // 1.9.0 D: the game's UI was hidden (key U) at the last tick
         private bool focusAll;   // The focus shows the homes of all the city alerts
         private int focusAllCount;
+        private readonly AlertSlots alertSlots = new(Palette.AlertColours.Length);   // 2.1.0: a card keeps its colour while the focus "all" is open
         private const string FocusAllId = "focus|all";
         private bool focusOnly;  // A card's homes are the only layer on the map ("Show homes"): nothing saved, nothing else changed
         private bool uiHidden;    // Panel, markers and drawings are hidden for that tool
@@ -279,6 +281,9 @@ namespace CityAdvisor.src
 
         (string Markers, string Panel) IPanelHost.KeyLabels => (KeyLabel(markersKey), KeyLabel(windowKey));
         IReadOnlyList<OtherModBuilding> IPanelHost.OtherModBuildings => otherModBuildings;
+        IReadOnlyList<CityAdvisor.src.Core.Domain.PrivateSchool> IPanelHost.PrivateSchools => privateSchools;
+        IReadOnlyList<CityAdvisor.src.Core.City.CitySample> IPanelHost.CitySamples => cityTrends.Samples;
+        int? IPanelHost.CitySamplesMonth => savedHistory?.LastMonth;
 
         /// <summary>1.8.1: the keys of City Advisor that another mod also uses. Null when the game's list cannot be read.</summary>
         private List<(SGModKey Key, string Owner)> KeyClashes()
@@ -1256,7 +1261,14 @@ namespace CityAdvisor.src
             // 1.7.0 A2: with a failed line the lines are unread (null): no follow-up is closed or moved by them.
             List<LineSample> lines = read.TransitUnread ? null : (read.TransitLines ?? Array.Empty<TransitLine>())
                 .Select(l => new LineSample(l.Id, l.Number, l.Stops?.Count ?? 0, l.Loss?.Meters ?? 0.0, l.Loss?.BusLaneMeters ?? 0.0,
-                    l.Loss != null && l.Loss.RealTime > 0.0 ? l.Loss.LiveSpeed * 100.0 : double.NaN, HasLineCard(l.Id)))
+                    l.Loss != null && l.Loss.RealTime > 0.0 ? l.Loss.LiveSpeed * 100.0 : double.NaN, HasLineCard(l.Id))
+                {
+                    // 2.1.0: the money of the line. While the game warms up the riders are 0: no reading.
+                    Riders = l.Stats == null || read.City?.Overview?.WarmingUp == true ? -1 : l.Stats.Users,
+                    Free = l.Stats?.FreeTickets ?? false,
+                    Balance = l.Stats != null ? l.Stats.Balance : double.NaN,
+                    TicketsIfPaid = l.Stats?.TicketsIfPaid ?? 0.0,
+                })
                 .ToList();
 
             // The star's residential tax goal, met or not: a player who reached it followed the plan (rule 8).
@@ -1300,6 +1312,7 @@ namespace CityAdvisor.src
             switch (f.Kind)
             {
                 case FollowUpKind.BusLane:
+                case FollowUpKind.FreeTickets:
                     return formatter.Get("cityadvisor.legend.line", resultTracker.LineNumberOf(f));
                 case FollowUpKind.Service:
                     return FollowUpKeys.TryParseService(f.Key, out string service, out _, out _) && Enum.TryParse(service, out CoverageService s)
@@ -1337,6 +1350,7 @@ namespace CityAdvisor.src
             lastPopulation = city.Population ?? 0;
             List<BuildingSnapshot> snapshots = read.Buildings;
             otherModBuildings = read.OtherBuildings ?? new List<OtherModBuilding>();
+            privateSchools = read.PrivateSchools ?? new List<CityAdvisor.src.Core.Domain.PrivateSchool>();
             (float X, float Z)? built = toolPlan && toolService.HasValue
                 ? CityAdvisor.src.Core.Planning.PlanTracker.BuiltAt(
                     snapshots.Where(b => b.Service.HasValue).Select(b => (b.LotIndex, b.Service.Value, b.X, b.Z)),
@@ -2406,6 +2420,7 @@ namespace CityAdvisor.src
             uiHidden = false;
             map.SetHidden(false);
             GameServices.GoTo(places.Average(p => p.At.X), places.Average(p => p.At.Y), places.Average(p => p.At.Z), panel.ScreenRect());
+            alertSlots.Clear();
             focusOnly = true;
             focusAll = true;
             focusId = FocusAllId;
@@ -2416,6 +2431,8 @@ namespace CityAdvisor.src
         bool IPanelHost.FocusIsAll => focusOnly && focusAll;
 
         int IPanelHost.FocusAllCount => focusAllCount;
+
+        int IPanelHost.AlertColour(string cardId) => alertSlots.Of(cardId);
 
         /// <summary>Leaves the focus mode: every layer comes back as it was (nothing was changed to hide them).</summary>
         private void ExitFocus()
@@ -3361,6 +3378,8 @@ namespace CityAdvisor.src
                 OwnerName = owner != null ? texts.BuildingName(owner) : string.Empty,
                 LineNumber = line?.Number ?? 0,
                 LineStats = line?.Stats,
+                WarmingUp = report?.Overview?.WarmingUp == true,
+                Money = GameServices.Money,
                 DestinationMeters = distance,
                 DestinationName = end.HasValue && !onLine ? destinationName : null,
                 TrashPiles = v.Kind == FleetKind.Garbage ? ReadTrashPiles() : null,
@@ -5331,10 +5350,14 @@ namespace CityAdvisor.src
                 if (union.Count > 0)
                 {
                     focusAllCount = union.Count;
+                    if (alertSlots.Update(cards.Select(c => c.Id)))
+                    {
+                        panelForced = true;   // An alert came or went: the legend changes with the map, also when the game pauses now (no more scans)
+                    }
                     var all = new List<(Vector3 At, Color Colour)>();
                     foreach ((int card, MapTarget p) in union)
                     {
-                        all.Add((new Vector3(p.X, p.Y + 8f, p.Z), Palette.AlertColours[card % Palette.AlertColours.Length]));
+                        all.Add((new Vector3(p.X, p.Y + 8f, p.Z), Palette.AlertColours[alertSlots.Of(cards[card].Id)]));
                     }
                     map.SetFocus(all, null);
                     return;
@@ -5374,7 +5397,7 @@ namespace CityAdvisor.src
             {
                 MapTarget p = shown[i];
                 Severity level = focused.PlaceLevel(i);
-                Color colour = level == Severity.Critical ? Palette.MapRed : level == Severity.Warning ? Palette.ChipWarning : Palette.ChipWatch;
+                Color colour = Palette.FocusRing(level);
                 places.Add((new Vector3(p.X, p.Y + 8f, p.Z), colour));
             }
             // "Affected street" is not true for a good place to zone: no label.

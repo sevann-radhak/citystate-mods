@@ -17,10 +17,6 @@
       "text": "Save Guard. Henüz yedek yok"
     },
     {
-      "key": "sg_city_summary",
-      "text": "Bu şehrin yedekleri: {0} · Tüm şehirler: {1} / {2}"
-    },
-    {
       "key": "sg_autosave",
       "text": "Otomatik kayıt"
     },
@@ -201,16 +197,12 @@
       "text": "{0} tane daha"
     },
     {
-      "key": "sg_opt_status",
-      "text": "Yedekler: {0} · Disk alanı: {1}"
-    },
-    {
       "key": "sg_opt_enabled",
       "text": "Yedek al"
     },
     {
       "key": "sg_opt_limit",
-      "text": "Disk sınırı (GB)"
+      "text": "Tüm şehirler için disk sınırı (GB)"
     },
     {
       "key": "sg_opt_safe",
@@ -246,7 +238,7 @@
     },
     {
       "key": "sg_tip_keep",
-      "text": "Bu yedek, yer açmak için asla silinmez."
+      "text": "Bu yedek asla silinmez."
     },
     {
       "key": "sg_tip_restore",
@@ -271,6 +263,54 @@
     {
       "key": "sg_close",
       "text": "Kapat"
+    },
+    {
+      "key": "sg_summary",
+      "text": "Bu şehrin yedekleri: {0} ({1})"
+    },
+    {
+      "key": "sg_disk",
+      "text": "Tüm şehirlerin disk alanı: {0} / {1}"
+    },
+    {
+      "key": "sg_disk_max",
+      "text": "Şehir başına en fazla: {0}"
+    },
+    {
+      "key": "sg_disk_rule",
+      "text": "Disk sınırında önce eski yedekler silinir. Saklananlar kalır. Yedekler dosyaları paylaşır; bu yüzden Windows Gezgini daha büyük bir boyut gösterir."
+    },
+    {
+      "key": "sg_disk_change",
+      "text": "Sınırları değiştir"
+    },
+    {
+      "key": "sg_opt_used",
+      "text": "Yedekler: {0} · Disk alanı: {1} / {2}"
+    },
+    {
+      "key": "sg_opt_max_on",
+      "text": "Yedek sayısını sınırla"
+    },
+    {
+      "key": "sg_opt_max",
+      "text": "Şehir başına en fazla yedek"
+    },
+    {
+      "key": "sg_opt_max_note",
+      "text": "Her şehrin bir sonraki yedeğinde uygulanır. Saklanan yedekler asla silinmez ve sayılmaz."
+    },
+    {
+      "key": "sg_new_title",
+      "text": "Save Guard'da yenilikler"
+    },
+    {
+      "key": "sg_new_head",
+      "text": "Sınırların göz önünde"
+    },
+    {
+      "key": "sg_new_1",
+      "text": "Yedek penceresi artık gerçek disk alanını ve sınırı gösteriyor. Yeni seçenek: şehir başına en fazla yedek sayısı. Sen açana kadar kapalıdır."
     }
   ]
 }

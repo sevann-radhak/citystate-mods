@@ -150,7 +150,7 @@
     },
     {
       "key": "fd_legend_lost",
-      "text": "Kurtarılamaz: itfaiye zamanında yetişemez"
+      "text": "Riskli: itfaiye zamanında yetişemez"
     },
     {
       "key": "fd_opt_fires",
@@ -221,24 +221,128 @@
       "text": "Fire Department yenilikleri"
     },
     {
-      "key": "fd_new_140",
-      "text": "Yeni: kırmızı tuğlalı kendi itfaiye istasyonunuz! Boştaki araçlar açık garajlarda bekler ve yangın çıkınca yola koyulur. Görmek için yeni bir istasyon kurun."
+      "key": "fd_card_hint",
+      "text": "Neden o renge sahip olduğunu görmek için bir binaya tıklayın."
     },
     {
-      "key": "fd_new_140_130",
-      "text": "Yeni: garajlarında araçlar olan kırmızı tuğlalı itfaiye istasyonu. Görmek için yenisini kurun. Ayrıca: yangın güvenliği haritasında tatbikatlar ve gece boyu parlayan yangınlar."
+      "key": "fd_card_safe",
+      "text": "Güvenli"
     },
     {
-      "key": "fd_new_140_120",
-      "text": "Yeni: garajlarında araçlar olan kırmızı tuğlalı itfaiye istasyonu. Görmek için yenisini kurun. Ayrıca: yangın tatbikatları ve araçlarınızdan su."
+      "key": "fd_card_uncertain",
+      "text": "Belirsiz"
     },
     {
-      "key": "fd_new_140_older",
-      "text": "Yeni: garajlarında araçlar olan kırmızı tuğlalı itfaiye istasyonu. Görmek için yenisini kurun. Ayrıca: yangın tatbikatları, yol veren arabalar ve araçlarınızdan su."
+      "key": "fd_card_lost",
+      "text": "Riskli"
     },
     {
-      "key": "fd_new_140_first",
-      "text": "Yeni: itfaiye araçları! Yeni kırmızı tuğlalı istasyonunuzun garajlarında bekler, trafikte ilerler ve su sıkar. Yangın güvenliği haritasında bir tatbikat deneyin."
+      "key": "fd_card_lost_public",
+      "text": "Geç kalan ekip: ağır hasar"
+    },
+    {
+      "key": "fd_card_times",
+      "text": "Ekip: varış {0} sn, söndürme {1} sn. Elinizdeki süre: {2} sn."
+    },
+    {
+      "key": "fd_why_no_station",
+      "text": "İtfaiye istasyonu yok."
+    },
+    {
+      "key": "fd_fix_no_station",
+      "text": "Kamu Hizmetleri menüsünden bir tane kurun."
+    },
+    {
+      "key": "fd_why_closed",
+      "text": "İtfaiye istasyonu kapalı."
+    },
+    {
+      "key": "fd_fix_closed",
+      "text": "Personelini, bütçesini ve anahtarını kontrol edin."
+    },
+    {
+      "key": "fd_why_no_road",
+      "text": "Bu binayı bir istasyona bağlayan yol yok."
+    },
+    {
+      "key": "fd_fix_no_road",
+      "text": "İkisini de yol ağına bağlayın."
+    },
+    {
+      "key": "fd_why_safe",
+      "text": "Ekip {0} sn erken varır."
+    },
+    {
+      "key": "fd_why_slow",
+      "text": "İstasyon yavaş çalışıyor: personel az, bütçe düşük ya da iş çok fazla."
+    },
+    {
+      "key": "fd_fix_slow",
+      "text": "Personeli veya bütçeyi artırın ya da istasyon ekleyin."
+    },
+    {
+      "key": "fd_why_far",
+      "text": "İstasyon çok uzakta ya da trafik yoğun."
+    },
+    {
+      "key": "fd_fix_far",
+      "text": "Daha yakına bir istasyon kurun."
+    },
+    {
+      "key": "fd_why_close_call",
+      "text": "Pay çok az: mesafe, istasyon ve yükseklik birikiyor."
+    },
+    {
+      "key": "fd_fix_close_call",
+      "text": "Daha yakın bir istasyon zaman kazandırır."
+    },
+    {
+      "key": "fd_why_tall",
+      "text": "Yüksek bina: ekibin daha fazla zamana ihtiyacı var."
+    },
+    {
+      "key": "fd_risk_factory",
+      "text": "Yangın riski daha yüksek: fabrika."
+    },
+    {
+      "key": "fd_risk_trash",
+      "text": "Yangın riski daha yüksek: binanın önünde çöp."
+    },
+    {
+      "key": "fd_risk_education",
+      "text": "Yangın riski daha yüksek: düşük eğitim."
+    },
+    {
+      "key": "fd_drill_here",
+      "text": "Burada yangın tatbikatı"
+    },
+    {
+      "key": "fd_drill_here_no_crew",
+      "text": "Burada tatbikat yok: bu binaya hiçbir ekip ulaşamaz."
+    },
+    {
+      "key": "fd_opt_public",
+      "text": "Kamu binaları yanabilir"
+    },
+    {
+      "key": "fd_kind_public",
+      "text": "Kamu binası"
+    },
+    {
+      "key": "fd_new_150",
+      "text": "Yeni: Yangın güvenliği haritasında bir binaya tıklayarak rengin nedenini görün ve orada tatbikat başlatın. Okullar, hastaneler ve polis karakolları artık tutuşabilir. Asla tamamen yanıp yıkılmazlar."
+    },
+    {
+      "key": "fd_new_150_130",
+      "text": "Yeni: Yangın güvenliği haritasında bir binaya tıklayarak rengin nedenini görün. Kamu binaları yanabilir, ama asla yanıp yıkılmazlar. Ayrıca yeni: garajlarında araçları olan tuğla bir itfaiye istasyonu."
+    },
+    {
+      "key": "fd_new_150_older",
+      "text": "Yeni: Bir binaya tıklayarak rengin nedenini görün. Kamu binaları yanabilir, ama asla yanıp yıkılmazlar. Ayrıca: garajlı tuğla istasyon, yangın tatbikatları ve araçlarınızdan su."
+    },
+    {
+      "key": "fd_new_150_first",
+      "text": "Yeni: kendi tuğla istasyonunuzdan itfaiye araçları! Yangın güvenliği haritasında bir binaya tıklayarak rengin nedenini görün. Kamu binaları da yanabilir, ama asla çökmezler."
     },
     {
       "key": "fd_guide_2",
@@ -250,7 +354,7 @@
     },
     {
       "key": "fd_guide_4",
-      "text": "Harita menüsündeki alev (sol altta) yangın güvenliği haritasını açar: yeşil güvenli, kırmızı kurtarılamaz. Orada tatbikat başlatın. Yangınları mod seçeneklerinden değiştirebilirsiniz."
+      "text": "Harita menüsündeki alev yangın güvenliği haritasını açar. Yeşil: güvenli. Sarı: belirsiz. Kırmızı: riskli. Bir binaya tıklayıp nedenine bakın ve orada tatbikat yapın. Yangınları seçeneklerden değiştirebilirsiniz."
     },
     {
       "key": "fd_guide_next",
@@ -345,6 +449,30 @@
       "text": "İtfaiye istasyonları başka bir kaynaktan geliyor: bu mod onları kayıt dosyanızda korumaz."
     },
     {
+      "key": "fd_guard_title",
+      "text": "Oyunun itfaiye istasyonları"
+    },
+    {
+      "key": "fd_guard_text",
+      "text": "Oyunun artık kendi itfaiye istasyonları var. Çift yangını önlemek için Fire Department rastgele yangınlarını duraklattı. Harita, nedenler ve yangın tatbikatları çalışmaya devam eder."
+    },
+    {
+      "key": "fd_guard_keep",
+      "text": "Duraklatılmış kalsın"
+    },
+    {
+      "key": "fd_guard_use",
+      "text": "Modun yangınları da olsun"
+    },
+    {
+      "key": "fd_guard_option",
+      "text": "Oyunun itfaiye istasyonlarıyla modun yangınlarını kullan"
+    },
+    {
+      "key": "fd_guard_panel",
+      "text": "Oyunun kendi itfaiye istasyonları var: bu modun rastgele yangınları duraklatıldı. Bunu seçeneklerden değiştirebilirsiniz."
+    },
+    {
       "key": "fd_lost_title",
       "text": "İtfaiye istasyonları geri yüklenemedi"
     },
@@ -371,6 +499,26 @@
     {
       "key": "fd_vote_no",
       "text": "Hayır, teşekkürler"
+    },
+    {
+      "key": "fd_nocard_empty",
+      "text": "Burada henüz bina yok."
+    },
+    {
+      "key": "fd_nocard_unfinished",
+      "text": "Bu bina tamamlanmadı: yanamaz."
+    },
+    {
+      "key": "fd_nocard_abandoned",
+      "text": "Bu bina terk edilmiş: yanamaz."
+    },
+    {
+      "key": "fd_nocard_service",
+      "text": "Bu tür hizmet veya parklarda yangın çıkmaz."
+    },
+    {
+      "key": "fd_nocard_public_off",
+      "text": "Kamu binaları yanamaz: seçenek kapalı."
     }
   ]
 }

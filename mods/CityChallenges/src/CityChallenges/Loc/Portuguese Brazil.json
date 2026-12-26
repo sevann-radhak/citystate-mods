@@ -398,11 +398,11 @@
     },
     {
       "key": "cc_guide.1",
-      "text": "Bem-vindo ao City Challenges. Clique no botão de medalha na barra de mods. São seis capítulos e vinte e quatro desafios, com medalhas de bronze, prata e ouro."
+      "text": "Bem-vindo ao City Challenges. Clique no botão de medalha na barra de mods. Vinte e quatro desafios dão medalhas de bronze, prata e ouro."
     },
     {
       "key": "cc_guide.2",
-      "text": "Os desafios de corrida pedem que você atinja uma meta, e quanto mais cedo, melhor. Os desafios de nível pedem que você atinja um nível mais difícil."
+      "text": "As medalhas aumentam seu nível de prefeito. São oito níveis, cada um com um título. A partir do nível 2, sua cidade tem fogos de artifício todo ano."
     },
     {
       "key": "cc_guide.3",
@@ -415,6 +415,102 @@
     {
       "key": "cc_guide.close",
       "text": "Fechar"
+    },
+    {
+      "key": "cc_level.newcomer.title",
+      "text": "Novato"
+    },
+    {
+      "key": "cc_level.councillor.title",
+      "text": "Vereador"
+    },
+    {
+      "key": "cc_level.mayor.title",
+      "text": "Prefeito"
+    },
+    {
+      "key": "cc_level.builder.title",
+      "text": "Construtor de cidades"
+    },
+    {
+      "key": "cc_level.grandmayor.title",
+      "text": "Grande Prefeito"
+    },
+    {
+      "key": "cc_level.senator.title",
+      "text": "Senador"
+    },
+    {
+      "key": "cc_level.visionary.title",
+      "text": "Visionário"
+    },
+    {
+      "key": "cc_level.legend.title",
+      "text": "Lenda"
+    },
+    {
+      "key": "cc_level.none",
+      "text": "Ainda sem nível de prefeito"
+    },
+    {
+      "key": "cc_level.line",
+      "text": "Nível {0} de {1}: {2}"
+    },
+    {
+      "key": "cc_level.lineWithHelp",
+      "text": "Nível {0} de {1}: {2} (com ajuda)"
+    },
+    {
+      "key": "cc_level.points",
+      "text": "{0} de {1} pontos"
+    },
+    {
+      "key": "cc_level.pointsTop",
+      "text": "{0} pontos"
+    },
+    {
+      "key": "cc_level.start",
+      "text": "Ganhe uma medalha para começar. O bronze dá 1 ponto, a prata 2 e o ouro 3."
+    },
+    {
+      "key": "cc_level.nextTitle",
+      "text": "Próximo: {0}. Novo título."
+    },
+    {
+      "key": "cc_level.nextFirstFireworks",
+      "text": "Próximo: {0}. Novo título e fogos de artifício todo ano."
+    },
+    {
+      "key": "cc_level.nextFireworks",
+      "text": "Próximo: {0}. Novo título e fogos de artifício anuais maiores."
+    },
+    {
+      "key": "cc_level.top",
+      "text": "Você chegou ao nível máximo. Novos níveis virão nas próximas atualizações."
+    },
+    {
+      "key": "cc_notice.levelUp",
+      "text": "Novo nível de prefeito {0}: {1}"
+    },
+    {
+      "key": "cc_notice.historyLevel",
+      "text": "{0} medalhas do histórico da sua cidade. Nível de prefeito {1}: {2}"
+    },
+    {
+      "key": "cc_notice.yearly",
+      "text": "Ano {0}: sua cidade comemora com fogos de artifício"
+    },
+    {
+      "key": "cc_option.yearly",
+      "text": "Fogos de artifício anuais"
+    },
+    {
+      "key": "cc_whatsnew.title",
+      "text": "Novidades do City Challenges"
+    },
+    {
+      "key": "cc_whatsnew.1",
+      "text": "Suas medalhas agora dão um nível de prefeito, de 1 a 8, com um título. A janela mostra seu nível e o próximo. A partir do nível 2, sua cidade tem fogos de artifício todo ano."
     }
   ]
 }
