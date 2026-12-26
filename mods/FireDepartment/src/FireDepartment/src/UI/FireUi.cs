@@ -15,7 +15,8 @@ namespace FireDepartment.UI
         private const float GuideDelay = 4f, LongestFrame = 0.1f;
 
         // A notice of the mod, in the order of the rules: the note on another source of fire stations, then the vote.
-        private enum Notice { None, LostStations, OtherSource, Vote }
+        // The game's own fire stations get the place of the note on another source.
+        private enum Notice { None, LostStations, GameStations, OtherSource, Vote }
 
         private SGCodeMod mod;
         private FireRunner runner;
@@ -101,7 +102,14 @@ namespace FireDepartment.UI
         {
             if (GuideWindow.Due != null || NoticeWindow.IsOpen) return Notice.None;
             if (StationSaves.NotRestored > 0) return Notice.LostStations;
-            if (StationContent.Official && !NoticeWindow.OtherSourceShown) return Notice.OtherSource;
+            if (FireGuard.GameStations)
+            {
+                if (FireGuard.Choice == GuardChoice.NotAsked && !NoticeWindow.GameStationsShown) return Notice.GameStations;
+            }
+            else if (StationContent.Official && !NoticeWindow.OtherSourceShown)
+            {
+                return Notice.OtherSource;
+            }
             bool vote = voteDue && !Settings.Current.voteAsked && !GuideWindow.ShownThisSession;
             return vote ? Notice.Vote : Notice.None;
         }
@@ -112,6 +120,11 @@ namespace FireDepartment.UI
             {
                 NoticeWindow.OpenLostStations(StationSaves.NotRestored);
                 StationSaves.NotRestored = 0; // once for each load
+                return;
+            }
+            if (notice == Notice.GameStations)
+            {
+                NoticeWindow.OpenGameStations();
                 return;
             }
             if (notice == Notice.OtherSource)

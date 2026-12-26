@@ -150,7 +150,7 @@
     },
     {
       "key": "fd_legend_lost",
-      "text": "Perdu : les pompiers n'arrivent pas à temps"
+      "text": "En danger: les pompiers n'arrivent pas à temps"
     },
     {
       "key": "fd_opt_fires",
@@ -221,24 +221,128 @@
       "text": "Nouveautés de Fire Department"
     },
     {
-      "key": "fd_new_140",
-      "text": "Nouveau : votre propre caserne en brique rouge ! Les camions libres attendent dans les garages ouverts et sortent quand un feu démarre. Construisez une nouvelle caserne pour la voir."
+      "key": "fd_card_hint",
+      "text": "Cliquez sur un bâtiment pour voir pourquoi il a cette couleur."
     },
     {
-      "key": "fd_new_140_130",
-      "text": "Nouveau : une caserne en brique rouge, camions dans ses garages. Construisez-en une nouvelle pour la voir. Aussi : exercices sur la carte Sécurité incendie et feux visibles toute la nuit."
+      "key": "fd_card_safe",
+      "text": "Protégé"
     },
     {
-      "key": "fd_new_140_120",
-      "text": "Nouveau : une caserne en brique rouge, camions dans ses garages. Construisez-en une nouvelle pour la voir. Aussi : exercices incendie et vos camions lancent de l'eau."
+      "key": "fd_card_uncertain",
+      "text": "Incertain"
     },
     {
-      "key": "fd_new_140_older",
-      "text": "Nouveau : une caserne en brique rouge, camions dans ses garages. Construisez-en une nouvelle pour la voir. Aussi : exercices incendie, voitures qui laissent passer et camions qui lancent de l'eau."
+      "key": "fd_card_lost",
+      "text": "En danger"
     },
     {
-      "key": "fd_new_140_first",
-      "text": "Nouveau : des camions de pompiers ! Ils attendent dans les garages de votre nouvelle caserne en brique rouge, traversent le trafic et lancent de l'eau. Essayez un exercice sur la carte Sécurité incendie."
+      "key": "fd_card_lost_public",
+      "text": "Équipe en retard : gros dégâts"
+    },
+    {
+      "key": "fd_card_times",
+      "text": "Pompiers : {0} s pour arriver, {1} s pour éteindre. Temps disponible : {2} s."
+    },
+    {
+      "key": "fd_why_no_station",
+      "text": "Il n'y a pas de caserne de pompiers."
+    },
+    {
+      "key": "fd_fix_no_station",
+      "text": "Construisez-en une dans le menu Services publics."
+    },
+    {
+      "key": "fd_why_closed",
+      "text": "La caserne de pompiers est fermée."
+    },
+    {
+      "key": "fd_fix_closed",
+      "text": "Vérifiez son personnel, son budget et son interrupteur."
+    },
+    {
+      "key": "fd_why_no_road",
+      "text": "Aucune route ne relie ce bâtiment à une caserne."
+    },
+    {
+      "key": "fd_fix_no_road",
+      "text": "Reliez les deux au réseau routier."
+    },
+    {
+      "key": "fd_why_safe",
+      "text": "Les pompiers arrivent avec {0} s d'avance."
+    },
+    {
+      "key": "fd_why_slow",
+      "text": "La caserne travaille lentement : peu de personnel, budget faible ou trop de travail."
+    },
+    {
+      "key": "fd_fix_slow",
+      "text": "Augmentez le personnel ou le budget, ou ajoutez une caserne."
+    },
+    {
+      "key": "fd_why_far",
+      "text": "La caserne est trop loin, ou la circulation est dense."
+    },
+    {
+      "key": "fd_fix_far",
+      "text": "Construisez une caserne plus près."
+    },
+    {
+      "key": "fd_why_close_call",
+      "text": "Il reste peu de marge : distance, caserne et hauteur se cumulent."
+    },
+    {
+      "key": "fd_fix_close_call",
+      "text": "Une caserne plus proche fait gagner du temps."
+    },
+    {
+      "key": "fd_why_tall",
+      "text": "Un immeuble haut : les pompiers ont besoin de plus de temps."
+    },
+    {
+      "key": "fd_risk_factory",
+      "text": "Risque d'incendie plus élevé : usine."
+    },
+    {
+      "key": "fd_risk_trash",
+      "text": "Risque d'incendie plus élevé : déchets devant le bâtiment."
+    },
+    {
+      "key": "fd_risk_education",
+      "text": "Risque d'incendie plus élevé : faible niveau d'études."
+    },
+    {
+      "key": "fd_drill_here",
+      "text": "Exercice incendie ici"
+    },
+    {
+      "key": "fd_drill_here_no_crew",
+      "text": "Pas d'exercice ici : aucun pompier ne peut atteindre ce bâtiment."
+    },
+    {
+      "key": "fd_opt_public",
+      "text": "Les bâtiments publics peuvent brûler"
+    },
+    {
+      "key": "fd_kind_public",
+      "text": "Bâtiment public"
+    },
+    {
+      "key": "fd_new_150",
+      "text": "Nouveau : cliquez sur un bâtiment de la carte Sécurité incendie pour voir pourquoi il a cette couleur, et lancez-y un exercice. Les écoles, hôpitaux et commissariats peuvent désormais prendre feu. Ils ne sont jamais détruits."
+    },
+    {
+      "key": "fd_new_150_130",
+      "text": "Nouveau : cliquez sur un bâtiment de la carte Sécurité incendie pour voir pourquoi il a cette couleur. Les bâtiments publics peuvent prendre feu, mais ne sont jamais détruits. Nouveau aussi : une caserne en briques avec des camions dans ses garages."
+    },
+    {
+      "key": "fd_new_150_older",
+      "text": "Nouveau : cliquez sur un bâtiment pour voir pourquoi il a cette couleur. Les bâtiments publics peuvent prendre feu, mais ne sont jamais détruits. Aussi : une caserne en briques avec garages, exercices incendie et eau de vos camions."
+    },
+    {
+      "key": "fd_new_150_first",
+      "text": "Nouveau : des camions de pompiers depuis votre propre caserne en briques ! Cliquez sur un bâtiment de la carte Sécurité incendie pour voir pourquoi il a cette couleur. Les bâtiments publics peuvent aussi brûler, mais ils ne s'effondrent jamais."
     },
     {
       "key": "fd_guide_2",
@@ -250,7 +354,7 @@
     },
     {
       "key": "fd_guide_4",
-      "text": "La flamme du menu des cartes (en bas à gauche) ouvre la carte de sécurité incendie : vert protégé, rouge perdu. Lancez-y un exercice. Incendies réglables dans les options du mod."
+      "text": "La flamme du menu des cartes ouvre la carte Sécurité incendie. Vert : protégé. Jaune : incertain. Rouge : en danger. Cliquez sur un bâtiment pour voir pourquoi, et lancez-y un exercice. Les incendies se règlent dans les options."
     },
     {
       "key": "fd_guide_next",
@@ -345,6 +449,30 @@
       "text": "Les casernes viennent d'une autre source : ce mod ne les protège pas dans votre sauvegarde."
     },
     {
+      "key": "fd_guard_title",
+      "text": "Casernes de pompiers du jeu"
+    },
+    {
+      "key": "fd_guard_text",
+      "text": "Le jeu a maintenant ses propres casernes. Pour éviter les incendies en double, Fire Department a mis en pause ses incendies aléatoires. La carte, les causes et les exercices incendie fonctionnent toujours."
+    },
+    {
+      "key": "fd_guard_keep",
+      "text": "Laisser en pause"
+    },
+    {
+      "key": "fd_guard_use",
+      "text": "Garder aussi ceux du mod"
+    },
+    {
+      "key": "fd_guard_option",
+      "text": "Activer les incendies du mod avec les casernes du jeu"
+    },
+    {
+      "key": "fd_guard_panel",
+      "text": "Le jeu a ses propres casernes : les incendies aléatoires de ce mod sont en pause. Vous pouvez changer cela dans les options."
+    },
+    {
       "key": "fd_lost_title",
       "text": "Casernes de pompiers non rétablies"
     },
@@ -371,6 +499,26 @@
     {
       "key": "fd_vote_no",
       "text": "Non, merci"
+    },
+    {
+      "key": "fd_nocard_empty",
+      "text": "Il n'y a pas encore de bâtiment ici."
+    },
+    {
+      "key": "fd_nocard_unfinished",
+      "text": "Ce bâtiment n'est pas terminé : il ne peut pas brûler."
+    },
+    {
+      "key": "fd_nocard_abandoned",
+      "text": "Ce bâtiment est abandonné : il ne peut pas brûler."
+    },
+    {
+      "key": "fd_nocard_service",
+      "text": "Ce type de service ou de parc ne prend jamais feu."
+    },
+    {
+      "key": "fd_nocard_public_off",
+      "text": "Les bâtiments publics ne peuvent pas brûler : l'option est désactivée."
     }
   ]
 }

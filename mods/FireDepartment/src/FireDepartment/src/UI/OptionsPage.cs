@@ -57,6 +57,17 @@ namespace FireDepartment.UI
                 settings.parkedTrucks = on;
                 Settings.Save();
             });
+            ui.AddToggle(Texts.Get("fd_opt_public"), settings.publicBuildings, on =>
+            {
+                settings.publicBuildings = on;
+                Settings.Save();
+            });
+            // Only with the fire stations of the game: on, the random fires of the mod run beside them.
+            if (FireGuard.GameStations)
+            {
+                ui.AddToggle(Texts.Get("fd_guard_option"), FireGuard.Choice == GuardChoice.UseModFires,
+                    on => FireGuard.Choose(on ? GuardChoice.UseModFires : GuardChoice.KeepPaused));
+            }
             ui.AddDropdown(Texts.Get("fd_opt_messages"),
                 new[] { Texts.Get("fd_opt_messages_all"), Texts.Get("fd_opt_messages_losses"), Texts.Get("fd_opt_messages_none") },
                 (int)settings.messages,

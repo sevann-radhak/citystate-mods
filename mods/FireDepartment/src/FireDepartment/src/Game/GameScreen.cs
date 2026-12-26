@@ -10,6 +10,7 @@ namespace FireDepartment.Game
     internal readonly struct GameScreen : IEquatable<GameScreen>
     {
         private const int MapsMenu = 1 << 1;
+        private const int BuildingPanel = 1 << 6;
 
         private readonly string tool; // null: none
         private readonly int windows; // one bit for each menu or window
@@ -37,11 +38,14 @@ namespace FireDepartment.Game
             }
         }
 
-        /// <summary>The same, but the maps menu does not count: the button of the fire safety map is in it.</summary>
+        /// <summary>
+        /// The same, for the fire safety map: the maps menu does not count, because the button of the map is in it, and neither does
+        /// the building panel of the game, which the same click on a building opens: the card of the map stays beside it.
+        /// </summary>
         internal static GameScreen NowWithoutMaps()
         {
             GameScreen now = Now();
-            return new GameScreen(now.tool, now.windows & ~MapsMenu);
+            return new GameScreen(now.tool, now.windows & ~(MapsMenu | BuildingPanel));
         }
 
         public bool Equals(GameScreen other) => tool == other.tool && windows == other.windows;

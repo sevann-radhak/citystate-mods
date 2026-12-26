@@ -33,14 +33,20 @@ namespace FireDepartment.Game
         /// <summary>True when the fire stations come from the game or from another mod. This mod then adds no content.</summary>
         internal static bool Official { get; private set; }
 
-        /// <summary>True when the game can build and load fire stations in this scene.</summary>
+        /// <summary>True when the game can build and load fire stations in this scene, see <see cref="GuardRules.GameStations"/>.</summary>
         internal static bool Ready { get; private set; }
+
+        /// <summary>True when the game has its own fire stations in this scene.</summary>
+        internal static bool GameStations { get; private set; }
 
         /// <summary>True when the styles of the fire stations come from this mod.</summary>
         internal static bool StylesAreOurs => Array.Exists(Family.lod0Sets, set => StationIds.IsOurs(set.contentID));
 
         /// <summary>Place of our own brick building in the list of styles, -1 when it cannot be used.</summary>
         internal static int BrickIndex { get; private set; } = -1;
+
+        // The fire family that AddFamily made. Another source has its own family, which is not this one.
+        private static BuildingSets ownFamily;
 
         /// <summary>Icon of the station on the maps of the game.</summary>
         internal static Sprite Icon { get; private set; }
@@ -74,8 +80,7 @@ namespace FireDepartment.Game
                 if (assets.lod1Atlas != null) far[BrickIndex] = StationBlocks.Far; // the game stops at a far set without this material
             }
 
-            Array.Resize(ref families, families.Length + 1);
-            families[families.Length - 1] = new BuildingSets
+            ownFamily = new BuildingSets
             {
                 estate = EstateType.FIR,
                 service = ServiceType.Fire,
@@ -84,6 +89,8 @@ namespace FireDepartment.Game
                 lod1Sets = far,
                 weathering = police.weathering,
             };
+            Array.Resize(ref families, families.Length + 1);
+            families[families.Length - 1] = ownFamily;
             assets.allBuildingSets = families;
         }
 
@@ -119,8 +126,10 @@ namespace FireDepartment.Game
         {
             Ready = false;
             Official = false;
+            GameStations = false;
             if (Family == null) return;
-            Official = !StylesAreOurs;
+            Official = Family != ownFamily;
+            GameStations = GuardRules.GameStations(Official, Array.Exists(Family.lod0Sets, set => string.IsNullOrEmpty(set.contentID)));
             if (Official)
             {
                 Ready = true;

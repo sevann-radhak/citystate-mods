@@ -22,6 +22,7 @@ namespace FireDepartment.UI
             "DisplayBuildingBars", BindingFlags.Instance | BindingFlags.NonPublic, null, new[] { typeof(Indicator), typeof(string) }, null);
 
         private readonly SGModKey key;
+        private PanelFollow follow;
         private SafetyPanel panel;
         private GameScreen openedWith;
         private int roundsSeen;
@@ -74,6 +75,7 @@ namespace FireDepartment.UI
             }
             GiveWay();
             FireRunner runner = FireRunner.Current;
+            ModLog.Try("Card of the fire safety map", () => FollowGamePanel(runner));
             bool surveyDone = runner.Survey.Rounds != roundsSeen;
             if (surveyDone)
             {
@@ -97,6 +99,18 @@ namespace FireDepartment.UI
             panel.Visible = now.Equals(openedWith);
         }
 
+        // The card shows the building of the game's panel: a click opens that panel, also when it was open before the map.
+        private void FollowGamePanel(FireRunner runner)
+        {
+            LotUnit shown = Census._ != null && Census._.isActiveAndEnabled ? Census._.GetCurrentCensusLot() : null;
+            if (!follow.Changed(shown)) return;
+
+            string why = City.WhyNoCard(shown);
+            ModLog.Info($"Card: the game shows lot {shown.data.lotIndex}, {shown.rci} {shown.data.state}, " + (why == null ? "card shown" : "no card: " + why));
+            panel.ShowLot(why == null ? shown : null, why);
+            Refresh(runner);
+        }
+
         private void StartSurvey(FireRunner runner, bool fast)
         {
             nextSurvey = float.MaxValue; // until this one is done
@@ -116,6 +130,7 @@ namespace FireDepartment.UI
             StartSurvey(runner, fast: true);
             DisplayBuildingBars.Invoke(Overlays._, new object[] { MapIndicator, MapButton.Id });
             panel = new SafetyPanel(OnPanelClosed);
+            follow = new PanelFollow(); // a panel that is open now counts
             openedWith = GameScreen.NowWithoutMaps(); // the player can open the map with a tool in the hand, and wants to see the panel
             Refresh(runner);
             GuideWindow.GiveWay();

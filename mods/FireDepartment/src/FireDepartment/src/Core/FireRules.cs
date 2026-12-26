@@ -5,8 +5,8 @@ namespace FireDepartment.Core
     /// <summary>How often fires start in the city (player option).</summary>
     public enum FireFrequency { Off = 0, Low = 1, Normal = 2, High = 3, Dynamic = 4 }
 
-    /// <summary>Kind of private building that can burn.</summary>
-    public enum BuildingKind { Home, Shop, Office, Factory }
+    /// <summary>Kind of building that can burn. Public: school, hospital, police station (damaged, never lost).</summary>
+    public enum BuildingKind { Home, Shop, Office, Factory, Public = 4 }
 
     /// <summary>Forecast shown on the map.</summary>
     public enum Safety { Lost, Uncertain, Safe }
@@ -81,6 +81,9 @@ namespace FireDepartment.Core
         // Siren: the crew needs 60 % of the drive time to arrive.
         private const double ArrivalShare = 0.6;
 
+        /// <summary>Arrival of a station next door: 60 % of the free drive time at no distance (33 s).</summary>
+        public const double MinArrival = ArrivalShare * FreeBaseSeconds;
+
         // Limit: 100 s + 3 s per floor, at most 160 s.
         private const double LimitBase = 100.0;
         private const double LimitPerFloor = 3.0;
@@ -89,8 +92,10 @@ namespace FireDepartment.Core
         // Control time: 12 s + 1 s per floor, at most 30 s, divided by quality.
         private const double ControlBase = 12.0;
         private const double ControlMax = 30.0;
-        private const double QualityMin = 0.25; // quality as a fraction, clamped 0.25 to 1.5
-        private const double QualityMax = 1.5;
+        /// <summary>Lowest station quality used as a fraction (25 %).</summary>
+        public const double QualityMin = 0.25; // quality as a fraction, clamped 0.25 to 1.5
+        /// <summary>Highest station quality used as a fraction (150 %).</summary>
+        public const double QualityMax = 1.5;
         private const double QualityPercent = 100.0;
 
         // Score: 50 at margin 0, 60 s of margin moves it by 50 points.
@@ -136,6 +141,7 @@ namespace FireDepartment.Core
                 case BuildingKind.Factory: return WeightFactory;
                 case BuildingKind.Shop: return WeightShop;
                 case BuildingKind.Office: return WeightOffice;
+                case BuildingKind.Public: return WeightHome; // like a home
                 default: return WeightHome;
             }
         }

@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Reflection;
 using FireDepartment.Core;
 
@@ -59,11 +60,23 @@ namespace FireDepartment.Game
 
         private static bool loadSeen; // the patch of the load ran in this session
 
+        // Brick stations of the load that runs now. The game reads them before our state of the city is read.
+        private static readonly List<BrickStation> pendingBricks = new List<BrickStation>();
+
+        /// <summary>Returns the brick stations of the last load and forgets them.</summary>
+        internal static List<BrickStation> TakeBrickStations()
+        {
+            var taken = new List<BrickStation>(pendingBricks);
+            pendingBricks.Clear();
+            return taken;
+        }
+
         /// <summary>Changes the hidden stations of a save back, before the game builds the lots.</summary>
         internal static void Restore(LotData[] lots)
         {
             loadSeen = true;
             NotRestored = 0;
+            pendingBricks.Clear();
             if (!StationContent.Ready)
             {
                 Report(Array.FindAll(lots, lot => lot != null && IsHidden(lot.service, lot.buildingSetID)).Length);
@@ -73,9 +86,20 @@ namespace FireDepartment.Game
             int count = 0;
             foreach (LotData lot in lots)
             {
-                if (lot != null && Restore(lot, clearStyle)) count++;
+                if (lot == null) continue;
+                if (clearStyle) RememberBrick(lot);
+                if (Restore(lot, clearStyle)) count++;
             }
             if (count > 0) ModLog.Info("Fire stations in this city: " + count);
+        }
+
+        // The style of our brick building is cleared below: the record keeps the lot and the month it was built.
+        private static void RememberBrick(LotData lot)
+        {
+            if (IsHidden(lot.service, lot.buildingSetID) && lot.buildingSetID == StationIds.BrickStyle)
+            {
+                pendingBricks.Add(new BrickStation(lot.lotIndex, lot.builtMonth));
+            }
         }
 
         /// <summary>

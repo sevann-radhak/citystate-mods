@@ -11,7 +11,7 @@ namespace FireDepartment.Game
         private const int FireService = (int)ServiceType.Fire;
         private const int SwitchedOn = 6; // index in LotData.booleans
         private const float LowestQuality = 1f; // percent. 0 means a closed station
-        private const int MuchTrash = 3; // piles in front of the building
+        internal const int MuchTrash = 3; // piles in front of the building
         private const float FarthestNeighbour = 120f; // metres between the middles of two lots
 
         internal static int Month => World._.totalMonths;
@@ -28,10 +28,52 @@ namespace FireDepartment.Game
         }
 
         /// <summary>True for a private building that is ready. False for services, utilities, parks and free lots.</summary>
-        internal static bool CanBurn(LotUnit lot) => lot != null && lot.data.state == LotState.Built && lot.rci != RCI.S;
+        internal static bool IsPrivate(LotUnit lot) => lot != null && lot.data.state == LotState.Built && lot.rci != RCI.S;
+
+        /// <summary>True for a school, hospital or police station. Such a building is public: a fire damages it, but it is never lost.</summary>
+        internal static bool IsPublicService(LotUnit lot) => lot != null && lot.rci == RCI.S && IsPublicType(lot.serviceType);
+
+        /// <summary>True for a ready building that can take a fire: a private building or a public service.</summary>
+        internal static bool IsBurnable(LotUnit lot) => lot != null && lot.data.state == LotState.Built && (lot.rci != RCI.S || IsPublicService(lot));
+
+        /// <summary>True for a building that can burn now: every burnable building when the player allows public buildings to burn.</summary>
+        internal static bool CanBurn(LotUnit lot) => IsBurnable(lot) && (IsPrivate(lot) || Settings.Current.publicBuildings);
+
+        /// <summary>The text key that says why the building has no card on the fire safety map, or null when it can burn now.</summary>
+        internal static string WhyNoCard(LotUnit lot) =>
+            NoCardRules.Why(StageOf(lot.data.state), lot.rci == RCI.S, IsPublicService(lot), Settings.Current.publicBuildings);
+
+        private static LotStage StageOf(LotState state)
+        {
+            switch (state)
+            {
+                case LotState.Built: return LotStage.Ready;
+                case LotState.Constructing:
+                case LotState.Upgrading: return LotStage.InWork;
+                case LotState.Provisional:
+                case LotState.Vacant: return LotStage.Empty;
+                default: return LotStage.Abandoned;
+            }
+        }
+
+        private static bool IsPublicType(ServiceType type)
+        {
+            switch (type)
+            {
+                case ServiceType.Elementary:
+                case ServiceType.HighSchool:
+                case ServiceType.University:
+                case ServiceType.Hospital:
+                case ServiceType.Police:
+                    return true;
+                default:
+                    return false;
+            }
+        }
 
         internal static BuildingKind KindOf(LotUnit lot)
         {
+            if (IsPublicService(lot)) return BuildingKind.Public;
             switch (lot.rci)
             {
                 case RCI.C: return BuildingKind.Shop;
@@ -44,7 +86,7 @@ namespace FireDepartment.Game
         internal static bool IsOccupied(LotUnit lot) => lot.data.residents + lot.data.workers > 0;
 
         /// <summary>True while the lot has the same building as at the start of a fire.</summary>
-        internal static bool IsSameBuilding(LotUnit lot, int builtMonth) => CanBurn(lot) && lot.data.builtMonth == builtMonth;
+        internal static bool IsSameBuilding(LotUnit lot, int builtMonth) => IsBurnable(lot) && lot.data.builtMonth == builtMonth;
 
         /// <summary>All stations that are ready, open or not. The game makes the list in each pass over the city.</summary>
         internal static IReadOnlyList<LotUnit> Stations => LotManager.services?[FireService] ?? (IReadOnlyList<LotUnit>)Array.Empty<LotUnit>();
@@ -91,7 +133,7 @@ namespace FireDepartment.Game
         {
             // The game gives each building the best open station: near and not too busy. It looks at a building once in each
             // pass over the city, so a new station has no buildings for some time.
-            LotUnit station = Lot(lot.data.serviceSubTo[FireService]);
+            LotUnit station = IsPublicService(lot) ? null : Lot(lot.data.serviceSubTo[FireService]);
             if (station == null || station.serviceType != ServiceType.Fire || !IsOpen(station)) station = NearestOpenStation(lot);
             stationLot = station == null ? -1 : station.data.lotIndex;
             return ForecastFrom(station, lot, limitFactor);
@@ -126,6 +168,13 @@ namespace FireDepartment.Game
             return FireRules.Forecast(way.magnitude, drive, lot.data.floorsReal, Quality(station), NoCover.None, limitFactor);
         }
 
+        /// <summary>Quality of the station on this lot, as the choice of the crews reads it. 0 when there is no station.</summary>
+        internal static float QualityOfStation(int stationLot)
+        {
+            LotUnit station = Lot(stationLot);
+            return station == null ? 0f : Quality(station);
+        }
+
         // The game says 0 for a station with twice the work.
         private static float Quality(LotUnit station) => Mathf.Max(LowestQuality, LotUtils.GetServiceScore(station));
 
@@ -143,7 +192,7 @@ namespace FireDepartment.Game
             for (int i = 0; i < LotCount; i++)
             {
                 LotUnit other = Lot(i);
-                if (other == null || other == lot || !CanBurn(other)) continue;
+                if (other == null || other == lot || !IsPrivate(other)) continue;
                 if ((other.data.center - lot.data.center).sqrMagnitude > FarthestNeighbour * FarthestNeighbour) continue;
                 double gap = Gap(lot, other);
                 if (gap <= Spread.MaxGap) near.Add(new Spread.Neighbour(i, gap));

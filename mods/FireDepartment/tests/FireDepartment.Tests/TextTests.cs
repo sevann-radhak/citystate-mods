@@ -51,11 +51,27 @@ namespace FireDepartment.Tests
             Assert.True(seconds <= GuideRules.MaxSeconds, $"{language}: {seconds:0.0} s");
         }
 
+        // Release rule: the window covers the whole gap in 15 s, whatever version the player had. An empty version is 1.0.0.
+        [Theory]
+        [InlineData("")]
+        [InlineData("1.0.0")]
+        [InlineData("1.1.0")]
+        [InlineData("1.2.0")]
+        [InlineData("1.2.1")]
+        [InlineData("1.3.0")]
+        [InlineData("1.3.2")]
+        [InlineData("1.4.0")]
+        public void Each_last_seen_version_reads_its_English_news_in_15_seconds(string seen)
+        {
+            double seconds = GuideRules.Seconds(new[] { Languages["English"][GuideRules.NewsText(seen)] });
+            Assert.True(seconds <= GuideRules.MaxNewsSeconds, $"seen {seen}: {seconds:0.0} s");
+        }
+
         [Theory]
         [MemberData(nameof(AllLanguages))]
         public void What_s_new_takes_15_seconds_at_most(string language)
         {
-            foreach (string key in new[] { "fd_new_140", "fd_new_140_130", "fd_new_140_older", "fd_new_140_120", "fd_new_140_first" })
+            foreach (string key in new[] { "fd_new_150", "fd_new_150_130", "fd_new_150_older", "fd_new_150_first" })
             {
                 double seconds = GuideRules.Seconds(new[] { Languages[language][key] });
                 Assert.True(seconds <= GuideRules.MaxNewsSeconds, $"{language} {key}: {seconds:0.0} s");

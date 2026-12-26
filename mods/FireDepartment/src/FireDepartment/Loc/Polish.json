@@ -150,7 +150,7 @@
     },
     {
       "key": "fd_legend_lost",
-      "text": "Stracony: strażacy nie zdążą na czas"
+      "text": "Zagrożony: strażacy nie zdążą na czas"
     },
     {
       "key": "fd_opt_fires",
@@ -221,24 +221,128 @@
       "text": "Co nowego w Fire Department"
     },
     {
-      "key": "fd_new_140",
-      "text": "Nowość: własna remiza z czerwonej cegły! Wolne wozy czekają w otwartych garażach i wyjeżdżają do pożaru. Zbuduj nową remizę, aby ją zobaczyć."
+      "key": "fd_card_hint",
+      "text": "Kliknij budynek, aby zobaczyć, dlaczego ma taki kolor."
     },
     {
-      "key": "fd_new_140_130",
-      "text": "Nowość: remiza z czerwonej cegły z wozami w garażach. Zbuduj nową, aby ją zobaczyć. Także: ćwiczenia na mapie Bezpieczeństwo pożarowe, a pożary świecą całą noc."
+      "key": "fd_card_safe",
+      "text": "Bezpieczny"
     },
     {
-      "key": "fd_new_140_120",
-      "text": "Nowość: remiza z czerwonej cegły z wozami w garażach. Zbuduj nową, aby ją zobaczyć. Także: ćwiczenia pożarowe i woda z twoich wozów."
+      "key": "fd_card_uncertain",
+      "text": "Niepewny"
     },
     {
-      "key": "fd_new_140_older",
-      "text": "Nowość: remiza z czerwonej cegły z wozami w garażach. Zbuduj nową, aby ją zobaczyć. Także: ćwiczenia pożarowe, auta ustępujące drogi i woda z twoich wozów."
+      "key": "fd_card_lost",
+      "text": "Zagrożony"
     },
     {
-      "key": "fd_new_140_first",
-      "text": "Nowość: wozy strażackie! Czekają w garażach twojej nowej remizy z czerwonej cegły, jadą przez ruch uliczny i leją wodę. Wypróbuj ćwiczenie na mapie Bezpieczeństwo pożarowe."
+      "key": "fd_card_lost_public",
+      "text": "Spóźniona ekipa: duże zniszczenia"
+    },
+    {
+      "key": "fd_card_times",
+      "text": "Straż: {0} s na dojazd, {1} s na gaszenie. Masz czasu: {2} s."
+    },
+    {
+      "key": "fd_why_no_station",
+      "text": "Nie ma remizy strażackiej."
+    },
+    {
+      "key": "fd_fix_no_station",
+      "text": "Zbuduj ją w menu „Obiekty usług publicznych”."
+    },
+    {
+      "key": "fd_why_closed",
+      "text": "Remiza strażacka jest zamknięta."
+    },
+    {
+      "key": "fd_fix_closed",
+      "text": "Sprawdź jej załogę, budżet i przełącznik."
+    },
+    {
+      "key": "fd_why_no_road",
+      "text": "Żadna droga nie łączy tego budynku z remizą."
+    },
+    {
+      "key": "fd_fix_no_road",
+      "text": "Połącz oba z siecią drogową."
+    },
+    {
+      "key": "fd_why_safe",
+      "text": "Strażacy zdążą z zapasem {0} s."
+    },
+    {
+      "key": "fd_why_slow",
+      "text": "Remiza działa wolno: mało ludzi, niski budżet albo za dużo pracy."
+    },
+    {
+      "key": "fd_fix_slow",
+      "text": "Zwiększ załogę lub budżet albo dodaj remizę."
+    },
+    {
+      "key": "fd_why_far",
+      "text": "Remiza jest za daleko albo na drogach jest duży ruch."
+    },
+    {
+      "key": "fd_fix_far",
+      "text": "Zbuduj remizę bliżej."
+    },
+    {
+      "key": "fd_why_close_call",
+      "text": "Zostaje mało czasu: odległość, remiza i wysokość się sumują."
+    },
+    {
+      "key": "fd_fix_close_call",
+      "text": "Bliższa remiza zyskuje czas."
+    },
+    {
+      "key": "fd_why_tall",
+      "text": "Wysoki budynek: strażacy potrzebują więcej czasu."
+    },
+    {
+      "key": "fd_risk_factory",
+      "text": "Większe ryzyko pożaru: fabryka."
+    },
+    {
+      "key": "fd_risk_trash",
+      "text": "Większe ryzyko pożaru: śmieci przed budynkiem."
+    },
+    {
+      "key": "fd_risk_education",
+      "text": "Większe ryzyko pożaru: niskie wykształcenie."
+    },
+    {
+      "key": "fd_drill_here",
+      "text": "Ćwiczenie pożarowe tutaj"
+    },
+    {
+      "key": "fd_drill_here_no_crew",
+      "text": "Brak ćwiczeń tutaj: żadna straż nie dojedzie do tego budynku."
+    },
+    {
+      "key": "fd_opt_public",
+      "text": "Budynki publiczne mogą płonąć"
+    },
+    {
+      "key": "fd_kind_public",
+      "text": "Budynek publiczny"
+    },
+    {
+      "key": "fd_new_150",
+      "text": "Nowość: kliknij budynek na mapie Bezpieczeństwo pożarowe, by zobaczyć, dlaczego ma taki kolor, i uruchom tam ćwiczenie. Szkoły, szpitale i komisariaty mogą teraz płonąć. Nigdy nie spalają się doszczętnie."
+    },
+    {
+      "key": "fd_new_150_130",
+      "text": "Nowość: kliknij budynek na mapie Bezpieczeństwo pożarowe, by zobaczyć, dlaczego ma taki kolor. Budynki publiczne mogą płonąć, ale nigdy nie spalają się doszczętnie. Też nowość: ceglana remiza z wozami w garażach."
+    },
+    {
+      "key": "fd_new_150_older",
+      "text": "Nowość: kliknij budynek, by zobaczyć, dlaczego ma taki kolor. Budynki publiczne mogą płonąć, ale nigdy nie spalają się doszczętnie. Też: ceglana remiza z garażami, ćwiczenia pożarowe i woda z twoich wozów."
+    },
+    {
+      "key": "fd_new_150_first",
+      "text": "Nowość: wozy strażackie z twojej własnej ceglanej remizy! Kliknij budynek na mapie Bezpieczeństwo pożarowe, by zobaczyć, dlaczego ma taki kolor. Budynki publiczne też mogą płonąć, ale nigdy się nie zawalają."
     },
     {
       "key": "fd_guide_2",
@@ -250,7 +354,7 @@
     },
     {
       "key": "fd_guide_4",
-      "text": "Płomień w menu map (na dole po lewej) otwiera mapę bezpieczeństwa pożarowego: zielony to bezpieczny, czerwony to stracony. Uruchom tam ćwiczenie. Pożary zmienisz w opcjach moda."
+      "text": "Płomień w menu map otwiera mapę Bezpieczeństwo pożarowe. Zielony: bezpieczny. Żółty: niepewny. Czerwony: zagrożony. Kliknij budynek, by zobaczyć dlaczego, i uruchom tam ćwiczenie. Pożary zmienisz w opcjach."
     },
     {
       "key": "fd_guide_next",
@@ -345,6 +449,30 @@
       "text": "Remizy pochodzą z innego źródła: ten mod nie chroni ich w twoim zapisie."
     },
     {
+      "key": "fd_guard_title",
+      "text": "Remizy strażackie z gry"
+    },
+    {
+      "key": "fd_guard_text",
+      "text": "Gra ma teraz własne remizy strażackie. Aby uniknąć podwójnych pożarów, Fire Department wstrzymał swoje losowe pożary. Mapa, powody i ćwiczenia pożarowe nadal działają."
+    },
+    {
+      "key": "fd_guard_keep",
+      "text": "Zostaw wstrzymane"
+    },
+    {
+      "key": "fd_guard_use",
+      "text": "Włącz też pożary moda"
+    },
+    {
+      "key": "fd_guard_option",
+      "text": "Pożary z moda przy remizach z gry"
+    },
+    {
+      "key": "fd_guard_panel",
+      "text": "Gra ma własne remizy strażackie: losowe pożary tego moda są wstrzymane. Możesz to zmienić w opcjach."
+    },
+    {
       "key": "fd_lost_title",
       "text": "Nie przywrócono remiz strażackich"
     },
@@ -371,6 +499,26 @@
     {
       "key": "fd_vote_no",
       "text": "Nie, dziękuję"
+    },
+    {
+      "key": "fd_nocard_empty",
+      "text": "Nie ma tu jeszcze budynku."
+    },
+    {
+      "key": "fd_nocard_unfinished",
+      "text": "Ten budynek nie jest ukończony: nie może spłonąć."
+    },
+    {
+      "key": "fd_nocard_abandoned",
+      "text": "Ten budynek jest opuszczony: nie może spłonąć."
+    },
+    {
+      "key": "fd_nocard_service",
+      "text": "Ten rodzaj usługi lub park nigdy się nie pali."
+    },
+    {
+      "key": "fd_nocard_public_off",
+      "text": "Budynki publiczne nie mogą płonąć: opcja jest wyłączona."
     }
   ]
 }

@@ -13,6 +13,7 @@ namespace FireDepartment.Core
         private const double ShopWeight = 1.5;
         private const double OfficeWeight = 1.0;
         private const double HomeWeight = 1.0;
+        private const double PublicWeight = 1.0; // school, hospital, police station: exactly 1.0
 
         // Education: 1.2 at 0, 0.8 at 100.
         private const double EducationTop = 1.2;
@@ -27,6 +28,9 @@ namespace FireDepartment.Core
         /// <summary>Weight of a building: kind, estate share (0 to 1), education (0 to 100), and trash.</summary>
         public static double Weight(BuildingKind kind, double estateShare, double education, bool muchTrash)
         {
+            // A public building has weight 1.0 for any estate share, education and trash: no other factor applies.
+            if (kind == BuildingKind.Public) return PublicWeight;
+
             double type;
             switch (kind)
             {

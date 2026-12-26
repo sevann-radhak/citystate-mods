@@ -25,6 +25,7 @@ namespace FireDepartment.UI
 
         private static NoticeWindow current;
         private static bool otherSourceShown; // once in each session of the game
+        private static bool gameStationsShown; // once in each session, until a button is pressed
 
         private readonly RectTransform window;
         private readonly GameScreen openedWith = GameScreen.Now();
@@ -55,6 +56,21 @@ namespace FireDepartment.UI
 
         /// <summary>The note on another source has been shown in this session.</summary>
         internal static bool OtherSourceShown => otherSourceShown;
+
+        /// <summary>The note has been shown in this session.</summary>
+        internal static bool GameStationsShown => gameStationsShown;
+
+        /// <summary>
+        /// The question about the fire stations of the game. The buttons store the answer; a close stores nothing, so the random fires stay paused.
+        /// </summary>
+        internal static void OpenGameStations()
+        {
+            if (IsOpen) return;
+            gameStationsShown = true; // it counts as shown from now on, even when the player closes it
+            current = new NoticeWindow(Texts.Get("fd_guard_title"), Texts.Get("fd_guard_text"),
+                Texts.Get("fd_guard_keep"), () => FireGuard.Choose(GuardChoice.KeepPaused),
+                Texts.Get("fd_guard_use"), () => FireGuard.Choose(GuardChoice.UseModFires));
+        }
 
         /// <summary>The note on another source of fire stations: this mod does not protect them in the save.</summary>
         internal static void OpenOtherSource()

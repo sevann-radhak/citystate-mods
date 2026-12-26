@@ -20,47 +20,57 @@ namespace FireDepartment.UI
         private const float EdgeMargin = 140f; // at the right of the maps menu of the game
         private const float HelpHeight = 88f; // two lines
         private const float RowHeight = 56f;
-        private const float EventRowHeight = 60f;
+        private const float EventRowHeight = 56f;
         private const float SwatchSize = 32f;
+        private const float LegendRowHeight = 46f; // lower than a row of text, to leave room for the card
+        private const float FollowGap = 16f; // between the follow panel of City Challenges and the window
+        private const string FollowPanelName = "City Challenges follow panel"; // its holder on the screen canvas
         private const int Events = FireHistory.MaxEvents;
-        private const float Gap = 20f;
+        private const float Gap = 16f;
         private const float DrillHeight = 64f;
         private const float AnswerSeconds = 6f; // the answer of the drill button stays this long (real time)
-        // The help, the drill button, nine rows of texts with its answer, the events, three gaps. Without the line of another source.
-        private const float ContentHeight = HelpHeight + DrillHeight + 9 * RowHeight + Events * EventRowHeight + 3 * Gap;
+        // The help, the line of the trucks (two lines), the drill button, five rows of texts with its answer, three rows of the legend,
+        // the card of a chosen building, the events, three gaps.
+        // Without the line of another source.
+        private const float ContentHeight = 2 * HelpHeight + DrillHeight + 5 * RowHeight + 3 * LegendRowHeight + ReasonCard.Height + Events * EventRowHeight + 3 * Gap;
 
         private readonly Action onClosed;
         private readonly RectTransform window;
         private readonly TextMeshProUGUI safe, stations, year, units, answer;
+        private readonly TextMeshProUGUI notice; // null without a fire station of another source or of the game
         private readonly Button drillButton;
+        private readonly ReasonCard card;
         private readonly Button[] eventButtons = new Button[Events];
         private readonly float[] eventX = new float[Events];
         private readonly float[] eventZ = new float[Events];
         private float answerEnds = float.NegativeInfinity; // real time
+        private Vector2 placed = new Vector2(EdgeMargin, 0f); // where this class put the window: another place is the player's
 
         internal SafetyPanel(Action onClosed)
         {
             this.onClosed = onClosed;
-            bool otherSource = StationContent.Official; // the same for the whole scene
+            bool otherSource = StationContent.Official; // the same for the whole scene: the line is set at each refresh
             SGModUIResources kit = SGModUIResources._;
             window = kit.CreateWindow(Texts.Get("fd_map_title"), WindowWidth, ContentHeight + (otherSource ? HelpHeight : 0f) + 168f, out RectTransform content, onClosed);
             Texts.FitTitle(window);
             window.anchorMin = window.anchorMax = new Vector2(0f, 0.5f);
             window.pivot = new Vector2(0f, 0.5f);
-            window.anchoredPosition = new Vector2(EdgeMargin, 0f);
+            window.anchoredPosition = placed;
 
             Texts.Fit(kit.CreateLabel(content, Texts.Get("fd_panel_help"), 0f, 0f, ContentWidth, HelpHeight, 30f, TextAlignmentOptions.TopLeft, true), soft: true);
             float top = HelpHeight;
             if (otherSource)
             {
-                Texts.Fit(kit.CreateLabel(content, Texts.Get("fd_other_line"), 0f, top, ContentWidth, HelpHeight, 30f, TextAlignmentOptions.TopLeft, true), soft: true);
+                notice = kit.CreateLabel(content, "", 0f, top, ContentWidth, HelpHeight, 30f, TextAlignmentOptions.TopLeft, true);
+                Texts.Fit(notice, soft: true);
                 top += HelpHeight;
             }
             top += Gap;
             safe = Line(kit, content, ref top, 40f);
             stations = Line(kit, content, ref top, 32f);
             year = Line(kit, content, ref top, 32f);
-            units = Line(kit, content, ref top, 32f);
+            units = TwoLines(kit, content, ref top, 32f);
+            card = new ReasonCard(kit, content, ref top, () => Close());
             drillButton = kit.CreateButton(content, Texts.Get("fd_drill_button"), 0f, top, ContentWidth, DrillHeight, Drill, 32f);
             Texts.Fit(drillButton);
             top += DrillHeight;
@@ -83,16 +93,22 @@ namespace FireDepartment.UI
         /// <summary>A hidden panel keeps its place, and Escape passes it.</summary>
         internal bool Visible
         {
+            get => window.gameObject.activeSelf;
             set
             {
                 if (window.gameObject.activeSelf != value) window.gameObject.SetActive(value);
             }
         }
 
+        /// <summary>The player clicked a building on the map: its card, or the reason for no card, shows at the next refresh.</summary>
+        internal void ShowLot(LotUnit lot, string whyNoCard) => card.Show(lot, whyNoCard);
+
         internal void Close() => SGModUIResources.CloseWindow(window.gameObject, onClosed);
 
         internal void Refresh(FireRunner runner)
         {
+            ModLog.Try("Place of the fire safety window", KeepClear);
+
             Survey survey = runner.Survey;
             safe.text = survey.HasResult
                 ? Texts.Get("fd_panel_safe", Mathf.RoundToInt((float)survey.SafePercent))
@@ -102,6 +118,7 @@ namespace FireDepartment.UI
             int open = City.Stations.Count(City.IsOpen), all = City.Stations.Count(station => station != null);
             stations.text = World.godLoopFirstRun ? "" : Texts.Get("fd_panel_stations", open, all - open);
 
+            if (notice != null) notice.text = NoticeText();
             ShowDrillState(runner);
             if (Time.unscaledTime >= answerEnds) answer.text = "";
 
@@ -109,6 +126,7 @@ namespace FireDepartment.UI
             string noFires = numbers.Fires == 0 && survey.HasResult ? NoFiresText(runner.State) : null;
             year.text = noFires ?? Texts.Get("fd_panel_year", numbers.Fires, numbers.Saved, numbers.Lost);
             units.text = Texts.Get("fd_panel_units", runner.State.Fleet.Busy.Count, numbers.PutOut);
+            card.Refresh(runner);
 
             var events = runner.State.History.Events;
             for (int i = 0; i < Events; i++)
@@ -119,6 +137,42 @@ namespace FireDepartment.UI
                 eventZ[i] = events[i].Z;
                 eventButtons[i].GetComponentInChildren<TextMeshProUGUI>(true).text = EventText(events[i]);
             }
+        }
+
+        // City Challenges, when it is there, has a panel of followed challenges at the left too. The window moves to its right
+        // when they would cover each other, and back when there is no such panel. A window that the player dragged stays.
+        private void KeepClear()
+        {
+            if ((window.anchoredPosition - placed).sqrMagnitude > 1f) return;
+
+            var parent = (RectTransform)window.parent;
+            var wanted = new Vector2(EdgeMargin, 0f);
+            Transform holder = MainInterface._.uiCanvas.transform.Find(FollowPanelName);
+            if (holder != null)
+            {
+                Rect area = parent.rect;
+                Vector2 size = window.rect.size;
+                var own = new Rect(area.xMin + wanted.x, area.center.y - size.y / 2f, size.x, size.y);
+                var corners = new Vector3[4];
+                foreach (Transform child in holder)
+                {
+                    var other = child as RectTransform;
+                    if (other == null || !other.gameObject.activeInHierarchy) continue;
+                    other.GetWorldCorners(corners);
+                    Vector2 low = parent.InverseTransformPoint(corners[0]), high = parent.InverseTransformPoint(corners[2]);
+                    float right = high.x - area.xMin + FollowGap;
+                    if (own.Overlaps(Rect.MinMaxRect(low.x, low.y, high.x, high.y)) && right + size.x <= area.width) wanted.x = Mathf.Max(wanted.x, right);
+                }
+            }
+            if (window.anchoredPosition != wanted) window.anchoredPosition = wanted;
+            placed = wanted;
+        }
+
+        // The line under the help: the paused fires of the mod, or the stations of another source. Nothing when the mod's fires are used with the game's stations.
+        private static string NoticeText()
+        {
+            if (FireGuard.FiresPaused) return Texts.Get("fd_guard_panel");
+            return StationContent.Official && !FireGuard.GameStations ? Texts.Get("fd_other_line") : "";
         }
 
         // The button of the drill: its text says that a drill runs.
@@ -185,6 +239,7 @@ namespace FireDepartment.UI
                 case BuildingKind.Shop: return "fd_kind_shop";
                 case BuildingKind.Office: return "fd_kind_office";
                 case BuildingKind.Factory: return "fd_kind_factory";
+                case BuildingKind.Public: return "fd_kind_public";
                 default: return "fd_kind_home";
             }
         }
@@ -208,11 +263,20 @@ namespace FireDepartment.UI
             return text;
         }
 
+        // A line that goes on in a second one: a long translation would get too small to read in one line.
+        private static TextMeshProUGUI TwoLines(SGModUIResources kit, RectTransform content, ref float top, float size)
+        {
+            TextMeshProUGUI text = kit.CreateLabel(content, "", 0f, top, ContentWidth, HelpHeight, size, TextAlignmentOptions.Left, true);
+            Texts.Fit(text);
+            top += HelpHeight;
+            return text;
+        }
+
         private static void Legend(SGModUIResources kit, RectTransform content, ref float top, Color color, string key)
         {
-            kit.CreateImage(content, null, 0f, top + (RowHeight - SwatchSize) / 2f, SwatchSize, SwatchSize).color = color;
-            Texts.Fit(kit.CreateLabel(content, Texts.Get(key), SwatchSize + 16f, top, ContentWidth - SwatchSize - 16f, RowHeight, 30f));
-            top += RowHeight;
+            kit.CreateImage(content, null, 0f, top + (LegendRowHeight - SwatchSize) / 2f, SwatchSize, SwatchSize).color = color;
+            Texts.Fit(kit.CreateLabel(content, Texts.Get(key), SwatchSize + 16f, top, ContentWidth - SwatchSize - 16f, LegendRowHeight, 30f));
+            top += LegendRowHeight;
         }
     }
 }

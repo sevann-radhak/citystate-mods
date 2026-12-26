@@ -150,7 +150,7 @@
     },
     {
       "key": "fd_legend_lost",
-      "text": "Verloren: de brandweer komt niet op tijd"
+      "text": "Gevaar: de brandweer komt niet op tijd"
     },
     {
       "key": "fd_opt_fires",
@@ -221,24 +221,128 @@
       "text": "Wat is er nieuw in Fire Department"
     },
     {
-      "key": "fd_new_140",
-      "text": "Nieuw: je eigen brandweerkazerne van rode baksteen! Vrije wagens wachten in de open garages en rukken uit bij brand. Bouw een nieuwe kazerne om haar te zien."
+      "key": "fd_card_hint",
+      "text": "Klik op een gebouw om te zien waarom het die kleur heeft."
     },
     {
-      "key": "fd_new_140_130",
-      "text": "Nieuw: een kazerne van rode baksteen met wagens in de garages. Bouw een nieuwe om haar te zien. Ook: brandoefeningen op de kaart Brandveiligheid, en branden lichten de hele nacht op."
+      "key": "fd_card_safe",
+      "text": "Veilig"
     },
     {
-      "key": "fd_new_140_120",
-      "text": "Nieuw: een kazerne van rode baksteen met wagens in de garages. Bouw een nieuwe om haar te zien. Ook: brandoefeningen en water uit je wagens."
+      "key": "fd_card_uncertain",
+      "text": "Onzeker"
     },
     {
-      "key": "fd_new_140_older",
-      "text": "Nieuw: een kazerne van rode baksteen met wagens in de garages. Bouw een nieuwe om haar te zien. Ook: brandoefeningen, auto's die ruimte maken en water uit je wagens."
+      "key": "fd_card_lost",
+      "text": "Gevaar"
     },
     {
-      "key": "fd_new_140_first",
-      "text": "Nieuw: brandweerwagens! Ze wachten in de garages van je nieuwe kazerne van rode baksteen, rijden door het verkeer en spuiten water. Probeer een brandoefening op de kaart Brandveiligheid."
+      "key": "fd_card_lost_public",
+      "text": "Te laat: zware schade"
+    },
+    {
+      "key": "fd_card_times",
+      "text": "Brandweer: {0} s om aan te komen, {1} s om te blussen. Tijd die je hebt: {2} s."
+    },
+    {
+      "key": "fd_why_no_station",
+      "text": "Er is geen brandweerkazerne."
+    },
+    {
+      "key": "fd_fix_no_station",
+      "text": "Bouw er een in het menu Openbare voorzieningen."
+    },
+    {
+      "key": "fd_why_closed",
+      "text": "De brandweerkazerne is gesloten."
+    },
+    {
+      "key": "fd_fix_closed",
+      "text": "Controleer het personeel, het budget en de schakelaar."
+    },
+    {
+      "key": "fd_why_no_road",
+      "text": "Geen weg verbindt dit gebouw met een kazerne."
+    },
+    {
+      "key": "fd_fix_no_road",
+      "text": "Verbind beide met het wegennet."
+    },
+    {
+      "key": "fd_why_safe",
+      "text": "De brandweer is er met {0} s speling."
+    },
+    {
+      "key": "fd_why_slow",
+      "text": "De kazerne werkt traag: weinig personeel, een laag budget of te veel werk."
+    },
+    {
+      "key": "fd_fix_slow",
+      "text": "Verhoog het personeel of het budget, of bouw een kazerne erbij."
+    },
+    {
+      "key": "fd_why_far",
+      "text": "De kazerne staat te ver weg, of het verkeer is druk."
+    },
+    {
+      "key": "fd_fix_far",
+      "text": "Bouw een kazerne dichterbij."
+    },
+    {
+      "key": "fd_why_close_call",
+      "text": "Er is weinig tijd over: afstand, kazerne en hoogte tellen samen op."
+    },
+    {
+      "key": "fd_fix_close_call",
+      "text": "Een dichterbije kazerne wint tijd."
+    },
+    {
+      "key": "fd_why_tall",
+      "text": "Een hoog gebouw: de brandweer heeft meer tijd nodig."
+    },
+    {
+      "key": "fd_risk_factory",
+      "text": "Grotere brandkans: fabriek."
+    },
+    {
+      "key": "fd_risk_trash",
+      "text": "Grotere brandkans: afval voor het gebouw."
+    },
+    {
+      "key": "fd_risk_education",
+      "text": "Grotere brandkans: lage opleiding."
+    },
+    {
+      "key": "fd_drill_here",
+      "text": "Brandoefening hier"
+    },
+    {
+      "key": "fd_drill_here_no_crew",
+      "text": "Geen oefening hier: geen brandweer bereikt dit gebouw."
+    },
+    {
+      "key": "fd_opt_public",
+      "text": "Openbare gebouwen kunnen branden"
+    },
+    {
+      "key": "fd_kind_public",
+      "text": "Openbaar gebouw"
+    },
+    {
+      "key": "fd_new_150",
+      "text": "Nieuw: klik op een gebouw op de Brandveiligheidskaart om te zien waarom het die kleur heeft, en start er een oefening. Scholen, ziekenhuizen en politiebureaus kunnen nu vlam vatten. Ze branden nooit helemaal af."
+    },
+    {
+      "key": "fd_new_150_130",
+      "text": "Nieuw: klik op een gebouw op de Brandveiligheidskaart om te zien waarom het die kleur heeft. Openbare gebouwen kunnen branden, maar nooit afbranden. Ook nieuw: een bakstenen brandweerkazerne met wagens in de garages."
+    },
+    {
+      "key": "fd_new_150_older",
+      "text": "Nieuw: klik op een gebouw om te zien waarom het die kleur heeft. Openbare gebouwen kunnen branden, maar nooit afbranden. Ook: een bakstenen kazerne met garages, brandoefeningen en water van je wagens."
+    },
+    {
+      "key": "fd_new_150_first",
+      "text": "Nieuw: brandweerwagens uit je eigen bakstenen kazerne! Klik op een gebouw op de Brandveiligheidskaart om te zien waarom het die kleur heeft. Openbare gebouwen kunnen ook branden, maar ze storten nooit in."
     },
     {
       "key": "fd_guide_2",
@@ -250,7 +354,7 @@
     },
     {
       "key": "fd_guide_4",
-      "text": "De vlam in het kaartenmenu (linksonder) opent de brandveiligheidskaart: groen is veilig, rood is verloren. Start daar een brandoefening. Branden pas je aan in de mod-opties."
+      "text": "De vlam in het kaartenmenu opent de Brandveiligheidskaart. Groen: veilig. Geel: onzeker. Rood: gevaar. Klik op een gebouw om te zien waarom, en start er een oefening. Branden pas je aan in de opties."
     },
     {
       "key": "fd_guide_next",
@@ -345,6 +449,30 @@
       "text": "De brandweerkazernes komen uit een andere bron: deze mod beschermt ze niet in je spel."
     },
     {
+      "key": "fd_guard_title",
+      "text": "Brandweerkazernes van het spel"
+    },
+    {
+      "key": "fd_guard_text",
+      "text": "Het spel heeft nu eigen brandweerkazernes. Om dubbele branden te voorkomen, heeft Fire Department zijn willekeurige branden gepauzeerd. Kaart, redenen en brandoefeningen blijven werken."
+    },
+    {
+      "key": "fd_guard_keep",
+      "text": "Gepauzeerd houden"
+    },
+    {
+      "key": "fd_guard_use",
+      "text": "Ook die van de mod"
+    },
+    {
+      "key": "fd_guard_option",
+      "text": "Branden van de mod gebruiken met de kazernes van het spel"
+    },
+    {
+      "key": "fd_guard_panel",
+      "text": "Het spel heeft eigen brandweerkazernes: de willekeurige branden van deze mod zijn gepauzeerd. Je kunt dit wijzigen in de opties."
+    },
+    {
       "key": "fd_lost_title",
       "text": "Brandweerkazernes niet hersteld"
     },
@@ -371,6 +499,26 @@
     {
       "key": "fd_vote_no",
       "text": "Nee, bedankt"
+    },
+    {
+      "key": "fd_nocard_empty",
+      "text": "Hier staat nog geen gebouw."
+    },
+    {
+      "key": "fd_nocard_unfinished",
+      "text": "Dit gebouw is niet af: het kan niet branden."
+    },
+    {
+      "key": "fd_nocard_abandoned",
+      "text": "Dit gebouw is verlaten: het kan niet branden."
+    },
+    {
+      "key": "fd_nocard_service",
+      "text": "Dit soort dienst of park vat nooit vlam."
+    },
+    {
+      "key": "fd_nocard_public_off",
+      "text": "Openbare gebouwen kunnen niet branden: de optie staat uit."
     }
   ]
 }
