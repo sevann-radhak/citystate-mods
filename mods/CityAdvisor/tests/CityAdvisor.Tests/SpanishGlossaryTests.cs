@@ -39,8 +39,11 @@ namespace CityAdvisor.Tests
                 var rx = new Regex(pattern);
                 foreach (var pair in spanish)
                 {
-                    // "hogar" is the word of the home story only (2.2.0): the story keys say "hogar" on purpose.
-                    if (pattern == StoryWordPattern && pair.Key.StartsWith("cityadvisor.story.", System.StringComparison.Ordinal))
+                    // "hogar" is the word of the home story only (2.2.0): the story keys say "hogar" on purpose, and so do the
+                    // story's news title and its part name in the Story switch.
+                    if (pattern == StoryWordPattern && (pair.Key.StartsWith("cityadvisor.story.", System.StringComparison.Ordinal)
+                        || pair.Key.StartsWith("cityadvisor.whatsnew.v220.story.", System.StringComparison.Ordinal)
+                        || pair.Key == "cityadvisor.contract.story"))
                     {
                         continue;
                     }

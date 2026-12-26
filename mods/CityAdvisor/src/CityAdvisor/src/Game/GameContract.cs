@@ -39,9 +39,10 @@ namespace CityAdvisor.src.Game
             bool lotCheck = Run("lot check members", log, () => Has(GameMembers.LotCheck));
             bool widening = Run("widening members", log, () => Has(GameMembers.Widening));   // 1.7.0 B5.7
             bool growth = Run("growth members", log, () => Has(GameMembers.Growth));          // 1.7.0 C6
+            bool story = Run("household story members", log, () => Has(StoryMembers.All));    // 2.2.0
             _ = Run("land tax fields", log, () => Has(GameMembers.LandTax));                  // 1.9.0 B: optional, only a log line
 
-            return new ContractState { Alerts = alerts, Fleet = fleet, Menus = menus, Wealth = wealth, Classes = classes, LotCheck = lotCheck, Widening = widening, Growth = growth };
+            return new ContractState { Alerts = alerts, Fleet = fleet, Menus = menus, Wealth = wealth, Classes = classes, LotCheck = lotCheck, Widening = widening, Growth = growth, Story = story };
         }
 
         /// <summary>True when the game has every member of the list; otherwise their names are kept for the log line.</summary>

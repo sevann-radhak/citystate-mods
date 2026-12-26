@@ -2126,7 +2126,7 @@
     },
     {
       "key": "cityadvisor.welcome.s5.body",
-      "text": "Clique em uma casa, um negócio ou um lote vazio: veja o que ele precisa. Pressione {0} para os marcadores. A engrenagem abre as opções e este tutorial."
+      "text": "Clique em uma casa para ler sua história, ou em um negócio ou lote vazio para ver o que precisa. {0}: marcadores. A engrenagem abre opções e tutorial."
     },
     {
       "key": "cityadvisor.config.showTour",
@@ -4598,7 +4598,7 @@
     },
     {
       "key": "cityadvisor.home.unfold",
-      "text": "Ver a riqueza do edifício"
+      "text": "Ver o cartão da casa"
     },
     {
       "key": "cityadvisor.home.formulaChanged",
@@ -4786,7 +4786,7 @@
     },
     {
       "key": "cityadvisor.settings.homeCard",
-      "text": "Cartão de riqueza"
+      "text": "Cartão da casa"
     },
     {
       "key": "cityadvisor.class.state.stable",
@@ -5807,6 +5807,18 @@
     {
       "key": "cityadvisor.whatsnew.v210.private.body",
       "text": "Veja seus alunos e as vagas livres."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v220.story.title",
+      "text": "A história de um domicílio"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v220.story.body",
+      "text": "Clique em uma casa e em História: trabalho, viagem e escola."
+    },
+    {
+      "key": "cityadvisor.contract.story",
+      "text": "história do domicílio"
     }
   ]
 }

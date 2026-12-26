@@ -2126,7 +2126,7 @@
     },
     {
       "key": "cityadvisor.welcome.s5.body",
-      "text": "点击住宅、商业建筑或空地：查看它需要什么。按 {0} 显示地图标记。齿轮打开选项和本教程。"
+      "text": "点击住宅：阅读住户的故事。点击商业建筑或空地：查看它需要什么。按 {0} 显示地图标记。齿轮打开选项和本教程。"
     },
     {
       "key": "cityadvisor.config.showTour",
@@ -4598,7 +4598,7 @@
     },
     {
       "key": "cityadvisor.home.unfold",
-      "text": "查看建筑的财富"
+      "text": "显示住宅卡片"
     },
     {
       "key": "cityadvisor.home.formulaChanged",
@@ -4786,7 +4786,7 @@
     },
     {
       "key": "cityadvisor.settings.homeCard",
-      "text": "住宅财富卡片"
+      "text": "住宅卡片"
     },
     {
       "key": "cityadvisor.class.state.stable",
@@ -5807,6 +5807,18 @@
     {
       "key": "cityadvisor.whatsnew.v210.private.body",
       "text": "查看其学生和空余名额。"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v220.story.title",
+      "text": "一户人的故事"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v220.story.body",
+      "text": "点击住宅，再点“故事”：工作、出行、学校以及阻碍。"
+    },
+    {
+      "key": "cityadvisor.contract.story",
+      "text": "住户故事"
     }
   ]
 }

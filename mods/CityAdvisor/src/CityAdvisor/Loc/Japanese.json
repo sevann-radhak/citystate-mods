@@ -2126,7 +2126,7 @@
     },
     {
       "key": "cityadvisor.welcome.s5.body",
-      "text": "住宅、事業所、空き地をクリック: 必要なものがわかります。{0} でマップのマーカー。歯車でオプションとこのツアーを開きます。"
+      "text": "住宅をクリックすると世帯の物語、事業所や空き地では必要なものがわかります。{0} でマップのマーカー。歯車でオプションとこのツアーを開きます。"
     },
     {
       "key": "cityadvisor.config.showTour",
@@ -4598,7 +4598,7 @@
     },
     {
       "key": "cityadvisor.home.unfold",
-      "text": "建物の富を表示"
+      "text": "住宅カードを表示"
     },
     {
       "key": "cityadvisor.home.formulaChanged",
@@ -4786,7 +4786,7 @@
     },
     {
       "key": "cityadvisor.settings.homeCard",
-      "text": "住宅の豊かさカード"
+      "text": "住宅カード"
     },
     {
       "key": "cityadvisor.class.state.stable",
@@ -5807,6 +5807,18 @@
     {
       "key": "cityadvisor.whatsnew.v210.private.body",
       "text": "生徒数と空き枠を確認できます。"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v220.story.title",
+      "text": "ある世帯の物語"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v220.story.body",
+      "text": "住宅をクリックして「物語」へ: 仕事、通勤、学校、妨げているもの。"
+    },
+    {
+      "key": "cityadvisor.contract.story",
+      "text": "世帯の物語"
     }
   ]
 }

@@ -25,7 +25,7 @@ namespace CityAdvisor.src.Core.Robustness
             Fields("Census", "_", "households"),
             Fields("TrafficManager", "allPaths", "allAgents"),
             Methods("TrafficManager", "GetPathTravelTime"),
-            Fields("TrafficAgent", "state", "pathIndex", "goingToWork", "activity"),
+            Fields("TrafficAgent", "state", "pathIndex", "goingToWork", "activity", "householdType", "commute", "homeLotIndex", "householdIndex"),
             Fields("Activities", "_", "rules"),
             Fields("ActivityRule", "goingKey", "atKey"));
 

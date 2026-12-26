@@ -2126,7 +2126,7 @@
     },
     {
       "key": "cityadvisor.welcome.s5.body",
-      "text": "주택, 사업장 또는 빈 필지를 클릭하면 필요한 것을 볼 수 있습니다. {0}을 누르면 지도 마커가 나옵니다. 톱니바퀴는 옵션과 이 안내를 엽니다."
+      "text": "주택을 클릭하면 가구의 이야기를, 사업장이나 빈 필지를 클릭하면 필요한 것을 볼 수 있습니다. {0}을 누르면 지도 마커가 나옵니다. 톱니바퀴는 옵션과 이 안내를 엽니다."
     },
     {
       "key": "cityadvisor.config.showTour",
@@ -4598,7 +4598,7 @@
     },
     {
       "key": "cityadvisor.home.unfold",
-      "text": "건물의 부 보기"
+      "text": "주택 카드 보기"
     },
     {
       "key": "cityadvisor.home.formulaChanged",
@@ -4786,7 +4786,7 @@
     },
     {
       "key": "cityadvisor.settings.homeCard",
-      "text": "주택 부 카드"
+      "text": "주택 카드"
     },
     {
       "key": "cityadvisor.class.state.stable",
@@ -5807,6 +5807,18 @@
     {
       "key": "cityadvisor.whatsnew.v210.private.body",
       "text": "학생 수와 빈자리를 확인하세요."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v220.story.title",
+      "text": "한 가구의 이야기"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v220.story.body",
+      "text": "주택을 클릭하고 이야기를 누르세요: 직장, 이동, 학교, 발목을 잡는 것."
+    },
+    {
+      "key": "cityadvisor.contract.story",
+      "text": "가구 이야기"
     }
   ]
 }

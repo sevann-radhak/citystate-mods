@@ -2126,7 +2126,7 @@
     },
     {
       "key": "cityadvisor.welcome.s5.body",
-      "text": "Klik op een woning, zaak of kavel: zie wat nodig is. Druk op {0} voor kaartmarkeringen. Tandwiel opent opties en deze tour."
+      "text": "Klik op een woning voor het verhaal, op een zaak of kavel voor wat nodig is. {0}: kaartmarkeringen. Tandwiel: opties en tour."
     },
     {
       "key": "cityadvisor.config.showTour",
@@ -4598,7 +4598,7 @@
     },
     {
       "key": "cityadvisor.home.unfold",
-      "text": "Toon de rijkdom van het gebouw"
+      "text": "Toon de woningkaart"
     },
     {
       "key": "cityadvisor.home.formulaChanged",
@@ -4786,7 +4786,7 @@
     },
     {
       "key": "cityadvisor.settings.homeCard",
-      "text": "Welvaartskaart"
+      "text": "Woningkaart"
     },
     {
       "key": "cityadvisor.class.state.stable",
@@ -5807,6 +5807,18 @@
     {
       "key": "cityadvisor.whatsnew.v210.private.body",
       "text": "Bekijk hun leerlingen en vrije plaatsen."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v220.story.title",
+      "text": "Verhaal van een huishouden"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v220.story.body",
+      "text": "Klik op een woning, dan Verhaal: werk, reis en school."
+    },
+    {
+      "key": "cityadvisor.contract.story",
+      "text": "verhaal van het huishouden"
     }
   ]
 }

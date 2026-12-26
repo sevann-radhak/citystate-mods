@@ -2122,7 +2122,7 @@
     },
     {
       "key": "cityadvisor.welcome.s5.body",
-      "text": "Click a home, a business or an empty lot: see what it needs. Press {0} for map markers. The gear opens options and this tour."
+      "text": "Click a home for its story, a business or empty lot for what it needs. {0}: map markers. The gear opens options and this tour."
     },
     {
       "key": "cityadvisor.config.showTour",
@@ -4594,7 +4594,7 @@
     },
     {
       "key": "cityadvisor.home.unfold",
-      "text": "Show the building's wealth"
+      "text": "Show the home card"
     },
     {
       "key": "cityadvisor.home.formulaChanged",
@@ -4782,7 +4782,7 @@
     },
     {
       "key": "cityadvisor.settings.homeCard",
-      "text": "Home wealth card"
+      "text": "Home card"
     },
     {
       "key": "cityadvisor.class.state.stable",
@@ -5803,6 +5803,18 @@
     {
       "key": "cityadvisor.whatsnew.v210.private.body",
       "text": "See their pupils and free places."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v220.story.title",
+      "text": "The story of a household"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v220.story.body",
+      "text": "Click a home, then Story: work, trip, school and what holds it back."
+    },
+    {
+      "key": "cityadvisor.contract.story",
+      "text": "household story"
     }
   ]
 }

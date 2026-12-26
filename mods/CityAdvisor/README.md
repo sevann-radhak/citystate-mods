@@ -2,7 +2,16 @@
 
 A read-only advisor for Citystate Metropolis. It shows public services, explains problems, and proposes where to build next. It never changes the city.
 
-**Version:** 2.1.0 · **Languages:** 14 · **Tests:** 2175 (+29 local contract tests) · **License:** MIT
+**Version:** 2.2.0 · **Languages:** 14 · **Tests:** 2319 (+32 local contract tests) · **License:** MIT
+
+## Changes in 2.2.0
+
+- **The story of a household.** The home card has two views: Wealth and Story. Story tells where the household works, how it travels and the minutes of the trip, the schools of its building, and what holds it back or what comes next. The blocker is the same one that the Wealth view shows, except when the household has no job.
+- **Now.** One line says what the household does at this moment, with the game's own text.
+- **Every household.** The card starts with the household chosen in the game's list. Two arrows go to the previous and the next one.
+- **See workplace, See school.** The camera goes there. The card stays on the home.
+- **Only real data.** The game does not know the children, the ages or the past of a household, so the story does not mention them. If a game update changes the data, the Story view switches off and the Wealth view stays.
+- **Tutorials.** What's new: one 2.2.0 card, at most 15 s from any older version. The last step of the welcome tour names the story and the tour stays within 30 s.
 
 ## Changes in 2.1.0
 
@@ -13,7 +22,7 @@ A read-only advisor for Citystate Metropolis. It shows public services, explains
 
 ## Coming next
 
-- **The story of a household.** Click a home and see where its people work, how they travel, their school and what holds them back.
+- **A yearly report of your city.** Its achievements, its problems and what changed in the year, told like a newspaper.
 
 Plans can change. Tell me in the Steam comments what you want to see next!
 

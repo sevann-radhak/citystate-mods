@@ -2126,7 +2126,7 @@
     },
     {
       "key": "cityadvisor.welcome.s5.body",
-      "text": "Clicca su una casa, un'attività o un lotto vuoto: vedi cosa serve. Premi {0} per i marcatori. L'ingranaggio apre le opzioni e questo tour."
+      "text": "Clicca su una casa: leggi la sua storia. Su un'attività o un lotto vuoto: vedi cosa serve. {0}: marcatori. L'ingranaggio apre opzioni e tour."
     },
     {
       "key": "cityadvisor.config.showTour",
@@ -4598,7 +4598,7 @@
     },
     {
       "key": "cityadvisor.home.unfold",
-      "text": "Mostra la ricchezza dell'edificio"
+      "text": "Mostra la scheda della casa"
     },
     {
       "key": "cityadvisor.home.formulaChanged",
@@ -4786,7 +4786,7 @@
     },
     {
       "key": "cityadvisor.settings.homeCard",
-      "text": "Scheda ricchezza"
+      "text": "Scheda della casa"
     },
     {
       "key": "cityadvisor.class.state.stable",
@@ -5807,6 +5807,18 @@
     {
       "key": "cityadvisor.whatsnew.v210.private.body",
       "text": "Vedi i loro alunni e i posti liberi."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v220.story.title",
+      "text": "La storia di un nucleo"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v220.story.body",
+      "text": "Clicca su una casa, poi Storia: lavoro, viaggio, scuola e cosa lo frena."
+    },
+    {
+      "key": "cityadvisor.contract.story",
+      "text": "storia del nucleo"
     }
   ]
 }

@@ -254,7 +254,13 @@ namespace CityAdvisor.src.UI
             }
         }
 
-        private static Sprite arrowUp, arrowDown, flat, star;
+        private static Sprite arrowUp, arrowDown, arrowLeft, arrowRight, flat, star;
+
+        /// <summary>2.2.0: an arrow pointing left (the previous household). Drawn by turning the shape, not the transform: its pivot is a corner.</summary>
+        public static Sprite ArrowLeft => arrowLeft != null ? arrowLeft : (arrowLeft = MakeSharp(32, (x, y) => Arrow(y, -x)));
+
+        /// <summary>2.2.0: an arrow pointing right (the next household).</summary>
+        public static Sprite ArrowRight => arrowRight != null ? arrowRight : (arrowRight = MakeSharp(32, (x, y) => Arrow(y, x)));
 
         /// <summary>A trend arrow pointing up. Drawn at 32 px with 4 x 4 samples, so it is sharp at 24 to 30 px.</summary>
         public static Sprite ArrowUp => arrowUp != null ? arrowUp : (arrowUp = MakeSharp(32, (x, y) => Arrow(x, y)));

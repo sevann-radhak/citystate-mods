@@ -2122,7 +2122,7 @@
     },
     {
       "key": "cityadvisor.welcome.s5.body",
-      "text": "Haz clic en una vivienda, un negocio o una parcela vacía: ves qué necesita. Pulsa {0} para los marcadores del mapa. El engranaje abre las opciones y este tour."
+      "text": "Haz clic en una vivienda para leer su historia, o en un negocio o parcela vacía para ver qué necesita. Pulsa {0} para los marcadores. El engranaje abre las opciones y este tour."
     },
     {
       "key": "cityadvisor.config.showTour",
@@ -4594,7 +4594,7 @@
     },
     {
       "key": "cityadvisor.home.unfold",
-      "text": "Ver riqueza del edificio"
+      "text": "Ver la tarjeta de la vivienda"
     },
     {
       "key": "cityadvisor.home.formulaChanged",
@@ -4782,7 +4782,7 @@
     },
     {
       "key": "cityadvisor.settings.homeCard",
-      "text": "Tarjeta de riqueza"
+      "text": "Tarjeta de la vivienda"
     },
     {
       "key": "cityadvisor.class.state.stable",
@@ -5803,6 +5803,18 @@
     {
       "key": "cityadvisor.whatsnew.v210.private.body",
       "text": "Mira sus alumnos y plazas."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v220.story.title",
+      "text": "La historia de un hogar"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v220.story.body",
+      "text": "Haz clic en una vivienda y en Historia: trabajo, viaje y escuela."
+    },
+    {
+      "key": "cityadvisor.contract.story",
+      "text": "historia del hogar"
     }
   ]
 }

@@ -26,6 +26,9 @@ namespace CityAdvisor.src.Core.Robustness
         /// <summary>The growth list of a business (1.7.0 C6) matches the game's functions. False: no list for businesses.</summary>
         public bool Growth { get; init; } = true;
 
+        /// <summary>The household story (2.2.0) matches the game's household, traffic and agent members. False: the card has no Story tab.</summary>
+        public bool Story { get; init; } = true;
+
         /// <summary>The watched game methods that other mods patch (design 2.2). Empty when none.</summary>
         public IReadOnlyList<PatchHit> Patches { get; init; } = new PatchHit[0];
 
@@ -54,6 +57,7 @@ namespace CityAdvisor.src.Core.Robustness
                 Investment = Investment && found.Investment,
                 Widening = Widening && found.Widening,
                 Growth = Growth && found.Growth,
+                Story = Story && found.Story,
             };
         }
 
@@ -70,6 +74,7 @@ namespace CityAdvisor.src.Core.Robustness
             if (!Wealth) { keys.Add("cityadvisor.contract.wealth"); }
             if (!Classes) { keys.Add("cityadvisor.contract.classes"); }
             if (!LotCheck) { keys.Add("cityadvisor.contract.lotCheck"); }
+            if (!Story) { keys.Add(CityAdvisor.src.Core.Localization.TextKeys.ContractStory); }
             return keys;
         }
     }

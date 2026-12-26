@@ -2126,7 +2126,7 @@
     },
     {
       "key": "cityadvisor.welcome.s5.body",
-      "text": "Bir eve, işletmeye veya boş parsele tıklayın: neye ihtiyacı olduğunu görün. Harita işaretçileri için {0} tuşuna basın. Dişli seçenekleri ve bu turu açar."
+      "text": "Hikâyesini okumak için bir eve, neye ihtiyacı olduğunu görmek için bir işletmeye veya boş parsele tıklayın. Harita işaretçileri: {0}. Dişli seçenekleri ve bu turu açar."
     },
     {
       "key": "cityadvisor.config.showTour",
@@ -4598,7 +4598,7 @@
     },
     {
       "key": "cityadvisor.home.unfold",
-      "text": "Binanın zenginliğini göster"
+      "text": "Ev kartını göster"
     },
     {
       "key": "cityadvisor.home.formulaChanged",
@@ -4786,7 +4786,7 @@
     },
     {
       "key": "cityadvisor.settings.homeCard",
-      "text": "Zenginlik kartı"
+      "text": "Ev kartı"
     },
     {
       "key": "cityadvisor.class.state.stable",
@@ -5807,6 +5807,18 @@
     {
       "key": "cityadvisor.whatsnew.v210.private.body",
       "text": "Öğrencilerini ve boş yerlerini gör."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v220.story.title",
+      "text": "Bir hanenin hikâyesi"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v220.story.body",
+      "text": "Bir eve, sonra Hikâye sekmesine tıklayın: iş, yol, okul ve onu engelleyen şey."
+    },
+    {
+      "key": "cityadvisor.contract.story",
+      "text": "hane hikâyesi"
     }
   ]
 }

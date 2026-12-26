@@ -2126,7 +2126,7 @@
     },
     {
       "key": "cityadvisor.welcome.s5.body",
-      "text": "Нажмите на дом, предприятие или пустой участок: увидите, что ему нужно. Нажмите {0}, чтобы показать метки на карте. Шестерёнка открывает настройки и этот обзор."
+      "text": "Нажмите на дом, чтобы узнать его историю, на предприятие или пустой участок — что ему нужно. {0}: метки на карте. Шестерёнка открывает настройки и этот обзор."
     },
     {
       "key": "cityadvisor.config.showTour",
@@ -4598,7 +4598,7 @@
     },
     {
       "key": "cityadvisor.home.unfold",
-      "text": "Показать достаток здания"
+      "text": "Показать карточку дома"
     },
     {
       "key": "cityadvisor.home.formulaChanged",
@@ -4786,7 +4786,7 @@
     },
     {
       "key": "cityadvisor.settings.homeCard",
-      "text": "Карточка достатка"
+      "text": "Карточка дома"
     },
     {
       "key": "cityadvisor.class.state.stable",
@@ -5807,6 +5807,18 @@
     {
       "key": "cityadvisor.whatsnew.v210.private.body",
       "text": "Смотрите учеников и свободные места."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v220.story.title",
+      "text": "История домохозяйства"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v220.story.body",
+      "text": "Нажмите на дом, затем «История»: работа, дорога, школа и что ему мешает."
+    },
+    {
+      "key": "cityadvisor.contract.story",
+      "text": "история домохозяйства"
     }
   ]
 }

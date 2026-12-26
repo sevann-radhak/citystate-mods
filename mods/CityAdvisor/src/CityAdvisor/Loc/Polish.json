@@ -2126,7 +2126,7 @@
     },
     {
       "key": "cityadvisor.welcome.s5.body",
-      "text": "Kliknij dom, firmę lub pustą działkę: zobaczysz, czego potrzebuje. Naciśnij {0}, aby pokazać znaczniki na mapie. Zębatka otwiera opcje i ten samouczek."
+      "text": "Kliknij dom, aby poznać historię mieszkańców, a firmę lub pustą działkę, aby zobaczyć, czego potrzebuje. Naciśnij {0}, aby pokazać znaczniki. Zębatka otwiera opcje i ten samouczek."
     },
     {
       "key": "cityadvisor.config.showTour",
@@ -4598,7 +4598,7 @@
     },
     {
       "key": "cityadvisor.home.unfold",
-      "text": "Pokaż zamożność budynku"
+      "text": "Pokaż kartę domu"
     },
     {
       "key": "cityadvisor.home.formulaChanged",
@@ -4786,7 +4786,7 @@
     },
     {
       "key": "cityadvisor.settings.homeCard",
-      "text": "Karta zamożności"
+      "text": "Karta domu"
     },
     {
       "key": "cityadvisor.class.state.stable",
@@ -5807,6 +5807,18 @@
     {
       "key": "cityadvisor.whatsnew.v210.private.body",
       "text": "Zobacz uczniów i wolne miejsca."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v220.story.title",
+      "text": "Historia gospodarstwa domowego"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v220.story.body",
+      "text": "Kliknij dom, potem Historia: praca, dojazd, szkoła i to, co je hamuje."
+    },
+    {
+      "key": "cityadvisor.contract.story",
+      "text": "historia gospodarstwa domowego"
     }
   ]
 }

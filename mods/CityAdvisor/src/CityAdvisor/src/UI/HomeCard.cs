@@ -40,6 +40,9 @@ namespace CityAdvisor.src.UI
         private Action onHide;
         private Action onUnfold;
         private Action<HomeClass> onSeeClass;
+        private Action<bool> onStory;    // 2.2.0: the tab: true = Story, false = Wealth
+        private Action<int> onStep;      // 2.2.0: an arrow: -1 previous, +1 next
+        private Action<int> onGo;        // 2.2.0: "See workplace" or "See school": the lot to go to
         private bool dragged;
         private bool folded;
         private string shownKey;
@@ -54,7 +57,11 @@ namespace CityAdvisor.src.UI
         /// <param name="hideClicked">The button "See its class": the card hides for this home only.</param>
         /// <param name="seeClassClicked">The button "See its class": opens the outlook of the class.</param>
         /// <param name="unfoldClicked">The folded button: the card opens again.</param>
-        public void Create(RectTransform canvas, Action foldClicked, Action hideClicked, Action<HomeClass> seeClassClicked, Action unfoldClicked)
+        /// <param name="storyClicked">2.2.0: a tab of the card: true opens Story, false opens Wealth.</param>
+        /// <param name="stepClicked">2.2.0: an arrow of the story: -1 the previous household, +1 the next one.</param>
+        /// <param name="goClicked">2.2.0: "See workplace" or "See school": the lot the camera goes to.</param>
+        public void Create(RectTransform canvas, Action foldClicked, Action hideClicked, Action<HomeClass> seeClassClicked, Action unfoldClicked,
+            Action<bool> storyClicked = null, Action<int> stepClicked = null, Action<int> goClicked = null)
         {
             Destroy();
             if (canvas == null)
@@ -66,6 +73,9 @@ namespace CityAdvisor.src.UI
             onHide = hideClicked;
             onSeeClass = seeClassClicked;
             onUnfold = unfoldClicked;
+            onStory = storyClicked;
+            onStep = stepClicked;
+            onGo = goClicked;
             GameObject go = new("CA Home Card", typeof(RectTransform));
             go.transform.SetParent(canvas, false);
             root = (RectTransform)go.transform;
@@ -91,7 +101,8 @@ namespace CityAdvisor.src.UI
         /// <param name="model">The texts and numbers of the home.</param>
         /// <param name="text">For the labels that are not in the model.</param>
         /// <param name="seeClass">True: the button to the outlook of the class.</param>
-        public void Set(HomeCardModel model, TextFormatter text, bool seeClass)
+        /// <param name="story">2.2.0: the story part of the home (null: no tabs, the card is the Wealth view of 2.1).</param>
+        public void Set(HomeCardModel model, TextFormatter text, bool seeClass, HomeStoryView story = null)
         {
             if (root == null || model == null)
             {
@@ -99,10 +110,12 @@ namespace CityAdvisor.src.UI
             }
 
             folded = false;
-            string key = model.Key + "|" + ListKey(model.LotList) + "|" + seeClass + "|" + ServicePanel.TextScale.ToString("0.00") + (int)Palette.Theme;
+            string wealthKey = model.Key + "|" + ListKey(model.LotList) + "|" + seeClass;
+            string tabs = text.Get(StoryKeys.TabWealth) + "/" + text.Get(StoryKeys.TabStory);
+            string key = HomeStoryView.CardKey(story, wealthKey, tabs) + "|" + ServicePanel.TextScale.ToString("0.00") + (int)Palette.Theme;
             if (key != shownKey)
             {
-                Build(model, text, seeClass);
+                Build(model, text, seeClass, story);
                 shownKey = key;
             }
             if (!root.gameObject.activeSelf)
@@ -216,7 +229,7 @@ namespace CityAdvisor.src.UI
             root.SetAsLastSibling();
         }
 
-        private void Build(HomeCardModel model, TextFormatter text, bool seeClass)
+        private void Build(HomeCardModel model, TextFormatter text, bool seeClass, HomeStoryView story)
         {
             for (int i = root.childCount - 1; i >= 0; i--)
             {
@@ -231,9 +244,17 @@ namespace CityAdvisor.src.UI
             drag.Target = root;
             drag.Moved = () => dragged = true;
             _ = ServicePanel.SecondaryButton(bar.transform, "–", Width - 58f, 10f, 48f, 48f, 28, () => onFold?.Invoke());   // 1.9.0 A: folds, not hides
+            if (story != null)
+            {
+                Tabs(bar.transform, text, story.Open);   // 2.2.0: Wealth | Story, in the title bar
+            }
 
             float y = TitleHeight + 4f;
-            if (model.Hidden)
+            if (story is { Open: true })
+            {
+                y = Story(story, text, y);   // 2.2.0: the story replaces the wealth view; the tabs stay above
+            }
+            else if (model.Hidden)
             {
                 y += Title(model, y, Inner);
                 y += Wrapped(model.HiddenText, Pad, y, Inner, 30, Palette.Ink);
@@ -265,6 +286,92 @@ namespace CityAdvisor.src.UI
             height = y + Pad;
             root.sizeDelta = new Vector2(Width, height);
             _ = Ui.Glass(root, Width, height);   // The glass is the back; it takes the clicks, so they do not reach the map
+        }
+
+        /// <summary>2.2.0: the two tabs of the title bar. The active one does nothing when pressed.</summary>
+        private void Tabs(Transform bar, TextFormatter text, bool storyOpen)
+        {
+            float x = Pad;
+            x += TabButton(bar, text.Get(StoryKeys.TabWealth), x, !storyOpen, false) + 8f;
+            _ = TabButton(bar, text.Get(StoryKeys.TabStory), x, storyOpen, true);
+        }
+
+        private float TabButton(Transform bar, string label, float x, bool active, bool story)
+        {
+            float w = Math.Min(Math.Max(140f, Wide("<b>" + label + "</b>", 26) + 40f), 300f);
+            Action click = active ? (Action)(() => { }) : () => onStory?.Invoke(story);
+            _ = ServicePanel.MakeButton(bar, label, x, 10f, w, 48f, 26, click, active);
+            return w;
+        }
+
+        /// <summary>
+        /// 2.2.0: the story of the household, top to bottom. Every text is wrapped at its full size (no shrink): the card never shrinks a
+        /// line below 26. Returns the bottom of the story.
+        /// </summary>
+        private float Story(HomeStoryView story, TextFormatter text, float y)
+        {
+            HomeStoryModel s = story.Story;
+            bool arrows = s.Count > 1;
+            float titleWidth = arrows ? Inner - 120f : Inner;
+            float titleHeight = Math.Max(48f, Wrapped("<b>" + s.Title + "</b>", Pad, y, titleWidth, 36, Palette.Ink));
+            if (arrows)
+            {
+                float x = Pad + Inner - 104f;
+                StepButton(x, y, -1, text.Get(StoryKeys.Previous), UiSprites.ArrowLeft);
+                StepButton(x + 56f, y, 1, text.Get(StoryKeys.Next), UiSprites.ArrowRight);
+            }
+            y += titleHeight + 4f;
+
+            string line = s.ClassName + (arrows ? " · " + (s.Position + 1) + " / " + s.Count : string.Empty);
+            y += Wrapped(line, Pad, y, Inner, 28, Palette.TextInk(Palette.InkMuted)) + BlockGap;
+            y += Wrapped(s.Story, Pad, y, Inner, 30, Palette.Ink) + BlockGap;
+            if (s.Outcome != null)
+            {
+                string label = s.OutcomeLabel != null ? "<b>" + s.OutcomeLabel + "</b> " : string.Empty;
+                y += Wrapped(label + s.Outcome, Pad, y, Inner, 30, Palette.Ink) + BlockGap;
+            }
+            if (story.Now != null)
+            {
+                y += Wrapped("<b>" + text.Get(StoryKeys.Now) + "</b> " + story.Now, Pad, y, Inner, 28, Palette.TextInk(Palette.InkMuted)) + BlockGap;
+            }
+
+            // "See workplace" and "See school": the first on the row, the second below it when they do not fit side by side.
+            List<(string Label, int Lot)> go = new();
+            if (s.WorkLot >= 0)
+            {
+                go.Add((text.Get(StoryKeys.GoWork), s.WorkLot));
+            }
+            if (s.SchoolLot >= 0)
+            {
+                go.Add((text.Get(StoryKeys.GoSchool), s.SchoolLot));
+            }
+            if (go.Count == 0)
+            {
+                return y;
+            }
+            y += BlockGap;
+            float at = Pad;
+            foreach ((string label, int lot) in go)
+            {
+                float w = Math.Min(Wide(label, 28) + 48f, Inner);
+                if (at > Pad && at + w > Pad + Inner)
+                {
+                    at = Pad;
+                    y += 52f + 12f;
+                }
+                _ = ServicePanel.SecondaryButton(root, label, at, y, w, 52f, 28, () => onGo?.Invoke(lot));
+                at += w + 12f;
+            }
+            return y + 52f;
+        }
+
+        /// <summary>2.2.0: an arrow button of the story. Its glyph is a box on top, not a turned transform (the pivot is a corner).</summary>
+        private void StepButton(float x, float y, int delta, string tooltip, Sprite sprite)
+        {
+            Image button = ServicePanel.SecondaryButton(root, string.Empty, x, y, 48f, 48f, 28, () => onStep?.Invoke(delta));
+            SGModUIResources.SetTooltip(button, tooltip);
+            Image glyph = ServicePanel.Box(root, x + 14f, y + 14f, 20f, 20f, Palette.Ink, null, sprite);
+            glyph.raycastTarget = false;
         }
 
         /// <summary>1.9.0 A: the folded card: a square button with the mod's icon. A click opens the card again.</summary>

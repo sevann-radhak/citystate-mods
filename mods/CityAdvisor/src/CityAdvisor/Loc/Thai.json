@@ -2126,7 +2126,7 @@
     },
     {
       "key": "cityadvisor.welcome.s5.body",
-      "text": "คลิกบ้าน ธุรกิจ หรือแปลงว่าง เพื่อดูว่าต้องการอะไร กด {0} สำหรับเครื่องหมายบนแผนที่ ฟันเฟืองเปิดตัวเลือกและคู่มือนี้"
+      "text": "คลิกบ้านเพื่ออ่านเรื่องราว คลิกธุรกิจหรือแปลงว่างเพื่อดูว่าต้องการอะไร กด {0} สำหรับเครื่องหมายบนแผนที่ ฟันเฟืองเปิดตัวเลือกและคู่มือนี้"
     },
     {
       "key": "cityadvisor.config.showTour",
@@ -4598,7 +4598,7 @@
     },
     {
       "key": "cityadvisor.home.unfold",
-      "text": "ดูความมั่งคั่งของอาคาร"
+      "text": "แสดงการ์ดบ้าน"
     },
     {
       "key": "cityadvisor.home.formulaChanged",
@@ -4786,7 +4786,7 @@
     },
     {
       "key": "cityadvisor.settings.homeCard",
-      "text": "การ์ดความมั่งคั่ง"
+      "text": "การ์ดบ้าน"
     },
     {
       "key": "cityadvisor.class.state.stable",
@@ -5807,6 +5807,18 @@
     {
       "key": "cityadvisor.whatsnew.v210.private.body",
       "text": "ดูจำนวนนักเรียนและที่นั่งว่าง"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v220.story.title",
+      "text": "เรื่องราวของครัวเรือน"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v220.story.body",
+      "text": "คลิกบ้าน แล้วคลิก เรื่องราว: งาน การเดินทาง โรงเรียน และสิ่งที่ฉุดรั้ง"
+    },
+    {
+      "key": "cityadvisor.contract.story",
+      "text": "เรื่องราวของครัวเรือน"
     }
   ]
 }

@@ -605,6 +605,7 @@ namespace CityAdvisor.src
             };
             // The vehicles of the map are copied here, the only moment the traffic jobs do not write them (CodeMods.md, Traffic).
             SGModAPI.TrafficUpdated += () => fleetReader.CopyAgents();
+            SGModAPI.TrafficUpdated += () => homeNow.Copy();   // 2.2.0: the "Now" line of the story, read at the same moment
             // A new month: one history sample per building at the next scan.
             SGModAPI.MonthStarted += () => { monthDue = true; dirty = true; CityAdvisor.src.Game.CityOverviewReader.BalanceConfirmed = true; };
             // Escape: the mod clears its selection first; the game opens its menu only when the mod used nothing.
@@ -635,7 +636,7 @@ namespace CityAdvisor.src
             vehicleMarkers.Create(map, OnVehicleClicked);
             follow.Clear();
             card.Create(map.VehicleCardRect, ToggleFollow, ClearVehicle, GoToDestination, ToggleRoute);   // 1.8.1: its own canvas
-            homeCard.Create(map.CardRect, FoldHomeCard, HideHomeCard, OpenCityClass, UnfoldHomeCard);   // 1.7.0 A6: its own canvas, at the windows' order (1.9.0 A: fold, unfold)
+            homeCard.Create(map.CardRect, FoldHomeCard, HideHomeCard, OpenCityClass, UnfoldHomeCard, ShowHomeStory, StepHousehold, GoToStoryLot);   // 1.7.0 A6: its own canvas, at the windows' order (1.9.0 A: fold, unfold)
             homeCardLot = homeCardClosedLot = homeCardForcedLot = -1;
             lotQueueContradictions = lotRuleContradictions = lotWorkContradictions = lotBrakeContradictions = 0;
             lotHeldLot = -1;
@@ -1196,6 +1197,7 @@ namespace CityAdvisor.src
             busLots = Array.Empty<LotPoint>();
             roadReader.Invalidate();
             fleetReader.Clear();
+            homeNow.Clear();   // 2.2.0
         }
 
         /// <summary>1.6.0 §3.2: the game's month now, or -1 before the world is ready.</summary>
@@ -2623,6 +2625,7 @@ namespace CityAdvisor.src
             settings.showLowNature = fresh.showLowNature;
             settings.homeCard = fresh.homeCard;
             settings.homeCardFolded = fresh.homeCardFolded;   // 1.9.0 A: the card opens again
+            settings.homeCardStory = fresh.homeCardStory;     // 2.2.0
             homeCardNextRead = 0f;
             settings.fleetLayers = new List<FleetLayerSettings>();
             foreach (FleetKind kind in FleetKinds.All)
@@ -3501,6 +3504,10 @@ namespace CityAdvisor.src
         private Sprite modIcon;               // 1.9.0 A: the mod's icon, for the folded button
         private float homeCardNextRead;
         private bool homeCardRectLogged;
+        private readonly StoryCursor storyCursor = new();   // 2.2.0: the household the story shows, moved by the arrows
+        private readonly HomeNowReader homeNow = new();     // 2.2.0: the "Now" line, copied at TrafficUpdated
+        private bool homeCardForcedStory;                    // 2.2.0: the view of a home opened with "Go": it starts in Wealth
+        private int homeStoryCount;                          // 2.2.0: households in the list of the shown home, for the arrows
         private const float HomeCardSeconds = 1f;
 
         /// <summary>Every frame: the card stands beside the game's info panel while it shows a home. One home is read per second.</summary>
@@ -3530,6 +3537,10 @@ namespace CityAdvisor.src
             if (lot != homeCardClosedLot)
             {
                 homeCardClosedLot = -1;
+            }
+            if (homeNow.TakeChange())
+            {
+                homeCardNextRead = 0f;   // 2.2.0: the "Now" line changed at the last TrafficUpdated: the card reads it at once
             }
             // 1.9.0 A: hidden (this home, or the option off), folded to its button, or open. "Go" from a list is open, even folded.
             HomeCardState state = HomeCardDecision.Decide(true, lot == homeCardClosedLot, lot == homeCardForcedLot, settings.homeCard, settings.homeCardFolded);
@@ -3624,7 +3635,14 @@ namespace CityAdvisor.src
             }
             bool seeClass = ((IPanelHost)this).Classes?.Any(c => c.Class == h.Class) ?? false;
             CityAdvisor.src.Core.Outcomes.HomeCardModel model = CityAdvisor.src.Core.Outcomes.HomeCardBuilder.Build(h, risk, contract.Wealth, formatter, formatter.Culture, contract.WealthMods);
-            homeCard.Set(model with { LotList = WithEvent(lot, ReadLotList(lot)) }, formatter, seeClass);
+            CityAdvisor.src.Core.Outcomes.HomeStoryView story = ReadStory(lot, contract.Wealth ? h : null);
+            bool storyOpen = story != null && story.Open;
+            if (storyOpen)
+            {
+                ForgetLotList();   // 2.2.0: the list is not on the card in the Story view: its self-checks need two reads in a row
+            }
+            LotListView list = storyOpen ? null : WithEvent(lot, ReadLotList(lot));
+            homeCard.Set(model with { LotList = list }, formatter, seeClass, story);
         }
 
         /// <summary>1.8.0: the lot's event from another mod (burning, damaged, held empty) put into its list. Null: nothing to show.</summary>
@@ -3820,6 +3838,80 @@ namespace CityAdvisor.src
             homeCard.Hide();
         }
 
+        /// <summary>
+        /// 2.2.0: the story of the chosen household. Null: the part is off or the game gives no data, so the card has no tabs.
+        /// Reads only; the "Now" line is requested here and copied at the next TrafficUpdated.
+        /// </summary>
+        private CityAdvisor.src.Core.Outcomes.HomeStoryView ReadStory(int lot, CityAdvisor.src.Core.Outcomes.HomeWealthInput wealth)
+        {
+            if (!contract.Story)
+            {
+                return null;
+            }
+
+            System.Diagnostics.Stopwatch clock = settings.diagnostics ? System.Diagnostics.Stopwatch.StartNew() : null;
+            storyCursor.Follow(lot, CityAdvisor.src.Game.HomeStoryReader.SelectedInGame());
+            CityAdvisor.src.Core.Outcomes.HomeStoryInput input = CityAdvisor.src.Game.HomeStoryReader.Read(lot, storyCursor.Position);
+            if (input == null)
+            {
+                return null;
+            }
+            storyCursor.Settle(input.Position);
+            homeStoryCount = input.Count;
+
+            CityAdvisor.src.Core.Outcomes.HomeStoryModel story = CityAdvisor.src.Core.Outcomes.HomeStoryBuilder.Build(input, wealth, formatter);
+            if (story == null)
+            {
+                return null;
+            }
+
+            bool open = CityAdvisor.src.Core.Outcomes.HomeStoryView.Opens(settings.homeCardStory, lot == homeCardForcedLot, homeCardForcedStory);
+            string now = null;
+            if (open)
+            {
+                homeNow.Request(lot, input.HouseholdIndex, input.AgentIndex);
+                string key = homeNow.KeyOf(lot, input.HouseholdIndex);
+                now = key == null ? null : GameServices.GameText(key);
+            }
+            if (clock != null)
+            {
+                clock.Stop();
+                Diag("Home story: " + clock.Elapsed.TotalMilliseconds.ToString("0.00") + " ms (limit 2 ms)");
+            }
+            return new CityAdvisor.src.Core.Outcomes.HomeStoryView(story, open, now);
+        }
+
+        /// <summary>2.2.0: the tab of the card. The choice is saved; on a home opened with "Go" it is kept for that home only.</summary>
+        private void ShowHomeStory(bool open)
+        {
+            if (homeCardLot == homeCardForcedLot)
+            {
+                homeCardForcedStory = open;
+            }
+            settings.homeCardStory = open;
+            SaveSettings();
+            homeCardNextRead = 0f;   // The card redraws at the next frame; no list or wealth is read again
+        }
+
+        /// <summary>2.2.0: an arrow of the story: the previous or the next household of the building.</summary>
+        private void StepHousehold(int delta)
+        {
+            storyCursor.Move(delta, homeStoryCount);
+            homeCardNextRead = 0f;
+        }
+
+        /// <summary>2.2.0: "See workplace" and "See school": only the camera moves. The game's panel and the card stay on the home.</summary>
+        private void GoToStoryLot(int lotIndex)
+        {
+            MapPoint? at = FleetReader.LotCentre(lotIndex);
+            if (at == null)
+            {
+                return;
+            }
+            ClearVehicle();   // A followed vehicle would take the camera back
+            GameServices.GoTo(at.Value.X, at.Value.Y, at.Value.Z, panel.ScreenRect());
+        }
+
         IReadOnlyList<CityAdvisor.src.Core.City.ClassLine> IPanelHost.Classes => contract.Classes ? report?.Classes : null;
 
         void IPanelHost.OpenHome(int lotIndex)
@@ -3835,6 +3927,7 @@ namespace CityAdvisor.src
             GameServices.GoTo(h.X, h.Y, h.Z, panel.ScreenRect());
             GameServices.OpenInspector(lotIndex);
             homeCardForcedLot = lotIndex;
+            homeCardForcedStory = false;   // 2.2.0: "Go" opens the Wealth view, whatever the saved choice
             homeCardForcedAt = Time.unscaledTime;
             homeCardClosedLot = -1;
             homeCardNextRead = 0f;

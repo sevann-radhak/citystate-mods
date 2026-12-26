@@ -12,7 +12,7 @@ namespace CityAdvisor.Tests
     {
         public static IEnumerable<object[]> OlderVersions() =>
             WhatsNew.Table.Select(c => c.Version).Concat(new[] { "1.0.0", "1.1.0", "1.2.0", "1.2.1", "1.7.2" })
-                .Where(v => v != WhatsNew.CurrentVersion && v != "2.0.0").Distinct().Select(v => new object[] { v });
+                .Where(v => v != WhatsNew.CurrentVersion && v != "2.0.0" && v != "2.1.0").Distinct().Select(v => new object[] { v });   // 2.1.0 is newer than 2.0.0
 
         [Theory]
         [MemberData(nameof(OlderVersions))]

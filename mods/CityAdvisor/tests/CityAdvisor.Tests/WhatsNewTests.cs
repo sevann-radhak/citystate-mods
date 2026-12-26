@@ -42,7 +42,14 @@ namespace CityAdvisor.Tests
         [InlineData("")]
         public void EveryOlderPlayerSeesTheThreeNewestCards(string lastSeen)
         {
-            Assert.Equal(new[] { TextKeys.WhatsNewV210BusTitle, TextKeys.WhatsNewV210ChartsTitle, TextKeys.WhatsNewV210PrivateTitle }, WhatsNew.CardsFor(lastSeen).Select(c => c.TitleKey));
+            // 2.2.0: the story, then the bus money and the charts of 2.1.0 (the window keeps three cards).
+            Assert.Equal(new[] { TextKeys.WhatsNewV220StoryTitle, TextKeys.WhatsNewV210BusTitle, TextKeys.WhatsNewV210ChartsTitle }, WhatsNew.CardsFor(lastSeen).Select(c => c.TitleKey));
+        }
+
+        [Fact]
+        public void APlayerOfTwoOneOnlySeesTheStory()
+        {
+            Assert.Equal(new[] { TextKeys.WhatsNewV220StoryTitle }, WhatsNew.CardsFor("2.1.0").Select(c => c.TitleKey));
         }
 
         [Fact]
@@ -54,8 +61,8 @@ namespace CityAdvisor.Tests
         }
 
         [Theory]
-        [InlineData("2.1.0")]
-        [InlineData("2.2")]
+        [InlineData("2.2.0")]
+        [InlineData("2.3")]
         public void APlayerWhoSawThisVersionSeesNothing(string lastSeen)
         {
             Assert.Empty(WhatsNew.CardsFor(lastSeen));
@@ -274,7 +281,7 @@ namespace CityAdvisor.Tests
             {
                 Dictionary<string, string> t = LocFiles.Load(file);
                 // 1.8.1: the cards of each older version, as the window shows them.
-                foreach (string lastSeen in new[] { "1.0.0", "1.6.0", "1.7.0", "1.7.1", "1.7.2", "1.8.0", "1.9.0", "2.0.0" })
+                foreach (string lastSeen in new[] { "1.0.0", "1.6.0", "1.7.0", "1.7.1", "1.7.2", "1.8.0", "1.9.0", "2.0.0", "2.1.0" })
                 {
                     IReadOnlyList<WhatsNewCard> cards = WhatsNew.CardsFor(lastSeen);
                     var news = new List<string> { t[TextKeys.WhatsNewTitle] };

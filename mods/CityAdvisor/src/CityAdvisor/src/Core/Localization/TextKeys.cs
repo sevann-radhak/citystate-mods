@@ -201,6 +201,8 @@ namespace CityAdvisor.src.Core.Localization
         public const string LotEventValueTitle = Prefix + "lotEvent.valueTitle";   // 1.8.1
         public const string WhatsNewV181KeysTitle = Prefix + "whatsnew.v181.keys.title";   // 1.8.1
         public const string WhatsNewV181KeysBody = Prefix + "whatsnew.v181.keys.body";
+        public const string WhatsNewV220StoryTitle = Prefix + "whatsnew.v220.story.title";   // 2.2.0
+        public const string WhatsNewV220StoryBody = Prefix + "whatsnew.v220.story.body";
         public const string WhatsNewV210BusTitle = Prefix + "whatsnew.v210.bus.title";   // 2.1.0
         public const string WhatsNewV210BusBody = Prefix + "whatsnew.v210.bus.body";
         public const string WhatsNewV210ChartsTitle = Prefix + "whatsnew.v210.charts.title";
@@ -692,6 +694,7 @@ namespace CityAdvisor.src.Core.Localization
         public const string ContractMenus = Prefix + "contract.menus";
         public const string ContractWealth = Prefix + "contract.wealth";
         public const string ContractClasses = Prefix + "contract.classes";
+        public const string ContractStory = Prefix + "contract.story";   // 2.2.0: the household story part (Story)
         public const string CoachDoThis = Prefix + "coach.doThis";
         public const string CoachWhy = Prefix + "coach.why";
 

@@ -2126,7 +2126,7 @@
     },
     {
       "key": "cityadvisor.welcome.s5.body",
-      "text": "Klick auf eine Wohnung, einen Betrieb oder ein leeres Grundstück: Du siehst, was es braucht. Drück {0} für die Kartenmarkierungen. Zahnrad öffnet die Optionen und diese Tour."
+      "text": "Klick auf eine Wohnung für ihre Geschichte, auf einen Betrieb oder ein leeres Grundstück für den Bedarf. {0}: Kartenmarkierungen. Das Zahnrad öffnet Optionen und Tour."
     },
     {
       "key": "cityadvisor.config.showTour",
@@ -4598,7 +4598,7 @@
     },
     {
       "key": "cityadvisor.home.unfold",
-      "text": "Vermögen des Gebäudes zeigen"
+      "text": "Wohnungskarte zeigen"
     },
     {
       "key": "cityadvisor.home.formulaChanged",
@@ -4786,7 +4786,7 @@
     },
     {
       "key": "cityadvisor.settings.homeCard",
-      "text": "Wohlstandskarte"
+      "text": "Wohnungskarte"
     },
     {
       "key": "cityadvisor.class.state.stable",
@@ -5807,6 +5807,18 @@
     {
       "key": "cityadvisor.whatsnew.v210.private.body",
       "text": "Sieh dir Schüler und freie Plätze an."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v220.story.title",
+      "text": "Die Geschichte eines Haushalts"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v220.story.body",
+      "text": "Klick auf eine Wohnung, dann auf Geschichte: Arbeit, Weg, Schule und was ihn bremst."
+    },
+    {
+      "key": "cityadvisor.contract.story",
+      "text": "Geschichte des Haushalts"
     }
   ]
 }

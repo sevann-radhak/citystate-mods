@@ -2126,7 +2126,7 @@
     },
     {
       "key": "cityadvisor.welcome.s5.body",
-      "text": "Cliquez sur un logement ou un commerce : voyez quoi faire. Pressez {0} : marqueurs. L'engrenage ouvre les options."
+      "text": "Cliquez sur un logement : lisez son histoire. Sur un commerce : voyez quoi faire. {0} : marqueurs. L'engrenage ouvre les options."
     },
     {
       "key": "cityadvisor.config.showTour",
@@ -4598,7 +4598,7 @@
     },
     {
       "key": "cityadvisor.home.unfold",
-      "text": "Voir la richesse du bâtiment"
+      "text": "Voir la fiche du logement"
     },
     {
       "key": "cityadvisor.home.formulaChanged",
@@ -4786,7 +4786,7 @@
     },
     {
       "key": "cityadvisor.settings.homeCard",
-      "text": "Carte de richesse"
+      "text": "Fiche du logement"
     },
     {
       "key": "cityadvisor.class.state.stable",
@@ -5807,6 +5807,18 @@
     {
       "key": "cityadvisor.whatsnew.v210.private.body",
       "text": "Voyez leurs élèves et leurs places libres."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v220.story.title",
+      "text": "L'histoire d'un ménage"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v220.story.body",
+      "text": "Cliquez sur un logement, puis Histoire : travail, trajet, école."
+    },
+    {
+      "key": "cityadvisor.contract.story",
+      "text": "histoire du ménage"
     }
   ]
 }

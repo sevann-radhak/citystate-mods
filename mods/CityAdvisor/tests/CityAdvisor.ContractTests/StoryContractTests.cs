@@ -43,6 +43,7 @@ namespace CityAdvisor.ContractTests
             Assert.Equal(2, EnumValue("ServiceType", "HighSchool"));
             Assert.Equal(0, EnumValue("Commute", "Car"));
             Assert.Equal(1, EnumValue("Commute", "Walker"));
+            Assert.Equal(0, EnumValue("Activity", "None"));   // 2.2.0 block 3: the "Now" line reads no activity as "none"
         }
 
         [Fact]
