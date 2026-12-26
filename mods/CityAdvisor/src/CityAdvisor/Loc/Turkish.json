@@ -4509,6 +4509,182 @@
       "text": "Bu formül oyunun temel formülü değil. Bunu değiştiren modlar: {0}. Döküm gizli kalır."
     },
     {
+      "key": "cityadvisor.story.tab.wealth",
+      "text": "Zenginlik"
+    },
+    {
+      "key": "cityadvisor.story.tab.story",
+      "text": "Hikâye"
+    },
+    {
+      "key": "cityadvisor.story.title",
+      "text": "{0} ({1})"
+    },
+    {
+      "key": "cityadvisor.story.previous",
+      "text": "Önceki hane"
+    },
+    {
+      "key": "cityadvisor.story.next",
+      "text": "Sonraki hane"
+    },
+    {
+      "key": "cityadvisor.story.goWork",
+      "text": "İşyerini gör"
+    },
+    {
+      "key": "cityadvisor.story.goSchool",
+      "text": "Okulu gör"
+    },
+    {
+      "key": "cityadvisor.story.blocker",
+      "text": "Onu engelleyen:"
+    },
+    {
+      "key": "cityadvisor.story.future",
+      "text": "Geleceği:"
+    },
+    {
+      "key": "cityadvisor.story.now",
+      "text": "Şimdi:"
+    },
+    {
+      "key": "cityadvisor.story.work.shop",
+      "text": "Bu hane bir dükkânda çalışıyor."
+    },
+    {
+      "key": "cityadvisor.story.work.office",
+      "text": "Bu hane bir ofiste çalışıyor."
+    },
+    {
+      "key": "cityadvisor.story.work.industry",
+      "text": "Bu hane sanayide çalışıyor."
+    },
+    {
+      "key": "cityadvisor.story.work.education",
+      "text": "Bu hane eğitim alanında çalışıyor."
+    },
+    {
+      "key": "cityadvisor.story.work.hospital",
+      "text": "Bu hane bir hastanede çalışıyor."
+    },
+    {
+      "key": "cityadvisor.story.work.police",
+      "text": "Bu hane polis için çalışıyor."
+    },
+    {
+      "key": "cityadvisor.story.work.fire",
+      "text": "Bu hane itfaiye için çalışıyor."
+    },
+    {
+      "key": "cityadvisor.story.work.public",
+      "text": "Bu hane bir kamu hizmetinde çalışıyor."
+    },
+    {
+      "key": "cityadvisor.story.work.none",
+      "text": "Bu hanenin işi yok."
+    },
+    {
+      "key": "cityadvisor.story.work.nobody",
+      "text": "Bu hanede çalışma çağında kimse yok."
+    },
+    {
+      "key": "cityadvisor.story.trip.car",
+      "text": "Yolculuk arabayla: {0} dk."
+    },
+    {
+      "key": "cityadvisor.story.trip.carJam",
+      "text": "Yolculuk arabayla: {0} dk, bunun {1} dk'sı trafik."
+    },
+    {
+      "key": "cityadvisor.story.trip.walk",
+      "text": "Yolculuk yürüyerek: {0} dk."
+    },
+    {
+      "key": "cityadvisor.story.trip.bus",
+      "text": "Yolculuk otobüsle: {0} dk."
+    },
+    {
+      "key": "cityadvisor.story.trip.rail",
+      "text": "Yolculuk trenle: {0} dk."
+    },
+    {
+      "key": "cityadvisor.story.school.none",
+      "text": "Binasında ne ilkokul ne de lise var."
+    },
+    {
+      "key": "cityadvisor.story.school.noPrimary",
+      "text": "Binasında lise var, ama ilkokul yok."
+    },
+    {
+      "key": "cityadvisor.story.school.noHigh",
+      "text": "Binasında ilkokul var, ama lise yok."
+    },
+    {
+      "key": "cityadvisor.story.school.bothFull",
+      "text": "Binasının ilkokulu ve lisesi dolu, bu yüzden daha kötü öğretiyorlar."
+    },
+    {
+      "key": "cityadvisor.story.school.primaryFull",
+      "text": "Binasının ilkokulu dolu, bu yüzden daha kötü öğretiyor."
+    },
+    {
+      "key": "cityadvisor.story.school.highFull",
+      "text": "Binasının lisesi dolu, bu yüzden daha kötü öğretiyor."
+    },
+    {
+      "key": "cityadvisor.story.school.bothOk",
+      "text": "Binasında ilkokul ve lise var, ikisi de dolu değil."
+    },
+    {
+      "key": "cityadvisor.story.brake.noJob",
+      "text": "İş yoksa gelir de yok. Ulaşabileceği boş işlere ihtiyacı var."
+    },
+    {
+      "key": "cityadvisor.story.brake.unemployed",
+      "text": "Binasında işsiz sakinler var ve bu herkesin zenginliğini düşürüyor. Bölgenin boş işlere ihtiyacı var."
+    },
+    {
+      "key": "cityadvisor.story.brake.weakJobs",
+      "text": "Binasındaki sakinlerin işleri daha fazla üretebilir. Bu, zenginliğini sınırlıyor."
+    },
+    {
+      "key": "cityadvisor.story.brake.health",
+      "text": "Sağlık giderleri zenginliğini azaltıyor. Yakında iyi bir hastane, parklar ve temiz hava yardımcı olurdu."
+    },
+    {
+      "key": "cityadvisor.story.brake.land",
+      "text": "Arazi, sınıfı için pahalı ve bu zenginliği azaltıyor."
+    },
+    {
+      "key": "cityadvisor.story.brake.building",
+      "text": "Bina, sınıfı için en iyisi değil ve bu zenginliği azaltıyor."
+    },
+    {
+      "key": "cityadvisor.story.brake.taxes",
+      "text": "Vergiler düşük olsaydı zenginliği daha fazla olurdu."
+    },
+    {
+      "key": "cityadvisor.story.brake.commute",
+      "text": "Uzun yolculuk zenginliğini azaltıyor. Daha yakın bir iş ya da işe yarar bir otobüs yardımcı olurdu."
+    },
+    {
+      "key": "cityadvisor.story.brake.commuteBuilding",
+      "text": "Binasından yapılan ortalama yolculuk uzun ve zenginliği azaltıyor."
+    },
+    {
+      "key": "cityadvisor.story.brake.none",
+      "text": "Bu haneyi engelleyen önemli bir şey yok."
+    },
+    {
+      "key": "cityadvisor.story.ready.middle",
+      "text": "Binanın zenginliği orta gelir için zaten yeterli. Şehrin ve bölgenin buna izin vermesi gerekiyor."
+    },
+    {
+      "key": "cityadvisor.story.ready.high",
+      "text": "Binanın zenginliği yüksek gelir için zaten yeterli. Şehrin ve bölgenin buna izin vermesi gerekiyor."
+    },
+    {
       "key": "cityadvisor.settings.homeCard",
       "text": "Zenginlik kartı"
     },

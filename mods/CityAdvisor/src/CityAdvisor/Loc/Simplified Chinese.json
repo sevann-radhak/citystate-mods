@@ -4509,6 +4509,182 @@
       "text": "此公式并非原版游戏的。更改它的模组：{0}。明细保持隐藏。"
     },
     {
+      "key": "cityadvisor.story.tab.wealth",
+      "text": "财富"
+    },
+    {
+      "key": "cityadvisor.story.tab.story",
+      "text": "故事"
+    },
+    {
+      "key": "cityadvisor.story.title",
+      "text": "{0}（{1}）"
+    },
+    {
+      "key": "cityadvisor.story.previous",
+      "text": "上一户"
+    },
+    {
+      "key": "cityadvisor.story.next",
+      "text": "下一户"
+    },
+    {
+      "key": "cityadvisor.story.goWork",
+      "text": "查看工作地点"
+    },
+    {
+      "key": "cityadvisor.story.goSchool",
+      "text": "查看学校"
+    },
+    {
+      "key": "cityadvisor.story.blocker",
+      "text": "阻碍其发展的因素："
+    },
+    {
+      "key": "cityadvisor.story.future",
+      "text": "其前景："
+    },
+    {
+      "key": "cityadvisor.story.now",
+      "text": "现在："
+    },
+    {
+      "key": "cityadvisor.story.work.shop",
+      "text": "这户人在商店工作。"
+    },
+    {
+      "key": "cityadvisor.story.work.office",
+      "text": "这户人在办公室工作。"
+    },
+    {
+      "key": "cityadvisor.story.work.industry",
+      "text": "这户人在工业领域工作。"
+    },
+    {
+      "key": "cityadvisor.story.work.education",
+      "text": "这户人在教育行业工作。"
+    },
+    {
+      "key": "cityadvisor.story.work.hospital",
+      "text": "这户人在医院工作。"
+    },
+    {
+      "key": "cityadvisor.story.work.police",
+      "text": "这户人在警察局工作。"
+    },
+    {
+      "key": "cityadvisor.story.work.fire",
+      "text": "这户人在消防部门工作。"
+    },
+    {
+      "key": "cityadvisor.story.work.public",
+      "text": "这户人在公共服务部门工作。"
+    },
+    {
+      "key": "cityadvisor.story.work.none",
+      "text": "这户人没有工作。"
+    },
+    {
+      "key": "cityadvisor.story.work.nobody",
+      "text": "这户人中没有处于工作年龄的人。"
+    },
+    {
+      "key": "cityadvisor.story.trip.car",
+      "text": "通勤方式为开车：{0} 分钟。"
+    },
+    {
+      "key": "cityadvisor.story.trip.carJam",
+      "text": "通勤方式为开车：{0} 分钟，其中 {1} 分钟堵车。"
+    },
+    {
+      "key": "cityadvisor.story.trip.walk",
+      "text": "通勤方式为步行：{0} 分钟。"
+    },
+    {
+      "key": "cityadvisor.story.trip.bus",
+      "text": "通勤方式为公交：{0} 分钟。"
+    },
+    {
+      "key": "cityadvisor.story.trip.rail",
+      "text": "通勤方式为火车：{0} 分钟。"
+    },
+    {
+      "key": "cityadvisor.story.school.none",
+      "text": "其楼栋没有小学，也没有中学。"
+    },
+    {
+      "key": "cityadvisor.story.school.noPrimary",
+      "text": "其楼栋有中学，但没有小学。"
+    },
+    {
+      "key": "cityadvisor.story.school.noHigh",
+      "text": "其楼栋有小学，但没有中学。"
+    },
+    {
+      "key": "cityadvisor.story.school.bothFull",
+      "text": "其楼栋的小学和中学都已满员，因此教学质量较差。"
+    },
+    {
+      "key": "cityadvisor.story.school.primaryFull",
+      "text": "其楼栋的小学已满员，因此教学质量较差。"
+    },
+    {
+      "key": "cityadvisor.story.school.highFull",
+      "text": "其楼栋的中学已满员，因此教学质量较差。"
+    },
+    {
+      "key": "cityadvisor.story.school.bothOk",
+      "text": "其楼栋有小学和中学，且都未满员。"
+    },
+    {
+      "key": "cityadvisor.story.brake.noJob",
+      "text": "没有工作就没有收入。需要有可以到达的空缺岗位。"
+    },
+    {
+      "key": "cityadvisor.story.brake.unemployed",
+      "text": "其楼栋有失业居民，这会拉低所有人的财富。该地区需要空缺岗位。"
+    },
+    {
+      "key": "cityadvisor.story.brake.weakJobs",
+      "text": "其楼栋居民的工作本可以创造更多产出，这限制了其财富。"
+    },
+    {
+      "key": "cityadvisor.story.brake.health",
+      "text": "医疗费用会减少财富。附近有好医院、公园和清新空气会有所帮助。"
+    },
+    {
+      "key": "cityadvisor.story.brake.land",
+      "text": "对其阶层而言，土地价格偏高，这会减少财富。"
+    },
+    {
+      "key": "cityadvisor.story.brake.building",
+      "text": "该建筑对其阶层而言并非最佳，这会减少财富。"
+    },
+    {
+      "key": "cityadvisor.story.brake.taxes",
+      "text": "降低税收，财富就会增加。"
+    },
+    {
+      "key": "cityadvisor.story.brake.commute",
+      "text": "长距离通勤会减少财富。更近的工作或实用的公交会有所帮助。"
+    },
+    {
+      "key": "cityadvisor.story.brake.commuteBuilding",
+      "text": "其楼栋的平均通勤距离较长，会减少财富。"
+    },
+    {
+      "key": "cityadvisor.story.brake.none",
+      "text": "没有重要因素阻碍这户人。"
+    },
+    {
+      "key": "cityadvisor.story.ready.middle",
+      "text": "楼栋的财富已足以达到中等收入，还需要城市和区域允许。"
+    },
+    {
+      "key": "cityadvisor.story.ready.high",
+      "text": "楼栋的财富已足以达到高收入，还需要城市和区域允许。"
+    },
+    {
       "key": "cityadvisor.settings.homeCard",
       "text": "住宅财富卡片"
     },

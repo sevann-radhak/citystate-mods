@@ -4509,6 +4509,182 @@
       "text": "이 공식은 기본 게임의 것이 아닙니다. 이를 바꾼 모드: {0}. 내역은 숨겨 둡니다."
     },
     {
+      "key": "cityadvisor.story.tab.wealth",
+      "text": "부"
+    },
+    {
+      "key": "cityadvisor.story.tab.story",
+      "text": "이야기"
+    },
+    {
+      "key": "cityadvisor.story.title",
+      "text": "{0} ({1})"
+    },
+    {
+      "key": "cityadvisor.story.previous",
+      "text": "이전 가구"
+    },
+    {
+      "key": "cityadvisor.story.next",
+      "text": "다음 가구"
+    },
+    {
+      "key": "cityadvisor.story.goWork",
+      "text": "직장 보기"
+    },
+    {
+      "key": "cityadvisor.story.goSchool",
+      "text": "학교 보기"
+    },
+    {
+      "key": "cityadvisor.story.blocker",
+      "text": "발목을 잡는 것:"
+    },
+    {
+      "key": "cityadvisor.story.future",
+      "text": "앞으로:"
+    },
+    {
+      "key": "cityadvisor.story.now",
+      "text": "지금:"
+    },
+    {
+      "key": "cityadvisor.story.work.shop",
+      "text": "이 가구는 가게에서 일합니다."
+    },
+    {
+      "key": "cityadvisor.story.work.office",
+      "text": "이 가구는 사무실에서 일합니다."
+    },
+    {
+      "key": "cityadvisor.story.work.industry",
+      "text": "이 가구는 산업 분야에서 일합니다."
+    },
+    {
+      "key": "cityadvisor.story.work.education",
+      "text": "이 가구는 교육 분야에서 일합니다."
+    },
+    {
+      "key": "cityadvisor.story.work.hospital",
+      "text": "이 가구는 병원에서 일합니다."
+    },
+    {
+      "key": "cityadvisor.story.work.police",
+      "text": "이 가구는 경찰에서 일합니다."
+    },
+    {
+      "key": "cityadvisor.story.work.fire",
+      "text": "이 가구는 소방서에서 일합니다."
+    },
+    {
+      "key": "cityadvisor.story.work.public",
+      "text": "이 가구는 공공 서비스 분야에서 일합니다."
+    },
+    {
+      "key": "cityadvisor.story.work.none",
+      "text": "이 가구에는 일자리가 없습니다."
+    },
+    {
+      "key": "cityadvisor.story.work.nobody",
+      "text": "이 가구에는 일할 나이의 사람이 없습니다."
+    },
+    {
+      "key": "cityadvisor.story.trip.car",
+      "text": "자동차로 출근합니다: {0}분."
+    },
+    {
+      "key": "cityadvisor.story.trip.carJam",
+      "text": "자동차로 출근합니다: {0}분, 그중 {1}분은 교통 정체입니다."
+    },
+    {
+      "key": "cityadvisor.story.trip.walk",
+      "text": "걸어서 출근합니다: {0}분."
+    },
+    {
+      "key": "cityadvisor.story.trip.bus",
+      "text": "버스로 출근합니다: {0}분."
+    },
+    {
+      "key": "cityadvisor.story.trip.rail",
+      "text": "기차로 출근합니다: {0}분."
+    },
+    {
+      "key": "cityadvisor.story.school.none",
+      "text": "이 건물에는 초등학교도 고등학교도 없습니다."
+    },
+    {
+      "key": "cityadvisor.story.school.noPrimary",
+      "text": "이 건물에는 고등학교가 있지만 초등학교는 없습니다."
+    },
+    {
+      "key": "cityadvisor.story.school.noHigh",
+      "text": "이 건물에는 초등학교가 있지만 고등학교는 없습니다."
+    },
+    {
+      "key": "cityadvisor.story.school.bothFull",
+      "text": "이 건물의 초등학교와 고등학교는 정원이 가득 차서 교육 수준이 떨어집니다."
+    },
+    {
+      "key": "cityadvisor.story.school.primaryFull",
+      "text": "이 건물의 초등학교는 정원이 가득 차서 교육 수준이 떨어집니다."
+    },
+    {
+      "key": "cityadvisor.story.school.highFull",
+      "text": "이 건물의 고등학교는 정원이 가득 차서 교육 수준이 떨어집니다."
+    },
+    {
+      "key": "cityadvisor.story.school.bothOk",
+      "text": "이 건물에는 초등학교와 고등학교가 있고, 둘 다 정원이 차지 않았습니다."
+    },
+    {
+      "key": "cityadvisor.story.brake.noJob",
+      "text": "일자리가 없으면 수입이 들어오지 않습니다. 닿을 수 있는 빈 일자리가 필요합니다."
+    },
+    {
+      "key": "cityadvisor.story.brake.unemployed",
+      "text": "건물 안에 일자리가 없는 주민이 있어서 모두의 부가 낮아집니다. 주변에 빈 일자리가 필요합니다."
+    },
+    {
+      "key": "cityadvisor.story.brake.weakJobs",
+      "text": "건물 주민들의 일자리는 더 많은 생산을 할 수 있습니다. 이 때문에 부가 제한됩니다."
+    },
+    {
+      "key": "cityadvisor.story.brake.health",
+      "text": "의료비가 부를 줄입니다. 가까운 좋은 병원, 공원, 깨끗한 공기가 도움이 될 것입니다."
+    },
+    {
+      "key": "cityadvisor.story.brake.land",
+      "text": "이 계층에 비해 땅값이 비싸서 부가 줄어듭니다."
+    },
+    {
+      "key": "cityadvisor.story.brake.building",
+      "text": "이 건물은 이 계층에 가장 알맞은 건물이 아니어서 부가 줄어듭니다."
+    },
+    {
+      "key": "cityadvisor.story.brake.taxes",
+      "text": "세금이 낮아지면 부가 더 늘어날 것입니다."
+    },
+    {
+      "key": "cityadvisor.story.brake.commute",
+      "text": "먼 출근 거리가 부를 줄입니다. 더 가까운 일자리나 유용한 버스가 도움이 될 것입니다."
+    },
+    {
+      "key": "cityadvisor.story.brake.commuteBuilding",
+      "text": "이 건물의 평균 출근 거리가 멀어서 부가 줄어듭니다."
+    },
+    {
+      "key": "cityadvisor.story.brake.none",
+      "text": "이 가구를 가로막는 중요한 요인은 없습니다."
+    },
+    {
+      "key": "cityadvisor.story.ready.middle",
+      "text": "건물의 부는 이미 중간소득에 충분합니다. 도시와 구역이 허용해야 합니다."
+    },
+    {
+      "key": "cityadvisor.story.ready.high",
+      "text": "건물의 부는 이미 고소득에 충분합니다. 도시와 구역이 허용해야 합니다."
+    },
+    {
       "key": "cityadvisor.settings.homeCard",
       "text": "주택 부 카드"
     },

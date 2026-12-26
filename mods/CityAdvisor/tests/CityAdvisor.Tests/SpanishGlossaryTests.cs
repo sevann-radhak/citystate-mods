@@ -8,12 +8,14 @@ namespace CityAdvisor.Tests
     /// <summary>T-02: Spanish.json follows the Spanish glossary. One word for one thing; no old words.</summary>
     public class SpanishGlossaryTests
     {
+        private const string StoryWordPattern = @"\b[Hh]ogar(es)?\b";
+
         /// <summary>Forbidden Spanish terms (regex) and the word to use instead.</summary>
         private static readonly (string Pattern, string Use)[] Forbidden =
         {
             (@"[Aa]utob[uú]s", "bus / buses"),
             (@"\b[Cc]asas?\b", "vivienda(s)"),
-            (@"\b[Hh]ogar(es)?\b", "vivienda(s)"),
+            (StoryWordPattern, "vivienda(s)"),
             (@"\b[Oo]brer[oa]s?\b", "trabajador(es)"),
             (@"\bParo\b", "Desempleo"),
             (@"\b[Cc]ostos?\b", "coste(s)"),
@@ -37,6 +39,11 @@ namespace CityAdvisor.Tests
                 var rx = new Regex(pattern);
                 foreach (var pair in spanish)
                 {
+                    // "hogar" is the word of the home story only (2.2.0): the story keys say "hogar" on purpose.
+                    if (pattern == StoryWordPattern && pair.Key.StartsWith("cityadvisor.story.", System.StringComparison.Ordinal))
+                    {
+                        continue;
+                    }
                     Assert.False(rx.IsMatch(pair.Value), pair.Key + ": \"" + pair.Value + "\" has a forbidden term (" + pattern + "). Use: " + use);
                 }
             }

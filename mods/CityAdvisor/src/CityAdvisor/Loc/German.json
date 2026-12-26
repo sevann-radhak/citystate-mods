@@ -4509,6 +4509,182 @@
       "text": "Diese Formel stammt nicht vom Grundspiel. Mods, die sie ändern: {0}. Die Aufschlüsselung bleibt verborgen."
     },
     {
+      "key": "cityadvisor.story.tab.wealth",
+      "text": "Wohlstand"
+    },
+    {
+      "key": "cityadvisor.story.tab.story",
+      "text": "Geschichte"
+    },
+    {
+      "key": "cityadvisor.story.title",
+      "text": "{0} ({1})"
+    },
+    {
+      "key": "cityadvisor.story.previous",
+      "text": "Vorheriger Haushalt"
+    },
+    {
+      "key": "cityadvisor.story.next",
+      "text": "Nächster Haushalt"
+    },
+    {
+      "key": "cityadvisor.story.goWork",
+      "text": "Arbeitsplatz ansehen"
+    },
+    {
+      "key": "cityadvisor.story.goSchool",
+      "text": "Schule ansehen"
+    },
+    {
+      "key": "cityadvisor.story.blocker",
+      "text": "Was ihn bremst:"
+    },
+    {
+      "key": "cityadvisor.story.future",
+      "text": "Seine Zukunft:"
+    },
+    {
+      "key": "cityadvisor.story.now",
+      "text": "Jetzt:"
+    },
+    {
+      "key": "cityadvisor.story.work.shop",
+      "text": "Dieser Haushalt arbeitet in einem Laden."
+    },
+    {
+      "key": "cityadvisor.story.work.office",
+      "text": "Dieser Haushalt arbeitet in einem Büro."
+    },
+    {
+      "key": "cityadvisor.story.work.industry",
+      "text": "Dieser Haushalt arbeitet in der Industrie."
+    },
+    {
+      "key": "cityadvisor.story.work.education",
+      "text": "Dieser Haushalt arbeitet im Bildungswesen."
+    },
+    {
+      "key": "cityadvisor.story.work.hospital",
+      "text": "Dieser Haushalt arbeitet in einem Krankenhaus."
+    },
+    {
+      "key": "cityadvisor.story.work.police",
+      "text": "Dieser Haushalt arbeitet bei der Polizei."
+    },
+    {
+      "key": "cityadvisor.story.work.fire",
+      "text": "Dieser Haushalt arbeitet bei der Feuerwehr."
+    },
+    {
+      "key": "cityadvisor.story.work.public",
+      "text": "Dieser Haushalt arbeitet im öffentlichen Dienst."
+    },
+    {
+      "key": "cityadvisor.story.work.none",
+      "text": "Dieser Haushalt hat keine Arbeit."
+    },
+    {
+      "key": "cityadvisor.story.work.nobody",
+      "text": "In diesem Haushalt ist niemand im arbeitsfähigen Alter."
+    },
+    {
+      "key": "cityadvisor.story.trip.car",
+      "text": "Der Weg führt mit dem Auto: {0} Min."
+    },
+    {
+      "key": "cityadvisor.story.trip.carJam",
+      "text": "Der Weg führt mit dem Auto: {0} Min., davon {1} Min. Stau."
+    },
+    {
+      "key": "cityadvisor.story.trip.walk",
+      "text": "Der Weg führt zu Fuß: {0} Min."
+    },
+    {
+      "key": "cityadvisor.story.trip.bus",
+      "text": "Der Weg führt mit dem Bus: {0} Min."
+    },
+    {
+      "key": "cityadvisor.story.trip.rail",
+      "text": "Der Weg führt mit der Bahn: {0} Min."
+    },
+    {
+      "key": "cityadvisor.story.school.none",
+      "text": "Sein Gebäude hat weder eine Grundschule noch eine weiterführende Schule."
+    },
+    {
+      "key": "cityadvisor.story.school.noPrimary",
+      "text": "Sein Gebäude hat eine weiterführende Schule, aber keine Grundschule."
+    },
+    {
+      "key": "cityadvisor.story.school.noHigh",
+      "text": "Sein Gebäude hat eine Grundschule, aber keine weiterführende Schule."
+    },
+    {
+      "key": "cityadvisor.story.school.bothFull",
+      "text": "Die Grundschule und die weiterführende Schule im Gebäude sind voll und unterrichten daher schlechter."
+    },
+    {
+      "key": "cityadvisor.story.school.primaryFull",
+      "text": "Die Grundschule im Gebäude ist voll und unterrichtet daher schlechter."
+    },
+    {
+      "key": "cityadvisor.story.school.highFull",
+      "text": "Die weiterführende Schule im Gebäude ist voll und unterrichtet daher schlechter."
+    },
+    {
+      "key": "cityadvisor.story.school.bothOk",
+      "text": "Sein Gebäude hat eine Grundschule und eine weiterführende Schule, und keine ist voll."
+    },
+    {
+      "key": "cityadvisor.story.brake.noJob",
+      "text": "Ohne Arbeit kommt kein Einkommen herein. Es braucht freie Stellen, die erreichbar sind."
+    },
+    {
+      "key": "cityadvisor.story.brake.unemployed",
+      "text": "Im Gebäude gibt es Bewohner ohne Arbeit, und das senkt den Wohlstand aller. Es braucht freie Stellen in der Nähe."
+    },
+    {
+      "key": "cityadvisor.story.brake.weakJobs",
+      "text": "Die Stellen der Bewohner des Gebäudes könnten mehr erwirtschaften. Das begrenzt seinen Wohlstand."
+    },
+    {
+      "key": "cityadvisor.story.brake.health",
+      "text": "Die Gesundheitskosten nehmen ihm Wohlstand weg. Ein gutes Krankenhaus in der Nähe, Parks und saubere Luft würden helfen."
+    },
+    {
+      "key": "cityadvisor.story.brake.land",
+      "text": "Das Grundstück ist für seine Klasse teuer, und das kostet Wohlstand."
+    },
+    {
+      "key": "cityadvisor.story.brake.building",
+      "text": "Das Gebäude ist nicht das beste für seine Klasse, und das kostet Wohlstand."
+    },
+    {
+      "key": "cityadvisor.story.brake.taxes",
+      "text": "Mit niedrigeren Steuern hätte er mehr Wohlstand."
+    },
+    {
+      "key": "cityadvisor.story.brake.commute",
+      "text": "Der lange Weg kostet Wohlstand. Eine Arbeit in der Nähe oder ein nützlicher Bus würde helfen."
+    },
+    {
+      "key": "cityadvisor.story.brake.commuteBuilding",
+      "text": "Der durchschnittliche Weg von seinem Gebäude ist lang und kostet Wohlstand."
+    },
+    {
+      "key": "cityadvisor.story.brake.none",
+      "text": "Nichts Wichtiges bremst diesen Haushalt."
+    },
+    {
+      "key": "cityadvisor.story.ready.middle",
+      "text": "Der Wohlstand des Gebäudes reicht schon für mittleres Einkommen. Die Stadt und die Zone müssen es noch erlauben."
+    },
+    {
+      "key": "cityadvisor.story.ready.high",
+      "text": "Der Wohlstand des Gebäudes reicht schon für hohes Einkommen. Die Stadt und die Zone müssen es noch erlauben."
+    },
+    {
       "key": "cityadvisor.settings.homeCard",
       "text": "Wohlstandskarte"
     },

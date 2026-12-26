@@ -4509,6 +4509,182 @@
       "text": "Ten wzór nie pochodzi z podstawowej gry. Mody, które go zmieniają: {0}. Szczegóły pozostają ukryte."
     },
     {
+      "key": "cityadvisor.story.tab.wealth",
+      "text": "Zamożność"
+    },
+    {
+      "key": "cityadvisor.story.tab.story",
+      "text": "Historia"
+    },
+    {
+      "key": "cityadvisor.story.title",
+      "text": "{0} ({1})"
+    },
+    {
+      "key": "cityadvisor.story.previous",
+      "text": "Poprzednie gospodarstwo domowe"
+    },
+    {
+      "key": "cityadvisor.story.next",
+      "text": "Następne gospodarstwo domowe"
+    },
+    {
+      "key": "cityadvisor.story.goWork",
+      "text": "Zobacz miejsce pracy"
+    },
+    {
+      "key": "cityadvisor.story.goSchool",
+      "text": "Zobacz szkołę"
+    },
+    {
+      "key": "cityadvisor.story.blocker",
+      "text": "Co go hamuje:"
+    },
+    {
+      "key": "cityadvisor.story.future",
+      "text": "Jego przyszłość:"
+    },
+    {
+      "key": "cityadvisor.story.now",
+      "text": "Teraz:"
+    },
+    {
+      "key": "cityadvisor.story.work.shop",
+      "text": "To gospodarstwo domowe pracuje w sklepie."
+    },
+    {
+      "key": "cityadvisor.story.work.office",
+      "text": "To gospodarstwo domowe pracuje w biurze."
+    },
+    {
+      "key": "cityadvisor.story.work.industry",
+      "text": "To gospodarstwo domowe pracuje w przemyśle."
+    },
+    {
+      "key": "cityadvisor.story.work.education",
+      "text": "To gospodarstwo domowe pracuje w oświacie."
+    },
+    {
+      "key": "cityadvisor.story.work.hospital",
+      "text": "To gospodarstwo domowe pracuje w szpitalu."
+    },
+    {
+      "key": "cityadvisor.story.work.police",
+      "text": "To gospodarstwo domowe pracuje w policji."
+    },
+    {
+      "key": "cityadvisor.story.work.fire",
+      "text": "To gospodarstwo domowe pracuje w straży pożarnej."
+    },
+    {
+      "key": "cityadvisor.story.work.public",
+      "text": "To gospodarstwo domowe pracuje w usługach publicznych."
+    },
+    {
+      "key": "cityadvisor.story.work.none",
+      "text": "To gospodarstwo domowe nie ma pracy."
+    },
+    {
+      "key": "cityadvisor.story.work.nobody",
+      "text": "Nikt w tym gospodarstwie domowym nie jest w wieku produkcyjnym."
+    },
+    {
+      "key": "cityadvisor.story.trip.car",
+      "text": "Dojazd samochodem: {0} min."
+    },
+    {
+      "key": "cityadvisor.story.trip.carJam",
+      "text": "Dojazd samochodem: {0} min, z czego {1} min to korek."
+    },
+    {
+      "key": "cityadvisor.story.trip.walk",
+      "text": "Dojazd pieszo: {0} min."
+    },
+    {
+      "key": "cityadvisor.story.trip.bus",
+      "text": "Dojazd autobusem: {0} min."
+    },
+    {
+      "key": "cityadvisor.story.trip.rail",
+      "text": "Dojazd pociągiem: {0} min."
+    },
+    {
+      "key": "cityadvisor.story.school.none",
+      "text": "Jego budynek nie ma szkoły podstawowej ani liceum."
+    },
+    {
+      "key": "cityadvisor.story.school.noPrimary",
+      "text": "Jego budynek ma liceum, ale nie ma szkoły podstawowej."
+    },
+    {
+      "key": "cityadvisor.story.school.noHigh",
+      "text": "Jego budynek ma szkołę podstawową, ale nie ma liceum."
+    },
+    {
+      "key": "cityadvisor.story.school.bothFull",
+      "text": "Szkoła podstawowa i liceum jego budynku są pełne, więc uczą gorzej."
+    },
+    {
+      "key": "cityadvisor.story.school.primaryFull",
+      "text": "Szkoła podstawowa jego budynku jest pełna, więc uczy gorzej."
+    },
+    {
+      "key": "cityadvisor.story.school.highFull",
+      "text": "Liceum jego budynku jest pełne, więc uczy gorzej."
+    },
+    {
+      "key": "cityadvisor.story.school.bothOk",
+      "text": "Jego budynek ma szkołę podstawową i liceum, a żadna z tych szkół nie jest pełna."
+    },
+    {
+      "key": "cityadvisor.story.brake.noJob",
+      "text": "bez pracy nie ma dochodów. Potrzebne są wolne miejsca pracy, do których można dojechać."
+    },
+    {
+      "key": "cityadvisor.story.brake.unemployed",
+      "text": "w jego budynku są mieszkańcy bez pracy, co obniża zamożność wszystkich. Okolica potrzebuje wolnych miejsc pracy."
+    },
+    {
+      "key": "cityadvisor.story.brake.weakJobs",
+      "text": "miejsca pracy mieszkańców jego budynku mogłyby dawać więcej. To ogranicza jego zamożność."
+    },
+    {
+      "key": "cityadvisor.story.brake.health",
+      "text": "koszty zdrowia obniżają zamożność. Dobry szpital w pobliżu, parki i czyste powietrze by pomogły."
+    },
+    {
+      "key": "cityadvisor.story.brake.land",
+      "text": "grunt jest drogi jak na jego klasę, a to obniża zamożność."
+    },
+    {
+      "key": "cityadvisor.story.brake.building",
+      "text": "budynek nie jest najlepszy dla jego klasy, a to obniża zamożność."
+    },
+    {
+      "key": "cityadvisor.story.brake.taxes",
+      "text": "przy niższych podatkach jego zamożność byłaby większa."
+    },
+    {
+      "key": "cityadvisor.story.brake.commute",
+      "text": "długi dojazd obniża zamożność. Praca bliżej domu lub przydatny autobus by pomogły."
+    },
+    {
+      "key": "cityadvisor.story.brake.commuteBuilding",
+      "text": "średni dojazd z jego budynku jest długi i obniża zamożność."
+    },
+    {
+      "key": "cityadvisor.story.brake.none",
+      "text": "Nic ważnego nie hamuje tego gospodarstwa domowego."
+    },
+    {
+      "key": "cityadvisor.story.ready.middle",
+      "text": "zamożność budynku wystarcza już na średnie dochody. Miasto i strefa muszą jeszcze na to pozwolić."
+    },
+    {
+      "key": "cityadvisor.story.ready.high",
+      "text": "zamożność budynku wystarcza już na wysokie dochody. Miasto i strefa muszą jeszcze na to pozwolić."
+    },
+    {
       "key": "cityadvisor.settings.homeCard",
       "text": "Karta zamożności"
     },

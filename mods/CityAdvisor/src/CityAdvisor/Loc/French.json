@@ -4509,6 +4509,182 @@
       "text": "Cette formule n'est pas celle du jeu de base. Mods qui la modifient : {0}. Le détail reste masqué."
     },
     {
+      "key": "cityadvisor.story.tab.wealth",
+      "text": "Richesse"
+    },
+    {
+      "key": "cityadvisor.story.tab.story",
+      "text": "Histoire"
+    },
+    {
+      "key": "cityadvisor.story.title",
+      "text": "{0} ({1})"
+    },
+    {
+      "key": "cityadvisor.story.previous",
+      "text": "Ménage précédent"
+    },
+    {
+      "key": "cityadvisor.story.next",
+      "text": "Ménage suivant"
+    },
+    {
+      "key": "cityadvisor.story.goWork",
+      "text": "Voir le lieu de travail"
+    },
+    {
+      "key": "cityadvisor.story.goSchool",
+      "text": "Voir l'école"
+    },
+    {
+      "key": "cityadvisor.story.blocker",
+      "text": "Ce qui le freine :"
+    },
+    {
+      "key": "cityadvisor.story.future",
+      "text": "Son avenir :"
+    },
+    {
+      "key": "cityadvisor.story.now",
+      "text": "Maintenant :"
+    },
+    {
+      "key": "cityadvisor.story.work.shop",
+      "text": "Ce ménage travaille dans un commerce."
+    },
+    {
+      "key": "cityadvisor.story.work.office",
+      "text": "Ce ménage travaille dans un bureau."
+    },
+    {
+      "key": "cityadvisor.story.work.industry",
+      "text": "Ce ménage travaille dans l'industrie."
+    },
+    {
+      "key": "cityadvisor.story.work.education",
+      "text": "Ce ménage travaille dans l'éducation."
+    },
+    {
+      "key": "cityadvisor.story.work.hospital",
+      "text": "Ce ménage travaille dans un hôpital."
+    },
+    {
+      "key": "cityadvisor.story.work.police",
+      "text": "Ce ménage travaille pour la police."
+    },
+    {
+      "key": "cityadvisor.story.work.fire",
+      "text": "Ce ménage travaille pour les pompiers."
+    },
+    {
+      "key": "cityadvisor.story.work.public",
+      "text": "Ce ménage travaille dans un service public."
+    },
+    {
+      "key": "cityadvisor.story.work.none",
+      "text": "Ce ménage n'a pas de travail."
+    },
+    {
+      "key": "cityadvisor.story.work.nobody",
+      "text": "Personne dans ce ménage n'est en âge de travailler."
+    },
+    {
+      "key": "cityadvisor.story.trip.car",
+      "text": "Le trajet se fait en voiture : {0} min."
+    },
+    {
+      "key": "cityadvisor.story.trip.carJam",
+      "text": "Le trajet se fait en voiture : {0} min, dont {1} min d'embouteillage."
+    },
+    {
+      "key": "cityadvisor.story.trip.walk",
+      "text": "Le trajet se fait à pied : {0} min."
+    },
+    {
+      "key": "cityadvisor.story.trip.bus",
+      "text": "Le trajet se fait en bus : {0} min."
+    },
+    {
+      "key": "cityadvisor.story.trip.rail",
+      "text": "Le trajet se fait en train : {0} min."
+    },
+    {
+      "key": "cityadvisor.story.school.none",
+      "text": "Son immeuble n'a ni école primaire ni lycée."
+    },
+    {
+      "key": "cityadvisor.story.school.noPrimary",
+      "text": "Son immeuble a un lycée, mais pas d'école primaire."
+    },
+    {
+      "key": "cityadvisor.story.school.noHigh",
+      "text": "Son immeuble a une école primaire, mais pas de lycée."
+    },
+    {
+      "key": "cityadvisor.story.school.bothFull",
+      "text": "L'école primaire et le lycée de son immeuble sont pleins, et enseignent donc moins bien."
+    },
+    {
+      "key": "cityadvisor.story.school.primaryFull",
+      "text": "L'école primaire de son immeuble est pleine, et enseigne donc moins bien."
+    },
+    {
+      "key": "cityadvisor.story.school.highFull",
+      "text": "Le lycée de son immeuble est plein, et enseigne donc moins bien."
+    },
+    {
+      "key": "cityadvisor.story.school.bothOk",
+      "text": "Son immeuble a une école primaire et un lycée, et aucun des deux n'est plein."
+    },
+    {
+      "key": "cityadvisor.story.brake.noJob",
+      "text": "sans travail, aucun revenu n'entre. Il faut des emplois libres accessibles."
+    },
+    {
+      "key": "cityadvisor.story.brake.unemployed",
+      "text": "des habitants de son immeuble n'ont pas de travail, ce qui baisse la richesse de tous. Il faut des emplois libres à proximité."
+    },
+    {
+      "key": "cityadvisor.story.brake.weakJobs",
+      "text": "les emplois des habitants de son immeuble pourraient produire davantage. Cela limite sa richesse."
+    },
+    {
+      "key": "cityadvisor.story.brake.health",
+      "text": "les coûts de santé lui retirent de la richesse. Un bon hôpital proche, des parcs et un air pur l'aideraient."
+    },
+    {
+      "key": "cityadvisor.story.brake.land",
+      "text": "le terrain est cher pour sa classe, et cela retire de la richesse."
+    },
+    {
+      "key": "cityadvisor.story.brake.building",
+      "text": "le bâtiment n'est pas le meilleur pour sa classe, et cela retire de la richesse."
+    },
+    {
+      "key": "cityadvisor.story.brake.taxes",
+      "text": "avec des impôts plus bas, il aurait plus de richesse."
+    },
+    {
+      "key": "cityadvisor.story.brake.commute",
+      "text": "le long trajet lui retire de la richesse. Un emploi plus proche ou un bus utile l'aiderait."
+    },
+    {
+      "key": "cityadvisor.story.brake.commuteBuilding",
+      "text": "le trajet moyen de son immeuble est long et retire de la richesse."
+    },
+    {
+      "key": "cityadvisor.story.brake.none",
+      "text": "Rien d'important ne freine ce ménage."
+    },
+    {
+      "key": "cityadvisor.story.ready.middle",
+      "text": "la richesse du bâtiment suffit déjà pour le revenu moyen. Il faut encore que la ville et la zone le permettent."
+    },
+    {
+      "key": "cityadvisor.story.ready.high",
+      "text": "la richesse du bâtiment suffit déjà pour le revenu élevé. Il faut encore que la ville et la zone le permettent."
+    },
+    {
       "key": "cityadvisor.settings.homeCard",
       "text": "Carte de richesse"
     },

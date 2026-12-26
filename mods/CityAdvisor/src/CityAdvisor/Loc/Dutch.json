@@ -4509,6 +4509,182 @@
       "text": "Deze formule is niet die van het basisspel. Mods die hem veranderen: {0}. De uitsplitsing blijft verborgen."
     },
     {
+      "key": "cityadvisor.story.tab.wealth",
+      "text": "Welvaart"
+    },
+    {
+      "key": "cityadvisor.story.tab.story",
+      "text": "Verhaal"
+    },
+    {
+      "key": "cityadvisor.story.title",
+      "text": "{0} ({1})"
+    },
+    {
+      "key": "cityadvisor.story.previous",
+      "text": "Vorig huishouden"
+    },
+    {
+      "key": "cityadvisor.story.next",
+      "text": "Volgend huishouden"
+    },
+    {
+      "key": "cityadvisor.story.goWork",
+      "text": "Bekijk werkplek"
+    },
+    {
+      "key": "cityadvisor.story.goSchool",
+      "text": "Bekijk school"
+    },
+    {
+      "key": "cityadvisor.story.blocker",
+      "text": "Wat het tegenhoudt:"
+    },
+    {
+      "key": "cityadvisor.story.future",
+      "text": "De toekomst:"
+    },
+    {
+      "key": "cityadvisor.story.now",
+      "text": "Nu:"
+    },
+    {
+      "key": "cityadvisor.story.work.shop",
+      "text": "Dit huishouden werkt in een winkel."
+    },
+    {
+      "key": "cityadvisor.story.work.office",
+      "text": "Dit huishouden werkt op kantoor."
+    },
+    {
+      "key": "cityadvisor.story.work.industry",
+      "text": "Dit huishouden werkt in de industrie."
+    },
+    {
+      "key": "cityadvisor.story.work.education",
+      "text": "Dit huishouden werkt in het onderwijs."
+    },
+    {
+      "key": "cityadvisor.story.work.hospital",
+      "text": "Dit huishouden werkt in een ziekenhuis."
+    },
+    {
+      "key": "cityadvisor.story.work.police",
+      "text": "Dit huishouden werkt bij de politie."
+    },
+    {
+      "key": "cityadvisor.story.work.fire",
+      "text": "Dit huishouden werkt bij de brandweer."
+    },
+    {
+      "key": "cityadvisor.story.work.public",
+      "text": "Dit huishouden werkt in de publieke dienstverlening."
+    },
+    {
+      "key": "cityadvisor.story.work.none",
+      "text": "Dit huishouden heeft geen werk."
+    },
+    {
+      "key": "cityadvisor.story.work.nobody",
+      "text": "Niemand in dit huishouden is in de werkende leeftijd."
+    },
+    {
+      "key": "cityadvisor.story.trip.car",
+      "text": "De reis gaat met de auto: {0} min."
+    },
+    {
+      "key": "cityadvisor.story.trip.carJam",
+      "text": "De reis gaat met de auto: {0} min, waarvan {1} min file is."
+    },
+    {
+      "key": "cityadvisor.story.trip.walk",
+      "text": "De reis gaat te voet: {0} min."
+    },
+    {
+      "key": "cityadvisor.story.trip.bus",
+      "text": "De reis gaat met de bus: {0} min."
+    },
+    {
+      "key": "cityadvisor.story.trip.rail",
+      "text": "De reis gaat met de trein: {0} min."
+    },
+    {
+      "key": "cityadvisor.story.school.none",
+      "text": "Het gebouw heeft geen basisschool en geen middelbare school."
+    },
+    {
+      "key": "cityadvisor.story.school.noPrimary",
+      "text": "Het gebouw heeft een middelbare school, maar geen basisschool."
+    },
+    {
+      "key": "cityadvisor.story.school.noHigh",
+      "text": "Het gebouw heeft een basisschool, maar geen middelbare school."
+    },
+    {
+      "key": "cityadvisor.story.school.bothFull",
+      "text": "De basisschool en de middelbare school van het gebouw zitten vol, en daardoor geven ze minder goed les."
+    },
+    {
+      "key": "cityadvisor.story.school.primaryFull",
+      "text": "De basisschool van het gebouw zit vol, en daardoor geeft ze minder goed les."
+    },
+    {
+      "key": "cityadvisor.story.school.highFull",
+      "text": "De middelbare school van het gebouw zit vol, en daardoor geeft ze minder goed les."
+    },
+    {
+      "key": "cityadvisor.story.school.bothOk",
+      "text": "Het gebouw heeft een basisschool en een middelbare school, en geen van beide zit vol."
+    },
+    {
+      "key": "cityadvisor.story.brake.noJob",
+      "text": "zonder werk komt er geen inkomen binnen. Er zijn vrije banen nodig die bereikbaar zijn."
+    },
+    {
+      "key": "cityadvisor.story.brake.unemployed",
+      "text": "in het gebouw zijn bewoners zonder werk, en dat drukt de welvaart van iedereen. Er zijn vrije banen nodig in de buurt."
+    },
+    {
+      "key": "cityadvisor.story.brake.weakJobs",
+      "text": "de banen van de bewoners van het gebouw zouden meer kunnen opleveren. Dat beperkt de welvaart."
+    },
+    {
+      "key": "cityadvisor.story.brake.health",
+      "text": "de zorgkosten verlagen de welvaart. Een goed ziekenhuis in de buurt, parken en schone lucht zouden helpen."
+    },
+    {
+      "key": "cityadvisor.story.brake.land",
+      "text": "de grond is duur voor zijn klasse, en dat kost welvaart."
+    },
+    {
+      "key": "cityadvisor.story.brake.building",
+      "text": "het gebouw is niet het beste voor zijn klasse, en dat kost welvaart."
+    },
+    {
+      "key": "cityadvisor.story.brake.taxes",
+      "text": "met lagere belastingen zou er meer welvaart zijn."
+    },
+    {
+      "key": "cityadvisor.story.brake.commute",
+      "text": "de lange reis kost welvaart. Een baan dichterbij of een handige bus zou helpen."
+    },
+    {
+      "key": "cityadvisor.story.brake.commuteBuilding",
+      "text": "de gemiddelde reis van het gebouw is lang en kost welvaart."
+    },
+    {
+      "key": "cityadvisor.story.brake.none",
+      "text": "Niets belangrijks houdt dit huishouden tegen."
+    },
+    {
+      "key": "cityadvisor.story.ready.middle",
+      "text": "de welvaart van het gebouw is al genoeg voor middeninkomen. De stad en de zone moeten het nog toestaan."
+    },
+    {
+      "key": "cityadvisor.story.ready.high",
+      "text": "de welvaart van het gebouw is al genoeg voor hoog inkomen. De stad en de zone moeten het nog toestaan."
+    },
+    {
       "key": "cityadvisor.settings.homeCard",
       "text": "Welvaartskaart"
     },

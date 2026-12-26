@@ -4505,6 +4505,182 @@
       "text": "This formula is not the base game's. Mods that change it: {0}. The breakdown stays hidden."
     },
     {
+      "key": "cityadvisor.story.tab.wealth",
+      "text": "Wealth"
+    },
+    {
+      "key": "cityadvisor.story.tab.story",
+      "text": "Story"
+    },
+    {
+      "key": "cityadvisor.story.title",
+      "text": "{0} ({1})"
+    },
+    {
+      "key": "cityadvisor.story.previous",
+      "text": "Previous household"
+    },
+    {
+      "key": "cityadvisor.story.next",
+      "text": "Next household"
+    },
+    {
+      "key": "cityadvisor.story.goWork",
+      "text": "See workplace"
+    },
+    {
+      "key": "cityadvisor.story.goSchool",
+      "text": "See school"
+    },
+    {
+      "key": "cityadvisor.story.blocker",
+      "text": "What holds it back:"
+    },
+    {
+      "key": "cityadvisor.story.future",
+      "text": "Its future:"
+    },
+    {
+      "key": "cityadvisor.story.now",
+      "text": "Now:"
+    },
+    {
+      "key": "cityadvisor.story.work.shop",
+      "text": "This household works in a shop."
+    },
+    {
+      "key": "cityadvisor.story.work.office",
+      "text": "This household works in an office."
+    },
+    {
+      "key": "cityadvisor.story.work.industry",
+      "text": "This household works in industry."
+    },
+    {
+      "key": "cityadvisor.story.work.education",
+      "text": "This household works in education."
+    },
+    {
+      "key": "cityadvisor.story.work.hospital",
+      "text": "This household works in a hospital."
+    },
+    {
+      "key": "cityadvisor.story.work.police",
+      "text": "This household works for the police."
+    },
+    {
+      "key": "cityadvisor.story.work.fire",
+      "text": "This household works for the fire department."
+    },
+    {
+      "key": "cityadvisor.story.work.public",
+      "text": "This household works in a public service."
+    },
+    {
+      "key": "cityadvisor.story.work.none",
+      "text": "This household has no job."
+    },
+    {
+      "key": "cityadvisor.story.work.nobody",
+      "text": "Nobody in this household is of working age."
+    },
+    {
+      "key": "cityadvisor.story.trip.car",
+      "text": "The trip is by car: {0} min."
+    },
+    {
+      "key": "cityadvisor.story.trip.carJam",
+      "text": "The trip is by car: {0} min, and {1} min of it is traffic."
+    },
+    {
+      "key": "cityadvisor.story.trip.walk",
+      "text": "The trip is on foot: {0} min."
+    },
+    {
+      "key": "cityadvisor.story.trip.bus",
+      "text": "The trip is by bus: {0} min."
+    },
+    {
+      "key": "cityadvisor.story.trip.rail",
+      "text": "The trip is by train: {0} min."
+    },
+    {
+      "key": "cityadvisor.story.school.none",
+      "text": "Its building has no elementary school and no high school."
+    },
+    {
+      "key": "cityadvisor.story.school.noPrimary",
+      "text": "Its building has a high school, but no elementary school."
+    },
+    {
+      "key": "cityadvisor.story.school.noHigh",
+      "text": "Its building has an elementary school, but no high school."
+    },
+    {
+      "key": "cityadvisor.story.school.bothFull",
+      "text": "The elementary school and the high school of its building are full, so they teach less well."
+    },
+    {
+      "key": "cityadvisor.story.school.primaryFull",
+      "text": "The elementary school of its building is full, so it teaches less well."
+    },
+    {
+      "key": "cityadvisor.story.school.highFull",
+      "text": "The high school of its building is full, so it teaches less well."
+    },
+    {
+      "key": "cityadvisor.story.school.bothOk",
+      "text": "Its building has an elementary school and a high school, and neither is full."
+    },
+    {
+      "key": "cityadvisor.story.brake.noJob",
+      "text": "with no job, no income comes in. It needs open jobs that it can reach."
+    },
+    {
+      "key": "cityadvisor.story.brake.unemployed",
+      "text": "some residents of its building have no job, and that lowers everyone's wealth. The area needs open jobs."
+    },
+    {
+      "key": "cityadvisor.story.brake.weakJobs",
+      "text": "the jobs of the residents of its building could produce more. That limits its wealth."
+    },
+    {
+      "key": "cityadvisor.story.brake.health",
+      "text": "health costs take wealth away. A good hospital nearby, parks and clean air would help."
+    },
+    {
+      "key": "cityadvisor.story.brake.land",
+      "text": "the land is expensive for its class, and that takes wealth away."
+    },
+    {
+      "key": "cityadvisor.story.brake.building",
+      "text": "the building is not the best one for its class, and that takes wealth away."
+    },
+    {
+      "key": "cityadvisor.story.brake.taxes",
+      "text": "with lower taxes it would have more wealth."
+    },
+    {
+      "key": "cityadvisor.story.brake.commute",
+      "text": "the long trip takes wealth away. A job closer to home or a useful bus would help."
+    },
+    {
+      "key": "cityadvisor.story.brake.commuteBuilding",
+      "text": "the average trip from its building is long and takes wealth away."
+    },
+    {
+      "key": "cityadvisor.story.brake.none",
+      "text": "Nothing important holds this household back."
+    },
+    {
+      "key": "cityadvisor.story.ready.middle",
+      "text": "the building already has enough wealth for middle income. The city and the zone must still allow it."
+    },
+    {
+      "key": "cityadvisor.story.ready.high",
+      "text": "the building already has enough wealth for high income. The city and the zone must still allow it."
+    },
+    {
       "key": "cityadvisor.settings.homeCard",
       "text": "Home wealth card"
     },

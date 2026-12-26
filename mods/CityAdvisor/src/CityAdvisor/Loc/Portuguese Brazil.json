@@ -4509,6 +4509,182 @@
       "text": "Esta fórmula não é a do jogo base. Mods que a alteram: {0}. O detalhamento fica oculto."
     },
     {
+      "key": "cityadvisor.story.tab.wealth",
+      "text": "Riqueza"
+    },
+    {
+      "key": "cityadvisor.story.tab.story",
+      "text": "História"
+    },
+    {
+      "key": "cityadvisor.story.title",
+      "text": "{0} ({1})"
+    },
+    {
+      "key": "cityadvisor.story.previous",
+      "text": "Domicílio anterior"
+    },
+    {
+      "key": "cityadvisor.story.next",
+      "text": "Próximo domicílio"
+    },
+    {
+      "key": "cityadvisor.story.goWork",
+      "text": "Ver trabalho"
+    },
+    {
+      "key": "cityadvisor.story.goSchool",
+      "text": "Ver escola"
+    },
+    {
+      "key": "cityadvisor.story.blocker",
+      "text": "O que o freia:"
+    },
+    {
+      "key": "cityadvisor.story.future",
+      "text": "Seu futuro:"
+    },
+    {
+      "key": "cityadvisor.story.now",
+      "text": "Agora:"
+    },
+    {
+      "key": "cityadvisor.story.work.shop",
+      "text": "Este domicílio trabalha em uma loja."
+    },
+    {
+      "key": "cityadvisor.story.work.office",
+      "text": "Este domicílio trabalha em um escritório."
+    },
+    {
+      "key": "cityadvisor.story.work.industry",
+      "text": "Este domicílio trabalha na indústria."
+    },
+    {
+      "key": "cityadvisor.story.work.education",
+      "text": "Este domicílio trabalha na educação."
+    },
+    {
+      "key": "cityadvisor.story.work.hospital",
+      "text": "Este domicílio trabalha em um hospital."
+    },
+    {
+      "key": "cityadvisor.story.work.police",
+      "text": "Este domicílio trabalha na polícia."
+    },
+    {
+      "key": "cityadvisor.story.work.fire",
+      "text": "Este domicílio trabalha no corpo de bombeiros."
+    },
+    {
+      "key": "cityadvisor.story.work.public",
+      "text": "Este domicílio trabalha em um serviço público."
+    },
+    {
+      "key": "cityadvisor.story.work.none",
+      "text": "Este domicílio não tem emprego."
+    },
+    {
+      "key": "cityadvisor.story.work.nobody",
+      "text": "Ninguém neste domicílio está em idade de trabalhar."
+    },
+    {
+      "key": "cityadvisor.story.trip.car",
+      "text": "O trajeto é de carro: {0} min."
+    },
+    {
+      "key": "cityadvisor.story.trip.carJam",
+      "text": "O trajeto é de carro: {0} min, sendo {1} min de congestionamento."
+    },
+    {
+      "key": "cityadvisor.story.trip.walk",
+      "text": "O trajeto é a pé: {0} min."
+    },
+    {
+      "key": "cityadvisor.story.trip.bus",
+      "text": "O trajeto é de ônibus: {0} min."
+    },
+    {
+      "key": "cityadvisor.story.trip.rail",
+      "text": "O trajeto é de trem: {0} min."
+    },
+    {
+      "key": "cityadvisor.story.school.none",
+      "text": "O prédio dele não tem escola primária nem secundária."
+    },
+    {
+      "key": "cityadvisor.story.school.noPrimary",
+      "text": "O prédio dele tem escola secundária, mas não primária."
+    },
+    {
+      "key": "cityadvisor.story.school.noHigh",
+      "text": "O prédio dele tem escola primária, mas não secundária."
+    },
+    {
+      "key": "cityadvisor.story.school.bothFull",
+      "text": "A escola primária e a secundária do prédio estão lotadas, e por isso ensinam pior."
+    },
+    {
+      "key": "cityadvisor.story.school.primaryFull",
+      "text": "A escola primária do prédio está lotada, e por isso ensina pior."
+    },
+    {
+      "key": "cityadvisor.story.school.highFull",
+      "text": "A escola secundária do prédio está lotada, e por isso ensina pior."
+    },
+    {
+      "key": "cityadvisor.story.school.bothOk",
+      "text": "O prédio dele tem escola primária e secundária, e nenhuma está lotada."
+    },
+    {
+      "key": "cityadvisor.story.brake.noJob",
+      "text": "sem emprego não entra renda. Faltam vagas livres ao alcance."
+    },
+    {
+      "key": "cityadvisor.story.brake.unemployed",
+      "text": "há moradores sem emprego no prédio, e isso reduz a riqueza de todos. A região precisa de vagas livres."
+    },
+    {
+      "key": "cityadvisor.story.brake.weakJobs",
+      "text": "os empregos dos moradores do prédio poderiam produzir mais. Isso limita a riqueza dele."
+    },
+    {
+      "key": "cityadvisor.story.brake.health",
+      "text": "os custos de saúde tiram riqueza. Um bom hospital perto, parques e ar limpo ajudariam."
+    },
+    {
+      "key": "cityadvisor.story.brake.land",
+      "text": "o terreno é caro para a classe dele, e isso tira riqueza."
+    },
+    {
+      "key": "cityadvisor.story.brake.building",
+      "text": "o prédio não é o melhor para a classe dele, e isso tira riqueza."
+    },
+    {
+      "key": "cityadvisor.story.brake.taxes",
+      "text": "com impostos menores teria mais riqueza."
+    },
+    {
+      "key": "cityadvisor.story.brake.commute",
+      "text": "o trajeto longo tira riqueza. Um emprego mais perto ou um ônibus útil ajudaria."
+    },
+    {
+      "key": "cityadvisor.story.brake.commuteBuilding",
+      "text": "o trajeto médio do prédio é longo e tira riqueza."
+    },
+    {
+      "key": "cityadvisor.story.brake.none",
+      "text": "Nada importante freia este domicílio."
+    },
+    {
+      "key": "cityadvisor.story.ready.middle",
+      "text": "a riqueza do prédio já basta para a renda média. Falta a cidade e a zona permitirem."
+    },
+    {
+      "key": "cityadvisor.story.ready.high",
+      "text": "a riqueza do prédio já basta para a renda alta. Falta a cidade e a zona permitirem."
+    },
+    {
       "key": "cityadvisor.settings.homeCard",
       "text": "Cartão de riqueza"
     },

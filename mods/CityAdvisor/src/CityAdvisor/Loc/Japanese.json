@@ -4509,6 +4509,182 @@
       "text": "この計算式はベースゲームのものではありません。変更しているMOD: {0}。内訳は非表示のままです。"
     },
     {
+      "key": "cityadvisor.story.tab.wealth",
+      "text": "豊かさ"
+    },
+    {
+      "key": "cityadvisor.story.tab.story",
+      "text": "物語"
+    },
+    {
+      "key": "cityadvisor.story.title",
+      "text": "{0}（{1}）"
+    },
+    {
+      "key": "cityadvisor.story.previous",
+      "text": "前の世帯"
+    },
+    {
+      "key": "cityadvisor.story.next",
+      "text": "次の世帯"
+    },
+    {
+      "key": "cityadvisor.story.goWork",
+      "text": "職場を見る"
+    },
+    {
+      "key": "cityadvisor.story.goSchool",
+      "text": "学校を見る"
+    },
+    {
+      "key": "cityadvisor.story.blocker",
+      "text": "足を引っ張るもの："
+    },
+    {
+      "key": "cityadvisor.story.future",
+      "text": "今後："
+    },
+    {
+      "key": "cityadvisor.story.now",
+      "text": "現在："
+    },
+    {
+      "key": "cityadvisor.story.work.shop",
+      "text": "この世帯は店で働いています。"
+    },
+    {
+      "key": "cityadvisor.story.work.office",
+      "text": "この世帯はオフィスで働いています。"
+    },
+    {
+      "key": "cityadvisor.story.work.industry",
+      "text": "この世帯は工業で働いています。"
+    },
+    {
+      "key": "cityadvisor.story.work.education",
+      "text": "この世帯は教育分野で働いています。"
+    },
+    {
+      "key": "cityadvisor.story.work.hospital",
+      "text": "この世帯は病院で働いています。"
+    },
+    {
+      "key": "cityadvisor.story.work.police",
+      "text": "この世帯は警察で働いています。"
+    },
+    {
+      "key": "cityadvisor.story.work.fire",
+      "text": "この世帯は消防で働いています。"
+    },
+    {
+      "key": "cityadvisor.story.work.public",
+      "text": "この世帯は公共サービスで働いています。"
+    },
+    {
+      "key": "cityadvisor.story.work.none",
+      "text": "この世帯には仕事がありません。"
+    },
+    {
+      "key": "cityadvisor.story.work.nobody",
+      "text": "この世帯には働く年齢の人がいません。"
+    },
+    {
+      "key": "cityadvisor.story.trip.car",
+      "text": "通勤は車で {0} 分です。"
+    },
+    {
+      "key": "cityadvisor.story.trip.carJam",
+      "text": "通勤は車で {0} 分で、そのうち {1} 分は渋滞です。"
+    },
+    {
+      "key": "cityadvisor.story.trip.walk",
+      "text": "通勤は徒歩で {0} 分です。"
+    },
+    {
+      "key": "cityadvisor.story.trip.bus",
+      "text": "通勤はバスで {0} 分です。"
+    },
+    {
+      "key": "cityadvisor.story.trip.rail",
+      "text": "通勤は電車で {0} 分です。"
+    },
+    {
+      "key": "cityadvisor.story.school.none",
+      "text": "この建物には小学校も高校もありません。"
+    },
+    {
+      "key": "cityadvisor.story.school.noPrimary",
+      "text": "この建物には高校がありますが、小学校はありません。"
+    },
+    {
+      "key": "cityadvisor.story.school.noHigh",
+      "text": "この建物には小学校がありますが、高校はありません。"
+    },
+    {
+      "key": "cityadvisor.story.school.bothFull",
+      "text": "この建物の小学校と高校は満員のため、教育の質が下がっています。"
+    },
+    {
+      "key": "cityadvisor.story.school.primaryFull",
+      "text": "この建物の小学校は満員のため、教育の質が下がっています。"
+    },
+    {
+      "key": "cityadvisor.story.school.highFull",
+      "text": "この建物の高校は満員のため、教育の質が下がっています。"
+    },
+    {
+      "key": "cityadvisor.story.school.bothOk",
+      "text": "この建物には小学校と高校があり、どちらも満員ではありません。"
+    },
+    {
+      "key": "cityadvisor.story.brake.noJob",
+      "text": "仕事がなければ収入がありません。通える範囲に空きのある仕事が必要です。"
+    },
+    {
+      "key": "cityadvisor.story.brake.unemployed",
+      "text": "建物内に仕事のない住人がおり、全体の豊かさが下がっています。近くに空きのある仕事が必要です。"
+    },
+    {
+      "key": "cityadvisor.story.brake.weakJobs",
+      "text": "建物の住人の仕事は、もっと多くの生産ができるはずです。それが建物の豊かさを制限しています。"
+    },
+    {
+      "key": "cityadvisor.story.brake.health",
+      "text": "医療費が豊かさを減らしています。近くに良い病院があり、公園ときれいな空気があれば助けになります。"
+    },
+    {
+      "key": "cityadvisor.story.brake.land",
+      "text": "土地がこの階層にとって高く、豊かさを減らしています。"
+    },
+    {
+      "key": "cityadvisor.story.brake.building",
+      "text": "この建物はこの階層に最適ではなく、豊かさを減らしています。"
+    },
+    {
+      "key": "cityadvisor.story.brake.taxes",
+      "text": "税金が低ければ、豊かさはもっと増えます。"
+    },
+    {
+      "key": "cityadvisor.story.brake.commute",
+      "text": "長い通勤が豊かさを減らしています。近くの仕事や便利なバスがあれば助けになります。"
+    },
+    {
+      "key": "cityadvisor.story.brake.commuteBuilding",
+      "text": "建物からの平均通勤時間が長く、豊かさを減らしています。"
+    },
+    {
+      "key": "cityadvisor.story.brake.none",
+      "text": "この世帯を妨げる重要な要因はありません。"
+    },
+    {
+      "key": "cityadvisor.story.ready.middle",
+      "text": "建物の豊かさはすでに中所得に足ります。あとは都市とゾーンの許可が必要です。"
+    },
+    {
+      "key": "cityadvisor.story.ready.high",
+      "text": "建物の豊かさはすでに高所得に足ります。あとは都市とゾーンの許可が必要です。"
+    },
+    {
       "key": "cityadvisor.settings.homeCard",
       "text": "住宅の豊かさカード"
     },

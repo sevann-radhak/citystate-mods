@@ -4509,6 +4509,182 @@
       "text": "Эта формула не из базовой игры. Моды, которые её меняют: {0}. Разбивка остаётся скрытой."
     },
     {
+      "key": "cityadvisor.story.tab.wealth",
+      "text": "Достаток"
+    },
+    {
+      "key": "cityadvisor.story.tab.story",
+      "text": "История"
+    },
+    {
+      "key": "cityadvisor.story.title",
+      "text": "{0} ({1})"
+    },
+    {
+      "key": "cityadvisor.story.previous",
+      "text": "Предыдущее домохозяйство"
+    },
+    {
+      "key": "cityadvisor.story.next",
+      "text": "Следующее домохозяйство"
+    },
+    {
+      "key": "cityadvisor.story.goWork",
+      "text": "Показать работу"
+    },
+    {
+      "key": "cityadvisor.story.goSchool",
+      "text": "Показать школу"
+    },
+    {
+      "key": "cityadvisor.story.blocker",
+      "text": "Что его тормозит:"
+    },
+    {
+      "key": "cityadvisor.story.future",
+      "text": "Его будущее:"
+    },
+    {
+      "key": "cityadvisor.story.now",
+      "text": "Сейчас:"
+    },
+    {
+      "key": "cityadvisor.story.work.shop",
+      "text": "Это домохозяйство работает в магазине."
+    },
+    {
+      "key": "cityadvisor.story.work.office",
+      "text": "Это домохозяйство работает в офисе."
+    },
+    {
+      "key": "cityadvisor.story.work.industry",
+      "text": "Это домохозяйство работает в промышленности."
+    },
+    {
+      "key": "cityadvisor.story.work.education",
+      "text": "Это домохозяйство работает в образовании."
+    },
+    {
+      "key": "cityadvisor.story.work.hospital",
+      "text": "Это домохозяйство работает в больнице."
+    },
+    {
+      "key": "cityadvisor.story.work.police",
+      "text": "Это домохозяйство работает в полиции."
+    },
+    {
+      "key": "cityadvisor.story.work.fire",
+      "text": "Это домохозяйство работает в пожарной службе."
+    },
+    {
+      "key": "cityadvisor.story.work.public",
+      "text": "Это домохозяйство работает в сфере общественных услуг."
+    },
+    {
+      "key": "cityadvisor.story.work.none",
+      "text": "У этого домохозяйства нет работы."
+    },
+    {
+      "key": "cityadvisor.story.work.nobody",
+      "text": "В этом домохозяйстве никто не в трудоспособном возрасте."
+    },
+    {
+      "key": "cityadvisor.story.trip.car",
+      "text": "Поездка на машине: {0} мин."
+    },
+    {
+      "key": "cityadvisor.story.trip.carJam",
+      "text": "Поездка на машине: {0} мин, из них {1} мин в пробке."
+    },
+    {
+      "key": "cityadvisor.story.trip.walk",
+      "text": "Поездка пешком: {0} мин."
+    },
+    {
+      "key": "cityadvisor.story.trip.bus",
+      "text": "Поездка на автобусе: {0} мин."
+    },
+    {
+      "key": "cityadvisor.story.trip.rail",
+      "text": "Поездка на поезде: {0} мин."
+    },
+    {
+      "key": "cityadvisor.story.school.none",
+      "text": "В его здании нет ни начальной, ни средней школы."
+    },
+    {
+      "key": "cityadvisor.story.school.noPrimary",
+      "text": "В его здании есть средняя школа, но нет начальной."
+    },
+    {
+      "key": "cityadvisor.story.school.noHigh",
+      "text": "В его здании есть начальная школа, но нет средней."
+    },
+    {
+      "key": "cityadvisor.story.school.bothFull",
+      "text": "Начальная и средняя школы в его здании переполнены, поэтому учат хуже."
+    },
+    {
+      "key": "cityadvisor.story.school.primaryFull",
+      "text": "Начальная школа в его здании переполнена, поэтому учит хуже."
+    },
+    {
+      "key": "cityadvisor.story.school.highFull",
+      "text": "Средняя школа в его здании переполнена, поэтому учит хуже."
+    },
+    {
+      "key": "cityadvisor.story.school.bothOk",
+      "text": "В его здании есть начальная и средняя школы, и ни одна не переполнена."
+    },
+    {
+      "key": "cityadvisor.story.brake.noJob",
+      "text": "без работы не приходит доход. Нужны свободные рабочие места, до которых можно добраться."
+    },
+    {
+      "key": "cityadvisor.story.brake.unemployed",
+      "text": "в его здании есть жители без работы, и это снижает достаток всех. Району нужны свободные рабочие места."
+    },
+    {
+      "key": "cityadvisor.story.brake.weakJobs",
+      "text": "рабочие места жителей его здания могли бы приносить больше. Это ограничивает его достаток."
+    },
+    {
+      "key": "cityadvisor.story.brake.health",
+      "text": "расходы на здоровье снижают достаток. Хорошая больница рядом, парки и чистый воздух помогли бы."
+    },
+    {
+      "key": "cityadvisor.story.brake.land",
+      "text": "земля дорогая для его класса, и это снижает достаток."
+    },
+    {
+      "key": "cityadvisor.story.brake.building",
+      "text": "здание не лучшее для его класса, и это снижает достаток."
+    },
+    {
+      "key": "cityadvisor.story.brake.taxes",
+      "text": "при более низких налогах достаток был бы выше."
+    },
+    {
+      "key": "cityadvisor.story.brake.commute",
+      "text": "долгая поездка снижает достаток. Работа ближе или полезный автобус помогли бы."
+    },
+    {
+      "key": "cityadvisor.story.brake.commuteBuilding",
+      "text": "средняя поездка от его здания долгая и снижает достаток."
+    },
+    {
+      "key": "cityadvisor.story.brake.none",
+      "text": "Ничто важное не тормозит это домохозяйство."
+    },
+    {
+      "key": "cityadvisor.story.ready.middle",
+      "text": "достатка здания уже хватает для среднего дохода. Нужно, чтобы город и зона это разрешили."
+    },
+    {
+      "key": "cityadvisor.story.ready.high",
+      "text": "достатка здания уже хватает для высокого дохода. Нужно, чтобы город и зона это разрешили."
+    },
+    {
       "key": "cityadvisor.settings.homeCard",
       "text": "Карточка достатка"
     },

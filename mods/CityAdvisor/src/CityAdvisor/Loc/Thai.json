@@ -4509,6 +4509,182 @@
       "text": "สูตรนี้ไม่ใช่ของเกมหลัก ม็อดที่เปลี่ยนสูตร: {0} รายละเอียดยังคงถูกซ่อน"
     },
     {
+      "key": "cityadvisor.story.tab.wealth",
+      "text": "ความมั่งคั่ง"
+    },
+    {
+      "key": "cityadvisor.story.tab.story",
+      "text": "เรื่องราว"
+    },
+    {
+      "key": "cityadvisor.story.title",
+      "text": "{0} ({1})"
+    },
+    {
+      "key": "cityadvisor.story.previous",
+      "text": "ครัวเรือนก่อนหน้า"
+    },
+    {
+      "key": "cityadvisor.story.next",
+      "text": "ครัวเรือนถัดไป"
+    },
+    {
+      "key": "cityadvisor.story.goWork",
+      "text": "ดูที่ทำงาน"
+    },
+    {
+      "key": "cityadvisor.story.goSchool",
+      "text": "ดูโรงเรียน"
+    },
+    {
+      "key": "cityadvisor.story.blocker",
+      "text": "สิ่งที่ฉุดรั้งไว้:"
+    },
+    {
+      "key": "cityadvisor.story.future",
+      "text": "อนาคตของครัวเรือน:"
+    },
+    {
+      "key": "cityadvisor.story.now",
+      "text": "ตอนนี้:"
+    },
+    {
+      "key": "cityadvisor.story.work.shop",
+      "text": "ครัวเรือนนี้ทำงานในร้านค้า"
+    },
+    {
+      "key": "cityadvisor.story.work.office",
+      "text": "ครัวเรือนนี้ทำงานในสำนักงาน"
+    },
+    {
+      "key": "cityadvisor.story.work.industry",
+      "text": "ครัวเรือนนี้ทำงานในภาคอุตสาหกรรม"
+    },
+    {
+      "key": "cityadvisor.story.work.education",
+      "text": "ครัวเรือนนี้ทำงานด้านการศึกษา"
+    },
+    {
+      "key": "cityadvisor.story.work.hospital",
+      "text": "ครัวเรือนนี้ทำงานในโรงพยาบาล"
+    },
+    {
+      "key": "cityadvisor.story.work.police",
+      "text": "ครัวเรือนนี้ทำงานให้ตำรวจ"
+    },
+    {
+      "key": "cityadvisor.story.work.fire",
+      "text": "ครัวเรือนนี้ทำงานให้หน่วยดับเพลิง"
+    },
+    {
+      "key": "cityadvisor.story.work.public",
+      "text": "ครัวเรือนนี้ทำงานในบริการสาธารณะ"
+    },
+    {
+      "key": "cityadvisor.story.work.none",
+      "text": "ครัวเรือนนี้ไม่มีงานทำ"
+    },
+    {
+      "key": "cityadvisor.story.work.nobody",
+      "text": "ไม่มีใครในครัวเรือนนี้อยู่ในวัยทำงาน"
+    },
+    {
+      "key": "cityadvisor.story.trip.car",
+      "text": "การเดินทางโดยรถยนต์: {0} นาที"
+    },
+    {
+      "key": "cityadvisor.story.trip.carJam",
+      "text": "การเดินทางโดยรถยนต์: {0} นาที ในนั้นรถติด {1} นาที"
+    },
+    {
+      "key": "cityadvisor.story.trip.walk",
+      "text": "การเดินทางโดยเดินเท้า: {0} นาที"
+    },
+    {
+      "key": "cityadvisor.story.trip.bus",
+      "text": "การเดินทางโดยรถบัส: {0} นาที"
+    },
+    {
+      "key": "cityadvisor.story.trip.rail",
+      "text": "การเดินทางโดยรถไฟ: {0} นาที"
+    },
+    {
+      "key": "cityadvisor.story.school.none",
+      "text": "อาคารของครัวเรือนนี้ไม่มีโรงเรียนประถมและมัธยม"
+    },
+    {
+      "key": "cityadvisor.story.school.noPrimary",
+      "text": "อาคารของครัวเรือนนี้มีโรงเรียนมัธยม แต่ไม่มีโรงเรียนประถม"
+    },
+    {
+      "key": "cityadvisor.story.school.noHigh",
+      "text": "อาคารของครัวเรือนนี้มีโรงเรียนประถม แต่ไม่มีโรงเรียนมัธยม"
+    },
+    {
+      "key": "cityadvisor.story.school.bothFull",
+      "text": "โรงเรียนประถมและมัธยมของอาคารนี้เต็มแล้ว จึงสอนได้ไม่ดีนัก"
+    },
+    {
+      "key": "cityadvisor.story.school.primaryFull",
+      "text": "โรงเรียนประถมของอาคารนี้เต็มแล้ว จึงสอนได้ไม่ดีนัก"
+    },
+    {
+      "key": "cityadvisor.story.school.highFull",
+      "text": "โรงเรียนมัธยมของอาคารนี้เต็มแล้ว จึงสอนได้ไม่ดีนัก"
+    },
+    {
+      "key": "cityadvisor.story.school.bothOk",
+      "text": "อาคารนี้มีโรงเรียนประถมและมัธยม และไม่มีแห่งใดเต็ม"
+    },
+    {
+      "key": "cityadvisor.story.brake.noJob",
+      "text": "ไม่มีงานทำ จึงไม่มีรายได้เข้ามา ต้องการตำแหน่งงานว่างที่เดินทางถึงได้"
+    },
+    {
+      "key": "cityadvisor.story.brake.unemployed",
+      "text": "ในอาคารมีผู้อยู่อาศัยที่ไม่มีงานทำ ซึ่งทำให้ความมั่งคั่งของทุกคนลดลง พื้นที่ต้องการตำแหน่งงานว่าง"
+    },
+    {
+      "key": "cityadvisor.story.brake.weakJobs",
+      "text": "งานของผู้อยู่อาศัยในอาคารน่าจะสร้างผลผลิตได้มากกว่านี้ ซึ่งจำกัดความมั่งคั่งของครัวเรือน"
+    },
+    {
+      "key": "cityadvisor.story.brake.health",
+      "text": "ค่าใช้จ่ายด้านสุขภาพทำให้ความมั่งคั่งลดลง โรงพยาบาลดีๆ ที่อยู่ใกล้ สวนสาธารณะ และอากาศสะอาดจะช่วยได้"
+    },
+    {
+      "key": "cityadvisor.story.brake.land",
+      "text": "ที่ดินมีราคาแพงสำหรับระดับรายได้ของครัวเรือน ซึ่งทำให้ความมั่งคั่งลดลง"
+    },
+    {
+      "key": "cityadvisor.story.brake.building",
+      "text": "อาคารนี้ไม่ใช่อาคารที่เหมาะที่สุดสำหรับระดับรายได้ของครัวเรือน ซึ่งทำให้ความมั่งคั่งลดลง"
+    },
+    {
+      "key": "cityadvisor.story.brake.taxes",
+      "text": "หากภาษีต่ำลง ครัวเรือนนี้จะมีความมั่งคั่งมากขึ้น"
+    },
+    {
+      "key": "cityadvisor.story.brake.commute",
+      "text": "การเดินทางที่ไกลทำให้ความมั่งคั่งลดลง งานที่ใกล้ขึ้นหรือรถบัสที่ใช้ได้จะช่วยได้"
+    },
+    {
+      "key": "cityadvisor.story.brake.commuteBuilding",
+      "text": "การเดินทางเฉลี่ยจากอาคารนี้ไกลและทำให้ความมั่งคั่งลดลง"
+    },
+    {
+      "key": "cityadvisor.story.brake.none",
+      "text": "ไม่มีสิ่งสำคัญใดฉุดรั้งครัวเรือนนี้"
+    },
+    {
+      "key": "cityadvisor.story.ready.middle",
+      "text": "ความมั่งคั่งของอาคารเพียงพอสำหรับรายได้ปานกลางแล้ว ยังต้องให้เมืองและโซนอนุญาตด้วย"
+    },
+    {
+      "key": "cityadvisor.story.ready.high",
+      "text": "ความมั่งคั่งของอาคารเพียงพอสำหรับรายได้สูงแล้ว ยังต้องให้เมืองและโซนอนุญาตด้วย"
+    },
+    {
       "key": "cityadvisor.settings.homeCard",
       "text": "การ์ดความมั่งคั่ง"
     },
