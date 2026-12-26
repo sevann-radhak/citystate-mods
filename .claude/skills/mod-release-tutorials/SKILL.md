@@ -1,11 +1,11 @@
 ---
-name: city-advisor-release-tutorials
+name: mod-release-tutorials
 description: Use before every Steam release of ANY mod in this repo (City Advisor, Save Guard, Fire Department, City Challenges and every new mod), for a new version, patch, hotfix or any build uploaded to the Workshop. Updates the Welcome guide (max 30 s) and the "What's new in <mod>" window (max 15 s for any player, whatever version they had).
 ---
 
 # All mods: tutorials at every Steam release
 
-Owner rule (2026-12-18, extended to all mods on 2026-12-26). It applies to EVERY mod in `mods/`, present and future, and to EVERY release, patch or deliverable that goes to players on Steam. Do it before the upload. Do not skip it. The name of this skill is historical: it is not only for City Advisor.
+Owner rule (2026-12-18, extended to all mods on 2026-12-26). It applies to EVERY mod in `mods/`, present and future, and to EVERY release, patch or deliverable that goes to players on Steam. Do it before the upload. Do not skip it.
 
 Each mod has two tutorials: the Welcome guide and the "What's new" window. A new mod has the Welcome guide in its first version. It has the "What's new" window from its first update.
 
