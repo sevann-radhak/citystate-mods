@@ -17,14 +17,6 @@
       "text": "{0} znaczniki · {1} panel · Kliknij budynek, by go zaznaczyć"
     },
     {
-      "key": "cityadvisor.panel.showingAll",
-      "text": "Pokazuję: wszystkie usługi"
-    },
-    {
-      "key": "cityadvisor.panel.showing",
-      "text": "Pokazuję: {0}"
-    },
-    {
       "key": "cityadvisor.panel.clearFilter",
       "text": "Usuń filtr"
     },
@@ -769,10 +761,6 @@
       "text": "Siła pierścieni"
     },
     {
-      "key": "cityadvisor.panel.showingSub",
-      "text": "Pokazano: {0} · {1}"
-    },
-    {
       "key": "cityadvisor.marker.tooltip",
       "text": "{0} · {1}% · {2}. {3}"
     },
@@ -1007,10 +995,6 @@
     {
       "key": "cityadvisor.value.busesInUse",
       "text": "{0} / {1} w użyciu"
-    },
-    {
-      "key": "cityadvisor.card.buses",
-      "text": "Autobusy: {0} z {1}"
     },
     {
       "key": "cityadvisor.panel.buses",
@@ -1969,10 +1953,6 @@
       "text": "i {0} więcej"
     },
     {
-      "key": "cityadvisor.panel.icons",
-      "text": "Ikony ({0})"
-    },
-    {
       "key": "cityadvisor.panel.iconsTooltip",
       "text": "Pokaż lub ukryj ikony na mapie ({0})"
     },
@@ -2457,24 +2437,12 @@
       "text": "Klik: pokaż tę linię i jej przystanki oraz przenieś tam kamerę. Kliknij ponownie: pokaż wszystkie linie."
     },
     {
-      "key": "cityadvisor.city.head.population",
-      "text": "{0} mieszkańców"
-    },
-    {
       "key": "cityadvisor.city.head.stars",
       "text": "{0} z 5"
     },
     {
-      "key": "cityadvisor.city.head.cash",
-      "text": "Kasa {0}"
-    },
-    {
       "key": "cityadvisor.city.head.flow",
       "text": "Bilans {0}/miesiąc"
-    },
-    {
-      "key": "cityadvisor.city.head.debt",
-      "text": "Dług {0}% PKB"
     },
     {
       "key": "cityadvisor.city.verdict.surplus",
@@ -3754,11 +3722,11 @@
     },
     {
       "key": "cityadvisor.welcome.s3.title",
-      "text": "Zacznij od „Najpierw”"
+      "text": "Zrób to najpierw"
     },
     {
       "key": "cityadvisor.welcome.s3.body",
-      "text": "W Problemach karta „Najpierw” rozwiązuje najwięcej za twoje pieniądze."
+      "text": "Problem na górze rozwiązuje najwięcej za twoje pieniądze. Kliknij go."
     },
     {
       "key": "cityadvisor.busadvice.coverage.causeTotal",
@@ -5451,6 +5419,70 @@
     {
       "key": "cityadvisor.whatsnew.v190.f1.body",
       "text": "Przy otwartym menu U ukrywa też City Advisor."
+    },
+    {
+      "key": "cityadvisor.panel.doFirst",
+      "text": "Zrób to najpierw"
+    },
+    {
+      "key": "cityadvisor.panel.servicesCost",
+      "text": "Usługi: {0} miesięcznie"
+    },
+    {
+      "key": "cityadvisor.panel.backToProblems",
+      "text": "Problemy ({0})"
+    },
+    {
+      "key": "cityadvisor.city.goal.showWhy",
+      "text": "Pokaż przyczyny"
+    },
+    {
+      "key": "cityadvisor.city.goal.hideWhy",
+      "text": "Ukryj przyczyny"
+    },
+    {
+      "key": "cityadvisor.city.head.residentsLabel",
+      "text": "mieszkańcy"
+    },
+    {
+      "key": "cityadvisor.city.head.cashLabel",
+      "text": "w kasie"
+    },
+    {
+      "key": "cityadvisor.city.head.debtLabel",
+      "text": "dług do PKB"
+    },
+    {
+      "key": "cityadvisor.config.sectionLook",
+      "text": "Wygląd"
+    },
+    {
+      "key": "cityadvisor.config.sectionMap",
+      "text": "Mapa"
+    },
+    {
+      "key": "cityadvisor.config.fleetsVisible",
+      "text": "Widoczne: {0} z {1}"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v200.look.title",
+      "text": "Nowy wygląd"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v200.look.body",
+      "text": "Miedź i szkło, ciemny lub jasny. Wypróbuj tutaj."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v200.icons.title",
+      "text": "Nowe ikony budynków"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v200.icons.body",
+      "text": "Na mapie łuk pokazuje ich wykorzystanie."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v200.first.body",
+      "text": "Główny problem jest na górze. Kliknij, aby zobaczyć szczegóły."
     }
   ]
 }

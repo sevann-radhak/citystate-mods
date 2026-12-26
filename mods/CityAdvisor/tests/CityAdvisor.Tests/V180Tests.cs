@@ -315,7 +315,8 @@ namespace CityAdvisor.Tests
                 new VehicleCardInput { Vehicle = FireTruck(true), OwnerName = "Station #1", DestinationMeters = 100f, Ended = ended }, names, text);
 
             VehicleCardModel now = Card(FollowEnd.None);
-            Assert.Equal(4, now.Rows.Count);   // Station, status, speed, destination
+            Assert.Equal(3, now.Rows.Count);   // Station, status, destination (the speed is on the state line)
+            Assert.NotNull(now.Speed);
             Assert.True(now.ShowsRouteButtons);
 
             VehicleCardModel gone = Card(FollowEnd.Gone);

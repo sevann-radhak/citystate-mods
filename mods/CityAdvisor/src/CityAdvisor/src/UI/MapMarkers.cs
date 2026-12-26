@@ -18,23 +18,57 @@ namespace CityAdvisor.src.UI
     public sealed class MapMarkers
     {
         private const float PulseSeconds = 1.6f;
-        private const float LabelMaxDistance = 4000f;
-        private const float IconSize = 46f;
-        private const float IconSizeWithLevel = 40f;
-        private const float IconLiftWithLevel = 10f;
+        private const float LabelMaxDistance = 2500f;   // 2.0.0: from 4000; the selected building keeps its label at any distance
+        private const float IconSize = 56f;   // The icon of a way pin: the largest square inside its disc of 112
+        private const float MarkerSize = 136f;   // 2.0.0: a building marker; its icon is 68 inside it
+        private const float MarkerIconSize = 68f;
+        private const float LabelHeight = 58f;
+        private const float LabelY = -92f;
+        private const int LabelFontSize = 34;
+        private const int MouseRadius = 60;   // 2.0.0: from 50, for the larger marker
+        private const float CoveredHalf = 68f;   // 2.0.0: half a marker, for the panel's cover test (from 65)
 
         private sealed class Marker
         {
             public RectTransform Root;
-            public Image Pulse, Ring, Badge, Icon, Chip;
+            public Image Pulse, Base, Ring, Arc, Icon, Pill;
             public GameObject Label;
-            public TMPro.TextMeshProUGUI Name, ChipText;
+            public TMPro.TextMeshProUGUI Text;
             public BuildingSnapshot Building;
+            public BuildingReport Report;
             public Color StatusColor;
+            public string LabelKey;   // The label's text and colours: the width is measured only when they change
+            public float LabelWidth;
             public int LabelRank;   // 1.5.0 P4: 0 critical, 1 warning, 2 watch, 3 the rest (LabelLayout.Rank)
             public bool Pulsing;
-            public TMPro.TextMeshProUGUI Level;
             public string TipText;
+        }
+
+        private bool simpleMarkers;
+
+        /// <summary>
+        /// 2.0.0: the safe look (settings "simpleMarkers"): no arc, the ring in the state's colour, and a label only on a building with a
+        /// problem. Set it and every marker takes the new look at once.
+        /// </summary>
+        public bool SimpleMarkers
+        {
+            get => simpleMarkers;
+            set
+            {
+                if (simpleMarkers == value)
+                {
+                    return;
+                }
+
+                simpleMarkers = value;
+                foreach (Marker m in pool)
+                {
+                    if (m.Report != null)
+                    {
+                        ApplyStyle(m);
+                    }
+                }
+            }
         }
 
         private readonly List<Marker> pool = new();
@@ -187,7 +221,7 @@ namespace CityAdvisor.src.UI
         private sealed class WayPin
         {
             public RectTransform Root;
-            public Image Disc, Icon;
+            public Image Icon;
             public Vector3 At;
         }
         private readonly List<WayPin> wayPool = new();
@@ -233,9 +267,9 @@ namespace CityAdvisor.src.UI
                     ? ServiceKind.Fire : ServiceKind.None;   // 1.7.1: only a fire station has its own look here
                 Sprite glyph = category.HasValue && iconOf != null ? iconOf(category.Value, kind) : null;
                 Sprite native = glyph == null && nativeOf != null ? nativeOf(places[i].NativeType) : null;
-                pin.Disc.color = category.HasValue ? Palette.ForBuilding(category.Value, kind) : Palette.Grey;
                 pin.Icon.sprite = glyph != null ? glyph : native != null ? native : UiSprites.Disc;
-                pin.Icon.color = native != null ? Color.white : Palette.GlyphOn(kind);
+                // 2.0.0: the icon on the dark disc takes the colour of its kind (the game's own picture stays white).
+                pin.Icon.color = native != null ? Color.white : category.HasValue ? Palette.Hex(KindColours.OnDark(category.Value, kind)) : Palette.Grey;
             }
             for (int i = count; i < wayPool.Count; i++)
             {
@@ -249,10 +283,10 @@ namespace CityAdvisor.src.UI
             go.transform.SetParent(canvasRect, false);   // Not first: over the rings of the streets
             var pin = new WayPin { Root = (RectTransform)go.transform };
             Center(pin.Root, 0f, 0f, 116f, 116f);
-            _ = Img(pin.Root, UiSprites.Disc, Palette.DarkOutline, 112f, 112f);
-            _ = Img(pin.Root, UiSprites.Disc, Palette.ChipWarning, 104f, 104f);   // The orange ring: a disc under the badge
-            pin.Disc = Img(pin.Root, UiSprites.Disc, Color.white, 80f, 80f);
-            pin.Icon = Img(pin.Root, UiSprites.Disc, Palette.Dark, IconSize, IconSize);
+            // 2.0.0: a dark disc with a full orange ring, as the gauges of the panel; the icon takes the colour of its kind.
+            _ = Img(pin.Root, UiSprites.GaugeDisc, Palette.Hex(KindColours.DarkDisc), 112f, 112f);
+            _ = Img(pin.Root, UiSprites.GaugeRing, Palette.ChipWarning, 112f, 112f);
+            pin.Icon = Img(pin.Root, UiSprites.Disc, Palette.Grey, IconSize, IconSize);
             go.SetActive(false);
             return pin;
         }
@@ -827,9 +861,8 @@ namespace CityAdvisor.src.UI
         /// <summary>True when the marker's centre is inside the panel, with half a marker of margin.</summary>
         internal static bool Covered(Vector2 local, Rect area)
         {
-            const float half = 65f;
-            return local.x > area.xMin - half && local.x < area.xMax + half
-                && local.y > area.yMin - half && local.y < area.yMax + half;
+            return local.x > area.xMin - CoveredHalf && local.x < area.xMax + CoveredHalf
+                && local.y > area.yMin - CoveredHalf && local.y < area.yMax + CoveredHalf;
         }
 
         /// <summary>Called every frame after the camera has moved: puts each marker on its building.
@@ -922,11 +955,11 @@ namespace CityAdvisor.src.UI
 
                 m.Root.localScale = new Vector3(scale, scale, 1f);
 
-                // The badge under the mouse (radius 50 at full size). The nearest one wins.
+                // The marker under the mouse (radius 60 at full size). The nearest one wins.
                 if (mouseIn)
                 {
                     float d = (mouse - local).magnitude;
-                    if (d < 50f * scale && d < overDistance)
+                    if (d < MouseRadius * scale && d < overDistance)
                     {
                         over = m;
                         overDistance = d;
@@ -934,7 +967,10 @@ namespace CityAdvisor.src.UI
                 }
 
                 // 1.5.0 P4: the label is a candidate for a place (PlaceLabels decides); a label out of range or with the labels off is hidden.
-                if (showLabels && screen.z < LabelMaxDistance)
+                // 2.0.0: the selected building always has its label; with the simple look, only the buildings with a problem.
+                bool labelRule = m.Building.LotIndex == selectedLot
+                    || (screen.z < LabelMaxDistance && (!simpleMarkers || m.Report.NeedsAttention));
+                if (showLabels && labelRule)
                 {
                     RectTransform labelRect = (RectTransform)m.Label.transform;
                     Vector2 centre = local + (labelRect.anchoredPosition * scale);
@@ -1010,53 +1046,95 @@ namespace CityAdvisor.src.UI
         {
             BuildingSnapshot b = report.Snapshot;
             m.Building = b;
+            m.Report = report;
             m.StatusColor = StatusColorOf(report, FleetLevel);
             m.LabelRank = LabelLayout.Rank(report.Diagnosis.Severity);
-            m.Ring.color = m.StatusColor;
 
-            // The game's own picture of the building when it has one (white, as drawn); else the category glyph (dark).
+            // The game's own picture of the building when it has one (white, as drawn); else the category glyph.
             // The game's category icon first (cross, cap, shield...). The building's own picture only when there is none.
+            // 2.0.0: the glyph takes the colour of its kind on the dark disc.
+            Color onDark = Palette.Hex(KindColours.OnDark(b.Category, b.Kind));
             Sprite category = iconOf != null ? iconOf(b.Category, b.Kind) : null;
             if (category != null)
             {
                 m.Icon.sprite = category;
-                m.Icon.color = Palette.GlyphOn(b.Kind);
+                m.Icon.color = onDark;
             }
             else
             {
                 Sprite native = nativeOf != null ? nativeOf(b.NativeType) : null;
                 m.Icon.sprite = native ?? UiSprites.Disc;
-                m.Icon.color = native != null ? Color.white : Palette.Dark;
+                m.Icon.color = native != null ? Color.white : onDark;
             }
-            // The badge takes the game's colour of the service type; the glyph is dark on it.
-            m.Badge.color = Palette.ForBuilding(b.Category, b.Kind);
-            // Education: the level numeral is inside the badge, under the glyph, which moves up a little.
-            m.Level.text = LevelNumeral(b.Kind);
-            bool withLevel = m.Level.text.Length > 0;
-            m.Level.gameObject.SetActive(withLevel);
-            m.Icon.rectTransform.anchoredPosition = new Vector2(0f, withLevel ? IconLiftWithLevel : 0f);
-            m.Icon.rectTransform.sizeDelta = Vector2.one * (withLevel ? IconSizeWithLevel : IconSize);
             m.TipText = TooltipOf?.Invoke(report);
-            m.Name.text = texts.BuildingName(report);
-            m.Chip.color = m.StatusColor;
-            m.ChipText.text = texts.Chip(report);
-            m.ChipText.color = Palette.Dark;
+            SetLabel(m, texts.BuildingName(report), texts.Chip(report), m.StatusColor);
+            ApplyStyle(m);
 
             // Pulse only on critical buildings: red ones, and grey ones without service.
             m.Pulsing = report.Diagnosis.Severity == Severity.Critical || !report.IsOpen;
             m.Pulse.gameObject.SetActive(m.Pulsing);
         }
 
-        /// <summary>Roman numeral of an education level: I primary, II secondary, III higher. Empty for other buildings. </summary>
-        internal static string LevelNumeral(CityAdvisor.src.Core.Domain.ServiceKind kind)
+        /// <summary>The arc, the base and the ring of a marker, for the current look (<see cref="SimpleMarkers"/>).</summary>
+        private void ApplyStyle(Marker m)
         {
-            switch (kind)
+            if (simpleMarkers)
             {
-                case CityAdvisor.src.Core.Domain.ServiceKind.Elementary: return "I";
-                case CityAdvisor.src.Core.Domain.ServiceKind.HighSchool: return "II";
-                case CityAdvisor.src.Core.Domain.ServiceKind.University: return "III";
-                default: return string.Empty;
+                // The dark disc (the icon's colours are made for it), the full ring in the state's colour; no arc.
+                m.Base.sprite = UiSprites.GaugeDisc;
+                m.Base.color = Palette.Hex(KindColours.DarkDisc);
+                m.Ring.color = m.StatusColor;
+                m.Ring.gameObject.SetActive(true);
+                m.Arc.gameObject.SetActive(false);
+                return;
             }
+
+            m.Base.sprite = UiSprites.MarkerBase;   // Its own colours: the dark disc with its empty line
+            m.Base.color = Color.white;
+            m.Ring.gameObject.SetActive(false);
+            m.Arc.gameObject.SetActive(true);
+            m.Arc.sprite = UiSprites.GaugeArc(MarkerGauge.ShareOf(m.Report));
+            m.Arc.color = m.StatusColor;
+        }
+
+        /// <summary>
+        /// The label: the name in ink, then the usage in bold in the state's colour. A long name is cut so the usage always shows.
+        /// The width is measured only when the text changes.
+        /// </summary>
+        private void SetLabel(Marker m, string name, string chip, Color state)
+        {
+            string stateHex = "#" + ColorUtility.ToHtmlStringRGB(state);
+            string inkTag = ThemeColors.TagHex(UiTheme.Dark, "#" + ColorUtility.ToHtmlStringRGB(Palette.MapLabelInk));
+            string useTag = ThemeColors.TagHex(UiTheme.Dark, stateHex);
+            string key = name + "\u0001" + chip + "\u0001" + stateHex;
+            if (key == m.LabelKey)
+            {
+                return;
+            }
+
+            m.LabelKey = key;
+            float maxText = MarkerGauge.LabelMaxWidth - MarkerGauge.LabelPadding;
+            string fitted = MarkerGauge.FitName(name, n => m.Text.GetPreferredValues(LabelText(n, chip, inkTag, useTag)).x, maxText);
+            string text = LabelText(fitted, chip, inkTag, useTag);
+            float width = MarkerGauge.LabelWidth(m.Text.GetPreferredValues(text).x);
+            m.Text.text = text;
+            if (width != m.LabelWidth)
+            {
+                m.LabelWidth = width;
+                SetWidth((RectTransform)m.Label.transform, width);
+                SetWidth(m.Pill.rectTransform, width);
+                SetWidth(m.Text.rectTransform, width);
+            }
+        }
+
+        private static string LabelText(string name, string chip, string inkTag, string useTag)
+        {
+            return "<color=" + inkTag + ">" + name + "</color>  <b><color=" + useTag + ">" + chip + "</color></b>";
+        }
+
+        private static void SetWidth(RectTransform rt, float width)
+        {
+            rt.sizeDelta = new Vector2(width, LabelHeight);
         }
 
         /// <summary>Level of the city's bus fleet. A depot's colour comes from it, not from the depot's own usage.</summary>
@@ -1069,10 +1147,14 @@ namespace CityAdvisor.src.UI
                 return Palette.Grey;
             }
 
-            // A depot with all its buses out works well (7/7): green when the fleet is fine, amber when tight, red when short.
-            return report.Snapshot.IsFleet
-                ? Palette.ForUsage(FleetColour.LevelOf(report.Snapshot, fleetLevel))
-                : report.Diagnosis.Severity == Severity.Critical ? Palette.Red : Palette.ForUsage(report.Level);
+            // A depot with all its buses out works well (7/7): its colour comes from the fleet, not from its own usage.
+            if (report.Snapshot.IsFleet)
+            {
+                return Palette.ForUsage(FleetColour.LevelOf(report.Snapshot, fleetLevel));
+            }
+
+            // 2.0.0: the same colour for a building with a critical problem, whatever its usage.
+            return Palette.ForUsage(report.Diagnosis.Severity == Severity.Critical ? UsageLevel.Over : report.Level);
         }
 
         private Marker NewMarker()
@@ -1081,35 +1163,31 @@ namespace CityAdvisor.src.UI
             GameObject go = new("SF Marker", typeof(RectTransform));
             go.transform.SetParent(canvasRect, false);
             m.Root = (RectTransform)go.transform;
-            Center(m.Root, 0f, 0f, 130f, 130f);
+            Center(m.Root, 0f, 0f, MarkerSize, MarkerSize);
 
+            // Order: pulse, base (the dark disc, and the click), arc, icon, label. A normal marker has 5 active graphics.
             m.Pulse = Img(m.Root, UiSprites.Ring, Color.white, 130f, 130f);
-            _ = Img(m.Root, UiSprites.Disc, Palette.DarkOutline, 104f, 104f);
-            m.Ring = Img(m.Root, UiSprites.Ring, Color.white, 96f, 96f);
-            m.Badge = Img(m.Root, UiSprites.Disc, Palette.Dark, 80f, 80f, 0f, 0f, true);
-            m.Icon = Img(m.Root, UiSprites.Disc, Color.white, IconSize, IconSize);
-            // Education level (I, II, III): dark text inside the badge, under the glyph. No box of its own.
-            m.Level = MarkerText(m.Root, 0f, -22f, 60f, 34f, 24, TMPro.TextAlignmentOptions.Center);
-            m.Level.overflowMode = TMPro.TextOverflowModes.Overflow;   // Ellipsis hides a line taller than its box
-            m.Level.fontStyle = TMPro.FontStyles.Bold;
-            m.Level.color = Palette.Dark;
-            m.Level.gameObject.SetActive(false);
+            m.Base = Img(m.Root, UiSprites.MarkerBase, Color.white, MarkerSize, MarkerSize, 0f, 0f, true);
+            m.Ring = Img(m.Root, UiSprites.GaugeRing, Color.white, MarkerSize, MarkerSize);   // Simple look only; off otherwise
+            m.Ring.gameObject.SetActive(false);
+            m.Arc = Img(m.Root, UiSprites.GaugeArc(0f), Color.white, MarkerSize, MarkerSize);
+            m.Icon = Img(m.Root, UiSprites.Disc, Color.white, MarkerIconSize, MarkerIconSize);
 
-            Button button = m.Badge.gameObject.AddComponent<Button>();
+            Button button = m.Base.gameObject.AddComponent<Button>();
             button.transition = Selectable.Transition.None;
-            button.targetGraphic = m.Badge;
+            button.targetGraphic = m.Base;
             button.onClick.AddListener(() => { if (m.Building != null && onClick != null) { onClick(m.Building.LotIndex); } });
 
-            // Label under the badge: dark pill with the name and a coloured chip with the usage.
+            // Label under the marker: one pill, one text (the name, the usage). Its width is set by SetLabel.
             GameObject labelGo = new("Label", typeof(RectTransform));
             labelGo.transform.SetParent(m.Root, false);
             RectTransform label = (RectTransform)labelGo.transform;
-            Center(label, 0f, -86f, 540f, 58f);
+            Center(label, 0f, LabelY, MarkerGauge.LabelMinWidth, LabelHeight);
             m.Label = labelGo;
-            Image pill = Img(label, null, Palette.Pill, 540f, 58f);
-            m.Name = MarkerText(pill.transform, -64f, 0f, 328f, 58f, 42, TMPro.TextAlignmentOptions.Left);
-            m.Chip = Img(pill.rectTransform, null, Color.white, 130f, 40f, 168f, 0f);
-            m.ChipText = MarkerText(m.Chip.transform, 0f, 0f, 130f, 40f, 34, TMPro.TextAlignmentOptions.Center);
+            m.Pill = Img(label, UiSprites.Rounded, Palette.Pill, MarkerGauge.LabelMinWidth, LabelHeight);
+            m.Pill.type = Image.Type.Sliced;   // The rounded sprite has a border: its ends stay round at any width
+            m.Text = MarkerText(m.Pill.transform, 0f, 0f, MarkerGauge.LabelMinWidth, LabelHeight, LabelFontSize, TMPro.TextAlignmentOptions.Center);
+            m.LabelWidth = MarkerGauge.LabelMinWidth;
             return m;
         }
 

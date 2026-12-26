@@ -15,6 +15,7 @@ namespace CityAdvisor.src.Core.Settings
         public int schema;               // 0 = v1 file. 2 = v2. 3 = markers off by default. 4 = sub-type chips. 5 = map layers. 6 = vehicles. 7 = every fleet on.
         public bool showMarkers;         // Off by default: the map starts clean.
         public bool showLabels = true;
+        public bool simpleMarkers;       // 2.0.0: the safe look. No arc; the ring takes the colour of the state; a label only on a problem. Off by default.
         public float markerScale = 1f;   // 0.6 .. 1.6
         public bool showRings;           // 400 m reference rings. Off by default.
         public float ringOpacity;        // Ring strength (fill opacity), 0.02 .. 0.30. 0 = default 0.08.
@@ -33,7 +34,7 @@ namespace CityAdvisor.src.Core.Settings
         public List<FleetLayerSettings> fleetLayers = new();   // v6: vehicles on the map, per fleet
         public bool diagnostics;                // Developer log lines and self-checks. Off by default; set in settings.json.
         public bool welcomeDone;                // The welcome tour was finished or skipped: it is not shown again on start.
-        public int theme;                       // 1.2.1: 0 = light, 1 = dark (UiTheme).
+        public int theme;                       // 1.2.1: 0 = light, 1 = dark (UiTheme). A file without it is from a player who had light.
         public string lastSeenVersion;          // 1.2.1: the last version whose "What's new" window the player saw. Null = never.
         public string keyNoticeSeen;            // 1.8.1: the shared keys of the last notice the player closed (KeyNotice.Signature).
         public List<string> seenNew = new();    // 1.2.1: ids of the NEW chips already clicked (WhatsNew.ChipIds).

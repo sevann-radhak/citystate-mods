@@ -40,6 +40,31 @@ namespace CityAdvisor.Tests
         }
 
         [Fact]
+        public void OnlyANewPlayerStartsInTheDarkTheme()
+        {
+            // No file: a new player.
+            CityAdvisorSettings settings = new();
+            Assert.Equal(1, SettingsStore.StartTheme(SettingsStore.Load(Folder, settings), settings.theme));
+
+            // A file without the field, and a file that cannot be read: an older player, who had light.
+            Directory.CreateDirectory(Folder);
+            foreach (string text in new[] { "{\"schema\": 7}", "{broken" })
+            {
+                File.WriteAllText(FilePath, text);
+                settings = new CityAdvisorSettings();
+                Assert.Equal(0, SettingsStore.StartTheme(SettingsStore.Load(Folder, settings), settings.theme));
+            }
+
+            // The choice in the file stays. A number out of range is cut.
+            foreach ((int saved, int start) in new[] { (0, 0), (1, 1), (7, 1), (-2, 0) })
+            {
+                SettingsStore.Save(Folder, new CityAdvisorSettings { theme = saved });
+                settings = new CityAdvisorSettings();
+                Assert.Equal(start, SettingsStore.StartTheme(SettingsStore.Load(Folder, settings), settings.theme));
+            }
+        }
+
+        [Fact]
         public void ASecondSaveReplacesTheFile()
         {
             SettingsStore.Save(Folder, new CityAdvisorSettings { theme = 0 });

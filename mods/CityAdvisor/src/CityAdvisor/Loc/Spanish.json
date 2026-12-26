@@ -13,14 +13,6 @@
       "text": "{0} marcadores · {1} panel · Clic en un edificio para seleccionarlo"
     },
     {
-      "key": "cityadvisor.panel.showingAll",
-      "text": "Mostrando: todos los servicios"
-    },
-    {
-      "key": "cityadvisor.panel.showing",
-      "text": "Mostrando: {0}"
-    },
-    {
       "key": "cityadvisor.panel.clearFilter",
       "text": "Quitar filtro"
     },
@@ -765,10 +757,6 @@
       "text": "Intensidad de anillos"
     },
     {
-      "key": "cityadvisor.panel.showingSub",
-      "text": "Mostrando: {0} · {1}"
-    },
-    {
       "key": "cityadvisor.marker.tooltip",
       "text": "{0} · {1}% · {2}. {3}"
     },
@@ -1003,10 +991,6 @@
     {
       "key": "cityadvisor.value.busesInUse",
       "text": "{0} / {1} en uso"
-    },
-    {
-      "key": "cityadvisor.card.buses",
-      "text": "Buses: {0} de {1}"
     },
     {
       "key": "cityadvisor.panel.buses",
@@ -1965,10 +1949,6 @@
       "text": "y {0} más"
     },
     {
-      "key": "cityadvisor.panel.icons",
-      "text": "Iconos ({0})"
-    },
-    {
       "key": "cityadvisor.panel.iconsTooltip",
       "text": "Mostrar u ocultar iconos del mapa ({0})"
     },
@@ -2453,24 +2433,12 @@
       "text": "Clic: resalta esta línea y sus paradas, y lleva la cámara a ella. Otro clic: ver todas."
     },
     {
-      "key": "cityadvisor.city.head.population",
-      "text": "{0} habitantes"
-    },
-    {
       "key": "cityadvisor.city.head.stars",
       "text": "{0} de 5"
     },
     {
-      "key": "cityadvisor.city.head.cash",
-      "text": "Caja {0}"
-    },
-    {
       "key": "cityadvisor.city.head.flow",
       "text": "Balance {0}/mes"
-    },
-    {
-      "key": "cityadvisor.city.head.debt",
-      "text": "Deuda {0}% del PIB"
     },
     {
       "key": "cityadvisor.city.verdict.surplus",
@@ -3750,11 +3718,11 @@
     },
     {
       "key": "cityadvisor.welcome.s3.title",
-      "text": "Empieza por «Primero»"
+      "text": "Haz esto primero"
     },
     {
       "key": "cityadvisor.welcome.s3.body",
-      "text": "En Problemas, la tarjeta «Primero» resuelve más por tu dinero."
+      "text": "El primero resuelve más por tu dinero. Haz clic para abrirlo."
     },
     {
       "key": "cityadvisor.busadvice.coverage.causeTotal",
@@ -5447,6 +5415,70 @@
     {
       "key": "cityadvisor.whatsnew.v190.f1.body",
       "text": "Con menús abiertos, U también oculta City Advisor."
+    },
+    {
+      "key": "cityadvisor.panel.doFirst",
+      "text": "Haz esto primero"
+    },
+    {
+      "key": "cityadvisor.panel.servicesCost",
+      "text": "Servicios: {0} al mes"
+    },
+    {
+      "key": "cityadvisor.panel.backToProblems",
+      "text": "Problemas ({0})"
+    },
+    {
+      "key": "cityadvisor.city.goal.showWhy",
+      "text": "Ver las causas"
+    },
+    {
+      "key": "cityadvisor.city.goal.hideWhy",
+      "text": "Ocultar las causas"
+    },
+    {
+      "key": "cityadvisor.city.head.residentsLabel",
+      "text": "habitantes"
+    },
+    {
+      "key": "cityadvisor.city.head.cashLabel",
+      "text": "dinero en caja"
+    },
+    {
+      "key": "cityadvisor.city.head.debtLabel",
+      "text": "deuda sobre el PIB"
+    },
+    {
+      "key": "cityadvisor.config.sectionLook",
+      "text": "Aspecto"
+    },
+    {
+      "key": "cityadvisor.config.sectionMap",
+      "text": "Mapa"
+    },
+    {
+      "key": "cityadvisor.config.fleetsVisible",
+      "text": "{0} de {1} visibles"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v200.look.title",
+      "text": "Aspecto nuevo"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v200.look.body",
+      "text": "Cobre y cristal, oscuro o claro. Pruébalo aquí."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v200.icons.title",
+      "text": "Iconos nuevos de edificios"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v200.icons.body",
+      "text": "En el mapa, el arco muestra su uso."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v200.first.body",
+      "text": "El problema principal está arriba. Haz clic para ver más."
     }
   ]
 }

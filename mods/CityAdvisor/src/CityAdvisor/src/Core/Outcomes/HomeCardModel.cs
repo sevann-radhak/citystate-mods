@@ -11,7 +11,11 @@ namespace CityAdvisor.src.Core.Outcomes
     public enum CardChip { None, Ok, Ready, Low }
 
     /// <summary>One of the five rows of the home card, as text.</summary>
-    public sealed record HomeCardRow(WealthRow Row, string Label, string Points, string CanWin, bool IsBrake);
+    /// <summary>
+    /// One of the five rows of the home card, as text. <paramref name="Share"/> is the points over the best the row can reach (0 to 1);
+    /// null when the row has no best, so the card draws no bar for it.
+    /// </summary>
+    public sealed record HomeCardRow(WealthRow Row, string Label, string Points, string CanWin, bool IsBrake, float? Share = null);
 
     /// <summary>Everything the home card shows, as text (P1).</summary>
     public sealed record HomeCardModel
@@ -87,7 +91,8 @@ namespace CityAdvisor.src.Core.Outcomes
             float sum = parts.Sum(p => p.Points);
             (CardChip chip, string status) = StatusOf(h, text, culture);
             List<HomeCardRow> rows = parts.Select(p => new HomeCardRow(p.Row, text.Get(WealthText.RowKey(p.Row)), WealthText.Signed(p.Points, culture),
-                p.Margin >= 0.5f ? text.Get(WealthKeys.HomeRowCanWin, WealthText.Points(p.Margin, culture)) : NoMargin, p.Row == brake)).ToList();
+                p.Margin >= 0.5f ? text.Get(WealthKeys.HomeRowCanWin, WealthText.Points(p.Margin, culture)) : NoMargin, p.Row == brake,
+                p.Best > 0f ? Math.Max(0f, Math.Min(1f, p.Points / p.Best)) : (float?)null)).ToList();
 
             string cause = text.Get(WealthKeys.HomeCauseNone);
             string fix = null;

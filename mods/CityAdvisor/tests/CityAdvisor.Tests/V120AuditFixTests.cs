@@ -128,23 +128,6 @@ namespace CityAdvisor.Tests
             Assert.Null(FocusNames.NameOf(null, cat));
         }
 
-        // ---- F6: header layout ----
-
-        [Fact]
-        public void HeaderLayoutKeepsEverythingApartAndDropsTheCountFirst()
-        {
-            HeaderPlaces fits = HeaderLayout.Place(200, 60, 150, 80, 1000);
-            Assert.True(fits.ShowCount);
-
-            HeaderPlaces tight = HeaderLayout.Place(300, 100, 200, 120, 700);
-            Assert.False(tight.ShowCount);
-
-            HeaderPlaces tiny = HeaderLayout.Place(500, 100, 200, 120, 400);
-            Assert.False(tiny.ShowCount);
-            Assert.True(tiny.ResidentsWidth < 500);
-            Assert.True(tiny.StarsX >= tiny.ResidentsWidth + 100 + 32 - 0.01f);
-        }
-
         // ---- F7: plan pin follows the build ----
 
         [Fact]

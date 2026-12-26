@@ -13,14 +13,6 @@
       "text": "{0} markers · {1} panel · Click a building to select it"
     },
     {
-      "key": "cityadvisor.panel.showingAll",
-      "text": "Showing: all services"
-    },
-    {
-      "key": "cityadvisor.panel.showing",
-      "text": "Showing: {0}"
-    },
-    {
       "key": "cityadvisor.panel.clearFilter",
       "text": "Clear filter"
     },
@@ -765,10 +757,6 @@
       "text": "Ring strength"
     },
     {
-      "key": "cityadvisor.panel.showingSub",
-      "text": "Showing: {0} · {1}"
-    },
-    {
       "key": "cityadvisor.marker.tooltip",
       "text": "{0} · {1}% · {2}. {3}"
     },
@@ -1003,10 +991,6 @@
     {
       "key": "cityadvisor.value.busesInUse",
       "text": "{0} / {1} in use"
-    },
-    {
-      "key": "cityadvisor.card.buses",
-      "text": "{0} of {1} buses in use"
     },
     {
       "key": "cityadvisor.panel.buses",
@@ -1965,10 +1949,6 @@
       "text": "and {0} more"
     },
     {
-      "key": "cityadvisor.panel.icons",
-      "text": "Icons ({0})"
-    },
-    {
       "key": "cityadvisor.panel.iconsTooltip",
       "text": "Show or hide the map icons ({0})"
     },
@@ -2453,24 +2433,12 @@
       "text": "Click: show this line and its stops, and move the camera to it. Click again: show all lines."
     },
     {
-      "key": "cityadvisor.city.head.population",
-      "text": "{0} residents"
-    },
-    {
       "key": "cityadvisor.city.head.stars",
       "text": "{0} of 5"
     },
     {
-      "key": "cityadvisor.city.head.cash",
-      "text": "Cash {0}"
-    },
-    {
       "key": "cityadvisor.city.head.flow",
       "text": "Balance {0}/month"
-    },
-    {
-      "key": "cityadvisor.city.head.debt",
-      "text": "Debt {0}% of GDP"
     },
     {
       "key": "cityadvisor.city.verdict.surplus",
@@ -3750,11 +3718,11 @@
     },
     {
       "key": "cityadvisor.welcome.s3.title",
-      "text": "Start with First"
+      "text": "Do this first"
     },
     {
       "key": "cityadvisor.welcome.s3.body",
-      "text": "In Problems, the card marked First solves the most for your money."
+      "text": "The problem on top solves the most for your money. Click it for details."
     },
     {
       "key": "cityadvisor.busadvice.coverage.causeTotal",
@@ -5447,6 +5415,70 @@
     {
       "key": "cityadvisor.whatsnew.v190.f1.body",
       "text": "U also hides City Advisor, even with menus open."
+    },
+    {
+      "key": "cityadvisor.panel.doFirst",
+      "text": "Do this first"
+    },
+    {
+      "key": "cityadvisor.panel.servicesCost",
+      "text": "Services: {0} a month"
+    },
+    {
+      "key": "cityadvisor.panel.backToProblems",
+      "text": "Problems ({0})"
+    },
+    {
+      "key": "cityadvisor.city.goal.showWhy",
+      "text": "Show the causes"
+    },
+    {
+      "key": "cityadvisor.city.goal.hideWhy",
+      "text": "Hide the causes"
+    },
+    {
+      "key": "cityadvisor.city.head.residentsLabel",
+      "text": "residents"
+    },
+    {
+      "key": "cityadvisor.city.head.cashLabel",
+      "text": "cash"
+    },
+    {
+      "key": "cityadvisor.city.head.debtLabel",
+      "text": "debt to GDP"
+    },
+    {
+      "key": "cityadvisor.config.sectionLook",
+      "text": "Look"
+    },
+    {
+      "key": "cityadvisor.config.sectionMap",
+      "text": "Map"
+    },
+    {
+      "key": "cityadvisor.config.fleetsVisible",
+      "text": "{0} of {1} shown"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v200.look.title",
+      "text": "New look"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v200.look.body",
+      "text": "Copper and glass, dark or light. Try it here."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v200.icons.title",
+      "text": "New building icons"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v200.icons.body",
+      "text": "On the map, the arc shows how full each one is."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v200.first.body",
+      "text": "The main problem is on top. Click it for details."
     }
   ]
 }

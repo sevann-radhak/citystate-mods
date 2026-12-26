@@ -176,10 +176,11 @@ namespace CityAdvisor.Tests
             }, new FleetTexts(text), text);
 
             Assert.Equal("Stopped in traffic", card.Chip);
-            Assert.Equal(new[] { "Owner", "Status", "Speed", "Destination", "Trash piles in the city", "Waste network load" },
+            Assert.Equal(new[] { "Owner", "Status", "Destination", "Trash piles in the city", "Waste network load" },
                 card.Rows.Select(r => r.Label).ToArray());
+            Assert.NotNull(card.Speed);   // The speed is on the state line, not a row
             Assert.Equal("On duty (game)", card.Rows[1].Value);
-            Assert.Equal("42%", card.Rows[5].Value);
+            Assert.Equal("42%", card.Rows[4].Value);
             Assert.DoesNotContain(card.Rows, r => r.Label.IndexOf("load", StringComparison.OrdinalIgnoreCase) >= 0 && r.Label != "Waste network load");
         }
 
@@ -191,7 +192,8 @@ namespace CityAdvisor.Tests
                 new FleetTexts(text), text);
             Assert.False(card.HasDestination);
             Assert.DoesNotContain(card.Rows, r => r.Label == "Destination");
-            Assert.Equal(new[] { "Owner", "Speed" }, card.Rows.Select(r => r.Label).ToArray());
+            Assert.Equal(new[] { "Owner" }, card.Rows.Select(r => r.Label).ToArray());
+            Assert.NotNull(card.Speed);
         }
 
         // ---- 2: the panel selection ----

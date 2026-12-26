@@ -5,6 +5,7 @@ using System.Linq;
 using System.Reflection;
 using CityAdvisor.src.Core.Coverage;
 using CityAdvisor.src.Core.Domain;
+using CityAdvisor.src.Core.Fleet;
 using CityAdvisor.src.UI;
 using UnityEngine;
 
@@ -730,7 +731,7 @@ namespace CityAdvisor.src.Game
         private static readonly Dictionary<string, Sprite> solidIcons = new();
 
         /// <summary>
-        /// A solid category icon from the mod's Icons folder (PNG, same loader as icon.png). Loaded once and cached.
+        /// A solid category icon from the mod's Icons folder (PNG, with mipmaps). Loaded once and cached.
         /// Returns null when the file is missing; the reason is logged once.
         /// </summary>
         private static Sprite SolidIcon(string file)
@@ -744,7 +745,7 @@ namespace CityAdvisor.src.Game
             Sprite result = null;
             try
             {
-                result = path != null && File.Exists(path) ? SGModAPI.LoadSprite(path) : null;
+                result = path != null && File.Exists(path) ? LoadSmoothSprite(path) : null;
             }
             catch (Exception e)
             {
@@ -760,6 +761,24 @@ namespace CityAdvisor.src.Game
             return result;
         }
 
+        /// <summary>
+        /// 2.0.0: a sprite with mipmaps. SGModAPI.LoadSprite makes none, so a 128 px icon drawn at 11 to 25 px lost parts of its figure
+        /// (the book of the secondary school looked like "89" in the panel).
+        /// </summary>
+        internal static Sprite LoadSmoothSprite(string path)
+        {
+            Texture2D texture = SGModAPI.LoadTexture(path);
+            if (texture == null)
+            {
+                return null;
+            }
+
+            texture.wrapMode = TextureWrapMode.Clamp;
+            texture.filterMode = FilterMode.Trilinear;
+            texture.mipMapBias = -0.5f;   // Half a level sharper: without it the small icons look faded
+            return Sprite.Create(texture, new Rect(0f, 0f, texture.width, texture.height), new Vector2(0.5f, 0.5f), 100f, 0, SpriteMeshType.FullRect);
+        }
+
         /// <summary>The developer log is on ("diagnostics" in settings.json): set by the mod.</summary>
         public static bool Diagnostics { get; set; }
 
@@ -772,26 +791,60 @@ namespace CityAdvisor.src.Game
             }
         }
 
-        /// <summary>1.7.1: the icon of one building: a flame for a fire station (the shield is the police), else the icon of its category.</summary>
+        /// <summary>
+        /// The icon of one building (2.0.0): its own PNG by kind (primary, secondary, university, police, fire...),
+        /// then the reserve PNG of its category, then the game's icon. A missing file never leaves the marker empty.
+        /// </summary>
         public static Sprite IconFor(Category category, ServiceKind kind)
-        {
-            Sprite own = kind == ServiceKind.Fire ? SolidIcon("fire.png") : null;
-            return own != null ? own : IconFor(category);   // Without the file: the icon of the category, as before 1.7.1
-        }
-
-        public static Sprite IconFor(Category category)
         {
             MainInterface ui = MainInterface._;
             if (!loggedCategoryIcons && ui != null)
             {
                 loggedCategoryIcons = true;
-                Debug.Log("City Advisor: category icons: Education, Health and Security = solid PNG in Icons; Energy=powerIcon, Water=waterIcon, Waste=wasteIcon, Transport=Census.spriteBus.");
+                Debug.Log("City Advisor: service icons: one PNG per kind in Icons; a missing file uses the reserve PNG of its category, then the game icon (Energy=powerIcon, Water=waterIcon, Waste=wasteIcon, Nature=UiSprites.Tree, Transport=Census.spriteBus).");
             }
+            Sprite own = SolidIcon(IconNames.For(category, kind));
+            if (own != null)
+            {
+                return own;
+            }
+            string reserve = IconNames.Fallback(category);
+            Sprite older = reserve != null ? SolidIcon(reserve) : null;
+            return older != null ? older : GameIconOf(category, ui);
+        }
+
+        /// <summary>The icon of a category, without a kind (the category's own file, then the reserve, then the game's icon).</summary>
+        public static Sprite IconFor(Category category)
+        {
+            return IconFor(category, ServiceKind.None);
+        }
+
+        /// <summary>
+        /// The icon of a vehicle on the map and in its card. A fire truck: the fire icon. An ambulance: its own PNG.
+        /// The other vehicles: the icon of their category.
+        /// </summary>
+        public static Sprite VehicleIcon(FleetKind kind)
+        {
+            if (kind == FleetKind.Fire)
+            {
+                return IconFor(Category.Security, ServiceKind.Fire);
+            }
+            if (kind == FleetKind.Ambulance)
+            {
+                Sprite ambulance = SolidIcon(IconNames.Ambulance);
+                if (ambulance != null)
+                {
+                    return ambulance;
+                }
+            }
+            return IconFor(FleetKinds.CategoryOf(kind));
+        }
+
+        /// <summary>The game's own icon of a category: the last choice when the mod's files are missing.</summary>
+        private static Sprite GameIconOf(Category category, MainInterface ui)
+        {
             return category switch
             {
-                Category.Education => SolidIcon("education.png"),
-                Category.Health => SolidIcon("health.png"),
-                Category.Security => SolidIcon("security.png"),
                 Category.Energy => ui?.powerIcon,
                 Category.Water => ui?.waterIcon,
                 Category.Waste => ui?.wasteIcon,

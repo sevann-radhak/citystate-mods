@@ -17,14 +17,6 @@
       "text": "{0} Markierungen · {1} Panel · Klicke auf ein Gebäude, um es auszuwählen"
     },
     {
-      "key": "cityadvisor.panel.showingAll",
-      "text": "Anzeige: alle Dienste"
-    },
-    {
-      "key": "cityadvisor.panel.showing",
-      "text": "Anzeige: {0}"
-    },
-    {
       "key": "cityadvisor.panel.clearFilter",
       "text": "Ohne Filter"
     },
@@ -769,10 +761,6 @@
       "text": "Ringstärke"
     },
     {
-      "key": "cityadvisor.panel.showingSub",
-      "text": "Anzeige: {0} · {1}"
-    },
-    {
       "key": "cityadvisor.marker.tooltip",
       "text": "{0} · {1}% · {2}. {3}"
     },
@@ -1007,10 +995,6 @@
     {
       "key": "cityadvisor.value.busesInUse",
       "text": "{0} / {1} im Einsatz"
-    },
-    {
-      "key": "cityadvisor.card.buses",
-      "text": "Busse: {0} von {1}"
     },
     {
       "key": "cityadvisor.panel.buses",
@@ -1969,10 +1953,6 @@
       "text": "und {0} weitere"
     },
     {
-      "key": "cityadvisor.panel.icons",
-      "text": "Symbole ({0})"
-    },
-    {
       "key": "cityadvisor.panel.iconsTooltip",
       "text": "Kartensymbole anzeigen oder ausblenden ({0})"
     },
@@ -2457,24 +2437,12 @@
       "text": "Klick: diese Linie und ihre Haltestellen zeigen und die Kamera dorthin bewegen. Nochmal klicken: alle Linien zeigen."
     },
     {
-      "key": "cityadvisor.city.head.population",
-      "text": "{0} Einwohner"
-    },
-    {
       "key": "cityadvisor.city.head.stars",
       "text": "{0} von 5"
     },
     {
-      "key": "cityadvisor.city.head.cash",
-      "text": "Kasse {0}"
-    },
-    {
       "key": "cityadvisor.city.head.flow",
       "text": "Bilanz {0}/Monat"
-    },
-    {
-      "key": "cityadvisor.city.head.debt",
-      "text": "Schulden {0}% des BIP"
     },
     {
       "key": "cityadvisor.city.verdict.surplus",
@@ -3754,11 +3722,11 @@
     },
     {
       "key": "cityadvisor.welcome.s3.title",
-      "text": "Beginne mit „Zuerst“"
+      "text": "Das zuerst tun"
     },
     {
       "key": "cityadvisor.welcome.s3.body",
-      "text": "Unter Probleme löst die Karte „Zuerst“ am meisten für dein Geld."
+      "text": "Das oberste Problem löst am meisten für dein Geld. Klick darauf."
     },
     {
       "key": "cityadvisor.busadvice.coverage.causeTotal",
@@ -5451,6 +5419,70 @@
     {
       "key": "cityadvisor.whatsnew.v190.f1.body",
       "text": "Bei offenem Menü blendet U auch City Advisor aus."
+    },
+    {
+      "key": "cityadvisor.panel.doFirst",
+      "text": "Das zuerst tun"
+    },
+    {
+      "key": "cityadvisor.panel.servicesCost",
+      "text": "Dienste: {0} im Monat"
+    },
+    {
+      "key": "cityadvisor.panel.backToProblems",
+      "text": "Probleme ({0})"
+    },
+    {
+      "key": "cityadvisor.city.goal.showWhy",
+      "text": "Ursachen anzeigen"
+    },
+    {
+      "key": "cityadvisor.city.goal.hideWhy",
+      "text": "Ursachen ausblenden"
+    },
+    {
+      "key": "cityadvisor.city.head.residentsLabel",
+      "text": "Einwohner"
+    },
+    {
+      "key": "cityadvisor.city.head.cashLabel",
+      "text": "in der Kasse"
+    },
+    {
+      "key": "cityadvisor.city.head.debtLabel",
+      "text": "Schulden zum BIP"
+    },
+    {
+      "key": "cityadvisor.config.sectionLook",
+      "text": "Aussehen"
+    },
+    {
+      "key": "cityadvisor.config.sectionMap",
+      "text": "Karte"
+    },
+    {
+      "key": "cityadvisor.config.fleetsVisible",
+      "text": "{0} von {1} sichtbar"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v200.look.title",
+      "text": "Neues Aussehen"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v200.look.body",
+      "text": "Kupfer und Glas, dunkel oder hell. Hier testen."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v200.icons.title",
+      "text": "Neue Gebäudesymbole"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v200.icons.body",
+      "text": "Auf der Karte zeigt der Bogen die Auslastung."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v200.first.body",
+      "text": "Das wichtigste Problem steht oben. Klick für Details."
     }
   ]
 }

@@ -87,6 +87,19 @@ namespace CityAdvisor.Tests
         }
 
         [Fact]
+        public void EachRowHasItsShareOfItsBest()
+        {
+            HomeCardModel m = Build(Case6);
+            var parts = HomeWealth.Parts(Case6);
+            foreach (HomeCardRow r in m.Rows)
+            {
+                WealthPart p = parts.Single(x => x.Row == r.Row);
+                float? want = p.Best > 0f ? System.Math.Max(0f, System.Math.Min(1f, p.Points / p.Best)) : (float?)null;
+                Assert.Equal(want, r.Share);
+            }
+        }
+
+        [Fact]
         public void TheFiveRowsHaveTheirPointsAndTheBrake()
         {
             HomeCardModel m = Build(Case6);

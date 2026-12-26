@@ -223,32 +223,30 @@ namespace CityAdvisor.src.UI
                 UnityEngine.Object.Destroy(root.GetChild(i).gameObject);
             }
 
-            // Title bar: it is the handle to drag the card.
-            Image bar = ServicePanel.Box(root, 0f, 0f, Width, TitleHeight, Palette.Header);
+            // Title bar: transparent, the handle to drag the card. Its only button folds the card.
+            Image bar = ServicePanel.Box(root, 0f, 0f, Width, TitleHeight, Color.clear);
             bar.preserveAspect = false;
             bar.raycastTarget = true;
             VehicleCard.CardDrag drag = bar.gameObject.AddComponent<VehicleCard.CardDrag>();
             drag.Target = root;
             drag.Moved = () => dragged = true;
-            TMPro.TextMeshProUGUI title = ServicePanel.Text(bar.transform, "<b>" + model.Title + "</b>", Pad, 12f, (int)(Width - Pad - 80f), 46, 30);
-            title.color = Palette.HeaderInk;
-            title.raycastTarget = false;
             _ = ServicePanel.SecondaryButton(bar.transform, "–", Width - 58f, 10f, 48f, 48f, 28, () => onFold?.Invoke());   // 1.9.0 A: folds, not hides
 
-            float y = TitleHeight + 14f;
+            float y = TitleHeight + 4f;
             if (model.Hidden)
             {
+                y += Title(model, y, Inner);
                 y += Wrapped(model.HiddenText, Pad, y, Inner, 30, Palette.Ink);
             }
             else if (model.Wealthless)
             {
+                y += Title(model, y, Inner);
                 y = LotBlock(model, text, y);   // An empty lot: no wealth, only its list
             }
             else
             {
-                y = Head(model, y);
-                y = State(model, text, y);
-                y = Rows(model, text, y);
+                y = Head(model, text, y);   // The title is in the head, beside the gauge
+                y = Rows(model, y);
                 y = Brake(model, text, y);
                 y = LotBlock(model, text, y);
                 if (seeClass)
@@ -266,9 +264,7 @@ namespace CityAdvisor.src.UI
 
             height = y + Pad;
             root.sizeDelta = new Vector2(Width, height);
-            Image sheet = ServicePanel.BorderedBox(root, 0f, 0f, Width, height, Palette.Sheet, Palette.Border);
-            sheet.raycastTarget = true;   // Clicks on the card do not reach the map
-            sheet.transform.parent.SetAsFirstSibling();
+            _ = Ui.Glass(root, Width, height);   // The glass is the back; it takes the clicks, so they do not reach the map
         }
 
         /// <summary>1.9.0 A: the folded card: a square button with the mod's icon. A click opens the card again.</summary>
@@ -280,119 +276,115 @@ namespace CityAdvisor.src.UI
             }
             root.sizeDelta = new Vector2(FoldSize, FoldSize);
             height = FoldSize;
-            Image button = ServicePanel.BorderedBox(root, 0f, 0f, FoldSize, FoldSize, Palette.Header, Palette.Border, () => onUnfold?.Invoke());
+            Image button = ServicePanel.BorderedBox(root, 0f, 0f, FoldSize, FoldSize, Color.white, Palette.Border, () => onUnfold?.Invoke(),
+                ServicePanel.BorderWidth, FoldSize / 2f);
+            Ui.Shade(button, Palette.GlassTop, Palette.GlassBottom);   // Round glass, like the card
             button.raycastTarget = true;
             SGModUIResources.SetTooltip(button, tooltip);
             if (icon != null)
             {
-                Image glyph = ServicePanel.Box(root, 8f, 8f, FoldSize - 16f, FoldSize - 16f, Color.white, null, icon);
+                Image glyph = ServicePanel.Box(root, 13f, 13f, FoldSize - 26f, FoldSize - 26f, Palette.Accent, null, icon);
                 glyph.raycastTarget = false;
             }
         }
 
-        /// <summary>The class and the wealth, then the bar from 0 to 100 with its two marks.</summary>
-        private float Head(HomeCardModel model, float y)
+        /// <summary>A title in bold, for the cards without a head. Returns its height.</summary>
+        private float Title(HomeCardModel model, float y, float width)
         {
-            _ = ServicePanel.Text(root, model.ClassLabel, Pad, y + 4f, (int)(Inner - 250f), 40, 28);
-            _ = ServicePanel.Text(root, "<b>" + model.Wealth + "</b>", Pad + Inner - 240f, y, 240, 48, 35, TMPro.TextAlignmentOptions.TopRight);
-            y += 48f + BlockGap;
-
-            const float barHeight = 20f;
-            Image track = ServicePanel.BorderedBox(root, Pad, y, Inner, barHeight, Palette.Track, Palette.Border);
-            float room = Inner - (2f * ServicePanel.BorderWidth);
-            float fill = room * Mathf.Clamp01(model.WealthValue / 100f);
-            if (fill >= 1f)
-            {
-                ServicePanel.Box(track.transform, 0f, 0f, fill, barHeight - (2f * ServicePanel.BorderWidth), Palette.ActiveButton).preserveAspect = false;
-            }
-            foreach (int mark in Marks)
-            {
-                float x = Pad + ServicePanel.BorderWidth + (room * mark / 100f);
-                ServicePanel.Box(root, x - 1.5f, y - 6f, 3f, 32f, Palette.Ink).preserveAspect = false;
-                string label = model.UpMark == mark ? "<b>" + mark + "</b>" : mark.ToString();
-                ServicePanel.Text(root, label, x - 40f, y + 26f, 80, 34, 26, TMPro.TextAlignmentOptions.Top).color = Palette.TextInk(Palette.InkMuted);
-            }
-            return y + barHeight + 40f + BlockGap;
+            TMPro.TextMeshProUGUI title = ServicePanel.Text(root, "<b>" + model.Title + "</b>", Pad, y, (int)width, 48, 36);
+            title.raycastTarget = false;
+            return 52f;
         }
 
-        /// <summary>The chip with the state, the note of the sum, and the risk of now.</summary>
-        private float State(HomeCardModel model, TextFormatter text, float y)
+        /// <summary>
+        /// The wealth as a gauge on the left (its colour by the marks of the class), and beside it the title, the state with its chip,
+        /// the note of the sum and the risk of now. Returns the bottom of the head.
+        /// </summary>
+        private float Head(HomeCardModel model, TextFormatter text, float y)
         {
-            float x = Pad;
+            const float gauge = 236f;
+            float textX = Pad + gauge + 24f;
+            float textWidth = Pad + Inner - textX;
+
+            string number = model.Wealth.Split('/')[0].Trim();
+            _ = Ui.GaugeText(root, Pad, y, gauge, Mathf.Clamp01(model.WealthValue / 100f), WealthColour(model.WealthValue), number + "\n/ 100");
+
+            float ty = y + 4f;
+            TMPro.TextMeshProUGUI title = ServicePanel.Text(root, "<b>" + model.Title + "</b>", textX, ty, (int)textWidth, 48, 36);
+            title.raycastTarget = false;
+            ty += 52f;
+
+            float x = textX;
             if (model.Chip != CardChip.None)
             {
                 Severity level = model.Chip == CardChip.Low ? Severity.Warning : Severity.Ok;
                 string word = text.Get(model.Chip == CardChip.Ok ? TextKeys.CardOk : model.Chip == CardChip.Ready ? WealthKeys.HomeChipReady : WealthKeys.HomeChipLow);
-                x += Chip(root, word, x, y, 40f, 200f, Palette.ChipOf(level), Palette.ChipInkOf(level)) + 12f;
+                x += Chip(root, word, x, ty, 40f, 200f, Palette.ChipOf(level), Palette.ChipInkOf(level)) + 12f;
             }
-            float h = Mathf.Max(44f, Wrapped(model.Status, x, y + 3f, Pad + Inner - x, 28, Palette.Ink) + 6f);
-            Image area = ServicePanel.Box(root, Pad, y, Inner, h, Color.clear);
+            float statusHeight = Mathf.Max(44f, Wrapped(model.Status, x, ty + 3f, textX + textWidth - x, 28, Palette.Ink) + 6f);
+            Image area = ServicePanel.Box(root, textX, ty, textWidth, statusHeight, Color.clear);
             area.raycastTarget = true;
             SGModUIResources.SetTooltip(area, model.StatusTooltip);
-            y += h + BlockGap;
+            ty += statusHeight + BlockGap;
 
             if (model.SumNote != null)
             {
-                y += Wrapped(model.SumNote, Pad, y, Inner, 26, Palette.TextInk(Palette.InkMuted)) + BlockGap;
+                ty += Wrapped(model.SumNote, textX, ty, textWidth, 26, Palette.TextInk(Palette.InkMuted)) + BlockGap;
             }
             if (model.RiskLevel.HasValue)
             {
-                string risk = "<b>" + model.RiskText + "</b>";
-                float boxHeight = Mathf.Max(RowHeight, Preferred(risk, Inner - 64f, 28, true).y + 18f);
-                Image box = ServicePanel.BorderedBox(root, Pad, y, Inner, boxHeight, Palette.RowBackground, Palette.Border);
-                _ = ServicePanel.Box(box.transform, 14f, 14f, 20f, 20f, Palette.ChipOf(model.RiskLevel.Value), null, UiSprites.Disc);
-                _ = Wrapped(risk, Pad + 48f, y + 8f, Inner - 64f, 28, Palette.Ink);
-                y += boxHeight + BlockGap;
+                _ = ServicePanel.Box(root, textX, ty + 8f, 20f, 20f, Palette.ChipOf(model.RiskLevel.Value), null, UiSprites.Disc);
+                ty += Wrapped("<b>" + model.RiskText + "</b>", textX + 30f, ty, textWidth - 30f, 28, Palette.Ink) + BlockGap;
             }
-            return y;
+            return y + Mathf.Max(gauge, ty - y) + BlockGap;
         }
 
-        /// <summary>The five rows: label (and the chip of the main brake), points, and the points it can win.</summary>
-        private float Rows(HomeCardModel model, TextFormatter text, float y)
+        /// <summary>Red below the first mark of the class, amber below the second, green from there on (the marks of <see cref="Marks"/>).</summary>
+        private static Color WealthColour(float wealth)
         {
-            const float labelX = 20f, pointsWidth = 100f;
-            string brake = text.Get(WealthKeys.HomeBrake);
-            float brakeWide = Wide("<b>" + brake + "</b>", 26) + 28f;
+            Severity level = wealth < Marks[0] ? Severity.Critical : wealth < Marks[1] ? Severity.Warning : Severity.Ok;
+            return Palette.ForSeverity(level);
+        }
 
-            // A long language: the last column gets narrower before a label does.
-            float canWin = 220f;
-            foreach (HomeCardRow r in model.Rows)
+        /// <summary>
+        /// The five rows, without boxes: the label, the points, a bar and what the row can win. The bar fills to the share of the row
+        /// (copper for the main brake). A row with no share has no bar: an empty one would read as 0 %.
+        /// </summary>
+        private float Rows(HomeCardModel model, float y)
+        {
+            const float labelWidth = 250f, pointsX = 262f, pointsWidth = 96f, barX = 374f, barWidth = 136f, winX = 526f;
+            float winWidth = Inner - winX;
+            for (int i = 0; i < model.Rows.Count; i++)
             {
-                if (Wide(r.Label, 30) + 4f + (r.IsBrake ? brakeWide + 12f : 0f) > LabelRoom(canWin))
+                HomeCardRow r = model.Rows[i];
+                if (i > 0)
                 {
-                    canWin = 160f;
-                    break;
+                    _ = Ui.Divider(root, Pad, y - (RowGap / 2f), Inner);
                 }
-            }
 
-            float labelRoom = LabelRoom(canWin);
-            foreach (HomeCardRow r in model.Rows)
-            {
-                Image row = ServicePanel.BorderedBox(root, Pad, y, Inner, RowHeight, r.IsBrake ? Palette.SelectedRow : Palette.RowBackground, Palette.Border);
-                Transform t = row.transform;
-                float labelWidth = Mathf.Min(Wide(r.Label, 30) + 4f, labelRoom);
-                if (r.IsBrake)
+                string label = r.IsBrake ? "<b>" + r.Label + "</b>" : r.Label;
+                TMPro.TextMeshProUGUI name = ServicePanel.Text(root, label, Pad, y + 4f, (int)labelWidth, 40, 30);
+                name.color = r.IsBrake ? Palette.TextInk(Palette.Accent) : Palette.Ink;
+                _ = ServicePanel.Text(root, "<b>" + r.Points + "</b>", Pad + pointsX, y + 4f, (int)pointsWidth, 40, 30, TMPro.TextAlignmentOptions.TopRight);
+                if (r.Share.HasValue)
                 {
-                    ServicePanel.Box(t, 0f, 0f, 6f, RowHeight - (2f * ServicePanel.BorderWidth), Palette.ActiveButton).preserveAspect = false;
-                    float chipWidth = Mathf.Min(brakeWide, labelRoom * 0.6f);
-                    labelWidth = Mathf.Min(labelWidth, labelRoom - chipWidth - 12f);
-                    _ = Chip(t, brake, labelX + labelWidth + 12f, 6f, 36f, chipWidth, Palette.ActiveButton, Palette.InkOnActive);
+                    _ = ServicePanel.RoundedBox(root, Pad + barX, y + 19f, barWidth, 14f, Palette.Track, 7f);
                 }
-                _ = ServicePanel.Text(t, r.Label, labelX, 4f, (int)Mathf.Ceil(labelWidth), 40, 30);
-                _ = ServicePanel.Text(t, "<b>" + r.Points + "</b>", Inner - 20f - canWin - pointsWidth, 4f, (int)pointsWidth, 40, 30, TMPro.TextAlignmentOptions.TopRight);
-                ServicePanel.Text(t, r.CanWin, Inner - canWin - 14f, 7f, (int)canWin, 36, 26, TMPro.TextAlignmentOptions.TopRight).color = Palette.TextInk(Palette.InkMuted);
+                if (r.Share is > 0f)
+                {
+                    _ = ServicePanel.RoundedBox(root, Pad + barX, y + 19f, barWidth * r.Share.Value, 14f, r.IsBrake ? Palette.ActiveButton : Palette.Border, 7f);
+                }
+                ServicePanel.Text(root, r.CanWin, Pad + winX, y + 7f, (int)winWidth, 36, 26, TMPro.TextAlignmentOptions.TopRight).color = Palette.TextInk(Palette.InkGreen);
                 y += RowHeight + RowGap;
             }
             return y + BlockGap;
-
-            float LabelRoom(float last) => Inner - 20f - last - pointsWidth - labelX - 12f;
         }
 
         private float Brake(HomeCardModel model, TextFormatter text, float y)
         {
             if (model.BrakeTitle != null)
             {
-                y += Wrapped("<b>" + model.BrakeTitle + "</b>", Pad, y, Inner, 35, Palette.Ink) + BlockGap;
+                y += Wrapped("<b>" + model.BrakeTitle + "</b>", Pad, y, Inner, 35, Palette.TextInk(Palette.Accent)) + BlockGap;
             }
             y += Wrapped(model.Cause, Pad, y, Inner, 30, Palette.Ink) + BlockGap;
             if (model.Fix != null)
@@ -413,14 +405,14 @@ namespace CityAdvisor.src.UI
             if (!model.Wealthless)
             {
                 y += BlockGap;
-                y += Wrapped("<b>" + list.Title + "</b>", Pad, y, Inner, 33, Palette.Ink) + BlockGap;
+                y += Wrapped("<b>" + list.Title + "</b>", Pad, y, Inner, 33, Palette.TextInk(Palette.Accent)) + BlockGap;
             }
             // 1.8.0: what happened on the lot (a fire of another mod) first, with a warning mark.
             if (list.Event != null)
             {
                 foreach (string ev in list.Event)
                 {
-                    _ = ServicePanel.Box(root, Pad + 4f, y + 10f, 20f, 20f, Palette.ChipOf(Severity.Warning), null, UiSprites.Disc);
+                    _ = ServicePanel.Box(root, Pad + 4f, y + 10f, 20f, 20f, Palette.InkAmber, null, UiSprites.Disc);
                     y += Wrapped(ev, Pad + 40f, y, Inner - 40f, 28, Palette.Ink) + 6f;
                 }
                 if (list.Lines.Count > 0)
@@ -430,7 +422,7 @@ namespace CityAdvisor.src.UI
             }
             foreach (LotListLine line in list.Lines)
             {
-                Color mark = line.Unknown ? Palette.InkMuted : Palette.ChipOf(line.Met ? Severity.Ok : Severity.Warning);
+                Color mark = line.Unknown ? Palette.InkMuted : line.Met ? Palette.InkGreen : Palette.InkAmber;
                 Color ink = line.Gray ? Palette.TextInk(Palette.InkMuted) : Palette.Ink;
                 _ = ServicePanel.Box(root, Pad + 4f, y + 10f, 20f, 20f, mark, null, UiSprites.Disc);
                 y += Wrapped(line.Text, Pad + 40f, y, Inner - 40f, 28, ink) + 6f;

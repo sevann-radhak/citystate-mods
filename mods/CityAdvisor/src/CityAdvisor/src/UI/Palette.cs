@@ -8,12 +8,11 @@ namespace CityAdvisor.src.UI
 {
     /// <summary>
     /// All colours of the mod in one place. Map markers are dark, to stand out on the terrain.
-    /// The panel is light: pastel tints of the game's own service colours, with dark text.
+    /// The panel is "copper and glass" (2.0.0), light or dark: its hex values are in ThemeColors.
     /// </summary>
     public static class Palette
     {
         public static readonly Color Dark = new(0.04f, 0.12f, 0.12f, 1f);
-        public static readonly Color DarkOutline = new(0.02f, 0.06f, 0.06f, 1f);
         public static readonly Color Pill = new(0.04f, 0.12f, 0.12f, 0.92f);
 
         /// <summary>The look of the panel windows. Change it with <see cref="SetTheme"/>; open windows must be rebuilt by the host.</summary>
@@ -63,15 +62,42 @@ namespace CityAdvisor.src.UI
         /// <summary>The line around buttons, cards and rows (3 : 1 or more on the surfaces of its theme).</summary>
         public static Color Border => Of(ColorRole.Border);
 
+        // 2.0.0 "copper and glass"
+        public static Color GlassTop => Of(ColorRole.GlassTop);
+        public static Color GlassBottom => Of(ColorRole.GlassBottom);
+        public static Color AccentTop => Of(ColorRole.AccentTop);
+        public static Color AccentBottom => Of(ColorRole.AccentBottom);
+
+        /// <summary>Section titles, links and fine lines. For a text use TextInk(Accent) or TagHex(Accent).</summary>
+        public static Color Accent => Of(ColorRole.Accent);
+
+        /// <summary>The thin line between two rows.</summary>
+        public static Color DividerLine => WithAlpha(Accent, 0.35f);
+
+        /// <summary>The border motif at the top of a window. It is stronger in the light theme: there it was hard to see.</summary>
+        public static Color FriezeLine => WithAlpha(Accent, IsDark ? 0.55f : 0.9f);
+
+        /// <summary>The colour of an icon on the disc of a gauge (<see cref="ButtonBackground"/>), in the active theme.</summary>
+        public static Color IconOnDisc(Category category, ServiceKind kind)
+        {
+            return Hex(KindColours.OnDisc(Theme, category, kind));
+        }
+
+        private static Color WithAlpha(Color c, float alpha)
+        {
+            return new Color(c.r, c.g, c.b, alpha);
+        }
+
         // Panel text. Every ink reads (4.5 : 1 or more) on the surfaces of its theme; see ThemeColors and its tests.
         public static Color Header => Of(ColorRole.Header);
         public static Color HeaderInk => Of(ColorRole.HeaderInk);
         public static Color Ink => Of(ColorRole.Ink);
+
+        /// <summary>Text on the copper of <see cref="ActiveButton"/>: dark. On a dark red or green use <see cref="InkOnChip"/>.</summary>
         public static Color InkOnActive => Of(ColorRole.InkOnActive);
+        public static Color InkOnChip => Of(ColorRole.InkOnChip);
         public static Color InkMuted => Of(ColorRole.InkMuted);
 
-        /// <summary>The ink of the small second lines of a category card (7 : 1 on every card, see ThemeColors.CardMutedHex).</summary>
-        public static Color CardMuted => Hex(ThemeColors.CardMutedHex(Theme));
         public static Color InkRed => Of(ColorRole.InkRed);
         public static Color InkAmber => Of(ColorRole.InkAmber);
         public static Color InkGreen => Of(ColorRole.InkGreen);
@@ -113,7 +139,7 @@ namespace CityAdvisor.src.UI
 
         public static Color ChipInkOf(Severity level)
         {
-            return level is Severity.Watch or Severity.Warning ? Hex("#1E1A0E") : InkOnActive;
+            return level is Severity.Watch or Severity.Warning ? Hex("#1E1A0E") : InkOnChip;
         }
 
         /// <summary>The ink (dark or white) that reads best on a fill: chips, disabled buttons.</summary>
@@ -139,16 +165,22 @@ namespace CityAdvisor.src.UI
 
         public static readonly Color Red = new(1f, 0.35f, 0.29f);
         public static readonly Color Gold = new(1f, 0.85f, 0.29f);
-        public static readonly Color Green = new(0.43f, 0.87f, 0.42f);
-        public static readonly Color Blue = new(0.35f, 0.6f, 1f);
 
-        /// <summary>Red and gold of the game's status colours on the map. The fixed colours are the fallback.</summary>
+        // The use of a building on its dark marker (see ForUsage), and the name on its label: the ink of the dark theme.
+        private static readonly Color MapGood = Hex("#8FDDB0");
+        private static readonly Color MapWatch = Hex("#EBCB62");
+        private static readonly Color MapFull = Hex("#F5A45A");
+        private static readonly Color MapOver = Hex("#F28472");
+        private static readonly Color MapLow = Hex("#7FC4F5");
+        public static readonly Color MapLabelInk = Hex(ThemeColors.Hex(UiTheme.Dark, ColorRole.Ink));
+
         /// <summary>Map colours of the alerts in the "all city alerts" focus (not severity colours).</summary>
         public static readonly Color[] AlertColours =
         {
             Hex("#2F80ED"), Hex("#9B51E0"), Hex("#00A99D"), Hex("#E84393"), Hex("#F2994A"), Hex("#C9A227"),
         };
 
+        /// <summary>Red and gold of the game's status colours on the map. The fixed colours are the fallback.</summary>
         public static Color MapRed => ColorManager._ != null ? ColorManager._.lightRedSG : Red;
         public static Color MapGold => ColorManager._ != null ? ColorManager._.lightGoldSG : Gold;
 
@@ -179,27 +211,17 @@ namespace CityAdvisor.src.UI
         /// </summary>
         public static Color ForBuilding(Category category, ServiceKind kind)
         {
-            switch (kind)
-            {
-                case ServiceKind.Elementary: return Hex("#4FC3F7");   // Primary: light sky blue
-                case ServiceKind.HighSchool: return Hex("#1E5BD8");   // Secondary: strong blue
-                case ServiceKind.University: return Hex("#7B3FD0");   // Higher: violet
-                case ServiceKind.Police: return Hex("#8E7CF0");
-                case ServiceKind.Fire: return FireRed;                // 1.7.1
-                case ServiceKind.Prison: return Hex("#5A4A8C");
-                case ServiceKind.Landfill: return Hex("#A07850");
-                case ServiceKind.Recycling: return Hex("#4CAF7A");
-                default: return ForCategory(category);
-            }
+            string own = KindColours.HexOf(kind);
+            return own != null ? Hex(own) : ForCategory(category);
         }
 
         /// <summary>1.7.1: fire stations. Darker than the red of the status rings; the icon on it is white.</summary>
-        public static readonly Color FireRed = Hex("#CD3420");
+        public static readonly Color FireRed = Hex(KindColours.HexOf(ServiceKind.Fire));
 
-        /// <summary>1.7.1: colour of the icon on the badge of a building: white on the dark red of a fire station, dark on the others.</summary>
+        /// <summary>Colour of the icon on the badge of a building: white on the dark badges, dark on the others (see KindColours).</summary>
         public static Color GlyphOn(ServiceKind kind)
         {
-            return kind == ServiceKind.Fire ? Color.white : Dark;
+            return Hex(KindColours.GlyphOn(kind));
         }
 
         /// <summary>1.7.1: colour of the pin of a planned building: a fire station has its own, the others keep the one of their category.</summary>
@@ -208,42 +230,24 @@ namespace CityAdvisor.src.UI
             return service == CityAdvisor.src.Core.Coverage.CoverageService.Fire ? FireRed : ForCategory(category);
         }
 
-        /// <summary>1.7.1: <see cref="IconTint(Category)"/> for one building: the red of a fire station.</summary>
-        public static Color IconTint(Category category, ServiceKind kind)
-        {
-            return kind != ServiceKind.Fire ? IconTint(category)
-                : IsDark ? Color.Lerp(FireRed, Color.white, 0.4f) : FireRed;
-        }
-
-        /// <summary>Near-neutral card background of a category. The active card has a little more of its colour.</summary>
-        public static Color CardTint(Category category, bool active)
-        {
-            // The mix is cut when a bright category colour would make an ink of the panel unreadable (ThemeColors, 4.5 : 1).
-            return Hex(ThemeColors.CategoryCardTint(Theme, "#" + ColorUtility.ToHtmlStringRGB(ForCategory(category)), active));
-        }
-
-        /// <summary>Darker version of the category colour, for icons on the light cards.</summary>
-        public static Color IconTint(Category category)
-        {
-            return IsDark ? Color.Lerp(ForCategory(category), Color.white, 0.25f) : Color.Lerp(ForCategory(category), Ink, 0.55f);
-        }
-
         private static Color FallbackFor(Category category)
         {
             return Hex(ThemeColors.FallbackHex(category));
         }
 
-        /// <summary>Colour of a usage band on the map: the game's own status colours.</summary>
+        /// <summary>
+        /// 2.0.0: colour of a usage band on the map: the arc and the number of a marker. The same in both themes, because the marker is always
+        /// dark. Closed is grey.
+        /// </summary>
         public static Color ForUsage(UsageLevel level)
         {
-            ColorManager cm = ColorManager._;
             return level switch
             {
-                UsageLevel.Over => cm != null ? cm.lightRedSG : Red,
-                UsageLevel.Full => Hex("#E8892B"),
-                UsageLevel.Watch => cm != null ? cm.lightGoldSG : Gold,
-                UsageLevel.Good => cm != null ? cm.lightGreenSG : Green,
-                UsageLevel.Low => cm != null ? cm.lightBlueSG : Blue,
+                UsageLevel.Over => MapOver,
+                UsageLevel.Full => MapFull,
+                UsageLevel.Watch => MapWatch,
+                UsageLevel.Good => MapGood,
+                UsageLevel.Low => MapLow,
                 _ => Grey,
             };
         }
@@ -262,24 +266,13 @@ namespace CityAdvisor.src.UI
             };
         }
 
-        /// <summary>Colour of the nature bar in the light panel: green from 50, gold from 35, red below.</summary>
-        public static Color NatureBar(NatureBand band)
-        {
-            return band switch
-            {
-                NatureBand.Good => UsageBar(UsageLevel.Good),
-                NatureBand.Fair => UsageBar(UsageLevel.Watch),
-                _ => UsageBar(UsageLevel.Over),
-            };
-        }
-
         /// <summary>Colour of a severity in the light panel, used for tags and the card bars.</summary>
         public static Color ForSeverity(Severity severity)
         {
             return severity switch
             {
                 Severity.Critical => InkRed,
-                Severity.Warning => Hex("#B35A00"),
+                Severity.Warning => InkAmber,   // 2.0.0: the fixed orange had a contrast of 2 : 1 on the dark surfaces
                 Severity.Watch => InkWatch,
                 Severity.Info => InkBlue,
                 _ => InkGreen,

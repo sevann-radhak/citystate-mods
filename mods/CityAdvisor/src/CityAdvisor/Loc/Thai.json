@@ -17,14 +17,6 @@
       "text": "{0} เครื่องหมาย · {1} แผง · คลิกอาคารเพื่อเลือก"
     },
     {
-      "key": "cityadvisor.panel.showingAll",
-      "text": "แสดง: บริการทั้งหมด"
-    },
-    {
-      "key": "cityadvisor.panel.showing",
-      "text": "แสดง: {0}"
-    },
-    {
       "key": "cityadvisor.panel.clearFilter",
       "text": "ล้างตัวกรอง"
     },
@@ -769,10 +761,6 @@
       "text": "ความเข้มวงแหวน"
     },
     {
-      "key": "cityadvisor.panel.showingSub",
-      "text": "แสดง: {0} · {1}"
-    },
-    {
       "key": "cityadvisor.marker.tooltip",
       "text": "{0} · {1}% · {2}. {3}"
     },
@@ -1007,10 +995,6 @@
     {
       "key": "cityadvisor.value.busesInUse",
       "text": "{0} / {1} ใช้งานอยู่"
-    },
-    {
-      "key": "cityadvisor.card.buses",
-      "text": "รถบัสใช้งาน {0} จาก {1} คัน"
     },
     {
       "key": "cityadvisor.panel.buses",
@@ -1969,10 +1953,6 @@
       "text": "และอีก {0}"
     },
     {
-      "key": "cityadvisor.panel.icons",
-      "text": "ไอคอน ({0})"
-    },
-    {
       "key": "cityadvisor.panel.iconsTooltip",
       "text": "แสดงหรือซ่อนไอคอนบนแผนที่ ({0})"
     },
@@ -2457,24 +2437,12 @@
       "text": "คลิก: แสดงสายนี้และป้ายของสาย แล้วเลื่อนกล้องไปที่สาย คลิกอีกครั้ง: แสดงทุกสาย"
     },
     {
-      "key": "cityadvisor.city.head.population",
-      "text": "ผู้อยู่อาศัย {0} คน"
-    },
-    {
       "key": "cityadvisor.city.head.stars",
       "text": "{0} จาก 5"
     },
     {
-      "key": "cityadvisor.city.head.cash",
-      "text": "เงินสด {0}"
-    },
-    {
       "key": "cityadvisor.city.head.flow",
       "text": "ดุล {0}/เดือน"
-    },
-    {
-      "key": "cityadvisor.city.head.debt",
-      "text": "หนี้ {0}% ของ GDP"
     },
     {
       "key": "cityadvisor.city.verdict.surplus",
@@ -3754,11 +3722,11 @@
     },
     {
       "key": "cityadvisor.welcome.s3.title",
-      "text": "เริ่มที่ \"ก่อน\""
+      "text": "ทำสิ่งนี้ก่อน"
     },
     {
       "key": "cityadvisor.welcome.s3.body",
-      "text": "ในแท็บปัญหา การ์ด \"ก่อน\" แก้ได้มากที่สุดต่อเงินที่จ่าย"
+      "text": "ปัญหาบนสุดแก้ได้มากที่สุดต่อเงินที่จ่าย คลิกเพื่อดูรายละเอียด"
     },
     {
       "key": "cityadvisor.busadvice.coverage.causeTotal",
@@ -5451,6 +5419,70 @@
     {
       "key": "cityadvisor.whatsnew.v190.f1.body",
       "text": "เมื่อเปิดเมนูอยู่ ปุ่ม U จะซ่อน City Advisor ด้วย"
+    },
+    {
+      "key": "cityadvisor.panel.doFirst",
+      "text": "ทำสิ่งนี้ก่อน"
+    },
+    {
+      "key": "cityadvisor.panel.servicesCost",
+      "text": "บริการ: {0} ต่อเดือน"
+    },
+    {
+      "key": "cityadvisor.panel.backToProblems",
+      "text": "ปัญหา ({0})"
+    },
+    {
+      "key": "cityadvisor.city.goal.showWhy",
+      "text": "แสดงสาเหตุ"
+    },
+    {
+      "key": "cityadvisor.city.goal.hideWhy",
+      "text": "ซ่อนสาเหตุ"
+    },
+    {
+      "key": "cityadvisor.city.head.residentsLabel",
+      "text": "ผู้อยู่อาศัย"
+    },
+    {
+      "key": "cityadvisor.city.head.cashLabel",
+      "text": "เงินสด"
+    },
+    {
+      "key": "cityadvisor.city.head.debtLabel",
+      "text": "หนี้ต่อ GDP"
+    },
+    {
+      "key": "cityadvisor.config.sectionLook",
+      "text": "รูปลักษณ์"
+    },
+    {
+      "key": "cityadvisor.config.sectionMap",
+      "text": "แผนที่"
+    },
+    {
+      "key": "cityadvisor.config.fleetsVisible",
+      "text": "แสดง {0} จาก {1}"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v200.look.title",
+      "text": "รูปลักษณ์ใหม่"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v200.look.body",
+      "text": "สไตล์ทองแดงและกระจก มืดหรือสว่าง ลองได้ที่นี่"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v200.icons.title",
+      "text": "ไอคอนอาคารใหม่"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v200.icons.body",
+      "text": "บนแผนที่ เส้นโค้งแสดงอัตราการใช้งานของอาคาร"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v200.first.body",
+      "text": "ปัญหาหลักอยู่บนสุด คลิกเพื่อดูรายละเอียด"
     }
   ]
 }
