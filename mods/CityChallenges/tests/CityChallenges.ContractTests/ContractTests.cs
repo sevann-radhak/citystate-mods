@@ -10,7 +10,7 @@ namespace CityChallenges.ContractTests
     /// The game members that the mod uses now are checked against the installed game
     /// (Assembly-CSharp.dll, loaded by path). When the DLL is not there, every test passes with a message.
     /// </summary>
-    public class ContractTests
+    public partial class ContractTests
     {
         private const string Str = "System.String";
         private const string Single = "System.Single";
@@ -368,6 +368,21 @@ namespace CityChallenges.ContractTests
                 c.Field("TrafficManager", "_", "TrafficManager", isStatic: true, isPublic: true);
                 c.Field("TrafficManager", "transitBusLineData", "System.Collections.Generic.List<TransitLineData>", isStatic: false, isPublic: true);
                 c.Field("TransitLineData", "totalCost", Single, isStatic: false, isPublic: true);
+            });
+        }
+
+        [Fact]
+        public void Wonders_BudgetBalanceAndPropListMembers()
+        {
+            WithGame("Wonders: the cash balance, the charge, the prop list that shows the wonder's object, and the content id", c =>
+            {
+                c.Field("Budget", "balance", Double, isStatic: false, isPublic: true);
+                c.Method("Budget", "Charge", isStatic: false, isPublic: true, returnType: Void, Double);
+                c.Field("DataManager", "_", "DataManager", isStatic: true, isPublic: true);
+                c.Field("DataManager", "allProps", "System.Collections.Generic.List<PropEntry>", isStatic: false, isPublic: true);
+                c.Field("PropEntry", "go", "UnityEngine.GameObject", isStatic: false, isPublic: true);
+                c.Field("PropEntry", "data", "PropData", isStatic: false, isPublic: true);
+                c.Field("PropData", "contentID", Str, isStatic: false, isPublic: true);
             });
         }
     }

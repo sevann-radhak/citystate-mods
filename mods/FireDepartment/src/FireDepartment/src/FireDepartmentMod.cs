@@ -34,6 +34,7 @@ namespace FireDepartment
         {
             ModLog.Try("Stations", StationContent.CityReady);
             ModLog.Try("Stations of the save", StationSaves.CountHidden);
+            ModLog.Try("Models of the stations", StationCheck.Run);
             FireRunner.Current?.CityReady();
         }
 

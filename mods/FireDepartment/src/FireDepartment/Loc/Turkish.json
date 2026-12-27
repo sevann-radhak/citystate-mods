@@ -329,20 +329,24 @@
       "text": "Kamu binası"
     },
     {
-      "key": "fd_new_160",
-      "text": "Yeni: merdiven yükseliyor ve ucundan su sıkıyor. Duman griden siyaha, sonra beyaza dönüyor, pencerelerden alev çıkıyor. Her yangından sonra bir rapor neyi düzelteceğini söyler."
+      "key": "fd_new_170",
+      "text": "Yeni: merkez telsizi, operatörü ve ekipleri duyarsın. Yeni istasyon personelini alana kadar yeni yangınlar bekler."
     },
     {
-      "key": "fd_new_160_140",
-      "text": "Yeni: yükselen merdiven, değişen duman ve pencerelerde alevler. Her yangından sonra rapor. Rengin nedenini görmek için Yangın güvenliği haritasında bir binaya tıkla."
+      "key": "fd_new_170_150",
+      "text": "Yeni: merkez telsizi, yükselen merdiven, değişen duman ve alevler ve her yangından sonra bir rapor."
     },
     {
-      "key": "fd_new_160_older",
-      "text": "Yeni: garajlarında araçlar olan tuğla itfaiye, tatbikatlar, yükselen merdiven ve değişen duman. Her yangından sonra rapor. Nedenini öğrenmek için bir binaya tıkla."
+      "key": "fd_new_170_140",
+      "text": "Yeni: merkez telsizi, yükselen merdiven, değişen duman ve alevler, yangın raporu. Nedenini görmek için haritada bir binaya tıkla."
     },
     {
-      "key": "fd_new_160_first",
-      "text": "Yeni: kendi tuğla istasyonundan itfaiye araçları, yükselen merdivenle! Duman ve alevler yangın büyüdükçe değişir. Her yangından sonra bir rapor neyi düzelteceğini söyler."
+      "key": "fd_new_170_older",
+      "text": "Yeni: merkez telsizi, garajlarında araç olan tuğla istasyon, tatbikatlar, yükselen merdiven, değişen duman ve yangın raporu."
+    },
+    {
+      "key": "fd_new_170_first",
+      "text": "Yeni: kendi tuğla istasyonundan itfaiye araçları, yükselen merdiven, merkez telsizi, değişen duman ve yangın raporu."
     },
     {
       "key": "fd_guide_2",
@@ -539,6 +543,30 @@
     {
       "key": "fd_opt_fire_sounds",
       "text": "Yangın yerindeki sesler"
+    },
+    {
+      "key": "fd_opt_radio",
+      "text": "Merkez telsizi (İngilizce sesler)"
+    },
+    {
+      "key": "fd_opt_radio_volume",
+      "text": "Telsiz sesi"
+    },
+    {
+      "key": "fd_opt_radio_calls",
+      "text": "Telsiz çağrıları"
+    },
+    {
+      "key": "fd_opt_radio_calls_all",
+      "text": "Tümü"
+    },
+    {
+      "key": "fd_opt_radio_calls_alarm",
+      "text": "Yalnızca alarm"
+    },
+    {
+      "key": "fd_opt_radio_calls_large",
+      "text": "Yalnızca büyük ve aşırı yangınlar"
     },
     {
       "key": "fd_report_saved",

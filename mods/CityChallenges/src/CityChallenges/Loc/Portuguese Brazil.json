@@ -402,7 +402,7 @@
     },
     {
       "key": "cc_guide.2",
-      "text": "As medalhas sobem seu nível de prefeito, de 1 a 8. No nível 3, escolha um caminho para um pequeno benefício todo mês."
+      "text": "As medalhas sobem seu nível de prefeito, de 1 a 8. No nível 3, escolha um caminho para um pequeno benefício todo mês. Construa monumentos e, no nível 4, uma maravilha do mundo."
     },
     {
       "key": "cc_guide.3",
@@ -510,7 +510,7 @@
     },
     {
       "key": "cc_whatsnew.1",
-      "text": "Novidade: caminhos da cidade. No nível de prefeito 3, escolha um para um pequeno benefício todo mês. Nada muda até você escolher. As medalhas também dão níveis de prefeito."
+      "text": "Novo: construa monumentos e sua primeira maravilha do mundo. O obelisco não exige nível de prefeito. O Farol de Alexandria exige o nível 4 e um caminho escolhido."
     },
     {
       "key": "cc_path.locked",
@@ -635,6 +635,114 @@
     {
       "key": "cc_option.benefits",
       "text": "Benefícios da cidade (conforme seu caminho)"
+    },
+    {
+      "key": "cc_wonder.open",
+      "text": "Monumentos"
+    },
+    {
+      "key": "cc_wonder.lighthouse.name",
+      "text": "Farol de Alexandria"
+    },
+    {
+      "key": "cc_wonder.locked",
+      "text": "Abre no nível {0} de prefeito."
+    },
+    {
+      "key": "cc_wonder.needsPath",
+      "text": "Escolha um caminho primeiro."
+    },
+    {
+      "key": "cc_wonder.ready",
+      "text": "Já é possível construir."
+    },
+    {
+      "key": "cc_wonder.building",
+      "text": "Em construção: pronta em {0} meses"
+    },
+    {
+      "key": "cc_wonder.complete",
+      "text": "Concluída. O fogo está aceso."
+    },
+    {
+      "key": "cc_wonder.price",
+      "text": "Preço: {0}"
+    },
+    {
+      "key": "cc_wonder.noMoney",
+      "text": "Você precisa de {0} no seu saldo."
+    },
+    {
+      "key": "cc_wonder.choosePlace",
+      "text": "Escolher um local"
+    },
+    {
+      "key": "cc_wonder.confirm",
+      "text": "Construir aqui por {0}?"
+    },
+    {
+      "key": "cc_wonder.blocked",
+      "text": "Algo está no caminho."
+    },
+    {
+      "key": "cc_wonder.show",
+      "text": "Mostrar"
+    },
+    {
+      "key": "cc_wonder.move",
+      "text": "Mover"
+    },
+    {
+      "key": "cc_wonder.effect",
+      "text": "Em um parque, conta como monumento."
+    },
+    {
+      "key": "cc_notice.wonderReady",
+      "text": "Nível de prefeito {0}: você pode construir: {1}"
+    },
+    {
+      "key": "cc_notice.wonderDone",
+      "text": "Sua cidade concluiu uma maravilha do mundo: {0}"
+    },
+    {
+      "key": "cc_notice.wonderGone",
+      "text": "Demolição: {0}. É possível construir de novo."
+    },
+    {
+      "key": "cc_wonder.title",
+      "text": "Monumentos e maravilhas"
+    },
+    {
+      "key": "cc_wonder.obelisk.name",
+      "text": "Obelisco egípcio"
+    },
+    {
+      "key": "cc_wonder.stonehenge.name",
+      "text": "Stonehenge"
+    },
+    {
+      "key": "cc_monument.kind",
+      "text": "Monumento"
+    },
+    {
+      "key": "cc_wonder.kind",
+      "text": "Maravilha do mundo"
+    },
+    {
+      "key": "cc_monument.complete",
+      "text": "Está na sua cidade."
+    },
+    {
+      "key": "cc_monument.effect",
+      "text": "Em um parque, conta como monumento."
+    },
+    {
+      "key": "cc_notice.monumentReady",
+      "text": "Você pode construir um novo monumento: {0}"
+    },
+    {
+      "key": "cc_whatsnew.older",
+      "text": "Também novo: caminhos da cidade, a partir do nível 3 de prefeito."
     }
   ]
 }

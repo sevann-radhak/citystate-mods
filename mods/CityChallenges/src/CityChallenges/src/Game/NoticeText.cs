@@ -32,9 +32,30 @@ namespace CityChallenges.Game
                     return ModTexts.Get(TextKeys.NoticeChoosePath);
                 case NoticeKind.Festival:
                     return ModTexts.Get(TextKeys.NoticeFestival, notice.Count);
+                case NoticeKind.WonderReady:
+                    if (IsMonument(notice.WonderId)) return ModTexts.Get(TextKeys.NoticeMonumentReady, WonderName(notice.WonderId));
+                    return ModTexts.Get(TextKeys.NoticeWonderReady, notice.Count, WonderName(notice.WonderId));
+                case NoticeKind.WonderDone:
+                    return ModTexts.Get(TextKeys.NoticeWonderDone, WonderName(notice.WonderId));
+                case NoticeKind.WonderGone:
+                    return ModTexts.Get(TextKeys.NoticeWonderGone, WonderName(notice.WonderId));
                 default:
                     return string.Empty;
             }
+        }
+
+        /// <summary>True when the catalog lists the wonder as a monument. False when it is not known.</summary>
+        private static bool IsMonument(string id)
+        {
+            WonderCatalog catalog = CityChallengesMod.Wonders;
+            WonderDefinition def = catalog == null ? null : catalog.Find(id);
+            return def != null && def.IsMonument;
+        }
+
+        /// <summary>The name of a wonder, from the mod's texts.</summary>
+        private static string WonderName(string id)
+        {
+            return ModTexts.Get(TextKeys.WonderName(id));
         }
 
         /// <summary>The title of a mayor level. Level notices exist only when the level table was read.</summary>

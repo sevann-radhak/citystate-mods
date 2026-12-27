@@ -329,20 +329,24 @@
       "text": "Budynek publiczny"
     },
     {
-      "key": "fd_new_160",
-      "text": "Nowość: drabina się podnosi i leje wodę z końca. Dym zmienia się z szarego w czarny i biały, a płomienie buchają z okien. Raport po każdym pożarze mówi, co poprawić."
+      "key": "fd_new_170",
+      "text": "Nowość: radio dyspozytora, słychać dyspozytora i załogi. Nowe pożary czekają, aż nowa remiza dostanie załogę."
     },
     {
-      "key": "fd_new_160_140",
-      "text": "Nowość: podnoszona drabina, zmienny dym i płomienie w oknach. Raport po każdym pożarze. Kliknij budynek na mapie bezpieczeństwa pożarowego, aby poznać powód koloru."
+      "key": "fd_new_170_150",
+      "text": "Nowość: radio dyspozytora, podnoszona drabina, zmienny dym i płomienie oraz raport po każdym pożarze."
     },
     {
-      "key": "fd_new_160_older",
-      "text": "Nowość: ceglana remiza z wozami w garażach, ćwiczenia, podnoszona drabina i zmienny dym. Raport po każdym pożarze. Kliknij budynek, aby poznać powód."
+      "key": "fd_new_170_140",
+      "text": "Nowość: radio, podnoszona drabina, zmienny dym i płomienie, raport po każdym pożarze. Kliknij budynek na mapie, aby poznać powód."
     },
     {
-      "key": "fd_new_160_first",
-      "text": "Nowość: wozy z twojej ceglanej remizy, z podnoszoną drabiną! Dym i płomienie zmieniają się wraz z pożarem. Raport po każdym pożarze mówi, co poprawić."
+      "key": "fd_new_170_older",
+      "text": "Nowość: radio, ceglana remiza z wozami w garażach, ćwiczenia, podnoszona drabina, zmienny dym i raport po każdym pożarze."
+    },
+    {
+      "key": "fd_new_170_first",
+      "text": "Nowość: wozy z twojej ceglanej remizy, podnoszona drabina, radio dyspozytora, zmienny dym i raport po każdym pożarze."
     },
     {
       "key": "fd_guide_2",
@@ -539,6 +543,30 @@
     {
       "key": "fd_opt_fire_sounds",
       "text": "Dźwięki przy pożarze"
+    },
+    {
+      "key": "fd_opt_radio",
+      "text": "Radio dyspozytora (głosy po angielsku)"
+    },
+    {
+      "key": "fd_opt_radio_volume",
+      "text": "Głośność radia"
+    },
+    {
+      "key": "fd_opt_radio_calls",
+      "text": "Komunikaty radiowe"
+    },
+    {
+      "key": "fd_opt_radio_calls_all",
+      "text": "Wszystkie"
+    },
+    {
+      "key": "fd_opt_radio_calls_alarm",
+      "text": "Tylko alarm"
+    },
+    {
+      "key": "fd_opt_radio_calls_large",
+      "text": "Tylko duże i ekstremalne pożary"
     },
     {
       "key": "fd_report_saved",

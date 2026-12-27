@@ -73,6 +73,7 @@ namespace CityChallenges.UI
             window = kit.CreateWindow(ModTexts.Get(TextKeys.ModName), ContentWidth + FrameWidth, ContentHeight + FrameHeight,
                 out RectTransform content, OnClosed);
 
+            WindowFront.Attach(window);
             text = kit.CreateLabel(content, "", 0f, 0f, ContentWidth, TextHeight, 44f, TextAlignmentOptions.TopLeft, true);
             Fit.MainText(text);
             counter = kit.CreateLabel(content, "", 0f, ButtonTop, 200f, ButtonHeight, 32f);

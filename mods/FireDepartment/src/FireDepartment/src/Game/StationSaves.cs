@@ -30,24 +30,29 @@ namespace FireDepartment.Game
             }
         }
 
+        // Stations of this mod that another owner of the fire service got at the last load, with the style ID they had in the
+        // file. The restore clears that ID, so the save could not know them without this list.
+        private static readonly Dictionary<LotData, string> handedOver = new Dictionary<LotData, string>();
+
         /// <summary>Changes the stations in the list of a save. The list is new for each save, its items are the live lots.</summary>
         internal static void Hide(LotData[] lots, bool log = true)
         {
-            if (StationContent.Official)
-            {
-                int open = Array.FindAll(lots, lot => lot != null && StationIds.IsFireLot(lot.service, lot.estate)).Length;
-                if (open > 0 && log) ModLog.Info("Fire stations saved as they are, the fire service is not from this mod: " + open);
-                return;
-            }
-            int hidden = 0;
+            int hidden = 0, open = 0;
             for (int i = 0; i < lots.Length; i++)
             {
                 LotData live = lots[i];
                 if (live == null || !StationIds.IsFireLot(live.service, live.estate)) continue;
+                handedOver.TryGetValue(live, out string style);
+                if (!StationIds.MustHide(StationContent.Official, StationContent.GameStations, style != null, live.buildingSetID))
+                {
+                    open++;
+                    continue;
+                }
                 hidden++;
                 try
                 {
                     var copy = (LotData)ShallowCopy.Invoke(live, null);
+                    if (style != null) copy.buildingSetID = style;
                     Hide(copy);
                     lots[i] = copy;
                 }
@@ -59,6 +64,7 @@ namespace FireDepartment.Game
                 }
             }
             if (hidden > 0 && log) ModLog.Info("Fire stations hidden for the save: " + hidden);
+            if (open > 0 && log) ModLog.Info("Fire stations saved as they are, the fire service is not from this mod: " + open);
         }
 
         private static void Hide(LotData lot) => StationIds.Hide(ref lot.service, ref lot.estate, ref lot.buildingSetID);
@@ -82,6 +88,7 @@ namespace FireDepartment.Game
         {
             NotRestored = 0;
             pendingBricks.Clear();
+            handedOver.Clear();
             if (!StationContent.Ready)
             {
                 Report(Array.FindAll(lots, lot => lot != null && IsHidden(lot.service, lot.buildingSetID)).Length);
@@ -92,7 +99,11 @@ namespace FireDepartment.Game
             foreach (LotData lot in lots)
             {
                 if (lot == null) continue;
-                if (clearStyle) RememberBrick(lot);
+                if (clearStyle)
+                {
+                    RememberBrick(lot);
+                    if (IsHidden(lot.service, lot.buildingSetID)) handedOver[lot] = lot.buildingSetID;
+                }
                 if (Restore(lot, clearStyle)) count++;
             }
             if (count > 0) ModLog.Info("Fire stations in this city: " + count);

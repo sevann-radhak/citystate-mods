@@ -1,0 +1,9 @@
+{
+  "format": "city-wonders",
+  "version": 1,
+  "wonders": [
+    { "id": "obelisk", "kind": "monument", "level": 0, "needsPath": false, "priceMonths": 0, "minPrice": 10000, "stageMonths": [] },
+    { "id": "stonehenge", "kind": "monument", "level": 1, "needsPath": false, "priceMonths": 0, "minPrice": 30000, "stageMonths": [] },
+    { "id": "lighthouse", "kind": "wonder", "level": 4, "needsPath": true, "priceMonths": 3, "minPrice": 100000, "stageMonths": [2, 4, 8] }
+  ]
+}

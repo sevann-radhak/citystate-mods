@@ -329,20 +329,24 @@
       "text": "Public building"
     },
     {
-      "key": "fd_new_160",
-      "text": "New: the ladder rises and sprays from its tip. Smoke turns from grey to black to white, and flames break out of windows. A report after each fire tells you what to improve."
+      "key": "fd_new_170",
+      "text": "New: a dispatch radio, you can hear the dispatcher and the crews. New fires wait while a new station gets its staff."
     },
     {
-      "key": "fd_new_160_140",
-      "text": "New: a rising ladder, changing smoke and flames at the windows. A report after each fire. Click a building on the Fire safety map to see why it has its colour."
+      "key": "fd_new_170_150",
+      "text": "New: a dispatch radio, a rising ladder, changing smoke and flames, and a report after each fire."
     },
     {
-      "key": "fd_new_160_older",
-      "text": "New: a brick station with trucks in its garages, fire drills, a rising ladder and changing smoke. A report after each fire. Click a building on the map to learn why."
+      "key": "fd_new_170_140",
+      "text": "New: a dispatch radio, a rising ladder, changing smoke and flames, and a report after each fire. Click a building on the Fire safety map to see why."
     },
     {
-      "key": "fd_new_160_first",
-      "text": "New: fire trucks from your own brick station, with a ladder that rises! Smoke and flames change as the fire grows. A report after each fire tells you what to improve."
+      "key": "fd_new_170_older",
+      "text": "New: a dispatch radio, a brick station with trucks in its garages, fire drills, a rising ladder, changing smoke and a report after each fire."
+    },
+    {
+      "key": "fd_new_170_first",
+      "text": "New: fire trucks from your own brick station, a rising ladder, a dispatch radio, changing smoke and a report after each fire."
     },
     {
       "key": "fd_guide_2",
@@ -539,6 +543,30 @@
     {
       "key": "fd_opt_fire_sounds",
       "text": "Sounds at the fire"
+    },
+    {
+      "key": "fd_opt_radio",
+      "text": "Dispatch radio (English voices)"
+    },
+    {
+      "key": "fd_opt_radio_volume",
+      "text": "Radio volume"
+    },
+    {
+      "key": "fd_opt_radio_calls",
+      "text": "Radio calls"
+    },
+    {
+      "key": "fd_opt_radio_calls_all",
+      "text": "All"
+    },
+    {
+      "key": "fd_opt_radio_calls_alarm",
+      "text": "Alarm only"
+    },
+    {
+      "key": "fd_opt_radio_calls_large",
+      "text": "Large and extreme fires only"
     },
     {
       "key": "fd_report_saved",

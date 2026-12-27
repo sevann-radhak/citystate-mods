@@ -16,13 +16,17 @@ namespace CityChallenges.Logic
         HistoryLevel,
         Yearly,
         ChoosePath,
-        Festival
+        Festival,
+        WonderReady,
+        WonderDone,
+        WonderGone
     }
 
     /// <summary>One text to show. The game fills the text from its keys with these values.</summary>
     public sealed class Notice
     {
-        public Notice(NoticeKind kind, string challengeId, string chapterId, MedalLevel level, int count, double amount, int number2 = 0)
+        public Notice(NoticeKind kind, string challengeId, string chapterId, MedalLevel level, int count, double amount, int number2 = 0,
+            string wonderId = null)
         {
             Kind = kind;
             ChallengeId = challengeId;
@@ -31,6 +35,7 @@ namespace CityChallenges.Logic
             Count = count;
             Amount = amount;
             Number2 = number2;
+            WonderId = wonderId;
         }
 
         public NoticeKind Kind { get; private set; }
@@ -55,6 +60,9 @@ namespace CityChallenges.Logic
 
         /// <summary>Set for HistoryLevel: the level number.</summary>
         public int Number2 { get; private set; }
+
+        /// <summary>Set for WonderReady, WonderDone and WonderGone: the id of the wonder.</summary>
+        public string WonderId { get; private set; }
     }
 
     /// <summary>What the game does for one month: the notices in order, one fireworks size and the prize paid.</summary>

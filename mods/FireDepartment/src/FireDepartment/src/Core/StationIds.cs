@@ -54,6 +54,16 @@ namespace FireDepartment.Core
             return service == FireService || estate == FireEstate;
         }
 
+        /// <summary>
+        /// True when a fire station must be a police station in the save. official: the fire service is not from this mod.
+        /// Then another mod's stations stay as they are, but a station of this mod is still protected: its style ID is ours,
+        /// or it was ours in the file of the last load. Stations of the game itself can always be loaded.
+        /// </summary>
+        public static bool MustHide(bool official, bool gameStations, bool wasOurs, string styleId)
+        {
+            return !official || (!gameStations && (wasOurs || IsOurs(styleId)));
+        }
+
         /// <summary>Makes a fire lot a police lot for the game. Returns true when something changed.</summary>
         public static bool Hide(ref byte service, ref byte estate, ref string styleId)
         {

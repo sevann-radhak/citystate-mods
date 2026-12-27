@@ -17,6 +17,9 @@ namespace FireDepartment.Game
         public bool trucks = true;
         public bool siren = true;
         public bool fireSounds = true; // pump and water at a fire
+        public bool radio = true; // voices of the dispatcher and the crews. Sound only: never times, results or saves
+        public int radioVolume = 2; // 0 to 3: 25, 50, 75, 100 %
+        public RadioCalls radioCalls = RadioCalls.All;
         public EffectsQuality effectsQuality = EffectsQuality.Normal; // picture only: never times, results or saves
         public bool giveWay = true;
         public bool spread = true;

@@ -90,6 +90,14 @@ namespace FireDepartment.Core
             return LimitFactorMin + LimitFactorRange * dice.Next();
         }
 
+        /// <summary>
+        /// True for a new station that waits for its staff: switched on, with money, and under construction or finished less
+        /// than <see cref="GraceAfterStationMonths"/> months ago. While no station is open, such a station holds the new fires.
+        /// The time limit keeps a station that never gets staff from stopping the fires for ever.
+        /// </summary>
+        public static bool GettingReady(bool switchedOn, bool funded, bool underConstruction, int builtMonth, int month)
+            => switchedOn && funded && (underConstruction || month - builtMonth < GraceAfterStationMonths);
+
         // Used when a saved city is read (FireState).
         internal void Load(int startMonth, int graceEndMonth, bool firstFireDone, bool stationSeen, int graceEndDay = FirstDay)
         {

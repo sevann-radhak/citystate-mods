@@ -18,6 +18,9 @@ namespace CityChallenges
         /// <summary>The mayor levels read at load. Null when levels.json could not be read: then there are no levels.</summary>
         internal static CityChallenges.Core.LevelTable Levels { get; private set; }
 
+        /// <summary>The wonders read at load. Null when wonders.json could not be read: then there is no wonder line.</summary>
+        internal static CityChallenges.Core.WonderCatalog Wonders { get; private set; }
+
         /// <summary>The save read by OnLoadData. Taken by the city ready step. Null when there is no save for this mod.</summary>
         private static LoadResult loaded;
 
@@ -39,6 +42,7 @@ namespace CityChallenges
             ModLog.Try("Texts", () => ModTexts.Load(Folder));
             ModLog.Try("Challenge pack", LoadPack);
             ModLog.Try("Levels", LoadLevels);
+            ModLog.Try("Wonders", LoadWonders);
             // Subscribed once: the game keeps the mod for the whole run.
             ModLog.Try("Month check subscription", () => SGModAPI.MonthStarted += OnMonthStarted);
             ModLog.Try("Language subscription", () => Loc.OnLanguageChanged += OnLanguageChanged);
@@ -49,6 +53,7 @@ namespace CityChallenges
         public override void OnSceneReady()
         {
             ModLog.Try("Challenge runner", () => ChallengeRunner.Create(this));
+            ModLog.Try("Wonder slabs", () => WonderSlabs.Register(Folder));
         }
 
         public override void OnLoadData(string folder)
@@ -69,6 +74,7 @@ namespace CityChallenges
                 LoadResult result = TakeLoaded();
                 ChallengeRunner.Current?.CityReady(Catalog, result, TakeLoadedRewards());
             });
+            ModLog.Try("Wonder objects", WonderSlabs.CityReady);
         }
 
         public override void OnSave(string folder)
@@ -83,6 +89,7 @@ namespace CityChallenges
             loadedRewards = null;
             ModLog.Try("Saved city folder", PreviousSave.Forget);
             ModLog.Try("Drop city", ChallengeRunner.Drop);
+            ModLog.Try("Wonder slabs", WonderSlabs.Forget);
             CityReader.ForgetCity();
         }
 
@@ -93,12 +100,14 @@ namespace CityChallenges
             ModLog.Try("Language panel", FollowPanel.Refresh);
             ModLog.Try("Language window", ChallengeWindow.Refresh);
             ModLog.Try("Language paths", PathWindow.Refresh);
+            ModLog.Try("Language wonders", WonderWindow.Refresh);
         }
 
         /// <summary>Escape: closes the guide or the window, whichever is open. Returns true only when one was closed.</summary>
         private static bool CloseOwnWindow()
         {
-            return PathWindow.CloseIfOpen() || ChallengeWindow.CloseIfOpen() || WelcomeGuide.CloseIfOpen() || WhatsNew.CloseIfOpen();
+            return WonderWindow.CloseIfOpen() || PathWindow.CloseIfOpen() || ChallengeWindow.CloseIfOpen()
+                || WelcomeGuide.CloseIfOpen() || WhatsNew.CloseIfOpen();
         }
 
         public override void OnSettingsUI(SGModSettingsUI ui)
@@ -145,6 +154,21 @@ namespace CityChallenges
             {
                 Levels = null;
                 ModLog.Warning("City Challenges: levels.json could not be read (" + error.Message + "). Mayor levels are off.");
+            }
+        }
+
+        /// <summary>A missing or bad file gives one warning; the medals and paths work without wonders.</summary>
+        private void LoadWonders()
+        {
+            try
+            {
+                string path = Path.Combine(Folder, "Challenges", "wonders.json");
+                Wonders = CityChallenges.Core.WonderCatalog.Parse(File.ReadAllText(path));
+            }
+            catch (System.Exception error)
+            {
+                Wonders = null;
+                ModLog.Warning("City Challenges: wonders.json could not be read (" + error.Message + "). No wonder line.");
             }
         }
 

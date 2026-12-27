@@ -2,7 +2,7 @@
 
 Fires and fire stations for Citystate Metropolis. A building burns, and your nearest station must reach it in time.
 
-**Version:** 1.6.0 · **Languages:** 14 · **License:** MIT
+**Version:** 1.7.0 · **Languages:** 14 · **License:** MIT
 
 ## Why
 
@@ -27,6 +27,7 @@ The game has police, schools and hospitals, but no fire stations. This mod adds 
 - **A fire you can read.** The ladder rises and sprays from its tip. Smoke is grey, then black, then white when the water wins, and flames break out of the windows. The last truck stays for a while.
 - **Fire report.** After each fire a card shows the time of the crew, the result and what to improve.
 - **Sounds and alarm.** A pump and water sound at the fire, and a red lamp over the garage when a crew leaves.
+- **Dispatch radio.** The dispatcher and the crews talk during a fire. English voices, made with AI. Off, four volumes and three call settings in the options.
 - **Effects quality.** Low, Normal or High. It changes only the picture, never the times or the results.
 - **Clear messages.** Each fire has an icon above the building and a message that says if the crew will be in time, and why not. The message has a colour strip at its left side and flashes twice when it is new, so it is harder to miss. It stays until the fire ends. A click moves the camera there.
 - **Your difficulty.** Fires: Off, Low, Normal, High or Dynamic. Dynamic gives a good city more work and a city with losses a pause. You can also keep every building: a fire then only damages it. On or off, each one: spreading fires, lower land value after a fire and where no crew can come in time, fire trucks on the roads, their siren, cars that make way.
@@ -83,13 +84,13 @@ How many stations? This is the share of fires that take the building in a real c
 - When a game update changes the parts that protect the save, the mod adds no stations until it has an update.
 - When the game gets its own fire stations, the mod uses them and adds none.
 - An error in the mod never stops a save or a load of the game.
-- When the fire stations come from another mod, this mod works with them but does not protect them in your save. A message tells you.
+- When the fire stations come from another mod, this mod works with them but does not protect them in your save. Stations that you built with this mod stay protected. A message tells you.
 
-It works by itself. Tested with City Advisor 2.1.0 and City Challenges 1.2.0 (both optional).
+It works by itself. Tested with City Advisor 2.2.0 and City Challenges 1.2.0 (both optional).
 
 ## For mod authors
 
-Facts for Fire Department 1.6.0. Questions are welcome on the Steam Workshop page.
+Facts for Fire Department 1.7.0. Questions are welcome on the Steam Workshop page.
 
 ### Shared data, no DLL reference needed
 
@@ -125,7 +126,7 @@ A tip: the game does not zoom or drag the camera while the pointer is on a scree
 
 ### Tests with mods of other authors
 
-1.6.0 was not tested with mods of other authors. Earlier tests:
+1.7.0 was not tested with mods of other authors. Earlier tests:
 
 - 25 Dec 2026, Fire Department 1.3.2 with Fire It 0.25.1, in both load orders: the fire button stayed, and the stations stayed fire stations after save, load and restart, and after Fire It was removed.
 - 25 Dec 2026, Fire Department 1.3.2 with City Policies & Laws 2.4.1 and Civic Buildings (version not recorded), Fire Department loaded first: the fire button stayed, two places more to the right, and stations stayed after save and load. Restart was not tested.

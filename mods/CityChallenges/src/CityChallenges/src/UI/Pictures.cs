@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.IO;
 using CityChallenges.Core;
 using UnityEngine;
@@ -7,6 +8,9 @@ namespace CityChallenges.UI
     /// <summary>The pictures of the mod: the medal button and the three medal pictures. Loaded at the scene start.</summary>
     internal static class Pictures
     {
+        private static readonly Dictionary<string, Sprite> wonders = new Dictionary<string, Sprite>();
+        private static string folder;
+
         internal static Sprite Button { get; private set; }
         internal static Sprite Bronze { get; private set; }
         internal static Sprite Silver { get; private set; }
@@ -19,10 +23,25 @@ namespace CityChallenges.UI
         internal static void Load(string modFolder)
         {
             string images = Path.Combine(modFolder, "Images");
+            folder = images;
             if (Button == null) Button = SGModAPI.LoadSprite(Path.Combine(images, "medal.png"));
             if (Bronze == null) Bronze = SGModAPI.LoadSprite(Path.Combine(images, "medal_bronze.png"));
             if (Silver == null) Silver = SGModAPI.LoadSprite(Path.Combine(images, "medal_silver.png"));
             if (Gold == null) Gold = SGModAPI.LoadSprite(Path.Combine(images, "medal_gold.png"));
+        }
+
+        /// <summary>The picture of a wonder (Images/wonder_id.jpg). Null when there is no file. Read once for each id.</summary>
+        internal static Sprite Wonder(string id)
+        {
+            Sprite picture;
+            if (wonders.TryGetValue(id, out picture) && picture != null) return picture;
+            if (folder == null) return null;
+
+            string path = Path.Combine(folder, "wonder_" + id + ".jpg");
+            if (!File.Exists(path)) return null;
+            picture = SGModAPI.LoadSprite(path);
+            wonders[id] = picture;
+            return picture;
         }
 
         /// <summary>The picture of a medal level. Bronze for None.</summary>

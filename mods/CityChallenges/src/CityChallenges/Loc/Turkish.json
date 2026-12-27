@@ -402,7 +402,7 @@
     },
     {
       "key": "cc_guide.2",
-      "text": "Madalyalar belediye başkanı seviyenizi 1'den 8'e kadar yükseltir. Seviye 3'te, her ay küçük bir avantaj için bir yol seçin."
+      "text": "Madalyalar belediye başkanı seviyenizi 1'den 8'e kadar yükseltir. Seviye 3'te, her ay küçük bir avantaj için bir yol seçin. Anıtlar inşa edin, seviye 4'te de bir dünya harikası."
     },
     {
       "key": "cc_guide.3",
@@ -510,7 +510,7 @@
     },
     {
       "key": "cc_whatsnew.1",
-      "text": "Yeni: şehir yolları. Belediye başkanı seviye 3'te birini seçerseniz her ay küçük bir avantaj alırsınız. Siz seçene kadar hiçbir şey değişmez. Madalyalar belediye başkanı seviyesi de verir."
+      "text": "Yeni: anıtlar ve ilk dünya harikanızı inşa edin. Dikilitaş için başkanlık seviyesi gerekmez. İskenderiye Feneri için seviye 4 ve seçilmiş bir yol gerekir."
     },
     {
       "key": "cc_path.locked",
@@ -635,6 +635,114 @@
     {
       "key": "cc_option.benefits",
       "text": "Şehir avantajları (yolunuza göre)"
+    },
+    {
+      "key": "cc_wonder.open",
+      "text": "Anıtlar"
+    },
+    {
+      "key": "cc_wonder.lighthouse.name",
+      "text": "İskenderiye Feneri"
+    },
+    {
+      "key": "cc_wonder.locked",
+      "text": "Gerekli belediye başkanı seviyesi: {0}."
+    },
+    {
+      "key": "cc_wonder.needsPath",
+      "text": "Önce bir yol seçin."
+    },
+    {
+      "key": "cc_wonder.ready",
+      "text": "Artık inşa edilebilir."
+    },
+    {
+      "key": "cc_wonder.building",
+      "text": "İnşaat sürüyor: {0} ayda hazır"
+    },
+    {
+      "key": "cc_wonder.complete",
+      "text": "Tamamlandı. Ateş yanıyor."
+    },
+    {
+      "key": "cc_wonder.price",
+      "text": "Fiyat: {0}"
+    },
+    {
+      "key": "cc_wonder.noMoney",
+      "text": "Bakiyenizde {0} olmalı."
+    },
+    {
+      "key": "cc_wonder.choosePlace",
+      "text": "Yer seçin"
+    },
+    {
+      "key": "cc_wonder.confirm",
+      "text": "Burada {0} karşılığında inşa edilsin mi?"
+    },
+    {
+      "key": "cc_wonder.blocked",
+      "text": "Yolda bir engel var."
+    },
+    {
+      "key": "cc_wonder.show",
+      "text": "Göster"
+    },
+    {
+      "key": "cc_wonder.move",
+      "text": "Taşı"
+    },
+    {
+      "key": "cc_wonder.effect",
+      "text": "Parkta anıt olarak sayılır."
+    },
+    {
+      "key": "cc_notice.wonderReady",
+      "text": "Belediye başkanı seviye {0}: şunu inşa edebilirsiniz: {1}"
+    },
+    {
+      "key": "cc_notice.wonderDone",
+      "text": "Şehriniz bir dünya harikasını tamamladı: {0}"
+    },
+    {
+      "key": "cc_notice.wonderGone",
+      "text": "{0} yıkıldı. Yeniden inşa edilebilir."
+    },
+    {
+      "key": "cc_wonder.title",
+      "text": "Anıtlar ve dünya harikaları"
+    },
+    {
+      "key": "cc_wonder.obelisk.name",
+      "text": "Mısır Dikilitaşı"
+    },
+    {
+      "key": "cc_wonder.stonehenge.name",
+      "text": "Stonehenge"
+    },
+    {
+      "key": "cc_monument.kind",
+      "text": "Anıt"
+    },
+    {
+      "key": "cc_wonder.kind",
+      "text": "Dünya harikası"
+    },
+    {
+      "key": "cc_monument.complete",
+      "text": "Şehrinizde."
+    },
+    {
+      "key": "cc_monument.effect",
+      "text": "Parkta anıt olarak sayılır."
+    },
+    {
+      "key": "cc_notice.monumentReady",
+      "text": "Yeni bir anıt inşa edebilirsiniz: {0}"
+    },
+    {
+      "key": "cc_whatsnew.older",
+      "text": "Ayrıca yeni: şehir yolları, belediye başkanı seviye 3'ten itibaren."
     }
   ]
 }

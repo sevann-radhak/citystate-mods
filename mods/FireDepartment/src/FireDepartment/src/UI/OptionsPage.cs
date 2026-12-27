@@ -52,6 +52,24 @@ namespace FireDepartment.UI
                 settings.fireSounds = on;
                 Settings.Save();
             });
+            ui.AddToggle(Texts.Get("fd_opt_radio"), settings.radio, on =>
+            {
+                settings.radio = on;
+                Settings.Save();
+            });
+            ui.AddDropdown(Texts.Get("fd_opt_radio_volume"), new[] { "25 %", "50 %", "75 %", "100 %" }, settings.radioVolume, choice =>
+            {
+                settings.radioVolume = choice;
+                Settings.Save();
+            });
+            ui.AddDropdown(Texts.Get("fd_opt_radio_calls"),
+                new[] { Texts.Get("fd_opt_radio_calls_all"), Texts.Get("fd_opt_radio_calls_alarm"), Texts.Get("fd_opt_radio_calls_large") },
+                (int)settings.radioCalls,
+                choice =>
+                {
+                    settings.radioCalls = (RadioCalls)choice;
+                    Settings.Save();
+                });
             ui.AddToggle(Texts.Get("fd_opt_station"), settings.brickStation, on =>
             {
                 settings.brickStation = on;

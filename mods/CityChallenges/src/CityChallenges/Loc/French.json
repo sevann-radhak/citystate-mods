@@ -402,7 +402,7 @@
     },
     {
       "key": "cc_guide.2",
-      "text": "Les médailles font monter votre niveau de maire, de 1 à 8. Au niveau 3, choisissez un parcours pour un petit avantage chaque mois."
+      "text": "Les médailles font monter votre niveau de maire, de 1 à 8. Au niveau 3, choisissez un parcours pour un petit avantage chaque mois. Construisez des monuments et, au niveau 4, une merveille du monde."
     },
     {
       "key": "cc_guide.3",
@@ -510,7 +510,7 @@
     },
     {
       "key": "cc_whatsnew.1",
-      "text": "Nouveau : les parcours de ville. Au niveau de maire 3, en choisir un donne un petit avantage chaque mois. Rien ne change tant que vous ne choisissez pas. Les médailles donnent aussi des niveaux de maire."
+      "text": "Nouveau : construisez des monuments et votre première merveille du monde. L'obélisque ne demande aucun niveau de maire. Le Phare d'Alexandrie demande le niveau 4 et un parcours choisi."
     },
     {
       "key": "cc_path.locked",
@@ -635,6 +635,114 @@
     {
       "key": "cc_option.benefits",
       "text": "Avantages de la ville (selon votre parcours)"
+    },
+    {
+      "key": "cc_wonder.open",
+      "text": "Monuments"
+    },
+    {
+      "key": "cc_wonder.lighthouse.name",
+      "text": "Phare d'Alexandrie"
+    },
+    {
+      "key": "cc_wonder.locked",
+      "text": "S'ouvre au niveau de maire {0}."
+    },
+    {
+      "key": "cc_wonder.needsPath",
+      "text": "Choisissez d'abord un parcours."
+    },
+    {
+      "key": "cc_wonder.ready",
+      "text": "Construction possible maintenant."
+    },
+    {
+      "key": "cc_wonder.building",
+      "text": "En construction : prête dans {0} mois"
+    },
+    {
+      "key": "cc_wonder.complete",
+      "text": "Terminée. Le feu brille."
+    },
+    {
+      "key": "cc_wonder.price",
+      "text": "Prix : {0}"
+    },
+    {
+      "key": "cc_wonder.noMoney",
+      "text": "Il vous faut {0} sur votre solde."
+    },
+    {
+      "key": "cc_wonder.choosePlace",
+      "text": "Choisir un emplacement"
+    },
+    {
+      "key": "cc_wonder.confirm",
+      "text": "Construire ici pour {0} ?"
+    },
+    {
+      "key": "cc_wonder.blocked",
+      "text": "Quelque chose gêne."
+    },
+    {
+      "key": "cc_wonder.show",
+      "text": "Afficher"
+    },
+    {
+      "key": "cc_wonder.move",
+      "text": "Déplacer"
+    },
+    {
+      "key": "cc_wonder.effect",
+      "text": "Dans un parc, il compte comme monument."
+    },
+    {
+      "key": "cc_notice.wonderReady",
+      "text": "Niveau de maire {0} : vous pouvez construire : {1}"
+    },
+    {
+      "key": "cc_notice.wonderDone",
+      "text": "Votre ville a terminé une merveille du monde : {0}"
+    },
+    {
+      "key": "cc_notice.wonderGone",
+      "text": "Démolition : {0}. Reconstruction possible."
+    },
+    {
+      "key": "cc_wonder.title",
+      "text": "Monuments et merveilles du monde"
+    },
+    {
+      "key": "cc_wonder.obelisk.name",
+      "text": "Obélisque égyptien"
+    },
+    {
+      "key": "cc_wonder.stonehenge.name",
+      "text": "Stonehenge"
+    },
+    {
+      "key": "cc_monument.kind",
+      "text": "Monument"
+    },
+    {
+      "key": "cc_wonder.kind",
+      "text": "Merveille du monde"
+    },
+    {
+      "key": "cc_monument.complete",
+      "text": "Il est dans votre ville."
+    },
+    {
+      "key": "cc_monument.effect",
+      "text": "Dans un parc, il compte comme monument."
+    },
+    {
+      "key": "cc_notice.monumentReady",
+      "text": "Vous pouvez construire un nouveau monument : {0}"
+    },
+    {
+      "key": "cc_whatsnew.older",
+      "text": "Aussi nouveau : parcours de la ville, dès le niveau de maire 3."
     }
   ]
 }

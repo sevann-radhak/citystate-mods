@@ -3,6 +3,16 @@ using System.Collections.Generic;
 
 namespace CityChallenges.Core
 {
+    /// <summary>A world wonder of the city: its id, and the city month it was started in (-1 when not known).</summary>
+    public sealed class WonderRecord
+    {
+        /// <summary>The id of the wonder (a <see cref="WonderDefinition"/> id).</summary>
+        public string Id { get; set; }
+
+        /// <summary>The city month of the start. -1 when the wonder was complete before the mod saw it.</summary>
+        public int StartMonth { get; set; }
+    }
+
     /// <summary>
     /// The path state of one city (city-rewards.json): the highest mayor level, the chosen path and the last paid month.
     /// The medal file does not hold any of it.
@@ -33,6 +43,12 @@ namespace CityChallenges.Core
         /// <summary>The residential demand the festival of the last paid month added (not money).</summary>
         public double LastFestival { get; set; }
 
+        /// <summary>The world wonders of the city. Empty at the start.</summary>
+        public List<WonderRecord> Wonders { get; set; } = new List<WonderRecord>();
+
+        /// <summary>The wonders whose "you can build" notice was shown. Empty at the start.</summary>
+        public List<string> AskedWonders { get; set; } = new List<string>();
+
         /// <summary>The text of a file that could not be read or is from a newer version. It is written back unchanged.</summary>
         public string Unreadable { get; set; }
 
@@ -49,7 +65,12 @@ namespace CityChallenges.Core
     /// <summary>Reads and writes city-rewards.json. Own format, same safe rules as city-challenges.json.</summary>
     public static class RewardsSave
     {
-        public const int Version = 1;
+        /// <summary>
+        /// The highest version that is read, and the version that is written when there is a wonder.
+        /// A file without a wonder is written as version 1, so an older mod can read it.
+        /// </summary>
+        public const int Version = 2;
+
         public const string FileName = "city-rewards.json";
         private const string Format = "city-rewards";
 
@@ -64,7 +85,7 @@ namespace CityChallenges.Core
 
             var root = new Dictionary<string, object>();
             root["format"] = Format;
-            root["version"] = Version;
+            root["version"] = state.Wonders.Count > 0 ? Version : 1;
             root["highestLevel"] = state.HighestLevel;
             root["path"] = state.Path;
             root["pathMonth"] = state.PathMonth;
@@ -73,6 +94,8 @@ namespace CityChallenges.Core
             root["lastPath"] = Finite(state.LastPath);
             root["lastInterest"] = Finite(state.LastInterest);
             root["lastFestival"] = Finite(state.LastFestival);
+            if (state.Wonders.Count > 0) root["wonders"] = WonderList(state.Wonders);
+            if (state.AskedWonders.Count > 0) root["askedWonders"] = new List<object>(state.AskedWonders);
             return Json.Write(root);
         }
 
@@ -93,6 +116,19 @@ namespace CityChallenges.Core
 
             state = new RewardsState { Unreadable = raw };
             return false;
+        }
+
+        private static List<object> WonderList(List<WonderRecord> wonders)
+        {
+            var list = new List<object>();
+            foreach (WonderRecord wonder in wonders)
+            {
+                var entry = new Dictionary<string, object>();
+                entry["id"] = wonder.Id;
+                entry["startMonth"] = wonder.StartMonth;
+                list.Add(entry);
+            }
+            return list;
         }
 
         private static string ReadInto(string text, RewardsState result)
@@ -148,11 +184,51 @@ namespace CityChallenges.Core
                 result.LastPaidMonth = level;
             }
 
+            string wonderProblem = ReadWonders(obj, result);
+            if (wonderProblem != null) return wonderProblem;
+
             string amountProblem = null;
             result.LastPath = Amount(obj, "lastPath", ref amountProblem);
             result.LastInterest = Amount(obj, "lastInterest", ref amountProblem);
             result.LastFestival = Amount(obj, "lastFestival", ref amountProblem);
             return amountProblem;
+        }
+
+        /// <summary>Reads "wonders" and "askedWonders". Absent means empty. Returns the problem, or null.</summary>
+        private static string ReadWonders(Dictionary<string, object> obj, RewardsState result)
+        {
+            object raw;
+            if (obj.TryGetValue("wonders", out raw))
+            {
+                var list = raw as List<object>;
+                if (list == null) return "'wonders' must be a list";
+                var ids = new HashSet<string>(StringComparer.Ordinal);
+                foreach (object item in list)
+                {
+                    var entry = item as Dictionary<string, object>;
+                    if (entry == null) return "each wonder must be an object";
+                    string id = entry.TryGetValue("id", out raw) ? raw as string : null;
+                    if (string.IsNullOrEmpty(id)) return "a wonder has no id";
+                    if (!ids.Add(id)) return "wonder '" + id + "' is given twice";
+                    int start;
+                    if (!entry.TryGetValue("startMonth", out raw) || !TryWhole(raw, -1, out start))
+                        return "'startMonth' of wonder '" + id + "' must be a whole number of -1 or more";
+                    result.Wonders.Add(new WonderRecord { Id = id, StartMonth = start });
+                }
+            }
+
+            if (obj.TryGetValue("askedWonders", out raw))
+            {
+                var asked = raw as List<object>;
+                if (asked == null) return "'askedWonders' must be a list";
+                foreach (object item in asked)
+                {
+                    string id = item as string;
+                    if (string.IsNullOrEmpty(id)) return "'askedWonders' must hold wonder ids";
+                    result.AskedWonders.Add(id);
+                }
+            }
+            return null;
         }
 
         /// <summary>An amount to write: a finite number of zero or more. Anything else is written as zero.</summary>

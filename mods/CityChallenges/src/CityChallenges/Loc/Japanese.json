@@ -402,7 +402,7 @@
     },
     {
       "key": "cc_guide.2",
-      "text": "メダルで市長レベルが1から8まで上がります。レベル3では、毎月の小さな恩恵のために進路を選べます。"
+      "text": "メダルで市長レベルが1から8まで上がります。レベル3では、毎月の小さな恩恵のために進路を選べます。記念碑を建設し、レベル4では世界の不思議を建設しましょう。"
     },
     {
       "key": "cc_guide.3",
@@ -510,7 +510,7 @@
     },
     {
       "key": "cc_whatsnew.1",
-      "text": "新機能: 都市の進路。市長レベル3で一つ選ぶと、毎月小さな恩恵があります。選ぶまでは何も変わりません。メダルは市長レベルも与えます。"
+      "text": "新機能: 記念碑と最初の世界の不思議を建設しましょう。オベリスクに市長レベルは必要ありません。アレクサンドリアの大灯台には、レベル4と選んだ進路が必要です。"
     },
     {
       "key": "cc_path.locked",
@@ -635,6 +635,114 @@
     {
       "key": "cc_option.benefits",
       "text": "都市の恩恵（進路による）"
+    },
+    {
+      "key": "cc_wonder.open",
+      "text": "記念碑"
+    },
+    {
+      "key": "cc_wonder.lighthouse.name",
+      "text": "アレクサンドリアの大灯台"
+    },
+    {
+      "key": "cc_wonder.locked",
+      "text": "市長レベル{0}で開きます。"
+    },
+    {
+      "key": "cc_wonder.needsPath",
+      "text": "まず進路を選んでください。"
+    },
+    {
+      "key": "cc_wonder.ready",
+      "text": "今すぐ建設できます。"
+    },
+    {
+      "key": "cc_wonder.building",
+      "text": "建設中: あと{0}か月で完成"
+    },
+    {
+      "key": "cc_wonder.complete",
+      "text": "完成。炎が燃えています。"
+    },
+    {
+      "key": "cc_wonder.price",
+      "text": "価格: {0}"
+    },
+    {
+      "key": "cc_wonder.noMoney",
+      "text": "残高に{0}が必要です。"
+    },
+    {
+      "key": "cc_wonder.choosePlace",
+      "text": "場所を選ぶ"
+    },
+    {
+      "key": "cc_wonder.confirm",
+      "text": "ここに{0}で建設しますか？"
+    },
+    {
+      "key": "cc_wonder.blocked",
+      "text": "邪魔なものがあります。"
+    },
+    {
+      "key": "cc_wonder.show",
+      "text": "表示"
+    },
+    {
+      "key": "cc_wonder.move",
+      "text": "移動"
+    },
+    {
+      "key": "cc_wonder.effect",
+      "text": "公園では記念碑として数えられます。"
+    },
+    {
+      "key": "cc_notice.wonderReady",
+      "text": "市長レベル{0}: 建設できます: {1}"
+    },
+    {
+      "key": "cc_notice.wonderDone",
+      "text": "都市が世界の不思議を完成させました: {0}"
+    },
+    {
+      "key": "cc_notice.wonderGone",
+      "text": "{0}が取り壊されました。再び建設できます。"
+    },
+    {
+      "key": "cc_wonder.title",
+      "text": "記念碑と世界の不思議"
+    },
+    {
+      "key": "cc_wonder.obelisk.name",
+      "text": "エジプトのオベリスク"
+    },
+    {
+      "key": "cc_wonder.stonehenge.name",
+      "text": "ストーンヘンジ"
+    },
+    {
+      "key": "cc_monument.kind",
+      "text": "記念碑"
+    },
+    {
+      "key": "cc_wonder.kind",
+      "text": "世界の不思議"
+    },
+    {
+      "key": "cc_monument.complete",
+      "text": "あなたの都市にあります。"
+    },
+    {
+      "key": "cc_monument.effect",
+      "text": "公園では記念碑として数えられます。"
+    },
+    {
+      "key": "cc_notice.monumentReady",
+      "text": "新しい記念碑を建設できます: {0}"
+    },
+    {
+      "key": "cc_whatsnew.older",
+      "text": "新たに追加: 市長レベル3から都市の進路。"
     }
   ]
 }

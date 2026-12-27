@@ -47,8 +47,20 @@ namespace CityChallenges.Tests
             TextTable texts = EnglishTexts();
 
             Assert.Equal(ModInfo.Name, texts.Get(TextKeys.ModName));
-            Assert.Equal("What's new in City Challenges 1.2.0", ModInfo.WhatsNewTitle);
+            Assert.Equal("What's new in City Challenges 1.3.0", ModInfo.WhatsNewTitle);
             Assert.Equal(ModInfo.WhatsNewTitle, texts.Get(TextKeys.WhatsNewTitle, ModInfo.Version));
+        }
+
+        [Fact]
+        public void Every_wonder_has_an_English_name()
+        {
+            TextTable texts = EnglishTexts();
+            WonderCatalog catalog = WonderCatalog.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "wonders.json")));
+
+            foreach (WonderDefinition def in catalog.Wonders)
+            {
+                Assert.True(texts.Has(TextKeys.WonderName(def.Id)), def.Id + " name");
+            }
         }
 
         [Fact]

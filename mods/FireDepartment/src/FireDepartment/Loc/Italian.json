@@ -329,20 +329,24 @@
       "text": "Edificio pubblico"
     },
     {
-      "key": "fd_new_160",
-      "text": "Novità: la scala si alza e spruzza dalla punta. Il fumo passa da grigio a nero a bianco e le fiamme escono dalle finestre. Un rapporto dopo ogni incendio dice cosa migliorare."
+      "key": "fd_new_170",
+      "text": "Novità: la radio della centrale, senti l'operatore e le squadre. I nuovi incendi aspettano mentre una nuova caserma riceve il personale."
     },
     {
-      "key": "fd_new_160_140",
-      "text": "Novità: una scala che si alza, fumo che cambia e fiamme alle finestre. Un rapporto dopo ogni incendio. Clicca un edificio nella mappa della sicurezza antincendio per capire il suo colore."
+      "key": "fd_new_170_150",
+      "text": "Novità: radio della centrale, scala che si alza, fumo e fiamme che cambiano e un rapporto dopo ogni incendio."
     },
     {
-      "key": "fd_new_160_older",
-      "text": "Novità: caserma in mattoni con i mezzi nei garage, esercitazioni, scala che si alza e fumo che cambia. Un rapporto dopo ogni incendio. Clicca un edificio per sapere il perché."
+      "key": "fd_new_170_140",
+      "text": "Novità: radio, scala che si alza, fumo e fiamme che cambiano e rapporto dopo ogni incendio. Clicca un edificio sulla mappa per sapere perché."
     },
     {
-      "key": "fd_new_160_first",
-      "text": "Novità: autopompe dalla tua caserma in mattoni, con una scala che si alza! Fumo e fiamme cambiano mentre il fuoco cresce. Un rapporto dopo ogni incendio dice cosa migliorare."
+      "key": "fd_new_170_older",
+      "text": "Novità: radio, caserma in mattoni con autopompe nei garage, esercitazioni, scala che si alza, fumo che cambia e rapporto dopo ogni incendio."
+    },
+    {
+      "key": "fd_new_170_first",
+      "text": "Novità: autopompe dalla tua caserma in mattoni, scala che si alza, radio della centrale, fumo che cambia e rapporto dopo ogni incendio."
     },
     {
       "key": "fd_guide_2",
@@ -539,6 +543,30 @@
     {
       "key": "fd_opt_fire_sounds",
       "text": "Suoni sul luogo dell'incendio"
+    },
+    {
+      "key": "fd_opt_radio",
+      "text": "Radio della centrale (voci in inglese)"
+    },
+    {
+      "key": "fd_opt_radio_volume",
+      "text": "Volume della radio"
+    },
+    {
+      "key": "fd_opt_radio_calls",
+      "text": "Chiamate radio"
+    },
+    {
+      "key": "fd_opt_radio_calls_all",
+      "text": "Tutte"
+    },
+    {
+      "key": "fd_opt_radio_calls_alarm",
+      "text": "Solo l'allarme"
+    },
+    {
+      "key": "fd_opt_radio_calls_large",
+      "text": "Solo incendi grandi ed estremi"
     },
     {
       "key": "fd_report_saved",

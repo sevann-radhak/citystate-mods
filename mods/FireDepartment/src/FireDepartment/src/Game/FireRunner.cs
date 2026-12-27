@@ -30,6 +30,8 @@ namespace FireDepartment.Game
         private readonly Dictionary<int, float> valueLosses = new Dictionary<int, float>(); // from fires, by lot index, for this month
         private FireSmoke smoke;
         private Trucks trucks;
+        private DispatchRadio radio;
+        private Action updateRadio; // made once, as showLights
         // The lights of the fires, chosen each frame by LightBudget: the owner of all fire glows. Grown only when a fire is added.
         private FireGlow[] glowing = Array.Empty<FireGlow>();
         private FireLight[] glowFires = Array.Empty<FireLight>();
@@ -65,6 +67,16 @@ namespace FireDepartment.Game
             Current.trucks = Current.gameObject.AddComponent<Trucks>();
             Current.showLights = Current.ShowLights;
             Current.fadeSteam = Current.FadeSteam;
+            Current.CreateRadio();
+        }
+
+        private void CreateRadio()
+        {
+            radio = new DispatchRadio(transform);
+            updateRadio = () => radio.Update(State.Active, trucks);
+            Started += fire => ModLog.Try("Radio", () => radio.Alarm(fire, State.Active));
+            Ended += (fire, outcome) => ModLog.Try("Radio", () => radio.Ended(fire, outcome, State.Active));
+            ModLog.Try("Radio", DispatchRadio.Load);
         }
 
         private void OnDestroy()
@@ -77,6 +89,7 @@ namespace FireDepartment.Game
         internal void Load(string folder)
         {
             ModLog.Try("Steam after a fire", EndSteam); // the steam of the city before
+            ModLog.Try("Radio", radio.Reset);
             string path = Path.Combine(folder, FileName);
             if (!File.Exists(path)) return;
             State = FireState.FromJson(File.ReadAllText(path), City.Month, City.Day, out string problem);
@@ -111,7 +124,8 @@ namespace FireDepartment.Game
             double factor = FireLevels.StartsPerSerious * (frequency == FireFrequency.Dynamic ? State.Pressure.Value : 1.0);
             // While a drill runs, no new fire starts: ShouldStart is not asked, so the first fire of the city is kept.
             // The game has its own fire stations and the player does not use ours: no random fire, and the schedule is not asked either.
-            if (!DrillRuns && State.Active.Count < FireState.MaxSavedFires && !FireGuard.FiresPaused && State.Schedule.ShouldStart(month, frequency, State.Buildings, SeriousFires(), dice, City.Day, factor))
+            // A new station without staff: the fire waits for the crew, and the schedule is not asked.
+            if (!DrillRuns && State.Active.Count < FireState.MaxSavedFires && !FireGuard.FiresPaused && !City.StationGettingReady && State.Schedule.ShouldStart(month, frequency, State.Buildings, SeriousFires(), dice, City.Day, factor))
             {
                 int index = LotPicker.Pick(City.LotCount, WeightOf, dice);
                 LotUnit lot = City.Lot(index);
@@ -421,6 +435,7 @@ namespace FireDepartment.Game
             }
 
             ModLog.Try("Light of the fires", showLights);
+            ModLog.Try("Radio", updateRadio);
             if (steaming.Count > 0) ModLog.Try("Steam after a fire", fadeSteam);
 
             if (survey.Waiting == 0) return;

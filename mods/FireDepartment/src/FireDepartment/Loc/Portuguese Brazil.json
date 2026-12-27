@@ -329,20 +329,24 @@
       "text": "Edifício público"
     },
     {
-      "key": "fd_new_160",
-      "text": "Novidade: a escada sobe e lança água pela ponta. A fumaça passa de cinza a preta e a branca, e as chamas saem pelas janelas. Um relatório após cada incêndio diz o que melhorar."
+      "key": "fd_new_170",
+      "text": "Novidade: rádio da central, você ouve o operador e as equipes. Novos incêndios esperam enquanto um quartel novo recebe a equipe."
     },
     {
-      "key": "fd_new_160_140",
-      "text": "Novidade: escada que sobe, fumaça que muda e chamas nas janelas. Um relatório após cada incêndio. Clique num prédio no mapa de segurança contra incêndios para ver por que tem essa cor."
+      "key": "fd_new_170_150",
+      "text": "Novidade: rádio da central, escada que sobe, fumaça e chamas que mudam e um relatório após cada incêndio."
     },
     {
-      "key": "fd_new_160_older",
-      "text": "Novidade: quartel de tijolos com caminhões nas garagens, simulados, escada que sobe e fumaça que muda. Um relatório após cada incêndio. Clique num prédio para saber o motivo."
+      "key": "fd_new_170_140",
+      "text": "Novidade: rádio, escada que sobe, fumaça e chamas que mudam e relatório após cada incêndio. Clique em um prédio no mapa para saber por quê."
     },
     {
-      "key": "fd_new_160_first",
-      "text": "Novidade: caminhões saem do seu próprio quartel de tijolos, com uma escada que sobe! Fumaça e chamas mudam conforme o fogo cresce. Um relatório após cada incêndio diz o que melhorar."
+      "key": "fd_new_170_older",
+      "text": "Novidade: rádio, quartel de tijolos com caminhões nas garagens, simulados, escada que sobe, fumaça que muda e relatório após cada incêndio."
+    },
+    {
+      "key": "fd_new_170_first",
+      "text": "Novidade: caminhões do seu quartel de tijolos, escada que sobe, rádio da central, fumaça que muda e relatório após cada incêndio."
     },
     {
       "key": "fd_guide_2",
@@ -539,6 +543,30 @@
     {
       "key": "fd_opt_fire_sounds",
       "text": "Sons no local do incêndio"
+    },
+    {
+      "key": "fd_opt_radio",
+      "text": "Rádio da central (vozes em inglês)"
+    },
+    {
+      "key": "fd_opt_radio_volume",
+      "text": "Volume do rádio"
+    },
+    {
+      "key": "fd_opt_radio_calls",
+      "text": "Chamadas de rádio"
+    },
+    {
+      "key": "fd_opt_radio_calls_all",
+      "text": "Todas"
+    },
+    {
+      "key": "fd_opt_radio_calls_alarm",
+      "text": "Só o alarme"
+    },
+    {
+      "key": "fd_opt_radio_calls_large",
+      "text": "Só incêndios grandes e extremos"
     },
     {
       "key": "fd_report_saved",

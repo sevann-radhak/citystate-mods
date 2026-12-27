@@ -15,11 +15,12 @@ namespace CityChallenges.UI
     internal static class WhatsNew
     {
         private const float ContentWidth = 1000f;
-        private const float ContentHeight = 420f;
         private const float FrameWidth = 96f;  // the kit's window frame, both sides
         private const float FrameHeight = 168f; // the kit's window frame, title and bottom
         private const float TextHeight = 300f;
-        private const float ButtonTop = 330f;
+        private const float LongTextHeight = 430f; // for a card with more than one text
+        private const float ButtonGap = 30f;
+        private const float BottomGap = 18f;
         private const float ButtonWidth = 320f;
         private const float ButtonHeight = 72f;
 
@@ -44,10 +45,12 @@ namespace CityChallenges.UI
             {
                 if (!Timing.Step(now, WelcomeGuide.CityOnScreen())) return;
 
+                // The texts depend on the version seen before this one, so they are chosen before it changes.
+                string[] keys = WhatsNewRule.KeysFor(settings.seenVersion);
                 Timing.Reset();
                 settings.seenVersion = WhatsNewRule.CardVersion;
                 OptionsFile.Save();
-                Open();
+                Open(keys);
             }
             catch (Exception error)
             {
@@ -73,15 +76,22 @@ namespace CityChallenges.UI
             broken = false;
         }
 
-        private static void Open()
+        /// <summary>Opens the card with one text for each key, in order, with an empty line between them.</summary>
+        private static void Open(string[] keys)
         {
             SGModUIResources kit = SGModUIResources._;
-            window = kit.CreateWindow(ModTexts.Get(TextKeys.WhatsNewTitle, ModInfo.Version), ContentWidth + FrameWidth, ContentHeight + FrameHeight,
+            float textHeight = keys.Length > 1 ? LongTextHeight : TextHeight;
+            float buttonTop = textHeight + ButtonGap;
+            float contentHeight = buttonTop + ButtonHeight + BottomGap;
+            window = kit.CreateWindow(ModTexts.Get(TextKeys.WhatsNewTitle, ModInfo.Version), ContentWidth + FrameWidth, contentHeight + FrameHeight,
                 out RectTransform content, OnClosed);
 
-            Fit.MainText(kit.CreateLabel(content, ModTexts.Get(TextKeys.WhatsNew1), 0f, 0f, ContentWidth, TextHeight, 44f,
+            WindowFront.Attach(window);
+            var parts = new System.Collections.Generic.List<string>();
+            foreach (string key in keys) parts.Add(ModTexts.Get(key));
+            Fit.MainText(kit.CreateLabel(content, string.Join("\n\n", parts), 0f, 0f, ContentWidth, textHeight, 44f,
                 TextAlignmentOptions.TopLeft, true));
-            Fit.Label(kit.CreateButton(content, ModTexts.Get(TextKeys.GuideClose), ContentWidth - ButtonWidth, ButtonTop,
+            Fit.Label(kit.CreateButton(content, ModTexts.Get(TextKeys.GuideClose), ContentWidth - ButtonWidth, buttonTop,
                 ButtonWidth, ButtonHeight, () => ModLog.Try("What's new", () => CloseIfOpen()), 32f));
         }
 

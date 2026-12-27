@@ -402,7 +402,7 @@
     },
     {
       "key": "cc_guide.2",
-      "text": "Medale podnoszą poziom burmistrza, od 1 do 8. Na poziomie 3 wybierz ścieżkę dla małej korzyści co miesiąc."
+      "text": "Medale podnoszą poziom burmistrza, od 1 do 8. Na poziomie 3 wybierz ścieżkę dla małej korzyści co miesiąc. Buduj pomniki, a na poziomie 4 cud świata."
     },
     {
       "key": "cc_guide.3",
@@ -510,7 +510,7 @@
     },
     {
       "key": "cc_whatsnew.1",
-      "text": "Nowość: ścieżki miasta. Na poziomie burmistrza 3 wybierz jedną, by co miesiąc dostawać małą korzyść. Nic się nie zmienia, dopóki nie wybierzesz. Medale dają też poziomy burmistrza."
+      "text": "Nowość: buduj pomniki i swój pierwszy cud świata. Obelisk nie wymaga poziomu burmistrza. Latarnia Morska w Aleksandrii wymaga poziomu 4 i wybranej ścieżki."
     },
     {
       "key": "cc_path.locked",
@@ -635,6 +635,114 @@
     {
       "key": "cc_option.benefits",
       "text": "Korzyści miasta (zgodnie ze ścieżką)"
+    },
+    {
+      "key": "cc_wonder.open",
+      "text": "Pomniki"
+    },
+    {
+      "key": "cc_wonder.lighthouse.name",
+      "text": "Latarnia Morska w Aleksandrii"
+    },
+    {
+      "key": "cc_wonder.locked",
+      "text": "Otwiera się na poziomie burmistrza {0}."
+    },
+    {
+      "key": "cc_wonder.needsPath",
+      "text": "Najpierw wybierz ścieżkę."
+    },
+    {
+      "key": "cc_wonder.ready",
+      "text": "Można to już zbudować."
+    },
+    {
+      "key": "cc_wonder.building",
+      "text": "W budowie: gotowe za {0} mies."
+    },
+    {
+      "key": "cc_wonder.complete",
+      "text": "Ukończone. Ogień płonie."
+    },
+    {
+      "key": "cc_wonder.price",
+      "text": "Cena: {0}"
+    },
+    {
+      "key": "cc_wonder.noMoney",
+      "text": "Potrzebujesz {0} na saldzie."
+    },
+    {
+      "key": "cc_wonder.choosePlace",
+      "text": "Wybierz miejsce"
+    },
+    {
+      "key": "cc_wonder.confirm",
+      "text": "Zbudować tutaj za {0}?"
+    },
+    {
+      "key": "cc_wonder.blocked",
+      "text": "Coś stoi na drodze."
+    },
+    {
+      "key": "cc_wonder.show",
+      "text": "Pokaż"
+    },
+    {
+      "key": "cc_wonder.move",
+      "text": "Przenieś"
+    },
+    {
+      "key": "cc_wonder.effect",
+      "text": "W parku liczy się jako pomnik."
+    },
+    {
+      "key": "cc_notice.wonderReady",
+      "text": "Poziom burmistrza {0}: możesz zbudować: {1}"
+    },
+    {
+      "key": "cc_notice.wonderDone",
+      "text": "Twoje miasto ukończyło cud świata: {0}"
+    },
+    {
+      "key": "cc_notice.wonderGone",
+      "text": "Rozbiórka: {0}. Można to zbudować ponownie."
+    },
+    {
+      "key": "cc_wonder.title",
+      "text": "Pomniki i cuda świata"
+    },
+    {
+      "key": "cc_wonder.obelisk.name",
+      "text": "Egipski obelisk"
+    },
+    {
+      "key": "cc_wonder.stonehenge.name",
+      "text": "Stonehenge"
+    },
+    {
+      "key": "cc_monument.kind",
+      "text": "Pomnik"
+    },
+    {
+      "key": "cc_wonder.kind",
+      "text": "Cud świata"
+    },
+    {
+      "key": "cc_monument.complete",
+      "text": "Stoi w twoim mieście."
+    },
+    {
+      "key": "cc_monument.effect",
+      "text": "W parku liczy się jako pomnik."
+    },
+    {
+      "key": "cc_notice.monumentReady",
+      "text": "Możesz zbudować nowy pomnik: {0}"
+    },
+    {
+      "key": "cc_whatsnew.older",
+      "text": "Także nowość: ścieżki miasta od poziomu burmistrza 3."
     }
   ]
 }

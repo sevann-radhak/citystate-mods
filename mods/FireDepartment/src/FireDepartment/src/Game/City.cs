@@ -103,6 +103,22 @@ namespace FireDepartment.Game
             }
         }
 
+        /// <summary>True while no station is open and a new one waits for its staff.</summary>
+        internal static bool StationGettingReady
+        {
+            get
+            {
+                if (HasOpenStation) return false;
+                foreach (LotUnit station in Stations)
+                {
+                    if (station != null && FireSchedule.GettingReady(station.data.booleans[SwitchedOn],
+                        station.data.budget > 0 && Budget._.GetGlobalFunding(EstateType.FIR) > 0,
+                        station.data.IsUnderConstruction(), station.data.builtMonth, Month)) return true;
+                }
+                return false;
+            }
+        }
+
         /// <summary>True for a station with staff and money that is switched on.</summary>
         internal static bool IsOpen(LotUnit station) => station != null && station.data.booleans[SwitchedOn] && station.GetServiceCapacity() > 0f
             && station.data.budget > 0 && Budget._.GetGlobalFunding(EstateType.FIR) > 0;
