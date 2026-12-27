@@ -4685,10 +4685,6 @@
       "text": "この世帯には仕事がありません。"
     },
     {
-      "key": "cityadvisor.story.work.nobody",
-      "text": "この世帯には働く年齢の人がいません。"
-    },
-    {
       "key": "cityadvisor.story.trip.car",
       "text": "通勤は車で {0} 分です。"
     },
@@ -4710,15 +4706,15 @@
     },
     {
       "key": "cityadvisor.story.school.none",
-      "text": "この建物には小学校も高校もありません。"
+      "text": "この建物から通う小学校も高校もありません。"
     },
     {
       "key": "cityadvisor.story.school.noPrimary",
-      "text": "この建物には高校がありますが、小学校はありません。"
+      "text": "この建物から通う高校はありますが、小学校はありません。"
     },
     {
       "key": "cityadvisor.story.school.noHigh",
-      "text": "この建物には小学校がありますが、高校はありません。"
+      "text": "この建物から通う小学校はありますが、高校はありません。"
     },
     {
       "key": "cityadvisor.story.school.bothFull",
@@ -4734,7 +4730,7 @@
     },
     {
       "key": "cityadvisor.story.school.bothOk",
-      "text": "この建物には小学校と高校があり、どちらも満員ではありません。"
+      "text": "この建物から通う小学校と高校があり、どちらも満員ではありません。"
     },
     {
       "key": "cityadvisor.story.brake.noJob",

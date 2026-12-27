@@ -4685,10 +4685,6 @@
       "text": "这户人没有工作。"
     },
     {
-      "key": "cityadvisor.story.work.nobody",
-      "text": "这户人中没有处于工作年龄的人。"
-    },
-    {
       "key": "cityadvisor.story.trip.car",
       "text": "通勤方式为开车：{0} 分钟。"
     },

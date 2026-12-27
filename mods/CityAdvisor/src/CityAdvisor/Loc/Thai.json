@@ -4685,10 +4685,6 @@
       "text": "ครัวเรือนนี้ไม่มีงานทำ"
     },
     {
-      "key": "cityadvisor.story.work.nobody",
-      "text": "ไม่มีใครในครัวเรือนนี้อยู่ในวัยทำงาน"
-    },
-    {
       "key": "cityadvisor.story.trip.car",
       "text": "การเดินทางโดยรถยนต์: {0} นาที"
     },

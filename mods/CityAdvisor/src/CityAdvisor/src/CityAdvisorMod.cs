@@ -3522,7 +3522,7 @@ namespace CityAdvisor.src
         {
             bool inspector = GameBusy.InspectorOpen();
             bool wasHeld = homeHold.Active;
-            int held = homeHold.Resolve(inspector ? GameServices.CensusLotIndex() : -1, Time.unscaledTime);   // 2.2.0 C1: the held home
+            int held = homeHold.Resolve(inspector ? GameServices.CensusLotIndex() : -1, Time.frameCount);   // 2.2.0 C1: the held home
             int lot = MapSuppressed ? -1 : held;
             if (wasHeld && !homeHold.Active)
             {
@@ -3940,7 +3940,7 @@ namespace CityAdvisor.src
             {
                 return;
             }
-            homeHold.Start(homeCardLot, Time.unscaledTime);   // 2.2.0 C1: the game closes its panel when the home goes behind the camera
+            homeHold.Start(homeCardLot, Time.frameCount);   // 2.2.0 C1: the game closes its panel when the home goes behind the camera
             ClearVehicle();   // A followed vehicle would take the camera back
             GameServices.GoTo(at.Value.X, at.Value.Y, at.Value.Z, panel.ScreenRect());
         }

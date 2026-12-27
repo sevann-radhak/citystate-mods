@@ -4685,10 +4685,6 @@
       "text": "To gospodarstwo domowe nie ma pracy."
     },
     {
-      "key": "cityadvisor.story.work.nobody",
-      "text": "Nikt w tym gospodarstwie domowym nie jest w wieku produkcyjnym."
-    },
-    {
       "key": "cityadvisor.story.trip.car",
       "text": "Dojazd samochodem: {0} min."
     },

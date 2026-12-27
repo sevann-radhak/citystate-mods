@@ -4685,10 +4685,6 @@
       "text": "Este domicílio não tem emprego."
     },
     {
-      "key": "cityadvisor.story.work.nobody",
-      "text": "Ninguém neste domicílio está em idade de trabalhar."
-    },
-    {
       "key": "cityadvisor.story.trip.car",
       "text": "O trajeto é de carro: {0} min."
     },

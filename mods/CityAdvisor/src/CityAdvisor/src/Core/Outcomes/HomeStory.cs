@@ -3,8 +3,8 @@ using System.Collections.Generic;
 
 namespace CityAdvisor.src.Core.Outcomes
 {
-    /// <summary>Whether the household works, nobody works, or it has no job.</summary>
-    public enum StoryWork { NobodyWorks, NoJob, Works }
+    /// <summary>Whether the household works, has no job, or is not counted: no job and no worker counted by the game.</summary>
+    public enum StoryWork { NotCounted, NoJob, Works }
 
     /// <summary>The kind of place where the household works.</summary>
     public enum StoryPlace { Shop, Office, Industry, Education, Hospital, Police, Fire, PublicService }
@@ -111,14 +111,14 @@ namespace CityAdvisor.src.Core.Outcomes
             return Math.Min(Math.Max(position, 0), count - 1);
         }
 
-        /// <summary>Nobody works when no member works. Else the household works, or it has no job.</summary>
+        /// <summary>The job decides: the game also gives jobs to households that it counts with 0 workers. Without a job, 0 workers is not a brake.</summary>
         public static StoryWork WorkOf(int workingMembers, bool hasJob)
         {
-            if (workingMembers <= 0)
+            if (hasJob)
             {
-                return StoryWork.NobodyWorks;
+                return StoryWork.Works;
             }
-            return hasJob ? StoryWork.Works : StoryWork.NoJob;
+            return workingMembers > 0 ? StoryWork.NoJob : StoryWork.NotCounted;
         }
 
         /// <summary>The kind of place from the building's estate and service names (the game's enum names).</summary>
@@ -230,8 +230,13 @@ namespace CityAdvisor.src.Core.Outcomes
                 return null;
             }
 
+            // The road always takes some time, so the traffic is never the whole trip: rounding must not say so.
             int? total = Minutes(seconds);
-            return total == null ? jam : Math.Min(jam, total.Value);
+            if (total != null)
+            {
+                jam = Math.Min(jam, total.Value - 1);
+            }
+            return jam < 1 ? (int?)null : jam;
         }
 
         /// <summary>The school of the building. A use above 100 % is full; 100 % is still ok.</summary>

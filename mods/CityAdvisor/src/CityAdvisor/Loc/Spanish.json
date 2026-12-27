@@ -4681,10 +4681,6 @@
       "text": "Este hogar no tiene trabajo."
     },
     {
-      "key": "cityadvisor.story.work.nobody",
-      "text": "En este hogar nadie está en edad de trabajar."
-    },
-    {
       "key": "cityadvisor.story.trip.car",
       "text": "El viaje es en coche: {0} min."
     },

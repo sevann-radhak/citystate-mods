@@ -30,7 +30,6 @@ namespace CityAdvisor.src.Core.Localization
         public const string WorkFire = "cityadvisor.story.work.fire";
         public const string WorkPublic = "cityadvisor.story.work.public";
         public const string WorkNone = "cityadvisor.story.work.none";
-        public const string WorkNobody = "cityadvisor.story.work.nobody";
 
         // Trip
         public const string TripCar = "cityadvisor.story.trip.car";
@@ -66,7 +65,7 @@ namespace CityAdvisor.src.Core.Localization
         public static IEnumerable<string> Keys => new[]
         {
             TabWealth, TabStory, Title, Previous, Next, GoWork, GoSchool, Blocker, Future, Now,
-            WorkShop, WorkOffice, WorkIndustry, WorkEducation, WorkHospital, WorkPolice, WorkFire, WorkPublic, WorkNone, WorkNobody,
+            WorkShop, WorkOffice, WorkIndustry, WorkEducation, WorkHospital, WorkPolice, WorkFire, WorkPublic, WorkNone,
             TripCar, TripCarJam, TripWalk, TripBus, TripRail,
             SchoolBothOk, SchoolNoPrimary, SchoolNoHigh, SchoolNone, SchoolPrimaryFull, SchoolHighFull, SchoolBothFull,
             BrakeNoJob, BrakeUnemployed, BrakeWeakJobs, BrakeHealth, BrakeLand, BrakeBuilding, BrakeTaxes, BrakeCommute,

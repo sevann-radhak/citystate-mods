@@ -100,11 +100,13 @@ namespace CityAdvisor.Tests
         // ---------- Choice of sentences ----------
 
         [Fact]
-        public void NobodyWorksSaysOnlyThatAndNoTrip()
+        public void ZeroWorkersWithAJobStillSaysTheWorkAndTheTrip()
         {
             var input = new HomeStoryInput { Name = "A", WorkingMembers = 0, WorkLot = 9, Place = StoryPlace.Shop, Trip = StoryTrip.Car, TripSeconds = 600f, PrimaryLot = -1, HighSchoolLot = -1 };
             var m = HomeStoryBuilder.Build(input, null, English());
-            Assert.Equal("Nobody in this household is of working age. Its building has no elementary school and no high school.", m.Story);
+            Assert.StartsWith(English().Get(StoryKeys.WorkShop), m.Story);
+            Assert.Contains(English().Get(StoryKeys.TripCar, 10), m.Story);
+            Assert.DoesNotContain(English().Get(StoryKeys.WorkNone), m.Story);
         }
 
         [Fact]
@@ -133,7 +135,7 @@ namespace CityAdvisor.Tests
         {
             var input = new HomeStoryInput { Name = "D", WorkingMembers = 0, PrimaryLot = 4, PrimaryUsage = null, HighSchoolLot = 5, HighSchoolUsage = 50f };
             var m = HomeStoryBuilder.Build(input, null, English());
-            Assert.Equal("Nobody in this household is of working age.", m.Story);
+            Assert.Equal("This household has no job.", m.Story);
         }
 
         [Fact]
@@ -239,7 +241,7 @@ namespace CityAdvisor.Tests
         }
 
         [Fact]
-        public void OwnTripIsNotReadWhenNobodyWorks()
+        public void OwnTripIsNotReadWhenNoWorkerIsCounted()
         {
             var input = WorkingHome(StoryPlace.Office, StoryTrip.Car, 600f) with { WorkingMembers = 0 };
             var m = HomeStoryBuilder.Build(input, Home(HomeClass.Low, 10f), English());
@@ -247,11 +249,30 @@ namespace CityAdvisor.Tests
         }
 
         [Fact]
-        public void JobLotIsMinusOneWhenNobodyWorks()
+        public void JobLotIsMinusOneOnlyWithoutAJob()
         {
-            var input = WorkingHome() with { WorkingMembers = 0 };
-            Assert.Equal(-1, HomeStoryBuilder.Build(input, null, English()).WorkLot);
-            Assert.Equal(9, HomeStoryBuilder.Build(WorkingHome(), null, English()).WorkLot);
+            Assert.Equal(9, HomeStoryBuilder.Build(WorkingHome() with { WorkingMembers = 0 }, null, English()).WorkLot);
+            Assert.Equal(-1, HomeStoryBuilder.Build(WorkingHome() with { WorkLot = -1 }, null, English()).WorkLot);
+        }
+
+        [Theory]
+        [InlineData(0)]
+        [InlineData(1)]
+        [InlineData(2)]
+        public void WithAJobTheStoryNeverSaysItHasNoJob(int workers)
+        {
+            var m = HomeStoryBuilder.Build(WorkingHome() with { WorkingMembers = workers }, Home(HomeClass.Low, 10f), English());
+            Assert.DoesNotContain(English().Get(StoryKeys.WorkNone), m.Story);
+        }
+
+        [Fact]
+        public void NoJobAndNoWorkerCountedHoldsBackByTheBuildingNotByTheJob()
+        {
+            var input = WorkingHome() with { WorkingMembers = 0, WorkLot = -1, Place = null, Trip = StoryTrip.Unknown };
+            var m = HomeStoryBuilder.Build(input, Home(HomeClass.Low, 10f), English());
+            Assert.StartsWith(English().Get(StoryKeys.WorkNone), m.Story);
+            Assert.NotEqual(English().Get(StoryKeys.BrakeNoJob), m.Outcome);
+            Assert.Equal(English().Get(StoryKeys.BrakeCommuteBuilding), m.Outcome);
         }
 
         [Fact]

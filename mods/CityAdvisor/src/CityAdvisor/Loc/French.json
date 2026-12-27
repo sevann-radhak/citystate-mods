@@ -4685,10 +4685,6 @@
       "text": "Ce ménage n'a pas de travail."
     },
     {
-      "key": "cityadvisor.story.work.nobody",
-      "text": "Personne dans ce ménage n'est en âge de travailler."
-    },
-    {
       "key": "cityadvisor.story.trip.car",
       "text": "Le trajet se fait en voiture : {0} min."
     },

@@ -4685,10 +4685,6 @@
       "text": "이 가구에는 일자리가 없습니다."
     },
     {
-      "key": "cityadvisor.story.work.nobody",
-      "text": "이 가구에는 일할 나이의 사람이 없습니다."
-    },
-    {
       "key": "cityadvisor.story.trip.car",
       "text": "자동차로 출근합니다: {0}분."
     },
@@ -4710,15 +4706,15 @@
     },
     {
       "key": "cityadvisor.story.school.none",
-      "text": "이 건물에는 초등학교도 고등학교도 없습니다."
+      "text": "이 건물에서 다니는 초등학교도 고등학교도 없습니다."
     },
     {
       "key": "cityadvisor.story.school.noPrimary",
-      "text": "이 건물에는 고등학교가 있지만 초등학교는 없습니다."
+      "text": "이 건물에서 다니는 고등학교는 있지만 초등학교는 없습니다."
     },
     {
       "key": "cityadvisor.story.school.noHigh",
-      "text": "이 건물에는 초등학교가 있지만 고등학교는 없습니다."
+      "text": "이 건물에서 다니는 초등학교는 있지만 고등학교는 없습니다."
     },
     {
       "key": "cityadvisor.story.school.bothFull",
@@ -4734,7 +4730,7 @@
     },
     {
       "key": "cityadvisor.story.school.bothOk",
-      "text": "이 건물에는 초등학교와 고등학교가 있고, 둘 다 정원이 차지 않았습니다."
+      "text": "이 건물에서 다니는 초등학교와 고등학교가 있고, 둘 다 정원이 차지 않았습니다."
     },
     {
       "key": "cityadvisor.story.brake.noJob",

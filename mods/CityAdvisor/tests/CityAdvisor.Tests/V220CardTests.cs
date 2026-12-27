@@ -327,61 +327,88 @@ namespace CityAdvisor.Tests
 
         // ---------- C1: the card stays after "See workplace" or "See school" ----------
 
+        // The window is counted in frames: a stall of the game is one long frame, so seconds would close the card too early.
+
         [Fact]
         public void WithoutAButtonTheGamesPanelClosingClosesTheCard()
         {
             var hold = new HomeCardHold();
-            Assert.Equal(-1, hold.Resolve(-1, 0f));
+            Assert.Equal(-1, hold.Resolve(-1, 0));
         }
 
         [Fact]
         public void AfterAButtonTheCardStaysWhenThePanelCloses()
         {
             var hold = new HomeCardHold();
-            hold.Start(4, 0f);
-            Assert.Equal(4, hold.Resolve(4, 0f));
-            Assert.Equal(4, hold.Resolve(-1, 0.1f));
+            hold.Start(4, 0);
+            Assert.Equal(4, hold.Resolve(4, 0));
+            Assert.Equal(4, hold.Resolve(-1, 1));
             Assert.True(hold.Active);
-            Assert.Equal(4, hold.Resolve(-1, 10f));
+            Assert.Equal(4, hold.Resolve(-1, 10));
         }
 
         [Fact]
-        public void APanelOpenForTwoSecondsAndThenClosedByThePlayerClosesTheCard()
+        public void APanelOpenForLongerThanTheWindowAndThenClosedByThePlayerClosesTheCard()
         {
             var hold = new HomeCardHold();
-            hold.Start(4, 0f);
-            Assert.Equal(4, hold.Resolve(4, 0.1f));
-            Assert.Equal(4, hold.Resolve(4, 2f));
-            Assert.Equal(-1, hold.Resolve(-1, 2.5f));
+            hold.Start(4, 0);
+            Assert.Equal(4, hold.Resolve(4, 1));
+            Assert.Equal(4, hold.Resolve(4, 120));
+            Assert.Equal(-1, hold.Resolve(-1, 121));
+        }
+
+        [Fact]
+        public void AStallDoesNotCloseTheCard()
+        {
+            var hold = new HomeCardHold();
+            hold.Start(4, 100);
+            Assert.Equal(4, hold.Resolve(-1, 101));
+            Assert.True(hold.Active);
+        }
+
+        [Fact]
+        public void ThePanelClosingAtTheLastFrameOfTheWindowKeepsTheCard()
+        {
+            var hold = new HomeCardHold();
+            hold.Start(4, 0);
+            Assert.Equal(4, hold.Resolve(-1, 10));
+        }
+
+        [Fact]
+        public void ThePanelClosingAfterTheWindowClosesTheCard()
+        {
+            var hold = new HomeCardHold();
+            hold.Start(4, 0);
+            Assert.Equal(-1, hold.Resolve(-1, 11));
         }
 
         [Fact]
         public void AnotherBuildingInTheGamePanelReplacesTheHeldCard()
         {
             var hold = new HomeCardHold();
-            hold.Start(4, 0f);
-            Assert.Equal(4, hold.Resolve(-1, 0.1f));
-            Assert.Equal(7, hold.Resolve(7, 0.2f));
+            hold.Start(4, 0);
+            Assert.Equal(4, hold.Resolve(-1, 1));
+            Assert.Equal(7, hold.Resolve(7, 2));
             Assert.False(hold.Active);
         }
 
         [Fact]
-        public void ASecondButtonAfterFiveSecondsKeepsTheHeldHome()
+        public void ASecondButtonAfterTheWindowKeepsTheHeldHome()
         {
             var hold = new HomeCardHold();
-            hold.Start(4, 0f);
-            Assert.Equal(4, hold.Resolve(-1, 0.1f));
-            hold.Start(4, 5f);
-            Assert.Equal(4, hold.Resolve(-1, 5.1f));
+            hold.Start(4, 0);
+            Assert.Equal(4, hold.Resolve(-1, 1));
+            hold.Start(4, 100);
+            Assert.Equal(4, hold.Resolve(-1, 101));
         }
 
         [Fact]
         public void ReleaseEndsTheHold()
         {
             var hold = new HomeCardHold();
-            hold.Start(4, 0f);
+            hold.Start(4, 0);
             hold.Release();
-            Assert.Equal(-1, hold.Resolve(-1, 0.1f));
+            Assert.Equal(-1, hold.Resolve(-1, 1));
         }
 
         // ---------- C4: the switches and the no-wealth case ----------

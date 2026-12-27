@@ -37,9 +37,17 @@ namespace CityAdvisor.Tests
         // ---------- Work ----------
 
         [Fact]
-        public void NobodyWorksWhenNoOneWorks()
+        public void NotCountedWhenNoOneWorksAndThereIsNoJob()
         {
-            Assert.Equal(StoryWork.NobodyWorks, HomeStory.WorkOf(0, true));
+            Assert.Equal(StoryWork.NotCounted, HomeStory.WorkOf(0, false));
+        }
+
+        [Fact]
+        public void WorksWhenThereIsAJobEvenWithZeroWorkersCounted()
+        {
+            Assert.Equal(StoryWork.Works, HomeStory.WorkOf(0, true));
+            Assert.Equal(StoryWork.Works, HomeStory.WorkOf(1, true));
+            Assert.Equal(StoryWork.Works, HomeStory.WorkOf(2, true));
         }
 
         [Fact]
@@ -165,6 +173,33 @@ namespace CityAdvisor.Tests
         public void JamIsNullWhenTheFreeTimeIsLongerThanTheRealOne()
         {
             Assert.Null(HomeStory.JamMinutes(StoryTrip.Car, 600f, 900f));
+        }
+
+        [Fact]
+        public void JamIsNullForAOneMinuteTrip()
+        {
+            Assert.Null(HomeStory.JamMinutes(StoryTrip.Car, 80f, 15f));
+        }
+
+        [Fact]
+        public void JamLeavesAtLeastOneMinuteOfRoad()
+        {
+            Assert.Equal(2, HomeStory.JamMinutes(StoryTrip.Car, 180f, 20f));
+            Assert.Equal(8, HomeStory.JamMinutes(StoryTrip.Car, 660f, 180f));
+        }
+
+        [Fact]
+        public void TrafficIsNeverTheWholeTrip()
+        {
+            for (float real = 60f; real <= 1200f; real += 30f)
+            {
+                foreach (float free in new[] { 10f, 30f, real / 2f, real - 10f })
+                {
+                    int? jam = HomeStory.JamMinutes(StoryTrip.Car, real, free);
+                    int? total = HomeStory.Minutes(real);
+                    Assert.True(jam == null || jam.Value < total.Value, real + " s with " + free + " s free");
+                }
+            }
         }
 
         // ---------- School ----------

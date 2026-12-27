@@ -58,9 +58,7 @@ namespace CityAdvisor.src.Core.Outcomes
             var sentences = new List<string>();
             switch (work)
             {
-                case StoryWork.NobodyWorks:
-                    sentences.Add(text.Get(StoryKeys.WorkNobody));
-                    break;
+                case StoryWork.NotCounted:
                 case StoryWork.NoJob:
                     sentences.Add(text.Get(StoryKeys.WorkNone));
                     break;
@@ -250,6 +248,7 @@ namespace CityAdvisor.src.Core.Outcomes
                 case StoryBrake.Commute:
                     // Only a household that works and has a readable trip has its own trip. The game's 10 000 s (no buses) is not read.
                     bool own = work == StoryWork.Works
+                        && story.WorkingMembers > 0
                         && story.Trip != StoryTrip.Unknown
                         && HomeStory.Minutes(story.TripSeconds) != null
                         && story.TripSeconds.Value > OwnCommuteSeconds;

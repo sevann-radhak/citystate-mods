@@ -4685,10 +4685,6 @@
       "text": "Questo nucleo non ha lavoro."
     },
     {
-      "key": "cityadvisor.story.work.nobody",
-      "text": "Nessuno in questo nucleo è in età lavorativa."
-    },
-    {
       "key": "cityadvisor.story.trip.car",
       "text": "Il tragitto è in auto: {0} min."
     },

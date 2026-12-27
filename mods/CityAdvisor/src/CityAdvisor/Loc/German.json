@@ -4685,10 +4685,6 @@
       "text": "Dieser Haushalt hat keine Arbeit."
     },
     {
-      "key": "cityadvisor.story.work.nobody",
-      "text": "In diesem Haushalt ist niemand im arbeitsfähigen Alter."
-    },
-    {
       "key": "cityadvisor.story.trip.car",
       "text": "Der Weg führt mit dem Auto: {0} Min."
     },
@@ -4722,15 +4718,15 @@
     },
     {
       "key": "cityadvisor.story.school.bothFull",
-      "text": "Die Grundschule und die weiterführende Schule im Gebäude sind voll und unterrichten daher schlechter."
+      "text": "Die Grundschule und die weiterführende Schule seines Gebäudes sind voll und unterrichten daher schlechter."
     },
     {
       "key": "cityadvisor.story.school.primaryFull",
-      "text": "Die Grundschule im Gebäude ist voll und unterrichtet daher schlechter."
+      "text": "Die Grundschule seines Gebäudes ist voll und unterrichtet daher schlechter."
     },
     {
       "key": "cityadvisor.story.school.highFull",
-      "text": "Die weiterführende Schule im Gebäude ist voll und unterrichtet daher schlechter."
+      "text": "Die weiterführende Schule seines Gebäudes ist voll und unterrichtet daher schlechter."
     },
     {
       "key": "cityadvisor.story.school.bothOk",

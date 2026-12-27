@@ -4685,10 +4685,6 @@
       "text": "Bu hanenin işi yok."
     },
     {
-      "key": "cityadvisor.story.work.nobody",
-      "text": "Bu hanede çalışma çağında kimse yok."
-    },
-    {
       "key": "cityadvisor.story.trip.car",
       "text": "Yolculuk arabayla: {0} dk."
     },
@@ -4710,15 +4706,15 @@
     },
     {
       "key": "cityadvisor.story.school.none",
-      "text": "Binasında ne ilkokul ne de lise var."
+      "text": "Binasının ne ilkokulu ne de lisesi var."
     },
     {
       "key": "cityadvisor.story.school.noPrimary",
-      "text": "Binasında lise var, ama ilkokul yok."
+      "text": "Binasının lisesi var, ama ilkokulu yok."
     },
     {
       "key": "cityadvisor.story.school.noHigh",
-      "text": "Binasında ilkokul var, ama lise yok."
+      "text": "Binasının ilkokulu var, ama lisesi yok."
     },
     {
       "key": "cityadvisor.story.school.bothFull",
@@ -4734,7 +4730,7 @@
     },
     {
       "key": "cityadvisor.story.school.bothOk",
-      "text": "Binasında ilkokul ve lise var, ikisi de dolu değil."
+      "text": "Binasının ilkokulu ve lisesi var, ikisi de dolu değil."
     },
     {
       "key": "cityadvisor.story.brake.noJob",

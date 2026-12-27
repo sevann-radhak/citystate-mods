@@ -4681,10 +4681,6 @@
       "text": "This household has no job."
     },
     {
-      "key": "cityadvisor.story.work.nobody",
-      "text": "Nobody in this household is of working age."
-    },
-    {
       "key": "cityadvisor.story.trip.car",
       "text": "The trip is by car: {0} min."
     },

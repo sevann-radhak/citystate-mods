@@ -4685,10 +4685,6 @@
       "text": "Dit huishouden heeft geen werk."
     },
     {
-      "key": "cityadvisor.story.work.nobody",
-      "text": "Niemand in dit huishouden is in de werkende leeftijd."
-    },
-    {
       "key": "cityadvisor.story.trip.car",
       "text": "De reis gaat met de auto: {0} min."
     },

@@ -75,18 +75,18 @@ namespace CityAdvisor.src.Core.Outcomes
     /// </summary>
     public sealed class HomeCardHold
     {
-        /// <summary>The game closes its panel at the next frame. Later, the player closed it.</summary>
-        private const float Window = 1f;
+        /// <summary>The game closes its panel within a few frames. Frames, not seconds: a stall is one long frame.</summary>
+        private const int Window = 10;
         private int lot = -1;
-        private float startedAt;
+        private int startFrame;
 
         /// <summary>True while the card stands without the game's panel.</summary>
         public bool Active { get; private set; }
 
-        public void Start(int lotIndex, float now)
+        public void Start(int lotIndex, int frame)
         {
             lot = lotIndex;
-            startedAt = now;
+            startFrame = frame;
             // Active stays: with the panel already closed, a second button must not lose the card
         }
 
@@ -97,11 +97,11 @@ namespace CityAdvisor.src.Core.Outcomes
         }
 
         /// <summary>The lot of the card: the one of the game's panel, or the held home when the panel closed because of the button. -1: none.</summary>
-        public int Resolve(int gameLot, float now)
+        public int Resolve(int gameLot, int frame)
         {
             if (gameLot >= 0)
             {
-                if (Active || gameLot != lot || now - startedAt > Window)
+                if (Active || gameLot != lot || frame - startFrame > Window)
                 {
                     Release();
                 }
@@ -111,7 +111,7 @@ namespace CityAdvisor.src.Core.Outcomes
             {
                 return -1;
             }
-            if (!Active && now - startedAt > Window)
+            if (!Active && frame - startFrame > Window)
             {
                 Release();
                 return -1;
