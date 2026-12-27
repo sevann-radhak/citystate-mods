@@ -232,7 +232,7 @@ namespace FireDepartment.UI
             return Texts.Get(fire.Outcome == FireOutcome.Damaged ? "fd_event_damaged" : "fd_event_lost", kind, Texts.Get(ReasonKey(fire.Reason)));
         }
 
-        private static string KindKey(BuildingKind kind)
+        internal static string KindKey(BuildingKind kind)
         {
             switch (kind)
             {

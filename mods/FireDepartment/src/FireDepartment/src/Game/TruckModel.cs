@@ -30,6 +30,7 @@ namespace FireDepartment.Game
         private Mesh body, wheel, leftLight, rightLight, lamps;
         private Material bodyMaterial, firstMaterial, secondMaterial, lampMaterial;
         private Vector3[] wheelAt;
+        private LadderParts ladder; // null: a truck without a moving ladder, drawn with its whole body
 
         private TruckModel(float wheelRadius, float wheelbase, float centre)
         {
@@ -90,7 +91,9 @@ namespace FireDepartment.Game
             root.SetActive(false);
             var transform = root.transform;
 
-            Part(transform, "body", body, bodyMaterial, Vector3.zero, true);
+            LadderRig rig = null;
+            if (ladder != null) ModLog.Try("Ladder", () => rig = LadderRig.Make(transform, ladder, bodyMaterial));
+            Part(transform, "body", rig == null ? body : ladder.Body, bodyMaterial, Vector3.zero, true);
             var wheels = new Transform[wheelAt.Length];
             for (int i = 0; i < wheelAt.Length; i++)
             {
@@ -102,7 +105,7 @@ namespace FireDepartment.Game
             right.enabled = false;
             Part(transform, "lamps", lamps, lampMaterial, Vector3.zero, false);
 
-            return new TruckObject(this, root, wheels, left, right);
+            return new TruckObject(this, root, wheels, left, right, rig);
         }
 
         private static GameObject Part(Transform parent, string name, Mesh mesh, Material material, Vector3 at, bool casts)
@@ -133,6 +136,11 @@ namespace FireDepartment.Game
                 lamps = ModelFiles.ReadMesh(folder, "lamps.txt"),
             };
             model.MakeMaterials(folder);
+            // A wrong or missing part: the truck is drawn with its whole body, as without this entry.
+            if (json.TryGetValue("ladder", out object parts))
+            {
+                ModLog.Try("Ladder of " + folder, () => model.ladder = LadderParts.Load(folder, (Dictionary<string, object>)parts));
+            }
             return model;
         }
 
@@ -179,6 +187,140 @@ namespace FireDepartment.Game
         internal static Shader FindShader(string name) =>
             Shader.Find(name) ?? Resources.FindObjectsOfTypeAll<Shader>().FirstOrDefault(s => s.name == name);
 
+        private static Vector3 Point(Dictionary<string, object> json, string name)
+        {
+            var xyz = (List<object>)json[name];
+            return new Vector3((float)(double)xyz[0], (float)(double)xyz[1], (float)(double)xyz[2]);
+        }
+
+        // The meshes and the joints of a ladder, from the entry "ladder" of vehicle.json. All meshes are in the space of the truck,
+        // with the ladder stowed.
+        internal sealed class LadderParts
+        {
+            internal Mesh Body, Turntable, Base, Tip;
+            internal Mesh[] Fly;
+            internal Vector3 TurnAxis, RaisePivot, TipHinge;
+            internal float Stowed;
+
+            internal static LadderParts Load(string folder, Dictionary<string, object> json)
+            {
+                var parts = new LadderParts
+                {
+                    TurnAxis = Point(json, "turnAxis"),
+                    RaisePivot = Point(json, "raisePivot"),
+                    TipHinge = Point(json, "tipHinge"),
+                    Stowed = Number(json, "stowedLength"),
+                    Body = ModelFiles.ReadMesh(folder, "ladder_body.txt"),
+                    Turntable = ModelFiles.ReadMesh(folder, "turntable.txt"),
+                    Base = ModelFiles.ReadMesh(folder, "ladder_base.txt"),
+                    Tip = ModelFiles.ReadMesh(folder, "ladder_tip.txt"),
+                    Fly = new Mesh[(int)Number(json, "flySections")],
+                };
+                for (int k = 0; k < parts.Fly.Length; k++) parts.Fly[k] = ModelFiles.ReadMesh(folder, "ladder_fly" + (k + 1) + ".txt");
+                return parts;
+            }
+        }
+
+        /// <summary>
+        /// The moving ladder of one truck: the turntable turns, the ladder on it rises, the fly sections slide out, and the basket
+        /// at the tip stays level.
+        /// </summary>
+        internal sealed class LadderRig
+        {
+            private readonly LadderParts parts;
+            private readonly Transform turntable, ladder, tip;
+            private readonly Transform[] fly;
+            private readonly Vector3[] flyAt; // place of each fly section when stowed
+            private readonly MeshRenderer[] flyRenderers;
+            private float turn, raise, length; // as drawn now
+
+            private LadderRig(LadderParts parts, Transform turntable, Transform ladder, Transform tip)
+            {
+                this.parts = parts;
+                this.turntable = turntable;
+                this.ladder = ladder;
+                this.tip = tip;
+                fly = new Transform[parts.Fly.Length];
+                flyAt = new Vector3[parts.Fly.Length];
+                flyRenderers = new MeshRenderer[parts.Fly.Length];
+                length = parts.Stowed;
+            }
+
+            /// <summary>Metres that the foot of the ladder is behind the axis of the turntable.</summary>
+            internal float PivotBack => parts.TurnAxis.z - parts.RaisePivot.z;
+
+            /// <summary>Height of the foot of the ladder above the ground.</summary>
+            internal float PivotHeight => parts.RaisePivot.y;
+
+            internal Vector3 TurnAxis => parts.TurnAxis;
+
+            internal float Stowed => parts.Stowed;
+
+            /// <summary>Where the water leaves a raised ladder: the hinge of the basket, as it is drawn.</summary>
+            internal Vector3 TipPosition => tip.position;
+
+            internal static LadderRig Make(Transform truck, LadderParts parts, Material material)
+            {
+                var turntable = new GameObject("turntable").transform;
+                try
+                {
+                    turntable.SetParent(truck, false);
+                    turntable.localPosition = parts.TurnAxis;
+                    Part(turntable, "turntable mesh", parts.Turntable, material, -parts.TurnAxis, true);
+
+                    var ladder = new GameObject("ladder").transform;
+                    ladder.SetParent(turntable, false);
+                    ladder.localPosition = parts.RaisePivot - parts.TurnAxis;
+                    Part(ladder, "ladder base", parts.Base, material, -parts.RaisePivot, true);
+
+                    var tip = new GameObject("tip").transform;
+                    tip.SetParent(ladder, false);
+                    tip.localPosition = parts.TipHinge - parts.RaisePivot;
+                    Part(tip, "tip mesh", parts.Tip, material, -parts.TipHinge, true);
+
+                    var rig = new LadderRig(parts, turntable, ladder, tip);
+                    for (int k = 0; k < parts.Fly.Length; k++)
+                    {
+                        GameObject section = Part(ladder, "ladder fly " + (k + 1), parts.Fly[k], material, -parts.RaisePivot, true);
+                        rig.fly[k] = section.transform;
+                        rig.flyAt[k] = -parts.RaisePivot;
+                        rig.flyRenderers[k] = section.GetComponent<MeshRenderer>();
+                        rig.flyRenderers[k].enabled = false; // stowed, they are inside the base: not drawn
+                    }
+                    return rig;
+                }
+                catch
+                {
+                    UnityEngine.Object.Destroy(turntable.gameObject);
+                    throw;
+                }
+            }
+
+            /// <summary>Draws the ladder at this pose. Only a change moves the objects.</summary>
+            internal void Set(float newTurn, float newRaise, float newLength)
+            {
+                if (newTurn == turn && newRaise == raise && newLength == length) return;
+                turn = newTurn;
+                raise = newRaise;
+                length = newLength;
+
+                turntable.localRotation = Quaternion.Euler(0f, turn, 0f);
+                ladder.localRotation = Quaternion.Euler(-raise, 0f, 0f);
+                float extension = Mathf.Max(0f, length - parts.Stowed);
+                bool drawn = extension > 0.01f;
+                for (int k = 0; k < fly.Length; k++)
+                {
+                    fly[k].localPosition = flyAt[k] + new Vector3(0f, 0f, extension * (k + 1) / fly.Length);
+                    flyRenderers[k].enabled = drawn;
+                }
+                tip.localPosition = parts.TipHinge - parts.RaisePivot + new Vector3(0f, 0f, extension);
+                tip.localRotation = Quaternion.Euler(raise, 0f, 0f);
+            }
+
+            /// <summary>Back to the pose of a truck that drives.</summary>
+            internal void Stow() => Set(0f, 0f, parts.Stowed);
+        }
+
         private static float Number(Dictionary<string, object> json, string name) => (float)(double)json[name];
 
         private static Color ToColour(double[] rgb) => new Color((float)rgb[0], (float)rgb[1], (float)rgb[2]);
@@ -190,6 +332,9 @@ namespace FireDepartment.Game
                 return new Vector3((float)(double)xyz[0], (float)(double)xyz[1], (float)(double)xyz[2]);
             }).ToArray();
     }
+
+    /// <summary>Where the water of a truck with a ladder comes from: the roof of the truck, the tip, or nowhere while the ladder moves.</summary>
+    internal enum LadderWater { Roof, Tip, None }
 
     /// <summary>One truck in the game: its objects, its place on a route and its siren.</summary>
     internal sealed class TruckObject
@@ -208,8 +353,17 @@ namespace FireDepartment.Game
         private double distance;
         private float roll;
 
-        internal TruckObject(TruckModel model, GameObject root, Transform[] wheels, MeshRenderer left, MeshRenderer right)
+        // The moving ladder: null for a truck without one.
+        private TruckModel.LadderRig rig;
+        private LadderPose pose;
+        private bool wallKnown; // the data of the wall below are set for the fire where the truck stands
+        private float wallMetres, wallHeight; // flat from the axis of the turntable to the wall; the building from the ground
+        private Vector2 wallWay; // from the axis to the wall, in the space of the truck: right and forward
+
+        internal TruckObject(TruckModel model, GameObject root, Transform[] wheels, MeshRenderer left, MeshRenderer right,
+            TruckModel.LadderRig rig)
         {
+            this.rig = rig;
             this.model = model;
             this.wheels = wheels;
             leftRenderer = left;
@@ -229,6 +383,72 @@ namespace FireDepartment.Game
 
         /// <summary>Where the water leaves the truck: on the roof, behind the cab.</summary>
         internal Vector3 Nozzle => Root.transform.TransformPoint(0f, 3.3f, model.Wheelbase * 0.4f);
+
+        /// <summary>True when the truck has a ladder that moves.</summary>
+        internal bool HasLadder => rig != null;
+
+        /// <summary>True when the ladder does not know its wall yet.</summary>
+        internal bool NeedsWall => rig != null && !wallKnown;
+
+        /// <summary>Where the water leaves the raised ladder.</summary>
+        internal Vector3 LadderTip => rig != null ? rig.TipPosition : Nozzle;
+
+        /// <summary>The place on the burning building that the ladder works at, and the height of the building from the ground.</summary>
+        internal void SetWall(Vector3 wall, float height)
+        {
+            if (rig == null) return;
+            Vector3 local = Root.transform.InverseTransformPoint(wall);
+            wallWay = new Vector2(local.x - rig.TurnAxis.x, local.z - rig.TurnAxis.z);
+            wallMetres = wallWay.magnitude;
+            wallHeight = height;
+            wallKnown = true;
+        }
+
+        /// <summary>
+        /// One frame of the ladder of a truck at its fire: it rises while the fire burns and lowers when it is out. Far away it is
+        /// drawn stowed. Returns where the water comes from.
+        /// </summary>
+        internal LadderWater WorkLadder(float seconds, bool fireOut, bool far)
+        {
+            if (rig == null || !wallKnown) return LadderWater.Roof;
+
+            pose.Step(seconds, true, fireOut);
+            // The foot of the ladder is behind the axis, so it is that much further from the wall when it points there.
+            LadderOutput at = pose.Solve(wallMetres + rig.PivotBack, wallWay.x, wallWay.y, wallHeight - rig.PivotHeight, rig.Stowed);
+            // Far away with the water already coming from the ladder: it goes on from the roof without a pause.
+            WaterGoesOn = far && at.Fits && at.Spraying;
+            if (far || !at.Fits)
+            {
+                rig.Stow();
+                return LadderWater.Roof;
+            }
+            rig.Set((float)at.Turn, (float)at.Raise, (float)at.Length);
+            return at.Spraying ? LadderWater.Tip : LadderWater.None;
+        }
+
+        /// <summary>True when the ladder sprays but is drawn stowed because it is far away.</summary>
+        internal bool WaterGoesOn { get; private set; }
+
+        /// <summary>True when the truck can drive off without the ladder jumping: no ladder, or a ladder that is down.</summary>
+        internal bool LadderDown => rig == null || !wallKnown || pose.Phase == LadderPhase.Stowed;
+
+        /// <summary>The truck drives: the ladder is stowed, and its wall is forgotten.</summary>
+        internal void StowLadder()
+        {
+            if (rig == null || !wallKnown) return;
+            wallKnown = false;
+            WaterGoesOn = false;
+            pose = default;
+            rig.Stow();
+        }
+
+        /// <summary>The ladder of this truck is not moved any more.</summary>
+        internal void DropLadder()
+        {
+            TruckModel.LadderRig dropped = rig;
+            rig = null;
+            dropped?.Stow();
+        }
 
         /// <summary>Siren of this truck; null when it has none or it is not made yet.</summary>
         internal AudioSource Siren { get; set; }

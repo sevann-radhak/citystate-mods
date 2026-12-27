@@ -218,7 +218,7 @@
     },
     {
       "key": "fd_new_title",
-      "text": "Novità di Fire Department"
+      "text": "Novità di Fire Department {0}"
     },
     {
       "key": "fd_card_hint",
@@ -329,20 +329,20 @@
       "text": "Edificio pubblico"
     },
     {
-      "key": "fd_new_150",
-      "text": "Novità: clicca su un edificio nella mappa Sicurezza antincendio per vedere perché ha quel colore, e avvia lì un'esercitazione. Scuole, ospedali e stazioni di polizia ora possono prendere fuoco. Non vengono mai distrutti."
+      "key": "fd_new_160",
+      "text": "Novità: la scala si alza e spruzza dalla punta. Il fumo passa da grigio a nero a bianco e le fiamme escono dalle finestre. Un rapporto dopo ogni incendio dice cosa migliorare."
     },
     {
-      "key": "fd_new_150_130",
-      "text": "Novità: clicca su un edificio nella mappa Sicurezza antincendio per vedere perché ha quel colore. Gli edifici pubblici possono prendere fuoco, ma non crollano mai. Anche novità: una caserma in mattoni con autopompe nei garage."
+      "key": "fd_new_160_140",
+      "text": "Novità: una scala che si alza, fumo che cambia e fiamme alle finestre. Un rapporto dopo ogni incendio. Clicca un edificio nella mappa della sicurezza antincendio per capire il suo colore."
     },
     {
-      "key": "fd_new_150_older",
-      "text": "Novità: clicca su un edificio per vedere perché ha quel colore. Gli edifici pubblici possono prendere fuoco, ma non crollano mai. Anche: una caserma in mattoni con garage, esercitazioni e acqua dalle tue autopompe."
+      "key": "fd_new_160_older",
+      "text": "Novità: caserma in mattoni con i mezzi nei garage, esercitazioni, scala che si alza e fumo che cambia. Un rapporto dopo ogni incendio. Clicca un edificio per sapere il perché."
     },
     {
-      "key": "fd_new_150_first",
-      "text": "Novità: autopompe dalla tua caserma in mattoni! Clicca su un edificio nella mappa Sicurezza antincendio per vedere perché ha quel colore. Anche gli edifici pubblici possono bruciare, ma non crollano mai."
+      "key": "fd_new_160_first",
+      "text": "Novità: autopompe dalla tua caserma in mattoni, con una scala che si alza! Fumo e fiamme cambiano mentre il fuoco cresce. Un rapporto dopo ogni incendio dice cosa migliorare."
     },
     {
       "key": "fd_guide_2",
@@ -478,11 +478,11 @@
     },
     {
       "key": "fd_lost_text_one",
-      "text": "1 caserma dei vigili del fuoco resta in questa città una stazione di polizia. Fire Department non si è avviata. Riavvia il gioco. Se succede di nuovo, apri la console (F7), premi Copy e pubblica il testo su Steam."
+      "text": "1 caserma dei vigili del fuoco resta in questa città una stazione di polizia. Fire Department non è riuscita a ripristinare tutte le caserme. Riavvia il gioco. Se succede di nuovo, apri la console (F7), premi Copy e pubblica il testo su Steam."
     },
     {
       "key": "fd_lost_text",
-      "text": "{0} caserme dei vigili del fuoco restano in questa città stazioni di polizia. Fire Department non si è avviata. Riavvia il gioco. Se succede di nuovo, apri la console (F7), premi Copy e pubblica il testo su Steam."
+      "text": "{0} caserme dei vigili del fuoco restano in questa città stazioni di polizia. Fire Department non è riuscita a ripristinare tutte le caserme. Riavvia il gioco. Se succede di nuovo, apri la console (F7), premi Copy e pubblica il testo su Steam."
     },
     {
       "key": "fd_vote_title",
@@ -519,6 +519,46 @@
     {
       "key": "fd_nocard_public_off",
       "text": "Gli edifici pubblici non possono bruciare: l'opzione è disattivata."
+    },
+    {
+      "key": "fd_opt_quality",
+      "text": "Qualità degli effetti"
+    },
+    {
+      "key": "fd_opt_quality_low",
+      "text": "Bassa"
+    },
+    {
+      "key": "fd_opt_quality_normal",
+      "text": "Normale"
+    },
+    {
+      "key": "fd_opt_quality_high",
+      "text": "Alta"
+    },
+    {
+      "key": "fd_opt_fire_sounds",
+      "text": "Suoni sul luogo dell'incendio"
+    },
+    {
+      "key": "fd_report_saved",
+      "text": "Rapporto sull'incendio: {0}, salvo"
+    },
+    {
+      "key": "fd_report_lost",
+      "text": "Rapporto sull'incendio: {0}, distrutto"
+    },
+    {
+      "key": "fd_report_damaged",
+      "text": "Rapporto sull'incendio: {0}, danneggiato"
+    },
+    {
+      "key": "fd_report_times",
+      "text": "I pompieri sono arrivati in {0} s. Tempo che avevi: {1} s."
+    },
+    {
+      "key": "fd_report_late",
+      "text": "Ai pompieri servivano {0} s per arrivare. Tempo che avevi: {1} s."
     }
   ]
 }

@@ -218,7 +218,7 @@
     },
     {
       "key": "fd_new_title",
-      "text": "Neu in Fire Department"
+      "text": "Neu in Fire Department {0}"
     },
     {
       "key": "fd_card_hint",
@@ -329,20 +329,20 @@
       "text": "Öffentliches Gebäude"
     },
     {
-      "key": "fd_new_150",
-      "text": "Neu: Klicke auf der Brandschutzkarte auf ein Gebäude, um zu sehen, warum es diese Farbe hat, und starte dort eine Übung. Schulen, Krankenhäuser und Polizeiwachen können jetzt Feuer fangen. Sie brennen nie ganz ab."
+      "key": "fd_new_160",
+      "text": "Neu: Die Drehleiter fährt aus und spritzt von der Spitze. Der Rauch wird von grau zu schwarz zu weiß, Flammen schlagen aus den Fenstern. Ein Bericht nach jedem Brand zeigt, was du verbessern kannst."
     },
     {
-      "key": "fd_new_150_130",
-      "text": "Neu: Klicke auf der Brandschutzkarte auf ein Gebäude, um zu sehen, warum es diese Farbe hat. Öffentliche Gebäude können brennen, aber nie abbrennen. Außerdem neu: eine Feuerwache aus Backstein mit Wagen in den Garagen."
+      "key": "fd_new_160_140",
+      "text": "Neu: ausfahrende Drehleiter, wechselnder Rauch und Flammen an den Fenstern. Ein Bericht nach jedem Brand. Klicke auf ein Gebäude in der Brandschutzkarte, um seine Farbe zu verstehen."
     },
     {
-      "key": "fd_new_150_older",
-      "text": "Neu: Klicke auf ein Gebäude, um zu sehen, warum es diese Farbe hat. Öffentliche Gebäude können brennen, aber nie abbrennen. Auch: eine Backsteinwache mit Garagen, Brandübungen und Wasser aus deinen Wagen."
+      "key": "fd_new_160_older",
+      "text": "Neu: Backsteinwache mit Fahrzeugen in den Garagen, Brandübungen, ausfahrende Drehleiter und wechselnder Rauch. Ein Bericht nach jedem Brand. Klicke auf ein Gebäude, um den Grund zu sehen."
     },
     {
-      "key": "fd_new_150_first",
-      "text": "Neu: Feuerwehrwagen von deiner eigenen Backsteinwache! Klicke auf der Brandschutzkarte auf ein Gebäude, um zu sehen, warum es diese Farbe hat. Öffentliche Gebäude können auch brennen, stürzen aber nie ein."
+      "key": "fd_new_160_first",
+      "text": "Neu: Löschfahrzeuge aus deiner eigenen Backsteinwache, mit ausfahrender Drehleiter! Rauch und Flammen ändern sich mit dem Brand. Ein Bericht nach jedem Brand zeigt, was du verbessern kannst."
     },
     {
       "key": "fd_guide_2",
@@ -478,11 +478,11 @@
     },
     {
       "key": "fd_lost_text_one",
-      "text": "1 Feuerwache bleibt in dieser Stadt eine Polizeiwache. Fire Department konnte nicht starten. Starte das Spiel neu. Passiert es wieder, öffne die Konsole (F7), drücke Copy und poste den Text auf Steam."
+      "text": "1 Feuerwache bleibt in dieser Stadt eine Polizeiwache. Fire Department konnte nicht alle Feuerwachen wiederherstellen. Starte das Spiel neu. Passiert es wieder, öffne die Konsole (F7), drücke Copy und poste den Text auf Steam."
     },
     {
       "key": "fd_lost_text",
-      "text": "{0} Feuerwachen bleiben in dieser Stadt Polizeiwachen. Fire Department konnte nicht starten. Starte das Spiel neu. Passiert es wieder, öffne die Konsole (F7), drücke Copy und poste den Text auf Steam."
+      "text": "{0} Feuerwachen bleiben in dieser Stadt Polizeiwachen. Fire Department konnte nicht alle Feuerwachen wiederherstellen. Starte das Spiel neu. Passiert es wieder, öffne die Konsole (F7), drücke Copy und poste den Text auf Steam."
     },
     {
       "key": "fd_vote_title",
@@ -519,6 +519,46 @@
     {
       "key": "fd_nocard_public_off",
       "text": "Öffentliche Gebäude können nicht brennen: Die Option ist aus."
+    },
+    {
+      "key": "fd_opt_quality",
+      "text": "Effektqualität"
+    },
+    {
+      "key": "fd_opt_quality_low",
+      "text": "Niedrig"
+    },
+    {
+      "key": "fd_opt_quality_normal",
+      "text": "Normal"
+    },
+    {
+      "key": "fd_opt_quality_high",
+      "text": "Hoch"
+    },
+    {
+      "key": "fd_opt_fire_sounds",
+      "text": "Geräusche am Brandort"
+    },
+    {
+      "key": "fd_report_saved",
+      "text": "Brandbericht: {0} gerettet"
+    },
+    {
+      "key": "fd_report_lost",
+      "text": "Brandbericht: {0} verloren"
+    },
+    {
+      "key": "fd_report_damaged",
+      "text": "Brandbericht: {0} beschädigt"
+    },
+    {
+      "key": "fd_report_times",
+      "text": "Die Feuerwehr war nach {0} s da. Dir blieben {1} s."
+    },
+    {
+      "key": "fd_report_late",
+      "text": "Die Feuerwehr brauchte {0} s bis zur Ankunft. Dir blieben {1} s."
     }
   ]
 }

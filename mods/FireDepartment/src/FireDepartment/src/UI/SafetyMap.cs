@@ -75,7 +75,8 @@ namespace FireDepartment.UI
             }
             GiveWay();
             FireRunner runner = FireRunner.Current;
-            ModLog.Try("Card of the fire safety map", () => FollowGamePanel(runner));
+            // A hidden panel leaves the panel of the game alone: the player opened it from a window of the game.
+            if (panel.Visible) ModLog.Try("Card of the fire safety map", () => FollowGamePanel(runner));
             bool surveyDone = runner.Survey.Rounds != roundsSeen;
             if (surveyDone)
             {
@@ -100,6 +101,7 @@ namespace FireDepartment.UI
         }
 
         // The card shows the building of the game's panel: a click opens that panel, also when it was open before the map.
+        // The mod takes the building and closes the panel, so it does not cover the city while the map is open.
         private void FollowGamePanel(FireRunner runner)
         {
             LotUnit shown = Census._ != null && Census._.isActiveAndEnabled ? Census._.GetCurrentCensusLot() : null;
@@ -108,8 +110,11 @@ namespace FireDepartment.UI
             string why = City.WhyNoCard(shown);
             ModLog.Info($"Card: the game shows lot {shown.data.lotIndex}, {shown.rci} {shown.data.state}, " + (why == null ? "card shown" : "no card: " + why));
             panel.ShowLot(why == null ? shown : null, why);
+            ModLog.Try("Close the building panel", CloseGamePanel);
             Refresh(runner);
         }
+
+        private static void CloseGamePanel() => Census._.ClosePanel();
 
         private void StartSurvey(FireRunner runner, bool fast)
         {

@@ -17,12 +17,57 @@ Each mod has two tutorials: the Welcome guide and the "What's new" window. A new
 
 ## 2. "What's new" window (the update tutorial)
 
-- The title always has the name of the mod: "What's new in <mod name>", for example "What's new in Fire Department". Never only "What's new". This applies to all mods and all translations.
+- The title always has the name of the mod and the version that is published: "What's new in <mod name> <version>", for example "What's new in Fire Department 1.6.0". Never only "What's new". This applies to all mods and all translations. The number comes from the version constant of the mod, through a {0} placeholder in the text, never typed in the translations. Check that the longest translation fits.
 - A player sees the changes between the version they last saw and the new version. Players can be several versions behind: the window must cover the whole gap.
 - Maximum 15 seconds to read, for ANY gap: also for the oldest player. This limit never changes.
 - When the gap is long, the newest and most useful changes win. Merge or drop older, smaller changes so the window still fits 15 s. Never show a feature that was later removed or changed.
 - A new player sees the Welcome guide, not the "What's new" window.
 - Every release: add the texts of the new version, raise the version constants of the mod (= mod.json version), and check the 15 s limit for each possible last seen version.
+
+## Cover (preview.png) of each new version
+
+- Every new version of every mod gets a new cover, `preview.png` in the folder of the mod, before the release.
+- The cover shows the version number (for example "v1.6 UPDATE") and what is new.
+- Start from the cleanest approved cover of the mod and change texts and panels by code. Same style as the other mods: the version number in the badge and what is new in the news box. The owner approves the cover before it goes into the mod.
+
+## Compatibility line and mentions of other mods
+
+- One short, plain line in the "Good to know" part of every Steam description. Example: "[b]Tested with:[/b] Fire Department 1.6.0 and City Challenges 1.2.0 (both optional)."
+- For now name only City Advisor, Fire Department and City Challenges, each from the others. Say that they are optional: every mod works by itself.
+- No game build number.
+- Name only the mods and versions that the game test of this release really used.
+- In public texts (Steam description, change note, README, replies), do not name third-party mods unless it is strictly necessary or it helps this mod.
+
+## Change note: one template for all mods
+
+Short, in this order. A part with no content is left out.
+
+1. Title: "<Mod> X.Y.Z: a few words".
+2. NEW.
+3. CHANGED AND FIXED.
+4. One line: saved cities and languages.
+5. Thanks to players, by name, only with a source.
+6. TESTED WITH (all optional), in the title only, not on each mod: the versions of this release, then older tests with mods of other authors, with name, version and date. Only tests with a record; if a version is not recorded, say so, do not guess.
+7. FOR MOD AUTHORS: a few lines in a kind tone. The details (shared data, patches, saves, what happens without the mod, tests) go in a "For mod authors" section of the README of the mod on GitHub. Check each fact in the code. No decompiled game code.
+8. Closing line, for example: "Do you make mods and need something from mine? Tell me in the comments. Thanks for playing!"
+
+- Do not criticise a mod of another author in public. Prepare a kind private draft for its author instead.
+- The line in the Steam description keeps its own rule (see "Compatibility line and mentions of other mods"). The change note and the README are the exception for naming mods of other authors.
+
+## Steam description: one short template for all mods
+
+Keep it short: only what matters most to a player, about half of a long page (Fire Department: about 3,100 characters). The game adds the "Contains code" warning by itself: do not type it. Order:
+
+1. Hook in bold and one short paragraph.
+2. "New in X.Y.Z": up to 5 points.
+3. "What you get": up to 6 points.
+4. "Start here": up to 3 steps, the first one "Restart the game after you subscribe".
+5. "Good to know": safety and removal, limits, the "Tested with" line, languages (end that line with "Corrections are welcome!").
+6. "Coming next": what is in development, then what is planned, each as one short point. No dates or version numbers. When nothing is planned, only ask for ideas: never invent a feature. End with: "What should come first? Tell me in the comments. Your ideas shape the next version."
+7. "Found a bug?": F7, Copy, paste in the comments.
+8. Closing sentence in bold: "If <mod> helps your city, a thumbs up and a favorite help other mayors find it. Thanks for playing!" ("If you enjoy <mod>, ..." also fits).
+
+The owner approves the text before it goes into `mod.json`.
 
 ## Where the code is
 
@@ -52,4 +97,5 @@ Add a row for each new mod. Work only in the mod of the release: do not change t
 4. Write the texts in English and Spanish (the two originals), then the other 12 languages (UTF-8, no BOM, the line endings the file already has). In texts for players say: English and Spanish are the originals, the others are machine translated. Tell the owner which machine translations to review.
 5. Run `dotnet test -c Release` for the mod (unit + contract). The time-limit test must pass.
 6. Deploy locally with the game closed and test with the settings.json of the mod: guide not seen (Welcome guide), and an old last seen version ("What's new").
-7. Report to the owner: mod, guide time, "What's new" time for the oldest gap, the cards, the files, and what was not tested in the game. Give git commands with branch and tag `<Mod>-v<version>`; the owner commits and pushes. When a change comes from a proposal or comment of players, the change note thanks them briefly by name; check the name and the request in a source first. Public texts (Steam description, change notes, README, replies to players) speak as the only author: "I", "me", "my", never "we" or "us". The Steam description always has a short "Coming next" block with the next planned items: no dates or version numbers, drop what is now published, and ask players to tell me what they want.
+7. Make the new cover (`preview.png`) of this version, see "Cover (preview.png) of each new version". The owner approves the picture before the upload.
+8. Report to the owner: mod, guide time, "What's new" time for the oldest gap, the cards, the files, and what was not tested in the game. Give git commands with branch and tag `<Mod>-v<version>`; the owner commits and pushes. When a change comes from a proposal or comment of players, the change note thanks them briefly by name; check the name and the request in a source first. Public texts (Steam description, change notes, README, replies to players) speak as the only author: "I", "me", "my", never "we" or "us". The Steam description always has a short "Coming next" block with the next planned items: no dates or version numbers, drop what is now published, and ask players to tell me what they want.

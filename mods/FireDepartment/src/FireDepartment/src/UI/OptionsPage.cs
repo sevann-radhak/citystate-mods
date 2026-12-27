@@ -47,6 +47,11 @@ namespace FireDepartment.UI
                 settings.siren = on;
                 Settings.Save();
             });
+            ui.AddToggle(Texts.Get("fd_opt_fire_sounds"), settings.fireSounds, on =>
+            {
+                settings.fireSounds = on;
+                Settings.Save();
+            });
             ui.AddToggle(Texts.Get("fd_opt_station"), settings.brickStation, on =>
             {
                 settings.brickStation = on;
@@ -74,6 +79,14 @@ namespace FireDepartment.UI
                 choice =>
                 {
                     settings.messages = (MessageMode)choice;
+                    Settings.Save();
+                });
+            ui.AddDropdown(Texts.Get("fd_opt_quality"),
+                new[] { Texts.Get("fd_opt_quality_low"), Texts.Get("fd_opt_quality_normal"), Texts.Get("fd_opt_quality_high") },
+                (int)settings.effectsQuality,
+                choice =>
+                {
+                    settings.effectsQuality = (EffectsQuality)choice;
                     Settings.Save();
                 });
             ui.AddButton(Texts.Get("fd_opt_guide"), () => ModLog.Try("Guide", () => GuideWindow.Open(mod, GuideWindow.Kind.Guide)));

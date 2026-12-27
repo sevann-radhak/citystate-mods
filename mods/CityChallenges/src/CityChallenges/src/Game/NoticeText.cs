@@ -28,6 +28,10 @@ namespace CityChallenges.Game
                         notice.Number2, LevelTitle(notice.Number2));
                 case NoticeKind.Yearly:
                     return ModTexts.Get(TextKeys.NoticeYearly, notice.Count);
+                case NoticeKind.ChoosePath:
+                    return ModTexts.Get(TextKeys.NoticeChoosePath);
+                case NoticeKind.Festival:
+                    return ModTexts.Get(TextKeys.NoticeFestival, notice.Count);
                 default:
                     return string.Empty;
             }

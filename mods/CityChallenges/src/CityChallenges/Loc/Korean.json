@@ -402,7 +402,7 @@
     },
     {
       "key": "cc_guide.2",
-      "text": "메달을 얻으면 시장 레벨이 올라갑니다. 레벨은 8개이며 각각 칭호가 있습니다. 레벨 2부터는 도시에서 매년 불꽃놀이가 열립니다."
+      "text": "메달은 시장 레벨을 1부터 8까지 올립니다. 레벨 3에서는 매달 작은 혜택을 주는 진로를 고르세요."
     },
     {
       "key": "cc_guide.3",
@@ -506,11 +506,135 @@
     },
     {
       "key": "cc_whatsnew.title",
-      "text": "City Challenges 새로운 소식"
+      "text": "City Challenges {0} 새로운 소식"
     },
     {
       "key": "cc_whatsnew.1",
-      "text": "이제 메달을 얻으면 1부터 8까지의 시장 레벨을 받으며, 각 레벨에는 칭호가 있습니다. 메달 창에 현재 레벨과 다음 레벨이 표시됩니다. 레벨 2부터는 도시에서 매년 불꽃놀이가 열립니다."
+      "text": "새 기능: 도시 진로. 시장 레벨 3에서 하나를 고르면 매달 작은 혜택이 있습니다. 고르기 전까지는 아무것도 바뀌지 않습니다. 메달은 시장 레벨도 줍니다."
+    },
+    {
+      "key": "cc_path.locked",
+      "text": "시장 레벨 3에서 진로가 열립니다."
+    },
+    {
+      "key": "cc_path.none",
+      "text": "도시의 진로를 고르세요."
+    },
+    {
+      "key": "cc_path.current",
+      "text": "진로: {0}. 지난달: +{1}"
+    },
+    {
+      "key": "cc_path.open",
+      "text": "진로"
+    },
+    {
+      "key": "cc_path.title",
+      "text": "도시 진로"
+    },
+    {
+      "key": "cc_path.industry.name",
+      "text": "산업"
+    },
+    {
+      "key": "cc_path.commerce.name",
+      "text": "상업"
+    },
+    {
+      "key": "cc_path.middle.name",
+      "text": "중산층"
+    },
+    {
+      "key": "cc_path.education.name",
+      "text": "교육"
+    },
+    {
+      "key": "cc_path.traffic.name",
+      "text": "교통"
+    },
+    {
+      "key": "cc_path.industry.effect",
+      "text": "매달 산업세 {0}% 추가"
+    },
+    {
+      "key": "cc_path.commerce.effect",
+      "text": "매달 상점과 사무실 세금 {0}% 추가"
+    },
+    {
+      "key": "cc_path.middle.effect",
+      "text": "매달 중산층 세금 {0}% 추가"
+    },
+    {
+      "key": "cc_path.education.effect",
+      "text": "매달 학교 비용의 {0}% 환급"
+    },
+    {
+      "key": "cc_path.traffic.effect",
+      "text": "매달 교통 비용의 {0}% 환급 (도로 유지비 제외)"
+    },
+    {
+      "key": "cc_path.fits",
+      "text": "우리 도시에 맞음"
+    },
+    {
+      "key": "cc_path.active",
+      "text": "활성"
+    },
+    {
+      "key": "cc_path.choose",
+      "text": "선택"
+    },
+    {
+      "key": "cc_path.confirm",
+      "text": "확인"
+    },
+    {
+      "key": "cc_path.interest",
+      "text": "또한: 부채 이자의 {0}%가 돌아옵니다."
+    },
+    {
+      "key": "cc_path.festival",
+      "text": "또한: 1년에 한 번, 축제가 새 주민을 데려옵니다."
+    },
+    {
+      "key": "cc_path.changeRule",
+      "text": "진로는 5년에 한 번 바꿀 수 있습니다."
+    },
+    {
+      "key": "cc_path.changeIn",
+      "text": "{0}개월 후에 바꿀 수 있습니다."
+    },
+    {
+      "key": "cc_path.limit",
+      "text": "모든 금전 혜택 합계: 세수의 최대 3%."
+    },
+    {
+      "key": "cc_path.off",
+      "text": "도시 혜택은 옵션에서 꺼져 있습니다."
+    },
+    {
+      "key": "cc_path.unreadable",
+      "text": "진로 파일을 읽을 수 없습니다. 이 도시에는 혜택이 없습니다."
+    },
+    {
+      "key": "cc_path.lastInterest",
+      "text": "지난달 이자 환급: +{0}"
+    },
+    {
+      "key": "cc_notice.choosePath",
+      "text": "시장 레벨 3: 이제 진로를 고를 수 있습니다. 메달 창을 여세요."
+    },
+    {
+      "key": "cc_notice.pathChosen",
+      "text": "도시가 {0} 진로를 따릅니다."
+    },
+    {
+      "key": "cc_notice.festival",
+      "text": "{0}년: 도시 축제가 새 주민을 데려옵니다"
+    },
+    {
+      "key": "cc_option.benefits",
+      "text": "도시 혜택 (진로에 따라)"
     }
   ]
 }

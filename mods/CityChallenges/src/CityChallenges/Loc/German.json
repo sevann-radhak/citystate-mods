@@ -402,7 +402,7 @@
     },
     {
       "key": "cc_guide.2",
-      "text": "Medaillen erhöhen deine Bürgermeisterstufe. Es gibt acht Stufen, jede mit einem Titel. Ab Stufe 2 hat deine Stadt jedes Jahr ein Feuerwerk."
+      "text": "Medaillen erhöhen deine Bürgermeisterstufe, von 1 bis 8. Auf Stufe 3 wählst du einen Pfad für einen kleinen Vorteil jeden Monat."
     },
     {
       "key": "cc_guide.3",
@@ -506,11 +506,135 @@
     },
     {
       "key": "cc_whatsnew.title",
-      "text": "Neu in City Challenges"
+      "text": "Neu in City Challenges {0}"
     },
     {
       "key": "cc_whatsnew.1",
-      "text": "Deine Medaillen geben dir jetzt eine Bürgermeisterstufe von 1 bis 8, jede mit einem Titel. Das Medaillenfenster zeigt deine Stufe und die nächste. Ab Stufe 2 hat deine Stadt jedes Jahr ein Feuerwerk."
+      "text": "Neu: Stadtpfade. Ab Bürgermeisterstufe 3 wählst du einen für einen kleinen Vorteil jeden Monat. Nichts ändert sich, bis du wählst. Medaillen geben auch Bürgermeisterstufen."
+    },
+    {
+      "key": "cc_path.locked",
+      "text": "Pfade öffnen sich ab Bürgermeisterstufe 3."
+    },
+    {
+      "key": "cc_path.none",
+      "text": "Wähle einen Pfad für deine Stadt."
+    },
+    {
+      "key": "cc_path.current",
+      "text": "Pfad: {0}. Letzter Monat: +{1}"
+    },
+    {
+      "key": "cc_path.open",
+      "text": "Pfade"
+    },
+    {
+      "key": "cc_path.title",
+      "text": "Stadtpfade"
+    },
+    {
+      "key": "cc_path.industry.name",
+      "text": "Industrie"
+    },
+    {
+      "key": "cc_path.commerce.name",
+      "text": "Handel"
+    },
+    {
+      "key": "cc_path.middle.name",
+      "text": "Mittelschicht"
+    },
+    {
+      "key": "cc_path.education.name",
+      "text": "Bildung"
+    },
+    {
+      "key": "cc_path.traffic.name",
+      "text": "Verkehr"
+    },
+    {
+      "key": "cc_path.industry.effect",
+      "text": "{0} % zusätzliche Industriesteuer jeden Monat"
+    },
+    {
+      "key": "cc_path.commerce.effect",
+      "text": "{0} % zusätzliche Steuer auf Läden und Büros jeden Monat"
+    },
+    {
+      "key": "cc_path.middle.effect",
+      "text": "{0} % zusätzliche Steuer der Mittelschicht jeden Monat"
+    },
+    {
+      "key": "cc_path.education.effect",
+      "text": "{0} % der Schulkosten jeden Monat zurück"
+    },
+    {
+      "key": "cc_path.traffic.effect",
+      "text": "{0} % der Verkehrskosten monatlich zurück, ohne Straßen"
+    },
+    {
+      "key": "cc_path.fits",
+      "text": "Passt zu deiner Stadt"
+    },
+    {
+      "key": "cc_path.active",
+      "text": "Aktiv"
+    },
+    {
+      "key": "cc_path.choose",
+      "text": "Wählen"
+    },
+    {
+      "key": "cc_path.confirm",
+      "text": "Bestätigen"
+    },
+    {
+      "key": "cc_path.interest",
+      "text": "Außerdem: {0} % deiner Schuldenzinsen kommen zurück."
+    },
+    {
+      "key": "cc_path.festival",
+      "text": "Außerdem: einmal im Jahr bringt ein Fest neue Einwohner."
+    },
+    {
+      "key": "cc_path.changeRule",
+      "text": "Du kannst deinen Pfad alle 5 Jahre einmal ändern."
+    },
+    {
+      "key": "cc_path.changeIn",
+      "text": "Du kannst in {0} Monaten wechseln."
+    },
+    {
+      "key": "cc_path.limit",
+      "text": "Alle Geldvorteile zusammen: höchstens 3 % deiner Steuereinnahmen."
+    },
+    {
+      "key": "cc_path.off",
+      "text": "Stadtvorteile sind in den Optionen ausgeschaltet."
+    },
+    {
+      "key": "cc_path.unreadable",
+      "text": "Die Pfaddatei konnte nicht gelesen werden. Keine Vorteile in dieser Stadt."
+    },
+    {
+      "key": "cc_path.lastInterest",
+      "text": "Zinsen zurück im letzten Monat: +{0}"
+    },
+    {
+      "key": "cc_notice.choosePath",
+      "text": "Bürgermeisterstufe 3: Du kannst einen Pfad wählen. Öffne das Medaillenfenster."
+    },
+    {
+      "key": "cc_notice.pathChosen",
+      "text": "Deine Stadt folgt dem Pfad: {0}."
+    },
+    {
+      "key": "cc_notice.festival",
+      "text": "Jahr {0}: Das Stadtfest bringt neue Einwohner"
+    },
+    {
+      "key": "cc_option.benefits",
+      "text": "Stadtvorteile (laut deinem Pfad)"
     }
   ]
 }

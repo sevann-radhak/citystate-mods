@@ -14,7 +14,9 @@ namespace CityChallenges.Logic
         Prize,
         LevelUp,
         HistoryLevel,
-        Yearly
+        Yearly,
+        ChoosePath,
+        Festival
     }
 
     /// <summary>One text to show. The game fills the text from its keys with these values.</summary>

@@ -310,5 +310,65 @@ namespace CityChallenges.ContractTests
                 c.Field("DataManager", "activeSaveFolder", Str, isStatic: false, isPublic: false);
             });
         }
+
+        [Fact]
+        public void Paths_BudgetEconomyAndEstateMembers()
+        {
+            WithGame("City paths: the debt interest, the tax income of this month, the migration, the demand caps and the payment", c =>
+            {
+                c.Field("Budget", "debtInterest", Double, isStatic: false, isPublic: true);
+                c.Field("Budget", "totalTaxRevenue", Double, isStatic: false, isPublic: true);
+                c.Method("Budget", "Charge", isStatic: false, isPublic: true, returnType: Void, Double);
+                c.Field("World", "economy", "Economy", isStatic: false, isPublic: true);
+                c.Field("Economy", "lastLCMigration", Single, isStatic: false, isPublic: true);
+                c.Field("Economy", "lastMCMigration", Single, isStatic: false, isPublic: true);
+            });
+        }
+
+        // The estate class implements a MemoryPack interface: this check needs MemoryPack.dll next to Assembly-CSharp.dll.
+        [Fact]
+        public void Paths_EstateMembers()
+        {
+            WithGame("City paths: the tax income, expenses, population and demand of each estate, and adding demand", c =>
+            {
+                c.Field("World", "estateManager", "EstateManager", isStatic: false, isPublic: true);
+                c.Method("EstateManager", "Get", isStatic: false, isPublic: true, returnType: "Estate", "EstateType");
+                c.Field("EstateManager", "estates", "Estate[]", isStatic: false, isPublic: true);
+                c.Method("EstateManager", "AddDemand", isStatic: false, isPublic: true, returnType: Void, "EstateType", Single);
+                c.Field("Estate", "population", Int, isStatic: false, isPublic: true);
+                c.Field("Estate", "demand", Single, isStatic: false, isPublic: true);
+                c.Field("Estate", "maxDemand", Single, isStatic: false, isPublic: true);
+                c.Field("Estate", "taxIncome", Single, isStatic: false, isPublic: true);
+                c.Field("Estate", "expenses", Single, isStatic: false, isPublic: true);
+            });
+        }
+
+        [Fact]
+        public void Paths_EstateTypeValues()
+        {
+            WithGame("City paths: the estate types of the paths (industry, commerce, middle class, education, traffic)", c =>
+            {
+                c.EnumValue("EstateType", "MC", 1);
+                c.EnumValue("EstateType", "BO", 3);
+                c.EnumValue("EstateType", "AO", 4);
+                c.EnumValue("EstateType", "BR", 5);
+                c.EnumValue("EstateType", "AR", 6);
+                c.EnumValue("EstateType", "BI", 7);
+                c.EnumValue("EstateType", "AI", 8);
+                c.EnumValue("EstateType", "EDU", 9);
+                c.EnumValue("EstateType", "TRA", 19);
+            });
+        }
+
+        [Fact]
+        public void Paths_TrafficLinesMembers()
+        {
+            WithGame("City paths: the cost of the transit lines before ticket sales (traffic path)", c =>
+            {
+                c.Field("TrafficManager", "_", "TrafficManager", isStatic: true, isPublic: true);
+                c.Field("TrafficManager", "transitBusLineData", "System.Collections.Generic.List<TransitLineData>", isStatic: false, isPublic: true);
+                c.Field("TransitLineData", "totalCost", Single, isStatic: false, isPublic: true);
+            });
+        }
     }
 }

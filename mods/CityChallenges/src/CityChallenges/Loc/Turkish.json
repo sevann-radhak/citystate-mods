@@ -402,7 +402,7 @@
     },
     {
       "key": "cc_guide.2",
-      "text": "Madalyalar başkanlık seviyenizi yükseltir. Her birinin bir unvanı olan sekiz seviye var. 2. seviyeden itibaren şehrinizde her yıl havai fişek gösterisi olur."
+      "text": "Madalyalar belediye başkanı seviyenizi 1'den 8'e kadar yükseltir. Seviye 3'te, her ay küçük bir avantaj için bir yol seçin."
     },
     {
       "key": "cc_guide.3",
@@ -506,11 +506,135 @@
     },
     {
       "key": "cc_whatsnew.title",
-      "text": "City Challenges yenilikleri"
+      "text": "City Challenges {0} yenilikleri"
     },
     {
       "key": "cc_whatsnew.1",
-      "text": "Madalyalarınız artık size 1'den 8'e kadar bir başkanlık seviyesi veriyor; her birinin bir unvanı var. Madalya penceresi seviyenizi ve bir sonrakini gösterir. 2. seviyeden itibaren şehrinizde her yıl havai fişek gösterisi olur."
+      "text": "Yeni: şehir yolları. Belediye başkanı seviye 3'te birini seçerseniz her ay küçük bir avantaj alırsınız. Siz seçene kadar hiçbir şey değişmez. Madalyalar belediye başkanı seviyesi de verir."
+    },
+    {
+      "key": "cc_path.locked",
+      "text": "Yollar belediye başkanı seviye 3'te açılır."
+    },
+    {
+      "key": "cc_path.none",
+      "text": "Şehriniz için bir yol seçin."
+    },
+    {
+      "key": "cc_path.current",
+      "text": "Yol: {0}. Geçen ay: +{1}"
+    },
+    {
+      "key": "cc_path.open",
+      "text": "Yollar"
+    },
+    {
+      "key": "cc_path.title",
+      "text": "Şehir yolları"
+    },
+    {
+      "key": "cc_path.industry.name",
+      "text": "Sanayi"
+    },
+    {
+      "key": "cc_path.commerce.name",
+      "text": "Ticaret"
+    },
+    {
+      "key": "cc_path.middle.name",
+      "text": "Orta sınıf"
+    },
+    {
+      "key": "cc_path.education.name",
+      "text": "Eğitim"
+    },
+    {
+      "key": "cc_path.traffic.name",
+      "text": "Ulaşım"
+    },
+    {
+      "key": "cc_path.industry.effect",
+      "text": "Her ay {0} % ek sanayi vergisi"
+    },
+    {
+      "key": "cc_path.commerce.effect",
+      "text": "Her ay {0} % ek dükkân ve ofis vergisi"
+    },
+    {
+      "key": "cc_path.middle.effect",
+      "text": "Her ay {0} % ek orta sınıf vergisi"
+    },
+    {
+      "key": "cc_path.education.effect",
+      "text": "Her ay okul giderlerinin {0} %'i geri"
+    },
+    {
+      "key": "cc_path.traffic.effect",
+      "text": "Her ay ulaşım giderlerinin {0} %'i geri, yollar hariç"
+    },
+    {
+      "key": "cc_path.fits",
+      "text": "Şehrinize uygun"
+    },
+    {
+      "key": "cc_path.active",
+      "text": "Etkin"
+    },
+    {
+      "key": "cc_path.choose",
+      "text": "Seç"
+    },
+    {
+      "key": "cc_path.confirm",
+      "text": "Onayla"
+    },
+    {
+      "key": "cc_path.interest",
+      "text": "Ayrıca: borç faizinizin {0} %'i geri döner."
+    },
+    {
+      "key": "cc_path.festival",
+      "text": "Ayrıca: yılda bir kez bir şenlik yeni nüfus getirir."
+    },
+    {
+      "key": "cc_path.changeRule",
+      "text": "Yolunuzu 5 yılda bir değiştirebilirsiniz."
+    },
+    {
+      "key": "cc_path.changeIn",
+      "text": "{0} ay sonra değiştirebilirsiniz."
+    },
+    {
+      "key": "cc_path.limit",
+      "text": "Tüm para avantajları: vergi gelirinizin en fazla %3'ü."
+    },
+    {
+      "key": "cc_path.off",
+      "text": "Şehir avantajları seçeneklerde kapalı."
+    },
+    {
+      "key": "cc_path.unreadable",
+      "text": "Yol dosyası okunamadı. Bu şehirde avantaj yok."
+    },
+    {
+      "key": "cc_path.lastInterest",
+      "text": "Geçen ay geri dönen faiz: +{0}"
+    },
+    {
+      "key": "cc_notice.choosePath",
+      "text": "Belediye başkanı seviye 3: bir yol seçebilirsiniz. Madalya penceresini açın."
+    },
+    {
+      "key": "cc_notice.pathChosen",
+      "text": "Şehriniz {0} yolunu izliyor."
+    },
+    {
+      "key": "cc_notice.festival",
+      "text": "{0}. yıl: şehir şenliği yeni nüfus getiriyor"
+    },
+    {
+      "key": "cc_option.benefits",
+      "text": "Şehir avantajları (yolunuza göre)"
     }
   ]
 }

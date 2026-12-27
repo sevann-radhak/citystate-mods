@@ -21,7 +21,7 @@ namespace FireDepartment.UI
 
         private static readonly string[] GuideTexts = { "fd_guide_1", "fd_guide_2", "fd_guide_3", "fd_guide_4" };
         private static readonly string[] GuidePictures = { "guide1.jpg", "guide2.jpg", "guide4.jpg", "guide3.jpg" };
-        private static readonly string[] NewPictures = { "new140.jpg" }; // optional: the window works without it
+        private static readonly string[] NewPictures = { "new160.jpg" }; // optional: the window works without it
 
         private const float PictureWidth = 1120f;
         private const float PictureHeight = 630f;
@@ -65,7 +65,7 @@ namespace FireDepartment.UI
             float buttonTop = textTop + TextHeight + ButtonGap;
 
             SGModUIResources kit = SGModUIResources._;
-            string title = kind == Kind.Guide ? mod.Name : Texts.Get("fd_new_title");
+            string title = kind == Kind.Guide ? mod.Name : Texts.Get("fd_new_title", GuideRules.CurrentVersion);
             window = kit.CreateWindow(title, PictureWidth + FrameWidth, buttonTop + ButtonHeight + FrameHeight, out RectTransform content,
                 () => ModLog.Try("Guide", OnClosed));
             Texts.FitTitle(window);

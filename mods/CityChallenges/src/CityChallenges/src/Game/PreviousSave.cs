@@ -19,31 +19,39 @@ namespace CityChallenges.Game
         private static string loadedModFolder;
 
         /// <summary>True when the medal file of the loaded city could not be opened.</summary>
-        private static bool loadFailed;
+        private static bool medalLoadFailed;
+
+        /// <summary>True when the paths file of the loaded city could not be opened.</summary>
+        private static bool rewardsLoadFailed;
 
         /// <summary>Remembers the mod folder of the city that was loaded. Called from OnLoadData.</summary>
-        /// <param name="couldNotOpen">True when the medal file in that folder could not be opened.</param>
-        internal static void Remember(string modFolder, bool couldNotOpen)
+        /// <param name="medalCouldNotOpen">True when the medal file in that folder could not be opened.</param>
+        /// <param name="rewardsCouldNotOpen">True when the paths file in that folder could not be opened.</param>
+        internal static void Remember(string modFolder, bool medalCouldNotOpen, bool rewardsCouldNotOpen)
         {
             loadedModFolder = modFolder;
-            loadFailed = couldNotOpen;
+            medalLoadFailed = medalCouldNotOpen;
+            rewardsLoadFailed = rewardsCouldNotOpen;
         }
 
         /// <summary>
-        /// The medal file of the loaded city when it could not be opened at load, else null.
+        /// The file of the loaded city (medal or paths) when it could not be opened at load, else null.
         /// Every save of the session may copy it, also after a save that got no file.
         /// </summary>
-        internal static string LoadedFileAfterFailedLoad()
+        /// <param name="fileName">CitySave.FileName or RewardsSave.FileName.</param>
+        internal static string LoadedFileAfterFailedLoad(string fileName)
         {
-            if (!loadFailed || string.IsNullOrEmpty(loadedModFolder)) return null;
-            return Path.Combine(loadedModFolder, CitySave.FileName);
+            bool failed = fileName == RewardsSave.FileName ? rewardsLoadFailed : medalLoadFailed;
+            if (!failed || string.IsNullOrEmpty(loadedModFolder)) return null;
+            return Path.Combine(loadedModFolder, fileName);
         }
 
         /// <summary>Forgets the remembered folder. Called when the scene unloads.</summary>
         internal static void Forget()
         {
             loadedModFolder = null;
-            loadFailed = false;
+            medalLoadFailed = false;
+            rewardsLoadFailed = false;
         }
 
         /// <summary>
@@ -51,8 +59,9 @@ namespace CityChallenges.Game
         /// The game's save folder is read at save time. If that read fails, the folder of the last load is used.
         /// </summary>
         /// <param name="modId">The mod id, the name of the mod's folder in the save.</param>
+        /// <param name="fileName">CitySave.FileName or RewardsSave.FileName.</param>
         /// <param name="problem">Why the game's save folder could not be read. Null when it was read.</param>
-        internal static string FindFile(string modId, out string problem)
+        internal static string FindFile(string modId, string fileName, out string problem)
         {
             problem = null;
             try
@@ -64,20 +73,20 @@ namespace CityChallenges.Game
                 {
                     // The game read the same folder it copies from. Nothing there means no previous file: no fallback.
                     if (string.IsNullOrEmpty(activeFolder)) return null;
-                    file = Path.Combine(activeFolder, "core", "mods", modId, CitySave.FileName);
+                    file = Path.Combine(activeFolder, "core", "mods", modId, fileName);
                 }
                 else
                 {
                     problem = "the game's save folder could not be read (" + readError + ")";
                     if (string.IsNullOrEmpty(loadedModFolder)) return null;
                     // OnLoadData gives the mod folder itself: the medal file is directly inside it.
-                    file = Path.Combine(loadedModFolder, CitySave.FileName);
+                    file = Path.Combine(loadedModFolder, fileName);
                 }
                 return File.Exists(file) ? file : null;
             }
             catch (Exception error)
             {
-                problem = "the previous medal file could not be looked up (" + error.GetType().Name + ")";
+                problem = "the previous file could not be looked up (" + error.GetType().Name + ")";
                 return null;
             }
         }

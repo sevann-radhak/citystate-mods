@@ -6,7 +6,7 @@
     <LangVersion>9.0</LangVersion>
     <AssemblyName>FireDepartment</AssemblyName>
     <!-- Keep in step with "version" in mod.json and the READMEs. -->
-    <Version>1.5.0</Version>
+    <Version>1.6.0</Version>
     <RootNamespace>FireDepartment</RootNamespace>
     <Nullable>disable</Nullable>
     <GameDir Condition="'$(GameDir)' == ''">C:\Program Files (x86)\Steam\steamapps\common\Citystate Metropolis</GameDir>
@@ -55,7 +55,7 @@
            Text="The installed mod.json has Workshop item $(InstalledWorkshopId), the mod.json of the source has &quot;$(SourceWorkshopId)&quot;. Copy workshopId and title from $(ModFolder)\mod.json to the source first." />
   </Target>
 
-  <!-- Deploy: DLL, icon, preview, the Loc folder, the Images folder and the Vehicles folder go to the game's Mods folder. -->
+  <!-- Deploy: DLL, icon, preview, the Loc, Images, Vehicles, Station and Sounds folders go to the game's Mods folder. -->
   <Target Name="Deploy" AfterTargets="Build" Condition="'$(Deploy)' == 'true'">
     <ItemGroup>
       <LocFiles Include="Loc\*.json" />
@@ -74,10 +74,13 @@
     <ItemGroup>
       <VehicleFiles Include="Vehicles\**\*" />
       <StationFiles Include="Station\**\*.txt;Station\**\*.png;Station\**\*.json" />
+      <SoundFiles Include="Sounds\**\*.wav" />
     </ItemGroup>
     <Copy SourceFiles="@(VehicleFiles)" DestinationFolder="$(ModFolder)\%(RelativeDir)" />
     <!-- Station: the blocks and textures of our own building. Without the folder that building is off. -->
     <Copy SourceFiles="@(StationFiles)" DestinationFolder="$(ModFolder)\%(RelativeDir)" />
+    <!-- Sounds: pump.wav and water.wav at a fire. Without a file that sound is off. -->
+    <Copy SourceFiles="@(SoundFiles)" DestinationFolder="$(ModFolder)\%(RelativeDir)" />
     <Message Importance="High" Text="Deployed to $(ModFolder): code mods load at the next launch." />
   </Target>
 </Project>

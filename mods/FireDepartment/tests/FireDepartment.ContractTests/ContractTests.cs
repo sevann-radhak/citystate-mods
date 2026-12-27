@@ -43,6 +43,19 @@ namespace FireDepartment.ContractTests
             check.Verify();
         }
 
+        // ---------- camera over a fire icon ----------
+
+        [Fact]
+        public void FireIcons_TheCameraMethodsAndThePointerFlagExist()
+        {
+            WithGame("Wheel and right drag over a fire icon", c =>
+            {
+                c.Method("Metropolis_Camera", "HandleScrollWheelZoom", isStatic: false, isPublic: false, returnType: Void);
+                c.Method("Metropolis_Camera", "HandlePan", isStatic: false, isPublic: false, returnType: Void);
+                c.Field("Raycaster", "overUI", Bool, isStatic: true, isPublic: true);
+            });
+        }
+
         // ---------- Save protection (P1, P2) ----------
 
         [Fact]

@@ -4,7 +4,7 @@ namespace CityChallenges.Logic
     public static class WhatsNewRule
     {
         /// <summary>The version of the card, not of the mod: a patch does not show the card again.</summary>
-        public const string CardVersion = "1.1";
+        public const string CardVersion = "1.2";
 
         /// <summary>A player who saw the welcome guide before, and not this card. A new player never sees it.</summary>
         public static bool Due(bool guideSeen, string seenVersion)

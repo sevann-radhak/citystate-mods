@@ -9,10 +9,13 @@ namespace CityChallenges.Core
     {
         public const string Name = "City Challenges";
 
-        /// <summary>Title of the update tutorial. Always carries the mod name.</summary>
+        /// <summary>The version of the mod, as in mod.json and the project file (a unit test keeps them equal).</summary>
+        public const string Version = "1.2.0";
+
+        /// <summary>English title of the update tutorial. Always carries the mod name and the version.</summary>
         public static string WhatsNewTitle
         {
-            get { return "What's new in " + Name; }
+            get { return "What's new in " + Name + " " + Version; }
         }
     }
 
@@ -87,6 +90,28 @@ namespace CityChallenges.Core
         public const string WhatsNewTitle = "whatsnew.title";
         public const string WhatsNew1 = "whatsnew.1";
 
+        public const string PathLocked = "path.locked";
+        public const string PathNone = "path.none";
+        public const string PathCurrent = "path.current";
+        public const string PathOpen = "path.open";
+        public const string PathTitle = "path.title";
+        public const string PathFits = "path.fits";
+        public const string PathActive = "path.active";
+        public const string PathChoose = "path.choose";
+        public const string PathConfirm = "path.confirm";
+        public const string PathInterest = "path.interest";
+        public const string PathFestival = "path.festival";
+        public const string PathChangeRule = "path.changeRule";
+        public const string PathChangeIn = "path.changeIn";
+        public const string PathLimit = "path.limit";
+        public const string PathOff = "path.off";
+        public const string PathUnreadable = "path.unreadable";
+        public const string PathLastInterest = "path.lastInterest";
+        public const string NoticeChoosePath = "notice.choosePath";
+        public const string NoticePathChosen = "notice.pathChosen";
+        public const string NoticeFestival = "notice.festival";
+        public const string OptionBenefits = "option.benefits";
+
         /// <summary>Every fixed key. A test checks that the English file has each one.</summary>
         public static readonly string[] Fixed =
         {
@@ -99,13 +124,18 @@ namespace CityChallenges.Core
             LaterGateway, LaterVisitors, KeyWindow, OptionGuide, Guide1, Guide2, Guide3, GuideNext, GuideClose,
             LevelNone, LevelLine, LevelLineWithHelp, LevelPoints, LevelPointsTop, LevelStart, LevelNextTitle,
             LevelNextFirstFireworks, LevelNextFireworks, LevelTop, NoticeLevelUp, NoticeHistoryLevel, NoticeYearly,
-            OptionYearly, WhatsNewTitle, WhatsNew1
+            OptionYearly, WhatsNewTitle, WhatsNew1,
+            PathLocked, PathNone, PathCurrent, PathOpen, PathTitle, PathFits, PathActive, PathChoose, PathConfirm,
+            PathInterest, PathFestival, PathChangeRule, PathChangeIn, PathLimit, PathOff, PathUnreadable, PathLastInterest,
+            NoticeChoosePath, NoticePathChosen, NoticeFestival, OptionBenefits
         };
 
         public static string ChallengeName(string id) { return "challenge." + id + ".name"; }
         public static string ChallengeDescription(string id) { return "challenge." + id + ".description"; }
         public static string ChapterName(string id) { return "chapter." + id + ".name"; }
         public static string LevelTitle(string id) { return "level." + id + ".title"; }
+        public static string PathName(string id) { return "path." + id + ".name"; }
+        public static string PathEffect(string id) { return "path." + id + ".effect"; }
     }
 
     /// <summary>

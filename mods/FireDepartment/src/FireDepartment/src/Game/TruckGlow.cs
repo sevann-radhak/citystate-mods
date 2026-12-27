@@ -27,6 +27,7 @@ namespace FireDepartment.Game
 
         private readonly HDAdditionalLightData[] lights = new HDAdditionalLightData[Lights];
         private bool shining;
+        private int lit; // lights switched on by the last Show
 
         internal static TruckGlow Create(Transform parent)
         {
@@ -55,6 +56,7 @@ namespace FireDepartment.Game
             int count = 0;
             while (count < Lights && count < spots.Count && spots[count].Metres <= MetresMax) count++;
             SetShining(dusk > DuskOff && count > 0);
+            lit = count;
             if (!shining) return;
 
             for (int i = 0; i < Lights; i++)
@@ -77,6 +79,9 @@ namespace FireDepartment.Game
 
         // The eye sees red darker than white: more light for a dark colour and less for a bright one.
         private static float Even(Color colour) => Mathf.Sqrt(0.5f / Mathf.Max(0.05f, 0.2126f * colour.r + 0.7152f * colour.g + 0.0722f * colour.b));
+
+        /// <summary>Truck lights that are switched on now: the fire budget counts them. Zero when all are off.</summary>
+        internal int Switched => shining ? lit : 0;
 
         /// <summary>All lights off: no trucks with lights on, or the fire trucks are gone.</summary>
         internal void Clear() => SetShining(false);

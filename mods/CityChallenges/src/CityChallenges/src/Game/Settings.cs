@@ -21,6 +21,9 @@ namespace CityChallenges.Game
         /// <summary>Pay a cash prize for live medals. Off by default.</summary>
         public bool prize = false;
 
+        /// <summary>The benefits of the chosen path are paid, and the yearly festival with them. On by default. Off: nothing is paid.</summary>
+        public bool benefits = true;
+
         /// <summary>Follow panel place (top left corner, screen units), saved after a drag. Below 0: not placed yet.</summary>
         public float panelX = -1f;
 

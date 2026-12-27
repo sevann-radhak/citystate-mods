@@ -402,7 +402,7 @@
     },
     {
       "key": "cc_guide.2",
-      "text": "Medals raise your mayor level. There are eight levels, each with a title. From level 2, your city has fireworks every year."
+      "text": "Medals raise your mayor level, from 1 to 8. At level 3, choose a path for a small benefit each month."
     },
     {
       "key": "cc_guide.3",
@@ -506,11 +506,135 @@
     },
     {
       "key": "cc_whatsnew.title",
-      "text": "What's new in City Challenges"
+      "text": "What's new in City Challenges {0}"
     },
     {
       "key": "cc_whatsnew.1",
-      "text": "Your medals now give you a mayor level, from 1 to 8, each with a title. The medal window shows your level and the next one. From level 2, your city has fireworks every year."
+      "text": "New: city paths. At mayor level 3, choose one for a small benefit each month. Nothing changes until you choose. Medals also give mayor levels."
+    },
+    {
+      "key": "cc_path.locked",
+      "text": "Paths open at mayor level 3."
+    },
+    {
+      "key": "cc_path.none",
+      "text": "Choose a path for your city."
+    },
+    {
+      "key": "cc_path.current",
+      "text": "Path: {0}. Last month: +{1}"
+    },
+    {
+      "key": "cc_path.open",
+      "text": "Paths"
+    },
+    {
+      "key": "cc_path.title",
+      "text": "City paths"
+    },
+    {
+      "key": "cc_path.industry.name",
+      "text": "Industry"
+    },
+    {
+      "key": "cc_path.commerce.name",
+      "text": "Commerce"
+    },
+    {
+      "key": "cc_path.middle.name",
+      "text": "Middle class"
+    },
+    {
+      "key": "cc_path.education.name",
+      "text": "Education"
+    },
+    {
+      "key": "cc_path.traffic.name",
+      "text": "Traffic"
+    },
+    {
+      "key": "cc_path.industry.effect",
+      "text": "{0} % extra industry tax each month"
+    },
+    {
+      "key": "cc_path.commerce.effect",
+      "text": "{0} % extra shop and office tax each month"
+    },
+    {
+      "key": "cc_path.middle.effect",
+      "text": "{0} % extra middle-class tax each month"
+    },
+    {
+      "key": "cc_path.education.effect",
+      "text": "{0} % of school costs back each month"
+    },
+    {
+      "key": "cc_path.traffic.effect",
+      "text": "{0} % of transport costs back monthly, not road upkeep"
+    },
+    {
+      "key": "cc_path.fits",
+      "text": "Fits your city"
+    },
+    {
+      "key": "cc_path.active",
+      "text": "Active"
+    },
+    {
+      "key": "cc_path.choose",
+      "text": "Choose"
+    },
+    {
+      "key": "cc_path.confirm",
+      "text": "Confirm"
+    },
+    {
+      "key": "cc_path.interest",
+      "text": "Also: {0} % of your debt interest comes back."
+    },
+    {
+      "key": "cc_path.festival",
+      "text": "Also: once a year, a festival brings new residents."
+    },
+    {
+      "key": "cc_path.changeRule",
+      "text": "You can change your path once every 5 years."
+    },
+    {
+      "key": "cc_path.changeIn",
+      "text": "You can change in {0} months."
+    },
+    {
+      "key": "cc_path.limit",
+      "text": "All money benefits: at most 3 % of your tax income."
+    },
+    {
+      "key": "cc_path.off",
+      "text": "City benefits are off in the options."
+    },
+    {
+      "key": "cc_path.unreadable",
+      "text": "The path file could not be read. No benefits in this city."
+    },
+    {
+      "key": "cc_path.lastInterest",
+      "text": "Interest back last month: +{0}"
+    },
+    {
+      "key": "cc_notice.choosePath",
+      "text": "Mayor level 3: you can choose a path. Open the medal window."
+    },
+    {
+      "key": "cc_notice.pathChosen",
+      "text": "Your city follows the {0} path."
+    },
+    {
+      "key": "cc_notice.festival",
+      "text": "Year {0}: the city festival brings new residents"
+    },
+    {
+      "key": "cc_option.benefits",
+      "text": "City benefits (from your path)"
     }
   ]
 }

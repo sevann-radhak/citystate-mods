@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -46,7 +47,18 @@ namespace CityChallenges.Tests
             TextTable texts = EnglishTexts();
 
             Assert.Equal(ModInfo.Name, texts.Get(TextKeys.ModName));
-            Assert.Equal("What's new in City Challenges", ModInfo.WhatsNewTitle);
+            Assert.Equal("What's new in City Challenges 1.2.0", ModInfo.WhatsNewTitle);
+            Assert.Equal(ModInfo.WhatsNewTitle, texts.Get(TextKeys.WhatsNewTitle, ModInfo.Version));
+        }
+
+        [Fact]
+        public void The_version_is_the_same_in_the_code_the_mod_file_and_the_project()
+        {
+            string modJson = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "mod.json"));
+            string project = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "CityChallenges.csproj"));
+
+            Assert.Contains("\"version\": \"" + ModInfo.Version + "\"", modJson);
+            Assert.Contains("<Version>" + ModInfo.Version + "</Version>", project);
         }
 
         [Fact]

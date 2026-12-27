@@ -113,6 +113,9 @@ namespace FireDepartment.Core
         private readonly double arrival;
         private double clock;
         private double fireEnd = double.NaN;
+        private double extraStay;               // seconds more for the last vehicle on site: see ExtraStaySeconds
+        private double departureGap = DelaySeconds; // seconds between two vehicles that leave: see DepartureGapSeconds
+        private bool extraEnded;                // EndExtraStay was called
 
         private RoadPath there;
         private DriveTimes thereTimes;
@@ -152,6 +155,45 @@ namespace FireDepartment.Core
 
         /// <summary>Number of vehicles.</summary>
         public int Count => slots.Length;
+
+        /// <summary>
+        /// Seconds more that the last vehicle stays on site after the fire is out and the usual stay (5 s). Default 0: the last vehicle
+        /// leaves like the others. Bad values count as 0.
+        /// </summary>
+        public double ExtraStaySeconds
+        {
+            get => extraStay;
+            set => extraStay = Clean(value);
+        }
+
+        /// <summary>
+        /// Seconds between two vehicles that leave for the way home, the first leaves first. Default 3 s. Bad values count as 0.
+        /// It does not change the way there.
+        /// </summary>
+        public double DepartureGapSeconds
+        {
+            get => departureGap;
+            set => departureGap = Clean(value);
+        }
+
+        /// <summary>
+        /// The last vehicle leaves at the usual time now: its extra stay ends. A vehicle that has already started its way home is not
+        /// changed. Without a last vehicle it does nothing.
+        /// </summary>
+        public void EndExtraStay()
+        {
+            extraEnded = true;
+            if (slots.Length > 0)
+            {
+                int last = slots.Length - 1;
+                Slot slot = slots[last];
+                if (!slot.Removed && !double.IsNaN(slot.LeaveAt) && clock < slot.LeaveAt)
+                {
+                    slot.LeaveAt = Math.Max(WantLeave(slot, true), After(last > 0 ? slots[last - 1] : null));
+                }
+            }
+            Update(0.0);
+        }
 
         /// <summary>Game seconds of this trip.</summary>
         public double Elapsed => clock;
@@ -215,6 +257,17 @@ namespace FireDepartment.Core
             return ready + Delay(index) - clock;
         }
 
+        /// <summary>
+        /// Seconds until vehicle <paramref name="index"/> starts its way home (its leave time minus the clock), never below 0.
+        /// Infinity when no way home is planned for it yet (the fire burns, or the way home is not set) or the vehicle is removed.
+        /// </summary>
+        public double SecondsToGoHome(int index)
+        {
+            Slot slot = slots[index];
+            if (slot.Removed || double.IsNaN(slot.LeaveAt)) return double.PositiveInfinity;
+            return Math.Max(0.0, slot.LeaveAt - clock);
+        }
+
         /// <summary>Delay of vehicle <paramref name="index"/> in seconds.</summary>
         public static double Delay(int index) => index * DelaySeconds;
 
@@ -273,8 +326,10 @@ namespace FireDepartment.Core
 
         /// <summary>
         /// Route to the fire. Null: no route, all vehicles are gone. <paramref name="stops"/>: the places of <see cref="TruckRow"/>; null: a plain row.
+        /// <paramref name="junctions"/> (optional): first and last metre of each junction, in metres of <paramref name="path"/> from its start.
+        /// The arrival time is the same with or without them; a vehicle drives more slowly inside a junction. Null: none.
         /// </summary>
-        public void SetWayThere(RoadPath path, IReadOnlyList<double> stops = null)
+        public void SetWayThere(RoadPath path, IReadOnlyList<double> stops = null, IReadOnlyList<(double From, double To)> junctions = null)
         {
             if (path != null && stops != null)
             {
@@ -291,7 +346,7 @@ namespace FireDepartment.Core
 
             if (onRoad)
             {
-                SetWayThereOnRoad(path);
+                SetWayThereOnRoad(path, junctions);
                 return;
             }
 
@@ -341,7 +396,7 @@ namespace FireDepartment.Core
             }
             double drive = Math.Min(Math.Max(arrival - GetReady, 0.8 * arrival), (path.Length - rowStart + longest) / LeastMeanSpeed + StartAndStop);
             ready = arrival - drive;
-            thereTimes = DriveTimes.Exact(rowStart > 0.0 ? Until(path, path.Length - rowStart) : path, drive);
+            thereTimes = DriveTimes.Exact(rowStart > 0.0 ? Until(path, path.Length - rowStart) : path, drive, junctions);
             thereSet = true;
 
             foreach (Slot slot in slots)
@@ -353,7 +408,8 @@ namespace FireDepartment.Core
                 }
 
                 // A way that would have to start on the road is not used: the vehicle drives on the shared way.
-                slot.Times = DriveTimes.Exact(Until(slot.Way, path.Length - rowStart + slot.Shift), drive);
+                // The junctions are in metres of the route: on this way the route begins Shift metres later.
+                slot.Times = DriveTimes.Exact(Until(slot.Way, path.Length - rowStart + slot.Shift), drive, CutJunctions(junctions, -slot.Shift));
                 if (slot.Times.StartDistance > 0.0)
                 {
                     slot.Garaged = false;
@@ -423,7 +479,7 @@ namespace FireDepartment.Core
         }
 
         // Road mode: the way there from the places of the vehicles. Vehicle 0 drives in the exact arrival time; the others stop in the row.
-        private void SetWayThereOnRoad(RoadPath path)
+        private void SetWayThereOnRoad(RoadPath path, IReadOnlyList<(double From, double To)> junctions)
         {
             there = path;
             foreach (Slot slot in slots) slot.Way = path;
@@ -434,7 +490,9 @@ namespace FireDepartment.Core
             double from = slots[0].RoadStart;
             double stopFront = Math.Max(path.Length - rowStart, from);
             double length = stopFront - from;
-            thereTimes = length >= MinRoadMetres ? DriveTimes.Exact(Until(RoadPath.Cut(path, from), length), arrival) : null;
+            thereTimes = length >= MinRoadMetres
+                ? DriveTimes.Exact(Until(RoadPath.Cut(path, from), length), arrival, CutJunctions(junctions, from))
+                : null;
             slots[0].RoadStop = stopFront;
 
             double stopPrev = stopFront;
@@ -456,6 +514,21 @@ namespace FireDepartment.Core
                 stopPrev = stop;
             }
             Update(0.0);
+        }
+
+        // The junctions on a path cut at a distance: the metres are taken from that distance. A junction that ends at or before it is left out.
+        private static IReadOnlyList<(double From, double To)> CutJunctions(IReadOnlyList<(double From, double To)> junctions, double from)
+        {
+            if (junctions == null) return null;
+            var cut = new List<(double From, double To)>(junctions.Count);
+            foreach (var junction in junctions)
+            {
+                if (!(junction.From <= junction.To)) throw new ArgumentException("Each junction ends after it starts.", nameof(junctions));
+                double to = junction.To - from;
+                if (to <= 0.0) continue;
+                cut.Add((Math.Max(0.0, junction.From - from), to));
+            }
+            return cut;
         }
 
         // Road mode: where vehicle 0 is now, in metres on the way there.
@@ -560,7 +633,7 @@ namespace FireDepartment.Core
                 else if (double.IsNaN(slot.ArrivedAt)) PlaceOnWayThere(k, slot, prev);
                 else slot.Show(VehiclePhase.OnSite, slot.Way, DistanceOnWay(slot, slot.PlaceThere));
 
-                if (!double.IsNaN(slot.ArrivedAt) && double.IsNaN(slot.LeaveAt)) PlanLeave(slot, prev);
+                if (!double.IsNaN(slot.ArrivedAt) && double.IsNaN(slot.LeaveAt)) PlanLeave(slot, prev, k == slots.Length - 1);
 
                 if (slot.Removed)
                 {
@@ -613,19 +686,29 @@ namespace FireDepartment.Core
             }
         }
 
-        private void PlanLeave(Slot slot, Slot prev)
+        // When the vehicle wants to leave: the usual stay after the later of fire out and its arrival, plus the extra stay of the last vehicle.
+        private double WantLeave(Slot slot, bool last)
+        {
+            double extra = last && !extraEnded ? extraStay : 0.0;
+            return Math.Max(fireEnd, slot.ArrivedAt) + StaySeconds + extra;
+        }
+
+        // The earliest the vehicle leaves: the gap after the vehicle before, which leaves first. Nothing before the first.
+        private double After(Slot prev)
+        {
+            if (prev == null || double.IsNaN(prev.LeaveAt)) return 0.0;
+            return prev.LeaveAt + departureGap;
+        }
+
+        private void PlanLeave(Slot slot, Slot prev, bool last)
         {
             if (double.IsNaN(fireEnd) || (!homeSet && !homeFailed)) return;
 
-            // Leave 3 s after the vehicle before, which leaves first.
-            double after = 0.0;
-            if (prev != null)
-            {
-                if (!double.IsNaN(prev.LeaveAt)) after = prev.LeaveAt + DelaySeconds;
-                else if (!prev.Removed) return;
-            }
+            // Wait for the vehicle before, which leaves first.
+            if (prev != null && double.IsNaN(prev.LeaveAt) && !prev.Removed) return;
+            double after = After(prev);
 
-            double want = Math.Max(fireEnd, slot.ArrivedAt) + StaySeconds;
+            double want = WantLeave(slot, last);
             if (homeFailed)
             {
                 // No way home: the vehicle is removed when it wants to leave.

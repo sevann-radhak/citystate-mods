@@ -402,7 +402,7 @@
     },
     {
       "key": "cc_guide.2",
-      "text": "Medale podnoszą twój poziom burmistrza. Jest osiem poziomów, każdy z tytułem. Od poziomu 2 w twoim mieście co roku są fajerwerki."
+      "text": "Medale podnoszą poziom burmistrza, od 1 do 8. Na poziomie 3 wybierz ścieżkę dla małej korzyści co miesiąc."
     },
     {
       "key": "cc_guide.3",
@@ -506,11 +506,135 @@
     },
     {
       "key": "cc_whatsnew.title",
-      "text": "Co nowego w City Challenges"
+      "text": "Co nowego w City Challenges {0}"
     },
     {
       "key": "cc_whatsnew.1",
-      "text": "Medale dają ci teraz poziom burmistrza, od 1 do 8, każdy z tytułem. Okno medali pokazuje twój poziom i następny. Od poziomu 2 w twoim mieście co roku są fajerwerki."
+      "text": "Nowość: ścieżki miasta. Na poziomie burmistrza 3 wybierz jedną, by co miesiąc dostawać małą korzyść. Nic się nie zmienia, dopóki nie wybierzesz. Medale dają też poziomy burmistrza."
+    },
+    {
+      "key": "cc_path.locked",
+      "text": "Ścieżki otwierają się na poziomie burmistrza 3."
+    },
+    {
+      "key": "cc_path.none",
+      "text": "Wybierz ścieżkę dla swojego miasta."
+    },
+    {
+      "key": "cc_path.current",
+      "text": "Ścieżka: {0}. W zeszłym miesiącu: +{1}"
+    },
+    {
+      "key": "cc_path.open",
+      "text": "Ścieżki"
+    },
+    {
+      "key": "cc_path.title",
+      "text": "Ścieżki miasta"
+    },
+    {
+      "key": "cc_path.industry.name",
+      "text": "Przemysł"
+    },
+    {
+      "key": "cc_path.commerce.name",
+      "text": "Handel"
+    },
+    {
+      "key": "cc_path.middle.name",
+      "text": "Klasa średnia"
+    },
+    {
+      "key": "cc_path.education.name",
+      "text": "Edukacja"
+    },
+    {
+      "key": "cc_path.traffic.name",
+      "text": "Transport"
+    },
+    {
+      "key": "cc_path.industry.effect",
+      "text": "{0} % dodatkowego podatku przemysłowego co miesiąc"
+    },
+    {
+      "key": "cc_path.commerce.effect",
+      "text": "{0} % dodatkowego podatku od sklepów i biur co miesiąc"
+    },
+    {
+      "key": "cc_path.middle.effect",
+      "text": "{0} % dodatkowego podatku od klasy średniej co miesiąc"
+    },
+    {
+      "key": "cc_path.education.effect",
+      "text": "{0} % kosztów szkół zwracane co miesiąc"
+    },
+    {
+      "key": "cc_path.traffic.effect",
+      "text": "{0} % kosztów transportu zwracane co miesiąc, bez dróg"
+    },
+    {
+      "key": "cc_path.fits",
+      "text": "Pasuje do twojego miasta"
+    },
+    {
+      "key": "cc_path.active",
+      "text": "Aktywna"
+    },
+    {
+      "key": "cc_path.choose",
+      "text": "Wybierz"
+    },
+    {
+      "key": "cc_path.confirm",
+      "text": "Potwierdź"
+    },
+    {
+      "key": "cc_path.interest",
+      "text": "Dodatkowo: {0} % odsetek od długu wraca do ciebie."
+    },
+    {
+      "key": "cc_path.festival",
+      "text": "Dodatkowo: raz w roku festiwal sprowadza nowych mieszkańców."
+    },
+    {
+      "key": "cc_path.changeRule",
+      "text": "Ścieżkę możesz zmienić raz na 5 lat."
+    },
+    {
+      "key": "cc_path.changeIn",
+      "text": "Będziesz mógł zmienić za {0} miesięcy."
+    },
+    {
+      "key": "cc_path.limit",
+      "text": "Wszystkie korzyści pieniężne razem: najwyżej 3 % twoich dochodów podatkowych."
+    },
+    {
+      "key": "cc_path.off",
+      "text": "Korzyści miasta są wyłączone w opcjach."
+    },
+    {
+      "key": "cc_path.unreadable",
+      "text": "Nie można odczytać pliku ścieżek. Brak korzyści w tym mieście."
+    },
+    {
+      "key": "cc_path.lastInterest",
+      "text": "Odsetki zwrócone w zeszłym miesiącu: +{0}"
+    },
+    {
+      "key": "cc_notice.choosePath",
+      "text": "Poziom burmistrza 3: możesz wybrać ścieżkę. Otwórz okno medali."
+    },
+    {
+      "key": "cc_notice.pathChosen",
+      "text": "Twoje miasto idzie ścieżką: {0}."
+    },
+    {
+      "key": "cc_notice.festival",
+      "text": "Rok {0}: festiwal miasta sprowadza nowych mieszkańców"
+    },
+    {
+      "key": "cc_option.benefits",
+      "text": "Korzyści miasta (zgodnie ze ścieżką)"
     }
   ]
 }

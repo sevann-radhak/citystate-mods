@@ -30,6 +30,13 @@ namespace FireDepartment.Game
         private readonly Dictionary<int, float> valueLosses = new Dictionary<int, float>(); // from fires, by lot index, for this month
         private FireSmoke smoke;
         private Trucks trucks;
+        // The lights of the fires, chosen each frame by LightBudget: the owner of all fire glows. Grown only when a fire is added.
+        private FireGlow[] glowing = Array.Empty<FireGlow>();
+        private FireLight[] glowFires = Array.Empty<FireLight>();
+        private bool[] glowLit = Array.Empty<bool>();
+        private Action showLights; // made once: no delegate for each frame
+        private readonly List<Steaming> steaming = new List<Steaming>(); // buildings that steam after their fire. Not saved
+        private Action fadeSteam; // made once, as showLights
         private IDice dice;
         private Func<int, double> visitLot;
         private double surveyTime = SurveyMilliseconds;
@@ -56,6 +63,8 @@ namespace FireDepartment.Game
             Current.visitLot = Current.VisitLot;
             Current.smoke = FireSmoke.Create(Current.gameObject);
             Current.trucks = Current.gameObject.AddComponent<Trucks>();
+            Current.showLights = Current.ShowLights;
+            Current.fadeSteam = Current.FadeSteam;
         }
 
         private void OnDestroy()
@@ -67,6 +76,7 @@ namespace FireDepartment.Game
 
         internal void Load(string folder)
         {
+            ModLog.Try("Steam after a fire", EndSteam); // the steam of the city before
             string path = Path.Combine(folder, FileName);
             if (!File.Exists(path)) return;
             State = FireState.FromJson(File.ReadAllText(path), City.Month, City.Day, out string problem);
@@ -375,6 +385,13 @@ namespace FireDepartment.Game
             return effects.TryGetValue(fire, out FireEffects shown) && shown.TryGetTarget(truck, number, out target);
         }
 
+        /// <summary>Metres from the ground to the top of the burning building. False: the fire is out, or the size is unknown.</summary>
+        internal bool TryGetHeight(ActiveFire fire, out float height)
+        {
+            height = effects.TryGetValue(fire, out FireEffects shown) ? shown.Height : 0f;
+            return height > 0f;
+        }
+
         private ActiveFire FireIn(int index)
         {
             foreach (ActiveFire fire in State.Active)
@@ -403,6 +420,9 @@ namespace FireDepartment.Game
                 }
             }
 
+            ModLog.Try("Light of the fires", showLights);
+            if (steaming.Count > 0) ModLog.Try("Steam after a fire", fadeSteam);
+
             if (survey.Waiting == 0) return;
             try
             {
@@ -413,6 +433,34 @@ namespace FireDepartment.Game
                 ModLog.Error("Survey of the city", ex);
                 survey.Stop(); // the next day tries again
             }
+        }
+
+        // The real lights of the fires: the nearest fires get their two sides toward the camera, as many as LightBudget allows.
+        private void ShowLights()
+        {
+            Vector3 eye = Metropolis_Camera.cam != null ? Metropolis_Camera.cam.transform.position : Vector3.positiveInfinity;
+            int count = 0;
+            foreach (KeyValuePair<ActiveFire, FireEffects> pair in effects)
+            {
+                FireGlow glow = pair.Value.Glow;
+                if (glow == null) continue;
+                if (count == glowing.Length) GrowLights();
+                glowing[count] = glow;
+                glowFires[count] = new FireLight((glow.Center - eye).magnitude, glow.Chosen);
+                count++;
+            }
+            EffectsQuality quality = Settings.Current.effectsQuality;
+            LightBudget.Assign(glowFires, count, trucks.LitTruckLights, glowLit, EffectsRules.MaxLitFires(quality), EffectsRules.FireLightMetres(quality));
+            for (int i = 0; i < count; i++) glowing[i].Shine(glowLit[i], eye);
+        }
+
+        // Only when there are more fires than before: the arrays keep their size otherwise.
+        private void GrowLights()
+        {
+            int size = Math.Max(4, glowing.Length * 2);
+            Array.Resize(ref glowing, size);
+            Array.Resize(ref glowFires, size);
+            Array.Resize(ref glowLit, size);
         }
 
         private void Step(ActiveFire fire, float seconds)
@@ -492,15 +540,65 @@ namespace FireDepartment.Game
             State.Active.Remove(fire);
             if (!effects.TryGetValue(fire, out FireEffects shown)) return;
             effects.Remove(fire);
-            ModLog.Try("Smoke and flames", () => shown.Show(0.0));
+            // Only a fire that was put out steams: not a lost one, and not one that is removed for another reason.
+            double steam = fire.Phase == FirePhase.Saved && fire.NoCover == NoCover.None
+                ? Aftermath.SteamSeconds(fire.Level, false, fire.Drill, !Settings.Current.trucks) : 0.0;
+            if (steam > 0.0 && ModLog.Try("Steam after a fire", shown.Steam))
+            {
+                steaming.Add(new Steaming(shown, fire.LotIndex, fire.BuiltMonth, (float)steam));
+                return;
+            }
+            ModLog.Try("Smoke and flames", () =>
+            {
+                shown.Show(0.0);
+                shown.CloseOutlets(); // also the steam of a try that failed half way
+            });
+        }
+
+        // The steam lasts its game seconds. A new fire on the lot, or another building there, ends it at once.
+        private void FadeSteam()
+        {
+            for (int i = steaming.Count - 1; i >= 0; i--)
+            {
+                Steaming entry = steaming[i];
+                entry.Left -= Time.deltaTime;
+                if (entry.Left > 0f && !IsBurning(entry.Lot) && City.IsSameBuilding(City.Lot(entry.Lot), entry.Built))
+                {
+                    steaming[i] = entry;
+                    continue;
+                }
+                steaming.RemoveAt(i);
+                entry.Effects.CloseOutlets();
+            }
+        }
+
+        private void EndSteam()
+        {
+            foreach (Steaming entry in steaming) entry.Effects.CloseOutlets();
+            steaming.Clear();
+        }
+
+        private struct Steaming
+        {
+            internal Steaming(FireEffects effects, int lot, int built, float left)
+            {
+                Effects = effects;
+                Lot = lot;
+                Built = built;
+                Left = left;
+            }
+
+            internal readonly FireEffects Effects;
+            internal readonly int Lot, Built;
+            internal float Left; // game seconds
         }
 
         private void Show(ActiveFire fire, LotUnit lot)
         {
             try
             {
-                if (!effects.TryGetValue(fire, out FireEffects shown)) effects[fire] = shown = new FireEffects(lot, smoke, fire.Level);
-                shown.Show(fire.Intensity);
+                if (!effects.TryGetValue(fire, out FireEffects shown)) effects[fire] = shown = new FireEffects(lot, smoke, fire.Level, fire.StationLot);
+                shown.Show(fire);
             }
             catch (Exception ex)
             {

@@ -402,7 +402,7 @@
     },
     {
       "key": "cc_guide.2",
-      "text": "メダルで市長レベルが上がります。レベルは8つあり、それぞれに称号があります。レベル2からは、毎年都市に花火が上がります。"
+      "text": "メダルで市長レベルが1から8まで上がります。レベル3では、毎月の小さな恩恵のために進路を選べます。"
     },
     {
       "key": "cc_guide.3",
@@ -506,11 +506,135 @@
     },
     {
       "key": "cc_whatsnew.title",
-      "text": "City Challenges の新着情報"
+      "text": "City Challenges {0} の新着情報"
     },
     {
       "key": "cc_whatsnew.1",
-      "text": "メダルで市長レベルが付くようになりました。レベルは1から8まであり、それぞれに称号があります。メダルのウィンドウに今のレベルと次のレベルが表示されます。レベル2からは、毎年都市に花火が上がります。"
+      "text": "新機能: 都市の進路。市長レベル3で一つ選ぶと、毎月小さな恩恵があります。選ぶまでは何も変わりません。メダルは市長レベルも与えます。"
+    },
+    {
+      "key": "cc_path.locked",
+      "text": "市長レベル3で進路が開きます。"
+    },
+    {
+      "key": "cc_path.none",
+      "text": "この都市の進路を選んでください。"
+    },
+    {
+      "key": "cc_path.current",
+      "text": "進路: {0}。先月: +{1}"
+    },
+    {
+      "key": "cc_path.open",
+      "text": "進路"
+    },
+    {
+      "key": "cc_path.title",
+      "text": "都市の進路"
+    },
+    {
+      "key": "cc_path.industry.name",
+      "text": "産業"
+    },
+    {
+      "key": "cc_path.commerce.name",
+      "text": "商業"
+    },
+    {
+      "key": "cc_path.middle.name",
+      "text": "中間層"
+    },
+    {
+      "key": "cc_path.education.name",
+      "text": "教育"
+    },
+    {
+      "key": "cc_path.traffic.name",
+      "text": "交通"
+    },
+    {
+      "key": "cc_path.industry.effect",
+      "text": "毎月、産業税が{0}%追加されます"
+    },
+    {
+      "key": "cc_path.commerce.effect",
+      "text": "毎月、店舗とオフィスの税が{0}%追加されます"
+    },
+    {
+      "key": "cc_path.middle.effect",
+      "text": "毎月、中間層の税が{0}%追加されます"
+    },
+    {
+      "key": "cc_path.education.effect",
+      "text": "毎月、学校の費用の{0}%が戻ります"
+    },
+    {
+      "key": "cc_path.traffic.effect",
+      "text": "毎月、交通費の{0}%が戻ります（道路維持費は除く）"
+    },
+    {
+      "key": "cc_path.fits",
+      "text": "この都市に合う"
+    },
+    {
+      "key": "cc_path.active",
+      "text": "有効"
+    },
+    {
+      "key": "cc_path.choose",
+      "text": "選ぶ"
+    },
+    {
+      "key": "cc_path.confirm",
+      "text": "確定"
+    },
+    {
+      "key": "cc_path.interest",
+      "text": "さらに: 借金の利息の{0}%が戻ります。"
+    },
+    {
+      "key": "cc_path.festival",
+      "text": "さらに: 年に一度、祭りで新しい住民が来ます。"
+    },
+    {
+      "key": "cc_path.changeRule",
+      "text": "進路は5年に一度変えられます。"
+    },
+    {
+      "key": "cc_path.changeIn",
+      "text": "{0}か月後に変更できます。"
+    },
+    {
+      "key": "cc_path.limit",
+      "text": "お金の恩恵はすべて合わせて税収の3%まで。"
+    },
+    {
+      "key": "cc_path.off",
+      "text": "都市の恩恵はオプションで切られています。"
+    },
+    {
+      "key": "cc_path.unreadable",
+      "text": "進路のファイルを読めませんでした。この都市では恩恵はありません。"
+    },
+    {
+      "key": "cc_path.lastInterest",
+      "text": "先月の利息の戻り: +{0}"
+    },
+    {
+      "key": "cc_notice.choosePath",
+      "text": "市長レベル3: 進路を選べます。メダルの窓を開いてください。"
+    },
+    {
+      "key": "cc_notice.pathChosen",
+      "text": "この都市は{0}の進路を進みます。"
+    },
+    {
+      "key": "cc_notice.festival",
+      "text": "{0}年: 都市の祭りで新しい住民が来ました"
+    },
+    {
+      "key": "cc_option.benefits",
+      "text": "都市の恩恵（進路による）"
     }
   ]
 }

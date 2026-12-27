@@ -218,7 +218,7 @@
     },
     {
       "key": "fd_new_title",
-      "text": "Fire Department yenilikleri"
+      "text": "Fire Department {0} yenilikleri"
     },
     {
       "key": "fd_card_hint",
@@ -329,20 +329,20 @@
       "text": "Kamu binası"
     },
     {
-      "key": "fd_new_150",
-      "text": "Yeni: Yangın güvenliği haritasında bir binaya tıklayarak rengin nedenini görün ve orada tatbikat başlatın. Okullar, hastaneler ve polis karakolları artık tutuşabilir. Asla tamamen yanıp yıkılmazlar."
+      "key": "fd_new_160",
+      "text": "Yeni: merdiven yükseliyor ve ucundan su sıkıyor. Duman griden siyaha, sonra beyaza dönüyor, pencerelerden alev çıkıyor. Her yangından sonra bir rapor neyi düzelteceğini söyler."
     },
     {
-      "key": "fd_new_150_130",
-      "text": "Yeni: Yangın güvenliği haritasında bir binaya tıklayarak rengin nedenini görün. Kamu binaları yanabilir, ama asla yanıp yıkılmazlar. Ayrıca yeni: garajlarında araçları olan tuğla bir itfaiye istasyonu."
+      "key": "fd_new_160_140",
+      "text": "Yeni: yükselen merdiven, değişen duman ve pencerelerde alevler. Her yangından sonra rapor. Rengin nedenini görmek için Yangın güvenliği haritasında bir binaya tıkla."
     },
     {
-      "key": "fd_new_150_older",
-      "text": "Yeni: Bir binaya tıklayarak rengin nedenini görün. Kamu binaları yanabilir, ama asla yanıp yıkılmazlar. Ayrıca: garajlı tuğla istasyon, yangın tatbikatları ve araçlarınızdan su."
+      "key": "fd_new_160_older",
+      "text": "Yeni: garajlarında araçlar olan tuğla itfaiye, tatbikatlar, yükselen merdiven ve değişen duman. Her yangından sonra rapor. Nedenini öğrenmek için bir binaya tıkla."
     },
     {
-      "key": "fd_new_150_first",
-      "text": "Yeni: kendi tuğla istasyonunuzdan itfaiye araçları! Yangın güvenliği haritasında bir binaya tıklayarak rengin nedenini görün. Kamu binaları da yanabilir, ama asla çökmezler."
+      "key": "fd_new_160_first",
+      "text": "Yeni: kendi tuğla istasyonundan itfaiye araçları, yükselen merdivenle! Duman ve alevler yangın büyüdükçe değişir. Her yangından sonra bir rapor neyi düzelteceğini söyler."
     },
     {
       "key": "fd_guide_2",
@@ -478,11 +478,11 @@
     },
     {
       "key": "fd_lost_text_one",
-      "text": "Bu şehirde polis karakolu olarak kalan 1 itfaiye istasyonu var. Fire Department başlatılamadı. Oyunu yeniden başlatın. Tekrar olursa konsolu (F7) açın, Copy düğmesine basın ve metni Steam'de paylaşın."
+      "text": "Bu şehirde polis karakolu olarak kalan 1 itfaiye istasyonu var. Fire Department tüm itfaiye istasyonlarını geri getiremedi. Oyunu yeniden başlatın. Tekrar olursa konsolu (F7) açın, Copy düğmesine basın ve metni Steam'de paylaşın."
     },
     {
       "key": "fd_lost_text",
-      "text": "Bu şehirde polis karakolu olarak kalan {0} itfaiye istasyonu var. Fire Department başlatılamadı. Oyunu yeniden başlatın. Tekrar olursa konsolu (F7) açın, Copy düğmesine basın ve metni Steam'de paylaşın."
+      "text": "Bu şehirde polis karakolu olarak kalan {0} itfaiye istasyonu var. Fire Department tüm itfaiye istasyonlarını geri getiremedi. Oyunu yeniden başlatın. Tekrar olursa konsolu (F7) açın, Copy düğmesine basın ve metni Steam'de paylaşın."
     },
     {
       "key": "fd_vote_title",
@@ -519,6 +519,46 @@
     {
       "key": "fd_nocard_public_off",
       "text": "Kamu binaları yanamaz: seçenek kapalı."
+    },
+    {
+      "key": "fd_opt_quality",
+      "text": "Efekt kalitesi"
+    },
+    {
+      "key": "fd_opt_quality_low",
+      "text": "Düşük"
+    },
+    {
+      "key": "fd_opt_quality_normal",
+      "text": "Normal"
+    },
+    {
+      "key": "fd_opt_quality_high",
+      "text": "Yüksek"
+    },
+    {
+      "key": "fd_opt_fire_sounds",
+      "text": "Yangın yerindeki sesler"
+    },
+    {
+      "key": "fd_report_saved",
+      "text": "Yangın raporu: {0} kurtuldu"
+    },
+    {
+      "key": "fd_report_lost",
+      "text": "Yangın raporu: {0} yok oldu"
+    },
+    {
+      "key": "fd_report_damaged",
+      "text": "Yangın raporu: {0} hasar gördü"
+    },
+    {
+      "key": "fd_report_times",
+      "text": "Ekip {0} sn içinde geldi. Elinizdeki süre: {1} sn."
+    },
+    {
+      "key": "fd_report_late",
+      "text": "Ekibin varması için {0} sn gerekiyordu. Elinizdeki süre: {1} sn."
     }
   ]
 }

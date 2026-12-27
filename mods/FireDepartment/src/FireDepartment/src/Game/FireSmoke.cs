@@ -14,23 +14,28 @@ namespace FireDepartment.Game
     /// </summary>
     internal sealed class FireSmoke : MonoBehaviour
     {
-        /// <summary>Number of the plume in <see cref="Plumes"/>. A higher number is drawn in front.</summary>
-        internal enum Plume { Smoke, Flames }
+        /// <summary>
+        /// Number of the plume in <see cref="Plumes"/>. A higher number is drawn in front. The smoke: thick (Smoke), thin and steam;
+        /// the flames come last, by their size: small, moderate (Flames) and the roof (large).
+        /// </summary>
+        internal enum Plume { Smoke, Thin, Steam, FlamesSmall, Flames, FlamesLarge }
 
         private const int PuffsPerOutlet = 64; // Smoke.PUFFS
         private const int IndicesPerPuff = 6;
         private const float LongestLife = 1.1f; // of the lifetime of a plume, as in the game
         private const float LongAgo = -1e9f;
         private const float DarkestSky = 0.1f;
+        // At night the pale smoke has only the blue light of the sky, and the camera takes more of it: it shows as a navy
+        // sheet. So it gets thinner and darker with the evening.
+        private const float NightOpacity = 0.45f, NightColor = 0.5f;
 
         /// <summary>The own light of a flame, in the unit of the light of the sky: the sky gives about 1700 by day and 1 at night.</summary>
         internal static float OwnLight = 23f;
 
         private static readonly Bounds Everywhere = new Bounds(Vector3.zero, Vector3.one * 100000f);
 
-        private static readonly PlumeGpu[] Plumes =
-        {
-            new PlumeGpu
+        // The thick smoke, as it was before the looks of the smoke: the first plume.
+        private static readonly PlumeGpu ThickSmoke = new PlumeGpu
             {
                 color = new Vector3(0.012f, 0.011f, 0.010f),
                 opacity = 2.2f,
@@ -47,8 +52,10 @@ namespace FireDepartment.Game
                 meander = 1f,
                 flipbookRate = 1.5f,
                 maxDistance = 8000f,
-            },
-            new PlumeGpu
+            };
+
+        // The flames: the last plumes. The shine of the sky is applied to all of them.
+        private static readonly PlumeGpu FlameEntry = new PlumeGpu
             {
                 color = new Vector3(9f, 1.8f, 0.12f), // above 1: it shines
                 opacity = 2.5f,
@@ -65,14 +72,59 @@ namespace FireDepartment.Game
                 meander = 0.5f,
                 flipbookRate = 20f,
                 maxDistance = 4000f,
-            },
+            };
+
+        private static readonly PlumeGpu[] Plumes =
+        {
+            ThickSmoke,
+            ThinOf(ThickSmoke),
+            SteamOf(ThickSmoke),
+            WithStartSize(FlameEntry, 1.5f), // the fire floor of a moderate fire
+            FlameEntry,
+            WithStartSize(FlameEntry, 5f), // the roof
         };
+
+        // A thin smoke: grey, slow and short, after the thick one.
+        private static PlumeGpu ThinOf(PlumeGpu thick)
+        {
+            PlumeGpu thin = thick;
+            thin.color = new Vector3(0.10f, 0.10f, 0.11f);
+            thin.opacity = 1.2f;
+            thin.endSize = 20f;
+            thin.riseSpeed = 6f;
+            return thin;
+        }
+
+        // A copy of a flame with another start size: the size of the flame at its outlet.
+        private static PlumeGpu WithStartSize(PlumeGpu flame, float startSize)
+        {
+            PlumeGpu sized = flame;
+            sized.startSize = startSize;
+            return sized;
+        }
+
+        // The steam of a put out fire: white, short-lived. It lives about a quarter as long as the thick smoke, so it needs
+        // about a quarter of its puffs: with all of them the plume is one dense sheet.
+        private static PlumeGpu SteamOf(PlumeGpu thick)
+        {
+            PlumeGpu steam = thick;
+            steam.color = new Vector3(0.55f, 0.57f, 0.60f);
+            steam.opacity = 1.1f;
+            steam.startSize = 3f;
+            steam.endSize = 14f;
+            steam.riseSpeed = 7f;
+            steam.lifetime = 8f;
+            steam.puffs = 14f;
+            steam.outletPuffs = 4f;
+            return steam;
+        }
 
         private readonly List<Outlet> outlets = new List<Outlet>();
         private readonly MaterialPropertyBlock properties = new MaterialPropertyBlock();
         private int outletsId, plumesId, timeId, windId, cycleId;
         private GraphicsBuffer outletBuffer, plumeBuffer, indices;
         private Vector3 shine; // of the flames, as the graphics card has it now
+        private float evening = -1f; // 0 day, 1 night: of the pale smoke, as the graphics card has it now
         private bool changed;
 
         /// <summary>Null when the smoke of the game has another form in this version. Fires then have no smoke.</summary>
@@ -140,7 +192,7 @@ namespace FireDepartment.Game
                 RemoveOld(now);
                 if (outlets.Count == 0) return;
                 if (changed) SendOutlets();
-                SendPlumes(Shine());
+                SendPlumes(Shine(), Daylight.Dusk);
                 Draw(now);
             }
             catch (Exception ex)
@@ -170,13 +222,23 @@ namespace FireDepartment.Game
 
         private static float Shine(float skyLight) => 1f + OwnLight / Mathf.Max(skyLight, DarkestSky);
 
-        private void SendPlumes(Vector3 newShine)
+        private void SendPlumes(Vector3 newShine, float newEvening)
         {
-            if ((newShine - shine).sqrMagnitude < 0.0004f * newShine.sqrMagnitude) return; // less than 2 percent
+            bool sameShine = (newShine - shine).sqrMagnitude < 0.0004f * newShine.sqrMagnitude; // less than 2 percent
+            if (sameShine && Mathf.Abs(newEvening - evening) < 0.02f) return;
             shine = newShine;
+            evening = newEvening;
             var data = (PlumeGpu[])Plumes.Clone();
-            data[(int)Plume.Flames].color.Scale(shine);
+            Dim(ref data[(int)Plume.Thin], newEvening);
+            Dim(ref data[(int)Plume.Steam], newEvening);
+            for (int i = (int)Plume.FlamesSmall; i < data.Length; i++) data[i].color.Scale(shine);
             plumeBuffer.SetData(data);
+        }
+
+        private static void Dim(ref PlumeGpu plume, float evening)
+        {
+            plume.opacity *= Mathf.Lerp(1f, NightOpacity, evening);
+            plume.color *= Mathf.Lerp(1f, NightColor, evening);
         }
 
         private void SendOutlets()

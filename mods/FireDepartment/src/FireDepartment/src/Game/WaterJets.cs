@@ -40,19 +40,34 @@ namespace FireDepartment.Game
         private static Material streamMaterial, mistMaterial;
 
         private readonly Dictionary<TruckObject, Jet> jets = new Dictionary<TruckObject, Jet>();
-        private readonly List<(TruckObject Truck, Vector3 Target, float Metres)> wanted = new List<(TruckObject, Vector3, float)>();
+        private readonly List<(TruckObject Truck, Vector3 From, Vector3 Target, float Metres, float Ready)> wanted =
+            new List<(TruckObject, Vector3, Vector3, float, float)>();
         private readonly List<TruckObject> over = new List<TruckObject>();
         private bool failed;
+        private bool spraying; // water comes out of a truck in this frame
+        private Vector3 pumpAt, waterAt;
 
-        /// <summary>Water from this truck to this place in this frame.</summary>
-        internal void Want(TruckObject truck, Vector3 target, float metresToCamera)
+        /// <summary>The nearest truck to the camera whose water comes now: where the truck is and where its water hits.</summary>
+        internal bool TryGetSpray(out Vector3 pump, out Vector3 water)
         {
-            if (metresToCamera <= ViewMetres) wanted.Add((truck, target, metresToCamera));
+            pump = pumpAt;
+            water = waterAt;
+            return spraying;
+        }
+
+        /// <summary>
+        /// Water of this truck from <paramref name="from"/> to this place in this frame. A new stream starts after
+        /// <paramref name="ready"/> seconds.
+        /// </summary>
+        internal void Want(TruckObject truck, Vector3 from, Vector3 target, float metresToCamera, float ready = ReadySeconds)
+        {
+            if (metresToCamera <= ViewMetres) wanted.Add((truck, from, target, metresToCamera, ready));
         }
 
         /// <summary>Each frame, after all calls of <see cref="Want"/>.</summary>
         internal void Draw()
         {
+            spraying = false;
             if (failed || (wanted.Count == 0 && jets.Count == 0)) return;
             try
             {
@@ -61,16 +76,27 @@ namespace FireDepartment.Game
                 foreach (Jet jet in jets.Values) jet.Wanted = false;
                 for (int i = 0; i < wanted.Count && i < MostJets; i++)
                 {
-                    (TruckObject truck, Vector3 target, float metres) = wanted[i];
-                    Vector3 from = truck.Nozzle;
+                    (TruckObject truck, Vector3 from, Vector3 target, float metres, float ready) = wanted[i];
                     if (Vector3.Distance(from, target) > Reach) continue;
-                    if (!jets.TryGetValue(truck, out Jet jet))
+                    // The water comes from another place now (the roof or the tip of the ladder): a new stream.
+                    if (jets.TryGetValue(truck, out Jet jet) && (jet.From - from).sqrMagnitude > 1f)
+                    {
+                        End(truck);
+                        jet = null;
+                    }
+                    if (jet == null)
                     {
                         Prepare();
-                        jets[truck] = jet = new Jet(from, target, now + ReadySeconds);
+                        jets[truck] = jet = new Jet(from, target, now + ready);
                     }
                     jet.Wanted = true;
                     jet.Metres = metres;
+                    if (!spraying && now >= jet.Start)
+                    {
+                        spraying = true; // the list is sorted: the first one is the nearest
+                        pumpAt = truck.Root.transform.position;
+                        waterAt = target;
+                    }
                 }
                 wanted.Clear();
 
@@ -96,6 +122,7 @@ namespace FireDepartment.Game
         /// <summary>No water any more.</summary>
         internal void Clear()
         {
+            spraying = false;
             foreach (Jet jet in jets.Values) jet.Destroy();
             jets.Clear();
             wanted.Clear();
@@ -165,6 +192,8 @@ namespace FireDepartment.Game
         {
             internal bool Wanted;
             internal float Metres; // to the camera
+            internal Vector3 From => from;
+            internal float Start => start; // game time of the first drop
 
             private readonly Vector3 from, target;
             private readonly float seconds; // of a drop from the truck to the wall

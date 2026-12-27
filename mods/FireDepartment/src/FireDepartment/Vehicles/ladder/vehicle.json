@@ -145,5 +145,6 @@
     "flash_left": 10,
     "flash_right": 10,
     "lamps": 48
-  }
+  },
+  "ladder": { "turnAxis": [0, 1.65, -0.68], "raisePivot": [0, 2.44, -1.99], "tipHinge": [0, 2.72, 4.95], "stowedLength": 6.94, "flySections": 4 }
 }
