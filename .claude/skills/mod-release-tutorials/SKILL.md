@@ -65,7 +65,7 @@ Keep it short: only what matters most to a player, about half of a long page (Fi
 5. "Good to know": safety and removal, limits, the "Tested with" line, languages (end that line with "Corrections are welcome!").
 6. "Coming next": what is in development, then what is planned, each as one short point. No dates or version numbers. When nothing is planned, only ask for ideas: never invent a feature. End with: "What should come first? Tell me in the comments. Your ideas shape the next version."
 7. "Found a bug?": F7, Copy, paste in the comments.
-8. Closing sentence in bold: "If <mod> helps your city, a thumbs up and a favorite help other mayors find it. Thanks for playing!" ("If you enjoy <mod>, ..." also fits).
+8. Closing sentence, the same for all mods: "[b]If you're enjoying <mod>, a thumbs up and a favorite help other mayors find it. Thanks for playing![/b]".
 
 The owner approves the text before it goes into `mod.json`.
 
