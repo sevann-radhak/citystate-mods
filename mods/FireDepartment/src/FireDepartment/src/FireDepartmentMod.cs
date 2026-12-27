@@ -33,7 +33,7 @@ namespace FireDepartment
         public override void OnCityReady(bool loadedFromSave)
         {
             ModLog.Try("Stations", StationContent.CityReady);
-            ModLog.Try("Stations of the save", StationSaves.CountIfNotPatched);
+            ModLog.Try("Stations of the save", StationSaves.CountHidden);
             FireRunner.Current?.CityReady();
         }
 

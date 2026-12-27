@@ -22,7 +22,7 @@ namespace FireDepartment.Game
         {
             var station = new LotData { service = StationIds.FireService, estate = StationIds.FireEstate, buildingSetID = StationIds.StyleId(0) };
             var saved = new[] { station };
-            Hide(saved);
+            Hide(saved, log: false);
             if (saved[0] == station || StationIds.IsFireLot(saved[0].service, saved[0].estate)) throw new InvalidOperationException("the station is not hidden");
             if (!Restore(saved[0], false) || saved[0].service != station.service || saved[0].estate != station.estate || saved[0].buildingSetID != station.buildingSetID)
             {
@@ -31,13 +31,20 @@ namespace FireDepartment.Game
         }
 
         /// <summary>Changes the stations in the list of a save. The list is new for each save, its items are the live lots.</summary>
-        internal static void Hide(LotData[] lots)
+        internal static void Hide(LotData[] lots, bool log = true)
         {
-            if (StationContent.Official) return;
+            if (StationContent.Official)
+            {
+                int open = Array.FindAll(lots, lot => lot != null && StationIds.IsFireLot(lot.service, lot.estate)).Length;
+                if (open > 0 && log) ModLog.Info("Fire stations saved as they are, the fire service is not from this mod: " + open);
+                return;
+            }
+            int hidden = 0;
             for (int i = 0; i < lots.Length; i++)
             {
                 LotData live = lots[i];
                 if (live == null || !StationIds.IsFireLot(live.service, live.estate)) continue;
+                hidden++;
                 try
                 {
                     var copy = (LotData)ShallowCopy.Invoke(live, null);
@@ -51,14 +58,13 @@ namespace FireDepartment.Game
                     Hide(live);
                 }
             }
+            if (hidden > 0 && log) ModLog.Info("Fire stations hidden for the save: " + hidden);
         }
 
         private static void Hide(LotData lot) => StationIds.Hide(ref lot.service, ref lot.estate, ref lot.buildingSetID);
 
         /// <summary>Hidden stations of the last loaded city that stay police stations, because this mod is not ready. 0: none.</summary>
         internal static int NotRestored { get; set; }
-
-        private static bool loadSeen; // the patch of the load ran in this session
 
         // Brick stations of the load that runs now. The game reads them before our state of the city is read.
         private static readonly List<BrickStation> pendingBricks = new List<BrickStation>();
@@ -74,7 +80,6 @@ namespace FireDepartment.Game
         /// <summary>Changes the hidden stations of a save back, before the game builds the lots.</summary>
         internal static void Restore(LotData[] lots)
         {
-            loadSeen = true;
             NotRestored = 0;
             pendingBricks.Clear();
             if (!StationContent.Ready)
@@ -103,12 +108,12 @@ namespace FireDepartment.Game
         }
 
         /// <summary>
-        /// The city is loaded and <see cref="Restore(LotData[])"/> never ran, because an update of the game took its patch
-        /// away: counts the stations that are still hidden in the city.
+        /// The city is loaded: counts the stations that are still hidden in it. There are none after a good load. Some stay
+        /// when <see cref="Restore(LotData[])"/> did not run or stopped with an error: the player then gets the notice.
         /// </summary>
-        internal static void CountIfNotPatched()
+        internal static void CountHidden()
         {
-            if (loadSeen || LotManager._ == null) return;
+            if (LotManager._ == null) return;
             int count = 0;
             for (int i = 0; i < City.LotCount; i++)
             {

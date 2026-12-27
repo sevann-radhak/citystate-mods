@@ -23,6 +23,7 @@ namespace FireDepartment.UI
         private OverlayCanvas canvas;
         private FireIcons icons;
         private FireMessages messages;
+        private FireReport report;
         private SafetyMap map;
         private float guideWait, noticeWait;
         private bool savedFiresShown;
@@ -39,6 +40,8 @@ namespace FireDepartment.UI
             ui.canvas = new OverlayCanvas("Fire Department Overlay");
             ui.icons = new FireIcons(ui.canvas);
             ui.messages = new FireMessages(ui.canvas);
+            ModLog.Try("Fire report", () => ui.report = new FireReport(ui.canvas));
+            ui.runner.Ended += (fire, outcome) => ModLog.Try("Fire report", () => ui.report?.OnEnded(ui.runner, fire, outcome));
             ui.runner.Started += fire => ModLog.Try("Fire messages", () => ui.messages.OnStarted(fire));
             ui.runner.Ended += (fire, outcome) => ModLog.Try("Fire messages", () => ui.messages.OnEnded(fire, outcome));
             ui.runner.Ended += (fire, outcome) => ModLog.Try("Vote", () =>
@@ -61,6 +64,15 @@ namespace FireDepartment.UI
             catch (Exception ex)
             {
                 ModLog.Error("Fire messages", ex);
+            }
+
+            try
+            {
+                report?.Tick();
+            }
+            catch (Exception ex)
+            {
+                ModLog.Error("Fire report", ex);
             }
 
             try

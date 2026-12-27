@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using FireDepartment.Core;
 using FireDepartment.Game;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 namespace FireDepartment.UI
@@ -14,6 +15,17 @@ namespace FireDepartment.UI
         private readonly OverlayCanvas canvas;
         private readonly Vector2 size = MainInterface._.alertIconPrefab.rectTransform.rect.size;
         private readonly List<Icon> icons = new List<Icon>();
+
+        private static readonly List<RaycastResult> Hits = new List<RaycastResult>();
+
+        /// <summary>True when the first screen part under the pointer is a fire icon: no window or button is above it.</summary>
+        internal static bool UnderPointer()
+        {
+            EventSystem events = EventSystem.current;
+            if (events == null) return false;
+            events.RaycastAll(new PointerEventData(events) { position = Input.mousePosition }, Hits);
+            return Hits.Count > 0 && Hits[0].gameObject.GetComponent<Mark>() != null;
+        }
 
         internal FireIcons(OverlayCanvas canvas)
         {
@@ -53,7 +65,7 @@ namespace FireDepartment.UI
 
         private Icon Add()
         {
-            var host = new GameObject("Fire icon", typeof(RectTransform), typeof(Image), typeof(Button), typeof(Outline));
+            var host = new GameObject("Fire icon", typeof(RectTransform), typeof(Image), typeof(Button), typeof(Outline), typeof(Mark));
             host.transform.SetParent(canvas.Root, false);
 
             Image image = host.GetComponent<Image>();
@@ -81,6 +93,11 @@ namespace FireDepartment.UI
             bool visible = screen.z > 0f;
             if (icon.Image.enabled != visible) icon.Image.enabled = visible;
             if (visible) icon.Image.rectTransform.position = new Vector3(screen.x, screen.y, 0f);
+        }
+
+        /// <summary>Says that an object is a fire icon.</summary>
+        private sealed class Mark : MonoBehaviour
+        {
         }
 
         private sealed class Icon

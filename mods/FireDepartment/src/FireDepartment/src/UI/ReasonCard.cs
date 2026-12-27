@@ -27,6 +27,8 @@ namespace FireDepartment.UI
 
         private readonly TextMeshProUGUI title, times, reason, advice, risk, answer;
         private readonly Button drillButton;
+        private readonly RectTransform[] belowTimes; // the rows under the times, and their places when the times show
+        private readonly Vector2[] places;
         private readonly Action onStarted;
         private LotUnit lot; // null: no building chosen
         private string whyNoCard; // text key for a chosen building that gets no card
@@ -46,6 +48,8 @@ namespace FireDepartment.UI
             Texts.Fit(drillButton);
             top += DrillHeight;
             answer = Label(kit, content, ref top, 30f, soft: false);
+            belowTimes = new[] { reason.rectTransform, advice.rectTransform, risk.rectTransform, (RectTransform)drillButton.transform, answer.rectTransform };
+            places = Array.ConvertAll(belowTimes, row => row.anchoredPosition);
             Clear();
         }
 
@@ -74,6 +78,7 @@ namespace FireDepartment.UI
 
             title.text = Texts.Get(LevelKey(explained.Level, City.KindOf(lot)));
             times.text = noCover ? "" : Texts.Get("fd_card_times", Round(forecast.Arrival), Round(forecast.Control), Round(forecast.Limit));
+            CloseUp(noCover);
             reason.text = explained.Reason == ExplainReason.Green
                 ? Texts.Get(WhyKey(explained), Round(explained.Margin))
                 : Texts.Get(WhyKey(explained));
@@ -94,6 +99,13 @@ namespace FireDepartment.UI
             advice.text = "";
             risk.text = "";
             drillButton.gameObject.SetActive(false);
+            CloseUp(false);
+        }
+
+        // Without a crew there are no times: the rows below move up, so no empty space stays under the title.
+        private void CloseUp(bool noTimes)
+        {
+            for (int i = 0; i < belowTimes.Length; i++) belowTimes[i].anchoredPosition = places[i] + (noTimes ? new Vector2(0f, HelpHeight) : Vector2.zero);
         }
 
         // The drill on the chosen building. A click closes the panel and moves the camera there, as the random drill does.
@@ -139,7 +151,7 @@ namespace FireDepartment.UI
             }
         }
 
-        private static string WhyKey(Explanation explained)
+        internal static string WhyKey(Explanation explained)
         {
             switch (explained.Reason)
             {
@@ -154,7 +166,7 @@ namespace FireDepartment.UI
         }
 
         // Null when the reason needs no advice.
-        private static string AdviceKey(ExplainReason reason)
+        internal static string AdviceKey(ExplainReason reason)
         {
             switch (reason)
             {

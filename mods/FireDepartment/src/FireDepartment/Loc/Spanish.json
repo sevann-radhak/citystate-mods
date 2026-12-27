@@ -218,7 +218,7 @@
     },
     {
       "key": "fd_new_title",
-      "text": "Novedades de Fire Department"
+      "text": "Novedades de Fire Department {0}"
     },
     {
       "key": "fd_card_hint",
@@ -329,20 +329,20 @@
       "text": "Edificio público"
     },
     {
-      "key": "fd_new_150",
-      "text": "Novedad: haz clic en un edificio del mapa Seguridad contra incendios para ver por qué tiene ese color, y empieza ahí un simulacro. Escuelas, hospitales y comisarías ahora pueden incendiarse. Nunca se queman del todo."
+      "key": "fd_new_160",
+      "text": "Novedad: la escalera sube y lanza agua desde la punta. El humo pasa de gris a negro y a blanco, y salen llamas por las ventanas. Un informe tras cada incendio dice qué mejorar."
     },
     {
-      "key": "fd_new_150_130",
-      "text": "Novedad: haz clic en un edificio del mapa Seguridad contra incendios para ver por qué tiene ese color. Los edificios públicos pueden incendiarse, pero nunca se queman del todo. También nuevo: un parque de bomberos de ladrillo con camiones en sus garajes."
+      "key": "fd_new_160_140",
+      "text": "Novedad: escalera que sube, humo que cambia y llamas en las ventanas. Un informe tras cada incendio. Haz clic en un edificio del mapa Seguridad contra incendios para ver por qué tiene ese color."
     },
     {
-      "key": "fd_new_150_older",
-      "text": "Novedad: haz clic en un edificio para ver por qué tiene ese color. Los edificios públicos pueden incendiarse, pero nunca se queman del todo. También: un parque de bomberos de ladrillo con garajes, simulacros y agua de tus camiones."
+      "key": "fd_new_160_older",
+      "text": "Novedad: parque de ladrillo con camiones en sus garajes, simulacros, escalera que sube y humo que cambia. Un informe tras cada incendio. Haz clic en un edificio para saber el porqué."
     },
     {
-      "key": "fd_new_150_first",
-      "text": "Novedad: camiones de bomberos desde tu propio parque de bomberos de ladrillo. Haz clic en un edificio del mapa Seguridad contra incendios para ver por qué tiene ese color. Los edificios públicos también pueden arder, pero nunca se derrumban."
+      "key": "fd_new_160_first",
+      "text": "Novedad: camiones desde tu propio parque de ladrillo, con una escalera que sube. El humo y las llamas cambian al crecer el fuego. Un informe tras cada incendio dice qué mejorar."
     },
     {
       "key": "fd_guide_2",
@@ -478,11 +478,11 @@
     },
     {
       "key": "fd_lost_text_one",
-      "text": "1 parque de bomberos sigue como comisaría de policía en esta ciudad. Fire Department no pudo iniciarse. Reinicia el juego. Si vuelve a pasar, abre la consola (F7), pulsa Copy y publica el texto en Steam."
+      "text": "1 parque de bomberos sigue como comisaría de policía en esta ciudad. Fire Department no pudo restaurar todos los parques de bomberos. Reinicia el juego. Si vuelve a pasar, abre la consola (F7), pulsa Copy y publica el texto en Steam."
     },
     {
       "key": "fd_lost_text",
-      "text": "{0} parques de bomberos siguen como comisarías de policía en esta ciudad. Fire Department no pudo iniciarse. Reinicia el juego. Si vuelve a pasar, abre la consola (F7), pulsa Copy y publica el texto en Steam."
+      "text": "{0} parques de bomberos siguen como comisarías de policía en esta ciudad. Fire Department no pudo restaurar todos los parques de bomberos. Reinicia el juego. Si vuelve a pasar, abre la consola (F7), pulsa Copy y publica el texto en Steam."
     },
     {
       "key": "fd_vote_title",
@@ -519,6 +519,46 @@
     {
       "key": "fd_nocard_public_off",
       "text": "Los edificios públicos no pueden arder: la opción está desactivada."
+    },
+    {
+      "key": "fd_opt_quality",
+      "text": "Calidad de los efectos"
+    },
+    {
+      "key": "fd_opt_quality_low",
+      "text": "Baja"
+    },
+    {
+      "key": "fd_opt_quality_normal",
+      "text": "Normal"
+    },
+    {
+      "key": "fd_opt_quality_high",
+      "text": "Alta"
+    },
+    {
+      "key": "fd_opt_fire_sounds",
+      "text": "Sonidos en el incendio"
+    },
+    {
+      "key": "fd_report_saved",
+      "text": "Informe del incendio: {0}, a salvo"
+    },
+    {
+      "key": "fd_report_lost",
+      "text": "Informe del incendio: {0}, pérdida total"
+    },
+    {
+      "key": "fd_report_damaged",
+      "text": "Informe del incendio: {0}, con daños"
+    },
+    {
+      "key": "fd_report_times",
+      "text": "Los bomberos llegaron en {0} s. Tenías {1} s."
+    },
+    {
+      "key": "fd_report_late",
+      "text": "Los bomberos necesitaban {0} s para llegar. Tenías {1} s."
     }
   ]
 }

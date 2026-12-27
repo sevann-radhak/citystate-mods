@@ -12,10 +12,10 @@ namespace FireDepartment.Core
         public const int MostReturns = 2;
 
         /// <summary>Version of the mod. Keep in step with the csproj, mod.json and the READMEs.</summary>
-        public const string CurrentVersion = "1.5.0";
+        public const string CurrentVersion = "1.6.0";
 
         /// <summary>The last version with a "What's new" card: players who saw it do not get it again.</summary>
-        public const string NewsVersion = "1.5.0";
+        public const string NewsVersion = "1.6.0";
 
         /// <summary>True when a seen version is older than <paramref name="version"/>. Empty or not a version: 1.0.0, the first one.</summary>
         public static bool IsOlder(string seen, string version)
@@ -26,14 +26,14 @@ namespace FireDepartment.Core
         private static Version Parse(string text) => Version.TryParse(text, out Version parsed) ? parsed : new Version(1, 0, 0);
 
         /// <summary>
-        /// The text key of the "What's new" card for a seen version: one card for the players of 1.3.x, one for 1.1.x and 1.2.x,
-        /// one for the first version of the mod, and no card for the players of 1.4.0 and later, who get the current one.
+        /// The text key of the "What's new" card for a seen version: one card for the players of 1.3.x and 1.4.x, one for 1.1.x and 1.2.x,
+        /// one for the first version of the mod, and the current one for the players of 1.5.0 and later.
         /// </summary>
         public static string NewsText(string seen) =>
-            IsOlder(seen, "1.1.0") ? "fd_new_150_first"
-            : IsOlder(seen, "1.3.0") ? "fd_new_150_older"
-            : IsOlder(seen, "1.4.0") ? "fd_new_150_130"
-            : "fd_new_150";
+            IsOlder(seen, "1.1.0") ? "fd_new_160_first"
+            : IsOlder(seen, "1.3.0") ? "fd_new_160_older"
+            : IsOlder(seen, "1.5.0") ? "fd_new_160_140"
+            : "fd_new_160";
 
         /// <summary>Letters that a player reads in the time of one word, for languages without spaces.</summary>
         private const double LettersPerWord = 2.5;

@@ -16,6 +16,8 @@ namespace FireDepartment.Game
         public bool guideSeen;
         public bool trucks = true;
         public bool siren = true;
+        public bool fireSounds = true; // pump and water at a fire
+        public EffectsQuality effectsQuality = EffectsQuality.Normal; // picture only: never times, results or saves
         public bool giveWay = true;
         public bool spread = true;
         public bool landValue = true;

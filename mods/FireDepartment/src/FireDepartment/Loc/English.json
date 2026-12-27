@@ -218,7 +218,7 @@
     },
     {
       "key": "fd_new_title",
-      "text": "What's new in Fire Department"
+      "text": "What's new in Fire Department {0}"
     },
     {
       "key": "fd_card_hint",
@@ -329,20 +329,20 @@
       "text": "Public building"
     },
     {
-      "key": "fd_new_150",
-      "text": "New: click a building on the Fire safety map to see why it has its colour, and start a drill there. Schools, hospitals and police stations can now catch fire. They never burn down."
+      "key": "fd_new_160",
+      "text": "New: the ladder rises and sprays from its tip. Smoke turns from grey to black to white, and flames break out of windows. A report after each fire tells you what to improve."
     },
     {
-      "key": "fd_new_150_130",
-      "text": "New: click a building on the Fire safety map to see why it has its colour. Public buildings can catch fire, but never burn down. Also new: a brick fire station with trucks in its garages."
+      "key": "fd_new_160_140",
+      "text": "New: a rising ladder, changing smoke and flames at the windows. A report after each fire. Click a building on the Fire safety map to see why it has its colour."
     },
     {
-      "key": "fd_new_150_older",
-      "text": "New: click a building to see why it has its colour. Public buildings can catch fire, but never burn down. Also: a brick station with garages, fire drills and water from your trucks."
+      "key": "fd_new_160_older",
+      "text": "New: a brick station with trucks in its garages, fire drills, a rising ladder and changing smoke. A report after each fire. Click a building on the map to learn why."
     },
     {
-      "key": "fd_new_150_first",
-      "text": "New: fire trucks from your own brick station! Click a building on the Fire safety map to see why it has its colour. Public buildings can burn too, but they never collapse."
+      "key": "fd_new_160_first",
+      "text": "New: fire trucks from your own brick station, with a ladder that rises! Smoke and flames change as the fire grows. A report after each fire tells you what to improve."
     },
     {
       "key": "fd_guide_2",
@@ -478,11 +478,11 @@
     },
     {
       "key": "fd_lost_text_one",
-      "text": "1 fire station still shows as a police station in this city. Fire Department could not start. Restart the game. If it happens again, open the console (F7), press Copy and post the text on Steam."
+      "text": "1 fire station still shows as a police station in this city. Fire Department could not restore all fire stations. Restart the game. If it happens again, open the console (F7), press Copy and post the text on Steam."
     },
     {
       "key": "fd_lost_text",
-      "text": "{0} fire stations still show as police stations in this city. Fire Department could not start. Restart the game. If it happens again, open the console (F7), press Copy and post the text on Steam."
+      "text": "{0} fire stations still show as police stations in this city. Fire Department could not restore all fire stations. Restart the game. If it happens again, open the console (F7), press Copy and post the text on Steam."
     },
     {
       "key": "fd_vote_title",
@@ -519,6 +519,46 @@
     {
       "key": "fd_nocard_public_off",
       "text": "Public buildings cannot burn: the option is off."
+    },
+    {
+      "key": "fd_opt_quality",
+      "text": "Effects quality"
+    },
+    {
+      "key": "fd_opt_quality_low",
+      "text": "Low"
+    },
+    {
+      "key": "fd_opt_quality_normal",
+      "text": "Normal"
+    },
+    {
+      "key": "fd_opt_quality_high",
+      "text": "High"
+    },
+    {
+      "key": "fd_opt_fire_sounds",
+      "text": "Sounds at the fire"
+    },
+    {
+      "key": "fd_report_saved",
+      "text": "Fire report: {0} saved"
+    },
+    {
+      "key": "fd_report_lost",
+      "text": "Fire report: {0} lost"
+    },
+    {
+      "key": "fd_report_damaged",
+      "text": "Fire report: {0} damaged"
+    },
+    {
+      "key": "fd_report_times",
+      "text": "The crew arrived in {0} s. Time you had: {1} s."
+    },
+    {
+      "key": "fd_report_late",
+      "text": "The crew needed {0} s to get there. Time you had: {1} s."
     }
   ]
 }

@@ -218,7 +218,7 @@
     },
     {
       "key": "fd_new_title",
-      "text": "Novidades do Fire Department"
+      "text": "Novidades do Fire Department {0}"
     },
     {
       "key": "fd_card_hint",
@@ -329,20 +329,20 @@
       "text": "Edifício público"
     },
     {
-      "key": "fd_new_150",
-      "text": "Novidade: clique em um edifício no mapa Segurança contra incêndios para ver por que ele tem essa cor, e inicie um exercício ali. Escolas, hospitais e delegacias agora podem pegar fogo. Eles nunca são destruídos."
+      "key": "fd_new_160",
+      "text": "Novidade: a escada sobe e lança água pela ponta. A fumaça passa de cinza a preta e a branca, e as chamas saem pelas janelas. Um relatório após cada incêndio diz o que melhorar."
     },
     {
-      "key": "fd_new_150_130",
-      "text": "Novidade: clique em um edifício no mapa Segurança contra incêndios para ver por que ele tem essa cor. Edifícios públicos podem pegar fogo, mas nunca são destruídos. Também novo: um quartel de tijolos com caminhões nas garagens."
+      "key": "fd_new_160_140",
+      "text": "Novidade: escada que sobe, fumaça que muda e chamas nas janelas. Um relatório após cada incêndio. Clique num prédio no mapa de segurança contra incêndios para ver por que tem essa cor."
     },
     {
-      "key": "fd_new_150_older",
-      "text": "Novidade: clique em um edifício para ver por que ele tem essa cor. Edifícios públicos podem pegar fogo, mas nunca são destruídos. Também: um quartel de tijolos com garagens, exercícios de incêndio e água dos seus caminhões."
+      "key": "fd_new_160_older",
+      "text": "Novidade: quartel de tijolos com caminhões nas garagens, simulados, escada que sobe e fumaça que muda. Um relatório após cada incêndio. Clique num prédio para saber o motivo."
     },
     {
-      "key": "fd_new_150_first",
-      "text": "Novidade: caminhões de bombeiros do seu próprio quartel de tijolos! Clique em um edifício no mapa Segurança contra incêndios para ver por que ele tem essa cor. Edifícios públicos também podem queimar, mas nunca desabam."
+      "key": "fd_new_160_first",
+      "text": "Novidade: caminhões saem do seu próprio quartel de tijolos, com uma escada que sobe! Fumaça e chamas mudam conforme o fogo cresce. Um relatório após cada incêndio diz o que melhorar."
     },
     {
       "key": "fd_guide_2",
@@ -478,11 +478,11 @@
     },
     {
       "key": "fd_lost_text_one",
-      "text": "1 quartel de bombeiros continua como delegacia de polícia nesta cidade. O Fire Department não conseguiu iniciar. Reinicie o jogo. Se acontecer de novo, abra o console (F7), pressione Copy e publique o texto no Steam."
+      "text": "1 quartel de bombeiros continua como delegacia de polícia nesta cidade. O Fire Department não conseguiu restaurar todos os quartéis. Reinicie o jogo. Se acontecer de novo, abra o console (F7), pressione Copy e publique o texto no Steam."
     },
     {
       "key": "fd_lost_text",
-      "text": "{0} quartéis de bombeiros continuam como delegacias de polícia nesta cidade. O Fire Department não conseguiu iniciar. Reinicie o jogo. Se acontecer de novo, abra o console (F7), pressione Copy e publique o texto no Steam."
+      "text": "{0} quartéis de bombeiros continuam como delegacias de polícia nesta cidade. O Fire Department não conseguiu restaurar todos os quartéis. Reinicie o jogo. Se acontecer de novo, abra o console (F7), pressione Copy e publique o texto no Steam."
     },
     {
       "key": "fd_vote_title",
@@ -519,6 +519,46 @@
     {
       "key": "fd_nocard_public_off",
       "text": "Os edifícios públicos não podem pegar fogo: a opção está desativada."
+    },
+    {
+      "key": "fd_opt_quality",
+      "text": "Qualidade dos efeitos"
+    },
+    {
+      "key": "fd_opt_quality_low",
+      "text": "Baixa"
+    },
+    {
+      "key": "fd_opt_quality_normal",
+      "text": "Normal"
+    },
+    {
+      "key": "fd_opt_quality_high",
+      "text": "Alta"
+    },
+    {
+      "key": "fd_opt_fire_sounds",
+      "text": "Sons no local do incêndio"
+    },
+    {
+      "key": "fd_report_saved",
+      "text": "Relatório do incêndio: {0}, a salvo"
+    },
+    {
+      "key": "fd_report_lost",
+      "text": "Relatório do incêndio: {0}, perda total"
+    },
+    {
+      "key": "fd_report_damaged",
+      "text": "Relatório do incêndio: {0}, com danos"
+    },
+    {
+      "key": "fd_report_times",
+      "text": "Os bombeiros chegaram em {0} s. Tempo que você tinha: {1} s."
+    },
+    {
+      "key": "fd_report_late",
+      "text": "Os bombeiros precisavam de {0} s para chegar. Tempo que você tinha: {1} s."
     }
   ]
 }

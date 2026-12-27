@@ -42,6 +42,9 @@ namespace FireDepartment.Game
             Add(harmony, typeof(LotUtils), nameof(LotUtils.UpdateRealtimeStats), new[] { typeof(LotUnit), typeof(Color) }, prefix: nameof(BeforeUpdateRealtimeStats));
             Add(harmony, typeof(TrafficManager), nameof(TrafficManager.IsLaneClear),
                 new[] { typeof(Vector2Int), typeof(Vector2Int), typeof(float), typeof(float), typeof(float), typeof(int), typeof(bool).MakeByRefType() }, postfix: nameof(AfterIsLaneClear));
+            // The wheel and the right drag of the camera work with the pointer on a fire icon. Its click stays a click on the icon.
+            Add(harmony, typeof(Metropolis_Camera), "HandleScrollWheelZoom", prefix: nameof(BeforeWheelZoom), postfix: nameof(AfterCameraInput));
+            Add(harmony, typeof(Metropolis_Camera), "HandlePan", prefix: nameof(BeforePan), postfix: nameof(AfterCameraInput));
             Add(harmony, typeof(Economy), nameof(Economy.DevelopLot), prefix: nameof(BeforeDevelopLot));
             Add(harmony, typeof(VPIGBuildingRecordBuilder), nameof(VPIGBuildingRecordBuilder.ResolveColor), new[] { typeof(LotUnit) }, postfix: nameof(AfterResolveColor));
             Add(harmony, typeof(VPIGBuildingRecordBuilder), nameof(VPIGBuildingRecordBuilder.ResolveWeathering), new[] { typeof(LotUnit) }, postfix: nameof(AfterResolveWeathering));
@@ -175,6 +178,48 @@ namespace FireDepartment.Game
                 __result = false;
             }
             return false;
+        }
+
+        // ---------- camera: a fire icon does not stop the wheel and the right drag ----------
+
+        // The camera does neither while the pointer is on the screen parts, and a fire icon is one of them.
+        // Only these two camera methods see the pointer as on the city: the clicks of the game do not change.
+        private static void BeforeWheelZoom(out bool __state)
+        {
+            __state = false;
+            try
+            {
+                if (Raycaster.overUI && Input.mouseScrollDelta.y != 0f) __state = LetThrough();
+            }
+            catch (Exception ex)
+            {
+                ModLog.Error("Zoom on a fire icon", ex);
+            }
+        }
+
+        private static void BeforePan(out bool __state)
+        {
+            __state = false;
+            try
+            {
+                if (Raycaster.overUI && SGInput._.GetAction(PlayerInputAction.SecondaryAction)) __state = LetThrough();
+            }
+            catch (Exception ex)
+            {
+                ModLog.Error("Camera drag on a fire icon", ex);
+            }
+        }
+
+        private static bool LetThrough()
+        {
+            if (!FireIcons.UnderPointer()) return false;
+            Raycaster.overUI = false;
+            return true;
+        }
+
+        private static void AfterCameraInput(bool __state)
+        {
+            if (__state) Raycaster.overUI = true;
         }
 
         // ---------- burned lots and burning buildings: no new building ----------

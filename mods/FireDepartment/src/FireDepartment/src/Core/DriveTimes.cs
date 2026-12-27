@@ -40,22 +40,84 @@ namespace FireDepartment.Core
         /// <summary>Seconds from the start to the end.</summary>
         public double Total => times[times.Length - 1];
 
-        /// <summary>Drive that ends exactly at this many seconds. Average speed above 110 km/h: starts later.</summary>
-        public static DriveTimes Exact(RoadPath path, double seconds)
+        /// <summary>
+        /// Drive that ends exactly at this many seconds. Average speed above 110 km/h: starts later.
+        /// <paramref name="junctions"/> (optional): first and last metre of each junction, in metres of <paramref name="path"/> as passed in.
+        /// A caller that cuts the path must shift these metres by the cut. Inside a junction the speed
+        /// weight is half of the value without it; the total time is still exactly <paramref name="seconds"/>. Without the list the
+        /// result is the same as before. A junction that ends before the start of the drive is ignored.
+        /// Road points are added 10 m before and after each junction and once between two junctions, so a path with few points still slows down.
+        /// The top speed is kept at or below the larger of 110 km/h and the top speed without junctions: when the half factor would
+        /// break that, the smallest factor in [0.5, 1] that holds it is used (bisection). If even factor 1 breaks it, the drive has no junctions.
+        /// </summary>
+        public static DriveTimes Exact(RoadPath path, double seconds, IReadOnlyList<(double From, double To)> junctions = null)
         {
             if (path == null) throw new ArgumentNullException(nameof(path));
             if (!(seconds > 0)) throw new ArgumentOutOfRangeException(nameof(seconds), "The time must be above 0.");
+            if (junctions != null)
+            {
+                foreach (var junction in junctions)
+                {
+                    if (!(junction.From <= junction.To)) throw new ArgumentException("Each junction ends after it starts.", nameof(junctions));
+                }
+            }
 
             double offset = Math.Max(0.0, path.Length - MaxSpeed * seconds);
-            RoadPath part = offset > 0.0 ? RoadPath.Cut(path, offset) : path;
+            var ahead = new List<(double From, double To)>();
+            if (junctions != null)
+            {
+                foreach (var junction in junctions)
+                {
+                    if (junction.To >= offset) ahead.Add(junction);
+                }
+            }
+
+            DriveTimes plain = Build(path, seconds, offset, null, 1.0);
+            if (ahead.Count == 0) return plain;
+
+            double limit = Math.Max(MaxSpeed, plain.TopSpeed());
+            DriveTimes half = Build(path, seconds, offset, ahead, JunctionFactor);
+            if (half.TopSpeed() <= limit) return half;
+
+            DriveTimes whole = Build(path, seconds, offset, ahead, 1.0);
+            if (whole.TopSpeed() > limit) return plain;
+
+            double low = JunctionFactor, high = 1.0;
+            for (int step = 0; step < FactorSteps; step++)
+            {
+                double middle = (low + high) / 2.0;
+                if (Build(path, seconds, offset, ahead, middle).TopSpeed() <= limit) high = middle;
+                else low = middle;
+            }
+            return Build(path, seconds, offset, ahead, high);
+        }
+
+        // Drive with the junction weight factor, from the start offset on. Every junction here ends at or after the offset.
+        private static DriveTimes Build(RoadPath path, double seconds, double offset, IReadOnlyList<(double From, double To)> junctions, double factor)
+        {
+            bool withJunctions = junctions != null && junctions.Count > 0;
+            RoadPath whole = withJunctions ? WithJunctionEnds(path, junctions) : path;
+            RoadPath part = offset > 0.0 ? RoadPath.Cut(whole, offset) : whole;
 
             var ones = new double[part.Count];
-            for (int i = 0; i < ones.Length; i++) ones[i] = 1.0;
+            for (int i = 0; i < ones.Length; i++) ones[i] = withJunctions && InJunction(part.DistanceOf(i) + offset, junctions) ? factor : 1.0;
             double[] time = Times(part, Weights(part, ones));
 
             double scale = seconds / time[time.Length - 1];
             for (int i = 0; i < time.Length; i++) time[i] *= scale;
             return new DriveTimes(part, offset, time);
+        }
+
+        // Highest speed of the drive, in metres per second: the fastest segment.
+        private double TopSpeed()
+        {
+            double top = 0.0;
+            for (int i = 0; i < times.Length - 1; i++)
+            {
+                double seconds = times[i + 1] - times[i];
+                if (seconds > 0.0) top = Math.Max(top, (distances[i + 1] - distances[i]) / seconds);
+            }
+            return top;
         }
 
         /// <summary>Drive with a speed in m/s at each point. No fixed end. Every speed must be above 0.</summary>
@@ -102,6 +164,84 @@ namespace FireDepartment.Core
         {
             int i = Segment(distances, Math.Clamp(distance - startOffset, 0.0, cutPath.Length));
             return (distances[i + 1] - distances[i]) / (times[i + 1] - times[i]);
+        }
+
+        // Speed weight inside a junction, as a share of the weight without it: the start of the search.
+        private const double JunctionFactor = 0.5;
+
+        // Steps of the bisection for the factor between 0.5 and 1 (the width halves each step).
+        private const int FactorSteps = 40;
+
+        // Road points this far before and after each junction, and one in the middle between two junctions.
+        private const double NearJunctionMetres = 10.0;
+
+        // Metres within which a distance counts as the end of a junction.
+        private const double Tolerance = 1e-9;
+
+        // True when a distance on the whole path is inside one of the junctions (ends included).
+        private static bool InJunction(double distance, IReadOnlyList<(double From, double To)> junctions)
+        {
+            foreach (var junction in junctions)
+            {
+                if (distance >= junction.From - Tolerance && distance <= junction.To + Tolerance) return true;
+            }
+            return false;
+        }
+
+        // Same path with a point at the first and last metre of each junction, 10 m before and after each, and one between two junctions,
+        // so that a junction on a long straight counts and a path with few points still slows down.
+        private static RoadPath WithJunctionEnds(RoadPath path, IReadOnlyList<(double From, double To)> junctions)
+        {
+            var ends = new List<double>();
+            var sorted = new List<(double From, double To)>(junctions);
+            sorted.Sort((a, b) => a.From.CompareTo(b.From));
+            foreach (var junction in sorted)
+            {
+                AddEnd(ends, path, junction.From);
+                AddEnd(ends, path, junction.To);
+                AddEnd(ends, path, junction.From - NearJunctionMetres);
+                AddEnd(ends, path, junction.To + NearJunctionMetres);
+            }
+            for (int k = 1; k < sorted.Count; k++)
+            {
+                double before = sorted[k - 1].To, after = sorted[k].From;
+                if (after > before) AddEnd(ends, path, (before + after) / 2.0);
+            }
+            ends.Sort();
+
+            var points = new List<RoadPoint>(path.Count + ends.Count);
+            int next = 0;
+            for (int i = 0; i < path.Count; i++)
+            {
+                while (next < ends.Count && ends[next] < path.DistanceOf(i) - Tolerance)
+                {
+                    points.Add(path.At(ends[next]));
+                    next++;
+                }
+                points.Add(path.PointOf(i));
+            }
+            while (next < ends.Count)
+            {
+                points.Add(path.At(ends[next]));
+                next++;
+            }
+            return new RoadPath(points);
+        }
+
+        // Adds a junction end inside the path. Not at the start or the end, and not closer than a road point's minimum step to a point
+        // or to another end: RoadPath would drop the closer one and change the length.
+        private static void AddEnd(List<double> ends, RoadPath path, double metres)
+        {
+            if (!(metres > Tolerance && metres < path.Length - Tolerance)) return;
+            for (int i = 0; i < path.Count; i++)
+            {
+                if (Math.Abs(path.DistanceOf(i) - metres) < RoadPath.MinStep) return;
+            }
+            foreach (double end in ends)
+            {
+                if (Math.Abs(end - metres) < RoadPath.MinStep) return;
+            }
+            ends.Add(metres);
         }
 
         // Seconds from the start of the path to each point.

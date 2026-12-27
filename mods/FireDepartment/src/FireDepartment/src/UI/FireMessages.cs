@@ -15,9 +15,9 @@ namespace FireDepartment.UI
     internal sealed class FireMessages
     {
         // Sizes are canvas units of the game (reference 3840 x 2160).
-        private const float TopBarHeight = 200f;
-        private const float LineHeight = 84f;
-        private const float LineGap = 12f;
+        internal const float TopBarHeight = 200f;
+        internal const float LineHeight = 84f;
+        internal const float LineGap = 12f;
         private const float IconSize = 56f;
         private const float TextSize = 38f;
         private const float TextStart = 100f;
