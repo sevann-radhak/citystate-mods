@@ -329,20 +329,24 @@
       "text": "Openbaar gebouw"
     },
     {
-      "key": "fd_new_160",
-      "text": "Nieuw: de ladder gaat omhoog en spuit vanaf de top. De rook gaat van grijs naar zwart naar wit en vlammen slaan uit de ramen. Na elke brand zegt een rapport wat beter kan."
+      "key": "fd_new_170",
+      "text": "Nieuw: meldkamerradio, je hoort de centralist en de ploegen. Nieuwe branden wachten terwijl een nieuwe kazerne personeel krijgt."
     },
     {
-      "key": "fd_new_160_140",
-      "text": "Nieuw: een ladder die omhoog gaat, veranderende rook en vlammen uit de ramen. Na elke brand een rapport. Klik op een gebouw op de brandveiligheidskaart om de kleur te begrijpen."
+      "key": "fd_new_170_150",
+      "text": "Nieuw: meldkamerradio, een ladder die omhoog gaat, veranderende rook en vlammen, en een rapport na elke brand."
     },
     {
-      "key": "fd_new_160_older",
-      "text": "Nieuw: een bakstenen kazerne met wagens in de garages, brandoefeningen, een uitschuifbare ladder en veranderende rook. Na elke brand een rapport. Klik op een gebouw voor de reden."
+      "key": "fd_new_170_140",
+      "text": "Nieuw: meldkamerradio, een ladder die omhoog gaat, veranderende rook en vlammen en een rapport na elke brand. Klik op een gebouw op de kaart om te zien waarom."
     },
     {
-      "key": "fd_new_160_first",
-      "text": "Nieuw: brandweerwagens uit je eigen bakstenen kazerne, met een ladder die omhoog gaat! Rook en vlammen veranderen als de brand groeit. Na elke brand zegt een rapport wat beter kan."
+      "key": "fd_new_170_older",
+      "text": "Nieuw: meldkamerradio, een bakstenen kazerne met wagens in de garages, brandoefeningen, een ladder, veranderende rook en een rapport na elke brand."
+    },
+    {
+      "key": "fd_new_170_first",
+      "text": "Nieuw: wagens uit je eigen bakstenen kazerne, een ladder die omhoog gaat, meldkamerradio, veranderende rook en een rapport na elke brand."
     },
     {
       "key": "fd_guide_2",
@@ -539,6 +543,30 @@
     {
       "key": "fd_opt_fire_sounds",
       "text": "Geluiden bij de brand"
+    },
+    {
+      "key": "fd_opt_radio",
+      "text": "Meldkamerradio (Engelse stemmen)"
+    },
+    {
+      "key": "fd_opt_radio_volume",
+      "text": "Radiovolume"
+    },
+    {
+      "key": "fd_opt_radio_calls",
+      "text": "Radio-oproepen"
+    },
+    {
+      "key": "fd_opt_radio_calls_all",
+      "text": "Alles"
+    },
+    {
+      "key": "fd_opt_radio_calls_alarm",
+      "text": "Alleen het alarm"
+    },
+    {
+      "key": "fd_opt_radio_calls_large",
+      "text": "Alleen grote en extreme branden"
     },
     {
       "key": "fd_report_saved",

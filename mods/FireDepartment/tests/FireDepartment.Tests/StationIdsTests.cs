@@ -82,6 +82,19 @@ namespace FireDepartment.Tests
             Assert.Equal(StationIds.BrickStyle, style);
         }
 
+        [Theory]
+        [InlineData(false, false, false, "", true)] // the fire service is from this mod
+        [InlineData(true, false, false, "", false)] // another mod's station
+        [InlineData(true, false, false, "other/style", false)]
+        [InlineData(true, false, true, "", true)] // ours in the file, the restore cleared the ID
+        [InlineData(true, false, false, StationIds.BrickStyle, true)]
+        [InlineData(true, true, true, "", false)] // stations of the game can always be loaded
+        public void A_station_of_this_mod_is_hidden_also_when_another_mod_owns_the_service(
+            bool official, bool gameStations, bool wasOurs, string styleId, bool expected)
+        {
+            Assert.Equal(expected, StationIds.MustHide(official, gameStations, wasOurs, styleId));
+        }
+
         [Fact]
         public void The_brick_id_is_never_the_id_of_a_numbered_style()
         {

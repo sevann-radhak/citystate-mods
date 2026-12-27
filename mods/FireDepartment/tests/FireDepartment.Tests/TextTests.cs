@@ -61,6 +61,8 @@ namespace FireDepartment.Tests
         [InlineData("1.3.0")]
         [InlineData("1.3.2")]
         [InlineData("1.4.0")]
+        [InlineData("1.5.0")]
+        [InlineData("1.6.0")]
         public void Each_last_seen_version_reads_its_English_news_in_15_seconds(string seen)
         {
             double seconds = GuideRules.Seconds(new[] { Languages["English"][GuideRules.NewsText(seen)] });
@@ -71,7 +73,7 @@ namespace FireDepartment.Tests
         [MemberData(nameof(AllLanguages))]
         public void What_s_new_takes_15_seconds_at_most(string language)
         {
-            foreach (string key in new[] { "fd_new_160", "fd_new_160_140", "fd_new_160_older", "fd_new_160_first" })
+            foreach (string key in new[] { "fd_new_170", "fd_new_170_150", "fd_new_170_140", "fd_new_170_older", "fd_new_170_first" })
             {
                 double seconds = GuideRules.Seconds(new[] { Languages[language][key] });
                 Assert.True(seconds <= GuideRules.MaxNewsSeconds, $"{language} {key}: {seconds:0.0} s");

@@ -329,20 +329,24 @@
       "text": "Öffentliches Gebäude"
     },
     {
-      "key": "fd_new_160",
-      "text": "Neu: Die Drehleiter fährt aus und spritzt von der Spitze. Der Rauch wird von grau zu schwarz zu weiß, Flammen schlagen aus den Fenstern. Ein Bericht nach jedem Brand zeigt, was du verbessern kannst."
+      "key": "fd_new_170",
+      "text": "Neu: Leitstellenfunk, du hörst Disponent und Mannschaften. Neue Brände warten, während eine neue Wache ihr Personal bekommt."
     },
     {
-      "key": "fd_new_160_140",
-      "text": "Neu: ausfahrende Drehleiter, wechselnder Rauch und Flammen an den Fenstern. Ein Bericht nach jedem Brand. Klicke auf ein Gebäude in der Brandschutzkarte, um seine Farbe zu verstehen."
+      "key": "fd_new_170_150",
+      "text": "Neu: Leitstellenfunk, ausfahrende Drehleiter, wechselnder Rauch und Flammen und ein Bericht nach jedem Brand."
     },
     {
-      "key": "fd_new_160_older",
-      "text": "Neu: Backsteinwache mit Fahrzeugen in den Garagen, Brandübungen, ausfahrende Drehleiter und wechselnder Rauch. Ein Bericht nach jedem Brand. Klicke auf ein Gebäude, um den Grund zu sehen."
+      "key": "fd_new_170_140",
+      "text": "Neu: Leitstellenfunk, Drehleiter, wechselnder Rauch und Flammen, Bericht nach jedem Brand. Klicke ein Gebäude auf der Karte an, um den Grund zu sehen."
     },
     {
-      "key": "fd_new_160_first",
-      "text": "Neu: Löschfahrzeuge aus deiner eigenen Backsteinwache, mit ausfahrender Drehleiter! Rauch und Flammen ändern sich mit dem Brand. Ein Bericht nach jedem Brand zeigt, was du verbessern kannst."
+      "key": "fd_new_170_older",
+      "text": "Neu: Leitstellenfunk, Backsteinwache mit Fahrzeugen in den Garagen, Brandübungen, Drehleiter, wechselnder Rauch und ein Bericht nach jedem Brand."
+    },
+    {
+      "key": "fd_new_170_first",
+      "text": "Neu: Löschfahrzeuge aus deiner eigenen Backsteinwache, Drehleiter, Leitstellenfunk, wechselnder Rauch und ein Bericht nach jedem Brand."
     },
     {
       "key": "fd_guide_2",
@@ -539,6 +543,30 @@
     {
       "key": "fd_opt_fire_sounds",
       "text": "Geräusche am Brandort"
+    },
+    {
+      "key": "fd_opt_radio",
+      "text": "Leitstellenfunk (englische Stimmen)"
+    },
+    {
+      "key": "fd_opt_radio_volume",
+      "text": "Funklautstärke"
+    },
+    {
+      "key": "fd_opt_radio_calls",
+      "text": "Funksprüche"
+    },
+    {
+      "key": "fd_opt_radio_calls_all",
+      "text": "Alle"
+    },
+    {
+      "key": "fd_opt_radio_calls_alarm",
+      "text": "Nur der Alarm"
+    },
+    {
+      "key": "fd_opt_radio_calls_large",
+      "text": "Nur große und extreme Brände"
     },
     {
       "key": "fd_report_saved",

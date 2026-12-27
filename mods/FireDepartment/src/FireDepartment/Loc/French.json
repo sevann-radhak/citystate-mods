@@ -329,20 +329,24 @@
       "text": "Bâtiment public"
     },
     {
-      "key": "fd_new_160",
-      "text": "Nouveau : l'échelle se lève et arrose depuis sa pointe. La fumée passe du gris au noir puis au blanc, et des flammes sortent des fenêtres. Un rapport après chaque incendie dit quoi améliorer."
+      "key": "fd_new_170",
+      "text": "Nouveau : la radio de la centrale, avec l'opérateur et les équipages. Les nouveaux feux attendent qu'une nouvelle caserne ait son personnel."
     },
     {
-      "key": "fd_new_160_140",
-      "text": "Nouveau : une échelle qui se lève, une fumée qui change et des flammes aux fenêtres. Un rapport après chaque incendie. Cliquez sur un bâtiment de la carte de sécurité incendie pour comprendre sa couleur."
+      "key": "fd_new_170_150",
+      "text": "Nouveau : radio de la centrale, échelle qui se lève, fumée et flammes qui changent, et un rapport après chaque incendie."
     },
     {
-      "key": "fd_new_160_older",
-      "text": "Nouveau : une caserne en brique avec ses camions au garage, des exercices, une échelle qui se lève et une fumée qui change. Un rapport après chaque incendie. Cliquez sur un bâtiment pour savoir pourquoi."
+      "key": "fd_new_170_140",
+      "text": "Nouveau : radio, échelle qui se lève, fumée et flammes qui changent, rapport après chaque incendie. Cliquez un bâtiment sur la carte pour savoir pourquoi."
     },
     {
-      "key": "fd_new_160_first",
-      "text": "Nouveau : des camions partent de votre caserne en brique, avec une échelle qui se lève ! Fumée et flammes changent quand le feu grandit. Un rapport après chaque incendie dit quoi améliorer."
+      "key": "fd_new_170_older",
+      "text": "Nouveau : radio, caserne en brique avec camions au garage, exercices d'incendie, échelle qui se lève, fumée qui change et rapport après chaque feu."
+    },
+    {
+      "key": "fd_new_170_first",
+      "text": "Nouveau : des camions partent de votre caserne en brique, échelle qui se lève, radio, fumée qui change et rapport après chaque incendie."
     },
     {
       "key": "fd_guide_2",
@@ -539,6 +543,30 @@
     {
       "key": "fd_opt_fire_sounds",
       "text": "Sons sur le lieu de l'incendie"
+    },
+    {
+      "key": "fd_opt_radio",
+      "text": "Radio de la centrale (voix en anglais)"
+    },
+    {
+      "key": "fd_opt_radio_volume",
+      "text": "Volume de la radio"
+    },
+    {
+      "key": "fd_opt_radio_calls",
+      "text": "Appels radio"
+    },
+    {
+      "key": "fd_opt_radio_calls_all",
+      "text": "Tous"
+    },
+    {
+      "key": "fd_opt_radio_calls_alarm",
+      "text": "Alarme seulement"
+    },
+    {
+      "key": "fd_opt_radio_calls_large",
+      "text": "Seulement les grands incendies et les incendies extrêmes"
     },
     {
       "key": "fd_report_saved",

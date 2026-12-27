@@ -110,6 +110,22 @@ namespace FireDepartment.Game
 
         private void UpdateTraffic() => ModLog.Try("Traffic", updateTraffic);
 
+        /// <summary>Metres from this point to the nearest truck that is on the screen or close to it; infinite without one.</summary>
+        internal float NearestMetres(Vector3 eye)
+        {
+            float nearestMetres = float.PositiveInfinity;
+            for (int i = 0; i < runs.Count; i++)
+            {
+                TruckObject[] trucks = runs[i].Trucks;
+                for (int k = 0; k < trucks.Length; k++)
+                {
+                    if (trucks[k] == null || !trucks[k].Visible) continue;
+                    nearestMetres = Mathf.Min(nearestMetres, Vector3.Distance(eye, trucks[k].Root.transform.position));
+                }
+            }
+            return nearestMetres;
+        }
+
         /// <summary>Each frame, after the fires.</summary>
         private void Update()
         {
