@@ -385,6 +385,13 @@ namespace CityAdvisor.ContractTests
             WithGame(_ => NeedAll(GameMembers.Widening));
         }
 
+        /// <summary>2.2.1: what the map icons (wheel zoom) and the right click read.</summary>
+        [Fact]
+        public void MapInputMembersExistInTheGame()
+        {
+            WithGame(_ => NeedAll(GameMembers.MapInput));
+        }
+
         /// <summary>Design 4.9 (P3): the numbers of the build rules that the list takes as they are.</summary>
         [Fact]
         public void TheNumbersOfTheBuildRulesAreTheOnesOfTheList()

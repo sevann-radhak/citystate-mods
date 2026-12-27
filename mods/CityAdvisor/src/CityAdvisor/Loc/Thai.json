@@ -5813,6 +5813,14 @@
       "text": "คลิกบ้าน แล้วคลิก เรื่องราว: งาน การเดินทาง โรงเรียน และสิ่งที่ฉุดรั้ง"
     },
     {
+      "key": "cityadvisor.whatsnew.v221.mouse.title",
+      "text": "เมาส์บนแผนที่"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v221.mouse.body",
+      "text": "ล้อเมาส์ซูมได้แม้อยู่เหนือไอคอน คลิกขวาเพื่อปิดหน้าต่างของม็อด"
+    },
+    {
       "key": "cityadvisor.contract.story",
       "text": "เรื่องราวของครัวเรือน"
     }

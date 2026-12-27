@@ -2,7 +2,15 @@
 
 A read-only advisor for Citystate Metropolis. It shows public services, explains problems, and proposes where to build next. It never changes the city.
 
-**Version:** 2.2.0 · **Languages:** 14 · **Tests:** 2341 (+33 local contract tests) · **License:** MIT
+**Version:** 2.2.1 · **Languages:** 14 · **Tests:** 2355 (+34 local contract tests) · **License:** MIT
+
+## Changes in 2.2.1
+
+- **Service areas follow the ground.** The 400 m areas take the height of the terrain, so a slope no longer cuts them or makes them blink as the camera moves. The heights are read once and kept. They are read again in a new city and each time a game tool or menu closes, because a tool can move earth.
+- **Preview area of a plan.** The area of a planned building stays on the map when the camera moves. It used to disappear when the rings were off.
+- **The wheel zooms over the map icons.** The icon keeps the click, so the building behind it is not selected; the zoom is the game's own, with its speed and limits.
+- **A right click closes the window.** Each right click clears one thing: the plan, the vehicle card, the selection, and then the City Advisor window. A right click on a card, on the game's interface or on another mod's window does nothing. Dragging the camera closes nothing.
+- **Tutorials.** What's new: one 2.2.1 card, shown after the 2.2.0 story to players from 2.1.0 or 2.2.0. The news still takes at most 15 s from any older version.
 
 ## Changes in 2.2.0
 
@@ -22,6 +30,7 @@ A read-only advisor for Citystate Metropolis. It shows public services, explains
 
 ## Coming next
 
+- **Bus advice that is easier to follow.** The steps, the line number and the exact lanes stay on the map while you use the game's lane editor.
 - **A yearly report of your city.** Its achievements, its problems and what changed in the year, told like a newspaper.
 
 Plans can change. Tell me in the Steam comments what you want to see next!
@@ -255,7 +264,7 @@ From a full playtest of a new city up to star 2 (11,000 residents).
 | F6 | Show or hide everything the mod draws on the map. On again: only what the filters and "Keep filter" give. The panel button "Show/Hide (F6)" does the same |
 
 The panel and markers hide while another game menu is open, and when the game UI is hidden (U).
-Escape and a right click without dragging the camera clear the mod's selection first; with nothing to clear, Escape opens the game menu as usual.
+A right click, without dragging the camera, goes back one step: the plan, the vehicle card, the selection and then the City Advisor window. Escape closes the open window first.
 
 ## Build and deploy (Windows)
 

@@ -5809,6 +5809,14 @@
       "text": "Click a home, then Story: work, trip, school and what holds it back."
     },
     {
+      "key": "cityadvisor.whatsnew.v221.mouse.title",
+      "text": "Mouse on the map"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v221.mouse.body",
+      "text": "The wheel zooms over the icons. A right click closes this mod's window."
+    },
+    {
       "key": "cityadvisor.contract.story",
       "text": "household story"
     }

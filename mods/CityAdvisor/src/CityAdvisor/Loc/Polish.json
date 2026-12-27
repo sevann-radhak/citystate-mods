@@ -5813,6 +5813,14 @@
       "text": "Kliknij dom, potem Historia: praca, dojazd, szkoła i to, co je hamuje."
     },
     {
+      "key": "cityadvisor.whatsnew.v221.mouse.title",
+      "text": "Mysz na mapie"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v221.mouse.body",
+      "text": "Kółko przybliża także nad ikonami. Prawy przycisk zamyka okno moda."
+    },
+    {
       "key": "cityadvisor.contract.story",
       "text": "historia gospodarstwa domowego"
     }

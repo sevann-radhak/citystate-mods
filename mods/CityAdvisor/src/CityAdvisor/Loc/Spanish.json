@@ -5809,6 +5809,14 @@
       "text": "Haz clic en una vivienda y en Historia: trabajo, viaje y escuela."
     },
     {
+      "key": "cityadvisor.whatsnew.v221.mouse.title",
+      "text": "El ratón en el mapa"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v221.mouse.body",
+      "text": "La rueda hace zoom sobre los iconos. El clic derecho cierra la ventana del mod."
+    },
+    {
       "key": "cityadvisor.contract.story",
       "text": "historia del hogar"
     }

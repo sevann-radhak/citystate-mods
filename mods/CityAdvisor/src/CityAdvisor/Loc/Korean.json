@@ -5813,6 +5813,14 @@
       "text": "주택을 클릭하고 이야기를 누르세요: 직장, 이동, 학교, 발목을 잡는 것."
     },
     {
+      "key": "cityadvisor.whatsnew.v221.mouse.title",
+      "text": "지도에서 마우스 사용"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v221.mouse.body",
+      "text": "아이콘 위에서도 휠로 확대/축소됩니다. 오른쪽 클릭으로 모드 창을 닫습니다."
+    },
+    {
       "key": "cityadvisor.contract.story",
       "text": "가구 이야기"
     }

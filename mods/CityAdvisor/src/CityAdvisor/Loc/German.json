@@ -5813,6 +5813,14 @@
       "text": "Klick auf eine Wohnung, dann auf Geschichte: Arbeit, Weg, Schule und was ihn bremst."
     },
     {
+      "key": "cityadvisor.whatsnew.v221.mouse.title",
+      "text": "Maus auf der Karte"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v221.mouse.body",
+      "text": "Das Mausrad zoomt auch über den Symbolen. Ein Rechtsklick schließt das Fenster der Mod."
+    },
+    {
       "key": "cityadvisor.contract.story",
       "text": "Geschichte des Haushalts"
     }

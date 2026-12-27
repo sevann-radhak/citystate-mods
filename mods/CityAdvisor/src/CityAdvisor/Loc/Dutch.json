@@ -5813,6 +5813,14 @@
       "text": "Klik op een woning, dan Verhaal: werk, reis en school."
     },
     {
+      "key": "cityadvisor.whatsnew.v221.mouse.title",
+      "text": "De muis op de kaart"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v221.mouse.body",
+      "text": "Het muiswiel zoomt ook boven de pictogrammen. Rechtsklikken sluit het venster van de mod."
+    },
+    {
       "key": "cityadvisor.contract.story",
       "text": "verhaal van het huishouden"
     }

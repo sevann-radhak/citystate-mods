@@ -5813,6 +5813,14 @@
       "text": "点击住宅，再点“故事”：工作、出行、学校以及阻碍。"
     },
     {
+      "key": "cityadvisor.whatsnew.v221.mouse.title",
+      "text": "地图上的鼠标操作"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v221.mouse.body",
+      "text": "在图标上也可以用滚轮缩放。右键单击可关闭模组窗口。"
+    },
+    {
       "key": "cityadvisor.contract.story",
       "text": "住户故事"
     }

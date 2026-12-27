@@ -5813,6 +5813,14 @@
       "text": "Bir eve, sonra Hikâye sekmesine tıklayın: iş, yol, okul ve onu engelleyen şey."
     },
     {
+      "key": "cityadvisor.whatsnew.v221.mouse.title",
+      "text": "Haritada fare"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v221.mouse.body",
+      "text": "Tekerlek simgelerin üzerinde de yakınlaştırır. Sağ tık modun penceresini kapatır."
+    },
+    {
       "key": "cityadvisor.contract.story",
       "text": "hane hikâyesi"
     }

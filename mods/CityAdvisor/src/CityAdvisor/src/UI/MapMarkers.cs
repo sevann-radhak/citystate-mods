@@ -1173,6 +1173,7 @@ namespace CityAdvisor.src.UI
             m.Arc = Img(m.Root, UiSprites.GaugeArc(0f), Color.white, MarkerSize, MarkerSize);
             m.Icon = Img(m.Root, UiSprites.Disc, Color.white, MarkerIconSize, MarkerIconSize);
 
+            _ = m.Base.gameObject.AddComponent<WheelThrough>();   // 2.2.1: the wheel zooms over the icon, the click stays with it
             Button button = m.Base.gameObject.AddComponent<Button>();
             button.transition = Selectable.Transition.None;
             button.targetGraphic = m.Base;

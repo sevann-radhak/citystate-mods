@@ -5813,6 +5813,14 @@
       "text": "住宅をクリックして「物語」へ: 仕事、通勤、学校、妨げているもの。"
     },
     {
+      "key": "cityadvisor.whatsnew.v221.mouse.title",
+      "text": "マップでのマウス操作"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v221.mouse.body",
+      "text": "アイコンの上でもホイールでズームできます。右クリックでModのウィンドウを閉じます。"
+    },
+    {
       "key": "cityadvisor.contract.story",
       "text": "世帯の物語"
     }

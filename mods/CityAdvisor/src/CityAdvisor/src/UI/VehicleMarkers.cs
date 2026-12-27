@@ -299,6 +299,7 @@ namespace CityAdvisor.src.UI
             m.Fill = Img(m.Root, UiSprites.Disc, Color.grey, Size - 10f, false);
             m.Glyph = Img(m.Root, UiSprites.Disc, Palette.Dark, Size * 0.5f, false);
 
+            _ = m.Ring.gameObject.AddComponent<WheelThrough>();   // 2.2.1: the wheel zooms over the icon, the click stays with it
             Button button = m.Ring.gameObject.AddComponent<Button>();
             button.transition = Selectable.Transition.None;
             button.targetGraphic = m.Ring;

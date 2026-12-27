@@ -39,6 +39,12 @@ namespace CityAdvisor.src.UI
 
         public float EdgeOpacity => rings.EdgeOpacity;
 
+        /// <summary>2.2.1: the ground changed (a new city, or earth moved by a tool): the rings read the heights again on the next build.</summary>
+        public void GroundChanged()
+        {
+            rings.GroundChanged();
+        }
+
         public void Create()
         {
             Destroy();

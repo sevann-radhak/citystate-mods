@@ -26,33 +26,25 @@ namespace CityAdvisor.src.Game
         }
 
         /// <summary>
-        /// A right click on the map (not on a panel) clears the selection. It uses the game's own secondary click
-        /// (SGInput.GetSecondaryClick: on release, not after a drag of more than 8 px, with the key the player chose), so a
-        /// right drag to move the camera keeps the selection. If that call fails, the plain mouse button is used (never both).
-        /// Escape goes through SGModAPI.EscapeHandlers (see CityAdvisorMod.ConsumeEscape), so the game does not also open its menu.
+        /// A right click was made. It uses the game's own secondary click (SGInput.GetSecondaryClick: on release, not after a drag
+        /// of more than 8 px, with the key the player chose), so a right drag to move the camera keeps the selection. <paramref name="isClick"/>
+        /// is true for that click. If that call fails, the plain mouse button is used (never both), and <paramref name="isClick"/> is false.
+        /// Where the click was made is for the caller to say (CityAdvisorMod.RightClickCounts). Escape goes through
+        /// SGModAPI.EscapeHandlers (see CityAdvisorMod.ConsumeEscape), so the game does not also open its menu.
         /// </summary>
-        public static bool ClearRequested()
+        public static bool SecondaryClick(out bool isClick)
         {
-            bool overUi;
+            isClick = false;
             try
             {
-                overUi = Raycaster.overUI;
-            }
-            catch (Exception)
-            {
-                overUi = UnityEngine.EventSystems.EventSystem.current != null
-                    && UnityEngine.EventSystems.EventSystem.current.IsPointerOverGameObject();
-            }
-
-            try
-            {
-                return SGInput._.GetSecondaryClick() && !overUi;
+                isClick = SGInput._.GetSecondaryClick();
+                return isClick;
             }
             catch (Exception)
             {
                 try
                 {
-                    return Input.GetMouseButtonDown(1) && !overUi;
+                    return Input.GetMouseButtonDown(1);
                 }
                 catch (Exception)
                 {

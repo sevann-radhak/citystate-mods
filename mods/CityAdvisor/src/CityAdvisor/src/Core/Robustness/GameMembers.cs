@@ -101,6 +101,15 @@ namespace CityAdvisor.src.Core.Robustness
             Methods("Assets", "RoadMeshes"),
             Methods("Utils", "CalculateBezierLength2DGeminiSample", "SplineToBezierPoints", "GetPositionAlongBezierCurve"));
 
+        /// <summary>What the map icons and the right click read (2.2.1). Optional: without them the wheel and the right click keep their old behaviour.</summary>
+        public static readonly IReadOnlyList<GameMember> MapInput = Of(
+            Methods("Metropolis_Camera", "HandleScrollWheelZoom"),
+            Methods("Raycaster", "GetTerrainHeightAt"),
+            Fields("Raycaster", "overUI"),
+            Methods("SGInput", "GetSecondaryClick", "Typing"),
+            Fields("GrandStateAuto", "active"),
+            Fields("FloraMatrix", "oceanLevel"));
+
         /// <summary>The members the game does not have with that kind, as text for the log. Empty: all are there.</summary>
         public static IReadOnlyList<string> Missing(IEnumerable<GameMember> members, Func<string, Type> typeOf)
         {

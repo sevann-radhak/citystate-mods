@@ -24,6 +24,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.EventSystems;
 
 // City Advisor for Citystate Metropolis: read-only advice about the city (public services for now).
 // Composition root: creates the parts and wires them. The rules live in Core, the game access in Game,
@@ -128,6 +129,7 @@ namespace CityAdvisor.src
 
         private bool cityReady;
         private bool busy;        // Another game tool or menu is open
+        private int lastBusyFrame;   // 2.2.1: the last frame a game tool or menu was open (see RightClickRules.AfterToolFrames)
         private bool uiOff;       // 1.9.0 D: the game's UI was hidden (key U) at the last tick
         private bool focusAll;   // The focus shows the homes of all the city alerts
         private int focusAllCount;
@@ -668,6 +670,7 @@ namespace CityAdvisor.src
             startupWaited = 0f;   // 1.7.0 A5: the wait for the startup window starts again in each city
             startupClear = false;  // R7: searched again in this city
             canvasesLogged = false;   // 1.7.0 A4 step 1: logged again in this city
+            Guard(() => overlay.GroundChanged());   // 2.2.1: a new city, new ground
             dirty = true;
             if (settings.newCityLoads < WhatsNew.ChipCityLoads)
             {
@@ -944,6 +947,10 @@ namespace CityAdvisor.src
             // A game tool or menu, or the game UI hidden by the player (key U): the mod hides too.
             bool gameUiOff = Game.GameBusy.GameUiHidden();
             bool nowBusy = Game.GameBusy.IsBusy() || gameUiOff;
+            if (nowBusy)
+            {
+                lastBusyFrame = Time.frameCount;
+            }
             // 1.9.0 D: U pressed while a menu is already open: busy does not change, so the mod hides here too.
             bool uiJustOff = gameUiOff && !uiOff;
             uiOff = gameUiOff;
@@ -1016,10 +1023,16 @@ namespace CityAdvisor.src
                 RedrawOverlay();
             }
 
-            // Right click on the map: same steps as Escape (see ConsumeEscape).
-            if (GameBusy.ClearRequested())
+            // Right click: the same steps as Escape (see ConsumeEscape), then the window (2.2.1, RightClickRules). Only on the map,
+            // a map icon or this window; a card, the game's interface or another mod's window ignores it.
+            if (GameBusy.SecondaryClick(out bool isClick) && RightClickCounts())
             {
-                _ = ClearOneStep();
+                bool stepDone = ClearOneStep();
+                if (RightClickRules.ClosesWindow(stepDone, isClick, Time.frameCount - lastBusyFrame, panel.IsOpen && panel.IsVisible,
+                    settingsPanel.IsOpen || welcome.IsOpen))
+                {
+                    panel.Close();   // The same as F9
+                }
             }
 
             if (markersKey.Down)
@@ -1625,6 +1638,45 @@ namespace CityAdvisor.src
         internal bool ConsumeEscape()
         {
             return cityReady && ClearOneStep();
+        }
+
+        /// <summary>
+        /// 2.2.1: where a right click counts: on the map, on a map icon (it has a WheelThrough), or on this mod's window.
+        /// Over anything else (a card, the game's interface, another mod's window) it does not. Called only when a click happened.
+        /// </summary>
+        private bool RightClickCounts()
+        {
+            bool overUi;
+            try
+            {
+                overUi = Raycaster.overUI;
+            }
+            catch (Exception)
+            {
+                return !(EventSystem.current != null && EventSystem.current.IsPointerOverGameObject());
+            }
+            if (!overUi)
+            {
+                return true;
+            }
+
+            try
+            {
+                var pointer = new PointerEventData(EventSystem.current) { position = Input.mousePosition };
+                var hits = new List<RaycastResult>();
+                EventSystem.current.RaycastAll(pointer, hits);
+                if (hits.Count == 0)
+                {
+                    return false;
+                }
+                GameObject first = hits[0].gameObject;
+                return first.GetComponent<WheelThrough>() != null
+                    || (panel.WindowRect != null && first.transform.IsChildOf(panel.WindowRect));
+            }
+            catch (Exception)
+            {
+                return false;
+            }
         }
 
         /// <summary>Escape or right click: first closes the open plan, then the vehicle card (its follow stops),
@@ -2293,6 +2345,7 @@ namespace CityAdvisor.src
             uiHidden = false;
             panel.SetVisible(true);
             map.SetHidden(false);
+            Guard(() => overlay.GroundChanged());   // 2.2.1: the player may have moved earth
             Redraw();
         }
 

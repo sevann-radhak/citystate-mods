@@ -70,7 +70,7 @@ namespace CityAdvisor.src.Core.Analysis
     public static class WhatsNew
     {
         /// <summary>The mod's version. A test keeps it equal to the one in mod.json.</summary>
-        public const string CurrentVersion = "2.2.0";   // 1.7.2 has no card: its fixes are in the Steam note
+        public const string CurrentVersion = "2.2.1";   // 1.7.2 has no card: its fixes are in the Steam note
 
         /// <summary>
         /// The window shows at most this many cards, the newest first. Release rule: 15 seconds to read for any gap (see TutorialTime).
@@ -110,7 +110,8 @@ namespace CityAdvisor.src.Core.Analysis
         /// <summary>The cards of every version, in the order they are shown inside one version.</summary>
         public static readonly IReadOnlyList<WhatsNewCard> Table = new[]
         {
-            new WhatsNewCard("2.2.0", TextKeys.WhatsNewV220StoryTitle, TextKeys.WhatsNewV220StoryBody, WhatsNewAction.None),
+            new WhatsNewCard("2.2.1", TextKeys.WhatsNewV221MouseTitle, TextKeys.WhatsNewV221MouseBody, WhatsNewAction.None) { Minor = true },
+            new WhatsNewCard("2.2.0",TextKeys.WhatsNewV220StoryTitle, TextKeys.WhatsNewV220StoryBody, WhatsNewAction.None),
             new WhatsNewCard("2.1.0", TextKeys.WhatsNewV210BusTitle, TextKeys.WhatsNewV210BusBody, WhatsNewAction.ShowBusAdvice) { Theme = WhatsNewTheme.Transport },
             new WhatsNewCard("2.1.0", TextKeys.WhatsNewV210ChartsTitle, TextKeys.WhatsNewV210ChartsBody, WhatsNewAction.None),
             new WhatsNewCard("2.1.0", TextKeys.WhatsNewV210PrivateTitle, TextKeys.WhatsNewV210PrivateBody, WhatsNewAction.None) { Theme = WhatsNewTheme.Education },

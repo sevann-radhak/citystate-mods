@@ -5813,6 +5813,14 @@
       "text": "Clicca su una casa, poi Storia: lavoro, viaggio, scuola e cosa lo frena."
     },
     {
+      "key": "cityadvisor.whatsnew.v221.mouse.title",
+      "text": "Il mouse sulla mappa"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v221.mouse.body",
+      "text": "La rotellina fa zoom anche sulle icone. Il clic destro chiude la finestra della mod."
+    },
+    {
       "key": "cityadvisor.contract.story",
       "text": "storia del nucleo"
     }

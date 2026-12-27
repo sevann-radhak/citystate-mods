@@ -5813,6 +5813,14 @@
       "text": "Cliquez sur un logement, puis Histoire : travail, trajet, école."
     },
     {
+      "key": "cityadvisor.whatsnew.v221.mouse.title",
+      "text": "La souris sur la carte"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v221.mouse.body",
+      "text": "La molette zoome aussi sur les icônes. Un clic droit ferme la fenêtre du mod."
+    },
+    {
       "key": "cityadvisor.contract.story",
       "text": "histoire du ménage"
     }

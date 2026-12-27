@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using CityAdvisor.src.Core.Coverage;
+using CityAdvisor.src.Core.Drawing;
 using UnityEngine;
 using UnityEngine.Rendering;
 
@@ -12,23 +13,33 @@ namespace CityAdvisor.src.UI
     /// One fill and one edge mesh for all buildings, rebuilt only when the set changes, drawn every frame.
     /// The vertex layout follows SGModDraw, because the shader (LineRenderer style) reads it:
     /// uv = (distance along the line, 0 or 1 across it) and tangent = direction of the line.
+    /// 2.2.1: the vertices follow the ground (GroundGrid), so a slope does not cut the area.
     /// </summary>
     public sealed class RingRenderer
     {
-        private const int Segments = 48;
+        private const int DiscSegments = 48;
+        private const int DiscRings = 10;      // One ring every 40 m of the 400 m area, so the disc follows the slope
+        private const int EdgeSegments = 96;
         private const float EdgeWidth = 3f;
-        private const float Lift = 2f;
+        private const float Lift = 3f;
 
         /// <summary>A faint ring (closed building): its share of the fill and edge opacity. At the default strength: fill 0.02, edge 0.25.</summary>
         private const float FaintFill = 0.25f, FaintEdge = 0.78f;
         private static readonly float Radius = CoverageThresholds.FreeDistanceMeters;
 
+        /// <summary>The ground under the rings. Its heights are read once and kept until <see cref="GroundChanged"/>.</summary>
+        private readonly GroundGrid ground = new(SampleGround);
+
         private Material fillMat, edgeMat, previewMat;
         private Mesh fillMesh, edgeMesh, previewMesh;
-        private Bounds bounds;
         private bool warnedNoShader;
         private float opacity = 0.08f;
         private string pendingDrawLog;
+
+        /// <summary>The list the current meshes were built from, and the ground version they were built on. Null: no meshes.</summary>
+        private List<(Vector3 Centre, Color Colour, bool Faint)> builtRings;
+        private int builtGroundVersion = -1;
+        private bool groundLogged;
 
         /// <summary>True when the shader was found and the materials exist.</summary>
         public bool IsCreated => fillMat != null;
@@ -46,6 +57,9 @@ namespace CityAdvisor.src.UI
             pendingDrawLog = null;
             return line;
         }
+
+        /// <summary>The ground changed (a new city, or a tool moved earth): the next Build reads the heights again.</summary>
+        public void GroundChanged() => ground.Clear();
 
         public void Create()
         {
@@ -121,9 +135,17 @@ namespace CityAdvisor.src.UI
             SetFloats(previewMat, opacity * 1.5f, 0f, 1f, 0f);
         }
 
-        /// <summary>Rebuilds the meshes: one soft disc and one edge per building, in its colour. A faint ring is almost only its edge.</summary>
+        /// <summary>
+        /// Rebuilds the meshes: one soft disc and one edge per building, in its colour. A faint ring is almost only its edge.
+        /// 2.2.1: the same list on the same ground keeps the meshes (the view redraws often; a rebuild costs about ten times more vertices than before).
+        /// </summary>
         public void Build(IReadOnlyList<(Vector3 Centre, Color Colour, bool Faint)> rings)
         {
+            if (rings != null && builtRings != null && builtGroundVersion == ground.Version && SameRings(builtRings, rings))
+            {
+                return;
+            }
+
             ClearMeshes();
             Count = rings?.Count ?? 0;
             if (fillMat == null || rings == null || rings.Count == 0)
@@ -131,24 +153,30 @@ namespace CityAdvisor.src.UI
                 return;
             }
 
-            var fill = new MeshData();
-            var edge = new MeshData();
-            Vector3 min = rings[0].Centre, max = rings[0].Centre;
-            foreach ((Vector3 centre, Color colour, bool faint) in rings)
+            MeshData fill = TryGroundMesh((d, g) =>
             {
-                // The vertex alpha multiplies the opacity of the material.
-                Color inside = colour, outline = colour;
-                inside.a = faint ? FaintFill : 1f;
-                outline.a = faint ? FaintEdge : 1f;
-                AddDisc(fill, centre + Vector3.up * Lift, Radius, inside);
-                AddAnnulus(edge, centre + Vector3.up * Lift, Radius - EdgeWidth / 2f, Radius + EdgeWidth / 2f, outline);
-                min = Vector3.Min(min, centre);
-                max = Vector3.Max(max, centre);
-            }
+                foreach ((Vector3 centre, Color colour, bool faint) in rings)
+                {
+                    // The vertex alpha multiplies the opacity of the material.
+                    Color inside = colour;
+                    inside.a = faint ? FaintFill : 1f;
+                    AddDisc(d, centre, Radius, inside, g);
+                }
+            });
+            MeshData edge = TryGroundMesh((d, g) =>
+            {
+                foreach ((Vector3 centre, Color colour, bool faint) in rings)
+                {
+                    Color outline = colour;
+                    outline.a = faint ? FaintEdge : 1f;
+                    AddAnnulus(d, centre, Radius - EdgeWidth / 2f, Radius + EdgeWidth / 2f, outline, g);
+                }
+            });
 
-            bounds = new Bounds((min + max) / 2f, (max - min) + Vector3.one * (Radius * 2f + 100f));
             fillMesh = fill.ToMesh();
             edgeMesh = edge.ToMesh();
+            builtRings = new List<(Vector3 Centre, Color Colour, bool Faint)>(rings);
+            builtGroundVersion = ground.Version;
         }
 
         /// <summary>The preview ring of a planned site: one soft disc at 1.5 times the fill strength.</summary>
@@ -160,10 +188,8 @@ namespace CityAdvisor.src.UI
                 return;
             }
 
-            var data = new MeshData();
             colour.a = 1f;
-            AddDisc(data, centre + Vector3.up * Lift, Radius, colour);
-            previewMesh = data.ToMesh();
+            previewMesh = TryGroundMesh((d, g) => AddDisc(d, centre, Radius, colour, g)).ToMesh();
         }
 
         /// <summary>Draws the meshes for this frame. Call from LateUpdate.</summary>
@@ -192,6 +218,7 @@ namespace CityAdvisor.src.UI
         {
             Destroy(ref fillMesh);
             Destroy(ref edgeMesh);
+            builtRings = null;
             Count = 0;
         }
 
@@ -213,7 +240,7 @@ namespace CityAdvisor.src.UI
             var parameters = new RenderParams(mat)
             {
                 camera = cam,
-                worldBounds = bounds,
+                worldBounds = mesh.bounds,
                 shadowCastingMode = ShadowCastingMode.Off,
                 receiveShadows = false,
             };
@@ -225,6 +252,54 @@ namespace CityAdvisor.src.UI
         private static float EdgeFor(float fill)
         {
             return Mathf.Min(0.35f, fill * 4f);
+        }
+
+        /// <summary>The ground height at (x, z): the game's terrain, never below the sea. Throws when the game has no terrain yet.</summary>
+        private static float SampleGround(float x, float z)
+        {
+            float height = Raycaster._.GetTerrainHeightAt(new Vector3(x, 0f, z));
+            return Mathf.Max(height, FloraMatrix.oceanLevel);
+        }
+
+        /// <summary>
+        /// Builds a mesh on the ground. If the game's terrain cannot be read, the mesh is built flat (at the building's height), as before
+        /// 2.2.1, and one line is logged.
+        /// </summary>
+        private MeshData TryGroundMesh(Action<MeshData, GroundGrid> build)
+        {
+            try
+            {
+                var data = new MeshData();
+                build(data, ground);
+                return data;
+            }
+            catch (Exception e)
+            {
+                if (!groundLogged)
+                {
+                    groundLogged = true;
+                    Debug.LogWarning("City Advisor: the ground under the rings could not be read, they are drawn flat: " + e.Message);
+                }
+                var flat = new MeshData();
+                build(flat, null);
+                return flat;
+            }
+        }
+
+        private static bool SameRings(List<(Vector3 Centre, Color Colour, bool Faint)> built, IReadOnlyList<(Vector3 Centre, Color Colour, bool Faint)> rings)
+        {
+            if (built.Count != rings.Count)
+            {
+                return false;
+            }
+            for (int i = 0; i < built.Count; i++)
+            {
+                if (built[i].Centre != rings[i].Centre || built[i].Colour != rings[i].Colour || built[i].Faint != rings[i].Faint)
+                {
+                    return false;
+                }
+            }
+            return true;
         }
 
         private static void SetAlpha(Material mat, float alpha)
@@ -254,37 +329,62 @@ namespace CityAdvisor.src.UI
             }
         }
 
-        /// <summary>A disc as a fan. uv.y = 0.5 everywhere (the middle of the line), tangent = direction of the circle.</summary>
-        private static void AddDisc(MeshData d, Vector3 centre, float radius, Color colour)
+        /// <summary>
+        /// A vertex at (dx, dz) from the centre of a building, on the ground (or at the building's height when <paramref name="ground"/> is null),
+        /// lifted above the ground by <see cref="Lift"/>.
+        /// </summary>
+        private static Vector3 Point(Vector3 centre, float dx, float dz, GroundGrid ground)
+        {
+            float x = centre.x + dx, z = centre.z + dz;
+            float y = ground != null ? ground.HeightAt(x, z) : centre.y;
+            return new Vector3(x, y + Lift, z);
+        }
+
+        /// <summary>A disc as concentric fans: the centre, then DiscRings rings of DiscSegments. uv.y = 0.5 everywhere (the middle of the line), tangent = direction of the circle.</summary>
+        private static void AddDisc(MeshData d, Vector3 centre, float radius, Color colour, GroundGrid ground)
         {
             int start = d.Count;
-            d.Add(centre, colour, new Vector2(0f, 0.5f), new Vector4(1f, 0f, 0f, 1f));
-            for (int k = 0; k <= Segments; k++)
+            d.Add(Point(centre, 0f, 0f, ground), colour, new Vector2(0f, 0.5f), new Vector4(1f, 0f, 0f, 1f));
+            for (int ring = 1; ring <= DiscRings; ring++)
             {
-                float a = Mathf.PI * 2f * k / Segments;
-                d.Add(centre + new Vector3(Mathf.Cos(a) * radius, 0f, Mathf.Sin(a) * radius), colour,
-                    new Vector2(0f, 0.5f), CircleTangent(a));
+                float r = radius * ring / DiscRings;
+                for (int k = 0; k <= DiscSegments; k++)
+                {
+                    float a = Mathf.PI * 2f * k / DiscSegments;
+                    d.Add(Point(centre, Mathf.Cos(a) * r, Mathf.Sin(a) * r, ground), colour,
+                        new Vector2(0f, 0.5f), CircleTangent(a));
+                }
             }
-            for (int k = 0; k < Segments; k++)
+            for (int k = 0; k < DiscSegments; k++)
             {
                 d.Triangle(start, start + 1 + k, start + 2 + k);
+            }
+            for (int ring = 1; ring < DiscRings; ring++)
+            {
+                int inner = start + 1 + ((ring - 1) * (DiscSegments + 1));
+                int outer = inner + DiscSegments + 1;
+                for (int k = 0; k < DiscSegments; k++)
+                {
+                    d.Triangle(inner + k, outer + k, outer + k + 1);
+                    d.Triangle(inner + k, outer + k + 1, inner + k + 1);
+                }
             }
         }
 
         /// <summary>A ring band. Inner vertices uv.y = 0, outer uv.y = 1, uv.x = arc length from the start.</summary>
-        private static void AddAnnulus(MeshData d, Vector3 centre, float inner, float outer, Color colour)
+        private static void AddAnnulus(MeshData d, Vector3 centre, float inner, float outer, Color colour, GroundGrid ground)
         {
             int start = d.Count;
-            for (int k = 0; k <= Segments; k++)
+            for (int k = 0; k <= EdgeSegments; k++)
             {
-                float a = Mathf.PI * 2f * k / Segments;
+                float a = Mathf.PI * 2f * k / EdgeSegments;
                 Vector3 dir = new(Mathf.Cos(a), 0f, Mathf.Sin(a));
                 float along = a * Radius;
                 Vector4 tangent = CircleTangent(a);
-                d.Add(centre + dir * inner, colour, new Vector2(along, 0f), tangent);
-                d.Add(centre + dir * outer, colour, new Vector2(along, 1f), tangent);
+                d.Add(Point(centre, dir.x * inner, dir.z * inner, ground), colour, new Vector2(along, 0f), tangent);
+                d.Add(Point(centre, dir.x * outer, dir.z * outer, ground), colour, new Vector2(along, 1f), tangent);
             }
-            for (int k = 0; k < Segments; k++)
+            for (int k = 0; k < EdgeSegments; k++)
             {
                 int i0 = start + 2 * k, i1 = i0 + 1, i2 = i0 + 2, i3 = i0 + 3;
                 d.Triangle(i0, i1, i3);
