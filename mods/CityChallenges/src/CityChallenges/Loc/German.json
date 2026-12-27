@@ -510,7 +510,11 @@
     },
     {
       "key": "cc_whatsnew.1",
-      "text": "Neu: Baue Denkmäler und dein erstes Weltwunder. Der Obelisk braucht keine Bürgermeisterstufe. Der Leuchtturm von Alexandria braucht Stufe 4 und einen gewählten Pfad."
+      "text": "Neu: zwei weitere Denkmäler. Moai der Osterinsel: Bürgermeisterstufe 2. Turm von Pisa: Bürgermeisterstufe 3."
+    },
+    {
+      "key": "cc_whatsnew.monuments",
+      "text": "Außerdem neu: der Ägyptische Obelisk, Stonehenge und der Leuchtturm von Alexandria."
     },
     {
       "key": "cc_path.locked",
@@ -719,6 +723,14 @@
     {
       "key": "cc_wonder.stonehenge.name",
       "text": "Stonehenge"
+    },
+    {
+      "key": "cc_wonder.moai.name",
+      "text": "Moai der Osterinsel"
+    },
+    {
+      "key": "cc_wonder.pisa.name",
+      "text": "Turm von Pisa"
     },
     {
       "key": "cc_monument.kind",

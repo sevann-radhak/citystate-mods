@@ -10,7 +10,7 @@ namespace CityChallenges.Core
         public const string Name = "City Challenges";
 
         /// <summary>The version of the mod, as in mod.json and the project file (a unit test keeps them equal).</summary>
-        public const string Version = "1.3.0";
+        public const string Version = "1.4.0";
 
         /// <summary>English title of the update tutorial. Always carries the mod name and the version.</summary>
         public static string WhatsNewTitle
@@ -89,6 +89,7 @@ namespace CityChallenges.Core
         public const string OptionYearly = "option.yearly";
         public const string WhatsNewTitle = "whatsnew.title";
         public const string WhatsNew1 = "whatsnew.1";
+        public const string WhatsNewMonuments = "whatsnew.monuments";
 
         public const string PathLocked = "path.locked";
         public const string PathNone = "path.none";
@@ -155,7 +156,7 @@ namespace CityChallenges.Core
             NoticeChoosePath, NoticePathChosen, NoticeFestival, OptionBenefits,
             WonderOpen, WonderLocked, WonderNeedsPath, WonderReady, WonderBuilding, WonderComplete, WonderPrice, WonderNoMoney,
             WonderChoosePlace, WonderConfirm, WonderBlocked, WonderShow, WonderMove, WonderEffect,
-            NoticeWonderReady, NoticeWonderDone, NoticeWonderGone, WhatsNewOlder,
+            NoticeWonderReady, NoticeWonderDone, NoticeWonderGone, WhatsNewOlder, WhatsNewMonuments,
             WonderTitle, WonderKind, MonumentKind, MonumentComplete, MonumentEffect, NoticeMonumentReady
         };
 

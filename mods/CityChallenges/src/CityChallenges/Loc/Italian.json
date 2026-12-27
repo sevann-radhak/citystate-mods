@@ -510,7 +510,11 @@
     },
     {
       "key": "cc_whatsnew.1",
-      "text": "Novità: costruisci monumenti e la tua prima meraviglia del mondo. L'obelisco non richiede un livello da sindaco. Il Faro di Alessandria richiede il livello 4 e un percorso scelto."
+      "text": "Novità: altri due monumenti. Moai dell'Isola di Pasqua: livello da sindaco 2. Torre di Pisa: livello da sindaco 3."
+    },
+    {
+      "key": "cc_whatsnew.monuments",
+      "text": "Anche nuovo: l'Obelisco egizio, Stonehenge e il Faro di Alessandria."
     },
     {
       "key": "cc_path.locked",
@@ -719,6 +723,14 @@
     {
       "key": "cc_wonder.stonehenge.name",
       "text": "Stonehenge"
+    },
+    {
+      "key": "cc_wonder.moai.name",
+      "text": "Moai dell'Isola di Pasqua"
+    },
+    {
+      "key": "cc_wonder.pisa.name",
+      "text": "Torre di Pisa"
     },
     {
       "key": "cc_monument.kind",

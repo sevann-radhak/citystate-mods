@@ -510,7 +510,11 @@
     },
     {
       "key": "cc_whatsnew.1",
-      "text": "New: build monuments and your first world wonder. The Obelisk needs no mayor level. The Lighthouse of Alexandria needs level 4 and a chosen path."
+      "text": "New: two more monuments. Easter Island Moai: mayor level 2. Tower of Pisa: mayor level 3."
+    },
+    {
+      "key": "cc_whatsnew.monuments",
+      "text": "Also new: the Egyptian Obelisk, Stonehenge and the Lighthouse of Alexandria."
     },
     {
       "key": "cc_path.locked",
@@ -719,6 +723,14 @@
     {
       "key": "cc_wonder.stonehenge.name",
       "text": "Stonehenge"
+    },
+    {
+      "key": "cc_wonder.moai.name",
+      "text": "Easter Island Moai"
+    },
+    {
+      "key": "cc_wonder.pisa.name",
+      "text": "Tower of Pisa"
     },
     {
       "key": "cc_monument.kind",

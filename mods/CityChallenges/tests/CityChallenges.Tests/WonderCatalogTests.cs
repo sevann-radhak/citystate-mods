@@ -22,13 +22,29 @@ namespace CityChallenges.Tests
         }
 
         [Fact]
-        public void The_real_file_has_the_three_entries_with_their_values()
+        public void The_real_file_has_the_five_entries_in_the_order_of_the_levels_with_their_values()
         {
             WonderCatalog catalog = WonderCatalog.Parse(RealFile());
-            Assert.Equal(3, catalog.Wonders.Count);
+            Assert.Equal(5, catalog.Wonders.Count);
             Assert.Equal("obelisk", catalog.Wonders[0].Id);
             Assert.Equal("stonehenge", catalog.Wonders[1].Id);
-            Assert.Equal("lighthouse", catalog.Wonders[2].Id);
+            Assert.Equal("moai", catalog.Wonders[2].Id);
+            Assert.Equal("pisa", catalog.Wonders[3].Id);
+            Assert.Equal("lighthouse", catalog.Wonders[4].Id);
+            WonderDefinition moai = catalog.Find("moai");
+            Assert.True(moai.IsMonument);
+            Assert.False(moai.NeedsPath);
+            Assert.Equal(2, moai.Level);
+            Assert.Equal(0, moai.PriceMonths);
+            Assert.Equal(60000, moai.MinPrice);
+            Assert.Empty(moai.StageMonths);
+            WonderDefinition pisa = catalog.Find("pisa");
+            Assert.True(pisa.IsMonument);
+            Assert.False(pisa.NeedsPath);
+            Assert.Equal(3, pisa.Level);
+            Assert.Equal(0, pisa.PriceMonths);
+            Assert.Equal(90000, pisa.MinPrice);
+            Assert.Empty(pisa.StageMonths);
 
             WonderDefinition obelisk = catalog.Find("obelisk");
             Assert.True(obelisk.IsMonument);

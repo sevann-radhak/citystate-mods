@@ -9,7 +9,7 @@ Mods for **Citystate Metropolis** (Early Access). One folder per mod, under `mod
 | [City Advisor](mods/CityAdvisor/README.md) | 2.3.0 | [On Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3856881019) | Finds public service buildings, explains problems, shows why homes and businesses do not grow, tells the story of each household, follows service vehicles, advises where to build, and guides you step by step to fix a bus line. Read-only. |
 | [Save Guard](mods/SaveGuard/README.md) | 1.1.0 | [On Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3861356199) | Automatic backups of every city, kept for days, restored in two clicks. |
 | [Fire Department](mods/FireDepartment/README.md) | 1.7.0 | [On Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3861396708) | Fires that grow and spread, fire stations, fire trucks in the traffic, fire drills, and a map that shows the danger before a fire and why. |
-| [City Challenges](mods/CityChallenges/README.md) | 1.3.0 | [On Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3863325003) | Medals for your city (24 challenges with bronze, silver and gold), mayor levels, city paths, monuments and the first world wonder. |
+| [City Challenges](mods/CityChallenges/README.md) | 1.4.0 | [On Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3863325003) | Medals for your city (24 challenges with bronze, silver and gold), mayor levels, city paths, five monuments, one of them a world wonder. |
 
 ## Layout
 

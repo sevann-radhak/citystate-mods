@@ -510,7 +510,11 @@
     },
     {
       "key": "cc_whatsnew.1",
-      "text": "Nieuw: bouw monumenten en je eerste wereldwonder. De obelisk vraagt geen burgemeestersniveau. De Vuurtoren van Alexandrië vraagt niveau 4 en een gekozen pad."
+      "text": "Nieuw: nog twee monumenten. Moai van Paaseiland: burgemeestersniveau 2. Toren van Pisa: burgemeestersniveau 3."
+    },
+    {
+      "key": "cc_whatsnew.monuments",
+      "text": "Ook nieuw: de Egyptische obelisk, Stonehenge en de Vuurtoren van Alexandrië."
     },
     {
       "key": "cc_path.locked",
@@ -719,6 +723,14 @@
     {
       "key": "cc_wonder.stonehenge.name",
       "text": "Stonehenge"
+    },
+    {
+      "key": "cc_wonder.moai.name",
+      "text": "Moai van Paaseiland"
+    },
+    {
+      "key": "cc_wonder.pisa.name",
+      "text": "Toren van Pisa"
     },
     {
       "key": "cc_monument.kind",

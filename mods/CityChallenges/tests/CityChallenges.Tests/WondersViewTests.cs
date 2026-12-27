@@ -166,7 +166,7 @@ namespace CityChallenges.Tests
         [Fact]
         public void The_cards_follow_the_order_of_the_file()
         {
-            Assert.Equal(new[] { "obelisk", "stonehenge", "lighthouse" }, Cards(City(), Facts()).Select(c => c.Id).ToArray());
+            Assert.Equal(new[] { "obelisk", "stonehenge", "moai", "pisa", "lighthouse" }, Cards(City(), Facts()).Select(c => c.Id).ToArray());
         }
 
         [Fact]
@@ -269,9 +269,77 @@ namespace CityChallenges.Tests
             var state = City();
             state.Wonders.Add(new WonderRecord { Id = "obelisk", StartMonth = 100 });
             state.Wonders.Add(new WonderRecord { Id = "stonehenge", StartMonth = 100 });
+            state.Wonders.Add(new WonderRecord { Id = "moai", StartMonth = 100 });
+            state.Wonders.Add(new WonderRecord { Id = "pisa", StartMonth = 100 });
             state.Wonders.Add(new WonderRecord { Id = "lighthouse", StartMonth = 100 });
             var cards = Cards(state, Facts(WonderPresence.Unknown, month: 108));
             Assert.Equal("Lighthouse of Alexandria: Complete. The fire is burning.", WondersView.Line(cards));
+        }
+
+        [Fact]
+        public void The_index_is_the_card_of_the_line_in_each_rule()
+        {
+            var cases = new List<List<WonderCard>>
+            {
+                Cards(City(highest: 4), Facts(WonderPresence.Present)),
+                Cards(City(highest: 4), Facts(WonderPresence.Unknown)),
+                Cards(City(highest: 0, path: false), Facts(WonderPresence.Absent), medal: -1),
+                Cards(City(highest: 3, path: false), Facts()),
+                Cards(City(highest: 1, path: false), Facts()),
+                Cards(City(highest: 0, path: false), Facts(WonderPresence.Unknown), medal: -1),
+                BuildingCards(),
+                Cards(City(), Facts(balance: 5000)),
+                Cards(City(path: false), Facts(WonderPresence.Unknown)),
+                AllCompleteCards(),
+            };
+            foreach (var cards in cases)
+            {
+                int index = WondersView.ShownIndex(cards);
+                Assert.True(index >= 0);
+                Assert.StartsWith(cards[index].Name, WondersView.Line(cards));
+            }
+
+            // The two cases that must show the Lighthouse, at index 4.
+            foreach (var cards in new[] { Cards(City(), Facts(balance: 5000)), Cards(City(path: false), Facts(WonderPresence.Unknown)) })
+            {
+                Assert.Equal(4, WondersView.ShownIndex(cards));
+                Assert.Equal("lighthouse", cards[4].Id);
+            }
+        }
+
+        private static List<WonderCard> BuildingCards()
+        {
+            var state = City();
+            state.Wonders.Add(new WonderRecord { Id = "lighthouse", StartMonth = 100 });
+            return Cards(state, Facts(WonderPresence.Present, month: 101));
+        }
+
+        private static List<WonderCard> AllCompleteCards()
+        {
+            var state = City();
+            foreach (string id in new[] { "obelisk", "stonehenge", "moai", "pisa", "lighthouse" })
+            {
+                state.Wonders.Add(new WonderRecord { Id = id, StartMonth = 100 });
+            }
+            return Cards(state, Facts(WonderPresence.Unknown, month: 108));
+        }
+
+        [Fact]
+        public void The_index_is_minus_one_for_null_and_for_no_cards()
+        {
+            Assert.Equal(-1, WondersView.ShownIndex(null));
+            Assert.Equal(-1, WondersView.ShownIndex(new List<WonderCard>()));
+        }
+
+        [Theory]
+        [InlineData(0, 5, 0f)]
+        [InlineData(1, 5, 254f)]
+        [InlineData(4, 5, 438f)]
+        [InlineData(2, 3, 0f)]
+        [InlineData(-1, 5, 0f)]
+        public void The_scroll_top_keeps_the_card_on_screen(int index, int count, float expected)
+        {
+            Assert.Equal(expected, WondersView.ScrollTop(index, count, 254f, 832f));
         }
 
         [Fact]

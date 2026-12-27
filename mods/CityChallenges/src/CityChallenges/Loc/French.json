@@ -510,7 +510,11 @@
     },
     {
       "key": "cc_whatsnew.1",
-      "text": "Nouveau : construisez des monuments et votre première merveille du monde. L'obélisque ne demande aucun niveau de maire. Le Phare d'Alexandrie demande le niveau 4 et un parcours choisi."
+      "text": "Nouveau : deux monuments de plus. Moaï de l'île de Pâques : niveau de maire 2. Tour de Pise : niveau de maire 3."
+    },
+    {
+      "key": "cc_whatsnew.monuments",
+      "text": "Aussi nouveau : l'obélisque égyptien, Stonehenge et le Phare d'Alexandrie."
     },
     {
       "key": "cc_path.locked",
@@ -719,6 +723,14 @@
     {
       "key": "cc_wonder.stonehenge.name",
       "text": "Stonehenge"
+    },
+    {
+      "key": "cc_wonder.moai.name",
+      "text": "Moaï de l'île de Pâques"
+    },
+    {
+      "key": "cc_wonder.pisa.name",
+      "text": "Tour de Pise"
     },
     {
       "key": "cc_monument.kind",

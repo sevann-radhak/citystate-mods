@@ -6,18 +6,19 @@ namespace CityChallenges.Logic
     public static class WhatsNewRule
     {
         /// <summary>The version of the card, not of the mod: a patch does not show the card again.</summary>
-        public const string CardVersion = "1.3";
+        public const string CardVersion = "1.4";
 
         /// <summary>
         /// The texts of the card for a player who saw the card of <paramref name="seenVersion"/> before.
-        /// A player from 1.2 gets the first text only. A player from 1.1, from 1.0 or from an unknown version gets both.
+        /// A player from 1.3 gets the first text only. A player from 1.2 gets the first two. A player from 1.1, from 1.0 or from an unknown version gets all three.
         /// The card of this version is not due: no texts.
         /// </summary>
         public static string[] KeysFor(string seenVersion)
         {
             if (seenVersion == CardVersion) return new string[0];
-            if (seenVersion == "1.2") return new[] { TextKeys.WhatsNew1 };
-            return new[] { TextKeys.WhatsNew1, TextKeys.WhatsNewOlder };
+            if (seenVersion == "1.3") return new[] { TextKeys.WhatsNew1 };
+            if (seenVersion == "1.2") return new[] { TextKeys.WhatsNew1, TextKeys.WhatsNewMonuments };
+            return new[] { TextKeys.WhatsNew1, TextKeys.WhatsNewMonuments, TextKeys.WhatsNewOlder };
         }
 
         /// <summary>A player who saw the welcome guide before, and not this card. A new player never sees it.</summary>

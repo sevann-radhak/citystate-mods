@@ -510,7 +510,11 @@
     },
     {
       "key": "cc_whatsnew.1",
-      "text": "Nuevo: construye monumentos y tu primera maravilla del mundo. El Obelisco no pide nivel de alcalde. El Faro de Alejandría pide el nivel 4 y un camino elegido."
+      "text": "Nuevo: dos monumentos más. Moái de la Isla de Pascua: nivel de alcalde 2. Torre de Pisa: nivel de alcalde 3."
+    },
+    {
+      "key": "cc_whatsnew.monuments",
+      "text": "También nuevo: el Obelisco egipcio, Stonehenge y el Faro de Alejandría."
     },
     {
       "key": "cc_path.locked",
@@ -719,6 +723,14 @@
     {
       "key": "cc_wonder.stonehenge.name",
       "text": "Stonehenge"
+    },
+    {
+      "key": "cc_wonder.moai.name",
+      "text": "Moái de la Isla de Pascua"
+    },
+    {
+      "key": "cc_wonder.pisa.name",
+      "text": "Torre de Pisa"
     },
     {
       "key": "cc_monument.kind",

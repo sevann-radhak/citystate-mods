@@ -510,7 +510,11 @@
     },
     {
       "key": "cc_whatsnew.1",
-      "text": "新增：建造纪念碑和你的第一座世界奇迹。方尖碑不需要市长等级。亚历山大灯塔需要等级 4 和一条已选择的路线。"
+      "text": "新增：又有两座纪念碑。复活节岛摩艾石像：市长等级 2。比萨斜塔：市长等级 3。"
+    },
+    {
+      "key": "cc_whatsnew.monuments",
+      "text": "另外新增：埃及方尖碑、巨石阵和亚历山大灯塔。"
     },
     {
       "key": "cc_path.locked",
@@ -719,6 +723,14 @@
     {
       "key": "cc_wonder.stonehenge.name",
       "text": "巨石阵"
+    },
+    {
+      "key": "cc_wonder.moai.name",
+      "text": "复活节岛摩艾石像"
+    },
+    {
+      "key": "cc_wonder.pisa.name",
+      "text": "比萨斜塔"
     },
     {
       "key": "cc_monument.kind",

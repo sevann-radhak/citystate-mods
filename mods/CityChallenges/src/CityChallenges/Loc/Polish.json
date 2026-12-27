@@ -510,7 +510,11 @@
     },
     {
       "key": "cc_whatsnew.1",
-      "text": "Nowość: buduj pomniki i swój pierwszy cud świata. Obelisk nie wymaga poziomu burmistrza. Latarnia Morska w Aleksandrii wymaga poziomu 4 i wybranej ścieżki."
+      "text": "Nowość: dwa kolejne pomniki. Moai z Wyspy Wielkanocnej: poziom burmistrza 2. Wieża w Pizie: poziom burmistrza 3."
+    },
+    {
+      "key": "cc_whatsnew.monuments",
+      "text": "Także nowość: Egipski obelisk, Stonehenge i Latarnia Morska w Aleksandrii."
     },
     {
       "key": "cc_path.locked",
@@ -719,6 +723,14 @@
     {
       "key": "cc_wonder.stonehenge.name",
       "text": "Stonehenge"
+    },
+    {
+      "key": "cc_wonder.moai.name",
+      "text": "Moai z Wyspy Wielkanocnej"
+    },
+    {
+      "key": "cc_wonder.pisa.name",
+      "text": "Wieża w Pizie"
     },
     {
       "key": "cc_monument.kind",

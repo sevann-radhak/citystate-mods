@@ -181,11 +181,12 @@ namespace CityChallenges.Tests
         }
 
         [Theory]
-        [InlineData("1.2", 25)]
-        [InlineData("1.1", 33)]
-        [InlineData("", 33)]
-        [InlineData(null, 33)]
-        [InlineData("0.9", 33)]
+        [InlineData("1.3", 16)]
+        [InlineData("1.2", 27)]
+        [InlineData("1.1", 35)]
+        [InlineData("", 35)]
+        [InlineData(null, 35)]
+        [InlineData("0.9", 35)]
         public void Each_row_of_the_whats_new_card_has_at_most_37_english_words(string seen, int expectedWords)
         {
             int total = 0;
@@ -200,7 +201,7 @@ namespace CityChallenges.Tests
         [Fact]
         public void Every_key_of_the_whats_new_card_exists_in_english()
         {
-            foreach (string seen in new[] { "1.2", "1.1", "", null, "0.9" })
+            foreach (string seen in new[] { "1.3", "1.2", "1.1", "", null, "0.9" })
             {
                 foreach (string key in CityChallenges.Logic.WhatsNewRule.KeysFor(seen))
                 {
@@ -210,24 +211,30 @@ namespace CityChallenges.Tests
         }
 
         [Fact]
-        public void The_whats_new_card_version_is_1_3()
+        public void The_whats_new_card_version_is_1_4()
         {
-            Assert.Equal("1.3", CityChallenges.Logic.WhatsNewRule.CardVersion);
-            Assert.True(CityChallenges.Logic.WhatsNewRule.Due(true, "1.2"));
-            Assert.False(CityChallenges.Logic.WhatsNewRule.Due(true, "1.3"));
-            Assert.Empty(CityChallenges.Logic.WhatsNewRule.KeysFor("1.3"));
+            Assert.Equal("1.4", CityChallenges.Logic.WhatsNewRule.CardVersion);
+            Assert.True(CityChallenges.Logic.WhatsNewRule.Due(true, "1.3"));
+            Assert.False(CityChallenges.Logic.WhatsNewRule.Due(true, "1.4"));
+            Assert.Empty(CityChallenges.Logic.WhatsNewRule.KeysFor("1.4"));
         }
 
         [Fact]
-        public void A_player_from_1_2_gets_only_the_new_text()
+        public void A_player_from_1_3_gets_only_the_new_text()
         {
-            Assert.Equal(new[] { TextKeys.WhatsNew1 }, CityChallenges.Logic.WhatsNewRule.KeysFor("1.2"));
+            Assert.Equal(new[] { TextKeys.WhatsNew1 }, CityChallenges.Logic.WhatsNewRule.KeysFor("1.3"));
+        }
+
+        [Fact]
+        public void A_player_from_1_2_gets_the_new_text_and_the_monuments_text()
+        {
+            Assert.Equal(new[] { TextKeys.WhatsNew1, TextKeys.WhatsNewMonuments }, CityChallenges.Logic.WhatsNewRule.KeysFor("1.2"));
         }
 
         [Fact]
         public void A_player_from_1_1_or_1_0_gets_both_texts_in_order()
         {
-            var both = new[] { TextKeys.WhatsNew1, TextKeys.WhatsNewOlder };
+            var both = new[] { TextKeys.WhatsNew1, TextKeys.WhatsNewMonuments, TextKeys.WhatsNewOlder };
             Assert.Equal(both, CityChallenges.Logic.WhatsNewRule.KeysFor("1.1"));
             Assert.Equal(both, CityChallenges.Logic.WhatsNewRule.KeysFor(""));
             Assert.Equal(both, CityChallenges.Logic.WhatsNewRule.KeysFor(null));

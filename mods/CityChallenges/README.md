@@ -2,7 +2,7 @@
 
 Set goals for your city and win medals. Bronze, silver and gold medals for goals such as population, jobs, health and education, in six chapters with 24 challenges.
 
-**Version:** 1.3.0 · Made for game build 27639566 (Update 2.0)
+**Version:** 1.4.0 · Made for game build 27639566 (Update 2.0)
 
 ## What it does
 
@@ -24,7 +24,7 @@ Set goals for your city and win medals. Bronze, silver and gold medals for goals
 
 ## Monuments
 
-The Monuments are objects of the city: the Egyptian Obelisk and Stonehenge, and at mayor level 4 the Lighthouse of Alexandria. You place them with the Monuments window: a card that is ready shows "Choose a place". A monument can be shown or moved later. Without this mod the city still opens, and the game says that a mod is missing.
+The Monuments are objects of the city: the Egyptian Obelisk and Stonehenge, the Easter Island Moai at mayor level 2, the Tower of Pisa at mayor level 3, and at mayor level 4 the Lighthouse of Alexandria. You place them with the Monuments window: a card that is ready shows "Choose a place". A monument can be shown or moved later. Without this mod the city still opens, and the game says that a mod is missing.
 
 ## Promise
 
@@ -38,11 +38,11 @@ City Challenges reads your city and gives medals and a mayor level. It does not 
 
 ## For mod authors
 
-Facts for City Challenges 1.3.0. Questions are welcome on the Steam Workshop page.
+Facts for City Challenges 1.4.0. Questions are welcome on the Steam Workshop page.
 
 ### Monuments
 
-- Each monument is a placed object of the game. Its content ID starts with the mod ID: `6ba638cea7dc4cdfa67d78b2cd7eabe2/obelisk`, `/stonehenge` and `/lighthouse`. The save keeps only this object, so a city opens without the mod.
+- Each monument is a placed object of the game. Its content ID starts with the mod ID: `6ba638cea7dc4cdfa67d78b2cd7eabe2/obelisk`, `/stonehenge`, `/moai`, `/pisa` and `/lighthouse`. The save keeps only this object, so a city opens without the mod.
 - The objects are registered with `SGModManager.AddProp` at each scene: `propSize` 6, `ParkKind.Monument`. The Lighthouse has 12 seats, the others none.
 - The object itself is an invisible flat slab. The mod draws the model, the stone foot and the flames on it. The stages of the Lighthouse change only the model, not the object.
 - The mod adds no land value of its own.
@@ -63,7 +63,7 @@ Facts for City Challenges 1.3.0. Questions are welcome on the Steam Workshop pag
 
 ### Tests with other mods
 
-- City Advisor 2.2.0 and Fire Department 1.7.0, together with City Challenges 1.3.0, in the game on 27 December 2026: the windows of the three mods open and close, and the log has no exceptions.
+- City Advisor 2.3.0 and Fire Department 1.7.0, together with City Challenges 1.4.0, in the game on 27 December 2026: the log has no exceptions.
 - Not tested with other mods.
 
 ## Build and test

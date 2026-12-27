@@ -1,5 +1,6 @@
 """Bakes the pictures of the monuments for the game. Needs only Pillow (11.3 or later).
-Usage: python -I bake_wonders.py <source Wonders folder> <output Wonders folder>
+Usage: python -I bake_wonders.py <source Wonders folder> <output Wonders folder> [monument folders]
+Without monument folders, all of them are baked.
 Writes, for each monument, block-compressed pictures with all mip levels, packed with gzip:
   albedo.dxt1.gz.txt (2048), mask.dxt5.gz.txt (1024), foot.dxt1.gz.txt (512, one tile is 4 m)
 No header: only the blocks, largest level first. Rows run from the bottom to the top, as the game stores them."""
@@ -9,9 +10,12 @@ from PIL import Image, ImageOps, ImageStat
 
 HEADER = 128
 # Brightness of the albedo in linear light. The sun of the game is stronger than the light of the previews.
-GAIN = {"Obelisk": 1.0, "Stonehenge": 1.0, "Lighthouse": 0.50}
+GAIN = {"Obelisk": 1.0, "Stonehenge": 1.0, "Lighthouse": 0.50, "Moai": 1.0, "Pisa": 0.60}
+# Parts of the albedo that keep their own brightness, in pixels of the source (left, top, right, bottom).
+# The gain of Pisa is for its white marble. Its lawn and its blades of grass must match the land around them.
+KEEP = {"Pisa": ((0, 1792, 256, 2048), (1792, 1664, 2048, 1792))}
 # Mean colour of the foot, sRGB.
-FOOT = {"Obelisk": (128, 116, 98), "Stonehenge": (112, 106, 92), "Lighthouse": (151, 139, 118)}
+FOOT = {"Obelisk": (128, 116, 98), "Stonehenge": (112, 106, 92), "Lighthouse": (151, 139, 118), "Moai": (98, 90, 76), "Pisa": (146, 137, 120)}
 
 # The gold top of the Obelisk. In the mask, only gold has more metal than this.
 GOLD_MASK = 200
@@ -19,6 +23,9 @@ GOLD_MASK = 200
 GOLD = (178, 116, 30)
 # How much of the dark spots stays (0 to 1), and the metal value (0 to 255): full metal is black where the sky is dark.
 GOLD_SPOTS, GOLD_METAL = 0.3, 165
+
+# The highest metal value of a monument's mask. Above it, the metal becomes this value: only bells and iron of Pisa.
+METAL_MAX = {"Pisa": 165}
 
 
 def to_linear(a):
@@ -57,6 +64,13 @@ def levels(image, kind):
 
 def read(path):
     return ImageOps.flip(Image.open(path))
+
+
+def limit_metal(mask, top):
+    """The metal channel above the top becomes the top. The other channels stay."""
+    metal, *rest = mask.convert("RGBA").split()
+    metal = metal.point(lambda a: min(a, top))
+    return Image.merge("RGBA", (metal, *rest))
 
 
 def gild(albedo, mask):
@@ -110,13 +124,22 @@ def foot(colour):
     return image
 
 
-def main(source, target):
-    for name in GAIN:
+def main(source, target, names):
+    unknown = [n for n in names if n not in GAIN]
+    if unknown:
+        raise SystemExit("Unknown monument: " + ", ".join(unknown))
+    for name in (names or GAIN):
         out = Path(target) / name
         out.mkdir(parents=True, exist_ok=True)
         curve = [int(to_srgb(to_linear(i / 255) * GAIN[name]) * 255 + 0.5) for i in range(256)]
-        albedo = read(Path(source) / name / "albedo.jpg").convert("RGB").point(curve * 3)
+        picture = Image.open(Path(source) / name / "albedo.jpg").convert("RGB")
+        albedo = picture.point(curve * 3)
+        for box in KEEP.get(name, ()):
+            albedo.paste(picture.crop(box), box)
+        albedo = ImageOps.flip(albedo)
         mask = read(Path(source) / name / "mask.png")
+        if name in METAL_MAX:
+            mask = limit_metal(mask, METAL_MAX[name])
         if name == "Obelisk":
             albedo, mask = gild(albedo, mask)
         jobs = {
@@ -130,4 +153,4 @@ def main(source, target):
             print(name, file, len(data), "->", len(packed))
 
 
-main(sys.argv[1], sys.argv[2])
+main(sys.argv[1], sys.argv[2], sys.argv[3:])

@@ -211,12 +211,16 @@ namespace CityChallenges.Tests
             WonderStep second = Run(state, 151, All(WonderPresence.Absent));
             WonderStep third = Run(state, 152, All(WonderPresence.Absent));
             WonderStep fourth = Run(state, 153, All(WonderPresence.Absent));
+            WonderStep fifth = Run(state, 154, All(WonderPresence.Absent));
+            WonderStep sixth = Run(state, 155, All(WonderPresence.Absent));
 
             Assert.Equal(new[] { "lighthouse" }, first.Notices.Select(n => n.WonderId).ToArray());
-            Assert.Equal(new[] { "stonehenge" }, second.Notices.Select(n => n.WonderId).ToArray());
-            Assert.Equal(new[] { "obelisk" }, third.Notices.Select(n => n.WonderId).ToArray());
-            Assert.Empty(fourth.Notices);
-            Assert.All(new[] { first, second, third }, s => Assert.Equal(NoticeKind.WonderReady, s.Notices[0].Kind));
+            Assert.Equal(new[] { "pisa" }, second.Notices.Select(n => n.WonderId).ToArray());
+            Assert.Equal(new[] { "moai" }, third.Notices.Select(n => n.WonderId).ToArray());
+            Assert.Equal(new[] { "stonehenge" }, fourth.Notices.Select(n => n.WonderId).ToArray());
+            Assert.Equal(new[] { "obelisk" }, fifth.Notices.Select(n => n.WonderId).ToArray());
+            Assert.Empty(sixth.Notices);
+            Assert.All(new[] { first, second, third, fourth, fifth }, s => Assert.Equal(NoticeKind.WonderReady, s.Notices[0].Kind));
         }
 
         [Fact]

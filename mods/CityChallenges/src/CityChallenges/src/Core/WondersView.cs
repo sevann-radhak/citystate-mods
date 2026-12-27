@@ -67,10 +67,39 @@ namespace CityChallenges.Core
         /// </summary>
         public static string Line(List<WonderCard> cards)
         {
-            if (cards == null || cards.Count == 0) return null;
+            int index = ShownIndex(cards);
+            if (index < 0) return null;
+
+            WonderCard shown = cards[index];
+            return string.IsNullOrEmpty(shown.StatusText) ? shown.Name : shown.Name + ": " + shown.StatusText;
+        }
+
+        /// <summary>
+        /// The index of the card that <see cref="Line"/> uses, by the same rule. -1 for null or no cards.
+        /// The window starts its list at this card when it opens.
+        /// </summary>
+        public static int ShownIndex(List<WonderCard> cards)
+        {
+            if (cards == null || cards.Count == 0) return -1;
 
             WonderCard shown = Shown(cards);
-            return string.IsNullOrEmpty(shown.StatusText) ? shown.Name : shown.Name + ": " + shown.StatusText;
+            for (int i = 0; i < cards.Count; i++)
+            {
+                if (ReferenceEquals(cards[i], shown)) return i;
+            }
+            return -1;
+        }
+
+        /// <summary>
+        /// The scroll position that puts the card with the index at the top: index times slot, not below 0 and not above
+        /// the end of the list. Zero when all cards fit in the view, and for an index of -1.
+        /// </summary>
+        public static float ScrollTop(int index, int count, float slot, float view)
+        {
+            float top = index * slot;
+            float last = count * slot - view;
+            if (top > last) top = last;
+            return top < 0f ? 0f : top;
         }
 
         /// <summary>

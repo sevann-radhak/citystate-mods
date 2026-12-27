@@ -37,6 +37,9 @@ namespace CityChallenges.UI
         /// <summary>The scroll content of the card list. Null before the first build.</summary>
         private static RectTransform listContent;
 
+        /// <summary>The list position to use at the first build after the window opens. Null after that.</summary>
+        private static float? openAt;
+
         /// <summary>True while the window is on screen.</summary>
         internal static bool IsOpen
         {
@@ -82,6 +85,8 @@ namespace CityChallenges.UI
                 out RectTransform content, OnClosed);
             body = SGModUIResources.CreateContainer(content, "Wonders", 0f, 0f, BodyWidth, BodyHeight);
             WindowFront.Attach(root);
+            List<WonderCard> cards = runner.WonderCards();
+            openAt = WondersView.ScrollTop(WondersView.ShownIndex(cards), cards.Count, CardHeight + CardGap, BodyHeight);
             Rebuild();
         }
 
@@ -110,6 +115,12 @@ namespace CityChallenges.UI
 
             // The list keeps its scroll position at a monthly refresh.
             Vector2? scrollAt = listContent != null ? (Vector2?)listContent.anchoredPosition : null;
+            if (openAt.HasValue)
+            {
+                // The first build after Open starts at the card that the medal window names.
+                scrollAt = new Vector2(0f, openAt.Value);
+                openAt = null;
+            }
 
             ClearChildren(body);
             List<WonderCard> cards = runner.WonderCards();
@@ -180,10 +191,12 @@ namespace CityChallenges.UI
             PathWindow.CloseIfOpen();
             ChallengeWindow.CloseIfOpen();
             Metropolis_Camera camera = Metropolis_Camera._;
-            Vector3 at = entry.go.transform.position + Vector3.up * (0.45f * row.Height);
-            float size = Mathf.Max(row.Height, Mathf.Max(row.MaxX - row.MinX, row.MaxZ - row.MinZ));
-            float distance = Mathf.Clamp(2.5f * size, 45f, 260f);
-            camera.RestoreSavedState(at, at, distance, distance, camera.DesiredRotation, 20f);
+            // The game keeps the look-at point at this height over the ground, so start there.
+            Vector3 at = entry.go.transform.position + Vector3.up * camera.cameraRadius;
+            float width = Mathf.Max(row.MaxX - row.MinX, row.MaxZ - row.MinZ);
+            float fieldOfView = ShowView.FieldOfView(Metropolis_Camera.cam != null ? Metropolis_Camera.cam.projectionMatrix.m11 : 0f);
+            float distance = ShowView.Distance(row.Height, width, camera.cameraRadius, fieldOfView, ShowView.TiltDegrees);
+            camera.RestoreSavedState(at, at, distance, distance, camera.DesiredRotation, ShowView.TiltDegrees);
         }
 
         private static void ClearChildren(RectTransform parent)

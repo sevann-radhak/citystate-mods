@@ -510,7 +510,11 @@
     },
     {
       "key": "cc_whatsnew.1",
-      "text": "Novo: construa monumentos e sua primeira maravilha do mundo. O obelisco não exige nível de prefeito. O Farol de Alexandria exige o nível 4 e um caminho escolhido."
+      "text": "Novo: mais dois monumentos. Moai da Ilha de Páscoa: nível de prefeito 2. Torre de Pisa: nível de prefeito 3."
+    },
+    {
+      "key": "cc_whatsnew.monuments",
+      "text": "Também novo: o Obelisco egípcio, Stonehenge e o Farol de Alexandria."
     },
     {
       "key": "cc_path.locked",
@@ -719,6 +723,14 @@
     {
       "key": "cc_wonder.stonehenge.name",
       "text": "Stonehenge"
+    },
+    {
+      "key": "cc_wonder.moai.name",
+      "text": "Moai da Ilha de Páscoa"
+    },
+    {
+      "key": "cc_wonder.pisa.name",
+      "text": "Torre de Pisa"
     },
     {
       "key": "cc_monument.kind",

@@ -510,7 +510,11 @@
     },
     {
       "key": "cc_whatsnew.1",
-      "text": "新機能: 記念碑と最初の世界の不思議を建設しましょう。オベリスクに市長レベルは必要ありません。アレクサンドリアの大灯台には、レベル4と選んだ進路が必要です。"
+      "text": "新機能: 記念碑が2つ増えました。イースター島のモアイ: 市長レベル2。ピサの斜塔: 市長レベル3。"
+    },
+    {
+      "key": "cc_whatsnew.monuments",
+      "text": "新たに追加: エジプトのオベリスク、ストーンヘンジ、アレクサンドリアの大灯台。"
     },
     {
       "key": "cc_path.locked",
@@ -719,6 +723,14 @@
     {
       "key": "cc_wonder.stonehenge.name",
       "text": "ストーンヘンジ"
+    },
+    {
+      "key": "cc_wonder.moai.name",
+      "text": "イースター島のモアイ"
+    },
+    {
+      "key": "cc_wonder.pisa.name",
+      "text": "ピサの斜塔"
     },
     {
       "key": "cc_monument.kind",

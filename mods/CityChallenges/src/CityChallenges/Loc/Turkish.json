@@ -510,7 +510,11 @@
     },
     {
       "key": "cc_whatsnew.1",
-      "text": "Yeni: anıtlar ve ilk dünya harikanızı inşa edin. Dikilitaş için başkanlık seviyesi gerekmez. İskenderiye Feneri için seviye 4 ve seçilmiş bir yol gerekir."
+      "text": "Yeni: iki anıt daha. Paskalya Adası Moaileri: başkanlık seviyesi 2. Pisa Kulesi: başkanlık seviyesi 3."
+    },
+    {
+      "key": "cc_whatsnew.monuments",
+      "text": "Ayrıca yeni: Mısır Dikilitaşı, Stonehenge ve İskenderiye Feneri."
     },
     {
       "key": "cc_path.locked",
@@ -719,6 +723,14 @@
     {
       "key": "cc_wonder.stonehenge.name",
       "text": "Stonehenge"
+    },
+    {
+      "key": "cc_wonder.moai.name",
+      "text": "Paskalya Adası Moaileri"
+    },
+    {
+      "key": "cc_wonder.pisa.name",
+      "text": "Pisa Kulesi"
     },
     {
       "key": "cc_monument.kind",

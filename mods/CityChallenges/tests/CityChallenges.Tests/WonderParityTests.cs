@@ -12,9 +12,15 @@ namespace CityChallenges.Tests
         private const string Expected = @"Obelisk/stage1.txt 19810 32001 E628F75BA40B87EA
 Obelisk/stage1_far.txt 396 612 9034F8A5B2A1DC27
 Obelisk/stage1_close.gz.txt 176652 285696 91545E075DF143D6
-Stonehenge/stage1.txt 11084 12759 F07A78256EDDAB9C
-Stonehenge/stage1_far.txt 5241 5706 4AD453D453583FA6
-Stonehenge/stage1_close.gz.txt 80997 219303 162E5B7F48658E02
+Stonehenge/stage1.txt 13484 15159 0BC25381D96B1200
+Stonehenge/stage1_far.txt 5241 5706 B5035A415D2839BF
+Stonehenge/stage1_close.gz.txt 116806 255108 AA64047A010D6FD7
+Moai/stage1.txt 15483 44682 52E2DACDE91B7A69
+Moai/stage1_far.txt 2540 6678 0B085121E0E4492F
+Moai/stage1_close.gz.txt 133445 326958 C896F5003E071ECA
+Pisa/stage1.txt 26447 44898 61E28ABA4E9EC179
+Pisa/stage1_far.txt 4453 6696 2CEE40D464F95034
+Pisa/stage1_close.gz.txt 206469 329142 86A0BBB59D835336
 Lighthouse/stage1.txt 6376 11454 7DA00BC913204317
 Lighthouse/stage1_far.txt 2726 4416 ABCEF97371526E70
 Lighthouse/stage2.txt 14079 23391 536DA86804F4AD34

@@ -75,6 +75,22 @@ namespace CityChallenges.Logic
             },
             new MonumentModel
             {
+                Id = "moai", Folder = "Moai",
+                MinX = -11.6f, MaxX = 11.6f, MinZ = -7f, MaxZ = 7f,
+                Height = 8.53f, Close = 0.30f, Normal = 0.06f,
+                Red = 98, Green = 90, Blue = 76, Stages = 1,
+                Fires = new FireSpot[0]
+            },
+            new MonumentModel
+            {
+                Id = "pisa", Folder = "Pisa",
+                MinX = -17f, MaxX = 17f, MinZ = -17f, MaxZ = 17f,
+                Height = 57.23f, Close = 0.40f, Normal = 0.08f,
+                Red = 146, Green = 137, Blue = 120, Stages = 1,
+                Fires = new FireSpot[0]
+            },
+            new MonumentModel
+            {
                 Id = "lighthouse", Folder = "Lighthouse",
                 MinX = -30.4f, MaxX = 30.4f, MinZ = -35.0f, MaxZ = 35.4f,
                 Height = 100f, Close = 0.45f, Normal = 0.10f,

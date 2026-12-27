@@ -149,6 +149,10 @@ namespace CityChallenges.Tests
         {
             Assert.Equal(1, MonumentModel.Find("obelisk").Stages);
             Assert.Equal(1, MonumentModel.Find("stonehenge").Stages);
+            Assert.Equal(1, MonumentModel.Find("moai").Stages);
+            Assert.Equal(1, MonumentModel.Find("pisa").Stages);
+            Assert.Empty(MonumentModel.Find("moai").Fires);
+            Assert.Empty(MonumentModel.Find("pisa").Fires);
             Assert.Equal(4, MonumentModel.Find("lighthouse").Stages);
             Assert.Equal(4, MonumentModel.Find("obelisk").Fires.Length);
             Assert.Empty(MonumentModel.Find("stonehenge").Fires);

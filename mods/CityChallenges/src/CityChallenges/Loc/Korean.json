@@ -510,7 +510,11 @@
     },
     {
       "key": "cc_whatsnew.1",
-      "text": "새 기능: 기념물과 첫 번째 세계 불가사의를 건설하세요. 오벨리스크는 시장 레벨이 필요 없습니다. 알렉산드리아의 등대는 레벨 4와 선택한 진로가 필요합니다."
+      "text": "새 기능: 기념물 두 개가 추가되었습니다. 이스터섬 모아이: 시장 레벨 2. 피사의 사탑: 시장 레벨 3."
+    },
+    {
+      "key": "cc_whatsnew.monuments",
+      "text": "또한 새로 추가: 이집트 오벨리스크, 스톤헨지, 알렉산드리아의 등대."
     },
     {
       "key": "cc_path.locked",
@@ -719,6 +723,14 @@
     {
       "key": "cc_wonder.stonehenge.name",
       "text": "스톤헨지"
+    },
+    {
+      "key": "cc_wonder.moai.name",
+      "text": "이스터섬 모아이"
+    },
+    {
+      "key": "cc_wonder.pisa.name",
+      "text": "피사의 사탑"
     },
     {
       "key": "cc_monument.kind",
