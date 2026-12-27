@@ -4,6 +4,7 @@ using System.Linq;
 using CityAdvisor.src.Core.Analysis;
 using CityAdvisor.src.Core.Drawing;
 using CityAdvisor.src.Core.Localization;
+using CityAdvisor.src.Core.Robustness;
 using Xunit;
 
 namespace CityAdvisor.Tests
@@ -90,10 +91,68 @@ namespace CityAdvisor.Tests
             Assert.False(RightClickRules.ClosesWindow(stepDone: false, isClick: true, framesSinceBusy: 100, windowVisible: true, otherModWindow: true));
         }
 
+        // ---- The self-checks count each pass of the game once ----
+
         [Fact]
-        public void TheMouseCardIsTheFirstOfTheTableAndIsMinor()
+        public void APausedGameNeverFailsTheCheck()
         {
-            WhatsNewCard card = WhatsNew.Table[0];
+            // The game stands still in one pass: the same old number at every scan.
+            SelfCheck check = new(0);
+            for (int scan = 0; scan < 50; scan++)
+            {
+                Assert.Equal(SelfCheckResult.Pending, check.Add(5, false));
+            }
+            // It runs again and writes its numbers: the check passes.
+            Assert.Equal(SelfCheckResult.Pending, check.Add(6, true));
+            Assert.Equal(SelfCheckResult.Pending, check.Add(7, true));
+            Assert.Equal(SelfCheckResult.Pending, check.Add(8, true));
+            Assert.Equal(SelfCheckResult.Passed, check.Add(9, true));
+        }
+
+        [Fact]
+        public void ASlowPassWithOneGoodScanAgrees()
+        {
+            // Several scans in each slow pass, some with an old number, in passes one after another.
+            SelfCheck check = new(0);
+            SelfCheckResult last = SelfCheckResult.Pending;
+            for (int pass = 3; pass < 8; pass++)
+            {
+                _ = check.Add(pass, false);
+                _ = check.Add(pass, true);
+                last = check.Add(pass, false);
+                Assert.NotEqual(SelfCheckResult.Failed, last);
+            }
+            Assert.Equal(SelfCheckResult.Passed, last);
+        }
+
+        [Fact]
+        public void AGameThatReallyChangedStillFailsTheCheck()
+        {
+            // The formula is wrong at every scan of every pass: 2 passes skipped, 3 failures, known when the next pass starts.
+            SelfCheck check = new();
+            for (int pass = 3; pass < 8; pass++)
+            {
+                Assert.Equal(SelfCheckResult.Pending, check.Add(pass, false));
+                Assert.Equal(SelfCheckResult.Pending, check.Add(pass, false));
+            }
+            Assert.Equal(SelfCheckResult.Failed, check.Add(8, false));
+            Assert.Equal(SelfCheckResult.Failed, check.Add(8, true));   // Decided: it stays
+        }
+
+        [Fact]
+        public void WithoutTheCounterOfTheGameEachScanCounts()
+        {
+            SelfCheck check = new(0);
+            _ = check.Add(null, false);
+            _ = check.Add(null, false);
+            Assert.Equal(SelfCheckResult.Failed, check.Add(null, false));
+        }
+
+        [Fact]
+        public void TheMouseCardIsInTheTableAndIsMinor()
+        {
+            // 2.3.0 added its guide card in front of it, so the card is found by its title, not by its place.
+            WhatsNewCard card = WhatsNew.Table.Single(c => c.TitleKey == TextKeys.WhatsNewV221MouseTitle);
             Assert.Equal("2.2.1", card.Version);
             Assert.Equal(TextKeys.WhatsNewV221MouseTitle, card.TitleKey);
             Assert.True(card.Minor);

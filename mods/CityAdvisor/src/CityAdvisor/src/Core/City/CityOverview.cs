@@ -21,6 +21,9 @@ namespace CityAdvisor.src.Core.City
         /// <summary>World.cityWarmingUp: the first 3 passes. The game neither builds nor abandons.</summary>
         public bool WarmingUp { get; init; }
 
+        /// <summary>World.godLoopPasses: the passes of the game since the load, for the self-checks (2.2.1). Null when not read.</summary>
+        public int? GamePass { get; init; }
+
         /// <summary>
         /// 1.3.2: the first passes after a load (World.godLoopPasses below <see cref="SettledPasses"/>). The land value and the nature
         /// still come from empty maps, so their cards would be false alarms.

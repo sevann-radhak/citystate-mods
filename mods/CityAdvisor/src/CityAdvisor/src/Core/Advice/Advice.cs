@@ -4,6 +4,7 @@ using CityAdvisor.src.Core.Coverage;
 using CityAdvisor.src.Core.Domain;
 using CityAdvisor.src.Core.Outcomes;
 using CityAdvisor.src.Core.Planning;
+using CityAdvisor.src.Core.Transit;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -120,6 +121,12 @@ namespace CityAdvisor.src.Core.Advising
         /// <summary>Lines that go after the fix (1.3.0): an option that is worth less than the fix, said with its cost. Null when none.</summary>
         public IReadOnlyList<TextRef> FixAfter { get; init; }
 
+        /// <summary>2.3.0: the two lanes to connect on the map, for a bus lane card on an editable junction. Null when none.</summary>
+        public LaneLink Lanes { get; init; }
+
+        /// <summary>2.3.0: the guide that stays on the map while the game's tool is open. Null when the card has none.</summary>
+        public GuideInfo Guide { get; init; }
+
         /// <summary>The monthly cost of the first step when it is not the plan (switch on, budget). Null when the first step is the plan.</summary>
         public float? FirstMonthly { get; init; }
 
@@ -145,6 +152,9 @@ namespace CityAdvisor.src.Core.Advising
 
         /// <summary>The places the card is about (e.g. the homes at risk), worst first. Empty when it has none.</summary>
         public IReadOnlyList<MapTarget> Places { get; init; } = Array.Empty<MapTarget>();
+
+        /// <summary>2.3.0 §6.3: the two stops of a detour, numbered as the card says (pins on the map). Null when the numbers are not clear.</summary>
+        public IReadOnlyList<MapTarget> StopPins { get; init; }
 
         /// <summary>The level of each place, in the order of <see cref="Places"/>. Empty: every place has the card's level.</summary>
         public IReadOnlyList<Severity> PlaceLevels { get; init; } = Array.Empty<Severity>();

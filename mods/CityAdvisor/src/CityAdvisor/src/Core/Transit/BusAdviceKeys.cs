@@ -83,6 +83,9 @@ namespace CityAdvisor.src.Core.Transit
         public const string MissedFixEntry = P + "missedLane.fixEntry";
         public const string MissedFixOldRoute = P + "missedLane.fixOldRoute";
 
+        /// <summary>2.3.0: the game does not let the player edit the lanes of this junction. {0} line.</summary>
+        public const string MissedFixLocked = P + "missedLane.fixLocked";
+
         /// <summary>1.6.0: the links made by hand are kept only until a street changes. No placeholders.</summary>
         public const string MissedNote = P + "missedLane.note";
 
@@ -97,6 +100,8 @@ namespace CityAdvisor.src.Core.Transit
 
         /// <summary>1.5.0 P5: the detour card of a slow line (one per line): title, cause, note and fix.</summary>
         public const string DetourTitle = P + "detour.title";
+        /// <summary>2.3.0 §6.3: the title when the two stops have no number (their streets do not give a clear pair).</summary>
+        public const string DetourTitleNoStops = P + "detour.titleNoStops";
         public const string DetourCause = P + "detour.cause";
         public const string DetourNote = P + "detour.note";
         public const string DetourFix = P + "detour.fix";
@@ -154,6 +159,8 @@ namespace CityAdvisor.src.Core.Transit
         public const string OneWayTitle = P + "oneWay.title";
         public const string OneWayCause = P + "oneWay.cause";
         public const string OneWayFix = P + "oneWay.fix";
+        /// <summary>2.3.0 §5: a short line after the fix of a one-way or an extension card: the game adds a stop only on the line's streets.</summary>
+        public const string StopHint = P + "stopHint";
 
         /// <summary>Every key, for the language files and the key test.</summary>
         public static IEnumerable<string> Keys => new[]
@@ -164,16 +171,16 @@ namespace CityAdvisor.src.Core.Transit
             FrozenTitle, FrozenCause, FrozenNote, FrozenFix,
             CorridorTitle, CorridorCause, CorridorItem, CorridorNote, CorridorNoteShort, CorridorFix,
             WidenServices, WidenMore, WidenOthers, WidenNone, WidenSameWidth, WidenUnknown, WidenTip,
-            MissedTitle, MissedCauseExit, MissedCauseEntry, MissedCauseOldRoute, MissedFixExit, MissedFixEntry, MissedFixOldRoute,
+            MissedTitle, MissedCauseExit, MissedCauseEntry, MissedCauseOldRoute, MissedFixExit, MissedFixEntry, MissedFixOldRoute, MissedFixLocked,
             MissedNote, MissedMore, MissedLeftTurn, MissedDone,
-            DetourTitle, DetourCause, DetourNote, DetourFix,
+            DetourTitle, DetourTitleNoStops, DetourCause, DetourNote, DetourFix,
 
             CoverageTitle, CoverageCause, CoverageCauseTotal, CoverageCauseNoJobs, CoverageCauseTotalNoJobs, CoverageStops, PlanAdd, PlanAddMany, PlanExtend, PlanExtendMany, PlanNew, PlanNewMany, PlanNewNoJobs, PlanLineJobs, PlanLineFewJobs,
             CoverageFix, CoverageFixNoStops,
             EmptyStopTitle, EmptyStopCause, EmptyStopFix,
             CloseTitle, CloseCause, CloseCauseOne, CloseFix,
             FarTitle, FarCause, FarFix,
-            OneWayTitle, OneWayCause, OneWayFix,
+            OneWayTitle, OneWayCause, OneWayFix, StopHint,
         };
     }
 }

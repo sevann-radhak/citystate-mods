@@ -78,7 +78,13 @@ namespace CityAdvisor.src.Core.Transit
     /// to traffic on that pass, the street the line takes next (−1 when none) and why the bus lane is not used.
     /// </summary>
     /// <remarks>1.6.0: <see cref="Junction"/> is the centre of the junction to act on (the exit end for Exit, the entry end for Entry); null otherwise.</remarks>
-    public sealed record MissedBusLane(int Road, double Meters, double Lost, int NextRoad, MissedLaneReason Reason, MapPoint? Junction = null);
+    public sealed record MissedBusLane(int Road, double Meters, double Lost, int NextRoad, MissedLaneReason Reason, MapPoint? Junction = null,
+        LaneLink Lanes = null, bool Editable = true);
+
+    /// <summary>
+    /// 2.3.0: the two lanes the player connects at a junction: 1 is where the bus arrives, 2 is where it leaves. Road and slot are the game's.
+    /// </summary>
+    public sealed record LaneLink(int FromRoad, int FromSlot, int ToRoad, int ToSlot, MapPoint From, MapPoint To);
 
     /// <summary>The time of a line: the real time, the time with empty streets, and the streets that lose the most (top 3).</summary>
     public sealed record LineTimeLoss(double RealTime, double FreeTime, IReadOnlyList<RoadLoss> Top)

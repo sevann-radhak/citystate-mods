@@ -1386,15 +1386,15 @@
     },
     {
       "key": "cityadvisor.busadvice.missedLane.fixExit",
-      "text": "1. Open \"{3}\" and click the marked junction.\n2. Click the bus lane, then a lane of the orange street.\n3. Drag one stop of line {0} a little. The game traces the route again, free."
+      "text": "1. Open \"{5}\", then \"{3}\". Click the marked junction.\n2. Click lane 1 (the bus lane), then lane 2. The game connects them.\n3. Open \"{6}\". On line {0}, click the button to move its stops and drag any stop a little. The game traces the route again, free."
     },
     {
       "key": "cityadvisor.busadvice.missedLane.fixEntry",
-      "text": "1. Open \"{3}\" and click the marked junction.\n2. Click the lane the bus arrives on, then the bus lane.\n3. Drag one stop of line {0} a little. The game traces the route again, free."
+      "text": "1. Open \"{5}\", then \"{3}\". Click the marked junction.\n2. Click lane 1 (where the bus arrives), then lane 2 (the bus lane).\n3. Open \"{6}\". On line {0}, click the button to move its stops and drag any stop a little. The game traces the route again, free."
     },
     {
       "key": "cityadvisor.busadvice.missedLane.fixOldRoute",
-      "text": "Drag one stop of line {0} a little. The game traces the route again, free."
+      "text": "Open \"{5}\", then \"{6}\". On line {0}, click the button to move its stops and drag any stop a little. The game traces the route again, free."
     },
     {
       "key": "cityadvisor.busadvice.missedLane.note",
@@ -1450,7 +1450,7 @@
     },
     {
       "key": "cityadvisor.busadvice.detour.fix",
-      "text": "Add a stop on the green street, or move a stop of this line onto it (Show the detour). Check the line again after a few days."
+      "text": "1. Open \"{6}\", then \"{7}\". On line {0}, click the button to move its stops.\n2. Click the red part of the line to add a stop.\n3. Drag the new stop to the green street. Check the line again after a few days."
     },
     {
       "key": "cityadvisor.busadvice.coverage.title",
@@ -5819,6 +5819,46 @@
     {
       "key": "cityadvisor.contract.story",
       "text": "household story"
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.fixLocked",
+      "text": "The game does not let you edit the lanes of this junction. Drag a stop of line {0} to another street, so the line avoids the junction, or change the junction."
+    },
+    {
+      "key": "cityadvisor.busadvice.detour.titleNoStops",
+      "text": "Line {0}: a faster way"
+    },
+    {
+      "key": "cityadvisor.busadvice.stopHint",
+      "text": "The game adds a stop only on the streets of the line. Add it there, then drag it to its place."
+    },
+    {
+      "key": "cityadvisor.guide.lanes",
+      "text": "1. Click the marked junction.\n2. Click lane 1, then lane 2."
+    },
+    {
+      "key": "cityadvisor.guide.toStop",
+      "text": "The lanes are connected. Now open \"{1}\" and move a stop of line {0}."
+    },
+    {
+      "key": "cityadvisor.guide.drag",
+      "text": "On line {0}, click the button to move its stops. Then drag any stop a little."
+    },
+    {
+      "key": "cityadvisor.guide.done",
+      "text": "Done. Close this tool: the advisor reads the line again."
+    },
+    {
+      "key": "cityadvisor.action.openTool",
+      "text": "Open lane editor"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v230.guide.title",
+      "text": "Clear bus steps"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v230.guide.body",
+      "text": "Steps and exact lanes stay visible in the lane editor."
     }
   ]
 }

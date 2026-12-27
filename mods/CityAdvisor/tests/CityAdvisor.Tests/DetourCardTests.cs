@@ -44,9 +44,16 @@ namespace CityAdvisor.Tests
             Id = 7, Number = 3, Points = new[] { new MapPoint(0f, 0f, 0f), new MapPoint(2000f, 0f, 0f) },
             Stats = new TransitLineStats { LineId = 7, Users = 100, Assigned = 4, Optimal = 4, Stops = 2, LengthMeters = 2000f, Speed = 0.2f },
             Route = new RouteNode[] { new(5, true), new(20, false), new(40, false), new(60, false), new(65, true) },
+            StopRoads = new[] { 0, 3 },   // 2.3.0 §6.2: the stops are on streets 0 and 3, so the detour is between stop 1 and stop 2
         };
 
         private static readonly RoadSnapshot[] Roads = { Street(1, 100f), Street(2, 500f), Street(3, 100f), Street(4, 700f) };
+
+        /// <summary>The detour card of the crossroads, for the tests of the guide.</summary>
+        internal static Advice DetourCard() => TransitAdvisor.Evaluate(new TransitAdviceInput
+        {
+            Roads = Roads, Lines = new[] { SlowLineOnTheCrossroads() }, Lanes = Crossroads(), CongestionPasses = 20,
+        }).Cards.Single(c => c.TitleKey == BusAdviceKeys.DetourTitle);
 
         [Fact]
         public void TheDetourCardWaitsWithTheSlowCardUntilTheLineIsSlowForLong()
@@ -76,6 +83,9 @@ namespace CityAdvisor.Tests
             Assert.Equal(BusAdviceKeys.DetourNote, card.NoteKey);
             Assert.Equal(BusAdviceKeys.DetourCause, card.CauseKey);
             Assert.Equal(CardMapAction.Detour, card.MapAction);
+            Assert.NotNull(card.Guide);   // 2.3.0 §4.1: the detour's guide ends on the new street (road 4 in this fixture)
+            Assert.Equal(GuideKind.Detour, card.Guide.Kind);
+            Assert.Equal(4, card.Guide.TargetRoad);
             Assert.Equal(Category.Transport, card.Category);
 
             List<CongestedRoad> marks = r.LossRoads[card.Id].ToList();
@@ -86,6 +96,29 @@ namespace CityAdvisor.Tests
             Assert.Equal(3, d.LineNumber);
             Assert.Equal(4, d.Suggestion.NewRoad);
             Assert.Equal(160.0, d.Suggestion.SavedSeconds, 6);
+        }
+
+        [Fact]
+        public void TheDetourCardShowsTheRealStopNumbers()
+        {
+            var input = new TransitAdviceInput { Roads = Roads, Lines = new[] { SlowLineOnTheCrossroads() }, Lanes = Crossroads(), CongestionPasses = 20 };
+
+            Advice card = Assert.Single(TransitAdvisor.Evaluate(input).Cards, c => c.TitleKey == BusAdviceKeys.DetourTitle);
+            Assert.Equal(1, card.Args[1]);   // from stop 1
+            Assert.Equal(2, card.Args[2]);   // to stop 2
+            Assert.Equal("Transport", card.Args[6]);
+            Assert.Equal("Manage Transit Lines", card.Args[7]);
+        }
+
+        [Fact]
+        public void TheDetourCardWithoutAClearPairHasTheTitleWithoutNumbers()
+        {
+            TransitLine line = SlowLineOnTheCrossroads() with { StopRoads = new[] { 0, 0 } };   // two stops on street 0: no clear pair
+            var input = new TransitAdviceInput { Roads = Roads, Lines = new[] { line }, Lanes = Crossroads(), CongestionPasses = 20 };
+
+            Advice card = Assert.Single(TransitAdvisor.Evaluate(input).Cards, c => c.TitleKey == BusAdviceKeys.DetourTitleNoStops);
+            Assert.Equal(0, card.Args[1]);
+            Assert.Equal(0, card.Args[2]);
         }
 
         [Fact]

@@ -47,6 +47,12 @@ namespace CityAdvisor.src.Core.Transit
 
         /// <summary>1.6.0: the name of the game's lane editor tool, in the game's language ("Edit Lane Connections" by default). Plain text for the cards.</summary>
         public string LaneToolName { get; init; } = "Edit Lane Connections";
+
+        /// <summary>2.3.0: the game's road menu that holds the lane editor, in the game's language. Plain text for the cards.</summary>
+        public string RoadMenuName { get; init; } = "Transport";
+
+        /// <summary>2.3.0: the game's bus line list (the tool that moves stops), in the game's language. Plain text for the cards.</summary>
+        public string BusListName { get; init; } = "Manage Transit Lines";
     }
 
     /// <summary>

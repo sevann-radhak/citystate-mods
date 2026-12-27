@@ -1390,15 +1390,15 @@
     },
     {
       "key": "cityadvisor.busadvice.missedLane.fixExit",
-      "text": "1. Öffne \"{3}\" und klicke auf die markierte Kreuzung.\n2. Klicke auf die Busspur und dann auf eine Spur der orangen Straße.\n3. Verschiebe eine Haltestelle von Linie {0} ein wenig. Das Spiel zeichnet die Route neu, kostenlos."
+      "text": "1. Öffne \"{5}\" und dann \"{3}\". Klicke auf die markierte Kreuzung.\n2. Klicke auf Spur 1 (die Busspur) und dann auf Spur 2. Das Spiel verbindet sie.\n3. Öffne \"{6}\". Klicke bei Linie {0} auf den Knopf zum Verschieben der Haltestellen und ziehe eine Haltestelle ein wenig. Das Spiel zeichnet die Route neu, kostenlos."
     },
     {
       "key": "cityadvisor.busadvice.missedLane.fixEntry",
-      "text": "1. Öffne \"{3}\" und klicke auf die markierte Kreuzung.\n2. Klicke auf die Spur, auf der der Bus ankommt, und dann auf die Busspur.\n3. Verschiebe eine Haltestelle von Linie {0} ein wenig. Das Spiel zeichnet die Route neu, kostenlos."
+      "text": "1. Öffne \"{5}\" und dann \"{3}\". Klicke auf die markierte Kreuzung.\n2. Klicke auf Spur 1 (dort kommt der Bus an) und dann auf Spur 2 (die Busspur).\n3. Öffne \"{6}\". Klicke bei Linie {0} auf den Knopf zum Verschieben der Haltestellen und ziehe eine Haltestelle ein wenig. Das Spiel zeichnet die Route neu, kostenlos."
     },
     {
       "key": "cityadvisor.busadvice.missedLane.fixOldRoute",
-      "text": "Verschiebe eine Haltestelle von Linie {0} ein wenig. Das Spiel zeichnet die Route neu, kostenlos."
+      "text": "Öffne \"{5}\" und dann \"{6}\". Klicke bei Linie {0} auf den Knopf zum Verschieben der Haltestellen und ziehe eine Haltestelle ein wenig. Das Spiel zeichnet die Route neu, kostenlos."
     },
     {
       "key": "cityadvisor.busadvice.missedLane.note",
@@ -1454,7 +1454,7 @@
     },
     {
       "key": "cityadvisor.busadvice.detour.fix",
-      "text": "Fügen Sie eine Haltestelle an der grünen Straße hinzu oder verlegen Sie eine Haltestelle dieser Linie dorthin (Umleitung anzeigen). Prüfen Sie die Linie nach einigen Tagen erneut."
+      "text": "1. Öffne \"{6}\" und dann \"{7}\". Klicke bei Linie {0} auf den Knopf zum Verschieben der Haltestellen.\n2. Klicke auf den roten Teil der Linie, um eine Haltestelle hinzuzufügen.\n3. Ziehe die neue Haltestelle in die grüne Straße. Prüfe die Linie nach einigen Tagen erneut."
     },
     {
       "key": "cityadvisor.busadvice.coverage.title",
@@ -5823,6 +5823,46 @@
     {
       "key": "cityadvisor.contract.story",
       "text": "Geschichte des Haushalts"
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.fixLocked",
+      "text": "Das Spiel lässt die Spuren dieser Kreuzung nicht bearbeiten. Ziehe eine Haltestelle von Linie {0} in eine andere Straße, damit die Linie die Kreuzung meidet, oder ändere die Kreuzung."
+    },
+    {
+      "key": "cityadvisor.busadvice.detour.titleNoStops",
+      "text": "Linie {0}: ein schnellerer Weg"
+    },
+    {
+      "key": "cityadvisor.busadvice.stopHint",
+      "text": "Das Spiel fügt Haltestellen nur in den Straßen der Linie hinzu. Füge sie dort hinzu und ziehe sie dann an ihren Platz."
+    },
+    {
+      "key": "cityadvisor.guide.lanes",
+      "text": "1. Klicke auf die markierte Kreuzung.\n2. Klicke auf Spur 1 und dann auf Spur 2."
+    },
+    {
+      "key": "cityadvisor.guide.toStop",
+      "text": "Die Spuren sind verbunden. Öffne jetzt \"{1}\" und verschiebe eine Haltestelle von Linie {0}."
+    },
+    {
+      "key": "cityadvisor.guide.drag",
+      "text": "Klicke bei Linie {0} auf den Knopf zum Verschieben der Haltestellen. Ziehe dann eine Haltestelle ein wenig."
+    },
+    {
+      "key": "cityadvisor.guide.done",
+      "text": "Fertig. Schließe dieses Werkzeug: Der Berater liest die Linie neu."
+    },
+    {
+      "key": "cityadvisor.action.openTool",
+      "text": "Spureditor öffnen"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v230.guide.title",
+      "text": "Klare Busschritte"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v230.guide.body",
+      "text": "Die Schritte und die genauen Spuren bleiben im Spureditor sichtbar."
     }
   ]
 }

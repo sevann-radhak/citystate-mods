@@ -1,6 +1,7 @@
 using CityAdvisor.src.Core.Transit;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Unity.Collections;
 using UnityEngine;
 
@@ -265,6 +266,10 @@ namespace CityAdvisor.src.Game.Transit
                 return false;
             }
             bool BusLaneNode(int n) => Valid(n) && nodes[n].commute == 2;
+            // 2.3.0: a bus-lane node the bus arrives in (Arrives) or leaves from (not Arrives). The lane has one direction.
+            bool Arriving(int n) => BusLaneNode(n) && nodes[n].Arrives;
+            bool Leaving(int n) => BusLaneNode(n) && !nodes[n].Arrives;
+            MapPoint PointOf(int n) => new MapPoint(nodes[n].position.x, nodes[n].position.y, nodes[n].position.z);
 
             // 1.6.0 §1.9.6: the game's pathfinder costs, and the steps of a chain of lane nodes (null step: no link).
             TrafficManager tm = TrafficManager._;
@@ -394,6 +399,88 @@ namespace CityAdvisor.src.Game.Transit
                 }
             }
 
+            // 2.3.0 §1.2: the lanes to connect. Null when the lanes do not match what the game requires (carril 1 arrives, carril 2 leaves).
+            int Nearest(IEnumerable<int> candidates, int to)
+            {
+                int best = -1;
+                double bestDistance = double.PositiveInfinity;
+                foreach (int n in candidates)
+                {
+                    double d = Utils.OctogonalDistance(nodes[n].position, nodes[to].position);
+                    if (d < bestDistance)
+                    {
+                        bestDistance = d;
+                        best = n;
+                    }
+                }
+                return best;
+            }
+            LaneLink LanesOf(MissedLaneReason reason, int road, int a0, int b0, int antes0, int sig0, int desp0, int exitHalf, int entryHalf, int nextRoad0)
+            {
+                int first = -1;
+                int second = -1;
+                if (reason == MissedLaneReason.Exit)
+                {
+                    List<int> arriving = new();
+                    for (int s = exitHalf * 10; s < exitHalf * 10 + 10; s++)
+                    {
+                        if (Arriving(road * 20 + s))
+                        {
+                            arriving.Add(road * 20 + s);
+                        }
+                    }
+                    first = Nearest(arriving, b0);
+                    if (sig0 < 0)
+                    {
+                        return null;
+                    }
+                    second = sig0;
+                    if (nextRoad0 >= 0)
+                    {
+                        List<int> leaving = new();
+                        int half = (sig0 % 20) / 10;
+                        for (int s = half * 10; s < half * 10 + 10; s++)
+                        {
+                            int t = nextRoad0 * 20 + s;
+                            if (Leaving(t) && (desp0 < 0 || Links(t, x => x == desp0)))
+                            {
+                                leaving.Add(t);
+                            }
+                        }
+                        if (leaving.Count > 0)
+                        {
+                            second = leaving[0];
+                        }
+                    }
+                }
+                else
+                {
+                    first = antes0;
+                    List<int> leaving = new();
+                    for (int s = entryHalf * 10; s < entryHalf * 10 + 10; s++)
+                    {
+                        if (Leaving(road * 20 + s))
+                        {
+                            leaving.Add(road * 20 + s);
+                        }
+                    }
+                    second = Nearest(leaving, a0);
+                }
+                if (first < 0 || second < 0 || !Valid(first) || !Valid(second))
+                {
+                    return null;
+                }
+                if (!nodes[first].Arrives || nodes[second].Arrives)
+                {
+                    return null;
+                }
+                if (nodes[first].commute != 0 && nodes[first].commute != 2 || nodes[second].commute != 0 && nodes[second].commute != 2)
+                {
+                    return null;
+                }
+                return new LaneLink(first / 20, first % 20, second / 20, second % 20, PointOf(first), PointOf(second));
+            }
+
             List<MissedBusLane> result = new();
             for (int k = 1; k < kept.Count; k++)
             {
@@ -403,12 +490,20 @@ namespace CityAdvisor.src.Game.Transit
                 {
                     continue;
                 }
+                int exitEnd = (b % 20) / 10;
+                int entryEnd = (a % 20) / 10;
+                // 2.3.0: the lane has one direction: an arriving lane at the exit end and a leaving lane at the entry end.
                 bool hasLane = false;
-                for (int slot = 0; slot < 20 && !hasLane; slot++)
+                for (int slot = exitEnd * 10; slot < exitEnd * 10 + 10 && !hasLane; slot++)
                 {
-                    hasLane = BusLaneNode(road * 20 + slot);
+                    hasLane = Arriving(road * 20 + slot);
                 }
-                if (!hasLane)
+                bool hasLeaving = false;
+                for (int slot = entryEnd * 10; slot < entryEnd * 10 + 10 && !hasLeaving; slot++)
+                {
+                    hasLeaving = Leaving(road * 20 + slot);
+                }
+                if (!hasLane || !hasLeaving)
                 {
                     continue;
                 }
@@ -417,15 +512,13 @@ namespace CityAdvisor.src.Game.Transit
                 int nextRoad = sig >= 0 && sig / 20 != road ? sig / 20 : -1;
                 int antes = BusLanePass.NodeAt(kept, k - 2);
                 int desp = BusLanePass.NodeAt(kept, k + 2);
-                int exitEnd = (b % 20) / 10;
-                int entryEnd = (a % 20) / 10;
                 bool exitOk = nextRoad < 0;
                 for (int slot = exitEnd * 10; slot < exitEnd * 10 + 10 && !exitOk; slot++)
                 {
                     int n = road * 20 + slot;
-                    exitOk = BusLaneNode(n) && Links(n, t => t / 20 == nextRoad);
+                    exitOk = Arriving(n) && Links(n, t => t / 20 == nextRoad);
                 }
-                bool entryOk = antes < 0 || antes / 20 == road || Links(antes, t => t / 20 == road && BusLaneNode(t) && (t % 20) / 10 == entryEnd);
+                bool entryOk = antes < 0 || antes / 20 == road || Links(antes, t => t / 20 == road && Leaving(t) && (t % 20) / 10 == entryEnd);
                 // §1.9.6 item 2: the old route is asked only when both ends are linked (else Exit or Entry is the cause).
                 bool oldRoute = exitOk && entryOk && OldRouteCheaper(antes, a, b, sig, desp, exitEnd, entryEnd);
                 MissedLaneReason reason = BusLanePass.Classify(exitOk, entryOk, oldRoute);
@@ -436,7 +529,18 @@ namespace CityAdvisor.src.Game.Transit
                 RouteEdge edge = new(road, meters, limit, congestion[b], nodes[a].commute);
                 double lost = Math.Max(LineTimeLosses.EdgeTime(edge, congestion[b]) - LineTimeLosses.EdgeTime(edge, 1.0), 0.0);
                 MapPoint? junction = reason == MissedLaneReason.Exit ? JunctionAt(b) : reason == MissedLaneReason.Entry ? JunctionAt(a) : null;
-                result.Add(new MissedBusLane(road, meters, lost, nextRoad, reason, junction));
+                // 2.3.0: the two lanes to connect, and whether the game's lane editor can edit this junction at all.
+                LaneLink lanes = null;
+                bool editable = true;
+                if (reason == MissedLaneReason.Exit || reason == MissedLaneReason.Entry)
+                {
+                    editable = JunctionEditable(reason == MissedLaneReason.Exit ? b : a);
+                    if (editable)
+                    {
+                        lanes = LanesOf(reason, road, a, b, antes, sig, desp, exitEnd, entryEnd, nextRoad);
+                    }
+                }
+                result.Add(new MissedBusLane(road, meters, lost, nextRoad, reason, junction, lanes, editable));
             }
             return result;
         }
@@ -459,6 +563,51 @@ namespace CityAdvisor.src.Game.Transit
             }
             Vector3 c = inter[j].center;
             return new MapPoint(c.x, c.y, c.z);
+        }
+
+        /// <summary>
+        /// 2.3.0 §1.3: true when the game's lane editor offers its button on the junction of this node. Same rules as the game's editor:
+        /// a junction with its own surface, not a highway layout or a roundabout, and at least 2 streets with car lanes. Unknown: true.
+        /// </summary>
+        private static bool JunctionEditable(int node)
+        {
+            try
+            {
+                return LaneEditorAccepts(node);   // Its own method: a member the game no longer has fails here, inside the try
+            }
+            catch (Exception)
+            {
+                return true;
+            }
+        }
+
+        private static bool LaneEditorAccepts(int node)
+        {
+            NativeArray<NodeRule> rules = TrafficManager.nodeRules;
+            RoadIntersection[] inter = RoadManager.allIntersections;
+            if (!rules.IsCreated || node < 0 || node >= rules.Length || inter == null)
+            {
+                return true;
+            }
+            int j = rules[node].junction;
+            if (j < 0 || j >= inter.Length || inter[j] == null)
+            {
+                return true;
+            }
+            RoadIntersection r = inter[j];
+            if (!r.withSurface || r.HasHighwayLayout || r.IsRoundabout)
+            {
+                return false;
+            }
+            int streets = 0;
+            for (int i = 0; i < r.splinesBranch.Count; i++)
+            {
+                if (RoadIntersectionLayout.CarLanes(r.GetBranch(i).roadData.RoadMesh()) > 0)
+                {
+                    streets++;
+                }
+            }
+            return streets >= 2;
         }
 
         /// <summary>The crossing a node leaves from (NodeRule.crossingCost: 0 none, 1 junction, 2 junction with lights), 0 when unknown.</summary>
@@ -631,6 +780,7 @@ namespace CityAdvisor.src.Game.Transit
         {
             Dictionary<int, List<MapPoint>> result = new();
             roadsOf = new Dictionary<int, List<int>>();
+            Dictionary<int, List<(int Order, MapPoint At, int Road)>> ordered = new();
             int stale = 0;
             SplineComputer[] roads = RoadManager.allRoads;
             if (roads == null)
@@ -660,19 +810,25 @@ namespace CityAdvisor.src.Game.Transit
                         continue;
                     }
 
-                    if (!result.TryGetValue(stop.allPathIndex, out List<MapPoint> list))
+                    if (!ordered.TryGetValue(stop.allPathIndex, out List<(int Order, MapPoint At, int Road)> entries))
                     {
-                        list = new List<MapPoint>();
-                        result[stop.allPathIndex] = list;
-                        roadsOf[stop.allPathIndex] = new List<int>();
+                        entries = new List<(int, MapPoint, int)>();
+                        ordered[stop.allPathIndex] = entries;
                     }
-                    list.Add(at.Value);
-                    roadsOf[stop.allPathIndex].Add(r);
+                    // 2.3.0: the stops of a line are kept in the order of the line (stopIndex), not by street.
+                    entries.Add((stop.stopIndex, at.Value, r));
                     if (stop.roadIndex != r)
                     {
                         stale++;
                     }
                 }
+            }
+            foreach (KeyValuePair<int, List<(int Order, MapPoint At, int Road)>> line in ordered)
+            {
+                // Stable sort: stops with the same stopIndex keep the order of their streets.
+                List<(int Order, MapPoint At, int Road)> sorted = line.Value.OrderBy(e => e.Order).ToList();
+                result[line.Key] = sorted.Select(e => e.At).ToList();
+                roadsOf[line.Key] = sorted.Select(e => e.Road).ToList();
             }
             StaleStopRoads = stale;
             return result;

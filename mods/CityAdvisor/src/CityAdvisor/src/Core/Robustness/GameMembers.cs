@@ -110,6 +110,21 @@ namespace CityAdvisor.src.Core.Robustness
             Fields("GrandStateAuto", "active"),
             Fields("FloraMatrix", "oceanLevel"));
 
+        /// <summary>2.3.0: the lane editor, the lane links and the bus line stops of the bus guide. Optional: without them the steps are the plain text.</summary>
+        public static readonly IReadOnlyList<GameMember> BusGuide = Of(
+            Fields("RoadIntersection", "withSurface", "splinesBranch"),
+            Properties("RoadIntersection", "HasHighwayLayout", "IsRoundabout"),
+            Methods("RoadIntersection", "GetBranch"),
+            Methods("RoadIntersectionLayout", "CarLanes"),
+            Fields("RoadEditor", "mode"),
+            Fields("ToolManager", "_", "roadEditor", "transitStats", "transportParent", "openMainTool"),
+            Methods("ToolManager", "SwitchTool"),
+            Fields("TrafficNode", "connections"),
+            Properties("TrafficNode", "Arrives"),
+            Fields("TrafficManager", "allPaths"),
+            Fields("TransitStopData", "stopIndex"),
+            Fields("ToolTipTrigger", "locKey"));
+
         /// <summary>The members the game does not have with that kind, as text for the log. Empty: all are there.</summary>
         public static IReadOnlyList<string> Missing(IEnumerable<GameMember> members, Func<string, Type> typeOf)
         {

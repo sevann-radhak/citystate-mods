@@ -69,6 +69,23 @@ namespace CityAdvisor.src.Core.Localization
             return advice.FixAfter == null || advice.FixAfter.Count == 0 ? fix : fix + "\n" + string.Join("\n", advice.FixAfter.Select(Name));
         }
 
+        /// <summary>
+        /// 2.3.0: the text of a step of the bus guide, on the map. Fix: the fix of the card, with its own arguments, through the same path
+        /// as the panel. The other steps: {0} the line, {1} the game's bus line list.
+        /// </summary>
+        public string GuideStep(Transit.GuideText step, Advice card, string busList)
+        {
+            object[] args = Transit.BusGuide.ArgsOf(card.Guide.LineNumber, busList);
+            return step switch
+            {
+                Transit.GuideText.Fix => Get(card.FixKey, card),
+                Transit.GuideText.Lanes => text.Get(TextKeys.GuideLanes, args),
+                Transit.GuideText.ToStop => text.Get(TextKeys.GuideToStop, args),
+                Transit.GuideText.Drag => text.Get(TextKeys.GuideDrag, args),
+                _ => text.Get(TextKeys.GuideDone, args),
+            };
+        }
+
         /// <summary>The line that comes before the fix. Empty when there is none.</summary>
         public string Note(Advice advice)
         {

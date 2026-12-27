@@ -28,7 +28,8 @@ namespace CityAdvisor.src.Core.Transit
     }
 
     /// <summary>A part of a route between two stop visits: its nodes in order (first and last are the ends of the part).</summary>
-    public sealed record DetourSegment(int FromStop, int ToStop, IReadOnlyList<int> Nodes);
+    /// <remarks>2.3.0 §6.2: FromRoad and ToRoad are the streets of the two stop nodes at the ends of the part.</remarks>
+    public sealed record DetourSegment(int FromStop, int ToStop, IReadOnlyList<int> Nodes, int FromRoad = -1, int ToRoad = -1);
 
     /// <summary>
     /// A detour of one part of a line: the part's seconds now, the seconds of the fastest way (the streets with real traffic), and
@@ -36,7 +37,7 @@ namespace CityAdvisor.src.Core.Transit
     /// Stops are 1-based ordinals of the visits along the line.
     /// </summary>
     public sealed record DetourSuggestion(int FromStop, int ToStop, double CurrentSeconds, double FastSeconds, double PredictedSeconds,
-        int NewRoad, double NewRoadMeters, IReadOnlyList<int> OldRoads, IReadOnlyList<int> NewRoads)
+        int NewRoad, double NewRoadMeters, IReadOnlyList<int> OldRoads, IReadOnlyList<int> NewRoads, int FromRoad = -1, int ToRoad = -1)
     {
         /// <summary>Seconds saved per trip on the part (predicted).</summary>
         public double SavedSeconds => CurrentSeconds - PredictedSeconds;
@@ -90,7 +91,7 @@ namespace CityAdvisor.src.Core.Transit
                 }
                 if (nodes.Count > 0)
                 {
-                    result.Add(new DetourSegment(s + 1, s + 2, nodes));
+                    result.Add(new DetourSegment(s + 1, s + 2, nodes, LaneGraph.RoadOf(route[stops[s]].Node), LaneGraph.RoadOf(route[stops[s + 1]].Node)));
                 }
             }
             return result;
@@ -203,7 +204,7 @@ namespace CityAdvisor.src.Core.Transit
                             meters += length;
                         }
                     }
-                    best = new DetourSuggestion(part.FromStop, part.ToStop, current, fast.Seconds, predicted.Value, road, meters, oldRoads, newRoads);
+                    best = new DetourSuggestion(part.FromStop, part.ToStop, current, fast.Seconds, predicted.Value, road, meters, oldRoads, newRoads, part.FromRoad, part.ToRoad);
                 }
             }
             return best;

@@ -192,6 +192,338 @@ namespace CityAdvisor.src.UI
             return pin;
         }
 
+        // ---------- 2.3.0 §3.3: pins 1 and 2 of the lanes to connect, on their own canvas (no raycaster: the game's clicks pass) ----------
+
+        private GameObject guideHost;
+        private RectTransform guideRect;
+        private readonly List<RectTransform> lanePinRoots = new();
+        private readonly List<TMPro.TextMeshProUGUI> lanePinNumbers = new();
+        private readonly List<Vector3> lanePinAt = new();
+        private const float LanePinHeight = 90f;      // Canvas units over the lane, not metres: the game's icon on the lane stays free at any zoom
+        private const float LanePinsTooClose = 60f;   // Canvas units
+        private const float LanePinsFar = 300f;       // Canvas units: from here the lanes are around the ring, and its label would cover them
+        private bool lanePinsFar;
+
+        /// <summary>
+        /// The pins 1 and 2 on the two lanes to connect: a near-black disc with a white disc and the number. Null clears them.
+        /// They sit 90 canvas units above the lane, with a thin bar down to its exact point, so the game's own icon stays free to click.
+        /// </summary>
+        public void SetLanePins(CityAdvisor.src.Core.Transit.LaneLink lanes)
+        {
+            if (guideHost == null)
+            {
+                return;
+            }
+            lanePinAt.Clear();
+            if (lanes != null)
+            {
+                lanePinAt.Add(new Vector3(lanes.From.X, lanes.From.Y, lanes.From.Z));
+                lanePinAt.Add(new Vector3(lanes.To.X, lanes.To.Y, lanes.To.Z));
+            }
+            while (lanePinRoots.Count < lanePinAt.Count)
+            {
+                NewLanePin(lanePinRoots.Count + 1);
+            }
+            for (int i = 0; i < lanePinRoots.Count; i++)
+            {
+                bool on = i < lanePinAt.Count;
+                if (lanePinRoots[i].gameObject.activeSelf != on)
+                {
+                    lanePinRoots[i].gameObject.SetActive(on);
+                }
+                if (on)
+                {
+                    lanePinNumbers[i].text = (i + 1).ToString();
+                }
+            }
+        }
+
+        private void NewLanePin(int number)
+        {
+            GameObject go = new("CA Lane Pin", typeof(RectTransform));
+            go.transform.SetParent(guideRect, false);
+            go.transform.SetAsFirstSibling();   // Under the step card
+            RectTransform root = (RectTransform)go.transform;
+            Center(root, 0f, 0f, 84f, 84f);
+            // The bar goes from the lane (90 under the centre) to inside the disc. A white edge: it reads on dark ground too.
+            _ = Img(root, null, Color.white, 12f, 60f, 0f, 30f - LanePinHeight);
+            _ = Img(root, null, new Color(0.08f, 0.08f, 0.08f), 6f, 60f, 0f, 30f - LanePinHeight);
+            _ = Img(root, UiSprites.Disc, new Color(0.08f, 0.08f, 0.08f), 84f, 84f);
+            _ = Img(root, UiSprites.Disc, Color.white, 74f, 74f);
+            TMPro.TextMeshProUGUI text = MarkerText(root, 0f, 0f, 74f, 74f, 48, TMPro.TextAlignmentOptions.Center);
+            text.fontStyle = TMPro.FontStyles.Bold;
+            text.color = new Color(0.08f, 0.08f, 0.08f);
+            text.text = number.ToString();
+            go.SetActive(false);
+            lanePinRoots.Add(root);
+            lanePinNumbers.Add(text);
+        }
+
+        // ---------- 2.3.0 §4.4: the step card of the bus guide, on guideHost (no raycaster: the game's clicks pass) ----------
+
+        private RectTransform guideCardRoot;
+        private RectTransform guideRingRoot;
+        private readonly List<RectTransform> guideStopRoots = new();
+        private readonly List<TMPro.TextMeshProUGUI> guideStopNumbers = new();
+        private readonly List<Vector3> guideStopAt = new();
+        // Canvas units from the stop to the centre of the pin. The game draws its own stop icon over this canvas, 130 units high (182 under
+        // the mouse), with its tip on the stop: the pin (radius 42) must be over all of it.
+        private const float GuideStopHeight = 226f;
+        private TMPro.TextMeshProUGUI guideRingLabel;
+        private GameObject guideRingPill;
+        private Vector3? guideRingAt;
+        private Image guideCardBack;
+        private TMPro.TextMeshProUGUI guideCardText;
+        private const float GuideCardMaxWidth = 900f;
+        private const float GuideCardPadding = 22f;
+        private const float GuideCardTop = 0.88f;   // The top border sits at 88 % of the map's height
+        private const int GuideCardFont = 34;
+
+        /// <summary>Shows the guide's step card: a bold title ("Line N") over the step text. Nothing on it can be clicked.</summary>
+        public void ShowGuideCard(string title, string text)
+        {
+            if (guideHost == null || string.IsNullOrEmpty(text))
+            {
+                return;
+            }
+            if (guideCardRoot == null)
+            {
+                CreateGuideCard();
+            }
+
+            string body = string.IsNullOrEmpty(title) ? text : "<b>" + title + "</b>\n" + text;
+            float inner = GuideCardMaxWidth - (2f * GuideCardPadding);
+            guideCardText.text = body;
+            Vector2 size = guideCardText.GetPreferredValues(body, inner, 0f);
+            float w = Mathf.Min(size.x, inner);
+            guideCardText.rectTransform.sizeDelta = new Vector2(w, size.y);
+            guideCardText.rectTransform.anchoredPosition = new Vector2(0f, -GuideCardPadding);
+            guideCardBack.rectTransform.sizeDelta = new Vector2(w + (2f * GuideCardPadding), size.y + (2f * GuideCardPadding));
+            if (!guideCardRoot.gameObject.activeSelf)
+            {
+                guideCardRoot.gameObject.SetActive(true);
+            }
+            guideCardRoot.SetAsLastSibling();
+        }
+
+        /// <summary>
+        /// 2.3.0 §4.4: the guide's ring around a point, with "Line N" under it, on guideHost. Null hides it. The ring is on the
+        /// point itself, as the ring of a card.
+        /// </summary>
+        public void SetGuideRing(Vector3? at, string label)
+        {
+            if (guideHost == null)
+            {
+                return;
+            }
+            if (at == null)
+            {
+                guideRingAt = null;
+                if (guideRingRoot != null && guideRingRoot.gameObject.activeSelf)
+                {
+                    guideRingRoot.gameObject.SetActive(false);
+                }
+                return;
+            }
+            if (guideRingRoot == null)
+            {
+                CreateGuideRing();
+            }
+            guideRingAt = at;
+            guideRingLabel.text = label ?? string.Empty;
+        }
+
+        private void CreateGuideRing()
+        {
+            GameObject go = new("CA Guide Ring", typeof(RectTransform));
+            go.transform.SetParent(guideRect, false);
+            go.transform.SetAsFirstSibling();   // Under the step card
+            guideRingRoot = (RectTransform)go.transform;
+            Center(guideRingRoot, 0f, 0f, 120f, 120f);
+            _ = Img(guideRingRoot, UiSprites.Ring, Color.white, 120f, 120f).raycastTarget = false;
+            _ = Img(guideRingRoot, UiSprites.Ring, Palette.Dark, 104f, 104f).raycastTarget = false;   // Dark outline: the ring reads on light and dark ground
+            Image pill = Img(guideRingRoot, null, Palette.Pill, 340f, 52f, 0f, -92f);
+            guideRingPill = pill.gameObject;
+            guideRingLabel = MarkerText(pill.transform, 0f, 0f, 320f, 52f, 36, TMPro.TextAlignmentOptions.Center);
+            guideRingLabel.raycastTarget = false;
+            guideRingRoot.gameObject.SetActive(false);
+        }
+
+        /// <summary>Puts the guide's ring on its point, and hides it when the point is off the map or behind a panel.</summary>
+        private void ProjectGuideRing(Camera cam, Rect rect, Rect? under)
+        {
+            if (guideRingRoot == null)
+            {
+                return;
+            }
+            bool visible = false;
+            Vector2 local = default;
+            if (guideRingAt.HasValue)
+            {
+                Vector3 screen = cam.WorldToScreenPoint(guideRingAt.Value);
+                visible = screen.z > 0f && ToGuide(screen, out local) && InsideCanvas(local, rect)
+                    && !(under.HasValue && Covered(local, under.Value));
+            }
+            if (guideRingRoot.gameObject.activeSelf != visible)
+            {
+                guideRingRoot.gameObject.SetActive(visible);
+            }
+            if (visible)
+            {
+                guideRingRoot.anchoredPosition = local;
+                if (guideRingPill.activeSelf == lanePinsFar)
+                {
+                    guideRingPill.SetActive(!lanePinsFar);   // The step card has the line's name too
+                }
+            }
+        }
+
+        /// <summary>
+        /// 2.3.0 §6.3: the two numbered stops of a detour on guideHost, for the bus list (the map's own pins are hidden with the map then).
+        /// Null or empty clears them.
+        /// </summary>
+        public void SetGuideStopPins(IReadOnlyList<(Vector3 At, string Label)> pins)
+        {
+            if (guideHost == null)
+            {
+                return;
+            }
+            guideStopAt.Clear();
+            int count = pins == null ? 0 : pins.Count;
+            for (int i = 0; i < count; i++)
+            {
+                guideStopAt.Add(pins[i].At);
+                while (guideStopRoots.Count <= i)
+                {
+                    NewGuideStopPin();
+                }
+                guideStopNumbers[i].text = pins[i].Label;
+            }
+            for (int i = 0; i < guideStopRoots.Count; i++)
+            {
+                bool on = i < count;
+                if (guideStopRoots[i].gameObject.activeSelf != on)
+                {
+                    guideStopRoots[i].gameObject.SetActive(on);
+                }
+            }
+        }
+
+        private void NewGuideStopPin()
+        {
+            GameObject go = new("CA Guide Stop Pin", typeof(RectTransform));
+            go.transform.SetParent(guideRect, false);
+            go.transform.SetAsFirstSibling();   // Under the step card
+            RectTransform root = (RectTransform)go.transform;
+            Center(root, 0f, 0f, 84f, 84f);
+            _ = Img(root, null, Color.white, 12f, 64f, 0f, -64f).raycastTarget = false;   // The bar ties the pin to the game's icon under it
+            _ = Img(root, UiSprites.Disc, Color.white, 84f, 84f).raycastTarget = false;
+            _ = Img(root, UiSprites.Disc, Palette.StopPin, 74f, 74f).raycastTarget = false;
+            TMPro.TextMeshProUGUI text = MarkerText(root, 0f, 0f, 74f, 74f, 40, TMPro.TextAlignmentOptions.Center);
+            text.fontStyle = TMPro.FontStyles.Bold;
+            text.color = Color.white;
+            text.raycastTarget = false;
+            go.SetActive(false);
+            guideStopRoots.Add(root);
+            guideStopNumbers.Add(text);
+        }
+
+        /// <summary>Puts the guide's stop pins on their stops; a pin behind a panel or off the map is hidden.</summary>
+        private void ProjectGuideStopPins(Camera cam, Rect rect, Rect? under)
+        {
+            for (int i = 0; i < guideStopAt.Count && i < guideStopRoots.Count; i++)
+            {
+                Vector3 screen = cam.WorldToScreenPoint(guideStopAt[i]);
+                Vector2 local = default;
+                bool visible = screen.z > 0f && ToGuide(screen, out local) && InsideCanvas(local, rect)
+                    && !(under.HasValue && Covered(local + new Vector2(0f, GuideStopHeight), under.Value));
+                if (guideStopRoots[i].gameObject.activeSelf != visible)
+                {
+                    guideStopRoots[i].gameObject.SetActive(visible);
+                }
+                if (visible)
+                {
+                    guideStopRoots[i].anchoredPosition = local + new Vector2(0f, GuideStopHeight);
+                }
+            }
+        }
+
+        /// <summary>Hides the guide's step card. Safe to call when it was never shown.</summary>
+        public void HideGuideCard()
+        {
+            if (guideCardRoot != null && guideCardRoot.gameObject.activeSelf)
+            {
+                guideCardRoot.gameObject.SetActive(false);
+            }
+        }
+
+        private void CreateGuideCard()
+        {
+            GameObject go = new("CA Guide Card", typeof(RectTransform));
+            go.transform.SetParent(guideRect, false);
+            guideCardRoot = (RectTransform)go.transform;
+            guideCardRoot.anchorMin = guideCardRoot.anchorMax = new Vector2(0.5f, GuideCardTop);
+            guideCardRoot.pivot = new Vector2(0.5f, 1f);
+            guideCardBack = Img(guideCardRoot, null, Palette.Pill, GuideCardMaxWidth, 100f);
+            guideCardBack.rectTransform.pivot = new Vector2(0.5f, 1f);
+            guideCardBack.rectTransform.anchoredPosition = Vector2.zero;
+            guideCardText = MarkerText(guideCardRoot, 0f, 0f, GuideCardMaxWidth - (2f * GuideCardPadding), 100f, GuideCardFont, TMPro.TextAlignmentOptions.Top);
+            guideCardText.rectTransform.pivot = new Vector2(0.5f, 1f);
+            guideCardText.enableWordWrapping = true;
+            guideCardText.overflowMode = TMPro.TextOverflowModes.Overflow;
+            guideCardText.lineSpacing = 4f;
+            guideCardText.raycastTarget = false;
+            guideCardBack.raycastTarget = false;
+            guideCardRoot.gameObject.SetActive(false);
+        }
+
+        /// <summary>A screen point on the guide's canvas. The markers' canvas cannot be used: it is off while a game tool is open, and its size is old then.</summary>
+        private bool ToGuide(Vector3 screen, out Vector2 local)
+        {
+            return RectTransformUtility.ScreenPointToLocalPointInRectangle(guideRect, new Vector2(screen.x, screen.y), null, out local);
+        }
+
+        private void ProjectLanePins(Camera cam, Rect rect, Rect? under)
+        {
+            lanePinsFar = false;
+            if (lanePinAt.Count != 2 || lanePinRoots.Count < 2)
+            {
+                return;
+            }
+            // Both pins are hidden when they are too close on the screen: the ring of the junction is then enough.
+            Vector3 a = cam.WorldToScreenPoint(lanePinAt[0]);
+            Vector3 b = cam.WorldToScreenPoint(lanePinAt[1]);
+            Vector2 localA = default;
+            Vector2 localB = default;
+            bool onA = a.z > 0f && ToGuide(a, out localA);
+            bool onB = b.z > 0f && ToGuide(b, out localB);
+            float apart = onA && onB ? Vector2.Distance(localA, localB) : float.MaxValue;
+            bool close = apart < LanePinsTooClose;
+            lanePinsFar = apart > LanePinsFar;
+            PlaceLanePin(0, onA && !close, localA, rect, under);
+            PlaceLanePin(1, onB && !close, localB, rect, under);
+        }
+
+        /// <summary>True when the lane pins are on the screen, close together: they are then over the ring of their junction.</summary>
+        private bool LanePinsNear()
+        {
+            return !lanePinsFar && lanePinAt.Count == 2 && lanePinRoots.Exists(p => p.gameObject.activeSelf);
+        }
+
+        private void PlaceLanePin(int i, bool on, Vector2 lane, Rect rect, Rect? under)
+        {
+            Vector2 at = lane + new Vector2(0f, LanePinHeight);
+            bool visible = on && InsideCanvas(lane, rect) && !(under.HasValue && Covered(at, under.Value));
+            if (lanePinRoots[i].gameObject.activeSelf != visible)
+            {
+                lanePinRoots[i].gameObject.SetActive(visible);
+            }
+            if (visible)
+            {
+                lanePinRoots[i].anchoredPosition = at;
+            }
+        }
+
         private void ProjectStopPins(Camera cam, Rect rect, Rect? under)
         {
             for (int i = 0; i < stopCount; i++)
@@ -356,6 +688,8 @@ namespace CityAdvisor.src.UI
             canvasRect = (RectTransform)host.transform;
             planHost = NewCanvas("City Advisor Plan Pin", false);
             planRect = (RectTransform)planHost.transform;
+            guideHost = NewCanvas("City Advisor Guide", false);   // 2.3.0 §3.3: no raycaster, the game's clicks pass
+            guideRect = (RectTransform)guideHost.transform;
             cardHost = NewCanvas("City Advisor Card", true, atWindows: true);   // 1.7.0 A6; S1: a raycaster, so the card's buttons answer
             vehicleCardHost = NewCanvas("City Advisor Vehicle Card", true);
             PutOnTop(vehicleCardHost.GetComponent<Canvas>());
@@ -627,6 +961,7 @@ namespace CityAdvisor.src.UI
             SetFocus(null, null);
             ClearStopPins();
             SetWayPins(null);   // 1.7.0 B6.1
+            SetLanePins(null);   // 2.3.0 §3.3
         }
 
         /// <summary>Number of focused homes now.</summary>
@@ -691,7 +1026,8 @@ namespace CityAdvisor.src.UI
                 f.Pulse.color = new Color(f.Colour.r, f.Colour.g, f.Colour.b, 1f - phase);
                 if (i == 0 && focusLabelText.text.Length > 0)
                 {
-                    focusLabel.anchoredPosition = local + new Vector2(0f, 100f * scale);
+                    // 2.3.0: from far, the lane pins 1 and 2 are over the ring: the label goes under it.
+                    focusLabel.anchoredPosition = local + new Vector2(0f, (LanePinsNear() ? -100f : 100f) * scale);
                 }
             }
         }
@@ -718,6 +1054,25 @@ namespace CityAdvisor.src.UI
                 UnityEngine.Object.Destroy(vehicleCardHost);
             }
 
+            if (guideHost != null)
+            {
+                UnityEngine.Object.Destroy(guideHost);
+            }
+
+            guideHost = null;
+            guideCardRoot = null;   // 2.3.0 §4.4: the card went with guideHost
+            guideRingRoot = null;
+            guideRingLabel = null;
+            guideRingPill = null;
+            guideRingAt = null;
+            guideStopRoots.Clear();
+            guideStopNumbers.Clear();
+            guideStopAt.Clear();
+            guideCardBack = null;
+            guideCardText = null;
+            lanePinRoots.Clear();
+            lanePinNumbers.Clear();
+            lanePinAt.Clear();
             host = null;
             planHost = null;
             cardHost = null;
@@ -823,6 +1178,11 @@ namespace CityAdvisor.src.UI
             {
                 planHost.SetActive(pinOn);
             }
+            // 2.3.0 §4.4: the guide (ring, pins and step card) goes with the markers, like the plan pin.
+            if (guideHost != null && guideHost.activeSelf != !forceHidden)
+            {
+                guideHost.SetActive(!forceHidden);
+            }
             // S4: the home card goes with the markers: a hidden map must not leave it on the screen.
             if (cardHost != null && cardHost.activeSelf != markersOn)
             {
@@ -837,7 +1197,7 @@ namespace CityAdvisor.src.UI
         private readonly Vector3[] panelCorners = new Vector3[4];   // Reused by every frame (P-03)
 
         /// <summary>The panel's rectangle in canvas space, or null when no panel is open.</summary>
-        internal Rect? PanelArea(RectTransform panel)
+        internal Rect? PanelArea(RectTransform panel, RectTransform space = null)
         {
             if (panel == null || !panel.gameObject.activeInHierarchy)
             {
@@ -849,7 +1209,7 @@ namespace CityAdvisor.src.UI
             float minX = float.MaxValue, minY = float.MaxValue, maxX = float.MinValue, maxY = float.MinValue;
             foreach (Vector3 corner in corners)
             {
-                Vector3 local = canvasRect.InverseTransformPoint(corner);
+                Vector3 local = (space != null ? space : canvasRect).InverseTransformPoint(corner);
                 minX = Mathf.Min(minX, local.x);
                 minY = Mathf.Min(minY, local.y);
                 maxX = Mathf.Max(maxX, local.x);
@@ -888,6 +1248,16 @@ namespace CityAdvisor.src.UI
                 ProjectFocus(cam, rect, under, phase);
                 ProjectStopPins(cam, rect, under);
                 ProjectWayPins(cam, rect, under);   // 1.7.0 B6.1
+            }
+            // 2.3.0: the guide has its own canvas, which stays on while the game tool hides the markers (host is off then).
+            if (guideHost != null && guideHost.activeInHierarchy)
+            {
+                GameCanvas.Follow(guideHost.GetComponent<CanvasScaler>());
+                Rect guideArea = guideRect.rect;
+                Rect? guideUnder = PanelArea(panel, guideRect);
+                ProjectLanePins(cam, guideArea, guideUnder);   // 2.3.0 §3.3
+                ProjectGuideRing(cam, guideArea, guideUnder);   // 2.3.0 §4.4
+                ProjectGuideStopPins(cam, guideArea, guideUnder);   // 2.3.0 §6.3
             }
 
             if (suggestOn && planHost != null && planHost.activeInHierarchy)

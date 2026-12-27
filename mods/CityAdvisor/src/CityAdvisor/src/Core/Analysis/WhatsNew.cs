@@ -33,6 +33,9 @@ namespace CityAdvisor.src.Core.Analysis
         /// <summary>1.7.1: a small change: it comes after the main cards of the other versions, so it never takes the place of one of them.</summary>
         public bool Minor { get; init; }
 
+        /// <summary>2.3.0: a small card shows only next to at most this many main cards, so the window stays within 15 s.</summary>
+        public int MaxMainCards { get; init; } = WhatsNew.MaxCards;
+
         /// <summary>The sample gauges in the picture of the card (Novedades window). None: the picture turns by step.</summary>
         public WhatsNewTheme Theme { get; init; } = WhatsNewTheme.None;
 
@@ -70,7 +73,7 @@ namespace CityAdvisor.src.Core.Analysis
     public static class WhatsNew
     {
         /// <summary>The mod's version. A test keeps it equal to the one in mod.json.</summary>
-        public const string CurrentVersion = "2.2.1";   // 1.7.2 has no card: its fixes are in the Steam note
+        public const string CurrentVersion = "2.3.0";   // 1.7.2 has no card: its fixes are in the Steam note
 
         /// <summary>
         /// The window shows at most this many cards, the newest first. Release rule: 15 seconds to read for any gap (see TutorialTime).
@@ -110,7 +113,8 @@ namespace CityAdvisor.src.Core.Analysis
         /// <summary>The cards of every version, in the order they are shown inside one version.</summary>
         public static readonly IReadOnlyList<WhatsNewCard> Table = new[]
         {
-            new WhatsNewCard("2.2.1", TextKeys.WhatsNewV221MouseTitle, TextKeys.WhatsNewV221MouseBody, WhatsNewAction.None) { Minor = true },
+            new WhatsNewCard("2.3.0", TextKeys.WhatsNewV230GuideTitle, TextKeys.WhatsNewV230GuideBody, WhatsNewAction.ShowBusAdvice) { Theme = WhatsNewTheme.Transport },
+            new WhatsNewCard("2.2.1", TextKeys.WhatsNewV221MouseTitle, TextKeys.WhatsNewV221MouseBody, WhatsNewAction.None) { Minor = true, MaxMainCards = 1 },
             new WhatsNewCard("2.2.0",TextKeys.WhatsNewV220StoryTitle, TextKeys.WhatsNewV220StoryBody, WhatsNewAction.None),
             new WhatsNewCard("2.1.0", TextKeys.WhatsNewV210BusTitle, TextKeys.WhatsNewV210BusBody, WhatsNewAction.ShowBusAdvice) { Theme = WhatsNewTheme.Transport },
             new WhatsNewCard("2.1.0", TextKeys.WhatsNewV210ChartsTitle, TextKeys.WhatsNewV210ChartsBody, WhatsNewAction.None),
@@ -156,7 +160,7 @@ namespace CityAdvisor.src.Core.Analysis
         {
             Version last = Parse(lastSeenVersion) ?? new Version(0, 0);
             Version current = Parse(currentVersion) ?? new Version(0, 0);
-            return table
+            List<WhatsNewCard> picked = table
                 .Select((card, index) => (card, index, version: Parse(card.Version) ?? new Version(0, 0)))
                 .Where(x => x.version > last && x.version <= current)
                 .OrderBy(x => x.card.Minor)
@@ -165,6 +169,9 @@ namespace CityAdvisor.src.Core.Analysis
                 .Take(MaxCards)
                 .Select(x => x.card)
                 .ToList();
+            // 2.3.0: a small card that allows fewer main cards than this jump has is left out (the window stays within 15 s).
+            int main = picked.Count(c => !c.Minor);
+            return picked.Where(c => !c.Minor || c.MaxMainCards >= main).ToList();
         }
 
         /// <summary>

@@ -18,6 +18,7 @@ using Xunit;
 namespace CityAdvisor.Tests
 {
     /// <summary>1.6.0 part 4B (design 4.9.8): from the lots of the scan to the cards, the fingerprint and the checks of the list.</summary>
+    [Collection("Perf")]   // 2.3.0: ABigCityIsFast measures time, so it does not share the processor with the other tests (337 ms with them, under 150 alone)
     public class ZoneGuideTests
     {
         private static RoadSnapshot Road(int index, float x, float z = 0f) => new()

@@ -1390,15 +1390,15 @@
     },
     {
       "key": "cityadvisor.busadvice.missedLane.fixExit",
-      "text": "1. Ouvrez « {3} » et cliquez sur le carrefour marqué.\n2. Cliquez sur la voie bus, puis sur une voie de la rue orange.\n3. Déplacez légèrement un arrêt de la ligne {0}. Le jeu retrace l'itinéraire, gratuitement."
+      "text": "1. Ouvrez « {5} », puis « {3} ». Cliquez sur le carrefour marqué.\n2. Cliquez sur la voie 1 (la voie bus), puis sur la voie 2. Le jeu les relie.\n3. Ouvrez « {6} ». Sur la ligne {0}, cliquez sur le bouton pour déplacer ses arrêts et déplacez légèrement un arrêt. Le jeu retrace l'itinéraire, gratuitement."
     },
     {
       "key": "cityadvisor.busadvice.missedLane.fixEntry",
-      "text": "1. Ouvrez « {3} » et cliquez sur le carrefour marqué.\n2. Cliquez sur la voie par laquelle arrive le bus, puis sur la voie bus.\n3. Déplacez légèrement un arrêt de la ligne {0}. Le jeu retrace l'itinéraire, gratuitement."
+      "text": "1. Ouvrez « {5} », puis « {3} ». Cliquez sur le carrefour marqué.\n2. Cliquez sur la voie 1 (par où arrive le bus), puis sur la voie 2 (la voie bus).\n3. Ouvrez « {6} ». Sur la ligne {0}, cliquez sur le bouton pour déplacer ses arrêts et déplacez légèrement un arrêt. Le jeu retrace l'itinéraire, gratuitement."
     },
     {
       "key": "cityadvisor.busadvice.missedLane.fixOldRoute",
-      "text": "Déplacez légèrement un arrêt de la ligne {0}. Le jeu retrace l'itinéraire, gratuitement."
+      "text": "Ouvrez « {5} », puis « {6} ». Sur la ligne {0}, cliquez sur le bouton pour déplacer ses arrêts et déplacez légèrement un arrêt. Le jeu retrace l'itinéraire, gratuitement."
     },
     {
       "key": "cityadvisor.busadvice.missedLane.note",
@@ -1454,7 +1454,7 @@
     },
     {
       "key": "cityadvisor.busadvice.detour.fix",
-      "text": "Ajoutez un arrêt dans la rue verte, ou déplacez-y un arrêt de cette ligne (Afficher le détour). Revérifiez la ligne dans quelques jours."
+      "text": "1. Ouvrez « {6} », puis « {7} ». Sur la ligne {0}, cliquez sur le bouton pour déplacer ses arrêts.\n2. Cliquez sur la partie rouge de la ligne pour ajouter un arrêt.\n3. Faites glisser le nouvel arrêt vers la rue verte. Revérifiez la ligne dans quelques jours."
     },
     {
       "key": "cityadvisor.busadvice.coverage.title",
@@ -5823,6 +5823,46 @@
     {
       "key": "cityadvisor.contract.story",
       "text": "histoire du ménage"
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.fixLocked",
+      "text": "Le jeu ne permet pas de modifier les voies de ce carrefour. Déplacez un arrêt de la ligne {0} vers une autre rue pour éviter le carrefour, ou modifiez le carrefour."
+    },
+    {
+      "key": "cityadvisor.busadvice.detour.titleNoStops",
+      "text": "Ligne {0} : un chemin plus rapide"
+    },
+    {
+      "key": "cityadvisor.busadvice.stopHint",
+      "text": "Le jeu n'ajoute un arrêt que dans les rues de la ligne. Ajoutez-le là, puis faites-le glisser à sa place."
+    },
+    {
+      "key": "cityadvisor.guide.lanes",
+      "text": "1. Cliquez sur le carrefour marqué.\n2. Cliquez sur la voie 1, puis sur la voie 2."
+    },
+    {
+      "key": "cityadvisor.guide.toStop",
+      "text": "Les voies sont reliées. Ouvrez maintenant « {1} » et déplacez un arrêt de la ligne {0}."
+    },
+    {
+      "key": "cityadvisor.guide.drag",
+      "text": "Sur la ligne {0}, cliquez sur le bouton pour déplacer ses arrêts. Puis déplacez légèrement un arrêt."
+    },
+    {
+      "key": "cityadvisor.guide.done",
+      "text": "Terminé. Fermez cet outil : le conseiller relit la ligne."
+    },
+    {
+      "key": "cityadvisor.action.openTool",
+      "text": "Modifier les voies"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v230.guide.title",
+      "text": "Étapes de bus claires"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v230.guide.body",
+      "text": "Les étapes et les voies exactes restent visibles dans l'éditeur."
     }
   ]
 }

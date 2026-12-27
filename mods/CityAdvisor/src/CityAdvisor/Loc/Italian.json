@@ -1390,15 +1390,15 @@
     },
     {
       "key": "cityadvisor.busadvice.missedLane.fixExit",
-      "text": "1. Apri \"{3}\" e clicca sull'incrocio segnato.\n2. Clicca sulla corsia bus, poi su una corsia della strada arancione.\n3. Sposta un po' una fermata della linea {0}. Il gioco ricalcola il percorso, gratis."
+      "text": "1. Apri \"{5}\", poi \"{3}\". Clicca sull'incrocio segnato.\n2. Clicca sulla corsia 1 (la corsia bus), poi sulla corsia 2. Il gioco le collega.\n3. Apri \"{6}\". Sulla linea {0}, clicca sul pulsante per spostare le fermate e trascina un po' una fermata. Il gioco ricalcola il percorso, gratis."
     },
     {
       "key": "cityadvisor.busadvice.missedLane.fixEntry",
-      "text": "1. Apri \"{3}\" e clicca sull'incrocio segnato.\n2. Clicca sulla corsia da cui arriva il bus, poi sulla corsia bus.\n3. Sposta un po' una fermata della linea {0}. Il gioco ricalcola il percorso, gratis."
+      "text": "1. Apri \"{5}\", poi \"{3}\". Clicca sull'incrocio segnato.\n2. Clicca sulla corsia 1 (da cui arriva il bus), poi sulla corsia 2 (la corsia bus).\n3. Apri \"{6}\". Sulla linea {0}, clicca sul pulsante per spostare le fermate e trascina un po' una fermata. Il gioco ricalcola il percorso, gratis."
     },
     {
       "key": "cityadvisor.busadvice.missedLane.fixOldRoute",
-      "text": "Sposta un po' una fermata della linea {0}. Il gioco ricalcola il percorso, gratis."
+      "text": "Apri \"{5}\", poi \"{6}\". Sulla linea {0}, clicca sul pulsante per spostare le fermate e trascina un po' una fermata. Il gioco ricalcola il percorso, gratis."
     },
     {
       "key": "cityadvisor.busadvice.missedLane.note",
@@ -1454,7 +1454,7 @@
     },
     {
       "key": "cityadvisor.busadvice.detour.fix",
-      "text": "Aggiungi una fermata sulla strada verde, o sposta lì una fermata di questa linea (Mostra la deviazione). Ricontrolla la linea dopo alcuni giorni."
+      "text": "1. Apri \"{6}\", poi \"{7}\". Sulla linea {0}, clicca sul pulsante per spostare le fermate.\n2. Clicca sulla parte rossa della linea per aggiungere una fermata.\n3. Trascina la nuova fermata sulla strada verde. Ricontrolla la linea dopo alcuni giorni."
     },
     {
       "key": "cityadvisor.busadvice.coverage.title",
@@ -5823,6 +5823,46 @@
     {
       "key": "cityadvisor.contract.story",
       "text": "storia del nucleo"
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.fixLocked",
+      "text": "Il gioco non permette di modificare le corsie di questo incrocio. Trascina una fermata della linea {0} in un'altra strada, così la linea evita l'incrocio, oppure cambia l'incrocio."
+    },
+    {
+      "key": "cityadvisor.busadvice.detour.titleNoStops",
+      "text": "Linea {0}: una via più veloce"
+    },
+    {
+      "key": "cityadvisor.busadvice.stopHint",
+      "text": "Il gioco aggiunge fermate solo nelle strade della linea. Aggiungila lì, poi trascinala al suo posto."
+    },
+    {
+      "key": "cityadvisor.guide.lanes",
+      "text": "1. Clicca sull'incrocio segnato.\n2. Clicca sulla corsia 1, poi sulla corsia 2."
+    },
+    {
+      "key": "cityadvisor.guide.toStop",
+      "text": "Le corsie sono collegate. Ora apri \"{1}\" e sposta una fermata della linea {0}."
+    },
+    {
+      "key": "cityadvisor.guide.drag",
+      "text": "Sulla linea {0}, clicca sul pulsante per spostare le fermate. Poi trascina un po' una fermata."
+    },
+    {
+      "key": "cityadvisor.guide.done",
+      "text": "Fatto. Chiudi questo strumento: il consulente rilegge la linea."
+    },
+    {
+      "key": "cityadvisor.action.openTool",
+      "text": "Modifica corsie"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v230.guide.title",
+      "text": "Passi chiari per i bus"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v230.guide.body",
+      "text": "I passi e le corsie esatte restano visibili nell'editor."
     }
   ]
 }

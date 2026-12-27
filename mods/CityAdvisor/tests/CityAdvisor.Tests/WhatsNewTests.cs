@@ -42,21 +42,21 @@ namespace CityAdvisor.Tests
         [InlineData("")]
         public void EveryOlderPlayerSeesTheThreeNewestCards(string lastSeen)
         {
-            // 2.2.0: the story, then the bus money and the charts of 2.1.0 (the window keeps three cards).
-            Assert.Equal(new[] { TextKeys.WhatsNewV220StoryTitle, TextKeys.WhatsNewV210BusTitle, TextKeys.WhatsNewV210ChartsTitle }, WhatsNew.CardsFor(lastSeen).Select(c => c.TitleKey));
+            // 2.3.0: the bus guide, then the story of 2.2.0 and the bus money of 2.1.0 (the window keeps three cards).
+            Assert.Equal(new[] { TextKeys.WhatsNewV230GuideTitle, TextKeys.WhatsNewV220StoryTitle, TextKeys.WhatsNewV210BusTitle }, WhatsNew.CardsFor(lastSeen).Select(c => c.TitleKey));
         }
 
         [Fact]
         public void APlayerOfTwoOneOnlySeesTheStory()
         {
-            // 2.2.1: the story, then the small card of the mouse (it comes last, as a minor one).
-            Assert.Equal(new[] { TextKeys.WhatsNewV220StoryTitle, TextKeys.WhatsNewV221MouseTitle }, WhatsNew.CardsFor("2.1.0").Select(c => c.TitleKey));
+            // 2.3.0 and 2.2.0 are two main cards, so the small card of the mouse (MaxMainCards = 1) is left out.
+            Assert.Equal(new[] { TextKeys.WhatsNewV230GuideTitle, TextKeys.WhatsNewV220StoryTitle }, WhatsNew.CardsFor("2.1.0").Select(c => c.TitleKey));
         }
 
         [Fact]
         public void APlayerOfTwoTwoOnlySeesTheMouseCard()
         {
-            Assert.Equal(new[] { TextKeys.WhatsNewV221MouseTitle }, WhatsNew.CardsFor("2.2.0").Select(c => c.TitleKey));
+            Assert.Equal(new[] { TextKeys.WhatsNewV230GuideTitle, TextKeys.WhatsNewV221MouseTitle }, WhatsNew.CardsFor("2.2.0").Select(c => c.TitleKey));
         }
 
         [Fact]
@@ -68,8 +68,8 @@ namespace CityAdvisor.Tests
         }
 
         [Theory]
-        [InlineData("2.2.1")]
-        [InlineData("2.3")]
+        [InlineData("2.3.0")]
+        [InlineData("2.4")]
         public void APlayerWhoSawThisVersionSeesNothing(string lastSeen)
         {
             Assert.Empty(WhatsNew.CardsFor(lastSeen));

@@ -133,6 +133,11 @@ namespace CityAdvisor.src.Core.Localization
         // Transit lines (v8.2)
         public const string LegendTitle = Prefix + "legend.title";
         public const string LegendLine = Prefix + "legend.line";
+        // 2.3.0 §4.3: the bus guide's step texts (the card of the guide)
+        public const string GuideLanes = Prefix + "guide.lanes";
+        public const string GuideToStop = Prefix + "guide.toStop";
+        public const string GuideDrag = Prefix + "guide.drag";
+        public const string GuideDone = Prefix + "guide.done";
         public const string LegendNumbers = Prefix + "legend.numbers";
         public const string LegendNoStats = Prefix + "legend.noStats";
         public const string LegendMoney = Prefix + "legend.money";
@@ -203,6 +208,8 @@ namespace CityAdvisor.src.Core.Localization
         public const string WhatsNewV181KeysBody = Prefix + "whatsnew.v181.keys.body";
         public const string WhatsNewV220StoryTitle = Prefix + "whatsnew.v220.story.title";   // 2.2.0
         public const string WhatsNewV220StoryBody = Prefix + "whatsnew.v220.story.body";
+        public const string WhatsNewV230GuideTitle = Prefix + "whatsnew.v230.guide.title";   // 2.3.0: the bus guide card
+        public const string WhatsNewV230GuideBody = Prefix + "whatsnew.v230.guide.body";
         public const string WhatsNewV221MouseTitle = Prefix + "whatsnew.v221.mouse.title";   // 2.2.1
         public const string WhatsNewV221MouseBody = Prefix + "whatsnew.v221.mouse.body";
         public const string WhatsNewV210BusTitle = Prefix + "whatsnew.v210.bus.title";   // 2.1.0
@@ -392,6 +399,9 @@ namespace CityAdvisor.src.Core.Localization
         public const string ActionShowDetour = Prefix + "action.showDetour";
 
         public const string ActionGoStop = Prefix + "action.goStop";
+
+        /// <summary>2.3.0 §8.2: the button that opens the game's lane editor from a bus lane card. Short: the button is narrow. The game's name of the tool is in its tooltip.</summary>
+        public const string ActionOpenTool = Prefix + "action.openTool";
         public const string ActionShowHomesStops = Prefix + "action.showHomesStops";
         public const string MapAffectedHome = Prefix + "map.affectedHome";
         public const string MapAffectedBuilding = Prefix + "map.affectedBuilding";

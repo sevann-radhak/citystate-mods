@@ -176,10 +176,10 @@ namespace CityAdvisor.src.Core.Transit
                     continue;
                 }
                 SlowCard(line, jams, cards, roads, lossRoads, input.LaneToolName, MemoryOf(lineState, line.Id), gameNow);
-                MissedLaneCard(line, roads, cards, lossRoads, input.LaneToolName);   // 1.5.0: a bus lane the line cannot use
+                MissedLaneCard(line, roads, cards, lossRoads, input.LaneToolName, input.RoadMenuName, input.BusListName);   // 1.5.0: a bus lane the line cannot use
                 if (input.Lanes != null && line.Stats.Speed > 0f && line.Stats.Speed < LineSpeedWarning && !waiting.Contains(line.Number))
                 {
-                    DetourCard(line, input.Lanes, roads, cards, lossRoads, detours);   // 1.5.0 P5
+                    DetourCard(line, input.Lanes, roads, cards, lossRoads, detours, input.RoadMenuName, input.BusListName);   // 1.5.0 P5
                 }
             }
             IReadOnlyList<int> corridorLines = Array.Empty<int>();
@@ -640,7 +640,7 @@ namespace CityAdvisor.src.Core.Transit
         /// {1} from stop, {2} to stop, {3} metres of the new street, {4} seconds saved per trip, {5} % of the part saved.
         /// </summary>
         private static void DetourCard(TransitLine line, LaneGraph lanes, IReadOnlyList<RoadSnapshot> roads, List<Advice> cards,
-            Dictionary<string, List<CongestedRoad>> lossRoads, List<LineDetour> detours)
+            Dictionary<string, List<CongestedRoad>> lossRoads, List<LineDetour> detours, string menuName, string listName)
         {
             if (lanes == null || line.Route == null || line.Route.Count == 0)
             {
@@ -677,12 +677,15 @@ namespace CityAdvisor.src.Core.Transit
                 return;
             }
 
+            // 2.3.0 §6.3: the real numbers of the two stops when their streets give one clear pair; otherwise the title without numbers.
+            (int From, int To)? numbers = StopNumbers.Between(line.StopRoads, s.FromRoad, s.ToRoad);
+            string titleKey = numbers.HasValue ? BusAdviceKeys.DetourTitle : BusAdviceKeys.DetourTitleNoStops;
             object[] args =
             {
-                line.Number, s.FromStop, s.ToStop, Rounding.Whole(newRoad.LengthMeters), Rounding.Whole((float)s.SavedSeconds),
-                Rounding.Whole((float)(s.SavedShare * 100.0)),
+                line.Number, numbers?.From ?? 0, numbers?.To ?? 0, Rounding.Whole(newRoad.LengthMeters), Rounding.Whole((float)s.SavedSeconds),
+                Rounding.Whole((float)(s.SavedShare * 100.0)), menuName, listName,
             };
-            Advice card = LineCard(line, "detour", Severity.Info, BusAdviceKeys.DetourTitle, BusAdviceKeys.DetourCause, BusAdviceKeys.DetourFix,
+            Advice card = LineCard(line, "detour", Severity.Info, titleKey, BusAdviceKeys.DetourCause, BusAdviceKeys.DetourFix,
                 args, BusAdviceKeys.DetourNote);
             card = card with
             {
@@ -691,11 +694,20 @@ namespace CityAdvisor.src.Core.Transit
                 PlaceKinds = marks.Select(_ => PlaceKind.Street).ToList(),
                 PlaceLevels = marks.Select(m => m.Severity).ToList(),
                 MapAction = CardMapAction.Detour,
+                // 2.3.0 §4.1: the guide of a detour ends when the line drives through the new street
+                Guide = new GuideInfo(GuideKind.Detour, line.Id, line.Number, s.NewRoad),
+                // 2.3.0 §6.3: the two stops with their numbers, so the map can show them when the card is chosen
+                StopPins = numbers.HasValue && line.Stops.Count >= Math.Max(numbers.Value.From, numbers.Value.To)
+                    ? new[] { ToTarget(line.Stops[numbers.Value.From - 1]), ToTarget(line.Stops[numbers.Value.To - 1]) }
+                    : null,
             };
             cards.Add(card);
             lossRoads[card.Id] = marks;
             detours.Add(new LineDetour(line.Number, s));
         }
+
+        /// <summary>2.3.0 §6.3: a stop's place as a map target.</summary>
+        private static MapTarget ToTarget(MapPoint p) => new(p.X, p.Y, p.Z);
 
         /// <summary>1.6.0 §1.9.6 item 8: the note "turns left after this street, build the bus lane first", for a street that the line turns left out of.</summary>
         private static IReadOnlyList<TextRef> LeftTurnAfter(TransitLine line, string laneTool) =>
@@ -724,7 +736,7 @@ namespace CityAdvisor.src.Core.Transit
         /// the line turns into orange. Args: {0} line, {1} metres, {2} seconds lost per trip.
         /// </summary>
         private static void MissedLaneCard(TransitLine line, IReadOnlyList<RoadSnapshot> roads, List<Advice> cards,
-            Dictionary<string, List<CongestedRoad>> lossRoads, string laneTool)
+            Dictionary<string, List<CongestedRoad>> lossRoads, string laneTool, string roadMenu, string busList)
         {
             List<MissedBusLane> acted = ActedMisses(line);
             double lost = acted.Sum(m => m.Lost);
@@ -734,7 +746,10 @@ namespace CityAdvisor.src.Core.Transit
             }
 
             // The card treats the junction that loses the most; the other junctions are counted.
-            MissedBusLane worst = acted.OrderByDescending(m => m.Lost).First();
+            // 2.3.0: the editable junction that loses at least MissedLaneMinSeconds comes first; a junction the game does not let the player edit only when none does.
+            MissedBusLane worst = acted.Where(m => m.Editable && m.Lost >= MissedLaneMinSeconds).OrderByDescending(m => m.Lost).FirstOrDefault()
+                ?? acted.OrderByDescending(m => m.Lost).First();
+            bool locked = (worst.Reason == MissedLaneReason.Exit || worst.Reason == MissedLaneReason.Entry) && !worst.Editable;
             // A line passes the same junction more than once (there and back): each junction, or street without one, counts once.
             int others = acted.Select(m => m.Junction.HasValue ? (-1, m.Junction.Value.X, m.Junction.Value.Z) : (m.Road, 0f, 0f)).Distinct().Count() - 1;
             string cause = worst.Reason switch
@@ -743,20 +758,31 @@ namespace CityAdvisor.src.Core.Transit
                 MissedLaneReason.Entry => BusAdviceKeys.MissedCauseEntry,
                 _ => BusAdviceKeys.MissedCauseOldRoute,
             };
-            string fix = worst.Reason switch
+            string fix = locked ? BusAdviceKeys.MissedFixLocked : worst.Reason switch
             {
                 MissedLaneReason.Exit => BusAdviceKeys.MissedFixExit,
                 MissedLaneReason.Entry => BusAdviceKeys.MissedFixEntry,
                 _ => BusAdviceKeys.MissedFixOldRoute,
             };
-            Severity level = lost >= MissedLaneWarningSeconds ? Severity.Warning : Severity.Info;
-            // Args: {0} line, {1} metres of the street, {2} seconds lost per trip, {3} the game's lane tool, {4} other junctions.
-            object[] args = { line.Number, Rounding.Whole((float)worst.Meters), Rounding.Whole((float)worst.Lost), laneTool, others };
+            Severity level = locked ? Severity.Info : lost >= MissedLaneWarningSeconds ? Severity.Warning : Severity.Info;
+            // Args: {0} line, {1} metres of the street, {2} seconds lost per trip, {3} the game's lane tool, {4} other junctions,
+            // {5} the game's road menu, {6} the game's bus line list (2.3.0).
+            object[] args = { line.Number, Rounding.Whole((float)worst.Meters), Rounding.Whole((float)worst.Lost), laneTool, others, roadMenu, busList };
             Advice card = LineCard(line, "missedLane", level, BusAdviceKeys.MissedTitle, cause, fix, args,
-                worst.Reason == MissedLaneReason.OldRoute ? null : BusAdviceKeys.MissedNote);
+                worst.Reason == MissedLaneReason.OldRoute || locked ? null : BusAdviceKeys.MissedNote);
             if (others > 0)
             {
                 card = card with { FixAfter = new[] { new TextRef(BusAdviceKeys.MissedMore, args) } };
+            }
+            // 2.3.0: the lanes to connect, only on an editable junction (the worst one has none otherwise).
+            card = card with { Lanes = locked ? null : worst.Lanes };
+            // 2.3.0 §4.1: the guide: lanes on an editable junction, a stop to drag on an old route, none on a locked junction.
+            if (!locked)
+            {
+                GuideKind? kind = worst.Reason == MissedLaneReason.OldRoute ? GuideKind.Drag
+                    : worst.Lanes != null ? GuideKind.Lanes
+                    : null;
+                card = card with { Guide = kind.HasValue ? new GuideInfo(kind.Value, line.Id, line.Number, -1) : null };
             }
 
             // Only the street of the worst junction is marked (red); the street the line turns into is orange on an Exit.
@@ -1012,6 +1038,8 @@ namespace CityAdvisor.src.Core.Transit
                         Places = new[] { at },
                         PlaceKinds = new[] { PlaceKind.Home },
                         Homes = best.Lots,
+                        // 2.3.0 §5: the hint only when a proposal extends a line (a new line or a new stop has no street to hint about)
+                        FixAfter = stopPlan.Proposals.Any(p => p.Kind == PlanKind.Extend) ? new[] { new TextRef(BusAdviceKeys.StopHint) } : null,
                     });
                 }
             }
@@ -1271,7 +1299,7 @@ namespace CityAdvisor.src.Core.Transit
             {
                 Advice card = LineCard(line, "oneWay", Severity.Info, BusAdviceKeys.OneWayTitle, BusAdviceKeys.OneWayCause, BusAdviceKeys.OneWayFix,
                     new object[] { line.Number, places.Count, Rounding.Whole(reach) }, null, places[0]);
-                cards.Add(card with { Places = places, PlaceKinds = places.Select(_ => PlaceKind.Stop).ToList() });
+                cards.Add(card with { Places = places, PlaceKinds = places.Select(_ => PlaceKind.Stop).ToList(), FixAfter = new[] { new TextRef(BusAdviceKeys.StopHint) } });   // 2.3.0 §5
             }
         }
 

@@ -1930,6 +1930,12 @@ namespace CityAdvisor.src.UI
                 list.Add(new CardAction(focused ? host.Text.Get(TextKeys.FocusCardOff) : label, () => { RevealCard(advice.Id); host.ShowPlaces(advice); }, focused, placesTip, RankMap));
             }
 
+            // 2.3.0 §8.2: the game's own lane editor button, isolated here. It appears only when the game has the button.
+            if (withPlaces && advice.Guide?.Kind == GuideKind.Lanes)
+            {
+                AddLaneEditorAction(advice, list);
+            }
+
             if (advice.CityGoal != null)
             {
                 string goal = advice.CityGoal;
@@ -1983,6 +1989,50 @@ namespace CityAdvisor.src.UI
 
         /// <summary>The key under which the open list of homes of a card is remembered.</summary>
         private static string HomesKey(Advice advice) => "homes:" + advice.Id;
+
+        private static bool laneEditorFailed;   // Logged once
+
+        /// <summary>2.3.0 §8.2: adds the button that opens the game's lane editor. A failure is logged once and the card stays as it was.</summary>
+        private void AddLaneEditorAction(Advice advice, List<CardAction> list)
+        {
+            try
+            {
+                if (!CityAdvisor.src.Game.ToolOpener.CanOpenLaneEditor())
+                {
+                    return;
+                }
+                string tool = host.GameText("laneeditor") ?? "Edit Lane Connections";
+                list.Add(new CardAction(host.Text.Get(TextKeys.ActionOpenTool), () =>
+                {
+                    try
+                    {
+                        RevealCard(advice.Id);
+                        if (host.FocusedCard != advice.Id)
+                        {
+                            host.ShowPlaces(advice);   // Chooses the card, as the map button does. A second call would take it off (it toggles)
+                        }
+                        CityAdvisor.src.Game.ToolOpener.OpenLaneEditor();
+                    }
+                    catch (Exception e)
+                    {
+                        LaneEditorFailed(e);
+                    }
+                }, false, tool, RankMap));
+            }
+            catch (Exception e)
+            {
+                LaneEditorFailed(e);   // The card stays without the button
+            }
+        }
+
+        private static void LaneEditorFailed(Exception e)
+        {
+            if (!laneEditorFailed)
+            {
+                laneEditorFailed = true;
+                Debug.LogWarning("City Advisor: the game's lane editor could not be opened: " + e.Message);
+            }
+        }
 
         /// <summary>The height the buttons of a card need, margins included. 0 without buttons.</summary>
         private static float ActionsHeight(int count)

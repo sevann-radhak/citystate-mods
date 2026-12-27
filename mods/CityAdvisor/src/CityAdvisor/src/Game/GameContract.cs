@@ -42,6 +42,7 @@ namespace CityAdvisor.src.Game
             bool story = Run("household story members", log, () => Has(StoryMembers.All));    // 2.2.0
             _ = Run("land tax fields", log, () => Has(GameMembers.LandTax));                  // 1.9.0 B: optional, only a log line
             _ = Run("map input members", log, () => Has(GameMembers.MapInput));               // 2.2.1: optional, only a log line
+            _ = Run("bus guide members", log, () => Has(GameMembers.BusGuide));               // 2.3.0: optional, only a log line
 
             return new ContractState { Alerts = alerts, Fleet = fleet, Menus = menus, Wealth = wealth, Classes = classes, LotCheck = lotCheck, Widening = widening, Growth = growth, Story = story };
         }

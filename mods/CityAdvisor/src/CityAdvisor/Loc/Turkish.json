@@ -1390,15 +1390,15 @@
     },
     {
       "key": "cityadvisor.busadvice.missedLane.fixExit",
-      "text": "1. \"{3}\" aracını açın ve işaretli kavşağa tıklayın.\n2. Otobüs şeridine, sonra turuncu caddenin bir şeridine tıklayın.\n3. {0} numaralı hattın bir durağını biraz sürükleyin. Oyun güzergâhı ücretsiz yeniden çizer."
+      "text": "1. \"{5}\" menüsünü, sonra \"{3}\" aracını açın. İşaretli kavşağa tıklayın.\n2. 1. şeride (otobüs şeridi), sonra 2. şeride tıklayın. Oyun ikisini bağlar.\n3. \"{6}\" listesini açın. {0} numaralı hatta durakları taşıma düğmesine tıklayın ve herhangi bir durağı biraz sürükleyin. Oyun güzergâhı ücretsiz yeniden çizer."
     },
     {
       "key": "cityadvisor.busadvice.missedLane.fixEntry",
-      "text": "1. \"{3}\" aracını açın ve işaretli kavşağa tıklayın.\n2. Otobüsün geldiği şeride, sonra otobüs şeridine tıklayın.\n3. {0} numaralı hattın bir durağını biraz sürükleyin. Oyun güzergâhı ücretsiz yeniden çizer."
+      "text": "1. \"{5}\" menüsünü, sonra \"{3}\" aracını açın. İşaretli kavşağa tıklayın.\n2. 1. şeride (otobüsün geldiği şerit), sonra 2. şeride (otobüs şeridi) tıklayın.\n3. \"{6}\" listesini açın. {0} numaralı hatta durakları taşıma düğmesine tıklayın ve herhangi bir durağı biraz sürükleyin. Oyun güzergâhı ücretsiz yeniden çizer."
     },
     {
       "key": "cityadvisor.busadvice.missedLane.fixOldRoute",
-      "text": "{0} numaralı hattın bir durağını biraz sürükleyin. Oyun güzergâhı ücretsiz yeniden çizer."
+      "text": "\"{5}\" menüsünü, sonra \"{6}\" listesini açın. {0} numaralı hatta durakları taşıma düğmesine tıklayın ve herhangi bir durağı biraz sürükleyin. Oyun güzergâhı ücretsiz yeniden çizer."
     },
     {
       "key": "cityadvisor.busadvice.missedLane.note",
@@ -1454,7 +1454,7 @@
     },
     {
       "key": "cityadvisor.busadvice.detour.fix",
-      "text": "Yeşil caddeye bir durak ekleyin veya bu hattın bir durağını oraya taşıyın (Sapmayı göster). Birkaç gün sonra hattı yeniden kontrol edin."
+      "text": "1. \"{6}\" menüsünü, sonra \"{7}\" listesini açın. {0} numaralı hatta durakları taşıma düğmesine tıklayın.\n2. Durak eklemek için hattın kırmızı bölümüne tıklayın.\n3. Yeni durağı yeşil caddeye sürükleyin. Birkaç gün sonra hattı yeniden kontrol edin."
     },
     {
       "key": "cityadvisor.busadvice.coverage.title",
@@ -5823,6 +5823,46 @@
     {
       "key": "cityadvisor.contract.story",
       "text": "hane hikâyesi"
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.fixLocked",
+      "text": "Oyun bu kavşağın şeritlerini düzenlemeye izin vermiyor. {0} numaralı hattın bir durağını başka bir caddeye sürükleyin, böylece hat kavşağa girmez, ya da kavşağı değiştirin."
+    },
+    {
+      "key": "cityadvisor.busadvice.detour.titleNoStops",
+      "text": "Hat {0}: daha hızlı bir yol"
+    },
+    {
+      "key": "cityadvisor.busadvice.stopHint",
+      "text": "Oyun yalnızca hattın geçtiği caddelere durak ekler. Durağı oraya ekleyin, sonra yerine sürükleyin."
+    },
+    {
+      "key": "cityadvisor.guide.lanes",
+      "text": "1. İşaretli kavşağa tıklayın.\n2. 1. şeride, sonra 2. şeride tıklayın."
+    },
+    {
+      "key": "cityadvisor.guide.toStop",
+      "text": "Şeritler bağlandı. Şimdi \"{1}\" listesini açın ve {0} numaralı hattın bir durağını taşıyın."
+    },
+    {
+      "key": "cityadvisor.guide.drag",
+      "text": "{0} numaralı hatta durakları taşıma düğmesine tıklayın. Sonra herhangi bir durağı biraz sürükleyin."
+    },
+    {
+      "key": "cityadvisor.guide.done",
+      "text": "Tamam. Bu aracı kapatın: danışman hattı yeniden okur."
+    },
+    {
+      "key": "cityadvisor.action.openTool",
+      "text": "Şeritleri düzenle"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v230.guide.title",
+      "text": "Net otobüs adımları"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v230.guide.body",
+      "text": "Adımlar ve doğru şeritler şerit düzenleyicide görünür kalır."
     }
   ]
 }

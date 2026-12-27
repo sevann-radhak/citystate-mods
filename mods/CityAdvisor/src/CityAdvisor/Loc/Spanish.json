@@ -1386,15 +1386,15 @@
     },
     {
       "key": "cityadvisor.busadvice.missedLane.fixExit",
-      "text": "1. Abre \"{3}\" y haz clic en el cruce marcado.\n2. Haz clic en el carril bus y después en un carril de la calle naranja.\n3. Arrastra un poco una parada de la línea {0}. El juego vuelve a trazar la ruta, gratis."
+      "text": "1. Abre \"{5}\" y después \"{3}\". Haz clic en el cruce marcado.\n2. Haz clic en el carril 1 (el carril bus) y después en el carril 2. El juego los conecta.\n3. Abre \"{6}\". En la línea {0}, haz clic en el botón de mover paradas y arrastra un poco cualquier parada. El juego vuelve a trazar la ruta, gratis."
     },
     {
       "key": "cityadvisor.busadvice.missedLane.fixEntry",
-      "text": "1. Abre \"{3}\" y haz clic en el cruce marcado.\n2. Haz clic en el carril por el que llega el bus y después en el carril bus.\n3. Arrastra un poco una parada de la línea {0}. El juego vuelve a trazar la ruta, gratis."
+      "text": "1. Abre \"{5}\" y después \"{3}\". Haz clic en el cruce marcado.\n2. Haz clic en el carril 1 (por donde llega el bus) y después en el carril 2 (el carril bus).\n3. Abre \"{6}\". En la línea {0}, haz clic en el botón de mover paradas y arrastra un poco cualquier parada. El juego vuelve a trazar la ruta, gratis."
     },
     {
       "key": "cityadvisor.busadvice.missedLane.fixOldRoute",
-      "text": "Arrastra un poco una parada de la línea {0}. El juego vuelve a trazar la ruta, gratis."
+      "text": "Abre \"{5}\" y después \"{6}\". En la línea {0}, haz clic en el botón de mover paradas y arrastra un poco cualquier parada. El juego vuelve a trazar la ruta, gratis."
     },
     {
       "key": "cityadvisor.busadvice.missedLane.note",
@@ -1450,7 +1450,7 @@
     },
     {
       "key": "cityadvisor.busadvice.detour.fix",
-      "text": "Añade una parada en la calle verde, o mueve a ella una parada de esta línea (Mostrar el desvío). Revisa la línea de nuevo al cabo de unos días."
+      "text": "1. Abre \"{6}\" y después \"{7}\". En la línea {0}, haz clic en el botón de mover paradas.\n2. Haz clic en la parte roja de la línea para añadir una parada.\n3. Arrastra la parada nueva a la calle verde. Revisa la línea de nuevo al cabo de unos días."
     },
     {
       "key": "cityadvisor.busadvice.coverage.title",
@@ -5819,6 +5819,46 @@
     {
       "key": "cityadvisor.contract.story",
       "text": "historia del hogar"
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.fixLocked",
+      "text": "El juego no deja editar los carriles de este cruce. Arrastra una parada de la línea {0} a otra calle, para que la línea evite el cruce, o cambia el cruce."
+    },
+    {
+      "key": "cityadvisor.busadvice.detour.titleNoStops",
+      "text": "Línea {0}: un camino más rápido"
+    },
+    {
+      "key": "cityadvisor.busadvice.stopHint",
+      "text": "El juego solo añade paradas en las calles de la línea. Añádela ahí y después arrástrala a su sitio."
+    },
+    {
+      "key": "cityadvisor.guide.lanes",
+      "text": "1. Haz clic en el cruce marcado.\n2. Haz clic en el carril 1 y después en el carril 2."
+    },
+    {
+      "key": "cityadvisor.guide.toStop",
+      "text": "Los carriles ya conectan. Ahora abre \"{1}\" y mueve una parada de la línea {0}."
+    },
+    {
+      "key": "cityadvisor.guide.drag",
+      "text": "En la línea {0}, haz clic en el botón de mover paradas. Después arrastra un poco cualquier parada."
+    },
+    {
+      "key": "cityadvisor.guide.done",
+      "text": "Hecho. Cierra esta herramienta: el asesor vuelve a leer la línea."
+    },
+    {
+      "key": "cityadvisor.action.openTool",
+      "text": "Editar carriles"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v230.guide.title",
+      "text": "Pasos de bus claros"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v230.guide.body",
+      "text": "Pasos y carriles exactos, siempre visibles en el editor."
     }
   ]
 }

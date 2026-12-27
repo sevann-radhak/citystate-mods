@@ -31,6 +31,7 @@ namespace CityAdvisor.src.Game
                 Classes = ReadClasses(),
                 WarmingUp = ReadWarmingUp(),
                 Settling = ReadSettling(),
+                GamePass = ReadGamePass(),
             };
         }
 
@@ -65,6 +66,22 @@ namespace CityAdvisor.src.Game
 
         [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
         private static bool SettlingNow() => World._ != null && World.godLoopPasses < CityOverview.SettledPasses;
+
+        /// <summary>World.godLoopPasses for the self-checks (2.2.1). Null on any error.</summary>
+        private static int? ReadGamePass()
+        {
+            try
+            {
+                return GamePassNow();
+            }
+            catch (System.Exception)
+            {
+                return null;
+            }
+        }
+
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
+        private static int? GamePassNow() => World._ != null ? World.godLoopPasses : (int?)null;
 
         /// <summary>The game's class potentials (Economy.potentialINF to UC, written at the end of each pass) and the population. Null on any error.</summary>
         private static ClassPotentials ReadClasses()

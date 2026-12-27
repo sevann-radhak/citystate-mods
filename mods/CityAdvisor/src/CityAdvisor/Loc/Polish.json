@@ -1390,15 +1390,15 @@
     },
     {
       "key": "cityadvisor.busadvice.missedLane.fixExit",
-      "text": "1. Otwórz „{3}” i kliknij zaznaczone skrzyżowanie.\n2. Kliknij pas autobusowy, potem pas na pomarańczowej ulicy.\n3. Lekko przesuń jeden przystanek linii {0}. Gra ponownie wyznaczy trasę, za darmo."
+      "text": "1. Otwórz „{5}”, potem „{3}”. Kliknij zaznaczone skrzyżowanie.\n2. Kliknij pas 1 (pas autobusowy), potem pas 2. Gra je połączy.\n3. Otwórz „{6}”. Przy linii {0} kliknij przycisk przesuwania przystanków i lekko przeciągnij dowolny przystanek. Gra ponownie wyznaczy trasę, za darmo."
     },
     {
       "key": "cityadvisor.busadvice.missedLane.fixEntry",
-      "text": "1. Otwórz „{3}” i kliknij zaznaczone skrzyżowanie.\n2. Kliknij pas, na który wjeżdża autobus, potem pas autobusowy.\n3. Lekko przesuń jeden przystanek linii {0}. Gra ponownie wyznaczy trasę, za darmo."
+      "text": "1. Otwórz „{5}”, potem „{3}”. Kliknij zaznaczone skrzyżowanie.\n2. Kliknij pas 1 (nim przyjeżdża autobus), potem pas 2 (pas autobusowy).\n3. Otwórz „{6}”. Przy linii {0} kliknij przycisk przesuwania przystanków i lekko przeciągnij dowolny przystanek. Gra ponownie wyznaczy trasę, za darmo."
     },
     {
       "key": "cityadvisor.busadvice.missedLane.fixOldRoute",
-      "text": "Lekko przesuń jeden przystanek linii {0}. Gra ponownie wyznaczy trasę, za darmo."
+      "text": "Otwórz „{5}”, potem „{6}”. Przy linii {0} kliknij przycisk przesuwania przystanków i lekko przeciągnij dowolny przystanek. Gra ponownie wyznaczy trasę, za darmo."
     },
     {
       "key": "cityadvisor.busadvice.missedLane.note",
@@ -1454,7 +1454,7 @@
     },
     {
       "key": "cityadvisor.busadvice.detour.fix",
-      "text": "Dodaj przystanek na zielonej ulicy albo przenieś tam przystanek tej linii (Pokaż objazd). Sprawdź linię ponownie po kilku dniach."
+      "text": "1. Otwórz „{6}”, potem „{7}”. Przy linii {0} kliknij przycisk przesuwania przystanków.\n2. Kliknij czerwoną część linii, aby dodać przystanek.\n3. Przeciągnij nowy przystanek na zieloną ulicę. Sprawdź linię ponownie po kilku dniach."
     },
     {
       "key": "cityadvisor.busadvice.coverage.title",
@@ -5823,6 +5823,46 @@
     {
       "key": "cityadvisor.contract.story",
       "text": "historia gospodarstwa domowego"
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.fixLocked",
+      "text": "Gra nie pozwala edytować pasów tego skrzyżowania. Przeciągnij przystanek linii {0} na inną ulicę, aby linia ominęła skrzyżowanie, albo zmień skrzyżowanie."
+    },
+    {
+      "key": "cityadvisor.busadvice.detour.titleNoStops",
+      "text": "Linia {0}: szybsza droga"
+    },
+    {
+      "key": "cityadvisor.busadvice.stopHint",
+      "text": "Gra dodaje przystanki tylko na ulicach linii. Dodaj go tam, a potem przeciągnij na miejsce."
+    },
+    {
+      "key": "cityadvisor.guide.lanes",
+      "text": "1. Kliknij zaznaczone skrzyżowanie.\n2. Kliknij pas 1, potem pas 2."
+    },
+    {
+      "key": "cityadvisor.guide.toStop",
+      "text": "Pasy są połączone. Teraz otwórz „{1}” i przesuń przystanek linii {0}."
+    },
+    {
+      "key": "cityadvisor.guide.drag",
+      "text": "Przy linii {0} kliknij przycisk przesuwania przystanków. Potem lekko przeciągnij dowolny przystanek."
+    },
+    {
+      "key": "cityadvisor.guide.done",
+      "text": "Gotowe. Zamknij to narzędzie: doradca ponownie odczyta linię."
+    },
+    {
+      "key": "cityadvisor.action.openTool",
+      "text": "Edytuj pasy"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v230.guide.title",
+      "text": "Jasne kroki dla autobusów"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v230.guide.body",
+      "text": "Kroki i dokładne pasy pozostają widoczne w edytorze pasów."
     }
   ]
 }

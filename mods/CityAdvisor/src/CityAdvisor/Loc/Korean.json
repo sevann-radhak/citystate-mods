@@ -1390,15 +1390,15 @@
     },
     {
       "key": "cityadvisor.busadvice.missedLane.fixExit",
-      "text": "1. \"{3}\"를 열고 표시된 교차로를 클릭하세요.\n2. 버스 전용차로를 클릭한 다음 주황색 도로의 차로를 클릭하세요.\n3. {0}번 노선의 정류장 하나를 조금 끌어 옮기세요. 게임이 경로를 무료로 다시 그립니다."
+      "text": "1. \"{5}\"을(를) 연 다음 \"{3}\"을(를) 여세요. 표시된 교차로를 클릭하세요.\n2. 1번 차로(버스 전용차로)를 클릭한 다음 2번 차로를 클릭하세요. 게임이 두 차로를 연결합니다.\n3. \"{6}\"을(를) 여세요. {0}번 노선에서 정류장 이동 버튼을 클릭하고 아무 정류장이나 조금 끌어 옮기세요. 게임이 경로를 무료로 다시 그립니다."
     },
     {
       "key": "cityadvisor.busadvice.missedLane.fixEntry",
-      "text": "1. \"{3}\"를 열고 표시된 교차로를 클릭하세요.\n2. 버스가 들어오는 차로를 클릭한 다음 버스 전용차로를 클릭하세요.\n3. {0}번 노선의 정류장 하나를 조금 끌어 옮기세요. 게임이 경로를 무료로 다시 그립니다."
+      "text": "1. \"{5}\"을(를) 연 다음 \"{3}\"을(를) 여세요. 표시된 교차로를 클릭하세요.\n2. 1번 차로(버스가 들어오는 차로)를 클릭한 다음 2번 차로(버스 전용차로)를 클릭하세요.\n3. \"{6}\"을(를) 여세요. {0}번 노선에서 정류장 이동 버튼을 클릭하고 아무 정류장이나 조금 끌어 옮기세요. 게임이 경로를 무료로 다시 그립니다."
     },
     {
       "key": "cityadvisor.busadvice.missedLane.fixOldRoute",
-      "text": "{0}번 노선의 정류장 하나를 조금 끌어 옮기세요. 게임이 경로를 무료로 다시 그립니다."
+      "text": "\"{5}\"을(를) 연 다음 \"{6}\"을(를) 여세요. {0}번 노선에서 정류장 이동 버튼을 클릭하고 아무 정류장이나 조금 끌어 옮기세요. 게임이 경로를 무료로 다시 그립니다."
     },
     {
       "key": "cityadvisor.busadvice.missedLane.note",
@@ -1454,7 +1454,7 @@
     },
     {
       "key": "cityadvisor.busadvice.detour.fix",
-      "text": "초록색 도로에 정류장을 추가하거나 이 노선의 정류장을 그곳으로 옮기세요 (우회 표시). 며칠 뒤 노선을 다시 확인하세요."
+      "text": "1. \"{6}\"을(를) 연 다음 \"{7}\"을(를) 여세요. {0}번 노선에서 정류장 이동 버튼을 클릭하세요.\n2. 노선의 빨간색 부분을 클릭해 정류장을 추가하세요.\n3. 새 정류장을 초록색 도로로 끌어 옮기세요. 며칠 뒤 노선을 다시 확인하세요."
     },
     {
       "key": "cityadvisor.busadvice.coverage.title",
@@ -5823,6 +5823,46 @@
     {
       "key": "cityadvisor.contract.story",
       "text": "가구 이야기"
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.fixLocked",
+      "text": "이 교차로의 차로는 게임에서 편집할 수 없습니다. {0}번 노선의 정류장을 다른 도로로 끌어 교차로를 피하거나 교차로를 바꾸세요."
+    },
+    {
+      "key": "cityadvisor.busadvice.detour.titleNoStops",
+      "text": "노선 {0}: 더 빠른 길"
+    },
+    {
+      "key": "cityadvisor.busadvice.stopHint",
+      "text": "게임에서는 노선이 지나는 도로에만 정류장을 추가할 수 있습니다. 그곳에 추가한 다음 원하는 자리로 끌어 옮기세요."
+    },
+    {
+      "key": "cityadvisor.guide.lanes",
+      "text": "1. 표시된 교차로를 클릭하세요.\n2. 1번 차로를 클릭한 다음 2번 차로를 클릭하세요."
+    },
+    {
+      "key": "cityadvisor.guide.toStop",
+      "text": "차로가 연결되었습니다. 이제 \"{1}\"을(를) 열고 {0}번 노선의 정류장을 옮기세요."
+    },
+    {
+      "key": "cityadvisor.guide.drag",
+      "text": "{0}번 노선에서 정류장 이동 버튼을 클릭하세요. 그다음 아무 정류장이나 조금 끌어 옮기세요."
+    },
+    {
+      "key": "cityadvisor.guide.done",
+      "text": "완료. 이 도구를 닫으면 조언자가 노선을 다시 읽습니다."
+    },
+    {
+      "key": "cityadvisor.action.openTool",
+      "text": "차로 편집"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v230.guide.title",
+      "text": "명확한 버스 단계"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v230.guide.body",
+      "text": "단계와 정확한 차로가 차로 편집기에서도 계속 보입니다."
     }
   ]
 }

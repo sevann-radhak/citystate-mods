@@ -135,6 +135,17 @@ namespace CityAdvisor.src
         private int focusAllCount;
         private readonly AlertSlots alertSlots = new(Palette.AlertColours.Length);   // 2.1.0: a card keeps its colour while the focus "all" is open
         private const string FocusAllId = "focus|all";
+        // 2.3.0 §4.3: the bus guide of the chosen card, from the moment a game tool opens until the mod is shown again.
+        private Advice guideCard;                 // The card the guide belongs to. Null when no guide runs
+        private CityAdvisor.src.Core.Transit.GuideInfo guideInfo;
+        private Vector2Int[] guideRoute;          // The game's own route list when the guide started (the game puts a new list when a stop moves)
+        private IReadOnlyList<CongestedRoad> guideRoads;   // The card's streets: kept, a later scan may drop the card
+        private bool guideConnected;              // Lanes: the lanes were connected when the guide started
+        private bool guideExit;                   // Lanes: the link is an exit (its fix is the exit one)
+        private string guideShown;                // The step and line the guide last drew: only a change redraws
+        private float nextGuideCheck;             // The game is read 4 times a second, not every frame
+        private const float GuideCheckSeconds = 0.25f;
+        private const float RoadLift = 0.5f;      // Metres over the road, for a ring on a junction
         private bool focusOnly;  // A card's homes are the only layer on the map ("Show homes"): nothing saved, nothing else changed
         private bool uiHidden;    // Panel, markers and drawings are hidden for that tool
         private bool tourHidesMap;   // The welcome tour or the news window is open: markers and map drawings step aside
@@ -356,7 +367,11 @@ namespace CityAdvisor.src
 
         void IPanelHost.SelectProblem(string adviceId)
         {
-            ClosePlan();
+            // 2.3.0: a click on the text of the card that is on the map opens or closes the card only: its line and pins stay.
+            if (!focusOnly || focusAll || focusId != adviceId)
+            {
+                ClosePlan();
+            }
             ClearVehicle();
             if (selection.Kind == SelectionKind.Problem && selection.ProblemId == adviceId)
             {
@@ -730,6 +745,7 @@ namespace CityAdvisor.src
             selection.Clear();
             RestoreFilter();
             ClosePlan();   // The focus and its notice belong to the city that closes
+            EndGuide();    // 2.3.0 §4.3: the guide belongs to the city that closes too
             trafficSettling = false;
             catchmentHidden = false;
             busy = false;
@@ -967,6 +983,18 @@ namespace CityAdvisor.src
             if (busy && toolPlan)
             {
                 map.SetPlanHidden(!Game.GameBusy.ToolOnly());
+            }
+            if (guideCard != null)
+            {
+                try
+                {
+                    UpdateGuide();   // 2.3.0 §4.3: the guide of the chosen card, while the game tool is open
+                }
+                catch (Exception e)
+                {
+                    LogWarning("The bus guide stopped: " + e.Message);
+                    EndGuide();   // Once: the rest of the mod goes on without the guide
+                }
             }
 
             // The welcome tour (new players) or "What's new" (after an update): once, a few seconds after the city is ready,
@@ -1419,6 +1447,8 @@ namespace CityAdvisor.src
                     Lots = read.Points,
                     Flows = read.Flows,
                     LaneToolName = GameServices.GameText("laneeditor") ?? "Edit Lane Connections",   // 1.6.0: the game's name of the tool
+                    RoadMenuName = GameServices.GameText("roadtt") ?? "Transport",   // 2.3.0: the menu that holds the lane editor
+                    BusListName = GameServices.GameText("mantrans") ?? "Manage Transit Lines",   // 2.3.0: the bus line list
                     ReachMeters = read.ReachMeters,
                     MaxWalkingMeters = read.MaxWalkingMeters,
                     CongestionPasses = read.CongestionPasses,
@@ -2010,6 +2040,7 @@ namespace CityAdvisor.src
         /// </summary>
         private void HideForTool(bool keepPlan)
         {
+            StartGuide();   // 2.3.0 §4.3: before the plan closes below, so the chosen card is still known
             uiHidden = true;
             if (keepPlan && activePlan?.Plan?.Site != null && activePlan.Service.HasValue)
             {
@@ -2049,6 +2080,166 @@ namespace CityAdvisor.src
                 welcome.Close();   // Not marked as done: the trigger opens it again at the same step
             }
             RedrawOverlay();
+        }
+
+        /// <summary>
+        /// 2.3.0 §4.3: starts the guide when a game tool opens over a chosen card with a guide, and only the card's homes are shown.
+        /// Keeps the card, its route and, for lanes, whether they were connected already. Called before the plan closes.
+        /// </summary>
+        private void StartGuide()
+        {
+            if (guideCard != null)
+            {
+                return;   // It runs already: the player hid the game's UI (key U) with the tool open. The guide comes back with the UI
+            }
+            if (toolPlan || !focusOnly || focusId == null)
+            {
+                return;
+            }
+            Advice card = CardById(focusId);
+            if (card?.Guide == null)
+            {
+                return;
+            }
+            var info = card.Guide;
+            guideCard = card;
+            guideInfo = info;
+            guideRoads = FocusRoads(card.Id);
+            guideRoute = CityAdvisor.src.Game.Transit.BusGuideReader.RouteOf(info.LineId);
+            // An exit card names its Exit fix; an entry card does not. Only lanes guides test connections.
+            guideExit = card.FixKey == BusAdviceKeys.MissedFixExit;
+            guideConnected = info.Kind == CityAdvisor.src.Core.Transit.GuideKind.Lanes && card.Lanes != null
+                && CityAdvisor.src.Game.Transit.BusGuideReader.Connected(card.Lanes, guideExit);
+            guideShown = null;
+            nextGuideCheck = 0f;
+        }
+
+        /// <summary>2.3.0 §4.3: ends the guide and takes its ring and card off the map. Safe when no guide runs.</summary>
+        private void EndGuide()
+        {
+            if (guideCard == null)
+            {
+                return;
+            }
+            guideCard = null;
+            guideInfo = null;
+            guideRoute = null;
+            guideRoads = null;
+            guideConnected = false;
+            guideShown = null;
+            HideGuide();
+        }
+
+        /// <summary>Takes the step card, the ring and the pins of the guide off the map.</summary>
+        private void HideGuide()
+        {
+            map.HideGuideCard();
+            map.SetGuideRing(null, null);
+            map.SetLanePins(null);
+            map.SetGuideStopPins(null);
+        }
+
+        /// <summary>
+        /// 2.3.0 §4.3: while a game tool is open, reads the guide 4 times a second. The guide steps aside while a menu is open.
+        /// A lanes guide that connects takes the route as its start. The map is redrawn only when the step or the open tool changes.
+        /// </summary>
+        private void UpdateGuide()
+        {
+            if (!GameBusy.ToolOnly())
+            {
+                if (guideShown != null)
+                {
+                    guideShown = null;   // Redrawn when the tool is shown again
+                    HideGuide();
+                    layers.ClearTransit();   // The line and the streets too: a menu is open over the map
+                    layers.ClearJams();
+                    transitShown = false;
+                    nextGuideCheck = 0f;   // Back at once when the menu closes
+                }
+                return;
+            }
+            if (Time.realtimeSinceStartup < nextGuideCheck)
+            {
+                return;
+            }
+            nextGuideCheck = Time.realtimeSinceStartup + GuideCheckSeconds;
+            if (!guideConnected && guideInfo.Kind == CityAdvisor.src.Core.Transit.GuideKind.Lanes && guideCard.Lanes != null
+                && CityAdvisor.src.Game.Transit.BusGuideReader.Connected(guideCard.Lanes, guideExit))
+            {
+                guideConnected = true;
+                guideRoute = CityAdvisor.src.Game.Transit.BusGuideReader.RouteOf(guideInfo.LineId);   // The new route counts from here
+            }
+            // The open tool is part of the key: the drawing changes with it, also when the step does not (see DrawGuide).
+            string key = GuideStep() + (CityAdvisor.src.Game.Transit.BusGuideReader.LaneEditorOn() ? "|lanes" : "")
+                + (CityAdvisor.src.Game.Transit.BusGuideReader.BusListOn() ? "|list" : "");
+            if (key != guideShown)
+            {
+                guideShown = key;
+                RedrawOverlay();
+            }
+        }
+
+        /// <summary>2.3.0 §4.4: the step now, from the game and the line. Reads only; the connections are read by UpdateGuide.</summary>
+        private CityAdvisor.src.Core.Transit.GuideText GuideStep()
+        {
+            bool routeChanged = CityAdvisor.src.Core.Transit.BusGuide.RouteChanged(guideRoute, CityAdvisor.src.Game.Transit.BusGuideReader.RouteOf(guideInfo.LineId));
+            bool usesTarget = guideInfo.TargetRoad >= 0 && CityAdvisor.src.Game.Transit.BusGuideReader.RouteUses(guideInfo.LineId, guideInfo.TargetRoad);
+            return CityAdvisor.src.Core.Transit.BusGuide.Step(guideInfo.Kind, CityAdvisor.src.Game.Transit.BusGuideReader.LaneEditorOn(),
+                CityAdvisor.src.Game.Transit.BusGuideReader.BusListOn(), guideConnected, routeChanged, usesTarget);
+        }
+
+        /// <summary>
+        /// 2.3.0 §4.3 table, with the map suppressed by the game tool. Lane editor: the line thin, a ring, "Line N" and the pins 1 and 2,
+        /// no street bands (they would cover the lanes). Bus list: the step card only, plus the bands of a detour. Other tool: the line,
+        /// a ring and "Line N", and the bands of a detour.
+        /// </summary>
+        private void DrawGuide()
+        {
+            HideGuide();
+            if (guideCard == null || !GameBusy.ToolOnly())
+            {
+                return;
+            }
+
+            CityAdvisor.src.Core.Transit.GuideText step = GuideStep();
+            string line = formatter.Get(TextKeys.LegendLine, guideInfo.LineNumber);
+            string list = GameServices.GameText("mantrans") ?? "Manage Transit Lines";
+            map.ShowGuideCard(line, adviceTexts.GuideStep(step, guideCard, list));
+
+            bool laneEditor = CityAdvisor.src.Game.Transit.BusGuideReader.LaneEditorOn();
+            bool busList = CityAdvisor.src.Game.Transit.BusGuideReader.BusListOn() && !laneEditor;
+            TransitLine lineNow = transitLines?.FirstOrDefault(l => l.Id == guideInfo.LineId);
+            bool detour = guideInfo.Kind == CityAdvisor.src.Core.Transit.GuideKind.Detour;
+            // 2.3.0 §6.3: the bus list shows the detour's two numbered stops (on guideHost: the map's own pins are hidden with the map)
+            if (detour && busList && guideCard.StopPins != null && guideCard.StopPins.Count == 2)
+            {
+                Vector3 tip = CityAdvisor.src.Game.Transit.BusGuideReader.StopIconOffset();   // The pins go over the game's icons
+                map.SetGuideStopPins(new[]
+                {
+                    (new Vector3(guideCard.StopPins[0].X, guideCard.StopPins[0].Y, guideCard.StopPins[0].Z) + tip, Convert.ToString(guideCard.Args[1], System.Globalization.CultureInfo.InvariantCulture)),
+                    (new Vector3(guideCard.StopPins[1].X, guideCard.StopPins[1].Y, guideCard.StopPins[1].Z) + tip, Convert.ToString(guideCard.Args[2], System.Globalization.CultureInfo.InvariantCulture)),
+                });
+            }
+
+            if (laneEditor)
+            {
+                map.SetLanePins(guideCard.Lanes);
+            }
+            if (!busList && guideCard.Target != null)
+            {
+                map.SetGuideRing(new Vector3(guideCard.Target.X, guideCard.Target.Y + RoadLift, guideCard.Target.Z), line);   // The junction of the card
+            }
+
+            if (lineNow != null && !busList)
+            {
+                layers.ShowLines(new[] { lineNow }, mode => TransitLayerSettings.For(settings.transitLayers, mode), lineNow.Id,
+                    force: true, thin: laneEditor);
+                transitShown = true;
+            }
+            if (detour && !laneEditor)
+            {
+                layers.ShowJams(guideRoads ?? new List<CongestedRoad>());   // The red and green streets of the detour
+            }
         }
 
         /// <summary>Opens the welcome tour at a step. Finishing it (Start playing, Skip or X) marks it as done.</summary>
@@ -2340,6 +2531,7 @@ namespace CityAdvisor.src
         /// <summary>The game tool closed: show what was visible before. A panel closed meanwhile stays closed.</summary>
         private void ShowAfterTool()
         {
+            EndGuide();   // 2.3.0 §4.3: the guide ends when the mod is shown again; the card stays chosen, as before
             toolPlan = false;
             map.SetPlanHidden(false);
             uiHidden = false;
@@ -4530,8 +4722,8 @@ namespace CityAdvisor.src
         }
 
         /// <summary>
-        /// The self-checks at each scan, until each one passes (3 in a row) or fails (3 in a row). The first scans after a load are
-        /// ignored: the game has not counted its alerts yet. A pass is silent. A part that fails is switched off and the panel says so.
+        /// The self-checks at each scan, until each one passes (3 passes of the game in a row) or fails (3 in a row). The first ones after
+        /// a load are ignored: the game has not counted its alerts yet. A pass is silent. A part that fails is switched off and the panel says so.
         /// </summary>
         private void SelfChecks(CityState city, int modExpenses, int gameExpenses)
         {
@@ -4548,16 +4740,20 @@ namespace CityAdvisor.src
                 }
             }
 
+            int? gamePass = city.Overview?.GamePass;   // 2.2.1: scans of the same pass see the same numbers of the game and count once
+            bool counts = CityAdvisor.src.Core.Robustness.WealthCheck.Counts(city.Overview);
+
             // Wasted money: the game counts after its own pass (0 for some seconds after a load): nothing to compare until it has some.
             if (contract.Expenses && city.GameAlerts != null && city.GameAlerts.Sum() > 0
-                && expensesCheck.Add(modExpenses == gameExpenses) == CityAdvisor.src.Core.Robustness.SelfCheckResult.Failed)
+                && expensesCheck.Add(gamePass, modExpenses == gameExpenses) == CityAdvisor.src.Core.Robustness.SelfCheckResult.Failed)
             {
                 TurnOff("wasted money check (mod " + modExpenses + ", game " + gameExpenses + ")", c => c with { Expenses = false });
             }
 
-            // School quality: the mod's copy of the game's formula must agree with the game's own numbers (gap below 1).
+            // School quality: the mod's copy of the game's formula must agree with the game's own numbers (gap below 1). Not during the
+            // warm-up, and not when no school was compared (gap -1): neither says anything about the formula (2.2.1).
             float gap = reader.SchoolQualityGap;
-            if (contract.Crime && crimeCheck.Add(gap < 0f || gap < 1f) == CityAdvisor.src.Core.Robustness.SelfCheckResult.Failed)
+            if (counts && contract.Crime && gap >= 0f && crimeCheck.Add(gamePass, gap < 1f) == CityAdvisor.src.Core.Robustness.SelfCheckResult.Failed)
             {
                 TurnOff("crime steps (school quality gap " + gap.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture) + ")", c => c with { Crime = false });
             }
@@ -4573,14 +4769,12 @@ namespace CityAdvisor.src
                 TurnOff("wealth read: " + reader.WealthReadError, c => c with { Wealth = false, Classes = false });
             }
 
-            bool counts = CityAdvisor.src.Core.Robustness.WealthCheck.Counts(city.Overview);
-
             // P9: the mod's copy of the wealth formula must give the game's own number.
             CityAdvisor.src.Core.Robustness.WealthCheckResult wealth = null;
             if (contract.Wealth && city.WealthHomes != null)
             {
                 wealth = CityAdvisor.src.Core.Robustness.WealthCheck.Compare(city.WealthHomes, wealthRound++);
-                if (counts && wealth.Pass.HasValue && wealthCheck.Add(wealth.Pass.Value) == CityAdvisor.src.Core.Robustness.SelfCheckResult.Failed)
+                if (counts && wealth.Pass.HasValue && wealthCheck.Add(gamePass, wealth.Pass.Value) == CityAdvisor.src.Core.Robustness.SelfCheckResult.Failed)
                 {
                     TurnOff("wealth breakdown (" + wealth.Off + " of " + wealth.Sampled + " homes off, max gap "
                         + wealth.MaxGap.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture) + ")", c => c with { Wealth = false });
@@ -4589,7 +4783,7 @@ namespace CityAdvisor.src
 
             // P9: the game's class potentials must match the sum of the homes.
             bool? classes = CityAdvisor.src.Core.Robustness.WealthCheck.PotentialsMatch(city.Overview?.Classes, city.WealthHomes);
-            if (counts && contract.Classes && classes.HasValue && classCheck.Add(classes.Value) == CityAdvisor.src.Core.Robustness.SelfCheckResult.Failed)
+            if (counts && contract.Classes && classes.HasValue && classCheck.Add(gamePass, classes.Value) == CityAdvisor.src.Core.Robustness.SelfCheckResult.Failed)
             {
                 TurnOff("class outlook (potentials differ)", c => c with { Classes = false });
             }
@@ -5111,6 +5305,7 @@ namespace CityAdvisor.src
                 transitShown = false;
                 natureShown = false;
                 healthShown = false;
+                DrawGuide();   // 2.3.0 §4.3: the guide is drawn over the suppressed map (it may show a line and streets)
                 return;
             }
 
@@ -5136,7 +5331,9 @@ namespace CityAdvisor.src
                 List<TransitLine> proposedLines = focusedLine == null ? ProposalLines(focusedCard) : null;
                 if (focusedLine != null)
                 {
-                    layers.ShowLines(new[] { focusedLine }, mode => TransitLayerSettings.For(settings.transitLayers, mode), focusedLine.Id);
+                    // 2.3.0 §3.1 and §3.2: the card's line is always drawn; thin while the game's lane editor is open.
+                    layers.ShowLines(new[] { focusedLine }, mode => TransitLayerSettings.For(settings.transitLayers, mode), focusedLine.Id,
+                        force: true, thin: CityAdvisor.src.Game.Transit.BusGuideReader.LaneEditorOn());
                     transitShown = true;
                 }
                 else if (proposedLines != null && proposedLines.Count > 0)
@@ -5525,6 +5722,7 @@ namespace CityAdvisor.src
             map.SetWayPins(WideningShown ? widenPins : null);   // 1.7.0 B6.1: ClearFocus takes them away too
             if (focusAll)
             {
+                map.SetLanePins(null);
                 IReadOnlyList<Advice> cards = FocusPlaces.Cards(advice);
                 List<(int Card, MapTarget At)> union = FocusPlaces.Union(cards, MapMarkers.MaxFocus);
                 if (union.Count > 0)
@@ -5545,7 +5743,17 @@ namespace CityAdvisor.src
             }
 
             map.ClearStopPins();
+            map.SetLanePins(null);
             Advice focused = focusId == null || focusAll ? null : (CardById(focusId) ?? (focusReading ? focusKept : null));
+            // 2.3.0 §6.3: a detour with clear numbers shows its two stops, numbered, on the map (the card's own street ring stays)
+            if (focused?.MapAction == CardMapAction.Detour && focused.StopPins != null && focused.StopPins.Count == 2)
+            {
+                map.SetStopPins(new[]
+                {
+                    (new Vector3(focused.StopPins[0].X, focused.StopPins[0].Y + 8f, focused.StopPins[0].Z), Convert.ToString(focused.Args[1], System.Globalization.CultureInfo.InvariantCulture), false),
+                    (new Vector3(focused.StopPins[1].X, focused.StopPins[1].Y + 8f, focused.StopPins[1].Z), Convert.ToString(focused.Args[2], System.Globalization.CultureInfo.InvariantCulture), false),
+                });
+            }
             IReadOnlyList<MapTarget> shown = focused == null ? null : FocusPlaces.PlacesOf(focused);
             if (shown == null || shown.Count == 0)
             {
@@ -5578,10 +5786,28 @@ namespace CityAdvisor.src
                 MapTarget p = shown[i];
                 Severity level = focused.PlaceLevel(i);
                 Color colour = Palette.FocusRing(level);
-                places.Add((new Vector3(p.X, p.Y + 8f, p.Z), colour));
+                // 2.3.0: a junction is on the road. 8 m up, as for a building, its ring is away from it when the camera is near.
+                places.Add((new Vector3(p.X, p.Y + (focused.MapAction == CardMapAction.Junction ? RoadLift : 8f), p.Z), colour));
             }
             // "Affected street" is not true for a good place to zone: no label.
-            map.SetFocus(places, focused.MapAction == CardMapAction.ZoneStreets ? null : formatter.Get(PlaceNames.MarkerKey(focused.KindOfPlace(0))));
+            // 2.3.0 §3.4: a junction names its line ("Line 2"), not "Affected junction". The ring does not change.
+            string label = focused.MapAction switch
+            {
+                CardMapAction.ZoneStreets => null,
+                CardMapAction.Junction => FocusJunctionLabel(focused),
+                _ => formatter.Get(PlaceNames.MarkerKey(focused.KindOfPlace(0))),
+            };
+            map.SetFocus(places, label);
+            map.SetLanePins(focusOnly ? focused.Lanes : null);   // 2.3.0 §3.3: the pins 1 and 2 show with the card too, before the tool opens
+        }
+
+        /// <summary>2.3.0 §3.4: "Line N" for the line of a junction card; the usual place name when the line is not known.</summary>
+        private string FocusJunctionLabel(Advice card)
+        {
+            TransitLine line = transitLines?.FirstOrDefault(l => l.Id == card.LineId);
+            return line != null
+                ? formatter.Get(TextKeys.LegendLine, line.Number)
+                : formatter.Get(PlaceNames.MarkerKey(card.KindOfPlace(0)));
         }
 
         /// <summary>The lines named by the stop proposals of the coverage card, to draw their routes with the pins. Null for any other card.</summary>

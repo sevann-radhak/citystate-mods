@@ -1390,15 +1390,15 @@
     },
     {
       "key": "cityadvisor.busadvice.missedLane.fixExit",
-      "text": "1. Open \"{3}\" en klik op het gemarkeerde kruispunt.\n2. Klik op de buslaan en daarna op een rijstrook van de oranje straat.\n3. Sleep een halte van lijn {0} een beetje. Het spel tekent de route opnieuw, gratis."
+      "text": "1. Open \"{5}\" en daarna \"{3}\". Klik op het gemarkeerde kruispunt.\n2. Klik op rijstrook 1 (de buslaan) en daarna op rijstrook 2. Het spel verbindt ze.\n3. Open \"{6}\". Klik bij lijn {0} op de knop om haltes te verplaatsen en sleep een halte een beetje. Het spel tekent de route opnieuw, gratis."
     },
     {
       "key": "cityadvisor.busadvice.missedLane.fixEntry",
-      "text": "1. Open \"{3}\" en klik op het gemarkeerde kruispunt.\n2. Klik op de rijstrook waarop de bus aankomt en daarna op de buslaan.\n3. Sleep een halte van lijn {0} een beetje. Het spel tekent de route opnieuw, gratis."
+      "text": "1. Open \"{5}\" en daarna \"{3}\". Klik op het gemarkeerde kruispunt.\n2. Klik op rijstrook 1 (waar de bus aankomt) en daarna op rijstrook 2 (de buslaan).\n3. Open \"{6}\". Klik bij lijn {0} op de knop om haltes te verplaatsen en sleep een halte een beetje. Het spel tekent de route opnieuw, gratis."
     },
     {
       "key": "cityadvisor.busadvice.missedLane.fixOldRoute",
-      "text": "Sleep een halte van lijn {0} een beetje. Het spel tekent de route opnieuw, gratis."
+      "text": "Open \"{5}\" en daarna \"{6}\". Klik bij lijn {0} op de knop om haltes te verplaatsen en sleep een halte een beetje. Het spel tekent de route opnieuw, gratis."
     },
     {
       "key": "cityadvisor.busadvice.missedLane.note",
@@ -1454,7 +1454,7 @@
     },
     {
       "key": "cityadvisor.busadvice.detour.fix",
-      "text": "Voeg een halte toe aan de groene straat, of verplaats een halte van deze lijn daarheen (Toon de omleiding). Controleer de lijn na enkele dagen opnieuw."
+      "text": "1. Open \"{6}\" en daarna \"{7}\". Klik bij lijn {0} op de knop om haltes te verplaatsen.\n2. Klik op het rode deel van de lijn om een halte toe te voegen.\n3. Sleep de nieuwe halte naar de groene straat. Controleer de lijn na enkele dagen opnieuw."
     },
     {
       "key": "cityadvisor.busadvice.coverage.title",
@@ -5823,6 +5823,46 @@
     {
       "key": "cityadvisor.contract.story",
       "text": "verhaal van het huishouden"
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.fixLocked",
+      "text": "In het spel kun je de rijstroken van dit kruispunt niet bewerken. Sleep een halte van lijn {0} naar een andere straat, zodat de lijn het kruispunt vermijdt, of verander het kruispunt."
+    },
+    {
+      "key": "cityadvisor.busadvice.detour.titleNoStops",
+      "text": "Lijn {0}: een snellere weg"
+    },
+    {
+      "key": "cityadvisor.busadvice.stopHint",
+      "text": "Het spel voegt alleen haltes toe in de straten van de lijn. Voeg de halte daar toe en sleep haar dan naar haar plek."
+    },
+    {
+      "key": "cityadvisor.guide.lanes",
+      "text": "1. Klik op het gemarkeerde kruispunt.\n2. Klik op rijstrook 1 en daarna op rijstrook 2."
+    },
+    {
+      "key": "cityadvisor.guide.toStop",
+      "text": "De rijstroken zijn verbonden. Open nu \"{1}\" en verplaats een halte van lijn {0}."
+    },
+    {
+      "key": "cityadvisor.guide.drag",
+      "text": "Klik bij lijn {0} op de knop om haltes te verplaatsen. Sleep daarna een halte een beetje."
+    },
+    {
+      "key": "cityadvisor.guide.done",
+      "text": "Klaar. Sluit dit gereedschap: de adviseur leest de lijn opnieuw."
+    },
+    {
+      "key": "cityadvisor.action.openTool",
+      "text": "Rijstroken bewerken"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v230.guide.title",
+      "text": "Duidelijke busstappen"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v230.guide.body",
+      "text": "De stappen en de juiste rijstroken blijven zichtbaar in de rijstrookeditor."
     }
   ]
 }

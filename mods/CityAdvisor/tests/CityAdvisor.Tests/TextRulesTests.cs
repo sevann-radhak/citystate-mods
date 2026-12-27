@@ -73,6 +73,9 @@ namespace CityAdvisor.Tests
             "demand.homes.riskDown", "demand.towardSurplus", "demand.towardBalance", "demand.named", "demand.names.more",
             "demand.fixLines", "demand.abandon.fixHigh", "fix.expandFinal", "advice.fix.replace",
             "city.practices.title", "city.practices.protect", "city.practices.read", "city.practices.stop", "city.practices.check",
+            // 2.3.0 (the bus guide, the stop numbers and the stop hint)
+            "busadvice.detour.titleNoStops", "busadvice.stopHint", "guide.lanes", "guide.toStop", "guide.drag", "guide.done",
+            "whatsnew.v230.guide.title", "whatsnew.v230.guide.body",
         };
 
         /// <summary>

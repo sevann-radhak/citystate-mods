@@ -21,6 +21,8 @@ namespace CityAdvisor.src.UI
         public const float DimOpacity = 0.22f;
         public const float FocusWidth = 7f;          // The chosen line, over a white edge
         public const float FocusEdgeWidth = 12f;
+        public const float ThinWidth = 2f;           // 2.3.0 §3.2: the chosen line while the lane editor is open (lanes are 3.5 m)
+        public const float ThinEdgeWidth = 3.5f;
         public const float FocusStopSize = 13f;
         public const float LineOpacity = 0.8f;
         public const float StopSize = 9f;
@@ -80,13 +82,15 @@ namespace CityAdvisor.src.UI
         }
 
         /// <summary>Lines and stops of the shown modes. Rebuilt only when a route, a choice or the highlight changes.</summary>
-        public void ShowLines(IReadOnlyList<TransitLine> shown, System.Func<TransitMode, TransitLayerSettings> settingsOf, int highlightId)
+        /// <param name="force">2.3.0 §3.1: draw the chosen line even when the lines layer is off (its card asks for it).</param>
+        /// <param name="thin">2.3.0 §3.2: draw the chosen line thin, so the lanes under it stay readable.</param>
+        public void ShowLines(IReadOnlyList<TransitLine> shown, System.Func<TransitMode, TransitLayerSettings> settingsOf, int highlightId, bool force = false, bool thin = false)
         {
             string key = string.Join("|", shown.Select(l =>
             {
                 TransitLayerSettings s = settingsOf(l.Mode);
                 return l.ShapeKey + (s.showLines ? "L" : "") + (s.showStops ? "S" : "") + (l.Id == highlightId ? "H" : "");
-            })) + "#" + highlightId;   // The chosen id too: the other lines change (dim) when one is chosen
+            })) + "#" + highlightId + (force ? "F" : "") + (thin ? "T" : "");   // The chosen id too: the other lines change (dim) when one is chosen
             if (key == linesKey && lines.HasMesh)
             {
                 return;
@@ -129,10 +133,10 @@ namespace CityAdvisor.src.UI
             TransitLine chosen = focused ? shown.First(l => l.Id == highlightId) : null;
             if (chosen != null)
             {
-                if (settingsOf(chosen.Mode).showLines)
+                if (force || settingsOf(chosen.Mode).showLines)
                 {
-                    b.Polyline(chosen.Points, FocusEdgeWidth, new Color(1f, 1f, 1f, 0.9f), FocusLift);
-                    b.Polyline(chosen.Points, FocusWidth, ColourOf(chosen, 1f), FocusLift + 0.1f);
+                    b.Polyline(chosen.Points, thin ? ThinEdgeWidth : FocusEdgeWidth, new Color(1f, 1f, 1f, 0.9f), FocusLift);
+                    b.Polyline(chosen.Points, thin ? ThinWidth : FocusWidth, ColourOf(chosen, 1f), FocusLift + 0.1f);
                 }
                 if (settingsOf(chosen.Mode).showStops)
                 {

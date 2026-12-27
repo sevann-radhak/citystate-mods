@@ -1390,15 +1390,15 @@
     },
     {
       "key": "cityadvisor.busadvice.missedLane.fixExit",
-      "text": "1. Abra \"{3}\" e clique no cruzamento marcado.\n2. Clique na faixa de ônibus e depois em uma faixa da rua laranja.\n3. Arraste um pouco uma parada da linha {0}. O jogo refaz o trajeto, de graça."
+      "text": "1. Abra \"{5}\" e depois \"{3}\". Clique no cruzamento marcado.\n2. Clique na faixa 1 (a faixa de ônibus) e depois na faixa 2. O jogo liga as duas.\n3. Abra \"{6}\". Na linha {0}, clique no botão de mover paradas e arraste um pouco qualquer parada. O jogo refaz o trajeto, de graça."
     },
     {
       "key": "cityadvisor.busadvice.missedLane.fixEntry",
-      "text": "1. Abra \"{3}\" e clique no cruzamento marcado.\n2. Clique na faixa por onde o ônibus chega e depois na faixa de ônibus.\n3. Arraste um pouco uma parada da linha {0}. O jogo refaz o trajeto, de graça."
+      "text": "1. Abra \"{5}\" e depois \"{3}\". Clique no cruzamento marcado.\n2. Clique na faixa 1 (por onde o ônibus chega) e depois na faixa 2 (a faixa de ônibus).\n3. Abra \"{6}\". Na linha {0}, clique no botão de mover paradas e arraste um pouco qualquer parada. O jogo refaz o trajeto, de graça."
     },
     {
       "key": "cityadvisor.busadvice.missedLane.fixOldRoute",
-      "text": "Arraste um pouco uma parada da linha {0}. O jogo refaz o trajeto, de graça."
+      "text": "Abra \"{5}\" e depois \"{6}\". Na linha {0}, clique no botão de mover paradas e arraste um pouco qualquer parada. O jogo refaz o trajeto, de graça."
     },
     {
       "key": "cityadvisor.busadvice.missedLane.note",
@@ -1454,7 +1454,7 @@
     },
     {
       "key": "cityadvisor.busadvice.detour.fix",
-      "text": "Adicione uma parada na rua verde, ou mova para lá uma parada desta linha (Mostrar o desvio). Revise a linha depois de alguns dias."
+      "text": "1. Abra \"{6}\" e depois \"{7}\". Na linha {0}, clique no botão de mover paradas.\n2. Clique na parte vermelha da linha para adicionar uma parada.\n3. Arraste a parada nova para a rua verde. Revise a linha depois de alguns dias."
     },
     {
       "key": "cityadvisor.busadvice.coverage.title",
@@ -5823,6 +5823,46 @@
     {
       "key": "cityadvisor.contract.story",
       "text": "história do domicílio"
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.fixLocked",
+      "text": "O jogo não deixa editar as faixas deste cruzamento. Arraste uma parada da linha {0} para outra rua, para a linha evitar o cruzamento, ou mude o cruzamento."
+    },
+    {
+      "key": "cityadvisor.busadvice.detour.titleNoStops",
+      "text": "Linha {0}: um caminho mais rápido"
+    },
+    {
+      "key": "cityadvisor.busadvice.stopHint",
+      "text": "O jogo só adiciona paradas nas ruas da linha. Adicione ali e depois arraste para o lugar certo."
+    },
+    {
+      "key": "cityadvisor.guide.lanes",
+      "text": "1. Clique no cruzamento marcado.\n2. Clique na faixa 1 e depois na faixa 2."
+    },
+    {
+      "key": "cityadvisor.guide.toStop",
+      "text": "As faixas estão ligadas. Agora abra \"{1}\" e mova uma parada da linha {0}."
+    },
+    {
+      "key": "cityadvisor.guide.drag",
+      "text": "Na linha {0}, clique no botão de mover paradas. Depois arraste um pouco qualquer parada."
+    },
+    {
+      "key": "cityadvisor.guide.done",
+      "text": "Pronto. Feche esta ferramenta: o consultor lê a linha de novo."
+    },
+    {
+      "key": "cityadvisor.action.openTool",
+      "text": "Editar faixas"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v230.guide.title",
+      "text": "Passos de ônibus claros"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v230.guide.body",
+      "text": "Os passos e as faixas exatas continuam visíveis no editor."
     }
   ]
 }

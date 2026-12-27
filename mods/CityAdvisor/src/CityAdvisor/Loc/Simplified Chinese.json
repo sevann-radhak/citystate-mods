@@ -1390,15 +1390,15 @@
     },
     {
       "key": "cityadvisor.busadvice.missedLane.fixExit",
-      "text": "1. 打开“{3}”，点击标记的路口。\n2. 点击公交车道，再点击橙色街道的一条车道。\n3. 轻轻拖动线路{0}的一个站点。游戏会免费重新规划路线。"
+      "text": "1. 打开“{5}”，再打开“{3}”。点击标记的路口。\n2. 点击车道 1（公交车道），再点击车道 2。游戏会把它们连接起来。\n3. 打开“{6}”。 在线路{0}上点击移动站点的按钮，轻轻拖动任意一个站点。游戏会免费重新规划路线。"
     },
     {
       "key": "cityadvisor.busadvice.missedLane.fixEntry",
-      "text": "1. 打开“{3}”，点击标记的路口。\n2. 点击公交车到达的车道，再点击公交车道。\n3. 轻轻拖动线路{0}的一个站点。游戏会免费重新规划路线。"
+      "text": "1. 打开“{5}”，再打开“{3}”。点击标记的路口。\n2. 点击车道 1（公交车到达的车道），再点击车道 2（公交车道）。\n3. 打开“{6}”。 在线路{0}上点击移动站点的按钮，轻轻拖动任意一个站点。游戏会免费重新规划路线。"
     },
     {
       "key": "cityadvisor.busadvice.missedLane.fixOldRoute",
-      "text": "轻轻拖动线路{0}的一个站点。游戏会免费重新规划路线。"
+      "text": "打开“{5}”，再打开“{6}”。 在线路{0}上点击移动站点的按钮，轻轻拖动任意一个站点。游戏会免费重新规划路线。"
     },
     {
       "key": "cityadvisor.busadvice.missedLane.note",
@@ -1454,7 +1454,7 @@
     },
     {
       "key": "cityadvisor.busadvice.detour.fix",
-      "text": "在绿色道路上增设站点，或将本线路的一个站点移到那里（显示绕行）。几天后请重新检查该线路。"
+      "text": "1. 打开“{6}”，再打开“{7}”。在线路{0}上点击移动站点的按钮。\n2. 点击线路的红色部分，添加一个站点。\n3. 把新站点拖到绿色街道。几天后请重新检查该线路。"
     },
     {
       "key": "cityadvisor.busadvice.coverage.title",
@@ -5823,6 +5823,46 @@
     {
       "key": "cityadvisor.contract.story",
       "text": "住户故事"
+    },
+    {
+      "key": "cityadvisor.busadvice.missedLane.fixLocked",
+      "text": "游戏不允许编辑这个路口的车道。把线路{0}的一个站点拖到另一条街道，让线路避开这个路口，或者改造这个路口。"
+    },
+    {
+      "key": "cityadvisor.busadvice.detour.titleNoStops",
+      "text": "线路{0}：更快的路"
+    },
+    {
+      "key": "cityadvisor.busadvice.stopHint",
+      "text": "游戏只能在线路经过的街道上添加站点。先在那里添加，再把它拖到目标位置。"
+    },
+    {
+      "key": "cityadvisor.guide.lanes",
+      "text": "1. 点击标记的路口。\n2. 点击车道 1，再点击车道 2。"
+    },
+    {
+      "key": "cityadvisor.guide.toStop",
+      "text": "车道已连接。现在打开“{1}”，移动线路{0}的一个站点。"
+    },
+    {
+      "key": "cityadvisor.guide.drag",
+      "text": "在线路{0}上点击移动站点的按钮，然后轻轻拖动任意一个站点。"
+    },
+    {
+      "key": "cityadvisor.guide.done",
+      "text": "完成。关闭此工具后，顾问会重新读取该线路。"
+    },
+    {
+      "key": "cityadvisor.action.openTool",
+      "text": "编辑车道"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v230.guide.title",
+      "text": "清楚的公交步骤"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v230.guide.body",
+      "text": "步骤和准确的车道在车道编辑器中保持可见。"
     }
   ]
 }

@@ -392,6 +392,13 @@ namespace CityAdvisor.ContractTests
             WithGame(_ => NeedAll(GameMembers.MapInput));
         }
 
+        /// <summary>2.3.0: what the bus guide reads (lane editor, lane links, stop order). Optional in the mod, checked here.</summary>
+        [Fact]
+        public void BusGuideMembersExistInTheGame()
+        {
+            WithGame(_ => NeedAll(GameMembers.BusGuide));
+        }
+
         /// <summary>Design 4.9 (P3): the numbers of the build rules that the list takes as they are.</summary>
         [Fact]
         public void TheNumbersOfTheBuildRulesAreTheOnesOfTheList()

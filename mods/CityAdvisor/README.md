@@ -2,15 +2,30 @@
 
 A read-only advisor for Citystate Metropolis. It shows public services, explains problems, and proposes where to build next. It never changes the city.
 
-**Version:** 2.2.1 · **Languages:** 14 · **Tests:** 2355 (+34 local contract tests) · **License:** MIT
+**Version:** 2.3.0 · **Languages:** 14 · **Tests:** 2394 (+35 local contract tests) · **License:** MIT
+
+## Changes in 2.3.0
+
+- **A guide that stays on the map.** Choose a bus lane or detour card, then open the game's tool. The steps, the line and its number stay in view. The guide moves to the next step when the lanes are connected and when the stop is moved.
+- **The exact lanes.** Pins 1 and 2 mark the two lanes to connect. They never take a click.
+- **Open the lane editor.** A button on the card presses the game's own button. The mod still changes nothing in the city.
+- **No impossible steps.** The mod uses the same rules as the game's lane editor. At a roundabout, a highway junction or a joint without its own surface, the card gives another way.
+- **Bus lanes in one direction.** The mod looks only at the bus lane that goes the way of the line.
+- **Detours.** The stops have the numbers of their order on the line. The game adds a stop only on the streets of the line, so the steps say: add it there, then drag it.
+- **Chosen line.** The line of a card is drawn also when the lines layer is off.
+- **Tested with (all optional):** Fire Department 1.6.0 and City Challenges 1.2.0.
+- **Tutorials.** What's new: one 2.3.0 card. A player from 2.2.0 also sees the 2.2.1 card. It takes at most 15 s from any older version. The welcome tour does not change.
 
 ## Changes in 2.2.1
 
-- **Service areas follow the ground.** The 400 m areas take the height of the terrain, so a slope no longer cuts them or makes them blink as the camera moves. The heights are read once and kept. They are read again in a new city and each time a game tool or menu closes, because a tool can move earth.
+Published on Steam together with 2.3.0.
+
+- **Service areas follow the ground.** The 400 m areas take the height of the terrain, so a slope no longer cuts them or makes them blink, with the camera moving or still. The heights are read once and kept. They are read again in a new city and each time a game tool or menu closes, because a tool can move earth.
 - **Preview area of a plan.** The area of a planned building stays on the map when the camera moves. It used to disappear when the rings were off.
 - **The wheel zooms over the map icons.** The icon keeps the click, so the building behind it is not selected; the zoom is the game's own, with its speed and limits.
 - **A right click closes the window.** Each right click clears one thing: the plan, the vehicle card, the selection, and then the City Advisor window. A right click on a card, on the game's interface or on another mod's window does nothing. Dragging the camera closes nothing.
-- **Tutorials.** What's new: one 2.2.1 card, shown after the 2.2.0 story to players from 2.1.0 or 2.2.0. The news still takes at most 15 s from any older version.
+- **No false update notice.** The notice "City Advisor needs an update for this game version" could appear with the game paused or slow after a load, and it switched off some advice. The game writes its numbers once per pass, so the checks now count each pass once. A real change in the game still shows the notice.
+- **Tutorials.** What's new: one small 2.2.1 card about the mouse, for players from 2.2.0.
 
 ## Changes in 2.2.0
 
@@ -30,8 +45,8 @@ A read-only advisor for Citystate Metropolis. It shows public services, explains
 
 ## Coming next
 
-- **Bus advice that is easier to follow.** The steps, the line number and the exact lanes stay on the map while you use the game's lane editor.
 - **A yearly report of your city.** Its achievements, its problems and what changed in the year, told like a newspaper.
+- **Where to zone, and a score for your parks.** The best places to zone, with the reason.
 
 Plans can change. Tell me in the Steam comments what you want to see next!
 
@@ -232,7 +247,7 @@ From a full playtest of a new city up to star 2 (11,000 residents).
 | Why it does not grow | Click an empty lot, a home, a shop, an office or an industry: a card lists what is ready, what is missing and what to do. With a fire mod, it also says if the lot burns, is damaged or is empty after a fire. For a business it also shows the productivity and its main brake |
 | The story of a household | Click a home and open "Story": where the household works, its trip and the minutes in traffic, the schools of its building, what holds it back and what it does now. Arrows go to the other households; two buttons take the camera to the workplace and to the school |
 | Bus line money | Each bus line shows its tickets, its cost and its balance. A free line shows its cost and what its riders of now would pay with tickets |
-| Bus lane advice | Says where a bus lane helps and why a line cannot use it. Before you widen a street, it marks the public services and the homes or businesses in the way |
+| Bus lane advice | Says where a bus lane helps and why a line cannot use it. Before you widen a street, it marks the public services and the homes or businesses in the way. The steps and the exact lanes stay on the map while you use the lane editor |
 | Did it work? | After you follow advice on a bus line, a tax or a service, or make a bus line free, a card shows the number before and after |
 | Goal plans | Click a goal that is not met: a short plan with the numbers of your city now (taxes, income classes, schools, debt, pulse). The first goal not met starts open |
 | Staff first | A building with few workers is a staff problem: the card says to fill the jobs first and never offers EXPAND while it would end up as wasted money |
