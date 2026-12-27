@@ -2,7 +2,7 @@
 
 Set goals for your city and win medals. Bronze, silver and gold medals for goals such as population, jobs, health and education, in six chapters with 24 challenges.
 
-**Version:** 1.2.0 · Made for game build 27639566 (Update 2.0)
+**Version:** 1.3.0 · Made for game build 27639566 (Update 2.0)
 
 ## What it does
 
@@ -20,7 +20,11 @@ Set goals for your city and win medals. Bronze, silver and gold medals for goals
 - The medal button in the mods bar opens the window. Its "Paths" button opens the path window.
 - There is no default key. You can set one for the window in the key settings of the game.
 - The welcome guide opens once, a few seconds after a city is on screen. You can open it again from the options.
-- Players who come from 1.0 or 1.1 see one "What's new" card instead.
+- Players who come from an older version see one "What's new" card instead.
+
+## Monuments
+
+The Monuments are objects of the city: the Egyptian Obelisk and Stonehenge, and at mayor level 4 the Lighthouse of Alexandria. You place them with the Monuments window: a card that is ready shows "Choose a place". A monument can be shown or moved later. Without this mod the city still opens, and the game says that a mod is missing.
 
 ## Promise
 
@@ -31,6 +35,36 @@ City Challenges reads your city and gives medals and a mayor level. It does not 
 - It does not change your buildings or roads.
 - The money it adds is the path benefit and the interest return, when you choose a path, and the cash prize, when it is on. The festival adds residential demand, not money. All money benefits of one month together are at most 3 % of your tax income.
 - It does not change the rules of the game.
+
+## For mod authors
+
+Facts for City Challenges 1.3.0. Questions are welcome on the Steam Workshop page.
+
+### Monuments
+
+- Each monument is a placed object of the game. Its content ID starts with the mod ID: `6ba638cea7dc4cdfa67d78b2cd7eabe2/obelisk`, `/stonehenge` and `/lighthouse`. The save keeps only this object, so a city opens without the mod.
+- The objects are registered with `SGModManager.AddProp` at each scene: `propSize` 6, `ParkKind.Monument`. The Lighthouse has 12 seats, the others none.
+- The object itself is an invisible flat slab. The mod draws the model, the stone foot and the flames on it. The stages of the Lighthouse change only the model, not the object.
+- The mod adds no land value of its own.
+- The mod uses the first object of each ID in the city. If your mod removes it, the monument is gone and the player can build it again at the full price.
+- When the player builds or moves a monument, the mod removes the trees on its ground with `FloraMatrix`.
+
+### City data
+
+- Two files in the mod's own folder of the save: `city-challenges.json` (medals) and `city-rewards.json` (paths and monuments).
+- The mod changes only these values of the city: cash (price of a monument, path benefit, interest return, cash prize) and residential demand (yearly festival).
+- It shares no data with other mods and reads none from them.
+
+### Patches and keys
+
+- No Harmony patches.
+- One key for the window, not set by default.
+- Escape closes an open window of the mod first (`SGModAPI.EscapeHandlers`).
+
+### Tests with other mods
+
+- City Advisor 2.2.0 and Fire Department 1.7.0, together with City Challenges 1.3.0, in the game on 27 December 2026: the windows of the three mods open and close, and the log has no exceptions.
+- Not tested with other mods.
 
 ## Build and test
 

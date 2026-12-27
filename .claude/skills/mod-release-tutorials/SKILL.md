@@ -46,7 +46,7 @@ Short, in this order. A part with no content is left out.
 2. NEW.
 3. CHANGED AND FIXED.
 4. Thanks to players, by name, only with a source.
-5. TESTED WITH (all optional), in the title only, not on each mod: the versions of this release, then older tests with mods of other authors, with name, version and date. Only tests with a record; if a version is not recorded, say so, do not guess.
+5. TESTED WITH (all optional), in the title only, not on each mod: my own mods with the versions that this release was tested with, then mods of other authors with name, version and date. Name a mod of another author only if it was tested, or tested again, for this release: never repeat a test that an earlier change note already published. Only tests with a record; if a version is not recorded, say so, do not guess.
 6. FOR MOD AUTHORS: a few lines in a kind tone, complete in themselves: no pointer to GitHub or to more details. The details (shared data, patches, saves, what happens without the mod, tests) stay in the "For mod authors" section of the README. Check each fact in the code. No decompiled game code.
 7. Closing line, for example: "Do you make mods and need something from mine? Tell me in the comments. Thanks for playing!"
 

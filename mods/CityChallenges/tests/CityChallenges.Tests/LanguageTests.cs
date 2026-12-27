@@ -107,7 +107,8 @@ namespace CityChallenges.Tests
         {
             TextTable english = Load("en");
 
-            foreach (string lang in Languages.Where(l => l != "en"))
+            // Spanish is an original text too, so it is not in the list.
+            foreach (string lang in Languages.Where(l => l != "en" && l != "es"))
             {
                 TextTable other = Load(lang);
                 foreach (string key in AwaitingTranslation)

@@ -39,6 +39,9 @@ namespace CityChallenges.Game
         private readonly NoticeQueue notices = new NoticeQueue();
         private SGModKey windowKey;
 
+        /// <summary>The fireworks stars of the month so far. One show is launched at the end of the month, with the largest number.</summary>
+        private int fireworksStars;
+
         /// <summary>The rules of the current city. Null when there is no city that counts medals.</summary>
         internal CityRun Run
         {
@@ -96,6 +99,7 @@ namespace CityChallenges.Game
             WelcomeGuide.Forget();
             WhatsNew.Forget();
             PathWindow.Forget();
+            WonderWindow.Forget();
             if (Current != null) Current.Unload();
             Current = null;
         }
@@ -178,8 +182,48 @@ namespace CityChallenges.Game
         internal void MonthStarted()
         {
             displayRead = null;
-            CountMedals();
+            fireworksStars = 0;
+            ModLog.Try("Medals month", CountMedals);
             ModLog.Try("Paths month", PayPaths);
+            ModLog.Try("Wonder month", WonderMonthStep);
+            if (fireworksStars > 0) ModLog.Try("Fireworks", () => Rewards.Fireworks(fireworksStars));
+            fireworksStars = 0;
+        }
+
+        /// <summary>
+        /// The wonder step of one month: the records, the notices and the log lines. Its fireworks join the month's show.
+        /// Nothing is changed for an unusable state or no catalog.
+        /// </summary>
+        private void WonderMonthStep()
+        {
+            if (rewards == null || !rewards.Usable || CityChallengesMod.Wonders == null) return;
+
+            ModSettings settings = CityChallengesMod.Settings ?? new ModSettings();
+            WonderStep step = WonderMonth.Run(rewards, CityChallengesMod.Wonders, LevelNow(), PathGame.TotalMonths(),
+                WonderGame.Presence, settings.showNotices);
+
+            foreach (Notice notice in step.Notices)
+            {
+                Notice shown = notice;
+                ModLog.Try("Wonder notice", () => notices.Add(NoticeText.Of(shown)));
+            }
+            foreach (string line in step.Log)
+            {
+                string text = line;
+                ModLog.Try("Wonder log", () => ModLog.Info(text));
+            }
+            if (step.FireworksStars > 0) fireworksStars = Math.Max(fireworksStars, step.FireworksStars);
+            // A log line means that a record changed: the wonder line of the medal window is drawn again.
+            if (step.Log.Count > 0) ChallengeWindow.Refresh();
+            ModLog.Try("Wonder models", WonderModel.Refresh);
+            WonderWindow.Refresh();
+        }
+
+        /// <summary>The wonder cards of the current city, for the medal window's line and the wonder window. Empty when there is none.</summary>
+        internal List<WonderCard> WonderCards()
+        {
+            if (rewards == null || CityChallengesMod.Wonders == null) return new List<WonderCard>();
+            return WondersView.Cards(rewards, CityChallengesMod.Wonders, LevelNow(), WonderGame.Facts, ModTexts.Table, WonderMoney.Text);
         }
 
         /// <summary>
@@ -276,6 +320,7 @@ namespace CityChallenges.Game
             }
             ChallengeWindow.Refresh();
             PathWindow.Refresh();
+            WonderWindow.Refresh();
             return true;
         }
 
@@ -474,12 +519,12 @@ namespace CityChallenges.Game
                 ModLog.Try("Notice", () => notices.Add(NoticeText.Of(shown)));
             }
 
-            if (plan.FireworksStars > 0)
-                ModLog.Try("Fireworks", () => Rewards.Fireworks(plan.FireworksStars));
+            // The show is launched once at the end of the month (MonthStarted), with the largest number of stars.
+            if (plan.FireworksStars > 0) fireworksStars = Math.Max(fireworksStars, plan.FireworksStars);
         }
 
         /// <summary>The mayor level of the city now. -1 when there are no levels or it could not be read.</summary>
-        private int LevelNow()
+        internal int LevelNow()
         {
             int level = -1;
             LevelTable table = CityChallengesMod.Levels;

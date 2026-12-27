@@ -66,7 +66,7 @@
     },
     {
       "key": "cc_status.medalYearPassed",
-      "text": "{0}-Medaille. Höhere Medaillen sind nach Jahr nicht mehr erreichbar."
+      "text": "{0}-Medaille. Höhere Medaillen sind nicht mehr rechtzeitig erreichbar."
     },
     {
       "key": "cc_status.needsPopulation",
@@ -402,7 +402,7 @@
     },
     {
       "key": "cc_guide.2",
-      "text": "Medaillen erhöhen deine Bürgermeisterstufe, von 1 bis 8. Auf Stufe 3 wählst du einen Pfad für einen kleinen Vorteil jeden Monat."
+      "text": "Medaillen erhöhen deine Bürgermeisterstufe, von 1 bis 8. Auf Stufe 3 wählst du einen Pfad für einen kleinen Vorteil jeden Monat. Baue Denkmäler und auf Stufe 4 ein Weltwunder."
     },
     {
       "key": "cc_guide.3",
@@ -510,7 +510,7 @@
     },
     {
       "key": "cc_whatsnew.1",
-      "text": "Neu: Stadtpfade. Ab Bürgermeisterstufe 3 wählst du einen für einen kleinen Vorteil jeden Monat. Nichts ändert sich, bis du wählst. Medaillen geben auch Bürgermeisterstufen."
+      "text": "Neu: Baue Denkmäler und dein erstes Weltwunder. Der Obelisk braucht keine Bürgermeisterstufe. Der Leuchtturm von Alexandria braucht Stufe 4 und einen gewählten Pfad."
     },
     {
       "key": "cc_path.locked",
@@ -635,6 +635,114 @@
     {
       "key": "cc_option.benefits",
       "text": "Stadtvorteile (laut deinem Pfad)"
+    },
+    {
+      "key": "cc_wonder.open",
+      "text": "Denkmäler"
+    },
+    {
+      "key": "cc_wonder.lighthouse.name",
+      "text": "Leuchtturm von Alexandria"
+    },
+    {
+      "key": "cc_wonder.locked",
+      "text": "Öffnet sich ab Bürgermeisterstufe {0}."
+    },
+    {
+      "key": "cc_wonder.needsPath",
+      "text": "Wähle zuerst einen Pfad."
+    },
+    {
+      "key": "cc_wonder.ready",
+      "text": "Du kannst es jetzt bauen."
+    },
+    {
+      "key": "cc_wonder.building",
+      "text": "Im Bau: fertig in {0} Monaten"
+    },
+    {
+      "key": "cc_wonder.complete",
+      "text": "Fertig. Das Feuer brennt."
+    },
+    {
+      "key": "cc_wonder.price",
+      "text": "Preis: {0}"
+    },
+    {
+      "key": "cc_wonder.noMoney",
+      "text": "Du brauchst {0} auf deinem Kontostand."
+    },
+    {
+      "key": "cc_wonder.choosePlace",
+      "text": "Ort wählen"
+    },
+    {
+      "key": "cc_wonder.confirm",
+      "text": "Hier bauen für {0}?"
+    },
+    {
+      "key": "cc_wonder.blocked",
+      "text": "Etwas steht im Weg."
+    },
+    {
+      "key": "cc_wonder.show",
+      "text": "Zeigen"
+    },
+    {
+      "key": "cc_wonder.move",
+      "text": "Verschieben"
+    },
+    {
+      "key": "cc_wonder.effect",
+      "text": "In einem Park zählt es als Denkmal."
+    },
+    {
+      "key": "cc_notice.wonderReady",
+      "text": "Bürgermeisterstufe {0}: Du kannst jetzt bauen: {1}"
+    },
+    {
+      "key": "cc_notice.wonderDone",
+      "text": "Deine Stadt hat ein Weltwunder vollendet: {0}"
+    },
+    {
+      "key": "cc_notice.wonderGone",
+      "text": "{0} wurde abgerissen. Du kannst es erneut bauen."
+    },
+    {
+      "key": "cc_wonder.title",
+      "text": "Denkmäler und Weltwunder"
+    },
+    {
+      "key": "cc_wonder.obelisk.name",
+      "text": "Ägyptischer Obelisk"
+    },
+    {
+      "key": "cc_wonder.stonehenge.name",
+      "text": "Stonehenge"
+    },
+    {
+      "key": "cc_monument.kind",
+      "text": "Denkmal"
+    },
+    {
+      "key": "cc_wonder.kind",
+      "text": "Weltwunder"
+    },
+    {
+      "key": "cc_monument.complete",
+      "text": "Es steht in deiner Stadt."
+    },
+    {
+      "key": "cc_monument.effect",
+      "text": "In einem Park zählt es als Denkmal."
+    },
+    {
+      "key": "cc_notice.monumentReady",
+      "text": "Du kannst ein neues Denkmal bauen: {0}"
+    },
+    {
+      "key": "cc_whatsnew.older",
+      "text": "Außerdem neu: Stadtpfade ab Bürgermeisterstufe 3."
     }
   ]
 }

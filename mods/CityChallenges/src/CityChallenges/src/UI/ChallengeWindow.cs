@@ -22,8 +22,9 @@ namespace CityChallenges.UI
         private const float ColumnWidth = 420f;
         private const float ListX = 440f;
         private const float ListWidth = 964f;
-        private const float ListTop = 232f;
+        private const float ListTop = 276f;
         private const float PathTop = 178f;
+        private const float WonderTop = 222f;
         private const float PathWidth = 1100f;
         private const float PathButtonX = 1160f;
         private const float PathButtonWidth = 244f;
@@ -98,6 +99,7 @@ namespace CityChallenges.UI
             root = SGModUIResources._.CreateWindow(ModTexts.Get(TextKeys.ModName), WindowWidth, WindowHeight,
                 out RectTransform content, OnClosed);
             body = SGModUIResources.CreateContainer(content, "Challenges", 0f, 0f, BodyWidth, BodyHeight);
+            WindowFront.Attach(root);
             Rebuild();
         }
 
@@ -137,7 +139,7 @@ namespace CityChallenges.UI
             if (view.Chapters.All(c => c.Id != chosen))
                 chosen = view.Chapters.Count > 0 ? view.Chapters[0].Id : null;
 
-            BuildHeader(view, run.State, runner.PathState, runner.MedalLevel());
+            BuildHeader(view, run.State, runner.PathState, runner.MedalLevel(), runner);
             BuildChapters(view);
             BuildCards(view, run.State, sample != null && sample.WithHelp);
 
@@ -152,7 +154,7 @@ namespace CityChallenges.UI
             MakeLaterChaptersGrey();
         }
 
-        private static void BuildHeader(WindowView view, CityState state, RewardsState rewards, int medalLevel)
+        private static void BuildHeader(WindowView view, CityState state, RewardsState rewards, int medalLevel, ChallengeRunner runner)
         {
             SGModUIResources kit = SGModUIResources._;
             Fit.MainText(kit.CreateLabel(body, view.Header, 0f, 0f, 700f, 56f, 40f));
@@ -183,6 +185,15 @@ namespace CityChallenges.UI
             {
                 Fit.Label(kit.CreateButton(body, ModTexts.Get(TextKeys.PathOpen), PathButtonX, PathTop, PathButtonWidth, 40f,
                     () => ModLog.Try("Paths window", PathWindow.Toggle), 26f));
+            }
+
+            // The wonder line: under the path line, with the "Wonders" button. No line and no button without wonder cards.
+            string wonderLine = WondersView.Line(runner.WonderCards());
+            if (wonderLine != null)
+            {
+                Fit.SmallText(kit.CreateLabel(body, wonderLine, 0f, WonderTop, PathWidth, 40f, 26f));
+                Fit.Label(kit.CreateButton(body, ModTexts.Get(TextKeys.WonderOpen), PathButtonX, WonderTop, PathButtonWidth, 40f,
+                    () => ModLog.Try("Wonders window", WonderWindow.Toggle), 26f));
             }
         }
 

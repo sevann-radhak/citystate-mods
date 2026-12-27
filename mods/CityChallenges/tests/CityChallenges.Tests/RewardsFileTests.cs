@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using CityChallenges.Core;
 using CityChallenges.Logic;
 using Xunit;
@@ -115,7 +116,7 @@ namespace CityChallenges.Tests
         [Fact]
         public void A_newer_version_is_kept_as_it_is_and_gives_no_benefits()
         {
-            string newer = "{\"format\":\"city-rewards\",\"version\":2,\"path\":\"moon\",\"newField\":true}";
+            string newer = "{\"format\":\"city-rewards\",\"version\":3,\"path\":\"moon\",\"newField\":true}";
             RewardsState state;
             string error;
             Assert.False(RewardsSave.TryRead(newer, out state, out error));
@@ -142,6 +143,113 @@ namespace CityChallenges.Tests
             var state = new RewardsState { NotOpened = true, HighestLevel = 4 };
             Assert.False(state.Usable);
             Assert.Null(RewardsSave.Write(state));
+        }
+
+        [Fact]
+        public void A_wonder_round_trips_and_a_city_with_one_is_version_2()
+        {
+            var state = new RewardsState { HighestLevel = 4, Path = PathIds.Industry };
+            state.Wonders.Add(new WonderRecord { Id = "lighthouse", StartMonth = 803 });
+            state.AskedWonders.Add("lighthouse");
+
+            string text = RewardsSave.Write(state);
+            RewardsState back;
+            string error;
+            Assert.True(RewardsSave.TryRead(text, out back, out error));
+            Assert.Null(error);
+            Assert.Contains("\"version\": 2", text);
+            Assert.Contains("\"wonders\": [", text);
+            Assert.Contains("\"startMonth\": 803", text);
+            Assert.Contains("\"askedWonders\": [", text);
+            Assert.Single(back.Wonders);
+            Assert.Equal("lighthouse", back.Wonders[0].Id);
+            Assert.Equal(803, back.Wonders[0].StartMonth);
+            Assert.Equal(new[] { "lighthouse" }, back.AskedWonders.ToArray());
+        }
+
+        [Fact]
+        public void Two_monuments_and_a_wonder_round_trip_in_one_file()
+        {
+            var state = new RewardsState { HighestLevel = 4, Path = PathIds.Industry };
+            state.Wonders.Add(new WonderRecord { Id = "obelisk", StartMonth = 700 });
+            state.Wonders.Add(new WonderRecord { Id = "stonehenge", StartMonth = 710 });
+            state.Wonders.Add(new WonderRecord { Id = "lighthouse", StartMonth = 803 });
+            state.AskedWonders.Add("obelisk");
+            state.AskedWonders.Add("stonehenge");
+
+            string text = RewardsSave.Write(state);
+            RewardsState back;
+            string error;
+            Assert.True(RewardsSave.TryRead(text, out back, out error));
+            Assert.Null(error);
+            Assert.Equal(3, back.Wonders.Count);
+            Assert.Equal("obelisk", back.Wonders[0].Id);
+            Assert.Equal(700, back.Wonders[0].StartMonth);
+            Assert.Equal("stonehenge", back.Wonders[1].Id);
+            Assert.Equal(710, back.Wonders[1].StartMonth);
+            Assert.Equal("lighthouse", back.Wonders[2].Id);
+            Assert.Equal(803, back.Wonders[2].StartMonth);
+            Assert.Equal(new[] { "obelisk", "stonehenge" }, back.AskedWonders.ToArray());
+        }
+
+        [Fact]
+        public void A_city_without_a_wonder_is_written_as_version_1()
+        {
+            string text = RewardsSave.Write(new RewardsState { HighestLevel = 3 });
+            Assert.Contains("\"version\": 1", text);
+            Assert.DoesNotContain("wonders", text);
+            Assert.DoesNotContain("askedWonders", text);
+        }
+
+        [Fact]
+        public void A_version_1_file_with_a_wonder_list_is_read()
+        {
+            RewardsState state = Read("{\"format\":\"city-rewards\",\"version\":1,\"wonders\":[{\"id\":\"lighthouse\",\"startMonth\":-1}],\"askedWonders\":[\"lighthouse\"]}");
+            Assert.True(state.Usable);
+            Assert.Equal(-1, state.Wonders[0].StartMonth);
+            Assert.Single(state.AskedWonders);
+        }
+
+        [Fact]
+        public void An_unknown_wonder_id_is_kept_and_written_back()
+        {
+            string text = "{\"format\":\"city-rewards\",\"version\":2,\"wonders\":[{\"id\":\"moonbase\",\"startMonth\":10}],\"askedWonders\":[\"moonbase\"]}";
+            RewardsState state;
+            string error;
+            Assert.True(RewardsSave.TryRead(text, out state, out error));
+            Assert.Equal("moonbase", state.Wonders[0].Id);
+            Assert.Contains("moonbase", RewardsSave.Write(state));
+        }
+
+        [Theory]
+        [InlineData("\"wonders\":5")]
+        [InlineData("\"wonders\":[5]")]
+        [InlineData("\"wonders\":[{\"startMonth\":3}]")]
+        [InlineData("\"wonders\":[{\"id\":\"\",\"startMonth\":3}]")]
+        [InlineData("\"wonders\":[{\"id\":\"lighthouse\"}]")]
+        [InlineData("\"wonders\":[{\"id\":\"lighthouse\",\"startMonth\":2.5}]")]
+        [InlineData("\"wonders\":[{\"id\":\"lighthouse\",\"startMonth\":-2}]")]
+        [InlineData("\"wonders\":[{\"id\":\"lighthouse\",\"startMonth\":1},{\"id\":\"lighthouse\",\"startMonth\":2}]")]
+        [InlineData("\"askedWonders\":\"lighthouse\"")]
+        [InlineData("\"askedWonders\":[3]")]
+        public void A_wonder_value_that_is_not_right_refuses_the_file(string field)
+        {
+            string text = "{\"format\":\"city-rewards\",\"version\":2," + field + "}";
+            RewardsState state;
+            string error;
+            Assert.False(RewardsSave.TryRead(text, out state, out error));
+            Assert.False(state.Usable);
+            Assert.Equal(text, RewardsSave.Write(state));
+        }
+
+        [Fact]
+        public void A_1_2_file_reads_as_before()
+        {
+            RewardsState state = Read(Sample);
+            Assert.True(state.Usable);
+            Assert.Empty(state.Wonders);
+            Assert.Empty(state.AskedWonders);
+            Assert.Equal(5, state.HighestLevel);
         }
 
         [Fact]

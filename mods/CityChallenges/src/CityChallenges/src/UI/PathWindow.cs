@@ -73,6 +73,7 @@ namespace CityChallenges.UI
             root = SGModUIResources._.CreateWindow(ModTexts.Get(TextKeys.PathTitle), WindowWidth, WindowHeight,
                 out RectTransform content, OnClosed);
             body = SGModUIResources.CreateContainer(content, "Paths", 0f, 0f, BodyWidth, BodyHeight);
+            WindowFront.Attach(root);
             pending = null;
             Rebuild();
         }

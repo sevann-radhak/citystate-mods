@@ -402,7 +402,7 @@
     },
     {
       "key": "cc_guide.2",
-      "text": "勋章会提升你的市长等级，从 1 到 8。到达等级 3 时，选择一条路线，每月获得小额收益。"
+      "text": "勋章会提升你的市长等级，从 1 到 8。到达等级 3 时，选择一条路线，每月获得小额收益。建造纪念碑，到达等级 4 时还可以建造世界奇迹。"
     },
     {
       "key": "cc_guide.3",
@@ -510,7 +510,7 @@
     },
     {
       "key": "cc_whatsnew.1",
-      "text": "新增：城市发展路线。市长等级达到 3 时，选择一条，每月获得小额收益。选择之前不会有任何改变。勋章也会提供市长等级。"
+      "text": "新增：建造纪念碑和你的第一座世界奇迹。方尖碑不需要市长等级。亚历山大灯塔需要等级 4 和一条已选择的路线。"
     },
     {
       "key": "cc_path.locked",
@@ -635,6 +635,114 @@
     {
       "key": "cc_option.benefits",
       "text": "城市收益（取决于路线）"
+    },
+    {
+      "key": "cc_wonder.open",
+      "text": "纪念碑"
+    },
+    {
+      "key": "cc_wonder.lighthouse.name",
+      "text": "亚历山大灯塔"
+    },
+    {
+      "key": "cc_wonder.locked",
+      "text": "市长等级 {0} 时开放。"
+    },
+    {
+      "key": "cc_wonder.needsPath",
+      "text": "请先选择路线。"
+    },
+    {
+      "key": "cc_wonder.ready",
+      "text": "现在可以建造了。"
+    },
+    {
+      "key": "cc_wonder.building",
+      "text": "建造中：还需 {0} 个月完成"
+    },
+    {
+      "key": "cc_wonder.complete",
+      "text": "已完成。火焰已经点燃。"
+    },
+    {
+      "key": "cc_wonder.price",
+      "text": "价格：{0}"
+    },
+    {
+      "key": "cc_wonder.noMoney",
+      "text": "你的余额需要 {0}。"
+    },
+    {
+      "key": "cc_wonder.choosePlace",
+      "text": "选择地点"
+    },
+    {
+      "key": "cc_wonder.confirm",
+      "text": "在此建造，花费 {0}？"
+    },
+    {
+      "key": "cc_wonder.blocked",
+      "text": "有东西挡住了。"
+    },
+    {
+      "key": "cc_wonder.show",
+      "text": "显示"
+    },
+    {
+      "key": "cc_wonder.move",
+      "text": "移动"
+    },
+    {
+      "key": "cc_wonder.effect",
+      "text": "在公园中，它算作一座纪念碑。"
+    },
+    {
+      "key": "cc_notice.wonderReady",
+      "text": "市长等级 {0}：现在可以建造：{1}"
+    },
+    {
+      "key": "cc_notice.wonderDone",
+      "text": "你的城市完成了一项世界奇迹：{0}"
+    },
+    {
+      "key": "cc_notice.wonderGone",
+      "text": "{0} 已被拆除。可以再次建造。"
+    },
+    {
+      "key": "cc_wonder.title",
+      "text": "纪念碑与奇迹"
+    },
+    {
+      "key": "cc_wonder.obelisk.name",
+      "text": "埃及方尖碑"
+    },
+    {
+      "key": "cc_wonder.stonehenge.name",
+      "text": "巨石阵"
+    },
+    {
+      "key": "cc_monument.kind",
+      "text": "纪念碑"
+    },
+    {
+      "key": "cc_wonder.kind",
+      "text": "世界奇迹"
+    },
+    {
+      "key": "cc_monument.complete",
+      "text": "它已在你的城市中。"
+    },
+    {
+      "key": "cc_monument.effect",
+      "text": "在公园中，它算作一座纪念碑。"
+    },
+    {
+      "key": "cc_notice.monumentReady",
+      "text": "你可以建造一座新的纪念碑：{0}"
+    },
+    {
+      "key": "cc_whatsnew.older",
+      "text": "另外新增：市长等级 3 起的城市路线。"
     }
   ]
 }

@@ -402,7 +402,7 @@
     },
     {
       "key": "cc_guide.2",
-      "text": "Medailles verhogen je burgemeesterniveau, van 1 tot 8. Op niveau 3 kies je een pad voor een klein voordeel elke maand."
+      "text": "Medailles verhogen je burgemeesterniveau, van 1 tot 8. Op niveau 3 kies je een pad voor een klein voordeel elke maand. Bouw monumenten en, op niveau 4, een wereldwonder."
     },
     {
       "key": "cc_guide.3",
@@ -510,7 +510,7 @@
     },
     {
       "key": "cc_whatsnew.1",
-      "text": "Nieuw: stadspaden. Op burgemeesterniveau 3 kies je er een voor een klein voordeel elke maand. Er verandert niets tot je kiest. Medailles geven ook burgemeesterniveaus."
+      "text": "Nieuw: bouw monumenten en je eerste wereldwonder. De obelisk vraagt geen burgemeestersniveau. De Vuurtoren van Alexandrië vraagt niveau 4 en een gekozen pad."
     },
     {
       "key": "cc_path.locked",
@@ -635,6 +635,114 @@
     {
       "key": "cc_option.benefits",
       "text": "Stadsvoordelen (volgens je pad)"
+    },
+    {
+      "key": "cc_wonder.open",
+      "text": "Monumenten"
+    },
+    {
+      "key": "cc_wonder.lighthouse.name",
+      "text": "Vuurtoren van Alexandrië"
+    },
+    {
+      "key": "cc_wonder.locked",
+      "text": "Opent op burgemeesterniveau {0}."
+    },
+    {
+      "key": "cc_wonder.needsPath",
+      "text": "Kies eerst een pad."
+    },
+    {
+      "key": "cc_wonder.ready",
+      "text": "Je kunt het nu bouwen."
+    },
+    {
+      "key": "cc_wonder.building",
+      "text": "In aanbouw: klaar over {0} maanden"
+    },
+    {
+      "key": "cc_wonder.complete",
+      "text": "Voltooid. Het vuur brandt."
+    },
+    {
+      "key": "cc_wonder.price",
+      "text": "Prijs: {0}"
+    },
+    {
+      "key": "cc_wonder.noMoney",
+      "text": "Je hebt {0} nodig op je saldo."
+    },
+    {
+      "key": "cc_wonder.choosePlace",
+      "text": "Kies een plek"
+    },
+    {
+      "key": "cc_wonder.confirm",
+      "text": "Hier bouwen voor {0}?"
+    },
+    {
+      "key": "cc_wonder.blocked",
+      "text": "Er staat iets in de weg."
+    },
+    {
+      "key": "cc_wonder.show",
+      "text": "Tonen"
+    },
+    {
+      "key": "cc_wonder.move",
+      "text": "Verplaatsen"
+    },
+    {
+      "key": "cc_wonder.effect",
+      "text": "In een park telt het als monument."
+    },
+    {
+      "key": "cc_notice.wonderReady",
+      "text": "Burgemeesterniveau {0}: je kunt nu bouwen: {1}"
+    },
+    {
+      "key": "cc_notice.wonderDone",
+      "text": "Je stad heeft een wereldwonder voltooid: {0}"
+    },
+    {
+      "key": "cc_notice.wonderGone",
+      "text": "{0} is gesloopt. Je kunt het opnieuw bouwen."
+    },
+    {
+      "key": "cc_wonder.title",
+      "text": "Monumenten en wereldwonderen"
+    },
+    {
+      "key": "cc_wonder.obelisk.name",
+      "text": "Egyptische obelisk"
+    },
+    {
+      "key": "cc_wonder.stonehenge.name",
+      "text": "Stonehenge"
+    },
+    {
+      "key": "cc_monument.kind",
+      "text": "Monument"
+    },
+    {
+      "key": "cc_wonder.kind",
+      "text": "Wereldwonder"
+    },
+    {
+      "key": "cc_monument.complete",
+      "text": "Het staat in je stad."
+    },
+    {
+      "key": "cc_monument.effect",
+      "text": "In een park telt het als monument."
+    },
+    {
+      "key": "cc_notice.monumentReady",
+      "text": "Je kunt een nieuw monument bouwen: {0}"
+    },
+    {
+      "key": "cc_whatsnew.older",
+      "text": "Ook nieuw: stadspaden, vanaf burgemeesterniveau 3."
     }
   ]
 }

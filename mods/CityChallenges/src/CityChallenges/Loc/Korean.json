@@ -402,7 +402,7 @@
     },
     {
       "key": "cc_guide.2",
-      "text": "메달은 시장 레벨을 1부터 8까지 올립니다. 레벨 3에서는 매달 작은 혜택을 주는 진로를 고르세요."
+      "text": "메달은 시장 레벨을 1부터 8까지 올립니다. 레벨 3에서는 매달 작은 혜택을 주는 진로를 고르세요. 기념물을 건설하고, 레벨 4에서는 세계 불가사의를 건설하세요."
     },
     {
       "key": "cc_guide.3",
@@ -510,7 +510,7 @@
     },
     {
       "key": "cc_whatsnew.1",
-      "text": "새 기능: 도시 진로. 시장 레벨 3에서 하나를 고르면 매달 작은 혜택이 있습니다. 고르기 전까지는 아무것도 바뀌지 않습니다. 메달은 시장 레벨도 줍니다."
+      "text": "새 기능: 기념물과 첫 번째 세계 불가사의를 건설하세요. 오벨리스크는 시장 레벨이 필요 없습니다. 알렉산드리아의 등대는 레벨 4와 선택한 진로가 필요합니다."
     },
     {
       "key": "cc_path.locked",
@@ -635,6 +635,114 @@
     {
       "key": "cc_option.benefits",
       "text": "도시 혜택 (진로에 따라)"
+    },
+    {
+      "key": "cc_wonder.open",
+      "text": "기념물"
+    },
+    {
+      "key": "cc_wonder.lighthouse.name",
+      "text": "알렉산드리아의 등대"
+    },
+    {
+      "key": "cc_wonder.locked",
+      "text": "시장 레벨 {0}에서 열립니다."
+    },
+    {
+      "key": "cc_wonder.needsPath",
+      "text": "먼저 진로를 고르세요."
+    },
+    {
+      "key": "cc_wonder.ready",
+      "text": "지금 건설할 수 있습니다."
+    },
+    {
+      "key": "cc_wonder.building",
+      "text": "건설 중: {0}개월 후 완성"
+    },
+    {
+      "key": "cc_wonder.complete",
+      "text": "완성. 불꽃이 타오릅니다."
+    },
+    {
+      "key": "cc_wonder.price",
+      "text": "가격: {0}"
+    },
+    {
+      "key": "cc_wonder.noMoney",
+      "text": "잔액에 {0}이(가) 필요합니다."
+    },
+    {
+      "key": "cc_wonder.choosePlace",
+      "text": "위치 고르기"
+    },
+    {
+      "key": "cc_wonder.confirm",
+      "text": "여기에 {0}에 건설할까요?"
+    },
+    {
+      "key": "cc_wonder.blocked",
+      "text": "방해물이 있습니다."
+    },
+    {
+      "key": "cc_wonder.show",
+      "text": "보기"
+    },
+    {
+      "key": "cc_wonder.move",
+      "text": "옮기기"
+    },
+    {
+      "key": "cc_wonder.effect",
+      "text": "공원에서는 기념물로 계산됩니다."
+    },
+    {
+      "key": "cc_notice.wonderReady",
+      "text": "시장 레벨 {0}: 건설할 수 있습니다: {1}"
+    },
+    {
+      "key": "cc_notice.wonderDone",
+      "text": "도시가 세계 불가사의를 완성했습니다: {0}"
+    },
+    {
+      "key": "cc_notice.wonderGone",
+      "text": "{0}이(가) 철거되었습니다. 다시 건설할 수 있습니다."
+    },
+    {
+      "key": "cc_wonder.title",
+      "text": "기념물과 불가사의"
+    },
+    {
+      "key": "cc_wonder.obelisk.name",
+      "text": "이집트 오벨리스크"
+    },
+    {
+      "key": "cc_wonder.stonehenge.name",
+      "text": "스톤헨지"
+    },
+    {
+      "key": "cc_monument.kind",
+      "text": "기념물"
+    },
+    {
+      "key": "cc_wonder.kind",
+      "text": "세계 불가사의"
+    },
+    {
+      "key": "cc_monument.complete",
+      "text": "도시에 세워졌습니다."
+    },
+    {
+      "key": "cc_monument.effect",
+      "text": "공원에서는 기념물로 계산됩니다."
+    },
+    {
+      "key": "cc_notice.monumentReady",
+      "text": "새 기념물을 건설할 수 있습니다: {0}"
+    },
+    {
+      "key": "cc_whatsnew.older",
+      "text": "또한 새로 추가: 시장 레벨 3부터 도시 진로."
     }
   ]
 }

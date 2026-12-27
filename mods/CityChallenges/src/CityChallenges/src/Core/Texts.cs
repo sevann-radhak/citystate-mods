@@ -10,7 +10,7 @@ namespace CityChallenges.Core
         public const string Name = "City Challenges";
 
         /// <summary>The version of the mod, as in mod.json and the project file (a unit test keeps them equal).</summary>
-        public const string Version = "1.2.0";
+        public const string Version = "1.3.0";
 
         /// <summary>English title of the update tutorial. Always carries the mod name and the version.</summary>
         public static string WhatsNewTitle
@@ -112,6 +112,31 @@ namespace CityChallenges.Core
         public const string NoticeFestival = "notice.festival";
         public const string OptionBenefits = "option.benefits";
 
+        public const string WonderOpen = "wonder.open";
+        public const string WonderLocked = "wonder.locked";
+        public const string WonderNeedsPath = "wonder.needsPath";
+        public const string WonderReady = "wonder.ready";
+        public const string WonderBuilding = "wonder.building";
+        public const string WonderComplete = "wonder.complete";
+        public const string WonderPrice = "wonder.price";
+        public const string WonderNoMoney = "wonder.noMoney";
+        public const string WonderChoosePlace = "wonder.choosePlace";
+        public const string WonderConfirm = "wonder.confirm";
+        public const string WonderBlocked = "wonder.blocked";
+        public const string WonderShow = "wonder.show";
+        public const string WonderMove = "wonder.move";
+        public const string WonderEffect = "wonder.effect";
+        public const string NoticeWonderReady = "notice.wonderReady";
+        public const string NoticeWonderDone = "notice.wonderDone";
+        public const string NoticeWonderGone = "notice.wonderGone";
+        public const string WhatsNewOlder = "whatsnew.older";
+        public const string WonderTitle = "wonder.title";
+        public const string WonderKind = "wonder.kind";
+        public const string MonumentKind = "monument.kind";
+        public const string MonumentComplete = "monument.complete";
+        public const string MonumentEffect = "monument.effect";
+        public const string NoticeMonumentReady = "notice.monumentReady";
+
         /// <summary>Every fixed key. A test checks that the English file has each one.</summary>
         public static readonly string[] Fixed =
         {
@@ -127,7 +152,11 @@ namespace CityChallenges.Core
             OptionYearly, WhatsNewTitle, WhatsNew1,
             PathLocked, PathNone, PathCurrent, PathOpen, PathTitle, PathFits, PathActive, PathChoose, PathConfirm,
             PathInterest, PathFestival, PathChangeRule, PathChangeIn, PathLimit, PathOff, PathUnreadable, PathLastInterest,
-            NoticeChoosePath, NoticePathChosen, NoticeFestival, OptionBenefits
+            NoticeChoosePath, NoticePathChosen, NoticeFestival, OptionBenefits,
+            WonderOpen, WonderLocked, WonderNeedsPath, WonderReady, WonderBuilding, WonderComplete, WonderPrice, WonderNoMoney,
+            WonderChoosePlace, WonderConfirm, WonderBlocked, WonderShow, WonderMove, WonderEffect,
+            NoticeWonderReady, NoticeWonderDone, NoticeWonderGone, WhatsNewOlder,
+            WonderTitle, WonderKind, MonumentKind, MonumentComplete, MonumentEffect, NoticeMonumentReady
         };
 
         public static string ChallengeName(string id) { return "challenge." + id + ".name"; }
@@ -136,6 +165,7 @@ namespace CityChallenges.Core
         public static string LevelTitle(string id) { return "level." + id + ".title"; }
         public static string PathName(string id) { return "path." + id + ".name"; }
         public static string PathEffect(string id) { return "path." + id + ".effect"; }
+        public static string WonderName(string id) { return "wonder." + id + ".name"; }
     }
 
     /// <summary>
