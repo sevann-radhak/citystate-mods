@@ -334,19 +334,19 @@
     },
     {
       "key": "fd_new_170_150",
-      "text": "Novidade: rádio da central, escada que sobe, fumaça e chamas que mudam e um relatório após cada incêndio."
+      "text": "Novidade: rádio da central, escada que sobe, fumaça e chamas que mudam."
     },
     {
       "key": "fd_new_170_140",
-      "text": "Novidade: rádio, escada que sobe, fumaça e chamas que mudam e relatório após cada incêndio. Clique em um prédio no mapa para saber por quê."
+      "text": "Novidade: rádio, escada que sobe, fumaça e chamas que mudam. Clique em um prédio no mapa para saber por quê."
     },
     {
       "key": "fd_new_170_older",
-      "text": "Novidade: rádio, quartel de tijolos com caminhões nas garagens, simulados, escada que sobe, fumaça que muda e relatório após cada incêndio."
+      "text": "Novidade: rádio, quartel de tijolos com caminhões nas garagens, simulados, escada que sobe e fumaça que muda."
     },
     {
       "key": "fd_new_170_first",
-      "text": "Novidade: caminhões do seu quartel de tijolos, escada que sobe, rádio da central, fumaça que muda e relatório após cada incêndio."
+      "text": "Novidade: caminhões do seu quartel de tijolos, escada que sobe, rádio da central e fumaça que muda."
     },
     {
       "key": "fd_guide_2",
@@ -358,7 +358,7 @@
     },
     {
       "key": "fd_guide_4",
-      "text": "A chama no menu de mapas abre o mapa Segurança contra incêndios. Verde: seguro. Amarelo: incerto. Vermelho: em risco. Clique em um edifício para ver o motivo e inicie um exercício ali. Os incêndios podem ser ajustados nas opções."
+      "text": "A chama no menu de mapas abre o mapa Segurança contra incêndios. Verde: seguro. Amarelo: incerto. Vermelho: em risco. Clique em um edifício para ver o motivo e inicie um exercício ali. Os incêndios e os avisos podem ser ajustados nas opções."
     },
     {
       "key": "fd_guide_next",
@@ -488,23 +488,7 @@
       "key": "fd_lost_text",
       "text": "{0} quartéis de bombeiros continuam como delegacias de polícia nesta cidade. O Fire Department não conseguiu restaurar todos os quartéis. Reinicie o jogo. Se acontecer de novo, abra o console (F7), pressione Copy e publique o texto no Steam."
     },
-    {
-      "key": "fd_vote_title",
-      "text": "Sua equipe salvou um edifício!"
-    },
-    {
-      "key": "fd_vote_text",
-      "text": "Se você gosta do Fire Department, uma avaliação na Steam ajuda outros jogadores a encontrá-lo. Esta mensagem aparece só uma vez."
-    },
-    {
-      "key": "fd_vote_open",
-      "text": "Abrir a página na Steam"
-    },
-    {
-      "key": "fd_vote_no",
-      "text": "Não, obrigado"
-    },
-    {
+                    {
       "key": "fd_nocard_empty",
       "text": "Ainda não há nenhum edifício aqui."
     },
@@ -523,6 +507,10 @@
     {
       "key": "fd_nocard_public_off",
       "text": "Os edifícios públicos não podem pegar fogo: a opção está desativada."
+    },
+    {
+      "key": "fd_opt_report",
+      "text": "Cartão de relatório de incêndio"
     },
     {
       "key": "fd_opt_quality",

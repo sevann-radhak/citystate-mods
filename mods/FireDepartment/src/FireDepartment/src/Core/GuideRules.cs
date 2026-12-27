@@ -9,10 +9,11 @@ namespace FireDepartment.Core
     {
         public const double MaxSeconds = 30.0;
         public const double MaxNewsSeconds = 15.0;
-        public const int MostReturns = 2;
+        /// <summary>The guide and "What's new" never come back by themselves: the player closes them for good.</summary>
+        public const int MostReturns = 0;
 
         /// <summary>Version of the mod. Keep in step with the csproj, mod.json and the READMEs.</summary>
-        public const string CurrentVersion = "1.7.0";
+        public const string CurrentVersion = "1.7.1";
 
         /// <summary>The last version with a "What's new" card: players who saw it do not get it again.</summary>
         public const string NewsVersion = "1.7.0";

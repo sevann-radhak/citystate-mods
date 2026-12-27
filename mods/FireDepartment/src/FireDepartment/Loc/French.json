@@ -334,19 +334,19 @@
     },
     {
       "key": "fd_new_170_150",
-      "text": "Nouveau : radio de la centrale, échelle qui se lève, fumée et flammes qui changent, et un rapport après chaque incendie."
+      "text": "Nouveau : radio de la centrale, échelle qui se lève, et fumée et flammes qui changent."
     },
     {
       "key": "fd_new_170_140",
-      "text": "Nouveau : radio, échelle qui se lève, fumée et flammes qui changent, rapport après chaque incendie. Cliquez un bâtiment sur la carte pour savoir pourquoi."
+      "text": "Nouveau : radio, échelle qui se lève, fumée et flammes qui changent. Cliquez un bâtiment sur la carte pour savoir pourquoi."
     },
     {
       "key": "fd_new_170_older",
-      "text": "Nouveau : radio, caserne en brique avec camions au garage, exercices d'incendie, échelle qui se lève, fumée qui change et rapport après chaque feu."
+      "text": "Nouveau : radio, caserne en brique avec camions au garage, exercices d'incendie, échelle qui se lève et fumée qui change."
     },
     {
       "key": "fd_new_170_first",
-      "text": "Nouveau : des camions partent de votre caserne en brique, échelle qui se lève, radio, fumée qui change et rapport après chaque incendie."
+      "text": "Nouveau : des camions partent de votre caserne en brique, échelle qui se lève, radio et fumée qui change."
     },
     {
       "key": "fd_guide_2",
@@ -358,7 +358,7 @@
     },
     {
       "key": "fd_guide_4",
-      "text": "La flamme du menu des cartes ouvre la carte Sécurité incendie. Vert : protégé. Jaune : incertain. Rouge : en danger. Cliquez sur un bâtiment pour voir pourquoi, et lancez-y un exercice. Les incendies se règlent dans les options."
+      "text": "La flamme du menu des cartes ouvre la carte Sécurité incendie. Vert : protégé. Jaune : incertain. Rouge : en danger. Cliquez sur un bâtiment pour voir pourquoi, et lancez-y un exercice. Les incendies et les avis se règlent dans les options."
     },
     {
       "key": "fd_guide_next",
@@ -488,23 +488,7 @@
       "key": "fd_lost_text",
       "text": "{0} casernes de pompiers restent des commissariats de police dans cette ville. Fire Department n'a pas pu rétablir toutes les casernes. Redémarrez le jeu. Si cela se reproduit, ouvrez la console (F7), appuyez sur Copy et publiez le texte sur Steam."
     },
-    {
-      "key": "fd_vote_title",
-      "text": "Vos pompiers ont sauvé un bâtiment !"
-    },
-    {
-      "key": "fd_vote_text",
-      "text": "Si vous aimez Fire Department, un vote sur Steam aide d'autres joueurs à le trouver. Ce message n'apparaît qu'une fois."
-    },
-    {
-      "key": "fd_vote_open",
-      "text": "Ouvrir la page Steam"
-    },
-    {
-      "key": "fd_vote_no",
-      "text": "Non, merci"
-    },
-    {
+                    {
       "key": "fd_nocard_empty",
       "text": "Il n'y a pas encore de bâtiment ici."
     },
@@ -523,6 +507,10 @@
     {
       "key": "fd_nocard_public_off",
       "text": "Les bâtiments publics ne peuvent pas brûler : l'option est désactivée."
+    },
+    {
+      "key": "fd_opt_report",
+      "text": "Carte de rapport d'incendie"
     },
     {
       "key": "fd_opt_quality",

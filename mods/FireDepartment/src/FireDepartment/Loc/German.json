@@ -334,19 +334,19 @@
     },
     {
       "key": "fd_new_170_150",
-      "text": "Neu: Leitstellenfunk, ausfahrende Drehleiter, wechselnder Rauch und Flammen und ein Bericht nach jedem Brand."
+      "text": "Neu: Leitstellenfunk, ausfahrende Drehleiter, wechselnder Rauch und Flammen."
     },
     {
       "key": "fd_new_170_140",
-      "text": "Neu: Leitstellenfunk, Drehleiter, wechselnder Rauch und Flammen, Bericht nach jedem Brand. Klicke ein Gebäude auf der Karte an, um den Grund zu sehen."
+      "text": "Neu: Leitstellenfunk, Drehleiter, wechselnder Rauch und Flammen. Klicke ein Gebäude auf der Karte an, um den Grund zu sehen."
     },
     {
       "key": "fd_new_170_older",
-      "text": "Neu: Leitstellenfunk, Backsteinwache mit Fahrzeugen in den Garagen, Brandübungen, Drehleiter, wechselnder Rauch und ein Bericht nach jedem Brand."
+      "text": "Neu: Leitstellenfunk, Backsteinwache mit Fahrzeugen in den Garagen, Brandübungen, Drehleiter und wechselnder Rauch."
     },
     {
       "key": "fd_new_170_first",
-      "text": "Neu: Löschfahrzeuge aus deiner eigenen Backsteinwache, Drehleiter, Leitstellenfunk, wechselnder Rauch und ein Bericht nach jedem Brand."
+      "text": "Neu: Löschfahrzeuge aus deiner eigenen Backsteinwache, Drehleiter, Leitstellenfunk und wechselnder Rauch."
     },
     {
       "key": "fd_guide_2",
@@ -358,7 +358,7 @@
     },
     {
       "key": "fd_guide_4",
-      "text": "Die Flamme im Kartenmenü öffnet die Brandschutzkarte. Grün: sicher. Gelb: unsicher. Rot: gefährdet. Klicke auf ein Gebäude, um zu sehen warum, und übe dort. Brände kannst du in den Optionen ändern."
+      "text": "Die Flamme im Kartenmenü öffnet die Brandschutzkarte. Grün: sicher. Gelb: unsicher. Rot: gefährdet. Klicke auf ein Gebäude, um zu sehen warum, und übe dort. Brände und Meldungen kannst du in den Optionen ändern."
     },
     {
       "key": "fd_guide_next",
@@ -488,23 +488,7 @@
       "key": "fd_lost_text",
       "text": "{0} Feuerwachen bleiben in dieser Stadt Polizeiwachen. Fire Department konnte nicht alle Feuerwachen wiederherstellen. Starte das Spiel neu. Passiert es wieder, öffne die Konsole (F7), drücke Copy und poste den Text auf Steam."
     },
-    {
-      "key": "fd_vote_title",
-      "text": "Deine Feuerwehr hat ein Gebäude gerettet!"
-    },
-    {
-      "key": "fd_vote_text",
-      "text": "Wenn dir Fire Department gefällt, hilft eine Bewertung auf Steam anderen Spielern, es zu finden. Diese Meldung kommt nur einmal."
-    },
-    {
-      "key": "fd_vote_open",
-      "text": "Steam-Seite öffnen"
-    },
-    {
-      "key": "fd_vote_no",
-      "text": "Nein, danke"
-    },
-    {
+                    {
       "key": "fd_nocard_empty",
       "text": "Hier steht noch kein Gebäude."
     },
@@ -523,6 +507,10 @@
     {
       "key": "fd_nocard_public_off",
       "text": "Öffentliche Gebäude können nicht brennen: Die Option ist aus."
+    },
+    {
+      "key": "fd_opt_report",
+      "text": "Brandbericht-Karte"
     },
     {
       "key": "fd_opt_quality",

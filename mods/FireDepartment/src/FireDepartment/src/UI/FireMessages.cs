@@ -16,18 +16,19 @@ namespace FireDepartment.UI
     {
         // Sizes are canvas units of the game (reference 3840 x 2160).
         internal const float TopBarHeight = 200f;
-        internal const float LineHeight = 84f;
+        internal const float LineHeight = 64f;
         internal const float LineGap = 12f;
-        private const float IconSize = 56f;
-        private const float TextSize = 38f;
-        private const float TextStart = 100f;
-        private const float TextEnd = 44f;
+        private const float IconSize = 44f;
+        private const float TextSize = 30f;
+        private const float TextStart = 76f;
+        private const float TextEnd = 32f;
         private const float LongestText = 1800f;
-        private const float StripeWidth = 12f;
+        private const float StripeWidth = 10f;
+        private const float LongestFrame = 0.1f; // a long frame (a load, a pause) does not count as time
 
-        // A new line flashes two pulses within its first seconds, then stays still.
-        private const float FlashSeconds = 3f;
-        private const float PulsesPerFlash = 2f;
+        // A new line flashes once, then stays still.
+        private const float FlashSeconds = 1.5f;
+        private const float PulsesPerFlash = 1f;
 
         private static readonly Color BackColor = new Color(0.08f, 0.09f, 0.11f, 0.92f);
         private static readonly Color FlashBackColor = new Color(0.22f, 0.24f, 0.28f, 0.92f);
@@ -42,6 +43,10 @@ namespace FireDepartment.UI
         // its result keeps its entry, so it does not flash again.
         private readonly List<Shown> shown = new List<Shown>(MessageBoard.MaxLines);
 
+        // The clock of the board. It runs only while the city is on screen, so a line waits while a window, menu or tool is open.
+        private double clock;
+        private bool onScreen;
+
         internal FireMessages(OverlayCanvas canvas)
         {
             for (int i = 0; i < lines.Length; i++) lines[i] = NewLine(canvas, i);
@@ -52,7 +57,7 @@ namespace FireDepartment.UI
             if (Settings.Current.messages == MessageMode.None) return;
             if (Settings.Current.messages == MessageMode.LossesOnly && fire.WillBeSaved && !fire.Drill) return;
             if (fire.Level == FireLevel.Small) return;
-            board.Start(fire, StartKey(fire), Time.unscaledTime);
+            board.Start(fire, StartKey(fire), clock);
         }
 
         internal void OnEnded(ActiveFire fire, FireOutcome outcome)
@@ -60,15 +65,19 @@ namespace FireDepartment.UI
             if (Settings.Current.messages == MessageMode.None) return;
             // The player asked for the drill, so its two messages come with "Only losses" too.
             if (Settings.Current.messages == MessageMode.LossesOnly && outcome == FireOutcome.Saved && !fire.Drill) return;
-            board.End(fire, EndKey(fire, outcome), Time.unscaledTime);
+            board.End(fire, EndKey(fire, outcome), clock);
         }
 
         /// <summary>Each frame.</summary>
         internal void Tick(ICollection<ActiveFire> active)
         {
+            // NowWithoutMaps: the lines stay while the safety map or its panel is open, and hide with a window, menu or tool.
+            onScreen = GameScreen.NowWithoutMaps().Equals(GameScreen.City) && MainInterface._.uiCanvas.enabled;
+            if (onScreen) clock += Mathf.Min(Time.unscaledDeltaTime, LongestFrame);
             if (Settings.Current.messages == MessageMode.None) board.Clear();
-            board.Tick(Time.unscaledTime, active);
+            board.Tick(clock, active);
             Bind();
+            ShowOrHide();
             try
             {
                 Animate();
@@ -122,18 +131,23 @@ namespace FireDepartment.UI
 
                 line.Bound = bound;
                 line.Key = key;
-                if (bound == null)
-                {
-                    line.Root.gameObject.SetActive(false);
-                    continue;
-                }
+                if (bound == null) continue;
 
                 // The end of a drill tells the time of the crew: its number comes from the fire, the board keeps only the key.
                 line.Text.text = key == "fd_drill_end" ? Texts.Get(key, Math.Round(bound.Fire.Arrival)) : Texts.Get(key);
                 float width = Mathf.Min(line.Text.GetPreferredValues(line.Text.text).x, LongestText);
                 line.Text.rectTransform.sizeDelta = new Vector2(width, LineHeight);
                 line.Root.sizeDelta = new Vector2(TextStart + width + TextEnd, LineHeight);
-                line.Root.gameObject.SetActive(true);
+            }
+        }
+
+        // A line shows only while the city is on screen and the line has a message.
+        private void ShowOrHide()
+        {
+            foreach (Line line in lines)
+            {
+                bool show = line.Bound != null && onScreen;
+                if (line.Root.gameObject.activeSelf != show) line.Root.gameObject.SetActive(show);
             }
         }
 
@@ -177,7 +191,7 @@ namespace FireDepartment.UI
         // Each frame, after Bind: colour bar and flash of every shown line.
         private void Animate()
         {
-            double now = Time.unscaledTime;
+            double now = clock;
             for (int i = shown.Count - 1; i >= 0; i--)
             {
                 if (!IsVisible(shown[i].Line)) shown.RemoveAt(i);

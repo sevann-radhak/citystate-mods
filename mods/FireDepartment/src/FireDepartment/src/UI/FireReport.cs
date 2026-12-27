@@ -68,8 +68,8 @@ namespace FireDepartment.UI
         /// <summary>A fire ended. Called after it is in the history of the city.</summary>
         internal void OnEnded(FireRunner runner, ActiveFire fire, FireOutcome outcome)
         {
-            // A small fire needs no crew.
-            if (fire.Drill || fire.Level == FireLevel.Small) return;
+            // The card is off unless the player turns it on. A small fire needs no crew.
+            if (!Settings.Current.fireReport || fire.Drill || fire.Level == FireLevel.Small) return;
             MessageMode mode = Settings.Current.messages;
             ReportResult result = ReportCard.Result(outcome, fire.Damage);
             if (!ReportCard.Shows(mode == MessageMode.None, mode == MessageMode.LossesOnly, result)) return;
@@ -101,7 +101,7 @@ namespace FireDepartment.UI
         internal void Tick()
         {
             if (left <= 0f) return;
-            if (Settings.Current.messages == MessageMode.None)
+            if (!Settings.Current.fireReport || Settings.Current.messages == MessageMode.None)
             {
                 Close();
                 return;

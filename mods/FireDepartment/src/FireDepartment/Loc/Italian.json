@@ -334,19 +334,19 @@
     },
     {
       "key": "fd_new_170_150",
-      "text": "Novità: radio della centrale, scala che si alza, fumo e fiamme che cambiano e un rapporto dopo ogni incendio."
+      "text": "Novità: radio della centrale, scala che si alza, fumo e fiamme che cambiano."
     },
     {
       "key": "fd_new_170_140",
-      "text": "Novità: radio, scala che si alza, fumo e fiamme che cambiano e rapporto dopo ogni incendio. Clicca un edificio sulla mappa per sapere perché."
+      "text": "Novità: radio, scala che si alza, fumo e fiamme che cambiano. Clicca un edificio sulla mappa per sapere perché."
     },
     {
       "key": "fd_new_170_older",
-      "text": "Novità: radio, caserma in mattoni con autopompe nei garage, esercitazioni, scala che si alza, fumo che cambia e rapporto dopo ogni incendio."
+      "text": "Novità: radio, caserma in mattoni con autopompe nei garage, esercitazioni, scala che si alza e fumo che cambia."
     },
     {
       "key": "fd_new_170_first",
-      "text": "Novità: autopompe dalla tua caserma in mattoni, scala che si alza, radio della centrale, fumo che cambia e rapporto dopo ogni incendio."
+      "text": "Novità: autopompe dalla tua caserma in mattoni, scala che si alza, radio della centrale e fumo che cambia."
     },
     {
       "key": "fd_guide_2",
@@ -358,7 +358,7 @@
     },
     {
       "key": "fd_guide_4",
-      "text": "La fiamma nel menu delle mappe apre la mappa Sicurezza antincendio. Verde: sicuro. Giallo: incerto. Rosso: a rischio. Clicca su un edificio per capire perché, e avvia lì un'esercitazione. Gli incendi si regolano nelle opzioni."
+      "text": "La fiamma nel menu delle mappe apre la mappa Sicurezza antincendio. Verde: sicuro. Giallo: incerto. Rosso: a rischio. Clicca su un edificio per capire perché, e avvia lì un'esercitazione. Incendi e avvisi si regolano nelle opzioni."
     },
     {
       "key": "fd_guide_next",
@@ -488,23 +488,7 @@
       "key": "fd_lost_text",
       "text": "{0} caserme dei vigili del fuoco restano in questa città stazioni di polizia. Fire Department non è riuscita a ripristinare tutte le caserme. Riavvia il gioco. Se succede di nuovo, apri la console (F7), premi Copy e pubblica il testo su Steam."
     },
-    {
-      "key": "fd_vote_title",
-      "text": "La tua squadra ha salvato un edificio!"
-    },
-    {
-      "key": "fd_vote_text",
-      "text": "Se ti piace Fire Department, un voto su Steam aiuta altri giocatori a trovarlo. Questo messaggio compare una sola volta."
-    },
-    {
-      "key": "fd_vote_open",
-      "text": "Apri la pagina Steam"
-    },
-    {
-      "key": "fd_vote_no",
-      "text": "No, grazie"
-    },
-    {
+                    {
       "key": "fd_nocard_empty",
       "text": "Qui non c'è ancora nessun edificio."
     },
@@ -523,6 +507,10 @@
     {
       "key": "fd_nocard_public_off",
       "text": "Gli edifici pubblici non possono bruciare: l'opzione è disattivata."
+    },
+    {
+      "key": "fd_opt_report",
+      "text": "Scheda rapporto incendio"
     },
     {
       "key": "fd_opt_quality",

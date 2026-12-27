@@ -21,7 +21,6 @@ namespace FireDepartment.UI
 
         private static readonly string[] GuideTexts = { "fd_guide_1", "fd_guide_2", "fd_guide_3", "fd_guide_4" };
         private static readonly string[] GuidePictures = { "guide1.jpg", "guide2.jpg", "guide4.jpg", "guide3.jpg" };
-        private static readonly string[] NewPictures = { "new160.jpg" }; // optional: the window works without it
 
         private const float PictureWidth = 1120f;
         private const float PictureHeight = 630f;
@@ -54,10 +53,13 @@ namespace FireDepartment.UI
             this.kind = kind;
             // The "What's new" text depends on the seen version, which is saved only when the card is read.
             texts = kind == Kind.Guide ? GuideTexts : new[] { GuideRules.NewsText(Settings.Current.seenVersion) };
-            string[] files = kind == Kind.Guide ? GuidePictures : NewPictures;
             card = FirstCard[(int)kind];
             pictures = new Sprite[texts.Length];
-            for (int i = 0; i < texts.Length; i++) pictures[i] = SGModAPI.LoadSprite(Path.Combine(mod.Folder, "Images", files[i]));
+            // "What's new" has no picture: its cards keep a null sprite, and the text starts at the top.
+            for (int i = 0; kind == Kind.Guide && i < texts.Length; i++)
+            {
+                pictures[i] = SGModAPI.LoadSprite(Path.Combine(mod.Folder, "Images", GuidePictures[i]));
+            }
 
             // Without a picture, the text starts at the top of the window.
             float pictureHeight = pictures[0] != null ? PictureHeight : 0f;
@@ -65,7 +67,7 @@ namespace FireDepartment.UI
             float buttonTop = textTop + TextHeight + ButtonGap;
 
             SGModUIResources kit = SGModUIResources._;
-            string title = kind == Kind.Guide ? mod.Name : Texts.Get("fd_new_title", GuideRules.CurrentVersion);
+            string title = kind == Kind.Guide ? mod.Name : Texts.Get("fd_new_title", GuideRules.NewsVersion);
             window = kit.CreateWindow(title, PictureWidth + FrameWidth, buttonTop + ButtonHeight + FrameHeight, out RectTransform content,
                 () => ModLog.Try("Guide", OnClosed));
             Texts.FitTitle(window);

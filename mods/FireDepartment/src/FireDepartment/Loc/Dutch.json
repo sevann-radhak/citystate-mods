@@ -334,19 +334,19 @@
     },
     {
       "key": "fd_new_170_150",
-      "text": "Nieuw: meldkamerradio, een ladder die omhoog gaat, veranderende rook en vlammen, en een rapport na elke brand."
+      "text": "Nieuw: meldkamerradio, een ladder die omhoog gaat, en veranderende rook en vlammen."
     },
     {
       "key": "fd_new_170_140",
-      "text": "Nieuw: meldkamerradio, een ladder die omhoog gaat, veranderende rook en vlammen en een rapport na elke brand. Klik op een gebouw op de kaart om te zien waarom."
+      "text": "Nieuw: meldkamerradio, een ladder die omhoog gaat en veranderende rook en vlammen. Klik op een gebouw op de kaart om te zien waarom."
     },
     {
       "key": "fd_new_170_older",
-      "text": "Nieuw: meldkamerradio, een bakstenen kazerne met wagens in de garages, brandoefeningen, een ladder, veranderende rook en een rapport na elke brand."
+      "text": "Nieuw: meldkamerradio, een bakstenen kazerne met wagens in de garages, brandoefeningen, een ladder en veranderende rook."
     },
     {
       "key": "fd_new_170_first",
-      "text": "Nieuw: wagens uit je eigen bakstenen kazerne, een ladder die omhoog gaat, meldkamerradio, veranderende rook en een rapport na elke brand."
+      "text": "Nieuw: wagens uit je eigen bakstenen kazerne, een ladder die omhoog gaat, meldkamerradio en veranderende rook."
     },
     {
       "key": "fd_guide_2",
@@ -358,7 +358,7 @@
     },
     {
       "key": "fd_guide_4",
-      "text": "De vlam in het kaartenmenu opent de Brandveiligheidskaart. Groen: veilig. Geel: onzeker. Rood: gevaar. Klik op een gebouw om te zien waarom, en start er een oefening. Branden pas je aan in de opties."
+      "text": "De vlam in het kaartenmenu opent de Brandveiligheidskaart. Groen: veilig. Geel: onzeker. Rood: gevaar. Klik op een gebouw om te zien waarom, en start er een oefening. Branden en meldingen pas je aan in de opties."
     },
     {
       "key": "fd_guide_next",
@@ -488,23 +488,7 @@
       "key": "fd_lost_text",
       "text": "{0} brandweerkazernes blijven in deze stad politiebureaus. Fire Department kon niet alle brandweerkazernes herstellen. Start het spel opnieuw. Gebeurt het weer, open dan de console (F7), druk op Copy en plaats de tekst op Steam."
     },
-    {
-      "key": "fd_vote_title",
-      "text": "Je brandweer heeft een gebouw gered!"
-    },
-    {
-      "key": "fd_vote_text",
-      "text": "Als je Fire Department leuk vindt, helpt een stem op Steam andere spelers het te vinden. Dit bericht komt maar één keer."
-    },
-    {
-      "key": "fd_vote_open",
-      "text": "Open de Steam-pagina"
-    },
-    {
-      "key": "fd_vote_no",
-      "text": "Nee, bedankt"
-    },
-    {
+                    {
       "key": "fd_nocard_empty",
       "text": "Hier staat nog geen gebouw."
     },
@@ -523,6 +507,10 @@
     {
       "key": "fd_nocard_public_off",
       "text": "Openbare gebouwen kunnen niet branden: de optie staat uit."
+    },
+    {
+      "key": "fd_opt_report",
+      "text": "Brandrapport-kaart"
     },
     {
       "key": "fd_opt_quality",

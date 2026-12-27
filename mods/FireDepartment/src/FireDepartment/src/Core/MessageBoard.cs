@@ -12,7 +12,7 @@ namespace FireDepartment.Core
             Key = key;
             Started = started;
             Since = now;
-            Until = started ? double.PositiveInfinity : now + MessageBoard.LineSeconds;
+            Until = now + MessageBoard.LineSeconds;
         }
 
         /// <summary>The fire the line is about.</summary>
@@ -24,7 +24,7 @@ namespace FireDepartment.Core
         /// <summary>True for the start message, false for a result.</summary>
         public bool Started { get; internal set; }
 
-        /// <summary>Time when a result line is removed. A start line has no end time.</summary>
+        /// <summary>Time when the line is removed. Every line, start or result, stays for 6 s.</summary>
         public double Until { get; internal set; }
 
         /// <summary>Time when the line was shown, or when it became a result.</summary>
@@ -40,28 +40,27 @@ namespace FireDepartment.Core
     }
 
     /// <summary>
-    /// The lines below the top bar, without Unity. A start line stays while its fire is burning. A result line stays
-    /// for 6 s. A new line waits until 5 s after the last new line. At most 3 lines are shown.
+    /// The line below the top bar, without Unity. Each line stays for 6 s, also a start line while its fire still burns.
+    /// One line at a time. At most 2 messages wait; a third one drops the oldest waiting start message, or else the oldest.
+    /// Results go before the waiting start messages, and a waiting start message is dropped when its fire ends.
     /// </summary>
     public sealed class MessageBoard
     {
         public const double LineSeconds = 6.0;
-        public const double NewLineSeconds = 5.0;
-        public const int MaxLines = 3;
+        public const int MaxLines = 1;
+        public const int MaxWaiting = 2;
 
         private readonly List<BoardLine> lines = new List<BoardLine>(); // oldest first
         private readonly List<Message> waiting = new List<Message>(); // results first, then the oldest
-        private double lastNewAt = double.NegativeInfinity;
 
         /// <summary>The shown lines, oldest first.</summary>
         public IReadOnlyList<BoardLine> Lines => lines;
 
-        /// <summary>A fire has started. The start message is shown now, or waits.</summary>
+        /// <summary>A fire has started. The start message is shown now when the board has room, or waits.</summary>
         public void Start(ActiveFire fire, string key, double now)
         {
-            var message = new Message(fire, key, true);
-            if (Ready(now)) Show(message, now);
-            else waiting.Add(message);
+            Enqueue(new Message(fire, key, true));
+            Fill(now);
         }
 
         /// <summary>A fire has ended with a result.</summary>
@@ -76,38 +75,23 @@ namespace FireDepartment.Core
                 return;
             }
 
-            var message = new Message(fire, key, false);
-            if (Ready(now)) Show(message, now);
-            else waiting.Insert(Results(), message);
+            Enqueue(new Message(fire, key, false));
+            Fill(now);
         }
 
-        /// <summary>Each frame. Removes lines that are done and shows a waiting message when it can.</summary>
+        /// <summary>Each frame. Removes lines that are done, drops waiting starts of fires that ended, and shows the next message.</summary>
         public void Tick(double now, ICollection<ActiveFire> active)
         {
             for (int i = lines.Count - 1; i >= 0; i--)
             {
-                BoardLine line = lines[i];
-                bool remove = line.Started
-                    ? !active.Contains(line.Fire) && now - line.Since >= LineSeconds
-                    : line.Until <= now;
-                if (remove) lines.RemoveAt(i);
+                if (lines[i].Until <= now) lines.RemoveAt(i);
             }
 
             for (int i = waiting.Count - 1; i >= 0; i--)
             {
                 if (waiting[i].Started && !active.Contains(waiting[i].Fire)) waiting.RemoveAt(i);
             }
-            if (waiting.Count == 0 || !Ready(now)) return;
-            Message next = waiting[0];
-            waiting.RemoveAt(0);
-            Show(next, now);
-        }
-
-        private int Results()
-        {
-            int count = 0;
-            while (count < waiting.Count && !waiting[count].Started) count++;
-            return count;
+            Fill(now);
         }
 
         /// <summary>The player has clicked the line. Its fire is not affected.</summary>
@@ -121,12 +105,37 @@ namespace FireDepartment.Core
         {
             lines.Clear();
             waiting.Clear();
-            lastNewAt = double.NegativeInfinity;
         }
 
-        private bool Ready(double now) => now - lastNewAt >= NewLineSeconds && HasRoom(now);
+        private void Enqueue(Message message)
+        {
+            if (waiting.Count >= MaxWaiting)
+            {
+                int drop = waiting.FindIndex(m => m.Started);
+                if (drop < 0 && message.Started) return; // only results wait: the new start message is the one dropped
+                waiting.RemoveAt(drop >= 0 ? drop : 0);
+            }
+            if (message.Started) waiting.Add(message);
+            else waiting.Insert(Results(), message);
+        }
 
-        private bool HasRoom(double now) => lines.Count < MaxLines || OldestStartLine(now) != null;
+        // Shows the first waiting message while the board has room.
+        private void Fill(double now)
+        {
+            while (lines.Count < MaxLines && waiting.Count > 0)
+            {
+                Message next = waiting[0];
+                waiting.RemoveAt(0);
+                lines.Add(new BoardLine(next.Fire, next.Key, next.Started, now));
+            }
+        }
+
+        private int Results()
+        {
+            int count = 0;
+            while (count < waiting.Count && !waiting[count].Started) count++;
+            return count;
+        }
 
         private BoardLine LineOf(ActiveFire fire)
         {
@@ -135,23 +144,6 @@ namespace FireDepartment.Core
                 if (line.Fire == fire) return line;
             }
             return null;
-        }
-
-        private BoardLine OldestStartLine(double now)
-        {
-            foreach (BoardLine line in lines)
-            {
-                if (line.Started && now - line.Since >= LineSeconds) return line;
-            }
-            return null;
-        }
-
-        private void Show(Message message, double now)
-        {
-            // A start line of a fire that still burns can make room: that fire keeps its flame icon above the building.
-            if (lines.Count >= MaxLines) lines.Remove(OldestStartLine(now));
-            lines.Add(new BoardLine(message.Fire, message.Key, message.Started, now));
-            lastNewAt = now;
         }
 
         private sealed class Message

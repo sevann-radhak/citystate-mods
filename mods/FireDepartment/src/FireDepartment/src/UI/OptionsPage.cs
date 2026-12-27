@@ -99,6 +99,11 @@ namespace FireDepartment.UI
                     settings.messages = (MessageMode)choice;
                     Settings.Save();
                 });
+            ui.AddToggle(Texts.Get("fd_opt_report"), settings.fireReport, on =>
+            {
+                settings.fireReport = on;
+                Settings.Save();
+            });
             ui.AddDropdown(Texts.Get("fd_opt_quality"),
                 new[] { Texts.Get("fd_opt_quality_low"), Texts.Get("fd_opt_quality_normal"), Texts.Get("fd_opt_quality_high") },
                 (int)settings.effectsQuality,

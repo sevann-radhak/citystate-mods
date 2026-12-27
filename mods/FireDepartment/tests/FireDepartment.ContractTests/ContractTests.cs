@@ -370,15 +370,6 @@ namespace FireDepartment.ContractTests
             });
         }
 
-        [Fact]
-        public void Vote_OpenItemPageOfTheWorkshopExists()
-        {
-            WithGame("Vote request: the Steam page of the mod opens on a click", c =>
-            {
-                c.Method("SGWorkshop", "OpenItemPage", isStatic: true, isPublic: true, returnType: Void, "System.UInt64");
-            });
-        }
-
         // ---------- Smoke: our own buffers for the smoke shader of the game ----------
 
         [Fact]

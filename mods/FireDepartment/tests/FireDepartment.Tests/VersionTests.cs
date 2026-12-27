@@ -78,6 +78,27 @@ namespace FireDepartment.Tests
             Assert.Equal("1.7.0", GuideRules.NewsVersion);
             string window = File.ReadAllText(Path.Combine(FindModFolder(), "src", "UI", "GuideWindow.cs"));
             Assert.Contains("GuideRules.IsOlder(settings.seenVersion, GuideRules.NewsVersion)", window);
+            Assert.Contains("Texts.Get(\"fd_new_title\", GuideRules.NewsVersion)", window);
+        }
+
+        [Fact]
+        public void The_code_is_1_7_1_and_the_news_stays_1_7_0()
+        {
+            Assert.Equal("1.7.1", GuideRules.CurrentVersion);
+            Assert.Equal("1.7.0", GuideRules.NewsVersion);
+        }
+
+        [Fact]
+        public void From_1_7_0_to_1_7_1_no_news_window_opens()
+        {
+            Assert.False(GuideRules.IsOlder("1.7.0", GuideRules.NewsVersion));
+        }
+
+        [Fact]
+        public void Guide_and_news_never_come_back_by_themselves()
+        {
+            Assert.Equal(0, GuideRules.MostReturns);
+            Assert.False(GuideRules.ComesBack(0, 4, GuideRules.MostReturns));
         }
     }
 }

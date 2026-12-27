@@ -65,19 +65,36 @@ namespace FireDepartment.Tests
         }
 
         [Fact]
-        public void The_vote_is_asked_by_the_rules_and_opens_the_workshop_page_of_the_mod()
+        public void There_is_no_request_for_a_vote_on_steam()
         {
-            Assert.Contains("VoteRules.Asks(", Read("UI", "FireUi.cs"));
-            string notice = Read("UI", "NoticeWindow.cs");
-            Assert.Contains("SGWorkshop.OpenItemPage(WorkshopItem)", notice);
-            Assert.Contains("private const ulong WorkshopItem = 3861396708UL;", notice);
+            Assert.DoesNotContain("OpenItemPage", Read("UI", "NoticeWindow.cs"));
+            Assert.DoesNotContain("Vote", Read("UI", "FireUi.cs"));
+            Assert.DoesNotContain("voteAsked", Read("Game", "Settings.cs"));
         }
 
         [Fact]
-        public void The_vote_setting_is_saved_when_the_window_opens()
+        public void The_other_source_note_is_saved_when_the_window_opens()
         {
-            Assert.Contains("public bool voteAsked;", Read("Game", "Settings.cs"));
-            Assert.Contains("Settings.Current.voteAsked = true;", Read("UI", "NoticeWindow.cs"));
+            Assert.Contains("public bool otherSourceSeen;", Read("Game", "Settings.cs"));
+            Assert.Contains("Settings.Current.otherSourceSeen = true;", Read("UI", "NoticeWindow.cs"));
+            Assert.Contains("!Settings.Current.otherSourceSeen", Read("UI", "FireUi.cs"));
+        }
+
+        [Fact]
+        public void New_players_start_with_losses_only_alarm_radio_and_no_report_card()
+        {
+            string settings = Read("Game", "Settings.cs");
+            Assert.Contains("public MessageMode messages = MessageMode.LossesOnly;", settings);
+            Assert.Contains("public RadioCalls radioCalls = RadioCalls.AlarmOnly;", settings);
+            Assert.Contains("public int radioVolume = 1;", settings);
+            Assert.Contains("public bool fireReport;", settings);
+        }
+
+        [Fact]
+        public void The_report_card_is_off_unless_the_player_turns_it_on()
+        {
+            Assert.Contains("!Settings.Current.fireReport", Read("UI", "FireReport.cs"));
+            Assert.Contains("ui.AddToggle(Texts.Get(\"fd_opt_report\")", Read("UI", "OptionsPage.cs"));
         }
 
         [Fact]

@@ -334,19 +334,19 @@
     },
     {
       "key": "fd_new_170_150",
-      "text": "New: a dispatch radio, a rising ladder, changing smoke and flames, and a report after each fire."
+      "text": "New: a dispatch radio, a rising ladder and changing smoke and flames."
     },
     {
       "key": "fd_new_170_140",
-      "text": "New: a dispatch radio, a rising ladder, changing smoke and flames, and a report after each fire. Click a building on the Fire safety map to see why."
+      "text": "New: a dispatch radio, a rising ladder, changing smoke and flames. Click a building on the Fire safety map to see why."
     },
     {
       "key": "fd_new_170_older",
-      "text": "New: a dispatch radio, a brick station with trucks in its garages, fire drills, a rising ladder, changing smoke and a report after each fire."
+      "text": "New: a dispatch radio, a brick station with trucks in its garages, fire drills, a rising ladder and changing smoke."
     },
     {
       "key": "fd_new_170_first",
-      "text": "New: fire trucks from your own brick station, a rising ladder, a dispatch radio, changing smoke and a report after each fire."
+      "text": "New: fire trucks from your own brick station, a rising ladder, a dispatch radio and changing smoke."
     },
     {
       "key": "fd_guide_2",
@@ -358,7 +358,7 @@
     },
     {
       "key": "fd_guide_4",
-      "text": "The flame in the maps menu opens the Fire safety map. Green: safe. Yellow: uncertain. Red: at risk. Click a building to see why, and drill there. Fires can be changed in the options."
+      "text": "The flame in the maps menu opens the Fire safety map. Green: safe. Yellow: uncertain. Red: at risk. Click a building to see why, and drill there. Fires and messages can be changed in the options."
     },
     {
       "key": "fd_guide_next",
@@ -488,23 +488,7 @@
       "key": "fd_lost_text",
       "text": "{0} fire stations still show as police stations in this city. Fire Department could not restore all fire stations. Restart the game. If it happens again, open the console (F7), press Copy and post the text on Steam."
     },
-    {
-      "key": "fd_vote_title",
-      "text": "Your crew saved a building!"
-    },
-    {
-      "key": "fd_vote_text",
-      "text": "If you like Fire Department, a vote on Steam helps other players find it. This message comes only once."
-    },
-    {
-      "key": "fd_vote_open",
-      "text": "Open the Steam page"
-    },
-    {
-      "key": "fd_vote_no",
-      "text": "No, thanks"
-    },
-    {
+                    {
       "key": "fd_nocard_empty",
       "text": "There is no building here yet."
     },
@@ -523,6 +507,10 @@
     {
       "key": "fd_nocard_public_off",
       "text": "Public buildings cannot burn: the option is off."
+    },
+    {
+      "key": "fd_opt_report",
+      "text": "Fire report card"
     },
     {
       "key": "fd_opt_quality",

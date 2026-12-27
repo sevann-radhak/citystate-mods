@@ -12,14 +12,15 @@ namespace FireDepartment.Game
     {
         public FireFrequency fires = FireFrequency.Dynamic; // a player with a settings file keeps the value of the file
         public bool buildingsBurnDown = true;
-        public MessageMode messages = MessageMode.All;
+        public MessageMode messages = MessageMode.LossesOnly; // new players; a settings file keeps its own value
+        public bool fireReport; // the fire report card after a fire: off for new players and for existing ones
         public bool guideSeen;
         public bool trucks = true;
         public bool siren = true;
         public bool fireSounds = true; // pump and water at a fire
         public bool radio = true; // voices of the dispatcher and the crews. Sound only: never times, results or saves
-        public int radioVolume = 2; // 0 to 3: 25, 50, 75, 100 %
-        public RadioCalls radioCalls = RadioCalls.All;
+        public int radioVolume = 1; // 0 to 3: 25, 50, 75, 100 %. New players: 50 %
+        public RadioCalls radioCalls = RadioCalls.AlarmOnly; // new players; a settings file keeps its own value
         public EffectsQuality effectsQuality = EffectsQuality.Normal; // picture only: never times, results or saves
         public bool giveWay = true;
         public bool spread = true;
@@ -32,8 +33,8 @@ namespace FireDepartment.Game
         // The version of the last "What's new" card the player has seen. Empty: the version 1.0.0.
         public string seenVersion = "";
 
-        // The player was asked for a vote on Steam (once, by a click or a close).
-        public bool voteAsked;
+        // The note "Other fire stations" has been shown once. It is not shown again, even in a new game session.
+        public bool otherSourceSeen;
 
         private static SGCodeMod mod;
 

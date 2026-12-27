@@ -334,19 +334,19 @@
     },
     {
       "key": "fd_new_170_150",
-      "text": "Nowość: radio dyspozytora, podnoszona drabina, zmienny dym i płomienie oraz raport po każdym pożarze."
+      "text": "Nowość: radio dyspozytora, podnoszona drabina oraz zmienny dym i płomienie."
     },
     {
       "key": "fd_new_170_140",
-      "text": "Nowość: radio, podnoszona drabina, zmienny dym i płomienie, raport po każdym pożarze. Kliknij budynek na mapie, aby poznać powód."
+      "text": "Nowość: radio, podnoszona drabina, zmienny dym i płomienie. Kliknij budynek na mapie, aby poznać powód."
     },
     {
       "key": "fd_new_170_older",
-      "text": "Nowość: radio, ceglana remiza z wozami w garażach, ćwiczenia, podnoszona drabina, zmienny dym i raport po każdym pożarze."
+      "text": "Nowość: radio, ceglana remiza z wozami w garażach, ćwiczenia, podnoszona drabina i zmienny dym."
     },
     {
       "key": "fd_new_170_first",
-      "text": "Nowość: wozy z twojej ceglanej remizy, podnoszona drabina, radio dyspozytora, zmienny dym i raport po każdym pożarze."
+      "text": "Nowość: wozy z twojej ceglanej remizy, podnoszona drabina, radio dyspozytora i zmienny dym."
     },
     {
       "key": "fd_guide_2",
@@ -358,7 +358,7 @@
     },
     {
       "key": "fd_guide_4",
-      "text": "Płomień w menu map otwiera mapę Bezpieczeństwo pożarowe. Zielony: bezpieczny. Żółty: niepewny. Czerwony: zagrożony. Kliknij budynek, by zobaczyć dlaczego, i uruchom tam ćwiczenie. Pożary zmienisz w opcjach."
+      "text": "Płomień w menu map otwiera mapę Bezpieczeństwo pożarowe. Zielony: bezpieczny. Żółty: niepewny. Czerwony: zagrożony. Kliknij budynek, by zobaczyć dlaczego, i uruchom tam ćwiczenie. Pożary i komunikaty zmienisz w opcjach."
     },
     {
       "key": "fd_guide_next",
@@ -488,23 +488,7 @@
       "key": "fd_lost_text",
       "text": "Liczba remiz strażackich, które w tym mieście pozostają komisariatami policji: {0}. Fire Department nie mógł przywrócić wszystkich remiz. Uruchom grę ponownie. Jeśli to się powtórzy, otwórz konsolę (F7), naciśnij Copy i opublikuj tekst na Steam."
     },
-    {
-      "key": "fd_vote_title",
-      "text": "Twoi strażacy uratowali budynek!"
-    },
-    {
-      "key": "fd_vote_text",
-      "text": "Jeśli podoba ci się Fire Department, głos na Steamie pomaga innym graczom go znaleźć. Ta wiadomość pojawi się tylko raz."
-    },
-    {
-      "key": "fd_vote_open",
-      "text": "Otwórz stronę na Steamie"
-    },
-    {
-      "key": "fd_vote_no",
-      "text": "Nie, dziękuję"
-    },
-    {
+                    {
       "key": "fd_nocard_empty",
       "text": "Nie ma tu jeszcze budynku."
     },
@@ -523,6 +507,10 @@
     {
       "key": "fd_nocard_public_off",
       "text": "Budynki publiczne nie mogą płonąć: opcja jest wyłączona."
+    },
+    {
+      "key": "fd_opt_report",
+      "text": "Karta raportu o pożarze"
     },
     {
       "key": "fd_opt_quality",

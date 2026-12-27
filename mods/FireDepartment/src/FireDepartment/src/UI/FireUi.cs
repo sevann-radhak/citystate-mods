@@ -14,9 +14,9 @@ namespace FireDepartment.UI
         // Seconds. City Advisor opens its start window after 3 s, on top of all other windows. A long frame after the load is no wait.
         private const float GuideDelay = 4f, LongestFrame = 0.1f;
 
-        // A notice of the mod, in the order of the rules: the note on another source of fire stations, then the vote.
-        // The game's own fire stations get the place of the note on another source.
-        private enum Notice { None, LostStations, GameStations, OtherSource, Vote }
+        // A notice of the mod, in the order of the rules: the lost stations, the game's own fire stations, then the note on
+        // another source of fire stations. The game's own fire stations get the place of the note on another source.
+        private enum Notice { None, LostStations, GameStations, OtherSource }
 
         private SGCodeMod mod;
         private FireRunner runner;
@@ -27,7 +27,6 @@ namespace FireDepartment.UI
         private SafetyMap map;
         private float guideWait, noticeWait;
         private bool savedFiresShown;
-        private bool voteDue; // a real fire was saved: the vote is asked when the window can open
 
         /// <summary>The scene is ready. The object belongs to the scene, so the next city makes a new one.</summary>
         internal static void Create(SGCodeMod mod)
@@ -44,12 +43,6 @@ namespace FireDepartment.UI
             ui.runner.Ended += (fire, outcome) => ModLog.Try("Fire report", () => ui.report?.OnEnded(ui.runner, fire, outcome));
             ui.runner.Started += fire => ModLog.Try("Fire messages", () => ui.messages.OnStarted(fire));
             ui.runner.Ended += (fire, outcome) => ModLog.Try("Fire messages", () => ui.messages.OnEnded(fire, outcome));
-            ui.runner.Ended += (fire, outcome) => ModLog.Try("Vote", () =>
-            {
-                Settings settings = Settings.Current;
-                if (VoteRules.Asks(settings.voteAsked, GuideWindow.ShownThisSession, fire.Drill, fire.Level, outcome == FireOutcome.Saved,
-                    settings.messages == MessageMode.All)) ui.voteDue = true;
-            });
             ui.map = SafetyMap.Create(mod);
         }
 
@@ -118,12 +111,11 @@ namespace FireDepartment.UI
             {
                 if (FireGuard.Choice == GuardChoice.NotAsked && !NoticeWindow.GameStationsShown) return Notice.GameStations;
             }
-            else if (StationContent.Official && !NoticeWindow.OtherSourceShown)
+            else if (StationContent.Official && !Settings.Current.otherSourceSeen)
             {
                 return Notice.OtherSource;
             }
-            bool vote = voteDue && !Settings.Current.voteAsked && !GuideWindow.ShownThisSession;
-            return vote ? Notice.Vote : Notice.None;
+            return Notice.None;
         }
 
         private void Open(Notice notice)
@@ -139,13 +131,7 @@ namespace FireDepartment.UI
                 NoticeWindow.OpenGameStations();
                 return;
             }
-            if (notice == Notice.OtherSource)
-            {
-                NoticeWindow.OpenOtherSource();
-                return;
-            }
-            voteDue = false;
-            NoticeWindow.OpenVote();
+            NoticeWindow.OpenOtherSource();
         }
 
         // The city was saved while buildings burned: their messages come back.

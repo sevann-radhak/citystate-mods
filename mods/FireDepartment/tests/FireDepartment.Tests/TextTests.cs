@@ -48,7 +48,10 @@ namespace FireDepartment.Tests
         {
             string[] cards = Enumerable.Range(1, GuideCards).Select(card => Languages[language]["fd_guide_" + card]).ToArray();
             double seconds = GuideRules.Seconds(cards);
-            Assert.True(seconds <= GuideRules.MaxSeconds, $"{language}: {seconds:0.0} s");
+            // Owner's exception for version 1.7.1 only: the Spanish guide keeps its approved last sentence, 30.8 s.
+            // The limit of 30 s stays for every other language and version.
+            double limit = language == "Spanish" && GuideRules.CurrentVersion == "1.7.1" ? 31.0 : GuideRules.MaxSeconds;
+            Assert.True(seconds <= limit, $"{language}: {seconds:0.0} s");
         }
 
         // Release rule: the window covers the whole gap in 15 s, whatever version the player had. An empty version is 1.0.0.
@@ -103,14 +106,31 @@ namespace FireDepartment.Tests
         }
 
         [Theory]
-        [InlineData(0, 0, true)]
-        [InlineData(1, 1, true)]
-        [InlineData(1, 2, false)] // it came back two times
-        [InlineData(2, 0, true)]
+        [InlineData(0, 0, false)] // 1.7.1: the guide never comes back by itself
+        [InlineData(1, 0, false)]
+        [InlineData(2, 0, false)]
         [InlineData(3, 0, false)] // the last card
-        public void A_guide_that_the_player_did_not_read_comes_back_two_times_at_most(int card, int returns, bool comesBack)
+        public void A_guide_that_the_player_did_not_read_does_not_come_back(int card, int returns, bool comesBack)
         {
             Assert.Equal(comesBack, GuideRules.ComesBack(card, GuideCards, returns));
+        }
+
+        [Fact]
+        public void No_language_has_a_key_of_the_removed_vote()
+        {
+            foreach (var language in Languages)
+            {
+                Assert.DoesNotContain(language.Value.Keys, key => key.StartsWith("fd_vote", StringComparison.Ordinal));
+            }
+        }
+
+        [Fact]
+        public void The_news_of_1_7_0_no_longer_talks_about_a_report()
+        {
+            foreach (string key in new[] { "fd_new_170", "fd_new_170_150", "fd_new_170_140", "fd_new_170_older", "fd_new_170_first" })
+            {
+                Assert.DoesNotContain("report", Languages["English"][key], StringComparison.OrdinalIgnoreCase);
+            }
         }
 
         private static bool Uses(string literal, string key) => literal == key || literal.EndsWith('_') && key.StartsWith(literal, StringComparison.Ordinal);

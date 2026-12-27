@@ -334,19 +334,19 @@
     },
     {
       "key": "fd_new_170_150",
-      "text": "Yeni: merkez telsizi, yükselen merdiven, değişen duman ve alevler ve her yangından sonra bir rapor."
+      "text": "Yeni: merkez telsizi, yükselen merdiven, değişen duman ve alevler."
     },
     {
       "key": "fd_new_170_140",
-      "text": "Yeni: merkez telsizi, yükselen merdiven, değişen duman ve alevler, yangın raporu. Nedenini görmek için haritada bir binaya tıkla."
+      "text": "Yeni: merkez telsizi, yükselen merdiven, değişen duman ve alevler. Nedenini görmek için haritada bir binaya tıkla."
     },
     {
       "key": "fd_new_170_older",
-      "text": "Yeni: merkez telsizi, garajlarında araç olan tuğla istasyon, tatbikatlar, yükselen merdiven, değişen duman ve yangın raporu."
+      "text": "Yeni: merkez telsizi, garajlarında araç olan tuğla istasyon, tatbikatlar, yükselen merdiven ve değişen duman."
     },
     {
       "key": "fd_new_170_first",
-      "text": "Yeni: kendi tuğla istasyonundan itfaiye araçları, yükselen merdiven, merkez telsizi, değişen duman ve yangın raporu."
+      "text": "Yeni: kendi tuğla istasyonundan itfaiye araçları, yükselen merdiven, merkez telsizi ve değişen duman."
     },
     {
       "key": "fd_guide_2",
@@ -358,7 +358,7 @@
     },
     {
       "key": "fd_guide_4",
-      "text": "Harita menüsündeki alev yangın güvenliği haritasını açar. Yeşil: güvenli. Sarı: belirsiz. Kırmızı: riskli. Bir binaya tıklayıp nedenine bakın ve orada tatbikat yapın. Yangınları seçeneklerden değiştirebilirsiniz."
+      "text": "Harita menüsündeki alev yangın güvenliği haritasını açar. Yeşil: güvenli. Sarı: belirsiz. Kırmızı: riskli. Bir binaya tıklayıp nedenine bakın ve orada tatbikat yapın. Yangınları ve uyarıları seçeneklerden değiştirebilirsiniz."
     },
     {
       "key": "fd_guide_next",
@@ -488,23 +488,7 @@
       "key": "fd_lost_text",
       "text": "Bu şehirde polis karakolu olarak kalan {0} itfaiye istasyonu var. Fire Department tüm itfaiye istasyonlarını geri getiremedi. Oyunu yeniden başlatın. Tekrar olursa konsolu (F7) açın, Copy düğmesine basın ve metni Steam'de paylaşın."
     },
-    {
-      "key": "fd_vote_title",
-      "text": "Ekibiniz bir binayı kurtardı!"
-    },
-    {
-      "key": "fd_vote_text",
-      "text": "Fire Department'ı beğendiyseniz, Steam'de oy vermek diğer oyuncuların bulmasına yardımcı olur. Bu mesaj yalnızca bir kez çıkar."
-    },
-    {
-      "key": "fd_vote_open",
-      "text": "Steam sayfasını aç"
-    },
-    {
-      "key": "fd_vote_no",
-      "text": "Hayır, teşekkürler"
-    },
-    {
+                    {
       "key": "fd_nocard_empty",
       "text": "Burada henüz bina yok."
     },
@@ -523,6 +507,10 @@
     {
       "key": "fd_nocard_public_off",
       "text": "Kamu binaları yanamaz: seçenek kapalı."
+    },
+    {
+      "key": "fd_opt_report",
+      "text": "Yangın raporu kartı"
     },
     {
       "key": "fd_opt_quality",

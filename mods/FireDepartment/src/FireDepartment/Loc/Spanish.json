@@ -334,19 +334,19 @@
     },
     {
       "key": "fd_new_170_150",
-      "text": "Novedad: radio de la central, escalera que sube, humo y llamas que cambian, y un informe tras cada incendio."
+      "text": "Novedad: radio de la central, escalera que sube y humo y llamas que cambian."
     },
     {
       "key": "fd_new_170_140",
-      "text": "Novedad: radio de la central, escalera que sube, humo y llamas que cambian, e informe tras cada incendio. Clic en un edificio del mapa para saber por qué."
+      "text": "Novedad: radio de la central, escalera que sube, humo y llamas que cambian. Clic en un edificio del mapa para saber por qué."
     },
     {
       "key": "fd_new_170_older",
-      "text": "Novedad: radio de la central, parque de ladrillo con camiones en sus garajes, simulacros, escalera que sube, humo que cambia e informe tras cada incendio."
+      "text": "Novedad: radio de la central, parque de ladrillo con camiones en sus garajes, simulacros, escalera que sube y humo que cambia."
     },
     {
       "key": "fd_new_170_first",
-      "text": "Novedad: camiones desde tu propio parque de ladrillo, escalera que sube, radio de la central, humo que cambia e informe tras cada incendio."
+      "text": "Novedad: camiones desde tu propio parque de ladrillo, escalera que sube, radio de la central y humo que cambia."
     },
     {
       "key": "fd_guide_2",
@@ -358,7 +358,7 @@
     },
     {
       "key": "fd_guide_4",
-      "text": "La llama del menú de mapas abre el mapa Seguridad contra incendios. Verde: seguro. Amarillo: dudoso. Rojo: en riesgo. Haz clic en un edificio para ver por qué y haz allí un simulacro. Los incendios se ajustan en las opciones."
+      "text": "La llama del menú de mapas abre el mapa Seguridad contra incendios. Verde: seguro. Amarillo: dudoso. Rojo: en riesgo. Haz clic en un edificio para ver por qué y haz allí un simulacro. Los incendios y los avisos se ajustan en las opciones."
     },
     {
       "key": "fd_guide_next",
@@ -488,23 +488,7 @@
       "key": "fd_lost_text",
       "text": "{0} parques de bomberos siguen como comisarías de policía en esta ciudad. Fire Department no pudo restaurar todos los parques de bomberos. Reinicia el juego. Si vuelve a pasar, abre la consola (F7), pulsa Copy y publica el texto en Steam."
     },
-    {
-      "key": "fd_vote_title",
-      "text": "¡Tu equipo salvó un edificio!"
-    },
-    {
-      "key": "fd_vote_text",
-      "text": "Si te gusta Fire Department, un voto en Steam ayuda a otros jugadores a encontrarlo. Este mensaje aparece solo una vez."
-    },
-    {
-      "key": "fd_vote_open",
-      "text": "Abrir la página de Steam"
-    },
-    {
-      "key": "fd_vote_no",
-      "text": "No, gracias"
-    },
-    {
+                    {
       "key": "fd_nocard_empty",
       "text": "Aquí todavía no hay ningún edificio."
     },
@@ -523,6 +507,10 @@
     {
       "key": "fd_nocard_public_off",
       "text": "Los edificios públicos no pueden arder: la opción está desactivada."
+    },
+    {
+      "key": "fd_opt_report",
+      "text": "Tarjeta de informe del incendio"
     },
     {
       "key": "fd_opt_quality",

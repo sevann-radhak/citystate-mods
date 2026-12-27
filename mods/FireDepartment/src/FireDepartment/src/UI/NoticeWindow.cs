@@ -7,9 +7,9 @@ using UnityEngine;
 namespace FireDepartment.UI
 {
     /// <summary>
-    /// A window with one text and one or two buttons, and no picture: the note on another source of fire stations, and the
-    /// request for a vote on Steam. It opens when the city is on screen and no other window is open, and it closes when the
-    /// player does something else in the game, as the guide does.
+    /// A window with one text and one or two buttons, and no picture: the note on another source of fire stations, the
+    /// question about the fire stations of the game, and a lost-stations note. It opens when the city is on screen and no other
+    /// window is open, and it closes when the player does something else in the game, as the guide does.
     /// </summary>
     internal sealed class NoticeWindow
     {
@@ -21,10 +21,8 @@ namespace FireDepartment.UI
         private const float ButtonHeight = 72f;
         private const float FrameWidth = 96f; // of a window of the game, both sides
         private const float FrameHeight = 168f;
-        private const ulong WorkshopItem = 3861396708UL;
 
         private static NoticeWindow current;
-        private static bool otherSourceShown; // once in each session of the game
         private static bool gameStationsShown; // once in each session, until a button is pressed
 
         private readonly RectTransform window;
@@ -54,9 +52,6 @@ namespace FireDepartment.UI
         /// <summary>True while a notice window is open.</summary>
         internal static bool IsOpen => current != null && current.window != null; // null window: its city is closed
 
-        /// <summary>The note on another source has been shown in this session.</summary>
-        internal static bool OtherSourceShown => otherSourceShown;
-
         /// <summary>The note has been shown in this session.</summary>
         internal static bool GameStationsShown => gameStationsShown;
 
@@ -76,7 +71,8 @@ namespace FireDepartment.UI
         internal static void OpenOtherSource()
         {
             if (IsOpen) return;
-            otherSourceShown = true; // it counts as shown from now on, even when the player does something else
+            Settings.Current.otherSourceSeen = true; // shown once ever: saved when the window opens
+            Settings.Save();
             current = new NoticeWindow(Texts.Get("fd_other_title"), Texts.Get("fd_other_text"), Texts.Get("fd_guide_close"), null, null, null);
         }
 
@@ -85,17 +81,6 @@ namespace FireDepartment.UI
         {
             if (IsOpen) return;
             current = new NoticeWindow(Texts.Get("fd_lost_title"), count == 1 ? Texts.Get("fd_lost_text_one") : Texts.Get("fd_lost_text", count), Texts.Get("fd_guide_close"), null, null, null);
-        }
-
-        /// <summary>The request for a vote on Steam. It is asked only once: opening the window sets the setting.</summary>
-        internal static void OpenVote()
-        {
-            if (IsOpen) return;
-            Settings.Current.voteAsked = true;
-            Settings.Save();
-            current = new NoticeWindow(Texts.Get("fd_vote_title"), Texts.Get("fd_vote_text"),
-                Texts.Get("fd_vote_open"), () => SGWorkshop.OpenItemPage(WorkshopItem),
-                Texts.Get("fd_vote_no"), null);
         }
 
         /// <summary>Each frame: the window closes when the player does something else in the game.</summary>
