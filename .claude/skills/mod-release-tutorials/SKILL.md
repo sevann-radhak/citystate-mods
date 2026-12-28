@@ -32,8 +32,8 @@ Each mod has two tutorials: the Welcome guide and the "What's new" window. A new
 
 ## Compatibility line and mentions of other mods
 
-- One short, plain line in the "Good to know" part of every Steam description. Example: "[b]Tested with:[/b] Fire Department 1.6.0 and City Challenges 1.2.0 (both optional)."
-- For now name only City Advisor, Fire Department and City Challenges, each from the others. Say that they are optional: every mod works by itself.
+- One short, plain line in the "Good to know" part of every Steam description. Example: "[b]Tested with:[/b] Fire Department 1.6.0 and City Challenges 1.2.0 (all optional)."
+- Name all my other mods that the game test of this release really used, also City Transit and Save Guard. Say that they are optional: every mod works by itself.
 - No game build number.
 - Name only the mods and versions that the game test of this release really used.
 - In public texts (Steam description, change note, README, replies), do not name third-party mods unless it is strictly necessary or it helps this mod.
@@ -80,7 +80,7 @@ Paths start at `mods/<Mod>/src/<Mod>/`. Texts are in the 14 `Loc/*.json` of each
 | Save Guard | `src/Core/GuideRules.cs`, `src/UI/GuideWindow.cs`, texts `sg_guide_*` | same files (`CurrentVersion`, `NewsVersion`, `NewsHeads`, `NewsBodies`), texts `sg_new_*` | `guideSeen`, `seenVersion` |
 | City Challenges | `src/Logic/GuideCards.cs`, `src/UI/WelcomeGuide.cs`, texts `cc_guide.*` | `src/Logic/WhatsNewRule.cs` (`CardVersion`), `src/UI/WhatsNew.cs`, texts `cc_whatsnew.*` | `guideSeen`, `seenVersion` |
 
-Add a row for each new mod. Work only in the mod of the release: do not change the other mods.
+Add a row for each new mod. Work only in the mod of the release: do not change the other mods. If the change affects another mod, follow `mods-in-sync`: record it and plan it in that mod's own release.
 
 ## How to measure the time
 
@@ -98,4 +98,5 @@ Add a row for each new mod. Work only in the mod of the release: do not change t
 5. Run `dotnet test -c Release` for the mod (unit + contract). The time-limit test must pass.
 6. Deploy locally with the game closed and test with the settings.json of the mod: guide not seen (Welcome guide), and an old last seen version ("What's new").
 7. Make the new cover (`preview.png`) of this version, see "Cover (preview.png) of each new version". The owner approves the picture before the upload.
-8. Report to the owner: mod, guide time, "What's new" time for the oldest gap, the cards, the files, and what was not tested in the game. Give git commands with branch and tag `<Mod>-v<version>`; the owner commits and pushes. When a change comes from a proposal or comment of players, the change note thanks them briefly by name; check the name and the request in a source first. Public texts (Steam description, change notes, README, replies to players) speak as the only author: "I", "me", "my", never "we" or "us". The Steam description always has a short "Coming next" block with the next planned items: no dates or version numbers, drop what is now published, and ask players to tell me what they want.
+8. Run the check list of the `mods-in-sync` skill.
+9. Report to the owner: mod, guide time, "What's new" time for the oldest gap, the cards, the files, and what was not tested in the game. Give git commands with branch and tag `<Mod>-v<version>`; the owner commits and pushes. When a change comes from a proposal or comment of players, the change note thanks them briefly by name; check the name and the request in a source first. Public texts (Steam description, change notes, README, replies to players) speak as the only author: "I", "me", "my", never "we" or "us". The Steam description always has a short "Coming next" block with the next planned items: no dates or version numbers, drop what is now published, and ask players to tell me what they want.
