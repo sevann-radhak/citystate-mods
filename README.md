@@ -10,6 +10,7 @@ Mods for **Citystate Metropolis** (Early Access). One folder per mod, under `mod
 | [Save Guard](mods/SaveGuard/README.md) | 1.1.0 | [On Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3861356199) | Automatic backups of every city, kept for days, restored in two clicks. |
 | [Fire Department](mods/FireDepartment/README.md) | 1.7.1 | [On Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3861396708) | Fires that grow and spread, fire stations, fire trucks in the traffic, fire drills, and a map that shows the danger before a fire and why. |
 | [City Challenges](mods/CityChallenges/README.md) | 1.4.0 | [On Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3863325003) | Medals for your city (24 challenges with bronze, silver and gold), mayor levels, city paths, five monuments, one of them a world wonder. |
+| City Transit | 1.0.0 | [On Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3864896912) | Passenger ferries: click two shores, and residents ride across the water to work and back. |
 
 ## Layout
 

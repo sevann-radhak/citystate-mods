@@ -6,3 +6,4 @@
 - City Advisor advice: compare "improve what exists" and "build new" in one model; the option that reduces the city's problem most for each ₼ (price + 12 months) wins.
 - No git commit or push by Claude: give the owner the commands, with branch and tag. No "Co-Authored-By" lines.
 - Every document in this repo (READMEs, this file, skills) stands alone: it never mentions or links a file that is not in this repo.
+- City Transit: in README mod lists, link to Steam only; its name has no folder link.
