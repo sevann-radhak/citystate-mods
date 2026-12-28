@@ -329,6 +329,10 @@
       "text": "Kamu binası"
     },
     {
+      "key": "fd_new_172",
+      "text": "Oyun kendi yangınlarını alırsa bu mod kendi yangınlarını duraklatır ve sana sorar. Daha sakin ekran: her seferinde tek küçük mesaj. Yangın raporu isteğe bağlıdır."
+    },
+    {
       "key": "fd_new_170",
       "text": "Yeni: merkez telsizi, operatörü ve ekipleri duyarsın. Yeni istasyon personelini alana kadar yeni yangınlar bekler."
     },
@@ -475,6 +479,22 @@
     {
       "key": "fd_guard_panel",
       "text": "Oyunun kendi itfaiye istasyonları var: bu modun rastgele yangınları duraklatıldı. Bunu seçeneklerden değiştirebilirsiniz."
+    },
+    {
+      "key": "fd_guard_fires_title",
+      "text": "Oyunun yangınları"
+    },
+    {
+      "key": "fd_guard_fires_text",
+      "text": "Oyunun artık kendi yangınları olabilir. Çift yangını önlemek için Fire Department rastgele yangınlarını duraklattı. Harita, nedenler ve yangın tatbikatları çalışmaya devam eder."
+    },
+    {
+      "key": "fd_guard_fires_panel",
+      "text": "Oyunun kendi yangınları olabilir: bu modun rastgele yangınları duraklatıldı. Bunu seçeneklerden değiştirebilirsiniz."
+    },
+    {
+      "key": "fd_guard_fires_option",
+      "text": "Modun rastgele yangınlarını da kullan"
     },
     {
       "key": "fd_lost_title",

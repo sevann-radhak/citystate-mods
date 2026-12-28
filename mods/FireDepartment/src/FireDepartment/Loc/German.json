@@ -329,6 +329,10 @@
       "text": "Öffentliches Gebäude"
     },
     {
+      "key": "fd_new_172",
+      "text": "Wenn das Spiel eigene Brände bekommt, pausiert diese Mod ihre Brände und fragt dich. Ruhigerer Bildschirm: eine kleine Meldung auf einmal. Der Brandbericht ist optional."
+    },
+    {
       "key": "fd_new_170",
       "text": "Neu: Leitstellenfunk, du hörst Disponent und Mannschaften. Neue Brände warten, während eine neue Wache ihr Personal bekommt."
     },
@@ -475,6 +479,22 @@
     {
       "key": "fd_guard_panel",
       "text": "Das Spiel hat eigene Feuerwachen: Die zufälligen Brände dieser Mod sind pausiert. Du kannst das in den Optionen ändern."
+    },
+    {
+      "key": "fd_guard_fires_title",
+      "text": "Brände des Spiels"
+    },
+    {
+      "key": "fd_guard_fires_text",
+      "text": "Das Spiel hat vielleicht jetzt eigene Brände. Damit es keine doppelten Brände gibt, pausiert Fire Department seine zufälligen Brände. Karte, Gründe und Brandübungen funktionieren weiter."
+    },
+    {
+      "key": "fd_guard_fires_panel",
+      "text": "Das Spiel hat vielleicht eigene Brände: Die zufälligen Brände dieser Mod sind pausiert. Du kannst das in den Optionen ändern."
+    },
+    {
+      "key": "fd_guard_fires_option",
+      "text": "Auch die zufälligen Brände der Mod verwenden"
     },
     {
       "key": "fd_lost_title",

@@ -329,6 +329,10 @@
       "text": "Edificio pubblico"
     },
     {
+      "key": "fd_new_172",
+      "text": "Se il gioco ottiene i suoi incendi, questa mod mette in pausa i suoi e te lo chiede. Schermo più calmo: un avviso alla volta. Il rapporto sugli incendi è facoltativo."
+    },
+    {
       "key": "fd_new_170",
       "text": "Novità: la radio della centrale, senti l'operatore e le squadre. I nuovi incendi aspettano mentre una nuova caserma riceve il personale."
     },
@@ -475,6 +479,22 @@
     {
       "key": "fd_guard_panel",
       "text": "Il gioco ha le sue caserme dei pompieri: gli incendi casuali di questa mod sono in pausa. Puoi cambiarlo nelle opzioni."
+    },
+    {
+      "key": "fd_guard_fires_title",
+      "text": "Incendi del gioco"
+    },
+    {
+      "key": "fd_guard_fires_text",
+      "text": "Il gioco potrebbe avere ora i suoi incendi. Per evitare incendi doppi, Fire Department ha messo in pausa i suoi incendi casuali. Mappa, motivi ed esercitazioni antincendio funzionano ancora."
+    },
+    {
+      "key": "fd_guard_fires_panel",
+      "text": "Il gioco potrebbe avere i suoi incendi: gli incendi casuali di questa mod sono in pausa. Puoi cambiarlo nelle opzioni."
+    },
+    {
+      "key": "fd_guard_fires_option",
+      "text": "Usa anche gli incendi casuali della mod"
     },
     {
       "key": "fd_lost_title",

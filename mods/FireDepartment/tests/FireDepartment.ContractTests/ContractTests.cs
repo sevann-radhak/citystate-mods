@@ -605,7 +605,8 @@ namespace FireDepartment.ContractTests
                 c.Field("TrafficManager", "agentTypes", "TrafficAgentType[]", isStatic: false, isPublic: true);
                 c.Field("TrafficAgentType", "carPrefab", "UnityEngine.GameObject", isStatic: false, isPublic: true);
                 c.Method("TrafficManager", "ServiceVehicleAgentType", isStatic: true, isPublic: true, returnType: "System.Byte", "LotUnit");
-                // Fire is a service estate. ServiceVehicleAgentType has a case for EDU, HOS, POL and WAS only: for FIR it gives 255 (no vehicle).
+                // The trucks of the mod no longer use it: they drive to every station. The mod reads it only to see the game's own trucks
+                // (FireGuard.Look). Fire is a service estate: ServiceVehicleAgentType has a case for EDU, HOS, POL and WAS only, so FIR gives 255 (no vehicle).
                 c.EnumValue("EstateType", "FIR", 12);
             });
         }

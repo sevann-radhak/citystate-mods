@@ -24,9 +24,6 @@ namespace FireDepartment.Game
         private const float SirenMetres = 750f;
         private const int SirenCount = 2;
 
-        // ServiceVehicleAgentType of a station that the game gives no vehicle: the fire trucks come from the mod.
-        private const byte NoVehicle = byte.MaxValue;
-
         // Metres of road for one truck in the row at a fire.
         private const double RowPlace = 11.0;
 
@@ -600,7 +597,7 @@ namespace FireDepartment.Game
             if (!Settings.Current.trucks || fire.NoCover != NoCover.None) return;
 
             LotUnit station = City.Lot(crew.Station);
-            if (station == null || TrafficManager.ServiceVehicleAgentType(station) != NoVehicle) return;
+            if (station == null) return; // the trucks of the game do not know our fires: no double crew, also for stations of another mod
 
             LotUnit lot = City.Lot(fire.LotIndex);
             if (lot == null) return;

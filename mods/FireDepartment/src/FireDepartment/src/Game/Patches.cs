@@ -29,11 +29,15 @@ namespace FireDepartment.Game
         /// <summary>True when the game takes our style, our garages and our gaps in the fence. Without one of them our own building is off.</summary>
         internal static bool OwnBuildingReady { get; private set; }
 
+        /// <summary>True when the game's police and fire numbers are the ones this mod expects. Otherwise no lot is changed.</summary>
+        internal static bool NumbersRight { get; private set; }
+
         internal static void Apply(Harmony harmony)
         {
+            NumbersRight = ModLog.Try("Numbers of the fire service", StationSaves.CheckNumbers);
             bool hidden = Add(harmony, typeof(DataConverter), nameof(DataConverter.PackLots), postfix: nameof(AfterPackLots));
             bool restored = Add(harmony, typeof(DataManager), nameof(DataManager.RebuildLots), new[] { typeof(LotData[]) }, prefix: nameof(BeforeRebuildLots));
-            SavesProtected = hidden && restored && ModLog.Try("Check of the save protection", StationSaves.Check);
+            SavesProtected = NumbersRight && hidden && restored && ModLog.Try("Check of the save protection", StationSaves.Check);
             Add(harmony, typeof(SGModManager), "BuildVanillaIDs", new[] { typeof(SGModScene) }, prefix: nameof(BeforeBuildVanillaIDs));
             Add(harmony, typeof(VPIGCatalog), nameof(VPIGCatalog.Build), new[] { typeof(Assets) }, prefix: nameof(BeforeCatalogBuild));
             Add(harmony, typeof(MainInterface), "ServiceIcon", new[] { typeof(EstateType) }, postfix: nameof(AfterServiceIcon));

@@ -34,9 +34,27 @@ namespace FireDepartment.Game
         // file. The restore clears that ID, so the save could not know them without this list.
         private static readonly Dictionary<LotData, string> handedOver = new Dictionary<LotData, string>();
 
+        /// <summary>
+        /// The game's police and fire numbers must be the ones of this mod. A game with other numbers could give them to other
+        /// buildings: then the mod checks nothing and changes no lot. An error means so.
+        /// </summary>
+        internal static void CheckNumbers()
+        {
+            string service8 = ((ServiceType)StationIds.PoliceService).ToString();
+            string service9 = ((ServiceType)StationIds.FireService).ToString();
+            string estate11 = ((EstateType)StationIds.PoliceEstate).ToString();
+            string estate12 = ((EstateType)StationIds.FireEstate).ToString();
+            if (!StationIds.NumbersAreRight(service8, service9, estate11, estate12))
+            {
+                throw new InvalidOperationException("the game has other numbers for police and fire: "
+                    + string.Join(", ", service8, service9, estate11, estate12));
+            }
+        }
+
         /// <summary>Changes the stations in the list of a save. The list is new for each save, its items are the live lots.</summary>
         internal static void Hide(LotData[] lots, bool log = true)
         {
+            if (!Patches.NumbersRight) return;
             int hidden = 0, open = 0;
             for (int i = 0; i < lots.Length; i++)
             {
@@ -134,7 +152,9 @@ namespace FireDepartment.Game
             Report(count);
         }
 
-        private static bool IsHidden(byte service, string styleId) => service == StationIds.PoliceService && StationIds.IsOurs(styleId);
+        // Our stations are counted with any number while the stations are not ready: the number may be the game's own.
+        private static bool IsHidden(byte service, string styleId) =>
+            StationIds.IsOurs(styleId) && (service == StationIds.PoliceService || !StationContent.Ready);
 
         private static void Report(int count)
         {

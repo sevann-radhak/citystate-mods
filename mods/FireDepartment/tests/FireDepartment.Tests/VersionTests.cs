@@ -44,9 +44,18 @@ namespace FireDepartment.Tests
         [InlineData("1.4.2", "fd_new_170_140")]
         [InlineData("1.5.0", "fd_new_170_150")]
         [InlineData("1.6.0", "fd_new_170")]
-        public void What_s_new_shows_the_card_of_the_seen_version(string seen, string key)
+        public void Players_of_older_versions_get_the_older_card_after_the_card_of_1_7_2(string seen, string key)
         {
-            Assert.Equal(key, GuideRules.NewsText(seen));
+            Assert.Equal(new[] { "fd_new_172", key }, GuideRules.NewsTexts(seen));
+        }
+
+        [Theory]
+        [InlineData("1.7.0")]
+        [InlineData("1.7.1")]
+        [InlineData("1.7.2")]
+        public void Players_of_1_7_0_to_1_7_2_get_only_the_card_of_1_7_2(string seen)
+        {
+            Assert.Equal(new[] { "fd_new_172" }, GuideRules.NewsTexts(seen));
         }
 
         [Theory]
@@ -56,8 +65,10 @@ namespace FireDepartment.Tests
         [InlineData("1.4.0", true)]
         [InlineData("1.5.0", true)]
         [InlineData("1.6.0", true)]
-        [InlineData("1.7.0", false)]
-        public void A_seen_version_below_1_7_0_gets_the_news_card_of_1_7_0(string seen, bool card)
+        [InlineData("1.7.0", true)]
+        [InlineData("1.7.1", true)]
+        [InlineData("1.7.2", false)]
+        public void A_seen_version_below_1_7_2_gets_the_news_card_of_1_7_2(string seen, bool card)
         {
             Assert.Equal(card, GuideRules.IsOlder(seen, GuideRules.NewsVersion));
         }
@@ -73,25 +84,24 @@ namespace FireDepartment.Tests
         }
 
         [Fact]
-        public void The_news_version_is_1_7_0_and_the_guide_window_uses_it()
+        public void The_news_version_is_1_7_2_and_the_guide_window_uses_it()
         {
-            Assert.Equal("1.7.0", GuideRules.NewsVersion);
+            Assert.Equal("1.7.2", GuideRules.NewsVersion);
             string window = File.ReadAllText(Path.Combine(FindModFolder(), "src", "UI", "GuideWindow.cs"));
             Assert.Contains("GuideRules.IsOlder(settings.seenVersion, GuideRules.NewsVersion)", window);
             Assert.Contains("Texts.Get(\"fd_new_title\", GuideRules.NewsVersion)", window);
         }
 
         [Fact]
-        public void The_code_is_1_7_1_and_the_news_stays_1_7_0()
+        public void The_code_is_1_7_2()
         {
-            Assert.Equal("1.7.1", GuideRules.CurrentVersion);
-            Assert.Equal("1.7.0", GuideRules.NewsVersion);
+            Assert.Equal("1.7.2", GuideRules.CurrentVersion);
         }
 
         [Fact]
-        public void From_1_7_0_to_1_7_1_no_news_window_opens()
+        public void From_1_7_2_no_news_window_opens()
         {
-            Assert.False(GuideRules.IsOlder("1.7.0", GuideRules.NewsVersion));
+            Assert.False(GuideRules.IsOlder("1.7.2", GuideRules.NewsVersion));
         }
 
         [Fact]

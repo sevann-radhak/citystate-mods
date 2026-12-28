@@ -329,6 +329,10 @@
       "text": "Bâtiment public"
     },
     {
+      "key": "fd_new_172",
+      "text": "Si le jeu a ses propres incendies, ce mod met les siens en pause et vous demande. Écran plus calme : un message à la fois. Rapport d'incendie facultatif."
+    },
+    {
       "key": "fd_new_170",
       "text": "Nouveau : la radio de la centrale, avec l'opérateur et les équipages. Les nouveaux feux attendent qu'une nouvelle caserne ait son personnel."
     },
@@ -475,6 +479,22 @@
     {
       "key": "fd_guard_panel",
       "text": "Le jeu a ses propres casernes : les incendies aléatoires de ce mod sont en pause. Vous pouvez changer cela dans les options."
+    },
+    {
+      "key": "fd_guard_fires_title",
+      "text": "Incendies du jeu"
+    },
+    {
+      "key": "fd_guard_fires_text",
+      "text": "Le jeu peut avoir ses propres incendies maintenant. Pour éviter les incendies en double, Fire Department a mis en pause ses incendies aléatoires. La carte, les causes et les exercices incendie fonctionnent toujours."
+    },
+    {
+      "key": "fd_guard_fires_panel",
+      "text": "Le jeu peut avoir ses propres incendies : les incendies aléatoires de ce mod sont en pause. Vous pouvez changer cela dans les options."
+    },
+    {
+      "key": "fd_guard_fires_option",
+      "text": "Utiliser aussi les incendies aléatoires du mod"
     },
     {
       "key": "fd_lost_title",

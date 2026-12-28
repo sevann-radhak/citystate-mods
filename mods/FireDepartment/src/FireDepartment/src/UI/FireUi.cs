@@ -107,14 +107,8 @@ namespace FireDepartment.UI
         {
             if (GuideWindow.Due != null || NoticeWindow.IsOpen) return Notice.None;
             if (StationSaves.NotRestored > 0) return Notice.LostStations;
-            if (FireGuard.GameStations)
-            {
-                if (FireGuard.Choice == GuardChoice.NotAsked && !NoticeWindow.GameStationsShown) return Notice.GameStations;
-            }
-            else if (StationContent.Official && !Settings.Current.otherSourceSeen)
-            {
-                return Notice.OtherSource;
-            }
+            if (FireGuard.QuestionDue) return Notice.GameStations;
+            if (StationContent.Official && !FireGuard.GameStations && !Settings.Current.otherSourceSeen) return Notice.OtherSource;
             return Notice.None;
         }
 

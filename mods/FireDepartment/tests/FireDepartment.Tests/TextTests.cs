@@ -48,35 +48,27 @@ namespace FireDepartment.Tests
         {
             string[] cards = Enumerable.Range(1, GuideCards).Select(card => Languages[language]["fd_guide_" + card]).ToArray();
             double seconds = GuideRules.Seconds(cards);
-            // Owner's exception for version 1.7.1 only: the Spanish guide keeps its approved last sentence, 30.8 s.
-            // The limit of 30 s stays for every other language and version.
-            double limit = language == "Spanish" && GuideRules.CurrentVersion == "1.7.1" ? 31.0 : GuideRules.MaxSeconds;
-            Assert.True(seconds <= limit, $"{language}: {seconds:0.0} s");
+            Assert.True(seconds <= GuideRules.MaxSeconds, $"{language}: {seconds:0.0} s");
         }
 
-        // Release rule: the window covers the whole gap in 15 s, whatever version the player had. An empty version is 1.0.0.
+        // Release rule: the window covers the whole gap in 15 s, whatever version the player had, in each language.
+        // All cards of the window are counted. An empty version is 1.0.0.
         [Theory]
-        [InlineData("")]
-        [InlineData("1.0.0")]
-        [InlineData("1.1.0")]
-        [InlineData("1.2.0")]
-        [InlineData("1.2.1")]
-        [InlineData("1.3.0")]
-        [InlineData("1.3.2")]
-        [InlineData("1.4.0")]
-        [InlineData("1.5.0")]
-        [InlineData("1.6.0")]
-        public void Each_last_seen_version_reads_its_English_news_in_15_seconds(string seen)
+        [MemberData(nameof(AllLanguages))]
+        public void Each_last_seen_version_reads_its_news_in_15_seconds(string language)
         {
-            double seconds = GuideRules.Seconds(new[] { Languages["English"][GuideRules.NewsText(seen)] });
-            Assert.True(seconds <= GuideRules.MaxNewsSeconds, $"seen {seen}: {seconds:0.0} s");
+            foreach (string seen in new[] { "", "1.0.0", "1.1.0", "1.2.0", "1.2.1", "1.3.0", "1.3.2", "1.4.0", "1.5.0", "1.6.0", "1.7.0", "1.7.1" })
+            {
+                double seconds = GuideRules.Seconds(GuideRules.NewsTexts(seen).Select(key => Languages[language][key]).ToArray());
+                Assert.True(seconds <= GuideRules.MaxNewsSeconds, $"{language} seen {seen}: {seconds:0.0} s");
+            }
         }
 
         [Theory]
         [MemberData(nameof(AllLanguages))]
         public void What_s_new_takes_15_seconds_at_most(string language)
         {
-            foreach (string key in new[] { "fd_new_170", "fd_new_170_150", "fd_new_170_140", "fd_new_170_older", "fd_new_170_first" })
+            foreach (string key in new[] { "fd_new_172", "fd_new_170", "fd_new_170_150", "fd_new_170_140", "fd_new_170_older", "fd_new_170_first" })
             {
                 double seconds = GuideRules.Seconds(new[] { Languages[language][key] });
                 Assert.True(seconds <= GuideRules.MaxNewsSeconds, $"{language} {key}: {seconds:0.0} s");
@@ -99,6 +91,7 @@ namespace FireDepartment.Tests
         [Theory]
         [InlineData(1.25 + 1, "one two three four five")]
         [InlineData(1.0 + 1, "一二三四五六七八九十")]
+        [InlineData(2.5 + 1, "กกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกก")] // 36 signs, 10 words
         [InlineData(0.5 + 2, "one", "two")]
         public void Reading_time_counts_words_letters_of_packed_languages_and_clicks(double seconds, params string[] cards)
         {

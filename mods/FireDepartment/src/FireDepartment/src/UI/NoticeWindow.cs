@@ -8,7 +8,7 @@ namespace FireDepartment.UI
 {
     /// <summary>
     /// A window with one text and one or two buttons, and no picture: the note on another source of fire stations, the
-    /// question about the fire stations of the game, and a lost-stations note. It opens when the city is on screen and no other
+    /// question about the fires of the game, and a lost-stations note. It opens when the city is on screen and no other
     /// window is open, and it closes when the player does something else in the game, as the guide does.
     /// </summary>
     internal sealed class NoticeWindow
@@ -23,7 +23,6 @@ namespace FireDepartment.UI
         private const float FrameHeight = 168f;
 
         private static NoticeWindow current;
-        private static bool gameStationsShown; // once in each session, until a button is pressed
 
         private readonly RectTransform window;
         private readonly GameScreen openedWith = GameScreen.Now();
@@ -52,17 +51,18 @@ namespace FireDepartment.UI
         /// <summary>True while a notice window is open.</summary>
         internal static bool IsOpen => current != null && current.window != null; // null window: its city is closed
 
-        /// <summary>The note has been shown in this session.</summary>
-        internal static bool GameStationsShown => gameStationsShown;
-
         /// <summary>
-        /// The question about the fire stations of the game. The buttons store the answer; a close stores nothing, so the random fires stay paused.
+        /// The question about the fires of the game: the stations, or the other fires when the game got something else. The buttons
+        /// store the answer; a close stores nothing, so the random fires stay paused and the question comes back in the next session.
         /// </summary>
         internal static void OpenGameStations()
         {
             if (IsOpen) return;
-            gameStationsShown = true; // it counts as shown from now on, even when the player closes it
-            current = new NoticeWindow(Texts.Get("fd_guard_title"), Texts.Get("fd_guard_text"),
+            bool stations = GuardRules.AboutStations(FireGuard.News);
+            FireGuard.MarkShown(); // it counts as shown from now on, even when the player closes it
+            current = new NoticeWindow(
+                Texts.Get(stations ? "fd_guard_title" : "fd_guard_fires_title"),
+                Texts.Get(stations ? "fd_guard_text" : "fd_guard_fires_text"),
                 Texts.Get("fd_guard_keep"), () => FireGuard.Choose(GuardChoice.KeepPaused),
                 Texts.Get("fd_guard_use"), () => FireGuard.Choose(GuardChoice.UseModFires));
         }

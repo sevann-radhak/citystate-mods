@@ -329,6 +329,10 @@
       "text": "Edifício público"
     },
     {
+      "key": "fd_new_172",
+      "text": "Se o jogo ganhar seus próprios incêndios, este mod pausa os dele e pergunta a você. Tela mais calma: uma mensagem pequena por vez. O relatório de incêndio é opcional."
+    },
+    {
       "key": "fd_new_170",
       "text": "Novidade: rádio da central, você ouve o operador e as equipes. Novos incêndios esperam enquanto um quartel novo recebe a equipe."
     },
@@ -475,6 +479,22 @@
     {
       "key": "fd_guard_panel",
       "text": "O jogo tem seus próprios quartéis de bombeiros: os incêndios aleatórios deste mod estão pausados. Você pode mudar isso nas opções."
+    },
+    {
+      "key": "fd_guard_fires_title",
+      "text": "Incêndios do jogo"
+    },
+    {
+      "key": "fd_guard_fires_text",
+      "text": "O jogo pode ter seus próprios incêndios agora. Para evitar incêndios em dobro, o Fire Department pausou os incêndios aleatórios dele. O mapa, os motivos e os exercícios de incêndio continuam funcionando."
+    },
+    {
+      "key": "fd_guard_fires_panel",
+      "text": "O jogo pode ter seus próprios incêndios: os incêndios aleatórios deste mod estão pausados. Você pode mudar isso nas opções."
+    },
+    {
+      "key": "fd_guard_fires_option",
+      "text": "Usar também os incêndios aleatórios do mod"
     },
     {
       "key": "fd_lost_title",

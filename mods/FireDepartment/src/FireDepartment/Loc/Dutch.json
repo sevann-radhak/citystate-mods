@@ -329,6 +329,10 @@
       "text": "Openbaar gebouw"
     },
     {
+      "key": "fd_new_172",
+      "text": "Als het spel eigen branden krijgt, pauzeert deze mod zijn branden en vraagt het jou. Rustiger scherm: één klein bericht tegelijk. Het brandrapport is optioneel."
+    },
+    {
       "key": "fd_new_170",
       "text": "Nieuw: meldkamerradio, je hoort de centralist en de ploegen. Nieuwe branden wachten terwijl een nieuwe kazerne personeel krijgt."
     },
@@ -475,6 +479,22 @@
     {
       "key": "fd_guard_panel",
       "text": "Het spel heeft eigen brandweerkazernes: de willekeurige branden van deze mod zijn gepauzeerd. Je kunt dit wijzigen in de opties."
+    },
+    {
+      "key": "fd_guard_fires_title",
+      "text": "Branden van het spel"
+    },
+    {
+      "key": "fd_guard_fires_text",
+      "text": "Het spel heeft misschien nu eigen branden. Om dubbele branden te voorkomen, heeft Fire Department zijn willekeurige branden gepauzeerd. Kaart, redenen en brandoefeningen blijven werken."
+    },
+    {
+      "key": "fd_guard_fires_panel",
+      "text": "Het spel heeft misschien eigen branden: de willekeurige branden van deze mod zijn gepauzeerd. Je kunt dit wijzigen in de opties."
+    },
+    {
+      "key": "fd_guard_fires_option",
+      "text": "Ook de willekeurige branden van de mod gebruiken"
     },
     {
       "key": "fd_lost_title",

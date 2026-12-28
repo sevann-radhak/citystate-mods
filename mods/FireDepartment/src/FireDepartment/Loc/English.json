@@ -329,6 +329,10 @@
       "text": "Public building"
     },
     {
+      "key": "fd_new_172",
+      "text": "If the game gets its own fires, this mod pauses its random fires and asks you. Calmer screen: one small message at a time. The fire report is optional."
+    },
+    {
       "key": "fd_new_170",
       "text": "New: a dispatch radio, you can hear the dispatcher and the crews. New fires wait while a new station gets its staff."
     },
@@ -475,6 +479,22 @@
     {
       "key": "fd_guard_panel",
       "text": "The game has its own fire stations: the random fires of this mod are paused. You can change this in the options."
+    },
+    {
+      "key": "fd_guard_fires_title",
+      "text": "Fires of the game"
+    },
+    {
+      "key": "fd_guard_fires_text",
+      "text": "The game may have its own fires now. To avoid double fires, Fire Department has paused its random fires. Map, reasons and fire drills keep working."
+    },
+    {
+      "key": "fd_guard_fires_panel",
+      "text": "The game may have its own fires: the random fires of this mod are paused. You can change this in the options."
+    },
+    {
+      "key": "fd_guard_fires_option",
+      "text": "Use the mod's random fires too"
     },
     {
       "key": "fd_lost_title",

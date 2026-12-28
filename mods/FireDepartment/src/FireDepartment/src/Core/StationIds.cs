@@ -48,6 +48,16 @@ namespace FireDepartment.Core
             return styleId != null && styleId.StartsWith(Prefix, System.StringComparison.Ordinal);
         }
 
+        /// <summary>
+        /// True when the game names the police and fire services and estates as this mod expects. The numbers are read from
+        /// the running game; a game with other numbers could give them to other buildings, so the mod changes no lot then.
+        /// </summary>
+        public static bool NumbersAreRight(string service8, string service9, string estate11, string estate12)
+        {
+            return (service8 == "Police" || service8 == "POL") && (service9 == "Fire" || service9 == "FIR")
+                && (estate11 == "Police" || estate11 == "POL") && (estate12 == "Fire" || estate12 == "FIR");
+        }
+
         /// <summary>True for a fire lot: service 9 or estate 12.</summary>
         public static bool IsFireLot(byte service, byte estate)
         {

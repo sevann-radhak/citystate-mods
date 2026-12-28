@@ -40,7 +40,7 @@ namespace FireDepartment.Game
         internal static bool GameStations { get; private set; }
 
         /// <summary>True when the styles of the fire stations come from this mod.</summary>
-        internal static bool StylesAreOurs => Array.Exists(Family.lod0Sets, set => StationIds.IsOurs(set.contentID));
+        internal static bool StylesAreOurs => Family != null && Array.Exists(Family.lod0Sets, set => StationIds.IsOurs(set.contentID));
 
         /// <summary>Place of our own brick building in the list of styles, -1 when it cannot be used.</summary>
         internal static int BrickIndex { get; private set; } = -1;
@@ -127,7 +127,7 @@ namespace FireDepartment.Game
             Ready = false;
             Official = false;
             GameStations = false;
-            if (Family == null) return;
+            if (!Patches.NumbersRight || Family == null) return; // other numbers: the family may be of another service
             Official = Family != ownFamily;
             GameStations = GuardRules.GameStations(Official, Array.Exists(Family.lod0Sets, set => string.IsNullOrEmpty(set.contentID)));
             if (Official)

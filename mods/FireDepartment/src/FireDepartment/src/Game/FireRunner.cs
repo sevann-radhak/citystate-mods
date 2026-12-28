@@ -116,6 +116,7 @@ namespace FireDepartment.Game
         internal void Day()
         {
             if (!enabled) return;
+            ModLog.Try("Trucks of the game", () => FireGuard.Look(false));
             int month = City.Month;
             if (!State.Schedule.StationSeen && City.HasOpenStation) State.Schedule.StationOpened(month, City.Day);
             survey.VisitPart(City.LotCount);

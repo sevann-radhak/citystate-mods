@@ -2,7 +2,7 @@
 
 Fires and fire stations for Citystate Metropolis. A building burns, and your nearest station must reach it in time.
 
-**Version:** 1.7.1 · **Languages:** 14 · **License:** MIT
+**Version:** 1.7.2 · **Languages:** 14 · **License:** MIT
 
 ## Why
 
@@ -13,7 +13,7 @@ The game has police, schools and hospitals, but no fire stations. This mod adds 
 - **Fire stations.** Services menu, next to the Police Station. A real public service with a lot, staff, costs, budget and capacity. It has its own red brick building with open garages. Free trucks wait in the garages and drive out when a fire starts. Both can be switched off in the options of the mod. Stations built before 1.4 keep their look.
 - **Fires.** Homes, shops, offices and factories can burn, with flames, smoke and light on the walls in the evening and at night. More buildings, more fires. A factory burns more often than a shop, and a shop more often than a home. Trash and a low education raise the risk.
 - **Public buildings.** Schools, hospitals and police stations can catch fire too. A fire damages them, but they never burn down. You can switch this off in the options of the mod.
-- **Official fire stations.** If the game brings its own fire stations, the mod pauses its random fires to avoid double fires. You can switch them on again in the options.
+- **Official fire stations and fires.** If the game brings its own, the mod pauses its random fires to avoid double fires and asks you. When something new comes later, it asks again. Your trucks keep driving to the fires and drills of this mod.
 - **The crew must arrive in time.** The distance, the traffic, the staff and budget of the station and the height of the building decide.
 - **A lost home or business burns down.** The lot stays empty for 6 months. Then the game builds there again.
 - **Damaged buildings.** A crew that comes late saves the building, but it stays dark and dirty and the land value is lower. The repair takes up to 9 months.
@@ -90,7 +90,7 @@ It works by itself. Tested with City Advisor 2.3.0 and City Challenges 1.4.0 (bo
 
 ## For mod authors
 
-Facts for Fire Department 1.7.1. Questions are welcome on the Steam Workshop page.
+Facts for Fire Department 1.7.2. Questions are welcome on the Steam Workshop page.
 
 ### Shared data, no DLL reference needed
 
@@ -107,6 +107,8 @@ Facts for Fire Department 1.7.1. Questions are welcome on the Steam Workshop pag
 
 - A station is saved as a police lot with a style ID that starts with the mod ID, so a city opens without the mod. After the load it is a fire station again.
 - Fire stations are a building family of the Fire service. If another mod adds one first, Fire Department adds no button and uses that family.
+- Random fires pause when the Fire family has a style without a mod mark, or when the game has new class or list names with fire, burn, blaze, disaster or incident.
+- The mod changes no lot when the game has other numbers for police and fire.
 - The Fire safety map uses the overlay indicator value 9120.
 - The fire message line is one line below the top bar. It hides while a game window or tool is open, not on the maps or the building panel.
 - One key for the map, not set by default.
@@ -127,7 +129,7 @@ A tip: the game does not zoom or drag the camera while the pointer is on a scree
 
 ### Tests with mods of other authors
 
-1.7.1 was not tested with mods of other authors. Earlier tests:
+1.7.2 was not tested with mods of other authors. Earlier tests:
 
 - 25 Dec 2026, Fire Department 1.3.2 with Fire It 0.25.1, in both load orders: the fire button stayed, and the stations stayed fire stations after save, load and restart, and after Fire It was removed.
 - 25 Dec 2026, Fire Department 1.3.2 with City Policies & Laws 2.4.1 and Civic Buildings (version not recorded), Fire Department loaded first: the fire button stayed, two places more to the right, and stations stayed after save and load. Restart was not tested.

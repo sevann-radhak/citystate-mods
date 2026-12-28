@@ -329,6 +329,10 @@
       "text": "Edificio público"
     },
     {
+      "key": "fd_new_172",
+      "text": "Si el juego trae sus propios incendios, el mod pausa los suyos y te pregunta. Pantalla más tranquila: un aviso pequeño a la vez e informe opcional."
+    },
+    {
       "key": "fd_new_170",
       "text": "Novedad: radio de la central, ahora oyes al operador y a las dotaciones. Los incendios nuevos esperan mientras una estación nueva recibe su personal."
     },
@@ -358,7 +362,7 @@
     },
     {
       "key": "fd_guide_4",
-      "text": "La llama del menú de mapas abre el mapa Seguridad contra incendios. Verde: seguro. Amarillo: dudoso. Rojo: en riesgo. Haz clic en un edificio para ver por qué y haz allí un simulacro. Los incendios y los avisos se ajustan en las opciones."
+      "text": "La llama del menú de mapas abre el mapa Seguridad contra incendios. Verde: seguro. Amarillo: dudoso. Rojo: en riesgo. Haz clic en un edificio para ver por qué y haz allí un simulacro. Incendios y avisos: en las opciones."
     },
     {
       "key": "fd_guide_next",
@@ -475,6 +479,22 @@
     {
       "key": "fd_guard_panel",
       "text": "El juego tiene sus propios parques de bomberos: los incendios aleatorios de este mod están en pausa. Puedes cambiarlo en las opciones."
+    },
+    {
+      "key": "fd_guard_fires_title",
+      "text": "Incendios del juego"
+    },
+    {
+      "key": "fd_guard_fires_text",
+      "text": "Es posible que el juego ya tenga sus propios incendios. Para evitar incendios dobles, Fire Department ha pausado sus incendios aleatorios. El mapa, los motivos y los simulacros siguen funcionando."
+    },
+    {
+      "key": "fd_guard_fires_panel",
+      "text": "Es posible que el juego tenga sus propios incendios: los incendios aleatorios de este mod están en pausa. Puedes cambiarlo en las opciones."
+    },
+    {
+      "key": "fd_guard_fires_option",
+      "text": "Usar también los incendios aleatorios del mod"
     },
     {
       "key": "fd_lost_title",

@@ -22,7 +22,7 @@ namespace FireDepartment.Tests
         {
             string[] files = Directory.GetFiles(Path.Combine(ModFolder(), folder), "*", SearchOption.AllDirectories);
             Assert.NotEmpty(files);
-            Assert.Empty(files.Where(file => !Shipped.Contains(Path.GetExtension(file))));
+            Assert.DoesNotContain(files, file => !Shipped.Contains(Path.GetExtension(file)));
         }
 
         [Theory]

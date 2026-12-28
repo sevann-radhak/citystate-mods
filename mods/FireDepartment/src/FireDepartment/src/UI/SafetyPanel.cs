@@ -37,7 +37,7 @@ namespace FireDepartment.UI
         private readonly Action onClosed;
         private readonly RectTransform window;
         private readonly TextMeshProUGUI safe, stations, year, units, answer;
-        private readonly TextMeshProUGUI notice; // null without a fire station of another source or of the game
+        private readonly TextMeshProUGUI notice; // null without fires of the game or of another source
         private readonly Button drillButton;
         private readonly ReasonCard card;
         private readonly Button[] eventButtons = new Button[Events];
@@ -49,7 +49,7 @@ namespace FireDepartment.UI
         internal SafetyPanel(Action onClosed)
         {
             this.onClosed = onClosed;
-            bool otherSource = StationContent.Official; // the same for the whole scene: the line is set at each refresh
+            bool otherSource = StationContent.Official || FireGuard.Found != GameFires.None; // the same for the whole scene: the line is set at each refresh
             SGModUIResources kit = SGModUIResources._;
             window = kit.CreateWindow(Texts.Get("fd_map_title"), WindowWidth, ContentHeight + (otherSource ? HelpHeight : 0f) + 168f, out RectTransform content, onClosed);
             Texts.FitTitle(window);
@@ -171,7 +171,7 @@ namespace FireDepartment.UI
         // The line under the help: the paused fires of the mod, or the stations of another source. Nothing when the mod's fires are used with the game's stations.
         private static string NoticeText()
         {
-            if (FireGuard.FiresPaused) return Texts.Get("fd_guard_panel");
+            if (FireGuard.Found != GameFires.None && FireGuard.FiresPaused) return Texts.Get(FireGuard.GameStations ? "fd_guard_panel" : "fd_guard_fires_panel");
             return StationContent.Official && !FireGuard.GameStations ? Texts.Get("fd_other_line") : "";
         }
 

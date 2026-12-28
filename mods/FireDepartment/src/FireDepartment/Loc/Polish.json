@@ -329,6 +329,10 @@
       "text": "Budynek publiczny"
     },
     {
+      "key": "fd_new_172",
+      "text": "Jeśli gra dostanie własne pożary, ten mod wstrzyma swoje i zapyta cię. Spokojniejszy ekran: jedna mała wiadomość naraz. Raport pożarowy jest opcjonalny."
+    },
+    {
       "key": "fd_new_170",
       "text": "Nowość: radio dyspozytora, słychać dyspozytora i załogi. Nowe pożary czekają, aż nowa remiza dostanie załogę."
     },
@@ -475,6 +479,22 @@
     {
       "key": "fd_guard_panel",
       "text": "Gra ma własne remizy strażackie: losowe pożary tego moda są wstrzymane. Możesz to zmienić w opcjach."
+    },
+    {
+      "key": "fd_guard_fires_title",
+      "text": "Pożary z gry"
+    },
+    {
+      "key": "fd_guard_fires_text",
+      "text": "Gra może mieć teraz własne pożary. Aby uniknąć podwójnych pożarów, Fire Department wstrzymał swoje losowe pożary. Mapa, powody i ćwiczenia pożarowe nadal działają."
+    },
+    {
+      "key": "fd_guard_fires_panel",
+      "text": "Gra może mieć własne pożary: losowe pożary tego moda są wstrzymane. Możesz to zmienić w opcjach."
+    },
+    {
+      "key": "fd_guard_fires_option",
+      "text": "Używaj także losowych pożarów moda"
     },
     {
       "key": "fd_lost_title",

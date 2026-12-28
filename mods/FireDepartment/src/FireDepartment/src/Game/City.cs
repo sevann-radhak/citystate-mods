@@ -89,7 +89,8 @@ namespace FireDepartment.Game
         internal static bool IsSameBuilding(LotUnit lot, int builtMonth) => IsBurnable(lot) && lot.data.builtMonth == builtMonth;
 
         /// <summary>All stations that are ready, open or not. The game makes the list in each pass over the city.</summary>
-        internal static IReadOnlyList<LotUnit> Stations => LotManager.services?[FireService] ?? (IReadOnlyList<LotUnit>)Array.Empty<LotUnit>();
+        internal static IReadOnlyList<LotUnit> Stations =>
+            Patches.NumbersRight ? LotManager.services?[FireService] ?? (IReadOnlyList<LotUnit>)Array.Empty<LotUnit>() : Array.Empty<LotUnit>(); // other numbers: no station is ours
 
         internal static bool HasOpenStation
         {
@@ -149,7 +150,7 @@ namespace FireDepartment.Game
         {
             // The game gives each building the best open station: near and not too busy. It looks at a building once in each
             // pass over the city, so a new station has no buildings for some time.
-            LotUnit station = IsPublicService(lot) ? null : Lot(lot.data.serviceSubTo[FireService]);
+            LotUnit station = IsPublicService(lot) || !Patches.NumbersRight ? null : Lot(lot.data.serviceSubTo[FireService]);
             if (station == null || station.serviceType != ServiceType.Fire || !IsOpen(station)) station = NearestOpenStation(lot);
             stationLot = station == null ? -1 : station.data.lotIndex;
             return ForecastFrom(station, lot, limitFactor);

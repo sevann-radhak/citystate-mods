@@ -85,10 +85,10 @@ namespace FireDepartment.UI
                 settings.publicBuildings = on;
                 Settings.Save();
             });
-            // Only with the fire stations of the game: on, the random fires of the mod run beside them.
-            if (FireGuard.GameStations)
+            // Only with fires of the game: on, the random fires of the mod run beside them.
+            if (FireGuard.Found != GameFires.None)
             {
-                ui.AddToggle(Texts.Get("fd_guard_option"), FireGuard.Choice == GuardChoice.UseModFires,
+                ui.AddToggle(Texts.Get(FireGuard.GameStations ? "fd_guard_option" : "fd_guard_fires_option"), FireGuard.Answer == GuardChoice.UseModFires,
                     on => FireGuard.Choose(on ? GuardChoice.UseModFires : GuardChoice.KeepPaused));
             }
             ui.AddDropdown(Texts.Get("fd_opt_messages"),
