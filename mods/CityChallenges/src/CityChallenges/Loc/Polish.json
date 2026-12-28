@@ -398,15 +398,19 @@
     },
     {
       "key": "cc_guide.1",
-      "text": "Witaj w City Challenges. Kliknij przycisk medalu na pasku modów. Dwadzieścia cztery wyzwania dają medale brązowe, srebrne i złote."
+      "text": "Zdobywaj medale brązowe, srebrne i złote w 24 wyzwaniach. Kliknij przycisk medalu na pasku modów."
     },
     {
       "key": "cc_guide.2",
-      "text": "Medale podnoszą poziom burmistrza, od 1 do 8. Na poziomie 3 wybierz ścieżkę dla małej korzyści co miesiąc. Buduj pomniki, a na poziomie 4 cud świata."
+      "text": "Śledź do trzech wyzwań, a pozostaną na ekranie. Nie możesz przegrać: spóźniony medal jest po prostu mniejszy."
     },
     {
       "key": "cc_guide.3",
-      "text": "Możesz śledzić do trzech wyzwań, a pozostają one na ekranie. Wyzwania nie da się przegrać. Późny medal jest po prostu mniejszy."
+      "text": "Medale podnoszą Twój poziom burmistrza, od 1 do 8. Na poziomie 3 wybierz ścieżkę z małą korzyścią co miesiąc."
+    },
+    {
+      "key": "cc_guide.4",
+      "text": "Buduj pomniki, a na poziomie 4 cud świata. Każdy przynosi trochę co miesiąc."
     },
     {
       "key": "cc_guide.next",
@@ -415,6 +419,10 @@
     {
       "key": "cc_guide.close",
       "text": "Zamknij"
+    },
+    {
+      "key": "cc_guide.title",
+      "text": "Witamy w City Challenges"
     },
     {
       "key": "cc_level.newcomer.title",
@@ -510,11 +518,11 @@
     },
     {
       "key": "cc_whatsnew.1",
-      "text": "Nowość: dwa kolejne pomniki. Moai z Wyspy Wielkanocnej: poziom burmistrza 2. Wieża w Pizie: poziom burmistrza 3."
+      "text": "Nowość: słynne budynki dla ścieżki miasta, od poziomu burmistrza 6. Na przykład zmień zwykłą fabrykę w Fabrykę z cegły."
     },
     {
-      "key": "cc_whatsnew.monuments",
-      "text": "Także nowość: Egipski obelisk, Stonehenge i Latarnia Morska w Aleksandrii."
+      "key": "cc_whatsnew.income",
+      "text": "Pomniki przynoszą teraz pieniądze co miesiąc."
     },
     {
       "key": "cc_path.locked",
@@ -610,7 +618,7 @@
     },
     {
       "key": "cc_path.limit",
-      "text": "Wszystkie korzyści pieniężne razem: najwyżej 3 % twoich dochodów podatkowych."
+      "text": "Korzyści ze ścieżki: do 3 % twoich dochodów podatkowych. Pomniki: do 2 %."
     },
     {
       "key": "cc_path.off",
@@ -638,7 +646,7 @@
     },
     {
       "key": "cc_option.benefits",
-      "text": "Korzyści miasta (zgodnie ze ścieżką)"
+      "text": "Korzyści miasta (ścieżka i pomniki)"
     },
     {
       "key": "cc_wonder.open",
@@ -701,6 +709,18 @@
       "text": "W parku liczy się jako pomnik."
     },
     {
+      "key": "cc_wonder.income",
+      "text": "Co miesiąc daje {0} % dochodów podatkowych."
+    },
+    {
+      "key": "cc_wonder.lastIncome",
+      "text": "Dochód z pomników w zeszłym miesiącu: +{0}"
+    },
+    {
+      "key": "cc_landmark.incomeSecond",
+      "text": "Tylko jeden słynny budynek przynosi dochód."
+    },
+    {
       "key": "cc_notice.wonderReady",
       "text": "Poziom burmistrza {0}: możesz zbudować: {1}"
     },
@@ -754,7 +774,127 @@
     },
     {
       "key": "cc_whatsnew.older",
-      "text": "Także nowość: ścieżki miasta od poziomu burmistrza 3."
+      "text": "Także nowe: ścieżki miasta od poziomu burmistrza 3, cztery pomniki i Latarnia Morska w Aleksandrii. Pomniki przynoszą pieniądze co miesiąc."
+    },
+    {
+      "key": "cc_whatsnew.from13",
+      "text": "Także nowe: Moai i Krzywa Wieża w Pizie. Pomniki przynoszą teraz pieniądze co miesiąc."
+    },
+    {
+      "key": "cc_whatsnew.from12",
+      "text": "Także nowe: cztery pomniki i Latarnia Morska w Aleksandrii. Przynoszą pieniądze co miesiąc."
+    },
+    {
+      "key": "cc_landmark.kind",
+      "text": "Słynny budynek"
+    },
+    {
+      "key": "cc_wonder.factory.name",
+      "text": "Fabryka z cegły"
+    },
+    {
+      "key": "cc_wonder.market.name",
+      "text": "Hala Les Halles"
+    },
+    {
+      "key": "cc_wonder.offices.name",
+      "text": "Wainwright Building"
+    },
+    {
+      "key": "cc_wonder.palmhouse.name",
+      "text": "Palmiarnia"
+    },
+    {
+      "key": "cc_wonder.library.name",
+      "text": "Radcliffe Camera"
+    },
+    {
+      "key": "cc_wonder.arch.name",
+      "text": "Łuk Triumfalny"
+    },
+    {
+      "key": "cc_landmark.effect",
+      "text": "Po ukończeniu ścieżka {0} płaci {1} % zamiast {2} %."
+    },
+    {
+      "key": "cc_landmark.effectReal",
+      "text": "Zachowuje personel i pracę. Dopóki jest otwarty, ścieżka {0} płaci {1} % zamiast {2} %."
+    },
+    {
+      "key": "cc_landmark.second",
+      "text": "Twoja ścieżka ma już tę korzyść dzięki innemu słynnemu budynkowi."
+    },
+    {
+      "key": "cc_landmark.needsBuilding",
+      "text": "Najpierw zbuduj: {0}, z {1} x {2} m wolnego miejsca bez parkingu."
+    },
+    {
+      "key": "cc_landmark.building.industry",
+      "text": "fabryka"
+    },
+    {
+      "key": "cc_landmark.building.shops",
+      "text": "budynek handlowy"
+    },
+    {
+      "key": "cc_landmark.building.offices",
+      "text": "budynek biurowy"
+    },
+    {
+      "key": "cc_landmark.building.university",
+      "text": "uniwersytet"
+    },
+    {
+      "key": "cc_landmark.choose",
+      "text": "Wybierz budynek"
+    },
+    {
+      "key": "cc_landmark.confirm",
+      "text": "Zmienić ten budynek w słynny budynek za {0}?"
+    },
+    {
+      "key": "cc_landmark.wrongKind",
+      "text": "Zły budynek. Potrzebny: {0}."
+    },
+    {
+      "key": "cc_landmark.tooSmall",
+      "text": "Za mały: potrzeba {0} x {1} m wolnego miejsca bez parkingu."
+    },
+    {
+      "key": "cc_landmark.notOpen",
+      "text": "Musi być otwarty i mieć personel."
+    },
+    {
+      "key": "cc_landmark.complete",
+      "text": "Ukończono."
+    },
+    {
+      "key": "cc_landmark.closed",
+      "text": "Zamknięty: brak korzyści, dopóki znów nie zostanie otwarty."
+    },
+    {
+      "key": "cc_landmark.asleep",
+      "text": "Ukończono. Jego korzyść wymaga ścieżki {0}."
+    },
+    {
+      "key": "cc_landmark.back",
+      "text": "Wróć do normy"
+    },
+    {
+      "key": "cc_landmark.backConfirm",
+      "text": "Tak, bez zwrotu"
+    },
+    {
+      "key": "cc_notice.landmarkReady",
+      "text": "Poziom burmistrza {0}: możesz zbudować słynny budynek swojej ścieżki: {1}"
+    },
+    {
+      "key": "cc_notice.landmarkDone",
+      "text": "Twoje miasto ukończyło słynny budynek: {0}"
+    },
+    {
+      "key": "cc_notice.landmarkClosed",
+      "text": "{0} jest zamknięty. Korzyść ścieżki ustaje, aż znów się otworzy."
     }
   ]
 }

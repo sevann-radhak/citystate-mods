@@ -32,7 +32,7 @@ namespace CityChallenges.Logic
         /// the records and the fireworks change as usual.
         /// </summary>
         public static WonderStep Run(RewardsState state, WonderCatalog catalog, int medalLevel, int month,
-            Func<string, WonderPresence> presenceOf, bool showNotices)
+            Func<string, WonderPresence> presenceOf, bool showNotices, Func<string, LandmarkOpen> openOf = null)
         {
             var step = new WonderStep();
             if (state == null || !state.Usable || catalog == null || month == -1) return step;
@@ -42,7 +42,7 @@ namespace CityChallenges.Logic
             WonderDefinition ready = null;
             foreach (WonderDefinition def in catalog.Wonders)
             {
-                if (!RunOne(step, state, def, medalLevel, month, presenceOf(def.Id), showNotices)) continue;
+                if (!RunOne(step, state, def, medalLevel, month, presenceOf(def.Id), showNotices, openOf)) continue;
                 if (ready == null || def.Level > ready.Level) ready = def;
             }
             if (ready != null)
@@ -58,7 +58,7 @@ namespace CityChallenges.Logic
         /// One entry of one month. Returns true when the entry is due for its ready notice (the caller picks one of them).
         /// </summary>
         private static bool RunOne(WonderStep step, RewardsState state, WonderDefinition def, int medalLevel, int month,
-            WonderPresence presence, bool showNotices)
+            WonderPresence presence, bool showNotices, Func<string, LandmarkOpen> openOf)
         {
             WonderRecord record = WonderRules.Find(state, def.Id);
 
@@ -80,6 +80,26 @@ namespace CityChallenges.Logic
                 return false;
             }
 
+            // The month of the done notice does not look at open or closed: the done notice comes first.
+            bool doneThisMonth = record != null && record.StartMonth >= 0 && def.BuildMonths > 0 && WonderRules.Elapsed(record, month) == def.BuildMonths;
+
+            // R10: a real landmark that is complete and has a lot. Closed shows one notice; open again, no notice.
+            if (record != null && !doneThisMonth && def.IsLandmark && def.IsReal && record.Lot != null && WonderRules.Complete(def, record, month) && openOf != null)
+            {
+                LandmarkOpen open = openOf(def.Id);
+                if (open == LandmarkOpen.Closed && !record.Lot.Closed)
+                {
+                    record.Lot.Closed = true;
+                    if (showNotices && state.Path == def.Path) step.Notices.Add(Wonder(NoticeKind.LandmarkClosed, def));
+                    step.Log.Add("Wonder " + def.Id + ": closed by the game, its benefit stops.");
+                }
+                else if (open == LandmarkOpen.Open && record.Lot.Closed)
+                {
+                    record.Lot.Closed = false;
+                    step.Log.Add("Wonder " + def.Id + ": open again, its benefit returns.");
+                }
+            }
+
             // A monument has no stages: no done notice and no fireworks.
             if (record != null && def.BuildMonths > 0 && record.StartMonth >= 0 && WonderRules.Elapsed(record, month) == def.BuildMonths)
             {
@@ -98,6 +118,8 @@ namespace CityChallenges.Logic
         /// </summary>
         private static bool ReadyNoticeDue(RewardsState state, WonderDefinition def, int medalLevel)
         {
+            // A landmark gives its notice only in the month of its path (the active path).
+            if (def.IsLandmark && state.Path != def.Path) return false;
             return PathsRules.EffectiveLevel(state, medalLevel) >= def.Level
                 && (!def.NeedsPath || state.Path != null)
                 && !state.AskedWonders.Contains(def.Id);

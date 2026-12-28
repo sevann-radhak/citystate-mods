@@ -398,15 +398,19 @@
     },
     {
       "key": "cc_guide.1",
-      "text": "Bienvenido a City Challenges. Haz clic en el botón de medalla de la barra de mods. Veinticuatro desafíos dan medallas de bronce, plata y oro."
+      "text": "Gana medallas de bronce, plata y oro en 24 desafíos. Haz clic en el botón de medalla de la barra de mods."
     },
     {
       "key": "cc_guide.2",
-      "text": "Las medallas suben tu nivel de alcalde, de 1 a 8. En el nivel 3, elige un camino con un pequeño beneficio mensual. Construye monumentos y, en el nivel 4, una maravilla del mundo."
+      "text": "Sigue hasta tres desafíos y se quedan en pantalla. No puedes perder: una medalla tardía solo es más pequeña."
     },
     {
       "key": "cc_guide.3",
-      "text": "Sigue hasta tres desafíos y se quedan en pantalla. No puedes perder un desafío. Una medalla tardía es simplemente más pequeña."
+      "text": "Las medallas suben tu nivel de alcalde, de 1 a 8. En el nivel 3, elige un camino con un pequeño beneficio mensual."
+    },
+    {
+      "key": "cc_guide.4",
+      "text": "Construye monumentos y, en el nivel 4, una maravilla del mundo. Cada uno paga un poco cada mes."
     },
     {
       "key": "cc_guide.next",
@@ -415,6 +419,10 @@
     {
       "key": "cc_guide.close",
       "text": "Cerrar"
+    },
+    {
+      "key": "cc_guide.title",
+      "text": "Te damos la bienvenida a City Challenges"
     },
     {
       "key": "cc_level.newcomer.title",
@@ -510,11 +518,11 @@
     },
     {
       "key": "cc_whatsnew.1",
-      "text": "Nuevo: dos monumentos más. Moái de la Isla de Pascua: nivel de alcalde 2. Torre de Pisa: nivel de alcalde 3."
+      "text": "Nuevo: edificios emblemáticos para tu camino, desde el nivel de alcalde 6. Por ejemplo, convierte una fábrica normal en la Fábrica de ladrillo."
     },
     {
-      "key": "cc_whatsnew.monuments",
-      "text": "También nuevo: el Obelisco egipcio, Stonehenge y el Faro de Alejandría."
+      "key": "cc_whatsnew.income",
+      "text": "Los monumentos ahora dan dinero cada mes."
     },
     {
       "key": "cc_path.locked",
@@ -610,7 +618,7 @@
     },
     {
       "key": "cc_path.limit",
-      "text": "Todo el dinero extra: como máximo 3 % de tus impuestos."
+      "text": "Beneficios del camino: máximo 3 % de tus impuestos. Monumentos: máximo 2 %."
     },
     {
       "key": "cc_path.off",
@@ -638,7 +646,7 @@
     },
     {
       "key": "cc_option.benefits",
-      "text": "Beneficios de la ciudad (según tu camino)"
+      "text": "Beneficios de la ciudad (camino y monumentos)"
     },
     {
       "key": "cc_wonder.open",
@@ -701,6 +709,18 @@
       "text": "En un parque, cuenta como monumento."
     },
     {
+      "key": "cc_wonder.income",
+      "text": "Paga {0} % de tus impuestos cada mes."
+    },
+    {
+      "key": "cc_wonder.lastIncome",
+      "text": "Ingreso de monumentos del último mes: +{0}"
+    },
+    {
+      "key": "cc_landmark.incomeSecond",
+      "text": "Solo un edificio emblemático paga ingresos."
+    },
+    {
       "key": "cc_notice.wonderReady",
       "text": "Nivel {0} de alcalde: ya puedes construir: {1}"
     },
@@ -754,7 +774,127 @@
     },
     {
       "key": "cc_whatsnew.older",
-      "text": "También nuevo: caminos de la ciudad, desde el nivel 3 de alcalde."
+      "text": "También nuevo: caminos de la ciudad desde el nivel 3, cuatro monumentos y el Faro de Alejandría. Los monumentos dan dinero cada mes."
+    },
+    {
+      "key": "cc_whatsnew.from13",
+      "text": "También nuevo: los Moái y la Torre de Pisa. Los monumentos ahora dan dinero cada mes."
+    },
+    {
+      "key": "cc_whatsnew.from12",
+      "text": "También nuevo: cuatro monumentos y el Faro de Alejandría. Dan dinero cada mes."
+    },
+    {
+      "key": "cc_landmark.kind",
+      "text": "Edificio emblemático"
+    },
+    {
+      "key": "cc_wonder.factory.name",
+      "text": "Fábrica de ladrillo"
+    },
+    {
+      "key": "cc_wonder.market.name",
+      "text": "Mercado de Les Halles"
+    },
+    {
+      "key": "cc_wonder.offices.name",
+      "text": "Edificio Wainwright"
+    },
+    {
+      "key": "cc_wonder.palmhouse.name",
+      "text": "Casa de las Palmeras"
+    },
+    {
+      "key": "cc_wonder.library.name",
+      "text": "Cámara Radcliffe"
+    },
+    {
+      "key": "cc_wonder.arch.name",
+      "text": "Arco de Triunfo"
+    },
+    {
+      "key": "cc_landmark.effect",
+      "text": "Al completarse, tu camino {0} paga {1} % en lugar de {2} %."
+    },
+    {
+      "key": "cc_landmark.effectReal",
+      "text": "Conserva su personal y su trabajo. Mientras está abierto, tu camino {0} paga {1} % en lugar de {2} %."
+    },
+    {
+      "key": "cc_landmark.second",
+      "text": "Tu camino ya tiene este beneficio por otro edificio emblemático."
+    },
+    {
+      "key": "cc_landmark.needsBuilding",
+      "text": "Primero construye: {0}, con {1} x {2} m libres de estacionamiento."
+    },
+    {
+      "key": "cc_landmark.building.industry",
+      "text": "fábrica"
+    },
+    {
+      "key": "cc_landmark.building.shops",
+      "text": "edificio comercial"
+    },
+    {
+      "key": "cc_landmark.building.offices",
+      "text": "edificio de oficinas"
+    },
+    {
+      "key": "cc_landmark.building.university",
+      "text": "universidad"
+    },
+    {
+      "key": "cc_landmark.choose",
+      "text": "Elegir el edificio"
+    },
+    {
+      "key": "cc_landmark.confirm",
+      "text": "¿Convertir este edificio en emblemático por {0}?"
+    },
+    {
+      "key": "cc_landmark.wrongKind",
+      "text": "Edificio equivocado. Se necesita: {0}."
+    },
+    {
+      "key": "cc_landmark.tooSmall",
+      "text": "Muy pequeño: se necesitan {0} x {1} m libres de estacionamiento."
+    },
+    {
+      "key": "cc_landmark.notOpen",
+      "text": "Debe estar abierto y tener personal."
+    },
+    {
+      "key": "cc_landmark.complete",
+      "text": "Completo."
+    },
+    {
+      "key": "cc_landmark.closed",
+      "text": "Cerrado: sin beneficio hasta que abra de nuevo."
+    },
+    {
+      "key": "cc_landmark.asleep",
+      "text": "Completo. Su beneficio necesita el camino {0}."
+    },
+    {
+      "key": "cc_landmark.back",
+      "text": "Volver a normal"
+    },
+    {
+      "key": "cc_landmark.backConfirm",
+      "text": "Confirmar: sin reembolso"
+    },
+    {
+      "key": "cc_notice.landmarkReady",
+      "text": "Nivel de alcalde {0}: ya puedes construir un edificio emblemático de tu camino: {1}"
+    },
+    {
+      "key": "cc_notice.landmarkDone",
+      "text": "Tu ciudad completó un edificio emblemático: {0}"
+    },
+    {
+      "key": "cc_notice.landmarkClosed",
+      "text": "{0}: está cerrado. Su beneficio se detiene hasta que abra de nuevo."
     }
   ]
 }

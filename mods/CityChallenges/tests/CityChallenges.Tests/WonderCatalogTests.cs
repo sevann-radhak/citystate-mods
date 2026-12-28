@@ -25,7 +25,7 @@ namespace CityChallenges.Tests
         public void The_real_file_has_the_five_entries_in_the_order_of_the_levels_with_their_values()
         {
             WonderCatalog catalog = WonderCatalog.Parse(RealFile());
-            Assert.Equal(5, catalog.Wonders.Count);
+            Assert.Equal(11, catalog.Wonders.Count);
             Assert.Equal("obelisk", catalog.Wonders[0].Id);
             Assert.Equal("stonehenge", catalog.Wonders[1].Id);
             Assert.Equal("moai", catalog.Wonders[2].Id);
@@ -65,6 +65,58 @@ namespace CityChallenges.Tests
         }
 
         [Fact]
+        public void The_six_landmarks_follow_the_lighthouse_with_their_paths_and_buildings()
+        {
+            WonderCatalog catalog = WonderCatalog.Parse(RealFile());
+            var expected = new[]
+            {
+                new[] { "factory", "industry", "industry" },
+                new[] { "market", "commerce", "shops" },
+                new[] { "offices", "commerce", "offices" },
+                new[] { "palmhouse", "middle", "none" },
+                new[] { "library", "education", "university" },
+                new[] { "arch", "traffic", "none" }
+            };
+            for (int i = 0; i < expected.Length; i++)
+            {
+                WonderDefinition landmark = catalog.Wonders[5 + i];
+                Assert.Equal(expected[i][0], landmark.Id);
+                Assert.True(landmark.IsLandmark);
+                Assert.Equal(expected[i][1], landmark.Path);
+                Assert.Equal(expected[i][2], landmark.Building);
+                Assert.Equal(1, landmark.PathPoint);
+                Assert.Equal(6, landmark.Level);
+                Assert.Equal(40, landmark.IncomeShare);
+                Assert.Equal(4, landmark.PriceMonths);
+                Assert.Equal(150000, landmark.MinPrice);
+                Assert.True(landmark.NeedsPath);
+                Assert.Equal(new[] { 6 }, landmark.StageMonths);
+                Assert.Equal(expected[i][2] != "none", landmark.IsReal);
+            }
+        }
+
+        [Theory]
+        [InlineData("\"path\": \"nope\", ")]
+        [InlineData("\"path\": \"industry\", \"building\": \"castle\", ")]
+        [InlineData("\"path\": \"industry\", \"building\": \"shops\", \"pathPoint\": -1, ")]
+        public void A_bad_landmark_field_stops_the_file_with_the_id(string bad)
+        {
+            string json = "{\"format\":\"city-wonders\",\"version\":1,\"wonders\":[{\"id\":\"bad_landmark\",\"kind\":\"landmark\",\"level\":6," +
+                bad + "\"incomeShare\":40,\"priceMonths\":4,\"minPrice\":150000,\"needsPath\":true,\"stageMonths\":[6]}]}";
+            var error = Assert.Throws<FormatException>(() => WonderCatalog.Parse(json));
+            Assert.Contains("bad_landmark", error.Message);
+        }
+
+        [Fact]
+        public void A_path_on_a_monument_stops_the_file()
+        {
+            string json = "{\"format\":\"city-wonders\",\"version\":1,\"wonders\":[{\"id\":\"obelisk\",\"kind\":\"monument\",\"level\":0,\"path\":\"industry\"," +
+                "\"incomeShare\":5,\"priceMonths\":0,\"minPrice\":10000,\"needsPath\":false,\"stageMonths\":[]}]}";
+            var error = Assert.Throws<FormatException>(() => WonderCatalog.Parse(json));
+            Assert.Contains("obelisk", error.Message);
+        }
+
+        [Fact]
         public void The_lighthouse_keeps_its_values_and_needs_a_path()
         {
             WonderDefinition lighthouse = WonderCatalog.Parse(RealFile()).Find("lighthouse");
@@ -89,7 +141,7 @@ namespace CityChallenges.Tests
         public void A_monument_with_level_zero_and_no_stages_is_accepted()
         {
             WonderDefinition def = WonderCatalog.Parse(One(
-                "{\"id\":\"a\",\"kind\":\"monument\",\"level\":0,\"needsPath\":false,\"priceMonths\":0,\"minPrice\":10000,\"stageMonths\":[]}")).Find("a");
+                "{\"id\":\"a\",\"incomeShare\":5,\"kind\":\"monument\",\"level\":0,\"needsPath\":false,\"priceMonths\":0,\"minPrice\":10000,\"stageMonths\":[]}")).Find("a");
             Assert.True(def.IsMonument);
             Assert.Equal(0, def.Level);
             Assert.Equal(0, def.BuildMonths);
@@ -99,7 +151,7 @@ namespace CityChallenges.Tests
         public void A_wonder_defaults_are_read_from_the_file_fields()
         {
             WonderDefinition def = WonderCatalog.Parse(One(
-                "{\"id\":\"a\",\"kind\":\"wonder\",\"level\":4,\"needsPath\":true,\"priceMonths\":3,\"minPrice\":0,\"stageMonths\":[2]}")).Find("a");
+                "{\"id\":\"a\",\"incomeShare\":30,\"kind\":\"wonder\",\"level\":4,\"needsPath\":true,\"priceMonths\":3,\"minPrice\":0,\"stageMonths\":[2]}")).Find("a");
             Assert.False(def.IsMonument);
             Assert.True(def.NeedsPath);
         }

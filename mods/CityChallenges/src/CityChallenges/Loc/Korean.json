@@ -398,15 +398,19 @@
     },
     {
       "key": "cc_guide.1",
-      "text": "City Challenges에 오신 것을 환영합니다. 모드 막대의 메달 버튼을 클릭하세요. 24개의 도전 과제에서 동메달, 은메달, 금메달을 얻을 수 있습니다."
+      "text": "24개의 도전 과제에서 동메달, 은메달, 금메달을 얻으세요. 모드 막대의 메달 버튼을 클릭하세요."
     },
     {
       "key": "cc_guide.2",
-      "text": "메달은 시장 레벨을 1부터 8까지 올립니다. 레벨 3에서는 매달 작은 혜택을 주는 진로를 고르세요. 기념물을 건설하고, 레벨 4에서는 세계 불가사의를 건설하세요."
+      "text": "도전 과제 최대 세 개를 따라가면 화면에 남습니다. 질 수 없습니다. 늦은 메달은 그냥 더 작을 뿐입니다."
     },
     {
       "key": "cc_guide.3",
-      "text": "도전 과제를 최대 3개까지 추적할 수 있으며, 화면에 계속 표시됩니다. 도전에서 질 수는 없습니다. 늦게 받은 메달은 그저 더 작은 메달일 뿐입니다."
+      "text": "메달은 시장 레벨을 1에서 8까지 올립니다. 레벨 3에서는 매달 작은 혜택이 있는 경로를 고르세요."
+    },
+    {
+      "key": "cc_guide.4",
+      "text": "기념물을 짓고, 레벨 4에서는 세계 불가사의를 지으세요. 각각 매달 조금씩 수익을 냅니다."
     },
     {
       "key": "cc_guide.next",
@@ -415,6 +419,10 @@
     {
       "key": "cc_guide.close",
       "text": "닫기"
+    },
+    {
+      "key": "cc_guide.title",
+      "text": "City Challenges에 오신 것을 환영합니다"
     },
     {
       "key": "cc_level.newcomer.title",
@@ -510,11 +518,11 @@
     },
     {
       "key": "cc_whatsnew.1",
-      "text": "새 기능: 기념물 두 개가 추가되었습니다. 이스터섬 모아이: 시장 레벨 2. 피사의 사탑: 시장 레벨 3."
+      "text": "새 기능: 시장 레벨 6부터 도시 경로의 랜드마크를 지을 수 있습니다. 예를 들어 평범한 공장을 벽돌 공장으로 바꾸세요."
     },
     {
-      "key": "cc_whatsnew.monuments",
-      "text": "또한 새로 추가: 이집트 오벨리스크, 스톤헨지, 알렉산드리아의 등대."
+      "key": "cc_whatsnew.income",
+      "text": "이제 기념물이 매달 돈을 벌어들입니다."
     },
     {
       "key": "cc_path.locked",
@@ -610,7 +618,7 @@
     },
     {
       "key": "cc_path.limit",
-      "text": "모든 금전 혜택 합계: 세수의 최대 3%."
+      "text": "진로 혜택: 세수의 최대 3%. 기념물: 최대 2%."
     },
     {
       "key": "cc_path.off",
@@ -638,7 +646,7 @@
     },
     {
       "key": "cc_option.benefits",
-      "text": "도시 혜택 (진로에 따라)"
+      "text": "도시 혜택 (진로와 기념물)"
     },
     {
       "key": "cc_wonder.open",
@@ -701,6 +709,18 @@
       "text": "공원에서는 기념물로 계산됩니다."
     },
     {
+      "key": "cc_wonder.income",
+      "text": "매달 세수의 {0}%를 벌어들입니다."
+    },
+    {
+      "key": "cc_wonder.lastIncome",
+      "text": "지난달 기념물 수입: +{0}"
+    },
+    {
+      "key": "cc_landmark.incomeSecond",
+      "text": "랜드마크는 하나만 수입을 냅니다."
+    },
+    {
       "key": "cc_notice.wonderReady",
       "text": "시장 레벨 {0}: 건설할 수 있습니다: {1}"
     },
@@ -754,7 +774,127 @@
     },
     {
       "key": "cc_whatsnew.older",
-      "text": "또한 새로 추가: 시장 레벨 3부터 도시 진로."
+      "text": "새로운 기능도 있습니다: 시장 레벨 3부터 도시 경로, 기념물 네 개, 알렉산드리아 등대. 기념물은 매달 돈을 법니다."
+    },
+    {
+      "key": "cc_whatsnew.from13",
+      "text": "새로운 기능도 있습니다: 모아이와 피사의 사탑. 이제 기념물이 매달 돈을 법니다."
+    },
+    {
+      "key": "cc_whatsnew.from12",
+      "text": "새로운 기능도 있습니다: 기념물 네 개와 알렉산드리아 등대. 매달 돈을 법니다."
+    },
+    {
+      "key": "cc_landmark.kind",
+      "text": "랜드마크"
+    },
+    {
+      "key": "cc_wonder.factory.name",
+      "text": "벽돌 공장"
+    },
+    {
+      "key": "cc_wonder.market.name",
+      "text": "레 알 시장"
+    },
+    {
+      "key": "cc_wonder.offices.name",
+      "text": "웨인라이트 빌딩"
+    },
+    {
+      "key": "cc_wonder.palmhouse.name",
+      "text": "팜 하우스"
+    },
+    {
+      "key": "cc_wonder.library.name",
+      "text": "래드클리프 카메라"
+    },
+    {
+      "key": "cc_wonder.arch.name",
+      "text": "개선문"
+    },
+    {
+      "key": "cc_landmark.effect",
+      "text": "완성되면 {0} 경로는 {2}% 대신 {1}%를 지급합니다."
+    },
+    {
+      "key": "cc_landmark.effectReal",
+      "text": "직원과 일이 그대로 유지됩니다. 열려 있는 동안 {0} 경로는 {2}% 대신 {1}%를 지급합니다."
+    },
+    {
+      "key": "cc_landmark.second",
+      "text": "경로는 다른 랜드마크를 통해 이 혜택을 이미 받고 있습니다."
+    },
+    {
+      "key": "cc_landmark.needsBuilding",
+      "text": "먼저 건설: {0}, 주차 공간을 뺀 {1} x {2} m의 여유 공간이 필요합니다."
+    },
+    {
+      "key": "cc_landmark.building.industry",
+      "text": "공장"
+    },
+    {
+      "key": "cc_landmark.building.shops",
+      "text": "상점 건물"
+    },
+    {
+      "key": "cc_landmark.building.offices",
+      "text": "사무실 건물"
+    },
+    {
+      "key": "cc_landmark.building.university",
+      "text": "대학교"
+    },
+    {
+      "key": "cc_landmark.choose",
+      "text": "건물 선택"
+    },
+    {
+      "key": "cc_landmark.confirm",
+      "text": "{0}에 이 건물을 랜드마크로 만들까요?"
+    },
+    {
+      "key": "cc_landmark.wrongKind",
+      "text": "잘못된 건물입니다. 필요: {0}."
+    },
+    {
+      "key": "cc_landmark.tooSmall",
+      "text": "너무 작음: 주차 공간을 뺀 {0} x {1} m가 필요합니다."
+    },
+    {
+      "key": "cc_landmark.notOpen",
+      "text": "열려 있고 직원이 있어야 합니다."
+    },
+    {
+      "key": "cc_landmark.complete",
+      "text": "완료."
+    },
+    {
+      "key": "cc_landmark.closed",
+      "text": "폐쇄됨: 다시 열릴 때까지 혜택이 없습니다."
+    },
+    {
+      "key": "cc_landmark.asleep",
+      "text": "완료. 이 혜택에는 {0} 경로가 필요합니다."
+    },
+    {
+      "key": "cc_landmark.back",
+      "text": "원래대로"
+    },
+    {
+      "key": "cc_landmark.backConfirm",
+      "text": "확인 (환불 없음)"
+    },
+    {
+      "key": "cc_notice.landmarkReady",
+      "text": "시장 레벨 {0}: 경로의 랜드마크를 지을 수 있습니다: {1}"
+    },
+    {
+      "key": "cc_notice.landmarkDone",
+      "text": "도시가 랜드마크를 완성했습니다: {0}"
+    },
+    {
+      "key": "cc_notice.landmarkClosed",
+      "text": "{0}이(가) 폐쇄되었습니다. 다시 열릴 때까지 경로 혜택이 멈춥니다."
     }
   ]
 }

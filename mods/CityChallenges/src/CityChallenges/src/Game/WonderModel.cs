@@ -80,7 +80,10 @@ namespace CityChallenges.Game
         public int Stage;
         public GameObject Holder;
         public GameObject Root;
-        public Renderer Base, Near, Far, Close;
+        public Renderer Base, Near, Far;
+
+        /// <summary>The near mesh of the last stage, in parts. Empty until all parts are made and enabled in one step.</summary>
+        public readonly List<Renderer> Close = new List<Renderer>();
 
         /// <summary>Every mesh and picture this model made on its own (not the shared pictures). Destroyed with it.</summary>
         public readonly List<UnityEngine.Object> Owned = new List<UnityEngine.Object>();
@@ -238,15 +241,20 @@ namespace CityChallenges.Game
 
         private static void RefreshOne(RewardsState state, WonderCatalog catalog, MonumentModel row, int month)
         {
+            WonderDefinition definition = catalog.Find(row.Id);
+            if (definition == null) return;
+            if (definition.IsReal)
+            {
+                RefreshLandmark(state, definition, row, month);
+                return;
+            }
+
             PropEntry entry;
             if (!WonderSlabs.TryFind(row.Id, out entry) || !WonderSlabs.ShowsModel(row.Id))
             {
                 Drop(row.Id);
                 return;
             }
-
-            WonderDefinition definition = catalog.Find(row.Id);
-            if (definition == null) return;
 
             WonderRecord record = WonderRules.Find(state, row.Id);
             int stage = record == null ? row.Stages : WonderRules.StageOf(definition, record, month);
@@ -257,6 +265,39 @@ namespace CityChallenges.Game
 
             Drop(row.Id);
             ShowOn(row, entry.go, stage, row.Id, withClose: stage == row.Stages);
+        }
+
+        /// <summary>
+        /// A real landmark: its model stands on its lot (see <see cref="Landmarks"/>). An unknown presence keeps what is shown;
+        /// an absent lot drops the model.
+        /// </summary>
+        private static void RefreshLandmark(RewardsState state, WonderDefinition definition, MonumentModel row, int month)
+        {
+            if (!WonderSlabs.ShowsModel(row.Id))
+            {
+                Landmarks.NoteOnce(row.Id, "City Challenges landmark " + row.Id + ": its model files are missing; the normal building stays.");
+                return;
+            }
+            WonderRecord record = WonderRules.Find(state, row.Id);
+            WonderPresence presence = Landmarks.Presence(record);
+            if (presence == WonderPresence.Unknown || Landmarks.Failed(row.Id)) return;
+            if (presence == WonderPresence.Absent)
+            {
+                Drop(row.Id);
+                Landmarks.Remove(row.Id);
+                return;
+            }
+
+            int stage = Math.Max(1, Math.Min(row.Stages, WonderRules.StageOf(definition, record, month)));
+            ShownModel current;
+            if (shown.TryGetValue(row.Id, out current) && current.Stage == stage && Landmarks.HolderOf(row.Id) != null) return;
+
+            LotUnit lot = Landmarks.Find(record.Lot);
+            Drop(row.Id);
+            LandmarkSpot spot;
+            double lift;
+            if (lot == null || !Landmarks.SpotFor(row.Id, row, lot, out spot, out lift)) return;
+            Landmarks.Show(row.Id, row, lot, spot, lift, stage);
         }
 
         /// <summary>Starts the model of a stage on a holder: the base now, the pictures and the meshes in steps.</summary>
@@ -339,7 +380,7 @@ namespace CityChallenges.Game
         internal static void SetLevels(ShownModel model, MonumentModel row)
         {
             var levels = new List<LOD>();
-            if (model.Close != null) levels.Add(new LOD(row.Close, new[] { model.Close }));
+            if (model.Close.Count > 0) levels.Add(new LOD(row.Close, model.Close.ToArray()));
             if (model.Near != null) levels.Add(new LOD(row.Normal, new[] { model.Near }));
             if (model.Far != null) levels.Add(new LOD(0.0001f, new[] { model.Far }));
 
@@ -347,6 +388,27 @@ namespace CityChallenges.Game
             if (group == null) group = model.Root.AddComponent<LODGroup>();
             group.SetLODs(levels.ToArray());
             group.RecalculateBounds();
+        }
+
+        /// <summary>The lamps of a landmark are lit unless it is closed (R10).</summary>
+        private static bool LampsLit(string id)
+        {
+            RewardsState state = ChallengeRunner.Current == null ? null : ChallengeRunner.Current.PathState;
+            if (state == null) return false;
+            WonderDefinition definition = CityChallengesMod.Wonders == null ? null : CityChallengesMod.Wonders.Find(id);
+            if (definition == null || !definition.IsReal) return true;
+            return Landmarks.Open(WonderRules.Find(state, id)) != LandmarkOpen.Closed;
+        }
+
+        /// <summary>A lamp: a light at its place, moved 0.4 m along -Z of the model, with no flame.</summary>
+        private static void AddLamps(MonumentModel row, ShownModel model, List<WonderFire.Spot> places)
+        {
+            Vector3 back = model.Holder.transform.TransformDirection(Vector3.back) * 0.4f;
+            foreach (LampSpot lamp in row.Lamps)
+            {
+                Vector3 at = model.Holder.transform.TransformPoint(lamp.X, lamp.Y, lamp.Z) + back;
+                places.Add(new WonderFire.Spot(at, false, model.Holder, lamp: true));
+            }
         }
 
         /// <summary>The fires of the monuments in the city at their last stage, in world places. The city models only.</summary>
@@ -362,6 +424,8 @@ namespace CityChallenges.Game
                     Vector3 at = model.Holder.transform.TransformPoint(fire.X, fire.Y, fire.Z);
                     places.Add(new WonderFire.Spot(at, fire.Large, model.Holder));
                 }
+                // A closed real landmark is dark: no lamps.
+                if (LampsLit(row.Id)) AddLamps(row, model, places);
             }
             WonderFire.Refresh(places);
         }
@@ -421,7 +485,8 @@ namespace CityChallenges.Game
             if (files == null) yield break;
 
             // One step for each frame. A step that fails gives one warning; the base stays.
-            long colour = 0, mask = 0, far = 0, normal = 0, close = 0;
+            long colour = 0, mask = 0, far = 0, normal = 0, close = 0, enable = 0;
+            int closeCount = 0;
             MonumentPictures pictures = WonderModel.PicturesOf(name);
             Stopwatch step = Stopwatch.StartNew();
             if (!needPictures && pictures.FootMaterial != null && model.Base != null) model.Base.sharedMaterial = pictures.FootMaterial;
@@ -466,26 +531,55 @@ namespace CityChallenges.Game
 
             if (withClose)
             {
-                // The close mesh: only the last stage has one. It is read in a task, then added as the first level.
-                Task<MeshArrays> closeRead = Task.Run(() => MeshArrays.From(ReadMesh(folder, "stage" + model.Stage + "_close.gz.txt", true)));
+                // The close mesh: only the last stage has one. It is divided into parts in a task. Each part is made in its own
+                // step, disabled. When all of them exist, they are enabled in one step and become the first level.
+                Task<List<MeshArrays>> closeRead = Task.Run(() => ReadClose(folder, model.Stage));
                 yield return new WaitUntil(() => closeRead.IsCompleted);
                 if (!WonderModel.IsCurrent(model)) yield break;
-                MeshArrays closeData = ResultOf(closeRead, name);
-                if (closeData == null) yield break;
+                List<MeshArrays> closeParts = ResultOfParts(closeRead, name);
+                if (closeParts == null) yield break;
+
+                var renderers = new List<Renderer>();
+                closeCount = closeParts.Count;
+                for (int i = 0; i < closeParts.Count; i++)
+                {
+                    MeshArrays data = closeParts[i];
+                    string partName = "close " + (i + 1);
+                    step.Restart();
+                    if (!Step(name, "close part " + (i + 1), () =>
+                    {
+                        Mesh mesh = WonderModel.ToMesh(data, "CC " + name + " " + partName, readable: false);
+                        model.Owned.Add(mesh);
+                        Renderer part = WonderModel.Part(model, partName, mesh, pictures.Stone);
+                        part.enabled = false;
+                        renderers.Add(part);
+                    }, "The normal mesh stays.")) yield break;
+                    close = Math.Max(close, step.ElapsedMilliseconds);
+                    yield return null;
+                    if (!WonderModel.IsCurrent(model)) yield break;
+                }
 
                 step.Restart();
-                if (!Step(name, "close mesh", () =>
+                if (!Step(name, "close parts", () =>
                 {
-                    Mesh mesh = WonderModel.ToMesh(closeData, "CC " + name + " close", readable: false);
-                    model.Owned.Add(mesh);
-                    model.Close = WonderModel.Part(model, "close", mesh, pictures.Stone);
-                    WonderModel.SetLevels(model, row);
-                })) yield break;
-                close = step.ElapsedMilliseconds;
+                    try
+                    {
+                        foreach (Renderer part in renderers) part.enabled = true;
+                        model.Close.AddRange(renderers);
+                        WonderModel.SetLevels(model, row);
+                    }
+                    catch
+                    {
+                        foreach (Renderer part in renderers) part.enabled = false;
+                        model.Close.Clear();
+                        throw;
+                    }
+                }, "The normal mesh stays.")) yield break;
+                enable = step.ElapsedMilliseconds;
             }
 
-            long longest = Math.Max(Math.Max(colour, mask), Math.Max(Math.Max(far, normal), close));
-            string closeText = withClose ? ", close " + close : string.Empty;
+            long longest = Math.Max(Math.Max(Math.Max(colour, mask), Math.Max(far, normal)), Math.Max(close, enable));
+            string closeText = withClose ? ", close " + close + " in " + closeCount + " parts" : string.Empty;
             string afterText = withClose ? ", close mesh after " + watch.ElapsedMilliseconds + " ms" : string.Empty;
             ModLog.Info("City Challenges wonder " + name + ": model ready, longest step " + longest + " ms (colour " + colour + ", mask " + mask
                 + ", far " + far + ", normal " + normal + closeText + ")" + afterText);
@@ -554,7 +648,7 @@ namespace CityChallenges.Game
         }
 
         /// <summary>Runs one step. False when it failed, after one warning.</summary>
-        private static bool Step(string name, string what, Action action)
+        private static bool Step(string name, string what, Action action, string stays = "The base stays.")
         {
             try
             {
@@ -563,7 +657,7 @@ namespace CityChallenges.Game
             }
             catch (Exception error)
             {
-                ModLog.Warning("City Challenges wonder " + name + ": the " + what + " could not be made (" + error.Message + "). The base stays.");
+                ModLog.Warning("City Challenges wonder " + name + ": the " + what + " could not be made (" + error.Message + "). " + stays);
                 return false;
             }
         }
@@ -646,7 +740,16 @@ namespace CityChallenges.Game
             }
         }
 
-        private static MeshArrays ResultOf(Task<MeshArrays> task, string name)
+        /// <summary>Reads the near mesh of a stage and divides it into parts of at most MeshParts.MaxPoints points. Runs in a task.</summary>
+        private static List<MeshArrays> ReadClose(string folder, int stage)
+        {
+            MeshData whole = ReadMesh(folder, "stage" + stage + "_close.gz.txt", true);
+            var parts = new List<MeshArrays>();
+            foreach (MeshData part in MeshParts.Split(whole, MeshParts.MaxPoints)) parts.Add(MeshArrays.From(part));
+            return parts;
+        }
+
+        private static List<MeshArrays> ResultOfParts(Task<List<MeshArrays>> task, string name)
         {
             try
             {

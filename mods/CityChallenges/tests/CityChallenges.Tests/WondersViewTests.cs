@@ -160,13 +160,14 @@ namespace CityChallenges.Tests
             WonderCard card = Lighthouse(City(), Facts());
 
             Assert.Equal("Lighthouse of Alexandria", card.Name);
-            Assert.Equal("In a park, it counts as a monument.", card.EffectText);
+            Assert.Equal("In a park, it counts as a monument.\nIt pays " + WondersView.IncomeText(30) + " % of your tax income each month.", card.EffectText);
         }
 
         [Fact]
         public void The_cards_follow_the_order_of_the_file()
         {
-            Assert.Equal(new[] { "obelisk", "stonehenge", "moai", "pisa", "lighthouse" }, Cards(City(), Facts()).Select(c => c.Id).ToArray());
+            // The city's path is Industry: the Brick Factory has a card (R1); the other landmarks have none.
+            Assert.Equal(new[] { "obelisk", "stonehenge", "moai", "pisa", "lighthouse", "factory" }, Cards(City(), Facts()).Select(c => c.Id).ToArray());
         }
 
         [Fact]
@@ -190,7 +191,7 @@ namespace CityChallenges.Tests
 
             Assert.Equal(WonderStatus.Complete, obelisk.Status);
             Assert.Equal("It is in your city.", obelisk.StatusText);
-            Assert.Equal("In a park, it counts as a monument.", obelisk.EffectText);
+            Assert.Equal("In a park, it counts as a monument.\nIt pays " + WondersView.IncomeText(5) + " % of your tax income each month.", obelisk.EffectText);
             Assert.Equal("Monument", obelisk.KindText);
             Assert.Equal("Egyptian Obelisk", obelisk.Name);
         }
@@ -258,8 +259,8 @@ namespace CityChallenges.Tests
         [Fact]
         public void The_line_rule_6_shows_the_first_card_that_is_not_known()
         {
-            // Everything is unknown: the first card of the file (the Obelisk) gives its name alone.
-            var cards = Cards(City(), Facts(WonderPresence.Unknown));
+            // Everything is unknown: the first card of the file (the Obelisk) gives its name alone. The level is 6, so the factory is not locked.
+            var cards = Cards(City(highest: 6), Facts(WonderPresence.Unknown));
             Assert.Equal("Egyptian Obelisk", WondersView.Line(cards));
         }
 
@@ -272,8 +273,10 @@ namespace CityChallenges.Tests
             state.Wonders.Add(new WonderRecord { Id = "moai", StartMonth = 100 });
             state.Wonders.Add(new WonderRecord { Id = "pisa", StartMonth = 100 });
             state.Wonders.Add(new WonderRecord { Id = "lighthouse", StartMonth = 100 });
+            state.Wonders.Add(new WonderRecord { Id = "factory", StartMonth = 100 });
             var cards = Cards(state, Facts(WonderPresence.Unknown, month: 108));
-            Assert.Equal("Lighthouse of Alexandria: Complete. The fire is burning.", WondersView.Line(cards));
+            // The factory is the last card of the file, complete: its line is its name and "Complete.".
+            Assert.Equal("Brick Factory: Complete.", WondersView.Line(cards));
         }
 
         [Fact]
@@ -345,7 +348,7 @@ namespace CityChallenges.Tests
         [Fact]
         public void The_line_is_the_name_alone_when_the_state_text_is_empty()
         {
-            var cards = Cards(City(), Facts(WonderPresence.Unknown));
+            var cards = Cards(City(highest: 6), Facts(WonderPresence.Unknown));
             Assert.Equal("Egyptian Obelisk", WondersView.Line(cards));
         }
     }

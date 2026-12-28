@@ -10,7 +10,7 @@ namespace CityChallenges.Core
         public const string Name = "City Challenges";
 
         /// <summary>The version of the mod, as in mod.json and the project file (a unit test keeps them equal).</summary>
-        public const string Version = "1.4.0";
+        public const string Version = "1.5.0";
 
         /// <summary>English title of the update tutorial. Always carries the mod name and the version.</summary>
         public static string WhatsNewTitle
@@ -70,6 +70,8 @@ namespace CityChallenges.Core
         public const string Guide1 = "guide.1";
         public const string Guide2 = "guide.2";
         public const string Guide3 = "guide.3";
+        public const string Guide4 = "guide.4";
+        public const string GuideTitle = "guide.title";
         public const string GuideNext = "guide.next";
         public const string GuideClose = "guide.close";
 
@@ -89,7 +91,9 @@ namespace CityChallenges.Core
         public const string OptionYearly = "option.yearly";
         public const string WhatsNewTitle = "whatsnew.title";
         public const string WhatsNew1 = "whatsnew.1";
-        public const string WhatsNewMonuments = "whatsnew.monuments";
+        public const string WhatsNewIncome = "whatsnew.income";
+        public const string WhatsNewFrom13 = "whatsnew.from13";
+        public const string WhatsNewFrom12 = "whatsnew.from12";
 
         public const string PathLocked = "path.locked";
         public const string PathNone = "path.none";
@@ -127,6 +131,8 @@ namespace CityChallenges.Core
         public const string WonderShow = "wonder.show";
         public const string WonderMove = "wonder.move";
         public const string WonderEffect = "wonder.effect";
+        public const string WonderIncome = "wonder.income";
+        public const string WonderLastIncome = "wonder.lastIncome";
         public const string NoticeWonderReady = "notice.wonderReady";
         public const string NoticeWonderDone = "notice.wonderDone";
         public const string NoticeWonderGone = "notice.wonderGone";
@@ -137,6 +143,25 @@ namespace CityChallenges.Core
         public const string MonumentComplete = "monument.complete";
         public const string MonumentEffect = "monument.effect";
         public const string NoticeMonumentReady = "notice.monumentReady";
+        public const string LandmarkKind = "landmark.kind";
+        public const string LandmarkEffect = "landmark.effect";
+        public const string LandmarkEffectReal = "landmark.effectReal";
+        public const string LandmarkSecond = "landmark.second";
+        public const string LandmarkIncomeSecond = "landmark.incomeSecond";
+        public const string LandmarkNeedsBuilding = "landmark.needsBuilding";
+        public const string LandmarkChoose = "landmark.choose";
+        public const string LandmarkConfirm = "landmark.confirm";
+        public const string LandmarkWrongKind = "landmark.wrongKind";
+        public const string LandmarkTooSmall = "landmark.tooSmall";
+        public const string LandmarkNotOpen = "landmark.notOpen";
+        public const string LandmarkComplete = "landmark.complete";
+        public const string LandmarkClosed = "landmark.closed";
+        public const string LandmarkAsleep = "landmark.asleep";
+        public const string LandmarkBack = "landmark.back";
+        public const string LandmarkBackConfirm = "landmark.backConfirm";
+        public const string NoticeLandmarkReady = "notice.landmarkReady";
+        public const string NoticeLandmarkDone = "notice.landmarkDone";
+        public const string NoticeLandmarkClosed = "notice.landmarkClosed";
 
         /// <summary>Every fixed key. A test checks that the English file has each one.</summary>
         public static readonly string[] Fixed =
@@ -147,7 +172,7 @@ namespace CityChallenges.Core
             NoticeMedalWithHelp, NoticeChapterGold, NoticeHistory, NoticePrize, ChapterClosed, OptionPanel,
             OptionNotices, OptionPrize,
             WindowNow, WindowWaiting, WindowUnreadable, NoticeFileNotOpened, TierAnyYear, TierBefore, TierMonths, LaterSafe, LaterRails,
-            LaterGateway, LaterVisitors, KeyWindow, OptionGuide, Guide1, Guide2, Guide3, GuideNext, GuideClose,
+            LaterGateway, LaterVisitors, KeyWindow, OptionGuide, Guide1, Guide2, Guide3, Guide4, GuideTitle, GuideNext, GuideClose,
             LevelNone, LevelLine, LevelLineWithHelp, LevelPoints, LevelPointsTop, LevelStart, LevelNextTitle,
             LevelNextFirstFireworks, LevelNextFireworks, LevelTop, NoticeLevelUp, NoticeHistoryLevel, NoticeYearly,
             OptionYearly, WhatsNewTitle, WhatsNew1,
@@ -155,9 +180,13 @@ namespace CityChallenges.Core
             PathInterest, PathFestival, PathChangeRule, PathChangeIn, PathLimit, PathOff, PathUnreadable, PathLastInterest,
             NoticeChoosePath, NoticePathChosen, NoticeFestival, OptionBenefits,
             WonderOpen, WonderLocked, WonderNeedsPath, WonderReady, WonderBuilding, WonderComplete, WonderPrice, WonderNoMoney,
-            WonderChoosePlace, WonderConfirm, WonderBlocked, WonderShow, WonderMove, WonderEffect,
-            NoticeWonderReady, NoticeWonderDone, NoticeWonderGone, WhatsNewOlder, WhatsNewMonuments,
-            WonderTitle, WonderKind, MonumentKind, MonumentComplete, MonumentEffect, NoticeMonumentReady
+            WonderChoosePlace, WonderConfirm, WonderBlocked, WonderShow, WonderMove, WonderEffect, WonderIncome, WonderLastIncome,
+            NoticeWonderReady, NoticeWonderDone, NoticeWonderGone, WhatsNewOlder, WhatsNewIncome, WhatsNewFrom13, WhatsNewFrom12,
+            WonderTitle, WonderKind, MonumentKind, MonumentComplete, MonumentEffect, NoticeMonumentReady,
+            LandmarkKind, LandmarkEffect, LandmarkEffectReal, LandmarkSecond, LandmarkIncomeSecond, LandmarkNeedsBuilding,
+            LandmarkChoose, LandmarkConfirm, LandmarkWrongKind, LandmarkTooSmall, LandmarkNotOpen, LandmarkComplete,
+            LandmarkClosed, LandmarkAsleep, LandmarkBack, LandmarkBackConfirm, NoticeLandmarkReady, NoticeLandmarkDone,
+            NoticeLandmarkClosed
         };
 
         public static string ChallengeName(string id) { return "challenge." + id + ".name"; }
@@ -167,6 +196,7 @@ namespace CityChallenges.Core
         public static string PathName(string id) { return "path." + id + ".name"; }
         public static string PathEffect(string id) { return "path." + id + ".effect"; }
         public static string WonderName(string id) { return "wonder." + id + ".name"; }
+        public static string LandmarkBuilding(string kind) { return "landmark.building." + kind; }
     }
 
     /// <summary>

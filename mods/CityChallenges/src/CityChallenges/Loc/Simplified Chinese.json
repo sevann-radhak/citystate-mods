@@ -398,15 +398,19 @@
     },
     {
       "key": "cc_guide.1",
-      "text": "欢迎来到City Challenges。点击模组栏中的奖牌按钮。二十四项挑战可获得铜牌、银牌和金牌。"
+      "text": "完成 24 项挑战即可获得铜、银、金牌。点击模组栏中的奖牌按钮。"
     },
     {
       "key": "cc_guide.2",
-      "text": "勋章会提升你的市长等级，从 1 到 8。到达等级 3 时，选择一条路线，每月获得小额收益。建造纪念碑，到达等级 4 时还可以建造世界奇迹。"
+      "text": "最多可跟踪三项挑战，它们会保留在屏幕上。你不会输：迟到的奖牌只是更小一些。"
     },
     {
       "key": "cc_guide.3",
-      "text": "最多可关注三项挑战，它们会保留在屏幕上。挑战无法失败。奖牌来得晚，只是会小一些。"
+      "text": "奖牌会提高你的市长等级，从 1 到 8。到达 3 级后，选择一条每月有小幅收益的道路。"
+    },
+    {
+      "key": "cc_guide.4",
+      "text": "建造纪念碑，到 4 级后建造世界奇迹。每座每月都会带来一点收入。"
     },
     {
       "key": "cc_guide.next",
@@ -415,6 +419,10 @@
     {
       "key": "cc_guide.close",
       "text": "关闭"
+    },
+    {
+      "key": "cc_guide.title",
+      "text": "欢迎来到 City Challenges"
     },
     {
       "key": "cc_level.newcomer.title",
@@ -510,11 +518,11 @@
     },
     {
       "key": "cc_whatsnew.1",
-      "text": "新增：又有两座纪念碑。复活节岛摩艾石像：市长等级 2。比萨斜塔：市长等级 3。"
+      "text": "新增：市长 6 级起，可为你的城市道路建造地标建筑。例如，把普通工厂变成红砖工厂。"
     },
     {
-      "key": "cc_whatsnew.monuments",
-      "text": "另外新增：埃及方尖碑、巨石阵和亚历山大灯塔。"
+      "key": "cc_whatsnew.income",
+      "text": "纪念碑现在每月都会带来收入。"
     },
     {
       "key": "cc_path.locked",
@@ -610,7 +618,7 @@
     },
     {
       "key": "cc_path.limit",
-      "text": "所有金钱收益合计：最多为税收收入的 3%。"
+      "text": "路线收益：最多为税收收入的 3%。纪念碑：最多 2%。"
     },
     {
       "key": "cc_path.off",
@@ -638,7 +646,7 @@
     },
     {
       "key": "cc_option.benefits",
-      "text": "城市收益（取决于路线）"
+      "text": "城市收益（路线和纪念碑）"
     },
     {
       "key": "cc_wonder.open",
@@ -701,6 +709,18 @@
       "text": "在公园中，它算作一座纪念碑。"
     },
     {
+      "key": "cc_wonder.income",
+      "text": "每月带来相当于税收收入 {0}% 的收入。"
+    },
+    {
+      "key": "cc_wonder.lastIncome",
+      "text": "上个月的纪念碑收入：+{0}"
+    },
+    {
+      "key": "cc_landmark.incomeSecond",
+      "text": "只有一座地标建筑会带来收入。"
+    },
+    {
       "key": "cc_notice.wonderReady",
       "text": "市长等级 {0}：现在可以建造：{1}"
     },
@@ -754,7 +774,127 @@
     },
     {
       "key": "cc_whatsnew.older",
-      "text": "另外新增：市长等级 3 起的城市路线。"
+      "text": "新增内容还有：市长 3 级起的城市道路、四座纪念碑和亚历山大港灯塔。纪念碑每月带来收入。"
+    },
+    {
+      "key": "cc_whatsnew.from13",
+      "text": "新增内容还有：复活节岛摩艾石像和比萨斜塔。纪念碑现在每月带来收入。"
+    },
+    {
+      "key": "cc_whatsnew.from12",
+      "text": "新增内容还有：四座纪念碑和亚历山大港灯塔。它们每月带来收入。"
+    },
+    {
+      "key": "cc_landmark.kind",
+      "text": "地标建筑"
+    },
+    {
+      "key": "cc_wonder.factory.name",
+      "text": "红砖工厂"
+    },
+    {
+      "key": "cc_wonder.market.name",
+      "text": "巴黎中央市场"
+    },
+    {
+      "key": "cc_wonder.offices.name",
+      "text": "温赖特大厦"
+    },
+    {
+      "key": "cc_wonder.palmhouse.name",
+      "text": "棕榈温室"
+    },
+    {
+      "key": "cc_wonder.library.name",
+      "text": "拉德克利夫图书馆"
+    },
+    {
+      "key": "cc_wonder.arch.name",
+      "text": "凯旋门"
+    },
+    {
+      "key": "cc_landmark.effect",
+      "text": "建成后，你的{0}道路将支付 {1}%，而不是 {2}%。"
+    },
+    {
+      "key": "cc_landmark.effectReal",
+      "text": "它会保留员工和工作。在开放期间，你的{0}道路将支付 {1}%，而不是 {2}%。"
+    },
+    {
+      "key": "cc_landmark.second",
+      "text": "你的道路已通过另一座地标建筑获得此收益。"
+    },
+    {
+      "key": "cc_landmark.needsBuilding",
+      "text": "先建造：{0}，需要 {1} x {2} 米的空地（不含停车位）。"
+    },
+    {
+      "key": "cc_landmark.building.industry",
+      "text": "工厂"
+    },
+    {
+      "key": "cc_landmark.building.shops",
+      "text": "商店建筑"
+    },
+    {
+      "key": "cc_landmark.building.offices",
+      "text": "办公建筑"
+    },
+    {
+      "key": "cc_landmark.building.university",
+      "text": "大学"
+    },
+    {
+      "key": "cc_landmark.choose",
+      "text": "选择建筑"
+    },
+    {
+      "key": "cc_landmark.confirm",
+      "text": "花费 {0} 将此建筑设为地标建筑？"
+    },
+    {
+      "key": "cc_landmark.wrongKind",
+      "text": "建筑错误。需要：{0}。"
+    },
+    {
+      "key": "cc_landmark.tooSmall",
+      "text": "太小：需要 {0} x {1} 米的空地（不含停车位）。"
+    },
+    {
+      "key": "cc_landmark.notOpen",
+      "text": "必须开放并有员工。"
+    },
+    {
+      "key": "cc_landmark.complete",
+      "text": "已完成。"
+    },
+    {
+      "key": "cc_landmark.closed",
+      "text": "已关闭：重新开放前没有收益。"
+    },
+    {
+      "key": "cc_landmark.asleep",
+      "text": "已完成。其收益需要{0}道路。"
+    },
+    {
+      "key": "cc_landmark.back",
+      "text": "恢复原样"
+    },
+    {
+      "key": "cc_landmark.backConfirm",
+      "text": "确认（不退款）"
+    },
+    {
+      "key": "cc_notice.landmarkReady",
+      "text": "市长 {0} 级：你可以为你的道路建造一座地标建筑：{1}"
+    },
+    {
+      "key": "cc_notice.landmarkDone",
+      "text": "你的城市完成了一座地标建筑：{0}"
+    },
+    {
+      "key": "cc_notice.landmarkClosed",
+      "text": "{0} 已关闭。在重新开放前，道路收益会暂停。"
     }
   ]
 }

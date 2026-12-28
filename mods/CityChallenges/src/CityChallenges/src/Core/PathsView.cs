@@ -93,7 +93,7 @@ namespace CityChallenges.Core
         /// <paramref name="pending"/> is the path whose first click was made: its button says "Confirm".
         /// </summary>
         public static PathWindowView Window(RewardsState state, int medalLevel, int totalMonths, string fitPath, string pending,
-            bool benefitsOn, TextTable texts)
+            bool benefitsOn, TextTable texts, int landmarkPoint = 0)
         {
             if (texts == null) throw new ArgumentNullException("texts");
             var view = new PathWindowView();
@@ -117,7 +117,7 @@ namespace CityChallenges.Core
                 {
                     Id = id,
                     Name = texts.Get(TextKeys.PathName(id)),
-                    Effect = texts.Get(TextKeys.PathEffect(id), PathsRules.PathPercent(id, step))
+                    Effect = texts.Get(TextKeys.PathEffect(id), PathsRules.PathPercent(id, step) + (state.Path == id && PathsRules.PathPercent(id, step) > 0 ? Math.Max(0, landmarkPoint) : 0))
                 };
 
                 if (state.Path == id) row.Mark = texts.Get(TextKeys.PathActive);

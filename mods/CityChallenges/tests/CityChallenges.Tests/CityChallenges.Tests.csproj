@@ -24,6 +24,7 @@
     <None Include="..\..\src\CityChallenges\Challenges\wonders.json" Link="wonders.json" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\src\CityChallenges\mod.json" Link="mod.json" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\src\CityChallenges\CityChallenges.csproj" Link="CityChallenges.csproj" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\src\CityChallenges\Images\*.jpg" Link="Images\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\src\CityChallenges\Loc\*.json" Link="%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\src\CityChallenges\Wonders\**\*" Link="Wonders\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>

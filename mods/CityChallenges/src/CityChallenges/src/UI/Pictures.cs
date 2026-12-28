@@ -44,6 +44,22 @@ namespace CityChallenges.UI
             return picture;
         }
 
+        /// <summary>True when the picture file of a guide card exists.</summary>
+        internal static bool HasGuide(string file)
+        {
+            return folder != null && !string.IsNullOrEmpty(file) && File.Exists(Path.Combine(folder, file));
+        }
+
+        /// <summary>
+        /// A picture of a guide card (Images/name). Null when there is no file. Not kept: the window destroys it when it closes.
+        /// </summary>
+        internal static Sprite Guide(string file)
+        {
+            if (folder == null || string.IsNullOrEmpty(file)) return null;
+            string path = Path.Combine(folder, file);
+            return File.Exists(path) ? SGModAPI.LoadSprite(path) : null;
+        }
+
         /// <summary>The picture of a medal level. Bronze for None.</summary>
         internal static Sprite For(MedalLevel level)
         {

@@ -64,14 +64,29 @@ namespace CityChallenges.Game
             Forget();
             host = new GameObject("CC wonders");
             host.AddComponent<WonderTool>();
+            host.AddComponent<LandmarkTool>();
             host.AddComponent<WonderLoad>();
             ModLog.Try("Monument flames", () => WonderFire.Create(host));
 
             foreach (MonumentModel row in MonumentModel.All)
             {
                 string id = row.Id;
+                // A real landmark has no slab: its building is chosen in the city. Only its folder and its model files are known here.
+                if (!row.OnSlab)
+                {
+                    ModLog.Try("Wonder folder " + id, () => RegisterLandmark(modFolder, row));
+                    continue;
+                }
                 ModLog.Try("Wonder slab " + id, () => RegisterOne(modFolder, row));
             }
+        }
+
+        /// <summary>A real landmark: its folder and the check of its model files. No prefab and no object.</summary>
+        private static void RegisterLandmark(string modFolder, MonumentModel row)
+        {
+            string folder = Path.Combine(modFolder, "Wonders", row.Folder);
+            folders[row.Id] = folder;
+            if (WonderModel.FilesPresent(folder, row) && WonderModel.StoneAvailable()) withModel.Add(row.Id);
         }
 
         private static void RegisterOne(string modFolder, MonumentModel row)
@@ -169,6 +184,7 @@ namespace CityChallenges.Game
         /// <summary>The scene unloads: the models, the prefabs, the meshes and the host (tool, loader, flames) go.</summary>
         internal static void Forget()
         {
+            Landmarks.Forget();
             WonderModel.Forget();
             registered.Clear();
             withModel.Clear();

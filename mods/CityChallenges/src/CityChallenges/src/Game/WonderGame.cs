@@ -1,5 +1,6 @@
 using System;
 using System.Runtime.CompilerServices;
+using CityChallenges.Core;
 using CityChallenges.Logic;
 
 namespace CityChallenges.Game
@@ -20,7 +21,33 @@ namespace CityChallenges.Game
             facts.TaxIncome = Value("wonder tax income", () => ReadTaxRevenue());
             facts.Balance = Value("wonder balance", () => ReadBalance());
             facts.Presence = Presence(id);
+            facts.Open = Open(id);
             return facts;
+        }
+
+        /// <summary>Whether a real landmark is open, with staff. Unknown when the city state is not known.</summary>
+        internal static LandmarkOpen Open(string id)
+        {
+            WonderDefinition def = CityChallengesMod.Wonders == null ? null : CityChallengesMod.Wonders.Find(id);
+            if (def == null || !def.IsReal) return LandmarkOpen.Unknown;
+            WonderRecord record = RecordOf(id);
+            return record == null ? LandmarkOpen.Unknown : Landmarks.Open(record);
+        }
+
+        /// <summary>Presence of a real landmark, from the lot of its record. Unknown without a city state.</summary>
+        private static WonderPresence LandmarkPresence(string id)
+        {
+            WonderRecord record = RecordOf(id);
+            if (record == null && ChallengeRunner.Current == null) return WonderPresence.Unknown;
+            WonderPresence result = WonderPresence.Unknown;
+            ModLog.Try("landmark presence", () => result = Landmarks.Presence(record));
+            return result;
+        }
+
+        private static WonderRecord RecordOf(string id)
+        {
+            RewardsState state = ChallengeRunner.Current == null ? null : ChallengeRunner.Current.PathState;
+            return state == null ? null : WonderRules.Find(state, id);
         }
 
         /// <summary>
@@ -29,6 +56,8 @@ namespace CityChallenges.Game
         /// </summary>
         internal static WonderPresence Presence(string id)
         {
+            WonderDefinition def = CityChallengesMod.Wonders == null ? null : CityChallengesMod.Wonders.Find(id);
+            if (def != null && def.IsReal) return LandmarkPresence(id);
             if (!WonderSlabs.IsRegistered(id)) return WonderPresence.Unknown;
 
             WonderPresence result = WonderPresence.Unknown;

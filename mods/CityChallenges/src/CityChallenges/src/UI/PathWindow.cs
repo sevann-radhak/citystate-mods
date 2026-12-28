@@ -105,7 +105,7 @@ namespace CityChallenges.UI
             ModSettings settings = CityChallengesMod.Settings ?? new ModSettings();
             int months = Math.Max(0, PathGame.TotalMonths());
             PathWindowView view = PathsView.Window(runner.PathState, runner.MedalLevel(), months, runner.FitPath(), pending,
-                settings.benefits, ModTexts.Table);
+                settings.benefits, ModTexts.Table, runner.LandmarkPoint(months));
 
             SGModUIResources kit = SGModUIResources._;
             if (view.Locked != null)

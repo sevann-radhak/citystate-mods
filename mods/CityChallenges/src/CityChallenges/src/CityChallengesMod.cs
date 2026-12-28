@@ -43,6 +43,7 @@ namespace CityChallenges
             ModLog.Try("Challenge pack", LoadPack);
             ModLog.Try("Levels", LoadLevels);
             ModLog.Try("Wonders", LoadWonders);
+            ModLog.Try("Landmark protection", KeptLandmarks.Publish);
             // Subscribed once: the game keeps the mod for the whole run.
             ModLog.Try("Month check subscription", () => SGModAPI.MonthStarted += OnMonthStarted);
             ModLog.Try("Language subscription", () => Loc.OnLanguageChanged += OnLanguageChanged);

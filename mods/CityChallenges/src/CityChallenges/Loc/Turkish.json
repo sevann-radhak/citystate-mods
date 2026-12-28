@@ -398,15 +398,19 @@
     },
     {
       "key": "cc_guide.1",
-      "text": "City Challenges'a hoş geldiniz. Mod çubuğundaki madalya düğmesine tıklayın. Yirmi dört meydan okuma bronz, gümüş ve altın madalya verir."
+      "text": "24 meydan okumada bronz, gümüş ve altın madalyalar kazanın. Mod çubuğundaki madalya düğmesine tıklayın."
     },
     {
       "key": "cc_guide.2",
-      "text": "Madalyalar belediye başkanı seviyenizi 1'den 8'e kadar yükseltir. Seviye 3'te, her ay küçük bir avantaj için bir yol seçin. Anıtlar inşa edin, seviye 4'te de bir dünya harikası."
+      "text": "En fazla üç meydan okumayı takip edin; ekranda kalırlar. Kaybedemezsiniz: geç gelen madalya sadece daha küçüktür."
     },
     {
       "key": "cc_guide.3",
-      "text": "En fazla üç meydan okumayı takip edebilirsiniz; ekranda kalırlar. Bir meydan okumayı kaybedemezsiniz. Geç gelen bir madalya sadece daha küçük olur."
+      "text": "Madalyalar belediye başkanı seviyenizi 1'den 8'e kadar yükseltir. Seviye 3'te her ay küçük bir fayda sağlayan bir yol seçin."
+    },
+    {
+      "key": "cc_guide.4",
+      "text": "Anıtlar inşa edin, seviye 4'te bir dünya harikası. Her biri her ay biraz getirir."
     },
     {
       "key": "cc_guide.next",
@@ -415,6 +419,10 @@
     {
       "key": "cc_guide.close",
       "text": "Kapat"
+    },
+    {
+      "key": "cc_guide.title",
+      "text": "City Challenges'a hoş geldiniz"
     },
     {
       "key": "cc_level.newcomer.title",
@@ -510,11 +518,11 @@
     },
     {
       "key": "cc_whatsnew.1",
-      "text": "Yeni: iki anıt daha. Paskalya Adası Moaileri: başkanlık seviyesi 2. Pisa Kulesi: başkanlık seviyesi 3."
+      "text": "Yeni: şehir yolunuz için simge yapılar, başkanlık seviyesi 6'dan itibaren. Örneğin, normal bir fabrikayı Tuğla Fabrika yapın."
     },
     {
-      "key": "cc_whatsnew.monuments",
-      "text": "Ayrıca yeni: Mısır Dikilitaşı, Stonehenge ve İskenderiye Feneri."
+      "key": "cc_whatsnew.income",
+      "text": "Anıtlar artık her ay para kazandırıyor."
     },
     {
       "key": "cc_path.locked",
@@ -610,7 +618,7 @@
     },
     {
       "key": "cc_path.limit",
-      "text": "Tüm para avantajları: vergi gelirinizin en fazla %3'ü."
+      "text": "Yol avantajları: vergi gelirinizin en fazla %3'ü. Anıtlar: en fazla %2'si."
     },
     {
       "key": "cc_path.off",
@@ -638,7 +646,7 @@
     },
     {
       "key": "cc_option.benefits",
-      "text": "Şehir avantajları (yolunuza göre)"
+      "text": "Şehir avantajları (yol ve anıtlar)"
     },
     {
       "key": "cc_wonder.open",
@@ -701,6 +709,18 @@
       "text": "Parkta anıt olarak sayılır."
     },
     {
+      "key": "cc_wonder.income",
+      "text": "Her ay vergi gelirinizin {0} %'i kadar gelir getirir."
+    },
+    {
+      "key": "cc_wonder.lastIncome",
+      "text": "Geçen ay anıtlardan gelen gelir: +{0}"
+    },
+    {
+      "key": "cc_landmark.incomeSecond",
+      "text": "Yalnızca bir simge yapı gelir getirir."
+    },
+    {
       "key": "cc_notice.wonderReady",
       "text": "Belediye başkanı seviye {0}: şunu inşa edebilirsiniz: {1}"
     },
@@ -754,7 +774,127 @@
     },
     {
       "key": "cc_whatsnew.older",
-      "text": "Ayrıca yeni: şehir yolları, belediye başkanı seviye 3'ten itibaren."
+      "text": "Yeni ayrıca: belediye başkanı seviye 3'ten itibaren şehir yolları, dört anıt ve İskenderiye Feneri. Anıtlar her ay para kazandırır."
+    },
+    {
+      "key": "cc_whatsnew.from13",
+      "text": "Yeni ayrıca: Moai heykelleri ve Pisa Kulesi. Anıtlar artık her ay para kazandırır."
+    },
+    {
+      "key": "cc_whatsnew.from12",
+      "text": "Yeni ayrıca: dört anıt ve İskenderiye Feneri. Her ay para kazandırırlar."
+    },
+    {
+      "key": "cc_landmark.kind",
+      "text": "Simge yapı"
+    },
+    {
+      "key": "cc_wonder.factory.name",
+      "text": "Tuğla Fabrika"
+    },
+    {
+      "key": "cc_wonder.market.name",
+      "text": "Les Halles Pazarı"
+    },
+    {
+      "key": "cc_wonder.offices.name",
+      "text": "Wainwright Binası"
+    },
+    {
+      "key": "cc_wonder.palmhouse.name",
+      "text": "Palmiye Evi"
+    },
+    {
+      "key": "cc_wonder.library.name",
+      "text": "Radcliffe Camera"
+    },
+    {
+      "key": "cc_wonder.arch.name",
+      "text": "Zafer Takı"
+    },
+    {
+      "key": "cc_landmark.effect",
+      "text": "Tamamlandığında {0} yolunuz %{2} yerine %{1} öder."
+    },
+    {
+      "key": "cc_landmark.effectReal",
+      "text": "Personelini ve işini korur. Açık olduğu sürece {0} yolunuz %{2} yerine %{1} öder."
+    },
+    {
+      "key": "cc_landmark.second",
+      "text": "Yolunuzda bu fayda zaten başka bir simge yapıdan var."
+    },
+    {
+      "key": "cc_landmark.needsBuilding",
+      "text": "Önce inşa edin: {0}, {1} x {2} m park yeri dışında boş alanla."
+    },
+    {
+      "key": "cc_landmark.building.industry",
+      "text": "fabrika"
+    },
+    {
+      "key": "cc_landmark.building.shops",
+      "text": "dükkân binası"
+    },
+    {
+      "key": "cc_landmark.building.offices",
+      "text": "ofis binası"
+    },
+    {
+      "key": "cc_landmark.building.university",
+      "text": "üniversite"
+    },
+    {
+      "key": "cc_landmark.choose",
+      "text": "Binayı seçin"
+    },
+    {
+      "key": "cc_landmark.confirm",
+      "text": "Bu bina {0} karşılığında simge yapı olsun mu?"
+    },
+    {
+      "key": "cc_landmark.wrongKind",
+      "text": "Yanlış bina. Gereken: {0}."
+    },
+    {
+      "key": "cc_landmark.tooSmall",
+      "text": "Çok küçük: {0} x {1} m park yeri dışında boş alan gerekir."
+    },
+    {
+      "key": "cc_landmark.notOpen",
+      "text": "Açık olmalı ve personeli olmalı."
+    },
+    {
+      "key": "cc_landmark.complete",
+      "text": "Tamamlandı."
+    },
+    {
+      "key": "cc_landmark.closed",
+      "text": "Kapalı: yeniden açılana kadar fayda yok."
+    },
+    {
+      "key": "cc_landmark.asleep",
+      "text": "Tamamlandı. Faydası {0} yolunu gerektirir."
+    },
+    {
+      "key": "cc_landmark.back",
+      "text": "Normale dön"
+    },
+    {
+      "key": "cc_landmark.backConfirm",
+      "text": "Onayla: iade yok"
+    },
+    {
+      "key": "cc_notice.landmarkReady",
+      "text": "Belediye başkanı seviye {0}: yolunuzun bir simge yapısını inşa edebilirsiniz: {1}"
+    },
+    {
+      "key": "cc_notice.landmarkDone",
+      "text": "Şehriniz bir simge yapıyı tamamladı: {0}"
+    },
+    {
+      "key": "cc_notice.landmarkClosed",
+      "text": "{0} kapalı. Yol faydası yeniden açılana kadar durur."
     }
   ]
 }

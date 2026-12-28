@@ -16,19 +16,24 @@ namespace CityChallenges.Game
     /// </summary>
     internal sealed class WonderFire : MonoBehaviour
     {
-        /// <summary>One fire in world places. A large fire has the strong light and the large flame; a small one the small light.</summary>
+        /// <summary>
+        /// One fire or lamp in world places. A large fire has the strong light and the large flame; a small one the small light.
+        /// A lamp has a light and no flame (no outlet), and its light does not flicker.
+        /// </summary>
         internal struct Spot
         {
             public readonly Vector3 At;
             public readonly bool Large;
+            public readonly bool Lamp;
             /// <summary>The slab of the monument. When it is gone (the player removed the monument), the fire goes with it.</summary>
             public readonly GameObject Holder;
 
-            public Spot(Vector3 at, bool large, GameObject holder)
+            public Spot(Vector3 at, bool large, GameObject holder, bool lamp = false)
             {
                 At = at;
                 Large = large;
                 Holder = holder;
+                Lamp = lamp;
             }
         }
 
@@ -44,6 +49,9 @@ namespace CityChallenges.Game
         private const float SmallLightRange = 9f;
         private const float SmallLightLumen = 6000f;
         private const float SmallLightHeight = 0.6f;
+        private const float LampRange = 9f;
+        private const float LampLumen = 6000f;
+        private static readonly Color LampColour = new Color(1f, 0.72f, 0.42f);
         private const float NightLimit = 0.01f;
 
         /// <summary>The own light of a flame, in the unit of the light of the sky.</summary>
@@ -99,6 +107,7 @@ namespace CityChallenges.Game
         private readonly List<Outlet> outlets = new List<Outlet>();
         private readonly List<Spot> current = new List<Spot>();
         private readonly List<HDAdditionalLightData> lights = new List<HDAdditionalLightData>();
+        private readonly List<bool> flickers = new List<bool>();
         private readonly List<GameObject> lightObjects = new List<GameObject>();
         private readonly MaterialPropertyBlock properties = new MaterialPropertyBlock();
         private int outletsId, plumesId, timeId, windId, cycleId;
@@ -143,6 +152,7 @@ namespace CityChallenges.Game
             outlets.Clear();
             foreach (Spot spot in places)
             {
+                if (spot.Lamp) continue;
                 outlets.Add(new Outlet { Place = spot.At, Plume = spot.Large ? Plume.Large : Plume.Small, IsOpen = true, Since = LongAgo });
             }
             changed = true;
@@ -154,7 +164,7 @@ namespace CityChallenges.Game
             if (a.Count != b.Count) return false;
             for (int i = 0; i < a.Count; i++)
             {
-                if (a[i].Large != b[i].Large || a[i].Holder != b[i].Holder || (a[i].At - b[i].At).sqrMagnitude > 0.0001f) return false;
+                if (a[i].Large != b[i].Large || a[i].Lamp != b[i].Lamp || a[i].Holder != b[i].Holder || (a[i].At - b[i].At).sqrMagnitude > 0.0001f) return false;
             }
             return true;
         }
@@ -167,21 +177,33 @@ namespace CityChallenges.Game
             }
             lightObjects.Clear();
             lights.Clear();
+            flickers.Clear();
 
             foreach (Spot spot in places)
             {
                 ModLog.Try("Monument light", () =>
                 {
                     var light = new GameObject("CC monument light");
-                    light.transform.position = spot.Large ? spot.At : spot.At + Vector3.up * SmallLightHeight;
+                    if (spot.Lamp) light.transform.position = spot.At;
+                    else light.transform.position = spot.Large ? spot.At : spot.At + Vector3.up * SmallLightHeight;
                     HDAdditionalLightData data = light.AddHDLight(HDLightTypeAndShape.Point);
-                    data.color = new Color(1f, 0.55f, 0.2f);
-                    data.SetRange(spot.Large ? LightRange : SmallLightRange);
-                    data.SetIntensity(spot.Large ? LightLumen : SmallLightLumen, LightUnit.Lumen);
+                    if (spot.Lamp)
+                    {
+                        data.color = LampColour;
+                        data.SetRange(LampRange);
+                        data.SetIntensity(LampLumen, LightUnit.Lumen);
+                    }
+                    else
+                    {
+                        data.color = new Color(1f, 0.55f, 0.2f);
+                        data.SetRange(spot.Large ? LightRange : SmallLightRange);
+                        data.SetIntensity(spot.Large ? LightLumen : SmallLightLumen, LightUnit.Lumen);
+                    }
                     Light native = light.GetComponent<Light>();
                     if (native != null) native.shadows = LightShadows.None;
                     lightObjects.Add(light);
                     lights.Add(data);
+                    flickers.Add(!spot.Lamp);
                 });
             }
         }
@@ -217,8 +239,8 @@ namespace CityChallenges.Game
                     if (lights[i] == null) continue;
                     bool on = dusk >= NightLimit;
                     lights[i].gameObject.SetActive(on);
-                    // A flicker of its own for each light: the index is the seed.
-                    lights[i].lightDimmer = dusk * (0.65f + 0.35f * Mathf.PerlinNoise(Time.time * 3f, i));
+                    // A flicker of its own for each flame light: the index is the seed. A lamp does not flicker.
+                    lights[i].lightDimmer = flickers[i] ? dusk * (0.65f + 0.35f * Mathf.PerlinNoise(Time.time * 3f, i)) : dusk;
                 }
             }
             catch (Exception error)

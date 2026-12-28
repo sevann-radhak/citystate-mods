@@ -10,12 +10,14 @@ from PIL import Image, ImageOps, ImageStat
 
 HEADER = 128
 # Brightness of the albedo in linear light. The sun of the game is stronger than the light of the previews.
-GAIN = {"Obelisk": 1.0, "Stonehenge": 1.0, "Lighthouse": 0.50, "Moai": 1.0, "Pisa": 0.60}
+GAIN = {"Obelisk": 1.0, "Stonehenge": 1.0, "Lighthouse": 0.50, "Moai": 1.0, "Pisa": 0.60,
+        "Factory": 1.0, "Market": 0.85, "Offices": 1.0, "Library": 0.60, "PalmHouse": 0.45, "Arch": 0.60}
 # Parts of the albedo that keep their own brightness, in pixels of the source (left, top, right, bottom).
 # The gain of Pisa is for its white marble. Its lawn and its blades of grass must match the land around them.
 KEEP = {"Pisa": ((0, 1792, 256, 2048), (1792, 1664, 2048, 1792))}
 # Mean colour of the foot, sRGB.
-FOOT = {"Obelisk": (128, 116, 98), "Stonehenge": (112, 106, 92), "Lighthouse": (151, 139, 118), "Moai": (98, 90, 76), "Pisa": (146, 137, 120)}
+FOOT = {"Obelisk": (128, 116, 98), "Stonehenge": (112, 106, 92), "Lighthouse": (151, 139, 118), "Moai": (98, 90, 76), "Pisa": (146, 137, 120),
+        "Factory": (132, 118, 100), "Market": (150, 142, 130), "Offices": (142, 100, 82), "Library": (176, 150, 108), "PalmHouse": (170, 160, 138), "Arch": (176, 164, 140)}
 
 # The gold top of the Obelisk. In the mask, only gold has more metal than this.
 GOLD_MASK = 200
@@ -25,7 +27,7 @@ GOLD = (178, 116, 30)
 GOLD_SPOTS, GOLD_METAL = 0.3, 165
 
 # The highest metal value of a monument's mask. Above it, the metal becomes this value: only bells and iron of Pisa.
-METAL_MAX = {"Pisa": 165}
+METAL_MAX = {"Pisa": 165, "Factory": 165, "Library": 165}
 
 
 def to_linear(a):

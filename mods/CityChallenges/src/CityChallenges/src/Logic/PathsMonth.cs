@@ -70,10 +70,13 @@ namespace CityChallenges.Logic
         /// <summary>The interest return to pay now (after the 3 % limit).</summary>
         public double InterestPaid { get; set; }
 
-        /// <summary>The money to pay in one call: the path benefit and the interest return.</summary>
+        /// <summary>The income from monuments to pay now. It has its own limit (2 %), apart from the 3 % of the path money.</summary>
+        public double MonumentsPaid { get; set; }
+
+        /// <summary>The money to pay in one call: the path benefit, the interest return and the monument income.</summary>
         public double PaymentTotal
         {
-            get { return PathPaid + InterestPaid; }
+            get { return PathPaid + InterestPaid + MonumentsPaid; }
         }
 
         /// <summary>The residential demand to add to LC, MC and UC (index 0, 1, 2). Null when there is no festival.</summary>
@@ -101,7 +104,10 @@ namespace CityChallenges.Logic
         /// <param name="medalLevel">The mayor level from the medals. Below 0 when it is not known.</param>
         /// <param name="benefitsOn">The option "City benefits" (P9). Off: nothing is paid and no festival.</param>
         /// <param name="showNotices">The option "Show medal notices": the path notices follow it.</param>
-        public static PathsStep Run(RewardsState state, PathReading reading, int medalLevel, bool benefitsOn, bool showNotices)
+        /// <param name="monumentPercent">The monument share of this month, in percent (<see cref="MonumentIncome.Percent"/>). Zero when none.</param>
+        /// <param name="landmarkPoint">The point of the active path from its landmark (<see cref="LandmarkRules.Point"/>). Zero when none.</param>
+        public static PathsStep Run(RewardsState state, PathReading reading, int medalLevel, bool benefitsOn, bool showNotices,
+            double monumentPercent = 0, int landmarkPoint = 0)
         {
             if (state == null) throw new ArgumentNullException("state");
             var step = new PathsStep();
@@ -119,16 +125,37 @@ namespace CityChallenges.Logic
             }
 
             // With the option off this month pays nothing, so the "last month" amounts are zero.
-            if (!benefitsOn) state.LastPath = state.LastInterest = state.LastFestival = 0;
+            if (!benefitsOn) state.LastPath = state.LastInterest = state.LastFestival = state.LastMonuments = 0;
 
-            // P2 and P9: nothing is paid without a path, and nothing when the option is off.
-            if (state.Path == null || !benefitsOn || reading == null) return step;
+            // Nothing is paid when the option is off. The reading is made only with a path or a monument record.
+            if (!benefitsOn) return step;
+            if (reading == null)
+            {
+                // No path and no monument record: a monument that was demolished leaves no old amount in the window.
+                state.LastMonuments = 0;
+                return step;
+            }
 
             // A month is paid once. A month that is not higher than the last paid one is skipped.
             if (reading.TotalMonths <= state.LastPaidMonth) return step;
 
+            // The monuments are paid also without a path.
+            step.MonumentsPaid = MonumentIncome.Amount(monumentPercent, reading.TotalTaxRevenue);
+            state.LastMonuments = step.MonumentsPaid;
+
+            // Without a path the monuments are the whole payment. A paid month is not paid again, so a path chosen later in
+            // the same month adds nothing until the next month.
+            if (state.Path == null)
+            {
+                if (monumentPercent > 0) state.LastPaidMonth = reading.TotalMonths;
+                state.LastPath = state.LastInterest = state.LastFestival = 0;
+                return step;
+            }
+
             int stepNumber = PathsRules.StepOf(level);
-            double pathRaw = PathsRules.PathPercent(state.Path, stepNumber) / 100.0 * Clean(BaseOf(state.Path, reading));
+            // The landmark point adds to the path percent only when the path pays (PathPercent above 0).
+            int point = PathsRules.PathPercent(state.Path, stepNumber) > 0 ? Math.Max(0, landmarkPoint) : 0;
+            double pathRaw = (PathsRules.PathPercent(state.Path, stepNumber) + point) / 100.0 * Clean(BaseOf(state.Path, reading));
             double interestRaw = PathsRules.InterestPercent(stepNumber) / 100.0 * Clean(reading.DebtInterest);
 
             // P6: both money benefits together are at most 3 % of the tax income. Both are cut in the same proportion.

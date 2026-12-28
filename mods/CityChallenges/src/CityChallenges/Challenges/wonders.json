@@ -2,10 +2,16 @@
   "format": "city-wonders",
   "version": 1,
   "wonders": [
-    { "id": "obelisk", "kind": "monument", "level": 0, "needsPath": false, "priceMonths": 0, "minPrice": 10000, "stageMonths": [] },
-    { "id": "stonehenge", "kind": "monument", "level": 1, "needsPath": false, "priceMonths": 0, "minPrice": 30000, "stageMonths": [] },
-    { "id": "moai", "kind": "monument", "level": 2, "needsPath": false, "priceMonths": 0, "minPrice": 60000, "stageMonths": [] },
-    { "id": "pisa", "kind": "monument", "level": 3, "needsPath": false, "priceMonths": 0, "minPrice": 90000, "stageMonths": [] },
-    { "id": "lighthouse", "kind": "wonder", "level": 4, "needsPath": true, "priceMonths": 3, "minPrice": 100000, "stageMonths": [2, 4, 8] }
+    { "id": "obelisk", "incomeShare": 5, "kind": "monument", "level": 0, "needsPath": false, "priceMonths": 0, "minPrice": 10000, "stageMonths": [] },
+    { "id": "stonehenge", "incomeShare": 10, "kind": "monument", "level": 1, "needsPath": false, "priceMonths": 0, "minPrice": 30000, "stageMonths": [] },
+    { "id": "moai", "incomeShare": 15, "kind": "monument", "level": 2, "needsPath": false, "priceMonths": 0, "minPrice": 60000, "stageMonths": [] },
+    { "id": "pisa", "incomeShare": 20, "kind": "monument", "level": 3, "needsPath": false, "priceMonths": 0, "minPrice": 90000, "stageMonths": [] },
+    { "id": "lighthouse", "incomeShare": 30, "kind": "wonder", "level": 4, "needsPath": true, "priceMonths": 3, "minPrice": 100000, "stageMonths": [2, 4, 8] },
+    { "id": "factory", "kind": "landmark", "level": 6, "path": "industry", "needsPath": true, "building": "industry", "pathPoint": 1, "incomeShare": 40, "priceMonths": 4, "minPrice": 150000, "stageMonths": [6] },
+    { "id": "market", "kind": "landmark", "level": 6, "path": "commerce", "needsPath": true, "building": "shops", "pathPoint": 1, "incomeShare": 40, "priceMonths": 4, "minPrice": 150000, "stageMonths": [6] },
+    { "id": "offices", "kind": "landmark", "level": 6, "path": "commerce", "needsPath": true, "building": "offices", "pathPoint": 1, "incomeShare": 40, "priceMonths": 4, "minPrice": 150000, "stageMonths": [6] },
+    { "id": "palmhouse", "kind": "landmark", "level": 6, "path": "middle", "needsPath": true, "building": "none", "pathPoint": 1, "incomeShare": 40, "priceMonths": 4, "minPrice": 150000, "stageMonths": [6] },
+    { "id": "library", "kind": "landmark", "level": 6, "path": "education", "needsPath": true, "building": "university", "pathPoint": 1, "incomeShare": 40, "priceMonths": 4, "minPrice": 150000, "stageMonths": [6] },
+    { "id": "arch", "kind": "landmark", "level": 6, "path": "traffic", "needsPath": true, "building": "none", "pathPoint": 1, "incomeShare": 40, "priceMonths": 4, "minPrice": 150000, "stageMonths": [6] }
   ]
 }

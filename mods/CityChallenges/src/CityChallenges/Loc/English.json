@@ -398,15 +398,19 @@
     },
     {
       "key": "cc_guide.1",
-      "text": "Welcome to City Challenges. Click the medal button in the mods bar. Twenty-four challenges give bronze, silver and gold medals."
+      "text": "Win bronze, silver and gold medals in 24 challenges. Click the medal button in the mods bar."
     },
     {
       "key": "cc_guide.2",
-      "text": "Medals raise your mayor level, from 1 to 8. At level 3, choose a path for a small benefit each month. Build monuments and, at level 4, a world wonder."
+      "text": "Follow up to three challenges, and they stay on screen. You cannot lose: a late medal is only a smaller one."
     },
     {
       "key": "cc_guide.3",
-      "text": "Follow up to three challenges, and they stay on screen. You cannot lose a challenge. A late medal is simply a smaller one."
+      "text": "Medals raise your mayor level, from 1 to 8. At level 3, choose a path with a small benefit each month."
+    },
+    {
+      "key": "cc_guide.4",
+      "text": "Build monuments and, at level 4, a world wonder. Each one pays a little every month."
     },
     {
       "key": "cc_guide.next",
@@ -415,6 +419,10 @@
     {
       "key": "cc_guide.close",
       "text": "Close"
+    },
+    {
+      "key": "cc_guide.title",
+      "text": "Welcome to City Challenges"
     },
     {
       "key": "cc_level.newcomer.title",
@@ -510,11 +518,11 @@
     },
     {
       "key": "cc_whatsnew.1",
-      "text": "New: two more monuments. Easter Island Moai: mayor level 2. Tower of Pisa: mayor level 3."
+      "text": "New: landmark buildings for your city path, from mayor level 6. For example, turn a normal factory into the Brick Factory."
     },
     {
-      "key": "cc_whatsnew.monuments",
-      "text": "Also new: the Egyptian Obelisk, Stonehenge and the Lighthouse of Alexandria."
+      "key": "cc_whatsnew.income",
+      "text": "Monuments now earn monthly money."
     },
     {
       "key": "cc_path.locked",
@@ -610,7 +618,7 @@
     },
     {
       "key": "cc_path.limit",
-      "text": "All money benefits: at most 3 % of your tax income."
+      "text": "Path benefits: at most 3 % of your tax income. Monuments: at most 2 %."
     },
     {
       "key": "cc_path.off",
@@ -638,7 +646,7 @@
     },
     {
       "key": "cc_option.benefits",
-      "text": "City benefits (from your path)"
+      "text": "City benefits (path and monuments)"
     },
     {
       "key": "cc_wonder.open",
@@ -701,6 +709,18 @@
       "text": "In a park, it counts as a monument."
     },
     {
+      "key": "cc_wonder.income",
+      "text": "It pays {0} % of your tax income each month."
+    },
+    {
+      "key": "cc_wonder.lastIncome",
+      "text": "Income from monuments last month: +{0}"
+    },
+    {
+      "key": "cc_landmark.incomeSecond",
+      "text": "Only one landmark pays income."
+    },
+    {
       "key": "cc_notice.wonderReady",
       "text": "Mayor level {0}: you can build the {1}"
     },
@@ -754,7 +774,127 @@
     },
     {
       "key": "cc_whatsnew.older",
-      "text": "Also new: city paths, from mayor level 3."
+      "text": "Also new: city paths from mayor level 3, four monuments and the Lighthouse of Alexandria. Monuments earn monthly money."
+    },
+    {
+      "key": "cc_whatsnew.from13",
+      "text": "Also new: the Moai and the Tower of Pisa. Monuments now earn monthly money."
+    },
+    {
+      "key": "cc_whatsnew.from12",
+      "text": "Also new: four monuments and the Lighthouse of Alexandria. They earn monthly money."
+    },
+    {
+      "key": "cc_landmark.kind",
+      "text": "City landmark"
+    },
+    {
+      "key": "cc_wonder.factory.name",
+      "text": "Brick Factory"
+    },
+    {
+      "key": "cc_wonder.market.name",
+      "text": "Les Halles Market"
+    },
+    {
+      "key": "cc_wonder.offices.name",
+      "text": "Wainwright Building"
+    },
+    {
+      "key": "cc_wonder.palmhouse.name",
+      "text": "Palm House"
+    },
+    {
+      "key": "cc_wonder.library.name",
+      "text": "Radcliffe Camera"
+    },
+    {
+      "key": "cc_wonder.arch.name",
+      "text": "Arc de Triomphe"
+    },
+    {
+      "key": "cc_landmark.effect",
+      "text": "When it is complete, your {0} path pays {1} % instead of {2} %."
+    },
+    {
+      "key": "cc_landmark.effectReal",
+      "text": "It keeps its staff and its work. While it is open, your {0} path pays {1} % instead of {2} %."
+    },
+    {
+      "key": "cc_landmark.second",
+      "text": "Your path already has this benefit from another landmark."
+    },
+    {
+      "key": "cc_landmark.needsBuilding",
+      "text": "First build: {0}, with {1} x {2} m free of parking."
+    },
+    {
+      "key": "cc_landmark.building.industry",
+      "text": "factory"
+    },
+    {
+      "key": "cc_landmark.building.shops",
+      "text": "shop building"
+    },
+    {
+      "key": "cc_landmark.building.offices",
+      "text": "office building"
+    },
+    {
+      "key": "cc_landmark.building.university",
+      "text": "university"
+    },
+    {
+      "key": "cc_landmark.choose",
+      "text": "Choose the building"
+    },
+    {
+      "key": "cc_landmark.confirm",
+      "text": "Make this building the landmark for {0}?"
+    },
+    {
+      "key": "cc_landmark.wrongKind",
+      "text": "Wrong building. Needed: {0}."
+    },
+    {
+      "key": "cc_landmark.tooSmall",
+      "text": "Too small: {0} x {1} m free of parking needed."
+    },
+    {
+      "key": "cc_landmark.notOpen",
+      "text": "It must be open and have staff."
+    },
+    {
+      "key": "cc_landmark.complete",
+      "text": "Complete."
+    },
+    {
+      "key": "cc_landmark.closed",
+      "text": "Closed: no benefit until it opens again."
+    },
+    {
+      "key": "cc_landmark.asleep",
+      "text": "Complete. Its benefit needs the {0} path."
+    },
+    {
+      "key": "cc_landmark.back",
+      "text": "Back to normal"
+    },
+    {
+      "key": "cc_landmark.backConfirm",
+      "text": "Confirm: no money back"
+    },
+    {
+      "key": "cc_notice.landmarkReady",
+      "text": "Mayor level {0}: you can build a landmark of your path: {1}"
+    },
+    {
+      "key": "cc_notice.landmarkDone",
+      "text": "Your city completed a landmark: {0}"
+    },
+    {
+      "key": "cc_notice.landmarkClosed",
+      "text": "{0} is closed. Its path benefit stops until it opens again."
     }
   ]
 }

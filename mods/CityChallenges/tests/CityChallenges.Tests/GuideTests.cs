@@ -1,3 +1,4 @@
+using System.Linq;
 using System.Collections.Generic;
 using System.IO;
 using CityChallenges.Core;
@@ -18,10 +19,44 @@ namespace CityChallenges.Tests
         }
 
         [Fact]
-        public void The_guide_has_three_cards()
+        public void The_guide_has_four_cards_each_with_a_picture()
         {
-            Assert.Equal(3, GuideCards.Count);
-            Assert.Equal(3, GuideCards.Keys.Length);
+            Assert.Equal(4, GuideCards.Count);
+            Assert.Equal(4, GuideCards.Keys.Length);
+            Assert.Equal(4, GuideCards.Pictures.Length);
+        }
+
+        [Fact]
+        public void Each_card_picture_file_is_in_the_project_images_folder()
+        {
+            string images = Path.Combine(System.AppContext.BaseDirectory, "Images");
+            foreach (string file in GuideCards.Pictures.Concat(CityChallenges.Logic.WhatsNewRule.Pictures))
+            {
+                Assert.True(File.Exists(Path.Combine(images, file)), "No picture file " + file + " in the project.");
+            }
+        }
+
+        [Fact]
+        public void Each_card_gets_its_own_picture_file_by_position()
+        {
+            string[] files = CityChallenges.Logic.WhatsNewRule.Pictures;
+
+            Assert.Equal("new150.jpg", GuideCards.PictureOf(files, 0));
+            Assert.Equal("new150b.jpg", GuideCards.PictureOf(files, 1));
+            Assert.Null(GuideCards.PictureOf(files, 2));
+            Assert.Null(GuideCards.PictureOf(files, -1));
+            Assert.Null(GuideCards.PictureOf(null, 0));
+        }
+
+        [Fact]
+        public void Each_card_picture_file_is_a_jpeg()
+        {
+            string images = Path.Combine(System.AppContext.BaseDirectory, "Images");
+            foreach (string file in GuideCards.Pictures.Concat(CityChallenges.Logic.WhatsNewRule.Pictures))
+            {
+                byte[] head = File.ReadAllBytes(Path.Combine(images, file));
+                Assert.True(head.Length > 3 && head[0] == 0xFF && head[1] == 0xD8 && head[2] == 0xFF, file + " is not a JPEG file.");
+            }
         }
 
         [Fact]
@@ -41,7 +76,8 @@ namespace CityChallenges.Tests
         {
             Assert.Equal(TextKeys.GuideNext, GuideCards.ButtonKey(0));
             Assert.Equal(TextKeys.GuideNext, GuideCards.ButtonKey(1));
-            Assert.Equal(TextKeys.GuideClose, GuideCards.ButtonKey(2));
+            Assert.Equal(TextKeys.GuideNext, GuideCards.ButtonKey(2));
+            Assert.Equal(TextKeys.GuideClose, GuideCards.ButtonKey(3));
         }
 
         [Fact]

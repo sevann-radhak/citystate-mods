@@ -200,7 +200,7 @@ namespace CityChallenges.Game
 
             ModSettings settings = CityChallengesMod.Settings ?? new ModSettings();
             WonderStep step = WonderMonth.Run(rewards, CityChallengesMod.Wonders, LevelNow(), PathGame.TotalMonths(),
-                WonderGame.Presence, settings.showNotices);
+                WonderGame.Presence, settings.showNotices, WonderGame.Open);
 
             foreach (Notice notice in step.Notices)
             {
@@ -235,8 +235,21 @@ namespace CityChallenges.Game
             if (rewards == null || !rewards.Usable) return;
 
             ModSettings settings = CityChallengesMod.Settings ?? new ModSettings();
-            PathReading reading = rewards.Path != null && settings.benefits ? PathGame.ReadMonth() : null;
-            PathsStep step = PathsMonth.Run(rewards, reading, LevelNow(), settings.benefits, settings.showNotices);
+
+            // A city without a path is paid for its monuments too, so the month is read when there is a record of one.
+            bool hasMonuments = rewards.Wonders.Count > 0;
+            PathReading reading = (rewards.Path != null || hasMonuments) && settings.benefits ? PathGame.ReadMonth() : null;
+
+            // Its own try: when the presence cannot be read, the monuments pay nothing and the path is still paid.
+            double monumentPercent = 0;
+            int landmarkPoint = 0;
+            if (reading != null)
+            {
+                int month = reading.TotalMonths;
+                ModLog.Try("Monument share", () => monumentPercent = MonumentIncome.Percent(rewards, CityChallengesMod.Wonders, month, WonderGame.Presence, WonderGame.Open));
+                landmarkPoint = LandmarkPoint(month);
+            }
+            PathsStep step = PathsMonth.Run(rewards, reading, LevelNow(), settings.benefits, settings.showNotices, monumentPercent, landmarkPoint);
 
             foreach (Notice notice in step.Notices)
             {
@@ -254,17 +267,22 @@ namespace CityChallenges.Game
             PathWindow.Refresh();
         }
 
-        /// <summary>One line for each month with a path: the game values and what the mod pays. Used to check the amounts.</summary>
+        /// <summary>One line for each month with a path or a monument payment: the game values and what the mod pays. Used to check the amounts.</summary>
         private void LogPaths(PathReading reading, PathsStep step)
         {
+            // A month without a path and without a payment has no line.
+            if (rewards.Path == null && !(step.PaymentTotal > 0)) return;
+
             var culture = System.Globalization.CultureInfo.InvariantCulture;
             string festival = step.FestivalDemand == null ? "none"
                 : string.Join("/", step.FestivalDemand.Select(part => part.ToString("0", culture)));
             string room = string.Join("/", reading.Classes.Select(c => (c.MaxDemand - c.Demand).ToString("0", culture)));
+            string path = rewards.Path ?? "none";
+            double baseOf = rewards.Path == null ? 0 : PathsMonth.BaseOf(rewards.Path, reading);
             ModLog.Info(string.Format(culture,
-                "City Challenges paths: month {0}, path {1}, base {2:0}, paid {3:0}, interest {4:0} of {5:0}, tax income {6:0}, festival {7}, room {8}.",
-                reading.TotalMonths, rewards.Path, PathsMonth.BaseOf(rewards.Path, reading), step.PathPaid,
-                step.InterestPaid, reading.DebtInterest, reading.TotalTaxRevenue, festival, room));
+                "City Challenges paths: month {0}, path {1}, base {2:0}, paid {3:0}, interest {4:0} of {5:0}, monuments {6:0}, tax income {7:0}, festival {8}, room {9}.",
+                reading.TotalMonths, path, baseOf, step.PathPaid,
+                step.InterestPaid, reading.DebtInterest, step.MonumentsPaid, reading.TotalTaxRevenue, festival, room));
         }
 
         /// <summary>The medal part of one month: the live check, and the history first when it is not checked yet.</summary>
@@ -521,6 +539,15 @@ namespace CityChallenges.Game
 
             // The show is launched once at the end of the month (MonthStarted), with the largest number of stars.
             if (plan.FireworksStars > 0) fireworksStars = Math.Max(fireworksStars, plan.FireworksStars);
+        }
+
+        /// <summary>The point of the active path from its landmark this month. Its own try: zero when the read fails.</summary>
+        internal int LandmarkPoint(int month)
+        {
+            int point = 0;
+            if (rewards == null || !rewards.Usable || CityChallengesMod.Wonders == null) return 0;
+            ModLog.Try("Landmark point", () => point = LandmarkRules.Point(rewards, CityChallengesMod.Wonders, month, WonderGame.Presence, WonderGame.Open));
+            return point;
         }
 
         /// <summary>The mayor level of the city now. -1 when there are no levels or it could not be read.</summary>

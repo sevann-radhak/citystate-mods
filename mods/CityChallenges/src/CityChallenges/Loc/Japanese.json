@@ -398,15 +398,19 @@
     },
     {
       "key": "cc_guide.1",
-      "text": "City Challengesへようこそ。MODバーのメダルボタンをクリックしてください。24の挑戦で、銅、銀、金のメダルを獲得できます。"
+      "text": "24の挑戦でブロンズ、シルバー、ゴールドのメダルを獲得しましょう。モードバーのメダルボタンをクリックします。"
     },
     {
       "key": "cc_guide.2",
-      "text": "メダルで市長レベルが1から8まで上がります。レベル3では、毎月の小さな恩恵のために進路を選べます。記念碑を建設し、レベル4では世界の不思議を建設しましょう。"
+      "text": "挑戦は最大3つまで追え、画面に残ります。負けることはありません。遅れたメダルは小さくなるだけです。"
     },
     {
       "key": "cc_guide.3",
-      "text": "挑戦は最大3つまで追跡でき、画面に残ります。挑戦に負けることはありません。遅れて取ったメダルは、単に小さいメダルになります。"
+      "text": "メダルで市長レベルが1から8まで上がります。レベル3では、毎月小さな利益のある道を選びましょう。"
+    },
+    {
+      "key": "cc_guide.4",
+      "text": "記念碑を建て、レベル4では世界の不思議を建てましょう。それぞれ毎月少しずつ収入を生みます。"
     },
     {
       "key": "cc_guide.next",
@@ -415,6 +419,10 @@
     {
       "key": "cc_guide.close",
       "text": "閉じる"
+    },
+    {
+      "key": "cc_guide.title",
+      "text": "City Challengesへようこそ"
     },
     {
       "key": "cc_level.newcomer.title",
@@ -510,11 +518,11 @@
     },
     {
       "key": "cc_whatsnew.1",
-      "text": "新機能: 記念碑が2つ増えました。イースター島のモアイ: 市長レベル2。ピサの斜塔: 市長レベル3。"
+      "text": "新機能: 市長レベル6から、都市の道のランドマークを建てられます。例えば、普通の工場をレンガ工場に変えましょう。"
     },
     {
-      "key": "cc_whatsnew.monuments",
-      "text": "新たに追加: エジプトのオベリスク、ストーンヘンジ、アレクサンドリアの大灯台。"
+      "key": "cc_whatsnew.income",
+      "text": "記念碑が毎月お金を生むようになりました。"
     },
     {
       "key": "cc_path.locked",
@@ -610,7 +618,7 @@
     },
     {
       "key": "cc_path.limit",
-      "text": "お金の恩恵はすべて合わせて税収の3%まで。"
+      "text": "進路の恩恵: 税収の3%まで。記念碑: 2%まで。"
     },
     {
       "key": "cc_path.off",
@@ -638,7 +646,7 @@
     },
     {
       "key": "cc_option.benefits",
-      "text": "都市の恩恵（進路による）"
+      "text": "都市の恩恵（進路と記念碑）"
     },
     {
       "key": "cc_wonder.open",
@@ -701,6 +709,18 @@
       "text": "公園では記念碑として数えられます。"
     },
     {
+      "key": "cc_wonder.income",
+      "text": "毎月、税収の{0}%の収入になります。"
+    },
+    {
+      "key": "cc_wonder.lastIncome",
+      "text": "先月の記念碑の収入: +{0}"
+    },
+    {
+      "key": "cc_landmark.incomeSecond",
+      "text": "収入になるランドマークは1つだけです。"
+    },
+    {
       "key": "cc_notice.wonderReady",
       "text": "市長レベル{0}: 建設できます: {1}"
     },
@@ -754,7 +774,127 @@
     },
     {
       "key": "cc_whatsnew.older",
-      "text": "新たに追加: 市長レベル3から都市の進路。"
+      "text": "新機能もあります: 市長レベル3からの都市の道、4つの記念碑、アレクサンドリアの灯台。記念碑は毎月お金を生みます。"
+    },
+    {
+      "key": "cc_whatsnew.from13",
+      "text": "新機能もあります: イースター島のモアイとピサの斜塔。記念碑が毎月お金を生むようになりました。"
+    },
+    {
+      "key": "cc_whatsnew.from12",
+      "text": "新機能もあります: 4つの記念碑とアレクサンドリアの灯台。毎月お金を生みます。"
+    },
+    {
+      "key": "cc_landmark.kind",
+      "text": "ランドマーク"
+    },
+    {
+      "key": "cc_wonder.factory.name",
+      "text": "レンガ工場"
+    },
+    {
+      "key": "cc_wonder.market.name",
+      "text": "レ・アール市場"
+    },
+    {
+      "key": "cc_wonder.offices.name",
+      "text": "ウェインライト・ビル"
+    },
+    {
+      "key": "cc_wonder.palmhouse.name",
+      "text": "パームハウス"
+    },
+    {
+      "key": "cc_wonder.library.name",
+      "text": "ラドクリフ・カメラ"
+    },
+    {
+      "key": "cc_wonder.arch.name",
+      "text": "凱旋門"
+    },
+    {
+      "key": "cc_landmark.effect",
+      "text": "完成すると、{0}の道は{2}%の代わりに{1}%を支払います。"
+    },
+    {
+      "key": "cc_landmark.effectReal",
+      "text": "スタッフと仕事はそのまま残ります。開いている間、{0}の道は{2}%の代わりに{1}%を支払います。"
+    },
+    {
+      "key": "cc_landmark.second",
+      "text": "この利益は、道がすでに別のランドマークから得ています。"
+    },
+    {
+      "key": "cc_landmark.needsBuilding",
+      "text": "まず建設: {0}、駐車場を除いて{1} x {2} mの空きが必要です。"
+    },
+    {
+      "key": "cc_landmark.building.industry",
+      "text": "工場"
+    },
+    {
+      "key": "cc_landmark.building.shops",
+      "text": "店舗ビル"
+    },
+    {
+      "key": "cc_landmark.building.offices",
+      "text": "オフィスビル"
+    },
+    {
+      "key": "cc_landmark.building.university",
+      "text": "大学"
+    },
+    {
+      "key": "cc_landmark.choose",
+      "text": "建物を選ぶ"
+    },
+    {
+      "key": "cc_landmark.confirm",
+      "text": "{0}でこの建物をランドマークにしますか？"
+    },
+    {
+      "key": "cc_landmark.wrongKind",
+      "text": "違う建物です。必要: {0}。"
+    },
+    {
+      "key": "cc_landmark.tooSmall",
+      "text": "小さすぎます: 駐車場を除いて{0} x {1} mの空きが必要です。"
+    },
+    {
+      "key": "cc_landmark.notOpen",
+      "text": "開業していて、スタッフがいる必要があります。"
+    },
+    {
+      "key": "cc_landmark.complete",
+      "text": "完了。"
+    },
+    {
+      "key": "cc_landmark.closed",
+      "text": "閉鎖中: 再開するまで利益はありません。"
+    },
+    {
+      "key": "cc_landmark.asleep",
+      "text": "完了。この利益には{0}の道が必要です。"
+    },
+    {
+      "key": "cc_landmark.back",
+      "text": "通常に戻す"
+    },
+    {
+      "key": "cc_landmark.backConfirm",
+      "text": "確認（返金なし）"
+    },
+    {
+      "key": "cc_notice.landmarkReady",
+      "text": "市長レベル{0}: 道のランドマークを建てられます: {1}"
+    },
+    {
+      "key": "cc_notice.landmarkDone",
+      "text": "都市がランドマークを完成させました: {0}"
+    },
+    {
+      "key": "cc_notice.landmarkClosed",
+      "text": "{0}は閉鎖中です。再開するまで道の利益は止まります。"
     }
   ]
 }

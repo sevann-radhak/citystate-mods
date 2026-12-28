@@ -19,7 +19,8 @@ namespace CityChallenges.Logic
         Festival,
         WonderReady,
         WonderDone,
-        WonderGone
+        WonderGone,
+        LandmarkClosed
     }
 
     /// <summary>One text to show. The game fills the text from its keys with these values.</summary>

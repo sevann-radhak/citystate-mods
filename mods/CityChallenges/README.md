@@ -2,7 +2,7 @@
 
 Set goals for your city and win medals. Bronze, silver and gold medals for goals such as population, jobs, health and education, in six chapters with 24 challenges.
 
-**Version:** 1.4.0 · Made for game build 27639566 (Update 2.0)
+**Version:** 1.5.0 · Made for game build 27639566 (Update 2.0)
 
 ## What it does
 
@@ -26,19 +26,21 @@ Set goals for your city and win medals. Bronze, silver and gold medals for goals
 
 The Monuments are objects of the city: the Egyptian Obelisk and Stonehenge, the Easter Island Moai at mayor level 2, the Tower of Pisa at mayor level 3, and at mayor level 4 the Lighthouse of Alexandria. You place them with the Monuments window: a card that is ready shows "Choose a place". A monument can be shown or moved later. Without this mod the city still opens, and the game says that a mod is missing.
 
+**Landmark buildings.** From mayor level 6, each city path has one or two landmarks. The Brick Factory, Les Halles Market, the Wainwright Building and the Radcliffe Camera replace the look of a normal building that you choose. The Palm House and the Arc de Triomphe are placed like a monument. Before you remove the mod, press "Back to normal" on each landmark building: without the mod it is a normal building. "Back to normal" also returns the old limits of its floors and class.
+
 ## Promise
 
-City Challenges reads your city and gives medals and a mayor level. It does not change your buildings or roads. If you choose a path, it also adds a small benefit each month and a yearly festival with new residents. You can turn the benefits off at any time.
+City Challenges reads your city and gives medals and a mayor level. It does not change your roads. It changes a building only when you choose it as a landmark, and "Back to normal" returns it. If you choose a path, it also adds a small benefit each month and a yearly festival with new residents. You can turn the benefits off at any time.
 
 ## What it does not do
 
-- It does not change your buildings or roads.
-- The money it adds is the path benefit and the interest return, when you choose a path, and the cash prize, when it is on. The festival adds residential demand, not money. All money benefits of one month together are at most 3 % of your tax income.
+- It does not change your roads. It changes a building only when you choose it as a landmark, and "Back to normal" returns it.
+- The money it adds is the path benefit and the interest return, when you choose a path, the monthly income of the monuments, and the cash prize, when it is on. The festival adds residential demand, not money. In one month the path benefit and the interest return are together at most 3 % of your tax income, and the monuments at most 2 %.
 - It does not change the rules of the game.
 
 ## For mod authors
 
-Facts for City Challenges 1.4.0. Questions are welcome on the Steam Workshop page.
+Facts for City Challenges 1.5.0. Questions are welcome on the Steam Workshop page.
 
 ### Monuments
 
@@ -48,6 +50,13 @@ Facts for City Challenges 1.4.0. Questions are welcome on the Steam Workshop pag
 - The mod adds no land value of its own.
 - The mod uses the first object of each ID in the city. If your mod removes it, the monument is gone and the player can build it again at the full price.
 - When the player builds or moves a monument, the mod removes the trees on its ground with `FloraMatrix`.
+
+### Landmark buildings
+
+- Six new monument IDs: `factory`, `market`, `offices`, `library`, `palmhouse` and `arch`.
+- Only two of them are objects with a content ID: `palmhouse` and `arch`, as `6ba638cea7dc4cdfa67d78b2cd7eabe2/palmhouse` and `/arch`. The other four (the Brick Factory, Les Halles Market, the Wainwright Building and the Radcliffe Camera) have no content ID: they are normal lots.
+- A landmark building keeps its staff and its work. While it is a landmark, the mod changes the limits of its floors and its class, and "Back to normal" returns the old limits.
+- Version 3 of `city-rewards.json` stores a real landmark of a city. Version 1 and 2 files still load.
 
 ### City data
 
@@ -64,7 +73,8 @@ Facts for City Challenges 1.4.0. Questions are welcome on the Steam Workshop pag
 ### Tests with other mods
 
 - City Advisor 2.3.0 and Fire Department 1.7.0, together with City Challenges 1.4.0, in the game on 27 December 2026: the log has no exceptions.
-- Not tested with other mods.
+- City Challenges 1.5.0 with City Advisor 2.4.0, Fire Department 1.7.2, Save Guard 1.1.0 and City Transit 1.0.1, in the game on 28 December 2026: the log has no exceptions.
+- Tested with City Advisor 2.5.0, Fire Department 1.7.3, Save Guard 1.1.0 and [City Transit](https://steamcommunity.com/sharedfiles/filedetails/?id=3864896912) 1.1.1 (all optional).
 
 ## Build and test
 

@@ -116,7 +116,7 @@ namespace CityChallenges.Tests
         [Fact]
         public void A_newer_version_is_kept_as_it_is_and_gives_no_benefits()
         {
-            string newer = "{\"format\":\"city-rewards\",\"version\":3,\"path\":\"moon\",\"newField\":true}";
+            string newer = "{\"format\":\"city-rewards\",\"version\":4,\"path\":\"moon\",\"newField\":true}";
             RewardsState state;
             string error;
             Assert.False(RewardsSave.TryRead(newer, out state, out error));

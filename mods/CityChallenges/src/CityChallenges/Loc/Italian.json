@@ -398,15 +398,19 @@
     },
     {
       "key": "cc_guide.1",
-      "text": "Benvenuto in City Challenges. Clicca il pulsante della medaglia nella barra dei mod. Ventiquattro sfide danno medaglie di bronzo, argento e oro."
+      "text": "Vinci medaglie di bronzo, argento e oro in 24 sfide. Clicca sul pulsante della medaglia nella barra delle mod."
     },
     {
       "key": "cc_guide.2",
-      "text": "Le medaglie aumentano il tuo livello di sindaco, da 1 a 8. Al livello 3 scegli un percorso per un piccolo vantaggio ogni mese. Costruisci monumenti e, al livello 4, una meraviglia del mondo."
+      "text": "Segui fino a tre sfide: restano sullo schermo. Non puoi perdere: una medaglia tardiva è solo più piccola."
     },
     {
       "key": "cc_guide.3",
-      "text": "Segui fino a tre sfide, e restano sullo schermo. Non puoi perdere una sfida. Una medaglia tardiva è semplicemente più piccola."
+      "text": "Le medaglie alzano il tuo livello di sindaco, da 1 a 8. Al livello 3 scegli un percorso con un piccolo vantaggio ogni mese."
+    },
+    {
+      "key": "cc_guide.4",
+      "text": "Costruisci monumenti e, al livello 4, una meraviglia del mondo. Ognuno rende un po' ogni mese."
     },
     {
       "key": "cc_guide.next",
@@ -415,6 +419,10 @@
     {
       "key": "cc_guide.close",
       "text": "Chiudi"
+    },
+    {
+      "key": "cc_guide.title",
+      "text": "Benvenuto in City Challenges"
     },
     {
       "key": "cc_level.newcomer.title",
@@ -510,11 +518,11 @@
     },
     {
       "key": "cc_whatsnew.1",
-      "text": "Novità: altri due monumenti. Moai dell'Isola di Pasqua: livello da sindaco 2. Torre di Pisa: livello da sindaco 3."
+      "text": "Novità: edifici simbolo per il tuo percorso, dal livello di sindaco 6. Per esempio, trasforma una fabbrica normale nella Fabbrica in mattoni."
     },
     {
-      "key": "cc_whatsnew.monuments",
-      "text": "Anche nuovo: l'Obelisco egizio, Stonehenge e il Faro di Alessandria."
+      "key": "cc_whatsnew.income",
+      "text": "Ora i monumenti rendono denaro ogni mese."
     },
     {
       "key": "cc_path.locked",
@@ -610,7 +618,7 @@
     },
     {
       "key": "cc_path.limit",
-      "text": "Tutti i vantaggi in denaro: al massimo il 3 % delle tue entrate fiscali."
+      "text": "Vantaggi del percorso: max 3 % delle tue entrate fiscali. Monumenti: max 2 %."
     },
     {
       "key": "cc_path.off",
@@ -638,7 +646,7 @@
     },
     {
       "key": "cc_option.benefits",
-      "text": "Vantaggi della città (secondo il tuo percorso)"
+      "text": "Vantaggi della città (percorso e monumenti)"
     },
     {
       "key": "cc_wonder.open",
@@ -701,6 +709,18 @@
       "text": "In un parco conta come monumento."
     },
     {
+      "key": "cc_wonder.income",
+      "text": "Rende ogni mese il {0} % delle tue entrate fiscali."
+    },
+    {
+      "key": "cc_wonder.lastIncome",
+      "text": "Entrate dai monumenti il mese scorso: +{0}"
+    },
+    {
+      "key": "cc_landmark.incomeSecond",
+      "text": "Solo un edificio simbolo genera entrate."
+    },
+    {
       "key": "cc_notice.wonderReady",
       "text": "Livello di sindaco {0}: puoi costruire: {1}"
     },
@@ -754,7 +774,127 @@
     },
     {
       "key": "cc_whatsnew.older",
-      "text": "Anche nuovo: percorsi della città, dal livello di sindaco 3."
+      "text": "Anche nuovo: i percorsi della città dal livello di sindaco 3, quattro monumenti e il Faro di Alessandria. I monumenti fanno guadagnare ogni mese."
+    },
+    {
+      "key": "cc_whatsnew.from13",
+      "text": "Anche nuovo: i Moai e la Torre di Pisa. I monumenti ora fanno guadagnare denaro ogni mese."
+    },
+    {
+      "key": "cc_whatsnew.from12",
+      "text": "Anche nuovo: quattro monumenti e il Faro di Alessandria. Fanno guadagnare denaro ogni mese."
+    },
+    {
+      "key": "cc_landmark.kind",
+      "text": "Edificio simbolo"
+    },
+    {
+      "key": "cc_wonder.factory.name",
+      "text": "Fabbrica in mattoni"
+    },
+    {
+      "key": "cc_wonder.market.name",
+      "text": "Mercato di Les Halles"
+    },
+    {
+      "key": "cc_wonder.offices.name",
+      "text": "Wainwright Building"
+    },
+    {
+      "key": "cc_wonder.palmhouse.name",
+      "text": "Casa delle Palme"
+    },
+    {
+      "key": "cc_wonder.library.name",
+      "text": "Radcliffe Camera"
+    },
+    {
+      "key": "cc_wonder.arch.name",
+      "text": "Arco di Trionfo"
+    },
+    {
+      "key": "cc_landmark.effect",
+      "text": "Quando è completo, il tuo percorso {0} paga {1} % invece di {2} %."
+    },
+    {
+      "key": "cc_landmark.effectReal",
+      "text": "Mantiene il suo personale e il suo lavoro. Finché è aperto, il tuo percorso {0} paga {1} % invece di {2} %."
+    },
+    {
+      "key": "cc_landmark.second",
+      "text": "Il tuo percorso ha già questo vantaggio grazie a un altro edificio simbolo."
+    },
+    {
+      "key": "cc_landmark.needsBuilding",
+      "text": "Prima costruisci: {0}, con {1} x {2} m liberi da parcheggi."
+    },
+    {
+      "key": "cc_landmark.building.industry",
+      "text": "fabbrica"
+    },
+    {
+      "key": "cc_landmark.building.shops",
+      "text": "negozio"
+    },
+    {
+      "key": "cc_landmark.building.offices",
+      "text": "edificio per uffici"
+    },
+    {
+      "key": "cc_landmark.building.university",
+      "text": "università"
+    },
+    {
+      "key": "cc_landmark.choose",
+      "text": "Scegli l'edificio"
+    },
+    {
+      "key": "cc_landmark.confirm",
+      "text": "Trasformare questo edificio in un edificio simbolo per {0}?"
+    },
+    {
+      "key": "cc_landmark.wrongKind",
+      "text": "Edificio sbagliato. Serve: {0}."
+    },
+    {
+      "key": "cc_landmark.tooSmall",
+      "text": "Troppo piccolo: servono {0} x {1} m liberi da parcheggi."
+    },
+    {
+      "key": "cc_landmark.notOpen",
+      "text": "Deve essere aperto e avere personale."
+    },
+    {
+      "key": "cc_landmark.complete",
+      "text": "Completato."
+    },
+    {
+      "key": "cc_landmark.closed",
+      "text": "Chiuso: nessun vantaggio finché non riapre."
+    },
+    {
+      "key": "cc_landmark.asleep",
+      "text": "Completato. Il suo vantaggio richiede il percorso {0}."
+    },
+    {
+      "key": "cc_landmark.back",
+      "text": "Torna alla normalità"
+    },
+    {
+      "key": "cc_landmark.backConfirm",
+      "text": "Sì, senza rimborso"
+    },
+    {
+      "key": "cc_notice.landmarkReady",
+      "text": "Livello di sindaco {0}: puoi costruire un edificio simbolo del tuo percorso: {1}"
+    },
+    {
+      "key": "cc_notice.landmarkDone",
+      "text": "La tua città ha completato un edificio simbolo: {0}"
+    },
+    {
+      "key": "cc_notice.landmarkClosed",
+      "text": "{0} è chiuso. Il vantaggio del percorso si ferma finché non riapre."
     }
   ]
 }

@@ -7,16 +7,25 @@ namespace CityChallenges.Core
     public sealed class WonderDefinition
     {
         public WonderDefinition(string id, int level, int priceMonths, int minPrice, int[] stageMonths,
-            bool isMonument = false, bool needsPath = true)
+            bool isMonument = false, bool needsPath = true, int incomeShare = 0,
+            bool isLandmark = false, string path = null, string building = null, int pathPoint = 0)
         {
             Id = id;
+            IsLandmark = isLandmark;
+            Path = path;
+            Building = building;
+            PathPoint = pathPoint;
             Level = level;
             PriceMonths = priceMonths;
             MinPrice = minPrice;
             StageMonths = stageMonths;
             IsMonument = isMonument;
             NeedsPath = needsPath;
+            IncomeShare = incomeShare;
         }
+
+        /// <summary>The monthly income share of the wonder, in hundredths of a percent of the tax income (incomeShare in the file).</summary>
+        public int IncomeShare { get; }
 
         /// <summary>The id of the wonder. Also the part of its texts' keys and its picture's name.</summary>
         public string Id { get; }
@@ -26,6 +35,24 @@ namespace CityChallenges.Core
 
         /// <summary>True when a path must be chosen before the wonder can be built (needsPath in the file).</summary>
         public bool NeedsPath { get; }
+
+        /// <summary>True for a landmark (kind "landmark"): a monument of one path, with a point for that path.</summary>
+        public bool IsLandmark { get; }
+
+        /// <summary>The path of a landmark (a PathIds id), or null for the others.</summary>
+        public string Path { get; }
+
+        /// <summary>The building a landmark needs: industry, shops, offices, university or none. Null for the others.</summary>
+        public string Building { get; }
+
+        /// <summary>The point that a landmark gives its own path (whole number, 0 or more). 0 for the others.</summary>
+        public int PathPoint { get; }
+
+        /// <summary>True for a landmark that needs a real building of the city (its building is not none).</summary>
+        public bool IsReal
+        {
+            get { return IsLandmark && Building != "none"; }
+        }
 
         /// <summary>The mayor level that unlocks the wonder.</summary>
         public int Level { get; }
@@ -108,17 +135,45 @@ namespace CityChallenges.Core
                 if (!ids.Add(id)) throw new FormatException("Wonder '" + id + "' is given twice.");
 
                 string kind = entry.TryGetValue("kind", out raw) ? raw as string : null;
-                if (kind != "monument" && kind != "wonder")
-                    throw new FormatException("Wonder '" + id + "' must have kind 'monument' or 'wonder'.");
+                if (kind != "monument" && kind != "wonder" && kind != "landmark")
+                    throw new FormatException("Wonder '" + id + "' must have kind 'monument', 'wonder' or 'landmark'.");
+                bool isLandmark = kind == "landmark";
+                string path = null, building = null;
+                int pathPoint = 0;
+                if (isLandmark)
+                {
+                    path = Text(entry, "path", id);
+                    if (!PathIds.IsKnown(path)) throw new FormatException("Wonder '" + id + "' has an unknown 'path'.");
+                    building = Text(entry, "building", id);
+                    if (building != "industry" && building != "shops" && building != "offices" && building != "university" && building != "none")
+                        throw new FormatException("Wonder '" + id + "' has an unknown 'building'.");
+                    pathPoint = Whole(entry, "pathPoint", 0, id);
+                }
+                else if (entry.ContainsKey("path") || entry.ContainsKey("building") || entry.ContainsKey("pathPoint"))
+                {
+                    throw new FormatException("Wonder '" + id + "' has 'path', 'building' or 'pathPoint', which only a 'landmark' may have.");
+                }
                 bool needsPath = Flag(entry, "needsPath", id);
+                int incomeShare = Whole(entry, "incomeShare", 0, id);
+                if (incomeShare > 200) throw new FormatException("Wonder '" + id + "' has 'incomeShare' above 200.");
 
                 int level = Whole(entry, "level", 0, id);
                 int priceMonths = Whole(entry, "priceMonths", 0, id);
                 int minPrice = Whole(entry, "minPrice", 0, id);
                 int[] stages = StageList(entry, id);
-                wonders.Add(new WonderDefinition(id, level, priceMonths, minPrice, stages, kind == "monument", needsPath));
+                wonders.Add(new WonderDefinition(id, level, priceMonths, minPrice, stages, kind == "monument", needsPath, incomeShare,
+                    isLandmark, path, building, pathPoint));
             }
             return new WonderCatalog(wonders);
+        }
+
+        /// <summary>A text value that the entry must have. Throws FormatException when it is missing or empty.</summary>
+        private static string Text(Dictionary<string, object> entry, string key, string id)
+        {
+            object raw;
+            string value = entry.TryGetValue(key, out raw) ? raw as string : null;
+            if (string.IsNullOrEmpty(value)) throw new FormatException("Wonder '" + id + "' must have a text '" + key + "'.");
+            return value;
         }
 
         /// <summary>A true or false value that the entry must have.</summary>

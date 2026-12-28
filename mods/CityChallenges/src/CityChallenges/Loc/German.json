@@ -398,15 +398,19 @@
     },
     {
       "key": "cc_guide.1",
-      "text": "Willkommen bei City Challenges. Klicke auf die Medaillen-Schaltfläche in der Mod-Leiste. Vierundzwanzig Herausforderungen geben Bronze-, Silber- und Goldmedaillen."
+      "text": "Gewinne Bronze-, Silber- und Goldmedaillen in 24 Herausforderungen. Klicke auf die Medaillen-Schaltfläche in der Modleiste."
     },
     {
       "key": "cc_guide.2",
-      "text": "Medaillen erhöhen deine Bürgermeisterstufe, von 1 bis 8. Auf Stufe 3 wählst du einen Pfad für einen kleinen Vorteil jeden Monat. Baue Denkmäler und auf Stufe 4 ein Weltwunder."
+      "text": "Verfolge bis zu drei Herausforderungen, sie bleiben auf dem Bildschirm. Du kannst nicht verlieren: Eine späte Medaille ist nur kleiner."
     },
     {
       "key": "cc_guide.3",
-      "text": "Folge bis zu drei Herausforderungen, dann bleiben sie auf dem Bildschirm. Eine Herausforderung kann man nicht verlieren. Eine späte Medaille ist einfach eine kleinere."
+      "text": "Medaillen erhöhen deine Bürgermeisterstufe, von 1 bis 8. Auf Stufe 3 wählst du einen Pfad mit einem kleinen monatlichen Vorteil."
+    },
+    {
+      "key": "cc_guide.4",
+      "text": "Baue Denkmäler und auf Stufe 4 ein Weltwunder. Jedes zahlt jeden Monat ein wenig."
     },
     {
       "key": "cc_guide.next",
@@ -415,6 +419,10 @@
     {
       "key": "cc_guide.close",
       "text": "Schließen"
+    },
+    {
+      "key": "cc_guide.title",
+      "text": "Willkommen bei City Challenges"
     },
     {
       "key": "cc_level.newcomer.title",
@@ -510,11 +518,11 @@
     },
     {
       "key": "cc_whatsnew.1",
-      "text": "Neu: zwei weitere Denkmäler. Moai der Osterinsel: Bürgermeisterstufe 2. Turm von Pisa: Bürgermeisterstufe 3."
+      "text": "Neu: Wahrzeichen für deinen Stadtpfad, ab Bürgermeisterstufe 6. Mach zum Beispiel aus einer normalen Fabrik die Backsteinfabrik."
     },
     {
-      "key": "cc_whatsnew.monuments",
-      "text": "Außerdem neu: der Ägyptische Obelisk, Stonehenge und der Leuchtturm von Alexandria."
+      "key": "cc_whatsnew.income",
+      "text": "Denkmäler bringen jetzt jeden Monat Geld ein."
     },
     {
       "key": "cc_path.locked",
@@ -610,7 +618,7 @@
     },
     {
       "key": "cc_path.limit",
-      "text": "Alle Geldvorteile zusammen: höchstens 3 % deiner Steuereinnahmen."
+      "text": "Pfadvorteile: höchstens 3 % deiner Steuereinnahmen. Denkmäler: höchstens 2 %."
     },
     {
       "key": "cc_path.off",
@@ -638,7 +646,7 @@
     },
     {
       "key": "cc_option.benefits",
-      "text": "Stadtvorteile (laut deinem Pfad)"
+      "text": "Stadtvorteile (Pfad und Denkmäler)"
     },
     {
       "key": "cc_wonder.open",
@@ -701,6 +709,18 @@
       "text": "In einem Park zählt es als Denkmal."
     },
     {
+      "key": "cc_wonder.income",
+      "text": "Bringt monatlich {0} % deiner Steuereinnahmen."
+    },
+    {
+      "key": "cc_wonder.lastIncome",
+      "text": "Einnahmen aus Denkmälern im letzten Monat: +{0}"
+    },
+    {
+      "key": "cc_landmark.incomeSecond",
+      "text": "Nur ein Wahrzeichen bringt Einnahmen."
+    },
+    {
       "key": "cc_notice.wonderReady",
       "text": "Bürgermeisterstufe {0}: Du kannst jetzt bauen: {1}"
     },
@@ -754,7 +774,127 @@
     },
     {
       "key": "cc_whatsnew.older",
-      "text": "Außerdem neu: Stadtpfade ab Bürgermeisterstufe 3."
+      "text": "Außerdem neu: Stadtpfade ab Bürgermeisterstufe 3, vier Denkmäler und der Leuchtturm von Alexandria. Denkmäler bringen jeden Monat Geld."
+    },
+    {
+      "key": "cc_whatsnew.from13",
+      "text": "Außerdem neu: die Moai und der Schiefe Turm von Pisa. Denkmäler bringen jetzt jeden Monat Geld."
+    },
+    {
+      "key": "cc_whatsnew.from12",
+      "text": "Außerdem neu: vier Denkmäler und der Leuchtturm von Alexandria. Sie bringen jeden Monat Geld."
+    },
+    {
+      "key": "cc_landmark.kind",
+      "text": "Wahrzeichen"
+    },
+    {
+      "key": "cc_wonder.factory.name",
+      "text": "Backsteinfabrik"
+    },
+    {
+      "key": "cc_wonder.market.name",
+      "text": "Markthalle Les Halles"
+    },
+    {
+      "key": "cc_wonder.offices.name",
+      "text": "Wainwright Building"
+    },
+    {
+      "key": "cc_wonder.palmhouse.name",
+      "text": "Palmenhaus"
+    },
+    {
+      "key": "cc_wonder.library.name",
+      "text": "Radcliffe Camera"
+    },
+    {
+      "key": "cc_wonder.arch.name",
+      "text": "Triumphbogen"
+    },
+    {
+      "key": "cc_landmark.effect",
+      "text": "Wenn es fertig ist, zahlt dein Pfad {0} {1} % statt {2} %."
+    },
+    {
+      "key": "cc_landmark.effectReal",
+      "text": "Es behält sein Personal und seine Arbeit. Solange es offen ist, zahlt dein Pfad {0} {1} % statt {2} %."
+    },
+    {
+      "key": "cc_landmark.second",
+      "text": "Dein Pfad hat diesen Vorteil schon durch ein anderes Wahrzeichen."
+    },
+    {
+      "key": "cc_landmark.needsBuilding",
+      "text": "Zuerst bauen: {0}, mit {1} x {2} m frei von Parkplätzen."
+    },
+    {
+      "key": "cc_landmark.building.industry",
+      "text": "Fabrik"
+    },
+    {
+      "key": "cc_landmark.building.shops",
+      "text": "Ladengebäude"
+    },
+    {
+      "key": "cc_landmark.building.offices",
+      "text": "Bürogebäude"
+    },
+    {
+      "key": "cc_landmark.building.university",
+      "text": "Universität"
+    },
+    {
+      "key": "cc_landmark.choose",
+      "text": "Gebäude wählen"
+    },
+    {
+      "key": "cc_landmark.confirm",
+      "text": "Dieses Gebäude für {0} zum Wahrzeichen machen?"
+    },
+    {
+      "key": "cc_landmark.wrongKind",
+      "text": "Falsches Gebäude. Benötigt: {0}."
+    },
+    {
+      "key": "cc_landmark.tooSmall",
+      "text": "Zu klein: {0} x {1} m frei von Parkplätzen nötig."
+    },
+    {
+      "key": "cc_landmark.notOpen",
+      "text": "Es muss geöffnet sein und Personal haben."
+    },
+    {
+      "key": "cc_landmark.complete",
+      "text": "Fertig."
+    },
+    {
+      "key": "cc_landmark.closed",
+      "text": "Geschlossen: kein Vorteil, bis es wieder öffnet."
+    },
+    {
+      "key": "cc_landmark.asleep",
+      "text": "Fertig. Der Vorteil braucht den Pfad {0}."
+    },
+    {
+      "key": "cc_landmark.back",
+      "text": "Zurück zu normal"
+    },
+    {
+      "key": "cc_landmark.backConfirm",
+      "text": "Ja, ohne Erstattung"
+    },
+    {
+      "key": "cc_notice.landmarkReady",
+      "text": "Bürgermeisterstufe {0}: Du kannst ein Wahrzeichen deines Pfades bauen: {1}"
+    },
+    {
+      "key": "cc_notice.landmarkDone",
+      "text": "Deine Stadt hat ein Wahrzeichen fertiggestellt: {0}"
+    },
+    {
+      "key": "cc_notice.landmarkClosed",
+      "text": "{0} ist geschlossen. Der Pfadvorteil endet, bis es wieder öffnet."
     }
   ]
 }

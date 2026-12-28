@@ -398,15 +398,19 @@
     },
     {
       "key": "cc_guide.1",
-      "text": "Welkom bij City Challenges. Klik op de medailleknop in de modbalk. Vierentwintig uitdagingen geven brons-, zilver- en goudmedailles."
+      "text": "Win brons-, zilver- en gouden medailles in 24 uitdagingen. Klik op de medailleknop in de modbalk."
     },
     {
       "key": "cc_guide.2",
-      "text": "Medailles verhogen je burgemeesterniveau, van 1 tot 8. Op niveau 3 kies je een pad voor een klein voordeel elke maand. Bouw monumenten en, op niveau 4, een wereldwonder."
+      "text": "Volg maximaal drie uitdagingen en ze blijven op het scherm. Je kunt niet verliezen: een late medaille is alleen kleiner."
     },
     {
       "key": "cc_guide.3",
-      "text": "Volg maximaal drie uitdagingen, dan blijven ze op het scherm. Je kunt een uitdaging niet verliezen. Een late medaille is gewoon een kleinere."
+      "text": "Medailles verhogen je burgemeesterniveau, van 1 tot 8. Op niveau 3 kies je een pad met een kleine maandelijkse opbrengst."
+    },
+    {
+      "key": "cc_guide.4",
+      "text": "Bouw monumenten en, op niveau 4, een wereldwonder. Elk betaalt elke maand een beetje."
     },
     {
       "key": "cc_guide.next",
@@ -415,6 +419,10 @@
     {
       "key": "cc_guide.close",
       "text": "Sluiten"
+    },
+    {
+      "key": "cc_guide.title",
+      "text": "Welkom bij City Challenges"
     },
     {
       "key": "cc_level.newcomer.title",
@@ -510,11 +518,11 @@
     },
     {
       "key": "cc_whatsnew.1",
-      "text": "Nieuw: nog twee monumenten. Moai van Paaseiland: burgemeestersniveau 2. Toren van Pisa: burgemeestersniveau 3."
+      "text": "Nieuw: iconische gebouwen voor je stadspad, vanaf burgemeesterniveau 6. Maak bijvoorbeeld van een gewone fabriek de Bakstenen Fabriek."
     },
     {
-      "key": "cc_whatsnew.monuments",
-      "text": "Ook nieuw: de Egyptische obelisk, Stonehenge en de Vuurtoren van Alexandrië."
+      "key": "cc_whatsnew.income",
+      "text": "Monumenten leveren nu elke maand geld op."
     },
     {
       "key": "cc_path.locked",
@@ -610,7 +618,7 @@
     },
     {
       "key": "cc_path.limit",
-      "text": "Alle geldvoordelen samen: hooguit 3 % van je belastinginkomsten."
+      "text": "Padvoordelen: hooguit 3 % van je belastinginkomsten. Monumenten: hooguit 2 %."
     },
     {
       "key": "cc_path.off",
@@ -638,7 +646,7 @@
     },
     {
       "key": "cc_option.benefits",
-      "text": "Stadsvoordelen (volgens je pad)"
+      "text": "Stadsvoordelen (pad en monumenten)"
     },
     {
       "key": "cc_wonder.open",
@@ -701,6 +709,18 @@
       "text": "In een park telt het als monument."
     },
     {
+      "key": "cc_wonder.income",
+      "text": "Elke maand {0} % van je belastinginkomsten."
+    },
+    {
+      "key": "cc_wonder.lastIncome",
+      "text": "Inkomsten uit monumenten vorige maand: +{0}"
+    },
+    {
+      "key": "cc_landmark.incomeSecond",
+      "text": "Slechts één iconisch gebouw levert inkomsten op."
+    },
+    {
       "key": "cc_notice.wonderReady",
       "text": "Burgemeesterniveau {0}: je kunt nu bouwen: {1}"
     },
@@ -754,7 +774,127 @@
     },
     {
       "key": "cc_whatsnew.older",
-      "text": "Ook nieuw: stadspaden, vanaf burgemeesterniveau 3."
+      "text": "Ook nieuw: stadspaden vanaf burgemeesterniveau 3, vier monumenten en de Vuurtoren van Alexandrië. Monumenten brengen elke maand geld op."
+    },
+    {
+      "key": "cc_whatsnew.from13",
+      "text": "Ook nieuw: de Moai en de Scheve Toren van Pisa. Monumenten brengen nu elke maand geld op."
+    },
+    {
+      "key": "cc_whatsnew.from12",
+      "text": "Ook nieuw: vier monumenten en de Vuurtoren van Alexandrië. Ze brengen elke maand geld op."
+    },
+    {
+      "key": "cc_landmark.kind",
+      "text": "Iconisch gebouw"
+    },
+    {
+      "key": "cc_wonder.factory.name",
+      "text": "Bakstenen Fabriek"
+    },
+    {
+      "key": "cc_wonder.market.name",
+      "text": "Markthal Les Halles"
+    },
+    {
+      "key": "cc_wonder.offices.name",
+      "text": "Wainwright Building"
+    },
+    {
+      "key": "cc_wonder.palmhouse.name",
+      "text": "Palmenhuis"
+    },
+    {
+      "key": "cc_wonder.library.name",
+      "text": "Radcliffe Camera"
+    },
+    {
+      "key": "cc_wonder.arch.name",
+      "text": "Arc de Triomphe"
+    },
+    {
+      "key": "cc_landmark.effect",
+      "text": "Als het klaar is, betaalt je {0}-pad {1} % in plaats van {2} %."
+    },
+    {
+      "key": "cc_landmark.effectReal",
+      "text": "Het houdt zijn personeel en werk. Zolang het open is, betaalt je {0}-pad {1} % in plaats van {2} %."
+    },
+    {
+      "key": "cc_landmark.second",
+      "text": "Je pad heeft dit voordeel al door een ander iconisch gebouw."
+    },
+    {
+      "key": "cc_landmark.needsBuilding",
+      "text": "Eerst bouwen: {0}, met {1} x {2} m vrij van parkeren."
+    },
+    {
+      "key": "cc_landmark.building.industry",
+      "text": "fabriek"
+    },
+    {
+      "key": "cc_landmark.building.shops",
+      "text": "winkelgebouw"
+    },
+    {
+      "key": "cc_landmark.building.offices",
+      "text": "kantoorgebouw"
+    },
+    {
+      "key": "cc_landmark.building.university",
+      "text": "universiteit"
+    },
+    {
+      "key": "cc_landmark.choose",
+      "text": "Kies het gebouw"
+    },
+    {
+      "key": "cc_landmark.confirm",
+      "text": "Van dit gebouw een iconisch gebouw maken voor {0}?"
+    },
+    {
+      "key": "cc_landmark.wrongKind",
+      "text": "Verkeerd gebouw. Nodig: {0}."
+    },
+    {
+      "key": "cc_landmark.tooSmall",
+      "text": "Te klein: {0} x {1} m vrij van parkeren nodig."
+    },
+    {
+      "key": "cc_landmark.notOpen",
+      "text": "Het moet open zijn en personeel hebben."
+    },
+    {
+      "key": "cc_landmark.complete",
+      "text": "Klaar."
+    },
+    {
+      "key": "cc_landmark.closed",
+      "text": "Gesloten: geen voordeel tot het weer opent."
+    },
+    {
+      "key": "cc_landmark.asleep",
+      "text": "Klaar. Het voordeel heeft het {0}-pad nodig."
+    },
+    {
+      "key": "cc_landmark.back",
+      "text": "Terug naar normaal"
+    },
+    {
+      "key": "cc_landmark.backConfirm",
+      "text": "Ja, geen teruggave"
+    },
+    {
+      "key": "cc_notice.landmarkReady",
+      "text": "Burgemeesterniveau {0}: je kunt een iconisch gebouw van je pad bouwen: {1}"
+    },
+    {
+      "key": "cc_notice.landmarkDone",
+      "text": "Je stad heeft een iconisch gebouw voltooid: {0}"
+    },
+    {
+      "key": "cc_notice.landmarkClosed",
+      "text": "{0} is gesloten. Het padvoordeel stopt tot het weer opent."
     }
   ]
 }

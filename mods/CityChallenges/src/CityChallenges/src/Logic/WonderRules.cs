@@ -8,7 +8,7 @@ namespace CityChallenges.Logic
     public enum WonderPresence { Unknown, Absent, Present }
 
     /// <summary>The state of one wonder, in the order of the rules: the first that is true.</summary>
-    public enum WonderStatus { Unreadable, NotKnown, Locked, NeedsPath, NoMoney, Ready, Building, Complete }
+    public enum WonderStatus { Unreadable, NotKnown, Locked, NeedsPath, NoMoney, Ready, Building, Complete, Asleep, Closed }
 
     /// <summary>What the game side gives for one wonder. NaN and -1 mean the value could not be read.</summary>
     public sealed class WonderFacts
@@ -24,6 +24,9 @@ namespace CityChallenges.Logic
 
         /// <summary>Is the object in the city.</summary>
         public WonderPresence Presence { get; set; }
+
+        /// <summary>Is a real landmark open, with staff. Unknown for the others.</summary>
+        public LandmarkOpen Open { get; set; } = LandmarkOpen.Unknown;
     }
 
     /// <summary>
@@ -48,6 +51,15 @@ namespace CityChallenges.Logic
             if (double.IsNaN(before) || !(price > 0)) return false;
             if (double.IsNaN(after)) return !chargeFailed;
             return Math.Abs(before - after - price) < 0.01;
+        }
+
+        /// <summary>
+        /// True when a record is complete at a month: no stages, a start not known, or the build time has passed.
+        /// The one rule of the monuments' income and of the landmarks.
+        /// </summary>
+        public static bool Complete(WonderDefinition def, WonderRecord record, int month)
+        {
+            return def.BuildMonths == 0 || record.StartMonth < 0 || month - record.StartMonth >= def.BuildMonths;
         }
 
         /// <summary>The city months since the start of the wonder, never below zero.</summary>
@@ -94,12 +106,18 @@ namespace CityChallenges.Logic
             WonderRecord record = Find(state, def.Id);
             if (record != null && facts.Presence != WonderPresence.Absent)
             {
-                return StageOf(def, record, facts.Month) == def.StageCount ? WonderStatus.Complete : WonderStatus.Building;
+                if (StageOf(def, record, facts.Month) != def.StageCount) return WonderStatus.Building;
+                if (!def.IsLandmark) return WonderStatus.Complete;
+                // A landmark of another path sleeps (R7); a closed real one is closed (R10). Asleep first.
+                if (state.Path != def.Path) return WonderStatus.Asleep;
+                if (def.IsReal && facts.Open == LandmarkOpen.Closed) return WonderStatus.Closed;
+                return WonderStatus.Complete;
             }
             if (record == null && facts.Presence == WonderPresence.Present) return WonderStatus.Complete;
 
             if (PathsRules.EffectiveLevel(state, medalLevel) < def.Level) return WonderStatus.Locked;
-            if (def.NeedsPath && state.Path == null) return WonderStatus.NeedsPath;
+            // A landmark of another path is not shown (R1): its state is NeedsPath, and the card stays hidden.
+            if (def.NeedsPath && (state.Path == null || (def.IsLandmark && state.Path != def.Path))) return WonderStatus.NeedsPath;
 
             double price = Price(def, facts.TaxIncome);
             if (facts.Presence == WonderPresence.Unknown || facts.Month == -1 || double.IsNaN(price) || double.IsNaN(facts.Balance))

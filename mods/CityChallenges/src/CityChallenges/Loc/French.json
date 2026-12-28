@@ -398,15 +398,19 @@
     },
     {
       "key": "cc_guide.1",
-      "text": "Bienvenue dans City Challenges. Cliquez sur le bouton médaille dans la barre des mods. Vingt-quatre défis donnent des médailles de bronze, d'argent et d'or."
+      "text": "Gagnez des médailles de bronze, d'argent et d'or dans 24 défis. Cliquez sur le bouton médaille de la barre des mods."
     },
     {
       "key": "cc_guide.2",
-      "text": "Les médailles font monter votre niveau de maire, de 1 à 8. Au niveau 3, choisissez un parcours pour un petit avantage chaque mois. Construisez des monuments et, au niveau 4, une merveille du monde."
+      "text": "Suivez jusqu'à trois défis : ils restent à l'écran. Vous ne pouvez pas perdre : une médaille tardive est simplement plus petite."
     },
     {
       "key": "cc_guide.3",
-      "text": "Suivez jusqu'à trois défis, ils restent alors à l'écran. On ne peut pas perdre un défi. Une médaille tardive est simplement plus petite."
+      "text": "Les médailles font monter votre niveau de maire, de 1 à 8. Au niveau 3, choisissez un parcours avec un petit bénéfice chaque mois."
+    },
+    {
+      "key": "cc_guide.4",
+      "text": "Construisez des monuments et, au niveau 4, une merveille du monde. Chacun rapporte un peu chaque mois."
     },
     {
       "key": "cc_guide.next",
@@ -415,6 +419,10 @@
     {
       "key": "cc_guide.close",
       "text": "Fermer"
+    },
+    {
+      "key": "cc_guide.title",
+      "text": "Bienvenue dans City Challenges"
     },
     {
       "key": "cc_level.newcomer.title",
@@ -510,11 +518,11 @@
     },
     {
       "key": "cc_whatsnew.1",
-      "text": "Nouveau : deux monuments de plus. Moaï de l'île de Pâques : niveau de maire 2. Tour de Pise : niveau de maire 3."
+      "text": "Nouveau : des bâtiments emblématiques pour votre parcours, dès le niveau de maire 6. Transformez par exemple une usine normale en Usine en briques."
     },
     {
-      "key": "cc_whatsnew.monuments",
-      "text": "Aussi nouveau : l'obélisque égyptien, Stonehenge et le Phare d'Alexandrie."
+      "key": "cc_whatsnew.income",
+      "text": "Les monuments rapportent désormais de l'argent chaque mois."
     },
     {
       "key": "cc_path.locked",
@@ -610,7 +618,7 @@
     },
     {
       "key": "cc_path.limit",
-      "text": "Tous les avantages en argent : 3 % de vos impôts au maximum."
+      "text": "Avantages du parcours : 3 % de vos impôts max. Monuments : 2 % max."
     },
     {
       "key": "cc_path.off",
@@ -638,7 +646,7 @@
     },
     {
       "key": "cc_option.benefits",
-      "text": "Avantages de la ville (selon votre parcours)"
+      "text": "Avantages de la ville (parcours et monuments)"
     },
     {
       "key": "cc_wonder.open",
@@ -701,6 +709,18 @@
       "text": "Dans un parc, il compte comme monument."
     },
     {
+      "key": "cc_wonder.income",
+      "text": "Il rapporte {0} % de vos impôts chaque mois."
+    },
+    {
+      "key": "cc_wonder.lastIncome",
+      "text": "Revenus des monuments le mois dernier : +{0}"
+    },
+    {
+      "key": "cc_landmark.incomeSecond",
+      "text": "Un seul bâtiment emblématique rapporte des revenus."
+    },
+    {
       "key": "cc_notice.wonderReady",
       "text": "Niveau de maire {0} : vous pouvez construire : {1}"
     },
@@ -754,7 +774,127 @@
     },
     {
       "key": "cc_whatsnew.older",
-      "text": "Aussi nouveau : parcours de la ville, dès le niveau de maire 3."
+      "text": "Aussi nouveau : les parcours dès le niveau 3, quatre monuments et le Phare d'Alexandrie. Les monuments rapportent de l'argent chaque mois."
+    },
+    {
+      "key": "cc_whatsnew.from13",
+      "text": "Aussi nouveau : le Moaï et la tour de Pise. Les monuments rapportent maintenant de l'argent chaque mois."
+    },
+    {
+      "key": "cc_whatsnew.from12",
+      "text": "Aussi nouveau : quatre monuments et le Phare d'Alexandrie. Ils rapportent de l'argent chaque mois."
+    },
+    {
+      "key": "cc_landmark.kind",
+      "text": "Bâtiment emblématique"
+    },
+    {
+      "key": "cc_wonder.factory.name",
+      "text": "Usine en briques"
+    },
+    {
+      "key": "cc_wonder.market.name",
+      "text": "Marché des Halles"
+    },
+    {
+      "key": "cc_wonder.offices.name",
+      "text": "Wainwright Building"
+    },
+    {
+      "key": "cc_wonder.palmhouse.name",
+      "text": "Serre aux palmiers"
+    },
+    {
+      "key": "cc_wonder.library.name",
+      "text": "Radcliffe Camera"
+    },
+    {
+      "key": "cc_wonder.arch.name",
+      "text": "Arc de Triomphe"
+    },
+    {
+      "key": "cc_landmark.effect",
+      "text": "Quand il est terminé, votre parcours {0} rapporte {1} % au lieu de {2} %."
+    },
+    {
+      "key": "cc_landmark.effectReal",
+      "text": "Il garde son personnel et son travail. Tant qu'il est ouvert, votre parcours {0} rapporte {1} % au lieu de {2} %."
+    },
+    {
+      "key": "cc_landmark.second",
+      "text": "Votre parcours a déjà ce bénéfice grâce à un autre bâtiment emblématique."
+    },
+    {
+      "key": "cc_landmark.needsBuilding",
+      "text": "Construction d'abord : {0}, avec {1} x {2} m libres de stationnement."
+    },
+    {
+      "key": "cc_landmark.building.industry",
+      "text": "usine"
+    },
+    {
+      "key": "cc_landmark.building.shops",
+      "text": "immeuble commercial"
+    },
+    {
+      "key": "cc_landmark.building.offices",
+      "text": "immeuble de bureaux"
+    },
+    {
+      "key": "cc_landmark.building.university",
+      "text": "université"
+    },
+    {
+      "key": "cc_landmark.choose",
+      "text": "Choisir le bâtiment"
+    },
+    {
+      "key": "cc_landmark.confirm",
+      "text": "Faire de ce bâtiment un bâtiment emblématique pour {0} ?"
+    },
+    {
+      "key": "cc_landmark.wrongKind",
+      "text": "Mauvais bâtiment. Il faut : {0}."
+    },
+    {
+      "key": "cc_landmark.tooSmall",
+      "text": "Trop petit : il faut {0} x {1} m libres de stationnement."
+    },
+    {
+      "key": "cc_landmark.notOpen",
+      "text": "Il doit être ouvert et avoir du personnel."
+    },
+    {
+      "key": "cc_landmark.complete",
+      "text": "Terminé."
+    },
+    {
+      "key": "cc_landmark.closed",
+      "text": "Fermé : aucun bénéfice tant qu'il n'est pas rouvert."
+    },
+    {
+      "key": "cc_landmark.asleep",
+      "text": "Terminé. Son bénéfice demande le parcours {0}."
+    },
+    {
+      "key": "cc_landmark.back",
+      "text": "Revenir à la normale"
+    },
+    {
+      "key": "cc_landmark.backConfirm",
+      "text": "Oui, sans remboursement"
+    },
+    {
+      "key": "cc_notice.landmarkReady",
+      "text": "Niveau de maire {0} : vous pouvez construire un bâtiment emblématique de votre parcours : {1}"
+    },
+    {
+      "key": "cc_notice.landmarkDone",
+      "text": "Votre ville a terminé un bâtiment emblématique : {0}"
+    },
+    {
+      "key": "cc_notice.landmarkClosed",
+      "text": "{0} est fermé. Le bénéfice du parcours s'arrête jusqu'à sa réouverture."
     }
   ]
 }

@@ -18,6 +18,17 @@ namespace CityChallenges.Logic
         }
     }
 
+    /// <summary>A lamp of a model in metres of the model: a light at night, with no flame.</summary>
+    public struct LampSpot
+    {
+        public readonly float X, Y, Z;
+
+        public LampSpot(float x, float y, float z)
+        {
+            X = x; Y = y; Z = z;
+        }
+    }
+
     /// <summary>
     /// The table of the monument models: the folder, the slab in metres, the screen heights of the mesh levels,
     /// the colour of the base and the fires. No Unity types. Keys are the wonder ids of wonders.json.
@@ -40,8 +51,12 @@ namespace CityChallenges.Logic
         public byte Green { get; private set; }
         public byte Blue { get; private set; }
         public int Stages { get; private set; }
+        /// <summary>True when the model is a slab monument (no real building): the five old ones, Palm House and Arch.</summary>
+        public bool OnSlab { get; private set; }
         /// <summary>Fires. Shown only at the last stage.</summary>
         public FireSpot[] Fires { get; private set; }
+        /// <summary>Lamps by night, shown at the last stage like the fires. Empty for the old five.</summary>
+        public LampSpot[] Lamps { get; private set; } = new LampSpot[0];
 
         /// <summary>Half sizes for the text of a free place. The slab mesh uses the exact box.</summary>
         public float HalfX { get { return (MaxX - MinX) / 2f; } }
@@ -56,7 +71,7 @@ namespace CityChallenges.Logic
                 Id = "obelisk", Folder = "Obelisk",
                 MinX = -6f, MaxX = 6f, MinZ = -6f, MaxZ = 6f,
                 Height = 26.8f, Close = 0.23f, Normal = 0.045f,
-                Red = 90, Green = 79, Blue = 65, Stages = 1,
+                Red = 90, Green = 79, Blue = 65, Stages = 1, OnSlab = true,
                 Fires = new[]
                 {
                     new FireSpot(-4.5f, 1.88f, -4.5f, false),
@@ -70,7 +85,7 @@ namespace CityChallenges.Logic
                 Id = "stonehenge", Folder = "Stonehenge",
                 MinX = -20f, MaxX = 20f, MinZ = -20f, MaxZ = 20f,
                 Height = 7.6f, Close = 0.40f, Normal = 0.08f,
-                Red = 85, Green = 97, Blue = 54, Stages = 1,
+                Red = 85, Green = 97, Blue = 54, Stages = 1, OnSlab = true,
                 Fires = new FireSpot[0]
             },
             new MonumentModel
@@ -78,7 +93,7 @@ namespace CityChallenges.Logic
                 Id = "moai", Folder = "Moai",
                 MinX = -11.6f, MaxX = 11.6f, MinZ = -7f, MaxZ = 7f,
                 Height = 8.53f, Close = 0.30f, Normal = 0.06f,
-                Red = 98, Green = 90, Blue = 76, Stages = 1,
+                Red = 98, Green = 90, Blue = 76, Stages = 1, OnSlab = true,
                 Fires = new FireSpot[0]
             },
             new MonumentModel
@@ -86,7 +101,7 @@ namespace CityChallenges.Logic
                 Id = "pisa", Folder = "Pisa",
                 MinX = -17f, MaxX = 17f, MinZ = -17f, MaxZ = 17f,
                 Height = 57.23f, Close = 0.40f, Normal = 0.08f,
-                Red = 146, Green = 137, Blue = 120, Stages = 1,
+                Red = 146, Green = 137, Blue = 120, Stages = 1, OnSlab = true,
                 Fires = new FireSpot[0]
             },
             new MonumentModel
@@ -94,7 +109,7 @@ namespace CityChallenges.Logic
                 Id = "lighthouse", Folder = "Lighthouse",
                 MinX = -30.4f, MaxX = 30.4f, MinZ = -35.0f, MaxZ = 35.4f,
                 Height = 100f, Close = 0.45f, Normal = 0.10f,
-                Red = 208, Green = 193, Blue = 170, Stages = 4,
+                Red = 208, Green = 193, Blue = 170, Stages = 4, OnSlab = true,
                 Fires = new[]
                 {
                     new FireSpot(0f, 89.4f, 5f, true),
@@ -103,6 +118,60 @@ namespace CityChallenges.Logic
                     new FireSpot(-5.6f, 1.9f, -34.2f, false),
                     new FireSpot(5.6f, 1.9f, -34.2f, false)
                 }
+            },
+            new MonumentModel
+            {
+                Id = "factory", Folder = "Factory",
+                MinX = -24f, MaxX = 24f, MinZ = -18f, MaxZ = 18f,
+                Height = 38f, Close = 0.300f, Normal = 0.060f,
+                Red = 132, Green = 118, Blue = 100, Stages = 2, OnSlab = false,
+                Fires = new FireSpot[0],
+                Lamps = new[] { new LampSpot(-15f, 3.6f, -17.8f), new LampSpot(-11.4f, 3.6f, -17.8f), new LampSpot(11f, 3.4f, -17.9f) },
+            },
+            new MonumentModel
+            {
+                Id = "market", Folder = "Market",
+                MinX = -24f, MaxX = 24f, MinZ = -18f, MaxZ = 18f,
+                Height = 20f, Close = 0.200f, Normal = 0.040f,
+                Red = 150, Green = 142, Blue = 130, Stages = 2, OnSlab = false,
+                Fires = new FireSpot[0],
+                Lamps = new[] { new LampSpot(-4.5f, 5.2f, -16.6f), new LampSpot(4.5f, 5.2f, -16.6f), new LampSpot(23.6f, 4.2f, 1.7f) },
+            },
+            new MonumentModel
+            {
+                Id = "offices", Folder = "Offices",
+                MinX = -18f, MaxX = 18f, MinZ = -18f, MaxZ = 18f,
+                Height = 41f, Close = 0.340f, Normal = 0.065f,
+                Red = 142, Green = 100, Blue = 82, Stages = 2, OnSlab = false,
+                Fires = new FireSpot[0],
+                Lamps = new[] { new LampSpot(-2.2f, 3.6f, -17.8f), new LampSpot(2.2f, 3.6f, -17.8f) },
+            },
+            new MonumentModel
+            {
+                Id = "palmhouse", Folder = "PalmHouse",
+                MinX = -38f, MaxX = 38f, MinZ = -19f, MaxZ = 19f,
+                Height = 20f, Close = 0.200f, Normal = 0.040f,
+                Red = 170, Green = 160, Blue = 138, Stages = 2, OnSlab = true,
+                Fires = new FireSpot[0],
+                Lamps = new[] { new LampSpot(-3.6f, 4f, -16.4f), new LampSpot(3.6f, 4f, -16.4f) },
+            },
+            new MonumentModel
+            {
+                Id = "library", Folder = "Library",
+                MinX = -18f, MaxX = 18f, MinZ = -18f, MaxZ = 18f,
+                Height = 40f, Close = 0.340f, Normal = 0.065f,
+                Red = 176, Green = 150, Blue = 108, Stages = 2, OnSlab = false,
+                Fires = new FireSpot[0],
+                Lamps = new[] { new LampSpot(0f, 5f, -15.2f), new LampSpot(-10.8f, 5f, -10.8f), new LampSpot(10.8f, 5f, -10.8f) },
+            },
+            new MonumentModel
+            {
+                Id = "arch", Folder = "Arch",
+                MinX = -26f, MaxX = 26f, MinZ = -15f, MaxZ = 15f,
+                Height = 50f, Close = 0.380f, Normal = 0.075f,
+                Red = 176, Green = 164, Blue = 140, Stages = 2, OnSlab = true,
+                Fires = new FireSpot[0],
+                Lamps = new[] { new LampSpot(-9f, 3f, -11.5f), new LampSpot(9f, 3f, -11.5f) },
             }
         };
 

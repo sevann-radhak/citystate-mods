@@ -16,6 +16,48 @@ namespace CityChallenges.Tests
         }
 
         [Fact]
+        public void The_palm_house_and_the_arch_have_no_flat_face_below_0_29_metres_in_any_stage()
+        {
+            foreach (string folder in new[] { "PalmHouse", "Arch" })
+            {
+                MonumentModel row = MonumentModel.Find(folder == "Arch" ? "arch" : "palmhouse");
+                string dir = Path.Combine(WonderMeshTests.WonderFolder(), row.Folder);
+                for (int stage = 1; stage <= row.Stages; stage++)
+                {
+                    foreach (string file in row.StageFiles(stage))
+                    {
+                        if (file.Contains("close")) continue;
+                        MeshData mesh;
+                        using (Stream stream = File.OpenRead(Path.Combine(dir, file)))
+                        {
+                            mesh = WonderMesh.Read(stream, packed: false);
+                        }
+                        for (int t = 0; t < mesh.Triangles.Length; t += 3)
+                        {
+                            float a = mesh.Positions[mesh.Triangles[t] * 3 + 1];
+                            float b = mesh.Positions[mesh.Triangles[t + 1] * 3 + 1];
+                            float c = mesh.Positions[mesh.Triangles[t + 2] * 3 + 1];
+                            float low = Math.Min(a, Math.Min(b, c));
+                            float high = Math.Max(a, Math.Max(b, c));
+                            if (high - low <= 0.01f) Assert.False(high < 0.29f, row.Id + " " + file + " flat face below 0.29 at " + high);
+                        }
+                    }
+                }
+            }
+        }
+
+        [Fact]
+        public void Each_catalog_id_has_a_row_and_a_slab_exactly_when_it_is_not_a_real_landmark()
+        {
+            foreach (WonderDefinition wonder in RealCatalog().Wonders)
+            {
+                MonumentModel row = MonumentModel.Find(wonder.Id);
+                Assert.NotNull(row);
+                Assert.Equal(!wonder.IsReal, row.OnSlab);
+            }
+        }
+
+        [Fact]
         public void Each_wonder_of_the_real_file_has_a_model_row_and_its_files()
         {
             WonderCatalog catalog = RealCatalog();
@@ -122,12 +164,12 @@ namespace CityChallenges.Tests
         }
 
         [Fact]
-        public void The_lowest_point_of_the_models_is_above_the_base_top_or_at_zero_for_the_lighthouse()
+        public void The_lowest_point_is_0_25_for_the_four_old_monuments_on_the_slab_and_0_for_the_lighthouse_and_the_landmarks()
         {
             foreach (MonumentModel row in MonumentModel.All)
             {
                 string folder = Path.Combine(WonderMeshTests.WonderFolder(), row.Folder);
-                float floor = row.Id == "lighthouse" ? 0f : 0.25f;
+                float floor = row.Id == "obelisk" || row.Id == "stonehenge" || row.Id == "moai" || row.Id == "pisa" ? 0.25f : 0f;
                 for (int stage = 1; stage <= row.Stages; stage++)
                 {
                     foreach (string file in row.StageFiles(stage))
@@ -138,7 +180,7 @@ namespace CityChallenges.Tests
                         {
                             mesh = WonderMesh.Read(stream, packed: false);
                         }
-                        Assert.True(mesh.Positions.Where((_, i) => i % 3 == 1).Min() >= floor - 0.0001f, row.Id + " " + file);
+                        Assert.True(mesh.Positions.Where((_, i) => i % 3 == 1).Min() >= floor - 0.0001f, row.Id + " " + file + " min " + mesh.Positions.Where((_, i) => i % 3 == 1).Min());
                     }
                 }
             }

@@ -183,6 +183,8 @@ namespace CityChallenges.Game
             double price = Price();
             questionOpen = true;
             float yaw = turn;
+            // The price text would cover the confirm button; it comes back by itself after "No" (Update).
+            ToolManager._.propTool.constructionCostToolTip.Hide();
             ToolManager._.RequestDataConfirmation(ModTexts.Get(TextKeys.WonderConfirm, WonderMoney.Text(price)), () =>
             {
                 questionOpen = false;
