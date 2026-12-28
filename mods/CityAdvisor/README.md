@@ -2,7 +2,29 @@
 
 A read-only advisor for Citystate Metropolis. It shows public services, explains problems, and proposes where to build next. It never changes the city.
 
-**Version:** 2.4.0 · **Languages:** 14 · **Tests:** 2436 (+35 local contract tests) · **License:** MIT
+**Version:** 2.5.0 · **Languages:** 14 · **Tests:** 2477 (+36 local contract tests) · **License:** MIT
+
+## Changes in 2.5.0
+
+- **The newspaper of your city.** At the end of each game year the mod writes an edition: the headline, what happened in the year, the best, the concerns, and the year in numbers.
+- **What happened.** Stars, birthdays of the city (10, 25, 50, 75, 100 and every 50 years), round numbers of residents, new, expanded and closed service buildings, new bus and ferry lines, a debt that is paid, a balance that is positive again, bankruptcy, and the best score of all the history of the city.
+- **Only real data.** The scores and the stars come from the monthly statistics that the game keeps in the save. Residents, money and the other events come from the monthly record of the mod. The newspaper never guesses a cause.
+- **It never opens by itself.** A small mark on the icon and a line in the City tab tell you. Both go away when you read it, or after six months of the game. The option "Yearly newspaper" turns it off.
+- **Old saves.** The edition of the last full year is ready on the first day. It has the parts that have data.
+- **Your save.** The last 10 editions stay with the city, as numbers, so they follow the language. The version of the history file does not change: City Advisor 2.4.0 still opens it.
+- **For mod authors.** A shared list for your events, below.
+- **Tested with (all optional):** Fire Department 1.7.2, City Challenges 1.4.0, City Transit 1.1.0 and Save Guard 1.1.0.
+- **Tutorials.** What's new: one 2.5.0 card. A player from 2.3.0 also sees the ferry card, and a player from an older version also sees the bus guide card. It takes at most 15 s from any older version. The welcome tour does not change.
+
+### For mod authors: your events in the newspaper
+
+Put a function under your mod ID in the dictionary `AppDomain.CurrentDomain.GetData("citystate.events.v1")`, of the type `IDictionary<string, Func<int, int, IList<IDictionary<string, object>>>>`. If it is null, make it and store it with `SetData`. City Advisor calls the function one time for each edition, with the first and the last month (`World.totalMonths`). Each event has:
+
+- `month` (int).
+- `text` (string): one sentence in the language of the player, at most 120 letters, without tags.
+- `weight` (int, 1 to 3): 3 can be the headline.
+
+City Advisor takes at most 12 events of each mod in a year.
 
 ## Changes in 2.4.0
 
@@ -77,8 +99,8 @@ Published on Steam together with 2.3.0.
 
 ## Coming next
 
-- **A yearly report of your city.** Its achievements, its problems and what changed in the year, told like a newspaper.
-- **Where to zone, and a score for your parks.** The best places to zone, with the reason.
+- **Where to zone, and a list of your parks.** The best places to zone, with the reasons. For parks: what to improve and where one is missing.
+- **More news for your newspaper.** Such as the medals and the fires of my other mods.
 
 Plans can change. Tell me in the Steam comments what you want to see next!
 

@@ -56,6 +56,7 @@ A dictionary slot has one entry for each mod id.
 | `citystate.lot.v1` | `IDictionary<string, Func<int, IDictionary<string, object>>>`: (lot) | Fire Department | `mods/FireDepartment/src/FireDepartment/src/Core/SharedLists.cs` | City Advisor | `mods/CityAdvisor/src/CityAdvisor/src/Core/Outcomes/LotEvents.cs` |
 | `citystate.transit.v1` | `IDictionary<string, Func<IList<IDictionary<string, object>>>>`: one dictionary for each line | [City Transit](https://steamcommunity.com/sharedfiles/filedetails/?id=3864896912) | | City Advisor | `mods/CityAdvisor/src/CityAdvisor/src/Core/Transit/OutsideTransit.cs` |
 | `citystate.transit.household.v1` | `IDictionary<string, Func<int, bool>>`: (game path index) | [City Transit](https://steamcommunity.com/sharedfiles/filedetails/?id=3864896912) | | City Advisor | `mods/CityAdvisor/src/CityAdvisor/src/Core/Transit/OutsideTransit.cs` |
+| `citystate.events.v1` | `IDictionary<string, Func<int, int, IList<IDictionary<string, object>>>>`: (first month, last month), events for the yearly newspaper | no released mod yet | | City Advisor | `mods/CityAdvisor/src/CityAdvisor/src/Core/Yearly/OutsideEvents.cs` |
 | `citystate.advisor.alerts.v1` | `Func<IDictionary<string, object>>`: alert counts, one single function | City Advisor | `mods/CityAdvisor/src/CityAdvisor/src/Core/Advice/AlertSignal.cs` | any mod | |
 
 ## Tell the other mod early

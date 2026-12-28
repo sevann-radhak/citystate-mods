@@ -9,6 +9,9 @@ namespace CityAdvisor.src.Core.City
     {
         /// <summary>2.1.0: the game month of the sample. Null for a sample saved before 2.1.0 (its month is worked out from the next one).</summary>
         public int? Month { get; init; }
+
+        /// <summary>2.5.0: the worst level of each service in the check of the month, by Category (Severity as int). Null when it was not checked.</summary>
+        public IReadOnlyList<int> Levels { get; init; }
     }
 
     /// <summary>What changed over the last months. Null fields: not enough samples.</summary>
@@ -43,6 +46,16 @@ namespace CityAdvisor.src.Core.City
             if (samples.Count > MaxSamples)
             {
                 samples.RemoveRange(0, samples.Count - MaxSamples);
+            }
+        }
+
+        /// <summary>2.5.0: the cards come after the sample of the month: their levels are added to it. Nothing when the last sample is of another month.</summary>
+        public void SetLevels(int month, IReadOnlyList<int> levels)
+        {
+            int last = samples.Count - 1;
+            if (last >= 0 && samples[last].Month == month)
+            {
+                samples[last] = samples[last] with { Levels = levels };
             }
         }
 

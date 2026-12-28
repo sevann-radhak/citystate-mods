@@ -41,10 +41,14 @@ namespace CityAdvisor.src.Core.Transit
             this.log = log;
         }
 
+        /// <summary>True when the last <see cref="Read"/> found a mod that publishes lines, and every one of them answered.</summary>
+        public bool Complete { get; private set; }
+
         /// <summary>The ferry lines of every mod, by their number. Empty when no mod publishes any.</summary>
         public IReadOnlyList<OutsideLine> Read()
         {
             var result = new List<OutsideLine>();
+            Complete = false;
             List<KeyValuePair<string, Func<IList<IDictionary<string, object>>>>> mods;
             try
             {
@@ -53,6 +57,7 @@ namespace CityAdvisor.src.Core.Transit
                     return result;
                 }
                 mods = published.ToList();
+                Complete = mods.Count > 0;
             }
             catch (Exception e)
             {
@@ -80,6 +85,7 @@ namespace CityAdvisor.src.Core.Transit
                 }
                 catch (Exception e)
                 {
+                    Complete = false;
                     int count = (failures.TryGetValue(mod.Key, out int before) ? before : 0) + 1;
                     failures[mod.Key] = count;
                     LogOnce(mod.Key, e);

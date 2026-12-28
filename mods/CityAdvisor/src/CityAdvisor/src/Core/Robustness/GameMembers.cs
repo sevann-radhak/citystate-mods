@@ -125,6 +125,16 @@ namespace CityAdvisor.src.Core.Robustness
             Fields("TransitStopData", "stopIndex"),
             Fields("ToolTipTrigger", "locKey"));
 
+        /// <summary>2.5.0: what the yearly paper reads. Optional: without them there is no edition, or the year has its number.</summary>
+        public static readonly IReadOnlyList<GameMember> YearlyPaper = Of(
+            Fields("StatsUI", "history"),
+            Fields("CityStatsHistory", "totalRecordedMonths", "MAX_MONTHS"),
+            Methods("CityStatsHistory", "GetValue"),
+            Methods("CityTitle", "YearText"),
+            Fields("DataUI", "_"),
+            Methods("DataUI", "CityName"),
+            Fields("EstateUtils", "serviceTypeData"));
+
         /// <summary>The members the game does not have with that kind, as text for the log. Empty: all are there.</summary>
         public static IReadOnlyList<string> Missing(IEnumerable<GameMember> members, Func<string, Type> typeOf)
         {

@@ -96,6 +96,15 @@ namespace CityAdvisor.src.UI
         /// <summary>2.1.0: the game month of the newest sample; null when none.</summary>
         int? CitySamplesMonth { get; }
 
+        /// <summary>2.5.0: the headline of the new yearly paper, while the player has not read it. Null: no strip.</summary>
+        string NewPaperHeadline { get; }
+
+        /// <summary>2.5.0: the option of the yearly paper is on: the City tab has its button.</summary>
+        bool PaperOn { get; }
+
+        /// <summary>2.5.0: opens the yearly paper at the newest edition.</summary>
+        void OpenPaper();
+
         /// <summary>A notice for the panel header, e.g. the old mod folder. Null when there is none.</summary>
         string Notice { get; }
 

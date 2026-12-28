@@ -42,21 +42,21 @@ namespace CityAdvisor.Tests
         [InlineData("")]
         public void EveryOlderPlayerSeesTheThreeNewestCards(string lastSeen)
         {
-            // 2.4.0: the ferry card, then the bus guide of 2.3.0 and the story of 2.2.0 (the window keeps three cards).
-            Assert.Equal(new[] { TextKeys.WhatsNewV240FerryTitle, TextKeys.WhatsNewV230GuideTitle, TextKeys.WhatsNewV220StoryTitle }, WhatsNew.CardsFor(lastSeen).Select(c => c.TitleKey));
+            // 2.5.0: the paper, then the ferry card of 2.4.0 and the bus guide of 2.3.0 (the window keeps three cards).
+            Assert.Equal(new[] { TextKeys.WhatsNewV250PaperTitle, TextKeys.WhatsNewV240FerryTitle, TextKeys.WhatsNewV230GuideTitle }, WhatsNew.CardsFor(lastSeen).Select(c => c.TitleKey));
         }
 
         [Fact]
         public void APlayerOfTwoOneSeesThreeCards()
         {
-            Assert.Equal(new[] { TextKeys.WhatsNewV240FerryTitle, TextKeys.WhatsNewV230GuideTitle, TextKeys.WhatsNewV220StoryTitle }, WhatsNew.CardsFor("2.1.0").Select(c => c.TitleKey));
+            Assert.Equal(new[] { TextKeys.WhatsNewV250PaperTitle, TextKeys.WhatsNewV240FerryTitle, TextKeys.WhatsNewV230GuideTitle }, WhatsNew.CardsFor("2.1.0").Select(c => c.TitleKey));
         }
 
         [Fact]
-        public void APlayerOfTwoTwoSeesTheFerriesAndTheGuide()
+        public void APlayerOfTwoTwoSeesThePaperTheFerriesAndTheGuide()
         {
-            // 2.4.0 and 2.3.0 are two main cards, so the small card of the mouse (MaxMainCards = 1) is left out.
-            Assert.Equal(new[] { TextKeys.WhatsNewV240FerryTitle, TextKeys.WhatsNewV230GuideTitle }, WhatsNew.CardsFor("2.2.0").Select(c => c.TitleKey));
+            // Three main cards, so the small card of the mouse (MaxMainCards = 1) is left out.
+            Assert.Equal(new[] { TextKeys.WhatsNewV250PaperTitle, TextKeys.WhatsNewV240FerryTitle, TextKeys.WhatsNewV230GuideTitle }, WhatsNew.CardsFor("2.2.0").Select(c => c.TitleKey));
         }
 
         [Fact]
@@ -68,8 +68,8 @@ namespace CityAdvisor.Tests
         }
 
         [Theory]
-        [InlineData("2.4.0")]
-        [InlineData("2.5")]
+        [InlineData("2.5.0")]
+        [InlineData("2.6")]
         public void APlayerWhoSawThisVersionSeesNothing(string lastSeen)
         {
             Assert.Empty(WhatsNew.CardsFor(lastSeen));
@@ -288,7 +288,7 @@ namespace CityAdvisor.Tests
             {
                 Dictionary<string, string> t = LocFiles.Load(file);
                 // 1.8.1: the cards of each older version, as the window shows them.
-                foreach (string lastSeen in new[] { "1.0.0", "1.6.0", "1.7.0", "1.7.1", "1.7.2", "1.8.0", "1.9.0", "2.0.0", "2.1.0", "2.2.0", "2.2.1", "2.3.0" })
+                foreach (string lastSeen in new[] { "1.0.0", "1.6.0", "1.7.0", "1.7.1", "1.7.2", "1.8.0", "1.9.0", "2.0.0", "2.1.0", "2.2.0", "2.2.1", "2.3.0", "2.4.0" })
                 {
                     IReadOnlyList<WhatsNewCard> cards = WhatsNew.CardsFor(lastSeen);
                     var news = new List<string> { t[TextKeys.WhatsNewTitle] };

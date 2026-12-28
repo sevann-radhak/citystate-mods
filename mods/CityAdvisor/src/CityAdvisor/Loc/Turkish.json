@@ -5991,6 +5991,362 @@
     {
       "key": "cityadvisor.whatsnew.v240.ferry.body",
       "text": "Yolcu, para ve rota, isteğe bağlı City Transit modumla. City Advisor onsuz da aynı şekilde çalışır."
+    },
+    {
+      "key": "cityadvisor.paper.button",
+      "text": "Gazete"
+    },
+    {
+      "key": "cityadvisor.paper.name",
+      "text": "{0} Gazetesi"
+    },
+    {
+      "key": "cityadvisor.paper.namePlain",
+      "text": "Şehir Gazetesi"
+    },
+    {
+      "key": "cityadvisor.paper.city",
+      "text": "Şehir"
+    },
+    {
+      "key": "cityadvisor.paper.edition",
+      "text": "Yıllık baskı · {0}"
+    },
+    {
+      "key": "cityadvisor.paper.tabFront",
+      "text": "Ön sayfa"
+    },
+    {
+      "key": "cityadvisor.paper.tabNumbers",
+      "text": "Rakamlarla yıl"
+    },
+    {
+      "key": "cityadvisor.paper.outTitle",
+      "text": "Yılın gazetesi çıktı"
+    },
+    {
+      "key": "cityadvisor.paper.read",
+      "text": "Oku"
+    },
+    {
+      "key": "cityadvisor.paper.firstProblem",
+      "text": "İlk sorunu gör"
+    },
+    {
+      "key": "cityadvisor.paper.setting",
+      "text": "Yıllık gazete"
+    },
+    {
+      "key": "cityadvisor.paper.happened",
+      "text": "Neler oldu"
+    },
+    {
+      "key": "cityadvisor.paper.best",
+      "text": "Yılın en iyileri"
+    },
+    {
+      "key": "cityadvisor.paper.concern",
+      "text": "Endişe verenler"
+    },
+    {
+      "key": "cityadvisor.paper.noBest",
+      "text": "Bu yıl büyük bir iyileşme yok."
+    },
+    {
+      "key": "cityadvisor.paper.noConcern",
+      "text": "Bu yıl ciddi bir şey yok."
+    },
+    {
+      "key": "cityadvisor.paper.noEvents",
+      "text": "Bu yıl için kayıtlı olay yok."
+    },
+    {
+      "key": "cityadvisor.paper.none",
+      "text": "İlk baskı, bir sonraki oyun yılı başlayınca çıkar."
+    },
+    {
+      "key": "cityadvisor.paper.month",
+      "text": "{0}. ay"
+    },
+    {
+      "key": "cityadvisor.paper.yearStart",
+      "text": "Başlangıç"
+    },
+    {
+      "key": "cityadvisor.paper.yearEnd",
+      "text": "Bitiş"
+    },
+    {
+      "key": "cityadvisor.paper.change",
+      "text": "Değişim"
+    },
+    {
+      "key": "cityadvisor.paper.cash",
+      "text": "Kasa"
+    },
+    {
+      "key": "cityadvisor.paper.meanFlow",
+      "text": "Ortalama aylık denge: {0}."
+    },
+    {
+      "key": "cityadvisor.paper.source",
+      "text": "Göstergeler: oyunun istatistikleri. Nüfus ve para: City Advisor'ın aylık kaydı."
+    },
+    {
+      "key": "cityadvisor.paper.noMoney",
+      "text": "Bu yıl için tam bir nüfus ve para kaydı yok."
+    },
+    {
+      "key": "cityadvisor.paper.head.anniversary",
+      "text": "{0} {1} yaşında"
+    },
+    {
+      "key": "cityadvisor.paper.head.star",
+      "text": "{0} bir yıldız kazandı: {1} / 5"
+    },
+    {
+      "key": "cityadvisor.paper.head.bankrupt",
+      "text": "{0} iflas etti"
+    },
+    {
+      "key": "cityadvisor.paper.head.mark",
+      "text": "{0}: nüfus {1} oldu"
+    },
+    {
+      "key": "cityadvisor.paper.head.more",
+      "text": "{0} yılı daha çok nüfusla bitirdi"
+    },
+    {
+      "key": "cityadvisor.paper.head.fewer",
+      "text": "{0} yılı daha az nüfusla bitirdi"
+    },
+    {
+      "key": "cityadvisor.paper.head.first",
+      "text": "{0} şehrinde yeni: {1}"
+    },
+    {
+      "key": "cityadvisor.paper.head.debtPaid",
+      "text": "{0} tüm borcunu ödedi"
+    },
+    {
+      "key": "cityadvisor.paper.head.quiet",
+      "text": "{0} için sakin bir yıl"
+    },
+    {
+      "key": "cityadvisor.paper.lead.more",
+      "text": "Yıl sonunda nüfus {0}: başlangıçtan {1} fazla."
+    },
+    {
+      "key": "cityadvisor.paper.lead.fewer",
+      "text": "Yıl sonunda nüfus {0}: başlangıçtan {1} az."
+    },
+    {
+      "key": "cityadvisor.paper.lead.same",
+      "text": "Yıl sonunda nüfus {0}: başlangıçla aynı."
+    },
+    {
+      "key": "cityadvisor.paper.moves",
+      "text": "Önce {0}, şimdi {1}."
+    },
+    {
+      "key": "cityadvisor.paper.balance.title",
+      "text": "Denge ekside"
+    },
+    {
+      "key": "cityadvisor.paper.balance.body",
+      "text": "{1} ayın {0} tanesinde denge eksideydi."
+    },
+    {
+      "key": "cityadvisor.paper.service.title",
+      "text": "{0}: aylarca süren sorunlar"
+    },
+    {
+      "key": "cityadvisor.paper.checks.problem",
+      "text": "{1} aylık kontrolün {0} tanesinde sorun vardı."
+    },
+    {
+      "key": "cityadvisor.paper.checks.critical",
+      "text": "{1} aylık kontrolün {0} tanesinde durum kritikti."
+    },
+    {
+      "key": "cityadvisor.paper.event.anniversary",
+      "text": "Şehir {0} yaşında."
+    },
+    {
+      "key": "cityadvisor.paper.event.star",
+      "text": "Şehir bir yıldız kazandı: {0} / 5."
+    },
+    {
+      "key": "cityadvisor.paper.event.mark",
+      "text": "Şehrin nüfusu {0} oldu."
+    },
+    {
+      "key": "cityadvisor.paper.event.first",
+      "text": "Şehirde bu türden ilk bina: {0}."
+    },
+    {
+      "key": "cityadvisor.paper.event.new",
+      "text": "Yeni bina: {0}."
+    },
+    {
+      "key": "cityadvisor.paper.event.new.many",
+      "text": "{0}: yıl içinde {1} yeni bina."
+    },
+    {
+      "key": "cityadvisor.paper.event.expanded",
+      "text": "Genişletildi: {0}."
+    },
+    {
+      "key": "cityadvisor.paper.event.expanded.many",
+      "text": "{0}: yıl içinde {1} genişletme."
+    },
+    {
+      "key": "cityadvisor.paper.event.removed",
+      "text": "Kapandı: {0}."
+    },
+    {
+      "key": "cityadvisor.paper.event.removed.many",
+      "text": "{0}: yıl içinde {1} bina kapandı."
+    },
+    {
+      "key": "cityadvisor.paper.event.line",
+      "text": "Yeni otobüs hattı: {0}."
+    },
+    {
+      "key": "cityadvisor.paper.event.ferry",
+      "text": "Yeni feribot hattı: {0}."
+    },
+    {
+      "key": "cityadvisor.paper.event.debtPaid",
+      "text": "Şehir tüm borcunu ödedi."
+    },
+    {
+      "key": "cityadvisor.paper.event.black",
+      "text": "Aylık denge yeniden artıda."
+    },
+    {
+      "key": "cityadvisor.paper.event.bankrupt",
+      "text": "Şehir iflas etti."
+    },
+    {
+      "key": "cityadvisor.paper.event.record",
+      "text": "{0}: şehir tarihinin en iyi değeri, {1}."
+    },
+    {
+      "key": "cityadvisor.paper.topic.education",
+      "text": "Eğitim"
+    },
+    {
+      "key": "cityadvisor.paper.topic.education.good",
+      "text": "Eğitim arttı"
+    },
+    {
+      "key": "cityadvisor.paper.topic.education.bad",
+      "text": "Eğitim azaldı"
+    },
+    {
+      "key": "cityadvisor.paper.topic.health",
+      "text": "Sağlık"
+    },
+    {
+      "key": "cityadvisor.paper.topic.health.good",
+      "text": "Sağlık iyileşti"
+    },
+    {
+      "key": "cityadvisor.paper.topic.health.bad",
+      "text": "Sağlık kötüleşti"
+    },
+    {
+      "key": "cityadvisor.paper.topic.qol",
+      "text": "Yaşam kalitesi"
+    },
+    {
+      "key": "cityadvisor.paper.topic.qol.good",
+      "text": "Yaşam kalitesi arttı"
+    },
+    {
+      "key": "cityadvisor.paper.topic.qol.bad",
+      "text": "Yaşam kalitesi düştü"
+    },
+    {
+      "key": "cityadvisor.paper.topic.air",
+      "text": "Temiz hava"
+    },
+    {
+      "key": "cityadvisor.paper.topic.air.good",
+      "text": "Hava daha temiz"
+    },
+    {
+      "key": "cityadvisor.paper.topic.air.bad",
+      "text": "Hava daha kirli"
+    },
+    {
+      "key": "cityadvisor.paper.topic.traffic",
+      "text": "Trafik akışı"
+    },
+    {
+      "key": "cityadvisor.paper.topic.traffic.good",
+      "text": "Trafik daha iyi akıyor"
+    },
+    {
+      "key": "cityadvisor.paper.topic.traffic.bad",
+      "text": "Trafik kötüleşti"
+    },
+    {
+      "key": "cityadvisor.paper.topic.power",
+      "text": "Enerji"
+    },
+    {
+      "key": "cityadvisor.paper.topic.power.good",
+      "text": "Enerji arzı iyileşti"
+    },
+    {
+      "key": "cityadvisor.paper.topic.power.bad",
+      "text": "Enerji arzı kötüleşti"
+    },
+    {
+      "key": "cityadvisor.paper.topic.water",
+      "text": "Su"
+    },
+    {
+      "key": "cityadvisor.paper.topic.water.good",
+      "text": "Su arzı iyileşti"
+    },
+    {
+      "key": "cityadvisor.paper.topic.water.bad",
+      "text": "Su arzı kötüleşti"
+    },
+    {
+      "key": "cityadvisor.paper.topic.unemployment",
+      "text": "İşsizlik"
+    },
+    {
+      "key": "cityadvisor.paper.topic.unemployment.good",
+      "text": "İşsizlik azaldı"
+    },
+    {
+      "key": "cityadvisor.paper.topic.unemployment.bad",
+      "text": "İşsizlik arttı"
+    },
+    {
+      "key": "cityadvisor.paper.topic.debt",
+      "text": "Borç / GSYH"
+    },
+    {
+      "key": "cityadvisor.paper.topic.debt.good",
+      "text": "Borç yükü azaldı"
+    },
+    {
+      "key": "cityadvisor.paper.topic.debt.bad",
+      "text": "Borç yükü arttı"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v250.paper.title",
+      "text": "Şehrinin gazetesi"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v250.paper.body",
+      "text": "Her yıl: olaylar, başarılar ve sorunlar. Şehir sekmesinden aç."
     }
   ]
 }

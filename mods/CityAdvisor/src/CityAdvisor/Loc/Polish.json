@@ -5991,6 +5991,362 @@
     {
       "key": "cityadvisor.whatsnew.v240.ferry.body",
       "text": "Pasażerowie, pieniądze i trasa, z moim opcjonalnym modem City Transit. Bez niego City Advisor działa tak samo."
+    },
+    {
+      "key": "cityadvisor.paper.button",
+      "text": "Gazeta"
+    },
+    {
+      "key": "cityadvisor.paper.name",
+      "text": "Gazeta: {0}"
+    },
+    {
+      "key": "cityadvisor.paper.namePlain",
+      "text": "Gazeta miejska"
+    },
+    {
+      "key": "cityadvisor.paper.city",
+      "text": "Miasto"
+    },
+    {
+      "key": "cityadvisor.paper.edition",
+      "text": "Wydanie roczne · {0}"
+    },
+    {
+      "key": "cityadvisor.paper.tabFront",
+      "text": "Strona główna"
+    },
+    {
+      "key": "cityadvisor.paper.tabNumbers",
+      "text": "Rok w liczbach"
+    },
+    {
+      "key": "cityadvisor.paper.outTitle",
+      "text": "Ukazała się gazeta roczna"
+    },
+    {
+      "key": "cityadvisor.paper.read",
+      "text": "Czytaj"
+    },
+    {
+      "key": "cityadvisor.paper.firstProblem",
+      "text": "Pokaż pierwszy problem"
+    },
+    {
+      "key": "cityadvisor.paper.setting",
+      "text": "Gazeta roczna"
+    },
+    {
+      "key": "cityadvisor.paper.happened",
+      "text": "Co się wydarzyło"
+    },
+    {
+      "key": "cityadvisor.paper.best",
+      "text": "Najlepsze w tym roku"
+    },
+    {
+      "key": "cityadvisor.paper.concern",
+      "text": "Powody do niepokoju"
+    },
+    {
+      "key": "cityadvisor.paper.noBest",
+      "text": "W tym roku bez dużych popraw."
+    },
+    {
+      "key": "cityadvisor.paper.noConcern",
+      "text": "Nic poważnego w tym roku."
+    },
+    {
+      "key": "cityadvisor.paper.noEvents",
+      "text": "Brak zapisanych wydarzeń z tego roku."
+    },
+    {
+      "key": "cityadvisor.paper.none",
+      "text": "Pierwsze wydanie ukaże się na początku następnego roku gry."
+    },
+    {
+      "key": "cityadvisor.paper.month",
+      "text": "Miesiąc {0}"
+    },
+    {
+      "key": "cityadvisor.paper.yearStart",
+      "text": "Początek"
+    },
+    {
+      "key": "cityadvisor.paper.yearEnd",
+      "text": "Koniec"
+    },
+    {
+      "key": "cityadvisor.paper.change",
+      "text": "Zmiana"
+    },
+    {
+      "key": "cityadvisor.paper.cash",
+      "text": "Kasa"
+    },
+    {
+      "key": "cityadvisor.paper.meanFlow",
+      "text": "Średni bilans miesięczny: {0}."
+    },
+    {
+      "key": "cityadvisor.paper.source",
+      "text": "Wskaźniki: statystyki gry. Mieszkańcy i pieniądze: miesięczny zapis City Advisor."
+    },
+    {
+      "key": "cityadvisor.paper.noMoney",
+      "text": "Brak pełnego zapisu mieszkańców i pieniędzy z tego roku."
+    },
+    {
+      "key": "cityadvisor.paper.head.anniversary",
+      "text": "{0} ma już {1} lat"
+    },
+    {
+      "key": "cityadvisor.paper.head.star",
+      "text": "{0} zdobywa gwiazdkę: {1} z 5"
+    },
+    {
+      "key": "cityadvisor.paper.head.bankrupt",
+      "text": "{0} jest bankrutem"
+    },
+    {
+      "key": "cityadvisor.paper.head.mark",
+      "text": "{0} osiąga liczbę {1} mieszkańców"
+    },
+    {
+      "key": "cityadvisor.paper.head.more",
+      "text": "{0} kończy rok z większą liczbą mieszkańców"
+    },
+    {
+      "key": "cityadvisor.paper.head.fewer",
+      "text": "{0} kończy rok z mniejszą liczbą mieszkańców"
+    },
+    {
+      "key": "cityadvisor.paper.head.first",
+      "text": "{0}, nowość w mieście: {1}"
+    },
+    {
+      "key": "cityadvisor.paper.head.debtPaid",
+      "text": "{0} spłaca cały dług"
+    },
+    {
+      "key": "cityadvisor.paper.head.quiet",
+      "text": "{0}: spokojny rok"
+    },
+    {
+      "key": "cityadvisor.paper.lead.more",
+      "text": "Mieszkańcy na koniec roku: {0}, o {1} więcej niż na początku."
+    },
+    {
+      "key": "cityadvisor.paper.lead.fewer",
+      "text": "Mieszkańcy na koniec roku: {0}, o {1} mniej niż na początku."
+    },
+    {
+      "key": "cityadvisor.paper.lead.same",
+      "text": "Mieszkańcy na koniec roku: {0}, tyle samo co na początku."
+    },
+    {
+      "key": "cityadvisor.paper.moves",
+      "text": "Z {0} do {1}."
+    },
+    {
+      "key": "cityadvisor.paper.balance.title",
+      "text": "Bilans na minusie"
+    },
+    {
+      "key": "cityadvisor.paper.balance.body",
+      "text": "Bilans był ujemny w {0} z {1} miesięcy."
+    },
+    {
+      "key": "cityadvisor.paper.service.title",
+      "text": "{0}: problemy przez wiele miesięcy"
+    },
+    {
+      "key": "cityadvisor.paper.checks.problem",
+      "text": "Problemy w {0} z {1} miesięcznych kontroli."
+    },
+    {
+      "key": "cityadvisor.paper.checks.critical",
+      "text": "Poziom krytyczny w {0} z {1} miesięcznych kontroli."
+    },
+    {
+      "key": "cityadvisor.paper.event.anniversary",
+      "text": "Miasto ma już {0} lat."
+    },
+    {
+      "key": "cityadvisor.paper.event.star",
+      "text": "Miasto zdobyło gwiazdkę: {0} z 5."
+    },
+    {
+      "key": "cityadvisor.paper.event.mark",
+      "text": "Miasto osiągnęło liczbę {0} mieszkańców."
+    },
+    {
+      "key": "cityadvisor.paper.event.first",
+      "text": "Pierwszy budynek tego typu w mieście: {0}."
+    },
+    {
+      "key": "cityadvisor.paper.event.new",
+      "text": "Nowy budynek: {0}."
+    },
+    {
+      "key": "cityadvisor.paper.event.new.many",
+      "text": "{0}: nowe budynki w tym roku: {1}."
+    },
+    {
+      "key": "cityadvisor.paper.event.expanded",
+      "text": "Rozbudowa: {0}."
+    },
+    {
+      "key": "cityadvisor.paper.event.expanded.many",
+      "text": "{0}: rozbudowy w tym roku: {1}."
+    },
+    {
+      "key": "cityadvisor.paper.event.removed",
+      "text": "Zamknięcie: {0}."
+    },
+    {
+      "key": "cityadvisor.paper.event.removed.many",
+      "text": "{0}: budynki zamknięte w tym roku: {1}."
+    },
+    {
+      "key": "cityadvisor.paper.event.line",
+      "text": "Nowa linia autobusowa: {0}."
+    },
+    {
+      "key": "cityadvisor.paper.event.ferry",
+      "text": "Nowa linia promowa: {0}."
+    },
+    {
+      "key": "cityadvisor.paper.event.debtPaid",
+      "text": "Miasto spłaciło cały dług."
+    },
+    {
+      "key": "cityadvisor.paper.event.black",
+      "text": "Bilans miesięczny znów jest dodatni."
+    },
+    {
+      "key": "cityadvisor.paper.event.bankrupt",
+      "text": "Miasto zbankrutowało."
+    },
+    {
+      "key": "cityadvisor.paper.event.record",
+      "text": "{0}: najlepsza wartość w historii miasta, {1}."
+    },
+    {
+      "key": "cityadvisor.paper.topic.education",
+      "text": "Edukacja"
+    },
+    {
+      "key": "cityadvisor.paper.topic.education.good",
+      "text": "Lepsza edukacja"
+    },
+    {
+      "key": "cityadvisor.paper.topic.education.bad",
+      "text": "Gorsza edukacja"
+    },
+    {
+      "key": "cityadvisor.paper.topic.health",
+      "text": "Zdrowie"
+    },
+    {
+      "key": "cityadvisor.paper.topic.health.good",
+      "text": "Lepsze zdrowie"
+    },
+    {
+      "key": "cityadvisor.paper.topic.health.bad",
+      "text": "Zdrowie się pogarsza"
+    },
+    {
+      "key": "cityadvisor.paper.topic.qol",
+      "text": "Jakość życia"
+    },
+    {
+      "key": "cityadvisor.paper.topic.qol.good",
+      "text": "Lepsza jakość życia"
+    },
+    {
+      "key": "cityadvisor.paper.topic.qol.bad",
+      "text": "Jakość życia spada"
+    },
+    {
+      "key": "cityadvisor.paper.topic.air",
+      "text": "Czyste powietrze"
+    },
+    {
+      "key": "cityadvisor.paper.topic.air.good",
+      "text": "Czystsze powietrze"
+    },
+    {
+      "key": "cityadvisor.paper.topic.air.bad",
+      "text": "Brudniejsze powietrze"
+    },
+    {
+      "key": "cityadvisor.paper.topic.traffic",
+      "text": "Płynność ruchu"
+    },
+    {
+      "key": "cityadvisor.paper.topic.traffic.good",
+      "text": "Ruch jest płynniejszy"
+    },
+    {
+      "key": "cityadvisor.paper.topic.traffic.bad",
+      "text": "Ruch się pogarsza"
+    },
+    {
+      "key": "cityadvisor.paper.topic.power",
+      "text": "Energia"
+    },
+    {
+      "key": "cityadvisor.paper.topic.power.good",
+      "text": "Lepsze zasilanie"
+    },
+    {
+      "key": "cityadvisor.paper.topic.power.bad",
+      "text": "Zasilanie się pogarsza"
+    },
+    {
+      "key": "cityadvisor.paper.topic.water",
+      "text": "Woda"
+    },
+    {
+      "key": "cityadvisor.paper.topic.water.good",
+      "text": "Lepsze zaopatrzenie w wodę"
+    },
+    {
+      "key": "cityadvisor.paper.topic.water.bad",
+      "text": "Zaopatrzenie w wodę się pogarsza"
+    },
+    {
+      "key": "cityadvisor.paper.topic.unemployment",
+      "text": "Bezrobocie"
+    },
+    {
+      "key": "cityadvisor.paper.topic.unemployment.good",
+      "text": "Mniejsze bezrobocie"
+    },
+    {
+      "key": "cityadvisor.paper.topic.unemployment.bad",
+      "text": "Większe bezrobocie"
+    },
+    {
+      "key": "cityadvisor.paper.topic.debt",
+      "text": "Dług / PKB"
+    },
+    {
+      "key": "cityadvisor.paper.topic.debt.good",
+      "text": "Dług ciąży mniej"
+    },
+    {
+      "key": "cityadvisor.paper.topic.debt.bad",
+      "text": "Dług ciąży bardziej"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v250.paper.title",
+      "text": "Gazeta twojego miasta"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v250.paper.body",
+      "text": "Co rok: wydarzenia, sukcesy, problemy. Karta Miasto."
     }
   ]
 }

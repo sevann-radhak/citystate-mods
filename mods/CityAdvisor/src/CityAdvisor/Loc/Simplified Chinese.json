@@ -5991,6 +5991,362 @@
     {
       "key": "cityadvisor.whatsnew.v240.ferry.body",
       "text": "安装我的可选模组 City Transit 后，显示乘客、资金和航线。不安装，City Advisor 也照常运行。"
+    },
+    {
+      "key": "cityadvisor.paper.button",
+      "text": "报纸"
+    },
+    {
+      "key": "cityadvisor.paper.name",
+      "text": "{0}日报"
+    },
+    {
+      "key": "cityadvisor.paper.namePlain",
+      "text": "城市日报"
+    },
+    {
+      "key": "cityadvisor.paper.city",
+      "text": "本市"
+    },
+    {
+      "key": "cityadvisor.paper.edition",
+      "text": "年度版 · {0}"
+    },
+    {
+      "key": "cityadvisor.paper.tabFront",
+      "text": "头版"
+    },
+    {
+      "key": "cityadvisor.paper.tabNumbers",
+      "text": "数字看全年"
+    },
+    {
+      "key": "cityadvisor.paper.outTitle",
+      "text": "年度报纸已出版"
+    },
+    {
+      "key": "cityadvisor.paper.read",
+      "text": "阅读"
+    },
+    {
+      "key": "cityadvisor.paper.firstProblem",
+      "text": "查看首要问题"
+    },
+    {
+      "key": "cityadvisor.paper.setting",
+      "text": "年度报纸"
+    },
+    {
+      "key": "cityadvisor.paper.happened",
+      "text": "今年大事"
+    },
+    {
+      "key": "cityadvisor.paper.best",
+      "text": "年度最佳"
+    },
+    {
+      "key": "cityadvisor.paper.concern",
+      "text": "值得担忧"
+    },
+    {
+      "key": "cityadvisor.paper.noBest",
+      "text": "今年没有大的改善。"
+    },
+    {
+      "key": "cityadvisor.paper.noConcern",
+      "text": "今年没有严重问题。"
+    },
+    {
+      "key": "cityadvisor.paper.noEvents",
+      "text": "今年没有记录到事件。"
+    },
+    {
+      "key": "cityadvisor.paper.none",
+      "text": "第一期将在游戏中下一年开始时出版。"
+    },
+    {
+      "key": "cityadvisor.paper.month",
+      "text": "第 {0} 个月"
+    },
+    {
+      "key": "cityadvisor.paper.yearStart",
+      "text": "年初"
+    },
+    {
+      "key": "cityadvisor.paper.yearEnd",
+      "text": "年末"
+    },
+    {
+      "key": "cityadvisor.paper.change",
+      "text": "变化"
+    },
+    {
+      "key": "cityadvisor.paper.cash",
+      "text": "现金"
+    },
+    {
+      "key": "cityadvisor.paper.meanFlow",
+      "text": "月均收支：{0}。"
+    },
+    {
+      "key": "cityadvisor.paper.source",
+      "text": "指标：游戏统计。居民和资金：City Advisor 的每月记录。"
+    },
+    {
+      "key": "cityadvisor.paper.noMoney",
+      "text": "今年没有完整的居民和资金记录。"
+    },
+    {
+      "key": "cityadvisor.paper.head.anniversary",
+      "text": "{0}建城 {1} 周年"
+    },
+    {
+      "key": "cityadvisor.paper.head.star",
+      "text": "{0}获得一颗星：{1}/5"
+    },
+    {
+      "key": "cityadvisor.paper.head.bankrupt",
+      "text": "{0}破产"
+    },
+    {
+      "key": "cityadvisor.paper.head.mark",
+      "text": "{0}居民达到 {1} 人"
+    },
+    {
+      "key": "cityadvisor.paper.head.more",
+      "text": "{0}全年居民增加"
+    },
+    {
+      "key": "cityadvisor.paper.head.fewer",
+      "text": "{0}全年居民减少"
+    },
+    {
+      "key": "cityadvisor.paper.head.first",
+      "text": "{0}新设施：{1}"
+    },
+    {
+      "key": "cityadvisor.paper.head.debtPaid",
+      "text": "{0}还清全部债务"
+    },
+    {
+      "key": "cityadvisor.paper.head.quiet",
+      "text": "{0}平静的一年"
+    },
+    {
+      "key": "cityadvisor.paper.lead.more",
+      "text": "年末有 {0} 名居民，比年初多 {1} 名。"
+    },
+    {
+      "key": "cityadvisor.paper.lead.fewer",
+      "text": "年末有 {0} 名居民，比年初少 {1} 名。"
+    },
+    {
+      "key": "cityadvisor.paper.lead.same",
+      "text": "年末有 {0} 名居民，与年初相同。"
+    },
+    {
+      "key": "cityadvisor.paper.moves",
+      "text": "从 {0} 变为 {1}。"
+    },
+    {
+      "key": "cityadvisor.paper.balance.title",
+      "text": "收支赤字"
+    },
+    {
+      "key": "cityadvisor.paper.balance.body",
+      "text": "{1} 个月中有 {0} 个月收支为负。"
+    },
+    {
+      "key": "cityadvisor.paper.service.title",
+      "text": "{0}：问题持续数月"
+    },
+    {
+      "key": "cityadvisor.paper.checks.problem",
+      "text": "{1} 次月度检查中有 {0} 次出现问题。"
+    },
+    {
+      "key": "cityadvisor.paper.checks.critical",
+      "text": "{1} 次月度检查中有 {0} 次达到严重级别。"
+    },
+    {
+      "key": "cityadvisor.paper.event.anniversary",
+      "text": "城市建城 {0} 周年。"
+    },
+    {
+      "key": "cityadvisor.paper.event.star",
+      "text": "城市获得一颗星：{0}/5。"
+    },
+    {
+      "key": "cityadvisor.paper.event.mark",
+      "text": "居民达到 {0} 人。"
+    },
+    {
+      "key": "cityadvisor.paper.event.first",
+      "text": "全市首座此类建筑：{0}。"
+    },
+    {
+      "key": "cityadvisor.paper.event.new",
+      "text": "新建筑：{0}。"
+    },
+    {
+      "key": "cityadvisor.paper.event.new.many",
+      "text": "{0}：全年新建 {1} 座。"
+    },
+    {
+      "key": "cityadvisor.paper.event.expanded",
+      "text": "扩建：{0}。"
+    },
+    {
+      "key": "cityadvisor.paper.event.expanded.many",
+      "text": "{0}：全年扩建 {1} 次。"
+    },
+    {
+      "key": "cityadvisor.paper.event.removed",
+      "text": "关闭：{0}。"
+    },
+    {
+      "key": "cityadvisor.paper.event.removed.many",
+      "text": "{0}：全年关闭 {1} 座。"
+    },
+    {
+      "key": "cityadvisor.paper.event.line",
+      "text": "新公交线路：{0}。"
+    },
+    {
+      "key": "cityadvisor.paper.event.ferry",
+      "text": "新渡轮线路：{0}。"
+    },
+    {
+      "key": "cityadvisor.paper.event.debtPaid",
+      "text": "城市还清了全部债务。"
+    },
+    {
+      "key": "cityadvisor.paper.event.black",
+      "text": "每月收支恢复为正。"
+    },
+    {
+      "key": "cityadvisor.paper.event.bankrupt",
+      "text": "城市破产了。"
+    },
+    {
+      "key": "cityadvisor.paper.event.record",
+      "text": "{0}：建城以来的最高值，{1}。"
+    },
+    {
+      "key": "cityadvisor.paper.topic.education",
+      "text": "教育"
+    },
+    {
+      "key": "cityadvisor.paper.topic.education.good",
+      "text": "教育水平提高"
+    },
+    {
+      "key": "cityadvisor.paper.topic.education.bad",
+      "text": "教育水平下降"
+    },
+    {
+      "key": "cityadvisor.paper.topic.health",
+      "text": "健康"
+    },
+    {
+      "key": "cityadvisor.paper.topic.health.good",
+      "text": "健康状况改善"
+    },
+    {
+      "key": "cityadvisor.paper.topic.health.bad",
+      "text": "健康状况恶化"
+    },
+    {
+      "key": "cityadvisor.paper.topic.qol",
+      "text": "生活质量"
+    },
+    {
+      "key": "cityadvisor.paper.topic.qol.good",
+      "text": "生活质量提高"
+    },
+    {
+      "key": "cityadvisor.paper.topic.qol.bad",
+      "text": "生活质量下降"
+    },
+    {
+      "key": "cityadvisor.paper.topic.air",
+      "text": "清洁空气"
+    },
+    {
+      "key": "cityadvisor.paper.topic.air.good",
+      "text": "空气更清洁"
+    },
+    {
+      "key": "cityadvisor.paper.topic.air.bad",
+      "text": "空气更污浊"
+    },
+    {
+      "key": "cityadvisor.paper.topic.traffic",
+      "text": "交通流畅度"
+    },
+    {
+      "key": "cityadvisor.paper.topic.traffic.good",
+      "text": "交通更流畅"
+    },
+    {
+      "key": "cityadvisor.paper.topic.traffic.bad",
+      "text": "交通变差"
+    },
+    {
+      "key": "cityadvisor.paper.topic.power",
+      "text": "电力"
+    },
+    {
+      "key": "cityadvisor.paper.topic.power.good",
+      "text": "供电改善"
+    },
+    {
+      "key": "cityadvisor.paper.topic.power.bad",
+      "text": "供电变差"
+    },
+    {
+      "key": "cityadvisor.paper.topic.water",
+      "text": "供水"
+    },
+    {
+      "key": "cityadvisor.paper.topic.water.good",
+      "text": "供水改善"
+    },
+    {
+      "key": "cityadvisor.paper.topic.water.bad",
+      "text": "供水变差"
+    },
+    {
+      "key": "cityadvisor.paper.topic.unemployment",
+      "text": "失业率"
+    },
+    {
+      "key": "cityadvisor.paper.topic.unemployment.good",
+      "text": "失业率下降"
+    },
+    {
+      "key": "cityadvisor.paper.topic.unemployment.bad",
+      "text": "失业率上升"
+    },
+    {
+      "key": "cityadvisor.paper.topic.debt",
+      "text": "债务 / GDP"
+    },
+    {
+      "key": "cityadvisor.paper.topic.debt.good",
+      "text": "债务负担减轻"
+    },
+    {
+      "key": "cityadvisor.paper.topic.debt.bad",
+      "text": "债务负担加重"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v250.paper.title",
+      "text": "你的城市报纸"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v250.paper.body",
+      "text": "每年报道大事、亮点和问题。在“城市”标签页中打开。"
     }
   ]
 }

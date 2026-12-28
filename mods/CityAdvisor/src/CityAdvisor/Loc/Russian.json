@@ -5991,6 +5991,362 @@
     {
       "key": "cityadvisor.whatsnew.v240.ferry.body",
       "text": "Пассажиры, деньги и маршрут, с моим необязательным модом City Transit. Без него City Advisor работает так же."
+    },
+    {
+      "key": "cityadvisor.paper.button",
+      "text": "Газета"
+    },
+    {
+      "key": "cityadvisor.paper.name",
+      "text": "Газета: {0}"
+    },
+    {
+      "key": "cityadvisor.paper.namePlain",
+      "text": "Городская газета"
+    },
+    {
+      "key": "cityadvisor.paper.city",
+      "text": "Город"
+    },
+    {
+      "key": "cityadvisor.paper.edition",
+      "text": "Годовой выпуск · {0}"
+    },
+    {
+      "key": "cityadvisor.paper.tabFront",
+      "text": "Первая полоса"
+    },
+    {
+      "key": "cityadvisor.paper.tabNumbers",
+      "text": "Год в цифрах"
+    },
+    {
+      "key": "cityadvisor.paper.outTitle",
+      "text": "Вышла годовая газета"
+    },
+    {
+      "key": "cityadvisor.paper.read",
+      "text": "Читать"
+    },
+    {
+      "key": "cityadvisor.paper.firstProblem",
+      "text": "Показать первую проблему"
+    },
+    {
+      "key": "cityadvisor.paper.setting",
+      "text": "Годовая газета"
+    },
+    {
+      "key": "cityadvisor.paper.happened",
+      "text": "Что произошло"
+    },
+    {
+      "key": "cityadvisor.paper.best",
+      "text": "Лучшее за год"
+    },
+    {
+      "key": "cityadvisor.paper.concern",
+      "text": "Что беспокоит"
+    },
+    {
+      "key": "cityadvisor.paper.noBest",
+      "text": "В этом году без больших улучшений."
+    },
+    {
+      "key": "cityadvisor.paper.noConcern",
+      "text": "В этом году ничего серьёзного."
+    },
+    {
+      "key": "cityadvisor.paper.noEvents",
+      "text": "Событий за этот год не записано."
+    },
+    {
+      "key": "cityadvisor.paper.none",
+      "text": "Первый выпуск выйдет, когда начнётся следующий игровой год."
+    },
+    {
+      "key": "cityadvisor.paper.month",
+      "text": "Месяц {0}"
+    },
+    {
+      "key": "cityadvisor.paper.yearStart",
+      "text": "Начало"
+    },
+    {
+      "key": "cityadvisor.paper.yearEnd",
+      "text": "Конец"
+    },
+    {
+      "key": "cityadvisor.paper.change",
+      "text": "Изменение"
+    },
+    {
+      "key": "cityadvisor.paper.cash",
+      "text": "Казна"
+    },
+    {
+      "key": "cityadvisor.paper.meanFlow",
+      "text": "Средний месячный баланс: {0}."
+    },
+    {
+      "key": "cityadvisor.paper.source",
+      "text": "Показатели: статистика игры. Жители и деньги: ежемесячные записи City Advisor."
+    },
+    {
+      "key": "cityadvisor.paper.noMoney",
+      "text": "Полных записей о жителях и деньгах за этот год нет."
+    },
+    {
+      "key": "cityadvisor.paper.head.anniversary",
+      "text": "{0}: городу {1} лет"
+    },
+    {
+      "key": "cityadvisor.paper.head.star",
+      "text": "{0} получает звезду: {1} из 5"
+    },
+    {
+      "key": "cityadvisor.paper.head.bankrupt",
+      "text": "{0}: город банкрот"
+    },
+    {
+      "key": "cityadvisor.paper.head.mark",
+      "text": "{0}: уже {1} жителей"
+    },
+    {
+      "key": "cityadvisor.paper.head.more",
+      "text": "{0}: за год жителей стало больше"
+    },
+    {
+      "key": "cityadvisor.paper.head.fewer",
+      "text": "{0}: за год жителей стало меньше"
+    },
+    {
+      "key": "cityadvisor.paper.head.first",
+      "text": "{0}, новое в городе: {1}"
+    },
+    {
+      "key": "cityadvisor.paper.head.debtPaid",
+      "text": "{0}: весь долг выплачен"
+    },
+    {
+      "key": "cityadvisor.paper.head.quiet",
+      "text": "{0}: спокойный год"
+    },
+    {
+      "key": "cityadvisor.paper.lead.more",
+      "text": "Жителей в конце года: {0}, на {1} больше, чем в начале."
+    },
+    {
+      "key": "cityadvisor.paper.lead.fewer",
+      "text": "Жителей в конце года: {0}, на {1} меньше, чем в начале."
+    },
+    {
+      "key": "cityadvisor.paper.lead.same",
+      "text": "Жителей в конце года: {0}, столько же, сколько в начале."
+    },
+    {
+      "key": "cityadvisor.paper.moves",
+      "text": "С {0} до {1}."
+    },
+    {
+      "key": "cityadvisor.paper.balance.title",
+      "text": "Баланс в минусе"
+    },
+    {
+      "key": "cityadvisor.paper.balance.body",
+      "text": "Баланс был отрицательным в {0} из {1} месяцев."
+    },
+    {
+      "key": "cityadvisor.paper.service.title",
+      "text": "{0}: проблемы много месяцев"
+    },
+    {
+      "key": "cityadvisor.paper.checks.problem",
+      "text": "Проблемы в {0} из {1} ежемесячных проверок."
+    },
+    {
+      "key": "cityadvisor.paper.checks.critical",
+      "text": "Критический уровень в {0} из {1} ежемесячных проверок."
+    },
+    {
+      "key": "cityadvisor.paper.event.anniversary",
+      "text": "Городу {0} лет."
+    },
+    {
+      "key": "cityadvisor.paper.event.star",
+      "text": "Город получил звезду: {0} из 5."
+    },
+    {
+      "key": "cityadvisor.paper.event.mark",
+      "text": "В городе уже {0} жителей."
+    },
+    {
+      "key": "cityadvisor.paper.event.first",
+      "text": "Первое здание такого типа в городе: {0}."
+    },
+    {
+      "key": "cityadvisor.paper.event.new",
+      "text": "Новое здание: {0}."
+    },
+    {
+      "key": "cityadvisor.paper.event.new.many",
+      "text": "{0}: новых зданий за год: {1}."
+    },
+    {
+      "key": "cityadvisor.paper.event.expanded",
+      "text": "Расширение: {0}."
+    },
+    {
+      "key": "cityadvisor.paper.event.expanded.many",
+      "text": "{0}: расширений за год: {1}."
+    },
+    {
+      "key": "cityadvisor.paper.event.removed",
+      "text": "Закрытие: {0}."
+    },
+    {
+      "key": "cityadvisor.paper.event.removed.many",
+      "text": "{0}: закрыто зданий за год: {1}."
+    },
+    {
+      "key": "cityadvisor.paper.event.line",
+      "text": "Новый автобусный маршрут: {0}."
+    },
+    {
+      "key": "cityadvisor.paper.event.ferry",
+      "text": "Новая паромная линия: {0}."
+    },
+    {
+      "key": "cityadvisor.paper.event.debtPaid",
+      "text": "Город выплатил весь долг."
+    },
+    {
+      "key": "cityadvisor.paper.event.black",
+      "text": "Месячный баланс снова положительный."
+    },
+    {
+      "key": "cityadvisor.paper.event.bankrupt",
+      "text": "Город обанкротился."
+    },
+    {
+      "key": "cityadvisor.paper.event.record",
+      "text": "{0}: лучшее значение за всю историю города, {1}."
+    },
+    {
+      "key": "cityadvisor.paper.topic.education",
+      "text": "Образование"
+    },
+    {
+      "key": "cityadvisor.paper.topic.education.good",
+      "text": "Образование стало лучше"
+    },
+    {
+      "key": "cityadvisor.paper.topic.education.bad",
+      "text": "Образование стало хуже"
+    },
+    {
+      "key": "cityadvisor.paper.topic.health",
+      "text": "Здоровье"
+    },
+    {
+      "key": "cityadvisor.paper.topic.health.good",
+      "text": "Здоровье стало лучше"
+    },
+    {
+      "key": "cityadvisor.paper.topic.health.bad",
+      "text": "Здоровье стало хуже"
+    },
+    {
+      "key": "cityadvisor.paper.topic.qol",
+      "text": "Качество жизни"
+    },
+    {
+      "key": "cityadvisor.paper.topic.qol.good",
+      "text": "Качество жизни выросло"
+    },
+    {
+      "key": "cityadvisor.paper.topic.qol.bad",
+      "text": "Качество жизни упало"
+    },
+    {
+      "key": "cityadvisor.paper.topic.air",
+      "text": "Чистый воздух"
+    },
+    {
+      "key": "cityadvisor.paper.topic.air.good",
+      "text": "Воздух стал чище"
+    },
+    {
+      "key": "cityadvisor.paper.topic.air.bad",
+      "text": "Воздух стал грязнее"
+    },
+    {
+      "key": "cityadvisor.paper.topic.traffic",
+      "text": "Движение транспорта"
+    },
+    {
+      "key": "cityadvisor.paper.topic.traffic.good",
+      "text": "Транспорт движется лучше"
+    },
+    {
+      "key": "cityadvisor.paper.topic.traffic.bad",
+      "text": "Транспорт движется хуже"
+    },
+    {
+      "key": "cityadvisor.paper.topic.power",
+      "text": "Энергия"
+    },
+    {
+      "key": "cityadvisor.paper.topic.power.good",
+      "text": "Энергоснабжение стало лучше"
+    },
+    {
+      "key": "cityadvisor.paper.topic.power.bad",
+      "text": "Энергоснабжение стало хуже"
+    },
+    {
+      "key": "cityadvisor.paper.topic.water",
+      "text": "Вода"
+    },
+    {
+      "key": "cityadvisor.paper.topic.water.good",
+      "text": "Водоснабжение стало лучше"
+    },
+    {
+      "key": "cityadvisor.paper.topic.water.bad",
+      "text": "Водоснабжение стало хуже"
+    },
+    {
+      "key": "cityadvisor.paper.topic.unemployment",
+      "text": "Безработица"
+    },
+    {
+      "key": "cityadvisor.paper.topic.unemployment.good",
+      "text": "Безработица снизилась"
+    },
+    {
+      "key": "cityadvisor.paper.topic.unemployment.bad",
+      "text": "Безработица выросла"
+    },
+    {
+      "key": "cityadvisor.paper.topic.debt",
+      "text": "Долг / ВВП"
+    },
+    {
+      "key": "cityadvisor.paper.topic.debt.good",
+      "text": "Долг давит меньше"
+    },
+    {
+      "key": "cityadvisor.paper.topic.debt.bad",
+      "text": "Долг давит больше"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v250.paper.title",
+      "text": "Газета твоего города"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v250.paper.body",
+      "text": "Ежегодно: события, успехи, проблемы. Вкладка «Город»."
     }
   ]
 }

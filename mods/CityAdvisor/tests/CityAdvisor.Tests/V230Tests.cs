@@ -74,13 +74,13 @@ namespace CityAdvisor.Tests
         [Fact]
         public void TheFourRowsOfTheReleaseShowTheirCards()
         {
-            // 2.4.0: 2.3.0 -> the ferry card only; 2.2.x -> the ferry card and the guide (two main cards leave the mouse card out);
-            // 2.1.0 and older -> the ferry card, the guide and the story.
-            Assert.Equal(new[] { TextKeys.WhatsNewV240FerryTitle }, WhatsNew.CardsFor("2.3.0").Select(c => c.TitleKey));
-            Assert.Equal(new[] { TextKeys.WhatsNewV240FerryTitle, TextKeys.WhatsNewV230GuideTitle }, WhatsNew.CardsFor("2.2.1").Select(c => c.TitleKey));
-            Assert.Equal(new[] { TextKeys.WhatsNewV240FerryTitle, TextKeys.WhatsNewV230GuideTitle }, WhatsNew.CardsFor("2.2.0").Select(c => c.TitleKey));
-            Assert.Equal(new[] { TextKeys.WhatsNewV240FerryTitle, TextKeys.WhatsNewV230GuideTitle, TextKeys.WhatsNewV220StoryTitle }, WhatsNew.CardsFor("2.1.0").Select(c => c.TitleKey));
-            Assert.Equal(new[] { TextKeys.WhatsNewV240FerryTitle, TextKeys.WhatsNewV230GuideTitle, TextKeys.WhatsNewV220StoryTitle },
+            // 2.5.0: 2.4.0 -> the paper only; 2.3.0 -> the paper and the ferry card; 2.2.x and older -> the paper, the ferry card and the guide.
+            Assert.Equal(new[] { TextKeys.WhatsNewV250PaperTitle }, WhatsNew.CardsFor("2.4.0").Select(c => c.TitleKey));
+            Assert.Equal(new[] { TextKeys.WhatsNewV250PaperTitle, TextKeys.WhatsNewV240FerryTitle }, WhatsNew.CardsFor("2.3.0").Select(c => c.TitleKey));
+            Assert.Equal(new[] { TextKeys.WhatsNewV250PaperTitle, TextKeys.WhatsNewV240FerryTitle, TextKeys.WhatsNewV230GuideTitle }, WhatsNew.CardsFor("2.2.1").Select(c => c.TitleKey));
+            Assert.Equal(new[] { TextKeys.WhatsNewV250PaperTitle, TextKeys.WhatsNewV240FerryTitle, TextKeys.WhatsNewV230GuideTitle }, WhatsNew.CardsFor("2.2.0").Select(c => c.TitleKey));
+            Assert.Equal(new[] { TextKeys.WhatsNewV250PaperTitle, TextKeys.WhatsNewV240FerryTitle, TextKeys.WhatsNewV230GuideTitle }, WhatsNew.CardsFor("2.1.0").Select(c => c.TitleKey));
+            Assert.Equal(new[] { TextKeys.WhatsNewV250PaperTitle, TextKeys.WhatsNewV240FerryTitle, TextKeys.WhatsNewV230GuideTitle },
                 WhatsNew.CardsFor("2.0.0").Select(c => c.TitleKey));
         }
 

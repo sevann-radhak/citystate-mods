@@ -5991,6 +5991,362 @@
     {
       "key": "cityadvisor.whatsnew.v240.ferry.body",
       "text": "ผู้โดยสาร เงิน และเส้นทาง เมื่อมีม็อดเสริม City Transit ของฉัน ถ้าไม่มี City Advisor ก็ทำงานเหมือนเดิม"
+    },
+    {
+      "key": "cityadvisor.paper.button",
+      "text": "หนังสือพิมพ์"
+    },
+    {
+      "key": "cityadvisor.paper.name",
+      "text": "หนังสือพิมพ์ {0}"
+    },
+    {
+      "key": "cityadvisor.paper.namePlain",
+      "text": "หนังสือพิมพ์เมือง"
+    },
+    {
+      "key": "cityadvisor.paper.city",
+      "text": "เมืองนี้"
+    },
+    {
+      "key": "cityadvisor.paper.edition",
+      "text": "ฉบับประจำปี · {0}"
+    },
+    {
+      "key": "cityadvisor.paper.tabFront",
+      "text": "หน้าหนึ่ง"
+    },
+    {
+      "key": "cityadvisor.paper.tabNumbers",
+      "text": "ตัวเลขของปีนี้"
+    },
+    {
+      "key": "cityadvisor.paper.outTitle",
+      "text": "หนังสือพิมพ์ประจำปีออกแล้ว"
+    },
+    {
+      "key": "cityadvisor.paper.read",
+      "text": "อ่าน"
+    },
+    {
+      "key": "cityadvisor.paper.firstProblem",
+      "text": "ดูปัญหาแรก"
+    },
+    {
+      "key": "cityadvisor.paper.setting",
+      "text": "หนังสือพิมพ์ประจำปี"
+    },
+    {
+      "key": "cityadvisor.paper.happened",
+      "text": "เกิดอะไรขึ้นบ้าง"
+    },
+    {
+      "key": "cityadvisor.paper.best",
+      "text": "สิ่งที่ดีที่สุดของปี"
+    },
+    {
+      "key": "cityadvisor.paper.concern",
+      "text": "เรื่องที่น่ากังวล"
+    },
+    {
+      "key": "cityadvisor.paper.noBest",
+      "text": "ปีนี้ไม่มีการปรับปรุงครั้งใหญ่"
+    },
+    {
+      "key": "cityadvisor.paper.noConcern",
+      "text": "ปีนี้ไม่มีปัญหาร้ายแรง"
+    },
+    {
+      "key": "cityadvisor.paper.noEvents",
+      "text": "ไม่มีเหตุการณ์ที่บันทึกไว้สำหรับปีนี้"
+    },
+    {
+      "key": "cityadvisor.paper.none",
+      "text": "ฉบับแรกจะออกเมื่อปีถัดไปในเกมเริ่มต้น"
+    },
+    {
+      "key": "cityadvisor.paper.month",
+      "text": "เดือนที่ {0}"
+    },
+    {
+      "key": "cityadvisor.paper.yearStart",
+      "text": "ต้นปี"
+    },
+    {
+      "key": "cityadvisor.paper.yearEnd",
+      "text": "สิ้นปี"
+    },
+    {
+      "key": "cityadvisor.paper.change",
+      "text": "เปลี่ยนแปลง"
+    },
+    {
+      "key": "cityadvisor.paper.cash",
+      "text": "เงินสด"
+    },
+    {
+      "key": "cityadvisor.paper.meanFlow",
+      "text": "ดุลรายเดือนเฉลี่ย: {0}"
+    },
+    {
+      "key": "cityadvisor.paper.source",
+      "text": "ตัวชี้วัด: สถิติของเกม ประชากรและเงิน: บันทึกรายเดือนของ City Advisor"
+    },
+    {
+      "key": "cityadvisor.paper.noMoney",
+      "text": "ปีนี้ไม่มีบันทึกประชากรและเงินที่ครบถ้วน"
+    },
+    {
+      "key": "cityadvisor.paper.head.anniversary",
+      "text": "{0} ครบรอบ {1} ปี"
+    },
+    {
+      "key": "cityadvisor.paper.head.star",
+      "text": "{0} ได้ดาวเพิ่ม: {1} จาก 5"
+    },
+    {
+      "key": "cityadvisor.paper.head.bankrupt",
+      "text": "{0} ล้มละลาย"
+    },
+    {
+      "key": "cityadvisor.paper.head.mark",
+      "text": "{0} มีประชากรถึง {1} คน"
+    },
+    {
+      "key": "cityadvisor.paper.head.more",
+      "text": "{0} ปิดปีด้วยประชากรที่มากขึ้น"
+    },
+    {
+      "key": "cityadvisor.paper.head.fewer",
+      "text": "{0} ปิดปีด้วยประชากรที่น้อยลง"
+    },
+    {
+      "key": "cityadvisor.paper.head.first",
+      "text": "ของใหม่ใน {0}: {1}"
+    },
+    {
+      "key": "cityadvisor.paper.head.debtPaid",
+      "text": "{0} ชำระหนี้หมดแล้ว"
+    },
+    {
+      "key": "cityadvisor.paper.head.quiet",
+      "text": "ปีที่เงียบสงบของ {0}"
+    },
+    {
+      "key": "cityadvisor.paper.lead.more",
+      "text": "สิ้นปีมีประชากร {0} คน มากกว่าต้นปี {1} คน"
+    },
+    {
+      "key": "cityadvisor.paper.lead.fewer",
+      "text": "สิ้นปีมีประชากร {0} คน น้อยกว่าต้นปี {1} คน"
+    },
+    {
+      "key": "cityadvisor.paper.lead.same",
+      "text": "สิ้นปีมีประชากร {0} คน เท่ากับต้นปี"
+    },
+    {
+      "key": "cityadvisor.paper.moves",
+      "text": "จาก {0} เป็น {1}"
+    },
+    {
+      "key": "cityadvisor.paper.balance.title",
+      "text": "ดุลติดลบ"
+    },
+    {
+      "key": "cityadvisor.paper.balance.body",
+      "text": "ดุลติดลบ {0} จาก {1} เดือน"
+    },
+    {
+      "key": "cityadvisor.paper.service.title",
+      "text": "{0}: มีปัญหาหลายเดือน"
+    },
+    {
+      "key": "cityadvisor.paper.checks.problem",
+      "text": "พบปัญหา {0} จาก {1} ครั้งของการตรวจรายเดือน"
+    },
+    {
+      "key": "cityadvisor.paper.checks.critical",
+      "text": "อยู่ในระดับวิกฤต {0} จาก {1} ครั้งของการตรวจรายเดือน"
+    },
+    {
+      "key": "cityadvisor.paper.event.anniversary",
+      "text": "เมืองครบรอบ {0} ปี"
+    },
+    {
+      "key": "cityadvisor.paper.event.star",
+      "text": "เมืองได้ดาวเพิ่ม: {0} จาก 5"
+    },
+    {
+      "key": "cityadvisor.paper.event.mark",
+      "text": "เมืองมีประชากรถึง {0} คน"
+    },
+    {
+      "key": "cityadvisor.paper.event.first",
+      "text": "อาคารประเภทนี้แห่งแรกในเมือง: {0}"
+    },
+    {
+      "key": "cityadvisor.paper.event.new",
+      "text": "อาคารใหม่: {0}"
+    },
+    {
+      "key": "cityadvisor.paper.event.new.many",
+      "text": "{0}: อาคารใหม่ {1} แห่งในปีนี้"
+    },
+    {
+      "key": "cityadvisor.paper.event.expanded",
+      "text": "ขยายแล้ว: {0}"
+    },
+    {
+      "key": "cityadvisor.paper.event.expanded.many",
+      "text": "{0}: ขยาย {1} ครั้งในปีนี้"
+    },
+    {
+      "key": "cityadvisor.paper.event.removed",
+      "text": "ปิดแล้ว: {0}"
+    },
+    {
+      "key": "cityadvisor.paper.event.removed.many",
+      "text": "{0}: ปิด {1} แห่งในปีนี้"
+    },
+    {
+      "key": "cityadvisor.paper.event.line",
+      "text": "สายรถเมล์ใหม่: {0}"
+    },
+    {
+      "key": "cityadvisor.paper.event.ferry",
+      "text": "สายเรือข้ามฟากใหม่: {0}"
+    },
+    {
+      "key": "cityadvisor.paper.event.debtPaid",
+      "text": "เมืองชำระหนี้หมดแล้ว"
+    },
+    {
+      "key": "cityadvisor.paper.event.black",
+      "text": "ดุลรายเดือนกลับมาเป็นบวก"
+    },
+    {
+      "key": "cityadvisor.paper.event.bankrupt",
+      "text": "เมืองล้มละลาย"
+    },
+    {
+      "key": "cityadvisor.paper.event.record",
+      "text": "{0}: ค่าที่ดีที่สุดในประวัติศาสตร์ของเมือง {1}"
+    },
+    {
+      "key": "cityadvisor.paper.topic.education",
+      "text": "การศึกษา"
+    },
+    {
+      "key": "cityadvisor.paper.topic.education.good",
+      "text": "การศึกษาดีขึ้น"
+    },
+    {
+      "key": "cityadvisor.paper.topic.education.bad",
+      "text": "การศึกษาแย่ลง"
+    },
+    {
+      "key": "cityadvisor.paper.topic.health",
+      "text": "สุขภาพ"
+    },
+    {
+      "key": "cityadvisor.paper.topic.health.good",
+      "text": "สุขภาพดีขึ้น"
+    },
+    {
+      "key": "cityadvisor.paper.topic.health.bad",
+      "text": "สุขภาพแย่ลง"
+    },
+    {
+      "key": "cityadvisor.paper.topic.qol",
+      "text": "คุณภาพชีวิต"
+    },
+    {
+      "key": "cityadvisor.paper.topic.qol.good",
+      "text": "คุณภาพชีวิตดีขึ้น"
+    },
+    {
+      "key": "cityadvisor.paper.topic.qol.bad",
+      "text": "คุณภาพชีวิตลดลง"
+    },
+    {
+      "key": "cityadvisor.paper.topic.air",
+      "text": "อากาศสะอาด"
+    },
+    {
+      "key": "cityadvisor.paper.topic.air.good",
+      "text": "อากาศสะอาดขึ้น"
+    },
+    {
+      "key": "cityadvisor.paper.topic.air.bad",
+      "text": "อากาศสกปรกขึ้น"
+    },
+    {
+      "key": "cityadvisor.paper.topic.traffic",
+      "text": "ความคล่องตัวของการจราจร"
+    },
+    {
+      "key": "cityadvisor.paper.topic.traffic.good",
+      "text": "การจราจรคล่องตัวขึ้น"
+    },
+    {
+      "key": "cityadvisor.paper.topic.traffic.bad",
+      "text": "การจราจรแย่ลง"
+    },
+    {
+      "key": "cityadvisor.paper.topic.power",
+      "text": "ไฟฟ้า"
+    },
+    {
+      "key": "cityadvisor.paper.topic.power.good",
+      "text": "การจ่ายไฟฟ้าดีขึ้น"
+    },
+    {
+      "key": "cityadvisor.paper.topic.power.bad",
+      "text": "การจ่ายไฟฟ้าแย่ลง"
+    },
+    {
+      "key": "cityadvisor.paper.topic.water",
+      "text": "น้ำ"
+    },
+    {
+      "key": "cityadvisor.paper.topic.water.good",
+      "text": "การจ่ายน้ำดีขึ้น"
+    },
+    {
+      "key": "cityadvisor.paper.topic.water.bad",
+      "text": "การจ่ายน้ำแย่ลง"
+    },
+    {
+      "key": "cityadvisor.paper.topic.unemployment",
+      "text": "การว่างงาน"
+    },
+    {
+      "key": "cityadvisor.paper.topic.unemployment.good",
+      "text": "การว่างงานลดลง"
+    },
+    {
+      "key": "cityadvisor.paper.topic.unemployment.bad",
+      "text": "การว่างงานเพิ่มขึ้น"
+    },
+    {
+      "key": "cityadvisor.paper.topic.debt",
+      "text": "หนี้ / GDP"
+    },
+    {
+      "key": "cityadvisor.paper.topic.debt.good",
+      "text": "ภาระหนี้ลดลง"
+    },
+    {
+      "key": "cityadvisor.paper.topic.debt.bad",
+      "text": "ภาระหนี้เพิ่มขึ้น"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v250.paper.title",
+      "text": "หนังสือพิมพ์ของเมืองคุณ"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v250.paper.body",
+      "text": "ทุกปี: เหตุการณ์ เรื่องดี และปัญหา เปิดได้ในแท็บเมือง"
     }
   ]
 }

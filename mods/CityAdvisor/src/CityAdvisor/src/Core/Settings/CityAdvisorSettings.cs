@@ -41,6 +41,7 @@ namespace CityAdvisor.src.Core.Settings
         public bool homeCard = true;            // 1.3.1: wealth card beside the game's panel of a home (P1)
         public bool homeCardFolded;             // 1.9.0 A: the card is folded to its button ("–"). Opened again: false.
         public bool homeCardStory;              // 2.2.0: the card opens the Story view (true) or the Wealth view (false, the default).
+        public bool newspaper = true;           // 2.5.0: the yearly paper (mark, strip and button). Off: the data is still kept.
         public int newCityLoads;                // 1.2.1: city loads since the update; the NEW chips go away after three.
     }
 }

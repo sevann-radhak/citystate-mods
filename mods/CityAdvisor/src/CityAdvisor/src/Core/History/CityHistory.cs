@@ -2,6 +2,7 @@ using CityAdvisor.src.Core.Analysis;
 using CityAdvisor.src.Core.City;
 using CityAdvisor.src.Core.Domain;
 using CityAdvisor.src.Core.Results;
+using CityAdvisor.src.Core.Yearly;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -32,6 +33,11 @@ namespace CityAdvisor.src.Core.History
 
         public FollowUpTracker FollowUps { get; }
 
+        /// <summary>2.5.0: the events of the city and the yearly paper. A hole in the samples does not remove them.</summary>
+        public EventWatch Watch { get; } = new();
+
+        public YearArchive Papers { get; } = new();
+
         /// <summary>The game month of the last sample. Null when none, or not known.</summary>
         public int? LastMonth { get; private set; }
 
@@ -41,6 +47,8 @@ namespace CityAdvisor.src.Core.History
             Trends.Clear();
             Networks.Clear();
             FollowUps.Clear();
+            Watch.Clear();
+            Papers.Clear();
             LastMonth = null;
         }
 
@@ -104,7 +112,8 @@ namespace CityAdvisor.src.Core.History
             }
             file.city.AddRange(Trends.Samples
                 .Where(s => HistoryValidation.IsValidCity(s.Population, s.TaxRevenue, s.ServiceCosts, s.CashFlow, s.Balance))
-                .Select(s => new CityHistorySample { population = s.Population, tax = s.TaxRevenue, costs = s.ServiceCosts, flow = s.CashFlow, balance = s.Balance, month = s.Month }));
+                .Select(s => new CityHistorySample { population = s.Population, tax = s.TaxRevenue, costs = s.ServiceCosts, flow = s.CashFlow, balance = s.Balance, month = s.Month, levels = s.Levels?.ToList() }));
+            YearlyFile.Save(file, Watch, Papers);
             file.followUps.AddRange(FollowUps.Items
                 .Select(f => new HistoryFollowUp
                 {
@@ -130,7 +139,8 @@ namespace CityAdvisor.src.Core.History
             }
             Trends.Restore(file.city
                 .Where(c => HistoryValidation.IsValidCity(c.population, c.tax, c.costs, c.flow, c.balance))
-                .Select(c => new CitySample(c.population, c.tax, c.costs, c.flow, c.balance) { Month = c.month }));
+                .Select(c => new CitySample(c.population, c.tax, c.costs, c.flow, c.balance) { Month = c.month, Levels = YearlyFile.LevelsOf(c.levels) }));
+            YearlyFile.Restore(file, Watch, Papers);
             FollowUps.Restore(file.version, file.followUps.Where(IsValid)
                 .Select(f => new FollowUp((FollowUpKind)f.kind, f.key, f.startMonth, f.before, f.beforeAux, f.after, (FollowUpState)f.state)
                 {

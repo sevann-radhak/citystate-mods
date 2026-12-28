@@ -5991,6 +5991,362 @@
     {
       "key": "cityadvisor.whatsnew.v240.ferry.body",
       "text": "제 선택 모드 City Transit이 있으면 승객, 돈, 항로를 표시합니다. 없어도 City Advisor는 똑같이 작동합니다."
+    },
+    {
+      "key": "cityadvisor.paper.button",
+      "text": "신문"
+    },
+    {
+      "key": "cityadvisor.paper.name",
+      "text": "{0} 신문"
+    },
+    {
+      "key": "cityadvisor.paper.namePlain",
+      "text": "시민 신문"
+    },
+    {
+      "key": "cityadvisor.paper.city",
+      "text": "이 도시"
+    },
+    {
+      "key": "cityadvisor.paper.edition",
+      "text": "연간판 · {0}"
+    },
+    {
+      "key": "cityadvisor.paper.tabFront",
+      "text": "1면"
+    },
+    {
+      "key": "cityadvisor.paper.tabNumbers",
+      "text": "숫자로 보는 한 해"
+    },
+    {
+      "key": "cityadvisor.paper.outTitle",
+      "text": "올해의 신문이 나왔습니다"
+    },
+    {
+      "key": "cityadvisor.paper.read",
+      "text": "읽기"
+    },
+    {
+      "key": "cityadvisor.paper.firstProblem",
+      "text": "첫 번째 문제 보기"
+    },
+    {
+      "key": "cityadvisor.paper.setting",
+      "text": "연간 신문"
+    },
+    {
+      "key": "cityadvisor.paper.happened",
+      "text": "올해 있었던 일"
+    },
+    {
+      "key": "cityadvisor.paper.best",
+      "text": "올해 가장 좋은 점"
+    },
+    {
+      "key": "cityadvisor.paper.concern",
+      "text": "걱정되는 점"
+    },
+    {
+      "key": "cityadvisor.paper.noBest",
+      "text": "올해는 큰 개선이 없습니다."
+    },
+    {
+      "key": "cityadvisor.paper.noConcern",
+      "text": "올해는 심각한 문제가 없습니다."
+    },
+    {
+      "key": "cityadvisor.paper.noEvents",
+      "text": "이 해에 기록된 사건이 없습니다."
+    },
+    {
+      "key": "cityadvisor.paper.none",
+      "text": "첫 호는 다음 게임 연도가 시작되면 나옵니다."
+    },
+    {
+      "key": "cityadvisor.paper.month",
+      "text": "{0}개월째"
+    },
+    {
+      "key": "cityadvisor.paper.yearStart",
+      "text": "시작"
+    },
+    {
+      "key": "cityadvisor.paper.yearEnd",
+      "text": "끝"
+    },
+    {
+      "key": "cityadvisor.paper.change",
+      "text": "변화"
+    },
+    {
+      "key": "cityadvisor.paper.cash",
+      "text": "현금"
+    },
+    {
+      "key": "cityadvisor.paper.meanFlow",
+      "text": "월평균 수지: {0}."
+    },
+    {
+      "key": "cityadvisor.paper.source",
+      "text": "지표: 게임 통계. 주민과 돈: City Advisor의 월별 기록."
+    },
+    {
+      "key": "cityadvisor.paper.noMoney",
+      "text": "이 해에는 주민과 돈의 전체 기록이 없습니다."
+    },
+    {
+      "key": "cityadvisor.paper.head.anniversary",
+      "text": "{0}, {1}주년"
+    },
+    {
+      "key": "cityadvisor.paper.head.star",
+      "text": "{0}, 별 획득: 5개 중 {1}개"
+    },
+    {
+      "key": "cityadvisor.paper.head.bankrupt",
+      "text": "{0}, 파산"
+    },
+    {
+      "key": "cityadvisor.paper.head.mark",
+      "text": "{0}, 주민 {1}명 달성"
+    },
+    {
+      "key": "cityadvisor.paper.head.more",
+      "text": "{0}, 주민이 늘어난 한 해"
+    },
+    {
+      "key": "cityadvisor.paper.head.fewer",
+      "text": "{0}, 주민이 줄어든 한 해"
+    },
+    {
+      "key": "cityadvisor.paper.head.first",
+      "text": "{0}의 새 시설: {1}"
+    },
+    {
+      "key": "cityadvisor.paper.head.debtPaid",
+      "text": "{0}, 모든 빚 상환"
+    },
+    {
+      "key": "cityadvisor.paper.head.quiet",
+      "text": "{0}의 조용한 한 해"
+    },
+    {
+      "key": "cityadvisor.paper.lead.more",
+      "text": "연말 주민은 {0}명으로 연초보다 {1}명 늘었습니다."
+    },
+    {
+      "key": "cityadvisor.paper.lead.fewer",
+      "text": "연말 주민은 {0}명으로 연초보다 {1}명 줄었습니다."
+    },
+    {
+      "key": "cityadvisor.paper.lead.same",
+      "text": "연말 주민은 {0}명으로 연초와 같습니다."
+    },
+    {
+      "key": "cityadvisor.paper.moves",
+      "text": "{0}에서 {1}(으)로 바뀌었습니다."
+    },
+    {
+      "key": "cityadvisor.paper.balance.title",
+      "text": "수지 적자"
+    },
+    {
+      "key": "cityadvisor.paper.balance.body",
+      "text": "{1}개월 중 {0}개월 동안 수지가 적자였습니다."
+    },
+    {
+      "key": "cityadvisor.paper.service.title",
+      "text": "{0}: 몇 달간 이어진 문제"
+    },
+    {
+      "key": "cityadvisor.paper.checks.problem",
+      "text": "월별 점검 {1}회 중 {0}회에서 문제가 있었습니다."
+    },
+    {
+      "key": "cityadvisor.paper.checks.critical",
+      "text": "월별 점검 {1}회 중 {0}회에서 위험 수준이었습니다."
+    },
+    {
+      "key": "cityadvisor.paper.event.anniversary",
+      "text": "도시가 {0}주년을 맞았습니다."
+    },
+    {
+      "key": "cityadvisor.paper.event.star",
+      "text": "도시가 별을 얻었습니다: 5개 중 {0}개."
+    },
+    {
+      "key": "cityadvisor.paper.event.mark",
+      "text": "주민이 {0}명에 도달했습니다."
+    },
+    {
+      "key": "cityadvisor.paper.event.first",
+      "text": "도시의 첫 번째 시설: {0}."
+    },
+    {
+      "key": "cityadvisor.paper.event.new",
+      "text": "새 건물: {0}."
+    },
+    {
+      "key": "cityadvisor.paper.event.new.many",
+      "text": "{0}: 한 해 동안 새 건물 {1}채."
+    },
+    {
+      "key": "cityadvisor.paper.event.expanded",
+      "text": "증축: {0}."
+    },
+    {
+      "key": "cityadvisor.paper.event.expanded.many",
+      "text": "{0}: 한 해 동안 증축 {1}회."
+    },
+    {
+      "key": "cityadvisor.paper.event.removed",
+      "text": "폐쇄: {0}."
+    },
+    {
+      "key": "cityadvisor.paper.event.removed.many",
+      "text": "{0}: 한 해 동안 건물 {1}채 폐쇄."
+    },
+    {
+      "key": "cityadvisor.paper.event.line",
+      "text": "새 버스 노선: {0}."
+    },
+    {
+      "key": "cityadvisor.paper.event.ferry",
+      "text": "새 페리 노선: {0}."
+    },
+    {
+      "key": "cityadvisor.paper.event.debtPaid",
+      "text": "도시가 모든 빚을 갚았습니다."
+    },
+    {
+      "key": "cityadvisor.paper.event.black",
+      "text": "월 수지가 다시 흑자입니다."
+    },
+    {
+      "key": "cityadvisor.paper.event.bankrupt",
+      "text": "도시가 파산했습니다."
+    },
+    {
+      "key": "cityadvisor.paper.event.record",
+      "text": "{0}: 도시 역사상 최고 값, {1}."
+    },
+    {
+      "key": "cityadvisor.paper.topic.education",
+      "text": "교육"
+    },
+    {
+      "key": "cityadvisor.paper.topic.education.good",
+      "text": "교육 수준 상승"
+    },
+    {
+      "key": "cityadvisor.paper.topic.education.bad",
+      "text": "교육 수준 하락"
+    },
+    {
+      "key": "cityadvisor.paper.topic.health",
+      "text": "건강"
+    },
+    {
+      "key": "cityadvisor.paper.topic.health.good",
+      "text": "건강 개선"
+    },
+    {
+      "key": "cityadvisor.paper.topic.health.bad",
+      "text": "건강 악화"
+    },
+    {
+      "key": "cityadvisor.paper.topic.qol",
+      "text": "삶의 질"
+    },
+    {
+      "key": "cityadvisor.paper.topic.qol.good",
+      "text": "삶의 질 상승"
+    },
+    {
+      "key": "cityadvisor.paper.topic.qol.bad",
+      "text": "삶의 질 하락"
+    },
+    {
+      "key": "cityadvisor.paper.topic.air",
+      "text": "깨끗한 공기"
+    },
+    {
+      "key": "cityadvisor.paper.topic.air.good",
+      "text": "더 깨끗한 공기"
+    },
+    {
+      "key": "cityadvisor.paper.topic.air.bad",
+      "text": "더 나빠진 공기"
+    },
+    {
+      "key": "cityadvisor.paper.topic.traffic",
+      "text": "교통 흐름"
+    },
+    {
+      "key": "cityadvisor.paper.topic.traffic.good",
+      "text": "교통 흐름 개선"
+    },
+    {
+      "key": "cityadvisor.paper.topic.traffic.bad",
+      "text": "교통 흐름 악화"
+    },
+    {
+      "key": "cityadvisor.paper.topic.power",
+      "text": "전력"
+    },
+    {
+      "key": "cityadvisor.paper.topic.power.good",
+      "text": "전력 공급 개선"
+    },
+    {
+      "key": "cityadvisor.paper.topic.power.bad",
+      "text": "전력 공급 악화"
+    },
+    {
+      "key": "cityadvisor.paper.topic.water",
+      "text": "물"
+    },
+    {
+      "key": "cityadvisor.paper.topic.water.good",
+      "text": "물 공급 개선"
+    },
+    {
+      "key": "cityadvisor.paper.topic.water.bad",
+      "text": "물 공급 악화"
+    },
+    {
+      "key": "cityadvisor.paper.topic.unemployment",
+      "text": "실업률"
+    },
+    {
+      "key": "cityadvisor.paper.topic.unemployment.good",
+      "text": "실업률 감소"
+    },
+    {
+      "key": "cityadvisor.paper.topic.unemployment.bad",
+      "text": "실업률 증가"
+    },
+    {
+      "key": "cityadvisor.paper.topic.debt",
+      "text": "부채 / GDP"
+    },
+    {
+      "key": "cityadvisor.paper.topic.debt.good",
+      "text": "부채 부담 감소"
+    },
+    {
+      "key": "cityadvisor.paper.topic.debt.bad",
+      "text": "부채 부담 증가"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v250.paper.title",
+      "text": "도시의 신문"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v250.paper.body",
+      "text": "매년 사건, 좋은 점과 문제를 전합니다. 도시 탭에서 여세요."
     }
   ]
 }

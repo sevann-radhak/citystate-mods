@@ -158,6 +158,10 @@ namespace CityAdvisor.src
         internal bool IsLoading => loadingNow;
         private bool inspectorOpen;   // The game's own building panel is open: ours steps aside
         private readonly SettingsPanel settingsPanel = new();
+        private readonly NewspaperPanel newspaper = new();   // 2.5.0: the yearly paper
+        private bool paperTried;                             // The edition of the last year was tried once in this city (old saves)
+        private int paperWaits;                              // Scans after a load that found the game's table not ready
+        private const int PaperTries = 20;
         private readonly WelcomePanel welcome = new();   // The welcome tour (SPEC welcome-tour)
         private float cityReadyAt;                        // Time of OnCityReady: the tour waits WelcomeDelay after it
         private float startupWaited;                      // 1.7.0 A5: seconds the tour waited for another open window (see StartupMayOpen)
@@ -251,6 +255,7 @@ namespace CityAdvisor.src
             public AnalysisInput Input;
             public ulong Fingerprint;
             public bool Reused;
+            public bool NewMonth;   // 2.5.0: this scan made the sample of a month
         }
         private int ringsLogged = -1;   // Last building count written to the log (once per change)
 
@@ -725,6 +730,9 @@ namespace CityAdvisor.src
             panel.Close();
             settingsPanel.Close();
             welcome.Close();   // Not marked as done: the tour comes back in the next city while it is not finished
+            newspaper.Close();   // 2.5.0: its editions belong to the city that closes
+            paperTried = false;
+            paperWaits = 0;
             keyNoticeOpen = false;   // 1.8.1
             newsSession.Reset();   // The news were marked when they were shown: they do not come back in the next city
             welcomeResume = 0;
@@ -823,7 +831,7 @@ namespace CityAdvisor.src
             {
                 return true;   // R7: the gate opened once in this city: no more window search
             }
-            Transform[] own = { panel.WindowRect, settingsPanel.WindowRect, welcome.WindowRect };
+            Transform[] own = { panel.WindowRect, settingsPanel.WindowRect, welcome.WindowRect, newspaper.WindowRect };
             bool otherOpen = Game.GameBusy.OtherWindowOpen(own);
             if (CityAdvisor.src.Core.Robustness.StartupGate.MayOpen(otherOpen, startupWaited))
             {
@@ -1010,11 +1018,11 @@ namespace CityAdvisor.src
             // The welcome tour (new players) or "What's new" (after an update): once, a few seconds after the city is ready,
             // when no game tool is open. A game tool closes it; the tour and the news come back at the same step, twice at most.
             // The news mark their version the moment they are shown (see NewsSession), so they never come back after a restart.
-            if (newsSession.Paused && !panel.IsOpen)
+            if (newsSession.Paused && !panel.IsOpen && !newspaper.IsOpen)
             {
                 newsSession.Resume();   // The player closed the panel after Show: the news continue at the next card
             }
-            if (!welcome.IsOpen && !busy && Time.realtimeSinceStartup - cityReadyAt >= WelcomeDelay && StartupMayOpen())
+            if (!welcome.IsOpen && !newspaper.IsOpen && !busy && Time.realtimeSinceStartup - cityReadyAt >= WelcomeDelay && StartupMayOpen())
             {
                 StartupWindow startup = newsSession.Decide(settings.welcomeDone, settings.lastSeenVersion, out IReadOnlyList<WhatsNewCard> startCards, out string markSeen);
                 if (startup == StartupWindow.Tour && welcomeInterrupts <= WhatsNew.MaxInterrupts)
@@ -1067,7 +1075,7 @@ namespace CityAdvisor.src
             {
                 bool stepDone = ClearOneStep();
                 if (RightClickRules.ClosesWindow(stepDone, isClick, Time.frameCount - lastBusyFrame, panel.IsOpen && panel.IsVisible,
-                    settingsPanel.IsOpen || welcome.IsOpen))
+                    settingsPanel.IsOpen || welcome.IsOpen || newspaper.IsOpen))
                 {
                     panel.Close();   // The same as F9
                 }
@@ -1166,7 +1174,7 @@ namespace CityAdvisor.src
         /// </summary>
         private void PollTourHidesMap()
         {
-            bool open = welcome.IsOpen;
+            bool open = welcome.IsOpen || newspaper.IsOpen;   // 2.5.0: the paper is a window over the map too
             if (open != tourHidesMap)
             {
                 tourHidesMap = open;
@@ -1432,6 +1440,7 @@ namespace CityAdvisor.src
                 if (!vault.Locked)
                 {
                     _ = savedHistory.RecordMonth(GameMonthNow(), snapshots, city);
+                    WatchCity(read);   // 2.5.0
                 }
             }
             city.NetworkMonths = networkHistory.MonthsToCritical();
@@ -1482,7 +1491,7 @@ namespace CityAdvisor.src
             bool reuse = memory.CanReuse(fingerprint, forceFull || newMonth);
             forceFull = false;
             AnalysisOutput previous = memory.LastOutput;
-            pendingScan = new PendingScan { Read = read, Input = input, Fingerprint = fingerprint, Reused = reuse };
+            pendingScan = new PendingScan { Read = read, Input = input, Fingerprint = fingerprint, Reused = reuse, NewMonth = newMonth };
             pending = System.Threading.Tasks.Task.Run(() => reuse ? AnalysisPipeline.Refresh(input, previous) : AnalysisPipeline.Run(input));
             if (read.LotsChanged)
             {
@@ -1535,6 +1544,149 @@ namespace CityAdvisor.src
             }
         }
 
+        // ---------- 2.5.0: the yearly paper ----------
+
+        /// <summary>The mark and the strip stay this many months after the end of the year, or until the player reads the paper.</summary>
+        private const int PaperNewMonths = 6;   // About 140 seconds at the highest game speed
+
+        /// <summary>One look of the event watch, in the scan that makes the sample of the month. Its failure must not stop the scan.</summary>
+        private void WatchCity(ScanResult read)
+        {
+            try
+            {
+                CityAdvisor.src.Core.City.FinanceSnapshot money = read.City?.Overview?.Finance;
+                savedHistory.Watch.Look(new CityAdvisor.src.Core.Yearly.WatchInput
+                {
+                    Month = GameMonthNow(),
+                    Buildings = read.Buildings?.Where(b => b.NativeType >= 0)
+                        .Select(b => new CityAdvisor.src.Core.Yearly.WatchedBuilding(b.LotIndex, b.NativeType, b.Floors, b.IsConstructing || b.IsUpgrading || !b.IsBuilt,
+                            b.X, b.Z, BuiltMonthOf(b.LotIndex))).ToList(),
+                    Lines = read.TransitUnread ? null : read.TransitLines?.Where(l => l.Mode == TransitMode.Bus).Select(l => (l.Id, l.Number)).ToList(),
+                    Ferries = NewestFerries(),
+                    Residents = read.City?.Population,
+                    Flow = money == null || money.Provisional ? (double?)null : money.MonthlyCashFlow,
+                    Debt = money?.DebtTotal,
+                    Bankrupt = read.City?.IsBankrupt == true,
+                });
+            }
+            catch (Exception e)
+            {
+                Diag("Yearly paper: events not read: " + e.GetType().Name + ": " + e.Message);
+            }
+        }
+
+        /// <summary>The ferry lines for the event watch. Null without a ferry mod, or when it did not answer.</summary>
+        private IReadOnlyList<(string Key, int Number, string Name)> NewestFerries()
+        {
+            IReadOnlyList<OutsideLine> lines = ReadFerries();
+            return outsideTransit.Complete ? lines.Select(l => (l.Key, l.Shape.Number, l.Name)).ToList() : null;
+        }
+
+        /// <summary>The month when the work of a lot ended. An expansion does not change it. Null when it cannot be read.</summary>
+        private static int? BuiltMonthOf(int lot)
+        {
+            LotUnit unit = LotManager.lots != null && lot >= 0 && lot < LotManager.lots.Length ? LotManager.lots[lot] : null;
+            return unit?.data != null ? (int?)unit.data.builtMonth : null;
+        }
+
+        /// <summary>The levels of the month, and the edition of the year that ended. Tried each month, and one time after a load, also in pause: the year that ended needs no warm-up.</summary>
+        private void UpdatePaper(PendingScan scan)
+        {
+            if (vault.Reading || vault.Locked || (!scan.NewMonth && paperTried))
+            {
+                return;
+            }
+            try
+            {
+                int month = GameMonthNow();
+                if (scan.NewMonth)
+                {
+                    cityTrends.SetLevels(month, CityAdvisor.src.Core.Yearly.ServiceLevels.Of(advice));
+                }
+                if (savedHistory.Papers.Due(month) is int year)
+                {
+                    CityAdvisor.src.Core.Yearly.GameYear game = CityAdvisor.src.Game.YearHistoryReader.Read(year, month,
+                        scan.Read.City?.Overview?.Milestones?.Cheated == true, Diag);
+                    if (game == null && !scan.NewMonth && ++paperWaits < PaperTries)
+                    {
+                        return;   // Just after a load the game's table may not be ready: the next scan tries again
+                    }
+                    int first = (year * 12) + 1;
+                    CityAdvisor.src.Core.Yearly.YearEdition edition = CityAdvisor.src.Core.Yearly.YearBuilder.Build(year, game, cityTrends.Samples,
+                        savedHistory.Watch.Events.Concat(CityAdvisor.src.Core.Yearly.OutsideEvents.Read(first, first + 11, log: Diag)), scan.Read.City?.IsBankrupt == true);
+                    if (edition != null)
+                    {
+                        savedHistory.Papers.Add(edition);
+                    }
+                    Diag("Yearly paper: year " + year + (edition != null ? ", " + edition.Values.Count + " scores, " + edition.Events.Count + " events" : " has not enough data"));
+                }
+                paperTried = true;
+            }
+            catch (Exception e)
+            {
+                paperTried = true;
+                Diag("Yearly paper not made: " + e.GetType().Name + ": " + e.Message);
+            }
+        }
+
+        private bool PaperIsNew()
+        {
+            CityAdvisor.src.Core.Yearly.YearEdition last = savedHistory.Papers.Latest;
+            return settings.newspaper && last != null && !last.Read && GameMonthNow() - last.EndMonth < PaperNewMonths;
+        }
+
+        private CityAdvisor.src.Core.Yearly.Paper WritePaper(CityAdvisor.src.Core.Yearly.YearEdition edition) =>
+            new CityAdvisor.src.Core.Yearly.PaperTexts(formatter, ((IPanelHost)this).Money, CityAdvisor.src.Game.YearHistoryReader.BuildingName)
+                .Write(edition, CityAdvisor.src.Game.YearHistoryReader.CityName());
+
+        string IPanelHost.NewPaperHeadline => PaperIsNew() ? WritePaper(savedHistory.Papers.Latest).Headline : null;
+
+        bool IPanelHost.PaperOn => settings.newspaper;
+
+        void IPanelHost.OpenPaper()
+        {
+            if (!cityReady)
+            {
+                return;
+            }
+            newspaper.Open(new NewspaperPanel.Source
+            {
+                Editions = () => savedHistory.Papers.Editions,
+                Write = WritePaper,
+                YearName = e => CityAdvisor.src.Game.YearHistoryReader.YearText(e.StartMonth),
+                Text = key => formatter.Get(key),
+                Culture = formatter.Culture,
+                OnShown = e =>
+                {
+                    if (!e.Read)
+                    {
+                        e.Read = true;   // Saved with the city
+                        Redraw();
+                    }
+                },
+                FirstProblem = () => advice.Any(a => a.IsProblem) ? ShowFirstProblem : (Action)null,
+                Panel = () => panel.IsOpen && panel.IsVisible ? panel.WindowRect as RectTransform : null,
+            });
+        }
+
+        /// <summary>The panel, open on the Problems tab with no filter: the first card is the first problem.</summary>
+        private void ShowFirstProblem()
+        {
+            ClosePlan();
+            ClearVehicle();
+            selection.FilterChanged();
+            filter.Clear();
+            settings.subTypes = new List<int>();
+            uiHidden = false;
+            map.SetHidden(false);
+            if (panel.IsOpen)
+            {
+                panel.Close();   // A new opening: Services mode and the Problems tab
+            }
+            panel.Open(this, formatter.Get(TextKeys.PanelTitle));
+            Changed();
+        }
+
         /// <summary>
         /// The result goes live on the main thread: report, cards, lines, the bus drawings and the checks. It does not redraw: that
         /// happens in the next frame (F2), so the panel is never rebuilt in the frame that made its data.
@@ -1547,6 +1699,7 @@ namespace CityAdvisor.src
             zoneGuide = output.Zone;
             advice = CardContract.Apply(output.Advice, contract);   // Without the cards of a formula that no longer matches
             SignalStep("update", () => alertSignal.Update(advice, Time.realtimeSinceStartup));   // 2.4.0
+            UpdatePaper(scan);   // 2.5.0
             busResult = output.BusResult;
             foreach (CityAdvisor.src.Core.Transit.LineDetour d in busResult?.Detours ?? Array.Empty<CityAdvisor.src.Core.Transit.LineDetour>())
             {
@@ -1718,7 +1871,8 @@ namespace CityAdvisor.src
                 }
                 GameObject first = hits[0].gameObject;
                 return first.GetComponent<WheelThrough>() != null
-                    || (panel.WindowRect != null && first.transform.IsChildOf(panel.WindowRect));
+                    || (panel.WindowRect != null && first.transform.IsChildOf(panel.WindowRect))
+                    || (newspaper.WindowRect != null && first.transform.IsChildOf(newspaper.WindowRect));   // 2.5.0
             }
             catch (Exception)
             {
@@ -1733,6 +1887,11 @@ namespace CityAdvisor.src
             if (homeHold.Active)
             {
                 homeHold.Release();   // 2.2.0 C1: Esc or a right click closes the held card first
+                return true;
+            }
+            if (newspaper.IsOpen)
+            {
+                newspaper.Close();   // 2.5.0: the window on top closes first
                 return true;
             }
             if (busy || (activePlan == null && !follow.HasVehicle && selection.IsEmpty))
@@ -2030,6 +2189,7 @@ namespace CityAdvisor.src
             {
                 panel.Open(this, formatter.Get(TextKeys.PanelTitle));
             }
+            newspaper.Place();   // 2.5.0: it was open: beside the panel, not under it
             Redraw();
         }
 
@@ -2074,6 +2234,7 @@ namespace CityAdvisor.src
             map.SetHidden(true);   // First: whatever fails below, the map is hidden
             ClearVehicle();
             panel.SetVisible(false);
+            newspaper.Close();   // 2.5.0: it stays in the City tab
             if (welcome.IsOpen)
             {
                 if (keyNoticeOpen)
@@ -2382,6 +2543,23 @@ namespace CityAdvisor.src
                         ShowTransportPanel();
                         return false;
                     }
+                case WhatsNewAction.ShowNewspaper:
+                    {
+                        // 2.5.0: like the bus advice: the news step aside, and come back at the next card when the paper closes.
+                        int next = welcome.Step + 1;
+                        if (next < newsCards.Count)
+                        {
+                            welcomeResume = next;
+                            newsSession.Pause();
+                            welcome.Close();
+                            ((IPanelHost)this).OpenPaper();
+                            return false;
+                        }
+                        welcome.Close();
+                        FinishNews();
+                        ((IPanelHost)this).OpenPaper();
+                        return false;
+                    }
                 case WhatsNewAction.TryDarkTheme:
                     // A toggle: dark from light, light from dark. The window is built again in the new theme, at the same card.
                     SetTheme(Palette.IsDark ? (int)UiTheme.Light : (int)UiTheme.Dark);
@@ -2443,6 +2621,7 @@ namespace CityAdvisor.src
         /// </summary>
         private void RebuildOpenWindows()
         {
+            newspaper.Rebuild();   // 2.5.0: the same page, with the new texts and colours
             if (panel.IsOpen)
             {
                 // The panel is built with its texts and colours. Closing the window clears the selection and the plan: keep them.
@@ -2826,6 +3005,7 @@ namespace CityAdvisor.src
             list.Add(Toggle(TextKeys.LayerNatureSources, () => settings.showNatureSources, on => settings.showNatureSources = on));
             list.Add(Toggle(TextKeys.LayerLowNature, () => settings.showLowNature, on => settings.showLowNature = on));
             list.Add(Toggle(WealthKeys.SettingsHomeCard, () => settings.homeCard, on => settings.homeCard = on));
+            list.Add(Toggle(CityAdvisor.src.Core.Yearly.PaperKeys.Setting, () => settings.newspaper, on => settings.newspaper = on));   // 2.5.0
 
             // Vehicles: one row per fleet with three choices. Grey when the position check failed.
             foreach (FleetKind kind in FleetKinds.All)
@@ -2898,6 +3078,7 @@ namespace CityAdvisor.src
             settings.showNatureSources = fresh.showNatureSources;
             settings.showLowNature = fresh.showLowNature;
             settings.homeCard = fresh.homeCard;
+            settings.newspaper = fresh.newspaper;   // 2.5.0
             settings.homeCardFolded = fresh.homeCardFolded;   // 1.9.0 A: the card opens again
             settings.homeCardStory = fresh.homeCardStory;     // 2.2.0
             homeCardNextRead = 0f;
@@ -5252,6 +5433,7 @@ namespace CityAdvisor.src
             ProblemCounts.Totals problems = ProblemCounts.Split(advice);
             int total = problems.City + problems.Services;
             button?.SetBadge(total);
+            button?.SetPaper(PaperIsNew());   // 2.5.0
             string tip = total > 0 ? formatter.Get(TextKeys.ToolbarTooltipCount, total, problems.City, problems.Services) : formatter.Get(TextKeys.ToolbarTooltip);
             if (tip != toolbarTip)
             {
@@ -5341,6 +5523,7 @@ namespace CityAdvisor.src
             {
                 int hash = 17;
                 hash = (hash * 31) + (trafficSettling ? 1 : 0);                          // 1.6.0 §1.9.3: the notices of the list
+                hash = (hash * 31) + (PaperIsNew() ? 1 : 0);                             // 2.5.0: the strip of the City tab
                 hash = (hash * 31) + (WideningShown ? widenLine.GetHashCode() : 0);      // 1.7.0 B6.2
                 hash = (hash * 31) + (report.Overview?.WarmingUp == true ? 1 : 0);
                 IReadOnlyList<BuildingReport> buildings = report.Buildings;

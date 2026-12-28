@@ -399,6 +399,13 @@ namespace CityAdvisor.ContractTests
             WithGame(_ => NeedAll(GameMembers.BusGuide));
         }
 
+        /// <summary>2.5.0: what the yearly paper reads (the game's monthly history and the name of the year). Optional in the mod, checked here.</summary>
+        [Fact]
+        public void YearlyPaperMembersExistInTheGame()
+        {
+            WithGame(_ => NeedAll(GameMembers.YearlyPaper));
+        }
+
         /// <summary>Design 4.9 (P3): the numbers of the build rules that the list takes as they are.</summary>
         [Fact]
         public void TheNumbersOfTheBuildRulesAreTheOnesOfTheList()

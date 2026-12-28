@@ -51,6 +51,7 @@ namespace CityAdvisor.src.UI
         /// <summary>Creates the icon. False when the game's kit is not ready: the caller then uses the toolbar.</summary>
         private Button iconButton;
         private Image badgeDisc;
+        private Image paperMark;
         private TMPro.TextMeshProUGUI badgeText;
 
         /// <summary>Back to the default place on the right edge. The saved place is cleared.</summary>
@@ -146,8 +147,33 @@ namespace CityAdvisor.src.UI
             }
         }
 
+        /// <summary>2.5.0: the mark of a new yearly paper: a small sheet at the bottom left corner of the icon. It is not a problem: no red, no number.</summary>
+        public void SetPaper(bool show)
+        {
+            if (iconButton == null || (paperMark == null && !show))
+            {
+                return;
+            }
+            if (paperMark == null)
+            {
+                const float d = 44f;
+                paperMark = ServicePanel.Box(iconButton.transform, -6f, Size - d + 6f, d, d, Palette.BadgeOuter, null, UiSprites.Disc);
+                Transform disc = ServicePanel.Box(paperMark.transform, 2f, 2f, d - 4f, d - 4f, Palette.Accent, null, UiSprites.Disc).transform;
+                Transform sheet = ServicePanel.Box(disc, 10f, 8f, 20f, 24f, Palette.BadgeRing).transform;
+                _ = ServicePanel.Box(sheet, 3f, 4f, 14f, 4f, Palette.BadgeOuter);
+                _ = ServicePanel.Box(sheet, 3f, 11f, 14f, 2f, Palette.BadgeOuter);
+                _ = ServicePanel.Box(sheet, 3f, 15f, 14f, 2f, Palette.BadgeOuter);
+                _ = ServicePanel.Box(sheet, 3f, 19f, 9f, 2f, Palette.BadgeOuter);
+            }
+            if (paperMark.gameObject.activeSelf != show)
+            {
+                paperMark.gameObject.SetActive(show);
+            }
+        }
+
         public void Destroy()
         {
+            paperMark = null;
             badgeDisc = null;
             badgeText = null;
             if (go != null)

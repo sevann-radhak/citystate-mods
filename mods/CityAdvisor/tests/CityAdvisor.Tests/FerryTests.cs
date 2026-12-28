@@ -56,6 +56,12 @@ namespace CityAdvisor.Tests
         {
             Assert.Empty(new OutsideTransit(_ => null).Read());
             Assert.Empty(new OutsideTransit().Read());
+            OutsideTransit away = new(_ => null);
+            Assert.Empty(away.Read());
+            Assert.False(away.Complete);   // No ferry mod is not the same as a mod with no lines
+            OutsideTransit noLines = Reader(() => new IDictionary<string, object>[0]);
+            Assert.Empty(noLines.Read());
+            Assert.True(noLines.Complete);
             Assert.Empty(new OutsideTransit(_ => "another type").Read());
             Assert.Empty(new OutsideTransit(_ => throw new InvalidOperationException()).Read());
             Assert.Empty(FerryRules.Evaluate(Array.Empty<OutsideLine>(), null, out _, 5));

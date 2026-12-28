@@ -5991,6 +5991,362 @@
     {
       "key": "cityadvisor.whatsnew.v240.ferry.body",
       "text": "私の任意MOD City Transit があると、利用者、お金、航路を表示します。なくても City Advisor は同じように動きます。"
+    },
+    {
+      "key": "cityadvisor.paper.button",
+      "text": "新聞"
+    },
+    {
+      "key": "cityadvisor.paper.name",
+      "text": "{0}新聞"
+    },
+    {
+      "key": "cityadvisor.paper.namePlain",
+      "text": "市民新聞"
+    },
+    {
+      "key": "cityadvisor.paper.city",
+      "text": "この都市"
+    },
+    {
+      "key": "cityadvisor.paper.edition",
+      "text": "年刊 · {0}"
+    },
+    {
+      "key": "cityadvisor.paper.tabFront",
+      "text": "一面"
+    },
+    {
+      "key": "cityadvisor.paper.tabNumbers",
+      "text": "数字で見る1年"
+    },
+    {
+      "key": "cityadvisor.paper.outTitle",
+      "text": "今年の新聞が出ました"
+    },
+    {
+      "key": "cityadvisor.paper.read",
+      "text": "読む"
+    },
+    {
+      "key": "cityadvisor.paper.firstProblem",
+      "text": "最初の問題を見る"
+    },
+    {
+      "key": "cityadvisor.paper.setting",
+      "text": "年刊新聞"
+    },
+    {
+      "key": "cityadvisor.paper.happened",
+      "text": "今年の出来事"
+    },
+    {
+      "key": "cityadvisor.paper.best",
+      "text": "今年の良かったこと"
+    },
+    {
+      "key": "cityadvisor.paper.concern",
+      "text": "気になること"
+    },
+    {
+      "key": "cityadvisor.paper.noBest",
+      "text": "今年は大きな改善がありません。"
+    },
+    {
+      "key": "cityadvisor.paper.noConcern",
+      "text": "今年は深刻な問題がありません。"
+    },
+    {
+      "key": "cityadvisor.paper.noEvents",
+      "text": "この年の出来事の記録はありません。"
+    },
+    {
+      "key": "cityadvisor.paper.none",
+      "text": "最初の号は、次のゲーム内の年が始まると出ます。"
+    },
+    {
+      "key": "cityadvisor.paper.month",
+      "text": "{0}か月目"
+    },
+    {
+      "key": "cityadvisor.paper.yearStart",
+      "text": "年初"
+    },
+    {
+      "key": "cityadvisor.paper.yearEnd",
+      "text": "年末"
+    },
+    {
+      "key": "cityadvisor.paper.change",
+      "text": "変化"
+    },
+    {
+      "key": "cityadvisor.paper.cash",
+      "text": "資金"
+    },
+    {
+      "key": "cityadvisor.paper.meanFlow",
+      "text": "月間収支の平均：{0}。"
+    },
+    {
+      "key": "cityadvisor.paper.source",
+      "text": "指標：ゲームの統計。住民とお金：City Advisor の毎月の記録。"
+    },
+    {
+      "key": "cityadvisor.paper.noMoney",
+      "text": "この年は住民とお金の記録がそろっていません。"
+    },
+    {
+      "key": "cityadvisor.paper.head.anniversary",
+      "text": "{0}が{1}周年"
+    },
+    {
+      "key": "cityadvisor.paper.head.star",
+      "text": "{0}が星を獲得：5つ中{1}つ"
+    },
+    {
+      "key": "cityadvisor.paper.head.bankrupt",
+      "text": "{0}が破産"
+    },
+    {
+      "key": "cityadvisor.paper.head.mark",
+      "text": "{0}の住民が{1}人に到達"
+    },
+    {
+      "key": "cityadvisor.paper.head.more",
+      "text": "{0}、住民が増えて1年を終える"
+    },
+    {
+      "key": "cityadvisor.paper.head.fewer",
+      "text": "{0}、住民が減って1年を終える"
+    },
+    {
+      "key": "cityadvisor.paper.head.first",
+      "text": "{0}に新施設：{1}"
+    },
+    {
+      "key": "cityadvisor.paper.head.debtPaid",
+      "text": "{0}が借金を完済"
+    },
+    {
+      "key": "cityadvisor.paper.head.quiet",
+      "text": "{0}、穏やかな1年"
+    },
+    {
+      "key": "cityadvisor.paper.lead.more",
+      "text": "年末の住民は{0}人。年初より{1}人増えました。"
+    },
+    {
+      "key": "cityadvisor.paper.lead.fewer",
+      "text": "年末の住民は{0}人。年初より{1}人減りました。"
+    },
+    {
+      "key": "cityadvisor.paper.lead.same",
+      "text": "年末の住民は{0}人。年初と同じです。"
+    },
+    {
+      "key": "cityadvisor.paper.moves",
+      "text": "{0}から{1}へ。"
+    },
+    {
+      "key": "cityadvisor.paper.balance.title",
+      "text": "収支が赤字"
+    },
+    {
+      "key": "cityadvisor.paper.balance.body",
+      "text": "{1}か月のうち{0}か月で収支が赤字でした。"
+    },
+    {
+      "key": "cityadvisor.paper.service.title",
+      "text": "{0}：数か月続く問題"
+    },
+    {
+      "key": "cityadvisor.paper.checks.problem",
+      "text": "毎月の確認{1}回のうち{0}回で問題がありました。"
+    },
+    {
+      "key": "cityadvisor.paper.checks.critical",
+      "text": "毎月の確認{1}回のうち{0}回で危機的でした。"
+    },
+    {
+      "key": "cityadvisor.paper.event.anniversary",
+      "text": "都市が{0}周年を迎えました。"
+    },
+    {
+      "key": "cityadvisor.paper.event.star",
+      "text": "都市が星を獲得しました：5つ中{0}つ。"
+    },
+    {
+      "key": "cityadvisor.paper.event.mark",
+      "text": "住民が{0}人に達しました。"
+    },
+    {
+      "key": "cityadvisor.paper.event.first",
+      "text": "都市で初めての施設：{0}。"
+    },
+    {
+      "key": "cityadvisor.paper.event.new",
+      "text": "新しい建物：{0}。"
+    },
+    {
+      "key": "cityadvisor.paper.event.new.many",
+      "text": "{0}：1年で{1}棟を新設。"
+    },
+    {
+      "key": "cityadvisor.paper.event.expanded",
+      "text": "増築：{0}。"
+    },
+    {
+      "key": "cityadvisor.paper.event.expanded.many",
+      "text": "{0}：1年で{1}回の増築。"
+    },
+    {
+      "key": "cityadvisor.paper.event.removed",
+      "text": "閉鎖：{0}。"
+    },
+    {
+      "key": "cityadvisor.paper.event.removed.many",
+      "text": "{0}：1年で{1}棟を閉鎖。"
+    },
+    {
+      "key": "cityadvisor.paper.event.line",
+      "text": "新しいバス路線：{0}。"
+    },
+    {
+      "key": "cityadvisor.paper.event.ferry",
+      "text": "新しいフェリー路線：{0}。"
+    },
+    {
+      "key": "cityadvisor.paper.event.debtPaid",
+      "text": "都市が借金を完済しました。"
+    },
+    {
+      "key": "cityadvisor.paper.event.black",
+      "text": "月間収支が黒字に戻りました。"
+    },
+    {
+      "key": "cityadvisor.paper.event.bankrupt",
+      "text": "都市が破産しました。"
+    },
+    {
+      "key": "cityadvisor.paper.event.record",
+      "text": "{0}：都市の歴史で最高の値、{1}。"
+    },
+    {
+      "key": "cityadvisor.paper.topic.education",
+      "text": "教育"
+    },
+    {
+      "key": "cityadvisor.paper.topic.education.good",
+      "text": "教育が向上"
+    },
+    {
+      "key": "cityadvisor.paper.topic.education.bad",
+      "text": "教育が低下"
+    },
+    {
+      "key": "cityadvisor.paper.topic.health",
+      "text": "健康"
+    },
+    {
+      "key": "cityadvisor.paper.topic.health.good",
+      "text": "健康が改善"
+    },
+    {
+      "key": "cityadvisor.paper.topic.health.bad",
+      "text": "健康が悪化"
+    },
+    {
+      "key": "cityadvisor.paper.topic.qol",
+      "text": "生活の質"
+    },
+    {
+      "key": "cityadvisor.paper.topic.qol.good",
+      "text": "生活の質が向上"
+    },
+    {
+      "key": "cityadvisor.paper.topic.qol.bad",
+      "text": "生活の質が低下"
+    },
+    {
+      "key": "cityadvisor.paper.topic.air",
+      "text": "きれいな空気"
+    },
+    {
+      "key": "cityadvisor.paper.topic.air.good",
+      "text": "空気がよりきれいに"
+    },
+    {
+      "key": "cityadvisor.paper.topic.air.bad",
+      "text": "空気が汚れている"
+    },
+    {
+      "key": "cityadvisor.paper.topic.traffic",
+      "text": "交通の流れ"
+    },
+    {
+      "key": "cityadvisor.paper.topic.traffic.good",
+      "text": "交通の流れが改善"
+    },
+    {
+      "key": "cityadvisor.paper.topic.traffic.bad",
+      "text": "交通の流れが悪化"
+    },
+    {
+      "key": "cityadvisor.paper.topic.power",
+      "text": "電力"
+    },
+    {
+      "key": "cityadvisor.paper.topic.power.good",
+      "text": "電力供給が改善"
+    },
+    {
+      "key": "cityadvisor.paper.topic.power.bad",
+      "text": "電力供給が悪化"
+    },
+    {
+      "key": "cityadvisor.paper.topic.water",
+      "text": "水"
+    },
+    {
+      "key": "cityadvisor.paper.topic.water.good",
+      "text": "給水が改善"
+    },
+    {
+      "key": "cityadvisor.paper.topic.water.bad",
+      "text": "給水が悪化"
+    },
+    {
+      "key": "cityadvisor.paper.topic.unemployment",
+      "text": "失業率"
+    },
+    {
+      "key": "cityadvisor.paper.topic.unemployment.good",
+      "text": "失業率が低下"
+    },
+    {
+      "key": "cityadvisor.paper.topic.unemployment.bad",
+      "text": "失業率が上昇"
+    },
+    {
+      "key": "cityadvisor.paper.topic.debt",
+      "text": "債務／GDP"
+    },
+    {
+      "key": "cityadvisor.paper.topic.debt.good",
+      "text": "債務の負担が軽く"
+    },
+    {
+      "key": "cityadvisor.paper.topic.debt.bad",
+      "text": "債務の負担が重く"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v250.paper.title",
+      "text": "あなたの都市の新聞"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v250.paper.body",
+      "text": "毎年、出来事と良い点・問題を紹介。「都市」タブで開けます。"
     }
   ]
 }

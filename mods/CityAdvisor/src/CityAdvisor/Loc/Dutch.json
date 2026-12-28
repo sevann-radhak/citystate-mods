@@ -5991,6 +5991,362 @@
     {
       "key": "cityadvisor.whatsnew.v240.ferry.body",
       "text": "Reizigers, geld, route, met mijn optionele mod City Transit. Zonder werkt City Advisor hetzelfde."
+    },
+    {
+      "key": "cityadvisor.paper.button",
+      "text": "Krant"
+    },
+    {
+      "key": "cityadvisor.paper.name",
+      "text": "De Courant van {0}"
+    },
+    {
+      "key": "cityadvisor.paper.namePlain",
+      "text": "De Courant"
+    },
+    {
+      "key": "cityadvisor.paper.city",
+      "text": "De stad"
+    },
+    {
+      "key": "cityadvisor.paper.edition",
+      "text": "Jaareditie · {0}"
+    },
+    {
+      "key": "cityadvisor.paper.tabFront",
+      "text": "Voorpagina"
+    },
+    {
+      "key": "cityadvisor.paper.tabNumbers",
+      "text": "Het jaar in cijfers"
+    },
+    {
+      "key": "cityadvisor.paper.outTitle",
+      "text": "De jaarkrant is uit"
+    },
+    {
+      "key": "cityadvisor.paper.read",
+      "text": "Lezen"
+    },
+    {
+      "key": "cityadvisor.paper.firstProblem",
+      "text": "Toon het eerste probleem"
+    },
+    {
+      "key": "cityadvisor.paper.setting",
+      "text": "Jaarkrant"
+    },
+    {
+      "key": "cityadvisor.paper.happened",
+      "text": "Wat er gebeurde"
+    },
+    {
+      "key": "cityadvisor.paper.best",
+      "text": "Het beste van het jaar"
+    },
+    {
+      "key": "cityadvisor.paper.concern",
+      "text": "Wat zorgen geeft"
+    },
+    {
+      "key": "cityadvisor.paper.noBest",
+      "text": "Geen grote verbeteringen dit jaar."
+    },
+    {
+      "key": "cityadvisor.paper.noConcern",
+      "text": "Niets ernstigs dit jaar."
+    },
+    {
+      "key": "cityadvisor.paper.noEvents",
+      "text": "Geen gebeurtenissen genoteerd voor dit jaar."
+    },
+    {
+      "key": "cityadvisor.paper.none",
+      "text": "De eerste editie verschijnt als het volgende speljaar begint."
+    },
+    {
+      "key": "cityadvisor.paper.month",
+      "text": "Maand {0}"
+    },
+    {
+      "key": "cityadvisor.paper.yearStart",
+      "text": "Begin"
+    },
+    {
+      "key": "cityadvisor.paper.yearEnd",
+      "text": "Eind"
+    },
+    {
+      "key": "cityadvisor.paper.change",
+      "text": "Verschil"
+    },
+    {
+      "key": "cityadvisor.paper.cash",
+      "text": "Kas"
+    },
+    {
+      "key": "cityadvisor.paper.meanFlow",
+      "text": "Gemiddelde maandbalans: {0}."
+    },
+    {
+      "key": "cityadvisor.paper.source",
+      "text": "Scores: de statistieken van het spel. Inwoners en geld: het maandelijkse overzicht van City Advisor."
+    },
+    {
+      "key": "cityadvisor.paper.noMoney",
+      "text": "Er is geen volledig overzicht van inwoners en geld voor dit jaar."
+    },
+    {
+      "key": "cityadvisor.paper.head.anniversary",
+      "text": "{0} bestaat {1} jaar"
+    },
+    {
+      "key": "cityadvisor.paper.head.star",
+      "text": "{0} wint een ster: {1} van 5"
+    },
+    {
+      "key": "cityadvisor.paper.head.bankrupt",
+      "text": "{0} is failliet"
+    },
+    {
+      "key": "cityadvisor.paper.head.mark",
+      "text": "{0} bereikt {1} inwoners"
+    },
+    {
+      "key": "cityadvisor.paper.head.more",
+      "text": "{0} eindigt het jaar met meer inwoners"
+    },
+    {
+      "key": "cityadvisor.paper.head.fewer",
+      "text": "{0} eindigt het jaar met minder inwoners"
+    },
+    {
+      "key": "cityadvisor.paper.head.first",
+      "text": "Nieuw in {0}: {1}"
+    },
+    {
+      "key": "cityadvisor.paper.head.debtPaid",
+      "text": "{0} betaalt alle schulden af"
+    },
+    {
+      "key": "cityadvisor.paper.head.quiet",
+      "text": "Een rustig jaar in {0}"
+    },
+    {
+      "key": "cityadvisor.paper.lead.more",
+      "text": "Het jaar eindigde met {0} inwoners, {1} meer dan aan het begin."
+    },
+    {
+      "key": "cityadvisor.paper.lead.fewer",
+      "text": "Het jaar eindigde met {0} inwoners, {1} minder dan aan het begin."
+    },
+    {
+      "key": "cityadvisor.paper.lead.same",
+      "text": "Het jaar eindigde met {0} inwoners, evenveel als aan het begin."
+    },
+    {
+      "key": "cityadvisor.paper.moves",
+      "text": "Van {0} naar {1}."
+    },
+    {
+      "key": "cityadvisor.paper.balance.title",
+      "text": "Balans in het rood"
+    },
+    {
+      "key": "cityadvisor.paper.balance.body",
+      "text": "De balans was negatief in {0} van {1} maanden."
+    },
+    {
+      "key": "cityadvisor.paper.service.title",
+      "text": "{0}: maandenlang problemen"
+    },
+    {
+      "key": "cityadvisor.paper.checks.problem",
+      "text": "Problemen in {0} van {1} maandcontroles."
+    },
+    {
+      "key": "cityadvisor.paper.checks.critical",
+      "text": "Kritiek in {0} van {1} maandcontroles."
+    },
+    {
+      "key": "cityadvisor.paper.event.anniversary",
+      "text": "De stad bestaat {0} jaar."
+    },
+    {
+      "key": "cityadvisor.paper.event.star",
+      "text": "De stad won een ster: {0} van 5."
+    },
+    {
+      "key": "cityadvisor.paper.event.mark",
+      "text": "De stad bereikte {0} inwoners."
+    },
+    {
+      "key": "cityadvisor.paper.event.first",
+      "text": "Het eerste gebouw van dit type in de stad: {0}."
+    },
+    {
+      "key": "cityadvisor.paper.event.new",
+      "text": "Nieuw gebouw: {0}."
+    },
+    {
+      "key": "cityadvisor.paper.event.new.many",
+      "text": "{0}: {1} nieuwe gebouwen in het jaar."
+    },
+    {
+      "key": "cityadvisor.paper.event.expanded",
+      "text": "Uitgebreid: {0}."
+    },
+    {
+      "key": "cityadvisor.paper.event.expanded.many",
+      "text": "{0}: {1} uitbreidingen in het jaar."
+    },
+    {
+      "key": "cityadvisor.paper.event.removed",
+      "text": "Gesloten: {0}."
+    },
+    {
+      "key": "cityadvisor.paper.event.removed.many",
+      "text": "{0}: {1} gebouwen gesloten in het jaar."
+    },
+    {
+      "key": "cityadvisor.paper.event.line",
+      "text": "Nieuwe buslijn: {0}."
+    },
+    {
+      "key": "cityadvisor.paper.event.ferry",
+      "text": "Nieuwe veerlijn: {0}."
+    },
+    {
+      "key": "cityadvisor.paper.event.debtPaid",
+      "text": "De stad heeft alle schulden afbetaald."
+    },
+    {
+      "key": "cityadvisor.paper.event.black",
+      "text": "De maandbalans is weer positief."
+    },
+    {
+      "key": "cityadvisor.paper.event.bankrupt",
+      "text": "De stad ging failliet."
+    },
+    {
+      "key": "cityadvisor.paper.event.record",
+      "text": "{0}: de beste waarde in de geschiedenis van de stad, {1}."
+    },
+    {
+      "key": "cityadvisor.paper.topic.education",
+      "text": "Onderwijs"
+    },
+    {
+      "key": "cityadvisor.paper.topic.education.good",
+      "text": "Meer onderwijs"
+    },
+    {
+      "key": "cityadvisor.paper.topic.education.bad",
+      "text": "Minder onderwijs"
+    },
+    {
+      "key": "cityadvisor.paper.topic.health",
+      "text": "Gezondheid"
+    },
+    {
+      "key": "cityadvisor.paper.topic.health.good",
+      "text": "Betere gezondheid"
+    },
+    {
+      "key": "cityadvisor.paper.topic.health.bad",
+      "text": "De gezondheid gaat achteruit"
+    },
+    {
+      "key": "cityadvisor.paper.topic.qol",
+      "text": "Levenskwaliteit"
+    },
+    {
+      "key": "cityadvisor.paper.topic.qol.good",
+      "text": "Betere levenskwaliteit"
+    },
+    {
+      "key": "cityadvisor.paper.topic.qol.bad",
+      "text": "De levenskwaliteit daalt"
+    },
+    {
+      "key": "cityadvisor.paper.topic.air",
+      "text": "Schone lucht"
+    },
+    {
+      "key": "cityadvisor.paper.topic.air.good",
+      "text": "Schonere lucht"
+    },
+    {
+      "key": "cityadvisor.paper.topic.air.bad",
+      "text": "Vuilere lucht"
+    },
+    {
+      "key": "cityadvisor.paper.topic.traffic",
+      "text": "Doorstroming van het verkeer"
+    },
+    {
+      "key": "cityadvisor.paper.topic.traffic.good",
+      "text": "Het verkeer rijdt beter door"
+    },
+    {
+      "key": "cityadvisor.paper.topic.traffic.bad",
+      "text": "Het verkeer wordt slechter"
+    },
+    {
+      "key": "cityadvisor.paper.topic.power",
+      "text": "Stroom"
+    },
+    {
+      "key": "cityadvisor.paper.topic.power.good",
+      "text": "Betere stroomvoorziening"
+    },
+    {
+      "key": "cityadvisor.paper.topic.power.bad",
+      "text": "De stroomvoorziening gaat achteruit"
+    },
+    {
+      "key": "cityadvisor.paper.topic.water",
+      "text": "Water"
+    },
+    {
+      "key": "cityadvisor.paper.topic.water.good",
+      "text": "Betere watervoorziening"
+    },
+    {
+      "key": "cityadvisor.paper.topic.water.bad",
+      "text": "De watervoorziening gaat achteruit"
+    },
+    {
+      "key": "cityadvisor.paper.topic.unemployment",
+      "text": "Werkloosheid"
+    },
+    {
+      "key": "cityadvisor.paper.topic.unemployment.good",
+      "text": "Minder werkloosheid"
+    },
+    {
+      "key": "cityadvisor.paper.topic.unemployment.bad",
+      "text": "Meer werkloosheid"
+    },
+    {
+      "key": "cityadvisor.paper.topic.debt",
+      "text": "Schuld / bbp"
+    },
+    {
+      "key": "cityadvisor.paper.topic.debt.good",
+      "text": "De schuld weegt minder"
+    },
+    {
+      "key": "cityadvisor.paper.topic.debt.bad",
+      "text": "De schuld weegt meer"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v250.paper.title",
+      "text": "De jaarlijkse krant"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v250.paper.body",
+      "text": "Gebeurtenissen, successen, problemen. Tabblad Stad."
     }
   ]
 }

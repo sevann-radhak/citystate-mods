@@ -123,6 +123,7 @@ namespace CityAdvisor.src.UI
             }
 
             ServicePanel.FocusBand(host, rows, width);
+            PaperStrip(rows, width);   // 2.5.0
             Alerts(rows, width);
             Results(rows, width);
             if (overview.Milestones != null && host.Contract.Pulse)
@@ -153,6 +154,24 @@ namespace CityAdvisor.src.UI
                 Pulse(rows, width, overview.Pulse);
             }
             Practices(rows, width);
+        }
+
+        // ---- Yearly paper ----
+
+        /// <summary>2.5.0: "The yearly paper is out", its headline and "Read". It goes away when the player reads it, or after six months.</summary>
+        private void PaperStrip(RectTransform rows, float width)
+        {
+            string headline = host.NewPaperHeadline;
+            if (headline == null)
+            {
+                return;
+            }
+            const float buttonW = 200f;
+            RectTransform row = SGModUIResources.AddRow(rows, 112f);
+            Transform band = ServicePanel.BorderedBox(row, 0f, 0f, width, 100f, Palette.SelectedRow, Palette.Accent).transform;
+            ServicePanel.Text(band, host.Text.Get(CityAdvisor.src.Core.Yearly.PaperKeys.OutTitle), 20f, 10f, (int)(width - buttonW - 60f), 36, 26).color = Palette.TextInk(Palette.Accent);
+            _ = ServicePanel.Text(band, "<b>" + headline + "</b>", 20f, 46f, (int)(width - buttonW - 60f), 44, 32);
+            _ = ServicePanel.PrimaryButton(band, host.Text.Get(CityAdvisor.src.Core.Yearly.PaperKeys.Read), width - buttonW - 20f, 20f, buttonW, 56f, 30, host.OpenPaper);
         }
 
         // ---- City alerts ----
@@ -534,6 +553,12 @@ namespace CityAdvisor.src.UI
                 {
                     LineChart.Draw(row, 24f + chartW + gap, 0f, chartW, chartH, charts[i + 1]);
                 }
+            }
+            if (host.PaperOn)
+            {
+                // 2.5.0: the paper of the last years, always here.
+                RectTransform row = SGModUIResources.AddRow(rows, 76f);
+                _ = ServicePanel.SecondaryButton(row, host.Text.Get(CityAdvisor.src.Core.Yearly.PaperKeys.Button), 24f, 4f, 320f, 56f, 30, host.OpenPaper);
             }
         }
 

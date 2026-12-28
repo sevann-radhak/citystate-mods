@@ -29,6 +29,14 @@ namespace CityAdvisor.src.Core.History
 
         /// <summary>Version 5 (1.6.0 §3.3): the follow-ups of the "before → after" results.</summary>
         public List<HistoryFollowUp> followUps = new();
+
+        // 2.5.0: the yearly paper. The file version stays 5, so 2.3.0 still reads the file (it ignores these and leaves them out at its next save).
+        /// <summary>What the event watch knows. Null: it has not looked yet.</summary>
+        public HistoryWatch watch;
+
+        public List<HistoryEvent> events = new();
+
+        public List<HistoryPaper> papers = new();
     }
 
     /// <summary>One saved follow-up. The numbers are checked with HistoryValidation.IsValidFollowUp.</summary>
@@ -56,6 +64,54 @@ namespace CityAdvisor.src.Core.History
         public double costs;
         public double flow;
         public double balance;
+
+        /// <summary>2.5.0: the level of each service in the check of the month. Null when there was none.</summary>
+        public List<int> levels;
+    }
+
+    /// <summary>2.5.0: the notes of the event watch. Buildings: lot, type, floors, x and z, one after the other.</summary>
+    public sealed class HistoryWatch
+    {
+        public int? month;
+        public int? mark;
+        public bool debt;
+        public bool bankrupt;
+        public int red;
+        public List<int> buildings;
+        public List<int> types;
+        public List<int> lines;
+
+        /// <summary>The keys of the ferry lines of another mod. Null: no such mod.</summary>
+        public List<string> ferries;
+    }
+
+    /// <summary>2.5.0: one event of the city.</summary>
+    public sealed class HistoryEvent
+    {
+        public int month;
+        public int kind;
+        public int subject;
+        public double value;
+        public string text;
+    }
+
+    /// <summary>2.5.0: one edition of the yearly paper. Values: topic, start and end, one after the other.</summary>
+    public sealed class HistoryPaper
+    {
+        public int year;
+        public bool read;
+        public bool bankrupt;
+        public List<double?> values = new();
+        public List<double?> residents = new();
+        public double? cashStart;
+        public double? cashEnd;
+        public double? flow;
+        public int flowMonths;
+        public int redMonths;
+        public int checks;
+        public List<int> problems = new();
+        public List<int> critical = new();
+        public List<HistoryEvent> events = new();
     }
 
     public sealed class HistoryLot

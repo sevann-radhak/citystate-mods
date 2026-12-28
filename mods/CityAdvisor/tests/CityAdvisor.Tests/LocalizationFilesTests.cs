@@ -71,6 +71,7 @@ namespace CityAdvisor.Tests
             keys.UnionWith(CityAdvisor.src.Core.Zoning.LotCheckKeys.Keys);     // 1.6.0 §4: lot list and "Ver dónde"
             keys.UnionWith(CityAdvisor.src.Core.Outcomes.BusinessKeys.All);    // 1.7.0 C4: productivity line of a business
             keys.UnionWith(CityAdvisor.src.Core.Transit.FerryKeys.Keys);       // The ferry lines of another mod
+            keys.UnionWith(CityAdvisor.src.Core.Yearly.PaperKeys.Keys);        // 2.5.0: the yearly paper
             return keys;
         }
 

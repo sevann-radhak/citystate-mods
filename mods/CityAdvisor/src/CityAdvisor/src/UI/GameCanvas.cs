@@ -10,6 +10,7 @@ namespace CityAdvisor.src.UI
     internal static class GameCanvas
     {
         private const float FallbackHeight = 2160f;
+        private const float FallbackWidth = 3840f;
 
         /// <summary>The game's scaler. Null when the game's UI is not ready.</summary>
         public static CanvasScaler Scaler
@@ -29,6 +30,17 @@ namespace CityAdvisor.src.UI
                 CanvasScaler scaler = Scaler;
                 RectTransform rect = scaler != null ? scaler.transform as RectTransform : null;
                 return rect != null && rect.rect.height > 100f ? rect.rect.height : FallbackHeight;
+            }
+        }
+
+        /// <summary>Width of the game canvas in canvas units (at 100 % UI scale and 16:9, 3840). The fallback when the canvas is not ready.</summary>
+        public static float Width
+        {
+            get
+            {
+                CanvasScaler scaler = Scaler;
+                RectTransform rect = scaler != null ? scaler.transform as RectTransform : null;
+                return rect != null && rect.rect.width > 100f ? rect.rect.width : FallbackWidth;
             }
         }
 
