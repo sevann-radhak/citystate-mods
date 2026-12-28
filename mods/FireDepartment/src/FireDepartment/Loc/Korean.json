@@ -1,6 +1,10 @@
 {
   "entries": [
     {
+      "key": "fd_new_173",
+      "text": "랜드마크는 안전합니다. 화재로 손상될 수는 있지만 파괴되지는 않습니다. 랜드마크의 화재는 끌 수 있습니다."
+    },
+    {
       "key": "fd_key_map",
       "text": "화재 안전 지도"
     },
@@ -325,6 +329,10 @@
       "text": "공공건물도 불탈 수 있음"
     },
     {
+      "key": "fd_opt_landmarks",
+      "text": "랜드마크에서도 화재 발생"
+    },
+    {
       "key": "fd_kind_public",
       "text": "공공건물"
     },
@@ -527,6 +535,10 @@
     {
       "key": "fd_nocard_public_off",
       "text": "공공 건물에는 불이 나지 않습니다(옵션이 꺼져 있음)."
+    },
+    {
+      "key": "fd_nocard_landmark_off",
+      "text": "랜드마크는 불에 탈 수 없습니다: 옵션이 꺼져 있습니다."
     },
     {
       "key": "fd_opt_report",

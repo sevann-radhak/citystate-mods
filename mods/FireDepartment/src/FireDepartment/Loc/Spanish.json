@@ -1,6 +1,10 @@
 {
   "entries": [
     {
+      "key": "fd_new_173",
+      "text": "Tus patrimonios están a salvo: el fuego los daña, nunca los destruye. Puedes apagar sus incendios."
+    },
+    {
       "key": "fd_key_map",
       "text": "Mapa de seguridad contra incendios"
     },
@@ -325,6 +329,10 @@
       "text": "Los edificios públicos pueden arder"
     },
     {
+      "key": "fd_opt_landmarks",
+      "text": "Incendios en tus patrimonios"
+    },
+    {
       "key": "fd_kind_public",
       "text": "Edificio público"
     },
@@ -527,6 +535,10 @@
     {
       "key": "fd_nocard_public_off",
       "text": "Los edificios públicos no pueden arder: la opción está desactivada."
+    },
+    {
+      "key": "fd_nocard_landmark_off",
+      "text": "Los patrimonios no pueden arder: la opción está desactivada."
     },
     {
       "key": "fd_opt_report",

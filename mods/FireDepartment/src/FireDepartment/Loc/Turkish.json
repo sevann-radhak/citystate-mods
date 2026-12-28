@@ -1,6 +1,10 @@
 {
   "entries": [
     {
+      "key": "fd_new_173",
+      "text": "Yapı simgelerin güvende: yangın onlara zarar verebilir ama asla yok edemez. Onların yangınlarını kapatabilirsin."
+    },
+    {
       "key": "fd_key_map",
       "text": "Yangın güvenliği haritası"
     },
@@ -325,6 +329,10 @@
       "text": "Kamu binaları yanabilir"
     },
     {
+      "key": "fd_opt_landmarks",
+      "text": "Yapı simgelerinde yangın"
+    },
+    {
       "key": "fd_kind_public",
       "text": "Kamu binası"
     },
@@ -527,6 +535,10 @@
     {
       "key": "fd_nocard_public_off",
       "text": "Kamu binaları yanamaz: seçenek kapalı."
+    },
+    {
+      "key": "fd_nocard_landmark_off",
+      "text": "Yapı simgeleri yanamaz: seçenek kapalı."
     },
     {
       "key": "fd_opt_report",

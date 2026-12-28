@@ -1,6 +1,10 @@
 {
   "entries": [
     {
+      "key": "fd_new_173",
+      "text": "Je herkenningspunten zijn veilig: brand kan ze beschadigen, nooit vernietigen. Je kunt hun branden uitzetten."
+    },
+    {
       "key": "fd_key_map",
       "text": "Brandveiligheidskaart"
     },
@@ -325,6 +329,10 @@
       "text": "Openbare gebouwen kunnen branden"
     },
     {
+      "key": "fd_opt_landmarks",
+      "text": "Branden in je herkenningspunten"
+    },
+    {
       "key": "fd_kind_public",
       "text": "Openbaar gebouw"
     },
@@ -527,6 +535,10 @@
     {
       "key": "fd_nocard_public_off",
       "text": "Openbare gebouwen kunnen niet branden: de optie staat uit."
+    },
+    {
+      "key": "fd_nocard_landmark_off",
+      "text": "Herkenningspunten kunnen niet branden: de optie staat uit."
     },
     {
       "key": "fd_opt_report",

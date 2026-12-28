@@ -37,11 +37,28 @@ namespace FireDepartment.Game
         internal static bool IsBurnable(LotUnit lot) => lot != null && lot.data.state == LotState.Built && (lot.rci != RCI.S || IsPublicService(lot));
 
         /// <summary>True for a building that can burn now: every burnable building when the player allows public buildings to burn.</summary>
-        internal static bool CanBurn(LotUnit lot) => IsBurnable(lot) && (IsPrivate(lot) || Settings.Current.publicBuildings);
+        internal static bool CanBurn(LotUnit lot) => IsBurnable(lot) && (IsPrivate(lot) || Settings.Current.publicBuildings)
+            && (Settings.Current.landmarkFires || !IsKept(lot));
+
+        /// <summary>True when another mod offers protected landmarks. Only then the player sees the option for them.</summary>
+        internal static bool LandmarkOffers => KeptLots.HasOffers(key => AppDomain.CurrentDomain.GetData(key));
+
+        private static bool keptReported;
+
+        /// <summary>True for a landmark that another mod protects (key citystate.keep.v1): a fire there is never lost.</summary>
+        internal static bool IsKept(LotUnit lot) => lot != null && KeptLots.IsKept(lot.data.lotIndex,
+            key => AppDomain.CurrentDomain.GetData(key),
+            problem =>
+            {
+                if (keptReported) return;
+                keptReported = true; // one line for the whole game
+                ModLog.Info("Protected landmarks: " + problem);
+            });
 
         /// <summary>The text key that says why the building has no card on the fire safety map, or null when it can burn now.</summary>
         internal static string WhyNoCard(LotUnit lot) =>
-            NoCardRules.Why(StageOf(lot.data.state), lot.rci == RCI.S, IsPublicService(lot), Settings.Current.publicBuildings);
+            NoCardRules.Why(StageOf(lot.data.state), lot.rci == RCI.S, IsPublicService(lot), Settings.Current.publicBuildings,
+                !Settings.Current.landmarkFires && IsKept(lot));
 
         private static LotStage StageOf(LotState state)
         {

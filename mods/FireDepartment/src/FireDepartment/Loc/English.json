@@ -1,6 +1,10 @@
 {
   "entries": [
     {
+      "key": "fd_new_173",
+      "text": "Your landmarks are safe: fire can damage them, never destroy them. You can turn their fires off."
+    },
+    {
       "key": "fd_key_map",
       "text": "Fire safety map"
     },
@@ -325,6 +329,10 @@
       "text": "Public buildings can burn"
     },
     {
+      "key": "fd_opt_landmarks",
+      "text": "Fires in your landmarks"
+    },
+    {
       "key": "fd_kind_public",
       "text": "Public building"
     },
@@ -527,6 +535,10 @@
     {
       "key": "fd_nocard_public_off",
       "text": "Public buildings cannot burn: the option is off."
+    },
+    {
+      "key": "fd_nocard_landmark_off",
+      "text": "Landmarks cannot burn: the option is off."
     },
     {
       "key": "fd_opt_report",

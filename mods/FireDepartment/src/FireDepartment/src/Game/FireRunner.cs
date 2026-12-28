@@ -490,6 +490,13 @@ namespace FireDepartment.Game
                 return;
             }
 
+            // The player does not want fires in a protected landmark: a fire that burns there now is put out.
+            if (!fire.Drill && !Settings.Current.landmarkFires && City.IsKept(lot))
+            {
+                Remove(fire);
+                return;
+            }
+
             // The player turned fires off, or the building changed. A drill ends only by its own rules: the option does not stop it.
             if ((!fire.Drill && Settings.Current.fires == FireFrequency.Off) || !City.IsSameBuilding(lot, fire.BuiltMonth))
             {
@@ -513,7 +520,7 @@ namespace FireDepartment.Game
                 case FirePhase.Saved:
                     End(fire, lot, FireOutcome.Saved);
                     break;
-                case FirePhase.Lost when !Settings.Current.buildingsBurnDown || !PublicBuildings.CanBeLost(City.KindOf(lot)):
+                case FirePhase.Lost when !Settings.Current.buildingsBurnDown || !PublicBuildings.CanBeLost(City.KindOf(lot)) || City.IsKept(lot):
                     End(fire, lot, FireOutcome.Damaged);
                     break;
                 case FirePhase.Lost:
@@ -544,7 +551,9 @@ namespace FireDepartment.Game
             burningDown.Remove(fire);
             if (!burned)
             {
-                Remove(fire);
+                // A protected landmark that became one while it burned: it ends damaged and stays. Otherwise the fire just stops.
+                if (City.IsKept(lot) && City.IsSameBuilding(lot, fire.BuiltMonth)) End(fire, lot, FireOutcome.Damaged);
+                else Remove(fire);
                 return;
             }
             State.History.HoldLot(fire.LotIndex, City.Month);
@@ -634,10 +643,13 @@ namespace FireDepartment.Game
             }
 
             outcome = PublicBuildings.Outcome(City.KindOf(lot), outcome);
+            bool kept = City.IsKept(lot);
+            outcome = KeptLots.Outcome(kept, outcome);
             int month = City.Month;
             if (outcome != FireOutcome.Lost)
             {
                 double damage = outcome == FireOutcome.Damaged ? Math.Max(fire.Damage, Damage.LeastWithoutLoss) : fire.Damage;
+                damage = KeptLots.Cap(kept, damage);
                 State.Damages.Add(new DamagedLot(fire.LotIndex, fire.BuiltMonth, month, damage));
                 valueLosses.Clear();
             }

@@ -10,11 +10,12 @@ namespace FireDepartment.Core
     internal static class NoCardRules
     {
         /// <summary>The text key of the reason, or null for a building that gets a card.</summary>
-        internal static string Why(LotStage stage, bool service, bool publicService, bool publicBurns)
+        internal static string Why(LotStage stage, bool service, bool publicService, bool publicBurns, bool landmarkOff = false)
         {
             if (stage == LotStage.Empty) return "fd_nocard_empty";
             if (stage == LotStage.InWork) return "fd_nocard_unfinished";
             if (stage == LotStage.Abandoned) return "fd_nocard_abandoned";
+            if (landmarkOff) return "fd_nocard_landmark_off";
             if (!service) return null;
             if (!publicService) return "fd_nocard_service";
             return publicBurns ? null : "fd_nocard_public_off";

@@ -13,10 +13,13 @@ namespace FireDepartment.Core
         public const int MostReturns = 0;
 
         /// <summary>Version of the mod. Keep in step with the csproj, mod.json and the READMEs.</summary>
-        public const string CurrentVersion = "1.7.2";
+        public const string CurrentVersion = "1.7.3";
 
-        /// <summary>The last version with a "What's new" card: players who saw it do not get it again.</summary>
-        public const string NewsVersion = "1.7.2";
+        /// <summary>
+        /// The last version with a "What's new" card: players who saw it do not get it again. With protected landmarks
+        /// (another mod offers them) the card of 1.7.3 is the one that counts.
+        /// </summary>
+        public static string NewsVersion(bool landmarks) => landmarks ? "1.7.3" : "1.7.2";
 
         /// <summary>True when a seen version is older than <paramref name="version"/>. Empty or not a version: 1.0.0, the first one.</summary>
         public static bool IsOlder(string seen, string version)
@@ -30,8 +33,16 @@ namespace FireDepartment.Core
         /// The keys of the "What's new" cards for a seen version. The card of this version comes first. Players of 1.7.0 and
         /// 1.7.1 saw the cards of 1.7.0 already: one card. Older players also get the card of the older version they had.
         /// </summary>
-        public static string[] NewsTexts(string seen) =>
-            !IsOlder(seen, "1.7.0") ? new[] { "fd_new_172" } : new[] { "fd_new_172", OlderNewsText(seen) };
+        public static string[] NewsTexts(string seen, bool landmarks = false)
+        {
+            // With protected landmarks the card of 1.7.3 comes first. A player who has not seen 1.7.2 also gets that card.
+            if (landmarks && IsOlder(seen, "1.7.3"))
+            {
+                if (IsOlder(seen, "1.7.2")) return IsOlder(seen, "1.7.0") ? new[] { "fd_new_173", OlderNewsText(seen) } : new[] { "fd_new_173", "fd_new_172" };
+                return new[] { "fd_new_173" };
+            }
+            return !IsOlder(seen, "1.7.0") ? new[] { "fd_new_172" } : new[] { "fd_new_172", OlderNewsText(seen) };
+        }
 
         /// <summary>
         /// The text key of the older "What's new" card for a seen version: one card for the players of 1.5.x, one for 1.3.x and 1.4.x,

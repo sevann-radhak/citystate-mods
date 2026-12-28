@@ -11,7 +11,7 @@ namespace FireDepartment.Tests
         private const double NoWall = double.NaN;
         private const double Step = 0.05;
 
-        // Places of the spec, in truck coordinates for kerb side +1, indexed by CrewRole (Panel, Hose, LadderBase).
+        // Places of the crew, in truck coordinates for kerb side +1, indexed by CrewRole (Panel, Hose, LadderBase).
         private static readonly double[] PlaceZ = { 2.0, 4.0, 0.0 };
 
         private static CrewTruck Engine(int id, double x, double z, double heading, int fire, int kerb = 1, double onSite = 0.0, double leave = Inf,
@@ -397,7 +397,7 @@ namespace FireDepartment.Tests
 
         // ---- Grid: every wall direction and distance, both kerb sides, the whole time on site ----
 
-        // Runs one truck from OnSiteAt to LeaveAt in steps and checks the rules of the spec. The camera and the fire stay where they are,
+        // Runs one truck from OnSiteAt to LeaveAt in steps and checks the rules. The camera and the fire stay where they are,
         // so a figure can only appear or disappear at its door point. expectedPresent: Panel, Hose, LadderBase.
         private static void AssertRules(CrewTruck truck, double fireOut, bool[] expectedPresent, string label)
         {

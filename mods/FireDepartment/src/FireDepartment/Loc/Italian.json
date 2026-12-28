@@ -1,6 +1,10 @@
 {
   "entries": [
     {
+      "key": "fd_new_173",
+      "text": "I tuoi monumenti sono al sicuro: il fuoco può danneggiarli, mai distruggerli. Puoi disattivare i loro incendi."
+    },
+    {
       "key": "fd_key_map",
       "text": "Mappa della sicurezza antincendio"
     },
@@ -325,6 +329,10 @@
       "text": "Gli edifici pubblici possono bruciare"
     },
     {
+      "key": "fd_opt_landmarks",
+      "text": "Incendi nei tuoi monumenti"
+    },
+    {
       "key": "fd_kind_public",
       "text": "Edificio pubblico"
     },
@@ -527,6 +535,10 @@
     {
       "key": "fd_nocard_public_off",
       "text": "Gli edifici pubblici non possono bruciare: l'opzione è disattivata."
+    },
+    {
+      "key": "fd_nocard_landmark_off",
+      "text": "I monumenti non possono bruciare: l'opzione è disattivata."
     },
     {
       "key": "fd_opt_report",

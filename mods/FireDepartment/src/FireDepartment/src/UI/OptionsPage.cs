@@ -85,6 +85,15 @@ namespace FireDepartment.UI
                 settings.publicBuildings = on;
                 Settings.Save();
             });
+            // Only when another mod protects landmarks: a landmark is never lost, and this decides whether fires start there.
+            if (City.LandmarkOffers)
+            {
+                ui.AddToggle(Texts.Get("fd_opt_landmarks"), settings.landmarkFires, on =>
+                {
+                    settings.landmarkFires = on;
+                    Settings.Save();
+                });
+            }
             // Only with fires of the game: on, the random fires of the mod run beside them.
             if (FireGuard.Found != GameFires.None)
             {

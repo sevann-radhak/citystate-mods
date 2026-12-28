@@ -1,6 +1,10 @@
 {
   "entries": [
     {
+      "key": "fd_new_173",
+      "text": "Twoje zabytki są bezpieczne: ogień może je uszkodzić, ale nigdy zniszczyć. Możesz wyłączyć pożary w zabytkach."
+    },
+    {
       "key": "fd_key_map",
       "text": "Mapa bezpieczeństwa pożarowego"
     },
@@ -325,6 +329,10 @@
       "text": "Budynki publiczne mogą płonąć"
     },
     {
+      "key": "fd_opt_landmarks",
+      "text": "Pożary w twoich zabytkach"
+    },
+    {
       "key": "fd_kind_public",
       "text": "Budynek publiczny"
     },
@@ -527,6 +535,10 @@
     {
       "key": "fd_nocard_public_off",
       "text": "Budynki publiczne nie mogą płonąć: opcja jest wyłączona."
+    },
+    {
+      "key": "fd_nocard_landmark_off",
+      "text": "Zabytki nie mogą płonąć: opcja jest wyłączona."
     },
     {
       "key": "fd_opt_report",

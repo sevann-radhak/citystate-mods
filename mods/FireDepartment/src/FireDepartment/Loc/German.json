@@ -1,6 +1,10 @@
 {
   "entries": [
     {
+      "key": "fd_new_173",
+      "text": "Deine Wahrzeichen sind sicher: Feuer kann sie beschädigen, aber nie zerstören. Du kannst ihre Brände ausschalten."
+    },
+    {
       "key": "fd_key_map",
       "text": "Brandschutzkarte"
     },
@@ -325,6 +329,10 @@
       "text": "Öffentliche Gebäude können brennen"
     },
     {
+      "key": "fd_opt_landmarks",
+      "text": "Brände in deinen Wahrzeichen"
+    },
+    {
       "key": "fd_kind_public",
       "text": "Öffentliches Gebäude"
     },
@@ -527,6 +535,10 @@
     {
       "key": "fd_nocard_public_off",
       "text": "Öffentliche Gebäude können nicht brennen: Die Option ist aus."
+    },
+    {
+      "key": "fd_nocard_landmark_off",
+      "text": "Wahrzeichen können nicht brennen: Die Option ist aus."
     },
     {
       "key": "fd_opt_report",

@@ -1,6 +1,10 @@
 {
   "entries": [
     {
+      "key": "fd_new_173",
+      "text": "Seus marcos estão seguros: o fogo pode danificá-los, mas nunca destruí-los. Você pode desligar os incêndios neles."
+    },
+    {
       "key": "fd_key_map",
       "text": "Mapa de segurança contra incêndios"
     },
@@ -325,6 +329,10 @@
       "text": "Edifícios públicos podem queimar"
     },
     {
+      "key": "fd_opt_landmarks",
+      "text": "Incêndios nos seus marcos"
+    },
+    {
       "key": "fd_kind_public",
       "text": "Edifício público"
     },
@@ -527,6 +535,10 @@
     {
       "key": "fd_nocard_public_off",
       "text": "Os edifícios públicos não podem pegar fogo: a opção está desativada."
+    },
+    {
+      "key": "fd_nocard_landmark_off",
+      "text": "Marcos não podem queimar: a opção está desligada."
     },
     {
       "key": "fd_opt_report",

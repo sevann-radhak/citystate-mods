@@ -1,6 +1,10 @@
 {
   "entries": [
     {
+      "key": "fd_new_173",
+      "text": "ランドマークは安全です。火災で損傷することはあっても、破壊されることはありません。その火災はオフにできます。"
+    },
+    {
       "key": "fd_key_map",
       "text": "防火マップ"
     },
@@ -325,6 +329,10 @@
       "text": "公共施設も燃える"
     },
     {
+      "key": "fd_opt_landmarks",
+      "text": "ランドマークでも火災が起きる"
+    },
+    {
       "key": "fd_kind_public",
       "text": "公共施設"
     },
@@ -527,6 +535,10 @@
     {
       "key": "fd_nocard_public_off",
       "text": "公共の建物は火事になりません（オプションがオフです）。"
+    },
+    {
+      "key": "fd_nocard_landmark_off",
+      "text": "ランドマークは燃えません：オプションはオフです。"
     },
     {
       "key": "fd_opt_report",

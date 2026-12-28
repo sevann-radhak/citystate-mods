@@ -29,6 +29,12 @@ namespace FireDepartment.Game
                 yield break;
             }
 
+            if (City.IsKept(lot))
+            {
+                done(false); // a protected landmark is damaged, never removed (it may have become one while it burned)
+                yield break;
+            }
+
             ModLog.Try("Collapse", () => VPIGBuildingManager.DemolishLot(lot)); // when the camera sees it
             IEnumerator steps = LotManager._.DestroyLot(lot, keepForRedesign: true);
             while (Step(lot, steps)) yield return steps.Current;

@@ -1,6 +1,10 @@
 {
   "entries": [
     {
+      "key": "fd_new_173",
+      "text": "你的地标是安全的：火灾只会损坏它们，不会摧毁它们。你可以关闭地标的火灾。"
+    },
+    {
       "key": "fd_key_map",
       "text": "消防安全地图"
     },
@@ -325,6 +329,10 @@
       "text": "公共建筑可以燃烧"
     },
     {
+      "key": "fd_opt_landmarks",
+      "text": "地标中也会起火"
+    },
+    {
       "key": "fd_kind_public",
       "text": "公共建筑"
     },
@@ -527,6 +535,10 @@
     {
       "key": "fd_nocard_public_off",
       "text": "公共建筑不会起火：该选项已关闭。"
+    },
+    {
+      "key": "fd_nocard_landmark_off",
+      "text": "地标无法燃烧：该选项已关闭。"
     },
     {
       "key": "fd_opt_report",

@@ -1,6 +1,10 @@
 {
   "entries": [
     {
+      "key": "fd_new_173",
+      "text": "Vos monuments sont en sécurité : le feu peut les endommager, jamais les détruire. Vous pouvez désactiver leurs incendies."
+    },
+    {
       "key": "fd_key_map",
       "text": "Carte de sécurité incendie"
     },
@@ -325,6 +329,10 @@
       "text": "Les bâtiments publics peuvent brûler"
     },
     {
+      "key": "fd_opt_landmarks",
+      "text": "Incendies dans vos monuments"
+    },
+    {
       "key": "fd_kind_public",
       "text": "Bâtiment public"
     },
@@ -527,6 +535,10 @@
     {
       "key": "fd_nocard_public_off",
       "text": "Les bâtiments publics ne peuvent pas brûler : l'option est désactivée."
+    },
+    {
+      "key": "fd_nocard_landmark_off",
+      "text": "Les monuments ne peuvent pas brûler : l'option est désactivée."
     },
     {
       "key": "fd_opt_report",

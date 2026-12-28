@@ -30,6 +30,7 @@ namespace FireDepartment.Game
         public string fireGuard = ""; // the answer to the fire stations of the game: a GuardChoice name, empty when not asked
         public int fireGuardFound; // what the game had at that answer: GameFires, 0 before 1.7.2
         public bool publicBuildings = true; // schools, hospitals and police stations can burn: they are damaged, never lost
+        public bool landmarkFires = true; // a landmark that another mod protects may burn: it is damaged, never lost. Off: no fire there
 
         // The version of the last "What's new" card the player has seen. Empty: the version 1.0.0.
         public string seenVersion = "";

@@ -2,7 +2,7 @@
 
 Fires and fire stations for Citystate Metropolis. A building burns, and your nearest station must reach it in time.
 
-**Version:** 1.7.2 · **Languages:** 14 · **License:** MIT
+**Version:** 1.7.3 · **Languages:** 14 · **License:** MIT
 
 ## Why
 
@@ -86,11 +86,11 @@ How many stations? This is the share of fires that take the building in a real c
 - An error in the mod never stops a save or a load of the game.
 - When the fire stations come from another mod, this mod works with them but does not protect them in your save. Stations that you built with this mod stay protected. A message tells you.
 
-It works by itself. Tested with City Advisor 2.3.0 and City Challenges 1.4.0 (both optional).
+It works by itself. Tested with City Advisor 2.5.0, City Challenges 1.5.0, [City Transit](https://steamcommunity.com/sharedfiles/filedetails/?id=3864896912) 1.1.1 and Save Guard 1.1.0 (all optional).
 
 ## For mod authors
 
-Facts for Fire Department 1.7.2. Questions are welcome on the Steam Workshop page.
+Facts for Fire Department 1.7.3. Questions are welcome on the Steam Workshop page.
 
 ### Shared data, no DLL reference needed
 
@@ -102,6 +102,12 @@ Facts for Fire Department 1.7.2. Questions are welcome on the Steam Workshop pag
 | `citystate.fleet.route.v1` | `Func<int stationLot, int id, float[]>`: x, y, z of the way ahead, one point every 8 m |
 | `citystate.fleet.total.v1` | `Func<int stationLot, int>` |
 | `citystate.lot.v1` | `Func<int lotIndex, IDictionary<string, object>>`: state (burning, damaged or held), months, landValue, text |
+
+### Protected landmarks: read, not offered
+
+Another mod can offer `citystate.keep.v1`: `IDictionary<string, Func<int, bool>>`, mod ID to "is lot index N protected". Fire Department reads it at each use. A protected lot is never lost: a fire there ends as damaged, with at most 0.70 damage. Without the key nothing changes. A wrong type, no key, or a function that throws counts as not protected.
+
+The option "Fires in your landmarks" in the options of this mod is shown only when another mod offers the key. Off: no fire starts or burns on a protected lot.
 
 ### Saves, fire service, map and keys
 
@@ -129,7 +135,7 @@ A tip: the game does not zoom or drag the camera while the pointer is on a scree
 
 ### Tests with mods of other authors
 
-1.7.2 was not tested with mods of other authors. Earlier tests:
+1.7.3 is not tested with mods of other authors yet. Earlier tests:
 
 - 25 Dec 2026, Fire Department 1.3.2 with Fire It 0.25.1, in both load orders: the fire button stayed, and the stations stayed fire stations after save, load and restart, and after Fire It was removed.
 - 25 Dec 2026, Fire Department 1.3.2 with City Policies & Laws 2.4.1 and Civic Buildings (version not recorded), Fire Department loaded first: the fire button stayed, two places more to the right, and stations stayed after save and load. Restart was not tested.
