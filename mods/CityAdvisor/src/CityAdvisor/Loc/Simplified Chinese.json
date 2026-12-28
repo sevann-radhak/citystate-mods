@@ -5863,6 +5863,134 @@
     {
       "key": "cityadvisor.whatsnew.v230.guide.body",
       "text": "步骤和准确的车道在车道编辑器中保持可见。"
+    },
+    {
+      "key": "cityadvisor.ferry.title",
+      "text": "渡轮线路 ({0})"
+    },
+    {
+      "key": "cityadvisor.ferry.line",
+      "text": "渡轮 {0}"
+    },
+    {
+      "key": "cityadvisor.ferry.riders",
+      "text": "乘客 {0}"
+    },
+    {
+      "key": "cityadvisor.ferry.boats",
+      "text": "船只 {0}"
+    },
+    {
+      "key": "cityadvisor.ferry.piers",
+      "text": "码头 {0}"
+    },
+    {
+      "key": "cityadvisor.ferry.places",
+      "text": "座位 {0}"
+    },
+    {
+      "key": "cityadvisor.ferry.length",
+      "text": "{0} 公里"
+    },
+    {
+      "key": "cityadvisor.ferry.cost",
+      "text": "成本 {0} / 月"
+    },
+    {
+      "key": "cityadvisor.ferry.free",
+      "text": "免费乘船 · 成本 {0} / 月"
+    },
+    {
+      "key": "cityadvisor.ferry.state.paused",
+      "text": "已暂停"
+    },
+    {
+      "key": "cityadvisor.ferry.state.noRoute",
+      "text": "没有航线"
+    },
+    {
+      "key": "cityadvisor.ferry.pier",
+      "text": "渡轮码头"
+    },
+    {
+      "key": "cityadvisor.ferry.help",
+      "text": "<b>渡轮线路</b>\n这些线路和数字来自你的渡轮模组。City Advisor 只负责显示。渡轮模组没有提供的数字不会显示。\n点击线路可在地图上查看。将鼠标移到码头上可查看它的线路。\n关于道路、公交车道和车库的建议只适用于公交。"
+    },
+    {
+      "key": "cityadvisor.ferry.layer.lines",
+      "text": "渡轮线路"
+    },
+    {
+      "key": "cityadvisor.ferry.layer.piers",
+      "text": "渡轮码头"
+    },
+    {
+      "key": "cityadvisor.ferry.noRoute.title",
+      "text": "{0} 没有航线"
+    },
+    {
+      "key": "cityadvisor.ferry.noRoute.cause",
+      "text": "船无法从水上由一个码头到达另一个码头。"
+    },
+    {
+      "key": "cityadvisor.ferry.noRoute.fix",
+      "text": "把一个码头移到与另一个码头相连的水域。"
+    },
+    {
+      "key": "cityadvisor.ferry.noStreet.title",
+      "text": "{0} 的码头没有道路"
+    },
+    {
+      "key": "cityadvisor.ferry.noStreet.cause",
+      "text": "没有道路通到码头，居民无法去乘坐渡轮。"
+    },
+    {
+      "key": "cityadvisor.ferry.noStreet.fix",
+      "text": "修建一条通往码头的道路。地图会显示位置。"
+    },
+    {
+      "key": "cityadvisor.ferry.noRiders.title",
+      "text": "{0} 没有乘客"
+    },
+    {
+      "key": "cityadvisor.ferry.noRiders.cause",
+      "text": "{1} 个月内没有人使用这条线路。"
+    },
+    {
+      "key": "cityadvisor.ferry.noRiders.fix",
+      "text": "把一个码头移到住宅附近，另一个移到工作岗位附近，或删除线路。"
+    },
+    {
+      "key": "cityadvisor.ferry.interval",
+      "text": "每 {0} 分钟一班船"
+    },
+    {
+      "key": "cityadvisor.ferry.waitingNow",
+      "text": "等候 {0}"
+    },
+    {
+      "key": "cityadvisor.ferry.onBoard",
+      "text": "船上 {0}"
+    },
+    {
+      "key": "cityadvisor.ferry.state.closing",
+      "text": "正在关闭"
+    },
+    {
+      "key": "cityadvisor.ferry.pierClosed",
+      "text": "该码头已关闭。"
+    },
+    {
+      "key": "cityadvisor.ferry.story",
+      "text": "通勤方式为渡轮：{0} 分钟。"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v240.ferry.title",
+      "text": "你的渡轮线路"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v240.ferry.body",
+      "text": "安装我的可选模组 City Transit 后，显示乘客、资金和航线。不安装，City Advisor 也照常运行。"
     }
   ]
 }

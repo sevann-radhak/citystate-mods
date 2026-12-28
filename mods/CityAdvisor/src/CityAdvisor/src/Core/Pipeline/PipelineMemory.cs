@@ -21,6 +21,9 @@ namespace CityAdvisor.src.Core.Pipeline
         /// <summary>The scans without riders per line the last accepted result gave. Null before the first scan of a city.</summary>
         public IReadOnlyDictionary<int, int> TransitCounts { get; private set; }
 
+        /// <summary>The first month without riders per ferry line of another mod. Null before the first scan of a city.</summary>
+        public IReadOnlyDictionary<string, int> FerryMonths { get; private set; }
+
         /// <summary>The last accepted result. Null before the first scan of a city, and after <see cref="Invalidate"/>.</summary>
         public AnalysisOutput LastOutput { get; private set; }
 
@@ -37,6 +40,7 @@ namespace CityAdvisor.src.Core.Pipeline
             Generation++;
             BusState = null;
             TransitCounts = null;
+            FerryMonths = null;
             LastOutput = null;
             LastFingerprint = 0UL;
         }
@@ -71,6 +75,7 @@ namespace CityAdvisor.src.Core.Pipeline
             LastOutput = output;
             LastFingerprint = fingerprint;
             TransitCounts = output.TransitCounts;
+            FerryMonths = output.FerryMonths;
             if (output.BusResult != null)
             {
                 BusState = output.BusResult.State;

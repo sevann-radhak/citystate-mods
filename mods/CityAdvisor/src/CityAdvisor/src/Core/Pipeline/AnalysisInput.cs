@@ -33,6 +33,12 @@ namespace CityAdvisor.src.Core.Pipeline
         /// <summary>The scans in a row without riders per line, from the last result (<see cref="AnalysisOutput.TransitCounts"/>).</summary>
         public IReadOnlyDictionary<int, int> PreviousTransitCounts { get; init; }
 
+        /// <summary>The ferry lines of another mod. Apart from the game's lines: the bus rules do not read them. Empty without that mod.</summary>
+        public IReadOnlyList<OutsideLine> Ferries { get; init; } = Array.Empty<OutsideLine>();
+
+        /// <summary>The first month without riders per ferry line, from the last result (<see cref="AnalysisOutput.FerryMonths"/>).</summary>
+        public IReadOnlyDictionary<string, int> PreviousFerryMonths { get; init; }
+
         /// <summary>World.totalMonths, or -1 when not known. The "no riders" card counts game months with it.</summary>
         public int GameMonth { get; init; } = -1;
 

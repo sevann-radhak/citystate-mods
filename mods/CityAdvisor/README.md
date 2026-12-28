@@ -2,7 +2,39 @@
 
 A read-only advisor for Citystate Metropolis. It shows public services, explains problems, and proposes where to build next. It never changes the city.
 
-**Version:** 2.3.0 · **Languages:** 14 · **Tests:** 2394 (+35 local contract tests) · **License:** MIT
+**Version:** 2.4.0 · **Languages:** 14 · **Tests:** 2436 (+35 local contract tests) · **License:** MIT
+
+## Changes in 2.4.0
+
+- **Ferry lines.** With [City Transit](https://steamcommunity.com/sharedfiles/filedetails/?id=3864896912), the Transport list shows each ferry line below the buses: riders, boats, piers, people who wait, cost and balance. A click shows the line on the map. Without a ferry mod, nothing about ferries shows.
+- **On the map.** The routes and the piers, with F6 and the same filter as the buses. Two options hide them.
+- **Ferry alerts.** No way on the water, a pier with no street, and a line with no riders for 6 months.
+- **Home story.** The story says when the trip to work is by ferry.
+- **Fix.** A bus line whose route has a missing street stays on the map and in the list. Before, it could disappear after three scans. It gives no speed advice until its route is complete.
+- **Alerts for other mods.** An official signal with the number of alerts, below.
+- **Tested with:** Fire Department 1.7.2, City Challenges 1.4.0, City Transit 1.0.0 and Save Guard 1.1.0 (all optional).
+- **Tutorials.** What's new: one 2.4.0 card, at most 15 s from any older version. The welcome tour does not change.
+
+### For mod authors: the alerts of City Advisor
+
+`AppDomain.CurrentDomain.GetData("citystate.advisor.alerts.v1")` gives a `Func<IDictionary<string, object>>`. Call it on the main thread. It never throws. The fields:
+
+- `ready` (bool): true after the first analysis of the city.
+- `total`, `city`, `services`, `critical` (int): the problems now. `total` is the number on the icon.
+- `raised` (int): new alerts since the game started. It only goes up, so compare it with your last value.
+
+It is null without City Advisor. If your mod loads first, read it again later.
+
+### For mod authors: your ferry lines in City Advisor
+
+Put a function under your mod ID in the dictionary `AppDomain.CurrentDomain.GetData("citystate.transit.v1")`, of the type `IDictionary<string, Func<IList<IDictionary<string, object>>>>`. If it is null, make it and store it with `SetData`. City Advisor calls it at each analysis, on the main thread. Leave out a number that you do not know: it never shows as 0. Each line has:
+
+- Needed: `id` (int), `mode` ("ferry") and `stops`. Each stop needs `id`, `x`, `y`, `z`.
+- `number` (int), `name`, `state` ("running", "paused" or "noRoute"), `closing` (bool), `route` (float array: x, y, z of each point) and `r`, `g`, `b` (0 to 1).
+- `riders`, `vehicles`, `capacity`, `waiting`, `onBoard` (int), `cost`, `income` (one game month), `free` (bool), `intervalSeconds`, `lengthMeters`.
+- For a stop: `name`, `connected` (bool: a street reaches it) and `open` (bool).
+
+The dictionary `citystate.transit.household.v1` (`IDictionary<string, Func<int, bool>>`) tells if a trip is by ferry. The number is the `workPathIndex` of the household.
 
 ## Changes in 2.3.0
 

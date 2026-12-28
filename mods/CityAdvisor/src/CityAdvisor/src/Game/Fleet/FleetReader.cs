@@ -346,7 +346,8 @@ namespace CityAdvisor.src.Game.Fleet
             return VehiclePositionCheck.IsValidPosition(p.x, p.y, p.z);
         }
 
-        private static bool NodePlace(Vector2Int data, out Vector3 at)
+        /// <summary>The place of a node of a route, or false when its street is gone.</summary>
+        internal static bool NodePlace(Vector2Int data, out Vector3 at)
         {
             at = default;
             try

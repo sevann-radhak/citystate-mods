@@ -5810,7 +5810,7 @@
     },
     {
       "key": "cityadvisor.whatsnew.v220.story.body",
-      "text": "Kliknij dom, potem Historia: praca, dojazd, szkoła i to, co je hamuje."
+      "text": "Kliknij dom, potem Historia."
     },
     {
       "key": "cityadvisor.whatsnew.v221.mouse.title",
@@ -5863,6 +5863,134 @@
     {
       "key": "cityadvisor.whatsnew.v230.guide.body",
       "text": "Kroki i dokładne pasy pozostają widoczne w edytorze pasów."
+    },
+    {
+      "key": "cityadvisor.ferry.title",
+      "text": "Linie promowe ({0})"
+    },
+    {
+      "key": "cityadvisor.ferry.line",
+      "text": "Prom {0}"
+    },
+    {
+      "key": "cityadvisor.ferry.riders",
+      "text": "{0} pasażerów"
+    },
+    {
+      "key": "cityadvisor.ferry.boats",
+      "text": "łodzie: {0}"
+    },
+    {
+      "key": "cityadvisor.ferry.piers",
+      "text": "przystanie: {0}"
+    },
+    {
+      "key": "cityadvisor.ferry.places",
+      "text": "miejsca: {0}"
+    },
+    {
+      "key": "cityadvisor.ferry.length",
+      "text": "{0} km"
+    },
+    {
+      "key": "cityadvisor.ferry.cost",
+      "text": "Koszt {0} miesięcznie"
+    },
+    {
+      "key": "cityadvisor.ferry.free",
+      "text": "Darmowe przejazdy · koszt {0} miesięcznie"
+    },
+    {
+      "key": "cityadvisor.ferry.state.paused",
+      "text": "wstrzymana"
+    },
+    {
+      "key": "cityadvisor.ferry.state.noRoute",
+      "text": "brak trasy"
+    },
+    {
+      "key": "cityadvisor.ferry.pier",
+      "text": "Przystań promowa"
+    },
+    {
+      "key": "cityadvisor.ferry.help",
+      "text": "<b>Linie promowe</b>\nTe linie i ich liczby pochodzą z twojego moda z promami. City Advisor tylko je pokazuje. Jeśli mod z promami nie podaje liczby, nie ma jej tutaj.\nKliknij linię, aby zobaczyć ją na mapie. Najedź myszą na przystań, aby zobaczyć jej linię.\nPorady o ulicach, buspasach i zajezdniach dotyczą tylko autobusów."
+    },
+    {
+      "key": "cityadvisor.ferry.layer.lines",
+      "text": "Linie promowe"
+    },
+    {
+      "key": "cityadvisor.ferry.layer.piers",
+      "text": "Przystanie promowe"
+    },
+    {
+      "key": "cityadvisor.ferry.noRoute.title",
+      "text": "{0}: brak trasy"
+    },
+    {
+      "key": "cityadvisor.ferry.noRoute.cause",
+      "text": "Łódź nie może przepłynąć z jednej przystani do drugiej."
+    },
+    {
+      "key": "cityadvisor.ferry.noRoute.fix",
+      "text": "Przenieś przystań nad wodę połączoną z drugą przystanią."
+    },
+    {
+      "key": "cityadvisor.ferry.noStreet.title",
+      "text": "{0}: przystań bez ulicy"
+    },
+    {
+      "key": "cityadvisor.ferry.noStreet.cause",
+      "text": "Żadna ulica nie dochodzi do przystani, więc nikt nie dotrze do promu."
+    },
+    {
+      "key": "cityadvisor.ferry.noStreet.fix",
+      "text": "Zbuduj ulicę do przystani. Mapa pokazuje miejsce."
+    },
+    {
+      "key": "cityadvisor.ferry.noRiders.title",
+      "text": "{0}: brak pasażerów"
+    },
+    {
+      "key": "cityadvisor.ferry.noRiders.cause",
+      "text": "Nikt nie korzystał z linii od {1} miesięcy."
+    },
+    {
+      "key": "cityadvisor.ferry.noRiders.fix",
+      "text": "Przenieś jedną przystań bliżej domów, a drugą bliżej miejsc pracy, albo usuń linię."
+    },
+    {
+      "key": "cityadvisor.ferry.interval",
+      "text": "łódź co {0} min"
+    },
+    {
+      "key": "cityadvisor.ferry.waitingNow",
+      "text": "czeka: {0}"
+    },
+    {
+      "key": "cityadvisor.ferry.onBoard",
+      "text": "na pokładzie: {0}"
+    },
+    {
+      "key": "cityadvisor.ferry.state.closing",
+      "text": "w trakcie zamykania"
+    },
+    {
+      "key": "cityadvisor.ferry.pierClosed",
+      "text": "Ta przystań jest zamknięta."
+    },
+    {
+      "key": "cityadvisor.ferry.story",
+      "text": "Dojazd promem: {0} min."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v240.ferry.title",
+      "text": "Twoje linie promowe"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v240.ferry.body",
+      "text": "Pasażerowie, pieniądze i trasa, z moim opcjonalnym modem City Transit. Bez niego City Advisor działa tak samo."
     }
   ]
 }

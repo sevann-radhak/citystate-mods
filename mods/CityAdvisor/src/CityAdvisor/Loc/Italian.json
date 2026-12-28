@@ -5810,7 +5810,7 @@
     },
     {
       "key": "cityadvisor.whatsnew.v220.story.body",
-      "text": "Clicca su una casa, poi Storia: lavoro, viaggio, scuola e cosa lo frena."
+      "text": "Clicca su una casa, poi Storia."
     },
     {
       "key": "cityadvisor.whatsnew.v221.mouse.title",
@@ -5863,6 +5863,134 @@
     {
       "key": "cityadvisor.whatsnew.v230.guide.body",
       "text": "I passi e le corsie esatte restano visibili nell'editor."
+    },
+    {
+      "key": "cityadvisor.ferry.title",
+      "text": "Linee di traghetto ({0})"
+    },
+    {
+      "key": "cityadvisor.ferry.line",
+      "text": "Traghetto {0}"
+    },
+    {
+      "key": "cityadvisor.ferry.riders",
+      "text": "{0} passeggeri"
+    },
+    {
+      "key": "cityadvisor.ferry.boats",
+      "text": "barche: {0}"
+    },
+    {
+      "key": "cityadvisor.ferry.piers",
+      "text": "moli: {0}"
+    },
+    {
+      "key": "cityadvisor.ferry.places",
+      "text": "posti: {0}"
+    },
+    {
+      "key": "cityadvisor.ferry.length",
+      "text": "{0} km"
+    },
+    {
+      "key": "cityadvisor.ferry.cost",
+      "text": "Costo {0} al mese"
+    },
+    {
+      "key": "cityadvisor.ferry.free",
+      "text": "Corsa gratuita · costo {0} al mese"
+    },
+    {
+      "key": "cityadvisor.ferry.state.paused",
+      "text": "in pausa"
+    },
+    {
+      "key": "cityadvisor.ferry.state.noRoute",
+      "text": "senza rotta"
+    },
+    {
+      "key": "cityadvisor.ferry.pier",
+      "text": "Molo del traghetto"
+    },
+    {
+      "key": "cityadvisor.ferry.help",
+      "text": "<b>Linee di traghetto</b>\nQueste linee e i loro numeri vengono dalla tua mod dei traghetti. City Advisor li mostra soltanto. Un numero che la mod dei traghetti non fornisce non appare.\nFai clic su una linea per vederla sulla mappa. Passa il mouse su un molo per vedere la sua linea.\nI consigli su strade, corsie bus e depositi valgono solo per gli autobus."
+    },
+    {
+      "key": "cityadvisor.ferry.layer.lines",
+      "text": "Linee di traghetto"
+    },
+    {
+      "key": "cityadvisor.ferry.layer.piers",
+      "text": "Moli dei traghetti"
+    },
+    {
+      "key": "cityadvisor.ferry.noRoute.title",
+      "text": "{0} non ha una rotta"
+    },
+    {
+      "key": "cityadvisor.ferry.noRoute.cause",
+      "text": "La barca non può andare da un molo all'altro via acqua."
+    },
+    {
+      "key": "cityadvisor.ferry.noRoute.fix",
+      "text": "Sposta un molo su acqua collegata all'altro molo."
+    },
+    {
+      "key": "cityadvisor.ferry.noStreet.title",
+      "text": "Un molo di {0} non ha una strada"
+    },
+    {
+      "key": "cityadvisor.ferry.noStreet.cause",
+      "text": "Nessuna strada arriva al molo, quindi nessuno può raggiungere il traghetto."
+    },
+    {
+      "key": "cityadvisor.ferry.noStreet.fix",
+      "text": "Costruisci una strada fino al molo. La mappa mostra il punto."
+    },
+    {
+      "key": "cityadvisor.ferry.noRiders.title",
+      "text": "{0} non ha passeggeri"
+    },
+    {
+      "key": "cityadvisor.ferry.noRiders.cause",
+      "text": "Nessuno ha usato la linea in {1} mesi."
+    },
+    {
+      "key": "cityadvisor.ferry.noRiders.fix",
+      "text": "Sposta un molo vicino alle case e l'altro vicino ai posti di lavoro, o elimina la linea."
+    },
+    {
+      "key": "cityadvisor.ferry.interval",
+      "text": "una barca ogni {0} min"
+    },
+    {
+      "key": "cityadvisor.ferry.waitingNow",
+      "text": "in attesa: {0}"
+    },
+    {
+      "key": "cityadvisor.ferry.onBoard",
+      "text": "a bordo: {0}"
+    },
+    {
+      "key": "cityadvisor.ferry.state.closing",
+      "text": "in chiusura"
+    },
+    {
+      "key": "cityadvisor.ferry.pierClosed",
+      "text": "Questo molo è chiuso."
+    },
+    {
+      "key": "cityadvisor.ferry.story",
+      "text": "Il tragitto è in traghetto: {0} min."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v240.ferry.title",
+      "text": "Linee di traghetto"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v240.ferry.body",
+      "text": "Passeggeri, soldi, rotta, con la mia mod opzionale City Transit. Senza, City Advisor funziona uguale."
     }
   ]
 }

@@ -5810,7 +5810,7 @@
     },
     {
       "key": "cityadvisor.whatsnew.v220.story.body",
-      "text": "Cliquez sur un logement, puis Histoire : travail, trajet, école."
+      "text": "Cliquez sur un logement, puis Histoire."
     },
     {
       "key": "cityadvisor.whatsnew.v221.mouse.title",
@@ -5863,6 +5863,134 @@
     {
       "key": "cityadvisor.whatsnew.v230.guide.body",
       "text": "Les étapes et les voies exactes restent visibles dans l'éditeur."
+    },
+    {
+      "key": "cityadvisor.ferry.title",
+      "text": "Lignes de ferry ({0})"
+    },
+    {
+      "key": "cityadvisor.ferry.line",
+      "text": "Ferry {0}"
+    },
+    {
+      "key": "cityadvisor.ferry.riders",
+      "text": "{0} usagers"
+    },
+    {
+      "key": "cityadvisor.ferry.boats",
+      "text": "bateaux : {0}"
+    },
+    {
+      "key": "cityadvisor.ferry.piers",
+      "text": "embarcadères : {0}"
+    },
+    {
+      "key": "cityadvisor.ferry.places",
+      "text": "places : {0}"
+    },
+    {
+      "key": "cityadvisor.ferry.length",
+      "text": "{0} km"
+    },
+    {
+      "key": "cityadvisor.ferry.cost",
+      "text": "Coût {0} par mois"
+    },
+    {
+      "key": "cityadvisor.ferry.free",
+      "text": "Trajet gratuit · coût {0} par mois"
+    },
+    {
+      "key": "cityadvisor.ferry.state.paused",
+      "text": "en pause"
+    },
+    {
+      "key": "cityadvisor.ferry.state.noRoute",
+      "text": "sans trajet"
+    },
+    {
+      "key": "cityadvisor.ferry.pier",
+      "text": "Embarcadère"
+    },
+    {
+      "key": "cityadvisor.ferry.help",
+      "text": "<b>Lignes de ferry</b>\nCes lignes et leurs chiffres viennent de votre mod de ferries. City Advisor les affiche seulement. Un chiffre que ce mod ne donne pas n'apparaît pas.\nCliquez sur une ligne pour la voir sur la carte. Passez la souris sur un embarcadère pour voir sa ligne.\nLes conseils sur les rues, les voies de bus et les dépôts concernent seulement les bus."
+    },
+    {
+      "key": "cityadvisor.ferry.layer.lines",
+      "text": "Lignes de ferry"
+    },
+    {
+      "key": "cityadvisor.ferry.layer.piers",
+      "text": "Embarcadères"
+    },
+    {
+      "key": "cityadvisor.ferry.noRoute.title",
+      "text": "{0} n'a pas de trajet"
+    },
+    {
+      "key": "cityadvisor.ferry.noRoute.cause",
+      "text": "Le bateau ne peut pas aller d'un embarcadère à l'autre par l'eau."
+    },
+    {
+      "key": "cityadvisor.ferry.noRoute.fix",
+      "text": "Déplacez un embarcadère vers une eau qui rejoint l'autre."
+    },
+    {
+      "key": "cityadvisor.ferry.noStreet.title",
+      "text": "Un embarcadère de {0} n'a pas de rue"
+    },
+    {
+      "key": "cityadvisor.ferry.noStreet.cause",
+      "text": "Aucune rue n'arrive à l'embarcadère : personne ne peut rejoindre le ferry."
+    },
+    {
+      "key": "cityadvisor.ferry.noStreet.fix",
+      "text": "Construisez une rue jusqu'à l'embarcadère. La carte montre l'endroit."
+    },
+    {
+      "key": "cityadvisor.ferry.noRiders.title",
+      "text": "{0} n'a pas d'usagers"
+    },
+    {
+      "key": "cityadvisor.ferry.noRiders.cause",
+      "text": "Personne n'a utilisé la ligne en {1} mois."
+    },
+    {
+      "key": "cityadvisor.ferry.noRiders.fix",
+      "text": "Rapprochez un embarcadère des logements et l'autre des emplois, ou supprimez la ligne."
+    },
+    {
+      "key": "cityadvisor.ferry.interval",
+      "text": "un bateau toutes les {0} min"
+    },
+    {
+      "key": "cityadvisor.ferry.waitingNow",
+      "text": "en attente : {0}"
+    },
+    {
+      "key": "cityadvisor.ferry.onBoard",
+      "text": "à bord : {0}"
+    },
+    {
+      "key": "cityadvisor.ferry.state.closing",
+      "text": "en fermeture"
+    },
+    {
+      "key": "cityadvisor.ferry.pierClosed",
+      "text": "Cet embarcadère est fermé."
+    },
+    {
+      "key": "cityadvisor.ferry.story",
+      "text": "Le trajet se fait en ferry : {0} min."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v240.ferry.title",
+      "text": "Vos lignes de ferry"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v240.ferry.body",
+      "text": "Usagers, argent et trajet, avec mon mod optionnel City Transit. Sans lui, City Advisor fonctionne pareil."
     }
   ]
 }

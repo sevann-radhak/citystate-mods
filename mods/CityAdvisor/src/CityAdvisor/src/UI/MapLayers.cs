@@ -34,7 +34,11 @@ namespace CityAdvisor.src.UI
         private const float NatureLift = 1.0f;
 
         private Material groundMat;
-        private readonly LayerMesh lines = new(), nature = new(), health = new(), route = new(), jams = new(), guides = new();
+
+        /// <summary>2.4.0: for the ferry lines. The game's water is transparent and drawn after groundMat, so it covered them.</summary>
+        private Material waterMat;
+        private const int OverWaterQueue = (int)RenderQueue.Transparent + 100;
+        private readonly LayerMesh lines = new(), ferryLines = new(), nature = new(), health = new(), route = new(), jams = new(), guides = new();
         private string linesKey, natureKey, healthKey;
 
         // The last nature content, so the dots can be rebuilt at another size when the camera height changes.
@@ -68,6 +72,8 @@ namespace CityAdvisor.src.UI
             }
 
             groundMat = NewMaterial(shader, CompareFunction.LessEqual);
+            waterMat = NewMaterial(shader, CompareFunction.LessEqual);
+            waterMat.renderQueue = OverWaterQueue;
         }
 
         public void Destroy()
@@ -79,6 +85,7 @@ namespace CityAdvisor.src.UI
             ClearGuides();
             ClearRoute();
             DestroyMaterial(ref groundMat);
+            DestroyMaterial(ref waterMat);
         }
 
         /// <summary>Lines and stops of the shown modes. Rebuilt only when a route, a choice or the highlight changes.</summary>
@@ -91,13 +98,14 @@ namespace CityAdvisor.src.UI
                 TransitLayerSettings s = settingsOf(l.Mode);
                 return l.ShapeKey + (s.showLines ? "L" : "") + (s.showStops ? "S" : "") + (l.Id == highlightId ? "H" : "");
             })) + "#" + highlightId + (force ? "F" : "") + (thin ? "T" : "");   // The chosen id too: the other lines change (dim) when one is chosen
-            if (key == linesKey && lines.HasMesh)
+            if (key == linesKey && (lines.HasMesh || ferryLines.HasMesh))
             {
                 return;
             }
 
             linesKey = key;
-            var b = new MeshBuilder();
+            var land = new MeshBuilder();
+            var water = new MeshBuilder();
             bool focused = highlightId >= 0 && shown.Any(l => l.Id == highlightId);
 
             // Without a chosen line: every line the same, with all its stops. With one: the others are thin and faint, with
@@ -106,7 +114,7 @@ namespace CityAdvisor.src.UI
             {
                 if (settingsOf(line.Mode).showLines && !(focused && line.Id == highlightId))
                 {
-                    b.Polyline(line.Points, focused ? DimWidth : LineWidth, ColourOf(line, focused ? DimOpacity : LineOpacity), LineLift);
+                    (line.Mode == TransitMode.Ferry ? water : land).Polyline(line.Points, focused ? DimWidth : LineWidth, ColourOf(line, focused ? DimOpacity : LineOpacity), LineLift);
                 }
             }
 
@@ -119,6 +127,7 @@ namespace CityAdvisor.src.UI
                     continue;
                 }
 
+                MeshBuilder b = line.Mode == TransitMode.Ferry ? water : land;
                 foreach (MapPoint stop in line.Stops)
                 {
                     if (placed.Add(((int)Mathf.Round(stop.X), (int)Mathf.Round(stop.Z))))
@@ -133,6 +142,7 @@ namespace CityAdvisor.src.UI
             TransitLine chosen = focused ? shown.First(l => l.Id == highlightId) : null;
             if (chosen != null)
             {
+                MeshBuilder b = chosen.Mode == TransitMode.Ferry ? water : land;
                 if (force || settingsOf(chosen.Mode).showLines)
                 {
                     b.Polyline(chosen.Points, thin ? ThinEdgeWidth : FocusEdgeWidth, new Color(1f, 1f, 1f, 0.9f), FocusLift);
@@ -148,7 +158,8 @@ namespace CityAdvisor.src.UI
                     }
                 }
             }
-            lines.Set(b);
+            lines.Set(land);
+            ferryLines.Set(water);
         }
 
         /// <summary>Width of the jammed streets, in metres at the nearest zoom. It grows with the camera height, like the vehicle route.</summary>
@@ -335,6 +346,7 @@ namespace CityAdvisor.src.UI
         public void ClearTransit()
         {
             lines.Clear();
+            ferryLines.Clear();
             linesKey = null;
         }
 
@@ -561,6 +573,7 @@ namespace CityAdvisor.src.UI
             nature.Draw(groundMat, cam);
             health.Draw(groundMat, cam);
             lines.Draw(groundMat, cam);
+            ferryLines.Draw(waterMat, cam);
             jams.Draw(groundMat, cam);
             guides.Draw(groundMat, cam);
             route.Draw(groundMat, cam);

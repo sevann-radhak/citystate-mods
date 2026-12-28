@@ -5810,7 +5810,7 @@
     },
     {
       "key": "cityadvisor.whatsnew.v220.story.body",
-      "text": "Нажмите на дом, затем «История»: работа, дорога, школа и что ему мешает."
+      "text": "Нажмите на дом, затем «История»."
     },
     {
       "key": "cityadvisor.whatsnew.v221.mouse.title",
@@ -5863,6 +5863,134 @@
     {
       "key": "cityadvisor.whatsnew.v230.guide.body",
       "text": "Шаги и точные полосы остаются видны в редакторе полос."
+    },
+    {
+      "key": "cityadvisor.ferry.title",
+      "text": "Паромные линии ({0})"
+    },
+    {
+      "key": "cityadvisor.ferry.line",
+      "text": "Паром {0}"
+    },
+    {
+      "key": "cityadvisor.ferry.riders",
+      "text": "{0} пасс."
+    },
+    {
+      "key": "cityadvisor.ferry.boats",
+      "text": "суда: {0}"
+    },
+    {
+      "key": "cityadvisor.ferry.piers",
+      "text": "причалы: {0}"
+    },
+    {
+      "key": "cityadvisor.ferry.places",
+      "text": "места: {0}"
+    },
+    {
+      "key": "cityadvisor.ferry.length",
+      "text": "{0} км"
+    },
+    {
+      "key": "cityadvisor.ferry.cost",
+      "text": "Стоимость {0} в месяц"
+    },
+    {
+      "key": "cityadvisor.ferry.free",
+      "text": "Бесплатный проезд · стоимость {0} в месяц"
+    },
+    {
+      "key": "cityadvisor.ferry.state.paused",
+      "text": "на паузе"
+    },
+    {
+      "key": "cityadvisor.ferry.state.noRoute",
+      "text": "нет маршрута"
+    },
+    {
+      "key": "cityadvisor.ferry.pier",
+      "text": "Паромный причал"
+    },
+    {
+      "key": "cityadvisor.ferry.help",
+      "text": "<b>Паромные линии</b>\nЭти линии и их числа берутся из вашего мода с паромами. City Advisor только показывает их. Если мод с паромами не даёт числа, его здесь нет.\nНажмите на линию, чтобы увидеть её на карте. Наведите мышь на причал, чтобы увидеть его линию.\nСоветы об улицах, автобусных полосах и депо относятся только к автобусам."
+    },
+    {
+      "key": "cityadvisor.ferry.layer.lines",
+      "text": "Паромные линии"
+    },
+    {
+      "key": "cityadvisor.ferry.layer.piers",
+      "text": "Паромные причалы"
+    },
+    {
+      "key": "cityadvisor.ferry.noRoute.title",
+      "text": "{0}: нет маршрута"
+    },
+    {
+      "key": "cityadvisor.ferry.noRoute.cause",
+      "text": "Судно не может пройти по воде от одного причала к другому."
+    },
+    {
+      "key": "cityadvisor.ferry.noRoute.fix",
+      "text": "Перенесите причал к воде, которая соединена с другим причалом."
+    },
+    {
+      "key": "cityadvisor.ferry.noStreet.title",
+      "text": "{0}: к причалу нет улицы"
+    },
+    {
+      "key": "cityadvisor.ferry.noStreet.cause",
+      "text": "Ни одна улица не ведёт к причалу, поэтому люди не могут попасть на паром."
+    },
+    {
+      "key": "cityadvisor.ferry.noStreet.fix",
+      "text": "Постройте улицу к причалу. Карта показывает место."
+    },
+    {
+      "key": "cityadvisor.ferry.noRiders.title",
+      "text": "{0}: нет пассажиров"
+    },
+    {
+      "key": "cityadvisor.ferry.noRiders.cause",
+      "text": "За {1} мес. никто не пользовался линией."
+    },
+    {
+      "key": "cityadvisor.ferry.noRiders.fix",
+      "text": "Перенесите один причал ближе к домам, а другой ближе к рабочим местам или удалите линию."
+    },
+    {
+      "key": "cityadvisor.ferry.interval",
+      "text": "судно каждые {0} мин"
+    },
+    {
+      "key": "cityadvisor.ferry.waitingNow",
+      "text": "ждут: {0}"
+    },
+    {
+      "key": "cityadvisor.ferry.onBoard",
+      "text": "на борту: {0}"
+    },
+    {
+      "key": "cityadvisor.ferry.state.closing",
+      "text": "закрывается"
+    },
+    {
+      "key": "cityadvisor.ferry.pierClosed",
+      "text": "Этот причал закрыт."
+    },
+    {
+      "key": "cityadvisor.ferry.story",
+      "text": "Поездка на пароме: {0} мин."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v240.ferry.title",
+      "text": "Ваши паромные линии"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v240.ferry.body",
+      "text": "Пассажиры, деньги и маршрут, с моим необязательным модом City Transit. Без него City Advisor работает так же."
     }
   ]
 }

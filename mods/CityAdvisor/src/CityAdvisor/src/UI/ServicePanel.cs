@@ -807,6 +807,17 @@ namespace CityAdvisor.src.UI
                     l.Add(pulse?.BusShare ?? -1f, 1);
                     l.Add(pulse?.WalkShare ?? -1f, 1);
                 }
+                if (host.Filter.Contains(Category.Transport) && host.Ferries != null)
+                {
+                    foreach (OutsideLine ferry in host.Ferries)
+                    {
+                        l.Add(ferry.Shape.Id);
+                        l.Add(ferry.Shape.Id == host.HighlightLine);
+                        l.Add(host.FerryText.Name(ferry));
+                        l.Add(host.FerryText.Numbers(ferry));
+                        l.Add(host.FerryText.TimesAndMoney(ferry));
+                    }
+                }
                 if (host.Filter.Contains(Category.Education) && host.PrivateSchools != null)
                 {
                     // 2.1.0: the private schools: their rows change with the pupils, the places, the mode, the quality and the money.
@@ -2294,6 +2305,7 @@ namespace CityAdvisor.src.UI
             if (host.Filter.Contains(Category.Transport))
             {
                 LineLegend();
+                FerryLegend();
             }
 
             // Two chip rows at the top of the list: sort, then status. The choice is saved.
@@ -2496,6 +2508,50 @@ namespace CityAdvisor.src.UI
                     _ = Text(total, host.Text.Get(TextKeys.LegendMoneyTotal, host.Money(tickets), host.Money(cost),
                         Balance(tickets - cost)), 10, 8, (int)RowWidth - 20, 40, 27);
                 }
+            }
+        }
+
+        /// <summary>
+        /// The ferry lines of another mod, below the bus lines and with the same rows: a click shows the line on the map. Nothing without that mod.
+        /// </summary>
+        private void FerryLegend()
+        {
+            IReadOnlyList<OutsideLine> ferries = host.Ferries;
+            if (ferries == null || ferries.Count == 0)
+            {
+                return;
+            }
+
+            RectTransform head = SGModUIResources.AddRow(listRows, 52f);
+            TMPro.TextMeshProUGUI title = Text(head, "<b>" + host.Text.Get(FerryKeys.Title, ferries.Count) + "</b>", 10, 8, 520, 44, 31);
+            float helpX = 10f + Mathf.Min(title.GetPreferredValues(title.text, 10000f, 0f).x, 520f) + 14f;
+            Help(head, "ferries", FerryKeys.Help, helpX, 10f, helpX, HelpSize);
+            if (ferries.Any(f => f.Shape.Id == host.HighlightLine))
+            {
+                int chosenId = host.HighlightLine;
+                _ = MakeButton(head, host.Text.Get(TextKeys.LegendShowAll), RowWidth - 310f, 4f, 300f, 44f, 27, () => host.FocusLine(chosenId), false);
+            }
+
+            foreach (OutsideLine ferry in ferries)
+            {
+                int id = ferry.Shape.Id;
+                bool chosen = host.HighlightLine == id;
+                Color colour = new(ferry.Shape.R, ferry.Shape.G, ferry.Shape.B, 1f);
+                RectTransform row = SGModUIResources.AddRow(listRows, 146f);
+                RectTransform r = BarRow(row, 0f, RowWidth, 140f, chosen ? Palette.SelectedRow : Palette.RowBackground, chosen ? colour : null, () => host.FocusLine(id));
+                int width = (int)RowWidth - (chosen ? 118 : 78);
+                if (chosen)
+                {
+                    _ = Box(r, RowWidth - 44f, 18f, 28f, 28f, Palette.ActiveButton, null, UiSprites.Check);
+                }
+                _ = Box(r, 14f, 16f, 32f, 32f, Palette.InkOnChip, null, UiSprites.Disc);
+                _ = Box(r, 18f, 20f, 24f, 24f, colour, null, UiSprites.Disc);
+                // The name has a row of its own: the player can write a long one.
+                _ = Text(r, "<b>" + host.FerryText.Name(ferry) + "</b>", 58, 10, width, 44, 31);
+                string numbers = host.FerryText.Numbers(ferry);
+                _ = Text(r, FerryText.NeedsAction(ferry) ? Amber(numbers) : numbers, 58, 52, width, 42, 28);
+                _ = Text(r, Muted(host.FerryText.TimesAndMoney(ferry)), 58, 94, width, 40, 26);
+                SGModUIResources.SetTooltip(r.parent, host.Text.Get(TextKeys.LegendRowTooltip));
             }
         }
 

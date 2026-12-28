@@ -27,6 +27,9 @@ namespace CityAdvisor.src.Core.Pipeline
         /// <summary>The scans without riders per line to give back as <see cref="AnalysisInput.PreviousTransitCounts"/> next time.</summary>
         public IReadOnlyDictionary<int, int> TransitCounts { get; init; } = new Dictionary<int, int>();
 
+        /// <summary>The first month without riders per ferry line, to give back as <see cref="AnalysisInput.PreviousFerryMonths"/> next time.</summary>
+        public IReadOnlyDictionary<string, int> FerryMonths { get; init; } = new Dictionary<string, int>();
+
         /// <summary>The result of the bus advisor. Null when the input had none.</summary>
         public TransitAdviceResult BusResult { get; init; }
 

@@ -95,6 +95,7 @@ namespace CityAdvisor.src.Core.Pipeline
             cards.AddRange(ServicesAdvisor.WithDepotsFirst(TransitRules.WithoutRepeatedShortage(
                 TransitRules.Evaluate(input.TransitLines, input.PreviousTransitCounts, out Dictionary<int, int> counts, input.GameMonth,
                     BusTrips.ByLine(input.TransitLines, input.BusAdvice?.Flows, input.BusAdvice?.ReachMeters ?? TransitAdvisor.DefaultReachMeters)), depotsCard), report));
+            cards.AddRange(FerryRules.Evaluate(input.Ferries, input.PreviousFerryMonths, out Dictionary<string, int> ferryMonths, input.GameMonth));
             TransitAdviceResult bus = null;
             if (input.BusAdvice != null)
             {
@@ -114,6 +115,7 @@ namespace CityAdvisor.src.Core.Pipeline
                 Zone = zone,
                 Reused = reused,
                 TransitCounts = counts,
+                FerryMonths = ferryMonths,
                 BusResult = bus,
                 Generation = input.Generation,
                 Sequence = input.Sequence,

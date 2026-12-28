@@ -10,5 +10,8 @@ namespace CityAdvisor.src.Core.Transit
         Bus = 0,
         Train = 1,
         Tram = 2,
+
+        /// <summary>A ferry line of another mod (OutsideTransit). Not a mode of the game: the values from 100 are never in transitType.</summary>
+        Ferry = 100,
     }
 }

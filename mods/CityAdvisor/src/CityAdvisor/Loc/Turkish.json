@@ -5810,7 +5810,7 @@
     },
     {
       "key": "cityadvisor.whatsnew.v220.story.body",
-      "text": "Bir eve, sonra Hikâye sekmesine tıklayın: iş, yol, okul ve onu engelleyen şey."
+      "text": "Bir eve, sonra Hikâye sekmesine tıklayın."
     },
     {
       "key": "cityadvisor.whatsnew.v221.mouse.title",
@@ -5863,6 +5863,134 @@
     {
       "key": "cityadvisor.whatsnew.v230.guide.body",
       "text": "Adımlar ve doğru şeritler şerit düzenleyicide görünür kalır."
+    },
+    {
+      "key": "cityadvisor.ferry.title",
+      "text": "Feribot hatları ({0})"
+    },
+    {
+      "key": "cityadvisor.ferry.line",
+      "text": "Feribot {0}"
+    },
+    {
+      "key": "cityadvisor.ferry.riders",
+      "text": "{0} yolcu"
+    },
+    {
+      "key": "cityadvisor.ferry.boats",
+      "text": "tekne: {0}"
+    },
+    {
+      "key": "cityadvisor.ferry.piers",
+      "text": "iskele: {0}"
+    },
+    {
+      "key": "cityadvisor.ferry.places",
+      "text": "yer: {0}"
+    },
+    {
+      "key": "cityadvisor.ferry.length",
+      "text": "{0} km"
+    },
+    {
+      "key": "cityadvisor.ferry.cost",
+      "text": "Maliyet ayda {0}"
+    },
+    {
+      "key": "cityadvisor.ferry.free",
+      "text": "Ücretsiz yolculuk · maliyet ayda {0}"
+    },
+    {
+      "key": "cityadvisor.ferry.state.paused",
+      "text": "duraklatıldı"
+    },
+    {
+      "key": "cityadvisor.ferry.state.noRoute",
+      "text": "rota yok"
+    },
+    {
+      "key": "cityadvisor.ferry.pier",
+      "text": "Feribot iskelesi"
+    },
+    {
+      "key": "cityadvisor.ferry.help",
+      "text": "<b>Feribot hatları</b>\nBu hatlar ve sayıları feribot modundan gelir. City Advisor onları yalnızca gösterir. Feribot modunun vermediği bir sayı burada yer almaz.\nHaritada görmek için bir hatta tıkla. Hattını görmek için fareyi bir iskelenin üzerine getir.\nSokak, otobüs şeridi ve garaj önerileri yalnızca otobüsler içindir."
+    },
+    {
+      "key": "cityadvisor.ferry.layer.lines",
+      "text": "Feribot hatları"
+    },
+    {
+      "key": "cityadvisor.ferry.layer.piers",
+      "text": "Feribot iskeleleri"
+    },
+    {
+      "key": "cityadvisor.ferry.noRoute.title",
+      "text": "{0}: rota yok"
+    },
+    {
+      "key": "cityadvisor.ferry.noRoute.cause",
+      "text": "Tekne sudan bir iskeleden diğerine gidemiyor."
+    },
+    {
+      "key": "cityadvisor.ferry.noRoute.fix",
+      "text": "Bir iskeleyi diğer iskeleye bağlanan bir suya taşı."
+    },
+    {
+      "key": "cityadvisor.ferry.noStreet.title",
+      "text": "{0}: iskeleye sokak yok"
+    },
+    {
+      "key": "cityadvisor.ferry.noStreet.cause",
+      "text": "İskeleye hiçbir sokak ulaşmıyor, bu yüzden kimse feribota gidemez."
+    },
+    {
+      "key": "cityadvisor.ferry.noStreet.fix",
+      "text": "İskeleye bir sokak yap. Harita yeri gösterir."
+    },
+    {
+      "key": "cityadvisor.ferry.noRiders.title",
+      "text": "{0}: yolcu yok"
+    },
+    {
+      "key": "cityadvisor.ferry.noRiders.cause",
+      "text": "{1} aydır hattı kimse kullanmadı."
+    },
+    {
+      "key": "cityadvisor.ferry.noRiders.fix",
+      "text": "Bir iskeleyi konutların, diğerini işlerin yakınına taşı ya da hattı kaldır."
+    },
+    {
+      "key": "cityadvisor.ferry.interval",
+      "text": "{0} dakikada bir tekne"
+    },
+    {
+      "key": "cityadvisor.ferry.waitingNow",
+      "text": "bekleyen: {0}"
+    },
+    {
+      "key": "cityadvisor.ferry.onBoard",
+      "text": "teknede: {0}"
+    },
+    {
+      "key": "cityadvisor.ferry.state.closing",
+      "text": "kapanıyor"
+    },
+    {
+      "key": "cityadvisor.ferry.pierClosed",
+      "text": "Bu iskele kapalı."
+    },
+    {
+      "key": "cityadvisor.ferry.story",
+      "text": "Yolculuk feribotla: {0} dk."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v240.ferry.title",
+      "text": "Feribot hatların"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v240.ferry.body",
+      "text": "Yolcu, para ve rota, isteğe bağlı City Transit modumla. City Advisor onsuz da aynı şekilde çalışır."
     }
   ]
 }

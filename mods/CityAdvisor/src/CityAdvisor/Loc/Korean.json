@@ -5863,6 +5863,134 @@
     {
       "key": "cityadvisor.whatsnew.v230.guide.body",
       "text": "단계와 정확한 차로가 차로 편집기에서도 계속 보입니다."
+    },
+    {
+      "key": "cityadvisor.ferry.title",
+      "text": "페리 노선 ({0})"
+    },
+    {
+      "key": "cityadvisor.ferry.line",
+      "text": "페리 {0}"
+    },
+    {
+      "key": "cityadvisor.ferry.riders",
+      "text": "승객 {0}"
+    },
+    {
+      "key": "cityadvisor.ferry.boats",
+      "text": "배 {0}"
+    },
+    {
+      "key": "cityadvisor.ferry.piers",
+      "text": "선착장 {0}"
+    },
+    {
+      "key": "cityadvisor.ferry.places",
+      "text": "정원 {0}"
+    },
+    {
+      "key": "cityadvisor.ferry.length",
+      "text": "{0} km"
+    },
+    {
+      "key": "cityadvisor.ferry.cost",
+      "text": "비용 {0} / 월"
+    },
+    {
+      "key": "cityadvisor.ferry.free",
+      "text": "무료 승선 · 비용 {0} / 월"
+    },
+    {
+      "key": "cityadvisor.ferry.state.paused",
+      "text": "일시 중지"
+    },
+    {
+      "key": "cityadvisor.ferry.state.noRoute",
+      "text": "항로 없음"
+    },
+    {
+      "key": "cityadvisor.ferry.pier",
+      "text": "페리 선착장"
+    },
+    {
+      "key": "cityadvisor.ferry.help",
+      "text": "<b>페리 노선</b>\n이 노선과 숫자는 페리 모드에서 옵니다. City Advisor는 보여 주기만 합니다. 페리 모드가 주지 않는 숫자는 표시되지 않습니다.\n노선을 클릭하면 지도에 표시됩니다. 선착장에 마우스를 올리면 노선을 볼 수 있습니다.\n도로, 버스 전용 차로, 차고지에 대한 조언은 버스에만 해당합니다."
+    },
+    {
+      "key": "cityadvisor.ferry.layer.lines",
+      "text": "페리 노선"
+    },
+    {
+      "key": "cityadvisor.ferry.layer.piers",
+      "text": "페리 선착장"
+    },
+    {
+      "key": "cityadvisor.ferry.noRoute.title",
+      "text": "{0}에 항로가 없음"
+    },
+    {
+      "key": "cityadvisor.ferry.noRoute.cause",
+      "text": "배가 물길로 한 선착장에서 다른 선착장까지 갈 수 없습니다."
+    },
+    {
+      "key": "cityadvisor.ferry.noRoute.fix",
+      "text": "다른 선착장과 이어진 물가로 선착장을 옮기세요."
+    },
+    {
+      "key": "cityadvisor.ferry.noStreet.title",
+      "text": "{0}의 선착장에 도로가 없음"
+    },
+    {
+      "key": "cityadvisor.ferry.noStreet.cause",
+      "text": "선착장에 닿는 도로가 없어 주민이 페리를 타러 갈 수 없습니다."
+    },
+    {
+      "key": "cityadvisor.ferry.noStreet.fix",
+      "text": "선착장까지 도로를 건설하세요. 위치는 지도에 표시됩니다."
+    },
+    {
+      "key": "cityadvisor.ferry.noRiders.title",
+      "text": "{0}에 승객이 없음"
+    },
+    {
+      "key": "cityadvisor.ferry.noRiders.cause",
+      "text": "{1}개월 동안 아무도 이 노선을 이용하지 않았습니다."
+    },
+    {
+      "key": "cityadvisor.ferry.noRiders.fix",
+      "text": "한 선착장은 주거지 가까이, 다른 선착장은 일자리 가까이 옮기거나 노선을 삭제하세요."
+    },
+    {
+      "key": "cityadvisor.ferry.interval",
+      "text": "{0}분마다 배 1척"
+    },
+    {
+      "key": "cityadvisor.ferry.waitingNow",
+      "text": "대기 {0}명"
+    },
+    {
+      "key": "cityadvisor.ferry.onBoard",
+      "text": "탑승 {0}명"
+    },
+    {
+      "key": "cityadvisor.ferry.state.closing",
+      "text": "폐쇄 중"
+    },
+    {
+      "key": "cityadvisor.ferry.pierClosed",
+      "text": "이 선착장은 닫혀 있습니다."
+    },
+    {
+      "key": "cityadvisor.ferry.story",
+      "text": "페리로 출근합니다: {0}분."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v240.ferry.title",
+      "text": "페리 노선"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v240.ferry.body",
+      "text": "제 선택 모드 City Transit이 있으면 승객, 돈, 항로를 표시합니다. 없어도 City Advisor는 똑같이 작동합니다."
     }
   ]
 }

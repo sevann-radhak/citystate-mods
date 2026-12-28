@@ -6,7 +6,7 @@
     <LangVersion>9.0</LangVersion>
     <AssemblyName>CityAdvisor</AssemblyName>
     <!-- Keep in step with "version" in mod.json and the READMEs. -->
-    <Version>2.3.0</Version>
+    <Version>2.4.0</Version>
     <RootNamespace>CityAdvisor</RootNamespace>
     <Nullable>disable</Nullable>
     <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
@@ -18,6 +18,11 @@
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
     <!-- The game ships its own System.IO.Compression, and references are never copied, so the version conflict is harmless. -->
     <NoWarn>$(NoWarn);MSB3277</NoWarn>
+  </PropertyGroup>
+
+  <!-- Release has no .pdb: its full path, with the Windows user name, would go inside the DLL. -->
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <DebugType>none</DebugType>
   </PropertyGroup>
 
   <!-- Only src/ is compiled. The test project links src/Core directly. -->

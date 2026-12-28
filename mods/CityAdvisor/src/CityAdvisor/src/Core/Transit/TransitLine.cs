@@ -40,6 +40,9 @@ namespace CityAdvisor.src.Core.Transit
         public IReadOnlyList<RouteNode> Route { get; init; } = Array.Empty<RouteNode>();
 
 
+        /// <summary>Lines of another mod: a number made from every point of the route and every stop. 0 for the lines of the game.</summary>
+        public int ShapeStamp { get; init; }
+
         /// <summary>The middle of the route (the box centre), for the camera. Null without points.</summary>
         public MapPoint? Centre
         {
@@ -65,7 +68,8 @@ namespace CityAdvisor.src.Core.Transit
 
         /// <summary>A key that changes when the route or the stops change: the map layer is rebuilt only then.</summary>
         public string ShapeKey => Id + ":" + Number + ":" + Points.Count + ":" + Stops.Count + ":"
-            + (Points.Count > 0 ? Points[Points.Count - 1].X.ToString("0", System.Globalization.CultureInfo.InvariantCulture) : "-");
+            + (Points.Count > 0 ? Points[Points.Count - 1].X.ToString("0", System.Globalization.CultureInfo.InvariantCulture) : "-")
+            + (ShapeStamp != 0 ? ":" + ShapeStamp : string.Empty);
     }
 
     /// <summary>A vehicle on a line, at its place on the map now.</summary>

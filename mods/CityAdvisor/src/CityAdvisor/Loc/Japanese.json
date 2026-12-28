@@ -5863,6 +5863,134 @@
     {
       "key": "cityadvisor.whatsnew.v230.guide.body",
       "text": "手順と正確な車線が、車線エディターでも表示されたままになります。"
+    },
+    {
+      "key": "cityadvisor.ferry.title",
+      "text": "フェリー路線 ({0})"
+    },
+    {
+      "key": "cityadvisor.ferry.line",
+      "text": "フェリー {0}"
+    },
+    {
+      "key": "cityadvisor.ferry.riders",
+      "text": "利用者 {0}"
+    },
+    {
+      "key": "cityadvisor.ferry.boats",
+      "text": "船 {0}"
+    },
+    {
+      "key": "cityadvisor.ferry.piers",
+      "text": "桟橋 {0}"
+    },
+    {
+      "key": "cityadvisor.ferry.places",
+      "text": "定員 {0}"
+    },
+    {
+      "key": "cityadvisor.ferry.length",
+      "text": "{0} km"
+    },
+    {
+      "key": "cityadvisor.ferry.cost",
+      "text": "コスト {0} / 月"
+    },
+    {
+      "key": "cityadvisor.ferry.free",
+      "text": "無料乗船 · コスト {0} / 月"
+    },
+    {
+      "key": "cityadvisor.ferry.state.paused",
+      "text": "一時停止中"
+    },
+    {
+      "key": "cityadvisor.ferry.state.noRoute",
+      "text": "航路なし"
+    },
+    {
+      "key": "cityadvisor.ferry.pier",
+      "text": "フェリー桟橋"
+    },
+    {
+      "key": "cityadvisor.ferry.help",
+      "text": "<b>フェリー路線</b>\nこれらの路線と数値はフェリーMODから来ています。City Advisor は表示するだけです。フェリーMODが出さない数値は表示されません。\n路線をクリックすると地図に表示されます。桟橋にマウスを合わせると路線がわかります。\n道路、バスレーン、車庫の助言はバスだけのものです。"
+    },
+    {
+      "key": "cityadvisor.ferry.layer.lines",
+      "text": "フェリー路線"
+    },
+    {
+      "key": "cityadvisor.ferry.layer.piers",
+      "text": "フェリー桟橋"
+    },
+    {
+      "key": "cityadvisor.ferry.noRoute.title",
+      "text": "{0} に航路がありません"
+    },
+    {
+      "key": "cityadvisor.ferry.noRoute.cause",
+      "text": "船が水上で一方の桟橋からもう一方へ行けません。"
+    },
+    {
+      "key": "cityadvisor.ferry.noRoute.fix",
+      "text": "もう一方の桟橋とつながる水域に桟橋を移してください。"
+    },
+    {
+      "key": "cityadvisor.ferry.noStreet.title",
+      "text": "{0} の桟橋に道路がありません"
+    },
+    {
+      "key": "cityadvisor.ferry.noStreet.cause",
+      "text": "桟橋に届く道路がないため、住民はフェリーに行けません。"
+    },
+    {
+      "key": "cityadvisor.ferry.noStreet.fix",
+      "text": "桟橋まで道路を建設してください。場所は地図に表示されます。"
+    },
+    {
+      "key": "cityadvisor.ferry.noRiders.title",
+      "text": "{0} の利用者がいません"
+    },
+    {
+      "key": "cityadvisor.ferry.noRiders.cause",
+      "text": "{1} か月間、誰もこの路線を利用していません。"
+    },
+    {
+      "key": "cityadvisor.ferry.noRiders.fix",
+      "text": "一方の桟橋を住宅の近く、もう一方を職場の近くに移すか、路線を削除してください。"
+    },
+    {
+      "key": "cityadvisor.ferry.interval",
+      "text": "{0} 分ごとに 1 隻"
+    },
+    {
+      "key": "cityadvisor.ferry.waitingNow",
+      "text": "待っている人 {0}"
+    },
+    {
+      "key": "cityadvisor.ferry.onBoard",
+      "text": "乗船中 {0}"
+    },
+    {
+      "key": "cityadvisor.ferry.state.closing",
+      "text": "閉鎖中"
+    },
+    {
+      "key": "cityadvisor.ferry.pierClosed",
+      "text": "この桟橋は閉まっています。"
+    },
+    {
+      "key": "cityadvisor.ferry.story",
+      "text": "通勤はフェリーで {0} 分です。"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v240.ferry.title",
+      "text": "フェリー路線"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v240.ferry.body",
+      "text": "私の任意MOD City Transit があると、利用者、お金、航路を表示します。なくても City Advisor は同じように動きます。"
     }
   ]
 }

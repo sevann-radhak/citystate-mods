@@ -5810,7 +5810,7 @@
     },
     {
       "key": "cityadvisor.whatsnew.v220.story.body",
-      "text": "Klick auf eine Wohnung, dann auf Geschichte: Arbeit, Weg, Schule und was ihn bremst."
+      "text": "Klick auf eine Wohnung, dann auf Geschichte."
     },
     {
       "key": "cityadvisor.whatsnew.v221.mouse.title",
@@ -5863,6 +5863,134 @@
     {
       "key": "cityadvisor.whatsnew.v230.guide.body",
       "text": "Die Schritte und die genauen Spuren bleiben im Spureditor sichtbar."
+    },
+    {
+      "key": "cityadvisor.ferry.title",
+      "text": "Fährlinien ({0})"
+    },
+    {
+      "key": "cityadvisor.ferry.line",
+      "text": "Fähre {0}"
+    },
+    {
+      "key": "cityadvisor.ferry.riders",
+      "text": "{0} Fahrgäste"
+    },
+    {
+      "key": "cityadvisor.ferry.boats",
+      "text": "Boote: {0}"
+    },
+    {
+      "key": "cityadvisor.ferry.piers",
+      "text": "Anleger: {0}"
+    },
+    {
+      "key": "cityadvisor.ferry.places",
+      "text": "Plätze: {0}"
+    },
+    {
+      "key": "cityadvisor.ferry.length",
+      "text": "{0} km"
+    },
+    {
+      "key": "cityadvisor.ferry.cost",
+      "text": "Kosten {0} im Monat"
+    },
+    {
+      "key": "cityadvisor.ferry.free",
+      "text": "Gratisfahrt · Kosten {0} im Monat"
+    },
+    {
+      "key": "cityadvisor.ferry.state.paused",
+      "text": "pausiert"
+    },
+    {
+      "key": "cityadvisor.ferry.state.noRoute",
+      "text": "keine Route"
+    },
+    {
+      "key": "cityadvisor.ferry.pier",
+      "text": "Fähranleger"
+    },
+    {
+      "key": "cityadvisor.ferry.help",
+      "text": "<b>Fährlinien</b>\nDiese Linien und ihre Zahlen kommen von deiner Fähren-Mod. City Advisor zeigt sie nur an. Eine Zahl, die die Fähren-Mod nicht liefert, fehlt hier.\nKlicke auf eine Linie, um sie auf der Karte zu sehen. Bewege die Maus über einen Anleger, um seine Linie zu sehen.\nDie Ratschläge zu Straßen, Busspuren und Depots gelten nur für Busse."
+    },
+    {
+      "key": "cityadvisor.ferry.layer.lines",
+      "text": "Fährlinien"
+    },
+    {
+      "key": "cityadvisor.ferry.layer.piers",
+      "text": "Fähranleger"
+    },
+    {
+      "key": "cityadvisor.ferry.noRoute.title",
+      "text": "{0} hat keine Route"
+    },
+    {
+      "key": "cityadvisor.ferry.noRoute.cause",
+      "text": "Das Boot kommt über das Wasser nicht von einem Anleger zum anderen."
+    },
+    {
+      "key": "cityadvisor.ferry.noRoute.fix",
+      "text": "Verlege einen Anleger an Wasser, das mit dem anderen Anleger verbunden ist."
+    },
+    {
+      "key": "cityadvisor.ferry.noStreet.title",
+      "text": "Ein Anleger von {0} hat keine Straße"
+    },
+    {
+      "key": "cityadvisor.ferry.noStreet.cause",
+      "text": "Keine Straße führt zum Anleger, also kommt niemand zur Fähre."
+    },
+    {
+      "key": "cityadvisor.ferry.noStreet.fix",
+      "text": "Baue eine Straße zum Anleger. Die Karte zeigt den Ort."
+    },
+    {
+      "key": "cityadvisor.ferry.noRiders.title",
+      "text": "{0} hat keine Fahrgäste"
+    },
+    {
+      "key": "cityadvisor.ferry.noRiders.cause",
+      "text": "Seit {1} Monaten hat niemand die Linie genutzt."
+    },
+    {
+      "key": "cityadvisor.ferry.noRiders.fix",
+      "text": "Verlege einen Anleger in die Nähe von Wohnungen und den anderen in die Nähe von Arbeitsplätzen oder entferne die Linie."
+    },
+    {
+      "key": "cityadvisor.ferry.interval",
+      "text": "alle {0} min ein Boot"
+    },
+    {
+      "key": "cityadvisor.ferry.waitingNow",
+      "text": "wartend: {0}"
+    },
+    {
+      "key": "cityadvisor.ferry.onBoard",
+      "text": "an Bord: {0}"
+    },
+    {
+      "key": "cityadvisor.ferry.state.closing",
+      "text": "wird geschlossen"
+    },
+    {
+      "key": "cityadvisor.ferry.pierClosed",
+      "text": "Dieser Anleger ist geschlossen."
+    },
+    {
+      "key": "cityadvisor.ferry.story",
+      "text": "Der Weg führt mit der Fähre: {0} Min."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v240.ferry.title",
+      "text": "Deine Fährlinien"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v240.ferry.body",
+      "text": "Fahrgäste, Geld und Route, mit meiner optionalen Mod City Transit. City Advisor funktioniert ohne sie genauso."
     }
   ]
 }

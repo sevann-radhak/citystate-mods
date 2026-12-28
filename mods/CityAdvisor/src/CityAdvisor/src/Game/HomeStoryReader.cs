@@ -146,6 +146,7 @@ namespace CityAdvisor.src.Game
                 WorkLot = hasJob ? jobLot : -1,
                 Place = place,
                 Trip = trip,
+                WorkPath = hasJob ? hh.workPathIndex : -1,
                 TripSeconds = tripSeconds,
                 FreeSeconds = freeSeconds,
                 PrimaryLot = primaryLot,

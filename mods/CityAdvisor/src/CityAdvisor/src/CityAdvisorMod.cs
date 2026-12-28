@@ -194,6 +194,10 @@ namespace CityAdvisor.src
         private List<VehicleSnapshot> gameVehicles = new();        // 1.8.0: the game's own vehicles (the checks and the log use these)
         private List<VehicleSnapshot> outsideVehicles = new();     // 1.8.0: vehicles of another mod (fire trucks), read by ReadOutside
         private OutsideFleet outsideFleet = new();                  // 1.8.0: set when the mod starts (it logs through LogWarning)
+        private OutsideTransit outsideTransit = new();              // The ferry lines of another mod (citystate.transit.v1). Set again when the mod starts
+        private IReadOnlyList<OutsideLine> ferries = Array.Empty<OutsideLine>();   // Of the last scan. Empty without that mod: nothing about ferries shows
+        private FerryText ferryText;
+        private readonly AlertSignal alertSignal = new();           // 2.4.0: official alert counts for other mods (citystate.advisor.alerts.v1)
         private readonly FollowRelease followRelease = new();       // 1.8.0: a click on another button stops the camera follow
         private float lastOutside = -100f;
         private bool outsideParkedSeen;   // 1.8.0: a parked truck of another mod was read in this city (shows the "parked" option)
@@ -253,6 +257,8 @@ namespace CityAdvisor.src
         // IPanelHost
         CityReport IPanelHost.Report => report;
         IReadOnlyList<TransitLine> IPanelHost.TransitLines => transitLines;
+        IReadOnlyList<OutsideLine> IPanelHost.Ferries => ferries;
+        FerryText IPanelHost.FerryText => FerryWords();
         bool IPanelHost.TrafficSettling => trafficSettling;
         int IPanelHost.HighlightLine => highlightLine;
 
@@ -266,8 +272,8 @@ namespace CityAdvisor.src
             {
                 ClearVehicle();   // The camera goes to the line
                 highlightLine = lineId;
-                TransitLine line = transitLines.FirstOrDefault(l => l.Id == lineId);
-                IReadOnlyList<MapPoint> points = line?.Points;
+                TransitLine line = MapLine(lineId);
+                IReadOnlyList<MapPoint> points = line?.Points.Count > 1 ? line.Points : line?.Stops;   // A ferry line with no route: its piers
                 if (points != null && points.Count > 1)
                 {
                     // 1.5.0: the whole line on screen, beside the panel.
@@ -593,6 +599,8 @@ namespace CityAdvisor.src
 
             lotEvents = new LotEvents(null, LogWarning);   // 1.8.0
             outsideFleet = new OutsideFleet(null, LogWarning);
+            outsideTransit = new OutsideTransit(null, LogWarning);
+            SignalStep("publish", alertSignal.Publish);   // 2.4.0
             reader.HeldLots = lot => lotEvents.IsHeld(lot);   // 1.8.0: burned lots are not free land
             formatter = new TextFormatter(new GameTextSource(), key => LogWarning("Missing text key: " + key));
             texts = new ProblemTexts(formatter, GameServices.Money);
@@ -680,6 +688,7 @@ namespace CityAdvisor.src
             contractChecked = false;   // The game check runs at the first Tick of this city
             keyNoticeChecked = false;   // 1.8.1
             ResetPipeline();           // A result of the city before is dropped
+            SignalStep("clear", alertSignal.Clear);   // 2.4.0: the new city's first scan is its base
             cityReady = true;
             cityReadyAt = Time.realtimeSinceStartup;
             startupWaited = 0f;   // 1.7.0 A5: the wait for the startup window starts again in each city
@@ -755,6 +764,7 @@ namespace CityAdvisor.src
             report = Empty();
             zoneGuide = null;
             advice = new Advice[0];
+            SignalStep("clear", alertSignal.Clear);   // 2.4.0
             dirty = true;
             scanFailures = 0;
             scanPause = ScanPause;
@@ -1220,6 +1230,9 @@ namespace CityAdvisor.src
         {
             ClearVehicle();   // 1.8.0: a new city or an unload: the card, the follow and the lists of vehicles start empty
             outsideFleet.Reset();
+            outsideTransit.Reset();
+            ferries = Array.Empty<OutsideLine>();
+            hoverPiers.Clear();
             lotEvents.Reset();
             followRelease.Clear();
             gameVehicles = new List<VehicleSnapshot>();
@@ -1430,6 +1443,7 @@ namespace CityAdvisor.src
                 Diag("Roads not read: " + read.RoadError);
             }
 
+            ferries = ReadFerries();
             AnalysisInput input = new()
             {
                 Buildings = snapshots,
@@ -1438,6 +1452,8 @@ namespace CityAdvisor.src
                 Services = read.Services,
                 TransitLines = read.TransitLines,
                 PreviousTransitCounts = memory.TransitCounts,
+                Ferries = ferries,
+                PreviousFerryMonths = memory.FerryMonths,
                 GameMonth = World._ != null ? World._.totalMonths : -1,
                 Trends = cityTrends.Of(city.PopulationChange30),
                 BusAdvice = new TransitAdviceInput
@@ -1530,6 +1546,7 @@ namespace CityAdvisor.src
             report = output.Report;
             zoneGuide = output.Zone;
             advice = CardContract.Apply(output.Advice, contract);   // Without the cards of a formula that no longer matches
+            SignalStep("update", () => alertSignal.Update(advice, Time.realtimeSinceStartup));   // 2.4.0
             busResult = output.BusResult;
             foreach (CityAdvisor.src.Core.Transit.LineDetour d in busResult?.Detours ?? Array.Empty<CityAdvisor.src.Core.Transit.LineDetour>())
             {
@@ -1564,7 +1581,7 @@ namespace CityAdvisor.src
             {
                 natureSources = new NatureSource[0];
             }
-            if (highlightLine >= 0 && !linesById.ContainsKey(highlightLine))
+            if (highlightLine >= 0 && MapLine(highlightLine) == null)
             {
                 highlightLine = -1;
             }
@@ -2799,6 +2816,12 @@ namespace CityAdvisor.src
                 TransitLayerSettings s = TransitLayerSettings.For(settings.transitLayers, source.Mode);
                 list.Add(Toggle(TextKeys.LayerLines, () => s.showLines, on => s.showLines = on));
                 list.Add(Toggle(TextKeys.LayerStops, () => s.showStops, on => s.showStops = on));
+            }
+            if (ferries.Count > 0)
+            {
+                TransitLayerSettings f = TransitLayerSettings.For(settings.transitLayers, TransitMode.Ferry);
+                list.Add(Toggle(FerryKeys.LayerLines, () => f.showLines, on => f.showLines = on));
+                list.Add(Toggle(FerryKeys.LayerPiers, () => f.showStops, on => f.showStops = on));
             }
             list.Add(Toggle(TextKeys.LayerNatureSources, () => settings.showNatureSources, on => settings.showNatureSources = on));
             list.Add(Toggle(TextKeys.LayerLowNature, () => settings.showLowNature, on => settings.showLowNature = on));
@@ -4133,6 +4156,10 @@ namespace CityAdvisor.src
             {
                 return null;
             }
+            if (input.Trip == CityAdvisor.src.Core.Outcomes.StoryTrip.Bus && outsideTransit.IsFerryTrip(input.WorkPath))
+            {
+                input = input with { Trip = CityAdvisor.src.Core.Outcomes.StoryTrip.Ferry };   // The game keeps a ferry trip as a bus trip
+            }
             storyCursor.Settle(input.Position);
             homeStoryCount = input.Count;
 
@@ -4336,6 +4363,7 @@ namespace CityAdvisor.src
             hoverHomeNature.Clear();
             hoverStops.Clear();
             hoverStopAt.Clear();
+            hoverPiers.Clear();
             if (natureShown && settings.showLowNature)
             {
                 foreach ((NatureLot lot, NatureBand _) in report.Nature.Marked)
@@ -4353,6 +4381,13 @@ namespace CityAdvisor.src
                     {
                         hoverStops.Add(place);
                         hoverStopAt.Add(new Vector3(place.X, place.Y, place.Z));
+                    }
+                }
+                if (ferries.Count > 0 && TransitLayerSettings.For(settings.transitLayers, TransitMode.Ferry).showStops)
+                {
+                    foreach (OutsideLine ferry in ferries.Where(f => highlightLine < 0 || f.Shape.Id == highlightLine))
+                    {
+                        hoverPiers.AddRange(ferry.Stops.Select(s => (ferry, s, new Vector3(s.At.X, s.At.Y, s.At.Z))));
                     }
                 }
             }
@@ -4447,7 +4482,65 @@ namespace CityAdvisor.src
                     found = hoverStops[i];
                 }
             }
-            return found == null ? null : StopTooltip(found);
+            string pier = null;
+            for (int i = 0; i < hoverPiers.Count; i++)
+            {
+                Vector3 screen = cam.WorldToScreenPoint(hoverPiers[i].At);
+                if (screen.z <= 0f)
+                {
+                    continue;
+                }
+
+                float dx = screen.x - mouse.x, dy = screen.y - mouse.y;
+                float d = (dx * dx) + (dy * dy);
+                if (d < best)
+                {
+                    best = d;
+                    pier = PierTooltip(hoverPiers[i].Line, hoverPiers[i].Stop);
+                }
+            }
+            return pier ?? (found == null ? null : StopTooltip(found));
+        }
+
+        /// <summary>The ferry piers on the map now, for the mouse.</summary>
+        private readonly List<(OutsideLine Line, OutsideStop Stop, Vector3 At)> hoverPiers = new();
+
+        private string PierTooltip(OutsideLine line, OutsideStop stop)
+        {
+            IReadOnlyList<string> rows = FerryWords().Pier(line, stop);
+            string dot = "<color=#" + ColorUtility.ToHtmlStringRGB(new Color(line.Shape.R, line.Shape.G, line.Shape.B)) + ">●</color> ";
+            return "<b>" + rows[0] + "</b>\n" + dot + string.Join("\n", rows.Skip(1));
+        }
+
+        /// <summary>Made at the first use: the formatter of the mod is ready then. A new formatter gets a new one.</summary>
+        private FerryText FerryWords()
+        {
+            if (ferryText == null || !ReferenceEquals(ferryTextOf, formatter))
+            {
+                ferryTextOf = formatter;
+                ferryText = new FerryText(formatter, value => ((IPanelHost)this).Money((float)value));
+            }
+            return ferryText;
+        }
+
+        private TextFormatter ferryTextOf;
+
+        /// <summary>A line of the map by its id: a line of the game, or a ferry line of another mod. Null when it is gone.</summary>
+        private TransitLine MapLine(int id) =>
+            transitLines.FirstOrDefault(l => l.Id == id) ?? ferries.FirstOrDefault(f => f.Shape.Id == id)?.Shape;
+
+        /// <summary>The ferry lines now. An extra: an error here must not stop the scan.</summary>
+        private IReadOnlyList<OutsideLine> ReadFerries()
+        {
+            try
+            {
+                return outsideTransit.Read();
+            }
+            catch (Exception e)
+            {
+                Diag("Ferry lines not read: " + e.GetType().Name + ": " + e.Message);
+                return Array.Empty<OutsideLine>();
+            }
         }
 
         /// <summary>
@@ -4875,10 +4968,24 @@ namespace CityAdvisor.src
             }
         }
 
+        /// <summary>2.4.0: a failure of the alert signal is logged and never stops the analysis or the cards.</summary>
+        private void SignalStep(string step, Action action)
+        {
+            try
+            {
+                action();
+            }
+            catch (Exception e)
+            {
+                LogWarning("Alert signal (" + step + "): " + e.Message);
+            }
+        }
+
         private void TurnOff(string name, Func<CityAdvisor.src.Core.Robustness.ContractState, CityAdvisor.src.Core.Robustness.ContractState> change)
         {
             contract = change(contract);
             advice = CardContract.Apply(advice, contract);
+            SignalStep("recount", () => alertSignal.Recount(advice));   // 2.4.0: totals only, no new alerts
             LogWarning("Game check failed: " + name);
             dirty = true;   // The next scan builds the cards without the part that is off
         }
@@ -4992,6 +5099,10 @@ namespace CityAdvisor.src
                     {
                         failed.AddRange(bus.FailedIds);
                         LogTransitError("Transit line not read (" + source.Mode + "): " + (bus.FirstError ?? "unknown error"));
+                    }
+                    if (settings.diagnostics && source is BusTransitSource lost && lost.BrokenSteps != null && transitLog.Allow("broken", Time.unscaledTime, out _))
+                    {
+                        Diag("Bus route with a missing street: " + lost.BrokenSteps);
                     }
                 }
                 catch (Exception e)
@@ -5263,6 +5374,12 @@ namespace CityAdvisor.src
                 }
                 hash = (hash * 31) + report.Health.Homes.Count;
                 hash = (hash * 31) + transitLines.Count;
+                foreach (OutsideLine ferry in ferries)
+                {
+                    hash = (hash * 31) + ferry.Shape.Id;
+                    hash = (hash * 31) + (int)ferry.State;
+                    hash = (hash * 31) + ((ferry.Riders ?? -1) / 5);
+                }
                 return hash;
             }
         }
@@ -5420,11 +5537,12 @@ namespace CityAdvisor.src
 
             // Transit lines and stops, while the Transport card is chosen and the markers are on (F6).
             // 1.5.0: a line chosen in the panel is drawn also with the markers off: one click shows it.
-            TransitLine chosenLine = highlightLine >= 0 ? transitLines.FirstOrDefault(l => l.Id == highlightLine) : null;
-            transitShown = view.Categories.Contains(Category.Transport) && transitLines.Count > 0 && (settings.showMarkers || chosenLine != null);
+            TransitLine chosenLine = highlightLine >= 0 ? MapLine(highlightLine) : null;
+            transitShown = view.Categories.Contains(Category.Transport) && transitLines.Count + ferries.Count > 0 && (settings.showMarkers || chosenLine != null);
             if (transitShown)
             {
-                IReadOnlyList<TransitLine> drawnLines = settings.showMarkers ? transitLines : new[] { chosenLine };
+                IReadOnlyList<TransitLine> drawnLines = !settings.showMarkers ? new[] { chosenLine }
+                    : ferries.Count == 0 ? transitLines : transitLines.Concat(ferries.Select(f => f.Shape)).ToList();
                 layers.ShowLines(drawnLines, mode => TransitLayerSettings.For(settings.transitLayers, mode), highlightLine);
             }
             else

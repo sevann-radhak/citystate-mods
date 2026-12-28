@@ -5806,7 +5806,7 @@
     },
     {
       "key": "cityadvisor.whatsnew.v220.story.body",
-      "text": "Haz clic en una vivienda y en Historia: trabajo, viaje y escuela."
+      "text": "Clic en una vivienda, luego Historia."
     },
     {
       "key": "cityadvisor.whatsnew.v221.mouse.title",
@@ -5859,6 +5859,134 @@
     {
       "key": "cityadvisor.whatsnew.v230.guide.body",
       "text": "Pasos y carriles exactos, siempre visibles en el editor."
+    },
+    {
+      "key": "cityadvisor.ferry.title",
+      "text": "Líneas de ferry ({0})"
+    },
+    {
+      "key": "cityadvisor.ferry.line",
+      "text": "Ferry {0}"
+    },
+    {
+      "key": "cityadvisor.ferry.riders",
+      "text": "{0} usuarios"
+    },
+    {
+      "key": "cityadvisor.ferry.boats",
+      "text": "barcos: {0}"
+    },
+    {
+      "key": "cityadvisor.ferry.piers",
+      "text": "muelles: {0}"
+    },
+    {
+      "key": "cityadvisor.ferry.places",
+      "text": "plazas: {0}"
+    },
+    {
+      "key": "cityadvisor.ferry.length",
+      "text": "{0} km"
+    },
+    {
+      "key": "cityadvisor.ferry.cost",
+      "text": "Coste {0} al mes"
+    },
+    {
+      "key": "cityadvisor.ferry.free",
+      "text": "Viaje gratis · coste {0} al mes"
+    },
+    {
+      "key": "cityadvisor.ferry.state.paused",
+      "text": "en pausa"
+    },
+    {
+      "key": "cityadvisor.ferry.state.noRoute",
+      "text": "sin ruta"
+    },
+    {
+      "key": "cityadvisor.ferry.pier",
+      "text": "Muelle de ferry"
+    },
+    {
+      "key": "cityadvisor.ferry.help",
+      "text": "<b>Líneas de ferry</b>\nEstas líneas y sus números vienen de tu mod de ferries. City Advisor solo los muestra. Si el mod de ferries no da un número, no aparece.\nHaz clic en una línea para verla en el mapa. Pasa el ratón por un muelle para ver su línea.\nLos consejos sobre calles, carriles bus y cocheras son solo para los buses."
+    },
+    {
+      "key": "cityadvisor.ferry.layer.lines",
+      "text": "Líneas de ferry"
+    },
+    {
+      "key": "cityadvisor.ferry.layer.piers",
+      "text": "Muelles de ferry"
+    },
+    {
+      "key": "cityadvisor.ferry.noRoute.title",
+      "text": "{0} no tiene ruta"
+    },
+    {
+      "key": "cityadvisor.ferry.noRoute.cause",
+      "text": "El barco no puede ir de un muelle al otro por el agua."
+    },
+    {
+      "key": "cityadvisor.ferry.noRoute.fix",
+      "text": "Mueve un muelle a un agua que llegue hasta el otro."
+    },
+    {
+      "key": "cityadvisor.ferry.noStreet.title",
+      "text": "Un muelle de {0} no tiene calle"
+    },
+    {
+      "key": "cityadvisor.ferry.noStreet.cause",
+      "text": "Ninguna calle llega al muelle, así que la gente no puede ir al ferry."
+    },
+    {
+      "key": "cityadvisor.ferry.noStreet.fix",
+      "text": "Construye una calle hasta el muelle. El mapa muestra el lugar."
+    },
+    {
+      "key": "cityadvisor.ferry.noRiders.title",
+      "text": "{0} no tiene usuarios"
+    },
+    {
+      "key": "cityadvisor.ferry.noRiders.cause",
+      "text": "Nadie ha usado la línea en {1} meses."
+    },
+    {
+      "key": "cityadvisor.ferry.noRiders.fix",
+      "text": "Mueve un muelle cerca de viviendas y el otro cerca de empleos, o elimina la línea."
+    },
+    {
+      "key": "cityadvisor.ferry.interval",
+      "text": "un barco cada {0} min"
+    },
+    {
+      "key": "cityadvisor.ferry.waitingNow",
+      "text": "esperan: {0}"
+    },
+    {
+      "key": "cityadvisor.ferry.onBoard",
+      "text": "a bordo: {0}"
+    },
+    {
+      "key": "cityadvisor.ferry.state.closing",
+      "text": "en cierre"
+    },
+    {
+      "key": "cityadvisor.ferry.pierClosed",
+      "text": "Este muelle está cerrado."
+    },
+    {
+      "key": "cityadvisor.ferry.story",
+      "text": "El viaje es en ferry: {0} min."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v240.ferry.title",
+      "text": "Tus líneas de ferry"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v240.ferry.body",
+      "text": "Usuarios, dinero, ruta, con mi mod opcional City Transit. Sin él, City Advisor funciona igual."
     }
   ]
 }

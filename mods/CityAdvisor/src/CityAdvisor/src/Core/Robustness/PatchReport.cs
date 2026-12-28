@@ -46,6 +46,13 @@ namespace CityAdvisor.src.Core.Robustness
         /// <summary>Longest mod name shown. A longer name is cut, not dropped.</summary>
         public const int MaxNameLength = 40;
 
+        /// <summary>
+        /// True for a patch that is known not to change what City Advisor reads: City Transit changes these two methods for its ferry
+        /// trips only, so it is not named as a mod that changes the rules.
+        /// </summary>
+        public static bool IsKnownSafe(string assembly, string method) =>
+            assembly == "CityTransit" && (method == "GetPathTravelTime" || method == "CountBusRiders");
+
         private static readonly Regex Tags = new Regex("<[^>]*>", RegexOptions.Compiled);
         private static readonly Regex Spaces = new Regex(@"\s+", RegexOptions.Compiled);
 

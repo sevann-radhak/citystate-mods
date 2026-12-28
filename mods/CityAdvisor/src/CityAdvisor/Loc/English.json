@@ -5806,7 +5806,7 @@
     },
     {
       "key": "cityadvisor.whatsnew.v220.story.body",
-      "text": "Click a home, then Story: work, trip, school and what holds it back."
+      "text": "Click a home, then Story."
     },
     {
       "key": "cityadvisor.whatsnew.v221.mouse.title",
@@ -5859,6 +5859,134 @@
     {
       "key": "cityadvisor.whatsnew.v230.guide.body",
       "text": "Steps and exact lanes stay visible in the lane editor."
+    },
+    {
+      "key": "cityadvisor.ferry.title",
+      "text": "Ferry lines ({0})"
+    },
+    {
+      "key": "cityadvisor.ferry.line",
+      "text": "Ferry {0}"
+    },
+    {
+      "key": "cityadvisor.ferry.riders",
+      "text": "{0} riders"
+    },
+    {
+      "key": "cityadvisor.ferry.boats",
+      "text": "boats: {0}"
+    },
+    {
+      "key": "cityadvisor.ferry.piers",
+      "text": "piers: {0}"
+    },
+    {
+      "key": "cityadvisor.ferry.places",
+      "text": "places: {0}"
+    },
+    {
+      "key": "cityadvisor.ferry.length",
+      "text": "{0} km"
+    },
+    {
+      "key": "cityadvisor.ferry.cost",
+      "text": "Cost {0} a month"
+    },
+    {
+      "key": "cityadvisor.ferry.free",
+      "text": "Free rides · cost {0} a month"
+    },
+    {
+      "key": "cityadvisor.ferry.state.paused",
+      "text": "paused"
+    },
+    {
+      "key": "cityadvisor.ferry.state.noRoute",
+      "text": "no route"
+    },
+    {
+      "key": "cityadvisor.ferry.pier",
+      "text": "Ferry pier"
+    },
+    {
+      "key": "cityadvisor.ferry.help",
+      "text": "<b>Ferry lines</b>\nThese lines and their numbers come from your ferry mod. City Advisor only shows them. A number that the ferry mod does not give is left out.\nClick a line to see it on the map. Move the mouse over a pier to see its line.\nThe advice about streets, bus lanes and depots is for buses only."
+    },
+    {
+      "key": "cityadvisor.ferry.layer.lines",
+      "text": "Ferry lines"
+    },
+    {
+      "key": "cityadvisor.ferry.layer.piers",
+      "text": "Ferry piers"
+    },
+    {
+      "key": "cityadvisor.ferry.noRoute.title",
+      "text": "{0} has no route"
+    },
+    {
+      "key": "cityadvisor.ferry.noRoute.cause",
+      "text": "The boat cannot go from one pier to the other over the water."
+    },
+    {
+      "key": "cityadvisor.ferry.noRoute.fix",
+      "text": "Move a pier to water that joins the other pier."
+    },
+    {
+      "key": "cityadvisor.ferry.noStreet.title",
+      "text": "A pier of {0} has no street"
+    },
+    {
+      "key": "cityadvisor.ferry.noStreet.cause",
+      "text": "No street reaches the pier, so people cannot get to the ferry."
+    },
+    {
+      "key": "cityadvisor.ferry.noStreet.fix",
+      "text": "Build a street to the pier. The map shows the place."
+    },
+    {
+      "key": "cityadvisor.ferry.noRiders.title",
+      "text": "{0} has no riders"
+    },
+    {
+      "key": "cityadvisor.ferry.noRiders.cause",
+      "text": "Nobody has used the line in {1} months."
+    },
+    {
+      "key": "cityadvisor.ferry.noRiders.fix",
+      "text": "Move one pier near homes and the other near jobs, or remove the line."
+    },
+    {
+      "key": "cityadvisor.ferry.interval",
+      "text": "a boat every {0} min"
+    },
+    {
+      "key": "cityadvisor.ferry.waitingNow",
+      "text": "waiting: {0}"
+    },
+    {
+      "key": "cityadvisor.ferry.onBoard",
+      "text": "on board: {0}"
+    },
+    {
+      "key": "cityadvisor.ferry.state.closing",
+      "text": "closing"
+    },
+    {
+      "key": "cityadvisor.ferry.pierClosed",
+      "text": "This pier is closed."
+    },
+    {
+      "key": "cityadvisor.ferry.story",
+      "text": "The trip is by ferry: {0} min."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v240.ferry.title",
+      "text": "Your ferry lines"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v240.ferry.body",
+      "text": "Riders, money and route, with my optional mod City Transit. City Advisor works fully without it."
     }
   ]
 }

@@ -18,6 +18,12 @@ namespace CityAdvisor.src.UI
         /// <summary>The transit lines of the last scan, every mode.</summary>
         IReadOnlyList<TransitLine> TransitLines { get; }
 
+        /// <summary>The ferry lines of another mod, from the last scan. Empty without that mod: the panel shows nothing about ferries.</summary>
+        IReadOnlyList<OutsideLine> Ferries { get; }
+
+        /// <summary>The words of a ferry line.</summary>
+        FerryText FerryText { get; }
+
         /// <summary>1.6.0 §1.9.3: the last scan had bus lines and read the traffic before its first 20 passes. The list says so.</summary>
         bool TrafficSettling { get; }
 

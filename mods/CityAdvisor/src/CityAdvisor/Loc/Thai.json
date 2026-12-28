@@ -5863,6 +5863,134 @@
     {
       "key": "cityadvisor.whatsnew.v230.guide.body",
       "text": "ขั้นตอนและเลนที่ถูกต้องยังแสดงอยู่ในตัวแก้ไขเลน"
+    },
+    {
+      "key": "cityadvisor.ferry.title",
+      "text": "สายเรือข้ามฟาก ({0})"
+    },
+    {
+      "key": "cityadvisor.ferry.line",
+      "text": "เรือข้ามฟาก {0}"
+    },
+    {
+      "key": "cityadvisor.ferry.riders",
+      "text": "ผู้โดยสาร {0} คน"
+    },
+    {
+      "key": "cityadvisor.ferry.boats",
+      "text": "เรือ {0} ลำ"
+    },
+    {
+      "key": "cityadvisor.ferry.piers",
+      "text": "ท่าเรือ {0} แห่ง"
+    },
+    {
+      "key": "cityadvisor.ferry.places",
+      "text": "ที่นั่ง {0}"
+    },
+    {
+      "key": "cityadvisor.ferry.length",
+      "text": "{0} กม."
+    },
+    {
+      "key": "cityadvisor.ferry.cost",
+      "text": "ค่าใช้จ่าย {0} ต่อเดือน"
+    },
+    {
+      "key": "cityadvisor.ferry.free",
+      "text": "โดยสารฟรี · ค่าใช้จ่าย {0} ต่อเดือน"
+    },
+    {
+      "key": "cityadvisor.ferry.state.paused",
+      "text": "หยุดชั่วคราว"
+    },
+    {
+      "key": "cityadvisor.ferry.state.noRoute",
+      "text": "ไม่มีเส้นทาง"
+    },
+    {
+      "key": "cityadvisor.ferry.pier",
+      "text": "ท่าเรือข้ามฟาก"
+    },
+    {
+      "key": "cityadvisor.ferry.help",
+      "text": "<b>สายเรือข้ามฟาก</b>\nสายเหล่านี้และตัวเลขมาจากม็อดเรือข้ามฟากของคุณ City Advisor เพียงแสดงให้เห็น ตัวเลขที่ม็อดเรือไม่ได้ให้จะไม่แสดง\nคลิกสายเพื่อดูบนแผนที่ เลื่อนเมาส์ไปที่ท่าเรือเพื่อดูสายของท่านั้น\nคำแนะนำเรื่องถนน เลนรถเมล์ และอู่รถ ใช้กับรถเมล์เท่านั้น"
+    },
+    {
+      "key": "cityadvisor.ferry.layer.lines",
+      "text": "สายเรือข้ามฟาก"
+    },
+    {
+      "key": "cityadvisor.ferry.layer.piers",
+      "text": "ท่าเรือข้ามฟาก"
+    },
+    {
+      "key": "cityadvisor.ferry.noRoute.title",
+      "text": "{0} ไม่มีเส้นทาง"
+    },
+    {
+      "key": "cityadvisor.ferry.noRoute.cause",
+      "text": "เรือไม่สามารถไปทางน้ำจากท่าหนึ่งถึงอีกท่าหนึ่งได้"
+    },
+    {
+      "key": "cityadvisor.ferry.noRoute.fix",
+      "text": "ย้ายท่าเรือไปยังแหล่งน้ำที่เชื่อมกับอีกท่าหนึ่ง"
+    },
+    {
+      "key": "cityadvisor.ferry.noStreet.title",
+      "text": "ท่าเรือของ {0} ไม่มีถนน"
+    },
+    {
+      "key": "cityadvisor.ferry.noStreet.cause",
+      "text": "ไม่มีถนนไปถึงท่าเรือ ผู้คนจึงไปขึ้นเรือไม่ได้"
+    },
+    {
+      "key": "cityadvisor.ferry.noStreet.fix",
+      "text": "สร้างถนนไปยังท่าเรือ แผนที่แสดงตำแหน่งไว้"
+    },
+    {
+      "key": "cityadvisor.ferry.noRiders.title",
+      "text": "{0} ไม่มีผู้โดยสาร"
+    },
+    {
+      "key": "cityadvisor.ferry.noRiders.cause",
+      "text": "ไม่มีใครใช้สายนี้มา {1} เดือน"
+    },
+    {
+      "key": "cityadvisor.ferry.noRiders.fix",
+      "text": "ย้ายท่าหนึ่งไปใกล้ที่อยู่อาศัย และอีกท่าไปใกล้ที่ทำงาน หรือลบสายนี้"
+    },
+    {
+      "key": "cityadvisor.ferry.interval",
+      "text": "มีเรือทุก {0} นาที"
+    },
+    {
+      "key": "cityadvisor.ferry.waitingNow",
+      "text": "รออยู่ {0} คน"
+    },
+    {
+      "key": "cityadvisor.ferry.onBoard",
+      "text": "บนเรือ {0} คน"
+    },
+    {
+      "key": "cityadvisor.ferry.state.closing",
+      "text": "กำลังปิด"
+    },
+    {
+      "key": "cityadvisor.ferry.pierClosed",
+      "text": "ท่าเรือนี้ปิดอยู่"
+    },
+    {
+      "key": "cityadvisor.ferry.story",
+      "text": "การเดินทางโดยเรือข้ามฟาก: {0} นาที"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v240.ferry.title",
+      "text": "สายเรือข้ามฟากของคุณ"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v240.ferry.body",
+      "text": "ผู้โดยสาร เงิน และเส้นทาง เมื่อมีม็อดเสริม City Transit ของฉัน ถ้าไม่มี City Advisor ก็ทำงานเหมือนเดิม"
     }
   ]
 }

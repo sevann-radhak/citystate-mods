@@ -120,7 +120,7 @@ namespace CityAdvisor.src.UI
             }
         }
 
-        /// <summary>The number of critical problems on the icon: a red disc with the count. Hidden at 0.</summary>
+        /// <summary>The number of problems (Warning and Critical cards) on the icon: a red disc with the count. Hidden at 0.</summary>
         public void SetBadge(int count)
         {
             if (iconButton == null)

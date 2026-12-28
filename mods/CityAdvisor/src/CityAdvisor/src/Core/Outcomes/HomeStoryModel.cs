@@ -144,6 +144,9 @@ namespace CityAdvisor.src.Core.Outcomes
                 case StoryTrip.Bus:
                     sentences.Add(text.Get(StoryKeys.TripBus, minutes.Value));
                     break;
+                case StoryTrip.Ferry:
+                    sentences.Add(text.Get(CityAdvisor.src.Core.Transit.FerryKeys.Story, minutes.Value));
+                    break;
                 case StoryTrip.Rail:
                     sentences.Add(text.Get(StoryKeys.TripRail, minutes.Value));
                     break;

@@ -10,7 +10,7 @@ namespace CityAdvisor.src.Core.Outcomes
     public enum StoryPlace { Shop, Office, Industry, Education, Hospital, Police, Fire, PublicService }
 
     /// <summary>How the household goes to work. Unknown when there is no job or the game gives no mode.</summary>
-    public enum StoryTrip { Unknown, Car, Walk, Bus, Rail }
+    public enum StoryTrip { Unknown, Car, Walk, Bus, Rail, Ferry }
 
     /// <summary>The school of the building: none, unknown, ok or full.</summary>
     public enum StorySchool { Unknown, None, Ok, Full }
@@ -53,6 +53,9 @@ namespace CityAdvisor.src.Core.Outcomes
 
         /// <summary>The way to the job. Unknown without a job.</summary>
         public StoryTrip Trip { get; init; }
+
+        /// <summary>The game's index of the path to the job (LotHousehold.workPathIndex), to ask a ferry mod about the trip. -1: none.</summary>
+        public int WorkPath { get; init; } = -1;
 
         /// <summary>The real trip in seconds. Null when the game gives none.</summary>
         public float? TripSeconds { get; init; }

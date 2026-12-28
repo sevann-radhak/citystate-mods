@@ -5810,7 +5810,7 @@
     },
     {
       "key": "cityadvisor.whatsnew.v220.story.body",
-      "text": "Clique em uma casa e em História: trabalho, viagem e escola."
+      "text": "Clique em uma casa, depois História."
     },
     {
       "key": "cityadvisor.whatsnew.v221.mouse.title",
@@ -5863,6 +5863,134 @@
     {
       "key": "cityadvisor.whatsnew.v230.guide.body",
       "text": "Os passos e as faixas exatas continuam visíveis no editor."
+    },
+    {
+      "key": "cityadvisor.ferry.title",
+      "text": "Linhas de balsa ({0})"
+    },
+    {
+      "key": "cityadvisor.ferry.line",
+      "text": "Balsa {0}"
+    },
+    {
+      "key": "cityadvisor.ferry.riders",
+      "text": "{0} passageiros"
+    },
+    {
+      "key": "cityadvisor.ferry.boats",
+      "text": "barcos: {0}"
+    },
+    {
+      "key": "cityadvisor.ferry.piers",
+      "text": "píeres: {0}"
+    },
+    {
+      "key": "cityadvisor.ferry.places",
+      "text": "lugares: {0}"
+    },
+    {
+      "key": "cityadvisor.ferry.length",
+      "text": "{0} km"
+    },
+    {
+      "key": "cityadvisor.ferry.cost",
+      "text": "Custo {0} por mês"
+    },
+    {
+      "key": "cityadvisor.ferry.free",
+      "text": "Viagem grátis · custo {0} por mês"
+    },
+    {
+      "key": "cityadvisor.ferry.state.paused",
+      "text": "em pausa"
+    },
+    {
+      "key": "cityadvisor.ferry.state.noRoute",
+      "text": "sem rota"
+    },
+    {
+      "key": "cityadvisor.ferry.pier",
+      "text": "Píer da balsa"
+    },
+    {
+      "key": "cityadvisor.ferry.help",
+      "text": "<b>Linhas de balsa</b>\nEstas linhas e seus números vêm do seu mod de balsas. O City Advisor só os mostra. Um número que o mod de balsas não informa não aparece.\nClique em uma linha para vê-la no mapa. Passe o mouse sobre um píer para ver sua linha.\nOs conselhos sobre ruas, faixas de ônibus e garagens são só para os ônibus."
+    },
+    {
+      "key": "cityadvisor.ferry.layer.lines",
+      "text": "Linhas de balsa"
+    },
+    {
+      "key": "cityadvisor.ferry.layer.piers",
+      "text": "Píeres de balsa"
+    },
+    {
+      "key": "cityadvisor.ferry.noRoute.title",
+      "text": "{0} não tem rota"
+    },
+    {
+      "key": "cityadvisor.ferry.noRoute.cause",
+      "text": "O barco não consegue ir de um píer ao outro pela água."
+    },
+    {
+      "key": "cityadvisor.ferry.noRoute.fix",
+      "text": "Mova um píer para uma água ligada ao outro píer."
+    },
+    {
+      "key": "cityadvisor.ferry.noStreet.title",
+      "text": "Um píer de {0} não tem rua"
+    },
+    {
+      "key": "cityadvisor.ferry.noStreet.cause",
+      "text": "Nenhuma rua chega ao píer, então ninguém consegue ir até a balsa."
+    },
+    {
+      "key": "cityadvisor.ferry.noStreet.fix",
+      "text": "Construa uma rua até o píer. O mapa mostra o lugar."
+    },
+    {
+      "key": "cityadvisor.ferry.noRiders.title",
+      "text": "{0} não tem passageiros"
+    },
+    {
+      "key": "cityadvisor.ferry.noRiders.cause",
+      "text": "Ninguém usou a linha em {1} meses."
+    },
+    {
+      "key": "cityadvisor.ferry.noRiders.fix",
+      "text": "Mova um píer para perto de casas e o outro para perto de empregos, ou remova a linha."
+    },
+    {
+      "key": "cityadvisor.ferry.interval",
+      "text": "um barco a cada {0} min"
+    },
+    {
+      "key": "cityadvisor.ferry.waitingNow",
+      "text": "esperando: {0}"
+    },
+    {
+      "key": "cityadvisor.ferry.onBoard",
+      "text": "a bordo: {0}"
+    },
+    {
+      "key": "cityadvisor.ferry.state.closing",
+      "text": "em fechamento"
+    },
+    {
+      "key": "cityadvisor.ferry.pierClosed",
+      "text": "Este píer está fechado."
+    },
+    {
+      "key": "cityadvisor.ferry.story",
+      "text": "O trajeto é de balsa: {0} min."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v240.ferry.title",
+      "text": "Linhas de balsa"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v240.ferry.body",
+      "text": "Passageiros, dinheiro, rota, com meu mod opcional City Transit. Sem ele, City Advisor funciona igual."
     }
   ]
 }

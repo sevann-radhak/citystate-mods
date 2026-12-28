@@ -173,7 +173,8 @@ namespace CityAdvisor.src.Game
 
             Assembly own = typeof(PatchWatch).Assembly;
             List<Patch> others = info.Prefixes.Concat(info.Postfixes).Concat(info.Transpilers).Concat(info.Finalizers)
-                .Where(p => p != null && !IsOwn(p, own))
+                .Where(p => p != null && !IsOwn(p, own)
+                    && !PatchReport.IsKnownSafe(p.PatchMethod?.DeclaringType?.Assembly?.GetName().Name, method.Name))
                 .ToList();
             if (others.Count == 0)
             {

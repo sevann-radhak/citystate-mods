@@ -5810,7 +5810,7 @@
     },
     {
       "key": "cityadvisor.whatsnew.v220.story.body",
-      "text": "Klik op een woning, dan Verhaal: werk, reis en school."
+      "text": "Klik op een woning, dan Verhaal."
     },
     {
       "key": "cityadvisor.whatsnew.v221.mouse.title",
@@ -5863,6 +5863,134 @@
     {
       "key": "cityadvisor.whatsnew.v230.guide.body",
       "text": "De stappen en de juiste rijstroken blijven zichtbaar in de rijstrookeditor."
+    },
+    {
+      "key": "cityadvisor.ferry.title",
+      "text": "Veerlijnen ({0})"
+    },
+    {
+      "key": "cityadvisor.ferry.line",
+      "text": "Veer {0}"
+    },
+    {
+      "key": "cityadvisor.ferry.riders",
+      "text": "{0} reizigers"
+    },
+    {
+      "key": "cityadvisor.ferry.boats",
+      "text": "boten: {0}"
+    },
+    {
+      "key": "cityadvisor.ferry.piers",
+      "text": "steigers: {0}"
+    },
+    {
+      "key": "cityadvisor.ferry.places",
+      "text": "plaatsen: {0}"
+    },
+    {
+      "key": "cityadvisor.ferry.length",
+      "text": "{0} km"
+    },
+    {
+      "key": "cityadvisor.ferry.cost",
+      "text": "Kosten {0} per maand"
+    },
+    {
+      "key": "cityadvisor.ferry.free",
+      "text": "Gratis reizen · kosten {0} per maand"
+    },
+    {
+      "key": "cityadvisor.ferry.state.paused",
+      "text": "gepauzeerd"
+    },
+    {
+      "key": "cityadvisor.ferry.state.noRoute",
+      "text": "geen route"
+    },
+    {
+      "key": "cityadvisor.ferry.pier",
+      "text": "Veersteiger"
+    },
+    {
+      "key": "cityadvisor.ferry.help",
+      "text": "<b>Veerlijnen</b>\nDeze lijnen en hun cijfers komen van je veerbootmod. City Advisor toont ze alleen. Een cijfer dat de veerbootmod niet geeft, ontbreekt hier.\nKlik op een lijn om hem op de kaart te zien. Beweeg de muis over een steiger om de lijn te zien.\nHet advies over straten, busbanen en remises geldt alleen voor bussen."
+    },
+    {
+      "key": "cityadvisor.ferry.layer.lines",
+      "text": "Veerlijnen"
+    },
+    {
+      "key": "cityadvisor.ferry.layer.piers",
+      "text": "Veersteigers"
+    },
+    {
+      "key": "cityadvisor.ferry.noRoute.title",
+      "text": "{0} heeft geen route"
+    },
+    {
+      "key": "cityadvisor.ferry.noRoute.cause",
+      "text": "De boot kan niet over het water van de ene steiger naar de andere."
+    },
+    {
+      "key": "cityadvisor.ferry.noRoute.fix",
+      "text": "Verplaats een steiger naar water dat met de andere steiger verbonden is."
+    },
+    {
+      "key": "cityadvisor.ferry.noStreet.title",
+      "text": "Een steiger van {0} heeft geen straat"
+    },
+    {
+      "key": "cityadvisor.ferry.noStreet.cause",
+      "text": "Geen straat komt bij de steiger, dus niemand kan de veerboot bereiken."
+    },
+    {
+      "key": "cityadvisor.ferry.noStreet.fix",
+      "text": "Bouw een straat naar de steiger. De kaart toont de plek."
+    },
+    {
+      "key": "cityadvisor.ferry.noRiders.title",
+      "text": "{0} heeft geen reizigers"
+    },
+    {
+      "key": "cityadvisor.ferry.noRiders.cause",
+      "text": "Niemand heeft de lijn in {1} maanden gebruikt."
+    },
+    {
+      "key": "cityadvisor.ferry.noRiders.fix",
+      "text": "Zet de ene steiger dicht bij woningen en de andere dicht bij banen, of verwijder de lijn."
+    },
+    {
+      "key": "cityadvisor.ferry.interval",
+      "text": "elke {0} min een boot"
+    },
+    {
+      "key": "cityadvisor.ferry.waitingNow",
+      "text": "wachtend: {0}"
+    },
+    {
+      "key": "cityadvisor.ferry.onBoard",
+      "text": "aan boord: {0}"
+    },
+    {
+      "key": "cityadvisor.ferry.state.closing",
+      "text": "wordt gesloten"
+    },
+    {
+      "key": "cityadvisor.ferry.pierClosed",
+      "text": "Deze steiger is gesloten."
+    },
+    {
+      "key": "cityadvisor.ferry.story",
+      "text": "De reis gaat met de veerboot: {0} min."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v240.ferry.title",
+      "text": "Je veerlijnen"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v240.ferry.body",
+      "text": "Reizigers, geld, route, met mijn optionele mod City Transit. Zonder werkt City Advisor hetzelfde."
     }
   ]
 }

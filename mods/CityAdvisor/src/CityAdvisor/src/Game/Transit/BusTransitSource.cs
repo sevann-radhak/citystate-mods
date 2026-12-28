@@ -1,4 +1,5 @@
 using CityAdvisor.src.Core.Transit;
+using CityAdvisor.src.Game.Fleet;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -53,11 +54,15 @@ namespace CityAdvisor.src.Game.Transit
         /// <summary>1.7.0 A2: the first error of the last read, for the log. Null when no line failed.</summary>
         public string FirstError { get; private set; }
 
+        /// <summary>2.4.0: the route steps of the last read that have no street, for the diagnostics log. Null when every route is complete.</summary>
+        public string BrokenSteps { get; private set; }
+
         public IReadOnlyList<TransitLine> ReadLines()
         {
             List<TransitLine> result = new();
             failedIds.Clear();
             FirstError = null;
+            BrokenSteps = null;
             TrafficManager tm = TrafficManager._;
             Vector2Int[][] paths = TrafficManager.allPaths;
             if (tm == null || tm.transitBusLines == null || paths == null)
@@ -104,6 +109,11 @@ namespace CityAdvisor.src.Game.Transit
                 try
                 {
                     Color colour = colours != null && colours.Length > 0 ? colours[TransitTool.GetLineColorIndex(id) % colours.Length] : Color.white;
+                    List<MapPoint> points = CachedPoints(id, paths[id], out int broken);
+                    if (broken > 0)
+                    {
+                        BrokenSteps = (BrokenSteps == null ? string.Empty : BrokenSteps + "; ") + "line " + (i + 1) + ": " + broken + " steps, " + BrokenNote(paths[id]);
+                    }
                     result.Add(new TransitLine
                     {
                         Id = id,
@@ -112,12 +122,13 @@ namespace CityAdvisor.src.Game.Transit
                         R = colour.r,
                         G = colour.g,
                         B = colour.b,
-                        Points = CachedPoints(id, paths[id]),
+                        Points = points,
                         Stops = stops.TryGetValue(id, out List<MapPoint> s) ? s : new List<MapPoint>(),
                         StopRoads = stopRoadCache != null && stopRoadCache.TryGetValue(id, out List<int> sr) ? sr : new List<int>(),
                         Stats = stats.TryGetValue(id, out TransitLineStats st) ? st : null,
-                        Loss = RouteLoss(paths[id]),
-                        Route = RouteNodes(paths[id], StopRoadsOf(id)),   // 1.5.0 P5
+                        // 2.4.0: with a missing street the line stays on the map and in the list, but its route gives no speed and no advice.
+                        Loss = broken > 0 ? null : RouteLoss(paths[id]),
+                        Route = broken > 0 ? Array.Empty<RouteNode>() : RouteNodes(paths[id], StopRoadsOf(id)),   // 1.5.0 P5
                     });
                 }
                 catch (Exception e)
@@ -707,15 +718,19 @@ namespace CityAdvisor.src.Game.Transit
 
         /// <summary>The route points of a line, sampled again only when its path changed.</summary>
 
-        private List<MapPoint> CachedPoints(int id, Vector2Int[] path)
+        private List<MapPoint> CachedPoints(int id, Vector2Int[] path, out int broken)
         {
+            broken = 0;
             int signature = PathSignature(path);
             if (lineCache.TryGetValue(id, out CachedLine cached) && cached.Signature == signature)
             {
                 return cached.Points;
             }
-            List<MapPoint> points = LinePoints(path);
-            lineCache[id] = new CachedLine { Signature = signature, Points = points };
+            List<MapPoint> points = LinePoints(path, out broken);
+            if (broken == 0)   // A broken shape is read again at each scan, so it is right as soon as the game repairs the route
+            {
+                lineCache[id] = new CachedLine { Signature = signature, Points = points };
+            }
             return points;
         }
 
@@ -853,9 +868,14 @@ namespace CityAdvisor.src.Game.Transit
             }
         }
 
-        /// <summary>The route as the game draws it (TransitTool.BuildLinePoints).</summary>
-        public static List<MapPoint> LinePoints(Vector2Int[] path)
+        /// <summary>
+        /// The route as the game draws it (TransitTool.BuildLinePoints). 2.4.0: a step without a curve (its street is gone) is a straight
+        /// line between the places that still exist, so one step no longer takes the whole line away.
+        /// </summary>
+        /// <param name="broken">The number of those steps.</param>
+        public static List<MapPoint> LinePoints(Vector2Int[] path, out int broken)
         {
+            broken = 0;
             List<MapPoint> points = new();
             TrafficNetwork network = TrafficNetwork._;
             if (network == null || path.Length < 2)
@@ -867,7 +887,15 @@ namespace CityAdvisor.src.Game.Transit
             Vector2 lastDirection = Vector2.zero;
             for (int i = 0; i < path.Length - 1; i++)
             {
-                BezierPath bezier = network.GetBezierToOtherEnd(path[i + 1], path[i]);
+                if (!TryBezier(network, path[i + 1], path[i], out BezierPath bezier))
+                {
+                    broken++;
+                    AddPlace(points, path[i]);
+                    AddPlace(points, path[i + 1]);
+                    lastDirection = Vector2.zero;
+                    sinceLast = KeepMeters;
+                    continue;
+                }
                 float length = Utils.RoughBezierLength2D(bezier.p0, bezier.p1, bezier.p2, bezier.p3);
                 if (length < 0.01f)
                 {
@@ -896,10 +924,45 @@ namespace CityAdvisor.src.Game.Transit
                 }
             }
 
-            BezierPath last = network.GetBezierToOtherEnd(path[path.Length - 1], path[path.Length - 2]);
-            Vector3 end = last.p3;
-            points.Add(new MapPoint(end.x, end.y, end.z));
+            if (TryBezier(network, path[path.Length - 1], path[path.Length - 2], out BezierPath last))
+            {
+                points.Add(new MapPoint(last.p3.x, last.p3.y, last.p3.z));
+            }
+            else
+            {
+                AddPlace(points, path[path.Length - 1]);
+            }
             return points;
+        }
+
+        private static bool TryBezier(TrafficNetwork network, Vector2Int to, Vector2Int from, out BezierPath bezier)
+        {
+            try
+            {
+                bezier = network.GetBezierToOtherEnd(to, from);
+                return true;
+            }
+            catch (Exception)
+            {
+                bezier = default;
+                return false;
+            }
+        }
+
+        private static void AddPlace(List<MapPoint> points, Vector2Int node)
+        {
+            if (FleetReader.NodePlace(node, out Vector3 at))
+            {
+                points.Add(new MapPoint(at.x, at.y, at.z));
+            }
+        }
+
+        /// <summary>The first streets of a route that no longer exist, by their game number.</summary>
+        private static string BrokenNote(Vector2Int[] path)
+        {
+            SplineComputer[] roads = RoadManager.allRoads;
+            List<int> gone = path.Select(p => p.x).Distinct().Where(r => roads == null || r < 0 || r >= roads.Length || roads[r] == null).ToList();
+            return gone.Count == 0 ? "every street exists" : "streets gone: " + string.Join(", ", gone.Take(8));
         }
     }
 }
