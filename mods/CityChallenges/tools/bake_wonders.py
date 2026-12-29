@@ -11,13 +11,13 @@ from PIL import Image, ImageOps, ImageStat
 HEADER = 128
 # Brightness of the albedo in linear light. The sun of the game is stronger than the light of the previews.
 GAIN = {"Obelisk": 1.0, "Stonehenge": 1.0, "Lighthouse": 0.50, "Moai": 1.0, "Pisa": 0.60,
-        "Factory": 1.0, "Market": 0.85, "Offices": 1.0, "Library": 0.60, "PalmHouse": 0.45, "Arch": 0.60}
+        "Factory": 1.0, "Market": 0.85, "Offices": 1.0, "Library": 0.60, "PalmHouse": 0.45, "Arch": 0.60, "Pyramid": 0.60}
 # Parts of the albedo that keep their own brightness, in pixels of the source (left, top, right, bottom).
 # The gain of Pisa is for its white marble. Its lawn and its blades of grass must match the land around them.
 KEEP = {"Pisa": ((0, 1792, 256, 2048), (1792, 1664, 2048, 1792))}
 # Mean colour of the foot, sRGB.
 FOOT = {"Obelisk": (128, 116, 98), "Stonehenge": (112, 106, 92), "Lighthouse": (151, 139, 118), "Moai": (98, 90, 76), "Pisa": (146, 137, 120),
-        "Factory": (132, 118, 100), "Market": (150, 142, 130), "Offices": (142, 100, 82), "Library": (176, 150, 108), "PalmHouse": (170, 160, 138), "Arch": (176, 164, 140)}
+        "Factory": (132, 118, 100), "Market": (150, 142, 130), "Offices": (142, 100, 82), "Library": (176, 150, 108), "PalmHouse": (170, 160, 138), "Arch": (176, 164, 140), "Pyramid": (190, 172, 138)}
 
 # The gold top of the Obelisk. In the mask, only gold has more metal than this.
 GOLD_MASK = 200
@@ -27,7 +27,10 @@ GOLD = (178, 116, 30)
 GOLD_SPOTS, GOLD_METAL = 0.3, 165
 
 # The highest metal value of a monument's mask. Above it, the metal becomes this value: only bells and iron of Pisa.
-METAL_MAX = {"Pisa": 165, "Factory": 165, "Library": 165}
+METAL_MAX = {"Pisa": 165, "Factory": 165, "Library": 165, "Pyramid": 165}
+
+# The monuments with gold. The value is the part of albedo.jpg that is gold (left, top, right, bottom), or None for the whole picture.
+GILDED = {"Obelisk": None, "Pyramid": (1024, 0, 1536, 512)}
 
 
 def to_linear(a):
@@ -75,10 +78,18 @@ def limit_metal(mask, top):
     return Image.merge("RGBA", (metal, *rest))
 
 
-def gild(albedo, mask):
-    """Gives the gold area of the Obelisk its colour and its metal value. The spots stay, but weak."""
+def gild(albedo, mask, box=None):
+    """Gives the gold area its colour and its metal value. The spots stay, but weak. With a box, only the metal inside it is gold."""
     metal, *rest = mask.convert("RGBA").split()
     area = metal.point(lambda a: 255 if a > GOLD_MASK else 0)
+    if box is not None:
+        # The pictures are already turned over, and the mask has half the size of the albedo.
+        left, top, right, bottom = box
+        scale, high = albedo.width // mask.width, albedo.height
+        inside = tuple(v // scale for v in (left, high - bottom, right, high - top))
+        only = Image.new("L", area.size, 0)
+        only.paste(area.crop(inside), inside)
+        area = only
     metal.paste(GOLD_METAL, mask=area)
     large = area.resize(albedo.size, Image.NEAREST)
     grey = albedo.convert("L")
@@ -140,10 +151,10 @@ def main(source, target, names):
             albedo.paste(picture.crop(box), box)
         albedo = ImageOps.flip(albedo)
         mask = read(Path(source) / name / "mask.png")
+        if name in GILDED:
+            albedo, mask = gild(albedo, mask, GILDED[name])
         if name in METAL_MAX:
             mask = limit_metal(mask, METAL_MAX[name])
-        if name == "Obelisk":
-            albedo, mask = gild(albedo, mask)
         jobs = {
             "albedo.dxt1": levels(albedo, "DXT1"),
             "mask.dxt5": levels(mask, "DXT5"),

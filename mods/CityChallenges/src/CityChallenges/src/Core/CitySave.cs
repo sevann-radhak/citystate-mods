@@ -39,6 +39,17 @@ namespace CityChallenges.Core
                 m["month"] = r.Month;
                 m["withHelp"] = r.WithHelp;
                 m["fromHistory"] = r.FromHistory;
+
+                // 1.6: the month of each level, and the levels that came from the saved history. Older readers ignore them.
+                var months = new Dictionary<string, object>();
+                var historyLevels = new List<object>();
+                foreach (KeyValuePair<MedalLevel, MedalStep> step in r.Steps.OrderBy(s => (int)s.Key))
+                {
+                    months[LevelName(step.Key)] = step.Value.Month;
+                    if (step.Value.FromHistory) historyLevels.Add(LevelName(step.Key));
+                }
+                if (months.Count > 0) m["months"] = months;
+                if (historyLevels.Count > 0) m["historyLevels"] = historyLevels;
                 medals.Add(m);
             }
             root["medals"] = medals;
@@ -146,7 +157,7 @@ namespace CityChallenges.Core
                     MedalRecord existing;
                     if (result.Medals.TryGetValue(id, out existing) && existing.Level >= level) continue;
 
-                    result.Medals[id] = new MedalRecord
+                    var record = new MedalRecord
                     {
                         ChallengeId = id,
                         Level = level,
@@ -154,6 +165,9 @@ namespace CityChallenges.Core
                         WithHelp = withHelp.Value,
                         FromHistory = fromHistory.Value
                     };
+                    string stepProblem = ReadSteps(m, record);
+                    if (stepProblem != null) return stepProblem;
+                    result.Medals[id] = record;
                 }
             }
 
@@ -175,6 +189,46 @@ namespace CityChallenges.Core
                 }
             }
 
+            return null;
+        }
+
+        /// <summary>
+        /// Reads "months" and "historyLevels" of one medal (1.6). Both are optional: an older save has neither, and then
+        /// the best level with its month is the only known step. Returns the problem, or null.
+        /// </summary>
+        private static string ReadSteps(Dictionary<string, object> m, MedalRecord record)
+        {
+            object raw;
+            var historyLevels = new HashSet<MedalLevel>();
+            if (m.TryGetValue("historyLevels", out raw))
+            {
+                var list = raw as List<object>;
+                if (list == null) return "'historyLevels' of medal '" + record.ChallengeId + "' must be a list.";
+                foreach (object item in list)
+                {
+                    MedalLevel historyLevel;
+                    if (!ParseLevel(item as string, out historyLevel))
+                        return "'historyLevels' of medal '" + record.ChallengeId + "' must hold level names.";
+                    historyLevels.Add(historyLevel);
+                }
+            }
+
+            if (m.TryGetValue("months", out raw))
+            {
+                var map = raw as Dictionary<string, object>;
+                if (map == null) return "'months' of medal '" + record.ChallengeId + "' must be an object.";
+                foreach (KeyValuePair<string, object> pair in map)
+                {
+                    MedalLevel level;
+                    int month;
+                    if (!ParseLevel(pair.Key, out level) || !TryWhole(pair.Value, 0, out month))
+                        return "'months' of medal '" + record.ChallengeId + "' must map level names to whole months.";
+                    record.Steps[level] = new MedalStep(month, historyLevels.Contains(level));
+                }
+            }
+
+            if (!record.Steps.ContainsKey(record.Level))
+                record.Steps[record.Level] = new MedalStep(record.Month, record.FromHistory);
             return null;
         }
 

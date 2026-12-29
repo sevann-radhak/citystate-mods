@@ -122,6 +122,23 @@ namespace CityChallenges.Logic
         }
 
         /// <summary>
+        /// Raises the highest mayor level of the city. Each new level gets the month it was reached in (LevelMonths).
+        /// A month below 0 gives no month: then the levels are kept without one (the levels a city had at its first load).
+        /// A level that is not higher than the saved one changes nothing.
+        /// </summary>
+        public static void RaiseLevel(RewardsState state, int level, int totalMonths)
+        {
+            if (state == null) throw new ArgumentNullException("state");
+            if (level <= state.HighestLevel) return;
+            if (totalMonths >= 0)
+            {
+                for (int number = Math.Max(1, state.HighestLevel + 1); number <= level; number++)
+                    state.LevelMonths[number] = totalMonths;
+            }
+            state.HighestLevel = level;
+        }
+
+        /// <summary>
         /// The mayor level for the benefits and the choice: the higher of the file and the medals (P12).
         /// A medal level below 0 means it is not known: then the file's level counts.
         /// </summary>

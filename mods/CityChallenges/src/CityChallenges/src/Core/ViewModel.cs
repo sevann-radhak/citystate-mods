@@ -96,8 +96,10 @@ namespace CityChallenges.Core
     /// </summary>
     public static class ViewBuilder
     {
+        /// <param name="showTransit">True when the transit slot exists with at least one mod. False hides the ferry chapter,
+        /// its rows, and so its follow lines.</param>
         public static WindowView Build(ChallengeCatalog catalog, ChallengeEngine engine, CityState state,
-            CitySample current, TextTable texts)
+            CitySample current, TextTable texts, bool showTransit = true)
         {
             if (catalog == null) throw new ArgumentNullException("catalog");
             if (engine == null) throw new ArgumentNullException("engine");
@@ -108,11 +110,15 @@ namespace CityChallenges.Core
 
             var rows = new List<ChallengeRow>();
             foreach (ChallengeDefinition def in catalog.Challenges)
+            {
+                if (!showTransit && def.Chapter == TransitRules.Chapter) continue;
                 rows.Add(BuildRow(def, engine, state, current, now, texts));
+            }
 
             var chapters = new List<ChapterRow>();
             foreach (string chapterId in catalog.Challenges.Select(c => c.Chapter).Distinct())
             {
+                if (!showTransit && chapterId == TransitRules.Chapter) continue;
                 List<ChallengeRow> inChapter = rows.Where(r => r.ChapterId == chapterId).ToList();
                 int earned = inChapter.Count(r => r.Medal != MedalLevel.None);
                 chapters.Add(new ChapterRow

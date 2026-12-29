@@ -85,6 +85,9 @@ namespace CityChallenges.Game
         /// <summary>The near mesh of the last stage, in parts. Empty until all parts are made and enabled in one step.</summary>
         public readonly List<Renderer> Close = new List<Renderer>();
 
+        /// <summary>The inside view's mesh, in parts. Empty unless the inside view is open; then it is the first level.</summary>
+        public readonly List<Renderer> Inside = new List<Renderer>();
+
         /// <summary>Every mesh and picture this model made on its own (not the shared pictures). Destroyed with it.</summary>
         public readonly List<UnityEngine.Object> Owned = new List<UnityEngine.Object>();
     }
@@ -107,6 +110,18 @@ namespace CityChallenges.Game
         {
             ShownModel now;
             return model != null && model.Root != null && shown.TryGetValue(model.Key, out now) && now == model;
+        }
+
+        /// <summary>The shown model of a monument at its last stage, with its holder. Null when there is none.</summary>
+        internal static ShownModel CompleteModelOf(string id)
+        {
+            ShownModel model;
+            if (!shown.TryGetValue(id, out model) || model.Holder == null || model.Root == null) return null;
+            foreach (MonumentModel row in MonumentModel.All)
+            {
+                if (row.Id == id) return model.Stage == row.Stages ? model : null;
+            }
+            return null;
         }
 
         /// <summary>Stone material is possible: the game's vehicle material with the slots of the stone.</summary>
@@ -376,11 +391,12 @@ namespace CityChallenges.Game
             return renderer;
         }
 
-        /// <summary>The mesh levels of the model: the close one first when it is there, then the normal and the far one.</summary>
+        /// <summary>The mesh levels of the model: the inside view first when it is open, else the close one when it is there, then the normal and the far one.</summary>
         internal static void SetLevels(ShownModel model, MonumentModel row)
         {
             var levels = new List<LOD>();
-            if (model.Close.Count > 0) levels.Add(new LOD(row.Close, model.Close.ToArray()));
+            List<Renderer> first = model.Inside.Count > 0 ? model.Inside : model.Close;
+            if (first.Count > 0) levels.Add(new LOD(row.Close, first.ToArray()));
             if (model.Near != null) levels.Add(new LOD(row.Normal, new[] { model.Near }));
             if (model.Far != null) levels.Add(new LOD(0.0001f, new[] { model.Far }));
 
@@ -439,6 +455,15 @@ namespace CityChallenges.Game
         internal const string Foot = "foot.dxt1.gz.txt";
     }
 
+    /// <summary>The result of WonderLoad.MakeParts: the parts (all disabled), whether all of them were made, the longest step in ms and the count.</summary>
+    internal sealed class PartsMade
+    {
+        public readonly List<Renderer> Parts = new List<Renderer>();
+        public bool Ready;
+        public long Longest;
+        public int Count;
+    }
+
     /// <summary>The loader of the models: a component of the wonder host, so its coroutines stop when the host goes.</summary>
     internal sealed class WonderLoad : MonoBehaviour
     {
@@ -478,7 +503,8 @@ namespace CityChallenges.Game
             string name = row.Id;
             var watch = Stopwatch.StartNew();
             bool needPictures = !WonderModel.HasPictures(name);
-            Task<Files> read = Task.Run(() => ReadStage(folder, model.Stage, needPictures));
+            bool packed = row.Packed; // read before the task: the task uses no model row
+            Task<Files> read = Task.Run(() => ReadStage(folder, model.Stage, needPictures, packed));
             yield return new WaitUntil(() => read.IsCompleted);
             if (!WonderModel.IsCurrent(model)) yield break;
             Files files = Result(read, name);
@@ -531,46 +557,26 @@ namespace CityChallenges.Game
 
             if (withClose)
             {
-                // The close mesh: only the last stage has one. It is divided into parts in a task. Each part is made in its own
-                // step, disabled. When all of them exist, they are enabled in one step and become the first level.
-                Task<List<MeshArrays>> closeRead = Task.Run(() => ReadClose(folder, model.Stage));
-                yield return new WaitUntil(() => closeRead.IsCompleted);
-                if (!WonderModel.IsCurrent(model)) yield break;
-                List<MeshArrays> closeParts = ResultOfParts(closeRead, name);
-                if (closeParts == null) yield break;
-
-                var renderers = new List<Renderer>();
-                closeCount = closeParts.Count;
-                for (int i = 0; i < closeParts.Count; i++)
-                {
-                    MeshArrays data = closeParts[i];
-                    string partName = "close " + (i + 1);
-                    step.Restart();
-                    if (!Step(name, "close part " + (i + 1), () =>
-                    {
-                        Mesh mesh = WonderModel.ToMesh(data, "CC " + name + " " + partName, readable: false);
-                        model.Owned.Add(mesh);
-                        Renderer part = WonderModel.Part(model, partName, mesh, pictures.Stone);
-                        part.enabled = false;
-                        renderers.Add(part);
-                    }, "The normal mesh stays.")) yield break;
-                    close = Math.Max(close, step.ElapsedMilliseconds);
-                    yield return null;
-                    if (!WonderModel.IsCurrent(model)) yield break;
-                }
+                // The close mesh: only the last stage has one. MakeParts reads and makes its parts, all disabled; they are enabled below in one step.
+                var made = new PartsMade();
+                yield return MakeParts(model, folder, "stage" + model.Stage + "_close.gz.txt", "close", "The normal mesh stays.",
+                    model.Owned, () => true, made);
+                if (!made.Ready) yield break;
+                close = made.Longest;
+                closeCount = made.Count;
 
                 step.Restart();
                 if (!Step(name, "close parts", () =>
                 {
                     try
                     {
-                        foreach (Renderer part in renderers) part.enabled = true;
-                        model.Close.AddRange(renderers);
+                        foreach (Renderer part in made.Parts) part.enabled = true;
+                        model.Close.AddRange(made.Parts);
                         WonderModel.SetLevels(model, row);
                     }
                     catch
                     {
-                        foreach (Renderer part in renderers) part.enabled = false;
+                        foreach (Renderer part in made.Parts) part.enabled = false;
                         model.Close.Clear();
                         throw;
                     }
@@ -583,6 +589,43 @@ namespace CityChallenges.Game
             string afterText = withClose ? ", close mesh after " + watch.ElapsedMilliseconds + " ms" : string.Empty;
             ModLog.Info("City Challenges wonder " + name + ": model ready, longest step " + longest + " ms (colour " + colour + ", mask " + mask
                 + ", far " + far + ", normal " + normal + closeText + ")" + afterText);
+        }
+
+        /// <summary>
+        /// Reads a mesh file in a task and makes its parts, one step for each frame. Each part is disabled and goes into
+        /// <paramref name="made"/>; Ready is true only when all of them exist. It stops when the model is no longer current or
+        /// <paramref name="wanted"/> is false. The meshes go into <paramref name="owned"/>. The label names the parts ("close", "inside").
+        /// </summary>
+        internal static IEnumerator MakeParts(ShownModel model, string folder, string file, string label, string stays,
+            List<UnityEngine.Object> owned, Func<bool> wanted, PartsMade made)
+        {
+            string name = model.Id;
+            Task<List<MeshArrays>> read = Task.Run(() => ReadParts(folder, file));
+            yield return new WaitUntil(() => read.IsCompleted);
+            if (!WonderModel.IsCurrent(model) || !wanted()) yield break;
+            List<MeshArrays> parts = ResultOfParts(read, name, label);
+            if (parts == null) yield break;
+
+            var step = Stopwatch.StartNew();
+            made.Count = parts.Count;
+            for (int i = 0; i < parts.Count; i++)
+            {
+                MeshArrays data = parts[i];
+                string partName = label + " " + (i + 1);
+                step.Restart();
+                if (!Step(name, label + " part " + (i + 1), () =>
+                {
+                    Mesh mesh = WonderModel.ToMesh(data, "CC " + name + " " + partName, readable: false);
+                    owned.Add(mesh);
+                    Renderer part = WonderModel.Part(model, partName, mesh, WonderModel.PicturesOf(name).Stone);
+                    part.enabled = false;
+                    made.Parts.Add(part);
+                }, stays)) yield break;
+                made.Longest = Math.Max(made.Longest, step.ElapsedMilliseconds);
+                yield return null;
+                if (!WonderModel.IsCurrent(model) || !wanted()) yield break;
+            }
+            made.Ready = true;
         }
 
         /// <summary>The albedo picture of the monument, then its foot picture: a wrong foot is one warning and the base keeps its colour.</summary>
@@ -663,12 +706,13 @@ namespace CityChallenges.Game
         }
 
         /// <summary>Reads the files of a stage. Runs in a task: no Unity call.</summary>
-        private static Files ReadStage(string folder, int stage, bool pictures)
+        private static Files ReadStage(string folder, int stage, bool pictures, bool packed)
         {
+            string ending = packed ? ".gz.txt" : ".txt";
             var files = new Files
             {
-                Near = MeshArrays.From(ReadMesh(folder, "stage" + stage + ".txt", false)),
-                Far = MeshArrays.From(ReadMesh(folder, "stage" + stage + "_far.txt", false))
+                Near = MeshArrays.From(ReadMesh(folder, "stage" + stage + ending, packed)),
+                Far = MeshArrays.From(ReadMesh(folder, "stage" + stage + "_far" + ending, packed))
             };
             if (pictures)
             {
@@ -740,16 +784,16 @@ namespace CityChallenges.Game
             }
         }
 
-        /// <summary>Reads the near mesh of a stage and divides it into parts of at most MeshParts.MaxPoints points. Runs in a task.</summary>
-        private static List<MeshArrays> ReadClose(string folder, int stage)
+        /// <summary>Reads a close (or inside) mesh file and divides it into parts of at most MeshParts.MaxPoints points. Runs in a task.</summary>
+        private static List<MeshArrays> ReadParts(string folder, string file)
         {
-            MeshData whole = ReadMesh(folder, "stage" + stage + "_close.gz.txt", true);
+            MeshData whole = ReadMesh(folder, file, true);
             var parts = new List<MeshArrays>();
             foreach (MeshData part in MeshParts.Split(whole, MeshParts.MaxPoints)) parts.Add(MeshArrays.From(part));
             return parts;
         }
 
-        private static List<MeshArrays> ResultOfParts(Task<List<MeshArrays>> task, string name)
+        private static List<MeshArrays> ResultOfParts(Task<List<MeshArrays>> task, string name, string label)
         {
             try
             {
@@ -757,7 +801,7 @@ namespace CityChallenges.Game
             }
             catch (Exception error)
             {
-                ModLog.Warning("City Challenges wonder " + name + ": the close mesh could not be read (" + error.Message + ").");
+                ModLog.Warning("City Challenges wonder " + name + ": the " + label + " mesh could not be read (" + error.Message + ").");
                 return null;
             }
         }

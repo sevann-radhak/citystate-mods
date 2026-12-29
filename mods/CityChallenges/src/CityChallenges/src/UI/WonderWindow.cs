@@ -216,6 +216,9 @@ namespace CityChallenges.UI
                     case "show":
                         buttons.Add(("show", card.ShowButton, () => Press(() => ShowMonument(id))));
                         break;
+                    case "inside":
+                        buttons.Add(("inside", card.InsideButton, () => Press(() => LookInside(id))));
+                        break;
                 }
             }
 
@@ -248,6 +251,7 @@ namespace CityChallenges.UI
         /// <summary>Runs a button's action. Any button other than "Back to normal" cancels a pending confirm.</summary>
         private static void Press(System.Action action)
         {
+            InsideView.CloseIfOpen();
             pendingBack = null;
             ModLog.Try("Wonder button", action);
         }
@@ -263,6 +267,15 @@ namespace CityChallenges.UI
             }
             pendingBack = null;
             ModLog.Try("Landmark back", () => LandmarkTool.Back(id));
+        }
+
+        /// <summary>Look inside: the view holds the camera inside the monument. Press has closed any open view already.</summary>
+        private static void LookInside(string id)
+        {
+            Close();
+            PathWindow.CloseIfOpen();
+            ChallengeWindow.CloseIfOpen();
+            InsideView.Open(id);
         }
 
         /// <summary>Show: the window closes, and the camera looks at the monument from a distance that fits its size.</summary>
@@ -287,22 +300,89 @@ namespace CityChallenges.UI
             Close();
             PathWindow.CloseIfOpen();
             ChallengeWindow.CloseIfOpen();
-            LookAt(holder.transform.position, row.Height * scale, Mathf.Max(row.MaxX - row.MinX, row.MaxZ - row.MinZ) * scale);
+            LookAt(holder.transform.position, row, scale, holder.transform.eulerAngles.y);
         }
 
         /// <summary>
-        /// The camera looks at a monument: its ground point, the height of the model and its width (both already scaled).
-        /// Used by Show and by the landmark tool when it picks a lot.
+        /// The camera looks at a monument from its free side: the front first, then the other sides. Used by Show and by the landmark
+        /// tool when it picks a lot. The yaw is the model's yaw (its front is its -Z side). Without the ray test, or on an error,
+        /// the camera keeps its own rotation, as in 1.5.
         /// </summary>
-        internal static void LookAt(Vector3 ground, float modelHeight, float width)
+        internal static void LookAt(Vector3 ground, MonumentModel row, float scale, float yaw)
         {
             Metropolis_Camera camera = Metropolis_Camera._;
-            if (camera == null) return;
+            if (camera == null || row == null) return;
             // The game keeps the look-at point at this height over the ground, so start there.
             Vector3 at = ground + Vector3.up * camera.cameraRadius;
+            float modelHeight = row.Height * scale;
+            float width = Mathf.Max(row.MaxX - row.MinX, row.MaxZ - row.MinZ) * scale;
             float fieldOfView = ShowView.FieldOfView(Metropolis_Camera.cam != null ? Metropolis_Camera.cam.projectionMatrix.m11 : 0f);
             float distance = ShowView.Distance(modelHeight, width, camera.cameraRadius, fieldOfView, ShowView.TiltDegrees);
-            camera.RestoreSavedState(at, at, distance, distance, camera.DesiredRotation, ShowView.TiltDegrees);
+
+            float turn = camera.DesiredRotation;
+            if (Raycaster._ == null)
+            {
+                ModLog.Info("City Challenges monument " + row.Id + ": no ray test; the camera keeps its rotation.");
+            }
+            else
+            {
+                try
+                {
+                    turn = FreeSide(at, ground, row, scale, yaw, modelHeight, width, distance);
+                }
+                catch (System.Exception e)
+                {
+                    ModLog.Info("City Challenges monument " + row.Id + ": side search failed (" + e.GetType().Name + "); the camera keeps its rotation.");
+                }
+            }
+            camera.RestoreSavedState(at, at, distance, distance, turn, ShowView.TiltDegrees);
+        }
+
+        /// <summary>
+        /// The rotation of the first side with 5 clear lines to the model, else the side with the most. Each direction costs 5 rays;
+        /// the search stops at the first full one (at most 60 rays). A hit is clear when it is the model's own (its box plus 1.5 m).
+        /// </summary>
+        private static float FreeSide(Vector3 at, Vector3 ground, MonumentModel row, float scale, float yaw, float modelHeight, float width, float distance)
+        {
+            var clock = System.Diagnostics.Stopwatch.StartNew();
+            LayerMask mask = Raycaster._.buildingsOnly;
+            float[] turns = ShowSide.Turns(yaw);
+            var clear = new List<int>();
+            for (int d = 0; d < turns.Length; d++)
+            {
+                ShowPoint place = ShowSide.CameraAt(new ShowPoint(at.x, at.y, at.z), turns[d], ShowView.TiltDegrees, distance);
+                Vector3 origin = new Vector3(place.X, place.Y, place.Z);
+                int count = 0;
+                foreach (ShowPoint target in ShowSide.Targets(ground.x, ground.y, ground.z, modelHeight, width, turns[d]))
+                {
+                    Vector3 end = new Vector3(target.X, target.Y, target.Z);
+                    Vector3 offset = end - origin;
+                    float length = offset.magnitude;
+                    if (length <= 0f)
+                    {
+                        count++;
+                        continue;
+                    }
+                    if (!Physics.Raycast(origin, offset / length, out RaycastHit hit, length, mask))
+                    {
+                        count++;
+                        continue;
+                    }
+                    if (ShowSide.IsOwn(hit.point.x - ground.x, hit.point.z - ground.z, yaw,
+                        row.MinX * scale, row.MaxX * scale, row.MinZ * scale, row.MaxZ * scale, ShowSide.OwnMargin))
+                    {
+                        count++;
+                    }
+                }
+                clear.Add(count);
+                if (count >= 5) break;
+            }
+
+            int best = ShowSide.Best(clear);
+            clock.Stop();
+            ModLog.Info("City Challenges monument " + row.Id + ": side " + Mathf.DeltaAngle(yaw, turns[best]).ToString("0") + " degrees from the front, "
+                + clear[best] + " of 5 lines clear, " + clock.ElapsedMilliseconds + " ms.");
+            return turns[best];
         }
 
         private static void ClearChildren(RectTransform parent)

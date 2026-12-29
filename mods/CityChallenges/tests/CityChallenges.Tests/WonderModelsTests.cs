@@ -30,7 +30,7 @@ namespace CityChallenges.Tests
                         MeshData mesh;
                         using (Stream stream = File.OpenRead(Path.Combine(dir, file)))
                         {
-                            mesh = WonderMesh.Read(stream, packed: false);
+                            mesh = WonderMesh.Read(stream, packed: file.EndsWith(".gz.txt", StringComparison.Ordinal));
                         }
                         for (int t = 0; t < mesh.Triangles.Length; t += 3)
                         {
@@ -178,7 +178,7 @@ namespace CityChallenges.Tests
                         MeshData mesh;
                         using (Stream stream = File.OpenRead(Path.Combine(folder, file)))
                         {
-                            mesh = WonderMesh.Read(stream, packed: false);
+                            mesh = WonderMesh.Read(stream, packed: file.EndsWith(".gz.txt", StringComparison.Ordinal));
                         }
                         Assert.True(mesh.Positions.Where((_, i) => i % 3 == 1).Min() >= floor - 0.0001f, row.Id + " " + file + " min " + mesh.Positions.Where((_, i) => i % 3 == 1).Min());
                     }

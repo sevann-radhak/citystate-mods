@@ -1,5 +1,7 @@
 using System.Collections.Generic;
+using System.Linq;
 using CityChallenges.Core;
+using CityChallenges.Logic;
 using Xunit;
 
 namespace CityChallenges.Tests
@@ -38,6 +40,31 @@ namespace CityChallenges.Tests
         {
             Assert.Equal(420f + Gap + 260f, WondersView.RowWidth(new List<string> { "back", "show" }, Gap));
             Assert.Equal(260f + Gap + 260f, WondersView.RowWidth(new List<string> { "move", "show" }, Gap));
+        }
+
+        [Fact]
+        public void The_pyramid_buttons_fit_the_card_when_built_and_when_complete()
+        {
+            var state = new RewardsState { HighestLevel = 8, Path = PathIds.Industry };
+            WonderFacts ready = new WonderFacts { Month = 500, TaxIncome = 3200, Balance = 300000, Presence = WonderPresence.Absent };
+            WonderCard build = WondersView.Cards(state, WonderCatalog.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(System.AppContext.BaseDirectory, "wonders.json"))), 0,
+                id => ready, TextTable.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(System.AppContext.BaseDirectory, "English.json"))),
+                x => x.ToString()).Single(c => c.Id == "pyramid");
+            Assert.True(RowWidth(build) <= RowRoom);
+            Assert.Equal(new List<string> { "build" }, WondersView.ButtonOrder(build));
+
+            state.Wonders.Add(new WonderRecord { Id = "pyramid", StartMonth = 100 });
+            var done = new WonderFacts { Month = 112, TaxIncome = 3200, Balance = 300000, Presence = WonderPresence.Unknown };
+            WonderCard show = WondersView.Cards(state, WonderCatalog.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(System.AppContext.BaseDirectory, "wonders.json"))), 0,
+                id => done, TextTable.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(System.AppContext.BaseDirectory, "English.json"))),
+                x => x.ToString()).Single(c => c.Id == "pyramid");
+            Assert.True(RowWidth(show) <= RowRoom);
+            Assert.Equal(new List<string> { "move", "show" }, WondersView.ButtonOrder(show));
+        }
+
+        private static float RowWidth(WonderCard card)
+        {
+            return WondersView.RowWidth(WondersView.ButtonOrder(card), Gap);
         }
 
         [Fact]

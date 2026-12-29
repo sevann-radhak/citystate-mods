@@ -410,7 +410,7 @@
     },
     {
       "key": "cc_guide.4",
-      "text": "Construisez des monuments et, au niveau 4, une merveille du monde. Chacun rapporte un peu chaque mois."
+      "text": "Construisez des monuments et deux merveilles du monde, aux niveaux 4 et 8. Chacun rapporte un peu chaque mois."
     },
     {
       "key": "cc_guide.next",
@@ -518,11 +518,15 @@
     },
     {
       "key": "cc_whatsnew.1",
-      "text": "Nouveau : des bâtiments emblématiques pour votre parcours, dès le niveau de maire 6. Transformez par exemple une usine normale en Usine en briques."
+      "text": "Nouveau : la Grande Pyramide, une merveille du monde au niveau de maire 8. Elle s'élève en cinq étapes, puis vous pouvez voir l'intérieur."
     },
     {
-      "key": "cc_whatsnew.income",
-      "text": "Les monuments rapportent désormais de l'argent chaque mois."
+      "key": "cc_whatsnew.from15",
+      "text": "Aussi nouveau, avec mes mods optionnels : deux défis de ferry avec City Transit, et vos médailles dans le journal de City Advisor."
+    },
+    {
+      "key": "cc_whatsnew.from14",
+      "text": "Aussi nouveau : des bâtiments emblématiques pour votre parcours, dès le niveau de maire 6. Les monuments rapportent de l'argent chaque mois."
     },
     {
       "key": "cc_path.locked",
@@ -774,15 +778,15 @@
     },
     {
       "key": "cc_whatsnew.older",
-      "text": "Aussi nouveau : les parcours dès le niveau 3, quatre monuments et le Phare d'Alexandrie. Les monuments rapportent de l'argent chaque mois."
+      "text": "Aussi nouveau : les parcours dès le niveau 3, des bâtiments emblématiques dès le niveau 6, quatre monuments et le Phare d'Alexandrie."
     },
     {
       "key": "cc_whatsnew.from13",
-      "text": "Aussi nouveau : le Moaï et la tour de Pise. Les monuments rapportent maintenant de l'argent chaque mois."
+      "text": "Aussi nouveau : le Moaï, la tour de Pise et, dès le niveau 6, des bâtiments emblématiques. Les monuments rapportent chaque mois."
     },
     {
       "key": "cc_whatsnew.from12",
-      "text": "Aussi nouveau : quatre monuments et le Phare d'Alexandrie. Ils rapportent de l'argent chaque mois."
+      "text": "Aussi nouveau : quatre monuments, le Phare d'Alexandrie et, dès le niveau 6, des bâtiments emblématiques. Les monuments rapportent chaque mois."
     },
     {
       "key": "cc_landmark.kind",
@@ -811,6 +815,10 @@
     {
       "key": "cc_wonder.arch.name",
       "text": "Arc de Triomphe"
+    },
+    {
+      "key": "cc_wonder.pyramid.name",
+      "text": "Grande Pyramide"
     },
     {
       "key": "cc_landmark.effect",
@@ -895,6 +903,74 @@
     {
       "key": "cc_notice.landmarkClosed",
       "text": "{0} est fermé. Le bénéfice du parcours s'arrête jusqu'à sa réouverture."
+    },
+    {
+      "key": "cc_wonder.readySite",
+      "text": "Construction possible maintenant. Il faut un terrain libre et sec de {0} x {1} m."
+    },
+    {
+      "key": "cc_wonder.tooSteep",
+      "text": "Trop pentu ici : {0} m de dénivelé. {1} m au maximum."
+    },
+    {
+      "key": "cc_wonder.water",
+      "text": "Une partie serait dans l'eau."
+    },
+    {
+      "key": "cc_wonder.outside",
+      "text": "Trop près du bord de la carte."
+    },
+    {
+      "key": "cc_wonder.completeInside",
+      "text": "Terminée. Vous pouvez voir l'intérieur."
+    },
+    {
+      "key": "cc_wonder.lookInside",
+      "text": "Voir l'intérieur"
+    },
+    {
+      "key": "cc_wonder.insideHint",
+      "text": "Tournez et zoomez pour regarder. Échap ferme la vue."
+    },
+    {
+      "key": "cc_chapter.on-the-water.name",
+      "text": "Sur l'eau"
+    },
+    {
+      "key": "cc_challenge.ferryriders.name",
+      "text": "Passagers de ferry"
+    },
+    {
+      "key": "cc_challenge.ferryriders.description",
+      "text": "Passagers de toutes les lignes de ferry réunies, en un mois."
+    },
+    {
+      "key": "cc_challenge.ferrylines.name",
+      "text": "Lignes de ferry actives"
+    },
+    {
+      "key": "cc_challenge.ferrylines.description",
+      "text": "Lignes de ferry avec passagers au dernier relevé mensuel."
+    },
+    {
+      "key": "cc_news.level",
+      "text": "Nouveau niveau de maire : {0}."
+    },
+    {
+      "key": "cc_news.complete",
+      "text": "Chantier terminé : {0}. La ville gagne davantage chaque mois."
+    },
+    {
+      "key": "cc_news.completeOnly",
+      "text": "Chantier terminé : {0}."
+    },
+    {
+      "key": "cc_news.path",
+      "text": "La ville a choisi une nouvelle voie : {0}."
+    },
+    {
+      "key": "cc_news.medals",
+      "text": "Nouvelles médailles cette année : {0} d'or, {1} d'argent, {2} de bronze."
     }
   ]
 }

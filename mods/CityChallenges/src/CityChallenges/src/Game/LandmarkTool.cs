@@ -112,8 +112,8 @@ namespace CityChallenges.Game
             LandmarkSpot spot = Landmarks.Spot(best, row, out lift);
             float scale = spot.Scale;
             Vector3 ground = new Vector3(best.data.center.x, best.data.height, best.data.center.z);
-            float width = Mathf.Max(row.MaxX - row.MinX, row.MaxZ - row.MinZ) * scale;
-            WonderWindow.LookAt(ground, row.Height * scale, width);
+            float yaw = Quaternion.LookRotation(best.data.lotRotation * Vector3.right, Vector3.up).eulerAngles.y;
+            WonderWindow.LookAt(ground, row, scale, yaw);
         }
 
         /// <summary>Works out what the lot under the pointer gives, once for each new lot. The text rules are in order.</summary>

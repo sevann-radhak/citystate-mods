@@ -190,6 +190,10 @@ namespace CityChallenges.Core
 
         private MedalAward Evaluate(ChallengeDefinition def, CitySample sample)
         {
+            // A transit metric without a value (no City Transit, or no count yet) does not count this month: the hold is
+            // neither moved nor reset, and nothing is hidden.
+            if (Metric.IsTransit(def.Metric) && !sample.Values.ContainsKey(def.Metric)) return null;
+
             double value;
             if (!TryRead(def.Metric, sample, out value)) return Missing(def, sample, def.Metric);
 
@@ -237,11 +241,12 @@ namespace CityChallenges.Core
             }
             if (earned == MedalLevel.None) return null;
 
-            // A medal is never taken away and is only replaced by a higher one.
+            // A medal is never taken away and is only replaced by a higher one. The steps below it are kept.
             MedalRecord current;
-            if (_state.Medals.TryGetValue(def.Id, out current) && current.Level >= earned) return null;
+            bool had = _state.Medals.TryGetValue(def.Id, out current);
+            if (had && current.Level >= earned) return null;
 
-            _state.Medals[def.Id] = new MedalRecord
+            var record = new MedalRecord
             {
                 ChallengeId = def.Id,
                 Level = earned,
@@ -249,6 +254,12 @@ namespace CityChallenges.Core
                 WithHelp = sample.WithHelp,
                 FromHistory = sample.IsHistory
             };
+            if (had)
+            {
+                foreach (KeyValuePair<MedalLevel, MedalStep> step in current.Steps) record.Steps[step.Key] = step.Value;
+            }
+            record.Steps[earned] = new MedalStep(sample.TotalMonths, sample.IsHistory);
+            _state.Medals[def.Id] = record;
             return new MedalAward(def.Id, earned, sample.TotalMonths, sample.WithHelp, sample.IsHistory);
         }
 

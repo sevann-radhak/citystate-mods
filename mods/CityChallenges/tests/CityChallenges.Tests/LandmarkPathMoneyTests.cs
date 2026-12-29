@@ -9,7 +9,7 @@ using Xunit;
 namespace CityChallenges.Tests
 {
     /// <summary>
-    /// The landmark point in the money, the prices of the six landmarks,
+    /// The landmark point in the money (the money table), the prices of the six landmarks,
     /// and the card texts in English and Spanish.
     /// </summary>
     public class LandmarkPathMoneyTests

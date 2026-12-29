@@ -42,6 +42,9 @@ namespace CityChallenges.Game
         /// <summary>The fireworks stars of the month so far. One show is launched at the end of the month, with the largest number.</summary>
         private int fireworksStars;
 
+        /// <summary>True in the month whose medal check was the first check of the city's history: its new mayor levels get no month.</summary>
+        private bool undatedLevels;
+
         /// <summary>The rules of the current city. Null when there is no city that counts medals.</summary>
         internal CityRun Run
         {
@@ -175,6 +178,9 @@ namespace CityChallenges.Game
             }
 
             run = new CityRun(catalog, state, ModLog.Info);
+
+            // The mayor level the city already has at its first load gets no month (1.6).
+            if (rewards.Usable) PathsRules.RaiseLevel(rewards, LevelNow(), -1);
             FollowPanel.Refresh();
         }
 
@@ -249,7 +255,9 @@ namespace CityChallenges.Game
                 ModLog.Try("Monument share", () => monumentPercent = MonumentIncome.Percent(rewards, CityChallengesMod.Wonders, month, WonderGame.Presence, WonderGame.Open));
                 landmarkPoint = LandmarkPoint(month);
             }
-            PathsStep step = PathsMonth.Run(rewards, reading, LevelNow(), settings.benefits, settings.showNotices, monumentPercent, landmarkPoint);
+            // A new mayor level gets this month, except in the first-check month (its levels come from the history).
+            int levelMonth = undatedLevels ? -1 : PathGame.TotalMonths();
+            PathsStep step = PathsMonth.Run(rewards, reading, LevelNow(), settings.benefits, settings.showNotices, monumentPercent, landmarkPoint, levelMonth);
 
             foreach (Notice notice in step.Notices)
             {
@@ -288,6 +296,7 @@ namespace CityChallenges.Game
         /// <summary>The medal part of one month: the live check, and the history first when it is not checked yet.</summary>
         private void CountMedals()
         {
+            undatedLevels = false;
             if (run == null || run.State.Unreadable != null) return;
 
             MonthReading live = CityReader.ReadMonth(run.LowriseHasGold);
@@ -296,6 +305,7 @@ namespace CityChallenges.Game
             List<string> chaptersBefore = ChaptersAllGold();
             int levelBefore = LevelNow();
             MonthOutcome outcome = run.Month(live.Sample, () => HistoryReader.Read(live.Sample.TotalMonths, live.Sample.WithHelp));
+            undatedLevels = outcome.FirstCheck;
             if (!outcome.Ran)
             {
                 ModLog.Info("City Challenges: month " + live.Sample.TotalMonths + " not counted: " + outcome.Note + ".");
@@ -324,7 +334,7 @@ namespace CityChallenges.Game
 
             int total = PathGame.TotalMonths();
             if (total < 0) return false;
-            rewards.HighestLevel = PathsRules.EffectiveLevel(rewards, LevelNow());
+            PathsRules.RaiseLevel(rewards, PathsRules.EffectiveLevel(rewards, LevelNow()), total);
 
             int monthsLeft;
             if (PathsRules.Check(rewards, rewards.HighestLevel, total, path, out monthsLeft) != ChoiceBlock.None) return false;

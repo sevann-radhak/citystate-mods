@@ -181,6 +181,7 @@ namespace CityChallenges.Tests
         }
 
         [Theory]
+        [InlineData("1.5")]
         [InlineData("1.4")]
         [InlineData("1.3")]
         [InlineData("1.2")]
@@ -205,7 +206,7 @@ namespace CityChallenges.Tests
         [Fact]
         public void Every_key_of_the_whats_new_card_exists_in_english()
         {
-            foreach (string seen in new[] { "1.4", "1.3", "1.2", "1.1", "", null, "0.9" })
+            foreach (string seen in new[] { "1.5", "1.4", "1.3", "1.2", "1.1", "", null, "0.9" })
             {
                 foreach (string key in CityChallenges.Logic.WhatsNewRule.KeysFor(seen))
                 {
@@ -215,18 +216,18 @@ namespace CityChallenges.Tests
         }
 
         [Fact]
-        public void The_whats_new_card_version_is_1_5()
+        public void The_whats_new_card_version_is_1_6()
         {
-            Assert.Equal("1.5", CityChallenges.Logic.WhatsNewRule.CardVersion);
-            Assert.True(CityChallenges.Logic.WhatsNewRule.Due(true, "1.4"));
-            Assert.False(CityChallenges.Logic.WhatsNewRule.Due(true, "1.5"));
-            Assert.Empty(CityChallenges.Logic.WhatsNewRule.KeysFor("1.5"));
+            Assert.Equal("1.6", CityChallenges.Logic.WhatsNewRule.CardVersion);
+            Assert.True(CityChallenges.Logic.WhatsNewRule.Due(true, "1.5"));
+            Assert.False(CityChallenges.Logic.WhatsNewRule.Due(true, "1.6"));
+            Assert.Empty(CityChallenges.Logic.WhatsNewRule.KeysFor("1.6"));
         }
 
         [Fact]
-        public void A_player_from_1_4_gets_the_new_text_and_the_income_text()
+        public void A_player_from_1_4_gets_the_new_text_and_the_text_of_1_4()
         {
-            Assert.Equal(new[] { TextKeys.WhatsNew1, TextKeys.WhatsNewIncome }, CityChallenges.Logic.WhatsNewRule.KeysFor("1.4"));
+            Assert.Equal(new[] { TextKeys.WhatsNew1, TextKeys.WhatsNewFrom14 }, CityChallenges.Logic.WhatsNewRule.KeysFor("1.4"));
         }
 
         [Fact]

@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
+using System.Linq;
 
 namespace CityChallenges.Core
 {
@@ -24,6 +26,12 @@ namespace CityChallenges.Core
     {
         /// <summary>The highest mayor level the city reached. The benefits use the higher of this and the medals.</summary>
         public int HighestLevel { get; set; }
+
+        /// <summary>
+        /// The game month each mayor level was reached in (level number to month). A level the city had at its first
+        /// load has no month. Empty at the start.
+        /// </summary>
+        public Dictionary<int, int> LevelMonths { get; } = new Dictionary<int, int>();
 
         /// <summary>The chosen path (a <see cref="PathIds"/> id), or null when the city has none yet.</summary>
         public string Path { get; set; }
@@ -94,6 +102,7 @@ namespace CityChallenges.Core
             bool anyLot = state.Wonders.Exists(w => w.Lot != null);
             root["version"] = anyLot ? Version : (state.Wonders.Count > 0 ? 2 : 1);
             root["highestLevel"] = state.HighestLevel;
+            if (state.LevelMonths.Count > 0) root["levelMonths"] = LevelMonthsObject(state.LevelMonths);
             root["path"] = state.Path;
             root["pathMonth"] = state.PathMonth;
             root["askedPath"] = state.AskedPath;
@@ -124,6 +133,33 @@ namespace CityChallenges.Core
 
             state = new RewardsState { Unreadable = raw };
             return false;
+        }
+
+        /// <summary>"levelMonths": level number (as text) to month, in level order.</summary>
+        private static Dictionary<string, object> LevelMonthsObject(Dictionary<int, int> months)
+        {
+            var map = new Dictionary<string, object>();
+            foreach (KeyValuePair<int, int> pair in months.OrderBy(p => p.Key))
+                map[pair.Key.ToString(CultureInfo.InvariantCulture)] = pair.Value;
+            return map;
+        }
+
+        /// <summary>Reads "levelMonths". Returns the problem, or null.</summary>
+        private static string ReadLevelMonths(object raw, RewardsState result)
+        {
+            var map = raw as Dictionary<string, object>;
+            if (map == null) return "'levelMonths' must be an object";
+            foreach (KeyValuePair<string, object> pair in map)
+            {
+                int level;
+                if (!int.TryParse(pair.Key, NumberStyles.None, CultureInfo.InvariantCulture, out level) || level < 1)
+                    return "'levelMonths' must hold level numbers of 1 or more";
+                int month;
+                if (!TryWhole(pair.Value, 0, out month))
+                    return "'levelMonths' of level " + pair.Key + " must be a whole month of 0 or more";
+                result.LevelMonths[level] = month;
+            }
+            return null;
         }
 
         private static List<object> WonderList(List<WonderRecord> wonders)
@@ -211,6 +247,13 @@ namespace CityChallenges.Core
             {
                 if (!TryWhole(raw, 0, out level)) return "'highestLevel' must be a whole number";
                 result.HighestLevel = level;
+            }
+
+            // Optional (1.6): absent in older files, and ignored by older readers.
+            if (obj.TryGetValue("levelMonths", out raw))
+            {
+                string levelProblem = ReadLevelMonths(raw, result);
+                if (levelProblem != null) return levelProblem;
             }
 
             if (obj.TryGetValue("path", out raw) && raw != null)

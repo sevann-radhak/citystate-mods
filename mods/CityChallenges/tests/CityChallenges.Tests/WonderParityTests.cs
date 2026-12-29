@@ -59,7 +59,18 @@ Arch/stage1.txt 19818 29886 F6AAF5B3DE0CCF94
 Arch/stage1_far.txt 6750 10476 01B729ACBDD718E3
 Arch/stage2.txt 26085 45000 153D4BA116558658
 Arch/stage2_far.txt 7663 11970 68E665D2B40192E2
-Arch/stage2_close.gz.txt 198379 329997 DF12B169D0DE852A";
+Arch/stage2_close.gz.txt 198379 329997 DF12B169D0DE852A
+Pyramid/stage1.gz.txt 11602 18426 C4BF8F9A887EBA9A
+Pyramid/stage1_far.gz.txt 2767 5292 580DA1E3F207232E
+Pyramid/stage2.gz.txt 13376 21084 0B0C1289AF7DE1CB
+Pyramid/stage2_far.gz.txt 4473 7722 60B08ACE3026A1AD
+Pyramid/stage3.gz.txt 17092 26658 4ACFBCB858924D42
+Pyramid/stage3_far.gz.txt 7525 11790 B04FEA84E6D4EAF3
+Pyramid/stage4.gz.txt 18717 29934 DD90B6E9296EA1C6
+Pyramid/stage4_far.gz.txt 7193 11640 AD22F7D42FC4660E
+Pyramid/stage5.gz.txt 7927 15852 4B5966148A7E30B5
+Pyramid/stage5_far.gz.txt 2871 5754 276EC587F8D7B687
+Pyramid/stage5_close.gz.txt 165556 256641 B027AC4C4713B79B";
 
         [Fact]
         public void Every_mesh_file_of_the_monuments_reads_to_the_same_mesh()

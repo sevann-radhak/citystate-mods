@@ -37,6 +37,9 @@ namespace CityChallenges.Core
         /// <summary>The show button text. Null when the card has none.</summary>
         public string ShowButton { get; set; }
 
+        /// <summary>The "Look inside" button text. Null when the card has none (only a complete monument with an inside view).</summary>
+        public string InsideButton { get; set; }
+
         /// <summary>The back button of a real landmark ("Back to normal" or its confirm text). Null for the others.</summary>
         public string BackButton { get; set; }
 
@@ -61,7 +64,10 @@ namespace CityChallenges.Core
         /// <summary>The height of a card of a slab monument.</summary>
         public const float SlabCardHeight = 242f;
 
-        /// <summary>The height of a card of a real landmark: its status and effect texts take more lines.</summary>
+        /// <summary>
+        /// The height of a card of a real landmark, and of a monument that needs a large site (its texts take more lines).
+        /// The height does not change between the states of one card.
+        /// </summary>
         public const float LandmarkCardHeight = 322f;
 
         /// <summary>
@@ -78,7 +84,7 @@ namespace CityChallenges.Core
 
         /// <summary>
         /// The buttons of a card, from the right: the first one is at the right edge. A real landmark: Back, then Show.
-        /// A slab: Move, then Show. A card to build: Build alone. Only the buttons that the card has.
+        /// A slab: Move, then Show, then Look inside (the leftmost). A card to build: Build alone. Only the buttons that the card has.
         /// </summary>
         public static List<string> ButtonOrder(WonderCard card)
         {
@@ -88,6 +94,7 @@ namespace CityChallenges.Core
             if (card.BackButton != null) order.Add("back");
             if (card.MoveButton != null) order.Add("move");
             if (card.ShowButton != null) order.Add("show");
+            if (card.InsideButton != null) order.Add("inside");
             return order;
         }
 
@@ -183,7 +190,7 @@ namespace CityChallenges.Core
 
         /// <summary>
         /// The card of the line, by the first rule that finds one: Building; Ready (highest level); NoMoney (highest level);
-        /// NeedsPath; Locked (lowest level); NotKnown (first card of the file); else the last card.
+        /// NeedsPath; Closed (highest level); Locked (lowest level); NotKnown (first card of the file); else the last card.
         /// </summary>
         private static WonderCard Shown(List<WonderCard> cards)
         {
@@ -191,6 +198,8 @@ namespace CityChallenges.Core
                 ?? Pick(cards, WonderStatus.Ready, true)
                 ?? Pick(cards, WonderStatus.NoMoney, true)
                 ?? Pick(cards, WonderStatus.NeedsPath, true)
+                // A closed landmark building comes before a locked wonder: a closed building costs the path benefit.
+                ?? Pick(cards, WonderStatus.Closed, true)
                 ?? Pick(cards, WonderStatus.Locked, false)
                 ?? First(cards, WonderStatus.NotKnown)
                 ?? cards[cards.Count - 1];
@@ -242,6 +251,7 @@ namespace CityChallenges.Core
                 return landmark;
             }
 
+            MonumentModel site = SiteOf(def);
             var card = new WonderCard
             {
                 Id = def.Id,
@@ -251,7 +261,8 @@ namespace CityChallenges.Core
                 Status = status,
                 EffectText = texts.Get(def.IsMonument ? TextKeys.MonumentEffect : TextKeys.WonderEffect)
                     + "\n" + texts.Get(TextKeys.WonderIncome, IncomeText(def.IncomeShare)),
-                StatusText = string.Empty
+                StatusText = string.Empty,
+                Height = site != null ? LandmarkCardHeight : SlabCardHeight
             };
 
             switch (status)
@@ -272,7 +283,9 @@ namespace CityChallenges.Core
                     SetBuild(card, texts, false, price, money);
                     break;
                 case WonderStatus.Ready:
-                    card.StatusText = texts.Get(TextKeys.WonderReady);
+                    card.StatusText = site != null
+                        ? texts.Get(TextKeys.WonderReadySite, (int)Math.Round(site.MaxX - site.MinX), (int)Math.Round(site.MaxZ - site.MinZ))
+                        : texts.Get(TextKeys.WonderReady);
                     SetBuild(card, texts, true, price, money);
                     break;
                 case WonderStatus.Building:
@@ -280,11 +293,23 @@ namespace CityChallenges.Core
                     SetShowMove(card, texts);
                     break;
                 case WonderStatus.Complete:
-                    card.StatusText = texts.Get(def.IsMonument ? TextKeys.MonumentComplete : TextKeys.WonderComplete);
+                    card.StatusText = texts.Get(def.IsMonument || site != null ? TextKeys.MonumentComplete : TextKeys.WonderComplete);
                     SetShowMove(card, texts);
+                    if (facts.HasInside)
+                    {
+                        card.StatusText = texts.Get(TextKeys.WonderCompleteInside);
+                        card.InsideButton = texts.Get(TextKeys.WonderLookInside);
+                    }
                     break;
             }
             return card;
+        }
+
+        /// <summary>The model of a monument that needs a large free site (its ground limit is above zero). Null for the others.</summary>
+        private static MonumentModel SiteOf(WonderDefinition def)
+        {
+            MonumentModel model = MonumentModel.Find(def.Id);
+            return model != null && model.GroundLimit > 0f ? model : null;
         }
 
         /// <summary>

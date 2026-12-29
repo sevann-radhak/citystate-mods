@@ -27,6 +27,9 @@ namespace CityChallenges.Logic
 
         /// <summary>Is a real landmark open, with staff. Unknown for the others.</summary>
         public LandmarkOpen Open { get; set; } = LandmarkOpen.Unknown;
+
+        /// <summary>Has the monument an inside view that can be shown (its model and its inside file are there).</summary>
+        public bool HasInside { get; set; }
     }
 
     /// <summary>

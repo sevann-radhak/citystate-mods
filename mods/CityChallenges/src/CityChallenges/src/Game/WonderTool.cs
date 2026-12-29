@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using CityChallenges.Core;
 using CityChallenges.Logic;
@@ -28,6 +29,27 @@ namespace CityChallenges.Game
         private float savedWheel = -1f;
         private Collider[] hiddenColliders = new Collider[0];
         private bool questionOpen;
+
+        /// <summary>The model row of the monument being placed: its ground limit decides whether the site is read.</summary>
+        private MonumentModel monument;
+
+        /// <summary>Decides when the site is read again while the ghost moves.</summary>
+        private SiteClock clock = new SiteClock();
+
+        /// <summary>The last read of the site. Null until the first read of a start.</summary>
+        private SiteRead? lastRead;
+
+        /// <summary>Set when the game's water test throws. All points count as dry until the next start of the tool.</summary>
+        private bool underWaterBroken;
+
+        /// <summary>The ground and water read of the site: outside the map (then nothing else is read), and the lowest and highest ground.</summary>
+        private struct SiteRead
+        {
+            public bool Outside;
+            public bool Water;
+            public double Lowest;
+            public double Highest;
+        }
 
         private void Awake()
         {
@@ -70,6 +92,10 @@ namespace CityChallenges.Game
 
             mode = next;
             id = wonderId;
+            monument = row;
+            clock = new SiteClock();
+            lastRead = null;
+            underWaterBroken = false;
             turn = next == Mode.Move ? found.data.rotation : 0f;
 
             ghost = new GameObject("CC " + wonderId + " ghost");
@@ -115,8 +141,9 @@ namespace CityChallenges.Game
             Turn();
             ghost.transform.SetPositionAndRotation(point, Quaternion.Euler(0f, turn, 0f));
 
-            bool free = !PropTool.PropOverlapsBlocker(ghost.transform, PropTool.PlacementBounds(slabMesh));
-            ShowText(free);
+            bool blocked = PropTool.PropOverlapsBlocker(ghost.transform, PropTool.PlacementBounds(slabMesh));
+            SiteResult site = Answer(point, blocked, false);
+            ShowText(site);
 
             if (Raycaster.overUI) return;
             if (SGInput._.GetSecondaryClick())
@@ -126,8 +153,11 @@ namespace CityChallenges.Game
                 return;
             }
             if (!SGInput._.GetActionDown(PlayerInputAction.PrimaryAction)) return;
-            if (!free)
+            // The place is read again on the click, so that a refusal is not a stale answer.
+            site = Answer(point, blocked, true);
+            if (site.Answer != SiteAnswer.Free)
             {
+                ShowText(site);
                 SFX._.PlayUI("wrong");
                 return;
             }
@@ -158,12 +188,87 @@ namespace CityChallenges.Game
             }
         }
 
+        /// <summary>
+        /// The answer of the place under the ghost. Without a large site: Blocked or Free, as before, and no ground is read.
+        /// With a site: the ground and water are read when a read is due (or now, on a click), then judged with this frame's blocked test.
+        /// </summary>
+        private SiteResult Answer(Vector3 point, bool blocked, bool now)
+        {
+            if (monument == null || monument.GroundLimit <= 0f)
+            {
+                return new SiteResult(blocked ? SiteAnswer.Blocked : SiteAnswer.Free, 0);
+            }
+
+            bool due = clock.Due(point.x, point.z, turn, Time.unscaledTimeAsDouble);
+            if (now || due || lastRead == null)
+            {
+                lastRead = ReadSite(point.x, point.z, turn);
+            }
+            SiteRead read = lastRead.Value;
+            return SiteRules.Judge(read.Outside, read.Water, blocked, read.Lowest, read.Highest, monument.GroundLimit);
+        }
+
+        /// <summary>
+        /// Reads the edge of the map first. Outside: no ground is read. Else the ground and the water at each point of the site.
+        /// </summary>
+        private SiteRead ReadSite(float x, float z, float yaw)
+        {
+            var read = new SiteRead();
+            SitePoint[] points = SiteRules.Points(monument, x, z, yaw);
+            if (SiteRules.IsOutside(points, SG.HALFWORLD))
+            {
+                read.Outside = true;
+                return read;
+            }
+
+            read.Lowest = double.MaxValue;
+            read.Highest = double.MinValue;
+            foreach (SitePoint p in points)
+            {
+                var world = new Vector3((float)p.X, 0f, (float)p.Z);
+                double ground = SGModEdit.GroundHeight(world);
+                if (ground < read.Lowest) read.Lowest = ground;
+                if (ground > read.Highest) read.Highest = ground;
+                if (IsUnderWater(world)) read.Water = true;
+            }
+            return read;
+        }
+
+        /// <summary>Whether the point is under water. If the game's test throws, the points count as dry until the next start.</summary>
+        private bool IsUnderWater(Vector3 world)
+        {
+            if (underWaterBroken || TerrainMaskMap._ == null) return false;
+            try
+            {
+                return TerrainMaskMap._.UnderWater(world);
+            }
+            catch (Exception e)
+            {
+                underWaterBroken = true;
+                ModLog.Info("City Challenges wonder " + id + ": the water test failed (" + e.GetType().Name + "); all points count as dry until the next start.");
+                return false;
+            }
+        }
+
+        /// <summary>The text of a place that is not free. A too steep place gives its height difference and the limit, in whole metres.</summary>
+        private string SiteText(SiteResult site)
+        {
+            switch (site.Answer)
+            {
+                case SiteAnswer.Outside: return ModTexts.Get(TextKeys.WonderOutside);
+                case SiteAnswer.Water: return ModTexts.Get(TextKeys.WonderWater);
+                case SiteAnswer.TooSteep: return ModTexts.Get(TextKeys.WonderTooSteep, site.Metres, (int)Math.Round(monument.GroundLimit));
+                default: return ModTexts.Get(TextKeys.WonderBlocked);
+            }
+        }
+
         /// <summary>The price (or the name of the move, or the reason) at the pointer.</summary>
-        private void ShowText(bool free)
+        private void ShowText(SiteResult site)
         {
             if (ToolManager._ == null || ToolManager._.propTool == null) return;
+            bool free = site.Answer == SiteAnswer.Free;
             string text;
-            if (!free) text = ModTexts.Get(TextKeys.WonderBlocked);
+            if (!free) text = SiteText(site);
             else if (mode == Mode.Move) text = ModTexts.Get(TextKeys.WonderName(id));
             else text = ModTexts.Get(TextKeys.WonderPrice, WonderMoney.Text(Price()));
             string hint = ToolManager._.Hint("proprotate", PlayerInputAction.Modifier);
@@ -312,6 +417,8 @@ namespace CityChallenges.Game
             }
             ghost = null;
             slabMesh = null;
+            monument = null;
+            lastRead = null;
             if (savedWheel >= 0f && Metropolis_Camera._ != null)
             {
                 Metropolis_Camera._.scrollwheelSensity = savedWheel;

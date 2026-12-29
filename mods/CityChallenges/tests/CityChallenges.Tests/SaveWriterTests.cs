@@ -167,12 +167,28 @@ namespace CityChallenges.Tests
         /// The medal file is locked at load and at the first save, so that save has no file.
         /// The next save copies the file of the loaded city, which is free again.
         /// </summary>
+        private static FileStream OpenExclusive(string path)
+        {
+            // A scanner or another process can hold a new file for a moment: retry for up to about 2 seconds.
+            for (int attempt = 0; ; attempt++)
+            {
+                try
+                {
+                    return new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.None);
+                }
+                catch (IOException) when (attempt < 40)
+                {
+                    System.Threading.Thread.Sleep(50);
+                }
+            }
+        }
+
         [Fact]
         public void LoadFailed_SaveAfterASaveWithNoFile_CopiesTheLoadedFile()
         {
             string loaded = Previous("medals");
             string first = Fresh();
-            using (new FileStream(loaded, FileMode.Open, FileAccess.Read, FileShare.None))
+            using (FileStream held = OpenExclusive(loaded))
             {
                 SaveResult locked = SaveWriter.Save(first, null, loaded, loaded, File.WriteAllText);
                 Assert.Equal(SaveOutcome.CopyFailed, locked.Outcome);

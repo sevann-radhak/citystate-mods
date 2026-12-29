@@ -10,7 +10,7 @@ namespace CityChallenges.Core
         public const string Name = "City Challenges";
 
         /// <summary>The version of the mod, as in mod.json and the project file (a unit test keeps them equal).</summary>
-        public const string Version = "1.5.0";
+        public const string Version = "1.6.0";
 
         /// <summary>English title of the update tutorial. Always carries the mod name and the version.</summary>
         public static string WhatsNewTitle
@@ -71,6 +71,12 @@ namespace CityChallenges.Core
         public const string Guide2 = "guide.2";
         public const string Guide3 = "guide.3";
         public const string Guide4 = "guide.4";
+        public const string NewsLevel = "news.level";
+        public const string NewsComplete = "news.complete";
+        public const string NewsCompleteOnly = "news.completeOnly";
+        public const string NewsPath = "news.path";
+        public const string NewsMedals = "news.medals";
+
         public const string GuideTitle = "guide.title";
         public const string GuideNext = "guide.next";
         public const string GuideClose = "guide.close";
@@ -91,7 +97,8 @@ namespace CityChallenges.Core
         public const string OptionYearly = "option.yearly";
         public const string WhatsNewTitle = "whatsnew.title";
         public const string WhatsNew1 = "whatsnew.1";
-        public const string WhatsNewIncome = "whatsnew.income";
+        public const string WhatsNewFrom15 = "whatsnew.from15";
+        public const string WhatsNewFrom14 = "whatsnew.from14";
         public const string WhatsNewFrom13 = "whatsnew.from13";
         public const string WhatsNewFrom12 = "whatsnew.from12";
 
@@ -128,6 +135,13 @@ namespace CityChallenges.Core
         public const string WonderChoosePlace = "wonder.choosePlace";
         public const string WonderConfirm = "wonder.confirm";
         public const string WonderBlocked = "wonder.blocked";
+        public const string WonderReadySite = "wonder.readySite";
+        public const string WonderTooSteep = "wonder.tooSteep";
+        public const string WonderWater = "wonder.water";
+        public const string WonderOutside = "wonder.outside";
+        public const string WonderCompleteInside = "wonder.completeInside";
+        public const string WonderLookInside = "wonder.lookInside";
+        public const string WonderInsideHint = "wonder.insideHint";
         public const string WonderShow = "wonder.show";
         public const string WonderMove = "wonder.move";
         public const string WonderEffect = "wonder.effect";
@@ -180,13 +194,15 @@ namespace CityChallenges.Core
             PathInterest, PathFestival, PathChangeRule, PathChangeIn, PathLimit, PathOff, PathUnreadable, PathLastInterest,
             NoticeChoosePath, NoticePathChosen, NoticeFestival, OptionBenefits,
             WonderOpen, WonderLocked, WonderNeedsPath, WonderReady, WonderBuilding, WonderComplete, WonderPrice, WonderNoMoney,
-            WonderChoosePlace, WonderConfirm, WonderBlocked, WonderShow, WonderMove, WonderEffect, WonderIncome, WonderLastIncome,
-            NoticeWonderReady, NoticeWonderDone, NoticeWonderGone, WhatsNewOlder, WhatsNewIncome, WhatsNewFrom13, WhatsNewFrom12,
+            WonderChoosePlace, WonderConfirm, WonderBlocked, WonderReadySite, WonderTooSteep, WonderWater, WonderOutside,
+            WonderCompleteInside, WonderLookInside, WonderInsideHint,
+            WonderShow, WonderMove, WonderEffect, WonderIncome, WonderLastIncome,
+            NoticeWonderReady, NoticeWonderDone, NoticeWonderGone, WhatsNewOlder, WhatsNewFrom15, WhatsNewFrom14, WhatsNewFrom13, WhatsNewFrom12,
             WonderTitle, WonderKind, MonumentKind, MonumentComplete, MonumentEffect, NoticeMonumentReady,
             LandmarkKind, LandmarkEffect, LandmarkEffectReal, LandmarkSecond, LandmarkIncomeSecond, LandmarkNeedsBuilding,
             LandmarkChoose, LandmarkConfirm, LandmarkWrongKind, LandmarkTooSmall, LandmarkNotOpen, LandmarkComplete,
             LandmarkClosed, LandmarkAsleep, LandmarkBack, LandmarkBackConfirm, NoticeLandmarkReady, NoticeLandmarkDone,
-            NoticeLandmarkClosed
+            NoticeLandmarkClosed, NewsLevel, NewsComplete, NewsCompleteOnly, NewsPath, NewsMedals
         };
 
         public static string ChallengeName(string id) { return "challenge." + id + ".name"; }

@@ -20,6 +20,7 @@ namespace CityChallenges.Game
         private static readonly Dictionary<string, Mesh> slabMeshes = new Dictionary<string, Mesh>();
         private static readonly HashSet<string> registered = new HashSet<string>();
         private static readonly HashSet<string> withModel = new HashSet<string>();
+        private static readonly HashSet<string> withInside = new HashSet<string>();
         private static readonly Dictionary<string, string> folders = new Dictionary<string, string>();
         private static GameObject host;
 
@@ -39,6 +40,12 @@ namespace CityChallenges.Game
         internal static bool ShowsModel(string id)
         {
             return withModel.Contains(id);
+        }
+
+        /// <summary>Whether the monument has its inside view: the model shows and the inside file is in the mod folder.</summary>
+        internal static bool HasInside(string id)
+        {
+            return withInside.Contains(id);
         }
 
         /// <summary>The slab mesh of a monument, as the game measured it at registration. Null when not registered.</summary>
@@ -66,6 +73,7 @@ namespace CityChallenges.Game
             host.AddComponent<WonderTool>();
             host.AddComponent<LandmarkTool>();
             host.AddComponent<WonderLoad>();
+            host.AddComponent<InsideView>();
             ModLog.Try("Monument flames", () => WonderFire.Create(host));
 
             foreach (MonumentModel row in MonumentModel.All)
@@ -121,16 +129,17 @@ namespace CityChallenges.Game
             registered.Add(row.Id);
             folders[row.Id] = folder;
             if (model) withModel.Add(row.Id);
+            if (model && row.Inside != null && System.IO.File.Exists(Path.Combine(folder, row.Inside.File))) withInside.Add(row.Id);
         }
 
-        /// <summary>The seats of a monument: the Lighthouse has twelve on its terrace, the others none.</summary>
+        /// <summary>The seats of a monument, from its model row (the Lighthouse twelve, the Pyramid twenty-four, others none).</summary>
         private static Seat[] Seats(MonumentModel row)
         {
-            if (row.Id != "lighthouse") return new Seat[0];
-            var seats = new Seat[12];
+            var seats = new Seat[row.Seats.Length];
             for (int i = 0; i < seats.Length; i++)
             {
-                seats[i] = new Seat { position = new Vector3(-20f + 3.6f * i, 0.35f, -22f), yaw = 180f };
+                SeatSpot spot = row.Seats[i];
+                seats[i] = new Seat { position = new Vector3(spot.X, spot.Y, spot.Z), yaw = spot.Yaw };
             }
             return seats;
         }
@@ -184,10 +193,12 @@ namespace CityChallenges.Game
         /// <summary>The scene unloads: the models, the prefabs, the meshes and the host (tool, loader, flames) go.</summary>
         internal static void Forget()
         {
+            InsideView.Forget();
             Landmarks.Forget();
             WonderModel.Forget();
             registered.Clear();
             withModel.Clear();
+            withInside.Clear();
             folders.Clear();
             slabMeshes.Clear();
             foreach (GameObject prefab in prefabs)

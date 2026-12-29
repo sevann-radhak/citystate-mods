@@ -14,7 +14,7 @@ namespace CityChallenges.Logic.Tests
         private static ChallengeCatalog LoadBase()
         {
             string json = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "base.json"));
-            ChallengeCatalog catalog = ChallengeCatalog.Parse(json, Metric.All);
+            ChallengeCatalog catalog = ChallengeCatalog.Parse(json, Metric.Known);
             Assert.Empty(catalog.Problems);
             return catalog;
         }

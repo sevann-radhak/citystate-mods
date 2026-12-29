@@ -38,7 +38,7 @@ namespace CityChallenges.UI
                 // The texts depend on the version seen before this one. The version is counted as seen when the card closes.
                 string[] keys = WhatsNewRule.KeysFor(settings.seenVersion);
                 Timing.Reset();
-                Open(keys);
+                Open(keys, settings.seenVersion);
             }
             catch (Exception error)
             {
@@ -62,9 +62,9 @@ namespace CityChallenges.UI
         }
 
         /// <summary>Opens the card: one window with a card for each key (the text and its picture), as the guide.</summary>
-        private static void Open(string[] keys)
+        private static void Open(string[] keys, string seenVersion)
         {
-            GuideWindow.Open(ModTexts.Get(TextKeys.WhatsNewTitle, ModInfo.Version), keys, WhatsNewRule.Pictures, MarkSeen);
+            GuideWindow.Open(ModTexts.Get(TextKeys.WhatsNewTitle, ModInfo.Version), keys, WhatsNewRule.PicturesFor(seenVersion), MarkSeen);
         }
 
         /// <summary>Runs when the card closes by the player: this version is seen.</summary>

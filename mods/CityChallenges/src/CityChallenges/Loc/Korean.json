@@ -410,7 +410,7 @@
     },
     {
       "key": "cc_guide.4",
-      "text": "기념물을 짓고, 레벨 4에서는 세계 불가사의를 지으세요. 각각 매달 조금씩 수익을 냅니다."
+      "text": "기념물을 짓고, 레벨 4와 8에서 세계 불가사의 두 개를 지으세요. 각각 매달 조금씩 수익을 냅니다."
     },
     {
       "key": "cc_guide.next",
@@ -518,11 +518,15 @@
     },
     {
       "key": "cc_whatsnew.1",
-      "text": "새 기능: 시장 레벨 6부터 도시 경로의 랜드마크를 지을 수 있습니다. 예를 들어 평범한 공장을 벽돌 공장으로 바꾸세요."
+      "text": "새 기능: 시장 레벨 8의 세계 불가사의, 대피라미드. 다섯 단계로 지어지며, 완성되면 내부를 볼 수 있습니다."
     },
     {
-      "key": "cc_whatsnew.income",
-      "text": "이제 기념물이 매달 돈을 벌어들입니다."
+      "key": "cc_whatsnew.from15",
+      "text": "제 선택형 모드와 함께하는 새 기능: City Transit의 페리 도전 과제 두 개, 그리고 City Advisor 신문에 실리는 메달."
+    },
+    {
+      "key": "cc_whatsnew.from14",
+      "text": "새로운 기능도 있습니다: 시장 레벨 6부터 도시 경로의 랜드마크. 기념물은 매달 돈을 법니다."
     },
     {
       "key": "cc_path.locked",
@@ -774,15 +778,15 @@
     },
     {
       "key": "cc_whatsnew.older",
-      "text": "새로운 기능도 있습니다: 시장 레벨 3부터 도시 경로, 기념물 네 개, 알렉산드리아 등대. 기념물은 매달 돈을 법니다."
+      "text": "새로운 기능도 있습니다: 레벨 3부터 도시 경로, 레벨 6부터 랜드마크, 기념물 네 개, 알렉산드리아 등대."
     },
     {
       "key": "cc_whatsnew.from13",
-      "text": "새로운 기능도 있습니다: 모아이와 피사의 사탑. 이제 기념물이 매달 돈을 법니다."
+      "text": "새로운 기능도 있습니다: 모아이, 피사의 사탑, 레벨 6부터 랜드마크. 기념물은 매달 돈을 법니다."
     },
     {
       "key": "cc_whatsnew.from12",
-      "text": "새로운 기능도 있습니다: 기념물 네 개와 알렉산드리아 등대. 매달 돈을 법니다."
+      "text": "새로운 기능도 있습니다: 기념물 네 개, 알렉산드리아 등대, 레벨 6부터 랜드마크. 기념물은 매달 돈을 법니다."
     },
     {
       "key": "cc_landmark.kind",
@@ -811,6 +815,10 @@
     {
       "key": "cc_wonder.arch.name",
       "text": "개선문"
+    },
+    {
+      "key": "cc_wonder.pyramid.name",
+      "text": "대피라미드"
     },
     {
       "key": "cc_landmark.effect",
@@ -895,6 +903,74 @@
     {
       "key": "cc_notice.landmarkClosed",
       "text": "{0}이(가) 폐쇄되었습니다. 다시 열릴 때까지 경로 혜택이 멈춥니다."
+    },
+    {
+      "key": "cc_wonder.readySite",
+      "text": "지금 건설할 수 있습니다. {0} x {1} m의 비어 있는 마른 땅이 필요합니다."
+    },
+    {
+      "key": "cc_wonder.tooSteep",
+      "text": "경사가 너무 심함: 높이 차 {0} m. 최대 {1} m."
+    },
+    {
+      "key": "cc_wonder.water",
+      "text": "일부가 물에 잠깁니다."
+    },
+    {
+      "key": "cc_wonder.outside",
+      "text": "지도 가장자리에 너무 가깝습니다."
+    },
+    {
+      "key": "cc_wonder.completeInside",
+      "text": "완성. 내부를 볼 수 있습니다."
+    },
+    {
+      "key": "cc_wonder.lookInside",
+      "text": "내부 보기"
+    },
+    {
+      "key": "cc_wonder.insideHint",
+      "text": "회전하고 확대해 둘러보세요. Esc 키로 닫습니다."
+    },
+    {
+      "key": "cc_chapter.on-the-water.name",
+      "text": "물 위에서"
+    },
+    {
+      "key": "cc_challenge.ferryriders.name",
+      "text": "페리 승객"
+    },
+    {
+      "key": "cc_challenge.ferryriders.description",
+      "text": "모든 페리 노선의 승객 합계(한 달 기준)."
+    },
+    {
+      "key": "cc_challenge.ferrylines.name",
+      "text": "이용객이 있는 페리 노선"
+    },
+    {
+      "key": "cc_challenge.ferrylines.description",
+      "text": "마지막 월간 집계에서 이용객이 있는 페리 노선."
+    },
+    {
+      "key": "cc_news.level",
+      "text": "새 시장 레벨: {0}."
+    },
+    {
+      "key": "cc_news.complete",
+      "text": "{0}이(가) 완성되었습니다. 도시는 매달 더 많은 수입을 얻습니다."
+    },
+    {
+      "key": "cc_news.completeOnly",
+      "text": "{0}이(가) 완성되었습니다."
+    },
+    {
+      "key": "cc_news.path",
+      "text": "도시가 새로운 길을 선택했습니다: {0}."
+    },
+    {
+      "key": "cc_news.medals",
+      "text": "올해 새 메달: 금 {0}, 은 {1}, 동 {2}."
     }
   ]
 }

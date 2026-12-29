@@ -29,6 +29,46 @@ namespace CityChallenges.Logic
         }
     }
 
+    /// <summary>A light of the inside view, in metres of the model. Lumen is the strength; Range is the reach in metres.</summary>
+    public struct InsideLamp
+    {
+        public readonly float X, Y, Z, Lumen, Range;
+
+        public InsideLamp(float x, float y, float z, float lumen, float range)
+        {
+            X = x; Y = y; Z = z; Lumen = lumen; Range = range;
+        }
+    }
+
+    /// <summary>
+    /// The inside view of a monument: its mesh file, the point the camera looks at (in metres of the model), the distance,
+    /// the tilt and the turn (degrees from the model's yaw), and its lamps.
+    /// </summary>
+    public sealed class InsideSpot
+    {
+        public readonly string File;
+        public readonly float X, Y, Z;
+        public readonly float Distance, Tilt, Turn;
+        public readonly InsideLamp[] Lamps;
+
+        public InsideSpot(string file, float x, float y, float z, float distance, float tilt, float turn, InsideLamp[] lamps)
+        {
+            File = file; X = x; Y = y; Z = z; Distance = distance; Tilt = tilt; Turn = turn;
+            Lamps = lamps ?? new InsideLamp[0];
+        }
+    }
+
+    /// <summary>A place where a visitor sits or stands, in metres of the model, and the direction in degrees.</summary>
+    public struct SeatSpot
+    {
+        public readonly float X, Y, Z, Yaw;
+
+        public SeatSpot(float x, float y, float z, float yaw)
+        {
+            X = x; Y = y; Z = z; Yaw = yaw;
+        }
+    }
+
     /// <summary>
     /// The table of the monument models: the folder, the slab in metres, the screen heights of the mesh levels,
     /// the colour of the base and the fires. No Unity types. Keys are the wonder ids of wonders.json.
@@ -57,6 +97,14 @@ namespace CityChallenges.Logic
         public FireSpot[] Fires { get; private set; }
         /// <summary>Lamps by night, shown at the last stage like the fires. Empty for the old five.</summary>
         public LampSpot[] Lamps { get; private set; } = new LampSpot[0];
+        /// <summary>True when the stage files are packed (gzip, names end in .gz.txt). The close file is always packed.</summary>
+        public bool Packed { get; private set; }
+        /// <summary>The largest height difference in metres under the model's footprint. 0 means no check.</summary>
+        public float GroundLimit { get; private set; }
+        /// <summary>The seats of the model: where a visitor sits. Empty for the models without seats.</summary>
+        public SeatSpot[] Seats { get; private set; } = new SeatSpot[0];
+        /// <summary>The inside view. Null for every monument but the Pyramid: a null means the monument has no view.</summary>
+        public InsideSpot Inside { get; private set; }
 
         /// <summary>Half sizes for the text of a free place. The slab mesh uses the exact box.</summary>
         public float HalfX { get { return (MaxX - MinX) / 2f; } }
@@ -117,7 +165,8 @@ namespace CityChallenges.Logic
                     new FireSpot(4.6f, 7.2f, -12.2f, false),
                     new FireSpot(-5.6f, 1.9f, -34.2f, false),
                     new FireSpot(5.6f, 1.9f, -34.2f, false)
-                }
+                },
+                Seats = LighthouseSeats()
             },
             new MonumentModel
             {
@@ -172,8 +221,81 @@ namespace CityChallenges.Logic
                 Red = 176, Green = 164, Blue = 140, Stages = 2, OnSlab = true,
                 Fires = new FireSpot[0],
                 Lamps = new[] { new LampSpot(-9f, 3f, -11.5f), new LampSpot(9f, 3f, -11.5f) },
+            },
+            new MonumentModel
+            {
+                Id = "pyramid", Folder = "Pyramid",
+                MinX = -85f, MaxX = 85f, MinZ = -102.5f, MaxZ = 102.5f,
+                Height = 95.8f, Close = 0.90f, Normal = 0.20f,
+                Red = 190, Green = 172, Blue = 138, Stages = 5, OnSlab = true,
+                Packed = true, GroundLimit = 10f,
+                Fires = PyramidFires(),
+                Lamps = new[] { new LampSpot(-57.5f, 5.3f, -77f) },
+                Seats = PyramidSeats(),
+                Inside = PyramidInside()
             }
         };
+
+        /// <summary>The twelve seats on the Lighthouse terrace, turned to the -Z side of the model.</summary>
+        private static SeatSpot[] LighthouseSeats()
+        {
+            var seats = new SeatSpot[12];
+            for (int i = 0; i < seats.Length; i++)
+            {
+                seats[i] = new SeatSpot(-20f + 3.6f * i, 0.35f, -22f, 180f);
+            }
+            return seats;
+        }
+
+        /// <summary>The eight small fires along the two sides of the way to the entrance.</summary>
+        private static FireSpot[] PyramidFires()
+        {
+            float[] zs = { -64f, -73f, -82f, -91f };
+            var fires = new FireSpot[8];
+            for (int i = 0; i < zs.Length; i++)
+            {
+                fires[2 * i] = new FireSpot(-12f, 2.7f, zs[i], false);
+                fires[2 * i + 1] = new FireSpot(12f, 2.7f, zs[i], false);
+            }
+            return fires;
+        }
+
+        /// <summary>
+        /// The inside view of the Pyramid: the file, the look-at point, distance, tilt, turn and the ten lamps.
+        /// The file is not in StageFiles: a missing inside file never takes away the whole model.
+        /// </summary>
+        private static InsideSpot PyramidInside()
+        {
+            return new InsideSpot("inside_close.gz.txt", 0f, 36f, -2f, 135f, 8f, 90f, new[]
+            {
+                new InsideLamp(1.3f, 11.6f, -36.0f, 5400f, 10.7f),
+                new InsideLamp(1.1f, 23.0f, -15.0f, 21100f, 21.0f),
+                new InsideLamp(1.0f, 28.9f, -5.0f, 30100f, 25.1f),
+                new InsideLamp(1.0f, 33.9f, 5.0f, 30100f, 25.1f),
+                new InsideLamp(1.0f, 38.9f, 15.0f, 30100f, 25.1f),
+                new InsideLamp(1.5f, 38.4f, 21.0f, 2500f, 7.3f),
+                new InsideLamp(3.0f, 40.4f, 25.5f, 15900f, 18.2f),
+                new InsideLamp(3.0f, 40.4f, 32.5f, 15900f, 18.2f),
+                new InsideLamp(1.9f, 23.0f, 20.5f, 32000f, 25.9f),
+                new InsideLamp(0.9f, 2.3f, -16.0f, 4700f, 9.9f),
+            });
+        }
+
+        /// <summary>
+        /// The 24 seats of the Pyramid's front: twelve x positions, each with a seat facing the front (yaw 180)
+        /// and one facing the pyramid (yaw 0).
+        /// </summary>
+        private static SeatSpot[] PyramidSeats()
+        {
+            float[] xs = { -33.8f, -33f, -32.2f, -22.8f, -22f, -21.2f, 21.2f, 22f, 22.8f, 32.2f, 33f, 33.8f };
+            var seats = new SeatSpot[xs.Length * 2];
+            for (int i = 0; i < xs.Length; i++)
+            {
+                seats[2 * i] = new SeatSpot(xs[i], 0.35f, -59.25f, 180f);
+                seats[2 * i + 1] = new SeatSpot(xs[i], 0.35f, -95.25f, 0f);
+            }
+            return seats;
+        }
 
         /// <summary>All the rows, in the order of the table.</summary>
         public static IReadOnlyList<MonumentModel> All { get { return Rows; } }
@@ -235,8 +357,9 @@ namespace CityChallenges.Logic
         /// <summary>The names of the files of the model that the game reads, for its last stage and all stages.</summary>
         public IEnumerable<string> StageFiles(int stage)
         {
-            yield return "stage" + stage + ".txt";
-            yield return "stage" + stage + "_far.txt";
+            string ending = Packed ? ".gz.txt" : ".txt";
+            yield return "stage" + stage + ending;
+            yield return "stage" + stage + "_far" + ending;
             if (stage == Stages) yield return "stage" + stage + "_close.gz.txt";
         }
     }

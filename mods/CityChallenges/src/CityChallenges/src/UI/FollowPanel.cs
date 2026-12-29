@@ -121,7 +121,7 @@ namespace CityChallenges.UI
             CityRun run = runner.Run;
             if (run.State.Followed.Count == 0) return new List<FollowLine>();
 
-            WindowView view = ViewBuilder.Build(CityChallengesMod.Catalog, run.Engine, run.State, runner.ViewSample(), ModTexts.Table);
+            WindowView view = ViewBuilder.Build(CityChallengesMod.Catalog, run.Engine, run.State, runner.ViewSample(), ModTexts.Table, TransitReader.Present());
             return FollowLines.For(view, run.State.Followed, ModTexts.Table, CultureInfo.CurrentCulture);
         }
 
@@ -145,7 +145,7 @@ namespace CityChallenges.UI
         }
 
         /// <summary>The child position right after the branch that holds the map icons; 0 when the icons are not on this canvas.</summary>
-        private static int IndexAboveMapIcons(Transform screen, Canvas icons)
+        internal static int IndexAboveMapIcons(Transform screen, Canvas icons)
         {
             Transform branch = icons != null ? icons.transform : null;
             while (branch != null && branch.parent != screen) branch = branch.parent;

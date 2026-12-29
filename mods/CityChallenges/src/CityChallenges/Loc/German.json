@@ -410,7 +410,7 @@
     },
     {
       "key": "cc_guide.4",
-      "text": "Baue Denkmäler und auf Stufe 4 ein Weltwunder. Jedes zahlt jeden Monat ein wenig."
+      "text": "Baue Denkmäler und zwei Weltwunder, auf Stufe 4 und 8. Jedes zahlt jeden Monat ein wenig."
     },
     {
       "key": "cc_guide.next",
@@ -518,11 +518,15 @@
     },
     {
       "key": "cc_whatsnew.1",
-      "text": "Neu: Wahrzeichen für deinen Stadtpfad, ab Bürgermeisterstufe 6. Mach zum Beispiel aus einer normalen Fabrik die Backsteinfabrik."
+      "text": "Neu: die Große Pyramide, ein Weltwunder auf Bürgermeisterstufe 8. Sie wächst in fünf Bauphasen, danach kannst du hineinsehen."
     },
     {
-      "key": "cc_whatsnew.income",
-      "text": "Denkmäler bringen jetzt jeden Monat Geld ein."
+      "key": "cc_whatsnew.from15",
+      "text": "Außerdem neu, mit meinen optionalen Mods: zwei Fähr-Herausforderungen mit City Transit und deine Medaillen in der Zeitung von City Advisor."
+    },
+    {
+      "key": "cc_whatsnew.from14",
+      "text": "Außerdem neu: Wahrzeichen für deinen Stadtpfad, ab Bürgermeisterstufe 6. Denkmäler bringen jeden Monat Geld."
     },
     {
       "key": "cc_path.locked",
@@ -774,15 +778,15 @@
     },
     {
       "key": "cc_whatsnew.older",
-      "text": "Außerdem neu: Stadtpfade ab Bürgermeisterstufe 3, vier Denkmäler und der Leuchtturm von Alexandria. Denkmäler bringen jeden Monat Geld."
+      "text": "Außerdem neu: Stadtpfade ab Stufe 3, Wahrzeichen ab Stufe 6, vier Denkmäler und der Leuchtturm von Alexandria."
     },
     {
       "key": "cc_whatsnew.from13",
-      "text": "Außerdem neu: die Moai und der Schiefe Turm von Pisa. Denkmäler bringen jetzt jeden Monat Geld."
+      "text": "Außerdem neu: die Moai, der Schiefe Turm von Pisa und, ab Stufe 6, Wahrzeichen. Denkmäler bringen jeden Monat Geld."
     },
     {
       "key": "cc_whatsnew.from12",
-      "text": "Außerdem neu: vier Denkmäler und der Leuchtturm von Alexandria. Sie bringen jeden Monat Geld."
+      "text": "Außerdem neu: vier Denkmäler, der Leuchtturm von Alexandria und, ab Stufe 6, Wahrzeichen. Denkmäler bringen jeden Monat Geld."
     },
     {
       "key": "cc_landmark.kind",
@@ -811,6 +815,10 @@
     {
       "key": "cc_wonder.arch.name",
       "text": "Triumphbogen"
+    },
+    {
+      "key": "cc_wonder.pyramid.name",
+      "text": "Große Pyramide"
     },
     {
       "key": "cc_landmark.effect",
@@ -895,6 +903,74 @@
     {
       "key": "cc_notice.landmarkClosed",
       "text": "{0} ist geschlossen. Der Pfadvorteil endet, bis es wieder öffnet."
+    },
+    {
+      "key": "cc_wonder.readySite",
+      "text": "Du kannst sie jetzt bauen. Nötig: ein freier, trockener Platz von {0} x {1} m."
+    },
+    {
+      "key": "cc_wonder.tooSteep",
+      "text": "Zu steil hier: {0} m Höhenunterschied. Höchstens {1} m."
+    },
+    {
+      "key": "cc_wonder.water",
+      "text": "Ein Teil würde im Wasser stehen."
+    },
+    {
+      "key": "cc_wonder.outside",
+      "text": "Zu nah am Kartenrand."
+    },
+    {
+      "key": "cc_wonder.completeInside",
+      "text": "Fertig. Du kannst hineinsehen."
+    },
+    {
+      "key": "cc_wonder.lookInside",
+      "text": "Hineinsehen"
+    },
+    {
+      "key": "cc_wonder.insideHint",
+      "text": "Drehen und zoomen, um dich umzusehen. Escape schließt die Ansicht."
+    },
+    {
+      "key": "cc_chapter.on-the-water.name",
+      "text": "Auf dem Wasser"
+    },
+    {
+      "key": "cc_challenge.ferryriders.name",
+      "text": "Fährpassagiere"
+    },
+    {
+      "key": "cc_challenge.ferryriders.description",
+      "text": "Passagiere aller Fährlinien zusammen, in einem Monat."
+    },
+    {
+      "key": "cc_challenge.ferrylines.name",
+      "text": "Ausgelastete Fährlinien"
+    },
+    {
+      "key": "cc_challenge.ferrylines.description",
+      "text": "Fährlinien mit Passagieren bei der letzten monatlichen Zählung."
+    },
+    {
+      "key": "cc_news.level",
+      "text": "Neue Bürgermeisterstufe: {0}."
+    },
+    {
+      "key": "cc_news.complete",
+      "text": "{0} ist fertig. Die Stadt verdient jeden Monat mehr."
+    },
+    {
+      "key": "cc_news.completeOnly",
+      "text": "{0} ist fertig."
+    },
+    {
+      "key": "cc_news.path",
+      "text": "Die Stadt hat einen neuen Weg gewählt: {0}."
+    },
+    {
+      "key": "cc_news.medals",
+      "text": "Neue Medaillen in diesem Jahr: {0} Gold, {1} Silber, {2} Bronze."
     }
   ]
 }

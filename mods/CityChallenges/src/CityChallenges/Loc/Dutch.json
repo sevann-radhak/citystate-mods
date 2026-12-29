@@ -410,7 +410,7 @@
     },
     {
       "key": "cc_guide.4",
-      "text": "Bouw monumenten en, op niveau 4, een wereldwonder. Elk betaalt elke maand een beetje."
+      "text": "Bouw monumenten en twee wereldwonderen, op niveau 4 en 8. Elk betaalt elke maand een beetje."
     },
     {
       "key": "cc_guide.next",
@@ -518,11 +518,15 @@
     },
     {
       "key": "cc_whatsnew.1",
-      "text": "Nieuw: iconische gebouwen voor je stadspad, vanaf burgemeesterniveau 6. Maak bijvoorbeeld van een gewone fabriek de Bakstenen Fabriek."
+      "text": "Nieuw: de Grote Piramide, een wereldwonder op burgemeesterniveau 8. Ze groeit in vijf fasen en daarna kun je binnen kijken."
     },
     {
-      "key": "cc_whatsnew.income",
-      "text": "Monumenten leveren nu elke maand geld op."
+      "key": "cc_whatsnew.from15",
+      "text": "Ook nieuw, met mijn optionele mods: twee veerbootuitdagingen met City Transit, en je medailles in de krant van City Advisor."
+    },
+    {
+      "key": "cc_whatsnew.from14",
+      "text": "Ook nieuw: iconische gebouwen voor je stadspad, vanaf burgemeesterniveau 6. Monumenten brengen elke maand geld op."
     },
     {
       "key": "cc_path.locked",
@@ -774,15 +778,15 @@
     },
     {
       "key": "cc_whatsnew.older",
-      "text": "Ook nieuw: stadspaden vanaf burgemeesterniveau 3, vier monumenten en de Vuurtoren van Alexandrië. Monumenten brengen elke maand geld op."
+      "text": "Ook nieuw: stadspaden vanaf niveau 3, iconische gebouwen vanaf niveau 6, vier monumenten en de Vuurtoren van Alexandrië."
     },
     {
       "key": "cc_whatsnew.from13",
-      "text": "Ook nieuw: de Moai en de Scheve Toren van Pisa. Monumenten brengen nu elke maand geld op."
+      "text": "Ook nieuw: de Moai, de Scheve Toren van Pisa en, vanaf niveau 6, iconische gebouwen. Monumenten brengen elke maand geld op."
     },
     {
       "key": "cc_whatsnew.from12",
-      "text": "Ook nieuw: vier monumenten en de Vuurtoren van Alexandrië. Ze brengen elke maand geld op."
+      "text": "Ook nieuw: vier monumenten, de Vuurtoren van Alexandrië en, vanaf niveau 6, iconische gebouwen. Monumenten brengen elke maand geld op."
     },
     {
       "key": "cc_landmark.kind",
@@ -811,6 +815,10 @@
     {
       "key": "cc_wonder.arch.name",
       "text": "Arc de Triomphe"
+    },
+    {
+      "key": "cc_wonder.pyramid.name",
+      "text": "Grote Piramide"
     },
     {
       "key": "cc_landmark.effect",
@@ -895,6 +903,74 @@
     {
       "key": "cc_notice.landmarkClosed",
       "text": "{0} is gesloten. Het padvoordeel stopt tot het weer opent."
+    },
+    {
+      "key": "cc_wonder.readySite",
+      "text": "Je kunt het nu bouwen. Nodig: een vrije, droge plek van {0} x {1} m."
+    },
+    {
+      "key": "cc_wonder.tooSteep",
+      "text": "Te steil hier: {0} m hoogteverschil. Hoogstens {1} m."
+    },
+    {
+      "key": "cc_wonder.water",
+      "text": "Een deel zou in het water staan."
+    },
+    {
+      "key": "cc_wonder.outside",
+      "text": "Te dicht bij de rand van de kaart."
+    },
+    {
+      "key": "cc_wonder.completeInside",
+      "text": "Voltooid. Je kunt binnen kijken."
+    },
+    {
+      "key": "cc_wonder.lookInside",
+      "text": "Binnen kijken"
+    },
+    {
+      "key": "cc_wonder.insideHint",
+      "text": "Draai en zoom om rond te kijken. Escape sluit de weergave."
+    },
+    {
+      "key": "cc_chapter.on-the-water.name",
+      "text": "Op het water"
+    },
+    {
+      "key": "cc_challenge.ferryriders.name",
+      "text": "Veerbootpassagiers"
+    },
+    {
+      "key": "cc_challenge.ferryriders.description",
+      "text": "Passagiers van alle veerbootlijnen samen, in één maand."
+    },
+    {
+      "key": "cc_challenge.ferrylines.name",
+      "text": "Drukke veerbootlijnen"
+    },
+    {
+      "key": "cc_challenge.ferrylines.description",
+      "text": "Veerbootlijnen met passagiers bij de laatste maandelijkse telling."
+    },
+    {
+      "key": "cc_news.level",
+      "text": "Nieuw burgemeestersniveau: {0}."
+    },
+    {
+      "key": "cc_news.complete",
+      "text": "{0} is voltooid. De stad verdient elke maand meer."
+    },
+    {
+      "key": "cc_news.completeOnly",
+      "text": "{0} is voltooid."
+    },
+    {
+      "key": "cc_news.path",
+      "text": "De stad koos een nieuw pad: {0}."
+    },
+    {
+      "key": "cc_news.medals",
+      "text": "Nieuwe medailles dit jaar: {0} goud, {1} zilver, {2} brons."
     }
   ]
 }

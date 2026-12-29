@@ -2,14 +2,35 @@ using System.Collections.Generic;
 
 namespace CityChallenges.Core
 {
+    /// <summary>One level of a medal: the game month it was reached in, and whether it came from the saved history.</summary>
+    public sealed class MedalStep
+    {
+        public MedalStep(int month, bool fromHistory)
+        {
+            Month = month;
+            FromHistory = fromHistory;
+        }
+
+        /// <summary>Game month of the step (TotalMonths).</summary>
+        public int Month { get; }
+
+        public bool FromHistory { get; }
+    }
+
     public sealed class MedalRecord
     {
         public string ChallengeId { get; set; }
         public MedalLevel Level { get; set; }
-        /// <summary>Game month of the medal (TotalMonths).</summary>
+        /// <summary>Game month of the medal (TotalMonths). The month of the best level.</summary>
         public int Month { get; set; }
         public bool WithHelp { get; set; }
         public bool FromHistory { get; set; }
+
+        /// <summary>
+        /// The month of each level the challenge reached (the best one and the ones below it). An old save knows only
+        /// the best level, so its only step is the best level and its month.
+        /// </summary>
+        public Dictionary<MedalLevel, MedalStep> Steps { get; } = new Dictionary<MedalLevel, MedalStep>();
     }
 
     /// <summary>

@@ -410,7 +410,7 @@
     },
     {
       "key": "cc_guide.4",
-      "text": "Buduj pomniki, a na poziomie 4 cud świata. Każdy przynosi trochę co miesiąc."
+      "text": "Buduj pomniki i dwa cuda świata, na poziomach 4 i 8. Każdy przynosi trochę co miesiąc."
     },
     {
       "key": "cc_guide.next",
@@ -518,11 +518,15 @@
     },
     {
       "key": "cc_whatsnew.1",
-      "text": "Nowość: słynne budynki dla ścieżki miasta, od poziomu burmistrza 6. Na przykład zmień zwykłą fabrykę w Fabrykę z cegły."
+      "text": "Nowość: Wielka Piramida, cud świata na poziomie burmistrza 8. Powstaje w pięciu etapach, a potem możesz zajrzeć do środka."
     },
     {
-      "key": "cc_whatsnew.income",
-      "text": "Pomniki przynoszą teraz pieniądze co miesiąc."
+      "key": "cc_whatsnew.from15",
+      "text": "Także nowe, z moimi opcjonalnymi modami: dwa wyzwania promowe z City Transit i Twoje medale w gazecie City Advisor."
+    },
+    {
+      "key": "cc_whatsnew.from14",
+      "text": "Także nowe: słynne budynki dla ścieżki miasta, od poziomu burmistrza 6. Pomniki przynoszą pieniądze co miesiąc."
     },
     {
       "key": "cc_path.locked",
@@ -774,15 +778,15 @@
     },
     {
       "key": "cc_whatsnew.older",
-      "text": "Także nowe: ścieżki miasta od poziomu burmistrza 3, cztery pomniki i Latarnia Morska w Aleksandrii. Pomniki przynoszą pieniądze co miesiąc."
+      "text": "Także nowe: ścieżki miasta od poziomu 3, słynne budynki od poziomu 6, cztery pomniki i Latarnia Morska w Aleksandrii."
     },
     {
       "key": "cc_whatsnew.from13",
-      "text": "Także nowe: Moai i Krzywa Wieża w Pizie. Pomniki przynoszą teraz pieniądze co miesiąc."
+      "text": "Także nowe: Moai, Krzywa Wieża w Pizie i, od poziomu 6, słynne budynki. Pomniki przynoszą pieniądze co miesiąc."
     },
     {
       "key": "cc_whatsnew.from12",
-      "text": "Także nowe: cztery pomniki i Latarnia Morska w Aleksandrii. Przynoszą pieniądze co miesiąc."
+      "text": "Także nowe: cztery pomniki, Latarnia Morska w Aleksandrii i, od poziomu 6, słynne budynki. Pomniki przynoszą pieniądze co miesiąc."
     },
     {
       "key": "cc_landmark.kind",
@@ -811,6 +815,10 @@
     {
       "key": "cc_wonder.arch.name",
       "text": "Łuk Triumfalny"
+    },
+    {
+      "key": "cc_wonder.pyramid.name",
+      "text": "Wielka Piramida"
     },
     {
       "key": "cc_landmark.effect",
@@ -895,6 +903,74 @@
     {
       "key": "cc_notice.landmarkClosed",
       "text": "{0} jest zamknięty. Korzyść ścieżki ustaje, aż znów się otworzy."
+    },
+    {
+      "key": "cc_wonder.readySite",
+      "text": "Można ją już zbudować. Potrzeba wolnego, suchego miejsca {0} x {1} m."
+    },
+    {
+      "key": "cc_wonder.tooSteep",
+      "text": "Zbyt stromo: {0} m różnicy wysokości. Najwyżej {1} m."
+    },
+    {
+      "key": "cc_wonder.water",
+      "text": "Część stałaby w wodzie."
+    },
+    {
+      "key": "cc_wonder.outside",
+      "text": "Zbyt blisko krawędzi mapy."
+    },
+    {
+      "key": "cc_wonder.completeInside",
+      "text": "Ukończona. Możesz zajrzeć do środka."
+    },
+    {
+      "key": "cc_wonder.lookInside",
+      "text": "Zajrzyj do środka"
+    },
+    {
+      "key": "cc_wonder.insideHint",
+      "text": "Obracaj i przybliżaj, aby się rozejrzeć. Escape zamyka widok."
+    },
+    {
+      "key": "cc_chapter.on-the-water.name",
+      "text": "Na wodzie"
+    },
+    {
+      "key": "cc_challenge.ferryriders.name",
+      "text": "Pasażerowie promów"
+    },
+    {
+      "key": "cc_challenge.ferryriders.description",
+      "text": "Pasażerowie wszystkich linii promowych razem, w jednym miesiącu."
+    },
+    {
+      "key": "cc_challenge.ferrylines.name",
+      "text": "Linie promowe z pasażerami"
+    },
+    {
+      "key": "cc_challenge.ferrylines.description",
+      "text": "Linie promowe z pasażerami w ostatnim comiesięcznym liczeniu."
+    },
+    {
+      "key": "cc_news.level",
+      "text": "Nowy poziom burmistrza: {0}."
+    },
+    {
+      "key": "cc_news.complete",
+      "text": "Budowa zakończona: {0}. Miasto co miesiąc zarabia więcej."
+    },
+    {
+      "key": "cc_news.completeOnly",
+      "text": "Budowa zakończona: {0}."
+    },
+    {
+      "key": "cc_news.path",
+      "text": "Miasto wybrało nową ścieżkę: {0}."
+    },
+    {
+      "key": "cc_news.medals",
+      "text": "Nowe medale w tym roku: złote {0}, srebrne {1}, brązowe {2}."
     }
   ]
 }

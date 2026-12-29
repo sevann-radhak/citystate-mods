@@ -410,7 +410,7 @@
     },
     {
       "key": "cc_guide.4",
-      "text": "記念碑を建て、レベル4では世界の不思議を建てましょう。それぞれ毎月少しずつ収入を生みます。"
+      "text": "記念碑と、レベル4と8で2つの世界の不思議を建てましょう。それぞれ毎月少しずつ収入を生みます。"
     },
     {
       "key": "cc_guide.next",
@@ -518,11 +518,15 @@
     },
     {
       "key": "cc_whatsnew.1",
-      "text": "新機能: 市長レベル6から、都市の道のランドマークを建てられます。例えば、普通の工場をレンガ工場に変えましょう。"
+      "text": "新機能: 市長レベル8の世界の不思議、大ピラミッド。5段階で建ち、完成後は内部を見られます。"
     },
     {
-      "key": "cc_whatsnew.income",
-      "text": "記念碑が毎月お金を生むようになりました。"
+      "key": "cc_whatsnew.from15",
+      "text": "任意の自作MODとの連携も追加: City Transitでフェリーの挑戦が2つ、City Advisorの新聞にメダルが載ります。"
+    },
+    {
+      "key": "cc_whatsnew.from14",
+      "text": "新機能もあります: 市長レベル6から、都市の道のランドマーク。記念碑は毎月お金を生みます。"
     },
     {
       "key": "cc_path.locked",
@@ -774,15 +778,15 @@
     },
     {
       "key": "cc_whatsnew.older",
-      "text": "新機能もあります: 市長レベル3からの都市の道、4つの記念碑、アレクサンドリアの灯台。記念碑は毎月お金を生みます。"
+      "text": "新機能もあります: レベル3からの都市の道、レベル6からのランドマーク、4つの記念碑、アレクサンドリアの灯台。"
     },
     {
       "key": "cc_whatsnew.from13",
-      "text": "新機能もあります: イースター島のモアイとピサの斜塔。記念碑が毎月お金を生むようになりました。"
+      "text": "新機能もあります: モアイ、ピサの斜塔、レベル6からのランドマーク。記念碑は毎月お金を生みます。"
     },
     {
       "key": "cc_whatsnew.from12",
-      "text": "新機能もあります: 4つの記念碑とアレクサンドリアの灯台。毎月お金を生みます。"
+      "text": "新機能もあります: 4つの記念碑、アレクサンドリアの灯台、レベル6からのランドマーク。記念碑は毎月お金を生みます。"
     },
     {
       "key": "cc_landmark.kind",
@@ -811,6 +815,10 @@
     {
       "key": "cc_wonder.arch.name",
       "text": "凱旋門"
+    },
+    {
+      "key": "cc_wonder.pyramid.name",
+      "text": "大ピラミッド"
     },
     {
       "key": "cc_landmark.effect",
@@ -895,6 +903,74 @@
     {
       "key": "cc_notice.landmarkClosed",
       "text": "{0}は閉鎖中です。再開するまで道の利益は止まります。"
+    },
+    {
+      "key": "cc_wonder.readySite",
+      "text": "今すぐ建設できます。{0} x {1} mの空いた乾いた土地が必要です。"
+    },
+    {
+      "key": "cc_wonder.tooSteep",
+      "text": "傾斜が急すぎます: 高低差{0} m。上限は{1} mです。"
+    },
+    {
+      "key": "cc_wonder.water",
+      "text": "一部が水の中になります。"
+    },
+    {
+      "key": "cc_wonder.outside",
+      "text": "マップの端に近すぎます。"
+    },
+    {
+      "key": "cc_wonder.completeInside",
+      "text": "完成。内部を見ることができます。"
+    },
+    {
+      "key": "cc_wonder.lookInside",
+      "text": "内部を見る"
+    },
+    {
+      "key": "cc_wonder.insideHint",
+      "text": "回転とズームで見回せます。Escで閉じます。"
+    },
+    {
+      "key": "cc_chapter.on-the-water.name",
+      "text": "水上"
+    },
+    {
+      "key": "cc_challenge.ferryriders.name",
+      "text": "フェリーの乗客"
+    },
+    {
+      "key": "cc_challenge.ferryriders.description",
+      "text": "すべてのフェリー路線の乗客の合計（1か月）。"
+    },
+    {
+      "key": "cc_challenge.ferrylines.name",
+      "text": "利用のあるフェリー路線"
+    },
+    {
+      "key": "cc_challenge.ferrylines.description",
+      "text": "直近の月次集計で利用者がいるフェリー路線。"
+    },
+    {
+      "key": "cc_news.level",
+      "text": "新しい市長レベル：{0}。"
+    },
+    {
+      "key": "cc_news.complete",
+      "text": "{0}が完成しました。都市は毎月より多くの収入を得ます。"
+    },
+    {
+      "key": "cc_news.completeOnly",
+      "text": "{0}が完成しました。"
+    },
+    {
+      "key": "cc_news.path",
+      "text": "都市は新しい道を選びました：{0}。"
+    },
+    {
+      "key": "cc_news.medals",
+      "text": "今年の新しいメダル：金{0}、銀{1}、銅{2}。"
     }
   ]
 }

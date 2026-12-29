@@ -410,7 +410,7 @@
     },
     {
       "key": "cc_guide.4",
-      "text": "Construa monumentos e, no nível 4, uma maravilha do mundo. Cada um rende um pouco todo mês."
+      "text": "Construa monumentos e duas maravilhas do mundo, nos níveis 4 e 8. Cada um rende um pouco todo mês."
     },
     {
       "key": "cc_guide.next",
@@ -518,11 +518,15 @@
     },
     {
       "key": "cc_whatsnew.1",
-      "text": "Novo: edifícios icônicos para o seu caminho, a partir do nível de prefeito 6. Por exemplo, transforme uma fábrica normal na Fábrica de tijolos."
+      "text": "Novo: a Grande Pirâmide, uma maravilha do mundo no nível de prefeito 8. Ela cresce em cinco etapas, e depois você pode ver o interior."
     },
     {
-      "key": "cc_whatsnew.income",
-      "text": "Agora os monumentos rendem dinheiro todo mês."
+      "key": "cc_whatsnew.from15",
+      "text": "Também novo, com meus mods opcionais: dois desafios de balsa com City Transit e suas medalhas no jornal do City Advisor."
+    },
+    {
+      "key": "cc_whatsnew.from14",
+      "text": "Também novo: edifícios icônicos para o seu caminho, a partir do nível de prefeito 6. Os monumentos rendem dinheiro todo mês."
     },
     {
       "key": "cc_path.locked",
@@ -774,15 +778,15 @@
     },
     {
       "key": "cc_whatsnew.older",
-      "text": "Também novo: caminhos da cidade a partir do nível de prefeito 3, quatro monumentos e o Farol de Alexandria. Os monumentos rendem dinheiro todo mês."
+      "text": "Também novo: caminhos da cidade no nível 3, edifícios icônicos no nível 6, quatro monumentos e o Farol de Alexandria."
     },
     {
       "key": "cc_whatsnew.from13",
-      "text": "Também novo: os Moais e a Torre de Pisa. Os monumentos agora rendem dinheiro todo mês."
+      "text": "Também novo: os Moais, a Torre de Pisa e, a partir do nível 6, edifícios icônicos. Os monumentos rendem dinheiro todo mês."
     },
     {
       "key": "cc_whatsnew.from12",
-      "text": "Também novo: quatro monumentos e o Farol de Alexandria. Eles rendem dinheiro todo mês."
+      "text": "Também novo: quatro monumentos, o Farol de Alexandria e, no nível 6, edifícios icônicos. Os monumentos rendem dinheiro todo mês."
     },
     {
       "key": "cc_landmark.kind",
@@ -811,6 +815,10 @@
     {
       "key": "cc_wonder.arch.name",
       "text": "Arco do Triunfo"
+    },
+    {
+      "key": "cc_wonder.pyramid.name",
+      "text": "Grande Pirâmide"
     },
     {
       "key": "cc_landmark.effect",
@@ -895,6 +903,74 @@
     {
       "key": "cc_notice.landmarkClosed",
       "text": "{0} está fechado. O benefício do caminho para até reabrir."
+    },
+    {
+      "key": "cc_wonder.readySite",
+      "text": "Já é possível construir. Precisa de um lugar livre e seco de {0} x {1} m."
+    },
+    {
+      "key": "cc_wonder.tooSteep",
+      "text": "Muito inclinado aqui: {0} m de desnível. Máximo de {1} m."
+    },
+    {
+      "key": "cc_wonder.water",
+      "text": "Uma parte ficaria na água."
+    },
+    {
+      "key": "cc_wonder.outside",
+      "text": "Perto demais da borda do mapa."
+    },
+    {
+      "key": "cc_wonder.completeInside",
+      "text": "Concluída. Você pode ver o interior."
+    },
+    {
+      "key": "cc_wonder.lookInside",
+      "text": "Ver o interior"
+    },
+    {
+      "key": "cc_wonder.insideHint",
+      "text": "Gire e use o zoom para olhar em volta. Esc fecha a visão."
+    },
+    {
+      "key": "cc_chapter.on-the-water.name",
+      "text": "Na água"
+    },
+    {
+      "key": "cc_challenge.ferryriders.name",
+      "text": "Passageiros de balsa"
+    },
+    {
+      "key": "cc_challenge.ferryriders.description",
+      "text": "Passageiros de todas as linhas de balsa juntas, em um mês."
+    },
+    {
+      "key": "cc_challenge.ferrylines.name",
+      "text": "Linhas de balsa com passageiros"
+    },
+    {
+      "key": "cc_challenge.ferrylines.description",
+      "text": "Linhas de balsa com passageiros na última contagem mensal."
+    },
+    {
+      "key": "cc_news.level",
+      "text": "Novo nível de prefeito: {0}."
+    },
+    {
+      "key": "cc_news.complete",
+      "text": "Obra concluída: {0}. A cidade ganha mais a cada mês."
+    },
+    {
+      "key": "cc_news.completeOnly",
+      "text": "Obra concluída: {0}."
+    },
+    {
+      "key": "cc_news.path",
+      "text": "A cidade escolheu um novo caminho: {0}."
+    },
+    {
+      "key": "cc_news.medals",
+      "text": "Novas medalhas neste ano: {0} de ouro, {1} de prata, {2} de bronze."
     }
   ]
 }

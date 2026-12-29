@@ -25,7 +25,7 @@ namespace CityChallenges.Tests
         public void The_real_file_has_the_five_entries_in_the_order_of_the_levels_with_their_values()
         {
             WonderCatalog catalog = WonderCatalog.Parse(RealFile());
-            Assert.Equal(11, catalog.Wonders.Count);
+            Assert.Equal(12, catalog.Wonders.Count);
             Assert.Equal("obelisk", catalog.Wonders[0].Id);
             Assert.Equal("stonehenge", catalog.Wonders[1].Id);
             Assert.Equal("moai", catalog.Wonders[2].Id);

@@ -410,7 +410,7 @@
     },
     {
       "key": "cc_guide.4",
-      "text": "Anıtlar inşa edin, seviye 4'te bir dünya harikası. Her biri her ay biraz getirir."
+      "text": "Anıtlar ve seviye 4 ile 8'de iki dünya harikası inşa edin. Her biri her ay biraz para getirir."
     },
     {
       "key": "cc_guide.next",
@@ -518,11 +518,15 @@
     },
     {
       "key": "cc_whatsnew.1",
-      "text": "Yeni: şehir yolunuz için simge yapılar, başkanlık seviyesi 6'dan itibaren. Örneğin, normal bir fabrikayı Tuğla Fabrika yapın."
+      "text": "Yeni: Büyük Piramit, belediye başkanı seviyesi 8'de bir dünya harikası. Beş aşamada yükselir, sonra içine bakabilirsiniz."
     },
     {
-      "key": "cc_whatsnew.income",
-      "text": "Anıtlar artık her ay para kazandırıyor."
+      "key": "cc_whatsnew.from15",
+      "text": "Ayrıca yeni, isteğe bağlı modlarımla: City Transit ile iki feribot görevi ve City Advisor gazetesinde madalyalarınız."
+    },
+    {
+      "key": "cc_whatsnew.from14",
+      "text": "Ayrıca yeni: seviye 6'dan itibaren şehir yolunuz için simge yapılar. Anıtlar her ay para kazandırır."
     },
     {
       "key": "cc_path.locked",
@@ -774,15 +778,15 @@
     },
     {
       "key": "cc_whatsnew.older",
-      "text": "Yeni ayrıca: belediye başkanı seviye 3'ten itibaren şehir yolları, dört anıt ve İskenderiye Feneri. Anıtlar her ay para kazandırır."
+      "text": "Ayrıca yeni: seviye 3'ten itibaren şehir yolları, seviye 6'dan itibaren simge yapılar, dört anıt ve İskenderiye Feneri."
     },
     {
       "key": "cc_whatsnew.from13",
-      "text": "Yeni ayrıca: Moai heykelleri ve Pisa Kulesi. Anıtlar artık her ay para kazandırır."
+      "text": "Ayrıca yeni: Moai heykelleri, Pisa Kulesi ve seviye 6'dan itibaren simge yapılar. Anıtlar her ay para kazandırır."
     },
     {
       "key": "cc_whatsnew.from12",
-      "text": "Yeni ayrıca: dört anıt ve İskenderiye Feneri. Her ay para kazandırırlar."
+      "text": "Ayrıca yeni: dört anıt, İskenderiye Feneri ve seviye 6'dan itibaren simge yapılar. Anıtlar her ay para kazandırır."
     },
     {
       "key": "cc_landmark.kind",
@@ -811,6 +815,10 @@
     {
       "key": "cc_wonder.arch.name",
       "text": "Zafer Takı"
+    },
+    {
+      "key": "cc_wonder.pyramid.name",
+      "text": "Büyük Piramit"
     },
     {
       "key": "cc_landmark.effect",
@@ -895,6 +903,74 @@
     {
       "key": "cc_notice.landmarkClosed",
       "text": "{0} kapalı. Yol faydası yeniden açılana kadar durur."
+    },
+    {
+      "key": "cc_wonder.readySite",
+      "text": "Artık inşa edilebilir. {0} x {1} m boş ve kuru bir yer gerekir."
+    },
+    {
+      "key": "cc_wonder.tooSteep",
+      "text": "Burası çok dik: {0} m yükseklik farkı. En fazla {1} m."
+    },
+    {
+      "key": "cc_wonder.water",
+      "text": "Bir kısmı suda kalır."
+    },
+    {
+      "key": "cc_wonder.outside",
+      "text": "Harita kenarına çok yakın."
+    },
+    {
+      "key": "cc_wonder.completeInside",
+      "text": "Tamamlandı. İçine bakabilirsiniz."
+    },
+    {
+      "key": "cc_wonder.lookInside",
+      "text": "İçine bak"
+    },
+    {
+      "key": "cc_wonder.insideHint",
+      "text": "Çevreye bakmak için döndürün ve yakınlaştırın. Escape görünümü kapatır."
+    },
+    {
+      "key": "cc_chapter.on-the-water.name",
+      "text": "Suyun üzerinde"
+    },
+    {
+      "key": "cc_challenge.ferryriders.name",
+      "text": "Feribot yolcuları"
+    },
+    {
+      "key": "cc_challenge.ferryriders.description",
+      "text": "Tüm feribot hatlarının bir aydaki yolcuları toplamı."
+    },
+    {
+      "key": "cc_challenge.ferrylines.name",
+      "text": "Yolcusu olan feribot hatları"
+    },
+    {
+      "key": "cc_challenge.ferrylines.description",
+      "text": "Son aylık sayımda yolcusu olan feribot hatları."
+    },
+    {
+      "key": "cc_news.level",
+      "text": "Yeni belediye başkanı seviyesi: {0}."
+    },
+    {
+      "key": "cc_news.complete",
+      "text": "{0} tamamlandı. Şehir her ay daha fazla kazanıyor."
+    },
+    {
+      "key": "cc_news.completeOnly",
+      "text": "{0} tamamlandı."
+    },
+    {
+      "key": "cc_news.path",
+      "text": "Şehir yeni bir yol seçti: {0}."
+    },
+    {
+      "key": "cc_news.medals",
+      "text": "Bu yıl yeni madalyalar: {0} altın, {1} gümüş, {2} bronz."
     }
   ]
 }

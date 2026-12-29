@@ -27,7 +27,7 @@ namespace CityChallenges.Logic
             return files[card];
         }
 
-        /// <summary>The number of cards. Four in 1.5.</summary>
+        /// <summary>The number of cards. Four.</summary>
         public static int Count
         {
             get { return Keys.Length; }

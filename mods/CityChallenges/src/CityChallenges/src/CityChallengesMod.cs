@@ -44,6 +44,7 @@ namespace CityChallenges
             ModLog.Try("Levels", LoadLevels);
             ModLog.Try("Wonders", LoadWonders);
             ModLog.Try("Landmark protection", KeptLandmarks.Publish);
+            ModLog.Try("City news", CityNews.Publish);
             // Subscribed once: the game keeps the mod for the whole run.
             ModLog.Try("Month check subscription", () => SGModAPI.MonthStarted += OnMonthStarted);
             ModLog.Try("Language subscription", () => Loc.OnLanguageChanged += OnLanguageChanged);
@@ -108,7 +109,7 @@ namespace CityChallenges
         private static bool CloseOwnWindow()
         {
             return WonderWindow.CloseIfOpen() || PathWindow.CloseIfOpen() || ChallengeWindow.CloseIfOpen()
-                || WelcomeGuide.CloseIfOpen() || WhatsNew.CloseIfOpen();
+                || WelcomeGuide.CloseIfOpen() || WhatsNew.CloseIfOpen() || InsideView.CloseIfOpen();
         }
 
         public override void OnSettingsUI(SGModSettingsUI ui)
@@ -177,7 +178,7 @@ namespace CityChallenges
         {
             string path = Path.Combine(Folder, "Challenges", "base.json");
             string json = File.ReadAllText(path);
-            Catalog = CityChallenges.Core.ChallengeCatalog.Parse(json, CityChallenges.Core.Metric.All);
+            Catalog = CityChallenges.Core.ChallengeCatalog.Parse(json, CityChallenges.Core.Metric.Known);
 
             ModLog.Info("City Challenges: pack has " + Catalog.Challenges.Count + " challenges.");
             foreach (string problem in Catalog.Problems)

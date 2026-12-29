@@ -410,7 +410,7 @@
     },
     {
       "key": "cc_guide.4",
-      "text": "Costruisci monumenti e, al livello 4, una meraviglia del mondo. Ognuno rende un po' ogni mese."
+      "text": "Costruisci monumenti e due meraviglie del mondo, ai livelli 4 e 8. Ognuno rende un po' ogni mese."
     },
     {
       "key": "cc_guide.next",
@@ -518,11 +518,15 @@
     },
     {
       "key": "cc_whatsnew.1",
-      "text": "Novità: edifici simbolo per il tuo percorso, dal livello di sindaco 6. Per esempio, trasforma una fabbrica normale nella Fabbrica in mattoni."
+      "text": "Novità: la Grande Piramide, una meraviglia del mondo al livello di sindaco 8. Cresce in cinque fasi, poi puoi guardare all'interno."
     },
     {
-      "key": "cc_whatsnew.income",
-      "text": "Ora i monumenti rendono denaro ogni mese."
+      "key": "cc_whatsnew.from15",
+      "text": "Altre novità, con le mie mod opzionali: due sfide sui traghetti con City Transit e le tue medaglie nel giornale di City Advisor."
+    },
+    {
+      "key": "cc_whatsnew.from14",
+      "text": "Altre novità: edifici simbolo per il tuo percorso, dal livello di sindaco 6. I monumenti rendono denaro ogni mese."
     },
     {
       "key": "cc_path.locked",
@@ -774,15 +778,15 @@
     },
     {
       "key": "cc_whatsnew.older",
-      "text": "Anche nuovo: i percorsi della città dal livello di sindaco 3, quattro monumenti e il Faro di Alessandria. I monumenti fanno guadagnare ogni mese."
+      "text": "Altre novità: percorsi della città dal livello 3, edifici simbolo dal livello 6, quattro monumenti e il Faro di Alessandria."
     },
     {
       "key": "cc_whatsnew.from13",
-      "text": "Anche nuovo: i Moai e la Torre di Pisa. I monumenti ora fanno guadagnare denaro ogni mese."
+      "text": "Altre novità: i Moai, la Torre di Pisa e, dal livello 6, edifici simbolo. I monumenti rendono denaro ogni mese."
     },
     {
       "key": "cc_whatsnew.from12",
-      "text": "Anche nuovo: quattro monumenti e il Faro di Alessandria. Fanno guadagnare denaro ogni mese."
+      "text": "Altre novità: quattro monumenti, il Faro di Alessandria e, dal livello 6, edifici simbolo. I monumenti rendono denaro ogni mese."
     },
     {
       "key": "cc_landmark.kind",
@@ -811,6 +815,10 @@
     {
       "key": "cc_wonder.arch.name",
       "text": "Arco di Trionfo"
+    },
+    {
+      "key": "cc_wonder.pyramid.name",
+      "text": "Grande Piramide"
     },
     {
       "key": "cc_landmark.effect",
@@ -895,6 +903,74 @@
     {
       "key": "cc_notice.landmarkClosed",
       "text": "{0} è chiuso. Il vantaggio del percorso si ferma finché non riapre."
+    },
+    {
+      "key": "cc_wonder.readySite",
+      "text": "Si può costruire ora. Serve un'area libera e asciutta di {0} x {1} m."
+    },
+    {
+      "key": "cc_wonder.tooSteep",
+      "text": "Troppo ripido qui: {0} m di dislivello. Massimo {1} m."
+    },
+    {
+      "key": "cc_wonder.water",
+      "text": "Una parte finirebbe in acqua."
+    },
+    {
+      "key": "cc_wonder.outside",
+      "text": "Troppo vicino al bordo della mappa."
+    },
+    {
+      "key": "cc_wonder.completeInside",
+      "text": "Completata. Puoi guardare all'interno."
+    },
+    {
+      "key": "cc_wonder.lookInside",
+      "text": "Guarda dentro"
+    },
+    {
+      "key": "cc_wonder.insideHint",
+      "text": "Ruota e zooma per guardarti intorno. Esc chiude la vista."
+    },
+    {
+      "key": "cc_chapter.on-the-water.name",
+      "text": "Sull'acqua"
+    },
+    {
+      "key": "cc_challenge.ferryriders.name",
+      "text": "Passeggeri dei traghetti"
+    },
+    {
+      "key": "cc_challenge.ferryriders.description",
+      "text": "Passeggeri di tutte le linee di traghetto insieme, in un mese."
+    },
+    {
+      "key": "cc_challenge.ferrylines.name",
+      "text": "Linee di traghetto attive"
+    },
+    {
+      "key": "cc_challenge.ferrylines.description",
+      "text": "Linee di traghetto con passeggeri nell'ultimo conteggio mensile."
+    },
+    {
+      "key": "cc_news.level",
+      "text": "Nuovo livello di sindaco: {0}."
+    },
+    {
+      "key": "cc_news.complete",
+      "text": "Lavori completati: {0}. La città guadagna di più ogni mese."
+    },
+    {
+      "key": "cc_news.completeOnly",
+      "text": "Lavori completati: {0}."
+    },
+    {
+      "key": "cc_news.path",
+      "text": "La città ha scelto un nuovo percorso: {0}."
+    },
+    {
+      "key": "cc_news.medals",
+      "text": "Nuove medaglie quest'anno: {0} d'oro, {1} d'argento, {2} di bronzo."
     }
   ]
 }

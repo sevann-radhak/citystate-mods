@@ -31,7 +31,7 @@ namespace CityChallenges.Tests
         private static ChallengeCatalog BasePack()
         {
             string json = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "base.json"));
-            return ChallengeCatalog.Parse(json, Metric.All);
+            return ChallengeCatalog.Parse(json, Metric.Known);
         }
 
         [Fact]

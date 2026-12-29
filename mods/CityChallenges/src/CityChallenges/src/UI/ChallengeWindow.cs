@@ -134,7 +134,7 @@ namespace CityChallenges.UI
             ClearChildren(body);
             CityRun run = runner.Run;
             CitySample sample = runner.ViewSample();
-            WindowView view = ViewBuilder.Build(CityChallengesMod.Catalog, run.Engine, run.State, sample, ModTexts.Table);
+            WindowView view = ViewBuilder.Build(CityChallengesMod.Catalog, run.Engine, run.State, sample, ModTexts.Table, TransitReader.Present());
 
             if (view.Chapters.All(c => c.Id != chosen))
                 chosen = view.Chapters.Count > 0 ? view.Chapters[0].Id : null;
@@ -305,10 +305,21 @@ namespace CityChallenges.UI
             else Fit.SmallText(label);
         }
 
+        /// <summary>A followed ferry challenge that is hidden now (no City Transit), or null.</summary>
+        private static string HiddenFollow(CityState state)
+        {
+            if (TransitReader.Present()) return null;
+            return state.Followed.FirstOrDefault(id =>
+            {
+                ChallengeDefinition def = CityChallengesMod.Catalog.Find(id);
+                return def != null && def.Chapter == TransitRules.Chapter;
+            });
+        }
+
         private static void AddFollowButton(SGModUIResources kit, RectTransform card, ChallengeRow row, CityState state)
         {
             bool followed = state.Followed.Contains(row.Id);
-            bool canFollow = followed || state.Followed.Count < CityState.MaxFollowed;
+            bool canFollow = followed || state.Followed.Count < CityState.MaxFollowed || HiddenFollow(state) != null;
             string id = row.Id;
             Button button = Fit.Label(kit.CreateButton(card, ModTexts.Get(followed ? TextKeys.FollowRemove : TextKeys.FollowAdd),
                 630f, 8f, 280f, 48f, () => ToggleFollow(id), 26f));
@@ -327,7 +338,12 @@ namespace CityChallenges.UI
             if (runner == null || runner.Run == null) return;
             CityState state = runner.Run.State;
             if (state.Followed.Contains(id)) state.Unfollow(id);
-            else state.Follow(id);
+            else
+            {
+                string hidden = state.Followed.Count >= CityState.MaxFollowed ? HiddenFollow(state) : null;
+                if (hidden != null) state.Unfollow(hidden);
+                state.Follow(id);
+            }
             FollowPanel.Refresh();
             Rebuild();
         }

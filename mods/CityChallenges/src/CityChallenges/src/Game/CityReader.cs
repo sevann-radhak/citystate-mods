@@ -80,6 +80,10 @@ namespace CityChallenges.Game
                 }
             }
 
+            // City Transit (1.6): the ferry metrics only when its slot exists and has counted. Its own try inside.
+            TransitReader.AddValues(values);
+            if (values.ContainsKey(Metric.FerryRiders)) text.Append(", ferryRiders=").Append(values[Metric.FerryRiders].ToString("0.###", CultureInfo.InvariantCulture));
+
             var sample = new CitySample(world.totalMonths, population, values, cheated.Value, false);
             if (log)
             {

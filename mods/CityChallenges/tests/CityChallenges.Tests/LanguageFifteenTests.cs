@@ -125,7 +125,7 @@ namespace CityChallenges.Tests
             foreach (string file in Files)
             {
                 TextTable table = Table(file);
-                foreach (string seen in new[] { "1.4", "1.3", "1.2", "1.1", "", "0.9" })
+                foreach (string seen in new[] { "1.5", "1.4", "1.3", "1.2", "1.1", "", "0.9" })
                 {
                     var texts = WhatsNewRule.KeysFor(seen).Select(k => table.Get(k)).ToList();
                     double seconds = CityChallenges.Logic.GuideSeconds.Seconds(texts);
@@ -135,10 +135,10 @@ namespace CityChallenges.Tests
         }
 
         [Fact]
-        public void The_first_what_s_new_text_in_English_names_the_landmarks_and_not_the_moai()
+        public void The_first_what_s_new_text_in_English_names_the_pyramid_and_not_the_moai()
         {
             string text = Table("English.json").Get("whatsnew.1");
-            Assert.Contains("landmark", text);
+            Assert.Contains("Pyramid", text);
             Assert.DoesNotContain("Moai", text);
         }
 

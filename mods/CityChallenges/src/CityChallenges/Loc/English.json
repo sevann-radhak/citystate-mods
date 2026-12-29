@@ -410,7 +410,7 @@
     },
     {
       "key": "cc_guide.4",
-      "text": "Build monuments and, at level 4, a world wonder. Each one pays a little every month."
+      "text": "Build monuments and two world wonders, at levels 4 and 8. Each pays a little monthly."
     },
     {
       "key": "cc_guide.next",
@@ -518,11 +518,15 @@
     },
     {
       "key": "cc_whatsnew.1",
-      "text": "New: landmark buildings for your city path, from mayor level 6. For example, turn a normal factory into the Brick Factory."
+      "text": "New: the Great Pyramid, a world wonder at mayor level 8. It rises in five stages, and then you can look inside."
     },
     {
-      "key": "cc_whatsnew.income",
-      "text": "Monuments now earn monthly money."
+      "key": "cc_whatsnew.from15",
+      "text": "Also new, with my optional mods: two ferry challenges with City Transit, and your medals in the City Advisor newspaper."
+    },
+    {
+      "key": "cc_whatsnew.from14",
+      "text": "Also new: landmark buildings for your city path, from mayor level 6. Monuments earn money each month."
     },
     {
       "key": "cc_path.locked",
@@ -774,15 +778,15 @@
     },
     {
       "key": "cc_whatsnew.older",
-      "text": "Also new: city paths from mayor level 3, four monuments and the Lighthouse of Alexandria. Monuments earn monthly money."
+      "text": "Also new: city paths from mayor level 3, landmark buildings from level 6, four monuments and the Lighthouse of Alexandria."
     },
     {
       "key": "cc_whatsnew.from13",
-      "text": "Also new: the Moai and the Tower of Pisa. Monuments now earn monthly money."
+      "text": "Also new: the Moai, the Tower of Pisa and, from mayor level 6, landmark buildings. Monuments earn money each month."
     },
     {
       "key": "cc_whatsnew.from12",
-      "text": "Also new: four monuments and the Lighthouse of Alexandria. They earn monthly money."
+      "text": "Also new: four monuments, the Lighthouse of Alexandria and, from mayor level 6, landmark buildings. Monuments earn money each month."
     },
     {
       "key": "cc_landmark.kind",
@@ -811,6 +815,10 @@
     {
       "key": "cc_wonder.arch.name",
       "text": "Arc de Triomphe"
+    },
+    {
+      "key": "cc_wonder.pyramid.name",
+      "text": "Great Pyramid"
     },
     {
       "key": "cc_landmark.effect",
@@ -895,6 +903,74 @@
     {
       "key": "cc_notice.landmarkClosed",
       "text": "{0} is closed. Its path benefit stops until it opens again."
+    },
+    {
+      "key": "cc_wonder.readySite",
+      "text": "You can build it now. It needs a free, dry place of {0} x {1} m."
+    },
+    {
+      "key": "cc_wonder.tooSteep",
+      "text": "Too steep here: {0} m of height difference. {1} m at most."
+    },
+    {
+      "key": "cc_wonder.water",
+      "text": "Part of it would stand in water."
+    },
+    {
+      "key": "cc_wonder.outside",
+      "text": "Too close to the edge of the map."
+    },
+    {
+      "key": "cc_wonder.completeInside",
+      "text": "Complete. You can look inside."
+    },
+    {
+      "key": "cc_wonder.lookInside",
+      "text": "Look inside"
+    },
+    {
+      "key": "cc_wonder.insideHint",
+      "text": "Turn and zoom to look around. Escape closes the view."
+    },
+    {
+      "key": "cc_chapter.on-the-water.name",
+      "text": "On the water"
+    },
+    {
+      "key": "cc_challenge.ferryriders.name",
+      "text": "Ferry riders"
+    },
+    {
+      "key": "cc_challenge.ferryriders.description",
+      "text": "Riders on all ferry lines together, in one month."
+    },
+    {
+      "key": "cc_challenge.ferrylines.name",
+      "text": "Busy ferry lines"
+    },
+    {
+      "key": "cc_challenge.ferrylines.description",
+      "text": "Ferry lines with riders in the last monthly count."
+    },
+    {
+      "key": "cc_news.level",
+      "text": "New mayor level: {0}."
+    },
+    {
+      "key": "cc_news.complete",
+      "text": "{0} is complete. The city earns more each month."
+    },
+    {
+      "key": "cc_news.completeOnly",
+      "text": "{0} is complete."
+    },
+    {
+      "key": "cc_news.path",
+      "text": "The city chose a new path: {0}."
+    },
+    {
+      "key": "cc_news.medals",
+      "text": "New medals this year: {0} gold, {1} silver, {2} bronze."
     }
   ]
 }

@@ -106,8 +106,9 @@ namespace CityChallenges.Logic
         /// <param name="showNotices">The option "Show medal notices": the path notices follow it.</param>
         /// <param name="monumentPercent">The monument share of this month, in percent (<see cref="MonumentIncome.Percent"/>). Zero when none.</param>
         /// <param name="landmarkPoint">The point of the active path from its landmark (<see cref="LandmarkRules.Point"/>). Zero when none.</param>
+        /// <param name="levelMonth">The game month of this call, given to a level that is reached now. Below 0: no month (see <see cref="PathsRules.RaiseLevel"/>).</param>
         public static PathsStep Run(RewardsState state, PathReading reading, int medalLevel, bool benefitsOn, bool showNotices,
-            double monumentPercent = 0, int landmarkPoint = 0)
+            double monumentPercent = 0, int landmarkPoint = 0, int levelMonth = -1)
         {
             if (state == null) throw new ArgumentNullException("state");
             var step = new PathsStep();
@@ -115,7 +116,7 @@ namespace CityChallenges.Logic
 
             // P12: the level is never lost.
             int level = PathsRules.EffectiveLevel(state, medalLevel);
-            if (level > state.HighestLevel) state.HighestLevel = level;
+            PathsRules.RaiseLevel(state, level, levelMonth);
 
             // P11: once for each city, while there is no path.
             if (PathsRules.Unlocked(level) && state.Path == null && !state.AskedPath && showNotices)

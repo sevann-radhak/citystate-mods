@@ -28,6 +28,8 @@ namespace CityChallenges.ContractTests
             WithGame("Monuments: edit", check =>
             {
                 NeedMembers("edit", "SGModEdit", "TryAddProp", "TryMoveProp", "TryRemoveProp", "GroundHeight");
+                NeedMembers("water", "TerrainMaskMap", "_", "UnderWater");
+                NeedMembers("show", "Raycaster", "_", "buildingsOnly");
             });
         }
 
@@ -64,6 +66,19 @@ namespace CityChallenges.ContractTests
                 NeedMembers("tool", "MainInterface", "propsUIRectTransform");
                 NeedMembers("tool", "TrafficManager", "agentTypes");
                 NeedMembers("tool", "SFX", "PlayUI");
+            });
+        }
+
+        [Fact]
+        public void Look_inside_the_members_are_there()
+        {
+            WithGame("Look inside", check =>
+            {
+                NeedMembers("inside", "Metropolis_Camera", "_", "LookAt", "follower", "followingAgent", "RestoreSavedState");
+                NeedMembers("inside", "MainInterface", "_", "showAlertIcons", "alertsChanged", "uiCanvas", "alertCanvas");
+                NeedMembers("inside", "SGInput", "_", "GetAction");
+                NeedMembers("inside", "Sun", "_", "hour", "maxHour");
+                NeedMembers("inside", "PlayerInputAction", "MoveCameraLeft", "MoveCameraRight", "MoveCameraForward", "MoveCameraBackward", "SecondaryAction");
             });
         }
     }

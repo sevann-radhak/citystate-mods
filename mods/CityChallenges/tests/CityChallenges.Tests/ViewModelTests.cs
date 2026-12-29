@@ -251,15 +251,15 @@ namespace CityChallenges.Tests
         public void Works_with_the_real_pack_and_english_texts()
         {
             string packJson = File.ReadAllText(Path.Combine(System.AppContext.BaseDirectory, "base.json"));
-            var catalog = ChallengeCatalog.Parse(packJson, Metric.All);
+            var catalog = ChallengeCatalog.Parse(packJson, Metric.Known);
             var texts = TextTable.Parse(File.ReadAllText(Path.Combine(System.AppContext.BaseDirectory, "English.json")));
             var state = new CityState();
             var engine = Fixtures.Engine(catalog, state);
 
             WindowView view = ViewBuilder.Build(catalog, engine, state, null, texts);
 
-            Assert.Equal(24, view.Challenges.Count);
-            Assert.Equal(6, view.Chapters.Count);
+            Assert.Equal(26, view.Challenges.Count);
+            Assert.Equal(7, view.Chapters.Count);
             Assert.All(view.Challenges, r => Assert.DoesNotContain("[", r.Title));
             Assert.All(view.Challenges, r => Assert.DoesNotContain("[", r.Description));
             // Month 0, nothing held: every tier is still open.

@@ -12,6 +12,7 @@
     { "id": "offices", "kind": "landmark", "level": 6, "path": "commerce", "needsPath": true, "building": "offices", "pathPoint": 1, "incomeShare": 40, "priceMonths": 4, "minPrice": 150000, "stageMonths": [6] },
     { "id": "palmhouse", "kind": "landmark", "level": 6, "path": "middle", "needsPath": true, "building": "none", "pathPoint": 1, "incomeShare": 40, "priceMonths": 4, "minPrice": 150000, "stageMonths": [6] },
     { "id": "library", "kind": "landmark", "level": 6, "path": "education", "needsPath": true, "building": "university", "pathPoint": 1, "incomeShare": 40, "priceMonths": 4, "minPrice": 150000, "stageMonths": [6] },
-    { "id": "arch", "kind": "landmark", "level": 6, "path": "traffic", "needsPath": true, "building": "none", "pathPoint": 1, "incomeShare": 40, "priceMonths": 4, "minPrice": 150000, "stageMonths": [6] }
+    { "id": "arch", "kind": "landmark", "level": 6, "path": "traffic", "needsPath": true, "building": "none", "pathPoint": 1, "incomeShare": 40, "priceMonths": 4, "minPrice": 150000, "stageMonths": [6] },
+    { "id": "pyramid", "incomeShare": 60, "kind": "wonder", "level": 8, "needsPath": true, "priceMonths": 6, "minPrice": 250000, "stageMonths": [2, 5, 8, 12] }
   ]
 }

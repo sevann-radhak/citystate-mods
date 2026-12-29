@@ -410,7 +410,7 @@
     },
     {
       "key": "cc_guide.4",
-      "text": "Construye monumentos y, en el nivel 4, una maravilla del mundo. Cada uno paga un poco cada mes."
+      "text": "Construye monumentos y dos maravillas del mundo, en los niveles 4 y 8. Cada uno paga un poco cada mes."
     },
     {
       "key": "cc_guide.next",
@@ -518,11 +518,15 @@
     },
     {
       "key": "cc_whatsnew.1",
-      "text": "Nuevo: edificios emblemáticos para tu camino, desde el nivel de alcalde 6. Por ejemplo, convierte una fábrica normal en la Fábrica de ladrillo."
+      "text": "Nuevo: la Gran Pirámide, una maravilla del mundo en el nivel de alcalde 8. Crece en cinco etapas y después puedes ver su interior."
     },
     {
-      "key": "cc_whatsnew.income",
-      "text": "Los monumentos ahora dan dinero cada mes."
+      "key": "cc_whatsnew.from15",
+      "text": "También nuevo, con mis mods opcionales: dos desafíos de ferri con City Transit y tus medallas en el periódico de City Advisor."
+    },
+    {
+      "key": "cc_whatsnew.from14",
+      "text": "También nuevo: edificios emblemáticos para tu camino, desde el nivel de alcalde 6. Los monumentos dan dinero cada mes."
     },
     {
       "key": "cc_path.locked",
@@ -774,15 +778,15 @@
     },
     {
       "key": "cc_whatsnew.older",
-      "text": "También nuevo: caminos de la ciudad desde el nivel 3, cuatro monumentos y el Faro de Alejandría. Los monumentos dan dinero cada mes."
+      "text": "También nuevo: caminos de la ciudad desde el nivel 3, edificios emblemáticos desde el nivel 6, cuatro monumentos y el Faro de Alejandría."
     },
     {
       "key": "cc_whatsnew.from13",
-      "text": "También nuevo: los Moái y la Torre de Pisa. Los monumentos ahora dan dinero cada mes."
+      "text": "También nuevo: los Moái, la Torre de Pisa y, desde el nivel 6, edificios emblemáticos. Los monumentos dan dinero cada mes."
     },
     {
       "key": "cc_whatsnew.from12",
-      "text": "También nuevo: cuatro monumentos y el Faro de Alejandría. Dan dinero cada mes."
+      "text": "También nuevo: cuatro monumentos, el Faro de Alejandría y, desde el nivel 6, edificios emblemáticos. Los monumentos dan dinero cada mes."
     },
     {
       "key": "cc_landmark.kind",
@@ -811,6 +815,10 @@
     {
       "key": "cc_wonder.arch.name",
       "text": "Arco de Triunfo"
+    },
+    {
+      "key": "cc_wonder.pyramid.name",
+      "text": "Gran Pirámide"
     },
     {
       "key": "cc_landmark.effect",
@@ -895,6 +903,74 @@
     {
       "key": "cc_notice.landmarkClosed",
       "text": "{0}: está cerrado. Su beneficio se detiene hasta que abra de nuevo."
+    },
+    {
+      "key": "cc_wonder.readySite",
+      "text": "Ya se puede construir. Necesita un lugar libre y seco de {0} x {1} m."
+    },
+    {
+      "key": "cc_wonder.tooSteep",
+      "text": "Muy inclinado aquí: {0} m de desnivel. Máximo {1} m."
+    },
+    {
+      "key": "cc_wonder.water",
+      "text": "Una parte quedaría en el agua."
+    },
+    {
+      "key": "cc_wonder.outside",
+      "text": "Muy cerca del borde del mapa."
+    },
+    {
+      "key": "cc_wonder.completeInside",
+      "text": "Completa. Puedes mirar su interior."
+    },
+    {
+      "key": "cc_wonder.lookInside",
+      "text": "Ver el interior"
+    },
+    {
+      "key": "cc_wonder.insideHint",
+      "text": "Gira y acerca la cámara para mirar. Escape cierra la vista."
+    },
+    {
+      "key": "cc_chapter.on-the-water.name",
+      "text": "Sobre el agua"
+    },
+    {
+      "key": "cc_challenge.ferryriders.name",
+      "text": "Pasajeros de ferri"
+    },
+    {
+      "key": "cc_challenge.ferryriders.description",
+      "text": "Pasajeros de todas las líneas de ferri juntas, en un mes."
+    },
+    {
+      "key": "cc_challenge.ferrylines.name",
+      "text": "Líneas de ferri con pasajeros"
+    },
+    {
+      "key": "cc_challenge.ferrylines.description",
+      "text": "Líneas de ferri con pasajeros en el último recuento mensual."
+    },
+    {
+      "key": "cc_news.level",
+      "text": "Nuevo nivel de alcalde: {0}."
+    },
+    {
+      "key": "cc_news.complete",
+      "text": "Obra terminada: {0}. La ciudad gana más cada mes."
+    },
+    {
+      "key": "cc_news.completeOnly",
+      "text": "Obra terminada: {0}."
+    },
+    {
+      "key": "cc_news.path",
+      "text": "La ciudad eligió un nuevo camino: {0}."
+    },
+    {
+      "key": "cc_news.medals",
+      "text": "Medallas nuevas del año: {0} de oro, {1} de plata, {2} de bronce."
     }
   ]
 }

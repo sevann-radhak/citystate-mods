@@ -162,7 +162,7 @@ namespace CityChallenges.Tests
         public void Each_path_has_challenges_that_exist_in_the_pack()
         {
             string json = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "base.json"));
-            var catalog = ChallengeCatalog.Parse(json, Metric.All);
+            var catalog = ChallengeCatalog.Parse(json, Metric.Known);
             var ids = new HashSet<string>(catalog.Challenges.Select(c => c.Id));
 
             foreach (string path in PathIds.All)

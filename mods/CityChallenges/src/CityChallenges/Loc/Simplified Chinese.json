@@ -410,7 +410,7 @@
     },
     {
       "key": "cc_guide.4",
-      "text": "建造纪念碑，到 4 级后建造世界奇迹。每座每月都会带来一点收入。"
+      "text": "建造纪念碑，并在 4 级和 8 级建造两座世界奇迹。每座每月都会带来一点收入。"
     },
     {
       "key": "cc_guide.next",
@@ -518,11 +518,15 @@
     },
     {
       "key": "cc_whatsnew.1",
-      "text": "新增：市长 6 级起，可为你的城市道路建造地标建筑。例如，把普通工厂变成红砖工厂。"
+      "text": "新增：大金字塔，市长 8 级的世界奇迹。它分五个阶段建成，之后可以查看内部。"
     },
     {
-      "key": "cc_whatsnew.income",
-      "text": "纪念碑现在每月都会带来收入。"
+      "key": "cc_whatsnew.from15",
+      "text": "配合我的可选模组还有新内容：City Transit 带来两项渡轮挑战，City Advisor 的报纸会刊登你的奖牌。"
+    },
+    {
+      "key": "cc_whatsnew.from14",
+      "text": "新增内容还有：市长 6 级起，城市道路的地标建筑。纪念碑每月带来收入。"
     },
     {
       "key": "cc_path.locked",
@@ -774,15 +778,15 @@
     },
     {
       "key": "cc_whatsnew.older",
-      "text": "新增内容还有：市长 3 级起的城市道路、四座纪念碑和亚历山大港灯塔。纪念碑每月带来收入。"
+      "text": "新增内容还有：3 级起的城市道路、6 级起的地标建筑、四座纪念碑和亚历山大港灯塔。"
     },
     {
       "key": "cc_whatsnew.from13",
-      "text": "新增内容还有：复活节岛摩艾石像和比萨斜塔。纪念碑现在每月带来收入。"
+      "text": "新增内容还有：摩艾石像、比萨斜塔，以及 6 级起的地标建筑。纪念碑每月带来收入。"
     },
     {
       "key": "cc_whatsnew.from12",
-      "text": "新增内容还有：四座纪念碑和亚历山大港灯塔。它们每月带来收入。"
+      "text": "新增内容还有：四座纪念碑、亚历山大港灯塔，以及 6 级起的地标建筑。纪念碑每月带来收入。"
     },
     {
       "key": "cc_landmark.kind",
@@ -811,6 +815,10 @@
     {
       "key": "cc_wonder.arch.name",
       "text": "凯旋门"
+    },
+    {
+      "key": "cc_wonder.pyramid.name",
+      "text": "大金字塔"
     },
     {
       "key": "cc_landmark.effect",
@@ -895,6 +903,74 @@
     {
       "key": "cc_notice.landmarkClosed",
       "text": "{0} 已关闭。在重新开放前，道路收益会暂停。"
+    },
+    {
+      "key": "cc_wonder.readySite",
+      "text": "现在可以建造了。需要一块 {0} x {1} 米的干燥空地。"
+    },
+    {
+      "key": "cc_wonder.tooSteep",
+      "text": "这里太陡：高差 {0} 米，最多 {1} 米。"
+    },
+    {
+      "key": "cc_wonder.water",
+      "text": "有一部分会在水中。"
+    },
+    {
+      "key": "cc_wonder.outside",
+      "text": "离地图边缘太近。"
+    },
+    {
+      "key": "cc_wonder.completeInside",
+      "text": "已完成。可以查看内部。"
+    },
+    {
+      "key": "cc_wonder.lookInside",
+      "text": "查看内部"
+    },
+    {
+      "key": "cc_wonder.insideHint",
+      "text": "旋转和缩放镜头来查看。按 Esc 关闭。"
+    },
+    {
+      "key": "cc_chapter.on-the-water.name",
+      "text": "水上"
+    },
+    {
+      "key": "cc_challenge.ferryriders.name",
+      "text": "渡轮乘客"
+    },
+    {
+      "key": "cc_challenge.ferryriders.description",
+      "text": "所有渡轮航线的乘客合计（按月）。"
+    },
+    {
+      "key": "cc_challenge.ferrylines.name",
+      "text": "有乘客的渡轮航线"
+    },
+    {
+      "key": "cc_challenge.ferrylines.description",
+      "text": "上次月度统计中有乘客的渡轮航线。"
+    },
+    {
+      "key": "cc_news.level",
+      "text": "新的市长等级：{0}。"
+    },
+    {
+      "key": "cc_news.complete",
+      "text": "{0}已完成。城市每月收入增加。"
+    },
+    {
+      "key": "cc_news.completeOnly",
+      "text": "{0}已完成。"
+    },
+    {
+      "key": "cc_news.path",
+      "text": "城市选择了新路线：{0}。"
+    },
+    {
+      "key": "cc_news.medals",
+      "text": "今年新获得的奖牌：金{0}枚，银{1}枚，铜{2}枚。"
     }
   ]
 }

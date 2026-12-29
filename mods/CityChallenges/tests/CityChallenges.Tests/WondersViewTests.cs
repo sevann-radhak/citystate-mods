@@ -167,7 +167,7 @@ namespace CityChallenges.Tests
         public void The_cards_follow_the_order_of_the_file()
         {
             // The city's path is Industry: the Brick Factory has a card (R1); the other landmarks have none.
-            Assert.Equal(new[] { "obelisk", "stonehenge", "moai", "pisa", "lighthouse", "factory" }, Cards(City(), Facts()).Select(c => c.Id).ToArray());
+            Assert.Equal(new[] { "obelisk", "stonehenge", "moai", "pisa", "lighthouse", "factory", "pyramid" }, Cards(City(), Facts()).Select(c => c.Id).ToArray());
         }
 
         [Fact]
@@ -259,8 +259,8 @@ namespace CityChallenges.Tests
         [Fact]
         public void The_line_rule_6_shows_the_first_card_that_is_not_known()
         {
-            // Everything is unknown: the first card of the file (the Obelisk) gives its name alone. The level is 6, so the factory is not locked.
-            var cards = Cards(City(highest: 6), Facts(WonderPresence.Unknown));
+            // Everything is unknown: the first card of the file (the Obelisk) gives its name alone. The level is 8, so nothing is locked.
+            var cards = Cards(City(highest: 8), Facts(WonderPresence.Unknown));
             Assert.Equal("Egyptian Obelisk", WondersView.Line(cards));
         }
 
@@ -274,9 +274,10 @@ namespace CityChallenges.Tests
             state.Wonders.Add(new WonderRecord { Id = "pisa", StartMonth = 100 });
             state.Wonders.Add(new WonderRecord { Id = "lighthouse", StartMonth = 100 });
             state.Wonders.Add(new WonderRecord { Id = "factory", StartMonth = 100 });
-            var cards = Cards(state, Facts(WonderPresence.Unknown, month: 108));
-            // The factory is the last card of the file, complete: its line is its name and "Complete.".
-            Assert.Equal("Brick Factory: Complete.", WondersView.Line(cards));
+            state.Wonders.Add(new WonderRecord { Id = "pyramid", StartMonth = 100 });
+            var cards = Cards(state, Facts(WonderPresence.Unknown, month: 112));
+            // The Pyramid is the last card of the file, complete: its line is its name and its complete text.
+            Assert.Equal("Great Pyramid: It is in your city.", WondersView.Line(cards));
         }
 
         [Fact]
@@ -320,11 +321,60 @@ namespace CityChallenges.Tests
         private static List<WonderCard> AllCompleteCards()
         {
             var state = City();
-            foreach (string id in new[] { "obelisk", "stonehenge", "moai", "pisa", "lighthouse" })
+            foreach (string id in new[] { "obelisk", "stonehenge", "moai", "pisa", "lighthouse", "factory", "pyramid" })
             {
                 state.Wonders.Add(new WonderRecord { Id = id, StartMonth = 100 });
             }
-            return Cards(state, Facts(WonderPresence.Unknown, month: 108));
+            return Cards(state, Facts(WonderPresence.Unknown, month: 112));
+        }
+
+        /// <summary>Level 6. Every monument and the Brick Factory are complete; the Pyramid is not built.</summary>
+        private static RewardsState AllBuiltButPyramid()
+        {
+            var state = City(highest: 6);
+            foreach (string id in new[] { "obelisk", "stonehenge", "moai", "pisa", "lighthouse", "factory" })
+            {
+                state.Wonders.Add(new WonderRecord { Id = id, StartMonth = 100 });
+            }
+            return state;
+        }
+
+        [Fact]
+        public void At_level_6_with_all_built_except_the_pyramid_the_line_is_the_locked_pyramid()
+        {
+            // The Pyramid is locked until level 8. Nothing is closed, so the Locked rule shows it: the next goal.
+            var cards = Cards(AllBuiltButPyramid(), Facts(WonderPresence.Unknown, month: 112));
+
+            Assert.Equal("Great Pyramid: Opens at mayor level 8.", WondersView.Line(cards));
+        }
+
+        [Fact]
+        public void A_closed_brick_factory_is_shown_before_the_locked_pyramid()
+        {
+            // The factory is a real building that is closed: its card comes before the locked Pyramid (Closed rule).
+            WonderFacts open = Facts(WonderPresence.Unknown, month: 112);
+            WonderFacts closed = Facts(WonderPresence.Unknown, month: 112);
+            closed.Open = LandmarkOpen.Closed;
+            var cards = WondersView.Cards(AllBuiltButPyramid(), Catalog(), 0, id => id == "factory" ? closed : open, English(), ZmMoney);
+
+            WonderCard factory = Card(cards, "factory");
+            Assert.Equal(WonderStatus.Closed, factory.Status);
+            Assert.Equal(factory.Name + ": " + factory.StatusText, WondersView.Line(cards));
+            Assert.Equal(cards.IndexOf(factory), WondersView.ShownIndex(cards));
+        }
+
+        [Fact]
+        public void At_level_6_the_obelisk_that_can_be_built_is_shown_not_the_pyramid()
+        {
+            // Only the Obelisk is ready: it is the only card with the Ready state, so the line is its line.
+            WonderFacts absent = Facts(WonderPresence.Absent, month: 112);
+            WonderFacts unknown = Facts(WonderPresence.Unknown, month: 112);
+            var cards = WondersView.Cards(AllBuiltButPyramid(), Catalog(), 0, id => id == "obelisk" || id == "pyramid" ? absent : unknown, English(), ZmMoney);
+
+            WonderCard obelisk = Card(cards, "obelisk");
+            Assert.Equal(WonderStatus.Ready, obelisk.Status);
+            Assert.Equal("Egyptian Obelisk: " + obelisk.StatusText, WondersView.Line(cards));
+            Assert.Equal(0, WondersView.ShownIndex(cards));
         }
 
         [Fact]
@@ -348,7 +398,8 @@ namespace CityChallenges.Tests
         [Fact]
         public void The_line_is_the_name_alone_when_the_state_text_is_empty()
         {
-            var cards = Cards(City(highest: 6), Facts(WonderPresence.Unknown));
+            // The level is 8, so nothing is locked: the Obelisk, the first unknown card, gives its name alone.
+            var cards = Cards(City(highest: 8), Facts(WonderPresence.Unknown));
             Assert.Equal("Egyptian Obelisk", WondersView.Line(cards));
         }
     }

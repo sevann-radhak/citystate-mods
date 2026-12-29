@@ -10,7 +10,7 @@ namespace CityChallenges.Tests
         private static ChallengeCatalog BasePack()
         {
             string json = File.ReadAllText(Path.Combine(System.AppContext.BaseDirectory, "base.json"));
-            return ChallengeCatalog.Parse(json, Metric.All);
+            return ChallengeCatalog.Parse(json, Metric.Known);
         }
 
         [Fact]
@@ -19,27 +19,28 @@ namespace CityChallenges.Tests
             var catalog = BasePack();
 
             Assert.Empty(catalog.Problems);
-            Assert.Equal(24, catalog.Challenges.Count);
-            Assert.Equal(24, catalog.Challenges.Select(c => c.Id).Distinct().Count());
+            Assert.Equal(26, catalog.Challenges.Count);
+            Assert.Equal(26, catalog.Challenges.Select(c => c.Id).Distinct().Count());
         }
 
         [Fact]
-        public void Base_pack_has_12_race_and_12_level_challenges()
+        public void Base_pack_has_12_race_and_14_level_challenges_two_of_them_ferry()
         {
             var catalog = BasePack();
 
             Assert.Equal(12, catalog.Challenges.Count(c => c.Kind == ChallengeKind.Race));
-            Assert.Equal(12, catalog.Challenges.Count(c => c.Kind == ChallengeKind.Level));
+            Assert.Equal(14, catalog.Challenges.Count(c => c.Kind == ChallengeKind.Level));
         }
 
         [Fact]
-        public void Base_pack_has_six_chapters_of_four_challenges()
+        public void Base_pack_has_six_chapters_of_four_challenges_and_the_ferry_chapter_of_two()
         {
             var catalog = BasePack();
 
             var groups = catalog.Challenges.GroupBy(c => c.Chapter).ToList();
-            Assert.Equal(6, groups.Count);
-            Assert.All(groups, g => Assert.Equal(4, g.Count()));
+            Assert.Equal(7, groups.Count);
+            Assert.All(groups.Where(g => g.Key != TransitRules.Chapter), g => Assert.Equal(4, g.Count()));
+            Assert.Equal(2, groups.Single(g => g.Key == TransitRules.Chapter).Count());
         }
 
         private static void AssertRow(ChallengeCatalog c, string id, string metric, Comparison op, int minPop, int? maxPop,

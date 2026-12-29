@@ -22,6 +22,7 @@ namespace CityChallenges.Game
             facts.Balance = Value("wonder balance", () => ReadBalance());
             facts.Presence = Presence(id);
             facts.Open = Open(id);
+            facts.HasInside = WonderSlabs.HasInside(id);
             return facts;
         }
 

@@ -16,7 +16,7 @@ namespace CityChallenges.Tests
 
         private static ChallengeCatalog BasePack()
         {
-            return ChallengeCatalog.Parse(File.ReadAllText(Path.Combine(System.AppContext.BaseDirectory, "base.json")), Metric.All);
+            return ChallengeCatalog.Parse(File.ReadAllText(Path.Combine(System.AppContext.BaseDirectory, "base.json")), Metric.Known);
         }
 
         [Fact]
@@ -47,7 +47,7 @@ namespace CityChallenges.Tests
             TextTable texts = EnglishTexts();
 
             Assert.Equal(ModInfo.Name, texts.Get(TextKeys.ModName));
-            Assert.Equal("What's new in City Challenges 1.5.0", ModInfo.WhatsNewTitle);
+            Assert.Equal("What's new in City Challenges 1.6.0", ModInfo.WhatsNewTitle);
             Assert.Equal(ModInfo.WhatsNewTitle, texts.Get(TextKeys.WhatsNewTitle, ModInfo.Version));
         }
 
