@@ -52,7 +52,7 @@ namespace FireDepartment.UI
         {
             this.kind = kind;
             // The "What's new" text depends on the seen version, which is saved only when the card is read.
-            texts = kind == Kind.Guide ? GuideTexts : GuideRules.NewsTexts(Settings.Current.seenVersion, City.LandmarkOffers);
+            texts = kind == Kind.Guide ? GuideTexts : GuideRules.NewsTexts(Settings.Current.seenVersion, City.LandmarkOffers, City.AdvisorPresent);
             card = FirstCard[(int)kind];
             pictures = new Sprite[texts.Length];
             // "What's new" has no picture: its cards keep a null sprite, and the text starts at the top.
@@ -89,7 +89,7 @@ namespace FireDepartment.UI
             {
                 Settings settings = Settings.Current;
                 if (!settings.guideSeen) return Kind.Guide;
-                return GuideRules.IsOlder(settings.seenVersion, GuideRules.NewsVersion(City.LandmarkOffers)) ? Kind.WhatsNew : (Kind?)null;
+                return GuideRules.IsOlder(settings.seenVersion, GuideRules.NewsVersion()) ? Kind.WhatsNew : (Kind?)null;
             }
         }
 

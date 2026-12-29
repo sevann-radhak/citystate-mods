@@ -1,6 +1,54 @@
 {
   "entries": [
     {
+      "key": "fd_new_180",
+      "text": "Big fires no longer look alike: flames take windows, roofs or walls. Factories can have small explosions."
+    },
+    {
+      "key": "fd_new_180_news",
+      "text": "City Advisor's yearly newspaper now reports your fires."
+    },
+    {
+      "key": "fd_news_year",
+      "text": "Fires this year: {0}. Saved: {1}. Damaged: {2}. Lost: {3}."
+    },
+    {
+      "key": "fd_news_lost_home",
+      "text": "A fire destroyed a home."
+    },
+    {
+      "key": "fd_news_lost_home_many",
+      "text": "Fires destroyed several homes."
+    },
+    {
+      "key": "fd_news_lost_shop",
+      "text": "A fire destroyed a shop."
+    },
+    {
+      "key": "fd_news_lost_shop_many",
+      "text": "Fires destroyed several shops."
+    },
+    {
+      "key": "fd_news_lost_office",
+      "text": "A fire destroyed an office."
+    },
+    {
+      "key": "fd_news_lost_office_many",
+      "text": "Fires destroyed several offices."
+    },
+    {
+      "key": "fd_news_lost_factory",
+      "text": "A fire destroyed a factory."
+    },
+    {
+      "key": "fd_news_lost_factory_many",
+      "text": "Fires destroyed several factories."
+    },
+    {
+      "key": "fd_news_landmark",
+      "text": "A fire damaged one of the city's landmarks. It was saved."
+    },
+    {
       "key": "fd_new_173",
       "text": "Your landmarks are safe: fire can damage them, never destroy them. You can turn their fires off."
     },
@@ -563,6 +611,10 @@
     {
       "key": "fd_opt_fire_sounds",
       "text": "Sounds at the fire"
+    },
+    {
+      "key": "fd_opt_explosions",
+      "text": "Explosions at fires"
     },
     {
       "key": "fd_opt_radio",

@@ -1,6 +1,54 @@
 {
   "entries": [
     {
+      "key": "fd_new_180",
+      "text": "Große Brände sehen nicht mehr gleich aus: Fenster, Dächer oder Wände stehen in Flammen. In Fabriken sind kleine Explosionen möglich."
+    },
+    {
+      "key": "fd_new_180_news",
+      "text": "Die Jahreszeitung von City Advisor berichtet jetzt über deine Brände."
+    },
+    {
+      "key": "fd_news_year",
+      "text": "Brände in diesem Jahr: {0}. Gerettet: {1}. Beschädigt: {2}. Verloren: {3}."
+    },
+    {
+      "key": "fd_news_lost_home",
+      "text": "Ein Brand zerstörte ein Wohnhaus."
+    },
+    {
+      "key": "fd_news_lost_home_many",
+      "text": "Brände zerstörten mehrere Wohnhäuser."
+    },
+    {
+      "key": "fd_news_lost_shop",
+      "text": "Ein Brand zerstörte einen Laden."
+    },
+    {
+      "key": "fd_news_lost_shop_many",
+      "text": "Brände zerstörten mehrere Geschäfte."
+    },
+    {
+      "key": "fd_news_lost_office",
+      "text": "Ein Brand zerstörte ein Bürogebäude."
+    },
+    {
+      "key": "fd_news_lost_office_many",
+      "text": "Brände zerstörten mehrere Büros."
+    },
+    {
+      "key": "fd_news_lost_factory",
+      "text": "Ein Brand zerstörte eine Fabrik."
+    },
+    {
+      "key": "fd_news_lost_factory_many",
+      "text": "Brände zerstörten mehrere Fabriken."
+    },
+    {
+      "key": "fd_news_landmark",
+      "text": "Ein Brand beschädigte eines der Wahrzeichen der Stadt. Es wurde gerettet."
+    },
+    {
       "key": "fd_new_173",
       "text": "Deine Wahrzeichen sind sicher: Feuer kann sie beschädigen, aber nie zerstören. Du kannst ihre Brände ausschalten."
     },
@@ -563,6 +611,10 @@
     {
       "key": "fd_opt_fire_sounds",
       "text": "Geräusche am Brandort"
+    },
+    {
+      "key": "fd_opt_explosions",
+      "text": "Explosionen bei Bränden"
     },
     {
       "key": "fd_opt_radio",

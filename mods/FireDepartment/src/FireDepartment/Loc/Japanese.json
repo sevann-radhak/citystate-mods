@@ -1,6 +1,54 @@
 {
   "entries": [
     {
+      "key": "fd_new_180",
+      "text": "大きな火災の見た目がそれぞれ変わりました。窓、屋根、壁が燃えます。工場では小さな爆発も起こります。"
+    },
+    {
+      "key": "fd_new_180_news",
+      "text": "City Advisorの年刊新聞が、街の火災を伝えるようになりました。"
+    },
+    {
+      "key": "fd_news_year",
+      "text": "今年の火災: {0}件。救われた: {1}件。損傷: {2}件。消失: {3}件。"
+    },
+    {
+      "key": "fd_news_lost_home",
+      "text": "火災で住宅が全焼しました。"
+    },
+    {
+      "key": "fd_news_lost_home_many",
+      "text": "火事で複数の住宅が焼失した。"
+    },
+    {
+      "key": "fd_news_lost_shop",
+      "text": "火災で店舗が全焼しました。"
+    },
+    {
+      "key": "fd_news_lost_shop_many",
+      "text": "火事で複数の店舗が焼失した。"
+    },
+    {
+      "key": "fd_news_lost_office",
+      "text": "火災でオフィスが全焼しました。"
+    },
+    {
+      "key": "fd_news_lost_office_many",
+      "text": "火事で複数のオフィスが焼失した。"
+    },
+    {
+      "key": "fd_news_lost_factory",
+      "text": "火災で工場が全焼しました。"
+    },
+    {
+      "key": "fd_news_lost_factory_many",
+      "text": "火事で複数の工場が焼失した。"
+    },
+    {
+      "key": "fd_news_landmark",
+      "text": "火災で市の史跡が損傷しました。救われました。"
+    },
+    {
       "key": "fd_new_173",
       "text": "ランドマークは安全です。火災で損傷することはあっても、破壊されることはありません。その火災はオフにできます。"
     },
@@ -563,6 +611,10 @@
     {
       "key": "fd_opt_fire_sounds",
       "text": "火事現場の音"
+    },
+    {
+      "key": "fd_opt_explosions",
+      "text": "火事での爆発"
     },
     {
       "key": "fd_opt_radio",

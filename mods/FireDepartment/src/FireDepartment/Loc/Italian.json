@@ -1,6 +1,54 @@
 {
   "entries": [
     {
+      "key": "fd_new_180",
+      "text": "I grandi incendi non sono più tutti uguali: bruciano finestre, tetti o pareti. Nelle fabbriche possono esserci piccole esplosioni."
+    },
+    {
+      "key": "fd_new_180_news",
+      "text": "Il giornale annuale di City Advisor ora racconta i tuoi incendi."
+    },
+    {
+      "key": "fd_news_year",
+      "text": "Incendi quest'anno: {0}. Salvati: {1}. Danneggiati: {2}. Persi: {3}."
+    },
+    {
+      "key": "fd_news_lost_home",
+      "text": "Un incendio ha distrutto una casa."
+    },
+    {
+      "key": "fd_news_lost_home_many",
+      "text": "Gli incendi hanno distrutto diverse case."
+    },
+    {
+      "key": "fd_news_lost_shop",
+      "text": "Un incendio ha distrutto un negozio."
+    },
+    {
+      "key": "fd_news_lost_shop_many",
+      "text": "Gli incendi hanno distrutto diversi negozi."
+    },
+    {
+      "key": "fd_news_lost_office",
+      "text": "Un incendio ha distrutto un ufficio."
+    },
+    {
+      "key": "fd_news_lost_office_many",
+      "text": "Gli incendi hanno distrutto diversi uffici."
+    },
+    {
+      "key": "fd_news_lost_factory",
+      "text": "Un incendio ha distrutto una fabbrica."
+    },
+    {
+      "key": "fd_news_lost_factory_many",
+      "text": "Gli incendi hanno distrutto diverse fabbriche."
+    },
+    {
+      "key": "fd_news_landmark",
+      "text": "Un incendio ha danneggiato uno dei monumenti della città. È stato salvato."
+    },
+    {
       "key": "fd_new_173",
       "text": "I tuoi monumenti sono al sicuro: il fuoco può danneggiarli, mai distruggerli. Puoi disattivare i loro incendi."
     },
@@ -563,6 +611,10 @@
     {
       "key": "fd_opt_fire_sounds",
       "text": "Suoni sul luogo dell'incendio"
+    },
+    {
+      "key": "fd_opt_explosions",
+      "text": "Esplosioni negli incendi"
     },
     {
       "key": "fd_opt_radio",

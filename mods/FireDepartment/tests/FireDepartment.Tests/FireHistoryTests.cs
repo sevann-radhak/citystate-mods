@@ -26,8 +26,8 @@ namespace FireDepartment.Tests
         {
             var h = new FireHistory();
             h.Count(0, FireOutcome.Lost);
-            h.Count(20, FireOutcome.Lost);
-            Assert.Equal(1, h.Last12Months(20).Fires);
+            h.Count(24, FireOutcome.Lost); // 24 months are kept: month 0 is now out
+            Assert.Equal(1, h.Last12Months(24).Fires);
             Assert.Equal(0, h.Last12Months(5).Fires);
         }
 

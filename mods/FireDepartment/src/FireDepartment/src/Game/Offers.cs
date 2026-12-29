@@ -11,9 +11,10 @@ namespace FireDepartment.Game
     internal static class Offers
     {
         private const string Part = "Lists for other mods";
-        private const int Count = 4;
+        private const int Count = 5;
+        private static bool newsLogged;
 
-        /// <summary>Offers the four functions one time. Called once, when the mod loads.</summary>
+        /// <summary>Offers the five functions one time. Called once, when the mod loads.</summary>
         internal static void Begin()
         {
             int offered = 0;
@@ -21,6 +22,7 @@ namespace FireDepartment.Game
             if (Offer(SharedLists.Route, new Func<int, int, float[]>(Route))) offered++;
             if (Offer(SharedLists.Total, new Func<int, int>(Total))) offered++;
             if (Offer(SharedLists.Lot, new Func<int, IDictionary<string, object>>(Lot))) offered++;
+            if (Offer(SharedLists.Events, new Func<int, int, IList<IDictionary<string, object>>>(News))) offered++;
             ModLog.Info(Part + ": " + offered + " of " + Count + ".");
         }
 
@@ -71,6 +73,26 @@ namespace FireDepartment.Game
             {
                 ModLog.Error(Part, ex);
                 return 0;
+            }
+        }
+
+        private static IList<IDictionary<string, object>> News(int first, int last)
+        {
+            try
+            {
+                if (!newsLogged)
+                {
+                    newsLogged = true;
+                    ModLog.Info(Part + ": news asked for months " + first + " to " + last + "; city month " + City.Month + ".");
+                }
+                FireRunner runner = FireRunner.Current;
+                if (runner == null) return new List<IDictionary<string, object>>();
+                return NewsEvents.Build(runner.State.History, first, last, City.Month, key => FireDepartment.UI.Texts.Get(key), runner.State.Schedule.StartMonth);
+            }
+            catch (Exception ex)
+            {
+                ModLog.Error(Part, ex);
+                return new List<IDictionary<string, object>>();
             }
         }
 

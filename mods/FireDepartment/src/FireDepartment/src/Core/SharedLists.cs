@@ -13,6 +13,7 @@ namespace FireDepartment.Core
         public const string Route = "citystate.fleet.route.v1";
         public const string Total = "citystate.fleet.total.v1";
         public const string Lot = "citystate.lot.v1";
+        public const string Events = "citystate.events.v1";
         public const string ModId = "fc531809ebd042f5a881af1f8d3bb7b8";
 
         /// <summary>Metres between two points of a route.</summary>

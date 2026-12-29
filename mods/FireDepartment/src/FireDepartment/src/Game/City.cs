@@ -43,6 +43,30 @@ namespace FireDepartment.Game
         /// <summary>True when another mod offers protected landmarks. Only then the player sees the option for them.</summary>
         internal static bool LandmarkOffers => KeptLots.HasOffers(key => AppDomain.CurrentDomain.GetData(key));
 
+        // City Advisor, the mod whose yearly paper reads the fire news (its id in mod.json).
+        private const string AdvisorId = "923bdccd9c6f465c97aee269d51ba38a";
+
+        /// <summary>True when City Advisor 2.5.0 or newer is active. If the game does not give the mods, there is no news card.</summary>
+        internal static bool AdvisorPresent
+        {
+            get
+            {
+                try
+                {
+                    foreach (SGMod mod in SGModManager.Mods)
+                    {
+                        if (mod.manifest == null || mod.manifest.id != AdvisorId || !mod.Active) continue;
+                        return System.Version.TryParse(mod.manifest.version, out System.Version version) && version >= new System.Version(2, 5, 0);
+                    }
+                }
+                catch (System.Exception ex)
+                {
+                    ModLog.Warning("City Advisor check: " + ex.Message);
+                }
+                return false;
+            }
+        }
+
         private static bool keptReported;
 
         /// <summary>True for a landmark that another mod protects (key citystate.keep.v1): a fire there is never lost.</summary>
@@ -215,9 +239,12 @@ namespace FireDepartment.Game
         /// <summary>How easily a building starts to burn.</summary>
         internal static double RiskOf(LotUnit lot)
         {
-            double heavy = lot.estate == EstateType.BI ? 1.0 : 0.0; // basic industry, not advanced
+            double heavy = IsHeavyIndustry(lot) ? 1.0 : 0.0;
             return Risk.Weight(KindOf(lot), heavy, lot.data.education, lot.data.trashPileCount >= MuchTrash);
         }
+
+        /// <summary>Heavy industry: basic industry, not advanced.</summary>
+        internal static bool IsHeavyIndustry(LotUnit lot) => lot.estate == EstateType.BI;
 
         /// <summary>Buildings that touch this one or almost touch it.</summary>
         internal static List<Spread.Neighbour> Neighbours(LotUnit lot)

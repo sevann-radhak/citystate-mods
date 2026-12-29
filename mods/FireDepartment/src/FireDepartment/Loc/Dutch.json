@@ -1,6 +1,54 @@
 {
   "entries": [
     {
+      "key": "fd_new_180",
+      "text": "Grote branden lijken niet meer op elkaar: ramen, daken of muren staan in brand. In fabrieken zijn kleine explosies mogelijk."
+    },
+    {
+      "key": "fd_new_180_news",
+      "text": "De jaarkrant van City Advisor bericht nu over je branden."
+    },
+    {
+      "key": "fd_news_year",
+      "text": "Branden dit jaar: {0}. Gered: {1}. Beschadigd: {2}. Verloren: {3}."
+    },
+    {
+      "key": "fd_news_lost_home",
+      "text": "Een brand verwoestte een woning."
+    },
+    {
+      "key": "fd_news_lost_home_many",
+      "text": "Branden verwoestten meerdere woningen."
+    },
+    {
+      "key": "fd_news_lost_shop",
+      "text": "Een brand verwoestte een winkel."
+    },
+    {
+      "key": "fd_news_lost_shop_many",
+      "text": "Branden verwoestten meerdere winkels."
+    },
+    {
+      "key": "fd_news_lost_office",
+      "text": "Een brand verwoestte een kantoor."
+    },
+    {
+      "key": "fd_news_lost_office_many",
+      "text": "Branden verwoestten meerdere kantoren."
+    },
+    {
+      "key": "fd_news_lost_factory",
+      "text": "Een brand verwoestte een fabriek."
+    },
+    {
+      "key": "fd_news_lost_factory_many",
+      "text": "Branden verwoestten meerdere fabrieken."
+    },
+    {
+      "key": "fd_news_landmark",
+      "text": "Een brand beschadigde een van de monumenten van de stad. Het is gered."
+    },
+    {
       "key": "fd_new_173",
       "text": "Je herkenningspunten zijn veilig: brand kan ze beschadigen, nooit vernietigen. Je kunt hun branden uitzetten."
     },
@@ -563,6 +611,10 @@
     {
       "key": "fd_opt_fire_sounds",
       "text": "Geluiden bij de brand"
+    },
+    {
+      "key": "fd_opt_explosions",
+      "text": "Explosies bij de branden"
     },
     {
       "key": "fd_opt_radio",

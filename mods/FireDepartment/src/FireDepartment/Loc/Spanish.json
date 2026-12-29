@@ -1,6 +1,54 @@
 {
   "entries": [
     {
+      "key": "fd_new_180",
+      "text": "Los incendios grandes ya no se parecen: arden ventanas, techos o paredes. En las fábricas puede haber pequeñas explosiones."
+    },
+    {
+      "key": "fd_new_180_news",
+      "text": "El periódico anual de City Advisor ya cuenta tus incendios."
+    },
+    {
+      "key": "fd_news_year",
+      "text": "Incendios del año: {0}. Salvados: {1}. Dañados: {2}. Perdidos: {3}."
+    },
+    {
+      "key": "fd_news_lost_home",
+      "text": "Un incendio destruyó una vivienda."
+    },
+    {
+      "key": "fd_news_lost_home_many",
+      "text": "Incendios destruyeron varias casas."
+    },
+    {
+      "key": "fd_news_lost_shop",
+      "text": "Un incendio destruyó una tienda."
+    },
+    {
+      "key": "fd_news_lost_shop_many",
+      "text": "Incendios destruyeron varias tiendas."
+    },
+    {
+      "key": "fd_news_lost_office",
+      "text": "Un incendio destruyó una oficina."
+    },
+    {
+      "key": "fd_news_lost_office_many",
+      "text": "Incendios destruyeron varias oficinas."
+    },
+    {
+      "key": "fd_news_lost_factory",
+      "text": "Un incendio destruyó una fábrica."
+    },
+    {
+      "key": "fd_news_lost_factory_many",
+      "text": "Incendios destruyeron varias fábricas."
+    },
+    {
+      "key": "fd_news_landmark",
+      "text": "Un incendio dañó un patrimonio de la ciudad. Se salvó."
+    },
+    {
       "key": "fd_new_173",
       "text": "Tus patrimonios están a salvo: el fuego los daña, nunca los destruye. Puedes apagar sus incendios."
     },
@@ -563,6 +611,10 @@
     {
       "key": "fd_opt_fire_sounds",
       "text": "Sonidos en el incendio"
+    },
+    {
+      "key": "fd_opt_explosions",
+      "text": "Explosiones en los incendios"
     },
     {
       "key": "fd_opt_radio",

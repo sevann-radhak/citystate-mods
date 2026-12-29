@@ -1,6 +1,54 @@
 {
   "entries": [
     {
+      "key": "fd_new_180",
+      "text": "큰 화재의 모습이 이제 서로 다릅니다. 창문, 지붕 또는 벽이 불탑니다. 공장에서는 작은 폭발이 일어날 수 있습니다."
+    },
+    {
+      "key": "fd_new_180_news",
+      "text": "City Advisor의 연간 신문이 이제 화재 소식을 전합니다."
+    },
+    {
+      "key": "fd_news_year",
+      "text": "올해 화재: {0}건. 구함: {1}건. 피해: {2}건. 소실: {3}건."
+    },
+    {
+      "key": "fd_news_lost_home",
+      "text": "화재로 주택이 소실되었습니다."
+    },
+    {
+      "key": "fd_news_lost_home_many",
+      "text": "화재로 여러 주택이 소실되었다."
+    },
+    {
+      "key": "fd_news_lost_shop",
+      "text": "화재로 상점이 소실되었습니다."
+    },
+    {
+      "key": "fd_news_lost_shop_many",
+      "text": "화재로 여러 상점이 소실되었다."
+    },
+    {
+      "key": "fd_news_lost_office",
+      "text": "화재로 사무실이 소실되었습니다."
+    },
+    {
+      "key": "fd_news_lost_office_many",
+      "text": "화재로 여러 사무실이 소실되었다."
+    },
+    {
+      "key": "fd_news_lost_factory",
+      "text": "화재로 공장이 소실되었습니다."
+    },
+    {
+      "key": "fd_news_lost_factory_many",
+      "text": "화재로 여러 공장이 소실되었다."
+    },
+    {
+      "key": "fd_news_landmark",
+      "text": "화재로 도시의 랜드마크 하나가 피해를 입었습니다. 구해냈습니다."
+    },
+    {
       "key": "fd_new_173",
       "text": "랜드마크는 안전합니다. 화재로 손상될 수는 있지만 파괴되지는 않습니다. 랜드마크의 화재는 끌 수 있습니다."
     },
@@ -563,6 +611,10 @@
     {
       "key": "fd_opt_fire_sounds",
       "text": "화재 현장 소리"
+    },
+    {
+      "key": "fd_opt_explosions",
+      "text": "화재 현장의 폭발"
     },
     {
       "key": "fd_opt_radio",

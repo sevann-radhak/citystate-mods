@@ -57,12 +57,12 @@ namespace FireDepartment.Tests
         [MemberData(nameof(AllLanguages))]
         public void Each_last_seen_version_reads_its_news_in_15_seconds(string language)
         {
-            foreach (bool landmarks in new[] { false, true })
+            foreach (var (landmarks, advisor) in new[] { (false, false), (false, true), (true, false), (true, true) })
             {
-                foreach (string seen in new[] { "", "1.0.0", "1.1.0", "1.2.0", "1.2.1", "1.3.0", "1.3.2", "1.4.0", "1.5.0", "1.6.0", "1.7.0", "1.7.1", "1.7.2" })
+                foreach (string seen in new[] { "", "1.0.0", "1.1.0", "1.2.0", "1.2.1", "1.3.0", "1.3.2", "1.4.0", "1.5.0", "1.6.0", "1.7.0", "1.7.1", "1.7.2", "1.7.3" })
                 {
-                    double seconds = GuideRules.Seconds(GuideRules.NewsTexts(seen, landmarks).Select(key => Languages[language][key]).ToArray());
-                    Assert.True(seconds <= GuideRules.MaxNewsSeconds, $"{language} seen {seen} landmarks {landmarks}: {seconds:0.0} s");
+                    double seconds = GuideRules.Seconds(GuideRules.NewsTexts(seen, landmarks, advisor).Select(key => Languages[language][key]).ToArray());
+                    Assert.True(seconds <= GuideRules.MaxNewsSeconds, $"{language} seen {seen} landmarks {landmarks} advisor {advisor}: {seconds:0.0} s");
                 }
             }
         }
@@ -71,7 +71,7 @@ namespace FireDepartment.Tests
         [MemberData(nameof(AllLanguages))]
         public void What_s_new_takes_15_seconds_at_most(string language)
         {
-            foreach (string key in new[] { "fd_new_172", "fd_new_173", "fd_new_170", "fd_new_170_150", "fd_new_170_140", "fd_new_170_older", "fd_new_170_first" })
+            foreach (string key in new[] { "fd_new_180", "fd_new_180_news", "fd_new_173", "fd_new_170", "fd_new_170_150", "fd_new_170_140", "fd_new_170_older", "fd_new_170_first" })
             {
                 double seconds = GuideRules.Seconds(new[] { Languages[language][key] });
                 Assert.True(seconds <= GuideRules.MaxNewsSeconds, $"{language} {key}: {seconds:0.0} s");

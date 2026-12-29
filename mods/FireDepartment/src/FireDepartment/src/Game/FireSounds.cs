@@ -38,8 +38,8 @@ namespace FireDepartment.Game
             waterClip = ReadClip("water.wav");
         }
 
-        // One line in the log for a file that cannot be used.
-        private static AudioClip ReadClip(string name)
+        // One line in the log for a file that cannot be used. Shared with the sound of the fires.
+        internal static AudioClip ReadClip(string name)
         {
             try
             {
@@ -102,12 +102,12 @@ namespace FireDepartment.Game
             AudioSource siren = TrafficManager._.siren;
             if (siren == null) return; // the next frame tries again
             made = true;
-            pump = MakeSource(siren, "Fire pump sound", pumpClip);
-            water = MakeSource(siren, "Fire water sound", waterClip);
+            pump = MakeSource(siren, parent, "Fire pump sound", pumpClip, VolumeShare, ReachShare);
+            water = MakeSource(siren, parent, "Fire water sound", waterClip, VolumeShare, ReachShare);
         }
 
-        // In the mixer group of the siren of the game, with its 3D settings.
-        private AudioSource MakeSource(AudioSource siren, string name, AudioClip clip)
+        // In the mixer group of the siren of the game, with its 3D settings. The volume and the reach are shares of the siren's.
+        internal static AudioSource MakeSource(AudioSource siren, Transform parent, string name, AudioClip clip, float volumeShare, float reachShare)
         {
             if (clip == null) return null;
 
@@ -125,8 +125,8 @@ namespace FireDepartment.Game
                 source.SetCustomCurve(AudioSourceCurveType.CustomRolloff, siren.GetCustomCurve(AudioSourceCurveType.CustomRolloff));
             }
             source.minDistance = siren.minDistance;
-            source.maxDistance = Mathf.Max(siren.minDistance + 1f, siren.maxDistance * ReachShare);
-            source.volume = siren.volume * VolumeShare;
+            source.maxDistance = Mathf.Max(siren.minDistance + 1f, siren.maxDistance * reachShare);
+            source.volume = siren.volume * volumeShare;
             source.priority = siren.priority;
             source.spread = siren.spread;
             source.dopplerLevel = 0f; // the source jumps from one truck to another

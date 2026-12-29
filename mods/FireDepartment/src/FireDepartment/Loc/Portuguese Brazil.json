@@ -1,6 +1,54 @@
 {
   "entries": [
     {
+      "key": "fd_new_180",
+      "text": "Os grandes incêndios não são mais todos iguais: janelas, telhados ou paredes em chamas. Nas fábricas pode haver pequenas explosões."
+    },
+    {
+      "key": "fd_new_180_news",
+      "text": "O jornal anual do City Advisor agora noticia seus incêndios."
+    },
+    {
+      "key": "fd_news_year",
+      "text": "Incêndios este ano: {0}. Salvos: {1}. Danificados: {2}. Perdidos: {3}."
+    },
+    {
+      "key": "fd_news_lost_home",
+      "text": "Um incêndio destruiu uma casa."
+    },
+    {
+      "key": "fd_news_lost_home_many",
+      "text": "Incêndios destruíram várias casas."
+    },
+    {
+      "key": "fd_news_lost_shop",
+      "text": "Um incêndio destruiu uma loja."
+    },
+    {
+      "key": "fd_news_lost_shop_many",
+      "text": "Incêndios destruíram várias lojas."
+    },
+    {
+      "key": "fd_news_lost_office",
+      "text": "Um incêndio destruiu um escritório."
+    },
+    {
+      "key": "fd_news_lost_office_many",
+      "text": "Incêndios destruíram vários escritórios."
+    },
+    {
+      "key": "fd_news_lost_factory",
+      "text": "Um incêndio destruiu uma fábrica."
+    },
+    {
+      "key": "fd_news_lost_factory_many",
+      "text": "Incêndios destruíram várias fábricas."
+    },
+    {
+      "key": "fd_news_landmark",
+      "text": "Um incêndio danificou um dos patrimônios da cidade. Foi salvo."
+    },
+    {
       "key": "fd_new_173",
       "text": "Seus marcos estão seguros: o fogo pode danificá-los, mas nunca destruí-los. Você pode desligar os incêndios neles."
     },
@@ -563,6 +611,10 @@
     {
       "key": "fd_opt_fire_sounds",
       "text": "Sons no local do incêndio"
+    },
+    {
+      "key": "fd_opt_explosions",
+      "text": "Explosões nos incêndios"
     },
     {
       "key": "fd_opt_radio",

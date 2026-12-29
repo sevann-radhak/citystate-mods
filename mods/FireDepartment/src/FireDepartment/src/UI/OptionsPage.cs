@@ -121,6 +121,11 @@ namespace FireDepartment.UI
                     settings.effectsQuality = (EffectsQuality)choice;
                     Settings.Save();
                 });
+            ui.AddToggle(Texts.Get("fd_opt_explosions"), settings.explosions, on =>
+            {
+                settings.explosions = on;
+                Settings.Save();
+            });
             ui.AddButton(Texts.Get("fd_opt_guide"), () => ModLog.Try("Guide", () => GuideWindow.Open(mod, GuideWindow.Kind.Guide)));
         }
     }

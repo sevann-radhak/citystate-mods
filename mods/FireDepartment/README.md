@@ -2,7 +2,7 @@
 
 Fires and fire stations for Citystate Metropolis. A building burns, and your nearest station must reach it in time.
 
-**Version:** 1.7.3 · **Languages:** 14 · **License:** MIT
+**Version:** 1.8.0 · **Languages:** 14 · **License:** MIT
 
 ## Why
 
@@ -25,12 +25,15 @@ The game has police, schools and hospitals, but no fire stations. This mod adds 
 - **Fire drill.** The button is in the panel of the Fire safety map. Your trucks drive to a building and spray water. Nothing is damaged, and the numbers of your city do not change.
 - **Fire trucks.** The fire trucks of your station drive to the fire with flashing red and white lights, each truck in its own rhythm, and a siren, spray water until the fire is out and go home. On the way home they take a new fire near them when they are faster than the station. A ladder truck comes to buildings of 7 floors or more. Cars go to the side, wait at the next junction and drive around the trucks at a fire. On the way home the trucks drive like the other cars.
 - **A fire you can read.** The ladder rises and sprays from its tip. Smoke is grey, then black, then white when the water wins, and flames break out of the windows. The last truck stays for a while.
+- **Big fires do not look alike.** Five looks: slow grey smoke, flames from window to window, a burning roof, a whole wall of flames, or low flames around a factory. The building and the size of the fire decide.
+- **Small explosions.** A sudden flame bursts from a window, most of all in factories. You can switch them off with "Explosions at fires" in the options.
+- **Fires in the newspaper.** With City Advisor 2.5.0 or newer (optional), the yearly newspaper tells how your fires ended. With City Challenges (optional), it also tells about fires in your landmarks.
 - **Fire report card.** Off by default. Turn it on in the options: after each fire a card shows the time of the crew, the result and what to improve.
-- **Sounds and alarm.** A pump and water sound at the fire, and a red lamp over the garage when a crew leaves.
+- **Sounds and alarm.** You hear the fire burn, even before the trucks arrive. A pump and water sound at the fire, and a red lamp over the garage when a crew leaves.
 - **Dispatch radio.** The dispatcher and the crews talk during a fire. English voices, made with AI. Off, four volumes and three call settings in the options. New players start with alarms only at 50 %.
 - **Effects quality.** Low, Normal or High. It changes only the picture, never the times or the results.
 - **Clear messages.** Each fire has an icon above the building and a message that says if the crew will be in time, and why not. One small line below the top bar shows each fire for 6 seconds. It has a colour strip at its left side and flashes once when it is new. It waits while a window or a tool of the game is open, and it stays on the maps. A click moves the camera there.
-- **Your difficulty.** Fires: Off, Low, Normal, High or Dynamic. Dynamic gives a good city more work and a city with losses a pause. You can also keep every building: a fire then only damages it. On or off, each one: spreading fires, lower land value after a fire and where no crew can come in time, fire trucks on the roads, their siren, cars that make way.
+- **Your difficulty.** Fires: Off, Low, Normal, High or Dynamic. Dynamic gives a good city more work and a city with losses a pause. You can also keep every building: a fire then only damages it. On or off, each one: spreading fires, lower land value after a fire and where no crew can come in time, fire trucks on the roads, their siren, cars that make way, explosions at fires.
 
 ## How to start
 
@@ -86,11 +89,11 @@ How many stations? This is the share of fires that take the building in a real c
 - An error in the mod never stops a save or a load of the game.
 - When the fire stations come from another mod, this mod works with them but does not protect them in your save. Stations that you built with this mod stay protected. A message tells you.
 
-It works by itself. Tested with City Advisor 2.5.0, City Challenges 1.5.0, [City Transit](https://steamcommunity.com/sharedfiles/filedetails/?id=3864896912) 1.1.1 and Save Guard 1.1.0 (all optional).
+It works by itself. Tested with City Advisor 2.5.0, City Challenges 1.6.0, [City Transit](https://steamcommunity.com/sharedfiles/filedetails/?id=3864896912) 1.2.0 and Save Guard 1.1.0 (all optional).
 
 ## For mod authors
 
-Facts for Fire Department 1.7.3. Questions are welcome on the Steam Workshop page.
+Facts for Fire Department 1.8.0. Questions are welcome on the Steam Workshop page.
 
 ### Shared data, no DLL reference needed
 
@@ -102,6 +105,7 @@ Facts for Fire Department 1.7.3. Questions are welcome on the Steam Workshop pag
 | `citystate.fleet.route.v1` | `Func<int stationLot, int id, float[]>`: x, y, z of the way ahead, one point every 8 m |
 | `citystate.fleet.total.v1` | `Func<int stationLot, int>` |
 | `citystate.lot.v1` | `Func<int lotIndex, IDictionary<string, object>>`: state (burning, damaged or held), months, landValue, text |
+| `citystate.events.v1` | `Func<int firstMonth, int lastMonth, IList<IDictionary<string, object>>>`: the fire news of one year, at most 3 lines. Each line: month (int, `World.totalMonths`), text (string, up to 120 letters), weight (int, 1 to 3), kind ("fire"). A year is 12 months, and the mod keeps the fires of 24 months. An empty list while the year is not over |
 
 ### Protected landmarks: read, not offered
 
@@ -111,6 +115,7 @@ The option "Fires in your landmarks" in the options of this mod is shown only wh
 
 ### Saves, fire service, map and keys
 
+- The looks, the explosions and the sounds never change damage, times or saves.
 - A station is saved as a police lot with a style ID that starts with the mod ID, so a city opens without the mod. After the load it is a fire station again.
 - Fire stations are a building family of the Fire service. If another mod adds one first, Fire Department adds no button and uses that family.
 - Random fires pause when the Fire family has a style without a mod mark, or when the game has new class or list names with fire, burn, blaze, disaster or incident.
@@ -135,7 +140,7 @@ A tip: the game does not zoom or drag the camera while the pointer is on a scree
 
 ### Tests with mods of other authors
 
-1.7.3 is not tested with mods of other authors yet. Earlier tests:
+1.8.0 is not tested with mods of other authors yet. Earlier tests:
 
 - 25 Dec 2026, Fire Department 1.3.2 with Fire It 0.25.1, in both load orders: the fire button stayed, and the stations stayed fire stations after save, load and restart, and after Fire It was removed.
 - 25 Dec 2026, Fire Department 1.3.2 with City Policies & Laws 2.4.1 and Civic Buildings (version not recorded), Fire Department loaded first: the fire button stayed, two places more to the right, and stations stayed after save and load. Restart was not tested.

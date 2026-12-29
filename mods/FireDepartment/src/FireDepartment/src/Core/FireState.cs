@@ -159,18 +159,11 @@ namespace FireDepartment.Core
             }
 
             var events = new List<object>();
-            foreach (FireEvent e in History.Events)
-            {
-                events.Add(new Dictionary<string, object>
-                {
-                    { "month", e.Month },
-                    { "outcome", (int)e.Outcome },
-                    { "reason", (int)e.Reason },
-                    { "x", e.X },
-                    { "z", e.Z },
-                    { "kind", (int)e.Kind },
-                });
-            }
+            foreach (FireEvent e in History.Events) events.Add(EventObject(e));
+
+            // Written as a list in every file; a file without it is read with an empty list.
+            var notable = new List<object>();
+            foreach (FireEvent e in History.Notable) notable.Add(EventObject(e));
 
             var fires = new List<object>();
             foreach (var pair in History.FireMonths)
@@ -188,6 +181,7 @@ namespace FireDepartment.Core
             {
                 { "months", months },
                 { "events", events },
+                { "notable", notable },
                 { "fires", fires },
                 { "held", held },
             };
@@ -419,17 +413,18 @@ namespace FireDepartment.Core
             foreach (object item in ListOf(history, "events"))
             {
                 var e = item as Dictionary<string, object>;
-                if (e == null) continue;
-                var kind = (BuildingKind)Clamp(IntOr(e, "kind", 0), 0, MaxKind);
-                events.Add(new FireEvent(
-                    IntOr(e, "month", 0),
-                    PublicBuildings.Outcome(kind, (FireOutcome)Clamp(IntOr(e, "outcome", 0), 0, MaxOutcome)),
-                    (NoCover)Clamp(IntOr(e, "reason", 0), 0, MaxNoCover),
-                    FloatOr(e, "x"),
-                    FloatOr(e, "z"),
-                    kind));
+                if (e != null) events.Add(ReadEvent(e));
             }
             target.SetEvents(events);
+
+            // A file of an older version has no "notable" list: it stays empty.
+            var notable = new List<FireEvent>();
+            foreach (object item in ListOf(history, "notable"))
+            {
+                var e = item as Dictionary<string, object>;
+                if (e != null) notable.Add(ReadEvent(e));
+            }
+            target.SetNotable(notable);
 
             foreach (object item in ListOf(history, "fires"))
             {
@@ -446,6 +441,33 @@ namespace FireDepartment.Core
                 int month;
                 if (h != null && lot >= 0 && TryInt(h, "month", out month)) target.HoldLot(lot, month);
             }
+        }
+
+        private static Dictionary<string, object> EventObject(FireEvent e)
+        {
+            return new Dictionary<string, object>
+            {
+                { "month", e.Month },
+                { "outcome", (int)e.Outcome },
+                { "reason", (int)e.Reason },
+                { "x", e.X },
+                { "z", e.Z },
+                { "kind", (int)e.Kind },
+                { "landmark", e.Landmark },
+            };
+        }
+
+        private static FireEvent ReadEvent(Dictionary<string, object> e)
+        {
+            var kind = (BuildingKind)Clamp(IntOr(e, "kind", 0), 0, MaxKind);
+            return new FireEvent(
+                IntOr(e, "month", 0),
+                PublicBuildings.Outcome(kind, (FireOutcome)Clamp(IntOr(e, "outcome", 0), 0, MaxOutcome)),
+                (NoCover)Clamp(IntOr(e, "reason", 0), 0, MaxNoCover),
+                FloatOr(e, "x"),
+                FloatOr(e, "z"),
+                kind,
+                BoolOr(e, "landmark", false));
         }
 
         private static Dictionary<string, object> Dict(Dictionary<string, object> parent, string key)

@@ -12,10 +12,13 @@ namespace FireDepartment.Game
     internal sealed class FireEffects
     {
         private const float WallShift = 1.5f; // metres: the places of one wall are this far apart along it
+        private const float WallFlameShift = 3f; // metres: the wall flames of a scene are farther apart, so they do not run into one sheet
         private const int SmallOutlets = 4; // one of them is open: a small fire has a low intensity
         private const float DarkestWall = 0.75f;
         private const float SideMetres = 6f; // walls that are this much farther than the nearest one get water too
         private const float WaterHeight = 32f;
+        private const int BurstSlots = 4; // the small bursts that are open at one time: a flame and sparks each
+        private const double BurstSeconds = 2.0; // game seconds a small burst stays open: longer than a flame lives
 
         private readonly LotUnit lot;
         private readonly FireSmoke smoke; // null: this version of the game has no smoke for us
@@ -26,6 +29,13 @@ namespace FireDepartment.Game
         private readonly List<Vector3> walls = new List<Vector3>();
         private int shown; // places that burn now
         private FireGlow glow;
+        private FireScene scene; // null: the picture of 1.7 (Classic)
+        private int openSmoke, openFlames; // scene only: how many smoke places and flame places are open
+        private List<Vector3>[] sideWalls = Array.Empty<List<Vector3>>(); // the walls of each side, for the explosions
+        private ExplosionRun run; // the explosions of this fire; null: none
+        private readonly FireSmoke.Outlet[] bursts = new FireSmoke.Outlet[BurstSlots]; // small bursts now, null when free
+        private readonly double[] burstEnds = new double[BurstSlots]; // game seconds since the start when each burst closes
+        private double flashFrom = double.NaN; // game seconds since the start of the last explosion; NaN: none yet
 
         /// <summary>Metres from the ground to the top of the building. 0 when the game gave no size.</summary>
         internal float Height => Mathf.Max(0f, building.max.y - lot.data.height);
@@ -33,7 +43,16 @@ namespace FireDepartment.Game
         /// <summary>The light of this fire, null while it has none. The owner, <see cref="FireRunner"/>, chooses when it shines.</summary>
         internal FireGlow Glow => glow;
 
-        internal FireEffects(LotUnit lot, FireSmoke smoke, FireLevel level, int stationLot)
+        /// <summary>Kind of picture of this fire. Classic is the picture of 1.7.</summary>
+        internal FireCharacter Character => scene == null ? FireCharacter.Classic : scene.Character;
+
+        /// <summary>The middle of the burning building.</summary>
+        internal Vector3 Center => building.center;
+
+        /// <summary>False when no place of the fire is drawn: no building bounds, or no roof.</summary>
+        internal bool HasPlaces => places.Count > 0;
+
+        internal FireEffects(LotUnit lot, FireSmoke smoke, ActiveFire fire)
         {
             this.lot = lot;
             this.smoke = smoke;
@@ -43,9 +62,41 @@ namespace FireDepartment.Game
             if (walls.Count == 0) walls.AddRange(roof);
 
             float ground = lot.data.height, height = building.max.y - ground;
+            List<Vector3>[] sides = WallsBySide(fire.StationLot);
+            sideWalls = sides;
+            bool scenic = false;
+            SceneFacts facts = default;
+            try
+            {
+                // The picture is the same after a load: it depends only on the lot, its building, the fire and its station.
+                facts = new SceneFacts(City.KindOf(lot), City.IsHeavyIndustry(lot), fire.Level, roof.Count, height,
+                    fire.LotIndex, fire.BuiltMonth, fire.Limit);
+                FireScene made = FireScene.Of(facts);
+                if (made.Character != FireCharacter.Classic)
+                {
+                    PlaceScene(made, roof, sides, fire.Level);
+                    scene = made;
+                    scenic = true;
+                }
+            }
+            catch (Exception ex)
+            {
+                ModLog.Warning("Fire picture: the picture of 1.7 is used: " + ex.Message);
+                places.Clear();
+                smokeCount = 0;
+                scene = null;
+            }
+            if (!scenic) PlaceClassic(roof, sides, fire.Level);
+            else MakeRun(facts, fire);
+            open = new FireSmoke.Outlet[places.Count];
+        }
+
+        // The picture of 1.7: the plan of FlamePlan, from the highest roof tiles and the walls of each side.
+        private void PlaceClassic(List<Vector3> roof, List<Vector3>[] sides, FireLevel level)
+        {
+            float ground = lot.data.height, height = building.max.y - ground;
             // The places are the same after a load: the plan and the walls depend only on the lot, its building and its station.
             IReadOnlyList<FlamePlace> plan = FlamePlan.Plan(level, roof.Count, height, lot.data.lotIndex);
-            List<Vector3>[] sides = WallsBySide(stationLot);
             int[] sideCount = new int[sides.Length];
             int roofCount = 0;
             bool[] used = EffectsRules.UsedPlaces(Settings.Current.effectsQuality, plan);
@@ -59,22 +110,176 @@ namespace FireDepartment.Game
                     top.y = building.max.y - 1f;
                     roofCount++;
                     if (!used[i]) continue;
-                    places.Add(flame.Flames ? Place.OfFlame(top, PlumeOfSize(flame.FlameSize)) : Place.OfSmoke(top, smokeCount++));
+                    places.Add(flame.Flames ? Place.OfFlame(top, PlumeOfSize(flame.FlameSize), 0) : Place.OfSmoke(top, smokeCount++, 0, PlaceLook.Smoke));
                     continue;
                 }
 
-                // The n-th place of a side: a wall of the side, and the next place of the same wall shifted along it.
-                List<Vector3> list = sides[Math.Min(flame.Side, sides.Length - 1)];
-                int n = level == FireLevel.Small ? 0 : sideCount[Math.Min(flame.Side, sides.Length - 1)]++; // a small fire: all at one window
-                Vector3 wall = list[n % list.Count];
-                Vector3 along = Vector3.Cross(Vector3.up, wall - building.center).normalized;
-                Vector3 at = wall + along * (((n / list.Count) % 3 - 1) * WallShift);
-                at.y = ground + height * (float)flame.HeightShare;
+                int side = Math.Min(flame.Side, sides.Length - 1);
+                int n = level == FireLevel.Small ? 0 : sideCount[side]++; // a small fire: all at one window
+                Vector3 at = WallPlace(sides[side], n, flame.HeightShare, ground, height, WallShift);
                 if (!used[i]) continue;
-                places.Add(flame.Flames ? Place.OfFlame(at, PlumeOfSize(flame.FlameSize)) : Place.OfSmoke(at, smokeCount++));
+                places.Add(flame.Flames ? Place.OfFlame(at, PlumeOfSize(flame.FlameSize), 0) : Place.OfSmoke(at, smokeCount++, 0, PlaceLook.Smoke));
             }
-            open = new FireSmoke.Outlet[places.Count];
         }
+
+        // The picture of a scene: its places in their order, the roof from the corner of the fire, the walls by side.
+        private void PlaceScene(FireScene made, List<Vector3> roof, List<Vector3>[] sides, FireLevel level)
+        {
+            float ground = lot.data.height, height = building.max.y - ground;
+            List<Vector3> corners = RoofFromCorner(roof, made.RoofCorner);
+            bool[] used = made.Used(Settings.Current.effectsQuality);
+            IReadOnlyList<ScenePlace> all = made.Places;
+            int[] sideCount = new int[sides.Length];
+            int roofCount = 0, smokeOrder = 0, flameOrder = 0;
+            for (int i = 0; i < all.Count; i++)
+            {
+                ScenePlace scenePlace = all[i];
+                // The counters count the places that are left out too, so the others stay where they are.
+                int order = scenePlace.IsSmoke ? smokeOrder++ : flameOrder++;
+                Vector3 at;
+                if (scenePlace.OnRoof)
+                {
+                    at = corners[roofCount % corners.Count];
+                    at.y = building.max.y - 1f;
+                    roofCount++;
+                }
+                else
+                {
+                    int side = Math.Min(scenePlace.Side, sides.Length - 1);
+                    int n = level == FireLevel.Small ? 0 : sideCount[side]++;
+                    float shift = scenePlace.Look == PlaceLook.WallFlame ? WallFlameShift : WallShift;
+                    at = WallPlace(sides[side], n, scenePlace.HeightShare, ground, height, shift);
+                }
+                if (!used[i]) continue;
+                if (scenePlace.IsSmoke)
+                {
+                    places.Add(Place.OfSmoke(at, smokeCount++, order, scenePlace.Look));
+                }
+                else if (PlaceLooks.TryFlame(scenePlace.Look, made.SizeStep, Settings.Current.effectsQuality, out FireSmoke.Plume plume))
+                {
+                    places.Add(Place.OfFlame(at, plume, order));
+                }
+            }
+        }
+
+        // The explosions of a scene that are shown (see Explosions.LargestShown). A failure leaves this fire without explosions.
+        private void MakeRun(SceneFacts facts, ActiveFire fire)
+        {
+            try
+            {
+                double crew = fire.NoCover == NoCover.None ? fire.Arrival : double.NaN;
+                var shownPlan = new List<Explosion>();
+                foreach (Explosion e in ExplosionPlan.Of(facts, scene.Character, crew, fire.Drill))
+                {
+                    if (e.Size <= Explosions.LargestShown) shownPlan.Add(e);
+                }
+                run = new ExplosionRun(shownPlan, fire.Elapsed);
+            }
+            catch (Exception ex)
+            {
+                ModLog.Warning("Explosions: none at this fire: " + ex.Message);
+                run = null;
+            }
+        }
+
+        /// <summary>
+        /// True when the next explosion of this fire goes off now. Only while the fire burns or the crew is there. The explosion is
+        /// shown by <see cref="Burst"/>.
+        /// </summary>
+        /// <param name="fire">The fire.</param>
+        /// <param name="now">Real seconds of the play clock.</param>
+        /// <param name="on">True when explosions are on in the options.</param>
+        /// <param name="gate">The gate of the city.</param>
+        /// <param name="explosion">The explosion, when the result is true.</param>
+        internal bool TryExplosion(ActiveFire fire, double now, bool on, ExplosionGate gate, out Explosion explosion)
+        {
+            explosion = default;
+            if (run == null) return false;
+            return run.TryNext(fire.Elapsed, now, fire.Phase != FirePhase.Burning, on, gate, out explosion);
+        }
+
+        /// <summary>Stops the explosions of this fire, after an error. The fire goes on.</summary>
+        internal void StopExplosions() => run = null;
+
+        /// <summary>
+        /// Shows a small burst at an explosion: one large flame, and sparks when the quality has them. The light of the fire starts.
+        /// Nothing is shown when the four burst places are in use. Returns the place of the explosion.
+        /// </summary>
+        /// <param name="explosion">The explosion.</param>
+        /// <param name="elapsed">Game seconds since the fire started.</param>
+        internal Vector3 Burst(Explosion explosion, double elapsed)
+        {
+            flashFrom = elapsed;
+            Vector3 at = ExplosionPlace(explosion);
+            if (smoke == null) return at;
+            OpenBurst(at, FireSmoke.Plume.FlamesLarge, elapsed);
+            if (Settings.Current.effectsQuality != EffectsQuality.Low
+                && PlaceLooks.TryFlame(PlaceLook.Sparks, 0, Settings.Current.effectsQuality, out FireSmoke.Plume sparks))
+            {
+                OpenBurst(at, sparks, elapsed);
+            }
+            return at;
+        }
+
+        private void OpenBurst(Vector3 at, FireSmoke.Plume plume, double elapsed)
+        {
+            for (int i = 0; i < bursts.Length; i++)
+            {
+                if (bursts[i] != null) continue;
+                bursts[i] = smoke.Open(at, plume);
+                burstEnds[i] = elapsed + BurstSeconds;
+                return;
+            }
+        }
+
+        // The bursts that are over at this time are closed. Infinity closes all of them.
+        private void CloseBursts(double elapsed)
+        {
+            for (int i = 0; i < bursts.Length; i++)
+            {
+                if (bursts[i] == null || elapsed < burstEnds[i]) continue;
+                smoke.Close(bursts[i]);
+                bursts[i] = null;
+            }
+        }
+
+        // Where an explosion is: the middle of the roof, or a wall of its side at its height.
+        private Vector3 ExplosionPlace(Explosion explosion)
+        {
+            if (explosion.OnRoof) return new Vector3(building.center.x, building.max.y - 1f, building.center.z);
+            float ground = lot.data.height, height = building.max.y - ground;
+            int side = Math.Min(explosion.Side, sideWalls.Length - 1);
+            return WallPlace(sideWalls[side], 0, explosion.HeightShare, ground, height, WallShift);
+        }
+
+        // The place on a wall: the n-th wall of the side, and the next place of the same wall shifted along it, at the height share.
+        private Vector3 WallPlace(List<Vector3> list, int n, double heightShare, float ground, float height, float shift)
+        {
+            Vector3 wall = list[n % list.Count];
+            Vector3 along = Vector3.Cross(Vector3.up, wall - building.center).normalized;
+            Vector3 at = wall + along * (((n / list.Count) % 3 - 1) * shift);
+            at.y = ground + height * (float)heightShare;
+            return at;
+        }
+
+        // The roof tiles, the nearest to the corner of the fire first. Equal distances keep their order.
+        private List<Vector3> RoofFromCorner(List<Vector3> roof, int corner)
+        {
+            float x = (corner & 1) == 0 ? building.min.x : building.max.x;
+            float z = (corner & 2) == 0 ? building.min.z : building.max.z;
+            var order = new List<int>(roof.Count);
+            for (int i = 0; i < roof.Count; i++) order.Add(i);
+            order.Sort((a, b) =>
+            {
+                float da = SquareFlat(roof[a], x, z), db = SquareFlat(roof[b], x, z);
+                return da != db ? da.CompareTo(db) : a.CompareTo(b);
+            });
+            var sorted = new List<Vector3>(roof.Count);
+            foreach (int i in order) sorted.Add(roof[i]);
+            return sorted;
+        }
+
+        private static float SquareFlat(Vector3 tile, float x, float z) => (tile.x - x) * (tile.x - x) + (tile.z - z) * (tile.z - z);
 
         // The walls by side: the walls that face the station (largest dot product first) are side 0, the others side 1.
         // Without a second half, side 1 is side 0.
@@ -122,6 +327,8 @@ namespace FireDepartment.Game
             var facts = new SmokeFacts(fire.Elapsed, fire.Limit, fire.Level == FireLevel.Small, fire.NoCover == NoCover.None && fire.WillBeSaved ? fire.Arrival : double.NaN,
                 fire.Phase == FirePhase.Saved, fire.Phase == FirePhase.Lost);
             Set(fire.Intensity, facts);
+            CloseBursts(fire.Elapsed);
+            if (glow != null) glow.Boost = (float)ExplosionRules.Flash(fire.Elapsed - flashFrom);
         }
 
         /// <summary>Opens or closes outlets for an intensity from 0 to 1, with the look of the smoke of now. The smoke of a closed outlet fades.</summary>
@@ -130,6 +337,7 @@ namespace FireDepartment.Game
         /// <summary>The fire is put out: no flames and no light any more, and steam from every smoke place.</summary>
         internal void Steam()
         {
+            CloseBursts(double.PositiveInfinity);
             if (glow != null)
             {
                 UnityEngine.Object.Destroy(glow.gameObject);
@@ -151,6 +359,7 @@ namespace FireDepartment.Game
         /// <summary>Closes all outlets and nothing else: the end of the steam. The walls keep the colour that they have.</summary>
         internal void CloseOutlets()
         {
+            CloseBursts(double.PositiveInfinity);
             for (int i = 0; i < open.Length; i++)
             {
                 if (open[i] == null) continue;
@@ -162,15 +371,26 @@ namespace FireDepartment.Game
         // Without facts (the fire is removed) the outlets that open have the thick smoke; a closed one fades either way.
         private void Set(double intensity, SmokeFacts? facts)
         {
-            int wanted = (int)Math.Ceiling(intensity * places.Count);
-            if (wanted != shown)
+            int wanted = 0, wantedSmoke = 0, wantedFlames = 0;
+            if (scene == null) wanted = (int)Math.Ceiling(intensity * places.Count);
+            else scene.OpenCounts(intensity, out wantedSmoke, out wantedFlames);
+
+            bool moved = scene == null ? wanted != shown : wantedSmoke != openSmoke || wantedFlames != openFlames;
+            if (moved)
             {
-                shown = wanted;
+                openSmoke = wantedSmoke;
+                openFlames = wantedFlames;
+                if (scene == null) shown = wanted;
+                else
+                {
+                    shown = 0;
+                    for (int i = 0; i < places.Count; i++) if (IsOpen(i, wanted)) shown++;
+                }
                 if (smoke != null)
                 {
                     for (int i = 0; i < places.Count; i++)
                     {
-                        if (i < wanted)
+                        if (IsOpen(i, wanted))
                         {
                             if (open[i] == null) open[i] = smoke.Open(places[i].At, PlumeOf(i, facts));
                         }
@@ -188,10 +408,18 @@ namespace FireDepartment.Game
             if (smoke != null && facts.HasValue) Looks(facts.Value);
         }
 
+        // Classic: the first places of the plan. A scene: smoke and flames by their own order, as the scene counts them.
+        private bool IsOpen(int index, int wanted)
+        {
+            if (scene == null) return index < wanted;
+            Place p = places[index];
+            return p.Smoke ? p.Order < openSmoke : p.Order < openFlames;
+        }
+
         // The look of each open smoke outlet now. A changed look closes the outlet and opens a new one at the same place.
         private void Looks(SmokeFacts facts)
         {
-            for (int i = 0; i < shown; i++)
+            for (int i = 0; i < places.Count; i++)
             {
                 Place place = places[i];
                 FireSmoke.Outlet outlet = open[i];
@@ -203,17 +431,16 @@ namespace FireDepartment.Game
             }
         }
 
-        private FireSmoke.Plume PlumeOf(int place, SmokeFacts? facts)
+        private FireSmoke.Plume PlumeOf(int index, SmokeFacts? facts)
         {
-            Place p = places[place];
+            Place p = places[index];
             if (!p.Smoke) return p.Flame;
             if (!facts.HasValue) return FireSmoke.Plume.Smoke;
-            switch (SmokeStage.Look(p.SmokeNumber, smokeCount, facts.Value))
-            {
-                case SmokeLook.Thin: return FireSmoke.Plume.Thin;
-                case SmokeLook.Steam: return FireSmoke.Plume.Steam;
-                default: return FireSmoke.Plume.Smoke;
-            }
+            SmokeFacts now = facts.Value;
+            SmokeLook stage = SmokeStage.Look(p.SmokeNumber, smokeCount, now);
+            // A smoulder is black once its flames have come, and a lost building is always black.
+            bool black = now.Lost || FireScene.SmoulderIsBlack(now.Elapsed, now.Limit, now.Arrival);
+            return PlaceLooks.Smoke(p.Look, stage, black);
         }
 
         /// <summary>A place on a wall for the water of a truck: on the side of the truck, as high as its water comes. Two trucks get different places.</summary>
@@ -287,17 +514,19 @@ namespace FireDepartment.Game
         // One place of the fire: a smoke place (its look changes) or a flame place.
         private readonly struct Place
         {
-            private Place(Vector3 at, bool smoke, int smokeNumber, FireSmoke.Plume flame)
+            private Place(Vector3 at, bool smoke, int smokeNumber, FireSmoke.Plume flame, int order, PlaceLook look)
             {
                 At = at;
                 Smoke = smoke;
                 SmokeNumber = smokeNumber;
                 Flame = flame;
+                Order = order;
+                Look = look;
             }
 
-            internal static Place OfSmoke(Vector3 at, int number) => new Place(at, true, number, FireSmoke.Plume.Smoke);
+            internal static Place OfSmoke(Vector3 at, int number, int order, PlaceLook look) => new Place(at, true, number, FireSmoke.Plume.Smoke, order, look);
 
-            internal static Place OfFlame(Vector3 at, FireSmoke.Plume flame) => new Place(at, false, 0, flame);
+            internal static Place OfFlame(Vector3 at, FireSmoke.Plume flame, int order) => new Place(at, false, 0, flame, order, PlaceLook.Smoke);
 
             internal Vector3 At { get; }
 
@@ -309,6 +538,12 @@ namespace FireDepartment.Game
 
             /// <summary>The plume of a flame place.</summary>
             internal FireSmoke.Plume Flame { get; }
+
+            /// <summary>Its number among all places of its kind in the scene (smoke or flame), from 0, the left out ones too. Scene only.</summary>
+            internal int Order { get; }
+
+            /// <summary>The look of a smoke place. For a flame place: not used.</summary>
+            internal PlaceLook Look { get; }
         }
     }
 }

@@ -34,7 +34,7 @@ namespace FireDepartment.Core
     public readonly struct FireEvent
     {
         /// <summary>Create the event.</summary>
-        public FireEvent(int month, FireOutcome outcome, NoCover reason, float x, float z, BuildingKind kind)
+        public FireEvent(int month, FireOutcome outcome, NoCover reason, float x, float z, BuildingKind kind, bool landmark = false)
         {
             Month = month;
             Outcome = outcome;
@@ -42,6 +42,7 @@ namespace FireDepartment.Core
             X = x;
             Z = z;
             Kind = kind;
+            Landmark = landmark;
         }
 
         /// <summary>Month of the event.</summary>
@@ -61,16 +62,25 @@ namespace FireDepartment.Core
 
         /// <summary>Kind of building.</summary>
         public BuildingKind Kind { get; }
+
+        /// <summary>True when the lot is a protected landmark (its fire could not destroy it).</summary>
+        public bool Landmark { get; }
     }
 
     /// <summary>Monthly numbers, last events, immunity of lots after a fire, and held (empty) lots.</summary>
     public sealed class FireHistory
     {
-        /// <summary>Months kept for the yearly numbers.</summary>
+        /// <summary>Months kept for the yearly numbers (the last 12 are summed by <see cref="Last12Months"/>).</summary>
         public const int WindowMonths = 12;
+
+        /// <summary>Months of numbers kept, for the news of a year and its paper.</summary>
+        public const int KeptMonths = 24;
 
         /// <summary>Most events kept.</summary>
         public const int MaxEvents = 5;
+
+        /// <summary>Most notable fires kept: every lost building and every fire in a landmark.</summary>
+        public const int MaxNotable = 30;
 
         /// <summary>A lot with a fire gets no new fire for this many months.</summary>
         public const int ImmuneMonths = 24;
@@ -80,11 +90,15 @@ namespace FireDepartment.Core
 
         private readonly Dictionary<int, YearNumbers> _months = new Dictionary<int, YearNumbers>();
         private readonly List<FireEvent> _events = new List<FireEvent>();
+        private readonly List<FireEvent> _notable = new List<FireEvent>();
         private readonly Dictionary<int, int> _fireMonth = new Dictionary<int, int>(); // lot -> month of the fire
         private readonly Dictionary<int, int> _lossMonth = new Dictionary<int, int>(); // lot -> month of the loss
 
         /// <summary>Newest first, at most 5.</summary>
         public IReadOnlyList<FireEvent> Events => _events;
+
+        /// <summary>Newest first, at most 30: every lost building and every fire in a landmark. Drills are never in it.</summary>
+        public IReadOnlyList<FireEvent> Notable => _notable;
 
         /// <summary>Count a fire that ended in this month. A fire that still burns does not count: its result has no month yet.</summary>
         public void Count(int month, FireOutcome outcome)
@@ -110,11 +124,30 @@ namespace FireDepartment.Core
             return new YearNumbers(fires, saved, lost, putOut);
         }
 
-        /// <summary>Add an event. The newest is first; only 5 are kept.</summary>
+        /// <summary>Sum of the months from <paramref name="fromMonth"/> to <paramref name="toMonth"/>, both included, from the kept months.</summary>
+        public YearNumbers Between(int fromMonth, int toMonth)
+        {
+            int fires = 0, saved = 0, lost = 0, putOut = 0;
+            foreach (var pair in _months)
+            {
+                if (pair.Key < fromMonth || pair.Key > toMonth) continue;
+                fires += pair.Value.Fires;
+                saved += pair.Value.Saved;
+                lost += pair.Value.Lost;
+                putOut += pair.Value.PutOut;
+            }
+            return new YearNumbers(fires, saved, lost, putOut);
+        }
+
+        /// <summary>Add an event. The newest is first; only 5 are kept. A lost building or a landmark fire is also kept in <see cref="Notable"/>.</summary>
         public void AddEvent(FireEvent e)
         {
             _events.Insert(0, e);
             if (_events.Count > MaxEvents) _events.RemoveAt(_events.Count - 1);
+
+            if (e.Outcome != FireOutcome.Lost && !e.Landmark) return;
+            _notable.Insert(0, e);
+            if (_notable.Count > MaxNotable) _notable.RemoveAt(_notable.Count - 1);
         }
 
         /// <summary>Remember the month of a fire at a lot (no new fire for 24 months).</summary>
@@ -178,17 +211,23 @@ namespace FireDepartment.Core
             for (int i = 0; i < events.Count && i < MaxEvents; i++) _events.Add(events[i]);
         }
 
+        internal void SetNotable(IList<FireEvent> events)
+        {
+            _notable.Clear();
+            for (int i = 0; i < events.Count && i < MaxNotable; i++) _notable.Add(events[i]);
+        }
+
         private void Add(int month, int fires, int saved, int lost, int putOut = 0)
         {
             YearNumbers n;
             _months.TryGetValue(month, out n);
             _months[month] = new YearNumbers(n.Fires + fires, n.Saved + saved, n.Lost + lost, n.PutOut + putOut);
 
-            // Delete months that are no longer in the window.
+            // Delete months that are no longer in the kept window (24 months).
             var old = new List<int>();
             foreach (int key in _months.Keys)
             {
-                if (key < month - (WindowMonths - 1)) old.Add(key);
+                if (key < month - (KeptMonths - 1)) old.Add(key);
             }
             foreach (int key in old) _months.Remove(key);
         }

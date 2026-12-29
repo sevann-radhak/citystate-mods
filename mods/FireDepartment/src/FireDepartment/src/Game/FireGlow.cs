@@ -62,6 +62,9 @@ namespace FireDepartment.Game
             return glow;
         }
 
+        /// <summary>A factor on the light of this fire: 1 normally, more during an explosion (see Explosions).</summary>
+        internal float Boost = 1f;
+
         /// <summary>
         /// The lights of this frame. Not chosen, or no dusk: all sides are off. Chosen: only the sides nearest to <paramref name="eye"/>
         /// shine, and the others are off. Nothing is allocated.
@@ -79,7 +82,7 @@ namespace FireDepartment.Game
                     sideOn[i] = on;
                     lights[i].gameObject.SetActive(on);
                 }
-                if (on) lights[i].lightDimmer = strength * (0.65f + 0.35f * Mathf.PerlinNoise(Time.time * FlickerSpeed, i * 10f));
+                if (on) lights[i].lightDimmer = strength * Boost * (0.65f + 0.35f * Mathf.PerlinNoise(Time.time * FlickerSpeed, i * 10f));
             }
         }
 

@@ -1,6 +1,54 @@
 {
   "entries": [
     {
+      "key": "fd_new_180",
+      "text": "Büyük yangınlar artık birbirine benzemiyor: pencereler, çatılar veya duvarlar yanar. Fabrikalarda küçük patlamalar olabilir."
+    },
+    {
+      "key": "fd_new_180_news",
+      "text": "City Advisor'ın yıllık gazetesi artık yangınlarını haber yapıyor."
+    },
+    {
+      "key": "fd_news_year",
+      "text": "Bu yıl yangın: {0}. Kurtarılan: {1}. Hasarlı: {2}. Kaybedilen: {3}."
+    },
+    {
+      "key": "fd_news_lost_home",
+      "text": "Bir yangın bir evi yok etti."
+    },
+    {
+      "key": "fd_news_lost_home_many",
+      "text": "Yangınlar birçok evi yok etti."
+    },
+    {
+      "key": "fd_news_lost_shop",
+      "text": "Bir yangın bir dükkânı yok etti."
+    },
+    {
+      "key": "fd_news_lost_shop_many",
+      "text": "Yangınlar birçok dükkânı yok etti."
+    },
+    {
+      "key": "fd_news_lost_office",
+      "text": "Bir yangın bir ofisi yok etti."
+    },
+    {
+      "key": "fd_news_lost_office_many",
+      "text": "Yangınlar birçok ofisi yok etti."
+    },
+    {
+      "key": "fd_news_lost_factory",
+      "text": "Bir yangın bir fabrikayı yok etti."
+    },
+    {
+      "key": "fd_news_lost_factory_many",
+      "text": "Yangınlar birçok fabrikayı yok etti."
+    },
+    {
+      "key": "fd_news_landmark",
+      "text": "Bir yangın şehrin simgelerinden birine zarar verdi. Kurtarıldı."
+    },
+    {
       "key": "fd_new_173",
       "text": "Yapı simgelerin güvende: yangın onlara zarar verebilir ama asla yok edemez. Onların yangınlarını kapatabilirsin."
     },
@@ -563,6 +611,10 @@
     {
       "key": "fd_opt_fire_sounds",
       "text": "Yangın yerindeki sesler"
+    },
+    {
+      "key": "fd_opt_explosions",
+      "text": "Yangınlardaki patlamalar"
     },
     {
       "key": "fd_opt_radio",

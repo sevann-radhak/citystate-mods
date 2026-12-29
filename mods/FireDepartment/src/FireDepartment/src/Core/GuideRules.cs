@@ -13,13 +13,16 @@ namespace FireDepartment.Core
         public const int MostReturns = 0;
 
         /// <summary>Version of the mod. Keep in step with the csproj, mod.json and the READMEs.</summary>
-        public const string CurrentVersion = "1.7.3";
+        public const string CurrentVersion = "1.8.0";
 
-        /// <summary>
-        /// The last version with a "What's new" card: players who saw it do not get it again. With protected landmarks
-        /// (another mod offers them) the card of 1.7.3 is the one that counts.
-        /// </summary>
-        public static string NewsVersion(bool landmarks) => landmarks ? "1.7.3" : "1.7.2";
+        /// <summary>The fires card of this version, for every player.</summary>
+        public const string FiresKey = "fd_new_180";
+
+        /// <summary>The City Advisor news card, shown only when City Advisor 2.5.0 or newer is active.</summary>
+        public const string AdvisorNewsKey = "fd_new_180_news";
+
+        /// <summary>The "What's new" card of this version is due for every player who saw an older version.</summary>
+        public static string NewsVersion() => CurrentVersion;
 
         /// <summary>True when a seen version is older than <paramref name="version"/>. Empty or not a version: 1.0.0, the first one.</summary>
         public static bool IsOlder(string seen, string version)
@@ -30,18 +33,26 @@ namespace FireDepartment.Core
         private static Version Parse(string text) => Version.TryParse(text, out Version parsed) ? parsed : new Version(1, 0, 0);
 
         /// <summary>
-        /// The keys of the "What's new" cards for a seen version. The card of this version comes first. Players of 1.7.0 and
-        /// 1.7.1 saw the cards of 1.7.0 already: one card. Older players also get the card of the older version they had.
+        /// The keys of the "What's new" cards for a seen version, newest first. Every player gets the fires card.
+        /// With City Advisor 2.5.0 or newer the news card comes too. With protected landmarks the card of 1.7.3 comes
+        /// when the player has not seen it. Without either, players older than 1.7.2 get the older card of their version.
+        /// The newest changes win: an older card is left out when there are more important ones.
         /// </summary>
-        public static string[] NewsTexts(string seen, bool landmarks = false)
+        public static string[] NewsTexts(string seen, bool landmarks = false, bool advisor = false)
         {
-            // With protected landmarks the card of 1.7.3 comes first. A player who has not seen 1.7.2 also gets that card.
-            if (landmarks && IsOlder(seen, "1.7.3"))
+            if (!IsOlder(seen, CurrentVersion)) return Array.Empty<string>();
+            var cards = new List<string> { FiresKey };
+            if (advisor) cards.Add(AdvisorNewsKey);
+            if (landmarks)
             {
-                if (IsOlder(seen, "1.7.2")) return IsOlder(seen, "1.7.0") ? new[] { "fd_new_173", OlderNewsText(seen) } : new[] { "fd_new_173", "fd_new_172" };
-                return new[] { "fd_new_173" };
+                if (IsOlder(seen, "1.7.3")) cards.Add("fd_new_173");
             }
-            return !IsOlder(seen, "1.7.0") ? new[] { "fd_new_172" } : new[] { "fd_new_172", OlderNewsText(seen) };
+            else if (!advisor && IsOlder(seen, "1.7.2"))
+            {
+                // Players of 1.7.0 and 1.7.1 saw the card of 1.7.0 already: they get the card of 1.7.2 instead.
+                cards.Add(IsOlder(seen, "1.7.0") ? OlderNewsText(seen) : "fd_new_172");
+            }
+            return cards.ToArray();
         }
 
         /// <summary>

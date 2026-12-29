@@ -22,6 +22,7 @@ namespace FireDepartment.Game
         public int radioVolume = 1; // 0 to 3: 25, 50, 75, 100 %. New players: 50 %
         public RadioCalls radioCalls = RadioCalls.AlarmOnly; // new players; a settings file keeps its own value
         public EffectsQuality effectsQuality = EffectsQuality.Normal; // picture only: never times, results or saves
+        public bool explosions = true; // explosions at fires: picture and sound only
         public bool giveWay = true;
         public bool spread = true;
         public bool landValue = true;

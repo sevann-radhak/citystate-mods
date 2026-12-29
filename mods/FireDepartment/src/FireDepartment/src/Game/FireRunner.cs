@@ -37,6 +37,10 @@ namespace FireDepartment.Game
         private FireLight[] glowFires = Array.Empty<FireLight>();
         private bool[] glowLit = Array.Empty<bool>();
         private Action showLights; // made once: no delegate for each frame
+        private FireLoopSound fireSound; // the sound of the fires: the nearest one in reach
+        private Action soundOfFires; // made once, as showLights
+        private Explosions explosions; // the explosions of the fires: one gate for the city
+        private Action explosionSound; // made once, as showLights
         private readonly List<Steaming> steaming = new List<Steaming>(); // buildings that steam after their fire. Not saved
         private Action fadeSteam; // made once, as showLights
         private IDice dice;
@@ -66,6 +70,12 @@ namespace FireDepartment.Game
             Current.smoke = FireSmoke.Create(Current.gameObject);
             Current.trucks = Current.gameObject.AddComponent<Trucks>();
             Current.showLights = Current.ShowLights;
+            ModLog.Try("Sound of the fire", FireLoopSound.Load);
+            Current.fireSound = new FireLoopSound(Current.transform);
+            Current.soundOfFires = Current.SoundOfFires;
+            ModLog.Try("Explosion sounds", Explosions.Load);
+            Current.explosions = new Explosions(Current.transform);
+            Current.explosionSound = Current.explosions.PlaySound;
             Current.fadeSteam = Current.FadeSteam;
             Current.CreateRadio();
         }
@@ -421,6 +431,7 @@ namespace FireDepartment.Game
             float seconds = Time.deltaTime; // game time: 0 in a pause
             State.Clock += seconds;
             State.Fleet.Prune(State.Clock);
+            explosions.Frame();
             for (int i = State.Active.Count - 1; i >= 0; i--)
             {
                 ActiveFire fire = State.Active[i];
@@ -436,6 +447,8 @@ namespace FireDepartment.Game
             }
 
             ModLog.Try("Light of the fires", showLights);
+            ModLog.Try("Sound of the fire", soundOfFires);
+            ModLog.Try("Explosion sounds", explosionSound);
             ModLog.Try("Radio", updateRadio);
             if (steaming.Count > 0) ModLog.Try("Steam after a fire", fadeSteam);
 
@@ -469,6 +482,8 @@ namespace FireDepartment.Game
             LightBudget.Assign(glowFires, count, trucks.LitTruckLights, glowLit, EffectsRules.MaxLitFires(quality), EffectsRules.FireLightMetres(quality));
             for (int i = 0; i < count; i++) glowing[i].Shine(glowLit[i], eye);
         }
+
+        private void SoundOfFires() => fireSound.Update(effects);
 
         // Only when there are more fires than before: the arrays keep their size otherwise.
         private void GrowLights()
@@ -622,12 +637,27 @@ namespace FireDepartment.Game
         {
             try
             {
-                if (!effects.TryGetValue(fire, out FireEffects shown)) effects[fire] = shown = new FireEffects(lot, smoke, fire.Level, fire.StationLot);
+                if (!effects.TryGetValue(fire, out FireEffects shown)) effects[fire] = shown = new FireEffects(lot, smoke, fire);
                 shown.Show(fire);
+                if (fire.Phase == FirePhase.Burning || fire.Phase == FirePhase.CrewArrived) ShowExplosion(fire, shown);
             }
             catch (Exception ex)
             {
                 ModLog.Error("Smoke and flames", ex); // a fire without smoke is still a fire
+            }
+        }
+
+        // An explosion of this fire, if one is due. An error: one line in the log, and this fire has no more explosions.
+        private void ShowExplosion(ActiveFire fire, FireEffects shown)
+        {
+            try
+            {
+                explosions.Check(shown, fire);
+            }
+            catch (Exception ex)
+            {
+                ModLog.Warning("Explosions: none more at this fire: " + ex.Message);
+                shown.StopExplosions();
             }
         }
 
@@ -660,7 +690,7 @@ namespace FireDepartment.Game
                 State.Scars.Add(new Scar(fire.X, fire.Z, month));
                 valueLosses.Clear();
             }
-            State.History.AddEvent(new FireEvent(month, outcome, fire.NoCover, fire.X, fire.Z, City.KindOf(lot)));
+            State.History.AddEvent(new FireEvent(month, outcome, fire.NoCover, fire.X, fire.Z, City.KindOf(lot), kept));
             ModLog.Info("Fire in lot " + fire.LotIndex + ": " + outcome);
             Ended?.Invoke(fire, outcome);
         }

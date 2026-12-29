@@ -1,6 +1,54 @@
 {
   "entries": [
     {
+      "key": "fd_new_180",
+      "text": "Duże pożary nie wyglądają już tak samo: płoną okna, dachy lub ściany. W fabrykach mogą zdarzyć się małe eksplozje."
+    },
+    {
+      "key": "fd_new_180_news",
+      "text": "Coroczna gazeta City Advisor pisze teraz o twoich pożarach."
+    },
+    {
+      "key": "fd_news_year",
+      "text": "Pożary w tym roku: {0}. Uratowane: {1}. Uszkodzone: {2}. Stracone: {3}."
+    },
+    {
+      "key": "fd_news_lost_home",
+      "text": "Pożar zniszczył dom."
+    },
+    {
+      "key": "fd_news_lost_home_many",
+      "text": "Pożary zniszczyły kilka domów."
+    },
+    {
+      "key": "fd_news_lost_shop",
+      "text": "Pożar zniszczył sklep."
+    },
+    {
+      "key": "fd_news_lost_shop_many",
+      "text": "Pożary zniszczyły kilka sklepów."
+    },
+    {
+      "key": "fd_news_lost_office",
+      "text": "Pożar zniszczył biuro."
+    },
+    {
+      "key": "fd_news_lost_office_many",
+      "text": "Pożary zniszczyły kilka biur."
+    },
+    {
+      "key": "fd_news_lost_factory",
+      "text": "Pożar zniszczył fabrykę."
+    },
+    {
+      "key": "fd_news_lost_factory_many",
+      "text": "Pożary zniszczyły kilka fabryk."
+    },
+    {
+      "key": "fd_news_landmark",
+      "text": "Pożar uszkodził jeden z zabytków miasta. Udało się go uratować."
+    },
+    {
       "key": "fd_new_173",
       "text": "Twoje zabytki są bezpieczne: ogień może je uszkodzić, ale nigdy zniszczyć. Możesz wyłączyć pożary w zabytkach."
     },
@@ -563,6 +611,10 @@
     {
       "key": "fd_opt_fire_sounds",
       "text": "Dźwięki przy pożarze"
+    },
+    {
+      "key": "fd_opt_explosions",
+      "text": "Eksplozje przy pożarach"
     },
     {
       "key": "fd_opt_radio",

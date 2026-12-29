@@ -1,6 +1,54 @@
 {
   "entries": [
     {
+      "key": "fd_new_180",
+      "text": "大型火灾不再千篇一律：窗户、屋顶或墙面起火。工厂可能发生小型爆炸。"
+    },
+    {
+      "key": "fd_new_180_news",
+      "text": "City Advisor 的年度报纸现在会报道你的火灾。"
+    },
+    {
+      "key": "fd_news_year",
+      "text": "今年的火灾：{0}起。保住：{1}起。受损：{2}起。损毁：{3}起。"
+    },
+    {
+      "key": "fd_news_lost_home",
+      "text": "一场火灾摧毁了一栋住宅。"
+    },
+    {
+      "key": "fd_news_lost_home_many",
+      "text": "火灾烧毁了多栋住宅。"
+    },
+    {
+      "key": "fd_news_lost_shop",
+      "text": "一场火灾摧毁了一家商店。"
+    },
+    {
+      "key": "fd_news_lost_shop_many",
+      "text": "火灾烧毁了多家商店。"
+    },
+    {
+      "key": "fd_news_lost_office",
+      "text": "一场火灾摧毁了一间办公楼。"
+    },
+    {
+      "key": "fd_news_lost_office_many",
+      "text": "火灾烧毁了多间办公室。"
+    },
+    {
+      "key": "fd_news_lost_factory",
+      "text": "一场火灾摧毁了一座工厂。"
+    },
+    {
+      "key": "fd_news_lost_factory_many",
+      "text": "火灾烧毁了多家工厂。"
+    },
+    {
+      "key": "fd_news_landmark",
+      "text": "一场火灾损坏了城市的一处地标。已保住。"
+    },
+    {
       "key": "fd_new_173",
       "text": "你的地标是安全的：火灾只会损坏它们，不会摧毁它们。你可以关闭地标的火灾。"
     },
@@ -563,6 +611,10 @@
     {
       "key": "fd_opt_fire_sounds",
       "text": "火场声音"
+    },
+    {
+      "key": "fd_opt_explosions",
+      "text": "火灾中的爆炸"
     },
     {
       "key": "fd_opt_radio",
