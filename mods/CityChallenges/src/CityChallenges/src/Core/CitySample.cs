@@ -14,8 +14,10 @@ namespace CityChallenges.Core
         /// <param name="values">Metric values by name (see <see cref="Metric"/>). A missing name means "no value".</param>
         /// <param name="withHelp">True when the city is marked as cheated. New medals get the mark "with help".</param>
         /// <param name="isHistory">True for a month read from the saved history of an old city.</param>
-        public CitySample(int totalMonths, int population, IReadOnlyDictionary<string, double> values, bool withHelp = false, bool isHistory = false)
+        public CitySample(int totalMonths, int population, IReadOnlyDictionary<string, double> values, bool withHelp = false, bool isHistory = false,
+            ICollection<string> notReady = null)
         {
+            NotReady = notReady;
             if (totalMonths < 0) throw new ArgumentOutOfRangeException("totalMonths");
             if (population < 0) throw new ArgumentOutOfRangeException("population");
             if (values == null) throw new ArgumentNullException("values");
@@ -32,6 +34,17 @@ namespace CityChallenges.Core
         public IReadOnlyDictionary<string, double> Values { get; private set; }
         public bool WithHelp { get; private set; }
         public bool IsHistory { get; private set; }
+
+        private ICollection<string> NotReady { get; set; }
+
+        /// <summary>
+        /// True when the game has not worked out this metric yet (just after a load). The month does not count for it:
+        /// no medal, no progress, no broken series, and nothing is hidden.
+        /// </summary>
+        public bool IsNotReady(string metric)
+        {
+            return NotReady != null && NotReady.Contains(metric);
+        }
 
         public int Year
         {

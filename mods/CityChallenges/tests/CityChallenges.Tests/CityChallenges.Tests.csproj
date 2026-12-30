@@ -16,6 +16,8 @@
   <ItemGroup>
     <Compile Include="..\..\src\CityChallenges\src\Core\**\*.cs" Link="Core\%(RecursiveDir)%(Filename)%(Extension)" />
     <Compile Include="..\..\src\CityChallenges\src\Logic\**\*.cs" Link="Logic\%(RecursiveDir)%(Filename)%(Extension)" />
+    <!-- The lot reader of the shared slot, with stand-ins for the game types it uses (LotReaderTests.cs). -->
+    <Compile Include="..\..\src\CityChallenges\src\Game\LotReader.cs" Link="Game\LotReader.cs" />
   </ItemGroup>
 
   <ItemGroup>

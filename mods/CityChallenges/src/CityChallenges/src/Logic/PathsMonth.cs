@@ -108,7 +108,7 @@ namespace CityChallenges.Logic
         /// <param name="landmarkPoint">The point of the active path from its landmark (<see cref="LandmarkRules.Point"/>). Zero when none.</param>
         /// <param name="levelMonth">The game month of this call, given to a level that is reached now. Below 0: no month (see <see cref="PathsRules.RaiseLevel"/>).</param>
         public static PathsStep Run(RewardsState state, PathReading reading, int medalLevel, bool benefitsOn, bool showNotices,
-            double monumentPercent = 0, int landmarkPoint = 0, int levelMonth = -1)
+            double monumentPercent = 0, int landmarkPoint = 0, int levelMonth = -1, int payMonth = -1)
         {
             if (state == null) throw new ArgumentNullException("state");
             var step = new PathsStep();
@@ -129,11 +129,17 @@ namespace CityChallenges.Logic
             if (!benefitsOn) state.LastPath = state.LastInterest = state.LastFestival = state.LastMonuments = 0;
 
             // Nothing is paid when the option is off. The reading is made only with a path or a monument record.
-            if (!benefitsOn) return step;
+            // 1.7: every month that was run gets a row, also one that pays nothing (zeros). payMonth is the game month.
+            if (!benefitsOn)
+            {
+                PaymentHistory.RecordNothing(state, payMonth);
+                return step;
+            }
             if (reading == null)
             {
                 // No path and no monument record: a monument that was demolished leaves no old amount in the window.
                 state.LastMonuments = 0;
+                PaymentHistory.RecordNothing(state, payMonth);
                 return step;
             }
 
@@ -150,6 +156,7 @@ namespace CityChallenges.Logic
             {
                 if (monumentPercent > 0) state.LastPaidMonth = reading.TotalMonths;
                 state.LastPath = state.LastInterest = state.LastFestival = 0;
+                PaymentHistory.Record(state, reading.TotalMonths, 0, step.MonumentsPaid);
                 return step;
             }
 
@@ -190,6 +197,7 @@ namespace CityChallenges.Logic
             state.LastPath = pathRaw;
             state.LastInterest = interestRaw;
             state.LastFestival = festivalTotal;
+            PaymentHistory.Record(state, reading.TotalMonths, pathRaw + interestRaw, step.MonumentsPaid);
             return step;
         }
 

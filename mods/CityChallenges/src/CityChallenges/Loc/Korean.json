@@ -373,22 +373,6 @@
       "text": "{0}개월 동안"
     },
     {
-      "key": "cc_later.safe",
-      "text": "안전한 도시"
-    },
-    {
-      "key": "cc_later.rails",
-      "text": "궤도 위"
-    },
-    {
-      "key": "cc_later.gateway",
-      "text": "관문"
-    },
-    {
-      "key": "cc_later.visitors",
-      "text": "방문객의 도시"
-    },
-    {
       "key": "cc_key.window",
       "text": "City Challenges 창"
     },
@@ -398,7 +382,7 @@
     },
     {
       "key": "cc_guide.1",
-      "text": "24개의 도전 과제에서 동메달, 은메달, 금메달을 얻으세요. 모드 막대의 메달 버튼을 클릭하세요."
+      "text": "32개의 도전 과제에서 동메달, 은메달, 금메달을 얻으세요. 모드 막대의 메달 버튼을 클릭하세요."
     },
     {
       "key": "cc_guide.2",
@@ -518,15 +502,15 @@
     },
     {
       "key": "cc_whatsnew.1",
-      "text": "새 기능: 시장 레벨 8의 세계 불가사의, 대피라미드. 다섯 단계로 지어지며, 완성되면 내부를 볼 수 있습니다."
+      "text": "새 기능: 도전 과제 여덟 개. 도시를 위기에서 구하거나 몇 년 동안 안정되게 지키세요."
     },
     {
       "key": "cc_whatsnew.from15",
-      "text": "제 선택형 모드와 함께하는 새 기능: City Transit의 페리 도전 과제 두 개, 그리고 City Advisor 신문에 실리는 메달."
+      "text": "새로운 기능도 있습니다: 시장 레벨 8의 대피라미드, 잠금 해제한 건물마다 나오는 카드, 도시 연대기."
     },
     {
       "key": "cc_whatsnew.from14",
-      "text": "새로운 기능도 있습니다: 시장 레벨 6부터 도시 경로의 랜드마크. 기념물은 매달 돈을 법니다."
+      "text": "새로운 기능도 있습니다: 시장 레벨 6부터 도시 경로의 랜드마크, 대피라미드, 도시 연대기."
     },
     {
       "key": "cc_path.locked",
@@ -725,10 +709,6 @@
       "text": "랜드마크는 하나만 수입을 냅니다."
     },
     {
-      "key": "cc_notice.wonderReady",
-      "text": "시장 레벨 {0}: 건설할 수 있습니다: {1}"
-    },
-    {
       "key": "cc_notice.wonderDone",
       "text": "도시가 세계 불가사의를 완성했습니다: {0}"
     },
@@ -773,20 +753,16 @@
       "text": "공원에서는 기념물로 계산됩니다."
     },
     {
-      "key": "cc_notice.monumentReady",
-      "text": "새 기념물을 건설할 수 있습니다: {0}"
-    },
-    {
       "key": "cc_whatsnew.older",
-      "text": "새로운 기능도 있습니다: 레벨 3부터 도시 경로, 레벨 6부터 랜드마크, 기념물 네 개, 알렉산드리아 등대."
+      "text": "새로운 기능도 있습니다: 시장 레벨 3부터 도시 경로, 기념물 네 개, 랜드마크, 세계 불가사의 두 개."
     },
     {
       "key": "cc_whatsnew.from13",
-      "text": "새로운 기능도 있습니다: 모아이, 피사의 사탑, 레벨 6부터 랜드마크. 기념물은 매달 돈을 법니다."
+      "text": "새로운 기능도 있습니다: 모아이, 피사의 사탑, 랜드마크, 대피라미드, 기념물의 월수입."
     },
     {
       "key": "cc_whatsnew.from12",
-      "text": "새로운 기능도 있습니다: 기념물 네 개, 알렉산드리아 등대, 레벨 6부터 랜드마크. 기념물은 매달 돈을 법니다."
+      "text": "새로운 기능도 있습니다: 기념물 네 개, 세계 불가사의 두 개, 랜드마크. 기념물은 매달 돈을 법니다."
     },
     {
       "key": "cc_landmark.kind",
@@ -893,10 +869,6 @@
       "text": "확인 (환불 없음)"
     },
     {
-      "key": "cc_notice.landmarkReady",
-      "text": "시장 레벨 {0}: 경로의 랜드마크를 지을 수 있습니다: {1}"
-    },
-    {
       "key": "cc_notice.landmarkDone",
       "text": "도시가 랜드마크를 완성했습니다: {0}"
     },
@@ -971,6 +943,222 @@
     {
       "key": "cc_news.medals",
       "text": "올해 새 메달: 금 {0}, 은 {1}, 동 {2}."
+    },
+    {
+      "key": "cc_chapter.comebacks.name",
+      "text": "재기"
+    },
+    {
+      "key": "cc_chapter.steady-hand.name",
+      "text": "흔들림 없는 손"
+    },
+    {
+      "key": "cc_challenge.lifeback.name",
+      "text": "돌아온 활기"
+    },
+    {
+      "key": "cc_challenge.lifeback.description",
+      "text": "8% 이상인 버려진 건물을 2%까지 줄이세요."
+    },
+    {
+      "key": "cc_challenge.workback.name",
+      "text": "다시 일터로"
+    },
+    {
+      "key": "cc_challenge.workback.description",
+      "text": "12% 이상의 실업률을 6%까지 낮추세요."
+    },
+    {
+      "key": "cc_challenge.debtback.name",
+      "text": "적자 탈출"
+    },
+    {
+      "key": "cc_challenge.debtback.description",
+      "text": "도시 GDP의 40% 이상인 빚을 모두 갚으세요."
+    },
+    {
+      "key": "cc_challenge.moveback.name",
+      "text": "다시 움직이는 도시"
+    },
+    {
+      "key": "cc_challenge.moveback.description",
+      "text": "35 미만의 교통 흐름을 55까지 올리세요."
+    },
+    {
+      "key": "cc_challenge.nodebt.name",
+      "text": "빚 없는 세월"
+    },
+    {
+      "key": "cc_challenge.nodebt.description",
+      "text": "12, 36, 60개월 연속으로 빚이 없게 하기."
+    },
+    {
+      "key": "cc_challenge.alwayson.name",
+      "text": "언제나 켜진 도시"
+    },
+    {
+      "key": "cc_challenge.alwayson.description",
+      "text": "12, 36, 60개월 연속으로 전기와 수도가 한 번도 끊기지 않기."
+    },
+    {
+      "key": "cc_challenge.lived.name",
+      "text": "빈 건물 없음"
+    },
+    {
+      "key": "cc_challenge.lived.description",
+      "text": "버려진 건물을 2%, 1%, 0.5% 이하로 12개월 동안 유지하기."
+    },
+    {
+      "key": "cc_challenge.buslines.name",
+      "text": "승객을 맞이하는 버스"
+    },
+    {
+      "key": "cc_challenge.buslines.description",
+      "text": "승객이 각각 50명 이상인 버스 노선을 1, 3, 6개 운영하세요."
+    },
+    {
+      "key": "cc_unlock.path",
+      "text": "{0} 경로가 {2}% 대신 {1}%를 지급합니다."
+    },
+    {
+      "key": "cc_unlock.build",
+      "text": "지금 건설"
+    },
+    {
+      "key": "cc_unlock.later",
+      "text": "나중에"
+    },
+    {
+      "key": "cc_unlock.title",
+      "text": "새 소식: 시장 레벨 {0}"
+    },
+    {
+      "key": "cc_unlock.new",
+      "text": "새 항목"
+    },
+    {
+      "key": "cc_news.comeback",
+      "text": "재기 성공: {0}, {1}개월 만에."
+    },
+    {
+      "key": "cc_comeback.none",
+      "text": "지금은 위기가 없습니다. 위기가 오면 이 도전 과제가 시작됩니다."
+    },
+    {
+      "key": "cc_comeback.month",
+      "text": "위기 {0}개월째"
+    },
+    {
+      "key": "cc_comeback.recovering",
+      "text": "회복 중: {0}/{1}개월"
+    },
+    {
+      "key": "cc_comeback.again",
+      "text": "메달을 얻었습니다. 더 빨리 재기하면 메달이 올라갑니다."
+    },
+    {
+      "key": "cc_tier.within",
+      "text": "{0}개월 이내"
+    },
+    {
+      "key": "cc_challenge.landwater.name",
+      "text": "땅과 물"
+    },
+    {
+      "key": "cc_challenge.landwater.description",
+      "text": "승객이 있는 버스 노선과 페리 노선을 각각 1, 2, 3개."
+    },
+    {
+      "key": "cc_challenge.rebuilt.name",
+      "text": "잿더미에서"
+    },
+    {
+      "key": "cc_challenge.rebuilt.description",
+      "text": "화재로 비었다가 다시 건물이 들어선 부지."
+    },
+    {
+      "key": "cc_chronicle.open",
+      "text": "연대기"
+    },
+    {
+      "key": "cc_chronicle.title",
+      "text": "시장의 연대기"
+    },
+    {
+      "key": "cc_chronicle.empty",
+      "text": "첫 메달과 함께 이야기가 시작됩니다."
+    },
+    {
+      "key": "cc_chronicle.before",
+      "text": "연대기 이전"
+    },
+    {
+      "key": "cc_chronicle.month",
+      "text": "{0}월"
+    },
+    {
+      "key": "cc_chronicle.medal",
+      "text": "{0}: {1}"
+    },
+    {
+      "key": "cc_chronicle.history",
+      "text": "도시 기록에서"
+    },
+    {
+      "key": "cc_chronicle.level",
+      "text": "시장 레벨 {0}: {1}"
+    },
+    {
+      "key": "cc_chronicle.path",
+      "text": "선택한 경로: {0}"
+    },
+    {
+      "key": "cc_chronicle.started",
+      "text": "공사 시작: {0}"
+    },
+    {
+      "key": "cc_chronicle.done",
+      "text": "완성: {0}"
+    },
+    {
+      "key": "cc_chronicle.crisis",
+      "text": "위기 시작: {0}"
+    },
+    {
+      "key": "cc_chronicle.comeback",
+      "text": "재기 성공: {0}, {1}개월 만에"
+    },
+    {
+      "key": "cc_year.path",
+      "text": "도시 경로 수입"
+    },
+    {
+      "key": "cc_year.monuments",
+      "text": "기념물 수입"
+    },
+    {
+      "key": "cc_year.medals",
+      "text": "얻은 메달"
+    },
+    {
+      "key": "cc_tier.anyTime",
+      "text": "언제든지"
+    },
+    {
+      "key": "cc_tier.tooLate",
+      "text": "이번에는 늦음"
+    },
+    {
+      "key": "cc_whatsnew.from16",
+      "text": "새로운 기능도 있습니다: 잠금 해제한 건물마다 나오는 그림 카드, 그리고 도시의 모든 업적을 담은 연대기."
+    },
+    {
+      "key": "cc_value.percent",
+      "text": "{0}%"
+    },
+    {
+      "key": "cc_tier.each",
+      "text": "각 {0}개"
     }
   ]
 }

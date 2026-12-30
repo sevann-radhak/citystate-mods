@@ -44,6 +44,14 @@ namespace CityChallenges.UI
             return picture;
         }
 
+        /// <summary>The unlock picture of a wonder (Images/unlock_id.jpg, 912 x 513). Null when there is no file. Not kept: the card destroys it.</summary>
+        internal static Sprite Unlock(string id)
+        {
+            if (folder == null || string.IsNullOrEmpty(id)) return null;
+            string path = Path.Combine(folder, "unlock_" + id + ".jpg");
+            return File.Exists(path) ? SGModAPI.LoadSprite(path) : null;
+        }
+
         /// <summary>True when the picture file of a guide card exists.</summary>
         internal static bool HasGuide(string file)
         {

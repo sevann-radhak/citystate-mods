@@ -373,22 +373,6 @@
       "text": "{0} maanden lang"
     },
     {
-      "key": "cc_later.safe",
-      "text": "Veilige stad"
-    },
-    {
-      "key": "cc_later.rails",
-      "text": "Op rails"
-    },
-    {
-      "key": "cc_later.gateway",
-      "text": "Toegangspoort"
-    },
-    {
-      "key": "cc_later.visitors",
-      "text": "Stad van bezoekers"
-    },
-    {
       "key": "cc_key.window",
       "text": "Venster City Challenges"
     },
@@ -398,7 +382,7 @@
     },
     {
       "key": "cc_guide.1",
-      "text": "Win brons-, zilver- en gouden medailles in 24 uitdagingen. Klik op de medailleknop in de modbalk."
+      "text": "Win brons-, zilver- en gouden medailles in 32 uitdagingen. Klik op de medailleknop in de modbalk."
     },
     {
       "key": "cc_guide.2",
@@ -518,15 +502,15 @@
     },
     {
       "key": "cc_whatsnew.1",
-      "text": "Nieuw: de Grote Piramide, een wereldwonder op burgemeesterniveau 8. Ze groeit in vijf fasen en daarna kun je binnen kijken."
+      "text": "Nieuw: acht uitdagingen. Haal je stad uit een crisis of houd haar jarenlang stabiel."
     },
     {
       "key": "cc_whatsnew.from15",
-      "text": "Ook nieuw, met mijn optionele mods: twee veerbootuitdagingen met City Transit, en je medailles in de krant van City Advisor."
+      "text": "Ook nieuw: de Grote Piramide op burgemeesterniveau 8, een kaart voor elk gebouw dat je vrijspeelt, en een kroniek van je stad."
     },
     {
       "key": "cc_whatsnew.from14",
-      "text": "Ook nieuw: iconische gebouwen voor je stadspad, vanaf burgemeesterniveau 6. Monumenten brengen elke maand geld op."
+      "text": "Ook nieuw: iconische gebouwen voor je stadspad, vanaf burgemeesterniveau 6, de Grote Piramide en een kroniek van je stad."
     },
     {
       "key": "cc_path.locked",
@@ -725,10 +709,6 @@
       "text": "Slechts één iconisch gebouw levert inkomsten op."
     },
     {
-      "key": "cc_notice.wonderReady",
-      "text": "Burgemeesterniveau {0}: je kunt nu bouwen: {1}"
-    },
-    {
       "key": "cc_notice.wonderDone",
       "text": "Je stad heeft een wereldwonder voltooid: {0}"
     },
@@ -773,20 +753,16 @@
       "text": "In een park telt het als monument."
     },
     {
-      "key": "cc_notice.monumentReady",
-      "text": "Je kunt een nieuw monument bouwen: {0}"
-    },
-    {
       "key": "cc_whatsnew.older",
-      "text": "Ook nieuw: stadspaden vanaf niveau 3, iconische gebouwen vanaf niveau 6, vier monumenten en de Vuurtoren van Alexandrië."
+      "text": "Ook nieuw: stadspaden vanaf burgemeesterniveau 3, vier monumenten, iconische gebouwen en twee wereldwonderen."
     },
     {
       "key": "cc_whatsnew.from13",
-      "text": "Ook nieuw: de Moai, de Scheve Toren van Pisa en, vanaf niveau 6, iconische gebouwen. Monumenten brengen elke maand geld op."
+      "text": "Ook nieuw: de Moai, de Scheve Toren van Pisa, iconische gebouwen, de Grote Piramide en maandelijks geld van monumenten."
     },
     {
       "key": "cc_whatsnew.from12",
-      "text": "Ook nieuw: vier monumenten, de Vuurtoren van Alexandrië en, vanaf niveau 6, iconische gebouwen. Monumenten brengen elke maand geld op."
+      "text": "Ook nieuw: vier monumenten, twee wereldwonderen en iconische gebouwen. Monumenten brengen elke maand geld op."
     },
     {
       "key": "cc_landmark.kind",
@@ -893,10 +869,6 @@
       "text": "Ja, geen teruggave"
     },
     {
-      "key": "cc_notice.landmarkReady",
-      "text": "Burgemeesterniveau {0}: je kunt een iconisch gebouw van je pad bouwen: {1}"
-    },
-    {
       "key": "cc_notice.landmarkDone",
       "text": "Je stad heeft een iconisch gebouw voltooid: {0}"
     },
@@ -971,6 +943,222 @@
     {
       "key": "cc_news.medals",
       "text": "Nieuwe medailles dit jaar: {0} goud, {1} zilver, {2} brons."
+    },
+    {
+      "key": "cc_chapter.comebacks.name",
+      "text": "Comebacks"
+    },
+    {
+      "key": "cc_chapter.steady-hand.name",
+      "text": "Vaste hand"
+    },
+    {
+      "key": "cc_challenge.lifeback.name",
+      "text": "Het leven keert terug"
+    },
+    {
+      "key": "cc_challenge.lifeback.description",
+      "text": "Breng het aandeel verlaten gebouwen van 8 % of meer terug naar 2 %."
+    },
+    {
+      "key": "cc_challenge.workback.name",
+      "text": "Weer aan het werk"
+    },
+    {
+      "key": "cc_challenge.workback.description",
+      "text": "Breng de werkloosheid van 12 % of meer terug naar 6 %."
+    },
+    {
+      "key": "cc_challenge.debtback.name",
+      "text": "Uit de rode cijfers"
+    },
+    {
+      "key": "cc_challenge.debtback.description",
+      "text": "Betaal een schuld van 40 % van het bbp van de stad of meer volledig af."
+    },
+    {
+      "key": "cc_challenge.moveback.name",
+      "text": "Weer in beweging"
+    },
+    {
+      "key": "cc_challenge.moveback.description",
+      "text": "Breng de verkeersdoorstroming van onder 35 naar 55."
+    },
+    {
+      "key": "cc_challenge.nodebt.name",
+      "text": "Jaren zonder schuld"
+    },
+    {
+      "key": "cc_challenge.nodebt.description",
+      "text": "Heb 12, 36 en 60 maanden op rij geen schuld."
+    },
+    {
+      "key": "cc_challenge.alwayson.name",
+      "text": "Altijd aan"
+    },
+    {
+      "key": "cc_challenge.alwayson.description",
+      "text": "Stroom en water vallen 12, 36 en 60 maanden op rij nooit uit."
+    },
+    {
+      "key": "cc_challenge.lived.name",
+      "text": "Geen lege gebouwen"
+    },
+    {
+      "key": "cc_challenge.lived.description",
+      "text": "Verlaten gebouwen: 2 %, 1 % of 0,5 % of minder gedurende 12 maanden."
+    },
+    {
+      "key": "cc_challenge.buslines.name",
+      "text": "Open voor passagiers"
+    },
+    {
+      "key": "cc_challenge.buslines.description",
+      "text": "Laat 1, 3 of 6 buslijnen rijden met elk 50 passagiers of meer."
+    },
+    {
+      "key": "cc_unlock.path",
+      "text": "Je {0}-pad betaalt {1} % in plaats van {2} %."
+    },
+    {
+      "key": "cc_unlock.build",
+      "text": "Nu bouwen"
+    },
+    {
+      "key": "cc_unlock.later",
+      "text": "Later"
+    },
+    {
+      "key": "cc_unlock.title",
+      "text": "Nieuw: burgemeesterniveau {0}"
+    },
+    {
+      "key": "cc_unlock.new",
+      "text": "Nieuw"
+    },
+    {
+      "key": "cc_news.comeback",
+      "text": "Weer overeind: {0}, na {1} maanden."
+    },
+    {
+      "key": "cc_comeback.none",
+      "text": "Nu geen crisis. Als er een komt, begint deze uitdaging."
+    },
+    {
+      "key": "cc_comeback.month",
+      "text": "Maand {0} van de crisis"
+    },
+    {
+      "key": "cc_comeback.recovering",
+      "text": "Herstel: {0} van {1} maanden"
+    },
+    {
+      "key": "cc_comeback.again",
+      "text": "Medaille gewonnen. Een snellere comeback kan haar verbeteren."
+    },
+    {
+      "key": "cc_tier.within",
+      "text": "in {0} maanden of minder"
+    },
+    {
+      "key": "cc_challenge.landwater.name",
+      "text": "Land en water"
+    },
+    {
+      "key": "cc_challenge.landwater.description",
+      "text": "Evenveel buslijnen als veerbootlijnen met passagiers: 1, 2 of 3 van elk."
+    },
+    {
+      "key": "cc_challenge.rebuilt.name",
+      "text": "Uit de as"
+    },
+    {
+      "key": "cc_challenge.rebuilt.description",
+      "text": "Percelen die door brand leeg raakten en weer een gebouw hebben."
+    },
+    {
+      "key": "cc_chronicle.open",
+      "text": "Kroniek"
+    },
+    {
+      "key": "cc_chronicle.title",
+      "text": "De kroniek van de burgemeester"
+    },
+    {
+      "key": "cc_chronicle.empty",
+      "text": "Je eerste medaille begint het verhaal."
+    },
+    {
+      "key": "cc_chronicle.before",
+      "text": "Vóór de kroniek"
+    },
+    {
+      "key": "cc_chronicle.month",
+      "text": "Maand {0}"
+    },
+    {
+      "key": "cc_chronicle.medal",
+      "text": "{0}: {1}-medaille"
+    },
+    {
+      "key": "cc_chronicle.history",
+      "text": "uit de geschiedenis"
+    },
+    {
+      "key": "cc_chronicle.level",
+      "text": "Burgemeesterniveau {0}: {1}"
+    },
+    {
+      "key": "cc_chronicle.path",
+      "text": "Pad gekozen: {0}"
+    },
+    {
+      "key": "cc_chronicle.started",
+      "text": "Bouw gestart: {0}"
+    },
+    {
+      "key": "cc_chronicle.done",
+      "text": "Voltooid: {0}"
+    },
+    {
+      "key": "cc_chronicle.crisis",
+      "text": "Een crisis begon: {0}"
+    },
+    {
+      "key": "cc_chronicle.comeback",
+      "text": "Weer overeind: {0}, na {1} maanden"
+    },
+    {
+      "key": "cc_year.path",
+      "text": "Inkomsten uit het stadspad"
+    },
+    {
+      "key": "cc_year.monuments",
+      "text": "Inkomsten uit monumenten"
+    },
+    {
+      "key": "cc_year.medals",
+      "text": "Gewonnen medailles"
+    },
+    {
+      "key": "cc_tier.anyTime",
+      "text": "op elk moment"
+    },
+    {
+      "key": "cc_tier.tooLate",
+      "text": "deze keer te laat"
+    },
+    {
+      "key": "cc_whatsnew.from16",
+      "text": "Ook nieuw: een kaart met afbeelding voor elk gebouw dat je vrijspeelt, en een kroniek van alles wat je stad bereikte."
+    },
+    {
+      "key": "cc_value.percent",
+      "text": "{0} %"
+    },
+    {
+      "key": "cc_tier.each",
+      "text": "{0} van elk"
     }
   ]
 }

@@ -116,10 +116,19 @@ namespace CityChallenges.Core
         /// <summary>True when every challenge of the chapter has a gold medal.</summary>
         public bool IsChapterAllGold(string chapter)
         {
+            return IsChapterAllGold(chapter, def => true);
+        }
+
+        /// <summary>
+        /// 1.7: only the challenges that are shown count. Without Fire Department the "rebuilt" challenge is not shown,
+        /// so it cannot block the all-gold of its chapter.
+        /// </summary>
+        public bool IsChapterAllGold(string chapter, Func<ChallengeDefinition, bool> shown)
+        {
             bool any = false;
             foreach (ChallengeDefinition def in _catalog.Challenges)
             {
-                if (def.Chapter != chapter) continue;
+                if (def.Chapter != chapter || !shown(def)) continue;
                 any = true;
                 if (_state.LevelOf(def.Id) != MedalLevel.Gold) return false;
             }
@@ -130,6 +139,12 @@ namespace CityChallenges.Core
         public ChallengeProgress Progress(string challengeId, MedalLevel level)
         {
             ChallengeDefinition def = RequireDefinition(challengeId);
+            if (def.Kind == ChallengeKind.Comeback)
+            {
+                ComebackState state;
+                int months = _state.Comebacks.TryGetValue(challengeId, out state) ? (state.Since >= 0 ? state.Good : state.Bad) : 0;
+                return new ChallengeProgress(months, def.Comeback.Hold);
+            }
             return new ChallengeProgress(CounterOf(challengeId, level), def.TierFor(level).Hold);
         }
 
@@ -141,6 +156,7 @@ namespace CityChallenges.Core
         public bool IsOutOfReach(string challengeId, MedalLevel level, int totalMonths)
         {
             ChallengeDefinition def = RequireDefinition(challengeId);
+            if (def.Kind == ChallengeKind.Comeback) return ComebackOutOfReach(def, level, totalMonths);
             Tier tier = def.TierFor(level);
             if (!tier.BeforeYear.HasValue) return false;
 
@@ -176,12 +192,20 @@ namespace CityChallenges.Core
             {
                 // Months were missed: "in a row" cannot cross the gap.
                 foreach (int[] counters in _state.Counters.Values) Array.Clear(counters, 0, counters.Length);
+
+                // 1.7: a gap breaks the comeback runs too. A crisis stays.
+                foreach (ComebackState comeback in _state.Comebacks.Values)
+                {
+                    comeback.Bad = 0;
+                    comeback.Good = 0;
+                }
             }
 
             foreach (ChallengeDefinition def in _catalog.Challenges)
             {
+                if (sample.IsHistory && !def.History) continue;
                 if (_hidden.Contains(def.Id)) continue;
-                MedalAward award = Evaluate(def, sample);
+                MedalAward award = def.Kind == ChallengeKind.Comeback ? EvaluateComeback(def, sample) : Evaluate(def, sample);
                 if (award != null) awards.Add(award);
             }
 
@@ -192,7 +216,10 @@ namespace CityChallenges.Core
         {
             // A transit metric without a value (no City Transit, or no count yet) does not count this month: the hold is
             // neither moved nor reset, and nothing is hidden.
-            if (Metric.IsTransit(def.Metric) && !sample.Values.ContainsKey(def.Metric)) return null;
+            if (Metric.SkipsMonth(def.Metric) && !sample.Values.ContainsKey(def.Metric)) return null;
+
+            // Not worked out yet after a load: as if this month were not there, for this challenge only.
+            if (sample.IsNotReady(def.Metric) || (def.Also != null && sample.IsNotReady(def.Also.Metric))) return null;
 
             double value;
             if (!TryRead(def.Metric, sample, out value)) return Missing(def, sample, def.Metric);
@@ -241,7 +268,15 @@ namespace CityChallenges.Core
             }
             if (earned == MedalLevel.None) return null;
 
-            // A medal is never taken away and is only replaced by a higher one. The steps below it are kept.
+            return Award(def, earned, sample);
+        }
+
+        /// <summary>
+        /// Gives a medal of this level when it is higher than the one kept. The steps below it are kept.
+        /// Returns null when the medal is not higher.
+        /// </summary>
+        private MedalAward Award(ChallengeDefinition def, MedalLevel earned, CitySample sample)
+        {
             MedalRecord current;
             bool had = _state.Medals.TryGetValue(def.Id, out current);
             if (had && current.Level >= earned) return null;
@@ -261,6 +296,82 @@ namespace CityChallenges.Core
             record.Steps[earned] = new MedalStep(sample.TotalMonths, sample.IsHistory);
             _state.Medals[def.Id] = record;
             return new MedalAward(def.Id, earned, sample.TotalMonths, sample.WithHelp, sample.IsHistory);
+        }
+
+        /// <summary>
+        /// A comeback (1.7). No crisis: the start rule, and the population minimum, count up; Hold months in a row start a
+        /// crisis. In a crisis: the challenge's own rule counts up; Hold months in a row end it, and the medal depends on the
+        /// months from the start of the crisis to the start of the end run. A missing value moves nothing and hides nothing.
+        /// </summary>
+        private MedalAward EvaluateComeback(ChallengeDefinition def, CitySample sample)
+        {
+            ComebackRule rule = def.Comeback;
+            double value;
+            if (!TryRead(def.Metric, sample, out value)) return null;
+
+            ComebackState state = _state.ComebackFor(def.Id);
+            int month = sample.TotalMonths;
+
+            if (state.Since < 0)
+            {
+                bool startHolds = sample.Population >= def.MinPopulation && Operators.Holds(rule.StartOp, value, rule.StartGoal);
+                if (startHolds && rule.StartAlso != null)
+                {
+                    double alsoValue;
+                    if (!TryRead(rule.StartAlso.Metric, sample, out alsoValue)) return null;
+                    startHolds = rule.StartAlso.Holds(alsoValue);
+                }
+
+                state.Bad = startHolds ? state.Bad + 1 : 0;
+                if (state.Bad >= rule.Hold)
+                {
+                    state.Since = month - rule.Hold + 1;
+                    state.Good = 0;
+                    state.GoodSince = -1;
+                    state.Bad = 0;
+                }
+                return null;
+            }
+
+            if (Operators.Holds(def.Op, value, rule.EndGoal))
+            {
+                state.Good++;
+                if (state.Good == 1) state.GoodSince = month;
+            }
+            else
+            {
+                state.Good = 0;
+            }
+            if (state.Good < rule.Hold) return null;
+
+            int length = state.GoodSince - state.Since;
+            MedalLevel earned = MedalLevel.Bronze;
+            if (rule.SilverWithin.HasValue && length <= rule.SilverWithin.Value) earned = MedalLevel.Silver;
+            if (rule.GoldWithin.HasValue && length <= rule.GoldWithin.Value) earned = MedalLevel.Gold;
+
+            state.Done.Add(new ComebackDone(state.Since, state.GoodSince) { MedalMonth = sample.TotalMonths });
+            state.Since = -1;
+            state.Good = 0;
+            state.GoodSince = -1;
+            state.Bad = 0;
+            return Award(def, earned, sample);
+        }
+
+        /// <summary>
+        /// A comeback medal of this crisis is out of reach when its month limit has passed: the end run would start too late.
+        /// Bronze has no limit.
+        /// </summary>
+        private bool ComebackOutOfReach(ChallengeDefinition def, MedalLevel level, int totalMonths)
+        {
+            ComebackRule rule = def.Comeback;
+            int? within = null;
+            if (level == MedalLevel.Silver) within = rule.SilverWithin;
+            else if (level == MedalLevel.Gold) within = rule.GoldWithin;
+
+            ComebackState state;
+            if (!within.HasValue || !_state.Comebacks.TryGetValue(def.Id, out state) || state.Since < 0) return false;
+            int endMonth = state.Good > 0 ? state.GoodSince : totalMonths + 1;
+            return endMonth - state.Since > within.Value;
         }
 
         private MedalAward Missing(ChallengeDefinition def, CitySample sample, string metric)

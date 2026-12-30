@@ -7,7 +7,9 @@ namespace CityChallenges.Core
         /// <summary>Same goal for all medals; silver and gold must come before a city year.</summary>
         Race,
         /// <summary>Medals by level: each medal has its own goal (or hold time); no year limit.</summary>
-        Level
+        Level,
+        /// <summary>A crisis that starts and ends: the medal depends on how many months it lasted (1.7).</summary>
+        Comeback
     }
 
     public enum MedalLevel
@@ -101,6 +103,15 @@ namespace CityChallenges.Core
         public Tier Silver { get; set; }
         public Tier Gold { get; set; }
 
+        /// <summary>Only for a comeback challenge: its crisis rule. Null for the other kinds.</summary>
+        public ComebackRule Comeback { get; set; }
+
+        /// <summary>False: the challenge is left out when the saved history is checked. True by default.</summary>
+        public bool History { get; set; } = true;
+
+        /// <summary>A need the game must list to use the challenge. Null when the challenge has none.</summary>
+        public string Needs { get; set; }
+
         public Tier TierFor(MedalLevel level)
         {
             switch (level)
@@ -111,5 +122,32 @@ namespace CityChallenges.Core
                 default: throw new ArgumentOutOfRangeException("level");
             }
         }
+    }
+
+    /// <summary>
+    /// A comeback (1.7). A crisis starts when the metric holds the start rule for Hold months in a row, and the
+    /// population is at least the challenge's minimum. It ends when the challenge's own rule (its op and EndGoal)
+    /// holds for Hold months in a row. The medal depends on the months from the start of the crisis to the start
+    /// of the end run.
+    /// </summary>
+    public sealed class ComebackRule
+    {
+        public Comparison StartOp { get; set; }
+        public double StartGoal { get; set; }
+
+        /// <summary>A second condition for the start. Null when there is none.</summary>
+        public Condition StartAlso { get; set; }
+
+        /// <summary>The end goal, compared with the challenge's own op.</summary>
+        public double EndGoal { get; set; }
+
+        /// <summary>Months in a row for the start and for the end.</summary>
+        public int Hold { get; set; }
+
+        /// <summary>Silver: the crisis lasted at most this many months. Null means no silver.</summary>
+        public int? SilverWithin { get; set; }
+
+        /// <summary>Gold: the crisis lasted at most this many months. Null means no gold.</summary>
+        public int? GoldWithin { get; set; }
     }
 }

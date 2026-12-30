@@ -6,7 +6,7 @@ namespace CityChallenges.Logic
     public static class WhatsNewRule
     {
         /// <summary>The version of the card, not of the mod: a patch does not show the card again.</summary>
-        public const string CardVersion = "1.6";
+        public const string CardVersion = "1.7";
 
         /// <summary>
         /// The texts of the card for a player who saw the card of <paramref name="seenVersion"/> before.
@@ -16,6 +16,7 @@ namespace CityChallenges.Logic
         public static string[] KeysFor(string seenVersion)
         {
             if (seenVersion == CardVersion) return new string[0];
+            if (seenVersion == "1.6") return new[] { TextKeys.WhatsNew1, TextKeys.WhatsNewFrom16 };
             if (seenVersion == "1.5") return new[] { TextKeys.WhatsNew1, TextKeys.WhatsNewFrom15 };
             if (seenVersion == "1.4") return new[] { TextKeys.WhatsNew1, TextKeys.WhatsNewFrom14 };
             if (seenVersion == "1.3") return new[] { TextKeys.WhatsNew1, TextKeys.WhatsNewFrom13 };
@@ -29,8 +30,10 @@ namespace CityChallenges.Logic
         /// </summary>
         public static string[] PicturesFor(string seenVersion)
         {
-            if (seenVersion == "1.5") return new[] { "new160.jpg", "new160b.jpg" };
-            return new[] { "new160.jpg", "new150.jpg" };
+            // 1.7: the first card is new170.jpg. The second: 1.6 gets new170b.jpg, 1.5 gets new160.jpg, the others new150.jpg.
+            if (seenVersion == "1.6") return new[] { "new170.jpg", "new170b.jpg" };
+            if (seenVersion == "1.5") return new[] { "new170.jpg", "new160.jpg" };
+            return new[] { "new170.jpg", "new150.jpg" };
         }
 
         /// <summary>A player who saw the welcome guide before, and not this card. A new player never sees it.</summary>

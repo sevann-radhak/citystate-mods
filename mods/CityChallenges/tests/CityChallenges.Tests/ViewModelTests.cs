@@ -258,8 +258,8 @@ namespace CityChallenges.Tests
 
             WindowView view = ViewBuilder.Build(catalog, engine, state, null, texts);
 
-            Assert.Equal(26, view.Challenges.Count);
-            Assert.Equal(7, view.Chapters.Count);
+            Assert.Equal(36, view.Challenges.Count);
+            Assert.Equal(9, view.Chapters.Count);
             Assert.All(view.Challenges, r => Assert.DoesNotContain("[", r.Title));
             Assert.All(view.Challenges, r => Assert.DoesNotContain("[", r.Description));
             // Month 0, nothing held: every tier is still open.

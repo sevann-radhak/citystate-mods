@@ -39,7 +39,6 @@ namespace CityChallenges.UI
         /// <summary>The chapter that the cheated city cannot earn stars in.</summary>
         private const string StarsChapter = "race-to-stars";
 
-        private static readonly Color GreyText = new Color(0.68f, 0.7f, 0.7f);
         private static readonly Color Bar = new Color(0.2f, 0.2f, 0.2f);
         private static readonly Color BarFill = new Color(0.9f, 0.9f, 0.9f);
 
@@ -134,7 +133,7 @@ namespace CityChallenges.UI
             ClearChildren(body);
             CityRun run = runner.Run;
             CitySample sample = runner.ViewSample();
-            WindowView view = ViewBuilder.Build(CityChallengesMod.Catalog, run.Engine, run.State, sample, ModTexts.Table, TransitReader.Present());
+            WindowView view = ViewBuilder.Build(CityChallengesMod.Catalog, run.Engine, run.State, sample, ModTexts.Table, TransitReader.Present(), LotReader.Present());
 
             if (view.Chapters.All(c => c.Id != chosen))
                 chosen = view.Chapters.Count > 0 ? view.Chapters[0].Id : null;
@@ -151,13 +150,15 @@ namespace CityChallenges.UI
             }
 
             Fit.Readable(root);
-            MakeLaterChaptersGrey();
         }
 
         private static void BuildHeader(WindowView view, CityState state, RewardsState rewards, int medalLevel, ChallengeRunner runner)
         {
             SGModUIResources kit = SGModUIResources._;
             Fit.MainText(kit.CreateLabel(body, view.Header, 0f, 0f, 700f, 56f, 40f));
+            // 1.7: the chronicle sits in the level row, above the Monuments button, in the same column (x PathButtonX).
+            Fit.Label(kit.CreateButton(body, ModTexts.Get(TextKeys.ChronicleOpen), PathButtonX, LevelTop, PathButtonWidth, 40f,
+                () => ModLog.Try("Chronicle window", ChronicleWindow.Toggle), 26f));
             Fit.SmallText(kit.CreateLabel(body, view.MedalCounts, 700f, 0f, 704f, 56f, 32f, TextAlignmentOptions.MidlineRight));
 
             string note = null;
@@ -191,16 +192,24 @@ namespace CityChallenges.UI
             string wonderLine = WondersView.Line(runner.WonderCards());
             if (wonderLine != null)
             {
-                Fit.SmallText(kit.CreateLabel(body, wonderLine, 0f, WonderTop, PathWidth, 40f, 26f));
+                float lineWidth = runner.HasNewWonders ? PathWidth - 80f : PathWidth;
+                Fit.SmallText(kit.CreateLabel(body, wonderLine, 0f, WonderTop, lineWidth, 40f, 26f));
                 Fit.Label(kit.CreateButton(body, ModTexts.Get(TextKeys.WonderOpen), PathButtonX, WonderTop, PathButtonWidth, 40f,
                     () => ModLog.Try("Wonders window", WonderWindow.Toggle), 26f));
+                // 1.7: a wonder that is ready and not opened yet gives the button its "New" mark.
+                if (runner.HasNewWonders)
+                {
+                    Fit.SmallText(kit.CreateLabel(body, ModTexts.Get(TextKeys.UnlockNew), PathButtonX - 130f, WonderTop, 120f, 40f, 26f,
+                        TextAlignmentOptions.MidlineRight));
+                }
             }
         }
 
         private static void BuildLevel(SGModUIResources kit, LevelView level)
         {
-            Fit.MainText(kit.CreateLabel(body, level.Title, 0f, LevelTop, 900f, 40f, 32f));
-            Fit.SmallText(kit.CreateLabel(body, level.Progress, 900f, LevelTop, 504f, 40f, 28f, TextAlignmentOptions.MidlineRight));
+            // 1.7: the title and the points stop before the Chronicle button (x PathButtonX).
+            Fit.MainText(kit.CreateLabel(body, level.Title, 0f, LevelTop, 624f, 40f, 32f));
+            Fit.SmallText(kit.CreateLabel(body, level.Progress, 640f, LevelTop, 504f, 40f, 28f, TextAlignmentOptions.MidlineRight));
 
             SetColor(kit.CreatePanel(body, 0f, BarTop, BodyWidth, BarHeight), Bar);
             if (level.Fraction > 0f) SetColor(kit.CreatePanel(body, 0f, BarTop, BodyWidth * level.Fraction, BarHeight), BarFill);
@@ -221,11 +230,6 @@ namespace CityChallenges.UI
                 y += 76f;
             }
 
-            foreach (string later in LaterChapterKeys())
-            {
-                Fit.SmallText(kit.CreateLabel(body, ModTexts.Get(later), 0f, y, ColumnWidth, 48f, 28f));
-                y += 52f;
-            }
             Fit.SmallText(kit.CreateLabel(body, ModTexts.Get(TextKeys.ChaptersLater), 0f, y, ColumnWidth, 110f, 26f,
                 TextAlignmentOptions.MidlineLeft, true));
         }
@@ -260,6 +264,7 @@ namespace CityChallenges.UI
 
             // A value that does not exist yet shows as a dash, never as the fail value.
             string now = row.Value.HasValue ? FormatValue(row.Value.Value) : FollowLines.NoValue;
+            if (row.Value.HasValue && row.IsPercent) now = ModTexts.Get(TextKeys.ValuePercent, now);
             Fit.MainText(kit.CreateLabel(card, ModTexts.Get(TextKeys.WindowNow, now), 20f, 138f, 480f, 40f, 28f));
             AddProgress(kit, card, row);
 
@@ -292,12 +297,28 @@ namespace CityChallenges.UI
             Image picture = kit.CreateImage(card, Pictures.For(tier.Level), x, 222f, 96f, 96f);
             picture.color = PictureColor(tier.Status);
 
-            string requirement = tier.BeforeYear.HasValue
-                ? ModTexts.Get(TextKeys.TierBefore, tier.BeforeYear.Value)
-                : ModTexts.Get(TextKeys.TierAnyYear);
-            if (tier.Hold > 1) requirement += "\n" + ModTexts.Get(TextKeys.TierMonths, tier.Hold);
-            string status = StatusName(tier.Status);
-            string text = NoticeText.LevelName(tier.Level) + "\n" + requirement + "\n" + status;
+            string requirement;
+            string status;
+            if (tier.IsComeback)
+            {
+                // 1.7: a comeback tier says its time limit; its third line is only "won" (no crisis may be running).
+                requirement = tier.Within.HasValue
+                    ? ModTexts.Get(TextKeys.TierWithin, tier.Within.Value)
+                    : ModTexts.Get(TextKeys.TierAnyTime);
+                if (tier.Status == TierStatus.Won) status = StatusName(tier.Status);
+                else if (tier.Status == TierStatus.YearPassed) status = ModTexts.Get(TextKeys.TierTooLate);
+                else status = string.Empty;
+            }
+            else
+            {
+                if (tier.GoalOfEach) requirement = ModTexts.Get(TextKeys.TierEach, (int)tier.Goal);
+                else requirement = tier.BeforeYear.HasValue
+                    ? ModTexts.Get(TextKeys.TierBefore, tier.BeforeYear.Value)
+                    : ModTexts.Get(TextKeys.TierAnyYear);
+                if (tier.Hold > 1) requirement += "\n" + ModTexts.Get(TextKeys.TierMonths, tier.Hold);
+                status = StatusName(tier.Status);
+            }
+            string text = NoticeText.LevelName(tier.Level) + "\n" + requirement + (status.Length > 0 ? "\n" + status : string.Empty);
 
             TMP_Text label = kit.CreateLabel(card, text, x + 104f, 222f, TileWidth - 116f, 140f, 26f,
                 TextAlignmentOptions.MidlineLeft, true);
@@ -308,11 +329,15 @@ namespace CityChallenges.UI
         /// <summary>A followed ferry challenge that is hidden now (no City Transit), or null.</summary>
         private static string HiddenFollow(CityState state)
         {
-            if (TransitReader.Present()) return null;
+            // 1.7: the ferry chapter is hidden without City Transit; "rebuilt" is hidden without Fire Department.
+            bool ferryHidden = !TransitReader.Present();
+            bool rebuiltHidden = !LotReader.Present();
             return state.Followed.FirstOrDefault(id =>
             {
                 ChallengeDefinition def = CityChallengesMod.Catalog.Find(id);
-                return def != null && def.Chapter == TransitRules.Chapter;
+                if (def == null) return false;
+                if (ferryHidden && def.Chapter == TransitRules.Chapter) return true;
+                return rebuiltHidden && def.Metric == Metric.RebuiltLots;
             });
         }
 
@@ -346,24 +371,6 @@ namespace CityChallenges.UI
             }
             FollowPanel.Refresh();
             Rebuild();
-        }
-
-        private static string[] LaterChapterKeys()
-        {
-            return new[] { TextKeys.LaterSafe, TextKeys.LaterRails, TextKeys.LaterGateway, TextKeys.LaterVisitors };
-        }
-
-        /// <summary>The later chapters are grey names, not buttons.</summary>
-        private static void MakeLaterChaptersGrey()
-        {
-            foreach (string later in LaterChapterKeys())
-            {
-                string text = ModTexts.Get(later);
-                foreach (TMP_Text label in body.GetComponentsInChildren<TMP_Text>(true))
-                {
-                    if (label.text == text) label.color = GreyText;
-                }
-            }
         }
 
         /// <summary>Won: full colour. In progress: faded. Year passed: grey. The number of stars tells them apart too.</summary>

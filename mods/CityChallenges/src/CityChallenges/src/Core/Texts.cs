@@ -10,7 +10,7 @@ namespace CityChallenges.Core
         public const string Name = "City Challenges";
 
         /// <summary>The version of the mod, as in mod.json and the project file (a unit test keeps them equal).</summary>
-        public const string Version = "1.6.0";
+        public const string Version = "1.7.0";
 
         /// <summary>English title of the update tutorial. Always carries the mod name and the version.</summary>
         public static string WhatsNewTitle
@@ -35,6 +35,28 @@ namespace CityChallenges.Core
         public const string TierYearPassed = "tier.yearPassed";
         public const string ProgressMonths = "progress.months";
         public const string StatusNoData = "status.noData";
+        public const string ComebackNone = "comeback.none";
+        public const string ComebackMonth = "comeback.month";
+        public const string ComebackRecovering = "comeback.recovering";
+        public const string ComebackAgain = "comeback.again";
+        public const string ChronicleOpen = "chronicle.open";
+        public const string TierAnyTime = "tier.anyTime";
+        public const string TierTooLate = "tier.tooLate";
+        public const string ChronicleTitle = "chronicle.title";
+        public const string ChronicleEmpty = "chronicle.empty";
+        public const string ChronicleBefore = "chronicle.before";
+        public const string ChronicleMonth = "chronicle.month";
+        public const string ChronicleMedal = "chronicle.medal";
+        public const string ChronicleHistory = "chronicle.history";
+        public const string ChronicleLevel = "chronicle.level";
+        public const string ChroniclePath = "chronicle.path";
+        public const string ChronicleStarted = "chronicle.started";
+        public const string ChronicleDone = "chronicle.done";
+        public const string ChronicleCrisis = "chronicle.crisis";
+        public const string ChronicleComeback = "chronicle.comeback";
+        public const string YearPath = "year.path";
+        public const string YearMonuments = "year.monuments";
+        public const string YearMedals = "year.medals";
         public const string StatusGold = "status.gold";
         public const string StatusYearPassed = "status.yearPassed";
         public const string StatusInProgress = "status.inProgress";
@@ -55,16 +77,15 @@ namespace CityChallenges.Core
         public const string OptionNotices = "option.notices";
         public const string OptionPrize = "option.prize";
         public const string WindowNow = "window.now";
+        public const string ValuePercent = "value.percent";
+        public const string TierEach = "tier.each";
         public const string WindowWaiting = "window.waiting";
         public const string WindowUnreadable = "window.unreadable";
         public const string NoticeFileNotOpened = "notice.fileNotOpened";
         public const string TierAnyYear = "tier.anyYear";
+        public const string TierWithin = "tier.within";
         public const string TierBefore = "tier.before";
         public const string TierMonths = "tier.months";
-        public const string LaterSafe = "later.safe";
-        public const string LaterRails = "later.rails";
-        public const string LaterGateway = "later.gateway";
-        public const string LaterVisitors = "later.visitors";
         public const string KeyWindow = "key.window";
         public const string OptionGuide = "option.guide";
         public const string Guide1 = "guide.1";
@@ -97,6 +118,7 @@ namespace CityChallenges.Core
         public const string OptionYearly = "option.yearly";
         public const string WhatsNewTitle = "whatsnew.title";
         public const string WhatsNew1 = "whatsnew.1";
+        public const string WhatsNewFrom16 = "whatsnew.from16";
         public const string WhatsNewFrom15 = "whatsnew.from15";
         public const string WhatsNewFrom14 = "whatsnew.from14";
         public const string WhatsNewFrom13 = "whatsnew.from13";
@@ -128,6 +150,12 @@ namespace CityChallenges.Core
         public const string WonderLocked = "wonder.locked";
         public const string WonderNeedsPath = "wonder.needsPath";
         public const string WonderReady = "wonder.ready";
+        public const string UnlockPath = "unlock.path";
+        public const string UnlockBuild = "unlock.build";
+        public const string UnlockLater = "unlock.later";
+        public const string UnlockTitle = "unlock.title";
+        public const string UnlockNew = "unlock.new";
+        public const string NewsComeback = "news.comeback";
         public const string WonderBuilding = "wonder.building";
         public const string WonderComplete = "wonder.complete";
         public const string WonderPrice = "wonder.price";
@@ -147,7 +175,6 @@ namespace CityChallenges.Core
         public const string WonderEffect = "wonder.effect";
         public const string WonderIncome = "wonder.income";
         public const string WonderLastIncome = "wonder.lastIncome";
-        public const string NoticeWonderReady = "notice.wonderReady";
         public const string NoticeWonderDone = "notice.wonderDone";
         public const string NoticeWonderGone = "notice.wonderGone";
         public const string WhatsNewOlder = "whatsnew.older";
@@ -156,7 +183,6 @@ namespace CityChallenges.Core
         public const string MonumentKind = "monument.kind";
         public const string MonumentComplete = "monument.complete";
         public const string MonumentEffect = "monument.effect";
-        public const string NoticeMonumentReady = "notice.monumentReady";
         public const string LandmarkKind = "landmark.kind";
         public const string LandmarkEffect = "landmark.effect";
         public const string LandmarkEffectReal = "landmark.effectReal";
@@ -173,7 +199,6 @@ namespace CityChallenges.Core
         public const string LandmarkAsleep = "landmark.asleep";
         public const string LandmarkBack = "landmark.back";
         public const string LandmarkBackConfirm = "landmark.backConfirm";
-        public const string NoticeLandmarkReady = "notice.landmarkReady";
         public const string NoticeLandmarkDone = "notice.landmarkDone";
         public const string NoticeLandmarkClosed = "notice.landmarkClosed";
 
@@ -181,12 +206,12 @@ namespace CityChallenges.Core
         public static readonly string[] Fixed =
         {
             ModName, WindowHeader, WindowMedals, MedalGold, MedalSilver, MedalBronze, MedalWithHelp, MedalWonIn,
-            TierWon, TierInProgress, TierYearPassed, ProgressMonths, StatusNoData, StatusGold, StatusYearPassed,
+            TierWon, TierInProgress, TierYearPassed, ProgressMonths, StatusNoData, ComebackNone, ComebackMonth, ComebackRecovering, ComebackAgain, ChronicleOpen, TierAnyTime, TierTooLate, ChronicleTitle, ChronicleEmpty, ChronicleBefore, ChronicleMonth, ChronicleMedal, ChronicleHistory, ChronicleLevel, ChroniclePath, ChronicleStarted, ChronicleDone, ChronicleCrisis, ChronicleComeback, YearPath, YearMonuments, YearMedals, StatusGold, StatusYearPassed,
             StatusInProgress, StatusMedalYearPassed, StatusNeedsPopulation, FollowAdd, FollowRemove, PanelTitle, ChapterCount, ChaptersLater, NoticeMedal,
             NoticeMedalWithHelp, NoticeChapterGold, NoticeHistory, NoticePrize, ChapterClosed, OptionPanel,
             OptionNotices, OptionPrize,
-            WindowNow, WindowWaiting, WindowUnreadable, NoticeFileNotOpened, TierAnyYear, TierBefore, TierMonths, LaterSafe, LaterRails,
-            LaterGateway, LaterVisitors, KeyWindow, OptionGuide, Guide1, Guide2, Guide3, Guide4, GuideTitle, GuideNext, GuideClose,
+            WindowNow, ValuePercent, TierEach, WindowWaiting, WindowUnreadable, NoticeFileNotOpened, TierAnyYear, TierWithin, TierBefore, TierMonths,
+            KeyWindow, OptionGuide, Guide1, Guide2, Guide3, Guide4, GuideTitle, GuideNext, GuideClose,
             LevelNone, LevelLine, LevelLineWithHelp, LevelPoints, LevelPointsTop, LevelStart, LevelNextTitle,
             LevelNextFirstFireworks, LevelNextFireworks, LevelTop, NoticeLevelUp, NoticeHistoryLevel, NoticeYearly,
             OptionYearly, WhatsNewTitle, WhatsNew1,
@@ -197,11 +222,11 @@ namespace CityChallenges.Core
             WonderChoosePlace, WonderConfirm, WonderBlocked, WonderReadySite, WonderTooSteep, WonderWater, WonderOutside,
             WonderCompleteInside, WonderLookInside, WonderInsideHint,
             WonderShow, WonderMove, WonderEffect, WonderIncome, WonderLastIncome,
-            NoticeWonderReady, NoticeWonderDone, NoticeWonderGone, WhatsNewOlder, WhatsNewFrom15, WhatsNewFrom14, WhatsNewFrom13, WhatsNewFrom12,
-            WonderTitle, WonderKind, MonumentKind, MonumentComplete, MonumentEffect, NoticeMonumentReady,
+            NoticeWonderDone, NoticeWonderGone, UnlockPath, UnlockBuild, UnlockLater, UnlockTitle, UnlockNew, NewsComeback, WhatsNewOlder, WhatsNewFrom16, WhatsNewFrom15, WhatsNewFrom14, WhatsNewFrom13, WhatsNewFrom12,
+            WonderTitle, WonderKind, MonumentKind, MonumentComplete, MonumentEffect,
             LandmarkKind, LandmarkEffect, LandmarkEffectReal, LandmarkSecond, LandmarkIncomeSecond, LandmarkNeedsBuilding,
             LandmarkChoose, LandmarkConfirm, LandmarkWrongKind, LandmarkTooSmall, LandmarkNotOpen, LandmarkComplete,
-            LandmarkClosed, LandmarkAsleep, LandmarkBack, LandmarkBackConfirm, NoticeLandmarkReady, NoticeLandmarkDone,
+            LandmarkClosed, LandmarkAsleep, LandmarkBack, LandmarkBackConfirm, NoticeLandmarkDone,
             NoticeLandmarkClosed, NewsLevel, NewsComplete, NewsCompleteOnly, NewsPath, NewsMedals
         };
 

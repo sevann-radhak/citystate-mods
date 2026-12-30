@@ -41,6 +41,7 @@ namespace CityChallenges.UI
 
         /// <summary>The list position to use at the first build after the window opens. Null after that.</summary>
         private static float? openAt;
+        private static List<string> newMarks = new List<string>();
 
         /// <summary>True while the window is on screen.</summary>
         internal static bool IsOpen
@@ -80,6 +81,10 @@ namespace CityChallenges.UI
 
         private static void Open()
         {
+            // The marks shown in this window are kept for it; the list itself is cleared as the guide says.
+            newMarks = ChallengeRunner.Current != null ? ChallengeRunner.Current.NewWondersNow() : new List<string>();
+            if (ChallengeRunner.Current != null) ChallengeRunner.Current.ClearNewWonders();
+            ChallengeWindow.Refresh();
             ChallengeRunner runner = ChallengeRunner.Current;
             if (runner == null || runner.PathState == null || CityChallengesMod.Wonders == null) return;
 
@@ -178,16 +183,23 @@ namespace CityChallenges.UI
             float width = CardWidth - x - Margin;
 
             Fit.MainText(kit.CreateLabel(panel, card.Name, x, 12f, width - KindWidth, 48f, 36f));
+            if (newMarks.Contains(card.Id))
+            {
+                Fit.SmallText(kit.CreateLabel(panel, ModTexts.Get(TextKeys.UnlockNew), CardWidth - Margin - 150f, 60f, 150f, 36f, 26f,
+                    TextAlignmentOptions.MidlineRight));
+            }
             Fit.SmallText(kit.CreateLabel(panel, card.KindText, x + width - KindWidth, 16f, KindWidth, 40f, 26f,
                 TextAlignmentOptions.MidlineRight));
+            // With the "New" mark, the state text is 160 narrower: the mark sits at its right.
+            float statusWidth = newMarks.Contains(card.Id) ? width - 160f : width;
             if (!string.IsNullOrEmpty(card.StatusText))
             {
                 // A real landmark's status has room for two lines: it wraps.
                 if (card.Height == WondersView.LandmarkCardHeight)
-                    Fit.SmallText(kit.CreateLabel(panel, card.StatusText, x, layout.StatusTop, width, layout.StatusHeight, 28f,
+                    Fit.SmallText(kit.CreateLabel(panel, card.StatusText, x, layout.StatusTop, statusWidth, layout.StatusHeight, 28f,
                         TextAlignmentOptions.MidlineLeft, true));
                 else
-                    Fit.SmallText(kit.CreateLabel(panel, card.StatusText, x, layout.StatusTop, width, layout.StatusHeight, 28f));
+                    Fit.SmallText(kit.CreateLabel(panel, card.StatusText, x, layout.StatusTop, statusWidth, layout.StatusHeight, 28f));
             }
             Fit.SmallText(kit.CreateLabel(panel, card.EffectText, x, layout.EffectTop, width, layout.EffectHeight, 26f, TextAlignmentOptions.MidlineLeft, true));
 

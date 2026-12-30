@@ -92,7 +92,7 @@ namespace CityChallenges.Tests
         }
 
         [Fact]
-        public void A_1_3_city_with_the_three_old_monuments_gets_the_pisa_then_the_moai_notice()
+        public void A_1_3_city_with_the_three_old_monuments_gets_one_notice_for_the_pisa()
         {
             var state = City(4, path: true);
             foreach (string id in new[] { "obelisk", "stonehenge", "lighthouse" })
@@ -108,7 +108,8 @@ namespace CityChallenges.Tests
             WonderStep third = WonderMonth.Run(state, Catalog(), 4, 152, presence, true);
 
             Assert.Equal(new[] { "pisa" }, first.Notices.Where(n => n.Kind == NoticeKind.WonderReady).Select(n => n.WonderId).ToArray());
-            Assert.Equal(new[] { "moai" }, second.Notices.Where(n => n.Kind == NoticeKind.WonderReady).Select(n => n.WonderId).ToArray());
+            Assert.Empty(second.Notices.Where(n => n.Kind == NoticeKind.WonderReady));
+            Assert.Equal(new[] { "moai", "pisa" }, state.NewWonders.OrderBy(id => id).ToArray());
             Assert.Empty(third.Notices.Where(n => n.Kind == NoticeKind.WonderReady));
             Assert.All(new[] { "obelisk", "stonehenge", "lighthouse" }, id => Assert.Equal(100, WonderRules.Find(state, id).StartMonth));
         }

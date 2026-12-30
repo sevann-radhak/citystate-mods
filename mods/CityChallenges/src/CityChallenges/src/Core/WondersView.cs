@@ -26,6 +26,9 @@ namespace CityChallenges.Core
         /// <summary>What the wonder does: the effect text.</summary>
         public string EffectText { get; set; }
 
+        /// <summary>The one line of the unlock card (1.7): the benefit, with its values filled in.</summary>
+        public string UnlockText { get; set; }
+
         /// <summary>The price text. Null when the price is not shown (building and complete).</summary>
         public string PriceText { get; set; }
 
@@ -245,6 +248,7 @@ namespace CityChallenges.Core
                     Status = status,
                     StatusText = string.Empty,
                     EffectText = LandmarkEffectText(def, state, medalLevel, facts, catalog, factsOf, texts),
+                    UnlockText = LandmarkUnlockText(def, state, medalLevel, facts, catalog, factsOf, texts),
                     Height = LandmarkCardHeight
                 };
                 LandmarkStatus(landmark, def, status, record, facts.Month, price, texts, money, pendingBack);
@@ -262,6 +266,7 @@ namespace CityChallenges.Core
                 EffectText = texts.Get(def.IsMonument ? TextKeys.MonumentEffect : TextKeys.WonderEffect)
                     + "\n" + texts.Get(TextKeys.WonderIncome, IncomeText(def.IncomeShare)),
                 StatusText = string.Empty,
+                UnlockText = texts.Get(TextKeys.WonderIncome, IncomeText(def.IncomeShare)),
                 Height = site != null ? LandmarkCardHeight : SlabCardHeight
             };
 
@@ -316,6 +321,19 @@ namespace CityChallenges.Core
         /// The two lines of a landmark's effect: the path benefit (or the note that another landmark gives it), and the income
         /// (or the note that another landmark gives the income). The level is the city's, at least 6.
         /// </summary>
+        /// <summary>The benefit line of the unlock card of a landmark (1.7): the path percent, or the text of the other landmark.</summary>
+        private static string LandmarkUnlockText(WonderDefinition def, RewardsState state, int medalLevel, WonderFacts facts,
+            WonderCatalog catalog, Func<string, WonderFacts> factsOf, TextTable texts)
+        {
+            Func<string, WonderPresence> presenceOf = id => FactsOf(factsOf, id).Presence;
+            Func<string, LandmarkOpen> openOf = id => FactsOf(factsOf, id).Open;
+            int level = Math.Max(6, PathsRules.EffectiveLevel(state, medalLevel));
+            int without = PathsRules.PathPercent(def.Path, PathsRules.StepOf(level));
+            string pathProvider = LandmarkRules.Provider(state, catalog, facts.Month, presenceOf, openOf, def.Path);
+            if (pathProvider != null && pathProvider != def.Id) return texts.Get(TextKeys.LandmarkSecond);
+            return texts.Get(TextKeys.UnlockPath, texts.Get(TextKeys.PathName(def.Path)), without + def.PathPoint, without);
+        }
+
         private static string LandmarkEffectText(WonderDefinition def, RewardsState state, int medalLevel, WonderFacts facts,
             WonderCatalog catalog, Func<string, WonderFacts> factsOf, TextTable texts)
         {
