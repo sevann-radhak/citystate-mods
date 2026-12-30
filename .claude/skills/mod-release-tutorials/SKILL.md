@@ -1,6 +1,6 @@
 ---
 name: mod-release-tutorials
-description: Use before every Steam release of ANY mod in this repo (City Advisor, Save Guard, Fire Department, City Challenges and every new mod), for a new version, patch, hotfix or any build uploaded to the Workshop. Updates the Welcome guide (max 30 s) and the "What's new in <mod>" window (max 15 s for any player, whatever version they had).
+description: Use before every Steam release of ANY mod in this repo (City Advisor, Save Guard, Fire Department, City Challenges and every new mod), for a new version, patch, hotfix or any build uploaded to the Workshop. Updates the Welcome guide (max 30 s) and the "What's new in <mod> <version>" window (with pictures, max 15 s for any player, whatever version they had), and runs check_release.py before delivery.
 ---
 
 # All mods: tutorials at every Steam release
@@ -22,6 +22,8 @@ Each mod has two tutorials: the Welcome guide and the "What's new" window. A new
 - Maximum 15 seconds to read, for ANY gap: also for the oldest player. This limit never changes.
 - When the gap is long, the newest and most useful changes win. Merge or drop older, smaller changes so the window still fits 15 s. Never show a feature that was later removed or changed.
 - A new player sees the Welcome guide, not the "What's new" window.
+- The card of the new version in every "What's new" shows pictures of the most important new things of the version, with the main one first. Example: City Transit 2.1.0 shows the Medellín cable car. The pictures come from the game, in English, and belong to this version (file names start with "new" and the version digits, for example `new210.jpg`). Older cards, for players who come from older versions, can stay without a picture. A mod whose window has no pictures yet gets them in its next release.
+- Look at the window in the game before delivery, and keep a screenshot: title with the version, pictures, texts that fit. Do not put the screenshot in the `Images` folder: it would be installed with the mod.
 - Every release: add the texts of the new version, raise the version constants of the mod (= mod.json version), and check the 15 s limit for each possible last seen version.
 
 ## Cover (preview.png) of each new version
@@ -40,14 +42,14 @@ Each mod has two tutorials: the Welcome guide and the "What's new" window. A new
 
 ## Change note: one template for all mods
 
-Short, in this order. A part with no content is left out.
+Short, plain text, in this order. A part with no content is left out, **except FOR MOD AUTHORS**: every change note has it.
 
 1. Title: "<Mod> X.Y.Z: a few words".
 2. NEW.
-3. CHANGED AND FIXED.
+3. CHANGED AND FIXED (or only CHANGED or FIXED). When players must know what happens to their saved city, a short YOUR CITY part follows.
 4. Thanks to players, by name, only with a source.
 5. TESTED WITH (all optional), in the title only, not on each mod: my own mods with the versions that this release was tested with, then mods of other authors with name, version and date. Name a mod of another author only if it was tested, or tested again, for this release: never repeat a test that an earlier change note already published. Only tests with a record; if a version is not recorded, say so, do not guess.
-6. FOR MOD AUTHORS: a few lines in a kind tone, complete in themselves: no pointer to GitHub or to more details. The details (shared data, patches, saves, what happens without the mod, tests) stay in the "For mod authors" section of the README. Check each fact in the code. No decompiled game code.
+6. FOR MOD AUTHORS, in every change note: 1 to 4 lines in a kind tone, complete in themselves. When nothing technical changed, say so in one line, for example "No new patches. No change to saves or shared data." Say only what was checked. The lines are complete in themselves: no pointer to GitHub or to more details. The details (shared data, patches, saves, what happens without the mod, tests) stay in the "For mod authors" section of the README. Check each fact in the code. No decompiled game code.
 7. Closing line, for example: "Do you make mods and need something from mine? Tell me in the comments. Thanks for playing!"
 
 - Mandatory: change notes and Steam descriptions never name the owner or the GitHub account, and never link to it.
@@ -68,6 +70,25 @@ Keep it short: only what matters most to a player, about half of a long page (Fi
 8. Closing sentence, the same for all mods: "[b]If you're enjoying <mod>, a thumbs up and a favorite help other mayors find it. Thanks for playing![/b]".
 
 The owner approves the text before it goes into `mod.json`.
+
+## Check before delivery
+
+`check_release.py`, beside this file, reads the release files and fails when something is missing. Run it on the final files, and again after any change to a text, a picture or the version.
+
+```
+python check_release.py --mod "<mod>" --version X.Y.Z
+  --note <change note> --description <Steam description> --mod-json <mod.json>
+  --changelog <CHANGELOG.md, or the README of the mod>
+  --version-file <source file> --version-constant <Class.Name, for example WhatsNew.CurrentVersion>
+  --loc <Loc folder> --images <Images folder>
+  --pictures newXYZ.jpg [more, main one first] --seen <screenshot of What's new in the game>
+  --cover <preview.png>
+```
+
+- It checks: the sections and order of the change note (FOR MOD AUTHORS included), the parts of the Steam description, no personal name, account name or repository link, "I" and not "we", the "What's new in <mod> <version>" title in every language, its pictures and screenshot, the same version in the change note, "New in", mod.json, changelog ("## X.Y.Z" or "## Changes in X.Y.Z") and the named version constant, the same mods and versions of mine in both "Tested with", and no pending placeholder such as [FILL].
+- It reads the names that must not be public from git (user name and owner of the remote). Outside a clone, pass them with `--forbid`.
+- It cannot judge a picture. Check by eye: the cover shows this version, the main picture shows the main new thing, the screenshot is of this build, and every thanked name has a source.
+- A `FAIL` stops the delivery. A `WARN` goes into the report. Do not change the script to make a release pass: ask the owner.
 
 ## Where the code is
 
@@ -96,7 +117,8 @@ Add a row for each new mod. Work only in the mod of the release: do not change t
 3. Update the "What's new" window (section 2). Keep every gap <= 15 s.
 4. Write the texts in English and Spanish (the two originals), then the other 12 languages (UTF-8, no BOM, the line endings the file already has). In texts for players say: English and Spanish are the originals, the others are machine translated. Tell the owner which machine translations to review.
 5. Run `dotnet test -c Release` for the mod (unit + contract). The time-limit test must pass.
-6. Deploy locally with the game closed and test with the settings.json of the mod: guide not seen (Welcome guide), and an old last seen version ("What's new").
+6. Deploy locally with the game closed and test with the settings.json of the mod: guide not seen (Welcome guide), and an old last seen version ("What's new"). Look at both, and save a screenshot of "What's new".
 7. Make the new cover (`preview.png`) of this version, see "Cover (preview.png) of each new version". The owner approves the picture before the upload.
 8. Run the check list of the `mods-in-sync` skill.
-9. Report to the owner: mod, guide time, "What's new" time for the oldest gap, the cards, the files, and what was not tested in the game. Give git commands with branch and tag `<Mod>-v<version>`; the owner commits and pushes. When a change comes from a proposal or comment of players, the change note thanks them briefly by name; check the name and the request in a source first. Public texts (Steam description, change notes, README, replies to players) speak as the only author: "I", "me", "my", never "we" or "us". The Steam description always has a short "Coming next" block with the next planned items: no dates or version numbers, drop what is now published, and ask players to tell me what they want.
+9. Run the check script, see "Check before delivery". Nothing goes to the owner while it fails.
+10. Report to the owner: the result of the check script, mod, guide time, "What's new" time for the oldest gap, the cards, the files, and what was not tested in the game. Give git commands with branch and tag `<Mod>-v<version>`; the owner commits and pushes. When a change comes from a proposal or comment of players, the change note thanks them briefly by name; check the name and the request in a source first. Public texts (Steam description, change notes, README, replies to players) speak as the only author: "I", "me", "my", never "we" or "us". The Steam description always has a short "Coming next" block with the next planned items: no dates or version numbers, drop what is now published, and ask players to tell me what they want.
