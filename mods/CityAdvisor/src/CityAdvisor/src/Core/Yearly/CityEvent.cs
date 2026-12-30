@@ -44,6 +44,12 @@ namespace CityAdvisor.src.Core.Yearly
 
         /// <summary>A new ferry line of another mod (OutsideTransit). Subject: its number. Text: its name, or null.</summary>
         NewFerry = 13,
+
+        /// <summary>2.5.1: a new cable car line of another mod (OutsideTransit). Subject: its number. Text: its name, or null. A build of 2.5.0 drops it.</summary>
+        NewCableCar = 14,
+
+        /// <summary>2.5.1: a new line of another mod of a kind this version does not know. Subject: its number. Text: its name, or null.</summary>
+        NewOtherLine = 15,
     }
 
     /// <summary>One event of the city, in one game month (World.totalMonths). Numbers only, so the paper follows the language.</summary>

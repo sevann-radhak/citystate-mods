@@ -89,6 +89,12 @@ namespace CityAdvisor.src.Core.Yearly
         public const string EventRemovedMany = P + "event.removed.many";
         public const string EventLine = P + "event.line";
         public const string EventFerry = P + "event.ferry";
+
+        /// <summary>2.5.1: a new cable car line.</summary>
+        public const string EventCable = P + "event.cable";
+
+        /// <summary>2.5.1: a new line of a kind this version does not know.</summary>
+        public const string EventOtherLine = P + "event.otherLine";
         public const string EventDebtPaid = P + "event.debtPaid";
         public const string EventBlack = P + "event.black";
         public const string EventBankrupt = P + "event.bankrupt";
@@ -216,6 +222,8 @@ namespace CityAdvisor.src.Core.Yearly
                 case CityEventKind.Removed: return text.Get(many ? PaperKeys.EventRemovedMany : PaperKeys.EventRemoved, buildingName(e.Subject), x.Count);
                 case CityEventKind.NewLine: return text.Get(PaperKeys.EventLine, e.Subject.ToString());
                 case CityEventKind.NewFerry: return text.Get(PaperKeys.EventFerry, e.Text ?? e.Subject.ToString());
+                case CityEventKind.NewCableCar: return text.Get(PaperKeys.EventCable, e.Text ?? e.Subject.ToString());
+                case CityEventKind.NewOtherLine: return text.Get(PaperKeys.EventOtherLine, e.Text ?? e.Subject.ToString());
                 case CityEventKind.DebtPaid: return text.Get(PaperKeys.EventDebtPaid);
                 case CityEventKind.BackInBlack: return text.Get(PaperKeys.EventBlack);
                 case CityEventKind.Bankrupt: return text.Get(PaperKeys.EventBankrupt);

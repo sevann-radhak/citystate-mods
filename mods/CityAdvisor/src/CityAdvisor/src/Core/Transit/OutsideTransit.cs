@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using CityAdvisor.src.Core.Outcomes;
 
 namespace CityAdvisor.src.Core.Transit
 {
@@ -14,16 +15,25 @@ namespace CityAdvisor.src.Core.Transit
         public const string Slot = "citystate.transit.v1";
         public const string HouseholdSlot = "citystate.transit.household.v1";
 
+        /// <summary>2.5.1: IDictionary&lt;string, Func&lt;int, string&gt;&gt;: mod ID to a function that gives "ferry", "cablecar" or null for a path.</summary>
+        public const string HouseholdModeSlot = "citystate.transit.household.v2";
+
         /// <summary>The ids of these lines on the map. Far from the game's line ids and from the vehicles of <c>OutsideFleet</c>.</summary>
         public const int FirstId = 1_500_000_000;
 
         /// <summary>Failed reads in a row that keep the last good lines of a mod.</summary>
         public const int MaxFailures = 3;
 
+        /// <summary>2.5.1: the version of this reader's rules for the lines. Raise it only when the lines it accepts change.</summary>
+        public const int ReaderVersion = 2;
+
         public const int MaxLines = 200;
         public const int MaxStops = 50;
         public const int MaxPoints = 5000;
         public const int MaxName = 40;
+
+        /// <summary>2.5.1: the most letters of the reason a line gives.</summary>
+        public const int MaxReason = 120;
 
         private const float FarthestMeters = 1_000_000f;
 
@@ -44,11 +54,18 @@ namespace CityAdvisor.src.Core.Transit
         /// <summary>True when the last <see cref="Read"/> found a mod that publishes lines, and every one of them answered.</summary>
         public bool Complete { get; private set; }
 
+        /// <summary>
+        /// 2.5.1: what the last <see cref="Read"/> came from: this reader's version, and for each mod that publishes lines, by its ID, the
+        /// build of its function. A new build of the other mod changes it. Null when no mod publishes lines.
+        /// </summary>
+        public string Source { get; private set; }
+
         /// <summary>The ferry lines of every mod, by their number. Empty when no mod publishes any.</summary>
         public IReadOnlyList<OutsideLine> Read()
         {
             var result = new List<OutsideLine>();
             Complete = false;
+            Source = null;
             List<KeyValuePair<string, Func<IList<IDictionary<string, object>>>>> mods;
             try
             {
@@ -58,6 +75,7 @@ namespace CityAdvisor.src.Core.Transit
                 }
                 mods = published.ToList();
                 Complete = mods.Count > 0;
+                Source = mods.Count > 0 ? SourceOf(mods) : null;
             }
             catch (Exception e)
             {
@@ -99,23 +117,129 @@ namespace CityAdvisor.src.Core.Transit
         }
 
         /// <summary>
-        /// True when the trip to work of a household is by ferry. <paramref name="path"/>: LotHousehold.workPathIndex. The game counts these
-        /// households as bus riders. Called for the one household of the home card, never for the whole city.
+        /// 2.5.1: the kind of the trip to work of a household. <paramref name="path"/>: LotHousehold.workPathIndex. Null: no mod says it is
+        /// a transit trip of its kind. The v2 answer decides first; the v1 answer (true = a ferry trip) is asked only for a mod that has no
+        /// v2 entry, or whose v2 call failed. Called for the one household of the home card, never for the whole city.
         /// </summary>
-        public bool IsFerryTrip(int path)
+        public StoryTrip? TripOf(int path, IReadOnlyList<OutsideLine> lines)
         {
+            if (path < 0)
+            {
+                return null;
+            }
+            var answered = new HashSet<string>();
+            var trips = new HashSet<string>();
             try
             {
-                if (path < 0 || !(slot(HouseholdSlot) is IDictionary<string, Func<int, bool>> mods))
+                if (SafeSlot(HouseholdModeSlot) is IDictionary<string, Func<int, string>> byKind)
                 {
-                    return false;
+                    foreach (KeyValuePair<string, Func<int, string>> mod in byKind.ToList())
+                    {
+                        if (mod.Value == null)
+                        {
+                            answered.Add(mod.Key);   // Null v2: says nothing, and its v1 is not asked
+                            continue;
+                        }
+                        try
+                        {
+                            string kind = mod.Value(path);
+                            if (!string.IsNullOrWhiteSpace(kind))
+                            {
+                                return KindOf(kind);
+                            }
+                            answered.Add(mod.Key);
+                        }
+                        catch (Exception e)
+                        {
+                            LogOnce(HouseholdModeSlot, e);   // This mod's v1 is asked below
+                        }
+                    }
                 }
-                return mods.Values.ToList().Any(byFerry => byFerry != null && byFerry(path));
+                if (SafeSlot(HouseholdSlot) is IDictionary<string, Func<int, bool>> byFerry)
+                {
+                    foreach (KeyValuePair<string, Func<int, bool>> mod in byFerry.ToList())
+                    {
+                        if (answered.Contains(mod.Key) || mod.Value == null)
+                        {
+                            continue;
+                        }
+                        try
+                        {
+                            if (mod.Value(path))
+                            {
+                                trips.Add(mod.Key);
+                            }
+                        }
+                        catch (Exception e)
+                        {
+                            LogOnce(HouseholdSlot, e);
+                        }
+                    }
+                }
             }
             catch (Exception e)
             {
-                LogOnce(HouseholdSlot, e);
-                return false;
+                LogOnce(HouseholdModeSlot, e);   // The dictionaries could not be read: no answer, as in 2.5.0
+                return null;
+            }
+            if (trips.Count == 0)
+            {
+                return null;
+            }
+            // The v1 answer does not say which kind: the kinds of the lines of those mods do.
+            var kinds = lines == null ? new List<TransitMode>()
+                : lines.Where(l => trips.Contains(l.ModId)).Select(l => l.Shape.Mode).Distinct().ToList();
+            if (kinds.Count == 0 || kinds.All(k => k == TransitMode.Ferry))
+            {
+                return StoryTrip.Ferry;
+            }
+            if (kinds.All(k => k == TransitMode.CableCar))
+            {
+                return StoryTrip.CableCar;
+            }
+            return StoryTrip.FerryOrCable;
+        }
+
+        private object SafeSlot(string name)
+        {
+            try
+            {
+                return slot(name);
+            }
+            catch (Exception e)
+            {
+                LogOnce(name, e);
+                return null;
+            }
+        }
+
+        /// <summary>2.5.1: the trip kind of a v2 answer. "ferry" and "cablecar" are known; any other text is an other line.</summary>
+        private static StoryTrip KindOf(string kind)
+        {
+            switch (kind.Trim().ToLowerInvariant())
+            {
+                case "ferry": return StoryTrip.Ferry;
+                case "cablecar": return StoryTrip.CableCar;
+                default: return StoryTrip.OtherLine;
+            }
+        }
+
+        /// <summary>
+        /// 2.5.1: the kind of a line, from "kind" first and "mode" without it. Null: neither is given, and the line is left out.
+        /// Unknown text is an other line, so it still shows, with neutral words.
+        /// </summary>
+        public static TransitMode? ModeOf(string kind, string mode)
+        {
+            string name = string.IsNullOrWhiteSpace(kind) ? mode : kind;
+            if (string.IsNullOrWhiteSpace(name))
+            {
+                return null;
+            }
+            switch (name.Trim().ToLowerInvariant())
+            {
+                case "ferry": return TransitMode.Ferry;
+                case "cablecar": return TransitMode.CableCar;
+                default: return TransitMode.OtherLine;
             }
         }
 
@@ -128,10 +252,30 @@ namespace CityAdvisor.src.Core.Transit
             logged.Clear();
         }
 
+        /// <summary>2.5.1: the reader version, then each mod's ID and the build of its function, by ID. A build that cannot be read gives the ID only.</summary>
+        private static string SourceOf(List<KeyValuePair<string, Func<IList<IDictionary<string, object>>>>> mods)
+        {
+            var parts = new List<string> { "reader" + ReaderVersion.ToString(System.Globalization.CultureInfo.InvariantCulture) };
+            foreach (KeyValuePair<string, Func<IList<IDictionary<string, object>>>> mod in mods.OrderBy(m => m.Key, StringComparer.Ordinal))
+            {
+                string build = null;
+                try
+                {
+                    build = mod.Value?.Method.Module.ModuleVersionId.ToString("N");
+                }
+                catch (Exception)
+                {
+                    build = null;   // The ID alone then: the build is not known
+                }
+                parts.Add(mod.Key + "=" + (build ?? string.Empty));
+            }
+            return string.Join(";", parts);
+        }
+
         /// <summary>One line, or null when it has no id, it is not a ferry line, or it has no valid stop.</summary>
         private OutsideLine Parse(string modId, IDictionary<string, object> d, int place)
         {
-            if (d == null || !(Whole(d, "id") is int id) || !string.Equals(Get(d, "mode") as string, "ferry", StringComparison.OrdinalIgnoreCase))
+            if (d == null || !(Whole(d, "id") is int id) || ModeOf(Get(d, "kind") as string, Get(d, "mode") as string) is not TransitMode mode)
             {
                 return null;
             }
@@ -161,10 +305,12 @@ namespace CityAdvisor.src.Core.Transit
                 ModId = modId,
                 State = state,
                 Name = NameOf(d),
+                StyleName = TextOf(d, "styleName", MaxName),
+                ReasonText = TextOf(d, "reasonText", MaxReason),
                 Shape = new TransitLine
                 {
                     Id = shapeId,
-                    Mode = TransitMode.Ferry,
+                    Mode = mode,
                     Number = Whole(d, "number") is int number && number > 0 ? number : place,
                     R = colour.R,
                     G = colour.G,
@@ -215,6 +361,7 @@ namespace CityAdvisor.src.Core.Transit
                         Id = id,
                         Name = NameOf(d),
                         At = at,
+                        Waiting = Count(d, "waiting"),
                         Connected = Get(d, "connected") is bool connected ? connected : (bool?)null,
                         Open = Get(d, "open") is bool open ? open : (bool?)null,
                     });
@@ -265,14 +412,17 @@ namespace CityAdvisor.src.Core.Transit
         }
 
         /// <summary>One line without tags, at most <see cref="MaxName"/> letters. Null when nothing is left.</summary>
-        private static string NameOf(IDictionary<string, object> d)
+        private static string NameOf(IDictionary<string, object> d) => TextOf(d, "name", MaxName);
+
+        /// <summary>2.5.1: one line of text from a key, without tags or controls, at most <paramref name="max"/> letters. Null when nothing is left.</summary>
+        private static string TextOf(IDictionary<string, object> d, string key, int max)
         {
-            if (!(Get(d, "name") is string text))
+            if (!(Get(d, key) is string text))
             {
                 return null;
             }
-            string name = new string(text.Where(c => c != '<' && c != '>').Select(c => char.IsControl(c) ? ' ' : c).ToArray()).Trim();
-            return name.Length == 0 ? null : name.Length > MaxName ? name.Substring(0, MaxName - 1) + "…" : name;
+            string line = new string(text.Where(c => c != '<' && c != '>' && c != '\\').Select(c => char.IsControl(c) ? ' ' : c).ToArray()).Trim();
+            return line.Length == 0 ? null : line.Length > max ? line.Substring(0, max - 1) + "…" : line;
         }
 
         private static float Part(double value) => (float)Math.Max(0.0, Math.Min(1.0, value));

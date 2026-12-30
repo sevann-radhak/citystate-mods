@@ -6347,6 +6347,150 @@
     {
       "key": "cityadvisor.whatsnew.v250.paper.body",
       "text": "Ежегодно: события, успехи, проблемы. Вкладка «Город»."
+    },
+    {
+      "key": "cityadvisor.cable.title",
+      "text": "Канатные дороги ({0})"
+    },
+    {
+      "key": "cityadvisor.cable.line",
+      "text": "Канатная дорога {0}"
+    },
+    {
+      "key": "cityadvisor.cable.cabins",
+      "text": "кабины: {0}"
+    },
+    {
+      "key": "cityadvisor.cable.stations",
+      "text": "станции: {0}"
+    },
+    {
+      "key": "cityadvisor.cable.interval",
+      "text": "кабина каждые {0} мин"
+    },
+    {
+      "key": "cityadvisor.cable.station",
+      "text": "Станция канатной дороги"
+    },
+    {
+      "key": "cityadvisor.cable.stationClosed",
+      "text": "Эта станция закрыта."
+    },
+    {
+      "key": "cityadvisor.cable.layer.lines",
+      "text": "Канатные дороги"
+    },
+    {
+      "key": "cityadvisor.cable.layer.stations",
+      "text": "Станции канатных дорог"
+    },
+    {
+      "key": "cityadvisor.cable.state.noRoute",
+      "text": "нет маршрута"
+    },
+    {
+      "key": "cityadvisor.cable.noRoute.title",
+      "text": "{0}: нет маршрута"
+    },
+    {
+      "key": "cityadvisor.cable.noRoute.cause",
+      "text": "Канат не может пройти от одной станции к другой."
+    },
+    {
+      "key": "cityadvisor.cable.noRoute.fix",
+      "text": "Перенесите станцию."
+    },
+    {
+      "key": "cityadvisor.cable.noStreet.title",
+      "text": "{0}: к станции нет улицы"
+    },
+    {
+      "key": "cityadvisor.cable.noStreet.cause",
+      "text": "Ни одна улица не ведёт к станции, поэтому люди не могут попасть на канатную дорогу."
+    },
+    {
+      "key": "cityadvisor.cable.noStreet.fix",
+      "text": "Постройте улицу к станции. Карта показывает место."
+    },
+    {
+      "key": "cityadvisor.cable.noRiders.fix",
+      "text": "Перенесите одну станцию ближе к домам, а другую ближе к рабочим местам или удалите линию."
+    },
+    {
+      "key": "cityadvisor.cable.story",
+      "text": "Поездка по канатной дороге: {0} мин."
+    },
+    {
+      "key": "cityadvisor.cable.help",
+      "text": "<b>Канатные дороги</b>\nЭти линии и их числа берутся из вашего транспортного мода. City Advisor только показывает их. Если мод не даёт числа, его здесь нет.\nНажмите на линию, чтобы увидеть её на карте со станциями. Наведите мышь на станцию, чтобы увидеть её линию."
+    },
+    {
+      "key": "cityadvisor.ferry.noStreetShort",
+      "text": "нет улицы"
+    },
+    {
+      "key": "cityadvisor.ferry.storyEither",
+      "text": "Поездка на пароме или по канатной дороге: {0} мин."
+    },
+    {
+      "key": "cityadvisor.otherLine.title",
+      "text": "Другие линии ({0})"
+    },
+    {
+      "key": "cityadvisor.otherLine.line",
+      "text": "Линия {0}"
+    },
+    {
+      "key": "cityadvisor.otherLine.vehicles",
+      "text": "транспорт: {0}"
+    },
+    {
+      "key": "cityadvisor.otherLine.stops",
+      "text": "остановки: {0}"
+    },
+    {
+      "key": "cityadvisor.otherLine.interval",
+      "text": "транспорт каждые {0} мин"
+    },
+    {
+      "key": "cityadvisor.otherLine.stop",
+      "text": "Остановка"
+    },
+    {
+      "key": "cityadvisor.otherLine.stopClosed",
+      "text": "Эта остановка закрыта."
+    },
+    {
+      "key": "cityadvisor.otherLine.layer.lines",
+      "text": "Другие линии"
+    },
+    {
+      "key": "cityadvisor.otherLine.layer.stops",
+      "text": "Остановки других линий"
+    },
+    {
+      "key": "cityadvisor.otherLine.story",
+      "text": "Поездка по линии другого мода: {0} мин."
+    },
+    {
+      "key": "cityadvisor.otherLine.help",
+      "text": "<b>Другие линии</b>\nЭти линии и их числа берутся из другого мода. City Advisor только показывает их и не даёт о них советов."
+    },
+    {
+      "key": "cityadvisor.paper.event.cable",
+      "text": "Новая канатная дорога: {0}."
+    },
+    {
+      "key": "cityadvisor.paper.event.otherLine",
+      "text": "Новая линия: {0}."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v251.transit.title",
+      "text": "Паромы и канатные дороги"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v251.transit.body",
+      "text": "Их линии и станции, с моим необязательным модом City Transit."
     }
   ]
 }

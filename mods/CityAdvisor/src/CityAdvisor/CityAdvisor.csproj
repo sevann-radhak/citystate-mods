@@ -6,7 +6,7 @@
     <LangVersion>9.0</LangVersion>
     <AssemblyName>CityAdvisor</AssemblyName>
     <!-- Keep in step with "version" in mod.json and the READMEs. -->
-    <Version>2.5.0</Version>
+    <Version>2.5.1</Version>
     <RootNamespace>CityAdvisor</RootNamespace>
     <Nullable>disable</Nullable>
     <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
@@ -49,7 +49,10 @@
     <ItemGroup>
       <IconFiles Include="Icons\*.png" />
     </ItemGroup>
-    <MakeDir Directories="$(ModFolder);$(ModFolder)\Loc;$(ModFolder)\Icons" />
+    <ItemGroup>
+      <ImageFiles Include="Images\*.jpg" />
+    </ItemGroup>
+    <MakeDir Directories="$(ModFolder);$(ModFolder)\Loc;$(ModFolder)\Icons;$(ModFolder)\Images" />
     <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(ModFolder)" />
     <Copy SourceFiles="icon.png" DestinationFolder="$(ModFolder)" Condition="Exists('icon.png')" />
     <Copy SourceFiles="preview.png" DestinationFolder="$(ModFolder)" Condition="Exists('preview.png')" />
@@ -58,6 +61,7 @@
     <Copy SourceFiles="mod.json" DestinationFolder="$(ModFolder)" Condition="!Exists('$(ModFolder)\mod.json') Or '$(DeployModJson)' == 'true'" />
     <Copy SourceFiles="@(LocFiles)" DestinationFolder="$(ModFolder)\Loc" />
     <Copy SourceFiles="@(IconFiles)" DestinationFolder="$(ModFolder)\Icons" />
+    <Copy SourceFiles="@(ImageFiles)" DestinationFolder="$(ModFolder)\Images" />
     <Message Importance="High" Text="Deployed to $(ModFolder): code mods load at the next launch." />
   </Target>
 </Project>

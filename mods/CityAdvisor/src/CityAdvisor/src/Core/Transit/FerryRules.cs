@@ -8,7 +8,8 @@ namespace CityAdvisor.src.Core.Transit
     /// <summary>
     /// The cards of the ferry lines of another mod: a line with no way on the water, a pier that no street reaches (warnings), and a
     /// running line with no riders for <see cref="TransitRules.NoRiderMonths"/> game months (information), the time of the bus card. A
-    /// fact that the mod does not give makes no card. A closing line makes none, and a pause alone makes none. Pure logic.
+    /// fact that the mod does not give makes no card. A closing line makes none, and a pause alone makes none. 2.5.1: a cable car has its own
+    /// words; a line of another kind (<see cref="TransitMode.OtherLine"/>) makes no card and is not counted for "no riders". Pure logic.
     /// </summary>
     public static class FerryRules
     {
@@ -27,20 +28,21 @@ namespace CityAdvisor.src.Core.Transit
 
             foreach (OutsideLine line in lines)
             {
-                if (line.Closing)
+                if (line.Closing || line.Shape.Mode == TransitMode.OtherLine)
                 {
                     continue;
                 }
+                LineWords words = FerryText.WordsOf(line.Shape.Mode);
 
                 if (line.State == OutsideLineState.NoRoute)
                 {
-                    result.Add(Card(line, "noRoute", Severity.Warning, FerryKeys.NoRouteTitle, FerryKeys.NoRouteCause, FerryKeys.NoRouteFix, null));
+                    result.Add(Card(line, "noRoute", Severity.Warning, words.NoRouteTitle, words.NoRouteCause, words.NoRouteFix, null));
                 }
 
                 OutsideStop apart = line.Stops.FirstOrDefault(s => s.Connected == false);
                 if (apart != null)
                 {
-                    result.Add(Card(line, "noStreet", Severity.Warning, FerryKeys.NoStreetTitle, FerryKeys.NoStreetCause, FerryKeys.NoStreetFix, apart));
+                    result.Add(Card(line, "noStreet", Severity.Warning, words.NoStreetTitle, words.NoStreetCause, words.NoStreetFix, apart));
                 }
 
                 // One reason is enough: a line that does not run has no riders because of it.
@@ -63,7 +65,7 @@ namespace CityAdvisor.src.Core.Transit
                 next[line.MemoryKey] = first;
                 if (month - first >= TransitRules.NoRiderMonths)
                 {
-                    result.Add(Card(line, "noRiders", Severity.Info, FerryKeys.NoRidersTitle, FerryKeys.NoRidersCause, FerryKeys.NoRidersFix, null, month - first));
+                    result.Add(Card(line, "noRiders", Severity.Info, FerryKeys.NoRidersTitle, FerryKeys.NoRidersCause, words.NoRidersFix, null, month - first));
                 }
             }
             return result;

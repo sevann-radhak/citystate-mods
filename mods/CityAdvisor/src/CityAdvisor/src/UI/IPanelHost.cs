@@ -24,6 +24,9 @@ namespace CityAdvisor.src.UI
         /// <summary>The words of a ferry line.</summary>
         FerryText FerryText { get; }
 
+        /// <summary>2.5.1: the camera goes to a stop of the chosen line. The line stays chosen.</summary>
+        void ShowStop(CityAdvisor.src.Core.Transit.MapPoint at);
+
         /// <summary>1.6.0 §1.9.3: the last scan had bus lines and read the traffic before its first 20 passes. The list says so.</summary>
         bool TrafficSettling { get; }
 

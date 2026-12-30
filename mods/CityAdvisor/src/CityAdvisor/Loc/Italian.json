@@ -6347,6 +6347,150 @@
     {
       "key": "cityadvisor.whatsnew.v250.paper.body",
       "text": "Eventi, progressi, problemi ogni anno. Scheda Città."
+    },
+    {
+      "key": "cityadvisor.cable.title",
+      "text": "Funivie ({0})"
+    },
+    {
+      "key": "cityadvisor.cable.line",
+      "text": "Funivia {0}"
+    },
+    {
+      "key": "cityadvisor.cable.cabins",
+      "text": "cabine: {0}"
+    },
+    {
+      "key": "cityadvisor.cable.stations",
+      "text": "stazioni: {0}"
+    },
+    {
+      "key": "cityadvisor.cable.interval",
+      "text": "una cabina ogni {0} min"
+    },
+    {
+      "key": "cityadvisor.cable.station",
+      "text": "Stazione della funivia"
+    },
+    {
+      "key": "cityadvisor.cable.stationClosed",
+      "text": "Questa stazione è chiusa."
+    },
+    {
+      "key": "cityadvisor.cable.layer.lines",
+      "text": "Funivie"
+    },
+    {
+      "key": "cityadvisor.cable.layer.stations",
+      "text": "Stazioni delle funivie"
+    },
+    {
+      "key": "cityadvisor.cable.state.noRoute",
+      "text": "senza percorso"
+    },
+    {
+      "key": "cityadvisor.cable.noRoute.title",
+      "text": "{0} non ha un percorso"
+    },
+    {
+      "key": "cityadvisor.cable.noRoute.cause",
+      "text": "Il cavo non può andare da una stazione all'altra."
+    },
+    {
+      "key": "cityadvisor.cable.noRoute.fix",
+      "text": "Sposta una stazione."
+    },
+    {
+      "key": "cityadvisor.cable.noStreet.title",
+      "text": "Una stazione di {0} non ha una strada"
+    },
+    {
+      "key": "cityadvisor.cable.noStreet.cause",
+      "text": "Nessuna strada arriva alla stazione, quindi nessuno può raggiungere la funivia."
+    },
+    {
+      "key": "cityadvisor.cable.noStreet.fix",
+      "text": "Costruisci una strada fino alla stazione. La mappa mostra il punto."
+    },
+    {
+      "key": "cityadvisor.cable.noRiders.fix",
+      "text": "Sposta una stazione vicino alle case e l'altra vicino ai posti di lavoro, o elimina la linea."
+    },
+    {
+      "key": "cityadvisor.cable.story",
+      "text": "Il tragitto è in funivia: {0} min."
+    },
+    {
+      "key": "cityadvisor.cable.help",
+      "text": "<b>Funivie</b>\nQueste linee e i loro numeri vengono dalla tua mod dei trasporti. City Advisor li mostra soltanto. Un numero che la mod non fornisce non appare.\nFai clic su una linea per vederla sulla mappa, con le sue stazioni. Passa il mouse su una stazione per vedere la sua linea."
+    },
+    {
+      "key": "cityadvisor.ferry.noStreetShort",
+      "text": "senza strada"
+    },
+    {
+      "key": "cityadvisor.ferry.storyEither",
+      "text": "Il tragitto è in traghetto o funivia: {0} min."
+    },
+    {
+      "key": "cityadvisor.otherLine.title",
+      "text": "Altre linee ({0})"
+    },
+    {
+      "key": "cityadvisor.otherLine.line",
+      "text": "Linea {0}"
+    },
+    {
+      "key": "cityadvisor.otherLine.vehicles",
+      "text": "veicoli: {0}"
+    },
+    {
+      "key": "cityadvisor.otherLine.stops",
+      "text": "fermate: {0}"
+    },
+    {
+      "key": "cityadvisor.otherLine.interval",
+      "text": "un veicolo ogni {0} min"
+    },
+    {
+      "key": "cityadvisor.otherLine.stop",
+      "text": "Fermata"
+    },
+    {
+      "key": "cityadvisor.otherLine.stopClosed",
+      "text": "Questa fermata è chiusa."
+    },
+    {
+      "key": "cityadvisor.otherLine.layer.lines",
+      "text": "Altre linee"
+    },
+    {
+      "key": "cityadvisor.otherLine.layer.stops",
+      "text": "Fermate di altre linee"
+    },
+    {
+      "key": "cityadvisor.otherLine.story",
+      "text": "Il tragitto usa una linea di un'altra mod: {0} min."
+    },
+    {
+      "key": "cityadvisor.otherLine.help",
+      "text": "<b>Altre linee</b>\nQueste linee e i loro numeri vengono da un'altra mod. City Advisor li mostra soltanto e non dà consigli su di esse."
+    },
+    {
+      "key": "cityadvisor.paper.event.cable",
+      "text": "Nuova funivia: {0}."
+    },
+    {
+      "key": "cityadvisor.paper.event.otherLine",
+      "text": "Nuova linea: {0}."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v251.transit.title",
+      "text": "Traghetti e funivie"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v251.transit.body",
+      "text": "Guarda linee e stazioni, con la mia mod opzionale City Transit."
     }
   ]
 }

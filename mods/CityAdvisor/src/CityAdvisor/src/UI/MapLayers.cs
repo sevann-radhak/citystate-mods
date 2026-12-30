@@ -38,7 +38,10 @@ namespace CityAdvisor.src.UI
         /// <summary>2.4.0: for the ferry lines. The game's water is transparent and drawn after groundMat, so it covered them.</summary>
         private Material waterMat;
         private const int OverWaterQueue = (int)RenderQueue.Transparent + 100;
-        private readonly LayerMesh lines = new(), ferryLines = new(), nature = new(), health = new(), route = new(), jams = new(), guides = new();
+
+        /// <summary>2.5.1: the discs of the cable car stations, drawn over the roofs (CompareFunction.Always): a station is seen from above.</summary>
+        private Material overAllMat;
+        private readonly LayerMesh lines = new(), ferryLines = new(), cableStops = new(), nature = new(), health = new(), route = new(), jams = new(), guides = new();
         private string linesKey, natureKey, healthKey;
 
         // The last nature content, so the dots can be rebuilt at another size when the camera height changes.
@@ -74,6 +77,8 @@ namespace CityAdvisor.src.UI
             groundMat = NewMaterial(shader, CompareFunction.LessEqual);
             waterMat = NewMaterial(shader, CompareFunction.LessEqual);
             waterMat.renderQueue = OverWaterQueue;
+            overAllMat = NewMaterial(shader, CompareFunction.Always);
+            overAllMat.renderQueue = OverWaterQueue;
         }
 
         public void Destroy()
@@ -86,6 +91,7 @@ namespace CityAdvisor.src.UI
             ClearRoute();
             DestroyMaterial(ref groundMat);
             DestroyMaterial(ref waterMat);
+            DestroyMaterial(ref overAllMat);
         }
 
         /// <summary>Lines and stops of the shown modes. Rebuilt only when a route, a choice or the highlight changes.</summary>
@@ -98,7 +104,7 @@ namespace CityAdvisor.src.UI
                 TransitLayerSettings s = settingsOf(l.Mode);
                 return l.ShapeKey + (s.showLines ? "L" : "") + (s.showStops ? "S" : "") + (l.Id == highlightId ? "H" : "");
             })) + "#" + highlightId + (force ? "F" : "") + (thin ? "T" : "");   // The chosen id too: the other lines change (dim) when one is chosen
-            if (key == linesKey && (lines.HasMesh || ferryLines.HasMesh))
+            if (key == linesKey && (lines.HasMesh || ferryLines.HasMesh || cableStops.HasMesh))
             {
                 return;
             }
@@ -106,6 +112,7 @@ namespace CityAdvisor.src.UI
             linesKey = key;
             var land = new MeshBuilder();
             var water = new MeshBuilder();
+            var cableDiscs = new MeshBuilder();
             bool focused = highlightId >= 0 && shown.Any(l => l.Id == highlightId);
 
             // Without a chosen line: every line the same, with all its stops. With one: the others are thin and faint, with
@@ -119,7 +126,8 @@ namespace CityAdvisor.src.UI
             }
 
             // One disc per stop place: a stop shared by lines is drawn once, in the colour of the first line.
-            HashSet<(int, int)> placed = new();
+            // 2.5.1: a cable car station has its own set, so a stop of another line on the same spot does not hide it.
+            HashSet<(int, int)> placed = new(), placedCable = new();
             foreach (TransitLine line in shown)
             {
                 if (focused || !settingsOf(line.Mode).showStops)
@@ -127,10 +135,12 @@ namespace CityAdvisor.src.UI
                     continue;
                 }
 
-                MeshBuilder b = line.Mode == TransitMode.Ferry ? water : land;
+                bool cable = line.Mode == TransitMode.CableCar;
+                MeshBuilder b = cable ? cableDiscs : line.Mode == TransitMode.Ferry ? water : land;
+                HashSet<(int, int)> seen = cable ? placedCable : placed;
                 foreach (MapPoint stop in line.Stops)
                 {
-                    if (placed.Add(((int)Mathf.Round(stop.X), (int)Mathf.Round(stop.Z))))
+                    if (seen.Add(((int)Mathf.Round(stop.X), (int)Mathf.Round(stop.Z))))
                     {
                         Vector3 at = new(stop.X, stop.Y + StopLift, stop.Z);
                         b.Disc(at, StopSize / 2f, Color.white);
@@ -150,16 +160,18 @@ namespace CityAdvisor.src.UI
                 }
                 if (settingsOf(chosen.Mode).showStops)
                 {
+                    MeshBuilder discs = chosen.Mode == TransitMode.CableCar ? cableDiscs : b;   // 2.5.1: a chosen cable car's stations over the roofs
                     foreach (MapPoint stop in chosen.Stops)
                     {
                         Vector3 at = new(stop.X, stop.Y + StopLift + 0.4f, stop.Z);
-                        b.Disc(at, FocusStopSize / 2f, Color.white);
-                        b.Disc(at + (Vector3.up * 0.05f), (FocusStopSize / 2f) - 1.5f, ColourOf(chosen, 1f));
+                        discs.Disc(at, FocusStopSize / 2f, Color.white);
+                        discs.Disc(at + (Vector3.up * 0.05f), (FocusStopSize / 2f) - 1.5f, ColourOf(chosen, 1f));
                     }
                 }
             }
             lines.Set(land);
             ferryLines.Set(water);
+            cableStops.Set(cableDiscs);
         }
 
         /// <summary>Width of the jammed streets, in metres at the nearest zoom. It grows with the camera height, like the vehicle route.</summary>
@@ -347,6 +359,7 @@ namespace CityAdvisor.src.UI
         {
             lines.Clear();
             ferryLines.Clear();
+            cableStops.Clear();
             linesKey = null;
         }
 
@@ -574,6 +587,7 @@ namespace CityAdvisor.src.UI
             health.Draw(groundMat, cam);
             lines.Draw(groundMat, cam);
             ferryLines.Draw(waterMat, cam);
+            cableStops.Draw(overAllMat, cam);
             jams.Draw(groundMat, cam);
             guides.Draw(groundMat, cam);
             route.Draw(groundMat, cam);

@@ -6347,6 +6347,150 @@
     {
       "key": "cityadvisor.whatsnew.v250.paper.body",
       "text": "Gebeurtenissen, successen, problemen. Tabblad Stad."
+    },
+    {
+      "key": "cityadvisor.cable.title",
+      "text": "Kabelbanen ({0})"
+    },
+    {
+      "key": "cityadvisor.cable.line",
+      "text": "Kabelbaan {0}"
+    },
+    {
+      "key": "cityadvisor.cable.cabins",
+      "text": "cabines: {0}"
+    },
+    {
+      "key": "cityadvisor.cable.stations",
+      "text": "stations: {0}"
+    },
+    {
+      "key": "cityadvisor.cable.interval",
+      "text": "elke {0} min een cabine"
+    },
+    {
+      "key": "cityadvisor.cable.station",
+      "text": "Kabelbaanstation"
+    },
+    {
+      "key": "cityadvisor.cable.stationClosed",
+      "text": "Dit station is gesloten."
+    },
+    {
+      "key": "cityadvisor.cable.layer.lines",
+      "text": "Kabelbanen"
+    },
+    {
+      "key": "cityadvisor.cable.layer.stations",
+      "text": "Kabelbaanstations"
+    },
+    {
+      "key": "cityadvisor.cable.state.noRoute",
+      "text": "geen route"
+    },
+    {
+      "key": "cityadvisor.cable.noRoute.title",
+      "text": "{0} heeft geen route"
+    },
+    {
+      "key": "cityadvisor.cable.noRoute.cause",
+      "text": "De kabel kan niet van het ene station naar het andere."
+    },
+    {
+      "key": "cityadvisor.cable.noRoute.fix",
+      "text": "Verplaats een station."
+    },
+    {
+      "key": "cityadvisor.cable.noStreet.title",
+      "text": "Een station van {0} heeft geen straat"
+    },
+    {
+      "key": "cityadvisor.cable.noStreet.cause",
+      "text": "Geen straat komt bij het station, dus niemand kan de kabelbaan bereiken."
+    },
+    {
+      "key": "cityadvisor.cable.noStreet.fix",
+      "text": "Bouw een straat naar het station. De kaart toont de plek."
+    },
+    {
+      "key": "cityadvisor.cable.noRiders.fix",
+      "text": "Zet het ene station dicht bij woningen en het andere dicht bij banen, of verwijder de lijn."
+    },
+    {
+      "key": "cityadvisor.cable.story",
+      "text": "De reis gaat met de kabelbaan: {0} min."
+    },
+    {
+      "key": "cityadvisor.cable.help",
+      "text": "<b>Kabelbanen</b>\nDeze lijnen en hun cijfers komen van je vervoersmod. City Advisor toont ze alleen. Een cijfer dat de mod niet geeft, ontbreekt hier.\nKlik op een lijn om hem met zijn stations op de kaart te zien. Beweeg de muis over een station om de lijn te zien."
+    },
+    {
+      "key": "cityadvisor.ferry.noStreetShort",
+      "text": "geen straat"
+    },
+    {
+      "key": "cityadvisor.ferry.storyEither",
+      "text": "De reis gaat met de veerboot of de kabelbaan: {0} min."
+    },
+    {
+      "key": "cityadvisor.otherLine.title",
+      "text": "Andere lijnen ({0})"
+    },
+    {
+      "key": "cityadvisor.otherLine.line",
+      "text": "Lijn {0}"
+    },
+    {
+      "key": "cityadvisor.otherLine.vehicles",
+      "text": "voertuigen: {0}"
+    },
+    {
+      "key": "cityadvisor.otherLine.stops",
+      "text": "haltes: {0}"
+    },
+    {
+      "key": "cityadvisor.otherLine.interval",
+      "text": "elke {0} min een voertuig"
+    },
+    {
+      "key": "cityadvisor.otherLine.stop",
+      "text": "Halte"
+    },
+    {
+      "key": "cityadvisor.otherLine.stopClosed",
+      "text": "Deze halte is gesloten."
+    },
+    {
+      "key": "cityadvisor.otherLine.layer.lines",
+      "text": "Andere lijnen"
+    },
+    {
+      "key": "cityadvisor.otherLine.layer.stops",
+      "text": "Haltes van andere lijnen"
+    },
+    {
+      "key": "cityadvisor.otherLine.story",
+      "text": "De reis gaat met een lijn van een andere mod: {0} min."
+    },
+    {
+      "key": "cityadvisor.otherLine.help",
+      "text": "<b>Andere lijnen</b>\nDeze lijnen en hun cijfers komen van een andere mod. City Advisor toont ze alleen en geeft er geen advies over."
+    },
+    {
+      "key": "cityadvisor.paper.event.cable",
+      "text": "Nieuwe kabelbaan: {0}."
+    },
+    {
+      "key": "cityadvisor.paper.event.otherLine",
+      "text": "Nieuwe lijn: {0}."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v251.transit.title",
+      "text": "Veerboten en kabelbanen"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v251.transit.body",
+      "text": "Bekijk hun lijnen en stations, met mijn optionele mod City Transit."
     }
   ]
 }

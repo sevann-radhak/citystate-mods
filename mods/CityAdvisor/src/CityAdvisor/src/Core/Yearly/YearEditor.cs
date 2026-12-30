@@ -218,7 +218,9 @@ namespace CityAdvisor.src.Core.Yearly
                 case CityEventKind.BackInBlack: return 48;
                 case CityEventKind.NewBuilding: return 40;
                 case CityEventKind.NewLine:
-                case CityEventKind.NewFerry: return 35;
+                case CityEventKind.NewFerry:
+                case CityEventKind.NewCableCar:
+                case CityEventKind.NewOtherLine: return 35;
                 case CityEventKind.Expanded: return 30;
                 default: return 20;
             }

@@ -6347,6 +6347,150 @@
     {
       "key": "cityadvisor.whatsnew.v250.paper.body",
       "text": "Co rok: wydarzenia, sukcesy, problemy. Karta Miasto."
+    },
+    {
+      "key": "cityadvisor.cable.title",
+      "text": "Kolejki linowe ({0})"
+    },
+    {
+      "key": "cityadvisor.cable.line",
+      "text": "Kolejka linowa {0}"
+    },
+    {
+      "key": "cityadvisor.cable.cabins",
+      "text": "wagoniki: {0}"
+    },
+    {
+      "key": "cityadvisor.cable.stations",
+      "text": "stacje: {0}"
+    },
+    {
+      "key": "cityadvisor.cable.interval",
+      "text": "wagonik co {0} min"
+    },
+    {
+      "key": "cityadvisor.cable.station",
+      "text": "Stacja kolejki linowej"
+    },
+    {
+      "key": "cityadvisor.cable.stationClosed",
+      "text": "Ta stacja jest zamknięta."
+    },
+    {
+      "key": "cityadvisor.cable.layer.lines",
+      "text": "Kolejki linowe"
+    },
+    {
+      "key": "cityadvisor.cable.layer.stations",
+      "text": "Stacje kolejek linowych"
+    },
+    {
+      "key": "cityadvisor.cable.state.noRoute",
+      "text": "brak trasy"
+    },
+    {
+      "key": "cityadvisor.cable.noRoute.title",
+      "text": "{0}: brak trasy"
+    },
+    {
+      "key": "cityadvisor.cable.noRoute.cause",
+      "text": "Lina nie może przejść z jednej stacji do drugiej."
+    },
+    {
+      "key": "cityadvisor.cable.noRoute.fix",
+      "text": "Przenieś stację."
+    },
+    {
+      "key": "cityadvisor.cable.noStreet.title",
+      "text": "{0}: stacja bez ulicy"
+    },
+    {
+      "key": "cityadvisor.cable.noStreet.cause",
+      "text": "Żadna ulica nie dochodzi do stacji, więc nikt nie dotrze do kolejki linowej."
+    },
+    {
+      "key": "cityadvisor.cable.noStreet.fix",
+      "text": "Zbuduj ulicę do stacji. Mapa pokazuje miejsce."
+    },
+    {
+      "key": "cityadvisor.cable.noRiders.fix",
+      "text": "Przenieś jedną stację bliżej domów, a drugą bliżej miejsc pracy, albo usuń linię."
+    },
+    {
+      "key": "cityadvisor.cable.story",
+      "text": "Dojazd kolejką linową: {0} min."
+    },
+    {
+      "key": "cityadvisor.cable.help",
+      "text": "<b>Kolejki linowe</b>\nTe linie i ich liczby pochodzą z twojego moda transportowego. City Advisor tylko je pokazuje. Jeśli mod nie podaje liczby, nie ma jej tutaj.\nKliknij linię, aby zobaczyć ją na mapie ze stacjami. Najedź myszą na stację, aby zobaczyć jej linię."
+    },
+    {
+      "key": "cityadvisor.ferry.noStreetShort",
+      "text": "brak ulicy"
+    },
+    {
+      "key": "cityadvisor.ferry.storyEither",
+      "text": "Dojazd promem lub kolejką linową: {0} min."
+    },
+    {
+      "key": "cityadvisor.otherLine.title",
+      "text": "Inne linie ({0})"
+    },
+    {
+      "key": "cityadvisor.otherLine.line",
+      "text": "Linia {0}"
+    },
+    {
+      "key": "cityadvisor.otherLine.vehicles",
+      "text": "pojazdy: {0}"
+    },
+    {
+      "key": "cityadvisor.otherLine.stops",
+      "text": "przystanki: {0}"
+    },
+    {
+      "key": "cityadvisor.otherLine.interval",
+      "text": "pojazd co {0} min"
+    },
+    {
+      "key": "cityadvisor.otherLine.stop",
+      "text": "Przystanek"
+    },
+    {
+      "key": "cityadvisor.otherLine.stopClosed",
+      "text": "Ten przystanek jest zamknięty."
+    },
+    {
+      "key": "cityadvisor.otherLine.layer.lines",
+      "text": "Inne linie"
+    },
+    {
+      "key": "cityadvisor.otherLine.layer.stops",
+      "text": "Przystanki innych linii"
+    },
+    {
+      "key": "cityadvisor.otherLine.story",
+      "text": "Dojazd linią z innego moda: {0} min."
+    },
+    {
+      "key": "cityadvisor.otherLine.help",
+      "text": "<b>Inne linie</b>\nTe linie i ich liczby pochodzą z innego moda. City Advisor tylko je pokazuje i nie daje porad na ich temat."
+    },
+    {
+      "key": "cityadvisor.paper.event.cable",
+      "text": "Nowa kolejka linowa: {0}."
+    },
+    {
+      "key": "cityadvisor.paper.event.otherLine",
+      "text": "Nowa linia: {0}."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v251.transit.title",
+      "text": "Promy i kolejki linowe"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v251.transit.body",
+      "text": "Zobacz ich linie i stacje, z moim opcjonalnym modem City Transit."
     }
   ]
 }

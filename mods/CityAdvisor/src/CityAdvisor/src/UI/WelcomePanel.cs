@@ -107,6 +107,9 @@ namespace CityAdvisor.src.UI
 
         private readonly Dictionary<string, Sprite> sampleIcons = new();
 
+        /// <summary>2.5.1: the pictures of the news cards, by full path. Loaded once; null when the file is missing.</summary>
+        private readonly Dictionary<string, Sprite> cardPictures = new();
+
         private readonly WelcomeTour tour = new();
         private IReadOnlyList<WhatsNewCard> news;          // Not null: the window shows these cards, not the tour
         private string newsTitle;
@@ -241,7 +244,16 @@ namespace CityAdvisor.src.UI
             }
             else if (isNews || !isFirst)
             {
-                DrawSamples(content, zoneLeft, step, card);
+                // 2.5.1: a card with a picture shows it whole; without the file it keeps its sample gauges.
+                Sprite picture = isNews ? CardPicture(card.Picture) : null;
+                if (picture != null)
+                {
+                    DrawPicture(content, zoneLeft, picture);
+                }
+                else
+                {
+                    DrawSamples(content, zoneLeft, step, card);
+                }
             }
 
             ServicePanel.Text(content, "<b>" + text(titleKey) + "</b>", Margin, titleTop, (int)InnerWidth, (int)TitleHeight, 44,
@@ -326,6 +338,49 @@ namespace CityAdvisor.src.UI
                     name.color = Palette.Ink;
                 }
                 x += PictureGauge + PictureGaugeGap;
+            }
+        }
+
+        /// <summary>2.5.1: the whole picture, not cropped nor stretched, centred in the picture zone with 8 units of margin on each side.</summary>
+        private static void DrawPicture(RectTransform content, float zoneLeft, Sprite sprite)
+        {
+            const float margin = 8f;
+            float scale = Math.Min((PictureWidth - (2f * margin)) / sprite.rect.width, (PictureHeight - (2f * margin)) / sprite.rect.height);
+            float w = sprite.rect.width * scale;
+            float h = sprite.rect.height * scale;
+            _ = ServicePanel.Box(content, zoneLeft + ((PictureWidth - w) / 2f), PictureTop + ((PictureHeight - h) / 2f), w, h, Color.white, null, sprite);
+        }
+
+        /// <summary>2.5.1: a picture of a news card, from the Images folder next to the Icons folder. Null for no name, a missing file or any failure.</summary>
+        private Sprite CardPicture(string file)
+        {
+            if (string.IsNullOrEmpty(file))
+            {
+                return null;
+            }
+            try
+            {
+                string folder = GameServices.IconsFolder;
+                if (string.IsNullOrEmpty(folder))
+                {
+                    return null;
+                }
+                string parent = Path.GetDirectoryName(folder.TrimEnd('\\', '/'));
+                if (string.IsNullOrEmpty(parent))
+                {
+                    return null;
+                }
+                string path = Path.Combine(parent, "Images", file);
+                if (!cardPictures.TryGetValue(path, out Sprite sprite))
+                {
+                    sprite = File.Exists(path) ? GameServices.LoadSmoothSprite(path) : null;   // Mipmaps: see GameServices
+                    cardPictures[path] = sprite;
+                }
+                return sprite;
+            }
+            catch (Exception)
+            {
+                return null;
             }
         }
 

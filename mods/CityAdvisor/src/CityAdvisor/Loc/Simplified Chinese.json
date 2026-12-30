@@ -6347,6 +6347,150 @@
     {
       "key": "cityadvisor.whatsnew.v250.paper.body",
       "text": "每年报道大事、亮点和问题。在“城市”标签页中打开。"
+    },
+    {
+      "key": "cityadvisor.cable.title",
+      "text": "缆车 ({0})"
+    },
+    {
+      "key": "cityadvisor.cable.line",
+      "text": "缆车 {0}"
+    },
+    {
+      "key": "cityadvisor.cable.cabins",
+      "text": "车厢 {0}"
+    },
+    {
+      "key": "cityadvisor.cable.stations",
+      "text": "车站 {0}"
+    },
+    {
+      "key": "cityadvisor.cable.interval",
+      "text": "每 {0} 分钟一个车厢"
+    },
+    {
+      "key": "cityadvisor.cable.station",
+      "text": "缆车站"
+    },
+    {
+      "key": "cityadvisor.cable.stationClosed",
+      "text": "该车站已关闭。"
+    },
+    {
+      "key": "cityadvisor.cable.layer.lines",
+      "text": "缆车"
+    },
+    {
+      "key": "cityadvisor.cable.layer.stations",
+      "text": "缆车站"
+    },
+    {
+      "key": "cityadvisor.cable.state.noRoute",
+      "text": "没有路线"
+    },
+    {
+      "key": "cityadvisor.cable.noRoute.title",
+      "text": "{0} 没有路线"
+    },
+    {
+      "key": "cityadvisor.cable.noRoute.cause",
+      "text": "缆索无法从一个车站到达另一个车站。"
+    },
+    {
+      "key": "cityadvisor.cable.noRoute.fix",
+      "text": "移动一个车站。"
+    },
+    {
+      "key": "cityadvisor.cable.noStreet.title",
+      "text": "{0} 的车站没有道路"
+    },
+    {
+      "key": "cityadvisor.cable.noStreet.cause",
+      "text": "没有道路通到车站，居民无法去乘坐缆车。"
+    },
+    {
+      "key": "cityadvisor.cable.noStreet.fix",
+      "text": "修建一条通往车站的道路。地图会显示位置。"
+    },
+    {
+      "key": "cityadvisor.cable.noRiders.fix",
+      "text": "把一个车站移到住宅附近，另一个移到工作岗位附近，或删除线路。"
+    },
+    {
+      "key": "cityadvisor.cable.story",
+      "text": "通勤方式为缆车：{0} 分钟。"
+    },
+    {
+      "key": "cityadvisor.cable.help",
+      "text": "<b>缆车</b>\n这些线路和数字来自你的交通模组。City Advisor 只负责显示。模组没有提供的数字不会显示。\n点击线路可在地图上查看线路及其车站。将鼠标移到车站上可查看它的线路。"
+    },
+    {
+      "key": "cityadvisor.ferry.noStreetShort",
+      "text": "没有道路"
+    },
+    {
+      "key": "cityadvisor.ferry.storyEither",
+      "text": "通勤方式为渡轮或缆车：{0} 分钟。"
+    },
+    {
+      "key": "cityadvisor.otherLine.title",
+      "text": "其他线路 ({0})"
+    },
+    {
+      "key": "cityadvisor.otherLine.line",
+      "text": "线路 {0}"
+    },
+    {
+      "key": "cityadvisor.otherLine.vehicles",
+      "text": "车辆 {0}"
+    },
+    {
+      "key": "cityadvisor.otherLine.stops",
+      "text": "站点 {0}"
+    },
+    {
+      "key": "cityadvisor.otherLine.interval",
+      "text": "每 {0} 分钟一班车"
+    },
+    {
+      "key": "cityadvisor.otherLine.stop",
+      "text": "站点"
+    },
+    {
+      "key": "cityadvisor.otherLine.stopClosed",
+      "text": "该站点已关闭。"
+    },
+    {
+      "key": "cityadvisor.otherLine.layer.lines",
+      "text": "其他线路"
+    },
+    {
+      "key": "cityadvisor.otherLine.layer.stops",
+      "text": "其他线路的站点"
+    },
+    {
+      "key": "cityadvisor.otherLine.story",
+      "text": "通勤使用其他模组的线路：{0} 分钟。"
+    },
+    {
+      "key": "cityadvisor.otherLine.help",
+      "text": "<b>其他线路</b>\n这些线路和数字来自其他模组。City Advisor 只负责显示，不提供相关建议。"
+    },
+    {
+      "key": "cityadvisor.paper.event.cable",
+      "text": "新缆车线路：{0}。"
+    },
+    {
+      "key": "cityadvisor.paper.event.otherLine",
+      "text": "新线路：{0}。"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v251.transit.title",
+      "text": "渡轮和缆车"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v251.transit.body",
+      "text": "安装我的可选模组 City Transit 后，可查看线路和车站。"
     }
   ]
 }

@@ -6343,6 +6343,150 @@
     {
       "key": "cityadvisor.whatsnew.v250.paper.body",
       "text": "Every year: events, best, worst. City tab."
+    },
+    {
+      "key": "cityadvisor.cable.title",
+      "text": "Cable cars ({0})"
+    },
+    {
+      "key": "cityadvisor.cable.line",
+      "text": "Cable car {0}"
+    },
+    {
+      "key": "cityadvisor.cable.cabins",
+      "text": "cabins: {0}"
+    },
+    {
+      "key": "cityadvisor.cable.stations",
+      "text": "stations: {0}"
+    },
+    {
+      "key": "cityadvisor.cable.interval",
+      "text": "a cabin every {0} min"
+    },
+    {
+      "key": "cityadvisor.cable.station",
+      "text": "Cable car station"
+    },
+    {
+      "key": "cityadvisor.cable.stationClosed",
+      "text": "This station is closed."
+    },
+    {
+      "key": "cityadvisor.cable.layer.lines",
+      "text": "Cable cars"
+    },
+    {
+      "key": "cityadvisor.cable.layer.stations",
+      "text": "Cable car stations"
+    },
+    {
+      "key": "cityadvisor.cable.state.noRoute",
+      "text": "no route"
+    },
+    {
+      "key": "cityadvisor.cable.noRoute.title",
+      "text": "{0} has no route"
+    },
+    {
+      "key": "cityadvisor.cable.noRoute.cause",
+      "text": "The cable cannot go from one station to the other."
+    },
+    {
+      "key": "cityadvisor.cable.noRoute.fix",
+      "text": "Move a station."
+    },
+    {
+      "key": "cityadvisor.cable.noStreet.title",
+      "text": "A station of {0} has no street"
+    },
+    {
+      "key": "cityadvisor.cable.noStreet.cause",
+      "text": "No street reaches the station, so people cannot get to the cable car."
+    },
+    {
+      "key": "cityadvisor.cable.noStreet.fix",
+      "text": "Build a street to the station. The map shows the place."
+    },
+    {
+      "key": "cityadvisor.cable.noRiders.fix",
+      "text": "Move one station near homes and the other near jobs, or remove the line."
+    },
+    {
+      "key": "cityadvisor.cable.story",
+      "text": "The trip is by cable car: {0} min."
+    },
+    {
+      "key": "cityadvisor.cable.help",
+      "text": "<b>Cable cars</b>\nThese lines and their numbers come from your transit mod. City Advisor only shows them. A number that the mod does not give is left out.\nClick a line to see it on the map, with its stations. Move the mouse over a station to see its line."
+    },
+    {
+      "key": "cityadvisor.ferry.noStreetShort",
+      "text": "no street"
+    },
+    {
+      "key": "cityadvisor.ferry.storyEither",
+      "text": "The trip is by ferry or cable car: {0} min."
+    },
+    {
+      "key": "cityadvisor.otherLine.title",
+      "text": "Other lines ({0})"
+    },
+    {
+      "key": "cityadvisor.otherLine.line",
+      "text": "Line {0}"
+    },
+    {
+      "key": "cityadvisor.otherLine.vehicles",
+      "text": "vehicles: {0}"
+    },
+    {
+      "key": "cityadvisor.otherLine.stops",
+      "text": "stops: {0}"
+    },
+    {
+      "key": "cityadvisor.otherLine.interval",
+      "text": "a vehicle every {0} min"
+    },
+    {
+      "key": "cityadvisor.otherLine.stop",
+      "text": "Stop"
+    },
+    {
+      "key": "cityadvisor.otherLine.stopClosed",
+      "text": "This stop is closed."
+    },
+    {
+      "key": "cityadvisor.otherLine.layer.lines",
+      "text": "Other lines"
+    },
+    {
+      "key": "cityadvisor.otherLine.layer.stops",
+      "text": "Stops of other lines"
+    },
+    {
+      "key": "cityadvisor.otherLine.story",
+      "text": "The trip uses a line of another mod: {0} min."
+    },
+    {
+      "key": "cityadvisor.otherLine.help",
+      "text": "<b>Other lines</b>\nThese lines and their numbers come from another mod. City Advisor only shows them and gives no advice about them."
+    },
+    {
+      "key": "cityadvisor.paper.event.cable",
+      "text": "New cable car line: {0}."
+    },
+    {
+      "key": "cityadvisor.paper.event.otherLine",
+      "text": "New line: {0}."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v251.transit.title",
+      "text": "Ferries and cable cars"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v251.transit.body",
+      "text": "See their lines and stations, with my optional mod City Transit."
     }
   ]
 }

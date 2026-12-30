@@ -42,8 +42,11 @@ namespace CityAdvisor.src.Core.Yearly
         /// <summary>The bus lines: id and number.</summary>
         public IReadOnlyList<(int Id, int Number)> Lines { get; init; }
 
-        /// <summary>The ferry lines of another mod: key, number and name. Null without such a mod.</summary>
-        public IReadOnlyList<(string Key, int Number, string Name)> Ferries { get; init; }
+        /// <summary>The ferry, cable car and other lines of another mod: key, number, name and kind (2.5.1). Null without such a mod.</summary>
+        public IReadOnlyList<(string Key, int Number, string Name, CityAdvisor.src.Core.Transit.TransitMode Mode)> Ferries { get; init; }
+
+        /// <summary>2.5.1: which build of the other mod gave <see cref="Ferries"/> (OutsideTransit.Source). Null: not known.</summary>
+        public string FerrySource { get; init; }
 
         public int? Residents { get; init; }
 
@@ -90,6 +93,9 @@ namespace CityAdvisor.src.Core.Yearly
         public HashSet<int> Lines { get; private set; }
         public HashSet<string> Ferries { get; private set; }
 
+        /// <summary>2.5.1: the source of the last ferry list (OutsideTransit.Source). A change of it means a new build of the other mod: its lines are noted, not told as news.</summary>
+        public string FerrySource { get; private set; }
+
         /// <summary>The highest mark of residents passed. Null before the first look.</summary>
         public int? Mark { get; set; }
         public bool HadDebt { get; set; }
@@ -105,7 +111,7 @@ namespace CityAdvisor.src.Core.Yearly
         }
 
         public void Restore(IEnumerable<CityEvent> saved, IEnumerable<(int Lot, int Type, int Floors, int X, int Z)> buildings, IEnumerable<int> types, IEnumerable<int> lines,
-            IEnumerable<string> ferries = null)
+            IEnumerable<string> ferries = null, string ferrySource = null)
         {
             events.Clear();
             events.AddRange(saved ?? Enumerable.Empty<CityEvent>());
@@ -114,6 +120,7 @@ namespace CityAdvisor.src.Core.Yearly
             Types.UnionWith(types ?? Enumerable.Empty<int>());
             Lines = lines != null ? new HashSet<int>(lines) : null;
             Ferries = ferries != null ? new HashSet<string>(ferries) : null;
+            FerrySource = ferrySource;
         }
 
         /// <summary>The months are not next to each other: the old notes cannot be compared. The mark and the types seen stay.</summary>
@@ -123,6 +130,7 @@ namespace CityAdvisor.src.Core.Yearly
             Buildings = null;
             Lines = null;
             Ferries = null;
+            FerrySource = null;
             HadDebt = false;
             Bankrupt = false;
             MonthsInRed = 0;
@@ -247,14 +255,21 @@ namespace CityAdvisor.src.Core.Yearly
             {
                 return;
             }
-            if (Ferries != null)
+            // 2.5.1: another build of the other mod (or a list saved before this field): the lines are noted, not told.
+            bool trusted = Ferries != null && now.FerrySource == FerrySource;
+            if (trusted)
             {
-                foreach ((string key, int number, string name) in now.Ferries.Where(f => !Ferries.Contains(f.Key)))
+                // One list of known keys for every kind: a line that 2.5.0 noted as a ferry is not news again as a cable car.
+                foreach ((string key, int number, string name, CityAdvisor.src.Core.Transit.TransitMode mode) in now.Ferries.Where(f => !Ferries.Contains(f.Key)))
                 {
-                    events.Add(new CityEvent(now.Month, CityEventKind.NewFerry, number, 0.0, name));
+                    CityEventKind kind = mode == CityAdvisor.src.Core.Transit.TransitMode.CableCar ? CityEventKind.NewCableCar
+                        : mode == CityAdvisor.src.Core.Transit.TransitMode.OtherLine ? CityEventKind.NewOtherLine
+                        : CityEventKind.NewFerry;
+                    events.Add(new CityEvent(now.Month, kind, number, 0.0, name));
                 }
             }
             Ferries = new HashSet<string>(now.Ferries.Select(f => f.Key));
+            FerrySource = now.FerrySource;
         }
 
         private void LookAtResidents(WatchInput now)

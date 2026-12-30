@@ -2,7 +2,18 @@
 
 A read-only advisor for Citystate Metropolis. It shows public services, explains problems, and proposes where to build next. It never changes the city.
 
-**Version:** 2.5.0 · **Languages:** 14 · **Tests:** 2477 (+36 local contract tests) · **License:** MIT
+**Version:** 2.5.1 · **Languages:** 14 · **Tests:** 2532 (+36 local contract tests) · **License:** MIT
+
+## Changes in 2.5.1
+
+- **Cable cars.** With [City Transit](https://steamcommunity.com/sharedfiles/filedetails/?id=3864896912), the Transport list has a group "Cable cars": cabins, places, stations, interval, riders, and the money of each line. Choose a line to see its stations. A click on a station moves the camera there, and the line stays chosen. An alert tells when a line has no riders for 6 months. City Transit 2.1.1 or later is necessary: older versions do not share their cable cars.
+- **Other lines.** A line of a kind that this version does not know is listed with neutral words. It gives no advice.
+- **Reasons and stops.** A line shows the reason its mod gives, when the mod sends one. The stop list shows the closed stops and the people who wait at each stop, when the mod gives them. It also shows the stops with no street: today City Transit tells it for the piers.
+- **The map.** Cable cars have their own two choices: the lines and the stations. The cable route is drawn at the height of the cable, from tower to tower, and the stations are visible over their roofs. Two stops of two lines at the same place are listed together under the mouse.
+- **Home story.** The story names the trip: by ferry, by cable car, or by ferry or cable car.
+- **Newspaper.** A new cable car line, and a new line of another kind, are news. A line that was already in your city is not news again, also after an update of City Transit.
+- **Tutorials.** What's new: one 2.5.1 card, "Ferries and cable cars". A player from 2.3.0 or 2.4.0 also sees the paper of 2.5.0, and a player from an older version also sees the bus guide card. The card shows a picture of the game. It takes at most 15 s from any older version.
+- **Tested with (all optional):** City Transit 2.1.1, City Challenges 1.6.0, Fire Department 1.8.0 and Save Guard 1.1.0.
 
 ## Changes in 2.5.0
 
@@ -14,7 +25,7 @@ A read-only advisor for Citystate Metropolis. It shows public services, explains
 - **Your save.** The last 10 editions stay with the city, as numbers, so they follow the language. The version of the history file does not change: City Advisor 2.4.0 still opens it.
 - **For mod authors.** A shared list for your events, below.
 - **Tested with (all optional):** Fire Department 1.7.2, City Challenges 1.4.0, City Transit 1.1.0 and Save Guard 1.1.0.
-- **Tutorials.** What's new: one 2.5.0 card. A player from 2.3.0 also sees the ferry card, and a player from an older version also sees the bus guide card. It takes at most 15 s from any older version. The welcome tour does not change.
+- **Tutorials.** What's new: one 2.5.0 card. A player from 2.3.0 also sees the ferry card, and a player from an older version also sees the bus guide card. It takes at most 15 s from any older version. The welcome tour does not change. (In 2.5.1 the ferry card is replaced by the card "Ferries and cable cars".)
 
 ### For mod authors: your events in the newspaper
 
@@ -51,12 +62,13 @@ It is null without City Advisor. If your mod loads first, read it again later.
 
 Put a function under your mod ID in the dictionary `AppDomain.CurrentDomain.GetData("citystate.transit.v1")`, of the type `IDictionary<string, Func<IList<IDictionary<string, object>>>>`. If it is null, make it and store it with `SetData`. City Advisor calls it at each analysis, on the main thread. Leave out a number that you do not know: it never shows as 0. Each line has:
 
-- Needed: `id` (int), `mode` ("ferry") and `stops`. Each stop needs `id`, `x`, `y`, `z`.
-- `number` (int), `name`, `state` ("running", "paused" or "noRoute"), `closing` (bool), `route` (float array: x, y, z of each point) and `r`, `g`, `b` (0 to 1).
-- `riders`, `vehicles`, `capacity`, `waiting`, `onBoard` (int), `cost`, `income` (one game month), `free` (bool), `intervalSeconds`, `lengthMeters`.
-- For a stop: `name`, `connected` (bool: a street reaches it) and `open` (bool).
+- Needed: `id` (int), `stops`, and the kind: `kind` ("ferry" or "cablecar"; any other text is an other line). Without `kind`, `mode` gives it ("ferry" or "cablecar"). A line with neither is left out. Each stop needs `id`, `x`, `y`, `z`.
+- `number` (int), `name` (at most 40 letters), `state` ("running", "paused" or "noRoute"), `closing` (bool), `route` (float array: x, y, z of each point) and `r`, `g`, `b` (0 to 1).
+- `styleName` (text, shown as it is) and `reasonText` (text, at most 120 letters, shown when the line does not run). Do not send a style id for the name: it is not shown.
+- `riders`, `vehicles`, `capacity`, `waiting`, `onBoard` (int), `cost`, `income` (one game month), `free` (bool), `intervalSeconds`, `lengthMeters`. `vehicles` counts boats or cabins and `capacity` counts places; they are not multiplied.
+- For a stop: `name`, `connected` (bool: a street reaches it), `open` (bool) and `waiting` (int: people at this stop now).
 
-The dictionary `citystate.transit.household.v1` (`IDictionary<string, Func<int, bool>>`) tells if a trip is by ferry. The number is the `workPathIndex` of the household.
+The dictionary `citystate.transit.household.v2` (`IDictionary<string, Func<int, string>>`) tells the kind of a trip: "ferry", "cablecar", another text for an other line, or null for no answer. The number is the `workPathIndex` of the household. Without a v2 answer, the dictionary `citystate.transit.household.v1` (`IDictionary<string, Func<int, bool>>`) tells if a trip is by a line of your mod.
 
 ## Changes in 2.3.0
 

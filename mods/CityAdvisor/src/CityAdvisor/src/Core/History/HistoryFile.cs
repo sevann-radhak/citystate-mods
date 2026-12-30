@@ -83,6 +83,9 @@ namespace CityAdvisor.src.Core.History
 
         /// <summary>The keys of the ferry lines of another mod. Null: no such mod.</summary>
         public List<string> ferries;
+
+        /// <summary>2.5.1: the source of the ferry list (OutsideTransit.Source). Optional: a file without it reads as not known. No version change.</summary>
+        public string ferrySource;
     }
 
     /// <summary>2.5.0: one event of the city.</summary>

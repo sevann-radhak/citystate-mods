@@ -208,6 +208,8 @@ namespace CityAdvisor.src.Core.Localization
         public const string WhatsNewV181KeysBody = Prefix + "whatsnew.v181.keys.body";
         public const string WhatsNewV220StoryTitle = Prefix + "whatsnew.v220.story.title";   // 2.2.0
         public const string WhatsNewV220StoryBody = Prefix + "whatsnew.v220.story.body";
+        public const string WhatsNewV251TransitTitle = Prefix + "whatsnew.v251.transit.title";   // 2.5.1: ferries and cable cars
+        public const string WhatsNewV251TransitBody = Prefix + "whatsnew.v251.transit.body";
         public const string WhatsNewV240FerryTitle = Prefix + "whatsnew.v240.ferry.title";   // 2.4.0: the ferry lines
         public const string WhatsNewV240FerryBody = Prefix + "whatsnew.v240.ferry.body";
         public const string WhatsNewV250PaperTitle = Prefix + "whatsnew.v250.paper.title";   // 2.5.0: the yearly newspaper

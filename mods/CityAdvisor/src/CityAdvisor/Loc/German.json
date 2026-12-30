@@ -6347,6 +6347,150 @@
     {
       "key": "cityadvisor.whatsnew.v250.paper.body",
       "text": "Jährlich: Ereignisse, Gutes, Probleme. Reiter Stadt."
+    },
+    {
+      "key": "cityadvisor.cable.title",
+      "text": "Seilbahnen ({0})"
+    },
+    {
+      "key": "cityadvisor.cable.line",
+      "text": "Seilbahn {0}"
+    },
+    {
+      "key": "cityadvisor.cable.cabins",
+      "text": "Kabinen: {0}"
+    },
+    {
+      "key": "cityadvisor.cable.stations",
+      "text": "Stationen: {0}"
+    },
+    {
+      "key": "cityadvisor.cable.interval",
+      "text": "alle {0} min eine Kabine"
+    },
+    {
+      "key": "cityadvisor.cable.station",
+      "text": "Seilbahnstation"
+    },
+    {
+      "key": "cityadvisor.cable.stationClosed",
+      "text": "Diese Station ist geschlossen."
+    },
+    {
+      "key": "cityadvisor.cable.layer.lines",
+      "text": "Seilbahnen"
+    },
+    {
+      "key": "cityadvisor.cable.layer.stations",
+      "text": "Seilbahnstationen"
+    },
+    {
+      "key": "cityadvisor.cable.state.noRoute",
+      "text": "keine Route"
+    },
+    {
+      "key": "cityadvisor.cable.noRoute.title",
+      "text": "{0} hat keine Route"
+    },
+    {
+      "key": "cityadvisor.cable.noRoute.cause",
+      "text": "Das Seil kommt nicht von einer Station zur anderen."
+    },
+    {
+      "key": "cityadvisor.cable.noRoute.fix",
+      "text": "Verlege eine Station."
+    },
+    {
+      "key": "cityadvisor.cable.noStreet.title",
+      "text": "Eine Station von {0} hat keine Straße"
+    },
+    {
+      "key": "cityadvisor.cable.noStreet.cause",
+      "text": "Keine Straße führt zur Station, also kommt niemand zur Seilbahn."
+    },
+    {
+      "key": "cityadvisor.cable.noStreet.fix",
+      "text": "Baue eine Straße zur Station. Die Karte zeigt den Ort."
+    },
+    {
+      "key": "cityadvisor.cable.noRiders.fix",
+      "text": "Verlege eine Station in die Nähe von Wohnungen und die andere in die Nähe von Arbeitsplätzen oder entferne die Linie."
+    },
+    {
+      "key": "cityadvisor.cable.story",
+      "text": "Der Weg führt mit der Seilbahn: {0} Min."
+    },
+    {
+      "key": "cityadvisor.cable.help",
+      "text": "<b>Seilbahnen</b>\nDiese Linien und ihre Zahlen kommen von deiner Verkehrs-Mod. City Advisor zeigt sie nur an. Eine Zahl, die die Mod nicht liefert, fehlt hier.\nKlicke auf eine Linie, um sie mit ihren Stationen auf der Karte zu sehen. Bewege die Maus über eine Station, um ihre Linie zu sehen."
+    },
+    {
+      "key": "cityadvisor.ferry.noStreetShort",
+      "text": "keine Straße"
+    },
+    {
+      "key": "cityadvisor.ferry.storyEither",
+      "text": "Der Weg führt mit der Fähre oder der Seilbahn: {0} Min."
+    },
+    {
+      "key": "cityadvisor.otherLine.title",
+      "text": "Andere Linien ({0})"
+    },
+    {
+      "key": "cityadvisor.otherLine.line",
+      "text": "Linie {0}"
+    },
+    {
+      "key": "cityadvisor.otherLine.vehicles",
+      "text": "Fahrzeuge: {0}"
+    },
+    {
+      "key": "cityadvisor.otherLine.stops",
+      "text": "Haltestellen: {0}"
+    },
+    {
+      "key": "cityadvisor.otherLine.interval",
+      "text": "alle {0} min ein Fahrzeug"
+    },
+    {
+      "key": "cityadvisor.otherLine.stop",
+      "text": "Haltestelle"
+    },
+    {
+      "key": "cityadvisor.otherLine.stopClosed",
+      "text": "Diese Haltestelle ist geschlossen."
+    },
+    {
+      "key": "cityadvisor.otherLine.layer.lines",
+      "text": "Andere Linien"
+    },
+    {
+      "key": "cityadvisor.otherLine.layer.stops",
+      "text": "Haltestellen anderer Linien"
+    },
+    {
+      "key": "cityadvisor.otherLine.story",
+      "text": "Der Weg nutzt eine Linie einer anderen Mod: {0} Min."
+    },
+    {
+      "key": "cityadvisor.otherLine.help",
+      "text": "<b>Andere Linien</b>\nDiese Linien und ihre Zahlen kommen von einer anderen Mod. City Advisor zeigt sie nur an und gibt dazu keine Ratschläge."
+    },
+    {
+      "key": "cityadvisor.paper.event.cable",
+      "text": "Neue Seilbahn: {0}."
+    },
+    {
+      "key": "cityadvisor.paper.event.otherLine",
+      "text": "Neue Linie: {0}."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v251.transit.title",
+      "text": "Fähren und Seilbahnen"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v251.transit.body",
+      "text": "Sieh ihre Linien und Stationen, mit meiner optionalen Mod City Transit."
     }
   ]
 }

@@ -357,6 +357,9 @@ namespace CityAdvisor.Tests
         [InlineData(StoryTrip.Bus, 300f, StoryKeys.TripBus)]
         [InlineData(StoryTrip.Rail, 900f, StoryKeys.TripRail)]
         [InlineData(StoryTrip.Ferry, 900f, CityAdvisor.src.Core.Transit.FerryKeys.Story)]
+        [InlineData(StoryTrip.CableCar, 900f, CityAdvisor.src.Core.Transit.CableKeys.Story)]          // 2.5.1
+        [InlineData(StoryTrip.FerryOrCable, 900f, CityAdvisor.src.Core.Transit.FerryKeys.StoryEither)]
+        [InlineData(StoryTrip.OtherLine, 900f, CityAdvisor.src.Core.Transit.OtherLineKeys.Story)]
         public void EachTripModeSaysItsSentence(StoryTrip trip, float seconds, string key)
         {
             var m = HomeStoryBuilder.Build(WorkingHome(StoryPlace.Office, trip, seconds), null, English());

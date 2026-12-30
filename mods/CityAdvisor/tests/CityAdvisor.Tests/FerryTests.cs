@@ -1,4 +1,5 @@
 using CityAdvisor.src.Core.Advising;
+using CityAdvisor.src.Core.Outcomes;
 using CityAdvisor.src.Core.Domain;
 using CityAdvisor.src.Core.Localization;
 using CityAdvisor.src.Core.Pipeline;
@@ -97,7 +98,7 @@ namespace CityAdvisor.Tests
         public void ABadLineIsLeftOutAndTheOthersStay()
         {
             IReadOnlyList<OutsideLine> lines = Read(null, Line(1, ("id", null)), Line(2, ("mode", "tram")), Line(3, ("stops", null)), Line(4), Line(4), Line(5));
-            Assert.Equal(new[] { 4, 5 }, lines.Select(l => l.Shape.Number));
+            Assert.Equal(new[] { 2, 4, 5 }, lines.Select(l => l.Shape.Number));   // 2.5.1: a mode this version does not know is another line, with neutral words
         }
 
         [Fact]
@@ -230,9 +231,10 @@ namespace CityAdvisor.Tests
         {
             var mods = new Dictionary<string, Func<int, bool>> { ["ferrymod"] = path => path == 4 ? true : path == 9 ? throw new InvalidOperationException() : false };
             var reader = new OutsideTransit(name => name == OutsideTransit.HouseholdSlot ? mods : null);
-            Assert.Equal(new[] { true, false, false, false }, new[] { 4, 5, 9, -1 }.Select(reader.IsFerryTrip));
-            Assert.False(new OutsideTransit(_ => null).IsFerryTrip(4));
-            Assert.False(new OutsideTransit(_ => 7).IsFerryTrip(4));
+            var none = new List<OutsideLine>();
+            Assert.Equal(new StoryTrip?[] { StoryTrip.Ferry, null, null, null }, new[] { 4, 5, 9, -1 }.Select(p => reader.TripOf(p, none)));
+            Assert.Null(new OutsideTransit(_ => null).TripOf(4, none));
+            Assert.Null(new OutsideTransit(_ => 7).TripOf(4, none));
         }
 
         [Theory]

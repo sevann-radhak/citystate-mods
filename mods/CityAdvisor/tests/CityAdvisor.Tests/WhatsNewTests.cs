@@ -33,6 +33,22 @@ namespace CityAdvisor.Tests
             Assert.Equal(WhatsNew.CurrentVersion, doc.RootElement.GetProperty("version").GetString());
         }
 
+        [Fact]
+        public void TheCurrentVersionIsTheOneOfTheDll()
+        {
+            // The log of the game shows the version of the DLL.
+            string dir = AppContext.BaseDirectory;
+            string project = null;
+            while (dir != null && project == null)
+            {
+                string candidate = Path.Combine(dir, "src", "CityAdvisor", "CityAdvisor.csproj");
+                project = File.Exists(candidate) ? File.ReadAllText(candidate) : null;
+                dir = Directory.GetParent(dir)?.FullName;
+            }
+            Assert.NotNull(project);
+            Assert.Contains("<Version>" + WhatsNew.CurrentVersion + "</Version>", project);
+        }
+
         [Theory]
         [InlineData("1.2.1")]
         [InlineData("1.2.0")]
@@ -42,21 +58,21 @@ namespace CityAdvisor.Tests
         [InlineData("")]
         public void EveryOlderPlayerSeesTheThreeNewestCards(string lastSeen)
         {
-            // 2.5.0: the paper, then the ferry card of 2.4.0 and the bus guide of 2.3.0 (the window keeps three cards).
-            Assert.Equal(new[] { TextKeys.WhatsNewV250PaperTitle, TextKeys.WhatsNewV240FerryTitle, TextKeys.WhatsNewV230GuideTitle }, WhatsNew.CardsFor(lastSeen).Select(c => c.TitleKey));
+            // 2.5.1: the ferries and cable cars, then the paper of 2.5.0 and the bus guide of 2.3.0 (the window keeps three cards).
+            Assert.Equal(new[] { TextKeys.WhatsNewV251TransitTitle, TextKeys.WhatsNewV250PaperTitle, TextKeys.WhatsNewV230GuideTitle }, WhatsNew.CardsFor(lastSeen).Select(c => c.TitleKey));
         }
 
         [Fact]
         public void APlayerOfTwoOneSeesThreeCards()
         {
-            Assert.Equal(new[] { TextKeys.WhatsNewV250PaperTitle, TextKeys.WhatsNewV240FerryTitle, TextKeys.WhatsNewV230GuideTitle }, WhatsNew.CardsFor("2.1.0").Select(c => c.TitleKey));
+            Assert.Equal(new[] { TextKeys.WhatsNewV251TransitTitle, TextKeys.WhatsNewV250PaperTitle, TextKeys.WhatsNewV230GuideTitle }, WhatsNew.CardsFor("2.1.0").Select(c => c.TitleKey));
         }
 
         [Fact]
         public void APlayerOfTwoTwoSeesThePaperTheFerriesAndTheGuide()
         {
             // Three main cards, so the small card of the mouse (MaxMainCards = 1) is left out.
-            Assert.Equal(new[] { TextKeys.WhatsNewV250PaperTitle, TextKeys.WhatsNewV240FerryTitle, TextKeys.WhatsNewV230GuideTitle }, WhatsNew.CardsFor("2.2.0").Select(c => c.TitleKey));
+            Assert.Equal(new[] { TextKeys.WhatsNewV251TransitTitle, TextKeys.WhatsNewV250PaperTitle, TextKeys.WhatsNewV230GuideTitle }, WhatsNew.CardsFor("2.2.0").Select(c => c.TitleKey));
         }
 
         [Fact]
@@ -68,7 +84,7 @@ namespace CityAdvisor.Tests
         }
 
         [Theory]
-        [InlineData("2.5.0")]
+        [InlineData("2.5.1")]
         [InlineData("2.6")]
         public void APlayerWhoSawThisVersionSeesNothing(string lastSeen)
         {

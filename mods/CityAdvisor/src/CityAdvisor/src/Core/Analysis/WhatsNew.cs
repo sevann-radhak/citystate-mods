@@ -42,6 +42,9 @@ namespace CityAdvisor.src.Core.Analysis
         /// <summary>The sample gauges in the picture of the card (Novedades window). None: the picture turns by step.</summary>
         public WhatsNewTheme Theme { get; init; } = WhatsNewTheme.None;
 
+        /// <summary>2.5.1: the picture of the card, a file name in the mod's Images folder. Null, or a missing file: the sample gauges.</summary>
+        public string Picture { get; init; }
+
         /// <summary>The label key of the button, or null when the card has none.</summary>
         public string ButtonKey => Action switch
         {
@@ -77,7 +80,7 @@ namespace CityAdvisor.src.Core.Analysis
     public static class WhatsNew
     {
         /// <summary>The mod's version. A test keeps it equal to the one in mod.json.</summary>
-        public const string CurrentVersion = "2.5.0";   // 1.7.2 has no card: its fixes are in the Steam note
+        public const string CurrentVersion = "2.5.1";   // 1.7.2 has no card: its fixes are in the Steam note
 
         /// <summary>
         /// The window shows at most this many cards, the newest first. Release rule: 15 seconds to read for any gap (see TutorialTime).
@@ -117,8 +120,8 @@ namespace CityAdvisor.src.Core.Analysis
         /// <summary>The cards of every version, in the order they are shown inside one version.</summary>
         public static readonly IReadOnlyList<WhatsNewCard> Table = new[]
         {
+            new WhatsNewCard("2.5.1", TextKeys.WhatsNewV251TransitTitle, TextKeys.WhatsNewV251TransitBody, WhatsNewAction.None) { Theme = WhatsNewTheme.Transport, Picture = "new251.jpg" },
             new WhatsNewCard("2.5.0", TextKeys.WhatsNewV250PaperTitle, TextKeys.WhatsNewV250PaperBody, WhatsNewAction.ShowNewspaper),
-            new WhatsNewCard("2.4.0", TextKeys.WhatsNewV240FerryTitle, TextKeys.WhatsNewV240FerryBody, WhatsNewAction.None) { Theme = WhatsNewTheme.Transport },
             new WhatsNewCard("2.3.0", TextKeys.WhatsNewV230GuideTitle, TextKeys.WhatsNewV230GuideBody, WhatsNewAction.ShowBusAdvice) { Theme = WhatsNewTheme.Transport },
             new WhatsNewCard("2.2.1", TextKeys.WhatsNewV221MouseTitle, TextKeys.WhatsNewV221MouseBody, WhatsNewAction.None) { Minor = true, MaxMainCards = 1 },
             new WhatsNewCard("2.2.0",TextKeys.WhatsNewV220StoryTitle, TextKeys.WhatsNewV220StoryBody, WhatsNewAction.None),

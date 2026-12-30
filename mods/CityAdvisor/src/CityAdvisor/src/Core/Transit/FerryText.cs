@@ -44,11 +44,70 @@ namespace CityAdvisor.src.Core.Transit
         /// <summary>The sentence of the home story (StoryKeys.TripBus for a ferry).</summary>
         public const string Story = P + "story";
 
+        /// <summary>2.5.1: a pier that no street reaches, in a row of a list.</summary>
+        public const string NoStreetShort = P + "noStreetShort";
+
+        /// <summary>2.5.1: the home story when the city has both ferries and cable cars.</summary>
+        public const string StoryEither = P + "storyEither";
+
         /// <summary>Every key, for the language files.</summary>
         public static IEnumerable<string> Keys => typeof(FerryKeys).GetFields(BindingFlags.Public | BindingFlags.Static).Select(f => (string)f.GetValue(null));
     }
 
-    /// <summary>The words of a ferry line in the panel and on the map. A number that the mod does not give is left out.</summary>
+    /// <summary>2.5.1: the text keys of the cable car lines (City Transit kind "cablecar").</summary>
+    public static class CableKeys
+    {
+        private const string P = "cityadvisor.cable.";
+        public const string Title = P + "title";
+        public const string Line = P + "line";
+        public const string Cabins = P + "cabins";
+        public const string Stations = P + "stations";
+        public const string Interval = P + "interval";
+        public const string Station = P + "station";
+        public const string StationClosed = P + "stationClosed";
+        public const string LayerLines = P + "layer.lines";
+        public const string LayerStations = P + "layer.stations";
+        public const string StateNoRoute = P + "state.noRoute";
+        public const string NoRouteTitle = P + "noRoute.title";
+        public const string NoRouteCause = P + "noRoute.cause";
+        public const string NoRouteFix = P + "noRoute.fix";
+        public const string NoStreetTitle = P + "noStreet.title";
+        public const string NoStreetCause = P + "noStreet.cause";
+        public const string NoStreetFix = P + "noStreet.fix";
+        public const string NoRidersFix = P + "noRiders.fix";
+        public const string Story = P + "story";
+        public const string Help = P + "help";
+
+        /// <summary>Every key, for the language files.</summary>
+        public static IEnumerable<string> Keys => typeof(CableKeys).GetFields(BindingFlags.Public | BindingFlags.Static).Select(f => (string)f.GetValue(null));
+    }
+
+    /// <summary>2.5.1: the text keys of a line of another mod of a kind this version does not know. Neutral words, no advice.</summary>
+    public static class OtherLineKeys
+    {
+        private const string P = "cityadvisor.otherLine.";
+        public const string Title = P + "title";
+        public const string Line = P + "line";
+        public const string Vehicles = P + "vehicles";
+        public const string Stops = P + "stops";
+        public const string Interval = P + "interval";
+        public const string Stop = P + "stop";
+        public const string StopClosed = P + "stopClosed";
+        public const string LayerLines = P + "layer.lines";
+        public const string LayerStops = P + "layer.stops";
+        public const string Story = P + "story";
+        public const string Help = P + "help";
+
+        /// <summary>Every key, for the language files.</summary>
+        public static IEnumerable<string> Keys => typeof(OtherLineKeys).GetFields(BindingFlags.Public | BindingFlags.Static).Select(f => (string)f.GetValue(null));
+    }
+
+    /// <summary>2.5.1: the words that differ by line kind. Everything else in a line text is the same for all kinds.</summary>
+    public sealed record LineWords(string Title, string Line, string Vehicles, string Stops, string Interval, string Stop, string StopClosed,
+        string Help, string LayerLines, string LayerStops, string NoRoute, string NoRouteTitle, string NoRouteCause, string NoRouteFix,
+        string NoStreetTitle, string NoStreetCause, string NoStreetFix, string NoRidersFix);
+
+    /// <summary>The words of a ferry, cable car or other line in the panel and on the map. A number that the mod does not give is left out.</summary>
     public sealed class FerryText
     {
         private readonly TextFormatter text;
@@ -60,19 +119,46 @@ namespace CityAdvisor.src.Core.Transit
             this.money = money;
         }
 
-        /// <summary>The name of a line for a card: the player's name, or its number in the player's language.</summary>
-        public static object NameOf(OutsideLine line) => line.Name ?? (object)new TextRef(FerryKeys.Line, line.Shape.Number);
+        /// <summary>2.5.1: the one switch on the line kind. Ferries keep the 2.5.0 words; other lines get neutral words.</summary>
+        public static LineWords WordsOf(TransitMode mode)
+        {
+            switch (mode)
+            {
+                case TransitMode.CableCar:
+                    return new LineWords(CableKeys.Title, CableKeys.Line, CableKeys.Cabins, CableKeys.Stations, CableKeys.Interval,
+                        CableKeys.Station, CableKeys.StationClosed, CableKeys.Help, CableKeys.LayerLines, CableKeys.LayerStations,
+                        CableKeys.StateNoRoute, CableKeys.NoRouteTitle, CableKeys.NoRouteCause, CableKeys.NoRouteFix,
+                        CableKeys.NoStreetTitle, CableKeys.NoStreetCause, CableKeys.NoStreetFix, CableKeys.NoRidersFix);
+                case TransitMode.OtherLine:
+                    // No advice is given for these lines, so the warning words are not shown: they are the neutral cable ones.
+                    return new LineWords(OtherLineKeys.Title, OtherLineKeys.Line, OtherLineKeys.Vehicles, OtherLineKeys.Stops, OtherLineKeys.Interval,
+                        OtherLineKeys.Stop, OtherLineKeys.StopClosed, OtherLineKeys.Help, OtherLineKeys.LayerLines, OtherLineKeys.LayerStops,
+                        CableKeys.StateNoRoute, CableKeys.NoRouteTitle, CableKeys.NoRouteCause, CableKeys.NoRouteFix,
+                        CableKeys.NoStreetTitle, CableKeys.NoStreetCause, CableKeys.NoStreetFix, CableKeys.NoRidersFix);
+                default:
+                    return new LineWords(FerryKeys.Title, FerryKeys.Line, FerryKeys.Boats, FerryKeys.Piers, FerryKeys.Interval,
+                        FerryKeys.Pier, FerryKeys.PierClosed, FerryKeys.Help, FerryKeys.LayerLines, FerryKeys.LayerPiers,
+                        FerryKeys.NoRoute, FerryKeys.NoRouteTitle, FerryKeys.NoRouteCause, FerryKeys.NoRouteFix,
+                        FerryKeys.NoStreetTitle, FerryKeys.NoStreetCause, FerryKeys.NoStreetFix, FerryKeys.NoRidersFix);
+            }
+        }
 
-        public string Name(OutsideLine line) => line.Name ?? text.Get(FerryKeys.Line, line.Shape.Number);
+        /// <summary>The name of a line for a card: the player's name, or its number in the player's language.</summary>
+        public static object NameOf(OutsideLine line) => line.Name ?? (object)new TextRef(WordsOf(line.Shape.Mode).Line, line.Shape.Number);
+
+        public string Name(OutsideLine line) => line.Name ?? text.Get(WordsOf(line.Shape.Mode).Line, line.Shape.Number);
 
         /// <summary>The state when the line does not run. Null when it runs.</summary>
         public string State(OutsideLine line)
         {
             return line.Closing ? text.Get(FerryKeys.Closing)
-                : line.State == OutsideLineState.NoRoute ? text.Get(FerryKeys.NoRoute)
+                : line.State == OutsideLineState.NoRoute ? text.Get(WordsOf(line.Shape.Mode).NoRoute)
                 : line.State == OutsideLineState.Paused ? text.Get(FerryKeys.Paused)
                 : null;
         }
+
+        /// <summary>The reason the mod gives for a line that does not run, in its own words. Null when the mod gives none.</summary>
+        public string Reason(OutsideLine line) => line.ReasonText;
 
         /// <summary>True for a state that needs the player.</summary>
         public static bool NeedsAction(OutsideLine line) => !line.Closing
@@ -81,12 +167,14 @@ namespace CityAdvisor.src.Core.Transit
         /// <summary>"no route · 120 riders · boats: 1 · piers: 2 · 1.4 km". The riders are "…" until the first count of the month.</summary>
         public string Numbers(OutsideLine line)
         {
+            LineWords words = WordsOf(line.Shape.Mode);
             var parts = new List<string>();
             Add(parts, State(line));
+            Add(parts, line.StyleName);
             parts.Add(text.Get(FerryKeys.Riders, line.Riders ?? (object)"…"));
-            Add(parts, FerryKeys.Boats, line.Vehicles);
+            Add(parts, words.Vehicles, line.Vehicles);
             Add(parts, FerryKeys.Places, line.Capacity);
-            Add(parts, FerryKeys.Piers, line.Stops.Count);
+            Add(parts, words.Stops, line.Stops.Count);
             if (line.LengthMeters is double meters)
             {
                 parts.Add(text.Get(FerryKeys.Length, (meters / 1000.0).ToString("0.0", text.Culture)));
@@ -98,7 +186,7 @@ namespace CityAdvisor.src.Core.Transit
         public string TimesAndMoney(OutsideLine line)
         {
             var parts = new List<string>();
-            Add(parts, FerryKeys.Interval, Minutes(line.IntervalSeconds));
+            Add(parts, WordsOf(line.Shape.Mode).Interval, Minutes(line.IntervalSeconds));
             Add(parts, FerryKeys.WaitingNow, line.Waiting);
             Add(parts, FerryKeys.OnBoard, line.OnBoard);
             if (line.Cost is double cost)
@@ -110,15 +198,53 @@ namespace CityAdvisor.src.Core.Transit
             return string.Join(" · ", parts);
         }
 
-        /// <summary>The text of a pier under the mouse: its name, its line, and that it is closed.</summary>
+        /// <summary>The text of a stop under the mouse: its name, its line, that it is closed, and what the mod says about its street and people.</summary>
         public IReadOnlyList<string> Pier(OutsideLine line, OutsideStop stop)
         {
-            var rows = new List<string> { stop.Name ?? text.Get(FerryKeys.Pier), Name(line) + " · " + Numbers(line) };
+            LineWords words = WordsOf(line.Shape.Mode);
+            var rows = new List<string> { stop.Name ?? text.Get(words.Stop), Name(line) + " · " + Numbers(line) };
             if (stop.Open == false)
             {
-                rows.Add(text.Get(FerryKeys.PierClosed));
+                rows.Add(text.Get(words.StopClosed));
+            }
+            var extra = new List<string>();
+            if (stop.Connected == false)
+            {
+                extra.Add(text.Get(FerryKeys.NoStreetShort));
+            }
+            if (stop.Waiting is int waiting)
+            {
+                extra.Add(text.Get(FerryKeys.WaitingNow, waiting));
+            }
+            if (extra.Count > 0)
+            {
+                rows.Add(string.Join(" · ", extra));
             }
             return rows;
+        }
+
+        /// <summary>2.5.1: one row of the stop list under a chosen line: its name or word and number (1, 2...), then what is wrong or known.</summary>
+        public string StopRow(OutsideLine line, OutsideStop stop, int index)
+        {
+            LineWords words = WordsOf(line.Shape.Mode);
+            // Two stops of one line with the same name get their order: "Centre (1)" and "Centre (2)"; they are told apart by Id.
+            string name = stop.Name == null ? text.Get(words.Stop) + " " + (index + 1).ToString(text.Culture)
+                : line.Stops.Count(s => s.Name == stop.Name) > 1 ? stop.Name + " (" + (index + 1).ToString(text.Culture) + ")"
+                : stop.Name;
+            var parts = new List<string> { name };
+            if (stop.Connected == false)
+            {
+                parts.Add(text.Get(FerryKeys.NoStreetShort));
+            }
+            if (stop.Open == false)
+            {
+                parts.Add(text.Get(words.StopClosed));
+            }
+            if (stop.Waiting is int waiting)
+            {
+                parts.Add(text.Get(FerryKeys.WaitingNow, waiting));
+            }
+            return string.Join(" · ", parts);
         }
 
         /// <summary>Whole minutes, 1 as the smallest: "0 min" would read as no wait.</summary>

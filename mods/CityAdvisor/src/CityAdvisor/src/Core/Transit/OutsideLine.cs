@@ -26,6 +26,9 @@ namespace CityAdvisor.src.Core.Transit
 
         /// <summary>False: the stop is closed. Null: not told.</summary>
         public bool? Open { get; init; }
+
+        /// <summary>2.5.1: people at this stop now. Null: not told.</summary>
+        public int? Waiting { get; init; }
     }
 
     /// <summary>
@@ -59,6 +62,12 @@ namespace CityAdvisor.src.Core.Transit
 
         /// <summary>The name the player gave, without tags. Null: the line shows its number.</summary>
         public string Name { get; init; }
+
+        /// <summary>2.5.1: the name of the model or style the mod gives, in its own language. Null: not told (the mod's "style" id is never shown).</summary>
+        public string StyleName { get; init; }
+
+        /// <summary>2.5.1: the reason the mod gives for the line, in the player's language, at most 120 letters. Shown when your mod sends it. Null: the mod gives none.</summary>
+        public string ReasonText { get; init; }
 
         /// <summary>Route, stops and colour for the map. Its Id is a number of this session (<see cref="OutsideTransit.FirstId"/> or more).</summary>
         public TransitLine Shape { get; init; }

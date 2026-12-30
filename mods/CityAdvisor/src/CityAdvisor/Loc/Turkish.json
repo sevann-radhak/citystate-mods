@@ -6347,6 +6347,150 @@
     {
       "key": "cityadvisor.whatsnew.v250.paper.body",
       "text": "Her yıl: olaylar, başarılar ve sorunlar. Şehir sekmesinden aç."
+    },
+    {
+      "key": "cityadvisor.cable.title",
+      "text": "Teleferikler ({0})"
+    },
+    {
+      "key": "cityadvisor.cable.line",
+      "text": "Teleferik {0}"
+    },
+    {
+      "key": "cityadvisor.cable.cabins",
+      "text": "kabin: {0}"
+    },
+    {
+      "key": "cityadvisor.cable.stations",
+      "text": "istasyon: {0}"
+    },
+    {
+      "key": "cityadvisor.cable.interval",
+      "text": "{0} dakikada bir kabin"
+    },
+    {
+      "key": "cityadvisor.cable.station",
+      "text": "Teleferik istasyonu"
+    },
+    {
+      "key": "cityadvisor.cable.stationClosed",
+      "text": "Bu istasyon kapalı."
+    },
+    {
+      "key": "cityadvisor.cable.layer.lines",
+      "text": "Teleferikler"
+    },
+    {
+      "key": "cityadvisor.cable.layer.stations",
+      "text": "Teleferik istasyonları"
+    },
+    {
+      "key": "cityadvisor.cable.state.noRoute",
+      "text": "rota yok"
+    },
+    {
+      "key": "cityadvisor.cable.noRoute.title",
+      "text": "{0}: rota yok"
+    },
+    {
+      "key": "cityadvisor.cable.noRoute.cause",
+      "text": "Kablo bir istasyondan diğerine gidemiyor."
+    },
+    {
+      "key": "cityadvisor.cable.noRoute.fix",
+      "text": "Bir istasyonu taşı."
+    },
+    {
+      "key": "cityadvisor.cable.noStreet.title",
+      "text": "{0}: istasyona sokak yok"
+    },
+    {
+      "key": "cityadvisor.cable.noStreet.cause",
+      "text": "İstasyona hiçbir sokak ulaşmıyor, bu yüzden kimse teleferiğe gidemez."
+    },
+    {
+      "key": "cityadvisor.cable.noStreet.fix",
+      "text": "İstasyona bir sokak yap. Harita yeri gösterir."
+    },
+    {
+      "key": "cityadvisor.cable.noRiders.fix",
+      "text": "Bir istasyonu konutların, diğerini işlerin yakınına taşı ya da hattı kaldır."
+    },
+    {
+      "key": "cityadvisor.cable.story",
+      "text": "Yolculuk teleferikle: {0} dk."
+    },
+    {
+      "key": "cityadvisor.cable.help",
+      "text": "<b>Teleferikler</b>\nBu hatlar ve sayıları ulaşım modundan gelir. City Advisor onları yalnızca gösterir. Modun vermediği bir sayı burada yer almaz.\nBir hattı istasyonlarıyla haritada görmek için ona tıkla. Hattını görmek için fareyi bir istasyonun üzerine getir."
+    },
+    {
+      "key": "cityadvisor.ferry.noStreetShort",
+      "text": "sokak yok"
+    },
+    {
+      "key": "cityadvisor.ferry.storyEither",
+      "text": "Yolculuk feribotla ya da teleferikle: {0} dk."
+    },
+    {
+      "key": "cityadvisor.otherLine.title",
+      "text": "Diğer hatlar ({0})"
+    },
+    {
+      "key": "cityadvisor.otherLine.line",
+      "text": "Hat {0}"
+    },
+    {
+      "key": "cityadvisor.otherLine.vehicles",
+      "text": "araç: {0}"
+    },
+    {
+      "key": "cityadvisor.otherLine.stops",
+      "text": "durak: {0}"
+    },
+    {
+      "key": "cityadvisor.otherLine.interval",
+      "text": "{0} dakikada bir araç"
+    },
+    {
+      "key": "cityadvisor.otherLine.stop",
+      "text": "Durak"
+    },
+    {
+      "key": "cityadvisor.otherLine.stopClosed",
+      "text": "Bu durak kapalı."
+    },
+    {
+      "key": "cityadvisor.otherLine.layer.lines",
+      "text": "Diğer hatlar"
+    },
+    {
+      "key": "cityadvisor.otherLine.layer.stops",
+      "text": "Diğer hatların durakları"
+    },
+    {
+      "key": "cityadvisor.otherLine.story",
+      "text": "Yolculuk başka bir modun hattıyla: {0} dk."
+    },
+    {
+      "key": "cityadvisor.otherLine.help",
+      "text": "<b>Diğer hatlar</b>\nBu hatlar ve sayıları başka bir moddan gelir. City Advisor onları yalnızca gösterir ve onlar için öneri vermez."
+    },
+    {
+      "key": "cityadvisor.paper.event.cable",
+      "text": "Yeni teleferik hattı: {0}."
+    },
+    {
+      "key": "cityadvisor.paper.event.otherLine",
+      "text": "Yeni hat: {0}."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v251.transit.title",
+      "text": "Feribotlar ve teleferikler"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v251.transit.body",
+      "text": "Hatlarını ve istasyonlarını gör, isteğe bağlı City Transit modumla."
     }
   ]
 }

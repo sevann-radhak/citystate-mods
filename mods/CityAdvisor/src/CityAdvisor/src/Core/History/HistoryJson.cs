@@ -95,6 +95,10 @@ namespace CityAdvisor.src.Core.History
                 {
                     b.Append(",\"ferries\":"); List(b, w.ferries, key => Text(b, key));
                 }
+                if (w.ferrySource != null)
+                {
+                    b.Append(",\"ferrySource\":"); Text(b, w.ferrySource);   // 2.5.1: optional; 2.5.0 reads the keys it knows and skips this one
+                }
                 b.Append('}');
             }
             if (file.events.Count > 0)
@@ -305,6 +309,7 @@ namespace CityAdvisor.src.Core.History
                     debt = Flag(w, "debt"), bankrupt = Flag(w, "bankrupt"), red = TryInt(w, "red", out int red) ? red : 0,
                     buildings = ReadInts(w, "buildings"), types = ReadInts(w, "types"), lines = ReadInts(w, "lines"),
                     ferries = ReadTexts(w, "ferries"),
+                    ferrySource = w.TryGetValue("ferrySource", out object source) && source is string sourceText ? sourceText : null,
                 };
             }
             file.events = ReadEvents(o);

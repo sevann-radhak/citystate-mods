@@ -10,7 +10,7 @@ namespace CityAdvisor.src.Core.Outcomes
     public enum StoryPlace { Shop, Office, Industry, Education, Hospital, Police, Fire, PublicService }
 
     /// <summary>How the household goes to work. Unknown when there is no job or the game gives no mode.</summary>
-    public enum StoryTrip { Unknown, Car, Walk, Bus, Rail, Ferry }
+    public enum StoryTrip { Unknown, Car, Walk, Bus, Rail, Ferry, CableCar, FerryOrCable, OtherLine }
 
     /// <summary>The school of the building: none, unknown, ok or full.</summary>
     public enum StorySchool { Unknown, None, Ok, Full }

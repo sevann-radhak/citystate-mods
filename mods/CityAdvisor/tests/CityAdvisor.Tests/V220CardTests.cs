@@ -91,7 +91,7 @@ namespace CityAdvisor.Tests
                 new Regex(@"NaN"), new Regex(@"Infinity"), new Regex(@"10000"), new Regex(@"10,000"), new Regex(@"  "),
             };
             var places = new[] { StoryPlace.Shop, StoryPlace.Office, StoryPlace.Industry, StoryPlace.Education, StoryPlace.Hospital, StoryPlace.Police, StoryPlace.Fire, StoryPlace.PublicService };
-            var trips = new[] { StoryTrip.Car, StoryTrip.Walk, StoryTrip.Bus, StoryTrip.Rail, StoryTrip.Ferry };
+            var trips = new[] { StoryTrip.Car, StoryTrip.Walk, StoryTrip.Bus, StoryTrip.Rail, StoryTrip.Ferry, StoryTrip.CableCar, StoryTrip.FerryOrCable, StoryTrip.OtherLine };   // 2.5.1: three new trips
 
             // Work: every place and trip; no job; nobody works; a trip of 10 000 s (no line); the seven school cases.
             var inputs = new List<HomeStoryInput>();

@@ -267,6 +267,11 @@ namespace CityAdvisor.src
         bool IPanelHost.TrafficSettling => trafficSettling;
         int IPanelHost.HighlightLine => highlightLine;
 
+        void IPanelHost.ShowStop(MapPoint at)
+        {
+            GameServices.GoTo(at.X, at.Y, at.Z, panel.ScreenRect());   // 2.5.1: the line stays chosen
+        }
+
         void IPanelHost.FocusLine(int lineId)
         {
             if (highlightLine == lineId)
@@ -1563,6 +1568,7 @@ namespace CityAdvisor.src
                             b.X, b.Z, BuiltMonthOf(b.LotIndex))).ToList(),
                     Lines = read.TransitUnread ? null : read.TransitLines?.Where(l => l.Mode == TransitMode.Bus).Select(l => (l.Id, l.Number)).ToList(),
                     Ferries = NewestFerries(),
+                    FerrySource = outsideTransit.Source,   // 2.5.1: read by NewestFerries just before
                     Residents = read.City?.Population,
                     Flow = money == null || money.Provisional ? (double?)null : money.MonthlyCashFlow,
                     Debt = money?.DebtTotal,
@@ -1576,10 +1582,10 @@ namespace CityAdvisor.src
         }
 
         /// <summary>The ferry lines for the event watch. Null without a ferry mod, or when it did not answer.</summary>
-        private IReadOnlyList<(string Key, int Number, string Name)> NewestFerries()
+        private IReadOnlyList<(string Key, int Number, string Name, TransitMode Mode)> NewestFerries()
         {
             IReadOnlyList<OutsideLine> lines = ReadFerries();
-            return outsideTransit.Complete ? lines.Select(l => (l.Key, l.Shape.Number, l.Name)).ToList() : null;
+            return outsideTransit.Complete ? lines.Select(l => (l.Key, l.Shape.Number, l.Name, l.Shape.Mode)).ToList() : null;
         }
 
         /// <summary>The month when the work of a lot ended. An expansion does not change it. Null when it cannot be read.</summary>
@@ -2996,11 +3002,17 @@ namespace CityAdvisor.src
                 list.Add(Toggle(TextKeys.LayerLines, () => s.showLines, on => s.showLines = on));
                 list.Add(Toggle(TextKeys.LayerStops, () => s.showStops, on => s.showStops = on));
             }
-            if (ferries.Count > 0)
+            // 2.5.1: two choices for each kind of other-mod line, only for the kinds the city has
+            foreach (TransitMode kind in new[] { TransitMode.Ferry, TransitMode.CableCar, TransitMode.OtherLine })
             {
-                TransitLayerSettings f = TransitLayerSettings.For(settings.transitLayers, TransitMode.Ferry);
-                list.Add(Toggle(FerryKeys.LayerLines, () => f.showLines, on => f.showLines = on));
-                list.Add(Toggle(FerryKeys.LayerPiers, () => f.showStops, on => f.showStops = on));
+                if (!ferries.Any(f => f.Shape.Mode == kind))
+                {
+                    continue;
+                }
+                LineWords words = FerryText.WordsOf(kind);
+                TransitLayerSettings f = TransitLayerSettings.For(settings.transitLayers, kind);
+                list.Add(Toggle(words.LayerLines, () => f.showLines, on => f.showLines = on));
+                list.Add(Toggle(words.LayerStops, () => f.showStops, on => f.showStops = on));
             }
             list.Add(Toggle(TextKeys.LayerNatureSources, () => settings.showNatureSources, on => settings.showNatureSources = on));
             list.Add(Toggle(TextKeys.LayerLowNature, () => settings.showLowNature, on => settings.showLowNature = on));
@@ -4337,9 +4349,14 @@ namespace CityAdvisor.src
             {
                 return null;
             }
-            if (input.Trip == CityAdvisor.src.Core.Outcomes.StoryTrip.Bus && outsideTransit.IsFerryTrip(input.WorkPath))
+            if (input.Trip == CityAdvisor.src.Core.Outcomes.StoryTrip.Bus)
             {
-                input = input with { Trip = CityAdvisor.src.Core.Outcomes.StoryTrip.Ferry };   // The game keeps a ferry trip as a bus trip
+                // The game keeps a ferry or cable car trip as a bus trip; the other mod tells which one it was (2.5.1)
+                CityAdvisor.src.Core.Outcomes.StoryTrip? own = outsideTransit.TripOf(input.WorkPath, ferries);
+                if (own is CityAdvisor.src.Core.Outcomes.StoryTrip kind)
+                {
+                    input = input with { Trip = kind };
+                }
             }
             storyCursor.Settle(input.Position);
             homeStoryCount = input.Count;
@@ -4564,12 +4581,11 @@ namespace CityAdvisor.src
                         hoverStopAt.Add(new Vector3(place.X, place.Y, place.Z));
                     }
                 }
-                if (ferries.Count > 0 && TransitLayerSettings.For(settings.transitLayers, TransitMode.Ferry).showStops)
+                // 2.5.1: each line uses the stop setting of its own kind
+                foreach (OutsideLine ferry in ferries.Where(f => (highlightLine < 0 || f.Shape.Id == highlightLine)
+                    && TransitLayerSettings.For(settings.transitLayers, f.Shape.Mode).showStops))
                 {
-                    foreach (OutsideLine ferry in ferries.Where(f => highlightLine < 0 || f.Shape.Id == highlightLine))
-                    {
-                        hoverPiers.AddRange(ferry.Stops.Select(s => (ferry, s, new Vector3(s.At.X, s.At.Y, s.At.Z))));
-                    }
+                    hoverPiers.AddRange(ferry.Stops.Select(s => (ferry.Key, s.Id, new Vector3(s.At.X, s.At.Y, s.At.Z))));   // By key and Id: read again at the mouse
                 }
             }
         }
@@ -4663,7 +4679,7 @@ namespace CityAdvisor.src
                     found = hoverStops[i];
                 }
             }
-            string pier = null;
+            int nearestPier = -1;
             for (int i = 0; i < hoverPiers.Count; i++)
             {
                 Vector3 screen = cam.WorldToScreenPoint(hoverPiers[i].At);
@@ -4677,20 +4693,51 @@ namespace CityAdvisor.src
                 if (d < best)
                 {
                     best = d;
-                    pier = PierTooltip(hoverPiers[i].Line, hoverPiers[i].Stop);
+                    nearestPier = i;
                 }
             }
+            string pier = nearestPier < 0 ? null : PierTooltip(nearestPier);
             return pier ?? (found == null ? null : StopTooltip(found));
         }
 
         /// <summary>The ferry piers on the map now, for the mouse.</summary>
-        private readonly List<(OutsideLine Line, OutsideStop Stop, Vector3 At)> hoverPiers = new();
+        private readonly List<(string LineKey, int StopId, Vector3 At)> hoverPiers = new();
 
-        private string PierTooltip(OutsideLine line, OutsideStop stop)
+        /// <summary>
+        /// The text for the nearest stop. 2.5.1: the other stops within 2 m of it (another line at the same place) follow: the name is said
+        /// once, then one block per line.
+        /// </summary>
+        private string PierTooltip(int nearest)
         {
-            IReadOnlyList<string> rows = FerryWords().Pier(line, stop);
-            string dot = "<color=#" + ColorUtility.ToHtmlStringRGB(new Color(line.Shape.R, line.Shape.G, line.Shape.B)) + ">●</color> ";
-            return "<b>" + rows[0] + "</b>\n" + dot + string.Join("\n", rows.Skip(1));
+            // The lines and stops are looked up in the last read, by key and Id, so the text is never older than the scan.
+            (OutsideLine line, OutsideStop stop) = Pier(hoverPiers[nearest].LineKey, hoverPiers[nearest].StopId);
+            if (line == null || stop == null)
+            {
+                return null;
+            }
+            FerryText words = FerryWords();
+            IReadOnlyList<string> first = words.Pier(line, stop);
+            var blocks = new List<string>();
+            Vector3 at = hoverPiers[nearest].At;
+            foreach (var near in hoverPiers.Where(h => (h.At - at).sqrMagnitude < 4f))
+            {
+                (OutsideLine other, OutsideStop otherStop) = Pier(near.LineKey, near.StopId);
+                if (other == null || otherStop == null)
+                {
+                    continue;
+                }
+                IReadOnlyList<string> rows = words.Pier(other, otherStop);
+                string dot = "<color=#" + ColorUtility.ToHtmlStringRGB(new Color(other.Shape.R, other.Shape.G, other.Shape.B)) + ">●</color> ";
+                blocks.Add(dot + string.Join("\n", rows.Skip(1)));
+            }
+            return "<b>" + first[0] + "</b>\n" + string.Join("\n", blocks);
+        }
+
+        /// <summary>The line and stop of the last read with this key and Id. Null when the line is gone.</summary>
+        private (OutsideLine Line, OutsideStop Stop) Pier(string lineKey, int stopId)
+        {
+            OutsideLine line = ferries.FirstOrDefault(f => f.Key == lineKey);
+            return (line, line?.Stops.FirstOrDefault(s => s.Id == stopId));
         }
 
         /// <summary>Made at the first use: the formatter of the mod is ready then. A new formatter gets a new one.</summary>
@@ -5562,6 +5609,12 @@ namespace CityAdvisor.src
                     hash = (hash * 31) + ferry.Shape.Id;
                     hash = (hash * 31) + (int)ferry.State;
                     hash = (hash * 31) + ((ferry.Riders ?? -1) / 5);
+                    hash = (hash * 31) + (int)ferry.Shape.Mode;   // 2.5.1
+                    foreach (OutsideStop stop in ferry.Stops)
+                    {
+                        hash = (hash * 31) + (stop.Connected == false ? 1 : stop.Connected == true ? 2 : 3);
+                        hash = (hash * 31) + (stop.Open == false ? 1 : stop.Open == true ? 2 : 3);
+                    }
                 }
                 return hash;
             }

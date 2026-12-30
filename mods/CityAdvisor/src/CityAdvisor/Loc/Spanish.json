@@ -6343,6 +6343,150 @@
     {
       "key": "cityadvisor.whatsnew.v250.paper.body",
       "text": "Eventos, aciertos y problemas. Pestaña Ciudad."
+    },
+    {
+      "key": "cityadvisor.cable.title",
+      "text": "Teleféricos ({0})"
+    },
+    {
+      "key": "cityadvisor.cable.line",
+      "text": "Teleférico {0}"
+    },
+    {
+      "key": "cityadvisor.cable.cabins",
+      "text": "cabinas: {0}"
+    },
+    {
+      "key": "cityadvisor.cable.stations",
+      "text": "estaciones: {0}"
+    },
+    {
+      "key": "cityadvisor.cable.interval",
+      "text": "una cabina cada {0} min"
+    },
+    {
+      "key": "cityadvisor.cable.station",
+      "text": "Estación de teleférico"
+    },
+    {
+      "key": "cityadvisor.cable.stationClosed",
+      "text": "Esta estación está cerrada."
+    },
+    {
+      "key": "cityadvisor.cable.layer.lines",
+      "text": "Teleféricos"
+    },
+    {
+      "key": "cityadvisor.cable.layer.stations",
+      "text": "Estaciones de teleférico"
+    },
+    {
+      "key": "cityadvisor.cable.state.noRoute",
+      "text": "sin ruta"
+    },
+    {
+      "key": "cityadvisor.cable.noRoute.title",
+      "text": "{0} no tiene ruta"
+    },
+    {
+      "key": "cityadvisor.cable.noRoute.cause",
+      "text": "El cable no puede ir de una estación a la otra."
+    },
+    {
+      "key": "cityadvisor.cable.noRoute.fix",
+      "text": "Mueve una estación."
+    },
+    {
+      "key": "cityadvisor.cable.noStreet.title",
+      "text": "Una estación de {0} no tiene calle"
+    },
+    {
+      "key": "cityadvisor.cable.noStreet.cause",
+      "text": "Ninguna calle llega a la estación, así que la gente no puede ir al teleférico."
+    },
+    {
+      "key": "cityadvisor.cable.noStreet.fix",
+      "text": "Construye una calle hasta la estación. El mapa muestra el lugar."
+    },
+    {
+      "key": "cityadvisor.cable.noRiders.fix",
+      "text": "Mueve una estación cerca de viviendas y la otra cerca de empleos, o elimina la línea."
+    },
+    {
+      "key": "cityadvisor.cable.story",
+      "text": "El viaje es en teleférico: {0} min."
+    },
+    {
+      "key": "cityadvisor.cable.help",
+      "text": "<b>Teleféricos</b>\nEstas líneas y sus números vienen de tu mod de transporte. City Advisor solo los muestra. Si el mod no da un número, no aparece.\nHaz clic en una línea para verla en el mapa, con sus estaciones. Pasa el ratón por una estación para ver su línea."
+    },
+    {
+      "key": "cityadvisor.ferry.noStreetShort",
+      "text": "sin calle"
+    },
+    {
+      "key": "cityadvisor.ferry.storyEither",
+      "text": "El viaje es en ferry o teleférico: {0} min."
+    },
+    {
+      "key": "cityadvisor.otherLine.title",
+      "text": "Otras líneas ({0})"
+    },
+    {
+      "key": "cityadvisor.otherLine.line",
+      "text": "Línea {0}"
+    },
+    {
+      "key": "cityadvisor.otherLine.vehicles",
+      "text": "vehículos: {0}"
+    },
+    {
+      "key": "cityadvisor.otherLine.stops",
+      "text": "paradas: {0}"
+    },
+    {
+      "key": "cityadvisor.otherLine.interval",
+      "text": "un vehículo cada {0} min"
+    },
+    {
+      "key": "cityadvisor.otherLine.stop",
+      "text": "Parada"
+    },
+    {
+      "key": "cityadvisor.otherLine.stopClosed",
+      "text": "Esta parada está cerrada."
+    },
+    {
+      "key": "cityadvisor.otherLine.layer.lines",
+      "text": "Otras líneas"
+    },
+    {
+      "key": "cityadvisor.otherLine.layer.stops",
+      "text": "Paradas de otras líneas"
+    },
+    {
+      "key": "cityadvisor.otherLine.story",
+      "text": "El viaje usa una línea de otro mod: {0} min."
+    },
+    {
+      "key": "cityadvisor.otherLine.help",
+      "text": "<b>Otras líneas</b>\nEstas líneas y sus números vienen de otro mod. City Advisor solo los muestra y no da consejos sobre ellas."
+    },
+    {
+      "key": "cityadvisor.paper.event.cable",
+      "text": "Nueva línea de teleférico: {0}."
+    },
+    {
+      "key": "cityadvisor.paper.event.otherLine",
+      "text": "Nueva línea: {0}."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v251.transit.title",
+      "text": "Ferries y teleféricos"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v251.transit.body",
+      "text": "Mira sus líneas y estaciones, con mi mod opcional City Transit."
     }
   ]
 }

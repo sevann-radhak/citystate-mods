@@ -13,5 +13,11 @@ namespace CityAdvisor.src.Core.Transit
 
         /// <summary>A ferry line of another mod (OutsideTransit). Not a mode of the game: the values from 100 are never in transitType.</summary>
         Ferry = 100,
+
+        /// <summary>2.5.1: a cable car line of another mod.</summary>
+        CableCar = 101,
+
+        /// <summary>2.5.1: a line of another mod of a kind this version does not know. Neutral words, no advice.</summary>
+        OtherLine = 199,
     }
 }

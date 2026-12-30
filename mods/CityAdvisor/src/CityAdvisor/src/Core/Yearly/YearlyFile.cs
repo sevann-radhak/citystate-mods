@@ -21,7 +21,7 @@ namespace CityAdvisor.src.Core.Yearly
                 {
                     month = watch.LastMonth, mark = watch.Mark, debt = watch.HadDebt, bankrupt = watch.Bankrupt, red = watch.MonthsInRed,
                     buildings = watch.Buildings?.SelectMany(b => new[] { b.Key, b.Value.Type, b.Value.Floors, b.Value.X, b.Value.Z }).ToList(),
-                    types = watch.Types.ToList(), lines = watch.Lines?.ToList(), ferries = watch.Ferries?.ToList(),
+                    types = watch.Types.ToList(), lines = watch.Lines?.ToList(), ferries = watch.Ferries?.ToList(), ferrySource = watch.FerrySource,
                 };
             }
             file.events = watch.Events.Select(Saved).ToList();
@@ -41,7 +41,7 @@ namespace CityAdvisor.src.Core.Yearly
             List<int> b = w?.buildings;
             watch.Restore(file.events.Select(Read).Where(e => e != null).Take(EventWatch.MaxEvents),
                 b != null && b.Count % BuildingParts == 0
-                    ? Enumerable.Range(0, b.Count / BuildingParts).Select(i => i * BuildingParts).Select(i => (b[i], b[i + 1], b[i + 2], b[i + 3], b[i + 4])) : null, w?.types, w?.lines, w?.ferries);
+                    ? Enumerable.Range(0, b.Count / BuildingParts).Select(i => i * BuildingParts).Select(i => (b[i], b[i + 1], b[i + 2], b[i + 3], b[i + 4])) : null, w?.types, w?.lines, w?.ferries, w?.ferrySource);
             watch.LastMonth = w?.month >= 0 ? w.month : null;
             watch.Mark = w?.mark;
             watch.HadDebt = w?.debt ?? false;

@@ -6347,6 +6347,150 @@
     {
       "key": "cityadvisor.whatsnew.v250.paper.body",
       "text": "매년 사건, 좋은 점과 문제를 전합니다. 도시 탭에서 여세요."
+    },
+    {
+      "key": "cityadvisor.cable.title",
+      "text": "케이블카 ({0})"
+    },
+    {
+      "key": "cityadvisor.cable.line",
+      "text": "케이블카 {0}"
+    },
+    {
+      "key": "cityadvisor.cable.cabins",
+      "text": "객차 {0}"
+    },
+    {
+      "key": "cityadvisor.cable.stations",
+      "text": "역 {0}"
+    },
+    {
+      "key": "cityadvisor.cable.interval",
+      "text": "{0}분마다 객차 1대"
+    },
+    {
+      "key": "cityadvisor.cable.station",
+      "text": "케이블카 역"
+    },
+    {
+      "key": "cityadvisor.cable.stationClosed",
+      "text": "이 역은 닫혀 있습니다."
+    },
+    {
+      "key": "cityadvisor.cable.layer.lines",
+      "text": "케이블카"
+    },
+    {
+      "key": "cityadvisor.cable.layer.stations",
+      "text": "케이블카 역"
+    },
+    {
+      "key": "cityadvisor.cable.state.noRoute",
+      "text": "경로 없음"
+    },
+    {
+      "key": "cityadvisor.cable.noRoute.title",
+      "text": "{0}에 경로가 없음"
+    },
+    {
+      "key": "cityadvisor.cable.noRoute.cause",
+      "text": "케이블이 한 역에서 다른 역까지 갈 수 없습니다."
+    },
+    {
+      "key": "cityadvisor.cable.noRoute.fix",
+      "text": "역을 옮기세요."
+    },
+    {
+      "key": "cityadvisor.cable.noStreet.title",
+      "text": "{0}의 역에 도로가 없음"
+    },
+    {
+      "key": "cityadvisor.cable.noStreet.cause",
+      "text": "역에 닿는 도로가 없어 주민이 케이블카를 타러 갈 수 없습니다."
+    },
+    {
+      "key": "cityadvisor.cable.noStreet.fix",
+      "text": "역까지 도로를 건설하세요. 위치는 지도에 표시됩니다."
+    },
+    {
+      "key": "cityadvisor.cable.noRiders.fix",
+      "text": "한 역은 주거지 가까이, 다른 역은 일자리 가까이 옮기거나 노선을 삭제하세요."
+    },
+    {
+      "key": "cityadvisor.cable.story",
+      "text": "케이블카로 출근합니다: {0}분."
+    },
+    {
+      "key": "cityadvisor.cable.help",
+      "text": "<b>케이블카</b>\n이 노선과 숫자는 교통 모드에서 옵니다. City Advisor는 보여 주기만 합니다. 모드가 주지 않는 숫자는 표시되지 않습니다.\n노선을 클릭하면 역과 함께 지도에 표시됩니다. 역에 마우스를 올리면 노선을 볼 수 있습니다."
+    },
+    {
+      "key": "cityadvisor.ferry.noStreetShort",
+      "text": "도로 없음"
+    },
+    {
+      "key": "cityadvisor.ferry.storyEither",
+      "text": "페리나 케이블카로 출근합니다: {0}분."
+    },
+    {
+      "key": "cityadvisor.otherLine.title",
+      "text": "기타 노선 ({0})"
+    },
+    {
+      "key": "cityadvisor.otherLine.line",
+      "text": "노선 {0}"
+    },
+    {
+      "key": "cityadvisor.otherLine.vehicles",
+      "text": "차량 {0}"
+    },
+    {
+      "key": "cityadvisor.otherLine.stops",
+      "text": "정류장 {0}"
+    },
+    {
+      "key": "cityadvisor.otherLine.interval",
+      "text": "{0}분마다 차량 1대"
+    },
+    {
+      "key": "cityadvisor.otherLine.stop",
+      "text": "정류장"
+    },
+    {
+      "key": "cityadvisor.otherLine.stopClosed",
+      "text": "이 정류장은 닫혀 있습니다."
+    },
+    {
+      "key": "cityadvisor.otherLine.layer.lines",
+      "text": "기타 노선"
+    },
+    {
+      "key": "cityadvisor.otherLine.layer.stops",
+      "text": "기타 노선 정류장"
+    },
+    {
+      "key": "cityadvisor.otherLine.story",
+      "text": "다른 모드의 노선으로 출근합니다: {0}분."
+    },
+    {
+      "key": "cityadvisor.otherLine.help",
+      "text": "<b>기타 노선</b>\n이 노선과 숫자는 다른 모드에서 옵니다. City Advisor는 보여 주기만 하고 조언은 하지 않습니다."
+    },
+    {
+      "key": "cityadvisor.paper.event.cable",
+      "text": "새 케이블카 노선: {0}."
+    },
+    {
+      "key": "cityadvisor.paper.event.otherLine",
+      "text": "새 노선: {0}."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v251.transit.title",
+      "text": "페리와 케이블카"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v251.transit.body",
+      "text": "제 선택 모드 City Transit이 있으면 노선과 역을 표시합니다."
     }
   ]
 }

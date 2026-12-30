@@ -133,17 +133,17 @@ namespace CityAdvisor.Tests
         [Fact]
         public void ANewFerryLineIsNewsAndAFerryModThatIsAwayIsNot()
         {
-            (string, int, string)[] one = { ("mod:1", 1, "Old") };
+            (string, int, string, CityAdvisor.src.Core.Transit.TransitMode)[] one = { ("mod:1", 1, "Old", CityAdvisor.src.Core.Transit.TransitMode.Ferry) };
             var watch = new EventWatch();
             watch.Look(Month(5));                                                       // No ferry mod
             watch.Look(Month(6) with { Ferries = one });                                // The mod arrives with its lines: only notes
-            watch.Look(Month(7) with { Ferries = Array.Empty<(string, int, string)>() });   // Not ready
+            watch.Look(Month(7) with { Ferries = Array.Empty<(string, int, string, CityAdvisor.src.Core.Transit.TransitMode)>() });   // Not ready
             watch.Look(Month(8) with { Ferries = null });
-            watch.Look(Month(9) with { Ferries = one.Append(("mod:2", 2, "North")).Append(("mod:3", 3, null)).ToArray() });
+            watch.Look(Month(9) with { Ferries = one.Append(("mod:2", 2, "North", CityAdvisor.src.Core.Transit.TransitMode.Ferry)).Append(("mod:3", 3, null, CityAdvisor.src.Core.Transit.TransitMode.Ferry)).ToArray() });
             Assert.Equal(new[] { new CityEvent(9, CityEventKind.NewFerry, 2, 0.0, "North"), new CityEvent(9, CityEventKind.NewFerry, 3) }, watch.Events);
 
             var empty = new EventWatch();
-            empty.Look(Month(5) with { Ferries = Array.Empty<(string, int, string)>() });
+            empty.Look(Month(5) with { Ferries = Array.Empty<(string, int, string, CityAdvisor.src.Core.Transit.TransitMode)>() });
             empty.Look(Month(6) with { Ferries = one });
             Assert.Single(empty.Events);   // The first ferry line of the city
         }
@@ -452,7 +452,7 @@ namespace CityAdvisor.Tests
         public void TheFileKeepsThePaper()
         {
             var history = NewHistory();
-            history.Watch.Look(Month(132, School(1)) with { Residents = 900, Lines = new[] { (4, 2) }, Ferries = new[] { ("mod:\"1\"", 1, "Old") } });
+            history.Watch.Look(Month(132, School(1)) with { Residents = 900, Lines = new[] { (4, 2) }, Ferries = new[] { ("mod:\"1\"", 1, "Old", CityAdvisor.src.Core.Transit.TransitMode.Ferry) } });
             history.Watch.Look(Month(133, School(1), School(2, 3)) with { Residents = 1_000, Debt = 5.0, Flow = -1.0, Lines = new[] { (4, 2) } });
             foreach (CitySample s in Samples(11, 10_000, 12_000, levels: _ => new[] { 0, 1, 2, 3, 4, 3, 0, 0 }))
             {
@@ -472,7 +472,7 @@ namespace CityAdvisor.Tests
             Assert.True(back.Papers.Latest.Bankrupt);
             Assert.Equal(edition.Events, back.Papers.Latest.Events);
             Assert.Equal(Texts().Write(edition, "Porto").Rows, Texts().Write(back.Papers.Latest, "Porto").Rows);
-            back.Watch.Look(Month(134, School(1), School(2, 4)) with { Lines = new[] { (4, 2), (5, 3) }, Ferries = new[] { ("mod:\"1\"", 1, "Old"), ("mod:2", 2, "North") } });
+            back.Watch.Look(Month(134, School(1), School(2, 4)) with { Lines = new[] { (4, 2), (5, 3) }, Ferries = new[] { ("mod:\"1\"", 1, "Old", CityAdvisor.src.Core.Transit.TransitMode.Ferry), ("mod:2", 2, "North", CityAdvisor.src.Core.Transit.TransitMode.Ferry) } });
             Assert.Equal(new[] { CityEventKind.Expanded, CityEventKind.NewLine, CityEventKind.NewFerry }, back.Watch.Events.Where(e => e.Month == 134).Select(e => e.Kind));
         }
 

@@ -6347,6 +6347,150 @@
     {
       "key": "cityadvisor.whatsnew.v250.paper.body",
       "text": "ทุกปี: เหตุการณ์ เรื่องดี และปัญหา เปิดได้ในแท็บเมือง"
+    },
+    {
+      "key": "cityadvisor.cable.title",
+      "text": "กระเช้าลอยฟ้า ({0})"
+    },
+    {
+      "key": "cityadvisor.cable.line",
+      "text": "กระเช้าลอยฟ้า {0}"
+    },
+    {
+      "key": "cityadvisor.cable.cabins",
+      "text": "กระเช้า {0} ตู้"
+    },
+    {
+      "key": "cityadvisor.cable.stations",
+      "text": "สถานี {0} แห่ง"
+    },
+    {
+      "key": "cityadvisor.cable.interval",
+      "text": "มีกระเช้าทุก {0} นาที"
+    },
+    {
+      "key": "cityadvisor.cable.station",
+      "text": "สถานีกระเช้าลอยฟ้า"
+    },
+    {
+      "key": "cityadvisor.cable.stationClosed",
+      "text": "สถานีนี้ปิดอยู่"
+    },
+    {
+      "key": "cityadvisor.cable.layer.lines",
+      "text": "กระเช้าลอยฟ้า"
+    },
+    {
+      "key": "cityadvisor.cable.layer.stations",
+      "text": "สถานีกระเช้าลอยฟ้า"
+    },
+    {
+      "key": "cityadvisor.cable.state.noRoute",
+      "text": "ไม่มีเส้นทาง"
+    },
+    {
+      "key": "cityadvisor.cable.noRoute.title",
+      "text": "{0} ไม่มีเส้นทาง"
+    },
+    {
+      "key": "cityadvisor.cable.noRoute.cause",
+      "text": "สายเคเบิลไม่สามารถไปจากสถานีหนึ่งถึงอีกสถานีหนึ่งได้"
+    },
+    {
+      "key": "cityadvisor.cable.noRoute.fix",
+      "text": "ย้ายสถานี"
+    },
+    {
+      "key": "cityadvisor.cable.noStreet.title",
+      "text": "สถานีของ {0} ไม่มีถนน"
+    },
+    {
+      "key": "cityadvisor.cable.noStreet.cause",
+      "text": "ไม่มีถนนไปถึงสถานี ผู้คนจึงไปขึ้นกระเช้าไม่ได้"
+    },
+    {
+      "key": "cityadvisor.cable.noStreet.fix",
+      "text": "สร้างถนนไปยังสถานี แผนที่แสดงตำแหน่งไว้"
+    },
+    {
+      "key": "cityadvisor.cable.noRiders.fix",
+      "text": "ย้ายสถานีหนึ่งไปใกล้ที่อยู่อาศัย และอีกสถานีไปใกล้ที่ทำงาน หรือลบสายนี้"
+    },
+    {
+      "key": "cityadvisor.cable.story",
+      "text": "การเดินทางโดยกระเช้าลอยฟ้า: {0} นาที"
+    },
+    {
+      "key": "cityadvisor.cable.help",
+      "text": "<b>กระเช้าลอยฟ้า</b>\nสายเหล่านี้และตัวเลขมาจากม็อดขนส่งของคุณ City Advisor เพียงแสดงให้เห็น ตัวเลขที่ม็อดไม่ได้ให้จะไม่แสดง\nคลิกสายเพื่อดูบนแผนที่พร้อมสถานี เลื่อนเมาส์ไปที่สถานีเพื่อดูสายของสถานีนั้น"
+    },
+    {
+      "key": "cityadvisor.ferry.noStreetShort",
+      "text": "ไม่มีถนน"
+    },
+    {
+      "key": "cityadvisor.ferry.storyEither",
+      "text": "การเดินทางโดยเรือข้ามฟากหรือกระเช้าลอยฟ้า: {0} นาที"
+    },
+    {
+      "key": "cityadvisor.otherLine.title",
+      "text": "สายอื่น ๆ ({0})"
+    },
+    {
+      "key": "cityadvisor.otherLine.line",
+      "text": "สาย {0}"
+    },
+    {
+      "key": "cityadvisor.otherLine.vehicles",
+      "text": "ยานพาหนะ {0} คัน"
+    },
+    {
+      "key": "cityadvisor.otherLine.stops",
+      "text": "ป้าย {0} แห่ง"
+    },
+    {
+      "key": "cityadvisor.otherLine.interval",
+      "text": "มีรถทุก {0} นาที"
+    },
+    {
+      "key": "cityadvisor.otherLine.stop",
+      "text": "ป้าย"
+    },
+    {
+      "key": "cityadvisor.otherLine.stopClosed",
+      "text": "ป้ายนี้ปิดอยู่"
+    },
+    {
+      "key": "cityadvisor.otherLine.layer.lines",
+      "text": "สายอื่น ๆ"
+    },
+    {
+      "key": "cityadvisor.otherLine.layer.stops",
+      "text": "ป้ายของสายอื่น ๆ"
+    },
+    {
+      "key": "cityadvisor.otherLine.story",
+      "text": "การเดินทางโดยสายของม็อดอื่น: {0} นาที"
+    },
+    {
+      "key": "cityadvisor.otherLine.help",
+      "text": "<b>สายอื่น ๆ</b>\nสายเหล่านี้และตัวเลขมาจากม็อดอื่น City Advisor เพียงแสดงให้เห็นและไม่ให้คำแนะนำ"
+    },
+    {
+      "key": "cityadvisor.paper.event.cable",
+      "text": "สายกระเช้าลอยฟ้าใหม่: {0}"
+    },
+    {
+      "key": "cityadvisor.paper.event.otherLine",
+      "text": "สายใหม่: {0}"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v251.transit.title",
+      "text": "เรือข้ามฟากและกระเช้าลอยฟ้า"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v251.transit.body",
+      "text": "ดูสายและสถานี เมื่อมีม็อดเสริม City Transit ของฉัน"
     }
   ]
 }

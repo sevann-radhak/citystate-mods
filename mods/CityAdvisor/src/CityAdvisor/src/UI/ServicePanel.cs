@@ -816,6 +816,15 @@ namespace CityAdvisor.src.UI
                         l.Add(host.FerryText.Name(ferry));
                         l.Add(host.FerryText.Numbers(ferry));
                         l.Add(host.FerryText.TimesAndMoney(ferry));
+                        l.Add((int)ferry.Shape.Mode);   // 2.5.1
+                        l.Add(host.FerryText.Reason(ferry) ?? string.Empty);
+                        if (ferry.Shape.Id == host.HighlightLine)
+                        {
+                            for (int i = 0; i < ferry.Stops.Count; i++)
+                            {
+                                l.Add(host.FerryText.StopRow(ferry, ferry.Stops[i], i));
+                            }
+                        }
                     }
                 }
                 if (host.Filter.Contains(Category.Education) && host.PrivateSchools != null)
@@ -2512,7 +2521,8 @@ namespace CityAdvisor.src.UI
         }
 
         /// <summary>
-        /// The ferry lines of another mod, below the bus lines and with the same rows: a click shows the line on the map. Nothing without that mod.
+        /// The other-mod lines, one group per kind (ferries, cable cars, other lines), with the same rows: a click shows the line on the map.
+        /// A group with no line is not drawn. Nothing without that mod (2.5.1).
         /// </summary>
         private void FerryLegend()
         {
@@ -2522,23 +2532,37 @@ namespace CityAdvisor.src.UI
                 return;
             }
 
+            foreach (TransitMode kind in new[] { TransitMode.Ferry, TransitMode.CableCar, TransitMode.OtherLine })
+            {
+                List<OutsideLine> group = ferries.Where(f => f.Shape.Mode == kind).ToList();
+                if (group.Count > 0)
+                {
+                    FerryGroup(kind, group);
+                }
+            }
+        }
+
+        private void FerryGroup(TransitMode kind, List<OutsideLine> group)
+        {
+            LineWords words = FerryText.WordsOf(kind);
             RectTransform head = SGModUIResources.AddRow(listRows, 52f);
-            TMPro.TextMeshProUGUI title = Text(head, "<b>" + host.Text.Get(FerryKeys.Title, ferries.Count) + "</b>", 10, 8, 520, 44, 31);
+            TMPro.TextMeshProUGUI title = Text(head, "<b>" + host.Text.Get(words.Title, group.Count) + "</b>", 10, 8, 520, 44, 31);
             float helpX = 10f + Mathf.Min(title.GetPreferredValues(title.text, 10000f, 0f).x, 520f) + 14f;
-            Help(head, "ferries", FerryKeys.Help, helpX, 10f, helpX, HelpSize);
-            if (ferries.Any(f => f.Shape.Id == host.HighlightLine))
+            Help(head, "ferries" + kind, words.Help, helpX, 10f, helpX, HelpSize);
+            if (group.Any(f => f.Shape.Id == host.HighlightLine))
             {
                 int chosenId = host.HighlightLine;
                 _ = MakeButton(head, host.Text.Get(TextKeys.LegendShowAll), RowWidth - 310f, 4f, 300f, 44f, 27, () => host.FocusLine(chosenId), false);
             }
 
-            foreach (OutsideLine ferry in ferries)
+            foreach (OutsideLine ferry in group)
             {
                 int id = ferry.Shape.Id;
                 bool chosen = host.HighlightLine == id;
+                bool reason = host.FerryText.Reason(ferry) != null;
                 Color colour = new(ferry.Shape.R, ferry.Shape.G, ferry.Shape.B, 1f);
-                RectTransform row = SGModUIResources.AddRow(listRows, 146f);
-                RectTransform r = BarRow(row, 0f, RowWidth, 140f, chosen ? Palette.SelectedRow : Palette.RowBackground, chosen ? colour : null, () => host.FocusLine(id));
+                RectTransform row = SGModUIResources.AddRow(listRows, reason ? 186f : 146f);
+                RectTransform r = BarRow(row, 0f, RowWidth, reason ? 180f : 140f, chosen ? Palette.SelectedRow : Palette.RowBackground, chosen ? colour : null, () => host.FocusLine(id));
                 int width = (int)RowWidth - (chosen ? 118 : 78);
                 if (chosen)
                 {
@@ -2551,7 +2575,29 @@ namespace CityAdvisor.src.UI
                 string numbers = host.FerryText.Numbers(ferry);
                 _ = Text(r, FerryText.NeedsAction(ferry) ? Amber(numbers) : numbers, 58, 52, width, 42, 28);
                 _ = Text(r, Muted(host.FerryText.TimesAndMoney(ferry)), 58, 94, width, 40, 26);
+                if (reason)
+                {
+                    _ = Text(r, Muted(host.FerryText.Reason(ferry)), 58, 134, width, 40, 26);
+                }
                 SGModUIResources.SetTooltip(r.parent, host.Text.Get(TextKeys.LegendRowTooltip));
+                if (chosen)
+                {
+                    StopRows(ferry);
+                }
+            }
+        }
+
+        /// <summary>2.5.1: the stops of the chosen line, one row of 48 each. A click moves the camera to the stop.</summary>
+        private void StopRows(OutsideLine ferry)
+        {
+            for (int i = 0; i < ferry.Stops.Count; i++)
+            {
+                OutsideStop stop = ferry.Stops[i];
+                MapPoint at = stop.At;
+                RectTransform row = SGModUIResources.AddRow(listRows, 48f);
+                RectTransform r = BarRow(row, 58f, RowWidth - 58f, 44f, Palette.RowBackground, null, () => host.ShowStop(at));
+                string label = host.FerryText.StopRow(ferry, stop, i);
+                _ = Text(r, stop.Connected == false ? Amber(label) : label, 10, 6, (int)RowWidth - 78, 36, 26);
             }
         }
 

@@ -6347,6 +6347,150 @@
     {
       "key": "cityadvisor.whatsnew.v250.paper.body",
       "text": "毎年、出来事と良い点・問題を紹介。「都市」タブで開けます。"
+    },
+    {
+      "key": "cityadvisor.cable.title",
+      "text": "ロープウェイ ({0})"
+    },
+    {
+      "key": "cityadvisor.cable.line",
+      "text": "ロープウェイ {0}"
+    },
+    {
+      "key": "cityadvisor.cable.cabins",
+      "text": "ゴンドラ {0}"
+    },
+    {
+      "key": "cityadvisor.cable.stations",
+      "text": "駅 {0}"
+    },
+    {
+      "key": "cityadvisor.cable.interval",
+      "text": "{0} 分ごとに 1 台"
+    },
+    {
+      "key": "cityadvisor.cable.station",
+      "text": "ロープウェイ駅"
+    },
+    {
+      "key": "cityadvisor.cable.stationClosed",
+      "text": "この駅は閉まっています。"
+    },
+    {
+      "key": "cityadvisor.cable.layer.lines",
+      "text": "ロープウェイ"
+    },
+    {
+      "key": "cityadvisor.cable.layer.stations",
+      "text": "ロープウェイ駅"
+    },
+    {
+      "key": "cityadvisor.cable.state.noRoute",
+      "text": "経路なし"
+    },
+    {
+      "key": "cityadvisor.cable.noRoute.title",
+      "text": "{0} に経路がありません"
+    },
+    {
+      "key": "cityadvisor.cable.noRoute.cause",
+      "text": "ケーブルが一方の駅からもう一方へ届きません。"
+    },
+    {
+      "key": "cityadvisor.cable.noRoute.fix",
+      "text": "駅を移してください。"
+    },
+    {
+      "key": "cityadvisor.cable.noStreet.title",
+      "text": "{0} の駅に道路がありません"
+    },
+    {
+      "key": "cityadvisor.cable.noStreet.cause",
+      "text": "駅に届く道路がないため、住民はロープウェイに行けません。"
+    },
+    {
+      "key": "cityadvisor.cable.noStreet.fix",
+      "text": "駅まで道路を建設してください。場所は地図に表示されます。"
+    },
+    {
+      "key": "cityadvisor.cable.noRiders.fix",
+      "text": "一方の駅を住宅の近く、もう一方を職場の近くに移すか、路線を削除してください。"
+    },
+    {
+      "key": "cityadvisor.cable.story",
+      "text": "通勤はロープウェイで {0} 分です。"
+    },
+    {
+      "key": "cityadvisor.cable.help",
+      "text": "<b>ロープウェイ</b>\nこれらの路線と数値は交通MODから来ています。City Advisor は表示するだけです。MODが出さない数値は表示されません。\n路線をクリックすると駅とともに地図に表示されます。駅にマウスを合わせると路線がわかります。"
+    },
+    {
+      "key": "cityadvisor.ferry.noStreetShort",
+      "text": "道路なし"
+    },
+    {
+      "key": "cityadvisor.ferry.storyEither",
+      "text": "通勤はフェリーまたはロープウェイで {0} 分です。"
+    },
+    {
+      "key": "cityadvisor.otherLine.title",
+      "text": "その他の路線 ({0})"
+    },
+    {
+      "key": "cityadvisor.otherLine.line",
+      "text": "路線 {0}"
+    },
+    {
+      "key": "cityadvisor.otherLine.vehicles",
+      "text": "車両 {0}"
+    },
+    {
+      "key": "cityadvisor.otherLine.stops",
+      "text": "停留所 {0}"
+    },
+    {
+      "key": "cityadvisor.otherLine.interval",
+      "text": "{0} 分ごとに 1 台"
+    },
+    {
+      "key": "cityadvisor.otherLine.stop",
+      "text": "停留所"
+    },
+    {
+      "key": "cityadvisor.otherLine.stopClosed",
+      "text": "この停留所は閉まっています。"
+    },
+    {
+      "key": "cityadvisor.otherLine.layer.lines",
+      "text": "その他の路線"
+    },
+    {
+      "key": "cityadvisor.otherLine.layer.stops",
+      "text": "その他の路線の停留所"
+    },
+    {
+      "key": "cityadvisor.otherLine.story",
+      "text": "通勤は別のMODの路線で {0} 分です。"
+    },
+    {
+      "key": "cityadvisor.otherLine.help",
+      "text": "<b>その他の路線</b>\nこれらの路線と数値は別のMODから来ています。City Advisor は表示するだけで、助言はしません。"
+    },
+    {
+      "key": "cityadvisor.paper.event.cable",
+      "text": "新しいロープウェイ：{0}。"
+    },
+    {
+      "key": "cityadvisor.paper.event.otherLine",
+      "text": "新しい路線：{0}。"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v251.transit.title",
+      "text": "フェリーとロープウェイ"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v251.transit.body",
+      "text": "私の任意MOD City Transit があると、路線と駅を表示します。"
     }
   ]
 }

@@ -34,7 +34,7 @@ Owner rule (2026-12-28). My mods understand each other. None needs another one. 
 
 | What changes | Can touch | What to do |
 |---|---|---|
-| A new thing the player builds, buys or runs (building, vehicle, line, station) | City Advisor (lists, map, cards, advice) | Publish it, or agree that City Advisor does not show it. A new kind or `mode` needs a reader that accepts it, released first or the same day. Example: the released transit reader drops every `mode` that is not `"ferry"`, with no notice |
+| A new thing the player builds, buys or runs (building, vehicle, line, station) | City Advisor (lists, map, cards, advice) | Publish it, or agree that City Advisor does not show it. A new kind or `mode` needs a reader that accepts it, released first or the same day. Example: City Advisor 2.5.0 drops every `mode` that is not `"ferry"`, with no notice. Since 2.5.1 it reads `kind` first and shows an unknown kind as another line, with neutral words |
 | A new event the player would want to remember (a fire, a medal, a completed building) | City Advisor | Agree how it is told before the design is final |
 | Money that a mod adds or takes | City Advisor (balance, forecast) | Say whether it is in the monthly balance of the game or only in the cash |
 | A change to game buildings (removes, damages, locks or restyles a lot) | Every mod that owns or counts buildings | Check that the lot of another mod is not destroyed or counted wrong. Test them together |
@@ -56,6 +56,7 @@ A dictionary slot has one entry for each mod id.
 | `citystate.lot.v1` | `IDictionary<string, Func<int, IDictionary<string, object>>>`: (lot) | Fire Department | `mods/FireDepartment/src/FireDepartment/src/Core/SharedLists.cs` | City Advisor | `mods/CityAdvisor/src/CityAdvisor/src/Core/Outcomes/LotEvents.cs` |
 | `citystate.transit.v1` | `IDictionary<string, Func<IList<IDictionary<string, object>>>>`: one dictionary for each line | [City Transit](https://steamcommunity.com/sharedfiles/filedetails/?id=3864896912) | | City Advisor | `mods/CityAdvisor/src/CityAdvisor/src/Core/Transit/OutsideTransit.cs` |
 | `citystate.transit.household.v1` | `IDictionary<string, Func<int, bool>>`: (game path index) | [City Transit](https://steamcommunity.com/sharedfiles/filedetails/?id=3864896912) | | City Advisor | `mods/CityAdvisor/src/CityAdvisor/src/Core/Transit/OutsideTransit.cs` |
+| `citystate.transit.household.v2` | `IDictionary<string, Func<int, string>>`: (game path index); answers `"ferry"`, `"cablecar"`, another text for an other line, or null | [City Transit](https://steamcommunity.com/sharedfiles/filedetails/?id=3864896912) | | City Advisor 2.5.1 and later | `mods/CityAdvisor/src/CityAdvisor/src/Core/Transit/OutsideTransit.cs` |
 | `citystate.events.v1` | `IDictionary<string, Func<int, int, IList<IDictionary<string, object>>>>`: (first month, last month), events for the yearly newspaper | no released mod yet | | City Advisor | `mods/CityAdvisor/src/CityAdvisor/src/Core/Yearly/OutsideEvents.cs` |
 | `citystate.advisor.alerts.v1` | `Func<IDictionary<string, object>>`: alert counts, one single function | City Advisor | `mods/CityAdvisor/src/CityAdvisor/src/Core/Advice/AlertSignal.cs` | any mod | |
 
