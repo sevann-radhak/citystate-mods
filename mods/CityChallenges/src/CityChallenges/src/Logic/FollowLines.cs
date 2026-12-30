@@ -46,7 +46,9 @@ namespace CityChallenges.Logic
                 if (row == null) continue;
 
                 // No value yet (a metric that does not exist yet): a dash, never the fail value.
-                string value = texts.Get(TextKeys.WindowNow, row.Value.HasValue ? FormatValue(row.Value.Value, culture) : NoValue);
+                string number = row.Value.HasValue ? FormatValue(row.Value.Value, culture) : NoValue;
+                if (row.Value.HasValue && row.IsPercent) number = texts.Get(TextKeys.ValuePercent, number);
+                string value = texts.Get(TextKeys.WindowNow, number);
                 // A hidden row has no data: its status is shown, not the progress of an empty counter.
                 string detail = row.Hidden || string.IsNullOrEmpty(row.ProgressText) ? row.StatusText : row.ProgressText;
                 lines.Add(new FollowLine(row.Title, value, detail ?? string.Empty));

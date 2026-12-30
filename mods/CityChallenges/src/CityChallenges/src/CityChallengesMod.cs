@@ -45,6 +45,7 @@ namespace CityChallenges
             ModLog.Try("Wonders", LoadWonders);
             ModLog.Try("Landmark protection", KeptLandmarks.Publish);
             ModLog.Try("City news", CityNews.Publish);
+            ModLog.Try("City status", CityStatus.Publish);
             // Subscribed once: the game keeps the mod for the whole run.
             ModLog.Try("Month check subscription", () => SGModAPI.MonthStarted += OnMonthStarted);
             ModLog.Try("Language subscription", () => Loc.OnLanguageChanged += OnLanguageChanged);
@@ -108,7 +109,7 @@ namespace CityChallenges
         /// <summary>Escape: closes the guide or the window, whichever is open. Returns true only when one was closed.</summary>
         private static bool CloseOwnWindow()
         {
-            return WonderWindow.CloseIfOpen() || PathWindow.CloseIfOpen() || ChallengeWindow.CloseIfOpen()
+            return ChronicleWindow.CloseIfOpen() || WonderWindow.CloseIfOpen() || PathWindow.CloseIfOpen() || ChallengeWindow.CloseIfOpen()
                 || WelcomeGuide.CloseIfOpen() || WhatsNew.CloseIfOpen() || InsideView.CloseIfOpen();
         }
 

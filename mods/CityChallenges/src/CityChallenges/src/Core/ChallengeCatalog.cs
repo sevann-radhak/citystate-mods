@@ -38,7 +38,17 @@ namespace CityChallenges.Core
         /// <param name="knownMetrics">Metric names the game fills (normally <see cref="Metric.All"/>).</param>
         public static ChallengeCatalog Parse(string json, IEnumerable<string> knownMetrics)
         {
+            return Parse(json, knownMetrics, null);
+        }
+
+        /// <summary>
+        /// Same as <see cref="Parse(string, IEnumerable{string})"/>, and <paramref name="knownNeeds"/> lists the needs the game
+        /// meets. A challenge with a need that is not listed is left out without a problem: it is not in this game.
+        /// </summary>
+        public static ChallengeCatalog Parse(string json, IEnumerable<string> knownMetrics, IEnumerable<string> knownNeeds)
+        {
             var known = new HashSet<string>(knownMetrics ?? new string[0]);
+            var needs = new HashSet<string>(knownNeeds ?? new string[0]);
             var challenges = new List<ChallengeDefinition>();
             var problems = new List<string>();
 
@@ -80,6 +90,7 @@ namespace CityChallenges.Core
                 try
                 {
                     ChallengeDefinition def = ParseChallenge(item, known);
+                    if (def.Needs != null && !needs.Contains(def.Needs)) continue;
                     if (!ids.Add(def.Id)) throw new FormatException("duplicate id");
                     challenges.Add(def);
                 }
@@ -120,6 +131,27 @@ namespace CityChallenges.Core
             if (def.MaxPopulation.HasValue && def.MaxPopulation.Value < def.MinPopulation)
                 throw new FormatException("maxPop is below minPop");
 
+            object historyValue;
+            if (d.TryGetValue("history", out historyValue))
+            {
+                if (!(historyValue is bool)) throw new FormatException("'history' must be true or false");
+                def.History = (bool)historyValue;
+            }
+            object needValue;
+            if (d.TryGetValue("needs", out needValue))
+            {
+                def.Needs = needValue as string;
+                if (def.Needs == null || def.Needs.Length == 0) throw new FormatException("'needs' must be a text");
+            }
+
+            if (def.Kind == ChallengeKind.Comeback)
+            {
+                ParseComeback(d, def, known);
+                return def;
+            }
+            if (d.ContainsKey("start") || d.ContainsKey("end") || d.ContainsKey("hold"))
+                throw new FormatException("start, end and hold are for comeback challenges only");
+
             def.Also = ParseAlso(d, known);
             if (def.Also != null && def.Also.Metric == def.Metric)
                 throw new FormatException("'also' repeats the main metric");
@@ -138,7 +170,80 @@ namespace CityChallenges.Core
         {
             if (text == "race") return ChallengeKind.Race;
             if (text == "level") return ChallengeKind.Level;
-            throw new FormatException("kind must be 'race' or 'level'");
+            if (text == "comeback") return ChallengeKind.Comeback;
+            throw new FormatException("kind must be 'race', 'level' or 'comeback'");
+        }
+
+        /// <summary>
+        /// A comeback (1.7): "start" { op, goal, also? }, "end" (goal), "hold" (1 or more, for the start and the end),
+        /// and "bronze" {}, "silver" { within }, "gold" { within }. Its metric and op are the crisis metric and the end op.
+        /// </summary>
+        private static void ParseComeback(Dictionary<string, object> d, ChallengeDefinition def, ISet<string> known)
+        {
+            if (d.ContainsKey("also")) throw new FormatException("a comeback has its start condition in 'start', not 'also'");
+            if (def.MaxPopulation.HasValue) throw new FormatException("a comeback has no 'maxPop'");
+
+            object startRaw;
+            var s = d.TryGetValue("start", out startRaw) ? startRaw as Dictionary<string, object> : null;
+            if (s == null) throw new FormatException("a comeback needs a 'start' object");
+
+            var rule = new ComebackRule();
+            rule.StartOp = Operators.Parse(Text(s, "op"));
+            rule.StartGoal = Number(s, "goal");
+            object alsoRaw;
+            if (s.TryGetValue("also", out alsoRaw))
+            {
+                var a = alsoRaw as Dictionary<string, object>;
+                if (a == null) throw new FormatException("'start.also' must be an object");
+                rule.StartAlso = new Condition
+                {
+                    Metric = KnownMetric(a, "metric", known),
+                    Op = Operators.Parse(Text(a, "op")),
+                    Goal = Number(a, "goal")
+                };
+            }
+
+            rule.EndGoal = Number(d, "end");
+            if (!d.ContainsKey("hold")) throw new FormatException("a comeback needs 'hold'");
+            rule.Hold = IntOr(d, "hold", 0);
+            if (rule.Hold < 1) throw new FormatException("hold must be 1 or more");
+
+            Dictionary<string, object> bronze = ObjectOf(d, "bronze");
+            if (bronze.ContainsKey("within")) throw new FormatException("bronze has no 'within'");
+            rule.SilverWithin = WithinOf(d, "silver");
+            rule.GoldWithin = WithinOf(d, "gold");
+            if (rule.GoldWithin.Value >= rule.SilverWithin.Value)
+                throw new FormatException("gold 'within' must be less than silver 'within'");
+
+            // The start and the end must never hold for the same value. An end rule and a start rule with the same
+            // direction overlap; with opposite directions they must not reach each other.
+            bool startUp = rule.StartOp == Comparison.GreaterOrEqual || rule.StartOp == Comparison.Greater;
+            bool endUp = def.Op == Comparison.GreaterOrEqual || def.Op == Comparison.Greater;
+            if (startUp == endUp) throw new FormatException("start and end can hold for the same value");
+            if (startUp && rule.EndGoal >= rule.StartGoal) throw new FormatException("start and end can hold for the same value");
+            if (!startUp && rule.EndGoal <= rule.StartGoal) throw new FormatException("start and end can hold for the same value");
+
+            // Tiers of a comeback have no goal of their own: the rule above holds them. Hold keeps the counter's meaning.
+            def.Bronze = new Tier { Goal = 0, Hold = rule.Hold };
+            def.Silver = new Tier { Goal = 0, Hold = rule.Hold };
+            def.Gold = new Tier { Goal = 0, Hold = rule.Hold };
+            def.Comeback = rule;
+        }
+
+        private static Dictionary<string, object> ObjectOf(Dictionary<string, object> d, string name)
+        {
+            object raw;
+            var o = d.TryGetValue(name, out raw) ? raw as Dictionary<string, object> : null;
+            if (o == null) throw new FormatException("needs a '" + name + "' object");
+            return o;
+        }
+
+        private static int? WithinOf(Dictionary<string, object> d, string name)
+        {
+            Dictionary<string, object> o = ObjectOf(d, name);
+            int? within = OptionalInt(o, "within");
+            if (!within.HasValue || within.Value < 1) throw new FormatException(name + " needs 'within' of 1 or more");
+            return within;
         }
 
         private static Condition ParseAlso(Dictionary<string, object> d, ISet<string> known)

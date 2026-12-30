@@ -19,28 +19,29 @@ namespace CityChallenges.Tests
             var catalog = BasePack();
 
             Assert.Empty(catalog.Problems);
-            Assert.Equal(26, catalog.Challenges.Count);
-            Assert.Equal(26, catalog.Challenges.Select(c => c.Id).Distinct().Count());
+            Assert.Equal(36, catalog.Challenges.Count);
+            Assert.Equal(36, catalog.Challenges.Select(c => c.Id).Distinct().Count());
         }
 
         [Fact]
-        public void Base_pack_has_12_race_and_14_level_challenges_two_of_them_ferry()
+        public void Base_pack_has_12_race_and_20_level_challenges()
         {
             var catalog = BasePack();
 
             Assert.Equal(12, catalog.Challenges.Count(c => c.Kind == ChallengeKind.Race));
-            Assert.Equal(14, catalog.Challenges.Count(c => c.Kind == ChallengeKind.Level));
+            Assert.Equal(20, catalog.Challenges.Count(c => c.Kind == ChallengeKind.Level));
         }
 
         [Fact]
-        public void Base_pack_has_six_chapters_of_four_challenges_and_the_ferry_chapter_of_two()
+        public void Base_pack_has_chapters_of_four_challenges_comebacks_of_five_and_the_water_chapter_of_three()
         {
             var catalog = BasePack();
 
             var groups = catalog.Challenges.GroupBy(c => c.Chapter).ToList();
-            Assert.Equal(7, groups.Count);
-            Assert.All(groups.Where(g => g.Key != TransitRules.Chapter), g => Assert.Equal(4, g.Count()));
-            Assert.Equal(2, groups.Single(g => g.Key == TransitRules.Chapter).Count());
+            Assert.Equal(9, groups.Count);
+            Assert.All(groups.Where(g => g.Key != TransitRules.Chapter && g.Key != "comebacks"), g => Assert.Equal(4, g.Count()));
+            Assert.Equal(5, groups.Single(g => g.Key == "comebacks").Count());
+            Assert.Equal(3, groups.Single(g => g.Key == TransitRules.Chapter).Count());
         }
 
         private static void AssertRow(ChallengeCatalog c, string id, string metric, Comparison op, int minPop, int? maxPop,

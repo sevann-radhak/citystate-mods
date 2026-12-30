@@ -96,8 +96,7 @@ namespace CityChallenges.Tests
                 TextKeys.NoticePrize, TextKeys.WindowWaiting, TextKeys.WindowUnreadable, TextKeys.WindowNow,
                 TextKeys.TierBefore, TextKeys.TierAnyYear, TextKeys.TierMonths, TextKeys.TierWon, TextKeys.TierInProgress,
                 TextKeys.TierYearPassed, TextKeys.FollowAdd, TextKeys.FollowRemove, TextKeys.ChapterClosed,
-                TextKeys.ChaptersLater, TextKeys.LaterSafe, TextKeys.LaterRails, TextKeys.LaterGateway,
-                TextKeys.LaterVisitors, TextKeys.KeyWindow, TextKeys.ModName, TextKeys.MedalGold, TextKeys.MedalSilver,
+                TextKeys.ChaptersLater, TextKeys.KeyWindow, TextKeys.ModName, TextKeys.MedalGold, TextKeys.MedalSilver,
                 TextKeys.MedalBronze
             };
 

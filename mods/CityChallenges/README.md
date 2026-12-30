@@ -1,8 +1,8 @@
 # City Challenges
 
-Set goals for your city and win medals. Bronze, silver and gold medals for goals such as population, jobs, health and education, in six chapters with 24 challenges. With my mod City Transit, two ferry challenges more, in the chapter "On the water".
+Set goals for your city and win medals. Bronze, silver and gold medals for goals such as population, jobs, health and education, in eight chapters with 32 challenges.
 
-**Version:** 1.6.0 · Made for game build 27639566 (Update 2.0)
+**Version:** 1.7.0 · Made for game build 27639566 (Update 2.0)
 
 ## What it does
 
@@ -11,15 +11,13 @@ Set goals for your city and win medals. Bronze, silver and gold medals for goals
 - **City paths.** At mayor level 3 you choose a path for your city: Industry, Commerce, Middle class, Education or Traffic. Each path gives a small benefit each month. Nothing changes in your city until you choose one. You can change the path 60 months after your last choice.
 - **Interest return and festival.** With a path, a part of your debt interest comes back each month, and once a year a festival brings new residents.
 - **Follow your goals.** Follow up to three challenges. They stay on screen in a small panel, with the value now and your progress. You can drag the panel to another place.
-- **History counts.** When you open an older city, its medals from the past are counted once, in one notice.
+- **Comebacks.** Four challenges start when your city has a crisis: many abandoned buildings, unemployment, a big debt or traffic jams. End the crisis to win a medal. The faster you do it, the better the medal, and bronze has no time limit. Later you can win a better medal with a faster comeback.
+- **Steady hand.** Four challenges for a city that stays well for years: no debt, no power or water failures, few empty buildings, and busy bus lines.
+- **Unlock card.** When a monument or a landmark opens, a card shows its picture, its benefit and its price. "Build now" starts the placement. "Later" closes the card, and the Monuments window marks what is new.
+- **Chronicle.** A button in the medal window opens the story of your city by year: medals, mayor levels, paths, monuments, landmarks and comebacks. Facts without a known date are in the last group.
+- **History counts.** When you open an older city, its medals from the past are counted once, in one notice. The challenges of "Comebacks", "Steady hand" and "On the water" count from now on.
 - **You cannot lose a challenge.** A late medal is simply a smaller one.
 - **Options.** Show or hide the panel, show or hide the medal notices, turn the yearly fireworks on or off, turn the city benefits on or off (on by default), turn on the cash prize (off by default), and show the welcome guide again. A city that used cheats gets no cash prize.
-
-## New in 1.6.0
-
-- **The Great Pyramid**, a second world wonder, at mayor level 8. It needs a city path and a free, dry place of 170 x 205 m. It rises in five stages over 12 game months and pays money each month. "Look inside" shows its rooms when it is complete.
-- **City news** (with City Advisor 2.5.0 or newer, optional): the yearly newspaper tells your new medals, mayor level, path, monuments and landmarks.
-- **Ferry challenges** (with City Transit, optional): two challenges for your ferry lines. Their medals count for your mayor level.
 
 ## How to open it
 
@@ -30,9 +28,17 @@ Set goals for your city and win medals. Bronze, silver and gold medals for goals
 
 ## Monuments
 
-The Monuments are objects of the city: the Egyptian Obelisk and Stonehenge, the Easter Island Moai at mayor level 2, the Tower of Pisa at mayor level 3, and at mayor level 4 the Lighthouse of Alexandria. At mayor level 8 you can build the Great Pyramid. You place them with the Monuments window: a card that is ready shows "Choose a place". A monument can be shown or moved later. Without this mod the city still opens, and the game says that a mod is missing.
+The Monuments are objects of the city: the Egyptian Obelisk and Stonehenge, the Easter Island Moai at mayor level 2, the Tower of Pisa at mayor level 3, at mayor level 4 the Lighthouse of Alexandria, and at mayor level 8 the Great Pyramid. The Pyramid needs a free, dry place of 170 x 205 m and rises in five stages over 12 game months. When it is complete, "Look inside" shows its rooms. You place them with the Monuments window: a card that is ready shows "Choose a place". A monument can be shown or moved later. Without this mod the city still opens, and the game says that a mod is missing.
 
 **Landmark buildings.** From mayor level 6, each city path has one or two landmarks. The Brick Factory, Les Halles Market, the Wainwright Building and the Radcliffe Camera replace the look of a normal building that you choose. The Palm House and the Arc de Triomphe are placed like a monument. Before you remove the mod, press "Back to normal" on each landmark building: without the mod it is a normal building. "Back to normal" also returns the old limits of its floors and class.
+
+## With my other mods
+
+All of them are optional. Without them, nothing about them is shown.
+
+- **City Transit:** the chapter "On the water", with two challenges for ferry lines and one for as many bus lines as ferry lines.
+- **Fire Department:** one more challenge in "Comebacks", for plots that a fire emptied and that have a building again. A fire damages a landmark, but never destroys it (Fire Department 1.7.3 or newer).
+- **City Advisor 2.5.0 or newer:** the yearly newspaper tells your medals, mayor level, path, monuments, landmarks and comebacks.
 
 ## Promise
 
@@ -46,14 +52,15 @@ City Challenges reads your city and gives medals and a mayor level. It does not 
 
 ## For mod authors
 
-Facts for City Challenges 1.6.0. Questions are welcome on the Steam Workshop page.
+Facts for City Challenges 1.7.0. Questions are welcome on the Steam Workshop page.
 
 ### Monuments
 
 - Each monument is a placed object of the game. Its content ID starts with the mod ID: `6ba638cea7dc4cdfa67d78b2cd7eabe2/obelisk`, `/stonehenge`, `/moai`, `/pisa`, `/lighthouse` and `/pyramid`. The save keeps only this object, so a city opens without the mod.
-- The objects are registered with `SGModManager.AddProp` at each scene: `propSize` 6, `ParkKind.Monument`. The Lighthouse has 12 seats, the others none.
-- The object itself is an invisible flat slab. The mod draws the model, the stone foot and the flames on it. The stages of the Lighthouse change only the model, not the object.
+- The objects are registered with `SGModManager.AddProp` at each scene: `propSize` 6, `ParkKind.Monument`. The Lighthouse has 12 seats, the Pyramid 24, the others none.
+- The object itself is an invisible flat slab. The mod draws the model, the stone foot and the flames on it. The stages of the Lighthouse and of the Pyramid change only the model, not the object.
 - The mod adds no land value of its own.
+- While "Look inside" is open, the mod moves the camera and hides the alert icons. A camera jump of another mod closes the view.
 - The mod uses the first object of each ID in the city. If your mod removes it, the monument is gone and the player can build it again at the full price.
 - When the player builds or moves a monument, the mod removes the trees on its ground with `FloraMatrix`.
 
@@ -66,11 +73,20 @@ Facts for City Challenges 1.6.0. Questions are welcome on the Steam Workshop pag
 
 ### City data
 
-- Two files in the mod's own folder of the save: `city-challenges.json` (medals) and `city-rewards.json` (paths and monuments).
+- Two files in the mod's own folder of the save: `city-challenges.json` (medals and comebacks) and `city-rewards.json` (paths, monuments, the months of levels and path choices, and what the mod paid in the last 36 months). The fields of 1.7 are optional and the version numbers are the same. If you go back to 1.6 and save, the new fields are lost and the medals stay.
 - The mod changes only these values of the city: cash (price of a monument, path benefit, interest return, cash prize) and residential demand (yearly festival).
-- City news for other mods, in the AppDomain key `citystate.events.v1`: my mod ID to a function (first month, last month), at most four lines a year. Only .NET types.
-- The ferry challenges read `citystate.transit.v1`: the lines with mode `ferry` and their `riders`.
-- While "Look inside" is open, the mod moves the camera and hides the alert icons. A camera jump of another mod closes the view.
+
+### Shared data
+
+All keys are in `AppDomain.CurrentDomain.GetData`. Each one is a dictionary from a mod ID to a function, with .NET types only. A function gives a new list at each call and never throws. A value that is not known has no key.
+
+| Key | Function | What it gives |
+|---|---|---|
+| `citystate.events.v1` | `Func<int, int, IList<IDictionary<string, object>>>` | First and last month, both included. News of those months: `month`, `text`, `weight` (1 to 3), `kind`. At most four in a year |
+| `citystate.status.v1` | `Func<IList<IDictionary<string, object>>>` | The city now: rows of `kind` `mod`, `level`, `path`, `monument`, `landmark` and `medal`, with `id` and `name`. A path has `month`, `benefit` and `money` (the last payment, not when the benefits are off). A monument or a landmark has `month` and `state` (`building` or `done`) |
+| `citystate.year.v1` | `Func<int, int, IList<IDictionary<string, object>>>` | First and last month, both included. `path-money`, `monument-money` (unit `money`) and `medals` (unit `count`), with `name` and `value`. A year with a month that is not recorded, or with no money, has no money row |
+
+A month is `World.totalMonths`. The mod also reads two keys, and works without them: `citystate.transit.v1` (lines with `mode` `ferry` and their `riders`) and `citystate.lot.v1` (`state` `held`: a plot that a fire emptied).
 
 ### Patches and keys
 
@@ -84,6 +100,8 @@ Facts for City Challenges 1.6.0. Questions are welcome on the Steam Workshop pag
 - City Challenges 1.5.0 with City Advisor 2.4.0, Fire Department 1.7.2, Save Guard 1.1.0 and City Transit 1.0.1, in the game on 28 December 2026: the log has no exceptions.
 - Tested with City Advisor 2.5.0, Fire Department 1.7.3, Save Guard 1.1.0 and [City Transit](https://steamcommunity.com/sharedfiles/filedetails/?id=3864896912) 1.1.1 (all optional).
 - City Challenges 1.6.0 with City Advisor 2.5.0, Fire Department 1.7.3, Save Guard 1.1.0 and a test version of [City Transit](https://steamcommunity.com/sharedfiles/filedetails/?id=3864896912) 1.2.0 (all optional).
+- City Challenges 1.7.0 with City Advisor 2.5.0, Fire Department 1.8.0 and Save Guard 1.1.0 (all optional).
+- City Challenges 1.7.0 with City Advisor 2.5.1, Fire Department 1.8.0, [City Transit](https://steamcommunity.com/sharedfiles/filedetails/?id=3864896912) 2.1.1 and Save Guard 1.1.0 (all optional).
 
 ## Build and test
 

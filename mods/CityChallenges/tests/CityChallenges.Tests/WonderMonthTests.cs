@@ -108,6 +108,7 @@ namespace CityChallenges.Tests
         [Fact]
         public void The_ready_notice_comes_once_and_counts_the_level()
         {
+            // A city without the newWonders list (1.6 or no file): one card, the highest level.
             var state = City();
             WonderStep first = Run(state, 150, WonderPresence.Absent);
             WonderStep second = Run(state, 151, WonderPresence.Absent);
@@ -117,7 +118,7 @@ namespace CityChallenges.Tests
             Assert.Equal(4, first.Notices[0].Count);
             Assert.Equal("lighthouse", first.Notices[0].WonderId);
             Assert.Empty(second.Notices);
-            Assert.Single(state.AskedWonders);
+            Assert.Contains("lighthouse", state.AskedWonders);
         }
 
         [Fact]
@@ -136,16 +137,16 @@ namespace CityChallenges.Tests
         }
 
         [Fact]
-        public void With_notices_off_the_ready_notice_waits_and_the_records_still_change()
+        public void With_notices_off_no_card_but_the_lists_still_change()
         {
             var state = City();
             WonderStep off = Run(state, 150, WonderPresence.Absent, notices: false);
             Assert.Empty(off.Notices);
-            Assert.DoesNotContain("lighthouse", state.AskedWonders);
+            Assert.Contains("lighthouse", state.AskedWonders);
+            Assert.Contains("lighthouse", state.NewWonders);
 
             WonderStep on = Run(state, 151, WonderPresence.Absent, notices: true);
-            Assert.Single(on.Notices);
-            Assert.Equal(NoticeKind.WonderReady, on.Notices[0].Kind);
+            Assert.Empty(on.Notices);
         }
 
         [Fact]
@@ -203,24 +204,17 @@ namespace CityChallenges.Tests
         }
 
         [Fact]
-        public void A_city_of_level_5_with_a_path_gets_one_ready_notice_a_month_highest_level_first()
+        public void A_city_of_level_5_with_a_path_gets_the_whole_queue_at_once_lower_level_first()
         {
             var state = City(highest: 5);
+            state.NewWondersKnown = true;
 
             WonderStep first = Run(state, 150, All(WonderPresence.Absent));
             WonderStep second = Run(state, 151, All(WonderPresence.Absent));
-            WonderStep third = Run(state, 152, All(WonderPresence.Absent));
-            WonderStep fourth = Run(state, 153, All(WonderPresence.Absent));
-            WonderStep fifth = Run(state, 154, All(WonderPresence.Absent));
-            WonderStep sixth = Run(state, 155, All(WonderPresence.Absent));
 
-            Assert.Equal(new[] { "lighthouse" }, first.Notices.Select(n => n.WonderId).ToArray());
-            Assert.Equal(new[] { "pisa" }, second.Notices.Select(n => n.WonderId).ToArray());
-            Assert.Equal(new[] { "moai" }, third.Notices.Select(n => n.WonderId).ToArray());
-            Assert.Equal(new[] { "stonehenge" }, fourth.Notices.Select(n => n.WonderId).ToArray());
-            Assert.Equal(new[] { "obelisk" }, fifth.Notices.Select(n => n.WonderId).ToArray());
-            Assert.Empty(sixth.Notices);
-            Assert.All(new[] { first, second, third, fourth, fifth }, s => Assert.Equal(NoticeKind.WonderReady, s.Notices[0].Kind));
+            Assert.Equal(new[] { "obelisk", "stonehenge", "moai", "pisa", "lighthouse" }, first.Notices.Select(n => n.WonderId).ToArray());
+            Assert.All(first.Notices, n => Assert.Equal(NoticeKind.WonderReady, n.Kind));
+            Assert.Empty(second.Notices);
         }
 
         [Fact]
@@ -235,13 +229,14 @@ namespace CityChallenges.Tests
         }
 
         [Fact]
-        public void With_notices_off_no_monument_is_marked_as_asked()
+        public void With_notices_off_the_due_monuments_are_marked_as_asked_and_listed_as_new()
         {
             var state = City(highest: 5);
             WonderStep step = Run(state, 150, All(WonderPresence.Absent), notices: false);
 
             Assert.Empty(step.Notices);
-            Assert.Empty(state.AskedWonders);
+            Assert.Equal(5, state.AskedWonders.Count);
+            Assert.Equal(5, state.NewWonders.Count);
         }
     }
 }

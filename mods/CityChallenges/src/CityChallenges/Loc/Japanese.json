@@ -373,22 +373,6 @@
       "text": "{0}か月間"
     },
     {
-      "key": "cc_later.safe",
-      "text": "安全な都市"
-    },
-    {
-      "key": "cc_later.rails",
-      "text": "レール上"
-    },
-    {
-      "key": "cc_later.gateway",
-      "text": "ゲートウェイ"
-    },
-    {
-      "key": "cc_later.visitors",
-      "text": "訪問者の都市"
-    },
-    {
       "key": "cc_key.window",
       "text": "City Challengesのウィンドウ"
     },
@@ -398,7 +382,7 @@
     },
     {
       "key": "cc_guide.1",
-      "text": "24の挑戦でブロンズ、シルバー、ゴールドのメダルを獲得しましょう。モードバーのメダルボタンをクリックします。"
+      "text": "32の挑戦でブロンズ、シルバー、ゴールドのメダルを獲得しましょう。モードバーのメダルボタンをクリックします。"
     },
     {
       "key": "cc_guide.2",
@@ -518,15 +502,15 @@
     },
     {
       "key": "cc_whatsnew.1",
-      "text": "新機能: 市長レベル8の世界の不思議、大ピラミッド。5段階で建ち、完成後は内部を見られます。"
+      "text": "新機能: 8つの挑戦。都市を危機から救うか、何年も安定させましょう。"
     },
     {
       "key": "cc_whatsnew.from15",
-      "text": "任意の自作MODとの連携も追加: City Transitでフェリーの挑戦が2つ、City Advisorの新聞にメダルが載ります。"
+      "text": "新機能もあります: 市長レベル8の大ピラミッド、解放した建物ごとのカード、都市の年代記。"
     },
     {
       "key": "cc_whatsnew.from14",
-      "text": "新機能もあります: 市長レベル6から、都市の道のランドマーク。記念碑は毎月お金を生みます。"
+      "text": "新機能もあります: 市長レベル6からの都市の道のランドマーク、大ピラミッド、都市の年代記。"
     },
     {
       "key": "cc_path.locked",
@@ -725,10 +709,6 @@
       "text": "収入になるランドマークは1つだけです。"
     },
     {
-      "key": "cc_notice.wonderReady",
-      "text": "市長レベル{0}: 建設できます: {1}"
-    },
-    {
       "key": "cc_notice.wonderDone",
       "text": "都市が世界の不思議を完成させました: {0}"
     },
@@ -773,20 +753,16 @@
       "text": "公園では記念碑として数えられます。"
     },
     {
-      "key": "cc_notice.monumentReady",
-      "text": "新しい記念碑を建設できます: {0}"
-    },
-    {
       "key": "cc_whatsnew.older",
-      "text": "新機能もあります: レベル3からの都市の道、レベル6からのランドマーク、4つの記念碑、アレクサンドリアの灯台。"
+      "text": "新機能もあります: 市長レベル3からの都市の道、4つの記念碑、ランドマーク、2つの世界の不思議。"
     },
     {
       "key": "cc_whatsnew.from13",
-      "text": "新機能もあります: モアイ、ピサの斜塔、レベル6からのランドマーク。記念碑は毎月お金を生みます。"
+      "text": "新機能もあります: モアイ、ピサの斜塔、ランドマーク、大ピラミッド、記念碑の毎月の収入。"
     },
     {
       "key": "cc_whatsnew.from12",
-      "text": "新機能もあります: 4つの記念碑、アレクサンドリアの灯台、レベル6からのランドマーク。記念碑は毎月お金を生みます。"
+      "text": "新機能もあります: 4つの記念碑、2つの世界の不思議、ランドマーク。記念碑は毎月お金を生みます。"
     },
     {
       "key": "cc_landmark.kind",
@@ -893,10 +869,6 @@
       "text": "確認（返金なし）"
     },
     {
-      "key": "cc_notice.landmarkReady",
-      "text": "市長レベル{0}: 道のランドマークを建てられます: {1}"
-    },
-    {
       "key": "cc_notice.landmarkDone",
       "text": "都市がランドマークを完成させました: {0}"
     },
@@ -971,6 +943,222 @@
     {
       "key": "cc_news.medals",
       "text": "今年の新しいメダル：金{0}、銀{1}、銅{2}。"
+    },
+    {
+      "key": "cc_chapter.comebacks.name",
+      "text": "復活"
+    },
+    {
+      "key": "cc_chapter.steady-hand.name",
+      "text": "堅実な手腕"
+    },
+    {
+      "key": "cc_challenge.lifeback.name",
+      "text": "活気が戻る"
+    },
+    {
+      "key": "cc_challenge.lifeback.description",
+      "text": "8％以上の放棄された建物を2％まで減らす。"
+    },
+    {
+      "key": "cc_challenge.workback.name",
+      "text": "仕事に復帰"
+    },
+    {
+      "key": "cc_challenge.workback.description",
+      "text": "12％以上の失業率を6％まで下げる。"
+    },
+    {
+      "key": "cc_challenge.debtback.name",
+      "text": "赤字からの脱出"
+    },
+    {
+      "key": "cc_challenge.debtback.description",
+      "text": "都市のGDPの40％以上の借金をすべて返済する。"
+    },
+    {
+      "key": "cc_challenge.moveback.name",
+      "text": "再び流れる街"
+    },
+    {
+      "key": "cc_challenge.moveback.description",
+      "text": "35未満の交通の流れを55まで上げる。"
+    },
+    {
+      "key": "cc_challenge.nodebt.name",
+      "text": "借金のない年月"
+    },
+    {
+      "key": "cc_challenge.nodebt.description",
+      "text": "12、36、60か月連続で借金をゼロに保つ。"
+    },
+    {
+      "key": "cc_challenge.alwayson.name",
+      "text": "止まらない街"
+    },
+    {
+      "key": "cc_challenge.alwayson.description",
+      "text": "12、36、60か月連続で電気と水道が一度も止まらない。"
+    },
+    {
+      "key": "cc_challenge.lived.name",
+      "text": "空き建物なし"
+    },
+    {
+      "key": "cc_challenge.lived.description",
+      "text": "放棄された建物を2％、1％、0.5％以下に12か月間保つ。"
+    },
+    {
+      "key": "cc_challenge.buslines.name",
+      "text": "乗客を待つバス"
+    },
+    {
+      "key": "cc_challenge.buslines.description",
+      "text": "それぞれ乗客50人以上のバス路線を1、3、6本運行する。"
+    },
+    {
+      "key": "cc_unlock.path",
+      "text": "{0}の道は{2}%の代わりに{1}%を支払います。"
+    },
+    {
+      "key": "cc_unlock.build",
+      "text": "今すぐ建設"
+    },
+    {
+      "key": "cc_unlock.later",
+      "text": "後で"
+    },
+    {
+      "key": "cc_unlock.title",
+      "text": "新着：市長レベル{0}"
+    },
+    {
+      "key": "cc_unlock.new",
+      "text": "新着"
+    },
+    {
+      "key": "cc_news.comeback",
+      "text": "復活：{0}（{1}か月後）。"
+    },
+    {
+      "key": "cc_comeback.none",
+      "text": "今は危機がありません。危機が来ると、この挑戦が始まります。"
+    },
+    {
+      "key": "cc_comeback.month",
+      "text": "危機{0}か月目"
+    },
+    {
+      "key": "cc_comeback.recovering",
+      "text": "回復中：{1}か月中{0}か月"
+    },
+    {
+      "key": "cc_comeback.again",
+      "text": "メダル獲得済み。より早い復活で上のメダルを狙えます。"
+    },
+    {
+      "key": "cc_tier.within",
+      "text": "{0}か月以内"
+    },
+    {
+      "key": "cc_challenge.landwater.name",
+      "text": "陸と水"
+    },
+    {
+      "key": "cc_challenge.landwater.description",
+      "text": "乗客のいるバス路線とフェリー路線を、それぞれ1、2、3本。"
+    },
+    {
+      "key": "cc_challenge.rebuilt.name",
+      "text": "灰の中から"
+    },
+    {
+      "key": "cc_challenge.rebuilt.description",
+      "text": "火災で空き地になり、再び建物が建った区画。"
+    },
+    {
+      "key": "cc_chronicle.open",
+      "text": "年代記"
+    },
+    {
+      "key": "cc_chronicle.title",
+      "text": "市長の年代記"
+    },
+    {
+      "key": "cc_chronicle.empty",
+      "text": "最初のメダルから物語が始まります。"
+    },
+    {
+      "key": "cc_chronicle.before",
+      "text": "年代記の前"
+    },
+    {
+      "key": "cc_chronicle.month",
+      "text": "{0}月"
+    },
+    {
+      "key": "cc_chronicle.medal",
+      "text": "{0}：{1}"
+    },
+    {
+      "key": "cc_chronicle.history",
+      "text": "履歴から"
+    },
+    {
+      "key": "cc_chronicle.level",
+      "text": "市長レベル{0}：{1}"
+    },
+    {
+      "key": "cc_chronicle.path",
+      "text": "選んだ道：{0}"
+    },
+    {
+      "key": "cc_chronicle.started",
+      "text": "着工：{0}"
+    },
+    {
+      "key": "cc_chronicle.done",
+      "text": "完成：{0}"
+    },
+    {
+      "key": "cc_chronicle.crisis",
+      "text": "危機の始まり：{0}"
+    },
+    {
+      "key": "cc_chronicle.comeback",
+      "text": "復活：{0}（{1}か月後）"
+    },
+    {
+      "key": "cc_year.path",
+      "text": "都市の道の収入"
+    },
+    {
+      "key": "cc_year.monuments",
+      "text": "記念碑の収入"
+    },
+    {
+      "key": "cc_year.medals",
+      "text": "獲得したメダル"
+    },
+    {
+      "key": "cc_tier.anyTime",
+      "text": "いつでも"
+    },
+    {
+      "key": "cc_tier.tooLate",
+      "text": "今回は間に合いません"
+    },
+    {
+      "key": "cc_whatsnew.from16",
+      "text": "新機能もあります: 解放した建物ごとの画像カードと、都市の功績をすべて記す年代記。"
+    },
+    {
+      "key": "cc_value.percent",
+      "text": "{0}％"
+    },
+    {
+      "key": "cc_tier.each",
+      "text": "各{0}本"
     }
   ]
 }

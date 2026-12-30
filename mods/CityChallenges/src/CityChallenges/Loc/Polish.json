@@ -373,22 +373,6 @@
       "text": "przez {0} miesięcy"
     },
     {
-      "key": "cc_later.safe",
-      "text": "Bezpieczne miasto"
-    },
-    {
-      "key": "cc_later.rails",
-      "text": "Na torach"
-    },
-    {
-      "key": "cc_later.gateway",
-      "text": "Brama"
-    },
-    {
-      "key": "cc_later.visitors",
-      "text": "Miasto odwiedzających"
-    },
-    {
       "key": "cc_key.window",
       "text": "Okno City Challenges"
     },
@@ -398,7 +382,7 @@
     },
     {
       "key": "cc_guide.1",
-      "text": "Zdobywaj medale brązowe, srebrne i złote w 24 wyzwaniach. Kliknij przycisk medalu na pasku modów."
+      "text": "Zdobywaj medale brązowe, srebrne i złote w 32 wyzwaniach. Kliknij przycisk medalu na pasku modów."
     },
     {
       "key": "cc_guide.2",
@@ -518,15 +502,15 @@
     },
     {
       "key": "cc_whatsnew.1",
-      "text": "Nowość: Wielka Piramida, cud świata na poziomie burmistrza 8. Powstaje w pięciu etapach, a potem możesz zajrzeć do środka."
+      "text": "Nowość: osiem wyzwań. Wyprowadź miasto z kryzysu albo utrzymaj je stabilne przez lata."
     },
     {
       "key": "cc_whatsnew.from15",
-      "text": "Także nowe, z moimi opcjonalnymi modami: dwa wyzwania promowe z City Transit i Twoje medale w gazecie City Advisor."
+      "text": "Także nowe: Wielka Piramida na poziomie burmistrza 8, karta każdego odblokowanego budynku i kronika Twojego miasta."
     },
     {
       "key": "cc_whatsnew.from14",
-      "text": "Także nowe: słynne budynki dla ścieżki miasta, od poziomu burmistrza 6. Pomniki przynoszą pieniądze co miesiąc."
+      "text": "Także nowe: słynne budynki dla ścieżki miasta, od poziomu burmistrza 6, Wielka Piramida i kronika Twojego miasta."
     },
     {
       "key": "cc_path.locked",
@@ -725,10 +709,6 @@
       "text": "Tylko jeden słynny budynek przynosi dochód."
     },
     {
-      "key": "cc_notice.wonderReady",
-      "text": "Poziom burmistrza {0}: możesz zbudować: {1}"
-    },
-    {
       "key": "cc_notice.wonderDone",
       "text": "Twoje miasto ukończyło cud świata: {0}"
     },
@@ -773,20 +753,16 @@
       "text": "W parku liczy się jako pomnik."
     },
     {
-      "key": "cc_notice.monumentReady",
-      "text": "Możesz zbudować nowy pomnik: {0}"
-    },
-    {
       "key": "cc_whatsnew.older",
-      "text": "Także nowe: ścieżki miasta od poziomu 3, słynne budynki od poziomu 6, cztery pomniki i Latarnia Morska w Aleksandrii."
+      "text": "Także nowe: ścieżki miasta od poziomu burmistrza 3, cztery pomniki, słynne budynki i dwa cuda świata."
     },
     {
       "key": "cc_whatsnew.from13",
-      "text": "Także nowe: Moai, Krzywa Wieża w Pizie i, od poziomu 6, słynne budynki. Pomniki przynoszą pieniądze co miesiąc."
+      "text": "Także nowe: Moai, Krzywa Wieża w Pizie, słynne budynki, Wielka Piramida i comiesięczne pieniądze z pomników."
     },
     {
       "key": "cc_whatsnew.from12",
-      "text": "Także nowe: cztery pomniki, Latarnia Morska w Aleksandrii i, od poziomu 6, słynne budynki. Pomniki przynoszą pieniądze co miesiąc."
+      "text": "Także nowe: cztery pomniki, dwa cuda świata i słynne budynki. Pomniki przynoszą pieniądze co miesiąc."
     },
     {
       "key": "cc_landmark.kind",
@@ -893,10 +869,6 @@
       "text": "Tak, bez zwrotu"
     },
     {
-      "key": "cc_notice.landmarkReady",
-      "text": "Poziom burmistrza {0}: możesz zbudować słynny budynek swojej ścieżki: {1}"
-    },
-    {
       "key": "cc_notice.landmarkDone",
       "text": "Twoje miasto ukończyło słynny budynek: {0}"
     },
@@ -971,6 +943,222 @@
     {
       "key": "cc_news.medals",
       "text": "Nowe medale w tym roku: złote {0}, srebrne {1}, brązowe {2}."
+    },
+    {
+      "key": "cc_chapter.comebacks.name",
+      "text": "Powroty"
+    },
+    {
+      "key": "cc_chapter.steady-hand.name",
+      "text": "Pewna ręka"
+    },
+    {
+      "key": "cc_challenge.lifeback.name",
+      "text": "Życie wraca"
+    },
+    {
+      "key": "cc_challenge.lifeback.description",
+      "text": "Zmniejsz odsetek opuszczonych budynków z 8 % lub więcej do 2 %."
+    },
+    {
+      "key": "cc_challenge.workback.name",
+      "text": "Powrót do pracy"
+    },
+    {
+      "key": "cc_challenge.workback.description",
+      "text": "Obniż bezrobocie z 12 % lub więcej do 6 %."
+    },
+    {
+      "key": "cc_challenge.debtback.name",
+      "text": "Wyjście z długów"
+    },
+    {
+      "key": "cc_challenge.debtback.description",
+      "text": "Spłać w całości dług wynoszący 40 % PKB miasta lub więcej."
+    },
+    {
+      "key": "cc_challenge.moveback.name",
+      "text": "Znów w ruchu"
+    },
+    {
+      "key": "cc_challenge.moveback.description",
+      "text": "Podnieś przepływ ruchu z poniżej 35 do 55."
+    },
+    {
+      "key": "cc_challenge.nodebt.name",
+      "text": "Lata bez długu"
+    },
+    {
+      "key": "cc_challenge.nodebt.description",
+      "text": "Nie miej długów przez 12, 36 i 60 miesięcy z rzędu."
+    },
+    {
+      "key": "cc_challenge.alwayson.name",
+      "text": "Zawsze włączone"
+    },
+    {
+      "key": "cc_challenge.alwayson.description",
+      "text": "Prąd i woda nie zawodzą przez 12, 36 i 60 miesięcy z rzędu."
+    },
+    {
+      "key": "cc_challenge.lived.name",
+      "text": "Bez pustych budynków"
+    },
+    {
+      "key": "cc_challenge.lived.description",
+      "text": "Opuszczone budynki: 2 %, 1 % lub 0,5 % albo mniej przez 12 miesięcy."
+    },
+    {
+      "key": "cc_challenge.buslines.name",
+      "text": "Otwarte dla pasażerów"
+    },
+    {
+      "key": "cc_challenge.buslines.description",
+      "text": "Prowadź 1, 3 lub 6 linii autobusowych, każda z 50 pasażerami lub więcej."
+    },
+    {
+      "key": "cc_unlock.path",
+      "text": "Twoja ścieżka {0} płaci {1} % zamiast {2} %."
+    },
+    {
+      "key": "cc_unlock.build",
+      "text": "Buduj teraz"
+    },
+    {
+      "key": "cc_unlock.later",
+      "text": "Później"
+    },
+    {
+      "key": "cc_unlock.title",
+      "text": "Nowość: poziom burmistrza {0}"
+    },
+    {
+      "key": "cc_unlock.new",
+      "text": "Nowe"
+    },
+    {
+      "key": "cc_news.comeback",
+      "text": "Znów na nogach: {0}, miesiące: {1}."
+    },
+    {
+      "key": "cc_comeback.none",
+      "text": "Teraz nie ma kryzysu. Gdy nadejdzie, to wyzwanie się zacznie."
+    },
+    {
+      "key": "cc_comeback.month",
+      "text": "Miesiąc kryzysu: {0}"
+    },
+    {
+      "key": "cc_comeback.recovering",
+      "text": "Poprawa: {0} z {1} miesięcy"
+    },
+    {
+      "key": "cc_comeback.again",
+      "text": "Medal zdobyty. Szybszy powrót może go ulepszyć."
+    },
+    {
+      "key": "cc_tier.within",
+      "text": "w {0} miesięcy lub mniej"
+    },
+    {
+      "key": "cc_challenge.landwater.name",
+      "text": "Ląd i woda"
+    },
+    {
+      "key": "cc_challenge.landwater.description",
+      "text": "Tyle samo linii autobusowych i promowych z pasażerami: po 1, 2 lub 3."
+    },
+    {
+      "key": "cc_challenge.rebuilt.name",
+      "text": "Z popiołów"
+    },
+    {
+      "key": "cc_challenge.rebuilt.description",
+      "text": "Działki opróżnione przez pożar, na których znów stoi budynek."
+    },
+    {
+      "key": "cc_chronicle.open",
+      "text": "Kronika"
+    },
+    {
+      "key": "cc_chronicle.title",
+      "text": "Kronika burmistrza"
+    },
+    {
+      "key": "cc_chronicle.empty",
+      "text": "Twój pierwszy medal rozpocznie tę historię."
+    },
+    {
+      "key": "cc_chronicle.before",
+      "text": "Przed kroniką"
+    },
+    {
+      "key": "cc_chronicle.month",
+      "text": "Miesiąc {0}"
+    },
+    {
+      "key": "cc_chronicle.medal",
+      "text": "{0}: medal {1}"
+    },
+    {
+      "key": "cc_chronicle.history",
+      "text": "z historii"
+    },
+    {
+      "key": "cc_chronicle.level",
+      "text": "Poziom burmistrza {0}: {1}"
+    },
+    {
+      "key": "cc_chronicle.path",
+      "text": "Wybrana ścieżka: {0}"
+    },
+    {
+      "key": "cc_chronicle.started",
+      "text": "Początek budowy: {0}"
+    },
+    {
+      "key": "cc_chronicle.done",
+      "text": "Ukończono: {0}"
+    },
+    {
+      "key": "cc_chronicle.crisis",
+      "text": "Początek kryzysu: {0}"
+    },
+    {
+      "key": "cc_chronicle.comeback",
+      "text": "Znów na nogach: {0}, miesiące: {1}"
+    },
+    {
+      "key": "cc_year.path",
+      "text": "Dochód ze ścieżki"
+    },
+    {
+      "key": "cc_year.monuments",
+      "text": "Dochód z pomników"
+    },
+    {
+      "key": "cc_year.medals",
+      "text": "Zdobyte medale"
+    },
+    {
+      "key": "cc_tier.anyTime",
+      "text": "w dowolnym czasie"
+    },
+    {
+      "key": "cc_tier.tooLate",
+      "text": "tym razem za późno"
+    },
+    {
+      "key": "cc_whatsnew.from16",
+      "text": "Także nowe: karta z obrazem każdego odblokowanego budynku i kronika wszystkiego, co osiągnęło Twoje miasto."
+    },
+    {
+      "key": "cc_value.percent",
+      "text": "{0} %"
+    },
+    {
+      "key": "cc_tier.each",
+      "text": "po {0}"
     }
   ]
 }

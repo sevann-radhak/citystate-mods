@@ -373,22 +373,6 @@
       "text": "pendant {0} mois"
     },
     {
-      "key": "cc_later.safe",
-      "text": "Ville sûre"
-    },
-    {
-      "key": "cc_later.rails",
-      "text": "Sur des rails"
-    },
-    {
-      "key": "cc_later.gateway",
-      "text": "Porte d'entrée"
-    },
-    {
-      "key": "cc_later.visitors",
-      "text": "Ville de visiteurs"
-    },
-    {
       "key": "cc_key.window",
       "text": "Fenêtre City Challenges"
     },
@@ -398,7 +382,7 @@
     },
     {
       "key": "cc_guide.1",
-      "text": "Gagnez des médailles de bronze, d'argent et d'or dans 24 défis. Cliquez sur le bouton médaille de la barre des mods."
+      "text": "Gagnez des médailles de bronze, d'argent et d'or dans 32 défis. Cliquez sur le bouton médaille de la barre des mods."
     },
     {
       "key": "cc_guide.2",
@@ -518,15 +502,15 @@
     },
     {
       "key": "cc_whatsnew.1",
-      "text": "Nouveau : la Grande Pyramide, une merveille du monde au niveau de maire 8. Elle s'élève en cinq étapes, puis vous pouvez voir l'intérieur."
+      "text": "Nouveau : huit défis. Sortez votre ville d'une crise, ou gardez-la stable pendant des années."
     },
     {
       "key": "cc_whatsnew.from15",
-      "text": "Aussi nouveau, avec mes mods optionnels : deux défis de ferry avec City Transit, et vos médailles dans le journal de City Advisor."
+      "text": "Aussi nouveau : la Grande Pyramide au niveau de maire 8, une carte pour chaque bâtiment débloqué et une chronique de votre ville."
     },
     {
       "key": "cc_whatsnew.from14",
-      "text": "Aussi nouveau : des bâtiments emblématiques pour votre parcours, dès le niveau de maire 6. Les monuments rapportent de l'argent chaque mois."
+      "text": "Aussi nouveau : des bâtiments emblématiques pour votre parcours, dès le niveau de maire 6, la Grande Pyramide et une chronique de votre ville."
     },
     {
       "key": "cc_path.locked",
@@ -725,10 +709,6 @@
       "text": "Un seul bâtiment emblématique rapporte des revenus."
     },
     {
-      "key": "cc_notice.wonderReady",
-      "text": "Niveau de maire {0} : vous pouvez construire : {1}"
-    },
-    {
       "key": "cc_notice.wonderDone",
       "text": "Votre ville a terminé une merveille du monde : {0}"
     },
@@ -773,20 +753,16 @@
       "text": "Dans un parc, il compte comme monument."
     },
     {
-      "key": "cc_notice.monumentReady",
-      "text": "Vous pouvez construire un nouveau monument : {0}"
-    },
-    {
       "key": "cc_whatsnew.older",
-      "text": "Aussi nouveau : les parcours dès le niveau 3, des bâtiments emblématiques dès le niveau 6, quatre monuments et le Phare d'Alexandrie."
+      "text": "Aussi nouveau : les parcours dès le niveau de maire 3, quatre monuments, des bâtiments emblématiques et deux merveilles du monde."
     },
     {
       "key": "cc_whatsnew.from13",
-      "text": "Aussi nouveau : le Moaï, la tour de Pise et, dès le niveau 6, des bâtiments emblématiques. Les monuments rapportent chaque mois."
+      "text": "Aussi nouveau : les Moaï, la tour de Pise, des bâtiments emblématiques, la Grande Pyramide et l'argent mensuel des monuments."
     },
     {
       "key": "cc_whatsnew.from12",
-      "text": "Aussi nouveau : quatre monuments, le Phare d'Alexandrie et, dès le niveau 6, des bâtiments emblématiques. Les monuments rapportent chaque mois."
+      "text": "Aussi nouveau : quatre monuments, deux merveilles du monde et des bâtiments emblématiques. Les monuments rapportent chaque mois."
     },
     {
       "key": "cc_landmark.kind",
@@ -893,10 +869,6 @@
       "text": "Oui, sans remboursement"
     },
     {
-      "key": "cc_notice.landmarkReady",
-      "text": "Niveau de maire {0} : vous pouvez construire un bâtiment emblématique de votre parcours : {1}"
-    },
-    {
       "key": "cc_notice.landmarkDone",
       "text": "Votre ville a terminé un bâtiment emblématique : {0}"
     },
@@ -971,6 +943,222 @@
     {
       "key": "cc_news.medals",
       "text": "Nouvelles médailles cette année : {0} d'or, {1} d'argent, {2} de bronze."
+    },
+    {
+      "key": "cc_chapter.comebacks.name",
+      "text": "Retours"
+    },
+    {
+      "key": "cc_chapter.steady-hand.name",
+      "text": "Main ferme"
+    },
+    {
+      "key": "cc_challenge.lifeback.name",
+      "text": "La vie revient"
+    },
+    {
+      "key": "cc_challenge.lifeback.description",
+      "text": "Faites passer les bâtiments abandonnés de 8 % ou plus à 2 %."
+    },
+    {
+      "key": "cc_challenge.workback.name",
+      "text": "Retour au travail"
+    },
+    {
+      "key": "cc_challenge.workback.description",
+      "text": "Faites passer le chômage de 12 % ou plus à 6 %."
+    },
+    {
+      "key": "cc_challenge.debtback.name",
+      "text": "Sortie du rouge"
+    },
+    {
+      "key": "cc_challenge.debtback.description",
+      "text": "Remboursez toute une dette de 40 % du PIB de la ville ou plus."
+    },
+    {
+      "key": "cc_challenge.moveback.name",
+      "text": "De nouveau en mouvement"
+    },
+    {
+      "key": "cc_challenge.moveback.description",
+      "text": "Faites passer la fluidité du trafic de moins de 35 à 55."
+    },
+    {
+      "key": "cc_challenge.nodebt.name",
+      "text": "Des années sans dette"
+    },
+    {
+      "key": "cc_challenge.nodebt.description",
+      "text": "N'ayez aucune dette pendant 12, 36 et 60 mois de suite."
+    },
+    {
+      "key": "cc_challenge.alwayson.name",
+      "text": "Toujours allumée"
+    },
+    {
+      "key": "cc_challenge.alwayson.description",
+      "text": "L'électricité et l'eau ne manquent jamais pendant 12, 36 et 60 mois de suite."
+    },
+    {
+      "key": "cc_challenge.lived.name",
+      "text": "Aucun bâtiment vide"
+    },
+    {
+      "key": "cc_challenge.lived.description",
+      "text": "Bâtiments abandonnés : 2 %, 1 % ou 0,5 % ou moins pendant 12 mois."
+    },
+    {
+      "key": "cc_challenge.buslines.name",
+      "text": "Ouvert aux passagers"
+    },
+    {
+      "key": "cc_challenge.buslines.description",
+      "text": "Ayez 1, 3 ou 6 lignes de bus avec 50 passagers ou plus chacune."
+    },
+    {
+      "key": "cc_unlock.path",
+      "text": "Votre parcours {0} rapporte {1} % au lieu de {2} %."
+    },
+    {
+      "key": "cc_unlock.build",
+      "text": "Construire"
+    },
+    {
+      "key": "cc_unlock.later",
+      "text": "Plus tard"
+    },
+    {
+      "key": "cc_unlock.title",
+      "text": "Nouveau : niveau de maire {0}"
+    },
+    {
+      "key": "cc_unlock.new",
+      "text": "Nouveau"
+    },
+    {
+      "key": "cc_news.comeback",
+      "text": "De nouveau debout : {0}, après {1} mois."
+    },
+    {
+      "key": "cc_comeback.none",
+      "text": "Pas de crise en ce moment. S'il en vient une, ce défi commence."
+    },
+    {
+      "key": "cc_comeback.month",
+      "text": "Mois {0} de la crise"
+    },
+    {
+      "key": "cc_comeback.recovering",
+      "text": "Reprise : {0} mois sur {1}"
+    },
+    {
+      "key": "cc_comeback.again",
+      "text": "Médaille gagnée. Un retour plus rapide peut l'améliorer."
+    },
+    {
+      "key": "cc_tier.within",
+      "text": "en {0} mois ou moins"
+    },
+    {
+      "key": "cc_challenge.landwater.name",
+      "text": "Terre et eau"
+    },
+    {
+      "key": "cc_challenge.landwater.description",
+      "text": "Autant de lignes de bus que de ferry avec des passagers : 1, 2 ou 3 de chaque."
+    },
+    {
+      "key": "cc_challenge.rebuilt.name",
+      "text": "Des cendres"
+    },
+    {
+      "key": "cc_challenge.rebuilt.description",
+      "text": "Terrains vidés par un incendie qui ont de nouveau un bâtiment."
+    },
+    {
+      "key": "cc_chronicle.open",
+      "text": "Chronique"
+    },
+    {
+      "key": "cc_chronicle.title",
+      "text": "La chronique du maire"
+    },
+    {
+      "key": "cc_chronicle.empty",
+      "text": "Votre première médaille commence l'histoire."
+    },
+    {
+      "key": "cc_chronicle.before",
+      "text": "Avant la chronique"
+    },
+    {
+      "key": "cc_chronicle.month",
+      "text": "Mois {0}"
+    },
+    {
+      "key": "cc_chronicle.medal",
+      "text": "{0} : médaille {1}"
+    },
+    {
+      "key": "cc_chronicle.history",
+      "text": "de l'historique"
+    },
+    {
+      "key": "cc_chronicle.level",
+      "text": "Niveau de maire {0} : {1}"
+    },
+    {
+      "key": "cc_chronicle.path",
+      "text": "Parcours choisi : {0}"
+    },
+    {
+      "key": "cc_chronicle.started",
+      "text": "Chantier commencé : {0}"
+    },
+    {
+      "key": "cc_chronicle.done",
+      "text": "Chantier terminé : {0}"
+    },
+    {
+      "key": "cc_chronicle.crisis",
+      "text": "Une crise a commencé : {0}"
+    },
+    {
+      "key": "cc_chronicle.comeback",
+      "text": "De nouveau debout : {0}, après {1} mois"
+    },
+    {
+      "key": "cc_year.path",
+      "text": "Revenus du parcours"
+    },
+    {
+      "key": "cc_year.monuments",
+      "text": "Revenus des monuments"
+    },
+    {
+      "key": "cc_year.medals",
+      "text": "Médailles gagnées"
+    },
+    {
+      "key": "cc_tier.anyTime",
+      "text": "à tout moment"
+    },
+    {
+      "key": "cc_tier.tooLate",
+      "text": "trop tard cette fois"
+    },
+    {
+      "key": "cc_whatsnew.from16",
+      "text": "Aussi nouveau : une carte illustrée pour chaque bâtiment débloqué, et une chronique de tout ce que votre ville a accompli."
+    },
+    {
+      "key": "cc_value.percent",
+      "text": "{0} %"
+    },
+    {
+      "key": "cc_tier.each",
+      "text": "{0} de chaque"
     }
   ]
 }

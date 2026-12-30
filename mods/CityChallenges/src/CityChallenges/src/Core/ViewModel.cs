@@ -16,8 +16,17 @@ namespace CityChallenges.Core
     public sealed class TierRow
     {
         public MedalLevel Level { get; set; }
+
+        /// <summary>1.7: a comeback tier. Its time is "in N months or less" (silver, gold), or any year (bronze).</summary>
+        public bool IsComeback { get; set; }
+
+        /// <summary>1.7: the months of a comeback tier for silver and gold. Null for bronze.</summary>
+        public int? Within { get; set; }
         public TierStatus Status { get; set; }
         public double Goal { get; set; }
+
+        /// <summary>The tier needs its goal of each kind of line (land and water): the window shows the goal.</summary>
+        public bool GoalOfEach { get; set; }
         public int Hold { get; set; }
         public int? BeforeYear { get; set; }
         public int Counter { get; set; }
@@ -45,6 +54,9 @@ namespace CityChallenges.Core
 
         /// <summary>The live metric value now; null when there is none.</summary>
         public double? Value { get; set; }
+
+        /// <summary>True when <see cref="Value"/> is a percentage.</summary>
+        public bool IsPercent { get; set; }
 
         /// <summary>Bronze, silver, gold, in this order.</summary>
         public TierRow[] Tiers { get; set; }
@@ -99,7 +111,7 @@ namespace CityChallenges.Core
         /// <param name="showTransit">True when the transit slot exists with at least one mod. False hides the ferry chapter,
         /// its rows, and so its follow lines.</param>
         public static WindowView Build(ChallengeCatalog catalog, ChallengeEngine engine, CityState state,
-            CitySample current, TextTable texts, bool showTransit = true)
+            CitySample current, TextTable texts, bool showTransit = true, bool showLots = true)
         {
             if (catalog == null) throw new ArgumentNullException("catalog");
             if (engine == null) throw new ArgumentNullException("engine");
@@ -112,6 +124,8 @@ namespace CityChallenges.Core
             foreach (ChallengeDefinition def in catalog.Challenges)
             {
                 if (!showTransit && def.Chapter == TransitRules.Chapter) continue;
+                // 1.7: the rebuilt challenge is shown only with the fire service's lot slot.
+                if (!showLots && def.Metric == Metric.RebuiltLots) continue;
                 rows.Add(BuildRow(def, engine, state, current, now, texts));
             }
 
@@ -200,6 +214,7 @@ namespace CityChallenges.Core
                 MedalNote = hasMedal ? MedalNote(record, texts) : string.Empty,
                 Hidden = engine.IsHidden(def.Id),
                 Value = ValueOf(def, current),
+                IsPercent = Metric.IsPercent(def.Metric),
                 ProgressText = string.Empty,
                 Tiers = new TierRow[3]
             };
@@ -215,10 +230,18 @@ namespace CityChallenges.Core
                     Level = level,
                     Goal = tier.Goal,
                     Hold = tier.Hold,
+                    GoalOfEach = def.Metric == Metric.LandWaterLines,
                     BeforeYear = tier.BeforeYear,
                     Counter = progress.Counter,
                     MonthsLeft = progress.MonthsLeft
                 };
+
+                if (def.Kind == ChallengeKind.Comeback)
+                {
+                    tierRow.IsComeback = true;
+                    if (level == MedalLevel.Silver) tierRow.Within = def.Comeback.SilverWithin;
+                    if (level == MedalLevel.Gold) tierRow.Within = def.Comeback.GoldWithin;
+                }
 
                 if (medal >= level) tierRow.Status = TierStatus.Won;
                 else if (engine.IsOutOfReach(def.Id, level, now)) tierRow.Status = TierStatus.YearPassed;
@@ -237,7 +260,35 @@ namespace CityChallenges.Core
             }
 
             row.StatusText = StatusOf(row, medal, needsPopulation, def.MinPopulation, texts);
+            if (def.Kind == ChallengeKind.Comeback) ComebackStatus(row, def, state, now, texts);
             return row;
+        }
+
+        /// <summary>
+        /// The comeback line (1.7), one of three: no crisis; a crisis (its month, and the recovery count of the end run);
+        /// or a medal won and no crisis now. A hidden comeback keeps its "no data" text.
+        /// </summary>
+        public static void ComebackStatus(ChallengeRow row, ChallengeDefinition def, CityState state, int now, TextTable texts)
+        {
+            if (row.Hidden || def.Comeback == null) return;
+            ComebackState run;
+            bool crisis = state.Comebacks.TryGetValue(def.Id, out run) && run.Since >= 0;
+            if (crisis)
+            {
+                row.StatusText = texts.Get(TextKeys.ComebackMonth, now - run.Since + 1);
+                row.ProgressText = run.Good > 0
+                    ? texts.Get(TextKeys.ComebackRecovering, Math.Min(run.Good, def.Comeback.Hold), def.Comeback.Hold)
+                    : string.Empty;
+                // The three medals share one count in a crisis, so the bar of the next medal always has its months.
+                // Gold already won: nothing more to count.
+                row.NextLevel = row.Medal == MedalLevel.Gold ? (MedalLevel?)null : MedalLevel.Bronze;
+                return;
+            }
+            bool won = run != null && run.Done.Count > 0;
+            row.NextLevel = null;
+            row.ProgressText = string.Empty;
+            if (row.Medal == MedalLevel.Gold) row.StatusText = texts.Get(TextKeys.StatusGold);
+            else row.StatusText = won ? texts.Get(TextKeys.ComebackAgain) : texts.Get(TextKeys.ComebackNone);
         }
 
         private static string StatusOf(ChallengeRow row, MedalLevel medal, bool needsPopulation, int minPopulation, TextTable texts)

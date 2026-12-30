@@ -24,9 +24,13 @@ namespace CityChallenges.Game
         /// <summary>Metrics that already wrote a failure line for this city.</summary>
         private static readonly HashSet<string> LoggedMetrics = new HashSet<string>();
 
+        /// <summary>The first month counted since the load: until LoadSettling.Months later, doubtful values wait. -1: none yet.</summary>
+        private static int firstMonth = -1;
+
         /// <summary>Clears the "already logged" state. Call it when a city starts and when a scene unloads.</summary>
         internal static void ForgetCity()
         {
+            firstMonth = -1;
             LoggedMetrics.Clear();
         }
 
@@ -59,13 +63,25 @@ namespace CityChallenges.Game
             Reading populationReading = ReadPopulation();
             int population = populationReading.State == ReadingState.Number ? (int)populationReading.Value : 0;
             bool scanFloors = GameReadRules.ShouldScanFloors(population, lowriseHasGold);
+            LotCounts lots = ReadLotCounts();
 
             var values = new Dictionary<string, double>();
             var nothingYet = new List<string>();
             var text = new StringBuilder();
+            // Only a counted read sets the first month; a read for a window before it waits too.
+            if (log && firstMonth < 0) firstMonth = world.totalMonths;
+            bool settling = LoadSettling.Settling(firstMonth, world.totalMonths);
+            var notReady = new HashSet<string>();
             foreach (string metric in Metric.All)
             {
-                Reading reading = metric == Metric.Population ? populationReading : ReadMetric(metric, scanFloors);
+                Reading reading = metric == Metric.Population ? populationReading : ReadMetric(metric, scanFloors, lots);
+                if (settling && LoadSettling.NotReady(metric, reading, population))
+                {
+                    notReady.Add(metric);
+                    if (text.Length > 0) text.Append(", ");
+                    text.Append(metric).Append("=- (not ready)");
+                    continue;
+                }
                 LiveValue live = ValueRules.Apply(metric, reading, population);
                 if (live.HasValue) values[metric] = live.Value;
                 if (live.NothingYet) nothingYet.Add(metric);
@@ -84,7 +100,22 @@ namespace CityChallenges.Game
             TransitReader.AddValues(values);
             if (values.ContainsKey(Metric.FerryRiders)) text.Append(", ferryRiders=").Append(values[Metric.FerryRiders].ToString("0.###", CultureInfo.InvariantCulture));
 
-            var sample = new CitySample(world.totalMonths, population, values, cheated.Value, false);
+            // 1.7: land and water lines = the lower of the bus lines and the ferry lines. One of them missing: no value.
+            if (values.ContainsKey(Metric.BusLines) && values.ContainsKey(Metric.FerryLines))
+            {
+                values[Metric.LandWaterLines] = Math.Min(values[Metric.BusLines], values[Metric.FerryLines]);
+                text.Append(", landWaterLines=").Append(values[Metric.LandWaterLines].ToString("0.###", CultureInfo.InvariantCulture));
+            }
+            // 1.7: rebuilt plots, the count kept by the monthly step. Without the fire lot slot: no value.
+            int? rebuilt = ChallengeRunner.RebuiltCountNow();
+            if (rebuilt.HasValue)
+            {
+                values[Metric.RebuiltLots] = rebuilt.Value;
+                text.Append(", rebuiltLots=").Append(rebuilt.Value.ToString(CultureInfo.InvariantCulture));
+            }
+            text.Append(", busRiders=").Append(ReadBusRiders());
+
+            var sample = new CitySample(world.totalMonths, population, values, cheated.Value, false, notReady);
             if (log)
             {
                 ModLog.Info("City Challenges sample: month " + sample.TotalMonths + " (year " + sample.Year + "), population "
@@ -94,7 +125,7 @@ namespace CityChallenges.Game
         }
 
         /// <summary>Metric dispatch. Each reader has its own try/catch.</summary>
-        private static Reading ReadMetric(string metric, bool scanFloors)
+        private static Reading ReadMetric(string metric, bool scanFloors, LotCounts lots)
         {
             switch (metric)
             {
@@ -116,6 +147,11 @@ namespace CityChallenges.Game
                 case Metric.MiddleUpperShare: return ReadMiddleUpperShare();
                 case Metric.MaxFloors: return ReadMaxFloors(scanFloors);
                 case Metric.ResidentialTaxMax: return ReadResidentialTaxMax();
+                case Metric.AbandonedLots: return AbandonedLotsReading(lots);
+                case Metric.AbandonedShare: return AbandonedShareReading(lots);
+                case Metric.Utilities: return ReadUtilities();
+                case Metric.DebtShare: return ReadDebtShare();
+                case Metric.BusLines: return ReadBusLines();
                 default: return Broken(metric, "the mod has no reader for it");
             }
         }
@@ -429,6 +465,157 @@ namespace CityChallenges.Game
             int[] position = ranking.cityPosition;
             if (position == null || position.Length <= index) return Broken(metric, "the ranking array is too short");
             return Finite(metric, position[index] + 1);
+        }
+
+        // ---- Lots: abandoned and with a building (private zoning R, C, O or I only) ----
+
+        /// <summary>One pass over the lots: how many have been abandoned, and how many have a building (built or abandoned).</summary>
+        private struct LotCounts
+        {
+            public bool Broken;
+            public int Abandoned;
+            public int WithBuilding;
+        }
+
+        /// <summary>
+        /// Private lots are the lots with zoning R, C, O or I, the same test as the floor scan.
+        /// A lot with a building is built or abandoned. Both lot metrics use this one pass.
+        /// </summary>
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        private static LotCounts ReadLotCounts()
+        {
+            var counts = new LotCounts();
+            try
+            {
+                LotUnit[] lots = LotManager.lots;
+                if (lots == null)
+                {
+                    counts.Broken = true;
+                    return counts;
+                }
+                foreach (LotUnit lu in lots)
+                {
+                    if (lu == null || lu.data == null) continue;
+                    RCI rci = lu.rci;
+                    if (rci != RCI.R && rci != RCI.C && rci != RCI.O && rci != RCI.I) continue;
+                    if (lu.data.IsAbandoned())
+                    {
+                        counts.Abandoned++;
+                        counts.WithBuilding++;
+                    }
+                    else if (lu.data.state == LotState.Built)
+                    {
+                        counts.WithBuilding++;
+                    }
+                }
+            }
+            catch (Exception error)
+            {
+                counts.Broken = true;
+                Report(Metric.AbandonedLots, "the lot scan failed with " + error.GetType().Name);
+            }
+            return counts;
+        }
+
+        private static Reading AbandonedLotsReading(LotCounts lots)
+        {
+            if (lots.Broken) return Broken(Metric.AbandonedLots, "the lot scan failed");
+            return Reading.Number(lots.Abandoned);
+        }
+
+        /// <summary>100 x abandoned / (built + abandoned), private lots only. No building in the city: 0.</summary>
+        private static Reading AbandonedShareReading(LotCounts lots)
+        {
+            if (lots.Broken) return Broken(Metric.AbandonedShare, "the lot scan failed");
+            // No building yet: nothing is abandoned, so 0. The population minimum of the rule stops an early medal.
+            if (lots.WithBuilding == 0) return Reading.Number(0);
+            return Finite(Metric.AbandonedShare, 100.0 * lots.Abandoned / lots.WithBuilding);
+        }
+
+        // ---- Utilities, debt share, bus lines ----
+
+        /// <summary>The lower of the power and the water reliability of the game.</summary>
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        private static Reading ReadUtilities()
+        {
+            try
+            {
+                return Finite(Metric.Utilities, Math.Min(PowerWaterWaste.powerReliability, PowerWaterWaste.waterReliability));
+            }
+            catch (Exception error)
+            {
+                return Thrown(Metric.Utilities, error);
+            }
+        }
+
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        private static Reading ReadDebtShare()
+        {
+            try
+            {
+                Budget budget = Budget._;
+                if (budget == null) return Broken(Metric.DebtShare, "the budget object is null");
+                double debt = budget.debtTotal;
+                if (debt < 1) return Reading.Number(0);
+                double ratio = budget.debtToGdpRatio;
+                // The game gives 0 while the city has no GDP. With a debt that is "not known", not "no debt".
+                if (ratio <= 0) return Reading.NothingYet();
+                return Finite(Metric.DebtShare, ratio);
+            }
+            catch (Exception error)
+            {
+                return Thrown(Metric.DebtShare, error);
+            }
+        }
+
+        /// <summary>Bus lines with 50 or more users. No line: 0. Lines that all have 0 users: no value.</summary>
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        private static Reading ReadBusLines()
+        {
+            try
+            {
+                TrafficManager traffic = TrafficManager._;
+                if (traffic == null) return Broken(Metric.BusLines, "the traffic manager is null");
+                List<TransitLineData> lines = traffic.transitBusLineData;
+                if (lines == null) return Broken(Metric.BusLines, "the bus line list is null");
+                if (lines.Count == 0) return Reading.Number(0);
+
+                int busy = 0;
+                bool anyUsers = false;
+                foreach (TransitLineData line in lines)
+                {
+                    if (line == null) continue;
+                    if (line.users > 0) anyUsers = true;
+                    if (line.users >= 50) busy++;
+                }
+                if (!anyUsers) return Reading.NothingYet();
+                return Reading.Number(busy);
+            }
+            catch (Exception error)
+            {
+                return Thrown(Metric.BusLines, error);
+            }
+        }
+
+        /// <summary>The sum of the bus riders, for the log only. Any failure gives 0.</summary>
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        private static int ReadBusRiders()
+        {
+            try
+            {
+                TrafficManager traffic = TrafficManager._;
+                if (traffic == null || traffic.transitBusLineData == null) return 0;
+                int sum = 0;
+                foreach (TransitLineData line in traffic.transitBusLineData)
+                {
+                    if (line != null) sum += line.users;
+                }
+                return sum;
+            }
+            catch (Exception)
+            {
+                return 0;
+            }
         }
 
         // ---- Floors ----

@@ -373,22 +373,6 @@
       "text": "持续{0}个月"
     },
     {
-      "key": "cc_later.safe",
-      "text": "安全城市"
-    },
-    {
-      "key": "cc_later.rails",
-      "text": "轨道上"
-    },
-    {
-      "key": "cc_later.gateway",
-      "text": "门户"
-    },
-    {
-      "key": "cc_later.visitors",
-      "text": "游客之城"
-    },
-    {
       "key": "cc_key.window",
       "text": "City Challenges窗口"
     },
@@ -398,7 +382,7 @@
     },
     {
       "key": "cc_guide.1",
-      "text": "完成 24 项挑战即可获得铜、银、金牌。点击模组栏中的奖牌按钮。"
+      "text": "完成 32 项挑战即可获得铜、银、金牌。点击模组栏中的奖牌按钮。"
     },
     {
       "key": "cc_guide.2",
@@ -518,15 +502,15 @@
     },
     {
       "key": "cc_whatsnew.1",
-      "text": "新增：大金字塔，市长 8 级的世界奇迹。它分五个阶段建成，之后可以查看内部。"
+      "text": "新增：八项挑战。带领城市走出危机，或让它多年保持稳定。"
     },
     {
       "key": "cc_whatsnew.from15",
-      "text": "配合我的可选模组还有新内容：City Transit 带来两项渡轮挑战，City Advisor 的报纸会刊登你的奖牌。"
+      "text": "新增内容还有：市长 8 级的大金字塔、每座解锁建筑的卡片，以及城市编年史。"
     },
     {
       "key": "cc_whatsnew.from14",
-      "text": "新增内容还有：市长 6 级起，城市道路的地标建筑。纪念碑每月带来收入。"
+      "text": "新增内容还有：市长 6 级起城市道路的地标建筑、大金字塔，以及城市编年史。"
     },
     {
       "key": "cc_path.locked",
@@ -725,10 +709,6 @@
       "text": "只有一座地标建筑会带来收入。"
     },
     {
-      "key": "cc_notice.wonderReady",
-      "text": "市长等级 {0}：现在可以建造：{1}"
-    },
-    {
       "key": "cc_notice.wonderDone",
       "text": "你的城市完成了一项世界奇迹：{0}"
     },
@@ -773,20 +753,16 @@
       "text": "在公园中，它算作一座纪念碑。"
     },
     {
-      "key": "cc_notice.monumentReady",
-      "text": "你可以建造一座新的纪念碑：{0}"
-    },
-    {
       "key": "cc_whatsnew.older",
-      "text": "新增内容还有：3 级起的城市道路、6 级起的地标建筑、四座纪念碑和亚历山大港灯塔。"
+      "text": "新增内容还有：市长 3 级起的城市道路、四座纪念碑、地标建筑和两座世界奇迹。"
     },
     {
       "key": "cc_whatsnew.from13",
-      "text": "新增内容还有：摩艾石像、比萨斜塔，以及 6 级起的地标建筑。纪念碑每月带来收入。"
+      "text": "新增内容还有：摩艾石像、比萨斜塔、地标建筑、大金字塔，以及纪念碑的每月收入。"
     },
     {
       "key": "cc_whatsnew.from12",
-      "text": "新增内容还有：四座纪念碑、亚历山大港灯塔，以及 6 级起的地标建筑。纪念碑每月带来收入。"
+      "text": "新增内容还有：四座纪念碑、两座世界奇迹和地标建筑。纪念碑每月带来收入。"
     },
     {
       "key": "cc_landmark.kind",
@@ -893,10 +869,6 @@
       "text": "确认（不退款）"
     },
     {
-      "key": "cc_notice.landmarkReady",
-      "text": "市长 {0} 级：你可以为你的道路建造一座地标建筑：{1}"
-    },
-    {
       "key": "cc_notice.landmarkDone",
       "text": "你的城市完成了一座地标建筑：{0}"
     },
@@ -971,6 +943,222 @@
     {
       "key": "cc_news.medals",
       "text": "今年新获得的奖牌：金{0}枚，银{1}枚，铜{2}枚。"
+    },
+    {
+      "key": "cc_chapter.comebacks.name",
+      "text": "东山再起"
+    },
+    {
+      "key": "cc_chapter.steady-hand.name",
+      "text": "稳健之手"
+    },
+    {
+      "key": "cc_challenge.lifeback.name",
+      "text": "生机重现"
+    },
+    {
+      "key": "cc_challenge.lifeback.description",
+      "text": "将废弃建筑的比例从 8% 或以上降至 2%。"
+    },
+    {
+      "key": "cc_challenge.workback.name",
+      "text": "重返岗位"
+    },
+    {
+      "key": "cc_challenge.workback.description",
+      "text": "将失业率从 12% 或以上降至 6%。"
+    },
+    {
+      "key": "cc_challenge.debtback.name",
+      "text": "走出赤字"
+    },
+    {
+      "key": "cc_challenge.debtback.description",
+      "text": "还清相当于城市 GDP 40% 或以上的全部债务。"
+    },
+    {
+      "key": "cc_challenge.moveback.name",
+      "text": "重新畅通"
+    },
+    {
+      "key": "cc_challenge.moveback.description",
+      "text": "将交通流量从低于 35 提高到 55。"
+    },
+    {
+      "key": "cc_challenge.nodebt.name",
+      "text": "无债岁月"
+    },
+    {
+      "key": "cc_challenge.nodebt.description",
+      "text": "连续 12、36 和 60 个月没有债务。"
+    },
+    {
+      "key": "cc_challenge.alwayson.name",
+      "text": "永不断供"
+    },
+    {
+      "key": "cc_challenge.alwayson.description",
+      "text": "连续 12、36 和 60 个月水电从不中断。"
+    },
+    {
+      "key": "cc_challenge.lived.name",
+      "text": "没有空楼"
+    },
+    {
+      "key": "cc_challenge.lived.description",
+      "text": "废弃建筑占 2%、1% 或 0.5% 或以下，持续 12 个月。"
+    },
+    {
+      "key": "cc_challenge.buslines.name",
+      "text": "迎接乘客"
+    },
+    {
+      "key": "cc_challenge.buslines.description",
+      "text": "运营 1、3 或 6 条公交线路，每条至少 50 名乘客。"
+    },
+    {
+      "key": "cc_unlock.path",
+      "text": "你的{0}道路支付 {1}%，而不是 {2}%。"
+    },
+    {
+      "key": "cc_unlock.build",
+      "text": "立即建造"
+    },
+    {
+      "key": "cc_unlock.later",
+      "text": "稍后"
+    },
+    {
+      "key": "cc_unlock.title",
+      "text": "新解锁：市长 {0} 级"
+    },
+    {
+      "key": "cc_unlock.new",
+      "text": "新"
+    },
+    {
+      "key": "cc_news.comeback",
+      "text": "重新站起：{0}，历时 {1} 个月。"
+    },
+    {
+      "key": "cc_comeback.none",
+      "text": "目前没有危机。危机到来时，此挑战就会开始。"
+    },
+    {
+      "key": "cc_comeback.month",
+      "text": "危机第 {0} 个月"
+    },
+    {
+      "key": "cc_comeback.recovering",
+      "text": "恢复中：{0} / {1} 个月"
+    },
+    {
+      "key": "cc_comeback.again",
+      "text": "已获得奖牌。更快地恢复可以提升奖牌。"
+    },
+    {
+      "key": "cc_tier.within",
+      "text": "在 {0} 个月或更短时间内"
+    },
+    {
+      "key": "cc_challenge.landwater.name",
+      "text": "水陆并行"
+    },
+    {
+      "key": "cc_challenge.landwater.description",
+      "text": "有乘客的公交线路和渡轮航线各 1、2 或 3 条。"
+    },
+    {
+      "key": "cc_challenge.rebuilt.name",
+      "text": "浴火重生"
+    },
+    {
+      "key": "cc_challenge.rebuilt.description",
+      "text": "因火灾清空后重新建起建筑的地块。"
+    },
+    {
+      "key": "cc_chronicle.open",
+      "text": "编年史"
+    },
+    {
+      "key": "cc_chronicle.title",
+      "text": "市长编年史"
+    },
+    {
+      "key": "cc_chronicle.empty",
+      "text": "你的第一枚奖牌将开启这段故事。"
+    },
+    {
+      "key": "cc_chronicle.before",
+      "text": "编年史之前"
+    },
+    {
+      "key": "cc_chronicle.month",
+      "text": "{0} 月"
+    },
+    {
+      "key": "cc_chronicle.medal",
+      "text": "{0}：{1}"
+    },
+    {
+      "key": "cc_chronicle.history",
+      "text": "来自历史记录"
+    },
+    {
+      "key": "cc_chronicle.level",
+      "text": "市长 {0} 级：{1}"
+    },
+    {
+      "key": "cc_chronicle.path",
+      "text": "选择的道路：{0}"
+    },
+    {
+      "key": "cc_chronicle.started",
+      "text": "开工：{0}"
+    },
+    {
+      "key": "cc_chronicle.done",
+      "text": "建成：{0}"
+    },
+    {
+      "key": "cc_chronicle.crisis",
+      "text": "危机开始：{0}"
+    },
+    {
+      "key": "cc_chronicle.comeback",
+      "text": "重新站起：{0}，历时 {1} 个月"
+    },
+    {
+      "key": "cc_year.path",
+      "text": "城市道路收入"
+    },
+    {
+      "key": "cc_year.monuments",
+      "text": "纪念碑收入"
+    },
+    {
+      "key": "cc_year.medals",
+      "text": "获得的奖牌"
+    },
+    {
+      "key": "cc_tier.anyTime",
+      "text": "任何时间"
+    },
+    {
+      "key": "cc_tier.tooLate",
+      "text": "这次太迟了"
+    },
+    {
+      "key": "cc_whatsnew.from16",
+      "text": "新增内容还有：每解锁一座建筑都会显示图片卡，还有记录城市全部成就的编年史。"
+    },
+    {
+      "key": "cc_value.percent",
+      "text": "{0} %"
+    },
+    {
+      "key": "cc_tier.each",
+      "text": "各 {0} 条"
     }
   ]
 }

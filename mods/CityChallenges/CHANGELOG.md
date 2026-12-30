@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.7.0: comebacks and a chronicle
+
+### New
+- Eight challenges in two new chapters. "Comebacks": bring your city back from abandoned buildings, unemployment, debt or traffic jams. The faster you do it, the better the medal, and bronze has no time limit. "Steady hand": keep your city without debt, with power and water, lived in and with busy bus lines.
+- A picture card for each monument or landmark that you unlock, with its benefit, its price and "Build now".
+- Chronicle: the story of your city by year, with your medals, mayor levels, city paths, monuments and comebacks. The button is in the medal window.
+- One more challenge with my mod Fire Department (optional), and one more with my mod City Transit (optional).
+
+### Changed and fixed
+- When several monuments open in the same month, you get a card for each one, one after the other.
+- The new challenges count from now on, not from the past of your city.
+- Right after you load a city, some values are not ready yet. The mod now waits up to two months for them, so you get no false medal.
+
 ## 1.6.0: the Great Pyramid
 
 ### New

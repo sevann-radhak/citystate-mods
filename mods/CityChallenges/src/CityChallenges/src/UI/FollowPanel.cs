@@ -121,7 +121,7 @@ namespace CityChallenges.UI
             CityRun run = runner.Run;
             if (run.State.Followed.Count == 0) return new List<FollowLine>();
 
-            WindowView view = ViewBuilder.Build(CityChallengesMod.Catalog, run.Engine, run.State, runner.ViewSample(), ModTexts.Table, TransitReader.Present());
+            WindowView view = ViewBuilder.Build(CityChallengesMod.Catalog, run.Engine, run.State, runner.ViewSample(), ModTexts.Table, TransitReader.Present(), LotReader.Present());
             return FollowLines.For(view, run.State.Followed, ModTexts.Table, CultureInfo.CurrentCulture);
         }
 

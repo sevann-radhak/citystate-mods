@@ -99,10 +99,12 @@ namespace CityChallenges.Game
         {
             ChallengeWindow.Forget();
             FollowPanel.Forget();
+            UnlockCard.Forget();
             WelcomeGuide.Forget();
             WhatsNew.Forget();
             PathWindow.Forget();
             WonderWindow.Forget();
+            ChronicleWindow.Forget();
             if (Current != null) Current.Unload();
             Current = null;
         }
@@ -171,6 +173,10 @@ namespace CityChallenges.Game
             {
                 ModLog.Warning("City Challenges: the save could not be read (" + loaded.Problem + "). No medals are counted in this city.");
             }
+            if (state != null && state.Dropped.Count > 0)
+            {
+                ModLog.Warning("City Challenges: the crisis data of " + string.Join(", ", state.Dropped.ToArray()) + " could not be read and starts again. All medals are kept.");
+            }
             if (catalog == null)
             {
                 ModLog.Warning("City Challenges: the challenge pack is missing. No medals are counted.");
@@ -200,17 +206,31 @@ namespace CityChallenges.Game
         /// The wonder step of one month: the records, the notices and the log lines. Its fireworks join the month's show.
         /// Nothing is changed for an unusable state or no catalog.
         /// </summary>
+        private bool newWondersWarned;
+
         private void WonderMonthStep()
         {
             if (rewards == null || !rewards.Usable || CityChallengesMod.Wonders == null) return;
+            if (!newWondersWarned && rewards.ReadWarning != null)
+            {
+                newWondersWarned = true;
+                ModLog.Warning("City Challenges: " + rewards.ReadWarning);
+            }
 
             ModSettings settings = CityChallengesMod.Settings ?? new ModSettings();
             WonderStep step = WonderMonth.Run(rewards, CityChallengesMod.Wonders, LevelNow(), PathGame.TotalMonths(),
-                WonderGame.Presence, settings.showNotices, WonderGame.Open);
+                WonderGame.Presence, settings.showNotices, WonderGame.Open, undatedLevels);
 
             foreach (Notice notice in step.Notices)
             {
                 Notice shown = notice;
+                // 1.7: a ready wonder goes to the unlock card, not to a text notice.
+                if (shown.Kind == NoticeKind.WonderReady)
+                {
+                    string wonder = shown.WonderId;
+                    ModLog.Try("Unlock card queue", () => UnlockCard.Enqueue(wonder));
+                    continue;
+                }
                 ModLog.Try("Wonder notice", () => notices.Add(NoticeText.Of(shown)));
             }
             foreach (string line in step.Log)
@@ -223,9 +243,48 @@ namespace CityChallenges.Game
             if (step.Log.Count > 0) ChallengeWindow.Refresh();
             ModLog.Try("Wonder models", WonderModel.Refresh);
             WonderWindow.Refresh();
+            UnlockCard.Refresh();
         }
 
         /// <summary>The wonder cards of the current city, for the medal window's line and the wonder window. Empty when there is none.</summary>
+        /// <summary>The card of one wonder, for the unlock card (price, benefit, build button). Null when there is none.</summary>
+        internal WonderCard UnlockCardOf(string id)
+        {
+            foreach (WonderCard card in WonderCards())
+            {
+                if (card.Id == id) return card;
+            }
+            return null;
+        }
+
+        /// <summary>True while a wonder can still get its card: no record yet, and a landmark only on the active path.</summary>
+        internal bool UnlockDue(string id)
+        {
+            if (rewards == null || !rewards.Usable || id == null) return false;
+            if (WonderRules.Find(rewards, id) != null) return false;
+            WonderDefinition def = CityChallengesMod.Wonders == null ? null : CityChallengesMod.Wonders.Find(id);
+            if (def == null) return false;
+            return !def.IsLandmark || rewards.Path == def.Path;
+        }
+
+        /// <summary>True while a wonder has a "New" mark: the Monuments button shows it.</summary>
+        internal bool HasNewWonders
+        {
+            get { return rewards != null && rewards.NewWonders.Count > 0; }
+        }
+
+        /// <summary>A copy of the "New" marks now, before the Monuments window clears them.</summary>
+        internal List<string> NewWondersNow()
+        {
+            return rewards == null ? new List<string>() : new List<string>(rewards.NewWonders);
+        }
+
+        /// <summary>The Monuments window was opened: the "New" marks go.</summary>
+        internal void ClearNewWonders()
+        {
+            if (rewards != null) rewards.NewWonders.Clear();
+        }
+
         internal List<WonderCard> WonderCards()
         {
             if (rewards == null || CityChallengesMod.Wonders == null) return new List<WonderCard>();
@@ -257,7 +316,7 @@ namespace CityChallenges.Game
             }
             // A new mayor level gets this month, except in the first-check month (its levels come from the history).
             int levelMonth = undatedLevels ? -1 : PathGame.TotalMonths();
-            PathsStep step = PathsMonth.Run(rewards, reading, LevelNow(), settings.benefits, settings.showNotices, monumentPercent, landmarkPoint, levelMonth);
+            PathsStep step = PathsMonth.Run(rewards, reading, LevelNow(), settings.benefits, settings.showNotices, monumentPercent, landmarkPoint, levelMonth, PathGame.TotalMonths());
 
             foreach (Notice notice in step.Notices)
             {
@@ -298,6 +357,7 @@ namespace CityChallenges.Game
         {
             undatedLevels = false;
             if (run == null || run.State.Unreadable != null) return;
+            ModLog.Try("Rebuilt plots", AdvanceRebuilt);
 
             MonthReading live = CityReader.ReadMonth(run.LowriseHasGold);
             if (live == null) return;
@@ -490,6 +550,7 @@ namespace CityChallenges.Game
             notices.Tick(Time.unscaledTime);
             if (windowKey != null && windowKey.Down) ChallengeWindow.Toggle();
             FollowPanel.Tick();
+            UnlockCard.Tick();
             WelcomeGuide.Tick(Time.unscaledTime);
             WhatsNew.Tick(Time.unscaledTime);
             if (warmupRefreshDue) ModLog.Try("Warm-up refresh", AfterWarmup);
@@ -571,13 +632,19 @@ namespace CityChallenges.Game
         }
 
         /// <summary>The chapters that are all gold now.</summary>
+        /// <summary>1.7: "rebuilt" is shown only with Fire Department (its lot slot is present).</summary>
+        private static bool ShownNow(ChallengeDefinition def)
+        {
+            return def.Metric != Metric.RebuiltLots || LotReader.Present();
+        }
+
         private List<string> ChaptersAllGold()
         {
             var done = new List<string>();
             if (catalog == null || run == null) return done;
             foreach (string chapter in catalog.Challenges.Select(c => c.Chapter).Distinct())
             {
-                if (run.Engine.IsChapterAllGold(chapter)) done.Add(chapter);
+                if (run.Engine.IsChapterAllGold(chapter, ShownNow)) done.Add(chapter);
             }
             return done;
         }
@@ -600,6 +667,42 @@ namespace CityChallenges.Game
         {
             ModLog.Info("City Challenges medal: " + award.ChallengeId + " " + award.Level + " in month " + award.Month
                 + (award.FromHistory ? ", from history" : "") + (award.WithHelp ? ", with help" : "") + ".");
+        }
+
+        /// <summary>1.7: the rebuilt count of the city for the sample. Null when no fire service has its lot slot.</summary>
+        internal static int? RebuiltCountNow()
+        {
+            ChallengeRunner runner = Current;
+            if (runner == null || runner.run == null || !LotReader.Present()) return null;
+            return runner.run.State.Rebuilt.Count;
+        }
+
+        /// <summary>1.7: the rebuilt plots move once a month, before the sample is read. Nothing moves without the lot slot.</summary>
+        private void AdvanceRebuilt()
+        {
+            World world = World._;
+            if (world == null || run == null || !LotReader.Present()) return;
+            RebuiltState rebuilt = run.State.Rebuilt;
+            if (rebuilt.Month == world.totalMonths) return;
+            RebuiltRules.Advance(rebuilt, LotReader.PlotStateOf, LotReader.HeldPlots());
+            rebuilt.Month = world.totalMonths;
+        }
+
+        /// <summary>1.7: the path percent of the city now, with the landmark point, as the path window shows it. 0 with no path.</summary>
+        internal int PathPercentNow()
+        {
+            if (PathState == null || PathState.Path == null) return 0;
+            int step = Math.Max(1, PathsRules.StepOf(Math.Max(PathState.HighestLevel, LevelNow())));
+            int percent = PathsRules.PathPercent(PathState.Path, step);
+            if (percent <= 0) return 0;
+            return percent + Math.Max(0, LandmarkPoint(PathGame.TotalMonths()));
+        }
+
+        /// <summary>1.7: the chronicle of the city now, newest first. Empty when there is no city.</summary>
+        internal IList<ChronicleEntry> ChronicleNow()
+        {
+            if (run == null || PathState == null) return new List<ChronicleEntry>();
+            return ChronicleRules.Build(PathState, run.State, CityChallengesMod.Wonders, CityChallengesMod.Levels, ModTexts.Table, PathGame.TotalMonths());
         }
     }
 }

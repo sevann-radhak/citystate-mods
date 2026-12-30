@@ -218,10 +218,11 @@ namespace CityChallenges.Tests
         [Fact]
         public void The_whats_new_card_version_is_1_6()
         {
-            Assert.Equal("1.6", CityChallenges.Logic.WhatsNewRule.CardVersion);
+            Assert.Equal("1.7", CityChallenges.Logic.WhatsNewRule.CardVersion);
             Assert.True(CityChallenges.Logic.WhatsNewRule.Due(true, "1.5"));
-            Assert.False(CityChallenges.Logic.WhatsNewRule.Due(true, "1.6"));
-            Assert.Empty(CityChallenges.Logic.WhatsNewRule.KeysFor("1.6"));
+            Assert.False(CityChallenges.Logic.WhatsNewRule.Due(true, "1.7"));
+            Assert.Empty(CityChallenges.Logic.WhatsNewRule.KeysFor("1.7"));
+            Assert.Equal(new[] { "whatsnew.1", "whatsnew.from16" }, CityChallenges.Logic.WhatsNewRule.KeysFor("1.6"));
         }
 
         [Fact]

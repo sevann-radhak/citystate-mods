@@ -11,7 +11,7 @@ namespace CityChallenges.Tests
     {
         private static readonly TextTable Texts = new TextTable(new Dictionary<string, string>
         {
-            { TextKeys.WindowNow, "Now {0}" }
+            { TextKeys.WindowNow, "Now {0}" }, { TextKeys.ValuePercent, "{0} %" }
         });
 
         private static ChallengeRow Row(string id, double? value, string progress, string status)
@@ -29,6 +29,34 @@ namespace CityChallenges.Tests
         private static WindowView View(params ChallengeRow[] rows)
         {
             return new WindowView { Challenges = new List<ChallengeRow>(rows) };
+        }
+
+        [Fact]
+        public void A_percentage_value_has_the_percent_sign_and_a_missing_one_has_not()
+        {
+            ChallengeRow share = Row("a", 35.45, "", "");
+            share.IsPercent = true;
+            ChallengeRow none = Row("b", null, "", "");
+            none.IsPercent = true;
+
+            List<FollowLine> lines = FollowLines.For(View(share, none), new[] { "a", "b" }, Texts, CultureInfo.InvariantCulture);
+
+            Assert.Equal("Now 35.45 %", lines[0].Value);
+            Assert.Equal("Now -", lines[1].Value);
+        }
+
+        [Theory]
+        [InlineData(Metric.Unemployment, true)]
+        [InlineData(Metric.AbandonedShare, true)]
+        [InlineData(Metric.CarShare, true)]
+        [InlineData(Metric.DebtShare, true)]
+        [InlineData(Metric.MiddleUpperShare, true)]
+        [InlineData(Metric.ResidentialTaxMax, true)]
+        [InlineData(Metric.QualityOfLife, false)]
+        [InlineData(Metric.LandWaterLines, false)]
+        public void Only_the_shares_and_rates_are_percentages(string metric, bool percent)
+        {
+            Assert.Equal(percent, Metric.IsPercent(metric));
         }
 
         [Fact]

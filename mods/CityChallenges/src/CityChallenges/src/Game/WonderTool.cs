@@ -89,6 +89,7 @@ namespace CityChallenges.Game
             WonderWindow.CloseIfOpen();
             PathWindow.CloseIfOpen();
             ChallengeWindow.CloseIfOpen();
+            ChronicleWindow.CloseIfOpen();
 
             mode = next;
             id = wonderId;

@@ -385,5 +385,18 @@ namespace CityChallenges.ContractTests
                 c.Field("PropData", "contentID", Str, isStatic: false, isPublic: true);
             });
         }
+
+        [Fact]
+        public void Wonders_1_7_UnlockAndCityMembers()
+        {
+            WithGame("City 1.7: debt share, power and water reliability, bus lines, abandoned lots", c =>
+            {
+                c.Property("Budget", "debtToGdpRatio", Double, isStatic: false, isPublic: true);
+                c.Field("PowerWaterWaste", "powerReliability", Single, isStatic: true, isPublic: true);
+                c.Field("PowerWaterWaste", "waterReliability", Single, isStatic: true, isPublic: true);
+                c.Field("TransitLineData", "users", Int, isStatic: false, isPublic: true);
+                c.Method("LotData", "IsAbandoned", isStatic: false, isPublic: true, returnType: Bool);
+            });
+        }
     }
 }

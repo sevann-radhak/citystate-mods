@@ -115,10 +115,16 @@ namespace CityChallenges.Logic
         public static void Choose(RewardsState state, string path, int totalMonths)
         {
             if (state == null) throw new ArgumentNullException("state");
+            // 1.7: a city from 1.6 has its path in Path and PathMonth only. Its first choice is written before the new one.
+            if (state.PathMonths.Count == 0 && state.Path != null && state.PathMonth >= 0)
+            {
+                state.PathMonths.Add(new PathChoice { Path = state.Path, Month = state.PathMonth });
+            }
             state.Path = path;
             state.PathMonth = totalMonths;
             state.AskedPath = true;
             state.LastPath = 0;
+            state.PathMonths.Add(new PathChoice { Path = path, Month = totalMonths });
         }
 
         /// <summary>

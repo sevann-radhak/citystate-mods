@@ -23,15 +23,17 @@ namespace CityChallenges.Core
         public const int WeightLandmark = 2;
         public const int WeightPath = 2;
         public const int WeightMedal = 1;
+        public const int WeightComeback = 2;
 
         public const string KindLevel = "level";
         public const string KindLandmark = "landmark";
         public const string KindMonument = "monument";
         public const string KindPath = "path";
         public const string KindMedal = "medal";
+        private const int MaxLinesPerYear = 4;
 
         /// <summary>Challenges that City Advisor already tells (its own settlers, star and debt-free lines). Not in the medal line.</summary>
-        private static readonly string[] Excluded = { "settlers", "star1", "star2", "star3", "star4", "star5", "debtfree" };
+        private static readonly string[] Excluded = { "settlers", "star1", "star2", "star3", "star4", "star5", "debtfree", "debtback", "nodebt" };
 
         /// <summary>
         /// The lines of the months first to last (both included, dated months). Empty when there is nothing to tell.
@@ -57,10 +59,26 @@ namespace CityChallenges.Core
             AddWonderLines(lines, paths, wonders, texts, now, benefitsOn);
             AddPathLine(lines, paths, texts, now);
             AddMedalLines(lines, medals, texts, now);
+            AddComebackLines(lines, medals, texts, now);
+            KeepYearlyLimit(lines);
 
             foreach (NewsLine line in lines.Where(l => l.Month >= first && l.Month <= last).OrderBy(l => l.Month))
                 result.Add(ToEvent(line));
             return result;
+        }
+
+        /// <summary>
+        /// 1.7: at most four lines in a year. A year with more loses its medal line first (the one of the kind "medal").
+        /// Checked over all the lines, before the months of the window are chosen.
+        /// </summary>
+        private static void KeepYearlyLimit(List<NewsLine> lines)
+        {
+            foreach (IGrouping<int, NewsLine> year in lines.GroupBy(l => (l.Month - 1) / 12).ToList())
+            {
+                if (year.Count() <= MaxLinesPerYear) continue;
+                NewsLine medal = year.FirstOrDefault(l => l.Kind == KindMedal);
+                if (medal != null) lines.Remove(medal);
+            }
         }
 
         /// <summary>The highest new level of each year: the one line of the kind "level".</summary>
@@ -123,6 +141,33 @@ namespace CityChallenges.Core
 
             string name = texts.Get(TextKeys.PathName(paths.Path));
             lines.Add(new NewsLine(paths.PathMonth + 1, WeightPath, KindPath, 0, false, texts.Get(TextKeys.NewsPath, name)));
+        }
+
+        /// <summary>
+        /// The last comeback of each year: one line, dated the month of its medal (1.7). The debt comeback is left out:
+        /// City Advisor tells that one itself. A run without a medal month (an older save) has no line.
+        /// </summary>
+        private static void AddComebackLines(List<NewsLine> lines, CityState medals, TextTable texts, int now)
+        {
+            var last = new Dictionary<int, NewsLine>();
+            foreach (KeyValuePair<string, ComebackState> pair in medals.Comebacks)
+            {
+                if (pair.Key == "debtback") continue;
+                foreach (ComebackDone run in pair.Value.Done)
+                {
+                    int dated = run.MedalMonth;
+                    if (dated < 0 || dated > now) continue;
+
+                    int year = (dated - 1) / 12;
+                    NewsLine have;
+                    if (last.TryGetValue(year, out have) && have.Month >= dated) continue;
+
+                    string name = texts.Get(TextKeys.ChallengeName(pair.Key));
+                    string text = texts.Get(TextKeys.NewsComeback, name, run.To - run.From);
+                    last[year] = new NewsLine(dated, WeightComeback, "other", 0, false, text);
+                }
+            }
+            lines.AddRange(last.Values);
         }
 
         /// <summary>

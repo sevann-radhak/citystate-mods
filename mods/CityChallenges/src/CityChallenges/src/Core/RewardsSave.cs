@@ -42,6 +42,12 @@ namespace CityChallenges.Core
         /// <summary>The "choose your path" notice was shown in this city.</summary>
         public bool AskedPath { get; set; }
 
+        /// <summary>1.7: what was paid in each of the last 36 months (path with interest, monuments). Optional in the save.</summary>
+        public List<PaymentRecord> Payments { get; } = new List<PaymentRecord>();
+
+        /// <summary>1.7: each path choice, with its month. Optional in the save.</summary>
+        public List<PathChoice> PathMonths { get; } = new List<PathChoice>();
+
         /// <summary>The last city month that was paid. -1 when none. A month that is not higher is not paid again.</summary>
         public int LastPaidMonth { get; set; } = -1;
 
@@ -62,6 +68,21 @@ namespace CityChallenges.Core
 
         /// <summary>The wonders whose "you can build" notice was shown. Empty at the start.</summary>
         public List<string> AskedWonders { get; set; } = new List<string>();
+
+        /// <summary>
+        /// The wonders due for a card that the player has not opened the Monuments window for yet (1.7).
+        /// Cleared when that window opens. Written only once <see cref="NewWondersKnown"/> is true.
+        /// </summary>
+        public List<string> NewWonders { get; set; } = new List<string>();
+
+        /// <summary>
+        /// True when the save has the "newWonders" field, or the first monthly step has run. A file of 1.6 or older
+        /// or no file has it false: its first step gives one card only, the one of the highest level.
+        /// </summary>
+        public bool NewWondersKnown { get; set; }
+
+        /// <summary>A part of the file that was ignored on load (1.7). Null when the file was read whole. Shown once.</summary>
+        public string ReadWarning { get; set; }
 
         /// <summary>The text of a file that could not be read or is from a newer version. It is written back unchanged.</summary>
         public string Unreadable { get; set; }
@@ -113,6 +134,34 @@ namespace CityChallenges.Core
             root["lastMonuments"] = Finite(state.LastMonuments);
             if (state.Wonders.Count > 0) root["wonders"] = WonderList(state.Wonders);
             if (state.AskedWonders.Count > 0) root["askedWonders"] = new List<object>(state.AskedWonders);
+            // 1.7: once known, always written, also when empty. Older readers ignore it; the version stays.
+            if (state.NewWondersKnown) root["newWonders"] = new List<object>(state.NewWonders);
+            // 1.7: optional. A 1.6 reader ignores both; the version stays.
+            if (state.Payments.Count > 0)
+            {
+                var payments = new List<object>();
+                foreach (PaymentRecord record in state.Payments)
+                {
+                    var item = new Dictionary<string, object>();
+                    item["month"] = record.Month;
+                    item["path"] = Finite(record.Path);
+                    item["monuments"] = Finite(record.Monuments);
+                    payments.Add(item);
+                }
+                root["payments"] = payments;
+            }
+            if (state.PathMonths.Count > 0)
+            {
+                var choices = new List<object>();
+                foreach (PathChoice choice in state.PathMonths)
+                {
+                    var item = new Dictionary<string, object>();
+                    item["path"] = choice.Path;
+                    item["month"] = choice.Month;
+                    choices.Add(item);
+                }
+                root["pathMonths"] = choices;
+            }
             return Json.Write(root);
         }
 
@@ -289,7 +338,75 @@ namespace CityChallenges.Core
             result.LastInterest = Amount(obj, "lastInterest", ref amountProblem);
             result.LastFestival = Amount(obj, "lastFestival", ref amountProblem);
             result.LastMonuments = Amount(obj, "lastMonuments", ref amountProblem);
+            ReadHistory(obj, result);
             return amountProblem;
+        }
+
+        /// <summary>
+        /// 1.7: "payments" and "pathMonths", both optional. A wrong list is left out whole and the rest of the save loads;
+        /// no error is given for them, as a 1.6 save has neither.
+        /// </summary>
+        private static void ReadHistory(Dictionary<string, object> obj, RewardsState result)
+        {
+            object raw;
+            if (obj.TryGetValue("payments", out raw))
+            {
+                var list = raw as List<object>;
+                var payments = new List<PaymentRecord>();
+                bool good = list != null;
+                if (good)
+                {
+                    foreach (object item in list)
+                    {
+                        var map = item as Dictionary<string, object>;
+                        object monthRaw, pathRaw, monumentsRaw;
+                        int month;
+                        double path, monuments;
+                        if (map == null || !map.TryGetValue("month", out monthRaw) || !TryWhole(monthRaw, 0, out month)
+                            || !map.TryGetValue("path", out pathRaw) || !TryDouble(pathRaw, out path)
+                            || !map.TryGetValue("monuments", out monumentsRaw) || !TryDouble(monumentsRaw, out monuments))
+                        {
+                            good = false;
+                            break;
+                        }
+                        payments.Add(new PaymentRecord { Month = month, Path = path, Monuments = monuments });
+                    }
+                }
+                if (good) result.Payments.AddRange(payments);
+            }
+            if (obj.TryGetValue("pathMonths", out raw))
+            {
+                var list = raw as List<object>;
+                var choices = new List<PathChoice>();
+                bool good = list != null;
+                if (good)
+                {
+                    foreach (object item in list)
+                    {
+                        var map = item as Dictionary<string, object>;
+                        object pathRaw, monthRaw;
+                        int month;
+                        if (map == null || !map.TryGetValue("path", out pathRaw) || !PathIds.IsKnown(pathRaw as string)
+                            || !map.TryGetValue("month", out monthRaw) || !TryWhole(monthRaw, -1, out month))
+                        {
+                            good = false;
+                            break;
+                        }
+                        choices.Add(new PathChoice { Path = (string)pathRaw, Month = month });
+                    }
+                }
+                if (good) result.PathMonths.AddRange(choices);
+            }
+        }
+
+        private static bool TryDouble(object raw, out double value)
+        {
+            value = 0;
+            if (raw is double) value = (double)raw;
+            else if (raw is int) value = (int)raw;
+            else if (raw is long) value = (long)raw;
+            else return false;
+            return !double.IsNaN(value) && !double.IsInfinity(value) && value >= 0;
         }
 
         /// <summary>Reads "wonders" and "askedWonders". Absent means empty. Returns the problem, or null.</summary>
@@ -332,6 +449,29 @@ namespace CityChallenges.Core
                     string id = item as string;
                     if (string.IsNullOrEmpty(id)) return "'askedWonders' must hold wonder ids";
                     result.AskedWonders.Add(id);
+                }
+            }
+
+            if (obj.TryGetValue("newWonders", out raw))
+            {
+                // 1.7: a wrong list is ignored alone; the rest of the file loads and the city gets its cards as if it were missing.
+                var list = raw as List<object>;
+                var ids = new List<string>();
+                bool wrong = list == null;
+                if (list != null)
+                {
+                    foreach (object item in list)
+                    {
+                        string id = item as string;
+                        if (string.IsNullOrEmpty(id)) { wrong = true; break; }
+                        if (!ids.Contains(id)) ids.Add(id);
+                    }
+                }
+                if (wrong) result.ReadWarning = "'newWonders' is not a list of wonder ids. It is ignored.";
+                else
+                {
+                    result.NewWonders.AddRange(ids);
+                    result.NewWondersKnown = true;
                 }
             }
             return null;

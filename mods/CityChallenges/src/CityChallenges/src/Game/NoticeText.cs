@@ -32,10 +32,6 @@ namespace CityChallenges.Game
                     return ModTexts.Get(TextKeys.NoticeChoosePath);
                 case NoticeKind.Festival:
                     return ModTexts.Get(TextKeys.NoticeFestival, notice.Count);
-                case NoticeKind.WonderReady:
-                    if (IsMonument(notice.WonderId)) return ModTexts.Get(TextKeys.NoticeMonumentReady, WonderName(notice.WonderId));
-                    if (IsLandmark(notice.WonderId)) return ModTexts.Get(TextKeys.NoticeLandmarkReady, notice.Count, WonderName(notice.WonderId));
-                    return ModTexts.Get(TextKeys.NoticeWonderReady, notice.Count, WonderName(notice.WonderId));
                 case NoticeKind.WonderDone:
                     if (IsLandmark(notice.WonderId)) return ModTexts.Get(TextKeys.NoticeLandmarkDone, WonderName(notice.WonderId));
                     return ModTexts.Get(TextKeys.NoticeWonderDone, WonderName(notice.WonderId));
@@ -54,14 +50,6 @@ namespace CityChallenges.Game
             WonderCatalog catalog = CityChallengesMod.Wonders;
             WonderDefinition def = catalog == null ? null : catalog.Find(id);
             return def != null && def.IsLandmark;
-        }
-
-        /// <summary>True when the catalog lists the wonder as a monument. False when it is not known.</summary>
-        private static bool IsMonument(string id)
-        {
-            WonderCatalog catalog = CityChallengesMod.Wonders;
-            WonderDefinition def = catalog == null ? null : catalog.Find(id);
-            return def != null && def.IsMonument;
         }
 
         /// <summary>The name of a wonder, from the mod's texts.</summary>

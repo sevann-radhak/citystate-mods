@@ -62,6 +62,51 @@ namespace CityChallenges.Core
             }
             root["counters"] = counters;
 
+            // 1.7: the crisis of each comeback. Optional: a 1.6 reader ignores it, so the version stays 1.
+            if (state.Comebacks.Count > 0)
+            {
+                var comebacks = new Dictionary<string, object>();
+                foreach (string id in state.Comebacks.Keys.OrderBy(k => k, StringComparer.Ordinal))
+                {
+                    ComebackState c = state.Comebacks[id];
+                    var item = new Dictionary<string, object>();
+                    item["bad"] = c.Bad;
+                    item["since"] = c.Since;
+                    item["good"] = c.Good;
+                    item["goodSince"] = c.GoodSince;
+                    var done = new List<object>();
+                    foreach (ComebackDone run in c.Done)
+                    {
+                        var pair = new Dictionary<string, object>();
+                        pair["from"] = run.From;
+                        pair["to"] = run.To;
+                        if (run.MedalMonth >= 0) pair["medalMonth"] = run.MedalMonth;
+                        done.Add(pair);
+                    }
+                    item["done"] = done;
+                    comebacks[id] = item;
+                }
+                root["comebacks"] = comebacks;
+            }
+
+            // 1.7: the rebuilt plots. Optional: a 1.6 reader ignores it, so the version stays 1.
+            if (state.Rebuilt.Count > 0 || state.Rebuilt.Places.Count > 0)
+            {
+                var rebuilt = new Dictionary<string, object>();
+                rebuilt["count"] = state.Rebuilt.Count;
+                var places = new List<object>();
+                foreach (HeldPlace place in state.Rebuilt.Places)
+                {
+                    var item = new Dictionary<string, object>();
+                    item["index"] = place.Index;
+                    item["x"] = (double)place.X;
+                    item["z"] = (double)place.Z;
+                    places.Add(item);
+                }
+                rebuilt["places"] = places;
+                root["rebuilt"] = rebuilt;
+            }
+
             return Json.Write(root);
         }
 
@@ -189,7 +234,115 @@ namespace CityChallenges.Core
                 }
             }
 
+            if (obj.TryGetValue("comebacks", out raw))
+            {
+                // 1.7: the crisis data is optional and never refuses the save. A wrong part leaves out only its own id.
+                var map = raw as Dictionary<string, object>;
+                if (map == null) result.Dropped.Add("comebacks");
+                else
+                {
+                    foreach (KeyValuePair<string, object> pair in map)
+                    {
+                        ComebackState state = ReadComeback(pair.Value);
+                        if (state == null) result.Dropped.Add(pair.Key);
+                        else result.Comebacks[pair.Key] = state;
+                    }
+                }
+            }
+
+            if (obj.TryGetValue("rebuilt", out raw))
+            {
+                // 1.7: optional and never refuses the save. A wrong part leaves out the whole extra, the rest loads.
+                RebuiltState rebuilt = ReadRebuilt(raw);
+                if (rebuilt == null) result.Dropped.Add("rebuilt");
+                else
+                {
+                    result.Rebuilt.Count = rebuilt.Count;
+                    result.Rebuilt.Places.AddRange(rebuilt.Places);
+                }
+            }
+
             return null;
+        }
+
+        /// <summary>The rebuilt plots, read whole or not at all. Null when any part is wrong.</summary>
+        private static RebuiltState ReadRebuilt(object raw)
+        {
+            var map = raw as Dictionary<string, object>;
+            if (map == null) return null;
+
+            object countRaw;
+            int count;
+            if (!map.TryGetValue("count", out countRaw) || !TryWhole(countRaw, 0, out count)) return null;
+
+            object placesRaw;
+            if (!map.TryGetValue("places", out placesRaw)) return null;
+            var list = placesRaw as List<object>;
+            if (list == null || list.Count > RebuiltRules.MaxPlaces) return null;
+
+            var state = new RebuiltState { Count = count };
+            foreach (object item in list)
+            {
+                var place = item as Dictionary<string, object>;
+                if (place == null) return null;
+
+                object indexRaw, xRaw, zRaw;
+                int index;
+                if (!place.TryGetValue("index", out indexRaw) || !TryWhole(indexRaw, 0, out index)) return null;
+                if (!place.TryGetValue("x", out xRaw) || !place.TryGetValue("z", out zRaw)) return null;
+                double x, z;
+                if (!TryNumber(xRaw, out x) || !TryNumber(zRaw, out z)) return null;
+                state.Places.Add(new HeldPlace(index, (float)x, (float)z));
+            }
+            return state;
+        }
+
+        private static bool TryNumber(object raw, out double value)
+        {
+            value = 0;
+            if (raw is double) { value = (double)raw; return !double.IsNaN(value) && !double.IsInfinity(value); }
+            if (raw is int) { value = (int)raw; return true; }
+            if (raw is long) { value = (long)raw; return true; }
+            return false;
+        }
+
+        /// <summary>One crisis, read whole or not at all. Null when any part is wrong.</summary>
+        private static ComebackState ReadComeback(object raw)
+        {
+            var item = raw as Dictionary<string, object>;
+            if (item == null) return null;
+
+            int bad, since, good, goodSince;
+            if (!Whole(item, "bad", 0, out bad) || !Whole(item, "since", -1, out since)
+                || !Whole(item, "good", 0, out good) || !Whole(item, "goodSince", -1, out goodSince)) return null;
+
+            var state = new ComebackState { Bad = bad, Since = since, Good = good, GoodSince = goodSince };
+            object doneRaw;
+            if (item.TryGetValue("done", out doneRaw))
+            {
+                var list = doneRaw as List<object>;
+                if (list == null) return null;
+                foreach (object entry in list)
+                {
+                    var run = entry as Dictionary<string, object>;
+                    int from, to;
+                    if (run == null || !Whole(run, "from", 0, out from) || !Whole(run, "to", 0, out to)) return null;
+                    var record = new ComebackDone(from, to);
+                    // Optional (1.7): a missing or wrong month is not an error; that run has no news line.
+                    object medalRaw;
+                    int medal;
+                    if (run.TryGetValue("medalMonth", out medalRaw) && TryWhole(medalRaw, 0, out medal)) record.MedalMonth = medal;
+                    state.Done.Add(record);
+                }
+            }
+            return state;
+        }
+
+        private static bool Whole(Dictionary<string, object> d, string key, int min, out int value)
+        {
+            object raw;
+            value = 0;
+            return d.TryGetValue(key, out raw) && TryWhole(raw, min, out value);
         }
 
         /// <summary>

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using CityChallenges.Core;
 
 namespace CityChallenges.Logic
@@ -32,24 +33,41 @@ namespace CityChallenges.Logic
         /// the records and the fireworks change as usual.
         /// </summary>
         public static WonderStep Run(RewardsState state, WonderCatalog catalog, int medalLevel, int month,
-            Func<string, WonderPresence> presenceOf, bool showNotices, Func<string, LandmarkOpen> openOf = null)
+            Func<string, WonderPresence> presenceOf, bool showNotices, Func<string, LandmarkOpen> openOf = null, bool firstCheckMonth = false)
         {
             var step = new WonderStep();
             if (state == null || !state.Usable || catalog == null || month == -1) return step;
             if (presenceOf == null) throw new ArgumentNullException("presenceOf");
 
-            // First the records, the done and the gone rows of every entry; then one ready notice for the month.
-            WonderDefinition ready = null;
+            // A city with no "newWonders" list yet (a 1.6 save, or no file) gets one card in its first step: the highest level.
+            // firstCheckMonth: the levels of this month came from the history (undatedLevels), so they all arrive at once.
+            bool firstStepAfterLoad = firstCheckMonth || !state.NewWondersKnown;
+            state.NewWondersKnown = true;
+
+            // First the records, the done and the gone rows of every entry; the due entries are collected in catalog order.
+            var due = new List<WonderDefinition>();
             foreach (WonderDefinition def in catalog.Wonders)
             {
-                if (!RunOne(step, state, def, medalLevel, month, presenceOf(def.Id), showNotices, openOf)) continue;
-                if (ready == null || def.Level > ready.Level) ready = def;
+                if (RunOne(step, state, def, medalLevel, month, presenceOf(def.Id), showNotices, openOf)) due.Add(def);
             }
-            if (ready != null)
+            if (due.Count == 0) return step;
+
+            // Every due entry is asked and listed, with or without notices. Lower level first; catalog order inside a level.
+            List<WonderDefinition> queue = due.OrderBy(d => d.Level).ToList();
+            foreach (WonderDefinition def in queue)
             {
-                state.AskedWonders.Add(ready.Id);
-                step.Notices.Add(Wonder(NoticeKind.WonderReady, ready));
-                step.Log.Add("Wonder " + ready.Id + ": the notice that it can be built is shown.");
+                if (!state.AskedWonders.Contains(def.Id)) state.AskedWonders.Add(def.Id);
+                if (!state.NewWonders.Contains(def.Id)) state.NewWonders.Add(def.Id);
+            }
+            if (!showNotices) return step;
+
+            List<WonderDefinition> cards = firstStepAfterLoad
+                ? new List<WonderDefinition> { due.OrderByDescending(d => d.Level).First() }
+                : queue;
+            foreach (WonderDefinition def in cards)
+            {
+                step.Notices.Add(Wonder(NoticeKind.WonderReady, def));
+                step.Log.Add("Wonder " + def.Id + ": the notice that it can be built is shown.");
             }
             return step;
         }
@@ -109,7 +127,7 @@ namespace CityChallenges.Logic
                 return false;
             }
 
-            return record == null && showNotices && ReadyNoticeDue(state, def, medalLevel);
+            return record == null && ReadyNoticeDue(state, def, medalLevel);
         }
 
         /// <summary>
