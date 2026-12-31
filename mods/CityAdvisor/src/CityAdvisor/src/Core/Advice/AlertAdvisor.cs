@@ -130,7 +130,7 @@ namespace CityAdvisor.src.Core.Advising
         private static Advice Growth(CitySnapshot city, IReadOnlyList<int> counts)
         {
             JobsSnapshot jobs = city.State.Jobs;
-            if (jobs == null || Count(counts, GameAlert.Unemployed, GameAlert.UnemployedWarning) > 0
+            if (jobs == null || !jobs.ShownRateKnown || Count(counts, GameAlert.Unemployed, GameAlert.UnemployedWarning) > 0
                 || (city.State.Population ?? 0) < MinGrowthPopulation || jobs.ShownRate < GrowthWatchRate)
             {
                 return null;

@@ -1246,7 +1246,7 @@
     },
     {
       "key": "cityadvisor.transit.noRiders.fix",
-      "text": "Bewohner wählen den Bus nur beim Einzug oder bei einem Jobwechsel, daher füllt sich eine neue Linie langsam. Bleibt sie leer, lege die Haltestellen näher an Wohnungen und Arbeitsplätze oder entferne die Linie."
+      "text": "Eine neue Linie füllt sich langsam, weil Bewohner den Bus erst nach einiger Zeit wählen. Bleibt sie leer, lege die Haltestellen näher an Wohnungen und Arbeitsplätze oder entferne die Linie."
     },
     {
       "key": "cityadvisor.transit.noRiders.readyCause",
@@ -2118,7 +2118,7 @@
     },
     {
       "key": "cityadvisor.welcome.s4.body",
-      "text": "Dein nächster Stern, dein Geld in Diagrammen und die Stadtmeldungen."
+      "text": "Dein nächster Stern, wo zonieren, dein Geld und die Meldungen."
     },
     {
       "key": "cityadvisor.welcome.s5.title",
@@ -3522,7 +3522,7 @@
     },
     {
       "key": "cityadvisor.card.parks",
-      "text": "Parks: {0} · {1}/Monat"
+      "text": "Parkgebäude: {0} · {1}/Monat"
     },
     {
       "key": "cityadvisor.settings.machine",
@@ -3903,6 +3903,10 @@
     {
       "key": "cityadvisor.coach.jobs.none",
       "text": "Arbeitslosigkeit {0}%. Betriebe wollen im Moment keinen Platz mehr. Senke eine Unternehmenssteuer oder warte: Mehr Bewohner bringen mehr Betriebe."
+    },
+    {
+      "key": "cityadvisor.coach.jobs.noData",
+      "text": "noch keine Daten"
     },
     {
       "key": "cityadvisor.coach.jobs.noneTax",
@@ -6485,12 +6489,228 @@
       "text": "Neue Linie: {0}."
     },
     {
+      "key": "cityadvisor.whatsnew.v260.zones.title",
+      "text": "Wo zonieren und Parks"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v260.zones.body",
+      "text": "Wo zonieren, und eine Parkliste mit Punkten."
+    },
+    {
       "key": "cityadvisor.whatsnew.v251.transit.title",
       "text": "Fähren und Seilbahnen"
     },
     {
       "key": "cityadvisor.whatsnew.v251.transit.body",
       "text": "Sieh ihre Linien und Stationen, mit meiner optionalen Mod City Transit."
+    },
+    {
+      "key": "cityadvisor.zone.block.reading",
+      "text": "Suche nach Plätzen…"
+    },
+    {
+      "key": "cityadvisor.zone.block.place",
+      "text": "Platz {0}"
+    },
+    {
+      "key": "cityadvisor.zone.block.ok",
+      "text": "Kein Grund dagegen"
+    },
+    {
+      "key": "cityadvisor.zone.block.warn",
+      "text": "Grund dagegen"
+    },
+    {
+      "key": "cityadvisor.zone.block.missingLand",
+      "text": "Kein guter Platz mit den heutigen Daten: Das Land passt hier nicht zu dieser Klasse."
+    },
+    {
+      "key": "cityadvisor.zone.block.missingFree",
+      "text": "Kein guter Platz mit den heutigen Daten: Neben den Straßen scheint kein freies Land zu sein."
+    },
+    {
+      "key": "cityadvisor.zone.block.failed",
+      "text": "Die Plätze konnten nicht gelesen werden. Öffne es später noch einmal."
+    },
+    {
+      "key": "cityadvisor.zone.block.note",
+      "text": "Diese Plätze scheinen frei zu sein. Das Spiel entscheidet, was gebaut wird: Prüfe jeden Platz, bevor du zonierst."
+    },
+    {
+      "key": "cityadvisor.zone.reason.land",
+      "text": "Grundstückswert {0}: passt zu dieser Klasse"
+    },
+    {
+      "key": "cityadvisor.zone.reason.commute.for",
+      "text": "Kurzer Arbeitsweg: {0} Min."
+    },
+    {
+      "key": "cityadvisor.zone.reason.commute.against",
+      "text": "Langer Arbeitsweg: {0} Min."
+    },
+    {
+      "key": "cityadvisor.zone.reason.air.for",
+      "text": "Saubere Luft und Ruhe: {0} von 100"
+    },
+    {
+      "key": "cityadvisor.zone.reason.air.against",
+      "text": "Schlechte Luft oder Lärm: {0} von 100"
+    },
+    {
+      "key": "cityadvisor.zone.reason.security.for",
+      "text": "Sicher: {0} von 100"
+    },
+    {
+      "key": "cityadvisor.zone.reason.security.against",
+      "text": "Wenig Sicherheit: {0} von 100"
+    },
+    {
+      "key": "cityadvisor.zone.reason.nature.for",
+      "text": "Natur in der Nähe: {0} von 100"
+    },
+    {
+      "key": "cityadvisor.zone.reason.nature.against",
+      "text": "Wenig Natur: {0} von 100"
+    },
+    {
+      "key": "cityadvisor.zone.reason.services.for",
+      "text": "Nachbarn haben Schule und Krankenhaus"
+    },
+    {
+      "key": "cityadvisor.zone.reason.services.against",
+      "text": "Die Hälfte oder mehr der Nachbarn hat keinen Zugang zu {0}"
+    },
+    {
+      "key": "cityadvisor.zone.reason.residents.for",
+      "text": "{0} Einwohner im Umkreis von 600 m"
+    },
+    {
+      "key": "cityadvisor.zone.reason.residents.against",
+      "text": "Nur {0} Einwohner im Umkreis von 600 m"
+    },
+    {
+      "key": "cityadvisor.zone.reason.unemployed.for",
+      "text": "{0} Menschen ohne Arbeit im Umkreis von 400 m"
+    },
+    {
+      "key": "cityadvisor.zone.reason.homesNear.against",
+      "text": "Wohnungen in der Nähe: Rauch und Lärm"
+    },
+    {
+      "key": "cityadvisor.zone.reason.traffic.against",
+      "text": "Langsamer Verkehr hier: {0}% des freien Flusses"
+    },
+    {
+      "key": "cityadvisor.parks.tab",
+      "text": "Parks ({0})"
+    },
+    {
+      "key": "cityadvisor.parks.backProblems",
+      "text": "Probleme ({0})"
+    },
+    {
+      "key": "cityadvisor.parks.title",
+      "text": "Mit dem Park-Werkzeug gezeichnete Parks ({0})"
+    },
+    {
+      "key": "cityadvisor.parks.average",
+      "text": "Durchschnittliche Bewertung: {0}"
+    },
+    {
+      "key": "cityadvisor.parks.none",
+      "text": "Du hast noch keine Parks mit dem Park-Werkzeug gezeichnet."
+    },
+    {
+      "key": "cityadvisor.parks.row",
+      "text": "Park {0}: Wertung {1}, {2} m²"
+    },
+    {
+      "key": "cityadvisor.parks.gain",
+      "text": "{0}: +{1}"
+    },
+    {
+      "key": "cityadvisor.parks.pending",
+      "text": "Wertung noch nicht gelesen"
+    },
+    {
+      "key": "cityadvisor.parks.gap",
+      "text": "{0} Einwohner mit wenig Natur und ohne Park im Umkreis von 250 m"
+    },
+    {
+      "key": "cityadvisor.parks.more",
+      "text": "{0} weitere Parks werden nicht angezeigt"
+    },
+    {
+      "key": "cityadvisor.parks.work.seats",
+      "text": "Sitzplätze"
+    },
+    {
+      "key": "cityadvisor.parks.work.lights",
+      "text": "Lampen"
+    },
+    {
+      "key": "cityadvisor.parks.work.greenery",
+      "text": "Pflanzen"
+    },
+    {
+      "key": "cityadvisor.parks.work.monument",
+      "text": "Ein Denkmal"
+    },
+    {
+      "key": "cityadvisor.parks.work.water",
+      "text": "Ein Wasserpunkt"
+    },
+    {
+      "key": "cityadvisor.parks.work.trees",
+      "text": "Bäume"
+    },
+    {
+      "key": "cityadvisor.parks.work.entrances",
+      "text": "Eingänge"
+    },
+    {
+      "key": "cityadvisor.parks.work.deadEnds",
+      "text": "Sackgassen-Wege verbinden"
+    },
+    {
+      "key": "cityadvisor.zone.service.elementary",
+      "text": "einer Grundschule"
+    },
+    {
+      "key": "cityadvisor.zone.service.hospital",
+      "text": "einem Krankenhaus"
+    },
+    {
+      "key": "cityadvisor.parks.averageLabel",
+      "text": "Durchschnittliche Wertung deiner Parks"
+    },
+    {
+      "key": "cityadvisor.parks.averageNote",
+      "text": "Die Wertung ist die des Spiels. Große Parks zählen mehr."
+    },
+    {
+      "key": "cityadvisor.parks.gapTitle",
+      "text": "Wo ein Park fehlt"
+    },
+    {
+      "key": "cityadvisor.parks.footnote",
+      "text": "Die Punkte gelten für die heutigen Besuche. Besuche steigen nur."
+    },
+    {
+      "key": "cityadvisor.parks.listOrder",
+      "text": "Von der niedrigsten zur höchsten Wertung"
+    },
+    {
+      "key": "cityadvisor.zone.block.title",
+      "text": "Beste Orte ({0})"
+    },
+    {
+      "key": "cityadvisor.zone.hide",
+      "text": "Orte aus"
+    },
+    {
+      "key": "cityadvisor.zone.block.waitGame",
+      "text": "Warten auf das Spiel. Die Orte erscheinen, wenn die Stadt läuft."
     }
   ]
 }

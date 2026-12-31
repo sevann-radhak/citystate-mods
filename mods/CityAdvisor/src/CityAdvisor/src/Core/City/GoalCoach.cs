@@ -99,8 +99,9 @@ namespace CityAdvisor.src.Core.City
                     steps = Pulse(input, 33, 3);
                     if (input.Economy != null)
                     {
-                        steps.Add(input.Economy.JobDemand < 1f
-                            ? NoJobs(input)
+                        // B8: while the game warms up its unemployment is 0, not a value: say so, and plan nothing on it.
+                        steps.Add(!input.Economy.UnemploymentKnown ? Step(CoachKeys.JobsNoData)
+                            : input.Economy.JobDemand < 1f ? NoJobs(input)
                             : Step(CoachKeys.Jobs, Round1(input.Economy.Unemployment), Rounding.Whole(input.Economy.JobDemand)));
                     }
                     break;
@@ -453,6 +454,10 @@ namespace CityAdvisor.src.Core.City
         private static List<CoachStep> Pulse(CoachInputs input, int variable, int count)
         {
             List<CoachStep> steps = new();
+            if (input.Pulse == null || !input.Pulse.ValuesReady)
+            {
+                return steps;   // B10: no advice from the zeros of a loading city
+            }
             PulseIndicator indicator = input.Pulse?.Indicators.FirstOrDefault(i => i.Variable == variable);
             if (indicator == null)
             {

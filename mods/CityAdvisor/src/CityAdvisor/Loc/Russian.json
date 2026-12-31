@@ -1246,7 +1246,7 @@
     },
     {
       "key": "cityadvisor.transit.noRiders.fix",
-      "text": "Жители выбирают автобус только при переезде или смене работы, поэтому новая линия заполняется медленно. Если она остаётся пустой, перенесите остановки ближе к домам и рабочим местам или удалите линию."
+      "text": "Новая линия заполняется медленно: жителям нужно время, чтобы выбрать автобус. Если она остаётся пустой, перенесите остановки ближе к домам и рабочим местам или удалите линию."
     },
     {
       "key": "cityadvisor.transit.noRiders.readyCause",
@@ -2118,7 +2118,7 @@
     },
     {
       "key": "cityadvisor.welcome.s4.body",
-      "text": "Следующая звезда, деньги на графиках и оповещения города."
+      "text": "Следующая звезда, где зонировать, деньги и оповещения."
     },
     {
       "key": "cityadvisor.welcome.s5.title",
@@ -3522,7 +3522,7 @@
     },
     {
       "key": "cityadvisor.card.parks",
-      "text": "Парки: {0} · {1}/мес."
+      "text": "Здания парков: {0} · {1}/мес."
     },
     {
       "key": "cityadvisor.settings.machine",
@@ -3903,6 +3903,10 @@
     {
       "key": "cityadvisor.coach.jobs.none",
       "text": "Безработица {0}%. Предприятия сейчас не хотят больше места. Снизьте налог на предприятия или подождите: больше жителей — больше предприятий."
+    },
+    {
+      "key": "cityadvisor.coach.jobs.noData",
+      "text": "данных пока нет"
     },
     {
       "key": "cityadvisor.coach.jobs.noneTax",
@@ -6485,12 +6489,228 @@
       "text": "Новая линия: {0}."
     },
     {
+      "key": "cityadvisor.whatsnew.v260.zones.title",
+      "text": "Где зонировать и парки"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v260.zones.body",
+      "text": "Где зонировать и список парков с оценками."
+    },
+    {
       "key": "cityadvisor.whatsnew.v251.transit.title",
       "text": "Паромы и канатные дороги"
     },
     {
       "key": "cityadvisor.whatsnew.v251.transit.body",
       "text": "Их линии и станции, с моим необязательным модом City Transit."
+    },
+    {
+      "key": "cityadvisor.zone.block.reading",
+      "text": "Ищу подходящие места…"
+    },
+    {
+      "key": "cityadvisor.zone.block.place",
+      "text": "Место {0}"
+    },
+    {
+      "key": "cityadvisor.zone.block.ok",
+      "text": "Нет причин против"
+    },
+    {
+      "key": "cityadvisor.zone.block.warn",
+      "text": "Есть причина против"
+    },
+    {
+      "key": "cityadvisor.zone.block.missingLand",
+      "text": "Нет хорошего места по сегодняшним данным: земля здесь не подходит для этого класса."
+    },
+    {
+      "key": "cityadvisor.zone.block.missingFree",
+      "text": "Нет хорошего места по сегодняшним данным: рядом с улицами, похоже, нет свободной земли."
+    },
+    {
+      "key": "cityadvisor.zone.block.failed",
+      "text": "Не удалось прочитать места. Откройте позже ещё раз."
+    },
+    {
+      "key": "cityadvisor.zone.block.note",
+      "text": "Эти места выглядят свободными. Что построить, решает игра: проверьте каждое место перед зонированием."
+    },
+    {
+      "key": "cityadvisor.zone.reason.land",
+      "text": "Стоимость земли {0}: подходит для этого класса"
+    },
+    {
+      "key": "cityadvisor.zone.reason.commute.for",
+      "text": "Короткая дорога на работу: {0} мин"
+    },
+    {
+      "key": "cityadvisor.zone.reason.commute.against",
+      "text": "Долгая дорога на работу: {0} мин"
+    },
+    {
+      "key": "cityadvisor.zone.reason.air.for",
+      "text": "Чистый воздух и тишина: {0} из 100"
+    },
+    {
+      "key": "cityadvisor.zone.reason.air.against",
+      "text": "Плохой воздух или шум: {0} из 100"
+    },
+    {
+      "key": "cityadvisor.zone.reason.security.for",
+      "text": "Безопасно: {0} из 100"
+    },
+    {
+      "key": "cityadvisor.zone.reason.security.against",
+      "text": "Мало безопасности: {0} из 100"
+    },
+    {
+      "key": "cityadvisor.zone.reason.nature.for",
+      "text": "Природа рядом: {0} из 100"
+    },
+    {
+      "key": "cityadvisor.zone.reason.nature.against",
+      "text": "Мало природы: {0} из 100"
+    },
+    {
+      "key": "cityadvisor.zone.reason.services.for",
+      "text": "У соседей есть школа и больница"
+    },
+    {
+      "key": "cityadvisor.zone.reason.services.against",
+      "text": "Половина соседей и более без {0}"
+    },
+    {
+      "key": "cityadvisor.zone.reason.residents.for",
+      "text": "{0} жителей в радиусе 600 м"
+    },
+    {
+      "key": "cityadvisor.zone.reason.residents.against",
+      "text": "Только {0} жителей в радиусе 600 м"
+    },
+    {
+      "key": "cityadvisor.zone.reason.unemployed.for",
+      "text": "{0} безработных в радиусе 400 м"
+    },
+    {
+      "key": "cityadvisor.zone.reason.homesNear.against",
+      "text": "Жильё рядом: дым и шум"
+    },
+    {
+      "key": "cityadvisor.zone.reason.traffic.against",
+      "text": "Здесь медленное движение: {0}% от свободного потока"
+    },
+    {
+      "key": "cityadvisor.parks.tab",
+      "text": "Парки ({0})"
+    },
+    {
+      "key": "cityadvisor.parks.backProblems",
+      "text": "Проблемы ({0})"
+    },
+    {
+      "key": "cityadvisor.parks.title",
+      "text": "Парки, нарисованные инструментом парка ({0})"
+    },
+    {
+      "key": "cityadvisor.parks.average",
+      "text": "Средняя оценка: {0}"
+    },
+    {
+      "key": "cityadvisor.parks.none",
+      "text": "Пока нет парков, нарисованных инструментом парка."
+    },
+    {
+      "key": "cityadvisor.parks.row",
+      "text": "Парк {0}: оценка {1}, {2} м²"
+    },
+    {
+      "key": "cityadvisor.parks.gain",
+      "text": "{0}: +{1}"
+    },
+    {
+      "key": "cityadvisor.parks.pending",
+      "text": "Оценка ещё не прочитана"
+    },
+    {
+      "key": "cityadvisor.parks.gap",
+      "text": "{0} жителей с малым количеством природы и без парка в радиусе 250 м"
+    },
+    {
+      "key": "cityadvisor.parks.more",
+      "text": "Еще {0} парков не показано"
+    },
+    {
+      "key": "cityadvisor.parks.work.seats",
+      "text": "Скамейки"
+    },
+    {
+      "key": "cityadvisor.parks.work.lights",
+      "text": "Фонари"
+    },
+    {
+      "key": "cityadvisor.parks.work.greenery",
+      "text": "Растения"
+    },
+    {
+      "key": "cityadvisor.parks.work.monument",
+      "text": "Памятник"
+    },
+    {
+      "key": "cityadvisor.parks.work.water",
+      "text": "Точка воды"
+    },
+    {
+      "key": "cityadvisor.parks.work.trees",
+      "text": "Деревья"
+    },
+    {
+      "key": "cityadvisor.parks.work.entrances",
+      "text": "Входы"
+    },
+    {
+      "key": "cityadvisor.parks.work.deadEnds",
+      "text": "Соединить тупиковые дорожки"
+    },
+    {
+      "key": "cityadvisor.zone.service.elementary",
+      "text": "начальной школы"
+    },
+    {
+      "key": "cityadvisor.zone.service.hospital",
+      "text": "больницы"
+    },
+    {
+      "key": "cityadvisor.parks.averageLabel",
+      "text": "Средняя оценка ваших парков"
+    },
+    {
+      "key": "cityadvisor.parks.averageNote",
+      "text": "Оценка из игры. Большие парки важнее."
+    },
+    {
+      "key": "cityadvisor.parks.gapTitle",
+      "text": "Где не хватает парка"
+    },
+    {
+      "key": "cityadvisor.parks.footnote",
+      "text": "Баллы считаются по сегодняшним посещениям. Посещения только растут."
+    },
+    {
+      "key": "cityadvisor.parks.listOrder",
+      "text": "От низкой оценки к высокой"
+    },
+    {
+      "key": "cityadvisor.zone.block.title",
+      "text": "Лучшие места ({0})"
+    },
+    {
+      "key": "cityadvisor.zone.hide",
+      "text": "Скрыть места"
+    },
+    {
+      "key": "cityadvisor.zone.block.waitGame",
+      "text": "Ждём игру. Места появятся, когда город будет идти."
     }
   ]
 }

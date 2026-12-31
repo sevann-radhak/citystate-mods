@@ -63,7 +63,11 @@ namespace CityAdvisor.src.Core.Zoning
         public int People { get; init; }
 
         /// <summary>The empty lots wait for something that more zones do not give: the advice is that cause, not another zone.</summary>
-        public bool FixLotsFirst => EmptyLots >= EnoughEmptyLots && Cause != ZoneCause.None && Cause != ZoneCause.Turn;
+        public bool FixLotsFirst => FixLotsFirstRule(EmptyLots, Cause);
+
+        /// <summary>2.6.0: the one rule of FixLotsFirst, shared with <see cref="ZoneAnswer"/>.</summary>
+        public static bool FixLotsFirstRule(int emptyLots, ZoneCause cause) =>
+            emptyLots >= EnoughEmptyLots && cause != ZoneCause.None && cause != ZoneCause.Turn;
 
         /// <summary>The streets are shown: there are some, and the empty lots do not need another fix first.</summary>
         public bool HasStreets => Places.Count > 0 && !FixLotsFirst;

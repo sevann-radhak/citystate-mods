@@ -44,8 +44,11 @@ namespace CityAdvisor.src.Game
             _ = Run("map input members", log, () => Has(GameMembers.MapInput));               // 2.2.1: optional, only a log line
             _ = Run("bus guide members", log, () => Has(GameMembers.BusGuide));               // 2.3.0: optional, only a log line
             _ = Run("yearly paper members", log, () => Has(GameMembers.YearlyPaper));         // 2.5.0: optional, only a log line
+            // 2.6.0: optional, only a log line here. The flags below turn off the zone button and the park list only.
+            bool zoneMap = Run("zone map members", log, () => Has(GameMembers.ZoneMap));
+            bool parkScores = Run("park score members", log, () => Has(GameMembers.ParkScores));
 
-            return new ContractState { Alerts = alerts, Fleet = fleet, Menus = menus, Wealth = wealth, Classes = classes, LotCheck = lotCheck, Widening = widening, Growth = growth, Story = story };
+            return new ContractState { Alerts = alerts, Fleet = fleet, Menus = menus, Wealth = wealth, Classes = classes, LotCheck = lotCheck, Widening = widening, Growth = growth, Story = story, ZoneMap = zoneMap, ParkScores = parkScores };
         }
 
         /// <summary>True when the game has every member of the list; otherwise their names are kept for the log line.</summary>

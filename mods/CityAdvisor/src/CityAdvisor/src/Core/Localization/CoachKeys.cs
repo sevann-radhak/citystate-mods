@@ -68,6 +68,8 @@ namespace CityAdvisor.src.Core.Localization
         // The step when the demand is below 1 (no more jobs or residents wanted): 1.3.0, B4
         public const string JobsNone = Prefix + "jobs.none";
         public const string JobsNoneTax = Prefix + "jobs.noneTax";
+        // B8: the unemployment is not known yet (the game warms up): no number, no plan on it.
+        public const string JobsNoData = Prefix + "jobs.noData";
         public const string PopNone = Prefix + "pop.none";
 
 
@@ -169,7 +171,7 @@ namespace CityAdvisor.src.Core.Localization
         {
             TaxPoints + HealthKeys.OneSuffix, ClassHealth + HealthKeys.OneSuffix, ClassCommute + HealthKeys.OneSuffix, ClassTax + HealthKeys.OneSuffix,
             ClassHousing + HealthKeys.OneSuffix, HealthCause + HealthKeys.OneSuffix, DoTaxPoints + HealthKeys.OneSuffix, EffectHealth + HealthKeys.OneSuffix,
-            ClassUpperTaxCost, JobsNoneTax, DoCutWasteTen, EffectCutWasteTen, EffectDebtRateStop, EffectDebtSoonerZero, EffectPartJobs,
+            ClassUpperTaxCost, JobsNoneTax, JobsNoData, DoCutWasteTen, EffectCutWasteTen, EffectDebtRateStop, EffectDebtSoonerZero, EffectPartJobs,
             DoTaxClassFree, DoTaxClassTo, DoFundingTax, EffectFundingGain, EffectFundingUnknown,
             ClassProtectMiddle, ClassHeading, ClassAllSteps, ClassAllStepsShort, EffectWealthGoal + HealthKeys.OneSuffix, EffectWealthGoal, EffectWealthGoalLess,
 

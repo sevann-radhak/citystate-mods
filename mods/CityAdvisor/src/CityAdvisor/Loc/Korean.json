@@ -1246,7 +1246,7 @@
     },
     {
       "key": "cityadvisor.transit.noRiders.fix",
-      "text": "주민은 이사하거나 직장을 바꿀 때만 버스를 선택하므로 새 노선은 천천히 찹니다. 계속 비어 있으면 정류장을 주거지와 일자리 가까이 옮기거나 노선을 삭제하세요."
+      "text": "주민이 버스를 고르기까지 시간이 걸려 새 노선은 천천히 찹니다. 계속 비어 있으면 정류장을 주거지와 일자리 가까이 옮기거나 노선을 삭제하세요."
     },
     {
       "key": "cityadvisor.transit.noRiders.readyCause",
@@ -2118,7 +2118,7 @@
     },
     {
       "key": "cityadvisor.welcome.s4.body",
-      "text": "다음 별, 12개월 차트로 보는 돈, 그리고 도시 경보."
+      "text": "다음 별, 구역 지정 위치, 돈, 그리고 도시 경보."
     },
     {
       "key": "cityadvisor.welcome.s5.title",
@@ -3522,7 +3522,7 @@
     },
     {
       "key": "cityadvisor.card.parks",
-      "text": "공원: {0} · 월 {1}"
+      "text": "공원 건물: {0} · {1}/월"
     },
     {
       "key": "cityadvisor.settings.machine",
@@ -3903,6 +3903,10 @@
     {
       "key": "cityadvisor.coach.jobs.none",
       "text": "실업률 {0}%. 기업들은 지금 더 많은 공간을 원하지 않습니다. 기업 세금을 낮추거나 기다리세요. 주민이 늘면 기업도 늘어납니다."
+    },
+    {
+      "key": "cityadvisor.coach.jobs.noData",
+      "text": "아직 데이터 없음"
     },
     {
       "key": "cityadvisor.coach.jobs.noneTax",
@@ -6485,12 +6489,228 @@
       "text": "새 노선: {0}."
     },
     {
+      "key": "cityadvisor.whatsnew.v260.zones.title",
+      "text": "구역 지정과 공원"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v260.zones.body",
+      "text": "구역 지정 위치와 점수가 있는 공원 목록."
+    },
+    {
       "key": "cityadvisor.whatsnew.v251.transit.title",
       "text": "페리와 케이블카"
     },
     {
       "key": "cityadvisor.whatsnew.v251.transit.body",
       "text": "제 선택 모드 City Transit이 있으면 노선과 역을 표시합니다."
+    },
+    {
+      "key": "cityadvisor.zone.block.reading",
+      "text": "장소를 찾는 중…"
+    },
+    {
+      "key": "cityadvisor.zone.block.place",
+      "text": "장소 {0}"
+    },
+    {
+      "key": "cityadvisor.zone.block.ok",
+      "text": "반대 이유 없음"
+    },
+    {
+      "key": "cityadvisor.zone.block.warn",
+      "text": "반대 이유 있음"
+    },
+    {
+      "key": "cityadvisor.zone.block.missingLand",
+      "text": "오늘 데이터로는 좋은 장소가 없습니다. 이곳 땅은 이 등급에 맞지 않습니다."
+    },
+    {
+      "key": "cityadvisor.zone.block.missingFree",
+      "text": "오늘 데이터로는 좋은 장소가 없습니다. 도로 옆에 빈 땅이 없는 것 같습니다."
+    },
+    {
+      "key": "cityadvisor.zone.block.failed",
+      "text": "장소를 읽을 수 없습니다. 나중에 다시 여세요."
+    },
+    {
+      "key": "cityadvisor.zone.block.note",
+      "text": "이 장소들은 비어 있는 것 같습니다. 무엇을 지을지는 게임이 정합니다. 구역을 지정하기 전에 각 장소를 확인하세요."
+    },
+    {
+      "key": "cityadvisor.zone.reason.land",
+      "text": "땅값 {0}: 이 등급에 맞음"
+    },
+    {
+      "key": "cityadvisor.zone.reason.commute.for",
+      "text": "직장까지 짧은 통근: {0}분"
+    },
+    {
+      "key": "cityadvisor.zone.reason.commute.against",
+      "text": "직장까지 긴 통근: {0}분"
+    },
+    {
+      "key": "cityadvisor.zone.reason.air.for",
+      "text": "깨끗한 공기와 조용함: 100 중 {0}"
+    },
+    {
+      "key": "cityadvisor.zone.reason.air.against",
+      "text": "공기 또는 소음이 나쁨: 100 중 {0}"
+    },
+    {
+      "key": "cityadvisor.zone.reason.security.for",
+      "text": "안전함: 100 중 {0}"
+    },
+    {
+      "key": "cityadvisor.zone.reason.security.against",
+      "text": "안전성 낮음: 100 중 {0}"
+    },
+    {
+      "key": "cityadvisor.zone.reason.nature.for",
+      "text": "가까운 자연: 100 중 {0}"
+    },
+    {
+      "key": "cityadvisor.zone.reason.nature.against",
+      "text": "자연 부족: 100 중 {0}"
+    },
+    {
+      "key": "cityadvisor.zone.reason.services.for",
+      "text": "이웃에 학교와 병원이 있음"
+    },
+    {
+      "key": "cityadvisor.zone.reason.services.against",
+      "text": "이웃의 절반 이상에 {0} 없음"
+    },
+    {
+      "key": "cityadvisor.zone.reason.residents.for",
+      "text": "600m 안에 주민 {0}명"
+    },
+    {
+      "key": "cityadvisor.zone.reason.residents.against",
+      "text": "600m 안의 주민은 {0}명뿐"
+    },
+    {
+      "key": "cityadvisor.zone.reason.unemployed.for",
+      "text": "400m 안에 무직자 {0}명"
+    },
+    {
+      "key": "cityadvisor.zone.reason.homesNear.against",
+      "text": "가까운 주택: 연기와 소음"
+    },
+    {
+      "key": "cityadvisor.zone.reason.traffic.against",
+      "text": "여기 교통 느림: 자유 흐름의 {0}%"
+    },
+    {
+      "key": "cityadvisor.parks.tab",
+      "text": "공원 ({0})"
+    },
+    {
+      "key": "cityadvisor.parks.backProblems",
+      "text": "문제 ({0})"
+    },
+    {
+      "key": "cityadvisor.parks.title",
+      "text": "공원 도구로 그린 공원 ({0})"
+    },
+    {
+      "key": "cityadvisor.parks.average",
+      "text": "평균 점수: {0}"
+    },
+    {
+      "key": "cityadvisor.parks.none",
+      "text": "공원 도구로 그린 공원이 아직 없습니다."
+    },
+    {
+      "key": "cityadvisor.parks.row",
+      "text": "공원 {0}: 점수 {1}, {2} m²"
+    },
+    {
+      "key": "cityadvisor.parks.gain",
+      "text": "{0}: +{1}"
+    },
+    {
+      "key": "cityadvisor.parks.pending",
+      "text": "점수를 아직 읽지 못함"
+    },
+    {
+      "key": "cityadvisor.parks.gap",
+      "text": "자연이 적고 250m 안에 공원이 없는 주민 {0}명"
+    },
+    {
+      "key": "cityadvisor.parks.more",
+      "text": "공원 {0}개는 표시되지 않음"
+    },
+    {
+      "key": "cityadvisor.parks.work.seats",
+      "text": "의자"
+    },
+    {
+      "key": "cityadvisor.parks.work.lights",
+      "text": "조명"
+    },
+    {
+      "key": "cityadvisor.parks.work.greenery",
+      "text": "식물"
+    },
+    {
+      "key": "cityadvisor.parks.work.monument",
+      "text": "기념물"
+    },
+    {
+      "key": "cityadvisor.parks.work.water",
+      "text": "급수대"
+    },
+    {
+      "key": "cityadvisor.parks.work.trees",
+      "text": "나무"
+    },
+    {
+      "key": "cityadvisor.parks.work.entrances",
+      "text": "출입구"
+    },
+    {
+      "key": "cityadvisor.parks.work.deadEnds",
+      "text": "막다른 길 잇기"
+    },
+    {
+      "key": "cityadvisor.zone.service.elementary",
+      "text": "초등학교가"
+    },
+    {
+      "key": "cityadvisor.zone.service.hospital",
+      "text": "병원이"
+    },
+    {
+      "key": "cityadvisor.parks.averageLabel",
+      "text": "내 공원의 평균 점수"
+    },
+    {
+      "key": "cityadvisor.parks.averageNote",
+      "text": "점수는 게임의 점수입니다. 큰 공원이 더 많이 반영됩니다."
+    },
+    {
+      "key": "cityadvisor.parks.gapTitle",
+      "text": "공원이 부족한 곳"
+    },
+    {
+      "key": "cityadvisor.parks.footnote",
+      "text": "점수는 오늘의 방문 기준입니다. 방문 수는 늘기만 합니다."
+    },
+    {
+      "key": "cityadvisor.parks.listOrder",
+      "text": "낮은 점수부터 높은 점수 순"
+    },
+    {
+      "key": "cityadvisor.zone.block.title",
+      "text": "좋은 자리 ({0})"
+    },
+    {
+      "key": "cityadvisor.zone.hide",
+      "text": "자리 숨기기"
+    },
+    {
+      "key": "cityadvisor.zone.block.waitGame",
+      "text": "게임을 기다리는 중입니다. 도시가 진행되면 자리가 나옵니다."
     }
   ]
 }

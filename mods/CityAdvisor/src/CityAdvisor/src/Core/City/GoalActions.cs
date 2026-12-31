@@ -503,6 +503,10 @@ namespace CityAdvisor.src.Core.City
         /// <summary>The weakest parts of a pulse indicator, as things to do. A part with no known action is skipped.</summary>
         private static void PulseActions(List<CoachAction> list, CoachInputs input, int variable, int count)
         {
+            if (input.Pulse == null || !input.Pulse.ValuesReady)
+            {
+                return;   // B10: no actions from the zeros of a loading city
+            }
             PulseIndicator indicator = input.Pulse?.Indicators.FirstOrDefault(i => i.Variable == variable);
             if (indicator == null)
             {
@@ -602,7 +606,7 @@ namespace CityAdvisor.src.Core.City
         }
 
         /// <summary>1.4.0 R8: businesses ask for land for jobs while unemployment is from 8 %: jobs limit the growth. False without economy data.</summary>
-        public static bool JobsLimitGrowth(CityEconomy e) => e != null && e.Unemployment >= JobsFirstRate && e.JobDemand >= MinJobDemand;
+        public static bool JobsLimitGrowth(CityEconomy e) => e != null && e.UnemploymentKnown && e.Unemployment >= JobsFirstRate && e.JobDemand >= MinJobDemand;
 
         /// <summary>The unemployment (percent) from which the game's growth slows (the "jobs|growth" card starts here too).</summary>
         public const float JobsFirstRate = 8f;

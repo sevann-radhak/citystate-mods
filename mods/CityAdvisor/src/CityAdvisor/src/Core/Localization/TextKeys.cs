@@ -14,6 +14,8 @@ namespace CityAdvisor.src.Core.Localization
         public const string PanelFooter = Prefix + "panel.footer";
         public const string PanelClearFilter = Prefix + "panel.clearFilter";
         public const string PanelShowMore = Prefix + "panel.showMore";
+        public const string ZoneHide = Prefix + "zone.hide";   // CD3i: "Hide places", the button that closes the places of a class
+        public const string ZoneWaitGame = Prefix + "zone.block.waitGame";   // CD3m: the read waits for the game to run
         public const string PanelKeepFilter = Prefix + "panel.keepFilter";
         public const string PanelKeepFilterTooltip = Prefix + "panel.keepFilterTooltip";
         public const string TabProblems = Prefix + "tab.problems";
@@ -208,6 +210,8 @@ namespace CityAdvisor.src.Core.Localization
         public const string WhatsNewV181KeysBody = Prefix + "whatsnew.v181.keys.body";
         public const string WhatsNewV220StoryTitle = Prefix + "whatsnew.v220.story.title";   // 2.2.0
         public const string WhatsNewV220StoryBody = Prefix + "whatsnew.v220.story.body";
+        public const string WhatsNewV260ZonesTitle = Prefix + "whatsnew.v260.zones.title";   // 2.6.0: where to zone, and the parks
+        public const string WhatsNewV260ZonesBody = Prefix + "whatsnew.v260.zones.body";
         public const string WhatsNewV251TransitTitle = Prefix + "whatsnew.v251.transit.title";   // 2.5.1: ferries and cable cars
         public const string WhatsNewV251TransitBody = Prefix + "whatsnew.v251.transit.body";
         public const string WhatsNewV240FerryTitle = Prefix + "whatsnew.v240.ferry.title";   // 2.4.0: the ferry lines

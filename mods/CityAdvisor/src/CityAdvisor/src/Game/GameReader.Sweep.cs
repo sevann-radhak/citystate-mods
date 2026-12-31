@@ -548,7 +548,18 @@ namespace CityAdvisor.src.Game
             {
                 try
                 {
-                    s.Parks.Add(new ParkSnapshot(i, data.center.x, data.center.y, data.center.z, built, (int)data.jobs, (int)data.workers, MonthlyCostOf(lu, false)));
+                    // B13: the lot's radius from its corners (bezierPoints), so a home is measured to the edge of the building.
+                    float radius = 0f;
+                    BezierPoint[] corners = lu.data.bezierPoints;
+                    if (corners != null)
+                    {
+                        foreach (BezierPoint bp in corners)
+                        {
+                            float dx = bp.position.x - data.center.x, dz = bp.position.z - data.center.z;
+                            radius = System.Math.Max(radius, (float)System.Math.Sqrt(dx * dx + dz * dz));
+                        }
+                    }
+                    s.Parks.Add(new ParkSnapshot(i, data.center.x, data.center.y, data.center.z, built, (int)data.jobs, (int)data.workers, MonthlyCostOf(lu, false), radius));
                 }
                 catch (System.Exception e)
                 {
@@ -886,6 +897,7 @@ namespace CityAdvisor.src.Game
                     Jobless = jobless,
                     Rate = workforce > 0 ? 100f * jobless / workforce : 0f,
                     ShownRate = world.economy != null ? world.economy.unemployment : 0f,
+                    ShownRateKnown = CityAdvisor.src.Core.City.CityOverview.ValuesReady(World._ != null ? World.godLoopPasses : (int?)null, World.cityWarmingUp),   // B10
                     FreeBusinessJobs = s.FreeJobs,
                     Sectors = list,
                     ResidentialDemand = (int)demand,
@@ -898,6 +910,20 @@ namespace CityAdvisor.src.Game
             {
                 AlertReadError = "jobs: " + e.GetType().Name + ": " + e.Message;
                 return null;
+            }
+        }
+
+        /// <summary>2.6.0 D: the game's parks (ParkReader). Empty on a read error: the list then shows none, and nothing else changes.</summary>
+        private static IReadOnlyList<CityAdvisor.src.Core.Nature.ParkFacts> ReadGameParks()
+        {
+            try
+            {
+                List<CityAdvisor.src.Core.Nature.ParkFacts> parks = ParkReader.Read(out string error);
+                return error == null && parks != null ? parks : new List<CityAdvisor.src.Core.Nature.ParkFacts>();
+            }
+            catch (System.Exception)
+            {
+                return new List<CityAdvisor.src.Core.Nature.ParkFacts>();
             }
         }
 
@@ -923,6 +949,7 @@ namespace CityAdvisor.src.Game
                 DepotBuses = traffic != null ? traffic.depotBuses : 0,
                 Nature = NatureSummary.Of(s.Nature),
                 Homes = s.Homes,
+                GameParks = ReadGameParks(),
                 WealthHomes = s.WealthError == null ? s.WealthHomes : null,
                 GameAlerts = ui != null && ui.alertCounts != null ? (int[])ui.alertCounts.Clone() : new int[0],
                 NetworkUse = ReadNetworkUse(),

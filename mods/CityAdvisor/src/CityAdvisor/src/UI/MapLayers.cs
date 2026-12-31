@@ -191,6 +191,7 @@ namespace CityAdvisor.src.UI
 
         /// <summary>Almost black edge of the jam bands.</summary>
         public static readonly Color JamEdgeColour = new(0.0784f, 0.0314f, 0.1020f, 1f);
+        public static readonly Color ZoneEdgeColour = new(0.0431f, 0.1569f, 0.0784f, 1f);   // CD3i: the edge of the zone streets (green, not violet)
 
         private const float JamLift = LineLift + 0.25f;   // Above the roads and the transit lines, below a chosen line
         private string jamsKey;
@@ -233,7 +234,7 @@ namespace CityAdvisor.src.UI
             var b = new MeshBuilder();
             for (int i = 0; i < roads.Count; i++)
             {
-                b.Polyline(roads[i].Points, (JamWidth + JamEdgeExtra) * zoom, JamEdgeColour, JamLift);
+                b.Polyline(roads[i].Points, (JamWidth + JamEdgeExtra) * zoom, roads[i].Severity == Severity.Ok ? ZoneEdgeColour : JamEdgeColour, JamLift);
             }
             for (int i = 0; i < roads.Count; i++)
             {

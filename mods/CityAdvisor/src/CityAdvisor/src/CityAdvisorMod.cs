@@ -215,6 +215,8 @@ namespace CityAdvisor.src
         private int highlightLine = -1;
         private int hoverFrame;
         private bool dirty;
+        private float lastFerryCheck = -100f;   // CD3i: when the names of the other mod's lines were last compared
+        private const float FerryCheckPause = 2f;
         private float lastScan = -100f;   // When the last scan started (the throttle). float.NegativeInfinity: the next one starts at once.
 
         // ---- The scan (design 1.4 and 1.5): read over several frames, analysed on a worker thread, applied on the main thread ----
@@ -227,6 +229,13 @@ namespace CityAdvisor.src
         private readonly CityAdvisor.src.Core.Transit.TransitFallback transitFallback = new();   // 1.7.0 A2
         private readonly CityAdvisor.src.Core.Robustness.LogLimiter transitLog = new();          // 1.7.0 A2
         private readonly CityAdvisor.src.Game.Transit.WideningReader wideningReader = new();     // 1.7.0 B5.5: the corridor's buildings in the way
+        // 2.6.0 C: "Where to zone". One class at a time; the reader works in small steps, like the widening reader.
+        private readonly CityAdvisor.src.Game.ZoneMapReader zoneReader = new();
+        private TaxClass? zoneOpen;                                  // The class whose places are open. Null: none
+        private ZoneAnswer zoneAnswer;                               // Its answer; the last one stays while a new read runs
+        private IReadOnlyList<ZoneHome> zoneHomes = Array.Empty<ZoneHome>();
+        private IReadOnlyList<RoadSnapshot> zoneRoads = Array.Empty<RoadSnapshot>();
+        private bool zoneDrawn;                                      // The map shows the zone streets and their numbers
         private readonly System.Diagnostics.Stopwatch widenClock = new();
         private int widenRoads, widenFrames;
         private double widenMaxMs;
@@ -954,6 +963,7 @@ namespace CityAdvisor.src
                 }
             }
             TickWidening();   // 1.7.0 B5.5: one step a frame while the corridor card is the focus
+            TickZone();       // 2.6.0 C: one step a frame while a class is open
             // 1.7.0 A4 step 1: the canvases are logged once per city, with diagnostics on, when the map has had time to build them.
             if (cityReady && !canvasesLogged && settings != null && settings.diagnostics && Time.realtimeSinceStartup - cityReadyAt > 10f)
             {
@@ -1104,6 +1114,16 @@ namespace CityAdvisor.src
             PumpRead();
             // While the plan pin waits for a build tool, a scan every 5 s sees the new building.
             float pause = Mathf.Max(scanPause, toolPlan ? ToolPlanScanPause : (onScreen ? ScanPause : IdleScanPause));
+            // CD3i: a new name of another mod's line does not mark the city dirty, so it waited for the next scan (28 to 48 s).
+            // The names are read every 2 s here: a cheap read of the other mod's list, and a change starts the scan.
+            if (!dirty && pending == null && !scanJob.IsRunning && Time.realtimeSinceStartup - lastFerryCheck > FerryCheckPause)
+            {
+                lastFerryCheck = Time.realtimeSinceStartup;
+                if (CityAdvisor.src.Core.Transit.OutsideSignature.Names(ReadFerries()) != CityAdvisor.src.Core.Transit.OutsideSignature.Names(ferries))
+                {
+                    dirty = true;
+                }
+            }
             if (dirty && pending == null && !scanJob.IsRunning && Time.realtimeSinceStartup - lastScan > pause)
             {
                 StartScan();
@@ -1259,6 +1279,7 @@ namespace CityAdvisor.src
             redrawAfterApply = false;
             forceFull = true;
             wideningReader.Cancel();   // 1.7.0 B5.5
+            CloseZone();              // 2.6.0 C
             widenDrawn = false;
             busResult = null;
             busLots = Array.Empty<LotPoint>();
@@ -1417,6 +1438,9 @@ namespace CityAdvisor.src
         {
             CityState city = read.City;
             city.Contract = contract;
+#if PROBE
+            CityAdvisor.src.Game.ZoneParkProbe.Remember(CityAdvisor.src.Core.Zoning.ZoneHomes.From(city.Homes, city.WealthHomes, read.LotNeeds), read.Roads);
+#endif
             lastPopulation = city.Population ?? 0;
             List<BuildingSnapshot> snapshots = read.Buildings;
             otherModBuildings = read.OtherBuildings ?? new List<OtherModBuilding>();
@@ -1717,6 +1741,25 @@ namespace CityAdvisor.src
                     + "%); old roads " + string.Join("+", s.OldRoads) + ", new roads " + string.Join("+", s.NewRoads));
             }
             busLots = read.Points;
+            zoneHomes = CityAdvisor.src.Core.Zoning.ZoneHomes.From(read.City.Homes, read.City.WealthHomes, read.LotNeeds);
+            zoneRoads = (IReadOnlyList<RoadSnapshot>)read.Roads ?? Array.Empty<RoadSnapshot>();
+            // CD3k: a class whose demand fell below 1 closes with its places and streets. It does not open again by itself.
+            if (zoneOpen is TaxClass openClass && !ZoneDemandOk(openClass))
+            {
+                CloseZone();
+                panelStale = true;   // CD3m: the block goes at once, not in 12 s
+            }
+            // CD3m: a new name of another mod's line or stop is drawn at once.
+            int names = CityAdvisor.src.Core.Transit.OutsideSignature.Names(ferries);
+            if (names != outsideNamesSeen)
+            {
+                outsideNamesSeen = names;
+                panelStale = true;
+            }
+            if (zoneOpen != null)
+            {
+                StartZoneRead();   // 2.6.0 C: the places follow the new scan
+            }
             StartWidening();   // 1.7.0 B5.5: the streets of the focused card may have changed with this scan
             map.FleetLevel = report.FleetLevel;   // A depot's marker colour follows the bus fleet of the city
             DiagExpenses(read.City);
@@ -2633,6 +2676,8 @@ namespace CityAdvisor.src
                 // The panel is built with its texts and colours. Closing the window clears the selection and the plan: keep them.
                 int keepLot = selectedLot;
                 Advice keepPlan = activePlan;
+                TaxClass? keepZone = zoneOpen;   // CD3m: the new theme keeps the open class
+                ZoneAnswer keepZoneAnswer = zoneAnswer;
                 bool wasVisible = panel.IsVisible;
                 Vector2? keepAt = AnchorOf(panel.WindowRect);   // 1.7.0 A7: the window keeps its place
                 panel.Close();
@@ -2641,6 +2686,12 @@ namespace CityAdvisor.src
                 PlaceBack(panel.WindowRect, keepAt);
                 selectedLot = keepLot;
                 activePlan = keepPlan;
+                if (keepZone is TaxClass openAgain)
+                {
+                    zoneOpen = openAgain;
+                    zoneAnswer = keepZoneAnswer;
+                    StartZoneRead();   // The places are read again for the same class
+                }
             }
             if (settingsPanel.IsOpen)
             {
@@ -2902,6 +2953,179 @@ namespace CityAdvisor.src
 
         ZoneGuide IPanelHost.Zone => contract.LotCheck ? zoneGuide : null;
 
+        // ---- Where to zone (2.6.0 C) ----
+
+        ZoneAnswer IPanelHost.ZoneOf(TaxClass c) => zoneOpen == c ? zoneAnswer : null;
+
+        TaxClass? IPanelHost.OpenZone => zoneOpen;
+
+        void IPanelHost.ToggleZone(TaxClass c)
+        {
+            if (zoneOpen == c)
+            {
+                CloseZone();
+            }
+            else
+            {
+                TurnMarkersOn();   // CD3i: the places are drawn with the markers (F6)
+                zoneOpen = c;   // One class at a time: this one replaces the open one
+                zoneAnswer = null;
+                StartZoneRead();
+            }
+            Redraw();
+        }
+
+        void IPanelHost.ShowMarkers() => TurnMarkersOn();
+
+        // CD3m: the zone read waits for the game's vegetation sweeps, which only the running simulation adds.
+        bool IPanelHost.ZoneWaitsForGame => zoneReader.Running && zoneSource != null && (zoneSource.WarmingUp || zoneSource.VegetationSweeps == 0);
+
+        private CityAdvisor.src.Game.GameZoneMapSource zoneSource;
+
+        /// <summary>
+        /// CD3i: the markers go on when the panel shows something drawn with them, as the vehicle follow does. Silent: no toast.
+        /// F6 turns them off again.
+        /// </summary>
+        private void TurnMarkersOn()
+        {
+            if (settings.showMarkers)
+            {
+                return;
+            }
+
+            settings.showMarkers = true;
+            catchmentHidden = false;
+            AskForFreshReport(report.Buildings.Count == 0 || dirty);
+            uiHidden = false;
+            map.SetHidden(false);
+            Changed();
+        }
+
+        void IPanelHost.GoToZone(int place)
+        {
+            IReadOnlyList<ZonePlace> places = zoneAnswer?.Places;
+            if (zoneAnswer == null || zoneAnswer.State != ZoneAnswerState.Places || places == null || place < 1 || place > places.Count)
+            {
+                return;
+            }
+            ZoneSide side = places[place - 1].Side;
+            GameServices.GoTo((float)side.At.X, side.Y, (float)side.At.Z, panel.ScreenRect());
+        }
+
+        /// <summary>Starts the read of the open class. The last answer stays until the new one ends, so the order of its places is kept.</summary>
+        private void StartZoneRead()
+        {
+            if (zoneOpen is not TaxClass c)
+            {
+                return;
+            }
+            try
+            {
+                zoneSource = new CityAdvisor.src.Game.GameZoneMapSource(zoneHomes, zoneRoads);
+                zoneReader.Start(zoneSource, c);
+            }
+            catch (System.Exception e)
+            {
+                zoneAnswer = new ZoneAnswer { Class = c, State = ZoneAnswerState.Failed };
+                LogError("Zone: " + e.Message);
+            }
+        }
+
+        /// <summary>Cancels the read and closes the class: the block and the streets go.</summary>
+        /// <summary>CD3k: a class has places to show with a demand of 1 or more. No line of the class: nothing closes it.</summary>
+        private bool ZoneDemandOk(TaxClass c) => CityAdvisor.src.Core.City.ZoneDemandRule.Keeps(report?.Overview?.Demand?.Lines, c);
+
+        private int outsideNamesSeen;   // CD3m: the names of the other mods' lines at the last result
+
+        private void CloseZone()
+        {
+            zoneReader.Cancel();
+            zoneOpen = null;
+            zoneAnswer = null;
+        }
+
+        /// <summary>One step of the zone read a frame. When it ends, the new answer keeps the order of the places on the screen.</summary>
+        private void TickZone()
+        {
+            if (zoneOpen == null || !zoneReader.Running || !zoneReader.Step())
+            {
+                return;
+            }
+            if (zoneReader.FirstError != null)
+            {
+                zoneAnswer = new ZoneAnswer { Class = zoneOpen.Value, State = ZoneAnswerState.Failed };
+                LogError("Zone: " + zoneReader.FirstError);
+            }
+            else if (zoneReader.Answer != null)
+            {
+                ZoneAnswer next = zoneReader.Answer;
+                if (zoneAnswer != null && zoneAnswer.State == ZoneAnswerState.Places && next.State == ZoneAnswerState.Places)
+                {
+                    next.Places = ZoneRank.KeepOrder(zoneAnswer.Places, next.Places);
+                }
+                zoneAnswer = next;
+            }
+            Redraw();
+        }
+
+        /// <summary>2.6.0 C: what the zone block and its streets show, for the panel signature.</summary>
+        private int ZoneSignature()
+        {
+            unchecked
+            {
+                int hash = zoneOpen == null ? 0 : (int)zoneOpen.Value + 1;
+                if (zoneAnswer == null)
+                {
+                    return hash;
+                }
+                hash = (hash * 31) + (int)zoneAnswer.State;
+                hash = (hash * 31) + zoneAnswer.EmptyLots;
+                hash = (hash * 31) + (int)zoneAnswer.Cause;
+                foreach (ZonePlace p in zoneAnswer.Places)
+                {
+                    hash = (hash * 31) + p.Side.StreetId;
+                    hash = (hash * 31) + (p.Side.Left ? 1 : 0);
+                    hash = (hash * 31) + (p.Against != null && p.Against.Count > 0 ? 1 : 0);
+                }
+                return hash;
+            }
+        }
+
+        /// <summary>The streets of the open class's places in green, with their numbers 1 to 5 on the map (the bus guide's pins). Not in a focus, nor with the map hidden.</summary>
+        private void DrawZoneMap()
+        {
+            bool show = zoneOpen != null && zoneAnswer != null && zoneAnswer.State == ZoneAnswerState.Places
+                && focusId == null && !focusOnly && !MapSuppressed && settings.showMarkers;   // CD3i: F6 hides the streets and the numbers too
+            if (!show)
+            {
+                if (zoneDrawn)
+                {
+                    layers.ClearJams();
+                    map.SetZonePins(null);
+                    zoneDrawn = false;
+                }
+                return;
+            }
+            var roads = new List<CongestedRoad>();
+            var pins = new List<(Vector3 At, string Label)>();
+            for (int i = 0; i < zoneAnswer.Places.Count; i++)
+            {
+                ZoneSide side = zoneAnswer.Places[i].Side;
+                RoadSnapshot road = zoneRoads.FirstOrDefault(r => r.Index == side.StreetId);
+                if (road != null)
+                {
+                    roads.Add(new CongestedRoad(road.Index, new[] { road.Start, road.Mid, road.End }, Severity.Ok, 0f, 0));
+                }
+            }
+            foreach (CityAdvisor.src.Core.Zoning.ZonePin pin in CityAdvisor.src.Core.Zoning.ZonePinModel.Of(zoneAnswer))
+            {
+                pins.Add((new Vector3(pin.X, pin.Y, pin.Z), pin.Label));
+            }
+            layers.ShowJams(roads);
+            map.SetZonePins(pins);   // 2.6.0 C: its own pins, not the bus guide's
+            zoneDrawn = true;
+        }
+
         /// <summary>The card with this id. The button of a goal plan (1.6.0 §4.3) has no card on the list: the guide makes it.</summary>
         private Advice CardById(string id) => advice.FirstOrDefault(a => a.Id == id) ?? (id == ZoneGuide.CardId ? ((IPanelHost)this).Zone?.FocusCard() : null);
 
@@ -2961,6 +3185,7 @@ namespace CityAdvisor.src
         /// <summary>The panel is closed (by any way): forget the plan and the selection, and redraw once.</summary>
         void IPanelHost.PanelClosed()
         {
+            CloseZone();   // 2.6.0 C
             ClosePlan();
             ClearVehicle();
             selectedLot = -1;
@@ -5476,6 +5701,7 @@ namespace CityAdvisor.src
             ResolveFocus();   // Before the markers: a focus that closes here gives them back in this same redraw
             map.Rebuild(report.Buildings, texts, MarkersView(), settings.showMarkers && !focusOnly && !MapSuppressed, focusOnly || MapSuppressed ? -1 : selectedLot);
             RedrawOverlay();
+            DrawZoneMap();   // 2.6.0 C: after the overlay, which clears the streets
             // The same number as the Problems tab without a filter: one card, one problem.
             ProblemCounts.Totals problems = ProblemCounts.Split(advice);
             int total = problems.City + problems.Services;
@@ -5498,10 +5724,20 @@ namespace CityAdvisor.src
             if (fromScan)
             {
                 bool changed = signature != panelSignature;
-                bool due = panelStale || panelForced || now - panelRefreshedAt >= (changed ? PanelScanRefresh : PanelForcedRefresh);
-                if (!panel.IsVisible || !due)
+                bool due = panelStale || panelForced || CityAdvisor.src.Core.Robustness.PanelRefresh.IsDue(changed, panelRefreshedAt, now, PanelScanRefresh, PanelForcedRefresh);
+                if (!panel.IsVisible)
                 {
-                    return;   // Shown later: the next scan checks again
+                    return;   // Shown later: the next open draws it
+                }
+                if (!due)
+                {
+                    // CD3m: a change that came too soon waits for its time, and PollPendingPanel draws it then. A paused game sends no other scan.
+                    if (changed)
+                    {
+                        panelDueWaiting = true;
+                        panelDueAt = CityAdvisor.src.Core.Robustness.PanelRefresh.DueAt(changed, panelRefreshedAt, PanelScanRefresh, PanelForcedRefresh);
+                    }
+                    return;
                 }
                 if (!panelForced && panel.IsBusy(Input.mousePosition, now))
                 {
@@ -5521,6 +5757,7 @@ namespace CityAdvisor.src
             panelPending = false;
             panelSignature = signature;
             panelRefreshedAt = now;
+            panelDueWaiting = false;
             if (onlyChanged)
             {
                 panel.RefreshChanged();
@@ -5531,6 +5768,8 @@ namespace CityAdvisor.src
             }
         }
 
+        private bool panelDueWaiting;     // CD3m: a change waits for panelDueAt, with no scan coming
+        private float panelDueAt;
         private bool panelPending;        // A newer result waits for the mouse to leave the panel (or for PanelPendingMax seconds)
         private bool panelForced;         // The deferred refresh is due: it redraws the panel even with the mouse on it
         private bool namesPending;        // The language changed: the next result has the building names in the new one, and the panel shows it at once
@@ -5541,6 +5780,18 @@ namespace CityAdvisor.src
         /// player stops, or after PanelPendingMax seconds at most: the panel never keeps stale data.</summary>
         private void PollPendingPanel()
         {
+            if (panelDueWaiting)
+            {
+                if (!panel.IsOpen || !panel.IsVisible)
+                {
+                    panelDueWaiting = false;
+                }
+                else if (Time.realtimeSinceStartup >= panelDueAt)
+                {
+                    panelDueWaiting = false;
+                    Redraw(fromScan: true);
+                }
+            }
             if (!panelPending)
             {
                 return;
@@ -5573,6 +5824,9 @@ namespace CityAdvisor.src
                 hash = (hash * 31) + (PaperIsNew() ? 1 : 0);                             // 2.5.0: the strip of the City tab
                 hash = (hash * 31) + (WideningShown ? widenLine.GetHashCode() : 0);      // 1.7.0 B6.2
                 hash = (hash * 31) + (report.Overview?.WarmingUp == true ? 1 : 0);
+                hash = (hash * 31) + ZoneSignature();   // 2.6.0 C
+                hash = (hash * 31) + (int)CityAdvisor.src.Core.Nature.ParkListModel.Signature(report.ParkScores?.Parks);   // 2.6.0 D
+                hash = (hash * 31) + (report.ParkScores?.Gap?.Residents ?? 0);
                 IReadOnlyList<BuildingReport> buildings = report.Buildings;
                 for (int i = 0; i < buildings.Count; i++)
                 {
@@ -5604,18 +5858,7 @@ namespace CityAdvisor.src
                 }
                 hash = (hash * 31) + report.Health.Homes.Count;
                 hash = (hash * 31) + transitLines.Count;
-                foreach (OutsideLine ferry in ferries)
-                {
-                    hash = (hash * 31) + ferry.Shape.Id;
-                    hash = (hash * 31) + (int)ferry.State;
-                    hash = (hash * 31) + ((ferry.Riders ?? -1) / 5);
-                    hash = (hash * 31) + (int)ferry.Shape.Mode;   // 2.5.1
-                    foreach (OutsideStop stop in ferry.Stops)
-                    {
-                        hash = (hash * 31) + (stop.Connected == false ? 1 : stop.Connected == true ? 2 : 3);
-                        hash = (hash * 31) + (stop.Open == false ? 1 : stop.Open == true ? 2 : 3);
-                    }
-                }
+                hash = (hash * 31) + CityAdvisor.src.Core.Transit.OutsideSignature.Of(ferries);   // 2.6.0 E: names, stops and states of the other mods' lines
                 return hash;
             }
         }
@@ -5652,6 +5895,7 @@ namespace CityAdvisor.src
                 }
                 layers.ClearTransit();
                 layers.ClearNature();
+                map.SetParkPins(null);   // 2.6.0 D
                 layers.ClearHealth();
                 layers.ClearJams();
                 map.ClearFocus();
@@ -5672,6 +5916,7 @@ namespace CityAdvisor.src
                 overlay.ShowPlanPreview(false, default);
                 map.SetSuggestion(false, default, null, default);
                 layers.ClearNature();
+                map.SetParkPins(null);   // 2.6.0 D
                 layers.ClearHealth();
                 natureShown = false;
                 healthShown = false;
@@ -5752,10 +5997,12 @@ namespace CityAdvisor.src
             if (natureShown)
             {
                 layers.ShowNature(natureSources, report.Nature.Marked, settings.showNatureSources, settings.showLowNature, report.Parks);
+                map.SetParkPins(panel.CityShown ? null : CityAdvisor.src.Core.Nature.ParkPinModel.Of(report.ParkScores).Select(p => (new Vector3(p.X, p.Y, p.Z), p.Label, p.Gap ? Palette.ChipWarning : Palette.ChipOf(p.Level))).ToList());   // 2.6.0 D
             }
             else
             {
                 layers.ClearNature();
+                map.SetParkPins(null);   // 2.6.0 D
             }
 
             // The homes at risk of the game's health alert, while the Health card is chosen and the markers are on (F6).
@@ -6432,6 +6679,14 @@ namespace CityAdvisor.src
         // then one line a minute with the number of errors left out.
         private void Update()
         {
+#if PROBE
+            // 2.6.0 B4: Ctrl+Shift+P runs the probe. Only in the measuring build.
+            if (Input.GetKey(KeyCode.LeftControl) && Input.GetKey(KeyCode.LeftShift) && Input.GetKeyDown(KeyCode.P))
+            {
+                CityAdvisor.src.Game.ZoneParkProbe.Hotkey();
+            }
+            CityAdvisor.src.Game.ZoneParkProbe.Frame();
+#endif
             try { CityAdvisorMod.Instance?.Tick(); }
             catch (Exception e)
             {

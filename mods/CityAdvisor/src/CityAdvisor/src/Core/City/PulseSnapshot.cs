@@ -30,6 +30,9 @@ namespace CityAdvisor.src.Core.City
 
     public sealed record PulseSnapshot
     {
+        /// <summary>B10: false while the game's snapshot is still 0 after a load (see CityOverview.ValuesReady). The advice reads nothing then.</summary>
+        public bool ValuesReady { get; init; } = true;
+
         /// <summary>currentSnapshot[38]</summary>
         public float Productivity { get; init; }
 

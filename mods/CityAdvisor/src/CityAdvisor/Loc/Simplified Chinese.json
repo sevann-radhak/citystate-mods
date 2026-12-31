@@ -1246,7 +1246,7 @@
     },
     {
       "key": "cityadvisor.transit.noRiders.fix",
-      "text": "居民只在搬家或换工作时才会选择公交，所以新线路的乘客增长很慢。如果一直没人坐，把车站移到住宅和工作岗位附近，或删除这条线路。"
+      "text": "居民需要一段时间才会选择公交，所以新线路的乘客增长较慢。如果一直没人坐，把车站移到住宅和工作岗位附近，或删除这条线路。"
     },
     {
       "key": "cityadvisor.transit.noRiders.readyCause",
@@ -2118,7 +2118,7 @@
     },
     {
       "key": "cityadvisor.welcome.s4.body",
-      "text": "你的下一颗星、12个月图表中的资金，以及城市警报。"
+      "text": "你的下一颗星、划区地点、资金，以及城市警报。"
     },
     {
       "key": "cityadvisor.welcome.s5.title",
@@ -3522,7 +3522,7 @@
     },
     {
       "key": "cityadvisor.card.parks",
-      "text": "公园：{0} · 每月 {1}"
+      "text": "公园建筑：{0} · {1}/月"
     },
     {
       "key": "cityadvisor.settings.machine",
@@ -3903,6 +3903,10 @@
     {
       "key": "cityadvisor.coach.jobs.none",
       "text": "失业率 {0}%。企业目前不需要更多空间。降低企业税，或等待：更多居民会带来更多企业。"
+    },
+    {
+      "key": "cityadvisor.coach.jobs.noData",
+      "text": "暂无数据"
     },
     {
       "key": "cityadvisor.coach.jobs.noneTax",
@@ -6485,12 +6489,228 @@
       "text": "新线路：{0}。"
     },
     {
+      "key": "cityadvisor.whatsnew.v260.zones.title",
+      "text": "哪里划区与公园"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v260.zones.body",
+      "text": "划区地点与带评分的公园列表。"
+    },
+    {
       "key": "cityadvisor.whatsnew.v251.transit.title",
       "text": "渡轮和缆车"
     },
     {
       "key": "cityadvisor.whatsnew.v251.transit.body",
       "text": "安装我的可选模组 City Transit 后，可查看线路和车站。"
+    },
+    {
+      "key": "cityadvisor.zone.block.reading",
+      "text": "正在查找地点…"
+    },
+    {
+      "key": "cityadvisor.zone.block.place",
+      "text": "地点 {0}"
+    },
+    {
+      "key": "cityadvisor.zone.block.ok",
+      "text": "没有反对理由"
+    },
+    {
+      "key": "cityadvisor.zone.block.warn",
+      "text": "有反对理由"
+    },
+    {
+      "key": "cityadvisor.zone.block.missingLand",
+      "text": "根据今天的数据没有好地点：这里的土地不适合该类别。"
+    },
+    {
+      "key": "cityadvisor.zone.block.missingFree",
+      "text": "根据今天的数据没有好地点：街道旁似乎没有空地。"
+    },
+    {
+      "key": "cityadvisor.zone.block.failed",
+      "text": "无法读取地点。请稍后再打开。"
+    },
+    {
+      "key": "cityadvisor.zone.block.note",
+      "text": "这些地点看起来是空的。建造什么由游戏决定：划区前请检查每个地点。"
+    },
+    {
+      "key": "cityadvisor.zone.reason.land",
+      "text": "地价 {0}：适合该类别"
+    },
+    {
+      "key": "cityadvisor.zone.reason.commute.for",
+      "text": "通勤短：{0} 分钟"
+    },
+    {
+      "key": "cityadvisor.zone.reason.commute.against",
+      "text": "通勤长：{0} 分钟"
+    },
+    {
+      "key": "cityadvisor.zone.reason.air.for",
+      "text": "空气和安静：{0}/100"
+    },
+    {
+      "key": "cityadvisor.zone.reason.air.against",
+      "text": "空气或噪音差：{0}/100"
+    },
+    {
+      "key": "cityadvisor.zone.reason.security.for",
+      "text": "安全：{0}/100"
+    },
+    {
+      "key": "cityadvisor.zone.reason.security.against",
+      "text": "安全性低：{0}/100"
+    },
+    {
+      "key": "cityadvisor.zone.reason.nature.for",
+      "text": "附近的自然：{0}/100"
+    },
+    {
+      "key": "cityadvisor.zone.reason.nature.against",
+      "text": "自然少：{0}/100"
+    },
+    {
+      "key": "cityadvisor.zone.reason.services.for",
+      "text": "邻居有学校和医院"
+    },
+    {
+      "key": "cityadvisor.zone.reason.services.against",
+      "text": "一半或更多邻居没有{0}"
+    },
+    {
+      "key": "cityadvisor.zone.reason.residents.for",
+      "text": "600 米内有 {0} 名居民"
+    },
+    {
+      "key": "cityadvisor.zone.reason.residents.against",
+      "text": "600 米内只有 {0} 名居民"
+    },
+    {
+      "key": "cityadvisor.zone.reason.unemployed.for",
+      "text": "400 米内有 {0} 名失业者"
+    },
+    {
+      "key": "cityadvisor.zone.reason.homesNear.against",
+      "text": "附近有住房：烟和噪音"
+    },
+    {
+      "key": "cityadvisor.zone.reason.traffic.against",
+      "text": "此处交通慢：自由车流的 {0}%"
+    },
+    {
+      "key": "cityadvisor.parks.tab",
+      "text": "公园 ({0})"
+    },
+    {
+      "key": "cityadvisor.parks.backProblems",
+      "text": "问题 ({0})"
+    },
+    {
+      "key": "cityadvisor.parks.title",
+      "text": "用公园工具绘制的公园 ({0})"
+    },
+    {
+      "key": "cityadvisor.parks.average",
+      "text": "平均分：{0}"
+    },
+    {
+      "key": "cityadvisor.parks.none",
+      "text": "你还没有用公园工具绘制的公园。"
+    },
+    {
+      "key": "cityadvisor.parks.row",
+      "text": "公园 {0}：评分 {1}，{2} m²"
+    },
+    {
+      "key": "cityadvisor.parks.gain",
+      "text": "{0}：+{1}"
+    },
+    {
+      "key": "cityadvisor.parks.pending",
+      "text": "评分尚未读取"
+    },
+    {
+      "key": "cityadvisor.parks.gap",
+      "text": "{0} 名居民自然少且 250 米内无公园"
+    },
+    {
+      "key": "cityadvisor.parks.more",
+      "text": "另有 {0} 个公园未显示"
+    },
+    {
+      "key": "cityadvisor.parks.work.seats",
+      "text": "座椅"
+    },
+    {
+      "key": "cityadvisor.parks.work.lights",
+      "text": "灯光"
+    },
+    {
+      "key": "cityadvisor.parks.work.greenery",
+      "text": "植物"
+    },
+    {
+      "key": "cityadvisor.parks.work.monument",
+      "text": "纪念碑"
+    },
+    {
+      "key": "cityadvisor.parks.work.water",
+      "text": "取水点"
+    },
+    {
+      "key": "cityadvisor.parks.work.trees",
+      "text": "树木"
+    },
+    {
+      "key": "cityadvisor.parks.work.entrances",
+      "text": "入口"
+    },
+    {
+      "key": "cityadvisor.parks.work.deadEnds",
+      "text": "连接死胡同道路"
+    },
+    {
+      "key": "cityadvisor.zone.service.elementary",
+      "text": "小学"
+    },
+    {
+      "key": "cityadvisor.zone.service.hospital",
+      "text": "医院"
+    },
+    {
+      "key": "cityadvisor.parks.averageLabel",
+      "text": "你的公园平均评分"
+    },
+    {
+      "key": "cityadvisor.parks.averageNote",
+      "text": "评分与游戏一致。大公园的权重更大。"
+    },
+    {
+      "key": "cityadvisor.parks.gapTitle",
+      "text": "缺少公园的地方"
+    },
+    {
+      "key": "cityadvisor.parks.footnote",
+      "text": "分数基于今天的访问量。访问量只会增加。"
+    },
+    {
+      "key": "cityadvisor.parks.listOrder",
+      "text": "从低分到高分"
+    },
+    {
+      "key": "cityadvisor.zone.block.title",
+      "text": "最佳地点 ({0})"
+    },
+    {
+      "key": "cityadvisor.zone.hide",
+      "text": "隐藏地点"
+    },
+    {
+      "key": "cityadvisor.zone.block.waitGame",
+      "text": "等待游戏运行。城市运行后会显示地点。"
     }
   ]
 }

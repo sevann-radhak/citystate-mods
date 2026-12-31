@@ -59,6 +59,37 @@ namespace CityAdvisor.src.Core.Zoning
         public const string CauseLand = ZonePrefix + "cause.land";
         public const string CauseTurn = ZonePrefix + "cause.turn";
 
+        // 2.6.0 C: the "Where to zone" block under a demand row.
+        public const string BlockReading = ZonePrefix + "block.reading";
+        public const string BlockPlace = ZonePrefix + "block.place";
+        public const string BlockTitle = ZonePrefix + "block.title";   // CD3g: "Best places (N)"
+        public const string BlockOk = ZonePrefix + "block.ok";
+        public const string BlockWarn = ZonePrefix + "block.warn";
+        public const string BlockMissingLand = ZonePrefix + "block.missingLand";
+        public const string BlockMissingFree = ZonePrefix + "block.missingFree";
+        public const string BlockFailed = ZonePrefix + "block.failed";
+        public const string BlockNote = ZonePrefix + "block.note";
+
+        // 2.6.0 C: the reasons of a place (one line each, for or against).
+        public const string ReasonLand = ZonePrefix + "reason.land";
+        public const string ReasonCommuteFor = ZonePrefix + "reason.commute.for";
+        public const string ReasonCommuteAgainst = ZonePrefix + "reason.commute.against";
+        public const string ReasonAirFor = ZonePrefix + "reason.air.for";
+        public const string ReasonAirAgainst = ZonePrefix + "reason.air.against";
+        public const string ReasonSecurityFor = ZonePrefix + "reason.security.for";
+        public const string ReasonSecurityAgainst = ZonePrefix + "reason.security.against";
+        public const string ReasonNatureFor = ZonePrefix + "reason.nature.for";
+        public const string ReasonNatureAgainst = ZonePrefix + "reason.nature.against";
+        public const string ReasonServicesFor = ZonePrefix + "reason.services.for";
+        public const string ReasonServicesAgainst = ZonePrefix + "reason.services.against";
+        public const string ReasonResidentsFor = ZonePrefix + "reason.residents.for";
+        public const string ReasonResidentsAgainst = ZonePrefix + "reason.residents.against";
+        public const string ReasonUnemployedFor = ZonePrefix + "reason.unemployed.for";
+        public const string ReasonHomesNearAgainst = ZonePrefix + "reason.homesNear.against";
+        public const string ReasonTrafficAgainst = ZonePrefix + "reason.traffic.against";
+        public const string ZoneServiceElementary = ZonePrefix + "service.elementary";   // 2.6.0 C: the name of the service in the phrase, in its case
+        public const string ZoneServiceHospital = ZonePrefix + "service.hospital";
+
         /// <summary>Every key of the list and of "Ver dónde" (the Loc files must have them; LocalizationFilesTests checks it).</summary>
         public static readonly string[] Keys =
         {
@@ -66,6 +97,24 @@ namespace CityAdvisor.src.Core.Zoning
             Ok, Held, HeldUnnamed, FixUtilities, FixDemand, FixDemandWait, FixSmaller, FixAllow, FixAllowAny, FixWait, FixFloors, FixRoad,
             FixFlood, FixLand, FixLandHome, FixLandCheap, FixLandDear, Energy, Water, Contract, ZoneShow, ZoneEmptyFirst, ZoneAreas,
             ZoneEmptyCause, CauseAccess, CauseUtilities, CauseDemand, CauseLand, CauseTurn,
+            BlockReading, BlockPlace, BlockTitle, BlockOk, BlockWarn, BlockMissingLand, BlockMissingFree, BlockFailed, BlockNote,
+            ReasonLand,
+            ReasonCommuteFor,
+            ReasonCommuteAgainst,
+            ReasonAirFor,
+            ReasonAirAgainst,
+            ReasonSecurityFor,
+            ReasonSecurityAgainst,
+            ReasonNatureFor,
+            ReasonNatureAgainst,
+            ReasonServicesFor,
+            ReasonServicesAgainst,
+            ReasonResidentsFor,
+            ReasonResidentsAgainst,
+            ReasonUnemployedFor,
+            ReasonHomesNearAgainst,
+            ReasonTrafficAgainst,
+            ZoneServiceElementary, ZoneServiceHospital,
         };
 
         /// <summary>

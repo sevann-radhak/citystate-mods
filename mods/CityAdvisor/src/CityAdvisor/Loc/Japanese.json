@@ -1246,7 +1246,7 @@
     },
     {
       "key": "cityadvisor.transit.noRiders.fix",
-      "text": "住民がバスを選ぶのは引っ越しや転職のときだけなので、新しい路線はゆっくり利用者が増えます。空のままなら、停留所を住宅や職場の近くに移すか、路線を削除してください。"
+      "text": "住民がバスを選ぶまでに時間がかかるため、新しい路線は利用者がゆっくり増えます。空のままなら、停留所を住宅や職場の近くに移すか、路線を削除してください。"
     },
     {
       "key": "cityadvisor.transit.noRiders.readyCause",
@@ -2118,7 +2118,7 @@
     },
     {
       "key": "cityadvisor.welcome.s4.body",
-      "text": "次の星、12か月のグラフで見るお金、そして都市のアラート。"
+      "text": "次の星、ゾーニング先、お金、そして都市のアラート。"
     },
     {
       "key": "cityadvisor.welcome.s5.title",
@@ -3522,7 +3522,7 @@
     },
     {
       "key": "cityadvisor.card.parks",
-      "text": "公園: {0} · 月 {1}"
+      "text": "公園の建物: {0} · {1}/月"
     },
     {
       "key": "cityadvisor.settings.machine",
@@ -3903,6 +3903,10 @@
     {
       "key": "cityadvisor.coach.jobs.none",
       "text": "失業率 {0}%。企業は今のところ、これ以上の場所を求めていません。企業税を下げるか、待ちましょう。住民が増えると企業も増えます。"
+    },
+    {
+      "key": "cityadvisor.coach.jobs.noData",
+      "text": "まだデータがありません"
     },
     {
       "key": "cityadvisor.coach.jobs.noneTax",
@@ -6485,12 +6489,228 @@
       "text": "新しい路線：{0}。"
     },
     {
+      "key": "cityadvisor.whatsnew.v260.zones.title",
+      "text": "ゾーニングと公園"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v260.zones.body",
+      "text": "ゾーニング先と、点数付きの公園一覧。"
+    },
+    {
       "key": "cityadvisor.whatsnew.v251.transit.title",
       "text": "フェリーとロープウェイ"
     },
     {
       "key": "cityadvisor.whatsnew.v251.transit.body",
       "text": "私の任意MOD City Transit があると、路線と駅を表示します。"
+    },
+    {
+      "key": "cityadvisor.zone.block.reading",
+      "text": "場所を探しています…"
+    },
+    {
+      "key": "cityadvisor.zone.block.place",
+      "text": "場所 {0}"
+    },
+    {
+      "key": "cityadvisor.zone.block.ok",
+      "text": "反対の理由なし"
+    },
+    {
+      "key": "cityadvisor.zone.block.warn",
+      "text": "反対の理由あり"
+    },
+    {
+      "key": "cityadvisor.zone.block.missingLand",
+      "text": "今日のデータでは良い場所がありません。ここの土地はこの区分に合いません。"
+    },
+    {
+      "key": "cityadvisor.zone.block.missingFree",
+      "text": "今日のデータでは良い場所がありません。道路沿いに空き地がないようです。"
+    },
+    {
+      "key": "cityadvisor.zone.block.failed",
+      "text": "場所を読み取れませんでした。後でもう一度開いてください。"
+    },
+    {
+      "key": "cityadvisor.zone.block.note",
+      "text": "これらの場所は空いているようです。何を建てるかはゲームが決めます。ゾーニングの前に各場所を確認してください。"
+    },
+    {
+      "key": "cityadvisor.zone.reason.land",
+      "text": "地価 {0}：この区分に合う"
+    },
+    {
+      "key": "cityadvisor.zone.reason.commute.for",
+      "text": "職場まで短い通勤: {0} 分"
+    },
+    {
+      "key": "cityadvisor.zone.reason.commute.against",
+      "text": "職場まで長い通勤: {0} 分"
+    },
+    {
+      "key": "cityadvisor.zone.reason.air.for",
+      "text": "空気と静けさが良い: 100 中 {0}"
+    },
+    {
+      "key": "cityadvisor.zone.reason.air.against",
+      "text": "空気か騒音が悪い: 100 中 {0}"
+    },
+    {
+      "key": "cityadvisor.zone.reason.security.for",
+      "text": "安全: 100 中 {0}"
+    },
+    {
+      "key": "cityadvisor.zone.reason.security.against",
+      "text": "安全性が低い: 100 中 {0}"
+    },
+    {
+      "key": "cityadvisor.zone.reason.nature.for",
+      "text": "近くの自然: 100 中 {0}"
+    },
+    {
+      "key": "cityadvisor.zone.reason.nature.against",
+      "text": "自然が少ない: 100 中 {0}"
+    },
+    {
+      "key": "cityadvisor.zone.reason.services.for",
+      "text": "近所に学校と病院がある"
+    },
+    {
+      "key": "cityadvisor.zone.reason.services.against",
+      "text": "近所の半分以上に{0}がない"
+    },
+    {
+      "key": "cityadvisor.zone.reason.residents.for",
+      "text": "600 m 以内に {0} 人の住民"
+    },
+    {
+      "key": "cityadvisor.zone.reason.residents.against",
+      "text": "600 m 以内の住民は {0} 人だけ"
+    },
+    {
+      "key": "cityadvisor.zone.reason.unemployed.for",
+      "text": "400 m 以内に無職の人が {0} 人"
+    },
+    {
+      "key": "cityadvisor.zone.reason.homesNear.against",
+      "text": "近くに住宅: 煙と騒音"
+    },
+    {
+      "key": "cityadvisor.zone.reason.traffic.against",
+      "text": "ここは交通が遅い: 自由流の {0}%"
+    },
+    {
+      "key": "cityadvisor.parks.tab",
+      "text": "公園 ({0})"
+    },
+    {
+      "key": "cityadvisor.parks.backProblems",
+      "text": "問題 ({0})"
+    },
+    {
+      "key": "cityadvisor.parks.title",
+      "text": "公園ツールで描いた公園 ({0})"
+    },
+    {
+      "key": "cityadvisor.parks.average",
+      "text": "平均スコア: {0}"
+    },
+    {
+      "key": "cityadvisor.parks.none",
+      "text": "公園ツールで描いた公園はまだありません。"
+    },
+    {
+      "key": "cityadvisor.parks.row",
+      "text": "公園 {0}: スコア {1}、{2} m²"
+    },
+    {
+      "key": "cityadvisor.parks.gain",
+      "text": "{0}: +{1}"
+    },
+    {
+      "key": "cityadvisor.parks.pending",
+      "text": "スコアはまだ読み取れていません"
+    },
+    {
+      "key": "cityadvisor.parks.gap",
+      "text": "自然が少なく250 m以内に公園がない住民 {0} 人"
+    },
+    {
+      "key": "cityadvisor.parks.more",
+      "text": "さらに {0} 件の公園は表示していません"
+    },
+    {
+      "key": "cityadvisor.parks.work.seats",
+      "text": "ベンチ"
+    },
+    {
+      "key": "cityadvisor.parks.work.lights",
+      "text": "照明"
+    },
+    {
+      "key": "cityadvisor.parks.work.greenery",
+      "text": "植物"
+    },
+    {
+      "key": "cityadvisor.parks.work.monument",
+      "text": "記念碑"
+    },
+    {
+      "key": "cityadvisor.parks.work.water",
+      "text": "水場"
+    },
+    {
+      "key": "cityadvisor.parks.work.trees",
+      "text": "木"
+    },
+    {
+      "key": "cityadvisor.parks.work.entrances",
+      "text": "入口"
+    },
+    {
+      "key": "cityadvisor.parks.work.deadEnds",
+      "text": "行き止まりの道をつなぐ"
+    },
+    {
+      "key": "cityadvisor.zone.service.elementary",
+      "text": "小学校"
+    },
+    {
+      "key": "cityadvisor.zone.service.hospital",
+      "text": "病院"
+    },
+    {
+      "key": "cityadvisor.parks.averageLabel",
+      "text": "公園の平均スコア"
+    },
+    {
+      "key": "cityadvisor.parks.averageNote",
+      "text": "スコアはゲームのものです。大きな公園ほど多く数えられます。"
+    },
+    {
+      "key": "cityadvisor.parks.gapTitle",
+      "text": "公園が足りない場所"
+    },
+    {
+      "key": "cityadvisor.parks.footnote",
+      "text": "ポイントは今日の訪問数に基づきます。訪問数は増えるだけです。"
+    },
+    {
+      "key": "cityadvisor.parks.listOrder",
+      "text": "スコアの低い順"
+    },
+    {
+      "key": "cityadvisor.zone.block.title",
+      "text": "おすすめの場所 ({0})"
+    },
+    {
+      "key": "cityadvisor.zone.hide",
+      "text": "場所を隠す"
+    },
+    {
+      "key": "cityadvisor.zone.block.waitGame",
+      "text": "ゲームの待機中。都市が進むと場所が表示されます。"
     }
   ]
 }

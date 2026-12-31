@@ -190,6 +190,7 @@ namespace CityAdvisor.src.Game
                     sums[2].Of(estates.Get(classes[2]).taxRate), schools, snapshot != null && snapshot.Length > 42 ? snapshot[42] : 0f, residential, jobs)
                 {
                     NoUniversityShare = residentsTotal > 0.0 ? (float)(noUniversity / residentsTotal * 100.0) : 0f,
+                    UnemploymentKnown = CityOverview.ValuesReady(GamePassNow(), WarmingUpNow()),   // B10: passes > 3
                     HasElementary = schools.Any(s => s.Kind == ServiceKind.Elementary),
                     HasHighSchool = schools.Any(s => s.Kind == ServiceKind.HighSchool),
                 };
@@ -586,6 +587,8 @@ namespace CityAdvisor.src.Game
                 }
                 return new PulseSnapshot
                 {
+                    // B10: the snapshot is 0 while the city loads (positions 16 to 57): no advice then.
+                    ValuesReady = CityOverview.ValuesReady(GamePassNow(), WarmingUpNow()),
                     Productivity = snapshot[38],
                     ProductivityChange12 = Change12(38),
                     CarShare = snapshot[58],

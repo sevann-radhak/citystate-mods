@@ -1246,7 +1246,7 @@
     },
     {
       "key": "cityadvisor.transit.noRiders.fix",
-      "text": "Inwoners kiezen de bus alleen als ze verhuizen of van baan wisselen, dus een nieuwe lijn loopt langzaam vol. Blijft hij leeg, zet de haltes dichter bij woningen en banen of verwijder de lijn."
+      "text": "Nieuwe lijnen lopen langzaam vol, omdat mensen de bus pas na een tijd kiezen. Blijft hij leeg, zet de haltes dichter bij woningen en banen of verwijder de lijn."
     },
     {
       "key": "cityadvisor.transit.noRiders.readyCause",
@@ -2118,7 +2118,7 @@
     },
     {
       "key": "cityadvisor.welcome.s4.body",
-      "text": "Je volgende ster, je geld in grafieken en de stadsmeldingen."
+      "text": "Je volgende ster, waar zonen, je geld en de stadsmeldingen."
     },
     {
       "key": "cityadvisor.welcome.s5.title",
@@ -3522,7 +3522,7 @@
     },
     {
       "key": "cityadvisor.card.parks",
-      "text": "Parken: {0} · {1}/maand"
+      "text": "Parkgebouwen: {0} · {1}/maand"
     },
     {
       "key": "cityadvisor.settings.machine",
@@ -3903,6 +3903,10 @@
     {
       "key": "cityadvisor.coach.jobs.none",
       "text": "Werkloosheid {0}%. Bedrijven willen nu geen extra ruimte. Verlaag een bedrijfsbelasting, of wacht: meer bewoners brengen meer bedrijven."
+    },
+    {
+      "key": "cityadvisor.coach.jobs.noData",
+      "text": "nog geen gegevens"
     },
     {
       "key": "cityadvisor.coach.jobs.noneTax",
@@ -6485,12 +6489,228 @@
       "text": "Nieuwe lijn: {0}."
     },
     {
+      "key": "cityadvisor.whatsnew.v260.zones.title",
+      "text": "Waar zoneren en parken"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v260.zones.body",
+      "text": "Waar zonen, en een parklijst met scores."
+    },
+    {
       "key": "cityadvisor.whatsnew.v251.transit.title",
       "text": "Veerboten en kabelbanen"
     },
     {
       "key": "cityadvisor.whatsnew.v251.transit.body",
       "text": "Bekijk hun lijnen en stations, met mijn optionele mod City Transit."
+    },
+    {
+      "key": "cityadvisor.zone.block.reading",
+      "text": "Plekken zoeken…"
+    },
+    {
+      "key": "cityadvisor.zone.block.place",
+      "text": "Plek {0}"
+    },
+    {
+      "key": "cityadvisor.zone.block.ok",
+      "text": "Geen reden tegen"
+    },
+    {
+      "key": "cityadvisor.zone.block.warn",
+      "text": "Reden tegen"
+    },
+    {
+      "key": "cityadvisor.zone.block.missingLand",
+      "text": "Geen goede plek met de gegevens van vandaag: de grond past hier niet bij deze klasse."
+    },
+    {
+      "key": "cityadvisor.zone.block.missingFree",
+      "text": "Geen goede plek met de gegevens van vandaag: naast de straten lijkt geen vrij land te zijn."
+    },
+    {
+      "key": "cityadvisor.zone.block.failed",
+      "text": "Kon de plekken niet lezen. Open het later opnieuw."
+    },
+    {
+      "key": "cityadvisor.zone.block.note",
+      "text": "Deze plekken lijken vrij. Het spel bepaalt wat er gebouwd wordt: controleer elke plek voordat je zoneert."
+    },
+    {
+      "key": "cityadvisor.zone.reason.land",
+      "text": "Grondwaarde {0}: past bij deze klasse"
+    },
+    {
+      "key": "cityadvisor.zone.reason.commute.for",
+      "text": "Korte reistijd naar werk: {0} min"
+    },
+    {
+      "key": "cityadvisor.zone.reason.commute.against",
+      "text": "Lange reistijd naar werk: {0} min"
+    },
+    {
+      "key": "cityadvisor.zone.reason.air.for",
+      "text": "Schone lucht en rust: {0} van 100"
+    },
+    {
+      "key": "cityadvisor.zone.reason.air.against",
+      "text": "Slechte lucht of lawaai: {0} van 100"
+    },
+    {
+      "key": "cityadvisor.zone.reason.security.for",
+      "text": "Veilig: {0} van 100"
+    },
+    {
+      "key": "cityadvisor.zone.reason.security.against",
+      "text": "Weinig veiligheid: {0} van 100"
+    },
+    {
+      "key": "cityadvisor.zone.reason.nature.for",
+      "text": "Natuur in de buurt: {0} van 100"
+    },
+    {
+      "key": "cityadvisor.zone.reason.nature.against",
+      "text": "Weinig natuur: {0} van 100"
+    },
+    {
+      "key": "cityadvisor.zone.reason.services.for",
+      "text": "Buren hebben een school en een ziekenhuis"
+    },
+    {
+      "key": "cityadvisor.zone.reason.services.against",
+      "text": "De helft of meer van de buren heeft geen {0}"
+    },
+    {
+      "key": "cityadvisor.zone.reason.residents.for",
+      "text": "{0} bewoners binnen 600 m"
+    },
+    {
+      "key": "cityadvisor.zone.reason.residents.against",
+      "text": "Slechts {0} bewoners binnen 600 m"
+    },
+    {
+      "key": "cityadvisor.zone.reason.unemployed.for",
+      "text": "{0} mensen zonder werk binnen 400 m"
+    },
+    {
+      "key": "cityadvisor.zone.reason.homesNear.against",
+      "text": "Woningen in de buurt: rook en lawaai"
+    },
+    {
+      "key": "cityadvisor.zone.reason.traffic.against",
+      "text": "Traag verkeer hier: {0}% van de vrije doorstroom"
+    },
+    {
+      "key": "cityadvisor.parks.tab",
+      "text": "Parken ({0})"
+    },
+    {
+      "key": "cityadvisor.parks.backProblems",
+      "text": "Problemen ({0})"
+    },
+    {
+      "key": "cityadvisor.parks.title",
+      "text": "Parken getekend met het parkgereedschap ({0})"
+    },
+    {
+      "key": "cityadvisor.parks.average",
+      "text": "Gemiddelde score: {0}"
+    },
+    {
+      "key": "cityadvisor.parks.none",
+      "text": "Je hebt nog geen parken getekend met het parkgereedschap."
+    },
+    {
+      "key": "cityadvisor.parks.row",
+      "text": "Park {0}: score {1}, {2} m²"
+    },
+    {
+      "key": "cityadvisor.parks.gain",
+      "text": "{0}: +{1}"
+    },
+    {
+      "key": "cityadvisor.parks.pending",
+      "text": "Score nog niet gelezen"
+    },
+    {
+      "key": "cityadvisor.parks.gap",
+      "text": "{0} bewoners met weinig natuur en zonder park binnen 250 m"
+    },
+    {
+      "key": "cityadvisor.parks.more",
+      "text": "{0} extra parken worden niet getoond"
+    },
+    {
+      "key": "cityadvisor.parks.work.seats",
+      "text": "Zitplaatsen"
+    },
+    {
+      "key": "cityadvisor.parks.work.lights",
+      "text": "Lampen"
+    },
+    {
+      "key": "cityadvisor.parks.work.greenery",
+      "text": "Planten"
+    },
+    {
+      "key": "cityadvisor.parks.work.monument",
+      "text": "Een monument"
+    },
+    {
+      "key": "cityadvisor.parks.work.water",
+      "text": "Een waterpunt"
+    },
+    {
+      "key": "cityadvisor.parks.work.trees",
+      "text": "Bomen"
+    },
+    {
+      "key": "cityadvisor.parks.work.entrances",
+      "text": "Ingangen"
+    },
+    {
+      "key": "cityadvisor.parks.work.deadEnds",
+      "text": "Doodlopende paden verbinden"
+    },
+    {
+      "key": "cityadvisor.zone.service.elementary",
+      "text": "basisschool"
+    },
+    {
+      "key": "cityadvisor.zone.service.hospital",
+      "text": "ziekenhuis"
+    },
+    {
+      "key": "cityadvisor.parks.averageLabel",
+      "text": "Gemiddelde score van je parken"
+    },
+    {
+      "key": "cityadvisor.parks.averageNote",
+      "text": "De score komt uit het spel. Grote parken tellen zwaarder."
+    },
+    {
+      "key": "cityadvisor.parks.gapTitle",
+      "text": "Waar een park ontbreekt"
+    },
+    {
+      "key": "cityadvisor.parks.footnote",
+      "text": "De punten gelden voor de bezoeken van vandaag. Bezoeken gaan alleen omhoog."
+    },
+    {
+      "key": "cityadvisor.parks.listOrder",
+      "text": "Van de laagste naar de hoogste score"
+    },
+    {
+      "key": "cityadvisor.zone.block.title",
+      "text": "Beste plekken ({0})"
+    },
+    {
+      "key": "cityadvisor.zone.hide",
+      "text": "Plekken weg"
+    },
+    {
+      "key": "cityadvisor.zone.block.waitGame",
+      "text": "Wachten op het spel. De plekken komen als de stad draait."
     }
   ]
 }

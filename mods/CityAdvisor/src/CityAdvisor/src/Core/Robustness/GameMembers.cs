@@ -165,6 +165,23 @@ namespace CityAdvisor.src.Core.Robustness
             }
         }
 
+        /// <summary>2.6.0: what "where to zone" reads. Optional: without them the row has no button and the cards stay as in 2.5.0. NOT VERIFIED IN THE GAME (B1).</summary>
+        public static readonly IReadOnlyList<GameMember> ZoneMap = Of(
+            Methods("World", "GetAreaDataBilinear", "GetEnvironmentBilinear"),
+            Fields("Overlays", "_", "vegetationSweeps"),
+            Fields("LotData", "bezierPoints"),
+            Fields("RoadData", "halfSize", "tunnelSpan"),
+            Methods("TerrainMaskMap", "UnderWater"),
+            Fields("EstateData", "minLandValue", "minLandValueBracket", "maxLandValueBracket"),
+            Fields("LotData", "areaSample"));   // B10: the land of a lot, read from its area sample (realtime.landValue lags and is 0 on 50 to 58 lots)
+
+        /// <summary>2.6.0: what the park list reads. Optional: without them the Nature service stays as in 2.5.0. NOT VERIFIED IN THE GAME (B1).</summary>
+        public static readonly IReadOnlyList<GameMember> ParkScores = Of(
+            Fields("Parks", "_", "parks"),
+            Methods("Parks", "InBorder"),
+            Fields("Parks+Park", "cells", "have", "wanted", "treeShare", "paths", "potential", "score", "entrances", "entrancesWanted",
+                "deadEnds", "visits", "visitsWanted", "middle"));
+
         private static IReadOnlyList<GameMember> Of(params IEnumerable<GameMember>[] parts) => parts.SelectMany(p => p).ToList();
 
         private static IEnumerable<GameMember> Fields(string type, params string[] names) => names.Select(n => new GameMember(type, MemberKind.Field, n));

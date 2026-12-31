@@ -5,7 +5,7 @@ using Xunit;
 
 namespace CityAdvisor.Tests
 {
-    /// <summary>2.5.1: the picture of a news card. Only the 2.5.1 card has one, and its file is in the Images folder.</summary>
+    /// <summary>2.5.1: the picture of a news card. The 2.5.1 and 2.6.0 cards have one, and their files are in the Images folder.</summary>
     public class V251PictureTests
     {
         private static string ImagesFolder() => Path.Combine(Directory.GetParent(LocFiles.Folder()).FullName, "Images");
@@ -13,9 +13,10 @@ namespace CityAdvisor.Tests
         [Fact]
         public void OnlyTheVersion251CardHasAPicture()
         {
+            // 2.6.0 (zones and parks) also has its picture: the screenshot of its card (E3).
             var pictured = WhatsNew.Table.Where(c => c.Picture != null).ToList();
-            var card = Assert.Single(pictured);
-            Assert.Equal("2.5.1", card.Version);
+            Assert.Equal(new[] { "2.6.0", "2.5.1" }, pictured.Select(c => c.Version));
+            var card = pictured.Single(c => c.Version == "2.5.1");
             Assert.Equal(WhatsNewTheme.Transport, card.Theme);   // the fallback when the file is missing
         }
 

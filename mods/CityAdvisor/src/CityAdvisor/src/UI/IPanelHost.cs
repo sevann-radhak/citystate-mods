@@ -5,6 +5,7 @@ using CityAdvisor.src.Core.Analysis;
 using CityAdvisor.src.Core.Coverage;
 using CityAdvisor.src.Core.Domain;
 using CityAdvisor.src.Core.Localization;
+using CityAdvisor.src.Core.City;
 using CityAdvisor.src.Core.Transit;
 using UnityEngine;
 
@@ -83,6 +84,24 @@ namespace CityAdvisor.src.UI
 
         /// <summary>Which parts of the mod match the game (version check). A part that is off is not drawn.</summary>
         CityAdvisor.src.Core.Robustness.ContractState Contract { get; }
+
+        /// <summary>2.6.0 C: the "Where to zone" answer of a class, from the zone reader. Null until it is read.</summary>
+        CityAdvisor.src.Core.Zoning.ZoneAnswer ZoneOf(TaxClass c);
+
+        /// <summary>2.6.0 C: the class whose places are open. One at a time. Null: none.</summary>
+        TaxClass? OpenZone { get; }
+
+        /// <summary>2.6.0 C: opens or closes the places of a class. Opening another class closes the first.</summary>
+        void ToggleZone(TaxClass c);
+
+        /// <summary>CD3i: turns the markers on, as the vehicle follow does, when the panel asks for something that is drawn with them.</summary>
+        void ShowMarkers();
+
+        /// <summary>CD3m: the zone read waits for the game (its simulation must run): the block says so.</summary>
+        bool ZoneWaitsForGame { get; }
+
+        /// <summary>2.6.0 C: the camera goes to place 1 to 5 of the open class.</summary>
+        void GoToZone(int place);
 
         /// <summary>The short names of the keys the player set: markers (F6 by default) and panel (F9 by default).</summary>
         (string Markers, string Panel) KeyLabels { get; }

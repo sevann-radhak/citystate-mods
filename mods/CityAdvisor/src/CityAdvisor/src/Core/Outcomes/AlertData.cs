@@ -27,6 +27,9 @@ namespace CityAdvisor.src.Core.Outcomes
         /// <summary>The unemployment the game shows and uses for the growth (Economy.unemployment), in percent. Softened below 8 000 residents.</summary>
         public float ShownRate { get; init; }
 
+        /// <summary>B8: false while the game warms up (ShownRate is then 0 and not a value).</summary>
+        public bool ShownRateKnown { get; init; } = true;
+
         /// <summary>Sum of the free jobs (jobs less workers) of the built commercial, industrial and office lots.</summary>
         public int FreeBusinessJobs { get; init; }
 

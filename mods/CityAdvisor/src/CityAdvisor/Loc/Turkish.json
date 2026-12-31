@@ -1246,7 +1246,7 @@
     },
     {
       "key": "cityadvisor.transit.noRiders.fix",
-      "text": "Halk otobüsü yalnızca taşınırken ya da iş değiştirirken seçer, bu yüzden yeni bir hat yavaş dolar. Boş kalırsa durakları evlere ve işlere yaklaştırın ya da hattı kaldırın."
+      "text": "Halkın otobüsü seçmesi zaman alır, bu yüzden yeni bir hat yavaş dolar. Boş kalırsa durakları evlere ve işlere yaklaştırın ya da hattı kaldırın."
     },
     {
       "key": "cityadvisor.transit.noRiders.readyCause",
@@ -2118,7 +2118,7 @@
     },
     {
       "key": "cityadvisor.welcome.s4.body",
-      "text": "Bir sonraki yıldızın, 12 aylık grafiklerle paran ve şehir uyarıların."
+      "text": "Bir sonraki yıldızın, nereye bölge verileceği, paran ve uyarıların."
     },
     {
       "key": "cityadvisor.welcome.s5.title",
@@ -3522,7 +3522,7 @@
     },
     {
       "key": "cityadvisor.card.parks",
-      "text": "Parklar: {0} · {1}/ay"
+      "text": "Park binaları: {0} · {1}/ay"
     },
     {
       "key": "cityadvisor.settings.machine",
@@ -3903,6 +3903,10 @@
     {
       "key": "cityadvisor.coach.jobs.none",
       "text": "İşsizlik %{0}. İşletmeler şu an daha fazla yer istemiyor. Bir işletme vergisini düşür ya da bekle: daha fazla sakin, daha fazla işletme getirir."
+    },
+    {
+      "key": "cityadvisor.coach.jobs.noData",
+      "text": "henüz veri yok"
     },
     {
       "key": "cityadvisor.coach.jobs.noneTax",
@@ -5470,7 +5474,7 @@
     },
     {
       "key": "cityadvisor.zone.show",
-      "text": "Nerede olduğunu göster"
+      "text": "Yerini göster"
     },
     {
       "key": "cityadvisor.zone.emptyFirst",
@@ -6485,12 +6489,228 @@
       "text": "Yeni hat: {0}."
     },
     {
+      "key": "cityadvisor.whatsnew.v260.zones.title",
+      "text": "Bölge ve park yerleri"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v260.zones.body",
+      "text": "Nereye bölge verileceği ve puanlı park listesi."
+    },
+    {
       "key": "cityadvisor.whatsnew.v251.transit.title",
       "text": "Feribotlar ve teleferikler"
     },
     {
       "key": "cityadvisor.whatsnew.v251.transit.body",
       "text": "Hatlarını ve istasyonlarını gör, isteğe bağlı City Transit modumla."
+    },
+    {
+      "key": "cityadvisor.zone.block.reading",
+      "text": "Yerler aranıyor…"
+    },
+    {
+      "key": "cityadvisor.zone.block.place",
+      "text": "Yer {0}"
+    },
+    {
+      "key": "cityadvisor.zone.block.ok",
+      "text": "Karşı neden yok"
+    },
+    {
+      "key": "cityadvisor.zone.block.warn",
+      "text": "Karşı neden var"
+    },
+    {
+      "key": "cityadvisor.zone.block.missingLand",
+      "text": "Bugünkü verilere göre iyi bir yer yok: buradaki arazi bu sınıfa uymuyor."
+    },
+    {
+      "key": "cityadvisor.zone.block.missingFree",
+      "text": "Bugünkü verilere göre iyi bir yer yok: sokakların yanında boş arazi yok gibi görünüyor."
+    },
+    {
+      "key": "cityadvisor.zone.block.failed",
+      "text": "Yerler okunamadı. Daha sonra tekrar açın."
+    },
+    {
+      "key": "cityadvisor.zone.block.note",
+      "text": "Bu yerler boş görünüyor. Neyin inşa edileceğine oyun karar verir: bölgelendirmeden önce her yeri kontrol edin."
+    },
+    {
+      "key": "cityadvisor.zone.reason.land",
+      "text": "Arazi değeri {0}: bu sınıfa uygun"
+    },
+    {
+      "key": "cityadvisor.zone.reason.commute.for",
+      "text": "İşe kısa yolculuk: {0} dk"
+    },
+    {
+      "key": "cityadvisor.zone.reason.commute.against",
+      "text": "İşe uzun yolculuk: {0} dk"
+    },
+    {
+      "key": "cityadvisor.zone.reason.air.for",
+      "text": "Temiz hava ve sessizlik: 100 üzerinden {0}"
+    },
+    {
+      "key": "cityadvisor.zone.reason.air.against",
+      "text": "Kötü hava veya gürültü: 100 üzerinden {0}"
+    },
+    {
+      "key": "cityadvisor.zone.reason.security.for",
+      "text": "Güvenli: 100 üzerinden {0}"
+    },
+    {
+      "key": "cityadvisor.zone.reason.security.against",
+      "text": "Düşük güvenlik: 100 üzerinden {0}"
+    },
+    {
+      "key": "cityadvisor.zone.reason.nature.for",
+      "text": "Yakında doğa: 100 üzerinden {0}"
+    },
+    {
+      "key": "cityadvisor.zone.reason.nature.against",
+      "text": "Az doğa: 100 üzerinden {0}"
+    },
+    {
+      "key": "cityadvisor.zone.reason.services.for",
+      "text": "Komşuların okulu ve hastanesi var"
+    },
+    {
+      "key": "cityadvisor.zone.reason.services.against",
+      "text": "Komşuların yarısından fazlasında {0} yok"
+    },
+    {
+      "key": "cityadvisor.zone.reason.residents.for",
+      "text": "600 m içinde {0} sakin"
+    },
+    {
+      "key": "cityadvisor.zone.reason.residents.against",
+      "text": "600 m içinde yalnızca {0} sakin"
+    },
+    {
+      "key": "cityadvisor.zone.reason.unemployed.for",
+      "text": "400 m içinde işsiz {0} kişi"
+    },
+    {
+      "key": "cityadvisor.zone.reason.homesNear.against",
+      "text": "Yakında konutlar: duman ve gürültü"
+    },
+    {
+      "key": "cityadvisor.zone.reason.traffic.against",
+      "text": "Burada yavaş trafik: serbest akışın %{0}'i"
+    },
+    {
+      "key": "cityadvisor.parks.tab",
+      "text": "Parklar ({0})"
+    },
+    {
+      "key": "cityadvisor.parks.backProblems",
+      "text": "Sorunlar ({0})"
+    },
+    {
+      "key": "cityadvisor.parks.title",
+      "text": "Park aracıyla çizilen parklar ({0})"
+    },
+    {
+      "key": "cityadvisor.parks.average",
+      "text": "Ortalama puan: {0}"
+    },
+    {
+      "key": "cityadvisor.parks.none",
+      "text": "Henüz park aracıyla çizilmiş parkın yok."
+    },
+    {
+      "key": "cityadvisor.parks.row",
+      "text": "Park {0}: puan {1}, {2} m²"
+    },
+    {
+      "key": "cityadvisor.parks.gain",
+      "text": "{0}: +{1}"
+    },
+    {
+      "key": "cityadvisor.parks.pending",
+      "text": "Puan henüz okunmadı"
+    },
+    {
+      "key": "cityadvisor.parks.gap",
+      "text": "{0} sakin az doğaya sahip ve 250 m içinde park yok"
+    },
+    {
+      "key": "cityadvisor.parks.more",
+      "text": "{0} park daha gösterilmiyor"
+    },
+    {
+      "key": "cityadvisor.parks.work.seats",
+      "text": "Oturma yerleri"
+    },
+    {
+      "key": "cityadvisor.parks.work.lights",
+      "text": "Işıklar"
+    },
+    {
+      "key": "cityadvisor.parks.work.greenery",
+      "text": "Bitkiler"
+    },
+    {
+      "key": "cityadvisor.parks.work.monument",
+      "text": "Bir anıt"
+    },
+    {
+      "key": "cityadvisor.parks.work.water",
+      "text": "Bir su noktası"
+    },
+    {
+      "key": "cityadvisor.parks.work.trees",
+      "text": "Ağaçlar"
+    },
+    {
+      "key": "cityadvisor.parks.work.entrances",
+      "text": "Girişler"
+    },
+    {
+      "key": "cityadvisor.parks.work.deadEnds",
+      "text": "Çıkmaz yolları birleştir"
+    },
+    {
+      "key": "cityadvisor.zone.service.elementary",
+      "text": "ilkokul"
+    },
+    {
+      "key": "cityadvisor.zone.service.hospital",
+      "text": "hastane"
+    },
+    {
+      "key": "cityadvisor.parks.averageLabel",
+      "text": "Parklarının ortalama puanı"
+    },
+    {
+      "key": "cityadvisor.parks.averageNote",
+      "text": "Puan oyunun puanıdır. Büyük parklar daha çok sayılır."
+    },
+    {
+      "key": "cityadvisor.parks.gapTitle",
+      "text": "Park eksik olan yerler"
+    },
+    {
+      "key": "cityadvisor.parks.footnote",
+      "text": "Puanlar bugünkü ziyaretler içindir. Ziyaretler yalnızca artar."
+    },
+    {
+      "key": "cityadvisor.parks.listOrder",
+      "text": "En düşük puandan en yükseğe"
+    },
+    {
+      "key": "cityadvisor.zone.block.title",
+      "text": "En iyi yerler ({0})"
+    },
+    {
+      "key": "cityadvisor.zone.hide",
+      "text": "Yerleri gizle"
+    },
+    {
+      "key": "cityadvisor.zone.block.waitGame",
+      "text": "Oyunun çalışması bekleniyor. Şehir ilerleyince yerler gelir."
     }
   ]
 }

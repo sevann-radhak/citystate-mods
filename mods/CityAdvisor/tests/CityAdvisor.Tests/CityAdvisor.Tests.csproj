@@ -16,6 +16,8 @@
     <Compile Include="..\..\src\CityAdvisor\src\Core\**\*.cs" Link="Core\%(RecursiveDir)%(Filename)%(Extension)" />
     <!-- Reads and writes settings.json. It uses files only: no game and no Unity. -->
     <Compile Include="..\..\src\CityAdvisor\src\Game\SettingsStore.cs" Link="Game\SettingsStore.cs" />
+    <!-- B8: the zone map reader has no game or Unity types; its game source (ZoneMapSource) is not linked. -->
+    <Compile Include="..\..\src\CityAdvisor\src\Game\ZoneMapReader.cs" Link="Game\ZoneMapReader.cs" />
   </ItemGroup>
 
   <ItemGroup>

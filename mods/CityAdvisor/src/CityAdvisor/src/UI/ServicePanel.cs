@@ -7,6 +7,7 @@ using CityAdvisor.src.Core.Domain;
 using CityAdvisor.src.Core.Localization;
 using CityAdvisor.src.Core.Pipeline;
 using CityAdvisor.src.Core.Transit;
+using Nature = CityAdvisor.src.Core.Nature;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -65,6 +66,8 @@ namespace CityAdvisor.src.UI
 
         private const int TabProblems = 0;
         private const int TabBuildings = 1;
+        private const int TabParks = 2;   // 2.6.0 D: the parks of the Nature service
+        private int parkLimit = Nature.ParkListModel.FirstRows;   // 2.6.0 D (CD3g): parks drawn; "Show more" adds a page
 
         private GameObject window;
         private RectTransform top, listRows, detail, footer;
@@ -112,6 +115,9 @@ namespace CityAdvisor.src.UI
         /// <summary>True when the window is open and shown (not hidden by a game tool).</summary>
         public bool IsVisible => window != null && window.activeSelf;
 
+        /// <summary>CD3i: true while the window is open and its City tab is the one on screen.</summary>
+        public bool CityShown => window != null && window.activeSelf && cityMode;
+
         /// <summary>Shows or hides the open window without closing it. Does nothing when closed.</summary>
         public void SetVisible(bool visible)
         {
@@ -141,7 +147,7 @@ namespace CityAdvisor.src.UI
                     Refresh();
                 },
                 a => AdviceCard(a, host.Texts, false, true),
-                (id, row) => cardRows[id] = row, RevealCard);
+                (id, row) => cardRows[id] = row, RevealCard, () => Refresh());
             goalsSeeded = false;
             scrollToTop = true;
             scrollToSelected = false;
@@ -390,7 +396,7 @@ namespace CityAdvisor.src.UI
 
             // Nature alone has no buildings: only the Problems tab.
             bool natureOnly = filter.Count == 1 && filter.Contains(Category.Nature);
-            if (natureOnly)
+            if (natureOnly && tab != TabParks)
             {
                 tab = TabProblems;
             }
@@ -492,7 +498,11 @@ namespace CityAdvisor.src.UI
                 }
                 else
                 {
-                    if (tab == TabProblems)
+                    if (tab == TabParks)
+                    {
+                        FillParks(report.ParkScores);
+                    }
+                    else if (tab == TabProblems)
                     {
                         FillProblems(cards, texts);
                     }
@@ -634,6 +644,15 @@ namespace CityAdvisor.src.UI
                     "<b>" + host.Text.Get(TextKeys.RingsToggle) + "</b>\n" + host.Text.Get(TextKeys.RingsTooltip), host.ShowRings);
                 InnerMark(rings, 16f, UiSprites.Ring, host.ShowRings);
 
+                if (natureOnly)
+                {
+                    // 2.6.0 D: in Nature the button switches between the problems and the parks
+                    x -= FooterListButton + FooterGap;
+                    bool inParks = tab == TabParks;
+                    string parksLabel = inParks ? host.Text.Get(Nature.ParkKeys.BackProblems, cards.Count(a => a.IsProblem))
+                        : host.Text.Get(Nature.ParkKeys.Tab, Nature.ParkListModel.ButtonCount(host.Report.ParkScores?.Parks));
+                    _ = MakeButton(footer, parksLabel, x, 0f, FooterListButton, FooterButton, 30, () => ChooseTab(inParks ? TabProblems : TabParks), false);
+                }
                 if (!natureOnly)
                 {
                     x -= FooterListButton + FooterGap;
@@ -678,6 +697,7 @@ namespace CityAdvisor.src.UI
             t.Add(TextScale, 100);
             t.Add(tab);
             t.Add(listTop, 1);
+            t.Add((int)Nature.ParkListModel.Signature(report.ParkScores?.Parks));   // 2.6.0 D
             t.Add(host.KeyLabels.Markers);
             t.Add(host.KeyLabels.Panel);
             t.Add(hasSelection);
@@ -747,6 +767,10 @@ namespace CityAdvisor.src.UI
             l.Add(TextScale, 100);
             l.Add(tab);
             l.Add(buildingLimit);
+            l.Add((int)Nature.ParkListModel.Signature(report.ParkScores?.Parks));   // 2.6.0 D
+            l.Add(parkLimit);
+            l.Add(report.ParkScores?.Gap?.Residents ?? 0);
+            l.Add(report.ParkScores?.Average ?? -1);
             l.Add((int)host.Sort);
             l.Add((int)host.StatusFilter);
             l.Add(host.SelectedLot);
@@ -984,7 +1008,12 @@ namespace CityAdvisor.src.UI
         {
             tab = chosen;
             scrollToTop = true;
+            parkLimit = Nature.ParkListModel.FirstRows;   // CD3g: a new tab starts with the first page of parks
             host.ClearSelection();   // Closes the detail and the proposal, and draws the panel again
+            if (chosen == TabParks)
+            {
+                host.ShowMarkers();   // CD3i: the park pins are drawn with the markers (F6)
+            }
         }
 
         private const float ModeTabWidth = 200f;
@@ -2228,6 +2257,111 @@ namespace CityAdvisor.src.UI
         }
 
         // ---------- Buildings list ----------
+
+        /// <summary>
+        /// 2.6.0 D: the parks from the lowest score to the highest: the score, the size, the two improvements that give the most points
+        /// and "Go". A park is never a problem. A park without an exact score shows no improvement. Then the residents with no park near.
+        /// </summary>
+        private void FillParks(Nature.ParkSummary summary)
+        {
+            IReadOnlyList<Nature.ParkCard> cards = summary?.Parks ?? Array.Empty<Nature.ParkCard>();
+            IReadOnlyList<Nature.ParkRowModel> rows = Nature.ParkListModel.Rows(cards);
+            string average = summary != null && summary.Average.HasValue ? summary.Average.Value.ToString() : "\u2026";
+
+            RectTransform title = SGModUIResources.AddRow(listRows, 56);
+            _ = Text(title, "<b>" + host.Text.Get(Nature.ParkKeys.Title, rows.Count) + "</b>",
+                (int)BuildingsSide, 6, (int)RowWidth - (int)BuildingsSide - 40, 46, 30);
+
+            // CD3g: the average is the big number, with its name and a short note (the boceto).
+            RectTransform avg = SGModUIResources.AddRow(listRows, 120);
+            TMPro.TextMeshProUGUI big = Text(avg, "<b>" + average + "</b>", BuildingsSide, 6f, 150, 100, 64, TMPro.TextAlignmentOptions.Center);
+            // CD3m: the average has the colour of its score (green, amber or red), as the rows do.
+            if (summary != null && summary.Average.HasValue)
+            {
+                big.color = InkOfLevel(Nature.ParkRules.Level(summary.Average.Value));
+            }
+            _ = Text(avg, "<b>" + host.Text.Get(Nature.ParkKeys.AverageLabel) + "</b>\n" + Muted(host.Text.Get(Nature.ParkKeys.AverageNote)),
+                BuildingsSide + 160f, 6f, (int)RowWidth - (int)BuildingsSide - 200, 110, 26);
+
+            if (rows.Count == 0)
+            {
+                RectTransform none = SGModUIResources.AddRow(listRows, 56);
+                _ = Text(none, Muted(host.Text.Get(Nature.ParkKeys.None)), (int)BuildingsSide, 6, (int)RowWidth - (int)BuildingsSide - 40, 44, 26);
+            }
+
+            // CD3g: the rows from the lowest score; a page of parks, then "Show more" (as the buildings list).
+            List<Nature.ParkRowModel> ordered = rows.OrderBy(row => row.Score).ToList();
+            if (ordered.Count > 0)
+            {
+                RectTransform order = SGModUIResources.AddRow(listRows, 56);
+                _ = Text(order, "<b>" + host.Text.Get(Nature.ParkKeys.ListOrder) + "</b>", (int)BuildingsSide, 6, (int)RowWidth - (int)BuildingsSide - 40, 46, 30);
+            }
+            int hidden = ordered.Count - Math.Min(parkLimit, ordered.Count);
+            foreach (Nature.ParkRowModel r in ordered.Take(parkLimit))
+            {
+                Nature.ParkCard card = cards.First(c => c.Number == r.Number);
+                bool showGains = card.Exact && card.Gains.Count > 0;
+                RectTransform row = SGModUIResources.AddRow(listRows, showGains ? 100 : 66);
+                Image chip = Box(row, 0f, 8f, 64f, 40f, Palette.ChipOf(r.Level));
+                chip.preserveAspect = false;
+                TMPro.TextMeshProUGUI score = Text((RectTransform)chip.transform, "<b>" + (r.Exact ? r.Score.ToString() : "\u2026") + "</b>",
+                    0f, 0f, 64, 40, 28, TMPro.TextAlignmentOptions.Center);
+                score.color = Palette.ChipInkOf(r.Level);
+
+                string head = host.Text.Get(Nature.ParkKeys.Row, r.Number, r.Exact ? r.Score.ToString() : "\u2026", r.AreaM2);
+                string text = showGains
+                    ? head + "\n" + string.Join("   ", card.Gains.Take(2).Select(g => host.Text.Get(Nature.ParkKeys.Gain,
+                        host.Text.Get(Nature.ParkKeys.WorkKey(g.Work)), g.Points)))
+                    : head;
+                _ = Text(row, text, 80f, 4f, (int)RowWidth - 80 - 130, showGains ? 88 : 56, 26);
+
+                // CD3g: the score bar, in the colour of the score (no bar without an exact score). Its length is the score out of 100.
+                // CD3m: a faint track of the full length, then the bar: the rest of the way to 100 shows. Close to the text, inside the row.
+                if (card.Exact)
+                {
+                    float trackWidth = RowWidth - 80f - 150f;
+                    float barY = showGains ? 80f : 50f;
+                    _ = Box(row, 80f, barY, trackWidth, 8f, Palette.Track);
+                    _ = Box(row, 80f, barY, trackWidth * Mathf.Clamp(r.Score, 0, 100) / 100f, 8f, Palette.ChipOf(r.Level));
+                }
+
+                float px = card.Park.X, py = card.Park.Y, pz = card.Park.Z;
+                _ = MakeButton(row, host.Text.Get(TextKeys.ActionGo), RowWidth - 120f, 8f, 110f, 40f, 26,
+                    () => host.ShowStop(new MapPoint(px, py, pz)), false);
+            }
+            if (hidden > 0)
+            {
+                // CD3g: a button, as "Show more" in the buildings list. It adds a page of parks.
+                RectTransform more = SGModUIResources.AddRow(listRows, 70f);
+                _ = MakeButton(more, host.Text.Get(TextKeys.PanelShowMore, Math.Min(hidden, Nature.ParkListModel.FirstRows), hidden),
+                    (RowWidth + BuildingsSide - 600f) / 2f, 6f, 600f, 56f, 30,
+                    () => { parkLimit = parkLimit + Nature.ParkListModel.FirstRows; Refresh(); }, false);
+            }
+
+            Nature.ParkGap gap = summary?.Gap;
+            if (gap != null && gap.Residents > 0)
+            {
+                RectTransform gapTitle = SGModUIResources.AddRow(listRows, 56);
+                _ = Text(gapTitle, "<b>" + host.Text.Get(Nature.ParkKeys.GapTitle) + "</b>", (int)BuildingsSide, 6, (int)RowWidth - (int)BuildingsSide - 40, 46, 30);
+                RectTransform gapRow = SGModUIResources.AddRow(listRows, 92);
+                // CD3h: the "P" disc of the boceto, then the text.
+                Image disc = Box(gapRow, BuildingsSide, 22f, 40f, 40f, Palette.ChipOf(Severity.Ok), null, UiSprites.Disc);
+                TMPro.TextMeshProUGUI letter = Text((RectTransform)disc.transform, "<b>P</b>", 0f, 0f, 40, 40, 26, TMPro.TextAlignmentOptions.Center);
+                letter.color = Palette.ChipInkOf(Severity.Ok);
+                _ = Text(gapRow, host.Text.Get(Nature.ParkKeys.Gap, gap.Residents), BuildingsSide + 52f, 6, (int)RowWidth - (int)BuildingsSide - 272, 80, 26);
+                float gx = gap.X, gy = gap.Y, gz = gap.Z;
+                _ = MakeButton(gapRow, host.Text.Get(CityAdvisor.src.Core.Zoning.LotCheckKeys.ZoneShow), RowWidth - 212f, 22f, 200f, 44f, 28,
+                    () => host.ShowStop(new MapPoint(gx, gy, gz)), false);
+            }
+
+            // CD3g: the footnote of the boceto: the points are for today's visits.
+            RectTransform foot = SGModUIResources.AddRow(listRows, 64);
+            _ = Text(foot, Muted(host.Text.Get(Nature.ParkKeys.Footnote)), (int)BuildingsSide, 6, (int)RowWidth - (int)BuildingsSide - 40, 56, 24);
+        }
+
+        /// <summary>CD3m: the text colour of a level, the same three as the chips.</summary>
+        private static Color InkOfLevel(Severity level) =>
+            level == Severity.Ok ? Palette.InkGreen : level == Severity.Warning ? Palette.InkAmber : Palette.InkRed;
 
         /// <summary>
         /// 2.1.0: the private schools of the base game, with the Education filter only. Read rows: no click, no "Go" button. The share is

@@ -37,6 +37,15 @@ namespace CityAdvisor.src.Core.City
         public const int SettledPasses = 11;
 
         /// <summary>
+        /// B10: the values read from the game's snapshot (unemployment, the pulse) are real only after this many passes.
+        /// Round 2 (PC2): position 42 was still 0 one pass after World.cityWarmingUp became false, so "more than 3" is required.
+        /// </summary>
+        public const int ValuePasses = 3;
+
+        /// <summary>B10: true when the game's values can be shown: not warming up, and more passes than <see cref="ValuePasses"/>. An unknown pass count is not ready.</summary>
+        public static bool ValuesReady(int? passes, bool warmingUp) => !warmingUp && passes.HasValue && passes.Value > ValuePasses;
+
+        /// <summary>
         /// 1.3.0: false for the first seconds after a load, when the game's GDP or its population goal is still 0. The goals and the
         /// debt are not shown then.
         /// </summary>

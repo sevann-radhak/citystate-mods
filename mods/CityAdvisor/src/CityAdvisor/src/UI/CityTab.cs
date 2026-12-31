@@ -3,6 +3,7 @@ using CityAdvisor.src.Core.City;
 using CityAdvisor.src.Core.Domain;
 using CityAdvisor.src.Core.Localization;
 using CityAdvisor.src.Core.Outcomes;
+using Zoning = CityAdvisor.src.Core.Zoning;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -31,6 +32,13 @@ namespace CityAdvisor.src.UI
         private readonly Action<string, RectTransform> registerRow;
         private readonly Action<string> reveal;
 
+        /// <summary>CD3h: draws the panel again (the chosen place keeps its outline).</summary>
+        private readonly Action refresh;
+
+        /// <summary>CD3h: the place whose "Go" was pressed last, with its class. It keeps an outline while its class is open.</summary>
+        private TaxClass? pickedZone;
+        private int pickedPlace;
+
         /// <param name="host">What the panel needs from the mod.</param>
         /// <param name="measure">Height of a wrapped text at a width and font size.</param>
         /// <param name="help">Draws a (?) sign: parent, stable id, help key, optional body that replaces the key's text, x, y.</param>
@@ -38,8 +46,9 @@ namespace CityAdvisor.src.UI
         /// <param name="toggle">Opens or closes the plan of a goal (its key) and draws the panel again.</param>
         public CityTab(IPanelHost host, Func<string, float, int, float> measure, Action<RectTransform, string, string, string, float, float> help,
             Func<string, bool> isOpen, Action<string> toggle, Action<Advice> drawCard, Action<string, RectTransform> registerRow = null,
-            Action<string> reveal = null)
+            Action<string> reveal = null, Action refresh = null)
         {
+            this.refresh = refresh;
             this.registerRow = registerRow;
             this.reveal = reveal;
             this.drawCard = drawCard;
@@ -130,7 +139,7 @@ namespace CityAdvisor.src.UI
             {
                 if (host.Report.Population is int people && people > 0 && overview.GameStatsReady)
                 {
-                    Stars(rows, width, overview.Milestones);
+                    Stars(rows, width, overview.Milestones, overview.Economy == null || overview.Economy.UnemploymentKnown);
                 }
                 else
                 {
@@ -250,7 +259,7 @@ namespace CityAdvisor.src.UI
 
         // ---- Next star ----
 
-        private void Stars(RectTransform rows, float width, MilestoneSnapshot stars)
+        private void Stars(RectTransform rows, float width, MilestoneSnapshot stars, bool unemploymentKnown)
         {
             if (stars.Cheated)
             {
@@ -266,11 +275,11 @@ namespace CityAdvisor.src.UI
             StarsHeading(rows, width, host.Text.Get(TextKeys.CityStarsTitle, stars.Stars + 1), stars.Stars);
             foreach (MilestoneGoalView goal in stars.Goals)
             {
-                Goal(rows, width, goal);
+                Goal(rows, width, goal, unemploymentKnown);
             }
         }
 
-        private void Goal(RectTransform rows, float width, MilestoneGoalView goal)
+        private void Goal(RectTransform rows, float width, MilestoneGoalView goal, bool unemploymentKnown)
         {
             // The gauge at the left, the title and the numbers beside it, the advice under them.
             const float gaugeSize = 116f, textX = 140f, numbersHeight = 44f, planHeight = 38f, whyButton = 44f;
@@ -369,8 +378,15 @@ namespace CityAdvisor.src.UI
             _ = Ui.Divider(area, 0f, 0f, width);
             RectTransform card = ServicePanel.NewContainer(area, 0f, topGap, width, height);
 
+            // CD3i: the unemployment goal while the game warms up has no value (the same rule as the plan): no gauge, no trend.
+            bool unknown = goal.LabelKey == "ms_unemployment" && !unemploymentKnown;
+
             // The gauge: the progress of the goal, or a check on a full arc when it is met.
-            if (goal.Met)
+            if (unknown)
+            {
+                // Nothing to draw yet: the text below says there is no data.
+            }
+            else if (goal.Met)
             {
                 _ = Ui.Gauge(card, 0f, 0f, gaugeSize, 1f, Palette.InkGreen, UiSprites.Check, Palette.InkGreen);
             }
@@ -383,10 +399,11 @@ namespace CityAdvisor.src.UI
             // The title, the numbers, and the trend at the right.
             _ = Para(card, title, textX, 0f, titleWidth, 32, titleHeight);
             string now = goal.Value.HasValue ? MilestoneRules.Format(goal.Value.Value, goal.Unit, host.Text.Culture) : "—";
-            string numbers = host.Text.Get(goal.AtMost ? TextKeys.CityGoalAtMost : TextKeys.CityGoalAtLeast,
+            string numbers = unknown ? host.Text.Get(CoachKeys.JobsNoData)
+                : host.Text.Get(goal.AtMost ? TextKeys.CityGoalAtMost : TextKeys.CityGoalAtLeast,
                 now, MilestoneRules.Format(goal.Target, goal.Unit, host.Text.Culture));
             _ = ServicePanel.Text(card, numbers, textX, numbersY, (int)titleWidth, (int)numbersHeight, 29);
-            if (goal.Change3.HasValue)
+            if (goal.Change3.HasValue && !unknown)
             {
                 bool? toward = MilestoneRules.Toward(goal);
                 Mood mood = toward == true ? Mood.Good : toward == false ? Mood.Bad : Mood.Neutral;
@@ -771,7 +788,8 @@ namespace CityAdvisor.src.UI
         {
             DemandState state = DemandMath.StateOf(line);
             Mood mood = DemandMood(state);
-            float textWidth = width - 24f - 80f;
+            bool zone = CanZone(line);
+            float textWidth = width - 24f - 80f - (zone ? ZoneButtonLoss : 0f);
             string sentence = ServicePanel.Muted(DemandText.Resolve(host.Text, DemandText.Sentence(demand, line)));
             float sentenceHeight = Mathf.Max(36f, measure(sentence, textWidth, 26));
             float cardHeight = 52f + sentenceHeight + 8f;
@@ -789,10 +807,206 @@ namespace CityAdvisor.src.UI
             _ = ServicePanel.Text(card, Colored("<b>" + value + "</b>", outlook != null ? Palette.Ink : MoodInk(mood)), 500, 8, 110, 40, 31);
             DemandBar(card, 620f, 22f, 190f, 14f, line, MoodColour(mood));
             _ = Para(card, sentence, 24f, 52f, textWidth, 26, sentenceHeight);
+            if (zone)
+            {
+                ZoneButton(card, width, line.Class);
+            }
             if (outlook != null)
             {
                 OutlookButton(rows, row, card, width, outlook);
             }
+            if (zone && host.OpenZone == line.Class)
+            {
+                ZoneBlock(rows, width, line.Class);
+            }
+        }
+
+        // ---- Where to zone (2.6.0 C) ----
+
+        /// <summary>The sentence gives up this much width when the button is there (the button and its gap).</summary>
+        private const float ZoneButtonLoss = 220f;   // CD3m: more room for "Show where" and "Hide places"
+        private const float ZoneButtonWidth = 200f;
+
+        /// <summary>CD3g: the class of the open block and the highest height it has had. The block keeps that height while it is open.</summary>
+        private TaxClass? zoneHeightOf;
+        private float zoneHeight;
+
+        /// <summary>The button shows for a class with a demand of 1 or more, when the map and the lot members are in the game.</summary>
+        private bool CanZone(DemandLine line) =>
+            host.Contract != null && host.Contract.ZoneMap && host.Contract.LotCheck && Rounding.Whole(line.Demand) >= 1;
+
+        /// <summary>"Show where" in the second line of a demand row, on the right. "Hide" while the class is open.</summary>
+        private void ZoneButton(RectTransform card, float width, TaxClass c)
+        {
+            bool open = host.OpenZone == c;
+            string label = host.Text.Get(open ? TextKeys.ZoneHide : Zoning.LotCheckKeys.ZoneShow);   // CD3i: not "Hide", which the outlook button has
+            _ = ServicePanel.MakeButton(card, label, width - 12f - ZoneButtonWidth, 52f, ZoneButtonWidth, 44f, 28,
+                () => { zoneHeightOf = null; host.ToggleZone(c); }, open);   // CD3g: a new open block starts with its reserved height
+        }
+
+        /// <summary>
+        /// The places of a class, in the order of the answer: a line while it reads, the reason when there is no place (lots first,
+        /// or no land), then up to five places with a button "Go". The last line says what the game decides.
+        /// </summary>
+        private void ZoneBlock(RectTransform rows, float width, TaxClass c)
+        {
+            const float pad = 24f;
+            const int size = 28;
+            const float placeHeight = 56f;
+            float textWidth = width - (2f * pad) - 60f;   // Room for the (?)
+            Zoning.ZoneAnswer answer = host.ZoneOf(c);
+            List<Zoning.ZoneRow> model = Zoning.ZoneBlockModel.Rows(answer).ToList();
+            if (model.Count == 0)
+            {
+                model.Add(new Zoning.ZoneRow(Zoning.ZoneRowKind.Reading));
+            }
+
+            // A place is a chip and a button; every other row is a line of text.
+            var texts = new List<string>();
+            var heights = new List<float>();
+            float placeWidth = width - (2f * pad) - 52f - 140f;   // Room for the chip, and for "Go" on the right
+            foreach (Zoning.ZoneRow row in model)
+            {
+                if (row.Kind == Zoning.ZoneRowKind.Place)
+                {
+                    string placeText = ZonePlaceText(row, answer);
+                    texts.Add(placeText);
+                    heights.Add(Mathf.Max(placeHeight, measure(placeText, placeWidth, size)));
+                }
+                else
+                {
+                    string text = ZoneRowText(row, answer, c);
+                    texts.Add(text);
+                    heights.Add(measure(text, textWidth, size));
+                }
+            }
+            bool hasPlaces = model.Any(r => r.Kind == Zoning.ZoneRowKind.Place);
+            string note = hasPlaces ? host.Text.Get(Zoning.LotCheckKeys.BlockNote) : null;
+            float noteHeight = note == null ? 0f : measure(note, textWidth, size);
+
+            // CD3g: "Best places (N)" over the places, as the boceto.
+            bool hasTitle = model.Any(r => r.Kind == Zoning.ZoneRowKind.Place);
+            string title = hasTitle ? "<b>" + host.Text.Get(Zoning.LotCheckKeys.BlockTitle, model.Count(r => r.Kind == Zoning.ZoneRowKind.Place)) + "</b>" : null;
+            float titleHeight = title == null ? 0f : measure(title, textWidth, size) + 8f;
+            float measured = (2f * 16f) + titleHeight + heights.Sum() + ((model.Count - 1) * 8f) + (note == null ? 0f : noteHeight + 8f);
+            // CD3i: the block is never shorter than five places with the longest reasons, so reading does not move the rows below it.
+            // It also keeps the highest height it has had while it is open.
+            float reserved = ZoneFullHeight(textWidth, placeWidth);
+            if (zoneHeightOf != c)
+            {
+                zoneHeightOf = c;
+                zoneHeight = 0f;
+            }
+            float height = Mathf.Max(Mathf.Max(zoneHeight, reserved), measured);
+            zoneHeight = height;
+            RectTransform row0 = SGModUIResources.AddRow(rows, height + 8f);
+            RectTransform box = (RectTransform)ServicePanel.BorderedBox(row0, 0f, 0f, width, height, Palette.ListBackground, Palette.Border).transform;
+            float y = 16f;
+            if (title != null)
+            {
+                _ = Para(box, title, pad, y, textWidth, size, titleHeight - 8f);
+                y += titleHeight;
+            }
+            for (int i = 0; i < model.Count; i++)
+            {
+                if (model[i].Kind == Zoning.ZoneRowKind.Place)
+                {
+                    ZonePlaceRow(box, width, y, model[i], texts[i], heights[i], c);
+                }
+                else
+                {
+                    _ = Para(box, texts[i], pad, y, textWidth, size, heights[i]);
+                }
+                y += heights[i] + 8f;
+            }
+            if (note != null)
+            {
+                _ = Para(box, ServicePanel.Muted(note), pad, y, textWidth, size, noteHeight);
+            }
+        }
+
+        /// <summary>
+        /// CD3i: the height of a full block: the title, five places of a head and two reason lines each, and the note.
+        /// A place with more reasons grows the block once, and it keeps that height while open.
+        /// </summary>
+        private float ZoneFullHeight(float textWidth, float placeWidth)
+        {
+            const int size = 28;
+            const float placeHeight = 56f;
+            // CD3j: the head line and two reasons, one line each (a realistic reason: "✓ Clean air and calm: 94 of 100").
+            const string reason = "\u2713 Clean air and calm: 94 of 100";
+            string worst = "<b>" + host.Text.Get(Zoning.LotCheckKeys.BlockPlace, 5) + "</b>  " + host.Text.Get(Zoning.LotCheckKeys.BlockOk)
+                + "\n" + reason + "\n" + reason;
+            float place = Mathf.Max(placeHeight, measure(worst, placeWidth, size));
+            float titleHeight = measure("<b>" + host.Text.Get(Zoning.LotCheckKeys.BlockTitle, 5) + "</b>", textWidth, size) + 8f;
+            float noteHeight = measure(host.Text.Get(Zoning.LotCheckKeys.BlockNote), textWidth, size) + 8f;
+            return (2f * 16f) + titleHeight + (5f * place) + (4f * 8f) + noteHeight;
+        }
+
+        /// <summary>The text of a row that is not a place: the reading line, the reason, or the lots to fix first.</summary>
+        private string ZoneRowText(Zoning.ZoneRow row, Zoning.ZoneAnswer answer, TaxClass c)
+        {
+            switch (row.Kind)
+            {
+                case Zoning.ZoneRowKind.FixLots:
+                    return Zoning.ZoneAdvice.EmptyLine(row.EmptyLots, host.Text.Get(DemandText.ClassKey(c)), answer.Cause, host.Text);
+                case Zoning.ZoneRowKind.MissingLand:
+                    return host.Text.Get(Zoning.LotCheckKeys.BlockMissingLand);
+                case Zoning.ZoneRowKind.MissingFreeLand:
+                    return host.Text.Get(Zoning.LotCheckKeys.BlockMissingFree);
+                case Zoning.ZoneRowKind.Failed:
+                    return host.Text.Get(Zoning.LotCheckKeys.BlockFailed);
+                default:
+                    // CD3m: while the game is paused the read waits for the game: say so, not "Looking for places" for ever.
+                    return host.ZoneWaitsForGame ? host.Text.Get(TextKeys.ZoneWaitGame) : host.Text.Get(Zoning.LotCheckKeys.BlockReading);
+            }
+        }
+
+        /// <summary>The numbers and texts of a reason line: a text reference is the game's text of that key (2.6.0 C).</summary>
+        private object[] ZoneArgs(object[] args) =>
+            (args ?? new object[0]).Select(a => a is CityAdvisor.src.Core.Advising.TextRef r ? (object)host.Text.Get(r.Key) : a).ToArray();
+
+        /// <summary>The text of a place: its number and its word, then one line per reason (for: a check, against: a "!").</summary>
+        private string ZonePlaceText(Zoning.ZoneRow row, Zoning.ZoneAnswer answer)
+        {
+            string text = "<b>" + host.Text.Get(Zoning.LotCheckKeys.BlockPlace, row.Number) + "</b>  "
+                + host.Text.Get(row.Warning ? Zoning.LotCheckKeys.BlockWarn : Zoning.LotCheckKeys.BlockOk);
+            if (answer == null || row.Number < 1 || row.Number > answer.Places.Count)
+            {
+                return text;
+            }
+            foreach (Zoning.ZoneReasonLine line in Zoning.ZoneReasonText.LinesOf(answer.Places[row.Number - 1]))
+            {
+                text += "\n" + (line.Against ? "! " : "\u2713 ") + host.Text.Get(line.Key, ZoneArgs(line.Args));
+            }
+            return text;
+        }
+
+        /// <summary>One place: a green check or a yellow "!" (the colour is not the only sign), its text, and "Go" on the right.</summary>
+        private void ZonePlaceRow(RectTransform box, float width, float y, Zoning.ZoneRow place, string text, float height, TaxClass c)
+        {
+            const float pad = 24f;
+            if (pickedZone == c && pickedPlace == place.Number)
+            {
+                // CD3h: the outline of the chosen place, as the boceto.
+                // CD3k: the fill is the list's own colour. A clear fill let the outer box (the border colour) show through and hid the text.
+                _ = ServicePanel.BorderedBox(box, pad - 12f, y, width - (2f * pad) + 24f, height + 8f, Palette.ListBackground, Palette.Accent);
+            }
+            Severity level = place.Warning ? Severity.Warning : Severity.Ok;
+            Image chip = ServicePanel.Box(box, pad, y + 8f, 40f, 40f, Palette.ChipOf(level));
+            chip.preserveAspect = false;
+            TMPro.TextMeshProUGUI mark = ServicePanel.Text((RectTransform)chip.transform, place.Warning ? "<b>!</b>" : "<b>\u2713</b>",
+                0, 0, 40, 40, 28, TMPro.TextAlignmentOptions.Center);
+            mark.color = Palette.ChipInkOf(level);
+            _ = Para(box, text, pad + 52f, y, width - (2f * pad) - 52f - 140f, 28, height);
+            int number = place.Number;
+            _ = ServicePanel.MakeButton(box, host.Text.Get(TextKeys.ActionGo), width - pad - 130f, y + 8f, 130f, 40f, 26, () =>
+            {
+                pickedZone = c;
+                pickedPlace = number;
+                host.GoToZone(number);
+                refresh?.Invoke();
+            }, false);
         }
 
         // ---- The outlook of a home class (P2) ----

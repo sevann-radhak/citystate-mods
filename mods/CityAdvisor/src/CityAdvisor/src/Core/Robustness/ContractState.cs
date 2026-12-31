@@ -29,6 +29,12 @@ namespace CityAdvisor.src.Core.Robustness
         /// <summary>The household story (2.2.0) matches the game's household, traffic and agent members. False: the card has no Story tab.</summary>
         public bool Story { get; init; } = true;
 
+        /// <summary>2.6.0: the game's build matches the "where to zone" reader. False: no "Ver dónde" button. Not in OffKeys: no alarm.</summary>
+        public bool ZoneMap { get; init; } = true;
+
+        /// <summary>2.6.0: the game's build matches the park reader. False: the Nature service stays as in 2.5.0. Not in OffKeys: no alarm.</summary>
+        public bool ParkScores { get; init; } = true;
+
         /// <summary>The watched game methods that other mods patch (design 2.2). Empty when none.</summary>
         public IReadOnlyList<PatchHit> Patches { get; init; } = new PatchHit[0];
 
@@ -58,6 +64,8 @@ namespace CityAdvisor.src.Core.Robustness
                 Widening = Widening && found.Widening,
                 Growth = Growth && found.Growth,
                 Story = Story && found.Story,
+                ZoneMap = ZoneMap && found.ZoneMap,
+                ParkScores = ParkScores && found.ParkScores,
             };
         }
 

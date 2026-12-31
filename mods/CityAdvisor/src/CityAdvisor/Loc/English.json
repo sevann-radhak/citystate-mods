@@ -1242,7 +1242,7 @@
     },
     {
       "key": "cityadvisor.transit.noRiders.fix",
-      "text": "People choose the bus only when they move in or change jobs, so a new line fills slowly. If it stays empty, move the stops near homes and jobs, or remove the line."
+      "text": "New lines fill slowly, because people take time to choose the bus. If it stays empty, move the stops near homes and jobs, or remove the line."
     },
     {
       "key": "cityadvisor.transit.noRiders.readyCause",
@@ -2114,7 +2114,7 @@
     },
     {
       "key": "cityadvisor.welcome.s4.body",
-      "text": "Your next star, your money with 12-month charts, and city alerts."
+      "text": "Your next star, where to zone, your money and city alerts."
     },
     {
       "key": "cityadvisor.welcome.s5.title",
@@ -3518,7 +3518,7 @@
     },
     {
       "key": "cityadvisor.card.parks",
-      "text": "Parks: {0} · {1}/month"
+      "text": "Park buildings: {0} · {1}/month"
     },
     {
       "key": "cityadvisor.settings.machine",
@@ -3899,6 +3899,10 @@
     {
       "key": "cityadvisor.coach.jobs.none",
       "text": "Unemployment {0}%. Businesses do not want more room now. Lower a business tax, or wait: more residents bring more businesses."
+    },
+    {
+      "key": "cityadvisor.coach.jobs.noData",
+      "text": "no data yet"
     },
     {
       "key": "cityadvisor.coach.jobs.noneTax",
@@ -6481,12 +6485,228 @@
       "text": "New line: {0}."
     },
     {
+      "key": "cityadvisor.whatsnew.v260.zones.title",
+      "text": "Zones and parks"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v260.zones.body",
+      "text": "Where to zone, and a park list with scores."
+    },
+    {
       "key": "cityadvisor.whatsnew.v251.transit.title",
       "text": "Ferries and cable cars"
     },
     {
       "key": "cityadvisor.whatsnew.v251.transit.body",
       "text": "See their lines and stations, with my optional mod City Transit."
+    },
+    {
+      "key": "cityadvisor.zone.block.reading",
+      "text": "Looking for places…"
+    },
+    {
+      "key": "cityadvisor.zone.block.place",
+      "text": "Place {0}"
+    },
+    {
+      "key": "cityadvisor.zone.block.ok",
+      "text": "No reason against"
+    },
+    {
+      "key": "cityadvisor.zone.block.warn",
+      "text": "Reason against"
+    },
+    {
+      "key": "cityadvisor.zone.block.missingLand",
+      "text": "No good place with today's data: the land here does not fit this class."
+    },
+    {
+      "key": "cityadvisor.zone.block.missingFree",
+      "text": "No good place with today's data: no free land seems to be next to the streets."
+    },
+    {
+      "key": "cityadvisor.zone.block.failed",
+      "text": "Could not read the places. Open it again later."
+    },
+    {
+      "key": "cityadvisor.zone.block.note",
+      "text": "These places look free. The game decides what it builds: check each place before you zone."
+    },
+    {
+      "key": "cityadvisor.zone.reason.land",
+      "text": "Land value {0}: fits this class"
+    },
+    {
+      "key": "cityadvisor.zone.reason.commute.for",
+      "text": "Short commute to work: {0} min"
+    },
+    {
+      "key": "cityadvisor.zone.reason.commute.against",
+      "text": "Long commute to work: {0} min"
+    },
+    {
+      "key": "cityadvisor.zone.reason.air.for",
+      "text": "Clean air and calm: {0} of 100"
+    },
+    {
+      "key": "cityadvisor.zone.reason.air.against",
+      "text": "Poor air or noise: {0} of 100"
+    },
+    {
+      "key": "cityadvisor.zone.reason.security.for",
+      "text": "Safe: {0} of 100"
+    },
+    {
+      "key": "cityadvisor.zone.reason.security.against",
+      "text": "Little security: {0} of 100"
+    },
+    {
+      "key": "cityadvisor.zone.reason.nature.for",
+      "text": "Nature nearby: {0} of 100"
+    },
+    {
+      "key": "cityadvisor.zone.reason.nature.against",
+      "text": "Little nature: {0} of 100"
+    },
+    {
+      "key": "cityadvisor.zone.reason.services.for",
+      "text": "Neighbours have a school and a hospital"
+    },
+    {
+      "key": "cityadvisor.zone.reason.services.against",
+      "text": "Half or more of the neighbours have no {0}"
+    },
+    {
+      "key": "cityadvisor.zone.reason.residents.for",
+      "text": "{0} residents within 600 m"
+    },
+    {
+      "key": "cityadvisor.zone.reason.residents.against",
+      "text": "Only {0} residents within 600 m"
+    },
+    {
+      "key": "cityadvisor.zone.reason.unemployed.for",
+      "text": "{0} people without work within 400 m"
+    },
+    {
+      "key": "cityadvisor.zone.reason.homesNear.against",
+      "text": "Homes nearby: smoke and noise"
+    },
+    {
+      "key": "cityadvisor.zone.reason.traffic.against",
+      "text": "Slow traffic here: {0}% of the free flow"
+    },
+    {
+      "key": "cityadvisor.parks.tab",
+      "text": "Parks ({0})"
+    },
+    {
+      "key": "cityadvisor.parks.backProblems",
+      "text": "Problems ({0})"
+    },
+    {
+      "key": "cityadvisor.parks.title",
+      "text": "Parks drawn with the park tool ({0})"
+    },
+    {
+      "key": "cityadvisor.parks.average",
+      "text": "Average score: {0}"
+    },
+    {
+      "key": "cityadvisor.parks.none",
+      "text": "You have no parks drawn with the park tool yet."
+    },
+    {
+      "key": "cityadvisor.parks.row",
+      "text": "Park {0}: score {1}, {2} m²"
+    },
+    {
+      "key": "cityadvisor.parks.gain",
+      "text": "{0}: +{1}"
+    },
+    {
+      "key": "cityadvisor.parks.pending",
+      "text": "Score not read yet"
+    },
+    {
+      "key": "cityadvisor.parks.gap",
+      "text": "{0} residents with little nature and no park within 250 m"
+    },
+    {
+      "key": "cityadvisor.parks.more",
+      "text": "{0} more parks are not shown"
+    },
+    {
+      "key": "cityadvisor.parks.work.seats",
+      "text": "Seats"
+    },
+    {
+      "key": "cityadvisor.parks.work.lights",
+      "text": "Lights"
+    },
+    {
+      "key": "cityadvisor.parks.work.greenery",
+      "text": "Plants"
+    },
+    {
+      "key": "cityadvisor.parks.work.monument",
+      "text": "A monument"
+    },
+    {
+      "key": "cityadvisor.parks.work.water",
+      "text": "A water point"
+    },
+    {
+      "key": "cityadvisor.parks.work.trees",
+      "text": "Trees"
+    },
+    {
+      "key": "cityadvisor.parks.work.entrances",
+      "text": "Entrances"
+    },
+    {
+      "key": "cityadvisor.parks.work.deadEnds",
+      "text": "Join dead-end paths"
+    },
+    {
+      "key": "cityadvisor.zone.service.elementary",
+      "text": "a primary school"
+    },
+    {
+      "key": "cityadvisor.zone.service.hospital",
+      "text": "a hospital"
+    },
+    {
+      "key": "cityadvisor.parks.averageLabel",
+      "text": "Average score of your parks"
+    },
+    {
+      "key": "cityadvisor.parks.averageNote",
+      "text": "The score is the game's. Big parks count more."
+    },
+    {
+      "key": "cityadvisor.parks.gapTitle",
+      "text": "Where a park is missing"
+    },
+    {
+      "key": "cityadvisor.parks.footnote",
+      "text": "The points are for today's visits. Visits only go up."
+    },
+    {
+      "key": "cityadvisor.parks.listOrder",
+      "text": "From the lowest score to the highest"
+    },
+    {
+      "key": "cityadvisor.zone.block.title",
+      "text": "Best places ({0})"
+    },
+    {
+      "key": "cityadvisor.zone.hide",
+      "text": "Hide places"
+    },
+    {
+      "key": "cityadvisor.zone.block.waitGame",
+      "text": "Waiting for the game. The places come when the city runs."
     }
   ]
 }

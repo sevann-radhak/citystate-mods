@@ -29,6 +29,9 @@ namespace CityAdvisor.src.Core.City
         /// <summary>Share of the residents (percent) whose home has no university: their education stops at 80.</summary>
         public float NoUniversityShare { get; init; }
 
+        /// <summary>B8: false while the game warms up. Its unemployment is then 0 and not a value, so no plan uses it.</summary>
+        public bool UnemploymentKnown { get; init; } = true;
+
         /// <summary>1.3.2 F1: the city has a built elementary school (true when unknown: no card then).</summary>
         public bool HasElementary { get; init; } = true;
 

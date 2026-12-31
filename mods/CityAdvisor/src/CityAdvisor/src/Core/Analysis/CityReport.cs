@@ -32,6 +32,9 @@ namespace CityAdvisor.src.Core.Analysis
         /// <summary>Nature near the homes. Empty when not read.</summary>
         public NatureSummary Nature { get; init; } = NatureSummary.Empty;
 
+        /// <summary>2.6.0 D: the parks of the game with their scores. Null when there are none read.</summary>
+        public CityAdvisor.src.Core.Nature.ParkSummary ParkScores { get; init; }
+
         /// <summary>Park lots (ServiceType.Park): the game creates none, other mods can. Not a category. Empty when none.</summary>
         public IReadOnlyList<ParkSnapshot> Parks { get; init; } = System.Array.Empty<ParkSnapshot>();
 

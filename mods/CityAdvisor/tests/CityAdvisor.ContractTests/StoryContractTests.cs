@@ -17,27 +17,19 @@ namespace CityAdvisor.ContractTests
             this.output = output;
         }
 
-        [Fact]
+        [SkippableFact]
         public void TheGameHasEveryStoryMember()
         {
-            if (GameAssembly.Get() == null)
-            {
-                output.WriteLine(GameAssembly.SkipMessage());
-                return;
-            }
+            Skip.If(GameAssembly.Get() == null, GameAssembly.SkipMessage());
 
             var missing = GameMembers.Missing(StoryMembers.All, GameAssembly.TypeOf);
             Assert.True(missing.Count == 0, "The game does not have: " + string.Join(", ", missing));
         }
 
-        [Fact]
+        [SkippableFact]
         public void TheEnumValuesMatchWhatTheReaderAssumes()
         {
-            if (GameAssembly.Get() == null)
-            {
-                output.WriteLine(GameAssembly.SkipMessage());
-                return;
-            }
+            Skip.If(GameAssembly.Get() == null, GameAssembly.SkipMessage());
 
             Assert.Equal(1, EnumValue("ServiceType", "Elementary"));
             Assert.Equal(2, EnumValue("ServiceType", "HighSchool"));
@@ -46,14 +38,10 @@ namespace CityAdvisor.ContractTests
             Assert.Equal(0, EnumValue("Activity", "None"));   // 2.2.0 block 3: the "Now" line reads no activity as "none"
         }
 
-        [Fact]
+        [SkippableFact]
         public void TheAgentsAreANativeArrayOfTrafficAgent()
         {
-            if (GameAssembly.Get() == null)
-            {
-                output.WriteLine(GameAssembly.SkipMessage());
-                return;
-            }
+            Skip.If(GameAssembly.Get() == null, GameAssembly.SkipMessage());
 
             // 2.2.0 block 3: the "Now" line copies one agent from TrafficManager.allAgents at TrafficUpdated.
             FieldInfo field = GameAssembly.TypeOf("TrafficManager")?.GetField("allAgents", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Instance);
@@ -63,14 +51,10 @@ namespace CityAdvisor.ContractTests
             Assert.Equal("TrafficAgent", field.FieldType.GetGenericArguments()[0].Name);
         }
 
-        [Fact]
+        [SkippableFact]
         public void TheNamesUsedAsText()
         {
-            if (GameAssembly.Get() == null)
-            {
-                output.WriteLine(GameAssembly.SkipMessage());
-                return;
-            }
+            Skip.If(GameAssembly.Get() == null, GameAssembly.SkipMessage());
 
             Assert.True(HasName("AgentState", "Parked"), "AgentState.Parked");
             Assert.True(HasName("AgentState", "Local"), "AgentState.Local");

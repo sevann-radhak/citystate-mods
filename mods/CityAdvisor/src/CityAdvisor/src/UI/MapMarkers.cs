@@ -192,6 +192,134 @@ namespace CityAdvisor.src.UI
             return pin;
         }
 
+        // ---------- 2.6.0 C: zone numbers 1 to 5, their own pool (not the bus guide's, which draws only with a guide open) ----------
+
+        private readonly List<StopPin> zonePool = new();
+        private int zoneCount;
+        private string zoneKey;
+
+        /// <summary>The zone numbers of the open class: a violet pin with its number on each place. Null or empty clears them.</summary>
+        public void SetZonePins(IReadOnlyList<(Vector3 At, string Label)> pins)
+        {
+            if (host == null)
+            {
+                return;
+            }
+            int count = pins == null ? 0 : pins.Count;
+            var key = new System.Text.StringBuilder(count + ":");
+            for (int i = 0; i < count; i++)
+            {
+                _ = key.Append('|').Append(Mathf.RoundToInt(pins[i].At.x)).Append(',').Append(Mathf.RoundToInt(pins[i].At.z)).Append(pins[i].Label);
+            }
+            if (key.ToString() == zoneKey)
+            {
+                return;
+            }
+            zoneKey = key.ToString();
+            zoneCount = count;
+            for (int i = 0; i < count; i++)
+            {
+                if (i >= zonePool.Count)
+                {
+                    zonePool.Add(NewStopPin());
+                }
+                zonePool[i].At = pins[i].At;
+                zonePool[i].Number.text = pins[i].Label;
+                zonePool[i].Number.fontSize = pins[i].Label.Length > 1 ? 38f : 48f;
+                zonePool[i].Disc.color = Palette.JobPin;   // Violet: the zone numbers. The parks use their score colours.
+            }
+            for (int i = count; i < zonePool.Count; i++)
+            {
+                zonePool[i].Root.gameObject.SetActive(false);
+            }
+        }
+
+        private void ProjectZonePins(Camera cam, Rect rect, Rect? under)
+        {
+            for (int i = 0; i < zoneCount; i++)
+            {
+                StopPin pin = zonePool[i];
+                Vector3 screen = cam.WorldToScreenPoint(pin.At);
+                Vector2 local = default;
+                bool visible = screen.z > 0f && ToCanvas(screen, out local) && InsideCanvas(local, rect)
+                    && !(under.HasValue && Covered(local, under.Value));
+                if (pin.Root.gameObject.activeSelf != visible)
+                {
+                    pin.Root.gameObject.SetActive(visible);
+                }
+                if (visible)
+                {
+                    pin.Root.anchoredPosition = local;
+                    float scale = Mathf.Lerp(1f, 0.7f, Mathf.InverseLerp(300f, 3000f, screen.z));
+                    pin.Root.localScale = new Vector3(scale, scale, 1f);
+                }
+            }
+        }
+
+        // ---------- 2.6.0 D: park pins, their own pool (the planning pins and the zone numbers are not touched) ----------
+
+        private readonly List<StopPin> parkPool = new();
+        private int parkCount;
+        private string parkKey;
+
+        /// <summary>The park pins of the Nature card: a score on each park (a gap pin is a "+"). Null or empty clears them.</summary>
+        public void SetParkPins(IReadOnlyList<(Vector3 At, string Label, Color Colour)> pins)
+        {
+            if (host == null)
+            {
+                return;
+            }
+            int count = pins == null ? 0 : pins.Count;
+            var key = new System.Text.StringBuilder(count + ":");
+            for (int i = 0; i < count; i++)
+            {
+                _ = key.Append('|').Append(Mathf.RoundToInt(pins[i].At.x)).Append(',').Append(Mathf.RoundToInt(pins[i].At.z)).Append(pins[i].Label);
+            }
+            if (key.ToString() == parkKey)
+            {
+                return;
+            }
+            parkKey = key.ToString();
+            parkCount = count;
+            for (int i = 0; i < count; i++)
+            {
+                if (i >= parkPool.Count)
+                {
+                    parkPool.Add(NewStopPin());
+                }
+                parkPool[i].At = pins[i].At;
+                parkPool[i].Number.text = pins[i].Label;
+                parkPool[i].Number.fontSize = pins[i].Label.Length > 1 ? 38f : 48f;
+                parkPool[i].Disc.color = pins[i].Colour;
+            }
+            for (int i = count; i < parkPool.Count; i++)
+            {
+                parkPool[i].Root.gameObject.SetActive(false);
+            }
+        }
+
+        private void ProjectParkPins(Camera cam, Rect rect, Rect? under)
+        {
+            for (int i = 0; i < parkCount; i++)
+            {
+                StopPin pin = parkPool[i];
+                Vector3 screen = cam.WorldToScreenPoint(pin.At);
+                Vector2 local = default;
+                bool visible = screen.z > 0f && ToCanvas(screen, out local) && InsideCanvas(local, rect)
+                    && !(under.HasValue && Covered(local, under.Value));
+                if (pin.Root.gameObject.activeSelf != visible)
+                {
+                    pin.Root.gameObject.SetActive(visible);
+                }
+                if (visible)
+                {
+                    pin.Root.anchoredPosition = local;
+                    float scale = Mathf.Lerp(1f, 0.7f, Mathf.InverseLerp(300f, 3000f, screen.z));
+                    pin.Root.localScale = new Vector3(scale, scale, 1f);
+                }
+            }
+        }
+
         // ---------- 2.3.0 §3.3: pins 1 and 2 of the lanes to connect, on their own canvas (no raycaster: the game's clicks pass) ----------
 
         private GameObject guideHost;
@@ -1087,6 +1215,12 @@ namespace CityAdvisor.src.UI
             stopPool.Clear();
             stopCount = 0;
             stopKey = null;
+            parkPool.Clear();
+            parkCount = 0;
+            parkKey = null;
+            zonePool.Clear();
+            zoneCount = 0;
+            zoneKey = null;
             wayPool.Clear();
             wayCount = 0;
             wayKey = null;
@@ -1247,6 +1381,8 @@ namespace CityAdvisor.src.UI
             {
                 ProjectFocus(cam, rect, under, phase);
                 ProjectStopPins(cam, rect, under);
+                ProjectParkPins(cam, rect, under);   // 2.6.0 D
+                ProjectZonePins(cam, rect, under);   // 2.6.0 C
                 ProjectWayPins(cam, rect, under);   // 1.7.0 B6.1
             }
             // 2.3.0: the guide has its own canvas, which stays on while the game tool hides the markers (host is off then).

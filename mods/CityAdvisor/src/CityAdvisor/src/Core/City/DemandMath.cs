@@ -73,6 +73,21 @@ namespace CityAdvisor.src.Core.City
         }
 
         /// <summary>The sector row of <see cref="AlertMath.Weights"/>: BR, BO, BI, AR, AO, AI. -1 for a home class.</summary>
+        /// <summary>2.6.0 C: the business class of a sector (0 to 5), the inverse of <see cref="SectorOf"/>. Null for any other number.</summary>
+        public static TaxClass? ClassOfSector(int sector)
+        {
+            switch (sector)
+            {
+                case 0: return TaxClass.BasicRetail;
+                case 1: return TaxClass.BasicOffice;
+                case 2: return TaxClass.BasicIndustry;
+                case 3: return TaxClass.AdvancedRetail;
+                case 4: return TaxClass.AdvancedOffice;
+                case 5: return TaxClass.AdvancedIndustry;
+                default: return null;
+            }
+        }
+
         public static int SectorOf(TaxClass taxClass)
         {
             switch (taxClass)

@@ -54,6 +54,9 @@ namespace CityAdvisor.src.Core.Domain
         /// <summary>The health values of the homes with residents (SPEC v8.3). Empty when not read.</summary>
         public IReadOnlyList<HomeHealthInput> Homes { get; init; } = Array.Empty<HomeHealthInput>();
 
+        /// <summary>2.6.0 D: the parks of the game (ParkReader), in the game's order. Empty when not read or when the game has no park score.</summary>
+        public IReadOnlyList<CityAdvisor.src.Core.Nature.ParkFacts> GameParks { get; init; } = Array.Empty<CityAdvisor.src.Core.Nature.ParkFacts>();
+
         /// <summary>Wealth values of the homes with residents (P1, P2, P9). Null on a read error.</summary>
         public IReadOnlyList<HomeWealthInput> WealthHomes { get; init; }
 

@@ -1246,7 +1246,7 @@
     },
     {
       "key": "cityadvisor.transit.noRiders.fix",
-      "text": "ผู้คนเลือกรถบัสเฉพาะตอนย้ายบ้านหรือเปลี่ยนงาน สายใหม่จึงมีผู้โดยสารเพิ่มขึ้นช้า ถ้ายังว่างอยู่ ให้ย้ายป้ายไปใกล้บ้านและที่ทำงาน หรือลบสายนี้"
+      "text": "ผู้คนต้องใช้เวลาก่อนจะเลือกรถบัส สายใหม่จึงมีผู้โดยสารเพิ่มช้า ถ้ายังว่างอยู่ ให้ย้ายป้ายไปใกล้บ้านและที่ทำงาน หรือลบสายนี้"
     },
     {
       "key": "cityadvisor.transit.noRiders.readyCause",
@@ -2118,7 +2118,7 @@
     },
     {
       "key": "cityadvisor.welcome.s4.body",
-      "text": "ดาวดวงต่อไป เงินในกราฟ และการแจ้งเตือนของเมือง"
+      "text": "ดาวดวงต่อไป ที่ควรกำหนดโซน เงิน และการแจ้งเตือน"
     },
     {
       "key": "cityadvisor.welcome.s5.title",
@@ -3522,7 +3522,7 @@
     },
     {
       "key": "cityadvisor.card.parks",
-      "text": "สวน: {0} · {1}/เดือน"
+      "text": "อาคารสวน: {0} · {1}/เดือน"
     },
     {
       "key": "cityadvisor.settings.machine",
@@ -3903,6 +3903,10 @@
     {
       "key": "cityadvisor.coach.jobs.none",
       "text": "อัตราว่างงาน {0}% ตอนนี้ธุรกิจไม่ต้องการพื้นที่เพิ่ม ลดภาษีธุรกิจลงหนึ่งประเภท หรือรอ: ประชาชนที่มากขึ้นจะนำธุรกิจมาเพิ่ม"
+    },
+    {
+      "key": "cityadvisor.coach.jobs.noData",
+      "text": "ยังไม่มีข้อมูล"
     },
     {
       "key": "cityadvisor.coach.jobs.noneTax",
@@ -6485,12 +6489,228 @@
       "text": "สายใหม่: {0}"
     },
     {
+      "key": "cityadvisor.whatsnew.v260.zones.title",
+      "text": "แบ่งโซนและสวน"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v260.zones.body",
+      "text": "ถามได้ว่าควรแบ่งโซนที่ไหน สูงสุด 5 แห่งพร้อมเหตุผล สวนของฉันมีรายการของตัวเอง พร้อมคะแนนและจุดที่ขาด"
+    },
+    {
       "key": "cityadvisor.whatsnew.v251.transit.title",
       "text": "เรือข้ามฟากและกระเช้าลอยฟ้า"
     },
     {
       "key": "cityadvisor.whatsnew.v251.transit.body",
       "text": "ดูสายและสถานี เมื่อมีม็อดเสริม City Transit ของฉัน"
+    },
+    {
+      "key": "cityadvisor.zone.block.reading",
+      "text": "กำลังค้นหาสถานที่…"
+    },
+    {
+      "key": "cityadvisor.zone.block.place",
+      "text": "สถานที่ {0}"
+    },
+    {
+      "key": "cityadvisor.zone.block.ok",
+      "text": "ไม่มีเหตุผลคัดค้าน"
+    },
+    {
+      "key": "cityadvisor.zone.block.warn",
+      "text": "มีเหตุผลคัดค้าน"
+    },
+    {
+      "key": "cityadvisor.zone.block.missingLand",
+      "text": "ตามข้อมูลวันนี้ไม่มีสถานที่ที่ดี: ที่ดินตรงนี้ไม่เหมาะกับประเภทนี้"
+    },
+    {
+      "key": "cityadvisor.zone.block.missingFree",
+      "text": "ตามข้อมูลวันนี้ไม่มีสถานที่ที่ดี: ดูเหมือนไม่มีที่ว่างติดถนน"
+    },
+    {
+      "key": "cityadvisor.zone.block.failed",
+      "text": "อ่านสถานที่ไม่ได้ ลองเปิดใหม่ภายหลัง"
+    },
+    {
+      "key": "cityadvisor.zone.block.note",
+      "text": "สถานที่เหล่านี้ดูเหมือนว่าง เกมเป็นผู้ตัดสินว่าจะสร้างอะไร: ตรวจสอบแต่ละที่ก่อนกำหนดโซน"
+    },
+    {
+      "key": "cityadvisor.zone.reason.land",
+      "text": "มูลค่าที่ดิน {0}: เหมาะกับประเภทนี้"
+    },
+    {
+      "key": "cityadvisor.zone.reason.commute.for",
+      "text": "เดินทางไปทำงานสั้น: {0} นาที"
+    },
+    {
+      "key": "cityadvisor.zone.reason.commute.against",
+      "text": "เดินทางไปทำงานนาน: {0} นาที"
+    },
+    {
+      "key": "cityadvisor.zone.reason.air.for",
+      "text": "อากาศและความสงบดี: {0} จาก 100"
+    },
+    {
+      "key": "cityadvisor.zone.reason.air.against",
+      "text": "อากาศหรือเสียงไม่ดี: {0} จาก 100"
+    },
+    {
+      "key": "cityadvisor.zone.reason.security.for",
+      "text": "ปลอดภัย: {0} จาก 100"
+    },
+    {
+      "key": "cityadvisor.zone.reason.security.against",
+      "text": "ความปลอดภัยน้อย: {0} จาก 100"
+    },
+    {
+      "key": "cityadvisor.zone.reason.nature.for",
+      "text": "ธรรมชาติใกล้ ๆ: {0} จาก 100"
+    },
+    {
+      "key": "cityadvisor.zone.reason.nature.against",
+      "text": "ธรรมชาติน้อย: {0} จาก 100"
+    },
+    {
+      "key": "cityadvisor.zone.reason.services.for",
+      "text": "เพื่อนบ้านมีโรงเรียนและโรงพยาบาล"
+    },
+    {
+      "key": "cityadvisor.zone.reason.services.against",
+      "text": "เพื่อนบ้านครึ่งหนึ่งขึ้นไปไม่มี{0}"
+    },
+    {
+      "key": "cityadvisor.zone.reason.residents.for",
+      "text": "มีผู้อยู่อาศัย {0} คนในระยะ 600 ม."
+    },
+    {
+      "key": "cityadvisor.zone.reason.residents.against",
+      "text": "มีผู้อยู่อาศัยเพียง {0} คนในระยะ 600 ม."
+    },
+    {
+      "key": "cityadvisor.zone.reason.unemployed.for",
+      "text": "ผู้ไม่มีงานทำ {0} คนในระยะ 400 ม."
+    },
+    {
+      "key": "cityadvisor.zone.reason.homesNear.against",
+      "text": "มีบ้านใกล้ ๆ: ควันและเสียง"
+    },
+    {
+      "key": "cityadvisor.zone.reason.traffic.against",
+      "text": "การจราจรช้าที่นี่: {0}% ของการไหลอิสระ"
+    },
+    {
+      "key": "cityadvisor.parks.tab",
+      "text": "สวนสาธารณะ ({0})"
+    },
+    {
+      "key": "cityadvisor.parks.backProblems",
+      "text": "ปัญหา ({0})"
+    },
+    {
+      "key": "cityadvisor.parks.title",
+      "text": "สวนที่วาดด้วยเครื่องมือสวน ({0})"
+    },
+    {
+      "key": "cityadvisor.parks.average",
+      "text": "คะแนนเฉลี่ย: {0}"
+    },
+    {
+      "key": "cityadvisor.parks.none",
+      "text": "ยังไม่มีสวนที่วาดด้วยเครื่องมือสวน"
+    },
+    {
+      "key": "cityadvisor.parks.row",
+      "text": "สวน {0}: คะแนน {1}, {2} m²"
+    },
+    {
+      "key": "cityadvisor.parks.gain",
+      "text": "{0}: +{1}"
+    },
+    {
+      "key": "cityadvisor.parks.pending",
+      "text": "ยังไม่ได้อ่านคะแนน"
+    },
+    {
+      "key": "cityadvisor.parks.gap",
+      "text": "{0} ผู้อยู่อาศัยที่มีธรรมชาติน้อยและไม่มีสวนในระยะ 250 ม."
+    },
+    {
+      "key": "cityadvisor.parks.more",
+      "text": "ไม่แสดงสวนอีก {0} แห่ง"
+    },
+    {
+      "key": "cityadvisor.parks.work.seats",
+      "text": "ที่นั่ง"
+    },
+    {
+      "key": "cityadvisor.parks.work.lights",
+      "text": "ไฟ"
+    },
+    {
+      "key": "cityadvisor.parks.work.greenery",
+      "text": "พืช"
+    },
+    {
+      "key": "cityadvisor.parks.work.monument",
+      "text": "อนุสาวรีย์"
+    },
+    {
+      "key": "cityadvisor.parks.work.water",
+      "text": "จุดน้ำ"
+    },
+    {
+      "key": "cityadvisor.parks.work.trees",
+      "text": "ต้นไม้"
+    },
+    {
+      "key": "cityadvisor.parks.work.entrances",
+      "text": "ทางเข้า"
+    },
+    {
+      "key": "cityadvisor.parks.work.deadEnds",
+      "text": "เชื่อมทางตัน"
+    },
+    {
+      "key": "cityadvisor.zone.service.elementary",
+      "text": "โรงเรียนประถม"
+    },
+    {
+      "key": "cityadvisor.zone.service.hospital",
+      "text": "โรงพยาบาล"
+    },
+    {
+      "key": "cityadvisor.parks.averageLabel",
+      "text": "คะแนนเฉลี่ยของสวนของคุณ"
+    },
+    {
+      "key": "cityadvisor.parks.averageNote",
+      "text": "คะแนนมาจากเกม สวนขนาดใหญ่มีผลมากกว่า"
+    },
+    {
+      "key": "cityadvisor.parks.gapTitle",
+      "text": "ที่ยังขาดสวน"
+    },
+    {
+      "key": "cityadvisor.parks.footnote",
+      "text": "คะแนนนับจากการเยี่ยมชมวันนี้ การเยี่ยมชมจะเพิ่มขึ้นเท่านั้น"
+    },
+    {
+      "key": "cityadvisor.parks.listOrder",
+      "text": "จากคะแนนต่ำสุดไปสูงสุด"
+    },
+    {
+      "key": "cityadvisor.zone.block.title",
+      "text": "สถานที่ที่ดีที่สุด ({0})"
+    },
+    {
+      "key": "cityadvisor.zone.hide",
+      "text": "ซ่อนที่ตั้ง"
+    },
+    {
+      "key": "cityadvisor.zone.block.waitGame",
+      "text": "กำลังรอเกม สถานที่จะขึ้นเมื่อเมืองเดินหน้า"
     }
   ]
 }

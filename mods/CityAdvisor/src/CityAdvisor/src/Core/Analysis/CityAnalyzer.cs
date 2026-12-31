@@ -60,6 +60,8 @@ namespace CityAdvisor.src.Core.Analysis
             CrimeOutlook crime = CrimeOutlook.Evaluate(city.Crime, city.CrimeClasses, policeBlock, offStations);
             return new CityReport(buildings, Summarize(buildings, city, groups, health, crime), groups, lotNeeds)
             {
+                // 2.6.0 D: the park list and its numbers (never a problem).
+                ParkScores = CityAdvisor.src.Core.Nature.ParkSummary.Of(city.GameParks, city.Homes ?? Array.Empty<CityAdvisor.src.Core.Outcomes.HomeHealthInput>(), city.Parks),
                 Nature = city.Nature ?? NatureSummary.Empty,
                 Parks = city.Parks ?? System.Array.Empty<ParkSnapshot>(),
                 Health = health,
@@ -85,10 +87,11 @@ namespace CityAdvisor.src.Core.Analysis
             }
 
             // 1.3.2 F6: the migration of each class with the unemployment shown and the quality of life of today. Without them, 0 (as before).
-            float qol = city.Overview?.Pulse?.Indicators.FirstOrDefault(i => i.Variable == QualityOfLifeVariable)?.Value ?? 50f;
+            // B10: while the pulse is not ready (a loading city) the quality of life is the default 50, not a zero.
+            float qol = city.Overview?.Pulse is { ValuesReady: true } pulse ? pulse.Indicators.FirstOrDefault(i => i.Variable == QualityOfLifeVariable)?.Value ?? 50f : 50f;
             int population = city.Population ?? 0;
             float unemployment = city.Jobs?.ShownRate ?? 0f;
-            float migration(HomeClass c) => city.Population == null || city.Jobs == null || city.Overview?.Pulse == null
+            float migration(HomeClass c) => city.Population == null || city.Jobs == null || !city.Jobs.ShownRateKnown || city.Overview?.Pulse == null
                 ? 0f
                 : ClassMath.Migration(c, population, unemployment, qol);
 

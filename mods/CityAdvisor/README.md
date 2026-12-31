@@ -2,7 +2,30 @@
 
 A read-only advisor for Citystate Metropolis. It shows public services, explains problems, and proposes where to build next. It never changes the city.
 
-**Version:** 2.5.1 · **Languages:** 14 · **Tests:** 2532 (+36 local contract tests) · **License:** MIT
+**Version:** 2.6.0 · **Languages:** 14 · **Tests:** 2639 (+38 local contract tests) · **License:** MIT
+
+## Changes in 2.6.0
+
+- **Where to zone.** In the City tab, each demand class has a "Show where" button. It marks up to 5 places on the map, numbered 1 to 5, and the panel gives the reasons for and against each one: the land value, the trip to work, the air and the quiet, the security, the schools and the hospital nearby, the free land beside the street, and the traffic. A street is proposed only when its side has zoning points. The first place has the fewest reasons against. The list is read in the background, one street per frame.
+- **Your parks in one list.** The Nature card has a Parks list with the score of each park, from the lowest to the highest. Each park says what to add, and how many points it gives. A score is the game's own, from 0 to 100, and the list works with the visits of today. Trees and water also give nature, so they are counted.
+- **Where a park is missing.** The map shows an orange "+" at the place that reaches the most homes with little nature and no park within 250 m. A park building counts from its edge, not from its centre.
+- **Park numbers.** Each park has a number, its place in the game's list. A new park keeps the numbers of the others.
+- **Map.** Zone numbers and park pins are drawn with their own colours. F6 shows or hides them, and they are saved with the options.
+- **Changed and fixed.**
+  - Unemployment shows "no data yet" right after you load a city, not 0.
+  - The advice waits until the city is ready.
+  - The name of a new ferry or cable car line, or of one of its stops, shows in the panel sooner.
+  - A change made while the game is paused shows in the panel.
+  - The text of a bus line with no riders no longer says when people choose the bus.
+- **Tutorials.** What's new: one 2.6.0 card, "Zones and parks", with a picture of the card. A player from 2.5.1 sees only this card. A player from 2.5.0 also sees the ferry card, and a player from 2.4.0 or an older version also sees the paper of 2.5.0. It takes at most 15 s from any older version. The welcome tour names the zones in its fourth step and stays within 30 s.
+- **Tested with (all optional):** City Transit 2.3.0, City Challenges 1.7.0, Fire Department 1.8.0 and Save Guard 1.1.0.
+
+### For mod authors: parks and buildings
+
+- `ParkFacts` and `ParkSnapshot` hold the park: its score, its place in `Parks._.parks` and, for a park building, its centre and its radius. The radius is the distance from the centre to the farthest corner of the lot (`LotData.bezierPoints`). Without corners, the centre is used.
+- Park numbers follow the game's list order: the number of a park is its index in `Parks._.parks` plus 1.
+- Park scores are computed again when a path changes. Do not keep a reference to an old score.
+- The land value is read from `LotData.areaSample.r` (from 0 to 1), with `realtime.landValue` as the fallback when the game does not give the sample.
 
 ## Changes in 2.5.1
 
@@ -111,8 +134,8 @@ Published on Steam together with 2.3.0.
 
 ## Coming next
 
-- **Where to zone, and a list of your parks.** The best places to zone, with the reasons. For parks: what to improve and where one is missing.
-- **More news for your newspaper.** Such as the medals and the fires of my other mods.
+- **Planned for 2.7.0: your city's achievements.** A card in the City tab with the medals of City Challenges, and a part of the newspaper for the medals and the fires of my other mods. Approved design, 28 December 2026.
+- **Planned for 2.7.0: fewer repeated lines in the newspaper,** with the numbers of the year. Same design.
 
 Plans can change. Tell me in the Steam comments what you want to see next!
 
@@ -223,7 +246,7 @@ Released together with 1.8.0.
 From a bus playtest in "Test Advisor" (14,353 residents, one depot and one line for 12 game months).
 
 - **Lines are proposed sooner (B1).** A new line needs jobs at least 400 m away, not 800 m. In the game about half the people drive at 800 m (walk chance = (3 - distance / drive time) / 2, with 2 to 8 minutes of parking).
-- **New lines get time (B2).** The "no riders" card waits 6 game months. People choose the bus only when they move in or change jobs, so a new line fills slowly.
+- **New lines get time (B2).** The "no riders" card waits 6 game months. New lines fill slowly, because people take time to choose the bus.
 - **Stop gaps count only people with no stop (B3).** People that a stop of any line already serves are not counted.
 - **One bus shortage card (B4).** With the depots card and only one short line, the line card is not repeated.
 - **Depot first (B5).** With no bus depot, the coverage card starts with "build a bus depot first".

@@ -19,6 +19,7 @@ namespace CityAdvisor.Tests
             var keys = new HashSet<string>();
             keys.UnionWith(WealthKeys.Keys);
             keys.UnionWith(StoryKeys.Keys);
+            keys.UnionWith(CityAdvisor.src.Core.Nature.ParkKeys.Keys);
 
             foreach (FieldInfo field in typeof(TextKeys).GetFields(BindingFlags.Public | BindingFlags.Static))
             {

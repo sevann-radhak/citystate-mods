@@ -25,15 +25,12 @@ namespace CityAdvisor.ContractTests
             this.output = output;
         }
 
-        /// <summary>Runs a check when the game is there; otherwise passes with a message.</summary>
+        /// <summary>Runs a check when the game is there; otherwise the test is skipped, with the message.</summary>
         private void WithGame(Action<Assembly> check)
         {
             Assembly game = GameAssembly.Get();
-            if (game == null)
-            {
-                output.WriteLine(GameAssembly.SkipMessage());
-                return;
-            }
+            // B9: without the game the test is SKIPPED (shown as skipped in the run), not passed.
+            Skip.If(game == null, GameAssembly.SkipMessage());
             check(game);
         }
 
@@ -59,7 +56,7 @@ namespace CityAdvisor.ContractTests
         }
 
         /// <summary>1.6.0 §4.9.10: the mistake of the first play-test. LotUnit.estate is a property; as a field it must fail, with its name.</summary>
-        [Fact]
+        [SkippableFact]
         public void AMemberOfAnotherKindIsMissing()
         {
             WithGame(_ => Assert.Equal("LotUnit.estate (Field expected, Property found)",
@@ -68,7 +65,7 @@ namespace CityAdvisor.ContractTests
 
         // ---------- enums the mod copies or reads by name ----------
 
-        [Fact]
+        [SkippableFact]
         public void LotStateMatchesTheModsLotStatus()
         {
             WithGame(_ =>
@@ -82,7 +79,7 @@ namespace CityAdvisor.ContractTests
             });
         }
 
-        [Fact]
+        [SkippableFact]
         public void AlertMatchesTheModsGameAlert()
         {
             WithGame(_ =>
@@ -92,7 +89,7 @@ namespace CityAdvisor.ContractTests
             });
         }
 
-        [Fact]
+        [SkippableFact]
         public void TheAlertArraysOfTheInterfaceExist()
         {
             WithGame(_ =>
@@ -106,7 +103,7 @@ namespace CityAdvisor.ContractTests
             });
         }
 
-        [Theory]
+        [SkippableTheory]
         [InlineData("ServiceType", "Elementary,HighSchool,University,Hospital,Police,Fire,Prison,Landfill,Recycling,Gas,Depot,Pump,Park")]
         [InlineData("EstateType", "EDU,HOS,POL,FIR,POW,WAT,WAS,TRA,LEI")]
         [InlineData("RCI", "R,S")]
@@ -122,7 +119,7 @@ namespace CityAdvisor.ContractTests
 
         // ---------- fields and properties ----------
 
-        [Fact]
+        [SkippableFact]
         public void TheLotTypesHaveTheFieldsTheReaderUses()
         {
             WithGame(_ =>
@@ -141,7 +138,7 @@ namespace CityAdvisor.ContractTests
             });
         }
 
-        [Fact]
+        [SkippableFact]
         public void TheLotStateAndBudgetFieldsKeepTheirTypes()
         {
             WithGame(_ =>
@@ -157,7 +154,7 @@ namespace CityAdvisor.ContractTests
             });
         }
 
-        [Fact]
+        [SkippableFact]
         public void TheBudgetAndEstateApisExist()
         {
             WithGame(_ =>
@@ -177,7 +174,7 @@ namespace CityAdvisor.ContractTests
         }
 
         /// <summary>P1, P2: what HomeWealthReader and ReadClasses read, and the game rules the mod copies.</summary>
-        [Fact]
+        [SkippableFact]
         public void TheWealthAndClassMembersExist()
         {
             WithGame(_ =>
@@ -213,7 +210,7 @@ namespace CityAdvisor.ContractTests
         }
 
         /// <summary>R-01 (1.3.0 audit): numbers the mod copies from the game, and writes in its texts, still have the same value.</summary>
-        [Fact]
+        [SkippableFact]
         public void TheGameNumbersTheModCopiesAreTheSame()
         {
             WithGame(_ =>
@@ -232,7 +229,7 @@ namespace CityAdvisor.ContractTests
 
         // ---------- private fields read by reflection (strings in the mod) ----------
 
-        [Fact]
+        [SkippableFact]
         public void ThePrivateFieldsReadByReflectionExist()
         {
             WithGame(_ =>
@@ -244,7 +241,7 @@ namespace CityAdvisor.ContractTests
             });
         }
 
-        [Theory]
+        [SkippableTheory]
         [InlineData("ambulanceWorkersPerVehicle")]
         [InlineData("policeWorkersPerVehicle")]
         [InlineData("garbageWorkersPerVehicle")]
@@ -259,7 +256,7 @@ namespace CityAdvisor.ContractTests
             });
         }
 
-        [Fact]
+        [SkippableFact]
         public void TheBusLaneLinkAndTurnMembersExist()
         {
             WithGame(_ =>
@@ -276,7 +273,7 @@ namespace CityAdvisor.ContractTests
         }
 
         /// <summary>1.8.0: what BusTransitSource reads of a line. "costPerCommuter" left the game on 2026-12-24: both builds have "totalCost" and "users".</summary>
-        [Fact]
+        [SkippableFact]
         public void TheBusLineNumbersExist()
         {
             WithGame(_ =>
@@ -293,7 +290,7 @@ namespace CityAdvisor.ContractTests
         /// 1.8.0: every game member that the built mod names is in the installed game, with the same signature. Build the mod in Release
         /// first. The variable CITYADVISOR_DLL checks another file, for example the published one.
         /// </summary>
-        [Fact]
+        [SkippableFact]
         public void EveryGameMemberOfTheBuiltModExists()
         {
             WithGame(_ =>
@@ -314,7 +311,7 @@ namespace CityAdvisor.ContractTests
 
         // ---------- design 2.2: the methods the patch watch reads (Game/PatchWatch.cs) ----------
 
-        [Fact]
+        [SkippableFact]
         public void PatchWatchMethodsExistInTheGame()
         {
             WithGame(_ =>
@@ -342,7 +339,7 @@ namespace CityAdvisor.ContractTests
             });
         }
 
-        [Fact]
+        [SkippableFact]
         public void PatchWatchTrafficMethodsExistInTheGame()
         {
             WithGame(_ =>
@@ -360,7 +357,7 @@ namespace CityAdvisor.ContractTests
 
         // ---------- design 4.1 and 4.5 (1.6.0 part 4A): why a lot is not built, and the self-check ----------
 
-        [Fact]
+        [SkippableFact]
         public void LotCheckMembersExistInTheGame()
         {
             WithGame(_ =>
@@ -372,42 +369,56 @@ namespace CityAdvisor.ContractTests
         }
 
         /// <summary>1.7.0 C6: what the growth list of a business reads (the game's own functions).</summary>
-        [Fact]
+        [SkippableFact]
         public void GrowthMembersExistInTheGame()
         {
             WithGame(_ => NeedAll(GameMembers.Growth));
         }
 
         /// <summary>1.7.0 B5.7: what the mod reads to find the buildings in the way of a wider street.</summary>
-        [Fact]
+        [SkippableFact]
         public void WideningMembersExistInTheGame()
         {
             WithGame(_ => NeedAll(GameMembers.Widening));
         }
 
         /// <summary>2.2.1: what the map icons (wheel zoom) and the right click read.</summary>
-        [Fact]
+        [SkippableFact]
         public void MapInputMembersExistInTheGame()
         {
             WithGame(_ => NeedAll(GameMembers.MapInput));
         }
 
         /// <summary>2.3.0: what the bus guide reads (lane editor, lane links, stop order). Optional in the mod, checked here.</summary>
-        [Fact]
+        [SkippableFact]
         public void BusGuideMembersExistInTheGame()
         {
             WithGame(_ => NeedAll(GameMembers.BusGuide));
         }
 
         /// <summary>2.5.0: what the yearly paper reads (the game's monthly history and the name of the year). Optional in the mod, checked here.</summary>
-        [Fact]
+        [SkippableFact]
         public void YearlyPaperMembersExistInTheGame()
         {
             WithGame(_ => NeedAll(GameMembers.YearlyPaper));
         }
 
+        /// <summary>2.6.0 B1: what "where to zone" reads exists in the game (optional: without it, no button).</summary>
+        [SkippableFact]
+        public void ZoneMapMembersExistInTheGame()
+        {
+            WithGame(_ => NeedAll(GameMembers.ZoneMap));
+        }
+
+        /// <summary>2.6.0 B1: what the park list reads exists in the game (optional: without it, the Nature list stays as in 2.5.0).</summary>
+        [SkippableFact]
+        public void ParkScoreMembersExistInTheGame()
+        {
+            WithGame(_ => NeedAll(GameMembers.ParkScores));
+        }
+
         /// <summary>Design 4.9 (P3): the numbers of the build rules that the list takes as they are.</summary>
-        [Fact]
+        [SkippableFact]
         public void TheNumbersOfTheBuildRulesAreTheOnesOfTheList()
         {
             WithGame(_ =>
@@ -430,7 +441,7 @@ namespace CityAdvisor.ContractTests
 
         // ---------- indices and positions ----------
 
-        [Fact]
+        [SkippableFact]
         public void TheStatsSnapshotIsAFloatArray()
         {
             WithGame(_ =>
@@ -441,7 +452,7 @@ namespace CityAdvisor.ContractTests
             });
         }
 
-        [Fact]
+        [SkippableFact]
         public void TheModApiEventsExist()
         {
             WithGame(_ =>
@@ -453,7 +464,7 @@ namespace CityAdvisor.ContractTests
             });
         }
 
-        [Fact]
+        [SkippableFact]
         public void WhenTheGameIsMissingTheTestsSayWhy()
         {
             // Always passes: it only writes the state to the output.

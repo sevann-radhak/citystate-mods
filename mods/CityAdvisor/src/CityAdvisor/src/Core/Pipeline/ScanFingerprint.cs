@@ -26,7 +26,29 @@ namespace CityAdvisor.src.Core.Pipeline
             AddCity(ref h, input.City);
             AddServices(ref h, input.Services);
             AddZone(ref h, input.City, input.BusAdvice?.Roads);
+            AddParks(ref h, input.City);
             return h.Value;
+        }
+
+        /// <summary>2.6.0 D: the park list is redrawn when a park changes: number, position, size, score, part or visit.</summary>
+        private static void AddParks(ref Fnv h, CityState city)
+        {
+            var summary = CityAdvisor.src.Core.Nature.ParkSummary.Of(city?.GameParks, city?.Homes ?? Array.Empty<CityAdvisor.src.Core.Outcomes.HomeHealthInput>(), city?.Parks);
+            h.Add(CityAdvisor.src.Core.Nature.ParkListModel.Signature(summary.Parks));
+            // B11: the gap also depends on the park buildings (built ones, their centres).
+            if (city?.Parks != null)
+            {
+                foreach (CityAdvisor.src.Core.Domain.ParkSnapshot b in city.Parks)
+                {
+                    if (b.IsBuilt)
+                    {
+                        h.Add((int)b.X);
+                        h.Add((int)b.Z);
+                        h.Add((int)b.Radius);
+                    }
+                }
+            }
+            h.Add(summary.Gap == null ? -1 : summary.Gap.Residents);
         }
 
         /// <summary>
