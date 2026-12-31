@@ -49,8 +49,8 @@
       "text": "Un incendio ha danneggiato uno dei monumenti della città. È stato salvato."
     },
     {
-      "key": "fd_new_173",
-      "text": "I tuoi monumenti sono al sicuro: il fuoco può danneggiarli, mai distruggerli. Puoi disattivare i loro incendi."
+      "key": "fd_new_190",
+      "text": "Grandi esplosioni nell'industria pesante: una palla di fuoco, fumo nero e polvere. Puoi disattivarle nelle opzioni."
     },
     {
       "key": "fd_key_map",
@@ -373,6 +373,10 @@
       "text": "Nessuna esercitazione qui: nessuna squadra può raggiungere questo edificio."
     },
     {
+      "key": "fd_drill_no_residents",
+      "text": "Un'esercitazione richiede persone nell'edificio. Questo è vuoto."
+    },
+    {
       "key": "fd_opt_public",
       "text": "Gli edifici pubblici possono bruciare"
     },
@@ -383,30 +387,6 @@
     {
       "key": "fd_kind_public",
       "text": "Edificio pubblico"
-    },
-    {
-      "key": "fd_new_172",
-      "text": "Se il gioco ottiene i suoi incendi, questa mod mette in pausa i suoi e te lo chiede. Schermo più calmo: un avviso alla volta. Il rapporto sugli incendi è facoltativo."
-    },
-    {
-      "key": "fd_new_170",
-      "text": "Novità: la radio della centrale, senti l'operatore e le squadre. I nuovi incendi aspettano mentre una nuova caserma riceve il personale."
-    },
-    {
-      "key": "fd_new_170_150",
-      "text": "Novità: radio della centrale, scala che si alza, fumo e fiamme che cambiano."
-    },
-    {
-      "key": "fd_new_170_140",
-      "text": "Novità: radio, scala che si alza, fumo e fiamme che cambiano. Clicca un edificio sulla mappa per sapere perché."
-    },
-    {
-      "key": "fd_new_170_older",
-      "text": "Novità: radio, caserma in mattoni con autopompe nei garage, esercitazioni, scala che si alza e fumo che cambia."
-    },
-    {
-      "key": "fd_new_170_first",
-      "text": "Novità: autopompe dalla tua caserma in mattoni, scala che si alza, radio della centrale e fumo che cambia."
     },
     {
       "key": "fd_guide_2",
@@ -659,6 +639,18 @@
     {
       "key": "fd_report_late",
       "text": "Ai pompieri servivano {0} s per arrivare. Tempo che avevi: {1} s."
+    },
+    {
+      "key": "fd_menu_other_title",
+      "text": "Pulsante dei vigili del fuoco"
+    },
+    {
+      "key": "fd_menu_other_text",
+      "text": "Un altro mod aggiunge già caserme dei vigili del fuoco alla tua città. Fire Department non aggiunge un secondo pulsante. Entrambi i mod possono restare: Fire Department lavora con quelle caserme."
+    },
+    {
+      "key": "fd_new_sum",
+      "text": "Anche nuovo: radio, messaggi più calmi, monumenti che il fuoco non distrugge."
     }
   ]
 }

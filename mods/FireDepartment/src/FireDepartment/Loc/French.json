@@ -49,8 +49,8 @@
       "text": "Un incendie a endommagé un monument de la ville. Il a été sauvé."
     },
     {
-      "key": "fd_new_173",
-      "text": "Vos monuments sont en sécurité : le feu peut les endommager, jamais les détruire. Vous pouvez désactiver leurs incendies."
+      "key": "fd_new_190",
+      "text": "Grandes explosions dans l'industrie lourde : boule de feu, fumée noire et poussière. Vous pouvez les désactiver dans les options."
     },
     {
       "key": "fd_key_map",
@@ -373,6 +373,10 @@
       "text": "Pas d'exercice ici : aucun pompier ne peut atteindre ce bâtiment."
     },
     {
+      "key": "fd_drill_no_residents",
+      "text": "Un exercice a besoin de personnes dans le bâtiment. Celui-ci est vide."
+    },
+    {
       "key": "fd_opt_public",
       "text": "Les bâtiments publics peuvent brûler"
     },
@@ -383,30 +387,6 @@
     {
       "key": "fd_kind_public",
       "text": "Bâtiment public"
-    },
-    {
-      "key": "fd_new_172",
-      "text": "Si le jeu a ses propres incendies, ce mod met les siens en pause et vous demande. Écran plus calme : un message à la fois. Rapport d'incendie facultatif."
-    },
-    {
-      "key": "fd_new_170",
-      "text": "Nouveau : la radio de la centrale, avec l'opérateur et les équipages. Les nouveaux feux attendent qu'une nouvelle caserne ait son personnel."
-    },
-    {
-      "key": "fd_new_170_150",
-      "text": "Nouveau : radio de la centrale, échelle qui se lève, et fumée et flammes qui changent."
-    },
-    {
-      "key": "fd_new_170_140",
-      "text": "Nouveau : radio, échelle qui se lève, fumée et flammes qui changent. Cliquez un bâtiment sur la carte pour savoir pourquoi."
-    },
-    {
-      "key": "fd_new_170_older",
-      "text": "Nouveau : radio, caserne en brique avec camions au garage, exercices d'incendie, échelle qui se lève et fumée qui change."
-    },
-    {
-      "key": "fd_new_170_first",
-      "text": "Nouveau : des camions partent de votre caserne en brique, échelle qui se lève, radio et fumée qui change."
     },
     {
       "key": "fd_guide_2",
@@ -659,6 +639,18 @@
     {
       "key": "fd_report_late",
       "text": "Il fallait {0} s aux pompiers pour arriver. Temps disponible : {1} s."
+    },
+    {
+      "key": "fd_menu_other_title",
+      "text": "Bouton des pompiers"
+    },
+    {
+      "key": "fd_menu_other_text",
+      "text": "Un autre mod ajoute déjà des casernes de pompiers à votre ville. Fire Department n'ajoute pas de second bouton pompiers. Les deux mods peuvent rester : Fire Department fonctionne avec ces casernes."
+    },
+    {
+      "key": "fd_new_sum",
+      "text": "Aussi nouveau : radio, messages plus calmes, monuments intouchables."
     }
   ]
 }

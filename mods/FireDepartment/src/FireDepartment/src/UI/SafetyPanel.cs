@@ -209,6 +209,7 @@ namespace FireDepartment.UI
             {
                 case DrillStart.NoStation: return "fd_drill_no_station";
                 case DrillStart.RealFire: return "fd_drill_real_fire";
+                case DrillStart.NoResidents: return "fd_drill_no_residents";
                 default: return "fd_drill_no_building";
             }
         }

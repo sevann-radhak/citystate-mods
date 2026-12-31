@@ -8,6 +8,15 @@ namespace FireDepartment.Tests
     public class VersionTests
     {
         [Fact]
+        public void The_card_of_1_9_0_has_its_picture_and_the_others_have_none()
+        {
+            Assert.Equal("whatsnew-190.jpg", GuideRules.NewsPicture(GuideRules.ReleaseKey));
+            Assert.Null(GuideRules.NewsPicture(GuideRules.FiresKey));
+            Assert.Null(GuideRules.NewsPicture(GuideRules.AdvisorNewsKey));
+            Assert.Null(GuideRules.NewsPicture("fd_new_sum"));
+        }
+
+        [Fact]
         public void The_csproj_and_mod_json_have_the_version_of_the_code()
         {
             string mod = FindModFolder();
@@ -31,82 +40,70 @@ namespace FireDepartment.Tests
         }
 
         [Theory]
-        [InlineData("", "fd_new_170_first")] // the first version, 1.0.0
-        [InlineData("1.0.0", "fd_new_170_first")]
-        [InlineData("1.0.9", "fd_new_170_first")]
-        [InlineData("1.1.0", "fd_new_170_older")]
-        [InlineData("1.2.0", "fd_new_170_older")]
-        [InlineData("1.2.1", "fd_new_170_older")]
-        [InlineData("1.3.0", "fd_new_170_140")]
-        [InlineData("1.3.1", "fd_new_170_140")]
-        [InlineData("1.3.2", "fd_new_170_140")]
-        [InlineData("1.4.0", "fd_new_170_140")]
-        [InlineData("1.4.2", "fd_new_170_140")]
-        [InlineData("1.5.0", "fd_new_170_150")]
-        [InlineData("1.6.0", "fd_new_170")]
-        public void Players_of_older_versions_get_the_older_card_after_the_fires_card(string seen, string key)
-        {
-            Assert.Equal(new[] { "fd_new_180", key }, GuideRules.NewsTexts(seen));
-        }
-
-        [Theory]
-        [InlineData("1.7.0", new[] { "fd_new_180", "fd_new_172" })]
-        [InlineData("1.7.1", new[] { "fd_new_180", "fd_new_172" })]
-        [InlineData("1.7.2", new[] { "fd_new_180" })]
-        [InlineData("1.7.3", new[] { "fd_new_180" })]
-        public void Players_of_1_7_2_and_later_get_only_the_fires_card(string seen, string[] cards)
-        {
-            Assert.Equal(cards, GuideRules.NewsTexts(seen));
-        }
-
-        [Theory]
         [InlineData("1.0.0", true)]
         [InlineData("1.7.2", true)]
-        [InlineData("1.7.3", true)]
-        [InlineData("1.8.0", false)]
-        public void A_seen_version_below_1_8_0_gets_the_fires_card(string seen, bool card)
+        [InlineData("1.8.0", true)]
+        [InlineData("1.8.1", true)]
+        [InlineData("1.9.0", false)]
+        public void A_seen_version_below_1_9_0_gets_a_card(string seen, bool card)
         {
             Assert.Equal(card, GuideRules.IsOlder(seen, GuideRules.NewsVersion()));
         }
 
         [Theory]
-        [InlineData("1.7.1", new[] { "fd_new_180", "fd_new_173" })]
-        [InlineData("1.7.2", new[] { "fd_new_180", "fd_new_173" })]
-        [InlineData("1.6.0", new[] { "fd_new_180", "fd_new_173" })]
-        [InlineData("1.7.3", new[] { "fd_new_180" })]
-        public void With_protected_landmarks_the_card_of_1_7_3_comes_after_the_fires_card(string seen, string[] cards)
+        [InlineData("1.8.0")]
+        [InlineData("1.8.1")]
+        public void Players_of_1_8_0_and_1_8_1_get_only_the_card_of_1_9_0(string seen)
         {
-            Assert.Equal(cards, GuideRules.NewsTexts(seen, true));
+            Assert.Equal(new[] { "fd_new_190" }, GuideRules.NewsTexts(seen, true, true));
+            Assert.Equal(new[] { "fd_new_190" }, GuideRules.NewsTexts(seen));
         }
 
         [Theory]
-        [InlineData("1.7.1", new[] { "fd_new_180", "fd_new_180_news" })]
-        [InlineData("1.7.3", new[] { "fd_new_180", "fd_new_180_news" })]
-        [InlineData("1.6.0", new[] { "fd_new_180", "fd_new_180_news" })]
-        public void With_city_advisor_the_news_card_comes_after_the_fires_card(string seen, string[] cards)
+        [InlineData("1.7.3", false, false, "fd_new_190,fd_new_180")]
+        [InlineData("1.7.2", false, false, "fd_new_190,fd_new_180")]
+        [InlineData("1.7.1", false, false, "fd_new_190,fd_new_180,fd_new_sum")]
+        [InlineData("1.7.0", false, false, "fd_new_190,fd_new_180,fd_new_sum")]
+        [InlineData("1.6.0", false, false, "fd_new_190,fd_new_180,fd_new_sum")]
+        [InlineData("1.5.0", false, false, "fd_new_190,fd_new_180,fd_new_sum")]
+        [InlineData("1.4.0", false, false, "fd_new_190,fd_new_180,fd_new_sum")]
+        [InlineData("1.2.0", false, false, "fd_new_190,fd_new_180,fd_new_sum")]
+        [InlineData("1.0.0", false, false, "fd_new_190,fd_new_180,fd_new_sum")]
+        [InlineData("", false, false, "fd_new_190,fd_new_180,fd_new_sum")]
+        [InlineData("1.7.2", true, false, "fd_new_190,fd_new_180,fd_new_sum")]
+        [InlineData("1.7.3", true, false, "fd_new_190,fd_new_180")]
+        [InlineData("1.6.0", true, false, "fd_new_190,fd_new_180,fd_new_sum")]
+        [InlineData("1.6.0", false, true, "fd_new_190,fd_new_180,fd_new_sum")]
+        [InlineData("1.6.0", true, true, "fd_new_190,fd_new_180,fd_new_sum")]
+        [InlineData("1.7.1", false, true, "fd_new_190,fd_new_180,fd_new_sum")]
+        [InlineData("1.7.2", false, true, "fd_new_190,fd_new_180,fd_new_180_news")]
+        [InlineData("1.7.3", false, true, "fd_new_190,fd_new_180,fd_new_180_news")]
+        [InlineData("1.7.2", true, true, "fd_new_190,fd_new_180,fd_new_sum")]
+        public void Older_players_get_the_card_of_1_9_0_then_the_cards_they_missed(string seen, bool landmarks, bool advisor, string expected)
         {
-            Assert.Equal(cards, GuideRules.NewsTexts(seen, false, true));
-        }
-
-        [Theory]
-        [InlineData("1.7.2", new[] { "fd_new_180", "fd_new_180_news", "fd_new_173" })]
-        [InlineData("1.7.3", new[] { "fd_new_180", "fd_new_180_news" })]
-        public void With_city_advisor_and_landmarks_the_cards_are_fires_news_then_landmarks(string seen, string[] cards)
-        {
-            Assert.Equal(cards, GuideRules.NewsTexts(seen, true, true));
+            Assert.Equal(expected.Split(','), GuideRules.NewsTexts(seen, landmarks, advisor));
         }
 
         [Fact]
-        public void Without_mods_the_older_cards_are_as_before()
+        public void The_news_version_is_1_9_0_and_the_guide_window_uses_it()
         {
-            Assert.Equal(new[] { "fd_new_180" }, GuideRules.NewsTexts("1.7.2"));
-            Assert.Equal(new[] { "fd_new_180", "fd_new_170" }, GuideRules.NewsTexts("1.6.0"));
+            Assert.Equal("1.9.0", GuideRules.NewsVersion());
+            string window = File.ReadAllText(Path.Combine(FindModFolder(), "src", "UI", "GuideWindow.cs"));
+            Assert.Contains("GuideRules.IsOlder(settings.seenVersion, GuideRules.NewsVersion())", window);
+            Assert.Contains("GuideRules.NewsTexts(Settings.Current.seenVersion, City.LandmarkOffers, City.AdvisorPresent)", window);
+            Assert.Contains("Texts.Get(\"fd_new_title\", GuideRules.CurrentVersion)", window);
         }
 
         [Fact]
-        public void A_player_of_1_8_0_gets_no_card()
+        public void The_code_is_1_9_0()
         {
-            Assert.Empty(GuideRules.NewsTexts("1.8.0", true, true));
+            Assert.Equal("1.9.0", GuideRules.CurrentVersion);
+        }
+
+        [Fact]
+        public void From_1_9_0_no_news_window_opens()
+        {
+            Assert.False(GuideRules.IsOlder("1.9.0", GuideRules.NewsVersion()));
         }
 
         [Fact]
@@ -117,6 +114,13 @@ namespace FireDepartment.Tests
             Assert.Contains("new System.Version(2, 5, 0)", city);
         }
 
+        [Fact]
+        public void Guide_and_news_never_come_back_by_themselves()
+        {
+            Assert.Equal(0, GuideRules.MostReturns);
+            Assert.False(GuideRules.ComesBack(0, 4, GuideRules.MostReturns));
+        }
+
         private static string FindModFolder()
         {
             for (var folder = new DirectoryInfo(System.AppContext.BaseDirectory); folder != null; folder = folder.Parent)
@@ -125,35 +129,6 @@ namespace FireDepartment.Tests
                 if (Directory.Exists(Path.Combine(mod, "Loc"))) return mod;
             }
             throw new DirectoryNotFoundException("The Loc folder is not above " + System.AppContext.BaseDirectory);
-        }
-
-        [Fact]
-        public void The_news_version_is_1_8_0_and_the_guide_window_uses_it()
-        {
-            Assert.Equal("1.8.0", GuideRules.NewsVersion());
-            string window = File.ReadAllText(Path.Combine(FindModFolder(), "src", "UI", "GuideWindow.cs"));
-            Assert.Contains("GuideRules.IsOlder(settings.seenVersion, GuideRules.NewsVersion())", window);
-            Assert.Contains("GuideRules.NewsTexts(Settings.Current.seenVersion, City.LandmarkOffers, City.AdvisorPresent)", window);
-            Assert.Contains("Texts.Get(\"fd_new_title\", GuideRules.CurrentVersion)", window);
-        }
-
-        [Fact]
-        public void The_code_is_1_8_0()
-        {
-            Assert.Equal("1.8.0", GuideRules.CurrentVersion);
-        }
-
-        [Fact]
-        public void From_1_8_0_no_news_window_opens()
-        {
-            Assert.False(GuideRules.IsOlder("1.8.0", GuideRules.NewsVersion()));
-        }
-
-        [Fact]
-        public void Guide_and_news_never_come_back_by_themselves()
-        {
-            Assert.Equal(0, GuideRules.MostReturns);
-            Assert.False(GuideRules.ComesBack(0, 4, GuideRules.MostReturns));
         }
     }
 }

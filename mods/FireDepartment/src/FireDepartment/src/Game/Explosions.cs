@@ -10,8 +10,8 @@ namespace FireDepartment.Game
     /// </summary>
     internal sealed class Explosions
     {
-        /// <summary>The largest explosion that is shown. Medium and large ones are left out until their picture exists.</summary>
-        internal const ExplosionSize LargestShown = ExplosionSize.Small;
+        /// <summary>The largest explosion that is shown.</summary>
+        internal const ExplosionSize LargestShown = ExplosionSize.Large;
 
         // The play clock moves at most this much per frame, in real seconds.
         private const double MaxFrameSeconds = 0.25;
@@ -63,6 +63,7 @@ namespace FireDepartment.Game
         {
             if (!shown.TryExplosion(fire, playSeconds, Settings.Current.explosions, gate, out Explosion explosion)) return;
             Vector3 place = shown.Burst(explosion, fire.Elapsed);
+            ModLog.Info("Explosion: " + explosion.Size + " at lot " + fire.LotIndex + (fire.Drill ? " (drill)" : ""));
             if (!Settings.Current.fireSounds) return;
             var camera = Metropolis_Camera.cam;
             double metres = camera == null ? double.NaN : (place - camera.transform.position).magnitude;

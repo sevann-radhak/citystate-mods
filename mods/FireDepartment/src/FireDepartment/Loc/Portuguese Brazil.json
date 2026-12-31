@@ -49,8 +49,8 @@
       "text": "Um incêndio danificou um dos patrimônios da cidade. Foi salvo."
     },
     {
-      "key": "fd_new_173",
-      "text": "Seus marcos estão seguros: o fogo pode danificá-los, mas nunca destruí-los. Você pode desligar os incêndios neles."
+      "key": "fd_new_190",
+      "text": "Grandes explosões na indústria pesada: uma bola de fogo, fumaça preta e poeira. Você pode desligá-las nas opções."
     },
     {
       "key": "fd_key_map",
@@ -373,6 +373,10 @@
       "text": "Sem exercício aqui: nenhum bombeiro alcança este edifício."
     },
     {
+      "key": "fd_drill_no_residents",
+      "text": "Um simulado precisa de pessoas no prédio. Este está vazio."
+    },
+    {
       "key": "fd_opt_public",
       "text": "Edifícios públicos podem queimar"
     },
@@ -383,30 +387,6 @@
     {
       "key": "fd_kind_public",
       "text": "Edifício público"
-    },
-    {
-      "key": "fd_new_172",
-      "text": "Se o jogo ganhar seus próprios incêndios, este mod pausa os dele e pergunta a você. Tela mais calma: uma mensagem pequena por vez. O relatório de incêndio é opcional."
-    },
-    {
-      "key": "fd_new_170",
-      "text": "Novidade: rádio da central, você ouve o operador e as equipes. Novos incêndios esperam enquanto um quartel novo recebe a equipe."
-    },
-    {
-      "key": "fd_new_170_150",
-      "text": "Novidade: rádio da central, escada que sobe, fumaça e chamas que mudam."
-    },
-    {
-      "key": "fd_new_170_140",
-      "text": "Novidade: rádio, escada que sobe, fumaça e chamas que mudam. Clique em um prédio no mapa para saber por quê."
-    },
-    {
-      "key": "fd_new_170_older",
-      "text": "Novidade: rádio, quartel de tijolos com caminhões nas garagens, simulados, escada que sobe e fumaça que muda."
-    },
-    {
-      "key": "fd_new_170_first",
-      "text": "Novidade: caminhões do seu quartel de tijolos, escada que sobe, rádio da central e fumaça que muda."
     },
     {
       "key": "fd_guide_2",
@@ -659,6 +639,18 @@
     {
       "key": "fd_report_late",
       "text": "Os bombeiros precisavam de {0} s para chegar. Tempo que você tinha: {1} s."
+    },
+    {
+      "key": "fd_menu_other_title",
+      "text": "Botão dos bombeiros"
+    },
+    {
+      "key": "fd_menu_other_text",
+      "text": "Outro mod já adiciona quartéis de bombeiros à sua cidade. O Fire Department não adiciona um segundo botão de bombeiros. Os dois mods podem ficar: o Fire Department funciona com esses quartéis."
+    },
+    {
+      "key": "fd_new_sum",
+      "text": "Também novo: rádio, mensagens calmas, monumentos protegidos."
     }
   ]
 }

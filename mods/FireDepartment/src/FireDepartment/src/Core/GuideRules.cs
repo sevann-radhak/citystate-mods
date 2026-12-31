@@ -13,10 +13,15 @@ namespace FireDepartment.Core
         public const int MostReturns = 0;
 
         /// <summary>Version of the mod. Keep in step with the csproj, mod.json and the READMEs.</summary>
-        public const string CurrentVersion = "1.8.0";
+        public const string CurrentVersion = "1.9.0";
 
-        /// <summary>The fires card of this version, for every player.</summary>
+        /// <summary>The card of this version (1.9.0): the large explosions first. Players of 1.8.0 and 1.8.1 get only this card.</summary>
+        public const string ReleaseKey = "fd_new_190";
+        /// <summary>The fires card of 1.8.0, for every player.</summary>
         public const string FiresKey = "fd_new_180";
+
+        /// <summary>One short card for players of 1.7.1 and older: what they missed, in 14 words at most.</summary>
+        public const string SummaryKey = "fd_new_sum";
 
         /// <summary>The City Advisor news card, shown only when City Advisor 2.5.0 or newer is active.</summary>
         public const string AdvisorNewsKey = "fd_new_180_news";
@@ -33,38 +38,26 @@ namespace FireDepartment.Core
         private static Version Parse(string text) => Version.TryParse(text, out Version parsed) ? parsed : new Version(1, 0, 0);
 
         /// <summary>
-        /// The keys of the "What's new" cards for a seen version, newest first. Every player gets the fires card.
-        /// With City Advisor 2.5.0 or newer the news card comes too. With protected landmarks the card of 1.7.3 comes
-        /// when the player has not seen it. Without either, players older than 1.7.2 get the older card of their version.
-        /// The newest changes win: an older card is left out when there are more important ones.
+        /// The keys of the "What's new" cards for a seen version, newest first. Players of 1.8.0 and 1.8.1 get only the card of this
+        /// version. Older players get the card of this version and the fires card of 1.8.0. Players of 1.7.1 and older, and players
+        /// who did not see the landmarks card, also get one short summary card of what they missed. Otherwise, with City Advisor
+        /// 2.5.0 or newer, the news card comes. Every window stays under 15 seconds.
         /// </summary>
         public static string[] NewsTexts(string seen, bool landmarks = false, bool advisor = false)
         {
             if (!IsOlder(seen, CurrentVersion)) return Array.Empty<string>();
-            var cards = new List<string> { FiresKey };
-            if (advisor) cards.Add(AdvisorNewsKey);
-            if (landmarks)
-            {
-                if (IsOlder(seen, "1.7.3")) cards.Add("fd_new_173");
-            }
-            else if (!advisor && IsOlder(seen, "1.7.2"))
-            {
-                // Players of 1.7.0 and 1.7.1 saw the card of 1.7.0 already: they get the card of 1.7.2 instead.
-                cards.Add(IsOlder(seen, "1.7.0") ? OlderNewsText(seen) : "fd_new_172");
-            }
+            if (!IsOlder(seen, "1.8.0")) return new[] { ReleaseKey };
+            var cards = new List<string> { ReleaseKey, FiresKey };
+            // Players of 1.7.1 and older, and players who did not see the landmarks card, get one short card
+            // that sums up what they missed. It takes the place of the City Advisor card, so the window stays at 15 seconds.
+            bool missed = IsOlder(seen, "1.7.2") || (landmarks && IsOlder(seen, "1.7.3"));
+            if (missed) cards.Add(SummaryKey);
+            else if (advisor) cards.Add(AdvisorNewsKey);
             return cards.ToArray();
         }
 
-        /// <summary>
-        /// The text key of the older "What's new" card for a seen version: one card for the players of 1.5.x, one for 1.3.x and 1.4.x,
-        /// one for 1.1.x and 1.2.x, one for the first version of the mod, and the card of 1.7.0 for the players of 1.6.0 and later.
-        /// </summary>
-        private static string OlderNewsText(string seen) =>
-            IsOlder(seen, "1.1.0") ? "fd_new_170_first"
-            : IsOlder(seen, "1.3.0") ? "fd_new_170_older"
-            : IsOlder(seen, "1.5.0") ? "fd_new_170_140"
-            : IsOlder(seen, "1.6.0") ? "fd_new_170_150"
-            : "fd_new_170";
+        /// <summary>The picture of a "What's new" card, in the Images folder. Null: the card has none, and the text starts at the top.</summary>
+        public static string NewsPicture(string key) => key == ReleaseKey ? "whatsnew-190.jpg" : null;
 
         /// <summary>Letters that a player reads in the time of one word, for Japanese and Chinese.</summary>
         private const double LettersPerWord = 2.5;

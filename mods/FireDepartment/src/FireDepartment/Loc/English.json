@@ -49,8 +49,8 @@
       "text": "A fire damaged one of the city's landmarks. It was saved."
     },
     {
-      "key": "fd_new_173",
-      "text": "Your landmarks are safe: fire can damage them, never destroy them. You can turn their fires off."
+      "key": "fd_new_190",
+      "text": "Large explosions at heavy industry: a fireball, black smoke and dust. Turn them off in the options."
     },
     {
       "key": "fd_key_map",
@@ -373,6 +373,10 @@
       "text": "No drill here: no crew can reach this building."
     },
     {
+      "key": "fd_drill_no_residents",
+      "text": "A drill needs people in the building. This one is empty."
+    },
+    {
       "key": "fd_opt_public",
       "text": "Public buildings can burn"
     },
@@ -383,30 +387,6 @@
     {
       "key": "fd_kind_public",
       "text": "Public building"
-    },
-    {
-      "key": "fd_new_172",
-      "text": "If the game gets its own fires, this mod pauses its random fires and asks you. Calmer screen: one small message at a time. The fire report is optional."
-    },
-    {
-      "key": "fd_new_170",
-      "text": "New: a dispatch radio, you can hear the dispatcher and the crews. New fires wait while a new station gets its staff."
-    },
-    {
-      "key": "fd_new_170_150",
-      "text": "New: a dispatch radio, a rising ladder and changing smoke and flames."
-    },
-    {
-      "key": "fd_new_170_140",
-      "text": "New: a dispatch radio, a rising ladder, changing smoke and flames. Click a building on the Fire safety map to see why."
-    },
-    {
-      "key": "fd_new_170_older",
-      "text": "New: a dispatch radio, a brick station with trucks in its garages, fire drills, a rising ladder and changing smoke."
-    },
-    {
-      "key": "fd_new_170_first",
-      "text": "New: fire trucks from your own brick station, a rising ladder, a dispatch radio and changing smoke."
     },
     {
       "key": "fd_guide_2",
@@ -659,6 +639,18 @@
     {
       "key": "fd_report_late",
       "text": "The crew needed {0} s to get there. Time you had: {1} s."
+    },
+    {
+      "key": "fd_menu_other_title",
+      "text": "Fire button"
+    },
+    {
+      "key": "fd_menu_other_text",
+      "text": "Another mod already adds fire stations to your city. Fire Department does not add a second fire button. Both mods can stay: Fire Department works with those stations."
+    },
+    {
+      "key": "fd_new_sum",
+      "text": "Also new for you: a dispatch radio, calmer messages, landmarks fire cannot destroy."
     }
   ]
 }

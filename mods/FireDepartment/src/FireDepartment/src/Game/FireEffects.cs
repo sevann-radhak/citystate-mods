@@ -202,8 +202,9 @@ namespace FireDepartment.Game
         internal void StopExplosions() => run = null;
 
         /// <summary>
-        /// Shows a small burst at an explosion: one large flame, and sparks when the quality has them. The light of the fire starts.
-        /// Nothing is shown when the four burst places are in use. Returns the place of the explosion.
+        /// Shows an explosion. A small one is a burst: one large flame, and sparks when the quality has them; nothing when the four
+        /// burst places are in use. A medium or large one has the fireball, the cloud and, when large, the dust. The light of the fire
+        /// starts. Returns the place of the explosion.
         /// </summary>
         /// <param name="explosion">The explosion.</param>
         /// <param name="elapsed">Game seconds since the fire started.</param>
@@ -212,6 +213,11 @@ namespace FireDepartment.Game
             flashFrom = elapsed;
             Vector3 at = ExplosionPlace(explosion);
             if (smoke == null) return at;
+            if (explosion.Size != ExplosionSize.Small)
+            {
+                smoke.Blast(explosion.Size, at, lot.data.height, Mathf.Max(building.extents.x, building.extents.z), Settings.Current.effectsQuality);
+                return at;
+            }
             OpenBurst(at, FireSmoke.Plume.FlamesLarge, elapsed);
             if (Settings.Current.effectsQuality != EffectsQuality.Low
                 && PlaceLooks.TryFlame(PlaceLook.Sparks, 0, Settings.Current.effectsQuality, out FireSmoke.Plume sparks))

@@ -3,11 +3,16 @@ using System;
 namespace FireDepartment.Core
 {
     /// <summary>Why a fire drill did not start, or that it did.</summary>
-    internal enum DrillStart { Started, Running, RealFire, NoStation, NoBuilding }
+    internal enum DrillStart { Started, Running, RealFire, NoStation, NoBuilding, NoResidents }
 
     /// <summary>The forecast of a fire drill: the crew comes and works as in a real fire, but the building is always saved.</summary>
     public static class Drills
     {
+        /// <summary>True when people live or work in the building: a drill is started only there.</summary>
+        /// <param name="residents">Residents of the building.</param>
+        /// <param name="workers">Workers of the building.</param>
+        public static bool HasPeople(int residents, int workers) => residents + workers > 0;
+
         /// <summary>A drill building is at least this far (metres, flat distance) from its station.</summary>
         public const double MinDrive = 100.0;
 

@@ -91,6 +91,15 @@ namespace FireDepartment.UI
 
             try
             {
+                ServicesMenu.Tick();
+            }
+            catch (Exception ex)
+            {
+                ModLog.Error("Services menu", ex);
+            }
+
+            try
+            {
                 NoticeWindow.Tick();
                 Notice due = NextNotice();
                 noticeWait = due != Notice.None && GuideWindow.CanOpen ? noticeWait + Mathf.Min(Time.unscaledDeltaTime, LongestFrame) : 0f;

@@ -49,8 +49,8 @@
       "text": "Een brand beschadigde een van de monumenten van de stad. Het is gered."
     },
     {
-      "key": "fd_new_173",
-      "text": "Je herkenningspunten zijn veilig: brand kan ze beschadigen, nooit vernietigen. Je kunt hun branden uitzetten."
+      "key": "fd_new_190",
+      "text": "Grote explosies bij zware industrie: een vuurbal, zwarte rook en stof. Je kunt ze uitzetten in de opties."
     },
     {
       "key": "fd_key_map",
@@ -373,6 +373,10 @@
       "text": "Geen oefening hier: geen brandweer bereikt dit gebouw."
     },
     {
+      "key": "fd_drill_no_residents",
+      "text": "Een oefening heeft mensen in het gebouw nodig. Dit gebouw is leeg."
+    },
+    {
       "key": "fd_opt_public",
       "text": "Openbare gebouwen kunnen branden"
     },
@@ -383,30 +387,6 @@
     {
       "key": "fd_kind_public",
       "text": "Openbaar gebouw"
-    },
-    {
-      "key": "fd_new_172",
-      "text": "Als het spel eigen branden krijgt, pauzeert deze mod zijn branden en vraagt het jou. Rustiger scherm: één klein bericht tegelijk. Het brandrapport is optioneel."
-    },
-    {
-      "key": "fd_new_170",
-      "text": "Nieuw: meldkamerradio, je hoort de centralist en de ploegen. Nieuwe branden wachten terwijl een nieuwe kazerne personeel krijgt."
-    },
-    {
-      "key": "fd_new_170_150",
-      "text": "Nieuw: meldkamerradio, een ladder die omhoog gaat, en veranderende rook en vlammen."
-    },
-    {
-      "key": "fd_new_170_140",
-      "text": "Nieuw: meldkamerradio, een ladder die omhoog gaat en veranderende rook en vlammen. Klik op een gebouw op de kaart om te zien waarom."
-    },
-    {
-      "key": "fd_new_170_older",
-      "text": "Nieuw: meldkamerradio, een bakstenen kazerne met wagens in de garages, brandoefeningen, een ladder en veranderende rook."
-    },
-    {
-      "key": "fd_new_170_first",
-      "text": "Nieuw: wagens uit je eigen bakstenen kazerne, een ladder die omhoog gaat, meldkamerradio en veranderende rook."
     },
     {
       "key": "fd_guide_2",
@@ -659,6 +639,18 @@
     {
       "key": "fd_report_late",
       "text": "De brandweer had {0} s nodig om er te komen. Tijd die je had: {1} s."
+    },
+    {
+      "key": "fd_menu_other_title",
+      "text": "Brandweerknop"
+    },
+    {
+      "key": "fd_menu_other_text",
+      "text": "Een andere mod voegt al brandweerposten toe aan je stad. Fire Department voegt geen tweede brandweerknop toe. Beide mods kunnen blijven: Fire Department werkt met die posten."
+    },
+    {
+      "key": "fd_new_sum",
+      "text": "Ook nieuw: meldkamerradio, rustigere berichten, monumenten die vuur niet vernietigt."
     }
   ]
 }

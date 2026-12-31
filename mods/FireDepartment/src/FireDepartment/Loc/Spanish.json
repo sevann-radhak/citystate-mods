@@ -49,8 +49,8 @@
       "text": "Un incendio dañó un patrimonio de la ciudad. Se salvó."
     },
     {
-      "key": "fd_new_173",
-      "text": "Tus patrimonios están a salvo: el fuego los daña, nunca los destruye. Puedes apagar sus incendios."
+      "key": "fd_new_190",
+      "text": "Grandes explosiones en la industria pesada: una bola de fuego, humo negro y polvo. Puedes desactivarlas en las opciones."
     },
     {
       "key": "fd_key_map",
@@ -373,6 +373,10 @@
       "text": "No hay simulacro aquí: ningún bombero llega a este edificio."
     },
     {
+      "key": "fd_drill_no_residents",
+      "text": "El simulacro necesita gente en el edificio. Este está vacío."
+    },
+    {
       "key": "fd_opt_public",
       "text": "Los edificios públicos pueden arder"
     },
@@ -383,30 +387,6 @@
     {
       "key": "fd_kind_public",
       "text": "Edificio público"
-    },
-    {
-      "key": "fd_new_172",
-      "text": "Si el juego trae sus propios incendios, el mod pausa los suyos y te pregunta. Pantalla más tranquila: un aviso pequeño a la vez e informe opcional."
-    },
-    {
-      "key": "fd_new_170",
-      "text": "Novedad: radio de la central, ahora oyes al operador y a las dotaciones. Los incendios nuevos esperan mientras una estación nueva recibe su personal."
-    },
-    {
-      "key": "fd_new_170_150",
-      "text": "Novedad: radio de la central, escalera que sube y humo y llamas que cambian."
-    },
-    {
-      "key": "fd_new_170_140",
-      "text": "Novedad: radio de la central, escalera que sube, humo y llamas que cambian. Clic en un edificio del mapa para saber por qué."
-    },
-    {
-      "key": "fd_new_170_older",
-      "text": "Novedad: radio de la central, parque de ladrillo con camiones en sus garajes, simulacros, escalera que sube y humo que cambia."
-    },
-    {
-      "key": "fd_new_170_first",
-      "text": "Novedad: camiones desde tu propio parque de ladrillo, escalera que sube, radio de la central y humo que cambia."
     },
     {
       "key": "fd_guide_2",
@@ -659,6 +639,18 @@
     {
       "key": "fd_report_late",
       "text": "Los bomberos necesitaban {0} s para llegar. Tenías {1} s."
+    },
+    {
+      "key": "fd_menu_other_title",
+      "text": "Botón de bomberos"
+    },
+    {
+      "key": "fd_menu_other_text",
+      "text": "Otro mod ya añade estaciones de bomberos a tu ciudad. Fire Department no añade un segundo botón de bomberos. Los dos mods pueden seguir: Fire Department trabaja con esas estaciones."
+    },
+    {
+      "key": "fd_new_sum",
+      "text": "Nuevo: radio de despacho, mensajes tranquilos, monumentos a salvo."
     }
   ]
 }

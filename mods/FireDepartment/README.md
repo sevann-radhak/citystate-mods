@@ -2,7 +2,7 @@
 
 Fires and fire stations for Citystate Metropolis. A building burns, and your nearest station must reach it in time.
 
-**Version:** 1.8.0 · **Languages:** 14 · **License:** MIT
+**Version:** 1.9.0 · **Languages:** 14 · **License:** MIT
 
 ## Why
 
@@ -156,7 +156,7 @@ dotnet test tests/FireDepartment.ContractTests
 - The build needs the game installed. Another Steam library: add `-p:GameDir="D:\SteamLibrary\steamapps\common\Citystate Metropolis"`.
 - `FireDepartment.Tests` covers the rules and the texts. It needs no game.
 - `FireDepartment.ContractTests` checks that every game member that the built mod uses exists in the installed game. Run it after each game update.
-- `tools/icons.py` makes the icons.
+- `tools/icons.py` makes the icons. `tools/blast_atlas.py` makes the picture of the explosion.
 
 ## Layout
 
@@ -165,7 +165,7 @@ src/FireDepartment/
 ├── src/Core/     Rules, schedule, history. No Unity, no game types.
 ├── src/Game/     Stations, saves, fires, smoke and light. The code that calls the game.
 ├── src/UI/       Map, panel, messages, guide, options.
-├── Images/       Icons and the pictures of the guide
+├── Images/       Icons, the pictures of the guide and the picture of the explosion
 ├── Vehicles/     Models of the fire trucks (engine, ladder)
 ├── Sounds/       Sounds at the fire, see SOUNDS.md
 └── Loc/          14 languages

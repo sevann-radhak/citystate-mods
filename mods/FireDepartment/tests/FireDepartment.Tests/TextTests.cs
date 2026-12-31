@@ -71,7 +71,7 @@ namespace FireDepartment.Tests
         [MemberData(nameof(AllLanguages))]
         public void What_s_new_takes_15_seconds_at_most(string language)
         {
-            foreach (string key in new[] { "fd_new_180", "fd_new_180_news", "fd_new_173", "fd_new_170", "fd_new_170_150", "fd_new_170_140", "fd_new_170_older", "fd_new_170_first" })
+            foreach (string key in new[] { "fd_new_190", "fd_new_180", "fd_new_180_news", "fd_new_sum" })
             {
                 double seconds = GuideRules.Seconds(new[] { Languages[language][key] });
                 Assert.True(seconds <= GuideRules.MaxNewsSeconds, $"{language} {key}: {seconds:0.0} s");
@@ -123,7 +123,7 @@ namespace FireDepartment.Tests
         [Fact]
         public void The_news_of_1_7_0_no_longer_talks_about_a_report()
         {
-            foreach (string key in new[] { "fd_new_170", "fd_new_170_150", "fd_new_170_140", "fd_new_170_older", "fd_new_170_first" })
+            foreach (string key in new[] { "fd_new_sum" })
             {
                 Assert.DoesNotContain("report", Languages["English"][key], StringComparison.OrdinalIgnoreCase);
             }

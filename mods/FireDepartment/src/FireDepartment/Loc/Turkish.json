@@ -49,8 +49,8 @@
       "text": "Bir yangın şehrin simgelerinden birine zarar verdi. Kurtarıldı."
     },
     {
-      "key": "fd_new_173",
-      "text": "Yapı simgelerin güvende: yangın onlara zarar verebilir ama asla yok edemez. Onların yangınlarını kapatabilirsin."
+      "key": "fd_new_190",
+      "text": "Ağır sanayide büyük patlamalar: ateş topu, kara duman ve toz. Seçeneklerden kapatılabilir."
     },
     {
       "key": "fd_key_map",
@@ -373,6 +373,10 @@
       "text": "Burada tatbikat yok: bu binaya hiçbir ekip ulaşamaz."
     },
     {
+      "key": "fd_drill_no_residents",
+      "text": "Tatbikat için binada insan olmalı. Bu bina boş."
+    },
+    {
       "key": "fd_opt_public",
       "text": "Kamu binaları yanabilir"
     },
@@ -383,30 +387,6 @@
     {
       "key": "fd_kind_public",
       "text": "Kamu binası"
-    },
-    {
-      "key": "fd_new_172",
-      "text": "Oyun kendi yangınlarını alırsa bu mod kendi yangınlarını duraklatır ve sana sorar. Daha sakin ekran: her seferinde tek küçük mesaj. Yangın raporu isteğe bağlıdır."
-    },
-    {
-      "key": "fd_new_170",
-      "text": "Yeni: merkez telsizi, operatörü ve ekipleri duyarsın. Yeni istasyon personelini alana kadar yeni yangınlar bekler."
-    },
-    {
-      "key": "fd_new_170_150",
-      "text": "Yeni: merkez telsizi, yükselen merdiven, değişen duman ve alevler."
-    },
-    {
-      "key": "fd_new_170_140",
-      "text": "Yeni: merkez telsizi, yükselen merdiven, değişen duman ve alevler. Nedenini görmek için haritada bir binaya tıkla."
-    },
-    {
-      "key": "fd_new_170_older",
-      "text": "Yeni: merkez telsizi, garajlarında araç olan tuğla istasyon, tatbikatlar, yükselen merdiven ve değişen duman."
-    },
-    {
-      "key": "fd_new_170_first",
-      "text": "Yeni: kendi tuğla istasyonundan itfaiye araçları, yükselen merdiven, merkez telsizi ve değişen duman."
     },
     {
       "key": "fd_guide_2",
@@ -659,6 +639,18 @@
     {
       "key": "fd_report_late",
       "text": "Ekibin varması için {0} sn gerekiyordu. Elinizdeki süre: {1} sn."
+    },
+    {
+      "key": "fd_menu_other_title",
+      "text": "İtfaiye düğmesi"
+    },
+    {
+      "key": "fd_menu_other_text",
+      "text": "Başka bir mod şehrinize zaten itfaiye istasyonları ekliyor. Fire Department ikinci bir itfaiye düğmesi eklemez. İki mod da kalabilir: Fire Department bu istasyonlarla çalışır."
+    },
+    {
+      "key": "fd_new_sum",
+      "text": "Senin için de yeni: telsiz çağrı merkezi, daha sakin mesajlar, yangının yok edemediği anıtlar."
     }
   ]
 }

@@ -49,8 +49,8 @@
       "text": "Ein Brand beschädigte eines der Wahrzeichen der Stadt. Es wurde gerettet."
     },
     {
-      "key": "fd_new_173",
-      "text": "Deine Wahrzeichen sind sicher: Feuer kann sie beschädigen, aber nie zerstören. Du kannst ihre Brände ausschalten."
+      "key": "fd_new_190",
+      "text": "Große Explosionen in der Schwerindustrie: ein Feuerball, schwarzer Rauch und Staub. In den Optionen abschaltbar."
     },
     {
       "key": "fd_key_map",
@@ -373,6 +373,10 @@
       "text": "Keine Übung hier: Keine Feuerwehr erreicht dieses Gebäude."
     },
     {
+      "key": "fd_drill_no_residents",
+      "text": "Eine Übung braucht Menschen im Gebäude. Dieses ist leer."
+    },
+    {
       "key": "fd_opt_public",
       "text": "Öffentliche Gebäude können brennen"
     },
@@ -383,30 +387,6 @@
     {
       "key": "fd_kind_public",
       "text": "Öffentliches Gebäude"
-    },
-    {
-      "key": "fd_new_172",
-      "text": "Wenn das Spiel eigene Brände bekommt, pausiert diese Mod ihre Brände und fragt dich. Ruhigerer Bildschirm: eine kleine Meldung auf einmal. Der Brandbericht ist optional."
-    },
-    {
-      "key": "fd_new_170",
-      "text": "Neu: Leitstellenfunk, du hörst Disponent und Mannschaften. Neue Brände warten, während eine neue Wache ihr Personal bekommt."
-    },
-    {
-      "key": "fd_new_170_150",
-      "text": "Neu: Leitstellenfunk, ausfahrende Drehleiter, wechselnder Rauch und Flammen."
-    },
-    {
-      "key": "fd_new_170_140",
-      "text": "Neu: Leitstellenfunk, Drehleiter, wechselnder Rauch und Flammen. Klicke ein Gebäude auf der Karte an, um den Grund zu sehen."
-    },
-    {
-      "key": "fd_new_170_older",
-      "text": "Neu: Leitstellenfunk, Backsteinwache mit Fahrzeugen in den Garagen, Brandübungen, Drehleiter und wechselnder Rauch."
-    },
-    {
-      "key": "fd_new_170_first",
-      "text": "Neu: Löschfahrzeuge aus deiner eigenen Backsteinwache, Drehleiter, Leitstellenfunk und wechselnder Rauch."
     },
     {
       "key": "fd_guide_2",
@@ -659,6 +639,18 @@
     {
       "key": "fd_report_late",
       "text": "Die Feuerwehr brauchte {0} s bis zur Ankunft. Dir blieben {1} s."
+    },
+    {
+      "key": "fd_menu_other_title",
+      "text": "Feuerwehr-Schaltfläche"
+    },
+    {
+      "key": "fd_menu_other_text",
+      "text": "Ein anderer Mod fügt deiner Stadt bereits Feuerwachen hinzu. Fire Department fügt keine zweite Feuerwehr-Schaltfläche hinzu. Beide Mods können bleiben: Fire Department arbeitet mit diesen Wachen."
+    },
+    {
+      "key": "fd_new_sum",
+      "text": "Auch neu für dich: Einsatzfunk, ruhigere Meldungen, Wahrzeichen, die Feuer nicht zerstören kann."
     }
   ]
 }

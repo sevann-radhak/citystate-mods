@@ -55,10 +55,13 @@ namespace FireDepartment.UI
             texts = kind == Kind.Guide ? GuideTexts : GuideRules.NewsTexts(Settings.Current.seenVersion, City.LandmarkOffers, City.AdvisorPresent);
             card = FirstCard[(int)kind];
             pictures = new Sprite[texts.Length];
-            // "What's new" has no picture: its cards keep a null sprite, and the text starts at the top.
-            for (int i = 0; kind == Kind.Guide && i < texts.Length; i++)
+            // A card without a picture, or with a file that is missing, keeps a null sprite, and its text starts at the top.
+            for (int i = 0; i < texts.Length; i++)
             {
-                pictures[i] = SGModAPI.LoadSprite(Path.Combine(mod.Folder, "Images", GuidePictures[i]));
+                string file = kind == Kind.Guide ? GuidePictures[i] : GuideRules.NewsPicture(texts[i]);
+                if (file == null) continue;
+                string path = Path.Combine(mod.Folder, "Images", file);
+                pictures[i] = File.Exists(path) ? SGModAPI.LoadSprite(path) : null; // a file is missing: no picture
             }
 
             // Without a picture, the text starts at the top of the window.

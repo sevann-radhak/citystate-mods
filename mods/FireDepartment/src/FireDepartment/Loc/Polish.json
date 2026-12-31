@@ -49,8 +49,8 @@
       "text": "Pożar uszkodził jeden z zabytków miasta. Udało się go uratować."
     },
     {
-      "key": "fd_new_173",
-      "text": "Twoje zabytki są bezpieczne: ogień może je uszkodzić, ale nigdy zniszczyć. Możesz wyłączyć pożary w zabytkach."
+      "key": "fd_new_190",
+      "text": "Duże eksplozje w ciężkim przemyśle: kula ognia, czarny dym i pył. Można je wyłączyć w opcjach."
     },
     {
       "key": "fd_key_map",
@@ -373,6 +373,10 @@
       "text": "Brak ćwiczeń tutaj: żadna straż nie dojedzie do tego budynku."
     },
     {
+      "key": "fd_drill_no_residents",
+      "text": "Ćwiczenie wymaga ludzi w budynku. Ten budynek jest pusty."
+    },
+    {
       "key": "fd_opt_public",
       "text": "Budynki publiczne mogą płonąć"
     },
@@ -383,30 +387,6 @@
     {
       "key": "fd_kind_public",
       "text": "Budynek publiczny"
-    },
-    {
-      "key": "fd_new_172",
-      "text": "Jeśli gra dostanie własne pożary, ten mod wstrzyma swoje i zapyta cię. Spokojniejszy ekran: jedna mała wiadomość naraz. Raport pożarowy jest opcjonalny."
-    },
-    {
-      "key": "fd_new_170",
-      "text": "Nowość: radio dyspozytora, słychać dyspozytora i załogi. Nowe pożary czekają, aż nowa remiza dostanie załogę."
-    },
-    {
-      "key": "fd_new_170_150",
-      "text": "Nowość: radio dyspozytora, podnoszona drabina oraz zmienny dym i płomienie."
-    },
-    {
-      "key": "fd_new_170_140",
-      "text": "Nowość: radio, podnoszona drabina, zmienny dym i płomienie. Kliknij budynek na mapie, aby poznać powód."
-    },
-    {
-      "key": "fd_new_170_older",
-      "text": "Nowość: radio, ceglana remiza z wozami w garażach, ćwiczenia, podnoszona drabina i zmienny dym."
-    },
-    {
-      "key": "fd_new_170_first",
-      "text": "Nowość: wozy z twojej ceglanej remizy, podnoszona drabina, radio dyspozytora i zmienny dym."
     },
     {
       "key": "fd_guide_2",
@@ -659,6 +639,18 @@
     {
       "key": "fd_report_late",
       "text": "Strażacy potrzebowali {0} s na dojazd. Było czasu: {1} s."
+    },
+    {
+      "key": "fd_menu_other_title",
+      "text": "Przycisk straży pożarnej"
+    },
+    {
+      "key": "fd_menu_other_text",
+      "text": "Inny mod już dodaje do twojego miasta remizy straży pożarnej. Fire Department nie dodaje drugiego przycisku. Oba mody mogą zostać: Fire Department działa z tymi remizami."
+    },
+    {
+      "key": "fd_new_sum",
+      "text": "Też nowe dla Ciebie: radio dyspozytorskie, spokojniejsze komunikaty, zabytki, których ogień nie zniszczy."
     }
   ]
 }

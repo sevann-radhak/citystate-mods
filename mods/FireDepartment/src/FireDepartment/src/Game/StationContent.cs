@@ -221,5 +221,35 @@ namespace FireDepartment.Game
         }
 
         private static Transform MenuButton(ServiceType service) => Tutorial._.transform.Find(ServicesMenu + service);
+
+        /// <summary>True when our fire button is in the Services menu.</summary>
+        internal static bool HasOwnButton => MenuButton(ServiceType.Fire) != null;
+
+        /// <summary>
+        /// Each time the Services menu opens: when another mod put a button where ours is, ours moves to the right end of the row.
+        /// The step is the one that AddButton used. A button of another mod is never moved.
+        /// </summary>
+        internal static void CheckMenuPlaces()
+        {
+            Transform ours = MenuButton(ServiceType.Fire);
+            Transform police = MenuButton(ServiceType.Police);
+            if (ours == null || police == null || !Ready) return;
+            float step = MenuButton(ServiceType.HighSchool).localPosition.x - MenuButton(ServiceType.Elementary).localPosition.x;
+            var others = new List<Transform>();
+            var places = new List<float>();
+            for (int i = 0; i < ours.parent.childCount; i++)
+            {
+                Transform child = ours.parent.GetChild(i);
+                if (child == ours || child.GetComponent<Button>() == null) continue;
+                others.Add(child);
+                places.Add(child.localPosition.x);
+            }
+            Transform shared = others.Find(other => ServiceMenu.Overlaps(other.localPosition.x, other.localPosition.y,
+                ours.localPosition.x, ours.localPosition.y, step));
+            if (shared == null) return;
+            float x = ServiceMenu.FreePlaceRight(places, step);
+            ours.localPosition = new Vector3(x, ours.localPosition.y, ours.localPosition.z);
+            ModLog.Warning("The fire button shared its place with the button " + shared.name + " in the Services menu. The fire button moved to the right end of the row.");
+        }
     }
 }

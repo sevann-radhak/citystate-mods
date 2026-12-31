@@ -76,6 +76,13 @@ namespace FireDepartment.UI
             current = new NoticeWindow(Texts.Get("fd_other_title"), Texts.Get("fd_other_text"), Texts.Get("fd_guide_close"), null, null, null);
         }
 
+        /// <summary>The Services menu has no fire button, because another mod already adds the fire stations. Shown once per session.</summary>
+        internal static void OpenOtherButton()
+        {
+            if (IsOpen) return;
+            current = new NoticeWindow(Texts.Get("fd_menu_other_title"), Texts.Get("fd_menu_other_text"), Texts.Get("fd_guide_close"), null, null, null);
+        }
+
         /// <summary>Stations of the save stay police stations, because the mod could not start them.</summary>
         internal static void OpenLostStations(int count)
         {

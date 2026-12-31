@@ -12,7 +12,7 @@ namespace FireDepartment.Game
     /// Smoke) is for chimneys: each outlet stops for a part of each minute, and the shader draws no other plumes than the
     /// six of the game. So the fires have their own buffers here, with the same fields.
     /// </summary>
-    internal sealed class FireSmoke : MonoBehaviour
+    internal sealed partial class FireSmoke : MonoBehaviour
     {
         /// <summary>
         /// Number of the plume in <see cref="Plumes"/>. A higher number is drawn in front. The smoke: thick (Smoke), thin and steam;
@@ -185,6 +185,12 @@ namespace FireDepartment.Game
 
         private void LateUpdate()
         {
+            DrawFires();
+            DrawBlast();
+        }
+
+        private void DrawFires()
+        {
             if (outlets.Count == 0) return;
             try
             {
@@ -193,7 +199,7 @@ namespace FireDepartment.Game
                 if (outlets.Count == 0) return;
                 if (changed) SendOutlets();
                 SendPlumes(Shine(), Daylight.Dusk);
-                Draw(now);
+                Draw(now, properties, outlets.Count, 0);
             }
             catch (Exception ex)
             {
@@ -255,22 +261,23 @@ namespace FireDepartment.Game
         }
 
         // As Smoke.LateUpdate in the game, without the pauses.
-        private void Draw(float now)
+        private void Draw(float now, MaterialPropertyBlock block, int count, int priority)
         {
             Smoke game = Smoke._;
             float wind = VPIGFloraManager._.windDirection * Mathf.Deg2Rad;
-            properties.SetFloat(timeId, now);
-            properties.SetVector(windId, new Vector4(Mathf.Cos(wind) * game.windSpeed, Mathf.Sin(wind) * game.windSpeed));
-            properties.SetVector(cycleId, new Vector4(game.cycleSeconds, 0f, game.lodDistance)); // 0: no pause
+            block.SetFloat(timeId, now);
+            block.SetVector(windId, new Vector4(Mathf.Cos(wind) * game.windSpeed, Mathf.Sin(wind) * game.windSpeed));
+            block.SetVector(cycleId, new Vector4(game.cycleSeconds, 0f, game.lodDistance)); // 0: no pause
             var draw = new RenderParams(game.material)
             {
                 worldBounds = Everywhere,
-                matProps = properties,
+                matProps = block,
                 camera = Metropolis_Camera.cam,
                 shadowCastingMode = ShadowCastingMode.Off,
                 receiveShadows = false,
+                rendererPriority = priority, // an explosion is drawn in front of the smoke
             };
-            Graphics.RenderPrimitivesIndexed(draw, MeshTopology.Triangles, indices, indices.count, 0, outlets.Count);
+            Graphics.RenderPrimitivesIndexed(draw, MeshTopology.Triangles, indices, indices.count, 0, count);
         }
 
         private void OnDestroy()
@@ -278,6 +285,7 @@ namespace FireDepartment.Game
             outletBuffer?.Release();
             plumeBuffer?.Release();
             indices?.Release();
+            ReleaseBlast();
         }
 
         // ---------- the form of the smoke in the game ----------

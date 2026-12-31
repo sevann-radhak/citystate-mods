@@ -74,6 +74,7 @@ namespace FireDepartment.Game
             Current.fireSound = new FireLoopSound(Current.transform);
             Current.soundOfFires = Current.SoundOfFires;
             ModLog.Try("Explosion sounds", Explosions.Load);
+            ModLog.Try("Explosion picture", BlastPicture.Load);
             Current.explosions = new Explosions(Current.transform);
             Current.explosionSound = Current.explosions.PlaySound;
             Current.fadeSteam = Current.FadeSteam;
@@ -293,6 +294,8 @@ namespace FireDepartment.Game
 
             LotUnit lot = City.Lot(index);
             if (!City.CanBurn(lot) || IsBurning(index)) return DrillStart.NoBuilding;
+            // The random drill never picks an empty building; the player's choice must not either.
+            if (!Drills.HasPeople(lot.data.residents, lot.data.workers)) return DrillStart.NoResidents;
             if (City.Forecast(lot, out _).NoCover != NoCover.None) return DrillStart.NoBuilding;
 
             drill = StartFire(index, lot, FireLevel.Large, 1, drill: true);
