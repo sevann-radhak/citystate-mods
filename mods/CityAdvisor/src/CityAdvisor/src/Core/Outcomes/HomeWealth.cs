@@ -134,7 +134,7 @@ namespace CityAdvisor.src.Core.Outcomes
     }
 
     /// <summary>
-    /// The game's wealth of a home in five rows (LotUtils.GetResidentialIncomeData, checked 2026-12-19).
+    /// The game's wealth of a home in five rows (LotUtils.GetResidentialIncomeData, checked 2026-12-19 and again in game 2.1).
     /// Jobs 0.42 P; Health −min(0.7 H, 0.42 P); Housing 0.3 PR + 0.1 (HV − 50); Taxes 0.7 P (T − 60) / 100;
     /// Commute −clamp01((CS − 400) / 1600) × 30. Wealth = max(0, sum). Pure.
     /// </summary>
@@ -202,10 +202,13 @@ namespace CityAdvisor.src.Core.Outcomes
             _ => HousingBestHigh,
         };
 
-        /// <summary>The game's class shares of a wealth (Economy.GetWealthClassShares). The informal share counts from 5 000 residents.</summary>
+        /// <summary>
+        /// The game's class shares of a wealth (Economy.GetWealthClassShares). The informal share counts from 5 000 residents.
+        /// 2.7.1: game 2.1 gives the full high share from wealth 90 (70 + 20); before it was 100 (70 + 30).
+        /// </summary>
         public static (float Informal, float Low, float Middle, float High) Shares(float wealth, int population)
         {
-            float high = Clamp01((wealth - 70f) / 30f);
+            float high = Clamp01((wealth - 70f) / 20f);
             float middle = Clamp01((wealth - 40f) / 30f) - high;
             float informal = population < 5000 ? 0f : Clamp01((10f - wealth) / 10f);
             return (informal, 1f - informal - middle - high, middle, high);

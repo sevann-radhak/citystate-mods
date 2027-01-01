@@ -2,7 +2,12 @@
 
 A read-only advisor for Citystate Metropolis. It shows public services, explains problems, and proposes where to build next. It never changes the city.
 
-**Version:** 2.7.0 · **Languages:** 14 · **Tests:** 2722 (+38 local contract tests) · **License:** MIT
+**Version:** 2.7.1 · **Languages:** 14 · **Tests:** 2727 (+38 local contract tests) · **License:** MIT
+
+## Changes in 2.7.1
+
+- **Fixed for game update 2.1: the breakdown of home wealth is back.** The game changed how it divides the residents of rich homes between middle and high income: from a wealth of 90 they all count as high income (before, from 100). City Advisor saw the difference and hid the wealth breakdown of every home and the advice that depends on it. It now uses the new numbers. The wealth of a home itself did not change.
+- **Tested with (all optional):** City Challenges 1.8.0, City Transit 2.4.0, Fire Department 1.9.1 and Save Guard 1.2.0.
 
 ## Changes in 2.7.0
 

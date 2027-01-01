@@ -80,7 +80,7 @@ namespace CityAdvisor.src.Core.Analysis
     public static class WhatsNew
     {
         /// <summary>The mod's version. A test keeps it equal to the one in mod.json.</summary>
-        public const string CurrentVersion = "2.7.0";   // 1.7.2 has no card: its fixes are in the Steam note
+        public const string CurrentVersion = "2.7.1";   // 1.7.2 and 2.7.1 have no card: their fixes are in the Steam note
 
         /// <summary>
         /// The window shows at most this many cards, the newest first. Release rule: 15 seconds to read for any gap (see TutorialTime).

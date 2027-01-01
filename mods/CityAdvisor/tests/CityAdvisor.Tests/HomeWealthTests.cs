@@ -62,6 +62,14 @@ namespace CityAdvisor.Tests
             Near(h.HealthcareCost, HomeWealth.HealthcareCostOf(h.Productivity, h.TaxScore, h.PropertyRent, h.HomeValue, h.Health, 1000));
         }
 
+        /// <summary>Game 2.1, by hand: wealth before health 80 gives middle 0.5 and high 0.5, so health 50 costs 0.5 x 0.5 x 10.</summary>
+        [Fact]
+        public void TheHealthcareCostOfARichHomeUsesTheSharesOfGame21()
+        {
+            // (100 x 0.6 + 100 x (80 - 60) / 100) x 0.7 = 56; rent 80 x 0.3 = 24; home value 50: 0.
+            Near(2.5f, HomeWealth.HealthcareCostOf(100f, 80f, 80f, 50f, 50, 6000));
+        }
+
         [Fact]
         public void TheInformalShareCountsInTheHealthcareCost()
         {
@@ -94,7 +102,11 @@ namespace CityAdvisor.Tests
 
         [Theory]
         [InlineData(45f, 1000, 0f, 0.8333f, 0.1667f, 0f)]
-        [InlineData(85f, 1000, 0f, 0f, 0.5f, 0.5f)]
+        [InlineData(70f, 1000, 0f, 0f, 1f, 0f)]
+        [InlineData(75f, 1000, 0f, 0f, 0.75f, 0.25f)]
+        [InlineData(85f, 1000, 0f, 0f, 0.25f, 0.75f)]   // Game 2.1: 15 / 20. Until game 2.0: 15 / 30
+        [InlineData(90f, 1000, 0f, 0f, 0f, 1f)]
+        [InlineData(100f, 1000, 0f, 0f, 0f, 1f)]
         [InlineData(5f, 6000, 0.5f, 0.5f, 0f, 0f)]
         public void TheSharesMatchTheGame(float wealth, int population, float informal, float low, float middle, float high)
         {
