@@ -134,6 +134,12 @@ namespace CityAdvisor.src.Game
         /// <summary>Checks made by the free stage so far (cells, lots and roads looked at). For the tests and the log.</summary>
         public long Checks { get; private set; }
 
+        /// <summary>
+        /// 2.7.0 CA-1: a read of this class has begun its work. A new scan must not start it again: in a big city the scans come faster than
+        /// the read ends, and it would never end. The host reads again after it. A read that still waits for the game has no work to lose.
+        /// </summary>
+        public bool InWork(TaxClass c) => Running && started && target == c;
+
         /// <summary>Starts a read for a class. The answer before stays until this one ends.</summary>
         public void Start(IZoneMapSource from, TaxClass c)
         {

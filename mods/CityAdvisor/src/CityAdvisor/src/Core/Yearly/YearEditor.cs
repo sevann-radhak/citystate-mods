@@ -41,6 +41,9 @@ namespace CityAdvisor.src.Core.Yearly
         public CityEvent HeadEvent { get; init; }
         public PaperItem HeadItem { get; init; }
         public IReadOnlyList<PaperEvent> Events { get; init; }
+
+        /// <summary>2.7.0: the news of other mods, by weight, at most <see cref="YearEditor.MaxOthers"/>, in month order. Their own box in the paper.</summary>
+        public IReadOnlyList<PaperEvent> Others { get; init; } = Array.Empty<PaperEvent>();
         public IReadOnlyList<PaperItem> Good { get; init; }
         public IReadOnlyList<PaperItem> Bad { get; init; }
     }
@@ -50,6 +53,9 @@ namespace CityAdvisor.src.Core.Yearly
     {
         public const int MaxItems = 3;
         public const int MaxEvents = 6;
+
+        /// <summary>2.7.0: the news of other mods in their own box.</summary>
+        public const int MaxOthers = 4;
 
         /// <summary>Residents: this change, in %, is the headline.</summary>
         public const double ResidentsHeadline = 10.0;
@@ -96,13 +102,17 @@ namespace CityAdvisor.src.Core.Yearly
         public static PaperPlan Plan(YearEdition e)
         {
             List<PaperItem> items = Items(e);
-            (Headline headline, CityEvent headEvent, PaperItem headItem) = HeadlineOf(e, items);
+            List<CityEvent> events = WithoutRepeats(e.Events).ToList();
+            (Headline headline, CityEvent headEvent, PaperItem headItem) = HeadlineOf(e, items, events);
+            IEnumerable<CityEvent> rest = events.Where(x => !ReferenceEquals(x, headEvent));
             return new PaperPlan
             {
                 Headline = headline,
                 HeadEvent = headEvent,
                 HeadItem = headItem,
-                Events = Grouped(e.Events.Where(x => !ReferenceEquals(x, headEvent))).Take(MaxEvents).OrderBy(x => x.First.Month).ToList(),
+                // 2.7.0: the city keeps its six lines; the news of other mods have their own box.
+                Events = Grouped(rest.Where(x => x.Kind != CityEventKind.OtherMod)).Take(MaxEvents).OrderBy(x => x.First.Month).ToList(),
+                Others = Grouped(rest.Where(x => x.Kind == CityEventKind.OtherMod)).Take(MaxOthers).OrderBy(x => x.First.Month).ToList(),
                 Good = items.Where(i => i.Good && !ReferenceEquals(i, headItem)).Take(MaxItems).ToList(),
                 Bad = items.Where(i => !i.Good && !ReferenceEquals(i, headItem)).Take(MaxItems).ToList(),
             };
@@ -153,9 +163,33 @@ namespace CityAdvisor.src.Core.Yearly
                 : e.ProblemChecks[i] >= MinBadMonths ? (e.ProblemChecks[i], false) : ((int, bool)?)null;
         }
 
-        private static (Headline, CityEvent, PaperItem) HeadlineOf(YearEdition e, List<PaperItem> items)
+        /// <summary>
+        /// 2.7.0: a news of another mod that repeats one of the city's own news of the same edition is left out. The topic is the mod's
+        /// "same": star, residents, debt or line. Other topics are never compared.
+        /// </summary>
+        public static IEnumerable<CityEvent> WithoutRepeats(IEnumerable<CityEvent> all)
         {
-            CityEvent Last(CityEventKind kind, Func<CityEvent, bool> when = null) => e.Events.LastOrDefault(x => x.Kind == kind && (when == null || when(x)));
+            List<CityEvent> list = all.ToList();
+            List<CityEvent> own = list.Where(x => x.Kind != CityEventKind.OtherMod).ToList();
+            return list.Where(x => !(x.Kind == CityEventKind.OtherMod && Repeats(x.Same, own)));
+        }
+
+        private static bool Repeats(string same, List<CityEvent> own)
+        {
+            bool Has(params CityEventKind[] kinds) => own.Any(x => kinds.Contains(x.Kind));
+            switch (same)
+            {
+                case "star": return Has(CityEventKind.Star);
+                case "residents": return Has(CityEventKind.Residents);
+                case "debt": return Has(CityEventKind.DebtPaid);
+                case "line": return Has(CityEventKind.NewLine, CityEventKind.NewFerry, CityEventKind.NewCableCar, CityEventKind.NewOtherLine);
+                default: return false;
+            }
+        }
+
+        private static (Headline, CityEvent, PaperItem) HeadlineOf(YearEdition e, List<PaperItem> items, List<CityEvent> events)
+        {
+            CityEvent Last(CityEventKind kind, Func<CityEvent, bool> when = null) => events.LastOrDefault(x => x.Kind == kind && (when == null || when(x)));
 
             CityEvent big = Last(CityEventKind.Anniversary, x => x.Value >= 50.0) ?? Last(CityEventKind.Star);
             if (big != null)

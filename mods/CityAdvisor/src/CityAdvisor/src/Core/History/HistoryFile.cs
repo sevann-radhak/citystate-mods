@@ -96,6 +96,22 @@ namespace CityAdvisor.src.Core.History
         public int subject;
         public double value;
         public string text;
+
+        /// <summary>2.7.0: the kind another mod gives (for example "fire"). Optional: null in a file from before 2.7.0.</summary>
+        public string tag;
+
+        /// <summary>2.7.0: the topic another mod says it repeats (for example "star"). Optional.</summary>
+        public string same;
+    }
+
+    /// <summary>2.7.0: one year figure of another mod. Optional list: a file from before 2.7.0 has none.</summary>
+    public sealed class HistoryOther
+    {
+        public string id;
+        public string name;
+        public double value;
+        public string unit;
+        public bool good;
     }
 
     /// <summary>2.5.0: one edition of the yearly paper. Values: topic, start and end, one after the other.</summary>
@@ -115,6 +131,9 @@ namespace CityAdvisor.src.Core.History
         public List<int> problems = new();
         public List<int> critical = new();
         public List<HistoryEvent> events = new();
+
+        /// <summary>2.7.0: the year figures of other mods. Optional.</summary>
+        public List<HistoryOther> other = new();
     }
 
     public sealed class HistoryLot

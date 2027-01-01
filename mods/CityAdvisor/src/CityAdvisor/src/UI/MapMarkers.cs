@@ -320,6 +320,109 @@ namespace CityAdvisor.src.UI
             }
         }
 
+        // ---------- 2.7.0 I2: private schools, their own pool (not the bus stops, the ways nor the parks) ----------
+
+        private sealed class SchoolPin
+        {
+            public RectTransform Root;
+            public Image Disc;
+            public Image Ring;
+            public Image Icon;
+            public Vector3 At;
+            public bool Built;
+        }
+        private readonly List<SchoolPin> schoolPool = new();
+        private int schoolCount;
+        private string schoolKey;
+
+        /// <summary>
+        /// The private schools on the map: the icon of their kind on a dark disc with a lilac ring. A school not built is faded.
+        /// They are not buildings: no problem, no count, no network. Null or empty clears them.
+        /// </summary>
+        public void SetSchoolPins(IReadOnlyList<(Vector3 At, ServiceKind Kind, bool Built)> pins)
+        {
+            if (host == null)
+            {
+                return;
+            }
+            int count = pins == null ? 0 : pins.Count;
+            var key = new System.Text.StringBuilder(count + ":");
+            for (int i = 0; i < count; i++)
+            {
+                _ = key.Append('|').Append(Mathf.RoundToInt(pins[i].At.x)).Append(',').Append(Mathf.RoundToInt(pins[i].At.z))
+                    .Append(',').Append((int)pins[i].Kind).Append(pins[i].Built ? 'b' : 'n');
+            }
+            if (key.ToString() == schoolKey)
+            {
+                return;
+            }
+            schoolKey = key.ToString();
+            schoolCount = count;
+            for (int i = 0; i < count; i++)
+            {
+                if (i >= schoolPool.Count)
+                {
+                    schoolPool.Add(NewSchoolPin());
+                }
+                SchoolPin pin = schoolPool[i];
+                ServiceKind kind = pins[i].Kind;
+                pin.At = pins[i].At;
+                pin.Built = pins[i].Built;
+                Sprite glyph = iconOf != null ? iconOf(Category.Education, kind) : null;
+                pin.Icon.sprite = glyph != null ? glyph : UiSprites.Disc;
+                pin.Icon.color = Palette.Hex(KindColours.OnDark(Category.Education, kind));
+                ApplyFade(pin);
+            }
+            for (int i = count; i < schoolPool.Count; i++)
+            {
+                schoolPool[i].Root.gameObject.SetActive(false);
+            }
+        }
+
+        private SchoolPin NewSchoolPin()
+        {
+            GameObject go = new("CA School Pin", typeof(RectTransform));
+            go.transform.SetParent(canvasRect, false);   // Not first: over the rings of the streets, under the game's own icons' clicks (no raycast)
+            var pin = new SchoolPin { Root = (RectTransform)go.transform };
+            Center(pin.Root, 0f, 0f, MarkerSize, MarkerSize);
+            pin.Disc = Img(pin.Root, UiSprites.GaugeDisc, Palette.Hex(KindColours.DarkDisc), MarkerSize, MarkerSize);
+            pin.Ring = Img(pin.Root, UiSprites.GaugeRing, Palette.PrivateRing, MarkerSize, MarkerSize);
+            pin.Icon = Img(pin.Root, UiSprites.Disc, Palette.Grey, MarkerIconSize, MarkerIconSize);
+            go.SetActive(false);
+            return pin;
+        }
+
+        /// <summary>A school not built is drawn at 55 % opacity, the whole icon.</summary>
+        private static void ApplyFade(SchoolPin pin)
+        {
+            float alpha = pin.Built ? 1f : 0.55f;
+            pin.Disc.color = new Color(pin.Disc.color.r, pin.Disc.color.g, pin.Disc.color.b, alpha);
+            pin.Ring.color = new Color(Palette.PrivateRing.r, Palette.PrivateRing.g, Palette.PrivateRing.b, alpha);
+            pin.Icon.color = new Color(pin.Icon.color.r, pin.Icon.color.g, pin.Icon.color.b, alpha);
+        }
+
+        private void ProjectSchoolPins(Camera cam, Rect rect, Rect? under, float markerScale)
+        {
+            for (int i = 0; i < schoolCount; i++)
+            {
+                SchoolPin pin = schoolPool[i];
+                Vector3 screen = cam.WorldToScreenPoint(pin.At);
+                Vector2 local = default;
+                bool visible = !inspectorOpen && screen.z > 0f && ToCanvas(screen, out local) && InsideCanvas(local, rect)
+                    && !(under.HasValue && Covered(local, under.Value));
+                if (pin.Root.gameObject.activeSelf != visible)
+                {
+                    pin.Root.gameObject.SetActive(visible);
+                }
+                if (visible)
+                {
+                    pin.Root.anchoredPosition = local;
+                    float scale = Mathf.Lerp(1f, 0.6f, Mathf.InverseLerp(300f, 3000f, screen.z)) * markerScale;   // As the other markers
+                    pin.Root.localScale = new Vector3(scale, scale, 1f);
+                }
+            }
+        }
+
         // ---------- 2.3.0 §3.3: pins 1 and 2 of the lanes to connect, on their own canvas (no raycaster: the game's clicks pass) ----------
 
         private GameObject guideHost;
@@ -1218,6 +1321,9 @@ namespace CityAdvisor.src.UI
             parkPool.Clear();
             parkCount = 0;
             parkKey = null;
+            schoolPool.Clear();   // 2.7.0 I2
+            schoolCount = 0;
+            schoolKey = null;
             zonePool.Clear();
             zoneCount = 0;
             zoneKey = null;
@@ -1382,6 +1488,7 @@ namespace CityAdvisor.src.UI
                 ProjectFocus(cam, rect, under, phase);
                 ProjectStopPins(cam, rect, under);
                 ProjectParkPins(cam, rect, under);   // 2.6.0 D
+                ProjectSchoolPins(cam, rect, under, markerScale);   // 2.7.0 I2
                 ProjectZonePins(cam, rect, under);   // 2.6.0 C
                 ProjectWayPins(cam, rect, under);   // 1.7.0 B6.1
             }

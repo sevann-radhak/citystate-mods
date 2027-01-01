@@ -16,10 +16,11 @@ namespace CityAdvisor.src.Core.City
     public sealed record SpendLine(SpendGroup Group, double Amount);
 
     /// <summary>Rate (percent) and monthly income of one tax class.</summary>
-    public sealed record TaxLine(TaxClass Class, float Rate, float Income, float? GameInvestment = null);
+    public sealed record TaxLine(TaxClass Class, float Rate, float Income, float? GameInvestment = null, float? RateWithLand = null);   // 2.7.0 G5: the game's rate with the land points
 
-    /// <summary>1.9.0 B: the land tax of the game's Budget: its rate and its income. Null when the build has no such fields.</summary>
-    public sealed record LandTaxLine(float Rate, double Income);
+    /// <summary>1.9.0 B: the land tax of the game's Budget: its rate and its income. Null when the build has no such fields.
+    /// 2.7.0 G1: Tiles: the lot tiles that pay the land tax (the game's rule), or null when they are not read.</summary>
+    public sealed record LandTaxLine(float Rate, double Income, int? Tiles = null);
 
     /// <summary>The finances of the city, read from the game's Budget once per scan. No game types.</summary>
     public sealed record FinanceSnapshot
@@ -99,6 +100,12 @@ namespace CityAdvisor.src.Core.City
         public IReadOnlyList<SpendLine> Spending { get; init; } = Array.Empty<SpendLine>();
 
         public IReadOnlyList<TaxLine> Taxes { get; init; } = Array.Empty<TaxLine>();
+
+        /// <summary>
+        /// 2.7.0 C4: the money a month that other mods bring to the city's cash (City Challenges' medal and path money). Not in
+        /// MonthlyCashFlow: the game does not count it. 0 when there is none. Only the money that is positive.
+        /// </summary>
+        public double OtherModsIncome { get; init; }
 
         /// <summary>1.9.0 B: Budget.landTax and Budget.landTaxIncome. Null when the game does not have them (no row then).</summary>
         public LandTaxLine LandTax { get; init; }

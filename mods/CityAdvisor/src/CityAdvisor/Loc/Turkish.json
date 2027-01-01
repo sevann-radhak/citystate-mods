@@ -1437,6 +1437,14 @@
       "text": "Otobüs şeridi olmayan en yavaş cadde ({3} m, {4} araba şeridi) hattın süresinin %{5}'ini alıyor.\nİşaretli caddeler birlikte: %{6}. Şu an otobüs şeridi: {8} m'nin {7} m'si."
     },
     {
+      "key": "cityadvisor.busadvice.slow.fixMarked",
+      "text": "İşaretli caddelere otobüs şeridi yapın ya da hattı trafiği akıcı sokaklara taşıyın."
+    },
+    {
+      "key": "cityadvisor.busadvice.slow.fixMove",
+      "text": "Hattı trafiğin akıcı olduğu caddelerden geçirin."
+    },
+    {
       "key": "cityadvisor.busadvice.slow.fixHasLane",
       "text": "İşaretli caddelerde zaten otobüs şeridi var. Hattı trafiğin akıcı olduğu caddelerden geçirin."
     },
@@ -2361,6 +2369,14 @@
       "text": "{0} parsel karesi başına"
     },
     {
+      "key": "cityadvisor.city.tax.landStep",
+      "text": "Her 0,1 adımı: ayda yaklaşık {0}."
+    },
+    {
+      "key": "cityadvisor.city.tax.landAbove",
+      "text": "{0} üzerinde daha yüksek bir vergi gibi çalışır."
+    },
+    {
       "key": "cityadvisor.city.tax.nobody",
       "text": "Şu an kimse bu vergiyi ödemiyor."
     },
@@ -2650,7 +2666,7 @@
     },
     {
       "key": "cityadvisor.help.city.taxes",
-      "text": "<b>Vergiler</b>\nHer sınıfın oranı ve aylık geliri; çubuk vergi gelirindeki payıdır.\nEvler: her puan indirim ailelere daha çok para bırakır. Orta sınıfa çıkmalarına yardım eder, sonraki yıldızların hedefidir.\nİşletmeler: düşük vergi verimliliklerini, istedikleri iş sayısını ve nabzın iş koşullarını yükseltir."
+      "text": "<b>Vergiler</b>\nHer sınıfın oranı ve aylık geliri; çubuk vergi gelirindeki payıdır.\nEvler: her puan indirim ailelere daha çok para bırakır. Orta sınıfa çıkmalarına yardım eder, sonraki yıldızların hedefidir.\nİşletmeler: düşük vergi verimliliklerini, istedikleri iş sayısını ve nabzın iş koşullarını yükseltir.\nArazi vergisi: bir değişiklikten sonra gelir güncellenmesi biraz sürer. Oyun bunu parseller üzerindeki bir tur bitince yapar."
     },
     {
       "key": "cityadvisor.help.pulse",
@@ -2854,11 +2870,11 @@
     },
     {
       "key": "cityadvisor.coach.health.cause",
-      "text": "{0}: {1} puan sağlık kaybı."
+      "text": "Sağlık: {0}"
     },
     {
       "key": "cityadvisor.coach.health.cause.one",
-      "text": "{0}: {1} puan sağlık kaybı."
+      "text": "Sağlık: {0}"
     },
     {
       "key": "cityadvisor.coach.part",
@@ -3090,7 +3106,11 @@
     },
     {
       "key": "cityadvisor.alert.parking.fix",
-      "text": "Kaldırımda park olan sokaklar kullan veya yakına bir otobüs hattı koy: daha az araba."
+      "text": "Arabaların yol üzerinde park ettiği caddeleri kullan ya da yakına bir otobüs hattı koy: daha az araba."
+    },
+    {
+      "key": "cityadvisor.alert.parking.fixDraw",
+      "text": "Binada \"{3}\" kullan, sonra \"{4}\" ve \"{5}\" kullan: insanları kalır. Tek katlı evlerde yapılamaz. Ya da arabaların yol üzerinde park ettiği caddeleri kullan veya yakına bir otobüs hattı koy."
     },
     {
       "key": "cityadvisor.alert.access.title",
@@ -4366,7 +4386,7 @@
     },
     {
       "key": "cityadvisor.demand.abandon.fixHigh",
-      "text": "Yüksek gelirli konutlardan daha fazla imar etme. Bunlar yalnızca sınıf atlayan ailelerden gelir: orta gelirli konutların refahını yükselt."
+      "text": "Yüksek gelirli konutlar için daha fazla bölge ayırma. Yüksek gelir dışarıdan gelmez: konutlarının zenginliğini 70'in üzerine çıkar."
     },
     {
       "key": "cityadvisor.fix.expandFinal",
@@ -4854,7 +4874,7 @@
     },
     {
       "key": "cityadvisor.class.highNote",
-      "text": "Yüksek gelir dışarıdan gelmez. Yalnızca orta gelirli konutlar zenginlik 71'e ulaşınca büyür."
+      "text": "Yüksek gelir dışarıdan gelmez. Sakinlerin zenginleşince ortaya çıkar: herhangi bir konutta 70'in üzerinde zenginlik. Talep, yeterli arsa değeri ve bina için yer de gerekir."
     },
     {
       "key": "cityadvisor.class.help",
@@ -5934,11 +5954,11 @@
     },
     {
       "key": "cityadvisor.ferry.noRoute.cause",
-      "text": "Tekne sudan bir iskeleden diğerine gidemiyor."
+      "text": "Tekne suyun üzerinden tüm iskelelere ulaşamıyor."
     },
     {
       "key": "cityadvisor.ferry.noRoute.fix",
-      "text": "Bir iskeleyi diğer iskeleye bağlanan bir suya taşı."
+      "text": "Her iskeleyi diğerlerini bağlayan suya koy ya da kopuk iskeleyi kaldır."
     },
     {
       "key": "cityadvisor.ferry.noStreet.title",
@@ -5962,7 +5982,7 @@
     },
     {
       "key": "cityadvisor.ferry.noRiders.fix",
-      "text": "Bir iskeleyi konutların, diğerini işlerin yakınına taşı ya da hattı kaldır."
+      "text": "İskeleleri evlere ve işlere yakın koy ya da hattı kaldır."
     },
     {
       "key": "cityadvisor.ferry.interval",
@@ -6059,6 +6079,62 @@
     {
       "key": "cityadvisor.paper.noConcern",
       "text": "Bu yıl ciddi bir şey yok."
+    },
+    {
+      "key": "cityadvisor.achievements.title",
+      "text": "Şehrin başarıları"
+    },
+    {
+      "key": "cityadvisor.achievements.level",
+      "text": "En yüksek belediye başkanı seviyesi {0}: {1}"
+    },
+    {
+      "key": "cityadvisor.achievements.money",
+      "text": "ayda {0}"
+    },
+    {
+      "key": "cityadvisor.achievements.building",
+      "text": "{0}: inşaatta, {1}%"
+    },
+    {
+      "key": "cityadvisor.achievements.buildingPlain",
+      "text": "{0}: inşaatta"
+    },
+    {
+      "key": "cityadvisor.achievements.monuments",
+      "text": "Anıtlar: {0}"
+    },
+    {
+      "key": "cityadvisor.achievements.landmarks",
+      "text": "Simge yapılar: {0}"
+    },
+    {
+      "key": "cityadvisor.achievements.help",
+      "text": "Bu bilgiler diğer modlarından gelir. City Advisor yalnızca gösterir. Aylık tutar kasana girer. Oyunun aylık bakiyesinde yer almaz."
+    },
+    {
+      "key": "cityadvisor.finance.covered",
+      "text": "Diğer modların ayda {0} öder ve bu açığı kapatır."
+    },
+    {
+      "key": "cityadvisor.finance.landRaise",
+      "text": "Arazi vergisini de artırabilirsin: {0} → {1}: ayda yaklaşık +{2}. {3} üzerinde daha yüksek bir vergi gibi çalışır; en çok az kişinin olduğu büyük parsellerde."
+    },
+    {
+      "key": "cityadvisor.finance.landTax.title",
+      "text": "Arazi vergisi yüksek ve elinde fazla para var"
+    },
+    {
+      "key": "cityadvisor.finance.landTax.cause",
+      "text": "Parsel karesi başına {0}. {1} üzerinde konutlar ve işletmeler için daha yüksek bir vergi gibi çalışır."
+    },
+    {
+      "key": "cityadvisor.finance.landTax.fix",
+      "text": "Bütçe penceresinde şu orana düşür: {1}. Ayda yaklaşık {2} tutar. Bakiyen ayda yaklaşık {3} olur."
+    },
+    {
+      "key": "cityadvisor.paper.others",
+      "text": "Başarılar ve yangınlar"
     },
     {
       "key": "cityadvisor.paper.noEvents",
@@ -6398,11 +6474,11 @@
     },
     {
       "key": "cityadvisor.cable.noRoute.cause",
-      "text": "Kablo bir istasyondan diğerine gidemiyor."
+      "text": "Teleferik tüm istasyonlara ulaşamıyor."
     },
     {
       "key": "cityadvisor.cable.noRoute.fix",
-      "text": "Bir istasyonu taşı."
+      "text": "Hattın istasyonlarını değiştir ya da hattı kaldır."
     },
     {
       "key": "cityadvisor.cable.noStreet.title",
@@ -6418,7 +6494,7 @@
     },
     {
       "key": "cityadvisor.cable.noRiders.fix",
-      "text": "Bir istasyonu konutların, diğerini işlerin yakınına taşı ya da hattı kaldır."
+      "text": "İstasyonları evlere ve işlere yakın koy ya da hattı kaldır."
     },
     {
       "key": "cityadvisor.cable.story",
@@ -6487,6 +6563,14 @@
     {
       "key": "cityadvisor.paper.event.otherLine",
       "text": "Yeni hat: {0}."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v270.achievements.title",
+      "text": "Başarılar ve okullar"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v270.achievements.body",
+      "text": "İsteğe bağlı modum City Challenges madalyaları. Haritada özel okullar."
     },
     {
       "key": "cityadvisor.whatsnew.v260.zones.title",
@@ -6711,6 +6795,10 @@
     {
       "key": "cityadvisor.zone.block.waitGame",
       "text": "Oyunun çalışması bekleniyor. Şehir ilerleyince yerler gelir."
+    }
+    ,{
+      "key": "cityadvisor.finance.withBenefit",
+      "text": "Diğer modlarından ayda {0} dahil."
     }
   ]
 }

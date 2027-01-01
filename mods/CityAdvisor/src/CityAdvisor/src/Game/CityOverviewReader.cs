@@ -351,7 +351,7 @@ namespace CityAdvisor.src.Game
             foreach ((TaxClass taxClass, EstateType type) in classes)
             {
                 Estate estate = estates.Get(type);
-                result.Add(new TaxLine(taxClass, estate.taxRate, estate.taxIncome, IsBusinessSector(type) ? InvestmentOf(type) : null));
+                result.Add(new TaxLine(taxClass, estate.taxRate, estate.taxIncome, IsBusinessSector(type) ? InvestmentOf(type) : null, RateWithLandOf(estate)));
             }
             return result;
         }
@@ -369,10 +369,75 @@ namespace CityAdvisor.src.Game
             }
         }
 
+        /// <summary>
+        /// 2.7.0 G5: the game's own rate of a business sector, with its land points (Estate.TaxRateWithLand()). Null when the read fails:
+        /// then the advice uses the rate the player sees.
+        /// </summary>
+        internal static float? RateWithLandOf(Estate estate)
+        {
+            try
+            {
+                float rate = ReadRateWithLand(estate);
+                return float.IsNaN(rate) || float.IsInfinity(rate) ? (float?)null : rate;
+            }
+            catch (System.Exception)
+            {
+                return null;
+            }
+        }
+
+        /// <summary>Its own method: a missing game method throws here, inside the try of the caller.</summary>
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
+        private static float ReadRateWithLand(Estate estate) => estate.TaxRateWithLand();
+
         /// <summary>Its own method: a missing game field throws here, inside the try of the caller.</summary>
         [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
         // Budget.landTax is money per lot tile (the game shows it with SG.MetroCents). GetLandTax charges it times the tiles of the lot.
-        private static LandTaxLine ReadLandTaxFields(Budget budget) => new LandTaxLine(budget.landTax, budget.landTaxIncome);
+        private static LandTaxLine ReadLandTaxFields(Budget budget) => new LandTaxLine(budget.landTax, budget.landTaxIncome, PayingTiles());
+
+        /// <summary>
+        /// 2.7.0 G1: the lot tiles that pay the land tax (GameServices' rule, see LotUtils.GetLandTax): an occupied home or business, and a
+        /// private school in mode 0. Null when a read fails: then no figure is shown, and no advice.
+        /// </summary>
+        private static int? PayingTiles()
+        {
+            try
+            {
+                return CountPayingTiles();
+            }
+            catch (System.Exception)
+            {
+                return null;
+            }
+        }
+
+        /// <summary>Its own method: a missing game field throws here, inside the try of the caller, and the land tax row stays.</summary>
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
+        private static int CountPayingTiles()
+        {
+            int total = 0;
+            foreach (LotUnit lu in LotManager.lots)
+            {
+                if (lu == null || lu.data == null)
+                {
+                    continue;
+                }
+
+                var estate = (EstateType)lu.data.estate;
+                bool housingOrBusiness = estate == EstateType.LC || estate == EstateType.MC || estate == EstateType.UC
+                    || estate == EstateType.BR || estate == EstateType.BO || estate == EstateType.BI
+                    || estate == EstateType.AR || estate == EstateType.AO || estate == EstateType.AI;
+                bool privateSchoolTaxed = CityAdvisor.src.Core.Domain.ServiceRules.IsPrivateSchool((int)lu.serviceType) && (int)lu.data.privateSchoolMode == 0;
+                bool occupied = lu.data.residents + lu.data.workers > 0;
+                if (!occupied || !(housingOrBusiness || privateSchoolTaxed))
+                {
+                    continue;
+                }
+
+                total += lu.realtime.lotTiles;   // 2.7.0 G1: lotTiles is an int (DLL build 27639566); realtime is a struct
+            }
+            return total;
+        }
 
         /// <summary>Design 2.3: the business sectors, the only ones with the investment rule. Economy.SectorInvestment works for these.</summary>
         private static bool IsBusinessSector(EstateType type)

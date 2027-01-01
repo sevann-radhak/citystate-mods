@@ -33,8 +33,25 @@ namespace CityAdvisor.src.Core.Pipeline
         /// <summary>2.6.0 D: the park list is redrawn when a park changes: number, position, size, score, part or visit.</summary>
         private static void AddParks(ref Fnv h, CityState city)
         {
-            var summary = CityAdvisor.src.Core.Nature.ParkSummary.Of(city?.GameParks, city?.Homes ?? Array.Empty<CityAdvisor.src.Core.Outcomes.HomeHealthInput>(), city?.Parks);
-            h.Add(CityAdvisor.src.Core.Nature.ParkListModel.Signature(summary.Parks));
+            h.Add(CityAdvisor.src.Core.Nature.ParkListModel.Signature(CityAdvisor.src.Core.Nature.ParkSummary.ListOf(city?.GameParks)));
+            // 2.7.0 CA-6: what the gap ("a park is missing here") depends on, not the gap: its search is slow and this runs on the game's
+            // thread. The residents of the homes are in AddCity.
+            if (city?.GameParks != null)
+            {
+                foreach (CityAdvisor.src.Core.Nature.ParkFacts p in city.GameParks)
+                {
+                    h.Add((int)p.X);
+                    h.Add((int)p.Z);
+                    h.Add(p.Cells);
+                }
+            }
+            if (city?.Homes != null)
+            {
+                foreach (CityAdvisor.src.Core.Outcomes.HomeHealthInput home in city.Homes)
+                {
+                    h.Add(home.ParksNature < CityAdvisor.src.Core.Nature.ParkGap.LowNature);
+                }
+            }
             // B11: the gap also depends on the park buildings (built ones, their centres).
             if (city?.Parks != null)
             {
@@ -48,7 +65,6 @@ namespace CityAdvisor.src.Core.Pipeline
                     }
                 }
             }
-            h.Add(summary.Gap == null ? -1 : summary.Gap.Residents);
         }
 
         /// <summary>
@@ -286,6 +302,7 @@ namespace CityAdvisor.src.Core.Pipeline
                     h.Add(a.LotIndex);
                     h.Add(a.LandValue, 1);
                     h.Add(a.Parking, 1);
+                    h.Add(a.CanDraw ? 1 : 0);   // 2.7.0 H
                     h.Add(a.Security, 1);
                     h.Add(a.Air, 1);
                     h.Add(a.CarShare, 1);
@@ -341,6 +358,7 @@ namespace CityAdvisor.src.Core.Pipeline
             {
                 h.Add(f.Balance, 1);
                 h.Add(f.MonthlyCashFlow, 1);
+                h.Add(f.OtherModsIncome, 1);   // 2.7.0 rev 1: the other mods' money changes the deficit card
                 h.Add(f.Provisional);
                 h.Add(f.TaxRevenue, 1);
                 h.Add(f.ServiceCosts, 1);
@@ -369,6 +387,7 @@ namespace CityAdvisor.src.Core.Pipeline
                 }
                 h.Add(f.LandTax?.Rate ?? -1f, 10);      // 1.9.0 B: the land tax row
                 h.Add(f.LandTax?.Income ?? -1.0, 1);
+                h.Add(f.LandTax?.Tiles ?? -1);   // 2.7.0 G6: the tiles that pay the land tax
             }
 
             CityAdvisor.src.Core.City.MilestoneSnapshot m = overview.Milestones;

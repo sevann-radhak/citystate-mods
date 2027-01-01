@@ -20,6 +20,11 @@ namespace CityAdvisor.Tests
             keys.UnionWith(WealthKeys.Keys);
             keys.UnionWith(StoryKeys.Keys);
             keys.UnionWith(CityAdvisor.src.Core.Nature.ParkKeys.Keys);
+            // 2.7.0: the achievements card (C2) and its help line
+            keys.UnionWith(new[] { CityAdvisor.src.Core.City.AchievementsCard.TitleKey, CityAdvisor.src.Core.City.AchievementsCard.LevelKey,
+                CityAdvisor.src.Core.City.AchievementsCard.MoneyKey, CityAdvisor.src.Core.City.AchievementsCard.BuildingKey,
+                CityAdvisor.src.Core.City.AchievementsCard.BuildingPlainKey, CityAdvisor.src.Core.City.AchievementsCard.MonumentsKey,
+                CityAdvisor.src.Core.City.AchievementsCard.LandmarksKey, CityAdvisor.src.Core.City.AchievementsCard.HelpKey });
 
             foreach (FieldInfo field in typeof(TextKeys).GetFields(BindingFlags.Public | BindingFlags.Static))
             {

@@ -445,7 +445,7 @@ namespace CityAdvisor.src.Core.City
 
             foreach (CausePoints cause in input.Report.Health.Causes.Take(2))
             {
-                steps.Add(PointStep(CoachKeys.HealthCause, cause.Points, new TextRef(HealthKeys.Part(cause.Cause)), cause.Points));
+                steps.Add(PointStep(CoachKeys.HealthCause, cause.Points, new TextRef(HealthKeys.Part(cause.Cause), cause.Points)));   // 2.7.0 CA-3: the part has its own number
             }
             return steps;
         }

@@ -186,6 +186,7 @@ namespace CityAdvisor.src.Core.Transit
             if (measured)
             {
                 corridorLines = CorridorCard(lines, settled, roads, cards, lossRoads, input.LaneToolName, waiting);   // 1.5.0 P4: after the slow lines
+                WithoutCorridor(cards, corridorLines, lossRoads);
             }
 
             // A3
@@ -813,6 +814,19 @@ namespace CityAdvisor.src.Core.Transit
                 lossRoads[card.Id] = marks;
             }
             cards.Add(card);
+        }
+
+        /// <summary>2.7.0 CA-4: the fix of a slow line names the corridor card. When that card is not there, or it has no street of the line, the fix says what to do without it.</summary>
+        private static void WithoutCorridor(List<Advice> cards, IReadOnlyList<int> corridorLines, Dictionary<string, List<CongestedRoad>> lossRoads)
+        {
+            for (int i = 0; i < cards.Count; i++)
+            {
+                Advice card = cards[i];
+                if (card.FixKey == BusAdviceKeys.SlowFix && !(card.LineId is int line && corridorLines.Contains(line)))
+                {
+                    cards[i] = card with { FixKey = lossRoads.ContainsKey(card.Id) ? BusAdviceKeys.SlowFixMarked : BusAdviceKeys.SlowFixMove };
+                }
+            }
         }
 
         /// <summary>

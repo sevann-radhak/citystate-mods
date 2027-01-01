@@ -18,6 +18,7 @@ namespace CityAdvisor.src.Core.Localization
         private readonly ProblemTexts problems;
         private readonly Func<CoverageService, string> nameOf;
         private readonly Func<float, string> money;
+        private readonly Func<float, string> cents;
         private readonly Func<string, string> gameText;
 
         /// <param name="text">Formatter with the current language.</param>
@@ -26,10 +27,11 @@ namespace CityAdvisor.src.Core.Localization
         /// <param name="money">The game's money text of a value. Null: the whole number with grouping.</param>
         /// <param name="gameText">The game's text of a localization key (its own language). Null: the key itself.</param>
         public AdviceTexts(TextFormatter text, ProblemTexts problems, Func<CoverageService, string> nameOf, Func<float, string> money = null,
-            Func<string, string> gameText = null)
+            Func<string, string> gameText = null, Func<float, string> cents = null)
         {
             this.gameText = gameText;
             this.money = money ?? (v => Rounding.Whole(v).ToString("N0", text.Culture));
+            this.cents = cents ?? (v => v.ToString("0.00", text.Culture));   // 2.7.0 G: the game's cents when it is given
             this.text = text ?? throw new ArgumentNullException(nameof(text));
             this.problems = problems ?? throw new ArgumentNullException(nameof(problems));
             this.nameOf = nameOf;
@@ -207,6 +209,7 @@ namespace CityAdvisor.src.Core.Localization
             {
                 CoverageService service => ServiceName(service),
                 MoneyArg amount => money(amount.Value),
+                CentsArg cent => cents(cent.Value),
                 DecimalArg number => WealthText.Points(number.Value, text.Culture),
                 GameTextRef game => gameText != null ? gameText(game.Key) : game.Key,
                 TextRef reference => text.Get(reference.Key, (reference.Args ?? new object[0]).Select(Name).ToArray()),

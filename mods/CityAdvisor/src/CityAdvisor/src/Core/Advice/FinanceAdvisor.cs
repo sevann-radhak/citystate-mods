@@ -31,21 +31,58 @@ namespace CityAdvisor.src.Core.Advising
             }
             else if (f.MonthlyCashFlow < 0 && !f.Provisional)   // 1.3.0: no card before the game confirms the balance
             {
-                int months = FinanceMath.MonthsOfCash(f) ?? 0;
-                Severity severity = months < FinanceMath.WarningMonths ? Severity.Warning : Severity.Watch;
+                // 2.7.0 C4: the money of other mods covers the deficit: a watch, no months, and the cause says who covers it.
+                bool covered = FinanceMath.CoveredByOtherMods(f);
+                int months = covered ? 0 : FinanceMath.MonthsOfCash(f) ?? 0;
+                Severity severity = covered ? Severity.Watch : months < FinanceMath.WarningMonths ? Severity.Warning : Severity.Watch;
                 // 1.3.2 F11: with no residents nobody pays the taxes: a tax rise is no fix. Only with population 0 read (null: as before).
                 (string fix, object[] numbers) = city.State.Population == 0
                     ? (TextKeys.FinanceNegativeFixEmpty, Array.Empty<object>())
                     : NegativeFix(f);
                 // G-13: with less than a month of cash the text says so, and the cause is not "0 months".
-                string causeKey = months == 0 ? TextKeys.FinanceNegativeCauseNow : MonthKeys.Of(TextKeys.FinanceNegativeCause, months);
-                result.Add(Card("negative", severity, Impact.Economy, TextKeys.FinanceNegativeTitle,
-                    causeKey, fix, new object[] { new MoneyArg((float)-f.MonthlyCashFlow), months,
-                    new MoneyArg((float)f.DebtPayment), new MoneyArg((float)f.DebtInterest) }.Concat(numbers).ToArray()) with
+                // 2.7.0 G3: a raise of the land tax as a second step, after the first advice. Only with residents, and never first.
+                LandTaxRaise landRaise = !covered && city.State.Population != 0 ? LandTaxMath.RaiseFor(f, -f.MonthlyCashFlow) : null;
+                List<TextRef> landAfter = landRaise == null ? null : new List<TextRef>
                 {
-                    ConsequenceKey = months == 0 ? TextKeys.ConsequenceFinanceNegativeNow : MonthKeys.Of(TextKeys.ConsequenceFinanceNegative, months),
-                    NoteKey = TextKeys.FinanceNegativeNote,   // practice 3: stop in time
-                });
+                    new TextRef(TextKeys.FinanceLandRaise, new CentsArg((float)landRaise.From), new CentsArg((float)landRaise.To), new MoneyArg((float)landRaise.Gain),
+                        new CentsArg(LandTaxMath.Neutral)),
+                };
+                if (covered)
+                {
+                    // 2.7.0 rev 1: the same numbers as the other branch; the cause carries the other mods' money, and no note.
+                    result.Add(Card("negative", severity, Impact.Economy, TextKeys.FinanceNegativeTitle, TextKeys.FinanceCovered, fix,
+                        new object[] { new MoneyArg((float)-f.MonthlyCashFlow), months, new MoneyArg((float)f.DebtPayment), new MoneyArg((float)f.DebtInterest) }
+                            .Concat(numbers).ToArray()) with
+                    {
+                        CauseArgs = new object[] { new MoneyArg((float)f.OtherModsIncome) },
+                    });
+                }
+                else
+                {
+                    string causeKey = months == 0 ? TextKeys.FinanceNegativeCauseNow : MonthKeys.Of(TextKeys.FinanceNegativeCause, months);
+                    Advice negative = Card("negative", severity, Impact.Economy, TextKeys.FinanceNegativeTitle,
+                        causeKey, fix, new object[] { new MoneyArg((float)-f.MonthlyCashFlow), months,
+                        new MoneyArg((float)f.DebtPayment), new MoneyArg((float)f.DebtInterest) }.Concat(numbers).ToArray()) with
+                    {
+                        ConsequenceKey = months == 0 ? TextKeys.ConsequenceFinanceNegativeNow : MonthKeys.Of(TextKeys.ConsequenceFinanceNegative, months),
+                        NoteKey = TextKeys.FinanceNegativeNote,   // practice 3: stop in time
+                        FixAfter = landAfter,
+                    };
+                    if (f.OtherModsIncome > 0.0)
+                    {
+                        // 2.7.0 rev 1: the other mods' money still covers part of it: say so after the months (the cause is a list of lines).
+                        negative = negative with
+                        {
+                            CauseKey = TextKeys.DemandFixLines,
+                            CauseArgs = new object[] { 0, 0, new LineList(new[]
+                            {
+                                new TextRef(causeKey, negative.Args.ToArray()),
+                                new TextRef(TextKeys.FinanceWithBenefit, new MoneyArg((float)f.OtherModsIncome)),
+                            }) },
+                        };
+                    }
+                    result.Add(negative);
+                }
             }
 
             if (FinanceMath.IsHighDebt(f))
@@ -65,7 +102,30 @@ namespace CityAdvisor.src.Core.Advising
             {
                 result.Add(IdleCard(f, idle));
             }
+            else if (LandTaxCard(f) is Advice landCard)
+            {
+                result.Add(landCard);   // 2.7.0 G4: the other spare-cash card, only when the idle one does not speak
+            }
             return result;
+        }
+
+        /// <summary>
+        /// 2.7.0 G4: the land tax is above neutral and the cash is spare: a watch card with the cut back to neutral. Only when every
+        /// condition holds: no bankruptcy, no provisional balance, the cash still positive after the cut, and cash above the cushion.
+        /// </summary>
+        private static Advice LandTaxCard(FinanceSnapshot f)
+        {
+            if (f.IsBankrupt || f.Provisional || LandTaxMath.CutToNeutral(f) is not LandTaxCut cut || f.MonthlyCashFlow - cut.Cost < 0.0)
+            {
+                return null;
+            }
+            double cushion = FinanceMath.IdleCushionMonths * (f.ServiceCosts + f.DebtPayment + f.DebtInterest);
+            if (!(f.Balance > cushion))
+            {
+                return null;
+            }
+            return Card("landTax", Severity.Watch, Impact.Economy, TextKeys.FinanceLandTaxTitle, TextKeys.FinanceLandTaxCause, TextKeys.FinanceLandTaxFix,
+                new CentsArg((float)cut.From), new CentsArg((float)cut.To), new MoneyArg((float)cut.Cost), new MoneyArg((float)(f.MonthlyCashFlow - cut.Cost)));
         }
 
         /// <summary>

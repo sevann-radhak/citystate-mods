@@ -34,13 +34,24 @@ namespace CityAdvisor.src.Core.City
         /// <summary>Loan room the game can still give: zero when the automatic loan is off.</summary>
         public static double Room(FinanceSnapshot f) => f.AutoLoan ? f.AutoLoanRoom : 0.0;
 
-        /// <summary>Whole months until cash + loan room is used up. Null when the cash flow is not negative.</summary>
+        /// <summary>
+        /// Whole months until cash + loan room is used up. Null when the cash flow is not negative. 2.7.0 C4: the flow counts the money of
+        /// other mods (OtherModsIncome), so a deficit they cover has no months (see <see cref="CoveredByOtherMods"/>).
+        /// </summary>
         public static int? MonthsOfCash(FinanceSnapshot f)
         {
-            return f.MonthlyCashFlow >= 0 || f.Provisional
+            double flow = f.MonthlyCashFlow + f.OtherModsIncome;
+            return flow >= 0 || f.Provisional
                 ? (int?)null
-                : (int)Math.Floor(Math.Max(0.0, f.Balance + Room(f)) / -f.MonthlyCashFlow);
+                : (int)Math.Floor(Math.Max(0.0, f.Balance + Room(f)) / -flow);
         }
+
+        /// <summary>
+        /// 2.7.0 C4: the game's flow is negative, but the money of other mods makes it 0 or more. No months then: check this before
+        /// <see cref="MonthsOfCash"/>, whose null is not "0 months".
+        /// </summary>
+        public static bool CoveredByOtherMods(FinanceSnapshot f) =>
+            !f.Provisional && f.MonthlyCashFlow < 0 && f.MonthlyCashFlow + f.OtherModsIncome >= 0;
 
         /// <summary>
         /// The monthly interest rate of the debt (E10, 1.3.0): its interest over the debt. Without debt, the base game's 0.5 %.

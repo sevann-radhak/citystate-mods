@@ -12,7 +12,7 @@ namespace CityAdvisor.src.Core.Outcomes
     }
 
     /// <summary>Jobs of one business sector: 0 to 5 = basic retail, offices, industry, advanced retail, offices, industry.</summary>
-    public sealed record SectorJobs(int Sector, float Demand, float TaxRate, int Jobs, float? GameInvestment = null);
+    public sealed record SectorJobs(int Sector, float Demand, float TaxRate, int Jobs, float? GameInvestment = null, float? RateWithLand = null);   // 2.7.0 G5
 
     /// <summary>The labour market, read from the game: the unemployed, the free jobs in businesses and what the sectors ask for.</summary>
     public sealed record JobsSnapshot
@@ -73,5 +73,11 @@ namespace CityAdvisor.src.Core.Outcomes
 
         /// <summary>1.4.0 R9: months since the building was built (World.totalMonths - builtMonth). Null when not read.</summary>
         public int? AgeMonths { get; init; }
+
+        /// <summary>
+        /// 2.7.0 H: the game lets a parking be drawn on this lot: not a house of 1 floor (residential, under 2 floors) and no underground
+        /// garage. False when it could not be read.
+        /// </summary>
+        public bool CanDraw { get; init; }
     }
 }

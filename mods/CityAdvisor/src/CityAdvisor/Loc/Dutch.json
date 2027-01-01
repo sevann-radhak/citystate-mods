@@ -1437,6 +1437,14 @@
       "text": "De traagste straat zonder busbaan ({3} m, {4} autorijstroken) neemt {5}% van de tijd van de lijn.\nDe gemarkeerde straten samen: {6}%. Busbaan nu: {7} van {8} m."
     },
     {
+      "key": "cityadvisor.busadvice.slow.fixMarked",
+      "text": "Leg een busbaan aan op de gemarkeerde straten, of verplaats de lijn naar straten met vrij verkeer."
+    },
+    {
+      "key": "cityadvisor.busadvice.slow.fixMove",
+      "text": "Leid de lijn via straten met vrij verkeer."
+    },
+    {
       "key": "cityadvisor.busadvice.slow.fixHasLane",
       "text": "De gemarkeerde straten hebben al een busbaan. Leid de lijn via straten met vrij verkeer."
     },
@@ -2361,6 +2369,14 @@
       "text": "{0} per kavelvak"
     },
     {
+      "key": "cityadvisor.city.tax.landStep",
+      "text": "Elke stap van 0,1: ongeveer {0} per maand."
+    },
+    {
+      "key": "cityadvisor.city.tax.landAbove",
+      "text": "Boven {0} werkt hij als een hogere belasting."
+    },
+    {
       "key": "cityadvisor.city.tax.nobody",
       "text": "Niemand betaalt deze belasting nu."
     },
@@ -2650,7 +2666,7 @@
     },
     {
       "key": "cityadvisor.help.city.taxes",
-      "text": "<b>Belastingen</b>\nTarief en maandinkomsten van elke klasse; de balk is haar aandeel in de belastinginkomsten.\nHuizen: elk punt minder laat gezinnen meer geld over. Het helpt hen naar de middenklasse, een doel van de volgende sterren.\nBedrijven: lagere belastingen verhogen hun productiviteit, de banen die ze willen en het ondernemersklimaat van de pols."
+      "text": "<b>Belastingen</b>\nTarief en maandinkomsten van elke klasse; de balk is haar aandeel in de belastinginkomsten.\nHuizen: elk punt minder laat gezinnen meer geld over. Het helpt hen naar de middenklasse, een doel van de volgende sterren.\nBedrijven: lagere belastingen verhogen hun productiviteit, de banen die ze willen en het ondernemersklimaat van de pols.\nGrondbelasting: na een wijziging duurt het even voordat de opbrengst is bijgewerkt. Het spel doet dat als het een ronde over de kavels heeft afgerond."
     },
     {
       "key": "cityadvisor.help.pulse",
@@ -2854,11 +2870,11 @@
     },
     {
       "key": "cityadvisor.coach.health.cause",
-      "text": "{0}: {1} punten gezondheid verloren."
+      "text": "Gezondheid: {0}"
     },
     {
       "key": "cityadvisor.coach.health.cause.one",
-      "text": "{0}: {1} punt gezondheid verloren."
+      "text": "Gezondheid: {0}"
     },
     {
       "key": "cityadvisor.coach.part",
@@ -3090,7 +3106,11 @@
     },
     {
       "key": "cityadvisor.alert.parking.fix",
-      "text": "Gebruik straten met parkeren op de stoep of zet een buslijn in de buurt: minder auto's."
+      "text": "Gebruik straten waar auto's op de rijbaan parkeren, of zet een buslijn in de buurt: minder auto's."
+    },
+    {
+      "key": "cityadvisor.alert.parking.fixDraw",
+      "text": "Gebruik \"{3}\" op het gebouw en daarna \"{4}\" en \"{5}\": de mensen blijven. Dit kan niet bij huizen met één verdieping. Of gebruik straten waar auto's op de rijbaan parkeren, of zet een buslijn in de buurt."
     },
     {
       "key": "cityadvisor.alert.access.title",
@@ -4366,7 +4386,7 @@
     },
     {
       "key": "cityadvisor.demand.abandon.fixHigh",
-      "text": "Zoneer geen woningen met hoog inkomen meer. Ze komen alleen van gezinnen die een klasse omhoog gaan: verhoog de welvaart van woningen met middelhoog inkomen."
+      "text": "Zoneer geen woningen met hoog inkomen meer. Hoog inkomen komt niet van buiten: breng de welvaart van je woningen boven 70."
     },
     {
       "key": "cityadvisor.fix.expandFinal",
@@ -4854,7 +4874,7 @@
     },
     {
       "key": "cityadvisor.class.highNote",
-      "text": "Hoog inkomen komt niet van buiten. Het groeit alleen als woningen met middeninkomen welvaart 71 halen."
+      "text": "Hoog inkomen komt niet van buiten. Het ontstaat als je inwoners rijk worden: welvaart boven 70, in elke woning. Er is ook vraag nodig, genoeg grondwaarde en ruimte voor het gebouw."
     },
     {
       "key": "cityadvisor.class.help",
@@ -5934,11 +5954,11 @@
     },
     {
       "key": "cityadvisor.ferry.noRoute.cause",
-      "text": "De boot kan niet over het water van de ene steiger naar de andere."
+      "text": "De boot kan niet alle steigers over het water bereiken."
     },
     {
       "key": "cityadvisor.ferry.noRoute.fix",
-      "text": "Verplaats een steiger naar water dat met de andere steiger verbonden is."
+      "text": "Zet elke steiger aan water dat met de andere verbonden is, of verwijder de afgesneden steiger."
     },
     {
       "key": "cityadvisor.ferry.noStreet.title",
@@ -5962,7 +5982,7 @@
     },
     {
       "key": "cityadvisor.ferry.noRiders.fix",
-      "text": "Zet de ene steiger dicht bij woningen en de andere dicht bij banen, of verwijder de lijn."
+      "text": "Zet steigers dicht bij woningen en banen, of verwijder de lijn."
     },
     {
       "key": "cityadvisor.ferry.interval",
@@ -6059,6 +6079,62 @@
     {
       "key": "cityadvisor.paper.noConcern",
       "text": "Niets ernstigs dit jaar."
+    },
+    {
+      "key": "cityadvisor.achievements.title",
+      "text": "Prestaties van de stad"
+    },
+    {
+      "key": "cityadvisor.achievements.level",
+      "text": "Hoogste burgemeesterniveau {0}: {1}"
+    },
+    {
+      "key": "cityadvisor.achievements.money",
+      "text": "{0} per maand"
+    },
+    {
+      "key": "cityadvisor.achievements.building",
+      "text": "{0}: in aanbouw, {1}%"
+    },
+    {
+      "key": "cityadvisor.achievements.buildingPlain",
+      "text": "{0}: in aanbouw"
+    },
+    {
+      "key": "cityadvisor.achievements.monuments",
+      "text": "Monumenten: {0}"
+    },
+    {
+      "key": "cityadvisor.achievements.landmarks",
+      "text": "Iconische gebouwen: {0}"
+    },
+    {
+      "key": "cityadvisor.achievements.help",
+      "text": "Deze gegevens komen van je andere mods. City Advisor toont ze alleen. Het bedrag per maand gaat naar je kas. Het staat niet in de maandelijkse balans van het spel."
+    },
+    {
+      "key": "cityadvisor.finance.covered",
+      "text": "Je andere mods betalen {0} per maand en dekken dit tekort."
+    },
+    {
+      "key": "cityadvisor.finance.landRaise",
+      "text": "Ook mogelijk: verhoog de grondbelasting van {0} naar {1}: ongeveer +{2} per maand. Boven {3} werkt het als een hogere belasting, vooral op grote kavels met weinig mensen."
+    },
+    {
+      "key": "cityadvisor.finance.landTax.title",
+      "text": "De grondbelasting is hoog en je hebt geld over"
+    },
+    {
+      "key": "cityadvisor.finance.landTax.cause",
+      "text": "Hij is {0} per kavelvak. Boven {1} werkt hij als een hogere belasting voor woningen en bedrijven."
+    },
+    {
+      "key": "cityadvisor.finance.landTax.fix",
+      "text": "Verlaag hem in het Budgetvenster naar {1}. Dat kost ongeveer {2} per maand. Je saldo wordt dan ongeveer {3} per maand."
+    },
+    {
+      "key": "cityadvisor.paper.others",
+      "text": "Prestaties en branden"
     },
     {
       "key": "cityadvisor.paper.noEvents",
@@ -6398,11 +6474,11 @@
     },
     {
       "key": "cityadvisor.cable.noRoute.cause",
-      "text": "De kabel kan niet van het ene station naar het andere."
+      "text": "De kabelbaan kan niet bij alle stations komen."
     },
     {
       "key": "cityadvisor.cable.noRoute.fix",
-      "text": "Verplaats een station."
+      "text": "Wijzig de stations van de lijn, of verwijder de lijn."
     },
     {
       "key": "cityadvisor.cable.noStreet.title",
@@ -6418,7 +6494,7 @@
     },
     {
       "key": "cityadvisor.cable.noRiders.fix",
-      "text": "Zet het ene station dicht bij woningen en het andere dicht bij banen, of verwijder de lijn."
+      "text": "Zet stations dicht bij woningen en dicht bij banen, of verwijder de lijn."
     },
     {
       "key": "cityadvisor.cable.story",
@@ -6487,6 +6563,14 @@
     {
       "key": "cityadvisor.paper.event.otherLine",
       "text": "Nieuwe lijn: {0}."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v270.achievements.title",
+      "text": "Prestaties en scholen"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v270.achievements.body",
+      "text": "Medailles van mijn optionele mod City Challenges. Privéscholen op de kaart."
     },
     {
       "key": "cityadvisor.whatsnew.v260.zones.title",
@@ -6711,6 +6795,10 @@
     {
       "key": "cityadvisor.zone.block.waitGame",
       "text": "Wachten op het spel. De plekken komen als de stad draait."
+    }
+    ,{
+      "key": "cityadvisor.finance.withBenefit",
+      "text": "Met {0} per maand van je andere mods."
     }
   ]
 }

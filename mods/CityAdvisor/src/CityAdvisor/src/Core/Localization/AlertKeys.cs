@@ -47,6 +47,8 @@ namespace CityAdvisor.src.Core.Localization
         public const string ParkingTitle = Prefix + "parking.title";
         public const string ParkingCause = Prefix + "parking.cause";
         public const string ParkingFix = Prefix + "parking.fix";
+        /// <summary>2.7.0 H: the parking can be drawn: edit the building first, then the two buttons (GameTextRef).</summary>
+        public const string ParkingFixDraw = Prefix + "parking.fixDraw";
 
         public const string AccessTitle = Prefix + "access.title";
         public const string AccessCause = Prefix + "access.cause";
@@ -81,7 +83,7 @@ namespace CityAdvisor.src.Core.Localization
                     JobsCause, JobsFixZone, JobsFixTax, JobsFixTaxOnly, JobsFixRoute, JobsSector, JobsGrowthTitle, JobsStopTitle, JobsNoteSmall,
                     JobsGrowthFixZone, JobsGrowthFixRoute,
                     WorkersCause, WorkersFix, WorkersJobless, WorkersCauseHired, WorkersFixWait, WorkersFixRoute, WorkersFixNew,
-                    LandCause, LandFixSecurity, LandFixAir, LandFixRoad, LandNote, LandOtherMod, ParkingCause, ParkingFix, AccessCause, AccessFix,
+                    LandCause, LandFixSecurity, LandFixAir, LandFixRoad, LandNote, LandOtherMod, ParkingCause, ParkingFix, ParkingFixDraw, AccessCause, AccessFix,
                     FloodCause, FloodFix, PartSecurity, PartAir, PartRoad,
                 };
                 foreach (string title in Titles)

@@ -74,15 +74,16 @@ namespace CityAdvisor.Tests
         [Fact]
         public void TheFourRowsOfTheReleaseShowTheirCards()
         {
-            // 2.6.0: 2.5.1 -> the zones card only; 2.5.0 -> that card and the ferries; 2.4.0 and older -> the three newest cards.
-            Assert.Equal(new[] { TextKeys.WhatsNewV260ZonesTitle }, WhatsNew.CardsFor("2.5.1").Select(c => c.TitleKey));
-            Assert.Equal(new[] { TextKeys.WhatsNewV260ZonesTitle, TextKeys.WhatsNewV251TransitTitle }, WhatsNew.CardsFor("2.5.0").Select(c => c.TitleKey));
-            Assert.Equal(new[] { TextKeys.WhatsNewV260ZonesTitle, TextKeys.WhatsNewV251TransitTitle, TextKeys.WhatsNewV250PaperTitle }, WhatsNew.CardsFor("2.4.0").Select(c => c.TitleKey));
-            Assert.Equal(new[] { TextKeys.WhatsNewV260ZonesTitle, TextKeys.WhatsNewV251TransitTitle, TextKeys.WhatsNewV250PaperTitle }, WhatsNew.CardsFor("2.3.0").Select(c => c.TitleKey));
-            Assert.Equal(new[] { TextKeys.WhatsNewV260ZonesTitle, TextKeys.WhatsNewV251TransitTitle, TextKeys.WhatsNewV250PaperTitle }, WhatsNew.CardsFor("2.2.1").Select(c => c.TitleKey));
-            Assert.Equal(new[] { TextKeys.WhatsNewV260ZonesTitle, TextKeys.WhatsNewV251TransitTitle, TextKeys.WhatsNewV250PaperTitle }, WhatsNew.CardsFor("2.2.0").Select(c => c.TitleKey));
-            Assert.Equal(new[] { TextKeys.WhatsNewV260ZonesTitle, TextKeys.WhatsNewV251TransitTitle, TextKeys.WhatsNewV250PaperTitle }, WhatsNew.CardsFor("2.1.0").Select(c => c.TitleKey));
-            Assert.Equal(new[] { TextKeys.WhatsNewV260ZonesTitle, TextKeys.WhatsNewV251TransitTitle, TextKeys.WhatsNewV250PaperTitle },
+            // 2.7.0: 2.6.0 -> the achievements card only; 2.5.1 -> that card and the zones; 2.5.0 and older -> the three newest cards.
+            Assert.Equal(new[] { TextKeys.WhatsNewV270AchievementsTitle }, WhatsNew.CardsFor("2.6.0").Select(c => c.TitleKey));
+            Assert.Equal(new[] { TextKeys.WhatsNewV270AchievementsTitle, TextKeys.WhatsNewV260ZonesTitle }, WhatsNew.CardsFor("2.5.1").Select(c => c.TitleKey));
+            Assert.Equal(new[] { TextKeys.WhatsNewV270AchievementsTitle, TextKeys.WhatsNewV260ZonesTitle, TextKeys.WhatsNewV251TransitTitle }, WhatsNew.CardsFor("2.5.0").Select(c => c.TitleKey));
+            Assert.Equal(new[] { TextKeys.WhatsNewV270AchievementsTitle, TextKeys.WhatsNewV260ZonesTitle, TextKeys.WhatsNewV251TransitTitle }, WhatsNew.CardsFor("2.4.0").Select(c => c.TitleKey));
+            Assert.Equal(new[] { TextKeys.WhatsNewV270AchievementsTitle, TextKeys.WhatsNewV260ZonesTitle, TextKeys.WhatsNewV251TransitTitle }, WhatsNew.CardsFor("2.3.0").Select(c => c.TitleKey));
+            Assert.Equal(new[] { TextKeys.WhatsNewV270AchievementsTitle, TextKeys.WhatsNewV260ZonesTitle, TextKeys.WhatsNewV251TransitTitle }, WhatsNew.CardsFor("2.2.1").Select(c => c.TitleKey));
+            Assert.Equal(new[] { TextKeys.WhatsNewV270AchievementsTitle, TextKeys.WhatsNewV260ZonesTitle, TextKeys.WhatsNewV251TransitTitle }, WhatsNew.CardsFor("2.2.0").Select(c => c.TitleKey));
+            Assert.Equal(new[] { TextKeys.WhatsNewV270AchievementsTitle, TextKeys.WhatsNewV260ZonesTitle, TextKeys.WhatsNewV251TransitTitle }, WhatsNew.CardsFor("2.1.0").Select(c => c.TitleKey));
+            Assert.Equal(new[] { TextKeys.WhatsNewV270AchievementsTitle, TextKeys.WhatsNewV260ZonesTitle, TextKeys.WhatsNewV251TransitTitle },
                 WhatsNew.CardsFor("2.0.0").Select(c => c.TitleKey));
         }
 

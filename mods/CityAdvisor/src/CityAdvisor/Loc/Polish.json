@@ -1437,6 +1437,14 @@
       "text": "Najwolniejsza ulica bez pasa autobusowego ({3} m, {4} pasów dla aut) zabiera {5}% czasu linii.\nZaznaczone ulice razem: {6}%. Pas autobusowy teraz: {7} z {8} m."
     },
     {
+      "key": "cityadvisor.busadvice.slow.fixMarked",
+      "text": "Zrób buspas na zaznaczonych ulicach albo przenieś linię na ulice z wolnym ruchem."
+    },
+    {
+      "key": "cityadvisor.busadvice.slow.fixMove",
+      "text": "Poprowadź linię ulicami o swobodnym ruchu."
+    },
+    {
       "key": "cityadvisor.busadvice.slow.fixHasLane",
       "text": "Zaznaczone ulice mają już pas autobusowy. Poprowadź linię ulicami o swobodnym ruchu."
     },
@@ -2361,6 +2369,14 @@
       "text": "{0} za pole działki"
     },
     {
+      "key": "cityadvisor.city.tax.landStep",
+      "text": "Każdy krok 0,1: około {0} miesięcznie."
+    },
+    {
+      "key": "cityadvisor.city.tax.landAbove",
+      "text": "Powyżej {0} działa jak wyższy podatek."
+    },
+    {
       "key": "cityadvisor.city.tax.nobody",
       "text": "Nikt teraz nie płaci tego podatku."
     },
@@ -2650,7 +2666,7 @@
     },
     {
       "key": "cityadvisor.help.city.taxes",
-      "text": "<b>Podatki</b>\nStawka i miesięczny przychód każdej klasy; pasek to jej udział w przychodach z podatków.\nDomy: każdy punkt mniej zostawia rodzinom więcej pieniędzy. Pomaga im wejść do klasy średniej, celu kolejnych gwiazdek.\nFirmy: niższe podatki podnoszą ich produktywność, liczbę miejsc pracy, których szukają, i warunki dla biznesu w pulsie."
+      "text": "<b>Podatki</b>\nStawka i miesięczny przychód każdej klasy; pasek to jej udział w przychodach z podatków.\nDomy: każdy punkt mniej zostawia rodzinom więcej pieniędzy. Pomaga im wejść do klasy średniej, celu kolejnych gwiazdek.\nFirmy: niższe podatki podnoszą ich produktywność, liczbę miejsc pracy, których szukają, i warunki dla biznesu w pulsie.\nPodatek od gruntu: po zmianie dochód aktualizuje się z opóźnieniem. Gra robi to po zakończeniu obiegu po działkach."
     },
     {
       "key": "cityadvisor.help.pulse",
@@ -2854,11 +2870,11 @@
     },
     {
       "key": "cityadvisor.coach.health.cause",
-      "text": "{0}: utracone punkty zdrowia: {1}."
+      "text": "Zdrowie: {0}"
     },
     {
       "key": "cityadvisor.coach.health.cause.one",
-      "text": "{0}: utracone punkty zdrowia: {1}."
+      "text": "Zdrowie: {0}"
     },
     {
       "key": "cityadvisor.coach.part",
@@ -3090,7 +3106,11 @@
     },
     {
       "key": "cityadvisor.alert.parking.fix",
-      "text": "Użyj ulic z parkowaniem na chodniku albo postaw linię autobusową w pobliżu: mniej aut."
+      "text": "Użyj ulic, na których auta parkują na jezdni, albo postaw linię autobusową w pobliżu: mniej aut."
+    },
+    {
+      "key": "cityadvisor.alert.parking.fixDraw",
+      "text": "Na budynku użyj „{3}”, potem „{4}” i „{5}”: jego mieszkańcy zostaną. Nie da się tego zrobić przy domach parterowych. Albo użyj ulic, na których auta parkują na jezdni, albo postaw linię autobusową w pobliżu."
     },
     {
       "key": "cityadvisor.alert.access.title",
@@ -4366,7 +4386,7 @@
     },
     {
       "key": "cityadvisor.demand.abandon.fixHigh",
-      "text": "Nie wyznaczaj już stref na domy o wysokich dochodach. Powstają tylko z rodzin, które awansują: podnieś zamożność domów o średnich dochodach."
+      "text": "Nie wyznaczaj już stref na domy o wysokich dochodach. Wysokie dochody nie przychodzą z zewnątrz: podnieś zamożność domów powyżej 70."
     },
     {
       "key": "cityadvisor.fix.expandFinal",
@@ -4854,7 +4874,7 @@
     },
     {
       "key": "cityadvisor.class.highNote",
-      "text": "Wysokie dochody nie przychodzą z zewnątrz. Rosną tylko wtedy, gdy domy o średnich dochodach osiągną zamożność 71."
+      "text": "Wysokie dochody nie przychodzą z zewnątrz. Pojawiają się, gdy mieszkańcy się bogacą: zamożność powyżej 70, w dowolnym domu. Potrzebne są też popyt, odpowiednia wartość gruntu i miejsce na budynek."
     },
     {
       "key": "cityadvisor.class.help",
@@ -5934,11 +5954,11 @@
     },
     {
       "key": "cityadvisor.ferry.noRoute.cause",
-      "text": "Łódź nie może przepłynąć z jednej przystani do drugiej."
+      "text": "Łódź nie może dopłynąć do wszystkich przystani."
     },
     {
       "key": "cityadvisor.ferry.noRoute.fix",
-      "text": "Przenieś przystań nad wodę połączoną z drugą przystanią."
+      "text": "Postaw każdą przystań nad wodą połączoną z pozostałymi albo usuń odciętą przystań."
     },
     {
       "key": "cityadvisor.ferry.noStreet.title",
@@ -5962,7 +5982,7 @@
     },
     {
       "key": "cityadvisor.ferry.noRiders.fix",
-      "text": "Przenieś jedną przystań bliżej domów, a drugą bliżej miejsc pracy, albo usuń linię."
+      "text": "Postaw przystanie blisko domów i miejsc pracy albo usuń linię."
     },
     {
       "key": "cityadvisor.ferry.interval",
@@ -6059,6 +6079,62 @@
     {
       "key": "cityadvisor.paper.noConcern",
       "text": "Nic poważnego w tym roku."
+    },
+    {
+      "key": "cityadvisor.achievements.title",
+      "text": "Osiągnięcia miasta"
+    },
+    {
+      "key": "cityadvisor.achievements.level",
+      "text": "Najwyższy poziom burmistrza {0}: {1}"
+    },
+    {
+      "key": "cityadvisor.achievements.money",
+      "text": "{0} miesięcznie"
+    },
+    {
+      "key": "cityadvisor.achievements.building",
+      "text": "{0}: w budowie, {1}%"
+    },
+    {
+      "key": "cityadvisor.achievements.buildingPlain",
+      "text": "{0}: w budowie"
+    },
+    {
+      "key": "cityadvisor.achievements.monuments",
+      "text": "Pomniki: {0}"
+    },
+    {
+      "key": "cityadvisor.achievements.landmarks",
+      "text": "Słynne budynki: {0}"
+    },
+    {
+      "key": "cityadvisor.achievements.help",
+      "text": "Te dane pochodzą z innych modów. City Advisor tylko je pokazuje. Miesięczna kwota trafia do kasy. Nie ma jej w miesięcznym bilansie gry."
+    },
+    {
+      "key": "cityadvisor.finance.covered",
+      "text": "Twoje inne mody płacą {0} miesięcznie i pokrywają ten deficyt."
+    },
+    {
+      "key": "cityadvisor.finance.landRaise",
+      "text": "Możesz też podnieść podatek od gruntu z {0} do {1}: około +{2} miesięcznie. Powyżej {3} działa jak wyższy podatek, najbardziej na dużych działkach z małą liczbą ludzi."
+    },
+    {
+      "key": "cityadvisor.finance.landTax.title",
+      "text": "Podatek od gruntu jest wysoki, a masz wolne pieniądze"
+    },
+    {
+      "key": "cityadvisor.finance.landTax.cause",
+      "text": "Wynosi {0} za pole działki. Powyżej {1} działa jak wyższy podatek dla domów i firm."
+    },
+    {
+      "key": "cityadvisor.finance.landTax.fix",
+      "text": "W oknie Budżet obniż go do {1}. Kosztuje to około {2} miesięcznie. Bilans wyniesie wtedy około {3} miesięcznie."
+    },
+    {
+      "key": "cityadvisor.paper.others",
+      "text": "Osiągnięcia i pożary"
     },
     {
       "key": "cityadvisor.paper.noEvents",
@@ -6398,11 +6474,11 @@
     },
     {
       "key": "cityadvisor.cable.noRoute.cause",
-      "text": "Lina nie może przejść z jednej stacji do drugiej."
+      "text": "Kolej linowa nie może dojechać do wszystkich stacji."
     },
     {
       "key": "cityadvisor.cable.noRoute.fix",
-      "text": "Przenieś stację."
+      "text": "Zmień stacje linii albo usuń linię."
     },
     {
       "key": "cityadvisor.cable.noStreet.title",
@@ -6418,7 +6494,7 @@
     },
     {
       "key": "cityadvisor.cable.noRiders.fix",
-      "text": "Przenieś jedną stację bliżej domów, a drugą bliżej miejsc pracy, albo usuń linię."
+      "text": "Postaw stacje blisko domów i blisko miejsc pracy albo usuń linię."
     },
     {
       "key": "cityadvisor.cable.story",
@@ -6487,6 +6563,14 @@
     {
       "key": "cityadvisor.paper.event.otherLine",
       "text": "Nowa linia: {0}."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v270.achievements.title",
+      "text": "Osiągnięcia i szkoły"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v270.achievements.body",
+      "text": "Medale z mojego opcjonalnego moda City Challenges. Szkoły prywatne na mapie."
     },
     {
       "key": "cityadvisor.whatsnew.v260.zones.title",
@@ -6711,6 +6795,10 @@
     {
       "key": "cityadvisor.zone.block.waitGame",
       "text": "Czekam na grę. Miejsca pojawią się, gdy miasto ruszy."
+    }
+    ,{
+      "key": "cityadvisor.finance.withBenefit",
+      "text": "Z {0} miesięcznie z innych modów."
     }
   ]
 }

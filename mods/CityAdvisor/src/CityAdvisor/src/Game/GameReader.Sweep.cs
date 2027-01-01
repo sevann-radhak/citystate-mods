@@ -852,6 +852,7 @@ namespace CityAdvisor.src.Game
                         Jobs = lu.data.jobs,
                         Workers = lu.data.workers,
                         AgeMonths = World._ != null ? World._.totalMonths - lu.data.builtMonth : null,
+                        CanDraw = CanDrawParking(lu),
                     });
                 }
             }
@@ -861,6 +862,24 @@ namespace CityAdvisor.src.Game
                 alertLots.Clear();
             }
             s.AlertLots = alertLots;
+        }
+
+        /// <summary>
+        /// 2.7.0 H: a house (residential with fewer than 2 real floors) and a lot with an underground garage cannot take a drawn parking.
+        /// A read that fails says false: the advice then names no buttons.
+        /// </summary>
+        private static bool CanDrawParking(LotUnit lu)
+        {
+            try
+            {
+                var estate = (EstateType)lu.data.estate;
+                bool house = (estate == EstateType.LC || estate == EstateType.MC || estate == EstateType.UC) && lu.data.floorsReal < 2;
+                return !house && !lu.RequireUndergroundParking();
+            }
+            catch (System.Exception)
+            {
+                return false;
+            }
         }
 
         /// <summary>The labour market: the unemployed, the free jobs of businesses, the demand and tax of the six sectors and the people of the three classes. Null on any error.</summary>
@@ -885,7 +904,7 @@ namespace CityAdvisor.src.Game
                 for (int k = 0; k < Sectors.Length; k++)
                 {
                     Estate data = estates.Get(Sectors[k]);
-                    list.Add(new SectorJobs(k, data.demand, data.taxRate, s.SectorJobs[k], CityOverviewReader.InvestmentOf(Sectors[k])));
+                    list.Add(new SectorJobs(k, data.demand, data.taxRate, s.SectorJobs[k], CityOverviewReader.InvestmentOf(Sectors[k]), CityOverviewReader.RateWithLandOf(data)));
                 }
 
                 int workforce = (int)world.activeWorkforce;

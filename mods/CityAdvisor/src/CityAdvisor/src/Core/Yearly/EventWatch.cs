@@ -33,6 +33,9 @@ namespace CityAdvisor.src.Core.Yearly
         public int? Built { get; }
     }
 
+    /// <summary>2.7.0 CA-5: the places of a line of another mod, in metres. Closing: the player removed it and its last vehicles finish.</summary>
+    public sealed record WatchedLine(string Key, CityAdvisor.src.Core.Transit.TransitMode Mode, bool Closing, IReadOnlyList<(int X, int Z)> Stops);
+
     /// <summary>The city in one month, for <see cref="EventWatch"/>. A null list was not read: its part waits for the next month.</summary>
     public sealed record WatchInput
     {
@@ -47,6 +50,9 @@ namespace CityAdvisor.src.Core.Yearly
 
         /// <summary>2.5.1: which build of the other mod gave <see cref="Ferries"/> (OutsideTransit.Source). Null: not known.</summary>
         public string FerrySource { get; init; }
+
+        /// <summary>2.7.0 CA-5: the stops of <see cref="Ferries"/>. Null: not known.</summary>
+        public IReadOnlyList<WatchedLine> FerryPlaces { get; init; }
 
         public int? Residents { get; init; }
 
@@ -96,6 +102,9 @@ namespace CityAdvisor.src.Core.Yearly
         /// <summary>2.5.1: the source of the last ferry list (OutsideTransit.Source). A change of it means a new build of the other mod: its lines are noted, not told as news.</summary>
         public string FerrySource { get; private set; }
 
+        // 2.7.0 CA-5: the stops of the last ferry list. Not in the save file: after a load the first look has none to compare.
+        private IReadOnlyList<WatchedLine> ferryPlaces;
+
         /// <summary>The highest mark of residents passed. Null before the first look.</summary>
         public int? Mark { get; set; }
         public bool HadDebt { get; set; }
@@ -121,6 +130,7 @@ namespace CityAdvisor.src.Core.Yearly
             Lines = lines != null ? new HashSet<int>(lines) : null;
             Ferries = ferries != null ? new HashSet<string>(ferries) : null;
             FerrySource = ferrySource;
+            ferryPlaces = null;
         }
 
         /// <summary>The months are not next to each other: the old notes cannot be compared. The mark and the types seen stay.</summary>
@@ -131,6 +141,7 @@ namespace CityAdvisor.src.Core.Yearly
             Lines = null;
             Ferries = null;
             FerrySource = null;
+            ferryPlaces = null;
             HadDebt = false;
             Bankrupt = false;
             MonthsInRed = 0;
@@ -259,8 +270,9 @@ namespace CityAdvisor.src.Core.Yearly
             bool trusted = Ferries != null && now.FerrySource == FerrySource;
             if (trusted)
             {
+                HashSet<string> rebuilt = Rebuilt(now);
                 // One list of known keys for every kind: a line that 2.5.0 noted as a ferry is not news again as a cable car.
-                foreach ((string key, int number, string name, CityAdvisor.src.Core.Transit.TransitMode mode) in now.Ferries.Where(f => !Ferries.Contains(f.Key)))
+                foreach ((string key, int number, string name, CityAdvisor.src.Core.Transit.TransitMode mode) in now.Ferries.Where(f => !Ferries.Contains(f.Key) && !rebuilt.Contains(f.Key)))
                 {
                     CityEventKind kind = mode == CityAdvisor.src.Core.Transit.TransitMode.CableCar ? CityEventKind.NewCableCar
                         : mode == CityAdvisor.src.Core.Transit.TransitMode.OtherLine ? CityEventKind.NewOtherLine
@@ -270,7 +282,34 @@ namespace CityAdvisor.src.Core.Yearly
             }
             Ferries = new HashSet<string>(now.Ferries.Select(f => f.Key));
             FerrySource = now.FerrySource;
+            ferryPlaces = now.FerryPlaces;
         }
+
+        /// <summary>
+        /// 2.7.0 CA-5: the new keys that are an old line with other stops. The other mod can give a new id to a line when the player removes or
+        /// adds a stop: the old key is gone or closing in the same look, and the two share two stops or more. Each old line counts once.
+        /// </summary>
+        private HashSet<string> Rebuilt(WatchInput now)
+        {
+            var result = new HashSet<string>();
+            if (ferryPlaces == null || now.FerryPlaces == null)
+            {
+                return result;
+            }
+            List<WatchedLine> gone = ferryPlaces.Where(o => !o.Closing && !now.FerryPlaces.Any(n => n.Key == o.Key && !n.Closing)).ToList();
+            foreach (WatchedLine line in now.FerryPlaces.Where(n => !n.Closing && !Ferries.Contains(n.Key)))
+            {
+                WatchedLine old = gone.FirstOrDefault(o => o.Mode == line.Mode && o.Stops.Count(a => line.Stops.Any(b => Near(a, b))) >= 2);
+                if (old != null)
+                {
+                    gone.Remove(old);
+                    result.Add(line.Key);
+                }
+            }
+            return result;
+        }
+
+        private static bool Near((int X, int Z) a, (int X, int Z) b) => Math.Abs(a.X - b.X) <= SamePlace && Math.Abs(a.Z - b.Z) <= SamePlace;
 
         private void LookAtResidents(WatchInput now)
         {

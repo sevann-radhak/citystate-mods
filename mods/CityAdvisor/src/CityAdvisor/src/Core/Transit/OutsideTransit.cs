@@ -2,6 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using CityAdvisor.src.Core.Outcomes;
+using CityAdvisor.src.Core.Outside;
+using static CityAdvisor.src.Core.Outside.OutsideValues;
 
 namespace CityAdvisor.src.Core.Transit
 {
@@ -30,7 +32,7 @@ namespace CityAdvisor.src.Core.Transit
         public const int MaxLines = 200;
         public const int MaxStops = 50;
         public const int MaxPoints = 5000;
-        public const int MaxName = 40;
+        public const int MaxName = OutsideValues.MaxName;
 
         /// <summary>2.5.1: the most letters of the reason a line gives.</summary>
         public const int MaxReason = 120;
@@ -305,8 +307,8 @@ namespace CityAdvisor.src.Core.Transit
                 ModId = modId,
                 State = state,
                 Name = NameOf(d),
-                StyleName = TextOf(d, "styleName", MaxName),
-                ReasonText = TextOf(d, "reasonText", MaxReason),
+                StyleName = Text(d, "styleName", MaxName),
+                ReasonText = Text(d, "reasonText", MaxReason),
                 Shape = new TransitLine
                 {
                     Id = shapeId,
@@ -411,45 +413,7 @@ namespace CityAdvisor.src.Core.Transit
             }
         }
 
-        /// <summary>One line without tags, at most <see cref="MaxName"/> letters. Null when nothing is left.</summary>
-        private static string NameOf(IDictionary<string, object> d) => TextOf(d, "name", MaxName);
-
-        /// <summary>2.5.1: one line of text from a key, without tags or controls, at most <paramref name="max"/> letters. Null when nothing is left.</summary>
-        private static string TextOf(IDictionary<string, object> d, string key, int max)
-        {
-            if (!(Get(d, key) is string text))
-            {
-                return null;
-            }
-            string line = new string(text.Where(c => c != '<' && c != '>' && c != '\\').Select(c => char.IsControl(c) ? ' ' : c).ToArray()).Trim();
-            return line.Length == 0 ? null : line.Length > max ? line.Substring(0, max - 1) + "…" : line;
-        }
-
         private static float Part(double value) => (float)Math.Max(0.0, Math.Min(1.0, value));
-
-        private static object Get(IDictionary<string, object> d, string key) => d.TryGetValue(key, out object value) ? value : null;
-
-        private static double? Number(IDictionary<string, object> d, string key)
-        {
-            double value;
-            switch (Get(d, key))
-            {
-                case int i: value = i; break;
-                case long l: value = l; break;
-                case float f: value = f; break;
-                case double db: value = db; break;
-                default: return null;
-            }
-            return double.IsNaN(value) || double.IsInfinity(value) ? (double?)null : value;
-        }
-
-        private static double? Positive(IDictionary<string, object> d, string key) => Number(d, key) is double value && value >= 0.0 ? value : (double?)null;
-
-        private static int? Whole(IDictionary<string, object> d, string key) =>
-            Number(d, key) is double value && value == Math.Floor(value) && value >= int.MinValue && value <= int.MaxValue ? (int)value : (int?)null;
-
-        private static int? Count(IDictionary<string, object> d, string key) =>
-            Positive(d, key) is double value && value <= int.MaxValue ? (int)Math.Round(value) : (int?)null;
 
         private void LogOnce(string modId, Exception e)
         {

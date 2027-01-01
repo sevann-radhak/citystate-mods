@@ -58,21 +58,21 @@ namespace CityAdvisor.Tests
         [InlineData("")]
         public void EveryOlderPlayerSeesTheThreeNewestCards(string lastSeen)
         {
-            // 2.6.0: the zones and parks card, then the ferries and cable cars of 2.5.1 and the paper of 2.5.0 (the window keeps three cards).
-            Assert.Equal(new[] { TextKeys.WhatsNewV260ZonesTitle, TextKeys.WhatsNewV251TransitTitle, TextKeys.WhatsNewV250PaperTitle }, WhatsNew.CardsFor(lastSeen).Select(c => c.TitleKey));
+            // 2.7.0: the achievements card, then the zones and parks of 2.6.0 and the ferries and cable cars of 2.5.1 (the window keeps three cards).
+            Assert.Equal(new[] { TextKeys.WhatsNewV270AchievementsTitle, TextKeys.WhatsNewV260ZonesTitle, TextKeys.WhatsNewV251TransitTitle }, WhatsNew.CardsFor(lastSeen).Select(c => c.TitleKey));
         }
 
         [Fact]
         public void APlayerOfTwoOneSeesThreeCards()
         {
-            Assert.Equal(new[] { TextKeys.WhatsNewV260ZonesTitle, TextKeys.WhatsNewV251TransitTitle, TextKeys.WhatsNewV250PaperTitle }, WhatsNew.CardsFor("2.1.0").Select(c => c.TitleKey));
+            Assert.Equal(new[] { TextKeys.WhatsNewV270AchievementsTitle, TextKeys.WhatsNewV260ZonesTitle, TextKeys.WhatsNewV251TransitTitle }, WhatsNew.CardsFor("2.1.0").Select(c => c.TitleKey));
         }
 
         [Fact]
         public void APlayerOfTwoTwoSeesThePaperTheFerriesAndTheGuide()
         {
             // Three main cards, so the small card of the mouse (MaxMainCards = 1) is left out.
-            Assert.Equal(new[] { TextKeys.WhatsNewV260ZonesTitle, TextKeys.WhatsNewV251TransitTitle, TextKeys.WhatsNewV250PaperTitle }, WhatsNew.CardsFor("2.2.0").Select(c => c.TitleKey));
+            Assert.Equal(new[] { TextKeys.WhatsNewV270AchievementsTitle, TextKeys.WhatsNewV260ZonesTitle, TextKeys.WhatsNewV251TransitTitle }, WhatsNew.CardsFor("2.2.0").Select(c => c.TitleKey));
         }
 
         [Fact]
@@ -84,13 +84,13 @@ namespace CityAdvisor.Tests
         }
 
         [Fact]
-        public void APlayerOfTwoFiveOneSeesOnlyTheNewCard()
+        public void APlayerOfTwoFiveOneSeesTheNewCardAndTheZones()
         {
-            Assert.Equal(new[] { TextKeys.WhatsNewV260ZonesTitle }, WhatsNew.CardsFor("2.5.1").Select(c => c.TitleKey));
+            Assert.Equal(new[] { TextKeys.WhatsNewV270AchievementsTitle, TextKeys.WhatsNewV260ZonesTitle }, WhatsNew.CardsFor("2.5.1").Select(c => c.TitleKey));
         }
 
         [Theory]
-        [InlineData("2.6.0")]
+        [InlineData("2.7.0")]
         public void APlayerWhoSawThisVersionSeesNothing(string lastSeen)
         {
             Assert.Empty(WhatsNew.CardsFor(lastSeen));

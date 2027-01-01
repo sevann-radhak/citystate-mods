@@ -206,10 +206,10 @@ namespace CityAdvisor.src.Core.Advising
                 else
                 {
                     SectorJobs dearest = jobs.Sectors.OrderByDescending(s => s.TaxRate).First();
-                    fix = FinanceMath.InvestmentMatches(dearest.GameInvestment, dearest.TaxRate) == false ? AlertKeys.JobsFixTaxOnly : AlertKeys.JobsFixTax;
+                    fix = FinanceMath.InvestmentMatches(dearest.GameInvestment, dearest.RateWithLand ?? dearest.TaxRate) == false ? AlertKeys.JobsFixTaxOnly : AlertKeys.JobsFixTax;
                     taxSector = new TextRef(AlertKeys.Sector(dearest.Sector));
                     taxRate = dearest.TaxRate;
-                    perPoint = Rounding.Whole(AlertMath.JobsPerTaxPoint(dearest.Sector, dearest.TaxRate, jobs.LC, jobs.MC, jobs.UC, dearest.GameInvestment));
+                    perPoint = Rounding.Whole(AlertMath.JobsPerTaxPoint(dearest.Sector, dearest.RateWithLand ?? dearest.TaxRate, jobs.LC, jobs.MC, jobs.UC, dearest.GameInvestment));
                     // What one point less costs in taxes each month.
                     taxPerPoint = FinanceMath.TaxPerPoint(city.State.Overview?.Finance, ClassOfSector(dearest.Sector));
                 }
@@ -346,12 +346,18 @@ namespace CityAdvisor.src.Core.Advising
             }
 
             List<AlertLot> lots = LotsOf(city, GameAlert.Parking).ToList();
+            // 2.7.0 H: the lots where a parking can be drawn. Their advice names the game's two buttons, read from the game.
+            bool draw = lots.Any(l => l.CanDraw);
             return Base("alert|parking", AlertKeys.ParkingTitle, count, Impact.Comfort, counts, city, GameAlert.Parking) with
             {
                 CauseKey = AlertKeys.ParkingCause,
                 ConsequenceKey = TextKeys.ConsequenceAlertParking,
-                FixKey = AlertKeys.ParkingFix,
-                Args = new object[] { count, lots.Count > 0 ? Rounding.Whole(lots.Min(l => l.Parking)) : 0, lots.Count > 0 ? Rounding.Whole(lots.Average(l => l.CarShare)) : 0 },
+                FixKey = draw ? AlertKeys.ParkingFixDraw : AlertKeys.ParkingFix,
+                Args = new object[]
+                {
+                    count, lots.Count > 0 ? Rounding.Whole(lots.Min(l => l.Parking)) : 0, lots.Count > 0 ? Rounding.Whole(lots.Average(l => l.CarShare)) : 0,
+                    new GameTextRef("lotedit"), new GameTextRef("draisle"), new GameTextRef("drspace"),
+                },
             };
         }
 

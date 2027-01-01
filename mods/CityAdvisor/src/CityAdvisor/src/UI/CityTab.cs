@@ -148,6 +148,7 @@ namespace CityAdvisor.src.UI
                     _ = ServicePanel.Text(row, ServicePanel.Muted(host.Text.Get(TextKeys.CityReading)), 20, 10, (int)width - 40, 40, 30);
                 }
             }
+            Achievements(rows, width);   // 2.7.0 C3: after the stars, before the security
             Security(rows, width);
             if (overview.Finance != null)
             {
@@ -474,6 +475,39 @@ namespace CityAdvisor.src.UI
             }
         }
 
+        // ---- Achievements (2.7.0) ----
+
+        /// <summary>
+        /// 2.7.0 C3: the City achievements card, from City Challenges' status rows. A line with a place is a button that moves the camera;
+        /// a line without a place is only text. Nothing when the other mod is not there.
+        /// </summary>
+        private void Achievements(RectTransform rows, float width)
+        {
+            CityAdvisor.src.Core.City.AchievementsPanel card = CityAdvisor.src.Core.City.AchievementsCard.Build(host.CityStatus,
+                (key, args) => host.Text.Get(key, args), v => host.Money((float)v));
+            if (card == null)
+            {
+                return;
+            }
+
+            Heading(rows, width, host.Text.Get(CityAdvisor.src.Core.City.AchievementsCard.TitleKey) + " · " + card.Title);
+            foreach (CityAdvisor.src.Core.City.AchievementLine line in card.Lines)
+            {
+                if (line.At is CityAdvisor.src.Core.Transit.MapPoint at)
+                {
+                    float height = Mathf.Max(40f, measure(line.Text, width - 48f - 130f, 28));
+                    RectTransform row = SGModUIResources.AddRow(rows, height + 12f);
+                    _ = Para(row, line.Text, 24f, 4f, width - 48f - 130f, 28, height);
+                    _ = ServicePanel.MakeButton(row, host.Text.Get(TextKeys.ActionGo), width - 24f - 110f, 4f, 110f, 40f, 26, () => host.ShowStop(at), false);
+                }
+                else
+                {
+                    Line(rows, width, line.Text);
+                }
+            }
+            Line(rows, width, ServicePanel.Muted(host.Text.Get(CityAdvisor.src.Core.City.AchievementsCard.HelpKey)));
+        }
+
         // ---- Security ----
 
         /// <summary>
@@ -483,13 +517,23 @@ namespace CityAdvisor.src.UI
         private void Security(RectTransform rows, float width)
         {
             CrimeOutlook crime = host.Report?.Crime;
-            if (crime == null || crime.AtRiskCount == 0)
+            // 2.7.0 C5: the fire service's "uncovered" row of another mod: one line, with its own name. Nothing without the row.
+            string uncovered = CityAdvisor.src.Core.City.AchievementsCard.UncoveredFire(host.CityStatus);
+            bool lowSecurity = crime != null && crime.AtRiskCount > 0;
+            if (!lowSecurity && uncovered == null)
             {
                 return;
             }
 
             Heading(rows, width, host.Text.Get(TextKeys.CitySecurityTitle));
-            Line(rows, width, host.Text.Get(TextKeys.CitySecurityTotal, crime.AlertCount, crime.AtRiskCount - crime.AlertCount));
+            if (lowSecurity)
+            {
+                Line(rows, width, host.Text.Get(TextKeys.CitySecurityTotal, crime.AlertCount, crime.AtRiskCount - crime.AlertCount));
+            }
+            if (uncovered != null)
+            {
+                Line(rows, width, uncovered);
+            }
         }
 
         // ---- Finances ----
@@ -665,6 +709,15 @@ namespace CityAdvisor.src.UI
                 float landShare = all > 0.0 && f.LandTax.Income > 0.0 ? (float)(f.LandTax.Income / all) : 0f;
                 string landRate = host.Text.Get(TextKeys.CityTaxLandRate, host.MoneyCents(f.LandTax.Rate));   // Under the income: both in one line do not fit
                 PairText(rows, width, host.Text.Get(TextKeys.CityTaxLand), Money(f.LandTax.Income), landRate, landShare, Palette.ActiveButton);
+                // 2.7.0 G2: the money per 0.1 step (from the lot tiles, not from the income), and above neutral what the rate does.
+                if (LandTaxMath.ShowFigures && LandTaxMath.PerStep(f.LandTax) is double step && f.LandTax.Rate < LandTaxMath.Max - 0.001f)
+                {
+                    Line(rows, width, ServicePanel.Muted(host.Text.Get(TextKeys.CityTaxLandStep, host.MoneyCents((float)step))));
+                }
+                if (LandTaxMath.AboveNeutral(f.LandTax))   // rev 1: with or without the tiles
+                {
+                    Line(rows, width, ServicePanel.Muted(host.Text.Get(TextKeys.CityTaxLandAbove, host.MoneyCents(LandTaxMath.Neutral))));
+                }
             }
         }
 
@@ -676,6 +729,16 @@ namespace CityAdvisor.src.UI
             string sentence;
             Color colour;
             Sprite sprite;
+            // 2.7.0 rev 1: the other mods' money covers the deficit: a deficit with no months, and the money of the mods after it.
+            bool covered = !f.IsBankrupt && FinanceMath.CoveredByOtherMods(f);
+            if (covered)
+            {
+                sentence = host.Text.Get(TextKeys.FinanceNegativeTitle, Money(-f.MonthlyCashFlow)) + " " + host.Text.Get(TextKeys.FinanceCovered, Money(f.OtherModsIncome));
+                colour = Palette.ChipWarning;
+                sprite = UiSprites.ArrowDown;
+                verdict = FinanceVerdict.Deficit;
+            }
+            else
             switch (verdict)
             {
                 case FinanceVerdict.Surplus:
@@ -693,6 +756,10 @@ namespace CityAdvisor.src.UI
                     colour = Palette.InkRed;
                     sprite = UiSprites.ArrowDown;
                     break;
+            }
+            if (!covered && !f.IsBankrupt && verdict != FinanceVerdict.Surplus && f.OtherModsIncome > 0.0)
+            {
+                sentence += " " + host.Text.Get(TextKeys.FinanceWithBenefit, Money(f.OtherModsIncome));   // 2.7.0 rev 1
             }
 
             int? cover = FinanceView.TaxCover(f);

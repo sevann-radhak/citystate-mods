@@ -124,6 +124,16 @@ namespace CityAdvisor.src.Core.History
                     b.Append(",\"problems\":"); Ints(b, p.problems);
                     b.Append(",\"critical\":"); Ints(b, p.critical);
                     b.Append(",\"events\":"); Events(b, p.events);
+                    b.Append(",\"other\":");   // 2.7.0: optional for older readers, which skip it
+                    List(b, p.other, o =>
+                    {
+                        b.Append("{\"id\":"); Text(b, o.id);
+                        b.Append(",\"name\":"); Text(b, o.name);
+                        b.Append(",\"value\":"); Number(b, o.value);
+                        b.Append(",\"unit\":"); Text(b, o.unit);
+                        b.Append(",\"good\":"); Bool(b, o.good);
+                        b.Append('}');
+                    });
                     b.Append('}');
                 });
             }
@@ -171,6 +181,14 @@ namespace CityAdvisor.src.Core.History
                 if (e.text != null)
                 {
                     b.Append(",\"text\":"); Text(b, e.text);
+                }
+                if (e.tag != null)   // 2.7.0: optional
+                {
+                    b.Append(",\"tag\":"); Text(b, e.tag);
+                }
+                if (e.same != null)   // 2.7.0: optional
+                {
+                    b.Append(",\"same\":"); Text(b, e.same);
                 }
                 b.Append('}');
             });
@@ -322,7 +340,7 @@ namespace CityAdvisor.src.Core.History
                     {
                         year = year, read = Flag(p, "read"), bankrupt = Flag(p, "bankrupt"), values = ReadNumbers(p, "values"), residents = ReadNumbers(p, "residents"),
                         cashStart = Maybe(p, "cashStart"), cashEnd = Maybe(p, "cashEnd"), flow = Maybe(p, "flow"), flowMonths = flowMonths, redMonths = redMonths,
-                        checks = checks, problems = ReadInts(p, "problems"), critical = ReadInts(p, "critical"), events = ReadEvents(p),
+                        checks = checks, problems = ReadInts(p, "problems"), critical = ReadInts(p, "critical"), events = ReadEvents(p), other = ReadOthers(p),
                     });
                 }
             }
@@ -336,10 +354,29 @@ namespace CityAdvisor.src.Core.History
             {
                 if (TryInt(e, "month", out int month) && TryInt(e, "kind", out int kind) && TryInt(e, "subject", out int subject) && TryNumber(e, "value", out double value))
                 {
-                    events.Add(new HistoryEvent { month = month, kind = kind, subject = subject, value = value, text = e.TryGetValue("text", out object t) ? t as string : null });
+                    events.Add(new HistoryEvent
+                    {
+                        month = month, kind = kind, subject = subject, value = value, text = e.TryGetValue("text", out object t) ? t as string : null,
+                        tag = e.TryGetValue("tag", out object tg) ? tg as string : null, same = e.TryGetValue("same", out object sm) ? sm as string : null,
+                    });
                 }
             }
             return events;
+        }
+
+        /// <summary>2.7.0: the year figures of other mods. A figure without an id, a name, a unit or a number is left out.</summary>
+        private static List<HistoryOther> ReadOthers(Dictionary<string, object> o)
+        {
+            var list = new List<HistoryOther>();
+            foreach (Dictionary<string, object> x in Objects(o, "other"))
+            {
+                if (x.TryGetValue("id", out object id) && id is string idText && x.TryGetValue("name", out object name) && name is string nameText
+                    && x.TryGetValue("unit", out object unit) && unit is string unitText && TryNumber(x, "value", out double value))
+                {
+                    list.Add(new HistoryOther { id = idText, name = nameText, value = value, unit = unitText, good = Flag(x, "good") });
+                }
+            }
+            return list;
         }
 
         private static double? Maybe(Dictionary<string, object> o, string name) => TryNumber(o, name, out double value) ? value : (double?)null;

@@ -1437,6 +1437,14 @@
       "text": "バス専用レーンのない道路で最も遅いもの（{3}m、車線{4}）が路線の時間の{5}%を占めています。\n印の道路の合計: {6}%。現在のバス専用レーン: {8}m中{7}m。"
     },
     {
+      "key": "cityadvisor.busadvice.slow.fixMarked",
+      "text": "印の道路にバス専用レーンを設けるか、路線を空いている道路に移してください。"
+    },
+    {
+      "key": "cityadvisor.busadvice.slow.fixMove",
+      "text": "交通の流れがよい道路を通るように路線を変えてください。"
+    },
+    {
       "key": "cityadvisor.busadvice.slow.fixHasLane",
       "text": "印の道路にはすでにバス専用レーンがあります。交通の流れがよい道路を通るように路線を変えてください。"
     },
@@ -2361,6 +2369,14 @@
       "text": "区画マスごとに{0}"
     },
     {
+      "key": "cityadvisor.city.tax.landStep",
+      "text": "0.1刻みごとに月約{0}。"
+    },
+    {
+      "key": "cityadvisor.city.tax.landAbove",
+      "text": "{0} を超えると高い税と同じように働きます。"
+    },
+    {
       "key": "cityadvisor.city.tax.nobody",
       "text": "今はこの税を払っている人がいません。"
     },
@@ -2650,7 +2666,7 @@
     },
     {
       "key": "cityadvisor.help.city.taxes",
-      "text": "<b>税</b>\n各階層の税率と月収入。バーは税収に占める割合です。\n住宅: 1 ポイント下げるごとに家庭の手元に残るお金が増えます。中間層に上がりやすくなります。これは次の星の目標です。\n企業: 税を下げると、企業の生産性、求める仕事の数、パルスのビジネス環境が上がります。"
+      "text": "<b>税</b>\n各階層の税率と月収入。バーは税収に占める割合です。\n住宅: 1 ポイント下げるごとに家庭の手元に残るお金が増えます。中間層に上がりやすくなります。これは次の星の目標です。\n企業: 税を下げると、企業の生産性、求める仕事の数、パルスのビジネス環境が上がります。\n地価税: 変更後、収入の更新には少し時間がかかります。ゲームは区画を一巡し終えたときに更新します。"
     },
     {
       "key": "cityadvisor.help.pulse",
@@ -2854,11 +2870,11 @@
     },
     {
       "key": "cityadvisor.coach.health.cause",
-      "text": "{0}: 健康が{1}ポイント減っています。"
+      "text": "医療：{0}"
     },
     {
       "key": "cityadvisor.coach.health.cause.one",
-      "text": "{0}: 健康が{1}ポイント減っています。"
+      "text": "医療：{0}"
     },
     {
       "key": "cityadvisor.coach.part",
@@ -3090,7 +3106,11 @@
     },
     {
       "key": "cityadvisor.alert.parking.fix",
-      "text": "歩道に駐車できる道路を使うか、近くにバス路線を置いてください: 車が減ります。"
+      "text": "車が車道に駐車する道路を使うか、近くにバス路線を作ってください。車が減ります。"
+    },
+    {
+      "key": "cityadvisor.alert.parking.fixDraw",
+      "text": "建物で「{3}」を使い、その後「{4}」と「{5}」を使ってください。住人はそのまま残ります。平屋の住宅ではできません。または車が車道に駐車する道路を使うか、近くにバス路線を作ってください。"
     },
     {
       "key": "cityadvisor.alert.access.title",
@@ -4366,7 +4386,7 @@
     },
     {
       "key": "cityadvisor.demand.abandon.fixHigh",
-      "text": "高所得の住宅はこれ以上ゾーニングしないでください。上の階級に上がる家族からしか生まれません。中所得の住宅の豊かさを上げてください。"
+      "text": "高所得の住宅はこれ以上ゾーニングしないでください。高所得は外から来ません。住宅の豊かさを70より上に上げてください。"
     },
     {
       "key": "cityadvisor.fix.expandFinal",
@@ -4854,7 +4874,7 @@
     },
     {
       "key": "cityadvisor.class.highNote",
-      "text": "高所得は外から来ません。中所得住宅が豊かさ71に達したときだけ増えます。"
+      "text": "高所得は外から来ません。住民が豊かになると生まれます。どの住宅でも、豊かさが70を超えることが条件です。需要、十分な地価、建物が入る広さも必要です。"
     },
     {
       "key": "cityadvisor.class.help",
@@ -5934,11 +5954,11 @@
     },
     {
       "key": "cityadvisor.ferry.noRoute.cause",
-      "text": "船が水上で一方の桟橋からもう一方へ行けません。"
+      "text": "船は水上を通ってすべての桟橋に行けません。"
     },
     {
       "key": "cityadvisor.ferry.noRoute.fix",
-      "text": "もう一方の桟橋とつながる水域に桟橋を移してください。"
+      "text": "すべての桟橋を他の桟橋とつながる水上に置くか、孤立した桟橋を撤去してください。"
     },
     {
       "key": "cityadvisor.ferry.noStreet.title",
@@ -5962,7 +5982,7 @@
     },
     {
       "key": "cityadvisor.ferry.noRiders.fix",
-      "text": "一方の桟橋を住宅の近く、もう一方を職場の近くに移すか、路線を削除してください。"
+      "text": "桟橋は住宅の近くと職場の近くに置くか、路線を撤去してください。"
     },
     {
       "key": "cityadvisor.ferry.interval",
@@ -6059,6 +6079,62 @@
     {
       "key": "cityadvisor.paper.noConcern",
       "text": "今年は深刻な問題がありません。"
+    },
+    {
+      "key": "cityadvisor.achievements.title",
+      "text": "都市の実績"
+    },
+    {
+      "key": "cityadvisor.achievements.level",
+      "text": "市長の最高レベル {0}: {1}"
+    },
+    {
+      "key": "cityadvisor.achievements.money",
+      "text": "月 {0}"
+    },
+    {
+      "key": "cityadvisor.achievements.building",
+      "text": "{0}: 建設中、{1}%"
+    },
+    {
+      "key": "cityadvisor.achievements.buildingPlain",
+      "text": "{0}: 建設中"
+    },
+    {
+      "key": "cityadvisor.achievements.monuments",
+      "text": "記念碑: {0}"
+    },
+    {
+      "key": "cityadvisor.achievements.landmarks",
+      "text": "ランドマーク: {0}"
+    },
+    {
+      "key": "cityadvisor.achievements.help",
+      "text": "これらのデータは他のMODから来ています。City Advisorは表示するだけです。月額はあなたの資金に入ります。ゲームの月次収支には含まれません。"
+    },
+    {
+      "key": "cityadvisor.finance.covered",
+      "text": "他のMODが毎月 {0} を支払い、この赤字をまかなっています。"
+    },
+    {
+      "key": "cityadvisor.finance.landRaise",
+      "text": "地価税を {0} から {1} に上げることもできます: 月に約 +{2}。{3} を超えると高い税と同じように働き、特に人の少ない大きな区画に影響します。"
+    },
+    {
+      "key": "cityadvisor.finance.landTax.title",
+      "text": "地価税が高く、資金に余裕があります"
+    },
+    {
+      "key": "cityadvisor.finance.landTax.cause",
+      "text": "区画1マスあたり {0} です。{1} を超えると、住宅と事業所にとって高い税と同じように働きます。"
+    },
+    {
+      "key": "cityadvisor.finance.landTax.fix",
+      "text": "予算画面で {1} まで下げてください。月に約 {2} かかります。収支は月に約 {3} になります。"
+    },
+    {
+      "key": "cityadvisor.paper.others",
+      "text": "実績と火災"
     },
     {
       "key": "cityadvisor.paper.noEvents",
@@ -6398,11 +6474,11 @@
     },
     {
       "key": "cityadvisor.cable.noRoute.cause",
-      "text": "ケーブルが一方の駅からもう一方へ届きません。"
+      "text": "ロープウェイはすべての駅に行けません。"
     },
     {
       "key": "cityadvisor.cable.noRoute.fix",
-      "text": "駅を移してください。"
+      "text": "路線の駅を変えるか、路線を撤去してください。"
     },
     {
       "key": "cityadvisor.cable.noStreet.title",
@@ -6418,7 +6494,7 @@
     },
     {
       "key": "cityadvisor.cable.noRiders.fix",
-      "text": "一方の駅を住宅の近く、もう一方を職場の近くに移すか、路線を削除してください。"
+      "text": "駅は住宅の近くと職場の近くに置くか、路線を撤去してください。"
     },
     {
       "key": "cityadvisor.cable.story",
@@ -6487,6 +6563,14 @@
     {
       "key": "cityadvisor.paper.event.otherLine",
       "text": "新しい路線：{0}。"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v270.achievements.title",
+      "text": "実績と学校"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v270.achievements.body",
+      "text": "任意のMOD「City Challenges」のメダル。私立学校を地図に表示。"
     },
     {
       "key": "cityadvisor.whatsnew.v260.zones.title",
@@ -6711,6 +6795,10 @@
     {
       "key": "cityadvisor.zone.block.waitGame",
       "text": "ゲームの待機中。都市が進むと場所が表示されます。"
+    }
+    ,{
+      "key": "cityadvisor.finance.withBenefit",
+      "text": "他のMODからの月 {0} を含みます。"
     }
   ]
 }

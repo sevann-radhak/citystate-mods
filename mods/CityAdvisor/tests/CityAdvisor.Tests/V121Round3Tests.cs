@@ -53,11 +53,11 @@ namespace CityAdvisor.Tests
         [Fact]
         public void From120TheNewsOf121ShowOnceEvenWhenTheFileHasNoVersion()
         {
-            // A 1.2.0 settings file: no lastSeenVersion. It counts from 1.0.0; the window keeps 15 s, so the three newest cards show: the new zones and parks card of 2.6.0, the ferries and cable cars of 2.5.1 and the paper of 2.5.0.
+            // A 1.2.0 settings file: no lastSeenVersion. It counts from 1.0.0; the window keeps 15 s, so the three newest cards show: the achievements card of 2.7.0, the zones and parks card of 2.6.0 and the ferries and cable cars of 2.5.1.
             Player p = new() { WelcomeDone = true };
             IReadOnlyList<WhatsNewCard> cards = p.Start(out StartupWindow window);
             Assert.Equal(StartupWindow.News, window);
-            Assert.Equal(new[] { "2.6.0", "2.5.1", "2.5.0" }, cards.Select(c => c.Version));
+            Assert.Equal(new[] { "2.7.0", "2.6.0", "2.5.1" }, cards.Select(c => c.Version));
             Assert.Equal(WhatsNew.CurrentVersion, p.LastSeen);
             Assert.Equal(1, p.Saves);
 
@@ -72,7 +72,7 @@ namespace CityAdvisor.Tests
             Player p = new() { WelcomeDone = true, LastSeen = "1.0.0" };
             IReadOnlyList<WhatsNewCard> cards = p.Start(out _);
             Assert.Equal(3, cards.Count);
-            Assert.Equal(new[] { "2.6.0", "2.5.1", "2.5.0" }, cards.Select(c => c.Version));
+            Assert.Equal(new[] { "2.7.0", "2.6.0", "2.5.1" }, cards.Select(c => c.Version));
             p.Restart();
             Assert.Null(p.Start(out StartupWindow window));
             Assert.Equal(StartupWindow.None, window);
@@ -82,7 +82,7 @@ namespace CityAdvisor.Tests
         public void From120WithTheVersionSavedOnlyTheNewCardsShow()
         {
             Player p = new() { WelcomeDone = true, LastSeen = "1.2.0" };
-            Assert.Equal(new[] { "2.6.0", "2.5.1", "2.5.0" }, p.Start(out _).Select(c => c.Version));
+            Assert.Equal(new[] { "2.7.0", "2.6.0", "2.5.1" }, p.Start(out _).Select(c => c.Version));
         }
 
         [Fact]

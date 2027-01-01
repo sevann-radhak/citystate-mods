@@ -20,6 +20,8 @@ namespace CityAdvisor.src.Core.Yearly
         public string Headline { get; init; }
         public string Lead { get; init; }
         public IReadOnlyList<PaperLine> Events { get; init; }
+        /// <summary>2.7.0: the news of other mods, in their own box after "What happened". Empty when there are none.</summary>
+        public IReadOnlyList<PaperLine> Others { get; init; } = Array.Empty<PaperLine>();
         public IReadOnlyList<PaperLine> Good { get; init; }
         public IReadOnlyList<PaperLine> Bad { get; init; }
         public IReadOnlyList<PaperRow> Rows { get; init; }
@@ -50,6 +52,8 @@ namespace CityAdvisor.src.Core.Yearly
         public const string NoBest = P + "noBest";
         public const string NoConcern = P + "noConcern";
         public const string NoEvents = P + "noEvents";
+        /// <summary>2.7.0: the title of the box of the news of other mods.</summary>
+        public const string Others = P + "others";
         public const string None = P + "none";
         public const string Month = P + "month";
         public const string YearStart = P + "yearStart";
@@ -139,6 +143,7 @@ namespace CityAdvisor.src.Core.Yearly
                 Headline = HeadlineOf(plan, string.IsNullOrWhiteSpace(city) ? text.Get(PaperKeys.City) : city),
                 Lead = LeadOf(e, plan, residents),
                 Events = plan.Events.Select(x => new PaperLine(text.Get(PaperKeys.Month, MonthOf(e, x.First)), EventText(x))).ToList(),
+                Others = plan.Others.Select(x => new PaperLine(text.Get(PaperKeys.Month, MonthOf(e, x.First)), EventText(x))).ToList(),
                 Good = plan.Good.Select(i => ItemText(e, i)).ToList(),
                 Bad = plan.Bad.Select(i => ItemText(e, i)).ToList(),
                 Rows = Rows(e, residents),
@@ -252,6 +257,12 @@ namespace CityAdvisor.src.Core.Yearly
                 double change = percent ? Math.Round(v.End, 1) - Math.Round(v.Start, 1) : Math.Round(v.End) - Math.Round(v.Start);
                 rows.Add(new PaperRow(text.Get(PaperKeys.TopicName(v.Topic)), Score(v.Topic, v.Start), Score(v.Topic, v.End), Signed(change, percent ? "0.0" : "0"),
                     YearEditor.VerdictOf(v)));
+            }
+            // 2.7.0: the figures of other mods. Only the value: no start and no end. Colour only for a figure that is good.
+            foreach (CityAdvisor.src.Core.Outside.OutsideYearRow r in e.OtherRows)
+            {
+                string value = r.Unit == "money" ? money((float)r.Value) : Whole(r.Value);
+                rows.Add(new PaperRow(r.Name, string.Empty, string.Empty, value, r.Good ? 1 : 0));
             }
             return rows;
         }

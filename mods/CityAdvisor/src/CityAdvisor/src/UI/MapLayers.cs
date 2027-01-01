@@ -385,7 +385,7 @@ namespace CityAdvisor.src.UI
             bool showSources = natureShowSources, showHomes = natureShowHomes;
             int parkCount = Mathf.Min(natureParks.Count, MaxParks);
             string key = "p" + parkCount + (parkCount > 0 ? ":" + natureParks[0].LotIndex : string.Empty) + "/" + (showSources ? sources.Count + ":" + sources.Sum(s => s.Weight).ToString("0.0", System.Globalization.CultureInfo.InvariantCulture) : "-") + "/"
-                + (showHomes ? homes.Count + ":" + (homes.Count > 0 ? homes[0].Lot.LotIndex : -1) : "-")
+                + (showHomes ? homes.Count + ":" + CityAdvisor.src.Core.Pipeline.DotKey.Of(homes.Select(h => (h.Lot.LotIndex, (int)h.Band))) : "-")   // 2.7.0 CA-8: every home and its colour
                 + "@" + natureZoom.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture);
             if (key == natureKey && nature.HasMesh)
             {
@@ -469,7 +469,7 @@ namespace CityAdvisor.src.UI
         /// </summary>
         public void ShowHealth(IReadOnlyList<HomeAtRisk> homes)
         {
-            string key = homes.Count + ":" + (homes.Count > 0 ? homes[0].Home.LotIndex + ":" + homes[homes.Count - 1].Home.LotIndex + ":" + (int)homes[0].Level : "-");
+            string key = homes.Count + ":" + CityAdvisor.src.Core.Pipeline.DotKey.Of(homes.Select(h => (h.Home.LotIndex, (int)h.Level)));   // 2.7.0 CA-8: every home and its colour
             if (key == healthKey && health.HasMesh)
             {
                 return;

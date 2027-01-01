@@ -1437,6 +1437,14 @@
       "text": "버스 차선이 없는 가장 느린 도로({3}m, 자동차 차선 {4}개)가 노선 시간의 {5}%를 차지합니다.\n표시된 도로 합계: {6}%. 현재 버스 차선: {8}m 중 {7}m."
     },
     {
+      "key": "cityadvisor.busadvice.slow.fixMarked",
+      "text": "표시된 도로에 버스 전용차로를 놓거나, 노선을 원활한 도로로 옮기세요."
+    },
+    {
+      "key": "cityadvisor.busadvice.slow.fixMove",
+      "text": "교통이 원활한 도로로 노선을 옮기세요."
+    },
+    {
       "key": "cityadvisor.busadvice.slow.fixHasLane",
       "text": "표시된 도로에는 이미 버스 차선이 있습니다. 교통이 원활한 도로로 노선을 옮기세요."
     },
@@ -2361,6 +2369,14 @@
       "text": "구획 칸당 {0}"
     },
     {
+      "key": "cityadvisor.city.tax.landStep",
+      "text": "0.1 단계마다 월 약 {0}."
+    },
+    {
+      "key": "cityadvisor.city.tax.landAbove",
+      "text": "{0}을(를) 넘으면 더 높은 세금처럼 작동합니다."
+    },
+    {
       "key": "cityadvisor.city.tax.nobody",
       "text": "지금은 이 세금을 내는 사람이 없습니다."
     },
@@ -2650,7 +2666,7 @@
     },
     {
       "key": "cityadvisor.help.city.taxes",
-      "text": "<b>세금</b>\n각 계층의 세율과 월 수입. 막대는 세수에서 차지하는 비율입니다.\n주택: 1포인트 내릴 때마다 가정에 남는 돈이 늘어납니다. 중산층으로 올라가는 데 도움이 되며, 다음 별의 목표입니다.\n기업: 세금을 낮추면 기업의 생산성, 필요한 일자리, 맥박의 사업 환경이 좋아집니다."
+      "text": "<b>세금</b>\n각 계층의 세율과 월 수입. 막대는 세수에서 차지하는 비율입니다.\n주택: 1포인트 내릴 때마다 가정에 남는 돈이 늘어납니다. 중산층으로 올라가는 데 도움이 되며, 다음 별의 목표입니다.\n기업: 세금을 낮추면 기업의 생산성, 필요한 일자리, 맥박의 사업 환경이 좋아집니다.\n토지세: 변경 후 수입이 갱신되기까지 시간이 걸립니다. 게임은 부지를 한 바퀴 돈 뒤에 갱신합니다."
     },
     {
       "key": "cityadvisor.help.pulse",
@@ -2854,11 +2870,11 @@
     },
     {
       "key": "cityadvisor.coach.health.cause",
-      "text": "{0}: 건강 {1}포인트 손실."
+      "text": "보건: {0}"
     },
     {
       "key": "cityadvisor.coach.health.cause.one",
-      "text": "{0}: 건강 {1}포인트 손실."
+      "text": "보건: {0}"
     },
     {
       "key": "cityadvisor.coach.part",
@@ -3090,7 +3106,11 @@
     },
     {
       "key": "cityadvisor.alert.parking.fix",
-      "text": "인도에 주차할 수 있는 도로를 쓰거나 근처에 버스 노선을 두세요: 차가 줄어듭니다."
+      "text": "차가 차도에 주차하는 도로를 쓰거나 근처에 버스 노선을 두세요. 차가 줄어듭니다."
+    },
+    {
+      "key": "cityadvisor.alert.parking.fixDraw",
+      "text": "건물에서 \"{3}\"을(를) 쓴 다음 \"{4}\"와(과) \"{5}\"을(를) 쓰세요. 거주자가 남습니다. 단층 주택에서는 할 수 없습니다. 또는 차가 차도에 주차하는 도로를 쓰거나 근처에 버스 노선을 두세요."
     },
     {
       "key": "cityadvisor.alert.access.title",
@@ -4366,7 +4386,7 @@
     },
     {
       "key": "cityadvisor.demand.abandon.fixHigh",
-      "text": "고소득 주택은 더 이상 구역을 지정하지 마세요. 한 계층 올라가는 가구에서만 생깁니다. 중간 소득 주택의 부를 높이세요."
+      "text": "고소득 주택은 더 이상 구역을 지정하지 마세요. 고소득은 외부에서 오지 않습니다. 주택의 부를 70보다 높이세요."
     },
     {
       "key": "cityadvisor.fix.expandFinal",
@@ -4854,7 +4874,7 @@
     },
     {
       "key": "cityadvisor.class.highNote",
-      "text": "고소득은 외부에서 오지 않습니다. 중간소득 주택이 부 71에 도달할 때만 늘어납니다."
+      "text": "고소득은 외부에서 오지 않습니다. 주민이 부유해지면 생깁니다. 어떤 주택이든 부가 70을 넘어야 합니다. 수요, 충분한 땅값, 건물이 들어갈 공간도 필요합니다."
     },
     {
       "key": "cityadvisor.class.help",
@@ -5934,11 +5954,11 @@
     },
     {
       "key": "cityadvisor.ferry.noRoute.cause",
-      "text": "배가 물길로 한 선착장에서 다른 선착장까지 갈 수 없습니다."
+      "text": "보트가 물 위로 모든 선착장에 갈 수 없습니다."
     },
     {
       "key": "cityadvisor.ferry.noRoute.fix",
-      "text": "다른 선착장과 이어진 물가로 선착장을 옮기세요."
+      "text": "모든 선착장을 다른 선착장과 이어지는 물 위에 두거나, 고립된 선착장을 제거하세요."
     },
     {
       "key": "cityadvisor.ferry.noStreet.title",
@@ -5962,7 +5982,7 @@
     },
     {
       "key": "cityadvisor.ferry.noRiders.fix",
-      "text": "한 선착장은 주거지 가까이, 다른 선착장은 일자리 가까이 옮기거나 노선을 삭제하세요."
+      "text": "선착장을 주택 근처와 일자리 근처에 두거나, 노선을 제거하세요."
     },
     {
       "key": "cityadvisor.ferry.interval",
@@ -6059,6 +6079,62 @@
     {
       "key": "cityadvisor.paper.noConcern",
       "text": "올해는 심각한 문제가 없습니다."
+    },
+    {
+      "key": "cityadvisor.achievements.title",
+      "text": "도시 업적"
+    },
+    {
+      "key": "cityadvisor.achievements.level",
+      "text": "최고 시장 레벨 {0}: {1}"
+    },
+    {
+      "key": "cityadvisor.achievements.money",
+      "text": "월 {0}"
+    },
+    {
+      "key": "cityadvisor.achievements.building",
+      "text": "{0}: 건설 중, {1}%"
+    },
+    {
+      "key": "cityadvisor.achievements.buildingPlain",
+      "text": "{0}: 건설 중"
+    },
+    {
+      "key": "cityadvisor.achievements.monuments",
+      "text": "기념물: {0}"
+    },
+    {
+      "key": "cityadvisor.achievements.landmarks",
+      "text": "랜드마크: {0}"
+    },
+    {
+      "key": "cityadvisor.achievements.help",
+      "text": "이 정보는 다른 모드에서 옵니다. City Advisor는 보여주기만 합니다. 월 금액은 자금으로 들어갑니다. 게임의 월간 잔액에는 포함되지 않습니다."
+    },
+    {
+      "key": "cityadvisor.finance.covered",
+      "text": "다른 모드가 매달 {0}을(를) 지불하여 이 적자를 메웁니다."
+    },
+    {
+      "key": "cityadvisor.finance.landRaise",
+      "text": "또는 토지세를 {0}에서 {1}(으)로 올릴 수 있습니다: 월 약 +{2}. {3}을(를) 넘으면 더 높은 세금처럼 작동하며, 사람이 적은 큰 구획에서 특히 그렇습니다."
+    },
+    {
+      "key": "cityadvisor.finance.landTax.title",
+      "text": "토지세가 높고 여유 자금이 있습니다"
+    },
+    {
+      "key": "cityadvisor.finance.landTax.cause",
+      "text": "구획 칸당 {0}입니다. {1}을(를) 넘으면 주택과 사업장에 더 높은 세금처럼 작동합니다."
+    },
+    {
+      "key": "cityadvisor.finance.landTax.fix",
+      "text": "예산 창에서 {1}(으)로 낮추세요. 월 약 {2}이(가) 듭니다. 수지는 월 약 {3}이(가) 됩니다."
+    },
+    {
+      "key": "cityadvisor.paper.others",
+      "text": "업적과 화재"
     },
     {
       "key": "cityadvisor.paper.noEvents",
@@ -6398,11 +6474,11 @@
     },
     {
       "key": "cityadvisor.cable.noRoute.cause",
-      "text": "케이블이 한 역에서 다른 역까지 갈 수 없습니다."
+      "text": "케이블카가 모든 역에 갈 수 없습니다."
     },
     {
       "key": "cityadvisor.cable.noRoute.fix",
-      "text": "역을 옮기세요."
+      "text": "노선의 역을 바꾸거나 노선을 제거하세요."
     },
     {
       "key": "cityadvisor.cable.noStreet.title",
@@ -6418,7 +6494,7 @@
     },
     {
       "key": "cityadvisor.cable.noRiders.fix",
-      "text": "한 역은 주거지 가까이, 다른 역은 일자리 가까이 옮기거나 노선을 삭제하세요."
+      "text": "역을 주택과 일자리 근처에 두거나 노선을 제거하세요."
     },
     {
       "key": "cityadvisor.cable.story",
@@ -6487,6 +6563,14 @@
     {
       "key": "cityadvisor.paper.event.otherLine",
       "text": "새 노선: {0}."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v270.achievements.title",
+      "text": "업적과 학교"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v270.achievements.body",
+      "text": "선택 모드 City Challenges의 메달. 지도에 사립학교 표시."
     },
     {
       "key": "cityadvisor.whatsnew.v260.zones.title",
@@ -6711,6 +6795,10 @@
     {
       "key": "cityadvisor.zone.block.waitGame",
       "text": "게임을 기다리는 중입니다. 도시가 진행되면 자리가 나옵니다."
+    }
+    ,{
+      "key": "cityadvisor.finance.withBenefit",
+      "text": "다른 모드에서 오는 월 {0}을(를) 포함합니다."
     }
   ]
 }

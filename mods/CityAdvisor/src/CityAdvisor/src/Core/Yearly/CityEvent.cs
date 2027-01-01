@@ -52,6 +52,9 @@ namespace CityAdvisor.src.Core.Yearly
         NewOtherLine = 15,
     }
 
-    /// <summary>One event of the city, in one game month (World.totalMonths). Numbers only, so the paper follows the language.</summary>
-    public sealed record CityEvent(int Month, CityEventKind Kind, int Subject = 0, double Value = 0.0, string Text = null);
+    /// <summary>One event of the city, in one game month (World.totalMonths). Numbers only, so the paper follows the language.
+    /// 2.7.0: Tag is the kind another mod gives (for example "fire"); Same is the topic it says it repeats (for example "star"), so the paper
+    /// does not print the same news twice. Both are null for the news of this mod.
+    /// </summary>
+    public sealed record CityEvent(int Month, CityEventKind Kind, int Subject = 0, double Value = 0.0, string Text = null, string Tag = null, string Same = null);
 }

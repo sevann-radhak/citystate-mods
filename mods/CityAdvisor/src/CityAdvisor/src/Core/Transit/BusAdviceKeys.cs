@@ -38,6 +38,8 @@ namespace CityAdvisor.src.Core.Transit
         /// <summary>1.5.0 P3: {3} the street's length (m), {4} its car lanes, {5} the share of the line's time it loses (%).</summary>
         public const string SlowLossNote = P + "slow.lossNote";
         public const string SlowFix = P + "slow.fix";
+        public const string SlowFixMarked = P + "slow.fixMarked";   // 2.7.0 CA-4: no corridor card for this line; its streets are marked
+        public const string SlowFixMove = P + "slow.fixMove";   // 2.7.0 CA-4: no corridor card and no marked street
 
         // 1.6.0 §1.9.4. The slow card's note and fix when the marked streets have no bus lane, or already have one (the lanes are the problem).
         public const string SlowLossNoteNoLane = P + "slow.lossNoteNoLane";
@@ -167,7 +169,7 @@ namespace CityAdvisor.src.Core.Transit
         {
             JamTitle, JamCause, JamFix, JamItemOneWay, JamItemTwoWay, JamItemLine,
             RidersTitle, RidersCause, RidersFix, BothEnds, DepotFirst,
-            SlowTitle, SlowCause, SlowNote, SlowLossNote, SlowFix, SlowLossNoteNoLane, SlowFixHasLane,
+            SlowTitle, SlowCause, SlowNote, SlowLossNote, SlowFix, SlowFixMarked, SlowFixMove, SlowLossNoteNoLane, SlowFixHasLane,
             FrozenTitle, FrozenCause, FrozenNote, FrozenFix,
             CorridorTitle, CorridorCause, CorridorItem, CorridorNote, CorridorNoteShort, CorridorFix,
             WidenServices, WidenMore, WidenOthers, WidenNone, WidenSameWidth, WidenUnknown, WidenTip,

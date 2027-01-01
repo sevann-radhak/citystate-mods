@@ -5,6 +5,7 @@ using CityAdvisor.src.Core.Coverage;
 using CityAdvisor.src.Core.Domain;
 using CityAdvisor.src.Core.Fleet;
 using CityAdvisor.src.Core.Outcomes;
+using CityAdvisor.src.Core.Outside;
 using CityAdvisor.src.Core.History;
 using CityAdvisor.src.Core.Layout;
 using CityAdvisor.src.Core.Localization;
@@ -199,6 +200,8 @@ namespace CityAdvisor.src
         private List<VehicleSnapshot> outsideVehicles = new();     // 1.8.0: vehicles of another mod (fire trucks), read by ReadOutside
         private OutsideFleet outsideFleet = new();                  // 1.8.0: set when the mod starts (it logs through LogWarning)
         private OutsideTransit outsideTransit = new();              // The ferry lines of another mod (citystate.transit.v1). Set again when the mod starts
+        private OutsideStatus outsideStatus = new();                // 2.7.0 C1: the status rows of another mod (citystate.status.v1). Set again when the mod starts
+        private IReadOnlyList<CityAdvisor.src.Core.Outside.StatusRow> cityStatus = Array.Empty<CityAdvisor.src.Core.Outside.StatusRow>();   // 2.7.0: of the last scan
         private IReadOnlyList<OutsideLine> ferries = Array.Empty<OutsideLine>();   // Of the last scan. Empty without that mod: nothing about ferries shows
         private FerryText ferryText;
         private readonly AlertSignal alertSignal = new();           // 2.4.0: official alert counts for other mods (citystate.advisor.alerts.v1)
@@ -272,13 +275,31 @@ namespace CityAdvisor.src
         CityReport IPanelHost.Report => report;
         IReadOnlyList<TransitLine> IPanelHost.TransitLines => transitLines;
         IReadOnlyList<OutsideLine> IPanelHost.Ferries => ferries;
+        IReadOnlyList<CityAdvisor.src.Core.Outside.StatusRow> IPanelHost.CityStatus => cityStatus;   // 2.7.0 C1
         FerryText IPanelHost.FerryText => FerryWords();
         bool IPanelHost.TrafficSettling => trafficSettling;
         int IPanelHost.HighlightLine => highlightLine;
 
         void IPanelHost.ShowStop(MapPoint at)
         {
-            GameServices.GoTo(at.X, at.Y, at.Z, panel.ScreenRect());   // 2.5.1: the line stays chosen
+            // 2.7.0 rev 1: a row without a height (City Challenges 1.7.0 sends no y) gets the terrain's height, or no move at all.
+            float y = at.Y;
+            if (float.IsNaN(y))
+            {
+                try
+                {
+                    y = Raycaster._.GetTerrainHeightAt(new Vector3(at.X, 0f, at.Z));
+                }
+                catch (Exception)
+                {
+                    return;
+                }
+                if (float.IsNaN(y))
+                {
+                    return;
+                }
+            }
+            GameServices.GoTo(at.X, y, at.Z, panel.ScreenRect());   // 2.5.1: the line stays chosen
         }
 
         void IPanelHost.FocusLine(int lineId)
@@ -619,11 +640,12 @@ namespace CityAdvisor.src
             lotEvents = new LotEvents(null, LogWarning);   // 1.8.0
             outsideFleet = new OutsideFleet(null, LogWarning);
             outsideTransit = new OutsideTransit(null, LogWarning);
+            outsideStatus = new OutsideStatus(null, LogWarning);   // 2.7.0 C1
             SignalStep("publish", alertSignal.Publish);   // 2.4.0
             reader.HeldLots = lot => lotEvents.IsHeld(lot);   // 1.8.0: burned lots are not free land
             formatter = new TextFormatter(new GameTextSource(), key => LogWarning("Missing text key: " + key));
             texts = new ProblemTexts(formatter, GameServices.Money);
-            adviceTexts = new AdviceTexts(formatter, texts, GameServices.NameOf, GameServices.Money, k => GameServices.GameText(k) ?? k);
+            adviceTexts = new AdviceTexts(formatter, texts, GameServices.NameOf, GameServices.Money, k => GameServices.GameText(k) ?? k, GameServices.MoneyCents);
             planTexts = new PlanTexts(formatter, GameServices.NameOf, GameServices.Money);
             insight = new InsightTexts(formatter);
             fleetTexts = new FleetTexts(formatter);
@@ -1264,7 +1286,10 @@ namespace CityAdvisor.src
             ClearVehicle();   // 1.8.0: a new city or an unload: the card, the follow and the lists of vehicles start empty
             outsideFleet.Reset();
             outsideTransit.Reset();
+            outsideStatus.Reset();   // 2.7.0 C1
             ferries = Array.Empty<OutsideLine>();
+            schoolsShown = null;   // 2.7.0 I2: no hover card of the last city
+            cityStatus = Array.Empty<CityAdvisor.src.Core.Outside.StatusRow>();   // 2.7.0 rev 1: the last city's achievements do not stay
             hoverPiers.Clear();
             lotEvents.Reset();
             followRelease.Clear();
@@ -1482,6 +1507,12 @@ namespace CityAdvisor.src
             }
 
             ferries = ReadFerries();
+            cityStatus = ReadCityStatus();   // 2.7.0 C1
+            if (city.Overview?.Finance != null)
+            {
+                // 2.7.0 C4 rev 1: the money of the other mods, from their status rows (no game read)
+                city.Overview = city.Overview with { Finance = city.Overview.Finance with { OtherModsIncome = CityAdvisor.src.Core.Outside.OutsideIncome.Of(cityStatus) } };
+            }
             AnalysisInput input = new()
             {
                 Buildings = snapshots,
@@ -1593,6 +1624,7 @@ namespace CityAdvisor.src
                     Lines = read.TransitUnread ? null : read.TransitLines?.Where(l => l.Mode == TransitMode.Bus).Select(l => (l.Id, l.Number)).ToList(),
                     Ferries = NewestFerries(),
                     FerrySource = outsideTransit.Source,   // 2.5.1: read by NewestFerries just before
+                    FerryPlaces = newestFerryPlaces,   // 2.7.0 CA-5: the same read
                     Residents = read.City?.Population,
                     Flow = money == null || money.Provisional ? (double?)null : money.MonthlyCashFlow,
                     Debt = money?.DebtTotal,
@@ -1606,9 +1638,13 @@ namespace CityAdvisor.src
         }
 
         /// <summary>The ferry lines for the event watch. Null without a ferry mod, or when it did not answer.</summary>
+        private IReadOnlyList<CityAdvisor.src.Core.Yearly.WatchedLine> newestFerryPlaces;   // 2.7.0 CA-5: written by NewestFerries
+
         private IReadOnlyList<(string Key, int Number, string Name, TransitMode Mode)> NewestFerries()
         {
             IReadOnlyList<OutsideLine> lines = ReadFerries();
+            newestFerryPlaces = lines.Select(l => new CityAdvisor.src.Core.Yearly.WatchedLine(l.Key, l.Shape.Mode, l.Closing,
+                l.Stops.Select(s => ((int)Math.Round(s.At.X), (int)Math.Round(s.At.Z))).ToList())).ToList();
             return outsideTransit.Complete ? lines.Select(l => (l.Key, l.Shape.Number, l.Name, l.Shape.Mode)).ToList() : null;
         }
 
@@ -1643,7 +1679,8 @@ namespace CityAdvisor.src
                     }
                     int first = (year * 12) + 1;
                     CityAdvisor.src.Core.Yearly.YearEdition edition = CityAdvisor.src.Core.Yearly.YearBuilder.Build(year, game, cityTrends.Samples,
-                        savedHistory.Watch.Events.Concat(CityAdvisor.src.Core.Yearly.OutsideEvents.Read(first, first + 11, log: Diag)), scan.Read.City?.IsBankrupt == true);
+                        savedHistory.Watch.Events.Concat(CityAdvisor.src.Core.Yearly.OutsideEvents.Read(first, first + 11, log: Diag)), scan.Read.City?.IsBankrupt == true,
+                        CityAdvisor.src.Core.Outside.OutsideYear.Read(first, first + 11, log: Diag));   // 2.7.0: the year figures of other mods
                     if (edition != null)
                     {
                         savedHistory.Papers.Add(edition);
@@ -1756,9 +1793,16 @@ namespace CityAdvisor.src
                 outsideNamesSeen = names;
                 panelStale = true;
             }
-            if (zoneOpen != null)
+            if (zoneOpen is TaxClass zoneClass)
             {
-                StartZoneRead();   // 2.6.0 C: the places follow the new scan
+                if (zoneReader.InWork(zoneClass))
+                {
+                    zoneReadAgain = true;   // 2.7.0 CA-1: the read in work ends first
+                }
+                else
+                {
+                    StartZoneRead();   // 2.6.0 C: the places follow the new scan
+                }
             }
             StartWidening();   // 1.7.0 B5.5: the streets of the focused card may have changed with this scan
             map.FleetLevel = report.FleetLevel;   // A depot's marker colour follows the bus fleet of the city
@@ -3015,6 +3059,7 @@ namespace CityAdvisor.src
         /// <summary>Starts the read of the open class. The last answer stays until the new one ends, so the order of its places is kept.</summary>
         private void StartZoneRead()
         {
+            zoneReadAgain = false;
             if (zoneOpen is not TaxClass c)
             {
                 return;
@@ -3034,6 +3079,8 @@ namespace CityAdvisor.src
         /// <summary>Cancels the read and closes the class: the block and the streets go.</summary>
         /// <summary>CD3k: a class has places to show with a demand of 1 or more. No line of the class: nothing closes it.</summary>
         private bool ZoneDemandOk(TaxClass c) => CityAdvisor.src.Core.City.ZoneDemandRule.Keeps(report?.Overview?.Demand?.Lines, c);
+
+        private bool zoneReadAgain;   // 2.7.0 CA-1: a scan came while the zone read was in work
 
         private int outsideNamesSeen;   // CD3m: the names of the other mods' lines at the last result
 
@@ -3064,6 +3111,10 @@ namespace CityAdvisor.src
                     next.Places = ZoneRank.KeepOrder(zoneAnswer.Places, next.Places);
                 }
                 zoneAnswer = next;
+            }
+            if (zoneReadAgain)
+            {
+                StartZoneRead();   // 2.7.0 CA-1: now with the data of the last scan; the answer stays on the screen
             }
             Redraw();
         }
@@ -4872,11 +4923,39 @@ namespace CityAdvisor.src
             {
                 tip = StopTipAt(cam, mouse);
             }
+            if (tip == null && schoolsShown != null && cam != null && !panel.ContainsScreenPoint(mouse))
+            {
+                tip = SchoolTipAt(cam, mouse);   // 2.7.0 I2: the same text as the school's row in the panel
+            }
             if (tip == null && vehicleMarkers.Hovered.HasValue && !panel.ContainsScreenPoint(mouse))
             {
                 tip = VehicleTooltip(vehicleMarkers.Hovered.Value);
             }
             map.SetHover(tip, mouse);
+        }
+
+        /// <summary>2.7.0 I2: the row text of the private school nearest to the mouse (30 px at most). Null when none.</summary>
+        private string SchoolTipAt(Camera cam, Vector2 mouse)
+        {
+            const float reach = 30f;
+            float best = reach * reach;
+            PrivateSchool found = null;
+            foreach (PrivateSchool s in schoolsShown)
+            {
+                Vector3 screen = cam.WorldToScreenPoint(new Vector3(s.X, s.Y, s.Z));
+                if (screen.z <= 0f)
+                {
+                    continue;
+                }
+                float dx = screen.x - mouse.x, dy = screen.y - mouse.y;
+                float d = (dx * dx) + (dy * dy);
+                if (d < best)
+                {
+                    best = d;
+                    found = s;
+                }
+            }
+            return found == null ? null : ServicePanel.PrivateText(this, found);
         }
 
         /// <summary>
@@ -4981,6 +5060,20 @@ namespace CityAdvisor.src
         /// <summary>A line of the map by its id: a line of the game, or a ferry line of another mod. Null when it is gone.</summary>
         private TransitLine MapLine(int id) =>
             transitLines.FirstOrDefault(l => l.Id == id) ?? ferries.FirstOrDefault(f => f.Shape.Id == id)?.Shape;
+
+        /// <summary>2.7.0 C1: the status rows of another mod (City Challenges) now. An extra: an error here must not stop the scan.</summary>
+        private IReadOnlyList<CityAdvisor.src.Core.Outside.StatusRow> ReadCityStatus()
+        {
+            try
+            {
+                return outsideStatus.Read();
+            }
+            catch (Exception e)
+            {
+                Diag("City status not read: " + e.GetType().Name + ": " + e.Message);
+                return Array.Empty<CityAdvisor.src.Core.Outside.StatusRow>();
+            }
+        }
 
         /// <summary>The ferry lines now. An extra: an error here must not stop the scan.</summary>
         private IReadOnlyList<OutsideLine> ReadFerries()
@@ -5696,10 +5789,16 @@ namespace CityAdvisor.src
         private float panelRefreshedAt = -100f;
         private bool panelStale;   // The panel was opened with an old report (F1): the next result refreshes it at once
 
+        /// <summary>2.7.0 I2: the private schools drawn on the map now (null when the markers are off). For the hover card.</summary>
+        private IReadOnlyList<PrivateSchool> schoolsShown;
+
         private void Redraw(bool fromScan)
         {
             ResolveFocus();   // Before the markers: a focus that closes here gives them back in this same redraw
             map.Rebuild(report.Buildings, texts, MarkersView(), settings.showMarkers && !focusOnly && !MapSuppressed, focusOnly || MapSuppressed ? -1 : selectedLot);
+            // 2.7.0 I2: the private schools' icons, with the same rule as the other markers. Not buildings: no problems, no count.
+            schoolsShown = settings.showMarkers && !focusOnly && !MapSuppressed ? PrivateMarkers.Visible(privateSchools, MarkersView()) : null;
+            map.SetSchoolPins(schoolsShown?.Select(s => (new Vector3(s.X, s.Y, s.Z), s.Kind, s.Built)).ToList());
             RedrawOverlay();
             DrawZoneMap();   // 2.6.0 C: after the overlay, which clears the streets
             // The same number as the Problems tab without a filter: one card, one problem.
@@ -5827,6 +5926,19 @@ namespace CityAdvisor.src
                 hash = (hash * 31) + ZoneSignature();   // 2.6.0 C
                 hash = (hash * 31) + (int)CityAdvisor.src.Core.Nature.ParkListModel.Signature(report.ParkScores?.Parks);   // 2.6.0 D
                 hash = (hash * 31) + (report.ParkScores?.Gap?.Residents ?? 0);
+                foreach (CityAdvisor.src.Core.Outside.StatusRow r in cityStatus)   // 2.7.0 C3: the card's words and its places redraw the tab
+                {
+                    hash = (hash * 31) + (r.Id ?? string.Empty).GetHashCode();
+                    hash = (hash * 31) + (r.Name ?? string.Empty).GetHashCode();
+                    hash = (hash * 31) + (r.State ?? string.Empty).GetHashCode();
+                    hash = (hash * 31) + (r.Level ?? -1);
+                    hash = (hash * 31) + (r.Progress.HasValue ? r.Progress.Value.GetHashCode() : 0);
+                    hash = (hash * 31) + (r.Money.HasValue ? r.Money.Value.GetHashCode() : 0);
+                    hash = (hash * 31) + (r.Benefit ?? string.Empty).GetHashCode();   // 2.7.0 rev 1
+                    hash = (hash * 31) + (r.Month ?? -1);
+                    hash = (hash * 31) + (r.Total.HasValue ? r.Total.Value.GetHashCode() : 0);
+                    hash = (hash * 31) + (r.At.HasValue ? r.At.Value.X.GetHashCode() ^ r.At.Value.Z.GetHashCode() : 0);
+                }
                 IReadOnlyList<BuildingReport> buildings = report.Buildings;
                 for (int i = 0; i < buildings.Count; i++)
                 {
@@ -6597,7 +6709,7 @@ namespace CityAdvisor.src
             var arrows = insight?.Arrows;
             formatter = new TextFormatter(source, key => LogWarning("Missing text key: " + key));
             texts = new ProblemTexts(formatter, GameServices.Money);
-            adviceTexts = new AdviceTexts(formatter, texts, GameServices.NameOf, GameServices.Money, k => GameServices.GameText(k) ?? k);
+            adviceTexts = new AdviceTexts(formatter, texts, GameServices.NameOf, GameServices.Money, k => GameServices.GameText(k) ?? k, GameServices.MoneyCents);
             planTexts = new PlanTexts(formatter, GameServices.NameOf, GameServices.Money);
             insight = new InsightTexts(formatter);
             fleetTexts = new FleetTexts(formatter);

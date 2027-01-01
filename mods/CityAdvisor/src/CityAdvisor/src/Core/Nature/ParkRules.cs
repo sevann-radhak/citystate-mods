@@ -104,6 +104,27 @@ namespace CityAdvisor.src.Core.Nature
             bool computing = all.All(p => p.GameScore == 0 && p.GamePotential == 0);
             summary.Computing = computing;
 
+            List<ParkCard> cards = CardsOf(all, computing);
+            summary.Parks = cards;
+
+            double area = cards.Sum(c => (double)c.AreaM2);
+            if (!computing && area > 0)
+            {
+                double weighted = cards.Sum(c => c.Calculated * c.AreaM2);
+                summary.Average = (int)Math.Round(weighted / area, MidpointRounding.AwayFromZero);
+            }
+            return summary;
+        }
+
+        /// <summary>2.7.0 CA-6: the list alone, without the search for the gap: the scan fingerprint needs only this.</summary>
+        public static IReadOnlyList<ParkCard> ListOf(IReadOnlyList<ParkFacts> parks)
+        {
+            IReadOnlyList<ParkFacts> all = parks ?? Array.Empty<ParkFacts>();
+            return CardsOf(all, all.All(p => p.GameScore == 0 && p.GamePotential == 0));
+        }
+
+        private static List<ParkCard> CardsOf(IReadOnlyList<ParkFacts> all, bool computing)
+        {
             var listed = all.Where(p => p.Cells >= ParkRules.MinCells).ToList();
             var numbers = new Dictionary<ParkFacts, int>();
             if (listed.All(p => p.GameIndex >= 0))
@@ -124,19 +145,10 @@ namespace CityAdvisor.src.Core.Nature
                 }
             }
 
-            var cards = listed.Select(p => ParkRules.Evaluate(p, numbers[p], computing))
+            return listed.Select(p => ParkRules.Evaluate(p, numbers[p], computing))
                 .OrderBy(c => c.Calculated)
                 .ThenByDescending(c => c.Park.Cells)
                 .ToList();
-            summary.Parks = cards;
-
-            double area = cards.Sum(c => (double)c.AreaM2);
-            if (!computing && area > 0)
-            {
-                double weighted = cards.Sum(c => c.Calculated * c.AreaM2);
-                summary.Average = (int)Math.Round(weighted / area, MidpointRounding.AwayFromZero);
-            }
-            return summary;
         }
     }
 

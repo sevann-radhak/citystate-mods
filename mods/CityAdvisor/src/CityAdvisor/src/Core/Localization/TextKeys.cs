@@ -210,6 +210,8 @@ namespace CityAdvisor.src.Core.Localization
         public const string WhatsNewV181KeysBody = Prefix + "whatsnew.v181.keys.body";
         public const string WhatsNewV220StoryTitle = Prefix + "whatsnew.v220.story.title";   // 2.2.0
         public const string WhatsNewV220StoryBody = Prefix + "whatsnew.v220.story.body";
+        public const string WhatsNewV270AchievementsTitle = Prefix + "whatsnew.v270.achievements.title";   // 2.7.0: achievements, and private schools on the map
+        public const string WhatsNewV270AchievementsBody = Prefix + "whatsnew.v270.achievements.body";
         public const string WhatsNewV260ZonesTitle = Prefix + "whatsnew.v260.zones.title";   // 2.6.0: where to zone, and the parks
         public const string WhatsNewV260ZonesBody = Prefix + "whatsnew.v260.zones.body";
         public const string WhatsNewV251TransitTitle = Prefix + "whatsnew.v251.transit.title";   // 2.5.1: ferries and cable cars
@@ -583,6 +585,8 @@ namespace CityAdvisor.src.Core.Localization
         public const string CityTaxNobody = Prefix + "city.tax.nobody";
         public const string CityTaxLand = Prefix + "city.tax.land";   // 1.9.0 B
         public const string CityTaxLandRate = Prefix + "city.tax.landRate";   // 1.9.0 B: money per lot tile
+        public const string CityTaxLandStep = Prefix + "city.tax.landStep";   // 2.7.0 G2: money per 0.1 step of land tax
+        public const string CityTaxLandAbove = Prefix + "city.tax.landAbove";   // 2.7.0 G2: cost of the rate above neutral
         public const string CityTaxLowIncome = Prefix + "city.tax.lowIncome";
         public const string CityTaxMiddleIncome = Prefix + "city.tax.middleIncome";
         public const string CityTaxHighIncome = Prefix + "city.tax.highIncome";
@@ -641,6 +645,15 @@ namespace CityAdvisor.src.Core.Localization
         public const string FinanceNegativeTitle = Prefix + "finance.negative.title";
         public const string FinanceNegativeCause = Prefix + "finance.negative.cause";
         public const string FinanceNegativeCauseNow = Prefix + "finance.negative.causeNow";
+        /// <summary>2.7.0 C4: the deficit is covered by the money of other mods.</summary>
+        public const string FinanceCovered = Prefix + "finance.covered";
+        /// <summary>2.7.0 G3: the raise of the land tax that can help a deficit ("also possible").</summary>
+        public const string FinanceLandRaise = Prefix + "finance.landRaise";
+        public const string FinanceWithBenefit = Prefix + "finance.withBenefit";   // 2.7.0 rev 1: after the months, when other mods pay part
+        /// <summary>2.7.0 G4: the land tax is high and there is spare cash: title, cause and fix.</summary>
+        public const string FinanceLandTaxTitle = Prefix + "finance.landTax.title";
+        public const string FinanceLandTaxCause = Prefix + "finance.landTax.cause";
+        public const string FinanceLandTaxFix = Prefix + "finance.landTax.fix";
         public const string FinanceNegativeNote = Prefix + "finance.negative.note";
         public const string FinanceNegativeFixDebt = Prefix + "finance.negative.fixDebt";
         public const string FinanceNegativeFixDebtRate = Prefix + "finance.negative.fixDebtRate";

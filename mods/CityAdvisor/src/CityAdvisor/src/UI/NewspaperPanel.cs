@@ -294,6 +294,21 @@ namespace CityAdvisor.src.UI
                     Para(c, item.Body, Margin + MonthWidth, y, Inner - MonthWidth, 30, height);
                 }));
             }
+            // 2.7.0: the news of other mods, in their own box. Nothing when there are none.
+            if (paper.Others.Count > 0)
+            {
+                blocks.Add(new Block(Ui.SectionTitleHeight + 12f, (c, y) => _ = Ui.SectionTitle(c, T(PaperKeys.Others), Margin, y, Inner)));
+                foreach (PaperLine other in paper.Others)
+                {
+                    PaperLine item = other;
+                    float height = Mathf.Max(40f, Measure(item.Body, Inner - MonthWidth, 30));
+                    blocks.Add(new Block(height + 10f, (c, y) =>
+                    {
+                        ServicePanel.Text(c, "<b>" + item.Title + "</b>", Margin, y, (int)MonthWidth - 16, 40, 28).color = Palette.TextInk(Palette.Accent);
+                        Para(c, item.Body, Margin + MonthWidth, y, Inner - MonthWidth, 30, height);
+                    }));
+                }
+            }
             blocks.Add(new Block(16f, null));
 
             // The best and the concerns, side by side.

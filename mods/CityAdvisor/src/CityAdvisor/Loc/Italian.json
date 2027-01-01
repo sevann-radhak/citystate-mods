@@ -1437,6 +1437,14 @@
       "text": "La via senza corsia bus che rallenta di più ({3} m, {4} corsie auto) prende il {5}% del tempo della linea.\nLe vie segnate insieme: {6}%. Corsia bus ora: {7} di {8} m."
     },
     {
+      "key": "cityadvisor.busadvice.slow.fixMarked",
+      "text": "Metti una corsia bus sulle vie segnate, oppure sposta la linea su strade con traffico libero."
+    },
+    {
+      "key": "cityadvisor.busadvice.slow.fixMove",
+      "text": "Porta la linea su vie con traffico libero."
+    },
+    {
       "key": "cityadvisor.busadvice.slow.fixHasLane",
       "text": "Le vie segnate hanno già una corsia bus. Porta la linea su vie con traffico libero."
     },
@@ -2361,6 +2369,14 @@
       "text": "{0} per casella del lotto"
     },
     {
+      "key": "cityadvisor.city.tax.landStep",
+      "text": "Ogni passo di 0,1: circa {0} al mese."
+    },
+    {
+      "key": "cityadvisor.city.tax.landAbove",
+      "text": "Sopra {0} funziona come un'imposta più alta."
+    },
+    {
       "key": "cityadvisor.city.tax.nobody",
       "text": "Nessuno paga questa tassa ora."
     },
@@ -2650,7 +2666,7 @@
     },
     {
       "key": "cityadvisor.help.city.taxes",
-      "text": "<b>Tasse</b>\nAliquota ed entrata mensile di ogni classe; la barra è la sua quota delle entrate fiscali.\nCase: un punto in meno lascia più soldi alle famiglie. Le aiuta a salire alla classe media, un obiettivo delle prossime stelle.\nImprese: tasse più basse aumentano la loro produttività, i posti di lavoro che chiedono e il clima d'affari del polso."
+      "text": "<b>Tasse</b>\nAliquota ed entrata mensile di ogni classe; la barra è la sua quota delle entrate fiscali.\nCase: un punto in meno lascia più soldi alle famiglie. Le aiuta a salire alla classe media, un obiettivo delle prossime stelle.\nImprese: tasse più basse aumentano la loro produttività, i posti di lavoro che chiedono e il clima d'affari del polso.\nImposta sui terreni: dopo un cambiamento, l'incasso impiega un po' ad aggiornarsi. Il gioco lo fa al termine di un giro sui lotti."
     },
     {
       "key": "cityadvisor.help.pulse",
@@ -2854,11 +2870,11 @@
     },
     {
       "key": "cityadvisor.coach.health.cause",
-      "text": "{0}: {1} punti di salute persi."
+      "text": "Salute: {0}"
     },
     {
       "key": "cityadvisor.coach.health.cause.one",
-      "text": "{0}: {1} punto di salute perso."
+      "text": "Salute: {0}"
     },
     {
       "key": "cityadvisor.coach.part",
@@ -3090,7 +3106,11 @@
     },
     {
       "key": "cityadvisor.alert.parking.fix",
-      "text": "Usa strade con parcheggio sul marciapiede o metti una linea bus vicino: meno auto."
+      "text": "Usa strade dove le auto parcheggiano sulla carreggiata, o metti una linea di bus vicino: meno auto."
+    },
+    {
+      "key": "cityadvisor.alert.parking.fixDraw",
+      "text": "Usa \"{3}\" sull'edificio, poi \"{4}\" e \"{5}\": le sue persone restano. Non è possibile nelle case a un piano. Oppure usa strade dove le auto parcheggiano sulla carreggiata, o metti una linea di bus vicino."
     },
     {
       "key": "cityadvisor.alert.access.title",
@@ -4366,7 +4386,7 @@
     },
     {
       "key": "cityadvisor.demand.abandon.fixHigh",
-      "text": "Non zonizzare più case a reddito alto. Arrivano solo da famiglie che salgono di classe: aumenta la ricchezza delle case a reddito medio."
+      "text": "Non zonizzare più case a reddito alto. L'alto reddito non arriva da fuori: porta la ricchezza delle tue case oltre 70."
     },
     {
       "key": "cityadvisor.fix.expandFinal",
@@ -4854,7 +4874,7 @@
     },
     {
       "key": "cityadvisor.class.highNote",
-      "text": "L'alto reddito non arriva da fuori. Cresce solo quando abitazioni a reddito medio arrivano a ricchezza 71."
+      "text": "L'alto reddito non arriva da fuori. Nasce quando i tuoi residenti si arricchiscono: ricchezza oltre 70, in qualsiasi abitazione. Servono anche domanda, un terreno di valore e spazio per l'edificio."
     },
     {
       "key": "cityadvisor.class.help",
@@ -5934,11 +5954,11 @@
     },
     {
       "key": "cityadvisor.ferry.noRoute.cause",
-      "text": "La barca non può andare da un molo all'altro via acqua."
+      "text": "Il battello non può raggiungere tutti i moli via acqua."
     },
     {
       "key": "cityadvisor.ferry.noRoute.fix",
-      "text": "Sposta un molo su acqua collegata all'altro molo."
+      "text": "Metti ogni molo su acqua collegata agli altri, o rimuovi il molo isolato."
     },
     {
       "key": "cityadvisor.ferry.noStreet.title",
@@ -5962,7 +5982,7 @@
     },
     {
       "key": "cityadvisor.ferry.noRiders.fix",
-      "text": "Sposta un molo vicino alle case e l'altro vicino ai posti di lavoro, o elimina la linea."
+      "text": "Metti i moli vicino alle case e vicino ai posti di lavoro, o rimuovi la linea."
     },
     {
       "key": "cityadvisor.ferry.interval",
@@ -6059,6 +6079,62 @@
     {
       "key": "cityadvisor.paper.noConcern",
       "text": "Niente di grave quest'anno."
+    },
+    {
+      "key": "cityadvisor.achievements.title",
+      "text": "Traguardi della città"
+    },
+    {
+      "key": "cityadvisor.achievements.level",
+      "text": "Livello sindaco più alto {0}: {1}"
+    },
+    {
+      "key": "cityadvisor.achievements.money",
+      "text": "{0} al mese"
+    },
+    {
+      "key": "cityadvisor.achievements.building",
+      "text": "{0}: in costruzione, {1}%"
+    },
+    {
+      "key": "cityadvisor.achievements.buildingPlain",
+      "text": "{0}: in costruzione"
+    },
+    {
+      "key": "cityadvisor.achievements.monuments",
+      "text": "Monumenti: {0}"
+    },
+    {
+      "key": "cityadvisor.achievements.landmarks",
+      "text": "Edifici simbolo: {0}"
+    },
+    {
+      "key": "cityadvisor.achievements.help",
+      "text": "Questi dati vengono dagli altri tuoi mod. City Advisor li mostra soltanto. L'importo mensile va nella tua cassa. Non è nel bilancio mensile del gioco."
+    },
+    {
+      "key": "cityadvisor.finance.covered",
+      "text": "Gli altri tuoi mod pagano {0} al mese e coprono questo disavanzo."
+    },
+    {
+      "key": "cityadvisor.finance.landRaise",
+      "text": "Anche possibile: alzare l'imposta sui terreni da {0} a {1}: circa +{2} al mese. Sopra {3} funziona come un'imposta più alta, soprattutto sui lotti grandi con poca gente."
+    },
+    {
+      "key": "cityadvisor.finance.landTax.title",
+      "text": "L'imposta sui terreni è alta e hai denaro in eccesso"
+    },
+    {
+      "key": "cityadvisor.finance.landTax.cause",
+      "text": "È {0} per casella del lotto. Sopra {1} funziona come un'imposta più alta per case e attività."
+    },
+    {
+      "key": "cityadvisor.finance.landTax.fix",
+      "text": "Nella finestra Bilancio, abbassala a {1}. Costa circa {2} al mese. Il bilancio passa a circa {3} al mese."
+    },
+    {
+      "key": "cityadvisor.paper.others",
+      "text": "Traguardi e incendi"
     },
     {
       "key": "cityadvisor.paper.noEvents",
@@ -6398,11 +6474,11 @@
     },
     {
       "key": "cityadvisor.cable.noRoute.cause",
-      "text": "Il cavo non può andare da una stazione all'altra."
+      "text": "La funivia non può raggiungere tutte le stazioni."
     },
     {
       "key": "cityadvisor.cable.noRoute.fix",
-      "text": "Sposta una stazione."
+      "text": "Cambia le stazioni della linea, o rimuovi la linea."
     },
     {
       "key": "cityadvisor.cable.noStreet.title",
@@ -6418,7 +6494,7 @@
     },
     {
       "key": "cityadvisor.cable.noRiders.fix",
-      "text": "Sposta una stazione vicino alle case e l'altra vicino ai posti di lavoro, o elimina la linea."
+      "text": "Metti le stazioni vicino alle case e vicino ai posti di lavoro, o rimuovi la linea."
     },
     {
       "key": "cityadvisor.cable.story",
@@ -6487,6 +6563,14 @@
     {
       "key": "cityadvisor.paper.event.otherLine",
       "text": "Nuova linea: {0}."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v270.achievements.title",
+      "text": "Traguardi e scuole"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v270.achievements.body",
+      "text": "Medaglie del mio mod opzionale City Challenges. Scuole private sulla mappa."
     },
     {
       "key": "cityadvisor.whatsnew.v260.zones.title",
@@ -6711,6 +6795,10 @@
     {
       "key": "cityadvisor.zone.block.waitGame",
       "text": "In attesa del gioco. I posti arrivano quando la città va avanti."
+    }
+    ,{
+      "key": "cityadvisor.finance.withBenefit",
+      "text": "Con {0} al mese dagli altri tuoi mod."
     }
   ]
 }

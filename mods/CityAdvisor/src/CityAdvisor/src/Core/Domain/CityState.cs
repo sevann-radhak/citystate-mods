@@ -71,7 +71,7 @@ namespace CityAdvisor.src.Core.Domain
             = new Dictionary<Category, (float Consumption, float Capacity)>();
 
         /// <summary>Finances, goals of the next star and pulse of the city, for the City tab. Null when not read.</summary>
-        public CityOverview Overview { get; init; }
+        public CityOverview Overview { get; set; }   // 2.7.0 rev 1: set after the read (the other mods' money)
 
         /// <summary>The crime values of the lots near the lots with low security (CrimeOutlook). Empty when not read or none at risk.</summary>
         public IReadOnlyList<CrimeInput> Crime { get; init; } = Array.Empty<CrimeInput>();

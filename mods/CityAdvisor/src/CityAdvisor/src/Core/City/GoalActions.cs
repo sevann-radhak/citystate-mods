@@ -313,13 +313,13 @@ namespace CityAdvisor.src.Core.City
             var action = new TextRef(CoachKeys.DoFundingTax, new TextRef(BusinessClassKey(sector.Class)));
 
             // Design 2.3: the investment that a point takes comes from the copy, only while the copy matches the game (self-test).
-            if (FinanceMath.InvestmentMatches(sector.GameInvestment, sector.Rate) == false)
+            if (FinanceMath.InvestmentMatches(sector.GameInvestment, sector.RateWithLand ?? sector.Rate) == false)   // 2.7.0 G5: the game's rate with the land points
             {
                 list.Add(new CoachAction(action, new TextRef(CoachKeys.EffectFundingUnknown, new MoneyArg((float)gain)), NoCost));
                 return;
             }
 
-            double drop = FinanceMath.SectorInvestmentDrop(sector.Rate) * 100.0;
+            double drop = FinanceMath.SectorInvestmentDrop(sector.RateWithLand ?? sector.Rate) * 100.0;
             list.Add(new CoachAction(action,
                 new TextRef(CoachKeys.EffectFundingGain, new MoneyArg((float)gain), Round1((float)drop)), NoCost));
         }
@@ -664,7 +664,7 @@ namespace CityAdvisor.src.Core.City
         /// <summary>Jobs that a point less of a business tax gives (the same rule as the unemployment card). 0 when unknown.</summary>
         private static int JobsPerPoint(CityEconomy e, TaxLine tax)
         {
-            return e == null ? 0 : Rounding.Whole(AlertMath.JobsPerTaxPoint(DemandMath.SectorOf(tax.Class), tax.Rate,
+            return e == null ? 0 : Rounding.Whole(AlertMath.JobsPerTaxPoint(DemandMath.SectorOf(tax.Class), tax.RateWithLand ?? tax.Rate,
                 e.Low?.Residents ?? 0, e.Middle?.Residents ?? 0, e.High?.Residents ?? 0, tax.GameInvestment));
         }
 

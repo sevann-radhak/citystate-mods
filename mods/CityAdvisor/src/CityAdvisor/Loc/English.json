@@ -1433,6 +1433,14 @@
       "text": "The slowest street without a bus lane ({3} m, {4} car lanes) takes {5}% of the line's time.\nThe marked streets together: {6}%. Bus lane now: {7} of {8} m."
     },
     {
+      "key": "cityadvisor.busadvice.slow.fixMarked",
+      "text": "Put a bus lane on the marked streets, or move the line to streets with free traffic."
+    },
+    {
+      "key": "cityadvisor.busadvice.slow.fixMove",
+      "text": "Move the line to streets with free traffic."
+    },
+    {
       "key": "cityadvisor.busadvice.slow.fixHasLane",
       "text": "The marked streets already have a bus lane. Move the line to streets with free traffic."
     },
@@ -2357,6 +2365,14 @@
       "text": "{0} per lot tile"
     },
     {
+      "key": "cityadvisor.city.tax.landStep",
+      "text": "Each step of 0.1: about {0} a month."
+    },
+    {
+      "key": "cityadvisor.city.tax.landAbove",
+      "text": "Above {0} it works like a higher tax."
+    },
+    {
       "key": "cityadvisor.city.tax.nobody",
       "text": "Nobody pays this tax now."
     },
@@ -2646,7 +2662,7 @@
     },
     {
       "key": "cityadvisor.help.city.taxes",
-      "text": "<b>Taxes</b>\nRate and monthly income of each class; the bar is its share of the tax income.\nHomes: each point less leaves more money to families. It helps them move up to the middle class, a goal of the next stars.\nBusinesses: lower taxes raise their productivity, the jobs they want and the business conditions of the pulse."
+      "text": "<b>Taxes</b>\nRate and monthly income of each class; the bar is its share of the tax income.\nHomes: each point less leaves more money to families. It helps them move up to the middle class, a goal of the next stars.\nBusinesses: lower taxes raise their productivity, the jobs they want and the business conditions of the pulse.\nLand tax: after a change, the income takes a while to catch up. The game does it when it ends a round over the lots."
     },
     {
       "key": "cityadvisor.help.pulse",
@@ -2850,11 +2866,11 @@
     },
     {
       "key": "cityadvisor.coach.health.cause",
-      "text": "{0}: {1} points of health lost."
+      "text": "Health: {0}"
     },
     {
       "key": "cityadvisor.coach.health.cause.one",
-      "text": "{0}: {1} point of health lost."
+      "text": "Health: {0}"
     },
     {
       "key": "cityadvisor.coach.part",
@@ -3086,7 +3102,11 @@
     },
     {
       "key": "cityadvisor.alert.parking.fix",
-      "text": "Use streets with parking on the sidewalk, or put a bus line near: fewer cars."
+      "text": "Use streets where cars park on the road, not on the sidewalk, or put a bus line near: fewer cars."
+    },
+    {
+      "key": "cityadvisor.alert.parking.fixDraw",
+      "text": "On the building, use \"{3}\", then \"{4}\" and \"{5}\": its people stay. Not possible on one-floor houses. Or use streets where cars park on the road, not on the sidewalk, or put a bus line near."
     },
     {
       "key": "cityadvisor.alert.access.title",
@@ -4362,7 +4382,7 @@
     },
     {
       "key": "cityadvisor.demand.abandon.fixHigh",
-      "text": "Do not zone more high-income homes. They come only from families that move up: raise the wealth of middle-income homes."
+      "text": "Do not zone more high-income homes. High income does not come from outside: raise the wealth of your homes above 70."
     },
     {
       "key": "cityadvisor.fix.expandFinal",
@@ -4850,7 +4870,7 @@
     },
     {
       "key": "cityadvisor.class.highNote",
-      "text": "High income does not come from outside. It only grows when middle-income homes reach wealth 71."
+      "text": "High income does not come from outside. It appears when your residents get rich: wealth above 70, in any home. It also needs demand, enough land value and room for the building."
     },
     {
       "key": "cityadvisor.class.help",
@@ -5930,11 +5950,11 @@
     },
     {
       "key": "cityadvisor.ferry.noRoute.cause",
-      "text": "The boat cannot go from one pier to the other over the water."
+      "text": "The boat cannot reach all the piers over the water."
     },
     {
       "key": "cityadvisor.ferry.noRoute.fix",
-      "text": "Move a pier to water that joins the other pier."
+      "text": "Put every pier on water that joins the others, or remove the pier that is cut off."
     },
     {
       "key": "cityadvisor.ferry.noStreet.title",
@@ -5958,7 +5978,7 @@
     },
     {
       "key": "cityadvisor.ferry.noRiders.fix",
-      "text": "Move one pier near homes and the other near jobs, or remove the line."
+      "text": "Put piers near homes and near jobs, or remove the line."
     },
     {
       "key": "cityadvisor.ferry.interval",
@@ -6055,6 +6075,62 @@
     {
       "key": "cityadvisor.paper.noConcern",
       "text": "Nothing serious this year."
+    },
+    {
+      "key": "cityadvisor.achievements.title",
+      "text": "City achievements"
+    },
+    {
+      "key": "cityadvisor.achievements.level",
+      "text": "Highest mayor level {0}: {1}"
+    },
+    {
+      "key": "cityadvisor.achievements.money",
+      "text": "{0} a month"
+    },
+    {
+      "key": "cityadvisor.achievements.building",
+      "text": "{0}: under construction, {1}%"
+    },
+    {
+      "key": "cityadvisor.achievements.buildingPlain",
+      "text": "{0}: under construction"
+    },
+    {
+      "key": "cityadvisor.achievements.monuments",
+      "text": "Monuments: {0}"
+    },
+    {
+      "key": "cityadvisor.achievements.landmarks",
+      "text": "Landmarks: {0}"
+    },
+    {
+      "key": "cityadvisor.achievements.help",
+      "text": "These facts come from your other mods. City Advisor only shows them. The monthly amount goes to your cash. It is not in the monthly balance of the game."
+    },
+    {
+      "key": "cityadvisor.finance.covered",
+      "text": "Your other mods pay {0} a month and cover this deficit."
+    },
+    {
+      "key": "cityadvisor.finance.landRaise",
+      "text": "Also possible: raise the land tax from {0} to {1}: about +{2} a month. Above {3} it works like a higher tax, most of all on large lots with few people."
+    },
+    {
+      "key": "cityadvisor.finance.landTax.title",
+      "text": "The land tax is high, and you have spare cash"
+    },
+    {
+      "key": "cityadvisor.finance.landTax.cause",
+      "text": "It is {0} per lot tile. Above {1} it works like a higher tax for homes and businesses."
+    },
+    {
+      "key": "cityadvisor.finance.landTax.fix",
+      "text": "In the Budget window, lower it to {1}. It costs about {2} a month. Your balance is then about {3} a month."
+    },
+    {
+      "key": "cityadvisor.paper.others",
+      "text": "Achievements and fires"
     },
     {
       "key": "cityadvisor.paper.noEvents",
@@ -6394,11 +6470,11 @@
     },
     {
       "key": "cityadvisor.cable.noRoute.cause",
-      "text": "The cable cannot go from one station to the other."
+      "text": "The cable cannot reach all the stations."
     },
     {
       "key": "cityadvisor.cable.noRoute.fix",
-      "text": "Move a station."
+      "text": "Change the stations of the line, or remove it."
     },
     {
       "key": "cityadvisor.cable.noStreet.title",
@@ -6414,7 +6490,7 @@
     },
     {
       "key": "cityadvisor.cable.noRiders.fix",
-      "text": "Move one station near homes and the other near jobs, or remove the line."
+      "text": "Put stations near homes and near jobs, or remove the line."
     },
     {
       "key": "cityadvisor.cable.story",
@@ -6483,6 +6559,14 @@
     {
       "key": "cityadvisor.paper.event.otherLine",
       "text": "New line: {0}."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v270.achievements.title",
+      "text": "Achievements and schools"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v270.achievements.body",
+      "text": "Medals of my optional mod City Challenges. Private schools on the map."
     },
     {
       "key": "cityadvisor.whatsnew.v260.zones.title",
@@ -6707,6 +6791,10 @@
     {
       "key": "cityadvisor.zone.block.waitGame",
       "text": "Waiting for the game. The places come when the city runs."
+    }
+    ,{
+      "key": "cityadvisor.finance.withBenefit",
+      "text": "With {0} a month from your other mods."
     }
   ]
 }

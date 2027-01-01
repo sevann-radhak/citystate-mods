@@ -1,6 +1,7 @@
 using CityAdvisor.src.Core.Analysis;
 using CityAdvisor.src.Core.City;
 using CityAdvisor.src.Core.History;
+using CityAdvisor.src.Core.Outside;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -32,6 +33,7 @@ namespace CityAdvisor.src.Core.Yearly
                 residents = e.Residents.ToList(), cashStart = e.CashStart, cashEnd = e.CashEnd, flow = e.MeanFlow, flowMonths = e.FlowMonths,
                 redMonths = e.RedMonths, checks = e.Checks, problems = e.ProblemChecks.ToList(), critical = e.CriticalChecks.ToList(),
                 events = e.Events.Select(Saved).ToList(),
+                other = e.OtherRows.Select(r => new HistoryOther { id = r.Id, name = r.Name, value = r.Value, unit = r.Unit, good = r.Good }).ToList(),
             }).ToList();
         }
 
@@ -82,10 +84,16 @@ namespace CityAdvisor.src.Core.Yearly
                 Year = p.year, Read = p.read, Bankrupt = p.bankrupt, Values = values, Residents = p.residents.ToArray(), CashStart = p.cashStart, CashEnd = p.cashEnd,
                 MeanFlow = p.flow, FlowMonths = p.flowMonths, RedMonths = p.redMonths, Checks = p.checks, ProblemChecks = p.problems, CriticalChecks = p.critical,
                 Events = p.events.Select(Read).Where(e => e != null).ToList(),
+                OtherRows = (p.other ?? new List<HistoryOther>()).Where(OtherIsValid)
+                    .Select(o => new OutsideYearRow(o.id, o.name, o.value, o.unit, o.good)).ToList(),
             };
         }
 
-        private static HistoryEvent Saved(CityEvent e) => new() { month = e.Month, kind = (int)e.Kind, subject = e.Subject, value = e.Value, text = e.Text };
+        private static HistoryEvent Saved(CityEvent e) => new() { month = e.Month, kind = (int)e.Kind, subject = e.Subject, value = e.Value, text = e.Text, tag = e.Tag, same = e.Same };
+
+        /// <summary>2.7.0: a saved figure with a known unit, a name, and a value that is not 0 and not too big.</summary>
+        private static bool OtherIsValid(HistoryOther o) =>
+            o != null && o.id != null && o.name != null && OutsideYear.Units.Contains(o.unit) && o.value != 0.0 && Math.Abs(o.value) <= HistoryValidation.MaxValue;
 
         /// <summary>Null for an event that is damaged or of a newer version.</summary>
         private static CityEvent Read(HistoryEvent e)
@@ -97,7 +105,8 @@ namespace CityAdvisor.src.Core.Yearly
                 return null;
             }
             string text = OutsideEvents.Clean(e.text);
-            return kind == CityEventKind.OtherMod && text == null ? null : new CityEvent(e.month, kind, e.subject, e.value, text);
+            return kind == CityEventKind.OtherMod && text == null ? null
+                : new CityEvent(e.month, kind, e.subject, e.value, text, OutsideEvents.Clean(e.tag), OutsideEvents.Clean(e.same));
         }
     }
 }

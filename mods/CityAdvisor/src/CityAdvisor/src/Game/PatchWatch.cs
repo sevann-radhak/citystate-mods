@@ -243,7 +243,8 @@ namespace CityAdvisor.src.Game
             bool? result = null;
             foreach (EstateType sector in new[] { EstateType.BR, EstateType.BO, EstateType.BI, EstateType.AR, EstateType.AO, EstateType.AI })
             {
-                bool? same = CityAdvisor.src.Core.City.FinanceMath.InvestmentMatches(CityOverviewReader.InvestmentOf(sector), estates.Get(sector).taxRate);
+                Estate sectorEstate = estates.Get(sector);
+                bool? same = CityAdvisor.src.Core.City.FinanceMath.InvestmentMatches(CityOverviewReader.InvestmentOf(sector), CityOverviewReader.RateWithLandOf(sectorEstate) ?? sectorEstate.taxRate);   // 2.7.0 G5
                 if (same == false)
                 {
                     return false;

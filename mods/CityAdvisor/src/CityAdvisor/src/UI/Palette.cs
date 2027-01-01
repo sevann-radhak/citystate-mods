@@ -162,6 +162,7 @@ namespace CityAdvisor.src.UI
 
         // Map markers
         public static readonly Color Grey = Hex("#8a9694");
+        public static readonly Color PrivateRing = Hex("#C9B8E8");   // 2.7.0 I2: the ring of a private school (lilac, not the grey of a closed one)
 
         public static readonly Color Red = new(1f, 0.35f, 0.29f);
         public static readonly Color Gold = new(1f, 0.85f, 0.29f);

@@ -54,6 +54,9 @@ namespace CityAdvisor.src.Core.Yearly
         public bool Bankrupt { get; init; }
         public IReadOnlyList<CityEvent> Events { get; init; } = Array.Empty<CityEvent>();
 
+        /// <summary>2.7.0: the year figures of other mods (OutsideYear.Read) for this year. Empty for a city without them.</summary>
+        public IReadOnlyList<CityAdvisor.src.Core.Outside.OutsideYearRow> OtherRows { get; init; } = Array.Empty<CityAdvisor.src.Core.Outside.OutsideYearRow>();
+
         /// <summary>The player opened it.</summary>
         public bool Read { get; set; }
 
@@ -135,7 +138,8 @@ namespace CityAdvisor.src.Core.Yearly
         /// <summary>A best value must be this much above the old one to be a record.</summary>
         public const double RecordStep = 1.0;
 
-        public static YearEdition Build(int year, GameYear game, IReadOnlyList<CitySample> samples, IEnumerable<CityEvent> events, bool bankrupt)
+        public static YearEdition Build(int year, GameYear game, IReadOnlyList<CitySample> samples, IEnumerable<CityEvent> events, bool bankrupt,
+            IEnumerable<CityAdvisor.src.Core.Outside.OutsideYearRow> other = null)
         {
             if (year < 0 || game == null)
             {
@@ -199,6 +203,7 @@ namespace CityAdvisor.src.Core.Yearly
                 CriticalChecks = critical,
                 Bankrupt = bankrupt,
                 Events = all.OrderBy(e => e.Month).ToList(),
+                OtherRows = (other ?? Enumerable.Empty<CityAdvisor.src.Core.Outside.OutsideYearRow>()).ToList(),
             };
         }
 

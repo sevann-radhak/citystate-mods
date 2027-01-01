@@ -26,7 +26,7 @@ namespace CityAdvisor.Tests
             LengthMeters = length, CarLanes = 2, HasBusLane = busLane, Flow = 0.6f, Volume = 1f,
         };
 
-        private static TransitLine Line(LineTimeLoss loss, float gameSpeed) => new()
+        internal static TransitLine Line(LineTimeLoss loss, float gameSpeed) => new()
         {
             Id = 5, Number = 2, Points = new[] { new MapPoint(0f, 0f, 0f), new MapPoint(1000f, 0f, 0f) },
             Stats = new TransitLineStats { LineId = 5, Users = 100, Assigned = 4, Optimal = 4, Stops = 2, LengthMeters = 1000f, Speed = gameSpeed },

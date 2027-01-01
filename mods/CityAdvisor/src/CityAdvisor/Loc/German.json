@@ -1437,6 +1437,14 @@
       "text": "Die langsamste Straße ohne Busspur ({3} m, {4} Autospuren) nimmt {5}% der Linienzeit ein.\nDie markierten Straßen zusammen: {6}%. Busspur jetzt: {7} von {8} m."
     },
     {
+      "key": "cityadvisor.busadvice.slow.fixMarked",
+      "text": "Lege eine Busspur auf die markierten Straßen, oder verlege die Linie auf Straßen mit freiem Verkehr."
+    },
+    {
+      "key": "cityadvisor.busadvice.slow.fixMove",
+      "text": "Führe die Linie über Straßen mit freiem Verkehr."
+    },
+    {
       "key": "cityadvisor.busadvice.slow.fixHasLane",
       "text": "Die markierten Straßen haben schon eine Busspur. Führe die Linie über Straßen mit freiem Verkehr."
     },
@@ -2361,6 +2369,14 @@
       "text": "{0} pro Grundstücksfeld"
     },
     {
+      "key": "cityadvisor.city.tax.landStep",
+      "text": "Jeder Schritt von 0,1: etwa {0} im Monat."
+    },
+    {
+      "key": "cityadvisor.city.tax.landAbove",
+      "text": "Über {0} wirkt sie wie eine höhere Steuer."
+    },
+    {
       "key": "cityadvisor.city.tax.nobody",
       "text": "Diese Steuer zahlt gerade niemand."
     },
@@ -2650,7 +2666,7 @@
     },
     {
       "key": "cityadvisor.help.city.taxes",
-      "text": "<b>Steuern</b>\nSatz und Monatseinnahmen jeder Klasse; der Balken ist ihr Anteil an den Steuereinnahmen.\nWohnen: jeder Punkt weniger lässt Familien mehr Geld. Das hilft ihnen beim Aufstieg in die Mittelschicht, einem Ziel der nächsten Sterne.\nBetriebe: niedrigere Steuern erhöhen ihre Produktivität, die Jobs, die sie wollen, und das Geschäftsklima des Puls."
+      "text": "<b>Steuern</b>\nSatz und Monatseinnahmen jeder Klasse; der Balken ist ihr Anteil an den Steuereinnahmen.\nWohnen: jeder Punkt weniger lässt Familien mehr Geld. Das hilft ihnen beim Aufstieg in die Mittelschicht, einem Ziel der nächsten Sterne.\nBetriebe: niedrigere Steuern erhöhen ihre Produktivität, die Jobs, die sie wollen, und das Geschäftsklima des Puls.\nGrundsteuer: Nach einer Änderung braucht die Einnahme etwas, bis sie aktualisiert ist. Das Spiel tut das, wenn es eine Runde über die Grundstücke beendet."
     },
     {
       "key": "cityadvisor.help.pulse",
@@ -2854,11 +2870,11 @@
     },
     {
       "key": "cityadvisor.coach.health.cause",
-      "text": "{0}: {1} Punkte Gesundheit verloren."
+      "text": "Gesundheit: {0}"
     },
     {
       "key": "cityadvisor.coach.health.cause.one",
-      "text": "{0}: {1} Punkt Gesundheit verloren."
+      "text": "Gesundheit: {0}"
     },
     {
       "key": "cityadvisor.coach.part",
@@ -3090,7 +3106,11 @@
     },
     {
       "key": "cityadvisor.alert.parking.fix",
-      "text": "Nutze Straßen mit Parken am Gehweg oder setze eine Buslinie in die Nähe: weniger Autos."
+      "text": "Nutze Straßen, auf denen Autos auf der Fahrbahn parken, oder setze eine Buslinie in die Nähe: weniger Autos."
+    },
+    {
+      "key": "cityadvisor.alert.parking.fixDraw",
+      "text": "Nutze \"{3}\" am Gebäude und danach \"{4}\" und \"{5}\": Seine Bewohner bleiben. Bei einstöckigen Häusern geht das nicht. Oder nutze Straßen, auf denen Autos auf der Fahrbahn parken, oder setze eine Buslinie in die Nähe."
     },
     {
       "key": "cityadvisor.alert.access.title",
@@ -4366,7 +4386,7 @@
     },
     {
       "key": "cityadvisor.demand.abandon.fixHigh",
-      "text": "Zoniere keine Häuser mit hohem Einkommen mehr. Sie entstehen nur aus Familien, die aufsteigen: Erhöhe den Wohlstand der Häuser mit mittlerem Einkommen."
+      "text": "Zoniere keine Häuser mit hohem Einkommen mehr. Hohes Einkommen kommt nicht von außen: Erhöhe den Wohlstand deiner Wohnungen auf über 70."
     },
     {
       "key": "cityadvisor.fix.expandFinal",
@@ -4854,7 +4874,7 @@
     },
     {
       "key": "cityadvisor.class.highNote",
-      "text": "Hohes Einkommen kommt nicht von außen. Es wächst nur, wenn Wohnungen mit mittlerem Einkommen Wohlstand 71 erreichen."
+      "text": "Hohes Einkommen kommt nicht von außen. Es entsteht, wenn deine Einwohner reich werden: Wohlstand über 70, in jeder Wohnung. Nötig sind auch Nachfrage, genug Bodenwert und Platz für das Gebäude."
     },
     {
       "key": "cityadvisor.class.help",
@@ -5934,11 +5954,11 @@
     },
     {
       "key": "cityadvisor.ferry.noRoute.cause",
-      "text": "Das Boot kommt über das Wasser nicht von einem Anleger zum anderen."
+      "text": "Das Boot kann nicht alle Anleger über das Wasser erreichen."
     },
     {
       "key": "cityadvisor.ferry.noRoute.fix",
-      "text": "Verlege einen Anleger an Wasser, das mit dem anderen Anleger verbunden ist."
+      "text": "Setze jeden Anleger auf Wasser, das die anderen verbindet, oder entferne den abgetrennten Anleger."
     },
     {
       "key": "cityadvisor.ferry.noStreet.title",
@@ -5962,7 +5982,7 @@
     },
     {
       "key": "cityadvisor.ferry.noRiders.fix",
-      "text": "Verlege einen Anleger in die Nähe von Wohnungen und den anderen in die Nähe von Arbeitsplätzen oder entferne die Linie."
+      "text": "Setze Anleger nahe an Wohnungen und nahe an Arbeitsplätze, oder entferne die Linie."
     },
     {
       "key": "cityadvisor.ferry.interval",
@@ -6059,6 +6079,62 @@
     {
       "key": "cityadvisor.paper.noConcern",
       "text": "Nichts Ernstes in diesem Jahr."
+    },
+    {
+      "key": "cityadvisor.achievements.title",
+      "text": "Erfolge der Stadt"
+    },
+    {
+      "key": "cityadvisor.achievements.level",
+      "text": "Höchste Bürgermeisterstufe {0}: {1}"
+    },
+    {
+      "key": "cityadvisor.achievements.money",
+      "text": "{0} pro Monat"
+    },
+    {
+      "key": "cityadvisor.achievements.building",
+      "text": "{0}: im Bau, {1}%"
+    },
+    {
+      "key": "cityadvisor.achievements.buildingPlain",
+      "text": "{0}: im Bau"
+    },
+    {
+      "key": "cityadvisor.achievements.monuments",
+      "text": "Denkmäler: {0}"
+    },
+    {
+      "key": "cityadvisor.achievements.landmarks",
+      "text": "Wahrzeichen: {0}"
+    },
+    {
+      "key": "cityadvisor.achievements.help",
+      "text": "Diese Daten kommen von deinen anderen Mods. City Advisor zeigt sie nur an. Der Betrag pro Monat fließt in deine Kasse. Er ist nicht in der monatlichen Bilanz des Spiels enthalten."
+    },
+    {
+      "key": "cityadvisor.finance.covered",
+      "text": "Deine anderen Mods zahlen {0} pro Monat und decken dieses Defizit."
+    },
+    {
+      "key": "cityadvisor.finance.landRaise",
+      "text": "Auch möglich: die Grundsteuer von {0} auf {1} erhöhen: etwa +{2} pro Monat. Über {3} wirkt sie wie eine höhere Steuer, vor allem auf großen Grundstücken mit wenigen Menschen."
+    },
+    {
+      "key": "cityadvisor.finance.landTax.title",
+      "text": "Die Grundsteuer ist hoch, und du hast Geld übrig"
+    },
+    {
+      "key": "cityadvisor.finance.landTax.cause",
+      "text": "Sie beträgt {0} pro Grundstücksfeld. Über {1} wirkt sie wie eine höhere Steuer für Wohnungen und Betriebe."
+    },
+    {
+      "key": "cityadvisor.finance.landTax.fix",
+      "text": "Senke sie im Budgetfenster auf {1}. Das kostet etwa {2} pro Monat. Deine Bilanz liegt dann bei etwa {3} pro Monat."
+    },
+    {
+      "key": "cityadvisor.paper.others",
+      "text": "Erfolge und Brände"
     },
     {
       "key": "cityadvisor.paper.noEvents",
@@ -6398,11 +6474,11 @@
     },
     {
       "key": "cityadvisor.cable.noRoute.cause",
-      "text": "Das Seil kommt nicht von einer Station zur anderen."
+      "text": "Die Seilbahn kann nicht alle Stationen erreichen."
     },
     {
       "key": "cityadvisor.cable.noRoute.fix",
-      "text": "Verlege eine Station."
+      "text": "Ändere die Stationen der Linie oder entferne die Linie."
     },
     {
       "key": "cityadvisor.cable.noStreet.title",
@@ -6418,7 +6494,7 @@
     },
     {
       "key": "cityadvisor.cable.noRiders.fix",
-      "text": "Verlege eine Station in die Nähe von Wohnungen und die andere in die Nähe von Arbeitsplätzen oder entferne die Linie."
+      "text": "Setze Stationen nahe an Wohnungen und nahe an Arbeitsplätze, oder entferne die Linie."
     },
     {
       "key": "cityadvisor.cable.story",
@@ -6487,6 +6563,14 @@
     {
       "key": "cityadvisor.paper.event.otherLine",
       "text": "Neue Linie: {0}."
+    },
+    {
+      "key": "cityadvisor.whatsnew.v270.achievements.title",
+      "text": "Erfolge und Schulen"
+    },
+    {
+      "key": "cityadvisor.whatsnew.v270.achievements.body",
+      "text": "Medaillen aus meinem optionalen Mod City Challenges. Privatschulen auf der Karte."
     },
     {
       "key": "cityadvisor.whatsnew.v260.zones.title",
@@ -6711,6 +6795,10 @@
     {
       "key": "cityadvisor.zone.block.waitGame",
       "text": "Warten auf das Spiel. Die Orte erscheinen, wenn die Stadt läuft."
+    }
+    ,{
+      "key": "cityadvisor.finance.withBenefit",
+      "text": "Mit {0} pro Monat von deinen anderen Mods."
     }
   ]
 }

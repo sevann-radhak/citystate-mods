@@ -396,7 +396,7 @@ namespace CityAdvisor.src.UI
 
             // Nature alone has no buildings: only the Problems tab.
             bool natureOnly = filter.Count == 1 && filter.Contains(Category.Nature);
-            if (natureOnly && tab != TabParks)
+            if (natureOnly ? tab != TabParks : tab == TabParks)   // 2.7.0 CA-2: and the parks are a list of Nature only
             {
                 tab = TabProblems;
             }
@@ -609,6 +609,13 @@ namespace CityAdvisor.src.UI
                     // A colour dot: the building colour of the sub-type, so the chip and the map agree.
                     // 2.0.0: the dot shows the icon of the sub-type (the same icon as the map), not a numeral.
                     const float dotSize = 36f;
+                    // 2.7.0: a long name (German, big text) keeps clear of the icon. A short one stays in the centre of the chip.
+                    TMPro.TextMeshProUGUI chipLabel = chip.GetComponentInChildren<TMPro.TextMeshProUGUI>(true);
+                    const float iconRoom = 10f + dotSize + 4f;
+                    if (chipLabel != null && chipLabel.preferredWidth > chipWidth - (2f * iconRoom))
+                    {
+                        chipLabel.margin = new Vector4(iconRoom - 4f, 0f, 4f, 0f);
+                    }
                     Image dot = Box((RectTransform)chip.transform, 10f, (48f - dotSize) / 2f, dotSize, dotSize, host.KindColour(kind), null, UiSprites.Disc);
                     Sprite kindIcon = host.IconFor(ServiceKinds.CategoryOf(kind), kind);
                     if (kindIcon != null)
@@ -2363,9 +2370,27 @@ namespace CityAdvisor.src.UI
         private static Color InkOfLevel(Severity level) =>
             level == Severity.Ok ? Palette.InkGreen : level == Severity.Warning ? Palette.InkAmber : Palette.InkRed;
 
+        /// <summary>2.7.0 I2: the one text of a private school, in the panel's row and in the map's hover card.</summary>
+        internal static string PrivateText(IPanelHost host, PrivateSchool s)
+        {
+            string kind = host.Text.Get(s.Kind == ServiceKind.Elementary ? TextKeys.KindElementary : TextKeys.KindHighSchool);
+            string name = string.IsNullOrEmpty(s.Name) ? kind : s.Name;
+            if (!s.Built)
+            {
+                return s.PupilsMissing > 0
+                    ? host.Text.Get(TextKeys.PrivateWaiting, name, s.PupilsMissing)
+                    : host.Text.Get(TextKeys.PrivateWaitingOther, name);
+            }
+            string mode = host.Text.Get(s.Mode == PrivateSchoolMode.Taxed ? TextKeys.PrivateMode0
+                : s.Mode == PrivateSchoolMode.TaxExempt ? TextKeys.PrivateMode1 : TextKeys.PrivateMode2);
+            return host.Text.Get(TextKeys.PrivateRow, name, Rounding.Whole(s.Pupils), Rounding.Whole(s.Places), mode,
+                Rounding.Whole(s.Quality), host.Money(s.Monthly));
+        }
+
         /// <summary>
-        /// 2.1.0: the private schools of the base game, with the Education filter only. Read rows: no click, no "Go" button. The share is
+        /// 2.1.0: the private schools of the base game, with the Education filter only. The share is
         /// private pupils over private plus public primary and high school users.
+        /// 2.7.0: a "Go" button on each row, built or not. It only moves the camera; it does not pick a building.
         /// </summary>
         private void FillPrivateSchools(IReadOnlyList<PrivateSchool> schools, IReadOnlyList<BuildingReport> buildings)
         {
@@ -2398,23 +2423,12 @@ namespace CityAdvisor.src.UI
             foreach (PrivateSchool s in list.Take(limit))
             {
                 RectTransform row = SGModUIResources.AddRow(listRows, 52);
-                string kind = host.Text.Get(s.Kind == ServiceKind.Elementary ? TextKeys.KindElementary : TextKeys.KindHighSchool);
-                string name = string.IsNullOrEmpty(s.Name) ? kind : s.Name;
-                string text;
-                if (!s.Built)
-                {
-                    text = s.PupilsMissing > 0
-                        ? host.Text.Get(TextKeys.PrivateWaiting, name, s.PupilsMissing)
-                        : host.Text.Get(TextKeys.PrivateWaitingOther, name);
-                }
-                else
-                {
-                    string mode = host.Text.Get(s.Mode == PrivateSchoolMode.Taxed ? TextKeys.PrivateMode0
-                        : s.Mode == PrivateSchoolMode.TaxExempt ? TextKeys.PrivateMode1 : TextKeys.PrivateMode2);
-                    text = host.Text.Get(TextKeys.PrivateRow, name, Rounding.Whole(s.Pupils), Rounding.Whole(s.Places), mode,
-                        Rounding.Whole(s.Quality), host.Money(s.Monthly));
-                }
-                _ = Text(row, text, (int)BuildingsSide, 6, (int)RowWidth - (int)BuildingsSide - 40, 44, 26);
+                string text = PrivateText(host, s);
+                // 2.7.0: the text stops before the "Go" button. The camera moves to the school, built or not: its lot already exists.
+                _ = Text(row, text, (int)BuildingsSide, 6, (int)RowWidth - (int)BuildingsSide - 130, 44, 26);
+                float sx = s.X, sy = s.Y, sz = s.Z;
+                _ = MakeButton(row, host.Text.Get(TextKeys.ActionGo), RowWidth - 120f, 6f, 110f, 40f, 26,
+                    () => host.ShowStop(new MapPoint(sx, sy, sz)), false);
             }
         }
 
@@ -2794,13 +2808,16 @@ namespace CityAdvisor.src.UI
             }
             // Columns: name | usage bar | % | status | Go. Long texts are cut with an ellipsis, never mid-word.
             _ = Text(r, texts.BuildingName(b), 76, middle - 23f, 410, 46, 33);
-            _ = RoundedBox(r, 500f, middle - 6f, 240f, 12f, Palette.Track, 6f);
+            // 2.7.0: a closed building says "No service": its bar is shorter, so the words fit in every language.
+            float barWidth = b.IsOpen ? 240f : 150f;
+            float chipLeft = 500f + barWidth + 20f;
+            _ = RoundedBox(r, 500f, middle - 6f, barWidth, 12f, Palette.Track, 6f);
             if (b.Usage > 0f)
             {
-                _ = RoundedBox(r, 500f, middle - 6f, Mathf.Max(12f, 240f * Mathf.Clamp01(b.Usage)), 12f, statusColor, 6f);
+                _ = RoundedBox(r, 500f, middle - 6f, Mathf.Max(12f, barWidth * Mathf.Clamp01(b.Usage)), 12f, statusColor, 6f);
             }
             string chip = b.IsOpen ? texts.Chip(b) + " " + host.Insight.Arrow(b.Snapshot.Trend) : texts.Chip(b);
-            _ = Text(r, chip.TrimEnd(), 760, middle - 23f, 110, 46, 33);
+            _ = Text(r, chip.TrimEnd(), chipLeft, middle - 23f, (int)(870f - chipLeft), 46, 33);
             if (full)
             {
                 _ = Text(r, Tag(b, texts), 880, middle - 20f, 200, 40, 29);

@@ -13,9 +13,9 @@ namespace CityAdvisor.Tests
         [Fact]
         public void OnlyTheVersion251CardHasAPicture()
         {
-            // 2.6.0 (zones and parks) also has its picture: the screenshot of its card (E3).
+            // 2.7.0 (achievements and private schools) and 2.6.0 (zones and parks) also have a picture.
             var pictured = WhatsNew.Table.Where(c => c.Picture != null).ToList();
-            Assert.Equal(new[] { "2.6.0", "2.5.1" }, pictured.Select(c => c.Version));
+            Assert.Equal(new[] { "2.7.0", "2.6.0", "2.5.1" }, pictured.Select(c => c.Version));
             var card = pictured.Single(c => c.Version == "2.5.1");
             Assert.Equal(WhatsNewTheme.Transport, card.Theme);   // the fallback when the file is missing
         }

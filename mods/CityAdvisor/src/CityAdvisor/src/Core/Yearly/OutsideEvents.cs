@@ -55,7 +55,9 @@ namespace CityAdvisor.src.Core.Yearly
                 return null;
             }
             int weight = d.TryGetValue("weight", out object w) && w is int given ? Math.Max(1, Math.Min(3, given)) : 1;
-            return new CityEvent(month, CityEventKind.OtherMod, 0, weight, text);
+            string tag = d.TryGetValue("kind", out object k) ? Clean(k as string) : null;   // 2.7.0: optional
+            string same = d.TryGetValue("same", out object sm) ? Clean(sm as string) : null;   // 2.7.0: optional
+            return new CityEvent(month, CityEventKind.OtherMod, 0, weight, text, tag, same);
         }
 
         /// <summary>One line without tags, at most <see cref="MaxText"/> letters. Null when nothing is left.</summary>

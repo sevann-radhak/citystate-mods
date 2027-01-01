@@ -2,7 +2,45 @@
 
 A read-only advisor for Citystate Metropolis. It shows public services, explains problems, and proposes where to build next. It never changes the city.
 
-**Version:** 2.6.0 · **Languages:** 14 · **Tests:** 2639 (+38 local contract tests) · **License:** MIT
+**Version:** 2.7.0 · **Languages:** 14 · **Tests:** 2722 (+38 local contract tests) · **License:** MIT
+
+## Changes in 2.7.0
+
+- **City achievements.** With [City Challenges](https://steamcommunity.com/sharedfiles/filedetails/?id=3863325003), the City tab has a card with your highest mayor level, your medals, your city path and its money a month, and your monuments and landmarks. It has at most 5 lines. A click on a landmark moves the camera there; the same works for a monument when its mod gives the place. Without City Challenges, there is no card.
+- **Newspaper.** The news of my other mods, such as medals and fires, have their own part, "Achievements and fires", with at most 4 lines. The city keeps its six lines. The numbers of the year can include figures of other mods. News that repeats one of the city's own news is left out when its mod marks it.
+- **Private schools on the map.** Each private school has an icon with a lilac ring, for primary or secondary. It is faint while the school is not built. The mouse over it shows its pupils and places. They are information: they add no problems. F6 hides them with the other icons.
+- **Land tax.** The City tab shows what one step of 0.1 gives a month, and says that a rate above 0.5 works like a higher tax. With a deficit, the advice can propose to raise it as a second option. With spare cash and a high rate, a card proposes to lower it, with the cost.
+- **Money of other mods.** When your other mods pay for a deficit, the card says so and gives no date for the end of your money.
+- **Changed and fixed.**
+  - The parking advice was the wrong way round: cars must park on the road, not on the sidewalk. It also says how to draw parking on a building with the game's own buttons, except on one-floor houses.
+  - The advice about high-income homes is corrected: the wealth above 70 can come from any home, not only from middle-income homes. Demand, enough land value and room for the building are also necessary.
+  - The alerts of ferry and cable car lines now propose a fix that also works for lines with three or more stops.
+  - The advice for businesses counts the land tax with the other taxes.
+  - "Where to zone" gives its places also in a big city that grows. Before, each new reading of the city could start the search again.
+  - The parks list stays in Nature. Before, it could stay open in another service.
+  - The health plan of a star shows its numbers.
+  - The advice for a slow bus line names the corridor card only when that card is there.
+  - The newspaper does not announce a ferry or cable car line as new when only its stops changed.
+  - The home dots of the nature and health maps change colour at once.
+- **Tutorials.** What's new: one 2.7.0 card, "Achievements and schools". A player from 2.6.0 sees only this card. A player from 2.5.1 also sees the zones card, and a player from 2.5.0 or an older version also sees the ferry card. It takes at most 15 s from any older version. The welcome tour does not change and stays within 30 s.
+- **Tested with (all optional):** City Challenges 1.7.0, City Transit 2.3.0, Fire Department 1.9.0 and Save Guard 1.1.0.
+
+### For mod authors: the status of your city and the figures of a year
+
+**Status.** Put a function under your mod ID in the dictionary `AppDomain.CurrentDomain.GetData("citystate.status.v1")`, of the type `IDictionary<string, Func<IList<IDictionary<string, object>>>>`. If it is null, make it and store it with `SetData`. Each row has:
+
+- `id`, `kind` and `name` (string): necessary. A row without one of them is ignored. The card needs one row of the kind `mod`: its name is the title. The other kinds of the card are `level`, `medal`, `path`, `monument` and `landmark`.
+- `level` (int), `state` (string: `building` or `done`), `progress` (0 to 1), `month` (int, `World.totalMonths`), `benefit` (string) and `money` (a month): optional.
+- `total` (number): in the `mod` row, all the money your mod gives in a month. City Advisor uses it to know if a deficit is covered.
+- `x` and `z` (number): the place, always together. `y` is optional.
+
+City Advisor reads at most 100 rows of each mod.
+
+**Figures of a year.** The same pattern under `"citystate.year.v1"`, of the type `IDictionary<string, Func<int, int, IList<IDictionary<string, object>>>>`, with the first and the last month. Each figure has `id`, `name`, `value`, `unit` (`count` or `money`) and `good` (`"up"` or `true` when more is better). At most 4 figures of each mod. A value of 0 is not printed.
+
+**News.** The events of `citystate.events.v1` can also have `kind` (string) and `same` (string: `star`, `residents`, `debt` or `line`). With `same`, City Advisor leaves out your news when its own newspaper already tells that topic.
+
+**Land tax.** `Estate.TaxRateWithLand()` gives the tax rate of a business sector with the land tax included.
 
 ## Changes in 2.6.0
 
@@ -134,8 +172,9 @@ Published on Steam together with 2.3.0.
 
 ## Coming next
 
-- **Planned for 2.7.0: your city's achievements.** A card in the City tab with the medals of City Challenges, and a part of the newspaper for the medals and the fires of my other mods. Approved design, 28 December 2026.
-- **Planned for 2.7.0: fewer repeated lines in the newspaper,** with the numbers of the year. Same design.
+- **In development: why a school has a poor social mix,** and how many homes must change to improve it.
+- **Planned: the way to your first high-income home,** step by step.
+- **Planned: the first steps of a new city.**
 
 Plans can change. Tell me in the Steam comments what you want to see next!
 

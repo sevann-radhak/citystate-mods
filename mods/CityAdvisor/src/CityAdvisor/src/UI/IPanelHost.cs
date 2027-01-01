@@ -22,6 +22,9 @@ namespace CityAdvisor.src.UI
         /// <summary>The ferry lines of another mod, from the last scan. Empty without that mod: the panel shows nothing about ferries.</summary>
         IReadOnlyList<OutsideLine> Ferries { get; }
 
+        /// <summary>2.7.0 C1: the status rows of another mod (City Challenges), from the last scan. Empty without that mod: no card.</summary>
+        IReadOnlyList<CityAdvisor.src.Core.Outside.StatusRow> CityStatus { get; }
+
         /// <summary>The words of a ferry line.</summary>
         FerryText FerryText { get; }
 
