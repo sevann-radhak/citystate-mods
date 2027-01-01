@@ -158,7 +158,7 @@
     },
     {
       "key": "sg_msg_backup_failed",
-      "text": "Save Guard no pudo hacer una copia. Mira la consola de mods (F7)."
+      "text": "Save Guard no pudo hacer una copia. Mira la consola del juego (F7)."
     },
     {
       "key": "sg_msg_low_space",
@@ -302,7 +302,7 @@
     },
     {
       "key": "sg_new_title",
-      "text": "Novedades de Save Guard"
+      "text": "Novedades de Save Guard {0}"
     },
     {
       "key": "sg_new_head",
@@ -310,7 +310,39 @@
     },
     {
       "key": "sg_new_1",
-      "text": "La ventana de copias muestra ahora el espacio real y el límite. Nueva opción: un máximo de copias por ciudad. Está apagada hasta que la actives."
+      "text": "La ventana de copias muestra ahora el espacio real y el límite. Nueva opción: un máximo de copias por ciudad."
+    },
+    {
+      "key": "sg_new2_head",
+      "text": "Copia de seguridad tras una actualización"
+    },
+    {
+      "key": "sg_new2_1",
+      "text": "Tras una actualización del juego, Save Guard copia todas las ciudades, también las que no abres."
+    },
+    {
+      "key": "sg_opt_update",
+      "text": "Copiar todas las ciudades tras una actualización del juego"
+    },
+    {
+      "key": "sg_opt_now",
+      "text": "Copiar todas las ciudades ahora"
+    },
+    {
+      "key": "sg_msg_update",
+      "text": "El juego se actualizó. Save Guard hizo una copia de seguridad. Copias nuevas: {0}."
+    },
+    {
+      "key": "sg_msg_now",
+      "text": "Copia de seguridad hecha. Copias nuevas: {0}."
+    },
+    {
+      "key": "sg_msg_now_none",
+      "text": "Cada ciudad ya tiene una copia de su última partida."
+    },
+    {
+      "key": "sg_msg_update_space",
+      "text": "Sin espacio para copiar: {0}. Sube el límite de disco."
     }
   ]
 }

@@ -39,6 +39,16 @@ namespace SaveGuard.Core
             _worker.Checkpoint();
         }
 
+        // The end of the game stops the wait: the staged job goes on at the next start.
+        public void Wait(int milliseconds)
+        {
+            for (int waited = 0; waited < milliseconds; waited += 50)
+            {
+                _worker.Checkpoint();
+                Thread.Sleep(50);
+            }
+        }
+
         public void Log(string message)
         {
             try { _log(message); } catch (Exception) { }
@@ -172,6 +182,15 @@ namespace SaveGuard.Core
             lock (_state.Lock)
             {
                 return _state.Backups.Any(b => b.Id == id);
+            }
+        }
+
+        // A backup, or a job, of a later save of the city.
+        public bool HasLater(string city, long ticks)
+        {
+            lock (_state.Lock)
+            {
+                return _state.Backups.Concat(_state.Jobs).Any(b => Layout.SameCity(b.City, city) && b.SaveTicks > ticks);
             }
         }
 

@@ -158,7 +158,7 @@
     },
     {
       "key": "sg_msg_backup_failed",
-      "text": "Save Guard kon geen back-up maken. Zie de modconsole (F7)."
+      "text": "Save Guard kon geen back-up maken. Zie de gameconsole (F7)."
     },
     {
       "key": "sg_msg_low_space",
@@ -302,7 +302,7 @@
     },
     {
       "key": "sg_new_title",
-      "text": "Nieuw in Save Guard"
+      "text": "Nieuw in Save Guard {0}"
     },
     {
       "key": "sg_new_head",
@@ -310,7 +310,39 @@
     },
     {
       "key": "sg_new_1",
-      "text": "Het back-upvenster toont nu de echte schijfruimte en de limiet. Nieuwe optie: een maximum aantal back-ups per stad. Die staat uit tot je hem aanzet."
+      "text": "Het back-upvenster toont nu de echte schijfruimte en de limiet. Nieuwe optie: een maximum aantal back-ups per stad."
+    },
+    {
+      "key": "sg_new2_head",
+      "text": "Veiligheidskopie na een spelupdate"
+    },
+    {
+      "key": "sg_new2_1",
+      "text": "Na een spelupdate kopieert Save Guard elke stad, ook de steden die je niet opent."
+    },
+    {
+      "key": "sg_opt_update",
+      "text": "Alle steden kopiëren na een spelupdate"
+    },
+    {
+      "key": "sg_opt_now",
+      "text": "Alle steden nu kopiëren"
+    },
+    {
+      "key": "sg_msg_update",
+      "text": "Het spel is bijgewerkt. Save Guard heeft een veiligheidskopie gemaakt. Nieuwe kopieën: {0}."
+    },
+    {
+      "key": "sg_msg_now",
+      "text": "Veiligheidskopie klaar. Nieuwe kopieën: {0}."
+    },
+    {
+      "key": "sg_msg_now_none",
+      "text": "Elke stad heeft al een back-up van de nieuwste opslag."
+    },
+    {
+      "key": "sg_msg_update_space",
+      "text": "Geen ruimte om te kopiëren: {0}. Verhoog de schijflimiet."
     }
   ]
 }

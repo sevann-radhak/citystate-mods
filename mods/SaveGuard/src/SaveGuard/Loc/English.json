@@ -158,7 +158,7 @@
     },
     {
       "key": "sg_msg_backup_failed",
-      "text": "Save Guard could not make a backup. See the mod console (F7)."
+      "text": "Save Guard could not make a backup. See the game console (F7)."
     },
     {
       "key": "sg_msg_low_space",
@@ -302,7 +302,7 @@
     },
     {
       "key": "sg_new_title",
-      "text": "What's new in Save Guard"
+      "text": "What's new in Save Guard {0}"
     },
     {
       "key": "sg_new_head",
@@ -310,7 +310,39 @@
     },
     {
       "key": "sg_new_1",
-      "text": "The Backups window now shows the real disk space and the limit. New option: a maximum number of backups per city. It is off until you turn it on."
+      "text": "The Backups window now shows the real disk space and the limit. New option: a maximum number of backups per city."
+    },
+    {
+      "key": "sg_new2_head",
+      "text": "Safety copy after a game update"
+    },
+    {
+      "key": "sg_new2_1",
+      "text": "After a game update, Save Guard copies every city, also the ones that you do not open."
+    },
+    {
+      "key": "sg_opt_update",
+      "text": "Back up all cities after a game update"
+    },
+    {
+      "key": "sg_opt_now",
+      "text": "Back up all cities now"
+    },
+    {
+      "key": "sg_msg_update",
+      "text": "The game was updated. Save Guard made a safety copy. New copies: {0}."
+    },
+    {
+      "key": "sg_msg_now",
+      "text": "Safety copy done. New copies: {0}."
+    },
+    {
+      "key": "sg_msg_now_none",
+      "text": "Every city already has a backup of its newest save."
+    },
+    {
+      "key": "sg_msg_update_space",
+      "text": "No room to copy: {0}. Raise the disk limit."
     }
   ]
 }

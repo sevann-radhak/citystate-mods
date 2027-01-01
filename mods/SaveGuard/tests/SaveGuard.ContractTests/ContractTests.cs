@@ -17,6 +17,10 @@ namespace SaveGuard.ContractTests
     /// </summary>
     public class ContractTests
     {
+        // A member of a generic type or method of the mod has an open type, also the types that the compiler makes for "new { A, B }".
+        // Any type closes it. Without this, the test says "missing" about members that are in the mod itself.
+        private static readonly Type[] AnyType = Enumerable.Repeat(typeof(object), 8).ToArray();
+
         private readonly ITestOutputHelper output;
 
         public ContractTests(ITestOutputHelper output)
@@ -53,7 +57,7 @@ namespace SaveGuard.ContractTests
                     string name = reader.GetString(reader.GetMemberReference(handle).Name);
                     try
                     {
-                        module.ResolveMember(MetadataTokens.GetToken(handle));
+                        module.ResolveMember(MetadataTokens.GetToken(handle), AnyType, AnyType);
                     }
                     catch (Exception e)
                     {

@@ -158,7 +158,7 @@
     },
     {
       "key": "sg_msg_backup_failed",
-      "text": "Save Guard가 백업을 만들지 못했습니다. 모드 콘솔(F7)을 확인하세요."
+      "text": "Save Guard가 백업을 만들지 못했습니다. 게임 콘솔(F7)을 확인하세요."
     },
     {
       "key": "sg_msg_low_space",
@@ -302,7 +302,7 @@
     },
     {
       "key": "sg_new_title",
-      "text": "Save Guard의 새로운 기능"
+      "text": "Save Guard {0}의 새로운 기능"
     },
     {
       "key": "sg_new_head",
@@ -310,7 +310,39 @@
     },
     {
       "key": "sg_new_1",
-      "text": "백업 창에 실제 사용량과 한도가 표시됩니다. 새 옵션: 도시당 최대 백업 수. 직접 켜기 전에는 꺼져 있습니다."
+      "text": "백업 창에 실제 사용량과 한도가 표시됩니다. 새 옵션: 도시당 최대 백업 수."
+    },
+    {
+      "key": "sg_new2_head",
+      "text": "게임 업데이트 후 안전 백업"
+    },
+    {
+      "key": "sg_new2_1",
+      "text": "게임 업데이트 후 Save Guard는 열지 않은 도시를 포함해 모든 도시를 백업합니다."
+    },
+    {
+      "key": "sg_opt_update",
+      "text": "게임 업데이트 후 모든 도시 백업"
+    },
+    {
+      "key": "sg_opt_now",
+      "text": "지금 모든 도시 백업"
+    },
+    {
+      "key": "sg_msg_update",
+      "text": "게임이 업데이트되었습니다. Save Guard가 안전 백업을 만들었습니다. 새 백업: {0}개."
+    },
+    {
+      "key": "sg_msg_now",
+      "text": "안전 백업 완료. 새 백업: {0}개."
+    },
+    {
+      "key": "sg_msg_now_none",
+      "text": "모든 도시의 최신 저장이 이미 백업되어 있습니다."
+    },
+    {
+      "key": "sg_msg_update_space",
+      "text": "백업할 공간이 없음: {0}. 디스크 한도를 올리세요."
     }
   ]
 }

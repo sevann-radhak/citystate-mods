@@ -158,7 +158,7 @@
     },
     {
       "key": "sg_msg_backup_failed",
-      "text": "Save Guard yedek alamadı. Mod konsoluna (F7) bak."
+      "text": "Save Guard yedek alamadı. Oyun konsoluna (F7) bak."
     },
     {
       "key": "sg_msg_low_space",
@@ -302,7 +302,7 @@
     },
     {
       "key": "sg_new_title",
-      "text": "Save Guard'da yenilikler"
+      "text": "Save Guard {0} yenilikleri"
     },
     {
       "key": "sg_new_head",
@@ -310,7 +310,39 @@
     },
     {
       "key": "sg_new_1",
-      "text": "Yedek penceresi artık gerçek disk alanını ve sınırı gösteriyor. Yeni seçenek: şehir başına en fazla yedek sayısı. Sen açana kadar kapalıdır."
+      "text": "Yedek penceresi artık gerçek disk alanını ve sınırı gösteriyor. Yeni seçenek: şehir başına en fazla yedek sayısı."
+    },
+    {
+      "key": "sg_new2_head",
+      "text": "Oyun güncellemesinden sonra güvenlik kopyası"
+    },
+    {
+      "key": "sg_new2_1",
+      "text": "Bir oyun güncellemesinden sonra Save Guard, açmadığın şehirler dahil her şehri kopyalar."
+    },
+    {
+      "key": "sg_opt_update",
+      "text": "Oyun güncellemesinden sonra tüm şehirleri yedekle"
+    },
+    {
+      "key": "sg_opt_now",
+      "text": "Tüm şehirleri şimdi yedekle"
+    },
+    {
+      "key": "sg_msg_update",
+      "text": "Oyun güncellendi. Save Guard bir güvenlik kopyası oluşturdu. Yeni kopyalar: {0}."
+    },
+    {
+      "key": "sg_msg_now",
+      "text": "Güvenlik kopyası tamamlandı. Yeni kopyalar: {0}."
+    },
+    {
+      "key": "sg_msg_now_none",
+      "text": "Her şehrin en son kaydının yedeği zaten var."
+    },
+    {
+      "key": "sg_msg_update_space",
+      "text": "Kopyalamak için yer yok: {0}. Disk sınırını yükselt."
     }
   ]
 }

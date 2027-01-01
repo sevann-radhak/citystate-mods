@@ -12,5 +12,6 @@ namespace SaveGuard.Game
         public bool safeStart = true;
         public bool guideSeen;
         public string seenVersion = "";
+        public bool updateBackup = true;   // a safety copy of every city after a game update
     }
 }

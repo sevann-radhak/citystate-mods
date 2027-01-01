@@ -6,6 +6,14 @@ namespace SaveGuard.Game
 {
     public sealed class MemoryPackCodec : ISaveCodec
     {
+        private readonly Action<string> log;
+        private bool logged;
+
+        public MemoryPackCodec(Action<string> log)
+        {
+            this.log = log;
+        }
+
         public bool TryRead(byte[] data, out SaveHead head)
         {
             head = null;
@@ -25,8 +33,11 @@ namespace SaveGuard.Game
                 };
                 return true;
             }
-            catch (Exception)
+            catch (Exception ex)
             {
+                // Once: the list of the saves can have many files of the same kind.
+                if (!logged) log("Save Guard: a saveInfo.csm cannot be read: " + ex);
+                logged = true;
                 return false;
             }
         }

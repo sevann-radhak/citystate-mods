@@ -44,6 +44,10 @@ namespace SaveGuard.Game
             ui.AddText(Texts.Get("sg_opt_max_note"));
             ui.AddToggle(Texts.Get("sg_opt_safe"), runner.Settings.safeStart,
                 v => Guard.Run(() => runner.SetSafeStart(v), LogError));
+            ui.AddToggle(Texts.Get("sg_opt_update"), runner.Settings.updateBackup,
+                v => Guard.Run(() => runner.SetUpdateBackup(v), LogError));
+            if (runner.Settings.enabled)
+                ui.AddButton(Texts.Get("sg_opt_now"), () => Guard.Run(runner.BackupAllNow, LogError));
             ui.AddButton(Texts.Get("sg_opt_open"), () => Guard.Run(runner.OpenWindow, LogError));
             ui.AddButton(Texts.Get("sg_opt_folder"), () => Guard.Run(runner.OpenBackupFolder, LogError));
             ui.AddButton(Texts.Get("sg_opt_guide"), () => Guard.Run(runner.OpenGuide, LogError));

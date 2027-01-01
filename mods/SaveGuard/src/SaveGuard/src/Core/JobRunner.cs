@@ -9,6 +9,9 @@ namespace SaveGuard.Core
     internal sealed class JobRunner
     {
         private const int MaxFailures = 3;
+
+        // The wait before each new try. An antivirus can hold a new file for a moment.
+        private static readonly int[] Waits = { 0, 700, 2500 };
         private readonly BackupStore _store;
         private readonly Worker _worker;
         private readonly HashSet<string> _verified = new HashSet<string>();
@@ -29,6 +32,7 @@ namespace SaveGuard.Core
         {
             BackupInfo job = _store.JobCopy(id);
             if (job == null) return;
+            bool sweep = job.Sweep;
             string staging = Path.Combine(_store.Staging, Layout.Id8(id));
             try
             {
@@ -43,14 +47,18 @@ namespace SaveGuard.Core
                 _store.Log("Backup " + id + " dropped: " + ex.Message);
                 _store.RemoveJob(id);
                 _store.DeleteDir(staging);
+                // A later save of the city replaces this one. Without it, the player must know that there is no backup.
+                if (!_store.HasLater(job.City, job.SaveTicks)) _store.Emit(GuardEventType.BackupFailed, job.City, ex.Message);
                 _store.PublishCounters();
                 return;
             }
             catch (Exception ex)
             {
-                if (_store.CountFailure(id) < MaxFailures)
+                int failures = _store.CountFailure(id);
+                if (failures < MaxFailures)
                 {
                     _store.Log("Backup " + id + " failed, retrying: " + ex.Message);
+                    _store.Wait(Waits[failures]);
                     Enqueue(id, true);
                 }
                 else
@@ -68,8 +76,12 @@ namespace SaveGuard.Core
             foreach (var entry in job.Files) _verified.Add(job.Id + "|" + entry.Path);
             _store.DeleteDir(staging);
             _store.Emit(GuardEventType.BackupDone, job.City, Path.GetFileName(job.Folder));
-            Guard.Run(() => _store.Thin(job.City), _store.Log);
-            Guard.Run(() => _store.EnforceLimit(job.Files.Sum(f => f.Size)), _store.Log);
+            // A safety copy after a game update removes no backup: no thinning and no disk limit for it, also when it resumes after a crash.
+            if (!sweep)
+            {
+                Guard.Run(() => _store.Thin(job.City), _store.Log);
+                Guard.Run(() => _store.EnforceLimit(job.Files.Sum(f => f.Size)), _store.Log);
+            }
             _store.PublishView();
         }
 
@@ -108,6 +120,8 @@ namespace SaveGuard.Core
 
             job.Files = files;
             job.Seq = _store.NextSeq(job.City);
+            // The flag is for the job only: the published backup needs no mark of the sweep in its data file.
+            job.Sweep = false;
             string cityDir = Path.Combine(_store.Root, job.City);
             Directory.CreateDirectory(cityDir);
             BackupFile.Write(Path.Combine(copy, BackupFile.FileName), job);

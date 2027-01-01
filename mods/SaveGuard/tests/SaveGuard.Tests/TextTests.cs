@@ -55,15 +55,15 @@ namespace SaveGuard.Tests
         [Fact]
         public void Whats_new_takes_at_most_15_seconds_in_every_language()
         {
-            var keys = GuideRules.NewsHeads.Concat(GuideRules.NewsBodies).ToArray();
+            var keys = GuideRules.NewsHeads("").Concat(GuideRules.NewsBodies("")).ToArray();
             var perSecond = new Dictionary<string, double> { { "Simplified Chinese", 7 }, { "Japanese", 7 }, { "Thai", 15 } };
             foreach (var kv in LoadAll())
             {
                 var texts = keys.Select(k => kv.Value[k]).ToList();
-                double seconds = GuideRules.Seconds(GuideRules.Words(texts), GuideRules.NewsBodies.Length);
+                double seconds = GuideRules.Seconds(GuideRules.Words(texts), GuideRules.NewsBodies("").Length);
                 // A language without spaces counts characters, but not while its file still has the English text.
                 if (perSecond.TryGetValue(kv.Key, out double speed) && texts.Any(t => t.Any(c => c > '\u0e00')))
-                    seconds = texts.Sum(t => t.Length) / speed + GuideRules.NewsBodies.Length;
+                    seconds = texts.Sum(t => t.Length) / speed + GuideRules.NewsBodies("").Length;
                 Assert.True(seconds <= 15.0, kv.Key + ".json: What's new takes " + seconds + " s, the limit is 15 s");
             }
         }
@@ -72,7 +72,11 @@ namespace SaveGuard.Tests
         public void The_title_of_Whats_new_has_the_name_of_the_mod()
         {
             foreach (var kv in LoadAll())
+            {
                 Assert.Contains("Save Guard", kv.Value["sg_new_title"]);
+                // The version comes from the code, never from the translation.
+                Assert.Contains("{0}", kv.Value["sg_new_title"]);
+            }
         }
 
         [Fact]
@@ -88,7 +92,9 @@ namespace SaveGuard.Tests
         [InlineData(true, "1.0.0", true)]
         [InlineData(true, "1.0.1", true)]
         [InlineData(true, "not a version", true)]
-        [InlineData(true, "1.1.0", false)]
+        [InlineData(true, "1.1.0", true)]
+        [InlineData(true, "1.1.1", true)]
+        [InlineData(true, "1.2.0", false)]
         [InlineData(true, "2.0.0", false)]
         public void Whats_new_is_only_for_a_player_of_an_older_version(bool guideSeen, string seen, bool due)
         {

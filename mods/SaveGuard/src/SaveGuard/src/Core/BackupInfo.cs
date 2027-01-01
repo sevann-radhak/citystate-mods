@@ -8,6 +8,8 @@ namespace SaveGuard.Core
         public long Seq, SaveTicks, CreatedTicks, LoadedTicks, FailedTicks;
         public BackupKind Kind;
         public bool AutoSave, Keep, ModsKnown;
+        // A copy made by the safety copy after a game update: its jobs run no thinning and no disk limit.
+        public bool Sweep;
         public int Population, Months, SaveVersion, Warnings;
         public List<string> BeforeMods = new List<string>(), UnknownLines = new List<string>();
         public List<long> RestoredTicks = new List<long>();

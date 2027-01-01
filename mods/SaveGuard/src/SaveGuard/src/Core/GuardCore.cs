@@ -13,7 +13,11 @@ namespace SaveGuard.Core
     public sealed class GuardCore
     {
         private const long DefaultLimitBytes = 5L * 1024 * 1024 * 1024;
+
+        // The safety copy after a game update may use this much more than the disk limit (it removes nothing to make room).
+        private const long SweepExtraBytes = 1024L * 1024 * 1024;
         private static readonly TimeSpan GoodLoadDelay = TimeSpan.FromSeconds(60);
+        private static readonly TimeSpan LockDelay = TimeSpan.FromSeconds(10);
 
         private readonly CoreOptions _options;
         private readonly Action<string> _log;
@@ -29,10 +33,18 @@ namespace SaveGuard.Core
         private OpeningSave _current, _goodOpening;
         private bool _loading, _goodPending;
         private long _goodSince;
+        private bool _passive;           // another window of the game has the lock
+        private long _lockTried;
+        private bool _notCopiedTold;     // one message in a session: the log has every cause
+        private PendingSweep _sweep;     // cities of a safety copy that still wait for their turn
 
         public volatile bool Enabled, Paused;
         public long LimitBytes;
         public volatile int MaxPerCity;   // 0: no maximum
+
+        // A safety copy stages cities for this long at once. The others follow, one in each Tick: on a drive without
+        // hard links each city is a full copy, and the game must not stand still for all of them.
+        internal int SweepBatchMilliseconds = 1500;
 
         public GuardCore(CoreOptions options)
         {
@@ -94,7 +106,8 @@ namespace SaveGuard.Core
 
         public void Saved(string slotFolder, string game, IList<ModEntry> mods, int warnings, bool newCity)
         {
-            Guard.Run(() => SavedStep(slotFolder, game ?? "", mods ?? new ModEntry[0], warnings, newCity), _log);
+            if (Guard.Run(() => SavedStep(slotFolder, game ?? "", mods ?? new ModEntry[0], warnings, newCity), _log)) return;
+            if (_active && Enabled) NotCopied(slotFolder, "see the error above", true);
         }
 
         public void Opening(string slotFolder, string game, IList<ModEntry> mods)
@@ -122,6 +135,8 @@ namespace SaveGuard.Core
 
         public void Tick()
         {
+            if (_passive) Guard.Run(TakeOver, _log);
+            if (_sweep != null) Guard.Run(() => ContinueSweep(0), _log);
             if (!_goodPending) return;
             Guard.Run(() =>
             {
@@ -162,6 +177,41 @@ namespace SaveGuard.Core
             }, _log);
         }
 
+        public bool Active
+        {
+            get { return _active; }
+        }
+
+        // The safety copy after a game update: a copy of the newest save of every city, when the game version differs from lastGame.
+        // automatic false (option off): nothing is copied, the version is only stored. See SweepResult: Tick can finish it later.
+        public SweepResult SafetyCopy(string game, string lastGame, long lastGameTicks, bool automatic)
+        {
+            var result = new SweepResult { Ticks = Now() };
+            RunSweep(result, () => SafetyCopyStep(result, game ?? "", lastGame ?? "", lastGameTicks, automatic));
+            return result;
+        }
+
+        // The button "Back up all cities now": the same copies, without label and without a version check.
+        public SweepResult BackupAll()
+        {
+            var result = new SweepResult { Ticks = Now() };
+            RunSweep(result, () => BackupAllStep(result));
+            return result;
+        }
+
+        // An error in the plan ends the safety copy: the caller does not store the version, so the next start tries again.
+        private void RunSweep(SweepResult result, Action step)
+        {
+            if (Guard.Run(step, _log))
+            {
+                if (_sweep == null || _sweep.Result != result) result.Done = true;
+                return;
+            }
+            result.Failed = true;
+            result.Done = true;
+            _state.Emit(GuardEventType.BackupFailed, "", "safety copy");
+        }
+
         public bool TryTakeEvent(out GuardEvent e)
         {
             lock (_state.Lock)
@@ -192,11 +242,34 @@ namespace SaveGuard.Core
             Directory.CreateDirectory(_root);
             if (!TakeLock())
             {
+                _passive = true;
+                _lockTried = Now();
                 lock (_state.Lock) { _state.Passive = true; }
                 _store.Load(new List<BackupInfo>());
                 PublishView();
+                _log("Save Guard: the game is open in another window. No backups here until that window closes.");
+                _state.Emit(GuardEventType.SecondWindow, "", "");
                 return null;
             }
+            Activate();
+            return ReadStartMarker();
+        }
+
+        // The first window is closed: this one makes the backups from now on. The loading marker is not read here: it is
+        // from the other window. When that one crashed during a load, the next start is still a safe start.
+        private void TakeOver()
+        {
+            if (!_passive || Now() - _lockTried < LockDelay.Ticks) return;
+            _lockTried = Now();
+            if (!TakeLock()) return;
+            _passive = false;
+            lock (_state.Lock) { _state.Passive = false; }
+            _log("Save Guard: the other window is closed. This one makes the backups now.");
+            Activate();
+        }
+
+        private void Activate()
+        {
             var clock = Stopwatch.StartNew();
             Directory.CreateDirectory(_staging);
             WriteReadMe();
@@ -209,7 +282,6 @@ namespace SaveGuard.Core
             _worker.Start();
             _active = true;
             foreach (var job in resumed) _jobs.Enqueue(job.Id, false);
-            return ReadStartMarker();
         }
 
         private void SavedStep(string slotFolder, string game, IList<ModEntry> mods, int warnings, bool newCity)
@@ -220,9 +292,17 @@ namespace SaveGuard.Core
             string slot = FullSlot(slotFolder);
             string city = Path.GetFileName(Path.GetDirectoryName(slot));
             var head = ReadHead(Path.Combine(slot, "saveInfo.csm"));
-            if (head == null) return;
+            if (head == null)
+            {
+                NotCopied(slot, "its saveInfo.csm is missing or has a format that this version of the mod does not know", true);
+                return;
+            }
             if (newCity) StartNewCityHistory(slot, city);
-            if (!Layout.SlotComplete(slot)) return;
+            if (!Layout.SlotComplete(slot))
+            {
+                NotCopied(slot, "a file of the save is missing", true);
+                return;
+            }
             if (InHistory(city, head.Ticks)) return;
             var kind = head.AutoSave ? BackupKind.Autosave : BackupKind.Manual;
             StageAndQueue(NewJob(slot, city, head, kind, game, CopyMods(mods), true, warnings), slot);
@@ -269,15 +349,31 @@ namespace SaveGuard.Core
                 EnqueueMark(newest.Id, b => b.Replaced = "older");
             }
 
-            if (Enabled && head != null && Layout.SlotComplete(slot) && !InHistory(city, ticks))
-            {
+            if (!Enabled || (head != null && InHistory(city, ticks))) return;
+            if (head != null && Layout.SlotComplete(slot))
                 StageAndQueue(NewJob(slot, city, head, BackupKind.Opened, "", new List<ModEntry>(), false, 0), slot);
-            }
+            else
+                NotCopied(slot, "the opened save is not complete or cannot be read", false);   // the game tells the player if it does not load
+        }
+
+        private void NotCopied(string slot, string cause, bool tell)
+        {
+            string city = Path.GetFileName(Path.GetDirectoryName(FullSlot(slot)));
+            _log("Save Guard: no backup of " + city + " (" + Path.GetFileName(FullSlot(slot)) + "): " + cause + ".");
+            if (!tell || _notCopiedTold) return;
+            _notCopiedTold = true;
+            _state.Emit(GuardEventType.BackupFailed, city, cause);
         }
 
         private void LoadedStep(bool success)
         {
             if (!_active) return;
+            if (!_loading)
+            {
+                // This load was not announced (see Opening), so _current is an older save: no mark for it.
+                LastOpening = null;
+                return;
+            }
             _loading = false;
             if (success)
             {
@@ -390,17 +486,206 @@ namespace SaveGuard.Core
 
         private void StartNewCityHistory(string slot, string city)
         {
-            string prev = Path.Combine(Path.GetDirectoryName(slot), "autosave_previous");
-            if (Directory.Exists(prev) && Layout.SlotComplete(prev))
+            // The game removes the autosaves of the old city with the next ones. After a first save by hand, both are still there.
+            foreach (var name in new[] { "autosave_previous", "autosave" })
             {
-                var head = ReadHead(Path.Combine(prev, "saveInfo.csm"));
-                if (head != null && !InHistory(city, head.Ticks))
-                {
-                    StageAndQueue(NewJob(prev, city, head, BackupKind.Opened, "", new List<ModEntry>(), false, 0), prev);
-                }
+                string old = Path.Combine(Path.GetDirectoryName(slot), name);
+                if (string.Equals(old, slot, StringComparison.OrdinalIgnoreCase) || !Layout.SlotComplete(old)) continue;
+                var head = ReadHead(Path.Combine(old, "saveInfo.csm"));
+                if (head == null || InHistory(city, head.Ticks)) continue;
+                StageAndQueue(NewJob(old, city, head, BackupKind.Opened, "", new List<ModEntry>(), false, 0), old);
             }
             var newest = CityCopies(city).OrderByDescending(b => b.SaveTicks).FirstOrDefault();
             if (newest != null) EnqueueMark(newest.Id, b => b.Replaced = "newCity");
+        }
+
+        private void SafetyCopyStep(SweepResult result, string game, string lastGame, long lastGameTicks, bool automatic)
+        {
+            if (!_active || !Enabled || game.Length == 0) return;
+            FinishSweep();
+
+            List<BackupInfo> published, jobs;
+            Snapshot(out published, out jobs);
+            long seen;
+            string last = UpdateSweep.LastSeen(lastGame, lastGameTicks, published.Concat(jobs), out seen);
+            if (!automatic || !UpdateSweep.Due(last, game))
+            {
+                result.Stored = true;
+                return;
+            }
+            result.Ran = true;
+            StartSweep(published, jobs, seen, last, game, result);
+        }
+
+        private void BackupAllStep(SweepResult result)
+        {
+            if (!_active || !Enabled) return;
+            FinishSweep();
+
+            List<BackupInfo> published, jobs;
+            Snapshot(out published, out jobs);
+            result.Ran = true;
+            // Last seen 0: no copy is "before the update", so no label and no mark.
+            StartSweep(published, jobs, 0, "", "", result);
+        }
+
+        private sealed class PendingSweep
+        {
+            public SweepResult Result;
+            public Queue<SweepCopy> Left;
+            public string OldGame, Game;
+        }
+
+        // Plans the copies and stages the first ones. Main thread. Never removes a backup: no StageAndQueue (it makes room by removing).
+        private void StartSweep(List<BackupInfo> published, List<BackupInfo> jobs, long seenTicks, string oldGame, string game,
+            SweepResult result)
+        {
+            long used = 0;
+            foreach (var city in published.GroupBy(b => b.City, StringComparer.OrdinalIgnoreCase))
+            {
+                used += Thinning.RealSize(city);
+            }
+            // The jobs are not deduplicated: their hashes are not known yet.
+            foreach (var job in jobs) used += job.Files.Sum(f => f.Size);
+            long budget = Interlocked.Read(ref LimitBytes) + SweepExtraBytes - used;
+
+            var slots = ReadSlots();
+            var plan = UpdateSweep.Plan(slots, published.Concat(jobs).ToList(), seenTicks, budget, _options.FreeSpace(_root));
+            result.NoSpace.AddRange(plan.NoSpace);
+            result.NoDisk.AddRange(plan.NoDisk);
+            foreach (var city in plan.Unusable)
+            {
+                _log("Save Guard: no safety copy of " + city + ": it has no complete save that can be read.");
+                // A folder without saveInfo.csm is not a save of the game either: only the log says it.
+                if (slots.Any(s => s.Unreadable && Layout.SameCity(s.City, city))) result.Unreadable.Add(city);
+            }
+            if (result.Unreadable.Count > 0)
+                _state.Emit(GuardEventType.BackupFailed, result.Unreadable[0], "unreadable save");
+            foreach (var id in plan.MarkIds)
+            {
+                result.Marked++;
+                EnqueueMark(id, b => b.BeforeGame = game);
+            }
+            _sweep = new PendingSweep { Result = result, Left = new Queue<SweepCopy>(plan.Copies), OldGame = oldGame, Game = game };
+            ContinueSweep(SweepBatchMilliseconds);
+        }
+
+        // At least one city in each call, then more until the time is over.
+        private void ContinueSweep(long milliseconds)
+        {
+            var sweep = _sweep;
+            if (sweep == null) return;
+            var clock = Stopwatch.StartNew();
+            while (sweep.Left.Count > 0)
+            {
+                if (!Enabled)
+                {
+                    // The player turned the backups off: the next start makes the rest.
+                    sweep.Result.Failed = true;
+                    sweep.Left.Clear();
+                    break;
+                }
+                CopyNext(sweep);
+                if (clock.ElapsedMilliseconds >= milliseconds) break;
+            }
+            if (sweep.Left.Count > 0) return;
+            _sweep = null;
+            sweep.Result.Stored = !sweep.Result.Failed && sweep.Game.Length > 0;   // the button stores no version
+            sweep.Result.Done = true;
+            PublishView();
+        }
+
+        private void FinishSweep()
+        {
+            while (_sweep != null) ContinueSweep(long.MaxValue);
+        }
+
+        private void CopyNext(PendingSweep sweep)
+        {
+            var copy = sweep.Left.Dequeue();
+            try
+            {
+                if (StageCopy(copy, sweep.OldGame, sweep.Game)) sweep.Result.Copies++;
+            }
+            catch (InsufficientSpace)
+            {
+                // Not the old backups: the city waits, and the player can free the disk.
+                sweep.Result.NoDisk.Add(copy.City);
+            }
+            catch (Exception ex)
+            {
+                sweep.Result.Failed = true;
+                _log("Save Guard: safety copy of " + copy.City + " failed: " + ex);
+                _state.Emit(GuardEventType.BackupFailed, copy.City, ex.Message);
+            }
+        }
+
+        // False: the save was opened since the plan, so it has its backup already.
+        private bool StageCopy(SweepCopy copy, string oldGame, string game)
+        {
+            if (InHistory(copy.City, copy.Ticks)) return false;
+            string slot = Path.Combine(_saves, copy.City, copy.Slot);
+            var head = ReadHead(Path.Combine(slot, "saveInfo.csm"));
+            if (head == null || head.Ticks != copy.Ticks || !Layout.SlotComplete(slot))
+            {
+                throw new IOException("the save changed while the safety copy was planned: " + copy.City + "/" + copy.Slot);
+            }
+            var job = NewJob(slot, copy.City, head, BackupKind.Opened, "", new List<ModEntry>(), false, 0);
+            job.Sweep = true;
+            if (copy.BeforeUpdate)
+            {
+                job.Game = oldGame;
+                job.BeforeGame = game;
+            }
+            _snapshots.Stage(job, slot);
+            QueueJob(job);
+            return true;
+        }
+
+        // The save folders of Saves\<City>\<Slot>, read only. A folder that throws is unusable and the others go on.
+        // The list of files is read later, and only for the save that is copied: a player can have hundreds of saves.
+        private List<SweepSlot> ReadSlots()
+        {
+            var slots = new List<SweepSlot>();
+            if (!Directory.Exists(_saves)) return slots;
+            foreach (var cityDir in Directory.GetDirectories(_saves))
+            {
+                string city = Path.GetFileName(cityDir);
+                try
+                {
+                    foreach (var slotDir in Directory.GetDirectories(cityDir)) slots.Add(ReadSlot(city, slotDir));
+                }
+                catch (Exception ex)
+                {
+                    _log("Save Guard: city not read for the safety copy: " + city + ": " + ex.Message);
+                    slots.Add(new SweepSlot { City = city, Slot = "", Unreadable = true });
+                }
+            }
+            return slots;
+        }
+
+        private SweepSlot ReadSlot(string city, string slotDir)
+        {
+            string info = Path.Combine(slotDir, "saveInfo.csm");
+            var head = ReadHead(info);
+            return new SweepSlot
+            {
+                City = city,
+                Slot = Path.GetFileName(slotDir),
+                Ticks = head == null ? 0 : head.Ticks,
+                Unreadable = head == null && File.Exists(info),
+                Complete = Layout.SlotComplete(slotDir),
+                ReadFiles = () => Layout.EnumerateSlot(slotDir),
+            };
+        }
+
+        private void Snapshot(out List<BackupInfo> published, out List<BackupInfo> jobs)
+        {
+            lock (_state.Lock)
+            {
+                published = _state.Backups.Select(b => b.Clone()).ToList();
+                jobs = _state.Jobs.Select(b => b.Clone()).ToList();
+            }
         }
 
         private void StageAndQueue(BackupInfo job, string slot)
@@ -422,6 +707,11 @@ namespace SaveGuard.Core
                 _state.Emit(GuardEventType.BackupFailed, job.City, ex.Message);
                 return;
             }
+            QueueJob(job);
+        }
+
+        private void QueueJob(BackupInfo job)
+        {
             lock (_state.Lock)
             {
                 _state.Jobs.Add(job);

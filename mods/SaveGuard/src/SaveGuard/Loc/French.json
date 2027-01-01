@@ -158,7 +158,7 @@
     },
     {
       "key": "sg_msg_backup_failed",
-      "text": "Save Guard n'a pas pu faire de copie. Voir la console des mods (F7)."
+      "text": "Save Guard n'a pas pu faire de copie. Voir la console du jeu (F7)."
     },
     {
       "key": "sg_msg_low_space",
@@ -302,7 +302,7 @@
     },
     {
       "key": "sg_new_title",
-      "text": "Nouveautés de Save Guard"
+      "text": "Nouveautés de Save Guard {0}"
     },
     {
       "key": "sg_new_head",
@@ -310,7 +310,39 @@
     },
     {
       "key": "sg_new_1",
-      "text": "La fenêtre des copies montre l'espace réel et la limite. Nouvelle option : un maximum de copies par ville, désactivé tant que vous ne l'activez pas."
+      "text": "La fenêtre des copies montre l'espace réel et la limite. Nouvelle option : un maximum de copies par ville."
+    },
+    {
+      "key": "sg_new2_head",
+      "text": "Copie de sécurité après une mise à jour du jeu"
+    },
+    {
+      "key": "sg_new2_1",
+      "text": "Après une mise à jour du jeu, Save Guard copie chaque ville, y compris celles que vous n'ouvrez pas."
+    },
+    {
+      "key": "sg_opt_update",
+      "text": "Copier toutes les villes après une mise à jour du jeu"
+    },
+    {
+      "key": "sg_opt_now",
+      "text": "Copier toutes les villes maintenant"
+    },
+    {
+      "key": "sg_msg_update",
+      "text": "Le jeu a été mis à jour. Save Guard a fait une copie de sécurité. Nouvelles copies : {0}."
+    },
+    {
+      "key": "sg_msg_now",
+      "text": "Copie de sécurité terminée. Nouvelles copies : {0}."
+    },
+    {
+      "key": "sg_msg_now_none",
+      "text": "Chaque ville a déjà une copie de sa dernière sauvegarde."
+    },
+    {
+      "key": "sg_msg_update_space",
+      "text": "Pas assez de place pour copier : {0}. Augmentez la limite du disque."
     }
   ]
 }

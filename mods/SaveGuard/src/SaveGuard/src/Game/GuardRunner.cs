@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Runtime.CompilerServices;
 using SaveGuard.Core;
 using SaveGuard.UI;
@@ -55,6 +56,13 @@ namespace SaveGuard.Game
         private float settingsChangedAt;
         private int lastViewVersion = -1;
         private int updateErrors;
+        private SeenGame seen;         // the game version of the last session
+        private string seenPath;
+        private bool sweepDone;        // the safety copy after a game update started in this process
+        private SweepResult sweep;     // it works, or its result was not told yet
+        private bool sweepByButton;
+        private string sweepGame;      // the version to store at the end of the safety copy, or null
+        private bool copyAllAsked;
 
         private Action updateStep;
         private Action<string> updateFailed;
@@ -121,11 +129,13 @@ namespace SaveGuard.Game
 
             string root = Path.GetFullPath(Application.persistentDataPath);
             backupsFolder = Path.Combine(root, "CityBackups");
+            seenPath = Path.Combine(owner.SettingsFolder, "game.txt");
+            seen = SeenGame.Read(seenPath);
             core = new GuardCore(new CoreOptions
             {
                 DataRoot = root,
                 MarkerPath = Path.Combine(owner.SettingsFolder, "loading.txt"),
-                Codec = new MemoryPackCodec(),
+                Codec = new MemoryPackCodec(owner.LogWarning),
                 Log = owner.Log,
             });
             core.Enabled = settings.enabled;
@@ -159,6 +169,10 @@ namespace SaveGuard.Game
             messages.Clear();
             messageSeen = 0f;
 
+            // Before Opening: the copies of the update are staged before this scene's first save.
+            // An error in it must not stop the rest: without the lines below there are no backups in this session.
+            if (!sweepDone) Guard.Run(SafetyCopyStep, logError);
+
             DataManager dm = DataManager._;
             if (dm != null && !ReferenceEquals(dm, subscribed))
             {
@@ -182,6 +196,100 @@ namespace SaveGuard.Game
 
             openWhenVisible = notice != NoticeKind.None;
             MakeButtons();
+        }
+
+        // Once per process, at the first scene whose game version is known. Nothing removes a backup here: see GuardCore.SafetyCopy.
+        // No text here: at the first scene the game can still have none. UpdateWork tells the result when the player can see it.
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        private void SafetyCopyStep()
+        {
+            string game = GameVersion();
+            if (string.IsNullOrEmpty(game) || !core.Active || !core.Enabled) return;   // the next scene tries again
+            sweepDone = true;
+            sweepGame = game;
+            sweep = core.SafetyCopy(game, seen.Game, seen.Ticks, settings.updateBackup);
+            StoreSweep();
+        }
+
+        // As soon as every city had its turn, also while the game loads: the player can close it before a message.
+        private void StoreSweep()
+        {
+            if (sweep == null || !sweep.Done || sweepGame == null) return;
+            string game = sweepGame;
+            sweepGame = null;
+            if (seen.Apply(game, sweep)) WriteSeen();
+        }
+
+        // The button "Back up all cities now" in the options. The next Update does it when the game is not busy: during a save
+        // the newest save of the city is not complete, and an older one would be copied.
+        public void BackupAllNow() => copyAllAsked = true;
+
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        private void CopyAllStep()
+        {
+            if (sweep != null || GameBridge.Loading() || GameBridge.Busy()) return;
+            copyAllAsked = false;
+            if (!core.Active || !core.Enabled)
+            {
+                Say(Texts.Get(core.View.Failed ? "sg_msg_backup_failed" : core.View.Passive ? "sg_msg_passive" : "sg_msg_off"));
+                return;
+            }
+            sweepByButton = true;
+            sweep = core.BackupAll();
+        }
+
+        public void SetUpdateBackup(bool value)
+        {
+            settings.updateBackup = value;
+            MarkSettings();
+        }
+
+        // Without new copies there is nothing to tell after an update: every city had its backup already.
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        private void ShowSweep(SweepResult result, bool button)
+        {
+            bool complete = !result.Failed && result.NoSpace.Count == 0 && result.NoDisk.Count == 0 && result.Unreadable.Count == 0;
+            if (result.Copies > 0) Say(Texts.Get(button ? "sg_msg_now" : "sg_msg_update", result.Copies));
+            else if (button && complete) Say(Texts.Get("sg_msg_now_none"));
+            if (result.NoSpace.Count > 0) Say(Texts.Get("sg_msg_update_space", Names(result.NoSpace)));
+            if (result.NoDisk.Count > 0) Say(Texts.Get("sg_msg_low_space"));
+        }
+
+        // The message box of the game is small.
+        private static string Names(List<string> cities)
+        {
+            string text = string.Join(", ", cities.Take(3).Select(Texts.Plain));
+            return cities.Count > 3 ? text + " " + Texts.Get("sg_tip_more", cities.Count - 3) : text;
+        }
+
+        // A message that already waits is not repeated: several cities can fail for one reason.
+        private void Say(string text)
+        {
+            if (!messages.Contains(text)) messages.Enqueue(text);
+        }
+
+        private static string GameVersion()
+        {
+            try
+            {
+                return GameBridge.Version();
+            }
+            catch (Exception)
+            {
+                return null;
+            }
+        }
+
+        private void WriteSeen()
+        {
+            Guard.Run(() => seen.Write(seenPath), logError);
+        }
+
+        // After each successful game save: the version was in use at this moment. Without it, the newest save of the
+        // session would look newer than the last version seen, and an update would not label it.
+        private void RefreshSeen()
+        {
+            if (core.Enabled && core.Active && seen.Saved(GameVersion() ?? "", DateTime.UtcNow.Ticks)) WriteSeen();
         }
 
         [MethodImpl(MethodImplOptions.NoInlining)]
@@ -220,7 +328,7 @@ namespace SaveGuard.Game
             if (guide != null) return;
             guideFirst = first;
             guideIsNews = news;
-            guide = new GuideWindow(news, logError, finished => Guard.Run(() => GuideClosed(finished), logError));
+            guide = new GuideWindow(news, settings.seenVersion, mod.Folder, logError, finished => Guard.Run(() => GuideClosed(finished), logError));
             if (window == null && options == null) WatchScreen(0f);
         }
 
@@ -327,6 +435,7 @@ namespace SaveGuard.Game
                 core.Saved(folder, GameBridge.Version(), GameBridge.ActiveMods(mod.Mod.manifest.id),
                     GameBridge.SaveWarnings(), newCity);
                 newCity = false;
+                RefreshSeen();
                 return;
             }
 
@@ -360,11 +469,19 @@ namespace SaveGuard.Game
         {
             core.Paused = GameBridge.Loading() || GameBridge.Busy();
             core.Tick();
+            StoreSweep();
+            if (copyAllAsked) CopyAllStep();
             if (settingsChanged && Time.unscaledTime - settingsChangedAt > 0.5f) SaveSettings();
 
             // The events wait until the player can see a message.
             if (GameBridge.Loading() || !GameBridge.CanTalk()) return;
             while (core.TryTakeEvent(out GuardEvent e)) HandleEvent(e);
+            if (sweep != null && sweep.Done)
+            {
+                ShowSweep(sweep, sweepByButton);
+                sweep = null;
+                sweepByButton = false;
+            }
 
             if (openWhenVisible)
             {
@@ -455,13 +572,17 @@ namespace SaveGuard.Game
             switch (e.Type)
             {
                 case GuardEventType.BackupFailed:
-                    messages.Enqueue(Texts.Get("sg_msg_backup_failed"));
+                    Say(Texts.Get("sg_msg_backup_failed"));
                     break;
                 case GuardEventType.LowSpace:
-                    messages.Enqueue(Texts.Get("sg_msg_low_space"));
+                    Say(Texts.Get("sg_msg_low_space"));
                     break;
                 case GuardEventType.LimitTooSmall:
-                    messages.Enqueue(Texts.Get("sg_msg_limit"));
+                    Say(Texts.Get("sg_msg_limit"));
+                    break;
+                case GuardEventType.SecondWindow:
+                    // Not when the other window closed in the meantime.
+                    if (core.View.Passive) Say(Texts.Get("sg_msg_passive"));
                     break;
                 case GuardEventType.RestoreDone:
                     restoring = false;

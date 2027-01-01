@@ -37,6 +37,7 @@ namespace SaveGuard.Core
             Add(sb, "replaced", info.Replaced);
             Add(sb, "beforeGame", info.BeforeGame);
             Add(sb, "modsKnown", Flag(info.ModsKnown));
+            if (info.Sweep) Add(sb, "sweep", Flag(info.Sweep));
             foreach (var line in info.UnknownLines) sb.Append(Clean(line)).Append('\n');
             foreach (var line in info.BeforeMods) Add(sb, "beforeMod", line);
             foreach (var ticks in info.RestoredTicks) Add(sb, "restoredTicks", I(ticks));
@@ -118,6 +119,7 @@ namespace SaveGuard.Core
                 case "replaced": b.Replaced = value; return true;
                 case "beforeGame": b.BeforeGame = value; return true;
                 case "modsKnown": return FlagValue(value, out b.ModsKnown);
+                case "sweep": return FlagValue(value, out b.Sweep);
                 case "beforeMod": b.BeforeMods.Add(value); return true;
                 case "restoredTicks":
                     if (!Long(value, out n)) return false;

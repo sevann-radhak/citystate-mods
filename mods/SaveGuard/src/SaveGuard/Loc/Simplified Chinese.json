@@ -158,7 +158,7 @@
     },
     {
       "key": "sg_msg_backup_failed",
-      "text": "Save Guard 无法创建备份。请查看模组控制台（F7）。"
+      "text": "Save Guard 无法创建备份。请查看游戏控制台（F7）。"
     },
     {
       "key": "sg_msg_low_space",
@@ -302,7 +302,7 @@
     },
     {
       "key": "sg_new_title",
-      "text": "Save Guard 更新内容"
+      "text": "Save Guard {0} 更新内容"
     },
     {
       "key": "sg_new_head",
@@ -310,7 +310,39 @@
     },
     {
       "key": "sg_new_1",
-      "text": "备份窗口现在显示实际占用空间和磁盘上限。新选项：每个城市的备份数量上限，默认关闭，由你开启。"
+      "text": "备份窗口现在显示实际占用空间和磁盘上限。新选项：每个城市的备份数量上限。"
+    },
+    {
+      "key": "sg_new2_head",
+      "text": "游戏更新后的安全备份"
+    },
+    {
+      "key": "sg_new2_1",
+      "text": "游戏更新后，Save Guard 会备份每个城市，包括你没有打开的城市。"
+    },
+    {
+      "key": "sg_opt_update",
+      "text": "游戏更新后备份所有城市"
+    },
+    {
+      "key": "sg_opt_now",
+      "text": "立即备份所有城市"
+    },
+    {
+      "key": "sg_msg_update",
+      "text": "游戏已更新。Save Guard 已做好安全备份。新备份：{0}。"
+    },
+    {
+      "key": "sg_msg_now",
+      "text": "安全备份完成。新备份：{0}。"
+    },
+    {
+      "key": "sg_msg_now_none",
+      "text": "每个城市的最新存档都已有备份。"
+    },
+    {
+      "key": "sg_msg_update_space",
+      "text": "没有空间备份：{0}。请提高磁盘上限。"
     }
   ]
 }

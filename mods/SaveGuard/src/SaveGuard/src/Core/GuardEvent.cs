@@ -1,6 +1,6 @@
 namespace SaveGuard.Core
 {
-    public enum GuardEventType { BackupDone, BackupFailed, LowSpace, LimitTooSmall, RestoreDone, RestoreFailed }
+    public enum GuardEventType { BackupDone, BackupFailed, LowSpace, LimitTooSmall, RestoreDone, RestoreFailed, SecondWindow }
 
     public sealed class GuardEvent
     {
