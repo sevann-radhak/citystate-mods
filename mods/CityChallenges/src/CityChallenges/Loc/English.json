@@ -394,7 +394,7 @@
     },
     {
       "key": "cc_guide.4",
-      "text": "Build monuments and two world wonders, at levels 4 and 8. Each pays a little monthly."
+      "text": "Build monuments and two world wonders, full of life day and night. Each pays monthly."
     },
     {
       "key": "cc_guide.next",
@@ -502,15 +502,15 @@
     },
     {
       "key": "cc_whatsnew.1",
-      "text": "New: eight challenges. Bring your city back from a crisis, or keep it steady for years."
+      "text": "New: life around all your monuments and landmarks, with new details and night lights."
     },
     {
       "key": "cc_whatsnew.from15",
-      "text": "Also new: the Great Pyramid at mayor level 8, a picture card for each building you unlock, and a chronicle of your city."
+      "text": "Also new: eight challenges, the Great Pyramid, unlock cards and a chronicle."
     },
     {
       "key": "cc_whatsnew.from14",
-      "text": "Also new: landmark buildings for your city path, from mayor level 6, the Great Pyramid, and a chronicle of your city."
+      "text": "Also new: eight challenges, landmark buildings, the Great Pyramid and a chronicle."
     },
     {
       "key": "cc_path.locked",
@@ -754,15 +754,15 @@
     },
     {
       "key": "cc_whatsnew.older",
-      "text": "Also new: city paths from mayor level 3, four monuments, landmark buildings and two world wonders."
+      "text": "Also new: city paths, more challenges, monuments, landmarks and two world wonders."
     },
     {
       "key": "cc_whatsnew.from13",
-      "text": "Also new: the Moai, the Tower of Pisa, landmark buildings, the Great Pyramid, and monthly money from monuments."
+      "text": "Also new: eight challenges, more monuments, landmarks, the Great Pyramid and monument money."
     },
     {
       "key": "cc_whatsnew.from12",
-      "text": "Also new: four monuments, two world wonders and landmark buildings. Monuments earn money each month."
+      "text": "Also new: eight challenges, more monuments, two world wonders and landmark buildings."
     },
     {
       "key": "cc_landmark.kind",
@@ -1149,8 +1149,12 @@
       "text": "too late this time"
     },
     {
+      "key": "cc_whatsnew.from17",
+      "text": "In the evening their lamps and fires come on. Look at one up close."
+    },
+    {
       "key": "cc_whatsnew.from16",
-      "text": "Also new: a picture card for each building you unlock, and a chronicle of everything your city achieved."
+      "text": "Also new: comeback and steady city challenges, unlock cards and a chronicle."
     },
     {
       "key": "cc_value.percent",

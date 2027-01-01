@@ -14,7 +14,8 @@ namespace CityChallenges.Core
         public const string ModId = "city-challenges";
 
         public static IList<IDictionary<string, object>> Rows(RewardsState rewards, CityState medals, WonderCatalog wonders,
-            LevelTable levels, TextTable texts, string modName, bool benefitsOn, int pathPercent = 0, int now = -1)
+            LevelTable levels, TextTable texts, string modName, bool benefitsOn, int pathPercent = 0, int now = -1,
+            Func<string, float[]> placeOf = null)
         {
             var rows = new List<IDictionary<string, object>>();
             if (rewards == null || medals == null || texts == null) return rows;
@@ -23,6 +24,8 @@ namespace CityChallenges.Core
             mod["id"] = ModId;
             mod["kind"] = "mod";
             mod["name"] = modName ?? string.Empty;
+            // 1.8: the last real payment of all sources (path, interest and monuments). No key when the benefits are off.
+            if (benefitsOn) mod["total"] = (float)(rewards.LastPath + rewards.LastInterest + rewards.LastMonuments);
             rows.Add(mod);
 
             if (levels != null && rewards.HighestLevel >= 1 && rewards.HighestLevel <= levels.Top.Number)
@@ -63,10 +66,24 @@ namespace CityChallenges.Core
                     // 1.7: a monument still being built is "building". No state key when the game month is unknown.
                     if (now >= 0) row["state"] = WonderRules.Complete(def, record, now) ? "done" : "building";
                     if (record.StartMonth >= 0) row["month"] = record.StartMonth;
+                    // 1.8: how far a work in progress is, from 0 to 1.
+                    if (now >= 0 && def.BuildMonths > 0 && !WonderRules.Complete(def, record, now))
+                        row["progress"] = Math.Min(1f, WonderRules.Elapsed(record, now) / (float)def.BuildMonths);
                     if (def.IsLandmark && record.Lot != null)
                     {
                         row["x"] = (float)record.Lot.X;
                         row["z"] = (float)record.Lot.Z;
+                    }
+                    else if (placeOf != null)
+                    {
+                        // 1.8: the place of the object in the city (x, y, z). No keys when it is not found.
+                        float[] at = placeOf(record.Id);
+                        if (at != null && at.Length == 3)
+                        {
+                            row["x"] = at[0];
+                            row["y"] = at[1];
+                            row["z"] = at[2];
+                        }
                     }
                     rows.Add(row);
                 }

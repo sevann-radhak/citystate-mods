@@ -121,7 +121,7 @@ namespace CityChallenges.Game
                 propSize = 6,
                 playerBuildable = true,
                 parkKind = ParkKind.Monument,
-                seats = Seats(row),
+                seats = Seats(row, folder),
                 propTypes = new List<PropType>()
             };
             SGModManager.AddProp(ContentId(row.Id), definition, new SGModScene { playerProps = PropsLibrary._.playerProps });
@@ -133,12 +133,14 @@ namespace CityChallenges.Game
         }
 
         /// <summary>The seats of a monument, from its model row (the Lighthouse twelve, the Pyramid twenty-four, others none).</summary>
-        private static Seat[] Seats(MonumentModel row)
+        private static Seat[] Seats(MonumentModel row, string folder)
         {
-            var seats = new Seat[row.Seats.Length];
+            var spots = new List<SeatSpot>(row.Seats);
+            spots.AddRange(WonderLife.SpotsOf(folder).Seats);
+            var seats = new Seat[spots.Count];
             for (int i = 0; i < seats.Length; i++)
             {
-                SeatSpot spot = row.Seats[i];
+                SeatSpot spot = spots[i];
                 seats[i] = new Seat { position = new Vector3(spot.X, spot.Y, spot.Z), yaw = spot.Yaw };
             }
             return seats;

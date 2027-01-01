@@ -394,7 +394,7 @@
     },
     {
       "key": "cc_guide.4",
-      "text": "Costruisci monumenti e due meraviglie del mondo, ai livelli 4 e 8. Ognuno rende un po' ogni mese."
+      "text": "Costruisci monumenti e due meraviglie del mondo, pieni di vita giorno e notte. Ognuno paga ogni mese."
     },
     {
       "key": "cc_guide.next",
@@ -502,15 +502,15 @@
     },
     {
       "key": "cc_whatsnew.1",
-      "text": "Novità: otto sfide. Porta la tua città fuori da una crisi o tienila stabile per anni."
+      "text": "Novità: vita intorno a tutti i tuoi monumenti ed edifici simbolo, con nuovi dettagli e luci notturne."
     },
     {
       "key": "cc_whatsnew.from15",
-      "text": "Altre novità: la Grande Piramide al livello di sindaco 8, una scheda per ogni edificio che sblocchi e una cronaca della città."
+      "text": "Inoltre: otto sfide, la Grande Piramide, schede di sblocco e una cronaca."
     },
     {
       "key": "cc_whatsnew.from14",
-      "text": "Altre novità: edifici simbolo per il tuo percorso, dal livello di sindaco 6, la Grande Piramide e una cronaca della città."
+      "text": "Inoltre: otto sfide, edifici simbolo, la Grande Piramide e una cronaca."
     },
     {
       "key": "cc_path.locked",
@@ -754,15 +754,15 @@
     },
     {
       "key": "cc_whatsnew.older",
-      "text": "Altre novità: percorsi della città dal livello di sindaco 3, quattro monumenti, edifici simbolo e due meraviglie del mondo."
+      "text": "Inoltre: percorsi cittadini, altre sfide, monumenti, edifici simbolo e due meraviglie del mondo."
     },
     {
       "key": "cc_whatsnew.from13",
-      "text": "Altre novità: i Moai, la Torre di Pisa, edifici simbolo, la Grande Piramide e denaro mensile dai monumenti."
+      "text": "Inoltre: otto sfide, altri monumenti, edifici simbolo, la Grande Piramide e soldi dai monumenti."
     },
     {
       "key": "cc_whatsnew.from12",
-      "text": "Altre novità: quattro monumenti, due meraviglie del mondo ed edifici simbolo. I monumenti rendono denaro ogni mese."
+      "text": "Inoltre: otto sfide, altri monumenti, due meraviglie del mondo ed edifici simbolo."
     },
     {
       "key": "cc_landmark.kind",
@@ -1149,8 +1149,12 @@
       "text": "troppo tardi stavolta"
     },
     {
+      "key": "cc_whatsnew.from17",
+      "text": "La sera si accendono lampioni e fuochi. Guardali da vicino."
+    },
+    {
       "key": "cc_whatsnew.from16",
-      "text": "Altre novità: una scheda con immagine per ogni edificio che sblocchi e una cronaca di tutto ciò che la tua città ha ottenuto."
+      "text": "Inoltre: sfide di ripresa e di costanza, schede di sblocco e una cronaca."
     },
     {
       "key": "cc_value.percent",

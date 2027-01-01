@@ -394,7 +394,7 @@
     },
     {
       "key": "cc_guide.4",
-      "text": "Baue Denkmäler und zwei Weltwunder, auf Stufe 4 und 8. Jedes zahlt jeden Monat ein wenig."
+      "text": "Baue Denkmäler und zwei Weltwunder, voller Leben bei Tag und Nacht. Jedes zahlt jeden Monat."
     },
     {
       "key": "cc_guide.next",
@@ -502,15 +502,15 @@
     },
     {
       "key": "cc_whatsnew.1",
-      "text": "Neu: acht Herausforderungen. Führe deine Stadt aus einer Krise oder halte sie jahrelang stabil."
+      "text": "Neu: Leben rund um alle deine Denkmäler und Wahrzeichen, mit neuen Details und Licht in der Nacht."
     },
     {
       "key": "cc_whatsnew.from15",
-      "text": "Außerdem neu: die Große Pyramide auf Bürgermeisterstufe 8, eine Karte für jedes freigeschaltete Gebäude und eine Chronik deiner Stadt."
+      "text": "Außerdem neu: acht Herausforderungen, die Große Pyramide, Freischaltkarten und eine Chronik."
     },
     {
       "key": "cc_whatsnew.from14",
-      "text": "Außerdem neu: Wahrzeichen für deinen Stadtpfad, ab Bürgermeisterstufe 6, die Große Pyramide und eine Chronik deiner Stadt."
+      "text": "Außerdem neu: acht Herausforderungen, Wahrzeichen, die Große Pyramide und eine Chronik."
     },
     {
       "key": "cc_path.locked",
@@ -754,15 +754,15 @@
     },
     {
       "key": "cc_whatsnew.older",
-      "text": "Außerdem neu: Stadtpfade ab Bürgermeisterstufe 3, vier Denkmäler, Wahrzeichen und zwei Weltwunder."
+      "text": "Außerdem neu: Stadtpfade, mehr Herausforderungen, Denkmäler, Wahrzeichen und zwei Weltwunder."
     },
     {
       "key": "cc_whatsnew.from13",
-      "text": "Außerdem neu: die Moai, der Schiefe Turm von Pisa, Wahrzeichen, die Große Pyramide und monatliches Geld aus Denkmälern."
+      "text": "Außerdem neu: acht Herausforderungen, mehr Denkmäler, Wahrzeichen, die Große Pyramide und Geld aus Denkmälern."
     },
     {
       "key": "cc_whatsnew.from12",
-      "text": "Außerdem neu: vier Denkmäler, zwei Weltwunder und Wahrzeichen. Denkmäler bringen jeden Monat Geld."
+      "text": "Außerdem neu: acht Herausforderungen, mehr Denkmäler, zwei Weltwunder und Wahrzeichen."
     },
     {
       "key": "cc_landmark.kind",
@@ -1149,8 +1149,12 @@
       "text": "diesmal zu spät"
     },
     {
+      "key": "cc_whatsnew.from17",
+      "text": "Am Abend gehen ihre Lampen und Feuer an. Sieh sie dir aus der Nähe an."
+    },
+    {
       "key": "cc_whatsnew.from16",
-      "text": "Außerdem neu: eine Bildkarte für jedes freigeschaltete Gebäude und eine Chronik mit allem, was deine Stadt erreicht hat."
+      "text": "Außerdem neu: Comeback- und Beständigkeitsaufgaben, Freischaltkarten und eine Chronik."
     },
     {
       "key": "cc_value.percent",

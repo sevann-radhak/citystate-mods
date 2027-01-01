@@ -290,7 +290,8 @@ namespace CityChallenges.Tests
         [InlineData(true, "1.3", true)]
         [InlineData(true, "1.5", true)]
         [InlineData(true, "1.6", true)]
-        [InlineData(true, "1.7", false)]
+        [InlineData(true, "1.7", true)]
+        [InlineData(true, "1.8", false)]
         [InlineData(false, "", false)]
         public void Whats_new_is_for_players_of_an_older_version(bool guideSeen, string seen, bool due)
         {

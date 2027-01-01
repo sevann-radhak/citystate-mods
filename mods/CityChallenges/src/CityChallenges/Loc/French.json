@@ -394,7 +394,7 @@
     },
     {
       "key": "cc_guide.4",
-      "text": "Construisez des monuments et deux merveilles du monde, aux niveaux 4 et 8. Chacun rapporte un peu chaque mois."
+      "text": "Construisez des monuments et deux merveilles du monde, pleins de vie jour et nuit. Chacun rapporte chaque mois."
     },
     {
       "key": "cc_guide.next",
@@ -502,15 +502,15 @@
     },
     {
       "key": "cc_whatsnew.1",
-      "text": "Nouveau : huit défis. Sortez votre ville d'une crise, ou gardez-la stable pendant des années."
+      "text": "Nouveau : de la vie autour de tous vos monuments et bâtiments emblématiques, avec de nouveaux détails et des lumières la nuit."
     },
     {
       "key": "cc_whatsnew.from15",
-      "text": "Aussi nouveau : la Grande Pyramide au niveau de maire 8, une carte pour chaque bâtiment débloqué et une chronique de votre ville."
+      "text": "Aussi nouveau : huit défis, la Grande Pyramide, des cartes de déblocage et une chronique."
     },
     {
       "key": "cc_whatsnew.from14",
-      "text": "Aussi nouveau : des bâtiments emblématiques pour votre parcours, dès le niveau de maire 6, la Grande Pyramide et une chronique de votre ville."
+      "text": "Aussi nouveau : huit défis, des bâtiments emblématiques, la Grande Pyramide et une chronique."
     },
     {
       "key": "cc_path.locked",
@@ -754,15 +754,15 @@
     },
     {
       "key": "cc_whatsnew.older",
-      "text": "Aussi nouveau : les parcours dès le niveau de maire 3, quatre monuments, des bâtiments emblématiques et deux merveilles du monde."
+      "text": "Aussi nouveau : les parcours, plus de défis, des monuments, des emblèmes et deux merveilles du monde."
     },
     {
       "key": "cc_whatsnew.from13",
-      "text": "Aussi nouveau : les Moaï, la tour de Pise, des bâtiments emblématiques, la Grande Pyramide et l'argent mensuel des monuments."
+      "text": "Aussi nouveau : huit défis, d'autres monuments, des emblèmes, la Grande Pyramide et l'argent des monuments."
     },
     {
       "key": "cc_whatsnew.from12",
-      "text": "Aussi nouveau : quatre monuments, deux merveilles du monde et des bâtiments emblématiques. Les monuments rapportent chaque mois."
+      "text": "Aussi nouveau : huit défis, d'autres monuments, deux merveilles du monde et des bâtiments emblématiques."
     },
     {
       "key": "cc_landmark.kind",
@@ -1149,8 +1149,12 @@
       "text": "trop tard cette fois"
     },
     {
+      "key": "cc_whatsnew.from17",
+      "text": "Le soir, leurs lampes et leurs feux s'allument. Regardez-les de près."
+    },
+    {
       "key": "cc_whatsnew.from16",
-      "text": "Aussi nouveau : une carte illustrée pour chaque bâtiment débloqué, et une chronique de tout ce que votre ville a accompli."
+      "text": "Aussi nouveau : des défis de redressement et de constance, des cartes de déblocage et une chronique."
     },
     {
       "key": "cc_value.percent",

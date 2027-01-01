@@ -178,7 +178,7 @@ namespace CityChallenges.Game
         {
             try
             {
-                foreach (Renderer near in model.Close) near.enabled = false;
+                foreach (Renderer near in model.Close) near.enabled = false; foreach (Renderer life in model.LifeClose) life.enabled = false; foreach (Renderer life in model.LifeMid) life.enabled = false;
                 foreach (Renderer part in made.Parts)
                 {
                     part.enabled = true;
@@ -382,7 +382,7 @@ namespace CityChallenges.Game
             {
                 if (model == null || !WonderModel.IsCurrent(model)) return;
                 model.Inside.Clear();
-                foreach (Renderer near in model.Close) near.enabled = true;
+                foreach (Renderer near in model.Close) near.enabled = true; foreach (Renderer life in model.LifeClose) life.enabled = true; foreach (Renderer life in model.LifeMid) life.enabled = true;
                 WonderModel.SetLevels(model, row);
             });
             ModLog.Try("Inside view meshes", () =>

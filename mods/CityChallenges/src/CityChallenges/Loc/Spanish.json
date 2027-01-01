@@ -394,7 +394,7 @@
     },
     {
       "key": "cc_guide.4",
-      "text": "Construye monumentos y dos maravillas del mundo, en los niveles 4 y 8. Cada uno paga un poco cada mes."
+      "text": "Construye monumentos y dos maravillas del mundo, llenos de vida de día y de noche. Cada uno paga cada mes."
     },
     {
       "key": "cc_guide.next",
@@ -502,15 +502,15 @@
     },
     {
       "key": "cc_whatsnew.1",
-      "text": "Nuevo: ocho desafíos. Saca a tu ciudad de una crisis o mantenla firme durante años."
+      "text": "Nuevo: vida alrededor de todos tus monumentos y edificios emblemáticos, con nuevos detalles y luces de noche."
     },
     {
       "key": "cc_whatsnew.from15",
-      "text": "También nuevo: la Gran Pirámide en el nivel de alcalde 8, una tarjeta para cada edificio que desbloqueas y una crónica de tu ciudad."
+      "text": "También nuevo: ocho desafíos, la Gran Pirámide, tarjetas de desbloqueo y una crónica."
     },
     {
       "key": "cc_whatsnew.from14",
-      "text": "También nuevo: edificios emblemáticos para tu camino, desde el nivel de alcalde 6, la Gran Pirámide y una crónica de tu ciudad."
+      "text": "También nuevo: ocho desafíos, edificios emblemáticos, la Gran Pirámide y una crónica."
     },
     {
       "key": "cc_path.locked",
@@ -754,15 +754,15 @@
     },
     {
       "key": "cc_whatsnew.older",
-      "text": "También nuevo: caminos de la ciudad desde el nivel de alcalde 3, cuatro monumentos, edificios emblemáticos y dos maravillas del mundo."
+      "text": "También nuevo: caminos de la ciudad, más desafíos, monumentos, emblemas y dos maravillas del mundo."
     },
     {
       "key": "cc_whatsnew.from13",
-      "text": "También nuevo: los Moái, la Torre de Pisa, edificios emblemáticos, la Gran Pirámide y dinero mensual de los monumentos."
+      "text": "También nuevo: ocho desafíos, más monumentos, emblemas, la Gran Pirámide y dinero de los monumentos."
     },
     {
       "key": "cc_whatsnew.from12",
-      "text": "También nuevo: cuatro monumentos, dos maravillas del mundo y edificios emblemáticos. Los monumentos dan dinero cada mes."
+      "text": "También nuevo: ocho desafíos, más monumentos, dos maravillas del mundo y edificios emblemáticos."
     },
     {
       "key": "cc_landmark.kind",
@@ -1149,8 +1149,12 @@
       "text": "tarde esta vez"
     },
     {
+      "key": "cc_whatsnew.from17",
+      "text": "Al atardecer se encienden sus faroles y fuegos. Míralos de cerca."
+    },
+    {
       "key": "cc_whatsnew.from16",
-      "text": "También nuevo: una tarjeta con imagen para cada edificio que desbloqueas y una crónica con todos los logros de tu ciudad."
+      "text": "También nuevo: desafíos de recuperación y constancia, tarjetas de desbloqueo y una crónica."
     },
     {
       "key": "cc_value.percent",

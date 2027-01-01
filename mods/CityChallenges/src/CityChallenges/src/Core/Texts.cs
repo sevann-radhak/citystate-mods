@@ -10,7 +10,7 @@ namespace CityChallenges.Core
         public const string Name = "City Challenges";
 
         /// <summary>The version of the mod, as in mod.json and the project file (a unit test keeps them equal).</summary>
-        public const string Version = "1.7.0";
+        public const string Version = "1.8.0";
 
         /// <summary>English title of the update tutorial. Always carries the mod name and the version.</summary>
         public static string WhatsNewTitle
@@ -118,6 +118,7 @@ namespace CityChallenges.Core
         public const string OptionYearly = "option.yearly";
         public const string WhatsNewTitle = "whatsnew.title";
         public const string WhatsNew1 = "whatsnew.1";
+        public const string WhatsNewFrom17 = "whatsnew.from17";
         public const string WhatsNewFrom16 = "whatsnew.from16";
         public const string WhatsNewFrom15 = "whatsnew.from15";
         public const string WhatsNewFrom14 = "whatsnew.from14";
@@ -222,7 +223,7 @@ namespace CityChallenges.Core
             WonderChoosePlace, WonderConfirm, WonderBlocked, WonderReadySite, WonderTooSteep, WonderWater, WonderOutside,
             WonderCompleteInside, WonderLookInside, WonderInsideHint,
             WonderShow, WonderMove, WonderEffect, WonderIncome, WonderLastIncome,
-            NoticeWonderDone, NoticeWonderGone, UnlockPath, UnlockBuild, UnlockLater, UnlockTitle, UnlockNew, NewsComeback, WhatsNewOlder, WhatsNewFrom16, WhatsNewFrom15, WhatsNewFrom14, WhatsNewFrom13, WhatsNewFrom12,
+            NoticeWonderDone, NoticeWonderGone, UnlockPath, UnlockBuild, UnlockLater, UnlockTitle, UnlockNew, NewsComeback, WhatsNewOlder, WhatsNewFrom17, WhatsNewFrom16, WhatsNewFrom15, WhatsNewFrom14, WhatsNewFrom13, WhatsNewFrom12,
             WonderTitle, WonderKind, MonumentKind, MonumentComplete, MonumentEffect,
             LandmarkKind, LandmarkEffect, LandmarkEffectReal, LandmarkSecond, LandmarkIncomeSecond, LandmarkNeedsBuilding,
             LandmarkChoose, LandmarkConfirm, LandmarkWrongKind, LandmarkTooSmall, LandmarkNotOpen, LandmarkComplete,

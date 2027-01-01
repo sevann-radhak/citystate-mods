@@ -30,7 +30,7 @@ namespace CityChallenges.Tests
         public void Each_card_picture_file_is_in_the_project_images_folder()
         {
             string images = Path.Combine(System.AppContext.BaseDirectory, "Images");
-            foreach (string file in GuideCards.Pictures.Concat(CityChallenges.Logic.WhatsNewRule.PicturesFor("1.5").Concat(CityChallenges.Logic.WhatsNewRule.PicturesFor("1.4")).Concat(CityChallenges.Logic.WhatsNewRule.PicturesFor("1.6"))))
+            foreach (string file in GuideCards.Pictures.Concat(new[] { "1.7", "1.6", "1.5", "1.4" }.SelectMany(CityChallenges.Logic.WhatsNewRule.PicturesFor)))
             {
                 Assert.True(File.Exists(Path.Combine(images, file)), "No picture file " + file + " in the project.");
             }
@@ -41,7 +41,7 @@ namespace CityChallenges.Tests
         {
             string[] files = CityChallenges.Logic.WhatsNewRule.PicturesFor("1.5");
 
-            Assert.Equal("new170.jpg", GuideCards.PictureOf(files, 0));
+            Assert.Equal("new180.jpg", GuideCards.PictureOf(files, 0));
             Assert.Equal("new160.jpg", GuideCards.PictureOf(files, 1));
             Assert.Null(GuideCards.PictureOf(files, 2));
             Assert.Null(GuideCards.PictureOf(files, -1));
@@ -52,7 +52,7 @@ namespace CityChallenges.Tests
         public void Each_card_picture_file_is_a_jpeg()
         {
             string images = Path.Combine(System.AppContext.BaseDirectory, "Images");
-            foreach (string file in GuideCards.Pictures.Concat(CityChallenges.Logic.WhatsNewRule.PicturesFor("1.5").Concat(CityChallenges.Logic.WhatsNewRule.PicturesFor("1.4")).Concat(CityChallenges.Logic.WhatsNewRule.PicturesFor("1.6"))))
+            foreach (string file in GuideCards.Pictures.Concat(new[] { "1.7", "1.6", "1.5", "1.4" }.SelectMany(CityChallenges.Logic.WhatsNewRule.PicturesFor)))
             {
                 byte[] head = File.ReadAllBytes(Path.Combine(images, file));
                 Assert.True(head.Length > 3 && head[0] == 0xFF && head[1] == 0xD8 && head[2] == 0xFF, file + " is not a JPEG file.");

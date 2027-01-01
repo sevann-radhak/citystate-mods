@@ -394,7 +394,7 @@
     },
     {
       "key": "cc_guide.4",
-      "text": "Bouw monumenten en twee wereldwonderen, op niveau 4 en 8. Elk betaalt elke maand een beetje."
+      "text": "Bouw monumenten en twee wereldwonderen, vol leven bij dag en nacht. Elk betaalt elke maand."
     },
     {
       "key": "cc_guide.next",
@@ -502,15 +502,15 @@
     },
     {
       "key": "cc_whatsnew.1",
-      "text": "Nieuw: acht uitdagingen. Haal je stad uit een crisis of houd haar jarenlang stabiel."
+      "text": "Nieuw: leven rond al je monumenten en blikvangers, met nieuwe details en licht in de nacht."
     },
     {
       "key": "cc_whatsnew.from15",
-      "text": "Ook nieuw: de Grote Piramide op burgemeesterniveau 8, een kaart voor elk gebouw dat je vrijspeelt, en een kroniek van je stad."
+      "text": "Ook nieuw: acht uitdagingen, de Grote Piramide, ontgrendelkaarten en een kroniek."
     },
     {
       "key": "cc_whatsnew.from14",
-      "text": "Ook nieuw: iconische gebouwen voor je stadspad, vanaf burgemeesterniveau 6, de Grote Piramide en een kroniek van je stad."
+      "text": "Ook nieuw: acht uitdagingen, blikvangers, de Grote Piramide en een kroniek."
     },
     {
       "key": "cc_path.locked",
@@ -754,15 +754,15 @@
     },
     {
       "key": "cc_whatsnew.older",
-      "text": "Ook nieuw: stadspaden vanaf burgemeesterniveau 3, vier monumenten, iconische gebouwen en twee wereldwonderen."
+      "text": "Ook nieuw: stadspaden, meer uitdagingen, monumenten, blikvangers en twee wereldwonderen."
     },
     {
       "key": "cc_whatsnew.from13",
-      "text": "Ook nieuw: de Moai, de Scheve Toren van Pisa, iconische gebouwen, de Grote Piramide en maandelijks geld van monumenten."
+      "text": "Ook nieuw: acht uitdagingen, meer monumenten, blikvangers, de Grote Piramide en geld uit monumenten."
     },
     {
       "key": "cc_whatsnew.from12",
-      "text": "Ook nieuw: vier monumenten, twee wereldwonderen en iconische gebouwen. Monumenten brengen elke maand geld op."
+      "text": "Ook nieuw: acht uitdagingen, meer monumenten, twee wereldwonderen en blikvangers."
     },
     {
       "key": "cc_landmark.kind",
@@ -1149,8 +1149,12 @@
       "text": "deze keer te laat"
     },
     {
+      "key": "cc_whatsnew.from17",
+      "text": "'s Avonds gaan hun lampen en vuren aan. Bekijk ze van dichtbij."
+    },
+    {
       "key": "cc_whatsnew.from16",
-      "text": "Ook nieuw: een kaart met afbeelding voor elk gebouw dat je vrijspeelt, en een kroniek van alles wat je stad bereikte."
+      "text": "Ook nieuw: comeback- en volhoud-uitdagingen, ontgrendelkaarten en een kroniek."
     },
     {
       "key": "cc_value.percent",

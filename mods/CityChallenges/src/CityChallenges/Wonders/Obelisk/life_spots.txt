@@ -1,0 +1,7 @@
+# lamp x y z / fire x y z / seat x y z yaw / smoke x y z / birds x y z speed, in metres of the model / flood x y z range candela aimx aimy aimz angle
+flood -3.68 1.00 -3.68 22.0 2620 -1.10 9.00 -1.10 110.0
+flood 3.68 1.00 -3.68 22.0 2640 1.06 9.00 -1.06 110.0
+flood 3.68 1.00 3.68 22.1 2660 1.03 9.00 1.03 110.0
+flood -3.68 1.00 3.68 22.0 2620 -1.10 9.00 1.10 110.0
+lamp -2.60 3.97 -5.30
+lamp 2.60 3.97 -5.30

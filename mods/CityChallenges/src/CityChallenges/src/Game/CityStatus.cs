@@ -54,13 +54,28 @@ namespace CityChallenges.Game
 
                 bool benefits = (CityChallengesMod.Settings ?? new ModSettings()).benefits;
                 return StatusRules.Rows(paths, run.State, CityChallengesMod.Wonders, CityChallengesMod.Levels, ModTexts.Table,
-                    ModTexts.Get(TextKeys.ModName), benefits, runner.PathPercentNow(), PathGame.TotalMonths());
+                    ModTexts.Get(TextKeys.ModName), benefits, runner.PathPercentNow(), PathGame.TotalMonths(), PlaceOf);
             }
             catch (Exception error)
             {
                 LogOnce("City status", error);
                 return empty;
             }
+        }
+
+        /// <summary>The place (x, y, z) of the first object of a monument in the city, or null. Quiet: it runs at each call.</summary>
+        private static float[] PlaceOf(string id)
+        {
+            DataManager data = DataManager._;
+            if (data == null || data.allProps == null) return null;
+            string key = WonderSlabs.ContentId(id);
+            foreach (PropEntry entry in data.allProps)
+            {
+                if (entry.data.contentID != key) continue;
+                var at = entry.data.position;
+                return new[] { at.x, at.y, at.z };
+            }
+            return null;
         }
 
         /// <summary>The yearly rows for the months first to last (both included). Never throws.</summary>

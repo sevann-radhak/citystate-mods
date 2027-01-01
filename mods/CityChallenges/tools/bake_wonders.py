@@ -31,6 +31,10 @@ METAL_MAX = {"Pisa": 165, "Factory": 165, "Library": 165, "Pyramid": 165}
 
 # The monuments with gold. The value is the part of albedo.jpg that is gold (left, top, right, bottom), or None for the whole picture.
 GILDED = {"Obelisk": None, "Pyramid": (1024, 0, 1536, 512)}
+# 1.8: the top of the Pyramid is large and mostly seen in full sun. There the deep gold was orange (sRGB 192, 114, 55 in a picture of the
+# game). This colour comes from that picture: it brings the top to the gold of the cover (210, 170, 80). At night two warm flood lights
+# of life_spots.txt light it, because the blue night alone takes the warmth away. The other value is the smoothness (0 to 255): polished.
+GOLD_OF = {"Pyramid": ((214, 180, 58), 158)}
 
 
 def to_linear(a):
@@ -78,7 +82,7 @@ def limit_metal(mask, top):
     return Image.merge("RGBA", (metal, *rest))
 
 
-def gild(albedo, mask, box=None):
+def gild(albedo, mask, box=None, gold=GOLD, smooth=None):
     """Gives the gold area its colour and its metal value. The spots stay, but weak. With a box, only the metal inside it is gold."""
     metal, *rest = mask.convert("RGBA").split()
     area = metal.point(lambda a: 255 if a > GOLD_MASK else 0)
@@ -91,10 +95,14 @@ def gild(albedo, mask, box=None):
         only.paste(area.crop(inside), inside)
         area = only
     metal.paste(GOLD_METAL, mask=area)
+    if smooth is not None:
+        polish = rest[2]
+        mean = ImageStat.Stat(polish, area).mean[0]
+        rest[2] = Image.composite(polish.point(lambda a: min(max(int(smooth + (a - mean) * GOLD_SPOTS + 0.5), 0), 255)), polish, area)
     large = area.resize(albedo.size, Image.NEAREST)
     grey = albedo.convert("L")
     mean = ImageStat.Stat(grey, large).mean[0]
-    tones = [grey.point([min(int(c * (1 + GOLD_SPOTS * (i / mean - 1)) + 0.5), 255) for i in range(256)]) for c in GOLD]
+    tones = [grey.point([min(int(c * (1 + GOLD_SPOTS * (i / mean - 1)) + 0.5), 255) for i in range(256)]) for c in gold]
     albedo.paste(Image.merge("RGB", tones), mask=large)
     return albedo, Image.merge("RGBA", (metal, *rest))
 
@@ -152,7 +160,7 @@ def main(source, target, names):
         albedo = ImageOps.flip(albedo)
         mask = read(Path(source) / name / "mask.png")
         if name in GILDED:
-            albedo, mask = gild(albedo, mask, GILDED[name])
+            albedo, mask = gild(albedo, mask, GILDED[name], *GOLD_OF.get(name, (GOLD, None)))
         if name in METAL_MAX:
             mask = limit_metal(mask, METAL_MAX[name])
         jobs = {

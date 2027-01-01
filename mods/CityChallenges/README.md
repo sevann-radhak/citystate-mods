@@ -2,7 +2,7 @@
 
 Set goals for your city and win medals. Bronze, silver and gold medals for goals such as population, jobs, health and education, in eight chapters with 32 challenges.
 
-**Version:** 1.7.0 · Made for game build 27639566 (Update 2.0)
+**Version:** 1.8.0 · Made for game build 27639566 (Update 2.0)
 
 ## What it does
 
@@ -15,7 +15,8 @@ Set goals for your city and win medals. Bronze, silver and gold medals for goals
 - **Steady hand.** Four challenges for a city that stays well for years: no debt, no power or water failures, few empty buildings, and busy bus lines.
 - **Unlock card.** When a monument or a landmark opens, a card shows its picture, its benefit and its price. "Build now" starts the placement. "Later" closes the card, and the Monuments window marks what is new.
 - **Chronicle.** A button in the medal window opens the story of your city by year: medals, mayor levels, paths, monuments, landmarks and comebacks. Facts without a known date are in the last group.
-- **History counts.** When you open an older city, its medals from the past are counted once, in one notice. The challenges of "Comebacks", "Steady hand" and "On the water" count from now on.
+- **History counts.** When you open an older city, the medals that the statistics of the game show are counted once, in one notice: population, stars, health, education, jobs, quality of life, clean air, cars, traffic and debt. These count from now on: "In the black", "City treasury", "Middle-class city", "One great park", "Richer than countries", "Better than countries", "Rich small town", "Low-rise city", "Light taxes", and the chapters "Comebacks", "Steady hand" and "On the water". A city without any debt in its statistics gets "Debt free" from now on.
+- **Life around the monuments.** Every monument and landmark has details and figures around it, and lamps and fires in the evening and at night. For the look only.
 - **You cannot lose a challenge.** A late medal is simply a smaller one.
 - **Options.** Show or hide the panel, show or hide the medal notices, turn the yearly fireworks on or off, turn the city benefits on or off (on by default), turn on the cash prize (off by default), and show the welcome guide again. A city that used cheats gets no cash prize.
 
@@ -52,12 +53,12 @@ City Challenges reads your city and gives medals and a mayor level. It does not 
 
 ## For mod authors
 
-Facts for City Challenges 1.7.0. Questions are welcome on the Steam Workshop page.
+Facts for City Challenges 1.8.0. Questions are welcome on the Steam Workshop page.
 
 ### Monuments
 
 - Each monument is a placed object of the game. Its content ID starts with the mod ID: `6ba638cea7dc4cdfa67d78b2cd7eabe2/obelisk`, `/stonehenge`, `/moai`, `/pisa`, `/lighthouse` and `/pyramid`. The save keeps only this object, so a city opens without the mod.
-- The objects are registered with `SGModManager.AddProp` at each scene: `propSize` 6, `ParkKind.Monument`. The Lighthouse has 12 seats, the Pyramid 24, the others none.
+- The objects are registered with `SGModManager.AddProp` at each scene: `propSize` 6, `ParkKind.Monument`. Seats: the Lighthouse 12, the Pyramid 24, Stonehenge 4, the Tower of Pisa 4 and the Palm House 8. The others have none.
 - The object itself is an invisible flat slab. The mod draws the model, the stone foot and the flames on it. The stages of the Lighthouse and of the Pyramid change only the model, not the object.
 - The mod adds no land value of its own.
 - While "Look inside" is open, the mod moves the camera and hides the alert icons. A camera jump of another mod closes the view.
@@ -71,6 +72,11 @@ Facts for City Challenges 1.7.0. Questions are welcome on the Steam Workshop pag
 - A landmark building keeps its staff and its work. While it is a landmark, the mod changes the limits of its floors and its class, and "Back to normal" returns the old limits.
 - Version 3 of `city-rewards.json` stores a real landmark of a city. Version 1 and 2 files still load.
 
+### Life around the monuments
+
+- The extra parts are the files `life*.gz.txt` and `life_spots.txt` in `Wonders/<id>`, with shared pictures in `Wonders/Life`. They are drawn on the monument and add no object and no content ID. Without these files the monument looks as before.
+- At most 24 real lights of these sets at a time, without shadows, for the three works nearest to the point the camera looks at, in the evening and at night. The older lamps and fires of the monuments themselves (up to 9 on one monument) are not in this number. A file `no-lights.txt` in `Wonders/Life` turns the real lights off.
+
 ### City data
 
 - Two files in the mod's own folder of the save: `city-challenges.json` (medals and comebacks) and `city-rewards.json` (paths, monuments, the months of levels and path choices, and what the mod paid in the last 36 months). The fields of 1.7 are optional and the version numbers are the same. If you go back to 1.6 and save, the new fields are lost and the medals stay.
@@ -83,8 +89,9 @@ All keys are in `AppDomain.CurrentDomain.GetData`. Each one is a dictionary from
 | Key | Function | What it gives |
 |---|---|---|
 | `citystate.events.v1` | `Func<int, int, IList<IDictionary<string, object>>>` | First and last month, both included. News of those months: `month`, `text`, `weight` (1 to 3), `kind`. At most four in a year |
-| `citystate.status.v1` | `Func<IList<IDictionary<string, object>>>` | The city now: rows of `kind` `mod`, `level`, `path`, `monument`, `landmark` and `medal`, with `id` and `name`. A path has `month`, `benefit` and `money` (the last payment, not when the benefits are off). A monument or a landmark has `month` and `state` (`building` or `done`) |
+| `citystate.status.v1` | `Func<IList<IDictionary<string, object>>>` | The city now: rows of `kind` `mod`, `level`, `path`, `monument`, `landmark` and `medal`, with `id` and `name`. A path has `month`, `benefit` and `money` (the last payment, not when the benefits are off). A monument or a landmark has `month` and `state` (`building` or `done`); since 1.8, `progress` (float, 0 to 1) while it is building, and `x`, `z` (float, world metres) with `y` for placed objects. Since 1.8 the `mod` row has `total` (float): the last payment of path, interest and monuments, without the cash prize, and no key when the benefits are off. All these keys are optional |
 | `citystate.year.v1` | `Func<int, int, IList<IDictionary<string, object>>>` | First and last month, both included. `path-money`, `monument-money` (unit `money`) and `medals` (unit `count`), with `name` and `value`. A year with a month that is not recorded, or with no money, has no money row |
+| `citystate.keep.v1` | `Func<int, bool>` | A lot index. True for a landmark building of the city, also while it is being built: do not destroy this lot. Fire Department reads it |
 
 A month is `World.totalMonths`. The mod also reads two keys, and works without them: `citystate.transit.v1` (lines with `mode` `ferry` and their `riders`) and `citystate.lot.v1` (`state` `held`: a plot that a fire emptied).
 
@@ -101,6 +108,7 @@ A month is `World.totalMonths`. The mod also reads two keys, and works without t
 - Tested with City Advisor 2.5.0, Fire Department 1.7.3, Save Guard 1.1.0 and [City Transit](https://steamcommunity.com/sharedfiles/filedetails/?id=3864896912) 1.1.1 (all optional).
 - City Challenges 1.6.0 with City Advisor 2.5.0, Fire Department 1.7.3, Save Guard 1.1.0 and a test version of [City Transit](https://steamcommunity.com/sharedfiles/filedetails/?id=3864896912) 1.2.0 (all optional).
 - City Challenges 1.7.0 with City Advisor 2.5.0, Fire Department 1.8.0 and Save Guard 1.1.0 (all optional).
+- City Challenges 1.8.0 with City Advisor 2.6.0, City Transit 2.3.0, Fire Department 1.9.0 and Save Guard 1.1.0 (all optional).
 - City Challenges 1.7.0 with City Advisor 2.5.1, Fire Department 1.8.0, [City Transit](https://steamcommunity.com/sharedfiles/filedetails/?id=3864896912) 2.1.1 and Save Guard 1.1.0 (all optional).
 
 ## Build and test

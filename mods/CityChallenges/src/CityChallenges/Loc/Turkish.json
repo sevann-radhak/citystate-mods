@@ -394,7 +394,7 @@
     },
     {
       "key": "cc_guide.4",
-      "text": "Anıtlar ve seviye 4 ile 8'de iki dünya harikası inşa edin. Her biri her ay biraz para getirir."
+      "text": "Anıtlar ve iki dünya harikası inşa et; gece gündüz hayat dolular. Her biri aylık ödeme yapar."
     },
     {
       "key": "cc_guide.next",
@@ -502,15 +502,15 @@
     },
     {
       "key": "cc_whatsnew.1",
-      "text": "Yeni: sekiz meydan okuma. Şehrinizi krizden çıkarın veya yıllarca sağlam tutun."
+      "text": "Yeni: tüm anıtlarının ve simge yapılarının çevresinde hayat, yeni ayrıntılar ve gece ışıkları."
     },
     {
       "key": "cc_whatsnew.from15",
-      "text": "Ayrıca yeni: belediye başkanı seviyesi 8'de Büyük Piramit, açtığınız her bina için bir kart ve şehrinizin günlüğü."
+      "text": "Ayrıca yeni: sekiz görev, Büyük Piramit, açılış kartları ve bir şehir günlüğü."
     },
     {
       "key": "cc_whatsnew.from14",
-      "text": "Ayrıca yeni: seviye 6'dan itibaren şehir yolunuz için simge yapılar, Büyük Piramit ve şehrinizin günlüğü."
+      "text": "Ayrıca yeni: sekiz görev, simge yapılar, Büyük Piramit ve bir şehir günlüğü."
     },
     {
       "key": "cc_path.locked",
@@ -754,15 +754,15 @@
     },
     {
       "key": "cc_whatsnew.older",
-      "text": "Ayrıca yeni: seviye 3'ten itibaren şehir yolları, dört anıt, simge yapılar ve iki dünya harikası."
+      "text": "Ayrıca yeni: şehir yolları, yeni görevler, anıtlar, simge yapılar ve iki dünya harikası."
     },
     {
       "key": "cc_whatsnew.from13",
-      "text": "Ayrıca yeni: Moai heykelleri, Pisa Kulesi, simge yapılar, Büyük Piramit ve anıtlardan aylık para."
+      "text": "Ayrıca yeni: sekiz görev, yeni anıtlar, simge yapılar, Büyük Piramit ve anıt geliri."
     },
     {
       "key": "cc_whatsnew.from12",
-      "text": "Ayrıca yeni: dört anıt, iki dünya harikası ve simge yapılar. Anıtlar her ay para kazandırır."
+      "text": "Ayrıca yeni: sekiz görev, yeni anıtlar, iki dünya harikası ve simge yapılar."
     },
     {
       "key": "cc_landmark.kind",
@@ -1149,8 +1149,12 @@
       "text": "bu kez çok geç"
     },
     {
+      "key": "cc_whatsnew.from17",
+      "text": "Akşam olunca lambaları ve ateşleri yanar. Yakından bak."
+    },
+    {
       "key": "cc_whatsnew.from16",
-      "text": "Ayrıca yeni: açtığınız her bina için resimli bir kart ve şehrinizin tüm başarılarını anlatan bir günlük."
+      "text": "Ayrıca yeni: toparlanma ve istikrar görevleri, açılış kartları ve bir şehir günlüğü."
     },
     {
       "key": "cc_value.percent",

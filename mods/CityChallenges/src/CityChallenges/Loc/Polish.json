@@ -394,7 +394,7 @@
     },
     {
       "key": "cc_guide.4",
-      "text": "Buduj pomniki i dwa cuda świata, na poziomach 4 i 8. Każdy przynosi trochę co miesiąc."
+      "text": "Buduj pomniki i dwa cuda świata, pełne życia w dzień i w nocy. Każdy płaci co miesiąc."
     },
     {
       "key": "cc_guide.next",
@@ -502,15 +502,15 @@
     },
     {
       "key": "cc_whatsnew.1",
-      "text": "Nowość: osiem wyzwań. Wyprowadź miasto z kryzysu albo utrzymaj je stabilne przez lata."
+      "text": "Nowość: życie wokół wszystkich twoich pomników i budowli, z nowymi detalami i światłami nocą."
     },
     {
       "key": "cc_whatsnew.from15",
-      "text": "Także nowe: Wielka Piramida na poziomie burmistrza 8, karta każdego odblokowanego budynku i kronika Twojego miasta."
+      "text": "Nowe też: osiem wyzwań, Wielka Piramida, karty odblokowania i kronika."
     },
     {
       "key": "cc_whatsnew.from14",
-      "text": "Także nowe: słynne budynki dla ścieżki miasta, od poziomu burmistrza 6, Wielka Piramida i kronika Twojego miasta."
+      "text": "Nowe też: osiem wyzwań, budowle symbole, Wielka Piramida i kronika."
     },
     {
       "key": "cc_path.locked",
@@ -754,15 +754,15 @@
     },
     {
       "key": "cc_whatsnew.older",
-      "text": "Także nowe: ścieżki miasta od poziomu burmistrza 3, cztery pomniki, słynne budynki i dwa cuda świata."
+      "text": "Nowe też: ścieżki miasta, więcej wyzwań, pomniki, symbole i dwa cuda świata."
     },
     {
       "key": "cc_whatsnew.from13",
-      "text": "Także nowe: Moai, Krzywa Wieża w Pizie, słynne budynki, Wielka Piramida i comiesięczne pieniądze z pomników."
+      "text": "Nowe też: osiem wyzwań, więcej pomników, symbole, Wielka Piramida i dochód z pomników."
     },
     {
       "key": "cc_whatsnew.from12",
-      "text": "Także nowe: cztery pomniki, dwa cuda świata i słynne budynki. Pomniki przynoszą pieniądze co miesiąc."
+      "text": "Nowe też: osiem wyzwań, więcej pomników, dwa cuda świata i budowle symbole."
     },
     {
       "key": "cc_landmark.kind",
@@ -1149,8 +1149,12 @@
       "text": "tym razem za późno"
     },
     {
+      "key": "cc_whatsnew.from17",
+      "text": "Wieczorem zapalają się ich lampy i ogniska. Przyjrzyj się z bliska."
+    },
+    {
       "key": "cc_whatsnew.from16",
-      "text": "Także nowe: karta z obrazem każdego odblokowanego budynku i kronika wszystkiego, co osiągnęło Twoje miasto."
+      "text": "Nowe są też wyzwania powrotów i wytrwałości, karty odblokowania i kronika."
     },
     {
       "key": "cc_value.percent",

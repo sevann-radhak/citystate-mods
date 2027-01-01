@@ -85,6 +85,13 @@ namespace CityChallenges.Game
         /// <summary>The near mesh of the last stage, in parts. Empty until all parts are made and enabled in one step.</summary>
         public readonly List<Renderer> Close = new List<Renderer>();
 
+        /// <summary>The life set: the large things, shown with the normal mesh, and all things, shown with the close one.</summary>
+        public readonly List<Renderer> LifeMid = new List<Renderer>();
+        public readonly List<Renderer> LifeClose = new List<Renderer>();
+
+        /// <summary>False for a closed landmark and for the ghost of the tool: the lamp glow of the life set stays dark.</summary>
+        public bool LampsOn;
+
         /// <summary>The inside view's mesh, in parts. Empty unless the inside view is open; then it is the first level.</summary>
         public readonly List<Renderer> Inside = new List<Renderer>();
 
@@ -396,14 +403,21 @@ namespace CityChallenges.Game
         {
             var levels = new List<LOD>();
             List<Renderer> first = model.Inside.Count > 0 ? model.Inside : model.Close;
-            if (first.Count > 0) levels.Add(new LOD(row.Close, first.ToArray()));
-            if (model.Near != null) levels.Add(new LOD(row.Normal, new[] { model.Near }));
+            if (first.Count > 0) levels.Add(new LOD(row.Close, With(first, model.LifeClose)));
+            if (model.Near != null) levels.Add(new LOD(row.Normal, With(new List<Renderer> { model.Near }, model.LifeMid)));
             if (model.Far != null) levels.Add(new LOD(0.0001f, new[] { model.Far }));
 
             LODGroup group = model.Root.GetComponent<LODGroup>();
             if (group == null) group = model.Root.AddComponent<LODGroup>();
             group.SetLODs(levels.ToArray());
             group.RecalculateBounds();
+        }
+
+        private static Renderer[] With(List<Renderer> model, List<Renderer> life)
+        {
+            var all = new List<Renderer>(model);
+            all.AddRange(life);
+            return all.ToArray();
         }
 
         /// <summary>The lamps of a landmark are lit unless it is closed (R10).</summary>
@@ -420,10 +434,13 @@ namespace CityChallenges.Game
         private static void AddLamps(MonumentModel row, ShownModel model, List<WonderFire.Spot> places)
         {
             Vector3 back = model.Holder.transform.TransformDirection(Vector3.back) * 0.4f;
-            foreach (LampSpot lamp in row.Lamps)
+            var lamps = new List<LampSpot>(row.Lamps);
+            int own = lamps.Count;
+            lamps.AddRange(WonderLife.SpotsOf(WonderSlabs.FolderOf(row)).Lamps);
+            for (int i = 0; i < lamps.Count; i++)
             {
-                Vector3 at = model.Holder.transform.TransformPoint(lamp.X, lamp.Y, lamp.Z) + back;
-                places.Add(new WonderFire.Spot(at, false, model.Holder, lamp: true));
+                Vector3 at = model.Holder.transform.TransformPoint(lamps[i].X, lamps[i].Y, lamps[i].Z) + back;
+                places.Add(new WonderFire.Spot(at, false, model.Holder, lamp: true, life: i >= own));
             }
         }
 
@@ -435,13 +452,33 @@ namespace CityChallenges.Game
             {
                 ShownModel model;
                 if (!shown.TryGetValue(row.Id, out model) || model.Stage != row.Stages || model.Holder == null) continue;
-                foreach (FireSpot fire in row.Fires)
+                // Flood lights first: in the share of the real lights they come before the torches and lamps.
+                model.LampsOn = LampsLit(row.Id);
+                if (model.LampsOn)
                 {
-                    Vector3 at = model.Holder.transform.TransformPoint(fire.X, fire.Y, fire.Z);
-                    places.Add(new WonderFire.Spot(at, fire.Large, model.Holder));
+                    foreach (FloodSpot flood in WonderLife.SpotsOf(WonderSlabs.FolderOf(row)).Floods)
+                    {
+                        Vector3 at = model.Holder.transform.TransformPoint(flood.X, flood.Y, flood.Z);
+                        Vector3 aim = model.Holder.transform.TransformPoint(flood.AimX, flood.AimY, flood.AimZ);
+                        places.Add(new WonderFire.Spot(at, false, model.Holder, lamp: true, life: true, range: flood.Range, candela: flood.Candela,
+                            aim: aim, angle: flood.Angle));
+                    }
                 }
-                // A closed real landmark is dark: no lamps.
-                if (LampsLit(row.Id)) AddLamps(row, model, places);
+                var fires = new List<FireSpot>(row.Fires);
+                int own = fires.Count;
+                fires.AddRange(WonderLife.SpotsOf(WonderSlabs.FolderOf(row)).Fires);
+                for (int i = 0; i < fires.Count; i++)
+                {
+                    Vector3 at = model.Holder.transform.TransformPoint(fires[i].X, fires[i].Y, fires[i].Z);
+                    places.Add(new WonderFire.Spot(at, fires[i].Large, model.Holder, life: i >= own));
+                }
+                foreach (FireSpot smoke in WonderLife.SpotsOf(WonderSlabs.FolderOf(row)).Smokes)
+                {
+                    Vector3 at = model.Holder.transform.TransformPoint(smoke.X, smoke.Y, smoke.Z);
+                    places.Add(new WonderFire.Spot(at, false, model.Holder, smoke: true));
+                }
+                // A closed real landmark is dark: no lamps, no glow.
+                if (model.LampsOn) AddLamps(row, model, places);
             }
             WonderFire.Refresh(places);
         }
@@ -582,6 +619,9 @@ namespace CityChallenges.Game
                     }
                 }, "The normal mesh stays.")) yield break;
                 enable = step.ElapsedMilliseconds;
+
+                // The life set comes last: a fault in it leaves the finished model as it is.
+                if (WonderLife.Present(folder)) yield return AddLife(model, row, folder);
             }
 
             long longest = Math.Max(Math.Max(Math.Max(colour, mask), Math.Max(far, normal)), Math.Max(close, enable));
@@ -591,13 +631,95 @@ namespace CityChallenges.Game
                 + ", far " + far + ", normal " + normal + closeText + ")" + afterText);
         }
 
+        /// <summary>The life set of a finished monument: the shared pictures (made once), then the two meshes in parts.</summary>
+        private IEnumerator AddLife(ShownModel model, MonumentModel row, string folder)
+        {
+            MonumentPictures shared = WonderModel.PicturesOf(WonderLife.Id);
+            if (shared.Stone == null)
+            {
+                string from = WonderLife.PicturesFolder(folder);
+                if (!Step(row.Id, "life pictures", () =>
+                {
+                    var files = new Files
+                    {
+                        Albedo = ReadBaked(from, BakedFiles.Albedo, BakedPicture.AlbedoSize, false, out string albedoError),
+                        Mask = ReadBaked(from, BakedFiles.Mask, BakedPicture.MaskSize, true, out string maskError)
+                    };
+                    files.AlbedoError = albedoError;
+                    files.MaskError = maskError;
+                    shared.FootTried = true;
+                    MakeColour(shared, files, WonderLife.Id);
+                    MakeMask(shared, files, new ShownModel(), WonderLife.Id);
+                }, "The model stays without it.")) yield break;
+                yield return null;
+                if (!WonderModel.IsCurrent(model)) yield break;
+            }
+
+            var mid = new PartsMade();
+            yield return MakeParts(model, folder, WonderLife.Mid, "life", "The model stays without it.", model.Owned, () => true, mid, shared);
+            if (!mid.Ready) yield break;
+            var near = new PartsMade();
+            yield return MakeParts(model, folder, WonderLife.Close, "life close", "The model stays without it.", model.Owned, () => true, near, shared);
+            if (!near.Ready) yield break;
+
+            LifeSpots spots = WonderLife.SpotsOf(folder);
+            var birds = new PartsMade();
+            if (spots.Birds.Count > 0 && File.Exists(Path.Combine(folder, WonderLife.Birds)))
+            {
+                yield return MakeParts(model, folder, WonderLife.Birds, "life birds", "The set stays without them.", model.Owned, () => true, birds, shared);
+                if (!WonderModel.IsCurrent(model)) yield break;
+            }
+
+            // The glow of the lamp glasses: seen from far, also where the lamp has no real light.
+            var glow = new PartsMade();
+            MonumentPictures lit = WonderLife.GlowPictures();
+            if (lit != null && File.Exists(Path.Combine(folder, WonderLife.Glow)))
+            {
+                yield return MakeParts(model, folder, WonderLife.Glow, "life glow", "The lamps stay without glow.", model.Owned, () => true, glow, lit);
+                if (!WonderModel.IsCurrent(model)) yield break;
+            }
+
+            Step(row.Id, "life set", () =>
+            {
+                foreach (Renderer part in mid.Parts) part.enabled = true;
+                foreach (Renderer part in near.Parts) part.enabled = true;
+                model.LifeMid.AddRange(mid.Parts);
+                model.LifeClose.AddRange(near.Parts);
+                if (birds.Ready)
+                {
+                    BirdSpot spot = spots.Birds[0];
+                    foreach (Renderer part in birds.Parts)
+                    {
+                        part.transform.localPosition = new Vector3(spot.X, spot.Y, spot.Z);
+                        part.gameObject.AddComponent<BirdFlight>().Speed = spot.Speed;
+                        part.enabled = true;
+                    }
+                    model.LifeMid.AddRange(birds.Parts);
+                    model.LifeClose.AddRange(birds.Parts);
+                }
+                if (glow.Ready)
+                {
+                    foreach (Renderer part in glow.Parts)
+                    {
+                        part.shadowCastingMode = ShadowCastingMode.Off;
+                        part.gameObject.SetActive(false);
+                        part.enabled = true;
+                    }
+                    model.LifeMid.AddRange(glow.Parts);
+                    model.LifeClose.AddRange(glow.Parts);
+                    model.Root.AddComponent<LampGlow>().Set(model, glow.Parts);
+                }
+                WonderModel.SetLevels(model, row);
+            }, "The model stays without it.");
+        }
+
         /// <summary>
         /// Reads a mesh file in a task and makes its parts, one step for each frame. Each part is disabled and goes into
         /// <paramref name="made"/>; Ready is true only when all of them exist. It stops when the model is no longer current or
         /// <paramref name="wanted"/> is false. The meshes go into <paramref name="owned"/>. The label names the parts ("close", "inside").
         /// </summary>
         internal static IEnumerator MakeParts(ShownModel model, string folder, string file, string label, string stays,
-            List<UnityEngine.Object> owned, Func<bool> wanted, PartsMade made)
+            List<UnityEngine.Object> owned, Func<bool> wanted, PartsMade made, MonumentPictures own = null)
         {
             string name = model.Id;
             Task<List<MeshArrays>> read = Task.Run(() => ReadParts(folder, file));
@@ -617,7 +739,7 @@ namespace CityChallenges.Game
                 {
                     Mesh mesh = WonderModel.ToMesh(data, "CC " + name + " " + partName, readable: false);
                     owned.Add(mesh);
-                    Renderer part = WonderModel.Part(model, partName, mesh, WonderModel.PicturesOf(name).Stone);
+                    Renderer part = WonderModel.Part(model, partName, mesh, (own ?? WonderModel.PicturesOf(name)).Stone);
                     part.enabled = false;
                     made.Parts.Add(part);
                 }, stays)) yield break;

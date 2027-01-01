@@ -7,7 +7,7 @@
     <LangVersion>9.0</LangVersion>
     <AssemblyName>CityChallenges</AssemblyName>
     <!-- Keep in step with "version" in mod.json. -->
-    <Version>1.7.0</Version>
+    <Version>1.8.0</Version>
     <RootNamespace>CityChallenges</RootNamespace>
     <Nullable>disable</Nullable>
     <!-- No debug data: it would put the folder of the build PC into the DLL. -->
@@ -64,7 +64,7 @@
       <ImageFiles Include="Images\*.png;Images\*.jpg" />
       <ChallengeFiles Include="Challenges\*.json" />
       <!-- The monument models: stages, far and close meshes, the stone pictures, and the inside view (inside*.gz.txt). No anchor.txt, no normal.jpg. -->
-      <WonderFiles Include="Wonders\**\stage*.txt;Wonders\**\*.dxt1.gz.txt;Wonders\**\*.dxt5.gz.txt;Wonders\**\inside*.gz.txt" />
+      <WonderFiles Include="Wonders\**\stage*.txt;Wonders\**\*.dxt1.gz.txt;Wonders\**\*.dxt5.gz.txt;Wonders\**\inside*.gz.txt;Wonders\**\life*.txt" />
     </ItemGroup>
     <MakeDir Directories="$(ModFolder);$(ModFolder)\Loc;$(ModFolder)\Images;$(ModFolder)\Challenges" />
     <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(ModFolder)" />

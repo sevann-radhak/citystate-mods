@@ -394,7 +394,7 @@
     },
     {
       "key": "cc_guide.4",
-      "text": "Construa monumentos e duas maravilhas do mundo, nos níveis 4 e 8. Cada um rende um pouco todo mês."
+      "text": "Construa monumentos e duas maravilhas do mundo, cheios de vida dia e noite. Cada um paga todo mês."
     },
     {
       "key": "cc_guide.next",
@@ -502,15 +502,15 @@
     },
     {
       "key": "cc_whatsnew.1",
-      "text": "Novo: oito desafios. Tire sua cidade de uma crise ou mantenha-a firme por anos."
+      "text": "Novidade: vida ao redor de todos os seus monumentos e marcos, com novos detalhes e luzes à noite."
     },
     {
       "key": "cc_whatsnew.from15",
-      "text": "Também novo: a Grande Pirâmide no nível de prefeito 8, um cartão para cada edifício desbloqueado e uma crônica da sua cidade."
+      "text": "Também novo: oito desafios, a Grande Pirâmide, cartões de desbloqueio e uma crônica."
     },
     {
       "key": "cc_whatsnew.from14",
-      "text": "Também novo: edifícios icônicos para o seu caminho, a partir do nível de prefeito 6, a Grande Pirâmide e uma crônica da cidade."
+      "text": "Também novo: oito desafios, marcos, a Grande Pirâmide e uma crônica."
     },
     {
       "key": "cc_path.locked",
@@ -754,15 +754,15 @@
     },
     {
       "key": "cc_whatsnew.older",
-      "text": "Também novo: caminhos da cidade a partir do nível de prefeito 3, quatro monumentos, edifícios icônicos e duas maravilhas do mundo."
+      "text": "Também novo: caminhos da cidade, mais desafios, monumentos, marcos e duas maravilhas do mundo."
     },
     {
       "key": "cc_whatsnew.from13",
-      "text": "Também novo: os Moais, a Torre de Pisa, edifícios icônicos, a Grande Pirâmide e dinheiro mensal dos monumentos."
+      "text": "Também novo: oito desafios, mais monumentos, marcos, a Grande Pirâmide e dinheiro dos monumentos."
     },
     {
       "key": "cc_whatsnew.from12",
-      "text": "Também novo: quatro monumentos, duas maravilhas do mundo e edifícios icônicos. Os monumentos rendem dinheiro todo mês."
+      "text": "Também novo: oito desafios, mais monumentos, duas maravilhas do mundo e marcos."
     },
     {
       "key": "cc_landmark.kind",
@@ -1149,8 +1149,12 @@
       "text": "tarde demais desta vez"
     },
     {
+      "key": "cc_whatsnew.from17",
+      "text": "Ao anoitecer, lampiões e fogueiras se acendem. Veja de perto."
+    },
+    {
       "key": "cc_whatsnew.from16",
-      "text": "Também novo: um cartão com imagem para cada edifício que você desbloqueia e uma crônica de tudo o que sua cidade conquistou."
+      "text": "Também novo: desafios de recuperação e constância, cartões de desbloqueio e uma crônica."
     },
     {
       "key": "cc_value.percent",

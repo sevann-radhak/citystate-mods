@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.8.0: life around your monuments
+
+### New
+- All twelve monuments and landmarks have life around them: new details, figures and gardens, and birds and smoke at some of them. The buildings themselves do not change, only the top of the Great Pyramid.
+- In the evening and at night, lamps, fires and soft lights come on. Of the new lights, only those of the three monuments nearest to the view light up the ground.
+
+### Changed and fixed
+- New pictures in the welcome guide and the "What's new" card.
+- The card that opens the Great Pyramid has its picture.
+- The top of the Great Pyramid is golden now. Two soft lights show it at night.
+- The sets are only for the look: no price, benefit or level changes.
+
 ## 1.7.0: comebacks and a chronicle
 
 ### New
