@@ -8,9 +8,14 @@ namespace FireDepartment.Tests
     public class VersionTests
     {
         [Fact]
-        public void The_card_of_1_9_0_has_its_picture_and_the_others_have_none()
+        public void The_cards_of_1_9_1_and_1_9_0_have_their_pictures_and_the_others_have_none()
         {
-            Assert.Equal("whatsnew-190.jpg", GuideRules.NewsPicture(GuideRules.ReleaseKey));
+            Assert.Equal("whatsnew-191.jpg", GuideRules.NewsPicture(GuideRules.ReleaseKey));
+            Assert.Equal("whatsnew-190.jpg", GuideRules.NewsPicture(GuideRules.ExplosionsKey));
+            foreach (string key in new[] { GuideRules.ReleaseKey, GuideRules.ExplosionsKey })
+            {
+                Assert.True(File.Exists(Path.Combine(FindModFolder(), "Images", GuideRules.NewsPicture(key))), key);
+            }
             Assert.Null(GuideRules.NewsPicture(GuideRules.FiresKey));
             Assert.Null(GuideRules.NewsPicture(GuideRules.AdvisorNewsKey));
             Assert.Null(GuideRules.NewsPicture("fd_new_sum"));
@@ -44,10 +49,18 @@ namespace FireDepartment.Tests
         [InlineData("1.7.2", true)]
         [InlineData("1.8.0", true)]
         [InlineData("1.8.1", true)]
-        [InlineData("1.9.0", false)]
-        public void A_seen_version_below_1_9_0_gets_a_card(string seen, bool card)
+        [InlineData("1.9.0", true)]
+        [InlineData("1.9.1", false)]
+        public void A_seen_version_below_1_9_1_gets_a_card(string seen, bool card)
         {
             Assert.Equal(card, GuideRules.IsOlder(seen, GuideRules.NewsVersion()));
+        }
+
+        [Fact]
+        public void Players_of_1_9_0_get_only_the_card_of_1_9_1()
+        {
+            Assert.Equal(new[] { "fd_new_191" }, GuideRules.NewsTexts("1.9.0", true, true));
+            Assert.Empty(GuideRules.NewsTexts("1.9.1", true, true));
         }
 
         [Theory]
@@ -85,9 +98,9 @@ namespace FireDepartment.Tests
         }
 
         [Fact]
-        public void The_news_version_is_1_9_0_and_the_guide_window_uses_it()
+        public void The_news_version_is_1_9_1_and_the_guide_window_uses_it()
         {
-            Assert.Equal("1.9.0", GuideRules.NewsVersion());
+            Assert.Equal("1.9.1", GuideRules.NewsVersion());
             string window = File.ReadAllText(Path.Combine(FindModFolder(), "src", "UI", "GuideWindow.cs"));
             Assert.Contains("GuideRules.IsOlder(settings.seenVersion, GuideRules.NewsVersion())", window);
             Assert.Contains("GuideRules.NewsTexts(Settings.Current.seenVersion, City.LandmarkOffers, City.AdvisorPresent)", window);
@@ -95,15 +108,15 @@ namespace FireDepartment.Tests
         }
 
         [Fact]
-        public void The_code_is_1_9_0()
+        public void The_code_is_1_9_1()
         {
-            Assert.Equal("1.9.0", GuideRules.CurrentVersion);
+            Assert.Equal("1.9.1", GuideRules.CurrentVersion);
         }
 
         [Fact]
-        public void From_1_9_0_no_news_window_opens()
+        public void From_1_9_1_no_news_window_opens()
         {
-            Assert.False(GuideRules.IsOlder("1.9.0", GuideRules.NewsVersion()));
+            Assert.False(GuideRules.IsOlder("1.9.1", GuideRules.NewsVersion()));
         }
 
         [Fact]

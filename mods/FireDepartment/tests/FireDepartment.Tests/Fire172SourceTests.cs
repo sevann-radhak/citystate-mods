@@ -38,10 +38,14 @@ namespace FireDepartment.Tests
         public void The_stations_are_not_ready_when_the_numbers_are_wrong()
         {
             string source = Source("Game", "StationContent.cs");
-            int scene = source.IndexOf("internal static void SceneReady(", System.StringComparison.Ordinal);
-            int check = source.IndexOf("if (!Patches.NumbersRight || Family == null) return;", scene, System.StringComparison.Ordinal);
-            int ready = source.IndexOf("Ready = true;", scene, System.StringComparison.Ordinal);
-            Assert.True(check > scene && check < ready, "the check of the numbers must come before Ready");
+            int prepare = source.IndexOf("internal static void Prepare()", System.StringComparison.Ordinal);
+            int check = source.IndexOf("NotReadyReason = WhatIsMissing();", prepare, System.StringComparison.Ordinal);
+            int ready = source.IndexOf("Ready = true;", prepare, System.StringComparison.Ordinal);
+            Assert.True(prepare > 0 && check > prepare && check < ready, "the check of the numbers must come before Ready");
+            Assert.Equal(ready, source.LastIndexOf(" Ready = true;", System.StringComparison.Ordinal) + 1); // the only place that sets it
+            int missing = source.IndexOf("private static string WhatIsMissing()", System.StringComparison.Ordinal);
+            int numbers = source.IndexOf("if (!Patches.NumbersRight) return \"", missing, System.StringComparison.Ordinal);
+            Assert.True(numbers > missing && numbers < source.IndexOf("Family", missing, System.StringComparison.Ordinal), "the numbers are checked first");
         }
 
         [Fact]

@@ -49,6 +49,10 @@
       "text": "Pożar uszkodził jeden z zabytków miasta. Udało się go uratować."
     },
     {
+      "key": "fd_new_191",
+      "text": "Jeśli remizy nie wczytają się za pierwszym razem, mod próbuje teraz ponownie. Nie powinny już zmieniać się w komisariaty."
+    },
+    {
       "key": "fd_new_190",
       "text": "Duże eksplozje w ciężkim przemyśle: kula ognia, czarny dym i pył. Można je wyłączyć w opcjach."
     },

@@ -2,7 +2,7 @@
 
 Fires and fire stations for Citystate Metropolis. A building burns, and your nearest station must reach it in time.
 
-**Version:** 1.9.0 · **Languages:** 14 · **License:** MIT
+**Version:** 1.9.1 · **Languages:** 14 · **License:** MIT
 
 ## Why
 
@@ -116,7 +116,7 @@ The option "Fires in your landmarks" in the options of this mod is shown only wh
 ### Saves, fire service, map and keys
 
 - The looks, the explosions and the sounds never change damage, times or saves.
-- A station is saved as a police lot with a style ID that starts with the mod ID, so a city opens without the mod. After the load it is a fire station again.
+- A station is saved as a police lot with a style ID that starts with the mod ID, so a city opens without the mod. After the load it is a fire station again. If the fire service is not complete at the load, it stays a police station for that session and keeps its style ID: the next load changes it back.
 - Fire stations are a building family of the Fire service. If another mod adds one first, Fire Department adds no button and uses that family.
 - Random fires pause when the Fire family has a style without a mod mark, or when the game has new class or list names with fire, burn, blaze, disaster or incident.
 - The mod changes no lot when the game has other numbers for police and fire.

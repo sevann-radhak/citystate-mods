@@ -59,7 +59,7 @@ namespace FireDepartment.Tests
         {
             foreach (var (landmarks, advisor) in new[] { (false, false), (false, true), (true, false), (true, true) })
             {
-                foreach (string seen in new[] { "", "1.0.0", "1.1.0", "1.2.0", "1.2.1", "1.3.0", "1.3.2", "1.4.0", "1.5.0", "1.6.0", "1.7.0", "1.7.1", "1.7.2", "1.7.3" })
+                foreach (string seen in new[] { "", "1.0.0", "1.1.0", "1.2.0", "1.2.1", "1.3.0", "1.3.2", "1.4.0", "1.5.0", "1.6.0", "1.7.0", "1.7.1", "1.7.2", "1.7.3", "1.8.0", "1.8.1", "1.9.0" })
                 {
                     double seconds = GuideRules.Seconds(GuideRules.NewsTexts(seen, landmarks, advisor).Select(key => Languages[language][key]).ToArray());
                     Assert.True(seconds <= GuideRules.MaxNewsSeconds, $"{language} seen {seen} landmarks {landmarks} advisor {advisor}: {seconds:0.0} s");
@@ -71,7 +71,7 @@ namespace FireDepartment.Tests
         [MemberData(nameof(AllLanguages))]
         public void What_s_new_takes_15_seconds_at_most(string language)
         {
-            foreach (string key in new[] { "fd_new_190", "fd_new_180", "fd_new_180_news", "fd_new_sum" })
+            foreach (string key in new[] { "fd_new_191", "fd_new_190", "fd_new_180", "fd_new_180_news", "fd_new_sum" })
             {
                 double seconds = GuideRules.Seconds(new[] { Languages[language][key] });
                 Assert.True(seconds <= GuideRules.MaxNewsSeconds, $"{language} {key}: {seconds:0.0} s");

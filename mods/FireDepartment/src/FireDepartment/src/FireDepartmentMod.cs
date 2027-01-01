@@ -24,7 +24,7 @@ namespace FireDepartment
         {
             ModLog.Try("Fires of the game", GameFireCode.Look);
             FireGuard.Reset();
-            StationSaves.NotRestored = 0; // of an earlier city
+            StationSaves.NewScene();
             ModLog.Try("Stations", () => StationContent.SceneReady(Folder));
             ModLog.Try("Fires", FireRunner.Create);
             ModLog.Try("Screen parts", () => FireUi.Create(this));

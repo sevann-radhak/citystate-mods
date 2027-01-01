@@ -49,6 +49,10 @@
       "text": "Un incendie a endommagé un monument de la ville. Il a été sauvé."
     },
     {
+      "key": "fd_new_191",
+      "text": "Si vos casernes de pompiers ne se chargent pas du premier coup, le mod essaie maintenant une deuxième fois. Elles ne devraient plus devenir des commissariats."
+    },
+    {
       "key": "fd_new_190",
       "text": "Grandes explosions dans l'industrie lourde : boule de feu, fumée noire et poussière. Vous pouvez les désactiver dans les options."
     },

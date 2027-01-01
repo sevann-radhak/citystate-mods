@@ -36,6 +36,12 @@ namespace FireDepartment.Game
         /// <summary>True when the game can build and load fire stations in this scene, see <see cref="GuardRules.GameStations"/>.</summary>
         internal static bool Ready { get; private set; }
 
+        /// <summary>Why the stations are not ready in this scene, for the log. Null when they are ready or nothing was tried.</summary>
+        internal static string NotReadyReason { get; private set; }
+
+        // Why the last try to add our styles failed. Null after a good one.
+        private static string familyError;
+
         /// <summary>True when the game has its own fire stations in this scene.</summary>
         internal static bool GameStations { get; private set; }
 
@@ -59,6 +65,20 @@ namespace FireDepartment.Game
 
         /// <summary>Adds the building styles. The game reads the list of families one time for each scene.</summary>
         internal static void AddFamily(Assets assets)
+        {
+            try
+            {
+                MakeFamily(assets);
+                familyError = null;
+            }
+            catch (Exception ex)
+            {
+                familyError = StationReport.Short(ex); // the log writes the same error once: the warning of each later load needs it too
+                throw;
+            }
+        }
+
+        private static void MakeFamily(Assets assets)
         {
             BuildingSets[] families = assets.allBuildingSets;
             if (!Patches.SavesProtected || FamilyOf(ServiceType.Fire, families) != null) return;
@@ -125,38 +145,88 @@ namespace FireDepartment.Game
         internal static void SceneReady(string modFolder)
         {
             Ready = false;
-            Official = false;
-            GameStations = false;
-            if (!Patches.NumbersRight || Family == null) return; // other numbers: the family may be of another service
-            Official = Family != ownFamily;
-            GameStations = GuardRules.GameStations(Official, Array.Exists(Family.lod0Sets, set => string.IsNullOrEmpty(set.contentID)));
-            if (Official)
-            {
-                Ready = true;
-                return;
-            }
+            folder = modFolder;
+            partsAdded = false;
+            Prepare();
+            AddParts();
+        }
 
-            CompleteEstate();
-            Ready = true;
-            if (Icon == null) Icon = SGModAPI.LoadSprite(Path.Combine(modFolder, "Images", "station.png"));
+        private static string folder;
+        private static bool partsAdded; // in this scene
+
+        // The names, the icons, the presets and the button. Only when the stations are ready, so perhaps later than the start of the scene.
+        private static void AddParts()
+        {
+            if (!Ready || Official || partsAdded) return;
+            if (Icon == null) Icon = SGModAPI.LoadSprite(Path.Combine(folder, "Images", "station.png"));
             for (int i = 0; i < Styles.Count; i++) Styles[i].name = Loc._.Text(NameKey) + " " + (i + 1);
             if (BrickIndex >= 0) StationBlocks.Near.name = Loc._.Text(NameKey) + " " + (BrickIndex + 1);
-            if (badge == null) badge = SGModAPI.LoadSprite(Path.Combine(modFolder, "Images", "badge.png"));
-            if (hover == null) hover = SGModAPI.LoadSprite(Path.Combine(modFolder, "Images", "fire.png"));
-            if (picture == null) picture = SGModAPI.LoadSprite(Path.Combine(modFolder, "Images", "button.png"));
+            if (badge == null) badge = SGModAPI.LoadSprite(Path.Combine(folder, "Images", "badge.png"));
+            if (hover == null) hover = SGModAPI.LoadSprite(Path.Combine(folder, "Images", "fire.png"));
+            if (picture == null) picture = SGModAPI.LoadSprite(Path.Combine(folder, "Images", "button.png"));
             AddPresets();
             if (MenuButton(ServiceType.Fire) == null) AddButton(); // last: without a preset the lot designer uses the preset of another service
+            partsAdded = true;
+        }
+
+        /// <summary>
+        /// Makes the stations ready: our styles are in this scene and the fire service has its values. Called at the start of the
+        /// scene, and again just before the lots of a save are built when the first try failed: some parts of the game can be late.
+        /// An error is not thrown, it is the <see cref="NotReadyReason"/>.
+        /// </summary>
+        internal static void Prepare()
+        {
+            if (Ready) return;
+            Official = false;
+            GameStations = false;
+            NotReadyReason = null;
+            try
+            {
+                NotReadyReason = WhatIsMissing();
+                if (NotReadyReason != null) return;
+                Official = Family != ownFamily;
+                GameStations = GuardRules.GameStations(Official, Array.Exists(Family.lod0Sets, set => set != null && string.IsNullOrEmpty(set.contentID)));
+                if (!Official) CompleteEstate();
+                Ready = true;
+            }
+            catch (Exception ex)
+            {
+                NotReadyReason = "the values of the fire service could not be set, " + StationReport.Short(ex);
+                ModLog.Error("Values of the fire service", ex);
+            }
+        }
+
+        // Null: nothing is missing. Styles that are not there cannot come later in the same scene: the game has read its list.
+        private static string WhatIsMissing()
+        {
+            if (!Patches.NumbersRight) return "the game has other numbers for police and fire"; // the family may be of another service
+            if (Assets._ == null) return "the game has no building styles in this scene";
+            if (Family != null) return null;
+            if (!Patches.SavesProtected) return "the protection of the saves is off, one of its changes in the game failed";
+            return "the styles of the fire stations are not in this scene, " + (familyError ?? "the game did not ask for them");
         }
 
         /// <summary>A city is loaded: its save has its own list of estates.</summary>
         internal static void CityReady()
         {
-            if (Ready) World._.estateManager.Get(EstateType.FIR).rci = RCI.S;
+            Prepare(); // a new city has no save: this is its second try
+            if (!Ready) return;
+            World._.estateManager.Get(EstateType.FIR).rci = RCI.S;
+            AddParts();
         }
 
         // Empty values come from the police.
         private static void CompleteEstate()
         {
+            if (FailuresForTest > 0)
+            {
+                FailuresForTest--;
+                throw new InvalidOperationException("a failure for a test");
+            }
+            // A part that is not there yet gets its name in the log: the next report of a player then says which one.
+            Need(LotManager._ != null && LotManager._.estateData != null, "the building types");
+            Need(EstateUtils.serviceTypeData != null, "the service types");
+            Need(PropsLibrary._ != null, "the signs");
             EstateData police = LotManager._.estateData[(int)EstateType.POL];
             EstateData fire = LotManager._.estateData[(int)EstateType.FIR];
             foreach (FieldInfo field in typeof(EstateData).GetFields(BindingFlags.Public | BindingFlags.Instance))
@@ -171,6 +241,14 @@ namespace FireDepartment.Game
             PropsLibrary signs = PropsLibrary._;
             if (signs.Fire == null) signs.Fire = signs.Police; // the game cannot build a station without a sign
         }
+
+        private static void Need(bool there, string part)
+        {
+            if (!there) throw new InvalidOperationException("the game does not have " + part + " yet");
+        }
+
+        /// <summary>For tests only: how many of the next tries to get ready fail. 1: the start of the scene. 3: the whole load of a city.</summary>
+        internal static int FailuresForTest;
 
         private static void AddPresets()
         {

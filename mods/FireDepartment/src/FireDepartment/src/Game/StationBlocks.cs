@@ -8,17 +8,18 @@ using Object = UnityEngine.Object;
 namespace FireDepartment.Game
 {
     /// <summary>
-    /// The blocks of our own station building, near and far, with one material. Read from <c>Station/brick</c> one time for the whole
-    /// launch: s0_U.txt (row and shape, see <see cref="BlockSlots"/>), s0_U_LOD1.txt for the far version (not needed), albedo.png, and
-    /// normal.png, mask.png, tint.png and station.json with the places of the sign (not needed).
+    /// The blocks of our own station building, near and far, with one material. Read from <c>Station/brick</c>, once for the whole
+    /// launch when it works and again in the next scene when it fails: s0_U.txt (row and shape, see <see cref="BlockSlots"/>),
+    /// s0_U_LOD1.txt for the far version (not needed), albedo.png, and normal.png, mask.png, tint.png and station.json with the places of the sign (not needed).
     /// Without the folder or with a wrong file the building is off.
     /// </summary>
     internal static class StationBlocks
     {
         private const int GameRows = 8; // the rows of a set of the game: we leave the last ones empty
 
-        private static bool read;
+        private static bool read; // with a good result
         private static GameObject parent;
+        private static readonly List<Object> made = new List<Object>(); // of the try that runs now
 
         /// <summary>For tests only: plain blocks with letters in place of the files. It counts from the next city that loads.</summary>
         internal static bool Plain { get; private set; }
@@ -36,23 +37,33 @@ namespace FireDepartment.Game
         /// <summary>The set of the far blocks. Null when no block has a far version.</summary>
         internal static Set Far { get; private set; }
 
-        /// <summary>Reads and checks all blocks at the first call of the launch. False: the building is off, with one line in the log.</summary>
+        /// <summary>
+        /// Reads and checks all blocks. A good result stays for the launch. After an error the building is off in this scene, with one
+        /// line in the log, and the next scene tries again: a file can be busy while Steam updates the mod.
+        /// </summary>
         internal static bool Load(Set police)
         {
-            if (read) return Near != null;
-            read = true;
+            if (read && Near != null) return true;
+            read = false;
             Near = Far = null;
             if (parent != null) Object.Destroy(parent);
+            made.Clear();
             string folder = Path.Combine(Settings.Folder, "Station", "brick");
             try
             {
                 Read(Plain ? null : folder, police);
+                read = true;
+                made.Clear();
                 ModLog.Info("Own station building: " + (Plain ? "plain test blocks" : "blocks of " + folder));
             }
             catch (Exception ex)
             {
+                Near = Far = null;
                 Object.Destroy(parent);
-                ModLog.Warning("Own station building is off, the stations look like police stations: " + ex.GetType().Name + ", " + ex.Message);
+                foreach (Object part in made) Object.Destroy(part); // they have no owner: each try would leave its pictures in the memory
+                made.Clear();
+                ModLog.Warning("Own station building is off in this scene, the fire stations look like police stations. The next city that loads tries again. "
+                    + StationReport.Short(ex));
             }
             return Near != null;
         }
@@ -107,7 +118,9 @@ namespace FireDepartment.Game
             }
             string error = BlockCheck.ErrorOf(mesh);
             if (error != null) throw new InvalidDataException("block " + name + ": " + error);
-            return ModelFiles.ToMesh(mesh, "Fire station " + name);
+            Mesh result = ModelFiles.ToMesh(mesh, "Fire station " + name);
+            made.Add(result);
+            return result;
         }
 
         private static Set NewSet(Material material)
@@ -115,6 +128,7 @@ namespace FireDepartment.Game
             Set set = ScriptableObject.CreateInstance<Set>();
             set.hideFlags = HideFlags.DontUnloadUnusedAsset;
             set.material = material;
+            made.Add(set);
             for (int row = 0; row < GameRows; row++) set.SetSubSetArray(row, new GameObject[row < BlockSlots.Rows ? BlockSlots.Shapes : 0]);
             return set;
         }
@@ -184,6 +198,7 @@ namespace FireDepartment.Game
         private static Material MakeMaterial(Material source, string folder)
         {
             var material = new Material(source) { name = "Fire station", hideFlags = HideFlags.DontUnloadUnusedAsset };
+            made.Add(material);
             material.SetTexture("_BaseColorMap", folder == null ? PlainPicture() : Keep(ModelFiles.Picture(Path.Combine(folder, "albedo.png"), false)));
             material.SetTexture("_NormalMap", Optional(folder, "normal.png") ?? Texture2D.normalTexture);
             material.SetTexture("_MaskMap", Optional(folder, "mask.png") ?? SGModBuildingCategory.NeutralMask());
@@ -231,6 +246,7 @@ namespace FireDepartment.Game
         private static Texture2D Keep(Texture2D texture)
         {
             texture.hideFlags = HideFlags.DontUnloadUnusedAsset;
+            made.Add(texture);
             return texture;
         }
     }

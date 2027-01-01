@@ -49,6 +49,10 @@
       "text": "A fire damaged one of the city's landmarks. It was saved."
     },
     {
+      "key": "fd_new_191",
+      "text": "If your fire stations cannot load at the first try, the mod now tries again. They should no longer turn into police stations."
+    },
+    {
       "key": "fd_new_190",
       "text": "Large explosions at heavy industry: a fireball, black smoke and dust. Turn them off in the options."
     },

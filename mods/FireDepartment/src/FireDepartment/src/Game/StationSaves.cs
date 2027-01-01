@@ -107,8 +107,13 @@ namespace FireDepartment.Game
             NotRestored = 0;
             pendingBricks.Clear();
             handedOver.Clear();
+            restoreError = null;
+            restoreRan = true;
+            reported = null;
+            MakeReady();
             if (!StationContent.Ready)
             {
+                restoreError = StationContent.NotReadyReason;
                 Report(Array.FindAll(lots, lot => lot != null && IsHidden(lot.service, lot.buildingSetID)).Length);
                 return;
             }
@@ -117,14 +122,45 @@ namespace FireDepartment.Game
             foreach (LotData lot in lots)
             {
                 if (lot == null) continue;
-                if (clearStyle)
+                try
                 {
-                    RememberBrick(lot);
-                    if (IsHidden(lot.service, lot.buildingSetID)) handedOver[lot] = lot.buildingSetID;
+                    if (clearStyle)
+                    {
+                        RememberBrick(lot);
+                        if (IsHidden(lot.service, lot.buildingSetID)) handedOver[lot] = lot.buildingSetID;
+                    }
+                    if (Restore(lot, clearStyle)) count++;
                 }
-                if (Restore(lot, clearStyle)) count++;
+                catch (Exception ex)
+                {
+                    restoreError = "an error at lot " + lot.lotIndex + ", " + StationReport.Short(ex); // the other stations go on
+                    ModLog.Error("Station of the save", ex);
+                }
             }
             if (count > 0) ModLog.Info("Fire stations in this city: " + count);
+        }
+
+        // Why a station of the last load was not changed back, and whether the load asked us at all.
+        private static string restoreError;
+        private static bool restoreRan;
+        private static string reported; // the last warning of this load
+
+        /// <summary>A new scene: what is known of the load of an earlier city does not count any more.</summary>
+        internal static void NewScene()
+        {
+            NotRestored = 0;
+            restoreError = null;
+            restoreRan = false;
+            reported = null;
+        }
+
+        // The second try: the start of the scene could not make the stations ready.
+        private static void MakeReady()
+        {
+            if (StationContent.Ready) return;
+            string first = StationContent.NotReadyReason;
+            StationContent.Prepare();
+            if (StationContent.Ready) ModLog.Info(StationReport.ReadyLate(first));
         }
 
         // The style of our brick building is cleared below: the record keeps the lot and the month it was built.
@@ -160,8 +196,10 @@ namespace FireDepartment.Game
         {
             NotRestored = count;
             if (count == 0) return;
-            ModLog.Warning("Fire stations of this save that stay police stations: " + count
-                + ". The fire stations of this mod are not ready. Look for an error of Fire Department above this line.");
+            string line = StationReport.Stay(count, restoreRan ? restoreError ?? "not known, no step of the load failed" : null);
+            if (line == reported) return; // the count before and after the load is the same news
+            reported = line;
+            ModLog.Warning(line);
         }
 
         private static bool Restore(LotData lot, bool clearStyle)

@@ -49,6 +49,10 @@
       "text": "Un incendio ha danneggiato uno dei monumenti della città. È stato salvato."
     },
     {
+      "key": "fd_new_191",
+      "text": "Se le tue caserme dei pompieri non si caricano al primo tentativo, la mod ora riprova. Non dovrebbero più diventare stazioni di polizia."
+    },
+    {
       "key": "fd_new_190",
       "text": "Grandi esplosioni nell'industria pesante: una palla di fuoco, fumo nero e polvere. Puoi disattivarle nelle opzioni."
     },

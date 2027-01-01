@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.9.1: a second try for your fire stations
+
+### Changed and fixed
+- Two players saw police stations in place of fire stations. The cause is not proven: nobody could repeat it. Each weak point that the code showed is corrected:
+  - When the stations are not ready at the start of the scene, the mod tries again just before the lots of the save are built, and for a new city when it is ready.
+  - An error at one station of the save no longer stops the change of the others.
+  - When the files of the brick building cannot be read, the next scene tries again. Before, the building stayed off until the next launch.
+- The warning in the log gives the reason each time, and says that the stations are not lost. Before, it pointed to an error that the log writes only once per launch.
+- Thank you to ViVi and Darkadler, who reported it.
+
+### For mod authors
+- No new patches, and no change to the data saved in the city or to the shared data.
+
 ## 1.9.0: large explosions at heavy industry
 
 ### New
